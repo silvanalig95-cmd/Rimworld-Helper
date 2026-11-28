@@ -1022,6 +1022,15 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Answered (28 November 2026; the player, with a night screenshot and a save: "some effect from the atmosphere mod. I
+  don't know if it's clouds where the color changes in kind of this square shape, and the squares are quite large ...
+  Could this just be a smooth like transition instead?").** Not Dynamic Atmosphere's: its cloud field is a texture with
+  bilinear filtering (`DA_MapCloudField`, `FilterMode` 1) and its shadows come from noise at a scale of 230 cells; and
+  not Rimfolk's soft edge (only within a cell and a half of a roof). The save's ground (`topGridDeflate`, decoded with
+  the game's short hashes): the colony stands on 5,655 cells of `AncientConcrete` (the ruins it was built on) and 550 of
+  `AncientTile`, whose own texture is large square slabs in a few greys; at night under the mod's bluish haze they stand
+  out. Told the player: hover a square (the bottom left names the ground), lay a floor over it (concrete, paved tile,
+  flagstone) where it should look even, or a texture mod; nothing for Rimfolk to change.
 - **Done (28 November 2026, 0.336.0 and 0.337.0; the player's picks A5, C1 to C3, B2, B4 of the living land): the wild
   life, and newcomers with a tree not of this land**, in two worktrees, merged; `docs/design/living-land-life.md`,
   `living-land-newcomers.md`. Wild (`Nature/Wild*`, `Sched.RareWild` = 73): up to 16 kinds a map followed, each kind's
