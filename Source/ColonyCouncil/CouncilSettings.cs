@@ -732,6 +732,14 @@ namespace ColonyCouncil
         public bool landSickness = true;
         /// <summary>The living land (Nature/LandWater.cs): still water draws back in a dry spell and swells in a wet one, and goes back to the map's own edge.</summary>
         public bool landWater = true;
+        /// <summary>The wild life (Nature/WildWeather.cs): a wet season greens the land, a drought browns it, deep snow drives grazers to the fields, small game after a mild winter.</summary>
+        public bool wildWeather = true;
+        /// <summary>The wild life (Nature/WildNumbers.cs): each wild kind's number booms and crashes with the seasons, its hunters and the colony's hunting.</summary>
+        public bool wildNumbers = true;
+        /// <summary>The wild life (Nature/WildMigrations.cs): birds leave for a cold winter and come back, animals run from a fire or a drought to the colony's water.</summary>
+        public bool wildMigrations = true;
+        /// <summary>The wild life (Nature/WildHunt.cs): hunters follow the herds, scavengers come to a carcass, a hungry hunter comes close in a hard winter or a lean year.</summary>
+        public bool wildPredators = true;
         /// <summary>A "By the weather" switch on each growing zone (off on each until switched on there): sowing there pauses while a crop sown now wouldn't pay by the forecast (Fields/FieldWeather.cs).</summary>
         public bool fieldsByWeather = true;
         /// <summary>A one-click suggestion to harvest the plants of an outdoor field that a frost in the next day or so would kill (Fields/FieldWeather.cs).</summary>
@@ -1315,6 +1323,10 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref landRecovers, "landRecovers", true);
             Scribe_Values.Look(ref landSickness, "landSickness", true);
             Scribe_Values.Look(ref landWater, "landWater", true);
+            Scribe_Values.Look(ref wildWeather, "wildWeather", true);
+            Scribe_Values.Look(ref wildNumbers, "wildNumbers", true);
+            Scribe_Values.Look(ref wildMigrations, "wildMigrations", true);
+            Scribe_Values.Look(ref wildPredators, "wildPredators", true);
             Scribe_Values.Look(ref fieldsByWeather, "fieldsByWeather", true);
             Scribe_Values.Look(ref frostHarvestSuggest, "frostHarvestSuggest", true);
             Scribe_Values.Look(ref frostHarvestAuto, "frostHarvestAuto", true);

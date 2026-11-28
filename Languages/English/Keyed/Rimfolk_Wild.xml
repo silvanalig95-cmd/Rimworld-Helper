@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The wild life of the land (Source/ColonyCouncil/Nature/Wild*.cs; docs/design/living-land-life.md): settings and the wild's pass. -->
+  <CC_SetSec_Wild>The wild</CC_SetSec_Wild>
+  <CC_Settings_WildWeather>Weather touches the wild</CC_Settings_WildWeather>
+  <CC_Settings_WildWeather_Tip>The weather of the season changes the wild plants and animals of a home map. A wet spell in the growing season greens the land: the land's own wild plants grow a quarter faster and more of them come up. A drought or a long dry spell browns it: wild plants grow a quarter slower, a dozen or so a day wither (grass and brush die back, trees stand bare), a few wild grazers move off and the land carries fewer wild animals. Deep snow drives a few grazers down to the colony's fields to feed (or close to the colony where it has none), about once in eight days. After a mild winter a group or two of small game comes onto the land in spring. The faster and slower growth needs the deeper game hooks.</CC_Settings_WildWeather_Tip>
+  <CC_SetNote_WildWeather>Wet seasons green the land, droughts brown it, deep snow drives grazers to the fields.</CC_SetNote_WildWeather>
+  <CC_Settings_WildNumbers>Wild numbers rise and fall</CC_Settings_WildNumbers>
+  <CC_Settings_WildNumbers_Tip>Each of the commonest wild kinds on a home map has a number that moves each season. Small game rises fast after a wet season or a mild winter and falls fast in a hard winter or a drought; grazers move more slowly; hunters follow their prey a season or two behind, and many hunters thin their prey. When the colony takes three in ten of a kind in a season (three at least), there are fewer of it for a few seasons (scarce if it takes more), and it comes back if left alone. The numbers decide which animals the game brings onto the land and how many it keeps; a kind that falls sharply sees a few of its animals move off. Rimfolk adds no births of its own: with RimKeeper breeding the wild, some matings of a kind down for a hard season are held back. The hunters say what they see, and the Almanac's page on the beasts lists each kind the colony has seen in words. Needs the deeper game hooks.</CC_Settings_WildNumbers_Tip>
+  <CC_SetNote_WildNumbers>Each wild kind becomes more or less common with the seasons, its hunters and the colony's hunting.</CC_SetNote_WildNumbers>
+  <CC_Settings_WildMigrations>Migrations by season and weather</CC_Settings_WildMigrations>
+  <CC_Settings_WildMigrations_Tip>The wild birds of a home map leave together as a cold winter begins (its days 4 °C or colder on average) and the game brings hardly any back until spring, when a flock of the land's birds returns. A big fire sends the wild animals near it, eight at most, running for the water by the colony, or away from the fire where there is none. In a drought a few wild animals come down to drink at the water by the colony every four days. The great herds of spring and fall are more often of a kind that is common on the land this year.</CC_Settings_WildMigrations_Tip>
+  <CC_SetNote_WildMigrations>Birds leave for the winter and come back; animals run from fire and drought to the colony's water.</CC_SetNote_WildMigrations>
+  <CC_Settings_WildPredators>Predators and prey</CC_Settings_WildPredators>
+  <CC_Settings_WildPredators_Tip>About one herd in three that crosses a home map draws two or three of the land's predators onto its trail a few hours later; they go after the herd and move on after a day and a half. An animal's carcass left out past the home area for six hours draws one or two scavengers, three days in ten. In a hard winter (one day in seven) and in a lean year or a drought (one day in twelve), at dusk a hungry predator may come close to the colony, six days apart at least. That night it may go for someone of the colony who is out alone within its reach, or one of the colony's animals in the open, once, at the everyday hurts' rate and within their shared budget; at dawn it leaves. Each is told where it happens.</CC_Settings_WildPredators_Tip>
+  <CC_SetNote_WildPredators>Predators follow the herds, scavengers come to carcasses, a hungry predator comes close in hard times.</CC_SetNote_WildPredators>
+  <CC_Clock_Pass_RareWild>The wild</CC_Clock_Pass_RareWild>
+
+  <!-- Weather that touches the wild (Nature/WildWeather.cs). {KIND} the animals' name, many of them ("deer", "hares"); {COUNT} how many. -->
+  <CC_Wild_Green>The rain has greened the land: the wild plants are growing fast and more are coming up.</CC_Wild_Green>
+  <CC_Wild_Brown>The dry weather is browning the land: wild grass and brush are dying back, and some wild grazers are moving off.</CC_Wild_Brown>
+  <CC_Wild_BrownNoGrazers>The dry weather is browning the land: wild grass and brush are dying back.</CC_Wild_BrownNoGrazers>
+  <CC_Wild_DeerFields>The deep snow has driven {COUNT} {KIND} down to the colony's fields to feed.</CC_Wild_DeerFields>
+  <CC_Wild_DeerColony>The deep snow has driven {COUNT} {KIND} down close to the colony to look for food.</CC_Wild_DeerColony>
+  <CC_Wild_SpringSmall>After the mild winter there are more {KIND} about this spring.</CC_Wild_SpringSmall>
+
+  <!-- Numbers that rise and fall (Nature/WildNumbers.cs). -->
+  <CC_Wild_Fewer>There are fewer {KIND} on the land this season, and some have moved off.</CC_Wild_Fewer>
+  <CC_Wild_News_0>The hunters say {KIND} have become scarce on the land.</CC_Wild_News_0>
+  <CC_Wild_News_1>The hunters say there are fewer {KIND} on the land than usual this season.</CC_Wild_News_1>
+  <CC_Wild_News_2>The hunters say the {KIND} are back to their usual numbers.</CC_Wild_News_2>
+  <CC_Wild_News_3>The hunters say there are more {KIND} on the land than usual this season.</CC_Wild_News_3>
+  <CC_Wild_News_4>The hunters say there are far more {KIND} on the land than usual this season.</CC_Wild_News_4>
+  <CC_Wild_TooMany>The colony has taken {COUNT} {KIND} this season, and the hunters say that is too many: there will be fewer of them for a few seasons, and they come back if left alone.</CC_Wild_TooMany>
+  <CC_Wild_Alm_Heading>The wild on the colony's land, as its hunters tell it</CC_Wild_Alm_Heading>
+  <CC_Wild_Alm_HeadingAt>The wild at {PLACE}, as its hunters tell it</CC_Wild_Alm_HeadingAt>
+  <CC_Wild_Alm_Line>{KIND}: {LEVEL}.</CC_Wild_Alm_Line>
+  <CC_Wild_Alm_LineWhy>{KIND}: {LEVEL}, {WHY}.</CC_Wild_Alm_LineWhy>
+  <CC_Wild_Alm_None>The hunters haven't seen enough of the wild here yet to say.</CC_Wild_Alm_None>
+  <CC_Wild_Alm_Off>Wild numbers rise and fall is switched off.</CC_Wild_Alm_Off>
+  <CC_Wild_Level_0>scarce</CC_Wild_Level_0>
+  <CC_Wild_Level_1>fewer than usual</CC_Wild_Level_1>
+  <CC_Wild_Level_2>about as usual</CC_Wild_Level_2>
+  <CC_Wild_Level_3>more than usual</CC_Wild_Level_3>
+  <CC_Wild_Level_4>far more than usual</CC_Wild_Level_4>
+  <CC_Wild_Why_GoodYear>after a good season</CC_Wild_Why_GoodYear>
+  <CC_Wild_Why_HardYear>after a hard season</CC_Wild_Why_HardYear>
+  <CC_Wild_Why_MildWinter>after a mild winter</CC_Wild_Why_MildWinter>
+  <CC_Wild_Why_HardWinter>after a hard winter</CC_Wild_Why_HardWinter>
+  <CC_Wild_Why_Drought>after the drought</CC_Wild_Why_Drought>
+  <CC_Wild_Why_Hunted>hunted hard by the colony</CC_Wild_Why_Hunted>
+  <CC_Wild_Why_PreyPlenty>with plenty of game to hunt</CC_Wild_Why_PreyPlenty>
+  <CC_Wild_Why_FewHunters>with few hunting them</CC_Wild_Why_FewHunters>
+  <CC_Wild_Why_PreyFew>with little game to hunt</CC_Wild_Why_PreyFew>
+  <CC_Wild_Why_Hunters>with many hunting them</CC_Wild_Why_Hunters>
+
+  <!-- Migrations by season and weather (Nature/WildMigrations.cs). -->
+  <CC_Wild_BirdsLeave>The {KIND} are leaving for the winter.</CC_Wild_BirdsLeave>
+  <CC_Wild_BirdsBack>The {KIND} are back for the spring.</CC_Wild_BirdsBack>
+  <CC_Wild_FireWater>Wild animals are running from the fire toward the water by the colony.</CC_Wild_FireWater>
+  <CC_Wild_FireAway>Wild animals are running from the fire.</CC_Wild_FireAway>
+  <CC_Wild_Drink>In the dry weather, {KIND} have come down to drink at the water by the colony.</CC_Wild_Drink>
+
+  <!-- Predators and prey (Nature/WildHunt.cs). {HUNTERS} the predators, {HERD} the herd's animals, {DEAD} the dead animal, {PLACE} "to the north", {VICTIM} who it goes for. -->
+  <CC_Wild_Follow>{HUNTERS} have come onto the land on the trail of the {HERD}.</CC_Wild_Follow>
+  <CC_Wild_FollowOne>A {HUNTERS} has come onto the land on the trail of the {HERD}.</CC_Wild_FollowOne>
+  <CC_Wild_ScavengeOne>A {KIND} has come to feed on the dead {DEAD} {PLACE}.</CC_Wild_ScavengeOne>
+  <CC_Wild_ScavengeMany>{COUNT} {KIND} have come to feed on the dead {DEAD} {PLACE}.</CC_Wild_ScavengeMany>
+  <CC_Wild_Bold_Winter>The hard winter has driven a hungry {KIND} close to the colony. It may go for someone out alone tonight.</CC_Wild_Bold_Winter>
+  <CC_Wild_Bold_Brown>The drought has driven a hungry {KIND} close to the colony. It may go for someone out alone tonight.</CC_Wild_Bold_Brown>
+  <CC_Wild_Bold_Lean>With little game on the land, a hungry {KIND} has come close to the colony. It may go for someone out alone tonight.</CC_Wild_Bold_Lean>
+  <CC_Wild_BoldGoes>The hungry {KIND} that came close is going for {VICTIM}.</CC_Wild_BoldGoes>
+
+</LanguageData>

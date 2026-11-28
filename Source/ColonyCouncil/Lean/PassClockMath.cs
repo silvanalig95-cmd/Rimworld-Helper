@@ -43,6 +43,8 @@ namespace ColonyCouncil
         RareWeaponPicks,
         RareHarm,
         RareHeart,
+        /// <summary>The wild life of each home map: a fire, the hunters' hour, the day's parts (Sched.RareWild).</summary>
+        RareWild,
         RareCamp,
         RareMissions,
         RareWeather,
@@ -162,6 +164,7 @@ namespace ColonyCouncil
             new PassInfo(Pass.RareWeaponPicks, "CC_Clock_Pass_RareWeaponPicks", nameof(Sched.RareWeaponPicks), R, Sched.RareWeaponPicks),
             new PassInfo(Pass.RareHarm, "CC_Clock_Pass_RareHarm", nameof(Sched.RareHarm), R, Sched.RareHarm),
             new PassInfo(Pass.RareHeart, "CC_Clock_Pass_RareHeart", nameof(Sched.RareHeart), R, Sched.RareHeart),
+            new PassInfo(Pass.RareWild, "CC_Clock_Pass_RareWild", nameof(Sched.RareWild), R, Sched.RareWild),
             new PassInfo(Pass.RareCamp, "CC_Clock_Pass_RareCamp", nameof(Sched.RareCamp), R, Sched.RareCamp),
             new PassInfo(Pass.RareMissions, "CC_Clock_Pass_RareMissions", nameof(Sched.RareMissions), R, Sched.RareMissions),
             new PassInfo(Pass.RareWeather, "CC_Clock_Pass_RareWeather", nameof(Sched.RareWeather), R, Sched.RareWeather),

@@ -1527,6 +1527,11 @@ MODEL = {
     "Nature/LandBook.cs:water": ("fixed", const("Nature/LandMath.cs", "MaxWaterCells", 360), 25, "LandMath.MaxWaterCells: cells the still water left or came over, with what each was, per home map"),
     "Nature/LandBook.cs:worn": ("fixed", const("Nature/LandMath.cs", "MaxWorn", 240), 22, "LandMath.MaxWorn: cells the colony's animals grazed bare, with what each was, per home map"),
     "Nature/LandBook.cs:grazing": ("fixed", const("Nature/LandMath.cs", "MaxBlocks", 12), 15, "LandMath.MaxBlocks: the grazing blocks watched, per home map"),
+    # The wild life (Nature/WildBook.cs, per home map): the wild kinds followed with their numbers, and the hunters waiting a
+    # few hours to come in on a herd's trail; each capped in WildMath.
+    "Nature/WildBook.cs:kinds": ("fixed", const("Nature/WildMath.cs", "MaxKinds", 16), 60, "WildMath.MaxKinds: the wild kinds followed with their numbers, a short line each, per home map"),
+    "Nature/WildBook.cs:pending": ("fixed", const("Nature/WildMath.cs", "MaxPending", 4), 50,
+                                   "WildMath.MaxPending: hunters waiting a few hours to come in on a herd's trail, per home map, empty most of the time"),
     "Defense/DefenseLines.cs:lines": ("fixed", 4, 300 + C["SpanSide"] * 30 + 8 * 80 + 3 * 40 + C["DefensePlans"] / 2 * 180 + C["DefenseRaids"] * 1100,
                                       "lines the player made (only their clicks), per map; gone with the map"),
     "Defense/DefenseLine.cs:span": ("fixed", C["SpanSide"], 30, "per line: the cells across its gap, 29 at most (counted under lines)"),
