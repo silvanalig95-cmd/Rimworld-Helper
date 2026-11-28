@@ -179,6 +179,10 @@ CLASSES = {
     "WorldEffect_Hamlet": ("people", "region"), "WorldEffect_BurnDead": ("work",), "WorldEffect_Away": _away,
     "WorldEffect_Flag": (), "WorldEffect_Foretold": ("words",), "WorldEffect_Medicine": ("spend",),
     "WorldEffect_R3Drawings": ("goods",), "WorldEffect_R4WDriftLogs": ("goods",),
+    # The content round's eighth part (Camps/CampRound8.cs, World/Variety/WorldRound8.cs).
+    "DilemmaEffect_R8CWell": ("building",), "DilemmaEffect_R8CPaths": ("work",), "DilemmaEffect_R8CHaul": ("goods",),
+    "DilemmaEffect_R8CBasket": ("goods",), "DilemmaEffect_R8CSchool": ("animal",), "WorldEffect_R8CWhaleShare": ("goods",),
+    "WorldEffect_R8CStock": ("silver", "spend"), "WorldEffect_R8CForestBeasts": ("animal",),
     # The gods' camps (Gods/World/GodCamps.cs): the pilgrims' prayers (their god notices, which nothing says), the seer's words.
     "DilemmaEffect_GodPilgrims": ("soft",), "DilemmaEffect_GodSeer": ("words",),
 }

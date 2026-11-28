@@ -1,0 +1,926 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The content round's eighth part, its world events (docs/content-round-8-camps-world.md, R8C-W1 to R8C-W6): a whale on
+    the shore (the sea), the dust road (the desert), seed corn after the drought and the herds lost to the winter (the
+    years after the land's own drought and hard winter), the cold hearths (the winter) and the forest in fruit (the
+    jungle). Each in the form of its people's age ([theirTribal]..., SituationWorker_Variety) and tied to what exists: the
+    visitors at the gate and on the road, the far errand, goods carried out, set down and paid for at the gate. Their ways
+    in Source/ColonyCouncil/World/Variety/WorldRound8.cs. Words in the world events' flavour style.
+  -->
+
+  <!-- ===================== R8C-W1. A whale on the shore ===================== -->
+
+  <ColonyCouncil.WorldSituationDef>
+    <defName>Rimfolk_WS_Whale</defName>
+    <label>a whale on the shore</label>
+    <workerClass>ColonyCouncil.SituationWorker_R8CWhale</workerClass>
+    <weight>0.4</weight>
+    <earliestDay>25</earliestDay>
+    <cooldownDays>240</cooldownDays>
+    <durationDays>8~12</durationDays>
+    <kind>whale</kind>
+    <prosperity>3</prosperity>
+    <faction>
+      <friendly>true</friendly>
+      <maxDistance>40</maxDistance>
+    </faction>
+    <names>
+      <li>[theirTribal] the great fish at {PLACE}</li>
+      <li>[theirMedieval] the whale of {PLACE}</li>
+      <li>[theirIndustrial] the {PLACE} stranding</li>
+      <li>[theirSpacer] the {PLACE} whale salvage</li>
+    </names>
+    <titles>
+      <li>{NAME}</li>
+      <li>A whale ashore near {PLACE}</li>
+    </titles>
+    <texts>
+      <li>[theirTribal] A whale bigger than any boat has come ashore on the beach below the camp of {FACTION} at {PLACE}. The whole camp is down on the sand with flint knives, cutting the meat and the fat while the tide is out, and they are calling it {NAME}. There is more than they can carry.</li>
+      <li>[theirMedieval] {FACTION} write that a great whale has stranded on the shore below {PLACE}. By old custom what the sea gives belongs to the town, and the whole town is at it with knives and barrels, rendering the oil in pots on the beach. They call it {NAME}, and say there is plenty to share.</li>
+      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: a whale has beached near {PLACE}, and the town's flensers are cutting it up with long knives and winches, the oil going into barrels for the lamps and the engines. The town is offering shares to its neighbours.</li>
+      <li>[theirSpacer] {FACTION} report that a whale has come ashore near {PLACE}. Their salvage crew is cutting it up with powered blades and rendering the oil into fuel, and they are offering what they can't use to anyone nearby.</li>
+    </texts>
+    <summaries>
+      <li>A runner of {FACTION} may come to the gate to offer the colony a share of the whale, or ask for a cook to help cut it up.</li>
+    </summaries>
+    <beats>
+      <li>
+        <key>runner</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>runner</what><ages>16~45</ages><hours>3~5</hours></li>
+        </effects>
+        <day>1~3</day>
+        <skill>Cooking</skill>
+        <titles>
+          <li>A share of {NAME}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef} of {FACTION} has come to the gate from the shore at {PLACE}, smelling strongly of the sea. There is more of {NAME} than the town can use before it spoils, {X_pronoun} says: the colony can have {THING} for {COUNT} silver, or send someone who knows how to cut meat to help, and take a share home.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has walked up from the beach at {PLACE} with grease on {X_possessive} arms to the elbow. They have more than they can salt, {X_pronoun} says, and the colony can have {THING} for {COUNT} silver, or lend {A_nameDef}'s knife for a couple of days and take a share home.</li>
+          <li>[theirHightech] {X_nameDef}, one of the salvage crew of {FACTION}, has come to the gate with a tally of what the whale has given so far. The colony can buy {THING} for {COUNT} silver, {X_pronoun} says, or send a cook like {A_nameDef} to help with the cutting.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Buy a share ({COUNT} silver)</label>
+            <outcome>{X_nameDef} is paid at the gate, and {FACTION}'s carriers will bring the colony's share of {NAME} up from the shore.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Pay"><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.WorldEffect_R8CWhaleShare"><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>1</amount></li>
+            </effects>
+            <flags><li>bought</li></flags>
+            <help>1</help>
+            <deed>bought a share of {NAME}</deed>
+          </li>
+          <li>
+            <label>Send {A_nameDef} to help cut it up</label>
+            <outcome>{A_nameDef} sets out for the shore at {PLACE} with {A_possessive} best knives, to help cut up the whale.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Away">
+                <days>2</days>
+                <effects>
+                  <li Class="ColonyCouncil.WorldEffect_Learn"><skill>Cooking</skill><xp>800</xp></li>
+                  <li Class="ColonyCouncil.WorldEffect_R8CWhaleShare"><by>Home</by><half>true</half></li>
+                  <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>4</amount></li>
+                </effects>
+                <home>
+                  <li>{A_nameDef} is back from the shore at {PLACE}. {A_pronoun} cut and salted beside {FACTION}'s people for two days, and has brought the colony's share home on {A_possessive} back.</li>
+                  <li>[theirIndustrial] {A_nameDef} is back from the flensing at {PLACE}, smelling of oil, with the colony's share and a good deal of advice about knives.</li>
+                </home>
+              </li>
+            </effects>
+            <flags><li>sent</li></flags>
+            <help>2</help>
+            <deed>sent {A_nameDef} to help cut up {NAME}</deed>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Not now</label>
+            <outcome>{X_nameDef} shrugs and goes on to the next settlement with the offer.</outcome>
+          </li>
+        </options>
+      </li>
+      <li>
+        <key>carts</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_Come"><what>carriers</what><count>2~4</count><ages>18~50</ages><pack>true</pack><spot>Road</spot><onward>true</onward><hourFrom>8</hourFrom><hourTo>16</hourTo><delay>0.5~2</delay></li>
+        </effects>
+        <day>3~6</day>
+        <message>true</message>
+        <texts>
+          <li>Carriers of {FACTION} are on the road past the colony with the meat and oil of {NAME}, taking it inland.</li>
+          <li>[theirLowtech] Carriers of {FACTION} are on the road past the colony, their beasts loaded with salted meat from {NAME}.</li>
+        </texts>
+      </li>
+    </beats>
+    <endings>
+      <li>
+        <key>used</key>
+        <chance>0.75</chance>
+        <titles>
+          <li>Nothing of {NAME} wasted</li>
+        </titles>
+        <texts>
+          <li>{FACTION} have finished with {NAME}. The meat is salted, the oil is in barrels and the bones have gone to the carvers, and {PLACE} has food put by for the season.</li>
+          <li>[sent] {FACTION} have finished with {NAME}, and say the colony's cook was one of the quickest knives on the beach.</li>
+          <li>[theirIndustrial] The {PLACE} stranding is done, and the papers of {FACTION} say the oil alone paid for the town's new pier.</li>
+        </texts>
+        <chronicle>{FACTION} put all of {NAME} to use.</chronicle>
+        <helped>true</helped>
+      </li>
+      <li>
+        <key>lost</key>
+        <titles>
+          <li>The sea takes back {NAME}</li>
+        </titles>
+        <texts>
+          <li>A storm came in before {FACTION} had finished with {NAME}, and the sea took back what was left of it.</li>
+        </texts>
+        <chronicle>The sea took back what was left of {NAME}.</chronicle>
+      </li>
+    </endings>
+    <theirs>
+      <li>[their:fishers] The river folk have brought their boats down to {PLACE} to help carry the meat inland.</li>
+      <li>[their:traders] The road league has bought most of the oil before it is even rendered.</li>
+    </theirs>
+    <theirEnds>
+      <li>[their:fishers] The river folk have taken their boats home, low in the water with meat.</li>
+      <li>[their:traders] The road league has sold the whale's oil in three towns.</li>
+    </theirEnds>
+  </ColonyCouncil.WorldSituationDef>
+
+  <!-- ===================== R8C-W2. The dust road ===================== -->
+
+  <ColonyCouncil.WorldSituationDef>
+    <defName>Rimfolk_WS_DustRoad</defName>
+    <label>the dust road</label>
+    <workerClass>ColonyCouncil.SituationWorker_R8CDustRoad</workerClass>
+    <weight>0.4</weight>
+    <earliestDay>30</earliestDay>
+    <cooldownDays>220</cooldownDays>
+    <durationDays>8~12</durationDays>
+    <kind>dustroad</kind>
+    <bad>true</bad>
+    <prosperity>-3</prosperity>
+    <faction>
+      <friendly>true</friendly>
+    </faction>
+    <names>
+      <li>[theirTribal] the buried trail</li>
+      <li>[theirMedieval] the sanded road</li>
+      <li>[theirIndustrial] the closed highway</li>
+      <li>[theirSpacer] the buried transit line</li>
+    </names>
+    <titles>
+      <li>{NAME}</li>
+      <li>Dust over the road to {PLACE}</li>
+    </titles>
+    <texts>
+      <li>[theirTribal] Dust storms have rolled over the trail between the camps of {FACTION}, and the dunes have moved across it. Travellers wait where the storms caught them, and the young of {PLACE} are out with baskets digging the old waymarks clear. They call it {NAME}.</li>
+      <li>[theirMedieval] {FACTION} write that the dust has buried the road to {PLACE} under drifts as high as a cart, and travellers are stuck wherever the storms found them. The town has sent out its road-keepers with shovels and sand-fences. They call it {NAME}.</li>
+      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the dust storms have buried the highway to {PLACE}, trucks are stuck along it, and the road crews are out with shovels because the graders can't get through.</li>
+      <li>[theirSpacer] {FACTION} report that the dust storms have buried the transit line to {PLACE} and grounded their flyers. Travellers are waiting it out wherever they can, and crews are digging the line clear by hand.</li>
+    </texts>
+    <summaries>
+      <li>Travellers caught by the dust may shelter at the colony's gate, and {FACTION}'s road-keepers may ask for help digging the road clear.</li>
+    </summaries>
+    <beats>
+      <li>
+        <key>stranded</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>travellers</what><count>3~5</count><ages>16~60</ages><pack>true</pack><hours>4~6</hours></li>
+        </effects>
+        <day>1~3</day>
+        <count>50~80</count>
+        <titles>
+          <li>Caught by the dust</li>
+        </titles>
+        <texts>
+          <li>Travellers of {FACTION} have come to the gate out of the dust, coughing, with cloths over their faces. They were on the road to {PLACE} when the storm closed it, {X_nameDef} says, and asks whether they might shelter by the colony's wall tonight. They can pay {COUNT} silver for a meal each.</li>
+          <li>[theirLowtech] Travellers of {FACTION} have come to the gate leading a beast caked in dust. {X_nameDef} asks for a place by the colony's wall for the night and something to eat, and holds out {COUNT} silver for it.</li>
+          <li>[theirHightech] Travellers of {FACTION}, their flyer left buried on the road, have walked to the gate. {X_nameDef} asks for shelter tonight and offers {COUNT} silver for a hot meal each.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Shelter them, and sell them a meal each ({COUNT} silver)</label>
+            <outcome>Meals are carried out to the travellers at the gate, they pay for them, and they settle down by the colony's wall for the night.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>meals for the travellers</label><what>meals</what><count>4</count><steward>false</steward><eat>true</eat></li>
+              <li Class="ColonyCouncil.WorldEffect_Silver" />
+              <li Class="ColonyCouncil.VisitEffect_Stay"><nights>1</nights></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>2</amount></li>
+            </effects>
+            <flags><li>sold</li></flags>
+            <help>1</help>
+            <deed>sheltered travellers caught on {NAME}</deed>
+          </li>
+          <li>
+            <label>Shelter and feed them, and take nothing</label>
+            <outcome>Meals are carried out to the travellers at the gate, and they settle down by the colony's wall for the night, grateful.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>meals for the travellers</label><what>meals</what><count>4</count><steward>false</steward><eat>true</eat></li>
+              <li Class="ColonyCouncil.VisitEffect_Stay"><nights>1</nights></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>5</amount></li>
+            </effects>
+            <flags><li>sheltered</li></flags>
+            <help>2</help>
+            <deed>sheltered and fed travellers caught on {NAME}</deed>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} ties the cloth over {X_possessive} face again, and the travellers go back out into the dust.</outcome>
+          </li>
+        </options>
+      </li>
+      <li>
+        <key>diggers</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>road-keeper</what><ages>25~55</ages><hours>3~5</hours></li>
+        </effects>
+        <day>3~6</day>
+        <skill>Construction</skill>
+        <count>80~140</count>
+        <titles>
+          <li>Hands for {NAME}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, a road-keeper of {FACTION}, has come to the gate with sand in every fold of {X_possessive} clothes. They are digging {NAME} clear from both ends, {X_pronoun} says, and will pay {COUNT} silver for two days of a strong pair of hands like {A_nameDef}'s. They also need wood for the fences that hold the sand back.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has come from the diggers on the trail. They need more hands, {X_pronoun} says, and will give {COUNT} silver for {A_nameDef} for two days, or take logs for the fences that keep the sand off.</li>
+          <li>[theirHightech] {X_nameDef}, a foreman of the road crews of {FACTION}, has come to the gate. {X_pronoun} offers {COUNT} silver for two days of {A_nameDef}'s work on the line, or will take logs for the windbreaks.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Send {A_nameDef} to dig the road clear ({COUNT} silver)</label>
+            <outcome>{A_nameDef} sets out with a shovel to help {FACTION} dig the road clear.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Away">
+                <days>2</days>
+                <wage>true</wage>
+                <effects>
+                  <li Class="ColonyCouncil.WorldEffect_Learn"><skill>Construction</skill><xp>700</xp></li>
+                  <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>3</amount></li>
+                </effects>
+                <home>
+                  <li>{A_nameDef} is back from {NAME} with the road-keepers' silver. {A_pronoun} dug for two days beside {FACTION}'s people and helped set the sand-fences, and {A_pronoun} is still shaking dust out of {A_possessive} boots.</li>
+                </home>
+              </li>
+            </effects>
+            <flags><li>dug</li></flags>
+            <help>2</help>
+            <deed>sent {A_nameDef} to dig {NAME} clear</deed>
+          </li>
+          <li>
+            <label>Forty logs for their sand-fences</label>
+            <outcome>Forty logs are carried out to {X_nameDef} at the gate, for the fences along the road.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>wood for the sand-fences</label><what>wood</what><count>40</count><steward>false</steward></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>3</amount></li>
+            </effects>
+            <flags><li>fences</li></flags>
+            <help>1</help>
+            <deed>sent wood for the fences on {NAME}</deed>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>The colony can't spare anyone</label>
+            <outcome>{X_nameDef} nods and goes back out to the diggers.</outcome>
+          </li>
+        </options>
+      </li>
+    </beats>
+    <endings>
+      <li>
+        <key>open</key>
+        <minHelp>1</minHelp>
+        <chance>0.85</chance>
+        <titles>
+          <li>{NAME} open again</li>
+        </titles>
+        <texts>
+          <li>The road to {PLACE} is dug clear and fenced against the sand, and the first traders of {FACTION} through it are coming by the colony's gate.</li>
+          <li>[dug] The road to {PLACE} is open again. {FACTION} say the colony's digger worked as hard as any of theirs, and their first traders through are coming by the colony's gate.</li>
+        </texts>
+        <chronicle>{NAME} was dug clear, with the colony's help.</chronicle>
+        <effects>
+          <li Class="ColonyCouncil.WorldEffect_Incident"><incident>TraderCaravanArrival</incident><withFaction>true</withFaction><anyFaction>true</anyFaction></li>
+        </effects>
+        <helped>true</helped>
+      </li>
+      <li>
+        <key>closed</key>
+        <titles>
+          <li>{NAME} stays closed</li>
+        </titles>
+        <texts>
+          <li>The dust kept coming faster than {FACTION} could dig, and the road to {PLACE} will stay closed under the sand until the rains settle it.</li>
+        </texts>
+        <chronicle>{NAME} stayed closed until the rains.</chronicle>
+      </li>
+    </endings>
+    <theirs>
+      <li>[their:traders] The road league has stopped its carts at {PLACE} until the road is clear.</li>
+      <li>[their:drillers] The union at {PLACE} has sent its diggers out to the road.</li>
+    </theirs>
+    <theirEnds>
+      <li>[their:traders] The road league's carts are moving again.</li>
+      <li>[their:drillers] The union's diggers are back at the pits, and still complaining about the sand.</li>
+    </theirEnds>
+  </ColonyCouncil.WorldSituationDef>
+
+  <!-- ===================== R8C-W3. Seed corn after the drought ===================== -->
+
+  <ColonyCouncil.WorldSituationDef>
+    <defName>Rimfolk_WS_SeedCorn</defName>
+    <label>seed corn</label>
+    <workerClass>ColonyCouncil.SituationWorker_R8CSeedCorn</workerClass>
+    <weight>1</weight>
+    <earliestDay>20</earliestDay>
+    <cooldownDays>200</cooldownDays>
+    <durationDays>10~14</durationDays>
+    <kind>seedcorn</kind>
+    <prosperity>3</prosperity>
+    <after>
+      <li>Council_WS_Drought</li>
+    </after>
+    <afterDays>1~60</afterDays>
+    <faction>
+      <friendly>true</friendly>
+    </faction>
+    <names>
+      <li>[theirTribal] the empty seed baskets</li>
+      <li>[theirMedieval] the seed-corn of {PLACE}</li>
+      <li>[theirIndustrial] the {PLACE} seed appeal</li>
+      <li>[theirSpacer] the {PLACE} seed shortfall</li>
+    </names>
+    <titles>
+      <li>{NAME}</li>
+      <li>No seed at {PLACE}</li>
+    </titles>
+    <texts>
+      <li>[theirTribal] {TALE} is over, but to live through it the camps of {FACTION} ate the seed they had kept for sowing. Now the rains have come back and their baskets are empty. They call it {NAME}, and they are asking their neighbours for seed.</li>
+      <li>[theirMedieval] {TALE} is over, and {FACTION} write that the folk of {PLACE} ate their seed-corn to get through it. The fields are ready and there is nothing to sow. They are asking every neighbour for seed, to be paid back after the harvest.</li>
+      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: after {TALE}, the farms around {PLACE} have no seed left, and the grain merchants are asking prices nobody can pay. The town is asking its neighbours for seed on loan.</li>
+      <li>[theirSpacer] {FACTION} report that after {TALE}, their seed vault at {PLACE} was opened and eaten from to keep people fed. They are asking for seed stock from anyone who has it, against the next harvest.</li>
+    </texts>
+    <summaries>
+      <li>{FACTION}'s headman may come to the gate to ask the colony to lend seed for their sowing, or to send a grower to show them a crop that stands dry weather.</li>
+    </summaries>
+    <beats>
+      <li>
+        <key>ask</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>headman</what><ages>35~65</ages><pack>true</pack><hours>3~5</hours></li>
+        </effects>
+        <day>1~4</day>
+        <skill>Plants</skill>
+        <count>40~70</count>
+        <wealthScaled>true</wealthScaled>
+        <titles>
+          <li>Seed for {PLACE}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef} of {FACTION} has come to the gate from {PLACE} with empty sacks. They ate their seed in the drought, {X_pronoun} says, and asks the colony to lend {COUNT} of its grain and vegetables for the sowing, to be paid back after the harvest. Or the colony's best grower, {A_nameDef}, could come and show them a crop that stands the dry.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has walked from {PLACE} with an empty basket on {X_possessive} back. {X_pronoun} asks for {COUNT} of the colony's food crops to sow, and promises the colony will be paid back from the harvest.</li>
+          <li>[theirHightech] {X_nameDef}, an agronomist of {FACTION}, has come to the gate with a list of what {PLACE} needs to sow. {X_pronoun} asks the colony to lend {COUNT} of its crops as seed stock, against the harvest, or to send {A_nameDef} to advise their growers.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Lend them seed ({COUNT} raw food)</label>
+            <outcome>{COUNT} of the colony's crops are carried out to {X_nameDef} at the gate, to be sown at {PLACE} and paid back after the harvest.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>seed for {PLACE}</label><what>rawfood</what><steward>false</steward></li>
+              <li Class="ColonyCouncil.WorldEffect_Owe"><amount>60~100</amount></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>3</amount></li>
+            </effects>
+            <flags><li>lent</li></flags>
+            <help>2</help>
+            <deed>lent seed to {PLACE} after the drought</deed>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Send {A_nameDef} to show them a crop that stands the dry</label>
+            <outcome>{A_nameDef} sets out for {PLACE} to walk {FACTION}'s fields with their growers.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Away">
+                <days>3</days>
+                <effects>
+                  <li Class="ColonyCouncil.WorldEffect_Learn"><skill>Plants</skill><xp>900</xp></li>
+                  <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>4</amount></li>
+                </effects>
+                <home>
+                  <li>{A_nameDef} is back from {PLACE}. {A_pronoun} walked every field with {FACTION}'s growers and showed them what to sow on the dry ground, and learned a few things from them in return.</li>
+                </home>
+              </li>
+            </effects>
+            <flags><li>advised</li></flags>
+            <help>1</help>
+            <deed>sent {A_nameDef} to advise the growers of {PLACE}</deed>
+          </li>
+          <li>
+            <label>The colony has none to spare</label>
+            <outcome>{X_nameDef} nods, ties up the empty sacks and goes on to the next settlement.</outcome>
+          </li>
+        </options>
+      </li>
+      <li>
+        <key>sowers</key>
+        <requires><li>lent</li></requires>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_Come"><what>sowers</what><count>2~4</count><ages>16~60</ages><pack>true</pack><spot>Road</spot><onward>true</onward><hourFrom>7</hourFrom><hourTo>15</hourTo><delay>0.5~2</delay></li>
+        </effects>
+        <day>4~7</day>
+        <message>true</message>
+        <texts>
+          <li>Sowers of {FACTION} are on the road past the colony, carrying the seed home to {PLACE}.</li>
+        </texts>
+      </li>
+    </beats>
+    <endings>
+      <li>
+        <key>harvest</key>
+        <minHelp>1</minHelp>
+        <chance>0.8</chance>
+        <titles>
+          <li>A harvest at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>The fields at {PLACE} came up well, and {FACTION} will not go hungry this year. They say the colony was among those who helped.</li>
+          <li>[lent] The seed the colony lent came up well at {PLACE}. {FACTION} have sent {COUNT} silver for it, and a share of the harvest's silver besides.</li>
+          <li>[advised] The fields at {PLACE} came up well, the dry corners too, and {FACTION} say they sowed them as the colony's grower showed them.</li>
+        </texts>
+        <chronicle>{PLACE} had a harvest after the drought, with the colony's help.</chronicle>
+        <effects>
+          <li Class="ColonyCouncil.WorldEffect_Silver"><count>50</count><fromAfar>true</fromAfar><requires>lent</requires></li>
+          <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>2</amount></li>
+        </effects>
+        <helped>true</helped>
+      </li>
+      <li>
+        <key>thin</key>
+        <titles>
+          <li>A thin year at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>The fields at {PLACE} came up thin, and {FACTION} face a lean year.</li>
+          <li>[lent] The fields at {PLACE} came up thin. {FACTION} have sent {COUNT} silver for the seed the colony lent, all it was worth and no more.</li>
+        </texts>
+        <chronicle>The fields at {PLACE} came up thin after the drought.</chronicle>
+      </li>
+    </endings>
+    <theirs>
+      <li>[their:herders] The herding folk are trading their thinnest beasts for seed at {PLACE}.</li>
+      <li>[their:traders] The road league is selling seed at {PLACE}, at a price nobody likes.</li>
+    </theirs>
+    <theirEnds>
+      <li>[their:herders] The herding folk are grazing the stubble at {PLACE}.</li>
+      <li>[their:traders] The road league has been paid for its seed, every coin of it.</li>
+    </theirEnds>
+  </ColonyCouncil.WorldSituationDef>
+
+  <!-- ===================== R8C-W4. The herds lost to the winter ===================== -->
+
+  <ColonyCouncil.WorldSituationDef>
+    <defName>Rimfolk_WS_WinterKill</defName>
+    <label>the herds lost to the winter</label>
+    <workerClass>ColonyCouncil.SituationWorker_R8CWinterKill</workerClass>
+    <weight>1</weight>
+    <earliestDay>20</earliestDay>
+    <cooldownDays>200</cooldownDays>
+    <durationDays>10~14</durationDays>
+    <seasons><li>Spring</li><li>Summer</li></seasons>
+    <kind>winterkill</kind>
+    <bad>true</bad>
+    <prosperity>-2</prosperity>
+    <after>
+      <li>Council_WS_HardWinter</li>
+    </after>
+    <afterDays>1~90</afterDays>
+    <faction>
+      <friendly>true</friendly>
+    </faction>
+    <names>
+      <li>[theirTribal] the empty grazing</li>
+      <li>[theirMedieval] the winter-kill at {PLACE}</li>
+      <li>[theirIndustrial] the {PLACE} stock losses</li>
+      <li>[theirSpacer] the {PLACE} herd collapse</li>
+    </names>
+    <titles>
+      <li>{NAME}</li>
+      <li>The herds of {PLACE} after the winter</li>
+    </titles>
+    <texts>
+      <li>[theirTribal] {TALE} is over, and the herds of {FACTION} came out of it thin. Whole flocks died in the snow around {PLACE}, and the herders are walking the region looking for young stock to start again. They call it {NAME}.</li>
+      <li>[theirMedieval] {FACTION} write that {TALE} killed half the beasts around {PLACE}: the sheep under the drifts, the cattle in the barns when the fodder ran out. The herders are going from farm to farm to buy breeding stock. They call it {NAME}.</li>
+      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: after {TALE}, the ranches around {PLACE} lost most of their stock, and the stockmen are buying young animals across the region at good prices.</li>
+      <li>[theirSpacer] {FACTION} report that {TALE} killed most of the herds around {PLACE} when the shelters lost power. Their stock managers are buying breeding animals from anyone who can spare them.</li>
+    </texts>
+    <summaries>
+      <li>{FACTION}'s herders may come to the gate to buy a pair of the colony's animals, or ask for hay for the beasts they have left.</li>
+    </summaries>
+    <beats>
+      <li>
+        <key>buyers</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>herders</what><count>2~3</count><ages>18~55</ages><pack>true</pack><hours>4~6</hours></li>
+        </effects>
+        <day>1~4</day>
+        <titles>
+          <li>Herders at the gate</li>
+        </titles>
+        <texts>
+          <li>Herders of {FACTION} have come to the gate from {PLACE} with empty halters over their shoulders. They lost most of their beasts in the winter, {X_nameDef} says, and they are looking for hay to keep the rest alive until the grass comes.</li>
+          <li>[stock] Herders of {FACTION} have come to the gate from {PLACE} with empty halters over their shoulders. {X_nameDef} has seen the colony's {THING}, and offers {COUNT} silver for a pair of them to breed from. Hay for the beasts they have left would help too.</li>
+          <li>[stock,theirLowtech] Herders of {FACTION} have walked from {PLACE} with ropes and a hungry dog. {X_nameDef} asks to buy two of the colony's {THING} for {COUNT} silver, to start the herd again, or for some hay.</li>
+          <li>[stock,theirHightech] Stockmen of {FACTION} have come to the gate with a list of what {PLACE} lost. {X_nameDef} offers {COUNT} silver for a breeding pair of the colony's {THING}, or asks for hay.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Sell them two of the colony's {THING} ({COUNT} silver)</label>
+            <outcome>Two of the colony's {THING} are led out to {X_nameDef} at the gate, and the herders pay for them and lead them away to {PLACE}.</outcome>
+            <showIf><li>stock</li></showIf>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_R8CStock" />
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>4</amount></li>
+            </effects>
+            <flags><li>sold</li></flags>
+            <help>2</help>
+            <deed>sold breeding stock to the herders of {PLACE}</deed>
+          </li>
+          <li>
+            <label>Hay for the beasts they have left (60)</label>
+            <outcome>Sixty bundles of hay are carried out to {X_nameDef} at the gate, for the beasts left alive at {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>hay for the herds of {PLACE}</label><what>Hay</what><count>60</count><steward>false</steward></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>3</amount></li>
+            </effects>
+            <flags><li>hay</li></flags>
+            <help>1</help>
+            <deed>sent hay to the herds of {PLACE}</deed>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>The colony needs its beasts and its hay</label>
+            <outcome>{X_nameDef} nods, and the herders go on to the next settlement with their empty halters.</outcome>
+          </li>
+        </options>
+      </li>
+    </beats>
+    <endings>
+      <li>
+        <key>rebuilt</key>
+        <minHelp>1</minHelp>
+        <chance>0.85</chance>
+        <titles>
+          <li>The herds of {PLACE} grow again</li>
+        </titles>
+        <texts>
+          <li>The grass came back at {PLACE}, and {FACTION}'s herds are growing again. They say the colony was among those who helped them through the spring.</li>
+          <li>[sold] The herds of {PLACE} are growing again, and {FACTION} write that the first young of the pair they bought from the colony were born healthy.</li>
+        </texts>
+        <chronicle>The herds of {PLACE} grew again after the winter, with the colony's help.</chronicle>
+        <effects>
+          <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>2</amount><requires>sold</requires></li>
+        </effects>
+        <helped>true</helped>
+      </li>
+      <li>
+        <key>slow</key>
+        <titles>
+          <li>{NAME}</li>
+        </titles>
+        <texts>
+          <li>The herds of {PLACE} are slow to come back, and {FACTION} say it will be years before they are what they were.</li>
+        </texts>
+        <chronicle>The herds of {PLACE} were slow to come back after the winter.</chronicle>
+      </li>
+    </endings>
+    <theirs>
+      <li>[their:herders] The herding folk at {PLACE} are counting the bones on the high pastures.</li>
+      <li>[their:tamers] The tamers of {PLACE} are catching wild beasts to make up the herds.</li>
+    </theirs>
+    <theirEnds>
+      <li>[their:herders] The herding folk have driven what is left of their flocks back up to the high pastures.</li>
+      <li>[their:tamers] The tamers of {PLACE} have broken in a dozen wild beasts for the herds.</li>
+    </theirEnds>
+  </ColonyCouncil.WorldSituationDef>
+
+  <!-- ===================== R8C-W5. The cold hearths ===================== -->
+
+  <ColonyCouncil.WorldSituationDef>
+    <defName>Rimfolk_WS_ColdHearths</defName>
+    <label>the cold hearths</label>
+    <workerClass>ColonyCouncil.SituationWorker_R8CHearths</workerClass>
+    <weight>0.45</weight>
+    <earliestDay>30</earliestDay>
+    <cooldownDays>240</cooldownDays>
+    <durationDays>8~12</durationDays>
+    <seasons><li>Winter</li><li>PermanentWinter</li></seasons>
+    <kind>hearths</kind>
+    <bad>true</bad>
+    <prosperity>-3</prosperity>
+    <faction>
+      <friendly>true</friendly>
+      <maxDistance>40</maxDistance>
+    </faction>
+    <names>
+      <li>[theirTribal] the dead fires of {PLACE}</li>
+      <li>[theirMedieval] the cold hearths of {PLACE}</li>
+      <li>[theirIndustrial] the {PLACE} fuel famine</li>
+      <li>[theirSpacer] the {PLACE} heating failure</li>
+    </names>
+    <titles>
+      <li>{NAME}</li>
+      <li>No fire at {PLACE}</li>
+    </titles>
+    <texts>
+      <li>[theirTribal] A thaw flooded the peat and dung stores of {FACTION} at {PLACE}, and then the frost came back and froze them solid. The camp has nothing dry to burn, and its people are huddled together under every hide they own. They call it {NAME}.</li>
+      <li>[theirMedieval] {FACTION} write that a fire in the woodyard at {PLACE} burned the whole winter's store in a night. The town is cutting green wood that will not burn, and the old and the young are suffering worst. They call it {NAME}.</li>
+      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the coal train is snowed in on the line to {PLACE}, and the town's furnaces are going out one by one. Schools are closed and families are burning their furniture.</li>
+      <li>[theirSpacer] {FACTION} report that the heating plant at {PLACE} has failed in the cold, and their technicians are short of hands to bring it back up. Families are gathered in the few rooms that still have power.</li>
+    </texts>
+    <summaries>
+      <li>A runner of {FACTION} may come to the gate to ask for wood or for the colony's builder, and some of their old and young may ask for a warm corner for a couple of nights.</li>
+    </summaries>
+    <beats>
+      <li>
+        <key>ask</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>runner</what><ages>16~45</ages><pack>true</pack><hours>3~5</hours></li>
+        </effects>
+        <day>1~3</day>
+        <skill>Construction</skill>
+        <titles>
+          <li>Help for {NAME}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef} of {FACTION} has come to the gate from {PLACE} with frost in {X_possessive} eyebrows. They need dry wood, {X_pronoun} says, as much as the colony can send, or someone who can help put things right, like {A_nameDef}.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has come from {PLACE} with an empty sledge behind {X_objective}. {X_pronoun} asks for dry logs to load it with, or for {A_nameDef} to come and help them build a store the water can't reach.</li>
+          <li>[theirHightech] {X_nameDef}, a technician of {FACTION}, has come to the gate from {PLACE}. They need fuel to keep a few rooms warm while the plant is down, {X_pronoun} says, or a skilled pair of hands like {A_nameDef}'s for the repairs.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Send sixty logs for their fires</label>
+            <outcome>Sixty logs are carried out to {X_nameDef} at the gate, to go back with {X_objective} to {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>wood for the fires of {PLACE}</label><what>wood</what><count>60</count><steward>false</steward></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>4</amount></li>
+            </effects>
+            <flags><li>wood</li></flags>
+            <help>1</help>
+            <deed>sent wood to the cold hearths of {PLACE}</deed>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Send {A_nameDef} to help put it right</label>
+            <outcome>{A_nameDef} sets out for {PLACE} with {A_possessive} tools, to help {FACTION} put things right.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Away">
+                <days>2</days>
+                <effects>
+                  <li Class="ColonyCouncil.WorldEffect_Learn"><skill>Construction</skill><xp>700</xp></li>
+                  <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>5</amount></li>
+                </effects>
+                <home>
+                  <li>{A_nameDef} is back from {PLACE}. {A_pronoun} worked two days with {FACTION}'s people, and the fires there are lit again.</li>
+                  <li>[theirHightech] {A_nameDef} is back from {PLACE}, where {A_pronoun} helped the technicians bring the heating plant back up.</li>
+                </home>
+              </li>
+            </effects>
+            <flags><li>mended</li></flags>
+            <help>2</help>
+            <deed>sent {A_nameDef} to help with {NAME}</deed>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>The colony needs its wood</label>
+            <outcome>{X_nameDef} nods and goes on through the snow to the next settlement.</outcome>
+          </li>
+        </options>
+      </li>
+      <li>
+        <key>old</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>elders</what><count>3~4</count><children>1</children><ages>58~80</ages><hours>3~5</hours></li>
+        </effects>
+        <day>2~5</day>
+        <titles>
+          <li>A warm corner</li>
+        </titles>
+        <texts>
+          <li>A few of the old people of {FACTION} have come to the gate with a child wrapped up between them. {X_nameDef} asks whether they might sleep in a warm corner of the colony for a couple of nights, until the fires at {PLACE} are lit again.</li>
+          <li>[theirLowtech] {X_nameDef} and a few more of the old of {FACTION} have walked from {PLACE} through the snow with a small child. They ask for a corner by a fire for two nights.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Take them in for two nights</label>
+            <outcome>{X_nameDef} and the others are shown to a warm corner indoors, where they will stay two nights.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.VisitEffect_Stay"><nights>2</nights><inside>true</inside></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>5</amount></li>
+            </effects>
+            <flags><li>sheltered</li></flags>
+            <help>2</help>
+            <deed>took in the old and young of {PLACE} in {NAME}</deed>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>A hot meal each before they go back</label>
+            <outcome>Meals are carried out to {X_nameDef} and the others at the gate, and they eat before they go back to {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>meals for the old of {PLACE}</label><what>meals</what><count>3</count><steward>false</steward><eat>true</eat></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>2</amount></li>
+            </effects>
+            <flags><li>fed</li></flags>
+            <help>1</help>
+            <deed>fed the old of {PLACE} in {NAME}</deed>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} nods, and the old people turn back through the snow with the child.</outcome>
+          </li>
+        </options>
+      </li>
+    </beats>
+    <endings>
+      <li>
+        <key>warm</key>
+        <minHelp>1</minHelp>
+        <chance>0.85</chance>
+        <titles>
+          <li>Fires lit again at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>The fires at {PLACE} are lit again, and {FACTION} say the colony was among those who helped them through it.</li>
+          <li>[sheltered] The fires at {PLACE} are lit again, and the old people the colony took in have gone home and told the whole town about it.</li>
+          <li>[theirIndustrial] The coal train has reached {PLACE}, and the furnaces are lit again.</li>
+        </texts>
+        <chronicle>The fires of {PLACE} were lit again, with the colony's help.</chronicle>
+        <helped>true</helped>
+      </li>
+      <li>
+        <key>hard</key>
+        <titles>
+          <li>{NAME}</li>
+        </titles>
+        <texts>
+          <li>The cold at {PLACE} lasted until the thaw. {FACTION} came through it, but their old suffered badly.</li>
+        </texts>
+        <chronicle>{PLACE} went without fire until the thaw.</chronicle>
+      </li>
+    </endings>
+    <theirs>
+      <li>[their:healers] The healers at {PLACE} have moved the sick into one room around the last fire.</li>
+      <li>[their:pilgrims] The pilgrims at {PLACE} have opened their hostel to everyone, and burn their benches to keep it warm.</li>
+    </theirs>
+    <theirEnds>
+      <li>[their:healers] The healers at {PLACE} lost fewer than they feared.</li>
+      <li>[their:pilgrims] The pilgrims at {PLACE} are making new benches.</li>
+    </theirEnds>
+  </ColonyCouncil.WorldSituationDef>
+
+  <!-- ===================== R8C-W6. The forest in fruit ===================== -->
+
+  <ColonyCouncil.WorldSituationDef>
+    <defName>Rimfolk_WS_Fruiting</defName>
+    <label>the forest in fruit</label>
+    <workerClass>ColonyCouncil.SituationWorker_R8CFruiting</workerClass>
+    <weight>0.45</weight>
+    <earliestDay>20</earliestDay>
+    <cooldownDays>240</cooldownDays>
+    <durationDays>8~12</durationDays>
+    <kind>fruiting</kind>
+    <prosperity>3</prosperity>
+    <faction>
+      <friendly>true</friendly>
+    </faction>
+    <names>
+      <li>[theirTribal] the fruit moon</li>
+      <li>[theirMedieval] the forest's bounty</li>
+      <li>[theirIndustrial] the bumper fruit season</li>
+      <li>[theirSpacer] the forest mast event</li>
+    </names>
+    <titles>
+      <li>{NAME}</li>
+      <li>The forest in fruit</li>
+    </titles>
+    <texts>
+      <li>[theirTribal] Every few years the forest's trees all fruit at once, and this is one of those years. The camps of {FACTION} have gone out with baskets for {NAME}, and the forest's animals are feeding on what falls, down to the edge of every clearing.</li>
+      <li>[theirMedieval] {FACTION} write that the forest round {PLACE} has fruited all at once, as it does only every few years. The whole town is out gathering for {NAME}, and the animals of the forest are bold with the plenty.</li>
+      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the forest round {PLACE} is so heavy with fruit that the pickers can't keep up, and the canneries are working through the night.</li>
+      <li>[theirSpacer] {FACTION} report that the forest round {PLACE} has fruited all at once, which happens every few years. Their survey teams are recording it, and their gatherers are selling the surplus to anyone nearby.</li>
+    </texts>
+    <summaries>
+      <li>The forest's animals may come onto the colony's land to feed, and {FACTION}'s gatherers may offer fruit at the gate or take someone picking with them.</li>
+    </summaries>
+    <beats>
+      <li>
+        <key>beasts</key>
+        <effects>
+          <li Class="ColonyCouncil.WorldEffect_R8CForestBeasts" />
+        </effects>
+        <day>1~3</day>
+        <message>true</message>
+      </li>
+      <li>
+        <key>pickers</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>gatherer</what><count>1~2</count><ages>16~50</ages><pack>true</pack><hours>3~5</hours></li>
+        </effects>
+        <day>2~5</day>
+        <skill>Plants</skill>
+        <count>50~70</count>
+        <titles>
+          <li>Fruit from {NAME}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef} of {FACTION} has come to the gate with baskets of fruit and berries, more than the town can eat or dry. The colony can have sixty for {COUNT} silver, {X_pronoun} says, or send someone like {A_nameDef} to pick with them for a couple of days and bring a share home.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has walked out of the trees with a beast loaded with baskets. Sixty of berries and fruit for {COUNT} silver, {X_pronoun} says, or {A_nameDef} can come and pick with them and carry a share home.</li>
+          <li>[theirHightech] {X_nameDef}, a gatherer of {FACTION}, has come to the gate with crates of fruit. Sixty for {COUNT} silver, {X_pronoun} offers, or {A_nameDef} could join their pickers for two days.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Buy sixty of their fruit and berries ({COUNT} silver)</label>
+            <outcome>{X_nameDef} is paid at the gate and sets the baskets down there.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Pay"><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Spawn"><thing>RawBerries</thing><count>60</count><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>1</amount></li>
+            </effects>
+            <flags><li>bought</li></flags>
+            <help>1</help>
+            <deed>bought fruit from {NAME}</deed>
+          </li>
+          <li>
+            <label>Send {A_nameDef} to pick with them</label>
+            <outcome>{A_nameDef} sets out into the forest with {FACTION}'s gatherers and an empty basket.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Away">
+                <days>2</days>
+                <effects>
+                  <li Class="ColonyCouncil.WorldEffect_Learn"><skill>Plants</skill><xp>700</xp></li>
+                  <li Class="ColonyCouncil.DilemmaEffect_Spawn"><thing>RawBerries</thing><count>40</count></li>
+                  <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>3</amount></li>
+                </effects>
+                <home>
+                  <li>{A_nameDef} is back from the forest with a full basket and scratched arms. {A_pronoun} picked for two days beside {FACTION}'s gatherers, and knows which trees to climb now.</li>
+                </home>
+              </li>
+            </effects>
+            <flags><li>picked</li></flags>
+            <help>2</help>
+            <deed>sent {A_nameDef} to pick with the gatherers of {PLACE}</deed>
+          </li>
+          <li>
+            <label>Not now</label>
+            <outcome>{X_nameDef} shoulders the baskets and goes back into the trees.</outcome>
+          </li>
+        </options>
+      </li>
+    </beats>
+    <endings>
+      <li>
+        <key>plenty</key>
+        <chance>0.8</chance>
+        <titles>
+          <li>{NAME} brought in</li>
+        </titles>
+        <texts>
+          <li>{FACTION} have brought in all they could of {NAME}, and what they could not use fresh is dried and stored at {PLACE} for the lean months.</li>
+          <li>[picked] {FACTION} have brought in {NAME}, and they say the colony's picker climbed higher than any of theirs.</li>
+        </texts>
+        <chronicle>{FACTION} brought in {NAME}.</chronicle>
+        <helped>true</helped>
+      </li>
+      <li>
+        <key>rotted</key>
+        <titles>
+          <li>{NAME} spoils</li>
+        </titles>
+        <texts>
+          <li>The rains came early, and much of {NAME} rotted on the ground before {FACTION} could bring it in.</li>
+        </texts>
+        <chronicle>Much of {NAME} rotted in the rains.</chronicle>
+      </li>
+    </endings>
+    <theirs>
+      <li>[their:grovekeepers] The grovekeepers say the forest is giving back what the last dry year took.</li>
+      <li>[their:hunters] The hunters of {PLACE} say the animals are fat and careless this season.</li>
+    </theirs>
+    <theirEnds>
+      <li>[their:grovekeepers] The grovekeepers have planted the stones of the best fruit along the forest's edge.</li>
+      <li>[their:hunters] The hunters of {PLACE} have had their best season in years.</li>
+    </theirEnds>
+  </ColonyCouncil.WorldSituationDef>
+
+</Defs>

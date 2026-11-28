@@ -117,7 +117,9 @@ namespace ColonyCouncil
             // The content round's third part (Rimfolk_CampKinds_Round3.xml).
             "them:camp:RainCallers", "them:camp:Dyers", "them:camp:WitchFinders", "them:camp:RagPickers", "them:camp:Gamblers", "them:camp:Kennel",
             // The content round's fourth part (Rimfolk_CampKinds_Round4.xml).
-            "them:camp:Woodcarvers", "them:camp:FireWatchers", "them:camp:Wildfowlers", "them:camp:SnowCarvers", "them:camp:Cheesemakers", "them:camp:InstrumentMakers"
+            "them:camp:Woodcarvers", "them:camp:FireWatchers", "them:camp:Wildfowlers", "them:camp:SnowCarvers", "them:camp:Cheesemakers", "them:camp:InstrumentMakers",
+            // The content round's eighth part (Rimfolk_Round8_Camps.xml).
+            "them:camp:Mahouts", "them:camp:WellDiggers", "them:camp:SnowCrew", "them:camp:Seiners", "them:camp:Breakers"
         };
 
         /// <summary>The tag for one of a camp of this kind: them:camp: and the kind's defName without its Council_Camp_ or Rimfolk_Camp_ ("them:camp:SaltCaravan").</summary>
