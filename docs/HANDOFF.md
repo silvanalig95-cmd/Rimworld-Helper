@@ -992,6 +992,19 @@ most sense." So, in this order, three builds at a time:
   item). No save came with the zip, so `inSave` is blank until the next build with one. poolcheck unchanged (ok 1087,
   not found 45 in code, as before). `Collect-ModCode.ps1` now also takes the continuation, RWoM Core, RWoM
   Integrations and JecsLite, for the review below.
+- **To do when the player asks (28 November 2026; being looked into, then a proposal): PokéWorld's wild Pokémon and
+  taming.** The player: "What I'm also noticing about the Pokemon mod, and maybe that's also why I just don't really like
+  it too much, it's just always base evolution and very weak Pokemon ever appearing. I've never seen like a really
+  impressive one or a last stage evolution one. Is this bugging out? How does this work? Can we change this to be the
+  full variety, even like legendaries occasionally? And also why I don't like the Pokemon mod too much is because of the
+  catching mechanics. I think I should also be able to tame them in addition to catching. And taming should be difficult
+  according to the Pokemon, but should also be an alternative way to make them join you." Known so far (PokéWorld
+  Updated [1.6] [ALPHA], `themoonitself.pokeworld`, 3540803945): 898 species, each with a rarity 1 to 10 (90 at 10, the
+  legendaries), a wild level range and a wildness (Charmander 3, 5 to 12, 0.3; Charizard 7, 36 to 42, 0.7; Mewtwo 10, 70,
+  1.0); none lists wild biomes in its defs; its spawner picks from the land's wild animals, whose lists its code fills
+  with 753 (no legendary, fossil, baby or "Particular" one; 0.135.0's review); legendaries come by its quest sites
+  (`Sites/Parts/Legendary.xml`). Asked the player to run `Tools/Collect-Mods.ps1` (PokéWorld's DLL, patches and settings)
+  to read how rarity weighs the picks and how taming is kept off, before proposing.
 - **Done (28 November 2026, 0.334.0; the player, with a screenshot of an alpaca: "the animal images are always a bit
   above the ui"): the large portrait stands on the pane where its tab row is empty.** The game lays the inspect pane's
   tab buttons from its right edge leftward (72 each); an animal's four leave the row's left empty, and the portrait stood
