@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The newcomers' spoken lines (Source/ColonyCouncil/Nature/NewcomerArrivals.cs, StrangeTree.cs). One sentence each, said
+    over the speaker's head.
+    Rimfolk_Newc_Pool_Said: the one of the colony nearest a newcomer when it comes ([plants:warm] and the like, {THING} the
+    plant; [animals:warm] and the like, {THING} the animals), the finder of a tree not of this land ([tree:found], {THING}
+    the tree), someone on what "some say" it means ([somesay:tree]), and the one who tends it or plants its seed ([tend],
+    [seeds]).
+    Rimfolk_Newc_Pool_Gods: a believer's word (NewcomerGods), {GOD} by the name they call the god: new plants or a tree from
+    far away taken for Hollin's doing ([plants], [tree]), new animals for Bellwether's ([animals]). Nothing says it was the
+    god's doing; only what the speaker believes.
+  -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Newc_Pool_Said</defName>
+    <lines>
+      <plain>
+        <li>[plants:warm] That {THING} grows in warmer country, and I've never seen it here before.</li>
+        <li>[plants:warm] The warm years must have brought that {THING} here from warmer country.</li>
+        <li>[plants:cold] That {THING} is a plant of colder country, and now it's growing here.</li>
+        <li>[plants:cold] The cold years have let that {THING} take root on our land.</li>
+        <li>[plants:wet] That {THING} usually needs a lot more rain than we get.</li>
+        <li>[plants:wet] With all the wet weather, that {THING} has started growing here.</li>
+        <li>[plants:dry] That {THING} is a dry-country plant, so the dry years must have brought it.</li>
+        <li>[plants:dry] I've only ever seen that {THING} where the ground is parched.</li>
+        <li>[animals:warm] Those {THING} come from warmer country, and I've never seen them out here.</li>
+        <li>[animals:warm] The warm years have drawn those {THING} onto our land.</li>
+        <li>[animals:cold] Those {THING} are from colder country, so the cold must have driven them here.</li>
+        <li>[animals:cold] I've only heard of those {THING} in the cold lands, and now they're here.</li>
+        <li>[animals:wet] Those {THING} like wet country, and we've had plenty of rain lately.</li>
+        <li>[animals:wet] The wet years have brought those {THING} onto the land.</li>
+        <li>[animals:dry] Those {THING} come from dry country, so the land here must suit them now.</li>
+        <li>[animals:dry] With the dry years, those {THING} have started coming here.</li>
+        <li>[tree:found] Nobody planted that {THING}, and nothing like it grows on this land.</li>
+        <li>[tree:found] That {THING} doesn't belong on this land, so how did it get here?</li>
+        <li>[somesay:tree] Some say a tree from far away means a change is coming.</li>
+        <li>[somesay:tree] Some people would call that tree a sign, but I'd just like to know how it got here.</li>
+        <li>[tend] There, it has room to grow now.</li>
+        <li>[tend] Plenty of water and no weeds round it, that should help.</li>
+        <li>[seeds] These seeds should take, the ground here is good.</li>
+        <li>[seeds] If these grow, we'll have a few of them close to home.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Newc_Pool_Gods</defName>
+    <lines>
+      <plain>
+        <li>[plants] {GOD} has sent new plants to the land, and we should be glad of them.</li>
+        <li>[plants] These new plants are {GOD}'s gift, I'm sure of it.</li>
+        <li>[animals] {GOD} has sent new animals to us, and we should treat them well.</li>
+        <li>[animals] Those animals came because {GOD} led them here.</li>
+        <li>[tree] {GOD} planted that tree, there's no other way it could have got here.</li>
+        <li>[tree] That tree is {GOD}'s doing, and we should leave it be.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

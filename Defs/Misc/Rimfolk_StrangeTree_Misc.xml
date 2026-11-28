@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A tree not of this land (Source/ColonyCouncil/Nature/StrangeTreeCouncil.cs): the council's tending of it, and its seed gathered and planted by the colony's ground. -->
+  <JobDef>
+    <defName>Rimfolk_StrangeTree_Tend</defName>
+    <driverClass>ColonyCouncil.JobDriver_StrangeTreeTend</driverClass>
+    <reportString>tending the TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_StrangeTree_Seeds</defName>
+    <driverClass>ColonyCouncil.JobDriver_StrangeTreeSeeds</driverClass>
+    <reportString>gathering seed from the TargetA and planting it.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+</Defs>

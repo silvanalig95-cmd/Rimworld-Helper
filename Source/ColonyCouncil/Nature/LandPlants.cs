@@ -83,6 +83,14 @@ namespace ColonyCouncil
                 l.defs[c].Add(d);
                 l.weights[c].Add(w);
             }
+            // Newcomers from other lands that took hold here are the land's own now (Nature/NewcomerArrivals.cs), at a small weight.
+            foreach (var d in NewcomerBook.Settled(map))
+            {
+                int c = ClassOf(d);
+                if (c < 0 || !Wildling(d) || l.defs[c].Contains(d)) continue;
+                l.defs[c].Add(d);
+                l.weights[c].Add(0.2f);
+            }
             byMap[map.uniqueID] = l;
             return l;
         }

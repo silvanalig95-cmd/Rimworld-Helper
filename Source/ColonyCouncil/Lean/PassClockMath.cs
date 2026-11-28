@@ -62,6 +62,8 @@ namespace ColonyCouncil
         RareDefenseLines,
         /// <summary>The ground of each home map: quakes' marks, the rain, a sinkhole, the mountain awake (Sched.RareGround).</summary>
         RareGround,
+        /// <summary>The newcomers on each home map: newcomers from other lands and a tree not of this land (Sched.RareNewcomers).</summary>
+        RareNewcomers,
 
         // Every 250 ticks, only while something waits, in the same order.
         RareRearrange,
@@ -177,6 +179,7 @@ namespace ColonyCouncil
             new PassInfo(Pass.RarePowers, "CC_Clock_Pass_RarePowers", nameof(Sched.RarePowers), R, Sched.RarePowers),
             new PassInfo(Pass.RareDefenseLines, "CC_Clock_Pass_RareDefenseLines", nameof(Sched.RareDefenseLines), R, Sched.RareDefenseLines),
             new PassInfo(Pass.RareGround, "CC_Clock_Pass_RareGround", nameof(Sched.RareGround), R, Sched.RareGround),
+            new PassInfo(Pass.RareNewcomers, "CC_Clock_Pass_RareNewcomers", nameof(Sched.RareNewcomers), R, Sched.RareNewcomers),
 
             new PassInfo(Pass.RareRearrange, "CC_Clock_Pass_RareRearrange", nameof(Sched.RareRearrange), R, Sched.RareRearrange, true),
             new PassInfo(Pass.RareTriage, "CC_Clock_Pass_RareTriage", nameof(Sched.RareTriage), R, Sched.RareTriage, true),

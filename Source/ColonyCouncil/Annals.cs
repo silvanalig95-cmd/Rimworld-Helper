@@ -259,6 +259,8 @@ namespace ColonyCouncil
             // The year's weather, from the colony's record of it (Weather/WeatherBook.cs): the calendar year most of it fell in.
             int mid = Find.TickManager.TicksGame - (Find.TickManager.TicksGame - yearStartTick) / 2;
             Para(WeatherBook.Of(map)?.AnnalsLine(GenDate.Year(GenDate.TickGameToAbs(mid), Find.WorldGrid.LongLatOf(map.Tile).x)));
+            // The land's newcomers and its tree not of this land (Nature/NewcomerBook.cs), beside the climate's record.
+            Para(NewcomerBook.Of(map)?.AnnalsLine(GenDate.Year(GenDate.TickGameToAbs(mid), Find.WorldGrid.LongLatOf(map.Tile).x)));
             if (traditionsBroken.Count > 0) Para("CC_Annals_TraditionsBroken".Translate(TextUtil.JoinAnd(traditionsBroken.Distinct().ToList())).Resolve());
 
             // People and their feelings

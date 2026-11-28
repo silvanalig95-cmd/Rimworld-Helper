@@ -533,6 +533,9 @@ namespace ColonyCouncil
             Toggle("landRecovers", "CC_Settings_LandRecovers", "CC_SetNote_LandRecovers");
             Toggle("landSickness", "CC_Settings_LandSickness", "CC_SetNote_LandSickness", "deepHooks");
             Toggle("landWater", "CC_Settings_LandWater", "CC_SetNote_LandWater");
+            // Newcomers from other lands and a tree not of this land (Nature/Newcomer*.cs, StrangeTree*.cs).
+            Toggle("landNewcomers", "CC_Settings_LandNewcomers", "CC_SetNote_LandNewcomers", "deepHooks");
+            Toggle("strangeTrees", "CC_Settings_StrangeTrees", "CC_SetNote_StrangeTrees");
             Section("CC_SetSec_Weather");
             Toggle("dynamicWeather", "CC_Settings_DynamicWeather", "CC_SetNote_DynamicWeather", "deepHooks");
             Toggle("weatherTemperature", "CC_Settings_WeatherTemperature", "CC_SetNote_WeatherTemperature", "deepHooks");

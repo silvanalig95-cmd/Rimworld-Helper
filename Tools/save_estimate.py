@@ -1527,6 +1527,12 @@ MODEL = {
     "Nature/LandBook.cs:water": ("fixed", const("Nature/LandMath.cs", "MaxWaterCells", 360), 25, "LandMath.MaxWaterCells: cells the still water left or came over, with what each was, per home map"),
     "Nature/LandBook.cs:worn": ("fixed", const("Nature/LandMath.cs", "MaxWorn", 240), 22, "LandMath.MaxWorn: cells the colony's animals grazed bare, with what each was, per home map"),
     "Nature/LandBook.cs:grazing": ("fixed", const("Nature/LandMath.cs", "MaxBlocks", 12), 15, "LandMath.MaxBlocks: the grazing blocks watched, per home map"),
+    # The land's newcomers (Nature/NewcomerBook.cs, per home map): the waves waiting, the kinds watched, the record's lines for
+    # the annals; each capped in NewcomerMath. The tree not of this land is one reference and a few values.
+    "Nature/NewcomerBook.cs:waves": ("fixed", const("Nature/NewcomerMath.cs", "MaxWaves", 3), 30, "NewcomerMath.MaxWaves: newcomers due after a turn of the climate, waiting, per home map"),
+    "Nature/NewcomerBook.cs:kinds": ("fixed", const("Nature/NewcomerMath.cs", "MaxKinds", 16), 50, "NewcomerMath.MaxKinds: the plant and animal kinds come from other lands and watched, per home map"),
+    "Nature/NewcomerBook.cs:notes": ("fixed", const("Nature/NewcomerMath.cs", "MaxNotes", 24), 35,
+                                     "NewcomerMath.MaxNotes: the land's record of its newcomers and its tree not of this land, for the annals, per home map"),
     "Defense/DefenseLines.cs:lines": ("fixed", 4, 300 + C["SpanSide"] * 30 + 8 * 80 + 3 * 40 + C["DefensePlans"] / 2 * 180 + C["DefenseRaids"] * 1100,
                                       "lines the player made (only their clicks), per map; gone with the map"),
     "Defense/DefenseLine.cs:span": ("fixed", C["SpanSide"], 30, "per line: the cells across its gap, 29 at most (counted under lines)"),

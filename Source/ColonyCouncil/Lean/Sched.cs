@@ -186,7 +186,14 @@ namespace ColonyCouncil
         /// (LandMath.PartAt), a few hundred cells at most; nothing on the others, nor with its settings off.
         /// </summary>
         public const int RareLand = 31;
-        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand };
+
+        /// <summary>
+        /// The newcomers on each home map (Nature/NewcomerBook.cs): once a day on a cycle of the map's own, the climate watched, a
+        /// newcomer from another land come, the plants spreading and each kind judged, the chance of a tree not of this land; about
+        /// once an hour (every tenth cycle from it) the tree found and the council's work on it given out. Nothing on the others.
+        /// </summary>
+        public const int RareNewcomers = 79;
+        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand, RareNewcomers };
 
         /// <summary>Passes on the 250-tick cycle that only run while something is waiting (the news of the evening, an answer playing out, the council window's memory).</summary>
         public const int RareNews = 167;

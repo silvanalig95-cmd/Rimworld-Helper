@@ -113,6 +113,11 @@ PLAY = {
     # The living land (Nature/LandCouncil.cs): a sickness of the wild plants marked for cutting, or burned out at its far edge.
     "DilemmaEffect_LandSickCut": "the sick marked",
     "DilemmaEffect_LandSickBurn": "a burn set",
+    # A tree not of this land (Nature/StrangeTreeCouncil.cs): the best grower walks out to tend it, or gathers its seed and
+    # plants young trees by the colony's ground; or it is marked to be chopped.
+    "DilemmaEffect_StrangeTreeTend": "the tree tended",
+    "DilemmaEffect_StrangeTreeSeeds": "its seed planted",
+    "DilemmaEffect_StrangeTreeFell": "the tree marked",
     "DilemmaEffect_TakeUp": "weapon taken up",
     "DilemmaEffect_NewMaster": "new master",
     # A herd crossing the land (Happenings/Workers_Variety2.cs): grown ones of it marked for the colony's hunters.
