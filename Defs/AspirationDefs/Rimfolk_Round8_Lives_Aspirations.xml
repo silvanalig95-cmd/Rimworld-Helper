@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8, the colonists' own lives: three life goals (docs/content-round-8-lives.md, G1 to G3), for the skills
+    the life goals had least of: mining (one goal before, a count of cells dug), cooking (one, a count of meals) and
+    fighting hand to hand (one, for a master). All on the skill worker there is, so reaching one marks the skill
+    (GoalRewardMath.SkillFor: it never slips and comes a little faster). Each can be sparked by one of the round's stories
+    or moments. Life goals, so the flavour style.
+  -->
+
+  <!-- ===================== G1. A miner's eye ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R8L_Asp_MinersEye</defName>
+    <label>a miner's eye</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Mining</skill>
+    <level>10</level>
+    <gain>3</gain>
+    <weight>0.7</weight>
+    <goal>learn to read the rock the way the old miners did</goal>
+    <deed>learned to read the rock</deed>
+    <sparks><li>thought:Rimfolk_R8L_Arc_SeamOut</li><li>thought:Rimfolk_R8L_RockFace</li></sparks>
+    <who><passion>Mining</passion></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R8L_Arc_SeamOut] That seam was luck, mostly. I want to find the next one because I knew where to look.</li>
+        <li>[spark:Rimfolk_R8L_RockFace] Digging beside someone who knows the rock showed me how much I don't. I'm going to {GOAL}.</li>
+        <li>Most people see a wall of stone. I want to look at it and know where it'll crack and where the good stuff is.</li>
+        <li>I'm going to {GOAL}. Where it's soft, where it's hard, where it hides things.</li>
+        <li>[tribal] The old ones could tell flint from a pebble by the sound it made. I want to learn that.</li>
+        <li>[spacer] A good miner doesn't need a scanner. I'm going to be that kind of miner.</li>
+      </plain>
+      <warm><li>I'd like to be the one the others ask when they want to know where to dig.</li></warm>
+      <blunt><li>Going to learn the rock. Properly.</li></blunt>
+      <cheerful><li>I'm going to know this mountain better than it knows itself.</li></cheerful>
+      <gloomy><li>Every time I dig, I'm guessing. I'd like to stop guessing.</li></gloomy>
+      <cold><li>A miner who can read rock wastes less time and finds more. I will become one.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I can look at the rock face now and tell where it'll give and where it hides something. I learned the rock.</li>
+        <li>People come and ask me where to dig. I usually know.</li>
+      </plain>
+      <warm><li>The others trust me to choose where we dig now. I won't let them down.</li></warm>
+      <blunt><li>I know the rock now.</li></blunt>
+      <cheerful><li>The mountain and I understand each other. It still hides things, but not from me.</li></cheerful>
+      <cold><li>My reading of the rock is reliable now. The work goes faster for it.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+  <!-- ===================== G2. The cook they talk about ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R8L_Asp_TalkedAboutCook</defName>
+    <label>the cook they talk about</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Cooking</skill>
+    <level>10</level>
+    <gain>3</gain>
+    <weight>0.7</weight>
+    <goal>become the cook the others talk about at supper</goal>
+    <deed>became the cook the others talk about</deed>
+    <sparks><li>thought:Rimfolk_R8L_Arc_DishServed</li></sparks>
+    <who><passion>Cooking</passion></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R8L_Arc_DishServed] Everyone asked for my dish from home again. I want every supper to be like that one.</li>
+        <li>Food here is something to get through. I want it to be something people look forward to.</li>
+        <li>I'm going to {GOAL}. Not for the meals being filling. For the meals being good.</li>
+        <li>[tribal] The best cook in the band was the most welcome at every fire. I want to be that cook.</li>
+        <li>[medieval] In a good house the cook is spoken of at every table. I want to be spoken of.</li>
+        <li>[spacer] We ate out of packets for years. I want to give people meals they remember.</li>
+      </plain>
+      <warm><li>I'd like everyone here to have one thing to look forward to every day, and I'd like it to be supper.</li></warm>
+      <blunt><li>Going to cook properly. Well.</li></blunt>
+      <cheerful><li>I'm going to make supper the best part of everyone's day. Starting tonight.</li></cheerful>
+      <gloomy><li>Nobody says anything about the food. That means it isn't good enough yet.</li></gloomy>
+      <cold><li>Good food keeps people working and content. I will learn to make it.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>Somebody said at supper they'd stayed here this long for the food. They were only half joking.</li>
+        <li>People come into the kitchen to ask what's for supper now. I'm the cook they talk about.</li>
+      </plain>
+      <warm><li>Every supper the table goes quiet for the first bite. That's all I wanted.</li></warm>
+      <blunt><li>They talk about my cooking. Good.</li></blunt>
+      <cheerful><li>I've been told my stew could end a feud. I'd like to try that sometime.</li></cheerful>
+      <cold><li>My meals are good and people know it. The goal is met.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+  <!-- ===================== G3. Able to hold my own (a young one) ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R8L_Asp_HoldMyOwn</defName>
+    <label>able to hold my own</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Melee</skill>
+    <level>8</level>
+    <gain>3</gain>
+    <weight>0.7</weight>
+    <goal>be able to hold my own in a fight up close</goal>
+    <deed>learned to hold their own in a fight up close</deed>
+    <sparks><li>battle</li><li>thought:Rimfolk_R8L_Arc_Sparred</li></sparks>
+    <forbiddenBy><li>NoViolence</li></forbiddenBy>
+    <who><minAge>13</minAge><maxAge>19</maxAge><canFight>true</canFight></who>
+    <chosen>
+      <plain>
+        <li>[spark:battle] In the last fight I stood at the back and couldn't do anything. Next time I want to be useful.</li>
+        <li>[spark:Rimfolk_R8L_Arc_Sparred] I watched two of the grown-ups spar in the evening. I want to be able to do that.</li>
+        <li>Everyone treats me like I need looking after in a fight. I'm going to {GOAL}.</li>
+        <li>I'm not a child any more. If someone comes over the wall, I want to be able to stand my ground.</li>
+        <li>[tribal] In my people a young one wasn't counted grown until they could wrestle an adult to a draw.</li>
+        <li>[spacer] Guns jam and power cells die. I want to know what to do when that happens.</li>
+      </plain>
+      <warm><li>I want to be able to protect the people here, the way they've protected me.</li></warm>
+      <blunt><li>Going to learn to fight. Up close.</li></blunt>
+      <cheerful><li>One day I'll beat somebody grown in a fair bout. Then they'll stop calling me kid.</li></cheerful>
+      <gloomy><li>I'm the one they'd have to drag out of a fight. I don't want to be that.</li></gloomy>
+      <cold><li>Everyone here should be able to defend themselves. I can't yet. I'll change that.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I held my own in a bout with one of the grown-ups today. Nobody's calling me kid now.</li>
+        <li>If it comes to a fight now, I can stand with the others.</li>
+      </plain>
+      <warm><li>I can look after people now, not just be looked after.</li></warm>
+      <blunt><li>I can fight. Up close.</li></blunt>
+      <cheerful><li>I'm not the one at the back any more. I'm the one at the front, being sensible about it.</li></cheerful>
+      <cold><li>I can defend myself and others. That was the point.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+</Defs>

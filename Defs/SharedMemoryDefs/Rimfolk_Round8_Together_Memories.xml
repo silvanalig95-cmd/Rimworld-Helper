@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What the eighth round's moments leave between two of the colony's people (docs/content-round-8-lives.md, R1 to R3), each
+    given by its social event (Defs/SocialEventDefs/Rimfolk_Round8_Together_SocialEvents.xml, R5TMemoryEffect) to the two
+    who were there, and talked over in Defs/FlavorPoolDefs/Rimfolk_Round8_Together_Talk_Memories.xml. {LABEL} says when it
+    was: "the hunt in the summer of 5503", "the rock face in the autumn of 5504", "the storm in the spring of 5503".
+  -->
+
+  <ColonyCouncil.SharedMemoryDef>
+    <defName>Rimfolk_R8L_Mem_Hunt</defName>
+    <label>back from the hunt</label>
+    <text>came home together from {LABEL}</text>
+    <weight>0.9</weight>
+    <fadeDays>120</fadeDays>
+    <valence>1</valence>
+  </ColonyCouncil.SharedMemoryDef>
+
+  <ColonyCouncil.SharedMemoryDef>
+    <defName>Rimfolk_R8L_Mem_RockFace</defName>
+    <label>the rock face</label>
+    <text>worked {LABEL} side by side</text>
+    <weight>0.9</weight>
+    <fadeDays>120</fadeDays>
+    <valence>1</valence>
+  </ColonyCouncil.SharedMemoryDef>
+
+  <ColonyCouncil.SharedMemoryDef>
+    <defName>Rimfolk_R8L_Mem_Storm</defName>
+    <label>the storm</label>
+    <text>sat out {LABEL} together</text>
+    <weight>1</weight>
+    <fadeDays>150</fadeDays>
+    <valence>1</valence>
+  </ColonyCouncil.SharedMemoryDef>
+
+</Defs>

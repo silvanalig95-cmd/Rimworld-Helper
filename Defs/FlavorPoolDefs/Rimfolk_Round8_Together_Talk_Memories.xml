@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Talking over what the eighth round's moments leave between two of the colony's people
+    (Defs/SharedMemoryDefs/Rimfolk_Round8_Together_Memories.xml): per memory, the opening, the reply and the close, in every
+    voice. {LABEL} is what it was: "the hunt in the summer of 5503", "the rock face in the autumn of 5504", "the storm in the
+    spring of 5503". [first]: the first time it comes up. Plain words, one sentence each, said aloud.
+  -->
+
+  <!-- ===================== Back from the hunt ===================== -->
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R8L_TL_Hunt_Open</defName>
+    <memory>Rimfolk_R8L_Mem_Hunt</memory>
+    <turn>Open</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Do you remember {LABEL}, {OTHER}?</li>
+        <li>I was thinking about {LABEL} the other day.</li>
+        <li>That was a long walk home after {LABEL}.</li>
+        <li>[first] I never said thanks for helping me home after {LABEL}.</li>
+        <li>[winter] Cold days like this make me think of {LABEL}.</li>
+        <li>[summer] It was hot like this on {LABEL}.</li>
+        <li>[lowtech] My shoulders still remember the carry after {LABEL}.</li>
+        <li>[!lowtech] I cleaned the rifle for an hour after {LABEL}.</li>
+      </plain>
+      <warm>
+        <li>I liked having you beside me on the way home from {LABEL}.</li>
+        <li>That was a good day, {LABEL}.</li>
+      </warm>
+      <blunt>
+        <li>That was a heavy load after {LABEL}.</li>
+        <li>We ate well after {LABEL}.</li>
+      </blunt>
+      <cheerful>
+        <li>You asked me about {LABEL} all the way home.</li>
+        <li>I still tell people about {LABEL}.</li>
+      </cheerful>
+      <gloomy>
+        <li>I nearly came back empty-handed from {LABEL}.</li>
+        <li>My feet hurt for days after {LABEL}.</li>
+      </gloomy>
+      <cold>
+        <li>That was an efficient day, {LABEL}.</li>
+        <li>The meat from {LABEL} lasted a week.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R8L_TL_Hunt_Reply</defName>
+    <memory>Rimfolk_R8L_Mem_Hunt</memory>
+    <turn>Reply</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>I remember, you told the whole story twice.</li>
+        <li>You looked worn out, so I took half the load.</li>
+        <li>It was a good kill, and a good walk.</li>
+        <li>[first] You don't need to thank me, I was glad to help.</li>
+        <li>I wanted to hear how it went.</li>
+        <li>I still don't know how you found it.</li>
+      </plain>
+      <warm>
+        <li>It was good to walk back with you.</li>
+        <li>I'd carry it again any day.</li>
+      </warm>
+      <blunt>
+        <li>It was heavy, I remember that.</li>
+        <li>Good hunt.</li>
+      </blunt>
+      <cheerful>
+        <li>And you made it sound much harder than it was.</li>
+        <li>We should both go out next time.</li>
+      </cheerful>
+      <gloomy>
+        <li>I was worried you wouldn't come back before dark.</li>
+        <li>I got blood on my good shirt.</li>
+      </gloomy>
+      <cold>
+        <li>You should have taken a shorter way back.</li>
+        <li>The carry took longer than the hunt.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R8L_TL_Hunt_Close</defName>
+    <memory>Rimfolk_R8L_Mem_Hunt</memory>
+    <turn>Close</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Next time I'll come out with you.</li>
+        <li>Here's to the next good hunt.</li>
+        <li>I'll meet you at the edge of the fields again.</li>
+        <li>Well, the stores won't fill themselves.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <!-- ===================== The rock face ===================== -->
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R8L_TL_RockFace_Open</defName>
+    <memory>Rimfolk_R8L_Mem_RockFace</memory>
+    <turn>Open</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Do you remember {LABEL}, {OTHER}?</li>
+        <li>I was thinking about {LABEL} today.</li>
+        <li>We cleared a lot of stone at {LABEL}.</li>
+        <li>[first] I never told you how much I learned at {LABEL}.</li>
+        <li>[winter] It's warmer in the rock than out here, like at {LABEL}.</li>
+        <li>[summer] It was cool in the rock at {LABEL}, I miss that today.</li>
+        <li>[lowtech] My hands still have the blisters from {LABEL}.</li>
+        <li>[!lowtech] I can still hear the noise of {LABEL}.</li>
+      </plain>
+      <warm>
+        <li>I liked working beside you at {LABEL}.</li>
+        <li>That was a good few days, {LABEL}.</li>
+      </warm>
+      <blunt>
+        <li>That was hard work, {LABEL}.</li>
+        <li>We dug well at {LABEL}.</li>
+      </blunt>
+      <cheerful>
+        <li>We should dig together again, like at {LABEL}.</li>
+        <li>I still laugh about the noise you made at {LABEL}.</li>
+      </cheerful>
+      <gloomy>
+        <li>I was sure the roof would come down at {LABEL}.</li>
+        <li>My back has never been the same since {LABEL}.</li>
+      </gloomy>
+      <cold>
+        <li>We moved a lot of rock at {LABEL}.</li>
+        <li>That cut at {LABEL} was cleaner than most.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R8L_TL_RockFace_Reply</defName>
+    <memory>Rimfolk_R8L_Mem_RockFace</memory>
+    <turn>Reply</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>I remember, the dust got everywhere.</li>
+        <li>We kept a good rhythm going.</li>
+        <li>It was hard work, but we got through it.</li>
+        <li>[first] I learned from you too.</li>
+        <li>I still think about that strange stone we found.</li>
+        <li>You did most of the heavy work.</li>
+      </plain>
+      <warm>
+        <li>It was good to have you at the face with me.</li>
+        <li>I'd work beside you again any day.</li>
+      </warm>
+      <blunt>
+        <li>Dusty work, but good.</li>
+        <li>We did all right.</li>
+      </blunt>
+      <cheerful>
+        <li>And the rock never stood a chance.</li>
+        <li>We make a good pair at the face.</li>
+      </cheerful>
+      <gloomy>
+        <li>I coughed for a week afterwards.</li>
+        <li>I hope we don't have to dig that deep again.</li>
+      </gloomy>
+      <cold>
+        <li>We could have cut it faster.</li>
+        <li>The stone there was good.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R8L_TL_RockFace_Close</defName>
+    <memory>Rimfolk_R8L_Mem_RockFace</memory>
+    <turn>Close</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Let's take the next rock face together.</li>
+        <li>Here's to good stone and dry tunnels.</li>
+        <li>Same face, same two of us, next time.</li>
+        <li>Well, that rock won't move itself.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <!-- ===================== The storm ===================== -->
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R8L_TL_Storm_Open</defName>
+    <memory>Rimfolk_R8L_Mem_Storm</memory>
+    <turn>Open</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Do you remember {LABEL}, {OTHER}?</li>
+        <li>I was thinking about {LABEL} last night.</li>
+        <li>We talked for hours during {LABEL}.</li>
+        <li>[first] I never said how glad I was of the company during {LABEL}.</li>
+        <li>[rain] This rain reminds me of {LABEL}.</li>
+        <li>[evening] It was an evening like this during {LABEL}.</li>
+        <li>[lowtech] The fire nearly went out during {LABEL}.</li>
+        <li>[!lowtech] The lights flickered all through {LABEL}.</li>
+      </plain>
+      <warm>
+        <li>I'm glad we sat out {LABEL} together.</li>
+        <li>That was a good evening, in the end, {LABEL}.</li>
+      </warm>
+      <blunt>
+        <li>That was a loud one, {LABEL}.</li>
+        <li>We stayed dry through {LABEL}.</li>
+      </blunt>
+      <cheerful>
+        <li>You jumped at every thunderclap during {LABEL}.</li>
+        <li>I still laugh about the things we said during {LABEL}.</li>
+      </cheerful>
+      <gloomy>
+        <li>I thought the roof would go during {LABEL}.</li>
+        <li>I couldn't sleep for hours after {LABEL}.</li>
+      </gloomy>
+      <cold>
+        <li>That was the worst weather of the year, {LABEL}.</li>
+        <li>The roof held well during {LABEL}.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R8L_TL_Storm_Reply</defName>
+    <memory>Rimfolk_R8L_Mem_Storm</memory>
+    <turn>Reply</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>I remember, we counted the seconds after every flash.</li>
+        <li>We talked about everything that night.</li>
+        <li>It was loud, but it was a good evening.</li>
+        <li>[first] I was glad of yours too.</li>
+        <li>I've never heard thunder like it.</li>
+        <li>You told me the best stories while it raged.</li>
+      </plain>
+      <warm>
+        <li>It wasn't so bad with you there.</li>
+        <li>I'd sit out a storm with you any time.</li>
+      </warm>
+      <blunt>
+        <li>Loud storm.</li>
+        <li>We were fine.</li>
+      </blunt>
+      <cheerful>
+        <li>And you jumped higher than I did.</li>
+        <li>Best evening of the season, in the end.</li>
+      </cheerful>
+      <gloomy>
+        <li>I still don't like storms.</li>
+        <li>I was sure something would catch fire.</li>
+      </gloomy>
+      <cold>
+        <li>The building held, which was the main thing.</li>
+        <li>It passed quicker than I expected.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R8L_TL_Storm_Close</defName>
+    <memory>Rimfolk_R8L_Mem_Storm</memory>
+    <turn>Close</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Next storm, we sit it out together again.</li>
+        <li>Here's to dry roofs and good company.</li>
+        <li>I'll save you a seat for the next one.</li>
+        <li>Well, let's hope the next one is quieter.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+</Defs>

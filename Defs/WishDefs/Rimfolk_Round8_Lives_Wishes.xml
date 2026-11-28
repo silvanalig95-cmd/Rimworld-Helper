@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8, the colonists' own lives: five wishes (docs/content-round-8-lives.md, W1 to W5), for what the wishes
+    had least of: the summer and the autumn, the colony's lands and waters, the living land's newcomers, and the skills with
+    the fewest wishes (cooking for the winter, building, doctoring). Workers in Source/ColonyCouncil/Arcs/Round8Lives.cs
+    (R8LWishWorker_*); their moods in Defs/ThoughtDefs/Rimfolk_Round8_Lives_Thoughts.xml; the reasons and the promises'
+    messages in Languages/English/Keyed/Rimfolk_Round8_Lives.xml (CC_R8L_*). A promise sets something going that the player
+    sees: an afternoon at the water, a walk out to the new animals, a bill at the stove, a work party of repairs, wild herbs
+    marked for harvest. None comes on its own (no triggers): each takes a share of the wish roll. Wishes, so the flavour style.
+  -->
+
+  <!-- ===================== W1. A day at the water ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R8L_Wish_Water</defName>
+    <label>an afternoon at the water</label>
+    <description>A hot summer day, and there's shallow water not far from the colony: the shore, a lake, a river. Someone would like an afternoon down there with whoever can be spared.</description>
+    <workerClass>ColonyCouncil.R8LWishWorker_Water</workerClass>
+    <category>Comfort</category>
+    <weight>0.9</weight>
+    <expiryDays>5</expiryDays>
+    <cooldownDays>30</cooldownDays>
+    <grantedThought>Rimfolk_R8L_Granted_Water</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Fun</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} spends an afternoon at the water. Promised, whoever is free goes down to the shallow water near the colony with {FOR_objective} in the afternoon and stays a while.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>It's too hot to think. Could we go down to the water for an afternoon?</li>
+        <li>The water's right there and nobody's been near it all summer. An afternoon would do us all good.</li>
+        <li>I'd like to stand in cold water up to my knees for an hour. That's all I want.</li>
+        <li>[tribal] My people went down to the water on the hottest days, all of us together. Let's do the same.</li>
+        <li>[medieval] In the heat the whole village used to go down to the river after the noon meal. I miss it.</li>
+        <li>[industrial] Where I grew up we'd go to the lake on a day like this. I'd like to do that here.</li>
+        <li>[spacer] I spent years on ships where water came in rations. There's a whole shore of it out there.</li>
+      </plain>
+      <warm><li>Everyone's been working hard in this heat. An afternoon at the water would be good for all of us.</li></warm>
+      <blunt><li>Too hot. Water's close. Let's go.</li></blunt>
+      <cheerful><li>Splashing, mud, someone falling in who didn't mean to. A perfect afternoon.</li></cheerful>
+      <gloomy><li>If I have to work through another afternoon like this one I'll melt. The water's right there.</li></gloomy>
+      <cold><li>An hour in cool water would bring our temperatures down and our work back up.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>We spent the afternoon in the water. I feel like a different person.</li>
+        <li>An afternoon at the water, and everyone came back smiling.</li>
+      </plain>
+      <warm><li>It was good to see everyone laughing in the shallows. Thank you for letting us go.</li></warm>
+      <blunt><li>Cooled off. Good afternoon.</li></blunt>
+      <cheerful><li>Three people fell in, and only one of them meant to. Best day of the summer.</li></cheerful>
+      <cold><li>We rested in the water and came back cooler. It was time well spent.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>Summer's going and we never went down to the water.</li></plain>
+      <gloomy><li>The water was right there all summer. We just watched it.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W2. To see the newcomers ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R8L_Wish_Newcomers</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a look at the {SUBJECT}</label>
+    <description>Animals that don't belong to this land have come onto it from somewhere else, and one of them is in sight. Someone who loves animals, or just wants to know, would like to go and watch them a while.</description>
+    <workerClass>ColonyCouncil.R8LWishWorker_Newcomers</workerClass>
+    <category>Comfort</category>
+    <weight>1</weight>
+    <expiryDays>6</expiryDays>
+    <cooldownDays>40</cooldownDays>
+    <grantedThought>Rimfolk_R8L_Granted_Newcomers</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.05</objectionChance>
+    <talkInteraction>Council_Talk_Animals</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} walks out to where the {SUBJECT} are and watches them a while. Promised, {FOR_pronoun} goes out to them by day.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>There are {SUBJECT} out on the land. I've never seen them here before. Could I go out and look?</li>
+        <li>Somebody saw {SUBJECT} near the trees. They don't belong here, so where did they come from?</li>
+        <li>I'd like to watch the {SUBJECT} for an hour, to see how they get on in a land that isn't theirs.</li>
+        <li>[tribal] New animals walking our land. The old ones would want to know what it means. I'd like to go and see.</li>
+        <li>[spacer] A species that isn't native to this region, moving in on its own. I'd like to get a closer look.</li>
+      </plain>
+      <warm><li>They must be a long way from home. I'd like to go and see how they're managing.</li></warm>
+      <blunt><li>New animals out there. Want to see them.</li></blunt>
+      <cheerful><li>There are {SUBJECT} on our land, and I have to go and look before they wander off.</li></cheerful>
+      <gloomy><li>If animals are moving in from other lands, something's changing. I want to see it for myself.</li></gloomy>
+      <cold><li>Newcomer animals tell us how the land is changing. They should be watched.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>I watched the {SUBJECT} for an hour. They're settling in better than I'd have thought.</li>
+        <li>I went out to the {SUBJECT}. I know how they move and what they eat now.</li>
+      </plain>
+      <warm><li>They let me get quite close in the end. Thank you for the time.</li></warm>
+      <blunt><li>Saw them. Interesting.</li></blunt>
+      <cheerful><li>One of them looked right at me. I'm calling that a friendship.</li></cheerful>
+      <cold><li>I observed them closely. I understand their habits now.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>I never did go and look at the {SUBJECT}.</li></plain>
+      <gloomy><li>Something new comes onto our land and nobody has time to look at it.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W3. Meat put up for the winter ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R8L_Wish_Preserve</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>{THINGBARE} put up for the winter</label>
+    <description>It's autumn, winter is coming, and there's a lot of raw meat in the stores that won't keep. A cook would like some of it made into food that lasts through the cold months.</description>
+    <workerClass>ColonyCouncil.R8LWishWorker_Preserve</workerClass>
+    <category>Safety</category>
+    <weight>1</weight>
+    <expiryDays>8</expiryDays>
+    <cooldownDays>40</cooldownDays>
+    <grantedThought>Rimfolk_R8L_Granted_Preserve</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.05</objectionChance>
+    <talkInteraction>Council_Talk_Food</talkInteraction>
+    <fulfilledWhen>{TARGET} more {THINGBARE} in store. Promised, a bill for it is set at the bench, for whoever cooks.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>There's more meat in the stores than we can eat before it turns. Let me put some of it up as {THINGBARE}.</li>
+        <li>Winter's coming. Fresh meat won't last it, but {THINGBARE} will.</li>
+        <li>I've seen a winter where the meat ran out before the snow did. Let's make {THINGBARE} while we have the meat.</li>
+        <li>[tribal] The old ones dried meat in the autumn so nobody starved in the dark months. We should do the same.</li>
+        <li>[medieval] Every household where I come from salted and smoked its meat before winter. It's common sense.</li>
+        <li>[spacer] Fresh protein spoils. Stored protein doesn't. Let's make the change before the cold.</li>
+      </plain>
+      <warm><li>I want to know everyone here will eat this winter. Let me put the meat up.</li></warm>
+      <blunt><li>Too much meat, winter coming. Make {THINGBARE}.</li></blunt>
+      <cheerful><li>A whole cellar of {THINGBARE} for the winter. I can already smell it.</li></cheerful>
+      <gloomy><li>If we let this meat rot now, we'll remember it in the middle of winter.</li></gloomy>
+      <cold><li>Meat that keeps is worth more than meat that doesn't. We should convert it now.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>The {THINGBARE} is made and stored. Whatever the winter does, we'll eat.</li>
+        <li>I put the meat up, and the stores look ready for the cold now.</li>
+      </plain>
+      <warm><li>Nobody here will go hungry this winter. That's worth a few days at the stove.</li></warm>
+      <blunt><li>Meat's put up. Good.</li></blunt>
+      <cheerful><li>Shelves of {THINGBARE}. I keep going down just to look at them.</li></cheerful>
+      <cold><li>The meat is preserved. It will keep through the winter.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>The meat's still sitting there, going off. We'll miss it come winter.</li></plain>
+      <gloomy><li>I asked. Now we'll see who's hungry in midwinter.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W4. Mended before the cold ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R8L_Wish_Mend</defName>
+    <label>the colony mended before the cold</label>
+    <description>It's autumn, winter is coming, and some of the colony's walls, doors and furniture are damaged. A builder would like them mended, and the roofs patched, before the snow comes.</description>
+    <workerClass>ColonyCouncil.R8LWishWorker_Mend</workerClass>
+    <category>Safety</category>
+    <weight>0.9</weight>
+    <expiryDays>8</expiryDays>
+    <cooldownDays>40</cooldownDays>
+    <grantedThought>Rimfolk_R8L_Granted_Mend</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.05</objectionChance>
+    <talkInteraction>Council_Talk_Safety</talkInteraction>
+    <fulfilledWhen>Two in three of the {TARGET} damaged buildings are mended. Promised, a few of the colony's builders go round them, mending what's damaged and patching the roofs.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>Half the walls have cracks in them and the cold's coming. Let's mend them while it's still dry.</li>
+        <li>A wall that's damaged now will be a wall that falls in a storm. I'd like to go round and fix them all.</li>
+        <li>I counted {TARGET} things that need mending. I'd like them done before the first snow.</li>
+        <li>[tribal] The old ones mended every lodge before the winter came. Wind finds every gap.</li>
+        <li>[medieval] Before winter, every roof is checked and every wall pointed. That's how a village gets through.</li>
+        <li>[spacer] Hull breaches first, comfort second. Let's seal everything before it gets cold.</li>
+      </plain>
+      <warm><li>I want everyone warm and dry this winter. That means fixing what's broken now.</li></warm>
+      <blunt><li>Things are broken. Winter's coming. Fix them.</li></blunt>
+      <cheerful><li>A few days of hammering and the whole colony will be snug for the winter.</li></cheerful>
+      <gloomy><li>If we leave it, the first storm will find every crack. I've seen it happen.</li></gloomy>
+      <cold><li>Repairs cost less now than after the cold has done its damage.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>The walls are mended and the roofs are patched. Let winter come.</li>
+        <li>We went round everything that was broken. The colony's sound again.</li>
+      </plain>
+      <warm><li>Everyone will sleep warmer for those days of work. Thank you.</li></warm>
+      <blunt><li>Mended. Ready for winter.</li></blunt>
+      <cheerful><li>Not a draught anywhere. I checked every door myself.</li></cheerful>
+      <cold><li>The repairs are done. The buildings will hold through the winter.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>Nothing got mended. I hope the winter's gentle.</li></plain>
+      <gloomy><li>I can hear the wind coming through the walls already.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W5. Wild herbs gathered ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R8L_Wish_Herbs</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the {SUBJECT} gathered</label>
+    <description>Wild plants that make medicine are growing ripe out on the colony's land, away from its fields. Someone who doctors would like them gathered before they go to waste.</description>
+    <workerClass>ColonyCouncil.R8LWishWorker_Herbs</workerClass>
+    <category>Health</category>
+    <weight>1</weight>
+    <expiryDays>7</expiryDays>
+    <cooldownDays>30</cooldownDays>
+    <grantedThought>Rimfolk_R8L_Granted_Herbs</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.05</objectionChance>
+    <talkInteraction>Council_Talk_Body</talkInteraction>
+    <fulfilledWhen>Seven in ten of the {TARGET} ripe {SUBJECT} are gathered. Promised, they're marked for harvest, and the colony's people bring them in.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>There's {SUBJECT} growing ripe out past the fields. It would be a shame to let it go to waste.</li>
+        <li>I saw {TARGET} plants of {SUBJECT} out there today, all ready to pick. That's medicine for free.</li>
+        <li>We'll want medicine before the year's out. The land is offering it to us right now.</li>
+        <li>[tribal] The healers of my people knew every plant on the land. The {SUBJECT} out there is ready, and we should take it.</li>
+        <li>[spacer] There's a perfectly good medical resource growing wild out there. Let's collect it.</li>
+      </plain>
+      <warm><li>Somebody here is going to need that medicine one day. Let's gather it while we can.</li></warm>
+      <blunt><li>The {SUBJECT} is ripe. Pick it.</li></blunt>
+      <cheerful><li>A whole patch of {SUBJECT}, just growing there for anyone. Let's go and get it.</li></cheerful>
+      <gloomy><li>Leave it and the animals will eat it, and then we'll wish we hadn't.</li></gloomy>
+      <cold><li>The plants are ripe and cost nothing but the walk. We should harvest them.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>The {SUBJECT} is in. We've medicine put by that we didn't have yesterday.</li>
+        <li>We gathered the {SUBJECT}. I feel better knowing it's there.</li>
+      </plain>
+      <warm><li>Thank you. That medicine is going to help somebody one day.</li></warm>
+      <blunt><li>Herbs are in. Good.</li></blunt>
+      <cheerful><li>Free medicine, and a walk in the sun to get it. A good day.</li></cheerful>
+      <cold><li>The harvest is in. The medicine stock is better for it.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>The {SUBJECT} is still out there. Someone else will have it.</li></plain>
+      <gloomy><li>Medicine growing on our doorstep, and nobody had time to pick it.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+</Defs>

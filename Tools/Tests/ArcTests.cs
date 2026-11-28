@@ -164,7 +164,10 @@ public static class ArcTests
         // (after the episode, or a week near breaking).
         "helped", "kept", "seated", "chaplain", "back", "home", "better", "episode", "week",
         // The colony's own stories (LifeVariety/ColonyStories.cs): a custom let pass, a promise let lapse.
-        "letpass", "lapsed"
+        "letpass", "lapsed",
+        // The ages a line may be written for (Flavor.AddEraTags, every story line's tags), as content round 8's stories carry
+        // them (Arcs/Round8Lives.cs), and its sparring partners' bout that landed for real.
+        "tribal", "medieval", "industrial", "spacer", "lowtech", "blow"
     };
 
     private static readonly Regex LowerStart = new Regex(@"(^(\[[^\]]*\]\s*)?|[.!?]\s+)\{[A-Z]+_(pronoun|possessive|objective|definite|indefinite)\}");

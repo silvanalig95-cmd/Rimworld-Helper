@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8, the colonists' own lives: three ambitions (docs/content-round-8-lives.md, A1 to A3), for the skills
+    the ambitions had least of: mining (three before), fighting hand to hand (four) and handling animals (four). One counts
+    the game's own record while it runs (Goal_Record: cells mined), one the colony's fighters (Goal_SkillDepth: two who can
+    hold their own up close), one the colony's handlers (R8LGoal_Handlers in Source/ColonyCouncil/Arcs/Round8Lives.cs: two
+    who handle animals well, pitched only with a herd of three or more). Each shows its scene on the map when reached and
+    keeps its day on the calendar. Pitch lines may be tagged; achieved lines can't. Ambitions, so the flavour style.
+  -->
+
+  <!-- ===================== A1. Into the rock ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R8L_Amb_IntoTheRock</defName>
+    <label>into the rock</label>
+    <description>Four hundred cells of rock dug out by the colony's people while the project runs: new rooms cut into the hill, ore brought out, the way cleared. Only for a colony where someone mines.</description>
+    <days>30</days>
+    <weight>0.9</weight>
+    <relevantCategories><li>Work</li><li>Shelter</li></relevantCategories>
+    <proposerSkills><li>Mining</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.Goal_Record">
+        <record>CellsMined</record>
+        <count>400</count>
+        <needsWork>Mining</needsWork>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>The rock round us is the best wall we'll ever have, and the best store. Let's dig into it properly.</li>
+        <li>Four hundred cells of rock dug out in a month. New rooms, new ore, and a lot of sore arms.</li>
+        <li>[winter] Rooms dug into the rock stay warm in winter. We should have more of them.</li>
+        <li>[summer] It's cool inside the rock when it's baking outside. Let's cut ourselves some space in there.</li>
+        <li>[tribal] My people lived in the hills, in rooms the rock gave them. Let's ask the rock for more.</li>
+        <li>[spacer] Underground means shielded. Let's put some of the colony where the weather can't reach it.</li>
+      </plain>
+      <warm><li>Everyone could have a cool, quiet room in the rock if we put the work in.</li></warm>
+      <blunt><li>More digging. Four hundred cells. One month.</li></blunt>
+      <cheerful><li>Picks, shovels and a whole hill to play with. I can't wait.</li></cheerful>
+      <gloomy><li>Raiders can't burn rock. The more of us that lives inside it, the better.</li></gloomy>
+      <cold><li>Rock-cut rooms cost labour but no materials, and they last. It is a sound project.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Four hundred cells of rock dug out. The colony goes further into the hill than ever.</li></plain>
+      <warm><li>Everyone took a turn at the rock face. I'm proud of every cell of it.</li></warm>
+      <cheerful><li>We've dug a whole new colony into the hill. Well, a good part of one.</li></cheerful>
+      <gloomy><li>It's done. My arms will remember it longer than I will.</li></gloomy>
+      <cold><li>The digging is finished. The colony has more room and more ore.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.DilemmaEffect_Feast"><label>the diggers' supper</label><hours>17~21</hours><duration>2~2.5</duration></li>
+    </achievedEffects>
+    <dayLabel>the day the colony dug into the rock</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+  <!-- ===================== A2. Ready hands ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R8L_Amb_ReadyHands</defName>
+    <label>ready hands</label>
+    <description>Two of the colony's grown people able to hold their own in a fight up close (Melee 6 or more), so that when a fight comes to the doorway somebody can meet it. Practice at a dummy, sparring, and fights all teach it.</description>
+    <days>30</days>
+    <weight>0.9</weight>
+    <relevantCategories><li>Defense</li></relevantCategories>
+    <proposerSkills><li>Melee</li></proposerSkills>
+    <forbiddenBy><li>NoViolence</li></forbiddenBy>
+    <goals>
+      <li Class="ColonyCouncil.Goal_SkillDepth">
+        <skill>Melee</skill>
+        <count>2</count>
+        <level>6</level>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>If raiders ever get inside the walls, there's hardly anyone here who could meet them up close. Let's change that.</li>
+        <li>Two of us who can fight hand to hand. That's all I ask, and it could save the rest.</li>
+        <li>[afterraid] We nearly lost people at the door. I want two of us ready the next time.</li>
+        <li>[tribal] Every band needs some who can fight with spear and club when the enemy is close. We have too few.</li>
+        <li>[medieval] A village keeps a few who know the sword and the staff. We should have ours.</li>
+        <li>[spacer] Guns run dry. Somebody has to be able to hold a corridor with a knife.</li>
+      </plain>
+      <warm><li>I want the people here to be safe even when the fight gets close.</li></warm>
+      <blunt><li>Two fighters, up close. Train them.</li></blunt>
+      <cheerful><li>A month of practice bouts. I'll bring the bandages.</li></cheerful>
+      <gloomy><li>Sooner or later something will get through the door. Someone should be ready for it.</li></gloomy>
+      <cold><li>A colony that can only shoot is helpless once the enemy is close. We need two who can fight there.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Two of us can hold our own in a fight up close now. The doorway is safer for it.</li></plain>
+      <warm><li>We trained hard, and nobody got badly hurt doing it. I'm proud of that.</li></warm>
+      <cheerful><li>Ready hands! Two pairs, and getting better every evening.</li></cheerful>
+      <gloomy><li>We're ready now. I hope we never need it.</li></gloomy>
+      <cold><li>Two capable close fighters. The colony's defence is sounder.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup to the ready hands</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day the colony had ready hands</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+  <!-- ===================== A3. Hands for the herd ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R8L_Amb_Handlers</defName>
+    <label>hands for the herd</label>
+    <description>Two of the colony's grown people good with animals (Animals 6 or more), so the herd is fed, trained, milked and shorn by people who know how. Proposed only for a colony with three animals or more of its own.</description>
+    <days>30</days>
+    <weight>0.9</weight>
+    <relevantCategories><li>Food</li><li>Work</li></relevantCategories>
+    <proposerSkills><li>Animals</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.R8LGoal_Handlers">
+        <skill>Animals</skill>
+        <count>2</count>
+        <level>6</level>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>We've a herd now, and only one of us who really knows how to handle it. That's one fall from trouble.</li>
+        <li>Two of us who can handle the animals properly. They'd be calmer, and so would we.</li>
+        <li>[spring] The young ones will come this spring. We need more than one pair of hands that know what to do.</li>
+        <li>[winter] Animals in winter need more care, not less. We need someone besides me who can give it.</li>
+        <li>[tribal] My people said a herd belongs to whoever knows it. Let's make sure more of us know ours.</li>
+        <li>[spacer] Livestock management isn't a one-person job. Let's train a second handler.</li>
+      </plain>
+      <warm><li>The animals deserve people who understand them. Let's give them two.</li></warm>
+      <blunt><li>Two animal handlers. Train them.</li></blunt>
+      <cheerful><li>A month of learning which end of the cow kicks. Who's in?</li></cheerful>
+      <gloomy><li>If the one person who handles the herd gets hurt, the animals go wild. I've seen it.</li></gloomy>
+      <cold><li>A trained herd gives more and causes less trouble. We need the handlers for it.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Two of us can handle the herd now. The animals know us, and we know them.</li></plain>
+      <warm><li>The animals are calmer with more of us who understand them. So am I.</li></warm>
+      <cheerful><li>Two handlers and not one bite between them this month. Well, one bite.</li></cheerful>
+      <gloomy><li>The herd is in good hands now. Two pairs of them.</li></gloomy>
+      <cold><li>The herd has two capable handlers. It will be better kept.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>an evening for the herd's keepers</label><spots><li>Outdoors</li><li>Gather</li></spots><hours>17~21</hours><duration>1.5~2</duration></li>
+    </achievedEffects>
+    <dayLabel>the day the herd had two keepers</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+</Defs>
