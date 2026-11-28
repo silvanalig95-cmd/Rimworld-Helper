@@ -885,6 +885,8 @@ namespace ColonyCouncil
             // Dynamic Atmosphere's sky kept out of roofed rooms (Integrations/SkyIndoors.cs): a hook on its drawing.
             Section("CC_SetSec_Mod_DynamicAtmosphere");
             Mod(Toggle("skyIndoorsClear", "CC_Settings_SkyIndoors", "CC_SetNote_SkyIndoors", "deepHooks"), DynamicAtmosphereId);
+            Mod(Choice("skyIndoorsEdge", "CC_Settings_SkyIndoorsEdge", "CC_Settings_SkyIndoorsEdge_Tip", "CC_SkyIndoorsEdge_", "CC_SetNote_SkyIndoorsEdge_",
+                new[] { "Short", "Long", "VeryLong" }, "skyIndoorsClear"), DynamicAtmosphereId);
             // Quiet Wonders' sleeping rooms switched like a lamp (Integrations/QuietWondersLights.cs): a hook on its drawing.
             Section("CC_SetSec_Mod_QuietWonders");
             Mod(Toggle("quietWondersLightSwitch", "CC_Settings_QWLightSwitch", "CC_SetNote_QWLightSwitch", "deepHooks"), QuietWondersId);

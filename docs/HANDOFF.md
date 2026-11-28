@@ -1022,6 +1022,17 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Done (28 November 2026, 0.342.0; the player, with a rainy screenshot at the colony's west wall: "the transition from
+  roofs should be smoothed out quite a bit further, over a longer length"): Dynamic Atmosphere's sky fades over a longer
+  length at a roof.** `Integrations/SkyIndoorsMath.cs`: the fade from half a cell under a roof's edge to 3.5 cells out
+  (setting `skyIndoorsEdge`: Short 1.5 cells as in 0.335.0, Long 4 by default, VeryLong 7), smoothstep-eased, 24 steps of
+  strength (was linear, 8). The distance to the other kind is now a field built once per rebuild (`Field`: the nearest
+  roofed and nearest open cell of each cell by two raster passes, then each sample measured to the squares found for its
+  cell and the eight around it; exact against a full search on random buildings and on the player's map), no longer a
+  search of the cells around each sample; and equal runs in consecutive quarter rows are joined into one piece. On the
+  player's map (275 by 275, 5,586 roofed cells, from their save): the old short fade 27 ms and 13,445 pieces; the new
+  short 12 ms and 2,933, long about 16 to 24 ms and 16,239 pieces (at most 1,228 in one step), very long 20 to 30 ms and
+  25,227. Not seen in the game: the look of the long fade, the draw cost of 24 steps per sky layer. Tests: SkyIndoorsTests.
 - **Done (28 November 2026, 0.341.0; the player's PokéWorld picks "More later stages", "Rare legendary visits", "Easier
   legendary quests", "Tame, hard by rarity", from the entry "PokéWorld's wild Pokémon and taming" below).** Settings under
   PokéWorld (other mods' page), all on: `pokemonLaterStages`, `pokemonLegendVisits`, `pokemonEasierQuests`,

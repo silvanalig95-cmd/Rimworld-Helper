@@ -17,9 +17,10 @@ namespace ColonyCouncil
     /// the same height and with the same texture coordinates as its plane, on a mesh of the open cells' runs, built again at
     /// most twice a second when a roof or the fog changes. Everything else it draws is its own. Found by name; without the
     /// mod, or with a version whose drawing differs, nothing happens and its own drawing stands. The edge is soft (the
-    /// player, the same day: "could the transition from outside roofs to the weather be more smooth?"): the layers fade over
-    /// a cell and a half round each roof's edge, nearly all of it outside, drawn with copies of the mod's own materials at a
-    /// share of their strength (<see cref="SkyIndoorsMath.Pieces"/>).
+    /// player, the same day: "could the transition from outside roofs to the weather be more smooth?", then "smoothed out
+    /// quite a bit further, over a longer length"): the layers fade in from half a cell under each roof's edge to a few cells
+    /// out (the setting skyIndoorsEdge: 1.5, 4 or 7 cells in all; 4 by default), eased, drawn with copies of the mod's own
+    /// materials at a share of their strength in 24 steps (<see cref="SkyIndoorsMath.Pieces"/>).
     /// </summary>
     public static class SkyIndoors
     {
@@ -27,6 +28,9 @@ namespace ColonyCouncil
         public const string ComponentType = "DynamicAtmosphere.MapComponent_Atmosphere", DrawMethod = "DrawQuad", LayerField = "RenderLayer";
 
         public static bool On => ColonyCouncilMod.Settings?.skyIndoorsClear ?? true;
+
+        /// <summary>How long the fade at a roof's edge is (the setting).</summary>
+        public static SkyEdge Edge => ColonyCouncilMod.Settings?.skyIndoorsEdge ?? SkyEdge.Long;
 
         private static MethodInfo target;
         private static bool looked;
@@ -60,6 +64,8 @@ namespace ColonyCouncil
             /// <summary>A mesh for each step of strength (index 1 to Levels; Levels is full strength), null where a step has no piece.</summary>
             public readonly Mesh[] meshes = new Mesh[SkyIndoorsMath.Levels + 1];
             public bool dirty = true, hooked, built;
+            /// <summary>The fade's length it was built with.</summary>
+            public SkyEdge edge;
             public float builtAt = -1000f;
             public Vector3 center;
 
@@ -168,13 +174,14 @@ namespace ColonyCouncil
                 s.hooked = true;
             }
             float now = Time.realtimeSinceStartup;
-            if (!s.built || center != s.center || (s.dirty && (now - s.builtAt >= SkyIndoorsMath.RebuildEvery || now < s.builtAt)))
+            if (!s.built || center != s.center || s.edge != Edge || (s.dirty && (now - s.builtAt >= SkyIndoorsMath.RebuildEvery || now < s.builtAt)))
             {
                 Build(map, center, s);
                 s.built = true;
                 s.builtAt = now;
                 s.dirty = false;
                 s.center = center;
+                s.edge = Edge;
             }
             return s;
         }
@@ -192,7 +199,8 @@ namespace ColonyCouncil
                     int i = idx.CellToIndex(x, z);
                     open[z * w + x] = !roofs.Roofed(i) && !fog.IsFogged(i);
                 }
-            var pieces = SkyIndoorsMath.Pieces(open, w, h);
+            var (fadeIn, fadeOut) = SkyIndoorsMath.Lengths(Edge);
+            var pieces = SkyIndoorsMath.Pieces(open, w, h, fadeIn, fadeOut);
             var byLevel = new List<SkyIndoorsMath.Piece>[SkyIndoorsMath.Levels + 1];
             foreach (var p in pieces)
                 (byLevel[p.level] ??= new List<SkyIndoorsMath.Piece>()).Add(p);

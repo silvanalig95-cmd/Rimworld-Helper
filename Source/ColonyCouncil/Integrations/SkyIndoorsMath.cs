@@ -2,6 +2,14 @@ using System.Collections.Generic;
 
 namespace ColonyCouncil
 {
+    /// <summary>How long the sky's fade at a roof's edge is (the setting skyIndoorsEdge).</summary>
+    public enum SkyEdge
+    {
+        Short,
+        Long,
+        VeryLong
+    }
+
     /// <summary>
     /// The pure part of keeping another mod's sky effects out of roofed rooms (Integrations/SkyIndoors.cs): the open-sky cells
     /// of a map as runs along each row, so a map of a few hundred rooms is drawn with a few hundred quads, and which of
@@ -78,24 +86,31 @@ namespace ColonyCouncil
 
         // ---------------- The soft edge ----------------
         // The player, 28 November 2026, of the line where the sky's layers stop at a roof: "could the transition from outside
-        // roofs to the weather be more smooth? to make it look less noticeable". The layers fade over a cell and a half
-        // round each roof's edge, most of it outside: a third of a cell in under the roof (on its wall, as a rule) and a
-        // cell and a bit out, in quarter cells and eight steps of strength.
+        // roofs to the weather be more smooth? to make it look less noticeable", and after the first soft edge (a cell and a
+        // half): "the transition from roofs should be smoothed out quite a bit further, over a longer length". The layers fade
+        // in from half a cell under a roof's edge to a few cells out (the setting: 1.5, 4 or 7 cells in all), eased at both
+        // ends, in quarter cells and 24 steps of strength.
 
-        /// <summary>How far the fade reaches in under a roof, and out from it, in cells.</summary>
-        public const float FadeIn = 0.35f, FadeOut = 1.15f;
+        /// <summary>How far the fade reaches in under a roof, and out from it, in cells, for each length of the setting.</summary>
+        public static (float fadeIn, float fadeOut) Lengths(SkyEdge edge) =>
+            edge == SkyEdge.Short ? (0.35f, 1.15f) : edge == SkyEdge.VeryLong ? (0.5f, 6.5f) : (0.5f, 3.5f);
 
         /// <summary>The steps of strength (the last, full strength, is the layer as the mod draws it), and the parts a cell is cut into along the fade.</summary>
-        public const int Levels = 8, Sub = 4;
+        public const int Levels = 24, Sub = 4;
 
-        /// <summary>How far round a cell the edge is looked for (cells).</summary>
-        public const int Reach = 2;
+        /// <summary>Eased: slow from nothing and slow into full (smoothstep), so neither end of the fade shows a line.</summary>
+        public static float Ease(float t)
+        {
+            t = t < 0f ? 0f : t > 1f ? 1f : t;
+            return t * t * (3f - 2f * t);
+        }
 
         /// <summary>The layer's strength at a point this far from a roof's edge (out positive, in negative): 0 in under the roof past the fade, 1 out past it.</summary>
-        public static float Fade(float signedDistance)
+        public static float Fade(float signedDistance, float fadeIn, float fadeOut)
         {
-            float f = (signedDistance + FadeIn) / (FadeIn + FadeOut);
-            return f < 0f ? 0f : f > 1f ? 1f : f;
+            float span = fadeIn + fadeOut;
+            if (span <= 0f) return signedDistance >= 0f ? 1f : 0f;
+            return Ease((signedDistance + fadeIn) / span);
         }
 
         /// <summary>The step a strength falls in: 0 not drawn, <see cref="Levels"/> drawn as the mod does.</summary>
@@ -110,29 +125,134 @@ namespace ColonyCouncil
         /// <summary>The step's share of the layer's strength.</summary>
         public static float Share(int level) => level <= 0 ? 0f : level >= Levels ? 1f : (float)level / Levels;
 
-        /// <summary>Open to the sky at a cell; off the map counts as open.</summary>
-        private static bool OpenAt(bool[] open, int w, int h, int x, int z) => x < 0 || z < 0 || x >= w || z >= h || open[z * w + x];
-
         /// <summary>
-        /// How far a point is from the nearest roof's edge: positive in the open (to the nearest roofed cell), negative under
-        /// a roof (to the nearest open cell); <see cref="Reach"/> where none is that near.
+        /// For each cell, the nearest cell where <paramref name="feature"/> is true (its x and z; -1 where there is none), by
+        /// one pass down the map and one up, each cell taking the nearest its neighbours found.
         /// </summary>
-        public static float Signed(bool[] open, int w, int h, float px, float pz)
+        public static void Nearest(bool[] feature, int w, int h, int[] nx, int[] nz)
         {
-            int cx = (int)System.Math.Floor(px), cz = (int)System.Math.Floor(pz);
-            bool here = OpenAt(open, w, h, cx, cz);
-            float best = Reach;
-            for (int dz = -Reach; dz <= Reach; dz++)
-                for (int dx = -Reach; dx <= Reach; dx++)
+            var d = new float[w * h];
+            for (int z = 0; z < h; z++)
+                for (int x = 0; x < w; x++)
                 {
-                    int x = cx + dx, z = cz + dz;
-                    if (OpenAt(open, w, h, x, z) == here) continue;
-                    float ddx = System.Math.Max(System.Math.Max(x - px, 0f), px - (x + 1));
-                    float ddz = System.Math.Max(System.Math.Max(z - pz, 0f), pz - (z + 1));
-                    float d = (float)System.Math.Sqrt(ddx * ddx + ddz * ddz);
-                    if (d < best) best = d;
+                    int i = z * w + x;
+                    if (feature[i])
+                    {
+                        nx[i] = x;
+                        nz[i] = z;
+                        d[i] = 0f;
+                    }
+                    else
+                    {
+                        nx[i] = nz[i] = -1;
+                        d[i] = float.MaxValue;
+                    }
                 }
-            return here ? best : -best;
+            void From(int x, int z, int ax, int az)
+            {
+                if (ax < 0 || az < 0 || ax >= w || az >= h) return;
+                int a = az * w + ax;
+                if (nx[a] < 0) return;
+                int i = z * w + x;
+                float dx = x - nx[a], dz = z - nz[a], dd = dx * dx + dz * dz;
+                if (dd >= d[i]) return;
+                d[i] = dd;
+                nx[i] = nx[a];
+                nz[i] = nz[a];
+            }
+            for (int z = 0; z < h; z++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    From(x, z, x - 1, z);
+                    From(x, z, x - 1, z - 1);
+                    From(x, z, x, z - 1);
+                    From(x, z, x + 1, z - 1);
+                }
+                for (int x = w - 1; x >= 0; x--) From(x, z, x + 1, z);
+            }
+            for (int z = h - 1; z >= 0; z--)
+            {
+                for (int x = w - 1; x >= 0; x--)
+                {
+                    From(x, z, x + 1, z);
+                    From(x, z, x + 1, z + 1);
+                    From(x, z, x, z + 1);
+                    From(x, z, x - 1, z + 1);
+                }
+                for (int x = 0; x < w; x++) From(x, z, x - 1, z);
+            }
+        }
+
+        /// <summary>How far a point is from a cell's square (0 inside it).</summary>
+        private static float ToSquare(float px, float pz, int cx, int cz)
+        {
+            float dx = System.Math.Max(System.Math.Max(cx - px, 0f), px - (cx + 1));
+            float dz = System.Math.Max(System.Math.Max(cz - pz, 0f), pz - (cz + 1));
+            return (float)System.Math.Sqrt(dx * dx + dz * dz);
+        }
+
+        /// <summary>The cells nearest each cell of the other kind: the roofed nearest each cell, and the open nearest each cell.</summary>
+        public sealed class Field
+        {
+            public int w, h;
+            public bool[] open;
+            public int[] rx, rz, ox, oz;
+
+            public Field(bool[] open, int w, int h)
+            {
+                this.open = open;
+                this.w = w;
+                this.h = h;
+                int n = w * h;
+                var roofed = new bool[n];
+                for (int i = 0; i < n; i++) roofed[i] = !open[i];
+                rx = new int[n];
+                rz = new int[n];
+                ox = new int[n];
+                oz = new int[n];
+                Nearest(roofed, w, h, rx, rz);
+                Nearest(open, w, h, ox, oz);
+            }
+
+            /// <summary>
+            /// How far a point is from the nearest roof's edge: positive in the open (to the nearest roofed square), negative
+            /// under a roof (to the nearest open square, or the map's edge, past which counts as open); among the nearest found
+            /// for its cell and the eight around it.
+            /// </summary>
+            public float Signed(float px, float pz)
+            {
+                int cx = System.Math.Min(w - 1, System.Math.Max(0, (int)System.Math.Floor(px)));
+                int cz = System.Math.Min(h - 1, System.Math.Max(0, (int)System.Math.Floor(pz)));
+                bool here = open[cz * w + cx];
+                var fx = here ? rx : ox;
+                var fz = here ? rz : oz;
+                float best = float.MaxValue;
+                for (int dz = -1; dz <= 1; dz++)
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        int ax = cx + dx, az = cz + dz;
+                        if (ax < 0 || az < 0 || ax >= w || az >= h) continue;
+                        int a = az * w + ax;
+                        if (fx[a] < 0) continue;
+                        float dd = ToSquare(px, pz, fx[a], fz[a]);
+                        if (dd < best) best = dd;
+                    }
+                if (!here) best = System.Math.Min(best, System.Math.Min(System.Math.Min(px, w - px), System.Math.Min(pz, h - pz)));
+                return here ? best : -best;
+            }
+
+            /// <summary>A cell's centre is within <paramref name="reach"/> of a cell of the other kind (or, roofed, of the map's edge).</summary>
+            public bool Near(int x, int z, float reach)
+            {
+                int i = z * w + x;
+                float d;
+                if (open[i]) d = rx[i] < 0 ? float.MaxValue : Dist(x, z, rx[i], rz[i]);
+                else d = System.Math.Min(ox[i] < 0 ? float.MaxValue : Dist(x, z, ox[i], oz[i]), System.Math.Min(System.Math.Min(x + 1, w - x), System.Math.Min(z + 1, h - z)));
+                return d <= reach;
+            }
+
+            private static float Dist(int x, int z, int ax, int az) => (float)System.Math.Sqrt((x - ax) * (x - ax) + (z - az) * (z - az));
         }
 
         /// <summary>A rectangle of the map drawn at one step of strength.</summary>
@@ -143,64 +263,71 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// The map cut into the pieces drawn at each step: a row with no roof's edge near as runs of open cells at full
-        /// strength; a row with one, in quarter rows, each a run of quarter cells of one step (equal steps side by side
-        /// joined). Nothing under a roof past the fade.
+        /// The map cut into the pieces drawn at each step, for a fade of <paramref name="fadeIn"/> cells under a roof and
+        /// <paramref name="fadeOut"/> out from it: a row with no roof's edge near as runs of open cells at full strength; a row
+        /// with one, in quarter rows, each a run of quarter cells of one step (equal steps side by side joined, and a run the
+        /// same as the one just above it joined to it). Nothing under a roof past the fade.
         /// </summary>
-        public static List<Piece> Pieces(bool[] open, int width, int height)
+        public static List<Piece> Pieces(bool[] open, int width, int height, float fadeIn, float fadeOut)
         {
             var pieces = new List<Piece>();
             if (open == null || width <= 0 || height <= 0 || open.Length < width * height) return pieces;
-            // Cells near another kind: the open within Reach of a roof, the roofed beside the open.
+            var field = new Field(open, width, height);
+            float reach = System.Math.Max(fadeIn, fadeOut) + 1.5f;
             var near = new bool[width * height];
             var rowNear = new bool[height];
             for (int z = 0; z < height; z++)
                 for (int x = 0; x < width; x++)
-                {
-                    bool o = open[z * width + x];
-                    int r = o ? Reach : 1;
-                    bool found = false;
-                    for (int dz = -r; dz <= r && !found; dz++)
-                        for (int dx = -r; dx <= r && !found; dx++)
-                            if ((dx != 0 || dz != 0) && OpenAt(open, width, height, x + dx, z + dz) != o) found = true;
-                    near[z * width + x] = found;
-                    if (found) rowNear[z] = true;
-                }
+                    if (field.Near(x, z, reach))
+                    {
+                        near[z * width + x] = true;
+                        rowNear[z] = true;
+                    }
+            var above = new Dictionary<long, int>();
+            var here = new Dictionary<long, int>();
+            int subW = width * Sub;
             for (int z = 0; z < height; z++)
             {
-                if (!rowNear[z])
+                int subs = rowNear[z] ? Sub : 1;
+                for (int s = 0; s < subs; s++)
                 {
-                    foreach (var run in Runs(OneRow(open, width, z), width, 1))
-                        pieces.Add(new Piece { x0 = run.x0, x1 = run.x1 + 1, z0 = z, z1 = z + 1, level = Levels });
-                    continue;
-                }
-                for (int s = 0; s < Sub; s++)
-                {
-                    float zc = z + (s + 0.5f) / Sub, z0 = z + (float)s / Sub, z1 = z + (float)(s + 1) / Sub;
+                    float z0 = z + (float)s / subs, z1 = z + (float)(s + 1) / subs, zc = z + (s + 0.5f) / subs;
+                    here.Clear();
                     int runLevel = 0, runStart = 0;
-                    for (int sx = 0; sx <= width * Sub; sx++)
+                    for (int sx = 0; sx <= subW; sx++)
                     {
                         int level = 0;
-                        if (sx < width * Sub)
+                        if (sx < subW)
                         {
-                            int cx = sx / Sub, i = z * width + cx;
-                            level = !near[i] ? (open[i] ? Levels : 0) : Level(Fade(Signed(open, width, height, (sx + 0.5f) / Sub, zc)));
+                            int i = z * width + sx / Sub;
+                            level = !near[i] ? (open[i] ? Levels : 0) : Level(Fade(field.Signed((sx + 0.5f) / Sub, zc), fadeIn, fadeOut));
                         }
                         if (level == runLevel) continue;
-                        if (runLevel > 0) pieces.Add(new Piece { x0 = (float)runStart / Sub, x1 = (float)sx / Sub, z0 = z0, z1 = z1, level = runLevel });
+                        if (runLevel > 0)
+                        {
+                            long key = ((long)runStart << 40) | ((long)sx << 16) | (long)runLevel;
+                            if (above.TryGetValue(key, out int idx) && System.Math.Abs(pieces[idx].z1 - z0) < 1e-4f)
+                            {
+                                var p = pieces[idx];
+                                p.z1 = z1;
+                                pieces[idx] = p;
+                                here[key] = idx;
+                            }
+                            else
+                            {
+                                pieces.Add(new Piece { x0 = (float)runStart / Sub, x1 = (float)sx / Sub, z0 = z0, z1 = z1, level = runLevel });
+                                here[key] = pieces.Count - 1;
+                            }
+                        }
                         runLevel = level;
                         runStart = sx;
                     }
+                    var t = above;
+                    above = here;
+                    here = t;
                 }
             }
             return pieces;
-        }
-
-        private static bool[] OneRow(bool[] open, int width, int z)
-        {
-            var row = new bool[width];
-            System.Array.Copy(open, z * width, row, 0, width);
-            return row;
         }
     }
 }

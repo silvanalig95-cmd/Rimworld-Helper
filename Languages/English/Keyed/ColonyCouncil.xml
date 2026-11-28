@@ -2167,6 +2167,17 @@ Those against it ({WHO}) will trust the council less and resent it more than usu
   <CC_SetNote_FoodAlertMeals>With Food Alert, its days of food count the meals the stores would make, flour and all, with animal feed left out.</CC_SetNote_FoodAlertMeals>
   <CC_Settings_SkyIndoors>Dynamic Atmosphere's clouds and haze stay outdoors</CC_Settings_SkyIndoors>
   <CC_Settings_SkyIndoors_Tip>With Dynamic Atmosphere: its cloud shadows, its haze (with the tint of a heat wave or another condition) and its event tints are drawn only where the sky is open, so roofed rooms keep their own light. Its rain already stays outdoors on its own. Turn off to let it draw them over the whole map as it does by itself.</CC_Settings_SkyIndoors_Tip>
+  <CC_Settings_SkyIndoorsEdge>Fade of the sky at a roof's edge</CC_Settings_SkyIndoorsEdge>
+  <CC_Settings_SkyIndoorsEdge_Tip>How far Dynamic Atmosphere's clouds, haze and tints take to fade out toward a roof. They start half a cell under the roof's edge and reach full strength this far out.</CC_Settings_SkyIndoorsEdge_Tip>
+  <CC_SkyIndoorsEdge_Short>Short</CC_SkyIndoorsEdge_Short>
+  <CC_SkyIndoorsEdge_Short_Tip>A cell and a half: the sky stops close to the walls.</CC_SkyIndoorsEdge_Short_Tip>
+  <CC_SkyIndoorsEdge_Long>Long</CC_SkyIndoorsEdge_Long>
+  <CC_SkyIndoorsEdge_Long_Tip>About four cells: a gentle fade along the walls.</CC_SkyIndoorsEdge_Long_Tip>
+  <CC_SkyIndoorsEdge_VeryLong>Very long</CC_SkyIndoorsEdge_VeryLong>
+  <CC_SkyIndoorsEdge_VeryLong_Tip>About seven cells: the sky thins out well before it reaches a building.</CC_SkyIndoorsEdge_VeryLong_Tip>
+  <CC_SetNote_SkyIndoorsEdge_Short>The sky fades out over a cell and a half at a roof's edge.</CC_SetNote_SkyIndoorsEdge_Short>
+  <CC_SetNote_SkyIndoorsEdge_Long>The sky fades out over about four cells at a roof's edge.</CC_SetNote_SkyIndoorsEdge_Long>
+  <CC_SetNote_SkyIndoorsEdge_VeryLong>The sky fades out over about seven cells at a roof's edge.</CC_SetNote_SkyIndoorsEdge_VeryLong>
   <CC_SetNote_SkyIndoors>With Dynamic Atmosphere, its cloud shadows, haze and tints stay outdoors and roofed rooms keep their own light.</CC_SetNote_SkyIndoors>
   <CC_Settings_QWLightSwitch>Quiet Wonders' sleeping rooms switch like a lamp</CC_Settings_QWLightSwitch>
   <CC_Settings_QWLightSwitch_Tip>With Quiet Wonders: a room goes dark at once when the last one in it is asleep in bed, and light at once when one of them wakes, as a lamp switched off and on, instead of fading over a few seconds. Turn off to keep its fade.</CC_Settings_QWLightSwitch_Tip>

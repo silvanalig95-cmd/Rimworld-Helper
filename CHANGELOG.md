@@ -5,6 +5,14 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A longer fade at the roofs
+
+*28 November 2026, version 0.342.0*
+
+- With Dynamic Atmosphere, its clouds, haze and tints now fade out over about four cells toward a roof instead of a cell and a half, eased at both ends so that no line shows.
+- A new setting under Dynamic Atmosphere on Rimfolk's other mods' page sets the fade's length: a cell and a half, about four cells, or about seven.
+- The fade is worked out faster than before, so building or mining under roofs costs less.
+
 ## Pokémon: later stages, taming and legendaries
 
 *28 November 2026, version 0.341.0*

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using ColonyCouncil;
 
@@ -54,16 +55,69 @@ public static class SkyIndoorsTests
             "a mesh past 65,000 vertices takes 32-bit indices; a map's usual few hundred runs don't need them");
 
         // ================= The soft edge =================
+        // The player: "the transition from roofs should be smoothed out quite a bit further, over a longer length".
 
-        C(SkyIndoorsMath.Fade(-SkyIndoorsMath.FadeIn) == 0f && SkyIndoorsMath.Fade(SkyIndoorsMath.FadeOut) == 1f && SkyIndoorsMath.Fade(-1f) == 0f && SkyIndoorsMath.Fade(2f) == 1f
-          && SkyIndoorsMath.Fade(0f) > 0.2f && SkyIndoorsMath.Fade(0f) < 0.3f, "the fade: nothing a third of a cell in under a roof, full a cell and a bit out, about a quarter at the edge");
-        C(SkyIndoorsMath.FadeIn < 0.5f && Math.Abs(SkyIndoorsMath.FadeIn + SkyIndoorsMath.FadeOut - 1.5f) < 1e-5, "nearly all of the fade lies outside the roof, a cell and a half in all");
+        var (shortIn, shortOut) = SkyIndoorsMath.Lengths(SkyEdge.Short);
+        var (longIn, longOut) = SkyIndoorsMath.Lengths(SkyEdge.Long);
+        var (veryIn, veryOut) = SkyIndoorsMath.Lengths(SkyEdge.VeryLong);
+        C(Math.Abs(shortIn + shortOut - 1.5f) < 1e-5 && Math.Abs(longIn + longOut - 4f) < 1e-5 && Math.Abs(veryIn + veryOut - 7f) < 1e-5,
+            "the fade a cell and a half, four cells or seven in all");
+        C(longIn <= 0.5f && veryIn <= 0.5f && shortIn < 0.5f, "never more than half a cell of it under a roof (on its wall, as a rule)");
+        C(SkyIndoorsMath.Ease(0f) == 0f && SkyIndoorsMath.Ease(1f) == 1f && Math.Abs(SkyIndoorsMath.Ease(0.5f) - 0.5f) < 1e-6
+          && SkyIndoorsMath.Ease(0.05f) < 0.05f && SkyIndoorsMath.Ease(0.95f) > 0.95f, "eased: slow out of nothing and slow into full, so neither end shows a line");
+        bool rising = true;
+        for (int k = 1; k <= 100; k++) rising &= SkyIndoorsMath.Ease(k / 100f) >= SkyIndoorsMath.Ease((k - 1) / 100f);
+        C(rising, "the ease never turns back");
+        C(SkyIndoorsMath.Fade(-longIn, longIn, longOut) == 0f && SkyIndoorsMath.Fade(longOut, longIn, longOut) == 1f && SkyIndoorsMath.Fade(-3f, longIn, longOut) == 0f
+          && SkyIndoorsMath.Fade(9f, longIn, longOut) == 1f, "nothing past half a cell under a roof, full past the fade outside");
+        C(SkyIndoorsMath.Fade(1.5f, longIn, longOut) > 0.4f && SkyIndoorsMath.Fade(1.5f, longIn, longOut) < 0.6f, "about half way two cells from the start of the long fade");
         C(SkyIndoorsMath.Level(0f) == 0 && SkyIndoorsMath.Level(1f) == SkyIndoorsMath.Levels && SkyIndoorsMath.Level(0.5f) == SkyIndoorsMath.Levels / 2
-          && SkyIndoorsMath.Share(SkyIndoorsMath.Levels) == 1f && SkyIndoorsMath.Share(0) == 0f, "eight steps, the last the layer as the mod draws it");
-        var room = Grid("..........", "..........", "..........", "...####...", "...####...", "...####...", "...####...", "..........", "..........", "..........");
-        C(SkyIndoorsMath.Signed(room, 10, 10, 5f, 5f) < -0.9f && SkyIndoorsMath.Signed(room, 10, 10, 1f, 1f) == SkyIndoorsMath.Reach
-          && Math.Abs(SkyIndoorsMath.Signed(room, 10, 10, 2.5f, 5f) - 0.5f) < 1e-4, "the distance to a roof's edge: negative under it, positive outside, capped at the reach");
-        var pieces = SkyIndoorsMath.Pieces(room, 10, 10);
+          && SkyIndoorsMath.Share(SkyIndoorsMath.Levels) == 1f && SkyIndoorsMath.Share(0) == 0f && SkyIndoorsMath.Levels >= 24, "24 steps, the last the layer as the mod draws it");
+
+        var room = Grid("....................", "....................", "....................", "....................", "....................",
+                        "....................", "....................", "....................", "........####........", "........####........",
+                        "........####........", "........####........", "....................", "....................", "....................",
+                        "....................", "....................", "....................", "....................", "....................");
+        var field = new SkyIndoorsMath.Field(room, 20, 20);
+        C(field.Signed(10f, 10f) < -1.9f && Math.Abs(field.Signed(5.5f, 10f) - 2.5f) < 1e-4 && Math.Abs(field.Signed(7f, 7f) - (float)Math.Sqrt(2)) < 1e-4,
+            "the distance to a roof: negative under it, positive outside, round past its corners");
+        C(Math.Abs(field.Signed(0.5f, 0.5f) - (float)Math.Sqrt(7.5 * 7.5 + 7.5 * 7.5)) < 1e-3, "far out, still the true distance (no cap)");
+        var edgeRoof = Grid("##..", "##..", "....");
+        var edgeField = new SkyIndoorsMath.Field(edgeRoof, 4, 3);
+        C(Math.Abs(edgeField.Signed(0.5f, 0.5f) + 0.5f) < 1e-4, "past the map's edge counts as open");
+        // Checked against every cell of the other kind, on grids of random buildings.
+        var rnd = new Random(7);
+        float worst = 0f;
+        for (int g = 0; g < 12; g++)
+        {
+            int W = 24, H = 24;
+            var o = Enumerable.Repeat(true, W * H).ToArray();
+            for (int b = 0; b < 5; b++)
+            {
+                int x0 = rnd.Next(W - 6), z0 = rnd.Next(H - 6), bw = rnd.Next(1, 7), bh = rnd.Next(1, 7);
+                for (int z = z0; z < z0 + bh; z++)
+                    for (int x = x0; x < x0 + bw; x++) o[z * W + x] = false;
+            }
+            var f = new SkyIndoorsMath.Field(o, W, H);
+            for (int k = 0; k < 150; k++)
+            {
+                float px = (float)rnd.NextDouble() * W, pz = (float)rnd.NextDouble() * H;
+                bool here = o[(int)pz * W + (int)px];
+                float best = here ? float.MaxValue : Math.Min(Math.Min(px, W - px), Math.Min(pz, H - pz));
+                for (int z = 0; z < H; z++)
+                    for (int x = 0; x < W; x++)
+                    {
+                        if (o[z * W + x] == here) continue;
+                        float dx = Math.Max(Math.Max(x - px, 0f), px - (x + 1)), dz = Math.Max(Math.Max(z - pz, 0f), pz - (z + 1));
+                        best = Math.Min(best, (float)Math.Sqrt(dx * dx + dz * dz));
+                    }
+                if (best == float.MaxValue) continue;
+                worst = Math.Max(worst, Math.Abs(f.Signed(px, pz) - (here ? best : -best)));
+            }
+        }
+        C(worst < 0.01f, $"the distance as a full search finds it, on random buildings (worst {worst:0.000} cells)");
+
+        var pieces = SkyIndoorsMath.Pieces(room, 20, 20, longIn, longOut);
         bool Covered(float x, float z, out int level)
         {
             foreach (var p in pieces)
@@ -75,14 +129,26 @@ public static class SkyIndoorsTests
             level = 0;
             return false;
         }
-        C(!Covered(5f, 5f, out _) && !Covered(4.5f, 4.5f, out _), "nothing of the sky under the roof past the fade");
-        C(Covered(0.1f, 0.1f, out int far) && far == SkyIndoorsMath.Levels && Covered(9.9f, 9.9f, out int far2) && far2 == SkyIndoorsMath.Levels, "the open far from the roof at full strength");
-        Covered(2.9f, 5f, out int edge);
-        Covered(2.1f, 5f, out int nearer);
-        Covered(1.4f, 5f, out int outer);
-        C(edge > 0 && edge < nearer && nearer <= outer && outer == SkyIndoorsMath.Levels, $"stepping up from the roof's edge outward ({edge}, {nearer}, {outer})");
+        C(!Covered(10f, 10f, out _) && !Covered(9.4f, 9.4f, out _), "nothing of the sky under the roof past the fade");
+        C(Covered(0.1f, 0.1f, out int far) && far == SkyIndoorsMath.Levels && Covered(19.9f, 19.9f, out int far2) && far2 == SkyIndoorsMath.Levels, "the open far from the roof at full strength");
+        var steps = new List<int>();
+        for (float x = 7.9f; x >= 2.9f; x -= 0.25f)
+        {
+            Covered(x, 10.1f, out int l);
+            steps.Add(l);
+        }
+        bool up = true;
+        for (int k = 1; k < steps.Count; k++) up &= steps[k] >= steps[k - 1];
+        C(up && steps[0] > 0 && steps[0] < SkyIndoorsMath.Levels / 4 && steps.Last() == SkyIndoorsMath.Levels && steps.Distinct().Count() >= 10,
+            $"stepping up from the roof's edge to full over four cells, in many small steps ({string.Join(" ", steps)})");
         C(pieces.All(p => p.x1 > p.x0 && p.z1 > p.z0 && p.level > 0 && p.level <= SkyIndoorsMath.Levels), "every piece has a size and a step");
-        C(SkyIndoorsMath.Pieces(Grid("....", "...."), 4, 2).Count == 2, "no roof near: a run a row, as before");
+        C(pieces.Any(p => p.z1 - p.z0 > 0.3f && p.level < SkyIndoorsMath.Levels), "equal runs one above another joined into one piece");
+        var bare = SkyIndoorsMath.Pieces(Grid("....", "....", "...."), 4, 3, longIn, longOut);
+        C(bare.Count == 1 && bare[0].x0 == 0f && bare[0].x1 == 4f && bare[0].z0 == 0f && bare[0].z1 == 3f && bare[0].level == SkyIndoorsMath.Levels,
+            "no roof: the whole map one piece at full strength");
+        var veryPieces = SkyIndoorsMath.Pieces(room, 20, 20, veryIn, veryOut);
+        C(veryPieces.Count > 0 && !veryPieces.Any(p => p.level == SkyIndoorsMath.Levels && p.x0 >= 2f && p.x0 < 7f && p.z0 >= 9f && p.z0 < 11f),
+            "the very long fade isn't full yet five cells out");
 
         // ================= The plane's texture coordinates =================
 
@@ -107,7 +173,12 @@ public static class SkyIndoorsTests
         C(settings.Contains("public bool skyIndoorsClear = true;") && settings.Contains("Scribe_Values.Look(ref skyIndoorsClear, \"skyIndoorsClear\", true);")
           && catalog.Contains("Mod(Toggle(\"skyIndoorsClear\", \"CC_Settings_SkyIndoors\", \"CC_SetNote_SkyIndoors\", \"deepHooks\"), DynamicAtmosphereId)")
           && catalog.Contains("DynamicAtmosphereId = \"astryl.dynamicatmosphere\""), "a setting, on by default, on the other mods' page under Dynamic Atmosphere");
+        C(settings.Contains("public SkyEdge skyIndoorsEdge = SkyEdge.Long;") && settings.Contains("Scribe_Values.Look(ref skyIndoorsEdge, \"skyIndoorsEdge\", SkyEdge.Long);")
+          && catalog.Contains("Choice(\"skyIndoorsEdge\"") && code.Contains("SkyIndoorsMath.Lengths(Edge)") && code.Contains("s.edge != Edge"),
+            "the fade's length a setting (long by default), the mesh built again when it changes");
         string keyed = string.Join("\n", Directory.GetFiles(Path.Combine(root, "Languages", "English", "Keyed"), "*.xml").Select(File.ReadAllText));
+        C(new[] { "Short", "Long", "VeryLong" }.All(o => keyed.Contains("<CC_SkyIndoorsEdge_" + o + ">") && keyed.Contains("<CC_SkyIndoorsEdge_" + o + "_Tip>")
+          && keyed.Contains("<CC_SetNote_SkyIndoorsEdge_" + o + ">")) && keyed.Contains("<CC_Settings_SkyIndoorsEdge_Tip>"), "the fade's lengths named");
         C(new[] { "CC_Settings_SkyIndoors", "CC_Settings_SkyIndoors_Tip", "CC_SetNote_SkyIndoors", "CC_SetSec_Mod_DynamicAtmosphere" }.All(k => keyed.Contains("<" + k + ">")),
             "its words are there");
         return n;
