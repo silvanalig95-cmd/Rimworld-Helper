@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The living land's ties (Source/ColonyCouncil/Nature/TiesSeasons.cs): what people say over their heads when a season's or
+    a year's extreme is told and the colony may read it as a god's temper (the gods' hands, GodHands.ShowWith). One sentence
+    each. Every line carries who says it and the season's tag:
+      [named,TAG]   a believer who names the god they take it for ({GOD} by their own name for it);
+      [unnamed,TAG] a believer who knows no god to name for it;
+      [scoff,TAG]   one who believes none of it, answering the believer (names no god).
+    Tags: dry, wet, heat, mild, winter, coldsummer, latespring, earlywinter, snow, nosnow, nosummer, droughtyear, floodyear;
+    {SEASON} the season ("the very dry summer"). [olde] lines are for the priest, the keeper of the book, a devout elder or a
+    believer of a faith of the old ages (Worship.OldVoice). And at first light after a rite, a believer of the god:
+    [named,rainafter] when rain came, [named,coldbroke] when the cold snap broke. Nothing says it was the god's doing; only
+    what the speaker believes.
+  -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Ties_Pool_Season</defName>
+    <lines>
+      <plain>
+        <li>[named,dry] {GOD} is angry with us, there's been no rain worth the name in weeks.</li>
+        <li>[named,dry] This dry spell is {GOD}'s doing, and it won't end until somebody asks {GOD} to end it.</li>
+        <li>[named,dry,olde] {GOD} is wroth with this house, and the sky giveth no rain.</li>
+        <li>[unnamed,dry] Something is angry with this land, a season isn't this dry on its own.</li>
+        <li>[scoff,dry] It's a dry season, that's all, the rain will come back when it comes back.</li>
+
+        <li>[named,wet] {GOD} won't let the rain stop, we've angered {GOD} somehow.</li>
+        <li>[named,wet] All this rain is {GOD}'s temper, and the fields are drowning in it.</li>
+        <li>[named,wet,olde] {GOD} hath opened the sky against us, and it will not close.</li>
+        <li>[unnamed,wet] Somebody up there is angry, it hasn't stopped raining in days.</li>
+        <li>[scoff,wet] It's a wet season, the ground will drink it and that's the end of it.</li>
+
+        <li>[named,heat] {GOD} is angry, nobody can work in this heat.</li>
+        <li>[named,heat] This heat is {GOD} looking down on us too hard.</li>
+        <li>[named,heat,olde] {GOD} burneth us for some wrong we have done.</li>
+        <li>[unnamed,heat] Something wants us gone from here, a summer shouldn't burn like this.</li>
+        <li>[scoff,heat] It's a hot summer, drink more water and stop blaming the sky.</li>
+
+        <li>[named,mild] {GOD} is being kind to us this season.</li>
+        <li>[named,mild] A season this gentle is a gift from {GOD}, and somebody ought to say thank you.</li>
+        <li>[named,mild,olde] {GOD} hath spared us the worst of it, and we should give thanks.</li>
+        <li>[unnamed,mild] Someone is looking after us, the weather isn't usually this kind.</li>
+        <li>[scoff,mild] It's a mild season, enjoy it and don't make it into anything.</li>
+
+        <li>[named,winter] {GOD} is angry with us, this winter won't let go.</li>
+        <li>[named,winter] This cold is {GOD}'s anger, and it's settling in for a long stay.</li>
+        <li>[named,winter,godkey:selene] {GOD} has kept the nights long and bitter this winter, and she means something by it.</li>
+        <li>[named,winter,olde] {GOD} hath laid this hard winter upon us, and we must answer for it.</li>
+        <li>[unnamed,winter] Something is angry with us, I've never known a winter this hard.</li>
+        <li>[scoff,winter] It's a hard winter, the old ones saw worse and never blamed anybody.</li>
+
+        <li>[named,coldsummer] {GOD} has taken the summer from us, it's as cold as spring out there.</li>
+        <li>[named,coldsummer] A summer this cold is {GOD} turning away from us.</li>
+        <li>[unnamed,coldsummer] Something has stolen the summer, it was never this cold before.</li>
+        <li>[scoff,coldsummer] Some summers are cold, wear a coat.</li>
+
+        <li>[named,latespring] {GOD} is holding the winter on us, spring should have come by now.</li>
+        <li>[named,latespring] {GOD} won't let the cold go this spring, and I'd like to know why.</li>
+        <li>[unnamed,latespring] Something is keeping the spring away, it should be warm by now.</li>
+        <li>[scoff,latespring] Spring is late, it happens, the seeds will keep.</li>
+
+        <li>[named,earlywinter] {GOD} has sent the cold early, and that's never a good sign.</li>
+        <li>[named,earlywinter] The cold came before its time, and that's {GOD}'s doing.</li>
+        <li>[unnamed,earlywinter] Something brought the winter early this year, mark my words.</li>
+        <li>[scoff,earlywinter] The cold came early, so get the wood in early.</li>
+
+        <li>[named,snow] {GOD} is burying us, it hasn't stopped snowing.</li>
+        <li>[named,snow] All this snow is {GOD}'s anger, and it gets deeper every night.</li>
+        <li>[named,snow,olde] {GOD} buryeth the land in snow, and we are under it.</li>
+        <li>[unnamed,snow] Something wants us snowed in, nobody remembers a winter this deep.</li>
+        <li>[scoff,snow] It's a snowy winter, get a shovel.</li>
+
+        <li>[named,nosnow] {GOD} has kept the snow back this winter, and I don't know what that means.</li>
+        <li>[named,nosnow] No snow at all, {GOD} is holding something back from us.</li>
+        <li>[unnamed,nosnow] A winter without snow is a sign of something, I just don't know what.</li>
+        <li>[scoff,nosnow] No snow means less shovelling, that's all it means.</li>
+
+        <li>[named,nosummer] {GOD} has turned the summer away from us this year.</li>
+        <li>[named,nosummer] A year without a summer, {GOD} must be very angry with somebody.</li>
+        <li>[named,nosummer,olde] {GOD} hath withheld the summer, and the whole year mourneth.</li>
+        <li>[unnamed,nosummer] Something has taken the whole summer from us, a year shouldn't be this cold.</li>
+        <li>[scoff,nosummer] It's a cold year, they come now and then, it isn't a judgement.</li>
+
+        <li>[named,droughtyear] {GOD} is angry with this whole year, it's been dry since it began.</li>
+        <li>[named,droughtyear] {GOD} has kept the rain from us all year, and we'd better find out why.</li>
+        <li>[named,droughtyear,olde] {GOD} hath shut the sky this year, and the land thirsteth.</li>
+        <li>[unnamed,droughtyear] Something has dried up the whole year, it isn't natural.</li>
+        <li>[scoff,droughtyear] It's a dry year, they happen, dig the wells deeper.</li>
+
+        <li>[named,floodyear] {GOD} has sent the rain all year, we must have done something to deserve it.</li>
+        <li>[named,floodyear] This year of rain is {GOD}'s, and {GOD} isn't finished with us yet.</li>
+        <li>[unnamed,floodyear] Something keeps sending the rain, the whole year has been wet.</li>
+        <li>[scoff,floodyear] A wet year, the fields will be green for it at least.</li>
+
+        <li>[named,rainafter] {GOD} heard us last night, look at it rain.</li>
+        <li>[named,rainafter] The rain came the morning after the rite, {GOD} was listening.</li>
+        <li>[named,rainafter,olde] {GOD} hath heard us, and the rain cometh down.</li>
+        <li>[named,coldbroke] The cold has broken, {GOD} heard the rite.</li>
+        <li>[named,coldbroke] {GOD} let the cold go in the night, just as we asked.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

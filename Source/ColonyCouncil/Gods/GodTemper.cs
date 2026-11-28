@@ -62,8 +62,12 @@ namespace ColonyCouncil
             {
                 var t = lore.TemperFor(g);
                 int truth = (int)Gods.Favour(g, seat);
+                // The living land's ties (docs/design/living-land-ties.md): a hard season the colony takes for this god's
+                // temper leans the reading while it lasts, said as some say.
+                truth = TiesSeasons.KeeperTruth(g, truth, now, out bool season);
                 int before = t.step < 0 ? GodTemperMath.Unknown : t.step;
                 var (step, unsure) = GodTemperMath.Read(t.step, truth, Seen(lore, g, now), Rand.Value, Rand.Value);
+                if (season) unsure = true;
                 string since = null;
                 if (GodTemperMath.SaysSince(GodTemperMath.Band(step), before, step))
                 {
@@ -99,6 +103,9 @@ namespace ColonyCouncil
                 var own = GodWorshipDef.For(g)?.temper;
                 string read = own != null && own.Count == GodTemperMath.Bands && !own[band].NullOrEmpty() ? own[band] : ("CC_GodTemper_Band_" + band).Translate().ToString();
                 read = read.Formatted(name.Named("NAME")).Resolve();
+                // The living land's ties: a reading a hard season leaned on says which ("since the very dry summer began").
+                string season = t.since.NullOrEmpty() ? TiesSeasons.TemperWords(g, t.tick, band) : null;
+                if (!season.NullOrEmpty()) read += " " + season;
                 if (!t.since.NullOrEmpty() && band >= 3)
                     read += " " + "CC_GodTemper_Since".Translate(Find.ActiveLanguageWorker.WithDefiniteArticle(t.since).Named("WHAT")).Resolve();
                 return (t.unsure ? "CC_GodTemper_SomeSay" : "CC_GodTemper_Said").Translate(read.Named("READ")).Resolve().CapitalizeFirst();

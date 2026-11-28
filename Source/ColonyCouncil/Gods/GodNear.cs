@@ -88,7 +88,8 @@ namespace ColonyCouncil
             float v = 0f;
             try
             {
-                v = Read(map, s);
+                // The living land's ties (docs/design/living-land-ties.md): a season of the land's own draws the gods it stirs too.
+                v = Math.Max(Read(map, s), TiesSeasons.Stir(map, s));
             }
             catch (Exception e)
             {
