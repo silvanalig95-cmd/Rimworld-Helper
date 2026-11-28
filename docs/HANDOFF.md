@@ -1022,6 +1022,27 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Done (28 November 2026, 0.344.0; the player: "add more content in the categories you listed ... except maybe decrees,
+  since too many makes it confusing", then "content round then please"): content round 8**, in four worktrees, merged;
+  each part counted its frames first and filled the thinnest gaps (ages other than the medieval, jungle, desert, coast,
+  cold, the seasons, the living land's climate and wild numbers). No decrees, no new saved collection or `Sched` offset.
+  - Camps and world events (`docs/content-round-8-camps-world.md`; `Camps/CampRound8.cs`, `World/Variety/WorldRound8.cs`,
+    `Round8CampsWorldMath.cs`): mahouts, well-diggers (Dubs Bad Hygiene's `PrimitiveWell` or a water hole), a snow crew
+    (the game's ClearSnow), beach-seiners, horse-breakers; a whale on the shore, the dust road, seed corn, the herds lost
+    to the winter, the cold hearths, the forest in fruit. Tests: Round8CampsWorldTests.
+  - Events, visitors, missions, encounters (`docs/content-round-8-events.md`; `HappeningWorker_R8E`, `Round8EventsMath.cs`):
+    eight events (harvest by night, eggs by the water, the pond drawn back, a year of plenty, a winter without snow, the
+    jungle at the walls, hungry in the deep snow, an early spring), callers (musher, fisher, prospector), two visitors'
+    troubles, three encounters, two missions. Tests: Round8EventsTests; NeighboursFourTests' "since" list.
+  - The gods and the council (`docs/content-round-8-gods-council.md`): eight happenings (five on the land, three between
+    the colony's people; Tamiu's and Undertow's among the fewest before), ten council questions (`Rimfolk_DlmR8_*`).
+    Unseen-rule counts unchanged. Tests: Round8GodsCouncilTests; GodsBetweenTests 45 to 48; save model 110 to 118.
+  - Lives and together (`docs/content-round-8-lives.md`; `Arcs/Round8LivesMath.cs`, `R8LLives`): four stories (the first
+    hunt, the seam, a dish from home, sparring partners via `DrillBouts.Begin`), five wishes, three life goals, three
+    ambitions, four moments with memories, three quirks, six dreams. Tests: Round8LivesTests; ImmersionTests' pools.
+  - Not tried in the game: all of it (each doc lists what to watch). Mods that would help (subscribed, not enabled):
+    Medieval Total Rim: Animals (3806262056; 1.6, 1.7), Vanilla Food Variety Expanded (3334272487; 1.5 to 1.7), Outland -
+    Furniture & Decor (2897435739; 1.4 to 1.7), Dark Ages: Crypts and Tombs (2963826335; up to 1.6).
 - **Done (28 November 2026, 0.343.0; the player, with a screenshot of Yun at "Strain: Near breaking 100" and the day off
   "not while in danger", and the save Eastern_Menistan_3: "are there no strain breaks anymore? i feel like this pawn has
   been at max strain for a while now", and "could you please just increase the general event density of the game (all

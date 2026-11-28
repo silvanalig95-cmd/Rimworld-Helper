@@ -5,6 +5,19 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## More for every season and land
+
+*28 November 2026, version 0.344.0*
+
+- Five new camps for lands and seasons that had few: mahouts with a working elephant in the jungle, well-diggers on dry land who can dig the colony a well, a snow crew who clear the paths in a deep winter, beach-seiners on the coast, and horse-breakers who school one of the colony's animals.
+- Six new world events, each in its people's own age: a whale on the shore, the dust road, seed corn after the drought, the herds lost to the winter, the cold hearths and the forest in fruit.
+- Eight new events on the map for the quieter parts of the year and the land: the harvest brought in after dark, eggs by the water, a pond drawn back in a dry spell, a year when the game booms, a winter without snow, the jungle growing back into the colony, animals starving in deep snow and an early spring.
+- New visitors and trips: a musher, a fisher from the coast and a prospector at the gate, guests or a camp keeping someone up late, three new encounters, and two requests from neighbours for the cold months.
+- Eight new happenings of the gods: fish in the yard after a warm downpour, a cat on the graves while a prowling beast turns away, snow banking round someone caught in the cold, poisoned ground coming clean round a tree, a lost caravan's packs in the desert, a rescued one's thanks, food brought to the hungry at night and a cat catching the rat in the stores.
+- Ten new council questions, among them fishing in rough water, travellers caught in the cold, damp floors in the jungle, a casket for the gravely ill, the power running short at night and a child afraid of the dark.
+- Four new personal stories (a first hunt beside the best hunter, a seam of ore, a dish from home, sparring partners), five wishes, three life goals and three ambitions.
+- Four new moments between colonists with their memories, three quirks, and six dreams that do something: practice, a step in research, or a wish.
+
 ## Danger that keeps away, and more going on
 
 *28 November 2026, version 0.343.0*
