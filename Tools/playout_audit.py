@@ -485,6 +485,14 @@ PLAY = {
     "DilemmaEffect_R4CPetBed": "a bed set in the room",
     "DilemmaEffect_R4CFirebreak": "a firebreak marked",
     "DilemmaEffect_Deputy": "a deputy at the seat's work",
+    # The content round 8's council (Dilemmas/DilemmaWorkers_Round8.cs): a fire built for travellers in the cold out of the
+    # colony's wood, floors marked over bare ground, a casket lain down in, the lights in empty rooms switched off by hand, a
+    # light set in a child's room.
+    "DilemmaEffect_R8GVisitorFire": "a fire built for the travellers",
+    "DilemmaEffect_R8GFloor": "a floor marked",
+    "DilemmaEffect_R8GCasket": "into the casket",
+    "DilemmaEffect_R8GLightsOut": "lights switched off",
+    "DilemmaEffect_R8GLamp": "a light set in the room",
     # The lives review (Arcs/LivesReview.cs): friends over the hills, the colonist going over to the people they got on with.
     "LivesReviewEffect_SeeTheirPeople": "visit",
 }

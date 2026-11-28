@@ -244,6 +244,7 @@ namespace ColonyCouncil
             ExposeSeven();
             ExposeBetween();
             ExposeRound3();
+            ExposeRound8();
             Scribe_References.Look(ref lookBy, "lookBy");
             Scribe_Values.Look(ref lookAt, "lookAt", IntVec3.Invalid);
             Scribe_Values.Look(ref lookTag, "lookTag");

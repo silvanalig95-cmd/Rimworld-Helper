@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The content round 8's council questions (docs/content-round-8-gods-council.md, R8G-C1 to R8G-C10; Source/ColonyCouncil/
+       Dilemmas/DilemmaWorkers_Round8.cs): ten, over the lands the council had least of (the sea too rough, travellers in the
+       cold, one made for the cold in the heat, the damp floors of the jungle and the marsh), the other people's ways (their fire
+       at the edge, the newcomer's own ways), the colony's past (the hard winter remembered) and the colony's own means in the
+       later ages (the sleeper's casket, short of power at night), and a child afraid of the dark. Council questions, so the
+       flavour style; each answer plays out on the map. -->
+
+  <!-- ===================== R8G-C1. The sea too rough ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_RoughWater</defName>
+    <label>the water too rough</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GRoughWater</workerClass>
+    <weight>1</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.5</answerDays>
+    <texts>
+      <li>The {WEATHER} has the water white and heaving, and {A_nameDef} wants to go out to the fishing ground anyway. The stores are thin, {A_pronoun} says, and the fish don't stop biting because it's raining. {B_nameDef} has seen what that water does to people who think like that.</li>
+      <li>[land:coast] The sea has been throwing itself at the shore since dawn. {A_nameDef} is down by the water with the lines already, watching the waves and counting the days of food left in the stores. {B_nameDef} says no catch is worth a drowning.</li>
+      <li>[lowtech] {A_nameDef} has the nets over {A_possessive} shoulder and is looking at the water the way other people look at a wall to be climbed. The {WEATHER} hasn't let up all day. {B_nameDef} wants {A_objective} to wait for it to pass, and the stores to wait with it.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Out on the water all the same</label>
+        <outcome>{A_nameDef} and one other go down to the fishing ground for a few hours, weather or no weather.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>fishing in the {WEATHER}</label><tasks><li>Fish</li></tasks><count>2</count><hours>7~16</hours><duration>3~4</duration>
+            <lines>
+              <li>Keep your feet under you on the wet rocks.</li>
+              <li>The fish don't care about the rain, so neither do I.</li>
+              <li>One more cast and we go in.</li>
+            </lines>
+          </li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_FishedRough</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_WorriedWater</thought><chance>0.5</chance></li>
+        </effects>
+        <ways><toil>2</toil></ways>
+      </li>
+      <li>
+        <label>Along the shore for game instead</label>
+        <outcome>{A_nameDef} takes one other along the shore after whatever game the weather has driven down to the water.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_HuntParty"><label>a hunt along the shore</label><who>A</who><count>2</count><animals>1</animals></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_ShoreHunt</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_SafeAshore</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Wait out the weather</label>
+        <outcome>The council said the water can wait for the weather to pass. {A_nameDef} rests indoors and listens to the rain.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Rest"><target>A</target></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_KeptAshore</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_SafeAshore</thought></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_FishedRough</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>fished in rough water</label><description>The council let me go out in the weather. I came back soaked and with fish, and I'd do it again.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_WorriedWater</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>watched them go out on the water</label><description>They went out in that weather. I watched the water until they were back.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_ShoreHunt</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>hunted along the shore</label><description>If the water wouldn't have me, the shore would. The weather drove the game down to us.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_KeptAshore</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>kept ashore</label><description>The council kept me ashore while the stores run thin. I sat inside and listened to the rain.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_SafeAshore</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>everyone ashore</label><description>Nobody went out on that water today. Good.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R8G-C2. Travellers in the cold ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_ColdTravellers</defName>
+    <label>travellers in the cold</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GColdTravellers</workerClass>
+    <weight>1</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.25</answerDays>
+    <texts>
+      <li>{X_nameDef} and the others of {FACTION} came in stamping their feet and haven't stopped since. It is bitter out, and {X_nameDef} is shivering where {X_pronoun} stands. {A_nameDef} wants to see them warmed before they go on. {B_nameDef} says the colony's wood is for the colony's winter.</li>
+      <li>[theirLowtech] The travellers of {FACTION} are wrapped in every hide and blanket they own, and it isn't enough. {X_nameDef} can hardly hold a cup. {A_nameDef} has already been looking at the woodpile. {B_nameDef} has been looking at {A_nameDef}.</li>
+      <li>[theirHightech] {X_nameDef}'s coat was made for a town with heated streets, not for this. The visitors of {FACTION} are blue at the lips, and {A_nameDef} wants to do something about it. {B_nameDef} thinks they should have dressed for the road.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A fire for them, and the wood to keep it</label>
+        <outcome>A fire is built for {FACTION}'s travellers where they stand, out of the colony's own wood, and they gather round it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8GVisitorFire" />
+          <li Class="ColonyCouncil.DilemmaEffect_Goodwill"><amount>3</amount></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_WarmedThem</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_WoodGiven</thought><chance>0.5</chance></li>
+        </effects>
+        <ways><generosity>3</generosity><mercy>1</mercy></ways>
+      </li>
+      <li>
+        <label>Hot food carried out to them</label>
+        <outcome>{A_nameDef} carries hot meals out to {X_nameDef} and the others, and they eat them standing in the cold.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>hot food for {X_nameDef}'s people</label><what>meals</what><count>3</count><eat>true</eat><who>A</who><to>Stranger</to><steward>false</steward></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Goodwill"><amount>2</amount></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_WarmedThem</thought></li>
+        </effects>
+        <ways><generosity>2</generosity></ways>
+      </li>
+      <li>
+        <label>They have their own road to keep to</label>
+        <outcome>The council left the travellers to their road. {FACTION} will remember the cold welcome.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Goodwill"><amount>-1</amount></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_LeftInCold</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_WoodKept</thought></li>
+        </effects>
+        <ways><generosity>-2</generosity></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_WarmedThem</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>warmed the travellers</label><description>The travellers were half frozen when they came in. They went on warm, and that was our doing.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_WoodGiven</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>our wood burned for strangers</label><description>That wood was cut for our winter, and it went up for people we'll never see again.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_LeftInCold</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>left them in the cold</label><description>They were shivering at our gate and we sent them on. I keep thinking about it.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_WoodKept</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the woodpile kept</label><description>Our wood stays ours. Winter is long here, and nobody else will warm us.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R8G-C3. Made for the cold, in the heat ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_FurInHeat</defName>
+    <label>made for the cold</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GFurInHeat</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>1</answerDays>
+    <texts>
+      <li>{A_nameDef} says {A_possessive} kind, the {KIND}, was made for snow, not for this. {A_pronoun} has spent the day moving from one patch of shade to the next, short with everyone. {A_pronoun} asks the council for something, anything, until the heat breaks. {B_nameDef} says everyone is hot.</li>
+      <li>[land:desert] Out here the sun comes down like a hammer, and {A_nameDef} feels every blow of it. Nobody of {A_possessive} kind, the {KIND}, has any business in a desert summer, {A_pronoun} says, and {A_pronoun} would like the council to remember that. {B_nameDef} would like {A_objective} to stop complaining.</li>
+      <li>[cooler] {A_nameDef} put {A_possessive} head round {B_nameDef}'s door this afternoon and found the room cool as a cellar, and has thought of little else since. For the {KIND} this heat is a misery, {A_pronoun} says. {B_nameDef} likes {B_possessive} room as it is.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>{A_nameDef} rests through the heat of the day</label>
+        <outcome>{A_nameDef} is to rest in the shade through the heat of each day for as long as it lasts, and work the cooler hours.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Hours"><target>A</target><plan>siesta</plan><label>{A_nameDef}'s cool hours</label></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_CoolHours</thought></li>
+        </effects>
+        <ways><mercy>1</mercy><openness>1</openness></ways>
+      </li>
+      <li>
+        <label>{A_nameDef} and {B_nameDef} trade rooms for the summer</label>
+        <outcome>{A_nameDef} takes {B_nameDef}'s cooler room, and {B_nameDef} takes {A_possessive}, from tonight.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.Round3CouncilSwapBeds" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_CoolRoom</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_GaveRoom</thought></li>
+        </effects>
+        <ways><mercy>2</mercy></ways>
+      </li>
+      <li>
+        <label>The heat is the same for all</label>
+        <outcome>The council said the heat is the same for all. {A_nameDef} goes back out into it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_HeatBorne</thought></li>
+        </effects>
+        <ways><tradition>1</tradition><toil>1</toil></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_CoolHours</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>out of the midday sun</label><description>The council let me keep out of the worst of the heat. I can breathe again.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_CoolRoom</defName>
+    <durationDays>8</durationDays>
+    <stages><li><label>a cool room to sleep in</label><description>The council gave me a cooler room for the summer. I slept through the night for the first time in weeks.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_GaveRoom</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>gave up my cool room</label><description>The council had me trade my room for a hotter one. I suppose someone had to.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_HeatBorne</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>told to bear the heat</label><description>The council says the heat is the same for everyone. It isn't, for me.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R8G-C4. The damp floors ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_DampFloor</defName>
+    <label>the damp floors</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GDampFloor</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>1.5</answerDays>
+    <texts>
+      <li>It has rained for days, and the floor of {A_nameDef}'s room is mud again. {A_possessive} bedding is damp and {A_possessive} boots never dry, and {A_pronoun} wants {FLOOR} laid down, anything that isn't earth. {B_nameDef} would have to lay it, and has a list as long as the rain.</li>
+      <li>[land:jungle] The jungle gets into everything, and into {A_nameDef}'s room through the floor. Something with too many legs crawled out of {A_possessive} blanket this morning. {A_pronoun} wants {FLOOR} laid. {B_nameDef} says the jungle will only get in under it.</li>
+      <li>[land:swamp] Water stands in the corners of {A_nameDef}'s room whenever the rain comes, and in the marsh the rain always comes. {A_pronoun} asks for a floor of {FLOOR}. {B_nameDef}, who builds the colony's floors, sighs and reaches for a list.</li>
+      <li>[lowtech] The earth floor of {A_nameDef}'s room is soft underfoot and smells of the wet. {A_pronoun} would like it covered, the way the better houses have it. {B_nameDef} says earth was good enough for {B_possessive} grandmother.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A floor in {A_nameDef}'s room</label>
+        <outcome>{FLOOR} is marked out over the bare ground of {A_nameDef}'s room, and {B_nameDef} and one other lay it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8GFloor" />
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>a floor for {A_nameDef}'s room</label><organizer>B</organizer><tasks><li>Build</li></tasks><count>2</count><hours>8~17</hours><duration>2~3</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_DryFloor</thought></li>
+        </effects>
+        <ways><mercy>1</mercy></ways>
+      </li>
+      <li>
+        <label>Floors in every room on bare earth</label>
+        <outcome>{FLOOR} is marked out over the bare ground of every bedroom of the colony's, and the builders set to it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8GFloor"><allRooms>true</allRooms></li>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>floors for the bedrooms</label><organizer>B</organizer><tasks><li>Build</li></tasks><count>3</count><hours>8~17</hours><duration>3~4</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_DryFloor</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_FloorsWork</thought><chance>0.5</chance></li>
+        </effects>
+        <ways><toil>2</toil></ways>
+      </li>
+      <li>
+        <label>Bare earth will do</label>
+        <outcome>The council said bare earth will do. {A_nameDef} puts {A_possessive} boots on the bed to keep them out of the mud.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_MudFloor</thought></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_DryFloor</defName>
+    <durationDays>5</durationDays>
+    <stages><li><label>a floor at last</label><description>The council is having a floor laid where I sleep. No more mud between my toes in the morning.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_FloorsWork</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>floors for everyone</label><description>Every bedroom in the colony, the council said. My back will remember this rain.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_MudFloor</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>sleeping on mud</label><description>The council says bare earth will do. It's easy to say from a dry room.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R8G-C5. Their fire at the edge ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_TheirFire</defName>
+    <label>their fire at the edge</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GTheirFire</workerClass>
+    <weight>1</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.2</answerDays>
+    <texts>
+      <li>The visitors of {FACTION} have settled at the edge of the colony's ground for the evening, and {X_nameDef} sent word that anyone is welcome to sit with them. {A_nameDef} wants to go. {B_nameDef} says the colony has a fire of its own.</li>
+      <li>[theirTribal] {X_nameDef}'s people sit on the ground in a circle and pass a bowl round, and they have left a gap in the circle. {A_nameDef} would like to be the one to fill it. {B_nameDef} doesn't like sitting on the ground, or with strangers.</li>
+      <li>[theirMedieval] The visitors of {FACTION} have a song for the end of the day and a cup that goes round with it. {X_nameDef} asked whether the colony would send someone. {A_nameDef} said yes before asking the council, and {B_nameDef} would like that noted.</li>
+      <li>[theirIndustrial] {X_nameDef}'s people carry a little stove with them and a kettle that never seems to empty, and they've asked the colony over for the evening. {A_nameDef} is curious about the stove, and the people. {B_nameDef} is curious what they want in return.</li>
+      <li>[theirSpacer] The visitors of {FACTION} have set out a lamp that needs no fuel and a table that unfolds out of a box, and {X_nameDef} has asked the colony to sit at it. {A_nameDef} wants to see more of their ways. {B_nameDef} says they're showing off.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>An evening at their fire</label>
+        <outcome>{A_nameDef} and two others go over to sit with {X_nameDef}'s people for the evening, and the visitors stay on for it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Vigil"><label>an evening with {X_nameDef}'s people</label><to>Stranger</to><target>Colony</target><organizer>A</organizer><count>3</count><hours>17~21</hours><duration>1.5~2</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_R4CStay" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>150</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Goodwill"><amount>3</amount></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_SatWithThem</thought></li>
+        </effects>
+        <ways><openness>3</openness></ways>
+      </li>
+      <li>
+        <label>Food carried over to them</label>
+        <outcome>{A_nameDef} carries a few meals over to {X_nameDef}'s people at the edge of the colony, and they eat them there.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>food for {X_nameDef}'s people</label><what>meals</what><count>3</count><eat>true</eat><who>A</who><to>Stranger</to><steward>false</steward></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Goodwill"><amount>2</amount></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_SentFood</thought></li>
+        </effects>
+        <ways><generosity>2</generosity></ways>
+      </li>
+      <li>
+        <label>Each people to its own fire</label>
+        <outcome>The council said each people keeps to its own fire. The people of {FACTION} spend the evening by themselves at the edge of the colony.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_HeardThemSing</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_OwnFire</thought></li>
+        </effects>
+        <ways><tradition>1</tradition><openness>-1</openness></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_SatWithThem</defName>
+    <durationDays>5</durationDays>
+    <stages><li><label>an evening at their fire</label><description>I sat with the visitors at their fire and learned how they do things. Not so different from us, and not the same either.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_SentFood</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>took food to the visitors</label><description>I carried our food over to the visitors' fire. They made a fuss of it.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_HeardThemSing</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>heard them from across the colony</label><description>They were singing at their fire all evening and we sat at ours and pretended not to listen.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_OwnFire</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>kept to our own fire</label><description>We kept to our own. Strangers are strangers, however friendly their fire looks.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R8G-C6. The hard winter remembered ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_HardWinter</defName>
+    <label>the winter remembered</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GHardWinter</workerClass>
+    <weight>1</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>1.5</answerDays>
+    <seasons><li>Fall</li></seasons>
+    <texts>
+      <li>{A_nameDef} was here for {WINTER}, and the first cold mornings of autumn have {A_objective} counting the stores again. {B_nameDef} came this year and thinks {A_pronoun} worries too much. {A_nameDef} says {B_nameDef} wasn't there.</li>
+      <li>Every autumn since {WINTER}, {A_nameDef} has stood in the storeroom doorway doing sums. This year {A_pronoun} wants the colony to hunt and cut wood before the snow, while it still can. {B_nameDef}, who never saw that winter, says the stores look fine.</li>
+      <li>[lowtech] By the fire last night {A_nameDef} told {B_nameDef} about {WINTER}: the empty pots, the cold in the huts, the ones who didn't see the spring. {B_nameDef} took it for a story. {A_nameDef} wants the council to take it for a warning.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A hunt before the snow</label>
+        <outcome>{A_nameDef} takes one other out after game while the land still has it, for the stores.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_HuntParty"><label>the hunt before the snow</label><who>A</who><count>2</count><animals>2</animals></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_Prepared</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_ToldTheStory</thought></li>
+        </effects>
+        <ways><toil>1</toil><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>Wood for a long winter</label>
+        <outcome>{A_nameDef} sets a party to the woodpile for the day, to see the colony through a winter like that one.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>wood for a long winter</label><tasks><li>Wood</li></tasks><count>4</count><hours>8~16</hours><duration>3~4</duration>
+            <lines>
+              <li>Last time we burned the fence posts, so keep cutting.</li>
+              <li>There's no such thing as too much wood.</li>
+              <li>Stack it high, the snow comes up past the door here.</li>
+            </lines>
+          </li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_Prepared</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_WoodWork</thought><chance>0.5</chance></li>
+        </effects>
+        <ways><toil>2</toil></ways>
+      </li>
+      <li>
+        <label>This year is not that year</label>
+        <outcome>The council said this year is not that year. {A_nameDef} goes on counting the stores all the same.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_NotHeard</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_NoFuss</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>3</amount></li>
+        </effects>
+        <ways><openness>1</openness></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_Prepared</defName>
+    <durationDays>5</durationDays>
+    <stages><li><label>ready for the winter</label><description>The council listened. Whatever this winter does, it won't find us the way that one did.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_ToldTheStory</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>heard about that winter</label><description>They told me about the winter before I came while we cut wood. I see now why they worry.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_NotHeard</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>not listened to</label><description>The council says this year is different. They said that the year it happened, too.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_NoFuss</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>no fuss over the winter</label><description>The stores are fine and the council agreed. Old winters are old winters.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_WoodWork</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>a day at the woodpile</label><description>A whole day cutting wood because of a winter I never saw. My arms are telling me about it.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R8G-C7. The sleeper's casket ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_Casket</defName>
+    <label>the sleeper's casket</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GCasket</workerClass>
+    <weight>1.5</weight>
+    <cooldownDays>30</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.5</answerDays>
+    <texts>
+      <li>{A_nameDef} is losing to the {ILLNESS}, and {B_nameDef} has done everything the colony's medicine can do. There is an empty {THING} in the colony. Asleep in it, {A_nameDef} would sleep until someone, somewhere, finds a cure, and grow no worse. {B_nameDef} wants one more night to try.</li>
+      <li>[lowtech] The old ones' sleeping box stands empty in the colony, and nobody knows how it works, only that whoever goes in comes out as they went. {A_nameDef} is weaker every day with the {ILLNESS}. {B_nameDef} asks the council whether {A_pronoun} should go into the box.</li>
+      <li>[spacer] {B_nameDef} has run the {THING} through its checks, and it will hold {A_nameDef} as long as it has to. The {ILLNESS} won't wait that long. {A_nameDef} says {A_pronoun} isn't ready to sleep for years. {B_nameDef} says {A_pronoun} may not have years awake.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Into the casket until there is a cure</label>
+        <outcome>{A_nameDef} lies down in the {THING}, and the lid closes over {A_objective} until a cure is found.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8GCasket" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_PutToSleep</thought></li>
+        </effects>
+        <ways><openness>2</openness></ways>
+      </li>
+      <li>
+        <label>{B_nameDef} sits up with {A_nameDef} and fights it</label>
+        <outcome>{B_nameDef} stays at {A_nameDef}'s bedside through the evening, with every remedy the colony has.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>{B_nameDef} at {A_nameDef}'s bedside</label><who>B</who><to>Person</to><whom>A</whom><hours>17~23</hours><duration>3~4</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_EaseIllness"><severity>0.08</severity><immunity>0.08</immunity></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Medicine</skill><xp>200</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_NotAlone</thought></li>
+        </effects>
+        <ways><mercy>2</mercy><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>{A_nameDef} decides in the morning</label>
+        <outcome>The council left it to {A_nameDef}. The {THING} stands empty tonight.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_OwnChoice</thought></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_PutToSleep</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>closed the lid</label><description>I closed the lid over them myself. They'll wake up well one day, and I may not be here to see it.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_NotAlone</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>someone sat with me</label><description>I wasn't alone with it. Someone sat with me the whole evening and didn't give up.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_OwnChoice</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>left to choose</label><description>The council left it to me whether to sleep in that box. I don't know what to choose.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R8G-C8. Short of power at night ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_PowerShort</defName>
+    <label>short of power at night</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GPowerShort</workerClass>
+    <weight>1</weight>
+    <cooldownDays>30</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.15</answerDays>
+    <texts>
+      <li>The batteries won't last the night at this rate, {A_nameDef} says, not with {COUNT} lights burning in rooms nobody is in. {B_nameDef}, who reads by lamplight, says people like to come back to a lit room.</li>
+      <li>[industrial] The batteries are low and going lower, and lamps are burning in half the empty rooms of the colony. {A_nameDef} wants them off before the freezer and the heaters run short in the small hours. {B_nameDef} says a dark colony is a miserable one.</li>
+      <li>[spacer] The power readout has turned amber. {A_nameDef} counted {COUNT} lights burning in empty rooms and wants every one of them off until the sun comes back. {B_nameDef} says {A_nameDef} would switch off the stars if {A_pronoun} could.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Lights out in every empty room</label>
+        <outcome>The lights left on in empty rooms are switched off, one by one, by whoever is passing.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8GLightsOut" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_PowerSaved</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_DarkHalls</thought><chance>0.5</chance></li>
+        </effects>
+        <ways><toil>1</toil><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>The bedrooms dark, and everyone in the hall tonight</label>
+        <outcome>The lights in the empty bedrooms are switched off, and the colony spends the evening together in the dining hall by one light.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8GLightsOut"><bedroomsOnly>true</bedroomsOnly></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>an evening by one light</label><target>Colony</target><organizer>B</organizer><spots><li>Dining</li><li>Rec</li></spots><hours>18~22</hours><duration>1.5~2</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_OneLight</thought></li>
+        </effects>
+        <ways><openness>1</openness></ways>
+      </li>
+      <li>
+        <label>Let the batteries run down</label>
+        <outcome>The council left the lights on. {A_nameDef} goes to bed listening for the freezer.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_PowerWasted</thought></li>
+        </effects>
+        <ways><generosity>1</generosity></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_PowerSaved</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the power saved</label><description>The lights in the empty rooms are off. The freezer will see the morning.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_DarkHalls</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>dark halls</label><description>I walked back to my room in the dark and stubbed every toe I have.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_OneLight</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>an evening by one light</label><description>We all sat together in the hall by one light. It was the best evening in a while, power or no power.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_PowerWasted</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>power left burning</label><description>Every empty room lit up like a festival, and the batteries running down. Nobody listens.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R8G-C9. Afraid of the dark ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_DarkRoom</defName>
+    <label>afraid of the dark</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GDarkRoom</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>1</answerDays>
+    <texts>
+      <li>{A_nameDef} has stopped wanting to go to bed. The nights are long now and {A_possessive} room is dark all through them, and {A_pronoun} lies awake listening to every creak. {B_nameDef} says {A_pronoun} will get used to it. {A_nameDef} would like a {LIGHT}.</li>
+      <li>[lowtech] {A_nameDef} came back to the fire again last night long after the others were asleep, because {A_possessive} room is as black as a cave and {A_pronoun} can't bear it. {B_nameDef} carried {A_objective} back to bed twice. {A_pronoun} asks the council for a {LIGHT}, just a small one.</li>
+      <li>[!lowtech] Some children are afraid of the dark, and {A_nameDef} is one of them. The winter nights are long and {A_possessive} room has no light in it at all. {B_nameDef} thinks a {LIGHT} would only teach {A_objective} to need one.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A {LIGHT} in {A_nameDef}'s room</label>
+        <outcome>A {LIGHT} is set up in a corner of {A_nameDef}'s room, and {A_pronoun} sleeps with it lit.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8GLamp" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_NightLight</thought></li>
+        </effects>
+        <ways><mercy>2</mercy></ways>
+      </li>
+      <li>
+        <label>{B_nameDef} sits with {A_nameDef} until {A_pronoun} sleeps</label>
+        <outcome>{B_nameDef} sits by {A_nameDef}'s bed at bedtime until {A_pronoun} is asleep.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>{B_nameDef} at {A_nameDef}'s bedside</label><who>B</who><to>Person</to><whom>A</whom><hours>19~22</hours><duration>0.75~1</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_SatWithMe</thought></li>
+        </effects>
+        <ways><mercy>1</mercy><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>Children get used to the dark</label>
+        <outcome>The council said children get used to the dark. {A_nameDef} pulls the blanket over {A_possessive} head.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_StillDark</thought></li>
+        </effects>
+        <ways><tradition>1</tradition><mercy>-1</mercy></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_NightLight</defName>
+    <durationDays>8</durationDays>
+    <stages><li><label>a light in my room</label><description>I have my own light now. The corners don't look like anything when it's lit.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_SatWithMe</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>someone sat with me</label><description>Someone sat by my bed until I fell asleep. The dark wasn't so bad then.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_StillDark</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>still dark</label><description>They said I'd get used to the dark. I haven't yet.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R8G-C10. The newcomer's own ways ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR8_NewcomerWays</defName>
+    <label>the newcomer's own ways</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R8GNewcomerWays</workerClass>
+    <weight>1</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>1.5</answerDays>
+    <texts>
+      <li>{A_nameDef} has been with the colony only a little while and still does things the way {A_possessive} own people did them, and does them well. {A_pronoun} would like to show the others how {A_possessive} people go about {SKILL}. {B_nameDef}, who has been here longest, says the colony has its own ways and they work.</li>
+      <li>[theirTribal] {A_nameDef} grew up in a tribe, and it shows in everything {A_pronoun} does: how {A_pronoun} sits, how {A_pronoun} eats, how {A_pronoun} goes about {SKILL}. {B_nameDef} keeps correcting {A_objective}. {A_nameDef} has started to stop asking anyone anything.</li>
+      <li>[theirMedieval] {A_nameDef} came from a people of keeps and guilds, where a craft is learned at a master's elbow for years. {A_pronoun} is good at {SKILL} and would teach it the old way. {B_nameDef} says nobody here has years to stand at anyone's elbow.</li>
+      <li>[theirIndustrial] {A_nameDef} was raised in a town with machines in it, and goes about {SKILL} the way a town teaches it: quickly, by the book. {B_nameDef} thinks {A_pronoun} looks down on how things are done here. {A_nameDef} says {A_pronoun} only wants to help.</li>
+      <li>[theirSpacer] {A_nameDef} grew up among people who crossed between the stars, and some of what {A_pronoun} knows about {SKILL} sounds like magic to the rest of the colony. {B_nameDef} says it is showing off. {A_nameDef} would like to show it properly, once.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>{A_nameDef} shows how {A_possessive} people do it</label>
+        <outcome>{A_nameDef} spends an evening showing {B_nameDef} how {A_possessive} people go about {SKILL}.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>{A_nameDef} shows {B_nameDef} the ways of {A_possessive} people</label><teacher>A</teacher><student>B</student><xpPerHour>150</xpPerHour><hours>17~21</hours><duration>1.5~2</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_WaysShown</thought></li>
+        </effects>
+        <ways><openness>3</openness></ways>
+      </li>
+      <li>
+        <label>{B_nameDef} takes {A_nameDef} under {B_possessive} wing</label>
+        <outcome>{B_nameDef} sits down with {A_nameDef} one evening and tells {A_objective} how things are done here, and why.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>{B_nameDef} and {A_nameDef} at the table</label><who>B</who><to>Person</to><whom>A</whom><sit>true</sit><hours>17~21</hours><duration>1~1.5</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_StrainRelief"><target>A</target><amount>6</amount></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_TakenIn</thought></li>
+        </effects>
+        <ways><tradition>1</tradition><mercy>1</mercy></ways>
+      </li>
+      <li>
+        <label>The colony's ways are the ways here</label>
+        <outcome>The council said the colony's ways are the ways here. {A_nameDef} will have to get used to them.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR8_WaysRefused</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR8_OurWays</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>3</amount></li>
+        </effects>
+        <ways><tradition>2</tradition><openness>-1</openness></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_WaysShown</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>showed them my people's ways</label><description>The council let me show how my people do it. They watched, and some of them even tried it.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_TakenIn</defName>
+    <durationDays>5</durationDays>
+    <stages><li><label>taken under someone's wing</label><description>Someone sat down with me and explained how things are done here. It's easier now that I know why.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_WaysRefused</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>my ways not wanted</label><description>The council says the colony's ways are the ways here. Mine were good enough for my people.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR8_OurWays</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>our ways kept</label><description>The council kept to our ways. They've served us well enough.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

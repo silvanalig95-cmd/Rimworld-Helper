@@ -193,7 +193,9 @@ namespace ColonyCouncil
             // Round 7 (docs/content-update-proposals-2.md, D1 to D15): of whichever god their people hold (BetweenFaith*.cs), and
             // the Guest's and the Hum's own (BetweenRound2Gods.cs).
             new FaithDare(), new FaithCameThrough(), new FaithSides(), new EnnuBurying(), new FaithLittleShrine(), new FaithTurned(), new PipWake(),
-            new FaithTakenOffering(), new FaithBookRead(), new FaithWeddingSign(), new FaithRaiderWord(), new FaithGift(), new FaithBargain(), new FaithLightning()
+            new FaithTakenOffering(), new FaithBookRead(), new FaithWeddingSign(), new FaithRaiderWord(), new FaithGift(), new FaithBargain(), new FaithLightning(),
+            // The content round 8 (docs/content-round-8-gods-council.md, R8G-6 to R8G-8; BetweenRound8.cs).
+            new DucatRepaid(), new UndertowHunger(), new MogMouser()
         };
 
         public static BetweenKind KindOf(OwnHappening h) => Kinds.FirstOrDefault(k => k.H == h);

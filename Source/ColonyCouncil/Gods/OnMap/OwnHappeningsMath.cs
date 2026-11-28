@@ -246,7 +246,28 @@ namespace ColonyCouncil
         /// <summary>G5: on a full-moon night the sea comes up the shore further than anyone has seen, and goes back at first light.</summary>
         SeleneTide,
         /// <summary>G6: on a foggy morning on high ground someone sees their own shadow huge on the mist with a ring of light round it.</summary>
-        CirrusGlory
+        CirrusGlory,
+
+        // ---- The content round 8, the gods' happenings (docs/content-round-8-gods-council.md; Gods/OnMap/OwnRound8.cs on the
+        // land, Gods/OnMap/Between/BetweenRound8.cs between the colony's people; the rules in Round8GodsCouncilMath.cs), added
+        // last. The first five are on the land, the last three between two of the colony's people. ----
+
+        /// <summary>R8G-1: after a downpour on wet or warm land small fish lie flapping on the colony's open ground.</summary>
+        MurmurFishRain,
+        /// <summary>R8G-2: at night a cat sits on the colony's graves, and the wild beast prowling near them goes off the land.</summary>
+        MogGraveWatch,
+        /// <summary>R8G-3: someone caught out in the hard cold finds the snow banked up round them on the open side, and warms.</summary>
+        HushWindbreak,
+        /// <summary>R8G-4: at dawn in the growing season the poisoned ground round a living tree is clean again, grass coming up on it.</summary>
+        HollinCleanGround,
+        /// <summary>R8G-5: on a windy day in a dry land the sand blows off a pack beast long dead, its packs still on.</summary>
+        DucatLostCaravan,
+        /// <summary>R8G-6: one carried out of a fight carries the best meal in the stores to the one who carried them.</summary>
+        DucatRepaid,
+        /// <summary>R8G-7: in a hungry time someone brings a meal to one of the colony going hungry in the night, and sits while they eat.</summary>
+        UndertowHunger,
+        /// <summary>R8G-8: a cat catches the rat in the colony's stores; the one who feeds it and the one who wants it out come to look.</summary>
+        MogMouser
     }
 
     /// <summary>The one word Hollin's dryads give, each pointing at something real on the land.</summary>
@@ -397,8 +418,9 @@ namespace ColonyCouncil
                 case OwnHappening.RevelLetGo: return (12f, 3f, 10f);
                 case OwnHappening.RevelSatyr: return (30f, 15f, 30f);
                 case OwnHappening.RevelCup: return (12f, 10f, 15f);
-                // Round 6, the gods between the colony's people (OwnBetweenMath.cs); the content round 3's on the land (Round3EventsMath.cs).
-                default: return IsLand3(h) ? Land3PaceOf(h) : BetweenPaceOf(h);
+                // Round 6, the gods between the colony's people (OwnBetweenMath.cs); the content round 3's on the land (Round3EventsMath.cs);
+                // the content round 8's (Round8GodsCouncilMath.cs).
+                default: return IsRound8(h) ? Round8PaceOf(h) : IsLand3(h) ? Land3PaceOf(h) : BetweenPaceOf(h);
             }
         }
 

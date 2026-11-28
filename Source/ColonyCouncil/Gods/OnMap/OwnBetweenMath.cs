@@ -99,15 +99,19 @@ namespace ColonyCouncil
                 case OwnHappening.FaithGift: return (12f, 0f, 0f);
                 case OwnHappening.FaithBargain: return (25f, 12f, 20f);
                 case OwnHappening.FaithLightning: return (60f, 0f, 0f);
-                default: return (30f, 0f, 0f);
+                // The content round 8's three between two (Round8GodsCouncilMath.cs).
+                default: return IsRound8(h) ? Round8PaceOf(h) : (30f, 0f, 0f);
             }
         }
 
         /// <summary>The first of the happenings between the colony's people in the shared list (added last, so a save's list keeps its order).</summary>
         public const OwnHappening FirstBetween = OwnHappening.HollinBound;
 
-        /// <summary>A happening is one of those between the colony's people (the content round 3's on the land come after them).</summary>
-        public static bool IsBetween(OwnHappening h) => h >= FirstBetween && !IsLand3(h);
+        /// <summary>
+        /// A happening is one of those between the colony's people (the content round 3's on the land come after them, then the
+        /// content round 8's, whose last three are between two again).
+        /// </summary>
+        public static bool IsBetween(OwnHappening h) => h >= FirstBetween && !IsLand3(h) && !IsRound8Land(h);
 
         /// <summary>
         /// The chance one that follows something (a fight, a fine piece, a body sealed, a newcomer, a hunt, an insult) comes

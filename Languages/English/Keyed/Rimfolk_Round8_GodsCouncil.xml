@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The content round 8 (docs/content-round-8-gods-council.md). The gods' cards and messages in plain words, a god never
+       named in a card's text: CC_GodR8_<what>_Title is a card's title, _TitleNamed the title where the colony knows it was that
+       god ({GOD}, the colony's name for it), _Text, _Text_2 and _Text_3 its three wordings. CC_GodR8_Saw_ and CC_GodB_Saw_
+       lines are what the colony's book keeps, in its witness's words ({WHO}, else someone at {HOME}). CC_GodB_ keys are the
+       frame of the gods between the colony's people (Gods/OnMap/Between/Between.cs); CC_R8G_ keys are the council's. -->
+
+  <!-- ===== R8G-1. The fish in the rain ===== -->
+  <CC_GodR8_FishRain_Title>Fish on the ground</CC_GodR8_FishRain_Title>
+  <CC_GodR8_FishRain_TitleNamed>{GOD}'s fish</CC_GodR8_FishRain_TitleNamed>
+  <CC_GodR8_FishRain_Text>In the downpour, small fish have come down on {HOME} with the rain. A handful of {FISH} lie flapping here and there across the yard, and the haulers can bring them in.</CC_GodR8_FishRain_Text>
+  <CC_GodR8_FishRain_Text_2>The rain at {HOME} brought more than water: {FISH} are lying in the yard in small heaps, still alive and flapping, and they are good to eat.</CC_GodR8_FishRain_Text_2>
+  <CC_GodR8_FishRain_Text_3>After the heavy rain there are {FISH} on the open ground of {HOME}, a few here and a few there, as if they fell with the rain. They are good to eat.</CC_GodR8_FishRain_Text_3>
+  <CC_GodR8_Saw_FishRain>{WHO} found {FISH} lying on the open ground at {HOME} after a heavy rain, as if they had fallen with it.</CC_GodR8_Saw_FishRain>
+
+  <!-- ===== R8G-2. The cat on the graves ===== -->
+  <CC_GodR8_GraveWatch_Title>A cat on the graves</CC_GodR8_GraveWatch_Title>
+  <CC_GodR8_GraveWatch_TitleNamed>{GOD}'s cat on the graves</CC_GodR8_GraveWatch_TitleNamed>
+  <CC_GodR8_GraveWatch_Text>In the night the {BEAST} prowling near the dead of {HOME} came no closer: a cat walked out and sat down on the grave facing it, and the {BEAST} turned away and went off toward the edge of the land.</CC_GodR8_GraveWatch_Text>
+  <CC_GodR8_GraveWatch_Text_2>A cat is sitting on a grave at {HOME} tonight, facing out into the dark. The {BEAST} that was nosing about near the dead has turned and gone off the land.</CC_GodR8_GraveWatch_Text_2>
+  <CC_GodR8_GraveWatch_Text_3>When the {BEAST} came close to the graves of {HOME} in the night, a cat came and sat on them and stared at it. The {BEAST} would not come any nearer, and is leaving the land.</CC_GodR8_GraveWatch_Text_3>
+  <CC_GodR8_Saw_GraveWatch>{WHO} saw a cat sit down on a grave at {HOME} in the night, facing the {BEAST} that was prowling near the dead, and the {BEAST} went away.</CC_GodR8_Saw_GraveWatch>
+
+  <!-- ===== R8G-3. The snow banked up ===== -->
+  <CC_GodR8_Windbreak_Title>The snow banked up</CC_GodR8_Windbreak_Title>
+  <CC_GodR8_Windbreak_TitleNamed>Sheltered by {GOD}</CC_GodR8_Windbreak_TitleNamed>
+  <CC_GodR8_Windbreak_Text>{PAWN_nameDef} was caught out in the cold at {HOME} and freezing. The snow has piled up round {PAWN_objective} on the open side in a low bank, out of the wind, and {PAWN_pronoun} is warming.</CC_GodR8_Windbreak_Text>
+  <CC_GodR8_Windbreak_Text_2>Out in the bitter cold at {HOME}, {PAWN_nameDef} found the snow banked up beside {PAWN_objective} like a wall where there was none a moment ago. In its lee the wind stopped, and {PAWN_pronoun} is warming.</CC_GodR8_Windbreak_Text_2>
+  <CC_GodR8_Windbreak_Text_3>{PAWN_nameDef} was shaking with cold out in the open at {HOME} when the snow drifted up round {PAWN_objective} into a bank against the wind, and {PAWN_pronoun} is less cold now.</CC_GodR8_Windbreak_Text_3>
+  <CC_GodR8_Saw_Windbreak>{WHO} was freezing out in the open at {HOME} when the snow banked up round them against the wind, and the cold eased.</CC_GodR8_Saw_Windbreak>
+
+  <!-- ===== R8G-4. The clean ground ===== -->
+  <CC_GodR8_CleanGround_Title>Clean ground</CC_GodR8_CleanGround_Title>
+  <CC_GodR8_CleanGround_TitleNamed>{GOD}'s clean ground</CC_GodR8_CleanGround_TitleNamed>
+  <CC_GodR8_CleanGround_Text>At dawn the poisoned ground round the {TREE} {PLACE} is clean again, dark and healthy, and grass is coming up on it.</CC_GodR8_CleanGround_Text>
+  <CC_GodR8_CleanGround_Text_2>The ground round the {TREE} {PLACE} was poisoned yesterday. This morning it is clean soil again, with new grass in it.</CC_GodR8_CleanGround_Text_2>
+  <CC_GodR8_CleanGround_Text_3>Overnight the pollution round the {TREE} {PLACE} has gone from the ground, in a ring about the tree, and grass is already showing there.</CC_GodR8_CleanGround_Text_3>
+  <CC_GodR8_Saw_CleanGround>{WHO} found the poisoned ground round the {TREE} at {HOME} clean again at dawn, with grass coming up on it.</CC_GodR8_Saw_CleanGround>
+
+  <!-- ===== R8G-5. The lost caravan ===== -->
+  <CC_GodR8_LostCaravan_Title>A caravan's packs</CC_GodR8_LostCaravan_Title>
+  <CC_GodR8_LostCaravan_TitleNamed>{GOD}'s lost caravan</CC_GodR8_LostCaravan_TitleNamed>
+  <CC_GodR8_LostCaravan_Text>The wind has blown the sand off something {PLACE}: a caravan's packs, lost long ago, the straps rotted through and the goods inside still whole. There are {GOODS} in them, and they are anyone's to carry in.</CC_GodR8_LostCaravan_Text>
+  <CC_GodR8_LostCaravan_Text_2>Out {PLACE} the wind has uncovered the packs of a caravan that never got where it was going. Inside are {GOODS}, still good.</CC_GodR8_LostCaravan_Text_2>
+  <CC_GodR8_LostCaravan_Text_3>A strong wind has scoured the ground {PLACE} and left a caravan's old packs lying in the open, with {GOODS} in them. Whoever owned them is long gone.</CC_GodR8_LostCaravan_Text_3>
+  <CC_GodR8_Saw_LostCaravan>{WHO} found a caravan's old packs {PLACE} at {HOME}, uncovered by the wind, with the goods still in them.</CC_GodR8_Saw_LostCaravan>
+
+  <!-- ===== R8G-6. A good turn repaid ===== -->
+  <CC_GodB_DucatRepaid_Text>{A} carried {FOOD} from the stores to {B}, who carried {A} out of the fight, and stood with {B} while {B} ate it.</CC_GodB_DucatRepaid_Text>
+  <CC_GodB_DucatRepaid_Text_2>At supper {A} brought {B} the best food in the stores, {FOOD}, for the time {B} carried {A} out of a fight, and stayed while {B} ate.</CC_GodB_DucatRepaid_Text_2>
+  <CC_GodB_DucatRepaid_Text_3>{A} has not forgotten who carried {A} out of the fight. This evening {A} took {FOOD} to {B} and waited while {B} ate it.</CC_GodB_DucatRepaid_Text_3>
+  <CC_GodB_DucatRepaid_What>{FOOD} at supper</CC_GodB_DucatRepaid_What>
+  <CC_GodB_Saw_DucatRepaid>{WHO} took {FOOD} from the stores at {HOME} to {OTHER}, who had once carried them out of a fight.</CC_GodB_Saw_DucatRepaid>
+
+  <!-- ===== R8G-7. Fed in the night ===== -->
+  <CC_GodB_UndertowHunger_Text>{A} has been going hungry. In the night {B} brought {A} {FOOD} from what is left in the stores and stood by while {A} ate it.</CC_GodB_UndertowHunger_Text>
+  <CC_GodB_UndertowHunger_Text_2>{B} carried {FOOD} to {A} in the night, who has been going hungry, and stayed until {A} had eaten all of it.</CC_GodB_UndertowHunger_Text_2>
+  <CC_GodB_UndertowHunger_Text_3>Late at night {A}, hungry for days, was brought {FOOD} by {B}, who waited beside {A} until it was gone.</CC_GodB_UndertowHunger_Text_3>
+  <CC_GodB_UndertowHunger_What>{FOOD} in the night</CC_GodB_UndertowHunger_What>
+  <CC_GodB_Saw_UndertowHunger>{WHO} carried {FOOD} to {OTHER} in the night at {HOME}, in a hungry time, and the dark round {OTHER} seemed to draw back.</CC_GodB_Saw_UndertowHunger>
+
+  <!-- ===== R8G-8. The cat in the stores ===== -->
+  <CC_GodB_MogMouser_Text>A cat of the colony's caught the {BEAST} that got onto the colony's ground, and {A} and {B} came to look at it.</CC_GodB_MogMouser_Text>
+  <CC_GodB_MogMouser_Text_2>The {BEAST} in the stores did not get far: a cat of the colony's caught it, and {A} and {B} went to see.</CC_GodB_MogMouser_Text_2>
+  <CC_GodB_MogMouser_Text_3>{A} and {B} stood over the {BEAST} the cat had caught in the colony, and had something to say about it each.</CC_GodB_MogMouser_Text_3>
+  <CC_GodB_MogMouser_What>the {BEAST} the cat caught</CC_GodB_MogMouser_What>
+  <CC_GodB_Saw_MogMouser>{WHO} and {OTHER} saw a cat of the colony's catch the {BEAST} on the colony's ground at {HOME}.</CC_GodB_Saw_MogMouser>
+
+  <!-- ===== The council's questions (Dilemmas/DilemmaWorkers_Round8.cs) ===== -->
+  <CC_R8G_Gone>{PAWN} has gone on.</CC_R8G_Gone>
+  <CC_R8G_NoWood>The stores hold less than {COUNT} wood.</CC_R8G_NoWood>
+  <CC_R8G_Impact_Fire>A campfire built near {0}, out of {1} of the colony's wood, left to burn out</CC_R8G_Impact_Fire>
+  <CC_R8G_Impact_FireBrief>a fire for the travellers</CC_R8G_Impact_FireBrief>
+  <CC_R8G_FireLit>A fire has been built for {PAWN_nameDef} and the others of {FACTION}, out of the colony's own wood.</CC_R8G_FireLit>
+  <CC_R8G_NoBare>There is no bare ground left to floor.</CC_R8G_NoBare>
+  <CC_R8G_Impact_Floor>{0} cells of {1} marked for the builders over bare ground</CC_R8G_Impact_Floor>
+  <CC_R8G_Impact_FloorBrief>{0} marked</CC_R8G_Impact_FloorBrief>
+  <CC_R8G_FloorMarked>{N} cells of {FLOOR} have been marked for the builders over the bare ground.</CC_R8G_FloorMarked>
+  <CC_R8G_NoCasket>There is no empty casket now, or nobody to lay in it.</CC_R8G_NoCasket>
+  <CC_R8G_Impact_Casket>{0} lies down in the casket until a cure is found</CC_R8G_Impact_Casket>
+  <CC_R8G_Impact_CasketBrief>into the casket</CC_R8G_Impact_CasketBrief>
+  <CC_R8G_CasketGoing>{PAWN_nameDef} is going to the casket, to sleep until a cure is found.</CC_R8G_CasketGoing>
+  <CC_R8G_NoLights>No lights are left on in empty rooms now.</CC_R8G_NoLights>
+  <CC_R8G_Impact_Lights>{0} lights in empty rooms switched off by hand</CC_R8G_Impact_Lights>
+  <CC_R8G_Impact_LightsBrief>lights switched off</CC_R8G_Impact_LightsBrief>
+  <CC_R8G_LightsMarked>{N} lights in empty rooms are to be switched off.</CC_R8G_LightsMarked>
+  <CC_R8G_NoRoom>{PAWN} has no bedroom.</CC_R8G_NoRoom>
+  <CC_R8G_HasLight>The room already has a light.</CC_R8G_HasLight>
+  <CC_R8G_Impact_Lamp>A {0} set up in {1}'s bedroom</CC_R8G_Impact_Lamp>
+  <CC_R8G_Impact_LampBrief>a {0} in the room</CC_R8G_Impact_LampBrief>
+  <CC_R8G_LampSet>A {LIGHT} has been set up in {PAWN_nameDef}'s room.</CC_R8G_LampSet>
+
+</LanguageData>
