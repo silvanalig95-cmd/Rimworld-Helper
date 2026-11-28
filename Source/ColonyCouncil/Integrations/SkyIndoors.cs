@@ -16,7 +16,10 @@ namespace ColonyCouncil
     /// over the cells open to the sky only (not roofed, not fogged, as its own roof mask reads them): the same material, at
     /// the same height and with the same texture coordinates as its plane, on a mesh of the open cells' runs, built again at
     /// most twice a second when a roof or the fog changes. Everything else it draws is its own. Found by name; without the
-    /// mod, or with a version whose drawing differs, nothing happens and its own drawing stands.
+    /// mod, or with a version whose drawing differs, nothing happens and its own drawing stands. The edge is soft (the
+    /// player, the same day: "could the transition from outside roofs to the weather be more smooth?"): the layers fade over
+    /// a cell and a half round each roof's edge, nearly all of it outside, drawn with copies of the mod's own materials at a
+    /// share of their strength (<see cref="SkyIndoorsMath.Pieces"/>).
     /// </summary>
     public static class SkyIndoors
     {
@@ -54,11 +57,26 @@ namespace ColonyCouncil
         private sealed class Sky
         {
             public Map map;
-            public Mesh mesh;
-            public bool dirty = true, hooked;
+            /// <summary>A mesh for each step of strength (index 1 to Levels; Levels is full strength), null where a step has no piece.</summary>
+            public readonly Mesh[] meshes = new Mesh[SkyIndoorsMath.Levels + 1];
+            public bool dirty = true, hooked, built;
             public float builtAt = -1000f;
             public Vector3 center;
+
+            public void Destroy()
+            {
+                for (int i = 0; i < meshes.Length; i++)
+                    if (meshes[i] != null)
+                    {
+                        UnityEngine.Object.Destroy(meshes[i]);
+                        meshes[i] = null;
+                    }
+            }
         }
+
+        /// <summary>For each of the mod's sky materials, a copy for each step below full, its strength scaled each frame.</summary>
+        private static readonly Dictionary<Material, Material[]> steps = new Dictionary<Material, Material[]>();
+        private static readonly int StrengthId = Shader.PropertyToID("_Strength"), DensityId = Shader.PropertyToID("_Density");
 
         private static readonly Dictionary<int, Sky> skies = new Dictionary<int, Sky>();
         private static bool failed;
@@ -72,8 +90,7 @@ namespace ColonyCouncil
         /// <summary>Drops the meshes (a game left, a map gone).</summary>
         public static void Clear()
         {
-            foreach (var s in skies.Values)
-                if (s.mesh != null) UnityEngine.Object.Destroy(s.mesh);
+            foreach (var s in skies.Values) s.Destroy();
             skies.Clear();
         }
 
@@ -88,10 +105,26 @@ namespace ColonyCouncil
             if (map == null) return false;
             try
             {
-                var mesh = MeshFor(map, center);
-                // Nothing open to the sky: nothing of the sky is drawn.
-                if (mesh == null) return true;
-                Graphics.DrawMesh(mesh, new Vector3(0f, altitude, 0f), Quaternion.identity, mat, layer >= 0 ? layer : 0);
+                var sky = SkyFor(map, center);
+                var at = new Vector3(0f, altitude, 0f);
+                int lay = layer >= 0 ? layer : 0;
+                // Full strength as the mod sets it; each step of the soft edge with a copy of its material at that share of its
+                // strength (its shadows' strength, its haze's density, its events' strength). Nothing open: nothing drawn.
+                var full = sky.meshes[SkyIndoorsMath.Levels];
+                if (full != null) Graphics.DrawMesh(full, at, Quaternion.identity, mat, lay);
+                Material[] copies = null;
+                for (int level = 1; level < SkyIndoorsMath.Levels; level++)
+                {
+                    var mesh = sky.meshes[level];
+                    if (mesh == null) continue;
+                    copies ??= StepsOf(mat);
+                    var m = copies[level];
+                    m.CopyPropertiesFromMaterial(mat);
+                    float share = SkyIndoorsMath.Share(level);
+                    if (mat.HasProperty(StrengthId)) m.SetFloat(StrengthId, mat.GetFloat(StrengthId) * share);
+                    if (mat.HasProperty(DensityId)) m.SetFloat(DensityId, mat.GetFloat(DensityId) * share);
+                    Graphics.DrawMesh(mesh, at, Quaternion.identity, m, lay);
+                }
                 return true;
             }
             catch (Exception e)
@@ -102,12 +135,22 @@ namespace ColonyCouncil
             }
         }
 
-        private static Mesh MeshFor(Map map, Vector3 center)
+        /// <summary>The material's copies for the steps below full (made once for each of the mod's materials).</summary>
+        private static Material[] StepsOf(Material mat)
+        {
+            if (steps.TryGetValue(mat, out var copies)) return copies;
+            copies = new Material[SkyIndoorsMath.Levels];
+            for (int i = 1; i < copies.Length; i++) copies[i] = new Material(mat) { name = mat.name + "_RimfolkEdge" + i };
+            steps[mat] = copies;
+            return copies;
+        }
+
+        private static Sky SkyFor(Map map, Vector3 center)
         {
             if (!skies.TryGetValue(map.uniqueID, out var s) || s.map != map)
             {
-                // A map gone since, or another game's of the same number: its mesh with it.
-                if (s?.mesh != null) UnityEngine.Object.Destroy(s.mesh);
+                // A map gone since, or another game's of the same number: its meshes with it.
+                s?.Destroy();
                 if (skies.Count > 8) Clear();
                 skies[map.uniqueID] = s = new Sky { map = map };
             }
@@ -125,14 +168,15 @@ namespace ColonyCouncil
                 s.hooked = true;
             }
             float now = Time.realtimeSinceStartup;
-            if (s.mesh == null || center != s.center || (s.dirty && (now - s.builtAt >= SkyIndoorsMath.RebuildEvery || now < s.builtAt)))
+            if (!s.built || center != s.center || (s.dirty && (now - s.builtAt >= SkyIndoorsMath.RebuildEvery || now < s.builtAt)))
             {
                 Build(map, center, s);
+                s.built = true;
                 s.builtAt = now;
                 s.dirty = false;
                 s.center = center;
             }
-            return s.mesh != null && s.mesh.vertexCount > 0 ? s.mesh : null;
+            return s;
         }
 
         private static void Build(Map map, Vector3 center, Sky s)
@@ -148,20 +192,41 @@ namespace ColonyCouncil
                     int i = idx.CellToIndex(x, z);
                     open[z * w + x] = !roofs.Roofed(i) && !fog.IsFogged(i);
                 }
-            var runs = SkyIndoorsMath.Runs(open, w, h);
-            int n = SkyIndoorsMath.Vertices(runs.Count);
+            var pieces = SkyIndoorsMath.Pieces(open, w, h);
+            var byLevel = new List<SkyIndoorsMath.Piece>[SkyIndoorsMath.Levels + 1];
+            foreach (var p in pieces)
+                (byLevel[p.level] ??= new List<SkyIndoorsMath.Piece>()).Add(p);
+            for (int level = 1; level <= SkyIndoorsMath.Levels; level++)
+            {
+                var list = byLevel[level];
+                if (list == null || list.Count == 0)
+                {
+                    if (s.meshes[level] != null)
+                    {
+                        UnityEngine.Object.Destroy(s.meshes[level]);
+                        s.meshes[level] = null;
+                    }
+                    continue;
+                }
+                s.meshes[level] = Fill(s.meshes[level], list, center, level);
+            }
+        }
+
+        /// <summary>A mesh of the pieces, its texture coordinates the whole-map plane's.</summary>
+        private static Mesh Fill(Mesh mesh, List<SkyIndoorsMath.Piece> list, Vector3 center, int level)
+        {
+            int n = SkyIndoorsMath.Vertices(list.Count);
             var verts = new Vector3[n];
             var uvs = new Vector2[n];
-            var tris = new int[runs.Count * 6];
-            for (int r = 0; r < runs.Count; r++)
+            var tris = new int[list.Count * 6];
+            for (int r = 0; r < list.Count; r++)
             {
-                var run = runs[r];
-                float x0 = run.x0, x1 = run.x1 + 1, z0 = run.z, z1 = run.z + 1;
+                var p = list[r];
                 int v = r * 4;
-                verts[v] = new Vector3(x0, 0f, z0);
-                verts[v + 1] = new Vector3(x0, 0f, z1);
-                verts[v + 2] = new Vector3(x1, 0f, z1);
-                verts[v + 3] = new Vector3(x1, 0f, z0);
+                verts[v] = new Vector3(p.x0, 0f, p.z0);
+                verts[v + 1] = new Vector3(p.x0, 0f, p.z1);
+                verts[v + 2] = new Vector3(p.x1, 0f, p.z1);
+                verts[v + 3] = new Vector3(p.x1, 0f, p.z0);
                 for (int k = 0; k < 4; k++)
                     uvs[v + k] = new Vector2(SkyIndoorsMath.PlaneUv(verts[v + k].x, center.x), SkyIndoorsMath.PlaneUv(verts[v + k].z, center.z));
                 int t = r * 6;
@@ -172,13 +237,14 @@ namespace ColonyCouncil
                 tris[t + 4] = v + 2;
                 tris[t + 5] = v + 3;
             }
-            if (s.mesh == null) s.mesh = new Mesh { name = "Rimfolk_OpenSky" };
-            else s.mesh.Clear();
-            s.mesh.indexFormat = n > SkyIndoorsMath.MaxVertices16 ? IndexFormat.UInt32 : IndexFormat.UInt16;
-            s.mesh.vertices = verts;
-            s.mesh.uv = uvs;
-            s.mesh.triangles = tris;
-            s.mesh.RecalculateBounds();
+            if (mesh == null) mesh = new Mesh { name = "Rimfolk_OpenSky" + level };
+            else mesh.Clear();
+            mesh.indexFormat = n > SkyIndoorsMath.MaxVertices16 ? IndexFormat.UInt32 : IndexFormat.UInt16;
+            mesh.vertices = verts;
+            mesh.uv = uvs;
+            mesh.triangles = tris;
+            mesh.RecalculateBounds();
+            return mesh;
         }
     }
 

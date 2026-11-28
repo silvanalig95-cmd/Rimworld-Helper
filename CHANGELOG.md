@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A softer edge to the sky
+
+*28 November 2026, version 0.335.0*
+
+- With Dynamic Atmosphere, its clouds, haze and tints no longer stop in a hard line at a roof's edge: they fade out over about a cell and a half, nearly all of it outside, so roofed rooms still keep their own light.
+- The fade follows every roof, the corners included, and is worked out again when a roof is built or taken down.
+
 ## The picture stands on the pane
 
 *28 November 2026, version 0.334.0*

@@ -53,6 +53,37 @@ public static class SkyIndoorsTests
         C(SkyIndoorsMath.Vertices(250 * 125) > SkyIndoorsMath.MaxVertices16 && SkyIndoorsMath.Vertices(1000) < SkyIndoorsMath.MaxVertices16,
             "a mesh past 65,000 vertices takes 32-bit indices; a map's usual few hundred runs don't need them");
 
+        // ================= The soft edge =================
+
+        C(SkyIndoorsMath.Fade(-SkyIndoorsMath.FadeIn) == 0f && SkyIndoorsMath.Fade(SkyIndoorsMath.FadeOut) == 1f && SkyIndoorsMath.Fade(-1f) == 0f && SkyIndoorsMath.Fade(2f) == 1f
+          && SkyIndoorsMath.Fade(0f) > 0.2f && SkyIndoorsMath.Fade(0f) < 0.3f, "the fade: nothing a third of a cell in under a roof, full a cell and a bit out, about a quarter at the edge");
+        C(SkyIndoorsMath.FadeIn < 0.5f && Math.Abs(SkyIndoorsMath.FadeIn + SkyIndoorsMath.FadeOut - 1.5f) < 1e-5, "nearly all of the fade lies outside the roof, a cell and a half in all");
+        C(SkyIndoorsMath.Level(0f) == 0 && SkyIndoorsMath.Level(1f) == SkyIndoorsMath.Levels && SkyIndoorsMath.Level(0.5f) == SkyIndoorsMath.Levels / 2
+          && SkyIndoorsMath.Share(SkyIndoorsMath.Levels) == 1f && SkyIndoorsMath.Share(0) == 0f, "eight steps, the last the layer as the mod draws it");
+        var room = Grid("..........", "..........", "..........", "...####...", "...####...", "...####...", "...####...", "..........", "..........", "..........");
+        C(SkyIndoorsMath.Signed(room, 10, 10, 5f, 5f) < -0.9f && SkyIndoorsMath.Signed(room, 10, 10, 1f, 1f) == SkyIndoorsMath.Reach
+          && Math.Abs(SkyIndoorsMath.Signed(room, 10, 10, 2.5f, 5f) - 0.5f) < 1e-4, "the distance to a roof's edge: negative under it, positive outside, capped at the reach");
+        var pieces = SkyIndoorsMath.Pieces(room, 10, 10);
+        bool Covered(float x, float z, out int level)
+        {
+            foreach (var p in pieces)
+                if (x >= p.x0 && x < p.x1 && z >= p.z0 && z < p.z1)
+                {
+                    level = p.level;
+                    return true;
+                }
+            level = 0;
+            return false;
+        }
+        C(!Covered(5f, 5f, out _) && !Covered(4.5f, 4.5f, out _), "nothing of the sky under the roof past the fade");
+        C(Covered(0.1f, 0.1f, out int far) && far == SkyIndoorsMath.Levels && Covered(9.9f, 9.9f, out int far2) && far2 == SkyIndoorsMath.Levels, "the open far from the roof at full strength");
+        Covered(2.9f, 5f, out int edge);
+        Covered(2.1f, 5f, out int nearer);
+        Covered(1.4f, 5f, out int outer);
+        C(edge > 0 && edge < nearer && nearer <= outer && outer == SkyIndoorsMath.Levels, $"stepping up from the roof's edge outward ({edge}, {nearer}, {outer})");
+        C(pieces.All(p => p.x1 > p.x0 && p.z1 > p.z0 && p.level > 0 && p.level <= SkyIndoorsMath.Levels), "every piece has a size and a step");
+        C(SkyIndoorsMath.Pieces(Grid("....", "...."), 4, 2).Count == 2, "no roof near: a run a row, as before");
+
         // ================= The plane's texture coordinates =================
 
         C(Math.Abs(SkyIndoorsMath.PlaneUv(125.5f, 125.5f) - 100f) < 1e-4 && Math.Abs(SkyIndoorsMath.PlaneUv(135.5f, 125.5f) - 101f) < 1e-4

@@ -1088,7 +1088,12 @@ most sense." So, in this order, three builds at a time:
   centre, 0 to 200), rebuilt at most twice a second on a roof (`RoofGrid.SetRoof` postfix) or fog change; setting
   `skyIndoorsClear` (on, deeper hooks) under Dynamic Atmosphere on the other mods' page. Not seen in the game: whether
   its shaders read world position or the plane's coordinates (both are kept), and the look at the edges of roofs.
-  Tests: SkyIndoorsTests.
+  Tests: SkyIndoorsTests. Then (0.335.0; the player with a screenshot: "could the transition from outside roofs to the
+  weather be more smooth? to make it look less noticeable"): a soft edge. `SkyIndoorsMath.Pieces` cuts the map into
+  pieces at eight steps of strength by each point's distance to a roof's edge (`Signed`, `Fade`: from nothing 0.35 of a
+  cell in under the roof to full 1.15 out), in quarter cells along rows with an edge near and whole runs elsewhere;
+  `SkyIndoors` draws full strength with the mod's material and each step with a copy at that share of its `_Strength`
+  (shadows, events) or `_Density` (haze), the copies' other properties copied from the mod's each frame.
 - **Asked (28 November 2026; the player: "there's some sound. It's like a flute sound playing in the background, not the
   soundtrack actually from the game ... I'd like to know where it comes from and whether it ends").** Rimfolk ships no
   sound of its own; it plays the game's, the DLCs' and the mods' sounds by name. Flute-like ones it uses: Ideology's
