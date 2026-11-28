@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8 (docs/content-round-8-events.md, R8E-N1 and R8E-N2): two small troubles that visitors bring, in the frame of
+    the home's nuisances (Source/ColonyCouncil/Strangers/Nuisances.cs; the checks in Happenings/Round8Events.cs) and read from
+    the real map like the others: guests a few steps from someone's bed in the morning were up talking near it in the night, and
+    a camp of strangers on the colony's land kept its fire going late within a short walk of the bedrooms. Each costs some of the
+    night's rest, as its lines tell. Fixing the cause is the cure: guests given a place to sleep away from the bedrooms, a camp
+    moving on. Moods in Defs/ThoughtDefs/Rimfolk_Round8_Events_Thoughts.xml. Plain words; {A_...} the colonist, {THING} the
+    guests' people.
+  -->
+
+  <ColonyCouncil.NuisanceDef>
+    <defName>Rimfolk_R8E_Nuisance_GuestsLate</defName>
+    <label>guests up late</label>
+    <checkClass>ColonyCouncil.NuisanceCheck_R8EGuestsLate</checkClass>
+    <who>morning</who>
+    <children>true</children>
+    <weight>0.8</weight>
+    <cooldownDays>4</cooldownDays>
+    <thought>Rimfolk_R8E_Nuisance_GuestsLate</thought>
+    <rest>0.05</rest>
+    <texts>
+      <li>The visitors of {THING} sat up talking near {A_nameDef}'s bed until late, and {A_pronoun} got little sleep.</li>
+      <li>{A_nameDef} lay awake half the night listening to the guests of {THING} talking a few steps away.</li>
+      <li>The guests were up late laughing and talking, and {A_nameDef} heard every word from {A_possessive} bed.</li>
+      <li>{A_nameDef} got up twice in the night to ask the visitors to keep their voices down.</li>
+      <li>[winter] The guests sat up late in the cold talking about the road ahead, close enough for {A_nameDef} to hear every word.</li>
+      <li>[child] {A_nameDef} stayed awake listening to the visitors' stories, and is yawning at breakfast.</li>
+    </texts>
+  </ColonyCouncil.NuisanceDef>
+
+  <ColonyCouncil.NuisanceDef>
+    <defName>Rimfolk_R8E_Nuisance_CampLate</defName>
+    <label>the camp up late</label>
+    <checkClass>ColonyCouncil.NuisanceCheck_R8ECampLate</checkClass>
+    <who>morning</who>
+    <children>true</children>
+    <weight>0.7</weight>
+    <cooldownDays>5</cooldownDays>
+    <thought>Rimfolk_R8E_Nuisance_CampLate</thought>
+    <rest>0.05</rest>
+    <texts>
+      <li>The people camped near the colony kept their fire going and talked until late, and {A_nameDef} slept badly.</li>
+      <li>Voices from the strangers' camp carried to {A_nameDef}'s bed for half the night.</li>
+      <li>{A_nameDef} could hear the camp's people laughing by their fire long after the colony had gone to bed.</li>
+      <li>[winter] The camp kept a big fire going against the cold, and the crackle and the voices kept {A_nameDef} awake.</li>
+      <li>[child] {A_nameDef} lay awake watching the light of the strangers' fire on the wall and listening to them talk.</li>
+    </texts>
+  </ColonyCouncil.NuisanceDef>
+
+</Defs>

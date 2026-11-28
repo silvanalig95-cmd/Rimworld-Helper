@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8 (docs/content-round-8-events.md, R8E-X1 to R8E-X3): three more moments between one of the colony's grown
+    people ({A_...}) and a visitor ({X_...}; {FACTION} their people), for the lands and hours the encounters reach least: the
+    dew caught at first light in the desert, a net against the insects at night in the jungle or the marsh, and the stars a
+    travelling people steer by, on a clear night anywhere. Lines are tagged for a visitor of a low-tech or a high-tech people
+    (theirLowtech, theirHightech). Plain words; no god named. Moods in Defs/ThoughtDefs/Rimfolk_Round8_Events_Thoughts.xml.
+  -->
+
+  <!-- ===================== R8E-X1. Dew at first light ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R8E_Enc_Dew</defName>
+    <label>dew at first light</label>
+    <weight>1</weight>
+    <cooldownDays>10</cooldownDays>
+    <lands><li>desert</li></lands>
+    <moment>morning</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} showed {A_nameDef} how {X_possessive} people catch the dew in a dry land: a cloth spread over a hollow in the cool of the night, and wrung out in the morning before the sun is up.</li>
+      <li>[theirLowtech] {X_nameDef} showed {A_nameDef} the ring of cold stones {X_possessive} people lay round a hollow, so the dew runs down them in the night and gathers at the bottom by morning.</li>
+      <li>[theirHightech] {X_nameDef} of {FACTION} told {A_nameDef} how {X_possessive} town hangs fine mesh between poles to catch the morning mist, with a gutter underneath to carry the water off.</li>
+      <li>{X_nameDef} found {A_nameDef} out early and showed {A_objective} which desert plants hold water in their stems, and how to cut one without wasting it.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>250</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_R8E_Enc_Dew</thought></li>
+    </effects>
+  </ColonyCouncil.EncounterDef>
+
+  <!-- ===================== R8E-X2. A net against the night ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R8E_Enc_NightNet</defName>
+    <label>a net against the night</label>
+    <weight>1</weight>
+    <cooldownDays>10</cooldownDays>
+    <lands><li>jungle</li><li>swamp</li></lands>
+    <moment>evening|night</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} saw {A_nameDef} slapping at the insects and showed {A_objective} how {X_possessive} people keep them off at night: a net of fine cloth hung over the bed and tucked in all round.</li>
+      <li>[theirLowtech] {X_nameDef} showed {A_nameDef} how {X_possessive} people weave a net from fine bark thread, and burn green leaves at the door at dusk so the smoke keeps the insects out.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} that in {X_possessive} town the nets are soaked in a repellent, and showed {A_objective} how to make do with a fine cloth and a little oil until the colony has some.</li>
+      <li>{X_nameDef} showed {A_nameDef} how to rub crushed leaves of a plant that grows near the water on the skin before dark, the way {X_possessive} people do against the biting insects.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Crafting</skill><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_R8E_Enc_NightNet</thought></li>
+    </effects>
+  </ColonyCouncil.EncounterDef>
+
+  <!-- ===================== R8E-X3. The stars they steer by ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R8E_Enc_SteerStars</defName>
+    <label>the stars they steer by</label>
+    <weight>1</weight>
+    <cooldownDays>12</cooldownDays>
+    <moment>night,clear,outside</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} stood outside with {A_nameDef} under the clear sky and showed {A_objective} the stars {X_possessive} people steer by on a long road, and how to find the way home from them.</li>
+      <li>[theirLowtech] {X_nameDef} showed {A_nameDef} the one star that stays in its place all night while the others turn round it, and said {X_possessive} people have found their way home by it for as long as anyone remembers.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} that {X_possessive} people travel by satellite now, then pointed out the stars {X_pronoun} had learned to steer by in case the signal ever fails.</li>
+      <li>{X_nameDef} and {A_nameDef} stood outside in the dark while {X_nameDef} named the stars {X_pronoun} knew and showed which way each one sets in each season.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>under the stars with {X_nameDef}</label><to>Stranger</to><waitHours>2</waitHours><duration>0.75~1.25</duration></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Intellectual</skill><xp>250</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_R8E_Enc_SteerStars</thought></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>X</target><thought>Council_EncP_GoodCompany</thought></li>
+    </effects>
+    <ways><openness>1</openness></ways>
+  </ColonyCouncil.EncounterDef>
+
+</Defs>
