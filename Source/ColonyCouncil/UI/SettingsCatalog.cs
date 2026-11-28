@@ -533,6 +533,9 @@ namespace ColonyCouncil
             Toggle("landRecovers", "CC_Settings_LandRecovers", "CC_SetNote_LandRecovers");
             Toggle("landSickness", "CC_Settings_LandSickness", "CC_SetNote_LandSickness", "deepHooks");
             Toggle("landWater", "CC_Settings_LandWater", "CC_SetNote_LandWater");
+            // Newcomers from other lands and a tree not of this land (Nature/Newcomer*.cs, StrangeTree*.cs).
+            Toggle("landNewcomers", "CC_Settings_LandNewcomers", "CC_SetNote_LandNewcomers", "deepHooks");
+            Toggle("strangeTrees", "CC_Settings_StrangeTrees", "CC_SetNote_StrangeTrees");
             // The wild life (Nature/Wild*.cs): weather that touches it, numbers that boom and crash, migrations, predators and prey.
             Section("CC_SetSec_Wild");
             Toggle("wildWeather", "CC_Settings_WildWeather", "CC_SetNote_WildWeather");

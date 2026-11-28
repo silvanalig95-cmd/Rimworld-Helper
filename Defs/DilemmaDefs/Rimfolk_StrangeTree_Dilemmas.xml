@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    A tree not of this land (Source/ColonyCouncil/Nature/StrangeTree.cs, StrangeTreeCouncil.cs; docs/design/living-land-newcomers.md).
+    A tree that grows wild in no land like this one has taken root out on the land and has just been found. A is the
+    colony's best grower, B another of the colony. {THING} the tree, {PLACE} where it stands ("to the north"), {LAND} the
+    land trees like it grow wild in, {LANDS} which way that land differs ("warmer lands"). Tags: warm, cold, wet, dry by
+    that land (none for a land like this one), nowhere for a tree no land grows wild, fruit for one that bears food.
+    Every answer plays out on the map: A walks out to tend it, A gathers its seed and plants three young trees by the
+    colony's ground, or it is marked to be chopped and a work party fells it.
+  -->
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_StrangeTree_Council</defName>
+    <label>a tree not of this land</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_StrangeTree</workerClass>
+    <weight>1</weight>
+    <cooldownDays>30</cooldownDays>
+    <answerDays>1</answerDays>
+    <minColonists>2</minColonists>
+    <texts>
+      <li>{A_nameDef} has been out to look at the {THING} that stands {PLACE}, and came back with a leaf of it. Nobody has seen one grow on this land before, and nobody can say how it got here. {B_nameDef} thinks a tree with no business here should come down before it brings something with it. {A_nameDef} would rather look after it and see what it becomes.</li>
+      <li>[!nowhere] {A_nameDef} knows the {THING} {PLACE} from travellers' talk: trees like it grow wild in the {LAND}, a long way from here. {B_nameDef} says a tree that far from home is a strange thing to have on the land and would have it down. {A_nameDef} would tend it, or take its seed and plant a few where the colony can keep an eye on them.</li>
+      <li>[warm] The {THING} {PLACE} is a tree of warmer country, {A_nameDef} says, and nobody can tell how it took root here. It is already taller than a man. {B_nameDef} says some take a thing like that as a sign that the weather is turning, and would sooner have it down. {A_nameDef} wants to see whether it lives through the winter.</li>
+      <li>[cold] {A_nameDef} knows the {THING} {PLACE} from talk of colder lands, where it grows wild. How it came here, nobody knows. {B_nameDef} would fell it and be done with it; {A_nameDef} would tend it, or take its seed and plant a few where the colony can keep an eye on them.</li>
+      <li>[wet] The {THING} {PLACE} is a tree of wetter country, and {A_nameDef} wonders how it found enough water here. {B_nameDef} says it is a strange thing to find and would rather not have it so close. {A_nameDef} wants to keep it and see if it takes to the land.</li>
+      <li>[dry] {A_nameDef} found the {THING} growing {PLACE}, a tree of dry country that has no reason to be here. {B_nameDef} says the old people would call that a sign and either leave it well alone or cut it down at once. {A_nameDef} would tend it, or plant its seed nearer home.</li>
+      <li>[nowhere] Nobody at the council has seen trees like the {THING} grow wild anywhere, and yet one stands {PLACE}, half grown. {B_nameDef} says a tree that comes from nowhere should go back to nowhere, by the axe. {A_nameDef} says it is the most interesting thing to grow on the land in years.</li>
+      <li>[fruit] Trees like the {THING} {PLACE} bear fruit, {A_nameDef} says, though nobody here has eaten it. It is the only one of its kind on the land. {B_nameDef} would fell it before anyone gets sick from trying; {A_nameDef} would take its seed and plant a few by the colony, where the fruit could be had every year.</li>
+      <li>[lowtech] The old foresters had a saying about trees that come up where they don't belong, and {B_nameDef} remembers it: such a tree brings change with it, and nobody can say whether good or bad. The {THING} {PLACE} is one of those. {B_nameDef} would have it down; {A_nameDef} would look after it.</li>
+    </texts>
+    <defaultOption>0</defaultOption>
+    <options>
+      <li>
+        <label>Tend it</label>
+        <outcome>{A_nameDef} goes out to the {THING}, clears the ground round it and waters it. Left to grow, it may seed young ones of its kind round it.</outcome>
+        <ways><toil>1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_StrangeTreeTend" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Council_Dlm_Vindicated</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>2</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Take its seeds</label>
+        <outcome>{A_nameDef} gathers seed from the {THING} and plants three young ones of its kind at the edge of the colony's ground, where they can be watched.</outcome>
+        <ways><toil>1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_StrangeTreeSeeds" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Council_Dlm_Vindicated</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Fell it</label>
+        <outcome>The {THING} is marked to be chopped, and two of the colony go out to fell it. Its wood comes home with them.</outcome>
+        <ways><toil>1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_StrangeTreeFell" />
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>felling the strange tree</label><target>Colony</target><tasks><li>Cut</li><li>Haul</li></tasks><count>2</count><hours>4~10</hours><duration>1~2</duration>
+            <lines>
+              <li>Mind which way it falls.</li>
+              <li>The wood is harder than I expected.</li>
+              <li>Take the stump out too, or it'll come back.</li>
+            </lines>
+          </li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_StrangeTree_Felled</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Council_Dlm_Vindicated</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>2</amount></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_StrangeTree_Felled</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>the strange tree felled</label><description>A tree nobody here had seen before took root on our land, and the council had it cut down before we could learn anything from it.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

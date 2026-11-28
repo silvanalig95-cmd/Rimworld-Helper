@@ -634,6 +634,8 @@ wishPh.UnionWith(new[] { "FIELD", "INSTRUMENT", "BIRDS" });
 // The content round 5's moments together (Social/Round5Together.cs, R5TMemoryEffect): the year a shared memory's
 // label names ({SEASON} is above).
 wishPh.Add("YEAR");
+// A tree not of this land (Nature/StrangeTreeCouncil.cs, DilemmaContextStrangeTree): the land trees like it grow wild in.
+wishPh.Add("LAND");
 var pawnSuffixes = new HashSet<string> { "nameDef", "nameFull", "labelShort", "pronoun", "possessive", "objective", "label", "definite", "indefinite", "gender", "kind" };
 foreach (var (file, doc) in docs)
 {

@@ -5,6 +5,25 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Newcomers from other lands
+
+*28 November 2026, version 0.337.0*
+
+- After the climate drifts or a year has its own extreme, a few plants and animals from neighbouring climates come onto the land, and some take hold.
+- New plants come up out in the wild and new animals walk in at the map edge, a pair at a time, from the side their land lies on.
+- Now and then a tree from far away takes root, and the council decides whether to tend it, plant its seeds or fell it.
+- Newcomers that take hold are kept in the annals and grow back on burnt and felled ground like the land's own plants. Both have a setting under The land.
+
+## The wild life of the land
+
+*28 November 2026, version 0.336.0*
+
+- Wild animals rise and fall in number with the seasons: hares boom after a wet year or a mild winter, foxes and wolves follow a season later, and a kind hunted too hard stays scarce until it is left alone.
+- The weather reaches the wild: a wet spell greens the land, a drought browns it and sends grazers away, and deep snow drives grazers down to the fields.
+- Birds leave for a cold winter and come back in spring, and wild animals run from a big fire or a drought toward the colony's water.
+- Predators follow the herds, scavengers come to a carcass left out, and in a hard winter or a lean year a hungry predator may come close to the colony at night.
+- The hunters say what they see, and the Almanac's page on the beasts lists each wild kind of the colony's land in words. Each part has a setting under The wild.
+
 ## A softer edge to the sky
 
 *28 November 2026, version 0.335.0*

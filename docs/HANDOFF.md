@@ -1018,6 +1018,30 @@ most sense." So, in this order, three builds at a time:
     73 of generation 1's non-legendaries caught and three of six named kinds; 85 such conditions).
   - Taming: its postfix on `TameUtility.CanTame` returns false for anything with `CompPokemon`, so catching with balls is
     the only way.
+  The player's picks (28 November 2026, clickable): "More later stages", "Rare legendary visits", "Easier legendary
+  quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
+  final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
+  living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Done (28 November 2026, 0.336.0 and 0.337.0; the player's picks A5, C1 to C3, B2, B4 of the living land): the wild
+  life, and newcomers with a tree not of this land**, in two worktrees, merged; `docs/design/living-land-life.md`,
+  `living-land-newcomers.md`. Wild (`Nature/Wild*`, `Sched.RareWild` = 73): up to 16 kinds a map followed, each kind's
+  number moved at each season's turn by `LandClimate` (prey by the weather, predators toward their prey a season late,
+  three in ten taken in a season leaves it scarce), steering the game's own spawner (density and weight) and up to four
+  leaving on a crash; green land grows wild plants ×1.25, brown ×0.75 with up to 16 withering a day; deep snow sends up
+  to four grazers to the biggest field; birds leave as a group in a cold winter and return; up to 8 animals run from a
+  big fire to the water, a few come to drink in a drought; a herd may be followed by 2 to 3 predators, a carcass draws
+  scavengers, a hungry predator comes close at dusk in a hard winter or lean year (`HarmKinds.Wild`, the game's own
+  predator hunt); Animal Traits' vicious ones first. Beside RimKeeper: no births of Rimfolk's own; a soft prefix on
+  `AnimalMateWild_JobGiver.TryGiveJob` holds back up to 0.8 of matings only for a kind down by a hard season. Newcomers
+  (`Nature/Newcomer*`, `StrangeTree*`, `Sched.RareNewcomers` = 79): waves set going by each degree of drift, each 0.1 of
+  wetness, a year's extreme once over, once in a lifetime; from neighbouring climates (each biome's mean temperature and
+  rain from the world's tiles or `BiomeWorker.GetScore`; 3 to 9 °C or ×1.35 to 2.5 rain away, never a desert's snow);
+  plants in the wild, animals at the edge on their land's side (body size ≤ 3.5, combat power ≤ 150); a year on with
+  enough left, taken hold (news, chronicle, annals, regrowth at weight 0.2). The strange tree: any tree of the player's
+  game not wild here (no anima, Gauranlen, polux, harbinger and the like), about 1 in 300 a day after the first year,
+  found by a colonist, the council question `Rimfolk_StrangeTree_Council` (tend it, take its seeds and plant three, fell
+  it). DefValidator allows `{LAND}`. Not tried in the game: the spawner's pace, RimKeeper's births beside departures,
+  bird flocks, the seed job, newcomers on Biome Transitions maps. Tests: LivingWildTests, LivingNewcomersTests.
 - **Done (28 November 2026, 0.334.0; the player, with a screenshot of an alpaca: "the animal images are always a bit
   above the ui"): the large portrait stands on the pane where its tab row is empty.** The game lays the inspect pane's
   tab buttons from its right edge leftward (72 each); an animal's four leave the row's left empty, and the portrait stood

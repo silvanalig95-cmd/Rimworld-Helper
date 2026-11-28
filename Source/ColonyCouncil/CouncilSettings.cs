@@ -740,6 +740,10 @@ namespace ColonyCouncil
         public bool wildMigrations = true;
         /// <summary>The wild life (Nature/WildHunt.cs): hunters follow the herds, scavengers come to a carcass, a hungry hunter comes close in a hard winter or a lean year.</summary>
         public bool wildPredators = true;
+        /// <summary>The living land (Nature/NewcomerArrivals.cs): after the climate drifts or a year has its own extreme, a few plants and animals from the lands next to this one in climate come onto it, and some take hold.</summary>
+        public bool landNewcomers = true;
+        /// <summary>The living land (Nature/StrangeTree.cs): now and then a tree from far away takes root on the land, and the council is asked what to do with it.</summary>
+        public bool strangeTrees = true;
         /// <summary>A "By the weather" switch on each growing zone (off on each until switched on there): sowing there pauses while a crop sown now wouldn't pay by the forecast (Fields/FieldWeather.cs).</summary>
         public bool fieldsByWeather = true;
         /// <summary>A one-click suggestion to harvest the plants of an outdoor field that a frost in the next day or so would kill (Fields/FieldWeather.cs).</summary>
@@ -1327,6 +1331,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref wildNumbers, "wildNumbers", true);
             Scribe_Values.Look(ref wildMigrations, "wildMigrations", true);
             Scribe_Values.Look(ref wildPredators, "wildPredators", true);
+            Scribe_Values.Look(ref landNewcomers, "landNewcomers", true);
+            Scribe_Values.Look(ref strangeTrees, "strangeTrees", true);
             Scribe_Values.Look(ref fieldsByWeather, "fieldsByWeather", true);
             Scribe_Values.Look(ref frostHarvestSuggest, "frostHarvestSuggest", true);
             Scribe_Values.Look(ref frostHarvestAuto, "frostHarvestAuto", true);

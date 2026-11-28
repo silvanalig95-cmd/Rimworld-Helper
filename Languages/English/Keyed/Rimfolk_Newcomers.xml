@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Newcomers from other lands and a tree not of this land (Source/ColonyCouncil/Nature/Newcomer*.cs, StrangeTree*.cs; docs/design/living-land-newcomers.md): settings and the pass. -->
+  <CC_Settings_LandNewcomers>Newcomers from other lands</CC_Settings_LandNewcomers>
+  <CC_Settings_LandNewcomers_Tip>When the land's climate drifts a whole degree warmer or colder, or a tenth wetter or drier, when a year with its own extreme (a year without a summer, a drought year, a year of floods) is over, and now and then after once in a lifetime, a few plants and animals come onto the land from the lands next to it in climate: a little warmer, colder, wetter or drier, never from lands far off. One or two plants and often an animal, a few days apart. The plants come up in a patch or two out in the wild, never in the home area, a zone, on a floor, under a roof or by a building; the animals come onto the land at its edge, a pair most times, and stay wild. A year later, a plant with ten of its kind left (a tree with three) or an animal with two has taken hold: it is in the news, the chronicle and the annals, and its plants grow back on burnt and felled ground like the land's own. Needs the land's climate and the deeper game hooks.</CC_Settings_LandNewcomers_Tip>
+  <CC_SetNote_LandNewcomers>After the climate shifts or an extreme year, a few plants and animals from neighbouring climates come onto the land.</CC_SetNote_LandNewcomers>
+  <CC_Settings_StrangeTrees>A tree not of this land</CC_Settings_StrangeTrees>
+  <CC_Settings_StrangeTrees_Tip>About once in five years, never in the colony's first year and not within two years of the last, a tree that doesn't grow wild here takes root out on the land, 15 to 50 cells from the colony: one of the trees of the game and the player's mods, most often from a land like this one. It is found when someone comes near it, and the council is asked whether to tend it (its kind may then spread from it), take its seeds (three young trees planted by the colony's ground) or fell it for its wood. It is three times as likely in the two months after newcomers came or an extreme of the climate passed.</CC_Settings_StrangeTrees_Tip>
+  <CC_SetNote_StrangeTrees>Now and then a tree from far away takes root, and the council decides what to do with it.</CC_SetNote_StrangeTrees>
+  <CC_Clock_Pass_RareNewcomers>Newcomers from other lands</CC_Clock_Pass_RareNewcomers>
+
+  <!-- Newcomers (Nature/NewcomerArrivals.cs). {PLANT} a plant, {TREES} trees, {ANIMAL} one animal with "a" or "an", {ANIMALS} animals, {PLACE} "to the north", {EDGE} "north", {LANDS} "warmer lands", {COUNT} how many. -->
+  <CC_Newc_Lands_None>other lands</CC_Newc_Lands_None>
+  <CC_Newc_Lands_Warm>warmer lands</CC_Newc_Lands_Warm>
+  <CC_Newc_Lands_Cold>colder lands</CC_Newc_Lands_Cold>
+  <CC_Newc_Lands_Wet>wetter lands</CC_Newc_Lands_Wet>
+  <CC_Newc_Lands_Dry>drier lands</CC_Newc_Lands_Dry>
+  <CC_Newc_Edge_North>north</CC_Newc_Edge_North>
+  <CC_Newc_Edge_South>south</CC_Newc_Edge_South>
+  <CC_Newc_Edge_East>east</CC_Newc_Edge_East>
+  <CC_Newc_Edge_West>west</CC_Newc_Edge_West>
+  <CC_Newc_Came_Plant>A plant new to this land has come up {PLACE}: {PLANT}, {COUNT} plants of it. It grows wild in {LANDS}.</CC_Newc_Came_Plant>
+  <CC_Newc_Came_Trees>Young trees new to this land have come up {PLACE}: {TREES}, {COUNT} of them. They grow wild in {LANDS}.</CC_Newc_Came_Trees>
+  <CC_Newc_Came_Animal>An animal new to this land has come onto it from the {EDGE}: {ANIMAL}. Its kind lives in {LANDS}.</CC_Newc_Came_Animal>
+  <CC_Newc_Came_Animals>Animals new to this land have come onto it from the {EDGE}: {COUNT} {ANIMALS}. Their kind lives in {LANDS}.</CC_Newc_Came_Animals>
+  <CC_Newc_Held_Plant>The {PLANT} from {LANDS} has taken hold {PLACE}: {COUNT} plants of it grow on the land now.</CC_Newc_Held_Plant>
+  <CC_Newc_Held_Trees>The {TREES} from {LANDS} have taken hold {PLACE}: {COUNT} of them stand on the land now.</CC_Newc_Held_Trees>
+  <CC_Newc_Held_Animals>The {ANIMALS} from {LANDS} have stayed on the land: {COUNT} of them live here now.</CC_Newc_Held_Animals>
+  <CC_Newc_Held_Chronicle>The {WHAT} from {LANDS} took hold on the land.</CC_Newc_Held_Chronicle>
+  <CC_Newc_Gone_Plant>The {PLANT} that came to the land from elsewhere has died out.</CC_Newc_Gone_Plant>
+  <CC_Newc_Gone_Animals>The {ANIMALS} that came onto the land from elsewhere are gone.</CC_Newc_Gone_Animals>
+  <CC_Newc_More>More {ANIMALS} have come onto the land from the {EDGE}.</CC_Newc_More>
+  <CC_Newc_Belief_plants>{GOD} brought the new plants to the land.</CC_Newc_Belief_plants>
+  <CC_Newc_Belief_animals>{GOD} brought the new animals to the land.</CC_Newc_Belief_animals>
+  <CC_Newc_Belief_tree>{GOD} planted the tree from far away.</CC_Newc_Belief_tree>
+
+  <!-- The annals (Nature/NewcomerBook.cs). {0} a list ("wild sage and two caribou"), {TREE} a tree. -->
+  <CC_Newc_Annals_Came>New to the land this year: {0}.</CC_Newc_Annals_Came>
+  <CC_Newc_Annals_Held>{0} took hold on the land.</CC_Newc_Annals_Held>
+  <CC_Newc_Annals_Gone>Of the newcomers, {0} did not last.</CC_Newc_Annals_Gone>
+  <CC_Newc_Annals_TreeRooted>A {TREE}, a tree not of this land, was found growing on it.</CC_Newc_Annals_TreeRooted>
+  <CC_Newc_Annals_TreeTended>The council had the {TREE} tended.</CC_Newc_Annals_TreeTended>
+  <CC_Newc_Annals_TreeSeeded>The council had seed taken from the {TREE} and planted by the colony.</CC_Newc_Annals_TreeSeeded>
+  <CC_Newc_Annals_TreeFelled>The council had the {TREE} felled.</CC_Newc_Annals_TreeFelled>
+  <CC_Newc_Annals_TreeLost>The {TREE} from far away was lost.</CC_Newc_Annals_TreeLost>
+
+  <!-- A tree not of this land (Nature/StrangeTree.cs, StrangeTreeCouncil.cs). {TREE} the tree, {ATREE} with "a" or "an", {TREES} trees of its kind, {LAND} the land trees like it grow wild in, {PLACE} "to the north". -->
+  <CC_STree_FoundTitle>A tree not of this land</CC_STree_FoundTitle>
+  <CC_STree_Found>{PAWN_nameDef} found {ATREE} growing {PLACE}. No tree like it grows on this land; trees like it grow wild in the {LAND}.</CC_STree_Found>
+  <CC_STree_FoundNowhere>{PAWN_nameDef} found {ATREE} growing {PLACE}. No tree like it grows on this land, and nobody here has seen one growing wild.</CC_STree_FoundNowhere>
+  <CC_STree_Way_Warm>That land is warmer than this one.</CC_STree_Way_Warm>
+  <CC_STree_Way_Cold>That land is colder than this one.</CC_STree_Way_Cold>
+  <CC_STree_Way_Wet>That land gets more rain than this one.</CC_STree_Way_Wet>
+  <CC_STree_Way_Dry>That land is drier than this one.</CC_STree_Way_Dry>
+  <CC_STree_Chronicle>{ATREE}, a tree not of this land, was found growing {PLACE}.</CC_STree_Chronicle>
+  <CC_STree_NoLand>a land nobody here knows</CC_STree_NoLand>
+  <CC_STree_Lost>The {TREE} from far away is gone.</CC_STree_Lost>
+  <CC_STree_Gone>The tree is gone.</CC_STree_Gone>
+  <CC_STree_TooYoung>The tree is too young to bear seed.</CC_STree_TooYoung>
+  <CC_STree_NoGround>There is no open ground by the colony to plant the young trees on.</CC_STree_NoGround>
+  <CC_STree_WorkGivenUp>Nobody was free to see to the {TREE}, and the council's work on it was let go.</CC_STree_WorkGivenUp>
+  <CC_STree_Tended>{PAWN_nameDef} has cleared the ground round the {TREE} and watered it.</CC_STree_Tended>
+  <CC_STree_Seeded>{PAWN_nameDef} has planted {COUNT} young {TREES} from the {TREE}'s seed {PLACE}.</CC_STree_Seeded>
+  <CC_STree_FellMarked>The {TREE} is marked to be chopped.</CC_STree_FellMarked>
+  <CC_Impact_STreeTend>{PAWN} walks out to the {TREE}, clears the ground round it and waters it; its kind may then spread from it</CC_Impact_STreeTend>
+  <CC_Impact_STreeTendBrief>the tree tended</CC_Impact_STreeTendBrief>
+  <CC_Impact_STreeSeeds>{PAWN} gathers its seed and plants {COUNT} young {TREES} by the colony's ground</CC_Impact_STreeSeeds>
+  <CC_Impact_STreeSeedsBrief>its seed planted</CC_Impact_STreeSeedsBrief>
+  <CC_Impact_STreeFell>the {TREE} marked to be chopped for its wood</CC_Impact_STreeFell>
+  <CC_Impact_STreeFellBrief>the tree felled</CC_Impact_STreeFellBrief>
+
+</LanguageData>
