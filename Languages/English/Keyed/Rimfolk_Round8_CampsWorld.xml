@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    The content round's eighth part, its five camps and six world events (docs/content-round-8-camps-world.md, R8C-C1 to
+    R8C-W6): messages, the answers' impact lines and why an ask can't be made now. Plain words; the camps' and world
+    events' own letters are in their defs.
+  -->
+
+  <!-- R8C-C2. Well-diggers -->
+  <CC_R8C_Well_Impact>Two of them dig the colony {0} at the edge of its ground nearest their camp, a spell at a time over the working hours</CC_R8C_Well_Impact>
+  <CC_R8C_Well_ImpactBrief>a well dug</CC_R8C_Well_ImpactBrief>
+  <CC_R8C_Well_KindWell>a well (Dubs Bad Hygiene's primitive well)</CC_R8C_Well_KindWell>
+  <CC_R8C_Well_KindHole>a water hole of shallow water</CC_R8C_Well_KindHole>
+  <CC_R8C_Well_Done>{X_nameDef} and the well-diggers have reached water at the edge of the colony's ground, and the colony has a well there now.</CC_R8C_Well_Done>
+  <CC_R8C_Well_HoleDone>{X_nameDef} and the well-diggers have dug down to water at the edge of the colony's ground, and it has filled a water hole.</CC_R8C_Well_HoleDone>
+  <CC_R8C_Well_Refund>The well-diggers never started on the colony's well, and one of them is bringing the {COUNT} silver back to the gate.</CC_R8C_Well_Refund>
+  <CC_R8C_Well_Busy>They are already digging the colony's well.</CC_R8C_Well_Busy>
+  <CC_R8C_Well_NoSite>There is no open ground at the edge of the colony's land for them to dig.</CC_R8C_Well_NoSite>
+
+  <!-- R8C-C3. Snow crew -->
+  <CC_R8C_Snow_Impact>Two or three of them clear the snow from the colony's paths and yard over the working hours, by the doors first: {0} cells</CC_R8C_Snow_Impact>
+  <CC_R8C_Snow_ImpactBrief>paths cleared of snow</CC_R8C_Snow_ImpactBrief>
+  <CC_R8C_Snow_Done>{X_nameDef} and the snow crew have cleared the snow from {COUNT} cells of the colony's paths and yard.</CC_R8C_Snow_Done>
+  <CC_R8C_Snow_Refund>The snow crew never got to the colony's paths, and one of them is bringing the {COUNT} silver back to the gate.</CC_R8C_Snow_Refund>
+  <CC_R8C_Snow_Busy>They are already clearing the colony's paths.</CC_R8C_Snow_Busy>
+  <CC_R8C_Snow_NoSnow>No snow lies on the colony's paths.</CC_R8C_Snow_NoSnow>
+
+  <!-- R8C-C4. Beach-seiners -->
+  <CC_R8C_Seine_Fish>fish</CC_R8C_Seine_Fish>
+  <CC_R8C_Seine_HaulImpact>The colony's people take a place on the rope at their evening haul; the haul is half again as big, and half of it ({0} fish) is set out at the edge of their camp for the colony</CC_R8C_Seine_HaulImpact>
+  <CC_R8C_Seine_HaulImpactBrief>a share of the haul</CC_R8C_Seine_HaulImpactBrief>
+  <CC_R8C_Seine_Shared>{X_nameDef} and the seiners hauled their net in with the colony's help, and {COUNT} {THING} are set out at the edge of their camp for the colony.</CC_R8C_Seine_Shared>
+  <CC_R8C_Seine_Sold>{X_nameDef} has set a basket of {COUNT} {THING} out at the edge of the seiners' camp for the colony.</CC_R8C_Seine_Sold>
+  <CC_R8C_Seine_Coming>The colony's people are already going to help with a haul.</CC_R8C_Seine_Coming>
+  <CC_R8C_Seine_NoCatch>They have no catch to spare yet.</CC_R8C_Seine_NoCatch>
+
+  <!-- R8C-C5. Horse-breakers -->
+  <CC_R8C_School_Impact>{0} is led over to their camp and worked there for two hours: a step in {1}, two from one of them good with animals</CC_R8C_School_Impact>
+  <CC_R8C_School_ImpactBrief>an animal schooled</CC_R8C_School_ImpactBrief>
+  <CC_R8C_School_Learned>{X} has worked with {ANIMAL} at the horse-breakers' camp, and it has learned {LESSON}.</CC_R8C_School_Learned>
+  <CC_R8C_School_Step>{X} has worked with {ANIMAL} at the horse-breakers' camp, and it is a step further in {LESSON}.</CC_R8C_School_Step>
+  <CC_R8C_School_Refund>The colony's animal was never brought to the horse-breakers, and one of them is bringing the {COUNT} silver back to the gate.</CC_R8C_School_Refund>
+  <CC_R8C_School_Busy>They are already schooling one of the colony's animals.</CC_R8C_School_Busy>
+  <CC_R8C_School_NoAnimal>None of the colony's animals that walk free has anything left to learn.</CC_R8C_School_NoAnimal>
+
+  <!-- R8C-W4. The herds lost to the winter -->
+  <CC_R8C_Stock_Impact>{0} of the colony's {1} are led out to the herders at the gate and go home with them</CC_R8C_Stock_Impact>
+  <CC_R8C_Stock_ImpactBrief>animals sold</CC_R8C_Stock_ImpactBrief>
+  <CC_R8C_Stock_Sold>{0} of the colony's {1} have gone with {2} and the herders, who paid {3} silver for them at the gate.</CC_R8C_Stock_Sold>
+  <CC_R8C_Stock_NoBuyer>The herders are no longer at the gate.</CC_R8C_Stock_NoBuyer>
+  <CC_R8C_Stock_NoPair>The colony has no pair of them to spare.</CC_R8C_Stock_NoPair>
+
+  <!-- R8C-W6. The forest in fruit -->
+  <CC_R8C_Fruit_Beasts>{0} animals of the forest have come onto the colony's land to feed, drawn out of the trees by {1}.</CC_R8C_Fruit_Beasts>
+
+</LanguageData>

@@ -122,6 +122,12 @@ public static class CampWordsSaidTests
         ["CampWorker_R4KSnowCarvers"] = new[] { "shape", "figure" },
         ["CampWorker_R4KCheesemakers"] = new[] { "curd", "cheese" },
         ["CampWorker_R4KInstruments"] = new[] { "tune", "play", "sold" },
+        // The content round's eighth part (Camps/CampRound8.cs).
+        ["CampWorker_R8CMahouts"] = new[] { "work", "bathe" },
+        ["CampWorker_R8CWellDiggers"] = new[] { "dowse", "dig", "water" },
+        ["CampWorker_R8CSnowCrew"] = new[] { "shovel", "clear", "done" },
+        ["CampWorker_R8CSeiners"] = new[] { "net", "haul", "sold" },
+        ["CampWorker_R8CBreakers"] = new[] { "lunge", "school", "taught" },
     };
 
     /// <summary>A line's tags, each with its | alternatives ("[carry,stone|wood] ..." gives carry and stone|wood).</summary>

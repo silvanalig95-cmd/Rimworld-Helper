@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The content round's eighth part, its camps (docs/content-round-8-camps-world.md, R8C-C1 to R8C-C5): mahouts with their
+    elephant (the jungle), well-diggers (the desert and the dry years), a snow crew (the snowy winters), beach-seiners (the
+    sea's shore) and horse-breakers (any land). Their ways in Source/ColonyCouncil/Camps/CampRound8.cs. Each in its people's
+    age's form ([their:tribal]...). Camps' letters in their flavour style; bubbles are speech, one sentence each. Beasts from
+    the player's mods first (MayRequire), the game's own after.
+  -->
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R8C_CampWorkBeast</defName>
+    <reportString>working the elephant.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1500</ticks><holdTarget>true</holdTarget><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R8C_CampBatheBeast</defName>
+    <reportString>bathing the elephant.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1800</ticks><holdTarget>true</holdTarget><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R8C_CampDowse</defName>
+    <reportString>walking the ground with a divining rod.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1500</ticks></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R8C_CampDigWell</defName>
+    <reportString>digging.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2000</ticks><effecter>ConstructDirt</effecter><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R8C_CampNet</defName>
+    <reportString>wading out with the net.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2000</ticks><effecterNamed>Fishing</effecterNamed><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R8C_CampLunge</defName>
+    <reportString>working a beast on a line.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1500</ticks><holdTarget>true</holdTarget></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R8C_CampSchool</defName>
+    <reportString>schooling TargetA.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2500</ticks><holdTarget>true</holdTarget><stayNear>8</stayNear><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- ===================== R8C-C1. Mahouts ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_Mahouts</defName>
+    <label>mahouts</label>
+    <workerClass>ColonyCouncil.CampWorker_R8CMahouts</workerClass>
+    <arrives>8~15</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.3</weight>
+    <situationKinds>
+      <li>rebuild</li>
+      <li>build</li>
+    </situationKinds>
+    <people>2~4</people>
+    <days>3~6</days>
+    <ages>16~60</ages>
+    <chopsPerDay>0.5</chopsPerDay>
+    <hireChance>0.15</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>wood</li>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Feed</li>
+      <li>Meal</li>
+      <li>RawFood</li>
+    </buys>
+    <pride>0.25</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.5</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <tidy>Orderly</tidy>
+    <works><li>Chop</li><li>Gather</li></works>
+    <animals>
+      <li><kinds><li MayRequire="vanillaexpanded.vanillaanimalsexpanded">AEXP_IndianElephant</li><li>Elephant</li></kinds><count>1~1</count><at>picket</at></li>
+    </animals>
+    <titles>
+      <li>Mahouts</li>
+      <li>[their:tribal] Elephant keepers</li>
+      <li>[their:medieval] Mahouts with a timber elephant</li>
+      <li>[their:industrial] A logging company's elephant team</li>
+      <li>[their:spacer] Keepers of a work elephant</li>
+    </titles>
+    <texts>
+      <li>A few of {FACTION} have come out of the trees walking beside an elephant, with ropes and chains slung over its back. {X_nameDef} told {A_nameDef} they work timber wherever the forest is thick, and asked to camp {PLACE} for a few days.</li>
+      <li>[ws:rebuild] With {SITUATION} in the region, timber is wanted everywhere, and mahouts of {FACTION} have brought their elephant this way. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} and look over the colony's trees.</li>
+      <li>[their:tribal] Elephant keepers of {FACTION} have come out of the forest, the youngest of them riding on the elephant's neck with a goad. {X_nameDef} told {A_nameDef} their elephant hauls the trunks for their whole camp, and asked to stay {PLACE} a few days.</li>
+      <li>[their:medieval] Mahouts of {FACTION} have come with their timber elephant, a howdah of planks on its back and a bundle of chains. {X_nameDef} told {A_nameDef} they are under contract to the sawyers downriver, and asked to camp {PLACE}.</li>
+      <li>[their:industrial] An elephant team of a logging company of {FACTION} has turned off the road with its foreman's ledger and a cart of chains. {X_nameDef} told {A_nameDef} an elephant still goes where the tractors can't, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] Keepers of {FACTION} have come with a work elephant bred back from an old gene bank, a light harness on its back. {X_nameDef} told {A_nameDef} it is gentler on a forest than any machine, and asked to camp {PLACE}.</li>
+    </texts>
+    <settled>
+      <li>The mahouts' camp is up {PLACE}, with the elephant picketed by the fire and a pile of cut fodder in front of it.</li>
+      <li>The mahouts of {FACTION} have made camp {PLACE}, and their elephant is already pulling up grass with its trunk.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the mahouts camped {PLACE} says {X_pronoun} has walked beside the elephant long enough, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>[bathed] The mahouts went on into the trees, their elephant still wet from its last bath in the colony's water.</li>
+      <li>[worked] The mahouts loaded their chains onto the elephant and went on to the next stand of timber.</li>
+      <li>The mahouts of {FACTION} walked on with their elephant, and the ground {PLACE} is trodden flat where it stood.</li>
+      <li>The mahouts' camp {PLACE} is empty, and only the elephant's tracks show where they went.</li>
+    </farewell>
+    <lines>
+      <li>Stand back, she doesn't know you yet.</li>
+      <li>She eats more in a day than all of us in a week.</li>
+      <li>Never walk behind her without a word first.</li>
+      <li>A good elephant does half the thinking.</li>
+      <li>Check the chains before every lift.</li>
+      <li>[morning] Water first, then work.</li>
+      <li>[their:tribal] Sing to her when she is slow, she likes it.</li>
+      <li>[their:industrial] The foreman wants forty trunks by the end of the month.</li>
+    </lines>
+    <momentLines>
+      <li>[work] Down, now up, good girl.</li>
+      <li>[work] Lift your foot, let me see that toe.</li>
+      <li>[bathe] In you go, and I'll scrub your back.</li>
+      <li>[bathe] She'd stay in the water all day if I let her.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[wood] The mahouts {PLACE} had more logs than they could carry, and left a stack of them at the colony's edge.</li>
+      <li>[tales] {A_nameDef} sat with the mahouts {PLACE} and heard how their elephant once pulled a cart out of a flooded ford.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>timber</key>
+        <label>Hire them to fell timber for the colony ({COUNT} silver)</label>
+        <tip>A few of them fell grown trees near their camp, about sixty logs' worth, and leave the logs by the stumps for the colony's haulers.</tip>
+        <silver>60</silver>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and sent two of the keepers out to the trees with their axes.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Felled"><count>60</count><near>Camp</near><radius>30</radius></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn how they handle the elephant</label>
+        <tip>{A_nameDef} spends a few hours at their camp beside the elephant and its keeper, learning the words and the touch it answers to. Practice with animals.</tip>
+        <skill>Animals</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} has put the elephant's rope in {A_nameDef}'s hand and told {A_objective} to stand where it can see {A_objective}.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Animals</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R8C-C2. Well-diggers ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_WellDiggers</defName>
+    <label>well-diggers</label>
+    <workerClass>ColonyCouncil.CampWorker_R8CWellDiggers</workerClass>
+    <arrives>7~14</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.3</weight>
+    <situationKinds>
+      <li>drought</li>
+      <li>water</li>
+    </situationKinds>
+    <situationWeight>4</situationWeight>
+    <people>3~4</people>
+    <days>3~6</days>
+    <ages>16~65</ages>
+    <hireChance>0.15</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.1</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>Drink</li>
+    </buys>
+    <pride>0.25</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.6</tensionPerDay>
+    <extendChance>0.35</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <tidy>Orderly</tidy>
+    <works><li>Gather</li></works>
+    <animals>
+      <li><pack>true</pack><kinds><li MayRequire="vanillaexpanded.vanillaanimalsexpanded">AEXP_Camel</li><li>Dromedary</li><li>Donkey</li></kinds><count>1~2</count><at>picket</at></li>
+    </animals>
+    <titles>
+      <li>Well-diggers</li>
+      <li>[their:tribal] Water-finders</li>
+      <li>[their:medieval] A well-digger and his diviner</li>
+      <li>[their:industrial] A boring crew</li>
+      <li>[their:spacer] A water survey team</li>
+    </titles>
+    <texts>
+      <li>A few of {FACTION} have come with spades, ropes and a bundle of rods tied to their beasts. {X_nameDef} told {A_nameDef} they find water where others say there is none, and asked to camp {PLACE} for a few days.</li>
+      <li>[ws:drought] With {SITUATION} on the region, well-diggers of {FACTION} are out on the dry land. {X_nameDef} told {A_nameDef} every town wants a new well this year, and asked to camp {PLACE} on their way through.</li>
+      <li>[their:tribal] Water-finders of {FACTION} have come with digging sticks, gourds and a forked branch that their oldest carries. {X_nameDef} told {A_nameDef} the branch dips where water lies, and asked to camp {PLACE}.</li>
+      <li>[their:medieval] A well-digger of {FACTION} has come with his crew, a windlass on a mule and a diviner with a hazel rod. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} and see what the ground holds.</li>
+      <li>[their:industrial] A boring crew of {FACTION} has come with a hand auger, casing pipe and a pair of brass divining rods. {X_nameDef} told {A_nameDef} they sink wells for farms on contract, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] A water survey team of {FACTION} has set down with a ground scanner and a compact drill. {X_nameDef} told {A_nameDef} they map water under dry land, and asked to camp {PLACE} while they read the colony's ground.</li>
+    </texts>
+    <settled>
+      <li>The well-diggers' camp is up {PLACE}, with their spades stacked by the fire and a trial pit already started beside it.</li>
+      <li>The well-diggers of {FACTION} have made camp {PLACE}, and their diviner is already walking the ground with the rod held out in front.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the well-diggers camped {PLACE} says {X_pronoun} is tired of leaving every well behind, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>[well] The well-diggers went on, and left the colony a well at the edge of its ground.</li>
+      <li>[hole] The well-diggers went on, and the water hole they dug at the edge of the colony's ground is still full.</li>
+      <li>[dowsed] The well-diggers went on, their diviner still sure there was water under the colony's ground.</li>
+      <li>The well-diggers of {FACTION} filled in their trial pit and went on to the next dry town.</li>
+    </farewell>
+    <lines>
+      <li>There's water down there, the ground just won't give it up easily.</li>
+      <li>Dig slow and the sides stay up.</li>
+      <li>Every well I've dug is still running, I'll have you know.</li>
+      <li>The rod has never been wrong for me yet.</li>
+      <li>Keep the spoil away from the edge.</li>
+      <li>[morning] Dig before the heat comes.</li>
+      <li>[their:tribal] Taste the sand at the bottom, it tells you how close the water is.</li>
+      <li>[their:spacer] The scanner shows a wet layer about eight metres down.</li>
+    </lines>
+    <momentLines>
+      <li>[dowse] Feel that, the rod's pulling down.</li>
+      <li>[dowse] Nothing here, a few paces further on.</li>
+      <li>[dig] Another spade's depth and the sand will get damp.</li>
+      <li>[dig] Hand me the bucket, this one's full.</li>
+      <li>[water] There it is, water, look at it come up.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} heard from the well-diggers {PLACE} about a town that dug a well a hundred feet deep and found nothing but a cold wind.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>well</key>
+        <label>Have them dig the colony a well ({COUNT} silver)</label>
+        <tip>Two of them dig at the edge of the colony's ground nearest their camp, a spell at a time over the working hours. When they reach water, the colony has a well there (Dubs Bad Hygiene's primitive well, where the colony could build one), else a water hole of shallow water. If they never start before they go, the silver comes back.</tip>
+        <silver>120</silver>
+        <tension>-3</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver, walked the edge of the colony's ground with the rod and marked a spot with a stake.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8CWell" />
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn how they read the ground</label>
+        <tip>{A_nameDef} spends a few hours with them at their trial pit, learning how the soil and the rock change as water gets near. Practice in mining.</tip>
+        <skill>Mining</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} has handed {A_nameDef} a spade and a handful of damp sand to look at.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Mining</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R8C-C3. Snow crew ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_SnowCrew</defName>
+    <label>snow crew</label>
+    <workerClass>ColonyCouncil.CampWorker_R8CSnowCrew</workerClass>
+    <arrives>8~14</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.3</weight>
+    <seasons>
+      <li>Fall</li>
+      <li>Winter</li>
+      <li>Spring</li>
+      <li>PermanentWinter</li>
+    </seasons>
+    <situationKinds>
+      <li>weather</li>
+      <li>ice</li>
+    </situationKinds>
+    <winter>true</winter>
+    <wearSet>Rimfolk_CampWear_Winter</wearSet>
+    <people>3~5</people>
+    <days>2~4</days>
+    <ages>16~55</ages>
+    <hireChance>0.2</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.1</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>Drink</li>
+      <li>Clothes</li>
+    </buys>
+    <pride>0.2</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.5</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <works><li>Chop</li><li>Gather</li></works>
+    <animals>
+      <li><pack>true</pack><kinds><li>Husky</li><li>Muffalo</li><li>Yak</li></kinds><count>1~1</count><at>picket</at></li>
+    </animals>
+    <titles>
+      <li>A snow crew</li>
+      <li>[their:tribal] Snow-shovellers of a winter camp</li>
+      <li>[their:medieval] A town's snow gang</li>
+      <li>[their:industrial] A road crew with snow shovels</li>
+      <li>[their:spacer] A snow clearance team</li>
+    </titles>
+    <texts>
+      <li>A few of {FACTION} have come over the snow with shovels on their shoulders. {X_nameDef} told {A_nameDef} they clear snow for anyone who pays, from town to town all winter, and asked to camp {PLACE}.</li>
+      <li>[ws:weather] With {SITUATION} on the region, a snow crew of {FACTION} is working its way from settlement to settlement. {X_nameDef} told {A_nameDef} the roads are worse than anyone remembers, and asked to camp {PLACE} a night or two.</li>
+      <li>[their:tribal] Snow-shovellers of {FACTION}'s winter camp have come with wide shovels of bone and wood. {X_nameDef} told {A_nameDef} they keep the paths between the camps open, and asked to stay {PLACE}.</li>
+      <li>[their:medieval] A town's snow gang of {FACTION} has come out along the road with wooden shovels and a sledge of grit. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} until the next town calls for them.</li>
+      <li>[their:industrial] A road crew of {FACTION} has come with steel shovels and a hand-pushed plough. {X_nameDef} told {A_nameDef} the county pays them by the mile, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] A snow clearance team of {FACTION} has set down with heated shovels and a small blower. {X_nameDef} told {A_nameDef} they clear landing grounds in the winter, and asked to camp {PLACE}.</li>
+    </texts>
+    <settled>
+      <li>The snow crew's camp is up {PLACE}, the snow already thrown back in a ring round their fire.</li>
+      <li>The snow crew of {FACTION} have made camp {PLACE}, and the paths round their tents are already cleared to the ground.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the snow crew camped {PLACE} says {X_pronoun} would like to stay in one warm place for a winter, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>[paths] The snow crew shouldered their shovels and went on, and the colony's paths are clear behind them.</li>
+      <li>[own] The snow crew went on over the snow, leaving a cleared ring where their camp stood.</li>
+      <li>The snow crew of {FACTION} packed up and went on to the next settlement buried in snow.</li>
+    </farewell>
+    <lines>
+      <li>Lift with your legs, not your back.</li>
+      <li>Throw it downwind or it all comes back.</li>
+      <li>Clear it before it packs down, it's twice the work after.</li>
+      <li>My hands haven't been warm since autumn.</li>
+      <li>Another night like that and we'll be digging out the roofs.</li>
+      <li>[morning] Fresh snow again, let's get going.</li>
+      <li>[their:tribal] Follow the old trail stones, the path is under there somewhere.</li>
+      <li>[their:spacer] Turn the shovel heat up, this is ice underneath.</li>
+    </lines>
+    <momentLines>
+      <li>[shovel] Clear round the tents first.</li>
+      <li>[clear] Start at the doors and work outward.</li>
+      <li>[clear] Down to the ground, no half jobs.</li>
+      <li>[done] That's the last of it, the paths are clear.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} heard from the snow crew {PLACE} about the winter the snow came up to the eaves and they dug a whole town out by hand.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>paths</key>
+        <label>Have them clear the colony's paths ({COUNT} silver)</label>
+        <tip>Two or three of them clear the snow from the colony's paths and yard over the working hours, by the doors first: up to a hundred and fifty cells, never inside and never a field. If they never start before they go, the silver comes back.</tip>
+        <silver>60</silver>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and sent the crew over to the colony with their shovels.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8CPaths" />
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn how they bank the snow</label>
+        <tip>{A_nameDef} spends a few hours with them at their camp, learning how they pack the snow into a wall that keeps the wind off. Practice in construction.</tip>
+        <skill>Construction</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} has handed {A_nameDef} a shovel and shown {A_objective} how to cut the snow into blocks.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Construction</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R8C-C4. Beach-seiners ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_Seiners</defName>
+    <label>beach-seiners</label>
+    <workerClass>ColonyCouncil.CampWorker_R8CSeiners</workerClass>
+    <arrives>7~14</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.3</weight>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <situationKinds>
+      <li>run</li>
+      <li>hunger</li>
+    </situationKinds>
+    <people>3~5</people>
+    <days>3~6</days>
+    <ages>14~60</ages>
+    <family>true</family>
+    <hireChance>0.1</hireChance>
+    <joinChance>0.04</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>fish</li>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>Textiles</li>
+    </buys>
+    <pride>0.2</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.5</tensionPerDay>
+    <extendChance>0.35</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <works><li>Gather</li></works>
+    <animals>
+      <li><kinds><li>LabradorRetriever</li><li>Husky</li></kinds><count>1~1</count><follow>true</follow><named>true</named></li>
+    </animals>
+    <titles>
+      <li>Beach-seiners</li>
+      <li>[their:tribal] Net-haulers of the shore</li>
+      <li>[their:medieval] A seining family</li>
+      <li>[their:industrial] A beach-net crew</li>
+      <li>[their:spacer] A shore-net crew</li>
+    </titles>
+    <texts>
+      <li>A family of {FACTION} has come along the shore with a long net rolled on poles. {X_nameDef} told {A_nameDef} they wade it out and haul it in each evening wherever the fish come close, and asked to camp {PLACE}.</li>
+      <li>[ws:run] With {SITUATION} in the region, a seining family of {FACTION} has followed the fish down the coast. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} while the shoals are close in.</li>
+      <li>[their:tribal] Net-haulers of {FACTION} have come along the shore with a net of twisted fibre and floats of dried gourd. {X_nameDef} told {A_nameDef} the whole camp pulls the net in at dusk, and asked to stay {PLACE}.</li>
+      <li>[their:medieval] A seining family of {FACTION} has come down the coast with a hemp net, cork floats and a cart for the catch. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} on the colony's shore.</li>
+      <li>[their:industrial] A beach-net crew of {FACTION} has come with a long nylon seine and barrels of salt for the catch. {X_nameDef} told {A_nameDef} they work the beaches all season, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] A shore-net crew of {FACTION} has set down with a light net and a small float drone to carry its end out. {X_nameDef} told {A_nameDef} they still haul it in by hand, and asked to camp {PLACE}.</li>
+    </texts>
+    <settled>
+      <li>The seiners' camp is up {PLACE}, their net spread on poles to dry beside the fire.</li>
+      <li>The seiners of {FACTION} have made camp {PLACE}, and two of them are already wading out to look at the water.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the seiners camped {PLACE} says {X_pronoun} would like to fish one stretch of shore for good, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>[shared] The seiners rolled up their net and went on along the shore, after sharing their best haul with the colony.</li>
+      <li>[hauled] The seiners rolled up their net and went on along the coast to the next good beach.</li>
+      <li>The seiners of {FACTION} packed their net and went on along the shore.</li>
+    </farewell>
+    <lines>
+      <li>Keep the bottom rope down or they swim under it.</li>
+      <li>The tide's turning, we haul within the hour.</li>
+      <li>Mend that tear before tonight or we lose half of them.</li>
+      <li>Gulls are diving out there, the fish are close.</li>
+      <li>Wet to the waist every day of my life.</li>
+      <li>[evening] Everyone on the rope, now.</li>
+      <li>[their:tribal] Throw the first fish back for luck.</li>
+      <li>[their:industrial] Salt them tonight or they're worth nothing tomorrow.</li>
+    </lines>
+    <momentLines>
+      <li>[net] Take the end out past the breakers.</li>
+      <li>[net] Slowly, keep it spread wide.</li>
+      <li>[haul] Pull together, it's a heavy one.</li>
+      <li>[haul] Look at them flapping, that's a good haul.</li>
+      <li>[sold] There's your basket, still fresh.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[fish] The seiners {PLACE} brought in more than they could salt, and set a share of their catch out for the colony.</li>
+      <li>[tales] {A_nameDef} heard from the seiners {PLACE} about the night their net came up so full it took the whole village to haul it.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>haul</key>
+        <label>Send people to help haul the net this evening</label>
+        <tip>Those free go over to their camp in the evening and take a place on the rope. With more hands the haul is half again as big, and half of it is set out at the edge of their camp for the colony.</tip>
+        <needs>evening</needs>
+        <once>false</once>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <outcomes>
+          <li>{X_nameDef} says they will wait for the colony's people before they haul tonight.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>hauling the seiners' net</label><spots><li>Camp</li></spots><hours>17~20</hours><duration>1~1.5</duration><guests>camp</guests></li>
+          <li Class="ColonyCouncil.DilemmaEffect_R8CHaul" />
+        </effects>
+      </li>
+      <li>
+        <key>basket</key>
+        <label>Buy a basket of their catch ({COUNT} silver)</label>
+        <tip>One of them fills a basket from their catch and sets it out at the edge of their camp for the colony to fetch.</tip>
+        <silver>40</silver>
+        <once>false</once>
+        <tension>-1</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and went to fill a basket from the catch.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8CBasket" />
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn to work a net</label>
+        <tip>{A_nameDef} spends a few hours with them in the shallows, learning to read the water and spread a net. Practice with animals, which fishing uses.</tip>
+        <skill>Animals</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} has handed {A_nameDef} one end of the net and waded out with the other.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Animals</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R8C-C5. Horse-breakers ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_Breakers</defName>
+    <label>horse-breakers</label>
+    <workerClass>ColonyCouncil.CampWorker_R8CBreakers</workerClass>
+    <arrives>8~16</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.3</weight>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <situationKinds>
+      <li>herds</li>
+      <li>fair</li>
+    </situationKinds>
+    <people>2~3</people>
+    <days>3~5</days>
+    <ages>18~60</ages>
+    <hireChance>0.1</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.1</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Feed</li>
+      <li>Meal</li>
+    </buys>
+    <pride>0.3</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.6</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <works><li>Gather</li></works>
+    <animals>
+      <li><kinds><li>Horse</li><li MayRequire="vanillaexpanded.vanillaanimalsexpanded">AEXP_Zebra</li><li>Donkey</li></kinds><count>2~3</count><at>picket</at></li>
+    </animals>
+    <titles>
+      <li>Horse-breakers</li>
+      <li>[their:tribal] Beast-tamers</li>
+      <li>[their:medieval] Horse-breakers</li>
+      <li>[their:industrial] Travelling animal trainers</li>
+      <li>[their:spacer] Animal behaviourists</li>
+    </titles>
+    <texts>
+      <li>A few of {FACTION} have come leading young beasts on long lines. {X_nameDef} told {A_nameDef} they school animals for anyone who pays, and asked to camp {PLACE} for a few days.</li>
+      <li>[ws:herds] With {SITUATION} in the region, there are young beasts to school everywhere, and horse-breakers of {FACTION} have come this way. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE}.</li>
+      <li>[their:tribal] Beast-tamers of {FACTION} have come with a string of half-wild beasts and coils of rawhide rope. {X_nameDef} told {A_nameDef} there is no animal they can't settle, and asked to camp {PLACE}.</li>
+      <li>[their:medieval] Horse-breakers of {FACTION} have come with lunge lines, a bundle of halters and two colts still green. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} and work them on the colony's grass.</li>
+      <li>[their:industrial] Travelling animal trainers of {FACTION} have come with whistles, a trunk of leads and a printed list of what they teach. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} a few days.</li>
+      <li>[their:spacer] Animal behaviourists of {FACTION} have set down with a case of treats and a slate of notes on every beast they have trained. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE}.</li>
+    </texts>
+    <settled>
+      <li>The horse-breakers' camp is up {PLACE}, with a ring trodden in the grass where they work their beasts.</li>
+      <li>The horse-breakers of {FACTION} have made camp {PLACE}, and one of them is already walking a colt round on a long line.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the horse-breakers camped {PLACE} says {X_pronoun} would like to raise animals of {X_possessive} own for once, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>[schooled] The horse-breakers went on with their beasts, and the colony's animal they schooled still does what they taught it.</li>
+      <li>The horse-breakers of {FACTION} coiled their lines and went on, their colts trotting behind.</li>
+      <li>The horse-breakers' camp {PLACE} is empty, and the ring they trod in the grass is the only sign of them.</li>
+    </farewell>
+    <lines>
+      <li>Be patient and the animal will come round.</li>
+      <li>Never shout at a beast, it only learns to fear you.</li>
+      <li>Short lessons, often, that's the whole secret.</li>
+      <li>Watch its ears, they tell you what it's thinking.</li>
+      <li>This one still bites, so mind your fingers.</li>
+      <li>[morning] Walk them first, then the lessons.</li>
+      <li>[their:tribal] Breathe into its nose so it knows you.</li>
+      <li>[their:spacer] Reward within two seconds or it doesn't make the connection.</li>
+    </lines>
+    <momentLines>
+      <li>[lunge] Walk on, walk on, and steady.</li>
+      <li>[lunge] Keep the line slack, let it find its own pace.</li>
+      <li>[school] Let's see what you know already.</li>
+      <li>[taught] There, it has it now, it just needs practice.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} heard from the horse-breakers {PLACE} about a colt so wild it took them a whole summer, and how it won a race in the end.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>school</key>
+        <label>Have them school one of the colony's animals ({COUNT} silver)</label>
+        <tip>One of the colony's animals that walks free and still has something to learn (not one kept in a pen) is led over to their camp, and one of them works it there for two hours. It comes away a step further in the next lesson it can take, obedience first, two steps from one of them good with animals. If it is never brought, the silver comes back.</tip>
+        <silver>60</silver>
+        <once>false</once>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and asked which of the colony's animals was the most trouble.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R8CSchool" />
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn how they school a beast</label>
+        <tip>{A_nameDef} spends a few hours in their ring with a line and a young beast, learning patience and timing. Practice with animals.</tip>
+        <skill>Animals</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} has handed {A_nameDef} the lunge line and stepped back to watch.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Animals</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+</Defs>

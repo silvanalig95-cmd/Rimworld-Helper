@@ -30,7 +30,11 @@ public static class FarErrandTests
         ("Rimfolk_WS_WarmSprings", "send", 0, 3f),
         // The review of the camps and the world (Council_WS_Land.xml): the colony's best with animals sent to look over the
         // strange beasts on a town's grazing.
-        ("Council_WS_StrangeHerds", "hunters", 0, 2f)
+        ("Council_WS_StrangeHerds", "hunters", 0, 2f),
+        // The content round's eighth part (Rimfolk_Round8_World.xml): the cook at the whale, a digger on the dust road, a grower
+        // to the seed-short town, a builder to the cold hearths, a picker in the forest in fruit.
+        ("Rimfolk_WS_Whale", "runner", 1, 2f), ("Rimfolk_WS_DustRoad", "diggers", 0, 2f), ("Rimfolk_WS_SeedCorn", "ask", 1, 3f),
+        ("Rimfolk_WS_ColdHearths", "ask", 1, 2f), ("Rimfolk_WS_Fruiting", "pickers", 1, 2f)
     };
 
     public static int Run(Action<bool, string> check)
