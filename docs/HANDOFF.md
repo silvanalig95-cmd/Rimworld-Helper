@@ -1004,7 +1004,20 @@ most sense." So, in this order, three builds at a time:
   1.0); none lists wild biomes in its defs; its spawner picks from the land's wild animals, whose lists its code fills
   with 753 (no legendary, fossil, baby or "Particular" one; 0.135.0's review); legendaries come by its quest sites
   (`Sites/Parts/Legendary.xml`). Asked the player to run `Tools/Collect-Mods.ps1` (PokéWorld's DLL, patches and settings)
-  to read how rarity weighs the picks and how taming is kept off, before proposing.
+  to read how rarity weighs the picks and how taming is kept off, before proposing. Read the same day (its DLL
+  decompiled, its patches, the player's settings file):
+  - The player's PokéWorld setting `selectedPokemonFrequency` is 0 (its slider at the bottom): its prefix on
+    `WildAnimalSpawner.SpawnRandomWildAnimalAt` asks `OkforPokemon()` (`Rand.Range(0, 8) <= frequency`), so at 0 the
+    game's wild animals (and the map's first animals) are never Pokémon. Theirs come only by its events (baby Pokémon
+    wandering in at level 5, herd migrations of a whole evolution line, manhunter packs, infestations), eggs, and
+    Rimfolk's events that follow the slider's share.
+  - Even with the slider up, its biome patch (`Patch_BiomeWildAnimals.xml`) weighs later stages far down (Caterpie 0.25,
+    Metapod 0.0625, Butterfree 0.0156; Bulbasaur 0.0938, Venusaur 0.0059): in a tropical rainforest the picks are 17%
+    rarity 1 to 3, 78% 4 to 6, 4.9% 7 to 9, 0.2% 10 (Type: Null and the like; no legendary is in any list).
+  - Legendaries come only by its quests (`LegendaryQuestsTracker`, a day's check of `QuestConditionDef`: Articuno needs
+    73 of generation 1's non-legendaries caught and three of six named kinds; 85 such conditions).
+  - Taming: its postfix on `TameUtility.CanTame` returns false for anything with `CompPokemon`, so catching with balls is
+    the only way.
 - **Done (28 November 2026, 0.334.0; the player, with a screenshot of an alpaca: "the animal images are always a bit
   above the ui"): the large portrait stands on the pane where its tab row is empty.** The game lays the inspect pane's
   tab buttons from its right edge leftward (72 each); an animal's four leave the row's left empty, and the portrait stood
