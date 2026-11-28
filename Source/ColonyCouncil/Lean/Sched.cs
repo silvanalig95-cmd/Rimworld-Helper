@@ -186,7 +186,14 @@ namespace ColonyCouncil
         /// (LandMath.PartAt), a few hundred cells at most; nothing on the others, nor with its settings off.
         /// </summary>
         public const int RareLand = 31;
-        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand };
+
+        /// <summary>
+        /// The wild life of each home map (Nature/WildBook.cs): a big fire looked for every fourth pass; on the pass's tick of
+        /// the hour the hunters on a herd's trail and the hungry hunter's night, and once a day at their hours the season and the
+        /// numbers, the weather's touch, the carcasses, the hunter at dusk; nothing with its settings off.
+        /// </summary>
+        public const int RareWild = 73;
+        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand, RareWild };
 
         /// <summary>Passes on the 250-tick cycle that only run while something is waiting (the news of the evening, an answer playing out, the council window's memory).</summary>
         public const int RareNews = 167;

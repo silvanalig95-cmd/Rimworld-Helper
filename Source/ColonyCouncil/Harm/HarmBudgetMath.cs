@@ -245,6 +245,15 @@ namespace ColonyCouncil
         /// </summary>
         public static readonly HarmKind Ground = new HarmKind("ground", "the ground moving under someone (geology)", "ground", 0.004f, false);
 
+        // ---------------- The wild life of the land (28 November 2026) ----------------
+
+        /// <summary>
+        /// A hungry hunter of the land, driven close to the colony by a hard winter, a lean year or a drought (Nature/WildHunt.cs),
+        /// going at night for someone of the colony out alone or one of its animals in the open: the game's own hunt, once a
+        /// visit, a few visits a hard winter at most.
+        /// </summary>
+        public static readonly HarmKind Wild = new HarmKind("wild", "a hungry hunter driven close (the wild)", "wild", 0.012f, false);
+
         /// <summary>Every kind, in the order they were built.</summary>
         public static readonly HarmKind[] All =
         {
@@ -265,7 +274,8 @@ namespace ColonyCouncil
             GodBeasts, GodLightning, GodPrice, GodRiddle, GodDead, GodBurn, GodCup,
             Uncanny,
             Outlaw, CampNight, StoryFight,
-            Ground
+            Ground,
+            Wild
         };
 
         public static HarmKind Of(string key)

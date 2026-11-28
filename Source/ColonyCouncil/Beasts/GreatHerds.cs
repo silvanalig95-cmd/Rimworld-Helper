@@ -95,7 +95,8 @@ namespace ColonyCouncil
                 if (!map.mapTemperature.SeasonAndOutdoorTemperatureAcceptableFor(k.race)) continue;
                 pool.Add(k);
             }
-            return pool.RandomElementByWeightWithFallback(k => BeastsMath.HerdKindWeight(k.RaceProps.baseBodySize, land.Contains(k)));
+            // A kind booming on the land crosses it more often, a crashed one less (Nature/WildMigrations.cs).
+            return pool.RandomElementByWeightWithFallback(k => BeastsMath.HerdKindWeight(k.RaceProps.baseBodySize, land.Contains(k)) * WildMigrations.HerdWeight(map, k));
         }
 
         // ---------------- The day: the season's great herd ----------------

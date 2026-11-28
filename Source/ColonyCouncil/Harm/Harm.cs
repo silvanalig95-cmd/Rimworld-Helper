@@ -292,6 +292,8 @@ namespace ColonyCouncil
                 case "workingWrong": return ArcTracker.On && Contests.MagicLoaded;
                 // The ground that stays and the mountain that wakes (Nature/Ground*.cs).
                 case "ground": return s.groundMarks || s.wakingMountain;
+                // The wild life of the land: a hungry hunter driven close (Nature/WildHunt.cs).
+                case "wild": return s.wildPredators;
                 // The decrees, Rimfolk's events (dangers on the map, the hail) and the peoples' callers are always in the game.
                 default: return true;
             }

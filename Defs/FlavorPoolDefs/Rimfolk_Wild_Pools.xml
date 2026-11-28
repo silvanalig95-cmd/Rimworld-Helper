@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The wild life's spoken lines (Source/ColonyCouncil/Nature/Wild*.cs; docs/design/living-land-life.md). One sentence each,
+    said over the speaker's head; {KIND} the animals' name for many of them ("hares", "deer"), where the line has one.
+    The colony's hunter: at a season's turn on the biggest change ([season:more], [season:fewer]); over a kill now and then on
+    how the kind stands ([many], [few], [hunted]); when the colony has taken too many of a kind ([toomany]); as a hard winter
+    shows ([hardwinter]). Someone who sees it: the land greened ([green]) or browned ([brown]), grazers come to the fields in
+    deep snow ([deer]), the birds leaving ([birds:leave]), hunters on a herd's trail ([follow]), a hungry hunter come close
+    ([bold]).
+  -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Wild_Pool_Said</defName>
+    <lines>
+      <plain>
+        <li>[season:more] There are {KIND} everywhere this season.</li>
+        <li>[season:more] I keep crossing {KIND} tracks out there, more than last season.</li>
+        <li>[season:more] It's a good season for the {KIND}, the land is full of them.</li>
+        <li>[season:fewer] I hardly saw any {KIND} out there this time.</li>
+        <li>[season:fewer] The {KIND} have thinned out since last season.</li>
+        <li>[season:fewer] Fewer {KIND} about this season, I don't find their tracks like before.</li>
+        <li>[many] Plenty more {KIND} where that one came from.</li>
+        <li>[many] There are so many {KIND} about this year, it's an easy hunt.</li>
+        <li>[few] That might be one of the last {KIND} around here for a while.</li>
+        <li>[few] It's hard to find {KIND} this year.</li>
+        <li>[hunted] We've taken too many {KIND}, there are hardly any left.</li>
+        <li>[hunted] I had to walk a long way to find any {KIND} at all.</li>
+        <li>[toomany] We should leave the {KIND} alone for a while, or there won't be any left.</li>
+        <li>[toomany] That's enough {KIND} for this season, let them come back.</li>
+        <li>[hardwinter] In a winter like this the hungry ones come close, don't go out alone at night.</li>
+        <li>[hardwinter] There's little game this winter, the predators will come looking near us.</li>
+        <li>[green] All this rain has made the land green again.</li>
+        <li>[green] Look how fast everything is growing after the rain.</li>
+        <li>[brown] The grass is brown and dry, and the animals are moving off.</li>
+        <li>[brown] Hardly anything out here is growing in this dry weather.</li>
+        <li>[deer] The snow has driven the {KIND} down to us, they can't find food out there.</li>
+        <li>[deer] Look, {KIND}, the deep snow has driven them close.</li>
+        <li>[birds:leave] The {KIND} are leaving, winter is coming.</li>
+        <li>[birds:leave] There go the {KIND}, it'll be a cold winter.</li>
+        <li>[follow] There are {KIND} following that herd.</li>
+        <li>[follow] Those {KIND} are after the herd, keep away from them.</li>
+        <li>[bold] A hungry animal has come close to the colony, keep together tonight.</li>
+        <li>[bold] Watch out, something hungry is prowling near the colony.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>
