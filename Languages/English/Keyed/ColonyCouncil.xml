@@ -2168,6 +2168,9 @@ Those against it ({WHO}) will trust the council less and resent it more than usu
   <CC_Settings_SkyIndoors>Dynamic Atmosphere's clouds and haze stay outdoors</CC_Settings_SkyIndoors>
   <CC_Settings_SkyIndoors_Tip>With Dynamic Atmosphere: its cloud shadows, its haze (with the tint of a heat wave or another condition) and its event tints are drawn only where the sky is open, so roofed rooms keep their own light. Its rain already stays outdoors on its own. Turn off to let it draw them over the whole map as it does by itself.</CC_Settings_SkyIndoors_Tip>
   <CC_SetNote_SkyIndoors>With Dynamic Atmosphere, its cloud shadows, haze and tints stay outdoors and roofed rooms keep their own light.</CC_SetNote_SkyIndoors>
+  <CC_Settings_QWLightSwitch>Quiet Wonders' sleeping rooms switch like a lamp</CC_Settings_QWLightSwitch>
+  <CC_Settings_QWLightSwitch_Tip>With Quiet Wonders: a room goes dark at once when the last one in it is asleep in bed, and light at once when one of them wakes, as a lamp switched off and on, instead of fading over a few seconds. Turn off to keep its fade.</CC_Settings_QWLightSwitch_Tip>
+  <CC_SetNote_QWLightSwitch>With Quiet Wonders, a sleeping room goes dark and light at once, like a lamp switched.</CC_SetNote_QWLightSwitch>
   <CC_FoodAlert_Counted>Counted by Rimfolk: meals, and raw food and flour as the meals the kitchen would make of them. Animal feed is left out.</CC_FoodAlert_Counted>
   <CC_FoodAlert_CountedRaw>Counted by Rimfolk: meals, and raw food as it is, since there is no stove to cook on. Animal feed is left out.</CC_FoodAlert_CountedRaw>
 </LanguageData>

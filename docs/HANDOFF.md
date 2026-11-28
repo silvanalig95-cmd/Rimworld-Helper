@@ -1022,6 +1022,14 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Done (28 November 2026, 0.339.0; the player: "the light to change, whether pawns are sleeping ... this light
+  transition is kind of a smooth transition, while like a light bulb, if you turn it on and off, it's like an immediate
+  transition. I think this would make more sense, no?"): Quiet Wonders' sleeping rooms switched like a lamp.** Its
+  effect "sleep dim" (Colony group; `QuietWonders.QWLife`): a room whose people are all asleep in bed (looked for every
+  60 ticks) darkens, its `roomDim` moved a third of the way a second toward 1, and back toward 0 when one wakes.
+  `Integrations/QuietWondersLights.cs`: a prefix on its `QWLife.Draw(Map)`, by name, only with its fields of the shapes
+  known, sets each room's darkness to where it is heading (1 for `asleepRooms`, 0 for the rest), so its own loop draws it
+  at once. Setting `quietWondersLightSwitch` (on, deeper hooks) under Quiet Wonders. Tests: QuietWondersLightsTests.
 - **Answered (28 November 2026; the player, with a night screenshot and a save: "some effect from the atmosphere mod. I
   don't know if it's clouds where the color changes in kind of this square shape, and the squares are quite large ...
   Could this just be a smooth like transition instead?").** Not Dynamic Atmosphere's: its cloud field is a texture with
