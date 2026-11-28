@@ -67,7 +67,9 @@ public static class NeighboursFourTests
             // The content update's stud visit (Missions/Workers_MissionStud.cs, B24).
             "Rimfolk_Missions_Stud.xml",
             // Content round 5, the colony out in the world (Missions/Round5Away.cs, Tools/Tests/Round5AwayTests.cs).
-            "Rimfolk_Round5_Missions.xml" };
+            "Rimfolk_Round5_Missions.xml",
+            // Content round 8's two missions of the cold months (Tools/Tests/Round8EventsTests.cs).
+            "Rimfolk_Round8_Away_Missions.xml" };
         float before = 0f, after = 0f;
         foreach (var f in missionFiles)
             foreach (var d in XDocument.Load(f).Root!.Elements("IncidentDef"))

@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8 (docs/content-round-8-events.md, R8E-E1 to R8E-E8): eight more events on the map, told from data
+    (HappeningWorker_R8E, a HappeningWorker_Setting that also reads the land's state: Source/ColonyCouncil/Happenings/Round8Events.cs)
+    for the thinnest parts of the land and the year: the harvest brought in after dark in a hot summer, eggs by the water in
+    spring, still water drawn back in a dry spell, a boom of game, a winter without snow, the jungle grown back inside the
+    colony, grazers starving in deep snow, an early spring. Four read the living land's record (the climate's season, the still
+    water, the wild numbers). Every answer but the last of each plays out on the map with the game's own work: a work party at
+    the harvest, the sowing, the felling or the mending, a search that comes back with what it found, a hunting party, hay carried
+    out through the snow, growth and trees marked for the cutters, a lesson. Each card has the tribal, medieval, industrial and
+    spacer forms and one for any colony. Nobody is hurt by the event's own doing (a hunted animal may turn as in any hunt, named
+    under the answer: Harm/HuntsBite.cs). No god is named and no line counts down. Plain words (event cards).
+  -->
+
+  <!-- ===================== R8E-E1. The harvest by night ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_NightHarvest</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the harvest by night</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <seasons>
+          <li>Summer</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Plants</bestAt>
+        </colonist>
+        <titles>
+          <li>The harvest by night</li>
+          <li>Too hot to harvest</li>
+        </titles>
+        <texts>
+          <li>The crop in the fields is ripe, but nobody can work out there in the middle of the day in this heat. {A_nameDef} wants to bring the harvest in after dark while it is cool, or at first light before the sun is up.</li>
+          <li>[tribal] The harvest is ripe and the sun is too hot to stand under at midday. {A_nameDef} says the people of hot lands cut their crops by moonlight and sleep through the heat, and wants the colony to do the same tonight.</li>
+          <li>[medieval] The crop stands ripe, and anyone who works the fields at noon comes in half fainting. {A_nameDef} wants to bring it in by lantern light this evening, or at first light tomorrow.</li>
+          <li>[industrial] The thermometer by the fields read well over forty at noon, and the ripe crop is wilting where it stands. {A_nameDef} wants to bring it in after dark under the lamps, while it is cool enough to work.</li>
+          <li>[spacer] The ripe crop is standing in heat that would knock out anyone working in it at midday. {A_nameDef} wants to bring it in tonight under work lights, when the ground has cooled.</li>
+          <li>[desert] On this dry land the days are too hot for field work and the nights are cool. {A_nameDef} wants the ripe crop brought in after sundown, before the sun spoils it.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Everyone who can, after sundown</label>
+            <outcome>After supper the colony went out to the fields and brought the ripe crop in while it was cool.</outcome>
+            <outcomes>
+              <li>[lowtech] After supper the colony went out to the fields with torches and brought the ripe crop in by their light and the moon's.</li>
+              <li>[!lowtech] After supper the colony went out to the fields under the lamps and brought the ripe crop in while it was cool.</li>
+            </outcomes>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the harvest after dark</label><target>Colony</target><tasks><li>Harvest</li></tasks><count>4</count><hours>19~23</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>300</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Two of the growers at first light</label>
+            <outcome>Two of the colony were out in the fields before dawn and brought in what they could before the heat came.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the harvest at first light</label><target>Colony</target><tasks><li>Harvest</li></tasks><count>2</count><hours>5~8</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>200</xp></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Work the fields at the usual hours</label>
+            <outcome>The harvest goes on at the usual hours, heat or not.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>ripe</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-E2. Eggs by the water ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_Eggs</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>eggs by the water</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>50</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Nature</group>
+        <seasons>
+          <li>Spring</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Animals</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>Eggs by the water</li>
+          <li>The {TALE} are nesting</li>
+        </titles>
+        <texts>
+          <li>The {TALE} are nesting along the water, and {A_nameDef} found their nests this morning, full of eggs. A walk along the bank with a basket would bring back a good many of them.</li>
+          <li>[coast] The {TALE} are nesting on the shore above the tide line, and {A_nameDef} counted dozens of nests on the way back. A walk along the beach with a basket would bring back a good many eggs.</li>
+          <li>[tribal] The {TALE} are laying along the water, as they do every year, and {A_nameDef} says the old people took eggs in this season, always leaving some in each nest so there would be young.</li>
+          <li>[medieval] The {TALE} have nested all along the bank. {A_nameDef} says taking eggs in the nesting season is an old custom, as long as some are left in every nest.</li>
+          <li>[industrial] {A_nameDef} has been down at the water with field glasses and counted the nests of the {TALE}. A morning with a basket would put a good many eggs in the stores.</li>
+          <li>[spacer] The {TALE} are nesting along the water. {A_nameDef} checked the colony's records: the eggs are safe to eat, and there are a great many of them this year.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} and {B_nameDef} gather the eggs</label>
+            <outcome>{A_nameDef} and {B_nameDef} went along the water with baskets and came back with eggs from the nests.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R8EFind"><label>gathering eggs by the water</label><target>AAndB</target><count>2</count><to>Water</to><amount>8~14</amount><hours>6~17</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>150</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} takes a few and leaves the rest to hatch</label>
+            <outcome>{A_nameDef} went along the water alone and took one or two eggs from each nest, and left the rest.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R8EFind"><label>a few eggs from each nest</label><target>A</target><count>1</count><to>Water</to><amount>3~6</amount><hours>6~17</hours><duration>1.5~2</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>300</xp></li>
+            </effects>
+            <ways><mercy>1</mercy><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Leave the nests alone</label>
+            <outcome>Nobody goes near the nests this year.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>eggs</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-E3. The pond drawn back ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_PondDrawnBack</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the pond drawn back</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <seasons>
+          <li>Spring</li>
+          <li>Summer</li>
+          <li>Fall</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <minTemp>2</minTemp>
+        <answerDays>0.5</answerDays>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>The pond drawn back</li>
+          <li>Fish in the shallows</li>
+        </titles>
+        <texts>
+          <li>The dry weather has drawn the water back from its edge and left a wide strip of mud. The {TALE} are crowded into what is left, and {A_nameDef} saw some of them already stranded in the shallows.</li>
+          <li>[tribal] The still water has shrunk back in the dry days, and {A_nameDef} found {TALE} flapping in the mud at its edge. The old way is to wade in with baskets and take them before the sun does.</li>
+          <li>[medieval] The pond is lower than anyone has seen it, ringed with cracked mud, and the {TALE} are packed into the middle. {A_nameDef} says a net and a bucket would bring them in by the dozen.</li>
+          <li>[industrial] The water level has dropped a long way in the dry spell. {A_nameDef} says the {TALE} are crowded into the last of it and some are stranded already, and wants to go in with nets and buckets.</li>
+          <li>[spacer] The colony's water readings have been falling all week, and {A_nameDef} went to look: the {TALE} are crowded into the shallows that are left, and some are stranded on the mud.</li>
+          <li>[swamp] The marsh has dried back from its edge in the dry spell, and the {TALE} are trapped in the pools that are left. {A_nameDef} says they could be scooped out by hand.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} and {B_nameDef} wade in and take them</label>
+            <outcome>{A_nameDef} and {B_nameDef} waded into the shallows and came back with the fish that were stranded or crowded in.</outcome>
+            <outcomes>
+              <li>[lowtech] {A_nameDef} and {B_nameDef} waded into the shallows with baskets and came back with the fish that were stranded in the mud.</li>
+              <li>[!lowtech] {A_nameDef} and {B_nameDef} went into the shallows with nets and buckets and came back with the stranded fish.</li>
+            </outcomes>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R8EFind"><label>taking the stranded fish</label><target>AAndB</target><count>2</count><to>Water</to><amount>16~26</amount><hours>6~18</hours><duration>2~3</duration></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} takes enough for a meal</label>
+            <outcome>{A_nameDef} went down to the water and came back with a few fish for the cook.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R8EFind"><label>fish for a meal</label><target>A</target><count>1</count><to>Water</to><amount>6~10</amount><hours>6~18</hours><duration>1~1.5</duration></li>
+            </effects>
+          </li>
+          <li>
+            <label>Leave them</label>
+            <outcome>The fish are left where they are.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>pond</need>
+        <!-- Fish of still fresh water, the first loaded: Vanilla Fishing Expanded's, then Odyssey's. -->
+        <things>
+          <li>VCEF_RawPerch</li>
+          <li>VCEF_RawTrout</li>
+          <li>VCEF_RawEel</li>
+          <li>VCEF_RawMinnow</li>
+          <li>Fish_Tilapia</li>
+          <li>Fish_Bass</li>
+          <li>Fish_Catfish</li>
+        </things>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-E4. A year of plenty ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_Plenty</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a year of plenty</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>50</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Nature</group>
+        <seasons>
+          <li>Spring</li>
+          <li>Summer</li>
+          <li>Fall</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Shooting</bestAt>
+          <canFight>true</canFight>
+        </colonist>
+        <second>
+          <maxAge>30</maxAge>
+        </second>
+        <titles>
+          <li>A year of {TALE}</li>
+          <li>{TALE} everywhere</li>
+        </titles>
+        <texts>
+          <li>There are {TALE} everywhere this year, far more than usual. {A_nameDef} has seen them at the edge of the fields every morning, and says the colony could take a good many and hardly notice the difference.</li>
+          <li>[tribal] {A_nameDef} says it is a {BEAST} year: the land is thick with {TALE}, and a snare set on any of their runs would be full by morning.</li>
+          <li>[medieval] The {TALE} have had a good year and are all over the colony's land. The growers are worried for the young crops, and {A_nameDef} says the hunters could take a few without any harm to their numbers.</li>
+          <li>[industrial] {A_nameDef} counted more {TALE} on the way back from the fields than in the whole of last season. A morning with a rifle would put meat in the stores.</li>
+          <li>[spacer] The motion sensors at the fields keep picking up {TALE}, dozens of them. {A_nameDef} says there are far more than this land usually carries.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Send the hunters after them</label>
+            <outcome>{A_nameDef} took the hunters out after the {TALE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R8EHuntKind"><label>after the {TALE}</label><who>A</who><count>2</count><animals>3</animals><hours>6~17</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Shooting</skill><xp>300</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} shows {B_nameDef} where they run</label>
+            <outcome>{A_nameDef} walked {B_nameDef} along the runs of the {TALE} and showed {B_objective} where they feed, where they hide, and where a snare or a shot would take one.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>along the runs of the {TALE}</label><teacher>A</teacher><student>B</student><skill>Animals</skill><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Shooting</skill><xp>300</xp></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Leave them be</label>
+            <outcome>The colony leaves the {TALE} alone.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>boom</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-E5. A winter without snow ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_SnowlessWinter</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a winter without snow</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>50</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <seasons>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <answerDays>0.7</answerDays>
+        <colonist>
+          <bestAt>Plants</bestAt>
+        </colonist>
+        <second>
+          <bestAt>Construction</bestAt>
+        </second>
+        <titles>
+          <li>A winter without snow</li>
+          <li>Bare ground in winter</li>
+        </titles>
+        <texts>
+          <li>It is the middle of winter and no snow has lain on the land. The ground is hard and bare, and {A_nameDef} says this is the time to fell: the sap is down and the logs can be dragged out over the frozen ground. {B_nameDef} would rather use the dry weather to mend what needs it.</li>
+          <li>[tribal] No snow has come this winter. The old people say a bare winter is the time to cut wood, while the trees sleep and the ground carries a heavy log, and {A_nameDef} wants to go out with the axes.</li>
+          <li>[medieval] There is no snow this winter, which nobody can remember happening. {A_nameDef} says the colony should fell timber while the ground is hard enough to drag it, and {B_nameDef} says the roofs and walls should be mended while the weather holds.</li>
+          <li>[industrial] The winter has stayed dry, with no snow on the ground. {A_nameDef} wants to take the saws out and fell timber while the tracks are firm, and {B_nameDef} wants to use the dry weather to fix the roofs and walls.</li>
+          <li>[spacer] The weather records show no snow on the ground this winter, unlike every winter before. {A_nameDef} wants to fell timber while the ground is hard, and {B_nameDef} wants the repairs done while it is dry.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>A winter felling</label>
+            <outcome>The nearest wild trees are marked for felling, and a few of the colony went out to cut them while the ground is bare.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R8EMarkTrees"><count>8</count></li>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the winter felling</label><target>Colony</target><tasks><li>Cut</li><li>Wood</li></tasks><count>3</count><hours>7~16</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>300</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Mend what needs it while it is dry</label>
+            <outcome>{B_nameDef} and another went round the colony mending walls, doors and roofs while the weather held.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>mending in the dry weather</label><target>Colony</target><organizer>B</organizer><tasks><li>Repair</li><li>Roof</li></tasks><count>2</count><hours>7~16</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Construction</skill><xp>300</xp></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Keep to the winter's work</label>
+            <outcome>The colony keeps to its usual winter work.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>snowless</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-E6. The jungle at the walls ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_Overgrown</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the jungle at the walls</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <weather>
+          <li>rain:3/7</li>
+        </weather>
+        <answerDays>0.7</answerDays>
+        <colonist>
+          <bestAt>Plants</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>The jungle at the walls</li>
+          <li>Growing back in</li>
+        </titles>
+        <texts>
+          <li>In the wet heat the jungle has grown back into the colony: vines on the walls, bushes in the paths and young trees between the buildings. {A_nameDef} says it grows a little further in every day.</li>
+          <li>[tribal] After the rains the jungle has crept back between the huts, and the paths are half lost under it. {A_nameDef} wants to take the blades to it, or at least show the young ones what in it is good to eat.</li>
+          <li>[medieval] The rains have brought the jungle right up to the walls, and bushes and vines are growing in the yard. {A_nameDef} wants the billhooks out before it takes the paths.</li>
+          <li>[industrial] The wet season has grown the jungle back into the colony, over the paths and up the walls. {A_nameDef} wants to clear it with machetes before it gets any further.</li>
+          <li>[spacer] The colony's paths are disappearing under new growth again after the rains, and the walls are green with vines. {A_nameDef} wants it cleared before it takes hold.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Cut it back</label>
+            <outcome>The growth inside the colony is marked, and a few of the colony went out to cut it back.</outcome>
+            <outcomes>
+              <li>[lowtech] The growth inside the colony is marked, and a few of the colony went out with blades to cut it back.</li>
+              <li>[!lowtech] The growth inside the colony is marked, and a few of the colony went out with machetes and cutters to clear it.</li>
+            </outcomes>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R8ECutBack"><max>30</max></li>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>cutting back the jungle</label><target>Colony</target><tasks><li>Cut</li><li>Haul</li></tasks><count>3</count><hours>7~16</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>200</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} shows {B_nameDef} what in it is good to eat</label>
+            <outcome>{A_nameDef} took {B_nameDef} through the growth around the colony and showed {B_objective} what is good to eat, and the ripe ones are marked for picking.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Forage"><count>12</count></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>what grows in the jungle</label><teacher>A</teacher><student>B</student><skill>Plants</skill><duration>1.5~2.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Plants</skill><xp>300</xp></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Let it grow</label>
+            <outcome>The growth is left where it is.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>overgrown</need>
+        <land>jungle</land>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-E7. Hungry in the deep snow ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_HungryInSnow</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>hungry in the deep snow</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Nature</group>
+        <seasons>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <weather>
+          <li>snow:3/5</li>
+        </weather>
+        <answerDays>0.5</answerDays>
+        <colonist>
+          <bestAt>Shooting</bestAt>
+          <canFight>true</canFight>
+        </colonist>
+        <titles>
+          <li>{TALE} in the snow</li>
+          <li>Hungry {TALE}</li>
+        </titles>
+        <texts>
+          <li>The snow lies too deep for the {TALE} to find grass, and some of them have come to the edge of the colony, thin and hungry. {A_nameDef} has been watching them dig at the snow for hours.</li>
+          <li>[tribal] The deep snow has brought {TALE} close to the camp, too hungry to be wary. {A_nameDef} says the old people would feed them in a hard winter so there were {TALE} in the spring, or take one while it was weak.</li>
+          <li>[medieval] Some {TALE} have come down to the colony's edge in the snow, their ribs showing. {A_nameDef} would put some hay out for them, and the hunters would like one for the pot.</li>
+          <li>[industrial] A few {TALE} have been standing at the edge of the colony all morning, pawing at the snow for grass that isn't there. {A_nameDef} says a few bales of hay would see them through.</li>
+          <li>[spacer] The colony's cameras have picked up {TALE} at the edge of the settlement, digging at the snow. {A_nameDef} says they are badly underweight.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Put hay out for them</label>
+            <outcome>{A_nameDef} carried hay out through the snow and set it down where the {TALE} were standing.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><what>Hay</what><count>30</count><to>Stranger</to><label>hay for the {TALE}</label></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_R8E_FedInSnow</thought></li>
+            </effects>
+            <ways><mercy>1</mercy><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Take one while it can't run</label>
+            <outcome>The nearest of them is marked for the colony's hunters.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Hunt"><count>1</count></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Shooting</skill><xp>400</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Leave them to the winter</label>
+            <outcome>The {TALE} are left to find what they can.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>hungry</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-E8. An early spring ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_EarlySpring</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>an early spring</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>50</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <seasons>
+          <li>Spring</li>
+        </seasons>
+        <minTemp>6</minTemp>
+        <answerDays>0.7</answerDays>
+        <colonist>
+          <bestAt>Plants</bestAt>
+        </colonist>
+        <titles>
+          <li>An early spring</li>
+          <li>Warm days early</li>
+        </titles>
+        <texts>
+          <li>Spring has come early and warm this year. The ground in the fields is soft and dry enough to work well before its usual time, and {A_nameDef} wants to get the seed in now. Others would rather have an evening outside in the first warm weather.</li>
+          <li>[tribal] The warm days came early this spring, and {A_nameDef} says the earth is ready for the digging sticks long before the usual time.</li>
+          <li>[medieval] An early, warm spring: the soil has dried out and warmed, and {A_nameDef} wants the fields sown now rather than when the calendar says.</li>
+          <li>[industrial] The soil in the fields is warm weeks ahead of the usual date. {A_nameDef} wants to start sowing at once, while others want an evening outside in the warm.</li>
+          <li>[spacer] The soil readings show the fields warm enough to sow well ahead of the usual time this year. {A_nameDef} wants the planting started now.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Sow now</label>
+            <outcome>A few of the colony went out to the fields and began the sowing.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the early sowing</label><target>Colony</target><tasks><li>Sow</li></tasks><count>3</count><hours>6~16</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>300</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>An evening outside in the warm</label>
+            <outcome>After supper the colony sat out in the open for the first time since autumn and stayed until it got dark.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>the first warm evening</label><spots><li>Outdoors</li></spots><hours>18~21</hours><duration>1~1.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Joy"><target>Colony</target><amount>0.12</amount></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Sow at the usual time</label>
+            <outcome>The fields will be sown in the colony's own time.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>early</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

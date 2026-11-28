@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Content round 8's events on the map, callers and small troubles of visitors (Source/ColonyCouncil/Happenings/Round8Events.cs). Plain words. -->
+
+  <!-- A winter felling: trees marked for the game's own cutting. -->
+  <CC_R8E_Impact_Fell>{0} wild trees nearest the colony marked for felling</CC_R8E_Impact_Fell>
+  <CC_R8E_Impact_FellBrief>trees marked for felling</CC_R8E_Impact_FellBrief>
+  <CC_R8E_TreesMarked>{N} of the nearest wild trees are marked for felling while the ground is bare.</CC_R8E_TreesMarked>
+  <CC_R8E_NoTrees>There are no wild trees near the colony to fell.</CC_R8E_NoTrees>
+
+  <!-- The jungle cut back: growth inside the home area marked for cutting. -->
+  <CC_R8E_Impact_CutBack>{0} bushes, vines and young trees inside the colony marked to be cut back</CC_R8E_Impact_CutBack>
+  <CC_R8E_Impact_CutBackBrief>growth marked to be cut back</CC_R8E_Impact_CutBackBrief>
+  <CC_R8E_CutBackMarked>{N} bushes, vines and young trees inside the colony are marked to be cut back.</CC_R8E_CutBackMarked>
+
+  <!-- The prospector's seam: ore marked for mining. -->
+  <CC_R8E_Impact_Ore>{0} cells of {1} in the rock marked for mining</CC_R8E_Impact_Ore>
+  <CC_R8E_Impact_OreBrief>a seam marked for mining</CC_R8E_Impact_OreBrief>
+  <CC_R8E_OreMarked>{N} cells of {ORE} in the rock are marked for the colony's miners.</CC_R8E_OreMarked>
+  <CC_R8E_NoSeam>The seam has already been marked or dug out.</CC_R8E_NoSeam>
+
+</LanguageData>

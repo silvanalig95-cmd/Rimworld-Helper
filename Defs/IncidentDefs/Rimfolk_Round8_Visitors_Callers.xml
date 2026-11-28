@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8 (docs/content-round-8-events.md, R8E-C1 to R8E-C3): three more callers at the gate, told from data as the
+    callers of the fourth round of neighbours and of round 6 are (HappeningWorker_Setting; the two that need something of the
+    land through HappeningWorker_R8E, Source/ColonyCouncil/Happenings/Round8Events.cs), for lands the callers hardly reach: a
+    musher with a dog team in a cold land's winter, a fisher up from the sea, and a prospector in the hills. Each comes from a
+    people of about the colony's own age and opens in that age's form; at least two answers of each play out on the map (a
+    young dog handed over, a lesson at the visitor's side, the catch set down at the gate, a seam of ore marked for the miners
+    and walked out to, a meal carried out), and saying nothing sends them on. Nobody is hurt, nothing gathers the colony, and no
+    line counts down. Plain words (event cards).
+  -->
+
+  <!-- ===================== R8E-C1. A musher ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_Musher</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a musher</label>
+    <workerClass>ColonyCouncil.HappeningWorker_Setting</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>12</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Visitors</group>
+        <seasons>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <ages>22~55</ages>
+        <stayHours>16~24</stayHours>
+        <amount>140~240</amount>
+        <answerDays>0.7</answerDays>
+        <colonist>
+          <bestAt>Animals</bestAt>
+        </colonist>
+        <titles>
+          <li>A musher at the gate</li>
+          <li>{X_nameDef}'s dogs</li>
+        </titles>
+        <texts>
+          <li>[tribal] {X_nameDef} of {FACTION} has come over the snow on a sled pulled by a team of dogs, and left them resting down the road. {X_pronoun} breeds the dogs that pull the sleds of {PLACE}, and would sell the colony a young one for {COUNT} silver, or spend a day showing someone how a team is worked.</li>
+          <li>[medieval] {X_nameDef}, a dog-carter of {FACTION}, has brought a team and a light sled up the frozen road on the way to {PLACE}. {X_pronoun} would sell the colony a young dog for {COUNT} silver, or teach someone to handle dogs for a day.</li>
+          <li>[industrial] {X_nameDef} runs the winter mail to {PLACE} for {FACTION} by dog team, where the trucks can't get through the drifts. {X_pronoun} has a young dog to spare for {COUNT} silver, and asks after a hot meal.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} keeps sled dogs for the winters when the machines freeze up, and has stopped at the gate on the way to {PLACE}. {X_pronoun} would part with a young dog for {COUNT} silver, or spend a day with whoever handles the colony's animals.</li>
+          <li>{X_nameDef} of {FACTION} drives a dog team between the settlements in winter, and has left it resting down the road to come up to the gate. {X_pronoun} would sell the colony a young dog for {COUNT} silver, or spend a day teaching someone to work with dogs.</li>
+        </texts>
+        <defaultOption>3</defaultOption>
+        <options>
+          <li>
+            <label>Buy a young dog ({COUNT} silver)</label>
+            <outcome>{X_nameDef} took the silver and brought one of the young dogs up from the team, and it is the colony's now.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_SpawnAnimal"><kinds><li>Husky</li></kinds></li>
+            </effects>
+          </li>
+          <li>
+            <label>A day with the dogs for {A_nameDef} (half that)</label>
+            <outcome>{X_nameDef} spent the day with {A_nameDef}, showing {A_objective} how to read a dog, how to make it listen and how to keep a team working together.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><factor>0.5</factor><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>1200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>with {X_nameDef} and the dogs</label><teacher>X</teacher><student>A</student><skill>Animals</skill><duration>3~4</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>A hot meal for {X_nameDef}</label>
+            <outcome>{A_nameDef} carried a hot meal out to {X_nameDef}, who ate it by the gate before going back to the dogs.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><what>meals</what><count>1</count><to>Stranger</to><label>a hot meal for {X_nameDef}</label><eat>true</eat></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} went back down the road to the team and drove on toward {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <maxTileTemp>6</maxTileTemp>
+        <visitorSkill>Animals</visitorSkill>
+        <visitorLevel>10~15</visitorLevel>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-C2. A fisher from the coast ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_SeaFisher</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a fisher from the coast</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>20~60</ages>
+        <stayHours>14~22</stayHours>
+        <amount>110~190</amount>
+        <answerDays>0.6</answerDays>
+        <second>
+          <bestAt>Crafting</bestAt>
+        </second>
+        <titles>
+          <li>A fisher at the gate</li>
+          <li>{X_nameDef}'s catch</li>
+        </titles>
+        <texts>
+          <li>[tribal] {X_nameDef} of {FACTION} has come up from the shore with a load of {TALE} on {X_possessive} back, fresh from the morning's catch. {X_pronoun} would let the colony have it for {COUNT} silver, or show the colony's maker how {X_possessive} people knot a net.</li>
+          <li>[medieval] {X_nameDef}, a fisher of {FACTION}, has brought a cart of fresh {TALE} packed in wet weed up from the boats. {X_pronoun} would sell the lot for {COUNT} silver, or teach the colony's crafter to make and mend nets for half that.</li>
+          <li>[industrial] {X_nameDef} crews a fishing boat out of {PLACE} for {FACTION}, and has driven up with crates of {TALE} on ice. {X_pronoun} offers the colony the load for {COUNT} silver, or a day showing someone how the boat's nets and traps are made.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} keeps an old trawler running off the coast, the way {X_possessive} family always has. {X_pronoun} has brought a catch of {TALE} up to the gate for {COUNT} silver, and could show the colony's maker how {X_pronoun} builds {X_possessive} traps.</li>
+          <li>{X_nameDef} of {FACTION} fishes the coast near {PLACE}, and has come up to the gate with the morning's catch of {TALE}. {X_pronoun} would sell it for {COUNT} silver, or spend a day showing the colony's crafter how nets and traps are made.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Buy the catch ({COUNT} silver)</label>
+            <outcome>{X_nameDef} took the silver and set the catch down by the gate.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Spawn"><count>30</count><by>Outsiders</by></li>
+            </effects>
+          </li>
+          <li>
+            <label>A day making nets with {B_nameDef} (half that)</label>
+            <outcome>{X_nameDef} sat down with {B_nameDef} and showed {B_objective} how a net is knotted and mended and how a fish trap is made, until {B_pronoun} could do it alone.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><factor>0.5</factor><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Crafting</skill><xp>1200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>nets with {X_nameDef}</label><teacher>X</teacher><student>B</student><skill>Crafting</skill><duration>3~4</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} took the catch on toward {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <coast>true</coast>
+        <visitorSkill>Crafting</visitorSkill>
+        <visitorLevel>8~14</visitorLevel>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>seafish</need>
+        <!-- Sea fish, the first loaded: Vanilla Fishing Expanded's, then Odyssey's. -->
+        <things>
+          <li>VCEF_RawHerring</li>
+          <li>VCEF_RawMackerel</li>
+          <li>VCEF_RawHaddock</li>
+          <li>Fish_Cod</li>
+          <li>Fish_Bluefish</li>
+          <li>Fish_Flounder</li>
+        </things>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-C3. A prospector ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R8E_Prospector</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a prospector</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R8E</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>50</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>25~65</ages>
+        <stayHours>18~26</stayHours>
+        <amount>70~130</amount>
+        <answerDays>0.7</answerDays>
+        <colonist>
+          <bestAt>Mining</bestAt>
+        </colonist>
+        <titles>
+          <li>A prospector at the gate</li>
+          <li>{X_nameDef} reads the rock</li>
+        </titles>
+        <texts>
+          <li>[tribal] {X_nameDef} of {FACTION} reads the rock for the stone and metal {X_possessive} people trade. {X_pronoun} says there is a seam of {TALE} near the colony that nobody has marked, and for {COUNT} silver will show where it runs, or spend a day teaching the colony's digger.</li>
+          <li>[medieval] {X_nameDef}, a prospector of {FACTION}, has come up the hill road with a hammer and a mule on the way to {PLACE}. {X_pronoun} has been looking at the colony's rock and says there is {TALE} in it, and will show where for {COUNT} silver.</li>
+          <li>[industrial] {X_nameDef} surveys for {FACTION}, with a geologist's hammer and a case of maps. {X_pronoun} says the rock near the colony holds a seam of {TALE}, and offers to point it out for {COUNT} silver, or to spend a day with the colony's miner.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} has a handheld scanner and a living from finding seams for settlements. {X_pronoun} has already scanned the colony's rock on the way in, and will show where the {TALE} lies for {COUNT} silver.</li>
+          <li>{X_nameDef} of {FACTION} makes a living finding ore, and has stopped at the gate on the way to {PLACE}. {X_pronoun} says there is a seam of {TALE} in the rock near the colony, and for {COUNT} silver will show the colony where it runs.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Pay to be shown the seam ({COUNT} silver)</label>
+            <outcome>{X_nameDef} took the silver and pointed out where the {TALE} runs. {A_nameDef} went out to look at it, and the seam is marked for the colony's miners.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_R8EMarkOre"><max>14</max></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>out to look at the seam</label><who>A</who><to>Place</to><hours>6~18</hours><duration>1~1.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Mining</skill><xp>300</xp></li>
+            </effects>
+          </li>
+          <li>
+            <label>A day at the rock face with {A_nameDef} (half that)</label>
+            <outcome>{X_nameDef} spent the day with {A_nameDef}, showing {A_objective} how to read the colour and the grain of the rock, and where a seam is likely to run.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><factor>0.5</factor><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Mining</skill><xp>1200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>reading the rock with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Mining</skill><duration>3~4</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} shouldered the pack and went on toward {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <hills>true</hills>
+        <visitorSkill>Mining</visitorSkill>
+        <visitorLevel>10~15</visitorLevel>
+      </li>
+      <li Class="ColonyCouncil.R8ESetting">
+        <need>ore</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

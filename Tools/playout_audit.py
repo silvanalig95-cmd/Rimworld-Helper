@@ -468,6 +468,14 @@ PLAY = {
     # the sickroom seen to, the herd brought home, an evening), and the holder's word at supper.
     "DilemmaEffect_SeatHands": "the seat's work with a hand",
     "DilemmaEffect_SeatSupper": "words at supper",
+    # Content round 8's events (Happenings/Round8Events.cs): a search that brings home the event's own find (eggs, stranded
+    # fish), a hunting party after the kind that booms, and the game's own work marked (trees to fell, growth to cut back, a
+    # seam of ore to mine).
+    "DilemmaEffect_R8EFind": "search",
+    "DilemmaEffect_R8EHuntKind": "hunt party",
+    "DilemmaEffect_R8EMarkTrees": "trees marked",
+    "DilemmaEffect_R8ECutBack": "growth marked",
+    "DilemmaEffect_R8EMarkOre": "a seam marked",
     # Help sent home (World/KinNews.cs): the food or medicine carried out of the stores to the gate for their courier.
     "DilemmaEffect_KinSendHome": "the help carried to the gate for their courier",
     # round 4, council and world (Dilemmas/DilemmaWorkers_Round4.cs): work handed over while a decree lasts, an animal's bed

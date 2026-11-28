@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Content round 8 (docs/content-round-8-events.md, R8E-M1 and R8E-M2). Two more neighbours' requests on the frames there are,
+       both for the cold months, which the missions hardly reach: hands lent for a town's ice harvest in a hard winter
+       (MissionHands: the colony's caravan with two builders reaches the town and waits while they cut and haul ice), and fuel for
+       their winter (MissionDelivery: firewood for a tribe or a village, chemfuel for an industrial or spacer colony, by the
+       colony's own means, collected at the gate by their carts). As for the other missions, {A} is who deals with it, {FACTION}
+       and {PLACE} the people and their town, {HOST} the town's head when the region knows them, {COUNT} the pay, {TALE} the road
+       to the town for a journey and the goods for a delivery, {DEAD} the one of theirs named; in terms {ITEM} is the goods, in
+       endings what was paid. No line counts the days down: the Quests tab shows the time. Lines are tagged by the mission's
+       form, the asking people's age (their:tribal, their:medieval, their:industrial, their:spacer, their:lowtech,
+       their:hightech, their:empire) and, for endings, how it ended. Plain words; no god named. -->
+
+  <!-- ===================== R8E-M1. Hands for the ice harvest ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R8E_Mission_IceHarvest</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>hands for the ice harvest</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionHands</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>60</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <seasons>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <maxTemp>-2</maxTemp>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>Hands for the ice harvest at {PLACE}</li>
+          <li>Ice to cut at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[host] {HOST} of {PLACE} writes in {FACTION}'s name. The lake by the town has frozen thick, and they mean to cut ice and store it for the summer, but they are short of strong hands. They ask the colony for two of its builders for a day and a half, and will pay.</li>
+          <li>[their:tribal] A runner from {PLACE} says the lake has frozen deep, and {FACTION} want to cut blocks of ice to keep their meat through the summer in a pit under the turf. They ask the colony for two people who can saw and haul, for a day and a half, and will pay.</li>
+          <li>[their:medieval] The ice on the lake at {PLACE} is thick enough to cut, and {FACTION}'s icehouse stands empty. Their reeve asks the colony for two people who can work a saw and handle heavy blocks, for a day and a half, with pay.</li>
+          <li>[their:industrial] The ice harvest on the lake at {PLACE} has started, with the saws, the tongs and the wagons out, and half {FACTION}'s crew down with a fever. They ask the colony for two good builders to cut and haul for a day and a half.</li>
+          <li>[their:spacer] The cooling plant at {PLACE} has failed, and {FACTION} mean to keep their stores cold this summer the old way, with lake ice packed in sawdust. Few of them have done it before, and they ask the colony for two people who can saw, lift and stack, for a day and a half.</li>
+          <li>[their:empire] The steward of the estate at {PLACE} writes on the knight's behalf. The estate's icehouse must be filled from the frozen lake, and the servants are too few. Would the colony lend two of its builders for a day and a half? The Empire pays for help.</li>
+          <li>[their:friend] "Send {FRIEND_nameDef} if you can," the rider from {PLACE} says. The lake has frozen, and {FACTION} need two people who can cut and haul ice for a day and a half.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Send builders to {PLACE}</label>
+            <outcome>The rider went home to say the colony's builders are coming.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will cut their ice with the hands they have.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionHands">
+        <kind>icecut</kind>
+        <restDays>60</restDays>
+        <rating>2</rating>
+        <maxTravelDays>3</maxTravelDays>
+        <skill>Construction</skill>
+        <minLevel>4</minLevel>
+        <work>Construction</work>
+        <hands>2</hands>
+        <hours>36</hours>
+        <reward>130~230</reward>
+        <gift>90</gift>
+        <xp>900</xp>
+        <thought>Rimfolk_R8E_Mission_IceCut</thought>
+        <deed>lentHands</deed>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>At least two of the colony's builders (Construction 4 or more), at {PLACE} by caravan (about {TALE} away), staying about a day and a half to cut and haul ice. The caravan only needs to reach the town and wait there.\n\nThey'll come home with about {COUNT} silver and a gift of the town's, and {FACTION} will remember who came. Half the stay earns half the silver.</li>
+        </terms>
+        <accepted>
+          <li>The colony will send builders to {PLACE}. Form a caravan with at least two people who can build, dressed for the cold, and send it there.</li>
+        </accepted>
+        <ready>
+          <li>The colony's builders have reached {PLACE} and gone out onto the ice with the town's saws. Keep the caravan there while they work.</li>
+          <li>[their:lowtech] The colony's builders have reached {PLACE} and gone down to the frozen lake to cut. Keep the caravan there while they work.</li>
+        </ready>
+        <reminder>
+          <li>The ice at {PLACE} is still waiting for the colony's builders.</li>
+        </reminder>
+        <doneTitles>
+          <li>[worked] The ice at {PLACE}</li>
+          <li>[partial] Some of the ice at {PLACE}</li>
+        </doneTitles>
+        <done>
+          <li>[worked] The ice is cut and stacked at {PLACE}, and {FACTION} thanked the colony's builders by the fire. Their pay and a gift of the town's are in the caravan's packs.</li>
+          <li>[worked,their:lowtech] The last blocks are packed in straw at {PLACE}, enough to keep the town's meat through the summer. The builders' pay and a gift are in the caravan's packs.</li>
+          <li>[worked,their:hightech] The town's store at {PLACE} is packed with ice to the roof. The builders' pay and a gift of the town's are in the caravan's packs.</li>
+          <li>[worked,their:empire] The estate's icehouse is full, and the steward paid the colony's builders in person, as the Empire's code of honour asks. Their pay and a gift are in the caravan's packs.</li>
+          <li>[partial] The colony's builders cut what they could at {PLACE} before they had to leave. {FACTION} paid them half and thanked them.</li>
+        </done>
+        <failTitles>
+          <li>[missed] Nobody came to {PLACE}</li>
+        </failTitles>
+        <fail>
+          <li>[missed] No builders came from the colony, and {FACTION} cut what ice they could short of hands. They know who said they would come.</li>
+        </fail>
+        <cancelled>
+          <li>The ice at {PLACE} no longer needs the colony: the town, or the friendship, is gone.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R8E-M2. Fuel for their winter ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R8E_Mission_WinterFuel</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>fuel for their winter</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionDelivery</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <seasons>
+          <li>Fall</li>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>[logs] Firewood for {PLACE}</li>
+          <li>[cordwood] Firewood for {PLACE}</li>
+          <li>[chemfuel] Fuel for {PLACE}</li>
+          <li>[cells] Fuel for {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[host] {HOST} of {PLACE} writes in {FACTION}'s name. The town did not lay in enough fuel before the cold, and asks the colony for what it can spare, by a set day, at a good price: {TALE}.</li>
+          <li>[their:tribal] {DEAD}, who keeps the fires of {FACTION}'s winter camp near {PLACE}, says the dead wood near the camp is all burned and the snow is coming. They ask the colony for {TALE}, by a set day, and will pay well.</li>
+          <li>[their:medieval] {FACTION}'s woodlot at {PLACE} was felled bare last year, and the town's hearths are already burning faster than the woodmen can cut. {DEAD}, their reeve, asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:industrial] The boilers at {PLACE} burn through fuel faster than the depot can bring it in, and the cold is only starting. {DEAD} of {FACTION} asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:spacer] {FACTION}'s generators at {PLACE} are running day and night against the cold, and their own fuel will not last the winter. {DEAD} asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:empire] The steward of the knight's household at {PLACE} writes under the Empire's seal. The house must be kept warm through the winter as befits its rank, and the steward, {DEAD}, asks the colony for {TALE}, at a price fitting the Empire's dignity.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Accept the terms</label>
+            <outcome>The rider went home to tell {PLACE} the fuel is coming.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will have to find their fuel elsewhere.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionDelivery">
+        <!-- The kind is also one of the lines' tags (Missions.Tags), so it is never one of the variants' tags. The goods follow the
+             colony's own means; the words, the asking people's. -->
+        <kind>winterfuel</kind>
+        <restDays>75</restDays>
+        <rating>2</rating>
+        <days>9~13</days>
+        <rewardFactor>1.5</rewardFactor>
+        <goodwill>12</goodwill>
+        <penalty>6</penalty>
+        <person>30~60</person>
+        <variants>
+          <li>
+            <tag>logs</tag>
+            <era>tribal</era>
+            <goals>
+              <li><what>WoodLog</what><count>150~250</count></li>
+            </goals>
+          </li>
+          <li>
+            <tag>cordwood</tag>
+            <era>medieval</era>
+            <goals>
+              <li><what>WoodLog</what><count>200~300</count></li>
+            </goals>
+          </li>
+          <li>
+            <tag>chemfuel</tag>
+            <era>industrial</era>
+            <goals>
+              <li><what>Chemfuel</what><count>60~100</count></li>
+            </goals>
+          </li>
+          <li>
+            <tag>cells</tag>
+            <era>spacer</era>
+            <goals>
+              <li><what>Chemfuel</what><count>80~120</count></li>
+              <li><what>ComponentIndustrial</what><count>2~4</count></li>
+            </goals>
+          </li>
+        </variants>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>{FACTION}'s list: {ITEM}, all of it in the colony's stockpiles by the day the Quests tab shows, when their carts come.\n\nFor everything, they'll pay {COUNT} silver, well over its worth. With at least half of each thing ready, they'll take what there is at its plain worth. Less than that, and they'll go elsewhere, and remember it.</li>
+        </terms>
+        <accepted>
+          <li>The colony has promised {PLACE} fuel for the winter: {ITEM}, in the stockpiles for {FACTION}'s carts.</li>
+        </accepted>
+        <ready>
+          <li>Everything {PLACE} asked for is stacked and ready, and {FACTION}'s carts are on their way.</li>
+        </ready>
+        <reminder>
+          <li>{FACTION}'s carts come soon for the fuel, and the stockpiles are still short: {ITEM}.</li>
+        </reminder>
+        <doneTitles>
+          <li>[delivered,logs] Firewood for {PLACE}</li>
+          <li>[delivered,cordwood] Firewood for {PLACE}</li>
+          <li>[delivered,chemfuel] Fuel for {PLACE}</li>
+          <li>[delivered,cells] Fuel for {PLACE}</li>
+          <li>[partial] Some fuel for {PLACE}</li>
+        </doneTitles>
+        <done>
+          <li>[delivered] Everything is ready, and {FACTION}'s carts are coming for it with {ITEM} silver from {DEAD}.</li>
+          <li>[delivered,logs] {FACTION}'s sleds are coming for the wood with {ITEM} silver. {DEAD} sends word that the camp's fires will last the winter now.</li>
+          <li>[delivered,cordwood] {FACTION}'s carts are coming for the wood with {ITEM} silver. {DEAD} sends word that the town's hearths will be lit all winter.</li>
+          <li>[delivered,chemfuel] {FACTION}'s truck is coming for the fuel with {ITEM} silver. {DEAD} sends word that the boilers at {PLACE} will keep running.</li>
+          <li>[partial] Only part of the list is ready. {FACTION}'s carts are coming for what there is, with its plain worth, {ITEM} silver, and they'll look elsewhere for the rest.</li>
+        </done>
+        <failTitles>
+          <li>[missed] No fuel for {PLACE}</li>
+        </failTitles>
+        <fail>
+          <li>[missed] There was far too little ready for {FACTION}'s carts to make the trip. {PLACE} will be short of fuel this winter, and {DEAD} has said so to anyone who will listen.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} have broken with the colony, and the order for {PLACE}'s fuel is off.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>
