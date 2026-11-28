@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The moods of content round 8 (docs/content-round-8-lives.md): the ends of its personal stories
+    (Defs/ArcDefs/Rimfolk_Round8_Lives_Arcs.xml), its wishes granted (Defs/WishDefs/Rimfolk_Round8_Lives_Wishes.xml) and
+    what its moments between the colony's people leave (Defs/SocialEventDefs/Rimfolk_Round8_Together_SocialEvents.xml).
+    Modest, as every story's, wish's and moment's are; the ones about someone are opinions of them too, and the moments give
+    something small instead of mood (RewardInstead), as the other new moments do. Several are what a quirk of the round is
+    picked up after (Defs/QuirkDefs/Rimfolk_Round8_Together_Quirks.xml) or what sparks one of its life goals.
+  -->
+
+  <!-- ===================== Personal stories ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R8L_Arc_FirstKill</defName>
+    <durationDays>10</durationDays>
+    <stages><li><label>my first kill</label><description>I brought down my first animal on the hunt, and the whole colony ate it at supper.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R8L_Arc_TaughtToHunt</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>taught them to hunt</label><description>I took them out hunting until they could do it on their own. Their first kill fed everyone.</description><baseMoodEffect>2</baseMoodEffect><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R8L_Arc_SeamOut</defName>
+    <durationDays>10</durationDays>
+    <stages><li><label>dug out my seam</label><description>I found a seam of ore in the rock and dug it out. I know this rock better than anyone now.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R8L_Arc_DishServed</defName>
+    <durationDays>10</durationDays>
+    <stages><li><label>a taste of home</label><description>I cooked a dish from where I grew up and served it to everyone. They asked for it again.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R8L_Arc_Sparred</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>my sparring partner</label><description>We sparred in the evenings until we were a fair match. I'd want them beside me in a fight.</description><baseMoodEffect>1</baseMoodEffect><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== Wishes granted ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R8L_Granted_Water</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>an afternoon at the water</label><description>We spent a hot afternoon in the shallow water near the colony. I came back cool and in a good mood.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R8L_Granted_Newcomers</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>watched the new animals</label><description>I went out and watched the animals that came onto our land from somewhere else. I know how they live now.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Animals</skill><xp>400</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R8L_Granted_Preserve</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>meat put up for winter</label><description>The meat that would have spoiled is made into food that keeps. Whatever the winter does, we will eat.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R8L_Granted_Mend</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>mended before the cold</label><description>The damaged walls and roofs are mended before winter. The colony will be warm and dry.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R8L_Granted_Herbs</defName>
+    <durationDays>5</durationDays>
+    <stages><li><label>wild herbs gathered</label><description>The medicine plants growing wild on our land are gathered. We have medicine put by that cost us only a walk.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== Moments between the colony's people ===================== -->
+
+  <ThoughtDef>
+    <defName>Rimfolk_R8L_HuntHome</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>came home from the hunt together</label><description>We walked the last part of the way home from the hunt together and talked about how it went.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R8L_RockFace</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>worked the rock face together</label><description>We dug side by side and kept a good rhythm going between us.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R8L_SecondEyes</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>5</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>looked over my work</label><description>They looked over what I was making and showed me where it could be better.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>5</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R8L_StormSat</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>sat out the storm together</label><description>We sat indoors together while the storm went over, and talked until it had passed.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><felt>2</felt><comfort>0.05</comfort></li></modExtensions>
+  </ThoughtDef>
+
+</Defs>

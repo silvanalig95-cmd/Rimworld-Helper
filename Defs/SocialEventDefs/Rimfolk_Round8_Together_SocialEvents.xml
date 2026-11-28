@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8, life between the colony's people (docs/content-round-8-lives.md, M1 to M4): four more moments between
+    two colonists, for the work the moments had least of (the hunt and the dig had none, the bench one) and the weather (no
+    moment came with a storm). Like every social event they come at a waking hour between two who are near each other, as a
+    share of the day's draw (SocialEvents.Daily counts the day's events from the colony's size, never from the defs), so they
+    make the colony's social life more varied, not busier. Their moods are in
+    Defs/ThoughtDefs/Rimfolk_Round8_Lives_Thoughts.xml, the memories they leave in
+    Defs/SharedMemoryDefs/Rimfolk_Round8_Together_Memories.xml (given by the fifth round's own effect, R5TMemoryEffect).
+
+    Read from the map: one back from the hunt (the game's own hunting job, which carries the kill home), two at the same rock
+    face or the same benches (sameWork; {WORK} names it and its skill is the one learned), two indoors while a storm goes
+    over (the moment's own weather). Texts tagged [tribal], [medieval], [industrial], [spacer], [lowtech] or [!lowtech] are
+    told in that age only; the untagged ones in any. Plain words; no god is named.
+  -->
+
+  <!-- ===================== M1. Back from the hunt ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R8L_Soc_BackFromHunt</defName>
+    <label>back from the hunt</label>
+    <tone>warm</tone>
+    <weight>1.2</weight>
+    <minOpinion>0</minOpinion>
+    <roleA><tags>work:Hunting</tags></roleA>
+    <roleB><tags>outside</tags></roleB>
+    <texts>
+      <li>{A_nameDef} came back from the hunt carrying the kill, and {B_nameDef} walked the last part of the way with {A_objective}, asking how it went.</li>
+      <li>{B_nameDef} met {A_nameDef} coming back from the hunt and helped {A_objective} with the load, and {A_nameDef} told {B_objective} how the stalk had gone.</li>
+      <li>{A_nameDef} told {B_nameDef} about the hunt on the way home: how long {A_pronoun} had waited, and where the animal had been.</li>
+      <li>{B_nameDef} asked {A_nameDef} whether the hunt had been hard today, and {A_nameDef} said it had taken most of the morning to find anything.</li>
+      <li>[tribal] {A_nameDef} came back from the hunt with the kill over {A_possessive} shoulders, and {B_nameDef} walked beside {A_objective} and asked for the whole story.</li>
+      <li>[medieval] {B_nameDef} met {A_nameDef} at the edge of the fields with the day's game, and they talked about the hunt on the way in.</li>
+      <li>[industrial] {A_nameDef} came back with the rifle over one shoulder and the kill over the other, and {B_nameDef} took the rifle from {A_objective} and asked how it went.</li>
+      <li>[spacer] {A_nameDef} came back from the hunt and told {B_nameDef} how different the animals here were from anything on {A_possessive} old world.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_R8L_HuntHome</thought></li>
+      <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R8L_Mem_Hunt</memory><label>the hunt in the {SEASON} of {YEAR}</label></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>came home from the hunt together</note>
+  </ColonyCouncil.SocialEventDef>
+
+  <!-- ===================== M2. At the rock face ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R8L_Soc_RockFace</defName>
+    <label>at the rock face</label>
+    <tone>warm</tone>
+    <weight>1.2</weight>
+    <minOpinion>-10</minOpinion>
+    <sameWork><li>Mining</li></sameWork>
+    <texts>
+      <li>{A_nameDef} and {B_nameDef} were {WORK} side by side, and {B_nameDef} showed {A_nameDef} how to tell from the sound where the rock would split.</li>
+      <li>While they were {WORK}, {B_nameDef} stopped {A_nameDef} from cutting where the rock was weak, and they went round it together.</li>
+      <li>{A_nameDef} and {B_nameDef} were {WORK} and kept up a steady rhythm between them, one striking while the other cleared.</li>
+      <li>{A_nameDef} and {B_nameDef} found a line of different stone while they were {WORK}, and argued about what it was.</li>
+      <li>[lowtech] {A_nameDef} and {B_nameDef} worked the rock face with picks, taking turns, and {B_nameDef} showed {A_nameDef} how to swing without tiring.</li>
+      <li>[tribal] {B_nameDef} showed {A_nameDef} how {B_possessive} people found the soft seams in the rock, by the colour of the dust.</li>
+      <li>[!lowtech] {A_nameDef} and {B_nameDef} worked the rock together, and {B_nameDef} showed {A_nameDef} where to start a cut so the face came away clean.</li>
+      <li>[spacer] {B_nameDef} told {A_nameDef} how mining was done with machines where {B_pronoun} came from, while they did it by hand here.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_R8L_RockFace</thought></li>
+      <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R8L_Mem_RockFace</memory><label>the rock face in the {SEASON} of {YEAR}</label></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>worked the rock face together</note>
+  </ColonyCouncil.SocialEventDef>
+
+  <!-- ===================== M3. A second pair of eyes ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R8L_Soc_SecondEyes</defName>
+    <label>a second pair of eyes</label>
+    <tone>warm</tone>
+    <weight>1.2</weight>
+    <minOpinion>0</minOpinion>
+    <sameWork><li>Crafting</li><li>Smithing</li><li>Tailoring</li><li>Art</li></sameWork>
+    <texts>
+      <li>{B_nameDef} asked {A_nameDef} to look over the piece {B_pronoun} was working on while they were {WORK}, and {A_nameDef} showed {B_objective} where it could be better.</li>
+      <li>While they were {WORK}, {A_nameDef} noticed {B_nameDef} had been fighting the same joint all morning, and showed {B_objective} an easier way.</li>
+      <li>{B_nameDef} held up what {B_pronoun} had made while they were {WORK}, and {A_nameDef} pointed out one thing to change and two things that were good.</li>
+      <li>{A_nameDef} and {B_nameDef} were {WORK} at the same benches and swapped pieces to check each other's work.</li>
+      <li>[lowtech] {A_nameDef} took the piece from {B_nameDef}'s hands while they were {WORK}, turned it over, and showed {B_objective} how the old makers would have finished it.</li>
+      <li>[tribal] {A_nameDef} showed {B_nameDef} how {A_possessive} people bound a joint so it would never come loose, while they were {WORK}.</li>
+      <li>[!lowtech] While they were {WORK}, {A_nameDef} measured {B_nameDef}'s piece and showed {B_objective} where it was out by a little.</li>
+      <li>[spacer] {A_nameDef} told {B_nameDef} how a fabricator would have done it while they were {WORK}, then showed {B_objective} how to get close by hand.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_R8L_SecondEyes</thought></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>looked over each other's work</note>
+  </ColonyCouncil.SocialEventDef>
+
+  <!-- ===================== M4. Sitting out the storm ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R8L_Soc_StormIndoors</defName>
+    <label>sitting out the storm</label>
+    <tone>warm</tone>
+    <weight>1.2</weight>
+    <minOpinion>0</minOpinion>
+    <roleA><tags>storm,indoors,relaxing|eating</tags></roleA>
+    <roleB><tags>indoors</tags></roleB>
+    <texts>
+      <li>{A_nameDef} and {B_nameDef} sat together indoors while the storm went over, and talked until the thunder had moved off.</li>
+      <li>{A_nameDef} and {B_nameDef} counted the seconds between the lightning and the thunder, and guessed how far away the storm was.</li>
+      <li>The storm kept {A_nameDef} and {B_nameDef} indoors, and they ended up talking about the worst weather either of them had ever seen.</li>
+      <li>{B_nameDef} jumped at a crack of thunder, and {A_nameDef} laughed, and then they both sat and listened to the rain on the roof.</li>
+      <li>[tribal] {A_nameDef} and {B_nameDef} sat close together while the storm went over, and {A_nameDef} told {B_nameDef} what {A_possessive} people said storms were.</li>
+      <li>[medieval] {A_nameDef} and {B_nameDef} waited out the storm by the fire, and talked about the harvests storms had ruined in their old villages.</li>
+      <li>[industrial] {A_nameDef} and {B_nameDef} sat out the storm indoors and talked about the storms in the places they grew up.</li>
+      <li>[spacer] {A_nameDef} told {B_nameDef} that {A_pronoun} had never heard real thunder before coming here, while they sat out the storm.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_R8L_StormSat</thought></li>
+      <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R8L_Mem_Storm</memory><label>the storm in the {SEASON} of {YEAR}</label></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>sat out a storm together</note>
+  </ColonyCouncil.SocialEventDef>
+
+</Defs>

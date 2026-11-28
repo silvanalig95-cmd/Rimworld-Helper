@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8 (docs/content-round-8-lives.md): six dreams that change something (D1 to D6), and the dreams of the
+    round's three quirks (Defs/QuirkDefs/Rimfolk_Round8_Together_Quirks.xml). The six fill what the dreams that matter had
+    least of: building and study (no practice or progress dreamt before), the spring, the summer and the autumn, and the
+    crafter. Each leaves the dreamer with something the game keeps: practice in a skill they love, a little of the research in
+    hand worked out, or a wish the council can grant (an afternoon at the water in summer, meat put up in autumn, something
+    new made at the bench). Fields as in Council_Dreams.xml. Lines are first person and plain, one or two sentences, in
+    every voice; no god is named or meant, and nothing reads kin.
+  -->
+
+  <!-- ===== D1. The rafters: a builder practises in their sleep ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R8L_Dream_Rafters</defName>
+    <label>a dream of the rafters</label>
+    <kind>Strange</kind>
+    <weight>0.3</weight>
+    <dreamer><passion>Construction</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I was putting a roof on a hall, and every beam fitted the first time.</li>
+        <li>I dreamt I built a wall, took it down, and built it again better, and I remember what I changed.</li>
+        <li>[lowtech] I dreamt I was raising a roof of poles and thatch, and I worked out how to stop it sagging.</li>
+        <li>[!lowtech] I dreamt I was framing a building, and the measurements all came right without a single recut.</li>
+      </plain>
+      <warm><li>I dreamt I built a house for everyone here, and it kept them all warm.</li></warm>
+      <blunt><li>Dreamt about building. Learned something.</li></blunt>
+      <cheerful><li>I dreamt I built a tower so high I could see the whole land from it, and it didn't even wobble.</li></cheerful>
+      <gloomy><li>I dreamt a wall I built fell down, and then I saw exactly why it had.</li></gloomy>
+      <cold><li>I went over a joint I have been getting wrong in my sleep. I know how to do it now.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>400</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D2. The sowing: a grower dreams in spring ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R8L_Dream_Sowing</defName>
+    <label>a dream of the sowing</label>
+    <kind>Sweet</kind>
+    <weight>0.3</weight>
+    <seasons><li>Spring</li></seasons>
+    <dreamer><passion>Plants</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I sowed a whole field in a morning, and every row came up straight and green.</li>
+        <li>I dreamt I could tell by the feel of the soil what each part of the field wanted, and I remember some of it.</li>
+        <li>[lowtech] I dreamt I was sowing by hand, and the seed fell just where I meant it to every time.</li>
+        <li>[!lowtech] I dreamt the field was laid out perfectly, the right crop in the right ground, and I want to do it that way.</li>
+      </plain>
+      <warm><li>I dreamt the fields fed everyone here twice over, and I want to make that happen.</li></warm>
+      <blunt><li>Dreamt about sowing. Know what to do this spring.</li></blunt>
+      <cheerful><li>I dreamt the seedlings came up the moment I planted them, and waved at me.</li></cheerful>
+      <gloomy><li>I dreamt a frost took the new shoots, and woke up knowing what I'd do differently.</li></gloomy>
+      <cold><li>I went over the planting in my sleep. The spacing was wrong last year, and I know how to fix it.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>400</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D3. The answer: a scholar works the problem out in their sleep ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R8L_Dream_Answer</defName>
+    <label>a dream of the answer</label>
+    <kind>Strange</kind>
+    <weight>0.25</weight>
+    <dreamer><passion>Intellectual</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt the problem we've been working on, and in the dream the answer was obvious. I wrote it down as soon as I woke.</li>
+        <li>I dreamt I was explaining our work to someone, and while I explained it I saw where we'd gone wrong.</li>
+        <li>[lowtech] I dreamt the old marks and tallies arranged themselves in the right order, and I could read them.</li>
+        <li>[!lowtech] I dreamt the notes on my desk were finished, and I remember most of the last page.</li>
+      </plain>
+      <warm><li>I dreamt we'd worked it out together, and I want to tell everyone what I saw.</li></warm>
+      <blunt><li>Dreamt the answer. Writing it down.</li></blunt>
+      <cheerful><li>I solved it in my sleep. I'm going to be insufferable about this all day.</li></cheerful>
+      <gloomy><li>I dreamt I'd been wrong from the start, and in the dream I saw the right way.</li></gloomy>
+      <cold><li>My mind kept working on the problem overnight. Part of it is solved now.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Research"><share>0.1</share><max>400</max></li>
+    </effects>
+    <notable>true</notable>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D4. Cool water: a summer dream that leaves a wish ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R8L_Dream_CoolWater</defName>
+    <label>a dream of cool water</label>
+    <kind>Sweet</kind>
+    <weight>0.3</weight>
+    <seasons><li>Summer</li><li>PermanentSummer</li></seasons>
+    <lines>
+      <plain>
+        <li>I dreamt I was standing in cold water up to my knees while the sun beat down, and I woke up wanting it badly.</li>
+        <li>I dreamt we all went down to the water on a hot afternoon, and nobody wanted to come back.</li>
+        <li>[lowtech] I dreamt of the river where I swam as a child, cold and clear.</li>
+        <li>[!lowtech] I dreamt of a lake on a hot day, and everyone I know was in it.</li>
+      </plain>
+      <warm><li>I dreamt everyone here was laughing in the shallows together. We should do that.</li></warm>
+      <blunt><li>Dreamt about cold water. Want some.</li></blunt>
+      <cheerful><li>I dreamt I spent a whole day floating in the water. I want to do it for real.</li></cheerful>
+      <gloomy><li>I dreamt of cool water and woke up sweating. The heat's getting to me.</li></gloomy>
+      <cold><li>I dreamt about the water near the colony. An afternoon there would do us all good.</li></cold>
+    </lines>
+    <wish>Rimfolk_R8L_Wish_Water</wish>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D5. The larder: an autumn dream that leaves a wish ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R8L_Dream_Larder</defName>
+    <label>a dream of the larder</label>
+    <kind>Strange</kind>
+    <weight>0.3</weight>
+    <seasons><li>Fall</li></seasons>
+    <dreamer><passion>Cooking</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt the larder was empty in the middle of winter, and all the meat we had in autumn had gone bad.</li>
+        <li>I dreamt I was putting up meat for the winter, row after row of it, and it lasted until spring.</li>
+        <li>[lowtech] I dreamt of meat drying over a slow fire, enough for the whole winter.</li>
+        <li>[!lowtech] I dreamt of shelves of preserved food, and every one of them full when the snow came.</li>
+      </plain>
+      <warm><li>I dreamt everyone ate well all winter because we'd put the food up in time.</li></warm>
+      <blunt><li>Dreamt about winter food. We need to put meat up.</li></blunt>
+      <cheerful><li>I dreamt the larder was so full the door wouldn't shut. That's the goal.</li></cheerful>
+      <gloomy><li>I dreamt we were hungry in the snow, and I knew it was because of what we didn't do now.</li></gloomy>
+      <cold><li>I dreamt through the winter's food in my sleep. We should preserve the meat we have.</li></cold>
+    </lines>
+    <wish>Rimfolk_R8L_Wish_Preserve</wish>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D6. The pattern: a crafter dreams of something new to make ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R8L_Dream_Pattern</defName>
+    <label>a dream of a pattern</label>
+    <kind>Strange</kind>
+    <weight>0.3</weight>
+    <dreamer><passion>Crafting</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I was making something we've never made here, and I could see every step of it.</li>
+        <li>I dreamt of a pattern for something new, and when I woke up I still had most of it in my head.</li>
+        <li>[lowtech] I dreamt my hands were making something I'd never seen, and they knew how.</li>
+        <li>[!lowtech] I dreamt I was at the bench working from plans I'd never read, and it all made sense.</li>
+      </plain>
+      <warm><li>I dreamt I made something new for the colony and everyone wanted to see it.</li></warm>
+      <blunt><li>Dreamt about something new to make. Want to try it.</li></blunt>
+      <cheerful><li>I dreamt I invented something wonderful. Now I just need to remember what it was.</li></cheerful>
+      <gloomy><li>I dreamt I was making the same thing over and over. I want to make something new.</li></gloomy>
+      <cold><li>I dreamt a working method for something we have never made. I should test it.</li></cold>
+    </lines>
+    <wish>Rimfolk_R4L_Wish_NewMake</wish>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===================== The quirks' dreams ===================== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R8L_Dream_Tracks</defName>
+    <label>a dream of the tracks</label>
+    <kind>Strange</kind>
+    <dreamer><tags>quirk:Rimfolk_R8L_Quirk_WordOverKill</tags></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I followed one animal's tracks for a whole day, and when I found it, it waited for me.</li>
+        <li>[quirk:Rimfolk_R8L_Quirk_WordOverKill] I dreamt every animal I had ever brought down stood at the edge of the trees and watched me go by.</li>
+        <li>I dreamt I knew where every animal on the land was, just by the wind.</li>
+      </plain>
+      <warm><li>I dreamt I thanked an animal and it nodded, and I woke up knowing how to find the next one.</li></warm>
+      <blunt><li>Dreamt about hunting. Know where to look now.</li></blunt>
+      <cheerful><li>I dreamt the animals came to me so I wouldn't have to walk so far.</li></cheerful>
+      <gloomy><li>I dreamt I missed every shot and had to watch them run.</li></gloomy>
+      <cold><li>I went over the last hunt in my sleep and saw where I should have waited.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Shooting</skill><xp>150</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R8L_Dream_DeepFace</defName>
+    <label>a dream of the deep face</label>
+    <kind>Strange</kind>
+    <dreamer><tags>quirk:Rimfolk_R8L_Quirk_MarksTheRock</tags></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I was digging deeper than anyone had dug, and my marks were on every wall I passed.</li>
+        <li>[quirk:Rimfolk_R8L_Quirk_MarksTheRock] I dreamt I found a mark on the rock that wasn't mine, very old, and I dug where it pointed.</li>
+        <li>I dreamt the rock opened up where I touched it, and I could see where the good stone was.</li>
+      </plain>
+      <warm><li>I dreamt I dug a room in the rock for everyone, and it stayed warm all winter.</li></warm>
+      <blunt><li>Dreamt about digging. Know the rock better.</li></blunt>
+      <cheerful><li>I dreamt I dug straight through the hill and came out in the sun on the other side.</li></cheerful>
+      <gloomy><li>I dreamt the tunnel went on and on in the dark, and I kept digging anyway.</li></gloomy>
+      <cold><li>I went over the rock face in my sleep and found a better place to cut.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Mining</skill><xp>150</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R8L_Dream_StormComing</defName>
+    <label>a dream of the storm coming</label>
+    <kind>Nightmare</kind>
+    <children>true</children>
+    <dreamer><tags>quirk:Rimfolk_R8L_Quirk_ReadsTheSky</tags></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I saw a storm coming and told everyone, and nobody listened, and then it was on us.</li>
+        <li>[quirk:Rimfolk_R8L_Quirk_ReadsTheSky] I dreamt the sky turned black in the middle of the day and I hadn't seen it coming.</li>
+        <li>I dreamt the wind took the roof off while everyone slept.</li>
+      </plain>
+      <warm><li>I dreamt I couldn't find everyone before the storm hit. I woke up and checked on them all.</li></warm>
+      <blunt><li>Storm dream. Bad one.</li></blunt>
+      <cheerful><li>I dreamt of a storm so loud I woke myself shouting. It was only rain on the roof.</li></cheerful>
+      <gloomy><li>I dreamt the storm never ended. I keep looking at the sky this morning.</li></gloomy>
+      <cold><li>I dreamt of a storm I didn't predict. It was unsettling.</li></cold>
+    </lines>
+  </ColonyCouncil.DreamDef>
+
+</Defs>

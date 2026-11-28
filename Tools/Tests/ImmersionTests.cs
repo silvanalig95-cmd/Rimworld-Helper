@@ -237,7 +237,10 @@ public static class ImmersionTests
         "Rimfolk_Pool_Supper_NewAim", "Rimfolk_Pool_Supper_Backed", "Rimfolk_Pool_YearRead_Aside", "Rimfolk_Pool_AmbitionShow",
         // Each god's festival kept as its words say, and the gods' beasts at home and on the land (Gods/OnMap/OwnFeasts.cs,
         // GodBeasts.cs): what is said at the festival's work, to a god's beast, and of a beast taken for a god's.
-        "Rimfolk_Pool_GodFeast_Say", "Rimfolk_Pool_GodBeast_Say"
+        "Rimfolk_Pool_GodFeast_Say", "Rimfolk_Pool_GodBeast_Say",
+        // The quirks of content round 8 over the head (Arcs/Round8Lives.cs): a word over a fresh kill, a mark left at the
+        // rock face, the morning's word on the weather.
+        "Rimfolk_Pool_R8L_Kill", "Rimfolk_Pool_R8L_Rock", "Rimfolk_Pool_R8L_Sky"
     };
 
     /// <summary>Spoken pools said so rarely (a record broken, a lightning rod struck) that a handful of lines is enough.</summary>

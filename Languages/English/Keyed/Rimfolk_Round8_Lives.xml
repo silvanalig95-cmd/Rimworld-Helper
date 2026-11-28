@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    Content round 8, the colonists' own lives (docs/content-round-8-lives.md; Source/ColonyCouncil/Arcs/Round8Lives.cs):
+    why a wish came up, what a promise sets going, what the plans on the map are called, and how far along a wish is. Plain
+    words: they say what happens, and when, by the hours of the day; no countdowns.
+  -->
+
+  <!-- ===================== Why a wish came up ===================== -->
+
+  <CC_R8L_Reason_Water>It's a hot summer day, there's shallow water near the colony, and {PAWN_nameDef} would like to go down to it.</CC_R8L_Reason_Water>
+  <CC_R8L_Reason_Newcomers>Some {KIND} have come onto the colony's land from somewhere else, and {PAWN_nameDef} would like to go out and watch them.</CC_R8L_Reason_Newcomers>
+  <CC_R8L_Reason_Preserve>It is autumn and winter is coming. There's a lot of raw meat in the stores, and {PAWN_nameDef} knows the {BENCH} can make it into {THING}, which keeps.</CC_R8L_Reason_Preserve>
+  <CC_R8L_Reason_Mend>It is autumn and winter is coming. {PAWN_nameDef} has counted {COUNT} damaged walls, doors and other buildings at home.</CC_R8L_Reason_Mend>
+  <CC_R8L_Reason_Herbs>{PAWN_nameDef} has seen {COUNT} ripe {PLANT} plants out on the colony's land, away from its fields. Their harvest is medicine.</CC_R8L_Reason_Herbs>
+
+  <!-- ===================== What a promise sets going ===================== -->
+
+  <CC_R8L_Promise_Water>Whoever is free goes down to the water near the colony with {FOR_nameDef} in the afternoon, and they stay a while.</CC_R8L_Promise_Water>
+  <CC_R8L_Promise_WaterWalk>{FOR_nameDef} walks down to the water near the colony.</CC_R8L_Promise_WaterWalk>
+  <CC_R8L_Promise_Newcomers>{FOR_nameDef} will walk out to where the {SUBJECT} are in the daytime and watch them a while.</CC_R8L_Promise_Newcomers>
+  <CC_R8L_Promise_NewcomersWalk>{FOR_nameDef} walks out to where the {SUBJECT} are.</CC_R8L_Promise_NewcomersWalk>
+  <CC_R8L_Promise_Preserve>A bill for {THINGBARE} is set first at the bench, for whoever cooks.</CC_R8L_Promise_Preserve>
+  <CC_R8L_SelfHelp_Preserve>Tired of waiting, {PAWN_nameDef} set a bill for {THINGBARE} at the bench. Remove it if you'd rather not.</CC_R8L_SelfHelp_Preserve>
+  <CC_R8L_Promise_Mend>A few of the colony's builders will go round the damaged buildings in the daytime, mending them and patching the roofs.</CC_R8L_Promise_Mend>
+  <CC_R8L_Promise_MendOwn>The colony's builders will mend the damaged buildings in the home area as part of their own work.</CC_R8L_Promise_MendOwn>
+  <CC_R8L_Promise_Herbs>The council marks the {TARGET} ripe {SUBJECT} for harvest. The colony's people will bring them in.</CC_R8L_Promise_Herbs>
+  <CC_R8L_SelfHelp_Herbs>Tired of waiting, {PAWN_nameDef} marked the ripe {SUBJECT} for harvest. Cancel the marks if you'd rather leave them.</CC_R8L_SelfHelp_Herbs>
+
+  <!-- ===================== The plans on the map ===================== -->
+
+  <CC_R8L_Play_Water>an afternoon at the water</CC_R8L_Play_Water>
+  <CC_R8L_Play_Newcomers>a look at the {KIND}</CC_R8L_Play_Newcomers>
+  <CC_R8L_Play_Mend>mending before the cold</CC_R8L_Play_Mend>
+
+  <!-- ===================== How far along ===================== -->
+
+  <CC_R8L_Wish_Preserve_Progress>{0} of {1} made</CC_R8L_Wish_Preserve_Progress>
+  <CC_R8L_Wish_Mend_Progress>{0} still damaged</CC_R8L_Wish_Mend_Progress>
+  <CC_R8L_Wish_Herbs_Progress>{0} still to gather</CC_R8L_Wish_Herbs_Progress>
+
+  <!-- ===================== What sparked a life goal (the life goals' own words, CC_Asp_Spark_thought_*) ===================== -->
+
+  <CC_Asp_Spark_thought_Rimfolk_R8L_Arc_SeamOut>after digging out a seam of ore</CC_Asp_Spark_thought_Rimfolk_R8L_Arc_SeamOut>
+  <CC_Asp_Spark_thought_Rimfolk_R8L_RockFace>after working the rock face beside someone</CC_Asp_Spark_thought_Rimfolk_R8L_RockFace>
+  <CC_Asp_Spark_thought_Rimfolk_R8L_Arc_DishServed>after serving a dish from home</CC_Asp_Spark_thought_Rimfolk_R8L_Arc_DishServed>
+  <CC_Asp_Spark_thought_Rimfolk_R8L_Arc_Sparred>after sparring in the evenings</CC_Asp_Spark_thought_Rimfolk_R8L_Arc_Sparred>
+
+</LanguageData>

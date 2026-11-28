@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 8, the colonists' own lives: four personal stories (docs/content-round-8-lives.md, S1 to S4), for the
+    skills the stories had least of: the hunt (none before), fighting hand to hand (none), mining (none) and cooking (one).
+    Workers in Source/ColonyCouncil/Arcs/Round8Lives.cs (R8LArcWorker_*), moods in
+    Defs/ThoughtDefs/Rimfolk_Round8_Lives_Thoughts.xml. Each takes a share of the colony's stories a year (ArcMath.PerYear)
+    like every other. The lines carry the ages where an age sees it differently ([tribal], [medieval], [industrial],
+    [spacer], [lowtech], [!lowtech]) and the seasons where the season shows ([winter], [snow], [summer]); the rest fit every
+    age. {SKILL} is the story's skill as a noun, {NAME} the ore of the seam. Stories keep the flavour style, true to the
+    map. The one hurt is the sparring bout's, one in twenty-five, through the shared harm budget and shown.
+  -->
+
+  <!-- ===================== The talks they wait on ===================== -->
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R8L_Talk_Hunt</defName>
+    <label>talked about the hunt</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] and [RECIPIENT_nameDef] talked about [topic].</li>
+        <li>topic->where the game goes to drink in the evening</li>
+        <li>topic->how to tell an old track from a new one</li>
+        <li>topic->keeping downwind of a herd</li>
+        <li>topic->when to take the shot and when to wait</li>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] why the last animal had got away, and [RECIPIENT_nameDef] explained it.</li>
+        <li>r_logentry->[RECIPIENT_nameDef] drew the land in the dirt for [INITIATOR_nameDef] and showed where the animals go at each time of day.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R8L_Talk_Seam</defName>
+    <label>talked about the seam</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] about the seam [INITIATOR_pronoun] had found in the rock, and how far it went in.</li>
+        <li>r_logentry->[INITIATOR_nameDef] showed [RECIPIENT_nameDef] a piece from the seam and talked about [topic].</li>
+        <li>topic->where there might be more of it</li>
+        <li>topic->how the rock changed colour before the seam showed</li>
+        <li>topic->what the colony could make from it</li>
+        <li>r_logentry->[INITIATOR_nameDef] and [RECIPIENT_nameDef] talked about the dig, and [RECIPIENT_nameDef] asked to see the place.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R8L_Talk_Dish</defName>
+    <label>talked about a dish from home</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] described a dish from where [INITIATOR_pronoun] grew up to [RECIPIENT_nameDef], and how it was made.</li>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] about [dish], and said [INITIATOR_pronoun] could almost taste it.</li>
+        <li>dish->a stew that cooked all day</li>
+        <li>dish->flatbread baked on a stone</li>
+        <li>dish->a soup made with whatever was left</li>
+        <li>dish->meat cooked in leaves over the coals</li>
+        <li>r_logentry->[INITIATOR_nameDef] and [RECIPIENT_nameDef] talked about the food they had grown up on, and which of it could be made here.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R8L_Talk_Spar</defName>
+    <label>asked to spar</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] to spar with [INITIATOR_objective] in the evenings, and [RECIPIENT_nameDef] agreed.</li>
+        <li>r_logentry->[INITIATOR_nameDef] and [RECIPIENT_nameDef] talked about fighting up close, and agreed to try a few bouts.</li>
+        <li>r_logentry->[RECIPIENT_nameDef] told [INITIATOR_nameDef] the first thing to learn was [lesson].</li>
+        <li>lesson->keeping your feet under you</li>
+        <li>lesson->watching the other's shoulders, not their hands</li>
+        <li>lesson->never stepping back in a straight line</li>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] how [RECIPIENT_pronoun] had learned to fight, and they agreed on an evening to start.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S1. The first hunt                                                                                    -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R8L_Arc_FirstHunt</defName>
+    <label>the first hunt</label>
+    <summary>Someone the colony sends out to hunt, still poor with a bow or a gun, goes out with the colony's best hunter: days of practice at their side, a talk about the land and its tracks, and then their own first kill, eaten at a supper for everyone.</summary>
+    <workerClass>ColonyCouncil.R8LArcWorker_FirstHunt</workerClass>
+    <weight>1</weight>
+    <maxDays>60</maxDays>
+    <stages>
+      <li>
+        <label>out with the hunter</label>
+        <waiting>Next: days of hunting practice at {OTHER_nameDef}'s side.</waiting>
+        <journal>
+          <plain>
+            <li>I'm supposed to be one of the colony's hunters, and I've never brought anything down. {OTHER_nameDef} said I could come out with {OTHER_objective}.</li>
+            <li>Went out with {OTHER_nameDef} today, and {OTHER_pronoun} saw three animals before I saw one.</li>
+            <li>{OTHER_nameDef} makes it look easy. I made a lot of noise and scared everything off.</li>
+            <li>[tribal] My first spear is still clean. {OTHER_nameDef} says the land will teach me if I keep my eyes open.</li>
+            <li>[lowtech] {OTHER_nameDef} had me draw the bow fifty times before {OTHER_pronoun} let me aim at anything.</li>
+            <li>[!lowtech] {OTHER_nameDef} checked my rifle, then told me the rifle was fine and I was the problem.</li>
+            <li>[winter] We went out in the snow at first light. My fingers were too cold to hold anything steady.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} is patient with me, more than I'd be. I want to be worth the time.</li></warm>
+          <blunt><li>Hunting with {OTHER_nameDef}. Learning. Slowly.</li></blunt>
+          <cheerful><li>I've been out three times and I haven't hit anything yet, but I did see a very surprised rabbit.</li></cheerful>
+          <gloomy><li>Everyone's counting on the hunters to bring in meat. I'm the one who comes back empty-handed.</li></gloomy>
+          <cold><li>I lack practice. {OTHER_nameDef} has a great deal of it. The arrangement is sensible.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} has been sent out to hunt and hasn't a clue. I've said I'll take {OTHER_objective} out with me.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} has been going out on the hunt at {OTHER_nameDef}'s side, to learn it properly.</li>
+          <li>{OTHER_nameDef} has taken {PAWN_nameDef} out hunting with {OTHER_objective}.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.ArcEffect_Mentorship" />
+        </effects>
+        <gate><kind>Practice</kind><amount>1200</amount><minDays>2</minDays><timeoutDays>35</timeoutDays></gate>
+      </li>
+      <li>
+        <label>reading the land</label>
+        <waiting>Next: {PAWN_nameDef} and {OTHER_nameDef} talk over the land and its tracks.</waiting>
+        <journal>
+          <plain>
+            <li>I can hold my aim now, mostly. But I still can't find the animals. {OTHER_nameDef} finds them every time.</li>
+            <li>I want to ask {OTHER_nameDef} how {OTHER_pronoun} knows where the game will be. It isn't luck.</li>
+            <li>[tribal] The old hunters read the ground like a story. I can only read the first word of it.</li>
+            <li>[spacer] I can hit a target well enough now. Finding something to aim at is the other half.</li>
+          </plain>
+          <warm><li>I'd like to see the land the way {OTHER_nameDef} sees it.</li></warm>
+          <blunt><li>Aim's better. Tracking isn't. Need to ask.</li></blunt>
+          <cheerful><li>I've stopped scaring everything off, which {OTHER_nameDef} says is progress.</li></cheerful>
+          <gloomy><li>Every track looks the same to me. I'm starting to think they all are.</li></gloomy>
+          <cold><li>Shooting is one skill and finding the game is another. I need the second one now.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has a better aim now, and wants {OTHER_nameDef} to teach {PAWN_objective} the land.</li>
+          <li>{PAWN_nameDef} is learning to read the tracks from {OTHER_nameDef}.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R8L_Talk_Hunt</talk><minDays>0.5</minDays><quietAfterDays>5</quietAfterDays><timeoutDays>15</timeoutDays></gate>
+      </li>
+      <li>
+        <label>a kill of their own</label>
+        <waiting>Next: {PAWN_nameDef} brings down an animal on the hunt.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} drew me the land in the dirt and showed me where the animals water. Next time I go out alone.</li>
+            <li>I know where to look now. I just have to be patient and not miss.</li>
+            <li>[snow] Fresh snow last night. Everything that moved left a trail, and I know how to read one now.</li>
+            <li>[summer] The animals keep to the shade by the water in the heat. That's where I'll wait.</li>
+          </plain>
+          <warm><li>I want my first kill to feed everyone. That's what {OTHER_nameDef} said it's for.</li></warm>
+          <blunt><li>Next hunt, I bring something home.</li></blunt>
+          <cheerful><li>I can feel it. The next one's mine.</li></cheerful>
+          <gloomy><li>I know everything I'm supposed to know. If I still miss, there's no excuse left.</li></gloomy>
+          <cold><li>I have the method. All that remains is to use it.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} goes out on the hunt alone now, waiting for a first kill.</li>
+          <li>After {OTHER_nameDef}'s lessons, {PAWN_nameDef} is out after game on {PAWN_possessive} own.</li>
+        </chronicle>
+        <gate><kind>Record</kind><record>KillsAnimals</record><amount>1</amount><minDays>1</minDays><timeoutDays>40</timeoutDays></gate>
+      </li>
+      <li>
+        <label>the first kill</label>
+        <journal>
+          <plain>
+            <li>I brought one down. My hands shook all the way home, and {OTHER_nameDef} slapped me on the back in front of everyone.</li>
+            <li>The supper tonight is from my first kill. I've never been so proud of a plate of meat.</li>
+            <li>[tribal] My first kill. I thanked the animal the way {OTHER_nameDef} showed me, and we ate it together at the fire.</li>
+            <li>[!lowtech] One clean shot, and that was that. {OTHER_nameDef} said I'd done it right.</li>
+          </plain>
+          <warm><li>Everyone ate well tonight because of me. That's a good feeling to go to sleep on.</li></warm>
+          <blunt><li>First kill. Fed everyone. Good.</li></blunt>
+          <cheerful><li>I'm a hunter. An actual hunter. I'd like that written down somewhere.</li></cheerful>
+          <gloomy><li>It was harder than I thought to look at it afterwards. But we ate, and that's what it was for.</li></gloomy>
+          <cold><li>The kill was clean and the meat is in the stores. I can hunt now.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} brought down {OTHER_possessive} first animal today. I knew {OTHER_pronoun} would.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} brought down {PAWN_possessive} first animal, and the colony ate it at supper.</li>
+          <li>{OTHER_nameDef} taught {PAWN_nameDef} to hunt, and {PAWN_nameDef}'s first kill was eaten by everyone.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Feast"><label>the supper of {A_nameDef}'s first kill</label><target>Colony</target><organizer>A</organizer><hours>17~21</hours><duration>1.5~2</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R8L_Arc_FirstKill</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R8L_Arc_TaughtToHunt</thought><target>B</target></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>8</amount></li>
+          <li Class="ColonyCouncil.ArcEffect_Passion"><chance>0.2</chance></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[otherdead] {OTHER_nameDef} was teaching me to hunt. I'll finish learning, for {OTHER_objective}.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone, and I'm a hunter with half the lessons.</li>
+        <li>[timeout] I've been out a dozen times and brought nothing home. Maybe the hunt isn't for me.</li>
+        <li>I never did bring anything down. Someone else can feed the colony.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} never quite became a hunter.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} was learning to hunt at my side, and was getting good at it.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S2. The seam                                                                                          -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R8L_Arc_Seam</defName>
+    <label>the seam</label>
+    <summary>A miner who has seen ore showing in the rock keeps at the rock face, then marks the seam and digs it out, and can't stop talking about it afterwards.</summary>
+    <workerClass>ColonyCouncil.R8LArcWorker_Seam</workerClass>
+    <weight>1</weight>
+    <maxDays>45</maxDays>
+    <needsOther>false</needsOther>
+    <stages>
+      <li>
+        <label>a glint in the rock</label>
+        <waiting>Next: more days at the rock face.</waiting>
+        <journal>
+          <plain>
+            <li>There's {NAME} showing in the rock near where I've been digging. Nobody else has noticed it.</li>
+            <li>I saw a line of {NAME} in the rock today. I want to finish the work I'm on, then go after it.</li>
+            <li>The rock changes colour just past where I stopped. I'd bet there's a seam of {NAME} in there.</li>
+            <li>[tribal] The old ones say the rock gives up its good stone to those who keep at it. There's {NAME} in there.</li>
+            <li>[spacer] I don't need a scanner to know that's {NAME} in the rock face. I want to dig it out.</li>
+          </plain>
+          <warm><li>If there's as much {NAME} as I think, it's going to be useful to everyone here.</li></warm>
+          <blunt><li>Found {NAME}. Digging to it.</li></blunt>
+          <cheerful><li>There's {NAME} in our own rock! I've been grinning at the wall all afternoon.</li></cheerful>
+          <gloomy><li>It's probably only a thin vein of {NAME}. It usually is.</li></gloomy>
+          <cold><li>A seam of {NAME} close to the colony is worth the digging. I'll clear the way to it.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has seen {NAME} showing in the rock and is digging towards it.</li>
+          <li>{PAWN_nameDef} thinks there's a seam of {NAME} near the colony.</li>
+        </chronicle>
+        <gate><kind>Record</kind><record>CellsMined</record><amount>30</amount><minDays>1</minDays><timeoutDays>25</timeoutDays></gate>
+      </li>
+      <li>
+        <label>digging it out</label>
+        <waiting>Next: the seam of {NAME} dug out.</waiting>
+        <journal>
+          <plain>
+            <li>I've marked the seam of {NAME} for digging. It goes in further than I thought.</li>
+            <li>The {NAME} comes out in good pieces. My arms ache and I don't care.</li>
+            <li>[lowtech] The pick rings different on the {NAME}. You can hear where it is before you see it.</li>
+            <li>[!lowtech] The drill bites slower on the {NAME}. Good. It means there's a lot of it.</li>
+          </plain>
+          <warm><li>Every piece of {NAME} that comes out is something the colony can use. That keeps me going.</li></warm>
+          <blunt><li>Digging the seam. Going well.</li></blunt>
+          <cheerful><li>I've been talking to the seam while I dig. It hasn't answered, but it's very generous.</li></cheerful>
+          <gloomy><li>I keep waiting for the seam to run out. It hasn't yet.</li></gloomy>
+          <cold><li>The seam is marked and the work is steady. It will be out soon.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has marked the seam of {NAME} and is digging it out.</li>
+          <li>The seam of {NAME} {PAWN_nameDef} found is being dug out.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.5</minDays><timeoutDays>30</timeoutDays></gate>
+      </li>
+      <li>
+        <label>telling of it</label>
+        <waiting>Next: {PAWN_nameDef} tells someone about the seam.</waiting>
+        <journal>
+          <plain>
+            <li>The seam's out. I want to tell someone about it before I burst.</li>
+            <li>There's a pile of {NAME} in the stores that wasn't there before, and I dug every piece of it.</li>
+            <li>[tribal] I want to show someone the {NAME} and tell them where it came from.</li>
+          </plain>
+          <warm><li>I'd like someone to see what we got out of that rock.</li></warm>
+          <blunt><li>Seam's out. Telling people.</li></blunt>
+          <cheerful><li>I'm going to tell everyone about the seam, whether they ask or not.</li></cheerful>
+          <gloomy><li>It's done. I'd like someone to say it was worth it.</li></gloomy>
+          <cold><li>The seam is worked out. I should report what it gave.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} dug out the seam of {NAME}, and is telling everyone about it.</li>
+          <li>The seam of {NAME} is dug out. {PAWN_nameDef} is very pleased with it.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R8L_Talk_Seam</talk><anyone>true</anyone><minDays>0.3</minDays><quietAfterDays>3</quietAfterDays><timeoutDays>10</timeoutDays></gate>
+      </li>
+      <li>
+        <label>the rock's own</label>
+        <journal>
+          <plain>
+            <li>I told the others about the seam of {NAME}, and they came to see where it was. I know this rock better than anyone now.</li>
+            <li>The seam's dug out and the {NAME} is in the stores. I'm already looking for the next one.</li>
+          </plain>
+          <warm><li>Everyone came to look at the rock face. It's a good feeling to show people something you found.</li></warm>
+          <blunt><li>Found it. Dug it. Told them. Good.</li></blunt>
+          <cheerful><li>I'm the colony's finder of good rock now. I've decided.</li></cheerful>
+          <gloomy><li>It's all dug out now. I'll miss that seam.</li></gloomy>
+          <cold><li>The seam paid for the work. I know how to look for the next one.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} found a seam of {NAME} and dug it out, and knows the colony's rock better for it.</li>
+          <li>{PAWN_nameDef} brought in the {NAME} from a seam {PAWN_pronoun} found.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R8L_Arc_SeamOut</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><xp>500</xp></li>
+          <li Class="ColonyCouncil.ArcEffect_Passion"><chance>0.25</chance></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The seam's still in the rock. I never got round to it.</li>
+        <li>[gone] The seam's gone, dug out by someone or buried. Either way it isn't mine to find now.</li>
+        <li>I thought there was a seam in there. Maybe I was wrong.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef}'s seam of {NAME} never came to much.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} found a seam in the rock and was digging it out. I'll finish it.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S3. A dish from home                                                                                  -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R8L_Arc_DishFromHome</defName>
+    <label>a dish from home</label>
+    <summary>A cook who has been here a while starts missing a dish from where they came from. They talk about it, cook their way back to it at the colony's stove, and serve it at a supper for everyone.</summary>
+    <workerClass>ColonyCouncil.R8LArcWorker_Dish</workerClass>
+    <weight>1</weight>
+    <maxDays>40</maxDays>
+    <needsOther>false</needsOther>
+    <stages>
+      <li>
+        <label>missing it</label>
+        <waiting>Next: {PAWN_nameDef} talks about the dish with someone.</waiting>
+        <journal>
+          <plain>
+            <li>I woke up thinking about a dish we used to make where I grew up. I haven't tasted it in years.</li>
+            <li>Nothing here tastes like home. I didn't think I'd mind, and I do.</li>
+            <li>I could make it here, I think. If I could remember how it went.</li>
+            <li>[tribal] My people cooked it in the ground, wrapped in leaves, for the whole band. I miss the smell of it.</li>
+            <li>[medieval] There was a pie at every feast day where I come from. Nobody here has heard of it.</li>
+            <li>[industrial] There was a cheap place near where I lived that made it every day. I'd give a lot for a bowl now.</li>
+            <li>[spacer] We had it from a packet on the ship, and it was still the best thing we ate. I want to make it properly.</li>
+          </plain>
+          <warm><li>I'd like to share something from where I came from with the people here.</li></warm>
+          <blunt><li>Miss a dish from home. Going to make it.</li></blunt>
+          <cheerful><li>I've got a craving that only one dish in the world can fix, and I'm the only one who knows how to make it.</li></cheerful>
+          <gloomy><li>Home's a long way off. The food is the part I can still get back.</li></gloomy>
+          <cold><li>I remember most of the recipe. The rest I can work out.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has been missing a dish from where {PAWN_pronoun} grew up.</li>
+          <li>{PAWN_nameDef} wants to cook something from home.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R8L_Talk_Dish</talk><anyone>true</anyone><minDays>0.5</minDays><quietAfterDays>4</quietAfterDays><timeoutDays>12</timeoutDays></gate>
+      </li>
+      <li>
+        <label>getting it right</label>
+        <waiting>Next: meals cooked while {PAWN_nameDef} works the dish out.</waiting>
+        <journal>
+          <plain>
+            <li>Tried it today. It was close, but not right. Something's missing.</li>
+            <li>I've been changing the recipe a little every time I cook. Nobody's noticed yet.</li>
+            <li>The plants here aren't the same as at home, so I have to use what we grow. It's getting closer.</li>
+            <li>[lowtech] It needs longer over the fire than I remembered. Most good things do.</li>
+            <li>[!lowtech] The stove here cooks hotter than the one I learned on. I've had to slow everything down.</li>
+          </plain>
+          <warm><li>Someone said it smelled like a feast day. That's the right direction.</li></warm>
+          <blunt><li>Not right yet. Close.</li></blunt>
+          <cheerful><li>The colony has been eating my experiments all week and nobody's complained. Much.</li></cheerful>
+          <gloomy><li>Maybe I've remembered it wrong. Maybe it was never as good as I think.</li></gloomy>
+          <cold><li>I am changing one thing at a time. It is the only way to find the missing part.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has been trying to cook a dish from home, a little differently each time.</li>
+          <li>The meals have been a little different lately: {PAWN_nameDef} is working on a dish from home.</li>
+        </chronicle>
+        <gate><kind>Record</kind><record>MealsCooked</record><amount>8</amount><minDays>1</minDays><timeoutDays>25</timeoutDays></gate>
+      </li>
+      <li>
+        <label>a taste of home</label>
+        <journal>
+          <plain>
+            <li>I got it right. I served it to everyone at supper and told them where it came from.</li>
+            <li>It tasted exactly like I remembered. A few of the others asked for it again.</li>
+            <li>[tribal] We all ate it together by the fire, the way my people did. For a while it felt like home.</li>
+            <li>[spacer] Better than the packet. Much better. Everyone had seconds.</li>
+          </plain>
+          <warm><li>I gave everyone a piece of where I came from tonight. They gave me a piece of here back.</li></warm>
+          <blunt><li>Made the dish. They liked it.</li></blunt>
+          <cheerful><li>Empty plates all round. I'm making it again next week, and the week after.</li></cheerful>
+          <gloomy><li>It tasted like home, and that made me miss it more. But it was good to share it.</li></gloomy>
+          <cold><li>The recipe is worked out and written into my memory. The colony can have it any time.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} cooked a dish from where {PAWN_pronoun} grew up and served it to everyone at supper.</li>
+          <li>The colony ate a dish from {PAWN_nameDef}'s home tonight, and asked for more.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Feast"><label>{A_nameDef}'s dish from home</label><target>Colony</target><organizer>A</organizer><hours>17~21</hours><duration>1.5~2</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R8L_Arc_DishServed</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><xp>400</xp></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] I never got the dish right. Maybe I'll try again in another season.</li>
+        <li>I've stopped trying to cook the dish from home. Some things stay where they are.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} never quite got the dish from home right.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} was trying to cook us a dish from where {OTHER_pronoun} grew up. I wish I'd tasted it.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S4. Sparring partners                                                                                 -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R8L_Arc_Sparring</defName>
+    <label>sparring partners</label>
+    <summary>Someone keen on fighting up close asks a better fighter to spar with them. A couple of evening bouts in the open, with pulled blows that now and then land, then a level gained, and the two are friends for it.</summary>
+    <workerClass>ColonyCouncil.R8LArcWorker_Sparring</workerClass>
+    <weight>1</weight>
+    <maxDays>50</maxDays>
+    <stages>
+      <li>
+        <label>the asking</label>
+        <waiting>Next: {PAWN_nameDef} asks {OTHER_nameDef} to spar.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} is the best fighter up close in the colony. I'm going to ask {OTHER_objective} to spar with me.</li>
+            <li>I've seen {OTHER_nameDef} fight. I'd like to learn to move like that.</li>
+            <li>I've been practising on my own, and I've learned all I can that way. I need a partner.</li>
+            <li>[tribal] My people learned to fight by wrestling the strongest of the band. {OTHER_nameDef} is the strongest here.</li>
+            <li>[medieval] Every good fighter had a master once. I'm going to ask {OTHER_nameDef} to be mine.</li>
+            <li>[spacer] When the power cells run out, it comes down to hands and knives. {OTHER_nameDef} knows that part.</li>
+          </plain>
+          <warm><li>I think {OTHER_nameDef} would like a sparring partner too. I'll ask.</li></warm>
+          <blunt><li>Want to spar with {OTHER_nameDef}. Going to ask.</li></blunt>
+          <cheerful><li>I'm going to ask {OTHER_nameDef} to knock me down a few times. For learning.</li></cheerful>
+          <gloomy><li>{OTHER_nameDef} will probably say no. I'll ask anyway.</li></gloomy>
+          <cold><li>Practice against a better fighter is the fastest way to improve. {OTHER_nameDef} is better.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} has been watching me. I think {OTHER_pronoun} wants to ask me something.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} wants to spar with {OTHER_nameDef}, the better fighter.</li>
+          <li>{PAWN_nameDef} has been working up to asking {OTHER_nameDef} for a bout.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R8L_Talk_Spar</talk><minOpinion>0</minOpinion><minDays>0.5</minDays><quietAfterDays>4</quietAfterDays><timeoutDays>12</timeoutDays></gate>
+      </li>
+      <li>
+        <label>evening bouts</label>
+        <waiting>Next: two evening bouts between {PAWN_nameDef} and {OTHER_nameDef}.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} said yes. We'll spar out in the open in the evenings, when the work's done.</li>
+            <li>We agreed on pulled blows. {OTHER_nameDef} said a bruise or two is how you learn anyway.</li>
+            <li>[lowtech] We'll use sticks wrapped in hide. {OTHER_nameDef} says a real blade teaches nothing but fear.</li>
+            <li>[!lowtech] We'll use padded sticks and keep the knives sheathed. {OTHER_nameDef} insisted.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} seemed glad to be asked. I think {OTHER_pronoun} misses having someone to spar with.</li></warm>
+          <blunt><li>{OTHER_nameDef} said yes. Evenings.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} said yes. I'm going to be so sore.</li></cheerful>
+          <gloomy><li>{OTHER_nameDef} said yes. Now I have to actually do it.</li></gloomy>
+          <cold><li>The terms are agreed. Bouts in the evening, blows pulled.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} asked me to spar. I said yes. It's good to be asked.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} and {OTHER_nameDef} have agreed to spar in the evenings.</li>
+          <li>{OTHER_nameDef} has taken {PAWN_nameDef} on as a sparring partner.</li>
+        </chronicle>
+        <gate>
+          <kind>Custom</kind><minDays>0.5</minDays><timeoutDays>25</timeoutDays>
+          <or>
+            <li><kind>Practice</kind><amount>1500</amount><minDays>3</minDays></li>
+          </or>
+        </gate>
+      </li>
+      <li>
+        <label>getting quicker</label>
+        <waiting>Next: {PAWN_nameDef} gets better at {SKILL}.</waiting>
+        <journal>
+          <plain>
+            <li>Two bouts with {OTHER_nameDef} now. I lost both, but the second one lasted longer.</li>
+            <li>[blow] One of {OTHER_nameDef}'s blows landed for real. It hurt, and I learned more from it than from the rest.</li>
+            <li>I see {OTHER_nameDef}'s blows coming now, a moment before they land. That moment is everything.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} tells me what I did wrong after every bout, and never makes me feel stupid about it.</li></warm>
+          <blunt><li>Lost twice. Learning.</li></blunt>
+          <cheerful><li>I nearly had {OTHER_nameDef} in the second bout. Nearly.</li></cheerful>
+          <gloomy><li>My arms are black and blue. I'd like to say it's worth it, and I think it is.</li></gloomy>
+          <cold><li>I can see my mistakes now. That is the first half of fixing them.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} is getting quicker. I had to try in the second bout.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} and {OTHER_nameDef} have been sparring in the evenings, and {PAWN_nameDef} is getting quicker.</li>
+          <li>{PAWN_nameDef} lost both bouts with {OTHER_nameDef}, and is better for it.</li>
+        </chronicle>
+        <gate><kind>Skill</kind><gain>1</gain><minDays>2</minDays><timeoutDays>40</timeoutDays></gate>
+      </li>
+      <li>
+        <label>a fair match</label>
+        <journal>
+          <plain>
+            <li>I held my own against {OTHER_nameDef} today, or close to it, and {OTHER_pronoun} said I'd earned the word partner.</li>
+            <li>I'm better at {SKILL} than I was, and I've got a friend in {OTHER_nameDef} out of it.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} gave me all those evenings for nothing. I won't forget it.</li></warm>
+          <blunt><li>Better fighter now. Good partner.</li></blunt>
+          <cheerful><li>I'm going to keep sparring with {OTHER_nameDef} until I win one. That could take years.</li></cheerful>
+          <gloomy><li>I'm better now. I hope I never need to find out how much.</li></gloomy>
+          <cold><li>The practice worked. If it comes to a fight, I'll be useful in it.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} has come a long way. I'd want {OTHER_objective} beside me in a fight now.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} came on as a fighter sparring with {OTHER_nameDef}, and the two are friends for it.</li>
+          <li>After their evening bouts, {PAWN_nameDef} can hold {PAWN_possessive} own with {OTHER_nameDef}.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R8L_Arc_Sparred</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R8L_Arc_Sparred</thought><target>B</target></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>10</amount></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><xp>400</xp></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[fight] {OTHER_nameDef} and I had a real fight, and that was the end of the sparring.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone. I'll have to find another partner.</li>
+        <li>[otherdead] {OTHER_nameDef} taught me to fight up close. I'll keep at it for {OTHER_objective}.</li>
+        <li>[timeout] We never found the evenings for it. The work always came first.</li>
+        <li>The sparring came to nothing in the end.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>The sparring between {PAWN_nameDef} and {OTHER_nameDef} came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} and I used to spar in the evenings. I'll miss the bruises.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+</Defs>

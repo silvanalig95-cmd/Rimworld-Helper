@@ -85,6 +85,8 @@ namespace ColonyCouncil
                 Add("Rimfolk_Quirk_IndoorsByDusk", "Rimfolk_Pool_BubbleDusk", (p, hour) => p.Awake() && p.Spawned && (hour >= 18 || hour < 5) && !p.Position.Roofed(p.Map));
                 // The quirks the colony's people leave each other (content round 5, Social/Round5Together.cs).
                 Round5Together.Bubbles(Add);
+                // The quirks of the hunt, the rock face and the weather (content round 8, Arcs/Round8Lives.cs).
+                R8LLives.Bubbles(Add);
                 return bubbles;
             }
         }

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What the eighth round's quirks sound like over a head (Immersion/HabitBubbles.cs, the list in
+    Source/ColonyCouncil/Arcs/Round8Lives.cs), one sentence each, when the quirk fits what they are doing: a word over a
+    fresh kill lying beside them, a word at the rock face while mining, and the morning's word on the weather out in the
+    open. In the colonist's own voice, said to nobody in particular.
+  -->
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R8L_Kill</defName>
+    <lines>
+      <plain>
+        <li>Thank you for feeding us.</li>
+        <li>A clean kill, at least.</li>
+        <li>You'll feed a lot of people tonight.</li>
+        <li>Rest now, it's over.</li>
+        <li>I'm sorry it had to be you.</li>
+        <li>[tribal] We thank you, and we'll waste none of you.</li>
+        <li>[winter] You'll keep us going through the cold.</li>
+      </plain>
+      <warm><li>Thank you, we needed this.</li></warm>
+      <blunt><li>Good animal, good meat.</li></blunt>
+      <cheerful><li>You were quicker than me most of the day.</li></cheerful>
+      <gloomy><li>Somebody has to do it, I suppose.</li></gloomy>
+      <cold><li>Clean shot, no waste.</li></cold>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R8L_Rock</defName>
+    <lines>
+      <plain>
+        <li>There, that's my mark on this one.</li>
+        <li>One more face with my mark on it.</li>
+        <li>Mark it so we know where we stopped.</li>
+        <li>This rock's mine now.</li>
+        <li>I'll leave a scratch here before I go on.</li>
+        <li>[tribal] A little ochre on the wall, the way it was done.</li>
+        <li>[spacer] Marked and dated, like on the crews.</li>
+      </plain>
+      <warm><li>Someone will see this mark long after I'm gone.</li></warm>
+      <blunt><li>Marked.</li></blunt>
+      <cheerful><li>My signature, in solid stone.</li></cheerful>
+      <gloomy><li>At least they'll know who dug here.</li></gloomy>
+      <cold><li>Marked, so nobody cuts here twice.</li></cold>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R8L_Sky</defName>
+    <lines>
+      <plain>
+        <li>It'll stay dry until the evening, I think.</li>
+        <li>Rain before dark, you'll see.</li>
+        <li>Those clouds mean wind later.</li>
+        <li>Clear all day, by the look of it.</li>
+        <li>The sky's too red this morning, I don't like it.</li>
+        <li>[winter] Snow coming, I can smell it.</li>
+        <li>[summer] Another hot one, drink plenty of water.</li>
+        <li>[rain] It'll clear by noon, I think.</li>
+      </plain>
+      <warm><li>Bring the washing in by noon, everyone.</li></warm>
+      <blunt><li>Rain later.</li></blunt>
+      <cheerful><li>Lovely day coming, mark my words.</li></cheerful>
+      <gloomy><li>There's a storm in that sky somewhere.</li></gloomy>
+      <cold><li>Wind from the west, weather by evening.</li></cold>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

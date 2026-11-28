@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Quirks the eighth round leaves the colony's people (docs/content-round-8-lives.md, Q1 to Q3): each picked up after a
+    memory one of the round's moments or stories leaves (Defs/SocialEventDefs/Rimfolk_Round8_Together_SocialEvents.xml,
+    Defs/ArcDefs/Rimfolk_Round8_Lives_Arcs.xml), at a small chance; each counts toward the two quirks a colonist holds at
+    most and fades in its time. Each shows on the map now and then as a word over their head when it fits what they are
+    doing (Immersion/HabitBubbles.cs, the list in Source/ColonyCouncil/Arcs/Round8Lives.cs, the pools in
+    Defs/FlavorPoolDefs/Rimfolk_Round8_Together_Bubbles.xml), and has dreams of its own
+    (Defs/DreamDefs/Rimfolk_Round8_Lives_Dreams.xml). Plain words; the hunt's, the dig's and the weather's habits had none.
+  -->
+
+  <ColonyCouncil.QuirkDef>
+    <defName>Rimfolk_R8L_Quirk_WordOverKill</defName>
+    <label>says a word over every kill</label>
+    <afterThoughts>
+      <li>Rimfolk_R8L_HuntHome</li>
+      <li>Rimfolk_R8L_Arc_FirstKill</li>
+    </afterThoughts>
+    <withinDays>3</withinDays>
+    <chance>0.06</chance>
+    <days>200</days>
+    <effect>says a few words over each animal brought down</effect>
+    <gained>
+      <plain>
+        <li>I've started saying a few words over every animal we bring down. It feels wrong not to.</li>
+        <li>After the last hunt I stood over the kill for a moment before I picked it up. I do that every time now.</li>
+        <li>[tribal] My people thank the animal before they carry it home. I've started doing it again.</li>
+        <li>[spacer] We never hunted on the ship. Out here I've started saying something over each kill.</li>
+      </plain>
+      <warm><li>The animal fed us. The least I can do is stop and say so.</li></warm>
+      <blunt><li>I say something over every kill now. That's all.</li></blunt>
+      <cheerful><li>I've got a few words for every animal we bring home. They're short words, the meat gets cold.</li></cheerful>
+      <gloomy><li>Every kill is a life ended. I want to remember that, so I say something.</li></gloomy>
+      <cold><li>A short pause over each kill keeps the hunt from becoming careless. I take it every time.</li></cold>
+    </gained>
+    <faded>
+      <plain><li>I brought down an animal yesterday and picked it straight up. I must have stopped doing it.</li></plain>
+      <cold><li>I no longer stop over the kills. The habit has gone.</li></cold>
+    </faded>
+  </ColonyCouncil.QuirkDef>
+
+  <ColonyCouncil.QuirkDef>
+    <defName>Rimfolk_R8L_Quirk_MarksTheRock</defName>
+    <label>leaves a mark on the rock</label>
+    <afterThoughts>
+      <li>Rimfolk_R8L_RockFace</li>
+      <li>Rimfolk_R8L_Arc_SeamOut</li>
+    </afterThoughts>
+    <withinDays>3</withinDays>
+    <chance>0.06</chance>
+    <days>200</days>
+    <effect>scratches a mark into every rock face they dig</effect>
+    <gained>
+      <plain>
+        <li>I've started scratching a small mark into every rock face I dig, so I know where I've been.</li>
+        <li>There's a mark of mine on every wall I've cut now. Someone asked what it meant, and I said it means I dug it.</li>
+        <li>[tribal] The old diggers left their sign in the rock with ochre. I've started doing the same.</li>
+        <li>[spacer] I mark every face I cut with a scratch and the date. Old habit from the mining crews.</li>
+      </plain>
+      <warm><li>When I'm gone, the marks will still be in the rock. I like that.</li></warm>
+      <blunt><li>I mark the rock I dig. It's mine.</li></blunt>
+      <cheerful><li>My mark is all over the inside of this hill now. I'm practically part of it.</li></cheerful>
+      <gloomy><li>If the roof ever comes down, at least they'll know who dug there.</li></gloomy>
+      <cold><li>A mark on each face shows where the digging stopped. It saves time later.</li></cold>
+    </gained>
+    <faded>
+      <plain><li>I cut a whole face yesterday and didn't mark it. I didn't even notice until today.</li></plain>
+      <cheerful><li>The rock's got enough of my marks in it, I think.</li></cheerful>
+    </faded>
+  </ColonyCouncil.QuirkDef>
+
+  <ColonyCouncil.QuirkDef>
+    <defName>Rimfolk_R8L_Quirk_ReadsTheSky</defName>
+    <label>says what the weather will do</label>
+    <children>true</children>
+    <afterThoughts>
+      <li>Rimfolk_R8L_StormSat</li>
+    </afterThoughts>
+    <withinDays>3</withinDays>
+    <chance>0.07</chance>
+    <days>160</days>
+    <passes>true</passes>
+    <effect>looks at the sky every morning and says what the weather will do</effect>
+    <gained>
+      <plain>
+        <li>Since the storm, I look at the sky every morning and say what the weather will do. I'm right more often than not.</li>
+        <li>I've started watching the clouds. That storm came out of nowhere, and I'd like to see the next one coming.</li>
+        <li>[child] I look at the sky every morning now and tell everyone if it's going to rain.</li>
+        <li>[tribal] My people read the sky before every journey. I've started doing it every morning.</li>
+      </plain>
+      <warm><li>If I can tell everyone a storm's coming, they can get the washing in. It's a small thing.</li></warm>
+      <blunt><li>I check the sky every morning. Tell people what's coming.</li></blunt>
+      <cheerful><li>I've become the colony's weather teller. I'm right at least half the time.</li></cheerful>
+      <gloomy><li>That storm caught us all out. I'm not letting another one do that.</li></gloomy>
+      <cold><li>The sky gives warning if you look. I look every morning.</li></cold>
+    </gained>
+    <faded>
+      <plain><li>I forgot to look at the sky this morning, and it rained on me. Maybe I've stopped.</li></plain>
+      <cheerful><li>I've retired as the weather teller. Someone else can be wrong for a while.</li></cheerful>
+    </faded>
+  </ColonyCouncil.QuirkDef>
+
+</Defs>
