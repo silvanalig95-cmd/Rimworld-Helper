@@ -31,6 +31,28 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.339.0</version>
+        <date>28 November 2026</date>
+        <title>Lights out like a lamp</title>
+        <points>
+          <li>With Quiet Wonders, a room goes dark at once when the last one in it is asleep in bed, and light at once when one of them wakes, as a lamp switched off and on, instead of fading over a few seconds.</li>
+          <li>A setting under Quiet Wonders on Rimfolk's other mods' page keeps its fade.</li>
+        </points>
+      </li>
+
+      <li>
+        <version>0.338.0</version>
+        <date>28 November 2026</date>
+        <title>The land at the council, the gods in its seasons</title>
+        <points>
+          <li>In a drought or a hard winter, believers may say which god they think is angry, and the colony's book of the gods keeps it.</li>
+          <li>The council can be asked for a rite or an offering in a drought or a long winter, or to put the day into the work instead.</li>
+          <li>Seven new council questions about the land: the old tree, a field to rest, the hunt in a lean year, water in a drought, a beast new to the land, the worn pasture and a land that changes.</li>
+          <li>Ponds now follow the season's character, drying sooner in a dry season and swelling in a wet one.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.337.0</version>
         <date>28 November 2026</date>
         <title>Newcomers from other lands</title>

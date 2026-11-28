@@ -7,10 +7,12 @@ namespace ColonyCouncil
 {
     /// <summary>
     /// How wet the season has been on a map, for the land's still water (Nature/LandWater.cs): one method, the seam the
-    /// water reads through. Today it reads the colony's weather record (Weather/WeatherBook.cs: the wet, snowy and dry days
-    /// of the last two weeks against the land's usual rain) and any drought or flood going on (the game's, Vanilla Events
-    /// Expanded's, the region's). When the climate's own season character (LandClimate, being built in Weather/) is there,
-    /// this is the one place to read it instead.
+    /// water reads through. It reads the colony's weather record (Weather/WeatherBook.cs: the wet, snowy and dry days of the
+    /// last two weeks against the land's usual rain) and any drought or flood going on (the game's, Vanilla Events
+    /// Expanded's, the region's), leaned by the land's climate (Weather/LandClimate.cs; TiesMath.Wet): a dry season reads a
+    /// little drier and a very dry one more so, a wet one wetter, the seasons of a drought year a drought and those of a year
+    /// of floods a flood; and while the neighbours draw from the colony's water (the council's answer, Nature/TiesCouncil.cs)
+    /// a little drier still.
     /// </summary>
     public static class LandWet
     {
@@ -34,7 +36,26 @@ namespace ColonyCouncil
                     run = d.Dry ? run + 1 : 0;
                     longest = Math.Max(longest, run);
                 }
-            return LandMath.Wetness(n, wet, snow, longest, map.TileInfo?.rainfall ?? 600f, Drought(map), Flood(map));
+            float record = LandMath.Wetness(n, wet, snow, longest, map.TileInfo?.rainfall ?? 600f, Drought(map), Flood(map));
+            return Climate(map, record);
+        }
+
+        /// <summary>The record's reading leaned by the season's character and the year's own extreme, and the water drawn.</summary>
+        private static float Climate(Map map, float record)
+        {
+            bool drawn = Drawn(map);
+            if (!LandClimate.Works(map)) return drawn ? TiesMath.Wet(record, SeasonKind.Ordinary, false, false, YearKind.Ordinary, true) : record;
+            var c = LandClimate.SeasonNow(map);
+            // The year's own extreme, in every season of it (as the region's drought or floods the climate starts for it).
+            return TiesMath.Wet(record, c.kind, c.extreme, c.snowSeason, c.yearKind, drawn);
+        }
+
+        /// <summary>The neighbours draw from the colony's water now (TiesBook.drawn).</summary>
+        private static bool Drawn(Map map)
+        {
+            var book = TiesBook.Instance;
+            string until = book == null ? null : TiesBook.Of(book.drawn, Homes.KeyOf(map));
+            return until != null && int.TryParse(until, out int t) && Find.TickManager.TicksGame <= t;
         }
 
         /// <summary>A drought going on: the game's (Odyssey's), Vanilla Events Expanded's, or the region's (a world event).</summary>

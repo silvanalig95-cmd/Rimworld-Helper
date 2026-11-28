@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The living land's ties (Source/ColonyCouncil/Nature/Ties*.cs; docs/design/living-land-ties.md): the gods in the seasons and the council's questions about the land. -->
+  <CC_Clock_Pass_RareTies>The land's ties: the seasons read, a rite's first light, the fields' seasons</CC_Clock_Pass_RareTies>
+
+  <!-- The gods in the seasons. The keeper's reading of a god's temper, leaned on a hard season: "Some say Helios is angry with us since the very dry summer began." {SEASON} "the very dry summer". -->
+  <CC_Ties_TemperSince>since {SEASON} began</CC_Ties_TemperSince>
+  <CC_Ties_Kept_Rite>The colony held a rite for {GOD} in {SEASON}.</CC_Ties_Kept_Rite>
+  <CC_Ties_Dawn_rain>Rain came at first light, the morning after the rite.</CC_Ties_Dawn_rain>
+  <CC_Ties_Dawn_cold>The cold snap broke at first light, the morning after the rite.</CC_Ties_Dawn_cold>
+  <CC_Ties_Belief_rain>The rain that came the morning after the rite was {GOD}'s answer.</CC_Ties_Belief_rain>
+  <CC_Ties_Belief_cold>The cold broke after the rite because {GOD} heard it.</CC_Ties_Belief_cold>
+
+  <!-- A rite in a hard season: the day put into the work. -->
+  <CC_Ties_Impact_Firebreak>{0} patches of dry grass and brush round the fields marked for cutting, and a work party cuts them</CC_Ties_Impact_Firebreak>
+  <CC_Ties_Impact_FirebreakBrief>the dry grass round the fields cut</CC_Ties_Impact_FirebreakBrief>
+  <CC_Ties_FirebreakMarked>{N} patches of dry grass and brush round the fields are marked for cutting.</CC_Ties_FirebreakMarked>
+
+  <!-- The old tree. {TREE} the tree ("oak tree"), {PAWN} who gathers its dead wood. -->
+  <CC_Ties_TreeGone>The old tree is gone.</CC_Ties_TreeGone>
+  <CC_Ties_Impact_Fell>The old {0} is marked for cutting, and its wood goes to the woodpile</CC_Ties_Impact_Fell>
+  <CC_Ties_Impact_FellBrief>the old tree felled</CC_Ties_Impact_FellBrief>
+  <CC_Ties_Impact_DeadWood>{PAWN} walks out to the old {TREE} and gathers the dead wood from round it; the tree stands</CC_Ties_Impact_DeadWood>
+  <CC_Ties_Impact_DeadWoodBrief>the dead wood gathered</CC_Ties_Impact_DeadWoodBrief>
+  <CC_Ties_TreeMarked>The old {TREE} is marked for cutting.</CC_Ties_TreeMarked>
+  <CC_Ties_DeadWood>{N} wood gathered from the dead limbs under the old {TREE}.</CC_Ties_DeadWood>
+
+  <!-- A field to rest. {FIELD} the field, {CROP} a crop, {N} cells. -->
+  <CC_Ties_FieldGone>The field is gone.</CC_Ties_FieldGone>
+  <CC_Ties_NoFodder>There is no crop for the beasts the colony can sow there.</CC_Ties_NoFodder>
+  <CC_Ties_Impact_Rest>Nothing new is sown in {FIELD} this season; when the next season begins it is sown again, and about {N} cells of its ground are a step richer (gravel and packed earth to soil, soil to rich soil)</CC_Ties_Impact_Rest>
+  <CC_Ties_Impact_RestBrief>the field rests a season</CC_Ties_Impact_RestBrief>
+  <CC_Ties_Impact_NoHarvest>No new {CROP} from the field this season</CC_Ties_Impact_NoHarvest>
+  <CC_Ties_Impact_NoHarvestBrief>a season without the field's crop</CC_Ties_Impact_NoHarvestBrief>
+  <CC_Ties_Impact_Fodder>{FIELD} is sown with {CROP} for the beasts this season; when the next season begins its own crop goes back in, and about {N} cells of its ground are a step richer</CC_Ties_Impact_Fodder>
+  <CC_Ties_Impact_FodderBrief>the field under fodder a season</CC_Ties_Impact_FodderBrief>
+  <CC_Ties_FieldRests>{FIELD} rests this season: nothing new will be sown in it until the next.</CC_Ties_FieldRests>
+  <CC_Ties_FieldFodder>{FIELD} is sown with {CROP} for the beasts this season.</CC_Ties_FieldFodder>
+  <CC_Ties_FallowDone>{FIELD} has rested a season and is sown again; {N} cells of its ground are richer for it.</CC_Ties_FallowDone>
+  <CC_Ties_FallowBroken>{FIELD} was sown again before its rest was over, so its ground is as it was.</CC_Ties_FallowBroken>
+
+  <!-- The hunt in a lean year. -->
+  <CC_Ties_NoGame>There is no game to hunt, or nobody to hunt it.</CC_Ties_NoGame>
+  <CC_Ties_Impact_HuntFew>Marked for the hunters: {0}</CC_Ties_Impact_HuntFew>
+  <CC_Ties_Impact_HuntFewBrief>two of the many hunted</CC_Ties_Impact_HuntFewBrief>
+  <CC_Ties_Impact_Spare>The hunters' marks taken off {0} wild animals</CC_Ties_Impact_Spare>
+  <CC_Ties_Impact_SpareBrief>the herds left alone</CC_Ties_Impact_SpareBrief>
+  <CC_Ties_HuntFew>Marked for the hunters: {NAMES}, the oldest of the biggest herd on the land.</CC_Ties_HuntFew>
+
+  <!-- Water in a drought. {PEOPLE} the neighbours, {N} how many come, {HOURS} how long they stay. -->
+  <CC_Ties_NoNeighbours>The neighbours can't come now.</CC_Ties_NoNeighbours>
+  <CC_Ties_Impact_Water>{N} of {PEOPLE} walk in and spend about {HOURS} hours drawing from the colony's water, then go home</CC_Ties_Impact_Water>
+  <CC_Ties_Impact_WaterBrief>the neighbours at the water</CC_Ties_Impact_WaterBrief>
+  <CC_Ties_Impact_WaterLower>The still water stands a little lower for {0} days while they draw from it</CC_Ties_Impact_WaterLower>
+  <CC_Ties_Impact_WaterLowerBrief>the water a little lower</CC_Ties_Impact_WaterLowerBrief>
+  <CC_Ties_WaterCome>{N} of {PEOPLE} are coming to draw from the colony's water.</CC_Ties_WaterCome>
+
+  <!-- A beast new to the land. {BEAST} the beast, {PAWN} the handler, {NEED} the skill it takes. -->
+  <CC_Ties_BeastGone>The beast is gone.</CC_Ties_BeastGone>
+  <CC_Ties_BeastWild>{BEAST} can't be tamed.</CC_Ties_BeastWild>
+  <CC_Ties_NoHandler>Nobody here handles animals.</CC_Ties_NoHandler>
+  <CC_Ties_HandlerGreen>{PAWN} would need animals skill {NEED} to tame it.</CC_Ties_HandlerGreen>
+  <CC_Ties_Impact_Tame>{BEAST} marked for taming, and {PAWN} tries with it</CC_Ties_Impact_Tame>
+  <CC_Ties_Impact_TameBrief>the new beast tamed</CC_Ties_Impact_TameBrief>
+  <CC_Ties_Impact_Watch>{PAWN} walks out to watch {BEAST} from a few steps off; it is left alone</CC_Ties_Impact_Watch>
+  <CC_Ties_Impact_WatchBrief>the new beast watched</CC_Ties_Impact_WatchBrief>
+
+  <!-- The worn pasture. {PAWN} who sows it, {N} cells mended or sown, {PLACE} "to the north". -->
+  <CC_Ties_PastureGone>The worn pasture can't be found.</CC_Ties_PastureGone>
+  <CC_Ties_Impact_Resow>{PAWN} goes out with seed: the worn ground of the pasture is given back as it was, its bare ground sown with the land's own grass, and the grazing there counted from nothing again</CC_Ties_Impact_Resow>
+  <CC_Ties_Impact_ResowBrief>the pasture sown again</CC_Ties_Impact_ResowBrief>
+  <CC_Ties_Resown>The pasture {PLACE} has been dug over and sown again ({N} cells).</CC_Ties_Resown>
+
+  <!-- A land that changes. {FIELD} the field, {CROP} the crop the land asks for, {WAS} the crop it grew. -->
+  <CC_Ties_CropNo>{CROP} can't be sown there.</CC_Ties_CropNo>
+  <CC_Ties_Impact_Crop>{FIELD} set to grow {CROP} instead of {WAS}; the growers sow it as the old crop comes out</CC_Ties_Impact_Crop>
+  <CC_Ties_Impact_CropHalf>The far half of {FIELD} made a field of its own for {CROP}; the near half keeps {WAS}</CC_Ties_Impact_CropHalf>
+  <CC_Ties_Impact_CropBrief>a field to {CROP}</CC_Ties_Impact_CropBrief>
+  <CC_Ties_CropSet>{FIELD} is set to grow {CROP} now.</CC_Ties_CropSet>
+
+</LanguageData>

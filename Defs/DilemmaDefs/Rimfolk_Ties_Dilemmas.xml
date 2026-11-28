@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The living land's ties (Source/ColonyCouncil/Nature/Ties*.cs, docs/design/living-land-ties.md): the player's picks E1
+    (the gods in the seasons) and E2 (the council's questions about the land) of 28 November 2026. Every answer plays out on
+    the map or changes what the colony has: a rite at a god's place, an offering carried there, the dry grass round the
+    fields or the winter's wood marked and cut, an old tree felled or its dead wood gathered or an evening under it, a field
+    rested and its ground bettered, a hunt marked, the wild left and the land foraged, neighbours at the colony's water, a
+    beast tamed, driven off, hunted or watched, a herd thinned or turned out or its pasture sown again, a field set to a crop
+    that suits the land as it is now. The gods are unseen: what the gods make of it is never said, and a god is named only as
+    the colony knows it.
+
+    {GOD} the question's god by the colony's name for it, {PLACE} its place ("Ceren's chapel"), {SEASON} the hard season
+    ("the very dry summer"), {FIELD} the field, {TREE} the old tree's kind, {CROP} a crop, {TREND} the land's record in its
+    own words, {WAY} the way to it ("to the north"), {SILVER} the silver the colony could ask, {COUNT} and {THING} as each
+    question sets them, the beast as {X_...}.
+  -->
+
+  <!-- ===================== E1: a rite in a hard season ===================== -->
+  <!-- A the believer who read the season as the god's temper, else the priest or the most devout of the god's people; B a scoffer, else the grower (a drought) or the woodcutter (a winter). Tags: drought, winter; noplace (the god has no place at this home); scoffer; near, veiled; priest. -->
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_Ties_HardSeasonRite</defName>
+    <label>a rite in a hard season</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_TiesRite</workerClass>
+    <weight>1.2</weight>
+    <cooldownDays>12</cooldownDays>
+    <answerDays>1</answerDays>
+    <minColonists>3</minColonists>
+    <timely>true</timely>
+    <texts>
+      <li>[drought,!noplace] The rain has stayed away all through {SEASON}, and {A_nameDef} is sure it is {GOD}'s anger. {A_nameDef} asks the council for a rite at {PLACE}, with the colony's people there to hear the words, or at the least an offering carried to it from the stores. {B_nameDef} says the colony would do better to spend the day cutting back the dry grass round the fields before a spark finds it.</li>
+      <li>[drought,noplace] The rain has stayed away all through {SEASON}, and {A_nameDef} is sure it is {GOD}'s anger. {GOD} has no place here yet, but {A_nameDef} would say the words under the open sky with everyone who will come. {B_nameDef} would rather the colony spent the day cutting back the dry grass round the fields.</li>
+      <li>[drought,priest,!noplace] It falls to the priest to say it, and {A_nameDef} says it plainly: {SEASON} is {GOD}'s, and the colony has given {GOD} nothing to turn it. A rite at {PLACE} tonight, {A_nameDef} asks, and an offering if the stores can spare one. {B_nameDef} thinks the hours belong to the fields.</li>
+      <li>[drought,lowtech] The ground cracks underfoot and the water stands low. {A_nameDef} says the old people knew what to do in such a season: go to {GOD}, say the words and give something. {B_nameDef} says the old people also cleared the dry grass from round their fields, and that part at least works.</li>
+      <li>[drought,scoffer] {A_nameDef} wants a rite for {GOD} to end {SEASON}. {B_nameDef} laughs at that, not kindly, and says the dry grass round the fields will burn whatever anyone says at the god's place, so the colony had better cut it.</li>
+      <li>[winter,!noplace] The cold of {SEASON} lies on the colony, and {A_nameDef} says {GOD} is behind it. {A_nameDef} asks for a rite at {PLACE}, the colony gathered there to hear the words, or an offering carried to it. {B_nameDef} would rather everyone who can swing an axe went out for wood while the light lasts.</li>
+      <li>[winter,noplace] The cold of {SEASON} lies on the colony, and {A_nameDef} says {GOD} is behind it. There is no place of {GOD}'s here, but {A_nameDef} would hold the rite out in the snow if need be. {B_nameDef} says the woodpile matters more this week than anything said in the snow.</li>
+      <li>[winter,priest,!noplace] The priest has been to {PLACE} every evening since {SEASON} set in, and {A_nameDef} now asks the council for a proper rite there, with everyone. {B_nameDef} counts the logs in the woodpile and asks for the day instead.</li>
+      <li>[winter,lowtech] The cold has gone on longer than anyone likes. {A_nameDef} says the elders would have gone to {GOD} with gifts by now. {B_nameDef} says the elders would also have filled the woodpile, and asks for the day to do it.</li>
+      <li>[winter,scoffer] {A_nameDef} says the cold is {GOD}'s doing and wants a rite. {B_nameDef} says cold is cold, and that wood keeps people alive better than words do.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Hold a rite for {GOD}</label>
+        <outcome>The council agreed to the rite. That evening {A_nameDef} led the words, and those who came stood with {A_objective} until it was done.</outcome>
+        <outcomes>
+          <li>[noplace] The council agreed to the rite. That evening {A_nameDef} led the words out under the open sky, and those who came stood with {A_objective} until it was done.</li>
+          <li>[drought,!noplace] The council agreed to the rite. That evening {A_nameDef} led the words at {PLACE}, and asked {GOD} for rain.</li>
+          <li>[winter,!noplace] The council agreed to the rite. That evening {A_nameDef} led the words at {PLACE}, and asked {GOD} to let the cold go.</li>
+        </outcomes>
+        <ways><tradition>2</tradition></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_ShrineWords"><god>1</god><label>a rite for {GOD} in {SEASON}</label><spots><li>Gather</li><li>Outdoors</li></spots><hours>17~21</hours><duration>1~1.5</duration><pool>Rimfolk_Pool_Worship_RiteWords</pool></li>
+          <li Class="ColonyCouncil.DilemmaEffect_GodFavour"><god>1</god><amount>4</amount><why>a rite in {SEASON}</why></li>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesRite" />
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>2</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Carry an offering to {GOD}'s place</label>
+        <outcome>An offering is to be carried from the stores to {PLACE}. Whether {GOD} takes it is not for the council to say.</outcome>
+        <ways><tradition>1</tradition><generosity>1</generosity></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_LesserOffering" />
+          <li Class="ColonyCouncil.DilemmaEffect_GodFavour"><god>1</god><amount>3</amount><source>Offering</source><why>an offering in {SEASON}</why></li>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesRite"><offering>true</offering></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Put the day into the work instead</label>
+        <outcome>The council sent everyone to the work. {B_nameDef} and two others set to it, and {A_nameDef} went about the day with a face like thunder.</outcome>
+        <outcomes>
+          <li>[drought] The council sent everyone to the work. The dry grass and brush round the fields were marked for cutting, and {B_nameDef} and two others set to it. {A_nameDef} said nothing at supper.</li>
+          <li>[winter] The council sent everyone to the work. Trees were marked for the winter's wood, and {B_nameDef} and two others went out with axes. {A_nameDef} said nothing at supper.</li>
+        </outcomes>
+        <ways><toil>2</toil><tradition>-1</tradition></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesWork" />
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the day's work in {SEASON}</label><target>Colony</target><organizer>B</organizer><tasks><li>Cut</li><li>Haul</li></tasks><count>3</count><hours>6~16</hours><duration>3~4</duration>
+            <lines>
+              <li>Cut it right down, it's dry as tinder.</li>
+              <li>Stack it where the snow won't get at it.</li>
+              <li>Keep at it, we'll be glad of this later.</li>
+            </lines>
+          </li>
+          <li Class="ColonyCouncil.DilemmaEffect_GodFavour"><god>1</god><amount>-2</amount><source>Neglect</source><offence>Neglect</offence><why>the council put the work before a rite in {SEASON}</why></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_Ties_RiteRefused</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>1</amount></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <!-- ===================== The old tree ===================== -->
+  <!-- A the best woodcutter; B one who holds Hollin, or whose faith forbids felling trees, else the next best at the plants. Tags: hollin, sacred. -->
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_Ties_OldTree</defName>
+    <label>the old tree</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_TiesOldTree</workerClass>
+    <weight>0.9</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <texts>
+      <li>The oldest {TREE} on the colony's land stands {WAY}, older than anyone here, with a trunk two people couldn't reach round. The woodpile is low for the cold months coming, and {A_nameDef} says that one tree would go a long way to filling it. {B_nameDef} doesn't want it touched.</li>
+      <li>{A_nameDef} has had {A_possessive} eye on the great {TREE} {WAY} for a while now, and with the wood short, {A_nameDef} wants it down. {B_nameDef} says there are younger trees enough on the land, and that one has stood there longer than the colony has.</li>
+      <li>[hollin] {A_nameDef} has marked the old {TREE} {WAY} in {A_possessive} head as the winter's wood. {B_nameDef} holds that a tree that old is {GOD}'s, and that the colony should take its wood from anywhere else.</li>
+      <li>[sacred] {B_nameDef}'s faith forbids the felling of trees, and {B_nameDef} has been watching {A_nameDef} walk round the great {TREE} {WAY} with an axe on {A_possessive} shoulder. The winter's wood is short, and that tree is a good part of it.</li>
+      <li>[lowtech] There is a {TREE} {WAY} that was old when the colony came. {A_nameDef} says its wood would see everyone through the cold. {B_nameDef} says the old people never cut such a tree, and kept their fires with fallen wood instead.</li>
+    </texts>
+    <defaultOption>1</defaultOption>
+    <options>
+      <li>
+        <label>Fell it for the winter's wood</label>
+        <outcome>The old {TREE} was marked for cutting, and its wood will be in the woodpile before the cold. {B_nameDef} hasn't said a word about it since.</outcome>
+        <outcomes>
+          <li>[hollin] The old {TREE} was marked for cutting. {B_nameDef} says {GOD} will remember this, and won't say any more.</li>
+        </outcomes>
+        <ways><toil>2</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesTree"><mode>fell</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_GodFavour"><god>1</god><amount>-3</amount><source>Sacrilege</source><offence>Sacrilege</offence><why>the colony felled the oldest tree on its land</why></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_Ties_TreeFelled</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Keep it, and take only its dead wood</label>
+        <outcome>The council kept the old {TREE}. {A_nameDef} is going out to it for the fallen branches and dead limbs round its foot, which make a fair load for the woodpile.</outcome>
+        <ways><tradition>1</tradition></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesTree"><mode>deadwood</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_GodFavour"><god>1</god><amount>1</amount><why>the colony spared the oldest tree on its land</why></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_Ties_TreeKept</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Keep it, and gather under it this evening</label>
+        <outcome>The council kept the old {TREE}, and {B_nameDef} asked everyone out to it that evening. They stood under its branches for a while and talked about how long it had been there.</outcome>
+        <ways><tradition>2</tradition></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesTreeWords"><organizer>B</organizer><label>an evening under the old {TREE}</label><hours>16~20</hours><duration>1~1.5</duration>
+            <lines>
+              <li>It was here before any of us, and it'll be here after.</li>
+              <li>Look how far the branches reach.</li>
+              <li>Somebody should carve the colony's name into it, low down where it won't hurt.</li>
+            </lines>
+          </li>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesTree"><mode>keep</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_GodFavour"><god>1</god><amount>2</amount><why>the colony gathered under the oldest tree on its land</why></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_Ties_TreeKept</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>-1</amount></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <!-- ===================== A field to rest ===================== -->
+  <!-- A the best grower; B the cook. {COUNT} seasons the field was sown, {THING} its crop, {CROP} a fodder crop. Tags: lean, fodder. -->
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_Ties_Fallow</defName>
+    <label>a field to rest</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_TiesFallow</workerClass>
+    <weight>0.9</weight>
+    <cooldownDays>30</cooldownDays>
+    <minColonists>3</minColonists>
+    <texts>
+      <li>{FIELD} has been sown {COUNT} seasons running without a rest, and {A_nameDef} wants it left alone this season so the ground can come back richer. {B_nameDef} counts what {FIELD} puts on the table and doesn't like the idea of a season without its {THING}.</li>
+      <li>{A_nameDef} knelt in {FIELD} this morning and crumbled the soil between {A_possessive} fingers. {COUNT} seasons of {THING}, {A_nameDef} says, and the ground needs a season off. {B_nameDef} would rather keep sowing and worry about the soil later.</li>
+      <li>[fodder] {A_nameDef} wants to rest {FIELD} this season. It has been sown {COUNT} seasons running, and {A_nameDef} would put {CROP} in it for the beasts instead of {THING}, which is easier on the ground. {B_nameDef} says the colony eats {THING}, not {CROP}.</li>
+      <li>[lean] It is a lean year, and {A_nameDef} still wants {FIELD} rested after {COUNT} seasons of {THING}. If the ground isn't given a rest now, {A_nameDef} says, it will only be harder later. {B_nameDef} says a lean year is the worst time to give up a field.</li>
+      <li>[lowtech] The old farmers let a field lie one season in every few. {A_nameDef} says {FIELD} has gone {COUNT} seasons without that rest. {B_nameDef} says the old farmers also had more fields.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Let {FIELD} rest this season</label>
+        <outcome>Nothing new will be sown in {FIELD} this season. {A_nameDef} says that when the next season comes round, the ground there will be richer for it.</outcome>
+        <ways><tradition>1</tradition><toil>-1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesFallow"><mode>rest</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Council_Dlm_Vindicated</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>2</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Sow {CROP} in it for the beasts</label>
+        <outcome>{FIELD} goes to {CROP} for the season, as feed for the animals. {A_nameDef} says the ground will be a little the better for it, and {THING} goes back in next season.</outcome>
+        <ways><toil>1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesFallow"><mode>fodder</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Keep sowing it</label>
+        <outcome>{FIELD} will be sown as before. {A_nameDef} will keep a closer eye on the ground there, and will ask again in a year or so.</outcome>
+        <ways><toil>1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesFallow"><mode>keep</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>300</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Council_Dlm_Vindicated</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>-1</amount></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <!-- ===================== The hunt in a lean year ===================== -->
+  <!-- A the best hunter; B one who holds Bellwether, else the best handler or grower. {COUNT} head of good game on the land, {THING} the kind there is most of. Tags: cold, dry, short; bellwether. -->
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_Ties_LeanHunt</defName>
+    <label>the hunt in a lean year</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_TiesLeanHunt</workerClass>
+    <weight>1</weight>
+    <cooldownDays>30</cooldownDays>
+    <answerDays>1</answerDays>
+    <minColonists>3</minColonists>
+    <timely>true</timely>
+    <texts>
+      <li>[cold] It is {SEASON}, and the stores won't stretch far. {A_nameDef} has counted {COUNT} head of game on the land and wants to take as many as the hunters can bring home. {B_nameDef} says that if the herds are hunted out this winter, there will be nothing left to hunt next year.</li>
+      <li>[dry] The grass is thin in {SEASON}, and the game on the land is thin with it. {A_nameDef} wants the hunters out now, while there are {COUNT} head still to be had. {B_nameDef} says the beasts that are left will be the ones that make next year's herds.</li>
+      <li>[short] The stores are low and {SEASON} has only begun. {A_nameDef} counts {COUNT} head of game on the land and says they are meat the colony needs. {B_nameDef} would take a few and leave the rest.</li>
+      <li>[bellwether] {A_nameDef} wants a hard hunt while the year is lean. {B_nameDef} holds that the herds are {GOD}'s, and that a hunter who takes more than the colony needs will be remembered for it.</li>
+      <li>[lowtech] In a lean year the old hunters took the old beasts and the lame and let the rest go. {A_nameDef} says this year the colony can't afford to be so choosy, with {COUNT} head of game on the land. {B_nameDef} thinks it can't afford not to be.</li>
+    </texts>
+    <defaultOption>1</defaultOption>
+    <options>
+      <li>
+        <label>Hunt hard while the game is here</label>
+        <outcome>The hunters were sent out. A third of the game on the land was marked, and {A_nameDef} will bring it home. {B_nameDef} said nothing at all.</outcome>
+        <ways><toil>2</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesHunt"><mode>hard</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_GodFavour"><god>1</god><amount>-2</amount><source>Neglect</source><offence>Stinginess</offence><why>the colony hunted the herds hard in a lean year</why></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_Ties_HuntedHard</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Take two of the many, the oldest</label>
+        <outcome>Two of the oldest from the biggest herd on the land were marked for the hunters. The rest are left to see the year through.</outcome>
+        <ways><tradition>1</tradition></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesHunt"><mode>few</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_GodFavour"><god>1</god><amount>1</amount><why>the colony took only the old in a lean year</why></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Leave the herds, and forage instead</label>
+        <outcome>The hunters' marks were taken off the wild beasts. Instead, whatever can be picked within reach of the colony is to be gathered, and the herds are left alone this year.</outcome>
+        <ways><mercy>1</mercy><toil>1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesHunt"><mode>spare</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Forage"><count>12</count></li>
+          <li Class="ColonyCouncil.DilemmaEffect_GodFavour"><god>1</god><amount>2</amount><why>the colony let the herds be in a lean year</why></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_Ties_HuntSpared</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <!-- ===================== Water in a drought ===================== -->
+  <!-- A the best talker; B the best grower. {FACTION} the neighbours, {COUNT} who would come, {SILVER} the silver the colony could ask. -->
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_Ties_ShareWater</defName>
+    <label>water in a drought</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_TiesShareWater</workerClass>
+    <weight>1</weight>
+    <cooldownDays>30</cooldownDays>
+    <answerDays>1</answerDays>
+    <minColonists>3</minColonists>
+    <timely>true</timely>
+    <texts>
+      <li>Word came from {FACTION}: their wells have gone low in the drought, and they ask whether {COUNT} of their people may come and draw from the colony's water. {A_nameDef} thinks it would be remembered kindly. {B_nameDef} has watched the water's edge creep back every day and doesn't want anyone else drinking from it.</li>
+      <li>A rider from {FACTION} is waiting at the edge of the land. Their own water has nearly gone, and {COUNT} of them would like to come with skins and buckets. {A_nameDef} says neighbours should help each other in a dry year. {B_nameDef} says the colony may need every drop itself.</li>
+      <li>[lowtech] {FACTION} sent someone on foot to ask for water. The drought has dried their spring, and {COUNT} of them would come to fill their skins at the colony's. {A_nameDef} wants to say yes, and {B_nameDef} wants to ask a price, or say no.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Let them draw what they need</label>
+        <outcome>The council told {FACTION} to come. Their people will walk in, fill what they brought at the colony's water, and go home again. {A_nameDef} says they won't forget it.</outcome>
+        <ways><generosity>2</generosity></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesWater" />
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Let them draw, for {SILVER} silver</label>
+        <outcome>The council asked {SILVER} silver for the water, and {FACTION} agreed to it. Their people will bring the silver with them when they come to draw.</outcome>
+        <ways><generosity>-1</generosity><toil>1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesWater"><paid>true</paid></li>
+        </effects>
+      </li>
+      <li>
+        <label>The water is the colony's own</label>
+        <outcome>The council sent word to {FACTION} that the colony has no water to spare. {B_nameDef} looked relieved, and {A_nameDef} did not.</outcome>
+        <ways><generosity>-2</generosity></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Goodwill"><amount>-6</amount></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_Ties_WaterRefused</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>1</amount></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <!-- ===================== A beast new to the land ===================== -->
+  <!-- A the best handler; B the best hunter; X the beast. Tags: predator, big, tameable. -->
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_Ties_NewBeast</defName>
+    <label>a beast new to the land</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_TiesNewBeast</workerClass>
+    <weight>1</weight>
+    <cooldownDays>20</cooldownDays>
+    <answerDays>1</answerDays>
+    <minColonists>2</minColonists>
+    <timely>true</timely>
+    <texts>
+      <li>{A_nameDef} came back with a story: {X_indefinite} is wandering the land {WAY}, and nobody here has seen its kind in these parts before. {A_nameDef} would like to try taming it. {B_nameDef} would sooner see it gone, or in the pot.</li>
+      <li>There is {X_indefinite} {WAY}, a beast this land doesn't have, and it seems in no hurry to leave. {A_nameDef} wants to watch it for a while before anyone decides anything. {B_nameDef} has already checked the bow.</li>
+      <li>[predator] There is {X_indefinite} {WAY}, a hunter by the look of its teeth, and of a kind nobody here knows. {B_nameDef} says a beast nobody knows is a beast nobody knows how to guard against. {A_nameDef} thinks it might be tamed.</li>
+      <li>[big] There is {X_indefinite} grazing {WAY}, larger than anything the colony's people have seen on this land. {A_nameDef} wants it for the colony if it can be tamed. {B_nameDef} sees a great deal of meat.</li>
+      <li>[lowtech] The children came running: there is {X_indefinite} {WAY}, and nobody has seen its like on this land. {A_nameDef} wants to see if it will come to the hand. {B_nameDef} says strange beasts bring strange sicknesses, and should be driven off.</li>
+    </texts>
+    <defaultOption>3</defaultOption>
+    <options>
+      <li>
+        <label>Try to tame it</label>
+        <outcome>The council marked {X_definite} for taming, and {A_nameDef} will try {A_possessive} hand with it.</outcome>
+        <ways><openness>1</openness></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesTame" />
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Drive it off the land</label>
+        <outcome>The council sent {X_definite} off, and it is making for the edge of the land.</outcome>
+        <ways><tradition>1</tradition></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_DriveOff" />
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Hunt it</label>
+        <outcome>The council marked {X_definite} for the hunters, and {B_nameDef} will go after it.</outcome>
+        <ways><toil>1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Hunt"><count>1</count><always>true</always></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Let it be, and watch what it does</label>
+        <outcome>The council left {X_definite} alone. {A_nameDef} went out to watch it from a distance, and means to keep an eye on it.</outcome>
+        <ways><openness>2</openness></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesWatch" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>400</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_Ties_BeastWatched</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <!-- ===================== The worn pasture ===================== -->
+  <!-- A the herdmaster or best handler; B the best grower. {COUNT} how many the herd would be thinned by, {THING} the kind there is most of in the herd. Tags: worn. -->
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_Ties_WornPasture</defName>
+    <label>the worn pasture</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_TiesWornPasture</workerClass>
+    <weight>0.9</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <texts>
+      <li>The pasture {WAY} is grazed down almost to the dirt. {A_nameDef} says the herd is too big for the grass there, and something has to give. {B_nameDef} says the ground can be sown again if the colony spends a day on it.</li>
+      <li>[worn] There are bare patches in the pasture {WAY} now, packed hard where the beasts stand. {A_nameDef} wants the herd smaller before the whole stretch goes the same way. {B_nameDef} would rather put grass back in it.</li>
+      <li>[lowtech] The herders say a pasture tells you when the herd is too big, and the one {WAY} is saying it. {A_nameDef} would thin the herd by {COUNT}. {B_nameDef} would sow the ground again and keep the beasts.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Thin the herd by {COUNT}</label>
+        <outcome>{COUNT} of the herd were marked for slaughter. There will be meat in the stores, and fewer mouths on the grass.</outcome>
+        <ways><toil>1</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_MarkSlaughter" />
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>1</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Turn {COUNT} of them loose</label>
+        <outcome>{COUNT} of the herd were walked out past the pasture and let go to fend for themselves on the land.</outcome>
+        <ways><mercy>1</mercy><generosity>-1</generosity></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TurnOut" />
+        </effects>
+      </li>
+      <li>
+        <label>Sow the worn ground again</label>
+        <outcome>{B_nameDef} took seed out to the pasture {WAY}. The worn patches were turned back to good ground and the bare ground sown with the land's own grass.</outcome>
+        <ways><toil>2</toil></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesResow" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Plants</skill><xp>200</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>B</target><amount>1</amount></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <!-- ===================== A land that changes ===================== -->
+  <!-- A the eldest; B the best grower. {TREND} the land's record, {FIELD} the biggest food field, {THING} its crop, {CROP} the crop the land asks for. Tags: quick, hardy, long, wet. -->
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_Ties_ChangingLand</defName>
+    <label>a land that changes</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_TiesChangingLand</workerClass>
+    <weight>0.8</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <texts>
+      <li>{A_nameDef} has been keeping count of the years. {TREND} {A_nameDef} wants {FIELD} sown with {CROP} instead of {THING}, something that suits the land as it is now. {B_nameDef} says {THING} has done well enough so far.</li>
+      <li>[quick] {TREND} {A_nameDef} says the colony should sow {CROP} in {FIELD}, which is in and out of the ground quicker than {THING}. {B_nameDef} is not sure the change is real yet.</li>
+      <li>[hardy] {TREND} {A_nameDef} says {CROP} copes with poor ground better than {THING} does, and wants {FIELD} sown with it. {B_nameDef} would wait another year and see.</li>
+      <li>[long] {TREND} {A_nameDef} says the colony could grow {CROP} in {FIELD}, which needs the longer season and gives more for it. {B_nameDef} doesn't want to give up {THING}.</li>
+      <li>[lowtech] The elders say the land isn't what it was. {TREND} {A_nameDef} wants {FIELD} put to {CROP}. {B_nameDef} says {THING} is what the colony has always grown there.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Sow {FIELD} with {CROP}</label>
+        <outcome>{FIELD} is to be sown with {CROP} from now on. {A_nameDef} looked pleased, and {B_nameDef} less so.</outcome>
+        <ways><openness>2</openness></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesCrop" />
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>2</amount></li>
+        </effects>
+      </li>
+      <li>
+        <label>Sow half of it with {CROP}</label>
+        <outcome>The far half of {FIELD} was made a field of its own for {CROP}. The near half stays {THING}, and {B_nameDef} will see which does better.</outcome>
+        <ways><openness>1</openness></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_TiesCrop"><half>true</half></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Plants</skill><xp>200</xp></li>
+        </effects>
+      </li>
+      <li>
+        <label>Keep sowing {THING}</label>
+        <outcome>{FIELD} stays as it is. At supper {A_nameDef} told everyone how the land was when the colony first came, so that at least someone would remember.</outcome>
+        <ways><tradition>2</tradition></ways>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Words"><organizer>A</organizer><label>{A_nameDef} on the land as it was</label><hours>18~21</hours>
+            <lines>
+              <li>When we came, the winters were nothing like this.</li>
+              <li>We used to sow later than this, I remember it.</li>
+              <li>Write it down somewhere, how it was, before we all forget.</li>
+            </lines>
+          </li>
+          <li Class="ColonyCouncil.DilemmaEffect_Trust"><target>A</target><amount>-1</amount></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <!-- ===================== The thoughts ===================== -->
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Ties_RiteRefused</defName>
+    <durationDays>5</durationDays>
+    <stages><li><label>no rite in a hard season</label><description>I asked the council for a rite in this hard season, and it sent everyone to work instead. I don't think this season will end any sooner for it.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Ties_TreeFelled</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>the old tree felled</label><description>The oldest tree on our land is to be cut for firewood. It stood there longer than any of us have been alive.</description><baseMoodEffect>-4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Ties_TreeKept</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>the old tree kept</label><description>The council left the old tree standing. I'm glad somebody listened.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Ties_HuntedHard</defName>
+    <durationDays>5</durationDays>
+    <stages><li><label>the herds hunted hard</label><description>The hunters were sent out after a third of the game on the land. There won't be much left to hunt next year.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Ties_HuntSpared</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>the hunt called off</label><description>There is meat out there walking around, and the council told me to go and pick berries instead.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Ties_WaterRefused</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>neighbours refused water</label><description>Our neighbours asked for water in the drought, and the council said no. I would have been ashamed to carry that answer.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Ties_BeastWatched</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>watching a new beast</label><description>There is a beast on our land that nobody here has seen before, and I get to watch it.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

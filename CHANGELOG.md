@@ -5,6 +5,22 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Lights out like a lamp
+
+*28 November 2026, version 0.339.0*
+
+- With Quiet Wonders, a room goes dark at once when the last one in it is asleep in bed, and light at once when one of them wakes, as a lamp switched off and on, instead of fading over a few seconds.
+- A setting under Quiet Wonders on Rimfolk's other mods' page keeps its fade.
+
+## The land at the council, the gods in its seasons
+
+*28 November 2026, version 0.338.0*
+
+- In a drought or a hard winter, believers may say which god they think is angry, and the colony's book of the gods keeps it.
+- The council can be asked for a rite or an offering in a drought or a long winter, or to put the day into the work instead.
+- Seven new council questions about the land: the old tree, a field to rest, the hunt in a lean year, water in a drought, a beast new to the land, the worn pasture and a land that changes.
+- Ponds now follow the season's character, drying sooner in a dry season and swelling in a wet one.
+
 ## Newcomers from other lands
 
 *28 November 2026, version 0.337.0*

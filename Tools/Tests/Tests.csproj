@@ -210,6 +210,7 @@
     <Compile Include="../../Source/ColonyCouncil/Nature/LandMath.cs" Link="LandMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Nature/WildMath.cs" Link="WildMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Nature/NewcomerMath.cs" Link="NewcomerMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Nature/TiesMath.cs" Link="TiesMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Setbacks/SetbackMath.cs" Link="SetbackMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Lean/Sched.cs" Link="Sched.cs" />
     <Compile Include="../../Source/ColonyCouncil/Lean/LordsMath.cs" Link="LordsMath.cs" />

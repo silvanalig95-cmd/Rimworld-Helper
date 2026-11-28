@@ -636,6 +636,9 @@ wishPh.UnionWith(new[] { "FIELD", "INSTRUMENT", "BIRDS" });
 wishPh.Add("YEAR");
 // A tree not of this land (Nature/StrangeTreeCouncil.cs, DilemmaContextStrangeTree): the land trees like it grow wild in.
 wishPh.Add("LAND");
+// The living land's ties (Nature/TiesCouncil.cs, TiesContext): what the land's record shows, in its own words ({FIELD},
+// {TREE}, {CROP}, {SEASON}, {WAY} and {SILVER} are above).
+wishPh.Add("TREND");
 var pawnSuffixes = new HashSet<string> { "nameDef", "nameFull", "labelShort", "pronoun", "possessive", "objective", "label", "definite", "indefinite", "gender", "kind" };
 foreach (var (file, doc) in docs)
 {

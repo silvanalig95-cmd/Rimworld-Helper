@@ -1022,6 +1022,20 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Done (28 November 2026, 0.338.0; the player's picks E1, E2 of the living land; the living land complete): the gods in
+  the seasons and the council's questions about the land**, in a worktree, merged; `docs/design/living-land-ties.md`,
+  `Nature/Ties*` (`Sched.RareTies` = 85). When the climate tells a season's or year's extreme, a believer may name whose
+  anger or gift they take it for (`GodHands.ShowWith`, their own name for the god, possibly wrong; `Rimfolk_Ties_Pool_Season`;
+  dry: Helios then Murmur, hard winter: Hush or Selene, no summer: Selene, wet: Murmur or Cirrus, hot: Helios or
+  Smoulder), the book keeps it, the keeper's temper leans for the season and 6 days after ("some say ... since the very
+  dry summer began", `GodTemper.cs`), the hard seasons' gods drawn a little nearer (`GodNear.cs`, hidden). The rite
+  question `Rimfolk_Ties_HardSeasonRite` (a rite, an offering, or the day's work: a firebreak or the winter's wood); after
+  a rite to Murmur or Cirrus rain may come at first light, to Hush or Selene a cold snap may break (5 to 70% by hidden
+  standing; Helios never; the message names no god). Seven land questions (25 answers): the old tree, a field to rest
+  (a quarter of its ground one step richer), the hunt in a lean year, water in a drought (a neighbour's people walk in),
+  a beast new to the land, the worn pasture, a land that changes (a crop of the player's mods that suits it).
+  `LandWet.SeasonWet` reads `LandClimate`. DefValidator allows `{TREND}`. Not tried in the game: the bubbles, dawn rain
+  after a rite, the neighbours at the water, the fallow field. Tests: LivingTiesTests.
 - **Done (28 November 2026, 0.339.0; the player: "the light to change, whether pawns are sleeping ... this light
   transition is kind of a smooth transition, while like a light bulb, if you turn it on and off, it's like an immediate
   transition. I think this would make more sense, no?"): Quiet Wonders' sleeping rooms switched like a lamp.** Its

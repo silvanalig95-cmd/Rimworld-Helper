@@ -118,6 +118,20 @@ PLAY = {
     "DilemmaEffect_StrangeTreeTend": "the tree tended",
     "DilemmaEffect_StrangeTreeSeeds": "its seed planted",
     "DilemmaEffect_StrangeTreeFell": "the tree marked",
+    # The living land's ties (Nature/TiesCouncil.cs): the dry grass round the fields or the winter's wood marked, the old tree
+    # felled or its dead wood gathered (its gatherer walking out to it), words under it, a field rested or put to fodder, a
+    # lean year's hunt marked or called off, the neighbours walking in to the water, a new beast marked for taming or walked
+    # out to and watched, a worn pasture sown again (its sower walking out), a field set to a crop for a changing land.
+    "DilemmaEffect_TiesWork": "the work marked",
+    "DilemmaEffect_TiesTree": "the old tree felled or its wood gathered",
+    "DilemmaEffect_TiesTreeWords": "words",
+    "DilemmaEffect_TiesFallow": "a field rested",
+    "DilemmaEffect_TiesHunt": "hunt marked",
+    "DilemmaEffect_TiesWater": "neighbours at the water",
+    "DilemmaEffect_TiesTame": "animal marked",
+    "DilemmaEffect_TiesWatch": "a beast watched",
+    "DilemmaEffect_TiesResow": "pasture sown",
+    "DilemmaEffect_TiesCrop": "crop set",
     "DilemmaEffect_TakeUp": "weapon taken up",
     "DilemmaEffect_NewMaster": "new master",
     # A herd crossing the land (Happenings/Workers_Variety2.cs): grown ones of it marked for the colony's hunters.

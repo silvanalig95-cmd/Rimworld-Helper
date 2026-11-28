@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 852; modelled: 852; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** after two, **4,578 KB** after five.
+Saved collections found: 861; modelled: 861; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,256 KB** after a year, **4,087 KB** after two, **4,582 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -37,7 +37,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `UI/Faces/PortraitNeeds.cs:lines` | what the portrait library lacks, one line per need: at most 200, the least recently seen let go | cap | 120 | 200 | 200 | 35.2 |
 | `Dealings/DealingBook.cs:deals` | dealings asked, under way and closed: closed ones kept 60 days (a work built together kept while it stands), DealingBook.MaxDeals at most | cap | 24 | 48 | 80 | 32.8 |
 | `Journeys/Journeys.cs:slots` | timetable hours changed for the last day (24 at most each, the night and the free hours about half), put back when they set off | fixed | 240 | 240 | 240 | 32.8 |
-| `Dilemmas/Dilemmas.cs:lastTick` | one per dilemma def | defs | 335 | 335 | 335 | 29.4 |
+| `Dilemmas/Dilemmas.cs:lastTick` | one per dilemma def | defs | 343 | 343 | 343 | 30.1 |
 | `Gods/GodBook.cs:standings` | the colony's standing with a god at a home, once it has moved; let go once at rest at unknown and left a year | cap | 120 | 200 | 200 | 29.3 |
 | `World/FactionMemory.cs:deeds` | 12 deeds per people (12 peoples), fading out | fixed | 144 | 144 | 144 | 28.1 |
 | `Heart/HeartTracker.cs:hearts` | one per colonist, the gone dropped hourly | colonists | 20 | 20 | 20 | 27.3 |
@@ -98,7 +98,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `World/WorldSituations.cs:lastEnded` | one per situation def | defs | 107 | 107 | 107 | 9.4 |
 | `Colonies/LandingRecord.cs:kit` | the starting kit's stacks (a reference, the def and stuff, how many are the kit's, where it came from), a few dozen in a crashlanding; split loads merge back on the stockpile and used-up stacks are let go; only for the first 3 days | while | 60 | 60 | 60 | 9.4 |
 | `World/Notables.cs:warned` | threats each people was warned of (World/Warnings.cs): WarnMath.MaxKept, 30 days or while the threat stands | fixed | 60 | 60 | 60 | 9.4 |
-| `Dilemmas/Dilemmas.cs:traditionCount` | per tradition, an older save's until its customs go on the calendar (the first hour) | defs | 100 | 100 | 100 | 8.8 |
+| `Dilemmas/Dilemmas.cs:traditionCount` | per tradition, an older save's until its customs go on the calendar (the first hour) | defs | 103 | 103 | 103 | 9.0 |
 | `Building/Suggest/SameRules.cs:markedDefs` | with the above: which order | fixed | 300 | 300 | 300 | 8.8 |
 | `Nature/LandBook.cs:water` | LandMath.MaxWaterCells: cells the still water left or came over, with what each was, per home map | fixed | 360 | 360 | 360 | 8.8 |
 | `World/Notables.cs:letters` | letters and calls under way, PostMath.MaxOpen at once with the post (NotableMath.MaxOpen without); ended ones kept two days; the bringing flag while the writer carries one to the mailbag, cleared once in; the head a town's matter is passed on to | cap | 15 | 15 | 15 | 8.6 |
@@ -179,7 +179,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `Journeys/Journeys.cs:roadFood` | travellers eating by the road's food policy, with their own to go back to at home (a pawn and two policy references) | fixed | 20 | 20 | 20 | 3.1 |
 | `Quirks/Quirks.cs:practice` | one per colonist who works, keeps late or early hours or lives under rock; dead and departed dropped daily and at saving, faded-out ones removed | colonists | 20 | 20 | 20 | 3.1 |
 | `Places/PlaceNames.cs:places` | per home map: the places its people named, PlaceNameMath.MaxPlaces at most, one gone forgotten after a season (C25) | cap | 6 | 12 | 12 | 3.0 |
-| `Dilemmas/Dilemmas.cs:traditionBreaks` | per tradition | defs | 34 | 34 | 34 | 2.9 |
+| `Dilemmas/Dilemmas.cs:traditionBreaks` | per tradition | defs | 34 | 34 | 34 | 3.0 |
 | `Building/BuildProjects.cs:levels` | with the above: the priorities they had | fixed | 120 | 120 | 120 | 2.9 |
 | `Decrees/Decrees.cs:nightHours` | a curfew's night hours, per colonist while it lasts; after it only those away (the dead, the gone and the unknown let go) | colonists | 20 | 20 | 20 | 2.9 |
 | `Gods/GodLore.cs:names` | the names the colony has heard the gods by, each a page of the book | cap | 3 | 6 | 15 | 2.9 |
@@ -379,6 +379,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `Annals.cs:tiesFormed` | the year in progress | yearly | 12 | 12 | 12 | 0.7 |
 | `Camps/Camp.cs:warmth` | while the camp stays | while | 8 | 8 | 8 | 0.7 |
 | `Colonies/HomesFounding.cs:asks` | those sent or kept against their wish who may ask once to move, for the season after a founding (FoundingMath.AskMoveToDays, 15 days) | while | 6 | 6 | 6 | 0.7 |
+| `Nature/TiesBook.cs:seasons` | TiesMath.MaxReadings: hard seasons the colony read as a god's temper, kept while they last and a few days after | cap | 3 | 6 | 8 | 0.7 |
 | `Peoples/Events7/PeopleEvents7Book.cs:marks` | the masterworks and legends a master of the guild may come to judge, six kept | cap | 2 | 4 | 6 | 0.7 |
 | `PlayOut/PlayOutLord.cs:lines` | while the gathering lasts | while | 6 | 6 | 6 | 0.7 |
 | `Weather/LandClimate.cs:done` | LandClimate.State.MaxDone: what was told or brought already, a short key each, per home map | fixed | 24 | 24 | 24 | 0.7 |
@@ -410,6 +411,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `Visitors/Callers.cs:commissions` | a piece the collector is owed, until collected or for 60 days at most; at most Callers.MaxCommissions | cap | 1 | 2 | 3 | 0.6 |
 | `Weather/LandClimate.cs:came` | LandClimate.State.MaxCame: the extremes that came (a few a year at most), per home map | cap | 3 | 6 | 15 | 0.6 |
 | `Gods/GodLore.cs:lastHand` | each god's last hand remarked on | fixed | 14 | 14 | 14 | 0.5 |
+| `Nature/TiesBook.cs:fields` | TiesMath.MaxFields: the fields counted for a rest, each home's longest-sown | fixed | 16 | 16 | 16 | 0.5 |
 | `Peoples/Events6/PeopleEvents6Book.cs:hires` | the raids the Banner was hired for, four kept | cap | 1 | 3 | 4 | 0.5 |
 | `Peoples/Events7/PeopleEvents7Book.cs:evenings` | the organizers' evenings and their petitions, four kept | cap | 1 | 2 | 4 | 0.5 |
 | `Apparel/ApparelPickBook.cs:notNow` | colonists whose clothes suggestions are set aside, ten days each, the ended pruned daily | colonists | 6 | 6 | 6 | 0.5 |
@@ -462,6 +464,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `Calendar/CalendarWatch.cs:pendingCrops` | new crops until their first harvest (crop defs) | fixed | 5 | 5 | 5 | 0.4 |
 | `Decrees/Decrees.cs:active` | decrees in force (3 at most) | fixed | 3 | 3 | 3 | 0.4 |
 | `Decrees/Decrees.cs:requests` | one per decree at most | fixed | 3 | 3 | 3 | 0.4 |
+| `Nature/TiesBook.cs:kinds` | TiesMath.MaxKinds: the kinds of beast new to the land the council was asked about | cap | 3 | 6 | 15 | 0.4 |
 | `Scenarios/ScenarioParts.cs:days` | a scenario part's days, fixed by the scenario | fixed | 3 | 3 | 3 | 0.4 |
 | `Ailments/AilmentTracker.cs:budget` | the shared illness budget: one ledger a home (its debts, the game's last disease and skip, the counts of those held back, came all the same and put off, the last record line); gone with the home or once all of it is older than a debt is kept; an older save has none and owes nothing | fixed | 1 | 1 | 1 | 0.4 |
 | `CouncilGameComponent.cs:herds` | one per colony: its herd's leader and line (the line's ids have rows of their own) | fixed | 1 | 1 | 1 | 0.4 |
@@ -471,6 +474,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `Camps/Camp.cs:trees` | while the camp stays | while | 10 | 10 | 10 | 0.4 |
 | `Happenings/VisitorServices.cs:things` | per task: what the tinker still has to mend (30 at most, fewer as the work goes on), mending only | fixed | 10 | 10 | 10 | 0.4 |
 | `Journeys/Journeys.cs:animals` | the animals they bring | fixed | 10 | 10 | 10 | 0.4 |
+| `Nature/TiesBook.cs:temper` | TiesMath.MaxTemper: the keeper's readings a hard season leaned on, one a god | cap | 3 | 6 | 8 | 0.4 |
 | `Peoples/Events2/PeopleEvents2Book.cs:crossings` | the crossings the river folk laid, one a map, PeopleEvents2Math.MaxCrossings kept | cap | 0 | 1 | 2 | 0.4 |
 | `Peoples/Events4/PeopleEvents4Book.cs:fellows` | the society's corresponding fellows, PeopleEvents4Math.MaxFellows kept | cap | 0 | 1 | 2 | 0.4 |
 | `Peoples/Events5/FieldOfFallen.cs:plots` | its row of graves, while the camp stands | fixed | 16 | 16 | 16 | 0.4 |
@@ -580,6 +584,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `Health/HealthTracker.cs:lastSetback` | 20 days | window | 2 | 2 | 2 | 0.2 |
 | `Health/HealthTracker.cs:setbacks` | convalescences colonists still have | colonists | 2 | 2 | 2 | 0.2 |
 | `Nature/LandBook.cs:grazing` | LandMath.MaxBlocks: the grazing blocks watched, per home map | fixed | 12 | 12 | 12 | 0.2 |
+| `Nature/TiesBook.cs:trends` | TiesMath.MaxTrends: the land's trends the council was asked about | cap | 1 | 2 | 6 | 0.2 |
 | `Annals.cs:died` | the year in progress | yearly | 4 | 4 | 4 | 0.2 |
 | `Peoples/Events2/PeopleEvents2Book.cs:marks` | the blades the guild marked with a colonist's name, PeopleEvents2Math.MaxMarks kept | cap | 1 | 3 | 7 | 0.2 |
 | `Beasts/BeastBook.cs:homes` | one per colony (one home in the model): its last alphas, the threat looked at, its great herd's season | fixed | 1 | 1 | 1 | 0.2 |
@@ -593,6 +598,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `Health/HealthTracker.cs:convalescing` | known pawns only | colonists | 4 | 4 | 4 | 0.2 |
 | `Heart/HeartData.cs:feelingSinceKeys` | per heart: feelings felt now | fixed | 4 | 4 | 4 | 0.2 |
 | `Missions/Missions.cs:group` | per mission | fixed | 4 | 4 | 4 | 0.2 |
+| `Nature/TiesBook.cs:seen` | TiesMath.MaxSeen: the season each home was last seen in | fixed | 8 | 8 | 8 | 0.2 |
 | `Peoples/Events/PeopleCamps.cs:travellers` | the hostel's travellers resting there now, while the camp stands | fixed | 4 | 4 | 4 | 0.2 |
 | `Peoples/Events9/PeopleEvents9Book.cs:shouts` | the colonists' long breaks the Choir was rolled for, a pawn and an hour, PeopleEvents9Math.MaxShoutsRolled kept | cap | 2 | 4 | 8 | 0.2 |
 | `PlayOut/PlayOutLord.cs:abstained` | while the gathering lasts | while | 4 | 4 | 4 | 0.2 |
@@ -634,6 +640,8 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `Gods/OnMap/SacredAnimal.cs:sat` | those who sat near the great beast this visit, while it stays | while | 3 | 3 | 3 | 0.1 |
 | `Happenings/Happenings.cs:things` | per departed record | fixed | 3 | 3 | 3 | 0.1 |
 | `Happenings/Happenings.cs:touched` | per visit | fixed | 3 | 3 | 3 | 0.1 |
+| `Nature/TiesBook.cs:answers` | TiesMath.MaxAnswers: a rite's answer waiting for first light, one a home | while | 4 | 4 | 4 | 0.1 |
+| `Nature/TiesBook.cs:kept` | TiesMath.MaxKept: the old trees the council kept | cap | 1 | 2 | 6 | 0.1 |
 | `Peoples/Events3/FieldSickhouse.cs:ours` | the colony's own sick in the ward, while the camp stands | fixed | 3 | 3 | 3 | 0.1 |
 | `Peoples/Events4/FloodedOut.cs:guests` | the flooded families' old and young taken in as guests, three at most, while the camp stands | fixed | 3 | 3 | 3 | 0.1 |
 | `Peoples/Events8/LandingParty.cs:crew` | the landing party's crew as they came, six at most, while the camp stands | fixed | 6 | 6 | 6 | 0.1 |
@@ -652,6 +660,7 @@ Rimfolk's part of the save, roughly: **3,254 KB** after a year, **4,084 KB** aft
 | `Arcs/Arc.cs:heldOr` | per story | fixed | 4 | 4 | 4 | 0.1 |
 | `Heart/HeartData.cs:feelingSinceTicks` | per heart | fixed | 4 | 4 | 4 | 0.1 |
 | `Heart/HeartData.cs:needLack` | per heart: the four needs | fixed | 4 | 4 | 4 | 0.1 |
+| `Nature/TiesBook.cs:drawn` | TiesMath.MaxDrawn: the neighbours drawing water, a few days, one a home | while | 4 | 4 | 4 | 0.1 |
 | `Peoples/Events3/FieldSickhouse.cs:asked` | the sickhouse's asks made, four at most, while the camp stands | fixed | 4 | 4 | 4 | 0.1 |
 | `Peoples/Events4/SummerSchool.cs:ownBooks` | the books the fellows brought themselves, by id, while the camp stands | fixed | 4 | 4 | 4 | 0.1 |
 | `Peoples/Events8/PeopleEvents8Book.cs:elections` | the colony's elections the Republic was rolled for, a home and a tick, six kept | cap | 1 | 2 | 5 | 0.1 |

@@ -200,7 +200,13 @@ namespace ColonyCouncil
         /// once an hour (every tenth cycle from it) the tree found and the council's work on it given out. Nothing on the others.
         /// </summary>
         public const int RareNewcomers = 79;
-        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand, RareWild, RareNewcomers };
+
+        /// <summary>
+        /// The living land's ties (Nature/TiesBook.cs): on the pass's first tick of each hour, the readings of hard seasons let
+        /// go, a rite's answer at first light, the fields' seasons counted and a rest ended, the water drawn let go.
+        /// </summary>
+        public const int RareTies = 85;
+        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand, RareWild, RareNewcomers, RareTies };
 
         /// <summary>Passes on the 250-tick cycle that only run while something is waiting (the news of the evening, an answer playing out, the council window's memory).</summary>
         public const int RareNews = 167;
