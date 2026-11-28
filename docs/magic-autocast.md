@@ -42,8 +42,14 @@ and the reflection in `RomSpells` (`Peoples/Magic/PeoplesMagic.cs`). Words: `Lan
 - **The cast.** By the mod's own job (`PawnAbility.GetJob` with the AI context, as the mod's own auto-cast for colonists
   does), so its effects, costs, cooldowns and checks are its own. The job starts at once; what they were doing is put
   back at the head of their queue when the game lets it wait, and a hunt that can't wait is queued again in its place.
-  After the cast the hunt goes on: if they aren't on it again, the hunt is given again for the prey while it is still
-  marked for hunting, or for its body (the game's hunt carries it home).
+  After the cast the hunt is watched until the prey is finished and its body carried in (the player, 28 November 2026:
+  "after myst uses an ability to knock out an animal when hunting, he walks away instead of finishing it off and hauling
+  it"; Shadow Strike's draft let go of empties their queue, and the one look before put the hunt at the back of the
+  queue of whatever they had taken up meanwhile). Every 250 ticks for 5,000 (the game's own hunt time), when they are
+  free and not on it (not drafted, downed or in a mental state, no cast of theirs waiting, not fleeing, rescuing,
+  tending, eating, sleeping, manning a turret, fighting, on another hunt or at an order of the player's): the hunt again
+  while the prey lives and is marked (it finishes off a downed one), else its body carried to storage while it lies out;
+  three times at most (`MagicAutoCastMath.NextHuntStep`).
 - **Shadow Strike.** The mod moves the caster behind the target, strikes four times and, if the target is still
   standing, drafts the colonist and sends them at it in melee; 300 ticks later it brings them back where they cast from.
   Rimfolk waits for that (the mod's projectile gone from the map), then lets go of the draft for one who wasn't drafted

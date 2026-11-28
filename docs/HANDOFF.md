@@ -1022,6 +1022,17 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Done (28 November 2026, 0.340.0; the player: "after myst uses an ability to knock out an animal when hunting, he
+  walks away instead of finishing it off and hauling it"): the hunt after its opening cast.** Magic auto-cast's hunt
+  (`Integrations/MagicAutoCast.cs`) looked once, 250 ticks after the cast: if the hunter wasn't on the hunt it was queued
+  last behind whatever they had taken up (walking off), and Shadow Strike's draft, let go of, empties the queue with the
+  hunt put back in it; a prey killed outright was hunted as the pawn, not its body. Now the hunt is watched every 250
+  ticks for 5,000 (`HuntWatch`, `MagicAutoCastMath.NextHuntStep`): when the hunter is free (not drafted, downed, in a
+  mental state, with a cast waiting, or fleeing, rescuing, tending, eating, sleeping, at a turret, fighting, on another
+  hunt or at an order) and not on it, the hunt again while the prey lives and is marked (`killIncappedTarget`, it
+  finishes off a downed one), else its body carried to storage (`HaulAIUtility.HaulToStorageJob`); three times at most.
+  The queued hunt also finishes off a downed prey. Not seen in the game: the 1.6 hunt's own end with a prey downed by a
+  spell (the cause in Myst's case may have been either path; both are covered). Tests: MagicAutoCastTests.
 - **Done (28 November 2026, 0.338.0; the player's picks E1, E2 of the living land; the living land complete): the gods in
   the seasons and the council's questions about the land**, in a worktree, merged; `docs/design/living-land-ties.md`,
   `Nature/Ties*` (`Sched.RareTies` = 85). When the climate tells a season's or year's extreme, a believer may name whose

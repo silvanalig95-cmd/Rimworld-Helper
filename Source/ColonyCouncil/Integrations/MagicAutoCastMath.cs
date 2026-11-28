@@ -221,6 +221,43 @@ namespace ColonyCouncil
         public static bool EndTheModsMelee(bool strike, bool wasDrafted, bool draftedNow, bool meleeOnTargetNow, bool meleeBefore) =>
             strike && wasDrafted && draftedNow && meleeOnTargetNow && !meleeBefore;
 
+        // ---------------- The hunt after its opening cast ----------------
+        // The player, 28 November 2026: "after myst uses an ability to knock out an animal when hunting, he walks away instead
+        // of finishing it off and hauling it". A hunt opened by a cast is watched after it until the prey is finished and its
+        // body carried in: whenever the hunter is free and not on it, they are put back on it.
+
+        /// <summary>How long after the cast the hunt is watched (the game's own hunt gives up after as long), and how often the hunter is put back on it.</summary>
+        public const int HuntWatchTicks = 5000, HuntRestarts = 3;
+
+        /// <summary>What a hunt opened by a cast needs now.</summary>
+        public enum HuntStep
+        {
+            /// <summary>Nothing more: the body is carried or stored, the prey gone or no longer marked, or the watch over.</summary>
+            Done,
+            /// <summary>The hunter is on it, or busy with something that comes first: looked at again later.</summary>
+            Wait,
+            /// <summary>The prey alive (downed or up) and still marked: the hunt again, to finish it off.</summary>
+            Hunt,
+            /// <summary>The prey dead, its body lying out: carried to storage.</summary>
+            Carry
+        }
+
+        /// <summary>
+        /// The next step of a hunt opened by a cast, <paramref name="since"/> ticks after the cast, the hunter put back on it
+        /// <paramref name="restarts"/> times so far.
+        /// </summary>
+        public static HuntStep NextHuntStep(bool preyDead, bool preyHere, bool marked, bool bodyHere, bool bodyStored, bool onIt, bool free, int restarts, int since)
+        {
+            if (since < 0 || since > HuntWatchTicks || restarts >= HuntRestarts) return HuntStep.Done;
+            if (preyDead)
+            {
+                if (!bodyHere || bodyStored) return HuntStep.Done;
+                return onIt || !free ? HuntStep.Wait : HuntStep.Carry;
+            }
+            if (!preyHere || !marked) return HuntStep.Done;
+            return onIt || !free ? HuntStep.Wait : HuntStep.Hunt;
+        }
+
         /// <summary>The ids switched on kept within <see cref="MaxOn"/>, the oldest let go first.</summary>
         public static int Trim(List<int> on)
         {

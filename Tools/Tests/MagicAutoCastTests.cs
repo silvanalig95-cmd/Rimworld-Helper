@@ -171,13 +171,38 @@ public static class MagicAutoCastTests
             C(rom.Contains("\"" + job + "\"") && listed.Contains(job), $"the cast job {job} is read by name and listed");
         C(active.Contains("TMCastAbilityVerb") && active.Contains("TMCastAbilitySelf"), "the mod's own cast jobs are in the player's mods");
 
+        // ================= The hunt after its opening cast =================
+        // The player, 28 November 2026: "after myst uses an ability to knock out an animal when hunting, he walks away instead
+        // of finishing it off and hauling it".
+
+        var H = MagicAutoCastMath.HuntStep.Hunt;
+        var W = MagicAutoCastMath.HuntStep.Wait;
+        var D = MagicAutoCastMath.HuntStep.Done;
+        var K = MagicAutoCastMath.HuntStep.Carry;
+        C(MagicAutoCastMath.NextHuntStep(false, true, true, false, false, false, true, 0, 300) == H, "the prey knocked down, the hunter gone off to something else: back to finish it off");
+        C(MagicAutoCastMath.NextHuntStep(false, true, true, false, false, true, true, 0, 300) == W, "on it already: left to it");
+        C(MagicAutoCastMath.NextHuntStep(false, true, true, false, false, false, false, 0, 300) == W, "busy with something that comes first (eating, tending, a fight, an order): later");
+        C(MagicAutoCastMath.NextHuntStep(false, true, false, false, false, false, true, 0, 300) == D, "the player took the hunt mark off: nothing");
+        C(MagicAutoCastMath.NextHuntStep(false, false, false, false, false, false, true, 0, 300) == D, "the prey gone from the map: nothing");
+        C(MagicAutoCastMath.NextHuntStep(true, false, false, true, false, false, true, 0, 300) == K, "killed by the spell, the body lying out: carried in");
+        C(MagicAutoCastMath.NextHuntStep(true, false, false, true, false, true, true, 0, 300) == W, "the body being carried (or hunted): left to it");
+        C(MagicAutoCastMath.NextHuntStep(true, false, false, true, true, false, true, 0, 300) == D
+          && MagicAutoCastMath.NextHuntStep(true, false, false, false, false, false, true, 0, 300) == D, "the body stored, or carried off: done");
+        C(MagicAutoCastMath.NextHuntStep(false, true, true, false, false, false, true, MagicAutoCastMath.HuntRestarts, 300) == D, "put back on it three times at most");
+        C(MagicAutoCastMath.NextHuntStep(false, true, true, false, false, false, true, 0, MagicAutoCastMath.HuntWatchTicks + 1) == D
+          && MagicAutoCastMath.NextHuntStep(false, true, true, false, false, false, true, 0, -5) == D, "watched as long as the game's own hunt lasts (5,000 ticks), and not across a load's clock");
+
         // ================= The seams =================
 
         C(cast.Contains("Sched.RareMagicAutoCast") && cast.Contains("Pass.RareMagicAutoCast"), "the pass on its tick, timed");
         C(!Regex.IsMatch(cast, @"Messages\.Message|MoteMaker\.ThrowText|Log\.Message"), "no message, mote text or log line from the pass (the cast is seen on the map)");
         C(cast.Contains("RomSpells.JobFor(") && cast.Contains("StartJob(job, JobCondition.InterruptForced, null, resume,"),
             "cast by the mod's own job, what they were doing put back after it");
-        C(cast.Contains("HuntAgain(target, cur)") && cast.Contains("EnqueueFirst(again") && cast.Contains("HuntOn(c)"), "a hunt that can't wait is queued again, and goes on after the cast");
+        C(cast.Contains("HuntAgain(target, cur)") && cast.Contains("EnqueueFirst(again") && cast.Contains("WatchHunts(now)") && cast.Contains("watches.Add(new HuntWatch"),
+            "a hunt that can't wait is queued again, and watched after the cast");
+        C(cast.Contains("job.killIncappedTarget = true;") && cast.Contains("j.killIncappedTarget = true;") && cast.Contains("HaulAIUtility.HaulToStorageJob(p, corpse, false)")
+          && cast.Contains("public static bool Busy => pending.Count > 0 || watches.Count > 0;"),
+            "put back on it, it finishes off a downed prey; a dead one's body carried to storage; the pass runs while a hunt is watched");
         C(cast.Contains("PawnUtility.GetManhunterOnDamageChance(prey, hunter, 1f)"), "safe prey by the game's own reading, from up close");
         C(cast.Contains("drafter.FireAtWill") && cast.Contains("HostilityResponseMode.Attack"), "drafted with fire at will, undrafted with attack as their response");
         C(!Regex.IsMatch(math + cast + rom, @"(?i)""autocast""|\.autocast\s*=|autocasting\s*=") , "the mod's own auto-cast marks are never read or written");

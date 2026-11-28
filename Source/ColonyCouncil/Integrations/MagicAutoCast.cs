@@ -121,7 +121,9 @@ namespace ColonyCouncil
     /// <item>On a hunt: the prey's first cast. A damage spell they know that is ready, keeps 30% of their mana or stamina,
     /// reaches the prey in sight and has nobody else near the prey or in the line opens the hunt, once per prey; never a
     /// fire spell, and Shadow Strike (first when it may) only on prey the game counts as safe. The hunt job is put back to
-    /// follow the cast, and after it the hunt goes on: the prey again, or its body carried home.</item>
+    /// follow the cast, and after it the hunt is watched until the prey is finished and its body carried in: whenever the
+    /// hunter is free and not on it (Shadow Strike's draft undone empties their queue, a job taken up meanwhile), they are put
+    /// back on it, up to three times within the game's own hunt time.</item>
     /// <item>In a fight, drafted (with fire at will on, not while walking where they were sent) or not (fighting already,
     /// or with "attack" as their response to danger): the enemy they fight, else the nearest one attacking the colony that
     /// they see. The hardest-hitting spell
@@ -146,7 +148,7 @@ namespace ColonyCouncil
             public Job job;
             public string name;
             public int asked, overAt = -1;
-            public bool hunt, strike, wasDrafted, killIncapped;
+            public bool hunt, strike, wasDrafted;
             public JobDef before;
         }
 
@@ -158,6 +160,16 @@ namespace ColonyCouncil
         }
 
         private static readonly List<Cast> pending = new List<Cast>();
+
+        /// <summary>A hunt opened by a cast, watched after it until the prey is finished and carried in.</summary>
+        private sealed class HuntWatch
+        {
+            public Pawn hunter, prey;
+            public Map map;
+            public int from, restarts;
+        }
+
+        private static readonly List<HuntWatch> watches = new List<HuntWatch>();
         /// <summary>When each caster last cast on their own, by id (in memory: after a load they may cast at once).</summary>
         private static readonly Dictionary<int, int> lastCast = new Dictionary<int, int>();
         /// <summary>The prey that have had their opening cast, by id, and when (a day).</summary>
@@ -168,13 +180,14 @@ namespace ColonyCouncil
         public static void Reset()
         {
             pending.Clear();
+            watches.Clear();
             lastCast.Clear();
             opened.Clear();
             shown.Clear();
         }
 
-        /// <summary>A cast asked for is still followed.</summary>
-        public static bool Busy => pending.Count > 0;
+        /// <summary>A cast asked for, or a hunt after one, is still followed.</summary>
+        public static bool Busy => pending.Count > 0 || watches.Count > 0;
 
         private static bool Waiting(Pawn p) => pending.Any(c => c.caster == p);
 
@@ -182,6 +195,7 @@ namespace ColonyCouncil
         {
             // Followed even with the setting just turned off, so nobody is left in the draft Shadow Strike gave them.
             if (pending.Count > 0) Follow(now);
+            if (watches.Count > 0) WatchHunts(now);
             if (!On || !RomSpells.OwnReady || book.on.Count == 0) return;
             MagicAutoCastMath.Prune(opened, now);
             if (Sched.Every(now, Sched.DayTicks, Sched.RareMagicAutoCast))
@@ -497,9 +511,10 @@ namespace ColonyCouncil
         private static Job HuntAgain(Pawn prey, Job like)
         {
             var j = JobMaker.MakeJob(JobDefOf.Hunt, prey);
+            // The hunt finishes off what it has brought down (the game's own hunting work asks the same).
+            j.killIncappedTarget = true;
             if (like != null)
             {
-                j.killIncappedTarget = like.killIncappedTarget;
                 j.ignoreDesignations = like.ignoreDesignations;
                 j.playerForced = like.playerForced;
             }
@@ -530,8 +545,7 @@ namespace ColonyCouncil
             var c = new Cast
             {
                 caster = p, target = target, map = p.Map, job = job, name = k.held.def.defName, asked = now, hunt = hunt,
-                strike = k.spell.name == MagicAutoCastMath.ShadowStrike, wasDrafted = p.Drafted, before = cur?.def,
-                killIncapped = hunt && cur != null && cur.killIncappedTarget
+                strike = k.spell.name == MagicAutoCastMath.ShadowStrike, wasDrafted = p.Drafted, before = cur?.def
             };
             try
             {
@@ -583,7 +597,7 @@ namespace ColonyCouncil
                 try
                 {
                     if (c.strike) AfterStrike(c);
-                    if (c.hunt) HuntOn(c);
+                    if (c.hunt && c.target != null) watches.Add(new HuntWatch { hunter = p, prey = c.target, map = c.map, from = now });
                 }
                 catch (Exception e)
                 {
@@ -626,30 +640,78 @@ namespace ColonyCouncil
                 p.jobs.EndCurrentJob(JobCondition.InterruptForced);
         }
 
-        private static bool OnIt(Job j, Pawn prey) =>
-            j != null && j.def == JobDefOf.Hunt && (j.targetA.Thing == prey || prey.Corpse != null && j.targetA.Thing == prey.Corpse);
+        /// <summary>A job on this hunt: the hunt of the prey or of its body, or its body carried.</summary>
+        private static bool OnIt(Job j, Pawn prey, Corpse corpse) =>
+            j != null && (j.def == JobDefOf.Hunt && (j.targetA.Thing == prey || corpse != null && j.targetA.Thing == corpse)
+                          || corpse != null && (j.targetA.Thing == corpse || j.targetB.Thing == corpse));
 
         /// <summary>
-        /// The hunt goes on after its opening cast, as the game's own hunt would: the prey again while it is still marked for
-        /// hunting, or its body carried home (the game's hunt does that for a dead prey). Nothing if they are on it already.
+        /// The hunter may be put back on the hunt: up, undrafted, in their right mind, no cast of theirs waiting, and not at
+        /// something that comes first (fleeing, rescuing, tending, eating, sleeping, a turret, a fight, another hunt, an order).
         /// </summary>
-        private static void HuntOn(Cast c)
+        private static bool Free(Pawn p)
         {
-            var p = c.caster;
-            var prey = c.target;
-            if (prey == null || p.Drafted || p.Downed || p.InMentalState || !p.Spawned || p.Map != c.map) return;
-            if (OnIt(p.CurJob, prey) || p.jobs.jobQueue.Any(q => OnIt(q?.job, prey))) return;
+            if (p.Drafted || p.Downed || p.InMentalState || p.jobs == null || Waiting(p)) return false;
+            var j = p.CurJob;
+            if (j == null) return true;
+            return !j.playerForced && !Keeps(j.def) && j.def != JobDefOf.Hunt && j.def != JobDefOf.AttackMelee && j.def != JobDefOf.AttackStatic;
+        }
+
+        /// <summary>
+        /// The hunts opened by a cast, after it (<see cref="MagicAutoCastMath.NextHuntStep"/>): the hunter put back on the
+        /// prey while it lives and is marked, or set to carry its body to storage, whenever they are free and not on it.
+        /// </summary>
+        private static void WatchHunts(int now)
+        {
+            for (int i = watches.Count - 1; i >= 0; i--)
+            {
+                bool keep;
+                try
+                {
+                    keep = WatchOne(watches[i], now);
+                }
+                catch (Exception e)
+                {
+                    keep = false;
+                    CouncilLog.ErrorOnce("casting on their own: the hunt after the cast", e);
+                }
+                if (!keep) watches.RemoveAt(i);
+            }
+        }
+
+        private static bool WatchOne(HuntWatch w, int now)
+        {
+            var p = w.hunter;
+            var prey = w.prey;
+            if (p == null || prey == null || p.Dead || p.Destroyed || !p.Spawned || p.Map != w.map) return false;
             var corpse = prey.Dead ? prey.Corpse : null;
-            bool alive = !prey.Dead && prey.Spawned && prey.Map == p.Map && c.map.designationManager.DesignationOn(prey, DesignationDefOf.Hunt) != null;
-            bool body = corpse != null && corpse.Spawned && corpse.Map == p.Map;
-            if (!alive && !body) return;
-            var job = JobMaker.MakeJob(JobDefOf.Hunt, prey);
-            job.killIncappedTarget = c.killIncapped;
-            var cur = p.CurJob;
-            if (cur == null || cur.def.isIdle)
-                p.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true, null, JobTag.Misc, false, false, null, false, true, true);
-            else
-                p.jobs.jobQueue.EnqueueLast(job, JobTag.Misc);
+            bool bodyHere = corpse != null && corpse.Spawned && corpse.Map == w.map;
+            bool preyHere = !prey.Dead && prey.Spawned && prey.Map == w.map;
+            bool marked = preyHere && w.map.designationManager.DesignationOn(prey, DesignationDefOf.Hunt) != null;
+            bool onIt = OnIt(p.CurJob, prey, corpse) || p.jobs.jobQueue.Any(q => OnIt(q?.job, prey, corpse));
+            var step = MagicAutoCastMath.NextHuntStep(prey.Dead, preyHere, marked, bodyHere, bodyHere && corpse.IsInValidStorage(), onIt, Free(p), w.restarts, now - w.from);
+            Job job;
+            switch (step)
+            {
+                case MagicAutoCastMath.HuntStep.Wait:
+                    return true;
+                case MagicAutoCastMath.HuntStep.Hunt:
+                    job = JobMaker.MakeJob(JobDefOf.Hunt, prey);
+                    job.killIncappedTarget = true;
+                    if (!p.CanReserveAndReach(prey, PathEndMode.Touch, Danger.Deadly)) return false;
+                    break;
+                case MagicAutoCastMath.HuntStep.Carry:
+                    // Someone else already carrying it, or nowhere to store it: left to them, or to the haulers.
+                    if (!p.CanReserveAndReach(corpse, PathEndMode.ClosestTouch, Danger.Deadly)) return false;
+                    job = HaulAIUtility.HaulToStorageJob(p, corpse, false);
+                    if (job == null) return false;
+                    break;
+                default:
+                    return false;
+            }
+            p.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true, null, JobTag.Misc, false, false, null, false, true, true);
+            w.restarts++;
+            return true;
         }
 
         // ================= The button =================

@@ -31,6 +31,17 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.340.0</version>
+        <date>28 November 2026</date>
+        <title>The hunt finished after a spell</title>
+        <points>
+          <li>A colonist who opens a hunt with a spell now goes back to finish off the animal it brought down and carries the body in, instead of walking off to other work.</li>
+          <li>When the spell kills the animal outright, they carry its body to storage.</li>
+          <li>They are only taken back to it from ordinary work, never from eating, sleeping, tending, a fight or one of your orders.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.339.0</version>
         <date>28 November 2026</date>
         <title>Lights out like a lamp</title>

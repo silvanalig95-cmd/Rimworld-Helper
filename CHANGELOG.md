@@ -5,6 +5,14 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The hunt finished after a spell
+
+*28 November 2026, version 0.340.0*
+
+- A colonist who opens a hunt with a spell now goes back to finish off the animal it brought down and carries the body in, instead of walking off to other work.
+- When the spell kills the animal outright, they carry its body to storage.
+- They are only taken back to it from ordinary work, never from eating, sleeping, tending, a fight or one of your orders.
+
 ## Lights out like a lamp
 
 *28 November 2026, version 0.339.0*
