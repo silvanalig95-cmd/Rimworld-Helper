@@ -340,7 +340,7 @@ namespace ColonyCouncil
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => Session == null || Session.over);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOn(() => Shoot && (Target == null || !Target.Spawned));
             AddFinishAction(_ =>
             {
@@ -558,7 +558,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => job.targetA.IsValid && (Instrument == null || !Instrument.Spawned || Instrument.IsBurning()));
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             AddFinishAction(_ => Stop());
             yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             var play = ToilMaker.MakeToil("HomeQuestPlay");

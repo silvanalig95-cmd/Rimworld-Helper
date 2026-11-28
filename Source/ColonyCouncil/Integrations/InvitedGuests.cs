@@ -163,7 +163,7 @@ namespace ColonyCouncil
             try
             {
                 var map = l.Map;
-                bool danger = map?.dangerWatcher != null && map.dangerWatcher.DangerRating == StoryDanger.High;
+                bool danger = map?.dangerWatcher != null && MapFacts.DangerOf(map) == StoryDanger.High;
                 var lead = InvitedGuestsMath.Who(Staying(l), danger, indoors != null, duty != null && focus.IsValid);
                 if (lead != InvitedGuestsMath.Lead.Indoors) inside.Remove(l.loadID);
                 if (lead == InvitedGuestsMath.Lead.Hospitality)

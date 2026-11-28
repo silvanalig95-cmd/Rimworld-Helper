@@ -127,7 +127,7 @@ namespace ColonyCouncil
             int now = Find.TickManager.TicksGame;
             foreach (var map in Find.Maps)
             {
-                if (!map.IsPlayerHome || map.dangerWatcher?.DangerRating != StoryDanger.None) continue;
+                if (!map.IsPlayerHome || MapFacts.DangerOf(map) != StoryDanger.None) continue;
                 int hour = GenLocalDate.HourOfDay(map);
                 if (hour < SickCupMath.FromHour || hour >= SickCupMath.ToHour) continue;
                 if (lastOnMap.TryGetValue(map.uniqueID, out int last) && now >= last && now - last < SickCupMath.MapHoursBetween * GenDate.TicksPerHour) continue;
@@ -214,7 +214,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOnDespawnedOrNull(TargetIndex.B);
             this.FailOn(() => Sick == null || !SickCup.Sick(Sick));
             AddFinishAction(condition =>

@@ -126,7 +126,7 @@ namespace ColonyCouncil
 
         private static void Sleep(Pawn p, int now)
         {
-            if (p.DevelopmentalStage.Baby() || RestUtility.Awake(p) || !p.InBed() || p.Map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (p.DevelopmentalStage.Baby() || RestUtility.Awake(p) || !p.InBed() || MapFacts.DangerOf(p.Map) != StoryDanger.None) return;
             if (!HarmFiveMath.SmallHours(GenLocalDate.HourOfDay(p.Map))) return;
             shaken ??= HarmFour.Def("Council_Dream_Shaken");
             var h = shaken != null ? p.health.hediffSet.GetFirstHediffOfDef(shaken) : null;
@@ -234,7 +234,7 @@ namespace ColonyCouncil
 
         private static void Dusk(Pawn p, int now)
         {
-            if (HarmFour.Child(p) || !Together.Able(p) || !Together.FreeTime(p) || p.Map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (HarmFour.Child(p) || !Together.Able(p) || !Together.FreeTime(p) || MapFacts.DangerOf(p.Map) != StoryDanger.None) return;
             bool debug = debugDusk;
             if (!debug && !HarmFiveMath.Dusk(GenLocalDate.HourOfDay(p.Map))) return;
             int day = now / HarmMath.DayTicks;
@@ -336,7 +336,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             var go = Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             yield return go;
             var stand = ToilMaker.MakeToil("HarmWalkStand");

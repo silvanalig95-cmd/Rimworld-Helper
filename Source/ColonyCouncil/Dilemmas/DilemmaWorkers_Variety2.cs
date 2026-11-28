@@ -286,7 +286,7 @@ namespace ColonyCouncil
                 var weapon = StoredWeapons.For(ctx.map, ctx.thing, p);
                 if (weapon == null || !p.CanReach(weapon, PathEndMode.ClosestTouch, Danger.Some)) return;
                 var job = JobMaker.MakeJob(JobDefOf.Equip, weapon);
-                bool free = !p.Downed && !p.Drafted && p.Awake() && !p.InMentalState && !p.InBed() && ctx.map.dangerWatcher.DangerRating == StoryDanger.None;
+                bool free = !p.Downed && !p.Drafted && p.Awake() && !p.InMentalState && !p.InBed() && MapFacts.DangerOf(ctx.map) == StoryDanger.None;
                 if (free) p.jobs.TryTakeOrderedJob(job, JobTag.Misc, false);
                 else p.jobs.jobQueue.EnqueueLast(job, JobTag.Misc);
                 Tell.Message(NewsKind.Colony, Importance.Notable, ctx.map, "CC_DlmE_TakingUp".Translate(p.Named("PAWN"), weapon.LabelNoCount).Resolve(), new LookTargets(weapon), MessageTypeDefOf.NeutralEvent);

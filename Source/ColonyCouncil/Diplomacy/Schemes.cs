@@ -987,7 +987,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             if (IsLook)
             {
                 yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);

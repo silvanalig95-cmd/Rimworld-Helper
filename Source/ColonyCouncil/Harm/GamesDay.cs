@@ -279,7 +279,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => Race == null || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => Race == null || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             AddFinishAction(cond => GamesDay.Done(GamesDay.RaceOf(pawn), pawn));
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             var line = ToilMaker.MakeToil("GamesRaceLine");

@@ -48,7 +48,7 @@ namespace ColonyCouncil
             if (h == null || map == null || !HerdStory.On || !Homes.IsHome(map) || MapFacts.InVacuum(map)) return;
             int year = GenLocalDate.Year(map);
             var herd = AnimalFacts.Herd(map);
-            bool quiet = map.dangerWatcher == null || map.dangerWatcher.DangerRating == StoryDanger.None;
+            bool quiet = map.dangerWatcher == null || MapFacts.DangerOf(map) == StoryDanger.None;
             if (quiet && HerdStoryMath.CountDue(GenLocalDate.Season(map) == Season.Fall, year, h.countYear, herd.Count, GenLocalDate.HourOfDay(map)))
                 Start(h, map, false);
             if (h.askUntil >= 0) TryAsk(h, map);

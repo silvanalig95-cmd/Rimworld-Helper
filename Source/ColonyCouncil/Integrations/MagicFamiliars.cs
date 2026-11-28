@@ -356,7 +356,7 @@ namespace ColonyCouncil
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => !MagicFamiliars.On || Animal == null || Animal.Dead || Animal.Downed || Animal.InMentalState || !MagicFamiliars.Bindable(Animal, pawn)
-                              || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+                              || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             var sit = ToilMaker.MakeToil("BindFamiliar");
             sit.initAction = () => MagicFamiliars.BindingBegins(pawn, Animal, job.count);

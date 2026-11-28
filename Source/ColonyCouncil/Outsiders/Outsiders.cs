@@ -262,7 +262,7 @@ namespace ColonyCouncil
             if (x.Downed) return Why("Downed");
             if (!x.Awake()) return Why("Asleep");
             if (x.InMentalState) return Why("Upset");
-            if (x.Map.dangerWatcher.DangerRating != StoryDanger.None) return Why("Danger");
+            if (MapFacts.DangerOf(x.Map) != StoryDanger.None) return Why("Danger");
             if (Leaving(x)) return Why("Leaving");
             if (TradingNow(x)) return Why("Trading");
             if (x.carryTracker?.CarriedThing != null) return Why("HandsFull");
@@ -773,7 +773,7 @@ namespace ColonyCouncil
             var asked = ColonyState.Several && f.by != null && !f.by.Dead && People.StillOurs(f.by) ? Homes.Of(f.by) : null;
             foreach (var map in Find.Maps.Where(m => m.IsPlayerHome && (asked == null || m == asked)))
             {
-                if (map.dangerWatcher.DangerRating != StoryDanger.None) continue;
+                if (MapFacts.DangerOf(map) != StoryDanger.None) continue;
                 var people = map.mapPawns.AllPawnsSpawned.Where(p => p.Faction == f.faction && IsOutsider(p) && !p.DevelopmentalStage.Juvenile() && p.jobs != null
                                                                      && p.Spawned && Busy(p, null, OutsiderAct.Bring) == null && p.GetLord() != null && !Leaving(p)).ToList();
                 if (people.Count == 0) continue;

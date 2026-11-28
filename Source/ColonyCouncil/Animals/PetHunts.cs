@@ -147,7 +147,7 @@ namespace ColonyCouncil
             s.health = a.health?.summaryHealth?.SummaryHealthPercent ?? 0f;
             s.meleeAttack = a.meleeVerbs?.TryGetMeleeVerb(null) != null;
             s.canMove = a.health?.capacities != null && a.health.capacities.CapableOf(PawnCapacityDefOf.Moving);
-            s.danger = a.Map.dangerWatcher.DangerRating != StoryDanger.None;
+            s.danger = MapFacts.DangerOf(a.Map) != StoryDanger.None;
             return s;
         }
 
@@ -340,7 +340,7 @@ namespace ColonyCouncil
             int now = Now;
             foreach (var map in Find.Maps)
             {
-                if (map == null || !map.IsPlayerHome || map.dangerWatcher.DangerRating != StoryDanger.None) continue;
+                if (map == null || !map.IsPlayerHome || MapFacts.DangerOf(map) != StoryDanger.None) continue;
                 int sent = 0;
                 foreach (var a in map.mapPawns.SpawnedColonyAnimals.InRandomOrder().ToList())
                 {
@@ -441,7 +441,7 @@ namespace ColonyCouncil
         private static bool OtherDanger(Pawn a, Pawn prey)
         {
             var map = a.Map;
-            if (map == null || map.dangerWatcher.DangerRating == StoryDanger.None) return false;
+            if (map == null || MapFacts.DangerOf(map) == StoryDanger.None) return false;
             foreach (var t in map.attackTargetsCache.TargetsHostileToColony)
                 if (t?.Thing != null && t.Thing != prey && GenHostility.IsActiveThreatToPlayer(t))
                     return true;
@@ -737,7 +737,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => pawn.Downed || pawn.InMentalState || pawn.Drafted);
-            this.FailOn(() => pawn.Map != null && pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map != null && MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             AddFinishAction(delegate { pawn.Map?.attackTargetsCache.UpdateTarget(pawn); });
             var takeUp = ToilMaker.MakeToil("PetBringsKill_Body");
             takeUp.initAction = () =>

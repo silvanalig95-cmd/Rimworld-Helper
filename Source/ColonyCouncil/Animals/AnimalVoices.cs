@@ -265,7 +265,7 @@ namespace ColonyCouncil
                 var speakers = Speakers(map);
                 if (speakers.Count == 0) continue;
                 WarnOf(map, speakers, false);
-                if (map.dangerWatcher.DangerRating != StoryDanger.None) continue;
+                if (MapFacts.DangerOf(map) != StoryDanger.None) continue;
                 if (!VisualTouches.InView(out var viewMap, out var view) || viewMap != map) continue;
                 foreach (var (a, hearer, gift) in speakers.InRandomOrder())
                 {

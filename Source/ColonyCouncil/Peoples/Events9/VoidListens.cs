@@ -137,7 +137,7 @@ namespace ColonyCouncil
                 return false;
             }
             // Pulled away (a fight, a meal): back to it.
-            if (!v.map.dangerWatcher.DangerRating.Equals(StoryDanger.None)) return true;
+            if (!MapFacts.DangerOf(v.map).Equals(StoryDanger.None)) return true;
             if (sit) PeopleEvents9.Send(x, job, v.a, PeopleEvents9Math.VoidSitTicks / 2);
             return true;
         }

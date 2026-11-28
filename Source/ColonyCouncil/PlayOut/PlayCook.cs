@@ -67,7 +67,7 @@ namespace ColonyCouncil
             }
             var cook = p.cook != null && (CanCook(p.cook, p.map) || Outsider(p, p.cook)) ? p.cook : ChooseCook(p);
             bool free = cook != null && (Outsider(p, cook) ? OutsiderFree(cook) : PlayGroups.Free(t, p, cook));
-            if (free && p.map.dangerWatcher.DangerRating == StoryDanger.None && Start(p, cook, now))
+            if (free && MapFacts.DangerOf(p.map) == StoryDanger.None && Start(p, cook, now))
             {
                 p.waitReason = "CC_Play_Why_Cooking".Translate(cook.Named("PAWN")).Resolve();
                 return true;

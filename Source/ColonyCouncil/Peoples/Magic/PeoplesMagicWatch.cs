@@ -258,7 +258,7 @@ namespace ColonyCouncil
             bool hostile = f == null || x.HostileTo(Faction.OfPlayer);
             bool allied = f != null && f.PlayerRelationKind == FactionRelationKind.Ally;
             float mood = x.needs?.mood?.CurLevelPercentage ?? float.NaN;
-            bool danger = map.dangerWatcher.DangerRating != StoryDanger.None;
+            bool danger = MapFacts.DangerOf(map) != StoryDanger.None;
             bool unable = !Together.Able(x) || x.IsPrisoner || x.IsSlave || x.CurJob != null && x.CurJob.playerForced || x.CurJobDef == JobDefOf.Ingest || OutsiderTalk.Busy(x);
             bool done = book != null && book.cast.Contains(x.thingIDNumber);
             bool leaving = Leaving(x);

@@ -224,7 +224,7 @@ namespace ColonyCouncil
                 return false;
             }
             // Not into a fight: the caravan waits on the road a while.
-            if (map.dangerWatcher.DangerRating != StoryDanger.None && now < rec.due + 2 * GenDate.TicksPerDay) return true;
+            if (MapFacts.DangerOf(map) != StoryDanger.None && now < rec.due + 2 * GenDate.TicksPerDay) return true;
             Fetch(rec, map, v.incident);
             return false;
         }

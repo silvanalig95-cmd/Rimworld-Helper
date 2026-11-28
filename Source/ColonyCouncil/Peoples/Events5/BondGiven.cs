@@ -116,7 +116,7 @@ namespace ColonyCouncil
 
         protected override bool CanHappen(Map map, HappeningExtension ext)
         {
-            if (PeoplesD.Friendly(PeoplesMath.Tamers) == null || !PeopleEventsBook.GiftOpen || map.dangerWatcher.DangerRating != StoryDanger.None) return false;
+            if (PeoplesD.Friendly(PeoplesMath.Tamers) == null || !PeopleEventsBook.GiftOpen || MapFacts.DangerOf(map) != StoryDanger.None) return false;
             var hand = BondGiven.Hand(map);
             return hand != null && BondGiven.Beast(map, hand) != null;
         }

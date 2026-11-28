@@ -370,7 +370,7 @@ namespace ColonyCouncil
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => Bout == null && CurToilIndex < 3);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             AddFinishAction(cond =>
             {
                 var b = DrillBouts.Of(pawn);

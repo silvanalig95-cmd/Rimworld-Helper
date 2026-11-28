@@ -101,7 +101,7 @@ namespace ColonyCouncil
             {
                 var map = Map;
                 if (map == null || OfficeTracker.WithElectionOn(map)?.election == null) return true;
-                if (map.dangerWatcher.DangerRating != StoryDanger.None || !GatheringsUtility.AcceptableGameConditionsToContinueGathering(map)) return true;
+                if (MapFacts.DangerOf(map) != StoryDanger.None || !GatheringsUtility.AcceptableGameConditionsToContinueGathering(map)) return true;
                 return lord != null && lord.ownedPawns.Count == 0 && lord.ticksInToil > GenDate.TicksPerHour;
             }
             catch (System.Exception e)
@@ -172,7 +172,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None || !Open(pawn));
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None || !Open(pawn));
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);
             var mark = Toils_General.Wait(150, TargetIndex.A);
             mark.WithProgressBarToilDelay(TargetIndex.A);

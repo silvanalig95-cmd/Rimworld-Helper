@@ -486,7 +486,7 @@ namespace ColonyCouncil
             if (!pawn.IsColonist || pawn.DevelopmentalStage.Juvenile() || pawn.WorkTagIsDisabled(WorkTags.Violent)) return null;
             var melee = pawn.skills?.GetSkill(SkillDefOf.Melee);
             if (melee == null || melee.TotallyDisabled) return null;
-            if (pawn.health.hediffSet.PainTotal > 0.1f || HealthAIUtility.ShouldSeekMedicalRest(pawn) || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None) return null;
+            if (pawn.health.hediffSet.PainTotal > 0.1f || HealthAIUtility.ShouldSeekMedicalRest(pawn) || MapFacts.DangerOf(pawn.Map) != StoryDanger.None) return null;
             var mon = PokeWorldTypes.SparPartner(pawn);
             if (mon == null) return null;
             var job = JobMaker.MakeJob(PokeWorldTypes.SparJob, mon);
@@ -516,7 +516,7 @@ namespace ColonyCouncil
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => Mon == null || Mon.Dead || Mon.Downed || Mon.InMentalState || Mon.Faction != Faction.OfPlayer || !PokeWorldTypes.PartOn(PokemonPower.Spar)
-                              || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+                              || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             var spar = ToilMaker.MakeToil("PokemonSpar");
             spar.initAction = () => PokeWorldTypes.SparBegins(pawn, Mon, job.count);

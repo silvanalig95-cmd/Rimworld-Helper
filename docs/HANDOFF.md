@@ -1022,6 +1022,26 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Done (28 November 2026, 0.343.0; the player, with a screenshot of Yun at "Strain: Near breaking 100" and the day off
+  "not while in danger", and the save Eastern_Menistan_3: "are there no strain breaks anymore? i feel like this pawn has
+  been at max strain for a while now", and "could you please just increase the general event density of the game (all
+  storytellers) by a little bit?").** Found in the save: three of Odyssey's wasp drones (`Drone_Wasp`, AncientsHostile)
+  wandering 16 to 21 cells outside the home area and 33 from the colonists for eleven days (never attacked, last engaged
+  on arrival), so the game's active-threat test held the map in danger all along: no worn-out episode, no day off, and
+  every quiet thing of Rimfolk's waiting. `Lean/MapFacts.cs`: `Threat` is the game's active threats less those that keep
+  away (no lord, no mental state, no enemy target, no job on one of the colony's, no attack or engagement in the last hour
+  by `MapFactsMath.Quiet`, none of the colony's pawns within 15 cells); `ThreatWhat` names the first; `DangerOf(map)` is
+  the game's rating with low read as none when `Threat` is false (high kept), and all 152 readings of
+  `dangerWatcher.DangerRating` go through it; eight peaceful direct calls of `AnyHostileActiveThreatToPlayer` now read
+  `MapFacts.ThreatOn` (vendetta's ransom, the gods' deeds, a saint's death, raid prayers, weapon asks, the road mission,
+  a foe's death after a fight, guests' help); kept on the game's: landing, the region lens, the raiders' camp, the thief's
+  trail. Event density: `Story/StoryPace.cs` reads every StorytellerDef's parts once and scales them by `eventDensity`
+  (1.25 by default) and `threatDensity` (1 by default), put back with the settings: `mtbDays` (divided), `numIncidentsRange`
+  and `baseIncidentsPerYear` (multiplied), the threats generator's cycle, and a pool storyteller's (Randy's) days between
+  draws and category weights (`StoryPaceMath.MixedMtb`, `MixedWeight`) so its everyday draws and threats come as asked; a
+  part is a threat by ThreatBig or ThreatSmall (its own or its event's), Rimfolk's ways' named happenings, quests, visits
+  and omens count as everyday. Diseases, ship parts and the intro are left. Not seen in the game: the strain break once
+  the drones are left out, the storyteller's pace. Tests: DangerAndPaceTests.
 - **Done (28 November 2026, 0.342.0; the player, with a rainy screenshot at the colony's west wall: "the transition from
   roofs should be smoothed out quite a bit further, over a longer length"): Dynamic Atmosphere's sky fades over a longer
   length at a roof.** `Integrations/SkyIndoorsMath.cs`: the fade from half a cell under a roof's edge to 3.5 cells out

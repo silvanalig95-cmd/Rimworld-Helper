@@ -444,7 +444,7 @@ namespace ColonyCouncil
             if (p.Faction == null || p.Faction.IsPlayer || p.HostileTo(Faction.OfPlayer)) return "not a visitor at peace";
             if (p.IsPrisoner || p.IsSlave || p.IsQuestLodger() || QuestUtility.IsReservedByQuestOrQuestBeingGenerated(p)) return "held, or a quest's";
             if (p.Downed || !p.Awake() || p.Drafted || p.InMentalState || !(p.health?.capacities?.CapableOf(PawnCapacityDefOf.Moving) ?? false)) return "not up and about";
-            if (map.dangerWatcher.DangerRating != StoryDanger.None || MapFacts.ThreatOn(map)) return "danger on the map";
+            if (MapFacts.DangerOf(map) != StoryDanger.None || MapFacts.ThreatOn(map)) return "danger on the map";
             lord = p.GetLord();
             g = GroupOf(p, lord);
             if (g == IdleGroup.None) return "not of a group whose idle hours this fills (" + (lord?.LordJob?.GetType().Name ?? "no group") + ")";
@@ -468,7 +468,7 @@ namespace ColonyCouncil
             var lord = p.GetLord();
             var g = GroupOf(p, lord);
             if (g == IdleGroup.None || !AtStay(p, lord, g) || Outsiders.Leaving(p)) return false;
-            if (p.Map.dangerWatcher.DangerRating != StoryDanger.None) return false;
+            if (MapFacts.DangerOf(p.Map) != StoryDanger.None) return false;
             if (d != IdleDoing.Snack && (p.needs?.food?.CurCategory ?? HungerCategory.Fed) >= HungerCategory.UrgentlyHungry) return false;
             if (d != IdleDoing.Nap && d != IdleDoing.Sleep && (p.needs?.rest?.CurCategory ?? RestCategory.Rested) >= RestCategory.VeryTired) return false;
             if (d == IdleDoing.Shelter && !Raining(p.Map)) return false;

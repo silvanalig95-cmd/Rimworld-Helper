@@ -298,7 +298,7 @@ namespace ColonyCouncil
             return duty != null && duty.defName.StartsWith("ExitMap");
         }
 
-        private static bool Danger(Map map) => map.dangerWatcher.DangerRating != StoryDanger.None;
+        private static bool Danger(Map map) => MapFacts.DangerOf(map) != StoryDanger.None;
 
         /// <summary>One of this file's working jobs.</summary>
         public static bool Working(JobDef d) =>

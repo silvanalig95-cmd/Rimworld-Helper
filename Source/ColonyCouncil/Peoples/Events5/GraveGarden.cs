@@ -172,7 +172,7 @@ namespace ColonyCouncil
                 Finish(v, r, sextons);
                 return false;
             }
-            if (!PeopleEvents5Math.WorkHour(GenLocalDate.HourOfDay(v.map)) || v.map.dangerWatcher.DangerRating != StoryDanger.None) return true;
+            if (!PeopleEvents5Math.WorkHour(GenLocalDate.HourOfDay(v.map)) || MapFacts.DangerOf(v.map) != StoryDanger.None) return true;
             // Their last day (or the work done but the post): the post comes before anything left.
             bool postNow = !r.Stands && (!r.whole || !stonesLeft && !rosesLeft || v.until - now < 18 * GenDate.TicksPerHour);
             var taken = new HashSet<IntVec3>(sextons.Where(Working).SelectMany(p => (p.CurJob.targetQueueA ?? new List<LocalTargetInfo>()).Select(q => q.Cell).Prepend(p.CurJob.targetA.Cell)));

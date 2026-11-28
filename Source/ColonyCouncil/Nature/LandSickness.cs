@@ -401,7 +401,7 @@ namespace ColonyCouncil
             }
             var job = BurnJob;
             int hour = GenLocalDate.HourOfDay(map);
-            if (job == null || hour < 7 || hour > 17 || map.weatherManager.RainRate > 0.05f || (map.dangerWatcher?.DangerRating ?? StoryDanger.None) != StoryDanger.None) return;
+            if (job == null || hour < 7 || hour > 17 || map.weatherManager.RainRate > 0.05f || MapFacts.DangerOf(map) != StoryDanger.None) return;
             var pawns = map.mapPawns.FreeColonistsSpawned;
             if (pawns.Any(p => p.CurJobDef == job)) return;
             var target = BurnSpot(map);

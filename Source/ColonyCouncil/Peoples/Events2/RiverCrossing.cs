@@ -261,7 +261,7 @@ namespace ColonyCouncil
                 Finish(v);
                 return false;
             }
-            if (map.dangerWatcher.DangerRating != StoryDanger.None) return true;
+            if (MapFacts.DangerOf(map) != StoryDanger.None) return true;
             foreach (var p in boatmen)
                 if (p.CurJobDef != LayJob)
                     Next(v, p);

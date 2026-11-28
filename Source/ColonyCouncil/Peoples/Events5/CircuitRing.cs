@@ -284,7 +284,7 @@ namespace ColonyCouncil
                 st.day = day;
                 st.today = 0;
             }
-            if (!c.Settled || !PeopleEvents5Math.BoutHour(hour) || c.map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (!c.Settled || !PeopleEvents5Math.BoutHour(hour) || MapFacts.DangerOf(c.map) != StoryDanger.None) return;
             CircuitRing.Afternoon(c, st);
         }
 
@@ -325,7 +325,7 @@ namespace ColonyCouncil
     {
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
             CircuitRing.Kind != null && CampTracker.Enabled && CampTracker.RoomFor(map) && PeoplesD.Friendly(PeoplesMath.Tamers) != null && CircuitRing.On(map) == null
-            && CircuitRing.Fair() != null && map.dangerWatcher.DangerRating == StoryDanger.None && Colonists(map).Count > 0;
+            && CircuitRing.Fair() != null && MapFacts.DangerOf(map) == StoryDanger.None && Colonists(map).Count > 0;
 
         protected override bool Cast(HappeningContext ctx, HappeningExtension ext)
         {

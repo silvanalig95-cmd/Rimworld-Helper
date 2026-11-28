@@ -433,7 +433,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => !PawnGods.On || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            this.FailOn(() => !PawnGods.On || pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             if (job.targetA.HasThing)
             {
                 this.FailOnDespawnedOrNull(TargetIndex.A);

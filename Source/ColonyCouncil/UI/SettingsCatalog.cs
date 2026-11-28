@@ -258,6 +258,9 @@ namespace ColonyCouncil
             Slider("outsiderChatterFrequency", "CC_Settings_OutsiderChatterFrequency", "CC_SetNote_OutsiderChatterFrequency", 0.25f, 3f, 0.25f, "%",
                 "outsiderTalk,outsiderChatter");
             Section("CC_SetSec_WorldPace");
+            // Every storyteller's pace (Story/StoryPace.cs): the everyday events and the threats, each a factor on the game's own timing.
+            Slider("eventDensity", "CC_Settings_EventDensity", "CC_SetNote_EventDensity", StoryPaceMath.Min, StoryPaceMath.Max, 0.05f, "%");
+            Slider("threatDensity", "CC_Settings_ThreatDensity", "CC_SetNote_ThreatDensity", StoryPaceMath.Min, StoryPaceMath.Max, 0.05f, "%");
             Slider("encounterFrequency", "CC_Settings_FreqEncounters", "CC_SetNote_FreqEncounters", 0.25f, 3f, 0.25f, "%");
             Slider("storytellerEventWeight", "CC_Settings_StorytellerEventWeight", "CC_SetNote_StorytellerEventWeight", 0.25f, 2f, 0.05f, "%",
                 "worldEvents,eventsFromStoryteller");
@@ -1054,6 +1057,8 @@ namespace ColonyCouncil
                 V("gatheringsAWeek", "1"), V("daysBetweenWishes", "4"), V("maxOpenWishes", "3"), V("daysBetweenDilemmas", "15"), V("daysBetweenMeetings", "20"),
                 V("momentFrequency", "0.75"), V("socialEventFrequency", "0.5"), V("dreamFrequency", "0.5"), V("arcFrequency", "Rare"),
                 V("outsiderChatterFrequency", "0.5"), V("encounterFrequency", "0.5"), V("storytellerEventWeight", "0.5"), V("ownTimerShare", "0"),
+                // Every storyteller's own pace as the game has it (Story/StoryPace.cs).
+                V("eventDensity", "1"), V("threatDensity", "1"),
                 V("daysBetweenWorldEvents", "8"), V("daysBetweenWorldSituations", "75"), V("remoteTravellers", "0.5"), V("raidersCamps", "0.5"),
                 V("theirSchemes", "0.5"), V("newPeoples", "0.5"), V("animalMoments", "0.5"), V("packAlphas", "0.5"), V("beastNemeses", "0.5"), V("regionLegends", "0.5"), V("greatHerds", "0.5"),
                 // How hard.
@@ -1082,6 +1087,8 @@ namespace ColonyCouncil
                 V("gatheringsAWeek", "3"), V("daysBetweenDilemmas", "5"),
                 V("momentFrequency", "1.5"), V("socialEventFrequency", "1.5"), V("dreamFrequency", "1.5"), V("arcFrequency", "Frequent"),
                 V("daysBetweenPersonalTouches", "4"), V("outsiderChatterFrequency", "1.5"), V("encounterFrequency", "1.5"), V("storytellerEventWeight", "1.5"),
+                // Every storyteller's everyday events half again as often, its threats as the game has them (Story/StoryPace.cs).
+                V("eventDensity", "1.5"), V("threatDensity", "1"),
                 // More of Rimfolk's events besides the storyteller's, and more of the quests at home, where its stories play out.
                 V("ownTimerShare", "0.5"), V("awayQuestShare", "0.35"),
                 V("daysBetweenWorldEvents", "3"), V("daysBetweenWorldSituations", "30"), V("remoteTravellers", "1.5"), V("raidersCamps", "1.25"),

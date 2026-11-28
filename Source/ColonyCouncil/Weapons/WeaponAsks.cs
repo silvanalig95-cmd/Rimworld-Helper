@@ -45,7 +45,7 @@ namespace ColonyCouncil
             var map = p.Map;
             if (!Homes.IsHome(map) || !map.areaManager.Home[p.Position]) return false;
             if (talk && (p.health?.capacities == null || !p.health.capacities.CapableOf(PawnCapacityDefOf.Talking))) return false;
-            return p.mindState?.enemyTarget == null && !GenHostility.AnyHostileActiveThreatToPlayer(map) && !PawnUtility.EnemiesAreNearby(p, 9, true);
+            return p.mindState?.enemyTarget == null && !MapFacts.ThreatOn(map) && !PawnUtility.EnemiesAreNearby(p, 9, true);
         }
 
         /// <summary>In their free time at home and safe: <see cref="Safe"/>, and at recreation or idle.</summary>

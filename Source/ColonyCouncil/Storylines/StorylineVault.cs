@@ -638,7 +638,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell);
             var work = ToilMaker.MakeToil("StorylineBenchWork");
             work.defaultCompleteMode = ToilCompleteMode.Delay;

@@ -96,7 +96,7 @@ namespace ColonyCouncil
         public static void Leftovers(GuestFeast p, Map map)
         {
             var job = KeepOutDefOf.Rimfolk_BringOutToKeep;
-            if (map == null || job == null || map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (map == null || job == null || MapFacts.DangerOf(map) != StoryDanger.None) return;
             var hard = p.guests.Where(g => g.ate && g.state == GuestState.Here && g.pawn != null && g.pawn.Spawned && g.pawn.Map == map && YearOf(g, out _) == TownYear.Hard).ToList();
             if (hard.Count == 0) return;
             // Plain meals that keep a day on the road, the plainest first: never the colony's fine dishes.

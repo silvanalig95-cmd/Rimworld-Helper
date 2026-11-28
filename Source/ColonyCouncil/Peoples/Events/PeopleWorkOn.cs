@@ -163,7 +163,7 @@ namespace ColonyCouncil
             }
             if (v.x.CurJobDef == job) return true;
             // Pulled away (a fight, a load): sent again, a few times.
-            if (v.map.dangerWatcher.DangerRating != StoryDanger.None) return true;
+            if (MapFacts.DangerOf(v.map) != StoryDanger.None) return true;
             // Each send is marked once in the order's touched list (the worker again), so the count survives a save.
             if (v.touched.Count >= Sends)
             {

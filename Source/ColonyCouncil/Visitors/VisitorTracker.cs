@@ -243,7 +243,7 @@ namespace ColonyCouncil
                 Gone(t, t.faction.HostileTo(Faction.OfPlayer) ? VisitEnd.Hostile : VisitEnd.Harmed);
                 return;
             }
-            if (t.map.dangerWatcher.DangerRating != StoryDanger.None || MapFacts.ThreatOn(t.map))
+            if (MapFacts.DangerOf(t.map) != StoryDanger.None || MapFacts.ThreatOn(t.map))
             {
                 Leave(t, VisitEnd.Danger, true);
                 return;

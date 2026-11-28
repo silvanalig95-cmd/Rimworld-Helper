@@ -118,7 +118,7 @@ namespace ColonyCouncil
                 if (rolled.TryGetValue(p.thingIDNumber, out int d) && d == day) continue;
                 int hour = GenLocalDate.HourOfDay(p.Map);
                 if (hour < 7 || hour > 21 || !p.Awake() || p.Downed || p.Drafted || p.InMentalState) continue;
-                if (p.Map.dangerWatcher != null && p.Map.dangerWatcher.DangerRating != StoryDanger.None) continue;
+                if (p.Map.dangerWatcher != null && MapFacts.DangerOf(p.Map) != StoryDanger.None) continue;
                 rolled[p.thingIDNumber] = day;
                 if (!tracker.Rested(p, Cooldown, GoodLifeMath.TroubleGapDays)) continue;
                 if (!Rand.Chance(GoodLifeMath.TroubleChance(tracker.ContentDays(p)))) continue;

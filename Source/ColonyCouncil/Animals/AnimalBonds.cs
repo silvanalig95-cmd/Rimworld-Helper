@@ -129,7 +129,7 @@ namespace ColonyCouncil
                     {
                         if (hour >= 22 || hour <= 4) Nights(book, animals, NightOf(map, hour));
                         if (hour >= 19 && hour <= 23) BedDown(book, animals);
-                        bool calm = map.dangerWatcher.DangerRating == StoryDanger.None;
+                        bool calm = MapFacts.DangerOf(map) == StoryDanger.None;
                         if (hour >= 6 && hour <= 19 && calm)
                         {
                             Day(book, companions);
@@ -138,7 +138,7 @@ namespace ColonyCouncil
                         }
                     }
                 }
-                if (map.dangerWatcher.DangerRating == StoryDanger.None) Meetings(book, map, false);
+                if (MapFacts.DangerOf(map) == StoryDanger.None) Meetings(book, map, false);
             }
         }
 

@@ -458,7 +458,7 @@ namespace ColonyCouncil
                 string why = NotReady(a, map, true);
                 if (why != null) list.Add(why.Translate(a?.LabelShort ?? "?").Resolve());
             }
-            if (map != null && (map.dangerWatcher.DangerRating != StoryDanger.None || MapFacts.ThreatOn(map))) list.Add("CC_Journey_NR_Danger".Translate().Resolve());
+            if (map != null && (MapFacts.DangerOf(map) != StoryDanger.None || MapFacts.ThreatOn(map))) list.Add("CC_Journey_NR_Danger".Translate().Resolve());
             return list;
         }
 

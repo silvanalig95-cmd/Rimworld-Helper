@@ -386,7 +386,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => Other == null || Other.Dead || Other.Downed || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => Other == null || Other.Dead || Other.Downed || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             var bout = ToilMaker.MakeToil("PEvBout");
             bout.initAction = () =>

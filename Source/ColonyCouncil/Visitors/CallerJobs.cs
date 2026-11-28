@@ -55,7 +55,7 @@ namespace ColonyCouncil
             }
         }
 
-        public static bool Danger(Pawn p) => p.Map == null || p.Map.dangerWatcher.DangerRating != StoryDanger.None;
+        public static bool Danger(Pawn p) => p.Map == null || MapFacts.DangerOf(p.Map) != StoryDanger.None;
     }
 
     /// <summary>The collector before a piece of the colony's art: to a place in front of it (A), and a while there looking at it (B).</summary>

@@ -423,7 +423,7 @@ namespace ColonyCouncil
                 int day = Day(map);
                 if (!debug && dareDay.TryGetValue(g.id, out int dd) && dd == day) continue;
                 dareDay[g.id] = day;
-                if (map.dangerWatcher.DangerRating != StoryDanger.None) continue;
+                if (MapFacts.DangerOf(map) != StoryDanger.None) continue;
                 if (!debug && Rand.ValueSeeded(g.id * 977 + day * 13) >= HarmSixMath.DareChance) continue;
                 var egger = g.Holder(GroupRole.Firebrand) is Pawn fb && free.Contains(fb) ? fb : free[0];
                 var dared = free.FirstOrDefault(p => p != egger && Together.Can(egger, p));

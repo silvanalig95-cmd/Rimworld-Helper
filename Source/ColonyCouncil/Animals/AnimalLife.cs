@@ -190,7 +190,7 @@ namespace ColonyCouncil
             if (!VisualTouches.On || !Speech.On) return;
             var vt = VisualTouches.Instance;
             if (vt == null || !VisualTouches.InView(out var map, out var view) || !map.IsPlayerHome) return;
-            if (map.dangerWatcher.DangerRating != StoryDanger.None || !Rand.Chance(0.5f)) return;
+            if (MapFacts.DangerOf(map) != StoryDanger.None || !Rand.Chance(0.5f)) return;
             int now = Find.TickManager.TicksGame;
             if (Rand.Chance(0.6f) ? TalkToAnimal(vt, map, view, now) || Follow(vt, map, view, now) : Follow(vt, map, view, now) || TalkToAnimal(vt, map, view, now)) return;
         }

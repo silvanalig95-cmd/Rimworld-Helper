@@ -520,7 +520,7 @@ namespace ColonyCouncil
             {
                 var map = Map;
                 if (map == null) return true;
-                if (map.dangerWatcher.DangerRating != StoryDanger.None || !GatheringsUtility.AcceptableGameConditionsToContinueGathering(map)) return true;
+                if (MapFacts.DangerOf(map) != StoryDanger.None || !GatheringsUtility.AcceptableGameConditionsToContinueGathering(map)) return true;
                 if (ChairCanGoOn(organizer)) return false;
                 return !HandOverChair();
             }

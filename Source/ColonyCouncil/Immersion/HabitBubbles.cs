@@ -142,7 +142,7 @@ namespace ColonyCouncil
             if (s == null || !s.quirks || !s.smallHabits || !Speech.On || Current.Game == null) return;
             var quirks = CouncilGameComponent.Instance?.quirks?.quirks;
             if (quirks == null || quirks.Count == 0) return;
-            if (!VisualTouches.InView(out var map, out var view) || map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (!VisualTouches.InView(out var map, out var view) || MapFacts.DangerOf(map) != StoryDanger.None) return;
             int now = Find.TickManager.TicksGame;
             int hour = GenLocalDate.HourOfDay(map);
             int count = quirks.Count;

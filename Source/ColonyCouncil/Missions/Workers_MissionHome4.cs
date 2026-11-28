@@ -690,7 +690,7 @@ namespace ColonyCouncil
             bool started = false;
             try
             {
-                if (party?.Worker != null && map.dangerWatcher.DangerRating == StoryDanger.None)
+                if (party?.Worker != null && MapFacts.DangerOf(map) == StoryDanger.None)
                 {
                     var before = map.lordManager.lords.ToList();
                     if (org != null ? party.Worker.CanExecute(map, org) && party.Worker.TryExecute(map, org) : party.Worker.CanExecute(map) && party.Worker.TryExecute(map))

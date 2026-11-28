@@ -697,7 +697,7 @@ namespace ColonyCouncil
         public static ThingDef CasketDef => DefDatabase<ThingDef>.GetNamedSilentFail("CryptosleepCasket");
 
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
-            PeoplesFMath.ShuttleAge((int)Ages.Ours) && map.IsPlayerHome && !MapFacts.InVacuum(map) && map.dangerWatcher.DangerRating == StoryDanger.None
+            PeoplesFMath.ShuttleAge((int)Ages.Ours) && map.IsPlayerHome && !MapFacts.InVacuum(map) && MapFacts.DangerOf(map) == StoryDanger.None
             && Arrivals.Friendly(f => Theirs(f) && !NeutralGroupIncidentUtility.AnyBlockingHostileLord(map, f)) != null && Colonists(map).Count > 0;
 
         protected override bool Cast(HappeningContext ctx, HappeningExtension ext)

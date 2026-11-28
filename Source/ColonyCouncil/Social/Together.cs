@@ -307,7 +307,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOn(() => !Together.Able(Other));
             this.FailOn(() => !arrived && started >= 0 && Find.TickManager.TicksGame - started > TogetherMath.WalkTicks);
             var go = Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);

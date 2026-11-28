@@ -207,7 +207,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             AddFinishAction(_ =>
             {
                 try

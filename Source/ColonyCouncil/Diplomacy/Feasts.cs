@@ -988,7 +988,7 @@ namespace ColonyCouncil
             if (FeastContests.InContest(p)) return false;
             var d = p.CurJobDef;
             if (d == JobDefOf.Ingest || d == FeastDefOf.Rimfolk_FeastRun || d == FeastDefOf.Rimfolk_FeastShoot || d == JobDefOf.Hunt || d == OutsiderDefOf.Council_OutsiderBout) return false;
-            return PlayOuts.Interruptible(p) && p.Map.dangerWatcher.DangerRating != StoryDanger.High;
+            return PlayOuts.Interruptible(p) && MapFacts.DangerOf(p.Map) != StoryDanger.High;
         }
 
         /// <summary>

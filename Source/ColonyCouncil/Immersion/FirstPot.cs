@@ -279,7 +279,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => !SmallHabits.On || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => !SmallHabits.On || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOnDespawnedOrNull(TargetIndex.B);
             this.FailOn(() => Friend == null || Friend.Dead || !Friend.Awake() || Friend.Drafted || Friend.InMentalState);
             AddFinishAction(condition =>

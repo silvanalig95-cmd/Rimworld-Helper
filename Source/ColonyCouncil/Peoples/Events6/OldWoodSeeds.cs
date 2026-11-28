@@ -219,7 +219,7 @@ namespace ColonyCouncil
 
         protected override bool CanHappen(Map map, HappeningExtension ext)
         {
-            if (PeoplesD.Friendly(PeoplesMath.Grovekeepers) == null || OldWoodSeeds.SeedsJob == null || map.dangerWatcher.DangerRating != StoryDanger.None) return false;
+            if (PeoplesD.Friendly(PeoplesMath.Grovekeepers) == null || OldWoodSeeds.SeedsJob == null || MapFacts.DangerOf(map) != StoryDanger.None) return false;
             var g = Grower(map);
             var plant = OldWoodSeeds.Pick(map, g);
             return g != null && plant != null && OldWoodSeeds.Plot(map, plant, g, out _).IsValid;

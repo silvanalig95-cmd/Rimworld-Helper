@@ -324,7 +324,7 @@ namespace ColonyCouncil
             return duty != null && duty.defName.StartsWith("ExitMap");
         }
 
-        private static bool Danger(Map map) => map.dangerWatcher.DangerRating != StoryDanger.None;
+        private static bool Danger(Map map) => MapFacts.DangerOf(map) != StoryDanger.None;
 
         /// <summary>One of this file's working jobs (mending, a dose).</summary>
         private static bool Working(JobDef d) => d != null && (d == VisitorServiceDefOf.Council_VisitMend || d == VisitorServiceDefOf.Council_VisitDose);
@@ -745,7 +745,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => Item == null || Item.Destroyed || Item.HitPoints >= Item.MaxHitPoints);
             // Taken off, picked up or handed on since: it's looked for again where it is now.
@@ -790,7 +790,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => Patient == null || Patient.Dead || Patient.Drafted || Patient.InMentalState);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
@@ -833,7 +833,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => Other == null || Other.Dead || !Other.Spawned || Other.Map != pawn.Map);
-            this.FailOn(() => pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             var stand = ToilMaker.MakeToil("VisitHold");
             stand.defaultCompleteMode = ToilCompleteMode.Delay;
             stand.defaultDuration = Mathf.Max(60, job.count);

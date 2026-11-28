@@ -863,7 +863,7 @@ namespace ColonyCouncil
         private void Tending(Map map, int now)
         {
             if (!Setbacks.On(SetbackDefOf.Council_Setback_LeftWaiting)) return;
-            bool calm = map.dangerWatcher.DangerRating == StoryDanger.None;
+            bool calm = MapFacts.DangerOf(map) == StoryDanger.None;
             var people = map.mapPawns.FreeColonistsSpawned;
             foreach (var p in people)
             {

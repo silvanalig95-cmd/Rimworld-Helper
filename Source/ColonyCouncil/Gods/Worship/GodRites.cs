@@ -301,7 +301,7 @@ namespace ColonyCouncil
             if (temple == null || f == null) return;
             var pilgrims = map.mapPawns.SpawnedPawnsInFaction(f).Where(p => p.RaceProps.Humanlike && !p.Downed && !p.InMentalState && p.GetLord() != null).ToList();
             if (pilgrims.Count == 0 || pilgrims.Any(p => p.CurJobDef?.defName == WorshipJobs.VisitJob)) return;
-            if (map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (MapFacts.DangerOf(map) != StoryDanger.None) return;
             foreach (var p in pilgrims.InRandomOrder())
                 if (p.CanReach(temple, PathEndMode.Touch, Danger.Some) && WorshipJobs.Start(p, WorshipJobs.At(WorshipJobs.VisitJob, temple, Rand.Range(900, 1300))))
                     return;

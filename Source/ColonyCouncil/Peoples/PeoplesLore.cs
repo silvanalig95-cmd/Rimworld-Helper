@@ -253,7 +253,7 @@ namespace ColonyCouncil
         private static bool OnFoot => !PeoplesMath.LanderAge((int)Ages.Ours);
 
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
-            map.IsPlayerHome && !MapFacts.InVacuum(map) && map.dangerWatcher.DangerRating == StoryDanger.None && ThingDefOf.Steel != null
+            map.IsPlayerHome && !MapFacts.InVacuum(map) && MapFacts.DangerOf(map) == StoryDanger.None && ThingDefOf.Steel != null
             && Arrivals.Friendly(Theirs) != null && Colonists(map).Count > 0;
 
         protected override bool Cast(HappeningContext ctx, HappeningExtension ext)

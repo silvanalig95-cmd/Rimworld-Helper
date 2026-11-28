@@ -755,7 +755,7 @@ namespace ColonyCouncil
             if (!People.HasInnerLife(p)) return false;
             if (p.DevelopmentalStage.Baby()) return false;
             if (p.InMentalState || p.Downed || p.Drafted) return false;
-            if (p.Map.dangerWatcher.DangerRating == StoryDanger.High) return false;
+            if (MapFacts.DangerOf(p.Map) == StoryDanger.High) return false;
             return true;
         }
 

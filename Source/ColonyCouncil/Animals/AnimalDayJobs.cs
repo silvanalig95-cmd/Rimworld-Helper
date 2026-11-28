@@ -117,7 +117,7 @@ namespace ColonyCouncil
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => pawn.Downed || pawn.InMentalState || Person == null || Person.Dead || Person.Downed
-                              || pawn.Map != null && pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+                              || pawn.Map != null && MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             var meet = ToilMaker.MakeToil("AnimalRunToMeet");
             meet.initAction = () =>
@@ -177,7 +177,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Downed || pawn.InMentalState || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            this.FailOn(() => pawn.Downed || pawn.InMentalState || pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             var play = ToilMaker.MakeToil("AnimalPlay");
             play.initAction = () =>
             {
@@ -234,7 +234,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOn(() => Animal == null || Animal.Dead || !Animal.Spawned || Animal.Map != pawn.Map || Animal.Downed);
             var play = ToilMaker.MakeToil("PlayWithAnimal");
             play.initAction = () =>
@@ -277,7 +277,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOn(() => Animal == null || Animal.Dead || !Animal.Spawned || Animal.Map != pawn.Map);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             var sit = ToilMaker.MakeToil("SitWithAnimal");
@@ -314,7 +314,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             var go = Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             var next = ToilMaker.MakeToil("KeeperNext");
             next.initAction = () =>

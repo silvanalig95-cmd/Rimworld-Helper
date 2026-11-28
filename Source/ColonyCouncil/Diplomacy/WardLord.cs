@@ -148,7 +148,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => Guardian == null || Guardian.Dead || !Guardian.Spawned || Guardian.Map != pawn.Map || Skill == null);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOn(() => called && !Teaching());
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             var call = ToilMaker.MakeToil("WardLessonCall");

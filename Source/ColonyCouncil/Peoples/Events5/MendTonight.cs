@@ -116,7 +116,7 @@ namespace ColonyCouncil
                 Finish(v, crew);
                 return false;
             }
-            if (v.map.dangerWatcher.DangerRating != StoryDanger.None) return true;
+            if (MapFacts.DangerOf(v.map) != StoryDanger.None) return true;
             var taken = new HashSet<Thing>(crew.Where(Busy).SelectMany(p => (p.CurJob.targetQueueA ?? new List<LocalTargetInfo>()).Select(q => q.Thing).Prepend(p.CurJob.targetA.Thing)).Where(x => x != null));
             // Only what the crew can get to: a building in a room visitors keep out of (a bedroom, a cold store) is left alone, so it
             // never holds a mender up all night, and with nothing else left they go.

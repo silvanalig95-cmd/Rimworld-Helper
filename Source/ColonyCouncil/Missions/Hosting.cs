@@ -61,7 +61,7 @@ namespace ColonyCouncil
             if (p == null || p.Dead || !p.Spawned || p.Downed || p.InMentalState || p.Drafted || !p.Awake() || p.InBed()) return false;
             if (p.IsPrisoner || p.HostileTo(Faction.OfPlayer) || Strangers.IsHospitalityGuest(p)) return false;
             if (!(p.GetLord()?.CurLordToil is LordToil_DefendPoint)) return false;
-            return PlayOuts.Interruptible(p) && p.Map.dangerWatcher.DangerRating != StoryDanger.High;
+            return PlayOuts.Interruptible(p) && MapFacts.DangerOf(p.Map) != StoryDanger.High;
         }
 
         /// <summary>

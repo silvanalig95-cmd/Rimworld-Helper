@@ -188,7 +188,7 @@ namespace ColonyCouncil
                     Tell.Message(NewsKind.World, Importance.Notable, map, "CC_PEv2_ArchiveLapsed".Translate((rec.faction?.Name ?? "?").Named("FACTION")).Resolve(), LookTargets.Invalid, MessageTypeDefOf.NeutralEvent);
                 return false;
             }
-            if (map.dangerWatcher.DangerRating != StoryDanger.None && now < rec.due + 2 * GenDate.TicksPerDay) return true;
+            if (MapFacts.DangerOf(map) != StoryDanger.None && now < rec.due + 2 * GenDate.TicksPerDay) return true;
             Fetch(rec, map, v.incident);
             return false;
         }

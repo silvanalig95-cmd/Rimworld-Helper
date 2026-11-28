@@ -780,7 +780,7 @@ namespace ColonyCouncil
             Tell.Message(NewsKind.Colony, Importance.Notable, k.map, text, new LookTargets(planted), MessageTypeDefOf.NeutralEvent);
         }
 
-        private static bool Danger(Map map) => map == null || map.dangerWatcher.DangerRating != StoryDanger.None || MapFacts.ThreatOn(map);
+        private static bool Danger(Map map) => map == null || MapFacts.DangerOf(map) != StoryDanger.None || MapFacts.ThreatOn(map);
 
         private static int Hour(Map map) => GenLocalDate.HourOfDay(map);
 
@@ -1620,7 +1620,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);
             var dig = ToilMaker.MakeToil("PlayOutPlant");
             dig.defaultCompleteMode = ToilCompleteMode.Delay;

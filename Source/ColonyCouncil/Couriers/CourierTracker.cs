@@ -222,7 +222,7 @@ namespace ColonyCouncil
                 End(t, t.faction.HostileTo(Faction.OfPlayer) ? CourierEnd.Hostile : CourierEnd.Harmed);
                 return;
             }
-            if (t.map.dangerWatcher.DangerRating != StoryDanger.None)
+            if (MapFacts.DangerOf(t.map) != StoryDanger.None)
             {
                 End(t, CourierEnd.Danger);
                 return;
@@ -350,7 +350,7 @@ namespace ColonyCouncil
                 End(t, CourierEnd.TimedOut);
                 return;
             }
-            if (now < t.nextTry || x.CurJobDef == CourierDefOf.Council_CourierDrop || !x.Awake() || t.map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (now < t.nextTry || x.CurJobDef == CourierDefOf.Council_CourierDrop || !x.Awake() || MapFacts.DangerOf(t.map) != StoryDanger.None) return;
             if (!Couriers.AtColony(x) && !(t.spot.IsValid && x.Position.InHorDistOf(t.spot, 25f))) return;
             t.nextTry = now + CourierMath.TicksPerHour;
             var at = t.spot.IsValid && t.spot.InBounds(t.map) && x.CanReach(t.spot, PathEndMode.OnCell, Danger.Deadly) ? t.spot : x.Position;

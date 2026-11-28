@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI.Group;
 
 namespace ColonyCouncil
 {
@@ -25,6 +26,7 @@ namespace ColonyCouncil
 
         private int threatAt = Fresh.Never;
         private bool threat;
+        private Thing threatWhat;
         private int hostilesAt = Fresh.Never;
         private bool hostiles;
         private int colonistsAt = Fresh.Never;
@@ -89,7 +91,7 @@ namespace ColonyCouncil
                     threatAt = now;
                     try
                     {
-                        threat = GenHostility.AnyHostileActiveThreatToPlayer(map, false, false);
+                        threat = ColonyThreat(map, out threatWhat);
                     }
                     catch
                     {
@@ -102,6 +104,72 @@ namespace ColonyCouncil
 
         /// <summary><see cref="Threat"/> for a map; false for no map.</summary>
         public static bool ThreatOn(Map map) => map != null && Of(map).Threat;
+
+        /// <summary>What makes <see cref="ThreatOn"/> true (the first threat found), for the reason shown; null when there is none.</summary>
+        public static Thing ThreatWhat(Map map)
+        {
+            if (map == null) return null;
+            var f = Of(map);
+            return f.Threat ? f.threatWhat : null;
+        }
+
+        /// <summary>
+        /// The game's danger rating of the map (its music and its story danger), as Rimfolk's quiet things read it: low
+        /// becomes none when the only hostiles keep away (<see cref="ThreatOn"/>); high (an attack under way, someone hurt,
+        /// a raid) stays as the game has it. None for no map.
+        /// </summary>
+        public static StoryDanger DangerOf(Map map)
+        {
+            var r = map?.dangerWatcher?.DangerRating ?? StoryDanger.None;
+            return r == StoryDanger.Low && !ThreatOn(map) ? StoryDanger.None : r;
+        }
+
+        /// <summary>A hostile keeping away is left out when none of the colony is within this many cells of it.</summary>
+        public const float KeepAwayRange = 15f;
+
+        /// <summary>Nor when it hasn't attacked or gone for anyone in this long.</summary>
+        public const int KeepAwayTicks = GenDate.TicksPerHour;
+
+        /// <summary>
+        /// The game's own test of an active threat (every hostile up, awake and not hidden in the fog), less the hostiles
+        /// that keep away: one on its own (no raid or group with it), in its right mind (not manhunting or berserk), with no
+        /// target, that hasn't attacked or gone for anyone in the last hour, and with none of the colony's own within 15 cells
+        /// of it. The player, 28 November 2026, of a colonist at the most strain for days: three of Odyssey's wasp drones had
+        /// wandered 16 cells outside the home area for eleven days without attacking anyone, and the map counted as in danger
+        /// all that time (no strain break, no day off, no event played out). A raid, a manhunter, a predator after one of the
+        /// colony, anything that attacks or comes near counts at once.
+        /// </summary>
+        private static bool ColonyThreat(Map map, out Thing what)
+        {
+            what = null;
+            if (map?.attackTargetsCache == null) return false;
+            List<Pawn> ours = null;
+            int now = Now;
+            foreach (var target in map.attackTargetsCache.TargetsHostileToColony)
+            {
+                if (target?.Thing == null || !GenHostility.IsActiveThreatToPlayer(target, false)) continue;
+                if (target.Thing is Pawn p)
+                {
+                    ours ??= map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+                    if (KeepsAway(p, ours, now)) continue;
+                }
+                what = target.Thing;
+                return true;
+            }
+            return false;
+        }
+
+        private static bool KeepsAway(Pawn p, List<Pawn> ours, int now)
+        {
+            if (p.GetLord() != null || p.InMentalState || p.mindState == null) return false;
+            if (p.mindState.enemyTarget != null) return false;
+            if (p.CurJob != null && p.CurJob.targetA.Thing is Pawn t && t.Faction == Faction.OfPlayer) return false;
+            if (!MapFactsMath.Quiet(now, p.mindState.lastAttackTargetTick, p.mindState.lastEngageTargetTick, KeepAwayTicks)) return false;
+            float range2 = KeepAwayRange * KeepAwayRange;
+            foreach (var o in ours)
+                if (o != null && o.Spawned && (o.Position - p.Position).LengthHorizontalSquared <= range2) return false;
+            return true;
+        }
 
         /// <summary>
         /// Any enemy at all on the map, as of this 250-tick stretch: every hostile pawn up and about, a mech cluster's guns

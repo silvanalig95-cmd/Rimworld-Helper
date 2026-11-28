@@ -148,7 +148,7 @@ namespace ColonyCouncil
                 }
                 if (p.CurJobDef == LifeDefOf.Rimfolk_TryOut) continue;
                 t.started = false;
-                if (!p.Spawned || !p.Map.IsPlayerHome || p.Map.dangerWatcher.DangerRating != StoryDanger.None) continue;
+                if (!p.Spawned || !p.Map.IsPlayerHome || MapFacts.DangerOf(p.Map) != StoryDanger.None) continue;
                 if (!Together.FreeTime(p) || !PlayOuts.CanTakePart(p, p.Map) || !PlayOuts.Interruptible(p) || PlayOuts.NeedsPress(p)) continue;
                 if (!p.CanReach(t.Target, t.thing != null ? PathEndMode.Touch : PathEndMode.OnCell, Danger.Some)) continue;
                 // A seat or a bed someone else has just now: later.
@@ -205,7 +205,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             if (job.targetA.HasThing) this.FailOnDespawnedOrNull(TargetIndex.A);
             var act = Act;
             switch (act)

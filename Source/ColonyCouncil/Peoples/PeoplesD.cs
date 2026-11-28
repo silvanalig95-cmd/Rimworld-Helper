@@ -668,7 +668,7 @@ namespace ColonyCouncil
         // The warning comes towards evening, and the bell-keeper stands at the gate until first light, as the words say.
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
             PeoplesD.Friendly(PeoplesMath.Sextons) != null && PeoplesMath.ShelterHour(GenLocalDate.HourOfDay(map)) && Stirring(map)
-            && map.dangerWatcher.DangerRating == StoryDanger.None && Colonists(map).Count > 0;
+            && MapFacts.DangerOf(map) == StoryDanger.None && Colonists(map).Count > 0;
 
         protected override bool Cast(HappeningContext ctx, HappeningExtension ext)
         {

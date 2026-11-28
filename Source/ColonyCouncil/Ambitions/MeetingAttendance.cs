@@ -135,7 +135,7 @@ namespace ColonyCouncil
 
         public static GatherBar Bar(Map map)
         {
-            if (map.dangerWatcher.DangerRating != StoryDanger.None || !GatheringsUtility.AcceptableGameConditionsToContinueGathering(map)) return GatherBar.Danger;
+            if (MapFacts.DangerOf(map) != StoryDanger.None || !GatheringsUtility.AcceptableGameConditionsToContinueGathering(map)) return GatherBar.Danger;
             if (GatheringsUtility.AnyLordJobPreventsNewGatherings(map)) return GatherBar.Gathering;
             var free = map.mapPawns.FreeColonistsSpawned;
             int drafted = free.Count(p => p.Drafted);
@@ -496,7 +496,7 @@ namespace ColonyCouncil
             if (m == null || !m.Started || sleeper == null || waker == null) return false;
             if (waker.Drafted || !(waker.GetLord()?.LordJob is LordJob_CouncilMeeting)) return false;
             // No one is woken while there's danger about.
-            if (m.map == null || m.map.dangerWatcher.DangerRating != StoryDanger.None) return false;
+            if (m.map == null || MapFacts.DangerOf(m.map) != StoryDanger.None) return false;
             var inv = m.InviteOf(sleeper);
             return inv != null && inv.status == MeetingStatus.Woken && !inv.wakeDone && sleeper.Spawned && sleeper.Map == waker.Map
                    && !sleeper.Awake() && !sleeper.Downed && !sleeper.InMentalState && sleeper.CurJobDef == JobDefOf.LayDown;
@@ -584,7 +584,7 @@ namespace ColonyCouncil
         public static void WakeUpkeep(CouncilMeeting m, int now)
         {
             // No one is woken while there's danger about; they sleep on.
-            if (m.map == null || m.map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (m.map == null || MapFacts.DangerOf(m.map) != StoryDanger.None) return;
             var jobDef = WakeJob;
             foreach (var inv in m.invites)
             {

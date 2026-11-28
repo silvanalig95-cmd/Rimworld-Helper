@@ -18,7 +18,7 @@ namespace ColonyCouncil
         public static SaintDeath Read(Pawn p, DamageInfo? dinfo)
         {
             var map = p.MapHeld;
-            bool attack = map != null && GenHostility.AnyHostileActiveThreatToPlayer(map, false, false);
+            bool attack = map != null && MapFacts.ThreatOn(map);
             var by = dinfo?.Instigator;
             bool enemy = by != null && by.HostileTo(Faction.OfPlayer);
             // Bleeding out from an enemy's wounds mid-fight has no hand on it at the end.

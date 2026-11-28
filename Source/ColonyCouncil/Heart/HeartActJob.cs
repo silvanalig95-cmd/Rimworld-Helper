@@ -43,7 +43,7 @@ namespace ColonyCouncil
             var kind = Kind;
             // Part of their time off (a day off, a bad afternoon): it runs while that does, whatever the acts' own settings.
             bool timeOff = HeartActs.NoteOf(job)?.timeOff ?? false;
-            this.FailOn(() => !(timeOff ? HeartTimeOff.Running(pawn) : StillOn(kind)) || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => !(timeOff ? HeartTimeOff.Running(pawn) : StillOn(kind)) || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             if (Other != null) this.FailOn(() => Other.Dead || !Other.Spawned || Other.Map != pawn.Map);
             if (kind == HeartActKind.HomeFire) this.FailOn(() => job.targetB.Thing == null || !job.targetB.Thing.Spawned);
             switch (kind)

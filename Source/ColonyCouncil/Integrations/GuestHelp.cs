@@ -448,7 +448,7 @@ namespace ColonyCouncil
                 int threat = map.storyState?.LastThreatBigTick ?? -1;
                 int since = threat > 0 ? now - threat : -1;
                 if (since >= 0 && since <= GuestHelpMath.TendWindowTicks
-                    && GuestHelpMath.TendNeeded(GenHostility.AnyHostileActiveThreatToPlayer(map), since, people.Count(p => HealthAIUtility.ShouldBeTendedNowByPlayer(p))))
+                    && GuestHelpMath.TendNeeded(MapFacts.ThreatOn(map), since, people.Count(p => HealthAIUtility.ShouldBeTendedNowByPlayer(p))))
                     t.on |= HelpCrisis.Tend;
                 if (GuestHelpMath.FrostHarvest(FrostMarkedStanding(map))) t.on |= HelpCrisis.Frost;
                 t.foodShort = GuestHelpMath.FoodShort(MapFacts.Of(map)?.FoodDays ?? 999f, t.foodShort, map.mapPawns.FreeColonistsSpawnedCount);

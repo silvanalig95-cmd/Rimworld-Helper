@@ -131,7 +131,7 @@ namespace ColonyCouncil
 
         public override bool AllowRestingInBed => true;
 
-        private bool Danger => Map?.dangerWatcher != null && Map.dangerWatcher.DangerRating == StoryDanger.High;
+        private bool Danger => Map?.dangerWatcher != null && MapFacts.DangerOf(Map) == StoryDanger.High;
 
         public override void UpdateAllDuties()
         {
@@ -183,7 +183,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => !FeastContests.Racing(pawn));
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             var toLine = Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             toLine.AddPreInitAction(() => job.locomotionUrgency = Pace.Errand);
             yield return toLine;
@@ -262,7 +262,7 @@ namespace ColonyCouncil
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => !FeastContests.Shooting(pawn) || pawn.equipment?.Primary == null || !pawn.equipment.Primary.def.IsRangedWeapon);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             var shoot = ToilMaker.MakeToil("FeastShoot");
             shoot.defaultCompleteMode = ToilCompleteMode.Never;

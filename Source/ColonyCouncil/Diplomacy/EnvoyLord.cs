@@ -130,7 +130,7 @@ namespace ColonyCouncil
 
         public override bool AllowRestingInBed => true;
 
-        private bool Danger => Map?.dangerWatcher != null && Map.dangerWatcher.DangerRating == StoryDanger.High;
+        private bool Danger => Map?.dangerWatcher != null && MapFacts.DangerOf(Map) == StoryDanger.High;
 
         public override void UpdateAllDuties()
         {

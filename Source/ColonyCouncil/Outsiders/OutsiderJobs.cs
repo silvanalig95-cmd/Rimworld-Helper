@@ -57,7 +57,7 @@ namespace ColonyCouncil
             this.FailOnDespawnedOrNull(TargetIndex.A);
             // A talk an older save holds under way with an act no longer offered (the keeper's sounding out) ends quietly.
             this.FailOn(() => OutsiderMath.Retired(Act));
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOn(() => !ending && !Outsiders.IsOutsider(Other));
             this.FailOn(() => met && !ending && !Outsiders.Holding(Other, pawn));
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
@@ -184,7 +184,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOn(() => !handed && !Outsiders.IsOutsider(Other));
             this.FailOn(() => met && !handed && !Outsiders.Holding(Other, pawn));
             AddFinishAction(cond =>
@@ -300,7 +300,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => Teacher == null || Teacher.Dead || !Teacher.Spawned || Teacher.Map != pawn.Map || Skill == null);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOn(() => called && !Teaching());
             AddFinishAction(cond =>
             {
@@ -414,7 +414,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOnDestroyedOrNull(TargetIndex.A);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch).FailOnSomeonePhysicallyInteracting(TargetIndex.A);
             yield return Toils_Ingest.PickupIngestible(TargetIndex.A, pawn);
@@ -598,7 +598,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => Outsiders.BoutOf(Duellist) == null);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             var watch = ToilMaker.MakeToil("OutsiderWatch");
             watch.defaultCompleteMode = ToilCompleteMode.Delay;
@@ -633,7 +633,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             if (job.targetA.HasThing)
             {
                 this.FailOnDespawnedOrNull(TargetIndex.A);

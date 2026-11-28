@@ -192,6 +192,10 @@ namespace ColonyCouncil
         public bool eventsFromStoryteller = true;
         /// <summary>How likely each of them is, compared with one of the game's own events.</summary>
         public float storytellerEventWeight = 1f;
+        /// <summary>How often every storyteller's everyday events come, 1 as the game has them (Story/StoryPace.cs): a quarter more by default.</summary>
+        public float eventDensity = 1.25f;
+        /// <summary>How often every storyteller's threats come, 1 as the game has them (Story/StoryPace.cs).</summary>
+        public float threatDensity = 1f;
         /// <summary>
         /// The middle way (Happenings/Happenings.cs, EventRecordMath.BesidesDays): with the storyteller drawing Rimfolk's events,
         /// a share of them also comes on Rimfolk's own timer besides, one about every 4 days at 100%; 0 is none, as before.
@@ -1083,6 +1087,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref daysBetweenWorldEvents, "daysBetweenWorldEvents", 4f);
             Scribe_Values.Look(ref eventsFromStoryteller, "eventsFromStoryteller", true);
             Scribe_Values.Look(ref storytellerEventWeight, "storytellerEventWeight", 1f);
+            Scribe_Values.Look(ref eventDensity, "eventDensity", StoryPaceMath.EventsDefault);
+            Scribe_Values.Look(ref threatDensity, "threatDensity", StoryPaceMath.ThreatsDefault);
             Scribe_Values.Look(ref ownTimerShare, "ownTimerShare", 0f);
             Scribe_Values.Look(ref awayQuestShare, "awayQuestShare", 0.5f);
             Scribe_Values.Look(ref questSiteRange, "questSiteRange", QuestSiteRange.Nearer);

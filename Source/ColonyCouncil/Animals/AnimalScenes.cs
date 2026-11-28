@@ -190,7 +190,7 @@ namespace ColonyCouncil
         {
             if (x.Dead || a.Dead || !x.Spawned || !a.Spawned || x.Map != a.Map) return false;
             var map = a.Map;
-            if (map.dangerWatcher.DangerRating != StoryDanger.None) return false;
+            if (MapFacts.DangerOf(map) != StoryDanger.None) return false;
             switch (scene)
             {
                 case AnimalScene.Greet:

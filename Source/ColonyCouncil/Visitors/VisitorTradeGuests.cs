@@ -188,7 +188,7 @@ namespace ColonyCouncil
                 atStay = AtStay(lord, g),
                 leaving = Outsiders.Leaving(p),
                 atPeace = !lord.faction.HostileTo(Faction.OfPlayer) && !p.HostileTo(Faction.OfPlayer),
-                quiet = map != null && !MapFacts.ThreatOn(map) && map.dangerWatcher.DangerRating == StoryDanger.None,
+                quiet = map != null && !MapFacts.ThreatOn(map) && MapFacts.DangerOf(map) == StoryDanger.None,
                 hours = anyHour || map != null && VisitorTradeMath.ShopHour(GenLocalDate.HourOfDay(map), RimMarketStall.ShopFrom, RimMarketStall.ShopTo)
             };
             // The rest only matters once the rest allows it.

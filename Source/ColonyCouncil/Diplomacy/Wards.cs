@@ -716,7 +716,7 @@ namespace ColonyCouncil
 
         /// <summary>Up and about, with nothing more pressing: in their free time, no danger, not drafted, not asleep.</summary>
         public static bool Free(Pawn p) =>
-            Together.Able(p) && !p.InBed() && Together.FreeTime(p) && PlayOuts.Interruptible(p) && p.Map.dangerWatcher.DangerRating == StoryDanger.None
+            Together.Able(p) && !p.InBed() && Together.FreeTime(p) && PlayOuts.Interruptible(p) && MapFacts.DangerOf(p.Map) == StoryDanger.None
             && (p.needs?.food == null || p.needs.food.CurCategory < HungerCategory.UrgentlyHungry) && (p.needs?.rest == null || p.needs.rest.CurLevel > 0.2f);
 
         /// <summary>

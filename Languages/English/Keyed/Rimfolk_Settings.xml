@@ -129,6 +129,8 @@
   <CC_SetNote_Camps>A group may camp on the map for a while, to trade with, hire or send away.</CC_SetNote_Camps>
   <CC_SetNote_MissionsAsQuests>On: a neighbor's mission shows in the Quests tab. Off: it comes as a letter.</CC_SetNote_MissionsAsQuests>
   <CC_SetNote_EventsFromStoryteller>On: they follow your storyteller's rhythm. Off: Rimfolk's own timer brings them.</CC_SetNote_EventsFromStoryteller>
+  <CC_SetNote_EventDensity>Every storyteller's everyday events come this often, compared with the game's own pace.</CC_SetNote_EventDensity>
+  <CC_SetNote_ThreatDensity>Every storyteller's threats come this often, compared with the game's own pace.</CC_SetNote_ThreatDensity>
   <CC_SetNote_StorytellerEventWeight>At 100%, each is about as likely as one of the game's own events.</CC_SetNote_StorytellerEventWeight>
   <CC_SetNote_DaysBetweenWorldEvents>On average; the same event won't come back soon.</CC_SetNote_DaysBetweenWorldEvents>
   <CC_SetNote_ScenarioThreat>Only the attacks a Rimfolk scenario promises; your storyteller's difficulty applies too.</CC_SetNote_ScenarioThreat>

@@ -67,7 +67,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => !Worship.On || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            this.FailOn(() => !Worship.On || pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             // A rite or a service at the place: its god's place still (a place taken from its god mid-rite ends it).
             if (Act == WorshipAct.Service || Act == WorshipAct.Visit) this.FailOn(() => Shrines.GodAt(job.targetA.Thing) == null);
             if (job.targetA.HasThing)
@@ -206,7 +206,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => !Worship.On || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => !Worship.On || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOnDestroyedOrNull(TargetIndex.B);
             AddFinishAction(cond =>
             {
@@ -280,7 +280,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => !Worship.On || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => !Worship.On || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             yield return Toils_General.Do(() => Vows.PilgrimSetsOut(pawn));
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             var pray = ToilMaker.MakeToil("PilgrimPrays");

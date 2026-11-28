@@ -73,7 +73,7 @@ namespace ColonyCouncil
             var ext = Ext;
             this.FailOn(() => pawn.Downed || pawn.InMentalState);
             // A danger breaking out ends a quiet moment (the game's own animals see to themselves); a stand is for danger.
-            if (ext == null || !ext.stand) this.FailOn(() => pawn.Map != null && pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            if (ext == null || !ext.stand) this.FailOn(() => pawn.Map != null && MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             var stay = ToilMaker.MakeToil("AnimalLinger");
             stay.initAction = () =>

@@ -588,7 +588,7 @@ namespace ColonyCouncil
             if (p.kind == PlayKind.Carry && h != null && !h.left && h.counted && p.tally < p.amount)
             {
                 if (PlayCarry.Have(p.map, p.what, p.thing) <= 0) Finish(t, p, false, null);
-                else if (p.map.dangerWatcher.DangerRating == StoryDanger.None && Free(t, p, h.pawn)) StartCarry(t, p, out _);
+                else if (MapFacts.DangerOf(p.map) == StoryDanger.None && Free(t, p, h.pawn)) StartCarry(t, p, out _);
                 return;
             }
             // Stopped before it was handed over: tried again while there's time, else it goes the old way.

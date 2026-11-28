@@ -212,7 +212,7 @@ namespace ColonyCouncil
             if (!debug && dawnDay.TryGetValue(p.thingIDNumber, out int d) && d == day) return;
             if (dawnDay.Count > 200) dawnDay.Clear();
             dawnDay[p.thingIDNumber] = day;
-            if (!Harm.SystemOn(HarmKinds.DawnWalk.system) || p.Map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (!Harm.SystemOn(HarmKinds.DawnWalk.system) || MapFacts.DangerOf(p.Map) != StoryDanger.None) return;
             // Already out at the growing: this is the dawn walk.
             if (p.CurJob?.workGiverDef?.workType?.defName == "Growing" && ColdHurts.Outdoors(p))
             {
@@ -289,7 +289,7 @@ namespace ColonyCouncil
             bool debug = DebugBold;
             if (!debug && !HarmSixMath.Bold(rb.Predator, rb.stance == "fed" && !rb.feared, daysFed)) return;
             var stores = Stores(map);
-            if (!stores.IsValid || map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (!stores.IsValid || MapFacts.DangerOf(map) != StoryDanger.None) return;
             int hour = GenLocalDate.HourOfDay(map), day = Day(map);
             var wolf = rb.animal;
             if (HarmSixMath.Dusk(hour) && !(boldDusk.TryGetValue(map.uniqueID, out int dd) && dd == day))
@@ -389,7 +389,7 @@ namespace ColonyCouncil
             visitDay[pk.thingIDNumber] = day;
             if (!debug && Rand.ValueSeeded(pk.thingIDNumber * 131 + day * 17) >= HarmSixMath.StoresVisitChance) return;
             var stores = Stores(map);
-            if (!stores.IsValid || map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (!stores.IsValid || MapFacts.DangerOf(map) != StoryDanger.None) return;
             if (!CellFinder.TryFindRandomCellNear(stores, map, 5, c => c.Standable(map) && pk.CanReach(c, PathEndMode.OnCell, Danger.Some), out var cell)) return;
             pk.jobs?.StartJob(JobMaker.MakeJob(JobDefOf.Goto, cell), JobCondition.InterruptForced, null, false, true);
             var shooer = map.mapPawns.FreeColonistsSpawned.Where(o => HarmFour.Ours(o) && Together.Able(o) && Together.FreeTime(o) && o.Position.InHorDistOf(cell, 30f)

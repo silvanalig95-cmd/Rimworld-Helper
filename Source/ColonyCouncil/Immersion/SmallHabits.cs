@@ -187,7 +187,7 @@ namespace ColonyCouncil
         {
             if (p == null || !p.Spawned || p.Map == null || p.Dead || p.Downed || p.Drafted || p.InMentalState || !p.Awake()) return false;
             if (!p.IsFreeColonist || p.IsQuestLodger() || p.DevelopmentalStage.Baby() || !People.HasInnerLife(p)) return false;
-            if (p.Map.dangerWatcher.DangerRating != StoryDanger.None || p.GetLord() != null) return false;
+            if (MapFacts.DangerOf(p.Map) != StoryDanger.None || p.GetLord() != null) return false;
             if (p.timetable != null && p.timetable.CurrentAssignment == TimeAssignmentDefOf.Sleep) return false;
             return PlayOuts.CanJoin(p);
         }
@@ -609,7 +609,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             var ext = Ext;
-            this.FailOn(() => !SmallHabits.On || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => !SmallHabits.On || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             if (job.targetA.HasThing)
             {
                 this.FailOnDespawnedOrNull(TargetIndex.A);

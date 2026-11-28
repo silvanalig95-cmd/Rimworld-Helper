@@ -208,7 +208,7 @@ namespace ColonyCouncil
         private static bool Theirs(Faction f) => Peoples.CallingOf(f) == PeoplesMath.Brokers && Arrivals.Usable(f) && EnclaveLanding.CanTrade(f) && !EnclaveTerms.InDefault(f);
 
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
-            PeoplesMath.LanderAge((int)Ages.Ours) && map.IsPlayerHome && !MapFacts.InVacuum(map) && map.dangerWatcher.DangerRating == StoryDanger.None
+            PeoplesMath.LanderAge((int)Ages.Ours) && map.IsPlayerHome && !MapFacts.InVacuum(map) && MapFacts.DangerOf(map) == StoryDanger.None
             && Arrivals.Friendly(f => Theirs(f) && !NeutralGroupIncidentUtility.AnyBlockingHostileLord(map, f)) != null && Colonists(map).Count > 0;
 
         protected override bool Cast(HappeningContext ctx, HappeningExtension ext)

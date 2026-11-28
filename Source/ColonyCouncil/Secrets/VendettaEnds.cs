@@ -191,7 +191,7 @@ namespace ColonyCouncil
 
         protected override bool CanHappen(Map map, HappeningExtension ext)
         {
-            if (V.want == "ransom" && GenHostility.AnyHostileActiveThreatToPlayer(map, false, false)) return false;
+            if (V.want == "ransom" && MapFacts.ThreatOn(map)) return false;
             return Candidates(map).Any();
         }
 

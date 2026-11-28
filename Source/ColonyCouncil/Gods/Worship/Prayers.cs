@@ -172,7 +172,7 @@ namespace ColonyCouncil
         {
             int last = map.storyState?.LastThreatBigTick ?? -1;
             if (last <= 0 || now - last > GenDate.TicksPerHour * 3) return;
-            if (!GenHostility.AnyHostileActiveThreatToPlayer(map, false, false)) return;
+            if (!MapFacts.ThreatOn(map)) return;
             int said = 0;
             foreach (var p in map.mapPawns.FreeColonistsSpawned.ToList())
             {
@@ -421,7 +421,7 @@ namespace ColonyCouncil
                     if (late) r.settled = true;
                     break;
                 case PrayerKind.Raid:
-                    if (GenHostility.AnyHostileActiveThreatToPlayer(map, false, false)) break;
+                    if (MapFacts.ThreatOn(map)) break;
                     if (Lost(p) is Pawn fell && Close(p, fell))
                     {
                         r.about = fell;

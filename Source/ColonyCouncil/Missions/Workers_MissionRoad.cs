@@ -376,7 +376,7 @@ namespace ColonyCouncil
         {
             if (!base.CanHappen(map, ext)) return false;
             // Not in a fight, not at night, not in killing weather.
-            if (GenHostility.AnyHostileActiveThreatToPlayer(map, false, false)) return false;
+            if (MapFacts.ThreatOn(map)) return false;
             float t = map.mapTemperature.OutdoorTemp;
             return t > 0f && t < 35f && GenLocalDate.HourOfDay(map) >= 6 && GenLocalDate.HourOfDay(map) <= 15;
         }

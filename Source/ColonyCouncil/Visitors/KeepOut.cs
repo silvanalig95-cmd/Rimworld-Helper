@@ -469,7 +469,7 @@ namespace ColonyCouncil
         /// <summary>A visitor in a room they couldn't go into now (its owner fell asleep, it turned cold) walks out of it.</summary>
         private static void WalkOutAll(Map map, Snap s)
         {
-            if (s.inside.Count == 0 || map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (s.inside.Count == 0 || MapFacts.DangerOf(map) != StoryDanger.None) return;
             foreach (var p in map.mapPawns.AllPawnsSpawned.ToList())
             {
                 if (!s.inside.Contains(p.thingIDNumber)) continue;
@@ -603,7 +603,7 @@ namespace ColonyCouncil
         /// </summary>
         private static void FeedHungry(Map map, Snap s, int now)
         {
-            if (!s.rooms.Any(k => k.kind == KeptKind.ColdStore) || map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (!s.rooms.Any(k => k.kind == KeptKind.ColdStore) || MapFacts.DangerOf(map) != StoryDanger.None) return;
             List<Thing> stored = null;
             foreach (var p in map.mapPawns.AllPawnsSpawned.ToList())
             {
@@ -752,7 +752,7 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             this.FailOn(() => !handed && (Guest == null || Guest.Dead || !Guest.Spawned || Guest.Map != pawn.Map || !KeepOut.IsVisitor(Guest)));
             AddFinishAction(cond =>
             {

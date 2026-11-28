@@ -265,7 +265,7 @@ namespace ColonyCouncil
             if (!debug && !HarmSevenMath.Dawn(GenLocalDate.HourOfDay(map))) return;
             var slip = ElementOf(p);
             if (slip == WorkingSlip.None || !PlayOuts.OurPerson(p) || !Together.Able(p) || !PlayOuts.CanJoin(p) || !PlayOuts.Interruptible(p) || PlayOuts.NeedsPress(p)) return;
-            if (map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (MapFacts.DangerOf(map) != StoryDanger.None) return;
             if (!Look("practice|" + p.thingIDNumber + "|" + (Now / HarmMath.DayTicks))) return;
             if (!CellFinder.TryFindRandomCellNear(p.Position, map, 15, c => c.Standable(map) && !c.Roofed(map) && c.GetFirstPawn(map) == null && !c.IsForbidden(p)
                                                                          && p.CanReach(c, PathEndMode.OnCell, Danger.None), out var cell)) return;

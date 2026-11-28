@@ -168,7 +168,7 @@ public static class OutsiderAutoTests
         C(!code.Contains("[HarmonyPatch") && !code.Contains("HarmonyLib"), "no new Harmony patch");
         C(code.Contains("OutsiderAutoMath.PaceAllows(") && code.Contains("OutsiderAutoMath.Worth(") && code.Contains("OutsiderAutoMath.WhoScore(")
           && code.Contains("OutsiderAutoMath.Affords(") && code.Contains("Harm.May("), "the pace, the worth, the person, the budget and the cap on hurts");
-        C(code.Contains("MapFacts.ThreatOn(") && code.Contains("DangerRating != StoryDanger.None"), "never with a threat or danger on the map");
+        C(code.Contains("MapFacts.ThreatOn(") && code.Contains("DangerOf(map) != StoryDanger.None"), "never with a threat or danger on the map");
         C(code.Contains("OutsiderAutoMath.OutsidersALook") && code.Contains("OutsiderAutoMath.FullChecks") && code.Contains("OutsiderAutoMath.NearestColonists"),
             "a look's work bounded as the rules say");
         string dev = Read("Outsiders", "OutsiderAutoDebug.cs");

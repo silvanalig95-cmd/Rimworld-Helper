@@ -68,7 +68,7 @@ namespace ColonyCouncil
                                                        && p.health.hediffSet.PainTotal < 0.1f && !HealthAIUtility.ShouldSeekMedicalRest(p));
 
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
-            PeoplesD.Friendly(PeoplesMath.Tamers) != null && map.dangerWatcher.DangerRating == StoryDanger.None && Trainer(map) != null && Companion(map) != null;
+            PeoplesD.Friendly(PeoplesMath.Tamers) != null && MapFacts.DangerOf(map) == StoryDanger.None && Trainer(map) != null && Companion(map) != null;
 
         protected override bool Cast(HappeningContext ctx, HappeningExtension ext)
         {
@@ -141,7 +141,7 @@ namespace ColonyCouncil
             if (v.done || now > v.until) return false;
             var mon = v.place as Pawn;
             if (mon == null || mon.Dead || !mon.Spawned || v.x == null || !v.x.Spawned) return false;
-            if (v.a?.CurJobDef != BoutJob && PlayOuts.On && v.map.dangerWatcher.DangerRating == StoryDanger.None) StartBout(v);
+            if (v.a?.CurJobDef != BoutJob && PlayOuts.On && MapFacts.DangerOf(v.map) == StoryDanger.None) StartBout(v);
             return true;
         }
 
@@ -226,7 +226,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
-            this.FailOn(() => Mon == null || Mon.Dead || Mon.Downed || Mon.InMentalState || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => Mon == null || Mon.Dead || Mon.Downed || Mon.InMentalState || pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             var bout = ToilMaker.MakeToil("TamerBout");
             bout.initAction = () =>
@@ -687,7 +687,7 @@ namespace ColonyCouncil
 
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
             PeoplesD.Friendly(PeoplesMath.Salvagers) != null && HappeningWorker_TwitchingScrap.Scrap(map) != null && !MapFacts.ThreatOn(map)
-            && map.dangerWatcher.DangerRating == StoryDanger.None && Colonists(map).Count > 0;
+            && MapFacts.DangerOf(map) == StoryDanger.None && Colonists(map).Count > 0;
 
         protected override bool Cast(HappeningContext ctx, HappeningExtension ext)
         {

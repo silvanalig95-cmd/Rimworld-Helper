@@ -42,6 +42,8 @@ namespace ColonyCouncil
             PokeWorldShelves.Apply();
             // PokéWorld's stage weights, quest counts and legendaries' wildness as the settings now ask.
             PokeWorldWild.Apply();
+            // Every storyteller's events and threats as often as the settings ask.
+            StoryPace.Apply();
             if (Current.ProgramState == ProgramState.Playing) CouncilGameComponent.Instance?.PokeShelvesOnce();
         }
 

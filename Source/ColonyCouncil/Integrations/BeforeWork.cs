@@ -369,7 +369,7 @@ namespace ColonyCouncil
                     return false;
             if (Has(hediffs, HediffDefOf.Hangover) || Has(hediffs, HediffDefOf.DrugOverdose)) return false;
             if (Has(hediffs, HediffDefOf.PregnantHuman) || Has(hediffs, HediffDefOf.Pregnant)) return false;
-            if (p.Map.dangerWatcher?.DangerRating == StoryDanger.High || GenAI.EnemyIsNear(p, 40f)) return false;
+            if (MapFacts.DangerOf(p.Map) == StoryDanger.High || GenAI.EnemyIsNear(p, 40f)) return false;
             return true;
         }
 

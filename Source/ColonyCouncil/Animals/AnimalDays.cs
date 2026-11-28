@@ -100,7 +100,7 @@ namespace ColonyCouncil
                 var animals = map.mapPawns.SpawnedColonyAnimals.Where(AnimalTempers.Has).ToList();
                 int hour = GenLocalDate.HourOfDay(map);
                 // Who is away is kept in danger too; the welcome waits for it to pass (within its three hours).
-                bool calm = map.dangerWatcher.DangerRating == StoryDanger.None;
+                bool calm = MapFacts.DangerOf(map) == StoryDanger.None;
                 Safe("home again", () => Homecomings(map, animals, calm));
                 Safe("whom each is with", () => Deaths(animals));
                 if (!calm) continue;

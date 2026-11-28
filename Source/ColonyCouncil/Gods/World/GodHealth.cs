@@ -189,7 +189,7 @@ namespace ColonyCouncil
         /// <summary>Out under the sky on a home map, awake and on their feet, with nothing else going on there.</summary>
         private static bool OutAndAbout(Pawn p) =>
             p != null && p.Spawned && Homes.IsHome(p.Map) && !p.Downed && p.Awake() && !p.Position.Roofed(p.Map) && !p.InMentalState && !p.Drafted
-            && p.Map.dangerWatcher.DangerRating == StoryDanger.None;
+            && MapFacts.DangerOf(p.Map) == StoryDanger.None;
 
         private static void Beasts(GodDoing d)
         {

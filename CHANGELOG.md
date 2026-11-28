@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Danger that keeps away, and more going on
+
+*28 November 2026, version 0.343.0*
+
+- A hostile that keeps its distance no longer counts as danger: one on its own, not manhunting, with no target, that hasn't attacked or gone for anyone in the last hour and has none of the colony within 15 cells of it.
+- Before, three hostile drones wandering outside the walls for days held back every strain break, day off and quiet event. Raids, manhunters, predators after someone, and anything that attacks or comes close still count at once.
+- Every storyteller's everyday events now come a quarter more often: visitors, traders, quests, finds, animals, weather and Rimfolk's own events among them.
+- Two new settings on the pace page set how often the everyday events and the threats come, each compared with the game's own pace. Threats stay as the game has them unless you raise them.
+
 ## A longer fade at the roofs
 
 *28 November 2026, version 0.342.0*

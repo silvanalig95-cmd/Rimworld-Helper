@@ -201,7 +201,7 @@ namespace ColonyCouncil
                 if (lastPerson.Count > 500) lastPerson.RemoveAll(kv => kv.Value == null || kv.Value.Dead);
                 foreach (var a in animals)
                     if (Of(a) == Temper.Loyal) Homecoming(a, map);
-                if (Rate <= 0f || map.dangerWatcher.DangerRating != StoryDanger.None) continue;
+                if (Rate <= 0f || MapFacts.DangerOf(map) != StoryDanger.None) continue;
                 int done = 0;
                 foreach (var a in animals.InRandomOrder())
                 {

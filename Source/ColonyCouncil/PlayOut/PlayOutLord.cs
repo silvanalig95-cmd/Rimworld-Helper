@@ -142,7 +142,7 @@ namespace ColonyCouncil
             {
                 var map = Map;
                 if (map == null) return true;
-                if (map.dangerWatcher.DangerRating != StoryDanger.None || !GatheringsUtility.AcceptableGameConditionsToContinueGathering(map)) return true;
+                if (MapFacts.DangerOf(map) != StoryDanger.None || !GatheringsUtility.AcceptableGameConditionsToContinueGathering(map)) return true;
                 // Over an hour in with nobody left at it: it has fizzled out.
                 return lord != null && lord.ownedPawns.Count == 0 && lord.ticksInToil > PlayOutMath.TicksPerHour;
             }

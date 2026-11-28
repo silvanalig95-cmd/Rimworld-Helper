@@ -546,7 +546,7 @@ namespace ColonyCouncil
 
         private static void RareOn(Map map, int now)
         {
-            if (map == null || !map.IsPlayerHome || map.dangerWatcher.DangerRating != StoryDanger.None) return;
+            if (map == null || !map.IsPlayerHome || MapFacts.DangerOf(map) != StoryDanger.None) return;
             List<Pawn> outsiders = null;
             foreach (var p in map.mapPawns.AllPawnsSpawned)
                 if (p != null && p.Faction != Faction.OfPlayer && Outsiders.IsOutsider(p) && FreeOutsider(p))

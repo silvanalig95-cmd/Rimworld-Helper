@@ -83,7 +83,7 @@ namespace ColonyCouncil
             Unreserve(map);
             bool outbox = Outbox.Any(map), mail = MailIn.AnyDue(map);
             if (!outbox && !mail) return;
-            bool calm = map.dangerWatcher.DangerRating == StoryDanger.None;
+            bool calm = MapFacts.DangerOf(map) == StoryDanger.None;
             foreach (var lord in map.lordManager.lords.ToList())
             {
                 if (lord?.LordJob == null || lord.faction == null) continue;

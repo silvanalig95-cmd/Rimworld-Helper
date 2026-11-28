@@ -1120,7 +1120,7 @@ namespace ColonyCouncil
         {
             var note = new DeathNote { beast = victim == beast, name = victim.LabelShort };
             note.foe = victim.Spawned && victim.Map.IsPlayerHome && !victim.IsPrisoner && victim.HostileTo(Faction.OfPlayer);
-            note.afterFight = note.foe && victim.Downed && !GenHostility.AnyHostileActiveThreatToPlayer(victim.Map, false, false);
+            note.afterFight = note.foe && victim.Downed && !MapFacts.ThreatOn(victim.Map);
             note.wild = victim.Spawned && victim.Map.IsPlayerHome && victim.RaceProps.Animal && victim.Faction == null;
             note.cell = victim.Spawned ? victim.Position : IntVec3.Invalid;
             note.map = victim.MapHeld;

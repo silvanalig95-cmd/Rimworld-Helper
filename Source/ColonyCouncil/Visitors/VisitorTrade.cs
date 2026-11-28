@@ -44,7 +44,7 @@ namespace ColonyCouncil
         public static bool MayShop(Map map, Faction f)
         {
             if (map == null || f == null || f.IsPlayer || f.HostileTo(Faction.OfPlayer)) return false;
-            if (MapFacts.ThreatOn(map) || map.dangerWatcher.DangerRating != StoryDanger.None) return false;
+            if (MapFacts.ThreatOn(map) || MapFacts.DangerOf(map) != StoryDanger.None) return false;
             return VisitorTradeMath.ShopHour(GenLocalDate.HourOfDay(map), RimMarketStall.ShopFrom, RimMarketStall.ShopTo);
         }
 

@@ -77,7 +77,7 @@ namespace ColonyCouncil
 
         internal static bool TryOn(Map map, int now, OutsiderAutoMode mode, OutsiderBook book, Trial trial = null)
         {
-            if (map == null || !map.IsPlayerHome || map.dangerWatcher.DangerRating != StoryDanger.None || MapFacts.ThreatOn(map))
+            if (map == null || !map.IsPlayerHome || MapFacts.DangerOf(map) != StoryDanger.None || MapFacts.ThreatOn(map))
             {
                 trial?.log.AppendLine("  Not a home, or danger or a threat on the map.");
                 return false;

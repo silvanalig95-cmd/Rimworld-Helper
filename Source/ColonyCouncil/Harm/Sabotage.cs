@@ -299,7 +299,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-            this.FailOn(() => pawn.Map == null || pawn.Map.dangerWatcher.DangerRating != StoryDanger.None);
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             var target = job.targetA.Thing;
             yield return Toils_Goto.GotoThing(TargetIndex.A, target != null && target.def.hasInteractionCell ? PathEndMode.InteractionCell : PathEndMode.Touch);
             var at = Toils_General.Wait(240, TargetIndex.A);

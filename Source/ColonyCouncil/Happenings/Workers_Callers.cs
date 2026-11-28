@@ -524,7 +524,7 @@ namespace ColonyCouncil
         }
 
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
-            base.CanHappen(map, ext) && !MapFacts.ThreatOn(map) && map.dangerWatcher.DangerRating == StoryDanger.None
+            base.CanHappen(map, ext) && !MapFacts.ThreatOn(map) && MapFacts.DangerOf(map) == StoryDanger.None
             && Now - map.storyState.LastThreatBigTick > GenDate.TicksPerDay && Dead(map).Count >= CallerMath.MinDead;
 
         /// <summary>

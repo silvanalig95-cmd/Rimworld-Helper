@@ -115,7 +115,7 @@ namespace ColonyCouncil
         {
             var waiting = AfterStormMath.Unpack(book.afterWaiting);
             if (waiting.Count == 0) return;
-            bool quiet = map.dangerWatcher == null || map.dangerWatcher.DangerRating == StoryDanger.None;
+            bool quiet = map.dangerWatcher == null || MapFacts.DangerOf(map) == StoryDanger.None;
             foreach (var (kind, due) in waiting)
             {
                 if (!force && !AfterStormMath.Due(due, now)) continue;

@@ -244,7 +244,7 @@ namespace ColonyCouncil
         {
             if (p == null || !p.Spawned || p.Map == null || !p.Map.IsPlayerHome || p.Dead || p.Downed || p.Drafted || p.InMentalState || !p.Awake()) return false;
             if (!(p.IsFreeColonist || p.IsSlaveOfColony) || p.IsQuestLodger() || p.DevelopmentalStage.Baby() || !People.HasInnerLife(p)) return false;
-            if ((m != null && m.threat) || MapFacts.ThreatOn(p.Map) || p.Map.dangerWatcher.DangerRating != StoryDanger.None) return false;
+            if ((m != null && m.threat) || MapFacts.ThreatOn(p.Map) || MapFacts.DangerOf(p.Map) != StoryDanger.None) return false;
             if (HealthAIUtility.ShouldSeekMedicalRest(p)) return false;
             if (p.needs?.food != null && p.needs.food.CurCategory >= HungerCategory.UrgentlyHungry) return false;
             if (p.needs?.rest != null && p.needs.rest.CurLevel < 0.2f) return false;

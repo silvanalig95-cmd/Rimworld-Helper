@@ -118,7 +118,7 @@ namespace ColonyCouncil
                 Finish(v, crew, true);
                 return false;
             }
-            if (v.map.dangerWatcher.DangerRating != StoryDanger.None) return true;
+            if (MapFacts.DangerOf(v.map) != StoryDanger.None) return true;
             foreach (var p in crew.Where(p => p.CurJobDef != PeopleEvents5.FrameJob))
                 PeopleEvents5.Send(p, PeopleEvents5.FrameJob, v.cell, PeopleEvents5Math.WagonTurnTicks);
             int hour = GenLocalDate.HourOfDay(v.map);

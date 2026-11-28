@@ -151,7 +151,7 @@ namespace ColonyCouncil
                 Rain(v, walkers);
                 return true;
             }
-            if (v.map.dangerWatcher.DangerRating != StoryDanger.None) return true;
+            if (MapFacts.DangerOf(v.map) != StoryDanger.None) return true;
             switch (v.stake)
             {
                 case Waiting:

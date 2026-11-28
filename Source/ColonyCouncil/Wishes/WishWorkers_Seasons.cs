@@ -218,7 +218,7 @@ namespace ColonyCouncil
             var p = wish.Beneficiary;
             var map = p?.Map;
             // Not one held or busy with something that matters more (tending, a rescue, a meal: the lives review).
-            if (map == null || !Round4Lives.Free(p) || map.dangerWatcher.DangerRating != StoryDanger.None) return null;
+            if (map == null || !Round4Lives.Free(p) || MapFacts.DangerOf(map) != StoryDanger.None) return null;
             try
             {
                 BestPiece(p, map, out float gain, out var item);

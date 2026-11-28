@@ -506,7 +506,7 @@ namespace ColonyCouncil
             if (!(p.GetLord()?.CurLordToil is LordToil_EnvoyStay) && !InvitedGuests.Staying(p)) return false;
             var d = p.CurJobDef;
             if (d == RansomDefOf.Rimfolk_EnvoyLetter || d == RansomDefOf.Rimfolk_EnvoySitIn || d == JobDefOf.Ingest) return false;
-            return PlayOuts.Interruptible(p) && p.Map.dangerWatcher.DangerRating != StoryDanger.High;
+            return PlayOuts.Interruptible(p) && MapFacts.DangerOf(p.Map) != StoryDanger.High;
         }
 
         /// <summary>

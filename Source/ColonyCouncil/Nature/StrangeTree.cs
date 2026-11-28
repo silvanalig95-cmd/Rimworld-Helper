@@ -222,7 +222,7 @@ namespace ColonyCouncil
                 return;
             }
             int hour = GenLocalDate.HourOfDay(map);
-            if (hour < 6 || hour > 19 || (map.dangerWatcher?.DangerRating ?? StoryDanger.None) != StoryDanger.None) return;
+            if (hour < 6 || hour > 19 || MapFacts.DangerOf(map) != StoryDanger.None) return;
             var pawns = map.mapPawns.FreeColonistsSpawned;
             if (pawns.Any(p => p.CurJobDef == job)) return;
             var who = b.worker != null && b.worker.Map == map && Hand(b.worker) ? b.worker : pawns.Where(Hand).OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Plants)?.Level ?? 0).FirstOrDefault();

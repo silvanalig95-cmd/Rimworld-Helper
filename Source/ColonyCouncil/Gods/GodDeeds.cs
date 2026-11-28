@@ -95,7 +95,7 @@ namespace ColonyCouncil
                 return;
             }
             if (last <= 0 || last <= noted || now - last < GenDate.TicksPerDay / 2) return;
-            if (GenHostility.AnyHostileActiveThreatToPlayer(map, false, false)) return;
+            if (MapFacts.ThreatOn(map)) return;
             threats[key] = last;
             Gods.Deed(GodDomain.War, map, GodsMath.ThreatBeatenDeed, "CC_God_Deed_Threat".Translate(Homes.Name(map).Named("HOME")).Resolve());
         }

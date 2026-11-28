@@ -378,7 +378,7 @@ namespace ColonyCouncil
         public override IEnumerable<FiringIncident> MakeIntervalIncidents(IIncidentTarget target)
         {
             var map = target as Map;
-            if (Props.minDanger != StoryDanger.None && (map == null || map.dangerWatcher.DangerRating < Props.minDanger)) yield break;
+            if (Props.minDanger != StoryDanger.None && (map == null || MapFacts.DangerOf(map) < Props.minDanger)) yield break;
             float accept = StorytellerUtility.AllyIncidentFraction(Props.fullAlliesOnly)
                            * Math.Max(StoryWaysMath.Floor, StoryWaysMath.VisitAccept(Props.shape, Props.lever, StoryCompInputs.Quarter(target), StoryCompInputs.Deeds(Props.shape), StoryDirection.Phase));
             accept = Math.Max(0f, Math.Min(1f, accept));

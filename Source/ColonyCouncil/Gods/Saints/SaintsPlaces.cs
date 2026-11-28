@@ -473,7 +473,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
-            this.FailOn(() => !Saints.On || pawn.Map == null || pawn.Map.dangerWatcher.DangerRating == StoryDanger.High);
+            this.FailOn(() => !Saints.On || pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             var stay = ToilMaker.MakeToil("SaintPlace");
             stay.initAction = Arrive;
