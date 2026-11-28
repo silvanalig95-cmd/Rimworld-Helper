@@ -40,6 +40,8 @@ namespace ColonyCouncil
             PokeWorldSounds.Apply();
             // PokéWorld's items beside the game's own, or back in its own lists; switched on in a game, its shelves take them once.
             PokeWorldShelves.Apply();
+            // PokéWorld's stage weights, quest counts and legendaries' wildness as the settings now ask.
+            PokeWorldWild.Apply();
             if (Current.ProgramState == ProgramState.Playing) CouncilGameComponent.Instance?.PokeShelvesOnce();
         }
 

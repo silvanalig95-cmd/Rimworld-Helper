@@ -206,7 +206,9 @@ namespace ColonyCouncil
         /// go, a rite's answer at first light, the fields' seasons counted and a rest ended, the water drawn let go.
         /// </summary>
         public const int RareTies = 85;
-        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand, RareWild, RareNewcomers, RareTies };
+        /// <summary>PokéWorld's rare legendary visits (Integrations/PokeWorldVisits.cs): the visitor followed, and once a day the chance of one.</summary>
+        public const int RarePokeVisits = 109;
+        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand, RareWild, RareNewcomers, RareTies, RarePokeVisits };
 
         /// <summary>Passes on the 250-tick cycle that only run while something is waiting (the news of the evening, an answer playing out, the council window's memory).</summary>
         public const int RareNews = 167;

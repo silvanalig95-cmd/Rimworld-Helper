@@ -900,6 +900,11 @@ namespace ColonyCouncil
             Mod(Toggle("pokemonTypeDouse", "CC_Settings_PokemonTypeDouse", "CC_SetNote_PokemonTypeDouse", "pokemonTypes"), PokeWorldId);
             // Its items beside the game's own kinds, so the shelves that take those take them (Integrations/PokeWorldShelves.cs): def data, no game hook.
             Mod(Toggle("pokemonShelves", "CC_Settings_PokemonShelves", "CC_SetNote_PokemonShelves"), PokeWorldId);
+            // The player's four picks of 28 November 2026 (Integrations/PokeWorldWild.cs, PokeWorldTaming.cs, PokeWorldVisits.cs).
+            Mod(Toggle("pokemonLaterStages", "CC_Settings_PokemonLaterStages", "CC_SetNote_PokemonLaterStages"), PokeWorldId);
+            Mod(Toggle("pokemonLegendVisits", "CC_Settings_PokemonLegendVisits", "CC_SetNote_PokemonLegendVisits"), PokeWorldId);
+            Mod(Toggle("pokemonEasierQuests", "CC_Settings_PokemonEasierQuests", "CC_SetNote_PokemonEasierQuests"), PokeWorldId);
+            Mod(Toggle("pokemonTaming", "CC_Settings_PokemonTaming", "CC_SetNote_PokemonTaming", "deepHooks"), PokeWorldId);
             // Riding out to far work and back with Giddy-Up 2 (Integrations/GiddyUpRideOut.cs): its job choice, so with the hooks.
             Section("CC_SetSec_Mod_GiddyUp");
             Mod(Toggle("rideOut", "CC_Settings_RideOut", "CC_SetNote_RideOut", "deepHooks"), GiddyUpId);

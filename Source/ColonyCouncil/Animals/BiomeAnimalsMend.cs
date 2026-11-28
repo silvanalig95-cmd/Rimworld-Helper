@@ -26,6 +26,14 @@ namespace ColonyCouncil
 
         private static readonly string[] Caches = { "cachedAnimalCommonalities", "cachedPollutionAnimalCommonalities", "cachedCoastalAnimalCommonalities" };
 
+        /// <summary>The game's cached dictionaries of a land's animals cleared, so they are built again from its lists (after a commonality changed).</summary>
+        public static void ClearCaches(BiomeDef biome)
+        {
+            if (biome == null) return;
+            foreach (string name in Caches)
+                AccessTools.Field(typeof(BiomeDef), name)?.SetValue(biome, null);
+        }
+
         /// <summary>Mends every land's lists, once; later calls do nothing. Never throws.</summary>
         public static void Run()
         {

@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Pokémon: later stages, taming and legendaries
+
+*28 November 2026, version 0.341.0*
+
+- With PokéWorld, middle and final evolutions turn up in the wild far more often: a final form is now at least a quarter as common as its first stage, instead of about one in sixteen, and comes at its own higher level.
+- Wild Pokémon can be tamed with the game's Tame order. Common ones tame like ordinary animals, the rarer the harder, and a legendary only barely. A tamed one learns obedience and counts as caught in the Pokédex.
+- PokéWorld's legendary quests open with half the catches they asked before.
+- About once in a few years, a legendary Pokémon that suits the land and the season walks onto the map for a few days, and can be caught or tamed before it moves on.
+- Each of the four is a setting under PokéWorld on Rimfolk's other mods' page.
+
 ## The hunt finished after a spell
 
 *28 November 2026, version 0.340.0*

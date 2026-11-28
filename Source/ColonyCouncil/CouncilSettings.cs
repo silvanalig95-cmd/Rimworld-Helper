@@ -686,6 +686,14 @@ namespace ColonyCouncil
         public bool pokemonTypeDouse = true;
         /// <summary>With PokéWorld: its items are also listed beside the game's own things of the same kind, so shelves that take those take them (Integrations/PokeWorldShelves.cs).</summary>
         public bool pokemonShelves = true;
+        /// <summary>With PokéWorld: a line's later stages common in the wild, a final form a quarter of its first, a middle stage half (Integrations/PokeWorldWild.cs).</summary>
+        public bool pokemonLaterStages = true;
+        /// <summary>With PokéWorld: about once in a few years a legendary of the land's kind visits for a few days (Integrations/PokeWorldVisits.cs).</summary>
+        public bool pokemonLegendVisits = true;
+        /// <summary>With PokéWorld: its legendary quests ask half the catches (Integrations/PokeWorldWild.cs).</summary>
+        public bool pokemonEasierQuests = true;
+        /// <summary>With PokéWorld: the game's taming works on Pokémon, harder the rarer (Integrations/PokeWorldTaming.cs).</summary>
+        public bool pokemonTaming = true;
         /// <summary>With A RimWorld of Magic: a mage may bind one of the colony's animals as a familiar (Integrations/MagicFamiliars.cs).</summary>
         public bool familiars = true;
         /// <summary>With A RimWorld of Magic: a colonist switched on casts damage spells on their own in fights and to open a hunt (Integrations/MagicAutoCast.cs).</summary>
@@ -1298,6 +1306,10 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref pokemonTypeSpar, "pokemonTypeSpar", true);
             Scribe_Values.Look(ref pokemonTypeDouse, "pokemonTypeDouse", true);
             Scribe_Values.Look(ref pokemonShelves, "pokemonShelves", true);
+            Scribe_Values.Look(ref pokemonLaterStages, "pokemonLaterStages", true);
+            Scribe_Values.Look(ref pokemonLegendVisits, "pokemonLegendVisits", true);
+            Scribe_Values.Look(ref pokemonEasierQuests, "pokemonEasierQuests", true);
+            Scribe_Values.Look(ref pokemonTaming, "pokemonTaming", true);
             Scribe_Values.Look(ref familiars, "familiars", true);
             Scribe_Values.Look(ref magicAutoCast, "magicAutoCast", true);
             Scribe_Values.Look(ref freshCarcassAlert, "freshCarcassAlert", true);

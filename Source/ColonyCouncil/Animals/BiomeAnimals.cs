@@ -64,6 +64,12 @@ namespace ColonyCouncil
             return land.kinds ??= Kinds(land);
         }
 
+        /// <summary>A land's lists changed (PokéWorld's stage weights, Integrations/PokeWorldWild.cs): read again when next asked.</summary>
+        public static void Forget(BiomeDef biome)
+        {
+            if (biome != null) lands.Remove(biome);
+        }
+
         /// <summary>This animal's commonality in this land, as <c>BiomeDef.CommonalityOfAnimal</c> gives it (0 where it doesn't live).</summary>
         public static float Commonality(BiomeDef biome, PawnKindDef kind)
         {

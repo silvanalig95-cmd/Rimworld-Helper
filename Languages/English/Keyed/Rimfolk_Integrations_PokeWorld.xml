@@ -28,4 +28,22 @@
   <CC_Settings_PokemonShelves_Tip>PokéWorld keeps its items in lists of its own, so shelves that take only the game's own lists, such as Deep Storage's, don't take them and don't show them. With this on, each of its items counts for the shelves as the game's own things of the same kind: the ball belts as utility apparel, the legendary leather as leather, the eggs as fertilized eggs, and the stones, fossils, balls, TMs and potions as miscellaneous items. A shelf, rack or bin that takes the whole of one of those lists then takes PokéWorld's items of that kind too and shows them in its filter under PokéWorld, and a newly built one has them ticked where it has that list ticked. Shelves you have already built take them once, when the game loads, if they take the whole list. A fridge takes only the eggs and whatever else spoils, a hopper none of them, and a shelf's own limits on size, weight and stacks still apply. Only the shelves count them this way: bills, food policies and traders don't. Off: the shelves no longer take them.</CC_Settings_PokemonShelves_Tip>
   <CC_SetNote_PokemonShelves>PokéWorld's items go on the shelves that take the game's own things of their kind.</CC_SetNote_PokemonShelves>
 
+  <!-- The player's four picks, 28 November 2026 (Integrations/PokeWorldWild.cs, PokeWorldTaming.cs, PokeWorldVisits.cs) -->
+  <CC_Settings_PokemonLaterStages>More later stages in the wild</CC_Settings_PokemonLaterStages>
+  <CC_Settings_PokemonLaterStages_Tip>PokéWorld makes a final evolution about 16 times rarer in the wild than its first stage. With this on, a final form is at least a quarter as common as the first stage of its line in the same land, and a middle stage at least half as common. Each kind comes at its own wild level, so the later stages also come stronger. PokéWorld's own slider still decides how many wild animals are Pokémon.</CC_Settings_PokemonLaterStages_Tip>
+  <CC_SetNote_PokemonLaterStages>Middle and final evolutions turn up in the wild far more often.</CC_SetNote_PokemonLaterStages>
+  <CC_Settings_PokemonLegendVisits>Rare legendary visits</CC_Settings_PokemonLegendVisits>
+  <CC_Settings_PokemonLegendVisits_Tip>About once in a few years, a legendary Pokémon that suits the land and the season walks onto the map. It is wild and leaves after a few days. It can be caught with Poké Balls or, with great patience, tamed. Only while PokéWorld's own slider lets wild Pokémon in at all.</CC_Settings_PokemonLegendVisits_Tip>
+  <CC_SetNote_PokemonLegendVisits>Very rarely, a legendary Pokémon visits for a few days.</CC_SetNote_PokemonLegendVisits>
+  <CC_Settings_PokemonEasierQuests>Easier legendary quests</CC_Settings_PokemonEasierQuests>
+  <CC_Settings_PokemonEasierQuests_Tip>PokéWorld's legendary quests open once enough Pokémon are caught and seen. With this on, they ask half as many, rounded up: 37 of the first generation instead of 73, two of the named kinds instead of three.</CC_Settings_PokemonEasierQuests_Tip>
+  <CC_SetNote_PokemonEasierQuests>Legendary quests open with half the catches.</CC_SetNote_PokemonEasierQuests>
+  <CC_Settings_PokemonTaming>Pokémon can be tamed</CC_Settings_PokemonTaming>
+  <CC_Settings_PokemonTaming_Tip>PokéWorld allows only Poké Balls. With this on, the game's Tame order also works on wild Pokémon. Common ones tame like ordinary animals, rarer ones are much harder, and a legendary only barely, even for a master handler. A tamed Pokémon learns obedience at once, as a caught one does, and counts as caught in the Pokédex.</CC_Settings_PokemonTaming_Tip>
+  <CC_SetNote_PokemonTaming>Wild Pokémon can be tamed, harder the rarer they are.</CC_SetNote_PokemonTaming>
+  <CC_PW_Visit_Label>Legendary Pokémon: {KIND}</CC_PW_Visit_Label>
+  <CC_PW_Visit_Text>{KIND}, a legendary Pokémon, has come onto the land. It is wild and will move on after a few days.\n\nIt can be caught with Poké Balls, or tamed, though only the most patient handler has much hope of that. It defends itself if attacked.</CC_PW_Visit_Text>
+  <CC_Clock_Pass_RarePokeVisits>PokéWorld's legendary visits: the visitor followed, the day's chance of one</CC_Clock_Pass_RarePokeVisits>
+  <CC_PW_Visit_Left>{KIND}, the legendary Pokémon, has left the land.</CC_PW_Visit_Left>
+
 </LanguageData>

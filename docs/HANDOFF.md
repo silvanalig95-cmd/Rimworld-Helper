@@ -992,8 +992,8 @@ most sense." So, in this order, three builds at a time:
   item). No save came with the zip, so `inSave` is blank until the next build with one. poolcheck unchanged (ok 1087,
   not found 45 in code, as before). `Collect-ModCode.ps1` now also takes the continuation, RWoM Core, RWoM
   Integrations and JecsLite, for the review below.
-- **To do when the player asks (28 November 2026; being looked into, then a proposal): PokéWorld's wild Pokémon and
-  taming.** The player: "What I'm also noticing about the Pokemon mod, and maybe that's also why I just don't really like
+- **Built (28 November 2026, 0.341.0, the Done entry above), was: To do when the player asks: PokéWorld's wild Pokémon
+  and taming.** The player: "What I'm also noticing about the Pokemon mod, and maybe that's also why I just don't really like
   it too much, it's just always base evolution and very weak Pokemon ever appearing. I've never seen like a really
   impressive one or a last stage evolution one. Is this bugging out? How does this work? Can we change this to be the
   full variety, even like legendaries occasionally? And also why I don't like the Pokemon mod too much is because of the
@@ -1022,6 +1022,36 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Done (28 November 2026, 0.341.0; the player's PokéWorld picks "More later stages", "Rare legendary visits", "Easier
+  legendary quests", "Tame, hard by rarity", from the entry "PokéWorld's wild Pokémon and taming" below).** Settings under
+  PokéWorld (other mods' page), all on: `pokemonLaterStages`, `pokemonLegendVisits`, `pokemonEasierQuests`,
+  `pokemonTaming` (deeper hooks). Code: `Integrations/PokeWorldWildMath.cs` (pure, linked in the tests), `PokeWorldWild.cs`
+  (def numbers changed and put back with the settings, at startup and from the settings window), `PokeWorldTaming.cs`,
+  `PokeWorldVisits.cs` (`PokeWorldVisitBook`, `Sched.RarePokeVisits` = 109); `PokeWorldLink` reads each species'
+  evolutions, line and the legendary attribute; `BiomeAnimals.Forget`, `BiomeAnimalsMend.ClearCaches`.
+  - Later stages: in each land's wild (and coastal) list, per evolution line, the listed form of the lowest stage is the
+    first; a middle stage is raised to half its weight, a final form to a quarter, split between forms of the same stage
+    (Eevee's), never lowered. In PokéWorld's twelve lands final forms go from about 6.5% of the wild Pokémon picks to
+    17.4%, middle stages from 5.6% to 11%, rarity 7 and up from 1% to 4.4% (its own levels come with each kind).
+  - Taming: the game's own `CanTame` and tame-box answers are read before PokéWorld's postfixes turn them to no and given
+    back after (priorities First and Last), for Pokémon only. A tame attempt (`InteractionWorker_RecruitAttempt.Interacted`)
+    holds the game's `TameChanceFactorCurve_Wildness` flat at its value for the Pokémon's rarity wildness (up to 3: its
+    own; 4 to 6: at least 0.75; 7 to 9: at least 0.9; legendary: 0.985) and puts it back in a finalizer; legendaries' def
+    wildness 1 is 0.985 while taming is on (the game tames nothing at 1). Charmander tames about seven times as readily
+    as Charizard. A tamed Pokémon learns obedience (`DoRecruit` postfix), as PokéWorld gives a caught one; PokéWorld's own
+    tick marks it caught in the Pokédex.
+  - Quests: every `PokeWorld.QuestConditionDef` count halved, rounded up (`minNoLegCaught` 73 to 37, three of six named
+    kinds to two, "all of the list" to half of it). Nothing in its quest texts names the numbers. A save past the halved
+    counts gets the quests on PokéWorld's next daily check, possibly several at once.
+  - Visits: a year at least from the game's start and the last visit, then one in 120 a day (about once in 2.5 to 3 years);
+    a legendary of a switched-on generation the colony doesn't keep, able to stand the season and the day's warmth, by
+    its types' fit to the land (ice in the cold, fire in heat and dry, water by the coast and the wet, rock and steel in
+    hills...); from an edge, wild at its own level, leaving after two to four days (`exitMapAfterTick`); a letter on its
+    coming, a message on its going. Only while PokéWorld's slider is above none (the player's is at 0 in the settings
+    file they sent: wild Pokémon, the later stages and the visits need it raised). Rimfolk's gods' readings of a
+    legendary on the land (GodBeasts) take it up by themselves.
+  - Not tried in the game: the tame order and box on a Pokémon, a tame roll, a visit, the quests opening. Dev mode:
+    "PokéWorld: a legendary visits now", "PokéWorld: legendaries, stages and quests (log)". Tests: PokeWorldPicksTests.
 - **Done (28 November 2026, 0.340.0; the player: "after myst uses an ability to knock out an animal when hunting, he
   walks away instead of finishing it off and hauling it"): the hunt after its opening cast.** Magic auto-cast's hunt
   (`Integrations/MagicAutoCast.cs`) looked once, 250 ticks after the cast: if the hunter wasn't on the hunt it was queued

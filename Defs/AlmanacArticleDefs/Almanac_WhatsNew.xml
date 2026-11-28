@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.341.0</version>
+        <date>28 November 2026</date>
+        <title>Pokémon: later stages, taming and legendaries</title>
+        <points>
+          <li>With PokéWorld, middle and final evolutions turn up in the wild far more often: a final form is now at least a quarter as common as its first stage, instead of about one in sixteen, and comes at its own higher level.</li>
+          <li>Wild Pokémon can be tamed with the game's Tame order. Common ones tame like ordinary animals, the rarer the harder, and a legendary only barely. A tamed one learns obedience and counts as caught in the Pokédex.</li>
+          <li>PokéWorld's legendary quests open with half the catches they asked before.</li>
+          <li>About once in a few years, a legendary Pokémon that suits the land and the season walks onto the map for a few days, and can be caught or tamed before it moves on.</li>
+          <li>Each of the four is a setting under PokéWorld on Rimfolk's other mods' page.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.340.0</version>
         <date>28 November 2026</date>
         <title>The hunt finished after a spell</title>

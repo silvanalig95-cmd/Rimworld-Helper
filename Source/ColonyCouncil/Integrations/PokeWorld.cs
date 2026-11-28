@@ -60,6 +60,12 @@ namespace ColonyCouncil
             public int rarity;
             /// <summary>Its types by def name (Grass, Poison...), for what it sounds like (PokeWorldSounds); empty when unread.</summary>
             public List<string> types = new List<string>();
+            /// <summary>What it evolves into (its evolutions' pawn kinds); empty for a final form or when unread.</summary>
+            public List<PawnKindDef> evolvesInto = new List<PawnKindDef>();
+            /// <summary>Its evolution line's number (one for a line, as PokéWorld numbers them); 0 when unread.</summary>
+            public int line;
+            /// <summary>A legendary, by its attributes (or the top rarity where they can't be read).</summary>
+            public bool legendary;
         }
 
         private static readonly Dictionary<ThingDef, Species> species = new Dictionary<ThingDef, Species>();
@@ -108,7 +114,8 @@ namespace ColonyCouncil
                     species[d] = new Species
                     {
                         generation = ReadInt(c, "generation"), rarity = ReadInt(c, "rarity"), rare = attributes.Contains("Legendary") || attributes.Contains("Fossil"),
-                        types = ReadNames(c, "types"), canShine = shine == null || shine.Value > 0f
+                        types = ReadNames(c, "types"), canShine = shine == null || shine.Value > 0f,
+                        evolvesInto = ReadEvolutions(c), line = ReadInt(c, "evolutionLine"), legendary = attributes.Contains("Legendary")
                     };
                     if (first == null)
                     {
@@ -156,7 +163,11 @@ namespace ColonyCouncil
             if (!attributesRead)
             {
                 // Without the attributes, PokéWorld's top rarity (10) marks the legendaries.
-                foreach (var s in species.Values) s.rare |= s.rarity >= 10;
+                foreach (var s in species.Values)
+                {
+                    s.rare |= s.rarity >= 10;
+                    s.legendary |= s.rarity >= 10;
+                }
                 CouncilLog.WarnOnce("PokéWorld: couldn't read its Pokémon's attributes; Rimfolk keeps those of the top rarity out of its events as legendaries.");
             }
 
@@ -240,6 +251,24 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>The pawn kinds its evolutions lead to (each evolution's <c>pawnKind</c>); empty when it has none or they can't be read.</summary>
+        private static List<PawnKindDef> ReadEvolutions(object props)
+        {
+            var kinds = new List<PawnKindDef>();
+            try
+            {
+                var f = props.GetType().GetField("evolutions", BindingFlags.Public | BindingFlags.Instance);
+                if (f?.GetValue(props) is IEnumerable list)
+                    foreach (var e in list)
+                        if (e?.GetType().GetField("pawnKind", BindingFlags.Public | BindingFlags.Instance)?.GetValue(e) is PawnKindDef k && !kinds.Contains(k)) kinds.Add(k);
+            }
+            catch
+            {
+                // Unread: the species counts as a line of its own (its stage weights left as PokéWorld has them).
+            }
+            return kinds;
+        }
+
         /// <summary>A list field of defs (or anything) as names: a def's defName, else its text. Empty when unread.</summary>
         private static List<string> ReadNames(object props, string field)
         {
@@ -257,6 +286,21 @@ namespace ColonyCouncil
             }
             return names;
         }
+
+        /// <summary>PokéWorld's rarity of a species, 1 (common) to 10 (legendary); 0 for anything else or when unread.</summary>
+        public static int RarityOf(ThingDef race) => Active && race != null && species.TryGetValue(race, out var sp) ? sp.rarity : 0;
+
+        /// <summary>A legendary species (its attributes; the top rarity where they can't be read).</summary>
+        public static bool LegendaryRace(ThingDef race) => Active && race != null && species.TryGetValue(race, out var sp) && sp.legendary;
+
+        /// <summary>What a species evolves into (pawn kinds); empty for a final form, anything else, or when unread.</summary>
+        public static List<PawnKindDef> EvolvesInto(ThingDef race) => Active && race != null && species.TryGetValue(race, out var sp) ? sp.evolvesInto : new List<PawnKindDef>();
+
+        /// <summary>A species' evolution line number; 0 for anything else or when unread.</summary>
+        public static int LineOf(ThingDef race) => Active && race != null && species.TryGetValue(race, out var sp) ? sp.line : 0;
+
+        /// <summary>Its generation is switched on in PokéWorld's settings now (as its spawner asks); true for anything else.</summary>
+        public static bool GenerationOnNow(ThingDef race) => !Active || race == null || !species.TryGetValue(race, out var sp) || sp.generation <= 0 || GenerationOn(sp.generation);
 
         /// <summary>A Pokémon's types by name (Grass, Poison...): empty for anything else or when unread.</summary>
         public static List<string> TypesOf(ThingDef race) => Active && race != null && species.TryGetValue(race, out var sp) ? sp.types : new List<string>();
