@@ -335,7 +335,10 @@ namespace ColonyCouncil
             "CC_GodB_Saw_",
             // The content round 3's on the land (Gods/OnMap/OwnRound3.cs): each leaves its own on the map (the trodden ring and
             // the warm newborn, the ripe field, the rich soil, the work done, the tide), or is a sight seen (the giant in the mist).
-            "CC_GodR3_Saw_"
+            "CC_GodR3_Saw_",
+            // The content round 8's on the land (Gods/OnMap/OwnRound8.cs): each leaves its own (the fish on the ground, the beast
+            // gone off the land, the snow banked and the cold eased, the clean ground, the caravan's goods).
+            "CC_GodR8_Saw_"
         };
 
         /// <summary>The Guest's small tests' keys begin so (CC_GodO_Saw_TestStory, _TestCook ...).</summary>

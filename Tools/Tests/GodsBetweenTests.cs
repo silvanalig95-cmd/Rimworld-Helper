@@ -49,8 +49,9 @@ public static class GodsBetweenTests
         // ================= The happenings and their pace =================
 
         var mine = OwnHappeningsMath.All.Where(OwnHappeningsMath.IsBetween).ToList();
-        // The first round's thirty-one, then round 7's fourteen (GodsBetweenFaithTests), each added after every older one.
-        C(mine.Count == 45 && mine.Min(h => (int)h) > (int)OwnHappening.RevelCup, $"forty-five, added after every older one so a save's list keeps its order ({mine.Count})");
+        // The first round's thirty-one, then round 7's fourteen (GodsBetweenFaithTests) and the content round 8's three
+        // (Round8GodsCouncilTests), each added after every older one.
+        C(mine.Count == 48 && mine.Min(h => (int)h) > (int)OwnHappening.RevelCup, $"forty-eight, added after every older one so a save's list keeps its order ({mine.Count})");
         foreach (var g in OwnHappeningsMath.Gods)
             C(mine.Count(h => OwnHappeningsMath.GodOf(h) == g) >= 2, g + ": two or more of its own");
         C(mine.Count(h => OwnHappeningsMath.GodOf(h) == "Helios") == 3 && mine.Contains(OwnHappening.HeliosSun), "Helios's three, out into the sun (C9) among them");

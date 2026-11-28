@@ -177,6 +177,17 @@ namespace ColonyCouncil
         [DebugAction("Rimfolk", "Gods: the faithful's place struck by lightning now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void FaithLightning() => Fire(OwnHappening.FaithLightning);
 
+        // ---- The content round 8 (Gods/OnMap/Between/BetweenRound8.cs) ----
+
+        [DebugAction("Rimfolk", "Gods: Ducat's good turn repaid with a meal now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DucatRepaid() => Fire(OwnHappening.DucatRepaid);
+
+        [DebugAction("Rimfolk", "Gods: Undertow's hungry one fed in the night now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void UndertowHunger() => Fire(OwnHappening.UndertowHunger);
+
+        [DebugAction("Rimfolk", "Gods: Tamiu's cat in the stores now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void MogMouser() => Fire(OwnHappening.MogMouser);
+
         // ---- The gods' rarest gifts (Gods/Touch/GodRareGifts.cs) ----
 
         [DebugAction("Rimfolk", "Gods: a rare gift (a god's weapon) now...", allowedGameStates = AllowedGameStates.PlayingOnMap)]

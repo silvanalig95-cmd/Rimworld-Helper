@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The content round 8's happenings of the gods (docs/content-round-8-gods-council.md, R8G-1 to R8G-8; Source/ColonyCouncil/
+    Gods/OnMap/OwnRound8.cs and Between/BetweenRound8.cs): what people say when they see them. One sentence each, people
+    talking, never a god's name in what is said of the land (their own guess), "doubt" for one who believes little; the lines
+    marked lowtech or !lowtech are for a colony before or after electricity. Joined at startup to the gods' own happenings'
+    pool (Rimfolk_Pool_GodOwnSaid: r8fishrain, r8gravewatch, r8windbreak, r8cleanground, r8lostcaravan; {WHAT} is what they
+    look at) and to the pool of the gods between the colony's people (Rimfolk_Pool_GodBetween_Say: <happening>_<part>, {OTHER}
+    the one spoken to, {FOOD} the meal, {BEAST} the vermin; "named" lines use {GOD}, the colony's name for the god, only where
+    the colony is sure; the Hunger is never named).
+  -->
+
+  <ColonyCouncil.FlavorExtensionDef>
+    <defName>Rimfolk_PoolExt_GodLand_Round8</defName>
+    <pool>Rimfolk_Pool_GodOwnSaid</pool>
+    <lines>
+      <plain>
+        <!-- R8G-1: the fish in the rain -->
+        <li>[r8fishrain] There are {WHAT} all over the yard, still flapping.</li>
+        <li>[r8fishrain] The rain brought fish down with it, look at them.</li>
+        <li>[r8fishrain] Somebody fetch a basket, it rained {WHAT}.</li>
+        <li>[r8fishrain,doubt] The storm must have sucked them out of the water somewhere and dropped them here.</li>
+        <li>[r8fishrain,doubt,!lowtech] A waterspout picked these up out at sea, that's all it is.</li>
+        <li>[r8fishrain,doubt,lowtech] My grandmother saw it rain fish once, she said the wind does it.</li>
+
+        <!-- R8G-2: the cat on the graves -->
+        <li>[r8gravewatch] That cat walked straight to the graves and the {WHAT} wouldn't come past it.</li>
+        <li>[r8gravewatch] The {WHAT} took one look at that cat on the grave and turned away.</li>
+        <li>[r8gravewatch] Something is keeping the {WHAT} away from our dead, and it's sitting on the grave.</li>
+        <li>[r8gravewatch,doubt] The {WHAT} wasn't hungry enough to bother with a cat, that's all.</li>
+        <li>[r8gravewatch,doubt] Cats sit on graves because the ground is warm, the {WHAT} just wandered off.</li>
+
+        <!-- R8G-3: the snow banked up -->
+        <li>[r8windbreak] The snow built itself up into a wall round me, and the wind just stopped.</li>
+        <li>[r8windbreak] I thought I was going to freeze out there, and then the snow sheltered me.</li>
+        <li>[r8windbreak] Something put that bank of snow between me and the wind.</li>
+        <li>[r8windbreak,doubt] The wind drifted the snow up beside me, and I was lucky it did.</li>
+        <li>[r8windbreak,doubt] Snow drifts where the wind drops it, and it dropped it in the right place.</li>
+
+        <!-- R8G-4: the clean ground -->
+        <li>[r8cleanground] The ground round the {WHAT} is clean, and yesterday it was poisoned.</li>
+        <li>[r8cleanground] Look at the grass coming up round that {WHAT}, where nothing would grow.</li>
+        <li>[r8cleanground] The poison has gone out of the ground by the {WHAT} overnight.</li>
+        <li>[r8cleanground,doubt] The rain must have washed the muck out of the soil there.</li>
+        <li>[r8cleanground,doubt] Trees clean the ground round them in time, everyone knows that.</li>
+
+        <!-- R8G-5: the lost caravan -->
+        <li>[r8lostcaravan] The wind's uncovered somebody's packs out here, and they're full.</li>
+        <li>[r8lostcaravan] There's {WHAT} in these old packs, just lying in the open.</li>
+        <li>[r8lostcaravan] Some caravan lost all this a long time ago, and now it's ours.</li>
+        <li>[r8lostcaravan,doubt] A caravan dropped these years back and the sand covered them, that's all.</li>
+        <li>[r8lostcaravan,doubt] Wind moves sand, and sand hides things, it's not a gift.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorExtensionDef>
+
+  <ColonyCouncil.FlavorExtensionDef>
+    <defName>Rimfolk_PoolExt_GodBetween_Round8</defName>
+    <pool>Rimfolk_Pool_GodBetween_Say</pool>
+    <lines>
+      <plain>
+        <!-- R8G-6: a good turn repaid -->
+        <li>[ducatrepaid_give] You carried me out of that fight, {OTHER}, so this is yours.</li>
+        <li>[ducatrepaid_give] Here, the best the stores had, I owe you more than a meal.</li>
+        <li>[ducatrepaid_give] I never thanked you for carrying me out, {OTHER}, so eat.</li>
+        <li>[ducatrepaid_give,named] A debt paid keeps {GOD} happy, so take it, {OTHER}.</li>
+        <li>[ducatrepaid_take] You didn't have to do this, {OTHER}, but I won't say no.</li>
+        <li>[ducatrepaid_take] Anyone would have carried you, but thank you.</li>
+        <li>[ducatrepaid_take] We're even now, {OTHER}, and that's good food.</li>
+
+        <!-- R8G-7: fed in the night (the Hunger never named) -->
+        <li>[undertowhunger_bring] Eat this, {OTHER}, I had enough at supper.</li>
+        <li>[undertowhunger_bring] I saw you weren't sleeping, so I brought you something.</li>
+        <li>[undertowhunger_bring] Here, it's not much, but it's hot.</li>
+        <li>[undertowhunger_thanks] I've been lying here so hungry I couldn't think, thank you.</li>
+        <li>[undertowhunger_thanks] You didn't have to give me yours, {OTHER}.</li>
+        <li>[undertowhunger_thanks] It felt darker in here before you came with that.</li>
+
+        <!-- R8G-8: the cat in the stores -->
+        <li>[mogmouser_earned] See, {OTHER}, that cat earns every scrap I give it.</li>
+        <li>[mogmouser_earned] That {BEAST} would have been in the grain by morning.</li>
+        <li>[mogmouser_earned] Feed a cat well and it keeps the vermin down, that's the old rule.</li>
+        <li>[mogmouser_earned,named] {GOD}'s cats look after the house that looks after them.</li>
+        <li>[mogmouser_grumble] Fine, it caught the {BEAST}, it's still not sleeping on the flour.</li>
+        <li>[mogmouser_grumble] One {BEAST}, and now we'll hear about that cat all week.</li>
+        <li>[mogmouser_grumble] It only caught it because it was in the stores already.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorExtensionDef>
+
+</Defs>

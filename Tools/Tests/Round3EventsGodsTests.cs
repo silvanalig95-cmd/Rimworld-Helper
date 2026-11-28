@@ -157,7 +157,8 @@ public static class Round3EventsGodsTests
         var six = OwnHappeningsMath.Land3;
         C(six.Length == 6 && six.SequenceEqual(new[] { OwnHappening.BellwetherNewborn, OwnHappening.HeliosRipen, OwnHappening.MorelFoxfire, OwnHappening.PipFinished, OwnHappening.SeleneTide, OwnHappening.CirrusGlory }),
             "six happenings on the land");
-        C(six.All(h => (int)h > (int)OwnHappening.FaithLightning) && (int)six.Last() == OwnHappeningsMath.All.Length - 1 && OwnHappeningsMath.FirstLand3 == six[0],
+        // The content round 8's come after them (Round8GodsCouncilTests).
+        C(six.All(h => (int)h > (int)OwnHappening.FaithLightning) && (int)six.Last() == (int)OwnHappeningsMath.FirstRound8 - 1 && OwnHappeningsMath.FirstLand3 == six[0],
             "added after every older one, so a save's list of when each last came keeps its order");
         C(six.All(OwnHappeningsMath.IsLand3) && !six.Any(OwnHappeningsMath.IsBetween) && !OwnHappeningsMath.IsLand3(OwnHappening.FaithLightning) && OwnHappeningsMath.IsBetween(OwnHappening.FaithLightning),
             "on the land, none of them between two people");

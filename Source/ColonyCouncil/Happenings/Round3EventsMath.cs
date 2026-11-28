@@ -135,8 +135,8 @@ namespace ColonyCouncil
         /// <summary>The first of the content round 3's happenings on the land in the shared list (added last, so a save keeps its order).</summary>
         public const OwnHappening FirstLand3 = OwnHappening.BellwetherNewborn;
 
-        /// <summary>A happening is one of the content round 3's on the land.</summary>
-        public static bool IsLand3(OwnHappening h) => h >= FirstLand3;
+        /// <summary>A happening is one of the content round 3's on the land (the content round 8's come after them).</summary>
+        public static bool IsLand3(OwnHappening h) => h >= FirstLand3 && h < FirstRound8;
 
         /// <summary>The six, in order.</summary>
         public static readonly OwnHappening[] Land3 =
