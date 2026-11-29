@@ -1022,8 +1022,9 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
-- **To do when the player asks (29 November 2026; being looked into, then a proposal list): Quiet Wonders' effects for
-  the gods and all of Rimfolk.** The player: "the Quiet Wonders mod should rewally also provide you with a ton of visual
+- **Picked (29 November 2026, all eight: each god's own, shrines and offerings, the dead and remembrance, the gods'
+  festivals, land and weather, people's moments, camps and visitors, its sounds); built in three parts, two released in
+  0.345.0 (the Done entry below), the gods' part to follow: Quiet Wonders' effects for the gods and all of Rimfolk.** The player: "the Quiet Wonders mod should rewally also provide you with a ton of visual
   effects for gods and all other rimfolk occurences, please keep that in mind and review where it could be applied now"
   (a standing rule now in CLAUDE.md). Known: Quiet Wonders (choco.quietwonders, 3822357701) has 70 FleckDefs (QW_Wisp,
   QW_Glow, QW_GlowRing, QW_Sparkle, QW_Glint, QW_Memory, QW_Firefly, QW_Moth, QW_Butterfly*, QW_Petal, QW_Pollen, QW_Seed,
@@ -1035,6 +1036,23 @@ most sense." So, in this order, three builds at a time:
   QW_RockCrumble, QW_SurfWash, QW_WallCrumbs). Its bigger scenes (rainbow, moon path, shooting stars, light shafts, glow
   tide, masterwork) are its own systems. Rimfolk's effects now: mostly the game's dust puffs (118), micro sparks (65),
   lightning glows (28), heat glows (19), smoke (27), in the gods (49 files) and the peoples' events (42) above all.
+- **Done (29 November 2026, 0.345.0; the player's picks above): Quiet Wonders' effects in the land and the colony's
+  moments.** Shared helper `Integrations/QuietWondersFx.cs` (`Show`, `ShowWith` with facing, `Scatter`, `ScatterAny`,
+  `Domain`, `Play`; through `QuietWonders.QWSpawn.Fleck` by name, else `map.flecks.CreateFleck`; every call answers whether
+  it showed, the game's effect the fallback) and `QuietWondersFxMath.cs` (presets from Quiet Wonders' own calls, with rest
+  on the ground for its Fall and Chip kinds and a chip's throw; `WaterOnly` for its Float kind: QW_Petal, QW_FloatLeaf,
+  QW_Ice; `PetalFall` = its leaf in petal colours; each god domain's effects); setting `quietWondersFx` (on).
+  - Land and weather (`Nature/QWLand.cs`, `QWLandMath.cs`, `docs/quiet-wonders-land.md`): ground marks, landslides,
+    sinkholes, the waking mountain (chips, steam, embers, ash flakes, not under Odyssey's own ash), regrowth seeds, a pond
+    risen (frogs), birds leaving and coming back and over crossing herds, the fish run, the bog, fog, the marsh path, seals,
+    storm leavings, the rockslide, the warm vent, "the birds come back", "the pond drawn back"; seven sounds (not
+    QW_EaveDrip). `DilemmaEffect_LandSight` on two events. Tests: QWLandTests.
+  - People, camps, visitors (`Integrations/QWPeople.cs`, `QWPCamps.cs`, `QWPMath.cs`, `docs/quiet-wonders-people.md`):
+    inspirations Rimfolk gives, wishes granted, dreams come true, weddings (falling petals), leaving, hand-overs, a death
+    in old age, a grave remembered at, toasts and torches, camp and gathering fires, a camp or band walking in, caravans,
+    the snow crew, seiners, well-diggers, snow and stone carvers. Fixed: R8C's splash ignored the setting; a trial pit's
+    dirt showed at the fire. Tests: QWPeopleTests.
+  - Not seen in the game: all of it (each doc lists what to look at first).
 - **Done (29 November 2026, 0.344.2; the player, with a screenshot of the quest "ERR: Shelter for [lodgerIndef]" and the
   save Eastern_Menistan_2.7z: "more missions/events from this seem to be bugged").** The save (Rimfolk 0.344.0, before the
   {PLACE} fix of 0.344.1, which mends the rafts' name on load): quest 12 is the game's own `Hospitality_Joiners` (Royalty),

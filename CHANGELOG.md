@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Quiet Wonders in the land and the colony's moments
+
+*29 November 2026, version 0.345.0*
+
+- With Quiet Wonders, the land's moments show its effects: rock chips and dust where a landslide, a cave, a fissure or a sinkhole comes down, steam at new springs and vents, and embers and grey ash at a waking mountain.
+- Birds fly off when the land's birds leave for the winter and fly back in spring, fish leap during the fish run, frogs hop into a pond that has risen, seeds drift where the land grows back, and mist gathers round someone lost in the fog.
+- People's moments show sparkles at an inspiration or a granted wish, wisps over the bed of a dream that came true, falling petals at a wedding, and memory lights at a farewell, at a death in old age and over a grave someone visits.
+- Camp and gathering fires send up threads of smoke and embers, the snow crew throws up snow, the beach-seiners splash, the well-diggers raise dust and rock chips, and caravans coming in raise dust behind them.
+- Seven of Quiet Wonders' sounds play where they fit, among them rock crumbling, fish splashing, surf on the shore and marsh bubbles. A setting under Quiet Wonders turns all of it off; without the mod everything looks as before.
+- Fixed: the beach-seiners' splash showed Quiet Wonders' effect with its setting off, and a well-digger's trial pit showed its dirt at the camp's fire.
+
 ## No broken quests offered
 
 *29 November 2026, version 0.344.2*
