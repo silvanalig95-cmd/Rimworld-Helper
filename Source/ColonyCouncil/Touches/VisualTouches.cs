@@ -31,6 +31,9 @@ namespace ColonyCouncil
     /// flecks, each only on cells in view. Once an in-game hour, one ambient line or hum at most. No textures, materials,
     /// shaders or looping sounds; the only sound is a one-shot bell. Lists are small, capped and cleared when the setting
     /// is off. Nothing is saved.</para>
+    /// <para>With Quiet Wonders (its setting on), its own effects where they fit: a fire's thread of smoke and embers, dust
+    /// behind a camp or a band walking in, and on the same look the round 8 camps' work and the caravans coming in
+    /// (Integrations/QWPCamps.cs); the game's own where it shows nothing.</para>
     /// </remarks>
     public class VisualTouches : GameComponent
     {
@@ -188,6 +191,8 @@ namespace ColonyCouncil
             if (conditions.GetActiveCondition<GameCondition_Fireflies>() != null && !WeatherMods.OwnFireflies) Fireflies(map, view);
             if (GameCondition_Hail.Falling(map)) HailAround(map, view);
             if (pulses % 4 == 0) CampFire(map, view);
+            // Quiet Wonders' effects at the round 8 camps' work and behind caravans coming in (Integrations/QWPCamps.cs).
+            QWPCamps.Pulse(map, view, pulses);
             // Breath in the cold, steam off fires and the sauna (Immersion/WeatherTouches.cs).
             WeatherTouches.Pulse(map, view, pulses);
         }
@@ -301,8 +306,11 @@ namespace ColonyCouncil
             var fuel = fire.TryGetComp<CompRefuelable>();
             if (fuel != null && !fuel.HasFuel) return false;
             var top = fire.DrawPos + new Vector3(Rand.Range(-0.15f, 0.15f), 0f, 0.3f);
+            bool dark = Dark(map);
+            // Quiet Wonders' thread of smoke and embers where it is on (Integrations/QWPCamps.cs), the game's own after.
+            if (QWPCamps.FireSmoke(fire, map, top, dark)) return true;
             FleckMaker.ThrowSmoke(top, map, Rand.Range(0.45f, 0.7f));
-            if (Dark(map) && Rand.Chance(0.5f)) FleckMaker.ThrowMicroSparks(fire.DrawPos, map);
+            if (dark && Rand.Chance(0.5f)) FleckMaker.ThrowMicroSparks(fire.DrawPos, map);
             return true;
         }
 
@@ -333,7 +341,8 @@ namespace ColonyCouncil
                 {
                     if (made >= 8) break;
                     if (!view.Contains(p.Position) || !Dusty(map, p.Position)) continue;
-                    FleckMaker.ThrowDustPuffThick(p.DrawPos, map, Rand.Range(1.5f, 2.2f), DustColor);
+                    // Quiet Wonders' dust where it is on (Integrations/QWPCamps.cs), the game's own after.
+                    if (!QWPCamps.Dust(map, p)) FleckMaker.ThrowDustPuffThick(p.DrawPos, map, Rand.Range(1.5f, 2.2f), DustColor);
                     made++;
                 }
             }
@@ -357,7 +366,7 @@ namespace ColonyCouncil
                 if (made >= 4) break;
                 if (p == null || p.Dead || !p.Spawned || p.Map != map || p.pather == null || !p.pather.Moving) continue;
                 if (!view.Contains(p.Position) || !Dusty(map, p.Position) || !Rand.Chance(0.6f)) continue;
-                FleckMaker.ThrowDustPuffThick(p.DrawPos + new Vector3(0f, 0f, -0.3f), map, Rand.Range(1.1f, 1.7f), DustColor);
+                if (!QWPCamps.Dust(map, p)) FleckMaker.ThrowDustPuffThick(p.DrawPos + new Vector3(0f, 0f, -0.3f), map, Rand.Range(1.1f, 1.7f), DustColor);
                 made++;
             }
         }

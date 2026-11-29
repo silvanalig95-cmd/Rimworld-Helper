@@ -170,6 +170,8 @@ namespace ColonyCouncil
             var comp = CouncilGameComponent.Instance;
             int age = (int)p.ageTracker.AgeBiologicalYearsFloat;
             comp?.AddChronicle(new ChronicleEntry(ChronicleKind.Life, "CC_Life_LastSeason_Chronicle".Translate(p.Named("PAWN"), age.Named("AGE")).Resolve(), p));
+            // Quiet Wonders' memory lights over the bed where it is on (Integrations/QWPeople.cs).
+            QWPeople.LastSleep(p);
             p.Kill(null, h);
         }
 

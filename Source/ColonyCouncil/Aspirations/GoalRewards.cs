@@ -120,9 +120,13 @@ namespace ColonyCouncil
             if (h == null || h.Inspired) return;
             string name = GoalRewardMath.InspirationFor(a.mark?.defName, a.def.record == "PrisonersRecruited");
             foreach (var d in new[] { DefDatabase<InspirationDef>.GetNamedSilentFail(name), DefDatabase<InspirationDef>.GetNamedSilentFail("Frenzy_Work") })
-                if (d != null && d.Worker.InspirationCanOccur(p) && h.TryStartInspiration(d, "CC_Asp_InspiredBy".Translate(a.Goal).Resolve(), true)) return;
+                if (d != null && d.Worker.InspirationCanOccur(p) && h.TryStartInspiration(d, "CC_Asp_InspiredBy".Translate(a.Goal).Resolve(), true))
+                {
+                    QWPeople.Inspired(p);
+                    return;
+                }
             var any = h.GetRandomAvailableInspirationDef();
-            if (any != null) h.TryStartInspiration(any, null, true);
+            if (any != null && h.TryStartInspiration(any, null, true)) QWPeople.Inspired(p);
         }
 
         /// <summary>The memory of the one a toast was raised to, and of the one who raised it.</summary>

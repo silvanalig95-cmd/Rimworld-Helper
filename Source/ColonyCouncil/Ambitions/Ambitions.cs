@@ -1055,7 +1055,7 @@ namespace ColonyCouncil
             {
                 var h = a.proposer.mindState?.inspirationHandler;
                 var insp = h?.GetRandomAvailableInspirationDef();
-                if (insp != null && !h.Inspired) h.TryStartInspiration(insp, "CC_Ambition_Inspired".Translate(a.proposer.Named("PAWN")).Resolve());
+                if (insp != null && !h.Inspired && h.TryStartInspiration(insp, "CC_Ambition_Inspired".Translate(a.proposer.Named("PAWN")).Resolve())) QWPeople.Inspired(a.proposer);
             }
             string line = a.proposer != null ? (a.def.achieved.Pick(ToneUtility.ToneFor(a.proposer), null, a.proposer) ?? "").Formatted(a.proposer.Named("PAWN")).Resolve() : "";
             float daysTaken = (Find.TickManager.TicksGame - a.startTick) / (float)GenDate.TicksPerDay;

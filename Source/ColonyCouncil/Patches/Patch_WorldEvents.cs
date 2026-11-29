@@ -72,6 +72,8 @@ namespace ColonyCouncil
             {
                 WorldReactions.Wedding(firstPawn, secondPawn);
                 VisualTouches.Wedding(firstPawn, secondPawn);
+                // Quiet Wonders' petals coming down over them where it is on (Integrations/QWPeople.cs).
+                QWPeople.Wedding(firstPawn, secondPawn);
                 TalkHooks.Wedding(firstPawn, secondPawn);
                 WeddingPlans.Married(firstPawn, secondPawn);
                 // A match with another people (Diplomacy/Matches.cs): the marriage alliance.

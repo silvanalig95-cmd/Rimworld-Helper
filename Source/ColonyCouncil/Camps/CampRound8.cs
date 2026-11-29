@@ -57,15 +57,16 @@ namespace ColonyCouncil
         /// <summary>Silver paid for work they never got to, carried back to the gate by one of them (the round 3 camps' way).</summary>
         public static void Refund(Camp c, int fee, string key, Pawn colonist) => CampRound3.Refund(c, fee, key, colonist);
 
-        /// <summary>A splash where the water is worked: Quiet Wonders' splash where it is on, the game's own after.</summary>
-        public static void Splash(Map map, IntVec3 at)
+        /// <summary>
+        /// A splash where the water is worked: Quiet Wonders' splashes and rings where it is on (Integrations/QWPCamps.cs),
+        /// with <paramref name="haul"/> the sound of fish in the net too; the game's own after.
+        /// </summary>
+        public static void Splash(Map map, IntVec3 at, bool haul = false)
         {
             if (map == null || !at.IsValid || !at.InBounds(map)) return;
             try
             {
-                var qw = DefDatabase<FleckDef>.GetNamedSilentFail("QW_Splash");
-                if (qw != null) FleckMaker.Static(at.ToVector3Shifted(), map, qw, 1.4f);
-                else FleckMaker.WaterSplash(at.ToVector3Shifted(), map, 1.6f, 4f);
+                if (QWPCamps.SplashBurst(map, at, haul) == 0) FleckMaker.WaterSplash(at.ToVector3Shifted(), map, 1.6f, 4f);
             }
             catch (Exception e)
             {
@@ -380,11 +381,12 @@ namespace ColonyCouncil
                 c.SayMoment(p, "dowse", 0.2f);
                 return CampRound2.Work("Rimfolk_R8C_CampDowse", at, new LocalTargetInfo((at + GenAdj.CardinalDirections[Rand.Range(0, 4)] * 3).ClampInsideMap(map)));
             }
-            // A trial pit by their fire.
+            // A trial pit by their fire: dug from beside it, so the spade's dirt shows at the pit (it showed at the fire).
             var pit = CampRound3.ByFire(c, p, 4);
             if (!pit.IsValid) return null;
+            var stand = R8CCamps.Beside(map, p, pit, 1);
             c.SayMoment(p, "dig", 0.1f);
-            return CampRound2.Work(DigJob, pit, new LocalTargetInfo(c.FireCell));
+            return stand.IsValid ? CampRound2.Work(DigJob, stand, new LocalTargetInfo(pit)) : CampRound2.Work(DigJob, pit, new LocalTargetInfo(c.FireCell));
         }
 
         public override void Leaving(Camp c)
@@ -836,7 +838,7 @@ namespace ColonyCouncil
             }
             st.hauls++;
             st.fish += n;
-            R8CCamps.Splash(map, st.sea);
+            R8CCamps.Splash(map, st.sea, true);
             c.SayMoment(by, "haul", helping ? 1f : 0.5f);
             if (!helping) return;
             int share = R8CMath.Share(n);

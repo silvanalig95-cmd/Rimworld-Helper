@@ -558,6 +558,8 @@ namespace ColonyCouncil
                             Speech.Say(b, Flavor.FromPool("Rimfolk_Pool_HandOverFarewell", b, null, null, "staying"), a);
                         }
                         SocialLog.Add(a, b, "CC_HandOver_FarewellLog".Translate(a.Named("PAWN"), b.Named("OTHER")).Resolve(), false);
+                        // Quiet Wonders' memory lights between them where it is on (Integrations/QWPeople.cs).
+                        QWPeople.Parting(a, b);
                     }, 8f, 1f);
                 }
             }

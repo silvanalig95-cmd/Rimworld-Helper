@@ -77,7 +77,8 @@ namespace ColonyCouncil
                 seen = true;
                 if (!coming || made >= 2 || p.pather == null || !p.pather.Moving || !Rand.Chance(0.45f)) continue;
                 if (!VisualTouches.Dusty(map, p.Position) || VisualTouches.Wet(map)) continue;
-                FleckMaker.ThrowDustPuffThick(p.DrawPos + new Vector3(0f, 0f, -0.3f), map, Rand.Range(0.8f, 1.2f), DustColor);
+                // Quiet Wonders' dust where it is on (Integrations/QWPCamps.cs), the game's own after.
+                if (!QWPCamps.Dust(map, p)) FleckMaker.ThrowDustPuffThick(p.DrawPos + new Vector3(0f, 0f, -0.3f), map, Rand.Range(0.8f, 1.2f), DustColor);
                 made++;
             }
             if (!seen || campSeen == camp.id || !Speaks) return;

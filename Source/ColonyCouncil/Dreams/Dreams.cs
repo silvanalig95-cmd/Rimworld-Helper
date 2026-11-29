@@ -742,6 +742,8 @@ namespace ColonyCouncil
             if (p == null || p.Dead) return;
             string text = "CC_Dream_CameTrue".Translate(p.Named("PAWN"), (o.text ?? "").Named("DREAM")).Resolve();
             Notify.Message(text, p.Spawned ? new LookTargets(p) : LookTargets.Invalid, o.def.omen.good ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NegativeEvent, Importance.Important);
+            // Quiet Wonders' wisp over their bed where it is on (Integrations/QWPeople.cs).
+            QWPeople.DreamCameTrue(p, o.def.omen.good);
             comp.AddChronicle(new ChronicleEntry(ChronicleKind.Dream, text, p));
             comp.annals.Notify_Omen(p, o.def.label);
             comp.aspirations.Notify(p, "omen");

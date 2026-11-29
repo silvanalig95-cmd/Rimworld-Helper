@@ -797,7 +797,8 @@ namespace ColonyCouncil
                 }
                 // Left to the colony: theirs no more, so never packed; the colony's art, to dedicate to a god if it will.
                 built.SetFaction(Faction.OfPlayer);
-                FleckMaker.ThrowDustPuff(st.site, map, 1.5f);
+                // Quiet Wonders' dust and chips where it is on (Integrations/QWPCamps.cs), the game's own puff after.
+                if (QWPCamps.StoneBurst(map, st.site) == 0) FleckMaker.ThrowDustPuff(st.site, map, 1.5f);
             }
             catch (Exception e)
             {
