@@ -451,7 +451,8 @@ namespace ColonyCouncil
                     var p = (Plant)ThingMaker.MakeThing(heal);
                     p.Growth = Rand.Range(0.4f, 0.7f);
                     GenSpawn.Spawn(p, c, map);
-                    FleckMaker.ThrowDustPuff(c, map, 0.4f);
+                    // Her own where the healroot came up (a petal, pollen, a bee), else a puff of earth.
+                    if (QWGodFx.God(map, g, c.ToVector3Shifted(), 1, 0.3f) == 0) FleckMaker.ThrowDustPuff(c, map, 0.4f);
                     n++;
                 }
                 catch (Exception e)

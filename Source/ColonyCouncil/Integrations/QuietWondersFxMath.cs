@@ -98,7 +98,7 @@ namespace ColonyCouncil
             switch (domain)
             {
                 case "Harvest": return new[] { "QW_Seed", "QW_Pollen", "QW_Butterfly" };
-                case "Storm": return new[] { "QW_LitFlake", "QW_Swirl", "QW_Glint" };
+                case "Storm": return new[] { "QW_Drip", "QW_Swirl", "QW_Glint" };
                 case "Hunt": return new[] { "QW_Leaf", "QW_BirdBrown", "QW_Dust" };
                 case "Healing": return new[] { "QW_Glow", "QW_Sparkle" };
                 case "War": return new[] { "QW_Ember", "QW_Smoke" };

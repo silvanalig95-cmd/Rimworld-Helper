@@ -52,7 +52,8 @@ namespace ColonyCouncil
             s.thing = thing;
             s.word = thing.LabelShort;
             var loc = at.ToVector3Shifted();
-            for (int i = 0; i < 5; i++) FleckMaker.ThrowMicroSparks(loc + Rand.InsideUnitCircleVec3 * 0.6f, map);
+            if (QWGodFx.God(map, g, loc, 5, 0.6f) == 0)
+                for (int i = 0; i < 5; i++) FleckMaker.ThrowMicroSparks(loc + Rand.InsideUnitCircleVec3 * 0.6f, map);
             FleckMaker.ThrowHeatGlow(at, map, 2.2f);
             FleckMaker.ThrowFireGlow(loc, map, 1.6f);
             OwnBetween.Show(g, map, at);

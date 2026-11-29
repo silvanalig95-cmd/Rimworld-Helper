@@ -516,6 +516,8 @@ namespace ColonyCouncil
                 o.precious ? "precious" : null);
             if (!words.NullOrEmpty()) Speech.Say(p, words);
             Worship.PriestLight(p, shrine.Position);
+            // With Quiet Wonders: glints off silver or gold as it is set down, embers rising where it is laid on a lit fire (Gods/QWGodFx.cs).
+            QWGodFx.Laid(lying, shrine, o.kind == OfferingKind.Silver);
             CouncilGameComponent.GiveThought(p, o.precious ? OfferingGiftsDefOf.Rimfolk_Worship_OfferedPrecious : WorshipDefOf.Rimfolk_Worship_Offered);
             // The carrier's own belief in the god it was for (Gods/Belief/PawnGods.cs).
             PawnGods.Offered(p, g);

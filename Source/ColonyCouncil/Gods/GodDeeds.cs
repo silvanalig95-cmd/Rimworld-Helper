@@ -162,9 +162,13 @@ namespace ColonyCouncil
 
         // ================= A funeral (the eulogy) =================
 
-        /// <summary>A eulogy said over one of the colony's dead (Secrets/Vendettas.cs): the gods of the dead pleased, more when the body lies in a grave.</summary>
+        /// <summary>
+        /// A eulogy said over one of the colony's dead (Secrets/Vendettas.cs): the gods of the dead pleased, more when the body
+        /// lies in a grave; and, with Quiet Wonders, memory lights rising off that grave (whatever the gods' setting).
+        /// </summary>
         public static string Funeral(Pawn dead, Pawn speaker)
         {
+            QWGodFx.Eulogy(dead);
             if (!Gods.On || dead == null || speaker == null) return null;
             try
             {

@@ -57,7 +57,7 @@ namespace ColonyCouncil
             if (fish.stackCount <= 0) catches.Remove(fish);
             // The splash at the spot, seen by anyone looking.
             var at = cell.IsValid && cell.InBounds(map) ? cell : p.Position;
-            FleckMaker.WaterSplash(at.ToVector3Shifted(), map, 1.2f, 4f);
+            if (QWGodFx.WaterSigns(map, at.ToVector3Shifted(), 3, 0.5f) == 0) FleckMaker.WaterSplash(at.ToVector3Shifted(), map, 1.2f, 4f);
             if (biting != null) p.health.AddHediff(biting);
             PawnGodsActs.RiteKept(p, g);
             int now = Find.TickManager.TicksGame;

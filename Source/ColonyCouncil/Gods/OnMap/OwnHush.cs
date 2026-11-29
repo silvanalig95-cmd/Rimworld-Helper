@@ -204,7 +204,7 @@ namespace ColonyCouncil
                 OwnHappenings.Rime(map, c, k % 2 == 0 ? 0.6f : 0.4f);
             }
             OwnHappenings.ModMote(map, at, new Color(0.85f, 0.93f, 1f), 0.9f, "Mote_WhiteIce", "Mote_Ice");
-            OwnHappenings.Glow(map, at, new Color(0.85f, 0.93f, 1f), 6, 1.5f, 0.35f);
+            OwnHappenings.Glow(map, at, new Color(0.85f, 0.93f, 1f), 6, 1.5f, 0.35f, "Hush");
             s.wordMap = map;
             s.wordAt = at;
             s.word = (int)word;
@@ -407,7 +407,9 @@ namespace ColonyCouncil
             {
                 float d = map.snowGrid.GetDepth(c);
                 if (d > 0f) map.snowGrid.SetDepth(c, Mathf.Max(0f, d - 0.4f));
-                if (Rand.Chance(0.15f)) FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(0.5f, 0.9f), new Color(0.75f, 0.85f, 0.95f, 0.4f));
+                // The snow going to vapour as the cold breaks: Quiet Wonders' own (fewer, each larger) where it is on, else a pale haze.
+                if (Rand.Chance(QWGodFx.On ? 0.06f : 0.15f) && !QuietWondersFx.Show(map, "QW_Vapor", c.ToVector3Shifted(), new Color(0.85f, 0.92f, 1f)))
+                    FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(0.5f, 0.9f), new Color(0.75f, 0.85f, 0.95f, 0.4f));
             }
             OwnHappenings.Glow(map, f.Position, new Color(1f, 0.9f, 0.7f), 8, 1f, 0.4f);
             OwnHappenings.Memory(k, SatUpThought);
@@ -630,7 +632,9 @@ namespace ColonyCouncil
             string dead = grave.Corpse.InnerPawn.LabelShort;
             foreach (var c in grave.OccupiedRect().ExpandedBy(1).Cells) OwnHappenings.Rime(map, c, 0.7f);
             OwnHappenings.ModMote(map, grave.Position, new Color(0.9f, 0.95f, 1f), 1.2f, "Mote_WhiteIce", "Mote_Ice");
-            OwnHappenings.Glow(map, grave.Position, new Color(0.88f, 0.94f, 1f), 10, 1.2f, 0.4f);
+            OwnHappenings.Glow(map, grave.Position, new Color(0.88f, 0.94f, 1f), 10, 1.2f, 0.4f, "Hush");
+            // A death remembered: Quiet Wonders' memory lights rising off the grave (nothing in their place without it).
+            QWGodFx.Memory(map, grave.TrueCenter(), 2, 0.4f);
             try
             {
                 if (Find.CurrentMap == map) Find.MusicManagerPlay.ForceFadeoutAndSilenceFor(12f, 0.6f, true);
@@ -694,7 +698,7 @@ namespace ColonyCouncil
                     CouncilLog.ErrorOnce("gods: mushrooms where the frost lay", e);
                 }
             }
-            OwnHappenings.Glow(map, grave.Position, new Color(0.7f, 0.85f, 0.6f), 6, 1.5f, 0.35f);
+            OwnHappenings.Glow(map, grave.Position, new Color(0.7f, 0.85f, 0.6f), 6, 1.5f, 0.35f, "Morel");
             var seer = OwnHappenings.Seer(map, grave.Position, 25f);
             var morel = OwnHappenings.God("Morel");
             if (seer != null) OwnHappenings.SayFromWith(seer, Pool, morel, new[] { dead.Named("DEAD") }, "melt");

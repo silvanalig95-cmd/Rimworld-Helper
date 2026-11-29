@@ -535,7 +535,7 @@ namespace ColonyCouncil
             PawnGods.Gift(p, g, label);
             b.AddGift(new GodGiftHeld { god = g.id, pawn = p, kind = kind, what = what, label = label, thing = thing, price = (GodPrice)d.stage });
             Gods.AddFavour(g, map, GodWorldMath.GiftTaken, GodWorld.T("CC_GW_Gift_Why", g, p.Named("PAWN"), label.Named("GIFT")));
-            FleckMaker.ThrowMetaIcon(p.Position, map, FleckDefOf.PsycastAreaEffect);
+            if (!p.Spawned || QWGodFx.God(map, g, p.DrawPos, 3, 0.6f) == 0) FleckMaker.ThrowMetaIcon(p.Position, map, FleckDefOf.PsycastAreaEffect);
             // What is seen in the morning, and nothing of why.
             string text = "CC_GW_Gift_Text".Translate(p.Named("PAWN")).Resolve() + " " + ("CC_GW_Morning_" + kind).Translate(p.Named("PAWN"), label.Named("GIFT")).Resolve();
             if (paid != null) text += " " + paid;
@@ -622,7 +622,7 @@ namespace ColonyCouncil
             Undo(gift);
             Gods.AddFavour(r, map, GodWorldMath.UndoLetGo, GodWorld.T("CC_GW_Undo_WhyLetGo", r, p.Named("PAWN")));
             if (g != null) Gods.AddFavour(g, map, GodWorldMath.UndoGiverLoss, GodWorld.T("CC_GW_Undo_WhyLost", g, p.Named("PAWN"), r.name.Named("OTHER")));
-            if (p.Spawned) FleckMaker.ThrowMetaIcon(p.Position, p.Map, FleckDefOf.PsycastAreaEffect);
+            if (p.Spawned && QWGodFx.God(p.Map, r, p.DrawPos, 3, 0.6f) == 0) FleckMaker.ThrowMetaIcon(p.Position, p.Map, FleckDefOf.PsycastAreaEffect);
             GodWorld.Moment(r, map, PresenceKind.Act, p.Spawned ? p.Position : IntVec3.Invalid, null, "CC_GW_Undo_DoneLabel".Translate(p.Named("PAWN")).Resolve(),
                 "CC_GW_Undo_Done".Translate(p.Named("PAWN"), (gift.label ?? "").Named("GIFT")).Resolve(), true, LetterDefOf.NegativeEvent, p.Spawned ? new LookTargets(p) : null);
         }

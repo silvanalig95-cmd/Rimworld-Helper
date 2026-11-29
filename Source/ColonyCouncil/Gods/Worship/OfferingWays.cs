@@ -51,13 +51,15 @@ namespace ColonyCouncil
             {
                 o.stage = 1;
                 GodOmens.Rime(map, cell);
-                for (int i = 0; i < 6; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.4f, 0.4f), 0f, Rand.Range(-0.3f, 0.4f)), map, 0.3f, Frost, 0f, 0.1f, 0f, 1.4f);
+                if (QWGodFx.SnowSparkle(map, cell.ToVector3Shifted(), 4, 0.4f) == 0)
+                    for (int i = 0; i < 6; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.4f, 0.4f), 0f, Rand.Range(-0.3f, 0.4f)), map, 0.3f, Frost, 0f, 0.1f, 0f, 1.4f);
             }
             else if (OfferingWayMath.NoonLightNow(w, hour))
             {
                 o.stage = 1;
                 Worship.Glow(map, cell, g);
-                for (int i = 0; i < 8; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map, 0.4f, Sun, 0f, 0.3f, 0f, 1.2f);
+                if (QWGodFx.Lights(map, cell.ToVector3Shifted(), Sun, 8, 0.5f, 0.4f) == 0)
+                    for (int i = 0; i < 8; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map, 0.4f, Sun, 0f, 0.3f, 0f, 1.2f);
             }
         }
 
@@ -84,7 +86,8 @@ namespace ColonyCouncil
                 {
                     Gone(thing);
                     var tree = Sapling(map, cell);
-                    for (int i = 0; i < 8; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map, 0.35f, Green, 0f, 0.3f, 0f, 1.2f);
+                    if (QWGodFx.God(map, g, cell.ToVector3Shifted(), 4, 0.6f) == 0)
+                        for (int i = 0; i < 8; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map, 0.35f, Green, 0f, 0.3f, 0f, 1.2f);
                     if (tree == null)
                     {
                         if (ThingDefOf.Filth_Dirt != null) FilthMaker.TryMakeFilth(cell, map, ThingDefOf.Filth_Dirt);
@@ -98,7 +101,8 @@ namespace ColonyCouncil
                     if (ThingDefOf.Filth_RubbleRock != null) FilthMaker.TryMakeFilth(cell, map, ThingDefOf.Filth_RubbleRock);
                     FleckMaker.ThrowDustPuffThick(cell.ToVector3Shifted(), map, 1.2f, new Color(0.5f, 0.45f, 0.4f, 0.7f));
                     FleckMaker.ThrowHeatGlow(cell, map, 1.4f);
-                    FleckMaker.ThrowAirPuffUp(cell.ToVector3Shifted(), map);
+                    // Embers rising off the crack where it went down: Quiet Wonders' own where it is on, else warm air.
+                    if (QWGodFx.Embers(map, cell.ToVector3Shifted(), 5, 0.4f) == 0) FleckMaker.ThrowAirPuffUp(cell.ToVector3Shifted(), map);
                     GenTemperature.PushHeat(cell, map, 30f);
                     return felt;
                 case OfferingWay.Grazed:
@@ -119,7 +123,9 @@ namespace ColonyCouncil
                     }
                     else if (ThingDefOf.Filth_Dirt != null) FilthMaker.TryMakeFilth(cell, map, ThingDefOf.Filth_Dirt);
                     Mushroom(map, cell);
-                    for (int i = 0; i < 6; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted(), map, 0.3f, new Color(0.9f, 0.88f, 0.75f), Rand.Range(-40f, 40f), 0.15f, 0f, 1.6f);
+                    // Pale spores off the black soil: Quiet Wonders' pollen, pale, where it is on.
+                    if (QuietWondersFx.Scatter(map, "QW_Pollen", cell.ToVector3Shifted(), 4, 0.4f, new Color(0.9f, 0.88f, 0.75f, 0.8f)) == 0)
+                        for (int i = 0; i < 6; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted(), map, 0.3f, new Color(0.9f, 0.88f, 0.75f), Rand.Range(-40f, 40f), 0.15f, 0f, 1.6f);
                     return felt;
                 }
                 case OfferingWay.Guest:
@@ -131,7 +137,7 @@ namespace ColonyCouncil
                     Gone(thing);
                     var broken = map.listerBuildings.allBuildingsColonist.Where(b => b.Spawned && b.GetComp<CompBreakdownable>()?.BrokenDown == true)
                         .OrderBy(b => b.Position.DistanceToSquared(cell)).FirstOrDefault();
-                    FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), map);
+                    if (QWGodFx.Sparks(map, cell.ToVector3Shifted(), 2) == 0) FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), map);
                     if (broken != null)
                     {
                         try
@@ -142,7 +148,8 @@ namespace ColonyCouncil
                         {
                             CouncilLog.ErrorOnce("worship: a machine mended", e);
                         }
-                        for (int i = 0; i < 3; i++) FleckMaker.ThrowMicroSparks(broken.TrueCenter(), map);
+                        if (QWGodFx.Sparks(map, broken.TrueCenter(), 3) == 0)
+                            for (int i = 0; i < 3; i++) FleckMaker.ThrowMicroSparks(broken.TrueCenter(), map);
                         GodSounds.Play(GodSounds.Sound("Power_OnSmall"), map, broken.Position);
                         if (broken is ThingWithComps lit && lit.GetComp<CompGlower>() != null) GodOmens.Play(map, lit, 240, true, false);
                         extra = broken.LabelShort;
@@ -155,12 +162,15 @@ namespace ColonyCouncil
                 case OfferingWay.TakenUp:
                     Gone(thing);
                     FleckMaker.ThrowLightningGlow(cell.ToVector3Shifted(), map, 3f);
-                    for (int i = 0; i < 10; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted(), map, Rand.Range(0.3f, 0.6f), Up, Rand.Range(-8f, 8f), Rand.Range(4f, 8f), 0f, 0.6f);
+                    // Taken up in a streak of light: Quiet Wonders' sparkles flying straight up where it is on.
+                    if (TakenUpStreak(map, cell.ToVector3Shifted()) == 0)
+                        for (int i = 0; i < 10; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted(), map, Rand.Range(0.3f, 0.6f), Up, Rand.Range(-8f, 8f), Rand.Range(4f, 8f), 0f, 0.6f);
                     return felt;
                 case OfferingWay.Frost:
                     Gone(thing);
                     GodOmens.Rime(map, cell);
-                    for (int i = 0; i < 6; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted(), map, 0.3f, Frost, Rand.Range(-30f, 30f), 0.2f, 0f, 1.4f);
+                    if (QWGodFx.SnowSparkle(map, cell.ToVector3Shifted(), 4, 0.4f) == 0)
+                        for (int i = 0; i < 6; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted(), map, 0.3f, Frost, Rand.Range(-30f, 30f), 0.2f, 0f, 1.4f);
                     return felt;
                 case OfferingWay.Hunger:
                 {
@@ -186,7 +196,8 @@ namespace ColonyCouncil
                 case OfferingWay.Moon:
                     Gone(thing);
                     Worship.Glow(map, cell, g);
-                    for (int i = 0; i < 8; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map, 0.35f, Silver, 0f, 0.2f, 0f, 1.6f);
+                    if (QWGodFx.Lights(map, cell.ToVector3Shifted(), Silver, 8, 0.5f, 0.35f) == 0)
+                        for (int i = 0; i < 8; i++) GodFx.Throw(GodFx.MoteDef, cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map, 0.35f, Silver, 0f, 0.2f, 0f, 1.6f);
                     return felt;
                 case OfferingWay.Well:
                 {
@@ -194,7 +205,8 @@ namespace ColonyCouncil
                     var at = GodOmens.Wet(map);
                     if (ThingDefOf.Filth_Water != null) FilthMaker.TryMakeFilth(cell, map, ThingDefOf.Filth_Water);
                     var where = at.IsValid ? at : cell;
-                    for (int i = 0; i < 4; i++) FleckMaker.WaterRipple((where + GenRadial.RadialPattern[Rand.Range(0, 9)]).ToVector3Shifted(), map, 1.2f);
+                    if (QWGodFx.WaterSigns(map, where.ToVector3Shifted(), 4, 1.5f) == 0)
+                        for (int i = 0; i < 4; i++) FleckMaker.WaterRipple((where + GenRadial.RadialPattern[Rand.Range(0, 9)]).ToVector3Shifted(), map, 1.2f);
                     GodSounds.Play(GodSounds.Sound("Pawn_Frog_Call") ?? GodSounds.Sound("AG_Pawn_Frog_Call"), map, where);
                     return felt;
                 }
@@ -218,7 +230,9 @@ namespace ColonyCouncil
                         CouncilLog.ErrorOnce("worship: a gift given on", e);
                         return null;
                     }
-                    for (int i = 0; i < 6; i++) GodFx.Throw(GodFx.MoteDef, v.DrawPos + new Vector3(Rand.Range(-0.4f, 0.4f), 0f, Rand.Range(-0.2f, 0.5f)), map, 0.3f, Gold, 0f, 0.1f, 0f, 0.6f);
+                    // The gift glints in the visitor's hands: Quiet Wonders' glints where it is on, else Rimfolk's small lights.
+                    if (QWGodFx.Glints(map, v.DrawPos + new Vector3(0f, 0f, 0.15f), 4, 0.35f, Gold) == 0)
+                        for (int i = 0; i < 6; i++) GodFx.Throw(GodFx.MoteDef, v.DrawPos + new Vector3(Rand.Range(-0.4f, 0.4f), 0f, Rand.Range(-0.2f, 0.5f)), map, 0.3f, Gold, 0f, 0.1f, 0f, 0.6f);
                     string line = Worship.Line(NoticedPool, v, g, null, OfferingWayMath.Tag(w), "visitor");
                     if (!line.NullOrEmpty()) Speech.Say(v, line);
                     extra = v.LabelShort;
@@ -334,6 +348,18 @@ namespace ColonyCouncil
                 }
                 return;
             }
+        }
+
+        /// <summary>Cirrus's streak of light: Quiet Wonders' sparkles flying straight up off the place, pale; how many showed.</summary>
+        private static int TakenUpStreak(Map map, Vector3 at)
+        {
+            if (!QWGodFx.On) return 0;
+            int n = 0;
+            for (int i = 0; i < 8; i++)
+                if (QuietWondersFx.Show(map, "QW_Sparkle", at + new Vector3(Rand.Range(-0.15f, 0.15f), 0f, Rand.Range(-0.1f, 0.3f)), Up, Rand.Range(1f, 1.5f),
+                        new Vector3(Rand.Range(-0.15f, 0.15f), 0f, Rand.Range(4f, 8f))))
+                    n++;
+            return n;
         }
 
         /// <summary>A print in the ground: carved in the snow where it lies, else dirt.</summary>

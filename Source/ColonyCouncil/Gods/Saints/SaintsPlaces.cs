@@ -181,7 +181,7 @@ namespace ColonyCouncil
             string line = Worship.LineWith("Rimfolk_Pool_Saint_Prayer", p, v.god, null, Saints.Args(v), Saints.OfGod(v.god) != null ? "known" : null,
                 "place:" + v.kind.ToString().ToLowerInvariant());
             if (!line.NullOrEmpty()) Speech.Say(p, line);
-            if (p.Map != null) FleckMaker.ThrowMetaIcon(p.Position, p.Map, FleckDefOf.Meditating);
+            if (p.Map != null && QWGodFx.Shrine(p.Map, t.TrueCenter(), v.god?.colour ?? new Color(1f, 0.9f, 0.7f), true) == 0) FleckMaker.ThrowMetaIcon(p.Position, p.Map, FleckDefOf.Meditating);
         }
 
         /// <summary>The prayer said: their belief in the saint's god a little stronger (as a prayer at its own place), and a small good mood, more before a relic where their faith keeps relics.</summary>

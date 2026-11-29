@@ -85,7 +85,8 @@ namespace ColonyCouncil
                 OwnHappenings.Stand(s.b, s.at, 300);
                 br.Notify_Repaired();
                 var loc = s.at.ToVector3Shifted();
-                for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(loc + Rand.InsideUnitCircleVec3 * 0.5f, map);
+                if (QWGodFx.Sparks(map, loc, 4) == 0)
+                    for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(loc + Rand.InsideUnitCircleVec3 * 0.5f, map);
                 OwnHappenings.Sound(map, s.at, 0.6f, "Power_OnSmall");
                 OwnBetween.Show(g, map, s.at);
                 var what = (s.word ?? "").Named("MACHINE");
@@ -177,7 +178,7 @@ namespace ColonyCouncil
                 string mock = OwnBetween.Say(s.b, H, "mock", g, s.a, what);
                 // The machine hums for the one who talked to it.
                 OwnHappenings.Sound(map, s.at, 0.6f, "Power_OnSmall");
-                OwnHappenings.Glow(map, s.at, s.God?.colour ?? new Color(0.6f, 0.85f, 1f), 8, 0.8f, 0.4f);
+                OwnHappenings.Glow(map, s.at, s.God?.colour ?? new Color(0.6f, 0.85f, 1f), 8, 0.8f, 0.4f, "Pip");
                 OwnBetween.Show(g, map, s.at);
                 OwnBetween.Say(s.a, H, "hum", g, s.b, what);
                 OwnBetween.Shaken(s.b, g);

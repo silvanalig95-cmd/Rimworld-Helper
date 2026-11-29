@@ -246,10 +246,17 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>A soft light at a place, in a colour (Rimfolk's own mote, tinted), <paramref name="n"/> of them.</summary>
-        public static void Glow(Map map, IntVec3 at, Color c, int n = 8, float spread = 1.2f, float scale = 0.45f)
+        /// <summary>
+        /// A soft light at a place, in a colour, <paramref name="n"/> of them: Quiet Wonders' sparkles and glow where it is on
+        /// (with <paramref name="god"/>, that god's own effects: petals for Hollin, ripples for Murmur, glints for Ducat), else
+        /// Rimfolk's own mote, tinted.
+        /// </summary>
+        public static void Glow(Map map, IntVec3 at, Color c, int n = 8, float spread = 1.2f, float scale = 0.45f, string god = null)
         {
             if (map == null || !at.IsValid || !at.InBounds(map)) return;
+            var loc = at.ToVector3Shifted();
+            // The god's own where they fit the place (none of the open sky's under a roof), else the soft lights.
+            if ((god != null ? QWGodFx.God(map, god, loc, Mathf.Clamp((n + 1) / 2, 1, 6), spread, c) : 0) > 0 || QWGodFx.Lights(map, loc, c, n, spread, scale) > 0) return;
             var mote = GodFx.MoteDef;
             for (int i = 0; i < n; i++)
                 GodFx.Throw(mote, at.ToVector3Shifted() + new Vector3(Rand.Range(-spread, spread), 0f, Rand.Range(-spread, spread)), map, Rand.Range(scale * 0.7f, scale * 1.3f), c,
@@ -274,7 +281,7 @@ namespace ColonyCouncil
         {
             if (map == null || !c.InBounds(map) || c.Roofed(map) || c.GetEdifice(map) != null) return;
             map.snowGrid.AddDepth(c, depth);
-            FleckMaker.ThrowAirPuffUp(c.ToVector3Shifted(), map);
+            if (QWGodFx.SnowPuff(map, c.ToVector3Shifted()) == 0) FleckMaker.ThrowAirPuffUp(c.ToVector3Shifted(), map);
         }
 
         /// <summary>A cell beside a place someone can stand on and reach (the nearest of its neighbours to them).</summary>

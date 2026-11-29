@@ -92,7 +92,7 @@ namespace ColonyCouncil
                 {
                     if (!(GenSpawn.Spawn(def, c, map) is Plant p)) continue;
                     p.Growth = Rand.Range(0.12f, 0.2f);
-                    FleckMaker.ThrowDustPuff(c, map, 0.5f);
+                    if (QWGodFx.God(map, g, c.ToVector3Shifted(), 1, 0.3f) == 0) FleckMaker.ThrowDustPuff(c, map, 0.5f);
                 }
                 OwnBetween.Show(g, map, s.at);
                 OwnBetween.Card(H, g, map, s.at, false, null, s.a.Named("A"), s.b.Named("B"));

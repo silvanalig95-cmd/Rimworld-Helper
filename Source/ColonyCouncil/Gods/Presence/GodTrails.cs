@@ -101,18 +101,21 @@ namespace ColonyCouncil
             return true;
         }
 
-        /// <summary>What fades behind a god in passing.</summary>
+        /// <summary>
+        /// What fades behind a god in passing: Quiet Wonders' own where it is on (sparks, water, a puff of snow, petals, a soft
+        /// light), else the game's and A RimWorld of Magic's.
+        /// </summary>
         private static void Fleck(GodLookDef look, Map map, Vector3 loc, Color color)
         {
             if (map != Find.CurrentMap) return;
             switch (look.trail)
             {
                 case GodTrail.Sparks:
-                    FleckMaker.ThrowMicroSparks(loc, map);
+                    if (QWGodFx.Sparks(map, loc, 1) == 0) FleckMaker.ThrowMicroSparks(loc, map);
                     break;
                 case GodTrail.Water:
                 case GodTrail.Rain:
-                    FleckMaker.WaterSplash(loc, map, 1.2f, 1f);
+                    if (QWGodFx.WaterSigns(map, loc, 1, 0.3f) == 0) FleckMaker.WaterSplash(loc, map, 1.2f, 1f);
                     break;
                 case GodTrail.Scorch:
                     FleckMaker.ThrowHeatGlow(loc.ToIntVec3(), map, 0.6f);
@@ -121,20 +124,24 @@ namespace ColonyCouncil
                     GodFx.Throw(GodLookDef.Mote("Mote_ShadowCloud") ?? FleckDefOf.Smoke, loc, map, 0.6f, new Color(0.15f, 0.1f, 0.2f), 0f, 0.1f, 10f, 0.4f);
                     break;
                 case GodTrail.Frost:
-                    GodFx.Throw(GodLookDef.Mote("Mote_WhiteIce") ?? GodFx.MoteDef, loc, map, 0.35f, color, 0f, 0.05f, 30f, 0.4f);
+                    if (QWGodFx.SnowPuff(map, loc) == 0) GodFx.Throw(GodLookDef.Mote("Mote_WhiteIce") ?? GodFx.MoteDef, loc, map, 0.35f, color, 0f, 0.05f, 30f, 0.4f);
                     break;
                 case GodTrail.Flowers:
                 case GodTrail.Grass:
-                    GodFx.Throw(GodLookDef.Mote("Mote_Flowers") ?? GodFx.MoteDef, loc, map, 0.35f, color, 0f, 0.05f, 20f, 0.4f);
+                    if (QWGodFx.Scatter(map, Petals, loc, 1, 0.3f) == 0) GodFx.Throw(GodLookDef.Mote("Mote_Flowers") ?? GodFx.MoteDef, loc, map, 0.35f, color, 0f, 0.05f, 20f, 0.4f);
                     break;
                 case GodTrail.Ash:
                     GodFx.Throw(GodLookDef.Mote("Mote_BoneDust") ?? FleckDefOf.DustPuff, loc, map, 0.5f, new Color(0.75f, 0.72f, 0.68f), 0f, 0.1f, 0f, 0.4f);
                     break;
                 default:
-                    GodFx.Throw(GodFx.MoteDef, loc, map, 0.3f, color, 0f, 0.05f, 0f, 0.5f);
+                    if (QWGodFx.Lights(map, loc, color, 1, 0.2f, 0.3f) == 0) GodFx.Throw(GodFx.MoteDef, loc, map, 0.3f, color, 0f, 0.05f, 0f, 0.5f);
                     break;
             }
         }
+
+        /// <summary>Petals and seeds left behind a god of the green as it walks (Quiet Wonders').</summary>
+        // Falling petals that lie on the ground (Quiet Wonders' own petal floats on water only; QuietWondersFxMath.Aliases).
+        private static readonly string[] Petals = { "PetalFall", "PetalFall", "QW_Seed" };
 
         // ================= The mark of a moment =================
 
@@ -170,7 +177,7 @@ namespace ColonyCouncil
                         var spring = SpringAt(map, at);
                         if (!spring.IsValid) break;
                         map.terrainGrid.SetTerrain(spring, TerrainDefOf.WaterShallow);
-                        FleckMaker.WaterSplash(spring.ToVector3Shifted(), map, 2f, 2f);
+                        if (QWGodFx.WaterSigns(map, spring.ToVector3Shifted(), 3, 0.5f) == 0) FleckMaker.WaterSplash(spring.ToVector3Shifted(), map, 2f, 2f);
                         break;
                     case GodMark.Scorch:
                         Scorched(map, at, r, BlastMark);

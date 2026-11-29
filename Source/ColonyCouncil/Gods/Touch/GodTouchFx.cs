@@ -77,7 +77,7 @@ namespace ColonyCouncil
             if (g == null || map == null || !cell.IsValid || !cell.InBounds(map) || map != Find.CurrentMap) return;
             try
             {
-                Signature(g.Key, map, cell, dark ? g.colour2 : g.colour, dark ? Color.Lerp(g.colour2, Color.black, 0.3f) : g.colour2, tier);
+                Signature(g.Key, map, cell, dark ? g.colour2 : g.colour, dark ? Color.Lerp(g.colour2, Color.black, 0.3f) : g.colour2, tier, dark);
             }
             catch (Exception e)
             {
@@ -85,14 +85,25 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>The look itself, by the god's key (also for its big moments: GodFx.Flash).</summary>
-        internal static void Signature(string key, Map map, IntVec3 cell, Color a, Color b, TouchTier tier)
+        /// <summary>The game's plain dust and sparks in the looks, left out where Quiet Wonders shows the god's own in their place.</summary>
+        private static readonly HashSet<string> Plain = new HashSet<string> { "DustPuffThick", "AirPuff", "DustSlow", "MicroSparks", "MicroSparksFast" };
+
+        /// <summary>
+        /// The look itself, by the god's key (also for its big moments: GodFx.Flash). With Quiet Wonders its domain's own effects
+        /// come first (QWGodFx: butterflies, bees and petals for Hollin, embers and sparks for Smoulder, bubbles and ripples for
+        /// Murmur; its wrath's when <paramref name="dark"/>), in place of the look's plain dust and sparks, and the rest of the
+        /// look at half its number beside them.
+        /// </summary>
+        internal static void Signature(string key, Map map, IntVec3 cell, Color a, Color b, TouchTier tier, bool dark = false)
         {
             if (key == null || !Looks.TryGetValue(key, out var look)) return;
-            var defs = look.flecks.Select(Named).Where(d => d != null).ToList();
             var loc = cell.ToVector3Shifted();
             int n = Count(tier);
             float size = Size(tier);
+            int own = QWGodFx.God(map, key, loc, QWGodsMath.Count((int)tier), look.spread * (tier == TouchTier.Great ? 1.6f : 1f), a, dark);
+            var names = own > 0 && look.flecks.Any(f => !Plain.Contains(f)) ? look.flecks.Where(f => !Plain.Contains(f)) : look.flecks;
+            var defs = names.Select(Named).Where(d => d != null).ToList();
+            if (own > 0) n = (n + 1) / 2;
             if (defs.Count > 0)
                 for (int i = 0; i < n; i++)
                 {
@@ -103,7 +114,7 @@ namespace ColonyCouncil
                         Rand.Range(0.5f, 1.1f) * (tier == TouchTier.Great ? 1.5f : 1f));
                 }
             // Murmur's water lies on the ground where it acted, and Hush's frost.
-            if (key == "Murmur")
+            if (key == "Murmur" && QWGodFx.WaterSigns(map, loc, tier == TouchTier.Great ? 6 : 2, 1.2f) == 0)
                 for (int i = 0; i < (tier == TouchTier.Great ? 6 : 2); i++)
                     FleckMaker.WaterSplash(loc + Rand.InsideUnitCircleVec3 * 1.2f, map, 1.5f * size, 1.5f);
             if (key == "Hush" && !cell.Roofed(map)) map.snowGrid.AddDepth(cell, tier == TouchTier.Great ? 0.5f : 0.2f);

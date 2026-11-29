@@ -45,8 +45,10 @@ namespace ColonyCouncil
                     speaker = Witness(map, at, 12f);
                     if (speaker == null) return false;
                     var mote = DefDatabase<FleckDef>.GetNamedSilentFail(GodFx.OwnMote);
-                    for (int i = 0; i < 16; i++)
-                        GodFx.Throw(mote, lit.TrueCenter() + new Vector3(Rand.Range(-1.1f, 1.1f), 0f, Rand.Range(-0.8f, 1.2f)), map, Rand.Range(0.12f, 0.22f), MothPale,
+                    // Quiet Wonders' own moths round the light where it is on, else Rimfolk's pale specks.
+                    if (QWGodFx.Scatter(map, new[] { "QW_Moth" }, lit.TrueCenter(), 12, 1.1f) == 0)
+                        for (int i = 0; i < 16; i++)
+                            GodFx.Throw(mote, lit.TrueCenter() + new Vector3(Rand.Range(-1.1f, 1.1f), 0f, Rand.Range(-0.8f, 1.2f)), map, Rand.Range(0.12f, 0.22f), MothPale,
                             Rand.Range(-180f, 180f), Rand.Range(0.05f, 0.25f), Rand.Range(-90f, 90f), Rand.Range(1.4f, 2.6f));
                     return true;
                 }
@@ -56,11 +58,12 @@ namespace ColonyCouncil
                     if (map.weatherManager?.curWeather != null && map.weatherManager.curWeather.rainRate > 0f) return false;
                     at = Wet(map);
                     if (!at.IsValid) return false;
-                    for (int i = 0; i < 8; i++)
-                    {
-                        var c = at + GenRadial.RadialPattern[Rand.Range(0, 21)];
-                        if (c.InBounds(map)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, Rand.Range(0.6f, 1f), Rand.Range(1.5f, 3f));
-                    }
+                    if (QWGodFx.WaterSigns(map, at.ToVector3Shifted(), 8, 2.4f) == 0)
+                        for (int i = 0; i < 8; i++)
+                        {
+                            var c = at + GenRadial.RadialPattern[Rand.Range(0, 21)];
+                            if (c.InBounds(map)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, Rand.Range(0.6f, 1f), Rand.Range(1.5f, 3f));
+                        }
                     OwnHappenings.Glow(map, at, WaterBlue, 5, 1.4f, 0.35f);
                     var c0 = at;
                     speaker = Witness(map, at, 30f) ?? map.mapPawns.FreeColonistsSpawned.Where(p => Awake(p) && p.Position.InHorDistOf(c0, 35f))

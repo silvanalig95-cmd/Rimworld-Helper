@@ -59,13 +59,14 @@ namespace ColonyCouncil
             if (OwnBetween.There(s.a, s.at) && OwnBetween.There(s.b, s.at) && Together.Can(s.a, s.b))
             {
                 OwnBetween.Face(s.a, s.b, 800);
-                for (int i = 0; i < 4; i++) FleckMaker.WaterSplash(s.b.DrawPos + Rand.InsideUnitCircleVec3 * 0.6f, map, 1.4f, 2f);
+                if (QWGodFx.WaterSigns(map, s.b.DrawPos, 4, 0.6f) == 0)
+                    for (int i = 0; i < 4; i++) FleckMaker.WaterSplash(s.b.DrawPos + Rand.InsideUnitCircleVec3 * 0.6f, map, 1.4f, 2f);
                 OwnBetween.Say(s.a, H, "splash", g, s.b);
                 int frogs = Frogs(map, s.at);
                 OwnBetween.Show(g, map, s.at);
                 var o = OwnHappeningsMath.Laugh(OwnBetween.Opinion(s.b, s.a));
                 OwnBetween.Say(s.b, H, o == BetweenOutcome.Closer ? "back" : "offended", g, s.a);
-                if (o == BetweenOutcome.Closer)
+                if (o == BetweenOutcome.Closer && QWGodFx.WaterSigns(map, s.a.DrawPos, 3, 0.6f) == 0)
                     for (int i = 0; i < 3; i++) FleckMaker.WaterSplash(s.a.DrawPos + Rand.InsideUnitCircleVec3 * 0.6f, map, 1.4f, 2f);
                 OwnBetween.End(H, o, s.b, s.a);
                 OwnBetween.Card(H, g, map, s.at, false, frogs > 0 ? null : "TextNoFrogs", s.a.Named("A"), s.b.Named("B"));

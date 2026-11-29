@@ -142,7 +142,7 @@ namespace ColonyCouncil
                     var t = ThingMaker.MakeThing(ThingDefOf.Silver);
                     t.stackCount = 1;
                     GenSpawn.Spawn(t, c, map);
-                    FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, 0.3f);
+                    if (QWGodFx.Glints(map, c.ToVector3Shifted(), 1, 0.1f) == 0) FleckMaker.ThrowLightningGlow(c.ToVector3Shifted(), map, 0.3f);
                     if (!first.IsValid) first = c;
                     last = c;
                     laid++;
@@ -318,7 +318,8 @@ namespace ColonyCouncil
             OwnHappenings.Stand(p, v.Position, 240);
             string line = OwnHappenings.LineFrom(p, Pool, g, new[] { v.Named("OTHER") }, "purse");
             if (!line.NullOrEmpty()) Speech.Say(p, line, v);
-            FleckMaker.ThrowLightningGlow(v.DrawPos, map, 0.35f);
+            // The silver given glints in the visitor's hand: Quiet Wonders' glints where it is on.
+            if (QWGodFx.Glints(map, v.DrawPos + new Vector3(0f, 0f, 0.15f), 3, 0.3f) == 0) FleckMaker.ThrowLightningGlow(v.DrawPos, map, 0.35f);
             if (v.Faction != null) StoryChains.Goodwill(v.Faction, OwnHappeningsMath.PurseGoodwill, GoodwillWhy.Gift);
             string text = TextVariants.Vary("CC_GodDucat_Purse_Text").Translate(p.Named("PAWN"), given.Named("COUNT"), v.LabelShort.Named("VISITOR"), (v.Faction?.Name ?? "").Named("PEOPLE"),
                 Homes.Name(map).Named("HOME")).Resolve();
@@ -395,7 +396,7 @@ namespace ColonyCouncil
                 s.beetleUntil = -1;
                 s.follower = null;
                 OwnHappenings.Stand(p, s.coinAt, 240);
-                FleckMaker.ThrowLightningGlow(s.coinAt.ToVector3Shifted(), map, 0.4f);
+                if (QWGodFx.Glints(map, s.coinAt.ToVector3Shifted(), 2, 0.2f, new Color(1f, 0.86f, 0.4f)) == 0) FleckMaker.ThrowLightningGlow(s.coinAt.ToVector3Shifted(), map, 0.4f);
                 OwnHappenings.SayFrom(p, Pool, g, "beetle");
                 OwnHappenings.Line(map, TextVariants.Vary("CC_GodDucat_Beetle_Text").Translate(p.Named("PAWN")).Resolve(), new LookTargets(new TargetInfo(s.coinAt, map)));
                 if (g != null) OwnHappenings.Saw(g, map, s.coinAt, GodActKind.Omen, p, "CC_GodDucat_Saw_Beetle");

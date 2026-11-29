@@ -82,8 +82,9 @@ namespace ColonyCouncil
             stay.tickIntervalAction = delta =>
             {
                 if (job.targetA.HasThing) pawn.rotationTracker.FaceTarget(job.targetA);
-                // A small light now and then as they pray.
-                if (Act != WorshipAct.Look && Act != WorshipAct.Swear && pawn.IsHashIntervalTick(400, delta))
+                // A small light now and then as they pray: with Quiet Wonders a soft ring of light at the shrine and a light or two
+                // drifting up off it (over them where they pray with no shrine), in its god's colour; else the game's own.
+                if (Act != WorshipAct.Look && Act != WorshipAct.Swear && pawn.IsHashIntervalTick(400, delta) && PrayerLight() == 0)
                     FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.Meditating);
             };
             stay.defaultCompleteMode = ToilCompleteMode.Delay;
@@ -106,6 +107,29 @@ namespace ColonyCouncil
             }
             yield return stay;
             yield return Toils_General.Do(Done);
+        }
+
+        /// <summary>
+        /// Quiet Wonders' light as they pray (QWGodFx.Shrine): at a god's place the soft ring of light on the ground (every
+        /// other time, so a crowd at prayer doesn't stack them) and a light or two drifting up, in its god's colour; with no
+        /// place, one light over them in the colour of the god they pray to. How many showed (none: the game's own).
+        /// </summary>
+        private int PrayerLight()
+        {
+            if (!QWGodFx.On || pawn.Map == null) return 0;
+            try
+            {
+                var t = job.targetA.Thing;
+                var g = t != null ? Shrines.GodAt(t) : Prayers.GodFor(pawn);
+                var c = g?.colour ?? new Color(1f, 0.9f, 0.7f);
+                if (t != null && t.Spawned) return QWGodFx.Shrine(pawn.Map, t.TrueCenter(), c, Rand.Bool);
+                return QWGodFx.Scatter(pawn.Map, QWGodsMath.ShrineLights, pawn.DrawPos + new Vector3(0f, 0f, 0.5f), 1, 0.2f, c);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("worship: a prayer's light", e);
+                return 0;
+            }
         }
 
         private void Arrive()
@@ -295,7 +319,8 @@ namespace ColonyCouncil
             pray.tickIntervalAction = delta =>
             {
                 if (job.targetB.IsValid) pawn.rotationTracker.FaceCell(job.targetB.Cell);
-                if (pawn.IsHashIntervalTick(500, delta))
+                if (pawn.IsHashIntervalTick(500, delta)
+                    && QWGodFx.Scatter(pawn.Map, QWGodsMath.ShrineLights, pawn.DrawPos + new Vector3(0f, 0f, 0.5f), 1, 0.2f, Vows.PilgrimGod(pawn)?.colour ?? new Color(1f, 0.9f, 0.7f)) == 0)
                     FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.Meditating);
             };
             yield return pray;

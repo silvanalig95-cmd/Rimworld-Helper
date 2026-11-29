@@ -135,8 +135,8 @@ namespace ColonyCouncil
                 }
                 if (pulses % 2 != 0 || e.map != map || !view.Contains(e.cell)) continue;
                 if (dark) CandleAt(e.cell, map);
-                // Quiet Wonders' memory light over a grave someone remembers at, now and then, day or night (Integrations/QWPeople.cs).
-                if (pulses % 4 == 0) QWPeople.Remembered(map, e.cell);
+                // Quiet Wonders' memory light over a grave someone remembers at comes from VisualTouches.Candle (Gods/QWGodFx.cs,
+                // Remembering: only over a grave that holds someone, a few seconds apart), not here, so it shows once.
             }
         }
 

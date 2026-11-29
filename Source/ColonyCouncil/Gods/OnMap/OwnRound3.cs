@@ -293,6 +293,9 @@ namespace ColonyCouncil
             BeginFoxfire(b, map, at, now);
         }
 
+        /// <summary>The foxfire's lights with Quiet Wonders: its wisps, low and green.</summary>
+        private static readonly string[] Foxfire = { "QW_Wisp" };
+
         public static bool BeginFoxfire(OwnHappeningsBook b, Map map, IntVec3 at, int now)
         {
             var s = b.land3;
@@ -301,7 +304,8 @@ namespace ColonyCouncil
             s.foxAt = at;
             s.foxSeer = null;
             s.foxUntil = NextHour(map, OwnHappeningsMath.FoxfireDawn);
-            OwnHappenings.Glow(map, at, Green, 8, 1.8f, 0.45f);
+            // The foxfire: Quiet Wonders' wisps, green, low over the ground where it is on, else Rimfolk's soft light.
+            if (QWGodFx.Scatter(map, Foxfire, at.ToVector3Shifted(), 5, 1.8f, Green) == 0) OwnHappenings.Glow(map, at, Green, 8, 1.8f, 0.45f);
             OwnHappenings.Came(b, OwnHappening.MorelFoxfire, now);
             b.Due(now + 250);
             return true;
@@ -323,7 +327,7 @@ namespace ColonyCouncil
                 Dawn(b, g, map, now);
                 return;
             }
-            OwnHappenings.Glow(map, s.foxAt, Green, 3, 1.8f, 0.4f);
+            if (QWGodFx.Scatter(map, Foxfire, s.foxAt.ToVector3Shifted(), 2, 1.8f, Green) == 0) OwnHappenings.Glow(map, s.foxAt, Green, 3, 1.8f, 0.4f);
             if (s.foxSeer == null)
             {
                 var seer = OwnHappenings.Seer(map, s.foxAt, 35f);
@@ -402,7 +406,7 @@ namespace ColonyCouncil
             s.pipStage = 1;
             s.pipUntil = now + GenDate.TicksPerHour;
             s.pipSeer = null;
-            FleckMaker.ThrowMicroSparks(piece.TrueCenter(), map);
+            if (QWGodFx.Sparks(map, piece.TrueCenter(), 2) == 0) FleckMaker.ThrowMicroSparks(piece.TrueCenter(), map);
             OwnHappenings.Came(b, OwnHappening.PipFinished, now);
             b.Due(now + 250);
             return true;
@@ -424,7 +428,7 @@ namespace ColonyCouncil
             if (s.pipStage == 1)
             {
                 // The sparks and a light at the bench for an hour.
-                if (Rand.Chance(0.7f)) FleckMaker.ThrowMicroSparks(piece.TrueCenter(), map);
+                if (Rand.Chance(0.7f) && QWGodFx.Sparks(map, piece.TrueCenter(), 1) == 0) FleckMaker.ThrowMicroSparks(piece.TrueCenter(), map);
                 OwnHappenings.Glow(map, s.pipAt, Spark, 2, 0.8f, 0.35f);
                 if (s.pipSeer == null)
                 {
@@ -524,7 +528,8 @@ namespace ColonyCouncil
             s.tideMap = map;
             s.tideSeen = false;
             s.tideUntil = NextHour(map, OwnHappeningsMath.TideBack);
-            foreach (var c in s.tide.InRandomOrder().Take(4)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.4f, 2f);
+            foreach (var c in s.tide.InRandomOrder().Take(4))
+                if (QWGodFx.WaterSigns(map, c.ToVector3Shifted(), 2, 0.5f) == 0) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.4f, 2f);
             OwnHappenings.Came(b, OwnHappening.SeleneTide, now);
             b.Due(now + 250);
             return true;

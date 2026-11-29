@@ -103,7 +103,7 @@ namespace ColonyCouncil
                 {
                     foreach (var c in GenRadial.RadialCellsAround(cold.Position, 2.9f, true).Where(c => c.InBounds(map) && !c.Roofed(map)))
                         map.snowGrid.SetDepth(c, 0f);
-                    OwnHappenings.Glow(map, cold.Position, new Color(0.85f, 0.92f, 1f), 6, 1f, 0.4f);
+                    OwnHappenings.Glow(map, cold.Position, new Color(0.85f, 0.92f, 1f), 6, 1f, 0.4f, "Hush");
                     OwnBetween.End(H, BetweenOutcome.Kind, cold, bringer, null, null, s.word.Named("COAT"));
                     OwnBetween.Card(H, g, map, cold.Position, false, null, cold.Named("A"), bringer.Named("B"), s.word.Named("COAT"));
                     OwnBetween.Book(H, g, map, cold.Position, GodActKind.Blessing, bringer, cold.LabelShort.Named("OTHER"), s.word.Named("COAT"));

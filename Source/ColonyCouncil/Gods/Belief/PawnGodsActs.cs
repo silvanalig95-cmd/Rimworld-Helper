@@ -483,7 +483,7 @@ namespace ColonyCouncil
                 switch (r.Value)
                 {
                     case BeliefRite.Machine:
-                        FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
+                        if (QWGodFx.Sparks(map, at.ToVector3Shifted(), 2) == 0) FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
                         break;
                     case BeliefRite.Soil:
                     case BeliefRite.Rock:
@@ -491,10 +491,12 @@ namespace ColonyCouncil
                         break;
                     case BeliefRite.Cup:
                         // The first drop poured on the ground beside them.
-                        FleckMaker.WaterSplash(pawn.Position.ToVector3Shifted(), map, 0.6f, 0.5f);
+                        if (!QuietWondersFx.Show(map, "QW_Splash", pawn.DrawPos + new Vector3(0f, 0f, -0.2f))) FleckMaker.WaterSplash(pawn.Position.ToVector3Shifted(), map, 0.6f, 0.5f);
                         break;
                     default:
-                        FleckMaker.ThrowMetaIcon(pawn.Position, map, FleckDefOf.Meditating);
+                        // A small light over them as they pray (Quiet Wonders' own, in their god's colour), else the game's own.
+                        if (QWGodFx.Scatter(map, QWGodsMath.ShrineLights, pawn.DrawPos + new Vector3(0f, 0f, 0.5f), 1, 0.2f, g.colour) == 0)
+                            FleckMaker.ThrowMetaIcon(pawn.Position, map, FleckDefOf.Meditating);
                         break;
                 }
             }

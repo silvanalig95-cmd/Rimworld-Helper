@@ -96,7 +96,7 @@ namespace ColonyCouncil
                 left -= n;
             }
             if (placed == 0) return null;
-            FleckMaker.ThrowLightningGlow(at.ToVector3Shifted(), map, 2f);
+            if (QWGodFx.God(map, god, at.ToVector3Shifted(), 4, 1f) == 0) FleckMaker.ThrowLightningGlow(at.ToVector3Shifted(), map, 2f);
             return placed + " " + def.label;
         }
 
@@ -167,7 +167,7 @@ namespace ColonyCouncil
                 what = "favour";
             }
             // Nothing says what it was: they feel it, say so, and write it down in their own words.
-            if (p.Spawned) FleckMaker.ThrowLightningGlow(p.DrawPos, p.Map, 1.6f);
+            if (p.Spawned && QWGodFx.God(p.Map, god, p.DrawPos, 3, 0.5f) == 0) FleckMaker.ThrowLightningGlow(p.DrawPos, p.Map, 1.6f);
             string felt = Flavor.FromPool(TouchedPool, p, null, null, gift.ToString().ToLowerInvariant());
             if (!felt.NullOrEmpty()) Speech.Say(p, felt);
             CouncilGameComponent.Instance?.journals?.WriteText(p, "CC_GodM_Journal_Gift".Translate().Resolve());

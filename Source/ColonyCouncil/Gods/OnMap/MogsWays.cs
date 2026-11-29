@@ -777,6 +777,12 @@ namespace ColonyCouncil
             if (k != null && !k.Downed && !k.InMentalState && k.Position.InHorDistOf(g.Position, 5f))
             {
                 if (!b.keeperSat) Sat(b, k, g);
+                // Her night by the grave: a low mist lying over it and a memory light rising (Quiet Wonders' own; nothing without it).
+                if (map.skyManager.CurSkyGlow < 0.4f)
+                {
+                    QWGodFx.GraveMist(map, g.Position);
+                    QWGodFx.Memory(map, g.TrueCenter(), 1, 0.3f);
+                }
                 if (k.CurJobDef != JobDefOf.Wait_MaintainPosture)
                 {
                     try
@@ -1069,6 +1075,8 @@ namespace ColonyCouncil
             try
             {
                 FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 1.6f, new Color(0.82f, 0.76f, 0.62f));
+                // Laid to rest again: a memory light rising where it lay (Quiet Wonders' own; the dust alone without it).
+                QWGodFx.Memory(map, p.DrawPos, 2, 0.3f);
                 FilthMaker.TryMakeFilth(at, map, ThingDefOf.Filth_Dirt, 2);
                 p.DeSpawn();
                 if (Find.WorldPawns.Contains(p)) Find.WorldPawns.RemoveAndDiscardPawnViaGC(p);
@@ -1116,6 +1124,7 @@ namespace ColonyCouncil
                     if (corpse.Spawned)
                     {
                         FleckMaker.ThrowDustPuffThick(corpse.DrawPos, corpse.Map, 1.4f, new Color(0.82f, 0.76f, 0.62f));
+                        QWGodFx.Memory(corpse.Map, corpse.DrawPos, 1, 0.3f);
                         FilthMaker.TryMakeFilth(corpse.Position, corpse.Map, ThingDefOf.Filth_Dirt, 2);
                     }
                     corpse.Destroy();

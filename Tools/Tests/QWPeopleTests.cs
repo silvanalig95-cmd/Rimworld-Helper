@@ -78,7 +78,7 @@ public static class QWPeopleTests
           && glows.Contains("if (!QuietWondersFx.Show(map, QWPMath.SmokeThread, smoke, null, Rand.Range(0.8f, 1f))) FleckMaker.ThrowSmoke(smoke"),
             "a torch: Quiet Wonders' glow and smoke, else the game's");
         C(Before(glows, "if (QWPeople.Cup(map, at, CupGlint)) continue;", "FleckDefOf.LightningGlow"), "the cups at a toast: Quiet Wonders' glint, else the game's");
-        C(glows.Contains("if (dark) CandleAt(e.cell, map);") && glows.Contains("QWPeople.Remembered(map, e.cell)") && people.Contains("GetFirstThing<Building_Grave>(map)"),
+        C(glows.Contains("if (dark) CandleAt(e.cell, map);") && !glows.Contains("QWPeople.Remembered(map, e.cell)") && people.Contains("GetFirstThing<Building_Grave>(map)"),
             "a memory light now and then over a grave someone remembers at, day or night, never at a sickbed; the candle still only after dark");
         string r8 = Code("Camps/CampRound8.cs"), r4 = Code("Camps/CampRound4.cs"), r2 = Code("Camps/CampRound2.cs");
         C(r8.Contains("if (QWPCamps.SplashBurst(map, at, haul) == 0) FleckMaker.WaterSplash(") && r8.Contains("R8CCamps.Splash(map, st.sea, true)") && r8.Contains("R8CCamps.Splash(map, st.site)")

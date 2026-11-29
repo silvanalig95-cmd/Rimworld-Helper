@@ -920,7 +920,7 @@ namespace ColonyCouncil
             {
                 foreach (var plant in x.GetThingList(map).Where(th => th.def.category == ThingCategory.Plant).ToList()) plant.Destroy(DestroyMode.Vanish);
                 map.terrainGrid.SetTerrain(x, water);
-                FleckMaker.WaterSplash(x.ToVector3Shifted(), map, 2f, 2f);
+                if (QWGodFx.WaterSigns(map, x.ToVector3Shifted(), 1, 0.3f) == 0) FleckMaker.WaterSplash(x.ToVector3Shifted(), map, 2f, 2f);
             }
             return centre;
         }
