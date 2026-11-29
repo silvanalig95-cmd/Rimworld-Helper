@@ -350,7 +350,8 @@ namespace ColonyCouncil
                             job.count = GenDate.TicksPerHour;
                             d.pawn.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
                         }
-                        FleckMaker.ThrowMetaIcon(d.pawn.Position, map, FleckDefOf.Meditating);
+                        if (QWGodFx.Scatter(map, QWGodsMath.ShrineLights, d.pawn.DrawPos + new Vector3(0f, 0f, 0.5f), 1, 0.2f, g?.colour ?? new Color(1f, 0.9f, 0.7f)) == 0)
+                            FleckMaker.ThrowMetaIcon(d.pawn.Position, map, FleckDefOf.Meditating);
                         continue;
                     }
                     Prayed(d, g, map);

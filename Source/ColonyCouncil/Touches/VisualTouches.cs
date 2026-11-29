@@ -695,13 +695,17 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>Someone remembering at a grave: after dark, a low warm glow there, like a candle, while they stay.</summary>
+        /// <summary>
+        /// Someone remembering at a grave: after dark, a low warm glow there, like a candle, while they stay; with Quiet
+        /// Wonders, now and then a memory light rising off the grave (Gods/QWGodFx.cs, Remembering).
+        /// </summary>
         public static void Candle(Map map, IntVec3 cell, int untilTick)
         {
             if (!On || map == null || !cell.IsValid) return;
             try
             {
                 Instance?.glows.Candle(map, cell, untilTick);
+                QWGodFx.Remembering(map, cell);
             }
             catch (Exception e)
             {

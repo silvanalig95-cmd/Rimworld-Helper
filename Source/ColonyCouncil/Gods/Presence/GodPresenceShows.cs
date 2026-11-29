@@ -150,6 +150,18 @@ namespace ColonyCouncil
         private static void Throw(GameCondition_GodPresence c, Map map, Vector3 at, Color color, float angle, float speed, float scale = 0.45f, float solid = 1.2f) =>
             GodFx.Throw(Mote(c), at, map, scale, color, angle, speed, Rand.Range(-30f, 30f), solid);
 
+        /// <summary>
+        /// Quiet Wonders' own over the land in place of Rimfolk's motes while a presence lasts (QWGodFx), now and then
+        /// (<paramref name="chance"/> of the passes, so only a few are about at once): true while it is on, whether this pass
+        /// showed one or not; false without it (Rimfolk's own motes then).
+        /// </summary>
+        private static bool QW(Func<int> show, float chance)
+        {
+            if (!QWGodFx.On) return false;
+            if (Rand.Chance(chance)) show();
+            return true;
+        }
+
         private static void Motes(GameCondition_GodPresence c, Map map)
         {
             bool night = map.skyManager.CurSkyGlow < 0.35f;
@@ -157,21 +169,26 @@ namespace ColonyCouncil
             {
                 case PresenceEffect.Growth:
                 {
-                    // Leaves and seeds drift toward one place on no wind.
+                    // Leaves and seeds drift toward one place on no wind: Quiet Wonders' own leaves and seeds where it is on.
                     var to = c.FocusAt(map).ToVector3Shifted();
-                    for (int i = 0; i < 3; i++)
-                    {
-                        var cell = InView(map, x => x.GetPlant(map) != null);
-                        if (!cell.IsValid) continue;
-                        var from = cell.ToVector3Shifted();
-                        Throw(c, map, from, Green, Mathf.Atan2(to.x - from.x, to.z - from.z) * Mathf.Rad2Deg, Rand.Range(0.6f, 1.2f), Rand.Range(0.25f, 0.4f), 1.8f);
-                    }
+                    if (!QW(() =>
+                        {
+                            var cell = InView(map, x => x.GetPlant(map) != null && !x.Roofed(map));
+                            return cell.IsValid && QWGodFx.Drift(map, Rand.Bool ? "QW_Leaf" : "QW_Seed", cell.ToVector3Shifted(), to, Rand.Range(0.6f, 1.2f)) ? 1 : 0;
+                        }, 0.6f))
+                        for (int i = 0; i < 3; i++)
+                        {
+                            var cell = InView(map, x => x.GetPlant(map) != null);
+                            if (!cell.IsValid) continue;
+                            var from = cell.ToVector3Shifted();
+                            Throw(c, map, from, Green, Mathf.Atan2(to.x - from.x, to.z - from.z) * Mathf.Rad2Deg, Rand.Range(0.6f, 1.2f), Rand.Range(0.25f, 0.4f), 1.8f);
+                        }
                     break;
                 }
                 case PresenceEffect.WarmStone:
                 {
                     var foot = InView(map, x => x.Standable(map) && !x.Roofed(map) && NextToRock(map, x), 20);
-                    if (foot.IsValid)
+                    if (foot.IsValid && QWGodFx.Steam(map, foot.ToVector3Shifted(), 1) == 0)
                     {
                         FleckMaker.ThrowAirPuffUp(foot.ToVector3Shifted(), map);
                         if (Rand.Chance(0.4f)) FleckMaker.ThrowSmoke(foot.ToVector3Shifted(), map, 1.2f);
@@ -179,35 +196,49 @@ namespace ColonyCouncil
                     var ash = InView(map, x => !x.Roofed(map));
                     if (ash.IsValid) FleckMaker.ThrowDustPuffThick(ash.ToVector3Shifted(), map, Rand.Range(0.6f, 1f), Ash);
                     var ore = InView(map, x => x.GetEdifice(map) is Mineable m && m.def.building != null && m.def.building.isResourceRock, 20);
-                    if (ore.IsValid) GodFx.Throw(GodFx.MoteDef, ore.ToVector3Shifted(), map, 0.3f, Gold, 0f, 0.05f, 0f, 0.5f);
+                    if (ore.IsValid && !QuietWondersFx.Show(map, "QW_Glint", ore.ToVector3Shifted() + new Vector3(Rand.Range(-0.4f, 0.4f), 0f, Rand.Range(-0.4f, 0.4f)), Gold))
+                        GodFx.Throw(GodFx.MoteDef, ore.ToVector3Shifted(), map, 0.3f, Gold, 0f, 0.05f, 0f, 0.5f);
                     break;
                 }
                 case PresenceEffect.Grazing:
                 {
                     var calm = map.mapPawns.AllPawnsSpawned.Where(p => p.RaceProps.Animal && p.CurJobDef?.defName == GodReactions.LieJob).InRandomOrder().FirstOrDefault();
-                    if (calm != null) Throw(c, map, calm.DrawPos + new Vector3(0f, 0f, 0.4f), Pale, 0f, 0.3f, 0.3f);
+                    if (calm != null && QWGodFx.Lights(map, calm.DrawPos + new Vector3(0f, 0f, 0.4f), Pale, 1, 0.2f, 0.3f) == 0)
+                        Throw(c, map, calm.DrawPos + new Vector3(0f, 0f, 0.4f), Pale, 0f, 0.3f, 0.3f);
                     break;
                 }
                 case PresenceEffect.Rot:
-                    for (int i = 0; i < 3; i++)
-                    {
-                        var cell = InView(map, x => !x.Roofed(map));
-                        if (cell.IsValid)
-                            Throw(c, map, cell.ToVector3Shifted() + new Vector3(Rand.Value, 0f, Rand.Value), night ? new Color(0.75f, 0.95f, 0.85f) : Pale, Rand.Range(150f, 210f), Rand.Range(0.1f, 0.25f),
-                                Rand.Range(0.2f, 0.35f), 2.2f);
-                    }
+                    // Pale spores falling, glowing a little after dark: Quiet Wonders' pollen (pale) by day and wisps by night where it is on.
+                    if (!QW(() =>
+                        {
+                            var cell = InView(map, x => !x.Roofed(map));
+                            if (!cell.IsValid) return 0;
+                            var at = cell.ToVector3Shifted() + new Vector3(Rand.Value, 0f, Rand.Value);
+                            return (night ? QuietWondersFx.Show(map, "QW_Wisp", at, new Color(0.75f, 0.95f, 0.85f)) : QuietWondersFx.Show(map, "QW_Pollen", at, new Color(Pale.r, Pale.g, Pale.b, 0.8f)))
+                                ? 1 : 0;
+                        }, 0.6f))
+                        for (int i = 0; i < 3; i++)
+                        {
+                            var cell = InView(map, x => !x.Roofed(map));
+                            if (cell.IsValid)
+                                Throw(c, map, cell.ToVector3Shifted() + new Vector3(Rand.Value, 0f, Rand.Value), night ? new Color(0.75f, 0.95f, 0.85f) : Pale, Rand.Range(150f, 210f), Rand.Range(0.1f, 0.25f),
+                                    Rand.Range(0.2f, 0.35f), 2.2f);
+                        }
+                    // The dead gods' nights: a low mist over a grave now and then, and a memory light (Gods/QWGodFx.cs).
+                    if (night) DeadNight(map);
                     break;
                 case PresenceEffect.Warmth:
                 {
                     var fire = Hearths(map).Where(h => Find.CameraDriver.CurrentViewRect.Contains(h.Position)).InRandomOrder().FirstOrDefault();
-                    if (fire != null) Throw(c, map, fire.TrueCenter() + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.3f), Amber, Rand.Range(-15f, 15f), Rand.Range(0.3f, 0.6f), 0.3f);
+                    if (fire != null && QWGodFx.Embers(map, fire.TrueCenter() + new Vector3(0f, 0f, 0.2f), 2, 0.3f) == 0)
+                        Throw(c, map, fire.TrueCenter() + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.3f), Amber, Rand.Range(-15f, 15f), Rand.Range(0.3f, 0.6f), 0.3f);
                     break;
                 }
                 case PresenceEffect.Hum:
                 {
                     var machine = GodOmens.Powered(map, true).Concat(map.listerBuildings.allBuildingsColonist.OfType<ThingWithComps>().Where(b => b.GetComp<CompPowerTrader>()?.PowerOn == true))
                         .Where(b => Find.CameraDriver.CurrentViewRect.Contains(b.Position)).InRandomOrder().FirstOrDefault();
-                    if (machine != null)
+                    if (machine != null && QWGodFx.Sparks(map, machine.TrueCenter(), 2) == 0)
                     {
                         FleckMaker.ThrowMicroSparks(machine.TrueCenter(), map);
                         Throw(c, map, machine.TrueCenter(), Spark, 0f, 0.4f, 0.3f, 0.6f);
@@ -222,11 +253,17 @@ namespace ColonyCouncil
                     break;
                 }
                 case PresenceEffect.WhiteSilence:
-                    for (int i = 0; i < 3; i++)
-                    {
-                        var cell = InView(map, x => !x.Roofed(map));
-                        if (cell.IsValid) Throw(c, map, cell.ToVector3Shifted(), Frost, Rand.Range(160f, 200f), Rand.Range(0.1f, 0.2f), Rand.Range(0.2f, 0.3f), 2f);
-                    }
+                    // Frost drifting down in the still air: Quiet Wonders' soft snow where it is on.
+                    if (!QW(() =>
+                        {
+                            var cell = InView(map, x => !x.Roofed(map));
+                            return cell.IsValid ? QWGodFx.Scatter(map, new[] { "QW_SnowBokeh" }, cell.ToVector3Shifted(), 1, 0.5f) : 0;
+                        }, 0.5f))
+                        for (int i = 0; i < 3; i++)
+                        {
+                            var cell = InView(map, x => !x.Roofed(map));
+                            if (cell.IsValid) Throw(c, map, cell.ToVector3Shifted(), Frost, Rand.Range(160f, 200f), Rand.Range(0.1f, 0.2f), Rand.Range(0.2f, 0.3f), 2f);
+                        }
                     break;
                 case PresenceEffect.Dark:
                 {
@@ -250,25 +287,29 @@ namespace ColonyCouncil
                     if (!night) break;
                     // Silver over the sleepers (healing in her light), and a shimmer on still water at the full moon.
                     var sleeper = map.mapPawns.FreeColonistsSpawned.Where(p => !p.Awake() && Find.CameraDriver.CurrentViewRect.Contains(p.Position)).InRandomOrder().FirstOrDefault();
-                    if (sleeper != null) Throw(c, map, sleeper.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.4f), Silver, 0f, 0.15f, 0.3f, 1.4f);
+                    if (sleeper != null && QWGodFx.Lights(map, sleeper.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.4f), Silver, 1, 0.1f, 0.3f) == 0)
+                        Throw(c, map, sleeper.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.4f), Silver, 0f, 0.15f, 0.3f, 1.4f);
                     if (GodOmens.MoonTonight == GodsOnMapMath.MoonFace.Full)
                     {
                         var water = InView(map, x => x.GetTerrain(map)?.IsWater == true, 16);
-                        if (water.IsValid) GodFx.Throw(GodFx.MoteDef, water.ToVector3Shifted(), map, 0.5f, Silver, 90f, 0.05f, 0f, 1f);
+                        if (water.IsValid && !QuietWondersFx.Show(map, "QW_Glint", water.ToVector3Shifted(), Silver))
+                            GodFx.Throw(GodFx.MoteDef, water.ToVector3Shifted(), map, 0.5f, Silver, 90f, 0.05f, 0f, 1f);
                     }
                     break;
                 }
                 case PresenceEffect.Rain:
                 {
                     var wet = InView(map, x => Wet(map, x), 16);
-                    if (wet.IsValid) FleckMaker.WaterRipple(wet.ToVector3Shifted(), map, Rand.Range(0.8f, 1.4f));
+                    if (wet.IsValid && !QuietWondersFx.Show(map, "QW_Ripple", wet.ToVector3Shifted(), null, Rand.Range(0.9f, 1.3f)))
+                        FleckMaker.WaterRipple(wet.ToVector3Shifted(), map, Rand.Range(0.8f, 1.4f));
                     break;
                 }
                 case PresenceEffect.Glint:
                 {
                     var coins = map.listerThings.ThingsOfDef(ThingDefOf.Silver).Concat(map.listerThings.ThingsOfDef(ThingDefOf.Gold))
                         .Where(t => t.Spawned && Find.CameraDriver.CurrentViewRect.Contains(t.Position)).InRandomOrder().FirstOrDefault();
-                    if (coins != null) GodFx.Throw(GodFx.MoteDef, coins.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.2f, 0.3f)), map, 0.3f, Gold, 0f, 0.05f, 0f, 0.4f);
+                    if (coins != null && !QuietWondersFx.Show(map, "QW_Glint", coins.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.2f, 0.3f)), Gold))
+                        GodFx.Throw(GodFx.MoteDef, coins.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(-0.2f, 0.3f)), map, 0.3f, Gold, 0f, 0.05f, 0f, 0.4f);
                     break;
                 }
                 case PresenceEffect.Revelry:
@@ -283,10 +324,32 @@ namespace ColonyCouncil
                         if (!cell.IsValid) break;
                         at = cell.ToVector3Shifted();
                     }
-                    Throw(c, map, at + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.3f), c.Harsh ? Ash : Smoke, Rand.Range(-20f, 20f), Rand.Range(0.2f, 0.4f), Rand.Range(0.35f, 0.55f), 1.8f);
+                    // Quiet Wonders' thread of smoke where it is on, in the same pale rose (ashen in his anger).
+                    var curl = at + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.3f);
+                    if (!QW(() => QuietWondersFx.Show(map, "QW_SmokeThread", curl, c.Harsh ? Ash : Smoke) ? 1 : 0, 0.7f))
+                        Throw(c, map, curl, c.Harsh ? Ash : Smoke, Rand.Range(-20f, 20f), Rand.Range(0.2f, 0.4f), Rand.Range(0.35f, 0.55f), 1.8f);
                     break;
                 }
+                case PresenceEffect.Watch:
+                    // Tamiu's watch over the dead: on her nights a low mist over a grave now and then, and a memory light.
+                    if (night) DeadNight(map);
+                    break;
             }
+        }
+
+        /// <summary>
+        /// The dead gods' nights (Morel's spore-fall, Tamiu's watch; QWGodFx): now and then a low mist lying over one of the
+        /// colony's graves in view, under the open sky, and a memory light rising off it. Quiet Wonders only; a few at a time
+        /// (the mist lies a quarter of a minute).
+        /// </summary>
+        private static void DeadNight(Map map)
+        {
+            if (!QWGodFx.On || !Rand.Chance(0.1f)) return;
+            var view = Find.CameraDriver.CurrentViewRect;
+            var grave = MogsWays.Tombs(map).Where(t => t.Spawned && view.Contains(t.Position) && !t.Position.Roofed(map)).InRandomOrder().FirstOrDefault();
+            if (grave == null) return;
+            QWGodFx.GraveMist(map, grave.Position);
+            if (Rand.Chance(0.5f)) QWGodFx.Memory(map, grave.TrueCenter(), 1, 0.4f);
         }
 
         // ================= Its turns =================
@@ -502,8 +565,11 @@ namespace ColonyCouncil
             }
             foreach (var v in vents)
             {
-                for (int i = 0; i < 5; i++) FleckMaker.ThrowAirPuffUp(v.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map);
-                FleckMaker.ThrowSmoke(v.ToVector3Shifted(), map, 2f);
+                if (QWGodFx.Steam(map, v.ToVector3Shifted(), 4) == 0)
+                {
+                    for (int i = 0; i < 5; i++) FleckMaker.ThrowAirPuffUp(v.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map);
+                    FleckMaker.ThrowSmoke(v.ToVector3Shifted(), map, 2f);
+                }
                 GenTemperature.PushHeat(v, map, 20f);
             }
             if (vents.Count > 0) GodSounds.Play(GodSounds.Sound("GeyserSpray"), map, vents[0], 0.6f);
@@ -732,7 +798,8 @@ namespace ColonyCouncil
                 var cell = w.Position + GenAdj.CardinalDirections[Rand.Range(0, 4)];
                 if (!cell.InBounds(map) || cell.Roofed(map) || !cell.Standable(map)) continue;
                 if (cold) GodOmens.Rime(map, cell);
-                else FleckMaker.ThrowAirPuffUp(cell.ToVector3Shifted(), map);
+                // A cold mist by the wall: Quiet Wonders' own vapour where it is on.
+                else if (!QuietWondersFx.Show(map, "QW_Vapor", cell.ToVector3Shifted(), Frost)) FleckMaker.ThrowAirPuffUp(cell.ToVector3Shifted(), map);
                 n++;
             }
         }
@@ -854,11 +921,12 @@ namespace ColonyCouncil
                 CouncilLog.ErrorOnce("gods: the croak", e);
             }
             GodSounds.Play(GodSounds.Sound("Pawn_Frog_Call") ?? GodSounds.Sound("AG_Pawn_Frog_Call"), map, at, 1f);
-            for (int i = 0; i < 6; i++)
-            {
-                var cell = at + GenRadial.RadialPattern[Rand.Range(0, 20)];
-                if (cell.InBounds(map)) FleckMaker.WaterRipple(cell.ToVector3Shifted(), map, Rand.Range(0.8f, 1.6f));
-            }
+            if (QWGodFx.WaterSigns(map, at.ToVector3Shifted(), 6, 2.2f) == 0)
+                for (int i = 0; i < 6; i++)
+                {
+                    var cell = at + GenRadial.RadialPattern[Rand.Range(0, 20)];
+                    if (cell.InBounds(map)) FleckMaker.WaterRipple(cell.ToVector3Shifted(), map, Rand.Range(0.8f, 1.6f));
+                }
             if (!say) return;
             var p = map.mapPawns.FreeColonistsSpawned.Where(x => GodOmens.Awake(x) && x.Position.InHorDistOf(at, 35f)).OrderBy(x => x.Position.DistanceToSquared(at)).FirstOrDefault();
             if (p != null) GodPresenceOwn.Say(p, c, "croak");
@@ -966,7 +1034,7 @@ namespace ColonyCouncil
                         GenPlace.TryPlaceThing(coin, from, map, ThingPlaceMode.Near);
                         continue;
                     }
-                    FleckMaker.ThrowLightningGlow(coin.DrawPos, map, 0.3f);
+                    if (QWGodFx.Glints(map, coin.DrawPos, 1, 0.1f, Gold) == 0) FleckMaker.ThrowLightningGlow(coin.DrawPos, map, 0.3f);
                     placed++;
                 }
                 catch (Exception e)

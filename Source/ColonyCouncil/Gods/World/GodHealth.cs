@@ -611,6 +611,8 @@ namespace ColonyCouncil
             var at = stack.Position;
             stack.SplitOff(n).Destroy();
             FleckMaker.ThrowHeatGlow(at, map, 0.8f);
+            // The silver glinting as it goes (Quiet Wonders' own; nothing in its place without it).
+            QWGodFx.Glints(map, at.ToVector3Shifted(), 3, 0.3f);
             return at;
         }
 
@@ -703,7 +705,8 @@ namespace ColonyCouncil
                 b.Came(key);
                 b.Bless(h.loadID);
                 h.Severity = Mathf.Max(GodWorldMath.BlessingFloor, h.Severity - GodWorldMath.BlessingEase);
-                FleckMaker.ThrowMetaIcon(p.Position, map, FleckDefOf.HealingCross);
+                // Soft glows over them where it eased (Quiet Wonders' own, the healing's), else the game's healing sign.
+                if (QWGodFx.Domain(map, "Healing", p.DrawPos, 3, 0.4f, g.colour) == 0) FleckMaker.ThrowMetaIcon(p.Position, map, FleckDefOf.HealingCross);
                 bool plague = h.def.defName.IndexOf("Plague", StringComparison.OrdinalIgnoreCase) >= 0;
                 string text = (plague ? "CC_GW_Bless_Plague" : "CC_GW_Bless_Fever").Translate(p.Named("PAWN"), h.LabelBase.Named("ILLNESS")).Resolve();
                 GodWorld.Moment(g, map, PresenceKind.Blessing, p.Position, null, "CC_GW_Bless_Label".Translate(p.Named("PAWN")).Resolve(), text, false, null, new LookTargets(p));

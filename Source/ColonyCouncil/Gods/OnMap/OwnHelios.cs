@@ -244,7 +244,7 @@ namespace ColonyCouncil
                 OwnHappenings.Stand(p, s.fruitAt, 700);
                 if (Eat(p, map)) s.fruitEaten++;
                 OwnHappenings.Memory(p, FruitThought);
-                OwnHappenings.Glow(map, p.Position, Gold, 4, 0.8f, 0.35f);
+                OwnHappenings.Glow(map, p.Position, Gold, 4, 0.8f, 0.35f, "Helios");
                 if (first) OwnHappenings.SayFrom(p, Pool, g, "fruit");
             }
             if (now > s.fruitUntil)
@@ -358,7 +358,7 @@ namespace ColonyCouncil
                 s.dawnSaw = HeliosState.With(s.dawnSaw, p);
                 OwnHappenings.Stand(p, east, 600);
                 OwnHappenings.Memory(p, DawnThought);
-                OwnHappenings.Glow(map, p.Position, Gold, 6, 0.9f, 0.4f);
+                OwnHappenings.Glow(map, p.Position, Gold, 6, 0.9f, 0.4f, "Helios");
                 if (first) OwnHappenings.SayFrom(p, Pool, g, "dawn", OwnHush.WalkedLastNight(map) ? "afterwalk" : null);
             }
             if (now > s.dawnUntil)

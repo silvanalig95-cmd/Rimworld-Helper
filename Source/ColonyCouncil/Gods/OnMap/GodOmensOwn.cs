@@ -108,8 +108,10 @@ namespace ColonyCouncil
                     {
                         var from = c.ToVector3Shifted();
                         float angle = Mathf.Atan2(to.x - from.x, to.z - from.z) * Mathf.Rad2Deg;
-                        GodFx.Throw(DefDatabase<FleckDef>.GetNamedSilentFail(GodFx.OwnMote), from, map, Rand.Range(0.25f, 0.45f), new Color(0.55f, 0.85f, 0.4f), angle,
-                            Rand.Range(0.8f, 1.6f), Rand.Range(-40f, 40f), Rand.Range(1.4f, 2.4f));
+                        // Quiet Wonders' own leaves and seeds where it is on, else Rimfolk's small green lights.
+                        if (!QWGodFx.Drift(map, Rand.Bool ? "QW_Leaf" : "QW_Seed", from, to, Rand.Range(0.8f, 1.6f)))
+                            GodFx.Throw(DefDatabase<FleckDef>.GetNamedSilentFail(GodFx.OwnMote), from, map, Rand.Range(0.25f, 0.45f), new Color(0.55f, 0.85f, 0.4f), angle,
+                                Rand.Range(0.8f, 1.6f), Rand.Range(-40f, 40f), Rand.Range(1.4f, 2.4f));
                         thrown++;
                     }
                     if (thrown < 5) return false;
@@ -121,8 +123,10 @@ namespace ColonyCouncil
                     var tree = AnimaTrees(map).FirstOrDefault();
                     if (tree == null) return false;
                     at = tree.Position;
-                    for (int i = 0; i < 24; i++)
-                        GodFx.Throw(DefDatabase<FleckDef>.GetNamedSilentFail(GodFx.OwnMote), at.ToVector3Shifted() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1f, 1.5f)), map,
+                    // The tree's lights: Quiet Wonders' wisps and sparkles where it is on, else Rimfolk's own.
+                    if (QWGodFx.Scatter(map, QWGodsMath.ShrineLights, at.ToVector3Shifted() + new Vector3(0f, 0f, 0.25f), 12, 1.5f, new Color(0.65f, 0.9f, 1f)) == 0)
+                        for (int i = 0; i < 24; i++)
+                            GodFx.Throw(DefDatabase<FleckDef>.GetNamedSilentFail(GodFx.OwnMote), at.ToVector3Shifted() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1f, 1.5f)), map,
                             Rand.Range(0.3f, 0.55f), new Color(0.65f, 0.9f, 1f), Rand.Range(-20f, 20f), Rand.Range(0.2f, 0.5f), 0f, Rand.Range(1.5f, 2.5f));
                     // Loud enough to hear indoors: anyone near, wall or no wall.
                     var c0 = at;
@@ -179,8 +183,12 @@ namespace ColonyCouncil
                     if (vents.Count == 0) vents.Add(Open(map));
                     foreach (var v in vents.Where(v => v.IsValid))
                     {
-                        for (int i = 0; i < 6; i++) FleckMaker.ThrowAirPuffUp(v.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map);
-                        FleckMaker.ThrowSmoke(v.ToVector3Shifted(), map, 2.2f);
+                        // Quiet Wonders' steam where it is on, else the game's warm air and smoke.
+                        if (QWGodFx.Steam(map, v.ToVector3Shifted(), 5) == 0)
+                        {
+                            for (int i = 0; i < 6; i++) FleckMaker.ThrowAirPuffUp(v.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map);
+                            FleckMaker.ThrowSmoke(v.ToVector3Shifted(), map, 2.2f);
+                        }
                         GenTemperature.PushHeat(v, map, 25f);
                     }
                     at = vents[0];
@@ -231,7 +239,8 @@ namespace ColonyCouncil
                     var console = Console(map);
                     if (console == null) return false;
                     at = console.Position;
-                    for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(console.TrueCenter(), map);
+                    if (QWGodFx.Sparks(map, console.TrueCenter(), 4) == 0)
+                        for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(console.TrueCenter(), map);
                     var c0 = at;
                     speaker = map.mapPawns.FreeColonistsSpawned.Where(p => Awake(p) && p.Position.InHorDistOf(c0, 12f)).OrderBy(p => p.Position.DistanceToSquared(c0)).FirstOrDefault();
                     return true;
@@ -312,11 +321,13 @@ namespace ColonyCouncil
                     {
                         CouncilLog.ErrorOnce("gods: the croaking", e);
                     }
-                    for (int i = 0; i < 10; i++)
-                    {
-                        var c = at + GenRadial.RadialPattern[Rand.Range(0, 20)];
-                        if (c.InBounds(map)) FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(0.5f, 0.9f), new Color(0.55f, 0.7f, 0.8f, 0.35f));
-                    }
+                    // The water shivering: Quiet Wonders' ripples and bubbles on it where it is on, else a pale haze off the wet ground.
+                    if (QWGodFx.WaterSigns(map, at.ToVector3Shifted(), 8, 2.2f) == 0)
+                        for (int i = 0; i < 10; i++)
+                        {
+                            var c = at + GenRadial.RadialPattern[Rand.Range(0, 20)];
+                            if (c.InBounds(map)) FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(0.5f, 0.9f), new Color(0.55f, 0.7f, 0.8f, 0.35f));
+                        }
                     var c0 = at;
                     speaker = map.mapPawns.FreeColonistsSpawned.Where(p => Awake(p) && p.Position.InHorDistOf(c0, 35f)).OrderBy(p => p.Position.DistanceToSquared(c0)).FirstOrDefault();
                     return speaker != null;
@@ -373,7 +384,9 @@ namespace ColonyCouncil
                     if (speaker == null) return false;
                     at = speaker.Position;
                     var loc = speaker.DrawPos + new Vector3(Rand.Range(-2.5f, 2.5f), 0f, Rand.Range(-2.5f, 2.5f));
-                    GodFx.Throw(DefDatabase<FleckDef>.GetNamedSilentFail(GodFx.OwnMote), loc, map, 0.35f, new Color(1f, 0.85f, 0.35f), 0f, 0.05f, 0f, 0.4f);
+                    // One glint of gold: Quiet Wonders' where it is on, else Rimfolk's small light.
+                    if (!QuietWondersFx.Show(map, "QW_Glint", loc, new Color(1f, 0.85f, 0.35f)))
+                        GodFx.Throw(DefDatabase<FleckDef>.GetNamedSilentFail(GodFx.OwnMote), loc, map, 0.35f, new Color(1f, 0.85f, 0.35f), 0f, 0.05f, 0f, 0.4f);
                     return true;
                 }
                 case OmenKind.Beetle:
@@ -432,7 +445,9 @@ namespace ColonyCouncil
                         var c = (near.ToVector3Shifted() + dir * i).ToIntVec3();
                         if (!c.InBounds(map) || c.Roofed(map) || c.GetPlant(map) == null) continue;
                         FleckMaker.ThrowDustPuffThick(c.ToVector3Shifted(), map, Rand.Range(0.6f, 1f), new Color(0.62f, 0.66f, 0.45f, 0.5f));
-                        GodFx.Throw(DefDatabase<FleckDef>.GetNamedSilentFail(GodFx.OwnMote), c.ToVector3Shifted(), map, 0.4f, new Color(0.8f, 0.92f, 0.6f), angle * Mathf.Rad2Deg, 0.3f, 0f, 1.6f);
+                        // The grass's seed lifting along the wave: Quiet Wonders' seeds where it is on, else Rimfolk's pale light.
+                        if (!(i % 4 == 0 && QWGodFx.Drift(map, "QW_Seed", c.ToVector3Shifted(), c.ToVector3Shifted() + dir, 0.4f)))
+                            GodFx.Throw(DefDatabase<FleckDef>.GetNamedSilentFail(GodFx.OwnMote), c.ToVector3Shifted(), map, 0.4f, new Color(0.8f, 0.92f, 0.6f), angle * Mathf.Rad2Deg, 0.3f, 0f, 1.6f);
                         bowed++;
                     }
                     if (bowed < 6) return false;
@@ -643,7 +658,7 @@ namespace ColonyCouncil
                         coin.stackCount = 1;
                         if (!GenPlace.TryPlaceThing(coin, at, map, ThingPlaceMode.Near)) return false;
                         at = coin.Position;
-                        FleckMaker.ThrowLightningGlow(coin.DrawPos, map, 0.4f);
+                        if (QWGodFx.Glints(map, coin.DrawPos, 2, 0.15f, new Color(1f, 0.86f, 0.4f)) == 0) FleckMaker.ThrowLightningGlow(coin.DrawPos, map, 0.4f);
                     }
                     catch (Exception e)
                     {
@@ -832,7 +847,7 @@ namespace ColonyCouncil
         {
             if (!c.InBounds(map) || c.Roofed(map)) return;
             map.snowGrid.AddDepth(c, 0.55f);
-            FleckMaker.ThrowAirPuffUp(c.ToVector3Shifted(), map);
+            if (QWGodFx.SnowPuff(map, c.ToVector3Shifted()) == 0) FleckMaker.ThrowAirPuffUp(c.ToVector3Shifted(), map);
         }
 
         // ================= Those who keep the night =================

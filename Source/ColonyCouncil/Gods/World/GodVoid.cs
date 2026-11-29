@@ -152,7 +152,7 @@ namespace ColonyCouncil
             // The gods that fear it turn away; the one that goes quiet keeps its kindness back a while (Quiet).
             foreach (var x in GodWays.Shuns(g))
                 Gods.AddFavour(x, map, GodWorldMath.HungerShunned, GodWorld.T("CC_GW_Hunger_WhyShunned", x, p.Named("PAWN")), FavourSource.Spill);
-            if (p.Spawned) FleckMaker.ThrowMetaIcon(p.Position, map, FleckDefOf.PsycastAreaEffect);
+            if (p.Spawned && QWGodFx.God(map, g, p.DrawPos, 3, 0.6f, true) == 0) FleckMaker.ThrowMetaIcon(p.Position, map, FleckDefOf.PsycastAreaEffect);
             GodWorld.Moment(g, map, PresenceKind.Act, p.Spawned ? p.Position : IntVec3.Invalid, null, "CC_GW_Hunger_PaidLabel".Translate(p.Named("PAWN")).Resolve(), paid, true,
                 LetterDefOf.NeutralEvent, p.Spawned ? new LookTargets(p) : null);
             GodWorld.Chronicle("CC_GW_Hunger_Chronicle".Translate(p.Named("PAWN")).Resolve(), p);
@@ -283,7 +283,7 @@ namespace ColonyCouncil
             }
             if (took == null) return;
             b.hungerTaken++;
-            if (p.Spawned) FleckMaker.ThrowMetaIcon(p.Position, map, FleckDefOf.PsycastAreaEffect);
+            if (p.Spawned && QWGodFx.God(map, g, p.DrawPos, 3, 0.6f, true) == 0) FleckMaker.ThrowMetaIcon(p.Position, map, FleckDefOf.PsycastAreaEffect);
             GodWorld.Moment(g, map, PresenceKind.Wrath, p.Spawned ? p.Position : IntVec3.Invalid, null, "CC_GW_Hunger_TookLabel".Translate(p.Named("PAWN")).Resolve(), took, true,
                 LetterDefOf.NegativeEvent, p.Spawned ? new LookTargets(p) : null);
             GodWorld.Remark(map, p.PositionHeld, "hunger", g, p);

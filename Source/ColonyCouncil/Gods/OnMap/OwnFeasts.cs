@@ -198,7 +198,43 @@ namespace ColonyCouncil
             var g = OwnHappenings.God(s.god);
             if (s.map == null || g == null) return;
             OwnHappenings.Safe("a festival's steps", () => StepOf(b, s, g, s.map, now));
+            OwnHappenings.Safe("a festival's look", () => Look(s, s.map));
             if (s.On) b.Due(now + 250);
+        }
+
+        /// <summary>
+        /// Each festival's own look while it is kept, a few at a time with each step (Quiet Wonders' only; QWGodFx.Feast; the
+        /// player's words): petals and pollen round the meal under Hollin's tree at the Greening, seeds and butterflies over the
+        /// long grass while the herd grazes at the Letting Pass, moths and fireflies at the lamps lit for the First Spark's and
+        /// the Shuttered Night's nights, snow sparkle round Hush's silent supper. Nothing without it (the game shows nothing there
+        /// of its own).
+        /// </summary>
+        private static void Look(FeastState s, Map map)
+        {
+            if (!QWGodFx.On || map == null || map != Find.CurrentMap || !s.On) return;
+            // Petals, seeds, butterflies, moths and fireflies only while it is warm enough for them to be about.
+            if (s.god != "Hush" && map.mapTemperature.OutdoorTemp < 5f) return;
+            switch (s.god)
+            {
+                case "Hollin" when s.stage == 3 && s.at.IsValid:
+                    QWGodFx.Feast(map, "Hollin", (s.thing != null && s.thing.Spawned ? s.thing.Position : s.at).ToVector3Shifted(), 2, 3f);
+                    break;
+                case "Bellwether" when s.stage == 1 && s.at.IsValid && map.skyManager.CurSkyGlow > 0.4f:
+                    QWGodFx.Feast(map, "Bellwether", s.at.ToVector3Shifted(), 2, 4f);
+                    break;
+                case "Pip" when s.stage == 4:
+                case "Undertow" when s.stage == 4:
+                {
+                    if (map.skyManager.CurSkyGlow >= 0.4f || s.lit.Count == 0) break;
+                    var view = Find.CameraDriver.CurrentViewRect;
+                    var lamp = s.lit.Where(t => t != null && t.Spawned && t.Map == map && view.Contains(t.Position)).InRandomOrder().FirstOrDefault();
+                    if (lamp != null) QWGodFx.Feast(map, s.god, lamp.TrueCenter(), 1, 0.8f);
+                    break;
+                }
+                case "Hush" when s.stage == 1 && s.at.IsValid:
+                    QWGodFx.Feast(map, "Hush", s.at.ToVector3Shifted(), 2, 2.5f, new Color(0.92f, 0.96f, 1f));
+                    break;
+            }
         }
 
         private static bool Start(OwnHappeningsBook b, FeastState s, God g, Map map, int now)
@@ -483,7 +519,7 @@ namespace ColonyCouncil
             s.count++;
             s.what2 = tree.label;
             s.done = HeliosState.Has(s.done, p) ? s.done : HeliosState.With(s.done, p);
-            OwnHappenings.Glow(map, c, Green, 3, 0.5f, 0.3f);
+            if (QWGodFx.Feast(map, "Hollin", c.ToVector3Shifted(), 2, 0.5f) == 0) OwnHappenings.Glow(map, c, Green, 3, 0.5f, 0.3f);
             if (s.count == 1) OwnHappenings.SayFrom(p, Pool, OwnHappenings.God("Hollin"), "hollin", "plant");
         }
 
@@ -597,7 +633,9 @@ namespace ColonyCouncil
                 down.Destroy();
                 s.count = n;
                 FleckMaker.ThrowHeatGlow(at, map, 2f);
-                for (int i = 0; i < 5; i++) FleckMaker.ThrowAirPuffUp(at.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map);
+                // The silver glinting as it goes down: Quiet Wonders' glints where it is on, else warm air.
+                if (QWGodFx.Feast(map, "Smoulder", at.ToVector3Shifted(), 5, 0.5f) == 0)
+                    for (int i = 0; i < 5; i++) FleckMaker.ThrowAirPuffUp(at.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map);
                 OwnHappenings.Glow(map, at, Silver, 5, 0.6f, 0.35f);
                 if (carrier != null && carrier.Spawned)
                 {
@@ -929,7 +967,8 @@ namespace ColonyCouncil
             s.count3 = meals;
             s.what2 = s.what2 ?? "";
             s.thing = made;
-            FleckMaker.ThrowMicroSparks(stove.TrueCenter(), p.Map);
+            // Steam off the pot of stew: Quiet Wonders' own where it is on, else the stove's sparks.
+            if (QWGodFx.Steam(p.Map, stove.TrueCenter(), 3, 0.3f) == 0) FleckMaker.ThrowMicroSparks(stove.TrueCenter(), p.Map);
             OwnHappenings.SayFrom(p, Pool, OwnHappenings.God("Morel"), "morel", "stew");
             Thought(p, "Morel");
             s.until = Now;
@@ -1468,7 +1507,7 @@ namespace ColonyCouncil
             var s = S;
             if (s == null || s.god != "Pip" || t == null) return;
             s.count++;
-            FleckMaker.ThrowMicroSparks(t.TrueCenter(), p.Map);
+            if (QWGodFx.Sparks(p.Map, t.TrueCenter(), 2) == 0) FleckMaker.ThrowMicroSparks(t.TrueCenter(), p.Map);
             if (s.count == 1) OwnHappenings.SayFrom(p, Pool, OwnHappenings.God("Pip"), "pip", s.benches ? "bench" : "machine");
         }
     }
@@ -1506,7 +1545,12 @@ namespace ColonyCouncil
                 if (!t.IsValid) return;
                 pawn.rotationTracker.FaceCell(t.Cell);
                 if (!pawn.IsHashIntervalTick(200, delta)) return;
-                if (job.def == OwnFeasts.MachineJob || job.def == OwnFeasts.CookJob) FleckMaker.ThrowMicroSparks(t.Cell.ToVector3Shifted(), pawn.Map);
+                // Quiet Wonders' sparks at the machine and steam off the pot where it is on, else the game's sparks; earth at the spade.
+                var at = t.Cell.ToVector3Shifted();
+                if (job.def == OwnFeasts.MachineJob || job.def == OwnFeasts.CookJob)
+                {
+                    if ((job.def == OwnFeasts.MachineJob ? QWGodFx.Sparks(pawn.Map, at, 1) : QWGodFx.Steam(pawn.Map, at, 1, 0.3f)) == 0) FleckMaker.ThrowMicroSparks(at, pawn.Map);
+                }
                 else if (job.def == OwnFeasts.PlantJob || job.def == OwnFeasts.DigJob) FleckMaker.ThrowDustPuff(t.Cell, pawn.Map, 0.4f);
             };
             work.WithProgressBarToilDelay(TargetIndex.A);

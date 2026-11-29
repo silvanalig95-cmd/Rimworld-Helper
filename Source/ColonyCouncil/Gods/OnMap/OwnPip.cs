@@ -72,7 +72,8 @@ namespace ColonyCouncil
             b.wontStopUntil = now + OwnHappeningsMath.WontStopTicks;
             b.Due(b.wontStopUntil);
             OwnHappenings.Came(b, OwnHappening.PipWontStop, now);
-            for (int i = 0; i < 3; i++) FleckMaker.ThrowMicroSparks(t.TrueCenter(), map);
+            if (QWGodFx.Sparks(map, t.TrueCenter(), 3) == 0)
+                for (int i = 0; i < 3; i++) FleckMaker.ThrowMicroSparks(t.TrueCenter(), map);
             var by = map.mapPawns.FreeColonistsSpawned.Where(p => p.Position.InHorDistOf(t.Position, 3f)).OrderBy(p => p.Position.DistanceToSquared(t.Position)).FirstOrDefault()
                      ?? OwnHappenings.Witness(map, t.Position, 12f);
             OwnHappenings.Say(by, "wontstop", g, null, t.LabelNoCount.Named("THING"));
@@ -97,7 +98,8 @@ namespace ColonyCouncil
             try
             {
                 if (comp != null) comp.SwitchIsOn = false;
-                for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(t.TrueCenter(), t.Map);
+                if (QWGodFx.Sparks(t.Map, t.TrueCenter(), 4) == 0)
+                    for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(t.TrueCenter(), t.Map);
             }
             catch (Exception e)
             {
@@ -133,14 +135,16 @@ namespace ColonyCouncil
             b.starsStage = 2;
             try
             {
-                for (int i = 0; i < 5; i++) FleckMaker.ThrowMicroSparks(console.TrueCenter(), map);
+                if (QWGodFx.Sparks(map, console.TrueCenter(), 5) == 0)
+                    for (int i = 0; i < 5; i++) FleckMaker.ThrowMicroSparks(console.TrueCenter(), map);
                 FleckMaker.ThrowLightningGlow(console.TrueCenter(), map, 1.2f);
                 OwnHappenings.Motes(map, console.TrueCenter(), OwnHappenings.PsiCurrent, new Color(0.6f, 1f, 0.75f), 4);
                 GodSounds.Play(GodSounds.Sound("CommsWindow_Open"), map, console.Position)?.End();
                 var term = Terminal(map);
                 if (term != null)
                 {
-                    for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(term.TrueCenter(), map);
+                    if (QWGodFx.Sparks(map, term.TrueCenter(), 4) == 0)
+                        for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(term.TrueCenter(), map);
                     FleckMaker.ThrowLightningGlow(term.TrueCenter(), map, 1f);
                     GodSounds.Play(GodSounds.Sound("Power_OnSmall"), map, term.Position)?.End();
                 }
@@ -217,7 +221,7 @@ namespace ColonyCouncil
             {
                 Cooldown(turret) = Math.Max(Cooldown(turret), OwnHappeningsMath.HoldTicks);
                 Warmup(turret) = 0;
-                FleckMaker.ThrowMicroSparks(turret.TrueCenter(), turret.Map);
+                if (QWGodFx.Sparks(turret.Map, turret.TrueCenter(), 2) == 0) FleckMaker.ThrowMicroSparks(turret.TrueCenter(), turret.Map);
             }
             catch (Exception e)
             {
@@ -256,7 +260,7 @@ namespace ColonyCouncil
             try
             {
                 if (mended is ThingWithComps tw && tw.GetComp<CompGlower>()?.Glows == true) GodOmens.Play(mended.Map, tw, 400, true, false);
-                else
+                else if (QWGodFx.Sparks(mended.Map, mended.TrueCenter(), 3) == 0)
                     for (int i = 0; i < 3; i++)
                         FleckMaker.ThrowMicroSparks(mended.TrueCenter(), mended.Map);
             }

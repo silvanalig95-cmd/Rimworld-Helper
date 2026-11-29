@@ -37,7 +37,7 @@ namespace ColonyCouncil
             var coin = ThingMaker.MakeThing(gold);
             coin.stackCount = 1;
             if (!GenPlace.TryPlaceThing(coin, at, map, ThingPlaceMode.Near, out var placed)) return false;
-            OwnHappenings.Glow(map, placed.Position, new Color(1f, 0.85f, 0.3f), 4, 0.4f, 0.3f);
+            OwnHappenings.Glow(map, placed.Position, new Color(1f, 0.85f, 0.3f), 4, 0.4f, 0.3f, "Ducat");
             var s = OwnBetween.Begin(b, OwnHappening.DucatPassed, g, map, placed.Position, finder, to, 40f);
             s.thing = placed;
             s.num = 1;
@@ -184,7 +184,7 @@ namespace ColonyCouncil
                 if (OwnBetween.Still(s.a, map) && OwnBetween.There(s.a, s.at, 2.5f))
                 {
                     OwnHappenings.Stand(s.a, s.at, 1500);
-                    OwnHappenings.Glow(map, s.at, new Color(0.9f, 0.9f, 0.95f), 3, 0.4f, 0.3f);
+                    OwnHappenings.Glow(map, s.at, new Color(0.9f, 0.9f, 0.95f), 3, 0.4f, 0.3f, "Ducat");
                     s.stage = 2;
                     s.next = now + (s.num == 1 ? 600 : Mathf.Max(GenDate.TicksPerHour, OwnBetween.TicksToHour(map, 6)));
                     return;

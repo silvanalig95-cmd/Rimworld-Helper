@@ -430,7 +430,7 @@ namespace ColonyCouncil
                         var f = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, null, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
                         var spawned = (Pawn)GenSpawn.Spawn(f, c0, map);
                         OwnHappenings.SendOff(spawned, untilDawn + Rand.Range(0, GenDate.TicksPerHour));
-                        FleckMaker.ThrowDustPuffThick(c0.ToVector3Shifted(), map, 0.8f, new Color(0.45f, 0.4f, 0.3f, 0.5f));
+                        if (QWGodFx.WaterSigns(map, c0.ToVector3Shifted(), 2, 0.3f) == 0) FleckMaker.ThrowDustPuffThick(c0.ToVector3Shifted(), map, 0.8f, new Color(0.45f, 0.4f, 0.3f, 0.5f));
                         came++;
                     }
                     catch (Exception e)

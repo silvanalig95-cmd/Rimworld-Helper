@@ -170,7 +170,7 @@ namespace ColonyCouncil
                 var fish = ThingMaker.MakeThing(def);
                 fish.stackCount = Math.Max(1, Math.Min(def.stackLimit, Rand.RangeInclusive(OwnHappeningsMath.FishStackMin, OwnHappeningsMath.FishStackMax)));
                 GenPlace.TryPlaceThing(fish, c, map, ThingPlaceMode.Near);
-                FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.2f, 2f);
+                if (QWGodFx.WaterSigns(map, c.ToVector3Shifted(), 2, 0.4f) == 0) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.2f, 2f);
                 OwnHappenings.Glow(map, c, WaterBlue, 3, 0.8f, 0.35f);
             }
             OwnHappenings.Came(b, OwnHappening.MurmurFishRain, now);
@@ -384,7 +384,7 @@ namespace ColonyCouncil
                 off.y = 0f;
                 if (off.magnitude < 1.5f || Vector3.Dot(off.normalized, dir) < 0.3f) continue;
                 map.snowGrid.AddDepth(c, OwnHappeningsMath.WindbreakSnow);
-                FleckMaker.ThrowAirPuffUp(c.ToVector3Shifted(), map);
+                if (QWGodFx.SnowPuff(map, c.ToVector3Shifted()) == 0) FleckMaker.ThrowAirPuffUp(c.ToVector3Shifted(), map);
                 if (++laid >= OwnHappeningsMath.WindbreakCells) break;
             }
             var cold = p.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Hypothermia);

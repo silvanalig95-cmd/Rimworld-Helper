@@ -95,7 +95,7 @@ namespace ColonyCouncil
                 if (OwnBetween.There(sick, s.at) && OwnBetween.There(helper, s.at) && Together.Can(sick, helper))
                 {
                     OwnBetween.Face(sick, helper, GenDate.TicksPerHour);
-                    OwnHappenings.Glow(map, sick.Position, Gold, 6, 1f, 0.4f);
+                    OwnHappenings.Glow(map, sick.Position, Gold, 6, 1f, 0.4f, "Helios");
                     OwnBetween.Show(g, map, s.at);
                     OwnBetween.Say(sick, H, "warm", g, helper);
                     s.stage = 3;
@@ -109,7 +109,7 @@ namespace ColonyCouncil
             // An hour in the sun: the illness moves on a little.
             var ill = Illness(sick);
             if (ill != null) ill.Severity = Mathf.Max(0.001f, ill.Severity - OwnHappeningsMath.SunEase);
-            OwnHappenings.Glow(map, sick.Position, Gold, 4, 0.8f, 0.35f);
+            OwnHappenings.Glow(map, sick.Position, Gold, 4, 0.8f, 0.35f, "Helios");
             OwnBetween.End(H, BetweenOutcome.Kind, sick, helper, null, null, (s.word ?? "").Named("ILLNESS"));
             OwnBetween.Card(H, g, map, s.at, false, null, sick.Named("A"), helper.Named("B"), (s.word ?? "").Named("ILLNESS"));
             OwnBetween.Book(H, g, map, s.at, GodActKind.Blessing, helper, sick.LabelShort.Named("OTHER"));
@@ -165,8 +165,8 @@ namespace ColonyCouncil
         {
             var s = OwnBetween.Begin(b, OwnHappening.HeliosAlike, g, map, x.Position, x, y, 2f);
             s.c = speaker;
-            OwnHappenings.Glow(map, x.Position, Gold, 6, 0.9f, 0.4f);
-            OwnHappenings.Glow(map, y.Position, Gold, 6, 0.9f, 0.4f);
+            OwnHappenings.Glow(map, x.Position, Gold, 6, 0.9f, 0.4f, "Helios");
+            OwnHappenings.Glow(map, y.Position, Gold, 6, 0.9f, 0.4f, "Helios");
             OwnBetween.Show(g, map, x.Position);
             OwnHappenings.Stand(x, x.Position + IntVec3.East * 6, 300);
             OwnHappenings.Stand(y, y.Position + IntVec3.East * 6, 300);

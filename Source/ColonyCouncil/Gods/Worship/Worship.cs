@@ -404,8 +404,10 @@ namespace ColonyCouncil
         private static readonly string[] DarkMotes = { "TM_Mote_ShadowCircleIn", "Mote_BloodCircle" };
 
         /// <summary>
-        /// A small light at a place where a god acted: A RimWorld of Magic's holy light and glowing runes where it's loaded
-        /// (softly, by name), else the game's own glow; its shadow for wrath; larger, with a flash, when the god acted plainly.
+        /// A small light at a place where a god acted: with Quiet Wonders a soft ring of light on the ground in the god's colour
+        /// and a few of its own effects (QWGodFx: petals for Hollin, embers for Smoulder, ripples for Murmur; its wrath's, with
+        /// no ring, when dark); A RimWorld of Magic's holy light and glowing runes where it's loaded (softly, by name); the
+        /// game's own glow when neither shows; its shadow for wrath; larger, with a flash, when the god acted plainly.
         /// </summary>
         public static void Glow(Map map, IntVec3 cell, God g, bool dark = false, bool plain = false)
         {
@@ -413,6 +415,9 @@ namespace ColonyCouncil
             try
             {
                 float scale = plain ? 2.2f : 1.2f;
+                var loc = cell.ToVector3Shifted();
+                int qw = !dark && QWGodFx.Ring(map, loc, g?.colour ?? new Color(1f, 0.9f, 0.7f), plain ? 1.4f : 1f) ? 1 : 0;
+                qw += QWGodFx.God(map, g, loc, plain ? 6 : 3, plain ? 1.4f : 0.8f, dark);
                 foreach (var name in dark ? DarkMotes : HolyMotes)
                 {
                     var mote = DefDatabase<ThingDef>.GetNamedSilentFail(name);
@@ -420,6 +425,7 @@ namespace ColonyCouncil
                     MoteMaker.MakeStaticMote(cell.ToVector3Shifted(), map, mote, scale);
                     return;
                 }
+                if (qw > 0) return;
                 FleckMaker.Static(cell, map, dark ? FleckDefOf.PsycastAreaEffect : FleckDefOf.Meditating, scale);
                 if (plain) FleckMaker.ThrowLightningGlow(cell.ToVector3Shifted(), map, 1.5f);
             }

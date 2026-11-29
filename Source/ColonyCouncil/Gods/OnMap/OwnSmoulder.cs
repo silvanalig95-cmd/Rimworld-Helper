@@ -237,7 +237,9 @@ namespace ColonyCouncil
             try
             {
                 FleckMaker.ThrowHeatGlow(at, map, 2f);
-                for (int i = 0; i < 6; i++) FleckMaker.ThrowAirPuffUp(at.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map);
+                // The silver glinting as it goes down, and warm breath coming up: Quiet Wonders' own where it is on, else warm air.
+                if (QWGodFx.Glints(map, at.ToVector3Shifted(), 4, 0.4f) + QWGodFx.Steam(map, at.ToVector3Shifted(), 2, 0.4f) == 0)
+                    for (int i = 0; i < 6; i++) FleckMaker.ThrowAirPuffUp(at.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)), map);
                 var rubble = DefDatabase<ThingDef>.GetNamedSilentFail("Filth_RubbleRock");
                 if (rubble != null) FilthMaker.TryMakeFilth(at, map, rubble);
                 GenTemperature.PushHeat(at, map, 25f);
@@ -419,7 +421,7 @@ namespace ColonyCouncil
                 foreach (var c in GenRadial.RadialCellsAround(b.heatAt, 3f, true).Where(c => c.InBounds(map) && c.Standable(map)).InRandomOrder().Take(6))
                 {
                     FleckMaker.ThrowHeatGlow(c, map, Rand.Range(0.6f, 1.1f));
-                    if (Rand.Chance(0.4f)) FleckMaker.ThrowAirPuffUp(c.ToVector3Shifted(), map);
+                    if (Rand.Chance(0.4f) && QWGodFx.Steam(map, c.ToVector3Shifted(), 1, 0.3f) == 0) FleckMaker.ThrowAirPuffUp(c.ToVector3Shifted(), map);
                 }
             }
             b.Due(Math.Min(nextHeat, b.heatUntil + 1));

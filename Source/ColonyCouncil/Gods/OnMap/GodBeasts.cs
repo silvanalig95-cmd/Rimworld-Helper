@@ -223,7 +223,7 @@ namespace ColonyCouncil
                     string line = Line(p, g, a, null, "greet");
                     // apart: said to the animal, not to another of the colony.
                     if (!line.NullOrEmpty()) Speech.Say(p, line);
-                    OwnHappenings.Glow(map, a.Position, g.colour, 3, 0.5f, 0.3f);
+                    OwnHappenings.Glow(map, a.Position, g.colour, 3, 0.5f, 0.3f, g.Key);
                     return;
                 }
             }
@@ -354,7 +354,7 @@ namespace ColonyCouncil
             string said = Line(p, g, a, null, "shrine");
             // apart: said at the god's place, to nobody in particular.
             if (!said.NullOrEmpty()) Speech.Say(p, said);
-            OwnHappenings.Glow(map, b.to, g.colour, 6, 1f, 0.4f);
+            OwnHappenings.Glow(map, b.to, g.colour, 6, 1f, 0.4f, g.Key);
             string text = "CC_GodBeast_Walked_Text".Translate(p.LabelShort.Named("PAWN"), a.LabelShort.Named("BEAST"), AnimalFacts.KindLabel(a).Named("KIND"),
                 Worship.ShrineOf(g).Named("SHRINE"), Homes.Name(map).Named("HOME")).Resolve();
             OwnHappenings.Line(map, text, new LookTargets(a));

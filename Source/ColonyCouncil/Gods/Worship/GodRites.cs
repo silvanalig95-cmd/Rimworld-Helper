@@ -369,16 +369,20 @@ namespace ColonyCouncil
         }
     }
 
-    /// <summary>A rite of the game's own held at a god's place carries the god into it (GodRites.GameRite).</summary>
+    /// <summary>
+    /// A rite of the game's own held at a god's place carries the god into it (GodRites.GameRite); a funeral of the game's
+    /// held at a grave ends with Quiet Wonders' memory lights rising off it (QWGodFx.Funeral; nothing without it).
+    /// </summary>
     [HarmonyPatch(typeof(LordJob_Ritual), nameof(LordJob_Ritual.ApplyOutcome))]
     public static class Patch_GameRiteAtGodPlace
     {
         public static void Postfix(LordJob_Ritual __instance, float progress, bool cancelled)
         {
-            if (!RimfolkPatches.On || cancelled || progress < 0.5f || !Worship.On) return;
+            if (!RimfolkPatches.On || cancelled || progress < 0.5f) return;
             try
             {
-                GodRites.GameRite(__instance);
+                QWGodFx.Funeral(__instance);
+                if (Worship.On) GodRites.GameRite(__instance);
             }
             catch (Exception e)
             {
