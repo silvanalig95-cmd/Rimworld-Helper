@@ -33,7 +33,11 @@ public static class QuietWondersFxTests
         var qwSounds = rows.Where(x => x.Length > 3 && x[2] == "choco.quietwonders" && x[0] == "SoundDef" && x[3] == "yes").Select(x => x[1]).ToHashSet();
         C(qwFlecks.Count >= 60 && qwSounds.Count == 8, $"Quiet Wonders is active in the player's mods ({qwFlecks.Count} effects, {qwSounds.Count} sounds)");
         foreach (var name in QuietWondersFxMath.Presets.Keys)
-            C(qwFlecks.Contains(name), name + " is one of its effects");
+            C(qwFlecks.Contains(QuietWondersFxMath.DefOf(name)), name + " is one of its effects" + (name != QuietWondersFxMath.DefOf(name) ? " (" + QuietWondersFxMath.DefOf(name) + ")" : ""));
+        C(QuietWondersFxMath.Domains.All(d => QuietWondersFxMath.Domain(d).All(x => !QuietWondersFxMath.WaterOnly.Contains(x))),
+            "no domain shows an effect that only floats on water (Quiet Wonders' petal ends at once on land)");
+        C(QuietWondersFxMath.Presets["QW_Leaf"].rest1 > 0f && QuietWondersFxMath.Presets["PetalFall"].rest1 > 0f && QuietWondersFxMath.Presets["QW_RockChip"].rest1 > 0f
+          && QuietWondersFxMath.Presets["QW_RockChip"].orbit > 0f, "what falls or is thrown lies a while where it lands (and a chip is thrown up)");
         foreach (var d in QuietWondersFxMath.Domains)
         {
             var list = QuietWondersFxMath.Domain(d);
@@ -51,6 +55,7 @@ public static class QuietWondersFxTests
         string code = File.ReadAllText(Path.Combine(src, "Integrations", "QuietWondersFx.cs"));
         C(code.Contains("\"QuietWonders.QWSpawn\"") && code.Contains("\"QuietWonders.QWFleckSystem\"") && code.Contains("map.flecks.CreateFleck(new FleckCreationData")
           && code.Contains("GetNamedSilentFail(name)"), "found by name, made through its own spawn where found, else the game's own call");
+        C(code.Contains("QuietWondersFxMath.WaterOnly.Contains(name)") && code.Contains("IsWater"), "one that floats on water shows only on water, else the caller's own effect");
         C(code.Contains("public static bool Show(") && code.Contains("public static bool Play(") && code.Contains("return false;"),
             "every call answers whether it showed anything, so the caller shows the game's own effect when it didn't");
         string settings = File.ReadAllText(Path.Combine(src, "CouncilSettings.cs")), catalog = File.ReadAllText(Path.Combine(src, "UI", "SettingsCatalog.cs"));

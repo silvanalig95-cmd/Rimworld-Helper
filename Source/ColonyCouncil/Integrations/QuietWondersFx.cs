@@ -86,25 +86,36 @@ namespace ColonyCouncil
             return ShowWith(map, name, at, p, tint, size, drift);
         }
 
-        /// <summary>One of its effects made as <paramref name="p"/> says (for one the table doesn't have, or made otherwise than usual).</summary>
-        public static bool ShowWith(Map map, string name, Vector3 at, QuietWondersFxMath.Preset p, Color? tint = null, float size = 1f, Vector3? drift = null)
+        /// <summary>
+        /// One of its effects made as <paramref name="p"/> says (for one the table doesn't have, or made otherwise than usual);
+        /// <paramref name="facing"/> turns it (a frog facing its hop), else a random turn.
+        /// </summary>
+        public static bool ShowWith(Map map, string name, Vector3 at, QuietWondersFxMath.Preset p, Color? tint = null, float size = 1f, Vector3? drift = null,
+            float? facing = null)
         {
-            var def = Fleck(name);
+            var def = Fleck(QuietWondersFxMath.DefOf(name));
             if (def == null || map == null || !at.ShouldSpawnMotesAt(map)) return false;
+            // One that floats on water ends at once anywhere else: not shown, so the caller's own effect is.
+            if (QuietWondersFxMath.WaterOnly.Contains(name))
+            {
+                var c = at.ToIntVec3();
+                if (!c.InBounds(map) || !(c.GetTerrain(map)?.IsWater ?? false)) return false;
+            }
             float height = Rand.Range(p.h0, p.h1), life = Rand.Range(p.life0, p.life1), scale = Rand.Range(p.s0, p.s1) * size;
             var color = new Color(p.r, p.g, p.b, p.a);
             if (tint.HasValue) color = new Color(tint.Value.r, tint.Value.g, tint.Value.b, tint.Value.a < 1f ? tint.Value.a : p.a);
             var vel = drift ?? new Vector3(Rand.Range(-p.side, p.side), 0f, Rand.Range(p.up0, p.up1));
-            float rotation = Rand.Range(0f, 360f), rotRate = p.spin > 0f ? Rand.Range(-p.spin, p.spin) : 0f, orbit = p.orbit > 0f ? Rand.Range(p.orbit * 0.6f, p.orbit * 1.4f) : 0f;
+            float rotation = facing ?? Rand.Range(0f, 360f), rotRate = p.spin > 0f ? Rand.Range(-p.spin, p.spin) : 0f, orbit = p.orbit > 0f ? Rand.Range(p.orbit * 0.6f, p.orbit * 1.4f) : 0f;
+            float rest = p.rest1 > 0f ? Rand.Range(p.rest0, p.rest1) : 0f;
             try
             {
                 if (spawn != null)
-                    spawn.Invoke(null, new object[] { map, def, at, height, life, scale, color, vel, rotation, rotRate, orbit, 0f });
+                    spawn.Invoke(null, new object[] { map, def, at, height, life, scale, color, vel, rotation, rotRate, orbit, rest });
                 else
                     map.flecks.CreateFleck(new FleckCreationData
                     {
                         def = def, spawnPosition = at, airTimeLeft = height, solidTimeOverride = life, scale = scale, instanceColor = color,
-                        velocity = vel, rotation = rotation, rotationRate = rotRate, orbitSpeed = orbit, ageTicksOverride = -1
+                        velocity = vel, rotation = rotation, rotationRate = rotRate, orbitSpeed = orbit, targetSize = rest, ageTicksOverride = -1
                     });
                 return true;
             }
