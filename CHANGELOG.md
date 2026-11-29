@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Quiet Wonders for the gods
+
+*29 November 2026, version 0.346.0*
+
+- With Quiet Wonders, the gods' signs, happenings and comings show its effects instead of plain dust and sparks: butterflies and falling petals, moths and fireflies, ripples and leaping fish, embers, falling drops, memory lights and mist, each as fits what happens.
+- At a shrine a soft ring of light and drifting lights show while people pray; silver and gold glint as they are offered, and embers rise where an offering is laid on a fire.
+- Memory lights rise over a grave at a funeral, a eulogy, a visit or a day of remembrance, and on some nights a low mist lies over the graves.
+- Each festival has its own look: falling petals and pollen at the Greening, glints at the Deep Silver, moths and fireflies at the lamps on lamp nights, snow sparkle at the silent supper.
+- Without Quiet Wonders, or with its setting off, everything looks as before.
+
 ## Quiet Wonders in the land and the colony's moments
 
 *29 November 2026, version 0.345.0*

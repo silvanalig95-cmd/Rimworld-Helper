@@ -1022,9 +1022,9 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
-- **Picked (29 November 2026, all eight: each god's own, shrines and offerings, the dead and remembrance, the gods'
-  festivals, land and weather, people's moments, camps and visitors, its sounds); built in three parts, two released in
-  0.345.0 (the Done entry below), the gods' part to follow: Quiet Wonders' effects for the gods and all of Rimfolk.** The player: "the Quiet Wonders mod should rewally also provide you with a ton of visual
+- **Done (29 November 2026, all eight picks: each god's own, shrines and offerings, the dead and remembrance, the gods'
+  festivals, land and weather, people's moments, camps and visitors, its sounds; released in 0.345.0 and 0.346.0, the Done
+  entries below): Quiet Wonders' effects for the gods and all of Rimfolk.** The player: "the Quiet Wonders mod should rewally also provide you with a ton of visual
   effects for gods and all other rimfolk occurences, please keep that in mind and review where it could be applied now"
   (a standing rule now in CLAUDE.md). Known: Quiet Wonders (choco.quietwonders, 3822357701) has 70 FleckDefs (QW_Wisp,
   QW_Glow, QW_GlowRing, QW_Sparkle, QW_Glint, QW_Memory, QW_Firefly, QW_Moth, QW_Butterfly*, QW_Petal, QW_Pollen, QW_Seed,
@@ -1036,6 +1036,21 @@ most sense." So, in this order, three builds at a time:
   QW_RockCrumble, QW_SurfWash, QW_WallCrumbs). Its bigger scenes (rainbow, moon path, shooting stars, light shafts, glow
   tide, masterwork) are its own systems. Rimfolk's effects now: mostly the game's dust puffs (118), micro sparks (65),
   lightning glows (28), heat glows (19), smoke (27), in the gods (49 files) and the peoples' events (42) above all.
+- **Done (29 November 2026, 0.346.0; the player's picks for the gods): Quiet Wonders for the gods**, in a worktree,
+  merged (`docs/quiet-wonders-gods.md`). `Gods/QWGodsMath.cs` (each god's effects from its domain, four gods of their own:
+  Hush snow and a cold light, Helios a warm glow, Ducat glints, Revel smoke; each domain's wrath without the pretty ones;
+  where each may show: living things and weather under open sky, water signs on water, fireflies after dark; the
+  festivals' lists; the shrine ring, grave memory and low mist presets), `Gods/QWGodFx.cs` (every call through
+  `QuietWondersFx`, a count shown, the game's effect when 0). Places: `GodTouchFx.Signature`, `GodFx` (omens, a shown god,
+  prayer), `OwnHappenings.Glow` (about 50 sites), the omens (`GodOmensOwn`, `GodOmensReview`), presences
+  (`GodPresenceShows`), trails, the gods' own happenings and between-people ones, gifts, health, the Hunger, world gifts,
+  Murmur's fishers, believers' rites; shrines (`WorshipJobs`, `Worship.Glow`, `Offerings.Placed`, `OfferingWays`, saints'
+  places, peoples' pilgrims); the dead (`GodDeeds.Funeral`, `GodRites` funerals at a grave, `VisualTouches.Candle` grave
+  visits via `QWGodFx.Remembering` only over a grave that holds someone, the people part's pulse call there dropped so it
+  shows once; Hush's frost, Morel's and Tamiu's nights' mist, Mog's ways); festivals (`OwnFeasts`, a look on each step).
+  At the merge: its petals made `PetalFall` (Quiet Wonders' petal floats on water only); the shared Storm list now drops,
+  swirls and glints (its lit flake is snow). The unseen rule: effects only where something happens, no text added.
+  Not seen in the game (the doc lists what to look at first). Tests: QWGodsTests.
 - **Done (29 November 2026, 0.345.0; the player's picks above): Quiet Wonders' effects in the land and the colony's
   moments.** Shared helper `Integrations/QuietWondersFx.cs` (`Show`, `ShowWith` with facing, `Scatter`, `ScatterAny`,
   `Domain`, `Play`; through `QuietWonders.QWSpawn.Fleck` by name, else `map.flecks.CreateFleck`; every call answers whether
