@@ -46,6 +46,8 @@ namespace ColonyCouncil
                 {
                     CouncilLog.ErrorOnce("the wild: the birds leaving", e);
                 }
+                // A flock rising from among them and flying off toward the edge (Quiet Wonders', where it is on).
+                QWLand.BirdsLeave(map, WildLife.Middle(birds), birds.Count);
             }
             var most = flocks[0];
             Tell.Minor(NewsKind.Land, Importance.Flavor, map, "CC_Wild_BirdsLeave".Translate(WildLife.Many(most.Key).Named("KIND")).Resolve(), new LookTargets(most.Cast<Thing>()),
@@ -74,6 +76,8 @@ namespace ColonyCouncil
             var kind = kinds.RandomElementByWeight(x => x.weight).kind;
             var flock = WildLife.Arrive(map, kind, Rand.RangeInclusive(3, WildMath.FlockMax), edge);
             if (flock.Count == 0) return "none came";
+            // A flock flying in from the edge and coming down where they arrived (Quiet Wonders', where it is on).
+            QWLand.BirdsArrive(map, edge, WildLife.Middle(flock), flock.Count);
             Tell.Minor(NewsKind.Land, Importance.Flavor, map, "CC_Wild_BirdsBack".Translate(WildLife.Many(kind).Named("KIND")).Resolve(), new LookTargets(flock.Cast<Thing>()),
                 MessageTypeDefOf.PositiveEvent);
             return flock.Count + " " + kind.defName + " back";

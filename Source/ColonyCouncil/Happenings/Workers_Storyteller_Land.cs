@@ -58,6 +58,11 @@ namespace ColonyCouncil
             }
             foreach (var c in GenRadial.RadialCellsAround(center, 5f, true))
                 if (c.InBounds(map) && c.Standable(map) && Rand.Chance(0.3f)) FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_RubbleRock);
+            // Chips of the hill's rock and its dust over the heap, and the rock coming down (Quiet Wonders', where it is on).
+            var hill = GenRadial.RadialCellsAround(center, 4f, false).Where(c => StorytellerEvents.NaturalRock(c, map)).Select(c => c.GetEdifice(map)?.def).FirstOrDefault(d => d != null);
+            int each = QWLandMath.ChipsEach(cells.Count);
+            foreach (var c in cells) QWLand.RockFall(map, c, hill, each);
+            QWLand.Play(map, QWLandMath.RockCrumble, center);
             ctx.place = first;
             ctx.spot = center;
             ctx.count = cells.Count;
@@ -93,6 +98,8 @@ namespace ColonyCouncil
             if (!Spot(ctx.map, out var cell)) return false;
             ctx.place = GenSpawn.Spawn(ThingDefOf.SteamGeyser, cell, ctx.map, WipeMode.Vanish);
             ctx.placeName = StorytellerEvents.Direction(ctx.map, cell);
+            // Steam rising from the new vent (Quiet Wonders', where it is on).
+            if (ctx.place != null) QWLand.Steam(ctx.map, ctx.place.DrawPos, 1.3f);
             return ctx.place != null;
         }
     }

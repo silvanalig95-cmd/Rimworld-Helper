@@ -833,7 +833,8 @@ namespace ColonyCouncil
                     var put = GenSpawn.Spawn(t, c, map);
                     put.SetForbidden(true, false);
                     ctx.things.Add(put);
-                    FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.2f, 2f);
+                    // A wave washing up over it (Quiet Wonders' surf, where it is on); the game's splash otherwise.
+                    if (!QWLand.Surf(map, c, 1.2f)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.2f, 2f);
                 }
                 catch (Exception e)
                 {
@@ -841,6 +842,8 @@ namespace ColonyCouncil
                 }
             }
             if (ctx.things.Count == 0) return false;
+            // The surf on the shore (Quiet Wonders' sound, where it is on).
+            QWLand.Play(map, QWLandMath.SurfWash, ctx.spot);
             ctx.count = ctx.things.Count;
             var k = Round2Map.Keep(TimedKind.R4EShore, ctx, ctx.a, null, Round4CampsEventsMath.SeaTakesMostHours);
             if (k == null) return false;
@@ -928,7 +931,9 @@ namespace ColonyCouncil
             {
                 try
                 {
-                    FleckMaker.WaterSplash(t.Position.ToVector3Shifted(), map, 1.4f, 2.5f);
+                    // A wave washing up over it (Quiet Wonders' surf, where it is on); the game's splash otherwise.
+                    if (!QWLand.Surf(map, t.Position, 1.4f)) FleckMaker.WaterSplash(t.Position.ToVector3Shifted(), map, 1.4f, 2.5f);
+                    if (gone == 0) QWLand.Play(map, QWLandMath.SurfWash, t.Position);
                     t.Destroy(DestroyMode.Vanish);
                     gone++;
                 }

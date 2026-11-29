@@ -233,6 +233,8 @@ namespace ColonyCouncil
                         Trample(w, map, herd, now);
                         continue;
                     }
+                    // In spring and fall, now and then birds flying over it the way it goes (Quiet Wonders', where it is on).
+                    QWLand.HerdBirds(map, herd);
                     var cause = Spooked(w, map, herd, now, out var from);
                     w.members.Clear();
                     w.members.UnionWith(herd);

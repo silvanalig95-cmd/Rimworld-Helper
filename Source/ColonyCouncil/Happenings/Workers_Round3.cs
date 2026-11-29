@@ -346,10 +346,13 @@ namespace ColonyCouncil
                 var x = Round3Map.Spawn(kind, c, map);
                 if (x == null) continue;
                 ctx.things.Add(x);
-                FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.2f, 2f);
+                // Its splash on the water it came up out of (Quiet Wonders', where it is on); the game's splash otherwise.
+                if (!QWLand.OutOfWater(map, c)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.2f, 2f);
             }
             ctx.stranger = ctx.things.OfType<Pawn>().FirstOrDefault();
             if (ctx.stranger == null) return false;
+            // At the sea, the surf on the shore (Quiet Wonders' sound, where it is on).
+            if (AtSea(map, z)) QWLand.Play(map, QWLandMath.SurfWash, ctx.stranger.Position);
             var k = Round2Map.Keep(TimedKind.R3Seals, ctx, null, ctx.stranger);
             if (k == null) return false;
             k.things.AddRange(ctx.things);
@@ -1278,6 +1281,8 @@ namespace ColonyCouncil
         {
             // Muddy to the knees: mud where they stand, and a word about it.
             if (ctx.a != null && ctx.a.Spawned) FilthMaker.TryMakeFilth(ctx.a.Position, ctx.map, ThingDefOf.Filth_Dirt, 2);
+            // Bubbles coming up out of the wet ground on the way, and the sound (Quiet Wonders', where it is on).
+            QWLand.MarshBubbles(ctx.map, ctx.spot, 5, 2.5f);
             Round3Map.Say(ctx.incident?.defName, ctx.a, "mud");
             return true;
         }

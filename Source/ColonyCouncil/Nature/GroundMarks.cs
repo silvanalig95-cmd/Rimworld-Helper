@@ -415,8 +415,12 @@ namespace ColonyCouncil
                 rock?.Destroy(DestroyMode.Vanish);
                 if (c.GetRoof(map) == null) map.roofGrid.SetRoof(c, RoofDefOf.RoofRockThin);
                 Rubble(map, c, 0.7f);
-                Dust(map, c);
+                // Quiet Wonders' chips of the rock and its dust where it is on; the game's dust otherwise.
+                if (!QWLand.RockFall(map, c, rockDef, QWLandMath.ChipsEach(cells.Count))) Dust(map, c);
             }
+            // The rock breaking, and water already dripping from the new roof (Quiet Wonders' sounds, where it is on).
+            QWLand.Play(map, QWLandMath.RockCrumble, face);
+            QWLand.CaveDrip(map, cells[cells.Count - 1]);
             foreach (var c in cells.Skip(1).InRandomOrder().Take(Rand.RangeInclusive(1, 2))) Chunk(map, chunk, c);
             string ore = null;
             if (Rand.Chance(0.33f))
@@ -448,8 +452,9 @@ namespace ColonyCouncil
                 if (gravel != null && c.GetTerrain(map) != gravel && Natural(c.GetTerrain(map))) map.terrainGrid.SetTerrain(c, gravel);
                 if (i % GroundMath.ChunkOneIn == 0) Chunk(map, chunk, c);
                 Rubble(map, c);
-                if (i % 2 == 0) Dust(map, c);
+                if (i % 2 == 0 && !QWLand.RockFall(map, c, rockDef, QWLandMath.ChipsEach(cells.Count / 2 + 1))) Dust(map, c);
             }
+            QWLand.Play(map, QWLandMath.RockCrumble, open);
             string place = StorytellerEvents.Direction(map, open);
             Told(map, GroundMarkKind.Scree, "CC_Ground_Scree".Translate(What(source).Named("WHAT"), place.Named("PLACE")).Resolve(), new LookTargets(new TargetInfo(open, map)), open, place);
             return true;
@@ -488,14 +493,16 @@ namespace ColonyCouncil
             if (cells.Count < GroundMath.Fewest(GroundMarkKind.Fissure)) return false;
             var rough = RoughOf(map, null);
             var chunk = ChunkOf(map, null);
+            var landRock = LandRock(map);
             Shake(map, 0.8f);
             foreach (var c in cells)
             {
                 ClearPlants(map, c);
                 if (rough != null) map.terrainGrid.SetTerrain(c, rough);
                 Rubble(map, c, 0.8f);
-                Dust(map, c, 1.2f);
+                if (!QWLand.RockFall(map, c, landRock, QWLandMath.ChipsEach(cells.Count), 0.8f)) Dust(map, c, 1.2f);
             }
+            QWLand.Play(map, QWLandMath.RockCrumble, cells[cells.Count / 2]);
             int stones = Rand.RangeInclusive(2, 4);
             foreach (var c in cells.SelectMany(x => GenAdj.CardinalDirections.Select(d => x + d)).Distinct().Where(c => !cells.Contains(c) && clear.Open(c)).InRandomOrder())
             {
@@ -524,8 +531,10 @@ namespace ColonyCouncil
             {
                 ClearPlants(map, c);
                 map.terrainGrid.SetTerrain(c, water);
-                FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.6f, 1.5f);
+                // Quiet Wonders' water welling up (and steam over a warm one) where it is on; the game's splash otherwise.
+                if (!QWLand.Welling(map, c, warm)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.6f, 1.5f);
             }
+            QWLand.Play(map, QWLandMath.MarshBubble, centre);
             string place = StorytellerEvents.Direction(map, centre);
             Told(map, GroundMarkKind.Spring, (warm ? "CC_Ground_SpringWarm" : "CC_Ground_Spring").Translate(What(source).Named("WHAT"), place.Named("PLACE")).Resolve(),
                 new LookTargets(new TargetInfo(centre, map)), centre, place);
@@ -558,7 +567,7 @@ namespace ColonyCouncil
             {
                 var c = cells[i];
                 ClearPlants(map, c);
-                Dust(map, c, 2f);
+                if (!QWLand.RockFall(map, c, rockDef, QWLandMath.ChipsEach(cells.Count), 1.3f)) Dust(map, c, 2f);
                 if (i < rubble && c.GetFirstPawn(map) == null && c.GetFirstItem(map) == null)
                 {
                     GenSpawn.Spawn(ThingDefOf.CollapsedRocks, c, map, WipeMode.Vanish);
@@ -568,6 +577,7 @@ namespace ColonyCouncil
                 if (i % GroundMath.ChunkOneIn == 0) Chunk(map, chunk, c);
                 Rubble(map, c, 0.7f);
             }
+            QWLand.Play(map, QWLandMath.RockCrumble, open);
             string place = StorytellerEvents.Direction(map, open);
             Told(map, GroundMarkKind.Landslide, "CC_Ground_Landslide".Translate(place.Named("PLACE")).Resolve(), new LookTargets(new TargetInfo(open, map)), open, place);
             foreach (var p in caught) Caught(p, HurtKind.Crush, HurtWhere.Leg, 3f, 8f, GroundMath.SlideHurtChance, "CC_Ground_HurtSlide", "CC_Ground_ClearSlide");
@@ -601,8 +611,9 @@ namespace ColonyCouncil
             foreach (var c in SinkCells(map, clear, at, count, false))
             {
                 FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_LooseGround, 1);
-                if (Rand.Chance(0.3f)) Dust(map, c, 1f);
+                if (Rand.Chance(0.3f) && !QWLand.Crumbs(map, c, 0)) Dust(map, c, 1f);
             }
+            QWLand.Play(map, QWLandMath.WallCrumbs, at);
             g.sinkAt = at;
             g.sinkCells = count;
             g.sinkDue = now + GroundMath.SinkDelayHours(Rand.Value) * HourTicks;
@@ -640,9 +651,14 @@ namespace ColonyCouncil
                 bool empty = c.GetFirstPawn(map) == null && c.GetFirstItem(map) == null;
                 TerrainDef t = d < 0.5f && large && empty ? deep : d <= (large ? 1.5f : 1f) ? shallow : mud;
                 if (t != null) map.terrainGrid.SetTerrain(c, t);
-                Dust(map, c, 1.4f);
-                if (t != mud) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.4f, 1.2f);
+                // Quiet Wonders' earth falling in (and the water's splash) where it is on; the game's dust and splash otherwise.
+                if (!QWLand.GivesWay(map, c, t != mud))
+                {
+                    Dust(map, c, 1.4f);
+                    if (t != mud) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.4f, 1.2f);
+                }
             }
+            QWLand.Play(map, QWLandMath.RockCrumble, at);
             string place = StorytellerEvents.Direction(map, at);
             Told(map, GroundMarkKind.Sinkhole, "CC_Ground_SinkOpen".Translate(place.Named("PLACE")).Resolve(), new LookTargets(new TargetInfo(at, map)), at, place);
             foreach (var p in caught) Caught(p, HurtKind.Bruise, HurtWhere.Leg, 2f, 6f, GroundMath.SinkHurtChance, "CC_Ground_HurtSink", "CC_Ground_ClearSink");
