@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## World events named in full
+
+*29 November 2026, version 0.344.1*
+
+- A world event whose name holds its place, such as the timber rafts of a town or the fall at a town's mine, now shows the town's name everywhere instead of a placeholder in braces.
+- One already under way in a save is mended when the save is loaded; a letter that already came keeps its old title.
+
 ## More for every season and land
 
 *28 November 2026, version 0.344.0*

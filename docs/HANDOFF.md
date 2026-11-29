@@ -1022,6 +1022,25 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **To do when the player asks (29 November 2026; being looked into, then a proposal list): Quiet Wonders' effects for
+  the gods and all of Rimfolk.** The player: "the Quiet Wonders mod should rewally also provide you with a ton of visual
+  effects for gods and all other rimfolk occurences, please keep that in mind and review where it could be applied now"
+  (a standing rule now in CLAUDE.md). Known: Quiet Wonders (choco.quietwonders, 3822357701) has 70 FleckDefs (QW_Wisp,
+  QW_Glow, QW_GlowRing, QW_Sparkle, QW_Glint, QW_Memory, QW_Firefly, QW_Moth, QW_Butterfly*, QW_Petal, QW_Pollen, QW_Seed,
+  QW_Leaf, QW_Ember, QW_Spark, QW_Smoke, QW_SmokeThread, QW_Steam, QW_Mist, QW_Swirl, QW_SnowPuff, QW_SnowBokeh, QW_Breath,
+  QW_Drip, QW_Splash, QW_Ripple, QW_FishJump, QW_Frog, QW_Bird*, QW_Dust, QW_RockChip*, QW_LitFlake...) on its own fleck
+  system (`QuietWonders.QWFleckSystem`, flight kinds Flutter, Dart, Orbit, Drift, Fall, Wisp, Firefly, Rise...), made
+  through the game's own `map.flecks.CreateFleck(FleckCreationData)` (its `QWSpawn.Fleck`), so Rimfolk can make any of
+  them by name, softly; and 8 SoundDefs (QW_CaveDrip, QW_EaveDrip, QW_FishSplash, QW_MarshBubble, QW_PuddleStep,
+  QW_RockCrumble, QW_SurfWash, QW_WallCrumbs). Its bigger scenes (rainbow, moon path, shooting stars, light shafts, glow
+  tide, masterwork) are its own systems. Rimfolk's effects now: mostly the game's dust puffs (118), micro sparks (65),
+  lightning glows (28), heat glows (19), smoke (27), in the gods (49 files) and the peoples' events (42) above all.
+- **Done (29 November 2026, 0.344.1; the player, with a letter "The timber rafts of {PLACE}" and the save
+  Eastern_Menistan.7z: "just also had this world event i thiknk with incorrect name shown"): world events' names with a
+  place in them.** 29 names in `Defs/WorldSituationDefs` hold {PLACE}; the name was picked raw (`ctx.name`) and shown raw
+  in about 20 places and as {NAME} unfilled. `SituationContext.Filled` fills it at the start (after the worker's Cast, before
+  the first title), on load (`PostLoadInit`, the player's running rafts mended) and whenever {NAME} is filled. A letter
+  already sent keeps its title. Tests: WorldNamesTests.
 - **Done (28 November 2026, 0.344.0; the player: "add more content in the categories you listed ... except maybe decrees,
   since too many makes it confusing", then "content round then please"): content round 8**, in four worktrees, merged;
   each part counted its frames first and filled the thinnest gaps (ages other than the medieval, jungle, desert, coast,

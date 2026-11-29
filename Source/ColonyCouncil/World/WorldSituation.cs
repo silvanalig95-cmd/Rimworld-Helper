@@ -24,11 +24,40 @@ namespace ColonyCouncil
 
         public SituationContext Copy() => (SituationContext)MemberwiseClone();
 
+        /// <summary>A name with placeholders of its own ({PLACE}, {FACTION}) filled in from the context; as it is when it has none or can't be filled.</summary>
+        public static string Filled(SituationContext ctx, string name)
+        {
+            if (ctx == null || name.NullOrEmpty() || name.IndexOf('{') < 0) return name;
+            try
+            {
+                string filled = ctx.Format(name);
+                return filled.NullOrEmpty() ? name : filled;
+            }
+            catch (System.Exception e)
+            {
+                CouncilLog.ErrorOnce("world situation name", e);
+                return name;
+            }
+        }
+
         protected override void AddArgs(List<NamedArgument> args)
         {
             base.AddArgs(args);
             args.Add((other != null ? other.Named("OTHER") : "?".Named("OTHER")));
-            args.Add((name ?? "").Named("NAME"));
+            // A name still holding placeholders (one saved before they were filled in at the start) is filled here too.
+            string n = name ?? "";
+            if (n.IndexOf('{') >= 0)
+            {
+                try
+                {
+                    n = n.Formatted(args.ToArray()).Resolve();
+                }
+                catch
+                {
+                    // as it is
+                }
+            }
+            args.Add(n.Named("NAME"));
             args.Add((faction?.LeaderTitle ?? "").Named("TITLE"));
             args.Add((item ?? "").Named("ITEM"));
             args.Add((days ?? "").Named("DAYS"));
@@ -49,6 +78,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref name, "name");
             Scribe_Values.Look(ref item, "item");
             Scribe_Values.Look(ref days, "days");
+            // A world event saved with its place left unfilled in its name: mended once its people and place are read back.
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) name = Filled(this, name);
         }
     }
 

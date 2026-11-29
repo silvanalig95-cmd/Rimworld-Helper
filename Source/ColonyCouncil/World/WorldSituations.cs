@@ -357,6 +357,9 @@ namespace ColonyCouncil
             if (s.ctx.other != null && !s.ctx.other.Dead) s.SetNum("hasOther", 1);
             if (s.ctx.enemy != null) s.SetNum("hasEnemy", 1);
             active.Add(s);
+            // A name with its place in it ("the timber rafts of {PLACE}"; the player, 29 November 2026, of a letter titled so):
+            // filled in once, now that its people and place are known, so every letter, warning and note shows it whole.
+            s.ctx.name = SituationContext.Filled(s.ctx, s.ctx.name);
             string label = worker.Line(def.titles, s) ?? def.LabelCap.ToString();
             string cause = "CC_WS_Cause".Translate(def.LabelCap).Resolve();
             s.ctx.why = label;

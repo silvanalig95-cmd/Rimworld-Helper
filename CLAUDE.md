@@ -21,6 +21,11 @@ Work in progress and the next steps are in `docs/HANDOFF.md`: read it first.
   mods actually enabled in their list and save (the player: "always consider the actual mods i have enabled in my save
   and mod list"), and check every def name and tag against it.
 - Bug fixes come before features. No filler.
+- Quiet Wonders' effects (the player's rule since 29 November 2026: "the Quiet Wonders mod should really also provide you
+  with a ton of visual effects for gods and all other rimfolk occurences, please keep that in mind"): whatever Rimfolk
+  shows on the map (the gods' happenings and signs, events, camps, moments, the land) uses Quiet Wonders' effects where
+  they fit (its FleckDefs and SoundDefs by name, softly, through the game's `map.flecks.CreateFleck`), with the game's own
+  as the fallback when it is off.
 - The gods are unseen (the player's rule since 11 November 2026): the gods act like a storyteller, an ominous presence,
   above the player as above the pawns. The player learns only what the pawns know: what they saw, were told, believe or
   felt, attributed and possibly wrong (the colony's own book of the gods, kept by its keeper). Never a meta view: no

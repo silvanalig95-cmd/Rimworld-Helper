@@ -31,6 +31,16 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.344.1</version>
+        <date>29 November 2026</date>
+        <title>World events named in full</title>
+        <points>
+          <li>A world event whose name holds its place, such as the timber rafts of a town or the fall at a town's mine, now shows the town's name everywhere instead of a placeholder in braces.</li>
+          <li>One already under way in a save is mended when the save is loaded; a letter that already came keeps its old title.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.344.0</version>
         <date>28 November 2026</date>
         <title>More for every season and land</title>
