@@ -31,6 +31,16 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.344.2</version>
+        <date>29 November 2026</date>
+        <title>No broken quests offered</title>
+        <points>
+          <li>A quest whose name or description the game couldn't put into words, shown as ERR with a bracketed rule, is now withdrawn quietly before it is offered, whichever storyteller or mod sends it.</li>
+          <li>One line in the log names the quest and the people it was for, so the cause can be found. It was seen with the game's own quest of guests asking to join, for seers of A RimWorld of Magic.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.344.1</version>
         <date>29 November 2026</date>
         <title>World events named in full</title>

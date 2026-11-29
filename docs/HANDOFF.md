@@ -1035,6 +1035,19 @@ most sense." So, in this order, three builds at a time:
   QW_RockCrumble, QW_SurfWash, QW_WallCrumbs). Its bigger scenes (rainbow, moon path, shooting stars, light shafts, glow
   tide, masterwork) are its own systems. Rimfolk's effects now: mostly the game's dust puffs (118), micro sparks (65),
   lightning glows (28), heat glows (19), smoke (27), in the gods (49 files) and the peoples' events (42) above all.
+- **Done (29 November 2026, 0.344.2; the player, with a screenshot of the quest "ERR: Shelter for [lodgerIndef]" and the
+  save Eastern_Menistan_2.7z: "more missions/events from this seem to be bugged").** The save (Rimfolk 0.344.0, before the
+  {PLACE} fix of 0.344.1, which mends the rafts' name on load): quest 12 is the game's own `Hospitality_Joiners` (Royalty),
+  offered by Rimfolk's Open Gate way (`StorytellerComp_WayQuests`, through the game's `GiveQuest_Random` with the script
+  set), for two lodgers of A RimWorld of Magic's `Seers` faction (Eaealium Nation); its parts are whole (letters name the
+  seers) but its name and description and the guests' letters are unresolved ("ERR: [Lodgers0_nameDef]"): the game's
+  rules for the slate's lodgers list were missing when the words were made. Rimfolk has no hook on pawn grammar or quest
+  words; the magic mod nothing on lodgers. Cause not found without the game's Royalty quest files or a log.
+  `Story/QuestGuard.cs`: a postfix on `QuestManager.Add` hides and quietly ends (`QuestEndOutcome.Unknown`, no letter) any
+  quest not yet accepted whose name or description starts "ERR" (`QuestGuardMath.Broken`), and logs once its script,
+  factions and people's kinds; one under way is only logged. Also checked in the save: the archived "A beast new to the
+  land" letter keeps its context empty (let go once answered, as every council letter), and its stored template is filled
+  when shown. Tests: QuestGuardTests. If the warning shows in a Player.log, its line names what to look at next.
 - **Done (29 November 2026, 0.344.1; the player, with a letter "The timber rafts of {PLACE}" and the save
   Eastern_Menistan.7z: "just also had this world event i thiknk with incorrect name shown"): world events' names with a
   place in them.** 29 names in `Defs/WorldSituationDefs` hold {PLACE}; the name was picked raw (`ctx.name`) and shown raw

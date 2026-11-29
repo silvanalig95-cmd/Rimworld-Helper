@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## No broken quests offered
+
+*29 November 2026, version 0.344.2*
+
+- A quest whose name or description the game couldn't put into words, shown as ERR with a bracketed rule, is now withdrawn quietly before it is offered, whichever storyteller or mod sends it.
+- One line in the log names the quest and the people it was for, so the cause can be found. It was seen with the game's own quest of guests asking to join, for seers of A RimWorld of Magic.
+
 ## World events named in full
 
 *29 November 2026, version 0.344.1*
