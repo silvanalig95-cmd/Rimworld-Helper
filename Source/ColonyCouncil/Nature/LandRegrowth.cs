@@ -136,6 +136,8 @@ namespace ColonyCouncil
                 if (def == null || !def.CanEverPlantAt(c, map, false, true)) continue;
                 if (!Spawn(map, def, c, cls)) continue;
                 set++;
+                // Seeds drifting over the first few set (Quiet Wonders', where it is on).
+                if (set <= QWLandMath.SeedsShownEach) QWLand.Seeds(map, c, 1, 1f);
                 if (cls == ownClass) own++;
             }
             return set;
@@ -173,6 +175,8 @@ namespace ColonyCouncil
             string trees = tree != null && p.cause != LandCause.Wilt ? Find.ActiveLanguageWorker.Pluralize(tree.label) : "CC_Land_YoungTrees".Translate().Resolve();
             Tell.Minor(NewsKind.Land, Importance.Flavor, map, key.Translate(What(p).Named("PATCH"), Place(map, p).Named("PLACE"), trees.Named("TREES")).Resolve(),
                 new LookTargets(new IntVec3(p.CenterX, 0, p.CenterZ), map), MessageTypeDefOf.PositiveEvent);
+            // Seeds drifting over the patch as it is told (Quiet Wonders', where it is on).
+            QWLand.Seeds(map, new IntVec3(p.CenterX, 0, p.CenterZ), QWLandMath.SeedsAtStage, Math.Max(2f, Math.Min(p.x1 - p.x0, p.z1 - p.z0) / 2f));
         }
 
         /// <summary>Cells looked at in a patch when it is done, to tell only what stands there.</summary>

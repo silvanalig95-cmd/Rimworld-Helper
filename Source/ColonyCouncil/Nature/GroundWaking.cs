@@ -122,9 +122,14 @@ namespace ColonyCouncil
             }
             if (g.stage != WakeStage.Ash) return;
             Smoke(g, map, 2);
+            // Embers thrown up over the mountain (Quiet Wonders', where it is on).
+            QWLand.Embers(map, g.wakeFrom, Rand.RangeInclusive(QWLandMath.EmbersLeast, QWLandMath.EmbersMost));
             // Ash coming down over the land (Odyssey's ash in the air spreads its own).
             var odysseyAsh = DefDatabase<GameConditionDef>.GetNamedSilentFail("VolcanicAsh");
-            if ((odysseyAsh == null || !map.gameConditionManager.ConditionIsActive(odysseyAsh)) && Rand.Chance(0.5f)
+            bool ownAsh = odysseyAsh == null || !map.gameConditionManager.ConditionIsActive(odysseyAsh);
+            // Quiet Wonders' grey flakes falling over the land in view, where it is on.
+            if (ownAsh) QWLand.AshFall(map, Rand.RangeInclusive(QWLandMath.AshFlakesLeast, QWLandMath.AshFlakesMost));
+            if (ownAsh && Rand.Chance(0.5f)
                 && CellFinderLoose.TryGetRandomCellWith(c => c.Standable(map) && !c.Roofed(map) && !c.Fogged(map), map, 30, out var cell))
                 FilthMaker.TryMakeFilth(cell, map, AshFilth);
             if (now < g.stageUntil) return;
@@ -225,6 +230,7 @@ namespace ColonyCouncil
                 // No camera to shake.
             }
             var rubble = ThingDefOf.Filth_RubbleRock;
+            bool heard = false;
             for (int i = 0; i < 6; i++)
             {
                 IntVec3 face;
@@ -234,7 +240,10 @@ namespace ColonyCouncil
                 if (!found) break;
                 var below = GenAdj.CardinalDirections.Select(d => face + d).FirstOrDefault(n => n.InBounds(map) && n.Standable(map));
                 if (!below.IsValid || below == default) continue;
-                FleckMaker.ThrowDustPuffThick(below.ToVector3Shifted(), map, Rand.Range(1.2f, 2f), new Color(0.6f, 0.57f, 0.5f, 0.75f));
+                // Quiet Wonders' chips of the face's rock and its dust where it is on; the game's dust otherwise.
+                if (!QWLand.RockFall(map, below, face.GetEdifice(map)?.def, Rand.RangeInclusive(3, 5)))
+                    FleckMaker.ThrowDustPuffThick(below.ToVector3Shifted(), map, Rand.Range(1.2f, 2f), new Color(0.6f, 0.57f, 0.5f, 0.75f));
+                if (!heard) heard = QWLand.Play(map, QWLandMath.RockCrumble, below);
                 if (Rand.Chance(0.5f)) FilthMaker.TryMakeFilth(below, map, rubble);
             }
             if (!stones) return;
@@ -244,7 +253,7 @@ namespace ColonyCouncil
             {
                 if (p.Downed || p.InBed() || !GenAdj.AdjacentCells.Any(d => StorytellerEvents.NaturalRock(p.Position + d, map))) continue;
                 if (!Harm.Roll(p, HarmKinds.Ground, GroundMath.StoneHurtChance)) continue;
-                FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 1.6f, new Color(0.6f, 0.57f, 0.5f, 0.8f));
+                if (!QWLand.RockFall(map, p.Position, null, 3, 0.8f)) FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 1.6f, new Color(0.6f, 0.57f, 0.5f, 0.8f));
                 FilthMaker.TryMakeFilth(p.Position, map, rubble);
                 if (Harm.Injure(p, HurtKind.Bruise, Rand.Bool ? HurtWhere.Arm : HurtWhere.Torso, 2f, 6f, HarmKinds.Ground) != null)
                     Tell.Message(NewsKind.Land, Importance.Important, map, "CC_Ground_HurtStone".Translate(p.Named("PAWN")).Resolve(), new LookTargets(p), MessageTypeDefOf.NegativeHealthEvent);
@@ -275,7 +284,9 @@ namespace ColonyCouncil
                 var vent = GenSpawn.Spawn(def, at, map, WipeMode.Vanish);
                 if (vent == null) break;
                 first ??= vent;
-                for (int k = 0; k < 4; k++) FleckMaker.ThrowSmoke(vent.DrawPos, map, 1.5f);
+                // Quiet Wonders' steam rising where it is on; the game's smoke otherwise.
+                if (!QWLand.Steam(map, vent.DrawPos, 1.2f))
+                    for (int k = 0; k < 4; k++) FleckMaker.ThrowSmoke(vent.DrawPos, map, 1.5f);
             }
             if (first == null) return;
             string place = StorytellerEvents.Direction(map, first.Position);
@@ -295,6 +306,7 @@ namespace ColonyCouncil
             bool air = Start(map, "VolcanicAsh", GroundMath.AshAirDays(Rand.Value));
             LayAsh(map, g, true);
             Smoke(g, map, 8);
+            QWLand.Embers(map, g.wakeFrom, 10);
             string place = StorytellerEvents.Direction(map, g.wakeFrom);
             string text = (g.wakeOnRock ? "CC_Ground_Ash_Text" : "CC_Ground_Ash_TextBeyond").Translate(place.Named("PLACE")).Resolve();
             if (air) text += "\n\n" + "CC_Ground_Ash_Air".Translate().Resolve();

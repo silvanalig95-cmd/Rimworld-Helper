@@ -188,6 +188,10 @@
           <li>[spacer] The colony's water readings have been falling all week, and {A_nameDef} went to look: the {TALE} are crowded into the shallows that are left, and some are stranded on the mud.</li>
           <li>[swamp] The marsh has dried back from its edge in the dry spell, and the {TALE} are trapped in the pools that are left. {A_nameDef} says they could be scooped out by hand.</li>
         </texts>
+        <!-- With Quiet Wonders, the fish leap in the water left by the dried mud as it is told (Nature/QWLand.cs); nothing without it. -->
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_LandSight"><sight>strandedFish</sight></li>
+        </effects>
         <defaultOption>2</defaultOption>
         <options>
           <li>

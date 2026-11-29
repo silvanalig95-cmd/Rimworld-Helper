@@ -76,6 +76,9 @@ namespace ColonyCouncil
                 var at = touched[before];
                 Tell.Minor(NewsKind.Land, Importance.Notable, map, "CC_Land_WaterRises".Translate(StorytellerEvents.Direction(map, at).Named("PLACE")).Resolve(),
                     new LookTargets(at, map), MessageTypeDefOf.NeutralEvent);
+                // Frogs out on the new marsh and bubbles coming up out of it (Quiet Wonders', where it is on).
+                QWLand.Frogs(map, at, QWLandMath.FrogsOut);
+                QWLand.MarshBubbles(map, at);
             }
             if (driedBack > 0 && !b.toldBack && !b.Water.Any(w => w.dried))
             {

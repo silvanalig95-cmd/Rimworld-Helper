@@ -290,6 +290,8 @@ namespace ColonyCouncil
             if (k == null) return false;
             ctx.a.jobs.EndCurrentJob(JobCondition.InterruptForced);
             Round2Map.Wander(ctx.a, k.cell);
+            // In fog, banks of mist round the one who is lost (Quiet Wonders', where it is on).
+            if (QWLand.Foggy(ctx.map)) QWLand.Mist(ctx.map, ctx.a.Position, 3);
             MapDangers.Say(k, ctx.a, "lost");
             return true;
         }
@@ -409,6 +411,8 @@ namespace ColonyCouncil
             // The player has them now, a raid matters more, or a need of their own presses (they make their own way in).
             if (a.Drafted || MapFacts.ThreatOn(map) || PlayOuts.NeedsPress(a)) return true;
             k.pawns.RemoveAll(p => p == null || p.Dead || !p.Spawned || p.Map != map);
+            // While they are still lost in fog, now and then a bank of mist drifting by them (Quiet Wonders', where it is on).
+            if (k.count < 4 && Rand.Chance(QWLandMath.MistChance) && QWLand.Foggy(map)) QWLand.Mist(map, a.Position, 1, 3f);
             switch (k.count)
             {
                 case 0:
@@ -665,7 +669,8 @@ namespace ColonyCouncil
             var map = k.map;
             if (k.cells.Count == 0) return;
             var c = k.cells.RandomElement();
-            if (c.InBounds(map) && !c.Fogged(map)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.2f, 2f);
+            // A fish leaping, its splash and the sound of it (Quiet Wonders', where it is on); the game's splash otherwise.
+            if (c.InBounds(map) && !c.Fogged(map) && !QWLand.FishLeap(map, c)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.2f, 2f);
         }
 
         public static bool Step(TimedThing k, int now)
@@ -1642,7 +1647,8 @@ namespace ColonyCouncil
             if (x == null || Stuck == null) return false;
             x.health.AddHediff(HediffMaker.MakeHediff(Stuck, x));
             Round2Map.Hold(x, 2f);
-            FleckMaker.ThrowDustPuff(x.Position, ctx.map, 0.8f);
+            // Bubbles coming up out of the mud round it, and the sound (Quiet Wonders', where it is on); the game's puff otherwise.
+            if (!QWLand.MarshBubbles(ctx.map, x.Position)) FleckMaker.ThrowDustPuff(x.Position, ctx.map, 0.8f);
             var k = Round2Map.Keep(TimedKind.Bog, ctx, null, x);
             if (k == null) return false;
             k.until = Find.TickManager.TicksGame + Mathf.RoundToInt(Round2EventsMath.BogFreeDays * GenDate.TicksPerDay);
@@ -1752,7 +1758,8 @@ namespace ColonyCouncil
             }
             if (!all) return false;
             k.done += Sched.RareTicks;
-            if (Rand.Chance(0.25f)) FleckMaker.ThrowDustPuff(x.Position, map, 0.7f);
+            // Mud splashing and the wading (Quiet Wonders', where it is on); the game's puff otherwise.
+            if (Rand.Chance(0.25f) && !QWLand.Wading(map, x.Position)) FleckMaker.ThrowDustPuff(x.Position, map, 0.7f);
             if (Rand.Chance(0.08f)) MapDangers.Say(k, at.RandomElement(), k.count == 1 ? "pull" : "boards");
             if (k.done < need * GenDate.TicksPerHour) return false;
             if (k.count == 2)

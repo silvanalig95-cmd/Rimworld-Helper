@@ -477,6 +477,10 @@
           <li>[industrial|spacer] The motion sensors on the perimeter have been going off since dawn, and the cause is birds, thousands of them, back for the spring and settling on every wire and gutter the colony has.\n\n{A_nameDef} has turned the alarms down and gone out to watch.</li>
           <li>[cold] Spring comes late and fast here. Yesterday there was snow in the hollows; today the sky is full of birds flying north, and the marshes are noisy with them all night.</li>
         </texts>
+        <!-- With Quiet Wonders, flocks fly in over the colony as it is told (Nature/QWLand.cs); nothing without it. -->
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_LandSight"><sight>birdsBack</sight></li>
+        </effects>
         <defaultOption>2</defaultOption>
         <options>
           <li>
