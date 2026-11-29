@@ -14,7 +14,10 @@ namespace ColonyCouncil
     /// <remarks>
     /// Whoever is there keeps an entry alive (a gathering refreshes its fire, a visit its grave); an entry nobody refreshes
     /// runs out by itself a few seconds later. At most <see cref="MaxFires"/> fires and <see cref="MaxCandles"/> graves,
-    /// one fleck each per pulse at most, only on the map being looked at and only in view. Nothing is saved.
+    /// one fleck each per pulse at most, only on the map being looked at and only in view. Nothing is saved. With Quiet
+    /// Wonders (its setting on), its own effects where they fit: a fire's thread of smoke and embers (Integrations/QWPCamps.cs),
+    /// the candle's and the torch's soft glow, the torch's smoke, the cups' glint, and now and then a memory light over the
+    /// grave (Integrations/QWPeople.cs); the game's own when it shows nothing.
     /// </remarks>
     internal sealed class Glows
     {
@@ -130,8 +133,10 @@ namespace ColonyCouncil
                     candles.RemoveAt(i);
                     continue;
                 }
-                if (!dark || pulses % 2 != 0 || e.map != map || !view.Contains(e.cell)) continue;
-                CandleAt(e.cell, map);
+                if (pulses % 2 != 0 || e.map != map || !view.Contains(e.cell)) continue;
+                if (dark) CandleAt(e.cell, map);
+                // Quiet Wonders' memory light over a grave someone remembers at, now and then, day or night (Integrations/QWPeople.cs).
+                if (pulses % 4 == 0) QWPeople.Remembered(map, e.cell);
             }
         }
 
@@ -139,20 +144,25 @@ namespace ColonyCouncil
         private static void TorchAt(Pawn p, Map map, int pulses)
         {
             var at = p.DrawPos + new Vector3(0.28f, 0f, 0.38f);
-            if (VisualTouches.Dark(map))
+            // Quiet Wonders' soft glow where it is on (Integrations/QWPeople.cs), the game's own after.
+            if (VisualTouches.Dark(map) && !QWPeople.Candle(map, at, CandleColor, true))
             {
                 var data = FleckMaker.GetDataStatic(at, map, FleckDefOf.FireGlow, Rand.Range(1.1f, 1.35f));
                 data.instanceColor = CandleColor;
                 data.solidTimeOverride = Rand.Range(0.5f, 0.7f);
                 map.flecks.CreateFleck(data);
             }
-            if (pulses % 3 == 0) FleckMaker.ThrowSmoke(at + new Vector3(0f, 0f, 0.2f), map, Rand.Range(0.35f, 0.55f));
+            if (pulses % 3 != 0) return;
+            var smoke = at + new Vector3(0f, 0f, 0.2f);
+            if (!QuietWondersFx.Show(map, QWPMath.SmokeThread, smoke, null, Rand.Range(0.8f, 1f))) FleckMaker.ThrowSmoke(smoke, map, Rand.Range(0.35f, 0.55f));
         }
 
         /// <summary>A small, dim, warm glow low over the grave, flickering a little from one to the next.</summary>
         private static void CandleAt(IntVec3 cell, Map map)
         {
             var at = cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.08f, 0.08f), 0f, Rand.Range(-0.2f, -0.05f));
+            // Quiet Wonders' soft glow where it is on (Integrations/QWPeople.cs), the game's own after.
+            if (QWPeople.Candle(map, at, CandleColor)) return;
             var data = FleckMaker.GetDataStatic(at, map, FleckDefOf.FireGlow, Rand.Range(0.75f, 0.95f));
             data.instanceColor = CandleColor;
             data.solidTimeOverride = Rand.Range(0.6f, 0.9f);
@@ -168,11 +178,13 @@ namespace ColonyCouncil
                 if (made >= 6) break;
                 if (p == null || !p.Spawned || p.Map != map || !view.Contains(p.Position) || p.Downed || !p.Awake()) continue;
                 var at = p.DrawPos + new Vector3(Rand.Range(-0.1f, 0.1f), 0f, 0.62f);
+                made++;
+                // Quiet Wonders' glint where it is on (Integrations/QWPeople.cs), the game's own after.
+                if (QWPeople.Cup(map, at, CupGlint)) continue;
                 var data = FleckMaker.GetDataStatic(at, map, FleckDefOf.LightningGlow, Rand.Range(0.42f, 0.55f));
                 data.instanceColor = CupGlint;
                 data.solidTimeOverride = 0.35f;
                 map.flecks.CreateFleck(data);
-                made++;
             }
         }
     }

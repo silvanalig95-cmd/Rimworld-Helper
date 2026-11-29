@@ -118,7 +118,10 @@ namespace ColonyCouncil
                     {
                         var insp = handler.GetRandomAvailableInspirationDef();
                         if (insp != null && handler.TryStartInspiration(insp, "CC_Heart_AweInspired".Translate(p.Named("PAWN")).Resolve()))
+                        {
                             h.lastInspirationTick = now;
+                            QWPeople.Inspired(p);
+                        }
                     }
                 }
             }

@@ -795,7 +795,7 @@ namespace ColonyCouncil
                 var handler = p.mindState?.inspirationHandler;
                 if (handler == null || handler.Inspired) continue;
                 var def = inspiration ?? handler.GetRandomAvailableInspirationDef();
-                if (def != null) handler.TryStartInspiration(def, null, true);
+                if (def != null && handler.TryStartInspiration(def, null, true)) QWPeople.Inspired(p);
             }
         }
     }

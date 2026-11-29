@@ -166,7 +166,7 @@ namespace ColonyCouncil
                     if (!PracticeMath.Lived(Practice.Hours(p, doodles.practice), doodles.practiceHours)) continue;
                     var h = p.mindState?.inspirationHandler;
                     if (h == null || h.Inspired || !Rand.Chance(q.Deep ? InspireDeep : InspireHabit)) continue;
-                    h.TryStartInspiration(InspirationDefOf.Inspired_Creativity, "CC_Quirk_DoodleInspired".Translate(p.Named("PAWN")).Resolve());
+                    if (h.TryStartInspiration(InspirationDefOf.Inspired_Creativity, "CC_Quirk_DoodleInspired".Translate(p.Named("PAWN")).Resolve())) QWPeople.Inspired(p);
                 }
             }
             catch (Exception e)

@@ -243,7 +243,8 @@ namespace ColonyCouncil
             pick ??= handler.GetRandomAvailableInspirationDef();
             if (pick == null) return;
             string why = "CC_Instead_Inspired".Translate(p.Named("PAWN"), (t.LabelCap ?? "").ToString().UncapitalizeFirst().Named("MOMENT")).Resolve();
-            handler.TryStartInspiration(pick, why);
+            // Quiet Wonders' sparkle round them where it is on (Integrations/QWPeople.cs).
+            if (handler.TryStartInspiration(pick, why)) QWPeople.Inspired(p);
         }
 
         /// <summary>The journal line: the memory's description, in their own words.</summary>

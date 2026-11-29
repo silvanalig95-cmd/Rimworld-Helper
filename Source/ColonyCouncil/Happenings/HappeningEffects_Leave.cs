@@ -74,6 +74,8 @@ namespace ColonyCouncil
                 TrustEffects.StripAll(p);
                 if (p.Drafted) p.drafter.Drafted = false;
                 if (t != null) t.quitting = p;
+                // Quiet Wonders' memory lights where they set off, where it is on (Integrations/QWPeople.cs).
+                QWPeople.Farewell(p);
                 PawnBanishUtility.Banish(p, false);
                 // Going to a people of their own: one of them now, and on their way to them.
                 if (joining.TryGetValue(p.thingIDNumber, out var to))

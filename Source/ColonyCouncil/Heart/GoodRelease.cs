@@ -111,6 +111,7 @@ namespace ColonyCouncil
             string reason = "CC_Good_InspiredReason".Translate(p.Named("PAWN")).Resolve();
             // The game's own start, with its own letter (the reason said at its foot).
             if (!handler.TryStartInspiration(def, reason)) return false;
+            QWPeople.Inspired(p);
             h.good = Mathf.Max(0f, h.good - HeartMath.InspirationSpends);
             h.releaseWhy = "CC_Good_Release_Inspired".Translate((def.label ?? def.defName).Named("WHAT"), p.Named("PAWN")).Resolve();
             string line = Flavor.FromPool(InspiredPool, p, null, null, "insp:" + def.defName);

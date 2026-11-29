@@ -127,7 +127,7 @@ public static class Round8CampsWorldTests
         var seine = Def("CampKindDef", "Rimfolk_Camp_Seiners");
         C(camps.Contains("Lands.Of(map).Contains(\"coast\")") && camps.Contains("\"Ocean\"") && camps.Contains("FishingUtility.GetCatchesFor") && camps.Contains("Notify_Fished"),
             "R8C-C4: on the coast, the sea's own fish, its stock going down by the haul");
-        C(camps.Contains("\"QW_Splash\"") && camps.Contains("FleckMaker.WaterSplash"), "R8C-C4: Quiet Wonders' splash at the haul, the game's own after");
+        C(camps.Contains("QWPCamps.SplashBurst(") && camps.Contains("FleckMaker.WaterSplash"), "R8C-C4: Quiet Wonders' splashes at the haul (Integrations/QWPCamps.cs), the game's own after");
         C(seine?.Element("asks")?.Elements("li").Any(a => (string)a.Element("key") == "haul" && (string)a.Element("needs") == "evening"
                                                        && a.Descendants("li").Any(li => (string)li.Attribute("Class") == "ColonyCouncil.DilemmaEffect_Gathering")) == true,
             "R8C-C4: the colony's people go over in the evening to haul with them");

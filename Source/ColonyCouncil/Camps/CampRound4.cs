@@ -773,7 +773,8 @@ namespace ColonyCouncil
                 else art?.InitializeArt(ArtGenerationContext.Outsider);
                 if (art != null && by != null) art.JustCreatedBy(by);
                 t = GenSpawn.Spawn(made, at, map);
-                FleckMaker.ThrowDustPuffThick(at.ToVector3Shifted(), map, 1.6f, Color.white);
+                // Quiet Wonders' snow puffs where it is on (Integrations/QWPCamps.cs), the game's own white puff after.
+                if (QWPCamps.SnowBurst(map, at.ToVector3Shifted()) == 0) FleckMaker.ThrowDustPuffThick(at.ToVector3Shifted(), map, 1.6f, Color.white);
             }
             catch (Exception e)
             {

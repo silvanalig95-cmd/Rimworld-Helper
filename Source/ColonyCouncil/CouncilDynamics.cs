@@ -374,6 +374,8 @@ namespace ColonyCouncil
 
             // Someone already content can't get much happier, so it comes out as an inspiration instead.
             string inspired = s.MoodEffects ? TryInspire(w, who) : null;
+            // Quiet Wonders' sparkles round them where it is on, more when it inspired them (Integrations/QWPeople.cs).
+            QWPeople.Granted(who, inspired != null);
 
             Tone tone = ToneUtility.ToneFor(who);
             var tags = Flavor.TagsFor(who, w);
