@@ -91,6 +91,7 @@
     <Compile Include="../../Source/ColonyCouncil/Integrations/SkyIndoorsMath.cs" Link="SkyIndoorsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Integrations/PokeWorldWildMath.cs" Link="PokeWorldWildMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Lean/MapFactsMath.cs" Link="MapFactsMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Integrations/QuietWondersFxMath.cs" Link="QuietWondersFxMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/StoryPaceMath.cs" Link="StoryPaceMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Integrations/MagicModelMath.cs" Link="MagicModelMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Happenings/Round2EventsMath.cs" Link="Round2EventsMath.cs" />

@@ -893,6 +893,8 @@ namespace ColonyCouncil
             // Quiet Wonders' sleeping rooms switched like a lamp (Integrations/QuietWondersLights.cs): a hook on its drawing.
             Section("CC_SetSec_Mod_QuietWonders");
             Mod(Toggle("quietWondersLightSwitch", "CC_Settings_QWLightSwitch", "CC_SetNote_QWLightSwitch", "deepHooks"), QuietWondersId);
+            // Its effects and sounds in Rimfolk's own moments (Integrations/QuietWondersFx.cs): made by name, no game hook.
+            Mod(Toggle("quietWondersFx", "CC_Settings_QWFx", "CC_SetNote_QWFx"), QuietWondersId);
             Section("CC_SetSec_Mod_PokeWorld");
             Mod(Choice("pokemonSounds", "CC_Settings_PokemonSounds", "CC_Settings_PokemonSounds_Tip", "CC_PokemonSounds_", "CC_SetNote_PokemonSounds_",
                 new[] { "Creatures", "Rarer", "Own" }), PokeWorldId);

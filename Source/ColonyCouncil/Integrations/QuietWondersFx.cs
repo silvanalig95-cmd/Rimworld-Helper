@@ -1,0 +1,170 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.Sound;
+
+namespace ColonyCouncil
+{
+    /// <summary>
+    /// Quiet Wonders' effects lent to Rimfolk (the player's rule since 29 November 2026: "the Quiet Wonders mod should really
+    /// also provide you with a ton of visual effects for gods and all other rimfolk occurences"; CLAUDE.md). Its 70 effects
+    /// are flecks of its own fleck system, made through the game's own <c>map.flecks.CreateFleck</c>; Rimfolk makes them by
+    /// name, through its own <c>QWSpawn.Fleck</c> where found (its height bands and its check for air on a space map), each
+    /// as Quiet Wonders' code makes it (<see cref="QuietWondersFxMath.Presets"/>). Its eight sounds play by name. Every call
+    /// answers whether it showed anything, so the caller shows the game's own effect when it didn't: without Quiet Wonders,
+    /// with the setting off, or with a name it no longer has.
+    /// </summary>
+    public static class QuietWondersFx
+    {
+        public const string PackageId = "choco.quietwonders";
+
+        private static bool looked;
+        private static MethodInfo spawn;
+        private static bool loaded;
+        private static readonly Dictionary<string, FleckDef> flecks = new Dictionary<string, FleckDef>();
+        private static readonly Dictionary<string, SoundDef> sounds = new Dictionary<string, SoundDef>();
+
+        /// <summary>Quiet Wonders is loaded (its fleck system found).</summary>
+        public static bool Loaded
+        {
+            get
+            {
+                Look();
+                return loaded;
+            }
+        }
+
+        /// <summary>Loaded, and the setting (Quiet Wonders' effects in Rimfolk's moments) on.</summary>
+        public static bool On => Loaded && (ColonyCouncilMod.Settings?.quietWondersFx ?? true);
+
+        private static void Look()
+        {
+            if (looked) return;
+            looked = true;
+            try
+            {
+                loaded = GenTypes.GetTypeInAnyAssembly("QuietWonders.QWFleckSystem") != null;
+                var t = GenTypes.GetTypeInAnyAssembly("QuietWonders.QWSpawn");
+                spawn = t == null ? null : AccessTools.Method(t, "Fleck", new[]
+                {
+                    typeof(Map), typeof(FleckDef), typeof(Vector3), typeof(float), typeof(float), typeof(float), typeof(Color), typeof(Vector3),
+                    typeof(float), typeof(float), typeof(float), typeof(float)
+                });
+            }
+            catch (Exception e)
+            {
+                loaded = false;
+                CouncilLog.ErrorOnce("Quiet Wonders' effects: finding them", e);
+            }
+        }
+
+        /// <summary>One of its effects by name, while on; null otherwise.</summary>
+        public static FleckDef Fleck(string name)
+        {
+            if (!On || name.NullOrEmpty()) return null;
+            if (!flecks.TryGetValue(name, out var def))
+            {
+                def = DefDatabase<FleckDef>.GetNamedSilentFail(name);
+                flecks[name] = def;
+            }
+            return def;
+        }
+
+        /// <summary>
+        /// One of its effects at a point, made as Quiet Wonders makes it; <paramref name="tint"/> replaces its colour (its
+        /// alpha kept unless given), <paramref name="size"/> scales it, <paramref name="drift"/> sets its movement. False
+        /// when nothing was shown (the caller's own effect then).
+        /// </summary>
+        public static bool Show(Map map, string name, Vector3 at, Color? tint = null, float size = 1f, Vector3? drift = null)
+        {
+            if (!QuietWondersFxMath.Presets.TryGetValue(name ?? "", out var p))
+                p = new QuietWondersFxMath.Preset(0f, 0.3f, 1f, 2f, 0.5f, 0.6f, 1f, 1f, 1f, 1f);
+            return ShowWith(map, name, at, p, tint, size, drift);
+        }
+
+        /// <summary>One of its effects made as <paramref name="p"/> says (for one the table doesn't have, or made otherwise than usual).</summary>
+        public static bool ShowWith(Map map, string name, Vector3 at, QuietWondersFxMath.Preset p, Color? tint = null, float size = 1f, Vector3? drift = null)
+        {
+            var def = Fleck(name);
+            if (def == null || map == null || !at.ShouldSpawnMotesAt(map)) return false;
+            float height = Rand.Range(p.h0, p.h1), life = Rand.Range(p.life0, p.life1), scale = Rand.Range(p.s0, p.s1) * size;
+            var color = new Color(p.r, p.g, p.b, p.a);
+            if (tint.HasValue) color = new Color(tint.Value.r, tint.Value.g, tint.Value.b, tint.Value.a < 1f ? tint.Value.a : p.a);
+            var vel = drift ?? new Vector3(Rand.Range(-p.side, p.side), 0f, Rand.Range(p.up0, p.up1));
+            float rotation = Rand.Range(0f, 360f), rotRate = p.spin > 0f ? Rand.Range(-p.spin, p.spin) : 0f, orbit = p.orbit > 0f ? Rand.Range(p.orbit * 0.6f, p.orbit * 1.4f) : 0f;
+            try
+            {
+                if (spawn != null)
+                    spawn.Invoke(null, new object[] { map, def, at, height, life, scale, color, vel, rotation, rotRate, orbit, 0f });
+                else
+                    map.flecks.CreateFleck(new FleckCreationData
+                    {
+                        def = def, spawnPosition = at, airTimeLeft = height, solidTimeOverride = life, scale = scale, instanceColor = color,
+                        velocity = vel, rotation = rotation, rotationRate = rotRate, orbitSpeed = orbit, ageTicksOverride = -1
+                    });
+                return true;
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("Quiet Wonders' effects: showing " + name, e);
+                spawn = null;
+                return false;
+            }
+        }
+
+        /// <summary>A few of an effect scattered round a point within <paramref name="radius"/> cells; how many were shown.</summary>
+        public static int Scatter(Map map, string name, Vector3 at, int count, float radius, Color? tint = null, float size = 1f)
+        {
+            int n = 0;
+            for (int i = 0; i < count; i++)
+            {
+                var o = Rand.InsideUnitCircle * radius;
+                if (Show(map, name, at + new Vector3(o.x, 0f, o.y), tint, size)) n++;
+            }
+            return n;
+        }
+
+        /// <summary>A few effects picked from <paramref name="names"/> (those it has), scattered round a point; how many were shown.</summary>
+        public static int ScatterAny(Map map, IReadOnlyList<string> names, Vector3 at, int count, float radius, Color? tint = null, float size = 1f)
+        {
+            if (names == null || names.Count == 0 || !On) return 0;
+            int n = 0;
+            for (int i = 0; i < count; i++)
+            {
+                var o = Rand.InsideUnitCircle * radius;
+                if (Show(map, names[Rand.Range(0, names.Count)], at + new Vector3(o.x, 0f, o.y), tint, size)) n++;
+            }
+            return n;
+        }
+
+        /// <summary>A god's domain's effects at a point (<see cref="QuietWondersFxMath.Domain"/>), in its colour where given; how many were shown.</summary>
+        public static int Domain(Map map, string domain, Vector3 at, int count, float radius, Color? tint = null) =>
+            ScatterAny(map, QuietWondersFxMath.Domain(domain), at, count, radius, tint);
+
+        /// <summary>One of its sounds at a cell; false when it isn't there (the caller's own sound then, or none).</summary>
+        public static bool Play(Map map, string name, IntVec3 cell)
+        {
+            if (!On || map == null || name.NullOrEmpty() || !cell.InBounds(map)) return false;
+            if (!sounds.TryGetValue(name, out var def))
+            {
+                def = DefDatabase<SoundDef>.GetNamedSilentFail(name);
+                sounds[name] = def;
+            }
+            if (def == null) return false;
+            try
+            {
+                def.PlayOneShot(new TargetInfo(cell, map));
+                return true;
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("Quiet Wonders' sounds: " + name, e);
+                return false;
+            }
+        }
+    }
+}
