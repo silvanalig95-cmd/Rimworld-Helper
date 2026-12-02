@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.388.0</version>
+        <date>2 December 2026</date>
+        <title>Faster questions and events in a large colony</title>
+        <points>
+          <li>The council's questions and Rimfolk's events now find the colony's people once for each moment instead of once for every question or event, so the storyteller's draws and the council's asks take less time in a large colony.</li>
+          <li>The question about rich ground past the fields looks only at the land within reach of them, not the whole map.</li>
+          <li>The event about lamps for the long nights only looks over the colony's doors in winter, when it can come.</li>
+          <li>A shelter quest's marked plot is no longer drawn after the shelter is built.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.387.0</version>
         <date>2 December 2026</date>
         <title>Lines that began in lower case</title>

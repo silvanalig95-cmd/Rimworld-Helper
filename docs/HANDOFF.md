@@ -1055,13 +1055,28 @@ most sense." So, in this order, three builds at a time:
   alone, none of the player's mods) and of a new player's first days (RFD,
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
   rounds 9 to 12 against the player's text rules (RWD, released 0.386.0); a check of sentences that open with a
-  pronoun placeholder (RCP, released 0.387.0), and a second performance review after rounds 11 and 12 (RP2); content round 13,
+  pronoun placeholder (RCP, released 0.387.0), and a second performance review after rounds 11 and 12 (RP2, released 0.388.0); content round 13,
   the lands (R13L: events for the jungle first, then the other lands; lives by the hot and cold lands). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.388.0): a second performance review, after rounds 11 and 12**, in a worktree, merged;
+  `docs/review-performance-2.md`, `docs/perf-audit.md` regenerated. Nothing the first review removed came back; the
+  gods' will is already worked out once an hour per god per home. What grew: the council's ask tries all 379 questions
+  and the storyteller's draw asks all 665 events, and each checked every colonist for the game's quest lodger again.
+  Fixed: the colony's people worked out once per moment and shared (`Lean/MapFacts.cs` `ResidentsOf`, `PeopleOf`,
+  `QuestLodger`; the rule `MapFactsMath.SameMoment`: the same tick and frame and nobody joined or left; a copy for
+  each caller), used by the events' `Colonists`, the questions' casting and roles and 49 other colonist filters (about
+  13,000 to 30,000 lodger checks a draw down to 20); the rich ground question searches the square within reach of the
+  fields, not the whole map (`DilemmaWorkers_Round11Council.cs`); the lamps event checks for winter first
+  (`Round12GapsEvents.cs`); a bug on the way: the shelter quest's overlay kept its plot drawn after the shelter was
+  built (`R10QQuests.cs`). `Tools/perf_audit.py` taught: each list of Rimfolk's defs counts as many as its folder holds,
+  `def.Worker.X(...)` in loops, work givers' `ShouldSkip`, the storyteller's draw, the lodger check, a table of the
+  longest single runs. Left: the region's day and hour, the camps and the calendar top the longest runs, but their
+  heavy parts run only when something happens (a profiler in a real save would tell). Not tried in the game. Tests:
+  ReviewPerformanceTests, a second section.
 - **Done (2 December 2026, 0.387.0): the game's rule for capitals, and the texts that opened in lower case**, a
   check in a worktree, merged. The game (1.7) capitalises the letter after ". ", "!", "?", ":" and a line break inside a
   formatted text, and nowhere else: not a text's first letter, not a piece set mid-sentence (the player's save of 28

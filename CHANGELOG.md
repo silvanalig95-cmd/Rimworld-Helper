@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Faster questions and events in a large colony
+
+*2 December 2026, version 0.388.0*
+
+- The council's questions and Rimfolk's events now find the colony's people once for each moment instead of once for every question or event, so the storyteller's draws and the council's asks take less time in a large colony.
+- The question about rich ground past the fields looks only at the land within reach of them, not the whole map.
+- The event about lamps for the long nights only looks over the colony's doors in winter, when it can come.
+- A shelter quest's marked plot is no longer drawn after the shelter is built.
+
 ## Lines that began in lower case
 
 *2 December 2026, version 0.387.0*
