@@ -1030,6 +1030,22 @@ most sense." So, in this order, three builds at a time:
   (R9P) and land and world (R9W). Running next, in worktrees: a review of the quests and storylines (RQS), a review of
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
   and the beasts (RSB), a performance review (RPF). Each is merged and released on its own.
+- **Done (2 December 2026, 0.355.0; round 10): a review of the everyday ailments, setbacks and pressures**, in a
+  worktree, merged; `docs/review-ailments-setbacks.md`. A measuring mode in the balance tool (`dotnet run -c Release
+  --project Tools/Balance -- --ailments`, `Tools/Balance/AilmentRates.cs`; the Balance tool builds again, it lacked
+  links). Ailments with a message per colonist-year: well run 1.52 to 1.16, average 1.93 to 1.45 (with the harm budget
+  2.35 to 1.88, 2.0 times the game's own food poisoning and diseases), neglectful 3.64 to 2.25; quiet ones (hiccups,
+  heartburn) 3 to 4 and setbacks (moods) left. Changed: a season's gap after an everyday ailment with a message
+  (`AilmentMath.EverydayGapDays` 15, kept in the saved `last` under a new key; colds going round, roommates' spread,
+  serious illnesses, quiet ones and after-effects exempt); one ailment per cause a day; hediff notes kept for the
+  colony's people away (`OursAnywhere`: no second letter or tetanus roll on return); nothing of the land through a suit
+  in vacuum (`AilmentChecks.Sample`); spread cases say so; no nuisance on top of its own ailment
+  (`AilmentTracker.CarriesFrom`, `Strangers/Nuisances.cs`); setbacks' records drop anyone no longer the colony's before
+  each save; cold sore's and dreamfever's words. Performance: the 15 November audit's top entry (`AilmentTracker.Slice`)
+  is now 46th with no lister scan (the path into `Avail.CanBuild` is gone); nothing to change. Left: `docs/balance-report.md`
+  is behind the code (well-run mood +7.8 against +7.3 in the report, above its +3 to +6 target): regenerate once the
+  round's pieces are merged. Not tried in the game: the season's gap, the spread messages, a vacsuit in orbit, a return
+  with tuberculosis, the nuisance skip. Tests: ReviewAilmentsSetbacksTests.
 - **Done (2 December 2026, 0.354.0; round 10): a review of the quests at home and the storylines**, in a worktree,
   merged; `docs/review-quests-storylines.md`. Fixed: a storyline's ending put off by a fight past 20 days called `End`
   and `Wait` in turn without end (stack overflow; now closes without its scene, `StorylineMath.CloseWithoutScene`,

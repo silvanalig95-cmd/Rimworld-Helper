@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Everyday ailments, reviewed
+
+*2 December 2026, version 0.355.0*
+
+- Everyday ailments come less often: after one with a message, a colonist gets no other from their day for a season, though a cold going round still spreads.
+- One cause brings one ailment a day, so a day of wading gives athlete's foot or leeches, not both.
+- A colonist coming home from a journey with a serious illness no longer gets its letter a second time.
+- Colonists working outside in a vacsuit in orbit no longer get frostnip or chilblains from the vacuum.
+- Ringworm or lice caught from a roommate now says so, and insects, a hard bed or a smoky room are no extra nuisance to someone who already has the ailment from them.
+
 ## Quests and storylines, reviewed
 
 *2 December 2026, version 0.354.0*
