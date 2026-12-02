@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Loose ends tied
+
+*2 December 2026, version 0.397.0*
+
+- Heaters, coolers and standing lamps that answers mark now go only where a conduit reaches them, and otherwise a campfire, a passive cooler or torches is used.
+- A night at work or a late start given at an odd hour now happens once, and a night at the bench answered in the morning no longer sends the worker to bed first.
+- A question whose answer needs a second person who has since died or left now falls away with a note.
+- A guest's prayers or a talk about faith now change someone's belief when they are over, not when the answer is given.
+- Couriers take the food that spoils soonest first, and the cook's order for meat turning in the heat uses that meat.
+- Smaller fixes: the school desk no longer turns the dining room into a classroom, the frost store gets a roof where a wall can hold one, new stockpiles are one piece in one room, and goods for the colony are no longer lost when there is no room to set them down.
+
 ## What other people are doing
 
 *2 December 2026, version 0.396.0*

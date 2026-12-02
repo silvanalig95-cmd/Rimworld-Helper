@@ -1063,7 +1063,7 @@ most sense." So, in this order, three builds at a time:
   the shared casting, timing and conditions of the questions and events, and goods promised twice (RCA, released 0.394.0),
   and its second part (RC2: the social events and outsiders' talk, camps' good turns, envoys packing, the events' own
   stores checks, a second person gone by the answer; released 0.395.0); the open ends the last five reviews left
-  "to watch", settled one by one (ROE). The player asked on 2
+  "to watch", settled one by one (ROE, released 0.397.0). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
@@ -1083,6 +1083,25 @@ most sense." So, in this order, three builds at a time:
   around because they have done whatever they are scripted to do." What the lead found: a camper's choice
   (`Camps/CampWork.cs` `JobFor`) runs on one clock for all (`CampDayMath.HourOf`: work 7 to 17, supper 17 to 19, the
   evening fire), and when the day's chores run out it returns nothing and the duty's wander near the fire takes over.
+- **Done (2 December 2026, 0.397.0): the open ends of five reviews, settled**, in a worktree, merged;
+  `docs/review-open-ends.md` (all 41 "to watch" items with a verdict: 22 fixed by 21 fixes, 6 fixed already by the
+  casting review, 13 fine). Fixed: heaters, coolers and lamps marked out of a powered net's reach (now only within the
+  game's connect range, else a campfire, a passive cooler or torches; `Round12GapsEvents.cs PoweredAt`,
+  `Round13LandsEvents.cs`); hours plans answered at odd hours ran twice or sent a worker to bed first
+  (`AnswerShiftMath.StartIn`; new saved fields `AnswerShift.from`, `plan`); 14 questions whose default answer needs B
+  (the coming-of-age paths) now fall away when B is gone (`Dilemmas.cs`); faith sway held with the plan and given when
+  the talk or prayers end, only while the speaker is there (`PlayOuts.HoldSway`, new fields on `HeldMood`); four more
+  checks ignoring promised goods (`Workers_Challenges`, `Workers_NewEvents`, `CampStory`, `DilemmaWorkers_Variety`; the
+  other 79 direct counter reads take nothing); a kind and a named thing count against each other in promises
+  (`PlayCarry.cs`); the school desk only where the room keeps its role; couriers take the soonest-spoiling stacks, the
+  turning-meat bill only that kind; the courier cap settles the trip due soonest (`CourierTracker.cs`); the
+  woodcutters' reach 40 and their visit held for the felling; the frost store roofed where a wall can carry it; new
+  stores one piece in one room (`Round11Events.cs`); the feast's drink recipe with ingredients in store first; kin in
+  the cells retried for three days (`Family.cs`); the altar's hall named right and a blueprint counting as a rite
+  place; the guest stays for late prayers; a Tame mark greyed when the game can't tame it; SendAway leaves a quest's
+  people to the quest (`CC_ROE_QuestSendAway`); a stack with no room falls back to the trade spot, then any drop spot
+  (`Workers_Variety.SetDown`); goods taken from the stores first, never fogged ground; banishment leaves out anyone
+  setting out. Left as decided: five events whose default needs B. Tests: ReviewOpenEndsTests.
 - **Done (2 December 2026, 0.396.0, the player's request): what other people are doing, shown when selected.** The player:
   "In general, I really would like for each NPC, it's not my pawn, to, whenever possible, also see in the bottom left
   when I select them kind of what action they are doing. I feel like for a lot of stuff, this is not shown, and I'm
