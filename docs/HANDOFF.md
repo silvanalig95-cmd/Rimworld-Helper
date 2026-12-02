@@ -1054,8 +1054,8 @@ most sense." So, in this order, three builds at a time:
   0.381.0), the lives' gaps (R12L, released 0.384.0); a review of Rimfolk on a plain mod list, for sharing it (RPM, released 0.385.0: no DLC, each DLC
   alone, none of the player's mods) and of a new player's first days (RFD,
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
-  rounds 9 to 12 against the player's text rules (RWD, released 0.386.0); a fix for sentences that open with a
-  pronoun placeholder, shown in lower case (RCP), and a second performance review after rounds 11 and 12 (RP2). The player asked on 2
+  rounds 9 to 12 against the player's text rules (RWD, released 0.386.0); a check of sentences that open with a
+  pronoun placeholder (RCP: the game capitalises them; now fixing capitals mid-sentence), and a second performance review after rounds 11 and 12 (RP2). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
@@ -1071,8 +1071,15 @@ most sense." So, in this order, three builds at a time:
   four; spacer motion lights and sensors the colony may not have; drink "off the trading boats"), speech without
   contractions in round 10's quests and storylines (18), old words in later ages (11), endings naming their event twice
   (6), a sex the game may not pick (5), twists at the end of plain lines (6), typos (2). Kept: the peoples' own sayings,
-  the eggs' "{DAYS}" line, the storylines' "within {DAYS}". Open: 473 lines in the mod start a sentence with a pronoun
-  placeholder ("{X_pronoun} asks"); world events capitalise each sentence, the council's letters were not confirmed.
+  the eggs' "{DAYS}" line, the storylines' "within {DAYS}". The 473 lines that start a sentence with a pronoun
+  placeholder ("{X_pronoun} asks") were checked afterwards (RCP): the game capitalises a placeholder at a sentence's
+  start, after ". ", "!", "?", ":" and a line break, and at the start of any formatted text (the player's 1.7 save of
+  28 November shows "...meets the walls. She wants a firebreak cut"), so nothing shows in lower case;
+  `Tools/textcheck.py`'s warning was dropped. The real faults are the other way round: a piece that opens with a
+  placeholder and is then set inside another sentence gets a capital mid-sentence (vanilla does it too, "Upon reaching
+  that level, She raised..."; Rimfolk's `CC_Nature_Side_*` inside `CC_Nature_Why`), being fixed in RCP; and the game
+  capitalises after every colon ("Myst is worn down: The fight going badly"), about 2,700 of Rimfolk's lines, an open
+  question for the player.
   Tests: ReviewWordsRounds9To12Tests (electric words in low-tech lines and old words in later ones across these rounds'
   pieces, old turns in any industrial or spacer line of the mod, he/she/beard for a placeholder person, A and B with the
   same verb anywhere, quest speech one contracted sentence of at most 90 characters, the winter rule and dusk watch
