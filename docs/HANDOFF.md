@@ -1058,12 +1058,28 @@ most sense." So, in this order, three builds at a time:
   pronoun placeholder (RCP, released 0.387.0), and a second performance review after rounds 11 and 12 (RP2, released 0.388.0); content round 13,
   the lands (R13L, released 0.389.0); a review of rounds 12 and 13's workers against the game (RR12, released 0.390.0); content round 14,
   events of faith, drink and the neighbours (R14, released 0.391.0); a review of round 14 against
-  the game (RR14). The player asked on 2
+  the game (RR14, released 0.392.0). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.392.0): a review of round 14 against the game**, in a worktree, merged;
+  `docs/review-round-14.md`. Eight bugs fixed (`Happenings/Round14Events.cs` unless named; rules in
+  `Happenings/ReviewRound14Math.cs`, `RR14Math`): going to bed drunk picked an existing policy that could differ by
+  more than drink (Social drugs to No drugs lost smokeleaf; a scheduled beer lost), now only one that differs in drink
+  for pleasure alone, else a copy; a brew for the feast could order Vanilla Cooking Expanded's desserts or cannibal
+  coffee and counted cups as batches, now a fluid a teetotaler may have, never from people, batches with their cups
+  shown (`Integrations/ToastDrinks.cs` `IsToastDrink` also needs a fluid: the feast's count and the toasts no longer
+  take desserts); the seed loan's outgoing courier merged into the return ten days later when the visitor had left
+  (`Couriers/Couriers.cs`, `CourierMath.SameVisit`: one visit only within a day); the guest of another faith didn't
+  stay the night the words promise; the hour for prayer came back for a second hour; a faith role offered while the
+  game holds it inactive (now `Active` only, the message after `IsAssigned`); the woodcutters asked fewer people than
+  the felling reads and fell trees with nobody there once gone (now the same people and trees, greyed once they left);
+  the shared hunt's meat was the most plentiful kind, human meat possibly (now any raw meat, human and insect last).
+  To watch: the faith sway at the answer, the altar's room against the card's place, the woodcutters' 24-cell reach,
+  the loan among more than 12 courier trips, the tea bill waiting for leaves, a role's required work. Tests:
+  ReviewRound14Tests.
 - **Done (2 December 2026, 0.391.0; round 14): faith, drink and the neighbours**, in a worktree, merged;
   `docs/content-round-14-faith-drink-neighbours.md`. Twelve events (`Rimfolk_Round14_Events.xml`,
   `Happenings/Round14Events.cs`, `Round14Math.cs`), each with all four ages. Faith (the colonists' beliefs, never the

@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Round 14 read against the game
+
+*2 December 2026, version 0.392.0*
+
+- A colonist who goes to bed drunk too often now gets a drug policy that only stops drink for pleasure; their smokeleaf and any drink on a schedule stay as they were.
+- Brewing something for a feast now orders a real drink at a bench, never a dessert or cannibal coffee, and the bill makes the number of cups it says. Desserts are no longer poured at toasts.
+- Seed lent to the neighbours now goes out right away and comes back about ten days later, even when their visitor has already left.
+- A guest of another faith who is let pray at the colony now stays the night by the gate, as the answer says.
+- An hour for prayer is asked for only once, and a role of the faith is offered only while the faith has enough believers for it.
+- The neighbours' woodcutters only fell trees while they are still here and nobody at home holds felling wrong, and meat given to their hunters is any raw meat in the stores, human meat last.
+
 ## Faith, drink and the neighbours
 
 *2 December 2026, version 0.391.0*
