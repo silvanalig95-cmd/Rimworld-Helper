@@ -228,16 +228,16 @@ retired pieces (`Tools/lives_coverage_retired.txt`) are left out.
 
 | Frame | All | growing | cooking | mining | building | crafting | art | doctoring | talk | study | shooting and the hunt | fighting up close | animals |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Personal stories | 68 | 3 | 2 | 1 | 4 | 4 | 3 | 4 | 13 | 4 | 5 | 3 | 7 |
-| Wishes | 157 | 19 | 15 | 4 | 15 | 8 | 8 | 9 | 13 | 11 | 10 | 7 | 23 |
-| Life goals | 128 | 12 | 2 | 3 | 4 | 5 | 3 | 7 | 5 | 9 | 3 | 2 | 10 |
-| Ambitions | 81 | 6 | 10 | 2 | 18 | 6 | 5 | 9 | 5 | 4 | 3 | 1 | 2 |
-| Moments between people | 153 | 12 | 13 | 8 | 12 | 13 | 5 | 5 | 32 | 12 | 4 | 3 | 8 |
-| Shared memories | 57 | 2 | 1 | 2 | 1 | 2 | 0 | 3 | 2 | 3 | 2 | 0 | 1 |
-| Quirks | 84 | 2 | 3 | 5 | 2 | 3 | 2 | 3 | 9 | 3 | 1 | 0 | 3 |
+| Personal stories | 73 | 3 | 4 | 2 | 4 | 4 | 4 | 4 | 13 | 4 | 6 | 4 | 7 |
+| Wishes | 163 | 19 | 15 | 5 | 16 | 8 | 9 | 9 | 13 | 11 | 12 | 9 | 23 |
+| Life goals | 131 | 12 | 3 | 3 | 4 | 5 | 3 | 7 | 5 | 9 | 4 | 3 | 10 |
+| Ambitions | 84 | 6 | 11 | 3 | 18 | 7 | 6 | 9 | 5 | 4 | 4 | 2 | 2 |
+| Moments between people | 156 | 12 | 13 | 8 | 12 | 13 | 6 | 5 | 32 | 12 | 5 | 4 | 8 |
+| Shared memories | 59 | 2 | 1 | 2 | 1 | 2 | 1 | 3 | 2 | 3 | 2 | 1 | 1 |
+| Quirks | 86 | 2 | 3 | 5 | 2 | 3 | 2 | 3 | 9 | 3 | 2 | 1 | 3 |
 | Dreams | 315 | 44 | 10 | 15 | 55 | 10 | 10 | 13 | 25 | 14 | 7 | 3 | 24 |
 
-Read from the fields for 136 pieces, the worker's code for 69, the words for 393 (none for 445).
+Read from the fields for 144 pieces, the worker's code for 79, the words for 399 (none for 445).
 
 ### Asking for a passion
 
@@ -245,52 +245,52 @@ Read from the fields only (a role's passion); the stories and wishes that ask fo
 
 | Frame | All | growing | cooking | mining | building | crafting | art | doctoring | talk | study | shooting and the hunt | fighting up close | animals |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Personal stories | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Wishes | 157 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Life goals | 128 | 3 | 2 | 2 | 3 | 3 | 2 | 5 | 5 | 1 | 1 | 1 | 4 |
-| Ambitions | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Moments between people | 153 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| Shared memories | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Quirks | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| Personal stories | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Wishes | 163 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Life goals | 131 | 3 | 2 | 2 | 3 | 3 | 2 | 5 | 5 | 1 | 1 | 1 | 4 |
+| Ambitions | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Moments between people | 156 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 1 | 1 | 1 |
+| Shared memories | 59 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Quirks | 86 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
 | Dreams | 315 | 4 | 3 | 2 | 2 | 1 | 4 | 2 | 2 | 2 | 0 | 1 | 3 |
 
 ### By season (bound to it: a field, the worker's code or its label; a line tagged for it in brackets)
 
 | Frame | All | spring | summer | autumn | winter |
 |---|---|---|---|---|---|
-| Personal stories | 68 | 3 (1) | 1 (4) | 2 (1) | 2 (8) |
-| Wishes | 157 | 4 (10) | 7 (15) | 9 (5) | 16 (66) |
-| Life goals | 128 | 0 (3) | 0 (1) | 0 (0) | 0 (7) |
-| Ambitions | 81 | 0 (6) | 0 (1) | 0 (4) | 6 (10) |
-| Moments between people | 153 | 2 (0) | 2 (1) | 0 (1) | 6 (0) |
-| Shared memories | 57 | 1 (0) | 1 (0) | 0 (0) | 2 (0) |
-| Quirks | 84 | 0 (0) | 0 (0) | 0 (0) | 2 (3) |
+| Personal stories | 73 | 3 (1) | 2 (5) | 3 (2) | 3 (9) |
+| Wishes | 163 | 4 (10) | 7 (15) | 9 (5) | 16 (66) |
+| Life goals | 131 | 0 (3) | 0 (1) | 0 (0) | 0 (7) |
+| Ambitions | 84 | 0 (6) | 0 (1) | 0 (4) | 6 (10) |
+| Moments between people | 156 | 2 (0) | 2 (1) | 0 (1) | 6 (0) |
+| Shared memories | 59 | 1 (0) | 1 (0) | 0 (0) | 2 (0) |
+| Quirks | 86 | 0 (0) | 0 (0) | 0 (0) | 2 (3) |
 | Dreams | 315 | 9 (0) | 6 (1) | 5 (0) | 17 (19) |
 
-### By land (its words or its worker's code)
+### By land (its words, its worker's code, or a line told only on that land)
 
 | Frame | All | the coast | lakes and rivers | mountains and hills | desert | jungle and forest | the cold lands | wet land |
 |---|---|---|---|---|---|---|---|---|
-| Personal stories | 68 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| Wishes | 157 | 1 | 2 | 2 | 1 | 0 | 1 | 1 |
-| Life goals | 128 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
-| Ambitions | 81 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| Moments between people | 153 | 0 | 1 | 0 | 1 | 0 | 0 | 1 |
-| Shared memories | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| Quirks | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Personal stories | 73 | 1 | 0 | 2 | 1 | 1 | 1 | 0 |
+| Wishes | 163 | 2 | 3 | 3 | 1 | 0 | 1 | 1 |
+| Life goals | 131 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| Ambitions | 84 | 0 | 0 | 2 | 0 | 1 | 0 | 1 |
+| Moments between people | 156 | 0 | 1 | 0 | 1 | 0 | 0 | 1 |
+| Shared memories | 59 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Quirks | 86 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Dreams | 315 | 3 | 19 | 24 | 3 | 2 | 1 | 4 |
 
 ### By age of the one it comes to, and the colony's age of its lines
 
 | Frame | All | children | the young | grown | the old | lines tribal | lines medieval | lines industrial | lines spacer |
 |---|---|---|---|---|---|---|---|---|---|
-| Personal stories | 68 | 14 | 1 | 68 | 1 | 12 | 10 | 8 | 12 |
-| Wishes | 157 | 2 | 0 | 155 | 0 | 32 | 16 | 11 | 29 |
-| Life goals | 128 | 9 | 5 | 119 | 8 | 26 | 9 | 8 | 14 |
-| Ambitions | 81 | 0 | 0 | 81 | 1 | 17 | 10 | 5 | 12 |
-| Moments between people | 153 | 17 | 0 | 144 | 8 | 27 | 25 | 19 | 21 |
-| Shared memories | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |
-| Quirks | 84 | 27 | 0 | 82 | 0 | 15 | 1 | 1 | 4 |
+| Personal stories | 73 | 14 | 3 | 73 | 3 | 17 | 15 | 13 | 17 |
+| Wishes | 163 | 2 | 2 | 161 | 3 | 38 | 22 | 17 | 35 |
+| Life goals | 131 | 9 | 7 | 122 | 9 | 29 | 12 | 11 | 17 |
+| Ambitions | 84 | 0 | 1 | 84 | 1 | 20 | 13 | 8 | 15 |
+| Moments between people | 156 | 17 | 3 | 147 | 9 | 30 | 28 | 22 | 24 |
+| Shared memories | 59 | 0 | 0 | 59 | 0 | 0 | 0 | 0 | 0 |
+| Quirks | 86 | 27 | 0 | 84 | 1 | 17 | 3 | 3 | 6 |
 | Dreams | 315 | 111 | 0 | 311 | 1 | 21 | 3 | 1 | 13 |
 
 ### What it pays off
@@ -300,24 +300,24 @@ life goal's is the skill it marks, or for a goal of the heart the inspiration an
 
 | Frame | All | practice or a skill | a thing or a place | people (ties, opinion) | needs and rest | trust and the colony's state | animals | research | health | a wish | a memory and words only |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Personal stories | 68 | 20 | 38 | 35 | 26 | 14 | 5 | 1 | 1 | 0 | 4 |
-| Wishes | 157 | 6 | 68 | 0 | 2 | 2 | 0 | 0 | 2 | 0 | 81 |
-| Life goals | 128 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 66 |
-| Ambitions | 81 | 1 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Moments between people | 153 | 19 | 1 | 151 | 36 | 0 | 0 | 0 | 6 | 0 | 2 |
-| Shared memories | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Quirks | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | 0 | 63 |
+| Personal stories | 73 | 25 | 38 | 40 | 26 | 14 | 5 | 1 | 1 | 0 | 4 |
+| Wishes | 163 | 11 | 69 | 0 | 4 | 3 | 0 | 0 | 2 | 0 | 81 |
+| Life goals | 131 | 65 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 66 |
+| Ambitions | 84 | 2 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Moments between people | 156 | 22 | 1 | 154 | 36 | 0 | 0 | 0 | 6 | 0 | 2 |
+| Shared memories | 59 | 0 | 0 | 59 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Quirks | 86 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 63 |
 | Dreams | 315 | 26 | 0 | 19 | 11 | 6 | 0 | 1 | 10 | 12 | 233 |
 
 ### Empty and crowded skills
 
-- Personal stories: every skill has some; one or two about mining; most about talk (13), animals (7).
+- Personal stories: every skill has some; none with only one or two; most about talk (13), animals (7).
 - Wishes: every skill has some; none with only one or two; most about animals (23), growing (19).
-- Life goals: every skill has some; one or two about cooking, mining, art, shooting and the hunt, fighting up close; most about growing (12), animals (10).
-- Ambitions: every skill has some; one or two about mining, fighting up close, animals; most about building (18), cooking (10).
-- Moments between people: every skill has some; one or two about fighting up close; most about talk (32), cooking (13).
-- Shared memories: none about art, fighting up close; one or two about cooking, building, animals; most about doctoring (3), study (3).
-- Quirks: none about fighting up close; one or two about growing, building, art, shooting and the hunt; most about talk (9), mining (5).
+- Life goals: every skill has some; one or two about cooking, mining, art, fighting up close; most about growing (12), animals (10).
+- Ambitions: every skill has some; one or two about fighting up close, animals; most about building (18), cooking (11).
+- Moments between people: every skill has some; none with only one or two; most about talk (32), cooking (13).
+- Shared memories: every skill has some; one or two about cooking, building, art, fighting up close, animals; most about doctoring (3), study (3).
+- Quirks: every skill has some; one or two about growing, building, art, shooting and the hunt, fighting up close; most about talk (9), mining (5).
 - Dreams: every skill has some; one or two about shooting and the hunt, fighting up close; most about building (55), growing (44).
 
 ### The same piece twice (0 groups)

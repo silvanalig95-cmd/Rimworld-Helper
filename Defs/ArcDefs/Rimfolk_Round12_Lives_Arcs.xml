@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 12, the colonists' own lives: five personal stories (docs/content-round-12-lives.md, S1 to S5), each for two
+    or more of the gaps the second review of the lives counted (docs/review-lives-2.md): mining (one story) and the old (one
+    story) in the old hand at the rock face; the hunt, cooking (two stories), the autumn and the lands in the meat for the lean
+    months; fighting up close, the teens and the summer in a blade of their own; cooking and the old in handing over the
+    kitchen; art's shared memory, the teens and the winter in the winter carving. Each pays off in the game itself: rock and
+    ore dug out and a mentorship; game hunted and food that keeps in store; a blade in hand and a mentorship; a lesson, a supper
+    cooked and eaten and a mentorship; a piece of art and a mentorship. The moods are none or small (practice instead,
+    Defs/ThoughtDefs/Rimfolk_Round12_Lives_Thoughts.xml). Workers in Source/ColonyCouncil/Arcs/Round12Lives.cs (R12LArcWorker_*).
+    Lines carry the ages ([tribal], [medieval], [industrial], [spacer], [lowtech], [!lowtech]), the season where it shows,
+    and for the rock face and the lean months the land ([land:jungle], [land:desert], [land:coast]...: the workers add the
+    map's lands to the lines' tags). {NAME} is the rock, the game, the blade or the piece. Stories keep the flavour style, true
+    to the map. The one hurt is the blade's bouts', through the shared harm budget; nothing reads kin.
+  -->
+
+  <!-- ===================== The talks they wait on ===================== -->
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R12L_Talk_Rock</defName>
+    <label>talked about the rock</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] how to tell [rock] by the sound it makes under the pick.</li>
+        <li>rock->good rock from rotten</li>
+        <li>rock->a seam from a stain</li>
+        <li>rock->rock that will hold a roof from rock that won't</li>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] to come to the rock face with [INITIATOR_objective], and said there was more to digging than swinging a pick.</li>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] about the first rock face [INITIATOR_pronoun] ever worked, and what [INITIATOR_pronoun] got wrong there.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R12L_Talk_Larder</defName>
+    <label>talked about the larder</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] how much meat the larder could take, and they talked about [larder].</li>
+        <li>larder->what keeps and what doesn't</li>
+        <li>larder->the months when nothing grows</li>
+        <li>larder->what the land has walking about on it</li>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] there was good game near the colony, and [RECIPIENT_nameDef] said [RECIPIENT_pronoun] knew how to make it keep.</li>
+        <li>r_logentry->[RECIPIENT_nameDef] told [INITIATOR_nameDef] the larder would be bare before long, and [INITIATOR_nameDef] said [INITIATOR_pronoun] would see to the meat.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R12L_Talk_Blade</defName>
+    <label>talked about holding a blade</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] what [RECIPIENT_pronoun] would do if something came over the wall, and [RECIPIENT_nameDef] said [RECIPIENT_pronoun] [answer].</li>
+        <li>answer->didn't know</li>
+        <li>answer->would run</li>
+        <li>answer->had nothing to fight with</li>
+        <li>r_logentry->[INITIATOR_nameDef] showed [RECIPIENT_nameDef] how to stand with [RECIPIENT_possessive] weight even, and said they would practise properly in the evenings.</li>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] that everyone here should be able to hold a blade, and offered to teach [RECIPIENT_objective].</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R12L_Talk_Kitchen</defName>
+    <label>talked about the kitchen</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] [kitchen].</li>
+        <li>kitchen->how much salt is too much</li>
+        <li>kitchen->how to tell when the fire is right</li>
+        <li>kitchen->which pot burns and which doesn't</li>
+        <li>r_logentry->[INITIATOR_nameDef] said [INITIATOR_possessive] back would not stand at the stove every day for ever, and asked [RECIPIENT_nameDef] to learn the kitchen properly.</li>
+        <li>r_logentry->[INITIATOR_nameDef] watched [RECIPIENT_nameDef] cook and then told [RECIPIENT_objective] one thing to do differently.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R12L_Talk_Carving</defName>
+    <label>talked about carving</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] if [RECIPIENT_pronoun] had ever tried to make [piece].</li>
+        <li>piece->something with [RECIPIENT_possessive] own hands</li>
+        <li>piece->a likeness of anyone</li>
+        <li>piece->a carving</li>
+        <li>r_logentry->[INITIATOR_nameDef] said the evenings were long enough now to learn something, and offered to show [RECIPIENT_nameDef] how [INITIATOR_pronoun] carves.</li>
+        <li>r_logentry->[RECIPIENT_nameDef] asked [INITIATOR_nameDef] how [INITIATOR_pronoun] knows where to start on a piece, and [INITIATOR_nameDef] said [INITIATOR_pronoun] would show [RECIPIENT_objective].</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S1. The old hand at the rock face                                                                     -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R12L_Arc_RockFace</defName>
+    <label>the old hand at the rock face</label>
+    <summary>An elder who has mined for years takes someone a generation younger to the rock face nearest the colony, in the hills or wherever the rock shows. They mark the face, dig it out together, and the elder goes on teaching them.</summary>
+    <workerClass>ColonyCouncil.R12LArcWorker_RockFace</workerClass>
+    <weight>1</weight>
+    <maxDays>40</maxDays>
+    <stages>
+      <li>
+        <label>a word about the rock</label>
+        <waiting>Next: {PAWN_nameDef} talks to {OTHER_nameDef} about the rock.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} digs as if the rock were all the same. It isn't, and somebody should tell {OTHER_objective} before I'm too old to.</li>
+            <li>I have spent more years at the rock face than {OTHER_nameDef} has been alive. Some of what I know ought to stay here when I go.</li>
+            <li>[land:mountains|land:hills] There is more rock in these hills than we could dig out in a lifetime, and only one of us really knows how.</li>
+            <li>[tribal] My people learned the stone from the old ones, at the stone, never from talk round a fire. I'll take {OTHER_nameDef} to it.</li>
+            <li>[medieval] I served my years under a master miner before anyone let me near a seam. {OTHER_nameDef} has had nobody.</li>
+            <li>[industrial] The safety rules were written in blood where I learned to dig. {OTHER_nameDef} should know them.</li>
+            <li>[spacer] We cut rock with machines where I came from. Here it's a pick and a good ear, and I'm the one with the ear.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} works hard at the rock. I'd like {OTHER_objective} to work well at it too.</li></warm>
+          <blunt><li>{OTHER_nameDef} needs showing. I'll show {OTHER_objective}.</li></blunt>
+          <cheerful><li>I am going to make a miner out of {OTHER_nameDef}, whether {OTHER_pronoun} likes it or not.</li></cheerful>
+          <gloomy><li>My knees won't take the rock face for many more years. Better {OTHER_nameDef} learns it from me than from a cave-in.</li></gloomy>
+          <cold><li>{OTHER_nameDef} wastes effort at the rock. A morning's teaching would save a season's work.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} means to show {OTHER_nameDef} the rock face.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R12L_Talk_Rock</talk><minOpinion>0</minOpinion><minDays>0.5</minDays><quietAfterDays>3</quietAfterDays><timeoutDays>10</timeoutDays></gate>
+      </li>
+      <li>
+        <label>at the face</label>
+        <waiting>Next: {PAWN_nameDef} and {OTHER_nameDef} dig out the {NAME} that is marked.</waiting>
+        <journal>
+          <plain>
+            <li>I marked a face of {NAME} near the colony and showed {OTHER_nameDef} where to start, and {OTHER_pronoun} listened, which is more than I did at that age.</li>
+            <li>We stood at the {NAME} and I made {OTHER_nameDef} tap it all along before {OTHER_pronoun} swung once.</li>
+            <li>[land:mountains|land:hills] The hill gives up its rock easily on this side. I showed {OTHER_nameDef} why.</li>
+            <li>[lowtech] I showed {OTHER_nameDef} how to wedge the crack wider instead of fighting the rock head on.</li>
+            <li>[!lowtech] I told {OTHER_nameDef} to put the drill down and use the pick until {OTHER_pronoun} can hear what the rock is doing.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} thanked me for the morning. I didn't know how much I'd missed teaching someone.</li></warm>
+          <blunt><li>Face marked. Showed the kid. Digging now.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} found the soft seam before I pointed it out. There's hope for {OTHER_objective}.</li></cheerful>
+          <gloomy><li>I kept thinking of the ones I learned beside, who are all gone now.</li></gloomy>
+          <cold><li>The face is marked and the younger one knows where to work. The rest is digging.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} took me to the rock face and showed me more in a morning than I had worked out in a season.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} marked a face of {NAME} near the colony and showed {OTHER_nameDef} how to work it.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.5</minDays><timeoutDays>15</timeoutDays></gate>
+      </li>
+      <li>
+        <label>someone to pass it on to</label>
+        <journal>
+          <plain>
+            <li>The face is dug out, and {OTHER_nameDef} did most of it in the end. I'll go on teaching {OTHER_objective} what I know.</li>
+            <li>{OTHER_nameDef} can hear the rock now. That took me ten years. I am a little jealous.</li>
+            <li>[land:mountains|land:hills] There are years of work in these hills, and now there are two of us who know how to do it.</li>
+          </plain>
+          <warm><li>Whatever happens to me, what I know about the rock stays with {OTHER_nameDef}. That is a good feeling.</li></warm>
+          <blunt><li>Face dug out. {OTHER_nameDef} learns well. I'll keep teaching.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} has started correcting the way I hold the pick. I've decided to allow it.</li></cheerful>
+          <gloomy><li>I won't be at the rock face for ever. At least now it won't matter so much.</li></gloomy>
+          <cold><li>The work is done and the skill is passed on. That was the point.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} says I have the makings of a real miner. I'm going to keep learning from {OTHER_objective}.</li></plain>
+          <warm><li>Nobody has taken that much time over me before. I won't waste it.</li></warm>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} dug out a face of {NAME} with {OTHER_nameDef}, and goes on teaching {OTHER_objective} the rock.</li>
+          <li>The rock {PAWN_nameDef} knows is {OTHER_nameDef}'s to learn now.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.ArcEffect_Mentorship"><aTeaches>true</aTeaches></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_RockShown</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_RockTaught</thought><target>B</target></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>6</amount></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The face is still standing. We never found the time.</li>
+        <li>[gone] The marks came off the rock before we dug it. Another time, then.</li>
+        <li>[otherdead] I was teaching {OTHER_nameDef} the rock. I can't go back to that face now.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone, and took half of what I showed {OTHER_objective} with {OTHER_objective}.</li>
+        <li>The lessons at the rock face came to nothing.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to show {OTHER_nameDef} the rock face, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} showed me the rock. Every face I dig, I dig the way {OTHER_pronoun} taught me.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S2. Meat for the lean months                                                                          -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R12L_Arc_LeanMonths</defName>
+    <label>meat for the lean months</label>
+    <summary>In autumn, or any time where the land has no seasons, a hunter and a cook who get on make a plan for the lean months: the hunter goes after the land's own game near the colony, and the cook puts the meat up as food that keeps.</summary>
+    <workerClass>ColonyCouncil.R12LArcWorker_LeanMonths</workerClass>
+    <weight>1</weight>
+    <maxDays>40</maxDays>
+    <stages>
+      <li>
+        <label>a plan for the larder</label>
+        <waiting>Next: {PAWN_nameDef} and {OTHER_nameDef} talk over the larder.</waiting>
+        <journal>
+          <plain>
+            <li>There is {NAME} near the colony, and the larder will not stay full by itself. I want a word with {OTHER_nameDef}.</li>
+            <li>Fresh meat is good for a week. Meat {OTHER_nameDef} has put up is good for a season.</li>
+            <li>[fall] The leaves are turning, and the game is fat now. After this it only gets leaner.</li>
+            <li>[land:jungle] Meat turns by the next morning in this heat. If we hunt, {OTHER_nameDef} has to make it keep, or there's no point.</li>
+            <li>[land:desert] Game is scarce out here. When there is some, none of it should go to waste.</li>
+            <li>[land:tundra|land:boreal] The cold is coming, and the game will go with it. Now is the time.</li>
+            <li>[land:coast] The sea gives what it gives. The land behind it has meat on four legs, and I mean to use it.</li>
+            <li>[tribal] My people hunted hard before the lean months and dried everything they brought in. We should do the same.</li>
+            <li>[medieval] Every manor I knew salted its meat before the hard months. Ours has nothing put by.</li>
+            <li>[industrial] A larder that runs out is a planning failure. I'll plan it with {OTHER_nameDef}.</li>
+            <li>[spacer] We had stores for years on the ship. Here we have whatever we put up ourselves.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} worries about feeding everyone. I'd like to take some of that worry off {OTHER_objective}.</li></warm>
+          <blunt><li>Hunt {NAME}. {OTHER_nameDef} makes it keep. Simple.</li></blunt>
+          <cheerful><li>I bring it in, {OTHER_nameDef} makes it last, and nobody goes hungry. I like plans like that.</li></cheerful>
+          <gloomy><li>If we wait, the game will be gone and the larder will be empty at the worst time.</li></gloomy>
+          <cold><li>Meat now, preserved, is worth more than fresh meat later that may not come.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} and {OTHER_nameDef} are planning meat for the lean months.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R12L_Talk_Larder</talk><minOpinion>0</minOpinion><minDays>0.5</minDays><quietAfterDays>3</quietAfterDays><timeoutDays>10</timeoutDays></gate>
+      </li>
+      <li>
+        <label>the hunt</label>
+        <waiting>Next: the {NAME} marked for the hunt is brought down.</waiting>
+        <journal>
+          <plain>
+            <li>The {NAME} is marked. I'll go out after it as soon as the work allows.</li>
+            <li>I've been watching the {NAME} for days. I know where it feeds and where it drinks.</li>
+            <li>[land:jungle] The undergrowth hides everything here. I'll have to get close to the {NAME} to see it at all.</li>
+            <li>[land:desert] Out here the {NAME} can see me coming from a long way off. I'll go out early, before the heat.</li>
+            <li>[lowtech] I've checked every arrow and rewaxed the string. I want one clean shot.</li>
+            <li>[!lowtech] I've cleaned the gun and counted what I have. One clean shot is all I want.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} has already cleared a shelf for what I bring back.</li></warm>
+          <blunt><li>{NAME} marked. Going out.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} has asked me three times when the {NAME} is coming. I'm working on it.</li></cheerful>
+          <gloomy><li>If I miss, it'll be gone for good. I'd better not miss.</li></gloomy>
+          <cold><li>The animal is marked. The rest is patience and a clean shot.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has marked a {NAME} near the colony for the hunt, for the larder.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.3</minDays><timeoutDays>12</timeoutDays></gate>
+      </li>
+      <li>
+        <label>putting it up</label>
+        <waiting>Next: {OTHER_nameDef} puts the meat up as food that keeps.</waiting>
+        <journal>
+          <plain>
+            <li>The {NAME} is down and the meat is in. Now it's {OTHER_nameDef}'s turn.</li>
+            <li>A clean kill, and plenty of meat on it. {OTHER_nameDef} was waiting at the door.</li>
+            <li>[land:jungle] We got the meat to {OTHER_nameDef} before the heat could get at it.</li>
+            <li>[tribal] I thanked the {NAME} for what it gave, as my people do, and carried it home.</li>
+            <li>[spacer] I'll never get used to the fact that food walks about here.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} smiled when I came in with it. That was worth the cold morning.</li></warm>
+          <blunt><li>Kill made. Meat to the kitchen.</li></blunt>
+          <cheerful><li>I told {OTHER_nameDef} I'd caught the whole larder in one go, and {OTHER_pronoun} said not quite.</li></cheerful>
+          <gloomy><li>One animal. It'll have to go a long way.</li></gloomy>
+          <cold><li>The meat is in. The second half of the plan is the cook's.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} brought in the {NAME}. I've set to putting the meat up so it keeps.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} brought down the {NAME}, and {OTHER_nameDef} is putting the meat up.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.5</minDays><timeoutDays>15</timeoutDays></gate>
+      </li>
+      <li>
+        <label>the larder full</label>
+        <journal>
+          <plain>
+            <li>The meat from the {NAME} is put up and on the shelf. Whatever the lean months bring, we have that.</li>
+            <li>{OTHER_nameDef} and I did that between us. I'd do it again.</li>
+            <li>[fall] The first frost came the morning after we finished. Good timing, for once.</li>
+            <li>[land:jungle] In this heat, food that keeps is worth twice what fresh meat is. We have some now.</li>
+            <li>[land:tundra|land:boreal] When the snow comes, we'll eat. That's all I wanted.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} and I work well together. I think we'll make it a habit.</li></warm>
+          <blunt><li>Larder stocked. Good work, both of us.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} says next year we'll fill two shelves. I've already started looking for the next {NAME}.</li></cheerful>
+          <gloomy><li>It won't last for ever. But it'll last longer than nothing.</li></gloomy>
+          <cold><li>Food that keeps is in store. The colony is less dependent on the next hunt.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} brought the meat and I made it keep. The shelf is full, and I didn't have to worry about it alone.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} hunted and {OTHER_nameDef} put the meat up, and the colony has food that keeps for the lean months.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_LeanHunted</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_LeanPutUp</thought><target>B</target></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>6</amount></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The larder plan never came together. We'll have to manage.</li>
+        <li>[gone] The {NAME} got away before anyone could hunt it.</li>
+        <li>[otherdead] I was hunting for {OTHER_nameDef}'s larder. There's no one to put it up now.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone, and the plan went with {OTHER_objective}.</li>
+        <li>The meat for the lean months came to nothing.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} and {OTHER_nameDef} meant to fill the larder for the lean months, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} hunted and I put the meat up. Nobody else ever did that with me.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S3. A blade of their own                                                                              -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R12L_Arc_Blade</defName>
+    <label>a blade of their own</label>
+    <summary>In summer, a good fighter takes on someone who has never had a blade of their own, often a teen: two evening bouts in the open with pulled blows that now and then land, and then the best spare blade in the stores is handed over, theirs to keep.</summary>
+    <workerClass>ColonyCouncil.R12LArcWorker_Blade</workerClass>
+    <weight>1</weight>
+    <maxDays>45</maxDays>
+    <stages>
+      <li>
+        <label>the asking</label>
+        <waiting>Next: {PAWN_nameDef} talks to {OTHER_nameDef} about holding a blade.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} goes about with nothing in {OTHER_possessive} hands. If something came over the wall tomorrow, {OTHER_pronoun} would have nothing to meet it with.</li>
+            <li>Everyone here should be able to hold a blade. {OTHER_nameDef} can't yet, and I can teach that.</li>
+            <li>[summer] The evenings are long and light. There's time for some practice after the work.</li>
+            <li>[tribal] Among my people, the young were given their first blade by someone who had taught them to use it. Somebody should do that for {OTHER_nameDef}.</li>
+            <li>[medieval] A squire learns from a knight. We have no knights, but I know the work.</li>
+            <li>[industrial] Guns jam and run dry. When they do, it comes down to whoever can still fight with a blade.</li>
+            <li>[spacer] We had drones and shields where I came from. Here there's a knife and whoever is holding it.</li>
+          </plain>
+          <warm><li>I'd like {OTHER_nameDef} to feel safe here. Knowing how to defend {OTHER_objective}self would help.</li></warm>
+          <blunt><li>{OTHER_nameDef} can't fight. I'll teach {OTHER_objective}.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} is about to find out how much fun bruises can be.</li></cheerful>
+          <gloomy><li>Sooner or later something will get inside the walls. {OTHER_nameDef} should not meet it empty-handed.</li></gloomy>
+          <cold><li>An unarmed colonist is a weakness. I can fix that in a few evenings.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} keeps looking at my empty hands. I think {OTHER_pronoun} wants to ask me something.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} means to teach {OTHER_nameDef} to hold a blade.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R12L_Talk_Blade</talk><minOpinion>0</minOpinion><minDays>0.5</minDays><quietAfterDays>4</quietAfterDays><timeoutDays>12</timeoutDays></gate>
+      </li>
+      <li>
+        <label>evening bouts</label>
+        <waiting>Next: two evening bouts between {PAWN_nameDef} and {OTHER_nameDef}.</waiting>
+        <journal>
+          <plain>
+            <li>We'll practise in the evenings, in the open, with pulled blows. {OTHER_nameDef} looked nervous and keen at the same time.</li>
+            <li>I showed {OTHER_nameDef} how to stand and how to step back. The rest comes from doing it.</li>
+            <li>[lowtech] We'll use sticks wrapped in hide until {OTHER_nameDef} stops flinching.</li>
+            <li>[!lowtech] Padded sticks first. I'm not putting an edge in {OTHER_nameDef}'s hand until {OTHER_pronoun} can keep it pointed the right way.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} said nobody had ever offered to teach {OTHER_objective} this. I'm glad I did.</li></warm>
+          <blunt><li>Bouts in the evening. Starting now.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} asked if I'd go easy on {OTHER_objective}. I said I'd go easy on {OTHER_objective} the first time.</li></cheerful>
+          <gloomy><li>I hope {OTHER_nameDef} never has to use any of this.</li></gloomy>
+          <cold><li>Two bouts should be enough to show {OTHER_nameDef} the basics.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} is going to teach me to fight up close. In the evenings, with pulled blows, {OTHER_pronoun} says.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} and {OTHER_nameDef} are practising with blades in the evenings.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.5</minDays><timeoutDays>25</timeoutDays></gate>
+      </li>
+      <li>
+        <label>the blade handed over</label>
+        <waiting>Next: {PAWN_nameDef} gives {OTHER_nameDef} the {NAME}.</waiting>
+        <journal>
+          <plain>
+            <li>Two bouts, and {OTHER_nameDef} stopped flinching in the second. I've picked out a {NAME} from the stores for {OTHER_objective}.</li>
+            <li>[blow] One of my blows landed for real in the second bout. {OTHER_nameDef} didn't cry out, and I've picked out a {NAME} for {OTHER_objective}.</li>
+            <li>{OTHER_nameDef} is ready for a blade of {OTHER_possessive} own. I found the best spare one we have.</li>
+          </plain>
+          <warm><li>I chose the {NAME} carefully. I want {OTHER_nameDef} to have something good.</li></warm>
+          <blunt><li>Bouts done. Got {OTHER_objective} a {NAME}.</li></blunt>
+          <cheerful><li>I'm going to hand it over with a speech. A short one. Probably.</li></cheerful>
+          <gloomy><li>Giving someone a blade means expecting they'll need it. I wish it didn't.</li></gloomy>
+          <cold><li>The basics are learned. Now {OTHER_nameDef} needs the weapon.</li></cold>
+        </journal>
+        <chronicle>
+          <li>After two evening bouts, {PAWN_nameDef} has picked out a {NAME} from the stores for {OTHER_nameDef}.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.1</minDays><timeoutDays>8</timeoutDays></gate>
+      </li>
+      <li>
+        <label>a blade of their own</label>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} has the {NAME} now, and knows which end to hold. I'll go on teaching {OTHER_objective}.</li>
+            <li>I gave {OTHER_nameDef} the {NAME} and told {OTHER_objective} to look after it, and {OTHER_pronoun} said {OTHER_pronoun} would.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} held the {NAME} as if it were made of glass, but {OTHER_pronoun}'ll learn.</li></warm>
+          <blunt><li>{OTHER_nameDef} is armed. Teaching continues.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} has already named the {NAME}. I didn't ask what.</li></cheerful>
+          <gloomy><li>One more of us who can fight. Let's hope it's enough.</li></gloomy>
+          <cold><li>One more colonist armed and trained. The colony is harder to hurt.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} gave me a {NAME}, my own. I'm going to keep practising until I'm worth it.</li></plain>
+          <warm><li>Nobody has ever given me anything like this. I'll keep it sharp.</li></warm>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} taught {OTHER_nameDef} to hold a blade and gave {OTHER_objective} a {NAME} of {OTHER_possessive} own.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.ArcEffect_Mentorship"><aTeaches>true</aTeaches></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_BladeGiven</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_BladeTaught</thought><target>B</target></li>
+          <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R12L_Mem_Guard</memory><label>the evenings in the yard in the {SEASON} of {YEAR}</label></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>6</amount></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The evenings went by and the bouts never happened.</li>
+        <li>[fight] We came to blows for real, not in practice. That was the end of the lessons.</li>
+        <li>[gone] The {NAME} I picked out went missing before I could give it.</li>
+        <li>[otherdead] I was teaching {OTHER_nameDef} to fight. It didn't save {OTHER_objective}.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone before I could give {OTHER_objective} the blade.</li>
+        <li>The lessons with the blade came to nothing.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to teach {OTHER_nameDef} to hold a blade, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} gave me my first blade and taught me to use it. I still stand the way {OTHER_pronoun} showed me.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S4. Handing over the kitchen                                                                          -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R12L_Arc_Kitchen</defName>
+    <label>handing over the kitchen</label>
+    <summary>An elder who has cooked for the colony a long time takes a younger cook in hand: a lesson at the stove, then the younger cooks the supper for everyone, and the elder goes on teaching them.</summary>
+    <workerClass>ColonyCouncil.R12LArcWorker_Kitchen</workerClass>
+    <weight>1</weight>
+    <maxDays>35</maxDays>
+    <stages>
+      <li>
+        <label>a word in the kitchen</label>
+        <waiting>Next: {PAWN_nameDef} talks to {OTHER_nameDef} about the kitchen.</waiting>
+        <journal>
+          <plain>
+            <li>I've cooked for this colony a long time. {OTHER_nameDef} cooks too, and I'd like {OTHER_objective} to cook well.</li>
+            <li>My back aches by the end of every day at the stove now. Someone should be ready to take it over.</li>
+            <li>[tribal] The old women of my people kept the fire and taught the young ones beside it. It's my turn to do the teaching.</li>
+            <li>[medieval] A good kitchen has a cook and a cook's second. Ours has a cook and {OTHER_nameDef}, who burns things.</li>
+            <li>[industrial] There's a right way to run a kitchen, and nobody has shown {OTHER_nameDef} what it is.</li>
+            <li>[spacer] Cooking from scratch was a lost art where I grew up. I learned it here, and I can pass it on.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} tries hard in the kitchen. A little help would go a long way.</li></warm>
+          <blunt><li>{OTHER_nameDef} needs to learn the kitchen. I'll teach {OTHER_objective}.</li></blunt>
+          <cheerful><li>I'm going to hand over my secrets. Most of them. Not the one about the soup.</li></cheerful>
+          <gloomy><li>When I can't stand at the stove any more, who will? It had better be {OTHER_nameDef}.</li></gloomy>
+          <cold><li>A colony with one good cook is one illness from bad food. I'll train a second.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} means to teach {OTHER_nameDef} the kitchen.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R12L_Talk_Kitchen</talk><minOpinion>0</minOpinion><minDays>0.5</minDays><quietAfterDays>3</quietAfterDays><timeoutDays>10</timeoutDays></gate>
+      </li>
+      <li>
+        <label>at the stove</label>
+        <waiting>Next: {OTHER_nameDef} practises at the stove.</waiting>
+        <journal>
+          <plain>
+            <li>I had {OTHER_nameDef} beside me at the stove and talked through everything I did, and {OTHER_pronoun} asked good questions.</li>
+            <li>We spent the morning at the stove. {OTHER_nameDef} watched, then tried, then watched again.</li>
+            <li>[lowtech] I showed {OTHER_nameDef} how to judge the fire by holding a hand over it.</li>
+            <li>[!lowtech] I showed {OTHER_nameDef} that the dial on the stove lies, and how to tell when it does.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} wrote down what I said. Nobody has ever written down what I said.</li></warm>
+          <blunt><li>Lesson done. {OTHER_nameDef} practises now.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} only burned one thing. That's better than I did on my first day.</li></cheerful>
+          <gloomy><li>There's so much to learn, and I keep forgetting how long it took me.</li></gloomy>
+          <cold><li>The basics are shown. The rest is practice.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} let me cook beside {OTHER_objective} all morning and told me what I was doing wrong without making me feel stupid.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} has been teaching {OTHER_nameDef} at the stove.</li>
+        </chronicle>
+        <gate><kind>Practice</kind><onOther>true</onOther><amount>400</amount><minDays>1</minDays><timeoutDays>12</timeoutDays><timeoutPasses>true</timeoutPasses></gate>
+      </li>
+      <li>
+        <label>the supper</label>
+        <waiting>Next: {OTHER_nameDef} cooks the supper for everyone.</waiting>
+        <journal>
+          <plain>
+            <li>Tonight {OTHER_nameDef} cooks the supper on {OTHER_possessive} own. I'm staying out of the kitchen, mostly.</li>
+            <li>I told {OTHER_nameDef} the supper is {OTHER_possessive} to cook, and {OTHER_pronoun} went pale and then went to work.</li>
+            <li>[tribal] Among my people, the one who learns the fire cooks for the whole band on the night they are ready.</li>
+          </plain>
+          <warm><li>I'll eat whatever {OTHER_nameDef} makes and say it's good, and I hope I won't have to lie.</li></warm>
+          <blunt><li>{OTHER_nameDef} cooks tonight. I watch.</li></blunt>
+          <cheerful><li>I've promised not to say anything about the salt. I may not manage it.</li></cheerful>
+          <gloomy><li>If it goes badly, everyone will know whose pupil {OTHER_pronoun} is.</li></gloomy>
+          <cold><li>A full supper for everyone is the real test. {OTHER_nameDef} takes it tonight.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>I'm cooking the supper for everyone tonight. {OTHER_nameDef} says I'm ready. I hope {OTHER_pronoun} is right.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{OTHER_nameDef} is cooking the colony's supper, with {PAWN_nameDef} looking on.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.3</minDays><timeoutDays>8</timeoutDays></gate>
+      </li>
+      <li>
+        <label>the kitchen in good hands</label>
+        <journal>
+          <plain>
+            <li>Everyone ate what {OTHER_nameDef} cooked, and nobody complained. I'll keep teaching {OTHER_objective}, but the kitchen is in good hands.</li>
+            <li>{OTHER_nameDef} cooked the whole supper. I sat at the table like everyone else, and it was strange and good.</li>
+          </plain>
+          <warm><li>I was proud of {OTHER_nameDef} tonight. I told {OTHER_objective} so.</li></warm>
+          <blunt><li>Supper was good. {OTHER_nameDef} can cook.</li></blunt>
+          <cheerful><li>Someone asked for seconds of {OTHER_nameDef}'s cooking. I pretended not to mind.</li></cheerful>
+          <gloomy><li>I'm not needed at the stove every day now. I'm not sure how I feel about that.</li></gloomy>
+          <cold><li>A second cook is trained. The colony's food no longer depends on me alone.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>Everyone ate the supper I cooked. {OTHER_nameDef} said well done, and {OTHER_pronoun} doesn't say that lightly.</li></plain>
+          <warm><li>{OTHER_nameDef} trusted me with the kitchen. I won't let {OTHER_objective} down.</li></warm>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} taught {OTHER_nameDef} the kitchen, and {OTHER_nameDef} cooked the supper for everyone.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.ArcEffect_Mentorship"><aTeaches>true</aTeaches></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_KitchenHanded</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_KitchenTaken</thought><target>B</target></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>6</amount></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The lessons in the kitchen never got going.</li>
+        <li>[otherdead] I was teaching {OTHER_nameDef} the kitchen. I'll cook alone again now.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone, and the kitchen is mine alone again.</li>
+        <li>Handing over the kitchen came to nothing.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to teach {OTHER_nameDef} the kitchen, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} taught me the kitchen. Every pot I put on, I hear {OTHER_objective} telling me to watch the fire.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S5. The winter carving                                                                                -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R12L_Arc_Carving</defName>
+    <label>the winter carving</label>
+    <summary>In winter, or any time where the land has no seasons, an artist sets to a small piece at the bench and has someone with little art at their side, often a teen, through the long evenings; then the artist goes on teaching them.</summary>
+    <workerClass>ColonyCouncil.R12LArcWorker_Carving</workerClass>
+    <weight>1</weight>
+    <maxDays>35</maxDays>
+    <stages>
+      <li>
+        <label>an offer</label>
+        <waiting>Next: {PAWN_nameDef} offers to show {OTHER_nameDef} the bench.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} watches me at the bench whenever {OTHER_pronoun} thinks I'm not looking. I'm going to ask if {OTHER_pronoun} wants to learn.</li>
+            <li>The evenings are long and there's not much else to do. I could teach someone.</li>
+            <li>[winter] The fields are under snow and the work is light. It's a good season to start something new at the bench.</li>
+            <li>[tribal] My people carved through the long nights, and the young sat close and learned by watching.</li>
+            <li>[medieval] Every craftsman I knew had a boy or a girl at the bench beside them. I've had nobody.</li>
+            <li>[industrial] I learned from a book and from my own mistakes. {OTHER_nameDef} can learn from mine instead.</li>
+            <li>[spacer] We printed our decorations where I came from. Making a thing by hand is a skill I'd like to keep alive.</li>
+          </plain>
+          <warm><li>I think {OTHER_nameDef} has good hands. I'd like to see what {OTHER_pronoun} could do with them.</li></warm>
+          <blunt><li>{OTHER_nameDef} wants to learn. I'll teach.</li></blunt>
+          <cheerful><li>I'm going to teach {OTHER_nameDef} to carve, and then I'm going to take the credit.</li></cheerful>
+          <gloomy><li>When I'm gone, someone should still know how to make something beautiful here.</li></gloomy>
+          <cold><li>A second artist would be useful. {OTHER_nameDef} is the one with the time.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} means to show {OTHER_nameDef} the work at the bench.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R12L_Talk_Carving</talk><minOpinion>0</minOpinion><minDays>0.5</minDays><quietAfterDays>3</quietAfterDays><timeoutDays>10</timeoutDays></gate>
+      </li>
+      <li>
+        <label>at the bench</label>
+        <waiting>Next: {PAWN_nameDef} finishes the {NAME} with {OTHER_nameDef} watching.</waiting>
+        <journal>
+          <plain>
+            <li>I've started a {NAME} and had {OTHER_nameDef} sit beside me. I talk through every cut.</li>
+            <li>{OTHER_nameDef} asked why I left one side rough. I showed {OTHER_objective} how it catches the light.</li>
+            <li>[winter] We work by the window while there's light, and by the lamp after.</li>
+            <li>[lowtech] I gave {OTHER_nameDef} an offcut and a knife of {OTHER_possessive} own to practise on.</li>
+            <li>[!lowtech] I showed {OTHER_nameDef} that the fine tools are for the end, and the rough work is done with the rough ones.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} is patient. That matters more than talent at the start.</li></warm>
+          <blunt><li>Working on a {NAME}. {OTHER_nameDef} watches.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} has carved a lump. It is a very promising lump.</li></cheerful>
+          <gloomy><li>My hands aren't as steady as they were. Good thing {OTHER_nameDef}'s are.</li></gloomy>
+          <cold><li>The piece is under way and the lesson with it.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>I've been sitting with {OTHER_nameDef} at the bench while {OTHER_pronoun} works. I'm starting to see what {OTHER_pronoun} sees in the wood and the stone.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} is working on a {NAME} at the bench, with {OTHER_nameDef} learning beside {PAWN_objective}.</li>
+        </chronicle>
+        <gate>
+          <kind>Custom</kind><minDays>0.5</minDays><timeoutDays>20</timeoutDays>
+          <or>
+            <li><kind>Practice</kind><onOther>true</onOther><amount>300</amount><minDays>2</minDays></li>
+          </or>
+        </gate>
+      </li>
+      <li>
+        <label>a pupil at the bench</label>
+        <journal>
+          <plain>
+            <li>[made] The {NAME} is finished, and {OTHER_nameDef} watched every cut of it. I'll keep teaching {OTHER_objective} through the long evenings.</li>
+            <li>{OTHER_nameDef} has watched me at the bench for days now, and has started a small piece of {OTHER_possessive} own. It's not good yet. It will be.</li>
+            <li>I'll keep teaching {OTHER_nameDef} through the long evenings, and {OTHER_pronoun} is learning to see the shape before cutting it.</li>
+          </plain>
+          <warm><li>Those evenings at the bench with {OTHER_nameDef} were the best of the season.</li></warm>
+          <blunt><li>{OTHER_nameDef} learns. Good.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} told everyone I'm a good teacher. I've decided to believe {OTHER_objective}.</li></cheerful>
+          <gloomy><li>It's a small thing, teaching someone to carve. It might outlast everything else I do.</li></gloomy>
+          <cold><li>The pupil is progressing. Worth the evenings.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain>
+            <li>[made] {OTHER_nameDef} finished the {NAME} while I watched, and says I can come back to the bench whenever I like.</li>
+            <li>{OTHER_nameDef} says I can come back to the bench whenever I like, and keep learning.</li>
+          </plain>
+          <warm><li>I didn't know I could make anything until {OTHER_nameDef} showed me how to start.</li></warm>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} taught {OTHER_nameDef} at the bench through the long evenings.</li>
+          <li>[made] {PAWN_nameDef} made a {NAME} through the long evenings with {OTHER_nameDef} learning at {PAWN_possessive} side.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.ArcEffect_Mentorship"><aTeaches>true</aTeaches></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_CarvingShown</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R12L_Arc_CarvingLearned</thought><target>B</target></li>
+          <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R12L_Mem_Carving</memory><label>the evenings at the bench in the {SEASON} of {YEAR}</label></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>6</amount></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The evenings at the bench never really happened.</li>
+        <li>[otherdead] I was teaching {OTHER_nameDef} to carve. I've put the offcuts away.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone, with only half of what I meant to show {OTHER_objective}.</li>
+        <li>The lessons at the bench came to nothing.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to teach {OTHER_nameDef} at the bench, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} showed me how to start a carving. Everything I make begins the way {OTHER_pronoun} taught me.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+</Defs>

@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 12, the colonists' own lives: six wishes (docs/content-round-12-lives.md, W1 to W6), each for two or more of
+    the gaps the second review of the lives counted (docs/review-lives-2.md): the teens had no wish and the old none of their
+    own; fighting up close had seven, mining four; the lands hardly any. A teen asks to be taught to fight and to go out on the
+    hunt; an artist asks for a vein of fine stone dug out; an elder asks for a seat by the water, to go out after game once more,
+    and for blades for those who have nothing to hold. Each promise sets something going that the player sees: a bout in the
+    open and a mentorship, a lesson out on the hunt, the vein marked for mining, a seat marked on the bank, a hunting party, a
+    bill at the bench. The memories are practice, recreation or trust instead of mood
+    (Defs/ThoughtDefs/Rimfolk_Round12_Lives_Thoughts.xml). Workers in Source/ColonyCouncil/Arcs/Round12Lives.cs
+    (R12LWishWorker_*); the reasons and the promises' messages in Languages/English/Keyed/Rimfolk_Round12_Lives.xml
+    (CC_R12L_*). None comes on its own (no triggers): each takes a share of the wish roll. Wishes, so the flavour style.
+  -->
+
+  <!-- ===================== W1. Taught to fight ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R12L_Wish_Taught</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>taught to fight by {OTHER_nameDef}</label>
+    <description>A teen of the colony who can fight, but has never been taught, asks the colony's best fighter to take them on as a pupil.</description>
+    <workerClass>ColonyCouncil.R12LWishWorker_Taught</workerClass>
+    <forbiddenBy><li>NoViolence</li></forbiddenBy>
+    <category>Safety</category>
+    <weight>1</weight>
+    <expiryDays>8</expiryDays>
+    <cooldownDays>40</cooldownDays>
+    <grantedThought>Rimfolk_R12L_Granted_Taught</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Safety</talkInteraction>
+    <fulfilledWhen>{OTHER_nameDef} takes {FOR_nameDef} on as a pupil, starting with a first lesson. Promised, that lesson is a bout in the open on an evening when both are free and the weather allows: pulled blows, mostly, though one in a great many lands for real.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>Everyone keeps telling me I'm too young to fight, but the raiders won't care how young I am.</li>
+        <li>I've watched {OTHER_nameDef} in a fight, and I want to learn to move like that before I need to.</li>
+        <li>I don't want to hide at the back every time something comes over the wall.</li>
+        <li>[tribal] Among my people, the young learn the spear from the best fighter of the band, and I'd like {OTHER_nameDef} to teach me.</li>
+        <li>[medieval] Every squire had a knight to learn from, and I'd like {OTHER_nameDef} to be mine.</li>
+        <li>[industrial] Guns run out of bullets, and when they do I want to be able to look after myself.</li>
+        <li>[spacer] There were training programs for this on the ship, and out here there's only {OTHER_nameDef}.</li>
+      </plain>
+      <warm><li>I want to be able to protect the people here, the way they protect me.</li></warm>
+      <blunt><li>Teach me to fight.</li></blunt>
+      <cheerful><li>I promise to only hit {OTHER_nameDef} a little bit, and only if {OTHER_pronoun} hits me first.</li></cheerful>
+      <gloomy><li>Something will get inside the walls one day, and I don't want to be standing there with nothing.</li></gloomy>
+      <cold><li>A colonist who can't fight is a liability, and I'd rather not be one.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>{OTHER_nameDef} had a bout with me and says {OTHER_pronoun}'ll keep teaching me.</li>
+        <li>I've got bruises everywhere and I've never been happier about it.</li>
+      </plain>
+      <warm><li>Thank you for letting me learn, I'll make it worth everyone's while.</li></warm>
+      <blunt><li>Had the bout. Learning now.</li></blunt>
+      <cheerful><li>I lost, obviously, but I lost much more slowly at the end.</li></cheerful>
+      <cold><li>The training has begun, which was the point.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>Nobody had time to teach me, so I suppose I'll stay at the back.</li></plain>
+      <gloomy><li>Too young to fight, they said, as if the raiders will ask my age.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W2. Out on the hunt ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R12L_Wish_HuntAlong</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>out on the hunt with {OTHER_nameDef}</label>
+    <description>A teen of the colony who doesn't hunt yet wants to go out with one of the colony's hunters and see how it is done.</description>
+    <workerClass>ColonyCouncil.R12LWishWorker_HuntAlong</workerClass>
+    <forbiddenBy><li>NoHunting</li><li>NoViolence</li></forbiddenBy>
+    <category>Work</category>
+    <weight>1</weight>
+    <expiryDays>8</expiryDays>
+    <cooldownDays>40</cooldownDays>
+    <grantedThought>Rimfolk_R12L_Granted_HuntAlong</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Animals</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} goes out at {OTHER_nameDef}'s side for a few hours. Promised, a head of game near the colony is marked for the hunt, and {FOR_nameDef} goes out with {OTHER_nameDef} in the daytime and watches how it is done.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>{OTHER_nameDef} goes out after game every few days, and I'd like to go too, just to watch.</li>
+        <li>I eat the meat {OTHER_nameDef} brings in every day, and I don't even know how it's caught.</li>
+        <li>[tribal] Among my people, the young follow the hunters long before they're given a bow of their own.</li>
+        <li>[medieval] I'd carry {OTHER_nameDef}'s bag and hold the dogs, if I could only go along.</li>
+        <li>[industrial] I've never fired at anything that could run away, and I'd like to see how it's done properly.</li>
+        <li>[spacer] Where I grew up meat came out of a vat, and I want to see where it comes from here.</li>
+      </plain>
+      <warm><li>{OTHER_nameDef} looks after all of us with that bow, and I'd like to learn to help.</li></warm>
+      <blunt><li>Take me hunting.</li></blunt>
+      <cheerful><li>I'll be so quiet the animals won't know I'm there, and neither will {OTHER_nameDef}.</li></cheerful>
+      <gloomy><li>If something happens to {OTHER_nameDef} out there, who brings in the meat?</li></gloomy>
+      <cold><li>A second hunter would make the colony's food more reliable, and I'm free to learn.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>I went out with {OTHER_nameDef} and watched {OTHER_objective} track and shoot, and I know much more now.</li>
+        <li>{OTHER_nameDef} showed me how to walk into the wind and how to wait.</li>
+      </plain>
+      <warm><li>Thank you for letting me go, {OTHER_nameDef} was patient with me the whole time.</li></warm>
+      <blunt><li>Went hunting. Learned a lot.</li></blunt>
+      <cheerful><li>I stepped on one twig, and {OTHER_nameDef} looked at me as if I'd blown a horn.</li></cheerful>
+      <cold><li>I watched the hunt from start to finish and understand the work now.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>Nobody took me out on the hunt, so I'm still eating the meat and knowing nothing about it.</li></plain>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W3. Stone worth carving ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R12L_Wish_FineStone</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the {SUBJECT} dug out for carving</label>
+    <description>An artist of the colony has seen a vein of fine stone or ore in the rock near the colony, in the hills or wherever it shows, that would make a finer piece than plain rock, and wants it dug out.</description>
+    <workerClass>ColonyCouncil.R12LWishWorker_FineStone</workerClass>
+    <category>Work</category>
+    <weight>0.9</weight>
+    <expiryDays>12</expiryDays>
+    <cooldownDays>45</cooldownDays>
+    <grantedThought>Rimfolk_R12L_Granted_FineStone</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Beauty</talkInteraction>
+    <fulfilledWhen>Most of the vein of {SUBJECT} is dug out. Promised, it is marked for the colony's miners.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>There's {SUBJECT} showing in the rock near the colony, and every piece I make from plain stone I think of it.</li>
+        <li>I keep walking past that vein of {SUBJECT}, and it's wasted in the rock.</li>
+        <li>[tribal] My people carved their best pieces from the stone the land gave most rarely, and here it is, right by us.</li>
+        <li>[medieval] A master carver would give a year's wages for a seam of {SUBJECT} like that one.</li>
+        <li>[industrial] Good material makes good work easier, and we have good material sitting in the rock.</li>
+        <li>[spacer] On the ship everything was the same grey composite, and here the ground has {SUBJECT} in it.</li>
+      </plain>
+      <warm><li>I'd like to make something for everyone here out of that {SUBJECT}.</li></warm>
+      <blunt><li>Dig out the {SUBJECT}. I'll carve it.</li></blunt>
+      <cheerful><li>Give me that {SUBJECT} and I'll make something so good you'll want to keep it inside.</li></cheerful>
+      <gloomy><li>It'll sit there in the rock for ever if nobody digs it out.</li></gloomy>
+      <cold><li>Better material raises the value of the work, and the {SUBJECT} is close by.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>The {SUBJECT} is out of the rock, and I can't stop thinking about what to make with it.</li>
+        <li>I've been turning a lump of the {SUBJECT} over in my hands all evening.</li>
+      </plain>
+      <warm><li>Thank you for the {SUBJECT}, whatever I make from it will be for everyone.</li></warm>
+      <blunt><li>Got the {SUBJECT}. Good.</li></blunt>
+      <cheerful><li>I've already sketched three pieces and thrown away two.</li></cheerful>
+      <cold><li>The material is available now, and I'll put it to use.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>The {SUBJECT} is still in the rock, and I'm still carving plain stone.</li></plain>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W4. A seat by the water ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R12L_Wish_WaterSeat</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a seat by the {SUBJECT}</label>
+    <description>An elder of the colony would like somewhere to sit by the water near the colony, the coast, a lake or a river, of an evening.</description>
+    <workerClass>ColonyCouncil.R12LWishWorker_WaterSeat</workerClass>
+    <category>Comfort</category>
+    <weight>0.9</weight>
+    <lasting>true</lasting>
+    <expiryDays>12</expiryDays>
+    <cooldownDays>60</cooldownDays>
+    <grantedThought>Rimfolk_R12L_Granted_WaterSeat</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Comfort</talkInteraction>
+    <fulfilledWhen>A seat stands on the bank by the {SUBJECT}, facing the water. Promised, it is marked out for the colony's builders.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>My legs don't take me far any more, but they take me to the {SUBJECT}, and I'd like somewhere to sit when I get there.</li>
+        <li>I've walked down to the {SUBJECT} every evening for a season, and I'm tired of standing.</li>
+        <li>[tribal] The old ones of my people sat by the water in the evening and told the young what the day had been.</li>
+        <li>[medieval] Every village I knew had a bench by the water where the old men sat and argued.</li>
+        <li>[industrial] All my working life I meant to sit by the water one day, and I'd like that day to be now.</li>
+        <li>[spacer] I spent years looking at the stars through a window, and now I'd like to look at water.</li>
+      </plain>
+      <warm><li>Anyone could sit there with me, I'd like the company.</li></warm>
+      <blunt><li>A seat by the water. That's all.</li></blunt>
+      <cheerful><li>I want a bench by the water so I can sit on it and tell the young ones how it was in my day.</li></cheerful>
+      <gloomy><li>I don't know how many evenings I have left, and I'd like to spend some of them by the water.</li></gloomy>
+      <cold><li>A seat by the water would make my evenings restful, which I've earned.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>There's a seat by the {SUBJECT} now, and I sat there until it got dark.</li>
+        <li>I went down to the {SUBJECT} this evening and sat, and watched, and didn't think about anything.</li>
+      </plain>
+      <warm><li>Thank you for the seat, there's room on it for two.</li></warm>
+      <blunt><li>Good seat. Good view.</li></blunt>
+      <cheerful><li>I've told the young ones how it was in my day, and they've stopped coming down to the water.</li></cheerful>
+      <cold><li>The seat is there and I use it every evening.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>Still no seat by the {SUBJECT}. I'll stand, as I always have.</li></plain>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W5. Out after game once more ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R12L_Wish_OnceMore</defName>
+    <label>out after game once more</label>
+    <description>An elder of the colony who could shoot, or hunted much in their time, and doesn't hunt now wants to go out after game once more with the colony's hunters.</description>
+    <workerClass>ColonyCouncil.R12LWishWorker_OnceMore</workerClass>
+    <forbiddenBy><li>NoHunting</li><li>NoViolence</li></forbiddenBy>
+    <category>Work</category>
+    <weight>0.9</weight>
+    <expiryDays>8</expiryDays>
+    <cooldownDays>50</cooldownDays>
+    <grantedThought>Rimfolk_R12L_Granted_OnceMore</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.15</objectionChance>
+    <talkInteraction>Council_Talk_Animals</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} goes out after game with one of the colony's hunters. Promised, a head of game near the colony is marked and the two go out after it in the daytime, by the hunters' own ways; anything that might turn on its hunters is named when it is marked.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>I hunted for years before I came here, and my hands still remember how.</li>
+        <li>I sit at the stores counting what the hunters bring in, and I'd like to bring some in myself once more.</li>
+        <li>[tribal] The old hunters of my people went out once more every year, so the young could see how it's done.</li>
+        <li>[medieval] I rode with the hunt when I was young, and I'd like to walk with it now I'm old.</li>
+        <li>[industrial] I used to be the best shot in my town, and I'd like to find out what's left of that.</li>
+        <li>[spacer] I hunted on three worlds before this one, and I'd like to hunt on this one too.</li>
+      </plain>
+      <warm><li>I'd like to bring something home for the table, just once more, while I still can.</li></warm>
+      <blunt><li>One more hunt. I can still shoot.</li></blunt>
+      <cheerful><li>Let me show the young ones how it's done, and then they can show me how to get up again afterwards.</li></cheerful>
+      <gloomy><li>There won't be many more chances, so I'd like this one.</li></gloomy>
+      <cold><li>I can still hunt, and the colony can use the meat.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>I went out after game again, and it came back to me quicker than I expected.</li>
+        <li>My knees complained the whole way, and I didn't listen to them.</li>
+      </plain>
+      <warm><li>Thank you for letting me go, it meant more than I can say.</li></warm>
+      <blunt><li>Went hunting. Still can.</li></blunt>
+      <cheerful><li>The young ones were impressed, or polite, it's hard to tell with them.</li></cheerful>
+      <cold><li>The hunt went well, and my eye is better than I feared.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>Nobody took me out after game, so I suppose I'm too old for it now.</li></plain>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W6. Blades for those with none ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R12L_Wish_Blades</defName>
+    <label>blades for those with none</label>
+    <description>An elder of the colony who has fought up close sees people going about with nothing in their hands, and fewer spare blades in the stores than them. They want a blade or two made at the bench.</description>
+    <workerClass>ColonyCouncil.R12LWishWorker_Blades</workerClass>
+    <forbiddenBy><li>NoViolence</li></forbiddenBy>
+    <category>Safety</category>
+    <weight>0.8</weight>
+    <expiryDays>12</expiryDays>
+    <cooldownDays>60</cooldownDays>
+    <grantedThought>Rimfolk_R12L_Granted_Blades</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Safety</talkInteraction>
+    <fulfilledWhen>A {THINGBARE} for each of those with nothing to hold, up to two, is made and in the stores. Promised, the work is set first on the bench that makes them, in the cheapest stuff in store; once they are made, {FOR_nameDef} shows one of those with nothing to hold how to use one.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>Half the people here would have to fight with their bare hands if something came over the wall tonight.</li>
+        <li>I've seen what happens to people who meet a fight with nothing in their hands, and I'd rather not see it here.</li>
+        <li>[tribal] In my youth every one of the band carried a blade, even the children, and here half of us carry nothing.</li>
+        <li>[medieval] When I was young the lord's armoury had a blade for every man in the village, and ours has none to spare.</li>
+        <li>[industrial] We have guns for the walls, but not every fight stays at the walls.</li>
+        <li>[spacer] I've seen boarders cut through a ship's crew who had nothing to fight with, and I won't see it again.</li>
+      </plain>
+      <warm><li>I want everyone here to have a chance if it comes to it, and a blade is a chance.</li></warm>
+      <blunt><li>More blades. Not everyone has one.</li></blunt>
+      <cheerful><li>A blade for everyone, and I'll teach them which end to hold.</li></cheerful>
+      <gloomy><li>Something will get inside the walls one day, and I don't want anyone meeting it empty-handed.</li></gloomy>
+      <cold><li>An unarmed colonist is a weak point, and a blade is cheap to make.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>There are blades in the stores now for those who had nothing.</li>
+        <li>I went and looked at the new blades myself, and they'll do.</li>
+      </plain>
+      <warm><li>Thank you, I'll sleep better knowing nobody has to fight with nothing.</li></warm>
+      <blunt><li>Blades made. Good.</li></blunt>
+      <cheerful><li>Now I just have to persuade everyone to actually carry them.</li></cheerful>
+      <cold><li>The colony is better armed than it was, and that's what I asked for.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>Still too many of us with nothing to hold, and nobody seems worried but me.</li></plain>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+</Defs>

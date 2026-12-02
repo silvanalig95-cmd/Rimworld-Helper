@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 12, the colonists' own lives (docs/content-round-12-lives.md, M1 to M3): three moments between two
+    colonists, for what the moments had least of (docs/review-lives-2.md): the teens had none, fighting up close three, the
+    hunt four, and art no shared memory. Each is between a grown one keen on the work and a teen (the game's own life stages:
+    under twenty in human years and no longer a child), who learns from it (practice, the moment's own effect). Like every
+    social event they come at a waking hour between two who are near each other, as a share of the day's draw
+    (SocialEvents.Daily counts the day's events from the colony's size, never from the defs), so they make the colony's
+    social life more varied, not busier. The guard and the carving leave a shared memory
+    (Defs/SharedMemoryDefs/Rimfolk_Round12_Lives_Memories.xml, R5TMemoryEffect); their memories are in
+    Defs/ThoughtDefs/Rimfolk_Round12_Lives_Thoughts.xml. Texts tagged [tribal], [medieval], [industrial], [spacer], [lowtech]
+    or [!lowtech] are told in that age only; the untagged ones in any. Plain words; nobody is hurt.
+  -->
+
+  <!-- ===================== M1. How to stand ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R12L_Soc_Guard</defName>
+    <label>how to stand</label>
+    <tone>warm</tone>
+    <weight>1.2</weight>
+    <minOpinion>0</minOpinion>
+    <roleA><passion>Melee</passion><canFight>true</canFight><tags>outside</tags></roleA>
+    <roleB><maxAge>19</maxAge><canFight>true</canFight><tags>outside</tags></roleB>
+    <texts>
+      <li>{A_nameDef} showed {B_nameDef} how to stand with {B_possessive} weight on both feet, and then pushed {B_objective} gently to prove the point.</li>
+      <li>{A_nameDef} picked up a stick and showed {B_nameDef} how to hold a guard, then made {B_objective} do it ten times.</li>
+      <li>{B_nameDef} asked {A_nameDef} how to block a blow, and {A_nameDef} showed {B_objective} slowly, then a little faster.</li>
+      <li>{A_nameDef} told {B_nameDef} the first rule of a fight up close is to keep your eyes on the other one's shoulders, and showed {B_objective} why.</li>
+      <li>[lowtech] {A_nameDef} cut two sticks and spent a while showing {B_nameDef} how to turn a blow aside instead of meeting it.</li>
+      <li>[tribal] {A_nameDef} showed {B_nameDef} the stance {A_possessive} people teach their young before they are given a spear.</li>
+      <li>[medieval] {A_nameDef} showed {B_nameDef} the old way of holding a guard, the way {A_pronoun} was taught as a youngster.</li>
+      <li>[industrial] {A_nameDef} showed {B_nameDef} how to fight with a knife if the gun runs dry, and made {B_objective} practise the grip.</li>
+      <li>[spacer] {A_nameDef} told {B_nameDef} that even on the ships they learned to fight hand to hand, and showed {B_objective} where to put {B_possessive} feet.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Melee</skill><xp>250</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_R12L_Guard</thought></li>
+      <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R12L_Mem_Guard</memory><label>the yard in the {SEASON} of {YEAR}</label></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>showed a young one how to stand and guard</note>
+  </ColonyCouncil.SocialEventDef>
+
+  <!-- ===================== M2. Reading the tracks ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R12L_Soc_Tracks</defName>
+    <label>reading the tracks</label>
+    <tone>warm</tone>
+    <weight>1.2</weight>
+    <minOpinion>0</minOpinion>
+    <roleA><passion>Shooting</passion><canFight>true</canFight><tags>outside</tags></roleA>
+    <roleB><maxAge>19</maxAge><tags>outside</tags></roleB>
+    <texts>
+      <li>{A_nameDef} crouched down with {B_nameDef} over a set of tracks in the soft ground and told {B_objective} what had passed and how long ago.</li>
+      <li>{A_nameDef} wet a finger and held it up, and showed {B_nameDef} why a hunter always walks into the wind.</li>
+      <li>{B_nameDef} asked {A_nameDef} how {A_pronoun} always knows where the animals will be, and {A_nameDef} showed {B_objective} the paths they wear to water.</li>
+      <li>{A_nameDef} showed {B_nameDef} how to tell a fresh track from an old one by how sharp its edges are.</li>
+      <li>[lowtech] {A_nameDef} let {B_nameDef} draw {A_possessive} bow and showed {B_objective} how to breathe out before loosing.</li>
+      <li>[tribal] {A_nameDef} taught {B_nameDef} the signs {A_possessive} people use to tell each other where the game has gone.</li>
+      <li>[medieval] {A_nameDef} showed {B_nameDef} how a huntsman reads broken twigs and bent grass, the way {A_pronoun} learned it.</li>
+      <li>[industrial] {A_nameDef} showed {B_nameDef} how to lead a moving animal with the sights, and to squeeze rather than pull.</li>
+      <li>[spacer] {A_nameDef} told {B_nameDef} that no scanner {A_pronoun} ever owned could read tracks as well as a patient eye, and then proved it.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Shooting</skill><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_R12L_Tracks</thought></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>showed a young one how to read tracks</note>
+  </ColonyCouncil.SocialEventDef>
+
+  <!-- ===================== M3. A carving by the fire ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R12L_Soc_Whittle</defName>
+    <label>a carving by the fire</label>
+    <tone>warm</tone>
+    <weight>1.1</weight>
+    <minOpinion>0</minOpinion>
+    <roleA><passion>Artistic</passion><tags>evening</tags></roleA>
+    <roleB><maxAge>19</maxAge><tags>evening</tags></roleB>
+    <texts>
+      <li>{A_nameDef} sat with {B_nameDef} in the evening and showed {B_objective} how to carve a small bird out of an offcut.</li>
+      <li>{A_nameDef} handed {B_nameDef} a scrap of wood and a knife and talked {B_objective} through the first cuts of a face.</li>
+      <li>{B_nameDef} watched {A_nameDef} whittle for a while, and {A_nameDef} handed {B_objective} the knife and let {B_objective} finish it.</li>
+      <li>{A_nameDef} showed {B_nameDef} how to look at a piece of wood and see what shape is already in it.</li>
+      <li>[lowtech] {A_nameDef} and {B_nameDef} sat by the fire and carved, and {A_nameDef} showed {B_nameDef} how to cut with the grain.</li>
+      <li>[tribal] {A_nameDef} showed {B_nameDef} how {A_possessive} people carve the animals they hunt, so the children know them.</li>
+      <li>[medieval] {A_nameDef} showed {B_nameDef} how the woodcarvers of {A_possessive} home town cut a pattern into a spoon handle.</li>
+      <li>[industrial] {A_nameDef} sketched a face on a scrap of paper and showed {B_nameDef} how to get the eyes level.</li>
+      <li>[spacer] {A_nameDef} showed {B_nameDef} how to make something by hand that no printer {A_pronoun} ever owned could make.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Artistic</skill><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_R12L_Whittle</thought></li>
+      <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R12L_Mem_Carving</memory><label>the evening by the fire in the {SEASON} of {YEAR}</label></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>showed a young one how to carve</note>
+  </ColonyCouncil.SocialEventDef>
+
+</Defs>

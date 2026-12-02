@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What content round 12, the colonists' own lives (docs/content-round-12-lives.md) leaves in the colonists' minds: the ends
+    of its personal stories (Defs/ArcDefs/Rimfolk_Round12_Lives_Arcs.xml), its wishes granted
+    (Defs/WishDefs/Rimfolk_Round12_Lives_Wishes.xml) and its moments (Defs/SocialEventDefs/Rimfolk_Round12_Lives_SocialEvents.xml).
+    The round's rule is a reward in the game, not a mood: each gives practice in the work it was about instead of mood
+    (RewardInstead, what the heart takes it for in "felt"), a share of recreation, trust, or a small chance of an inspiration;
+    the ones about someone keep their opinion of them, which is what changes who works and talks with whom. Several spark the
+    round's life goals and bring its quirks. Plain words.
+  -->
+
+  <!-- ===================== Personal stories ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Arc_RockShown</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>showed someone the rock</label><description>I took a younger one to the rock face and showed them what I know. Explaining it made me think about it again.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Mining</skill><xp>200</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_Arc_RockTaught</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>taught me the rock</label><description>They took me to the rock face and showed me how to read it. I dig better for it.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Mining</skill><xp>400</xp><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Arc_LeanHunted</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>hunted for the larder</label><description>I brought in game for the lean months, and the cook put the meat up so it keeps.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Shooting</skill><xp>300</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_Arc_LeanPutUp</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>filled the larder with me</label><description>They brought the meat in and I put it up. The larder is full because of the two of us.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>6</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Cooking</skill><xp>300</xp><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Arc_BladeGiven</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>gave someone a blade</label><description>I taught someone to hold a blade and gave them one of their own. Teaching sharpened my own guard.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Melee</skill><xp>150</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_Arc_BladeTaught</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>25</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>gave me a blade of my own</label><description>They taught me to fight up close and gave me a blade of my own.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>12</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Melee</skill><xp>300</xp><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Arc_KitchenHanded</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>handed over the kitchen</label><description>I taught a younger cook the kitchen and watched them cook the supper for everyone.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Cooking</skill><xp>150</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_Arc_KitchenTaken</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>taught me the kitchen</label><description>They taught me at the stove and trusted me with the supper for everyone.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Cooking</skill><xp>300</xp><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Arc_CarvingShown</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>taught at the bench</label><description>I made a piece through the long evenings with a pupil beside me, talking through every cut.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Artistic</skill><xp>200</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_Arc_CarvingLearned</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>showed me the bench</label><description>They let me sit at the bench with them and showed me how a piece is made.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Artistic</skill><xp>300</xp><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <!-- ===================== Wishes granted ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Granted_Taught</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>taught to fight</label><description>The best fighter here had a bout with me and is going to keep teaching me.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Melee</skill><xp>200</xp><felt>2</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_TaughtBy</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>teaching me to fight</label><description>They took the time to teach me to fight up close when they didn't have to.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>8</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Granted_HuntAlong</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>out on the hunt</label><description>I went out on the hunt with one of our hunters and watched how it's done.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Shooting</skill><xp>200</xp><felt>2</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_HuntedWith</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>took me on the hunt</label><description>They took me along on the hunt and showed me what to look for.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>8</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Granted_FineStone</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>stone worth carving</label><description>The vein I asked for has been dug out. I keep thinking about what I could make from it.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Artistic</skill><xp>250</xp><inspiration>0.05</inspiration><inspirations><li>Inspired_Creativity</li></inspirations><felt>2</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Granted_WaterSeat</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>a seat by the water</label><description>There is a seat by the water now. I sat there for a while this evening.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><joy>0.06</joy><felt>2</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Granted_OnceMore</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>out after game once more</label><description>I went out after game again. My eye is not what it was, but it came back quicker than I thought.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Shooting</skill><xp>250</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R12L_Granted_Blades</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>blades for those with none</label><description>There are blades in the stores now for those who had nothing to hold, and I showed one of them how to use it. The council listened.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Melee</skill><xp>120</xp><trust>1</trust><felt>2</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <!-- ===================== Moments ===================== -->
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_Guard</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>practised the guard together</label><description>We went over how to stand and how to hold a guard, out in the yard.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Melee</skill><xp>60</xp><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_Tracks</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>shown the tracks</label><description>They showed me how to read tracks and which way the wind should blow.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R12L_Whittle</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>carved something together</label><description>We sat together of an evening and they showed me how to carve something small.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+</Defs>

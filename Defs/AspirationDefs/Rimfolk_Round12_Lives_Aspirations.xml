@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 12, the colonists' own lives: three life goals (docs/content-round-12-lives.md, G1 to G3), each for two of
+    the gaps the second review of the lives counted (docs/review-lives-2.md): fighting up close and cooking had two life goals,
+    the hunt three; the old and the teens few of their own. An elder who can fight keeps their hand in; a teen learns to cook
+    for the whole colony; a teen brings home game of their own. Reaching one marks its skill (GoalRewardMath.SkillFor: it
+    never slips and comes a little faster, and someone younger with the passion learns at their side), which for the elder is
+    the point: the years take nothing off it. Each can be sparked by the round's moments, stories or wishes (the words for the
+    sparks are in Languages/English/Keyed/Rimfolk_Round12_Lives.xml). Life goals, so the flavour style.
+  -->
+
+  <!-- ===================== G1. Keep my hand in ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R12L_Asp_HandIn</defName>
+    <label>keep my hand in</label>
+    <workerClass>ColonyCouncil.R12LAspWorker_HandIn</workerClass>
+    <skill>Melee</skill>
+    <level>12</level>
+    <gain>2</gain>
+    <minAge>50</minAge>
+    <weight>0.8</weight>
+    <goal>keep my hand in up close, whatever the years do</goal>
+    <deed>kept their hand in up close into old age</deed>
+    <sparks>
+      <li>thought:Rimfolk_R12L_Arc_BladeGiven</li>
+      <li>thought:Rimfolk_R12L_Guard</li>
+    </sparks>
+    <who><canFight>true</canFight></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R12L_Arc_BladeGiven] I gave a young one a blade and taught them to hold it, and I'd better stay good enough to keep teaching.</li>
+        <li>[spark:Rimfolk_R12L_Guard] I showed a young one the guard today, and my own was slower than it used to be.</li>
+        <li>The years take a little off my guard every season, and I mean to {GOAL}.</li>
+        <li>[tribal] The old fighters of my people still stood in the front line at sixty, and I mean to be one of them.</li>
+        <li>[medieval] An old knight is still a knight if he keeps his sword arm, and I intend to keep mine.</li>
+        <li>[industrial] Old soldiers who stop drilling become old men with stories, and I'd rather stay a soldier.</li>
+        <li>[spacer] On the ships there were treatments for getting old, and here there's only practice, so I'll practise.</li>
+      </plain>
+      <warm><li>As long as I can fight, I can look after the people here.</li></warm>
+      <blunt><li>Getting old. Staying sharp anyway.</li></blunt>
+      <cheerful><li>I'm going to be the oldest and most annoying sparring partner in the colony.</li></cheerful>
+      <gloomy><li>If I let it slip now I'll never get it back, so I won't let it slip.</li></gloomy>
+      <cold><li>Skill fades with age unless it's practised. I will practise.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I sparred with the young ones today and kept up with all of them.</li>
+        <li>My guard is as good as it was ten years ago, maybe better.</li>
+      </plain>
+      <warm><li>I can still stand between the colony and whatever comes, and that's what I wanted.</li></warm>
+      <blunt><li>Still sharp. Good.</li></blunt>
+      <cheerful><li>The young ones have stopped going easy on me, which is the best compliment I've had in years.</li></cheerful>
+      <cold><li>My skill is where I wanted it to be, and it will stay there.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+  <!-- ===================== G2. Cook for the whole colony ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R12L_Asp_YoungCook</defName>
+    <label>cook for the whole colony</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Cooking</skill>
+    <level>6</level>
+    <gain>3</gain>
+    <weight>0.8</weight>
+    <goal>learn to cook well enough to feed the whole colony</goal>
+    <deed>learned young to cook for the whole colony</deed>
+    <sparks>
+      <li>thought:Rimfolk_R12L_Arc_KitchenTaken</li>
+    </sparks>
+    <who><maxAge>19</maxAge></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R12L_Arc_KitchenTaken] I cooked the supper for everyone and they ate it all, and I want to do that every night.</li>
+        <li>Everyone here eats what someone else cooks, and I want that someone to be me one day soon.</li>
+        <li>I'm going to {GOAL}, and not just the plain stuff either.</li>
+        <li>[tribal] Among my people, the one who keeps the cooking fire is someone everyone listens to.</li>
+        <li>[medieval] The cook of a great house is as important as the steward, my mother said, and I believed her.</li>
+        <li>[industrial] Feeding a whole colony is a proper job, with proper skills, and I want to learn them.</li>
+        <li>[spacer] Nobody I grew up with could cook a thing, and I'd like to be the one who can.</li>
+      </plain>
+      <warm><li>I want everyone here to come in hungry and go to bed full, because of me.</li></warm>
+      <blunt><li>Going to learn to cook. Properly.</li></blunt>
+      <cheerful><li>One day they'll fight over who gets the last bowl of my stew.</li></cheerful>
+      <gloomy><li>If the cook falls ill, someone has to feed everyone, and it might as well be me.</li></gloomy>
+      <cold><li>Cooking is a skill the colony always needs, and I'm young enough to learn it well.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I cooked for everyone tonight and nobody went hungry or ill.</li>
+        <li>I can feed the whole colony now, and I'm not even grown.</li>
+      </plain>
+      <warm><li>Everyone ate what I made tonight, and I've never been so proud.</li></warm>
+      <blunt><li>I can cook for everyone now.</li></blunt>
+      <cheerful><li>Someone asked for seconds, and then thirds, and I may never stop smiling.</li></cheerful>
+      <cold><li>I can feed the colony reliably. The goal is met.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+  <!-- ===================== G3. Game of my own ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R12L_Asp_FirstGame</defName>
+    <label>game of my own</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Record</workerClass>
+    <record>KillsAnimals</record>
+    <amount>5</amount>
+    <weight>0.8</weight>
+    <goal>bring home game I hunted myself</goal>
+    <deed>brought home game they hunted themselves while still young</deed>
+    <sparks>
+      <li>thought:Rimfolk_R12L_Granted_HuntAlong</li>
+      <li>thought:Rimfolk_R12L_Tracks</li>
+    </sparks>
+    <forbiddenBy><li>NoHunting</li></forbiddenBy>
+    <who><maxAge>19</maxAge><canFight>true</canFight></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R12L_Granted_HuntAlong] I went out on the hunt and only watched, and next time I want to be the one who brings something home.</li>
+        <li>[spark:Rimfolk_R12L_Tracks] I was shown how to read tracks today, and I want to follow some to the end myself.</li>
+        <li>Everyone eats what the hunters bring in, and I want to {GOAL}.</li>
+        <li>[tribal] Among my people, the young are counted grown when they have brought home five kills of their own.</li>
+        <li>[medieval] The huntsmen let me hold the dogs, but I want to be the one who makes the kill.</li>
+        <li>[industrial] I've practised on targets long enough, and I want to hit something that runs.</li>
+        <li>[spacer] I've never eaten anything I caught myself, and I'd like to before I'm grown.</li>
+      </plain>
+      <warm><li>I want to bring meat home for everyone, the way the hunters do for me.</li></warm>
+      <blunt><li>Going to hunt. Bring meat home.</li></blunt>
+      <cheerful><li>Five kills, and then I get to tell the story of each one at supper.</li></cheerful>
+      <gloomy><li>Somebody has to hunt when the others can't, so I'd better learn.</li></gloomy>
+      <cold><li>Hunting is a skill the colony needs. I'll start learning it now.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I've brought home five kills of my own now, and I can feel the difference in how people look at me.</li>
+        <li>The meat on the table tonight was mine, from start to finish.</li>
+      </plain>
+      <warm><li>I fed everyone tonight with what I hunted, and it felt good.</li></warm>
+      <blunt><li>Five kills. I'm a hunter.</li></blunt>
+      <cheerful><li>I told the story of every one of them at supper, and nobody stopped me.</li></cheerful>
+      <cold><li>I can hunt for the colony now. The goal is met.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+</Defs>
