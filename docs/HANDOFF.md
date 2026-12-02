@@ -1033,6 +1033,26 @@ most sense." So, in this order, three builds at a time:
   character (RSO), content round 10's quests at home and storylines (R10Q), a review of the
   integrations with the player's other mods (RIN), a review of the colony's voice and memory (RVO), a review of the interface, the Almanac and the
   advisor (RUI). Each is merged and released on its own.
+- **Done (2 December 2026, 0.361.0; round 10): content round 10, quests at home and storylines**, in a worktree,
+  merged; `docs/content-round-10-quests.md`, a section at the end of `docs/quests-proposals.md`. Gaps: no quest at home
+  for smithing, building, mining, cooking or cutting; none read the dry months, deep snow or the colony's rock; no
+  storyline about passing on a craft or standing between a person and their own people. Six quests at home
+  (`Missions/R10Q*.cs`, `Workers_MissionR10Q*.cs`): an old fighter's weapon mended at a weapon bench as smithing work;
+  a shelter on their road (a roofed room of six cells, a door, a bed in a 9x9 plot; their surveyor pays in person);
+  a seam in the rock (3 to 12 cells of real ore, their carts take about half); a dish their old one remembers (a fine
+  or lavish dish of their ways from 12 raw food); a firebreak in the dry months (crops, anima trees and the strange
+  tree spared; markings cleared at the end); their road cleared of snow (the snow-clearing area; their trader caravan
+  comes along it). Two storylines (`Storylines/StorylineMaster.cs`, `StorylineDeserter.cs`, `Flows/MasterFlow.cs`,
+  `DeserterFlow.cs`): S13 the master's last work (an old carver at the art bench, the colony's carvers beside them, a
+  real masterwork to keep or send, a test of the pupil's piece, a last visit); S14 the deserter (hand over, hide, or
+  ask for a pardon by the best speaker; a fine; an oath and joining). No fight and no god's doing in either. Every
+  stage has a time or fallback, nothing waits on a pack, colonists act through their work types or `Together.When`.
+  `Tools/impact_audit.py` recognises storyline parts by extension. Not tried in the game: the weapon carried and
+  mended, the shelter recognised, the ore, the dish eaten, the firebreak markings, the snow road and the caravan, the
+  master carving and the card, the searchers' walk-round. Mods that would help (subscribed, not enabled): Tasty Armory
+  - Core (https://steamcommunity.com/sharedfiles/filedetails/?id=3469863391, 1.5 to 1.7) with High Medieval (3480089301)
+  and Steppe Warriors (3472989392) for blades; Vanilla Food Variety Expanded (3334272487, 1.5 to 1.7) for dishes;
+  Medieval Total Rim: Armory (3806247184, 1.6 to 1.7) with its Core (3806242927). Tests: Round10QuestsTests.
 - **Done (2 December 2026, 0.360.0; round 10): a performance review**, in a worktree, merged; `docs/perf-audit.md`
   (with a hand-written block kept between markers), `docs/perf-audit.json` (the top 80, the next run's "Before").
   `Tools/perf_audit.py` taught: more gates (early returns, `Sched.Mod`, one-time passes, drained queues, change tests,

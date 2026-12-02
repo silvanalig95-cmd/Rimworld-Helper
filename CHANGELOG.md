@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Content round 10: quests at home and storylines
+
+*2 December 2026, version 0.361.0*
+
+- Six new quests at home: mend an old fighter's weapon, build a shelter on a neighbour's road, dig out a seam a prospector found in your rock, cook a dish an old one remembers, cut a firebreak in the dry months, clear a road of deep snow.
+- Each quest uses a skill or season the older quests left out, and the colony's people do it as part of their normal work.
+- A new storyline: an old master carver works at your art bench, your carvers learn beside them, and they may come back later.
+- A new storyline: a deserter asks to hide at the colony, and when the searchers come you can hand them over, hide them or ask for a pardon.
+- The seam gives you real ore and the snow road brings a trader caravan when it is cleared.
+
 ## A performance review
 
 *2 December 2026, version 0.360.0*
