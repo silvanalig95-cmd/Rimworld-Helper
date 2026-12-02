@@ -14,6 +14,8 @@ namespace ColonyCouncil
         Camp,
         CouncilDayFirst,
         Health,
+        /// <summary>The links with other mods (Integrations/ModLinks.cs), on the health stories' tick of the hour (Sched.Health).</summary>
+        ModLinks,
         CouncilDaySecond,
         CouncilLife,
         WorldSituations,
@@ -144,6 +146,7 @@ namespace ColonyCouncil
             new PassInfo(Pass.Camp, "CC_Clock_Pass_Camp", nameof(Sched.Camp), H, Sched.Camp),
             new PassInfo(Pass.CouncilDayFirst, "CC_Clock_Pass_CouncilDayFirst", nameof(Sched.CouncilDayFirst), H, Sched.CouncilDayFirst),
             new PassInfo(Pass.Health, "CC_Clock_Pass_Health", nameof(Sched.Health), H, Sched.Health),
+            new PassInfo(Pass.ModLinks, "CC_Clock_Pass_ModLinks", nameof(Sched.Health), H, Sched.Health),
             new PassInfo(Pass.CouncilDaySecond, "CC_Clock_Pass_CouncilDaySecond", nameof(Sched.CouncilDaySecond), H, Sched.CouncilDaySecond),
             new PassInfo(Pass.CouncilLife, "CC_Clock_Pass_CouncilLife", nameof(Sched.CouncilLife), H, Sched.CouncilLife),
             new PassInfo(Pass.WorldSituations, "CC_Clock_Pass_WorldSituations", nameof(Sched.WorldSituations), H, Sched.WorldSituations),

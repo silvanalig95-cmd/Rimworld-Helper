@@ -408,9 +408,10 @@ namespace ColonyCouncil
 
         public override void GameComponentTick()
         {
-            if (homes == null || !homes.Any(h => h != null && (h.camps.Count > 0 || h.holding != null || h.raids.Count > 0))) return;
+            // The tick first: the look over the homes (an enumerator each time) once a cycle, not every tick.
             int now = Now;
             if (!Sched.Every(now, Sched.RareTicks, Sched.RareCamp)) return;
+            if (homes == null || !homes.Any(h => h != null && (h.camps.Count > 0 || h.holding != null || h.raids.Count > 0))) return;
             foreach (var c in All.ToList())
             {
                 try

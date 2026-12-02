@@ -35,40 +35,53 @@ namespace ColonyCouncil
         {
             combined = false;
             var list = instructions.ToList();
-            var ps = original?.GetParameters();
-            int groupArg = ps == null ? -1 : Array.FindIndex(ps, p => typeof(Thought).IsAssignableFrom(p.ParameterType));
-            int pawnArg = ps == null ? -1 : Array.FindIndex(ps, p => p.ParameterType == typeof(Pawn));
-            if (groupArg < 0 || pawnArg < 0) return list;
-            // A static method's arguments start at 0; an instance method's at 1 (this).
-            int offset = original.IsStatic ? 0 : 1;
-            // The game's call (a tip signal), and the text-getter form in case another version uses that one.
-            var swaps = new List<(MethodInfo game, MethodInfo ours)>
-            {
-                (AccessTools.Method(typeof(TooltipHandler), nameof(TooltipHandler.TipRegion), new[] { typeof(Rect), typeof(TipSignal) }),
-                    AccessTools.Method(typeof(Patch_NeedsTabMoodHints), nameof(TipRegion))),
-                (AccessTools.Method(typeof(TooltipHandler), nameof(TooltipHandler.TipRegion), new[] { typeof(Rect), typeof(Func<string>), typeof(int) }),
-                    AccessTools.Method(typeof(Patch_NeedsTabMoodHints), nameof(TipRegionGetter)))
-            };
-            swaps.RemoveAll(s => s.game == null || s.ours == null);
             var result = new List<CodeInstruction>(list.Count + 4);
-            foreach (var ci in list)
+            try
             {
-                var swap = swaps.FirstOrDefault(s => ci.Calls(s.game));
-                if (swap.game != null)
+                var ps = original?.GetParameters();
+                int groupArg = ps == null ? -1 : Array.FindIndex(ps, p => typeof(Thought).IsAssignableFrom(p.ParameterType));
+                int pawnArg = ps == null ? -1 : Array.FindIndex(ps, p => p.ParameterType == typeof(Pawn));
+                if (groupArg >= 0 && pawnArg >= 0)
                 {
-                    // On the stack: the game's arguments. Add the mood and the colonist, and call ours instead.
-                    var loadGroup = CodeInstruction.LoadArgument(groupArg + offset);
-                    ci.MoveLabelsTo(loadGroup);
-                    ci.MoveBlocksTo(loadGroup);
-                    result.Add(loadGroup);
-                    result.Add(CodeInstruction.LoadArgument(pawnArg + offset));
-                    result.Add(new CodeInstruction(System.Reflection.Emit.OpCodes.Call, swap.ours));
-                    combined = true;
-                    continue;
+                    // A static method's arguments start at 0; an instance method's at 1 (this).
+                    int offset = original.IsStatic ? 0 : 1;
+                    // The game's call (a tip signal), and the text-getter form in case another version uses that one.
+                    var swaps = new List<(MethodInfo game, MethodInfo ours)>
+                    {
+                        (AccessTools.Method(typeof(TooltipHandler), nameof(TooltipHandler.TipRegion), new[] { typeof(Rect), typeof(TipSignal) }),
+                            AccessTools.Method(typeof(Patch_NeedsTabMoodHints), nameof(TipRegion))),
+                        (AccessTools.Method(typeof(TooltipHandler), nameof(TooltipHandler.TipRegion), new[] { typeof(Rect), typeof(Func<string>), typeof(int) }),
+                            AccessTools.Method(typeof(Patch_NeedsTabMoodHints), nameof(TipRegionGetter)))
+                    };
+                    swaps.RemoveAll(s => s.game == null || s.ours == null);
+                    foreach (var ci in list)
+                    {
+                        var swap = swaps.FirstOrDefault(s => ci.Calls(s.game));
+                        if (swap.game != null)
+                        {
+                            // On the stack: the game's arguments. Add the mood and the colonist, and call ours instead. The
+                            // game's own instruction keeps its labels, so the list is as it was should anything fail.
+                            var loadGroup = CodeInstruction.LoadArgument(groupArg + offset);
+                            loadGroup.labels.AddRange(ci.labels);
+                            loadGroup.blocks.AddRange(ci.blocks);
+                            result.Add(loadGroup);
+                            result.Add(CodeInstruction.LoadArgument(pawnArg + offset));
+                            result.Add(new CodeInstruction(System.Reflection.Emit.OpCodes.Call, swap.ours));
+                            combined = true;
+                            continue;
+                        }
+                        result.Add(ci);
+                    }
                 }
-                result.Add(ci);
             }
-            return result;
+            catch (Exception e)
+            {
+                combined = false;
+                CouncilLog.ErrorOnce("needs tab hint: the game's tooltip", e);
+            }
+            RimfolkPatches.Transpiled(nameof(Patch_NeedsTabMoodHints), combined,
+                "The game's Needs tab builds a mood's tooltip differently in this version, so Rimfolk's lines show in a box of their own under the mouse.", true);
+            return combined ? result : list;
         }
 
         /// <summary>The text-getter form of the game's call, sent the same way.</summary>

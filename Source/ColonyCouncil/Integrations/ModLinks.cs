@@ -199,9 +199,6 @@ namespace ColonyCouncil
         /// <summary>What each colonist has had from the links today (not saved: a reload forgets at most a few points).</summary>
         private readonly Dictionary<int, (int day, float water, float spent)> today = new Dictionary<int, (int, float, float)>();
 
-        /// <summary>The hour's tick within each hour, away from the round number most of Rimfolk's hourly work uses.</summary>
-        private const int Offset = 917;
-
         public ModLinksTracker(Game game)
         {
         }
@@ -216,10 +213,13 @@ namespace ColonyCouncil
         public override void GameComponentTick()
         {
             int now = Find.TickManager.TicksGame;
-            if (now % GenDate.TicksPerHour != Offset) return;
+            // On the health stories' tick of the hour (Sched.Health): recovery's comforts beside the colony's cases, a pass
+            // of its own on Rimfolk's clock.
+            if (!Sched.Hourly(now, Sched.Health)) return;
             try
             {
                 if (!ModLinks.Any) return;
+                using var clock = PassClock.Time(Pass.ModLinks);
                 Hourly(now);
             }
             catch (Exception e)

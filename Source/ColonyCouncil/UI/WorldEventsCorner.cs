@@ -42,8 +42,9 @@ namespace ColonyCouncil
         {
             get
             {
+                // A hook into the game's own letters: off with the deeper game hooks too, the letters where the game puts them.
                 var s = ColonyCouncilMod.Settings;
-                return s != null && s.worldSituations && s.worldEventsCorner && WorldSituations.Instance != null;
+                return s != null && s.worldSituations && s.worldEventsCorner && RimfolkPatches.On && WorldSituations.Instance != null;
             }
         }
 

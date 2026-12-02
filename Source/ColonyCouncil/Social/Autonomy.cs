@@ -47,7 +47,7 @@ namespace ColonyCouncil
                     }
                     catch (Exception e)
                     {
-                        CouncilLog.ErrorOnce("autonomy " + p.LabelShort, e);
+                        CouncilLog.ErrorOnce("autonomy: a colonist", e, p.LabelShort);
                     }
                 }
             }

@@ -20,6 +20,9 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => TargetMethod() != null;
 
+        /// <summary>Without the mod it stands down; with it and the method not found, the self-check lists it as failed.</summary>
+        public static string StandsDownWhy() => PeoplesMagic.Loaded ? "" : "A RimWorld of Magic isn't loaded";
+
         public static MethodBase TargetMethod()
         {
             var t = AccessTools.TypeByName("TorannMagic.TM_Calc");
@@ -48,6 +51,8 @@ namespace ColonyCouncil
     public static class Patch_PeoplesMagicKeptOutCheck
     {
         public static bool Prepare() => TargetMethods().Any();
+
+        public static string StandsDownWhy() => PeoplesMagic.Loaded ? "" : "A RimWorld of Magic isn't loaded";
 
         public static IEnumerable<MethodBase> TargetMethods()
         {

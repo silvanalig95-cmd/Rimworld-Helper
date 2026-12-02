@@ -115,23 +115,34 @@ namespace ColonyCouncil
 
         private static void Hooks(Part part)
         {
-            var applied = RimfolkPatches.Applied;
-            var failed = RimfolkPatches.Failed;
-            if (RimfolkPatches.NotStarted != null || applied.Count + failed.Count == 0)
+            // A hook whose transpiler found nothing to change since it was applied (another mod patched the same method
+            // later, and Harmony ran it again) is counted with those that didn't apply; one with a fallback works another way.
+            var unmatched = RimfolkPatches.Unmatched;
+            var applied = RimfolkPatches.Applied.Where(n => !unmatched.ContainsKey(n)).ToList();
+            var otherWay = RimfolkPatches.Applied.Where(n => unmatched.TryGetValue(n, out var m) && m.fallback).ToList();
+            var failed = RimfolkPatches.Failed.Concat(RimfolkPatches.Applied.Where(n => unmatched.TryGetValue(n, out var m) && !m.fallback)).ToList();
+            if (RimfolkPatches.NotStarted != null || applied.Count + otherWay.Count + failed.Count == 0)
             {
                 part.color = UiKit.Bad;
                 part.Add("None were applied: " + (RimfolkPatches.NotStarted ?? "is Harmony loaded before Rimfolk?"), UiKit.Bad);
                 return;
             }
-            part.Add(applied.Count + " applied, " + failed.Count + " didn't.", failed.Count > 0 ? UiKit.Warn : UiKit.Good);
-            if (failed.Count > 0) part.color = UiKit.Warn;
+            part.Add(applied.Count + " applied, " + (otherWay.Count > 0 ? otherWay.Count + " working another way, " : "") + failed.Count + " didn't.",
+                failed.Count > 0 || otherWay.Count > 0 ? UiKit.Warn : UiKit.Good);
+            if (failed.Count > 0 || otherWay.Count > 0) part.color = UiKit.Warn;
             if (!RimfolkPatches.On)
             {
                 part.color = UiKit.Warn;
                 part.Add("The \"deeper game hooks\" setting is off: they're in place but do nothing.", UiKit.Warn);
             }
             foreach (var name in failed)
-                part.Add("Didn't apply: " + name + Target(name) + ". " + (RimfolkPatches.FailedWhy.TryGetValue(name, out var why) ? why : ""), UiKit.Bad);
+            {
+                string why = RimfolkPatches.FailedWhy.TryGetValue(name, out var w) ? w
+                    : unmatched.TryGetValue(name, out var m) ? "the game's code inside the method isn't the one it expects: " + m.why : "";
+                part.Add("Didn't apply: " + name + Target(name) + ". " + why, UiKit.Bad);
+            }
+            foreach (var name in otherWay)
+                part.Add("Working another way: " + name + Target(name) + ". " + unmatched[name].why, UiKit.Warn);
             foreach (var g in RimfolkPatches.StoodDown.GroupBy(kv => kv.Value))
                 part.Add("Standing down on purpose (" + g.Key + "): " + string.Join(", ", g.Select(kv => kv.Key)) + ".", UiKit.Faint);
             part.Add("Applied: " + string.Join(", ", applied.Select(n => n + Target(n))) + ".", UiKit.Faint);

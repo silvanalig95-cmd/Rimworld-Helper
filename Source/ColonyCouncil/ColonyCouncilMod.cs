@@ -61,6 +61,15 @@ namespace ColonyCouncil
             Log.ErrorOnce("[Rimfolk] " + context + ": " + e, ("ColonyCouncil" + context).GetHashCode());
         }
 
+        /// <summary>
+        /// Once for <paramref name="context"/>, whoever or whatever it failed for: <paramref name="about"/> (a colonist's name,
+        /// a thing) is told in the first message but kept out of the key, so the same fault isn't logged again for each one.
+        /// </summary>
+        public static void ErrorOnce(string context, Exception e, string about)
+        {
+            Log.ErrorOnce("[Rimfolk] " + context + " (first seen with " + (about ?? "?") + "): " + e, ("ColonyCouncil" + context).GetHashCode());
+        }
+
         public static void WarnOnce(string text)
         {
             Log.WarningOnce("[Rimfolk] " + text, ("ColonyCouncilW" + text).GetHashCode());

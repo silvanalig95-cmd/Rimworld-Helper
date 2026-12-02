@@ -48,6 +48,7 @@
   <CC_Clock_Pass_Camp>A camp's hour, and whether one comes</CC_Clock_Pass_Camp>
   <CC_Clock_Pass_CouncilDayFirst>Council's day, first half</CC_Clock_Pass_CouncilDayFirst>
   <CC_Clock_Pass_Health>Health stories, the colony's part</CC_Clock_Pass_Health>
+  <CC_Clock_Pass_ModLinks>Links with other mods: water and mending</CC_Clock_Pass_ModLinks>
   <CC_Clock_Pass_CouncilDaySecond>Council's day, second half</CC_Clock_Pass_CouncilDaySecond>
   <CC_Clock_Pass_CouncilLife>Council: ambitions, personal touches, dilemmas, annals, dreams, quirks</CC_Clock_Pass_CouncilLife>
   <CC_Clock_Pass_WorldSituations>World situations</CC_Clock_Pass_WorldSituations>

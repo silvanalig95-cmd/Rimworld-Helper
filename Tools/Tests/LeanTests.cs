@@ -50,6 +50,30 @@ public static class LeanTests
         C(othersRare.Count(o => o == Sched.RareGuestHelp) == 1 && Sched.RareGuestHelp != Sched.RareTriage
           && hourly.All(h => h % Sched.RareTicks != Sched.RareGuestHelp) && Sched.RareGuestHelp < Sched.RareTicks, "guests helping out's pass has a tick of the cycle of its own");
         foreach (int o in Sched.RareOffsets) C(o >= 0 && o < Sched.RareTicks, $"250-tick offset {o} is inside the cycle");
+
+        // Every slot read from Sched itself, not from the lists above (which a new slot can miss, as the god's presence's
+        // did): each 250-tick slot inside the cycle, on a tick of its own but for the one share Sched documents (the welcome
+        // letter and the answers playing out, both a check that does nothing most of the time; DESIGN.md's tick 113), and
+        // off every hourly pass's tick of the cycle but the hourly passes that ride inside their own system's slot.
+        var constants = typeof(Sched).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
+            .Where(f => f.IsLiteral && f.FieldType == typeof(int)).ToDictionary(f => f.Name, f => (int)f.GetRawConstantValue()!);
+        var rareSlots = constants.Where(kv => kv.Key.StartsWith("Rare") && kv.Key != nameof(Sched.RareTicks)).ToList();
+        C(rareSlots.Count >= Sched.RareOffsets.Length + 15, $"every 250-tick slot read from Sched ({rareSlots.Count})");
+        var mayShare = new HashSet<string> { nameof(Sched.RareWelcome), nameof(Sched.RarePlayOut) };
+        foreach (var g in rareSlots.GroupBy(kv => kv.Value).Where(g => g.Count() > 1))
+            C(g.All(kv => mayShare.Contains(kv.Key)), $"the 250-tick slots {string.Join(", ", g.Select(kv => kv.Key))} share tick {g.Key} only as Sched documents");
+        foreach (var (name, o) in rareSlots.Select(kv => (kv.Key, kv.Value)))
+        {
+            C(o >= 0 && o < Sched.RareTicks, $"Sched.{name} ({o}) is inside the cycle");
+            C(hourly.All(h => h % Sched.RareTicks != o || Sched.HourlyInsideRare.Contains(h)), $"Sched.{name} ({o}) misses every hourly pass's tick of the cycle");
+            C(!Sched.HourlyOnCycle.Contains(o), $"Sched.{name} ({o}) misses the hourly passes on the hour's first stretch");
+        }
+        foreach (int h in Sched.HourlyInsideRare)
+            C(rareSlots.Count(kv => kv.Value == h % Sched.RareTicks) == 1, $"the hourly pass at {h} rides inside one 250-tick slot only");
+        // Every other slot is an hourly one, listed with the hour's passes; the rhythms and the daily ticks apart.
+        var rhythms = new HashSet<string> { nameof(Sched.HourTicks), nameof(Sched.DayTicks), nameof(Sched.RareTicks), nameof(Sched.Slices), nameof(Sched.PeopleLogPeriod), nameof(Sched.PeopleLog) };
+        foreach (var kv in constants.Where(kv => !kv.Key.StartsWith("Rare") && !kv.Key.StartsWith("Daily") && !rhythms.Contains(kv.Key)))
+            C(hourly.Contains(kv.Value) || Sched.HourlyOnCycle.Contains(kv.Value), $"Sched.{kv.Key} is listed with the hourly passes");
         // The people log every 1000 ticks lands on five different ticks of the hour over five hours.
         for (int h = 0; h < 5; h++)
         for (int tick = h * Sched.HourTicks; tick < (h + 1) * Sched.HourTicks; tick++)

@@ -66,7 +66,7 @@ namespace ColonyCouncil
                 }
                 catch (Exception e)
                 {
-                    CouncilLog.ErrorOnce("harm six: the hour of " + p.LabelShort, e);
+                    CouncilLog.ErrorOnce("harm six: a colonist's hour", e, p.LabelShort);
                 }
             }
             slice.Clear();

@@ -18,13 +18,15 @@ namespace ColonyCouncil
     /// camped at the home warns of it the same way, once a stay (Peoples/Events8/LandingParty.cs). The Conclave's watch on the sky (Patch_GlassHold) holds
     /// only the sky's conditions, so the two never hold the same incident. Before any of that, while a warden of the quiet's word on the
     /// void's next threat holds for the home (Peoples/Events9/VoidListens.cs), one of the void's threats the storyteller sends there takes
-    /// the form the warden named, when that one can come (nothing is added).
+    /// the form the warden named, when that one can come (nothing is added). A raid another hook already held (the dealings'
+    /// watchtower or pen friend, a banner hired) is left to it, so it is never put in the queue twice.
     /// </summary>
     [HarmonyPatch(typeof(Storyteller), nameof(Storyteller.TryFire))]
     public static class Patch_LineMastWarns
     {
-        public static bool Prefix(FiringIncident fi, bool queued, ref bool __result)
+        public static bool Prefix(FiringIncident fi, bool queued, ref bool __result, bool __runOriginal)
         {
+            if (!__runOriginal) return false;
             // A warden of the quiet's word on the void's next threat (Peoples/Events9/VoidListens.cs): the storyteller's own takes that form.
             if (!queued && RimfolkPatches.On && fi?.def != null)
             {

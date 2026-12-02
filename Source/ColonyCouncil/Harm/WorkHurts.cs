@@ -81,7 +81,7 @@ namespace ColonyCouncil
                 }
                 catch (Exception e)
                 {
-                    CouncilLog.ErrorOnce("harm: the work of " + p.LabelShort, e);
+                    CouncilLog.ErrorOnce("harm: a colonist's work", e, p.LabelShort);
                 }
             }
             slice.Clear();

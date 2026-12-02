@@ -179,8 +179,11 @@ namespace ColonyCouncil
 
         internal static int MedicineOf(Pawn p) => p?.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0;
 
-        /// <summary>A Hospitality guest of another people tending the colony's (the tending rules by skill apply).</summary>
-        internal static bool MinorDoctor(Pawn p) => p != null && p.Faction != null && !p.Faction.IsPlayer && Strangers.IsHospitalityGuest(p);
+        /// <summary>
+        /// A Hospitality guest of another people tending the colony's (the tending rules by skill apply), while guests help
+        /// out: off with both of its settings or the deeper game hooks, when the guest tends as Hospitality has them.
+        /// </summary>
+        internal static bool MinorDoctor(Pawn p) => p != null && p.Faction != null && !p.Faction.IsPlayer && Any && Strangers.IsHospitalityGuest(p);
 
         /// <summary>Whether the patient has minor and serious conditions to tend now (Health/MedicineChoiceMath.Judge).</summary>
         internal static void Tendable(Pawn patient, out bool minor, out bool serious)

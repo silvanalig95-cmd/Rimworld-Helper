@@ -90,13 +90,15 @@ namespace ColonyCouncil
     /// A raid the storyteller sends to a home that a watchtower built together or a pen friend can see coming (not a
     /// quest's, not one coming back out of the game's queue) goes into the game's incident queue a few hours on, and the
     /// word comes now (DealingWarnings.Warn); the storyteller doesn't fire it now. While the colony's relay mast sings, its
-    /// own warning has the raid instead (Peoples/PeoplesFPatches.cs).
+    /// own warning has the raid instead (Peoples/PeoplesFPatches.cs). A raid another hook already held (a banner hired, a
+    /// landing party's watch) is left to it, so it is never put in the queue twice.
     /// </summary>
     [HarmonyPatch(typeof(Storyteller), nameof(Storyteller.TryFire))]
     public static class Patch_DealingWarns
     {
-        public static bool Prefix(FiringIncident fi, bool queued, ref bool __result)
+        public static bool Prefix(FiringIncident fi, bool queued, ref bool __result, bool __runOriginal)
         {
+            if (!__runOriginal) return false;
             if (queued || !RimfolkPatches.On || fi?.def == null || !(fi.def.Worker is IncidentWorker_RaidEnemy)) return true;
             try
             {

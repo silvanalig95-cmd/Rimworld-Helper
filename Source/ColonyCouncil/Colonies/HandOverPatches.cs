@@ -18,9 +18,17 @@ namespace ColonyCouncil
         public static void Postfix(Settlement __instance, ref IEnumerable<Gizmo> __result)
         {
             if (!RimfolkPatches.On || !HandOvers.On || __instance == null || __instance.Faction != Faction.OfPlayer || !__instance.HasMap) return;
-            var map = __instance.Map;
-            if (!Homes.IsHome(map) || HandOvers.At(map) != null) return;
-            __result = __result.Concat(new[] { Button(map) });
+            try
+            {
+                var map = __instance.Map;
+                if (!Homes.IsHome(map) || HandOvers.At(map) != null) return;
+                __result = __result.Concat(new[] { Button(map) });
+            }
+            catch (Exception e)
+            {
+                // Asked each frame while the settlement is selected: said once, and the game's own buttons stay.
+                CouncilLog.ErrorOnce("hand-over: the settlement's button", e);
+            }
         }
 
         private static Gizmo Button(Map map)

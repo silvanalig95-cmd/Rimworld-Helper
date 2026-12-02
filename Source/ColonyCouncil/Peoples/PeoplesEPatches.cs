@@ -12,13 +12,15 @@ namespace ColonyCouncil
     /// <summary>
     /// A condition of the sky the storyteller sends (not a quest's, not one coming back out of the game's own queue) goes
     /// into the game's incident queue a day on while the Conclave watches that home's sky (GlassWatch.Hold), so the
-    /// warning comes first; the storyteller doesn't fire it now.
+    /// warning comes first; the storyteller doesn't fire it now. One another hook already held is left to it, so it is never
+    /// put in the queue twice.
     /// </summary>
     [HarmonyPatch(typeof(Storyteller), nameof(Storyteller.TryFire))]
     public static class Patch_GlassHold
     {
-        public static bool Prefix(FiringIncident fi, bool queued, ref bool __result)
+        public static bool Prefix(FiringIncident fi, bool queued, ref bool __result, bool __runOriginal)
         {
+            if (!__runOriginal) return false;
             if (queued || !RimfolkPatches.On || fi?.def == null || !PeoplesEMath.Foreseen(fi.def.defName)) return true;
             try
             {
