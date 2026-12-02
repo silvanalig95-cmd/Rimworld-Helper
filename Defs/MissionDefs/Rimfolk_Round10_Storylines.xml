@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Content round 10, two storylines (docs/content-round-10-quests.md): S13, the master's last work
+       (Source/ColonyCouncil/Storylines/StorylineMaster.cs, the rules in Storylines/Flows/MasterFlow.cs), and S14, the deserter
+       (StorylineDeserter.cs, Flows/DeserterFlow.cs). The storylines' own words are in Defs/StorylineDefs/Rimfolk_Round10_Storylines.xml.
+
+       The master's last work: {FACTION} the master's people, {PLACE} their town, {GIVER} the old master, {KIND} what the master
+       carves in (wood, stone, steel), {NAME} the colony's carver who worked longest beside the master, {SILVER} what is paid
+       for that carver's piece, {COUNT} (on the card) the hours the colony's carvers worked beside the master, {ITEM} the
+       carver (in endings). Lines tagged [kept] or [sent] follow the card's answer, [fine] or [good] the carver's piece,
+       [noMaster] the master too old to travel, [shown] the master's evening with the carver.
+
+       The deserter: {FACTION} the people they left, {PLACE} their town, {GIVER} the deserter, {RIVAL} the searchers' officer,
+       {KIND} their fighting force (a war band, a lord's host, a regiment, a legion), {SILVER} what the officer pays for them
+       (then the fine), {COUNT} (on the card) the same. Lines tagged [unseen] are for a stay no searchers came to, [nospeaker]
+       for a pardon nobody of the colony went to ask, [pardoned] or [paid] for the way back to the colony. -->
+
+  <!-- ===================== S13, part 1: the master's stay ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Storyline_R10QMasterStay</defName>
+    <label>an old master carver</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10QMasterStay</workerClass>
+    <baseChance>0.4</baseChance>
+    <minRefireDays>60</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>{GIVER}'s last work</li>
+        </titles>
+        <texts>
+          <li>[their:tribal] {GIVER}, an old woodcarver of {FACTION}, has carved for more than fifty years and has one more large piece in mind. {GIVER} has heard of the colony's art bench and asks to stay a few days and carve it there, with the colony's carvers working alongside if they like.</li>
+          <li>[their:medieval] {GIVER}, an old master mason of {FACTION}, wants to cut one last large piece in {KIND} while {GIVER} still can. {GIVER} asks to stay a few days at the colony and work at its art bench, with the colony's carvers alongside if they like.</li>
+          <li>[their:hightech,!their:empire] {GIVER}, an old sculptor of {FACTION}, works in {KIND} and has one last large piece in mind. {GIVER} asks to stay a few days at the colony and work at its art bench, with the colony's carvers alongside if they like.</li>
+          <li>[their:empire] {GIVER}, an old sculptor who has made statues for {FACTION}'s halls for most of a long life, wants to make one last large piece away from the court. {GIVER} asks to stay a few days at the colony and work at its art bench, with the colony's carvers alongside if they like.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Welcome {GIVER}</label>
+            <outcome>{GIVER} will come to the colony soon.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{GIVER} will find another bench.</outcome>
+          </li>
+        </options>
+        <lines>
+          <li>[carving] I will start with the rough shape, so watch how I hold the chisel.</li>
+          <li>[taught] You learn fast, so keep at it after I am gone.</li>
+          <li>[watched] Thank you for the bench and for the company.</li>
+          <li>[alone] Thank you for the bench, it was good to work here.</li>
+        </lines>
+      </li>
+      <li Class="ColonyCouncil.StorylinePart">
+        <story>master</story>
+        <part>stay</part>
+        <start>true</start>
+        <terms>
+          <li>{GIVER} comes soon after the colony agrees and stays for about {DAYS} as the colony's guest: give {GIVER} meals and a bed. Each day from eight in the morning {GIVER} carves at the colony's art bench for a few hours, and the colony's carvers may work alongside then, as part of their art work, and learn from it. At the end {GIVER} leaves the finished piece, and the colony decides whether to keep it or send it to {FACTION}'s hall.\n\nIf {GIVER} is harmed while here, {FACTION} will hold it against the colony.</li>
+        </terms>
+        <accepted>
+          <li>{GIVER} of {FACTION} is on the way to the colony.</li>
+        </accepted>
+        <notes>
+          <li>[came] {GIVER} of {FACTION} has arrived and will carve at the colony's art bench each morning. Give {GIVER} meals and a bed.</li>
+        </notes>
+        <endTitles>
+          <li>[taught] {GIVER} taught the colony's carvers</li>
+          <li>[watched] {GIVER}'s stay</li>
+          <li>[alone] {GIVER}'s stay</li>
+          <li>[harmed] {GIVER} was harmed</li>
+        </endTitles>
+        <ends>
+          <li>[taught,kept] {GIVER} has finished the piece and gone home. {NAME} and the colony's other carvers worked alongside for many hours and learned a good deal, and the piece stays at the colony.</li>
+          <li>[taught,sent] {GIVER} has finished the piece and gone home. {NAME} and the colony's other carvers worked alongside for many hours and learned a good deal, and the piece is going to {FACTION}'s hall.</li>
+          <li>[watched,kept] {GIVER} has finished the piece and gone home. The colony's carvers worked alongside for a few hours, and the piece stays at the colony.</li>
+          <li>[watched,sent] {GIVER} has finished the piece and gone home. The colony's carvers worked alongside for a few hours, and the piece is going to {FACTION}'s hall.</li>
+          <li>[alone,kept] {GIVER} has finished the piece and gone home. Nobody of the colony had time to work alongside, and the piece stays at the colony.</li>
+          <li>[alone,sent] {GIVER} has finished the piece and gone home. Nobody of the colony had time to work alongside, and the piece is going to {FACTION}'s hall.</li>
+          <li>[harmed] {GIVER} was harmed while staying at the colony. {FACTION} hold it against the colony.</li>
+        </ends>
+        <good><li>taught</li></good>
+        <bad><li>harmed</li></bad>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- The master's piece: kept at the colony, or sent to their people's hall. -->
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R10Q_MasterGift</defName>
+    <label>the master's piece</label>
+    <workerClass>ColonyCouncil.HappeningWorker_StorylineCard</workerClass>
+    <baseChance>0</baseChance>
+    <minRefireDays>0</minRefireDays>
+    <earliestDay>0</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>1</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>{GIVER}'s piece</li>
+        </titles>
+        <texts>
+          <li>{GIVER} has finished the piece at the colony's art bench, after the colony's carvers worked alongside for about {COUNT} hours in all, and asks what should become of it.\n\nThe colony can keep it. Or it can send it to {FACTION}'s hall at {PLACE}, where their people would see it every day: their people come for it, and {FACTION} would think better of the colony.</li>
+        </texts>
+        <defaultOption>0</defaultOption>
+        <options>
+          <li>
+            <label>Keep it at the colony</label>
+            <outcome>The piece stays at the colony.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_StorylineChoice">
+                <choice>keep</choice>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <label>Send it to {FACTION}'s hall</label>
+            <outcome>{FACTION}'s people will come for the piece.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_StorylineChoice">
+                <choice>send</choice>
+              </li>
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.StorylineCard">
+        <story>master</story>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== S13, part 2: a piece by the colony's carver ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Storyline_R10QMasterTest</defName>
+    <label>a piece for the master</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10QMasterTest</workerClass>
+    <baseChance>0</baseChance>
+    <minRefireDays>0</minRefireDays>
+    <earliestDay>0</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>A piece by {NAME}</li>
+        </titles>
+        <texts>
+          <li>Some days ago {GIVER} carved a piece at the colony's art bench, and {NAME} worked alongside for longer than anyone. Now {GIVER} sends word from {PLACE}, asking to see a piece of {NAME}'s own.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Agree</label>
+            <outcome>{FACTION} will send for the piece when it is ready.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{GIVER} will not ask again.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.StorylinePart">
+        <story>master</story>
+        <part>test</part>
+        <terms>
+          <li>Within {DAYS}, have a work of art made by {NAME}, good or better, packed up and not forbidden somewhere on the colony's land; one {NAME} made before counts too. {FACTION}'s people come for it and pay its worth, and a quarter more for an excellent piece.\n\nIf there is none in time, {GIVER} will not ask again.</li>
+        </terms>
+        <accepted>
+          <li>{FACTION} will send for a piece of {NAME}'s when there is one good enough.</li>
+        </accepted>
+        <notes>
+          <li>[ready] {FACTION}'s people are coming for {NAME}'s piece, with {SILVER} silver for it.</li>
+        </notes>
+        <endTitles>
+          <li>[fine] {GIVER} praised {NAME}'s piece</li>
+          <li>[good] {GIVER} saw {NAME}'s piece</li>
+          <li>[none] No piece for {GIVER}</li>
+        </endTitles>
+        <ends>
+          <li>[fine] {FACTION}'s people took {ITEM}'s piece to {GIVER} and paid {SILVER} silver for it. {GIVER} sent word that it is very fine work.</li>
+          <li>[good] {FACTION}'s people took {ITEM}'s piece to {GIVER} and paid {SILVER} silver for it. {GIVER} sent word that it is good work.</li>
+          <li>[none] {NAME} made no piece good enough in time, and {GIVER} will not ask again.</li>
+        </ends>
+        <good><li>fine</li><li>good</li></good>
+        <bad><li>none</li></bad>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== S13, part 3: the master's last visit ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Storyline_R10QMasterLegacy</defName>
+    <label>the master's last visit</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10QMasterLegacy</workerClass>
+    <baseChance>0</baseChance>
+    <minRefireDays>0</minRefireDays>
+    <earliestDay>0</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>{GIVER} comes once more</li>
+        </titles>
+        <texts>
+          <li>[!noMaster] Last season {NAME} made a piece for {GIVER} to see. {GIVER} is too old to carve now and has put the chisel down for good, and asks to come to the colony once more with someone of {FACTION}, bringing a last small piece for the colony and spending an evening with its carvers.</li>
+          <li>[noMaster] Last season {NAME} made a piece for {GIVER} to see. {GIVER} is too old to carve or travel now, and {FACTION}'s people ask to bring {GIVER}'s last small piece to the colony and spend an evening with its carvers.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Welcome them</label>
+            <outcome>They will come to the colony soon.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will keep the piece in their own hall.</outcome>
+          </li>
+        </options>
+        <lines>
+          <li>[heir] Keep carving, and you will be better than I ever was.</li>
+          <li>[remembered] Thank you for having us one more time.</li>
+          <li>[shown] Hold it like this, and take off less than you think you need.</li>
+        </lines>
+      </li>
+      <li Class="ColonyCouncil.StorylinePart">
+        <story>master</story>
+        <part>legacy</part>
+        <terms>
+          <li>[!fine] They come soon after the colony agrees and stay the evening and the night as the colony's guests: give them meals and beds. They bring the piece and give it to the colony.\n\nIf the colony declines, {FACTION} will think less of it.</li>
+          <li>[fine,!noMaster] They come soon after the colony agrees and stay the evening and the night as the colony's guests: give them meals and beds. They bring the piece and give it to the colony, and if {GIVER} and {NAME} sit together that evening, {GIVER} will show {NAME} the last things {GIVER} has to teach.\n\nIf the colony declines, {FACTION} will think less of it.</li>
+          <li>[fine,noMaster] They come soon after the colony agrees and stay the evening and the night as the colony's guests: give them meals and beds. They bring the piece and give it to the colony.\n\nIf the colony declines, {FACTION} will think less of it.</li>
+        </terms>
+        <accepted>
+          <li>{FACTION}'s people are on the way to the colony with {GIVER}'s last piece.</li>
+        </accepted>
+        <notes>
+          <li>[came,!noMaster] {GIVER} and {FACTION}'s people have arrived with the piece. Give them meals and beds for the night.</li>
+          <li>[came,noMaster] {FACTION}'s people have arrived with {GIVER}'s last piece. Give them meals and beds for the night.</li>
+        </notes>
+        <endTitles>
+          <li>[heir] {GIVER}'s last piece</li>
+          <li>[remembered] {GIVER}'s last piece</li>
+        </endTitles>
+        <ends>
+          <li>[heir,shown] {GIVER} has gone home after an evening with the colony's carvers, leaving a last small piece with the colony. {GIVER} sat with {ITEM} for a long time that evening and showed {ITEM} the last things {GIVER} had to teach.</li>
+          <li>[heir,!shown] {GIVER} has gone home after an evening at the colony, leaving a last small piece with it.</li>
+          <li>[remembered] {FACTION}'s people have gone home after an evening at the colony, leaving {GIVER}'s last small piece with it.</li>
+        </ends>
+        <good><li>heir</li><li>remembered</li></good>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== S14, part 1: the deserter's stay ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Storyline_R10QDeserterHide</defName>
+    <label>a deserter asks to stay</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10QDeserterHide</workerClass>
+    <baseChance>0.4</baseChance>
+    <minRefireDays>60</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>1</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>A deserter from {FACTION}</li>
+        </titles>
+        <texts>
+          <li>[their:tribal] {GIVER} has left {FACTION}'s {KIND} and does not want to go back to the fighting. {FACTION}'s hunters are looking for {GIVER}, who asks to stay at the colony a few days until they stop looking.</li>
+          <li>[their:medieval] {GIVER}, a soldier of {FACTION}'s {KIND}, walked away from the camp three nights ago and asks to stay at the colony a few days until the searchers stop looking.</li>
+          <li>[their:hightech,!their:empire] {GIVER} has deserted from {FACTION}'s {KIND}, and asks to stay at the colony for a few days until the search dies down.</li>
+          <li>[their:empire] {GIVER}, a legionary of {FACTION}, has left the Empire's service without leave. The legion's officers are looking for {GIVER}, who asks to stay at the colony a few days until they stop.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Let {GIVER} stay</label>
+            <outcome>{GIVER} will come to the colony.</outcome>
+          </li>
+          <li>
+            <label>Turn {GIVER} away</label>
+            <outcome>{GIVER} will try somewhere else.</outcome>
+          </li>
+        </options>
+        <lines>
+          <li>[look] We will have a look round all the same.</li>
+          <li>[handed] Thank you, this is the right thing for everyone.</li>
+          <li>[found] There you are, and you are coming home with us.</li>
+          <li>[notfound] Nobody here, it seems, so we will try elsewhere.</li>
+          <li>[plea] {GIVER} has done no harm here, so I ask you to let {GIVER} go.</li>
+          <li>[granted] Very well, {GIVER} may go free.</li>
+          <li>[refused] I am sorry, but {GIVER} must come home with us.</li>
+          <li>[goinghidden] Thank you for keeping me safe.</li>
+          <li>[goingpardoned] Thank you for speaking for me.</li>
+        </lines>
+      </li>
+      <li Class="ColonyCouncil.StorylinePart">
+        <story>deserter</story>
+        <part>hide</part>
+        <start>true</start>
+        <terms>
+          <li>{GIVER} comes soon after the colony agrees and stays for about {DAYS} as the colony's guest: give {GIVER} meals and a bed. {FACTION}'s searchers will very likely come to the gate while {GIVER} is here. The colony can then hand {GIVER} over (they pay {SILVER} silver for it), tell them nobody is here (they look round, and may find {GIVER} all the same), or send its best speaker to ask them to pardon {GIVER}.\n\nIf {GIVER} is harmed while here, {FACTION} will hold it against the colony.</li>
+        </terms>
+        <accepted>
+          <li>{GIVER} is on the way to the colony.</li>
+        </accepted>
+        <notes>
+          <li>[came] {GIVER} has arrived. Give {GIVER} meals and a bed.</li>
+          <li>[searchers] {FACTION}'s searchers have come to the colony's gate.</li>
+          <li>[pardoned] The searchers have pardoned {GIVER} and gone home.</li>
+        </notes>
+        <endTitles>
+          <li>[handed] {GIVER} handed over</li>
+          <li>[found] {GIVER} found</li>
+          <li>[refused] No pardon for {GIVER}</li>
+          <li>[hidden] {GIVER} has gone on</li>
+          <li>[pardoned] {GIVER} pardoned</li>
+          <li>[harmed] {GIVER} was harmed</li>
+        </endTitles>
+        <ends>
+          <li>[handed] The colony handed {GIVER} over to {FACTION}'s searchers. {RIVAL} paid {SILVER} silver, and they have taken {GIVER} home.</li>
+          <li>[found] {FACTION}'s searchers found {GIVER} at the colony and took {GIVER} home. {FACTION} think less of the colony for hiding a deserter.</li>
+          <li>[refused,!nospeaker] {RIVAL} would not pardon {GIVER}, and the searchers have taken {GIVER} home.</li>
+          <li>[refused,nospeaker] Nobody of the colony came to speak with {RIVAL}, so the searchers took {GIVER} home.</li>
+          <li>[hidden,!unseen] The searchers looked round the colony and did not find {GIVER}. {GIVER} stayed out the days and has gone on.</li>
+          <li>[hidden,unseen] {GIVER} stayed at the colony for some days and has gone on. No searchers came.</li>
+          <li>[pardoned] {GIVER} was pardoned, stayed out the days at the colony, and has gone on.</li>
+          <li>[harmed] {GIVER} was harmed while staying at the colony. {FACTION} hold it against the colony.</li>
+        </ends>
+        <good><li>pardoned</li><li>hidden</li></good>
+        <bad><li>found</li><li>harmed</li></bad>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- The searchers at the gate: hand the deserter over, say nobody is here, or ask for a pardon. -->
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R10Q_DeserterSearchers</defName>
+    <label>the searchers at the gate</label>
+    <workerClass>ColonyCouncil.HappeningWorker_StorylineCard</workerClass>
+    <baseChance>0</baseChance>
+    <minRefireDays>0</minRefireDays>
+    <earliestDay>0</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>0.5</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>{FACTION}'s searchers at the gate</li>
+        </titles>
+        <texts>
+          <li>{RIVAL} of {FACTION} and the searchers are at the colony's gate, looking for {GIVER}.\n\nThe colony can hand {GIVER} over, and {RIVAL} will pay {COUNT} silver. It can say nobody of that name is here: the searchers will look round the colony for a few hours and may find {GIVER} all the same. Or its best speaker can go and ask {RIVAL} to pardon {GIVER}.</li>
+        </texts>
+        <defaultOption>0</defaultOption>
+        <options>
+          <li>
+            <label>Hand {GIVER} over</label>
+            <outcome>{GIVER} will go home with the searchers.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_StorylineChoice">
+                <choice>hand</choice>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <label>Say nobody is here</label>
+            <outcome>The searchers will look round the colony.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_StorylineChoice">
+                <choice>hide</choice>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <label>Ask for a pardon</label>
+            <outcome>The colony's best speaker will go and talk with {RIVAL}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_StorylineChoice">
+                <choice>speak</choice>
+              </li>
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.StorylineCard">
+        <story>deserter</story>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== S14, part 2: the fine ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Storyline_R10QDeserterFine</defName>
+    <label>a fine for the deserter</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10QDeserterFine</workerClass>
+    <baseChance>0</baseChance>
+    <minRefireDays>0</minRefireDays>
+    <earliestDay>0</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>{FACTION} ask a fine</li>
+        </titles>
+        <texts>
+          <li>[!unseen] Some days ago the colony told {FACTION}'s searchers that {GIVER} was not there. {FACTION} have since heard otherwise, and ask the colony to pay a fine for hiding a deserter of theirs.</li>
+          <li>[unseen] Some days ago {GIVER}, who left {FACTION}'s {KIND}, stayed at the colony. {FACTION} have heard of it, and ask the colony to pay a fine for hiding a deserter of theirs.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Pay the fine</label>
+            <outcome>{FACTION}'s people will come for the silver.</outcome>
+          </li>
+          <li>
+            <label>Refuse</label>
+            <outcome>{FACTION} will hold it against the colony.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.StorylinePart">
+        <story>deserter</story>
+        <part>fine</part>
+        <terms>
+          <li>Have {SILVER} silver in the colony's stockpiles within {DAYS}. {FACTION}'s people come to the gate for it, and they will think no more of it.\n\nIf the silver is not there, or the colony refuses, {FACTION} will hold it against the colony.</li>
+        </terms>
+        <accepted>
+          <li>{FACTION}'s people will come for the fine of {SILVER} silver.</li>
+        </accepted>
+        <reminder>
+          <li>{FACTION}'s people come soon for the fine of {SILVER} silver, and the stockpiles are short of it.</li>
+        </reminder>
+        <endTitles>
+          <li>[paid] The fine paid</li>
+          <li>[unpaid] The fine not paid</li>
+        </endTitles>
+        <ends>
+          <li>[paid] {FACTION}'s people came for the fine of {SILVER} silver, and {FACTION} think no more of it.</li>
+          <li>[unpaid] The colony did not have the fine of {SILVER} silver ready. {FACTION} hold it against the colony.</li>
+        </ends>
+        <good><li>paid</li></good>
+        <bad><li>unpaid</li></bad>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== S14, part 3: the deserter asks to join ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Storyline_R10QDeserterOath</defName>
+    <label>the deserter asks to join</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10QDeserterOath</workerClass>
+    <baseChance>0</baseChance>
+    <minRefireDays>0</minRefireDays>
+    <earliestDay>0</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>{GIVER} asks to join</li>
+        </titles>
+        <texts>
+          <li>[pardoned] Some days ago the colony spoke for {GIVER}, and {FACTION}'s searchers let {GIVER} go. {GIVER} has come back and asks to join the colony.</li>
+          <li>[paid] Some days ago the colony paid {FACTION} a fine for hiding {GIVER}. {GIVER} heard of it, has come back, and asks to join the colony.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Take {GIVER} in</label>
+            <outcome>{GIVER} will come to the gate.</outcome>
+          </li>
+          <li>
+            <label>Turn {GIVER} away</label>
+            <outcome>{GIVER} will go another way.</outcome>
+          </li>
+        </options>
+        <lines>
+          <li>[joined] Thank you, I will work hard for the colony.</li>
+        </lines>
+      </li>
+      <li Class="ColonyCouncil.StorylinePart">
+        <story>deserter</story>
+        <part>oath</part>
+        <terms>
+          <li>If the colony agrees, {GIVER} comes to the gate within the day and joins the colony.\n\nIf the colony turns {GIVER} away, {GIVER} goes another way and does not come back.</li>
+        </terms>
+        <accepted>
+          <li>{GIVER} is on the way to the colony's gate.</li>
+        </accepted>
+        <endTitles>
+          <li>[joined] {GIVER} joins the colony</li>
+        </endTitles>
+        <ends>
+          <li>[joined] {ITEM} came to the gate and joined the colony.</li>
+        </ends>
+        <good><li>joined</li></good>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

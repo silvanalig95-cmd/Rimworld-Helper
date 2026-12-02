@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Storylines of content round 10 (Source/ColonyCouncil/Storylines/StorylineMaster.cs and StorylineDeserter.cs; the frame's
+       words and how they're tagged are in Rimfolk_Storylines.xml beside this): the master's last work and the deserter. Each
+       one's part events and cards are in Defs/MissionDefs/Rimfolk_Round10_Storylines.xml, where the meaning of each name in
+       its words is listed. -->
+
+  <!-- ===================== S13, the master's last work ===================== -->
+
+  <ColonyCouncil.StorylineDef>
+    <defName>Rimfolk_Storyline_Master</defName>
+    <label>the master's last work</label>
+    <description>An old master carver of a neighbouring people asks to work some days at the colony's art bench. What the colony's carvers learn from the master, and what they make afterwards, decides how the master remembers the colony.</description>
+    <kind>master</kind>
+    <outcomes>
+      <li>[stay,outcome:taught] {NAME} and the colony's carvers learned a good deal from {GIVER}</li>
+      <li>[stay,outcome:watched] the colony's carvers worked beside {GIVER} a few hours</li>
+      <li>[stay,outcome:alone] {GIVER} carved alone</li>
+      <li>[stay,outcome:harmed] {GIVER} was harmed at the colony</li>
+      <li>[stay,outcome:declined] turned down</li>
+      <li>[test,outcome:fine] {GIVER} praised {NAME}'s piece</li>
+      <li>[test,outcome:good] {GIVER} saw {NAME}'s piece</li>
+      <li>[test,outcome:none] no piece in time</li>
+      <li>[test,outcome:declined] turned down</li>
+      <li>[legacy,outcome:heir] an evening with {GIVER}, and {GIVER}'s last piece</li>
+      <li>[legacy,outcome:remembered] an evening with {FACTION}'s people, and {GIVER}'s last piece</li>
+      <li>[legacy,outcome:declined] turned down</li>
+      <li>[outcome:gone] ended when {FACTION} turned against the colony</li>
+      <li>[outcome:ended] it went no further</li>
+    </outcomes>
+    <coming>
+      <li>[next:test] {GIVER} may ask to see a piece of {NAME}'s.</li>
+      <li>[next:legacy] {GIVER} has not been heard from since.</li>
+      <li>[end:parted] {GIVER} has gone home.</li>
+    </coming>
+    <good><li>heir</li><li>remembered</li><li>taught</li><li>fine</li><li>good</li></good>
+    <bad><li>harmed</li><li>refused</li><li>none</li></bad>
+    <endings>
+      <li>
+        <key>declined</key>
+        <summaries>
+          <li>{GIVER} of {FACTION} asked to carve at the colony's art bench, and the colony said no.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>harmed</key>
+        <tone>bad</tone>
+        <summaries>
+          <li>{GIVER} of {FACTION} was harmed while carving at the colony.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>parted</key>
+        <titles>
+          <li>{GIVER} has gone home</li>
+        </titles>
+        <texts>
+          <li>[stay:alone] {GIVER} has gone home to {PLACE}, glad of the colony's bench. Nobody of the colony had worked alongside long enough for {GIVER} to ask anything more.</li>
+          <li>[test:none] {GIVER} waited for a piece of {NAME}'s that never came, and will not ask again.</li>
+          <li>[test:declined] The colony did not want to send a piece of {NAME}'s, and {GIVER} will not ask again.</li>
+        </texts>
+        <summaries>
+          <li>[stay:alone] {GIVER} of {FACTION} carved a last piece at the colony's art bench and went home.</li>
+          <li>[!stay:alone] {GIVER} of {FACTION} carved at the colony's art bench, and asked to see a piece of {NAME}'s that never came.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>refused</key>
+        <tone>bad</tone>
+        <titles>
+          <li>{GIVER}'s last piece stays at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>The colony did not want {FACTION}'s people to come with {GIVER}'s last piece. They will keep it in their own hall, and think less of the colony.</li>
+        </texts>
+        <summaries>
+          <li>{GIVER} of {FACTION} taught {NAME} at the colony, and the colony turned away the people who came with {GIVER}'s last piece.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>heir</key>
+        <tone>good</tone>
+        <summaries>
+          <li>{GIVER} of {FACTION} taught {NAME} at the colony's art bench, praised {NAME}'s own piece, and came once more with a last piece for the colony.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>remembered</key>
+        <tone>good</tone>
+        <summaries>
+          <li>{GIVER} of {FACTION} carved at the colony's art bench, saw a piece of {NAME}'s, and left a last piece with the colony.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>gone</key>
+        <titles>
+          <li>No more word from {GIVER}</li>
+        </titles>
+        <texts>
+          <li>[war] {FACTION} are at war with the colony now, and {GIVER} will not come again.</li>
+          <li>[destroyed] {FACTION} are gone, and nothing more will come of {GIVER}'s work at the colony.</li>
+        </texts>
+        <summaries>
+          <li>[war] {FACTION} turned against the colony after {GIVER} carved there.</li>
+          <li>[destroyed] {FACTION} were gone after {GIVER} carved at the colony.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>faded</key>
+        <summaries>
+          <li>nothing more came of {GIVER}'s stay at the colony.</li>
+        </summaries>
+      </li>
+    </endings>
+  </ColonyCouncil.StorylineDef>
+
+  <!-- ===================== S14, the deserter ===================== -->
+
+  <ColonyCouncil.StorylineDef>
+    <defName>Rimfolk_Storyline_Deserter</defName>
+    <label>the deserter</label>
+    <description>A soldier who left the fighting force of a neighbouring people asks to stay at the colony until the searchers stop looking. What the colony tells the searchers decides what becomes of the deserter.</description>
+    <kind>deserter</kind>
+    <outcomes>
+      <li>[hide,outcome:handed] handed over to {FACTION}'s searchers</li>
+      <li>[hide,outcome:hidden] hidden from the searchers</li>
+      <li>[hide,outcome:found] found by the searchers</li>
+      <li>[hide,outcome:pardoned] pardoned at the colony's word</li>
+      <li>[hide,outcome:refused] no pardon given</li>
+      <li>[hide,outcome:harmed] {GIVER} was harmed at the colony</li>
+      <li>[hide,outcome:declined] turned away</li>
+      <li>[fine,outcome:paid] the fine paid</li>
+      <li>[fine,outcome:unpaid] the fine not paid</li>
+      <li>[fine,outcome:declined] the fine refused</li>
+      <li>[oath,outcome:joined] {GIVER} joined the colony</li>
+      <li>[oath,outcome:declined] {GIVER} turned away</li>
+      <li>[outcome:gone] ended when {FACTION} turned against the colony</li>
+      <li>[outcome:ended] it went no further</li>
+    </outcomes>
+    <coming>
+      <li>[next:fine] {FACTION} may hear where {GIVER} stayed.</li>
+      <li>[next:oath] {GIVER} may come back.</li>
+    </coming>
+    <good><li>joined</li><li>pardoned</li><li>paid</li><li>hidden</li></good>
+    <bad><li>taken</li><li>found</li><li>grudge</li><li>harmed</li><li>unpaid</li></bad>
+    <endings>
+      <li>
+        <key>declined</key>
+        <summaries>
+          <li>{GIVER}, a deserter from {FACTION}'s {KIND}, asked to stay at the colony, and the colony turned {GIVER} away.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>handedover</key>
+        <summaries>
+          <li>the colony handed {GIVER}, a deserter from {FACTION}'s {KIND}, over to the searchers.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>taken</key>
+        <tone>bad</tone>
+        <summaries>
+          <li>[hide:found] {FACTION}'s searchers found {GIVER} at the colony and took {GIVER} home.</li>
+          <li>[hide:refused] the colony asked {FACTION} to pardon {GIVER}, and they took {GIVER} home.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>harmed</key>
+        <tone>bad</tone>
+        <summaries>
+          <li>{GIVER}, a deserter from {FACTION}'s {KIND}, was harmed while staying at the colony.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>grudge</key>
+        <tone>bad</tone>
+        <titles>
+          <li>{FACTION} hold a grudge</li>
+        </titles>
+        <texts>
+          <li>The colony did not pay {FACTION}'s fine for hiding {GIVER}. {FACTION} hold it against the colony.</li>
+        </texts>
+        <summaries>
+          <li>the colony hid {GIVER}, a deserter from {FACTION}'s {KIND}, and did not pay their fine for it.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>joined</key>
+        <tone>good</tone>
+        <summaries>
+          <li>[pardoned] the colony spoke for {GIVER}, a deserter from {FACTION}'s {KIND}, and {GIVER} came back and joined it.</li>
+          <li>[paid] the colony hid {GIVER}, a deserter from {FACTION}'s {KIND}, paid the fine for it, and {GIVER} came back and joined it.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>wentaway</key>
+        <titles>
+          <li>{GIVER} goes another way</li>
+        </titles>
+        <texts>
+          <li>The colony did not take {GIVER} in. {GIVER} has gone another way and will not come back.</li>
+        </texts>
+        <summaries>
+          <li>{GIVER}, once a deserter from {FACTION}'s {KIND}, asked to join the colony and was turned away.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>gone</key>
+        <titles>
+          <li>No more of {GIVER}</li>
+        </titles>
+        <texts>
+          <li>[war] {FACTION} are at war with the colony now, and nothing more will come of {GIVER}'s stay.</li>
+          <li>[destroyed] {FACTION} are gone, and nobody is left to look for {GIVER}.</li>
+        </texts>
+        <summaries>
+          <li>[war] {FACTION} turned against the colony while {GIVER} was its guest.</li>
+          <li>[destroyed] {FACTION} were gone while {GIVER} was the colony's guest.</li>
+        </summaries>
+      </li>
+      <li>
+        <key>faded</key>
+        <summaries>
+          <li>nothing more came of {GIVER}'s stay at the colony.</li>
+        </summaries>
+      </li>
+    </endings>
+  </ColonyCouncil.StorylineDef>
+
+</Defs>

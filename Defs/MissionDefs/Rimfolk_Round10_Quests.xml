@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Content round 10, six single quests at home (docs/content-round-10-quests.md): each fills a gap the earlier quests left,
+       a skill none of them asked for (smithing, building, mining, cooking, cutting), a season or a state of the land none of
+       them read (the dry months, deep snow, the colony's own rock), or someone none of them came from (an old fighter, an old
+       one who remembers a dish). Each plays out on the colony's own map. Workers: Source/ColonyCouncil/Missions/
+       Workers_MissionR10Q.cs and Workers_MissionR10Q2.cs; what they share in R10QQuests.cs; the pure rules in R10QMath.cs.
+       Texts may use {A} (who of the colony deals with it; the cook once the dish is made), {X} (the old fighter, their
+       surveyor, the prospector, the old one), {FACTION}, {PLACE} (their town), {TALE} (the weapon; the shelter by their ways;
+       the ore; the dish; which side of the colony's land the strip or the road is on), and in the offers {THING} and {COUNT}
+       (the seam's share; the raw food the dish takes; how wide the strip or the road is). In terms, {ITEM} is the reward in
+       words ("240 silver", or a tribe's goods worth as much; for the seam, their share) and {DAYS} the days the quest names;
+       in endings, {ITEM} is what was paid. Lines are tagged with the asking people's age ([their:tribal], [their:medieval],
+       [their:industrial], [their:spacer], [their:lowtech], [their:hightech], [their:empire]) and, for endings, how it ended. -->
+
+  <!-- ===================== An old fighter's weapon mended ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Mission_R10QMend</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>an old fighter's weapon mended</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionR10QMend</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>1.5</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>Mend {X_nameDef}'s {TALE}</li>
+          <li>An old {TALE} from {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[their:tribal] {X_nameDef} of {FACTION} has hunted and fought with the same {TALE} for most of a long life, and it is badly worn now. Nobody at {PLACE} can mend it, and {X_nameDef} asks whether the colony's crafters could.</li>
+          <li>[their:medieval] {X_nameDef}, an old soldier of {FACTION}, carried this {TALE} through many years of service. The edge is notched and the grip is coming apart, and the smiths at {PLACE} are busy with new work. {X_nameDef} asks whether the colony could mend it.</li>
+          <li>[their:industrial] {X_nameDef} served in {FACTION}'s militia for thirty years and kept the same {TALE} through all of it. It is badly worn now, and {X_nameDef} asks whether the colony's workshop could put it right.</li>
+          <li>[their:spacer,!their:empire] {X_nameDef} has retired from {FACTION}'s guard and still keeps the {TALE} carried on duty. It is badly worn, and {X_nameDef} asks whether the colony could mend it.</li>
+          <li>[their:empire] {X_nameDef}, a retired knight of {FACTION}, wants the {TALE} carried in the Empire's service put right before it is handed on to a young knight at {PLACE}. {X_nameDef} asks whether the colony's crafters could mend it.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Accept the terms</label>
+            <outcome>{FACTION} have the colony's answer.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will ask someone else.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionPeople">
+        <prefers>mercenaries</prefers>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>{X_nameDef} brings the {TALE} to the colony's gate soon after the colony agrees and leaves it there. The colony's crafters mend it at a bench that makes weapons (a smithy, a forge or a machining table) as part of their smithing work, within {DAYS}. When it is whole again, {FACTION}'s people come for it and pay {ITEM}. If only half the work is done by then, they take it as it is and pay half.\n\nIf less than half is done, or the {TALE} is lost, {FACTION} will think less of the colony.</li>
+        </terms>
+        <accepted>
+          <li>{X_nameDef} of {FACTION} is on the way to the colony with the {TALE}.</li>
+        </accepted>
+        <ready>
+          <li>{X_nameDef} has left the {TALE} at the colony. It is set aside and forbidden so nobody takes it up, and the colony's crafters will mend it at a bench that makes weapons.</li>
+        </ready>
+        <reminder>
+          <li>{X_nameDef}'s {TALE} is not mended yet, and {FACTION}'s people will come for it soon.</li>
+        </reminder>
+        <doneTitles>
+          <li>[mended] {X_nameDef}'s {TALE} mended</li>
+          <li>[half] {X_nameDef}'s {TALE} half mended</li>
+        </doneTitles>
+        <done>
+          <li>[mended] The colony's crafters mended {X_nameDef}'s {TALE}, and {FACTION}'s people have taken it home. They paid {ITEM}.</li>
+          <li>[half] The colony's crafters mended only part of {X_nameDef}'s {TALE}. {FACTION}'s people took it home as it was and paid {ITEM}, half of what they offered.</li>
+        </done>
+        <failTitles>
+          <li>[unmended] {X_nameDef}'s {TALE} not mended</li>
+          <li>[lost] {X_nameDef}'s {TALE} lost</li>
+          <li>[ended] {X_nameDef}'s {TALE}</li>
+        </failTitles>
+        <fail>
+          <li>[unmended] The colony did not get far with {X_nameDef}'s {TALE}. {FACTION}'s people took it back as it was, and {FACTION} think less of the colony.</li>
+          <li>[lost] {X_nameDef}'s {TALE} is gone from the colony. {FACTION} think less of the colony for it.</li>
+          <li>[ended] {FACTION} no longer need the colony to mend {X_nameDef}'s {TALE}.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} are no longer on terms with the colony, and the work on {X_nameDef}'s {TALE} is off.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== A shelter on their road ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Mission_R10QShelter</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a shelter on their road</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionR10QShelter</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>1.5</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>A shelter on {FACTION}'s road</li>
+          <li>Build {TALE} for {FACTION}</li>
+        </titles>
+        <texts>
+          <li>[their:lowtech] {FACTION}'s people come and go across the colony's land on the way to {PLACE}, and in bad weather they have nowhere to stop. {X_nameDef} asks whether the colony would build {TALE} where their road comes onto its land, with a roof, a door and somewhere to sleep.</li>
+          <li>[their:industrial] {FACTION}'s traders and runners cross the colony's land on the road to {PLACE}, and they have nowhere to wait out a storm. {X_nameDef}, who looks after the road for them, asks whether the colony would build {TALE} where the road comes onto its land.</li>
+          <li>[their:spacer,!their:empire] {FACTION}'s people cross the colony's land on foot more often than they would like, and there is no shelter on the way. {X_nameDef} asks whether the colony would build {TALE} by the road where it comes onto its land.</li>
+          <li>[their:empire] Couriers of {FACTION} cross the colony's land on the road to {PLACE}. {X_nameDef}, who keeps the road for the Empire, asks whether the colony would build {TALE} for them where the road comes onto its land.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Accept the terms</label>
+            <outcome>{FACTION} have the colony's answer.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will ask someone else.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionPeople">
+        <prefers>traders</prefers>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>The ground for it is marked on the colony's map, by the road. Within {DAYS}, build a room inside the marked ground with walls and a roof over all of it, six cells or more inside, a door, and a bed, a bedroll or a sleeping spot. When it stands, {X_nameDef} comes to look it over and pays {ITEM}. The shelter stays the colony's.\n\nIf it is not built in time, {FACTION} will think less of the colony.</li>
+        </terms>
+        <accepted>
+          <li>The ground for {FACTION}'s shelter is marked on the colony's map, by the road.</li>
+        </accepted>
+        <ready>
+          <li>The shelter by {FACTION}'s road is built, and {X_nameDef} is coming to look it over.</li>
+        </ready>
+        <reminder>
+          <li>The shelter by {FACTION}'s road is not built yet.</li>
+        </reminder>
+        <doneTitles>
+          <li>[built] A shelter on {FACTION}'s road</li>
+        </doneTitles>
+        <done>
+          <li>[built] {X_nameDef} walked through the shelter by the road, said it would do, and paid {ITEM}. The shelter stays the colony's.</li>
+        </done>
+        <failTitles>
+          <li>[unbuilt] No shelter on {FACTION}'s road</li>
+          <li>[ended] {FACTION}'s shelter</li>
+        </failTitles>
+        <fail>
+          <li>[unbuilt] The colony did not build the shelter by {FACTION}'s road in time. {FACTION} think less of the colony.</li>
+          <li>[ended] {FACTION} no longer need a shelter on the colony's land.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} are no longer on terms with the colony, and want no shelter on its land.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== A seam in the rock ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Mission_R10QSeam</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a seam in the colony's rock</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionR10QSeam</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>1.5</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>A seam of {TALE}</li>
+          <li>{FACTION}'s prospector</li>
+        </titles>
+        <texts>
+          <li>[their:tribal] {X_nameDef}, a stone-reader of {FACTION}, has seen signs of {TALE} in the colony's rock while passing through. {X_nameDef} offers to show the colony where it is, if the colony digs it out and gives {FACTION} a share.</li>
+          <li>[their:medieval] {X_nameDef}, a prospector of {FACTION}, has seen signs of {TALE} in the colony's rock. {X_nameDef} offers to show the colony where the seam is, if the colony digs it out and gives {FACTION} a share of what it gives.</li>
+          <li>[their:hightech,!their:empire] {X_nameDef} of {FACTION} surveyed the hills near the colony and found signs of {TALE} in the colony's rock. {FACTION} offer to show the colony where the seam is in return for a share of what it gives.</li>
+          <li>[their:empire] {X_nameDef}, a surveyor of {FACTION}, found signs of {TALE} in the colony's rock while mapping the region for the Empire. {X_nameDef} offers to show the colony where the seam is in return for a share.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Accept the terms</label>
+            <outcome>{FACTION} have the colony's answer.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will look elsewhere.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionPeople">
+        <prefers>drillers</prefers>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>If the colony agrees, {X_nameDef} comes soon after and shows where the seam is, and it is marked for the colony's miners. Dig it out within {DAYS} and have {FACTION}'s share in the colony's stockpiles: {ITEM}, about half of what it gives. Their carts come for it, and the rest is the colony's. If only half their share is there by then, they take that.\n\nIf less than half of it is there, {FACTION} will be disappointed in the colony.</li>
+        </terms>
+        <accepted>
+          <li>{X_nameDef} of {FACTION} is on the way to show the colony the seam.</li>
+        </accepted>
+        <ready>
+          <li>{X_nameDef} found the seam of {TALE} in the colony's rock, and it is marked for mining. {FACTION} want {ITEM} of it, and the rest is the colony's.</li>
+        </ready>
+        <reminder>
+          <li>{FACTION}'s carts come soon for their share of the {TALE}, and it is not all in the stockpiles yet.</li>
+        </reminder>
+        <doneTitles>
+          <li>[dug] The seam of {TALE} dug out</li>
+          <li>[part] Part of {FACTION}'s share</li>
+        </doneTitles>
+        <done>
+          <li>[dug] The colony dug out the seam of {TALE}, and {FACTION}'s carts came for their share, {ITEM}. The rest is the colony's.</li>
+          <li>[part] {FACTION}'s carts came for their share of the {TALE} and found only part of it, {ITEM}. They took that.</li>
+        </done>
+        <failTitles>
+          <li>[undug] {FACTION}'s share not ready</li>
+          <li>[ended] The seam of {TALE}</li>
+        </failTitles>
+        <fail>
+          <li>[undug] {FACTION}'s carts came for their share of the {TALE} and found too little in the stockpiles. {FACTION} are disappointed in the colony.</li>
+          <li>[ended] {FACTION} no longer ask a share of the seam.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} are no longer on terms with the colony, and will not come for a share of the seam.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== A dish their old one remembers ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Mission_R10QDish</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a dish their old one remembers</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionR10QDish</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <answerDays>1.5</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>A dish for {X_nameDef}</li>
+          <li>{X_nameDef} remembers a dish</li>
+        </titles>
+        <texts>
+          <li>[their:lowtech] {X_nameDef} of {FACTION} is very old now and remembers a dish, {TALE}, that was cooked at {PLACE} long ago. Nobody at {PLACE} cooks it any more. {FACTION} ask whether the colony's cook would make it for {X_nameDef} once more.</li>
+          <li>[their:hightech,!their:empire] {X_nameDef}, one of the oldest people of {FACTION}, often talks about a dish, {TALE}, from childhood. Nobody at {PLACE} makes it now. {FACTION} ask whether the colony's cook would make it once more for {X_nameDef}.</li>
+          <li>[their:empire] {X_nameDef}, an elder of {FACTION}'s court at {PLACE}, would like to eat {TALE} once more as it was cooked in earlier years. The court's cooks make other dishes now, and {FACTION} ask whether the colony's cook would make it.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Accept the terms</label>
+            <outcome>{FACTION} have the colony's answer.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will tell {X_nameDef}.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionPeople">
+        <prefers>citizens</prefers>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>Within {DAYS}, the colony's cook makes {TALE} at one of the colony's stoves from {COUNT} of the colony's own raw food, as part of the cooking work. It is set aside for {X_nameDef}, who then comes to the colony, eats it there and pays {ITEM}, or a quarter more if the cook is one of the colony's best (Cooking 10 or more).\n\nIf it is not made in time, or it spoils or someone else eats it, {FACTION} will be disappointed in the colony.</li>
+        </terms>
+        <accepted>
+          <li>{FACTION} have told {X_nameDef} that the colony will cook {TALE}.</li>
+        </accepted>
+        <ready>
+          <li>{A_nameDef} has cooked {TALE} for {X_nameDef} of {FACTION}. It is set aside, and {X_nameDef} is coming to eat it.</li>
+        </ready>
+        <reminder>
+          <li>{TALE} for {X_nameDef} of {FACTION} has not been cooked yet.</li>
+        </reminder>
+        <doneTitles>
+          <li>[eaten] {X_nameDef}'s dish</li>
+          <li>[savoured] {X_nameDef}'s dish, as it was</li>
+          <li>[sent] {X_nameDef}'s dish sent home</li>
+        </doneTitles>
+        <done>
+          <li>[eaten] {X_nameDef} came to the colony, ate the {TALE} {A_nameDef} cooked, and paid {ITEM}.</li>
+          <li>[savoured] {X_nameDef} came to the colony and ate the {TALE} {A_nameDef} cooked. {X_nameDef} said it tasted as it did at {PLACE} long ago, and paid {ITEM}.</li>
+          <li>[sent] {X_nameDef} could not come, so {FACTION}'s people took the {TALE} home to {X_objective}. They paid {ITEM}.</li>
+        </done>
+        <failTitles>
+          <li>[unmade] No dish for {X_nameDef}</li>
+          <li>[spoiled] {X_nameDef}'s dish spoiled</li>
+          <li>[ended] {X_nameDef}'s dish</li>
+        </failTitles>
+        <fail>
+          <li>[unmade] The colony did not cook {TALE} for {X_nameDef} in time. {FACTION} are disappointed in the colony.</li>
+          <li>[spoiled] The {TALE} cooked for {X_nameDef} spoiled or was eaten before {X_nameDef} could have it. {FACTION} are disappointed in the colony.</li>
+          <li>[ended] {FACTION} no longer ask the colony to cook for {X_nameDef}.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} are no longer on terms with the colony, and {X_nameDef} will not come.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== A firebreak in the dry months ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Mission_R10QFirebreak</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a firebreak in the dry months</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionR10QFirebreak</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>1.5</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>A firebreak for {FACTION}</li>
+          <li>Dry grass on the {TALE} side</li>
+        </titles>
+        <texts>
+          <li>[their:lowtech] The grass is dry this season, and {FACTION}'s fields at {PLACE} lie down the valley from the colony's land. A fire in the grass there could run a long way. {FACTION} ask whether the colony would cut a strip of the grass and brush on the {TALE} side of its land.</li>
+          <li>[their:hightech,!their:empire] {FACTION} are worried about grass fires this dry season, since their fields at {PLACE} are down the valley from the colony's land. They ask whether the colony would clear a firebreak, a strip of the grass and brush on the {TALE} side of its land.</li>
+          <li>[their:empire] The steward of {FACTION}'s estate at {PLACE} fears a grass fire this dry season, and asks whether the colony would clear a firebreak on the {TALE} side of its land.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Accept the terms</label>
+            <outcome>{FACTION} have the colony's answer.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will clear what they can themselves.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionPeople">
+        <prefers>herders</prefers>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>The strip is marked on the colony's map, {COUNT} cells wide, and its grass, brush and trees are marked for cutting; the colony's growers cut them as part of their work. Crops in the colony's growing zones are not touched. If nine patches in ten are cut within {DAYS}, {FACTION} pay {ITEM}; if half are cut, they pay half.\n\nIf less than half is cut, {FACTION} will think less of the colony.</li>
+        </terms>
+        <accepted>
+          <li>The strip on the {TALE} side of the colony's land is marked, and its plants are marked for cutting.</li>
+        </accepted>
+        <reminder>
+          <li>The strip on the {TALE} side of the colony's land is not cut yet.</li>
+        </reminder>
+        <doneTitles>
+          <li>[cleared] A firebreak for {FACTION}</li>
+          <li>[half] Half a firebreak for {FACTION}</li>
+        </doneTitles>
+        <done>
+          <li>[cleared] The colony cut the strip on the {TALE} side of its land, and {FACTION} have sent {ITEM} for it.</li>
+          <li>[half] The colony cut about half of the strip on the {TALE} side of its land. {FACTION} have sent {ITEM}, half of what they offered.</li>
+        </done>
+        <failTitles>
+          <li>[uncut] No firebreak for {FACTION}</li>
+          <li>[ended] {FACTION}'s firebreak</li>
+        </failTitles>
+        <fail>
+          <li>[uncut] The colony cut too little of the strip on the {TALE} side of its land. {FACTION} think less of the colony.</li>
+          <li>[ended] {FACTION} no longer ask for the strip to be cut.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} are no longer on terms with the colony, and the cutting is off.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== Their road cleared of snow ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Mission_R10QSnowRoad</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>their road cleared of snow</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionR10QSnowRoad</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>1</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>{FACTION}'s road under snow</li>
+          <li>Clear the road for {FACTION}</li>
+        </titles>
+        <texts>
+          <li>[their:tribal] Deep snow lies on the colony's land, and {FACTION}'s sledges cannot get through on the way from {PLACE}. They ask whether the colony would clear the snow from the way in on the {TALE} side of its land, so they can come and trade.</li>
+          <li>[their:medieval] {FACTION}'s carts are stuck at {PLACE} with the snow this deep on the colony's land. They ask whether the colony would clear the road on the {TALE} side of its land, so their traders can come through.</li>
+          <li>[their:hightech,!their:empire] {FACTION}'s haulers cannot get through the snow on the colony's land. They ask whether the colony would clear the road on the {TALE} side of its land, so their traders can come through.</li>
+          <li>[their:empire] {FACTION}'s caravan master at {PLACE} asks whether the colony would clear the snow from the road on the {TALE} side of its land, so the Empire's traders can come through.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Accept the terms</label>
+            <outcome>{FACTION} have the colony's answer.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will wait for the thaw.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionPeople">
+        <prefers>traders</prefers>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>The road is marked on the colony's map, {COUNT} cells wide in from the edge of its land, and put in the colony's snow-clearing area, so its cleaners shovel it as part of their work. If nine cells in ten are clear within {DAYS}, {FACTION} pay {ITEM} and their caravan comes along the road to trade; if half are clear, they pay half and do not come. The road stays in the snow-clearing area afterwards.\n\nIf less than half is clear, {FACTION} will be disappointed in the colony.</li>
+        </terms>
+        <accepted>
+          <li>The road on the {TALE} side of the colony's land is marked and in the snow-clearing area.</li>
+        </accepted>
+        <reminder>
+          <li>The road on the {TALE} side of the colony's land is still under snow.</li>
+        </reminder>
+        <doneTitles>
+          <li>[cleared] The road clear for {FACTION}</li>
+          <li>[paid] The road clear for {FACTION}</li>
+          <li>[half] Half the road clear for {FACTION}</li>
+        </doneTitles>
+        <done>
+          <li>[cleared] The colony cleared the road on the {TALE} side of its land. {FACTION} have sent {ITEM}, and their caravan is coming along it to trade.</li>
+          <li>[paid] The colony cleared the road on the {TALE} side of its land, and {FACTION} have sent {ITEM}. Their caravan cannot come just now.</li>
+          <li>[half] The colony cleared about half of the road on the {TALE} side of its land. {FACTION} have sent {ITEM}, half of what they offered, and their caravan is not coming.</li>
+        </done>
+        <failTitles>
+          <li>[snowed] {FACTION}'s road still under snow</li>
+          <li>[ended] {FACTION}'s road</li>
+        </failTitles>
+        <fail>
+          <li>[snowed] The road on the {TALE} side of the colony's land is still under snow. {FACTION} are disappointed in the colony.</li>
+          <li>[ended] {FACTION} no longer need the road cleared.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} are no longer on terms with the colony, and their traders will not come.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

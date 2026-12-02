@@ -33,8 +33,8 @@ public static class StorylineTests
 
         // ================= The storylines =================
 
-        C(StorylineMath.Kinds.SequenceEqual(new[] { "factor", "sickness", "herd", "beast", "relic", "dream", "quarrel", "children", "raiders", "well", "vault", "grave" }),
-            "round 1's three, round 2's four and round 3's five, in their order: S1 to S12 (" + string.Join(", ", StorylineMath.Kinds) + ")");
+        C(StorylineMath.Kinds.SequenceEqual(new[] { "factor", "sickness", "herd", "beast", "relic", "dream", "quarrel", "children", "raiders", "well", "vault", "grave", "master", "deserter" }),
+            "round 1's three, round 2's four, round 3's five and content round 10's two, in their order: S1 to S14 (" + string.Join(", ", StorylineMath.Kinds) + ")");
         C(StorylineFlows.All.Select(f => f.Number).Distinct().Count() == StorylineFlows.All.Length && StorylineFlows.All.All(f => StorylineFlows.Of(f.Kind) == f),
             "each storyline's rules found once, by its own number");
         // The round-1 rules moved out of StorylineMath's switches: their endings with a letter are as before.

@@ -164,3 +164,13 @@ remember the colony well. Built over, or the colony refused, and they hold it ag
    great"): built, not released yet (DESIGN.md "Storylines, round 3, and the one away quest").
 
 Every storyline and quest of the plan is now built.
+
+## Content round 10 (2 December 2026)
+
+Built for the player's "do another large content expansion", beyond the plan above (`docs/content-round-10-quests.md`):
+six more single quests at home, each for a skill, season or state of the land the others leave out (an old fighter's
+weapon mended at the smithy, a shelter built on their road, a seam in the colony's rock dug for a share, a dish an old one
+remembers cooked and eaten at the colony, a firebreak cut in the dry months, their road cleared of deep snow), and two
+storylines, **S13. The master's last work** (an old carver at the colony's art bench, a piece of the pupil's own, the
+master's last visit) and **S14. The deserter** (the searchers at the gate, a fine for hiding them, the deserter back to
+join).

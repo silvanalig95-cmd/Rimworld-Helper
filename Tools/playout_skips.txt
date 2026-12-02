@@ -697,3 +697,8 @@ Rimfolk_WS_Pressing [end:good] told after, far away
 Rimfolk_WS_Pressing [end:sour] told after, far away
 Rimfolk_WS_FrostFair [herald/1] the logs are taken out to the herald waiting at the gate (WorldEffect_Sell, toVisitor)
 Rimfolk_WS_FrostFair [end:thaw] told after, far away
+
+# Content round 10's storylines (Source/ColonyCouncil/Storylines/StorylineDeserter.cs): each part's own code plays it out on the map
+Rimfolk_R10Q_DeserterSearchers [option 0] done by the part's own code: the deserter walks off with the searchers and the officer pays where they stand (HappeningWorker_R10QDeserterHide.Answered, R10QDeserterRules.Take)
+Rimfolk_R10Q_DeserterSearchers [option 1] done by the part's own code: the searchers walk round the colony for a few hours, then leave with or without the deserter (HappeningWorker_R10QDeserterHide.Answered, Answer)
+Rimfolk_Storyline_R10QDeserterOath [option 0] done by the part's own code: the deserter walks in to the gate and joins the colony (HappeningWorker_R10QDeserterOath, Arrivals.Join)

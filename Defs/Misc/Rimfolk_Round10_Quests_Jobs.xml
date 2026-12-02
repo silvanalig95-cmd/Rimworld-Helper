@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Content round 10's quests and storylines (Source/ColonyCouncil/Missions/R10QQuests.cs): an old fighter's weapon mended
+       at the colony's smithy, a dish cooked at its stove, the old master carving at its art bench, and the colony's carvers
+       working beside the master. The colony's own work is given as part of its work types, before the bills. -->
+
+  <!-- Mending the old fighter's weapon at a bench that makes weapons. -->
+  <JobDef>
+    <defName>Rimfolk_R10Q_Mend</defName>
+    <driverClass>ColonyCouncil.JobDriver_R10QMend</driverClass>
+    <reportString>mending a weapon.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>Rimfolk_R10Q_MendWeapon</defName>
+    <label>mend a neighbour's weapon</label>
+    <giverClass>ColonyCouncil.WorkGiver_R10QMend</giverClass>
+    <workType>Smithing</workType>
+    <priorityInType>100</priorityInType>
+    <verb>mend</verb>
+    <gerund>mending</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- Cooking an old one's dish at a stove. -->
+  <JobDef>
+    <defName>Rimfolk_R10Q_Cook</defName>
+    <driverClass>ColonyCouncil.JobDriver_R10QCook</driverClass>
+    <reportString>cooking a dish for a neighbour.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>Rimfolk_R10Q_CookDish</defName>
+    <label>cook a neighbour's dish</label>
+    <giverClass>ColonyCouncil.WorkGiver_R10QCook</giverClass>
+    <workType>Cooking</workType>
+    <priorityInType>100</priorityInType>
+    <verb>cook</verb>
+    <gerund>cooking</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- The old master carving at the colony's art bench (a guest's job, given by the storyline). -->
+  <JobDef>
+    <defName>Rimfolk_R10Q_Carve</defName>
+    <driverClass>ColonyCouncil.JobDriver_R10QCarve</driverClass>
+    <reportString>carving.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <!-- One of the colony's carvers working beside the master. -->
+  <JobDef>
+    <defName>Rimfolk_R10Q_Watch</defName>
+    <driverClass>ColonyCouncil.JobDriver_R10QWatch</driverClass>
+    <reportString>working beside a master carver.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>Rimfolk_R10Q_WatchMaster</defName>
+    <label>work beside a master carver</label>
+    <giverClass>ColonyCouncil.WorkGiver_R10QWatch</giverClass>
+    <workType>Art</workType>
+    <priorityInType>100</priorityInType>
+    <verb>work beside</verb>
+    <gerund>working beside</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Sight</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>
