@@ -149,6 +149,9 @@ namespace ColonyCouncil
                     note.situation = s.id;
                     note.risk = FarErrands.AnswerRisk;
                     note.count = ctx.count;
+                    // The goods the beat named ({THING}: a share of the meat, the new drink, the herbs) kept on the event, so what
+                    // their days there come to brings them home: the homecoming's context is the event's own (Home), not the beat's.
+                    if (ctx.thing != null) s.ctx.thing = ctx.thing;
                     if (SeasonAway.Send(FarErrandMath.Key, null, ctx.a, null, ctx.faction, tile, name, Mathf.Max(0f, days.RandomInRange), map, FarErrandMath.Write(note)) != null) return;
                 }
             }

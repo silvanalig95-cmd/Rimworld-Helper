@@ -40,7 +40,11 @@ public static class FarErrandTests
         ("Rimfolk_WS_GameYear", "hunt", 0, 2f), ("Rimfolk_WS_Pressing", "hands", 0, 2f), ("Rimfolk_WS_BogRoad", "planks", 1, 2f),
         ("Rimfolk_WS_FrostFair", "herald", 0, 2f),
         // The content round 10's region (Rimfolk_Round10_Region.xml): the colony's best shot to sit up over a town's folds.
-        ("Rimfolk_WS_R10P_Wolves", "hunter", 0, 3f)
+        ("Rimfolk_WS_R10P_Wolves", "hunter", 0, 3f),
+        // The content round 11's world (Rimfolk_Round11_World.xml): a grower to the herb gardens, a hand to the lambing, a grower
+        // to the firebreaks, the doctor to the fever's sickhouse, a builder to the channel, a woodcutter to the felling.
+        ("Rimfolk_WS_R11W_HerbYear", "garden", 0, 2f), ("Rimfolk_WS_R11W_Lambing", "hands", 0, 2f), ("Rimfolk_WS_R11W_GrassFire", "firebreak", 0, 2f),
+        ("Rimfolk_WS_R11W_Fever", "doctor", 0, 3f), ("Rimfolk_WS_R11W_LowWater", "channel", 0, 2f), ("Rimfolk_WS_R11W_Clearing", "fellers", 0, 2f)
     };
 
     public static int Run(Action<bool, string> check)

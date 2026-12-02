@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Content round 11, the world part (docs/content-round-11-world.md, R11W-M1 to R11W-M4). Four more neighbours' requests on
+       the frames there are, for the seasons the missions hardly reach (before this round 77 of the 81 asked in any season, two in
+       winter, two in the fall and none in spring or summer as such): diggers for a silted well in spring (MissionHands, mining:
+       the hands missions had no general one for miners), hands for the haymaking in summer (MissionHands, growing), their wool
+       kept over the summer (MissionKeep: one store before), and drink for their harvest-home in summer and fall (MissionDelivery,
+       drinks: none asked for it before). As for the other missions, {A} is who deals with it, {FACTION} and {PLACE} the people
+       and their town, {HOST} the town's head when the region knows them, {COUNT} the pay, {TALE} the road to the town for a
+       journey, {DEAD} the one of theirs named; in terms {ITEM} is the goods, in endings what was paid. No line counts the days
+       down: the Quests tab shows the time. Lines are tagged by the mission's form, the asking people's age (their:tribal,
+       their:medieval, their:industrial, their:spacer, their:lowtech, their:hightech, their:empire) and, for endings, how it
+       ended. Plain words; no god named. -->
+
+  <!-- ===================== R11W-M1. Diggers for the silted well ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R11W_Mission_WellSilt</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>diggers for the silted well</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionHands</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>60</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <seasons>
+          <li>Spring</li>
+        </seasons>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>Diggers for {PLACE}</li>
+          <li>The well at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[host] {HOST} of {PLACE} writes in {FACTION}'s name. The spring floods have filled the town's well with silt, and the water comes up brown. They ask the colony for two of its miners for a day, to dig it out and shore the sides, and will pay.</li>
+          <li>[their:tribal] A runner from {PLACE} says the spring water has washed the sides of {FACTION}'s water hole in, and the camp is drinking mud. They ask the colony for two people who know how to dig, for a day, and will pay.</li>
+          <li>[their:medieval] The town well at {PLACE} has silted up with the thaw, and {FACTION}'s own well-digger is too old to go down it. Their reeve asks the colony for two good miners for a day, with pay.</li>
+          <li>[their:industrial] The pump shaft of the {PLACE} waterworks has filled with silt after the floods, and {FACTION} ask the colony for two experienced miners to clear it in a day's work.</li>
+          <li>[their:spacer] The bore at {PLACE} has collapsed in the spring thaw, and {FACTION}'s drilling machine is away. They ask the colony for two miners to dig it out by hand, for a day.</li>
+          <li>[their:empire] The steward of the knight's estate at {PLACE} writes on the knight's behalf. The estate's well has silted in the floods, and the household needs clean water. Would the colony lend two of its miners for a day? The Empire pays for help.</li>
+          <li>[their:friend] "Send {FRIEND_nameDef} if you can," the rider from {PLACE} says. {FACTION}'s well has silted up with the thaw, and they need two diggers for a day.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Send diggers to {PLACE}</label>
+            <outcome>The rider went home to say the colony's diggers are coming.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will dig out their well with the hands they have.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionHands">
+        <kind>wellsilt</kind>
+        <restDays>60</restDays>
+        <rating>2</rating>
+        <maxTravelDays>3</maxTravelDays>
+        <skill>Mining</skill>
+        <minLevel>4</minLevel>
+        <work>Mining</work>
+        <hands>2</hands>
+        <hours>24</hours>
+        <reward>110~200</reward>
+        <gift>80</gift>
+        <xp>800</xp>
+        <deed>lentHands</deed>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>At least two of the colony's miners (Mining 4 or more), at {PLACE} by caravan (about {TALE} away), staying about a day to dig out and shore the well. The caravan only needs to reach the town and wait there.\n\nThey'll come home with about {COUNT} silver and a gift of the town's, and {FACTION} will remember who came. Half the stay earns half the silver.</li>
+        </terms>
+        <accepted>
+          <li>The colony will send diggers to {PLACE}. Form a caravan with at least two people who can mine, and send it there.</li>
+        </accepted>
+        <ready>
+          <li>The colony's diggers have reached {PLACE} and gone down the well with the town's buckets and ropes. Keep the caravan there while they work.</li>
+          <li>[their:lowtech] The colony's diggers have reached {PLACE} and started on the silted water hole. Keep the caravan there while they work.</li>
+        </ready>
+        <reminder>
+          <li>The well at {PLACE} is still waiting for the colony's diggers.</li>
+        </reminder>
+        <doneTitles>
+          <li>[worked] The well at {PLACE}</li>
+          <li>[partial] Part of the well at {PLACE}</li>
+        </doneTitles>
+        <done>
+          <li>[worked] The well at {PLACE} is dug out and shored, and the water comes up clear again. {FACTION} paid the colony's diggers and gave them a gift of the town's, both in the caravan's packs.</li>
+          <li>[worked,their:lowtech] The water hole at {PLACE} is dug out and lined with stones. The diggers' pay and a gift are in the caravan's packs.</li>
+          <li>[worked,their:hightech] The shaft at {PLACE} is clear and the pump is running. The diggers' pay and a gift of the town's are in the caravan's packs.</li>
+          <li>[worked,their:empire] The estate's well is clean, and the steward paid the colony's diggers in person, as the Empire's code of honour asks. Their pay and a gift are in the caravan's packs.</li>
+          <li>[partial] The colony's diggers cleared what they could at {PLACE} before they had to leave. {FACTION} paid them half and thanked them.</li>
+        </done>
+        <failTitles>
+          <li>[missed] Nobody came to {PLACE}</li>
+        </failTitles>
+        <fail>
+          <li>[missed] No diggers came from the colony, and {FACTION} dug out their well slowly with the hands they had. They know who said they would come.</li>
+        </fail>
+        <cancelled>
+          <li>The well at {PLACE} no longer needs the colony: the town, or the friendship, is gone.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11W-M2. Hands for the haymaking ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R11W_Mission_Haymaking</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>hands for the haymaking</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionHands</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>60</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <seasons>
+          <li>Summer</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>Hands for the haymaking at {PLACE}</li>
+          <li>Hay to bring in at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[host] {HOST} of {PLACE} writes in {FACTION}'s name. The hay is cut and drying, rain is coming, and the town hasn't the hands to get it in. They ask the colony for two of its growers for a day and a half, and will pay.</li>
+          <li>[their:tribal] A runner from {PLACE} says {FACTION}'s cut grass is lying in the open and the sky is darkening. They ask the colony for two people who know plants, for a day and a half, to help bundle it and carry it in, and will pay.</li>
+          <li>[their:medieval] The hay meadows at {PLACE} are mown, and {FACTION}'s reeve fears for them if the weather turns. He asks the colony for two people who can work a field, for a day and a half, with pay.</li>
+          <li>[their:industrial] The baler at {PLACE} has broken down in the middle of the haying, and {FACTION} ask the colony for two good growers to turn and stack the hay by hand for a day and a half.</li>
+          <li>[their:spacer] {FACTION}'s harvest drones at {PLACE} are grounded for repairs with the hay still in the field. They ask the colony for two growers, for a day and a half.</li>
+          <li>[their:empire] The steward of the knight's estate at {PLACE} writes on the knight's behalf. The estate's hay must be brought in before the rain, and the hands are too few. Would the colony lend two of its growers for a day and a half? The Empire pays for help.</li>
+          <li>[their:friend] "Send {FRIEND_nameDef} if you can," the rider from {PLACE} says. {FACTION}'s hay is cut and the rain is coming, and they need two people for a day and a half.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Send growers to {PLACE}</label>
+            <outcome>The rider went home to say the colony's growers are coming.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will get their hay in with the hands they have.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionHands">
+        <kind>haymaking</kind>
+        <restDays>60</restDays>
+        <rating>2</rating>
+        <maxTravelDays>3</maxTravelDays>
+        <skill>Plants</skill>
+        <minLevel>3</minLevel>
+        <work>Growing</work>
+        <hands>2</hands>
+        <hours>36</hours>
+        <reward>110~200</reward>
+        <gift>70</gift>
+        <xp>800</xp>
+        <deed>lentHands</deed>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>At least two of the colony's growers (Plants 3 or more), at {PLACE} by caravan (about {TALE} away), staying about a day and a half to bring in the hay. The caravan only needs to reach the town and wait there.\n\nThey'll come home with about {COUNT} silver and a gift of the town's, and {FACTION} will remember who came. Half the stay earns half the silver.</li>
+        </terms>
+        <accepted>
+          <li>The colony will send growers to {PLACE}. Form a caravan with at least two people who know plants, and send it there.</li>
+        </accepted>
+        <ready>
+          <li>The colony's growers have reached {PLACE} and gone out into the hay meadows with the town's forks. Keep the caravan there while they work.</li>
+          <li>[their:lowtech] The colony's growers have reached {PLACE} and are bundling the cut grass with the camp. Keep the caravan there while they work.</li>
+        </ready>
+        <reminder>
+          <li>The hay at {PLACE} is still waiting for the colony's growers.</li>
+        </reminder>
+        <doneTitles>
+          <li>[worked] The hay at {PLACE}</li>
+          <li>[partial] Part of the hay at {PLACE}</li>
+        </doneTitles>
+        <done>
+          <li>[worked] The hay at {PLACE} is stacked and covered before the rain, and {FACTION} thanked the colony's growers at their table. Their pay and a gift of the town's are in the caravan's packs.</li>
+          <li>[worked,their:lowtech] The grass at {PLACE} is bundled and under cover. The growers' pay and a gift are in the caravan's packs.</li>
+          <li>[worked,their:hightech] The hay at {PLACE} is baled and in the sheds. The growers' pay and a gift of the town's are in the caravan's packs.</li>
+          <li>[worked,their:empire] The estate's hay is in, and the steward paid the colony's growers in person, as the Empire's code of honour asks. Their pay and a gift are in the caravan's packs.</li>
+          <li>[partial] The colony's growers brought in what they could at {PLACE} before they had to leave. {FACTION} paid them half and thanked them.</li>
+        </done>
+        <failTitles>
+          <li>[missed] Nobody came to {PLACE}</li>
+        </failTitles>
+        <fail>
+          <li>[missed] No growers came from the colony, and the rain caught part of {FACTION}'s hay in the field. They know who said they would come.</li>
+        </fail>
+        <cancelled>
+          <li>The hay at {PLACE} no longer needs the colony: the town, or the friendship, is gone.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11W-M3. Their wool kept over the summer ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R11W_Mission_WoolKept</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>their wool kept over the summer</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionKeep</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <seasons>
+          <li>Spring</li>
+          <li>Summer</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>A store to keep for {PLACE}</li>
+          <li>[wool] Wool to keep for {PLACE}</li>
+          <li>[cloth] Cloth to keep for {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[host] {HOST} of {PLACE} asks the colony, in {FACTION}'s name, to keep a store of the town's in its own stockpiles until the autumn markets, for a fee.</li>
+          <li>[wool,their:tribal] {FACTION} at {PLACE} sheared their flocks this spring and have more fleece than their tents will hold through the wet months. They ask the colony to keep it dry until the autumn trading, and will pay for the keeping.</li>
+          <li>[wool,their:medieval] {FACTION}'s wool merchants at {PLACE} are holding the spring clip for the autumn fairs, when the price is better, and their warehouse roof is leaking. They ask the colony to keep part of it until then, for a fee.</li>
+          <li>[cloth,their:industrial] The mill at {PLACE} has woven more cloth than {FACTION} can sell before the autumn, and their storehouse is wanted for the harvest. They ask the colony to keep a load of bolts for a season, for a fee.</li>
+          <li>[cloth,their:spacer] {FACTION}'s fabric store at {PLACE} is being rebuilt over the summer. They ask the colony to hold a load of their cloth until it is done, for a fee.</li>
+          <li>[their:empire] The steward of {PLACE} asks, on behalf of the town's knight, that the colony keep a store of the estate's in its own until the autumn sale, and offers a fee fitting the Empire's dignity.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Keep it for them</label>
+            <outcome>The rider went home to say the colony has room.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will have to find room somewhere else.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionKeep">
+        <kind>woolkept</kind>
+        <restDays>90</restDays>
+        <rating>1</rating>
+        <days>12~18</days>
+        <goodwill>10</goodwill>
+        <penalty>8</penalty>
+        <forms>
+          <li><tag>wool</tag><theirs>lowtech</theirs><what>WoolSheep</what><instead>Cloth</instead><count>100~180</count></li>
+          <li><tag>cloth</tag><theirs>hightech</theirs><what>Cloth</what><count>100~180</count></li>
+        </forms>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>{FACTION}'s carts bring {ITEM} to the colony's gate, and come back for as much at the end of the season the Quests tab shows. Keep it dry in the stockpiles meanwhile: what is in the stores then counts, the colony's own the same as theirs.\n\nFor the keeping they'll pay {COUNT} silver. Whatever is short, the colony pays for in silver at its plain worth; without the silver, they take what there is, and remember it.</li>
+        </terms>
+        <accepted>
+          <li>The colony will keep {FACTION}'s store. Their carts are bringing {ITEM} to the gate: see it into the stockpiles.</li>
+          <li>[wool] The colony will keep {FACTION}'s wool. Their carts are bringing {ITEM} to the gate: see it into the stockpiles.</li>
+          <li>[cloth] The colony will keep {FACTION}'s cloth. Their carts are bringing {ITEM} to the gate: see it into the stockpiles.</li>
+        </accepted>
+        <reminder>
+          <li>{FACTION}'s carts come back soon for {ITEM}, and the stores are short of it.</li>
+        </reminder>
+        <doneTitles>
+          <li>[kept] {FACTION}'s store goes home</li>
+          <li>[kept,wool] {FACTION}'s wool goes to market</li>
+          <li>[kept,cloth] {FACTION}'s cloth goes home</li>
+          <li>[madegood] {FACTION}'s store, made good</li>
+        </doneTitles>
+        <done>
+          <li>[kept] Everything {FACTION} left is in the stockpiles as they left it, and their carts are coming for it with {ITEM} silver for the keeping. {PLACE} will remember the colony kept its word.</li>
+          <li>[madegood] Some of {FACTION}'s store is gone from the stockpiles. Their carts are coming for what there is, and for {ITEM} silver from the colony's stores to make the rest good at its plain worth.</li>
+        </done>
+        <failTitles>
+          <li>[short] {FACTION}'s store came up short</li>
+        </failTitles>
+        <fail>
+          <li>[short] {ITEM} of {FACTION}'s store is gone from the stockpiles, and the colony hasn't the silver to make it good. Their carts are coming for what there is, and {PLACE} will hear about it.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} have broken with the colony. Their store is left where it lies.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11W-M4. Drink for their harvest-home ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R11W_Mission_HarvestDrink</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>drink for their harvest-home</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionDelivery</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <seasons>
+          <li>Summer</li>
+          <li>Fall</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>Drink for {PLACE}'s harvest-home</li>
+          <li>The harvest-home at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[host] {HOST} of {PLACE} writes in {FACTION}'s name. The harvest is nearly in, the town will hold its harvest-home, and its own brewing has gone sour. They ask the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:tribal] {DEAD} of {FACTION} says the camp at {PLACE} will feast when the last of the harvest is in, and has nothing to drink at it. They ask the colony for {TALE}, by a set day, and will pay well.</li>
+          <li>[their:medieval] {FACTION}'s alewife at {PLACE}, {DEAD}, has lost a whole brewing to a bad cask, and the harvest supper is coming. She asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:industrial] The hall at {PLACE} is booked for the harvest dance, and {FACTION}'s brewery has burned down. {DEAD} asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:spacer] {FACTION} at {PLACE} keep the old harvest festival, and their brewing vats have failed. {DEAD} asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:empire] The steward of the knight's household at {PLACE} writes under the Empire's seal. The household holds a harvest feast for its tenants, as befits its rank, and the steward, {DEAD}, asks the colony for {TALE}, at a price fitting the Empire's dignity.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Accept the terms</label>
+            <outcome>The rider went home to tell {PLACE} the drink is coming.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will have to find their drink elsewhere.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionDelivery">
+        <!-- The kind is also one of the lines' tags (Missions.Tags), so it is never one of the variants' tags. Drink, where the
+             colony brews or keeps any (the delivery's own "drinks": beer, wine, a mod's); without, it isn't asked. -->
+        <kind>harvestdrink</kind>
+        <restDays>90</restDays>
+        <rating>2</rating>
+        <days>9~13</days>
+        <rewardFactor>1.5</rewardFactor>
+        <goodwill>12</goodwill>
+        <penalty>6</penalty>
+        <person>30~60</person>
+        <variants>
+          <li>
+            <tag>drink</tag>
+            <goals>
+              <li><what>drinks</what><count>20~35</count></li>
+            </goals>
+          </li>
+        </variants>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>{FACTION}'s list: {ITEM}, all of it in the colony's stockpiles by the day the Quests tab shows, when their carts come.\n\nFor everything, they'll pay {COUNT} silver, well over its worth. With at least half of it ready, they'll take what there is at its plain worth. Less than that, and they'll go elsewhere, and remember it.</li>
+        </terms>
+        <accepted>
+          <li>The colony has promised {PLACE} what its harvest-home needs: {ITEM}, in the stockpiles for {FACTION}'s carts.</li>
+        </accepted>
+        <ready>
+          <li>Everything {PLACE} asked for is stacked and ready, and {FACTION}'s carts are on their way.</li>
+        </ready>
+        <reminder>
+          <li>{FACTION}'s carts come soon for the harvest-home, and the stockpiles are still short: {ITEM}.</li>
+        </reminder>
+        <doneTitles>
+          <li>[delivered] Drink for {PLACE}'s harvest-home</li>
+          <li>[partial] Some of it for {PLACE}'s harvest-home</li>
+        </doneTitles>
+        <done>
+          <li>[delivered] Everything is ready, and {FACTION}'s carts are coming for it with {ITEM} silver from {DEAD}.</li>
+          <li>[delivered,their:lowtech] {FACTION}'s carts are coming for it with {ITEM} silver. {DEAD} sends word that the harvest-home at {PLACE} will be the best in years.</li>
+          <li>[delivered,their:hightech] {FACTION}'s truck is coming for it with {ITEM} silver. {DEAD} sends word that the hall at {PLACE} will be full.</li>
+          <li>[partial] Only part of the list is ready. {FACTION}'s carts are coming for what there is, with its plain worth, {ITEM} silver, and they'll look elsewhere for the rest.</li>
+        </done>
+        <failTitles>
+          <li>[missed] Nothing for {PLACE}'s harvest-home</li>
+        </failTitles>
+        <fail>
+          <li>[missed] There was far too little ready for {FACTION}'s carts to make the trip. The harvest-home at {PLACE} will be a dry one, and {DEAD} has said so to anyone who will listen.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} have broken with the colony, and the order for {PLACE}'s harvest-home is off.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

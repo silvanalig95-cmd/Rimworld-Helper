@@ -58,7 +58,10 @@ namespace ColonyCouncil
             // The content round's bad coin (World/Variety/WorldRound2.cs): good metal bought dear where the coin is mistrusted.
             ["Rimfolk_WS_BadCoin"] = RegionGoods.Steel,
             // The content round 10's region (World/Region/R10PRegion.cs): wool and leather short with the folds raided.
-            ["Rimfolk_WS_R10P_Wolves"] = RegionGoods.Textiles
+            ["Rimfolk_WS_R10P_Wolves"] = RegionGoods.Textiles,
+            // The content round 11's world (World/Variety/WorldRound11.cs): food short with the grazing burned, medicine in the fever.
+            ["Rimfolk_WS_R11W_GrassFire"] = RegionGoods.Food,
+            ["Rimfolk_WS_R11W_Fever"] = RegionGoods.Medicine
         };
 
         /// <summary>The bumper year: food cheaper at their town.</summary>
@@ -71,7 +74,10 @@ namespace ColonyCouncil
         private static readonly Dictionary<string, RegionGoods> Plenty = new Dictionary<string, RegionGoods>
         {
             ["Rimfolk_WS_R10P_GoodClip"] = RegionGoods.Textiles,
-            ["Rimfolk_WS_R10P_NewSeam"] = RegionGoods.Steel
+            ["Rimfolk_WS_R10P_NewSeam"] = RegionGoods.Steel,
+            // The content round 11's world (World/Variety/WorldRound11.cs): medicine after the herb year, wood from the great clearing.
+            ["Rimfolk_WS_R11W_HerbYear"] = RegionGoods.Medicine,
+            ["Rimfolk_WS_R11W_Clearing"] = RegionGoods.Wood
         };
 
         /// <summary>Every world event that moves a price (its defName), for the tests and the Almanac.</summary>

@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 11's camps, the world part (docs/content-round-11-world.md, R11W-K1 to R11W-K5): hay-mowers on open grassland
+    in summer, boatmen at the colony's river, lake or shore, honey-hunters in warm woods, berry-pickers on the cooler lands in
+    late summer and fall, and charcoal-burners in the woods in the cool months. Their ways in
+    Source/ColonyCouncil/Camps/CampRound11World.cs. Each in its people's age's form ([their:tribal]...). Camps' letters in their
+    flavour style; bubbles are speech, one sentence each. Goods of the player's mods first (by name, MayRequire), the game's own
+    after.
+  -->
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R11W_CampMow</defName>
+    <reportString>mowing the grass.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2600</ticks><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R11W_CampMendBoat</defName>
+    <reportString>mending the boat.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2000</ticks><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R11W_CampSmokeBees</defName>
+    <reportString>smoking out the bees.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2600</ticks><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R11W_CampClamp</defName>
+    <reportString>tending the charcoal clamp.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2600</ticks><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- ===================== R11W-K1. Hay-mowers ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_R11W_Mowers</defName>
+    <label>hay-mowers</label>
+    <workerClass>ColonyCouncil.CampWorker_R11WMowers</workerClass>
+    <arrives>6~12</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.35</weight>
+    <seasons>
+      <li>Summer</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <situationKinds>
+      <li>fire</li>
+      <li>drought</li>
+    </situationKinds>
+    <people>3~5</people>
+    <days>3~6</days>
+    <ages>14~60</ages>
+    <hireChance>0.15</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>Drink</li>
+    </buys>
+    <pride>0.2</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.5</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <tidy>Usual</tidy>
+    <works><li>Gather</li></works>
+    <animals>
+      <li><kinds><li>Donkey</li><li>Horse</li></kinds><count>1~1</count><at>picket</at></li>
+    </animals>
+    <titles>
+      <li>Hay-mowers</li>
+      <li>[their:tribal] Grass-cutters</li>
+      <li>[their:medieval] Mowers at the haying</li>
+      <li>[their:industrial] A haying gang</li>
+      <li>[their:spacer] A forage crew</li>
+    </titles>
+    <texts>
+      <li>A gang of mowers of {FACTION} has come over the grass with scythes on their shoulders. {X_nameDef} told {A_nameDef} the wild grass here stands taller than any they have seen this summer, and asked to camp {PLACE} and take a crop of it for hay.</li>
+      <li>[ws:fire] With {SITUATION} in the region, the mowers of {FACTION} are out early to cut what grass is left standing. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE}.</li>
+      <li>[their:tribal] Grass-cutters of {FACTION} have come with bone-bladed knives and bundles of twine. {X_nameDef} told {A_nameDef} their herds will need the long grass in the dry months, and asked to camp {PLACE}.</li>
+      <li>[their:medieval] Mowers of {FACTION} have come with scythes and whetstones, as they do every summer for anyone with a meadow. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} and mow the wild grass.</li>
+      <li>[their:industrial] A haying gang of {FACTION} has come with scythes and a hand-baler. {X_nameDef} told {A_nameDef} hay is fetching a good price this year, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] A forage crew of {FACTION} has come to cut wild grass for their herds, with cutters that hum. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} for a few days.</li>
+    </texts>
+    <settled>
+      <li>The mowers' camp is up {PLACE}, and the first rows of cut grass are already drying in the sun.</li>
+      <li>The mowers of {FACTION} have made camp {PLACE}, and the sound of whetstones on blades goes on until dark.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the mowers camped {PLACE} says {X_pronoun} has cut enough of other people's grass, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>The mowers of {FACTION} loaded the last of their hay and went on over the grass.</li>
+      <li>The mowers' camp {PLACE} is empty, and the ground round it is cut short as a lawn.</li>
+    </farewell>
+    <lines>
+      <li>Keep the blade low and let the weight do the work.</li>
+      <li>Cut it while the dew's on, it comes away clean.</li>
+      <li>Turn it twice and it'll be hay by tomorrow.</li>
+      <li>Rain now would ruin the lot.</li>
+      <li>[morning] Out before the sun dries the grass.</li>
+      <li>[their:tribal] The herds will thank us when the grass is gone brown.</li>
+      <li>[their:industrial] Another hundred bales and the season pays for itself.</li>
+    </lines>
+    <momentLines>
+      <li>[mow] Mind your feet, the blade doesn't care what it cuts.</li>
+      <li>[mow] This grass is thick, it'll make good hay.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} sat with the mowers {PLACE} and heard about the summer it rained for forty days and they mowed the same field three times.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>hay</key>
+        <label>Buy a load of their hay ({COUNT} silver)</label>
+        <tip>One of them carries a load of hay from their camp to the colony's gate.</tip>
+        <silver>45</silver>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and forked a load of hay onto a cloth. One of the mowers is carrying it to the colony's gate.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampBringsAny"><things><li>Hay</li></things><count>60</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>share</key>
+        <label>Take a share of the hay for the grass</label>
+        <tip>Their scythes take the wild grass round their camp, grazing the colony's animals would have had. The old custom is a share of the hay for it: they set thirty hay out at the edge of their camp for the colony. They won't like being reminded of it.</tip>
+        <tension>2</tension>
+        <warm>0</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} grumbled about it, but forked thirty hay onto the edge of their camp for the colony.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampGives"><what>Hay</what><count>30</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn the scythe with them</label>
+        <tip>{A_nameDef} spends a few hours at their side in the grass, learning to set a blade and swing it low. Practice with plants.</tip>
+        <skill>Plants</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} put a scythe in {A_nameDef}'s hands and walked {A_objective} out to the grass.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Plants</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R11W-K2. Boatmen ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_R11W_Boatmen</defName>
+    <label>boatmen</label>
+    <workerClass>ColonyCouncil.CampWorker_R11WBoatmen</workerClass>
+    <arrives>9~17</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.4</weight>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <situationKinds>
+      <li>lowwater</li>
+      <li>water</li>
+      <li>trade</li>
+    </situationKinds>
+    <people>2~4</people>
+    <days>2~5</days>
+    <ages>16~60</ages>
+    <hireChance>0.12</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>Drink</li>
+      <li>RawFood</li>
+    </buys>
+    <pride>0.25</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.6</tensionPerDay>
+    <extendChance>0.25</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Ring</sleep>
+    <tidy>Careless</tidy>
+    <works><li>Gather</li></works>
+    <titles>
+      <li>Boatmen</li>
+      <li>[their:tribal] Canoe-people</li>
+      <li>[their:medieval] Bargemen tied up for the night</li>
+      <li>[their:industrial] A launch crew</li>
+      <li>[their:spacer] A hovercraft crew</li>
+    </titles>
+    <texts>
+      <li>Boatmen of {FACTION} have run their boat in to the colony's bank and tied up. {X_nameDef} told {A_nameDef} the hull took a knock on the way, and asked to camp {PLACE} while they mend it.</li>
+      <li>[ws:lowwater] With {SITUATION} keeping the boats off their usual water, boatmen of {FACTION} have come round by the colony's. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE}.</li>
+      <li>[their:tribal] Canoe-people of {FACTION} have pulled their dugout up on the colony's bank, paddles and nets piled in it. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} for a few nights.</li>
+      <li>[their:medieval] Bargemen of {FACTION} have tied up at the colony's bank with a load for the market towns. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} and see to a sprung plank.</li>
+      <li>[their:industrial] A launch crew of {FACTION} has nosed in to the colony's bank with a smoking engine and a cargo under tarpaulins. {X_nameDef} asked {A_nameDef} to camp {PLACE} while they fix it.</li>
+      <li>[their:spacer] A hovercraft crew of {FACTION} has set down at the colony's water with a torn skirt. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} while they patch it.</li>
+    </texts>
+    <settled>
+      <li>The boatmen's camp is up {PLACE}, the boat drawn up on the bank and a fire going beside it.</li>
+      <li>The boatmen of {FACTION} have made camp {PLACE}, and their cargo is stacked under a cover by the water.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the boatmen camped {PLACE} says {X_pronoun} has had enough of wet feet and other people's cargo, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>The boatmen of {FACTION} pushed off from the colony's bank and went on down the water.</li>
+      <li>The boatmen's camp {PLACE} is empty, and only the marks of the keel are left on the bank.</li>
+    </farewell>
+    <lines>
+      <li>The water's lower than it was last year.</li>
+      <li>Never trust a bank you haven't tied up at before.</li>
+      <li>We'll be on the water again by first light.</li>
+      <li>Keep the cargo dry, that's the whole job.</li>
+      <li>[morning] Check the lines before anything else.</li>
+      <li>[their:tribal] The water carries us, we only steer.</li>
+      <li>[their:industrial] The engine runs on prayer and spare parts.</li>
+    </lines>
+    <momentLines>
+      <li>[boat] Pass me the pitch, this seam's leaking again.</li>
+      <li>[boat] Hold her steady while I get under the keel.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} sat with the boatmen {PLACE} and heard about the flood that carried their boat clean over a town wall.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>cargo</key>
+        <label>Buy some of their cargo ({COUNT} silver)</label>
+        <tip>One of them carries some of their cargo up to the colony's gate: goods of their people's age (pemmican, wine or beer, chemfuel, components).</tip>
+        <silver>60</silver>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and pulled the cover off the cargo. One of the boatmen is carrying the colony's share up to the gate.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11WCargo"><count>40</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>planks</key>
+        <label>Sell them forty logs for the mending</label>
+        <tip>One of the colony carries forty logs from the stores down to their camp for the boat's planks and patches, and they pay a little over the wood's worth, set out at the edge of their camp.</tip>
+        <tension>-3</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} looked the logs over and said they would do. The silver will be at the edge of their camp.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>wood for the boatmen</label><what>wood</what><count>40</count><to>Camp</to><steward>false</steward></li>
+          <li Class="ColonyCouncil.DilemmaEffect_R11WCampPays"><what>wood</what><count>40</count><factor>1.2</factor></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn how they caulk a hull</label>
+        <tip>{A_nameDef} spends a few hours with them at the boat, learning how a seam is stopped and a plank is fitted. Practice in construction.</tip>
+        <skill>Construction</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} handed {A_nameDef} a pot of pitch and showed {A_objective} the worst seam.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Construction</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R11W-K3. Honey-hunters ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_R11W_HoneyHunters</defName>
+    <label>honey-hunters</label>
+    <workerClass>ColonyCouncil.CampWorker_R11WHoneyHunters</workerClass>
+    <arrives>7~13</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.35</weight>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <situationKinds>
+      <li>herbyear</li>
+      <li>harvest</li>
+    </situationKinds>
+    <people>2~3</people>
+    <days>3~6</days>
+    <ages>14~60</ages>
+    <hireChance>0.1</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>RawFood</li>
+    </buys>
+    <pride>0.2</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.5</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Ring</sleep>
+    <tidy>Usual</tidy>
+    <works><li>Gather</li></works>
+    <titles>
+      <li>Honey-hunters</li>
+      <li>[their:tribal] Honey-climbers</li>
+      <li>[their:medieval] Wild-honey gatherers</li>
+      <li>[their:industrial] Honey collectors</li>
+      <li>[their:spacer] A wild-hive survey team</li>
+    </titles>
+    <texts>
+      <li>Honey-hunters of {FACTION} have come into the trees with smoke-pots and long ropes. {X_nameDef} told {A_nameDef} there are wild hives in the old trees here, and asked to camp {PLACE} while they take the honey.</li>
+      <li>[ws:herbyear] With {SITUATION} in the region, the woods are full of flowers and the wild bees are heavy with honey. {X_nameDef} of {FACTION} asked {A_nameDef} for leave to camp {PLACE}.</li>
+      <li>[their:tribal] Honey-climbers of {FACTION} have come with bark ropes and pots of smouldering moss. {X_nameDef} told {A_nameDef} the bees here build high, and asked to camp {PLACE}.</li>
+      <li>[their:medieval] Wild-honey gatherers of {FACTION} have come with smoke-pots, ladders and crocks. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} and take the honey from the hollow trees.</li>
+      <li>[their:industrial] Honey collectors of {FACTION} have come with veils, bellows smokers and a crate of jars. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} for a few days.</li>
+      <li>[their:spacer] A wild-hive survey team of {FACTION} has come to sample the bees and take the honey, in sealed suits. {X_nameDef} asked {A_nameDef} to camp {PLACE}.</li>
+    </texts>
+    <settled>
+      <li>The honey-hunters' camp is up {PLACE}, and a row of crocks stands by the fire waiting to be filled.</li>
+      <li>The honey-hunters of {FACTION} have made camp {PLACE}, and the smell of smoke and wax hangs over it.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the honey-hunters camped {PLACE} says {X_pronoun} has been stung enough for one life, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>The honey-hunters of {FACTION} packed their crocks and ropes and went on through the trees.</li>
+      <li>The honey-hunters' camp {PLACE} is empty, and the bees are back in the old trees.</li>
+    </farewell>
+    <lines>
+      <li>Slow hands, and the bees forgive you.</li>
+      <li>Leave them enough for the winter, or there's nothing next year.</li>
+      <li>The dark honey from the high hives is the best.</li>
+      <li>I've been stung so often I don't feel it any more.</li>
+      <li>[morning] The bees are sleepy in the cool, that's the time.</li>
+      <li>[their:tribal] Follow the bird that calls, it knows where the hives are.</li>
+      <li>[their:industrial] A smoker and a veil, that's all the gear you need.</li>
+    </lines>
+    <momentLines>
+      <li>[smoke] More smoke, they're still angry up there.</li>
+      <li>[smoke] Hold the rope steady while I go up.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} sat with the honey-hunters {PLACE} and heard about the hive so big it took four of them two days to empty.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>honey</key>
+        <label>Buy a crock of their honey ({COUNT} silver)</label>
+        <tip>One of them carries a crock of honey from their camp to the colony's gate: Medieval 2's raw honey, else RimBees' honey.</tip>
+        <silver>45</silver>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and sealed a crock with wax. One of them is carrying it to the colony's gate.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampBringsAny"><things><li MayRequire="oskarpotocki.vfe.medieval2">VFEM2_Honey</li><li MayRequire="sarg.rimbees">RB_BaseHoney</li></things><count>15</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>share</key>
+        <label>Take a share of the honey for the trees</label>
+        <tip>The hives they take are in the trees on the colony's land, and the old custom is a share for the landholder: they set ten of the honey out at the edge of their camp. They won't like being reminded of it.</tip>
+        <tension>2</tension>
+        <warm>0</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} sighed and set ten of the honey out at the edge of their camp for the colony.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11WHoneyShare"><count>10</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} go up the trees with them</label>
+        <tip>{A_nameDef} spends a few hours with them at the hives, learning how to smoke a nest quiet and where the wild bees build. Practice with plants.</tip>
+        <skill>Plants</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} handed {A_nameDef} a smoke-pot and pointed up into the branches.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Plants</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R11W-K4. Berry-pickers ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_R11W_BerryPickers</defName>
+    <label>berry-pickers</label>
+    <workerClass>ColonyCouncil.CampWorker_R11WBerryPickers</workerClass>
+    <arrives>7~12</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.35</weight>
+    <seasons>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <situationKinds>
+      <li>hunger</li>
+      <li>harvest</li>
+    </situationKinds>
+    <people>3~5</people>
+    <days>3~5</days>
+    <ages>8~70</ages>
+    <family>true</family>
+    <hireChance>0.08</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>RawFood</li>
+    </buys>
+    <pride>0.15</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.5</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <tidy>Usual</tidy>
+    <works><li>Gather</li></works>
+    <gathers>
+      <li>Plant_Berry</li>
+      <li MayRequire="ludeon.rimworld.odyssey">Plant_Berry_Leafless</li>
+      <li MayRequire="ludeon.rimworld.odyssey">Plant_Strawberry_Wild</li>
+      <li MayRequire="regrowth.botr.core">RG_Plant_Raspberry</li>
+      <li MayRequire="vanillaexpanded.vplantse">VCE_BearBerryBush</li>
+    </gathers>
+    <titles>
+      <li>Berry-pickers</li>
+      <li>[their:tribal] Berry-gatherers</li>
+      <li>[their:medieval] A family at the berrying</li>
+      <li>[their:industrial] Seasonal pickers</li>
+      <li>[their:spacer] A wild-fruit sampling crew</li>
+    </titles>
+    <texts>
+      <li>A family of {FACTION} has come with baskets on their backs and stained fingers. {X_nameDef} told {A_nameDef} the wild berries round the colony are as thick as any they know, and asked to camp {PLACE} while they pick.</li>
+      <li>[ws:hunger] With {SITUATION} in the region, families of {FACTION} are out picking anything that grows wild. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE}.</li>
+      <li>[their:tribal] Berry-gatherers of {FACTION} have come with bark baskets and their children. {X_nameDef} told {A_nameDef} they come back to this ground every year the berries ripen, and asked to camp {PLACE}.</li>
+      <li>[their:medieval] A family of {FACTION} has come for the berrying, as country people do at the end of summer. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} a few days.</li>
+      <li>[their:industrial] Seasonal pickers of {FACTION} have come with crates for the jam works in town. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} and pick the wild bushes.</li>
+      <li>[their:spacer] A wild-fruit sampling crew of {FACTION} has come to pick and catalogue the land's berries. {X_nameDef} asked {A_nameDef} to camp {PLACE}.</li>
+    </texts>
+    <settled>
+      <li>The berry-pickers' camp is up {PLACE}, baskets stacked by the fire and the children already out among the bushes.</li>
+      <li>The pickers of {FACTION} have made camp {PLACE}, and there are berries spread out on cloths to dry.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the berry-pickers camped {PLACE} says {X_pronoun} would like to stay where the berries grow, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>The berry-pickers of {FACTION} shouldered their full baskets and went on.</li>
+      <li>The pickers' camp {PLACE} is empty, and the nearest bushes are picked bare.</li>
+    </farewell>
+    <lines>
+      <li>One for the basket, one for me.</li>
+      <li>The best ones are always underneath.</li>
+      <li>Dry them in the sun and they'll keep all winter.</li>
+      <li>Mind the thorns, they get your sleeves.</li>
+      <li>[morning] Pick before it's hot, they bruise less.</li>
+      <li>[their:tribal] The bears know where the good bushes are, follow their paths.</li>
+      <li>[their:industrial] The jam works pays by the crate, not by the hour.</li>
+    </lines>
+    <momentLines>
+      <li>[pick] This bush is loaded, bring the big basket.</li>
+      <li>[pick] Leave the green ones, they'll be ready in a few days.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} sat with the berry-pickers {PLACE} and heard about the year a bear sat down in the middle of their bushes and ate half the crop.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>berries</key>
+        <label>Buy a basket of their berries ({COUNT} silver)</label>
+        <tip>One of them carries a basket of berries from their camp to the colony's gate.</tip>
+        <silver>40</silver>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and filled a basket to the brim. One of the children is carrying it to the colony's gate.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampBringsAny"><things><li>RawBerries</li></things><count>40</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>share</key>
+        <label>Take a share of the berries for the bushes</label>
+        <tip>They are picking the wild bushes on the colony's land, berries the colony's own could have picked. The old custom is a share for the landholder: they set twenty berries out at the edge of their camp. They won't like being reminded of it.</tip>
+        <tension>2</tension>
+        <warm>0</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} shrugged and tipped twenty berries onto a cloth at the edge of their camp for the colony.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampGives"><what>RawBerries</what><count>20</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn where the best grow</label>
+        <tip>{A_nameDef} spends a few hours with them among the bushes, learning which grow sweetest and when each is ready. Practice with plants.</tip>
+        <skill>Plants</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} handed {A_nameDef} a basket and led {A_objective} off along the bushes.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Plants</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R11W-K5. Charcoal-burners ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_R11W_Charcoal</defName>
+    <label>charcoal-burners</label>
+    <workerClass>ColonyCouncil.CampWorker_R11WCharcoal</workerClass>
+    <arrives>8~15</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.35</weight>
+    <seasons>
+      <li>Fall</li>
+      <li>Winter</li>
+      <li>Spring</li>
+      <li>PermanentWinter</li>
+    </seasons>
+    <situationKinds>
+      <li>clearing</li>
+      <li>scarcity</li>
+    </situationKinds>
+    <people>2~4</people>
+    <days>4~7</days>
+    <ages>16~65</ages>
+    <hireChance>0.12</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>Drink</li>
+    </buys>
+    <pride>0.25</pride>
+    <breakTerms>0.08</breakTerms>
+    <tensionPerDay>0.7</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <chopsPerDay>1</chopsPerDay>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <tidy>Careless</tidy>
+    <works><li>Chop</li></works>
+    <titles>
+      <li>Charcoal-burners</li>
+      <li>[their:tribal] Coal-makers</li>
+      <li>[their:medieval] Colliers of the woods</li>
+      <li>[their:industrial] A charcoal crew</li>
+      <li>[their:spacer] A carbon crew</li>
+    </titles>
+    <texts>
+      <li>Charcoal-burners of {FACTION} have come into the woods with spades and sacks, black to the elbows. {X_nameDef} told {A_nameDef} their smiths need charcoal before the winter, and asked to camp {PLACE} and burn a clamp.</li>
+      <li>[ws:clearing] With {SITUATION} in the region, the charcoal-burners of {FACTION} are out wherever there is wood. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE}.</li>
+      <li>[their:tribal] Coal-makers of {FACTION} have come with digging sticks and baskets of earth. {X_nameDef} told {A_nameDef} their smiths need the black wood that burns hot, and asked to camp {PLACE}.</li>
+      <li>[their:medieval] Colliers of {FACTION} have come to the colony's woods with spades and turfs, as they do in the cool months. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} and build a clamp.</li>
+      <li>[their:industrial] A charcoal crew of {FACTION} has come with a cart of sheet-iron for their kiln. {X_nameDef} told {A_nameDef} the town's forges are short of coal, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] A carbon crew of {FACTION} has come to burn wood down for filter charcoal, in masks. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} a few days.</li>
+    </texts>
+    <settled>
+      <li>The charcoal-burners' camp is up {PLACE}, and a mound of logs and turf beside the fire has started to smoke.</li>
+      <li>The colliers of {FACTION} have made camp {PLACE}, and the smell of their smoke carries a long way through the trees.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the charcoal-burners camped {PLACE} says {X_pronoun} is tired of sleeping beside a smoking mound, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>The charcoal-burners of {FACTION} raked out the last of their clamp, bagged the charcoal and went on.</li>
+      <li>The charcoal-burners' camp {PLACE} is empty, and there is a black ring in the ground where the clamp stood.</li>
+    </farewell>
+    <lines>
+      <li>Burn it too fast and you get ash, too slow and you get wood.</li>
+      <li>Somebody has to sit up with the clamp all night.</li>
+      <li>Blue smoke means it's nearly done.</li>
+      <li>Close that gap, it's letting the air in.</li>
+      <li>[morning] Let's see how it burned in the night.</li>
+      <li>[their:tribal] The smiths pay in knives, and knives are worth more than silver.</li>
+      <li>[their:industrial] The forges take every sack we bring.</li>
+    </lines>
+    <momentLines>
+      <li>[clamp] More turf on the windward side, it's burning too hot.</li>
+      <li>[clamp] Smell that, it's turning right.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} sat with the charcoal-burners {PLACE} and heard about the clamp that burned for nine days without anyone daring to open it.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>logs</key>
+        <label>Sell them sixty logs for the clamp</label>
+        <tip>One of the colony carries sixty logs from the stores down to their camp, so they need fell less of the land's wood, and they pay a little over the wood's worth, set out at the edge of their camp.</tip>
+        <tension>-3</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} looked the logs over and said they would burn well. The silver will be at the edge of their camp.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>wood for the charcoal-burners</label><what>wood</what><count>60</count><to>Camp</to><steward>false</steward></li>
+          <li Class="ColonyCouncil.DilemmaEffect_R11WCampPays"><what>wood</what><count>60</count><factor>1.2</factor></li>
+        </effects>
+      </li>
+      <li>
+        <key>fee</key>
+        <label>Take their fee for the wood</label>
+        <tip>They fell some of the land's trees for their clamp, and the old custom is a fee for the wood: they set forty silver out at the edge of their camp. They won't like being reminded of it.</tip>
+        <tension>2</tension>
+        <warm>0</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} counted out the fee for the wood and set it at the edge of their camp for the colony.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampGives"><what>silver</what><count>40</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn how they burn a clamp</label>
+        <tip>{A_nameDef} spends a few hours at their side at the clamp, learning how the logs are stacked and the air kept out. Practice in crafting.</tip>
+        <skill>Crafting</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} handed {A_nameDef} a spade and showed {A_objective} where the turf goes.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Crafting</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+</Defs>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Content round 11, the world part (docs/content-round-11-world.md). CC_R11W_ keys are the round's own words beside its
+       defs: plain words for messages and the answers' impact lines. The camps, world events, missions and encounters keep
+       their words in their defs (Defs/CampDefs/Rimfolk_Round11_Camps_World.xml, Defs/WorldSituationDefs/Rimfolk_Round11_World.xml,
+       Defs/MissionDefs/Rimfolk_Round11_Away_Missions.xml, Defs/EncounterDefs/Rimfolk_Round11_Away_Encounters.xml). -->
+
+  <!-- ===== R11W-W2. The lambing: young beasts handed over ===== -->
+  <CC_R11W_Young_Impact>{0} young {1} handed over, the colony's from then on</CC_R11W_Young_Impact>
+  <CC_R11W_Young_ImpactBrief>young {0}</CC_R11W_Young_ImpactBrief>
+  <CC_R11W_Young_Given>{0} young {1} handed over at the gate are the colony's now.</CC_R11W_Young_Given>
+
+</LanguageData>

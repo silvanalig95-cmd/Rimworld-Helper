@@ -185,6 +185,10 @@ CLASSES = {
     "WorldEffect_R8CStock": ("silver", "spend"), "WorldEffect_R8CForestBeasts": ("animal",),
     # The content round's ninth part, the land and the world (World/Variety/WorldRound9.cs).
     "WorldEffect_R9WGoods": ("goods",),
+    # Content round 11's world part (World/Variety/WorldRound11.cs, Camps/CampRound11World.cs): the young beasts handed over at
+    # the gate, what a camp pays for goods carried to its fire, the boatmen's cargo by their age, the honey-hunters' share.
+    "WorldEffect_R11WYoung": ("animal",), "DilemmaEffect_R11WCampPays": ("silver",), "DilemmaEffect_R11WCargo": ("goods",),
+    "DilemmaEffect_R11WHoneyShare": ("goods",),
     # The gods' camps (Gods/World/GodCamps.cs): the pilgrims' prayers (their god notices, which nothing says), the seer's words.
     "DilemmaEffect_GodPilgrims": ("soft",), "DilemmaEffect_GodSeer": ("words",),
 }

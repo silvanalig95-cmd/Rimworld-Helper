@@ -702,3 +702,9 @@ Rimfolk_WS_FrostFair [end:thaw] told after, far away
 Rimfolk_R10Q_DeserterSearchers [option 0] done by the part's own code: the deserter walks off with the searchers and the officer pays where they stand (HappeningWorker_R10QDeserterHide.Answered, R10QDeserterRules.Take)
 Rimfolk_R10Q_DeserterSearchers [option 1] done by the part's own code: the searchers walk round the colony for a few hours, then leave with or without the deserter (HappeningWorker_R10QDeserterHide.Answered, Answer)
 Rimfolk_Storyline_R10QDeserterOath [option 0] done by the part's own code: the deserter walks in to the gate and joins the colony (HappeningWorker_R10QDeserterOath, Arrivals.Join)
+
+# Content round 11's world part (Defs/MissionDefs/Rimfolk_Round11_Away_Missions.xml, Defs/WorldSituationDefs/Rimfolk_Round11_World.xml)
+Rimfolk_R11W_Mission_HarvestDrink [option 0] the rider's message going home: the delivery itself is the mission's carts at the gate (HappeningWorker_MissionDelivery)
+Rimfolk_R11W_Mission_HarvestDrink [option 1] refusal
+Rimfolk_WS_R11W_HerbYear [end:dried] told after, far away at their town
+Rimfolk_WS_R11W_Fever [end:hard] told after, far away at their town

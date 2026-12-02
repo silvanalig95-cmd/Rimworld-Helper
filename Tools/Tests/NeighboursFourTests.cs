@@ -73,7 +73,9 @@ public static class NeighboursFourTests
             // Content round 9's two missions, the orchard and the winter cloth (Tools/Tests/Round9PeopleTests.cs).
             "Rimfolk_Round9_Away_Missions.xml",
             // Content round 10's six quests at home (Tools/Tests/Round10QuestsTests.cs).
-            "Rimfolk_Round10_Quests.xml" };
+            "Rimfolk_Round10_Quests.xml",
+            // Content round 11's four requests of the world part (Tools/Tests/Round11WorldTests.cs).
+            "Rimfolk_Round11_Away_Missions.xml" };
         float before = 0f, after = 0f;
         foreach (var f in missionFiles)
             foreach (var d in XDocument.Load(f).Root!.Elements("IncidentDef"))
