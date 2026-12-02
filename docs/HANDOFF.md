@@ -1030,6 +1030,26 @@ most sense." So, in this order, three builds at a time:
   (R9P) and land and world (R9W). Running next, in worktrees: a review of the quests and storylines (RQS), a review of
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
   and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT). Each is merged and released on its own.
+- **Done (2 December 2026, 0.356.0; round 10): a review of the saints, the old powers and the beasts**, in a worktree,
+  merged; `docs/review-saints-powers-beasts.md`, `Tools/saints_powers_beasts_audit.py`. Fixed: the stampede's blow (the
+  game's raw blunt 6 to 16, head and neck possible) is `Harm.Injure`, a bruise on an arm, a leg or the torso, noted
+  for the budget, with a short stun (`Beasts/GreatHerds.cs` `Knock`); a region legend timed out under a caravan on its
+  way (now waits a day at a time, ten at most, `BeastsMath.LegendHeld`; moving on anyway the beast walks off); someone
+  resurrected could be made a saint, and a resurrected saint kept a death day (`Saints.LivesAgain`,
+  `SaintsMath.IdNumber`); dread of the damned re-added past the 200-pair cap (now pruned of the dead daily, `MayFear`,
+  oldest never dropped); the uncanny attacks never noted `HarmKinds.Uncanny` as come (`OldPowersFinds.Wake`,
+  `OldPowersNight.DeadRoad`); a god going by through `GodWill.Chance`; a beast nemesis's return scaled by `Harm.Scale`
+  (none with hurts off); ended pack alphas, fled beasts and an oath's sworn kept by reference; a relic set aside by the
+  priest or someone at home when the asker is away (`SetsAside`); the casters' card said what each really got
+  (`FillMana` reads `TM_Mana`). The sick and hurt come to pray at a healer saint's place (`SickComes`, heals nobody).
+  Quiet Wonders: memory lights off a saint's relic and grave, grit off the humming stone, mist along the dead's road.
+  Lighter: the spell scroll list read once, the statue's button no longer builds its menu each frame, the stampede reads
+  the map's pawns once a look. The save: one statue to Al-Hakam, six faith saints, the old powers twice, the alpha
+  Bonebreaker still wild, no legend yet (day 25). Not tried in the game: all of it. Mods that would help (subscribed, not
+  enabled): Dark Ages: Beasts and Monsters (https://steamcommunity.com/sharedfiles/filedetails/?id=3472275628, 1.5 to
+  1.7; eight creatures big enough for a region legend, herd beasts for the great herds, predators for pack alphas, all
+  picked by size and kind); Medieval Total Rim: Animals (3806262056) for horses and cattle in the herds. Tests:
+  ReviewSaintsPowersBeastsTests.
 - **Done (2 December 2026, 0.355.0; round 10): a review of the everyday ailments, setbacks and pressures**, in a
   worktree, merged; `docs/review-ailments-setbacks.md`. A measuring mode in the balance tool (`dotnet run -c Release
   --project Tools/Balance -- --ailments`, `Tools/Balance/AilmentRates.cs`; the Balance tool builds again, it lacked

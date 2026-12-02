@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Saints, old powers and beasts, reviewed
+
+*2 December 2026, version 0.356.0*
+
+- A stampeding beast now knocks someone down with a bruise on an arm, a leg or the body and a moment on the ground, never a blow to the head.
+- A legend of the region now waits for a caravan already on its way, instead of leaving the region as it arrives.
+- Someone brought back to life is no longer put to the council as a saint, and a saint who lives again has no day of their death kept.
+- The sick and the hurt now come to pray at a healer saint's grave or statue.
+- A beast that comes back for blood now follows the setting for everyday hurts, and never comes with it off.
+- With Quiet Wonders, memory lights rise off a saint's grave on their day and off a relic as it is laid, the humming stone sheds grit, and the dead on the road leave a low mist.
+
 ## Everyday ailments, reviewed
 
 *2 December 2026, version 0.355.0*
