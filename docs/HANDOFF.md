@@ -1060,12 +1060,28 @@ most sense." So, in this order, three builds at a time:
   events of faith, drink and the neighbours (R14, released 0.391.0); a review of round 14 against
   the game (RR14, released 0.392.0); a review of the shared
   answer effects (visits, work parties, handed-over work, bills, blueprints, couriers) against the game (RAE, released 0.393.0); a review of
-  the shared casting, timing and conditions of the questions and events, and goods promised twice (RCA). The player asked on 2
+  the shared casting, timing and conditions of the questions and events, and goods promised twice (RCA, released 0.394.0). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.394.0): a review of the shared casting, timing and conditions**, in a worktree, merged;
+  `docs/review-casting.md` (158 of 380 questions cast through the base, the rest in 31 places of their own; the events'
+  `Cast`/`PickA`, camps, world events; the re-check at the answer; `TryFire`, `ComesInAFight`, `SubjectMemory`,
+  `LetterGap`, seasons, lands, era tags; goods). Fixed: questions cast from `ResidentsOf`, so A RimWorld of Magic's
+  raised undead and Anomaly's ghouls could quarrel or help (now `PeopleOf` everywhere, `DilemmaContext.Colonists` too,
+  every role takes only a person, the mood average leaves undead out); 35 event, camp and world event sites named a
+  downed or broken grown-up as the one who acted (new `IncidentWorker_Happening.GrownAndUp`; world events
+  `OneToName`, up and about first; a seat holder in a break no longer speaks); questions asked without force came
+  mid-raid (`TryFire` holds every caller in a fight; the kin-in-cells check waits it out); a colonist walking to the
+  map edge to set off could be cast (`People.SettingOut`, `ReviewCastingMath.SetOutJobs`); a baby could be cast
+  "carrying sacks" back too soon and was tagged "teen" (`HealthWorkers.cs`, `Flavor.cs`). Goods promised twice:
+  `PlayCarry.Promised` adds what pending carry errands still owe and what unsettled couriers have left to take, by
+  `PlayCarry.KeyOf`; CarryOut, Consume and Needs grey the answer when what is free is too little (`CC_RC_Promised`).
+  To watch: B dead or gone by the answer is still named; the commissions' maker kept when down; about 120 events read
+  the stores as they stand; events fired by Rimfolk's own hand are not recorded as fired (world events fire some twice
+  on purpose); envoys packing can still be cast; a camp's good turn can name a child. Tests: ReviewCastingTests.
 - **Done (2 December 2026, 0.393.0): a review of the answers' shared effects against the game**, in a worktree,
   merged; `docs/review-answer-effects.md` (about 50 shared effects and helpers with their use counts: Thought 3,134,
   Trust 813, Learn 453, CarryOut 399, Visit 314, EventGoodwill 304, SendAway 281, Consume 221, Lesson 166, WorkParty

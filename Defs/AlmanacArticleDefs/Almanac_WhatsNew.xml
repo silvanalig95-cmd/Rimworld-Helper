@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.394.0</version>
+        <date>2 December 2026</date>
+        <title>Who the questions and events pick</title>
+        <points>
+          <li>The council's questions are only about the colony's people: a raised undead or a ghoul is never asked about, and never picked to help with an answer.</li>
+          <li>An event with nobody particular in mind names someone up and in their right mind, never a colonist lying in a sickbed or in a mental break.</li>
+          <li>Nobody walking to the edge of the map to set off on a journey is caught up in a new question or event on the way.</li>
+          <li>Questions about kin in the cells, help sent home or a camp's trouble now wait until a fight is over.</li>
+          <li>Two answers given close together no longer promise the same silver or goods: what an errand or a courier has yet to collect counts as gone, and the greyed answer says so.</li>
+          <li>A baby is never the one getting up too soon after an illness, and is no longer given a teenager's lines.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.393.0</version>
         <date>2 December 2026</date>
         <title>The answers' shared work, read against the game</title>

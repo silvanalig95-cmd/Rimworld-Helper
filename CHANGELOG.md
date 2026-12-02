@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Who the questions and events pick
+
+*2 December 2026, version 0.394.0*
+
+- The council's questions are only about the colony's people: a raised undead or a ghoul is never asked about, and never picked to help with an answer.
+- An event with nobody particular in mind names someone up and in their right mind, never a colonist lying in a sickbed or in a mental break.
+- Nobody walking to the edge of the map to set off on a journey is caught up in a new question or event on the way.
+- Questions about kin in the cells, help sent home or a camp's trouble now wait until a fight is over.
+- Two answers given close together no longer promise the same silver or goods: what an errand or a courier has yet to collect counts as gone, and the greyed answer says so.
+- A baby is never the one getting up too soon after an illness, and is no longer given a teenager's lines.
+
 ## The answers' shared work, read against the game
 
 *2 December 2026, version 0.393.0*
