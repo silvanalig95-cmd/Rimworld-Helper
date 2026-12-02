@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The content round 11's council questions and events on the map (docs/content-round-11-council.md): what each answer
+       does, on its sheet before the choice (CC_R11C_Impact_*, the short form *Brief), why an answer can't be given now, and
+       the messages as the work is set going. Plain words: event cards, messages and the interface. -->
+
+  <!-- ===================== Council: the rich ground ===================== -->
+  <CC_R11C_NoGround>There is no open ground left there for a field.</CC_R11C_NoGround>
+  <CC_R11C_Impact_Field_rich>a field of {N} cells on the rich ground beyond the fields, for {CROP}; the growers clear what grows there and sow it</CC_R11C_Impact_Field_rich>
+  <CC_R11C_Impact_Field_near>a field of {N} cells on the plain ground right beside the colony's fields, for {CROP}, for the growers to sow</CC_R11C_Impact_Field_near>
+  <CC_R11C_Impact_FieldBrief>a new field of {CROP}</CC_R11C_Impact_FieldBrief>
+  <CC_R11C_FieldMarked_rich>A field of {N} cells is marked on the rich ground beyond the fields, for {CROP}.</CC_R11C_FieldMarked_rich>
+  <CC_R11C_FieldMarked_near>A field of {N} cells is marked beside the colony's fields, for {CROP}.</CC_R11C_FieldMarked_near>
+
+  <!-- ===================== Council and events: stone in place of wood ===================== -->
+  <CC_R11C_NoStoneWalls>There are no wooden walls there the colony's stone blocks could replace now.</CC_R11C_NoStoneWalls>
+  <CC_R11C_Impact_StoneWalls>{N} wooden walls marked to be rebuilt in {BLOCKS} by the builders ({COST} blocks)</CC_R11C_Impact_StoneWalls>
+  <CC_R11C_Impact_StoneWallsBrief>wooden walls rebuilt in stone</CC_R11C_Impact_StoneWallsBrief>
+  <CC_R11C_StoneWallsMarked>{N} wooden walls are marked to be rebuilt in {BLOCKS}.</CC_R11C_StoneWallsMarked>
+  <CC_R11C_NoStoneFloor>The colony has no stone floor it can lay in the kitchen now.</CC_R11C_NoStoneFloor>
+  <CC_R11C_Impact_StoneFloor>{N} cells of the kitchen floor marked to be laid in {FLOOR} by the builders ({COST} blocks); a stone floor is easier to keep clean</CC_R11C_Impact_StoneFloor>
+  <CC_R11C_Impact_StoneFloorBrief>a stone floor in the kitchen</CC_R11C_Impact_StoneFloorBrief>
+  <CC_R11C_StoneFloorMarked>{N} cells of the kitchen floor are marked to be laid in {FLOOR}.</CC_R11C_StoneFloorMarked>
+
+  <!-- ===================== Council: a gift for cool neighbours ===================== -->
+  <CC_R11C_NoPiece>There is no fine piece in the stores to give.</CC_R11C_NoPiece>
+
+  <!-- ===================== Council: the path to the fields ===================== -->
+  <CC_R11C_NoPath_stone>The colony has not enough stone blocks for a path, or no stone floor it can lay.</CC_R11C_NoPath_stone>
+  <CC_R11C_NoPath_wood>The colony has not enough wood for a plank walk, or cannot lay one yet.</CC_R11C_NoPath_wood>
+  <CC_R11C_Impact_Path>a path of {FLOOR} {N} cells long marked from the colony's door to its fields, for the builders ({COST} {STUFF}); walking on it is quicker than on the track</CC_R11C_Impact_Path>
+  <CC_R11C_Impact_PathBrief>a path to the fields</CC_R11C_Impact_PathBrief>
+  <CC_R11C_PathMarked>A path of {FLOOR} {N} cells long is marked from the colony's door to its fields.</CC_R11C_PathMarked>
+
+  <!-- ===================== Council: the rough stone ===================== -->
+  <CC_R11C_NoRough_floors>There is no rough stone floor left in the rooms to smooth.</CC_R11C_NoRough_floors>
+  <CC_R11C_NoRough_walls>There are no rough rock walls round the dining room or the hall to smooth.</CC_R11C_NoRough_walls>
+  <CC_R11C_Impact_Smooth_floors>{N} cells of rough stone floor in the bedrooms, the dining room and the hall marked for the builders to smooth</CC_R11C_Impact_Smooth_floors>
+  <CC_R11C_Impact_Smooth_walls>{N} rough rock walls round the dining room and the hall marked for the builders to smooth</CC_R11C_Impact_Smooth_walls>
+  <CC_R11C_Impact_SmoothBrief>rough stone smoothed</CC_R11C_Impact_SmoothBrief>
+  <CC_R11C_SmoothMarked_floors>{N} cells of rough floor are marked for smoothing.</CC_R11C_SmoothMarked_floors>
+  <CC_R11C_SmoothMarked_walls>{N} rough walls are marked for smoothing.</CC_R11C_SmoothMarked_walls>
+
+  <!-- ===================== Council: the butcher's block ===================== -->
+  <CC_R11C_ButcherMoved>The butchering is no longer done in the kitchen.</CC_R11C_ButcherMoved>
+  <CC_R11C_NoButcherPlace>There is nowhere out of the kitchen the butcher's table would fit.</CC_R11C_NoButcherPlace>
+  <CC_R11C_Impact_ButcherMove>the {TABLE} marked to be moved out of the kitchen by the builders</CC_R11C_Impact_ButcherMove>
+  <CC_R11C_Impact_ButcherMoveBrief>the butchering moved out of the kitchen</CC_R11C_Impact_ButcherMoveBrief>
+  <CC_R11C_ButcherMoving>The {TABLE} is marked to be moved out of the kitchen.</CC_R11C_ButcherMoving>
+
+  <!-- ===================== Council: the spare arms ===================== -->
+  <CC_R11C_NoNeighbours>No people at peace with the colony has a town to send to.</CC_R11C_NoNeighbours>
+  <CC_R11C_NoArms>There are no spare weapons left in the stores.</CC_R11C_NoArms>
+  <CC_R11C_Impact_Arms>{N} spare weapons from the stores (worth about {WORTH} silver) set aside for their people to come for</CC_R11C_Impact_Arms>
+  <CC_R11C_Impact_ArmsBrief>the spare weapons given away</CC_R11C_Impact_ArmsBrief>
+
+  <!-- ===================== Council: the herd in the crops ===================== -->
+  <CC_R11C_NoFence>The colony cannot build fences yet.</CC_R11C_NoFence>
+  <CC_R11C_NoFenceRoom>There is no open ground round the field for a fence.</CC_R11C_NoFenceRoom>
+  <CC_R11C_Impact_Fence>a fence {N} cells long marked round the field, for the builders; people step over it, the animals can't</CC_R11C_Impact_Fence>
+  <CC_R11C_Impact_FenceBrief>a fence round the field</CC_R11C_Impact_FenceBrief>
+  <CC_R11C_FenceMarked>A fence {N} cells long is marked round the field.</CC_R11C_FenceMarked>
+
+  <!-- ===================== Council: sent for it ===================== -->
+  <CC_R11C_NoFavour>{FACTION} do not think well enough of the colony to be asked a favour.</CC_R11C_NoFavour>
+  <CC_R11C_SentFor_paid>The colony has sent to {FACTION} for {WHAT}, paid in silver. Their people will bring it.</CC_R11C_SentFor_paid>
+  <CC_R11C_SentFor_favour>The colony has asked {FACTION} for {WHAT} as a favour. Their people will bring it.</CC_R11C_SentFor_favour>
+
+  <!-- ===================== Events: the carcass ===================== -->
+  <CC_R11C_CarcassGone>The carcass is gone.</CC_R11C_CarcassGone>
+  <CC_R11C_CarcassRotting>The carcass has started to rot and can't be butchered.</CC_R11C_CarcassRotting>
+  <CC_R11C_NoButcher>The colony has no butcher's table or spot to do it at.</CC_R11C_NoButcher>
+  <CC_R11C_Impact_Butcher>an order at the {TABLE} to butcher the {BEAST}, first in line, for meat and leather</CC_R11C_Impact_Butcher>
+  <CC_R11C_Impact_ButcherBrief>the carcass butchered</CC_R11C_Impact_ButcherBrief>
+  <CC_R11C_ButcherBill>The {BEAST} is to be butchered at the {TABLE}, first in line.</CC_R11C_ButcherBill>
+  <CC_R11C_NobodyFree>Nobody is free to do it now.</CC_R11C_NobodyFree>
+  <CC_R11C_Impact_Drag>{PAWN} drags the {BEAST} out past the colony's ground, away from the buildings</CC_R11C_Impact_Drag>
+  <CC_R11C_Impact_DragBrief>the carcass dragged off</CC_R11C_Impact_DragBrief>
+  <CC_R11C_Dragging>{PAWN_nameDef} is dragging the {BEAST} out past the colony's ground.</CC_R11C_Dragging>
+
+  <!-- ===================== Events: the prisoner's bargain ===================== -->
+  <CC_R11C_PrisonerGone>The prisoner is no longer held.</CC_R11C_PrisonerGone>
+  <CC_R11C_Impact_Release>{X} let go, and walks home</CC_R11C_Impact_Release>
+  <CC_R11C_Impact_ReleaseBrief>the prisoner let go</CC_R11C_Impact_ReleaseBrief>
+  <CC_R11C_Impact_Search>{A} and {B} walk out to look at the place, {FAR} cells from the colony</CC_R11C_Impact_Search>
+  <CC_R11C_Impact_SearchBrief>a walk out to the place</CC_R11C_Impact_SearchBrief>
+  <CC_R11C_TheirCache>what their band hid</CC_R11C_TheirCache>
+  <CC_R11C_CacheFound>What the band hid is lying where they said: {WHAT}.</CC_R11C_CacheFound>
+
+  <!-- ===================== Events: wild healing herbs ===================== -->
+  <CC_R11C_HerbsGone>None of the wild herbs is ripe now.</CC_R11C_HerbsGone>
+  <CC_R11C_Impact_Herbs>{N} ripe {HERB} near the colony marked for the growers to pick, for medicine</CC_R11C_Impact_Herbs>
+  <CC_R11C_Impact_HerbsBrief>the wild herbs picked</CC_R11C_Impact_HerbsBrief>
+  <CC_R11C_HerbsMarked>{N} ripe {HERB} marked for picking.</CC_R11C_HerbsMarked>
+  <CC_R11C_NoHerbToSow>Nobody free knows how to sow a healing herb yet.</CC_R11C_NoHerbToSow>
+  <CC_R11C_NoBedGround>There is no open ground by the fields for a bed of it.</CC_R11C_NoBedGround>
+  <CC_R11C_Impact_HerbBed>{PAWN} plants a small bed of {HERB} by the fields with their own hands, and it is kept as a field</CC_R11C_Impact_HerbBed>
+  <CC_R11C_Impact_HerbBedBrief>a bed of {HERB} at home</CC_R11C_Impact_HerbBedBrief>
+
+  <!-- ===================== Events: eggs that could hatch ===================== -->
+  <CC_R11C_EggsGone>The eggs are gone.</CC_R11C_EggsGone>
+  <CC_R11C_EggsNotStored>None of the eggs lies in the stores to be sold from.</CC_R11C_EggsNotStored>
+  <CC_R11C_Impact_KeepEggs>{N} fertile eggs kept out of the kitchen where they lie, to hatch into {BIRD} in about {DAYS} days</CC_R11C_Impact_KeepEggs>
+  <CC_R11C_Impact_KeepEggsBrief>the eggs kept to hatch</CC_R11C_Impact_KeepEggsBrief>
+  <CC_R11C_EggsKept>{N} eggs are kept out of the kitchen to hatch.</CC_R11C_EggsKept>
+
+  <!-- ===================== Events: the stores are full ===================== -->
+  <CC_R11C_NoStoreRoom>There is no room near the stores for a new one.</CC_R11C_NoStoreRoom>
+  <CC_R11C_Impact_NewStore_room>a new store of {N} cells marked in a roofed room near the stores, for the haulers to fill</CC_R11C_Impact_NewStore_room>
+  <CC_R11C_Impact_NewStore_open>a new store of {N} cells marked beside the old one, under the sky, for the haulers to fill</CC_R11C_Impact_NewStore_open>
+  <CC_R11C_Impact_NewStoreBrief>a new store</CC_R11C_Impact_NewStoreBrief>
+  <CC_R11C_NewStoreMarked>A new store of {N} cells is marked out.</CC_R11C_NewStoreMarked>
+  <CC_R11C_NoBurner>The colony has nothing to burn clothes in.</CC_R11C_NoBurner>
+  <CC_R11C_NoTattered>There are no worn-out clothes in the stores.</CC_R11C_NoTattered>
+  <CC_R11C_Impact_ClearOut>an order at the {FIRE} to burn {N} worn-out clothes from the stores (under half their strength), first in line</CC_R11C_Impact_ClearOut>
+  <CC_R11C_Impact_ClearOutBrief>the worn-out clothes burned</CC_R11C_Impact_ClearOutBrief>
+  <CC_R11C_ClearOutBill>{N} worn-out clothes are to be burned at the {FIRE}.</CC_R11C_ClearOutBill>
+
+  <!-- ===================== Events: a weapon worn thin ===================== -->
+  <CC_R11C_NoMaker>Nothing the colony has can make a new {WEAPON} now.</CC_R11C_NoMaker>
+  <CC_R11C_Impact_NewBlade>an order at the {TABLE} for a new {WEAPON}, first in line</CC_R11C_Impact_NewBlade>
+  <CC_R11C_Impact_NewBladeBrief>a new weapon made</CC_R11C_Impact_NewBladeBrief>
+  <CC_R11C_NewBladeBill>A new {WEAPON} is to be made at the {TABLE}, first in line.</CC_R11C_NewBladeBill>
+  <CC_R11C_NoSpare>There is no sound spare of that kind in the stores.</CC_R11C_NoSpare>
+  <CC_R11C_Impact_Spare>{PAWN} goes to the stores and takes up the {SPARE} in place of the worn one</CC_R11C_Impact_Spare>
+  <CC_R11C_Impact_SpareBrief>a spare taken up</CC_R11C_Impact_SpareBrief>
+
+</LanguageData>

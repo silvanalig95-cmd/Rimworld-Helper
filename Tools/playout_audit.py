@@ -513,6 +513,33 @@ PLAY = {
     "DilemmaEffect_R11WCampPays": "silver set out at the camp's edge",
     "DilemmaEffect_R11WCargo": "goods carried to the gate by their people",
     "DilemmaEffect_R11WHoneyShare": "goods set out at the camp's edge",
+    # The content round 11's council questions and events (Dilemmas/DilemmaWorkers_Round11Council.cs, Happenings/Round11Events.cs):
+    # a field marked and sown, walls and floors of stone and a path marked for the builders, rough stone marked for smoothing,
+    # the butcher's table moved, a fence marked round a field, goods carried to the gate by their people (a gift, a sale, what a
+    # runner brings), a carcass butchered or dragged off, a prisoner let go and a walk out to a cache, herbs marked and a bed
+    # planted, eggs kept, a new store marked, a clear-out at the fire, a new weapon ordered and a spare taken up.
+    "DilemmaEffect_R11CField": "a field marked",
+    "DilemmaEffect_R11CStoneWalls": "walls marked to be rebuilt",
+    "DilemmaEffect_R11CStoneFloor": "a floor marked",
+    "DilemmaEffect_R11CPath": "a path marked",
+    "DilemmaEffect_R11CSmooth": "stone marked for smoothing",
+    "DilemmaEffect_R11CButcherMove": "a table moved by the builders",
+    "DilemmaEffect_R11CFenceField": "a fence marked",
+    "DilemmaEffect_R11CGiftPiece": "goods carried to the gate by their people",
+    "DilemmaEffect_R11CArmsGift": "goods carried to the gate by their people",
+    "DilemmaEffect_R11CSendFor": "goods carried to the gate by their people",
+    "DilemmaEffect_R11CButcher": "a carcass butchered",
+    "DilemmaEffect_R11CDragOut": "a carcass dragged off",
+    "DilemmaEffect_R11CRelease": "a prisoner let go",
+    "DilemmaEffect_R11CCache": "a walk out to a cache",
+    "DilemmaEffect_R11CMarkHerbs": "plants marked",
+    "DilemmaEffect_R11CHerbBed": "a bed planted",
+    "DilemmaEffect_R11CKeepEggs": "eggs kept",
+    "DilemmaEffect_R11CSellEggs": "goods carried to the gate by their people",
+    "DilemmaEffect_R11CNewStore": "a store marked",
+    "DilemmaEffect_R11CClearOut": "a clear-out at the fire",
+    "DilemmaEffect_R11CNewBlade": "a weapon made at the bench",
+    "DilemmaEffect_R11CSpareBlade": "a spare taken up",
 }
 
 # Words that say people do something together, or go somewhere on the map. Deliberately wide: the list is read by hand.

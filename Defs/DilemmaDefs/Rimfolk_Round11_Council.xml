@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The content round 11's council questions (docs/content-round-11-council.md, R11C-C1 to R11C-C10;
+       Source/ColonyCouncil/Dilemmas/DilemmaWorkers_Round11Council.cs): ten, each a trade-off the game keeps rather than a
+       mood, on subjects the council had not been asked: the rich ground out past the fields, wood or stone round the cooking
+       fire, the growers' idle winter, a gift for a people cool to the colony, a path to the fields, the rough stone of the
+       rooms, the butchering in the kitchen, the spare arms in the stores, the colony's own herd in its crops, and what the
+       colony is short of sent for. Every opening has the tribal, medieval, industrial and spacer forms and one for any colony,
+       and the lands that fit (the jungle, the marsh, the river, the desert, the tundra and the northern forest, the hills and
+       mountains). Council questions, so the flavour style; each answer plays out on the map. -->
+
+  <!-- ===================== R11C-C1. The rich ground ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_RichGround</defName>
+    <label>the rich ground</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CRichGround</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <texts>
+      <li>{A_nameDef} came back from beyond the fields with a handful of earth and passed it round at supper: dark, crumbling, the kind of soil a grower hopes for. There is a good stretch of it out there, a long walk from the walls. {A_nameDef} wants a field on it. {B_nameDef}, who keeps the watch, says a field that far out is a field nobody can keep an eye on.</li>
+      <li>[land:jungle] Under the trees beyond the fields the ground is black and soft, leaf on rotted leaf for longer than anyone knows. {A_nameDef} says the {THING} would grow there as it never grows by the walls. {B_nameDef} says the jungle comes right up to that ground, and so would anything that wanted the crop.</li>
+      <li>[land:swamp] Where the marsh gives way to dry land there is a stretch of rich black earth, and {A_nameDef} has walked out to it three times this week. {A_nameDef} wants a field there. {B_nameDef} says it is a long, wet walk, and nobody at the colony would hear a shout from it.</li>
+      <li>[land:river] The river has laid good earth along its bank for years, and {A_nameDef} has found the best of it out beyond the fields. {A_nameDef} would put the {THING} in it. {B_nameDef} says the bank is a long way from the walls, and the colony could not hold it if anyone came for the harvest.</li>
+      <li>[land:forest] There is a clearing in the woods beyond the fields where the fallen leaves have made the ground rich and dark. {A_nameDef} wants it sown. {B_nameDef} would rather the colony grew what it needs where it can see it.</li>
+      <li>[tribal] {A_nameDef} has found good earth beyond the fields, the kind the old people would have moved the whole camp for. {A_nameDef} wants a field there. {B_nameDef} says the camp is strong because it keeps together, fields and all.</li>
+      <li>[medieval] {A_nameDef} says there is better land beyond the fields than any the colony tills now, rich and dark, and asks the council for leave to break it. {B_nameDef} says land that far from the walls is land the colony cannot hold when someone comes for the harvest.</li>
+      <li>[industrial] {A_nameDef} tested soil from the ground beyond the fields and came back pleased: it is far richer than what the {THING} grows in now. {B_nameDef} says nobody could watch a field that far out, and a raid would find it first.</li>
+      <li>[spacer] {A_nameDef} has surveyed the soil round the colony and found the richest of it beyond the fields, a long walk from the walls. {A_nameDef} wants it sown. {B_nameDef} would sooner keep the crops where the colony can defend them.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A field on the rich ground</label>
+        <outcome>The rich ground beyond the fields is marked as a field for the {THING}, and the growers go out to sow it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CField"><mode>rich</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>sowing the far field</label><target>Colony</target><tasks><li>Sow</li></tasks><count>3</count><hours>6~17</hours><duration>3~4</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>200</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR11C_FarFieldWorry</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>A smaller field by the walls instead</label>
+        <outcome>A smaller field is marked right beside the colony's fields, on plainer ground the walls can see.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CField"><mode>near</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>sowing by the walls</label><target>Colony</target><tasks><li>Sow</li></tasks><count>2</count><hours>6~17</hours><duration>2~3</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>100</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_RichLeft</thought></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>The fields stay as they are</label>
+        <outcome>The council said the colony has fields enough where they are. {A_nameDef} went back to the rows by the walls.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_RichLeft</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_FarFieldWorry</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>a field too far out</label><description>The new field is a long way from the walls. If anyone comes for the harvest, we won't see them in time.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_RichLeft</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the rich ground left</label><description>The best soil on the land is out there going to weeds, and we sow the poor ground by the walls.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R11C-C2. Wood or stone ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_WoodOrStone</defName>
+    <label>wood or stone</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CWoodOrStone</workerClass>
+    <weight>1</weight>
+    <cooldownDays>50</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <texts>
+      <li>The walls round the cooking fire are wood, and every evening the fire is built up a little higher than anyone likes. {A_nameDef} wants them taken down and put up again in stone; there are {COUNT} {WORD} in the stores. {B_nameDef}, who does the cooking, says if the stone is going anywhere it should go on the kitchen floor, which never comes clean.</li>
+      <li>[land:desert] In this dry heat the timber round the stove is as dry as kindling, and {A_nameDef} has watched sparks land on it. {A_nameDef} wants stone walls there while the {WORD} are in the stores. {B_nameDef} would rather have a stone floor that can be scrubbed.</li>
+      <li>[land:jungle] The damp gets into the wooden walls round the kitchen and the heat of the stove dries them out again, day after day. {A_nameDef} says it is a fire waiting for its night, and wants stone there. {B_nameDef} wants the stone underfoot instead, where the mud and the blood end up.</li>
+      <li>[land:grassland] When the wind comes across the grass it blows the sparks from the cooking fire straight at the wooden wall behind it. {A_nameDef} wants that wall in stone. {B_nameDef} says the floor needs the stone more.</li>
+      <li>[tribal] The walls round the cooking fire are timber, and {A_nameDef} says one bad night would take the whole lodge with it. There are {WORD} enough to build in stone. {B_nameDef} says a stone floor would keep the cooking clean, and that matters more.</li>
+      <li>[medieval] {A_nameDef} has been looking at the kitchen walls, timber all round the hearth, and says the colony is lucky it has not burned down already. {A_nameDef} wants them rebuilt from the {WORD} in the stores. {B_nameDef} says the floor is the trouble, not the walls.</li>
+      <li>[industrial] The stove is hot enough to scorch the wood behind it, and {A_nameDef} has the marks to show for it. {A_nameDef} wants those walls done in stone, now that there are {WORD} in the stores. {B_nameDef} wants a proper stone floor that can be washed down.</li>
+      <li>[spacer] {A_nameDef} has named the kitchen's wooden walls as the colony's worst fire risk and wants them replaced with the {WORD} in the stores. {B_nameDef} says the kitchen floor is the bigger problem, and the stone would do more good there.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Stone round the fire</label>
+        <outcome>The wooden walls round the cooking fire are marked to be rebuilt in stone, and the builders will do it a length at a time.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CStoneWalls" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>150</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_StoneWalls</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>A stone floor for the kitchen</label>
+        <outcome>The kitchen floor is marked to be laid in stone tiles, so it can be scrubbed clean.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CStoneFloor" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Cooking</skill><xp>100</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_WoodWorry</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Wood will do</label>
+        <outcome>The council said the wooden walls will do for now.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_WoodWorry</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_StoneWalls</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>stone round the fire</label><description>The walls round the cooking fire are going up in stone. I'll sleep better for it.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_WoodWorry</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>timber by the fire</label><description>The walls round the cooking fire are still wood. One careless night is all it would take.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R11C-C3. The growers' winter ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_GrowersWinter</defName>
+    <label>the growers' winter</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CGrowersWinter</workerClass>
+    <weight>1</weight>
+    <cooldownDays>55</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <texts>
+      <li>The fields are bare until spring, and {A_nameDef} has been walking round the colony looking for something to do with {A_possessive} hands. {B_nameDef} says a winter at the bench would teach {A_objective} a trade. The builders say there is more than enough work for anyone who can carry a load.</li>
+      <li>[land:tundra] The ground is frozen hard and will stay that way for months. {A_nameDef}, who works the fields from thaw to frost, has nothing to grow until then. {B_nameDef} offers a place at the bench. The builders want the extra hands.</li>
+      <li>[land:boreal] Snow lies deep over the fields and the forest is silent. {A_nameDef} is restless without the growing. {B_nameDef} says the long evenings are made for learning a craft. The builders say the short days are made for building.</li>
+      <li>[land:mountains] Winter has closed the high pastures and buried the terraces. {A_nameDef} sits idle by the fire. {B_nameDef} would teach {A_objective} at the bench; the builders would have {A_objective} hauling stone.</li>
+      <li>[tribal] The growing season is over and the field-keepers sit by the fire. {B_nameDef} says the old way was for them to learn to make things in the cold months. Others say the camp's shelters need mending more.</li>
+      <li>[medieval] With the fields fallow for the winter, {A_nameDef} has nothing to do. {B_nameDef} would take {A_objective} on at the bench for the season, as masters do. The builders would have {A_objective} carrying stone instead.</li>
+      <li>[industrial] The growing season is done and {A_nameDef} has been idle a week. {B_nameDef} says the workshop could use a second pair of hands and {A_nameDef} could learn something there. The construction crew wants {A_objective} too.</li>
+      <li>[spacer] With nothing growing until spring, {A_nameDef}'s days are empty. {B_nameDef} offers to teach {A_objective} at the bench. The building projects are behind, and the builders would welcome the help.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A winter at the bench</label>
+        <outcome>{A_nameDef} spends the cold days at {B_nameDef}'s bench, learning the trade.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>at the bench</label><teacher>B</teacher><student>A</student><skill>Crafting</skill><duration>2.5~3.5</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Crafting</skill><xp>300</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_NewTrade</thought></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>The growers to the building</label>
+        <outcome>{A_nameDef} joins the builders, and some of the work that waited all year gets done.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the growers' winter work</label><target>Colony</target><tasks><li>Build</li><li>Repair</li><li>Roof</li></tasks><count>3</count><hours>8~16</hours><duration>3~4</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>200</xp></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Let them find their own work until spring</label>
+        <outcome>The council left the growers to find their own work until spring.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_IdleWinter</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_NewTrade</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>learning a trade</label><description>A winter at the bench instead of a winter of nothing. I'm learning something.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_IdleWinter</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>an idle winter</label><description>Nothing to grow and nothing much to do until spring.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R11C-C4. A gift for cool neighbours ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_CoolNeighbours</defName>
+    <label>a gift for cool neighbours</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CCoolNeighbours</workerClass>
+    <weight>1</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>1</answerDays>
+    <texts>
+      <li>{FACTION} have been short with the colony for a long time now, and nobody remembers quite why. {A_nameDef} thinks a gift would go a long way: a cart of the harvest, or something fine from the stores. {B_nameDef}, who keeps the stores, says the colony owes them nothing.</li>
+      <li>[piece] {A_nameDef} says the colony has nothing better to give {FACTION} than the {WORD} in the stores, and that a gift like that would change how they speak of the colony. {B_nameDef} says it is the finest thing the colony owns and should stay that way. A cart of the harvest, {B_nameDef} says, if anything.</li>
+      <li>[theirTribal] {FACTION} keep to their own fires and look coldly at the colony's people when they pass. {A_nameDef} says among such peoples a gift is how friendship starts: food from the harvest, or something made well. {B_nameDef} says the colony's stores are for the colony.</li>
+      <li>[theirMedieval] {FACTION} have no quarrel with the colony, but no love for it either. {A_nameDef} says a gift sent to their hall would be remembered when it mattered. {B_nameDef} says gifts to people who do not like you are wasted.</li>
+      <li>[theirIndustrial] Relations with {FACTION} have been cold for months. {A_nameDef} says a load of food, or something of real value, would open the door. {B_nameDef} counts the stores and shakes {B_possessive} head.</li>
+      <li>[theirSpacer] {FACTION} treat the colony as beneath their notice. {A_nameDef} believes a gift of quality would change that. {B_nameDef} doubts they would even notice it.</li>
+      <li>[tribal] {A_nameDef} says the people of {FACTION} pass the camp without a greeting, and that a share of the harvest sent to them would change it. {B_nameDef} says a full store is worth more than a greeting.</li>
+      <li>[medieval] {A_nameDef} would have the colony send {FACTION} a gift, as neighbours do who mean to stay neighbours. {B_nameDef} says the colony has kept its own and should keep doing so.</li>
+      <li>[industrial] {A_nameDef} proposes sending {FACTION} a goodwill shipment, food or something of value. {B_nameDef} says the colony cannot afford to buy friends.</li>
+      <li>[spacer] {A_nameDef} suggests a gift to {FACTION} to improve relations. {B_nameDef} questions whether it would make any difference.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A cart of the harvest</label>
+        <outcome>A cart of the colony's harvest is set aside for {FACTION}, and their people will come for it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>rawfood</what><count>80</count><by>Outsiders</by></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Goodwill"><amount>8</amount></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>150</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR11C_StoresGiven</thought></li>
+        </effects>
+        <ways><generosity>1</generosity></ways>
+      </li>
+      <li>
+        <label>The finest piece in the stores</label>
+        <outcome>The colony's finest piece is set aside for {FACTION}, and their people will come for it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CGiftPiece" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>150</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR11C_PieceGiven</thought></li>
+        </effects>
+        <ways><generosity>1</generosity></ways>
+      </li>
+      <li>
+        <label>Let them be</label>
+        <outcome>The council said the colony would not go looking for friends with gifts.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_NoGift</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_StoresGiven</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the harvest given away</label><description>A cart of our harvest went to people who barely nod to us.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_PieceGiven</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>the finest piece given away</label><description>The best thing the colony had, given to people who don't care for us.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_NoGift</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>no gift sent</label><description>I asked the council to make a friend of the neighbours. They didn't want to.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R11C-C5. The paths ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_Paths</defName>
+    <label>the path to the fields</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CPaths</workerClass>
+    <weight>1</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <texts>
+      <li>The way from the door to the fields is a churned-up track by now, and {B_nameDef} has carried every harvest along it. {A_nameDef} wants it laid with stone, so it stays a path in any weather. Others say planks would do, and sooner.</li>
+      <li>[soft] The way out to the fields crosses {WORD}, and after rain it pulls the boots off anyone carrying a load. {B_nameDef} has had enough of it. {A_nameDef} wants a proper path laid, stone or plank.</li>
+      <li>[land:jungle] Every afternoon's rain turns the track to the fields into a stream of red mud. {B_nameDef} came in to supper muddy to the knees again. {A_nameDef} says a stone path would put an end to it; planks would do for now, others say.</li>
+      <li>[land:swamp] The ground between the colony and its fields never really dries. {B_nameDef} slips on it daily with full baskets. {A_nameDef} wants a path laid, stone or plank.</li>
+      <li>[land:desert] The sand between the door and the fields is soft and deep, and every load is twice the work. {A_nameDef} wants a path laid on it. {B_nameDef} has been asking for one all season.</li>
+      <li>[tribal] The track to the fields is worn deep and turns to mud in every rain. {A_nameDef} says flat stones laid in it would make it a proper path. Others say split logs would do the same, and sooner.</li>
+      <li>[medieval] {A_nameDef} says every village worth the name has a paved way to its fields, and asks leave to lay one. {B_nameDef}, who walks it every day, agrees. Others say planks are cheaper than stone.</li>
+      <li>[industrial] The track to the fields is a mess, and boots and barrows make it worse every day. {A_nameDef} wants it paved. A plank walk would be quicker to put down, others say.</li>
+      <li>[spacer] {A_nameDef} has timed the walk to the fields and says a laid path would save hours each week. {B_nameDef} agrees. The question is stone or plank.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A stone path</label>
+        <outcome>A path of stone is marked from the colony's door to its fields, and the builders will lay it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CPath"><stuff>stone</stuff></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>100</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR11C_PathLaid</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>A plank walk</label>
+        <outcome>A plank walk is marked from the colony's door to its fields; it is quicker to lay than stone.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CPath"><stuff>wood</stuff></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>60</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR11C_PathLaid</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>The track will do</label>
+        <outcome>The council said the track will do as it is.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR11C_Mud</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_PathLaid</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>a path to the fields</label><description>There's to be a proper path to the fields. No more wading through it with a full basket.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_Mud</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the track to the fields</label><description>The council won't lay a path. Another season of mud to the knees.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R11C-C6. The rough stone ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_RoughStone</defName>
+    <label>the rough stone</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CRoughStone</workerClass>
+    <weight>1</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <texts>
+      <li>The rooms the colony lives in still have the bare {WORD} for a floor, uneven and cold underfoot. {A_nameDef} wants it smoothed: the floors where people sleep and eat, or at least the walls of the hall. {B_nameDef} says smoothing stone is slow work, and the fields need hands now.</li>
+      <li>[land:mountains] The colony lives inside the mountain, and its rooms are still the raw rock they were dug from. {A_nameDef} says some weeks with the tools would make them a home. {B_nameDef} says rock is rock, and there is work outside.</li>
+      <li>[land:hills] The rooms dug into the hill are rough and dusty, the floors all lumps and ridges. {A_nameDef} wants them smoothed. {B_nameDef} would rather the hands went to the fields.</li>
+      <li>[tribal] The lodge's floor is raw stone, and the old ones stumble on it in the dark. {A_nameDef} says it should be worked smooth, as a proper dwelling. {B_nameDef} says there is more pressing work.</li>
+      <li>[medieval] {A_nameDef} says the colony lives like miners in a pit, and that dressed stone underfoot is the mark of a proper household. {B_nameDef} says dressing stone is a mason's whole season.</li>
+      <li>[industrial] The floors are still raw rock, hard on the feet and impossible to keep clean. {A_nameDef} wants them ground smooth. {B_nameDef} says it is a waste of hours the colony does not have.</li>
+      <li>[spacer] {A_nameDef} wants the rough rock of the living quarters finished smooth. {B_nameDef} points out the hours it would take.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Smooth the floors where people sleep and eat</label>
+        <outcome>The rough floors of the bedrooms, the dining room and the hall are marked for smoothing.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CSmooth"><what>floors</what></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>100</xp></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Smooth the walls of the hall</label>
+        <outcome>The rough rock walls round the dining room and the hall are marked for smoothing.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CSmooth"><what>walls</what></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>100</xp></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Rough will do</label>
+        <outcome>The council said rough stone will do.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_RoughStays</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_RoughStays</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>raw rock underfoot</label><description>We live on the bare rock like it was a cave, and the council is content to.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R11C-C7. The butcher's block ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_ButcherBlock</defName>
+    <label>the butcher's block</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CButcherBlock</workerClass>
+    <weight>1</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <texts>
+      <li>The {WORD} stands in the kitchen, a few steps from where the meals are made, and {A_nameDef} says the blood and the flies get everywhere. {A_nameDef} wants the butchering moved out. {B_nameDef}, who brings the carcasses in, says it is where it is handy, and a good scrub after each one would do.</li>
+      <li>[tribal] The carcasses are cut up beside the cooking fire, as they always have been, and {A_nameDef} says that is why so many stomachs ache. {A_nameDef} wants the cutting done elsewhere. {B_nameDef} says the fire and the knife belong together, and the ground can be swept.</li>
+      <li>[medieval] The butchering is done in the kitchen, and {A_nameDef} will not have it any longer: in any good household it is done apart from the cookery. {B_nameDef} says a thorough washing down after each beast would serve as well.</li>
+      <li>[industrial] {A_nameDef} has been reading about kitchen hygiene and says a butcher's table in the kitchen is asking for trouble. {B_nameDef} says moving it means a longer carry for every carcass, and a cleaning after each one is enough.</li>
+      <li>[spacer] {A_nameDef} has flagged the butchering station in the kitchen as a contamination risk. {B_nameDef} says moving it is more trouble than a strict cleaning after each use.</li>
+      <li>[land:jungle] In this heat the flies find the blood on the kitchen floor within the hour. {A_nameDef} wants the {WORD} out of the kitchen for good. {B_nameDef} says a scrub after the butchering would keep the flies down well enough.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>The butchering moved out</label>
+        <outcome>The {WORD} is marked to be moved out of the kitchen, and the builders will carry it to its new place.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CButcherMove" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR11C_LongerCarry</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>A good scrub after the butchering</label>
+        <outcome>{A_nameDef} and another scrub the kitchen down from the butcher's block outward.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>scrubbing the kitchen</label><target>Colony</target><tasks><li>Clean</li></tasks><count>2</count><at>butcher</at><hours>7~20</hours><duration>1.5~2.5</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Cooking</skill><xp>80</xp></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>It stays where it is</label>
+        <outcome>The council left the {WORD} where it is.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_BloodyKitchen</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_LongerCarry</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>a longer carry</label><description>The butcher's table is going out of the kitchen. Every carcass will have to go the long way round now.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_BloodyKitchen</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>blood in the kitchen</label><description>I cook where the carcasses are cut up, and nobody will do anything about it.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R11C-C8. The spare arms ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_SpareArms</defName>
+    <label>the spare arms</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CSpareArms</workerClass>
+    <weight>1</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>1</answerDays>
+    <texts>
+      <li>There are {COUNT} weapons in the stores that nobody carries, most of them left behind by people who came against the colony. {A_nameDef} says the neighbours would be glad of them. {B_nameDef}, who has never handled one properly, would rather the colony kept them and learned to use them.</li>
+      <li>[tribal] {COUNT} spears, bows and blades lie in the stores, taken from raiders. {A_nameDef} says the neighbouring camps would value them as a gift. {B_nameDef}, still young, wants to be taught to use them.</li>
+      <li>[medieval] The armoury holds {COUNT} weapons beyond what the colony needs. {A_nameDef} says they would make a fine gift to friends nearby. {B_nameDef} asks instead that the young be drilled with them.</li>
+      <li>[industrial] There are {COUNT} spare weapons in storage. {A_nameDef} thinks a friendly settlement would appreciate them. {B_nameDef} wants to train with them.</li>
+      <li>[spacer] {COUNT} surplus weapons sit in storage. {A_nameDef} suggests giving them to a friendly settlement. {B_nameDef} would rather put them to use in training.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>To the neighbours, as a gift</label>
+        <outcome>The spare weapons are set aside for {FACTION}, and their people will come for them.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CArmsGift" />
+        </effects>
+        <ways><generosity>1</generosity></ways>
+      </li>
+      <li>
+        <label>Drill the young with them</label>
+        <outcome>{A_nameDef} takes {B_nameDef} out with the spare weapons for a drill.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>a drill with the spare weapons</label><teacher>A</teacher><student>B</student><duration>2~3</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR11C_Drilled</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Keep them for when they are needed</label>
+        <outcome>The council said the weapons stay in the stores, for the day the colony needs every hand armed.</outcome>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_Drilled</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>drilled with a weapon</label><description>I was shown how to handle a weapon properly today. I feel less useless.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R11C-C9. The herd in the crops ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_HerdInCrops</defName>
+    <label>the herd in the crops</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CHerdInCrops</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.4</answerDays>
+    <texts>
+      <li>{A_nameDef} found {X_definite} and the rest of the colony's herd in the {THING} again, grazing their way along the rows. {A_nameDef} wants a fence round the field. {B_nameDef}, who looks after the animals, says they only need to be kept in their pen.</li>
+      <li>[tribal] The herd wandered into the {THING} again, and {A_nameDef} chased them out shouting. {A_nameDef} wants a fence of stakes round the field. {B_nameDef} says the animals just need herding properly.</li>
+      <li>[medieval] {A_nameDef} has complained to the council that the colony's beasts are in the {THING} again. Every farm worth the name has its fields fenced, {A_nameDef} says. {B_nameDef} says a herder's work is to keep them where they belong.</li>
+      <li>[industrial] The livestock got into the {THING} field again. {A_nameDef} wants it fenced off. {B_nameDef} says the animals should be kept in their pen, which is what it is for.</li>
+      <li>[spacer] {A_nameDef} reports crop losses from the colony's own livestock grazing in the {THING}. A fence would end it. {B_nameDef} would sooner keep them penned.</li>
+      <li>[land:grassland] With good grazing on every side, the herd still makes for the {THING}. {A_nameDef} wants the field fenced. {B_nameDef} says the herd should be kept out on the grass where it belongs.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A fence round the field</label>
+        <outcome>A fence is marked round the field for the builders. People can step over it; the animals cannot.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CFenceField" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>80</xp></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>The herd kept in the pen</label>
+        <outcome>{B_nameDef} and another round the herd up out of the field and walk them into the pen.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the herd in from the field</label><target>Colony</target><organizer>B</organizer><tasks><li>Herd</li></tasks><count>2</count><hours>6~20</hours><duration>1.5~2.5</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Animals</skill><xp>150</xp></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>Let them have a few rows</label>
+        <outcome>The council said the herd can have a few rows.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR11C_CropsEaten</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_CropsEaten</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the herd in my rows</label><description>I sowed that field for us, not for the herd.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R11C-C10. Sent for it ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR11C_SentFor</defName>
+    <label>sent for it</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R11CSentFor</workerClass>
+    <weight>1</weight>
+    <cooldownDays>30</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.5</answerDays>
+    <texts>
+      <li>The colony is short of {THING}, and {B_nameDef} needs it now. {A_nameDef} wants to send to {FACTION} for {COUNT}: paid for in silver, or asked as a favour between friends.</li>
+      <li>[need:medicine] The colony is down to its last few doses, and {B_nameDef} has someone to tend. {A_nameDef} wants to send to {FACTION} for {COUNT} {THING}. They could be paid, {A_nameDef} says, or asked as a favour between friends.</li>
+      <li>[need:food] There is food for a day or two at most. {A_nameDef} says {FACTION} have plenty and would part with {COUNT} {THING}, for silver or as a favour. {B_nameDef}, who cooks, says something has to come from somewhere.</li>
+      <li>[need:steel] The building has stopped for want of steel, and {B_nameDef} has nothing to work with. {A_nameDef} says {FACTION} could send {COUNT}, for silver, or as a favour if the colony asks it of them.</li>
+      <li>[need:components] Something is broken down and there are no parts left to mend it. {A_nameDef} says {FACTION} would send {COUNT} {THING}, at a price or as a favour.</li>
+      <li>[tribal] The colony is short of {THING}, and {B_nameDef} has been asking for it for days. {A_nameDef} says a runner could go to {FACTION} for {COUNT}. Whether to pay them or ask it of them as friends, the council must say.</li>
+      <li>[medieval] {A_nameDef} would send a rider to {FACTION} for {COUNT} {THING}, which the colony lacks and {B_nameDef} needs. The council must say whether to pay in silver or ask it as a kindness between neighbours.</li>
+      <li>[industrial] {A_nameDef} wants to radio {FACTION} for {COUNT} {THING}, which the colony has run out of. {B_nameDef} needs it. Pay their price, or ask it as a favour?</li>
+      <li>[spacer] {A_nameDef} proposes contacting {FACTION} for {COUNT} {THING}, which the colony needs urgently. They will want paying, or they will want the colony in their debt.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Pay their price for it</label>
+        <outcome>The colony sends for the {THING} from {FACTION} and pays in silver; their people will bring it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CSendFor" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>100</xp></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Ask it as a favour</label>
+        <outcome>The colony asks {FACTION} for the {THING} as a favour between friends. They will send it, and remember that they did.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CSendFor"><favour>true</favour></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>150</xp></li>
+        </effects>
+        <ways><openness>1</openness></ways>
+      </li>
+      <li>
+        <label>Make do</label>
+        <outcome>The council said the colony will make do with what it has.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR11C_MakeDo</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR11C_MakeDo</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>making do</label><description>I asked for what I need to do my work, and the council told me to make do.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>
