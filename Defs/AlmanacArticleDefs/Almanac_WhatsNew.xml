@@ -18,7 +18,7 @@
     <summary>What changed in each update of Rimfolk, newest first.</summary>
     <description>Rimfolk is updated often. Each update is listed here with its highlights, newest first, so you can see what is new since you last played. The same list is in CHANGELOG.md, beside the mod's files in the downloaded or cloned folder.
 
-When you load a save after an update, a letter lists the newest round once. The setting "A letter after each update" (Interface page of the mod settings) turns it off.</description>
+When you load a save after an update, a letter lists the newest round's highlights and names the other updates since you last played. The setting "A letter after each update" (How you're told page of the mod settings) turns it off.</description>
     <keywords>
       <li>changelog</li>
       <li>update</li>
@@ -29,6 +29,20 @@ When you load a save after an update, a letter lists the newest round once. The 
       <li>Council_Alm_StartHere</li>
     </seeAlso>
     <rounds>
+
+      <li>
+        <version>0.364.0</version>
+        <date>2 December 2026</date>
+        <title>The interface, the Almanac and the settings, reviewed</title>
+        <points>
+          <li>The quick setups now switch the living land, the wild, personal touches and a few more parts off and on with everything else, as their descriptions say.</li>
+          <li>Settings are drawn indented only under a switch with the same heading, so no row looks as if it belongs to the one above it, and sixteen sliders got tooltips that say what they do.</li>
+          <li>The letter after an update also names the other updates since you last played.</li>
+          <li>Almanac pages that pointed to old settings pages or window pages now say where things are, and "Start here" mentions the Gods' book and is split into shorter sections.</li>
+          <li>The advice about deep snow now leads to Rimfolk's own weather page, which explains when it comes and what its button does.</li>
+          <li>The newcomers window, a neighbour's letter and the camp's talk window now fit a small screen when Rimfolk's moving windows are off.</li>
+        </points>
+      </li>
 
       <li>
         <version>0.363.0</version>

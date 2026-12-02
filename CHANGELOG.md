@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The interface, the Almanac and the settings, reviewed
+
+*2 December 2026, version 0.364.0*
+
+- The quick setups now switch the living land, the wild, personal touches and a few more parts off and on with everything else, as their descriptions say.
+- Settings are drawn indented only under a switch with the same heading, so no row looks as if it belongs to the one above it, and sixteen sliders got tooltips that say what they do.
+- The letter after an update also names the other updates since you last played.
+- Almanac pages that pointed to old settings pages or window pages now say where things are, and "Start here" mentions the Gods' book and is split into shorter sections.
+- The advice about deep snow now leads to Rimfolk's own weather page, which explains when it comes and what its button does.
+- The newcomers window, a neighbour's letter and the camp's talk window now fit a small screen when Rimfolk's moving windows are off.
+
 ## The practical helpers, reviewed
 
 *2 December 2026, version 0.363.0*

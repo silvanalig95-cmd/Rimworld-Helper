@@ -1033,7 +1033,24 @@ most sense." So, in this order, three builds at a time:
   character (RSO), content round 10's quests at home and storylines (R10Q), a review of the
   integrations with the player's other mods (RIN), a review of the colony's voice and memory (RVO), a review of the interface, the Almanac and the
   advisor (RUI), a review of the practical helpers: building, fields, hauling, gear, animals (RQL),
-  content round 10's peoples and region (R10P). Each is merged and released on its own.
+  content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO). Each is merged and released on its own.
+- **Done (2 December 2026, 0.364.0; round 10): a review of the interface, the Almanac, the advisor and the
+  settings**, in a worktree, merged; `docs/review-interface-almanac.md`. Fixed: the quick setups "Council only" and
+  "Advisor only" left 21 switches on (the land, the wild, personal touches never in `SystemSections`; 9 switches that
+  need only the deep hooks treated as under them; `SettingsCatalog.TopLevel`), their tooltips list everything they
+  reach; 42 rows drawn indented under any switch now indent only under one with the same heading
+  (`SettingEntry.Indented`); "Notes in the game's own letters"; 16 sliders and "Whom the card shows for" got real
+  tooltips; every one of the 464 settings fields has a reader (six old keys kept for older files); 8 Almanac pages
+  named gone settings pages or rows, and window names (the region window's five views with the Gods' book; camps,
+  storylines, world memory) corrected; "Start here" split into sections (a 206-word opening, "The windows themselves",
+  "Portraits" in four points), every number kept; the deep-snow advice's "read more" opens Rimfolk's weather page
+  (a new section "Deep snow at home"); the update letter names the other rounds since the version last seen (eight at
+  most, `UI/WhatsNewMath.cs`), and the What's new page's description says so; the newcomers window, the neighbour
+  letter and the camp dialog capped to the screen; `Dialog_News` translates its fixed words once. Noted: 37 Almanac
+  pages have no see-also link to them (almanaccheck freezes `seeAlso`); 20 unused old settings keys; five settings
+  buttons with a note but no tooltip; the Council category holds 84 pages. Not tried in the game: the settings window's
+  indents and the quick setups' lists, the tooltips, the update letter after several versions, the edited pages, the
+  three windows at 1280x720. Tests: ReviewInterfaceAlmanacTests (1,645 checks), `SettingsTests` updated.
 - **Done (2 December 2026, 0.363.0; round 10): a review of the practical helpers**, in a worktree, merged;
   `docs/review-practical-helpers.md`. Fixed in the base review (`Building/BaseReview.cs`, `BaseReviewMath.ClosesSide`):
   a pen's gate between fences read as a pointless door (a fence now closes a door's side, `isFence`); walls still going
