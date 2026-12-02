@@ -184,8 +184,24 @@ namespace ColonyCouncil
             return map.listerThings.ThingsOfDef(def).Where(t => t.Spawned && !t.IsForbidden(Faction.OfPlayer));
         }
 
-        /// <summary>How many there are to take; for several kinds, how many of the kinds the stores hold any of.</summary>
+        /// <summary>
+        /// How many there are to take that no answer given already has promised (<see cref="Promised"/>, worked out once for the
+        /// check): what an event, a letter or a council's own check reads before it offers or takes goods. About a hundred of
+        /// them read the stores as they stood, and a second answer within hours of the first offered the same silver (the
+        /// review of casting, second part). For several kinds, how many of the kinds the stores hold any of.
+        /// </summary>
         public static int Have(Map map, string what, ThingDef def)
+        {
+            int stocked = Stocked(map, what, def);
+            return Parts(what) != null ? stocked : ReviewCastingMath.Free(stocked, Promised(map, what, def));
+        }
+
+        /// <summary>
+        /// How many there are on the shelves, promised or not: what an errand itself reads of the goods it carries (its own
+        /// share would read as gone), and what an answer's greying weighs against <see cref="Promised"/> (<see cref="Why"/>).
+        /// For several kinds, how many of the kinds the stores hold any of.
+        /// </summary>
+        public static int Stocked(Map map, string what, ThingDef def)
         {
             var parts = Parts(what);
             if (parts != null) return parts.Count(part => Stock(map, part, null).Any());
@@ -209,7 +225,9 @@ namespace ColonyCouncil
         /// What answers given already have promised of these goods and not yet taken from the stores: an errand still to carry
         /// them out (less what is in the carrier's hands, off the shelves already), and a courier still to come for them or to
         /// fetch the rest. Two answers given within hours of each other promised the same silver, since an errand or a courier
-        /// takes it hours later (the review of casting and timing, docs/review-casting.md).
+        /// takes it hours later (the review of casting and timing, docs/review-casting.md). Also the raw food an answer held for
+        /// a feast it set going, still to be cooked (PlayCook.Held), and the particular things a courier is still to collect
+        /// (a neighbour's cargo), counted by their own thing (the review of casting, second part).
         /// </summary>
         public static int Promised(Map map, string what, ThingDef def)
         {
@@ -220,7 +238,13 @@ namespace ColonyCouncil
             if (plays != null)
                 foreach (var p in plays)
                 {
-                    if (p == null || p.kind != PlayKind.Carry || p.state == PlayState.Done || p.map != map || KeyOf(p.what, p.thing) != key) continue;
+                    if (p == null || p.state == PlayState.Done || p.map != map) continue;
+                    if (p.kind == PlayKind.Feast)
+                    {
+                        if (key == "rawfood") n += PlayCook.Held(p);
+                        continue;
+                    }
+                    if (p.kind != PlayKind.Carry || KeyOf(p.what, p.thing) != key) continue;
                     var h = p.hands?.FirstOrDefault();
                     var held = p.state == PlayState.Running && h != null && !h.left && PlayGroups.OnIt(p, h.pawn) ? h.pawn.carryTracker?.CarriedThing : null;
                     n += ReviewCastingMath.Owed(p.amount, p.tally, held != null && !(held is Pawn) ? held.stackCount : 0);
@@ -229,8 +253,15 @@ namespace ColonyCouncil
             if (trips != null)
                 foreach (var t in trips)
                 {
-                    if (t == null || t.settled || !t.Takes || t.map != map || CourierStock.Particular(t) || KeyOf(t.what, t.def) != key) continue;
-                    n += t.LeftToTake;
+                    if (t == null || t.settled || !t.Takes || t.map != map) continue;
+                    if (CourierStock.Particular(t))
+                    {
+                        foreach (var x in t.things)
+                            if (x != null && !x.Destroyed && x.Spawned && x.Map == map && x.def?.defName == key && !x.IsForbidden(Faction.OfPlayer))
+                                n += x.stackCount;
+                        continue;
+                    }
+                    if (KeyOf(t.what, t.def) == key) n += t.LeftToTake;
                 }
             return n;
         }

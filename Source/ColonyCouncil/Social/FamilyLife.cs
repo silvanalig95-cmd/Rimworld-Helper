@@ -272,8 +272,11 @@ namespace ColonyCouncil
             if (!given.NullOrEmpty())
                 Tell.Message(NewsKind.People, Importance.Notable, map, "CC_Fam_QuietDay".Translate(TextUtil.JoinAnd(given.Select(p => p.LabelShort).ToList())).Resolve(),
                     new LookTargets(given), MessageTypeDefOf.NeutralEvent);
-            // Someone of her own family, else her closest friend, goes and sits with her a while.
-            var sitter = map.mapPawns.FreeColonistsSpawned.Where(s => s != mother && Ours(s) && !s.Downed && s.relations.OpinionOf(mother) >= 0)
+            // Someone of her own family, else her closest friend, goes and sits with her a while: one who can walk over, never
+            // her baby (first as family) or someone in a mental break, with whom the visit fell through and nobody came (the
+            // review of casting, second part).
+            var sitter = map.mapPawns.FreeColonistsSpawned.Where(s => s != mother && Ours(s) && !s.Downed && !s.InMentalState && !s.DevelopmentalStage.Baby()
+                                                                       && s.relations.OpinionOf(mother) >= 0)
                 .OrderByDescending(s => Family.Of(s, mother)).ThenByDescending(s => s == father).ThenByDescending(s => s.relations.OpinionOf(mother)).FirstOrDefault();
             if (sitter == null) return;
             new DilemmaEffect_Visit

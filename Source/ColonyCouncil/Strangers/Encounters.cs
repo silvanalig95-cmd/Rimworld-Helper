@@ -252,8 +252,9 @@ namespace ColonyCouncil
 
         public bool TryOne(CouncilGameComponent comp, Map map, HashSet<StrangerKind> present, Func<EncounterDef, bool> only = null)
         {
-            var colonists = map.mapPawns.FreeColonistsSpawned
-                .Where(p => !p.IsQuestLodger() && People.HasInnerLife(p) && !p.Downed && !p.InMentalState && !p.Drafted && p.Awake() && !p.DevelopmentalStage.Baby())
+            // The colony's people at home (MapFacts.PeopleOf: never one walking out to set off; the review of casting, second part).
+            var colonists = MapFacts.PeopleOf(map)
+                .Where(p => !p.Downed && !p.InMentalState && !p.Drafted && p.Awake() && !p.DevelopmentalStage.Baby())
                 .ToList();
             if (colonists.Count == 0) return false;
             int now = Find.TickManager.TicksGame;

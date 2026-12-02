@@ -56,5 +56,34 @@ namespace ColonyCouncil
             if (Free(have, promised) >= need) return null;
             return have >= need ? Promised : Short;
         }
+
+        // ---------------- The second part (docs/review-casting.md, "Second part") ----------------
+
+        /// <summary>
+        /// Raw food an answer held for a feast (<paramref name="units"/>) still to be cooked: all of it before the pot is on
+        /// (<paramref name="perMeal"/> not known); once it is, at most what the <paramref name="meals"/> take, less the
+        /// <paramref name="cooked"/> meals' share. Never below nothing.
+        /// </summary>
+        public static int FeastHeld(int units, int meals, int perMeal, int cooked)
+        {
+            if (units <= 0) return 0;
+            if (perMeal <= 0) return units;
+            return Owed(Math.Min(units, Math.Max(0, meals) * perMeal), Math.Max(0, cooked) * perMeal, 0);
+        }
+
+        /// <summary>
+        /// An outsider read as a teen in the talk: under twenty years and not a child (Biotech's stage), as the colony's own are
+        /// (Flavor.TagsFor). A child of eight was a teen.
+        /// </summary>
+        public static bool Teen(bool juvenile, float age) => !juvenile && age < 20f;
+
+        /// <summary>The answer can't be given: B, whom it needs to walk, sit with someone or teach, died or left the colony since it was asked.</summary>
+        public const string BGone = "CC_RC_BGone";
+
+        /// <summary>
+        /// B is gone by the answer: dead, or of the colony when the question was put (<paramref name="wasOurs"/>) and not now. One
+        /// away with a caravan is still the colony's (DilemmaGoneMath, as for A).
+        /// </summary>
+        public static bool Gone(bool dead, bool wasOurs, bool ours) => DilemmaGoneMath.Key(dead, wasOurs, ours) != null;
     }
 }

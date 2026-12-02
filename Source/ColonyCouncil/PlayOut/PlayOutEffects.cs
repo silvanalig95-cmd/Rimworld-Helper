@@ -379,7 +379,11 @@ namespace ColonyCouncil
         /// </summary>
         public override string Unavailable(DilemmaContext ctx)
         {
-            if (!PlayOuts.On || ctx?.map == null || !ToVisitor) return null;
+            if (!PlayOuts.On || ctx?.map == null) return null;
+            // B, who walks or is walked to and sat with, died or left the colony since the question was put: nobody walks out to
+            // them, and they walk nowhere. The outcome named them all the same (the review of casting, second part).
+            if ((who == PlayWho.B || ToPerson && Whom == PlayWho.B) && ctx.BGone) return ReviewCastingMath.BGone.Translate(ctx.b.Named("PAWN")).Resolve();
+            if (!ToVisitor) return null;
             var v = PlayOuts.Who(who, ctx);
             if (v == null || v.Dead) return null;
             var o = PlayOuts.Who(Whom, ctx);
@@ -502,6 +506,15 @@ namespace ColonyCouncil
         }
 
         protected override PlayKind Kind => PlayKind.Lesson;
+
+        /// <summary>
+        /// B, the teacher (or the student), died or left the colony since the question was put: there is no lesson, and the
+        /// answer can't be given (the default always can, and then nothing is set going; the review of casting, second part).
+        /// </summary>
+        public override string Unavailable(DilemmaContext ctx) =>
+            PlayOuts.On && ctx?.map != null && (teacher == PlayWho.B || student == PlayWho.B) && ctx.BGone
+                ? ReviewCastingMath.BGone.Translate(ctx.b.Named("PAWN")).Resolve()
+                : null;
 
         protected override bool Fill(PlayOut p, DilemmaContext ctx)
         {

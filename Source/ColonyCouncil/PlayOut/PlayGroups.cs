@@ -349,8 +349,9 @@ namespace ColonyCouncil
             var stack = PlayCarry.StackFor(p, carrier);
             if (stack == null)
             {
-                // Nothing of it left to carry: the stores have been used up meanwhile.
-                if (PlayCarry.Have(p.map, p.what, p.thing) <= 0) t.Fallback(p, "CC_Play_Why_NothingLeft".Translate(), false);
+                // Nothing of it left to carry: the stores have been used up meanwhile (read as they stand: its own share is on
+                // the shelves, PlayCarry.Stocked).
+                if (PlayCarry.Stocked(p.map, p.what, p.thing) <= 0) t.Fallback(p, "CC_Play_Why_NothingLeft".Translate(), false);
                 else p.waitReason = "CC_Play_Why_Place".Translate();
                 return false;
             }
@@ -587,7 +588,7 @@ namespace ColonyCouncil
             // ends it with what was carried), or done with what was carried when the stores have no more of it.
             if (p.kind == PlayKind.Carry && h != null && !h.left && h.counted && p.tally < p.amount)
             {
-                if (PlayCarry.Have(p.map, p.what, p.thing) <= 0) Finish(t, p, false, null);
+                if (PlayCarry.Stocked(p.map, p.what, p.thing) <= 0) Finish(t, p, false, null);
                 else if (MapFacts.DangerOf(p.map) == StoryDanger.None && Free(t, p, h.pawn)) StartCarry(t, p, out _);
                 return;
             }

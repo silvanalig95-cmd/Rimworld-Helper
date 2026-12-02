@@ -598,10 +598,13 @@ namespace ColonyCouncil
         /// <summary>Staying where they are a while: not walking anywhere (at leisure, idle, eating, standing about).</summary>
         private static bool Lingering(Pawn p) => p.pather == null || !p.pather.Moving;
 
-        /// <summary>A colonist free for a word: grown, up and about, able to talk, doing nothing that matters more (eating at a table is fine).</summary>
+        /// <summary>
+        /// A colonist free for a word: one of the colony's people (never a raised undead or a ghoul: the review of casting, second
+        /// part), grown, up and about, able to talk, doing nothing that matters more (eating at a table is fine).
+        /// </summary>
         private static bool FreeColonist(Pawn c)
         {
-            if (c == null || c.DevelopmentalStage.Juvenile() || !Together.Able(c) || c.IsQuestLodger()) return false;
+            if (c == null || c.DevelopmentalStage.Juvenile() || !Together.Able(c) || c.IsQuestLodger() || !People.HasInnerLife(c)) return false;
             if (!(c.health?.capacities?.CapableOf(PawnCapacityDefOf.Talking) ?? false)) return false;
             if (Busy(c)) return false;
             var job = c.CurJob;

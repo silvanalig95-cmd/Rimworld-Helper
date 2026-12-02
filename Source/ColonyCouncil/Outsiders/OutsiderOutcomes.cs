@@ -1047,7 +1047,8 @@ namespace ColonyCouncil
                 p.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
                 if (p.CurJobDef == OutsiderDefOf.Council_OutsiderWatch) bout.watchers.Add(p);
             }
-            foreach (var p in map.mapPawns.FreeColonistsSpawned.Where(p => p != bout.a && Together.Able(p) && !p.DevelopmentalStage.Baby() && PlayOuts.CanJoin(p)
+            // The colony's people who come to watch and cheer: never a raised undead or a ghoul (the review of casting, second part).
+            foreach (var p in map.mapPawns.FreeColonistsSpawned.Where(p => p != bout.a && Together.Able(p) && !p.DevelopmentalStage.Baby() && People.HasInnerLife(p) && PlayOuts.CanJoin(p)
                                                                            && PlayOuts.Interruptible(p) && !PlayOuts.NeedsPress(p) && p.Position.InHorDistOf(bout.ring, 45f)
                                                                            && p.CanReach(bout.ring, PathEndMode.Touch, Danger.Some))
                          .OrderBy(p => p.Position.DistanceToSquared(bout.ring)).Take(6).ToList())

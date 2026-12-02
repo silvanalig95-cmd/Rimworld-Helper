@@ -103,7 +103,9 @@ namespace ColonyCouncil
             int bestCooking = -1, bestArt = -1;
             foreach (var p in map.mapPawns.FreeColonistsSpawned.ToList())
             {
-                if (p == null || p.Dead) continue;
+                // The colony's people talked of: never a raised undead or a ghoul, as the newcomer or the best cook (the review
+                // of casting, second part).
+                if (p == null || p.Dead || !People.HasInnerLife(p)) continue;
                 colonists.Add(p);
                 if (p.DevelopmentalStage.Child() || p.DevelopmentalStage.Baby()) children.Add(p);
                 float days = (p.records?.GetAsInt(RecordDefOf.TimeAsColonistOrColonyAnimal) ?? 999999) / (float)GenDate.TicksPerDay;

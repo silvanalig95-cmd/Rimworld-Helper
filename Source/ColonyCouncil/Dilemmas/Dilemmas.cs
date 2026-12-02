@@ -314,6 +314,17 @@ namespace ColonyCouncil
         /// False in an older save's waiting question, which is answered as before.
         /// </summary>
         public bool aOurs;
+        /// <summary>
+        /// B was one of the colony when the question was put, as <see cref="aOurs"/>: an answer that needs B to walk, sit with
+        /// someone or teach can't be given once B has died or left (<see cref="BGone"/>; the review of casting, second part).
+        /// </summary>
+        public bool bOurs;
+
+        /// <summary>
+        /// B died, or left the colony, since the question was put (ReviewCastingMath.Gone). An answer that only names B stands;
+        /// one that needs B to take part on the map is greyed out (DilemmaEffect_Visit, DilemmaEffect_Lesson).
+        /// </summary>
+        public bool BGone => b != null && ReviewCastingMath.Gone(b.Dead, bOurs, b.Faction == Faction.OfPlayer);
         /// <summary>Outside dilemmas (social events, dreams): what to call the cause in trust logs.</summary>
         [Unsaved] public string why;
         /// <summary>What happened, for the tooltips of the moods it causes.</summary>
@@ -379,6 +390,7 @@ namespace ColonyCouncil
             Scribe_References.Look(ref holder, "holder");
             Scribe_Values.Look(ref text, "text");
             Scribe_Values.Look(ref aOurs, "aOurs");
+            Scribe_Values.Look(ref bOurs, "bOurs");
         }
     }
 
@@ -1436,6 +1448,7 @@ namespace ColonyCouncil
             var letter = (ChoiceLetter_Dilemma)LetterMaker.MakeLetter("CC_Dilemma_Title".Translate(ctx.def.LabelCap), ctx.Format(ctx.text) + tradition + "\n\n" + "CC_Dilemma_Deadline".Translate(TextUtil.DaysString(Mathf.RoundToInt(ctx.def.answerDays * GenDate.TicksPerDay)), ctx.Format(ctx.def.options[ctx.def.defaultOption].label)), letterDef, look);
             // Whether A is one of the colony now: one who has left it by the answer is no longer the council's to decide for.
             ctx.aOurs = ctx.a != null && ctx.a.Faction == Faction.OfPlayer;
+            ctx.bOurs = ctx.b != null && ctx.b.Faction == Faction.OfPlayer;
             letter.ctx = ctx;
             letter.StartTimeout(Mathf.RoundToInt(ctx.def.answerDays * GenDate.TicksPerDay));
             Tell.Ask(letter, ctx.map);

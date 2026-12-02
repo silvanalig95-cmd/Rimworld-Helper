@@ -640,7 +640,8 @@ namespace ColonyCouncil
         {
             int need = Amount(ctx.count, factor);
             var map = SituationEffectUtil.MapOf(ctx);
-            return (map?.resourceCounter.Silver ?? 0) < need ? "CC_Dilemma_NotEnough".Translate(need, ThingDefOf.Silver.label).ToString() : null;
+            // The silver no answer given already promised (PlayCarry.Have), from where it is taken (the review of casting, second part).
+            return (map == null ? 0 : PlayCarry.Have(map, "silver", ThingDefOf.Silver)) < need ? "CC_Dilemma_NotEnough".Translate(need, ThingDefOf.Silver.label).ToString() : null;
         }
 
         public override void Apply(DilemmaContext ctx)

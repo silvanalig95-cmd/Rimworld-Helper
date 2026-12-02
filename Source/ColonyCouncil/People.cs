@@ -32,9 +32,20 @@ namespace ColonyCouncil
         /// <summary>
         /// On their way out: walking to the map's edge to set out as a caravan of their own (a season away, a far errand, an
         /// envoy or a ward to a town, the post's rider: ReviewCastingMath.SetOutJobs), still on the map until they reach it.
-        /// No question or event is about them meanwhile (MapFacts.PeopleOf).
+        /// No question or event is about them meanwhile (MapFacts.PeopleOf). An envoy or a ward first takes food for the road
+        /// from the stores, with the walk out queued after it: packing counts too (the review of casting, second part).
         /// </summary>
-        public static bool SettingOut(Pawn p) => p != null && ReviewCastingMath.SettingOut(p.CurJobDef?.defName);
+        public static bool SettingOut(Pawn p)
+        {
+            if (p == null) return false;
+            if (ReviewCastingMath.SettingOut(p.CurJobDef?.defName)) return true;
+            var queue = p.jobs?.jobQueue;
+            if (queue == null || queue.Count == 0) return false;
+            foreach (var q in queue)
+                if (ReviewCastingMath.SettingOut(q?.job?.def?.defName))
+                    return true;
+            return false;
+        }
 
         private static bool deadLooked;
         private static TraitDef undeadTrait;

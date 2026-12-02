@@ -132,7 +132,8 @@ namespace ColonyCouncil
         private static void Toast(Pawn p, string label)
         {
             if (!PlayOuts.On || !p.Spawned || !p.Map.IsPlayerHome) return;
-            var friend = p.Map.mapPawns.FreeColonistsSpawned.Where(o => o != p && !o.IsQuestLodger() && People.HasInnerLife(o) && o.relations != null
+            // Never a baby, as for a life goal's toast (GoalRewards.Toast; the review of casting, second part).
+            var friend = p.Map.mapPawns.FreeColonistsSpawned.Where(o => o != p && !o.IsQuestLodger() && People.HasInnerLife(o) && !o.DevelopmentalStage.Baby() && o.relations != null
                                                                          && (o.relations.OpinionOf(p) >= 20 || LovePartnerRelationUtility.LovePartnerRelationExists(o, p)))
                 .OrderByDescending(o => o.relations.OpinionOf(p)).FirstOrDefault();
             if (friend == null) return;

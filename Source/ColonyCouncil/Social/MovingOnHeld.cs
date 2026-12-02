@@ -436,7 +436,9 @@ namespace ColonyCouncil
             };
             if (Kind == "love") m.stranger = h.other;
             if (Kind == "room")
-                m.b = map.mapPawns.FreeColonistsSpawned.Where(o => o != p && !o.IsQuestLodger() && MovingOnHeld.HasOwnRoom(o) && !LovePartnerRelationUtility.LovePartnerRelationExists(o, p))
+                // B gives up their room: a grown-up of the colony's people, never a child or a baby with a room of their own, nor
+                // a raised undead (the review of casting, second part).
+                m.b = MapFacts.PeopleOf(map).Where(o => o != p && !o.DevelopmentalStage.Juvenile() && MovingOnHeld.HasOwnRoom(o) && !LovePartnerRelationUtility.LovePartnerRelationExists(o, p))
                     .OrderByDescending(o => o.relations?.OpinionOf(p) ?? 0).FirstOrDefault();
             h.askedAgain = true;
             ctx = m;

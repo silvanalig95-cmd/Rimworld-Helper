@@ -44,8 +44,11 @@ namespace ColonyCouncil
 
         // ---------------- Who is together ----------------
 
-        /// <summary>Up and about: on a map, awake, not downed, drafted or in a mental state.</summary>
-        public static bool Able(Pawn p) => p != null && !p.Dead && p.Spawned && !p.Downed && !p.Drafted && !p.InMentalState && p.Awake();
+        /// <summary>
+        /// Up and about: on a map, awake, not downed, drafted or in a mental state, and not on their way out to set off (packing
+        /// or walking to the edge: People.SettingOut), whom no moment stops for a word (the review of casting, second part).
+        /// </summary>
+        public static bool Able(Pawn p) => p != null && !p.Dead && p.Spawned && !p.Downed && !p.Drafted && !p.InMentalState && p.Awake() && !People.SettingOut(p);
 
         /// <summary>Two people really together: both up and about, on the same map, and within talking range of each other.</summary>
         public static bool Can(Pawn a, Pawn b) => a != null && b != null && a != b && Able(a) && Able(b) && a.Map == b.Map && SocialLog.Near(a, b);

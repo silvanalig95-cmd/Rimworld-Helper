@@ -170,7 +170,8 @@ namespace ColonyCouncil
             if (t == null || p == null) return;
             Speech.Say(p, t.thanks, null, SpeechGood);
             if (!Rand.Chance(TryOutMath.AdmireChance)) return;
-            var friend = p.Map?.mapPawns.FreeColonistsSpawned.Where(o => o != p && Together.Can(p, o) && o.relations != null
+            // A friend who can say so: one of the colony's people, never a baby (the review of casting, second part).
+            var friend = p.Map?.mapPawns.FreeColonistsSpawned.Where(o => o != p && Together.Can(p, o) && People.HasInnerLife(o) && !o.DevelopmentalStage.Baby() && o.relations != null
                                                                           && o.relations.OpinionOf(p) >= TryOutMath.FriendOpinion).RandomElementWithFallback();
             if (friend == null) return;
             string line = Flavor.FromPool("Rimfolk_Pool_TryOut_Admire", friend, null, null, "act:" + t.act.ToString().ToLowerInvariant());

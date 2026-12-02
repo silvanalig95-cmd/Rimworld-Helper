@@ -87,8 +87,8 @@ public static class ReviewCastingTests
         }).ToHashSet();
         var missing = ReviewCastingMath.SetOutJobs.Where(j => !jobDefs.Contains(j)).ToList();
         C(missing.Count == 0, "every job of setting out is one of the mod's own jobs (" + string.Join(", ", missing) + ")");
-        C(Code("People.cs").Contains("public static bool SettingOut(Pawn p) => p != null && ReviewCastingMath.SettingOut(p.CurJobDef?.defName);"),
-            "one of the colony on such a job is setting out");
+        C(Between(Code("People.cs"), "public static bool SettingOut(Pawn p)", "private static bool deadLooked;").Contains("if (ReviewCastingMath.SettingOut(p.CurJobDef?.defName)) return true;"),
+            "one of the colony on such a job is setting out (and one with it queued after packing: the second part)");
         C(Between(facts, "private List<Pawn> PeopleNow()", "// ---------------- The colony").Contains("if (People.HasInnerLife(from[i]) && !People.SettingOut(from[i]))"),
             "the people at home the questions and events cast leave out one walking to the edge (the season's colonist was asked about as they left)");
 
@@ -142,21 +142,21 @@ public static class ReviewCastingTests
             "too little in the stores at all says so, as before");
         var carry = Code("PlayOut/PlayCarry.cs");
         var promised = Between(carry, "public static int Promised(Map map, string what, ThingDef def)", "public static string Why(");
-        C(promised.Contains("p.kind != PlayKind.Carry || p.state == PlayState.Done || p.map != map || KeyOf(p.what, p.thing) != key")
+        C(promised.Contains("if (p == null || p.state == PlayState.Done || p.map != map) continue;") && promised.Contains("if (p.kind != PlayKind.Carry || KeyOf(p.what, p.thing) != key) continue;")
           && promised.Contains("ReviewCastingMath.Owed(p.amount, p.tally,"),
             "what an errand still to happen or under way owes, of the same goods on the same map");
-        C(promised.Contains("t.settled || !t.Takes || t.map != map || CourierStock.Particular(t) || KeyOf(t.what, t.def) != key") && promised.Contains("n += t.LeftToTake;"),
+        C(promised.Contains("if (t == null || t.settled || !t.Takes || t.map != map) continue;") && promised.Contains("if (KeyOf(t.what, t.def) == key) n += t.LeftToTake;"),
             "and what a courier still to come, or fetching the rest, has yet to take (an errand's courier waiting at the gate is counted by the errand)");
         C(Between(carry, "public static string KeyOf(string what, ThingDef def)", "public static int Promised(").Contains("var d = DefOf(what, def);"),
             "goods are counted by one word: silver as silver whichever answer says it");
-        C(Between(Code("PlayOut/PlayOutGroupEffects.cs"), "public class DilemmaEffect_CarryOut", "public override void Apply(").Contains("PlayCarry.Why(map, what, def, PlayCarry.Have(map, what, def), need, out int promised)"),
+        C(Between(Code("PlayOut/PlayOutGroupEffects.cs"), "public class DilemmaEffect_CarryOut", "public override void Apply(").Contains("PlayCarry.Why(map, what, def, PlayCarry.Stocked(map, what, def), need, out int promised)"),
             "an errand's answer is greyed out by what is left");
         C(Between(dilemmas, "public class DilemmaEffect_Consume", "public override bool ChanceEach").Contains("PlayCarry.Why(ctx.map, what, what.NullOrEmpty() ? ctx.thing : null, Have(ctx), need, out int promised)"),
             "so is an answer that takes goods from the stores");
         C(Code("Dilemmas/DilemmaChoices.cs").Contains("PlayCarry.Why(ctx.map, what, null, Have(ctx), need, out promised)"),
             "and one that asks for so much in the stores");
-        C(!carry.Contains("public static int Have(Map map, string what, ThingDef def) => ") && Between(carry, "public static int Have(Map map, string what, ThingDef def)", "public static string KeyOf(").Contains("return Stock(map, what, def).Sum(t => t.stackCount);"),
-            "the stores' own count is left as it was (the errand itself reads it, and would see its own share as gone)");
+        C(Between(carry, "public static int Stocked(Map map, string what, ThingDef def)", "public static string KeyOf(").Contains("return Stock(map, what, def).Sum(t => t.stackCount);"),
+            "the stores' own count is kept for the errand itself, which would see its own share as gone (PlayCarry.Stocked: the second part made PlayCarry.Have leave out what is promised)");
         var keyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_ReviewCasting.xml"));
         C(keyed.Contains("<CC_RC_Promised>") && keyed.Contains("{0}") && keyed.Contains("{1}") && keyed.Contains("{2}") && ReviewCastingMath.Promised == "CC_RC_Promised",
             "the greyed answer says how much is promised already");

@@ -27,10 +27,13 @@ namespace ColonyCouncil
 
         public static bool On => S != null && S.movingOn && S.enableDilemmas;
 
-        /// <summary>One of ours who could choose to leave: a grown-up with an inner life, up and about at home, not a lodger.</summary>
+        /// <summary>
+        /// One of ours who could choose to leave: a grown-up with an inner life, up and about at home, not a lodger, and not
+        /// already on their way out to set off for a season or an errand (People.SettingOut; the review of casting, second part).
+        /// </summary>
         public static bool Could(Pawn p) =>
             p != null && !p.Dead && p.Spawned && p.IsColonist && !p.IsSlave && !p.IsQuestLodger() && People.HasInnerLife(p) && !p.DevelopmentalStage.Juvenile()
-            && Flavor.HumanAge(p) >= 18f && !p.Downed && !p.InMentalState && p.Map.IsPlayerHome;
+            && Flavor.HumanAge(p) >= 18f && !p.Downed && !p.InMentalState && p.Map.IsPlayerHome && !People.SettingOut(p);
 
         /// <summary>Enough grown-ups would be left: never one of the last four.</summary>
         public static bool Spare(Map map) => map != null && map.mapPawns.FreeColonistsSpawned.Count(c => !c.IsQuestLodger() && !c.DevelopmentalStage.Juvenile()) > 4;

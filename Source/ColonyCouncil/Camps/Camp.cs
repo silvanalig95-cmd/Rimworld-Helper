@@ -214,7 +214,10 @@ namespace ColonyCouncil
             // A kind with ways of its own fills its own placeholders (Camps/CampWorker.cs).
             if (kind?.Worker != null) s = kind.Worker.Fill(this, s);
             var speaker = x ?? (leader != null && !leader.Dead ? leader : Here.FirstOrDefault() ?? members.FirstOrDefault());
-            var colonist = a ?? (map != null ? IncidentWorker_Happening.Colonists(map).FirstOrDefault() : null);
+            // With nobody given, the first grown-up up and about, else the first grown-up: never a child or a baby named as the
+            // one the camp met (the review of casting, second part).
+            var home = a == null && map != null ? IncidentWorker_Happening.Colonists(map) : null;
+            var colonist = a ?? home?.FirstOrDefault(IncidentWorker_Happening.GrownAndUp) ?? home?.FirstOrDefault(p => !p.DevelopmentalStage.Juvenile());
             var args = new List<NamedArgument>
             {
                 speaker != null ? speaker.Named("X") : "?".Named("X"),

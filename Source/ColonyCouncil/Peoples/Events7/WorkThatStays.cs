@@ -383,11 +383,13 @@ namespace ColonyCouncil
             var ctx = new HappeningContext { map = c.map, faction = c.faction, stranger = c.leader, thing = mat, count = count };
             if (carry.Unavailable(ctx) != null || Stock(c.map, mat) < count) return false;
             st.askedAt = Now;
-            int before = Stock(c.map, mat);
+            // The shelves as they stand before and after (VarietyUtil.Stocked): the errand set going promises the stone, and the
+            // promised count would read its own share as taken (the review of casting, second part).
+            int before = VarietyUtil.Stocked(c.map, mat);
             if (PlayOuts.On) PlayOuts.Run(new List<DilemmaEffect> { carry }, ctx, "a work that stays");
             // Nobody could carry it (the play-outs off, or no errand set going): taken from the stores now, as an answer's taking
             // always is, and set down at the work.
-            if (!PlayOuts.On || before - Stock(c.map, mat) >= count)
+            if (!PlayOuts.On || before - VarietyUtil.Stocked(c.map, mat) >= count)
             {
                 if (PlayOuts.On || PlayCarry.Have(c.map, mat.defName, mat) >= count)
                 {

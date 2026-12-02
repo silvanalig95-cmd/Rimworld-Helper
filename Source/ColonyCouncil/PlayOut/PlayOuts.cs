@@ -809,8 +809,10 @@ namespace ColonyCouncil
         {
             if (p == null || p.Dead || !p.Spawned || p.Downed || p.Drafted || p.InMentalState) return false;
             if (p.IsPrisoner || p.IsQuestLodger()) return false;
-            // A traveller in the last hours before setting off is getting ready (Journeys/).
-            if (JourneyBook.Excused(p)) return false;
+            // A traveller in the last hours before setting off is getting ready (Journeys/); one packing or walking out to
+            // set off on their own (a season away, an envoy, the post's rider) is on their way (the review of casting, second
+            // part: a gathering they were asked to before pulled them off the road).
+            if (JourneyBook.Excused(p) || People.SettingOut(p)) return false;
             if (MedicalRest(p)) return false;
             var health = p.health?.hediffSet;
             if (health != null && health.BleedRateTotal > 0f) return false;

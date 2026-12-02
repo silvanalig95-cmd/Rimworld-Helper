@@ -43,7 +43,9 @@ namespace ColonyCouncil
                         f.themTags.Add(Flavor.DefTag("trait:", t.def));
             float age = Flavor.HumanAge(x);
             if (age >= 60f) f.themTags.Add("old");
-            else if (age < 20f) f.themTags.Add("teen");
+            // A teen by years, never a child (them:young): a child of eight said "I'm not a child, whatever they tell you" (the
+            // review of casting, second part).
+            else if (ReviewCastingMath.Teen(x.DevelopmentalStage.Juvenile(), age)) f.themTags.Add("teen");
             if ((x.health?.summaryHealth?.SummaryHealthPercent ?? 1f) < 0.85f) f.themTags.Add("hurt");
         }
 
