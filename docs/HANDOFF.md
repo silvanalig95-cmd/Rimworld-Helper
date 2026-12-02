@@ -1030,6 +1030,28 @@ most sense." So, in this order, three builds at a time:
   (R9P) and land and world (R9W). Running next, in worktrees: a review of the quests and storylines (RQS), a review of
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
   and the beasts (RSB). Each is merged and released on its own.
+- **Done (2 December 2026, 0.354.0; round 10): a review of the quests at home and the storylines**, in a worktree,
+  merged; `docs/review-quests-storylines.md`. Fixed: a storyline's ending put off by a fight past 20 days called `End`
+  and `Wait` in turn without end (stack overflow; now closes without its scene, `StorylineMath.CloseWithoutScene`,
+  `Storylines.Close`); parts that could stay open forever (a walled-in beast stays, calm, and comes again from where it
+  is; a lost vault card falls to its default; any part ten days past its deadline ends, `StorylineMath.Overdue`); the
+  beast's fight and the quarrel's fighters at the gate through `HarmKinds.StoryFight`, every storyline fight calls
+  `HarmBook.Came`; the dream's light through `GodWill.Roll` (a quiet watch has its own letter and words); sick guests
+  left in bed handed to `TakenIn`; Q5's letter, Q9's keepsake, Q14's cache taken from a pack and paid a day past
+  collection (`HomeQuestsMath.HeldTooLong`); the quest guard matches "ERR" standing alone. Quiet Wonders: dust as the
+  beast comes, the keeper's lantern at the relic. The "ERR: Shelter for [lodgerIndef]" quest of 29 November, traced in
+  the save: the game's `Hospitality_Joiners` for A RimWorld of Magic's Seers ("arcane fold"), its asker a
+  `Rimfolk_Herders_Archer` in the Seers' faction, made with the two refugees in the quest's own generation (ids 231505,
+  231513, 231518). The Seers' def (RWoM) has no `basicMemberKind` and only its own kinds in its groups; no Rimfolk patch
+  touches quest nodes, the asker, the grammar or the request's kind, so the game seems to fall back to any humanlike kind
+  when a faction has no basic member. Left for a later look: giving such a faction a basic member kind of its own at
+  startup (another mod's def, so only with care). The guard hides and ends the quest before the offer. Left: the World
+  page uses a storyline's current flags for past parts; a beast staying at its last coming gets the "moved on" letter;
+  an orphan offer clears after 4 days; a Q1 prisoner on a caravan waits for it. Not tried in the game: all of it. Mods
+  that would help (subscribed, not enabled): Dark Ages: Beasts and Monsters
+  (https://steamcommunity.com/sharedfiles/filedetails/?id=3472275628, 1.5 to 1.7) for the storyline's beast; Medieval
+  Total Rim: Animals (3806262056) for the strayed herd; Dark Ages: Crypts and Tombs (2963826335, up to 1.6 only).
+  Tests: ReviewQuestsStorylinesTests.
 - **Done (2 December 2026, 0.353.0; part of round 9 above): content round 9, the land and the world**, in a worktree,
   merged; `docs/content-round-9-world.md`. Code `Happenings/Round9World*.cs` (`HappeningWorker_R9W`, effects `R9WDig`,
   `R9WPlantFelled`, `R9WScrub`, `R9WFenceBank`), `Gods/OnMap/OwnRound9.cs` (`R9GGods`, `R9GLand`, the three between).

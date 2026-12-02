@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.354.0</version>
+        <date>2 December 2026</date>
+        <title>Quests and storylines, reviewed</title>
+        <points>
+          <li>A storyline whose ending had to wait out a fight could crash the game after long enough; it now ends quietly instead.</li>
+          <li>No quest or storyline part can stay open forever and hold up the others; a beast that can't find its way off the land stays there, calm, and comes back from where it is.</li>
+          <li>The beast and the fighters at the gate now count toward how much harm the colony sees, as the other storyline fights do.</li>
+          <li>The sick from the next town who are still in bed when their stay ends now go home once they are well.</li>
+          <li>A letter, keepsake or cache kept in someone's pack no longer holds up a quest; it is taken and paid for a day later.</li>
+          <li>The beast comes in with a cloud of dust, and a lamp is lit where the pilgrims' relic is laid.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.353.0</version>
         <date>2 December 2026</date>
         <title>Content round 9: the land and the world</title>

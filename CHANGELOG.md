@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Quests and storylines, reviewed
+
+*2 December 2026, version 0.354.0*
+
+- A storyline whose ending had to wait out a fight could crash the game after long enough; it now ends quietly instead.
+- No quest or storyline part can stay open forever and hold up the others; a beast that can't find its way off the land stays there, calm, and comes back from where it is.
+- The beast and the fighters at the gate now count toward how much harm the colony sees, as the other storyline fights do.
+- The sick from the next town who are still in bed when their stay ends now go home once they are well.
+- A letter, keepsake or cache kept in someone's pack no longer holds up a quest; it is taken and paid for a day later.
+- The beast comes in with a cloud of dust, and a lamp is lit where the pilgrims' relic is laid.
+
 ## Content round 9: the land and the world
 
 *2 December 2026, version 0.353.0*
