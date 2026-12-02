@@ -161,7 +161,9 @@ namespace ColonyCouncil
     /// <summary>
     /// Sends "Rimfolk has been updated" once, a little while after a save is loaded with a newer Rimfolk than the player
     /// last saw. A new colony only marks the version as seen (the welcome letter covers it), and so does a save Rimfolk
-    /// was just added to; the setting "What's new letter" turns it off. Apart from the colonists: a letter to the player.
+    /// was just added to; the setting "What's new letter" turns it off. Someone who has never seen a version on this
+    /// computer and loads a save that already had Rimfolk gets the welcome letter instead (WhatsNewMath.OnLoad). Apart
+    /// from the colonists: a letter to the player.
     /// </summary>
     public class WhatsNewLetter : GameComponent
     {
@@ -169,6 +171,8 @@ namespace ColonyCouncil
         private const int Delay = 1500;
 
         private bool due;
+        /// <summary>The letter due is the welcome letter, for someone new to Rimfolk (no version seen before).</summary>
+        private bool welcomeInstead;
         private int firstSeen = -1;
 
         public WhatsNewLetter(Game game)
@@ -179,6 +183,7 @@ namespace ColonyCouncil
         {
             base.StartedNewGame();
             due = false;
+            welcomeInstead = false;
             try
             {
                 WhatsNew.MarkSeen();
@@ -193,14 +198,27 @@ namespace ColonyCouncil
         {
             base.LoadedGame();
             due = false;
+            welcomeInstead = false;
             firstSeen = -1;
             try
             {
-                if (!WhatsNew.Changed) return;
                 var comp = CouncilGameComponent.Instance;
-                // A save Rimfolk was just added to is welcomed instead; so is a colony with the letter switched off.
-                if (comp == null || !comp.Welcomed || !(ColonyCouncilMod.Settings?.whatsNewLetter ?? true)) WhatsNew.MarkSeen();
-                else due = true;
+                var s = ColonyCouncilMod.Settings;
+                // A save Rimfolk was just added to is welcomed instead; so is a colony with the letter switched off. Someone
+                // who has never seen Rimfolk here and loads a save that had it is welcomed too, not told of an update.
+                switch (WhatsNewMath.OnLoad(WhatsNew.Version, s?.lastSeenVersion, comp != null && comp.Welcomed, s?.whatsNewLetter ?? true))
+                {
+                    case WhatsNewOnLoad.MarkSeen:
+                        WhatsNew.MarkSeen();
+                        break;
+                    case WhatsNewOnLoad.Update:
+                        due = true;
+                        break;
+                    case WhatsNewOnLoad.Welcome:
+                        due = true;
+                        welcomeInstead = true;
+                        break;
+                }
             }
             catch (System.Exception e)
             {
@@ -222,7 +240,9 @@ namespace ColonyCouncil
                 // The version seen before, read before it is marked seen, so the letter can name every update missed since.
                 string seen = ColonyCouncilMod.Settings?.lastSeenVersion;
                 WhatsNew.MarkSeen();
-                WhatsNew.Send(seen);
+                if (welcomeInstead) WelcomeLetter.Send();
+                else WhatsNew.Send(seen);
+                welcomeInstead = false;
             }
             catch (System.Exception e)
             {
