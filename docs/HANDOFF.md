@@ -1050,7 +1050,8 @@ most sense." So, in this order, three builds at a time:
   (R11W), and its people with rewards in the game rather than moods (R11P); a review of
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11); second reviews of the council's
   questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2); content round 12: the
-  questions' and events' gaps (R12G) and the questions' industrial and spacer openings (R12A). The player asked on 2
+  questions' and events' gaps (R12G), the questions' industrial and spacer openings (R12A, released 0.381.0), the
+  lives' gaps (R12L). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
