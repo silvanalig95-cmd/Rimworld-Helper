@@ -64,19 +64,35 @@ namespace ColonyCouncil
             FillAlmanac(map);
         }
 
-        /// <summary>The kinds followed: the land's ten commonest, and the four most seen on the map now, as room allows.</summary>
+        /// <summary>
+        /// The kinds followed: the land's ten commonest by what its spawner brings (WildLife.Shares: PokéWorld's slider first, as
+        /// its spawner picks), and the four most seen on the map now, as room allows. One followed only for being common that no
+        /// longer is, never seen and nothing taken of it, is let go first (WildMath.LetGo).
+        /// </summary>
         private static void Track(Map map, WildBook b, Dictionary<PawnKindDef, int> counts)
         {
-            var weights = new Dictionary<PawnKindDef, float>();
+            var weights = new List<(PawnKindDef, float)>();
+            var had = new HashSet<PawnKindDef>();
             foreach (var biome in map.Biomes)
                 foreach (var k in BiomeAnimals.Of(biome))
                 {
-                    if (k == null || weights.ContainsKey(k) || !WildLife.KindOk(k)) continue;
+                    if (k == null || !had.Add(k) || !WildLife.KindOk(k)) continue;
                     float w = WildBook.LandWeight(map, k);
-                    if (w > 0f) weights[k] = w;
+                    if (w > 0f) weights.Add((k, w));
                 }
-            foreach (var k in weights.OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key.defName).Take(10).Select(kv => kv.Key)) b.Follow(k);
+            var common = WildLife.Shares(weights).Where(kv => kv.Value > 0f).OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key.defName).Take(WildMath.CommonKinds)
+                .Select(kv => kv.Key).ToList();
+            var names = new HashSet<string>(common.Select(k => k.defName));
+            b.Kinds.RemoveAll(k => WildMath.LetGo(k, names.Contains(k.def)) && !OnMap(k, counts));
+            foreach (var k in common) b.Follow(k);
             foreach (var k in counts.Where(kv => kv.Value >= 2).OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key.defName).Take(4).Select(kv => kv.Key)) b.Follow(k);
+        }
+
+        /// <summary>Some of a followed kind are on the map now (it is seen today).</summary>
+        private static bool OnMap(WildKind k, Dictionary<PawnKindDef, int> counts)
+        {
+            var def = DefDatabase<PawnKindDef>.GetNamedSilentFail(k.def);
+            return def != null && counts.TryGetValue(def, out int n) && n > 0;
         }
 
         /// <summary>

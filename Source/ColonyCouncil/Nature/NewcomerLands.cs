@@ -274,7 +274,10 @@ namespace ColonyCouncil
                     if (!weights.TryGetValue(k, out float had) || aw > had) weights[k] = aw;
                 }
             }
-            return weights.Count == 0 ? null : weights.RandomElementByWeight(kv => kv.Value).Key;
+            // As those lands' spawners would send them: PokéWorld's slider first, then by weight (WildLife.Shares), so its hundreds
+            // of species don't crowd out the lands' own animals.
+            var shares = WildLife.Shares(weights.Select(kv => (kv.Key, kv.Value))).Where(kv => kv.Value > 0f).ToList();
+            return shares.Count == 0 ? null : shares.RandomElementByWeight(kv => kv.Value).Key;
         }
 
         /// <summary>

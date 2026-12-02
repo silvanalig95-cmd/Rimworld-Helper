@@ -137,6 +137,8 @@ namespace ColonyCouncil
             foreach (var h in came)
             {
                 h.mindState.exitMapAfterTick = now + (int)(WildMath.MoveOnDays * WildMath.DayTicks);
+                // Dust where they come in on the trail (Quiet Wonders', where it is on; nothing without it, as before).
+                QWLand.Running(map, h);
                 var prey = herd.OrderBy(x => x.BodySize).ThenBy(x => x.Position.DistanceToSquared(h.Position)).FirstOrDefault(x => h.CanReach(x, PathEndMode.Touch, Danger.Deadly));
                 if (prey == null) continue;
                 var job = JobMaker.MakeJob(JobDefOf.PredatorHunt, prey);
@@ -219,7 +221,7 @@ namespace ColonyCouncil
             if (WildNumbers.RoleNow(map) != 4) return false;
             if (b.hardFrom >= 0 && b.hardFrom == b.SeasonKeyNow || b.land == WildLand.DeepSnow) return true;
             var c = LandClimate.SeasonNow(map);
-            return WildMath.HardWinter(c.kind, c.extreme, c.role, c.yearKind) || LandWet.Running("Council_WS_HardWinter");
+            return WildMath.HardWinter(c.kind, c.extreme, c.role, c.yearKind) || LandWet.Running("Council_WS_HardWinter", map);
         }
 
         /// <summary>A lean year for the land's hunters: its prey seven tenths of the usual or less, or a brown land.</summary>
@@ -246,6 +248,9 @@ namespace ColonyCouncil
                 if (kinds.Count == 0 || !WildLife.Edge(map, colony, out var edge)) return "no hunter of this land suits the season";
                 wolf = WildLife.Arrive(map, kinds.RandomElementByWeight(x => x.weight).kind, 1, edge).FirstOrDefault();
                 if (wolf == null) return "none came";
+                // One come in from beyond the land leaves again after its night, also when the game is saved and loaded between
+                // (the hungry hunter's watch isn't saved), never staying on as a predator by the colony outside the harm budget.
+                if (wolf.mindState != null) wolf.mindState.exitMapAfterTick = now + WildMath.BoldStayHours * WildMath.HourTicks;
             }
             if (!CellFinder.TryFindRandomCellNear(colony, map, 18, c => c.Standable(map) && !c.Roofed(map) && !map.areaManager.Home[c] && c.DistanceTo(colony) >= 8f
                                                                          && wolf.CanReach(c, PathEndMode.OnCell, Danger.Some), out var close)

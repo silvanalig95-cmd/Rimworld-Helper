@@ -930,6 +930,8 @@ namespace ColonyCouncil
             {
                 int n = TiesLand.Resow(c.map, c.block);
                 if (c.b != null && c.b.Spawned && c.b.Map == c.map && c.spot.IsValid) OwnHappenings.GoTo(c.b, c.spot);
+                // Seed blowing over the pasture as it is sown (Quiet Wonders', where it is on), as where the land grows back.
+                if (n > 0 && c.spot.IsValid) QWLand.Seeds(c.map, c.spot, QWLandMath.SeedsWhereNew, LandMath.Block / 3f);
                 if (n > 0)
                     Tell.Message(NewsKind.Land, Importance.Notable, c.map, "CC_Ties_Resown".Translate(n.Named("N"), (c.spot.IsValid ? StorytellerEvents.Direction(c.map, c.spot) : "").Named("PLACE")).Resolve(),
                         c.spot.IsValid ? new LookTargets(c.spot, c.map) : LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);

@@ -73,7 +73,7 @@ namespace ColonyCouncil
             if (o == null)
             {
                 if (!On) return;
-                float chance = LandMath.SickChance(growing, today - b.firstDay, today - b.lastSickEnd, LandWet.Running("Rimfolk_WS_Blight"), WetWarm(map));
+                float chance = LandMath.SickChance(growing, today - b.firstDay, today - b.lastSickEnd, LandWet.Running("Rimfolk_WS_Blight", map), WetWarm(map));
                 if (Rand.Chance(chance)) Start(map, b, -1);
                 return;
             }
@@ -150,6 +150,9 @@ namespace ColonyCouncil
         /// <summary>A plant falls sick: the game's blight on it (its look), and kept by its cell.</summary>
         private static void Infect(Map map, LandOutbreak o, Plant p, int today)
         {
+            // Brown leaves off a wilting tree, orange spores off rusting grass, grey mould off a rotting bush (Quiet Wonders',
+            // where it is on; the blighted look shows it either way).
+            QWLand.Withering(map, p, QWLandMath.WitherOfSickness((int)o.kind));
             if (!p.Blighted) p.CropBlighted();
             if (!p.Blighted) GenSpawn.Spawn(ThingDefOf.Blight, p.Position, map);
             o.sick.Add(new LandSickPlant(map.cellIndices.CellToIndex(p.Position), today));
@@ -480,6 +483,8 @@ namespace ColonyCouncil
                 var at = job.targetA.Thing?.Position ?? pawn.Position;
                 pawn.rotationTracker.FaceCell(at);
                 if (!pawn.IsHashIntervalTick(200, delta)) return;
+                // Embers and a thread of smoke at the torch (Quiet Wonders', where it is on); the game's glow and smoke otherwise.
+                if (QWLand.Torch(pawn.Map, at)) return;
                 FleckMaker.ThrowFireGlow(at.ToVector3Shifted(), pawn.Map, 0.6f);
                 FleckMaker.ThrowSmoke(at.ToVector3Shifted(), pawn.Map, 0.6f);
             };

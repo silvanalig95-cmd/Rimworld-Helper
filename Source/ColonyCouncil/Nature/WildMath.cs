@@ -389,6 +389,9 @@ namespace ColonyCouncil
 
         /// <summary>The hour the hungry hunter comes, and the night it may go for someone.</summary>
         public const int DuskHour = 18;
+
+        /// <summary>The hours one come in from beyond the land stays: its night close to the colony (12 hours) and a little more to go.</summary>
+        public const int BoldStayHours = 14;
         public static bool Night(int hour) => hour >= 21 || hour <= 4;
 
         // ================= Remarks and words (C1) =================
@@ -510,6 +513,38 @@ namespace ColonyCouncil
             if (p.Length < 5 || p[0].Length == 0) return null;
             return new Pending { hunter = p[0], herd = p[1], tick = ParseI(p[2], 0), x = ParseI(p[3], 0), z = ParseI(p[4], 0) };
         }
+
+        // ================= What the land's spawner brings =================
+
+        /// <summary>PokéWorld's share of Pokémon taken where its slider can't be read: half, neither side favoured.</summary>
+        public const float UnreadShare = 0.5f;
+
+        /// <summary>The land's commonest kinds followed (the rest come in as they are seen on the land or taken).</summary>
+        public const int CommonKinds = 10;
+
+        /// <summary>
+        /// A kind's share of what the game's wild animal spawner brings onto this land (the review of 2 December 2026): PokéWorld's
+        /// spawner first picks a Pokémon or not by its slider (<paramref name="share"/>, below 0 when it can't be read), then one of
+        /// that side by its weight, so a kind's share is its weight over its side's whole, times its side's share; where one side
+        /// has nothing, the other has it all, as its spawner falls back. Without PokéWorld every kind is on the one side and the
+        /// shares are the weights over their whole. A land whose lists PokéWorld filled with hundreds of species otherwise counted
+        /// each Pokémon at its full weight, so the ten "commonest" were Pokémon its slider never let in.
+        /// </summary>
+        public static float SpawnShare(float weight, bool pokemon, float share, float pokemonSum, float otherSum)
+        {
+            if (weight <= 0f || float.IsNaN(weight)) return 0f;
+            float s = share < 0f || float.IsNaN(share) ? UnreadShare : Clamp(share, 0f, 1f);
+            if (pokemonSum <= 0f) s = 0f;
+            else if (otherSum <= 0f) s = 1f;
+            float side = pokemon ? s : 1f - s, sum = pokemon ? pokemonSum : otherSum;
+            return side <= 0f || sum <= 0f ? 0f : weight / sum * side;
+        }
+
+        /// <summary>
+        /// A kind followed only for being among the land's commonest, which it no longer is (the spawner's shares, or a slider
+        /// turned down): never seen on the land and nothing taken of it, so let go and its place left for one the land shows.
+        /// </summary>
+        public static bool LetGo(WildKind k, bool common) => k != null && !common && !k.seen && k.taken + k.takenBefore == 0;
 
         /// <summary>
         /// Room for a new kind: the least telling one goes (never seen, nothing taken, its number nearest the usual), or none

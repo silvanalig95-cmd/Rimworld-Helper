@@ -140,6 +140,9 @@ namespace ColonyCouncil
                 if (cls == LandPlants.Tree && Rand.Value < 0.66f) continue;
                 if (cls < 0 && !LandPlants.Berry(p.def)) continue;
                 one ??= p;
+                // Dry leaves off a tree going bare, straw-coloured dust off grass and brush (Quiet Wonders', where it is on; the
+                // plant's own bare look as before otherwise). Shown first: a grass made leafless doesn't live through it.
+                QWLand.Withering(map, p, QWLandMath.WitherDry);
                 p.MakeLeafless(Plant.LeaflessCause.Poison, false);
                 n++;
             }
@@ -181,6 +184,8 @@ namespace ColonyCouncil
             {
                 var cell = field != null ? field.Cells.RandomElement() : CellFinder.RandomClosewalkCellNear(target, map, 4);
                 p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, cell), JobCondition.InterruptForced, null, false, true);
+                // Snow kicked up as it sets off through the drifts (Quiet Wonders', where it is on; nothing without it, as before).
+                QWLand.Running(map, p);
                 var crop = field?.Cells.InRandomOrder().Take(12).Select(c => c.GetPlant(map)).FirstOrDefault(x => x != null && x.IngestibleNow && p.RaceProps.CanEverEat(x));
                 if (crop != null)
                 {
@@ -220,6 +225,9 @@ namespace ColonyCouncil
                 first ??= kind;
             }
             if (came.Count == 0 || first == null) return;
+            // Dust where they come onto the land (Quiet Wonders', where it is on; nothing without it, as before).
+            foreach (var p in came)
+                QWLand.Running(map, p);
             Tell.Minor(NewsKind.Land, Importance.Notable, map, "CC_Wild_SpringSmall".Translate(WildLife.Many(first).Named("KIND")).Resolve(), new LookTargets(came.Cast<Thing>()),
                 MessageTypeDefOf.PositiveEvent);
         }

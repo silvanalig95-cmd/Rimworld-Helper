@@ -215,6 +215,18 @@ namespace ColonyCouncil
         /// <summary>The next dawn after a tick, as an hour of the local day: the rite is in the evening, its answer at first light.</summary>
         public const int DawnHour = 6;
 
+        /// <summary>
+        /// A long winter's rite answered at first light with no cold snap of the game's on the land to break (the hard winter is the
+        /// land's own climate, its push on the temperature): the push eases by this share at once, if it is at least
+        /// <see cref="EaseColdFrom"/> °C colder, and the season's cold comes back in over the day as the climate always eases (the
+        /// review of 2 December 2026: the winter rite's answer only ever broke a cold snap, which a hard winter of the climate
+        /// seldom has, so it nearly never came).
+        /// </summary>
+        public const float EaseColdShare = 0.5f, EaseColdFrom = 1f;
+
+        /// <summary>The climate's push (°C, below 0 colder) after a winter rite's answer eased it: half its cold taken off; nothing to ease, unchanged.</summary>
+        public static float EasedCold(float push) => push <= -EaseColdFrom ? push * (1f - EaseColdShare) : push;
+
         // ================= B5 read with the climate: how wet the season is =================
 
         /// <summary>

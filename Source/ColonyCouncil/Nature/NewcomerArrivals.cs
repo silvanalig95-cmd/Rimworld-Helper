@@ -177,6 +177,8 @@ namespace ColonyCouncil
                 }
             }
             if (set.Count == 0) return false;
+            // Seeds drifting over where they came up (Quiet Wonders', where it is on), as where the land grows back.
+            QWLand.Seeds(map, set[0].Position, QWLandMath.SeedsWhereNew, 2f);
             b.Kinds.Add(new NewcomerKind { def = def.defName, tree = tree, dir = w.dir, cause = w.cause, day = b.Today, year = GenLocalDate.Year(map), count = set.Count });
             b.Note(NewcomerNoteKind.Arrived, def.defName, w.dir, false);
             var at = set[0].Position;
@@ -226,6 +228,8 @@ namespace ColonyCouncil
                     var p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, null, PawnGenerationContext.NonPlayer, map.Tile, fixedGender: g));
                     GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(cell, map, 4), map);
                     list.Add(p);
+                    // Dust where it comes onto the land (Quiet Wonders', where it is on; nothing without it, as before).
+                    QWLand.Running(map, p);
                 }
             }
             catch (Exception e)

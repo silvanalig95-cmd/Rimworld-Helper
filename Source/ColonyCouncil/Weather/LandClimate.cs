@@ -287,6 +287,21 @@ namespace ColonyCouncil
         /// <summary>The climate's push on this map's outdoor temperature now (°C), as eased.</summary>
         public static float TempNow(Map map) => StateOf(map)?.climate ?? 0f;
 
+        /// <summary>
+        /// A long winter's cold eased at once (a winter rite's answer at first light, Nature/TiesSeasons.cs, where the game has no
+        /// cold snap to break): half the climate's cold push taken off now (TiesMath.EasedCold), coming back in over the day as the
+        /// push always eases toward the season's. True when there was cold to ease.
+        /// </summary>
+        public static bool EaseCold(Map map)
+        {
+            var st = StateOf(map);
+            if (st == null || !Works(map)) return false;
+            float eased = TiesMath.EasedCold(st.climate);
+            if (eased == st.climate) return false;
+            st.climate = eased;
+            return true;
+        }
+
         /// <summary>The season's lean on the weather now (with the drift's wetness and once in a lifetime's), for the weather's choice (WeatherDynamics.Now).</summary>
         internal static void WeatherLean(Map map, WeatherBook book, ref WeatherNow n)
         {

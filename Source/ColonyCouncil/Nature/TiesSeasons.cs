@@ -307,9 +307,18 @@ namespace ColonyCouncil
 
         private static void Answer(Map map, God g, TiesAnswerRec a)
         {
-            bool came = a.what == "rain" ? Rain(map) : ColdBroken(map);
+            // A long winter: the game's cold snap broken where one is on, else the land's own hard cold eased for the day.
+            string told = a.what;
+            bool came;
+            if (a.what == "rain") came = Rain(map);
+            else if (ColdBroken(map)) came = true;
+            else
+            {
+                came = LandClimate.EaseCold(map);
+                told = "coldeased";
+            }
             if (!came) return;
-            Tell.Minor(NewsKind.Land, Importance.Notable, map, ("CC_Ties_Dawn_" + a.what).Translate().Resolve(), null, MessageTypeDefOf.PositiveEvent);
+            Tell.Minor(NewsKind.Land, Importance.Notable, map, ("CC_Ties_Dawn_" + told).Translate().Resolve(), null, MessageTypeDefOf.PositiveEvent);
             // A believer of the god says it was answered, and the book keeps it as their belief.
             if (g == null || !Gods.On) return;
             var p = map.mapPawns.FreeColonistsSpawned.Where(x => x.Awake() && !x.Downed && !x.InMentalState && !x.Drafted && Worship.Ours(x) && !Worship.Scoffer(x)
