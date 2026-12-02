@@ -1051,7 +1051,8 @@ most sense." So, in this order, three builds at a time:
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11); second reviews of the council's
   questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2); content round 12: the
   questions' and events' gaps (R12G, released 0.382.0), the questions' industrial and spacer openings (R12A, released
-  0.381.0), the lives' gaps (R12L). The player asked on 2
+  0.381.0), the lives' gaps (R12L); a review of Rimfolk on a plain mod list, for sharing it (RPM: no DLC, each DLC
+  alone, none of the player's mods). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
