@@ -1035,6 +1035,23 @@ most sense." So, in this order, three builds at a time:
   advisor (RUI), a review of the practical helpers: building, fields, hauling, gear, animals (RQL),
   content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO),
   a review of the storyteller layer and its pace (RST). Each is merged and released on its own.
+- **Done (2 December 2026, 0.365.0; round 10): a review of the colonies, scenarios, places and the post**, in a
+  worktree, merged; `docs/review-colonies-places.md`. Fixed: the hand-over's "taken along by those who go" was saved
+  and never read (now offered when those who go form their own caravan, named in the letter, pre-chosen in the game's
+  form-caravan window through its private `transferables`, ApiDiff-checked for 1.6 and 1.7, else the window as
+  before); newcomers' passage was paid before the place was checked (silver lost, a newcomers-only founding stuck for
+  good; now checked first and called off); newcomers no longer called to a home in space (the call lapses with a
+  message); the founders' first-night fire not laid in vacuum; the colony's rider counts any of the colony's homes and
+  heads for the seat when theirs is gone; letters in a lost home's mailbag move to the seat's each post hour
+  (`Outbox.Hourly` from `World/Notables.cs`); `MailIn.Add` no longer throws on a full queue; a welcomed-home former
+  colonist and the town's gate people come to a home on the ground, the town's letters go to `wentTo`; dead pawns with
+  no body, homes and peoples gone dropped from saved references; blood alone no longer makes two close (a partner
+  always, a parent, child or sibling at opinion 10 or more; the founding window's reason says so; `FoundingTests`
+  updated); the Orphanage's wards are the colony's own people's kind. Quiet Wonders: dust where mail is set down,
+  memory lights where a place is named, sparkles round a town's new head; the mailbag's pane worked out twice a second.
+  Not tried in the game (the save has one home and none of these): a hand-over with prisoners, a founding whose place
+  is taken first, the rider sent on to another home, a home given up with a letter in its mailbag. Tests:
+  ReviewColoniesPlacesTests.
 - **Done (2 December 2026, 0.364.0; round 10): a review of the interface, the Almanac, the advisor and the
   settings**, in a worktree, merged; `docs/review-interface-almanac.md`. Fixed: the quick setups "Council only" and
   "Advisor only" left 21 switches on (the land, the wild, personal touches never in `SystemSections`; 9 switches that

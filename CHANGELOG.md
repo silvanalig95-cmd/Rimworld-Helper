@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Colonies, places and the post, reviewed
+
+*2 December 2026, version 0.365.0*
+
+- A colony handed over can take its prisoners and slaves along in the caravan you form: they are named in the letter and already chosen in the caravan window.
+- Newcomers' passage is paid only once their place is checked, and newcomers are no longer called to a colony in space.
+- The colony's own rider delivers the answer at whichever home they come in at, and letters left in the mailbag of a home you gave up move to the seat.
+- Being family alone no longer makes two colonists close: a parent, child or sibling counts when the two get on, a partner always.
+- The children in the Orphanage's care are your own people's, in your age's clothes.
+- With Quiet Wonders, dust shows where the mail is set down, memory lights where a place gets its name, and sparkles round a town's new head at a hand-over.
+
 ## The interface, the Almanac and the settings, reviewed
 
 *2 December 2026, version 0.364.0*
