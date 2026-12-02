@@ -261,7 +261,7 @@
   <!-- What stops a colonist. -->
   <CC_ApparelPick_CantWear>{PAWN} can't wear it.</CC_ApparelPick_CantWear>
   <CC_ApparelPick_Locked>It would take off something {PAWN} has locked on.</CC_ApparelPick_Locked>
-  <CC_ApparelPick_TitleQuality>{PAWN_possessive} title asks for clothes of {QUALITY} quality or better.</CC_ApparelPick_TitleQuality>
+  <CC_ApparelPick_TitleQuality>{PAWN_nameDef}'s title asks for clothes of {QUALITY} quality or better.</CC_ApparelPick_TitleQuality>
 
   <!-- Work, as the lines name it. -->
   <CC_ApparelPick_Work_doctor>doctor</CC_ApparelPick_Work_doctor>
@@ -282,7 +282,7 @@
   <CC_ApparelPick_Head_Worn>In place of {PAWN_possessive} {WORN}: {APPAREL}</CC_ApparelPick_Head_Worn>
   <CC_ApparelPick_Head_Spare>From {OTHER} for {PAWN}: {APPAREL} ({GAIN})</CC_ApparelPick_Head_Spare>
   <CC_ApparelPick_Head_Trade>A trade with {OTHER}: {APPAREL} for {PAWN} ({GAIN})</CC_ApparelPick_Head_Trade>
-  <CC_ApparelPick_Head_Outfit>{PAWN_possessive} outfit {OUTFIT} doesn't allow it: {APPAREL}</CC_ApparelPick_Head_Outfit>
+  <CC_ApparelPick_Head_Outfit>{PAWN_nameDef}'s outfit {OUTFIT} doesn't allow it: {APPAREL}</CC_ApparelPick_Head_Outfit>
   <CC_ApparelPick_Row_Warmth>Warmth: {APPAREL} (+{DEGREES} °C)</CC_ApparelPick_Row_Warmth>
   <CC_ApparelPick_Row_Cooling>Cooler: {APPAREL} (+{DEGREES} °C)</CC_ApparelPick_Row_Cooling>
   <CC_ApparelPick_Row_Armour>No body armour: {APPAREL}</CC_ApparelPick_Row_Armour>
@@ -318,7 +318,7 @@
   <CC_ApparelPick_Full>{APPAREL}: {GAIN} for {PAWN}: {WHY}.</CC_ApparelPick_Full>
   <CC_ApparelPick_FullTrade>{APPAREL} to {PAWN} ({GAIN}), {OTHER} takes {PAWN_possessive} {MINE} ({OTHERGAIN}): {WHY}.</CC_ApparelPick_FullTrade>
   <CC_ApparelPick_InPlaceOf>In place of {PAWN_possessive} {WORN}, which {PAWN_pronoun} drops there.</CC_ApparelPick_InPlaceOf>
-  <CC_ApparelPick_OutfitBars>{PAWN_possessive} outfit, {OUTFIT}, doesn't allow it.</CC_ApparelPick_OutfitBars>
+  <CC_ApparelPick_OutfitBars>{PAWN_nameDef}'s outfit, {OUTFIT}, doesn't allow it.</CC_ApparelPick_OutfitBars>
   <CC_ApparelPick_Lies>{APPAREL} lies {PLACE}.</CC_ApparelPick_Lies>
   <CC_ApparelPick_ClickCard>Click for Rimfolk's apparel card.</CC_ApparelPick_ClickCard>
 

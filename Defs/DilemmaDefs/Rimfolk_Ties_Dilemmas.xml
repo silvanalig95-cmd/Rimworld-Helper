@@ -344,7 +344,7 @@
       <li>[big] There is {X_indefinite} grazing {WAY}, larger than anything the colony's people have seen on this land. {A_nameDef} wants it for the colony if it can be tamed. {B_nameDef} sees a great deal of meat.</li>
       <li>[lowtech] The children came running: there is {X_indefinite} {WAY}, and nobody has seen its like on this land. {A_nameDef} wants to see if it will come to the hand. {B_nameDef} says strange beasts bring strange sicknesses, and should be driven off.</li>
       <li>[industrial] {A_nameDef} came back with a story and a sketch: {X_indefinite} is wandering the land {WAY}, and nobody here has seen its kind in these parts before. {A_nameDef} would like to try taming it. {B_nameDef} has already checked the rifle.</li>
-      <li>[spacer] {X_indefinite} has turned up {WAY}, and the colony's animal records have nothing on its kind in these parts. {A_nameDef} wants to watch it for a while and try taming it. {B_nameDef} says an animal nobody has records for is an animal nobody knows how to guard against.</li>
+      <li>[spacer] There is {X_indefinite} {WAY}, and the colony's animal records have nothing on its kind in these parts. {A_nameDef} wants to watch it for a while and try taming it. {B_nameDef} says an animal nobody has records for is an animal nobody knows how to guard against.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>

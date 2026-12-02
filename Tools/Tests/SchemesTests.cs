@@ -210,7 +210,7 @@ public static class SchemesTests
         foreach (var key in new[] { "CC_Scheme_Caught", "CC_Scheme_Fight", "CC_Scheme_Words", "CC_Scheme_Smear" })
             C(keyed.ContainsKey(key) && keyed.ContainsKey(key + "_2"), $"{key} has two wordings");
         C(keyed.Values.All(v => !v.Contains("—") && !v.Contains("!")), "no em dashes or exclamation marks");
-        C(!keyed.Values.Any(v => Regex.IsMatch(v, @"(^|[.?]\s+|\\n)\{[A-Z]+_(pronoun|possessive|objective)\}")), "no sentence opens with a pronoun the game won't capitalize");
+        C(!keyed.Values.Any(v => Regex.IsMatch(v, @"^\{[A-Z]+_(pronoun|possessive|objective)\}")), "no text opens with a pronoun (the game leaves a text's first letter as it is)");
         foreach (var form in new[] { "Machine", "Console", SchemeMath.Stores, SchemeMath.Totem, SchemeMath.Purse, SchemeMath.Tool })
             C(keyed.ContainsKey("CC_Scheme_What_" + form) && keyed.ContainsKey("CC_Scheme_Short_" + form), $"{form}: its words for the letter and the row");
         foreach (var form in SchemeMath.SmearForms)

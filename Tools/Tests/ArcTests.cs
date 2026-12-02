@@ -177,8 +177,10 @@ public static class ArcTests
         "land:mountains", "land:hills", "land:jungle", "land:desert", "land:tundra", "land:boreal", "land:coast"
     };
 
-    private static readonly Regex LowerStart = new Regex(@"(^(\[[^\]]*\]\s*)?|[.!?]\s+)\{[A-Z]+_(pronoun|possessive|objective|definite|indefinite)\}");
-    private static readonly Regex SkillStart = new Regex(@"(^(\[[^\]]*\]\s*)?|[.!?]\s+)\{SKILL\}");
+    // A line may not open with a placeholder the game fills in lower case: the game capitalizes a sentence that starts after
+    // ". ", "!", "?", ":" or a line break inside a text, but leaves the text's own first letter as it is (STYLE.md).
+    private static readonly Regex LowerStart = new Regex(@"^(\[[^\]]*\]\s*)?\{[A-Z]+_(pronoun|possessive|objective|definite|indefinite)\}");
+    private static readonly Regex SkillStart = new Regex(@"^(\[[^\]]*\]\s*)?\{SKILL\}");
 
     private static int Defs(string root, Action<bool, string> check)
     {
@@ -235,8 +237,8 @@ public static class ArcTests
                 lines++;
                 check(text.Count(c => c == '!') <= 1, $"{name}: at most one ! in \"{text}\"");
                 check(!text.Contains('—'), $"{name}: no em dash in \"{text}\"");
-                check(!LowerStart.IsMatch(text), $"{name}: a sentence starts with a lowercase placeholder in \"{text}\"");
-                check(!SkillStart.IsMatch(text), $"{name}: a sentence starts with {{SKILL}} in \"{text}\"");
+                check(!LowerStart.IsMatch(text), $"{name}: the line opens with a placeholder the game shows in lower case in \"{text}\"");
+                check(!SkillStart.IsMatch(text), $"{name}: the line opens with {{SKILL}} (shown in lower case) in \"{text}\"");
                 var m = Regex.Match(text, @"^\[([^\]]*)\]");
                 if (m.Success)
                     foreach (var tag in m.Groups[1].Value.Split(',').SelectMany(t => t.Split('|')).Select(t => t.Trim().TrimStart('!')))

@@ -166,7 +166,7 @@
     <chance>0.1</chance>
     <tone>1</tone>
     <news>{PAWN_nameDef} has become {TRAIT}.</news>
-    <meaning>{PAWN_pronoun} knows the land around the colony like {PAWN_possessive} own room. Animals rarely see {PAWN_objective} coming.</meaning>
+    <meaning>{PAWN_nameDef} knows the land around the colony like {PAWN_possessive} own room. Animals rarely see {PAWN_objective} coming.</meaning>
     <journal>
       <plain><li>I can tell which way the wind will turn by the trees. The deer never hear me now.</li></plain>
       <warm><li>I know this land well enough to bring anyone home from it.</li></warm>

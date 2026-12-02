@@ -370,7 +370,7 @@
   <CC_Settings_HeartEpisodes>A colonist under heavy strain takes a day off</CC_Settings_HeartEpisodes>
   <CC_Settings_HeartEpisodes_Tip>At strain 85 or more, a colonist may stop working for six to twelve hours and keep to their room. Never in danger, never with fewer than two others able to work, at most once in 2 days in the colony and once in 10 days for each colonist. Afterwards their strain drops by about 40. Turned off, strain still builds and drains, but nobody takes a day.</CC_Settings_HeartEpisodes_Tip>
   <CC_Settings_HeartInspector>Strain and feelings in the inspector</CC_Settings_HeartInspector>
-  <CC_Settings_HeartInspector_Tip>One short line in a colonist's details, such as "Strain: worn down · restless, proud · lacks belonging". Hover it to see what it means and what would help. Needs the deeper game hooks.</CC_Settings_HeartInspector_Tip>
+  <CC_Settings_HeartInspector_Tip>One short line in a colonist's details, such as "Strain: Worn down · restless, proud · lacks belonging". Hover it to see what it means and what would help. Needs the deeper game hooks.</CC_Settings_HeartInspector_Tip>
   <CC_Settings_StrainSpeed>How quickly strain builds: {0}</CC_Settings_StrainSpeed>
   <CC_Settings_StrainSpeed_Tip>50% for a gentler game, 150% for a harder one. The daily limits scale with it; how fast strain drains stays the same.</CC_Settings_StrainSpeed_Tip>
 
