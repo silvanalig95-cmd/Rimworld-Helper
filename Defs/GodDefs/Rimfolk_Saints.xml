@@ -134,7 +134,7 @@
   <ThingDef>
     <defName>Rimfolk_SaintRelic</defName>
     <label>saint's relic</label>
-    <description>A keepsake of one of the colony's own saints, set aside when the council named them: a lock of hair, a small bone, a worn token, whatever the colony keeps such things in. It is a place to pray to them wherever it lies, and a faith that keeps relics venerates it as one.</description>
+    <description>A keepsake of one of the colony's own saints, set aside when the council named them: a lock of hair or a small bone in a box or under glass, or a recording of their voice. It is a place to pray to them wherever it lies, and a faith that keeps relics venerates it as one.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <selectable>true</selectable>

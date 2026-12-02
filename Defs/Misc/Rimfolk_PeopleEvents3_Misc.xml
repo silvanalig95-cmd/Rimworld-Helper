@@ -100,7 +100,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>Rimfolk_OldShrine</defName>
     <label>old shrine</label>
-    <description>Stones set by pilgrims of the fellowship beside something holy on the colony's ground, a shell set into them and a small lamp on the capstone, blessed when the last stone was laid. Pilgrims stop at it in spring and summer and leave a little at its foot, and the colony's faithful feel it when they pray there. Out in the weather it wears; let fall to ruin, the fellowship mourns it.</description>
+    <description>Stones set by pilgrims of the fellowship beside something holy on the colony's ground, a shell set into them and a small lamp on the capstone, blessed when the last stone was laid. Pilgrims stop at it in spring and summer and leave a little at its foot, and the colony's faithful feel it when they pray there. The weather wears it, and the fellowship mourns it if it is let fall to ruin.</description>
     <thingClass>Building</thingClass>
     <graphicData>
       <texPath>ColonyCouncil/Things/OldShrine</texPath>

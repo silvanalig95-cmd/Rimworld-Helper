@@ -42,8 +42,10 @@ namespace ColonyCouncil
             {
                 // The appendix operation fails the way the game's own operations do.
                 var appendix = DefDatabase<RecipeDef>.GetNamedSilentFail("Council_Surgery_RemoveAppendix");
+                var removePart = DefDatabase<RecipeDef>.GetNamedSilentFail("RemoveBodyPart");
                 if (appendix != null && appendix.surgeryOutcomeEffect == null)
-                    appendix.surgeryOutcomeEffect = DefDatabase<RecipeDef>.GetNamedSilentFail("RemoveBodyPart")?.surgeryOutcomeEffect;
+                    appendix.surgeryOutcomeEffect = removePart?.surgeryOutcomeEffect;
+                if (appendix != null && removePart != null) HumanlikeOperable(appendix, removePart);
             }
             catch (Exception e)
             {
@@ -65,6 +67,26 @@ namespace ColonyCouncil
             catch (Exception e)
             {
                 CouncilLog.ErrorOnce("ailments: infirmary wish", e);
+            }
+        }
+
+        /// <summary>
+        /// The appendix operation on every humanlike body the game operates on (a creepjoiner of Anomaly's, another mod's
+        /// people): its def names only the baseliner, and anyone else who caught appendicitis could only be tended, though
+        /// the letter says any doctor can take it out. A race the game removes body parts from takes it too. Read from the
+        /// race's own list and the operation's, never through the race's cached list of all its operations, which another
+        /// mod may still be adding to.
+        /// </summary>
+        private static void HumanlikeOperable(RecipeDef appendix, RecipeDef like)
+        {
+            appendix.recipeUsers ??= new List<ThingDef>();
+            var cache = AccessTools.Field(typeof(ThingDef), "allRecipesCached");
+            foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (d.race == null || !d.race.Humanlike || appendix.recipeUsers.Contains(d)) continue;
+                if (!(d.recipes?.Contains(like) ?? false) && !(like.recipeUsers?.Contains(d) ?? false)) continue;
+                appendix.recipeUsers.Add(d);
+                cache?.SetValue(d, null);
             }
         }
     }

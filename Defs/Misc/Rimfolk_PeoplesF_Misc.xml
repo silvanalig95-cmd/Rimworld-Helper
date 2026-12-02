@@ -70,7 +70,7 @@
     <rotatable>false</rotatable>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
-      <li>BuildingsMisc</li>
+      <li>BuildingsSpecial</li>
     </thingCategories>
     <statBases>
       <MaxHitPoints>220</MaxHitPoints>
@@ -80,6 +80,9 @@
       <Beauty>-2</Beauty>
     </statBases>
     <tradeability>None</tradeability>
+    <building>
+      <claimable>false</claimable>
+    </building>
     <comps>
       <li Class="ColonyCouncil.CompProperties_RelayMast" />
       <li Class="CompProperties_Glower">
@@ -111,7 +114,7 @@
     <rotatable>false</rotatable>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
-      <li>BuildingsMisc</li>
+      <li>BuildingsSpecial</li>
     </thingCategories>
     <statBases>
       <MaxHitPoints>220</MaxHitPoints>
@@ -121,6 +124,9 @@
       <Beauty>1</Beauty>
     </statBases>
     <tradeability>None</tradeability>
+    <building>
+      <claimable>false</claimable>
+    </building>
     <comps>
       <li Class="ColonyCouncil.CompProperties_RelayMast" />
       <li Class="CompProperties_Glower">

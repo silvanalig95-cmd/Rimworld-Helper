@@ -39,7 +39,7 @@ public static class QWSweepTests
         ["Peoples/Events2/EnclavePad.cs"] = (1, 0),
         ["Peoples/Events2/RiverCrossing.cs"] = (2, 0),
         ["Peoples/Events3/DroveCrossing.cs"] = (1, 0),
-        ["Peoples/Events3/OldShrine.cs"] = (1, 0),
+        ["Peoples/Events3/OldShrine.cs"] = (2, 1),
         ["Peoples/Events3/RoadGang.cs"] = (2, 0),
         ["Peoples/Events3/SpringCalving.cs"] = (2, 0),
         ["Peoples/Events4/BoatBuilders.cs"] = (2, 0),
@@ -53,7 +53,7 @@ public static class QWSweepTests
         ["Peoples/Events6/OldWoodSeeds.cs"] = (1, 0),
         ["Peoples/Events6/PeopleEvents6.cs"] = (8, 0),
         ["Peoples/Events6/StormTower.cs"] = (1, 0),
-        ["Peoples/Events7/LineCrew.cs"] = (2, 0),
+        ["Peoples/Events7/LineCrew.cs"] = (1, 0),
         ["Peoples/Events7/OilInGround.cs"] = (2, 0),
         ["Peoples/Events7/PeopleEvents7.cs"] = (5, 0),
         ["Peoples/Events7/WorkThatStays.cs"] = (3, 0),
@@ -63,8 +63,8 @@ public static class QWSweepTests
         ["Peoples/Events9/PeopleEvents9.cs"] = (2, 0),
         ["Peoples/PeoplesD.cs"] = (2, 0),
         ["Peoples/PeoplesD2.cs"] = (1, 0),
-        ["Peoples/PeoplesE.cs"] = (5, 0),
-        ["Peoples/PeoplesF.cs"] = (6, 0),
+        ["Peoples/PeoplesE.cs"] = (5, 1),
+        ["Peoples/PeoplesF.cs"] = (7, 0),
         ["Peoples/PeoplesF2.cs"] = (1, 0),
         ["Peoples/PeoplesG.cs"] = (4, 0),
         ["PlayOut/OnMapPlays.cs"] = (1, 0),
@@ -82,12 +82,11 @@ public static class QWSweepTests
 
     /// <summary>
     /// The game's effects in those folders left as they were on purpose: the light and heat of a fire itself (Quiet Wonders
-    /// has none; its embers and smoke show beside them: a stash burned, the pyre, a torch held to something) and the glow over
-    /// a people's old shrine as it is raised (nothing of Quiet Wonders' fits there without reading as a god's sign).
+    /// has none; its embers and smoke show beside them: a stash burned, the pyre, a torch held to something). The glow over a
+    /// people's old shrine as it is raised was kept too until the review of the things and buildings: its lamp's own light now.
     /// </summary>
     private static readonly string[] Kept =
     {
-        "FleckMaker.ThrowLightningGlow(shrine.DrawPos, map, 1.5f);",
         "FleckMaker.ThrowFireGlow(v, map, 1f);",
         "if (Rand.Chance(0.6f)) FleckMaker.ThrowFireGlow(v, map, Rand.Range(1.1f, 1.8f));",
         "if (Rand.Chance(0.1f)) FleckMaker.ThrowHeatGlow(c.Position, map, 1.4f);",
@@ -176,7 +175,7 @@ public static class QWSweepTests
             fallbacks += guarded.Count;
             added += calls.Count - guarded.Count;
         }
-        C(fallbacks == 124 && added == 6, "the sweep's places: " + fallbacks + " with the game's own kept, " + added + " new with Quiet Wonders only");
+        C(fallbacks == 125 && added == 8, "the sweep's places: " + fallbacks + " with the game's own kept, " + added + " new with Quiet Wonders only");
 
         // The added ones, each where it belongs.
         C(Code("Integrations/PokeWorldVisits.cs").Contains("QWSweepCreatures.Legendary(p, true);") && Code("Integrations/PokeWorldVisits.cs").Contains("QWSweepCreatures.Legendary(v, false);"),
