@@ -378,6 +378,7 @@
     <modExtensions>
       <li Class="ColonyCouncil.HappeningExtension">
         <group>Nature</group>
+        <cooldownGroup>old-tree</cooldownGroup>
         <seasons>
           <li>Spring</li>
           <li>Summer</li>

@@ -15,6 +15,7 @@
     <workerClass>ColonyCouncil.DilemmaWorker_WorldSeason</workerClass>
     <weight>1</weight>
     <cooldownDays>60</cooldownDays>
+    <cooldownGroup>star-night</cooldownGroup>
     <minColonists>2</minColonists>
     <situations><li>Rimfolk_WS_FallingStars</li></situations>
     <texts>

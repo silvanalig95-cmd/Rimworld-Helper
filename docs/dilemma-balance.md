@@ -46,7 +46,7 @@ with an effect the scales don't measure (a faith's certainty, a guardian named, 
 it gets no verdict, and is read by hand.
 ```
 
-290 dilemmas, 945 answers. Flagged: 62 dilemmas, 89 answers (first pass: 62 dilemmas; second pass: 0).
+369 dilemmas, 1184 answers. Flagged: 72 dilemmas, 103 answers (first pass: 72 dilemmas; second pass: 0).
 
 ## First pass: the dilemmas rebalanced in this round
 
@@ -85,7 +85,7 @@ it gets no verdict, and is read by hand.
 | a bad omen (`Council_Dilemma_Omen`) | 1 | Double the watch | 32 | 36 | 0 | -4 | mood -7, trust +12, work -9 | trade-off |
 |  | 2 | Laugh it off at dinner | 2 | 63 | 5 (25%) | -66 | mood -52, trust -9, wellbeing +2, work -7 | trade-off |
 |  | 3 | Let A hold a ceremony | 87 | 17 | 5 (25%) | 65 | mood +63, trust +9, work -2, goods -5 | trade-off |
-|  | 4 | Tell A to keep it quiet | 0 | 29 | 0 | -29 | mood -23, trust -6 | trade-off |
+|  | 4 | Tell A to keep it quiet | 0 | 32 | 0 | -32 | mood -23, trust -6, work -4 | trade-off |
 | a debt to old friends (`Council_Dilemma_OldFriends`) | 1 | Send them 100 silver | 50 | 15 | 11 (15%) | 23 | mood +16, trust +9, goods -10, outside +8 | trade-off |
 |  | 2 | Send 25 silver as a token | 6 | 8 | 0 | -2 | mood -6, trust +3, goods -2, outside +3 | trade-off |
 |  | 3 | Send them food instead | 44 | 17 | 0 | 27 | mood +19, trust +8, goods -6, outside +7 | trade-off |
@@ -101,7 +101,7 @@ it gets no verdict, and is read by hand.
 | an unflattering likeness (`Council_Dilemma_Sculpture`) | 1 | Smash it | 28 | 67 | 4 (20%) | -43 | mood -10, trust -2, relations -22, work -4, goods -5 | trade-off |
 |  | 2 | Keep it on display | 31 | 75 | 3 (20%) | -46 | mood -23, trust -3, relations -22, wellbeing +5, work -3 | trade-off |
 |  | 3 | Make A carve an apology piece | 46 | 4 | 28 (30%) | 13 | relations +9, wellbeing +1, goods +3 | trade-off |
-| music at midnight (`Council_Dilemma_Music`) | 1 | Ban the night music | 29 | 37 | 0 | -8 | mood -5, trust -3 | trade-off |
+| music at midnight (`Council_Dilemma_Music`) | 1 | Ban the night music | 30 | 37 | 0 | -7 | mood -5, trust -3, work +1 | trade-off |
 |  | 2 | Set quiet hours after midnight | 9 | 12 | 8 (20%) | -11 | mood -12, trust +6, relations -4, work -1 | trade-off |
 |  | 3 | Tell B to live with it | 28 | 70 | 4 (20%) | -46 | mood -10, trust -3, relations -22, wellbeing +2, work -12 | trade-off |
 | a duel of honor (`Council_Dilemma_Duel`) | 1 | Allow the duel | 47 | 22 | 0 | 25 | mood +14, trust +6, relations +20, work -15 | trade-off |
@@ -148,7 +148,7 @@ it gets no verdict, and is read by hand.
 | a dream on credit (`Council_Dilemma_Goal_Purse`) | 1 | Give A 150 silver | 61 | 20 | 21 (20%) | 20 | mood +23, trust +8, wellbeing +3, goods -15 | trade-off |
 |  | 2 | Give 50 silver | 4 | 11 | 0 | -7 | mood -6, trust +3, wellbeing +1, goods -5 | trade-off |
 |  | 3 | Not from the colony's purse | 1 | 26 | 0 | -25 | mood -20, trust -5 | trade-off |
-|  | 4 | Give the silver, and send our best haggler along | 60 | 12 | 18 (20%) | 31 | mood +32, trust +9, wellbeing +2, goods -12 | trade-off (gated) |
+|  | 4 | Give the silver, and send our best haggler along | 62 | 12 | 18 (20%) | 33 | mood +32, trust +9, wellbeing +2, skill +2, goods -12 | trade-off (gated) |
 | a teacher for a dream (`Council_Dilemma_Goal_Mentor`) | 1 | Ask B to make the time | 55 | 13 | 21 (20%) | 22 | mood +8, trust +3, relations +7, wellbeing +2, work -0, skill +3 | trade-off |
 |  | 2 | Free up B's evenings | 72 | 42 | 0 | 30 | mood +12, relations +16, work -0, skill +3 | trade-off |
 |  | 3 | That's between the two of them | 1 | 15 | 0 | -14 | mood -12, trust -2 | dominated by answer 2 |
@@ -203,14 +203,14 @@ it gets no verdict, and is read by hand.
 |  | 2 | Have our best tracker show their hunters the game | 16 | 0 | 4 (30%) | 12 | mood +4, skill +3, outside +5 | trade-off (gated) |
 |  | 3 | Food for work: they can earn it | 7 | 3 | 0 | 5 | goods +2, outside +2 | trade-off |
 |  | 4 | We have nothing to spare | 0 | 10 | 0 | -10 | mood -5, outside -5 | dominated by answer 3 |
-| a child missing from the camp (`Council_DlmL_CampLostChild`) | 1 | Send our best tracker to search | 42 | 4 | 10 (30%) | 27 | mood +17, work -4, outside +15 | trade-off (gated) |
+| a child missing from the camp (`Council_DlmL_CampLostChild`) | 1 | Send our best tracker to search | 44 | 4 | 11 (30%) | 29 | mood +17, work -4, skill +2, outside +15 | trade-off (gated) |
 |  | 2 | Lend them lights and let them search | 5 | 0 | 0 | 5 | outside +5 | trade-off |
 |  | 3 | Keep the gate lit and the bell ringing all night | 9 | 11 | 0 | -2 | work -11, outside +9 | trade-off |
 |  | 4 | It's their child and their search | 0 | 14 | 0 | -14 | mood -5, outside -9 | dominated by answer 2 |
 | the empty chair (`Council_DlmL_EmptyChair`) | 1 | Hear A out at the next meeting | 10 | 2 | 0 | 8 | mood +4, trust +4 | trade-off |
 |  | 2 | What was decided stands | 0 | 14 | 0 | -14 | mood -9, trust -4 | dominated by answer 1; dominated by answer 3 |
 |  | 3 | From now on, meetings wait for those at work | 9 | 3 | 0 | 6 | mood +3, trust +3 | dominated by answer 1 |
-|  | 4 | Have a good talker tell A the whole of it | 10 | 0 | 7 (30%) | 3 | mood +1, trust +1, relations +1 | dominated by answer 1; dominated by answer 3 (gated) |
+|  | 4 | Have a good talker tell A the whole of it | 12 | 0 | 7 (30%) | 5 | mood +1, trust +1, relations +1, skill +2 | trade-off (gated) |
 | a day off, now (`Council_DlmL_DayOffBadTime`) | 1 | Give A the days | 22 | 13 | 0 | 10 | mood +4, trust +4, wellbeing +9, work -8 | trade-off |
 |  | 2 | Lighter work until the rush is over | 2 | 1 | 0 | 2 | wellbeing +2, work -1 | trade-off |
 |  | 3 | Ask A to hold on until the rush is over | 0 | 14 | 6 (30%) | -20 | mood -9, trust -3, wellbeing -2, work -6 | dominated by answer 2 |
@@ -233,7 +233,7 @@ it gets no verdict, and is read by hand.
 |  | 4 | Bury it with a marker | 0 | 1 | 0 | -1 | work -1 | dominated by answer 1; dominated by answer 3 |
 | a promise not kept (`Council_DlmL_BrokenPromise`) | 1 | Make it up to A | 18 | 4 | 0 | 14 | mood +12, trust +6, goods -4 | trade-off |
 |  | 2 | Apologize at the table | 10 | 2 | 0 | 8 | mood +6, trust +4, work -2 | trade-off |
-|  | 3 | Have our best talker explain what happened | 9 | 0 | 7 (35%) | 1 | mood +1, trust +1 | trade-off (gated) |
+|  | 3 | Have our best talker explain what happened | 11 | 0 | 8 (35%) | 3 | mood +1, trust +1, skill +2 | trade-off (gated) |
 |  | 4 | The council owes nothing for it | 0 | 30 | 0 | -30 | mood -20, trust -10 | trade-off |
 | the same bowl again (`Council_DlmL_SameMeal`) | 1 | Have our best cook try something new each week | 26 | 9 | 8 (30%) | 8 | mood +14, work -4, skill +3, goods -5 | trade-off (gated) |
 |  | 2 | Send a forager out for something fresh | 14 | 1 | 4 (30%) | 9 | mood +2, work -1, skill +3, goods +5 | trade-off (gated) |
@@ -275,15 +275,16 @@ it gets no verdict, and is read by hand.
 |  | 3 | Turn {PET_nameDef} loose in the wild | 24 | 242 | 0 | -218 | mood -167, trust -18, relations -22, goods -10 | dominated by answer 1; dominated by answer 2 |
 | an animal in the kitchen (`Council_Dilemma_PetKitchen`) | 1 | Keep {PET_nameDef} out of the kitchen | 20 | 34 | 0 | -14 | mood -10, trust -4 | trade-off |
 |  | 2 | The kitchen is {PET_nameDef}'s too | 23 | 39 | 0 | -16 | mood -15, trust -2 | trade-off |
-|  | 3 | Let them sort it out | 0 | 24 | 4 (30%) | -28 | mood -24, work -4 | trade-off |
+|  | 3 | Let them sort it out | 0 | 24 | 4 (30%) | -28 | mood -24, work -4 | dominated by answer 4 |
+|  | 4 | A teaches {PET_nameDef} to wait at the door | 3 | 12 | 5 (25%) | -14 | mood -16, skill +3 | trade-off |
 
 ### Council_Dilemmas_Reputation.xml
 
 | Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| sanctuary (`Council_DlmR_Sanctuary`) | 1 | Take X in | 114 | 20 | 0 | 94 | mood +49, trust +4, people +60, outside -20 | easy: best by 94 |
+| sanctuary (`Council_DlmR_Sanctuary`) | 1 | Take X in | 114 | 20 | 0 | 94 | mood +49, trust +4, people +60, outside -20 | easy: best by 96 |
 |  | 2 | Tell {FACTION} what X asked | 5 | 37 | 0 | -32 | mood -31, trust -6, outside +5 | trade-off |
-|  | 3 | A night's rest, then the road | 0 | 1 | 0 | -1 | mood -1 | trade-off |
+|  | 3 | A night's rest, then the road | 0 | 2 | 0 | -2 | mood -1, goods -2 | trade-off |
 | counting on our mercy (`Council_DlmR_CountingOnMercy`) | 1 | Show X the colony's other side | 9 | 4 | 0 | 5 | mood +2, trust +3 | trade-off |
 |  | 2 | Let X go, then | 6 | 14 | 0 | -7 | mood -8, trust -3, outside +4 | trade-off |
 |  | 3 | Treat X like any other prisoner | 2 | 0 | 0 | 2 | outside +2 | trade-off |
@@ -309,7 +310,7 @@ it gets no verdict, and is read by hand.
 |  | 2 | Put X to work | 12 | 0 | 4 (25%) | 8 | mood +4, trust +2, goods +2, outside -1 | trade-off |
 |  | 3 | Ask the {FACTION} visitors to move on | 2 | 5 | 0 | -4 | mood -1, wellbeing +2, outside -4 | trade-off |
 | a friend at the gate (`Council_DlmR_FriendAtTheGate`) | 1 | Open the gate for X | 32 | 5 | 0 | 27 | mood +19, trust +6, work -1, outside +2 | trade-off |
-|  | 2 | The rule is the rule | 0 | 36 | 0 | -36 | mood -30, trust -6 | dominated by answer 1 |
+|  | 2 | The rule is the rule | 0 | 38 | 0 | -38 | mood -30, trust -6, goods -2 | dominated by answer 1 |
 |  | 3 | A can go out to X | 20 | 2 | 0 | 18 | mood +12, trust +8, work -2 | trade-off |
 | one day off (`Council_DlmR_DayOfRest`) | 1 | Give A the day | 34 | 9 | 0 | 25 | mood +25, trust +6, wellbeing +3, work -9 | trade-off |
 |  | 2 | A day of rest for everyone | 99 | 62 | 0 | 37 | mood +54, trust +8, wellbeing +24, work -48 | trade-off |
@@ -425,8 +426,8 @@ it gets no verdict, and is read by hand.
 |  | 2 | {PET_nameDef} keeps out of B's way | 0 | 12 | 0 | -12 | mood -12 | partly scored (PassAnimal): read by hand |
 |  | 3 | {PET_nameDef} goes to someone else | 3 | 48 | 0 | -44 | mood -40, trust -4 | partly scored (PassAnimal): read by hand |
 |  | 4 | Ask B to bless {PET_nameDef} | 6 | 1 | 17 (40%) | -12 | mood -6, trust +4, relations -9, work -1 | partly scored (PassAnimal): read by hand |
-| the lambing watch (`Council_Dilemma_LambingWatch`) | 1 | Keep the lambing watch together | 12 | 4 | 0 | 9 | trust +4, work -4, skill +8 | easy: best by 13 |
-|  | 2 | A sits up alone | 0 | 4 | 0 | -4 | work -4 | dominated by answer 1 |
+| the lambing watch (`Council_Dilemma_LambingWatch`) | 1 | Keep the lambing watch together | 12 | 4 | 0 | 9 | trust +4, work -4, skill +8 | trade-off |
+|  | 2 | A sits up alone | 4 | 4 | 0 | 0 | work -4, skill +4 | dominated by answer 1 |
 |  | 3 | The herd can manage | 0 | 4 | 0 | -4 | mood -4 | trade-off |
 | shearing day (`Council_Dilemma_ShearingDay`) | 1 | Make a day of it | 80 | 6 | 0 | 74 | mood +72, trust +4, work -2, goods -1 | easy: best by 68 |
 |  | 2 | Just get it done | 6 | 0 | 0 | 6 | work +3, skill +3 | trade-off |
@@ -486,6 +487,23 @@ it gets no verdict, and is read by hand.
 |  | 2 | Sell it to them at a fair price | 14 | 5 | 0 | 9 | mood +6, goods -1, outside +4 | trade-off |
 |  | 3 | The colony can't spare it | 0 | 13 | 0 | -13 | mood -9, outside -4 | trade-off |
 
+### Rimfolk_Dilemmas_ComingOfAge_More.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| a path: the fields (`Rimfolk_Dilemma_Path_Fields`) | 1 | Apprentice A to B in the fields | 46 | 7 | 0 | 39 | mood +24, relations +8, work -0, skill +8 | trade-off |
+|  | 2 | The workshop needs hands more | 30 | 19 | 0 | 11 | mood -16, trust -3, skill +30 | trade-off |
+|  | 3 | Let A choose | 49 | 0 | 0 | 49 | mood +40, trust +9 | trade-off |
+| a path: the kitchen (`Rimfolk_Dilemma_Path_Kitchen`) | 1 | Apprentice A to B in the kitchen | 46 | 7 | 0 | 39 | mood +24, relations +8, work -0, skill +8 | trade-off |
+|  | 2 | The building crew needs hands more | 30 | 16 | 0 | 14 | mood -16, skill +30 | trade-off |
+|  | 3 | Let A choose | 49 | 0 | 0 | 49 | mood +40, trust +9 | trade-off |
+| a path: the animals (`Rimfolk_Dilemma_Path_Animals`) | 1 | Apprentice A to B with the animals | 46 | 7 | 0 | 39 | mood +24, relations +8, work -0, skill +8 | trade-off |
+|  | 2 | The fields first | 30 | 16 | 0 | 14 | mood -16, skill +30 | trade-off |
+|  | 3 | Let A choose | 49 | 0 | 0 | 49 | mood +40, trust +9 | trade-off |
+| a path: building (`Rimfolk_Dilemma_Path_Building`) | 1 | Apprentice A to B in building | 46 | 7 | 0 | 39 | mood +24, relations +8, work -0, skill +8 | trade-off |
+|  | 2 | The kitchen needs hands more | 30 | 16 | 0 | 14 | mood -16, skill +30 | trade-off |
+|  | 3 | Let A choose | 49 | 0 | 0 | 49 | mood +40, trust +9 | trade-off |
+
 ### Rimfolk_Dilemmas_CouncilLife.xml
 
 | Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
@@ -504,6 +522,17 @@ it gets no verdict, and is read by hand.
 | the year's first supper (`Council_Dilemma_FirstSupper`) | 1 | Everyone says it, at one supper | 131 | 0 | 0 | 131 | mood +128, trust +3 | partly scored (FirstSupper): read by hand |
 |  | 2 | Only those who want to say it | 109 | 0 | 0 | 109 | mood +109 | partly scored (FirstSupper): read by hand |
 |  | 3 | Not this year | 0 | 4 | 0 | -4 | mood -4 | partly scored (FirstSupper): read by hand |
+
+### Rimfolk_Dilemmas_Customs_LifeVariety.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| the giving day (`Rimfolk_Dilemma_GivingDay`) | 1 | The giving day, for everyone | 164 | 0 | 0 | 164 | mood +160, trust +4 | partly scored (GivingDay): read by hand |
+|  | 2 | The children only | 40 | 0 | 0 | 40 | mood +40 | partly scored (GivingDay): read by hand |
+|  | 3 | Not this year | 0 | 4 | 0 | -4 | mood -4 | partly scored (GivingDay): read by hand |
+| the elders' day (`Rimfolk_Dilemma_EldersDay`) | 1 | The whole day for the elders | 100 | 0 | 0 | 100 | mood +96, trust +4 | partly scored (EldersDay): read by hand |
+|  | 2 | Supper only | 77 | 0 | 0 | 77 | mood +77 | partly scored (EldersDay): read by hand |
+|  | 3 | Not this year | 0 | 4 | 0 | -4 | mood -4 | partly scored (EldersDay): read by hand |
 
 ### Rimfolk_Dilemmas_Customs_New.xml
 
@@ -563,6 +592,7 @@ it gets no verdict, and is read by hand.
 |  | 3 | The growers in their own time | 20 | 12 | 0 | 8 | mood +8 | trade-off |
 | the good meals (`Rimfolk_DlmE_GoodMeals`) | 1 | A proper supper tonight | 12 | 19 | 0 | -7 | mood +3, work -6, goods -4 | trade-off |
 |  | 2 | Keep them for the hard days | 9 | 12 | 0 | -3 | mood -3 | trade-off |
+|  | 3 | Keep them, and A shows B how they're made | 3 | 12 | 0 | -10 | mood -12, work -0, skill +3 | trade-off |
 | a second helping (`Rimfolk_DlmE_Seconds`) | 1 | B has a word with A at supper | 10 | 9 | 0 | 1 | trust +2 | trade-off |
 |  | 2 | A brings in what A eats | 3 | 6 | 0 | -3 | mood -6, work +3 | trade-off |
 |  | 3 | One more helping won't break the colony | 12 | 12 | 0 | 0 | mood -3, trust +3 | trade-off |
@@ -689,18 +719,18 @@ it gets no verdict, and is read by hand.
 |---|---|---|---|---|---|---|---|---|
 | a broken window (`Council_DlmLv_Mischief`) | 1 | A mends it, with B's help | 8 | 0 | 0 | 8 | work -0, skill +8 | trade-off |
 |  | 2 | Say sorry to everyone at supper | 0 | 4 | 0 | -4 | mood -2, work -2 | dominated by answer 1; dominated by answer 3 |
-|  | 3 | Children break things. Let it go. | 3 | 2 | 1 (30%) | 1 | trust +1 | dominated by answer 1 |
+|  | 3 | Children break things. Let it go. | 4 | 2 | 1 (30%) | 2 | trust +1, skill +2 | dominated by answer 1 |
 |  | 4 | A stern word from the council | 0 | 9 | 0 | -9 | mood -6, trust -3 | dominated by answer 1; dominated by answer 3 |
 | afraid after the fighting (`Council_DlmLv_Frightened`) | 1 | B sits up with A tonight | 17 | 1 | 0 | 16 | relations +14, wellbeing +2, work -1 | partly scored (ArcEffect_Quirk): read by hand |
 |  | 2 | Stories round the fire for all the children | 9 | 7 | 0 | 2 | wellbeing +9, work -7 | partly scored (ArcEffect_Quirk): read by hand |
 |  | 3 | Show A the walls and the watch | 0 | 0 | 0 | -0 | work -0 | partly scored (ArcEffect_Quirk): read by hand |
-|  | 4 | Children get over these things | 0 | 15 | 0 | -15 | mood -12, trust -3 | partly scored (ArcEffect_Quirk): read by hand |
+|  | 4 | Children get over these things | 0 | 18 | 0 | -18 | mood -12, trust -3, work -4 | partly scored (ArcEffect_Quirk): read by hand |
 | a child's grief (`Council_DlmLv_ChildGrief`) | 1 | B takes A under B wing | 17 | 1 | 0 | 16 | relations +14, wellbeing +3, work -1 | easy: best by 15 |
 |  | 2 | A goodbye at the grave, with A | 4 | 2 | 0 | 2 | wellbeing +4, work -2 | dominated by answer 1 |
 |  | 3 | Keep A busy with lessons | 9 | 8 | 0 | 0 | mood -8, work -0, skill +9 | trade-off |
-|  | 4 | Time will do it | 0 | 15 | 0 | -15 | mood -15 | dominated by answer 1; dominated by answer 3 |
-| lessons for the children (`Council_DlmLv_Schooling`) | 1 | Morning lessons, with B | 44 | 1 | 0 | 43 | mood +30, relations +8, work -1, skill +6 | easy: best by 44 |
-|  | 2 | They learn by working beside us | 2 | 3 | 0 | -0 | trust -3, skill +2 | dominated by answer 1 |
+|  | 4 | Time will do it | 0 | 18 | 0 | -18 | mood -15, work -4 | dominated by answer 1; dominated by answer 2; dominated by answer 3 |
+| lessons for the children (`Council_DlmLv_Schooling`) | 1 | Morning lessons, with B | 44 | 1 | 0 | 43 | mood +30, relations +8, work -1, skill +6 | easy: best by 41 |
+|  | 2 | They learn by working beside us | 5 | 3 | 0 | 2 | trust -3, skill +5 | dominated by answer 1 |
 |  | 3 | Let them run free a while yet | 4 | 6 | 0 | -2 | wellbeing +4, work -6 | trade-off |
 | whose den is it (`Council_DlmLv_ChildrenQuarrel`) | 1 | They share it, and that's that | 3 | 0 | 1 (30%) | 1 | relations +1, wellbeing +1 | trade-off |
 |  | 2 | Help them build a second one | 6 | 2 | 0 | 3 | wellbeing +2, skill +4, goods -2 | trade-off |
@@ -710,9 +740,9 @@ it gets no verdict, and is read by hand.
 |  | 3 | A long walk past the fields with B, first | 2 | 2 | 0 | 0 | relations +1, wellbeing +1, work -2 | trade-off |
 | one last look at the hills (`Council_DlmLv_ElderWalk`) | 1 | B goes with A for the day | 6 | 2 | 0 | 5 | relations +6, work -2 | trade-off |
 |  | 2 | Let A go alone, as A asks | 0 | 1 | 2 (30%) | -2 | mood -2, work -1 | trade-off |
-|  | 3 | It's too far; stay where it's safe | 0 | 20 | 0 | -20 | mood -15, trust -4 | trade-off |
+|  | 3 | It's too far; stay where it's safe | 0 | 20 | 0 | -20 | mood -15, trust -4, work -1 | trade-off |
 | won't see the doctor (`Council_DlmLv_ElderDoctor`) | 1 | Insist: B sees to A today | 4 | 2 | 0 | 1 | mood -2, wellbeing +4 | dominated by answer 3 |
-|  | 2 | Respect A's wishes | 3 | 3 | 0 | 0 | nothing scored | dominated by answer 3 |
+|  | 2 | Respect A's wishes | 4 | 3 | 0 | 1 | wellbeing +1 | dominated by answer 3 |
 |  | 3 | Strike a bargain: a check-up for a favor | 3 | 0 | 0 | 3 | wellbeing +3 | trade-off |
 | the old one's tale (`Council_DlmLv_ElderTale`) | 1 | Everyone gathers to hear it | 0 | 4 | 0 | -4 | work -4 | partly scored (ArcEffect_Quirk): read by hand |
 |  | 2 | B writes it all down | 4 | 1 | 0 | 3 | work -1, skill +4 | partly scored (ArcEffect_Quirk): read by hand |
@@ -725,11 +755,11 @@ it gets no verdict, and is read by hand.
 |  | 3 | B sits with A by the fire in the evenings | 10 | 1 | 0 | 9 | relations +8, wellbeing +2, work -1 | easy: best by 10 |
 |  | 4 | Everyone's cold. A will manage. | 0 | 15 | 0 | -15 | mood -12, trust -3 | dominated by answer 2; dominated by answer 3 |
 | the old way and the new (`Council_DlmLv_OldWayNewWay`) | 1 | The old way: A has done it longer | 2 | 6 | 0 | -4 | mood -6, trust +2 | trade-off |
-|  | 2 | The new way: let B try it | 2 | 6 | 0 | -4 | mood -6, trust +2 | trade-off |
+|  | 2 | The new way: let B try it | 2 | 6 | 0 | -4 | mood -6, trust +2, work +1 | trade-off |
 |  | 3 | Work it out together | 22 | 0 | 7 (30%) | 15 | relations +5, skill +10 | trade-off |
 | the worrier's watch (`Council_DlmLv_WorrierWatch`) | 1 | Set a night watch for the night | 2 | 4 | 0 | -2 | mood -3, wellbeing +2, work -1 | dominated by answer 2 |
 |  | 2 | B talks it through with A | 8 | 0 | 0 | 7 | relations +5, wellbeing +3, work -0 | trade-off |
-|  | 3 | The walls are fine. Get some sleep. | 0 | 6 | 0 | -6 | mood -6 | dominated by answer 1; dominated by answer 2 |
+|  | 3 | The walls are fine. Get some sleep. | 0 | 10 | 0 | -10 | mood -6, work -4 | dominated by answer 1; dominated by answer 2 |
 | the colony's record (`Council_DlmLv_RecordKeeper`) | 1 | Make A keeper of the colony's record | 6 | 2 | 0 | 4 | trust +2, skill +3 | partly scored (RecordKeeper): read by hand |
 |  | 2 | Keep it, but keep it private | 0 | 2 | 0 | -2 | mood -2 | partly scored (RecordKeeper): read by hand |
 |  | 3 | Read out the good parts at supper | 0 | 2 | 0 | -2 | work -2 | partly scored (RecordKeeper): read by hand |
@@ -767,7 +797,7 @@ it gets no verdict, and is read by hand.
 |  | 3 | Send for {RELATIVE} to come here, with 300 silver for the road | 60 | 38 | 0 | 22 | goods -30, people +60, outside -8 | easy: best by 62 |
 |  | 4 | Ask A to stay | 0 | 52 | 0 | -52 | mood -40, trust -12 | dominated by answer 2 |
 | a love from outside (`Council_DlmMove_Love`) | 1 | A goes to be with X | 10 | 94 | 0 | -84 | mood -32, work -2, people -60, outside +10 | trade-off |
-|  | 2 | Ask X to join the colony | 120 | 10 | 0 | 110 | mood +60, people +60, outside -10 | easy: best by 159 |
+|  | 2 | Ask X to join the colony | 120 | 10 | 45 (30%) | 65 | mood +30, people +42, outside -7 | trade-off |
 |  | 3 | Things stay as they are | 0 | 49 | 0 | -49 | mood -40, trust -9 | trade-off |
 | no room (`Council_DlmMove_Crowded`) | 1 | Promise A a room of A own | 8 | 40 | 0 | -32 | mood -32 | partly scored (PromiseRoom): read by hand |
 |  | 2 | Let A move on | 0 | 94 | 0 | -94 | mood -32, work -2, people -60 | partly scored (PromiseRoom): read by hand |
@@ -776,7 +806,7 @@ it gets no verdict, and is read by hand.
 |  | 2 | Send for {RELATIVE} to come here, with {COUNT} silver for the road | 60 | 38 | 0 | 22 | goods -30, people +60, outside -8 | easy: best by 111 |
 |  | 3 | Insist that A stays | 0 | 218 | 0 | -218 | mood -200, trust -18 | trade-off |
 | apart too long (`Council_DlmMove_AgainLove`) | 1 | A goes to be with X | 5 | 94 | 0 | -89 | mood -32, work -2, people -60, outside +5 | trade-off |
-|  | 2 | Ask X to join the colony | 120 | 10 | 0 | 110 | mood +60, people +60, outside -10 | easy: best by 199 |
+|  | 2 | Ask X to join the colony | 120 | 10 | 30 (20%) | 80 | mood +40, people +48, outside -8 | trade-off |
 |  | 3 | Insist that A stays | 0 | 218 | 0 | -218 | mood -200, trust -18 | trade-off |
 | still no room (`Council_DlmMove_AgainRoom`) | 1 | Let A move on | 0 | 94 | 0 | -94 | mood -32, work -2, people -60 | partly scored (GiveRoom): read by hand |
 |  | 2 | Give A someone's room | 0 | 60 | 0 | -60 | mood -60 | partly scored (GiveRoom): read by hand |
@@ -965,6 +995,227 @@ it gets no verdict, and is read by hand.
 | a day against the season (`Rimfolk_Dlm_SeasonDay`) | 1 | Keep a day for {GOD} at {PLACE} | 3 | 0 | 0 | 3 | trust +3 | partly scored (GodFavour, SeasonDay, ShrineWords): read by hand |
 |  | 2 | Let it pass | 0 | 2 | 0 | -2 | trust -2 | partly scored (GodFavour, SeasonDay, ShrineWords): read by hand |
 
+### Rimfolk_Land_Dilemmas.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| a sickness in the wild plants (`Rimfolk_Land_SickWood`) | 1 | Cut out what is sick, and what grows beside it | 26 | 0 | 0 | 26 | mood +20, trust +3, work +3 | partly scored (LandSickBurn, LandSickCut): read by hand |
+|  | 2 | Burn it out | 23 | 0 | 0 | 23 | mood +20, trust +3 | partly scored (LandSickBurn, LandSickCut): read by hand |
+|  | 3 | Let it run its course | 0 | 14 | 0 | -14 | mood -12, trust -2 | partly scored (LandSickBurn, LandSickCut): read by hand |
+
+### Rimfolk_Round11_Council.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| the rich ground (`Rimfolk_DlmR11C_RichGround`) | 1 | A field on the rich ground | 5 | 2 | 0 | 3 | mood -2, work +3, skill +2 | partly scored (R11CField): read by hand |
+|  | 2 | A smaller field by the walls instead | 4 | 2 | 0 | 2 | mood -2, work +3, skill +1 | partly scored (R11CField): read by hand |
+|  | 3 | The fields stay as they are | 0 | 2 | 0 | -2 | mood -2 | partly scored (R11CField): read by hand |
+| wood or stone (`Rimfolk_DlmR11C_WoodOrStone`) | 1 | Stone round the fire | 4 | 0 | 0 | 4 | mood +2, skill +2 | partly scored (R11CStoneFloor, R11CStoneWalls): read by hand |
+|  | 2 | A stone floor for the kitchen | 1 | 2 | 0 | -1 | mood -2, skill +1 | partly scored (R11CStoneFloor, R11CStoneWalls): read by hand |
+|  | 3 | Wood will do | 0 | 2 | 0 | -2 | mood -2 | partly scored (R11CStoneFloor, R11CStoneWalls): read by hand |
+| the growers' winter (`Rimfolk_DlmR11C_GrowersWinter`) | 1 | A winter at the bench | 9 | 1 | 0 | 8 | mood +3, work -1, skill +6 | trade-off |
+|  | 2 | The growers to the building | 5 | 0 | 0 | 5 | work +3, skill +2 | trade-off |
+|  | 3 | Let them find their own work until spring | 0 | 2 | 0 | -2 | mood -2 | dominated by answer 1; dominated by answer 2 |
+| a gift for cool neighbours (`Rimfolk_DlmR11C_CoolNeighbours`) | 1 | A cart of the harvest | 10 | 12 | 0 | -3 | mood -2, skill +2, goods -10, outside +8 | partly scored (R11CGiftPiece): read by hand |
+|  | 2 | The finest piece in the stores | 2 | 6 | 0 | -4 | mood -6, skill +2 | partly scored (R11CGiftPiece): read by hand |
+|  | 3 | Let them be | 0 | 2 | 0 | -2 | mood -2 | partly scored (R11CGiftPiece): read by hand |
+| the path to the fields (`Rimfolk_DlmR11C_Paths`) | 1 | A stone path | 3 | 0 | 0 | 3 | mood +2, skill +1 | partly scored (R11CPath): read by hand |
+|  | 2 | A plank walk | 3 | 0 | 0 | 3 | mood +2, skill +1 | partly scored (R11CPath): read by hand |
+|  | 3 | The track will do | 0 | 2 | 0 | -2 | mood -2 | partly scored (R11CPath): read by hand |
+| the rough stone (`Rimfolk_DlmR11C_RoughStone`) | 1 | Smooth the floors where people sleep and eat | 1 | 0 | 0 | 1 | skill +1 | partly scored (R11CSmooth): read by hand |
+|  | 2 | Smooth the walls of the hall | 1 | 0 | 0 | 1 | skill +1 | partly scored (R11CSmooth): read by hand |
+|  | 3 | Rough will do | 0 | 2 | 0 | -2 | mood -2 | partly scored (R11CSmooth): read by hand |
+| the butcher's block (`Rimfolk_DlmR11C_ButcherBlock`) | 1 | The butchering moved out | 0 | 2 | 0 | -2 | mood -2 | partly scored (R11CButcherMove): read by hand |
+|  | 2 | A good scrub after the butchering | 4 | 0 | 0 | 4 | work +3, skill +1 | partly scored (R11CButcherMove): read by hand |
+|  | 3 | It stays where it is | 0 | 6 | 0 | -6 | mood -6 | partly scored (R11CButcherMove): read by hand |
+| the spare arms (`Rimfolk_DlmR11C_SpareArms`) | 1 | To the neighbours, as a gift | 0 | 0 | 0 | 0 | nothing scored | partly scored (R11CArmsGift): read by hand |
+|  | 2 | Drill the young with them | 5 | 1 | 0 | 4 | mood +2, work -1, skill +3 | partly scored (R11CArmsGift): read by hand |
+|  | 3 | Keep them for when they are needed | 0 | 0 | 0 | 0 | nothing scored | partly scored (R11CArmsGift): read by hand |
+| the herd in the crops (`Rimfolk_DlmR11C_HerdInCrops`) | 1 | A fence round the field | 1 | 0 | 0 | 1 | skill +1 | partly scored (R11CFenceField): read by hand |
+|  | 2 | The herd kept in the pen | 4 | 0 | 0 | 4 | work +3, skill +2 | partly scored (R11CFenceField): read by hand |
+|  | 3 | Let them have a few rows | 0 | 4 | 0 | -4 | mood -4 | partly scored (R11CFenceField): read by hand |
+| sent for it (`Rimfolk_DlmR11C_SentFor`) | 1 | Pay their price for it | 1 | 0 | 0 | 1 | skill +1 | partly scored (R11CSendFor): read by hand |
+|  | 2 | Ask it as a favour | 2 | 0 | 0 | 2 | skill +2 | partly scored (R11CSendFor): read by hand |
+|  | 3 | Make do | 0 | 4 | 0 | -4 | mood -4 | partly scored (R11CSendFor): read by hand |
+
+### Rimfolk_Round2_Council.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| the room nobody will sleep in (`Rimfolk_Dlm_EmptyRoom`) | 1 | Words at dusk, and B moves in | 32 | 0 | 0 | 32 | mood +32 | partly scored (DeadRoom, VigilAtPlace, WordsAtPlace): read by hand |
+|  | 2 | Clear the room for the colony | 0 | 8 | 0 | -8 | mood -8 | partly scored (DeadRoom, VigilAtPlace, WordsAtPlace): read by hand |
+|  | 3 | Leave it as it was for a season | 18 | 0 | 0 | 18 | mood +18 | partly scored (DeadRoom, VigilAtPlace, WordsAtPlace): read by hand |
+| how to lay them down (`Rimfolk_Dlm_LayThemDown`) | 1 | As {DEAD} held | 5 | 0 | 0 | 5 | mood +5 | partly scored (LayDown): read by hand |
+|  | 2 | As A asks | 24 | 0 | 0 | 24 | mood +24 | partly scored (LayDown): read by hand |
+|  | 3 | As the colony always does | 0 | 0 | 0 | 0 | nothing scored | partly scored (LayDown): read by hand |
+| the ordeal (`Rimfolk_Dlm_Ordeal`) | 1 | Let the hearth decide | 0 | 0 | 0 | 0 | nothing scored | partly scored (Ordeal): read by hand |
+|  | 2 | The council judges by what it knows | 0 | 16 | 0 | -16 | mood -16 | partly scored (Ordeal): read by hand |
+|  | 3 | Let it lie | 0 | 1 | 0 | -1 | relations -1 | partly scored (Ordeal): read by hand |
+| a prisoner asks to pray (`Rimfolk_Dlm_PrisonerPray`) | 1 | A and another sit with X while X prays | 4 | 1 | 0 | 3 | work -1, outside +4 | trade-off |
+|  | 2 | A carves a small figure for the cell | 3 | 0 | 0 | 3 | goods +3 | trade-off |
+|  | 3 | No | 0 | 0 | 0 | -0 | nothing scored | dominated by answer 1; dominated by answer 2 |
+| the feast after a death (`Rimfolk_Dlm_FeastAfterDeath`) | 1 | Keep it, with a place set for {DEAD} | 43 | 2 | 0 | 41 | mood +43, work -2 | partly scored (FestivalEve, LateFeast, ShrineWords): read by hand |
+|  | 2 | Keep only the rite | 0 | 0 | 0 | 0 | nothing scored | partly scored (FestivalEve, LateFeast, ShrineWords): read by hand |
+|  | 3 | Keep it later, once the mourning days are past | 0 | 0 | 0 | 0 | nothing scored | partly scored (FestivalEve, LateFeast, ShrineWords): read by hand |
+| a path: the shrine (`Rimfolk_Dlm_Path_Shrine`) | 1 | A follows B for a season | 46 | 7 | 0 | 39 | mood +24, relations +8, work -0, skill +8 | partly scored (KeeperTales): read by hand |
+|  | 2 | A path of A own choosing | 46 | 0 | 0 | 46 | mood +40, trust +6 | partly scored (KeeperTales): read by hand |
+|  | 3 | Not yet | 0 | 8 | 0 | -8 | mood -8 | partly scored (KeeperTales): read by hand |
+| the work my god won't have (`Rimfolk_Dlm_GodsWork`) | 1 | A is excused for a season | 32 | 0 | 0 | 32 | mood +32 | partly scored (Belief, Excused, ShrineWords): read by hand |
+|  | 2 | A asks pardon first | 4 | 0 | 0 | 4 | mood +4 | partly scored (Belief, Excused, ShrineWords): read by hand |
+|  | 3 | A does the work as A was told | 0 | 42 | 0 | -42 | mood -40, wellbeing -2 | partly scored (Belief, Excused, ShrineWords): read by hand |
+| one of the camp died in the night (`Rimfolk_Dlm_CampDead`) | 1 | A grave in the colony's ground | 7 | 0 | 0 | 7 | outside +7 | partly scored (CampDead): read by hand |
+|  | 2 | They carry {DEAD} home | 2 | 0 | 0 | 2 | outside +2 | partly scored (CampDead): read by hand |
+|  | 3 | The colony's ground is for its own | 0 | 4 | 0 | -4 | outside -4 | partly scored (CampDead): read by hand |
+| the new age: iron and stone (`Rimfolk_Dlm_NewAge_Medieval`) | 1 | A day to mark it | 0 | 0 | 0 | 0 | nothing scored | partly scored (ByAge, GatheringAtPlace, NewAgeDay): read by hand |
+|  | 2 | The old fire kept burning beside it | 0 | 4 | 0 | -4 | work -4 | partly scored (ByAge, GatheringAtPlace, NewAgeDay): read by hand |
+|  | 3 | Let it pass quietly | 0 | 0 | 0 | 0 | nothing scored | partly scored (ByAge, GatheringAtPlace, NewAgeDay): read by hand |
+| the new age: engines and wire (`Rimfolk_Dlm_NewAge_Industrial`) | 1 | A day to mark it | 0 | 0 | 0 | 0 | nothing scored | partly scored (ByAge, GatheringAtPlace, NewAgeDay): read by hand |
+|  | 2 | The old fire kept burning beside it | 0 | 4 | 0 | -4 | work -4 | partly scored (ByAge, GatheringAtPlace, NewAgeDay): read by hand |
+|  | 3 | Let it pass quietly | 0 | 0 | 0 | 0 | nothing scored | partly scored (ByAge, GatheringAtPlace, NewAgeDay): read by hand |
+| the new age: the far work (`Rimfolk_Dlm_NewAge_Spacer`) | 1 | A day to mark it | 0 | 0 | 0 | 0 | nothing scored | partly scored (ByAge, GatheringAtPlace, NewAgeDay): read by hand |
+|  | 2 | The old fire kept burning beside it | 0 | 4 | 0 | -4 | work -4 | partly scored (ByAge, GatheringAtPlace, NewAgeDay): read by hand |
+|  | 3 | Let it pass quietly | 0 | 0 | 0 | 0 | nothing scored | partly scored (ByAge, GatheringAtPlace, NewAgeDay): read by hand |
+
+### Rimfolk_Round3_Council.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| the light sleeper (`Rimfolk_DlmR3_LightSleeper`) | 1 | A and B trade beds | 18 | 3 | 0 | 15 | mood +15 | partly scored (Round3CouncilSwapBeds): read by hand |
+|  | 2 | A sleeps late tomorrow | 5 | 2 | 0 | 4 | mood +4, wellbeing +1, work -2 | partly scored (Round3CouncilSwapBeds): read by hand |
+|  | 3 | A shared room is a shared room | 0 | 12 | 0 | -12 | mood -8, work -4 | partly scored (Round3CouncilSwapBeds): read by hand |
+| a grave for an animal (`Rimfolk_DlmR3_AnimalGrave`) | 1 | {PET_nameDef} has the empty grave | 32 | 2 | 0 | 30 | mood +30 | partly scored (Round3CouncilPetGrave, VigilAtPlace): read by hand |
+|  | 2 | An hour beside {PET_nameDef}, and then the usual way | 10 | 0 | 0 | 10 | mood +10 | partly scored (Round3CouncilPetGrave, VigilAtPlace): read by hand |
+|  | 3 | An animal is an animal | 0 | 24 | 0 | -24 | mood -24 | partly scored (Round3CouncilPetGrave, VigilAtPlace): read by hand |
+| what the insects left (`Rimfolk_DlmR3_HiveMeat`) | 1 | Cook it into the meals | 0 | 2 | 0 | -2 | mood -2 | partly scored (CookIt, Round3CouncilBill): read by hand |
+|  | 2 | Kibble for the animals | 0 | 2 | 0 | -2 | mood -2 | partly scored (CookIt, Round3CouncilBill): read by hand |
+|  | 3 | Keep it for a hungry day | 0 | 2 | 0 | -2 | mood -2 | partly scored (CookIt, Round3CouncilBill): read by hand |
+| the picking day (`Rimfolk_DlmR3_PickingDay`) | 1 | Everyone out to pick | 101 | 3 | 0 | 98 | mood +83, trust +4, wellbeing +7, work +3 | partly scored (Forage): read by hand |
+|  | 2 | A morning of it, for those who can be spared | 79 | 0 | 0 | 79 | mood +73, trust +3, work +3 | partly scored (Forage): read by hand |
+|  | 3 | The work comes first | 1 | 15 | 0 | -13 | mood -12, trust -2 | partly scored (Forage): read by hand |
+| the hungry gap (`Rimfolk_DlmR3_HungryGap`) | 1 | Those who need it most come first | 0 | 6 | 0 | -6 | mood -6 | partly scored (Round3CouncilFeastFirst): read by hand |
+|  | 2 | Those at the hardest work come first | 4 | 0 | 0 | 4 | mood +4 | partly scored (Round3CouncilFeastFirst): read by hand |
+|  | 3 | No one goes before anyone else | 8 | 0 | 0 | 8 | mood +8 | partly scored (Round3CouncilFeastFirst): read by hand |
+| a friend among the visitors (`Rimfolk_DlmR3_VisitorFriend`) | 1 | A takes X food for the road | 17 | 3 | 0 | 14 | mood +15, goods -3, outside +2 | trade-off |
+|  | 2 | An hour together before the visitors go | 15 | 0 | 0 | 15 | mood +15 | trade-off |
+|  | 3 | Guests come and go | 0 | 6 | 0 | -6 | mood -6 | dominated by answer 2 |
+| a verse of our own (`Rimfolk_DlmR3_OurVerse`) | 1 | An evening at the fire to make the verse | 61 | 4 | 0 | 57 | mood +58, trust +3, work -4 | easy: best by 45 |
+|  | 2 | A and B work it out between them | 12 | 0 | 0 | 12 | mood +12 | trade-off |
+|  | 3 | Leave the verses to {NAME} | 0 | 30 | 0 | -30 | mood -30 | dominated by answer 2 |
+| the forgetting (`Rimfolk_DlmR3_Forgetting`) | 1 | B sits down with A and goes over the names | 20 | 0 | 0 | 20 | mood +20 | partly scored (Round3CouncilHandOver): read by hand |
+|  | 2 | B takes A's place at {WORK} for a season | 0 | 12 | 0 | -12 | mood -12 | partly scored (Round3CouncilHandOver): read by hand |
+|  | 3 | A keeps on as before | 21 | 2 | 0 | 20 | mood +16, trust +3 | partly scored (Round3CouncilHandOver): read by hand |
+| the crying in the night (`Rimfolk_DlmR3_CryingNight`) | 1 | B sees to {THIRD_nameDef} for a few days | 16 | 0 | 0 | 16 | mood +16 | easy: best by 15 |
+|  | 2 | A sleeps this afternoon | 7 | 6 | 0 | 1 | mood +4, wellbeing +3, work -6 | trade-off |
+|  | 3 | Babies cry | 0 | 12 | 0 | -12 | mood -9, work -4 | dominated by answer 1 |
+| after the tantrum (`Rimfolk_DlmR3_AfterTantrum`) | 1 | A mends the damage | 17 | 0 | 0 | 17 | mood +14, work +3 | easy: best by 11 |
+|  | 2 | A says sorry at supper | 7 | 1 | 0 | 6 | mood +7, work -1 | dominated by answer 1 |
+|  | 3 | A bad day, and no more | 6 | 12 | 0 | -6 | mood -6 | dominated by answer 1; dominated by answer 2 |
+| the scoffer's grave (`Rimfolk_DlmR3_ScofferGrave`) | 1 | A says {GOD}'s words at the grave | 15 | 15 | 0 | 0 | nothing scored | partly scored (WordsAtPlace): read by hand |
+|  | 2 | B says a few plain words | 20 | 5 | 0 | 15 | mood +15 | partly scored (WordsAtPlace): read by hand |
+|  | 3 | Nothing said, as {DEAD} would have wanted | 8 | 8 | 0 | 0 | nothing scored | partly scored (WordsAtPlace): read by hand |
+| the table without meat (`Rimfolk_DlmR3_NoMeatTable`) | 1 | A pot without meat for the faithful | 18 | 0 | 0 | 18 | mood +18 | partly scored (Round3CouncilBill): read by hand |
+|  | 2 | A learns the stove at B's side | 11 | 0 | 0 | 10 | mood +8, work -0, skill +3 | partly scored (Round3CouncilBill): read by hand |
+|  | 3 | The colony's pot is the colony's pot | 0 | 18 | 0 | -18 | mood -15, trust -3 | partly scored (Round3CouncilBill): read by hand |
+
+### Rimfolk_Round4_Council.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| the stone by the walls (`Rimfolk_DlmR4_Stone`) | 1 | Everyone carries the stone in | 11 | 1 | 0 | 10 | mood +7, work +3 | partly scored (Round3CouncilBill): read by hand |
+|  | 2 | Cut it into blocks at the stonecutter's | 3 | 0 | 0 | 3 | mood +3 | partly scored (Round3CouncilBill): read by hand |
+|  | 3 | The fields first | 0 | 6 | 0 | -6 | mood -6 | partly scored (Round3CouncilBill): read by hand |
+| the night owl (`Rimfolk_DlmR4_NightOwl`) | 1 | A keeps the night hours for a while | 24 | 2 | 0 | 22 | mood +22 | easy: best by 16 |
+|  | 2 | One night at the bench, to see how it goes | 8 | 2 | 0 | 6 | mood +6, wellbeing -2, work +2 | trade-off |
+|  | 3 | The colony keeps one day | 0 | 16 | 0 | -16 | mood -12, work -4 | dominated by answer 1 |
+| the seat while its holder is away (`Rimfolk_DlmR4_SeatAway`) | 1 | B stands in for A for a while | 15 | 0 | 0 | 15 | mood +12, trust +3 | partly scored (Deputy): read by hand |
+|  | 2 | B reads out the seat's business at supper | 3 | 2 | 0 | 1 | mood +3, work -2 | partly scored (Deputy): read by hand |
+|  | 3 | The seat waits for A | 5 | 3 | 0 | 2 | mood +2 | partly scored (Deputy): read by hand |
+| too hard on one (`Rimfolk_DlmR4_DecreeToll`) | 1 | A has today off | 12 | 6 | 0 | 6 | mood +9, wellbeing +3, work -6 | partly scored (R4CHandOver): read by hand |
+|  | 2 | B takes on A's {WORK} while the decree lasts | 10 | 1 | 0 | 9 | mood +9 | partly scored (R4CHandOver): read by hand |
+|  | 3 | The decree is for the whole colony | 0 | 18 | 0 | -18 | mood -15, trust -3 | partly scored (R4CHandOver): read by hand |
+| the visiting master (`Rimfolk_DlmR4_VisitingMaster`) | 1 | An afternoon at X's side | 37 | 1 | 0 | 36 | mood +32, work -1, skill +4, outside +1 | partly scored (R4CStay): read by hand |
+|  | 2 | A sits with X at supper and asks about it | 10 | 0 | 0 | 10 | mood +10 | partly scored (R4CStay): read by hand |
+|  | 3 | Guests are left to their business | 0 | 8 | 0 | -8 | mood -8 | partly scored (R4CStay): read by hand |
+| the cold cell (`Rimfolk_DlmR4_ColdCell`) | 1 | A fire in the cell | 6 | 1 | 0 | 5 | mood +5 | trade-off |
+|  | 2 | A takes X a hot meal | 0 | 2 | 0 | -2 | goods -2 | dominated by answer 1 |
+|  | 3 | The cell stays as it is | 0 | 7 | 0 | -7 | mood -7 | dominated by answer 1 |
+| a rest for a slave (`Rimfolk_DlmR4_SlaveRest`) | 1 | X rests the rest of today | 0 | 1 | 0 | -1 | mood -1 | partly scored (Suppression): read by hand |
+|  | 2 | A speaks for X at supper | 6 | 2 | 0 | 4 | mood +6, work -2 | partly scored (Suppression): read by hand |
+|  | 3 | The work is theirs | 0 | 6 | 0 | -6 | mood -6 | partly scored (Suppression): read by hand |
+| a bed for the animal (`Rimfolk_DlmR4_PetBed`) | 1 | A {THING} for {PET_nameDef} in A's room | 32 | 1 | 0 | 31 | mood +31 | partly scored (R4CPetBed): read by hand |
+|  | 2 | A sits with {PET_nameDef} of an evening instead | 3 | 0 | 0 | 3 | mood +3 | partly scored (R4CPetBed): read by hand |
+|  | 3 | Animals sleep where animals sleep | 0 | 8 | 0 | -8 | mood -8 | partly scored (R4CPetBed): read by hand |
+| the dry grass by the walls (`Rimfolk_DlmR4_DryGrass`) | 1 | Cut a firebreak round the walls | 11 | 0 | 0 | 11 | mood +8, work +3 | partly scored (R4CFirebreak): read by hand |
+|  | 2 | A walks the walls at dusk watching for smoke | 3 | 1 | 0 | 2 | mood +3, work -1 | partly scored (R4CFirebreak): read by hand |
+|  | 3 | The grass can stay | 0 | 8 | 0 | -8 | mood -8 | partly scored (R4CFirebreak): read by hand |
+| words before supper (`Rimfolk_DlmR4_Grace`) | 1 | {GOD}'s words before supper tonight | 12 | 3 | 0 | 9 | mood +10, work -1 | partly scored (ShrineWords): read by hand |
+|  | 2 | A says the words at {PLACE}, and the table eats as it likes | 3 | 0 | 0 | 3 | mood +3 | partly scored (ShrineWords): read by hand |
+|  | 3 | Each keeps their own thanks | 0 | 8 | 0 | -8 | mood -8 | partly scored (ShrineWords): read by hand |
+
+### Rimfolk_Round8_Council.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| the water too rough (`Rimfolk_DlmR8_RoughWater`) | 1 | Out on the water all the same | 7 | 0 | 0 | 6 | mood +4, work +3 | trade-off |
+|  | 2 | Along the shore for game instead | 6 | 1 | 0 | 5 | mood +6, work -1 | trade-off |
+|  | 3 | Wait out the weather | 5 | 10 | 0 | -5 | mood -2, wellbeing +3, work -6 | trade-off |
+| travellers in the cold (`Rimfolk_DlmR8_ColdTravellers`) | 1 | A fire for them, and the wood to keep it | 15 | 1 | 0 | 14 | mood +11, outside +3 | partly scored (R8GVisitorFire): read by hand |
+|  | 2 | Hot food carried out to them | 14 | 4 | 0 | 10 | mood +12, goods -4, outside +2 | partly scored (R8GVisitorFire): read by hand |
+|  | 3 | They have their own road to keep to | 2 | 10 | 0 | -8 | mood -7, outside -1 | partly scored (R8GVisitorFire): read by hand |
+| made for the cold (`Rimfolk_DlmR8_FurInHeat`) | 1 | A rests through the heat of the day | 22 | 4 | 0 | 18 | mood +18, wellbeing +4, work -4 | partly scored (Round3CouncilSwapBeds): read by hand |
+|  | 2 | A and B trade rooms for the summer | 32 | 8 | 0 | 24 | mood +24 | partly scored (Round3CouncilSwapBeds): read by hand |
+|  | 3 | The heat is the same for all | 0 | 9 | 0 | -9 | mood -9 | partly scored (Round3CouncilSwapBeds): read by hand |
+| the damp floors (`Rimfolk_DlmR8_DampFloor`) | 1 | A floor in A's room | 18 | 0 | 0 | 18 | mood +15, work +3 | partly scored (R8GFloor): read by hand |
+|  | 2 | Floors in every room on bare earth | 18 | 1 | 0 | 17 | mood +14, work +3 | partly scored (R8GFloor): read by hand |
+|  | 3 | Bare earth will do | 0 | 6 | 0 | -6 | mood -6 | partly scored (R8GFloor): read by hand |
+| their fire at the edge (`Rimfolk_DlmR8_TheirFire`) | 1 | An evening at their fire | 24 | 1 | 0 | 23 | mood +20, work -1, skill +2, outside +3 | partly scored (R4CStay): read by hand |
+|  | 2 | Food carried over to them | 8 | 4 | 0 | 4 | mood +6, goods -4, outside +2 | partly scored (R4CStay): read by hand |
+|  | 3 | Each people to its own fire | 2 | 4 | 0 | -2 | mood -2 | partly scored (R4CStay): read by hand |
+| the winter remembered (`Rimfolk_DlmR8_HardWinter`) | 1 | A hunt before the snow | 18 | 1 | 0 | 17 | mood +18, work -1 | trade-off |
+|  | 2 | Wood for a long winter | 18 | 1 | 0 | 17 | mood +14, work +3 | trade-off |
+|  | 3 | This year is not that year | 6 | 12 | 0 | -6 | mood -10, trust +4 | trade-off |
+| the sleeper's casket (`Rimfolk_DlmR8_Casket`) | 1 | Into the casket until there is a cure | 0 | 8 | 0 | -8 | mood -8 | partly scored (R8GCasket): read by hand |
+|  | 2 | B sits up with A and fights it | 16 | 1 | 0 | 16 | mood +12, wellbeing +2, work -1, skill +2 | partly scored (R8GCasket): read by hand |
+|  | 3 | A decides in the morning | 0 | 2 | 0 | -2 | mood -2 | partly scored (R8GCasket): read by hand |
+| short of power at night (`Rimfolk_DlmR8_PowerShort`) | 1 | Lights out in every empty room | 4 | 0 | 0 | 4 | mood +4 | partly scored (R8GLightsOut): read by hand |
+|  | 2 | The bedrooms dark, and everyone in the hall tonight | 9 | 4 | 0 | 6 | mood +9, work -4 | partly scored (R8GLightsOut): read by hand |
+|  | 3 | Let the batteries run down | 0 | 4 | 0 | -4 | mood -4 | partly scored (R8GLightsOut): read by hand |
+| afraid of the dark (`Rimfolk_DlmR8_DarkRoom`) | 1 | A {LIGHT} in A's room | 32 | 0 | 0 | 32 | mood +32 | partly scored (R8GLamp): read by hand |
+|  | 2 | B sits with A until A sleeps | 6 | 0 | 0 | 6 | mood +6 | partly scored (R8GLamp): read by hand |
+|  | 3 | Children get used to the dark | 0 | 6 | 0 | -6 | mood -6 | partly scored (R8GLamp): read by hand |
+| the newcomer's own ways (`Rimfolk_DlmR8_NewcomerWays`) | 1 | A shows how A people do it | 15 | 0 | 0 | 15 | mood +12, skill +3 | trade-off |
+|  | 2 | B takes A under B wing | 17 | 0 | 0 | 16 | mood +15, wellbeing +2 | trade-off |
+|  | 3 | The colony's ways are the ways here | 6 | 12 | 0 | -6 | mood -10, trust +4 | trade-off |
+
+### Rimfolk_Round9_Council_World.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| the long dark (`Rimfolk_DlmR9W_LongDark`) | 1 | Torches by every door through the long nights | 8 | 0 | 0 | 8 | mood +8 | trade-off |
+|  | 2 | A fire outside this evening, and everyone round it | 12 | 5 | 0 | 7 | mood +12, work -5 | trade-off |
+|  | 3 | The dark is part of winter | 1 | 9 | 0 | -8 | mood -8 | dominated by answer 1 |
+| which trees for the winter (`Rimfolk_DlmR9W_WhichTrees`) | 1 | The trees by the walls, while they're close | 4 | 8 | 0 | -4 | mood -4 | partly scored (MarkTrees): read by hand |
+|  | 2 | The wild trees further out | 6 | 0 | 0 | 6 | mood +6 | partly scored (MarkTrees): read by hand |
+|  | 3 | Make do with what is stacked | 0 | 6 | 0 | -6 | mood -6 | partly scored (MarkTrees): read by hand |
+| a cellar in the hill (`Rimfolk_DlmR9W_Cellar`) | 1 | A proper cold room dug into the hill | 6 | 0 | 0 | 6 | mood +6 | partly scored (R9WDig): read by hand |
+|  | 2 | A niche for the meat, no more | 6 | 0 | 0 | 6 | mood +6 | partly scored (R9WDig): read by hand |
+|  | 3 | The stores stay where they are | 0 | 4 | 0 | -4 | mood -4 | partly scored (R9WDig): read by hand |
+| the beachcomber (`Rimfolk_DlmR9W_Beachcomb`) | 1 | A walks the shore at first light | 14 | 0 | 0 | 13 | mood +6, goods +8 | trade-off |
+|  | 2 | A and B go together | 14 | 1 | 0 | 13 | mood +4, work -1, goods +10 | trade-off |
+|  | 3 | The shore can wait for a day off | 0 | 1 | 0 | -1 | mood -1 | dominated by answer 1; dominated by answer 2 |
+| the felled ground (`Rimfolk_DlmR9W_FelledGround`) | 1 | Plant young trees on it | 11 | 0 | 0 | 11 | mood +9, skill +2 | partly scored (R9WPlantFelled, R9WScrub): read by hand |
+|  | 2 | Clear the scrub for grazing | 2 | 2 | 0 | -0 | mood -2, skill +2 | partly scored (R9WPlantFelled, R9WScrub): read by hand |
+|  | 3 | Let the land take it back | 0 | 0 | 0 | 0 | nothing scored | partly scored (R9WPlantFelled, R9WScrub): read by hand |
+| the herd on the hills (`Rimfolk_DlmR9W_HerdHigh`) | 1 | Bring them down today | 9 | 0 | 0 | 9 | mood +4, work +3, skill +2 | trade-off |
+|  | 2 | Hay up to them, and a few days more | 6 | 0 | 0 | 6 | mood +6 | trade-off |
+|  | 3 | They'll come down when they're cold | 0 | 4 | 0 | -4 | mood -4 | dominated by answer 1; dominated by answer 2 |
+| the children and the water (`Rimfolk_DlmR9W_Swim`) | 1 | A takes the children into the water | 12 | 2 | 0 | 10 | mood +11, work -1 | partly scored (R9WFenceBank): read by hand |
+|  | 2 | A fence along the bank | 4 | 0 | 0 | 4 | mood +4 | partly scored (R9WFenceBank): read by hand |
+|  | 3 | Children learn the water as children do | 0 | 1 | 0 | -1 | mood -1 | partly scored (R9WFenceBank): read by hand |
+| more fruit than anyone can eat (`Rimfolk_DlmR9W_Glut`) | 1 | Put it by for the winter | 6 | 0 | 0 | 6 | mood +4, skill +2 | partly scored (PutBy): read by hand |
+|  | 2 | A feast tonight, while it's good | 6 | 11 | 0 | -5 | mood +6, work -4, goods -8 | partly scored (PutBy): read by hand |
+|  | 3 | Eat what we can, and let the rest go | 0 | 4 | 0 | -4 | mood -4 | partly scored (PutBy): read by hand |
+
 ### Rimfolk_Saints.xml
 
 | Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
@@ -972,6 +1223,44 @@ it gets no verdict, and is read by hand.
 | the honoured dead (`Rimfolk_Dlm_Saint`) | 1 | Name {DEAD} {ASAINT} | 3 | 0 | 0 | 3 | trust +3 | partly scored (NameSaint, SaintWords): read by hand |
 |  | 2 | Honour {DEAD}, and go no further | 0 | 0 | 0 | 0 | nothing scored | partly scored (NameSaint, SaintWords): read by hand |
 |  | 3 | Let {DEAD} rest | 0 | 2 | 0 | -2 | trust -2 | partly scored (NameSaint, SaintWords): read by hand |
+
+### Rimfolk_StrangeTree_Dilemmas.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| a tree not of this land (`Rimfolk_StrangeTree_Council`) | 1 | Tend it | 23 | 0 | 0 | 23 | mood +20, trust +3 | partly scored (StrangeTreeFell, StrangeTreeSeeds, StrangeTreeTend): read by hand |
+|  | 2 | Take its seeds | 22 | 0 | 0 | 22 | mood +20, trust +2 | partly scored (StrangeTreeFell, StrangeTreeSeeds, StrangeTreeTend): read by hand |
+|  | 3 | Fell it | 26 | 12 | 0 | 14 | mood +8, trust +3, work +3 | partly scored (StrangeTreeFell, StrangeTreeSeeds, StrangeTreeTend): read by hand |
+
+### Rimfolk_Ties_Dilemmas.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| a rite in a hard season (`Rimfolk_Ties_HardSeasonRite`) | 1 | Hold a rite for {GOD} | 3 | 0 | 0 | 3 | trust +3 | partly scored (GodFavour, LesserOffering, ShrineWords, TiesRite, TiesWork): read by hand |
+|  | 2 | Carry an offering to {GOD}'s place | 2 | 0 | 0 | 2 | trust +2 | partly scored (GodFavour, LesserOffering, ShrineWords, TiesRite, TiesWork): read by hand |
+|  | 3 | Put the day into the work instead | 4 | 15 | 0 | -10 | mood -15, trust +2, work +3 | partly scored (GodFavour, LesserOffering, ShrineWords, TiesRite, TiesWork): read by hand |
+| the old tree (`Rimfolk_Ties_OldTree`) | 1 | Fell it for the winter's wood | 2 | 24 | 0 | -22 | mood -24, trust +2 | partly scored (GodFavour, TiesTree, TiesTreeWords): read by hand |
+|  | 2 | Keep it, and take only its dead wood | 20 | 0 | 0 | 20 | mood +18, trust +2 | partly scored (GodFavour, TiesTree, TiesTreeWords): read by hand |
+|  | 3 | Keep it, and gather under it this evening | 18 | 2 | 0 | 16 | mood +18, trust -2 | partly scored (GodFavour, TiesTree, TiesTreeWords): read by hand |
+| a field to rest (`Rimfolk_Ties_Fallow`) | 1 | Let {FIELD} rest this season | 23 | 0 | 0 | 23 | mood +20, trust +3 | partly scored (TiesFallow): read by hand |
+|  | 2 | Sow {CROP} in it for the beasts | 2 | 0 | 0 | 2 | trust +2 | partly scored (TiesFallow): read by hand |
+|  | 3 | Keep sowing it | 23 | 2 | 0 | 22 | mood +20, trust -2, skill +3 | partly scored (TiesFallow): read by hand |
+| the hunt in a lean year (`Rimfolk_Ties_LeanHunt`) | 1 | Hunt hard while the game is here | 2 | 15 | 0 | -14 | mood -15, trust +2 | partly scored (Forage, GodFavour, TiesHunt): read by hand |
+|  | 2 | Take two of the many, the oldest | 2 | 0 | 0 | 2 | trust +2 | partly scored (Forage, GodFavour, TiesHunt): read by hand |
+|  | 3 | Leave the herds, and forage instead | 0 | 8 | 0 | -8 | mood -8 | partly scored (Forage, GodFavour, TiesHunt): read by hand |
+| water in a drought (`Rimfolk_Ties_ShareWater`) | 1 | Let them draw what they need | 2 | 0 | 0 | 2 | trust +2 | partly scored (TiesWater): read by hand |
+|  | 2 | Let them draw, for {SILVER} silver | 0 | 0 | 0 | 0 | nothing scored | partly scored (TiesWater): read by hand |
+|  | 3 | The water is the colony's own | 2 | 14 | 0 | -12 | mood -8, trust +2, outside -6 | partly scored (TiesWater): read by hand |
+| a beast new to the land (`Rimfolk_Ties_NewBeast`) | 1 | Try to tame it | 2 | 0 | 0 | 2 | trust +2 | partly scored (DriveOff, TiesTame, TiesWatch): read by hand |
+|  | 2 | Drive it off the land | 2 | 0 | 0 | 2 | trust +2 | partly scored (DriveOff, TiesTame, TiesWatch): read by hand |
+|  | 3 | Hunt it | 2 | 0 | 0 | 2 | trust +2 | partly scored (DriveOff, TiesTame, TiesWatch): read by hand |
+|  | 4 | Let it be, and watch what it does | 16 | 0 | 0 | 16 | mood +12, skill +4 | partly scored (DriveOff, TiesTame, TiesWatch): read by hand |
+| the worn pasture (`Rimfolk_Ties_WornPasture`) | 1 | Thin the herd by {COUNT} | 2 | 0 | 0 | 2 | trust +2 | partly scored (MarkSlaughter, TiesResow): read by hand |
+|  | 2 | Turn {COUNT} of them loose | 0 | 15 | 0 | -15 | goods -15 | partly scored (MarkSlaughter, TiesResow): read by hand |
+|  | 3 | Sow the worn ground again | 4 | 0 | 0 | 4 | trust +2, skill +2 | partly scored (MarkSlaughter, TiesResow): read by hand |
+| a land that changes (`Rimfolk_Ties_ChangingLand`) | 1 | Sow {FIELD} with {CROP} | 3 | 0 | 0 | 3 | trust +3 | partly scored (TiesCrop): read by hand |
+|  | 2 | Sow half of it with {CROP} | 2 | 0 | 0 | 2 | skill +2 | partly scored (TiesCrop): read by hand |
+|  | 3 | Keep sowing {THING} | 0 | 4 | 0 | -4 | trust -2, work -2 | partly scored (TiesCrop): read by hand |
 
 ### Rimfolk_Worship_Dilemmas.xml
 
@@ -1006,6 +1295,16 @@ it gets no verdict, and is read by hand.
 | a shrine nobody keeps (`Rimfolk_Dlm_ShrineUnkept`) | 1 | Keep it for {GOD} | 0 | 0 | 0 | 0 | nothing scored | partly scored (GodFavour, ShrineGiven, ShrineLetFall, ShrineWords): read by hand |
 |  | 2 | Give it to {GOD2} | 2 | 0 | 0 | 2 | trust +2 | partly scored (GodFavour, ShrineGiven, ShrineLetFall, ShrineWords): read by hand |
 |  | 3 | Let it fall | 0 | 0 | 0 | 0 | nothing scored | partly scored (GodFavour, ShrineGiven, ShrineLetFall, ShrineWords): read by hand |
+
+### Rimfolk_Worship_Places.xml
+
+| Dilemma | # | Answer | Benefit | Cost | Risk | Net | Scales | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| a place for a god (`Rimfolk_Dlm_PlaceAsked`) | 1 | Give {GOD} a place here | 2 | 0 | 0 | 2 | trust +2 | partly scored (GodFavour, PlaceAgreed): read by hand |
+|  | 2 | Not now | 0 | 22 | 0 | -22 | mood -20, trust -2 | partly scored (GodFavour, PlaceAgreed): read by hand |
+| two feasts in one season (`Rimfolk_Dlm_RivalFeasts`) | 1 | {GOD}'s feast in full; {GOD2}'s kept quietly | 2 | 2 | 0 | 0 | nothing scored | partly scored (FeastFirst, GodFavour): read by hand |
+|  | 2 | {GOD2}'s feast in full; {GOD}'s kept quietly | 2 | 2 | 0 | 0 | nothing scored | partly scored (FeastFirst, GodFavour): read by hand |
+|  | 3 | Both in full | 0 | 0 | 0 | 0 | nothing scored | partly scored (FeastFirst, GodFavour): read by hand |
 
 ## Second pass
 
@@ -1110,7 +1409,7 @@ These files were being written to by others in the same round; their findings wa
 |  | 3 | Everyone needs their sleep | 0 | 8 | 0 | -8 | mood -4, trust -4 | partly scored (Faith): read by hand |
 | the tree-singing (`Council_Dilemma_TreeSinging`) | 1 | Everyone out to sing | 16 | 4 | 0 | 12 | trust +6, wellbeing +10, work -4 | partly scored (Faith): read by hand |
 |  | 2 | A song at dusk, before supper | 5 | 1 | 0 | 4 | trust +2, wellbeing +4, work -1 | partly scored (Faith): read by hand |
-|  | 3 | Trees don't listen | 0 | 8 | 0 | -8 | mood -4, trust -4 | partly scored (Faith): read by hand |
+|  | 3 | Trees don't listen | 0 | 9 | 0 | -9 | mood -4, trust -4 | partly scored (Faith): read by hand |
 | the ancestors' supper (`Council_Dilemma_AncestorsSupper`) | 1 | A place at the table for every one of them | 83 | 9 | 0 | 74 | mood +65, trust +6, wellbeing +12, work -4, goods -6 | partly scored (Faith): read by hand |
 |  | 2 | Say their names at supper | 27 | 2 | 0 | 26 | mood +26, trust +2, work -2 | partly scored (Faith): read by hand |
 |  | 3 | The dead don't need feeding | 0 | 8 | 0 | -8 | mood -4, trust -4 | partly scored (Faith): read by hand |
@@ -1160,7 +1459,7 @@ These files were being written to by others in the same round; their findings wa
 | after the battle (`Council_Dilemma_VictoryFeast`) | 1 | A victory feast | 108 | 28 | 0 | 80 | mood +82, trust +12, work -7, goods -7 | trade-off |
 |  | 2 | Repairs first, no celebrations | 4 | 29 | 0 | -24 | mood -29, trust +2, work +3 | trade-off |
 |  | 3 | A quick hot meal, then the walls | 48 | 7 | 0 | 41 | mood +48, work -2, goods -5 | trade-off |
-|  | 4 | Have the best cook stretch half the food | 100 | 12 | 24 (50%) | 64 | mood +72, trust +2, work -5, goods -5 | trade-off (gated) |
+|  | 4 | Have the best cook stretch half the food | 104 | 12 | 25 (50%) | 66 | mood +72, trust +2, work -5, skill +2, goods -5 | trade-off (gated) |
 
 ### Council_Dilemmas_Strangers.xml
 
@@ -1168,12 +1467,12 @@ These files were being written to by others in the same round; their findings wa
 |---|---|---|---|---|---|---|---|---|
 | a reason to stay (`Council_DlmS_WantsToStay`) | 1 | Welcome X in | 114 | 15 | 0 | 99 | mood +48, trust +6, people +60, outside -15 | trade-off |
 |  | 2 | Pay {FACTION} to let X go | 116 | 27 | 0 | 89 | mood +44, trust +8, goods -20, people +60, outside -3 | trade-off |
-|  | 3 | X leaves with X people | 0 | 34 | 4 (20%) | -38 | mood -30, trust -4, work -4 | trade-off |
-|  | 4 | Ask our best talker to square it with {FACTION} | 114 | 4 | 8 (50%) | 102 | mood +45, trust +6, people +60, outside -10 | trade-off (gated) |
+|  | 3 | X leaves with X people | 3 | 34 | 4 (20%) | -36 | mood -30, trust -4, work -1 | trade-off |
+|  | 4 | Ask our best talker to square it with {FACTION} | 116 | 4 | 8 (50%) | 104 | mood +45, trust +6, skill +2, people +60, outside -10 | trade-off (gated) |
 | a guest's tongue (`Council_DlmS_RudeGuest`) | 1 | Demand an apology | 20 | 0 | 14 (35%) | 6 | mood +10, trust +3, work -5, outside -2 | trade-off |
 |  | 2 | Let it go, they're guests | 0 | 22 | 0 | -22 | mood -17, trust -4 | trade-off |
 |  | 3 | Throw the lot of them out | 26 | 14 | 0 | 12 | mood +16, trust +6, outside -10 | trade-off |
-|  | 4 | Ask our best talker to settle it | 29 | 0 | 20 (40%) | 9 | mood +8, trust +2, outside -1 | trade-off (gated) |
+|  | 4 | Ask our best talker to settle it | 31 | 0 | 20 (40%) | 10 | mood +8, trust +2, skill +2, outside -1 | trade-off (gated) |
 | the trader's eye (`Council_DlmS_HeirloomOffer`) | 1 | Sell it | 27 | 36 | 0 | -9 | mood -32, trust -3, work -1, goods +27 | trade-off |
 |  | 2 | Haggle until it hurts | 38 | 38 | 0 (35%) | -0 | mood -18, trust -4, goods +24, outside -1 | trade-off |
 |  | 3 | It stays with A | 11 | 14 | 0 | -3 | mood -6, trust +3 | trade-off |
@@ -1186,7 +1485,7 @@ These files were being written to by others in the same round; their findings wa
 | hungry at the gate (`Council_DlmS_Beggars`) | 1 | Fill their sacks | 15 | 10 | 0 | 5 | mood -5, goods -5, outside +15 | trade-off |
 |  | 2 | Give them silver instead | 8 | 8 | 0 | -0 | mood -2, goods -6, outside +8 | trade-off |
 |  | 3 | Turn them away | 0 | 13 | 0 | -13 | mood -10, trust -1, outside -2 | trade-off |
-|  | 4 | Send them home with seed, and a grower's advice | 16 | 2 | 0 | 14 | mood +12, work -0, goods -2, outside +4 | trade-off (gated) |
+|  | 4 | Send them home with seed, and a grower's advice | 17 | 2 | 0 | 15 | mood +12, work -0, skill +1, goods -2, outside +4 | trade-off (gated) |
 | teeth marks (`Council_DlmS_PetBit`) | 1 | Pay for the bite | 10 | 11 | 0 | -1 | mood -6, goods -5, outside +10 | trade-off |
 |  | 2 | Stand by {PET_definite} | 20 | 12 | 0 | 8 | mood +15, trust +4, outside -12 | trade-off |
 |  | 3 | Hand {PET_definite} over to them | 12 | 112 | 0 | -100 | mood -90, trust -12, goods -10, outside +12 | trade-off |
@@ -1202,7 +1501,7 @@ These files were being written to by others in the same round; their findings wa
 | the miracle tonic (`Council_DlmS_Tonic`) | 1 | Buy A the tonic | 20 | 10 | 18 (50%) | -8 | wellbeing +1, work +1, goods -10 | trade-off |
 |  | 2 | Make X drink some first | 22 | 6 | 8 (40%) | 8 | mood +9, work +1, goods -4, outside +2 | trade-off |
 |  | 3 | Keep the silver | 0 | 1 | 0 | -1 | mood -1 | trade-off |
-|  | 4 | Have our doctor mix a sleeping draught | 13 | 2 | 0 | 11 | mood +12, work +1, goods -2 | trade-off (gated) |
+|  | 4 | Have our doctor mix a sleeping draught | 15 | 2 | 0 | 13 | mood +12, work +1, skill +2, goods -2 | trade-off (gated) |
 | a face from before (`Council_DlmS_OldAcquaintance`) | 1 | Pay for X silence | 22 | 19 | 4 (20%) | -1 | mood +8, trust +6, goods -15 | partly scored (RevealSecret): read by hand |
 |  | 2 | Let X talk | 0 | 30 | 0 | -30 | mood -24, trust -6 | partly scored (RevealSecret): read by hand |
 |  | 3 | Threaten X | 16 | 14 | 11 (40%) | -8 | mood +5, trust +3, work -6, outside -10 | partly scored (RevealSecret): read by hand |

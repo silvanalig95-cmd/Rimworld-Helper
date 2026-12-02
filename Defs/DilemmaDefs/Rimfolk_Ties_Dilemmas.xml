@@ -102,6 +102,7 @@
     <workerClass>ColonyCouncil.DilemmaWorker_TiesOldTree</workerClass>
     <weight>0.9</weight>
     <cooldownDays>60</cooldownDays>
+    <cooldownGroup>old-tree</cooldownGroup>
     <minColonists>3</minColonists>
     <texts>
       <li>The oldest {TREE} on the colony's land stands {WAY}, older than anyone here, with a trunk two people couldn't reach round. The woodpile is low for the cold months coming, and {A_nameDef} says that one tree would go a long way to filling it. {B_nameDef} doesn't want it touched.</li>
@@ -217,6 +218,7 @@
     <workerClass>ColonyCouncil.DilemmaWorker_TiesLeanHunt</workerClass>
     <weight>1</weight>
     <cooldownDays>30</cooldownDays>
+    <cooldownGroup>hunt</cooldownGroup>
     <answerDays>1</answerDays>
     <minColonists>3</minColonists>
     <timely>true</timely>

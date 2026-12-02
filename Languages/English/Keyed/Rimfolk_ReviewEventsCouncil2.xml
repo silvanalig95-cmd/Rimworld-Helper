@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    The second review of the council's questions and the events (docs/review-events-council-2.md): a question whose
+    colonist died or left the colony before it was answered falls away, and the colony is told why (Dilemmas/Dilemmas.cs,
+    DilemmaGoneMath in Dilemmas/SubjectMemoryMath.cs).
+  -->
+  <CC_RQ2_Lapsed_Died>The council's question about {PAWN} ({QUESTION}) fell away: {PAWN} died before it was answered.</CC_RQ2_Lapsed_Died>
+  <CC_RQ2_Lapsed_Left>The council's question about {PAWN} ({QUESTION}) fell away: {PAWN} is no longer one of the colony.</CC_RQ2_Lapsed_Left>
+
+</LanguageData>

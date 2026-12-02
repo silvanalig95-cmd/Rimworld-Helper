@@ -27,6 +27,8 @@ namespace ColonyCouncil
             get
             {
                 float b = base.BaseChanceThisGame;
+                // A retired event (another tells the same thing better) is never drawn.
+                if (Ext?.retired ?? false) return 0f;
                 if (b <= 0f || S == null || !S.eventsFromStoryteller || def.category == HappeningTracker.Category) return b;
                 try
                 {
@@ -74,8 +76,12 @@ namespace ColonyCouncil
             var map = parms.target as Map;
             var ext = Ext;
             if (map == null || ext == null || !map.IsPlayerHome) return false;
+            // Retired: another question or event tells the same thing better.
+            if (ext.retired) return false;
             // An event that asks something waits out the gap after Rimfolk's last question (the storyteller sends another).
             if (!ext.options.NullOrEmpty() && !Tell.CanAsk) return false;
+            // The subject's memory: not while another question or event of its group came within its wait (Dilemmas/SubjectMemory.cs).
+            if (SubjectMemory.EventWaits(def, ext, map)) return false;
             try
             {
                 return Gates(map, ext) && CanHappen(map, ext);
@@ -124,7 +130,7 @@ namespace ColonyCouncil
         public bool ScenarioCanFire(Map map)
         {
             var ext = Ext;
-            if (map == null || ext == null || !map.IsPlayerHome) return false;
+            if (map == null || ext == null || !map.IsPlayerHome || ext.retired) return false;
             forScenario = true;
             try
             {

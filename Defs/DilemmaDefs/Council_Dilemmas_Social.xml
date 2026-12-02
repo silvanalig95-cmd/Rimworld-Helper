@@ -457,6 +457,7 @@
     <label>a friend left behind</label>
     <weight>0.9</weight>
     <cooldownDays>45</cooldownDays>
+    <cooldownGroup>friend-left-out</cooldownGroup>
     <roleB>
       <tie>Friends</tie>
       <notTie>Rivals</notTie>

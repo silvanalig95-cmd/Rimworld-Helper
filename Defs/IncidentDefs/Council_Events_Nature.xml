@@ -125,6 +125,7 @@
           <li>Spring</li>
           <li>Summer</li>
           <li>Fall</li>
+          <li>PermanentSummer</li>
         </seasons>
         <minTemp>2</minTemp>
         <maxTemp>32</maxTemp>

@@ -430,6 +430,8 @@
           <li Class="ColonyCouncil.DilemmaEffect_Visit"><whom>Pet</whom><hours>21~2</hours><duration>2~3</duration></li>
           <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Council_Dlm_Trad_LambingWatch</thought></li>
           <li Class="ColonyCouncil.DilemmaEffect_Hediff"><target>A</target><hediff>Council_Dlm_NightWatch</hediff></li>
+          <!-- The second review of the council's questions and the events: the nights alone with the herd are practice too. -->
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>400</xp></li>
         </effects>
       </li>
       <li>

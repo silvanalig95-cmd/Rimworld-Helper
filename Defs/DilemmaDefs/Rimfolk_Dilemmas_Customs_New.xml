@@ -164,6 +164,7 @@
     <workerClass>ColonyCouncil.DilemmaWorker_CustomMore</workerClass>
     <weight>0.8</weight>
     <cooldownDays>50</cooldownDays>
+    <cooldownGroup>star-night</cooldownGroup>
     <answerDays>0.25</answerDays>
     <seasons><li>Summer</li><li>PermanentSummer</li></seasons>
     <roleA>
@@ -312,6 +313,7 @@
     <workerClass>ColonyCouncil.DilemmaWorker_CustomMore</workerClass>
     <weight>0.8</weight>
     <cooldownDays>50</cooldownDays>
+    <cooldownGroup>hunt</cooldownGroup>
     <seasons><li>Fall</li></seasons>
     <roleA>
       <bestAt>Shooting</bestAt>

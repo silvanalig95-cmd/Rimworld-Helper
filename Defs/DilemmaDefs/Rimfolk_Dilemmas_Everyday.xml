@@ -1009,6 +1009,7 @@
     <label>an old friend left out</label>
     <workerClass>ColonyCouncil.DilemmaWorker_OldFriendLeftOut</workerClass>
     <cooldownDays>40</cooldownDays>
+    <cooldownGroup>friend-left-out</cooldownGroup>
     <answerDays>1.5</answerDays>
     <texts>
       <li>{A_nameDef} and {B_nameDef} have been friends a long time, but lately {B_nameDef} spends {B_possessive} evenings with someone else, and {A_nameDef} has noticed every one of them. {A_nameDef} hasn't said so to {B_nameDef}. {A_nameDef} has said it to everyone else.</li>

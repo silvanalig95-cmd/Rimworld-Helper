@@ -105,6 +105,13 @@
           <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Council_Leave_TogetherHere</thought></li>
           <li Class="ColonyCouncil.DilemmaEffect_Goodwill"><amount>-10</amount></li>
         </effects>
+        <!-- The second review of the council's questions and the events: X has a say in it too (it was a sure recruit). -->
+        <riskChance>0.3</riskChance>
+        <riskReplaces>true</riskReplaces>
+        <riskOutcome>{X_nameDef} took the evening to think it over and said no: {X_possessive} life is with {FACTION}, and {X_pronoun} won't leave it. {X_nameDef} will go home when the visit ends, and {A_nameDef} has taken it hard.</riskOutcome>
+        <riskEffects>
+          <li Class="ColonyCouncil.DilemmaEffect_HoldBack"><kind>love</kind></li>
+        </riskEffects>
       </li>
       <li>
         <label>Things stay as they are</label>
@@ -251,6 +258,13 @@
           <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Council_Leave_TogetherHere</thought></li>
           <li Class="ColonyCouncil.DilemmaEffect_Goodwill"><amount>-10</amount></li>
         </effects>
+        <!-- The second review of the council's questions and the events: X has a say in it too (it was a sure recruit). -->
+        <riskChance>0.2</riskChance>
+        <riskReplaces>true</riskReplaces>
+        <riskOutcome>{X_nameDef} said no a second time: {X_pronoun} can't leave {FACTION}, whatever the colony offers. {X_nameDef} will go home alone when the visit ends, and {A_nameDef} is left torn between the two.</riskOutcome>
+        <riskEffects>
+          <li Class="ColonyCouncil.DilemmaEffect_HoldBack"><kind>love</kind><again>true</again></li>
+        </riskEffects>
       </li>
       <li>
         <label>Insist that {A_nameDef} stays</label>

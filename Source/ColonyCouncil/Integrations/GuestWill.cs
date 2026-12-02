@@ -735,6 +735,9 @@ namespace ColonyCouncil
     /// </summary>
     public class DilemmaWorker_GuestInvite : DilemmaWorker
     {
+        /// <summary>The player's own act brings it: asked at once, even in a fight (DilemmaWorker.ComesInAFight).</summary>
+        public override bool ComesInAFight => true;
+
         public override bool TryCast(Map map, out DilemmaContext ctx)
         {
             ctx = null;
@@ -793,6 +796,12 @@ namespace ColonyCouncil
     /// </summary>
     public class DilemmaWorker_KinAsks : DilemmaWorker
     {
+        /// <summary>
+        /// Kin already at the gate, asked about once: asked at once, even in a fight, else they would be sent home unasked
+        /// (DilemmaWorker.ComesInAFight).
+        /// </summary>
+        public override bool ComesInAFight => true;
+
         public class Coming
         {
             public Pawn pawn, kin;

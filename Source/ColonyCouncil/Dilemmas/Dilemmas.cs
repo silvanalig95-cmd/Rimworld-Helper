@@ -75,6 +75,12 @@ namespace ColonyCouncil
         /// (Offices/SeatCalls.cs). A seasonal custom is the keeper of days' without saying so.
         /// </summary>
         public OfficeDef seat;
+        /// <summary>
+        /// The subject it shares with other questions and events that tell much the same thing (two hunts in the cold months,
+        /// the old tree by the house): none of the group comes while another of it came within its own wait, this question's
+        /// <see cref="cooldownDays"/> (the second review of the council's questions and the events, Dilemmas/SubjectMemory.cs).
+        /// </summary>
+        public string cooldownGroup;
 
         /// <summary>The seat whose work it is: the def's own, or the keeper of days' for a seasonal custom.</summary>
         public OfficeDef SeatOffice => seat ?? (DilemmaTracker.IsSeasonalCustom(this) ? DefDatabase<OfficeDef>.GetNamedSilentFail(Interplay.Keeper) : null);
@@ -299,6 +305,12 @@ namespace ColonyCouncil
         /// </summary>
         public Pawn holder;
         public string text;
+        /// <summary>
+        /// A was one of the colony when the question was put (set as it is sent): a question about someone who has left the
+        /// colony since falls away at the answer, as one about someone who died does (<see cref="DilemmaTracker.Resolve"/>).
+        /// False in an older save's waiting question, which is answered as before.
+        /// </summary>
+        public bool aOurs;
         /// <summary>Outside dilemmas (social events, dreams): what to call the cause in trust logs.</summary>
         [Unsaved] public string why;
         /// <summary>What happened, for the tooltips of the moods it causes.</summary>
@@ -358,6 +370,7 @@ namespace ColonyCouncil
             Scribe_References.Look(ref stranger, "stranger");
             Scribe_References.Look(ref holder, "holder");
             Scribe_Values.Look(ref text, "text");
+            Scribe_Values.Look(ref aOurs, "aOurs");
         }
     }
 
@@ -365,6 +378,13 @@ namespace ColonyCouncil
     public class DilemmaWorker
     {
         public DilemmaDef def;
+
+        /// <summary>
+        /// Asked at once even while a fight is on at the home: a question the player's own act brings (an oath sworn, a match,
+        /// a truce, a guest taken in, kin at the gate). Every other question waits for the fight to end, the ones its moment
+        /// brings as well as the schedule's (their callers ask again the next hour they can: DilemmaTracker.TryFire).
+        /// </summary>
+        public virtual bool ComesInAFight => false;
 
         /// <summary>The time and circumstances are right (season, a recent raid, grief).</summary>
         public virtual bool CanHappenNow(Map map)
@@ -1327,6 +1347,10 @@ namespace ColonyCouncil
             if (Waiting(map)) return false;
             if (!force && !Tell.CanAsk) return false;
             int now = Find.TickManager.TicksGame;
+            // A question its moment brings (a custom's day, the herd's count, a child come of age, the land's sickness) waits
+            // out a fight at the home as the schedule's do; its caller asks again the next hour it can. Only one the player's
+            // own act brings comes at once (DilemmaWorker.ComesInAFight).
+            bool fight = force && MapFacts.ThreatOn(map);
             // One seasonal custom a season (the colony's pace, PlayOut/Stage.cs): none in a season that holds a custom's day on
             // the calendar, and a custom on the calendar with a date comes on its day, not as one of the council's questions;
             // a tradition still comes round when its time does.
@@ -1335,9 +1359,17 @@ namespace ColonyCouncil
             var pool = DefDatabase<DilemmaDef>.AllDefsListForReading
                 .Where(d => only == null || only(d))
                 .Where(d => force || !lastTick.TryGetValue(d.defName, out int t) || now - t > d.cooldownDays * GenDate.TicksPerDay)
+                // The subject's memory: not while another question or event of its group came within its wait (SubjectMemory.cs).
+                .Where(d => force || !SubjectMemory.QuestionWaits(this, d, map))
                 .Where(d => customs || !IsSeasonalCustom(d))
                 .Where(d => force || cal == null || !cal.BringsCustom(d))
+                .Where(d => !fight || d.Worker.ComesInAFight)
                 .ToList();
+            if (fight && pool.Count == 0)
+            {
+                EventRecord.Held(EventRecordMath.HeldAskFight);
+                return false;
+            }
             // A question of its moment (a season, a recent raid, a world event's season) comes before the rest, its moment being short.
             foreach (var def in pool.InRandomOrder().OrderByDescending(d => d.weight * Rand.Value * (d.seasons.NullOrEmpty() && d.withinDaysOfThreat <= 0f && d.situations.NullOrEmpty() ? 1f : 3f)))
             {
@@ -1383,6 +1415,8 @@ namespace ColonyCouncil
             string word = AnimalVoices.DilemmaWord(ctx);
             if (!word.NullOrEmpty()) tradition += "\n\n" + word;
             var letter = (ChoiceLetter_Dilemma)LetterMaker.MakeLetter("CC_Dilemma_Title".Translate(ctx.def.LabelCap), ctx.Format(ctx.text) + tradition + "\n\n" + "CC_Dilemma_Deadline".Translate(TextUtil.DaysString(Mathf.RoundToInt(ctx.def.answerDays * GenDate.TicksPerDay)), ctx.Format(ctx.def.options[ctx.def.defaultOption].label)), letterDef, look);
+            // Whether A is one of the colony now: one who has left it by the answer is no longer the council's to decide for.
+            ctx.aOurs = ctx.a != null && ctx.a.Faction == Faction.OfPlayer;
             letter.ctx = ctx;
             letter.StartTimeout(Mathf.RoundToInt(ctx.def.answerDays * GenDate.TicksPerDay));
             Tell.Ask(letter, ctx.map);
@@ -1396,8 +1430,22 @@ namespace ColonyCouncil
             var comp = CouncilGameComponent.Instance;
             if (comp != null) comp.annals.dilemmas++;
             var option = ctx.def.options[Mathf.Clamp(index, 0, ctx.def.options.Count - 1)];
-            // Someone may have left or died in the meantime; the dilemma happens to whoever is still here.
-            if (ctx.a == null || ctx.a.Dead) return;
+            // Someone may have left or died in the meantime; the dilemma happens to whoever is still here. One about someone who
+            // died, or who has left the colony since (taken, gone over to another people), falls away, and the colony is told
+            // so: the answer did nothing and said nothing before.
+            if (ctx.a == null)
+            {
+                Let(ctx);
+                return;
+            }
+            string gone = DilemmaGoneMath.Key(ctx.a.Dead, ctx.aOurs, ctx.a.Faction == Faction.OfPlayer);
+            if (gone != null)
+            {
+                Tell.Message(NewsKind.Colony, Importance.Notable, ctx.map, gone.Translate(ctx.def.label.Named("QUESTION"), ctx.a.LabelShort.Named("PAWN")).Resolve(),
+                    LookTargets.Invalid, MessageTypeDefOf.NeutralEvent);
+                Let(ctx);
+                return;
+            }
             ctx.cause = "CC_Cause_Decision".Translate(ctx.def.label, ctx.Format(option.label)).Resolve();
             using var _cause = Causes.Push(ctx.cause);
             // How the custom stood before this answer, for the outcome's lines: keeping it now doesn't make it "again".
@@ -1441,7 +1489,12 @@ namespace ColonyCouncil
                 if (byDefault) told = "CC_Dilemma_NoAnswer".Translate() + " " + told;
                 Tell.Message(NewsKind.Colony, Importance.Notable, ctx.map, told, new LookTargets(new[] { ctx.a, ctx.b, ctx.stranger }.Where(p => p != null && p.Spawned)), MessageTypeDefOf.NeutralEvent);
             }
-            // The letter's text is already written; let go of the people and places so old saves don't hold them.
+            Let(ctx);
+        }
+
+        /// <summary>The letter's text is already written; let go of the people and places so old saves don't hold them.</summary>
+        private static void Let(DilemmaContext ctx)
+        {
             ctx.a = ctx.b = ctx.pet = ctx.stranger = ctx.holder = null;
             ctx.map = null;
             ctx.faction = null;
