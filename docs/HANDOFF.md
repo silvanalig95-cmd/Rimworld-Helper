@@ -1055,12 +1055,24 @@ most sense." So, in this order, three builds at a time:
   alone, none of the player's mods) and of a new player's first days (RFD,
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
   rounds 9 to 12 against the player's text rules (RWD, released 0.386.0); a check of sentences that open with a
-  pronoun placeholder (RCP: the game capitalises them; now fixing capitals mid-sentence), and a second performance review after rounds 11 and 12 (RP2). The player asked on 2
+  pronoun placeholder (RCP, released 0.387.0), and a second performance review after rounds 11 and 12 (RP2). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.387.0): the game's rule for capitals, and the texts that opened in lower case**, a
+  check in a worktree, merged. The game (1.7) capitalises the letter after ". ", "!", "?", ":" and a line break inside a
+  formatted text, and nowhere else: not a text's first letter, not a piece set mid-sentence (the player's save of 28
+  November: "...the walls. She wants a firebreak cut", "Myst wished for a small bookcase for the colony", "the colony
+  came to know of it from its own people"). Reworded, to open with a name or a word: `Rimfolk_Ties_NewBeast`
+  [spacer], `Council_EncL_CaveMouth`, `Council_EncM_Lifter`, `Rimfolk_TC_HabitTrailWise`, `Council_Wish_Prosthetic`'s
+  fulfilledWhen, `CC_ApparelPick_TitleQuality`/`_Head_Outfit`/`_OutfitBars`, `CC_Advice_Pain`,
+  `CC_TownAfter_HomeWhy_Kin`, `CC_Weapon_Pair`. Example lines in two settings tips and eleven Almanac pages show the
+  capital after a colon as the game prints it. `STYLE.md` and the reasons of eight tests (`ArcTests.LowerStart` and
+  `SkillStart`, Round5Together, Round8Lives, Round9People twice, Schemes, TogetherFour) put right: a text may not open
+  with such a placeholder, a later sentence may. `Tools/textcheck.py` warns only on an opening. Left: a thought's cause
+  appended in grey after a moment's line reads "... -3. an old injury aches today." Tests: TextOpeningTests.
 - **Done (2 December 2026, 0.386.0): the words of content rounds 9 to 12, read again**, a review in a worktree,
   merged; `docs/review-words-rounds-9-to-12.md`. About 2,760 lines of the rounds' own files and the 233 industrial and
   spacer openings of round 12, against CLAUDE.md's text rules (the colonists' own lives left out: round 12's lives were
@@ -1075,11 +1087,10 @@ most sense." So, in this order, three builds at a time:
   placeholder ("{X_pronoun} asks") were checked afterwards (RCP): the game capitalises a placeholder at a sentence's
   start, after ". ", "!", "?", ":" and a line break, and at the start of any formatted text (the player's 1.7 save of
   28 November shows "...meets the walls. She wants a firebreak cut"), so nothing shows in lower case;
-  `Tools/textcheck.py`'s warning was dropped. The real faults are the other way round: a piece that opens with a
-  placeholder and is then set inside another sentence gets a capital mid-sentence (vanilla does it too, "Upon reaching
-  that level, She raised..."; Rimfolk's `CC_Nature_Side_*` inside `CC_Nature_Why`), being fixed in RCP; and the game
-  capitalises after every colon ("Myst is worn down: The fight going badly"), about 2,700 of Rimfolk's lines, an open
-  question for the player.
+  `Tools/textcheck.py`'s warning was dropped. The game does not capitalise a whole text's first letter, and a piece set
+  inside a sentence keeps its lower case (the same save: "Myst wished for a small bookcase for the colony"), so eleven
+  texts that open a line with such a placeholder were reworded (0.387.0). The game capitalises after every colon ("Myst
+  is worn down: The fight going badly"), about 2,700 of Rimfolk's lines: an open question for the player.
   Tests: ReviewWordsRounds9To12Tests (electric words in low-tech lines and old words in later ones across these rounds'
   pieces, old turns in any industrial or spacer line of the mod, he/she/beard for a placeholder person, A and B with the
   same verb anywhere, quest speech one contracted sentence of at most 90 characters, the winter rule and dusk watch

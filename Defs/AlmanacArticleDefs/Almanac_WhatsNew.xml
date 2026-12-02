@@ -31,6 +31,16 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.387.0</version>
+        <date>2 December 2026</date>
+        <title>Lines that began in lower case</title>
+        <points>
+          <li>A few texts that began with "he", "she", "his" or "the" in lower case now begin with the colonist's name or a capital letter: a question about a new beast, two encounters, a trait change, the artificial part wish, the apparel and weapon cards, the advice on pain and a homecoming letter.</li>
+          <li>The Almanac's and the settings' example lines now show a capital after a colon, as the game shows it.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.386.0</version>
         <date>2 December 2026</date>
         <title>The newer questions and events, read again</title>

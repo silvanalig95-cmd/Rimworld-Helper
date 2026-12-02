@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Lines that began in lower case
+
+*2 December 2026, version 0.387.0*
+
+- A few texts that began with "he", "she", "his" or "the" in lower case now begin with the colonist's name or a capital letter: a question about a new beast, two encounters, a trait change, the artificial part wish, the apparel and weapon cards, the advice on pain and a homecoming letter.
+- The Almanac's and the settings' example lines now show a capital after a colon, as the game shows it.
+
 ## The newer questions and events, read again
 
 *2 December 2026, version 0.386.0*
