@@ -5,6 +5,39 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Quiet Wonders across the happenings
+
+*2 December 2026, version 0.350.0*
+
+- Quiet Wonders' effects now show at Rimfolk's other happenings on the map: earth, dust and chips of stone at the dangers and the storyteller's events, embers and smoke at a pyre or a fire being laid, splashes where water is worked.
+- The peoples' crews show what they are doing: sparks at metal work, a glint of copper on the Line's wire, the pale glow of the Conclave's vials, chips under the chisels, turned earth where they dig and sow.
+- PokéWorld's Pokémon at home show their type: embers off a fire type, a cold vapour off an ice type, pollen over the crops, sparks at a battery, steam where a fire is put out. A legendary visitor now and then shows its type's own effect at its feet.
+- A RimWorld of Magic's familiars get a soft light, a light passing between mage and animal while they bind, sparkles when bound, and memory lights when one dies.
+- Herds crossing the land raise dust, thick when they stampede, and a crop they flatten now shows where it was trampled. Memory lights rise when the founder's grave is found and when the mourners stand at it.
+- Without Quiet Wonders, or with its setting off, everything shows as before.
+
+## Strain, decrees and harm, reviewed
+
+*2 December 2026, version 0.349.0*
+
+- Someone kept downed for days by a bad wound no longer sits at the top of strain: being downed wears on them for its first day, and lying in a bed and cared for now eases strain a little each hour.
+- Loading a game while someone is downed no longer adds the weight of the downing again each time.
+- A day off cut short by a raid now counts toward the five days' wait only for the hours it ran, and the message says when the next can be given.
+- Decrees that contradict each other no longer run together: a feast day with a fast or rationing, a fast on top of rationing, long hours with days of rest or festival days. Each decree's card now names the decrees it doesn't run with.
+- A decree's effects now come off a colonist who is arrested, and a day off's free hours go back to work hours, instead of staying for good.
+- Colonists no longer dread a raid promised by a people that has since made peace or been defeated.
+- A day off, a worn-out day that ran its course, and a kind word from someone in high spirits now show on the map, with Quiet Wonders' effects where it is on.
+
+## The living land, reviewed
+
+*2 December 2026, version 0.348.0*
+
+- The wild animals the land keeps count of are now the ones that really come: with PokéWorld, its slider decides first, so the land's own animals are followed instead of Pokémon that never appear.
+- A beast is only called new to the land when none of the map's lands has its kind, so a swamp's bullfrog on a rainforest map is no longer a stranger.
+- A drought, flood, hard winter or blight at one home no longer reaches the land of another.
+- A hungry predator that came in from beyond the map leaves again even after a save and load.
+- With Quiet Wonders, animals kick up dust or snow as they run, sick and withering plants drop leaves and spores, a torch put to the land throws embers and smoke, and seed drifts where new plants come up.
+
 ## Neighbours and the region, reviewed
 
 *2 December 2026, version 0.347.0*

@@ -1028,6 +1028,45 @@ most sense." So, in this order, three builds at a time:
   world (R9W) and its people (R9P); a Quiet Wonders sweep of the map events, play-outs, peoples' events and PokéWorld's
   visits (QWS; the player: "are quiet wonders also considered for all kinsd of occurences besides gods? perhaps they also
   fit elsewhere"); and the gods' frequency (GWL, below). Each merged and released on its own.
+- **Done (2 December 2026, 0.350.0; part of round 9 above): the Quiet Wonders sweep**, in a worktree, merged;
+  `docs/quiet-wonders-sweep.md`. `Integrations/QWSweepMath.cs` (names, counts, three special-made effects, each Pokémon
+  type's own), `QWSweep.cs` (the map's moments: dust, earth, stone, fire, sparks, water, snow, leaves, memory lights),
+  `QWSweepCreatures.cs` (PokéWorld, familiars, herds); each call checks the map looked at and the camera's view (the
+  shared `ShowWith` only checks the current map), a handful at most, and answers whether it showed. 124 places keep
+  the game's effect as the fallback (Happenings' workers and dangers, PlayOut's fires and pyres, the peoples' work marks
+  and moments, OldPowersFinds, PokeWorldTypes, MagicFamiliars), 6 new places show only with Quiet Wonders (a legendary
+  visitor's type at its feet, herds' dust from `VisualTouches`, the founder's grave, the smashed likeness, the trampled
+  crop, which also has the game's dust). Left: `ThrowMetaIcon` marks, claim puffs, a fire's glow, the old shrine's glow
+  (could read as a god's sign), RWoM's motes, work effecters, hail, the region legend beast (never on the home map).
+  Not tried in the game: all of it, first the leaning tree's fall, the rockfall, the pyre at night, a peoples' work
+  party, a stampede, a legendary visitor, a familiar's binding, the founder's grave. Tests: QWSweepTests.
+- **Done (2 December 2026, 0.349.0; part of round 9 above): a review of the heart, the decrees and harm**, in a
+  worktree, merged; `docs/review-heart-decrees-harm.md`. Fixed: a downing weighed again on every load (`wasDowned` not
+  saved; `HeartFeltMath.NewDowning`); a long downing pinned strain at the top (downed builds strain and fear for its
+  first 24 hours, `DownedShockHours`; downed in a bed, safe, little pain counts as calm); day-off hours stuck in the
+  timetable when a heart was dropped (`HeartTracker.Prune`/`Forget` end it first); contradictory decrees ran together
+  (`DecreeMath.Apart`: feast day with fast, rationing or famine bread; fast with rationing or famine bread; long hours
+  with days of rest or festival days; a test keeps any two hunger decrees apart); a decree's hediff stayed on an
+  arrested colonist (`DecreeTracker.SyncHediffs`); dread of a raid from a people since at peace or defeated
+  (`HeartMapContext.Dread`). A day off cut short counts toward the wait only for the part it ran
+  (`HeartCountMath.LastDayOffAfterCut`); each decree card names what it doesn't run with (`DecreePanel.ApartLine`,
+  `CC_Decree_NotTogether`); card words matched to their effects; the harm budget's notes corrected (a quarter, 30 days).
+  Quiet Wonders: `Heart/QWHeart.cs`. The save (day 25): strain 44, 48, 0, 0, 0, nothing stuck. Left: the worn-out day
+  needs two other able adults; the good side rare in an average colony; chronic pain within its daily cap. Not tried
+  in the game: a long downing and reload, a raid cutting a day off, an arrest under a decree, the card lines, the
+  effects. Tests: ReviewHeartDecreesHarmTests.
+- **Done (2 December 2026, 0.348.0; part of round 9 above): a review of the living land**, in a worktree, merged;
+  `docs/review-living-land.md`. Fixed: the wild followed the first ten Pokémon by name (PokéWorld's hundreds of species
+  at one weight) instead of the land's animals; now each kind by its real share of the spawner, PokéWorld's slider
+  first (`WildMath.SpawnShare`, `WildLife.Shares`), kinds followed only for being common let go (`WildMath.LetGo`). A
+  "beast new to the land" checks every biome on the map (`TiesLand.NewBeast`, `GreatHerds.LandAnimals`). A world event
+  at one home counts only there (`LandWet.Running(defName, map)`). Still water's old bodies dropped when no map has
+  them. A hungry hunter from beyond the map leaves after 14 hours even across a load. The winter rite's answer halves
+  the climate's cold push at first light when no cold snap is on (`CC_Ties_Dawn_coldeased`, names no god; left out of
+  What's new as it tells a god's way). Quiet Wonders in 11 more places of the land (`QWLand.cs`, table in
+  `docs/quiet-wonders-land.md`). Left: predators following a herd under the game's rules; density by raw biome
+  weights; "forage instead" clears every hunting mark; a field split may leave a two-piece zone; a carved cave may stay
+  fogged; a rite question is marked asked when put. Tests: ReviewLivingLandTests.
 - **Done (2 December 2026, 0.347.0; part of round 9 above): a review of diplomacy and the region**, in a worktree,
   merged; `docs/review-diplomacy-region.md`, `Tools/diplomacy_region_audit.py` (missing keys, enum-built keys, the 44
   answers of the 16 choice letters, caravans home with no tile, Quiet Wonders places). Fixed: an envoy, youth or hostage
