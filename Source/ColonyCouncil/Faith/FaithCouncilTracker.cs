@@ -165,6 +165,18 @@ namespace ColonyCouncil
         public override void ExposeData()
         {
             base.ExposeData();
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // Never a reference to what the game has let go of: an ideoligion with no one left, a speaker gone, an altar torn down.
+                if (decreeFaith != null && !FaithLeanings.Alive(decreeFaith)) decreeFaith = null;
+                plans?.RemoveAll(p => p == null || !FaithLeanings.Alive(p.faith));
+                if (plans != null)
+                    foreach (var p in plans)
+                    {
+                        if (p.speaker != null && (p.speaker.Destroyed && !p.speaker.Dead || p.speaker.Discarded)) p.speaker = null;
+                        if (p.place != null && p.place.Destroyed) p.place = null;
+                    }
+            }
             Scribe_Values.Look(ref lastEvening, "lastEvening", -999999);
             Scribe_Collections.Look(ref faithEvenings, "faithEvenings", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref plans, "plans", LookMode.Deep);

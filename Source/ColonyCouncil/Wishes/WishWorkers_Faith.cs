@@ -169,7 +169,9 @@ namespace ColonyCouncil
             // together: the wish is granted by the evening the two spent together (its visit), or the evening of faith they both came to.
             if (w.baseline < 1.5f)
             {
-                var r = Faiths.Sway(p, o, FaithCouncilMath.WishSway, "CC_LearnFaith_Cause".Translate().Resolve());
+                // Noted on their page, as a talk that moved them is (Faith/FaithPeople.cs).
+                var r = FaithPeople.Sway(p, o, FaithCouncilMath.WishSway, "CC_LearnFaith_Cause".Translate().Resolve(),
+                    "CC_LearnFaith_Note".Translate(o.Named("OTHER"), faith.name.Named("FAITH")).Resolve());
                 if (r == Faiths.SwayResult.Moved)
                     News.Post("CC_LearnFaith_Moved".Translate(p.Named("PAWN"), o.Named("OTHER"), faith.name.Named("FAITH")).Resolve(), new LookTargets(p, o),
                         NewsKind.People, MessageTypeDefOf.NeutralEvent, Importance.Notable);

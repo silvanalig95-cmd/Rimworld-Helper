@@ -123,6 +123,8 @@ namespace ColonyCouncil
                 NameRecords.Notify_RitualKept(job, cancelled);
                 // The faith's festive feast (Vanilla Christmas Expanded): the giving day's gifts follow it (LifeVariety/GivingDay.cs).
                 if (!cancelled) GivingDay.AfterFestiveFeast(job.Ritual, job.lord?.Map);
+                // A day on the colony's calendar the council chose to keep with this rite is kept by it (Calendar/CalendarKeeping.cs).
+                if (!cancelled) ColonyCalendar.Notify_RiteHeld(job.Ritual, job.lord?.Map);
             }
             catch (Exception e)
             {

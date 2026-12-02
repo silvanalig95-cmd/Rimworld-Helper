@@ -41,8 +41,11 @@ namespace ColonyCouncil
         {
             var cal = ColonyCalendar.For(map);
             if (cal == null) return null;
-            int tomorrow = CalendarMath.Wrap(ColonyCalendar.DayOf(Find.TickManager.TicksGame, map) + 1);
-            return cal.days.FirstOrDefault(d => d != null && d.kind == CalendarKind.GodFestival && d.day == tomorrow && ColonyCalendar.GodOfDay(d) != null);
+            int next = Find.TickManager.TicksGame + GenDate.TicksPerDay;
+            int tomorrow = CalendarMath.Wrap(ColonyCalendar.DayOf(next, map));
+            int year = ColonyCalendar.YearOf(next, map);
+            // Not one already kept this year with another day (the calendar keeps days within three of each other together).
+            return cal.days.FirstOrDefault(d => d != null && d.kind == CalendarKind.GodFestival && d.day == tomorrow && d.lastYear < year && ColonyCalendar.GodOfDay(d) != null);
         }
 
         /// <summary>A hard season: food short (under five days) or a raid within the last three days.</summary>

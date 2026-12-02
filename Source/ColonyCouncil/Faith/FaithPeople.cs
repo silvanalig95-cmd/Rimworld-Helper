@@ -187,8 +187,14 @@ namespace ColonyCouncil
                 // The last crisis only matters while the gap after it lasts.
                 if (r.lastCrisis >= 0 && FaithPeopleMath.CrisisReady(r.lastCrisis, now)) r.lastCrisis = -1;
                 if (r.lastSwitch >= 0 && LeaningMath.Settled(r.lastSwitch, now, FaithPeopleMath.DayTicks)) r.lastSwitch = -1;
-                // An ideoligion the game has let go of draws nobody.
+                // An ideoligion the game has let go of draws nobody, and is defied by nobody (never saved by reference).
                 r.leanings.RemoveAll(l => !FaithLeanings.Alive(l?.ideo));
+                if (r.defied != null && !FaithLeanings.Alive(r.defied))
+                {
+                    r.defied = null;
+                    r.defiance = 0f;
+                    r.defianceTold = false;
+                }
             }
             people.RemoveAll(r => r == null || !known.Contains(r.id) || r.Empty);
             waiting.RemoveAll(w => w == null || !known.Contains(w.pawn) || now - w.tick > FaithPeopleMath.WaitingDays * FaithPeopleMath.DayTicks);

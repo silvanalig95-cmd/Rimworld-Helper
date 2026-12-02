@@ -32,6 +32,7 @@
   <CC_FaithEve_Chronicle_Good>An evening of {FAITH}: {COUNT} came to hear {SPEAKER_nameDef}, and listened.</CC_FaithEve_Chronicle_Good>
   <CC_FaithEve_Chronicle_Fine>An evening of {FAITH}: {COUNT} came to hear {SPEAKER_nameDef}, and it was talked about for days.</CC_FaithEve_Chronicle_Fine>
   <CC_FaithEve_MemLabel>the evening of {FAITH}</CC_FaithEve_MemLabel>
+  <CC_FaithEve_Note>heard {OTHER_nameDef} speak for {FAITH} at an ideoligion evening</CC_FaithEve_Note>
 
   <!-- The calendar's days kept as an ideoligion evening (Calendar/CalendarKeeping.cs). -->
   <CC_Cal_Way_Faith>ideoligion evening</CC_Cal_Way_Faith>
@@ -46,6 +47,7 @@
   <CC_Promise_LearnFaithTogether>{FOR_nameDef} will talk {SUBJECT} over with {OTHER_nameDef} the next time they're together.</CC_Promise_LearnFaithTogether>
   <CC_LearnFaith_Label>an evening learning about {FAITH}</CC_LearnFaith_Label>
   <CC_LearnFaith_Cause>It started with an evening spent learning about it.</CC_LearnFaith_Cause>
+  <CC_LearnFaith_Note>an evening with {OTHER_nameDef}, learning about {FAITH}</CC_LearnFaith_Note>
   <CC_LearnFaith_MemLabel>the evening we talked about {FAITH}</CC_LearnFaith_MemLabel>
   <CC_LearnFaith_Moved>{PAWN_nameDef} came back from the evening with {OTHER_nameDef} thinking hard about {FAITH}.</CC_LearnFaith_Moved>
 

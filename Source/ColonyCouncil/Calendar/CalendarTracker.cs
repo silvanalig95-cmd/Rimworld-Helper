@@ -22,6 +22,12 @@ namespace ColonyCouncil
         /// <summary>While an old save loads: its one calendar, read from where it always was, for the seat.</summary>
         [Unsaved] private ColonyCalendar oldSave;
 
+        /// <summary>
+        /// The colony's faith's rites held lately (their load ids, when), for a day whose council chose the rite after it was
+        /// already held (ColonyCalendar.Notify_RiteHeld). Not saved: a day still waiting hears of the next one held.
+        /// </summary>
+        [Unsaved] internal readonly Dictionary<string, int> ritesHeld = new Dictionary<string, int>();
+
         private static CalendarTracker cached;
         private static Game cachedGame;
 

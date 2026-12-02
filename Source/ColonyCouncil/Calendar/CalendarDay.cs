@@ -127,7 +127,7 @@ namespace ColonyCouncil
         public List<string> fallen = new List<string>();
         /// <summary>ThingIDs of those who knew the dead, or fought in the battle.</summary>
         public List<string> knew = new List<string>();
-        /// <summary>ThingIDs of the dead's family and partner among them.</summary>
+        /// <summary>ThingIDs of those closest to the dead among them (CalendarMath.Closest: a partner, a close friend, kin who were close).</summary>
         public List<string> kin = new List<string>();
         /// <summary>What the day meant when it was written down (see CalendarMath).</summary>
         public float weight;

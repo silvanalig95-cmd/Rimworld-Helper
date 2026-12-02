@@ -103,13 +103,18 @@ namespace ColonyCouncil
         public static ColonyCalendar Seat => For(Homes.Seat);
 
         /// <summary>
-        /// The calendar a day's letter is about: its colony's while that's still a home; an older letter (no colony), or one
-        /// of a home no longer ours, the seat's.
+        /// The calendar a day's letter is about: its colony's while that's still a home; an older letter (no colony), the
+        /// seat's. A letter of a home no longer ours is that colony's own calendar while the book keeps it (it keeps nothing
+        /// with no home), else none: never the seat's, whose day of the same name never came round.
         /// </summary>
         public static ColonyCalendar ForLetter(ChoiceLetter_CalendarDay letter)
         {
-            var map = letter == null ? null : Homes.MapOf(letter.home);
-            return For(map);
+            if (letter == null) return null;
+            if (letter.home == HomesMath.None) return Seat;
+            var map = Homes.MapOf(letter.home);
+            if (map != null) return For(map);
+            var book = CalendarTracker.Instance;
+            return book == null ? null : ColonyBook.ByKey(book.colonies, letter.home);
         }
 
         /// <summary>The calendar of the colony in view (the map on screen when it's a home, else the seat), for the pages.</summary>
@@ -187,6 +192,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref talksLeft, "talksLeft");
             Scribe_Values.Look(ref eveTalkDate, "eveTalkDate", -1);
             ExposeWatch();
+            ExposeRite();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (days == null) days = new List<CalendarDay>();
@@ -264,9 +270,11 @@ namespace ColonyCouncil
             int hour = GenLocalDate.HourOfDay(map);
             Safe("calendar talk", () => Talk(map, hour, today, year));
             if (foundingWaitUntil >= 0) Safe("calendar founding", () => WatchFoundingEvent(map, now));
+            // The rite the council chose to keep a day with, held or not (CalendarKeeping.cs).
+            if (riteDayId != null) Safe("calendar rite", () => WatchRite(map, now));
             if (hour < 9 || hour > 20) return;
             // A day's letter still waiting holds back this colony's days (one of another colony's doesn't).
-            if (Find.LetterStack.LettersListForReading.Any(l => l is ChoiceLetter_CalendarDay c && !c.resolved && Homes.HoldsBack(Homes.MapOf(c.home), map))) return;
+            if (LetterWaiting(map)) return;
             // A custom whose day has come is asked as the council's question (CalendarCustoms.cs), once nothing hostile is about.
             bool asked = false;
             if (!MapFacts.ThreatOn(map)) Safe("calendar custom", () => asked = AskCustoms(map, today, year));
@@ -341,7 +349,7 @@ namespace ColonyCouncil
                 int occ = CalendarMath.LastOccurrence(today, year, d.day);
                 if (d.lastYear >= occ) continue;
                 d.lastYear = occ;
-                if (On && !d.Personal && occ > d.sinceYear)
+                if (On && !d.Personal)
                     Tell.Minor(NewsKind.Colony, Importance.Notable, HomeMap, "CC_Cal_Missed".Translate(d.label.CapitalizeFirst()).Resolve(), null, MessageTypeDefOf.NeutralEvent);
             }
         }
@@ -373,8 +381,17 @@ namespace ColonyCouncil
             return map;
         }
 
-        /// <summary>One of the colony's own people, alive, with an inner life (not a slave, prisoner or lodger).</summary>
-        public static bool Ours(Pawn p) => People.StillOurs(p) && People.HasInnerLife(p) && !p.IsSlave && !p.IsQuestLodger();
+        /// <summary>One of the colony's own people, alive, with an inner life (not a slave, prisoner or lodger, nor one who never came).</summary>
+        public static bool Ours(Pawn p) => People.StillOurs(p) && People.HasInnerLife(p) && !p.IsSlave && !p.IsQuestLodger() && !NeverCame(p);
+
+        /// <summary>
+        /// One of the colony's faction who never spent an hour with it: those left behind when the colony set out (the game
+        /// keeps the starting people not chosen as the player's own, in the world), off every map and caravan with nothing on
+        /// their record of time as a colonist. Never "away" from a home they never had (no homecoming, no day kept for them).
+        /// </summary>
+        public static bool NeverCame(Pawn p) =>
+            p != null && !p.Spawned && RimWorld.Planet.CaravanUtility.GetCaravan(p) == null && !(p.ParentHolder is Building)
+            && CalendarMath.NeverWithColony(p.records?.GetValue(RecordDefOf.TimeAsColonistOrColonyAnimal) ?? 0f);
 
         /// <summary>The colony's people at home on this map, who can take part in a day.</summary>
         public static List<Pawn> AtHome(Map map) =>
@@ -820,20 +837,24 @@ namespace ColonyCouncil
             var living = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists
                 .Where(o => o != dead && People.HasInnerLife(o) && !o.DevelopmentalStage.Baby() && o.relations != null && !o.IsQuestLodger() && Belongs(o)).Distinct().ToList();
             int loved = 0;
-            bool family = false;
+            bool close = false;
             var knew = new List<string>();
             var kinIds = new List<string>();
             foreach (var o in living)
             {
                 var rels = o.GetRelations(dead).ToList();
-                bool kin = rels.Any(r => r.familyByBloodRelation || FamilyMath.ByMarriage(r.defName) || r == PawnRelationDefOf.Spouse || r == PawnRelationDefOf.Lover || r == PawnRelationDefOf.Fiance);
+                bool partner = rels.Any(r => r == PawnRelationDefOf.Spouse || r == PawnRelationDefOf.Lover || r == PawnRelationDefOf.Fiance);
+                bool blood = rels.Any(r => r.familyByBloodRelation);
                 int opinion = o.relations.OpinionOf(dead);
                 float warmth = comp?.social?.Warmth(o, dead) ?? 0f;
                 if (rels.Count > 0 || opinion >= 15 || warmth >= 25f) knew.Add(o.ThingID);
-                if (kin || opinion >= 40 || warmth >= 50f) loved++;
-                if (kin)
+                // How close they were, as the colony counts it for what the dead leave (a partner, a relative by blood one part
+                // among the others; CLAUDE.md, "The colony is the family"): loved, and among those closest to them.
+                float closeness = FamilyLifeMath.Closeness(opinion, warmth, partner, blood);
+                if (CalendarMath.Loved(closeness)) loved++;
+                if (CalendarMath.Closest(closeness))
                 {
-                    family = true;
+                    close = true;
                     kinIds.Add(o.ThingID);
                 }
             }
@@ -845,7 +866,7 @@ namespace ColonyCouncil
             var d = Dated(new CalendarDay
             {
                 id = "death|" + dead.ThingID, kind = CalendarKind.Death, way = DayWay.Remembrance, pawnId = dead.ThingID, pawnName = dead.LabelShort,
-                knew = knew, kin = kinIds, weight = CalendarMath.DeathWeight(loved, years, family)
+                knew = knew, kin = kinIds, weight = CalendarMath.DeathWeight(loved, years, close)
             }, Mathf.Max(0, tick), map, today, year, now);
             return TryAdd(d, false);
         }
