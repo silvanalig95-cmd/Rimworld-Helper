@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 11 (docs/content-round-11-council.md, R11C-E1 to R11C-E8): eight more events on the map, told from data
+    (HappeningWorker_R11C, a HappeningWorker_Setting that also reads the colony and its land: Source/ColonyCouncil/
+    Happenings/Round11Events.cs), each a trade-off the game keeps: a dead wild animal near the colony (butcher it or drag it
+    off), a prisoner with a bargain (let them go for what their band hid, or look without them), ripe wild healing herbs
+    (pick them all, or sow a bed at home and leave half to seed), the wet in the wooden walls after a warm wet spell (mend
+    them, or the worst in stone), a mild day in winter (the builders out, or a hunt), fertile eggs where they could hatch
+    (keep them to hatch, or sell them), the stores full (a new store, or a clear-out of the tattered clothes) and a weapon
+    carried worn thin (a new one made, or a spare taken up). Each card has the tribal, medieval, industrial and spacer forms and
+    one for any colony, and the lands and hours that fit. Nobody is hurt by the event's own doing (a hunted animal may turn as
+    in any hunt, named under the answer). No god is named and no line counts down. Plain words (event cards).
+  -->
+
+  <!-- ===================== R11C-E1. The carcass ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11C_Carcass</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a carcass near the colony</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R11C</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Nature</group>
+        <answerDays>0.4</answerDays>
+        <colonist>
+          <bestAt>Shooting</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>A carcass near the colony</li>
+          <li>A dead {BEAST}</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef} found a dead {BEAST} lying out past the colony's buildings. Something brought it down, or it died where it stood. The meat is still good, and the butcher could have it. Left where it is, it will bring scavengers close to the colony.</li>
+          <li>[rotting] There is a dead {BEAST} lying out past the colony's buildings, and it has started to smell. {A_nameDef} says it should be dragged well away before every scavenger on the land comes to it.</li>
+          <li>[jungle] In this heat the dead {BEAST} {A_nameDef} found near the colony will not keep long. The butcher could have it today. Otherwise it should be dragged away before the flies and the scavengers come.</li>
+          <li>[dawn] {A_nameDef} found a dead {BEAST} near the colony at first light. Whatever killed it did not stay to eat. The butcher could have it, or it could be dragged off before the scavengers find it.</li>
+          <li>[tribal] {A_nameDef} came across a dead {BEAST} near the camp. The old people would not waste meat the land gives them, but they would not leave a carcass by their fire either.</li>
+          <li>[medieval] A dead {BEAST} lies in the open not far from the colony, and {A_nameDef} found it. It could go to the butcher's block, or be dragged off before it draws every carrion bird and wolf in the district.</li>
+          <li>[industrial] {A_nameDef} reports a {BEAST} carcass near the colony, recently dead. It can be butchered, or hauled away from the buildings before scavengers come.</li>
+          <li>[spacer] There is a {BEAST} carcass near the colony. {A_nameDef} says it can be processed for meat and leather, or moved away before it draws predators.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Butcher it</label>
+            <outcome>The {BEAST} goes to the butcher's, first in line.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CButcher" />
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Drag it out past the fields</label>
+            <outcome>{A_nameDef} drags the {BEAST} well out past the colony's ground, for the scavengers to have out there.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CDragOut" />
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Leave it where it lies</label>
+            <outcome>The {BEAST} is left where it lies.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R11CSetting">
+        <need>carcass</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11C-E2. The prisoner's bargain ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11C_Bargain</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a prisoner's bargain</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R11C</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>finds</li></leans>
+        <group>Challenge</group>
+        <answerDays>0.8</answerDays>
+        <colonist>
+          <bestAt>Social</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>A prisoner's bargain</li>
+          <li>What {X_nameDef} knows</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, held in the colony's cell, has offered a bargain through {A_nameDef}: let {X_objective} go, and {X_pronoun} will say where {X_possessive} band hid what they took on the way here. {A_nameDef} thinks it may be true. {B_nameDef} says it may be a lie to get out.</li>
+          <li>[tribal] {X_nameDef} has sat quiet in the colony's pen for days. Today {X_pronoun} told {A_nameDef} that {X_possessive} band buried goods out on the land, and that {X_pronoun} will tell where in return for {X_possessive} freedom. {B_nameDef} does not trust a word of it.</li>
+          <li>[medieval] The prisoner {X_nameDef} has asked to speak with {A_nameDef}, and offers this: {X_possessive} liberty, for the place where {X_possessive} company hid its plunder. {B_nameDef} says a captive will promise anything.</li>
+          <li>[industrial] {X_nameDef} wants to make a deal: release, in exchange for the location of a cache {X_possessive} crew left on the colony's land. {A_nameDef} thinks it could be real. {B_nameDef} thinks it is a trick.</li>
+          <li>[spacer] {X_nameDef} has offered {A_nameDef} the location of a cache {X_possessive} group hid nearby, in exchange for release. {B_nameDef} doubts the cache exists.</li>
+          <li>[evening] At supper {A_nameDef} took {X_nameDef} a bowl, and {X_nameDef} made an offer: let {X_objective} go, and {X_pronoun} will say where {X_possessive} band hid their goods. {B_nameDef} says it sounds like the kind of thing people say in cells.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Let {X_objective} go, and go and look</label>
+            <outcome>{X_nameDef} walks free, and {A_nameDef} and {B_nameDef} go out to the place {X_pronoun} named. The goods are there.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CRelease" />
+              <li Class="ColonyCouncil.DilemmaEffect_R11CCache" />
+            </effects>
+            <riskChance>0.25</riskChance>
+            <riskReplaces>true</riskReplaces>
+            <riskOutcome>{X_nameDef} walks free, and {A_nameDef} and {B_nameDef} go out to the place {X_pronoun} named. There is nothing there.</riskOutcome>
+            <riskEffects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CRelease" />
+              <li Class="ColonyCouncil.DilemmaEffect_R11CCache"><found>false</found></li>
+            </riskEffects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>Keep {X_objective}, and look anyway</label>
+            <outcome>{A_nameDef} and {B_nameDef} go out to where the band was seen, without {X_nameDef}'s help, and find part of what was hidden.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CCache"><share>0.55</share></li>
+            </effects>
+            <riskChance>0.55</riskChance>
+            <riskReplaces>true</riskReplaces>
+            <riskOutcome>{A_nameDef} and {B_nameDef} go out to where the band was seen, without {X_nameDef}'s help, and find nothing.</riskOutcome>
+            <riskEffects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CCache"><found>false</found></li>
+            </riskEffects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>No bargain</label>
+            <outcome>The council said {X_nameDef} stays where {X_pronoun} is.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R11CSetting">
+        <need>bargain</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11C-E3. Wild healroot ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11C_WildHerbs</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>wild healing herbs</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R11C</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>finds</li></leans>
+        <group>Nature</group>
+        <answerDays>0.8</answerDays>
+        <colonist>
+          <bestAt>Medicine</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Plants</bestAt>
+        </second>
+        <titles>
+          <li>Wild {BEAST}</li>
+          <li>Healing herbs by the colony</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef} has found {BEAST} growing wild near the colony, {COUNT} plants of it, ripe. It can all be picked for the colony's medicine now. {B_nameDef} would leave half of it to seed and take a few roots home to start a bed of the colony's own.</li>
+          <li>[jungle] Under the trees past the colony, {A_nameDef} found {BEAST} growing wild in the damp shade, {COUNT} plants of it, ready to pick. {B_nameDef} wants to leave half to seed and start a bed at home.</li>
+          <li>[forest] In a clearing in the woods {A_nameDef} found {COUNT} plants of {BEAST}, ripe. Pick it all, or take a few roots home and leave the rest to seed, says {B_nameDef}.</li>
+          <li>[tribal] {A_nameDef} found wild {BEAST} near the camp, ripe and ready, {COUNT} plants of it. The healers' way is to take what is needed and leave the rest to grow. {B_nameDef} wants to take a few roots home for a bed of the colony's own.</li>
+          <li>[medieval] {A_nameDef} has found a stand of {BEAST} growing wild, {COUNT} plants, ready for gathering. Gather it all for the colony's medicine, {A_nameDef} says, or take some roots for an herb garden and leave the rest, says {B_nameDef}.</li>
+          <li>[industrial] {A_nameDef} found {COUNT} wild {BEAST} plants near the colony, ready to harvest. Picking them all would add to the medical supplies. {B_nameDef} suggests leaving some and starting a cultivated bed.</li>
+          <li>[spacer] {COUNT} wild {BEAST} plants near the colony are ready to harvest. {A_nameDef} wants the medicine now. {B_nameDef} wants to grow it.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Pick it all</label>
+            <outcome>The wild {BEAST} near the colony is marked for picking.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CMarkHerbs" />
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Medicine</skill><xp>80</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>A bed at home, and half left to seed</label>
+            <outcome>{B_nameDef} plants a small bed of the herb by the fields, and half the wild plants are marked for picking; the rest are left to seed.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CHerbBed" />
+              <li Class="ColonyCouncil.DilemmaEffect_R11CMarkHerbs"><share>0.5</share></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Leave it to grow</label>
+            <outcome>The {BEAST} is left to grow wild.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R11CSetting">
+        <need>healroot</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11C-E4. Rot in the timbers ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11C_TimberRot</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>rot in the timbers</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R11C</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.8</answerDays>
+        <colonist>
+          <bestAt>Construction</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>Rot in the timbers</li>
+          <li>The wet in the walls</li>
+        </titles>
+        <texts>
+          <li>It has rained for days on end, warm rain that never lets anything dry. {A_nameDef} went round the colony's wooden walls and doors and found {COUNT} of them gone soft where the wet got in. They can be mended now, or the worst of them rebuilt in stone.</li>
+          <li>[jungle] The jungle rain has soaked into everything. {A_nameDef} found {COUNT} of the colony's wooden walls and doors spongy with rot along the bottom. {B_nameDef} says they should be mended before they give way; {A_nameDef} would rebuild the worst in stone.</li>
+          <li>[swamp] The marsh air and the rain have got into the colony's timber. {A_nameDef} pushed a thumb into a wall post this morning, and {COUNT} walls and doors are as soft. They can be mended, or the worst redone in stone.</li>
+          <li>[tribal] The warm rains have rotted the foot of the lodge's timbers, {COUNT} of them gone soft. {A_nameDef} says they must be mended, or the worst replaced with stone, which does not rot.</li>
+          <li>[medieval] {A_nameDef} reports that the wet has got into the colony's timber: {COUNT} walls and doors are soft at the base. They may be mended with new wood, or the worst rebuilt in stone.</li>
+          <li>[industrial] {A_nameDef} inspected the colony's wooden structures after the rain and found {COUNT} with water damage and early rot. Repair them now, or replace the worst with stone.</li>
+          <li>[spacer] {A_nameDef} reports moisture damage to {COUNT} of the colony's wooden walls and doors after the wet spell. Repair, or replace the worst with stone.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Mend them now</label>
+            <outcome>{A_nameDef} and another go round the soft timbers and mend them.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>mending the rot</label><target>Colony</target><tasks><li>Repair</li></tasks><count>2</count><hours>7~18</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>150</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>The worst of them in stone</label>
+            <outcome>The worst of the soft walls are marked to be rebuilt in stone.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CStoneWalls"><worn>true</worn><max>6</max></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>100</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Wait for the dry weather</label>
+            <outcome>The soft timbers are left until the weather dries.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R11CSetting">
+        <need>rot</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11C-E5. A mild day in winter ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11C_MildDay</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a mild day in winter</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R11C</workerClass>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <seasons>
+          <li>Winter</li>
+        </seasons>
+        <answerDays>0.2</answerDays>
+        <colonist>
+          <bestAt>Construction</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Shooting</bestAt>
+        </second>
+        <titles>
+          <li>A mild day</li>
+          <li>A break in the cold</li>
+        </titles>
+        <texts>
+          <li>After a run of frosty nights the air has turned mild, and the snow is dripping off the roofs. {A_nameDef} says a day like this is worth a week of frozen ones for building and mending. {B_nameDef} says the game will be moving, and the hunters should go out.</li>
+          <li>[tundra] The cold has eased for the first time in weeks and the air is almost soft. {A_nameDef} wants every builder out while it lasts. {B_nameDef} says the herds will be out grazing in it, and the hunters should be after them.</li>
+          <li>[boreal] A thaw wind has come through the pines and the snow is sliding off the branches. {A_nameDef} wants the building done while the ground can be worked. {B_nameDef} would take the hunters out instead.</li>
+          <li>[tribal] The cold has let go for a day. {A_nameDef} says the shelters should be mended while hands can feel the work. {B_nameDef} says the beasts will be out, and the hunters should be too.</li>
+          <li>[medieval] A mild day has come in the depth of winter. {A_nameDef} would have the masons and carpenters at work while it lasts. {B_nameDef} would have the hunters out in the woods.</li>
+          <li>[industrial] The temperature is above freezing for the first time in days. {A_nameDef} wants the construction crew outside while it holds. {B_nameDef} says it is a good day to hunt.</li>
+          <li>[spacer] A temporary warm spell has arrived. {A_nameDef} suggests catching up on outdoor construction. {B_nameDef} suggests a hunting run.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>The builders out while it lasts</label>
+            <outcome>{A_nameDef} and the builders go out to do the building and mending the cold held up.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the mild day's building</label><target>Colony</target><tasks><li>Build</li><li>Repair</li><li>Roof</li></tasks><count>4</count><hours>9~17</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>150</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>A hunt while the game is moving</label>
+            <outcome>{B_nameDef} takes the hunters out after the game while the cold holds off.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_HuntParty"><label>the mild day's hunt</label><who>B</who><count>2</count><animals>2</animals><hours>9~17</hours></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Shooting</skill><xp>300</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Work as usual</label>
+            <outcome>The colony goes about its usual winter work.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R11CSetting">
+        <need>mildday</need>
+        <hourFrom>9</hourFrom>
+        <hourTo>14</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11C-E6. The hens are sitting ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11C_Hens</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>eggs that could hatch</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R11C</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Nature</group>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Animals</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Cooking</bestAt>
+        </second>
+        <titles>
+          <li>Eggs that could hatch</li>
+          <li>The {BEAST} eggs</li>
+        </titles>
+        <texts>
+          <li>There are {COUNT} fertile eggs of the colony's {TALE} lying where it is warm enough for them to hatch. {A_nameDef} wants them left to hatch, for more birds. {B_nameDef} says they belong in the kitchen. {FACTION} have asked before whether the colony had eggs to sell.</li>
+          <li>[tribal] The {TALE} have laid {COUNT} fertile eggs, and they lie where they would hatch if left. {A_nameDef} says more birds is more eggs to come. {B_nameDef} says eggs now feed people now. {FACTION} would trade for them too.</li>
+          <li>[medieval] {COUNT} good eggs of the {TALE}, fertile, lie warm in the stores. {A_nameDef} would set them to hatch; {B_nameDef} wants them for the kitchen; and {FACTION} have offered a fair price for such eggs before.</li>
+          <li>[industrial] {COUNT} fertilized {BEAST} eggs are in the stores at a temperature where they will hatch. {A_nameDef} wants to grow the flock. {B_nameDef} wants them for cooking. {FACTION} would buy them.</li>
+          <li>[spacer] There are {COUNT} viable {BEAST} eggs in the stores. {A_nameDef} suggests letting them hatch to expand the flock. {B_nameDef} suggests cooking them. {FACTION} would buy them.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Keep them to hatch</label>
+            <outcome>The eggs are set aside where they lie, out of the cooks' reach, to hatch.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CKeepEggs" />
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>100</xp></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Sell them to {FACTION}</label>
+            <outcome>The eggs go to {FACTION}, whose people will come for them and pay.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CSellEggs" />
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>To the kitchen</label>
+            <outcome>The eggs go to the kitchen with the rest.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <neighbor>true</neighbor>
+      </li>
+      <li Class="ColonyCouncil.R11CSetting">
+        <need>hens</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11C-E7. The stores are full ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11C_StoresFull</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the stores are full</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R11C</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.8</answerDays>
+        <colonist>
+          <bestAt>Construction</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Crafting</bestAt>
+        </second>
+        <titles>
+          <li>The stores are full</li>
+          <li>No room in the stores</li>
+        </titles>
+        <texts>
+          <li>Every corner of the colony's stores is taken, and {COUNT} lots of things lie about the colony with nowhere to go. {A_nameDef} wants a new store marked out. {B_nameDef} says a good part of what is in there is worn-out clothing that should be burned.</li>
+          <li>[tribal] The stores are piled to the roof and {COUNT} bundles lie in the open. {A_nameDef} wants more room made. {B_nameDef} says half of it is rags nobody will wear again, fit only for the fire.</li>
+          <li>[medieval] The storehouse is full to the door, and {COUNT} lots lie about the yard. {A_nameDef} would set aside a new store. {B_nameDef} says the rags and ruined clothing should go on the fire first.</li>
+          <li>[industrial] Storage is full, and {COUNT} items are lying around with nowhere to go. {A_nameDef} wants a new storage area. {B_nameDef} says the worn-out clothing should be burned to make space.</li>
+          <li>[spacer] Storage capacity is exhausted, with {COUNT} items outside storage. {A_nameDef} proposes a new storage zone. {B_nameDef} proposes disposing of the damaged clothing.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>A new store</label>
+            <outcome>A new store is marked out, and the haulers bring in what was lying about.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CNewStore" />
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>A clear-out of the rags</label>
+            <outcome>The worn-out clothes in the stores are set to be burned, to make room.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CClearOut" />
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Let it lie</label>
+            <outcome>The things are left where they lie.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R11CSetting">
+        <need>full</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R11C-E8. The blade worn thin ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11C_WornWeapon</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a weapon worn thin</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R11C</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>arms</li></leans>
+        <group>Nature</group>
+        <answerDays>0.8</answerDays>
+        <second>
+          <adult>true</adult>
+          <bestAt>Crafting</bestAt>
+        </second>
+        <titles>
+          <li>A weapon worn thin</li>
+          <li>{A_nameDef}'s {BEAST}</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef}'s {BEAST} is worn thin, nicked and cracked from hard use. {B_nameDef} could make a new one at the bench. There may be a sound spare in the stores that {A_nameDef} could take up instead.</li>
+          <li>[melee] The edge of {A_nameDef}'s {BEAST} is chipped and the grip is coming loose. {B_nameDef} says a new one could be made. {A_nameDef} wonders whether there is something better in the stores.</li>
+          <li>[ranged] {A_nameDef}'s {BEAST} is worn and no longer fires true. {B_nameDef} could make a new one, or {A_nameDef} could take a spare from the stores.</li>
+          <li>[tribal] {A_nameDef}'s {BEAST} is worn and cracked. The camp's maker, {B_nameDef}, could make a new one, or {A_nameDef} could take one from the spares.</li>
+          <li>[medieval] {A_nameDef}'s {BEAST} is battered and will not last another fight. {B_nameDef} offers to make a new one, or the armoury may hold a spare.</li>
+          <li>[industrial] {A_nameDef}'s {BEAST} is in poor condition. {B_nameDef} could fabricate a replacement, or there may be a usable spare in storage.</li>
+          <li>[spacer] {A_nameDef}'s {BEAST} is badly worn. {B_nameDef} could produce a replacement, or a spare could be issued from storage.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>A new one made</label>
+            <outcome>{B_nameDef} is to make a new {BEAST} at the bench, first in line.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CNewBlade" />
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Crafting</skill><xp>100</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>A spare from the stores</label>
+            <outcome>{A_nameDef} goes to the stores and takes up a sound spare in place of the worn {BEAST}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CSpareBlade" />
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Carry it as it is</label>
+            <outcome>{A_nameDef} keeps the worn {BEAST} for now.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R11CSetting">
+        <need>worn</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

@@ -702,3 +702,10 @@ Rimfolk_WS_FrostFair [end:thaw] told after, far away
 Rimfolk_R10Q_DeserterSearchers [option 0] done by the part's own code: the deserter walks off with the searchers and the officer pays where they stand (HappeningWorker_R10QDeserterHide.Answered, R10QDeserterRules.Take)
 Rimfolk_R10Q_DeserterSearchers [option 1] done by the part's own code: the searchers walk round the colony for a few hours, then leave with or without the deserter (HappeningWorker_R10QDeserterHide.Answered, Answer)
 Rimfolk_Storyline_R10QDeserterOath [option 0] done by the part's own code: the deserter walks in to the gate and joins the colony (HappeningWorker_R10QDeserterOath, Arrivals.Join)
+
+# Defs/DilemmaDefs/Rimfolk_Round11_Council.xml
+Rimfolk_DlmR11C_CoolNeighbours [option 2] refusal: no gift is sent, nothing set going
+Rimfolk_DlmR11C_Paths [option 2] refusal: the track stays as it is, nothing set going
+
+# Defs/IncidentDefs/Rimfolk_Round11_Events.xml
+Rimfolk_Evt_R11C_WornWeapon [option 2] refusal: the colonist keeps the weapon they carry, nothing set going
