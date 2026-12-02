@@ -64,6 +64,7 @@
     <Compile Include="../../Source/ColonyCouncil/Gods/GodNearMath.cs" Link="Linked/GodNearMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/GodHandsMath.cs" Link="Linked/GodHandsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/OnMap/GodsOnMapMath.cs" Link="Linked/GodsOnMapMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Gods/GodWillMath.cs" Link="Linked/GodWillMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/World/GodWorldMath.cs" Link="Linked/GodWorldMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/Worship/WorshipMath.cs" Link="Linked/WorshipMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/Presence/GodPresenceMath.cs" Link="Linked/GodPresenceMath.cs" />

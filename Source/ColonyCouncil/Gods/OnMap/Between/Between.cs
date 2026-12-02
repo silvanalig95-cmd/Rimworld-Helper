@@ -267,7 +267,7 @@ namespace ColonyCouncil
             if (b == null || g == null) return false;
             if (OwnHappenings.forced == h) return true;
             if (!OwnHappenings.Acts(g, map)) return false;
-            return Rand.Chance(OwnHappeningsMath.FollowChance(h, OwnHappenings.DaysSince(b, h, Now), chance, GodNear.Of(g, map)) * GodTouch.Turn(g, map));
+            return Rand.Chance(GodWill.Chance(g, map, OwnHappeningsMath.FollowChance(h, OwnHappenings.DaysSince(b, h, Now), chance, GodNear.Of(g, map)) * GodTouch.Turn(g, map)));
         }
 
         // ================= Who =================

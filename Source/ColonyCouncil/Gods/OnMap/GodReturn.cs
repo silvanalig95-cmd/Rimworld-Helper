@@ -58,7 +58,7 @@ namespace ColonyCouncil
             var day = DayDeed(map, now);
             var byWorld = seat && GodWorld.On ? GodsOnMapMath.WorldTrigger(kind, cruel) : GodPaceMath.Trigger.None;
             var t = day.trigger >= byWorld ? day.trigger : byWorld;
-            if (!GodsOnMapMath.Returns(GodOmens.MoonTonight, GodPace.DaysSince(b.lastReturn, now), t, Rand.Value)) return false;
+            if (!GodsOnMapMath.Returns(GodOmens.MoonTonight, GodPace.DaysSince(b.lastReturn, now), t, Rand.Value, GodWill.Of(moon, map))) return false;
             if (day.trigger != GodPaceMath.Trigger.None && day.trigger >= byWorld && Return(b, moon, map, now, day, GodsOnMapMath.NightReturn.None)) return true;
             if (byWorld == GodPaceMath.Trigger.None || !GodHealth.Mirror(map, kind, cruel)) return false;
             b.lastReturn = now;

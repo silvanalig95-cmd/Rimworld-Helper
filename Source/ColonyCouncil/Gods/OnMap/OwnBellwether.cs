@@ -448,7 +448,7 @@ namespace ColonyCouncil
             int now = Now;
             if (b == null || g == null || !OwnHappenings.Acts(g, map)) return;
             if (OwnHappenings.forced != OwnHappening.BellwetherLast
-                && (!OwnHappeningsMath.Free(OwnHappening.BellwetherLast, OwnHappenings.DaysSince(b, OwnHappening.BellwetherLast, now)) || !Rand.Chance(OwnHappeningsMath.LastChance)))
+                && (!OwnHappeningsMath.Free(OwnHappening.BellwetherLast, OwnHappenings.DaysSince(b, OwnHappening.BellwetherLast, now)) || !GodWill.Roll(g, map, OwnHappeningsMath.LastChance)))
                 return;
             b.passedMap = map;
             b.passedAt = now;

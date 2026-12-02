@@ -255,8 +255,8 @@ namespace ColonyCouncil
         /// </summary>
         public const float GuestInHerSeasonADay = 0.03f;
 
-        public static bool GuestInHerSeason(int daysSinceStranger, bool strangerCan, float roll) =>
-            strangerCan && daysSinceStranger >= StrangerGapDays && roll < GuestInHerSeasonADay;
+        public static bool GuestInHerSeason(int daysSinceStranger, bool strangerCan, float roll, float will = 1f) =>
+            strangerCan && daysSinceStranger >= StrangerGapDays && roll < GodWillMath.Chance(GuestInHerSeasonADay, will);
 
         /// <summary>Once the gaps are past, the chance a day that a god sets out (about one in thirty days).</summary>
         public const float DailyChance = 0.033f;
@@ -266,13 +266,14 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Whether a god sets out for the colony today, and as what: after the colony's first days, the gaps past, and the
-        /// day's roll (<paramref name="roll"/> in [0, 1)) under <see cref="DailyChance"/>: never sure on any day. A stranger needs a people at peace to come from (<paramref name="strangerCan"/>),
+        /// day's roll (<paramref name="roll"/> in [0, 1)) under <see cref="DailyChance"/> times the will of the god who most
+        /// wants to come (<paramref name="will"/>, GodWillMath): never sure on any day. A stranger needs a people at peace to come from (<paramref name="strangerCan"/>),
         /// an animal a god whose look walks as one that can live here (<paramref name="animalCan"/>); when both may come, the
         /// one longest gone (the stranger on a tie), decided by <paramref name="pick"/> in [0, 1) when they are as long gone.
         /// </summary>
-        public static ComingKind Due(int day, int daysSinceAny, int daysSinceStranger, int daysSinceAnimal, bool strangerCan, bool animalCan, float roll, float pick)
+        public static ComingKind Due(int day, int daysSinceAny, int daysSinceStranger, int daysSinceAnimal, bool strangerCan, bool animalCan, float roll, float pick, float will = 1f)
         {
-            if (day < EarliestDay || daysSinceAny < AnyGapDays || float.IsNaN(roll) || roll >= DailyChance) return ComingKind.None;
+            if (day < EarliestDay || daysSinceAny < AnyGapDays || float.IsNaN(roll) || roll >= GodWillMath.Chance(DailyChance, will)) return ComingKind.None;
             bool s = strangerCan && daysSinceStranger >= StrangerGapDays;
             bool a = animalCan && daysSinceAnimal >= AnimalGapDays;
             if (s && a)
@@ -767,11 +768,12 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A god that can rise (its shape's rises) rises today: after its long gap, on the day's roll, a little likelier the
-        /// nearer it is drawn (<paramref name="nearness"/>: Murmur in a long drought), never sure.
+        /// nearer it is drawn (<paramref name="nearness"/>: Murmur in a long drought) and the more it wants to (<paramref name="will"/>,
+        /// GodWillMath), never sure.
         /// </summary>
-        public static bool RisingDue(int day, int daysSinceAny, int daysSinceRising, bool can, float roll, float nearness = 0f) =>
+        public static bool RisingDue(int day, int daysSinceAny, int daysSinceRising, bool can, float roll, float nearness = 0f, float will = 1f) =>
             can && day >= EarliestDay * 3 && daysSinceAny >= AnyGapDays && daysSinceRising >= RisingGapDays && !float.IsNaN(roll)
-            && roll < RisingChance * (1f + RisingNearFactor * GodNearMath.Strength(nearness));
+            && roll < GodWillMath.Chance(RisingChance * (1f + RisingNearFactor * GodNearMath.Strength(nearness)), will);
 
         /// <summary>A god drawn as near as it comes rises this many times more readily (on top of once).</summary>
         public const float RisingNearFactor = 1.5f;
@@ -924,7 +926,8 @@ namespace ColonyCouncil
         public static float ReturnTonight(MoonFace face, int daysSince, GodPaceMath.Trigger t) =>
             ReturnNight(face) * GodPaceMath.Weight(t) * GodPaceMath.Ramp(daysSince, ReturnGapDays, ReturnRampDays);
 
-        public static bool Returns(MoonFace face, int daysSince, GodPaceMath.Trigger t, float roll) => !float.IsNaN(roll) && roll < ReturnTonight(face, daysSince, t);
+        public static bool Returns(MoonFace face, int daysSince, GodPaceMath.Trigger t, float roll, float will = 1f) =>
+            !float.IsNaN(roll) && roll < GodWillMath.Chance(ReturnTonight(face, daysSince, t), will);
 
         /// <summary>The order a kindness and a cruelty come back in when the same one comes back to the same person again: each time the next.</summary>
         public static readonly NightReturn[] KindSteps = { NightReturn.Found, NightReturn.GoodDream, NightReturn.Healed };

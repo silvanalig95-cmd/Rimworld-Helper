@@ -54,7 +54,7 @@
     <weather>false</weather>
     <omens><li>Shadow</li><li>Steam</li><li>Rumble</li></omens>
     <lineTag>smoulder</lineTag>
-    <nearWhen><li>DeepMine</li><li>Heat</li></nearWhen>
+    <nearWhen><li>DeepMine</li><li>Heat</li><li>Fire</li></nearWhen>
     <trueForm>True_Dragon</trueForm>
     <trueLook>Rimfolk_GodLook_Smoulder</trueLook>
   </ColonyCouncil.GodShapeDef>

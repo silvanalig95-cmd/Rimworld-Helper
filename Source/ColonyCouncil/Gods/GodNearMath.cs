@@ -43,7 +43,9 @@ namespace ColonyCouncil
         /// <summary>Someone of the colony dying or breaking, or the stores empty (Undertow).</summary>
         Desperate,
         /// <summary>People high or drunk, a party under way (Revel).</summary>
-        Revelry
+        Revelry,
+        /// <summary>Fire loose on the land, a building or the grass burning (Smoulder).</summary>
+        Fire
     }
 
     /// <summary>

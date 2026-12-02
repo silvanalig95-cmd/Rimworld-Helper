@@ -113,6 +113,42 @@ namespace ColonyCouncil
             Find.WindowStack.Add(new FloatMenu(options));
         }
 
+        [DebugAction("Rimfolk", "Gods: how much each god wants to act here (log)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugWill()
+        {
+            if (!Ready()) return;
+            Log.Message("[Rimfolk] How much each god wants to act at " + Homes.Name(Find.CurrentMap) + " (times its chance; " + GodWillMath.Base.ToString("0.0") + " with no reason, "
+                        + GodWillMath.Most.ToString("0.0") + " with every reason):\n" + GodWill.Report(Find.CurrentMap));
+            Say("listed in the log.");
+        }
+
+        [DebugAction("Rimfolk", "Gods: set how much a god wants to act...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugSetWill()
+        {
+            if (!Ready()) return;
+            var map = Find.CurrentMap;
+            var options = new List<FloatMenuOption>();
+            foreach (var g in Gods.All)
+            {
+                var god = g;
+                options.Add(new FloatMenuOption(Gods.FullName(g) + " (" + GodWill.Of(g, map).ToString("0.00") + ")", () =>
+                {
+                    var levels = new List<FloatMenuOption>();
+                    foreach (float n in new[] { GodWillMath.Most, 1f, GodWillMath.Base, -1f })
+                    {
+                        float to = n;
+                        levels.Add(new FloatMenuOption(to < 0f ? "as the game reads it" : to.ToString("0.0"), () =>
+                        {
+                            GodWill.Force(god, to);
+                            Say(god.name + " wants to act " + GodWill.Of(god, map).ToString("0.00") + " here now (until the game is left).");
+                        }));
+                    }
+                    Find.WindowStack.Add(new FloatMenu(levels));
+                }));
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+
         [DebugAction("Rimfolk", "Gods: the colony knows every god", allowedGameStates = AllowedGameStates.Playing)]
         private static void DebugLearn()
         {

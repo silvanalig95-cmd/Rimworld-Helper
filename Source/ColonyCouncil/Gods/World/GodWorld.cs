@@ -54,10 +54,11 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The scale on the chance of a god's own doing in the world: a little more often the nearer that god is to the colony
-        /// (GodNearMath.WorldFactor); 1 for what is no one god's (a letter, pilgrims, an envoy), and for anything that hurts
-        /// someone (that keeps the game's own rate).
+        /// (GodNearMath.WorldFactor), and as much as it wants to (GodWill: its call, the people's belief, its temper); 1 for
+        /// what is no one god's (a letter, pilgrims, an envoy), and for anything that hurts someone with no god behind it (that
+        /// keeps the game's own rate).
         /// </summary>
-        public static float Factor(God g = null, Map map = null) => g == null ? 1f : GodNearMath.WorldFactor(GodNear.Of(g, map ?? Homes.Seat));
+        public static float Factor(God g = null, Map map = null) => g == null ? 1f : GodNearMath.WorldFactor(GodNear.Of(g, map ?? Homes.Seat)) * GodWill.Of(g, map ?? Homes.Seat);
 
         /// <summary>
         /// <see cref="Factor"/> leaned by the way to play (Story/StoryDirection.cs: Old Powers' world feels watched), for what
