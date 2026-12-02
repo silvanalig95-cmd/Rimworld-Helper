@@ -495,6 +495,18 @@ PLAY = {
     "DilemmaEffect_R8GLamp": "a light set in the room",
     # The lives review (Arcs/LivesReview.cs): friends over the hills, the colonist going over to the people they got on with.
     "LivesReviewEffect_SeeTheirPeople": "visit",
+    # The content round 9, the land and the world (Happenings/Round9World.cs, Dilemmas/DilemmaWorkers_Round9World.cs,
+    # World/Variety/WorldRound9.cs): a newcomer's plants marked for picking or cutting, grazers driven off the fields, the
+    # colony called in off the hills, rock marked for a cold store, young trees planted one each, the scrub on felled ground
+    # marked, a fence marked by the water, and goods carried to the gate by their people.
+    "DilemmaEffect_R9WMarkKind": "plants marked",
+    "DilemmaEffect_R9WDriveOff": "grazers driven off the fields",
+    "DilemmaEffect_R9WCallIn": "the colony called in",
+    "DilemmaEffect_R9WDig": "rock marked for digging",
+    "DilemmaEffect_R9WPlantFelled": "young trees planted",
+    "DilemmaEffect_R9WScrub": "growth marked",
+    "DilemmaEffect_R9WFenceBank": "a fence marked",
+    "WorldEffect_R9WGoods": "goods carried to the gate by their people",
 }
 
 # Words that say people do something together, or go somewhere on the map. Deliberately wide: the list is read by hand.

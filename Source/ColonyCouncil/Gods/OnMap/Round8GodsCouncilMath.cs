@@ -22,7 +22,7 @@ namespace ColonyCouncil
         public static readonly OwnHappening[] Round8Between = { OwnHappening.DucatRepaid, OwnHappening.UndertowHunger, OwnHappening.MogMouser };
 
         /// <summary>A happening is one of the content round 8's.</summary>
-        public static bool IsRound8(OwnHappening h) => h >= FirstRound8;
+        public static bool IsRound8(OwnHappening h) => h >= FirstRound8 && h < FirstRound9;
 
         /// <summary>A happening is one of the content round 8's on the land.</summary>
         public static bool IsRound8Land(OwnHappening h) => Array.IndexOf(Round8Land, h) >= 0;

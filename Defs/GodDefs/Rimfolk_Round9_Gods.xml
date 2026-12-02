@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The content round 9's happenings of the gods (docs/content-round-9-world.md, R9W-G1 to R9W-G6; Source/ColonyCouncil/
+    Gods/OnMap/OwnRound9.cs and Between/BetweenRound9.cs): what people say when they see them. One sentence each, people
+    talking, never a god's name in what is said of the land (their own guess), "doubt" for one who believes little. Joined at
+    startup to the gods' own happenings' pool (Rimfolk_Pool_GodOwnSaid: r9saplings, r9spring, r9straycat; {WHAT} is
+    what they look at) and to the pool of the gods between the colony's people (Rimfolk_Pool_GodBetween_Say:
+    <happening>_<part>, {OTHER} the one spoken to, {NAME} the newborn's name, {BEAST} its kind; "named" lines use {GOD}, the
+    colony's name for the god, only where the colony is sure).
+  -->
+
+  <ColonyCouncil.FlavorExtensionDef>
+    <defName>Rimfolk_PoolExt_GodLand_Round9</defName>
+    <pool>Rimfolk_Pool_GodOwnSaid</pool>
+    <lines>
+      <plain>
+        <!-- R9W-G1: the saplings taken -->
+        <li>[r9saplings] The young {WHAT} we planted have shot up overnight.</li>
+        <li>[r9saplings] Look at the {WHAT} we put in, they're a hand taller than yesterday.</li>
+        <li>[r9saplings] Something has been looking after the trees we planted.</li>
+        <li>[r9saplings,doubt] Young trees grow in spurts, that's all it is.</li>
+        <li>[r9saplings,doubt] We have had sun every morning this week, of course they grew.</li>
+
+        <!-- R9W-G2: the spring on the hillside -->
+        <li>[r9spring] There's water coming up out of the ground {WHAT}, and it hasn't rained in days.</li>
+        <li>[r9spring] A spring has opened up {WHAT} overnight, and the water is clean.</li>
+        <li>[r9spring] In all this dry weather, the ground gave us water.</li>
+        <li>[r9spring,doubt] There was water under there all along and it found a way up.</li>
+        <li>[r9spring,doubt] Springs come and go in the hills, it'll dry up again.</li>
+
+        <!-- R9W-G3: the stray cat on the doorstep -->
+        <li>[r9straycat] There was a cat on the doorstep this morning, and it walked straight in.</li>
+        <li>[r9straycat] That cat sat out the whole frozen night by our door, so it's ours now.</li>
+        <li>[r9straycat] A cat that turns up after a night like that one is a cat you keep.</li>
+        <li>[r9straycat,doubt] It was cold and it smelled the kitchen, that's all.</li>
+        <li>[r9straycat,doubt] Strays always find the warmest door in a cold snap.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorExtensionDef>
+
+  <ColonyCouncil.FlavorExtensionDef>
+    <defName>Rimfolk_PoolExt_GodBetween_Round9</defName>
+    <pool>Rimfolk_Pool_GodBetween_Say</pool>
+    <lines>
+      <plain>
+        <!-- R9W-G4: the rain on the fire -->
+        <li>[cirrusfirerain_rain] Feel that, {OTHER}, it's raining on it.</li>
+        <li>[cirrusfirerain_rain] Where did that rain come from, the sky was clear.</li>
+        <li>[cirrusfirerain_rain] Keep beating, the rain will do the rest now.</li>
+        <li>[cirrusfirerain_rain,named] {GOD} heard us, {OTHER}, look at the sky.</li>
+        <li>[cirrusfirerain_answer] I'm too tired to ask where it came from, I'm just glad of it.</li>
+        <li>[cirrusfirerain_answer] We'd never have held it on our own, {OTHER}.</li>
+        <li>[cirrusfirerain_answer] Stand still a moment and let it soak you, you've earned it.</li>
+
+        <!-- R9W-G5: the newborn named -->
+        <li>[bellwethernaming_name] I think we should call this one {NAME}, {OTHER}.</li>
+        <li>[bellwethernaming_name] Look at the little {BEAST}, it wants a name, how about {NAME}?</li>
+        <li>[bellwethernaming_name] It should have a name before tonight, and I like {NAME}.</li>
+        <li>[bellwethernaming_name,named] A beast born under {GOD}'s eye gets a name on its first day, so {NAME} it is.</li>
+        <li>[bellwethernaming_agree] {NAME} suits it, {OTHER}, let's keep it.</li>
+        <li>[bellwethernaming_agree] Fine, {NAME}, and I'll see it gets fed properly.</li>
+        <li>[bellwethernaming_agree] I'd have picked something else, but {NAME} will do.</li>
+
+        <!-- R9W-G6: the forge at night -->
+        <li>[smoulderforgenight_watch] Mind if I stay and watch you work, {OTHER}?</li>
+        <li>[smoulderforgenight_watch] I couldn't sleep, and the forge was the only light on.</li>
+        <li>[smoulderforgenight_watch] How do you know when the metal is hot enough?</li>
+        <li>[smoulderforgenight_watch,named] They say {GOD} likes a forge that's still going after dark.</li>
+        <li>[smoulderforgenight_show] Stand there and watch the colour of it, that tells you when.</li>
+        <li>[smoulderforgenight_show] Stay if you like, just keep back from the sparks.</li>
+        <li>[smoulderforgenight_show] The work goes better at night, when it's quiet.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorExtensionDef>
+
+</Defs>

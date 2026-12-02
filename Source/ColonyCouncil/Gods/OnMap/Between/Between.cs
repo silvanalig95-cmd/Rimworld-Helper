@@ -195,7 +195,9 @@ namespace ColonyCouncil
             new FaithDare(), new FaithCameThrough(), new FaithSides(), new EnnuBurying(), new FaithLittleShrine(), new FaithTurned(), new PipWake(),
             new FaithTakenOffering(), new FaithBookRead(), new FaithWeddingSign(), new FaithRaiderWord(), new FaithGift(), new FaithBargain(), new FaithLightning(),
             // The content round 8 (docs/content-round-8-gods-council.md, R8G-6 to R8G-8; BetweenRound8.cs).
-            new DucatRepaid(), new UndertowHunger(), new MogMouser()
+            new DucatRepaid(), new UndertowHunger(), new MogMouser(),
+            // The content round 9 (docs/content-round-9-world.md, R9W-G4 to R9W-G6; BetweenRound9.cs).
+            new CirrusFireRain(), new BellwetherNaming(), new SmoulderForgeNight()
         };
 
         public static BetweenKind KindOf(OwnHappening h) => Kinds.FirstOrDefault(k => k.H == h);

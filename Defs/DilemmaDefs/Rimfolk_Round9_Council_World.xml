@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The content round 9's council questions of the land and the world (docs/content-round-9-world.md, R9W-C1 to R9W-C8;
+       Source/ColonyCouncil/Dilemmas/DilemmaWorkers_Round9World.cs): eight, over the lands and times the council had least of
+       (the long dark of the cold lands' winter, the northern forest's wood, a cellar dug into the hills, the beachcomber at
+       first light on the coast, the herd up on the hills as the cold comes, the children and the river) and the living land's
+       record (the ground the colony felled, coming back), and the fall's plenty. Council questions, so the flavour style; each
+       answer plays out on the map. -->
+
+  <!-- ===================== R9W-C1. The long dark ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR9W_LongDark</defName>
+    <label>the long dark</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R9WLongDark</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.3</answerDays>
+    <texts>
+      <li>It is barely past the middle of the afternoon and the sun is already gone behind the land. {A_nameDef} has been sitting by the window watching the dark come down, and says it comes down on the inside too. {B_nameDef} says it's winter in the north, and winter in the north is dark.</li>
+      <li>[land:tundra] Out on the open land the dark comes early and stays late, and the snow gives back only what light the stars give it. {A_nameDef} has stopped going out after dusk at all. {B_nameDef} says {A_pronoun} will feel better for getting used to it.</li>
+      <li>[land:boreal] The pines stand black against a sky that was only light for a few hours. {A_nameDef} has gone quiet these last evenings, and says the forest feels close in the dark. {B_nameDef} says it's the same forest it was at noon.</li>
+      <li>[lowtech] The dark comes at the hour when the stew is only half cooked, and the evenings are long, black and cold. {A_nameDef} says a few more flames would make all the difference. {B_nameDef} says every flame costs wood.</li>
+      <li>[!lowtech] The lamps are on before the afternoon is out, and the dark beyond them is complete. {A_nameDef} says the evenings feel like the whole colony is holding its breath. {B_nameDef} says the dark is only the dark.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Torches by every door through the long nights</label>
+        <outcome>Torches are set by the colony's doors and lit at dusk, and the way from door to door is never dark.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lanterns"><count>6</count><at>doors</at></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>Colony</target><thought>Rimfolk_DlmR9W_LightAtDoors</thought></li>
+        </effects>
+        <ways><mercy>1</mercy></ways>
+      </li>
+      <li>
+        <label>A fire outside this evening, and everyone round it</label>
+        <outcome>A fire is built in the open this evening, and the colony sits round it with the dark at their backs.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Bonfire"><label>a fire against the dark</label><hours>16~21</hours><duration>2~3</duration>
+            <lines>
+              <li>That's better, I can see your faces at least.</li>
+              <li>Throw another log on, it's a long night.</li>
+              <li>In the summer we'll be complaining about the light.</li>
+            </lines>
+          </li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_DlmR9W_FireInDark</thought></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>The dark is part of winter</label>
+        <outcome>The council said the dark is part of winter. {A_nameDef} sat out the evening by the window again.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_DarkUnanswered</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR9W_DarkSteady</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_LightAtDoors</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>light at the doors</label><description>There are torches by the doors now. The walk across the yard at night isn't so black.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_FireInDark</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>a fire against the dark</label><description>We sat round a fire with the dark all round us, and for once it didn't matter.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_DarkUnanswered</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>the long dark</label><description>I told the council the dark was getting to me. They said it's winter.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_DarkSteady</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>kept a steady head</label><description>The council didn't make a fuss over the dark. Winter is winter.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R9W-C2. Which trees for the winter ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR9W_WhichTrees</defName>
+    <label>which trees for the winter</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R9WWhichTrees</workerClass>
+    <weight>1</weight>
+    <cooldownDays>50</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <texts>
+      <li>The woodpile stands at {WORD} logs and the winter will want a great deal more. {A_nameDef} has an axe on {A_possessive} shoulder and an eye on the trees by the walls: close to hand, no long haul. {B_nameDef} has sat under those trees every summer since the colony was built, and says the wood out past the fields will burn just as well.</li>
+      <li>[land:boreal] The northern forest stands all round the colony, and {A_nameDef} says there is no sense walking half a day for trees when the nearest are an arm's length from the wall. {B_nameDef} says the trees by the walls break the wind, and the winter wind here could take the roof off.</li>
+      <li>[land:forest] There are trees enough on this land for a hundred winters. {A_nameDef} only wants the ones by the walls, because they're nearest. {B_nameDef} wants them left standing, and the cutting done out in the wood where nobody will miss them.</li>
+      <li>[sacred] {A_nameDef} wants the trees by the walls down for the winter's wood. {B_nameDef}'s faith holds that a tree is not cut lightly, and the ones by the walls least of all, since they have watched over the colony from the start.</li>
+      <li>[lowtech] The woodpile is low for a winter of cooking fires and the cold that comes with it. {A_nameDef} says the trees by the walls are the quickest wood there is. {B_nameDef} says the quickest wood is not always the wood to take.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>The trees by the walls, while they're close</label>
+        <outcome>The trees standing by the colony's walls are marked for the cutters.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_MarkTrees" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_NearTrees</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR9W_WallTreesLost</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>The wild trees further out</label>
+        <outcome>The wild trees out past the colony's ground are marked for the cutters, and the trees by the walls are left standing.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_MarkTrees"><forWood>true</forWood></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR9W_WallTreesKept</thought></li>
+        </effects>
+        <ways><tradition>1</tradition><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Make do with what is stacked</label>
+        <outcome>The council said the woodpile will have to do. No tree is marked, and the colony will burn carefully.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_WoodWorry</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_NearTrees</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the wood close to hand</label><description>The council let us take the trees by the walls. No long haul this winter.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_WallTreesLost</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>the trees by the walls</label><description>The trees by the walls are coming down for firewood. I'll miss them in the summer.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_WallTreesKept</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>the trees by the walls kept</label><description>The council left the trees by the walls standing. The wood can come from further out.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_WoodWorry</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>a thin woodpile</label><description>The woodpile is too small for the winter coming, and the council won't cut more.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R9W-C3. A cellar in the hill ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR9W_Cellar</defName>
+    <label>a cellar in the hill</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R9WCellar</workerClass>
+    <weight>1</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <texts>
+      <li>The food in the stores is going off in this heat faster than anyone can eat it. {A_nameDef} has been throwing out what turned, and has a plan: the hill behind the colony is solid rock, and rock stays cold. A room dug into it would keep the meat like winter does. {B_nameDef}, who would be doing most of the digging, has asked how big a room.</li>
+      <li>[land:mountains] The mountain stands right against the colony, cold to the touch even in this heat. {A_nameDef} says the colony is a fool to keep its meat in a warm room with that much cold rock next door. {B_nameDef} says digging rock is slow, hard work and wants to know how much.</li>
+      <li>[lowtech] The salt meat sweats and the fruit softens by the day. {A_nameDef} says the old people dug their larders into the hillsides, where the summer never reaches. {B_nameDef} is weighing a pick in {B_possessive} hands and doing sums.</li>
+      <li>[industrial] {A_nameDef} has been through the stores with a thermometer, and doesn't like any of the numbers. The rock face behind the colony would keep food cold without a single cooler running. {B_nameDef} says it's a week with the picks for a proper room.</li>
+      <li>[spacer] The colony could run another cooler, {A_nameDef} says, or it could use the cold rock it is sitting next to. A room cut into the hill would keep the stores cold for nothing. {B_nameDef} wants to know how much rock.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A proper cold room dug into the hill</label>
+        <outcome>The rock behind the colony is marked for the miners, a room's worth of it, to be dug out as a cold store.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R9WDig"><cells>9</cells></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_CellarComing</thought></li>
+        </effects>
+        <ways><toil>2</toil></ways>
+      </li>
+      <li>
+        <label>A niche for the meat, no more</label>
+        <outcome>A small niche in the rock is marked for the miners, enough for the meat that spoils first.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R9WDig"><cells>4</cells></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_CellarComing</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>The stores stay where they are</label>
+        <outcome>The council said the stores stay where they are. {A_nameDef} went back to sorting the spoiled from the good.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_SpoilingStores</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_CellarComing</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>a cellar coming</label><description>We're digging a cold store into the hill. No more throwing out half the meat every summer.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_SpoilingStores</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the food spoiling</label><description>The food is going off in the heat, and I'm the one throwing it out.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R9W-C4. The beachcomber ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR9W_Beachcomb</defName>
+    <label>the beachcomber</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R9WBeachcomb</workerClass>
+    <weight>1</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.15</answerDays>
+    <texts>
+      <li>The tide is out and the sun isn't up yet, and {A_nameDef} is standing at the door with a sack, looking at the shore. Every tide brings something in, {A_pronoun} says, and every tide takes it back if nobody gets there first. {B_nameDef} would go along if the council lets them both go before the work starts.</li>
+      <li>[land:coast] The night's tide left a long line of weed and wood along the sand, and in it there's always something. {A_nameDef} wants to walk the shore before breakfast and see what the sea brought. {B_nameDef} says {B_pronoun} could carry what {A_nameDef} can't.</li>
+      <li>[lowtech] {A_nameDef} has always been the first to the shore after a tide, and comes back with shells, rope, a lost knife, once a whole barrel. {B_nameDef} says the two of them could cover twice the sand.</li>
+      <li>[!lowtech] The shore below the colony gathers everything the coast throws away: crates, cans, a lost boot. {A_nameDef} wants to walk it at first light. {B_nameDef} would come along.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>{A_nameDef} walks the shore at first light</label>
+        <outcome>{A_nameDef} went down to the shore with the sack before the day's work, and came back with whatever the tide had left.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Search"><label>the shore at first light</label><target>A</target><count>1</count><to>Water</to><value>50~100</value><hours>5~9</hours><duration>1.5~2</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_ShoreWalked</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>{A_nameDef} and {B_nameDef} go together</label>
+        <outcome>{A_nameDef} and {B_nameDef} walked the shore together at first light and came back with two sacks.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Search"><label>the shore at first light</label><target>AAndB</target><count>2</count><to>Water</to><value>70~130</value><hours>5~9</hours><duration>1.5~2</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_DlmR9W_ShoreTogether</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>The shore can wait for a day off</label>
+        <outcome>The council said the work comes first. {A_nameDef} put the sack back on its hook.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_ShoreMissed</thought></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_ShoreWalked</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>walked the shore</label><description>I walked the shore before anyone was up. Cold feet, a full sack.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_ShoreTogether</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>the shore together</label><description>We walked the tide line together at first light, and argued over every find.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_ShoreMissed</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>missed the tide</label><description>The tide came in and took whatever it brought, and I was at work.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R9W-C5. The felled ground ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR9W_FelledGround</defName>
+    <label>the felled ground</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R9WFelledGround</workerClass>
+    <weight>1</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <texts>
+      <li>Where the {TREE} stood before the colony cut them, there is grass and scrub now, and the stumps going grey. {A_nameDef} wants young trees put back in, so there is wood there again in time. {B_nameDef} says the ground is half cleared already: clear the rest and the animals have somewhere new to graze.</li>
+      <li>[lowtech] The felled ground has gone to grass and bramble between the stumps. {A_nameDef} says the old way was to put a young tree in for every one taken. {B_nameDef} says the old way was also to eat, and open ground feeds more mouths than a wood.</li>
+      <li>[!lowtech] The patch the colony logged is coming back on its own, slowly, as scrub. {A_nameDef} wants it replanted properly with {TREE}. {B_nameDef} would clear the scrub and use the ground.</li>
+      <li>[land:boreal] On land like this a felled patch takes a lifetime to grow back. {A_nameDef} wants young {TREE} put in to help it. {B_nameDef} says the colony could use the open ground.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Plant young trees on it</label>
+        <outcome>{A_nameDef}, {B_nameDef} and a few others walk out to the felled ground and plant a young {TREE} each.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R9WPlantFelled" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>200</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_TreesPutBack</thought></li>
+        </effects>
+        <ways><tradition>1</tradition><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Clear the scrub for grazing</label>
+        <outcome>The scrub on the felled ground is marked for cutting, to open it up for grazing.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R9WScrub" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Plants</skill><xp>150</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_GroundCleared</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Let the land take it back</label>
+        <outcome>The council left the felled ground to the land. It will come back in its own time, grass and brush first, then young trees.</outcome>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_TreesPutBack</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>trees put back</label><description>We planted young trees where the old ones stood. Somebody will cut them one day, but not us.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_GroundCleared</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the felled ground cleared</label><description>I wanted trees on that ground again. It's going to be grass instead.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R9W-C6. The herd on the hills ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR9W_HerdHigh</defName>
+    <label>the herd on the hills</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R9WHerdHigh</workerClass>
+    <weight>1</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.5</answerDays>
+    <texts>
+      <li>The colony's {WORD} and the rest of the herd, {COUNT} head, are still grazing up on the high ground, and this morning there was white on the tops. {A_nameDef} wants them brought down today, before the cold comes down after them. {B_nameDef} says the grass up there is the best they'll get till spring, and a load of hay carried up would keep them a few days more.</li>
+      <li>[land:mountains] The herd has spread itself across the slopes, and the mountain's first snow is already lying above them. {A_nameDef} wants them down now. {B_nameDef} wants one more week of the high grass, and says hay can be carried up to them.</li>
+      <li>[lowtech] The old herders brought the flocks down when the first snow touched the peaks. It touched them last night. {A_nameDef} wants the {WORD} down today. {B_nameDef} says the old herders also knew a cold snap from a winter.</li>
+      <li>[!lowtech] The herd is scattered over the hills, {COUNT} head, and the forecast is for frost. {A_nameDef} wants them brought down and penned. {B_nameDef} would carry hay up and leave them on the grass a while yet.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Bring them down today</label>
+        <outcome>{A_nameDef} and another go up the hill and bring the herd down to the colony.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the herd brought down off the hills</label><target>Colony</target><tasks><li>Herd</li></tasks><count>2</count><hours>7~16</hours><duration>2~3</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>200</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_HerdDown</thought></li>
+        </effects>
+        <ways><toil>1</toil><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>Hay up to them, and a few days more</label>
+        <outcome>{A_nameDef} carries hay up the hill and sets it down where the herd is grazing.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><what>Hay</what><count>30</count><to>Stranger</to><who>A</who><label>hay up to the herd</label></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR9W_HerdStays</thought></li>
+        </effects>
+        <ways><generosity>1</generosity></ways>
+      </li>
+      <li>
+        <label>They'll come down when they're cold</label>
+        <outcome>The council left the herd on the hills. They will come down by themselves when the cold drives them.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_HerdWorry</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_HerdDown</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the herd brought down</label><description>We brought the herd down off the hills before the snow. They're safe now.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_HerdStays</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>a few more days of grass</label><description>The herd gets a few more days of the high grass, with hay to go with it.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_HerdWorry</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the herd out in the cold</label><description>The herd is still up on the hills with the snow coming down. I keep looking up there.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R9W-C7. The children and the water ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR9W_Swim</defName>
+    <label>the children and the water</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R9WSwim</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.4</answerDays>
+    <texts>
+      <li>It is hot, the water by the colony is shining, and the children have found it. {A_nameDef} says the best thing a child on a river can learn is how to swim, and today is the day for it. {B_nameDef} says the best thing is a fence between the children and the water, and nobody drowns behind a fence.</li>
+      <li>[land:river] The river runs right past the colony, slow on top and quick underneath. {A_nameDef} wants to take the children in and teach them. {B_nameDef} has seen what a river does to a child who thought it was slow, and wants a fence along the bank.</li>
+      <li>[land:coast] The children keep running down to the sea and back, shrieking at the waves. {A_nameDef} wants to take them in properly and teach them to swim. {B_nameDef} wants a fence along the water before anyone gets carried off.</li>
+      <li>[lowtech] Every child of the old people could swim before they could carry a load, {A_nameDef} says. {B_nameDef} says the old people also lost children to the water, and remembers their names.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>{A_nameDef} takes the children into the water</label>
+        <outcome>{A_nameDef} took the children down into the shallows for the afternoon, to float, splash and try a few strokes.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>swimming lessons</label><target>Colony</target><childrenOnly>true</childrenOnly><spots><li>Water</li></spots><hours>11~17</hours><duration>2~3</duration>
+            <lines>
+              <li>Lie back, I've got you, I won't let go.</li>
+              <li>Kick your legs, that's it, keep kicking.</li>
+              <li>The water is warmer than it looks, come on.</li>
+            </lines>
+          </li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_TaughtSwim</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR9W_WatchedWater</thought></li>
+        </effects>
+        <ways><mercy>1</mercy></ways>
+      </li>
+      <li>
+        <label>A fence along the bank</label>
+        <outcome>A fence is marked along the water's edge nearest the colony, for the builders.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R9WFenceBank" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR9W_FenceUp</thought></li>
+        </effects>
+        <ways><tradition>1</tradition><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Children learn the water as children do</label>
+        <outcome>The council left it to the children. They paddle at the edge and come home wet, as children do.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR9W_WatchedWater</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_TaughtSwim</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>taught the children to swim</label><description>Every one of them floated by the end of the afternoon. One of them swam three strokes.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_WatchedWater</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>the children by the water</label><description>The children were in the water all afternoon. I counted heads until they came out.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_FenceUp</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>a fence by the water</label><description>There's going to be a fence between the children and the water. I'll sleep better.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R9W-C8. More fruit than anyone can eat ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR9W_Glut</defName>
+    <label>more fruit than anyone can eat</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R9WGlut</workerClass>
+    <weight>1</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.5</answerDays>
+    <texts>
+      <li>The stores are heaped with fruit and greens, {COUNT} of them going soft before the week is out, and the flies have noticed. {A_nameDef} wants it all put by: cooked down and dried with fat and meat into something that keeps till spring. {B_nameDef} wants it eaten tonight, at a long table, while it's at its best.</li>
+      <li>[lowtech] The harvest came in faster than the colony can eat it, and the storeroom smells of fruit turning. {A_nameDef} says the old people pounded it into fat and dried meat to last the winter. {B_nameDef} says the old people also knew how to have a feast.</li>
+      <li>[!lowtech] The cooler can't keep up with what came in, and {COUNT} of the fruit and vegetables will spoil within days. {A_nameDef} wants it put up properly. {B_nameDef} wants a supper the colony will talk about.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Put it by for the winter</label>
+        <outcome>{A_nameDef} has set the cook's fire going to make pemmican of the fruit, with fat and dried meat, to keep till spring.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_PutBy" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Cooking</skill><xp>200</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_PutBy</thought></li>
+        </effects>
+        <ways><tradition>1</tradition><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>A feast tonight, while it's good</label>
+        <outcome>The fruit and greens go into a feast this evening, and the colony eats at a long table until nobody can eat any more.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>rawfood</what><count>30</count></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Feast"><label>the fruit feast</label><hours>16~21</hours><duration>1.5~2</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR9W_FruitFeast</thought></li>
+        </effects>
+        <ways><generosity>2</generosity></ways>
+      </li>
+      <li>
+        <label>Eat what we can, and let the rest go</label>
+        <outcome>The council said to eat what can be eaten. The rest will go to the flies.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR9W_FruitWasted</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_PutBy</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>put it by</label><description>Nothing of the harvest goes to waste this year. It'll all keep till spring.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_FruitFeast</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the fruit feast</label><description>We ate the best of the harvest the night it was best. I'd do it again.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR9W_FruitWasted</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>fruit gone to waste</label><description>A whole harvest of fruit gone to the flies, and I could have saved it.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

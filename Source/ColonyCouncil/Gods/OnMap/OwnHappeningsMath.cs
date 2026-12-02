@@ -267,7 +267,24 @@ namespace ColonyCouncil
         /// <summary>R8G-7: in a hungry time someone brings a meal to one of the colony going hungry in the night, and sits while they eat.</summary>
         UndertowHunger,
         /// <summary>R8G-8: a cat catches the rat in the colony's stores; the one who feeds it and the one who wants it out come to look.</summary>
-        MogMouser
+        MogMouser,
+
+        // ---- The content round 9, the land and the world (docs/content-round-9-world.md; Gods/OnMap/OwnRound9.cs on the land,
+        // Gods/OnMap/Between/BetweenRound9.cs between the colony's people; the rules in Happenings/Round9WorldMath.cs), added
+        // last. The first three are on the land, the last three between two of the colony's people. ----
+
+        /// <summary>R9W-G1: at sunrise the young trees the colony planted are found a season's growth taller.</summary>
+        HeliosSaplings,
+        /// <summary>R9W-G2: in a dry spell a spring rises at dawn on open ground past the colony, a few cells of clear water.</summary>
+        MurmurSpring,
+        /// <summary>R9W-G3: after a hard cold night a stray cat is found sitting on the colony's doorstep, and stays.</summary>
+        MogStrayCat,
+        /// <summary>R9W-G4: two of the colony beating out a fire at its edge, and a rain comes down out of a clear sky onto it.</summary>
+        CirrusFireRain,
+        /// <summary>R9W-G5: a newborn in the herd, and the two who look after the animals stand over it and give it a name.</summary>
+        BellwetherNaming,
+        /// <summary>R9W-G6: someone at the forge late at night, and another comes over and stays to watch the work.</summary>
+        SmoulderForgeNight
     }
 
     /// <summary>The one word Hollin's dryads give, each pointing at something real on the land.</summary>
@@ -420,7 +437,7 @@ namespace ColonyCouncil
                 case OwnHappening.RevelCup: return (12f, 10f, 15f);
                 // Round 6, the gods between the colony's people (OwnBetweenMath.cs); the content round 3's on the land (Round3EventsMath.cs);
                 // the content round 8's (Round8GodsCouncilMath.cs).
-                default: return IsRound8(h) ? Round8PaceOf(h) : IsLand3(h) ? Land3PaceOf(h) : BetweenPaceOf(h);
+                default: return IsRound9(h) ? Round9PaceOf(h) : IsRound8(h) ? Round8PaceOf(h) : IsLand3(h) ? Land3PaceOf(h) : BetweenPaceOf(h);
             }
         }
 

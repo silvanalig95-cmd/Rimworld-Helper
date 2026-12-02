@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 9, the land and the world (docs/content-round-9-world.md, R9W-E1 to R9W-E8): eight more events on the map,
+    told from data (HappeningWorker_R9W, a HappeningWorker_Setting that also reads the land's state: Source/ColonyCouncil/
+    Happenings/Round9World.cs), for the thinnest parts of the land and the year: a plant come in from another land, the birds
+    gathering to go before a cold winter, fog coming down the hills at evening, a wreck uncovered at low tide, the cold come
+    early in the fall, snow drifted against the doors, wild grazers in the crops at night, a lean winter with a hunter of the
+    land close by. Five read the living land's record (its newcomers, its migrations, the climate's season, the wild numbers).
+    Every answer but the last of each plays out on the map with the game's own work: plants marked for picking or cutting, a
+    hunting party, a gathering at dusk, a light kept at the gate, the colony called in off the hills, a search of the wreck, a
+    work party at the harvest, the woodpile or the snow, grazers driven off and a watch kept, torches round the walls, the herd
+    brought in. Each card has the tribal, medieval, industrial and spacer forms and one for any colony. Nobody is hurt by the
+    event's own doing (a hunted animal may turn as in any hunt; the hungry hunter's night is the living land's own, through
+    the shared harm budget). No god is named and no line counts down. Plain words (event cards).
+  -->
+
+  <!-- ===================== R9W-E1. Fruit from another land ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9W_NewcomerFruit</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a plant from another land</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R9W</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>50</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <seasons>
+          <li>Spring</li>
+          <li>Summer</li>
+          <li>Fall</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <answerDays>0.8</answerDays>
+        <colonist>
+          <bestAt>Plants</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>A plant from another land</li>
+          <li>The {BEAST} has come</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef} has found {BEAST} growing near the colony, a plant nobody has seen on this land before. It has come in from another land, and there are {COUNT} of them now. {A_nameDef} wants to pick what is ripe and try it. {B_nameDef} would rather cut it out before it spreads.</li>
+          <li>[from:warm] The land has been warmer these last years, and a plant of the warmer lands has followed it here: {BEAST}, {COUNT} of them near the colony. {A_nameDef} wants to pick what is ripe. {B_nameDef} says it will take over if nobody cuts it back.</li>
+          <li>[from:cold] Since the winters turned colder, {BEAST} from the colder lands has started coming up near the colony, {COUNT} of them so far. {A_nameDef} would pick what is ripe on it. {B_nameDef} would cut it out.</li>
+          <li>[from:wet] With the wetter years, {BEAST} has come in from the wet lands and is growing near the colony, {COUNT} of them. {A_nameDef} wants to try what is ripe. {B_nameDef} wants it gone before it spreads.</li>
+          <li>[from:dry] The dry years have brought {BEAST} in from the dry lands, and there are {COUNT} of them near the colony now. {A_nameDef} wants to pick what is ripe. {B_nameDef} would cut it out.</li>
+          <li>[tribal] The old people have no name for the {BEAST} growing near the camp, {COUNT} of them. {A_nameDef} says a new plant on the land should be tasted before it is judged. {B_nameDef} says a plant nobody knows can choke the ones they do.</li>
+          <li>[medieval] {A_nameDef} has looked for the {BEAST} in the herbalist's books and found it only among the plants of far countries. There are {COUNT} of them near the colony now. {A_nameDef} wants to pick what is ripe. {B_nameDef} would have it rooted out.</li>
+          <li>[industrial] {A_nameDef} found the {BEAST} in a field guide, under the plants of another region entirely. There are {COUNT} of them growing near the colony. {A_nameDef} wants to pick what is ripe. {B_nameDef} says plants like this spread fast where nothing eats them.</li>
+          <li>[spacer] The colony's records list the {BEAST} as a plant of another climate zone, and {COUNT} of them are growing near the colony. {A_nameDef} wants to harvest what is ripe and test it. {B_nameDef} would remove it before it spreads.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Pick what is ripe</label>
+            <outcome>The ripe {BEAST} near the colony is marked for picking, and {A_nameDef} goes out to have a close look at it.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R9WMarkKind"><mode>harvest</mode></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>250</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Cut it out before it spreads</label>
+            <outcome>Every {BEAST} near the colony is marked for cutting, so it doesn't take hold on the land.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R9WMarkKind"><mode>cut</mode></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Plants</skill><xp>150</xp></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Let it grow where it likes</label>
+            <outcome>The {BEAST} is left to grow. If it does well here, it will become one of the land's own plants.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R9WSetting">
+        <need>newcomer</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R9W-E2. The birds gathering to go ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9W_BirdsGather</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the birds gathering to go</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R9W</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>50</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Nature</group>
+        <seasons>
+          <li>Fall</li>
+        </seasons>
+        <answerDays>0.4</answerDays>
+        <colonist>
+          <bestAt>Animals</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>The birds gathering to go</li>
+          <li>The {TALE} are leaving</li>
+        </titles>
+        <texts>
+          <li>The {TALE} have been gathering on the colony's land all week, {COUNT} of them now, restless and calling. {A_nameDef} says they will be gone before the first hard frost. The hunters would like a few of them for the pot before they go, and others would just like to see them leave.</li>
+          <li>[evening] This evening the {TALE} are coming down on the land in their dozens, {COUNT} of them, calling to each other. {A_nameDef} says it is the last gathering before they leave for the winter.</li>
+          <li>[lake|river|swamp|coast] The {TALE} are crowding onto the water and the banks by the colony, {COUNT} of them, getting ready to leave. {A_nameDef} says they will all be gone in a day or two.</li>
+          <li>[tribal] The {TALE} are gathering to leave, {COUNT} of them, and {A_nameDef} says the old people always took a few for the cooking pots and stood out to watch the rest go.</li>
+          <li>[medieval] The {TALE} are gathering in great flocks before the winter, {COUNT} of them on the colony's land. {A_nameDef} says the custom was a fowling party before they left, and a last evening out to watch them.</li>
+          <li>[industrial] {A_nameDef} has counted {COUNT} {TALE} on the colony's land, all gathering to leave before the cold. The hunters want to go out after them, and {A_nameDef} wants to watch them go.</li>
+          <li>[spacer] The {TALE} on the colony's land are gathering to leave, {COUNT} of them, as the season's records said they would. {A_nameDef} says there will be no more until spring.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>A hunting party, before they go</label>
+            <outcome>The hunters go out after the {TALE} while they are still on the land.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R8EHuntKind"><label>after the {TALE}</label><who>A</who><count>2</count><animals>3</animals></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Everyone out to watch them go at dusk</label>
+            <outcome>At dusk the colony goes out under the open sky and watches the {TALE} lift off and go.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>watching the {TALE} go</label><spots><li>Outdoors</li></spots><hours>17~20</hours><duration>1~1.5</duration>
+                <lines>
+                  <li>There they go, look at them all.</li>
+                  <li>They'll be back in the spring, they always are.</li>
+                  <li>It'll be quiet round here without them.</li>
+                </lines>
+              </li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Let them go in peace</label>
+            <outcome>Nobody goes out after the {TALE}, and they leave in their own time.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R9WSetting">
+        <need>flock</need>
+        <hourFrom>13</hourFrom>
+        <hourTo>19</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R9W-E3. Fog down the hills ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9W_FogHills</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>fog down the hills</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R9W</workerClass>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.15</answerDays>
+        <colonist>
+          <adult>true</adult>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>Fog down the hills</li>
+          <li>Fog coming in</li>
+        </titles>
+        <texts>
+          <li>Fog is coming down off the hills, thick and fast, and the light is going. {COUNT} of the colony are still out on the land past the home ground, and in this fog the paths all look the same. {A_nameDef} wants a light kept at the gate until everyone is in.</li>
+          <li>[mountains] The cloud has come down off the mountain and filled the valley. {COUNT} of the colony are still out on the slopes, and {A_nameDef} can't see the far side of the yard. {B_nameDef} wants everyone called in now.</li>
+          <li>[tribal] Fog is rolling down the hills as the sun goes. {COUNT} of the people are still out on the land, and {A_nameDef} wants a fire kept burning at the edge of the camp so they can find their way back.</li>
+          <li>[medieval] The fog has come down off the hills with the evening, and {COUNT} of the colony are still out past the walls. {A_nameDef} wants a lantern hung at the gate until the last of them is in.</li>
+          <li>[industrial] Fog came down off the hills in the last hour, and {COUNT} of the colony are still out past the fences. {A_nameDef} wants a lamp at the gate. {B_nameDef} wants everyone called back now, before it gets dark.</li>
+          <li>[spacer] The fog off the hills is thick enough that the colony's people out on the land are walking blind, {COUNT} of them. {A_nameDef} wants a light at the gate for them to walk toward.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} keeps a light at the gate until everyone is in</label>
+            <outcome>{A_nameDef} sets a light at the gate and stays by it while the colony's people find their way in out of the fog.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Lanterns"><count>1</count><at>gate</at></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Vigil"><label>a light at the gate in the fog</label><target>A</target><to>Gate</to><hours>15~22</hours><duration>2~3</duration></li>
+            </effects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>Call everyone in now</label>
+            <outcome>Everyone out on the land is called in, and they leave their work out there and walk home through the fog.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R9WCallIn" />
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>They know the way home</label>
+            <outcome>Nobody does anything about the fog. Those out on the land will come in when their work is done.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R9WSetting">
+        <need>fog</need>
+        <land>hills|mountains</land>
+        <hourFrom>15</hourFrom>
+        <hourTo>19</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R9W-E4. The wreck at low tide ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9W_Wreck</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the wreck at low tide</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R9W</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>60</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <minTemp>-5</minTemp>
+        <answerDays>0.2</answerDays>
+        <colonist>
+          <adult>true</adult>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>The wreck at low tide</li>
+          <li>Something in the sand</li>
+        </titles>
+        <texts>
+          <li>The tide went out this morning further than anyone has seen it, and out on the sand where the water usually is, {A_nameDef} can see the ribs of an old wreck. It won't stay uncovered for long, and there may be something left in it.</li>
+          <li>[tribal] The sea has drawn back further than the old people remember, and out on the wet sand lie the bones of a great canoe, half buried. {A_nameDef} wants to go out to it before the water comes back.</li>
+          <li>[medieval] At low water this morning the timbers of an old cog came out of the sand below the colony. {A_nameDef} says wrecks give up what is in them for an hour or two, and then the sea takes them back.</li>
+          <li>[industrial] The low tide has uncovered the rusted hull of an old steamer out on the flats. {A_nameDef} has been looking at it through a spyglass and wants to wade out before the tide turns.</li>
+          <li>[spacer] The low tide has uncovered part of a broken shuttle hull out on the sand, and {A_nameDef} wants to get to it before the water comes back in.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} and {B_nameDef} wade out before the tide turns</label>
+            <outcome>{A_nameDef} and {B_nameDef} went down to the water and out to the wreck, and came back with what they could carry.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Search"><label>out to the wreck</label><target>AAndB</target><count>2</count><to>Water</to><value>100~180</value><hours>5~11</hours><duration>1.5~2.5</duration></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} goes alone, quickly</label>
+            <outcome>{A_nameDef} went out to the wreck alone, looked through what was easy to reach, and came back before the water rose.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Search"><label>a quick look at the wreck</label><target>A</target><count>1</count><to>Water</to><value>70~120</value><hours>5~11</hours><duration>1~1.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_R9W_WreckAlone</thought></li>
+            </effects>
+          </li>
+          <li>
+            <label>Leave it to the sea</label>
+            <outcome>Nobody goes out to the wreck, and by the afternoon the tide has covered it again.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R9WSetting">
+        <need>wreck</need>
+        <land>coast</land>
+        <hourFrom>5</hourFrom>
+        <hourTo>9</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R9W-E5. The cold came early ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9W_EarlyCold</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the cold came early</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R9W</workerClass>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>50</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <seasons>
+          <li>Fall</li>
+        </seasons>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Plants</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>The cold came early</li>
+          <li>An early winter</li>
+        </titles>
+        <texts>
+          <li>The cold has come early this year. The nights are already freezing and the days aren't much better, and {COUNT} plants are still standing in the fields. {A_nameDef} wants everyone out to bring in what can be brought in. {B_nameDef} says the woodpile matters more, with a winter like this coming.</li>
+          <li>[tundra|boreal] The short fall is shorter still this year: the frost came weeks early and stays all day in the shade. {A_nameDef} wants the last of the crop in, {COUNT} plants of it. {B_nameDef} wants every hand cutting wood.</li>
+          <li>[tribal] The cold has come before its time, and the old people say an early cold means a long one. {A_nameDef} wants the last of the crop gathered. {B_nameDef} wants wood stacked to the roof.</li>
+          <li>[medieval] An early cold has settled on the land, and {COUNT} plants still stand in the fields. {A_nameDef} wants the harvest brought in now. {B_nameDef} says a cold fall means a hard winter and wants the woodpile filled first.</li>
+          <li>[industrial] The thermometer has been below freezing every night this week, and it isn't winter yet. {A_nameDef} wants the {COUNT} plants still in the fields brought in. {B_nameDef} wants the fuel stocked first.</li>
+          <li>[spacer] The colony's weather records show this fall running well below its usual temperatures. {A_nameDef} wants the {COUNT} plants still in the fields harvested now. {B_nameDef} wants the wood stores filled.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Everyone to the fields</label>
+            <outcome>The colony went out to the fields and brought in what the cold had not yet spoiled.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the harvest before the cold</label><target>Colony</target><tasks><li>Harvest</li></tasks><count>4</count><hours>7~17</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>200</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Everyone to the woodpile</label>
+            <outcome>The colony spent the day at the woodpile, cutting and stacking wood for the winter.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>wood for an early winter</label><target>Colony</target><tasks><li>Wood</li></tasks><count>4</count><hours>7~17</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Plants</skill><xp>150</xp></li>
+            </effects>
+            <ways><toil>1</toil><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>The usual work</label>
+            <outcome>The colony goes on with its usual work, and the fields and the woodpile get their usual share.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R9WSetting">
+        <need>earlycold</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R9W-E6. Drifted in ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9W_DriftedIn</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>drifted in</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R9W</workerClass>
+    <baseChance>0.8</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <seasons>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <answerDays>0.2</answerDays>
+        <colonist>
+          <adult>true</adult>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>Drifted in</li>
+          <li>Snow against the doors</li>
+        </titles>
+        <texts>
+          <li>The wind blew all night, and this morning the snow is drifted up against the doors, {COUNT} of them, so deep they will hardly open. {A_nameDef} wants everyone out with shovels before breakfast.</li>
+          <li>[tundra|boreal] The wind came across the open land all night and piled the snow against the colony, {COUNT} doors deep in drifts. {A_nameDef} has already found a shovel. {B_nameDef} says the doors and the paths will do.</li>
+          <li>[tribal] The snow came sideways in the night and buried the doorways, {COUNT} of them. {A_nameDef} wants everyone out digging. {B_nameDef} says only the ways in and out need clearing.</li>
+          <li>[medieval] The wind drove the snow against the walls all night, and {COUNT} doors are drifted shut this morning. {A_nameDef} wants everyone out with shovels. {B_nameDef} would dig out the doors and leave the yard.</li>
+          <li>[industrial] {COUNT} doors are drifted in after last night's wind. {A_nameDef} wants the whole yard cleared. {B_nameDef} says the doors and the paths between them will do until the wind drops.</li>
+          <li>[spacer] The night's wind left drifts against {COUNT} of the colony's doors, too deep for them to open. {A_nameDef} wants everyone clearing snow this morning.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Everyone out with shovels</label>
+            <outcome>The colony went out with shovels at first light and cleared the snow from the doors and the yard.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SnowArea" />
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>digging out after the drifts</label><target>Colony</target><tasks><li>Snow</li></tasks><count>4</count><hours>6~11</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>100</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Just the doors and the paths between them</label>
+            <outcome>Two of the colony dug out the doors and the paths between them, and left the rest of the snow where it lay.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SnowArea"><paths>true</paths></li>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>digging out the doors</label><target>Colony</target><tasks><li>Snow</li></tasks><count>2</count><hours>6~11</hours><duration>1.5~2</duration></li>
+            </effects>
+          </li>
+          <li>
+            <label>Wait for the wind to drop</label>
+            <outcome>The snow stays where the wind left it until someone needs to get through.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R9WSetting">
+        <need>drifted</need>
+        <hourFrom>5</hourFrom>
+        <hourTo>10</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R9W-E7. Deer in the crops at night ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9W_GrazersNight</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>grazers in the crops at night</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R9W</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Nature</group>
+        <seasons>
+          <li>Summer</li>
+          <li>Fall</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <answerDays>0.15</answerDays>
+        <colonist>
+          <adult>true</adult>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>In the crops at night</li>
+          <li>{TALE} in the fields</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef} went out in the night and found {COUNT} {TALE} in the colony's fields, eating the crop in the dark. Now that they've found it, they will keep coming back.</li>
+          <li>[forest|boreal] The {TALE} have come out of the woods to the colony's fields in the dark, {COUNT} of them, and {A_nameDef} can hear them pulling at the crop from the doorway.</li>
+          <li>[tribal] {A_nameDef} woke to the sound of {TALE} in the crop, {COUNT} of them. {B_nameDef} says someone should sit up at the edge of the field with a fire, the way the old people did.</li>
+          <li>[medieval] {COUNT} {TALE} have got into the colony's fields under cover of dark. {A_nameDef} says a watcher at the field's edge would keep them off. The hunters would rather have one for the pot.</li>
+          <li>[industrial] {A_nameDef} put a lamp on the fields and counted {COUNT} {TALE} in the crop, eating it. {B_nameDef} wants to sit out by the field tonight and keep them off.</li>
+          <li>[spacer] The colony's motion lights went on over the fields: {COUNT} {TALE} are in the crop, eating it in the dark.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{B_nameDef} drives them off and sits up by the field</label>
+            <outcome>{B_nameDef} walked out to the field and the {TALE} ran off the land. {B_nameDef} is staying by the field for the rest of the night.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R9WDriveOff" />
+              <li Class="ColonyCouncil.DilemmaEffect_Vigil"><label>a watch at the field</label><target>B</target><to>Fields</to><untilDawn>true</untilDawn><hours>0~23</hours></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>The hunters go out after them</label>
+            <outcome>The hunters went out to the fields after the {TALE} in the dark.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_HuntParty"><label>a hunt in the fields</label><count>2</count><animals>1</animals></li>
+            </effects>
+          </li>
+          <li>
+            <label>Let them have a little</label>
+            <outcome>The {TALE} are left in the fields, and they eat what they like until they go.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R9WSetting">
+        <need>grazers</need>
+        <hourFrom>21</hourFrom>
+        <hourTo>4</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R9W-E8. The lean winter ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9W_LeanWinter</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the lean winter</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R9W</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Nature</group>
+        <seasons>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <answerDays>0.2</answerDays>
+        <colonist>
+          <bestAt>Animals</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>The lean winter</li>
+          <li>Tracks by the walls</li>
+        </titles>
+        <texts>
+          <li>The winter has been hard on the wild things, and the hunters of the land are hungry. {A_nameDef} found {BEAST} tracks close to the colony at dusk, closer than any came in a good year.</li>
+          <li>[tundra|boreal] There is almost no game left on the land this winter, and {A_nameDef} found {BEAST} tracks in the snow right up by the colony's walls. Whatever made them was looking for an easy meal.</li>
+          <li>[tribal] {A_nameDef} read the snow at the edge of the camp: a {BEAST}, alone and thin, came close in the night. The old people say a hungry winter brings the hunters to the fire.</li>
+          <li>[medieval] {A_nameDef} found the tracks of a {BEAST} along the wall this evening. In a lean winter, {A_pronoun} says, the beasts come to where people keep animals.</li>
+          <li>[industrial] {A_nameDef} has seen a {BEAST} at the edge of the colony two evenings running. The game on the land is thin this winter, and it is hungry.</li>
+          <li>[spacer] The perimeter sensors have picked up a {BEAST} close to the colony at dusk. With the game on the land this thin, {A_nameDef} thinks it will be back.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Torches round the walls tonight</label>
+            <outcome>Torches are set out along the colony's walls for the night, and lit at dusk.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Lanterns"><count>10</count><at>paths</at></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>Colony</target><thought>Rimfolk_R9W_TorchesOnWalls</thought></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Bring the animals in before dark</label>
+            <outcome>{A_nameDef} and another bring the colony's animals in to the barn and the pens before dark.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the animals in before dark</label><target>Colony</target><tasks><li>Herd</li></tasks><count>2</count><hours>14~18</hours><duration>1~2</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>150</xp></li>
+            </effects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>Trust the walls</label>
+            <outcome>Nothing is done, and the colony trusts its walls for the night.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R9WSetting">
+        <need>lean</need>
+        <hourFrom>14</hourFrom>
+        <hourTo>19</hourTo>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <optionNeeds>
+          <li><option>1</option><need>herd</need><reason>The colony has no herd to bring in.</reason></li>
+        </optionNeeds>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

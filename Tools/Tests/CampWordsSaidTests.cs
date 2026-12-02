@@ -128,6 +128,11 @@ public static class CampWordsSaidTests
         ["CampWorker_R8CSnowCrew"] = new[] { "shovel", "clear", "done" },
         ["CampWorker_R8CSeiners"] = new[] { "net", "haul", "sold" },
         ["CampWorker_R8CBreakers"] = new[] { "lunge", "school", "taught" },
+        // The content round's ninth part, the land and the world (Camps/CampRound9World.cs).
+        ["CampWorker_R9WShepherds"] = new[] { "flock", "spin" },
+        ["CampWorker_R9WEelTrappers"] = new[] { "traps" },
+        ["CampWorker_R9WSwineherds"] = new[] { "pigs" },
+        ["CampWorker_R9WNaturalists"] = new[] { "sketch" },
     };
 
     /// <summary>A line's tags, each with its | alternatives ("[carry,stone|wood] ..." gives carry and stone|wood).</summary>

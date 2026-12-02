@@ -679,3 +679,21 @@ Rimfolk_Dlm_RivalFeasts [option 1] the feasts play out on their days, one kept i
 Rimfolk_Dlm_RivalFeasts [option 2] both feasts play out in full on their days (Festivals.Kept)
 Rimfolk_Evt_HerbGatherer [option 2] a stranger's part: the herbs are set down at the gate by the gatherer (DilemmaEffect_Spawn by Outsiders), who goes on their way to gather off the colony's map (SendAway); the review of the visitors and strangers
 Rimfolk_Ties_WornPasture [option 1] TurnOut walks the animals out past the fields itself (PlayDepart) before they go
+
+# Defs/DilemmaDefs/Rimfolk_Round9_Council_World.xml
+Rimfolk_DlmR9W_Glut [option 2] refusal: the colony eats as it always does, nothing set going
+
+# Defs/IncidentDefs/Rimfolk_Round9_Events_World.xml
+Rimfolk_Evt_R9W_GrazersNight [option 2] refusal: the grazers go on eating by the game's own
+
+# Defs/WorldSituationDefs/Rimfolk_Round9_World.xml
+Rimfolk_WS_PassClosing [end:through] told after, far away behind the pass
+Rimfolk_WS_GameYear [hunt/2] refusal
+Rimfolk_WS_GameYear [hunters] the beat's own visitors walk the road past the colony (VisitEffect_Come)
+Rimfolk_WS_GameYear [end:plenty] told after, far away
+Rimfolk_WS_GameYear [end:scattered] told after, far away
+Rimfolk_WS_Pressing [carts] the beat's own visitors walk the road past the colony (VisitEffect_Come)
+Rimfolk_WS_Pressing [end:good] told after, far away
+Rimfolk_WS_Pressing [end:sour] told after, far away
+Rimfolk_WS_FrostFair [herald/1] the logs are taken out to the herald waiting at the gate (WorldEffect_Sell, toVisitor)
+Rimfolk_WS_FrostFair [end:thaw] told after, far away

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The content round 9's events on the map, the land and the world (docs/content-round-9-world.md; Defs/IncidentDefs/
+       Rimfolk_Round9_Events_World.xml): the moods two answers leave. Plain words. -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9W_WreckAlone</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>out to the wreck</label><description>I went out to the old wreck alone before the tide came back. It was worth the cold.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9W_TorchesOnWalls</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>torches on the walls</label><description>There are torches all along the walls tonight. Whatever is out there can see them too.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>
