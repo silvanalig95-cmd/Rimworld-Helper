@@ -113,7 +113,7 @@ namespace ColonyCouncil
         /// <summary>The floor the plan would use now: the player's pick, else the plan's own (worked out once a second, or at once after a change).</summary>
         private TerrainDef CurrentFloor()
         {
-            if (cfg.floorChosen) return cfg.floor;
+            if (cfg.ChosenFloorHolds(map)) return cfg.floor;
             float now = Time.realtimeSinceStartup;
             if (currentVersion != cfg.version || now - currentAt > 1f || now < currentAt)
             {

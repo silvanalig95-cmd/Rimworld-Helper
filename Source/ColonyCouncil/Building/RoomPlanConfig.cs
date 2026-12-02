@@ -46,9 +46,18 @@ namespace ColonyCouncil
 
         private static readonly Dictionary<object, RoomPlanConfig> configs = new Dictionary<object, RoomPlanConfig>();
 
+        /// <summary>The game the choices were made in: another save loaded starts from the remembered materials only.</summary>
+        private static Game configsGame;
+
         public static RoomPlanConfig For(RoomTemplateDef t)
         {
             if (t == null) return new RoomPlanConfig();
+            // The session's turns, door, style and floor belong to the colony they were made for, not one loaded after it.
+            if (configsGame != Current.Game)
+            {
+                configs.Clear();
+                configsGame = Current.Game;
+            }
             object key = (object)RoomTypeDef.Of(t) ?? t;
             if (!configs.TryGetValue(key, out var c))
             {
@@ -275,7 +284,14 @@ namespace ColonyCouncil
             return MaterialPicker.Pick(door, map, 1, MaterialUse.Door);
         }
 
-        public TerrainDef Floor(RoomTemplateDef t, Map map) => floorChosen ? floor : t.FloorFor(style, map, theme);
+        /// <summary>
+        /// The floor the player picked still holds: no floor, or one the colony can lay now. One it can't (a floor of a
+        /// research this game hasn't done, picked in another save) gives way to the plan's own, so no blueprint goes down
+        /// for a floor the builders could never lay.
+        /// </summary>
+        public bool ChosenFloorHolds(Map map) => floorChosen && (floor == null || Avail.CanBuild(floor, map));
+
+        public TerrainDef Floor(RoomTemplateDef t, Map map) => ChosenFloorHolds(map) ? floor : t.FloorFor(style, map, theme);
 
         /// <summary>The floor's material: the player's pick if it suits this floor (and there's enough), else the best the colony has.</summary>
         public ThingDef FloorStuff(TerrainDef f, Map map, int cells = -1)

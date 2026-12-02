@@ -225,11 +225,14 @@ namespace ColonyCouncil
 
         // ---------------- The sculpture ----------------
 
-        /// <summary>The colony's hall: its largest dining or recreation room near its middle, roofed and its own.</summary>
+        /// <summary>
+        /// The colony's hall: its largest dining or recreation room near its middle, roofed and its own; a room read by its
+        /// tables and games counts whatever the game shows over it (a hall with an altar shows as a temple; RoomUtil).
+        /// </summary>
         private static Room Hall(Map map, IntVec3 mid)
         {
             var roles = new[] { "DiningRoom", "RecRoom", "ThroneRoom" }.Select(n => DefDatabase<RoomRoleDef>.GetNamedSilentFail(n)).Where(r => r != null).ToList();
-            return map.regionGrid.AllRooms.Where(r => r != null && !r.PsychologicallyOutdoors && !r.IsHuge && r.CellCount >= 25 && roles.Contains(r.Role)
+            return map.regionGrid.AllRooms.Where(r => r != null && !r.PsychologicallyOutdoors && !r.IsHuge && r.CellCount >= 25 && (roles.Contains(r.Role) || RoomUtil.IsCommonRoom(r))
                                                        && r.Cells.Any(c => c.InHorDistOf(mid, PeopleEvents7Math.WorkReach)))
                 .OrderByDescending(r => r.CellCount).FirstOrDefault();
         }
