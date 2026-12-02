@@ -99,7 +99,7 @@
       <li>[tribal] {A_nameDef} has {COUNT} {THING} gathered and wants to make {WORD} for the cold nights. {B_nameDef} says the people of {FACTION} have none, and would give silver for it, which would buy what the camp cannot make.</li>
       <li>[medieval] {A_nameDef} the brewer has {COUNT} {THING} in the stores and wants to set it brewing. {B_nameDef} says the folk of {FACTION} would pay a good price for it this year, and that coin in the chest is worth more than ale in the cask.</li>
       <li>[industrial] There are {COUNT} units of {THING} in storage. {A_nameDef} wants to put it through the brewery. {B_nameDef} has a buyer in {FACTION} who would pay above market, and says the colony needs the silver more than the drink.</li>
-      <li>[spacer] The stores hold {COUNT} {THING}. {A_nameDef} would process it into {WORD}. {B_nameDef} notes that {FACTION} are offering above its value this season, and would sell.</li>
+      <li>[spacer] The stores hold {COUNT} {THING}, and {A_nameDef} already has a brewing worked out for {WORD}. {B_nameDef} has seen what {FACTION} are offering for it this season, well above its value, and would sell.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -162,7 +162,7 @@
       <li>[tribal] The children sit by the fire all day in the cold moon. {B_nameDef} knows the marks and the counting better than anyone, and would teach {A_nameDef} at the fire after the meal. Others say a place for the children to learn should be made, so the teaching does not wait for {B_nameDef}'s evenings.</li>
       <li>[medieval] {B_nameDef} is the only one of the colony with any learning to speak of, and has offered to teach {A_nameDef} letters and sums over the winter, after the day's work. Others say a schoolroom desk would serve better, and that whoever has an hour could teach at it.</li>
       <li>[industrial] With the children kept in by the weather, {B_nameDef} has offered to give {A_nameDef} lessons in the evenings. Others think the colony should build a proper school desk instead, so lessons can go on all winter.</li>
-      <li>[spacer] {A_nameDef} is falling behind in reading. {B_nameDef} offers to tutor {A_nameDef} through the winter evenings. Others would rather the colony build a school desk, so teaching can happen whenever someone is free.</li>
+      <li>[spacer] The winter keeps the children indoors, and {A_nameDef} is falling behind with reading. {B_nameDef} offers to tutor {A_nameDef} through the long evenings. Others would rather the colony built a school desk, so lessons can go on whenever someone is free.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -227,9 +227,9 @@
       <li>[land:hills] {FACTION}'s messenger came over the hill path with snow to the knee, asking for firewood. {A_nameDef} would send {COUNT} logs back the same way. {B_nameDef} says the colony will burn every log it has before the thaw, unless it gets something to eat in return.</li>
       <li>[land:canyon] The wind comes down the canyon like a knife, and {FACTION}, further down, have run short of wood to burn against it. {A_nameDef} wants {COUNT} logs sent to them. {B_nameDef} would rather trade the wood for their {WORD}.</li>
       <li>[tribal] A runner from {FACTION} came to the fire: their people are cold, and their wood is nearly gone. {A_nameDef} says the camp has wood to spare, {COUNT} logs at least. {B_nameDef} says wood is life in the cold moon, and should not go for nothing.</li>
-      <li>[medieval] {FACTION} send to ask whether the colony can spare firewood, their own having run short before midwinter. {A_nameDef} counsels generosity: {COUNT} logs, freely given, and their goodwill for years. {B_nameDef} says a fair trade for their {WORD} would serve the colony better.</li>
+      <li>[medieval] {FACTION} send to ask whether the colony can spare firewood, their own having run short before midwinter. {A_nameDef} would be generous: {COUNT} logs, freely given, and their goodwill for years. {B_nameDef} says a fair trade for their {WORD} would serve the colony better.</li>
       <li>[industrial] {FACTION} have radioed: their fuel stocks are low and the cold is not letting up. {A_nameDef} wants to send them {COUNT} logs. {B_nameDef} would sell them the wood for {WORD}, which the colony could use.</li>
-      <li>[spacer] {FACTION}'s settlement is short of fuel for the winter and has asked the colony for wood. {A_nameDef} proposes sending {COUNT} logs as a gift. {B_nameDef} proposes trading them for {WORD}.</li>
+      <li>[spacer] {FACTION}'s settlement has run short of fuel with half the winter still to come, and has asked the colony for wood. {A_nameDef} would send {COUNT} logs as a gift. {B_nameDef} says the colony is short of {WORD}, and the wood should go for that.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -297,7 +297,7 @@
       <li>[tribal] The cold moon's nights are long and the camp is quiet. {A_nameDef} says the {THING} should be shared round the fire, all {COUNT} measures of the brew if it comes to it. {B_nameDef} says a skin of it sent to {FACTION} would be remembered longer than one night's warmth.</li>
       <li>[medieval] The long nights have come, and the colony has {COUNT} measures of ale and spirits in the cellar, most of it {THING}. {A_nameDef} wants a cask broached for an evening in the hall. {B_nameDef} says the cask would serve the colony better as a gift to {FACTION}, who have no ale this winter.</li>
       <li>[industrial] It's dark by late afternoon and spirits are low. {A_nameDef} wants to break out some of the {COUNT} beers in storage for a night together. {B_nameDef} would rather send a crate of {THING} to {FACTION}, who are short of beer this winter.</li>
-      <li>[spacer] The winter's long nights are wearing on everyone. {A_nameDef} proposes an evening with some of the {COUNT} measures of beer and spirits in storage. {B_nameDef} proposes sending a case of {THING} to {FACTION} instead, as a gesture.</li>
+      <li>[spacer] The long winter nights are wearing on everyone, and there are {COUNT} measures of beer and spirits in storage. {A_nameDef} wants one evening when everyone has a drink together. {B_nameDef} would send a case of {THING} to {FACTION} instead, who have had none this winter.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -353,9 +353,9 @@
       <li>[land:oasis] Even at the oasis the sickness finds its way in, and {X_nameDef} has {WORD}. The medicine comes a long way to get here, and {A_nameDef} has {COUNT} doses of it. {B_nameDef} says a prisoner treated well is a prisoner half won.</li>
       <li>[land:river] The river fever has come up to the colony, and {X_nameDef} in the cell is the worst of it, with {WORD}. {A_nameDef} has {COUNT} doses of medicine left. {B_nameDef} wants the prisoner given the best.</li>
       <li>[tribal] The captive {X_nameDef} lies sick with {WORD}. {A_nameDef}, who knows the healing herbs, says there are only {COUNT} bundles of medicine and the camp's own may need them. {B_nameDef} says a captive cared for is a captive who stays quiet.</li>
-      <li>[medieval] The prisoner {X_nameDef} is sick with {WORD}, and the colony has but {COUNT} doses of physic. {A_nameDef} the healer would keep them for the colony. {B_nameDef} says a prisoner cared for is a prisoner half won, and would spend the medicine.</li>
-      <li>[industrial] {X_nameDef} has {WORD}. {A_nameDef} reports {COUNT} doses of medicine in stock and wants them kept for colonists. {B_nameDef} argues the prisoner should get full treatment, and says it will make the recruiting easier.</li>
-      <li>[spacer] {X_nameDef} is ill with {WORD}. Medical stock stands at {COUNT}. {A_nameDef} recommends rationing it to colonists. {B_nameDef} recommends full treatment, for the prisoner's goodwill.</li>
+      <li>[medieval] The prisoner {X_nameDef} is sick with {WORD}, and the colony has only {COUNT} doses of medicine. {A_nameDef} the healer would keep them for the colony's own. {B_nameDef} says the colony would not leave one of its own to sicken, and should not leave a prisoner either.</li>
+      <li>[industrial] {X_nameDef} has come down with {WORD} in the cell. {A_nameDef} counts {COUNT} doses of medicine on the shelf and wants them kept for the colony's own. {B_nameDef} wants the prisoner treated properly, and says it will make the recruiting easier.</li>
+      <li>[spacer] {X_nameDef} is ill with {WORD}, and the infirmary is down to {COUNT} doses. {A_nameDef} wants them kept for the colony's own people. {B_nameDef} says a prisoner treated like one of the colony is far easier to win over.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -427,7 +427,7 @@
       <li>[tribal] The young ones wander further every day; {A_nameDef} was {COUNT} paces from the fire when {B_nameDef} found {A_objective}. Some say the children should keep within call of the camp. {B_nameDef} says the old way is to teach them the land, not to fence them from it.</li>
       <li>[medieval] {A_nameDef} has been wandering beyond the colony's bounds, {COUNT} paces out at the last sighting. Some would forbid the children to leave the home ground. {B_nameDef}, who knows the land, would rather teach them it, as children were always taught.</li>
       <li>[industrial] {A_nameDef} was spotted {COUNT} meters out from the colony, alone. Some want a rule keeping children inside the home area. {B_nameDef} would prefer to take them out and teach them the terrain.</li>
-      <li>[spacer] {A_nameDef}'s position was logged {COUNT} meters outside the home area. Some propose restricting the children to the home zone. {B_nameDef} proposes supervised field lessons instead.</li>
+      <li>[spacer] {A_nameDef} was found {COUNT} meters outside the home area today, alone and in no hurry to come back. Some want the children kept inside the home zone. {B_nameDef} would rather take them out and teach them the land properly.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -490,7 +490,7 @@
       <li>[tribal] {A_nameDef} is old enough now to hunt with the others, and has asked {B_nameDef} to take {A_objective} out. Some say the young one should learn at the camp first, as the old people did. {B_nameDef} says the old people learned in the hunt.</li>
       <li>[medieval] {A_nameDef}, the youngest grown of the colony, asks leave to ride out with the hunt. {B_nameDef}, master of the hunt, would take {A_objective}. Others counsel that {A_nameDef} should learn the bow at the butts first.</li>
       <li>[industrial] {A_nameDef}, the youngest adult, wants to go hunting with {B_nameDef}. {A_nameDef}'s shooting is still poor. Some think range practice first would be wiser. {B_nameDef} says real hunting teaches faster.</li>
-      <li>[spacer] {A_nameDef} has requested to join the hunting detail. {B_nameDef} supports it. Others recommend more target practice first.</li>
+      <li>[spacer] {A_nameDef}, the youngest grown, has asked to go out with the hunters, and {B_nameDef} is willing to take {A_objective}. Others say a few more weeks of target practice would do no harm first.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -560,7 +560,7 @@
       <li>[tribal] The camp has {COUNT} {WORD}. The neighbouring people of {FACTION} have asked for two of them to start their own. {A_nameDef} says they should give something for them. {B_nameDef} says such a gift between neighbours is never forgotten.</li>
       <li>[medieval] The colony's {WORD} number {COUNT}, and the neighbours of {FACTION} have sent asking to buy a pair. {A_nameDef}, who tends them, would ask a fair price. {B_nameDef} would rather make the neighbours a present of the pair, for the goodwill it buys.</li>
       <li>[industrial] The colony has {COUNT} {WORD}. The neighbouring settlement of {FACTION} wants a pair. {A_nameDef} wants them sold at market value. {B_nameDef} thinks a gift would do more for relations with the neighbours.</li>
-      <li>[spacer] The colony has {COUNT} {WORD}. The neighbouring settlement of {FACTION} has requested a pair. {A_nameDef} recommends a sale. {B_nameDef} recommends a gift, for the neighbours' goodwill.</li>
+      <li>[spacer] The colony's {WORD} number {COUNT} now, and {FACTION}'s settlement has asked for a pair to breed from. {A_nameDef} says good stock has a price. {B_nameDef} would make it a gift, for the neighbours' goodwill.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -616,7 +616,7 @@
       <li>[tribal] {A_nameDef} wants a patch of {THING} beside the camp's fields, to make {WORD} without trading for it. {B_nameDef} says the ground should feed the camp, and wants {PLAIN} in it.</li>
       <li>[medieval] {A_nameDef} the brewer asks for a strip of the good land beside the fields for {THING}. {B_nameDef} says bread comes before ale, and would sow {PLAIN}.</li>
       <li>[industrial] There's an open plot next to the fields. {A_nameDef} wants {THING} in it for the brewery. {B_nameDef} wants {PLAIN} for the stores.</li>
-      <li>[spacer] An unallocated plot borders the fields. {A_nameDef} requests it for {THING}, for {WORD} production. {B_nameDef} requests it for {PLAIN}.</li>
+      <li>[spacer] There is an unused plot on the growing plan, right beside the fields. {A_nameDef} wants {THING} in it, so the {WORD} no longer waits on traders. {B_nameDef} says food comes first, and wants {PLAIN}.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

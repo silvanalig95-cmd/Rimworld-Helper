@@ -80,7 +80,7 @@
   <CC_R12G_NoFineBills>The kitchen has no orders for fine meals now.</CC_R12G_NoFineBills>
   <CC_R12G_Impact_PlainMeals>{N} orders for {MEALS} paused until the player resumes them; plain meals only</CC_R12G_Impact_PlainMeals>
   <CC_R12G_Impact_PlainMealsBrief>plain meals only</CC_R12G_Impact_PlainMealsBrief>
-  <CC_R12G_PlainMealsSet>{N} orders for fine meals are paused until the thaw.</CC_R12G_PlainMealsSet>
+  <CC_R12G_PlainMealsSet>{N} orders for fine meals are paused at their benches. They stay paused until they are resumed.</CC_R12G_PlainMealsSet>
 
   <!-- ===================== Events: a dark door ===================== -->
   <CC_R12G_NoLampPlace>There is no place by the dark doors for a lamp the colony can build now.</CC_R12G_NoLampPlace>

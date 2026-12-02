@@ -51,8 +51,8 @@
           </li>
         </options>
         <lines>
-          <li>[carving] I will start with the rough shape, so watch how I hold the chisel.</li>
-          <li>[taught] You learn fast, so keep at it after I am gone.</li>
+          <li>[carving] I'll start with the rough shape, so watch how I hold the chisel.</li>
+          <li>[taught] You learn fast, so keep at it after I'm gone.</li>
           <li>[watched] Thank you for the bench and for the company.</li>
           <li>[alone] Thank you for the bench, it was good to work here.</li>
         </lines>
@@ -231,7 +231,7 @@
           </li>
         </options>
         <lines>
-          <li>[heir] Keep carving, and you will be better than I ever was.</li>
+          <li>[heir] Keep carving, and you'll be better than I ever was.</li>
           <li>[remembered] Thank you for having us one more time.</li>
           <li>[shown] Hold it like this, and take off less than you think you need.</li>
         </lines>
@@ -300,13 +300,13 @@
           </li>
         </options>
         <lines>
-          <li>[look] We will have a look round all the same.</li>
+          <li>[look] We'll have a look round all the same.</li>
           <li>[handed] Thank you, this is the right thing for everyone.</li>
-          <li>[found] There you are, and you are coming home with us.</li>
-          <li>[notfound] Nobody here, it seems, so we will try elsewhere.</li>
+          <li>[found] There you are, and you're coming home with us.</li>
+          <li>[notfound] Nobody here, it seems, so we'll try elsewhere.</li>
           <li>[plea] {GIVER} has done no harm here, so I ask you to let {GIVER} go.</li>
           <li>[granted] Very well, {GIVER} may go free.</li>
-          <li>[refused] I am sorry, but {GIVER} must come home with us.</li>
+          <li>[refused] I'm sorry, but {GIVER} has to come home with us.</li>
           <li>[goinghidden] Thank you for keeping me safe.</li>
           <li>[goingpardoned] Thank you for speaking for me.</li>
         </lines>
@@ -498,7 +498,7 @@
           </li>
         </options>
         <lines>
-          <li>[joined] Thank you, I will work hard for the colony.</li>
+          <li>[joined] Thank you, I'll work hard for the colony.</li>
         </lines>
       </li>
       <li Class="ColonyCouncil.StorylinePart">

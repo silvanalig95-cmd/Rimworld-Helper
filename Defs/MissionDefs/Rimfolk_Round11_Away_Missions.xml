@@ -135,7 +135,7 @@
         <texts>
           <li>[host] {HOST} of {PLACE} writes in {FACTION}'s name. The hay is cut and drying, rain is coming, and the town hasn't the hands to get it in. They ask the colony for two of its growers for a day and a half, and will pay.</li>
           <li>[their:tribal] A runner from {PLACE} says {FACTION}'s cut grass is lying in the open and the sky is darkening. They ask the colony for two people who know plants, for a day and a half, to help bundle it and carry it in, and will pay.</li>
-          <li>[their:medieval] The hay meadows at {PLACE} are mown, and {FACTION}'s reeve fears for them if the weather turns. He asks the colony for two people who can work a field, for a day and a half, with pay.</li>
+          <li>[their:medieval] The hay meadows at {PLACE} are mown, and {FACTION}'s reeve fears for them if the weather turns, and asks the colony for two people who can work a field, for a day and a half, with pay.</li>
           <li>[their:industrial] The baler at {PLACE} has broken down in the middle of the haying, and {FACTION} ask the colony for two good growers to turn and stack the hay by hand for a day and a half.</li>
           <li>[their:spacer] {FACTION}'s harvest drones at {PLACE} are grounded for repairs with the hay still in the field. They ask the colony for two growers, for a day and a half.</li>
           <li>[their:empire] The steward of the knight's estate at {PLACE} writes on the knight's behalf. The estate's hay must be brought in before the rain, and the hands are too few. Would the colony lend two of its growers for a day and a half? The Empire pays for help.</li>
@@ -325,7 +325,7 @@
         <texts>
           <li>[host] {HOST} of {PLACE} writes in {FACTION}'s name. The harvest is nearly in, the town will hold its harvest-home, and its own brewing has gone sour. They ask the colony for {TALE}, by a set day, at a good price.</li>
           <li>[their:tribal] {DEAD} of {FACTION} says the camp at {PLACE} will feast when the last of the harvest is in, and has nothing to drink at it. They ask the colony for {TALE}, by a set day, and will pay well.</li>
-          <li>[their:medieval] {FACTION}'s alewife at {PLACE}, {DEAD}, has lost a whole brewing to a bad cask, and the harvest supper is coming. She asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:medieval] {DEAD}, who brews for {FACTION} at {PLACE}, has lost a whole brewing to a bad cask, and the harvest supper is coming. {DEAD} asks the colony for {TALE}, by a set day, at a good price.</li>
           <li>[their:industrial] The hall at {PLACE} is booked for the harvest dance, and {FACTION}'s brewery has burned down. {DEAD} asks the colony for {TALE}, by a set day, at a good price.</li>
           <li>[their:spacer] {FACTION} at {PLACE} keep the old harvest festival, and their brewing vats have failed. {DEAD} asks the colony for {TALE}, by a set day, at a good price.</li>
           <li>[their:empire] The steward of the knight's household at {PLACE} writes under the Empire's seal. The household holds a harvest feast for its tenants, as befits its rank, and the steward, {DEAD}, asks the colony for {TALE}, at a price fitting the Empire's dignity.</li>

@@ -43,10 +43,10 @@
           <li>[hangover] {A_nameDef} drank too much last night and has done little all day for it. {B_nameDef} wants the council to make a rule about drink for everyone. Others say it is {A_nameDef}'s doing, and {A_nameDef} should make up the work.</li>
           <li>[land:river] {A_nameDef} was found asleep on the river bank this afternoon with an empty cup beside {A_objective}. {B_nameDef} wants a rule about drink for the whole colony. Others say {A_nameDef} should make up the day's work and that will be the end of it.</li>
           <li>[land:valley] {A_nameDef} has been drinking since the morning and the work in the valley fields has waited. {B_nameDef} asks the council for a rule on drink. Others would have {A_nameDef} make up the lost hours.</li>
-          <li>[tribal] {A_nameDef} drank too deep and lies by the fire instead of working. {B_nameDef} says the camp needs a rule about the drink. Others say {A_nameDef} should do {A_possessive} share and more tomorrow, and the rest be left alone.</li>
-          <li>[medieval] {A_nameDef} is in drink and has done no work today. {B_nameDef} asks the council to set a rule for the colony: how often its people may drink. Others say {A_nameDef} alone should answer for it with a day's labour.</li>
+          <li>[tribal] {A_nameDef} drank too much and lies by the fire instead of working. {B_nameDef} says the camp needs a rule about the drink. Others say {A_nameDef} should do {A_possessive} share and more tomorrow, and the rest be left alone.</li>
+          <li>[medieval] {A_nameDef} is too drunk to stand, and has done no work today. {B_nameDef} asks the council to set a rule for the colony: how often its people may drink. Others say {A_nameDef} alone should answer for it with a day's labour.</li>
           <li>[industrial] {A_nameDef} is drunk and unfit for work. {B_nameDef} wants the council to put limits on drinking for everyone. Others think {A_nameDef} should make up the hours and the matter should end there.</li>
-          <li>[spacer] {A_nameDef} is intoxicated and has missed today's work. {B_nameDef} proposes a colony rule on alcohol. Others propose that {A_nameDef} simply makes up the lost hours.</li>
+          <li>[spacer] {A_nameDef} is too drunk to work today. {B_nameDef} wants a rule on alcohol for the whole colony. Others say {A_nameDef} should make up the hours and leave everyone else out of it.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -119,7 +119,7 @@
           <li>[tribal] The brewing pots have gone cold, about {TALE} beside them. {A_nameDef} says the drink in them will spoil if the frost gets in. {COUNT} of them are full.</li>
           <li>[medieval] The ale barrels have gone cold, about {TALE} beside them. {A_nameDef} the brewer says the ale will not work in the cold, and will be spoiled if it freezes. {COUNT} barrels are full.</li>
           <li>[industrial] The fermenting barrels are at about {TALE}. {A_nameDef} says fermentation has nearly stopped and the beer will spoil if it freezes. {COUNT} barrels are full.</li>
-          <li>[spacer] The fermentation barrels read about {TALE}. {A_nameDef} reports that {COUNT} full barrels are at risk of spoiling if the temperature falls further.</li>
+          <li>[spacer] The fermentation barrels read about {TALE}. {A_nameDef} says the {COUNT} full barrels will spoil if it gets any colder.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -180,7 +180,7 @@
           <li>[tribal] The captive {X_nameDef} sings to the spirits of {TALE} at dusk. {A_nameDef}, who keeps the colony's ways of {BEAST}, wants {X_objective} taught them. {B_nameDef} says the captive will come to the fire sooner if left to {X_possessive} own songs.</li>
           <li>[medieval] The prisoner {X_nameDef} keeps the faith of {TALE} and will not be parted from it. {A_nameDef} would have the warden turn {X_objective} to {BEAST}. {B_nameDef} says a prisoner won over to the colony is worth more than one won over to a faith.</li>
           <li>[industrial] {X_nameDef} is a believer in {TALE} and prays in the cell daily. {A_nameDef} wants the warden to work on converting {X_objective} to {BEAST}. {B_nameDef} thinks recruitment will go faster if the faith question is set aside.</li>
-          <li>[spacer] {X_nameDef} follows {TALE}. {A_nameDef} wants conversion to {BEAST} made part of the warden's work. {B_nameDef} recommends recruiting {X_objective} first and leaving faith alone.</li>
+          <li>[spacer] {X_nameDef} follows {TALE}. {A_nameDef} wants conversion to {BEAST} made part of the warden's work. {B_nameDef} would recruit {X_objective} first and leave the faith alone.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -251,13 +251,13 @@
           <li>[tribal] The meat pit holds about {COUNT} days of food, and the cooks still make {THING}. {B_nameDef} asks the council to rule that only plain food is cooked until the snow goes. {A_nameDef} says the hunters should go out first.</li>
           <li>[medieval] The stores will last some {COUNT} days, and still the kitchen makes {THING}. {B_nameDef} would have the council forbid fine cooking until spring. {A_nameDef} would send the hunters out instead.</li>
           <li>[industrial] At the current rate the food stocks last about {COUNT} days, and the kitchen is still making {THING}. {B_nameDef} wants a council rule: simple meals only until spring. {A_nameDef} wants a hunting trip instead.</li>
-          <li>[spacer] Food stocks will last approximately {COUNT} days at current consumption, including {THING} production. {B_nameDef} proposes a council rule limiting cooking to simple meals. {A_nameDef} proposes a hunting trip.</li>
+          <li>[spacer] At the rate the kitchen is going, {THING} included, the food will last about {COUNT} days. {B_nameDef} wants the fine cooking stopped by council rule until spring. {A_nameDef} would rather send out a hunting party.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
           <li>
             <label>Plain meals until the thaw</label>
-            <outcome>The council ruled that only plain meals are cooked until the thaw. The orders for finer meals are paused.</outcome>
+            <outcome>The council ruled that only plain meals are cooked until the thaw. The orders for finer meals are paused at their benches, and stay paused until someone takes them up again.</outcome>
             <effects>
               <li Class="ColonyCouncil.DilemmaEffect_R12GPlainMeals" />
             </effects>
@@ -392,9 +392,9 @@
           <li>[land:island] There is nowhere to go from the island, and {X_nameDef} seems to have accepted it: {A_nameDef} says {X_pronoun} would join the colony if asked. {B_nameDef} does not trust {X_objective}. The council could also let {X_objective} go on the next boat.</li>
           <li>[land:canyon] {A_nameDef} says {X_nameDef} has given up hoping {X_possessive} own people will come down the canyon for {X_objective}, and would join the colony if asked. {B_nameDef} says the council should not forget why {X_nameDef} came here.</li>
           <li>[tribal] {A_nameDef} says the captive {X_nameDef} is ready to sit at the camp's fire as one of its own. {B_nameDef}, who fought {X_possessive} people, says no. The council must decide.</li>
-          <li>[medieval] The warden {A_nameDef} reports that the prisoner {X_nameDef} would swear to the colony if asked. {B_nameDef} counsels against it. The council may have {X_objective} asked, let {X_objective} go, or keep {X_objective} as before.</li>
-          <li>[industrial] {A_nameDef} reports that {X_nameDef}'s resistance is gone and {X_pronoun} would accept an offer to join. {B_nameDef} objects. The council has to decide.</li>
-          <li>[spacer] Warden's report: {X_nameDef} is ready to accept recruitment. {B_nameDef} has objected. The council must decide whether to recruit, release or hold.</li>
+          <li>[medieval] The warden {A_nameDef} says the prisoner {X_nameDef} would swear to the colony if asked. {B_nameDef} speaks against it. The council may have {X_objective} asked, let {X_objective} go, or keep {X_objective} as before.</li>
+          <li>[industrial] {A_nameDef} says {X_nameDef}'s resistance is gone and {X_pronoun} would accept an offer to join. {B_nameDef} objects. The council has to decide.</li>
+          <li>[spacer] The warden's log says {X_nameDef} would now accept an offer to join. {B_nameDef} has objected, and the council is asked to decide: recruit, release, or keep {X_objective} as before.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -465,7 +465,7 @@
           <li>[tribal] The dark comes early in the cold moon, and the ways into the camp have no fire by them. {A_nameDef} wants torches there. {B_nameDef} says it is better to walk round the camp at dusk than to light the way in for anyone.</li>
           <li>[medieval] The long nights have come, and the doors stand dark from late afternoon. {A_nameDef} would set lights by them. {B_nameDef} would rather a watch walked the walls at dusk.</li>
           <li>[industrial] It gets dark by four, and the outer doors have no lighting. {A_nameDef} wants lamps installed. {B_nameDef} would rather run a walk around the perimeter at dusk.</li>
-          <li>[spacer] The outer doors are unlit during the long winter evenings. {A_nameDef} wants lamps placed by them. {B_nameDef} recommends a perimeter walk at dusk instead.</li>
+          <li>[spacer] The outer doors are unlit during the long winter evenings. {A_nameDef} wants lamps placed by them. {B_nameDef} would rather someone kept watch at the gate at dusk.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -478,10 +478,10 @@
             <ways><toil>1</toil></ways>
           </li>
           <li>
-            <label>A walk round the walls at dusk</label>
-            <outcome>{A_nameDef} walks round the walls at dusk and looks out over the ground beyond.</outcome>
+            <label>A watch at the gate at dusk</label>
+            <outcome>{A_nameDef} goes out to the gate at dusk and keeps watch over the ground beyond for an hour or two.</outcome>
             <effects>
-              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>a walk round at dusk</label><to>Gate</to><hours>16~19</hours><duration>1.5~2</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>a watch at the gate at dusk</label><to>Gate</to><hours>16~19</hours><duration>1.5~2</duration></li>
             </effects>
             <ways><openness>-1</openness></ways>
           </li>
@@ -524,11 +524,11 @@
         <texts>
           <li>{A_nameDef} keeps the faith of {BEAST}, which forbids beer, smokeleaf and other drugs, and has asked the council why the colony's stores hold {COUNT} of them, {THING} most of all. {B_nameDef} says not everyone here keeps that faith, and the stores belong to everyone. The drugs could be sold, or kept apart on a shelf of their own.</li>
           <li>[land:oasis] The followers of {BEAST} come to the oasis to pray, and {A_nameDef} says beer and drugs have no place beside it. The stores hold {COUNT} of them, {THING} most of all. {B_nameDef} says others in the colony do not share that faith.</li>
-          <li>[land:coast] {A_nameDef}, who follows {BEAST}, found {COUNT} measures of beer, spirits and smokeleaf in the stores, {THING} most of all, brought in off the trading boats. {A_pronoun} wants the drugs gone. {B_nameDef} says not everyone follows {BEAST}.</li>
+          <li>[land:coast] {A_nameDef}, who follows {BEAST}, found {COUNT} measures of beer, spirits and smokeleaf in the stores, {THING} most of all. {A_pronoun} wants the drugs gone. {B_nameDef} says not everyone follows {BEAST}.</li>
           <li>[tribal] {A_nameDef} follows the ways of {BEAST}, which forbid the brew and the smoke. {A_pronoun} asks why the camp keeps {COUNT} measures of them, {THING} most of all. {B_nameDef} says the camp's stores are for everyone.</li>
           <li>[medieval] {A_nameDef}, a follower of {BEAST}, has come before the council: the colony's stores hold {COUNT} measures of ale, spirits and the like, {THING} the most, and {A_pronoun} wants them gone. {B_nameDef} says not all the colony follows {BEAST}.</li>
-          <li>[industrial] {A_nameDef} follows {BEAST}, which forbids drugs and alcohol, and {A_pronoun} objects to the {COUNT} units of beer and drugs in storage, mostly {THING}. {B_nameDef} points out that not everyone shares that belief.</li>
-          <li>[spacer] {A_nameDef} has raised an objection: {BEAST} prohibits drug use, and storage holds {COUNT} units of drugs, mostly {THING}. {B_nameDef} notes that the colony's people do not all follow {BEAST}.</li>
+          <li>[industrial] {A_nameDef} follows {BEAST}, which forbids drugs and alcohol, and {A_pronoun} objects to the {COUNT} units of beer and drugs in storage, mostly {THING}. {B_nameDef} says not everyone shares that belief.</li>
+          <li>[spacer] {A_nameDef} has raised an objection: {BEAST} prohibits drug use, and storage holds {COUNT} units of drugs, mostly {THING}. {B_nameDef} says the colony's people do not all follow {BEAST}.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>

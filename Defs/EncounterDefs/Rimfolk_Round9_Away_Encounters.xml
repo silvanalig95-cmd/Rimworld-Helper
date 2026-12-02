@@ -69,7 +69,7 @@
     <texts>
       <li>{X_nameDef} of {FACTION} told {A_nameDef} which reeds {X_possessive} people cut for their roofs and how they are laid so the rain runs off, and {A_nameDef} went down to the water to look at the reeds there.</li>
       <li>[theirLowtech] {X_nameDef} showed {A_nameDef} how {X_possessive} people cut the tall reeds late in the year, dry them in bundles and tie them onto a roof in rows from the bottom up, and {A_nameDef} went down to the water to find some.</li>
-      <li>[theirHightech] {X_nameDef} told {A_nameDef} that {X_possessive} people still thatch their barns with reeds because it keeps them cool, and showed {A_objective} how the bundles are tied, and {A_nameDef} went to look at the reeds by the water.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} that {X_possessive} people still roof their barns with reed bundles because it keeps them cool, and showed {A_objective} how the bundles are tied, and {A_nameDef} went to look at the reeds by the water.</li>
       <li>{X_nameDef} showed {A_nameDef} how to tell good roofing reed from the weak kind by bending a stem, and {A_nameDef} went down to the water to try it.</li>
     </texts>
     <effects>

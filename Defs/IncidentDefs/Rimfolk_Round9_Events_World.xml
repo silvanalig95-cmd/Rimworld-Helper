@@ -333,8 +333,8 @@
         <defaultOption>2</defaultOption>
         <options>
           <li>
-            <label>Everyone to the fields</label>
-            <outcome>The colony went out to the fields and brought in what the cold had not yet spoiled.</outcome>
+            <label>A party to the fields</label>
+            <outcome>A party went out to the fields for a few hours and brought in what the cold had not yet spoiled.</outcome>
             <effects>
               <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the harvest before the cold</label><target>Colony</target><tasks><li>Harvest</li></tasks><count>4</count><hours>7~17</hours><duration>3~4</duration></li>
               <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>200</xp></li>
@@ -342,8 +342,8 @@
             <ways><toil>1</toil></ways>
           </li>
           <li>
-            <label>Everyone to the woodpile</label>
-            <outcome>The colony spent the day at the woodpile, cutting and stacking wood for the winter.</outcome>
+            <label>A party to the woodpile</label>
+            <outcome>A party spent a few hours at the woodpile, cutting and stacking wood for the winter.</outcome>
             <effects>
               <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>wood for an early winter</label><target>Colony</target><tasks><li>Wood</li></tasks><count>4</count><hours>7~17</hours><duration>3~4</duration></li>
               <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Plants</skill><xp>150</xp></li>
@@ -401,8 +401,8 @@
         <defaultOption>2</defaultOption>
         <options>
           <li>
-            <label>Everyone out with shovels</label>
-            <outcome>The colony went out with shovels at first light and cleared the snow from the doors and the yard.</outcome>
+            <label>A digging party out with shovels</label>
+            <outcome>A digging party went out with shovels at first light and cleared the snow from the doors and the yard.</outcome>
             <effects>
               <li Class="ColonyCouncil.DilemmaEffect_SnowArea" />
               <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>digging out after the drifts</label><target>Colony</target><tasks><li>Snow</li></tasks><count>4</count><hours>6~11</hours><duration>2~3</duration></li>
@@ -468,7 +468,7 @@
           <li>[tribal] {A_nameDef} woke to the sound of {TALE} in the crop, {COUNT} of them. {B_nameDef} says someone should sit up at the edge of the field with a fire, the way the old people did.</li>
           <li>[medieval] {COUNT} {TALE} have got into the colony's fields under cover of dark. {A_nameDef} says a watcher at the field's edge would keep them off. The hunters would rather have one for the pot.</li>
           <li>[industrial] {A_nameDef} put a lamp on the fields and counted {COUNT} {TALE} in the crop, eating it. {B_nameDef} wants to sit out by the field tonight and keep them off.</li>
-          <li>[spacer] The colony's motion lights went on over the fields: {COUNT} {TALE} are in the crop, eating it in the dark.</li>
+          <li>[spacer] Someone heard the {TALE} from the yard and took a light out to the fields: {COUNT} of them are in the crop, eating it in the dark.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -537,7 +537,7 @@
           <li>[tribal] {A_nameDef} read the snow at the edge of the camp: a {BEAST}, alone and thin, came close in the night. The old people say a hungry winter brings the hunters to the fire.</li>
           <li>[medieval] {A_nameDef} found the tracks of a {BEAST} along the wall this evening. In a lean winter, {A_pronoun} says, the beasts come to where people keep animals.</li>
           <li>[industrial] {A_nameDef} has seen a {BEAST} at the edge of the colony two evenings running. The game on the land is thin this winter, and it is hungry.</li>
-          <li>[spacer] The perimeter sensors have picked up a {BEAST} close to the colony at dusk. With the game on the land this thin, {A_nameDef} thinks it will be back.</li>
+          <li>[spacer] {A_nameDef} saw a {BEAST} close to the colony at dusk, thin and in no hurry to leave. With the game on the land this scarce, {A_nameDef} thinks it will be back.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>

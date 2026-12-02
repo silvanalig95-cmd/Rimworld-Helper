@@ -46,7 +46,7 @@
           <li>[dawn] {A_nameDef} found a dead {BEAST} near the colony at first light. Whatever killed it did not stay to eat. The butcher could have it, or it could be dragged off before the scavengers find it.</li>
           <li>[tribal] {A_nameDef} came across a dead {BEAST} near the camp. The old people would not waste meat the land gives them, but they would not leave a carcass by their fire either.</li>
           <li>[medieval] A dead {BEAST} lies in the open not far from the colony, and {A_nameDef} found it. It could go to the butcher's block, or be dragged off before it draws every carrion bird and wolf in the district.</li>
-          <li>[industrial] {A_nameDef} reports a {BEAST} carcass near the colony, recently dead. It can be butchered, or hauled away from the buildings before scavengers come.</li>
+          <li>[industrial] {A_nameDef} found a {BEAST} carcass near the colony, recently dead. It can be butchered, or hauled away from the buildings before scavengers come.</li>
           <li>[spacer] There is a {BEAST} carcass near the colony. {A_nameDef} says it can be processed for meat and leather, or moved away before it draws predators.</li>
         </texts>
         <defaultOption>2</defaultOption>
@@ -188,7 +188,7 @@
           <li>[forest] In a clearing in the woods {A_nameDef} found {COUNT} plants of {BEAST}, ripe. Pick it all, or take a few roots home and leave the rest to seed, says {B_nameDef}.</li>
           <li>[tribal] {A_nameDef} found wild {BEAST} near the camp, ripe and ready, {COUNT} plants of it. The healers' way is to take what is needed and leave the rest to grow. {B_nameDef} wants to take a few roots home for a bed of the colony's own.</li>
           <li>[medieval] {A_nameDef} has found a stand of {BEAST} growing wild, {COUNT} plants, ready for gathering. Gather it all for the colony's medicine, {A_nameDef} says, or take some roots for an herb garden and leave the rest, says {B_nameDef}.</li>
-          <li>[industrial] {A_nameDef} found {COUNT} wild {BEAST} plants near the colony, ready to harvest. Picking them all would add to the medical supplies. {B_nameDef} suggests leaving some and starting a cultivated bed.</li>
+          <li>[industrial] {A_nameDef} found {COUNT} wild {BEAST} plants near the colony, ready to harvest. Picking them all would add to the medical supplies. {B_nameDef} would leave some to seed and start a bed of it at home.</li>
           <li>[spacer] {COUNT} wild {BEAST} plants near the colony are ready to harvest. {A_nameDef} wants the medicine now. {B_nameDef} wants to grow it.</li>
         </texts>
         <defaultOption>2</defaultOption>
@@ -252,9 +252,9 @@
           <li>[jungle] The jungle rain has soaked into everything. {A_nameDef} found {COUNT} of the colony's wooden walls and doors spongy with rot along the bottom. {B_nameDef} says they should be mended before they give way; {A_nameDef} would rebuild the worst in stone.</li>
           <li>[swamp] The marsh air and the rain have got into the colony's timber. {A_nameDef} pushed a thumb into a wall post this morning, and {COUNT} walls and doors are as soft. They can be mended, or the worst redone in stone.</li>
           <li>[tribal] The warm rains have rotted the foot of the lodge's timbers, {COUNT} of them gone soft. {A_nameDef} says they must be mended, or the worst replaced with stone, which does not rot.</li>
-          <li>[medieval] {A_nameDef} reports that the wet has got into the colony's timber: {COUNT} walls and doors are soft at the base. They may be mended with new wood, or the worst rebuilt in stone.</li>
+          <li>[medieval] {A_nameDef} says the wet has got into the colony's timber: {COUNT} walls and doors are soft at the base. They may be mended with new wood, or the worst rebuilt in stone.</li>
           <li>[industrial] {A_nameDef} inspected the colony's wooden structures after the rain and found {COUNT} with water damage and early rot. Repair them now, or replace the worst with stone.</li>
-          <li>[spacer] {A_nameDef} reports moisture damage to {COUNT} of the colony's wooden walls and doors after the wet spell. Repair, or replace the worst with stone.</li>
+          <li>[spacer] {A_nameDef} has found moisture damage in {COUNT} of the colony's wooden walls and doors after the wet spell. They can be repaired, or the worst replaced with stone.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -323,7 +323,7 @@
           <li>[tribal] The cold has let go for a day. {A_nameDef} says the shelters should be mended while hands can feel the work. {B_nameDef} says the beasts will be out, and the hunters should be too.</li>
           <li>[medieval] A mild day has come in the depth of winter. {A_nameDef} would have the masons and carpenters at work while it lasts. {B_nameDef} would have the hunters out in the woods.</li>
           <li>[industrial] The temperature is above freezing for the first time in days. {A_nameDef} wants the construction crew outside while it holds. {B_nameDef} says it is a good day to hunt.</li>
-          <li>[spacer] A temporary warm spell has arrived. {A_nameDef} suggests catching up on outdoor construction. {B_nameDef} suggests a hunting run.</li>
+          <li>[spacer] A warm spell has come in the middle of winter, and it won't last. {A_nameDef} wants the outdoor building caught up while it holds. {B_nameDef} would rather send out a hunting party.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -390,7 +390,7 @@
           <li>[tribal] The {TALE} have laid {COUNT} fertile eggs, and they lie where they would hatch if left. {A_nameDef} says more birds is more eggs to come. {B_nameDef} says eggs now feed people now. {FACTION} would trade for them too.</li>
           <li>[medieval] {COUNT} good eggs of the {TALE}, fertile, lie warm in the stores. {A_nameDef} would set them to hatch; {B_nameDef} wants them for the kitchen; and {FACTION} have offered a fair price for such eggs before.</li>
           <li>[industrial] {COUNT} fertilized {BEAST} eggs are in the stores at a temperature where they will hatch. {A_nameDef} wants to grow the flock. {B_nameDef} wants them for cooking. {FACTION} would buy them.</li>
-          <li>[spacer] There are {COUNT} viable {BEAST} eggs in the stores. {A_nameDef} suggests letting them hatch to expand the flock. {B_nameDef} suggests cooking them. {FACTION} would buy them.</li>
+          <li>[spacer] There are {COUNT} viable {BEAST} eggs in the stores. {A_nameDef} wants them hatched to grow the flock, {B_nameDef} wants them cooked, and {FACTION} would buy them.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -456,7 +456,7 @@
           <li>[tribal] The stores are piled to the roof and {COUNT} bundles lie in the open. {A_nameDef} wants more room made. {B_nameDef} says half of it is rags nobody will wear again, fit only for the fire.</li>
           <li>[medieval] The storehouse is full to the door, and {COUNT} lots lie about the yard. {A_nameDef} would set aside a new store. {B_nameDef} says the rags and ruined clothing should go on the fire first.</li>
           <li>[industrial] Storage is full, and {COUNT} items are lying around with nowhere to go. {A_nameDef} wants a new storage area. {B_nameDef} says the worn-out clothing should be burned to make space.</li>
-          <li>[spacer] Storage capacity is exhausted, with {COUNT} items outside storage. {A_nameDef} proposes a new storage zone. {B_nameDef} proposes disposing of the damaged clothing.</li>
+          <li>[spacer] Every storage zone is full, and {COUNT} items are lying outside them. {A_nameDef} wants a new storage zone marked. {B_nameDef} would rather get rid of the damaged clothing taking up half of it.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>

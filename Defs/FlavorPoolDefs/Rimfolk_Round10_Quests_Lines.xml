@@ -14,8 +14,8 @@
       <plain>
         <li>Take good care of it, it has seen a lot.</li>
         <li>It has kept me alive more than once, so be gentle with it.</li>
-        <li>I will send someone for it when it is done.</li>
-        <li>The grip was always the weak part, you will see.</li>
+        <li>I'll send someone for it when it's done.</li>
+        <li>The grip was always the weak part, you'll see.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>
@@ -51,8 +51,8 @@
     <defName>Rimfolk_Pool_R10Q_SeamTap</defName>
     <lines>
       <plain>
-        <li>Listen to how it rings here, that is the seam.</li>
-        <li>Give me an hour and I will show you where to dig.</li>
+        <li>Listen to how it rings here, that's the seam.</li>
+        <li>Give me an hour and I'll show you where to dig.</li>
         <li>The colour of this dust tells me we are close.</li>
       </plain>
     </lines>
@@ -64,8 +64,8 @@
     <lines>
       <plain>
         <li>There it is, right where I said.</li>
-        <li>Dig it out, and do not forget our share.</li>
-        <li>That is a good seam, so look after it.</li>
+        <li>Dig it out, and don't forget our share.</li>
+        <li>That's a good seam, so look after it.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>
@@ -87,10 +87,10 @@
     <defName>Rimfolk_Pool_R10Q_DishEaten</defName>
     <lines>
       <plain>
-        <li>[fine] That is exactly how it tasted when I was young.</li>
-        <li>[fine] I had not tasted that in fifty years, thank you.</li>
+        <li>[fine] That's exactly how it tasted when I was young.</li>
+        <li>[fine] I haven't tasted that in fifty years, thank you.</li>
         <li>[plain] Not quite as I remember it, but close, and thank you.</li>
-        <li>[plain] It is a little different, but it brought back a good deal.</li>
+        <li>[plain] It's a little different, but it brought a lot back.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>

@@ -463,7 +463,7 @@
     <titles>
       <li>Naturalists</li>
       <li>[their:tribal] Keepers of the beast-lore</li>
-      <li>[their:medieval] A herbalist and her students</li>
+      <li>[their:medieval] A herbalist with students</li>
       <li>[their:industrial] Naturalists from the university</li>
       <li>[their:spacer] An ecological survey</li>
     </titles>
@@ -471,7 +471,7 @@
       <li>A few of {FACTION} have come with notebooks, collecting jars and a great deal of patience. {X_nameDef} told {A_nameDef} they had heard there were plants and beasts on the colony's land that do not belong here, and asked to camp {PLACE} and see them.</li>
       <li>[ws:gameyear] With {SITUATION} in the region, naturalists of {FACTION} have come to count the game. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} and walk the colony's land.</li>
       <li>[their:tribal] Keepers of the beast-lore of {FACTION} have come to learn the new things growing and walking on this land, so their people will know them. {X_nameDef} asked {A_nameDef} to let them camp {PLACE}.</li>
-      <li>[their:medieval] A herbalist of {FACTION} has come with her students and a satchel of pressed leaves. {X_nameDef} told {A_nameDef} she has heard of strange plants on the colony's land and would see them before she dies, and asked to camp {PLACE}.</li>
+      <li>[their:medieval] {X_nameDef}, a herbalist of {FACTION}, has come with students and a satchel of pressed leaves. {X_nameDef} told {A_nameDef} {X_pronoun} has heard of strange plants on the colony's land and wants to see them while {X_pronoun} still can, and asked to camp {PLACE}.</li>
       <li>[their:industrial] Naturalists from a university of {FACTION} have come with sketchbooks and a camera on a tripod. {X_nameDef} told {A_nameDef} the colony's land is in their journals, and asked to camp {PLACE}.</li>
       <li>[their:spacer] An ecological survey of {FACTION} has set down near the colony to record the new species on its land. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} for a few days.</li>
     </texts>

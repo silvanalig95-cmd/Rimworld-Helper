@@ -13,7 +13,7 @@
   <ThoughtDef ParentName="Council_MemoryBase">
     <defName>Rimfolk_R9W_TorchesOnWalls</defName>
     <durationDays>1</durationDays>
-    <stages><li><label>torches on the walls</label><description>There are torches all along the walls tonight. Whatever is out there can see them too.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+    <stages><li><label>torches on the walls</label><description>There are torches all along the walls tonight, so nothing will get close without being seen.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
   </ThoughtDef>
 
 </Defs>
