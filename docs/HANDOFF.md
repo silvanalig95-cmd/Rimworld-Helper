@@ -1039,6 +1039,21 @@ most sense." So, in this order, three builds at a time:
   weather (RWE), a review of the calendar and the faith (RCF), content round 11's council
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
   (R11W); a review of the portraits in the game (RPT). Each is merged and released on its own.
+- **Done (2 December 2026, 0.373.0; round 10): a review of the portraits in the game**, in a worktree, merged;
+  `docs/review-portraits-game.md`; `docs/portrait-art/GUIDE.md` and `STUDIO-HANDOVER.md`'s changes list updated. No file
+  format changed. Fixed: on the starting pawns' page pins by name were never read (the colony's lists are empty before
+  the game starts), a picture made for one starting pawn could show on another, and the last save's owners withheld
+  faces (now the page's own pawns are read for pins, owners for the new game, a trial pick gives way to the pawn's own
+  pin); a pin by name went to a namesake of the other sex (`PinFit` needs the sexes to agree); creature hand-picks past
+  the 300 cap were dropped at once (kept in the order chosen, the earliest dropped: `CreaturePortraitMath.KeepPick`,
+  `OrderOf`, `InOrder`); notables gone from the world held their faces (`NotablesToLetGo`, once a game); the library's
+  background work only came back while a portrait was drawn (saves wrote no `people.csv`, `variants-wanted.csv` or
+  `missing.csv`; "Reload the library" never finished on the main menu; now pumped each frame by
+  `PortraitKeeper.GameComponentUpdate` and the settings' folder row). "Choose another picture" greyed out with its
+  reason (`CC_Portrait_ChooseOnlyOne`); a creature noted missing before the library has creature pictures (never a
+  Pokémon); the last game's portrait effects cleared on a new or loaded game. Not tried in the game: the start page with
+  a pinned name, 300 creature picks, a dead notable in an old save, two saves with no portrait on screen, "Reload" on
+  the main menu, the greyed menu entry. Tests: ReviewPortraitsGameTests; `CreaturePortraitTests` updated.
 - **Done (2 December 2026, 0.372.0; round 10): a review of the calendar and the faith**, in a worktree, merged;
   `docs/review-calendar-faith.md`. The save: nine days, none kept twice; six "away since tick 1311" are the starting
   colonists not chosen (world pawns of the player's faction); Yun's near-death crisis, two mild burdens, three small

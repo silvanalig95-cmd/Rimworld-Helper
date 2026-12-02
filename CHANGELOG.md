@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Portraits in the game, reviewed
+
+*2 December 2026, version 0.373.0*
+
+- On the start page of a new game, a painted picture made for one of your people by name now shows for that pawn and never for another, and the faces your last colony held are offered again.
+- A picture made for someone by name now goes only to a person of the same sex.
+- Choosing another picture for an animal keeps working after many choices, and "Choose another picture" is greyed out with the reason when no other picture fits.
+- The people list, the variants wanted and the missing list are written at every save even when no portrait was on screen, and "Reload the library" also answers on the main menu.
+- Animals without a painted picture are listed as missing even before the library has any creature pictures, and leaders and contacts long gone no longer hold faces back from strangers.
+
 ## The calendar and the faith, reviewed
 
 *2 December 2026, version 0.372.0*
