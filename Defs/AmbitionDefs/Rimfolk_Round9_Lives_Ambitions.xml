@@ -103,12 +103,13 @@
 
   <!-- ===================== A3. Busy benches ===================== -->
 
+  <!-- Retired (docs/review-lives-2.md, 2 December 2026): the same ambition as the makers' month (Rimfolk_R4L_Amb_MakersMonth), things crafted in a month at a higher count. Weight 0, so it is never pitched; one under way goes on. -->
   <ColonyCouncil.AmbitionDef>
     <defName>Rimfolk_R9P_Amb_BusyBenches</defName>
     <label>busy benches</label>
     <description>Sixty things made at the colony's benches by its people while the project runs: clothes, tools, weapons, furniture, whatever the colony needs. Only for a colony where someone crafts.</description>
     <days>30</days>
-    <weight>0.9</weight>
+    <weight>0</weight>
     <relevantCategories><li>Work</li></relevantCategories>
     <proposerSkills><li>Crafting</li></proposerSkills>
     <goals>

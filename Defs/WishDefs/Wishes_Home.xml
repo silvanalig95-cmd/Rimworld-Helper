@@ -667,7 +667,7 @@
     <triggers>
       <li>
         <key>cabin</key>
-        <thoughts><li>CabinFever</li></thoughts>
+        <thoughts><li>NeedOutdoors</li><li>Council_DlmS_CabinFever</li></thoughts>
         <boost>3</boost>
       </li>
     </triggers>

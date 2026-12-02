@@ -53,6 +53,7 @@
 
   <!-- ===================== G2. Someone people listen to ===================== -->
 
+  <!-- Retired (docs/review-lives-2.md, 2 December 2026): the same life goal as a voice people follow (Council_Asp2_Orator), its deed in the same words; its spark, the song by the fire, moved there. Weight 0, so it is never chosen; one already held goes on. -->
   <ColonyCouncil.AspirationDef>
     <defName>Rimfolk_R9P_Asp_Listened</defName>
     <label>someone people listen to</label>
@@ -60,7 +61,7 @@
     <skill>Social</skill>
     <level>10</level>
     <gain>3</gain>
-    <weight>0.7</weight>
+    <weight>0</weight>
     <goal>become someone people stop and listen to</goal>
     <deed>became someone people listen to</deed>
     <sparks><li>thought:Rimfolk_R9P_Song</li></sparks>

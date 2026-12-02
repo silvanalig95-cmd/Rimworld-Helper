@@ -37,6 +37,7 @@
   <CC_R11P_Promise_ShowRoundOwn>{FOR_nameDef} sat down with {OTHER_nameDef} there and then and told {OTHER_objective} how things are done here.</CC_R11P_Promise_ShowRoundOwn>
   <CC_R11P_Promise_WildFruit>The ripe wild plants near the colony are marked for the colony's harvest, for their {SUBJECT}.</CC_R11P_Promise_WildFruit>
   <CC_R11P_SelfHelp_WildFruit>{FOR_nameDef} has marked the ripe wild plants near the colony for the harvest, for their {SUBJECT}.</CC_R11P_SelfHelp_WildFruit>
+  <CC_R11P_GiftToRoom>The {THING} {PAWN_nameDef} made for {OTHER_nameDef} is to go in {OTHER_possessive} room. The colony's haulers will set it up there.</CC_R11P_GiftToRoom>
   <CC_R11P_Promise_Gift>{FOR_nameDef} will go to the bench, make {OTHER_nameDef} a small piece, and carry it over to {OTHER_objective}.</CC_R11P_Promise_Gift>
 
   <!-- ===================== The plans on the map ===================== -->

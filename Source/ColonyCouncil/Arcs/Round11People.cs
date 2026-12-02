@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -66,6 +67,23 @@ namespace ColonyCouncil
         private static bool Vegetable(ThingDef h) => h?.ingestible != null && (h.ingestible.foodType & FoodTypeFlags.VegetableOrFruit) != 0;
 
         /// <summary>
+        /// The game's own rule for what a growing zone here may be set to (Command_SetPlantToGrow.IsPlantAvailable: its research,
+        /// a crop sown only where it grows wild, one only for the dark), and none that needs poisoned ground, dies in the light
+        /// or grows only in caves: a bed or a field of one of those would never be sown (the second review of the lives).
+        /// </summary>
+        private static bool Sowable(ThingDef d, Map map)
+        {
+            try
+            {
+                return R11PMath.CropAllowed(Command_SetPlantToGrow.IsPlantAvailable(d, map), d.plant.RequiresPollution, d.plant.diesToLight, d.plant.cavePlant);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
         /// The crop for a new bed or field: a food crop sown in the ground that the colony may sow now (its research done, the
         /// grower skilled enough), of the game's or any mod's, by R11PMath.GardenCropScore (a vegetable first, one not grown
         /// yet first, the quicker the better), when <paramref name="kitchen"/>; else the food crop the colony grows most.
@@ -79,7 +97,7 @@ namespace ColonyCouncil
             float bestScore = -1f;
             foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading)
             {
-                if (!Sown(d) || !Researched(d) || d.plant.sowMinSkill > Math.Max(skill, 0) && grower != null) continue;
+                if (!Sown(d) || !Researched(d) || d.plant.sowMinSkill > Math.Max(skill, 0) && grower != null || !Sowable(d, map)) continue;
                 var h = d.plant.harvestedThingDef;
                 bool food = h.IsNutritionGivingIngestible && h.ingestible != null && h.ingestible.HumanEdible;
                 float score = kitchen
@@ -197,9 +215,11 @@ namespace ColonyCouncil
         {
             if (map == null) return false;
             var center = TemplatePlanner.ColonyCenter(map);
-            foreach (var t in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial).Concat(map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint)))
+            // One built, one planned, or one going up (a frame): a second builder doesn't start another meanwhile.
+            foreach (var t in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial).Concat(map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint))
+                         .Concat(map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame)))
             {
-                var d = t is Blueprint bp ? bp.def.entityDefToBuild as ThingDef : t.def;
+                var d = t is Blueprint || t is Frame ? t.def.entityDefToBuild as ThingDef : t.def;
                 if (!Sittable(d) || !t.Position.InHorDistOf(center, R11PMath.SeatNear)) continue;
                 var room = t.GetRoom();
                 if (room == null || room.PsychologicallyOutdoors) return true;
@@ -380,7 +400,10 @@ namespace ColonyCouncil
             var animal = map.mapPawns.SpawnedColonyAnimals
                 .Where(a => a.RaceProps.Animal && !a.Dead && a.training != null && !PokeWorldLink.IsPokemon(a)
                             && R11PMath.HoundAnimal(a.Faction == Faction.OfPlayer, a.playerSettings?.Master != null && a.playerSettings.Master != p, R11PLives.BondedToOther(a, p),
-                                YearFour.CanLearn(a, release), R11PLives.Knows(a, release)))
+                                YearFour.CanLearn(a, release), R11PLives.Knows(a, release))
+                            // The game's own rule for a master (its handling skill at least the animal's, handling work not
+                            // ruled out): a master the animal doesn't respect never has it follow them out.
+                            && TrainableUtility.CanBeMaster(p, a))
                 .OrderByDescending(a => a.playerSettings?.Master == p ? 2f : 0f).ThenByDescending(a => a.RaceProps.baseBodySize).FirstOrDefault();
             return animal == null ? null : new ArcCandidate { other = animal, skill = SkillDefOf.Animals, weight = People.Passionate(ArcUtil.Skill(p, SkillDefOf.Shooting)) ? 1.2f : 1f };
         }
@@ -422,7 +445,7 @@ namespace ColonyCouncil
             if (pet?.training == null || pet.Dead || p == null) return;
             try
             {
-                if (pet.playerSettings != null && pet.playerSettings.Master == null && p.Faction == pet.Faction) pet.playerSettings.Master = p;
+                if (pet.playerSettings != null && pet.playerSettings.Master == null && p.Faction == pet.Faction && TrainableUtility.CanBeMaster(p, pet)) pet.playerSettings.Master = p;
                 if (R11PLives.Obedience is TrainableDef ob && YearFour.CanLearn(pet, ob)) pet.training.SetWantedRecursive(ob, true);
                 if (R11PLives.Release is TrainableDef rel && YearFour.CanLearn(pet, rel)) pet.training.SetWantedRecursive(rel, true);
                 if (pet.playerSettings != null && pet.playerSettings.Master == p) pet.playerSettings.followFieldwork = true;
@@ -529,6 +552,54 @@ namespace ColonyCouncil
     {
         private static PrisonerInteractionModeDef reduce;
 
+        private static readonly AccessTools.FieldRef<PlayLogEntry_Interaction, InteractionDef> ChatDef = AccessTools.FieldRefAccess<PlayLogEntry_Interaction, InteractionDef>("intDef");
+
+        private static int NewestLogId()
+        {
+            int max = -1;
+            var entries = Find.PlayLog?.AllEntries;
+            if (entries != null)
+                foreach (var e in entries)
+                    if (e != null && e.LogID > max) max = e.LogID;
+            return max;
+        }
+
+        /// <summary>
+        /// The warden's own visits to this prisoner since the story began: the game's warden's chats between the two in the play
+        /// log, counted as they come (the record of chats is the warden's with anyone, so a second prisoner's visits counted for
+        /// this one). A log with none of theirs falls back on that record grown by as many while this prisoner's last visitor was
+        /// the warden. The tag keeps the count, the last entry read and the record when it began.
+        /// </summary>
+        private static bool Visited(Arc arc, Pawn x)
+        {
+            R11PMath.ReadChats(arc.tag, out int chats, out int seen, out float baseRecord);
+            int now = Find.TickManager.TicksGame;
+            int max = seen;
+            var entries = Find.PlayLog?.AllEntries;
+            if (entries != null)
+                foreach (var e in entries)
+                {
+                    if (e == null || e.LogID <= seen) continue;
+                    if (e.LogID > max) max = e.LogID;
+                    if (now - e.Age < arc.startedTick || !(e is PlayLogEntry_Interaction pi) || !pi.Concerns(x) || !pi.Concerns(arc.pawn)) continue;
+                    InteractionDef def;
+                    try
+                    {
+                        def = ChatDef(pi);
+                    }
+                    catch
+                    {
+                        continue;
+                    }
+                    if (R11PMath.WardenChat(def?.defName)) chats++;
+                }
+            arc.tag = R11PMath.ChatsKey(chats, max, baseRecord);
+            if (R11PMath.TalkedEnough(chats)) return true;
+            float record = arc.pawn.records?.GetValue(RecordDefOf.PrisonersChatted) ?? 0f;
+            string last = x.guest?.lastRecruiterName;
+            return chats == 0 && !last.NullOrEmpty() && (last == arc.pawn.LabelShort || last == arc.pawn.Name?.ToStringShort) && R11PMath.TalkedEnough((int)(record - baseRecord));
+        }
+
         private static PrisonerInteractionModeDef Reduce => reduce ??= DefDatabase<PrisonerInteractionModeDef>.GetNamedSilentFail("ReduceResistance");
 
         private static bool Winning(Pawn x) =>
@@ -553,7 +624,11 @@ namespace ColonyCouncil
             if (social == null || social.TotallyDisabled || !R11PMath.Talker(social.Level, People.Passionate(social), R9PLives.Does(p, R11PLives.Warden))) return null;
             var x = map.mapPawns.PrisonersOfColonySpawned.Where(Winning).OrderByDescending(o => o.guest.resistance).FirstOrDefault();
             if (x == null || x.guest.resistance <= 0f) return null;
-            return new ArcCandidate { key = x.thingIDNumber.ToString(), name = x.LabelShort, skill = SkillDefOf.Social, weight = People.Passionate(social) ? 1.2f : 0.9f };
+            return new ArcCandidate
+            {
+                key = x.thingIDNumber.ToString(), name = x.LabelShort, skill = SkillDefOf.Social, weight = People.Passionate(social) ? 1.2f : 0.9f,
+                tag = R11PMath.ChatsKey(0, NewestLogId(), p.records?.GetValue(RecordDefOf.PrisonersChatted) ?? 0f)
+            };
         }
 
         /// <summary>After the first visits: a share of their resistance off. Once they've joined: the newcomer is the story's other.</summary>
@@ -582,11 +657,13 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>Stage 1: they've joined the colony.</summary>
+        /// <summary>Stage 0: the warden's own two visits to them. Stage 1: they've joined the colony.</summary>
         public override bool CustomGate(Arc arc, ArcGate gate)
         {
             var x = Prisoner(arc);
-            return arc.stage == 1 && x != null && !x.Dead && Joined(x);
+            if (x == null || x.Dead) return false;
+            if (arc.stage == 0) return x.IsPrisonerOfColony && Visited(arc, x);
+            return arc.stage == 1 && Joined(x);
         }
 
         /// <summary>Dead, gone from the cells (released, escaped, sold) or no longer to be won over.</summary>
@@ -628,6 +705,31 @@ namespace ColonyCouncil
         private static List<IntVec3> Cells(Wish w) => LifeNewMath.Decode(w.subjectKey).Select(c => new IntVec3(c.x, 0, c.z)).ToList();
 
         /// <summary>The way on foot from the door nearest the biggest field to the field's edge (four ways, over open ground), or null.</summary>
+        /// <summary>
+        /// The floor for the way: one the colony can build now and pay for over every cell of it, the one that lies on most of
+        /// them by the ground's own footing (soft or wet ground takes no stone: wood there, or a mod's light floor), stone
+        /// first, then the cheapest (R11PMath.PathFloorScore).
+        /// </summary>
+        public static TerrainDef PathFloor(Map map, List<IntVec3> cells)
+        {
+            if (map == null || cells == null || cells.Count == 0) return null;
+            TerrainDef best = null;
+            float bestScore = 0f;
+            foreach (var t in DefDatabase<TerrainDef>.AllDefsListForReading)
+            {
+                if (!t.BuildableByPlayer || !t.IsFloor || t.IsWater || !t.IsResearchFinished || t.CostList.NullOrEmpty() || !Avail.CanBuild(t, map)) continue;
+                if (!t.CostList.All(c => c?.thingDef != null && map.resourceCounter.GetCount(c.thingDef) >= c.count * cells.Count)) continue;
+                var need = t.terrainAffordanceNeeded;
+                int fits = need == null ? cells.Count : cells.Count(c => c.InBounds(map) && c.GetTerrain(map)?.affordances?.Contains(need) == true);
+                bool stony = t.CostList.Any(c => c.thingDef.stuffProps?.categories?.Contains(StuffCategoryDefOf.Stony) == true);
+                float score = R11PMath.PathFloorScore(fits, stony, t.CostList.Sum(c => c.thingDef.BaseMarketValue * c.count));
+                if (score <= bestScore) continue;
+                bestScore = score;
+                best = t;
+            }
+            return best;
+        }
+
         public static List<IntVec3> Way(Map map)
         {
             if (map == null) return null;
@@ -675,12 +777,15 @@ namespace ColonyCouncil
             if (way == null) yield break;
             var bare = way.Where(c => Bare(c, map)).ToList();
             if (!R11PMath.PathWorth(way.Count, bare.Count)) yield break;
-            var floor = DilemmaEffect_SoftGround.Floor(map, bare.Count);
-            if (floor == null || !bare.Any(c => GenConstruct.CanPlaceBlueprintAt(floor, c, Rot4.North, map).Accepted)) yield break;
+            // Only the cells the floor will lie on (soft or wet ground takes no stone), and enough of them: the wish named
+            // every bare cell, so a way half over mud could never be four fifths laid.
+            var floor = PathFloor(map, bare);
+            var layable = floor == null ? new List<IntVec3>() : bare.Where(c => GenConstruct.CanPlaceBlueprintAt(floor, c, Rot4.North, map).Accepted).ToList();
+            if (!R11PMath.PathWorth(way.Count, layable.Count)) yield break;
             var c0 = Candidate(People.Passionate(ArcUtil.Skill(pawn, SkillDefOf.Plants)) ? 1.1f : 0.9f, "CC_R11P_Reason_Path".Translate(pawn.Named("PAWN"), way.Count.Named("COUNT")).Resolve());
-            c0.subjectKey = LifeNewMath.Encode(bare.Select(c => (c.x, c.z)));
+            c0.subjectKey = LifeNewMath.Encode(layable.Select(c => (c.x, c.z)));
             c0.subjectLabel = floor.label;
-            c0.targetValue = bare.Count;
+            c0.targetValue = layable.Count;
             yield return c0;
         }
 
@@ -721,7 +826,7 @@ namespace ColonyCouncil
             try
             {
                 var cells = Cells(w).Where(c => Bare(c, map)).ToList();
-                var floor = DilemmaEffect_SoftGround.Floor(map, Math.Max(1, cells.Count));
+                var floor = PathFloor(map, cells);
                 if (floor == null) return false;
                 int marked = 0;
                 foreach (var c in cells)
@@ -748,6 +853,12 @@ namespace ColonyCouncil
     /// </summary>
     public class R11PWishWorker_ShowRound : R4LWishWorker_Visit
     {
+        /// <summary>
+        /// The newcomer is already the one an open wish is about (another old hand's hour with them, any other): one at a
+        /// time, so a newcomer isn't sent for by everyone in their first days.
+        /// </summary>
+        private static bool AskedAbout(Pawn o) => CouncilGameComponent.Instance?.OpenWishes.Any(w => w.other == o) ?? false;
+
         public override IEnumerable<WishCandidate> CandidatesFor(Pawn pawn)
         {
             var map = HomeMap(pawn);
@@ -756,7 +867,7 @@ namespace ColonyCouncil
             if (social == null || social.TotallyDisabled || !R11PMath.Guide(ArcUtil.DaysHere(pawn), social.Level, People.Passionate(social))) yield break;
             var newcomer = map.mapPawns.FreeColonistsSpawned
                 .Where(o => o != pawn && !o.Dead && !o.IsQuestLodger() && !o.DevelopmentalStage.Baby() && R11PMath.Newcomer(ArcUtil.DaysHere(o)) && ArcUtil.Opinion(pawn, o) > -10
-                            && !Round4Lives.Friends(pawn, o))
+                            && !Round4Lives.Friends(pawn, o) && !AskedAbout(o))
                 .OrderBy(ArcUtil.DaysHere).FirstOrDefault();
             if (newcomer == null) yield break;
             var c = Candidate(People.Passionate(social) ? 1.3f : 1f, "CC_R11P_Reason_ShowRound".Translate(pawn.Named("PAWN"), newcomer.Named("OTHER")).Resolve());
@@ -952,8 +1063,46 @@ namespace ColonyCouncil
             if (map == null || w.baseline < 0f) return false;
             int since = (int)w.baseline;
             return map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial).Concat(map.listerThings.ThingsInGroup(ThingRequestGroup.MinifiedThing))
-                .Any(t => (t.thingIDNumber > since || (t is MinifiedThing m && m.InnerThing != null && m.InnerThing.thingIDNumber > since))
-                          && (t is MinifiedThing mm ? mm.InnerThing?.def.IsArt ?? false : t.def.IsArt) && MadeBy(t, w.Beneficiary));
+                .Any(t => Piece(t, since, w.Beneficiary));
+        }
+
+        /// <summary>
+        /// A piece of art signed by them, made since it was asked, set up or packed; a packed one only once it is out of the
+        /// hand-over (the play-out keeps it forbidden until it lies at the friend's feet).
+        /// </summary>
+        private static bool Piece(Thing t, int since, Pawn by) =>
+            t != null && (t.thingIDNumber > since || (t is MinifiedThing m && m.InnerThing != null && m.InnerThing.thingIDNumber > since))
+            && (t is MinifiedThing mm ? mm.InnerThing?.def.IsArt ?? false : t.def.IsArt) && MadeBy(t, by) && !(t is MinifiedThing && t.IsForbidden(Faction.OfPlayer));
+
+        /// <summary>
+        /// Met: the piece, still packed where the hand-over left it (or where the haulers took it), is planned for the friend's
+        /// own room, an install blueprint for the colony's own people, so the room the wish was about has its art. One set up
+        /// already, or a friend with no room of their own or art in it now, is left as it is.
+        /// </summary>
+        public override void OnMet(Wish w)
+        {
+            var a = w.Beneficiary;
+            var b = w.other;
+            var map = a?.MapHeld;
+            if (map == null || b == null || b.Dead || w.baseline < 0f) return;
+            try
+            {
+                var room = RoomUtil.PrivateRoom(b);
+                if (room == null || room.PsychologicallyOutdoors || room.Map != map || R9PArcWorker_Hall.HasArt(room)) return;
+                int since = (int)w.baseline;
+                var piece = map.listerThings.ThingsInGroup(ThingRequestGroup.MinifiedThing).OfType<MinifiedThing>()
+                    .Where(m => m.Spawned && Piece(m, since, a) && InstallBlueprintUtility.ExistingBlueprintFor(m) == null).OrderByDescending(m => m.thingIDNumber).FirstOrDefault();
+                var inner = piece?.InnerThing;
+                if (inner == null || !PersonalTouchTracker.FindCell(room, map, inner.def, inner.Stuff, out var cell, out var rot)) return;
+                GenConstruct.PlaceBlueprintForInstall(piece, cell, map, rot, Faction.OfPlayer);
+                // apart: news of the piece planned for the friend's room; the hand-over before it played out on the map.
+                Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R11P_GiftToRoom".Translate(a.Named("PAWN"), b.Named("OTHER"), inner.LabelNoCount.Named("THING")).Resolve(),
+                    new LookTargets(new TargetInfo(cell, map)), MessageTypeDefOf.NeutralEvent);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("round 11: the gift set in the friend's room", e);
+            }
         }
 
         public override string OnPromised(Wish w) => Give(w) ? "CC_R11P_Promise_Gift" : null;

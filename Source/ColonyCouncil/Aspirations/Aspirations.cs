@@ -684,7 +684,8 @@ namespace ColonyCouncil
                 }
             foreach (var d in DefDatabase<AspirationDef>.AllDefsListForReading)
             {
-                if (done.Contains(d) || !DilemmaRole.Fits(d.who, p, d.children) || !OldEnough(d, p) || d.AgainstBeliefsOf(p) || !SafeCanHave(d, p)) continue;
+                // A retired goal (weight 0, kept loadable for old saves: one already held goes on) is never chosen.
+                if (d.weight <= 0f || done.Contains(d) || !DilemmaRole.Fits(d.who, p, d.children) || !OldEnough(d, p) || d.AgainstBeliefsOf(p) || !SafeCanHave(d, p)) continue;
                 // The heart's need they lack most makes the goals that answer it a little likelier (Heart/).
                 result.Add((d, Sparked(d, p, afterAFight.TryGetValue(d, out int fought) ? fought : 0), d.weight * (d.who?.passion != null || d.who?.anyTrait != null ? 2f : 1f) * Heart.GoalFactor(p, d)
                                               * (d.Worker is AspirationWorker_Spouse ? AspirationWorker_Spouse.FaithFactor(p) : 1f)

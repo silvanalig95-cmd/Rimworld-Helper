@@ -1,0 +1,7 @@
+# The colonists' own lives: pieces retired as true duplicates (docs/review-lives-2.md). Each stays loadable for old saves
+# (a wish open, a goal held, an ambition under way goes on) but has weight 0, so it never comes again; the frames skip a
+# piece of weight 0 (CouncilGameComponent, CouncilDynamics, Aspirations, Ambitions). Tools/lives_coverage.py leaves them
+# out of its counts and fails --check if one can come again. "defName why"
+Rimfolk_LivR7_Wish_Cloth the same wish as cloth put by for mending (Rimfolk_Wish_Mending): a tailor wants textiles in store before the cold
+Rimfolk_R9P_Asp_Listened the same life goal as a voice people follow (Council_Asp2_Orator), its deed in the same words; its spark moved there
+Rimfolk_R9P_Amb_BusyBenches the same ambition as the makers' month (Rimfolk_R4L_Amb_MakersMonth), things crafted in a month at a higher count
