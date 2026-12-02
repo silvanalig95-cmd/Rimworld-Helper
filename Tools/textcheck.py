@@ -24,8 +24,12 @@ from collections import Counter
 TAG_BLOCK = re.compile(r"^\[([^\]]*)\]\s*")
 BRACE = re.compile(r"\{([^{}]+)\}")
 SQUARE = re.compile(r"\[([^\[\]]+)\]")
-# A pronoun placeholder opening a sentence ("... home. {A_pronoun} said") isn't capitalized by the game.
-LOWER_START = re.compile(r"(^(\[[^\]]*\]\s*)?|[.!?]\s+|\\n)\{[A-Z]+_(pronoun|possessive|objective|definite|indefinite)\}")
+# No warning for a pronoun placeholder opening a sentence ("... home. {A_pronoun} said"): the game capitalizes it. Every
+# text filled by the game's grammar (Translate with arguments, Formatted) goes through GenText.CapitalizeSentences, which
+# capitalizes the first letter after ". ", "!", "?", ":" and a line break, and the first letter of a text that starts with
+# a placeholder. The player's save (1.7, 28 November 2026) shows "...where it meets the walls. She wants a firebreak cut"
+# for Rimfolk_DlmR4_DryGrass's "{A_pronoun} wants", and "...with them: It is talked about" for CC_Renown_Colony_Up_5's
+# ": it is". Every placeholder for a person reaches the game's grammar (Rimfolk's own Texts.Fill leaves them to it).
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 KNOWN_SUFFIXES = {
     "nameDef", "nameFull", "nameIndef", "labelShort", "label", "definite", "indefinite", "pronoun", "possessive",
@@ -160,8 +164,6 @@ def check(path):
         if onums - nnums:
             (errors if "Almanac" in path else warnings).append(
                 f"{path}: {p} numbers changed: lost {sorted(onums - nnums)}")
-        if LOWER_START.search(nt) and not LOWER_START.search(ot):
-            warnings.append(f"{path}: {p} a sentence starts with a pronoun placeholder (it would show lowercase): {nt.strip()[:80]!r}")
         if nt.count("->") != ot.count("->") or (ot.split("->")[0] if "->" in ot else "") != (nt.split("->")[0] if "->" in nt else ""):
             errors.append(f"{path}: {p} rule key changed")
 
