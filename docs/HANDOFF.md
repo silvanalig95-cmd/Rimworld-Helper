@@ -1033,7 +1033,8 @@ most sense." So, in this order, three builds at a time:
   character (RSO), content round 10's quests at home and storylines (R10Q), a review of the
   integrations with the player's other mods (RIN), a review of the colony's voice and memory (RVO), a review of the interface, the Almanac and the
   advisor (RUI), a review of the practical helpers: building, fields, hauling, gear, animals (RQL),
-  content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO). Each is merged and released on its own.
+  content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO),
+  a review of the storyteller layer and its pace (RST). Each is merged and released on its own.
 - **Done (2 December 2026, 0.364.0; round 10): a review of the interface, the Almanac, the advisor and the
   settings**, in a worktree, merged; `docs/review-interface-almanac.md`. Fixed: the quick setups "Council only" and
   "Advisor only" left 21 switches on (the land, the wild, personal touches never in `SystemSections`; 9 switches that
