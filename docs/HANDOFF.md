@@ -1028,7 +1028,8 @@ most sense." So, in this order, three builds at a time:
   heart, decrees and harm (RHD); a Quiet Wonders sweep (QWS; the player: "are quiet wonders also considered for all kinsd
   of occurences besides gods? perhaps they also fit elsewhere"); the gods' frequency (GWL); content round 9's people
   (R9P) and land and world (R9W). Running next, in worktrees: a review of the quests and storylines (RQS), a review of
-  the everyday ailments, setbacks and pressures against the harm rule (RAS). Each is merged and released on its own.
+  the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
+  and the beasts (RSB). Each is merged and released on its own.
 - **Done (2 December 2026, 0.353.0; part of round 9 above): content round 9, the land and the world**, in a worktree,
   merged; `docs/content-round-9-world.md`. Code `Happenings/Round9World*.cs` (`HappeningWorker_R9W`, effects `R9WDig`,
   `R9WPlantFelled`, `R9WScrub`, `R9WFenceBank`), `Gods/OnMap/OwnRound9.cs` (`R9GGods`, `R9GLand`, the three between).
