@@ -303,6 +303,12 @@ namespace ColonyCouncil
         public static bool DoorPointless(int roomA, int roomB, bool indoorsA, bool indoorsB, int openSides) =>
             openSides >= 3 || (roomA == roomB && roomA >= 0 && indoorsA && indoorsB);
 
+        /// <summary>
+        /// What closes a side of a door, so it doesn't count as open: a wall, another door, anything built like a wall, and
+        /// a fence (a pen's gate stands between two lengths of fence; people can climb a fence, but it is the pen's wall).
+        /// </summary>
+        public static bool ClosesSide(bool wall, bool door, bool wallLike, bool fence) => wall || door || wallLike || fence;
+
         // ---------------- Walls ----------------
 
         /// <summary>A stub this long or shorter, hanging off a proper wall, is a leftover; longer ones may be a partition or a roof's support.</summary>

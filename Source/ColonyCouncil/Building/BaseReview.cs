@@ -580,6 +580,8 @@ namespace ColonyCouncil
             foreach (var b in map.listerBuildings.allBuildingsColonist)
             {
                 if (!(b is Building_Door door) || door.def.size != IntVec2.One) continue;
+                // A door in a wall still going up separates nothing yet; once the wall stands it does.
+                if (BesideWallToCome(door.Position, map)) continue;
                 int open = 0;
                 var sides = new List<Room>();
                 var indoors = new List<bool>();
@@ -588,7 +590,9 @@ namespace ColonyCouncil
                     var c = door.Position + GenAdj.CardinalDirections[i];
                     if (!c.InBounds(map)) continue;
                     var ed = c.GetEdifice(map);
-                    if (ed != null && (ed.def.IsWall || ed.def.IsDoor || TemplatePlanner.IsWallLike(ed.def))) continue;
+                    // A fence closes a side as a wall does: a pen's gate stands between two lengths of fence, and people
+                    // could walk over the fence, but the gate is what the animals are kept in by.
+                    if (ed != null && Closes(ed.def)) continue;
                     if (!c.Walkable(map)) continue;
                     open++;
                     var room = c.GetRoom(map);
@@ -608,6 +612,41 @@ namespace ColonyCouncil
                 cells = pointless.Select(d => d.Position).ToList(), mapLabel = "CC_Base_Map_Doors".Translate().Resolve(),
                 fixLabel = "CC_Base_TakeDown".Translate().Resolve(), fixTip = "CC_Base_TakeDownTip".Translate().Resolve(), fix = () => Deconstruct(map, pointless.Cast<Thing>().ToList())
             });
+        }
+
+        /// <summary>What closes a side of a door: a wall, another door, anything built like a wall, or a fence.</summary>
+        internal static bool Closes(ThingDef d) =>
+            d != null && BaseReviewMath.ClosesSide(d.IsWall, d.IsDoor, TemplatePlanner.IsWallLike(d), d.building?.isFence ?? false);
+
+        /// <summary>A wall, door or fence still to be built (its blueprint or frame) on a cell beside this one.</summary>
+        internal static bool BesideWallToCome(IntVec3 c, Map map)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                var n = c + GenAdj.CardinalDirections[i];
+                if (!n.InBounds(map)) continue;
+                var things = n.GetThingList(map);
+                for (int j = 0; j < things.Count; j++)
+                {
+                    var t = things[j];
+                    if ((t is Blueprint || t is Frame) && t.def.entityDefToBuild is ThingDef td && Closes(td)) return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>Anything still to be built (a blueprint or frame) on the cell or beside it.</summary>
+        internal static bool BuildingOnOrBeside(IntVec3 c, Map map)
+        {
+            for (int i = -1; i < 4; i++)
+            {
+                var n = i < 0 ? c : c + GenAdj.CardinalDirections[i];
+                if (!n.InBounds(map)) continue;
+                var things = n.GetThingList(map);
+                for (int j = 0; j < things.Count; j++)
+                    if (things[j] is Blueprint || things[j] is Frame) return true;
+            }
+            return false;
         }
 
         // ---------------- Walls ----------------
@@ -652,6 +691,8 @@ namespace ColonyCouncil
             {
                 var cells = run.Select(c => walls[c]).ToList();
                 if (cells.Any(w => HoldsSomething(w, map))) continue;
+                // The first lengths of a wall still going up (its blueprints or frames beside them) separate nothing yet.
+                if (cells.Any(w => BesideWallToCome(w.Position, map))) continue;
                 runs++;
                 things.AddRange(cells);
             }
@@ -724,7 +765,9 @@ namespace ColonyCouncil
                 bool anyUser = net.connectors.Count > 0 || net.powerComps.Count > 0 || net.batteryComps.Count > 0 || others.Count > 0;
                 if (!anyUser)
                 {
-                    orphan.AddRange(conduits.Values);
+                    // A line still being laid (more of it, or what it is for, still a blueprint or frame) is no orphan:
+                    // the built part of a run waits for the rest.
+                    if (!conduits.Values.Any(t => BuildingOnOrBeside(t.Position, map))) orphan.AddRange(conduits.Values);
                     continue;
                 }
                 // A conduit is used when something draws from it, or a powered building stands on or beside it, or
@@ -988,6 +1031,15 @@ namespace ColonyCouncil
             if (lobby.GetEdifice(map) != null || !lobby.Standable(map) || door2.GetEdifice(map) != null || !beyond.Walkable(map)) return null;
             var doorDef = door.def;
             var doorStuff = door.Stuff;
+            // A door the colony can't build now (an ancient one found on the map, one of a research not done in this
+            // game) gives way to the colony's own door, of a material it has.
+            if (!Avail.CanBuild(doorDef, map))
+            {
+                doorDef = RoomPlanConfig.DoorOptions(map).FirstOrDefault();
+                if (doorDef == null) return null;
+                doorStuff = doorDef.MadeFromStuff ? MaterialPicker.Pick(doorDef, map, 1, MaterialUse.Door) : null;
+                if (doorDef.MadeFromStuff && doorStuff == null) return null;
+            }
             var rot = door.Rotation;
             if (!GenConstruct.CanPlaceBlueprintAt(doorDef, door2, rot, map, false, null, null, doorStuff).Accepted) return null;
             // The freezer wall's material beside the door, else the usual.
@@ -1002,7 +1054,8 @@ namespace ColonyCouncil
                     break;
                 }
             }
-            wallStuff ??= GenStuff.DefaultStuffFor(wallDef);
+            // Else what the room planner would pick for two lengths of wall from the stores (not wood the colony may not have).
+            wallStuff ??= MaterialPicker.Pick(wallDef, map, 2, MaterialUse.Wall) ?? GenStuff.DefaultStuffFor(wallDef);
             var walls = new List<IntVec3>();
             for (int i = 0; i < 2; i++)
             {

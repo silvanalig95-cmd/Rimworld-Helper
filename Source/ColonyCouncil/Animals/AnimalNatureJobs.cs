@@ -189,7 +189,8 @@ namespace ColonyCouncil
                 if (fallen == null) return;
                 if (!GenPlace.TryPlaceThing(fallen, cell, map, ThingPlaceMode.Direct) && !fallen.Spawned)
                     GenPlace.TryPlaceThing(fallen, cell, map, ThingPlaceMode.Near);
-                FleckMaker.ThrowDustPuff(cell, map, 0.8f);
+                // Quiet Wonders' dust where it spills, the game's own puff without it.
+                if (!QWSweep.Dust(map, cell, 0.8f)) FleckMaker.ThrowDustPuff(cell, map, 0.8f);
                 AnimalTempers.KnockedOver(pawn, fallen);
             }
             catch (Exception e)

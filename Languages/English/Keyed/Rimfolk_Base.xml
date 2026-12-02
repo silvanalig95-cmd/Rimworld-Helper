@@ -70,13 +70,13 @@
 
   <!-- Doors, walls, conduits and pipes. -->
   <CC_Base_Doors>{0} door(s) that separate nothing</CC_Base_Doors>
-  <CC_Base_Doors_Detail>Both sides of the door are the same room, or there is no wall beside it. Left from a wall that came down, it only slows people on their way. Take it down and the materials come back.</CC_Base_Doors_Detail>
+  <CC_Base_Doors_Detail>Both sides of the door are the same room, or there is no wall or fence beside it. Left from a wall that came down, it only slows people on their way. Take it down and the materials come back. A door in a wall still being built is not counted.</CC_Base_Doors_Detail>
   <CC_Base_Stubs>{0} stub(s) of wall, {1} piece(s)</CC_Base_Stubs>
-  <CC_Base_Stubs_Detail>Short runs of wall that separate nothing, hanging off a proper wall: left from rebuilding. Walls with a lamp on them or holding up a roof on their own are not counted.</CC_Base_Stubs_Detail>
+  <CC_Base_Stubs_Detail>Short runs of wall that separate nothing, hanging off a proper wall: left from rebuilding. Walls with a lamp on them, holding up a roof on their own, or part of a wall still being built are not counted.</CC_Base_Stubs_Detail>
   <CC_Base_Conduits>{0} conduit(s) lead nowhere, in {1} run(s)</CC_Base_Conduits>
   <CC_Base_Conduits_Detail>Runs of conduit from a fork or a used piece out to an end with nothing on it. Every conduit can short out and start a fire; the ones that feed nothing only add to that. Take them down and the steel comes back.</CC_Base_Conduits_Detail>
   <CC_Base_OrphanConduits>{0} conduit(s) joined to nothing</CC_Base_OrphanConduits>
-  <CC_Base_OrphanConduits_Detail>A stretch of conduit with no generator, battery or user on it at all: left from something moved. Take it down and the steel comes back.</CC_Base_OrphanConduits_Detail>
+  <CC_Base_OrphanConduits_Detail>A stretch of conduit with no generator, battery or user on it at all: left from something moved. Take it down and the steel comes back. A line still being laid is not counted.</CC_Base_OrphanConduits_Detail>
   <CC_Base_Pipes>{N} {KIND} pipe(s) lead nowhere, in {RUNS} run(s)</CC_Base_Pipes>
   <CC_Base_Pipes_Detail>Runs of pipe from a fork or a fixture out to an end with nothing on it. Take them down and the materials come back.</CC_Base_Pipes_Detail>
   <!-- Lines under the walls (Building/LineRoutes.cs). -->
