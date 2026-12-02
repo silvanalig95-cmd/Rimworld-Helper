@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The content round 10's peoples' events (docs/content-round-10-peoples.md; Source/ColonyCouncil/Peoples/Round10/R10PPeoples.cs):
+    one each for the ten peoples with the fewest events of their own, counted on 2 December 2026 (the road league, the herding folk,
+    the pilgrim fellowship and the Choir of the Spire with seven; the hospitaller order, the learned society, the Stormglass
+    Conclave, the Kiln Guild, the Signal Line and the Hollow Fleet with eight). Each from a people of its calling at peace with the
+    colony, told in that people's own age ([age0] tribal to [age3] spacer: PeopleEvents.AgeTags), read from the map, and answered
+    with the frame's own effects on the map. {A} is the colony's best at the work the event asks for, never one drafted, in a break,
+    down or on the player's order; {X} the people's visitor at the gate; {TALE}, {THING}, {COUNT} and {ENEMY} what each worker fills.
+    Plain words (event cards); spoken lines one sentence each.
+  -->
+
+  <!-- ===================== The road league: the broken axle ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_BrokenAxle</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the broken axle</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PBrokenAxle</workerClass>
+    <baseChance>0.45</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>traders</li></callings>
+        <group>Visitors</group>
+        <ages>22~55</ages>
+        <stayHours>8~12</stayHours>
+        <answerDays>0.4</answerDays>
+        <titles>
+          <li>The broken axle</li>
+          <li>A league cart stuck on the road</li>
+        </titles>
+        <texts>
+          <li>[age0|age1] {X_nameDef}, a carter of {FACTION}, has come up to the gate with a guard and the two halves of a cart's axle over {X_possessive} shoulder. The axle cracked on the road past the colony, and the cart is standing there with its load. {X_pronoun} asks whether {A_nameDef} could make a new one at the gate from {TALE}, and the league would pay {COUNT} silver for it.</li>
+          <li>[age0|age1,winter] {X_nameDef} of {FACTION} has come to the gate through the cold with a guard and a split axle on {X_possessive} back. The cart is stuck on the road past the colony, and the oxen won't stand in the snow for long. {X_pronoun} asks whether {A_nameDef} could make a new axle from {TALE}, and the league would pay {COUNT} silver.</li>
+          <li>[age2] {X_nameDef} of {FACTION} has walked up to the gate with a guard, carrying a cracked half-shaft wrapped in sacking. The league's truck broke down on the road past the colony with its load still on it. {X_pronoun} asks whether {A_nameDef} could make a new one at the gate from {TALE}, for {COUNT} silver.</li>
+          <li>[age3] {X_nameDef}, a hauler of {FACTION}, has come to the gate with a guard and a burnt-out drive coupling in a case. The league's hauler has stopped on the road past the colony and won't go on without it. {X_pronoun} asks whether {A_nameDef} could make a new one at the gate from {TALE}, for {COUNT} silver.</li>
+          <li>[age2|age3] {X_nameDef}, a wayfarer of {FACTION}, is at the gate with a guard and a broken part of the league's truck. It needs {TALE} and a good crafter, {X_pronoun} says, and the league pays {COUNT} silver for good work and writes the colony into the Waystone Book in good ink.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} mends it at the gate ({COUNT} silver)</label>
+            <outcome>{A_nameDef} carries {TALE} out to the gate and makes the new part there. {X_nameDef} pays the league's {COUNT} silver at the gate.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>{TALE} for the league's cart</label><variant>true</variant><steward>false</steward></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>mending the league's axle</label><to>Stranger</to><work>Smith</work><hours>7~19</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Crafting</skill><xp>600</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Paid" />
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>4</amount></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Remember"><kind>favorDone</kind><about>x</about></li>
+            </effects>
+          </li>
+          <li>
+            <label>Sell them {TALE} to mend it themselves</label>
+            <outcome>{TALE} is carried out to {X_nameDef} at the gate, and the league pays for the material, less than for the work.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>{TALE} for the league's cart</label><variant>true</variant><steward>false</steward></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Paid"><factor>0.6</factor></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} goes back to the cart on the road to wait for the next league carter.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway"><ofGroup>true</ofGroup></li>
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[mended] That's better than the one the cart came with, and the book will say so.</li>
+          <li>[mended] Good work, and good ink for the colony in the Waystone Book.</li>
+          <li>[bought] That will do, and we'll have it fitted before dark.</li>
+          <li>[later] Then we'll wait on the road for the next league carter.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== The herding folk: the herders' beast-doctor ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_BeastDoctor</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the herders' beast-doctor</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PBeastDoctor</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>herders</li></callings>
+        <group>Visitors</group>
+        <ages>30~65</ages>
+        <stayHours>8~12</stayHours>
+        <answerDays>0.4</answerDays>
+        <titles>
+          <li>The herders' beast-doctor</li>
+          <li>A herder for the colony's beasts</li>
+        </titles>
+        <texts>
+          <li>[age0|age1] {X_nameDef}, a herder of {FACTION}, has come to the gate with a bag of herbs and a pot on {X_possessive} back. Word reached the camp that {COUNT} of the colony's animals are hurt or sick, and the herders look after any beast they hear of. {X_pronoun} wants no silver for it, only to eat from the colony's pot, as any guest does in a herders' camp.</li>
+          <li>[age0|age1,winter] {X_nameDef} of {FACTION} has come down to the gate through the snow with a bag of herbs and salves. {X_pronoun} heard that {COUNT} of the colony's animals are hurt or sick, and the herders never leave a beast in a bad way if they can help it. {X_pronoun} asks only to eat from the colony's pot.</li>
+          <li>[age2] {X_nameDef}, a herder of {FACTION}, is at the gate with a vet's bag and a coil of rope. {X_pronoun} heard at the camp that {COUNT} of the colony's animals are hurt or sick, and has come to see to them. The herders take no silver for it, {X_pronoun} says, only a meal, because a guest eats from the same pot.</li>
+          <li>[age3] {X_nameDef} of {FACTION} has come to the gate with a hand scanner and a case of the herders' own medicine. {X_pronoun} heard that {COUNT} of the colony's animals are hurt or sick, and would see to them for a meal, as the herders still do for anyone's beasts.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{X_nameDef} sees to them, and eats at the gate</label>
+            <outcome>{X_nameDef} goes round the colony's hurt and sick animals with {X_possessive} own medicine, and a meal is carried out to {X_objective}. {X_pronoun} leaves the colony two of {X_possessive} {THING} for its beasts.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_VetRounds"><train>false</train></li>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>a meal for {X_nameDef}</label><what>meals</what><count>1</count><steward>false</steward><eat>true</eat></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Spawn"><count>2</count><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>3</amount></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Remember"><kind>welcomed</kind><about>x</about></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} goes round with {X_nameDef} and learns</label>
+            <outcome>{X_nameDef} goes round the colony's hurt and sick animals with {X_possessive} own medicine, {A_nameDef} at {X_possessive} side the whole time, and a meal is carried out to {X_objective} after.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_VetRounds"><train>false</train></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>going round the beasts with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Animals</skill><xpPerHour>300</xpPerHour><hours>7~19</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>a meal for {X_nameDef}</label><what>meals</what><count>1</count><steward>false</steward><eat>true</eat></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>3</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>Send {X_objective} on</label>
+            <outcome>{X_nameDef} goes back to the camp, and the colony sees to its own beasts.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[tended] They'll mend now, and I'll eat well for it.</li>
+          <li>[tended] Count them at dusk, every one, as we do.</li>
+          <li>[shown] Watch how I hold the leg, and the beast will stand for you too.</li>
+          <li>[later] Then may your beasts mend on their own.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== The pilgrim fellowship: the relic at rest ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_RelicRest</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the relic at rest</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PRelicRest</workerClass>
+    <baseChance>0.45</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>pilgrims</li></callings>
+        <group>Visitors</group>
+        <ages>25~70</ages>
+        <stayHours>10~14</stayHours>
+        <answerDays>0.3</answerDays>
+        <titles>
+          <li>The relic at rest</li>
+          <li>A relic on the road</li>
+        </titles>
+        <texts>
+          <li>[age0] {X_nameDef}, a keeper of {FACTION}, has come to the gate with two bearers and a bundle wrapped in hide: the bones of one of the fellowship's first walkers, which they are carrying to {PLACE}. They ask to rest it by the colony's wall for the night and keep their vigil by it, and say anyone of the colony may sit with them.</li>
+          <li>[age1] {X_nameDef}, a keeper of {FACTION}, and two bearers have brought a carved reliquary on poles to the gate, on its way to the shrine at {PLACE}. They ask to rest it by the colony's wall tonight and keep the vigil by it as the fellowship does, and anyone of the colony may sit with them.</li>
+          <li>[age1,winter] {X_nameDef} of {FACTION} has come to the gate with two bearers, their reliquary on poles between them and snow on its lid. It is going to {PLACE}, and they ask to rest it by the colony's wall tonight and keep their vigil by it.</li>
+          <li>[age2] {X_nameDef}, a keeper of {FACTION}, has come to the gate with two bearers and a locked case on a hand-cart: a relic of the fellowship, on its way to {PLACE}. They ask to rest it by the colony's wall tonight and sit their vigil by it, and the colony's people may sit with them.</li>
+          <li>[age3] {X_nameDef} of {FACTION} has come to the gate with two bearers and a sealed case: a relic of the fellowship, carried on foot to {PLACE} as the fellowship still carries them. They ask to rest it by the colony's wall tonight and keep their vigil by it, and anyone of the colony may sit with them.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Rest it by the wall tonight, and keep the vigil with them</label>
+            <outcome>A meal is carried out to each of them, and they sleep by the colony's wall tonight. After dark {A_nameDef} and a few others sit the vigil by the relic with {X_nameDef}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>supper for the bearers</label><what>meals</what><count>3</count><steward>false</steward><eat>true</eat><night>true</night></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Vigil"><label>the vigil by the relic</label><target>Colony</target><count>3</count><to>Stranger</to><hours>20~1</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>6</amount></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Remember"><kind>sheltered</kind><about>x</about></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Bread for the bearers, and on before dark</label>
+            <outcome>A meal is carried out to each of them at the gate, and they eat and go on toward {PLACE} before dark.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>bread for the bearers</label><what>meals</what><count>3</count><steward>false</steward><eat>true</eat></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Keep the gate shut</label>
+            <outcome>The gate stays shut, and the keeper and the bearers go on toward {PLACE} with the relic. The fellowship wishes peace on every door, open or shut.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway"><ofGroup>true</ofGroup></li>
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[vigil] Peace on this house, and on everyone who sits with us tonight.</li>
+          <li>[vigil] We'll keep the lamp lit by it until morning.</li>
+          <li>[bread] Peace on this house, and thank you for the bread.</li>
+          <li>[shut] Every door is a shrine to someone, and I bless this one as we pass.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== The Choir of the Spire: an evening of the colony's music ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_ChoirMusic</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>an evening of the colony's music</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PChoirMusic</workerClass>
+    <baseChance>0.4</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>listeners</li></callings>
+        <group>Visitors</group>
+        <ages>20~70</ages>
+        <stayHours>10~14</stayHours>
+        <answerDays>0.4</answerDays>
+        <titles>
+          <li>An evening of the colony's music</li>
+          <li>The Choir comes to listen</li>
+        </titles>
+        <texts>
+          <li>[age2|age3,instrument] {X_nameDef}, a cantor of {FACTION}, has come to the gate with two listeners in pale robes. The Choir listens to the Spire all its life, and now and then it goes out to hear how other people make music. They have heard that {A_nameDef} plays the colony's instrument, and would pay {COUNT} silver for an evening of it.</li>
+          <li>[age2|age3,noinstrument] {X_nameDef}, a cantor of {FACTION}, has come to the gate with two listeners in pale robes. The Choir listens to the Spire all its life, and now and then it goes out to hear how other people sing. They have heard that {A_nameDef} sings well, and would pay {COUNT} silver for an evening of it.</li>
+          <li>[age0|age1] {X_nameDef}, a cantor of {FACTION}, and two listeners have walked to the gate from the halls round the Spire. They say the hum is not silence, but it is not a song either, and they have come to hear the colony's: {A_nameDef}'s, if {A_pronoun} would play or sing for them. They offer {COUNT} silver.</li>
+          <li>[age0|age1|age2|age3,winter] {X_nameDef} of {FACTION} has come to the gate through the cold with two listeners, to hear the colony's music on a winter evening. {X_pronoun} offers {COUNT} silver if {A_nameDef} will play or sing for them.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>An evening of {A_nameDef}'s music, with the Choir as guests ({COUNT} silver)</label>
+            <outcome>This evening the colony gathers for {A_nameDef}'s music, and the cantor and the listeners come in as its guests. {X_nameDef} pays {COUNT} silver at the gate.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>an evening of {A_nameDef}'s music</label><music>true</music><guests>stranger</guests><guestCount>3</guestCount><hours>18~22</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Artistic</skill><xp>500</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Paid" />
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>4</amount></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Remember"><kind>welcomed</kind><about>x</about></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} sings for them at the gate (half)</label>
+            <outcome>Toward evening {A_nameDef} goes out to the gate, sits down with the cantor and sings for the Choir. They pay half for a song at the gate.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>a song for the Choir</label><to>Stranger</to><sit>true</sit><sitBy>Fire</sitBy><hours>17~22</hours><duration>1~1.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Artistic</skill><xp>300</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Paid"><factor>0.5</factor></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>The cantor bows, and the Choir go back toward the Spire.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway"><ofGroup>true</ofGroup></li>
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[evening] We'll sit at the back and listen, as we listen to the Spire.</li>
+          <li>[song] One song is enough to carry home, thank you.</li>
+          <li>[later] Then we'll listen to the road instead.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== The hospitaller order: the clean ward ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_CleanWard</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the clean ward</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PCleanWard</workerClass>
+    <baseChance>0.45</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>healers</li></callings>
+        <group>Visitors</group>
+        <ages>28~65</ages>
+        <stayHours>8~12</stayHours>
+        <answerDays>0.4</answerDays>
+        <titles>
+          <li>The clean ward</li>
+          <li>A hospitaller's word on the ward</li>
+        </titles>
+        <texts>
+          <li>[age0] {X_nameDef}, a hospitaller of {FACTION}, has come to the gate after looking in at the colony's sickroom on the way. {X_pronoun} says plainly that it is too dirty to heal in, and that the order keeps its wards swept and smoked with herbs every morning. {X_pronoun} would stay the afternoon to show {A_nameDef} how, if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
+          <li>[age1] {X_nameDef}, a hospitaller of {FACTION}, has come to the gate after looking in at the colony's sickroom. {X_pronoun} says plainly that it is too dirty to heal in, and that the order keeps its wards with lye and boiled linen. {X_pronoun} would stay the afternoon to show {A_nameDef} how, if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
+          <li>[age2] {X_nameDef} of {FACTION} has come to the gate with carbolic on {X_possessive} hands, after looking in at the colony's sickroom. {X_pronoun} says plainly that it is too dirty to heal in, and the order would never let a ward get that way. {X_pronoun} would show {A_nameDef} how the order keeps one, if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
+          <li>[age3] {X_nameDef}, a hospitaller of {FACTION}, has come to the gate with a sterilant spray at {X_possessive} belt, after looking in at the colony's sickroom. {X_pronoun} says plainly that it is too dirty to heal in, and would show {A_nameDef} how the order keeps a ward if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Clean up, and {A_nameDef} learns at {X_nameDef}'s side</label>
+            <outcome>A work party cleans up the filth about the colony, and {A_nameDef} spends the afternoon at {X_nameDef}'s side learning how the order keeps a ward.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>cleaning up for the ward</label><tasks><li>Clean</li></tasks><count>3</count><hours>7~19</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>the order's way with a ward</label><teacher>X</teacher><student>A</student><skill>Medicine</skill><xpPerHour>250</xpPerHour><hours>8~18</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>3</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>Linen for the order's wards ({COUNT} cloth)</label>
+            <outcome>{COUNT} cloth is carried out to {X_nameDef} at the gate for the order's wards, and {X_pronoun} leaves two of {X_possessive} {THING} in return.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>linen for the order's wards</label><what>Cloth</what><steward>false</steward></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Spawn"><count>2</count><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>5</amount></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Remember"><kind>gift</kind><about>x</about></li>
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Send {X_objective} on</label>
+            <outcome>{X_nameDef} goes on, and the colony keeps its sickroom as it is.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[clean] Nobody on a sickbed is anyone's enemy, and dirt is everyone's.</li>
+          <li>[linen] We were spared, and so we owe, and this will dress a lot of wounds.</li>
+          <li>[later] Then keep the door open, at least, and let the air in.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== The learned society: an afternoon at the bench ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_BenchNotes</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>an afternoon at the bench</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PBenchNotes</workerClass>
+    <baseChance>0.45</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>scholars</li></callings>
+        <group>Visitors</group>
+        <ages>25~70</ages>
+        <stayHours>8~12</stayHours>
+        <answerDays>0.4</answerDays>
+        <titles>
+          <li>An afternoon at the bench</li>
+          <li>The society's notes</li>
+        </titles>
+        <texts>
+          <li>[age0] {X_nameDef}, a fellow of {FACTION}, has stopped at the gate with a bundle of knotted cords and tally sticks from the archive at {PLACE}. {X_pronoun} has heard that the colony is working on {TALE}, and the cords keep something about it. {X_pronoun} asks for an afternoon with {A_nameDef} at the colony's bench, or the society would give {COUNT} silver for the colony's own notes, copied out.</li>
+          <li>[age1] {X_nameDef}, a fellow of {FACTION}, has stopped at the gate with a bound notebook copied from the archive at {PLACE}. {X_pronoun} has heard that the colony is working on {TALE}, and the notebook touches on it. {X_pronoun} asks for an afternoon with {A_nameDef} at the colony's bench, or the society would pay {COUNT} silver for a copy of the colony's own notes.</li>
+          <li>[age2] {X_nameDef}, a fellow of {FACTION}, has stopped at the gate on the road between archives with a folder of typed notes from {PLACE}. {X_pronoun} has heard that the colony is working on {TALE}, and the notes touch on it. {X_pronoun} asks for an afternoon with {A_nameDef} at the colony's research bench, or the society would pay {COUNT} silver for a copy of the colony's own notes.</li>
+          <li>[age3] {X_nameDef} of {FACTION} has stopped at the gate with a data slate from the archive at {PLACE}. {X_pronoun} has heard that the colony is working on {TALE}, and the slate holds something about it. {X_pronoun} asks for an afternoon with {A_nameDef} at the colony's research bench, or the society would pay {COUNT} silver for a copy of the colony's own notes.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} works through {X_nameDef}'s notes at the bench</label>
+            <outcome>{A_nameDef} takes {X_nameDef}'s notes to the colony's research bench and works through them this afternoon, and the work on {TALE} moves on.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>the society's notes on {TALE}</label><to>Place</to><work>Research</work><hours>8~20</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Research"><share>0.1</share><max>600</max></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Intellectual</skill><xp>500</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>{A_nameDef} copies out the colony's notes ({COUNT} silver)</label>
+            <outcome>{A_nameDef} sits at the colony's research bench and copies out the colony's notes on {TALE} for the society. {X_nameDef} pays {COUNT} silver at the gate.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>copying out the colony's notes</label><to>Place</to><work>Research</work><hours>8~20</hours><duration>1.5~2</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Paid" />
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Intellectual</skill><xp>250</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>3</amount></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Remember"><kind>favorDone</kind><about>x</about></li>
+            </effects>
+          </li>
+          <li>
+            <label>Send {X_objective} on</label>
+            <outcome>{X_nameDef} puts the notes away and goes on toward the next archive.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[notes] Nothing known should be lost, and now it's yours as well.</li>
+          <li>[copy] The archive at {PLACE} will have it on a shelf by spring.</li>
+          <li>[later] Then I'll argue it out with the next archive instead.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== The Stormglass Conclave: the storm vial ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_StormVial</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the storm vial</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PStormVial</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>seers</li></callings>
+        <group>Visitors</group>
+        <ages>20~60</ages>
+        <stayHours>6~9</stayHours>
+        <answerDays>0.3</answerDays>
+        <titles>
+          <li>The storm vial</li>
+          <li>A storm-walker at the gate</li>
+        </titles>
+        <texts>
+          <li>[age2|age3,rain] {X_nameDef}, a storm-walker of {FACTION}, has come to the gate in a dripping oilskin with a case of brass-capped vials. The Conclave keeps every storm that crosses the region as a sealed vial of its rain, and this one hasn't been taken yet. {X_pronoun} will fill one at the gate and teach {A_nameDef} to read the glass while it fills, or the towers would pay {COUNT} silver for the colony's own record of its weather.</li>
+          <li>[age2|age3,snow] {X_nameDef}, a storm-walker of {FACTION}, has come to the gate through the snow with a case of brass-capped vials. The Conclave keeps every storm that crosses the region as a sealed vial, snow melted down too, and this one hasn't been taken yet. {X_pronoun} will fill one at the gate and teach {A_nameDef} to read the glass while it fills, or pay {COUNT} silver for the colony's own record of its weather.</li>
+          <li>[age1] {X_nameDef}, a storm-walker of {FACTION}, has come to the gate with a satchel of stoppered glass. The Conclave keeps every storm as a sealed vial of its rain, with the date and what followed scratched on it, and {X_pronoun} has come for this one. {X_pronoun} would teach {A_nameDef} to read the glass while the vial fills, or pay {COUNT} silver for the colony's own record of its weather.</li>
+          <li>[age0] {X_nameDef}, a storm-walker of {FACTION}, has come to the gate with a string of sealed gourds over {X_possessive} shoulder. {X_possessive} people keep every storm as a gourd of its rain, and {X_pronoun} has come for this one. {X_pronoun} would show {A_nameDef} how they read the weather while the gourd fills, or give {COUNT} silver for what the colony remembers of its own weather.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} learns the glass at {X_nameDef}'s side</label>
+            <outcome>{A_nameDef} spends a few hours at the gate with {X_nameDef} while the vial is filled and sealed, and learns how the Conclave reads a storm.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>reading the glass with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Intellectual</skill><xpPerHour>250</xpPerHour><hours>6~21</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>3</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>{A_nameDef} writes out the colony's weather ({COUNT} silver)</label>
+            <outcome>{A_nameDef} sits down with {X_nameDef} and writes out what the colony remembers of its weather this year, for the towers' shelves. {X_nameDef} pays {COUNT} silver for it.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>the colony's weather written out</label><to>Stranger</to><sit>true</sit><hours>6~21</hours><duration>1~1.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Paid" />
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Intellectual</skill><xp>200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>Send {X_objective} on</label>
+            <outcome>{X_nameDef} fills the vial on the road outside and goes on.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[vial] Watch the colour as it settles, that's half of the reading.</li>
+          <li>[record] Every storm we keep makes the next one easier to read.</li>
+          <li>[later] The storm won't wait, so I'll take it from the road.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== The Kiln Guild: work said plainly ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_PlainWord</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>work said plainly</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PPlainWord</workerClass>
+    <baseChance>0.45</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>artisans</li></callings>
+        <group>Visitors</group>
+        <ages>18~30</ages>
+        <stayHours>8~12</stayHours>
+        <answerDays>0.4</answerDays>
+        <titles>
+          <li>Work said plainly</li>
+          <li>A journeyman's word</li>
+        </titles>
+        <texts>
+          <li>[age0|age1] {X_nameDef}, a journeyman of {FACTION} on {X_possessive} year among other peoples, walked round the colony's walls on the way to the gate and says plainly what {X_pronoun} saw: several of its buildings are badly kept, {TALE} worst of all. The guild marks everything it makes so nobody can hide bad work, {X_pronoun} says, and {X_pronoun} would show {A_nameDef} how to put it right while the colony mends them, or teach {A_objective} the guild's way with tools for {COUNT} silver.</li>
+          <li>[age1] {X_nameDef}, a journeyman mason of {FACTION}, has come to the gate with the guild's mark cut into the handle of every tool {X_pronoun} carries. On the way in {X_pronoun} looked at the colony's walls, and says plainly that several of its buildings are badly kept, {TALE} worst of all. {X_pronoun} would work beside {A_nameDef} while the colony mends them, or teach {A_objective} the guild's way with tools for {COUNT} silver.</li>
+          <li>[age2|age3] {X_nameDef}, a journeyman of {FACTION} on {X_possessive} year among other peoples, has come to the gate after a look round the colony, and says plainly that several of its buildings are badly kept, {TALE} worst of all. {X_pronoun} would work beside {A_nameDef} while the colony mends them, or teach {A_objective} the guild's way with tools for {COUNT} silver.</li>
+          <li>[age0|age1|age2|age3,winter] {X_nameDef} of {FACTION} has come to the gate on {X_possessive} year among other peoples, and before {X_pronoun} has warmed {X_possessive} hands says plainly that {TALE} won't see out the winter in the state it's in, and other buildings of the colony's are as bad. {X_pronoun} would work beside {A_nameDef} while the colony mends them, or teach {A_objective} the guild's way with tools for {COUNT} silver.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Mend them, with {A_nameDef} at {X_nameDef}'s side</label>
+            <outcome>A work party mends the colony's damaged buildings, and {A_nameDef} spends the afternoon at {X_nameDef}'s side learning the guild's way with a wall.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>mending what the journeyman found</label><tasks><li>Repair</li></tasks><count>3</count><hours>7~18</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>the guild's way with a wall</label><teacher>X</teacher><student>A</student><skill>Construction</skill><xpPerHour>250</xpPerHour><hours>8~18</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>3</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>The guild's way with tools for {A_nameDef} ({COUNT} silver)</label>
+            <outcome>{COUNT} silver is carried out to {X_nameDef}, and {A_nameDef} spends the afternoon at {X_possessive} side learning the guild's way with tools.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>the journeyman's fee</label><what>silver</what><steward>false</steward></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>the guild's way with tools</label><teacher>X</teacher><student>A</student><skill>Crafting</skill><xpPerHour>400</xpPerHour><hours>8~18</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>Thank {X_objective} for the word</label>
+            <outcome>{X_nameDef} shrugs, says the walls will say it again soon enough, and goes on.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[mend] Make it well enough to put your mark on, that's all the guild asks.</li>
+          <li>[bench] Hold it like this, and let the tool do the work.</li>
+          <li>[later] Bad work always tells on you in the end.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== The Signal Line: a letter on the line ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_LineLetter</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a letter on the line</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PLineLetter</workerClass>
+    <baseChance>0.4</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>linesmen</li></callings>
+        <group>Visitors</group>
+        <ages>20~60</ages>
+        <stayHours>8~12</stayHours>
+        <answerDays>0.4</answerDays>
+        <titles>
+          <li>A letter on the line</li>
+          <li>Word to {ENEMY}</li>
+        </titles>
+        <texts>
+          <li>[age2] {X_nameDef}, an operator of {FACTION}, has come to the gate. The Line's wire reaches the towns of {ENEMY}, and {X_pronoun} has heard the colony isn't on good terms with them. {A_nameDef} could send them a short message with {X_objective} at the gate, on the wire at once for {COUNT} silver, or write them a long letter that goes in the sack with the rest for half.</li>
+          <li>[age3] {X_nameDef}, an operator of {FACTION}, has come to the gate. The Line's band reaches {ENEMY}, and the colony isn't on good terms with them. {A_nameDef} could send them a short message with {X_objective} at the gate, at once for {COUNT} silver, or write them a long letter that goes with the rest of the day's traffic for half.</li>
+          <li>[age1] {X_nameDef} of {FACTION} has come to the gate with a satchel of letters. The Line's riders and beacon towers reach the towns of {ENEMY}, and {X_pronoun} has heard the colony isn't on good terms with them. {A_nameDef} could send them a short message by the beacons at once for {COUNT} silver, or write them a long letter that goes in the satchel with the rest for half.</li>
+          <li>[age0] {X_nameDef}, a runner of {FACTION}, has come to the gate. The Line's runners go from fire to fire as far as the camps of {ENEMY}, and the colony isn't on good terms with them. {A_nameDef} could give {X_objective} a short message to carry at once for {COUNT} silver, or a long one for the next runner for half.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>A short message to {ENEMY}, sent at once ({COUNT} silver)</label>
+            <outcome>{A_nameDef} sits down with {X_nameDef} at the gate and puts together a short message to {ENEMY}, and {COUNT} silver is carried out to pay for it. It goes at once.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>a message to {ENEMY}</label><to>Stranger</to><sit>true</sit><hours>7~21</hours><duration>0.5~1</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>the Line's price</label><what>silver</what><steward>false</steward></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>6</amount><enemy>true</enemy></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>1</amount></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Social</skill><xp>200</xp></li>
+            </effects>
+          </li>
+          <li>
+            <label>A long letter to {ENEMY}, with the rest (half)</label>
+            <outcome>{A_nameDef} sits down with {X_nameDef} at the gate and writes {ENEMY} a long letter, taking care over every line, and half the price is carried out. It goes with the rest of the Line's traffic, a little later.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>a letter to {ENEMY}</label><to>Stranger</to><sit>true</sit><hours>7~21</hours><duration>1.5~2</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>the Line's price</label><what>silver</what><factor>0.5</factor><tens>true</tens><steward>false</steward></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>4</amount><enemy>true</enemy></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Social</skill><xp>500</xp></li>
+            </effects>
+          </li>
+          <li>
+            <label>Send {X_objective} on</label>
+            <outcome>{X_nameDef} writes down that the colony had nothing to send, and goes on.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[carried] Sent now, and they'll be told where it came from.</li>
+          <li>[sack] It goes tonight with the rest, and it reads well.</li>
+          <li>[later] Understood, nothing to send.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== The Hollow Fleet: ship's rations for fresh food ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R10P_ShipRations</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>ship's rations for fresh food</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R10PShipRations</workerClass>
+    <baseChance>0.45</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <callings><li>crew</li></callings>
+        <group>Visitors</group>
+        <ages>25~60</ages>
+        <stayHours>8~12</stayHours>
+        <answerDays>0.4</answerDays>
+        <titles>
+          <li>Ship's rations for fresh food</li>
+          <li>The Fleet's quartermaster</li>
+        </titles>
+        <texts>
+          <li>[age3] {X_nameDef}, a quartermaster of {FACTION}, has come to the gate in the ship's grey uniform with a deckhand and a sled. The hull has lived on the ship's stores for longer than anyone aboard remembers, and the crew would be glad of fresh food. {X_pronoun} asks for sixty of the colony's raw food, weighed and counted, and offers {TALE} from the ship's stores for it, a third over its worth.</li>
+          <li>[age2] {X_nameDef}, a quartermaster of {FACTION}, is at the gate with a deckhand and a hand-cart, in the ship's grey uniform. The hull eats from its own tins, and the crew would be glad of something fresh. {X_pronoun} asks for sixty of the colony's raw food, weighed and counted, and offers {TALE} from the ship's stores, a third over its worth.</li>
+          <li>[age0|age1] {X_nameDef} of {FACTION} has come to the gate with a deckhand, both in the grey of the old ship. The crew keep their watches in the grounded hull and eat what they put by, and they would be glad of fresh food. {X_pronoun} asks for sixty of the colony's raw food, weighed and counted, and offers {TALE} from the hull's stores for it, a third over its worth.</li>
+          <li>[age0|age1|age2|age3,winter] {X_nameDef}, a quartermaster of {FACTION}, has come to the gate through the cold with a deckhand and a sled. The hull's winter stores are all tins and dried rations, and the crew would be glad of fresh food. {X_pronoun} asks for sixty of the colony's raw food, weighed and counted, and offers {TALE} for it, a third over its worth.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Trade sixty raw food for {TALE}</label>
+            <outcome>Sixty of the colony's raw food is carried out to the gate and weighed, and {X_nameDef} sets down {TALE} for the colony.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>fresh food for the hull</label><what>rawfood</what><count>60</count><steward>false</steward></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Spawn"><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>Give them the food</label>
+            <outcome>Sixty of the colony's raw food is carried out to the gate as a gift to the crew, and {X_nameDef} enters it in the ship's log.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>fresh food for the hull</label><what>rawfood</what><count>60</count><steward>false</steward></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>7</amount></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Remember"><kind>gift</kind><about>x</about></li>
+            </effects>
+            <ways><generosity>2</generosity></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} thanks the colony for its time, and the two of them go back to the hull.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway"><ofGroup>true</ofGroup></li>
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[traded] Sixty, counted twice, and the ship's stores are yours.</li>
+          <li>[gift] It goes in the log by your name, and the crew will hear of it at every watch.</li>
+          <li>[later] Understood, and thank you for your time.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

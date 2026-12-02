@@ -52,8 +52,17 @@ public static class RegionYearsTests
             // The content update's variety (World/Variety/): the two scarcities and a bridge to build again.
             ["Rimfolk_WS_ClothScarce"] = RegionGoods.Textiles, ["Rimfolk_WS_TimberScarce"] = RegionGoods.Wood, ["Rimfolk_WS_BridgeDown"] = RegionGoods.Wood,
             // The content round (World/Variety/WorldRound2.cs): good metal bought dear while the coin is mistrusted.
-            ["Rimfolk_WS_BadCoin"] = RegionGoods.Steel
+            ["Rimfolk_WS_BadCoin"] = RegionGoods.Steel,
+            // The content round 10 (World/Region/R10PRegion.cs): wool and leather short with wolves at the folds.
+            ["Rimfolk_WS_R10P_Wolves"] = RegionGoods.Textiles
         };
+        // The content round 10's good years besides the bumper harvest: cloth and leather after a good clip, steel from a new seam.
+        var plenty = new Dictionary<string, RegionGoods> { ["Rimfolk_WS_R10P_GoodClip"] = RegionGoods.Textiles, ["Rimfolk_WS_R10P_NewSeam"] = RegionGoods.Steel };
+        foreach (var kv in plenty)
+        {
+            C(RegionPricesMath.Goods(kv.Key, out bool plentyDear) == kv.Value && !plentyDear, $"{kv.Key} makes {kv.Value} cheap at its town");
+            C(Def("WorldSituationDef", kv.Key) != null, $"{kv.Key} is a world event of the mod's");
+        }
         foreach (var kv in lacks)
         {
             C(RegionPricesMath.Goods(kv.Key, out bool dear) == kv.Value && dear, $"{kv.Key} makes {kv.Value} dear at its town");
@@ -63,7 +72,7 @@ public static class RegionYearsTests
             "a bumper harvest makes food cheap");
         C(RegionPricesMath.Goods("Council_WS_HardWinter", out _) == RegionGoods.None && RegionPricesMath.Goods(null, out _) == RegionGoods.None,
             "a world event that names no goods moves no price");
-        C(RegionPricesMath.Events.Count() == lacks.Count + 1 && RegionPricesMath.Events.All(e => lacks.ContainsKey(e) || e == RegionPricesMath.Bumper),
+        C(RegionPricesMath.Events.Count() == lacks.Count + 1 + plenty.Count && RegionPricesMath.Events.All(e => lacks.ContainsKey(e) || plenty.ContainsKey(e) || e == RegionPricesMath.Bumper),
             "every world event that moves a price is one of the proposal's");
         C(RegionPricesMath.BothSides("Rimfolk_WS_NeighborsWar") && RegionPricesMath.BothSides("Council_WS_Embargo") && !RegionPricesMath.BothSides("Council_WS_Famine"),
             "a war between neighbours and closed markets touch both peoples, nothing else does");
@@ -106,9 +115,11 @@ public static class RegionYearsTests
             ["Council_WS_Plague"] = HamletNeed.Doctor,
             ["Council_WS_Famine"] = HamletNeed.Food, ["Rimfolk_WS_Blight"] = HamletNeed.Food, ["Council_WS_Locusts"] = HamletNeed.Food,
             ["Council_WS_Drought"] = HamletNeed.Food, ["Rimfolk_WS_ColdYear"] = HamletNeed.Food,
-            ["Council_WS_GreatFire"] = HamletNeed.Tools, ["Council_WS_Flood"] = HamletNeed.Tools, ["Council_WS_Rebuilding"] = HamletNeed.Tools
+            ["Council_WS_GreatFire"] = HamletNeed.Tools, ["Council_WS_Flood"] = HamletNeed.Tools, ["Council_WS_Rebuilding"] = HamletNeed.Tools,
+            // The content round 10 (World/Region/R10PRegion.cs): wolves at the folds take the hamlet's beasts too.
+            ["Rimfolk_WS_R10P_Wolves"] = HamletNeed.Food
         };
-        C(HamletMath.RegionEvents.Length == needs.Count && HamletMath.RegionEvents.All(needs.ContainsKey), "the hamlet's hard years are the proposal's nine");
+        C(HamletMath.RegionEvents.Length == needs.Count && HamletMath.RegionEvents.All(needs.ContainsKey), "the hamlet's hard years are the proposal's nine and the content round 10's wolves");
         foreach (var kv in needs)
         {
             C(HamletMath.RegionNeed(kv.Key) == kv.Value, $"{kv.Key} brings the hamlet the need {kv.Value}");

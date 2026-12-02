@@ -87,8 +87,10 @@ public static class FeastTests
 
         // ---------------- The contests ----------------
 
-        C(Enum.GetNames(typeof(ContestKind)).SequenceEqual(new[] { "Wrestling", "Race", "Hunt", "Tables", "Shooting", "Singing" }), "the five contests of decision 7, and the singing (B28)");
-        C(!FeastMath.Outdoor(ContestKind.Tables) && FeastMath.Outdoor(ContestKind.Race) && FeastMath.Outdoor(ContestKind.Hunt), "only the tables are indoors");
+        C(Enum.GetNames(typeof(ContestKind)).SequenceEqual(new[] { "Wrestling", "Race", "Hunt", "Tables", "Shooting", "Singing", "Felling", "Shearing" }),
+            "the five contests of decision 7, the singing (B28), and the content round 10's felling and shearing");
+        C(!FeastMath.Outdoor(ContestKind.Tables) && FeastMath.Outdoor(ContestKind.Race) && FeastMath.Outdoor(ContestKind.Hunt) && FeastMath.Outdoor(ContestKind.Felling)
+          && !FeastMath.Outdoor(ContestKind.Shearing), "the tables, the singing and the shearing go on indoors; the rest out of doors");
         foreach (ContestKind k in Enum.GetValues(typeof(ContestKind))) C(FeastMath.MaxTicks(k) > 0 && FeastMath.MaxTicks(k) <= 5 * FeastMath.HourTicks, $"{k} ends within hours");
         C(Math.Abs(FeastMath.HardBlowChance - 0.04f) < 0.0001f && Math.Abs(FeastMath.HardBlowChance - OutsiderMath.SparHardBlowChance(0, 0)) < 0.0001f,
             "a bout's real blow one time in 25, the sparring rate");
@@ -202,7 +204,9 @@ public static class FeastTests
             "everything told through Tell");
 
         // The words.
-        string keyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Feasts.xml"));
+        string keyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Feasts.xml"))
+                       // The content round 10's two contests keep their words with the round's (R10PFeasts.cs).
+                       + File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Round10_Peoples.xml"));
         foreach (ContestKind k in Enum.GetValues(typeof(ContestKind)))
             foreach (var pre in new[] { "CC_Feast_Contest_", "CC_Feast_ContestThe_", "CC_Feast_Dlg_Contest_", "CC_Feast_Dlg_ContestTip_", "CC_Feast_Msg_Begins_", "CC_Feast_Result_", "CC_Feast_Result_None_" })
                 C(keyed.Contains("<" + pre + k + ">"), $"{pre}{k} has its words");

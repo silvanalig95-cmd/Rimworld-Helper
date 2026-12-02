@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The content round 10's two feast contests (Source/ColonyCouncil/Diplomacy/R10PFeasts.cs): the winner's word where the felling
+    ended (feastfellwin) and where the shearing and milking ended (feastshearwin), in the bubbles of the day
+    (Rimfolk_Pool_OutsiderSays), with the tags of Rimfolk_Lines_Feasts.xml: us for one of the colony's, them for a guest, by their ways
+    theirLowtech or theirHightech. One sentence each.
+  -->
+
+  <ColonyCouncil.FlavorExtensionDef>
+    <defName>Rimfolk_Lines_OutsiderSays_Round10Feasts</defName>
+    <pool>Rimfolk_Pool_OutsiderSays</pool>
+    <lines>
+      <plain>
+        <!-- The felling -->
+        <li>[feastfellwin] That one came down clean, right where I wanted it.</li>
+        <li>[feastfellwin] Keep your axe sharp and the tree does half the work.</li>
+        <li>[feastfellwin,us] The wood stays here, and so does the prize, I hope.</li>
+        <li>[feastfellwin,them] Good timber you have here, and plenty of it.</li>
+        <li>[feastfellwin,them,theirLowtech] We fell trees like that for every winter at home.</li>
+        <li>[feastfellwin,them,theirHightech] Not bad, for doing it by hand.</li>
+        <!-- The shearing and milking -->
+        <li>[feastshearwin] Gently does it, and they stand still for you.</li>
+        <li>[feastshearwin] Not a nick on any of them, and done first.</li>
+        <li>[feastshearwin,us] Our beasts know my hands, that's all.</li>
+        <li>[feastshearwin,them] Your beasts are good-tempered, that made it easy.</li>
+        <li>[feastshearwin,them,theirLowtech] I've done this since before I could walk properly.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorExtensionDef>
+
+</Defs>

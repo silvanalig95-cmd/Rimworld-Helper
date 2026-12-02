@@ -101,7 +101,9 @@ namespace ColonyCouncil
         private static void Harvest(Map home, HamletHome h, Settlement t, float prosperity, int now, bool bumper)
         {
             h.harvestAt = now;
-            var def = new[] { "RawPotatoes", "RawCorn", "RawRice" }.Select(n => DefDatabase<ThingDef>.GetNamedSilentFail(n)).FirstOrDefault(d => d != null);
+            // A crop that grows on the hamlet's own land, the active mods' first (World/Region/R10PRegion.cs), the game's own after.
+            var def = R10PRegion.HarvestCrop(t, GenLocalDate.Year(home))
+                      ?? new[] { "RawPotatoes", "RawCorn", "RawRice" }.Select(n => DefDatabase<ThingDef>.GetNamedSilentFail(n)).FirstOrDefault(d => d != null);
             if (def == null) return;
             // Sworn, the council sets how much it brings (Diplomacy/Vassals.cs: light, usual, heavy).
             int n = Vassals.HamletProduce(home, h, HamletMath.Harvest(HamletMath.Produce(prosperity), bumper));

@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The content round 10's region (docs/content-round-10-peoples.md; Source/ColonyCouncil/World/Region/R10PRegion.cs): three new
+    fortunes of the region, world events that move their towns' fortunes (prosperity), their traders' prices (RegionPricesMath) and,
+    for the hard one, the hamlet's needs (HamletMath). Wolves at the folds (the land's own hunters, {TALE}, taking a friendly town's
+    folds), a good clip ({TALE}: the shearable beast of their land whose wool it is) and a new seam. Each in its people's age's form
+    ([theirTribal] to [theirSpacer], SituationWorker_Variety), their goods ({THING}) drawn from what the player's mods put in the game:
+    the predator's own leather, that beast's wool, the seam's steel or plasteel. Words in the world events' flavour style.
+  -->
+
+  <!-- ===================== Wolves at the folds ===================== -->
+
+  <ColonyCouncil.WorldSituationDef>
+    <defName>Rimfolk_WS_R10P_Wolves</defName>
+    <label>wolves at the folds</label>
+    <workerClass>ColonyCouncil.SituationWorker_R10PWolves</workerClass>
+    <weight>0.5</weight>
+    <earliestDay>25</earliestDay>
+    <cooldownDays>180</cooldownDays>
+    <durationDays>10~14</durationDays>
+    <kind>wolves</kind>
+    <bad>true</bad>
+    <prosperity>-3</prosperity>
+    <seasons>
+      <li>Fall</li>
+      <li>Winter</li>
+      <li>PermanentWinter</li>
+    </seasons>
+    <faction>
+      <friendly>true</friendly>
+    </faction>
+    <names>
+      <li>[theirTribal] the hungry moons at {PLACE}</li>
+      <li>[theirMedieval] the raiding of the folds at {PLACE}</li>
+      <li>[theirIndustrial] the {PLACE} livestock losses</li>
+      <li>[theirSpacer] the {PLACE} predator incursion</li>
+    </names>
+    <titles>
+      <li>{NAME}</li>
+      <li>Wolves at the folds of {PLACE}</li>
+    </titles>
+    <texts>
+      <li>[theirTribal] The {TALE} have come down out of the high country, thin and bold, and every night now they take a beast from the folds of {FACTION} at {PLACE}. The herders sit up with spears and fires, and still they lose one or two by morning. They call it {NAME}.</li>
+      <li>[theirMedieval] {FACTION} write that the {TALE} have grown bold round {PLACE} this year, and break into the folds by night whatever the dogs do. The shepherds have lost a score of beasts already, and wool and hides are getting dear in the town's market. They call it {NAME}.</li>
+      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: {TALE} have been taking the herds round {PLACE} night after night, the fences don't hold them, and wool and leather have doubled in price at the town's market.</li>
+      <li>[theirSpacer] {FACTION} report {NAME}: {TALE} are getting past the perimeter round {PLACE} and taking the herds, and the sensors don't see them coming in the dark.</li>
+    </texts>
+    <summaries>
+      <li>The herders of {PLACE} may ask for the colony's best shot to sit up over the folds with them for a few nights, and later their hunters may sell the pelts of the ones they killed at the gate. Wool and leather are dear at {FACTION}'s towns while it lasts.</li>
+    </summaries>
+    <beats>
+      <li>
+        <key>hunter</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>herder</what><ages>20~55</ages><hours>3~5</hours></li>
+        </effects>
+        <day>1~3</day>
+        <skill>Shooting</skill>
+        <minLevel>4</minLevel>
+        <titles>
+          <li>A shot for the folds of {PLACE}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, a herder of {FACTION}, has come to the gate with the look of someone who hasn't slept in days. The {TALE} come to the folds at {PLACE} every night, {X_pronoun} says, and the herders need a steady shot to sit up with them. {X_pronoun} has heard that {A_nameDef} is the colony's best.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has walked from {PLACE} with a broken spear and a torn sleeve. The {TALE} took two more beasts last night. {X_pronoun} asks whether {A_nameDef} would come and sit up over the folds for a few nights.</li>
+          <li>[theirHightech] {X_nameDef} of {FACTION} has come to the gate from {PLACE} with a rifle nobody there can shoot straight. The {TALE} keep coming at night, and {X_pronoun} asks whether {A_nameDef} would come and keep watch over the herds for a few nights.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Send {A_nameDef} to sit up over the folds</label>
+            <outcome>{A_nameDef} sets out for {PLACE} with {X_nameDef}, to keep watch over the folds of {FACTION} for a few nights.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Away">
+                <days>3</days>
+                <effects>
+                  <li Class="ColonyCouncil.WorldEffect_Learn"><skill>Shooting</skill><xp>1200</xp></li>
+                  <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>6</amount></li>
+                </effects>
+                <home>
+                  <li>{A_nameDef} is back from {PLACE} after three nights over the folds, tired out and pleased with how it went. The {TALE} have learned to keep away from the herds of {FACTION}, for now.</li>
+                </home>
+              </li>
+            </effects>
+            <flags><li>watched</li></flags>
+            <help>2</help>
+            <deed>sent {A_nameDef} to keep the {TALE} from the folds of {PLACE}</deed>
+          </li>
+          <li>
+            <label>{A_nameDef} is needed here</label>
+            <outcome>{X_nameDef} nods and goes back to {PLACE} alone.</outcome>
+          </li>
+        </options>
+      </li>
+      <li>
+        <key>pelts</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>hunters</what><count>1~2</count><ages>18~55</ages><pack>true</pack><hours>3~5</hours></li>
+        </effects>
+        <day>6~10</day>
+        <chance>0.8</chance>
+        <titles>
+          <li>Pelts from {PLACE}</li>
+        </titles>
+        <texts>
+          <li>Hunters of {FACTION} have come to the gate with a pack beast loaded with the pelts of the {TALE} they killed round {PLACE}. They'd sell the colony {THING} for {COUNT} silver, less than it would fetch in a good year.</li>
+          <li>[theirLowtech] {X_nameDef} and the other hunters of {FACTION} have brought the skins of the {TALE} that raided {PLACE}, scraped and rolled. The colony can have {THING} for {COUNT} silver.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Buy their pelts ({COUNT} silver)</label>
+            <outcome>{X_nameDef} is paid at the gate, and the hunters carry {THING} in for the colony.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Pay"><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.WorldEffect_R9WGoods"><by>Outsiders</by><worth>220</worth></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>1</amount></li>
+            </effects>
+            <flags><li>bought</li></flags>
+            <help>1</help>
+            <deed>bought the pelts of the {TALE} from {PLACE}</deed>
+          </li>
+          <li>
+            <label>Not now</label>
+            <outcome>They take the pelts on to the next market.</outcome>
+          </li>
+        </options>
+      </li>
+    </beats>
+    <endings>
+      <li>
+        <key>driven</key>
+        <minHelp>1</minHelp>
+        <chance>0.8</chance>
+        <titles>
+          <li>The folds of {PLACE} quiet again</li>
+        </titles>
+        <texts>
+          <li>The folds of {PLACE} are quiet at night again. {FACTION} say the {TALE} have gone back to the high country, and that the colony had a hand in it.</li>
+          <li>[watched] {FACTION} send word that the {TALE} have given up on {PLACE}, and that the herders still talk about the colony's shot.</li>
+        </texts>
+        <chronicle>The {TALE} were driven from the folds of {PLACE}, with the colony's help.</chronicle>
+        <helped>true</helped>
+      </li>
+      <li>
+        <key>lost</key>
+        <titles>
+          <li>A hard season at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>The {TALE} have gone back to the high country at last, but {FACTION} lost a good part of their folds at {PLACE} to them before they went.</li>
+        </texts>
+        <chronicle>{FACTION} lost a good part of their folds to the {TALE} in {NAME}.</chronicle>
+      </li>
+    </endings>
+  </ColonyCouncil.WorldSituationDef>
+
+  <!-- ===================== A good clip ===================== -->
+
+  <ColonyCouncil.WorldSituationDef>
+    <defName>Rimfolk_WS_R10P_GoodClip</defName>
+    <label>a good clip</label>
+    <workerClass>ColonyCouncil.SituationWorker_R10PClip</workerClass>
+    <weight>0.5</weight>
+    <earliestDay>25</earliestDay>
+    <cooldownDays>180</cooldownDays>
+    <durationDays>10~14</durationDays>
+    <kind>clip</kind>
+    <prosperity>3</prosperity>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <faction>
+      <friendly>true</friendly>
+    </faction>
+    <names>
+      <li>[theirTribal] the year of thick fleeces at {PLACE}</li>
+      <li>[theirMedieval] the great clip of {PLACE}</li>
+      <li>[theirIndustrial] the {PLACE} wool season</li>
+      <li>[theirSpacer] the {PLACE} fibre surplus</li>
+    </names>
+    <titles>
+      <li>{NAME}</li>
+      <li>A good clip at {PLACE}</li>
+    </titles>
+    <texts>
+      <li>[theirTribal] The {TALE} of {FACTION} came through the winter fat, and when the camps at {PLACE} cut their fleeces this spring there was more wool than they had bags for. They call it {NAME}, and every tent is spinning.</li>
+      <li>[theirMedieval] {FACTION} write that the shearing at {PLACE} has been the best in living memory: the {TALE} gave thick fleeces, the bales are stacked to the barn roofs, and the weavers can't keep up. They call it {NAME}.</li>
+      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the {TALE} round {PLACE} gave a record clip, the mills are running double shifts, and cloth is cheaper in the town's market than it has been for years.</li>
+      <li>[theirSpacer] {FACTION} report {NAME}: the {TALE} of {PLACE} gave far more fibre than the processors expected, and the surplus is being sold off at the town's market.</li>
+    </texts>
+    <summaries>
+      <li>Their carters may bring the colony wool at a good price, and a spinner of theirs may show the colony's crafter their way with it. Cloth and leather are cheap at {FACTION}'s towns while it lasts.</li>
+    </summaries>
+    <beats>
+      <li>
+        <key>clip</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>carters</what><count>1~2</count><ages>18~55</ages><pack>true</pack><hours>3~5</hours></li>
+        </effects>
+        <day>1~4</day>
+        <titles>
+          <li>Wool from {PLACE}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, a carter of {FACTION}, is at the gate with a load of fleeces from {NAME}. There is more than the town can use, {X_pronoun} says, and the colony can have {THING} for {COUNT} silver, well under its worth.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has come from {PLACE} with bundles of fleece roped onto a pack beast. {X_pronoun} would sell the colony {THING} for {COUNT} silver, a good price in a good year.</li>
+          <li>[theirHightech] {X_nameDef} of {FACTION} has stopped at the gate with bales from the {PLACE} mills. The colony can have {THING} for {COUNT} silver, well under its worth.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Buy their wool ({COUNT} silver)</label>
+            <outcome>{X_nameDef} is paid at the gate, and the carters carry {THING} in for the colony.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Pay"><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.WorldEffect_R9WGoods"><by>Outsiders</by><worth>220</worth></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>1</amount></li>
+            </effects>
+            <flags><li>bought</li></flags>
+            <help>1</help>
+            <deed>bought wool from {NAME}</deed>
+          </li>
+          <li>
+            <label>Not now</label>
+            <outcome>{X_nameDef} goes on toward the next market with the fleeces.</outcome>
+          </li>
+        </options>
+      </li>
+      <li>
+        <key>spinner</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>spinner</what><ages>18~65</ages><hours>5~7</hours></li>
+        </effects>
+        <day>4~9</day>
+        <chance>0.7</chance>
+        <skill>Crafting</skill>
+        <minLevel>2</minLevel>
+        <titles>
+          <li>A spinner from {PLACE}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, a spinner of {FACTION}, has come to the gate with a spindle and a bag of carded wool. The town has more wool than hands this year, and {X_pronoun} is going round the region showing people how {FACTION} work it. {X_pronoun} would spend the afternoon with {A_nameDef}.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has come from {PLACE} with a drop spindle and fleece in a basket, and offers to show {A_nameDef} how the camps spin and felt their wool.</li>
+          <li>[theirHightech] {X_nameDef} of {FACTION} has come to the gate with samples from the {PLACE} mills, and offers to show {A_nameDef} how the mills grade and work their wool.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} learns their way with it</label>
+            <outcome>{A_nameDef} spends the afternoon at the gate at {X_nameDef}'s side, learning how {FACTION} work their wool.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>spinning with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Crafting</skill><hours>8~17</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>3</amount></li>
+            </effects>
+            <help>1</help>
+            <deed>{A_nameDef} learned the spinning of {PLACE}</deed>
+          </li>
+          <li>
+            <label>{A_nameDef} is needed here</label>
+            <outcome>{X_nameDef} goes on to the next steading with the spindle.</outcome>
+          </li>
+        </options>
+      </li>
+    </beats>
+    <endings>
+      <li>
+        <key>sold</key>
+        <chance>0.8</chance>
+        <titles>
+          <li>{NAME} over</li>
+        </titles>
+        <texts>
+          <li>The last of the wool from {NAME} has been sold or spun, and {FACTION} at {PLACE} are better off than they have been in years.</li>
+          <li>[bought] {FACTION} have sold the last of {NAME}, and the colony's share of it is in the colony's stores.</li>
+        </texts>
+        <chronicle>{FACTION} sold the wool of {NAME}.</chronicle>
+        <helped>true</helped>
+      </li>
+      <li>
+        <key>damp</key>
+        <titles>
+          <li>Damp in the barns at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>A wet spell got into the barns at {PLACE} before the wool of {NAME} was all sold, and {FACTION} lost some of it to the damp. It was still a good year.</li>
+        </texts>
+        <chronicle>The wool of {NAME} was a good year for {FACTION}, damp and all.</chronicle>
+      </li>
+    </endings>
+  </ColonyCouncil.WorldSituationDef>
+
+  <!-- ===================== A new seam ===================== -->
+
+  <ColonyCouncil.WorldSituationDef>
+    <defName>Rimfolk_WS_R10P_NewSeam</defName>
+    <label>a new seam</label>
+    <workerClass>ColonyCouncil.SituationWorker_R10PSeam</workerClass>
+    <weight>0.45</weight>
+    <earliestDay>25</earliestDay>
+    <cooldownDays>200</cooldownDays>
+    <durationDays>10~15</durationDays>
+    <kind>seam</kind>
+    <prosperity>4</prosperity>
+    <faction>
+      <friendly>true</friendly>
+    </faction>
+    <names>
+      <li>[theirTribal] the red stone of {PLACE}</li>
+      <li>[theirMedieval] the new seam at {PLACE}</li>
+      <li>[theirIndustrial] the {PLACE} strike</li>
+      <li>[theirSpacer] the {PLACE} deposit</li>
+    </names>
+    <titles>
+      <li>{NAME}</li>
+      <li>A new seam at {PLACE}</li>
+    </titles>
+    <texts>
+      <li>[theirTribal] Children of {FACTION} digging for clay above {PLACE} found red stone that rings when it's struck, and the camp's smiths have been at it ever since. They call it {NAME}, and every camp in the region has heard.</li>
+      <li>[theirMedieval] {FACTION} write that their miners above {PLACE} have broken into a seam of good ore, the best the region has seen, and the town's forges are working day and night. They call it {NAME}.</li>
+      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: a new seam above {PLACE}, rich and near the surface, and the town is hiring every hand that can hold a pick.</li>
+      <li>[theirSpacer] {FACTION} report {NAME}: their survey above {PLACE} found a rich deposit close to the surface, and the extraction rigs are already in.</li>
+    </texts>
+    <summaries>
+      <li>Their smiths may sell the colony metal from the new seam cheaply, and their foreman may show the colony's miner how they work it. Steel is cheap at {FACTION}'s towns while it lasts.</li>
+    </summaries>
+    <beats>
+      <li>
+        <key>metal</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>smiths</what><count>1~2</count><ages>20~60</ages><pack>true</pack><hours>3~5</hours></li>
+        </effects>
+        <day>1~4</day>
+        <titles>
+          <li>Metal from {NAME}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, a smith of {FACTION}, has come to the gate with a load from {NAME}. The town's forges are turning out more than it can use, and the colony can have {THING} for {COUNT} silver, well under its worth.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has brought bars of the new metal from {PLACE} on a pack beast, still black from the forge. {X_pronoun} would sell the colony {THING} for {COUNT} silver.</li>
+          <li>[theirHightech] {X_nameDef} of {FACTION} has stopped at the gate with a load from the {PLACE} works. The colony can have {THING} for {COUNT} silver, well under its worth.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Buy their metal ({COUNT} silver)</label>
+            <outcome>{X_nameDef} is paid at the gate, and {THING} is carried in for the colony.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.WorldEffect_Pay"><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.WorldEffect_R9WGoods"><by>Outsiders</by><worth>220</worth></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>1</amount></li>
+            </effects>
+            <flags><li>bought</li></flags>
+            <help>1</help>
+            <deed>bought metal from {NAME}</deed>
+          </li>
+          <li>
+            <label>Not now</label>
+            <outcome>{X_nameDef} takes the load on to the next market.</outcome>
+          </li>
+        </options>
+      </li>
+      <li>
+        <key>foreman</key>
+        <effects>
+          <li Class="ColonyCouncil.VisitEffect_AtGate"><what>foreman</what><ages>30~60</ages><hours>5~7</hours></li>
+        </effects>
+        <day>4~9</day>
+        <chance>0.7</chance>
+        <skill>Mining</skill>
+        <minLevel>2</minLevel>
+        <titles>
+          <li>The foreman of {NAME}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, a foreman of {FACTION} from {NAME}, has come to the gate on the way back from the town's market. {X_pronoun} heard that the colony has a miner, {A_nameDef}, and would show {A_objective} how they are timbering the new shaft, for the asking.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION}, who found the first of {NAME}, has come to the gate with a pick over {X_possessive} shoulder, and offers to show {A_nameDef} how they follow the red stone into the hill.</li>
+          <li>[theirHightech] {X_nameDef}, a site foreman of {FACTION}, has stopped at the gate with the plans of the {PLACE} workings, and offers to go over them with {A_nameDef}.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} learns from {X_objective}</label>
+            <outcome>{A_nameDef} spends the afternoon at the gate at {X_nameDef}'s side, learning how {FACTION} work the new seam.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>the new seam's ways with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Mining</skill><hours>8~17</hours><duration>2~3</duration></li>
+              <li Class="ColonyCouncil.WorldEffect_Goodwill"><amount>3</amount></li>
+            </effects>
+            <help>1</help>
+            <deed>{A_nameDef} learned how {NAME} is worked</deed>
+          </li>
+          <li>
+            <label>{A_nameDef} is needed here</label>
+            <outcome>{X_nameDef} goes on toward {PLACE}.</outcome>
+          </li>
+        </options>
+      </li>
+    </beats>
+    <endings>
+      <li>
+        <key>rich</key>
+        <chance>0.75</chance>
+        <titles>
+          <li>{NAME} holds</li>
+        </titles>
+        <texts>
+          <li>{NAME} is holding up, and {PLACE} has grown on it: new houses along the road, and the forges still going.</li>
+          <li>[bought] {FACTION} say {NAME} is holding up, and that some of its first metal went into the colony's stores.</li>
+        </texts>
+        <chronicle>{PLACE} grew on {NAME}.</chronicle>
+        <helped>true</helped>
+      </li>
+      <li>
+        <key>thin</key>
+        <titles>
+          <li>{NAME} runs thin</li>
+        </titles>
+        <texts>
+          <li>The seam above {PLACE} ran thin sooner than anyone hoped, and {FACTION} are back to their old workings. It made the town a good season while it lasted.</li>
+        </texts>
+        <chronicle>{NAME} ran thin after a good season.</chronicle>
+      </li>
+    </endings>
+  </ColonyCouncil.WorldSituationDef>
+
+</Defs>

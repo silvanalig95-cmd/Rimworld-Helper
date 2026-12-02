@@ -251,8 +251,8 @@ namespace ColonyCouncil
 
         /// <summary>
         /// What the hamlet needs when a world event (its defName) reaches it: a doctor in a plague; food in a famine, a blight,
-        /// a locust year, a drought or a year without a summer; tools after a great fire, a flood or in rebuilding. Null for
-        /// one that brings no need.
+        /// a locust year, a drought, a year without a summer or with wolves at the folds (the content round 10); tools after a great
+        /// fire, a flood or in rebuilding. Null for one that brings no need.
         /// </summary>
         public static HamletNeed? RegionNeed(string situation)
         {
@@ -264,6 +264,7 @@ namespace ColonyCouncil
                 case "Council_WS_Locusts":
                 case "Council_WS_Drought":
                 case "Rimfolk_WS_ColdYear":
+                case "Rimfolk_WS_R10P_Wolves":
                     return HamletNeed.Food;
                 case "Council_WS_GreatFire":
                 case "Council_WS_Flood":
@@ -278,7 +279,7 @@ namespace ColonyCouncil
         public static readonly string[] RegionEvents =
         {
             "Council_WS_Plague", "Council_WS_Famine", "Rimfolk_WS_Blight", "Council_WS_Locusts", "Council_WS_Drought", "Rimfolk_WS_ColdYear",
-            "Council_WS_GreatFire", "Council_WS_Flood", "Council_WS_Rebuilding"
+            "Council_WS_GreatFire", "Council_WS_Flood", "Council_WS_Rebuilding", "Rimfolk_WS_R10P_Wolves"
         };
 
         /// <summary>A world event this far off (tiles; below 0 for none known) reaches the hamlet.</summary>
