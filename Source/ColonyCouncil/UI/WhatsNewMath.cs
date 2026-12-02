@@ -64,5 +64,34 @@ namespace ColonyCouncil
 
         /// <summary>How many of the missed rounds are named (the rest are counted in one line).</summary>
         public static int Named(int missed) => Math.Min(Math.Max(0, missed), MostNamed);
+
+        /// <summary>
+        /// What loading a save brings when the version running may not be the one last seen (WhatsNewLetter.LoadedGame):
+        /// nothing when it is the same (or the game gives no version); the version only marked as seen for a save Rimfolk
+        /// was just added to (its welcome letter comes) or with the letter switched off; the welcome letter for a player
+        /// who has never seen a version of Rimfolk on this computer (no version last seen) loading a save that already had
+        /// it, such as a save passed on by a friend, rather than "updated since you last played" with the newest round;
+        /// else the update letter.
+        /// </summary>
+        public static WhatsNewOnLoad OnLoad(string now, string lastSeen, bool welcomed, bool letterOn)
+        {
+            if (string.IsNullOrEmpty(now) || now == (lastSeen ?? "")) return WhatsNewOnLoad.Nothing;
+            if (!welcomed || !letterOn) return WhatsNewOnLoad.MarkSeen;
+            if (string.IsNullOrEmpty(lastSeen?.Trim())) return WhatsNewOnLoad.Welcome;
+            return WhatsNewOnLoad.Update;
+        }
+    }
+
+    /// <summary>What loading a save brings for the update letter (<see cref="WhatsNewMath.OnLoad"/>).</summary>
+    public enum WhatsNewOnLoad
+    {
+        /// <summary>The version last seen is the one running: nothing.</summary>
+        Nothing,
+        /// <summary>The running version is marked as seen, without a letter.</summary>
+        MarkSeen,
+        /// <summary>The letter after an update, a little while after the load.</summary>
+        Update,
+        /// <summary>The welcome letter, for someone new to Rimfolk on this computer, a little while after the load.</summary>
+        Welcome
     }
 }

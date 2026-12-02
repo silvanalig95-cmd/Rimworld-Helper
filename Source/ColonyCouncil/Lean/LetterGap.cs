@@ -20,9 +20,13 @@ namespace ColonyCouncil
 
         private static int last = -999999;
 
-        /// <summary>A choice letter from Rimfolk: one of its questions.</summary>
+        /// <summary>
+        /// A choice letter from Rimfolk: one of its questions. The evening's news, the welcome letter and the letter after an
+        /// update ask nothing (the last used to hold the first question back half a day after every update).
+        /// </summary>
         public static bool IsQuestion(Letter l) =>
-            l is ChoiceLetter && !(l is ChoiceLetter_News) && !(l is ChoiceLetter_Welcome) && l.GetType().Assembly == typeof(LetterGap).Assembly;
+            l is ChoiceLetter && !(l is ChoiceLetter_News) && !(l is ChoiceLetter_Welcome) && !(l is ChoiceLetter_WhatsNew)
+            && l.GetType().Assembly == typeof(LetterGap).Assembly;
 
         /// <summary>One of Rimfolk's questions has just arrived.</summary>
         public static void Note()
