@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The calendar and the faith, reviewed
+
+*2 December 2026, version 0.372.0*
+
+- A day the council chooses to keep with the ideoligion's own rite now counts once the rite is held, today or tomorrow. If it isn't held, the day passes this year.
+- The founding day now comes with the calendar's own letter when the founding event doesn't come in its days.
+- A festival kept together with another nearby day now has its rite and offering too, as on its own day.
+- Festivals and birthdays in their first year now show on the coming list and are talked about the evening before.
+- A death is remembered on the calendar by how close people were to the one who died, with family as one part of it.
+- Ideoligion evenings now show on each listener's page. With Quiet Wonders there is a sparkle when a gift is handed over, sparkles when a day becomes a tradition, and a soft glow at the altar after a good evening.
+
 ## The weather, reviewed
 
 *2 December 2026, version 0.371.0*

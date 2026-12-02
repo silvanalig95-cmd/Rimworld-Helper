@@ -1039,6 +1039,24 @@ most sense." So, in this order, three builds at a time:
   weather (RWE), a review of the calendar and the faith (RCF), content round 11's council
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
   (R11W). Each is merged and released on its own.
+- **Done (2 December 2026, 0.372.0; round 10): a review of the calendar and the faith**, in a worktree, merged;
+  `docs/review-calendar-faith.md`. The save: nine days, none kept twice; six "away since tick 1311" are the starting
+  colonists not chosen (world pawns of the player's faction); Yun's near-death crisis, two mild burdens, three small
+  leanings toward True Way. Fixed: the founding day sends the calendar's own letter for up to 2 days after when the
+  founding event doesn't come, and the event's answer counts from 3 days back; "keep it with the {rite}" waits today
+  and tomorrow and is kept when the rite is held to its end at that home (the ritual hook in `Epithets/NameRecords.cs`),
+  else the day passes; a lost home's waiting letter goes to that colony's calendar (`ForLetter`); the left-behind
+  starting colonists are not colonists away (`ColonyCalendar.NeverCame`); a god's festival kept with another day keeps
+  its rite, offering, visit and midwinter evening, a festival answered "rite" or "pass" isn't pulled in, and
+  `FestivalTomorrow` skips one already kept; first-year festivals and birthdays follow the year the day last came round;
+  a death day by `FamilyLifeMath.Closeness`, blood one part (`CalendarMath.Loved` 40, `Closest` 60); defied
+  ideoligions, the decree's, a waiting evening's ideoligion, speaker and altar cleared before saving; the ideoligion
+  evening and the wish to learn a faith go through `FaithPeople.Sway` and `Steady` (the note on the page); Vanilla
+  Psycasts Expanded's shrineshield is no altar. Quiet Wonders (`Calendar/QWDays.cs`): a sparkle at a gift, sparkles
+  when a day becomes a tradition, a glow at the altar and a sparkle over each moved listener after a good evening. Not
+  tried in the game: all of it. Mods (subscribed, not enabled): Vanilla Christmas Expanded
+  (https://steamcommunity.com/sharedfiles/filedetails/?id=3380695249, 1.5 to 1.7; Rimfolk already reads it for
+  midwinter and the giving day); Divine Order (3017163907) only to 1.6. Tests: ReviewCalendarFaithTests.
 - **Done (2 December 2026, 0.371.0; round 10): a review of the weather**, in a worktree, merged; `docs/review-weather.md`.
   The main fault, since 0.16.0: almost every rain was read as a "special" weather (the game's rain, thunderstorm, foggy
   rain, Odyssey's torrential rain and sandstorm and most mods' rain carry the ordinary "soaking wet" mood, and any mood

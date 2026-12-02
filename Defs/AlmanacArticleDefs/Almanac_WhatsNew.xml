@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.372.0</version>
+        <date>2 December 2026</date>
+        <title>The calendar and the faith, reviewed</title>
+        <points>
+          <li>A day the council chooses to keep with the ideoligion's own rite now counts once the rite is held, today or tomorrow. If it isn't held, the day passes this year.</li>
+          <li>The founding day now comes with the calendar's own letter when the founding event doesn't come in its days.</li>
+          <li>A festival kept together with another nearby day now has its rite and offering too, as on its own day.</li>
+          <li>Festivals and birthdays in their first year now show on the coming list and are talked about the evening before.</li>
+          <li>A death is remembered on the calendar by how close people were to the one who died, with family as one part of it.</li>
+          <li>Ideoligion evenings now show on each listener's page. With Quiet Wonders there is a sparkle when a gift is handed over, sparkles when a day becomes a tradition, and a soft glow at the altar after a good evening.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.371.0</version>
         <date>2 December 2026</date>
         <title>The weather, reviewed</title>
