@@ -529,9 +529,13 @@ namespace ColonyCouncil
             return null;
         }
 
-        /// <summary>Lightning taken by the rod: said in the news once a storm (six hours between).</summary>
+        /// <summary>
+        /// Lightning taken by the rod: the glass at its foot clouds as the strike runs down it (Quiet Wonders' spark and the
+        /// vial's pale glow; the game's own bolt is the rest), and it is said in the news once a storm (six hours between).
+        /// </summary>
         public static void Struck(Map map, Thing rod)
         {
+            if (rod != null && rod.Spawned) QWSweep.Glass(map, rod.DrawPos);
             int now = Find.TickManager.TicksGame;
             if (toldAt.TryGetValue(map.uniqueID, out int last) && now - last < 6 * GenDate.TicksPerHour && now >= last) return;
             toldAt[map.uniqueID] = now;

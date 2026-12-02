@@ -165,7 +165,7 @@ namespace ColonyCouncil
                 mast.SetFaction(c.faction);
                 GenSpawn.Spawn(mast, cell, map);
                 st.mast = mast;
-                if (!QWSweep.Sparks(map, cell.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), map);
+                RelayMast.Raised(map, cell, st.tower);
             }
             catch (Exception e)
             {

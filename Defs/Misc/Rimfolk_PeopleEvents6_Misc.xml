@@ -117,7 +117,7 @@
 
   <!-- ===================== The Conclave's glass mast and storm vial (StormTower.cs) ===================== -->
 
-  <ThingDef>
+  <ThingDef ParentName="BuildingBase">
     <defName>Rimfolk_StormglassMast</defName>
     <label>glass mast</label>
     <description>A brass pole of the Stormglass Conclave on a three-legged footing, with sealed glass vessels of storm water hung from its crossbars. The readers set it up beside their rods and watch the glass through the night: it clouds and feathers before the weather turns.</description>
@@ -142,6 +142,7 @@
     <building>
       <isInert>true</isInert>
       <ai_chillDestination>false</ai_chillDestination>
+      <claimable>false</claimable>
     </building>
   </ThingDef>
 

@@ -234,7 +234,10 @@ namespace ColonyCouncil
                 return;
             }
             PeopleEvents3Book.Instance?.AddShrine(new OldShrineRecord { map = map, shrine = shrine, cell = shrine.Position, faction = f, holy = kind, holyName = holyName, built = Now });
-            FleckMaker.ThrowLightningGlow(shrine.DrawPos, map, 1.5f);
+            // The last stone set and the lamp on the capstone lit, as the letter says: Quiet Wonders' dust round the stones and the
+            // lamp's light; the game's glow where it is off.
+            QWSweep.Set(map, shrine.Position, 1.2f);
+            if (!QWSweep.LanternLight(map, shrine.DrawPos + new Vector3(0f, 0f, 0.35f))) FleckMaker.ThrowLightningGlow(shrine.DrawPos, map, 1.5f);
             PeoplesG.SayLine(workers[0], v.incident, "bless");
             string relic = null;
             if (ModsConfig.IdeologyActive)

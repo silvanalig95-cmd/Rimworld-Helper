@@ -83,7 +83,7 @@
     <rotatable>false</rotatable>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
-      <li>BuildingsMisc</li>
+      <li>BuildingsSpecial</li>
     </thingCategories>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
@@ -93,6 +93,9 @@
       <Beauty>4</Beauty>
     </statBases>
     <tradeability>None</tradeability>
+    <building>
+      <claimable>false</claimable>
+    </building>
   </ThingDef>
 
 </Defs>

@@ -128,6 +128,9 @@ The work marks of the peoples' jobs (every four seconds or so while they work) a
 | `BoatBuilders.cs`, the hull let down into the water | six splashes round it and rings on the water | the game's four splashes |
 | `Peoples/Events3/SpringCalving.cs`, the lantern carried out to find the calving | Quiet Wonders' soft light, as a torch's | the game's fire glow |
 | `Peoples/Events3/OldShrine.cs`, the stones of the old shrine set | a chip of stone and its dust | the game's dust puff |
+| `Peoples/Events3/OldShrine.cs`, the old shrine blessed, its last stone set and its lamp lit (added by the review of the things and buildings, `docs/review-things-buildings.md`; until then the game's glow was kept, for fear of a god's sign: the lamp's own light is a lamp's, as a lantern carried) | dust round the stones; the lamp's soft light on the capstone | the game's glow (the dust: none) |
+| `Peoples/PeoplesE.cs`, the Conclave's rod taking a strike (the same review) | a spark and the vial's pale glow | none (the game's bolt is there) |
+| `Peoples/PeoplesF.cs` (`RelayMast.Raised`), `Peoples/Events7/LineCrew.cs`, a wooden flag tower raised by the Line or its crew (the same review: it threw sparks as the steel mast does) | dust round its foot | the game's dust puff |
 | `Peoples/Events3/RoadGang.cs`, the road laid | dust and now and then a chip of its stone | the game's dust puff |
 | `Peoples/Events2/EnclavePad.cs`, the landing pad laid | sparks | the game's sparks |
 | `Peoples/Events2/RiverCrossing.cs`, the crossing laid | dust | the game's dust puff |
@@ -186,8 +189,6 @@ Rimfolk's to change.
   claim puffs over walls taken (`Dilemmas/DilemmaWorkers_Variety3.cs`): they mark a state in the game's own language.
 - A fire's own light and heat (`ThrowFireGlow`, `ThrowHeatGlow` at a stash burned, a torch, the pyre): Quiet Wonders has no
   fire light; its embers and smoke show beside them.
-- The glow over a people's old shrine as it is raised (`Peoples/Events3/OldShrine.cs`): nothing of Quiet Wonders' fits there
-  without reading as a god's sign.
 - The old powers' motes: A RimWorld of Magic's own first (runes, mana, ghosts, the spirit wolves), then Rimfolk's small
   light; Quiet Wonders has nothing of that kind.
 - The game's work effects (`EffecterDefOf.ConstructMetal`, the smith's), and the hail (the weather's part).

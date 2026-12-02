@@ -111,7 +111,7 @@
 
   <!-- A Line of the tribal or medieval age raises this instead of a radio mast: a wooden tower with a platform, a lamp and two
        signal flags. The crew takes it with them when they go; the colony can't keep it (it needs the Line's watchers). -->
-  <ThingDef>
+  <ThingDef ParentName="BuildingBase">
     <defName>Rimfolk_SignalTower</defName>
     <label>signal tower</label>
     <description>A wooden tower of the Signal Line, with a platform at the top, a lamp for the night and two signal flags on arms. A watcher on it reads the next tower's flags by day and its lamp by night, and passes messages on the same way.</description>
@@ -135,6 +135,7 @@
     <building>
       <isInert>true</isInert>
       <ai_chillDestination>false</ai_chillDestination>
+      <claimable>false</claimable>
     </building>
     <comps>
       <li Class="CompProperties_Glower">

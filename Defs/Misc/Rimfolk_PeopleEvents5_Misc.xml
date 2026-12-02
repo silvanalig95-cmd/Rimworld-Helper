@@ -155,7 +155,7 @@
     <rotatable>false</rotatable>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
-      <li>BuildingsMisc</li>
+      <li>BuildingsSpecial</li>
     </thingCategories>
     <statBases>
       <MaxHitPoints>140</MaxHitPoints>

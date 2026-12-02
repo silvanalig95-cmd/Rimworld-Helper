@@ -293,10 +293,23 @@ namespace ColonyCouncil
             var mast = ThingMaker.MakeThing(def);
             mast.SetFaction(Faction.OfPlayer);
             GenSpawn.Spawn(mast, c, map);
-            if (!QWSweep.Sparks(map, c.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
+            RelayMast.Raised(map, c, def == PplAges.TowerDef);
             Tell.Message(NewsKind.Land, Importance.Notable, map, (def == PplAges.TowerDef ? "CC_PplR8_TowerRaised" : "CC_PeoplesF_MastRaised").Translate((by?.LabelShort ?? "?").Named("PAWN")).Resolve(),
                 new LookTargets(mast), MessageTypeDefOf.PositiveEvent);
             if (by != null && by.Spawned && by.Faction != null && !by.Faction.IsPlayer) Arrivals.SendAway(new List<Pawn> { by });
+        }
+
+        /// <summary>
+        /// A mast or a tower just raised at the cell: sparks off the steel mast's fittings, dust round the foot of a wooden
+        /// flag tower (Quiet Wonders' first, the game's own where it is off).
+        /// </summary>
+        public static void Raised(Map map, IntVec3 c, bool tower)
+        {
+            if (tower)
+            {
+                if (!QWSweep.Set(map, c, 1.2f)) FleckMaker.ThrowDustPuff(c, map, 1.2f);
+            }
+            else if (!QWSweep.Sparks(map, c.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
         }
 
         /// <summary>A thunderstorm wears the colony's mast; going quiet, it is told once.</summary>
