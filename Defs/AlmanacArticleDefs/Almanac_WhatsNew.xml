@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.385.0</version>
+        <date>2 December 2026</date>
+        <title>Rimfolk on a plain mod list</title>
+        <points>
+          <li>Rimfolk now loads without red errors on a plain mod list: the guest room and sauna wishes no longer name a room plan from a mod that isn't there.</li>
+          <li>The name Homegrown no longer needs Biotech to load.</li>
+          <li>Seven kinds of Rimfolk's peoples no longer come dressed in any apparel at all when the armour or accessory mods they draw on are missing; they keep to the cape or robe they always wear.</li>
+          <li>A new check reads Rimfolk with the base game alone, each DLC alone and all five, and stops a release on anything that would not load.</li>
+          <li>The mod's description and the README's install steps are written for someone with no DLC and no other mod: Harmony is the one thing needed.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.384.0</version>
         <date>2 December 2026</date>
         <title>Elders, teens and the old crafts</title>

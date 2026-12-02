@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Rimfolk on a plain mod list
+
+*2 December 2026, version 0.385.0*
+
+- Rimfolk now loads without red errors on a plain mod list: the guest room and sauna wishes no longer name a room plan from a mod that isn't there.
+- The name Homegrown no longer needs Biotech to load.
+- Seven kinds of Rimfolk's peoples no longer come dressed in any apparel at all when the armour or accessory mods they draw on are missing; they keep to the cape or robe they always wear.
+- A new check reads Rimfolk with the base game alone, each DLC alone and all five, and stops a release on anything that would not load.
+- The mod's description and the README's install steps are written for someone with no DLC and no other mod: Harmony is the one thing needed.
+
 ## Elders, teens and the old crafts
 
 *2 December 2026, version 0.384.0*

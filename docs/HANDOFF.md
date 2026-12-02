@@ -1051,7 +1051,7 @@ most sense." So, in this order, three builds at a time:
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11); second reviews of the council's
   questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2); content round 12: the
   questions' and events' gaps (R12G, released 0.382.0), the questions' industrial and spacer openings (R12A, released
-  0.381.0), the lives' gaps (R12L, released 0.384.0); a review of Rimfolk on a plain mod list, for sharing it (RPM: no DLC, each DLC
+  0.381.0), the lives' gaps (R12L, released 0.384.0); a review of Rimfolk on a plain mod list, for sharing it (RPM, released 0.385.0: no DLC, each DLC
   alone, none of the player's mods) and of a new player's first days (RFD,
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
   rounds 9 to 12 against the player's text rules (RWD). The player asked on 2
@@ -1060,6 +1060,25 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.385.0): Rimfolk on a plain mod list, for sharing it**, a review in a worktree, merged;
+  `docs/review-plain-modlist.md` with the new `Tools/plainlist_audit.py` (`--check`, `--write`; skips with reasons in
+  `Tools/plainlist_skips.txt`; in `Tools/checks.sh`, about 25 seconds). It reads Rimfolk against the catalogue for
+  eight sets (the base game alone, each DLC alone, all five, the player's list): def references and their MayRequire
+  guards (the fields the code really reads as defs, worked out from the source), ParentName, other mods' classes,
+  patches, the 540 `[DefOf]` fields, GetNamed, the DLCs' DefOf fields used in code, the peoples' gear tags, texture
+  paths. Before: 4 red errors at load on the base game (the guest room plan in `Wishes_Mods_Breadth.xml` and
+  `Wishes_Mods_Hospitality.xml` without Hospitality, the sauna plan in `Wishes_Seasons.xml` without Dubs Bad Hygiene,
+  Biotech's `TimeAsChildInColony` in `Council_Epithets2.xml`), now guarded; seven people kinds whose only apparel tags
+  came from mods got any apparel in budget (a medieval sergeant in recon armour), now each has the cape or robe it
+  already wears as a tag (no change in the player's game). The code's DLC objects were all guarded already. About.xml's
+  description rewritten after the workshop text (half the length, the requirements stated); README's install steps for
+  someone else (Harmony first, a ZIP someone sent, a private repository, Linux, the portrait library empty on a new
+  computer). Left: the installer's folder name `Rimworld Helper` (renaming it would stop the player's own next
+  install); the eel-trappers' and cheesemakers' "buy" options greyed with their reason without Odyssey or Vanilla
+  Cooking Expanded. The lead runs `python3 Tools/plainlist_audit.py --check` ("plain list: OK") with the other checks;
+  whether it joins CLAUDE.md's list is the player's call. Not tried in the game: Core and Harmony only (the load log,
+  the first questions and wishes, an Ashen Banner or Order caravan's gear, the faith panel, a camp, the Portraits
+  page). Tests: ReviewPlainListTests.
 - **Done (2 December 2026, 0.384.0; round 12): the colonists' own lives where they were thinnest**, in a worktree,
   merged; `docs/content-round-12-lives.md`. 24 pieces: five stories (the old hand at the rock face, meat for the lean
   months, a blade of their own, handing over the kitchen, the winter carving), six wishes (taught to fight, out on the
