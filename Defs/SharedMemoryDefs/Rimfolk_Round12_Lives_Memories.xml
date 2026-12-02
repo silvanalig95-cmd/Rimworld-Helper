@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What content round 12, the colonists' own lives (docs/content-round-12-lives.md, R1 and R2) leaves between two of the
+    colony's people, for the two frames that had no shared memory of fighting up close or of art (docs/review-lives-2.md):
+    the first blade, given by the moment of the same name (Defs/SocialEventDefs/Rimfolk_Round12_Lives_SocialEvents.xml)
+    and by the end of a blade of their own (Defs/ArcDefs/Rimfolk_Round12_Lives_Arcs.xml); the evenings at the bench, given by
+    the moment of a carving by the fire and by the end of the winter carving. Both by R5TMemoryEffect, to the two who were
+    there. {LABEL} says when it was: "the yard in the summer of 5503", "the evenings at the bench in the winter of 5503".
+  -->
+
+  <ColonyCouncil.SharedMemoryDef>
+    <defName>Rimfolk_R12L_Mem_Guard</defName>
+    <label>the first blade</label>
+    <text>{A} showed {B} how to hold a blade and stand on guard in {LABEL}</text>
+    <weight>1</weight>
+    <fadeDays>150</fadeDays>
+    <valence>1</valence>
+  </ColonyCouncil.SharedMemoryDef>
+
+  <ColonyCouncil.SharedMemoryDef>
+    <defName>Rimfolk_R12L_Mem_Carving</defName>
+    <label>the evenings at the bench</label>
+    <text>{A} showed {B} how to carve in {LABEL}</text>
+    <weight>1</weight>
+    <fadeDays>150</fadeDays>
+    <valence>1</valence>
+  </ColonyCouncil.SharedMemoryDef>
+
+</Defs>

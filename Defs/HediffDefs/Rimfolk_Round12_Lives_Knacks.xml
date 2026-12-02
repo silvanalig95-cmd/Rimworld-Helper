@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The knacks of content round 12's two quirks (Defs/QuirkDefs/Rimfolk_Round12_Lives_Quirks.xml), as the habits' knacks are
+    (Council_Hediffs_Quirks.xml): added with the quirk and removed when it fades, kept in step once a day, a little stronger
+    when the habit is deep-rooted. Fighting up close had no quirk of its own; the hunt one, and none for the old.
+  -->
+
+  <HediffDef ParentName="Council_QuirkKnackBase">
+    <defName>Rimfolk_R12L_Knack_Guard</defName>
+    <label>practises with a blade at dawn (habit)</label>
+    <description>Goes through the guard and the step back every morning. Slips a blow a little more often for it.</description>
+    <stages>
+      <li><statOffsets><MeleeDodgeChance>0.02</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>0.9</minSeverity><label>deep-rooted</label><statOffsets><MeleeDodgeChance>0.03</MeleeDodgeChance></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="Council_QuirkKnackBase">
+    <defName>Rimfolk_R12L_Knack_CleanShot</defName>
+    <label>waits for the clean shot (habit)</label>
+    <description>Takes a breath and waits for the animal to stand still before loosing. Hits a little more often for it.</description>
+    <stages>
+      <li><statOffsets><ShootingAccuracyPawn>0.01</ShootingAccuracyPawn></statOffsets></li>
+      <li><minSeverity>0.9</minSeverity><label>deep-rooted</label><statOffsets><ShootingAccuracyPawn>0.015</ShootingAccuracyPawn></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+</Defs>

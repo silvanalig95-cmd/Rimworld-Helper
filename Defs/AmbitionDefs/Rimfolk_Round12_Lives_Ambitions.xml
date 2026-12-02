@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 12, the colonists' own lives: three ambitions (docs/content-round-12-lives.md, A1 to A3), each for two or more
+    of the gaps the second review of the lives counted (docs/review-lives-2.md): fighting up close had one ambition, mining two
+    and the hunt three; the teens none, and the lands hardly any. Everyone who can fight, the teens with the grown, able to hold
+    their own up close; pieces of art carved from the land's own stone; the land's own game in the larder. Each ends with
+    something the colony keeps, set going by an effect: the colony's best up close takes on the one with most to learn (round
+    11's student effect), one more piece of art set first on the bench (round 11's hall piece), a bill for food that keeps
+    (Source/ColonyCouncil/Arcs/Round12Lives.cs, R12LEffect_KeepingBill). The goals are the round's own (R12LGoal_*). A short
+    cup raised is the scene, and each keeps its day on the calendar. Pitch lines may be tagged; achieved lines can't.
+    Ambitions, so the flavour style.
+  -->
+
+  <!-- ===================== A1. Everyone able to hold their own ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R12L_Amb_EveryoneGuard</defName>
+    <label>everyone able to hold their own</label>
+    <description>Everyone in the colony who can fight, the teens with the grown, able to hold their own up close (Melee 4 or more), so nobody meets trouble with nothing. When it is reached, the colony's best up close takes on the one with most still to learn.</description>
+    <days>45</days>
+    <weight>0.9</weight>
+    <relevantCategories><li>Defense</li></relevantCategories>
+    <proposerSkills><li>Melee</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.R12LGoal_SkillFloor">
+        <skill>Melee</skill>
+        <level>4</level>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>Half of us would be no use at all if a fight came inside the walls, and that can change in a season.</li>
+        <li>I don't need everyone to be a great fighter, only for nobody to be helpless.</li>
+        <li>[afterraid] We were lucky this time, and some of us stood there with nothing to do but watch.</li>
+        <li>[tribal] Among my people every one of the band could hold a spear, even the young ones, even the old.</li>
+        <li>[medieval] Every villager learned the staff in the long evenings, so that no raider found a village of sheep.</li>
+        <li>[industrial] A militia is only as strong as its weakest member, and some of ours have never held a blade.</li>
+        <li>[spacer] Every crew member on the ship trained for boarding actions, and we should all train for this.</li>
+      </plain>
+      <warm><li>I want everyone here, the youngest too, to be able to look after themselves.</li></warm>
+      <blunt><li>Everyone learns to fight up close. Everyone.</li></blunt>
+      <cheerful><li>A season of bruises for everyone, and then we're all a bit harder to knock over.</li></cheerful>
+      <gloomy><li>The day something gets inside, the ones who can't fight are the ones we lose.</li></gloomy>
+      <cold><li>A colony where everyone can fight is harder to raid. The cost is a few weeks of practice.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Every one of us can hold their own up close now, and the best of us is teaching whoever has most to learn.</li></plain>
+      <warm><li>Nobody here has to stand and watch any more when trouble comes.</li></warm>
+      <cheerful><li>Everyone has bruises and everyone can fight, and those two things are related.</li></cheerful>
+      <gloomy><li>We can all fight now. Let's hope we never all have to.</li></gloomy>
+      <cold><li>Every colonist who can fight has the basic skill. The colony is harder to hurt.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.R11PEffect_TakeStudent"><skill>Melee</skill><gap>4</gap></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup to everyone who can hold their own</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day everyone could hold their own</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+  <!-- ===================== A2. Carved from our own rock ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R12L_Amb_OwnStone</defName>
+    <label>carved from our own rock</label>
+    <description>Two pieces of art made of the land's own stone, the rock the colony stands on, dug out of the hills or wherever it shows and cut into blocks. When it is reached, the colony's best artist is set to make the biggest piece its benches and stores allow.</description>
+    <days>50</days>
+    <weight>0.8</weight>
+    <relevantCategories><li>Comfort</li><li>Work</li></relevantCategories>
+    <proposerSkills><li>Mining</li><li>Artistic</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.R12LGoal_LandStoneArt">
+        <count>2</count>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>We dig the rock out of this land every day, and none of it ends up as anything worth looking at.</li>
+        <li>Two pieces made of the stone we live on, so anyone who visits knows whose land this is.</li>
+        <li>[tribal] My people carved the stone of their own valley and no other, and you could tell where a piece came from by its colour.</li>
+        <li>[medieval] The great halls were built and carved from the stone of their own quarries, and ours could be too.</li>
+        <li>[industrial] Local material, local work. It costs us nothing but the effort, and it lasts.</li>
+        <li>[spacer] Everything we brought with us came from somewhere else, and I'd like something made of here.</li>
+      </plain>
+      <warm><li>I'd like the colony to have something beautiful that came out of its own ground.</li></warm>
+      <blunt><li>Our rock. Our art. Two pieces.</li></blunt>
+      <cheerful><li>The miners dig it, the artists carve it, and everyone else admires it. Fair division of labour.</li></cheerful>
+      <gloomy><li>When we're gone, the pieces will still be here, made of the same rock as the hill.</li></gloomy>
+      <cold><li>The stone is free and the skill is here. Two pieces would raise the colony's value at little cost.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Two pieces of our own rock stand in the colony now, and the best of us is at the bench on something bigger.</li></plain>
+      <warm><li>We made something beautiful out of the ground under our feet.</li></warm>
+      <cheerful><li>The miners say the pieces are mostly their work. The artists disagree loudly.</li></cheerful>
+      <gloomy><li>The pieces will outlast us. That is something.</li></gloomy>
+      <cold><li>Two works of local stone made, and a third under way. A good use of the rock.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.R11PEffect_HallArt" />
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup to the stone and the hands that carved it</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day the colony carved its own rock</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+  <!-- ===================== A3. The land's own larder ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R12L_Amb_LandLarder</defName>
+    <label>the land's own larder</label>
+    <description>Meat of three kinds of the land's own game in store at once, ten or more of each: the colony living off the jungle, the plains, the forest or the cold lands around it. When it is reached, the colony's best cook is set to put some of it up as food that keeps.</description>
+    <days>45</days>
+    <weight>0.8</weight>
+    <relevantCategories><li>Food</li></relevantCategories>
+    <proposerSkills><li>Shooting</li><li>Cooking</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.R12LGoal_LandMeats">
+        <kinds>3</kinds>
+        <each>10</each>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>This land is full of game, and we eat the same thing week after week.</li>
+        <li>Three kinds of meat in the larder, all from the land around us, and nobody goes hungry in the lean months.</li>
+        <li>[tribal] My people knew every animal of their land and what it was good for, and we should learn ours.</li>
+        <li>[medieval] A good larder has venison, fowl and boar hanging side by side, and ours has a few scraps.</li>
+        <li>[industrial] A varied supply is a secure supply. If one kind of game moves away, we still have the others.</li>
+        <li>[spacer] There's a whole living larder walking around out there, and we've hardly touched it.</li>
+      </plain>
+      <warm><li>I'd like to see a full larder and know everyone here will eat well.</li></warm>
+      <blunt><li>Hunt more kinds. Fill the larder.</li></blunt>
+      <cheerful><li>A different meat every night of the week, and the cook gets to argue about all of them.</li></cheerful>
+      <gloomy><li>If the one kind of game we hunt moves on, we'll starve. Better to know the others.</li></gloomy>
+      <cold><li>Diversifying the meat supply reduces the risk to the colony's food. It is worth the hunting.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Three kinds of the land's own meat are in the larder, and the cook is putting some of it up to keep.</li></plain>
+      <warm><li>The larder is full of what the land around us gives. We'll eat well.</li></warm>
+      <cheerful><li>The cook has started naming the shelves after the animals. Nobody knows why.</li></cheerful>
+      <gloomy><li>A full larder for now. The lean months will test it.</li></gloomy>
+      <cold><li>Three kinds of meat in store, and some of it put up. The food supply is broader and more secure.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.R12LEffect_KeepingBill"><batches>2</batches></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup to the hunters and the kitchen</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day the larder was full of the land's own meat</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+</Defs>

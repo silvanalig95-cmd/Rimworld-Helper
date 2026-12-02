@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    Content round 12, the colonists' own lives (docs/content-round-12-lives.md; Source/ColonyCouncil/Arcs/Round12Lives.cs):
+    what the stories set going on the map, why a wish came up, what a promise sets going, what the plans on the map are called,
+    what the ambitions' goals and effect say, and the words for the life goals' sparks. Plain words: they say what happens,
+    and when, by the hours of the day; no countdowns.
+  -->
+
+  <!-- ===================== The stories on the map ===================== -->
+
+  <CC_R12L_RockMarked>{PAWN_nameDef} has marked a face of {ROCK} near the colony for the miners, to show {OTHER_nameDef} how the rock is worked. The two will be at it together.</CC_R12L_RockMarked>
+  <CC_R12L_LarderHunt>{PAWN_nameDef} has marked {GAME_indefinite} near the colony for the hunt, for the meat {OTHER_nameDef} means to put up for the lean months.</CC_R12L_LarderHunt>
+  <CC_R12L_LarderBill>{OTHER_nameDef} is set to put up the meat as {FOOD}, first at the bench, now the {GAME} is in.</CC_R12L_LarderBill>
+  <CC_R12L_BladeTaken>{PAWN_nameDef} has taken up the {BLADE} {PAWN_pronoun} was given, a blade of {PAWN_possessive} own.</CC_R12L_BladeTaken>
+  <CC_R12L_SupperBill>{PAWN_nameDef} is set to cook the supper for everyone ({MEAL}, enough for {COUNT}), first at the stove, while {OTHER_nameDef} looks on.</CC_R12L_SupperBill>
+  <CC_R12L_CarvingBill>{PAWN_nameDef} is set to make a {THING} of {STUFF} at the bench, first in the list, with {OTHER_nameDef} watching at {PAWN_possessive} side.</CC_R12L_CarvingBill>
+
+  <CC_R12L_PieceWord>piece</CC_R12L_PieceWord>
+
+  <!-- ===================== The water's words ===================== -->
+
+  <CC_R12L_Water_Sea>sea</CC_R12L_Water_Sea>
+  <CC_R12L_Water_River>river</CC_R12L_Water_River>
+  <CC_R12L_Water_Lake>lake</CC_R12L_Water_Lake>
+  <CC_R12L_Water_Water>water</CC_R12L_Water_Water>
+
+  <!-- ===================== Why a wish came up ===================== -->
+
+  <CC_R12L_Reason_Taught>{PAWN_nameDef} is young and can fight, but has never been taught, and would like {OTHER_nameDef}, the best up close here, to have a bout with {PAWN_objective} and teach {PAWN_objective}.</CC_R12L_Reason_Taught>
+  <CC_R12L_Reason_HuntAlong>{PAWN_nameDef} is young and doesn't hunt yet, and would like to go out with {OTHER_nameDef} and see how it is done.</CC_R12L_Reason_HuntAlong>
+  <CC_R12L_Reason_FineStone>{PAWN_nameDef} has seen a vein of {STONE} in the rock near the colony, and would like it dug out to carve.</CC_R12L_Reason_FineStone>
+  <CC_R12L_Reason_WaterSeat>{PAWN_nameDef} walks down to the {WATER} near the colony of an evening, and would like somewhere to sit when {PAWN_pronoun} gets there.</CC_R12L_Reason_WaterSeat>
+  <CC_R12L_Reason_OnceMore>{PAWN_nameDef} hunted in {PAWN_possessive} time and doesn't now, and would like to go out after game once more.</CC_R12L_Reason_OnceMore>
+  <CC_R12L_Reason_Blades>{PAWN_nameDef} has fought up close, and sees {COUNT} of the colony who can fight going about with nothing in their hands and no spare blade for them.</CC_R12L_Reason_Blades>
+
+  <!-- ===================== How far along ===================== -->
+
+  <CC_R12L_Wish_FineStone_Progress>{0} of {1} cells of the vein dug out</CC_R12L_Wish_FineStone_Progress>
+  <CC_R12L_Wish_Blades_Progress>{0} of {1} made</CC_R12L_Wish_Blades_Progress>
+
+  <!-- ===================== What a promise sets going ===================== -->
+
+  <CC_R12L_Promise_HuntAlong>A head of game near the colony is marked for the hunt, and {FOR_nameDef} will go out at {OTHER_nameDef}'s side in the daytime and watch how it is done.</CC_R12L_Promise_HuntAlong>
+  <CC_R12L_Promise_HuntAlongOwn>A head of game near the colony is marked for the hunt, and {OTHER_nameDef} showed {FOR_nameDef} there and then what to look for.</CC_R12L_Promise_HuntAlongOwn>
+  <CC_R12L_Promise_FineStone>The vein of {SUBJECT} near the colony is marked for the colony's miners.</CC_R12L_Promise_FineStone>
+  <CC_R12L_SelfHelp_FineStone>{FOR_nameDef} got tired of waiting and marked the vein of {SUBJECT} for the miners.</CC_R12L_SelfHelp_FineStone>
+  <CC_R12L_Promise_WaterSeat>A seat is marked out on the bank by the {SUBJECT}, facing the water. The colony's builders will put it up.</CC_R12L_Promise_WaterSeat>
+  <CC_R12L_SelfHelp_WaterSeat>{FOR_nameDef} got tired of waiting and marked out a seat on the bank by the {SUBJECT}, for the builders to put up.</CC_R12L_SelfHelp_WaterSeat>
+  <CC_R12L_Promise_OnceMore>A head of game near the colony is marked, and {FOR_nameDef} will go out after it in the daytime with one of the colony's hunters.</CC_R12L_Promise_OnceMore>
+  <CC_R12L_Promise_OnceMoreOwn>A head of game near the colony is marked for the hunt, and {FOR_nameDef} has gone out after it.</CC_R12L_Promise_OnceMoreOwn>
+  <CC_R12L_Promise_Blades>The bench is set to make a {THINGBARE} for each of those with nothing to hold, up to two, first in the list.</CC_R12L_Promise_Blades>
+  <CC_R12L_SelfHelp_Blades>{FOR_nameDef} got tired of waiting and set the bench to make a {THINGBARE} for each of those with nothing to hold, up to two.</CC_R12L_SelfHelp_Blades>
+
+  <!-- ===================== The plans on the map ===================== -->
+
+  <CC_R12L_Play_RockLesson>a morning at the rock face with {OTHER_nameDef}</CC_R12L_Play_RockLesson>
+  <CC_R12L_Play_StoveLesson>a lesson at the stove with {OTHER_nameDef}</CC_R12L_Play_StoveLesson>
+  <CC_R12L_Play_Supper>the supper {OTHER_nameDef} cooked</CC_R12L_Play_Supper>
+  <CC_R12L_Play_Blade>a blade of their own for {OTHER_nameDef}</CC_R12L_Play_Blade>
+  <CC_R12L_Play_CarvingLesson>an evening at the bench with {OTHER_nameDef}</CC_R12L_Play_CarvingLesson>
+  <CC_R12L_Play_HuntAlong>out on the hunt with {OTHER_nameDef}</CC_R12L_Play_HuntAlong>
+  <CC_R12L_Play_BladesLesson>how to hold a blade, shown by {OTHER_nameDef}</CC_R12L_Play_BladesLesson>
+  <CC_R12L_Play_OnceMore>{OTHER_nameDef} out after game once more</CC_R12L_Play_OnceMore>
+
+  <!-- ===================== The ambitions' goals and effect ===================== -->
+
+  <CC_R12L_Goal_Floor>Everyone who can fight at {0} {1} or more ({2} of {3})</CC_R12L_Goal_Floor>
+  <CC_R12L_Goal_LandStone>{0} pieces of art made of the land's own stone ({1} so far; {2})</CC_R12L_Goal_LandStone>
+  <CC_R12L_Goal_LandMeats>{0} kinds of the land's own meat in store, {1} or more of each ({2} so far)</CC_R12L_Goal_LandMeats>
+  <CC_R12L_Impact_Keeping>The colony's best cook set to put up {0}, {1} batches, first at the bench</CC_R12L_Impact_Keeping>
+  <CC_R12L_Impact_KeepingBrief>food that keeps put up</CC_R12L_Impact_KeepingBrief>
+  <CC_R12L_KeepingBill>The colony's best cook is set to put up some of the larder's meat as {FOOD}, first at the bench.</CC_R12L_KeepingBill>
+
+  <!-- ===================== What sparked a life goal (the life goals' own words, CC_Asp_Spark_thought_*) ===================== -->
+
+  <CC_Asp_Spark_thought_Rimfolk_R12L_Arc_BladeGiven>after giving a young one a blade of their own</CC_Asp_Spark_thought_Rimfolk_R12L_Arc_BladeGiven>
+  <CC_Asp_Spark_thought_Rimfolk_R12L_Guard>after showing a young one how to hold a guard</CC_Asp_Spark_thought_Rimfolk_R12L_Guard>
+  <CC_Asp_Spark_thought_Rimfolk_R12L_Arc_KitchenTaken>after cooking the supper for everyone</CC_Asp_Spark_thought_Rimfolk_R12L_Arc_KitchenTaken>
+  <CC_Asp_Spark_thought_Rimfolk_R12L_Granted_HuntAlong>after going out on the hunt with a hunter</CC_Asp_Spark_thought_Rimfolk_R12L_Granted_HuntAlong>
+  <CC_Asp_Spark_thought_Rimfolk_R12L_Tracks>after being shown how to read tracks</CC_Asp_Spark_thought_Rimfolk_R12L_Tracks>
+
+</LanguageData>

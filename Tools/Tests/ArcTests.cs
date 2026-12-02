@@ -171,7 +171,10 @@ public static class ArcTests
         // Content round 9's stories (Arcs/Round9People.cs): the season they are told in (Flavor's own season tags), the coat
         // made but never worn, the piece for the hall set down and standing there, and the living land's character of the
         // season for the year in a book.
-        "spring", "fall", "made", "placed", "installed", "wetseason", "dryseason", "warmseason", "coldseason", "snowyseason", "snowless"
+        "spring", "fall", "made", "placed", "installed", "wetseason", "dryseason", "warmseason", "coldseason", "snowyseason", "snowless",
+        // Content round 12's lives (Arcs/Round12Lives.cs): the lands the rock face's and the larder's lines are told by (Strangers/Lands.cs,
+        // added by their workers' own line tags).
+        "land:mountains", "land:hills", "land:jungle", "land:desert", "land:tundra", "land:boreal", "land:coast"
     };
 
     private static readonly Regex LowerStart = new Regex(@"(^(\[[^\]]*\]\s*)?|[.!?]\s+)\{[A-Z]+_(pronoun|possessive|objective|definite|indefinite)\}");

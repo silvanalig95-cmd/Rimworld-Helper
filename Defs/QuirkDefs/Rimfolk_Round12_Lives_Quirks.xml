@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Quirks content round 12 leaves the colony's people (docs/content-round-12-lives.md, Q1 and Q2), for what the quirks had
+    least of (docs/review-lives-2.md): fighting up close had none, the hunt one, the old none of their own, and the lines of the
+    medieval and the industrial ages hardly any. Each counts toward the two quirks a colonist holds at most, fades in its time,
+    and has a small knack while it lasts (Defs/HediffDefs/Rimfolk_Round12_Lives_Knacks.xml): a blow slipped a little more
+    often, a shot that hits a little more often. Plain words.
+
+    Q1 is picked up after the round's moment of the guard, its blade story and its taught-to-fight wish, and after the older
+    rounds' sparring and evening bouts. Q2 comes to the old who hunt, from the hunting itself (the more they hunt, the likelier),
+    and after their wish to go out once more.
+  -->
+
+  <ColonyCouncil.QuirkDef>
+    <defName>Rimfolk_R12L_Quirk_Guard</defName>
+    <label>practises with a blade at dawn</label>
+    <who><canFight>true</canFight></who>
+    <afterThoughts>
+      <li>Rimfolk_R12L_Guard</li>
+      <li>Rimfolk_R12L_Arc_BladeTaught</li>
+      <li>Rimfolk_R12L_Granted_Taught</li>
+      <li>Rimfolk_R8L_Arc_Sparred</li>
+      <li>Rimfolk_R9P_Granted_Bout</li>
+    </afterThoughts>
+    <withinDays>3</withinDays>
+    <chance>0.06</chance>
+    <days>200</days>
+    <passes>true</passes>
+    <effect>goes through the guard and the step back with a blade or a stick every morning before work</effect>
+    <hediff>Rimfolk_R12L_Knack_Guard</hediff>
+    <gained>
+      <plain>
+        <li>I've started going through the guard every morning before work, the way I was shown. My feet know where to go now.</li>
+        <li>Every morning I step back, guard, step in, guard, until it stops feeling like thinking.</li>
+        <li>[tribal] The hunters of my people danced the fight every dawn so their bodies would remember it. I do the same now.</li>
+        <li>[medieval] A man-at-arms I once knew drilled his guard every morning of his life. I understand why now.</li>
+        <li>[industrial] It's like any other drill. Repeat it until you can do it half asleep, because one day you'll have to.</li>
+        <li>[spacer] We had training programs for this on the ship. Out here, it's me and the morning and a stick.</li>
+      </plain>
+      <warm><li>If something comes for the people I care about, I want my hands to know what to do.</li></warm>
+      <blunt><li>Guard drills every morning. Helps.</li></blunt>
+      <cheerful><li>The others think I'm dancing out there in the mornings. I let them.</li></cheerful>
+      <gloomy><li>I practise every morning because I know the fight will come when I'm least ready.</li></gloomy>
+      <cold><li>Daily repetition makes the movement automatic. I drill it every morning.</li></cold>
+    </gained>
+    <faded>
+      <plain><li>I didn't go through the guard this morning, or yesterday. I've fallen out of the habit.</li></plain>
+      <blunt><li>Stopped the morning drills.</li></blunt>
+      <cold><li>The morning drill has lapsed. My guard will slip with it.</li></cold>
+    </faded>
+  </ColonyCouncil.QuirkDef>
+
+  <ColonyCouncil.QuirkDef>
+    <defName>Rimfolk_R12L_Quirk_CleanShot</defName>
+    <label>waits for the clean shot</label>
+    <who><minAge>50</minAge><canFight>true</canFight></who>
+    <byNature>true</byNature>
+    <afterThoughts>
+      <li>Rimfolk_R12L_Granted_OnceMore</li>
+    </afterThoughts>
+    <withinDays>3</withinDays>
+    <chance>0.004</chance>
+    <days>300</days>
+    <practice><li>Hunting</li></practice>
+    <practiceHours>30</practiceHours>
+    <onlyFromPractice>true</onlyFromPractice>
+    <passes>true</passes>
+    <effect>waits, breathing slowly, until the animal stands still before loosing</effect>
+    <hediff>Rimfolk_R12L_Knack_CleanShot</hediff>
+    <gained>
+      <plain>
+        <li>I used to shoot as soon as I saw something. Now I wait for it to stand still, and I miss less.</li>
+        <li>My eyes aren't what they were, so I've learned patience instead. It works better.</li>
+        <li>[tribal] The oldest hunter of my people said a good hunter spends most of the hunt waiting. I'm old enough now to see it.</li>
+        <li>[medieval] An old huntsman told me once that a shot loosed in a hurry is a shot thrown away. I believe it now.</li>
+        <li>[industrial] Squeeze, don't pull, and wait for the animal to stop. Nobody tells you how long to wait.</li>
+        <li>[spacer] The targeting systems did the waiting for us on the ship. Out here my own breathing has to do it.</li>
+      </plain>
+      <warm><li>A clean shot means the animal doesn't suffer. I'll wait as long as it takes for that.</li></warm>
+      <blunt><li>Wait. Breathe. Shoot. Hit.</li></blunt>
+      <cheerful><li>The young ones laugh at how long I take to shoot. They stop laughing when they see what I bring home.</li></cheerful>
+      <gloomy><li>I don't get many chances any more, so I make each one count.</li></gloomy>
+      <cold><li>Waiting for a still target raises the hit rate. I wait.</li></cold>
+    </gained>
+    <faded>
+      <plain><li>I haven't been out after game in a long while. The patience has gone out of my hands.</li></plain>
+      <gloomy><li>I don't go out much now. I suppose the waiting was for the hunt, not for me.</li></gloomy>
+    </faded>
+  </ColonyCouncil.QuirkDef>
+
+</Defs>

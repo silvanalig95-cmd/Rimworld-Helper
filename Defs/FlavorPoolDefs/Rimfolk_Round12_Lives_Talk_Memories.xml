@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Talking over what content round 12's moments and stories leave between two of the colony's people
+    (Defs/SharedMemoryDefs/Rimfolk_Round12_Lives_Memories.xml): per memory, the opening, the reply and the close, in every
+    voice. {LABEL} is when and where it was: "the yard in the summer of 5503", "the evenings at the bench in the winter of 5503".
+    [first]: the first time it comes up. Plain words, one sentence each, said aloud.
+  -->
+
+  <!-- ===================== The first blade ===================== -->
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R12L_TL_Guard_Open</defName>
+    <memory>Rimfolk_R12L_Mem_Guard</memory>
+    <turn>Open</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Do you remember {LABEL}, {OTHER}?</li>
+        <li>I still stand the way you showed me in {LABEL}.</li>
+        <li>I was thinking about {LABEL} this morning.</li>
+        <li>[first] I never thanked you properly for {LABEL}.</li>
+        <li>[afterraid] What you showed me in {LABEL} came in useful.</li>
+        <li>[lowtech] I still have the stick we used in {LABEL}.</li>
+        <li>[!lowtech] I still keep my grip the way you taught me in {LABEL}.</li>
+      </plain>
+      <warm>
+        <li>You were patient with me in {LABEL}.</li>
+        <li>I think of {LABEL} every time I pick up a blade.</li>
+      </warm>
+      <blunt>
+        <li>Remember {LABEL}?</li>
+        <li>You hit hard in {LABEL}.</li>
+      </blunt>
+      <cheerful>
+        <li>I've got a bruise somewhere that still remembers {LABEL}.</li>
+        <li>I was so bad at it in {LABEL}.</li>
+      </cheerful>
+      <gloomy>
+        <li>I hope I never need what you showed me in {LABEL}.</li>
+        <li>I was frightened the whole time in {LABEL}.</li>
+      </gloomy>
+      <cold>
+        <li>What you showed me in {LABEL} was useful.</li>
+        <li>I have kept up the practice since {LABEL}.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R12L_TL_Guard_Reply</defName>
+    <memory>Rimfolk_R12L_Mem_Guard</memory>
+    <turn>Reply</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>You learned faster than I expected.</li>
+        <li>You kept dropping your guard at first.</li>
+        <li>I remember, you stopped flinching by the end.</li>
+        <li>[first] I liked teaching you, I'd do it again.</li>
+        <li>Your feet were all over the place to begin with.</li>
+      </plain>
+      <warm>
+        <li>I was glad to do it, you were a good pupil.</li>
+        <li>Any time you want to practise, come and find me.</li>
+      </warm>
+      <blunt>
+        <li>You were slow, then you weren't.</li>
+        <li>Keep practising.</li>
+      </blunt>
+      <cheerful>
+        <li>You only fell over twice.</li>
+        <li>Next time I'll let you win one.</li>
+      </cheerful>
+      <gloomy>
+        <li>I hope you never have to use it for real.</li>
+        <li>I was harder on you than I meant to be.</li>
+      </gloomy>
+      <cold>
+        <li>You have the basics, the rest is practice.</li>
+        <li>Your guard is adequate now.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R12L_TL_Guard_Close</defName>
+    <memory>Rimfolk_R12L_Mem_Guard</memory>
+    <turn>Close</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Let's go another round some evening.</li>
+        <li>Keep your guard up, then.</li>
+        <li>Well, back to work before someone hands me a stick.</li>
+        <li>I'll show you the next part when you're ready.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <!-- ===================== The evenings at the bench ===================== -->
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R12L_TL_Carving_Open</defName>
+    <memory>Rimfolk_R12L_Mem_Carving</memory>
+    <turn>Open</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Do you remember {LABEL}, {OTHER}?</li>
+        <li>I still have the first thing I carved in {LABEL}.</li>
+        <li>I was thinking about {LABEL} at the bench today.</li>
+        <li>[first] I never said how much I liked {LABEL}.</li>
+        <li>[evening] Evenings like this make me think of {LABEL}.</li>
+        <li>[lowtech] I still cut with the grain, the way you showed me in {LABEL}.</li>
+        <li>[!lowtech] I still start on the rough work first, as you told me in {LABEL}.</li>
+      </plain>
+      <warm>
+        <li>Those were good evenings, {LABEL}.</li>
+        <li>I liked sitting at the bench with you in {LABEL}.</li>
+      </warm>
+      <blunt>
+        <li>Remember {LABEL}?</li>
+        <li>I made a mess in {LABEL}.</li>
+      </blunt>
+      <cheerful>
+        <li>My first carving from {LABEL} looks like a potato with ears.</li>
+        <li>I cut my thumb three times in {LABEL}.</li>
+      </cheerful>
+      <gloomy>
+        <li>I'm still not much good, even after {LABEL}.</li>
+        <li>I think about giving up, then I remember {LABEL}.</li>
+      </gloomy>
+      <cold>
+        <li>What you showed me in {LABEL} was a good start.</li>
+        <li>I have practised regularly since {LABEL}.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R12L_TL_Carving_Reply</defName>
+    <memory>Rimfolk_R12L_Mem_Carving</memory>
+    <turn>Reply</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>You had good hands from the start.</li>
+        <li>I remember, you wouldn't put the knife down.</li>
+        <li>You asked a lot of good questions.</li>
+        <li>[first] I liked teaching you, I'd do it again.</li>
+        <li>You cut slower than me, and better.</li>
+      </plain>
+      <warm>
+        <li>Those were some of my best evenings here.</li>
+        <li>Come and sit at the bench whenever you like.</li>
+      </warm>
+      <blunt>
+        <li>You learned well.</li>
+        <li>Keep carving.</li>
+      </blunt>
+      <cheerful>
+        <li>The potato with ears has a certain charm.</li>
+        <li>You still owe me a whetstone.</li>
+      </cheerful>
+      <gloomy>
+        <li>I was not a very good teacher, I think.</li>
+        <li>My hands were shaking more than yours.</li>
+      </gloomy>
+      <cold>
+        <li>You have the basics now.</li>
+        <li>Your cuts were cleaner by the end.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R12L_TL_Carving_Close</defName>
+    <memory>Rimfolk_R12L_Mem_Carving</memory>
+    <turn>Close</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Let's sit at the bench again some evening.</li>
+        <li>Show me what you're working on next.</li>
+        <li>Well, back to work before the light goes.</li>
+        <li>I'll find you an offcut for later.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+</Defs>

@@ -14,7 +14,9 @@ and takes what a wish, a life goal, a story and an ambition pay off from its mea
 How a piece's skill is read, first that answers: its own fields (a life goal's skill, a passion asked for, a work type, an
 effect's or a goal's skill, a gate's record); then the skill its worker's code names (one or two); then its words (label,
 summary, description, goal). A season is the piece's own (a field, its worker's code, its label or summary) or only a line
-tagged for it. A rough reading, as the content rounds' own counts were, but the gaps are plain.
+tagged for it. A land is read from its words, from its worker's code where it asks Rimfolk's lands for one by name
+(Lands.Of(map) with "jungle", "coast"...), or from a line told only on that land ([land:x]); the young and the old from any of
+its roles' ages, the second one's too. A rough reading, as the content rounds' own counts were, but the gaps are plain.
 
 A retired piece (Tools/lives_coverage_retired.txt: "defName why") is kept loadable for old saves but never comes; it is
 left out of the counts and checked to stay so.
@@ -100,6 +102,12 @@ LANDS = {"the coast": r"coast\w*|shores?|beach\w*|tides?|sea\b|seaside", "lakes 
          "jungle and forest": r"jungle\w*|rainforest|forests?|woods\b|woodland", "the cold lands": r"tundra|ice sheet|frozen|glacier\w*",
          "wet land": r"swamp\w*|marsh\w*|bog\w*|mud\w*|wetland"}
 LAND_RE = {k: re.compile(r"\b(?:" + v + r")", re.I) for k, v in LANDS.items()}
+# The game's lands by Rimfolk's own words for them (Strangers/Lands.cs): a worker that asks Lands.Of(map) for one, or a line
+# tagged [land:x] (told only on that land), reads that land.
+LAND_TAGS = {"coast": ["the coast"], "lake": ["lakes and rivers"], "river": ["lakes and rivers"], "mountains": ["mountains and hills"],
+             "hills": ["mountains and hills"], "caves": ["mountains and hills"], "canyon": ["mountains and hills"], "cliffs": ["mountains and hills"],
+             "desert": ["desert"], "jungle": ["jungle and forest"], "forest": ["jungle and forest"], "boreal": ["jungle and forest", "the cold lands"],
+             "tundra": ["the cold lands"], "swamp": ["wet land"]}
 ERAS = ["tribal", "medieval", "industrial", "spacer"]
 PAYS = ["practice or a skill", "a thing or a place", "people (ties, opinion)", "needs and rest", "trust and the colony's state", "animals",
         "research", "health", "a wish", "a memory and words only"]
@@ -181,13 +189,13 @@ def ages(frame, el, words):
     child = any(text_of(el, p).lower() == "true" for p in ("who/child", "dreamer/child", "roleA/child", "roleB/child", "wants/child"))
     if child or (text_of(el, "children").lower() == "true" and frame in ("goals", "dreams", "quirks", "moments", "stories")):
         out.add("children")
-    for path in ("minAge", "who/minAge", "dreamer/minAge", "roleA/minAge"):
+    for path in ("minAge", "who/minAge", "dreamer/minAge", "roleA/minAge", "roleB/minAge"):
         try:
             if float(text_of(el, path) or 0) >= 50:
                 out.add("the old")
         except ValueError:
             pass
-    for path in ("who/maxAge", "dreamer/maxAge", "roleA/maxAge"):
+    for path in ("who/maxAge", "dreamer/maxAge", "roleA/maxAge", "roleB/maxAge"):
         try:
             v = float(text_of(el, path) or 9999)
             if v <= 20:
@@ -320,6 +328,11 @@ def gather():
             p.lands = {k for k, rx in LAND_RE.items() if rx.search(words)}
             if re.search(r"Hilliness|IsCoastal|CoastalTile|LandMath\.Hilly", wc):
                 p.lands.add("mountains and hills" if "Hilliness" in wc or "Hilly" in wc else "the coast")
+            if wc and re.search(r"Lands\.(?:Of|Fits)\(", wc):
+                for word in re.findall(r'"(' + "|".join(LAND_TAGS) + r')"', wc):
+                    p.lands.update(LAND_TAGS[word])
+            for word in re.findall(r"\[[^\]]*?\bland:(\w+)", "\n".join(lines_of(el))):
+                p.lands.update(LAND_TAGS.get(word, []))
             own = {s.lower() for s in (text_of(li) for li in el.findall("seasons/li")) if s}
             own = {"autumn" if s == "fall" else s for s in own}
             for s in SEASONS:
@@ -607,7 +620,7 @@ def report(defs, code, pieces, retired):
         rows.append((label, len(lst), ["%d (%d)" % (sum(1 for p in lst if s in p.seasons), sum(1 for p in lst if s in p.season_lines)) for s in SEASONS]))
     out += md_table(SEASONS, rows)
     out.append("")
-    out.append("### By land (its words or its worker's code)")
+    out.append("### By land (its words, its worker's code, or a line told only on that land)")
     out.append("")
     out += md_table(list(LANDS), table(pieces, "lands", list(LANDS)))
     out.append("")
