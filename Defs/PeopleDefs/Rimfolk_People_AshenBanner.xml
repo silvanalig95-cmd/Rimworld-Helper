@@ -417,6 +417,8 @@
       <li MayRequire="OskarPotocki.VFE.Medieval2">VFEM2_Apparel_Tabard</li>
     </apparelRequired>
     <apparelTags>
+      <!-- The cape they wear anyway, so the list is never empty without the mods below (the game reads an empty list as any apparel at all). -->
+      <li>Rimfolk_Cape</li>
       <li MayRequire="VanillaExpanded.VARME">MedievalArmorBasic</li>
       <li MayRequire="VanillaExpanded.VARME">MedievalArmorDecent</li>
     </apparelTags>
@@ -489,6 +491,8 @@
       <li MayRequire="OskarPotocki.VFE.Medieval2">VFEM2_Apparel_Tabard</li>
     </apparelRequired>
     <apparelTags>
+      <!-- The cape they wear anyway, so the list is never empty without the mods below (the game reads an empty list as any apparel at all). -->
+      <li>Rimfolk_Cape</li>
       <li MayRequire="OskarPotocki.VFE.Medieval2">VFEM2_Trader</li>
       <li MayRequire="OskarPotocki.VFE.Medieval2">VFEM2_Cap</li>
       <li MayRequire="VanillaExpanded.VARME">MedievalArmorBasic</li>
@@ -525,6 +529,8 @@
       <li MayRequire="OskarPotocki.VFE.Medieval2">VFEM2_Apparel_Tabard</li>
     </apparelRequired>
     <apparelTags>
+      <!-- The cape they wear anyway, so the list is never empty without the mods below (the game reads an empty list as any apparel at all). -->
+      <li>Rimfolk_Cape</li>
       <li MayRequire="VanillaExpanded.VARME">MedievalArmorDecent</li>
     </apparelTags>
     <apparelMoney>1200~2200</apparelMoney>

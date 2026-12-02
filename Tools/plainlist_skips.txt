@@ -1,0 +1,29 @@
+# The plain-list audit's skip list (Tools/plainlist_audit.py): uses of the game's own DefOf fields for a DLC's def (null
+# without that DLC) that the audit can't see guarded on the line or close above it, read by hand and found safe in a game
+# without the DLC, with why. One per line: file DefOfClass.Field why. The audit leaves these out of its problems, lists
+# them in docs/review-plain-modlist.md, and says when one has gone stale (no such use left in the file, or now guarded
+# where the audit sees it).
+
+Source/ColonyCouncil/Camps/CampKindsLand.cs KnowledgeCategoryDefOf.Basic only after CampLand.StudyOpen(), which asks ModsConfig.AnomalyActive and the def first
+Source/ColonyCouncil/Colonies/Landing.cs ThingDefOf.VoidMonolith only with an old monolith in hand (Find.Anomaly.monolith), which only Anomaly makes
+Source/ColonyCouncil/Dilemmas/DilemmaWorkers_Variety.cs SlaveInteractionModeDefOf.Emancipate only for one IsSlaveOfColony, and slaves are Ideology's
+Source/ColonyCouncil/Dilemmas/DilemmaWorkers_YearFour.cs PreceptDefOf.IdeoRole_Moralist held in a local and checked for null before use, on a faith that only Ideology has
+Source/ColonyCouncil/Faith/FaithEvenings.cs PreceptDefOf.IdeoRole_Moralist held in a local and checked for null before use, on a faith that only Ideology has
+Source/ColonyCouncil/Faith/FaithPeople.cs StatDefOf.ConversionPower only after Faiths.Holds for both, which asks ModsConfig.IdeologyActive
+Source/ColonyCouncil/Faith/FaithPeople.cs StatDefOf.CertaintyLossFactor only after Faiths.Holds for both, which asks ModsConfig.IdeologyActive
+Source/ColonyCouncil/Faith/FaithTalk.cs StatDefOf.ConversionPower in a try with 1 as the fallback, and only for a planned faith talk (Faiths.On, Ideology)
+Source/ColonyCouncil/Faith/Faiths.cs StatDefOf.ConversionPower only after Holds for both, which asks ModsConfig.IdeologyActive
+Source/ColonyCouncil/Gods/GodNear.cs GameConditionDefOf.Drought passed to Active(), which reads a null def as not active
+Source/ColonyCouncil/Happenings/Round12GapsEvents.cs PrisonerInteractionModeDefOf.Convert held in a local and checked for null before use (and Unavailable says so)
+Source/ColonyCouncil/Moods/StyleSurroundings.cs StatDefOf.StyleDominance only with the pawn's own faith (p.Ideo) or with On, which asks ModsConfig.IdeologyActive
+Source/ColonyCouncil/Peoples/Events/LatticeMechlink.cs HediffDefOf.MechlinkImplant only after CanTake, which checks the def for null; the event itself asks ModsConfig.BiotechActive
+Source/ColonyCouncil/Peoples/Events/LatticeMechlink.cs PawnRelationDefOf.Overseer only after CanTake (the mechlink def there) in an event that asks ModsConfig.BiotechActive
+Source/ColonyCouncil/Peoples/PeoplesG.cs PawnRelationDefOf.Overseer only from the lost mech's answer, with a keeper LatticeLost.Keeper finds only with ModsConfig.BiotechActive
+Source/ColonyCouncil/UI/FaithsPanel.cs StatDefOf.ConversionPower only for people with a faith (Faiths.Of), which only Ideology gives, in a try
+Source/ColonyCouncil/UI/FaithsPanel.cs StatDefOf.CertaintyLossFactor only for people with a faith (Faiths.Of), which only Ideology gives, in a try
+Source/ColonyCouncil/Visitors/IdleHours.cs HistoryEventDefOf.SlaughteredFish held in a local and checked for null before use
+Source/ColonyCouncil/Wishes/Beliefs.cs HistoryEventDefOf.AteMeat only inside a faith's precepts (ideo, read only with ModsConfig.IdeologyActive)
+Source/ColonyCouncil/Wishes/Beliefs.cs HistoryEventDefOf.AteNonMeat only inside a faith's precepts (ideo, read only with ModsConfig.IdeologyActive)
+Source/ColonyCouncil/Wishes/Beliefs.cs HistoryEventDefOf.AteFungus only inside a faith's precepts (ideo, read only with ModsConfig.IdeologyActive)
+Source/ColonyCouncil/Wishes/Beliefs.cs HistoryEventDefOf.AteNonFungusPlant only inside a faith's precepts (ideo, read only with ModsConfig.IdeologyActive)
+Source/ColonyCouncil/Wishes/Beliefs.cs HistoryEventDefOf.KilledInnocentAnimal only inside a faith's precepts (ideo, read only with ModsConfig.IdeologyActive)

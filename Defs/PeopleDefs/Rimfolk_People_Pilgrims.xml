@@ -307,6 +307,8 @@
       <li>Apparel_Pants</li>
     </apparelRequired>
     <apparelTags>
+      <!-- The cape they wear anyway, so the list is never empty without the mods below (the game reads an empty list as any apparel at all). -->
+      <li>Rimfolk_Cape</li>
       <li MayRequire="VanillaExpanded.VARME">MedievalArmorBasic</li>
       <li MayRequire="VanillaExpanded.VARME">MedievalArmorDecent</li>
     </apparelTags>

@@ -244,6 +244,8 @@
       <li>Apparel_Pants</li>
     </apparelRequired>
     <apparelTags>
+      <!-- A habit as they wear anyway, so the list is never empty without the mod below (the game reads an empty list as any apparel at all). -->
+      <li>Robe</li>
       <li MayRequire="VanillaExpanded.VAEAccessories">VAEA_Utility_Neolithic</li>
     </apparelTags>
     <apparelMoney>200~420</apparelMoney>

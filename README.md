@@ -8,17 +8,19 @@ think of it. (Formerly "Colony Council: Wishes & Plans". Existing saves and sett
 
 ![preview](About/Preview.png)
 
-No other mods are required, and it works with any combination of DLCs (or none).
+It needs Harmony and nothing else: no DLC and no other mod. It works with any combination of DLCs (or none), and where
+your DLCs and mods add something (weapons, apparel, animals, faiths, genes), Rimfolk uses it too.
 
 ## Installing
 
 **Recommended: install once with GitHub Desktop, then update with a double-click.**
-1. Install [GitHub Desktop](https://desktop.github.com) (no account needed for this).
+1. Install [GitHub Desktop](https://desktop.github.com) (no account needed while the repository is public; for a
+   private one, sign in with the GitHub account that was given access).
 2. If you have an old `Rimfolk` (or `ColonyCouncil`) folder in your RimWorld `Mods` folder, delete it.
 3. In GitHub Desktop: **File → Clone repository → URL**, enter `silvanalig95-cmd/Rimworld-Helper`, and set the
    **Local path** to your `Mods` folder plus `\Rimfolk`, for example
    `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\Rimfolk`. Click **Clone**.
-4. Start RimWorld, open **Mods**, enable **Rimfolk** and restart.
+4. Start RimWorld, open **Mods**, enable **Harmony** and **Rimfolk** (Harmony above Rimfolk) and restart.
 
 To update later, double-click **`Update Rimfolk.bat`** in the `Rimfolk` folder (or click **Fetch origin**, then
 **Pull origin**, in GitHub Desktop). Restart RimWorld afterwards. Updating replaces anything changed by hand inside
@@ -30,7 +32,7 @@ newest round's highlights (the setting "A letter after each update" turns it off
 
 **Or: download a ZIP and run the installer.**
 1. Download this repository as a ZIP (green **Code** button → **Download ZIP**; pick the branch you want in the
-   branch menu first) and extract it anywhere, for example in Downloads.
+   branch menu first), or take the ZIP someone sent you, and extract it anywhere, for example in Downloads.
 2. Close RimWorld, then double-click **`Install Rimfolk.bat`** in the extracted folder. It finds RimWorld by itself
    on any computer, whatever the user name: through Steam (every Steam library, on any drive), the installed
    programs (Steam or GOG) and the usual game folders. With more than one RimWorld it asks which one; with none found
@@ -42,14 +44,18 @@ newest round's highlights (the setting "A letter after each update" turns it off
    (in the registry, `HKEY_CURRENT_USER\Software\Rimfolk`), so the next download goes to the same place without
    looking; drag another RimWorld folder onto the file to change it. To always install into one place, open the file
    in Notepad and set `MODS` at the top.
-3. Start RimWorld, open **Mods**, enable **Rimfolk** and restart. Repeat steps 1 and 2 to update.
+3. Start RimWorld, open **Mods**, enable **Harmony** and **Rimfolk** (Harmony above Rimfolk) and restart. Repeat
+   steps 1 and 2 to update.
 
-On a Mac, move the extracted folder into `Mods` yourself (right-click RimWorld.app → Show Package Contents →
-`Mods/Rimfolk`).
+On a Mac or Linux, move the extracted folder into `Mods` yourself (on a Mac: right-click RimWorld.app → Show
+Package Contents → `Mods/Rimfolk`).
 
-The folder must contain `About/`, `1.6/`, `Defs/`, `Languages/` and `Textures/` directly (not nested
+The folder must contain `About/`, `1.6/`, `Defs/`, `Languages/`, `Patches/` and `Textures/` directly (not nested
 one level deeper). It is safe to add to an existing save. Removing it from a running save logs some
 one-time errors about missing classes. They're harmless.
+
+On a new computer nothing needs setting up: the painted portraits' library folder (Rimfolk's settings, Portraits) starts
+empty, and until one is set the game's own drawing of each colonist is shown, with nothing logged.
 
 ## What you get
 
