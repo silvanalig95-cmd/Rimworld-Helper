@@ -1037,7 +1037,8 @@ most sense." So, in this order, three builds at a time:
   a review of the storyteller layer and its pace (RST), a review of content rounds 8 to 10 (RR8), a review of the
   hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB), a review of the
   weather (RWE), a review of the calendar and the faith (RCF), content round 11's council
-  questions and events, trade-offs rather than moods (R11C). Each is merged and released on its own.
+  questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
+  (R11W). Each is merged and released on its own.
 - **Done (2 December 2026, 0.371.0; round 10): a review of the weather**, in a worktree, merged; `docs/review-weather.md`.
   The main fault, since 0.16.0: almost every rain was read as a "special" weather (the game's rain, thunderstorm, foggy
   rain, Odyssey's torrential rain and sandstorm and most mods' rain carry the ordinary "soaking wet" mood, and any mood
