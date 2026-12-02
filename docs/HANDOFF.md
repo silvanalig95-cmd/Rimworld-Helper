@@ -1039,6 +1039,21 @@ most sense." So, in this order, three builds at a time:
   weather (RWE), a review of the calendar and the faith (RCF), content round 11's council
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
   (R11W), and its people with rewards in the game rather than moods (R11P). Each is merged and released on its own.
+- **Done (2 December 2026, 0.374.0; round 11): content round 11, camps, the world, missions and encounters**, in a
+  worktree, merged; `docs/content-round-11-world.md`. Triggers measured on the save's decoded world grid (130,536 land
+  tiles): six world events (herb year 79%, lambing 93%, grass fire 27%, fever season 31% with the far errand's
+  sickness risk through the harm budget, low water for a friendly town on water within 15 tiles, great clearing 81%;
+  four change their towns' prices, `RegionPricesMath`), five camps (hay-mowers 33%, boatmen 12%, honey-hunters 60%,
+  berry-pickers 35%, charcoal-burners 79%; buy, sell logs at 1.2x, take a share for what they take, or a lesson),
+  four missions filling spring and summer (diggers for a silted well, hands for the haymaking, their wool kept, drink
+  for their harvest-home, asked only of a colony that brews), four encounters each teaching what it shows (meat in the
+  heat, tracks in the grass, stone that rings true, dry tinder in the wet). Fixed on the way: `World/FarErrands.cs` lost
+  the goods a world event's beat named when a colonist came home (the year of game's meat, the pressing's drink, the
+  frost fair's goods, the whale's share never arrived); now kept on the event at setting out. Shared: `FactsMath` (camp
+  tags), the Almanac's camps and world situations (a section each), the audits' lists, raised test lists. Not tried in
+  the game: low water's town and wording, young beasts handed over, the mowers, the boatmen's spot, the honey smoke,
+  the clamp, the berry bushes, logs carried to a camp, the fever errand's card, the far-errand goods home. A mod
+  (subscribed, not enabled): Medieval Total Rim: Animals (3806262056) for the lambing's breeds. Tests: Round11WorldTests.
 - **Done (2 December 2026, 0.373.0; round 10): a review of the portraits in the game**, in a worktree, merged;
   `docs/review-portraits-game.md`; `docs/portrait-art/GUIDE.md` and `STUDIO-HANDOVER.md`'s changes list updated. No file
   format changed. Fixed: on the starting pawns' page pins by name were never read (the colony's lists are empty before

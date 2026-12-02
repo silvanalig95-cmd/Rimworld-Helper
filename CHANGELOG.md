@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Content round 11: camps, the world and the road
+
+*2 December 2026, version 0.374.0*
+
+- Six new world events: a year of herbs, the lambing, a grass fire on the grazing, a fever season in hot wet lands, low water for a river town's boats, and a great clearing of the woods. Each moves the town's fortune, and four change its traders' prices.
+- Five new camps: hay-mowers on the grassland in summer, boatmen at a river, lake or coast, honey-hunters in warm woods, berry-pickers on the cooler lands and charcoal-burners in the woods. Buy from them, sell them logs, take a share for what they take from your land, or learn their work.
+- Four new requests from neighbours for spring and summer: diggers for a silted well, hands for the haymaking, their wool kept over the summer, and drink for their harvest-home.
+- Four new meetings out on the land, each teaching what it shows: keeping meat in the heat, reading tracks in the grass, finding good stone, and dry tinder in the rain.
+- A colonist home from a far town with a share of meat, drink or goods now really brings it home.
+
 ## Portraits in the game, reviewed
 
 *2 December 2026, version 0.373.0*
