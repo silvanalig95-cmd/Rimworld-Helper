@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 11, the people: three ambitions (docs/content-round-11-people.md, A1 to A3), for the skills no ambition
+    counted the colony's depth in after round 9: growing, crafting and art (Goal_SkillDepth had medicine, cooking, shooting,
+    fighting up close, talk, study and animals). Each ends with something the colony keeps, set going by the round's own
+    effects (Source/ColonyCouncil/Arcs/Round11People.cs): a new field laid out beside the fields, the colony's best maker
+    taking a student, a piece of art set first on the bench for the colony's best artist. A short cup raised is the scene,
+    and each keeps its day on the calendar. Pitch lines may be tagged; achieved lines can't. Ambitions, so the flavour style.
+  -->
+
+  <!-- ===================== A1. Growers for the fields ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R11P_Amb_Growers</defName>
+    <label>growers for the fields</label>
+    <description>Two of the colony's grown people who can grow well (Plants 8 or more), so the fields never depend on one pair of hands. When it is reached, a new field is laid out beside the old ones.</description>
+    <days>40</days>
+    <weight>0.9</weight>
+    <relevantCategories><li>Food</li></relevantCategories>
+    <proposerSkills><li>Plants</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.Goal_SkillDepth">
+        <skill>Plants</skill>
+        <count>2</count>
+        <level>8</level>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>Only one of us really knows the fields, and if that one falls ill the crops go with them.</li>
+        <li>Two good growers, and we can sow more ground than we do now.</li>
+        <li>[afterraid] Whatever happens at the walls, we still have to eat, so let's make sure more than one of us can grow.</li>
+        <li>[tribal] My people always had two who read the soil, so that the knowledge never died with one of them.</li>
+        <li>[medieval] A manor with one good farmer is a manor one fever from hunger.</li>
+        <li>[industrial] Our yields depend on one person's judgement, and I want a second opinion in the field.</li>
+        <li>[spacer] The hydroponics bay always had two qualified techs, and the fields here deserve the same.</li>
+      </plain>
+      <warm><li>I want everyone here to know there will be food next year, whoever is sick this year.</li></warm>
+      <blunt><li>Two good growers. More fields.</li></blunt>
+      <cheerful><li>Six weeks in the dirt, and whoever kills the most seedlings buys the next round.</li></cheerful>
+      <gloomy><li>One bad season with no one who knows what they're doing, and we're finished.</li></gloomy>
+      <cold><li>Two capable growers secure the food supply and let us sow more. It is a sound use of the time.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Two of us can grow well now, and there's a new field laid out to prove it.</li></plain>
+      <warm><li>We learned from each other all season, and the new field is for all of us.</li></warm>
+      <cheerful><li>Nobody killed too many seedlings, so the next round is on the soil.</li></cheerful>
+      <gloomy><li>More ground means more work. Still, we'll eat better for it.</li></gloomy>
+      <cold><li>Two capable growers and a new field. The colony's food is more secure.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.R11PEffect_NewField"><cells>24</cells></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup to the colony's growers</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day the colony laid out a new field</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+  <!-- ===================== A2. Makers at the benches ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R11P_Amb_Makers</defName>
+    <label>makers at the benches</label>
+    <description>Two of the colony's grown people who can make things well (Crafting 8 or more), so tools, clothes and gear don't wait on one person. When it is reached, the best of them takes on someone to teach.</description>
+    <days>40</days>
+    <weight>0.9</weight>
+    <relevantCategories><li>Work</li></relevantCategories>
+    <proposerSkills><li>Crafting</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.Goal_SkillDepth">
+        <skill>Crafting</skill>
+        <count>2</count>
+        <level>8</level>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>Everything we wear and carry comes off one bench and through one pair of hands, and that's not enough.</li>
+        <li>Two good makers, so that nothing we need has to wait for a trader.</li>
+        <li>[tribal] My people kept two who could work bone and hide, in case one was lost on the hunt.</li>
+        <li>[medieval] A village with one smith waits a month for a hinge, and a village with two doesn't.</li>
+        <li>[industrial] A workshop needs more than one skilled hand, or the whole line stops when they're out.</li>
+        <li>[spacer] Our fabricators are long gone, so we need people who can make what they used to.</li>
+      </plain>
+      <warm><li>I want everyone here to have good gear, made by people who care about them.</li></warm>
+      <blunt><li>Two good makers. Now.</li></blunt>
+      <cheerful><li>Six weeks at the benches and we'll all have new boots, whether we want them or not.</li></cheerful>
+      <gloomy><li>Our gear is wearing out faster than one person can replace it.</li></gloomy>
+      <cold><li>A second skilled maker doubles what the benches can turn out. The case is plain.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Two of us can make anything at the bench now, and one is already teaching a third.</li></plain>
+      <warm><li>We've two good makers, and the craft is being passed on.</li></warm>
+      <cheerful><li>Two of us can make anything now, and the wait for repairs is half what it was.</li></cheerful>
+      <gloomy><li>The benches are busy and in good hands. One less thing to worry about.</li></gloomy>
+      <cold><li>Two skilled makers, and a student learning. The colony depends less on traders.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.R11PEffect_TakeStudent"><skill>Crafting</skill><gap>4</gap></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup to the colony's makers</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day the colony's makers took on a student</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+  <!-- ===================== A3. Artists for the hall ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R11P_Amb_Artists</defName>
+    <label>artists for the hall</label>
+    <description>Two of the colony's grown people who can make art well (Artistic 8 or more). When it is reached, the best of them is set to make the biggest piece the colony's benches and stores allow.</description>
+    <days>45</days>
+    <weight>0.8</weight>
+    <relevantCategories><li>Comfort</li></relevantCategories>
+    <proposerSkills><li>Artistic</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.Goal_SkillDepth">
+        <skill>Artistic</skill>
+        <count>2</count>
+        <level>8</level>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>Everything here is useful and nothing is beautiful, and I think we're poorer for it.</li>
+        <li>Two of us who can make something worth looking at, and the halls won't stay bare.</li>
+        <li>[tribal] Every lodge of my people had its carvers, and the lodge was known by their work.</li>
+        <li>[medieval] A great hall is known by its hangings and its carvings, and ours has neither.</li>
+        <li>[industrial] People work better in a place that looks cared for, and that takes people who can make it so.</li>
+        <li>[spacer] We left the galleries behind, and somebody has to start making things worth hanging again.</li>
+      </plain>
+      <warm><li>I want people to walk into the hall and feel they've come home.</li></warm>
+      <blunt><li>Two artists. Something for the walls.</li></blunt>
+      <cheerful><li>Six weeks of practice, and we all promise to say something nice about each other's work.</li></cheerful>
+      <gloomy><li>A place with nothing beautiful in it starts to feel like a prison.</li></gloomy>
+      <cold><li>Art raises spirits and the value of what we own. Two capable artists would be worth having.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Two of us can make real art now, and the best of us is at the bench on something big.</li></plain>
+      <warm><li>We practised on each other's faces all season, and now the hall will have something worth looking at.</li></warm>
+      <cheerful><li>We practised on everything that stood still, and now there are two of us worth the name.</li></cheerful>
+      <gloomy><li>It's only art. Still, the place feels less like a camp.</li></gloomy>
+      <cold><li>Two capable artists, and a large piece under way. The colony is the richer for it.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.R11PEffect_HallArt" />
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup to the colony's artists</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day the colony's artists were set to work for the hall</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+</Defs>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 11, the people: three life goals (docs/content-round-11-people.md, G1 to G3), for the skills that had no
+    life goal of their own on the skill worker after round 9: growing (one goal of a count, and a child's), crafting (two
+    counts, no skill), and animals (counts and a great beast, no skill). All on the skill worker there is, so reaching one
+    marks the skill (GoalRewardMath.SkillFor: it never slips and comes a little faster, and someone younger with the passion
+    learns at their side). Each can be sparked by one of the content rounds' stories (the words for the sparks are in
+    Languages/English/Keyed/Rimfolk_Round11_People.xml). Life goals, so the flavour style.
+  -->
+
+  <!-- ===================== G1. A grower people come to ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R11P_Asp_Grower</defName>
+    <label>a grower people come to</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Plants</skill>
+    <level>10</level>
+    <gain>3</gain>
+    <weight>0.7</weight>
+    <goal>become the grower people come to when something won't grow</goal>
+    <deed>became the grower people come to</deed>
+    <sparks><li>thought:Rimfolk_R11P_Arc_GardenGrown</li></sparks>
+    <who><passion>Plants</passion></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R11P_Arc_GardenGrown] The bed by the kitchen came up better than the far fields, and I want everything I sow to come up like that.</li>
+        <li>When a crop fails here, people shrug and sow it again, and I want to be the one who knows why it failed.</li>
+        <li>I'm going to {GOAL}, the kind who can tell what's wrong with a plant from across the field.</li>
+        <li>[tribal] The old women of my people could read the soil like a face, and I want to learn to read it too.</li>
+        <li>[medieval] A good reeve knows every strip of every field and what it will bear, and I mean to know ours like that.</li>
+        <li>[industrial] Yields can be doubled by someone who knows what they're doing, and I want to be that someone.</li>
+        <li>[spacer] I want to understand this soil as well as I understood the hydroponics racks on the ship.</li>
+      </plain>
+      <warm><li>I want everyone here to eat well because of what I grow.</li></warm>
+      <blunt><li>Going to grow things properly.</li></blunt>
+      <cheerful><li>One day the plants will grow just to please me, and I'll pretend it was skill.</li></cheerful>
+      <gloomy><li>One bad harvest could finish us, and I'd rather be ready for it than hope it doesn't come.</li></gloomy>
+      <cold><li>Food is the colony's first need, so the best use of my time is to become very good at growing it.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>Someone brought me a sick plant today and asked what was wrong with it, and I knew.</li>
+        <li>I can look at a field now and tell what it needs, and I'm right more often than not.</li>
+      </plain>
+      <warm><li>Everyone at the table tonight ate something I grew, and that's the best feeling I know.</li></warm>
+      <blunt><li>I know growing now.</li></blunt>
+      <cheerful><li>The plants still don't grow to please me, but they grow when I tell them to, near enough.</li></cheerful>
+      <cold><li>My skill with crops is where I wanted it. The goal is met.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+  <!-- ===================== G2. Hands that can make anything ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R11P_Asp_Maker</defName>
+    <label>hands that can make anything</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Crafting</skill>
+    <level>10</level>
+    <gain>3</gain>
+    <weight>0.7</weight>
+    <goal>get good enough at the bench to make anything the colony asks for</goal>
+    <deed>can make anything the colony asks for</deed>
+    <sparks><li>thought:Rimfolk_R9P_Arc_CoatMade</li></sparks>
+    <who><passion>Crafting</passion></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R9P_Arc_CoatMade] I made that coat and it kept someone warm all winter, and I want to make everything we need as well as that.</li>
+        <li>Every time something breaks we have to wait for a trader, and I want to be the one who just makes another.</li>
+        <li>I'm going to {GOAL}, whatever it is and whatever it's made of.</li>
+        <li>[tribal] The best maker of my people could turn a bone, a stone and a strip of hide into anything, and I want those hands.</li>
+        <li>[medieval] A master of a craft could set up anywhere and never go hungry, and I want to be a master.</li>
+        <li>[industrial] Give me a bench and the right stock and I want to be able to make whatever the job needs.</li>
+        <li>[spacer] We used to print what we needed, and now I want to be able to make it by hand.</li>
+      </plain>
+      <warm><li>I want the things everyone here uses every day to be things I made well.</li></warm>
+      <blunt><li>Going to get good at the bench. Very good.</li></blunt>
+      <cheerful><li>One day someone will ask for something impossible and I'll hand it to them before supper.</li></cheerful>
+      <gloomy><li>When the last of what we brought wears out, someone had better know how to make more.</li></gloomy>
+      <cold><li>A skilled maker makes the colony less dependent on traders. I will become one.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>Someone asked for something I've never made, and I made it, first try.</li>
+        <li>I don't wait for traders any more when something breaks, I just make another.</li>
+      </plain>
+      <warm><li>Half of what people here carry and wear came off my bench, and it's good work.</li></warm>
+      <blunt><li>I can make anything now.</li></blunt>
+      <cheerful><li>Nobody has managed to ask for something impossible yet, but I'm ready.</li></cheerful>
+      <cold><li>My craft is where I wanted it. The goal is met.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+  <!-- ===================== G3. A way with animals ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R11P_Asp_WayWithAnimals</defName>
+    <label>a way with animals</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Animals</skill>
+    <level>10</level>
+    <gain>3</gain>
+    <weight>0.7</weight>
+    <goal>have the kind of way with animals that makes them come when called</goal>
+    <deed>has a way with animals</deed>
+    <sparks><li>thought:Rimfolk_R11P_Arc_HoundHunted</li></sparks>
+    <who><passion>Animals</passion></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R11P_Arc_HoundHunted] Hunting with a beast I trained myself showed me what an animal can do for someone it trusts, and I want that with every one of them.</li>
+        <li>Some people can walk into a pen and the animals come to them, and I want to be one of those people.</li>
+        <li>I'm going to {GOAL}, wild ones as well as our own.</li>
+        <li>[tribal] My people said the best hunters were the ones the animals trusted, and I want that trust.</li>
+        <li>[medieval] The old horse-master at home could calm any beast with a word, and I've wanted that since I was small.</li>
+        <li>[industrial] A good handler is worth three hired hands on a farm, and I mean to be a good handler.</li>
+        <li>[spacer] I never touched an animal before I came down here, and now I can't imagine life without them.</li>
+      </plain>
+      <warm><li>I want every animal here to know it's safe with me.</li></warm>
+      <blunt><li>Going to get good with animals.</li></blunt>
+      <cheerful><li>One day I'll whistle and the whole herd will come running, and I'll pretend it was always like that.</li></cheerful>
+      <gloomy><li>An animal that doesn't trust you will hurt you when it matters, so I'd better earn the trust.</li></gloomy>
+      <cold><li>Well-handled animals work harder and give more, so I will become good at handling them.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I walked into the pen today and every animal in it came to see me.</li>
+        <li>I can read an animal now before it knows what it's going to do.</li>
+      </plain>
+      <warm><li>The animals know my step, and they come to the gate when they hear it.</li></warm>
+      <blunt><li>Animals listen to me now.</li></blunt>
+      <cheerful><li>I whistled and the whole herd came running, and I didn't pretend anything.</li></cheerful>
+      <cold><li>My handling is where I wanted it. The goal is met.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+</Defs>

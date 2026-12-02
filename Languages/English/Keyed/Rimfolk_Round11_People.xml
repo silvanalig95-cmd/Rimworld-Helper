@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    Content round 11, the people (docs/content-round-11-people.md; Source/ColonyCouncil/Arcs/Round11People.cs): what the
+    stories set going on the map, why a wish came up, what a promise sets going, what the plans on the map are called, and
+    what the callers' and ambitions' own effects say. Plain words: they say what happens, and when, by the hours of the day;
+    no countdowns.
+  -->
+
+  <!-- ===================== The stories on the map ===================== -->
+
+  <CC_R11P_GardenLaidOut>{PAWN_nameDef} has laid out a bed of {CROP} outside the door nearest the kitchen, for {OTHER_nameDef}. The colony's growers will sow it.</CC_R11P_GardenLaidOut>
+  <CC_R11P_HoundTaken>{PAWN_nameDef} has taken {PET_nameDef} as {PAWN_possessive} own, to hunt with: the colony's handlers will train {PET_objective} to come when called and to go when sent, and {PET_pronoun} will follow {PAWN_nameDef} out to work.</CC_R11P_HoundTaken>
+  <CC_R11P_Impact_Hound>{0} takes {1} as their own: its training set to come when called and to go when sent, and it follows them out to work</CC_R11P_Impact_Hound>
+  <CC_R11P_Impact_HoundBrief>{0} trained for the hunt</CC_R11P_Impact_HoundBrief>
+  <CC_R11P_SeatMarked>{PAWN_nameDef} has marked out a {SEAT} in the open where people gather of an evening. The colony's builders will put it up.</CC_R11P_SeatMarked>
+  <CC_R11P_ResistanceDown>{PAWN_nameDef}'s visits to the cells have found something {PRISONER_nameDef} will listen to. {PRISONER_nameDef} resists being won over less than before.</CC_R11P_ResistanceDown>
+
+  <!-- ===================== Why a wish came up ===================== -->
+
+  <CC_R11P_Reason_Path>{PAWN_nameDef} walks out to the fields every day over bare ground, {COUNT} paces from the nearest door, and would like a floor laid along the way.</CC_R11P_Reason_Path>
+  <CC_R11P_Reason_ShowRound>{OTHER_nameDef} came to the colony a few days ago, and {PAWN_nameDef} would like to spend an hour telling {OTHER_objective} how things are done here.</CC_R11P_Reason_ShowRound>
+  <CC_R11P_Reason_WildFruit>Wild plants near the colony stand ripe with {PLANT}, {COUNT} of them, and {PAWN_nameDef} would like them picked before the animals or the weather get them.</CC_R11P_Reason_WildFruit>
+  <CC_R11P_Reason_Gift>{PAWN_nameDef} thinks a lot of {OTHER_nameDef}, whose room has no art in it, and would like time at the bench to make {OTHER_objective} something.</CC_R11P_Reason_Gift>
+
+  <!-- ===================== How far along ===================== -->
+
+  <CC_R11P_Wish_Path_Progress>{0} of {1} cells of the way have a floor</CC_R11P_Wish_Path_Progress>
+  <CC_R11P_Wish_WildFruit_Progress>{0} plants still to pick</CC_R11P_Wish_WildFruit_Progress>
+
+  <!-- ===================== What a promise sets going ===================== -->
+
+  <CC_R11P_Promise_Path>A floor of {SUBJECT} is marked out over the bare stretches of the way to the fields. The colony's builders will lay it.</CC_R11P_Promise_Path>
+  <CC_R11P_SelfHelp_Path>{FOR_nameDef} got tired of waiting and marked out a floor of {SUBJECT} over the bare way to the fields, for the builders to lay.</CC_R11P_SelfHelp_Path>
+  <CC_R11P_Promise_ShowRound>{FOR_nameDef} will find {OTHER_nameDef} in the daytime and spend an hour with {OTHER_objective}, telling {OTHER_objective} how things are done here.</CC_R11P_Promise_ShowRound>
+  <CC_R11P_Promise_ShowRoundOwn>{FOR_nameDef} sat down with {OTHER_nameDef} there and then and told {OTHER_objective} how things are done here.</CC_R11P_Promise_ShowRoundOwn>
+  <CC_R11P_Promise_WildFruit>The ripe wild plants near the colony are marked for the colony's harvest, for their {SUBJECT}.</CC_R11P_Promise_WildFruit>
+  <CC_R11P_SelfHelp_WildFruit>{FOR_nameDef} has marked the ripe wild plants near the colony for the harvest, for their {SUBJECT}.</CC_R11P_SelfHelp_WildFruit>
+  <CC_R11P_Promise_Gift>{FOR_nameDef} will go to the bench, make {OTHER_nameDef} a small piece, and carry it over to {OTHER_objective}.</CC_R11P_Promise_Gift>
+
+  <!-- ===================== The plans on the map ===================== -->
+
+  <CC_R11P_Play_ShowRound>an hour with {OTHER_nameDef}, who is new here</CC_R11P_Play_ShowRound>
+  <CC_R11P_Play_FirstLesson>a first lesson in {SKILL} with {OTHER_nameDef}</CC_R11P_Play_FirstLesson>
+
+  <!-- ===================== The ambitions' own effects ===================== -->
+
+  <CC_R11P_Impact_NewField>A new field of {0} cells laid out beside the fields, for {1}</CC_R11P_Impact_NewField>
+  <CC_R11P_Impact_NewFieldBrief>a new field</CC_R11P_Impact_NewFieldBrief>
+  <CC_R11P_NewField>A new field of {COUNT} cells is laid out beside the colony's fields, for {CROP}. The colony's growers will sow it.</CC_R11P_NewField>
+  <CC_R11P_StudentTaken>{PAWN_nameDef} has taken {OTHER_nameDef} on to teach {OTHER_objective} {SKILL}, and gives the first lesson today.</CC_R11P_StudentTaken>
+  <CC_R11P_Impact_HallArt>{0} is set to make a {1} of {2} at the bench, first in the list</CC_R11P_Impact_HallArt>
+  <CC_R11P_Impact_HallArtBrief>a piece of art made</CC_R11P_Impact_HallArtBrief>
+  <CC_R11P_HallArt>{PAWN_nameDef} is set to make a {THING} of {STUFF} for the colony, first at the bench.</CC_R11P_HallArt>
+
+  <!-- ===================== What sparked a life goal (the life goals' own words, CC_Asp_Spark_thought_*) ===================== -->
+
+  <CC_Asp_Spark_thought_Rimfolk_R11P_Arc_GardenGrown>after growing a bed for the kitchen</CC_Asp_Spark_thought_Rimfolk_R11P_Arc_GardenGrown>
+  <CC_Asp_Spark_thought_Rimfolk_R9P_Arc_CoatMade>after making someone a coat for the winter</CC_Asp_Spark_thought_Rimfolk_R9P_Arc_CoatMade>
+  <CC_Asp_Spark_thought_Rimfolk_R11P_Arc_HoundHunted>after hunting with an animal they trained</CC_Asp_Spark_thought_Rimfolk_R11P_Arc_HoundHunted>
+
+</LanguageData>

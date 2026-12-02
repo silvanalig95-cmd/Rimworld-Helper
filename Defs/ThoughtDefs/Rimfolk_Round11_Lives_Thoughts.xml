@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What content round 11, the people (docs/content-round-11-people.md) leaves in the colonists' minds: the ends of its
+    personal stories (Defs/ArcDefs/Rimfolk_Round11_Lives_Arcs.xml) and its wishes granted
+    (Defs/WishDefs/Rimfolk_Round11_Lives_Wishes.xml). The round's rule is a reward in the game, not a mood: each gives
+    practice in the work it was about instead of mood (RewardInstead, what the heart takes it for in "felt"), or a mood
+    small and short; the ones about someone keep their opinion of them, which is what changes who works and talks with
+    whom. Several spark the round's life goals. Plain words.
+  -->
+
+  <!-- ===================== Personal stories ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R11P_Arc_GardenGrown</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>grew the kitchen bed</label><description>I laid out a bed by the kitchen door and grew what the cook needed. I learned a lot about this ground doing it.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Plants</skill><xp>400</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R11P_Arc_GardenForMe</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>grew the kitchen bed for me</label><description>They asked what the kitchen needed and grew it right by my door. I cook with it every day.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Cooking</skill><xp>300</xp><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R11P_Arc_HoundHunted</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>hunted with my hound</label><description>I trained an animal to hunt beside me and took it out after game. We work well together.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Animals</skill><xp>400</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R11P_Arc_SeatBuilt</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>built a seat outside</label><description>I put up a seat outside where everyone gathers, and we sat out on it the first evening.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R11P_Arc_TalkedThemRound</defName>
+    <durationDays>6</durationDays>
+    <stages><li><label>talked them round</label><description>I kept visiting a prisoner nobody could reach, and now they are one of us.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Social</skill><xp>400</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R11P_Arc_TalkedMeRound</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>talked me round</label><description>They kept coming to the cells to talk to me when nobody else did. I'm here because of them.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>15</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== Wishes granted ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R11P_Granted_Path</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>a path to the fields</label><description>There's a proper path out to the fields now. No more mud on the way to work.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R11P_Granted_ShowRound</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>showed the newcomer how things are done</label><description>I spent an hour with the newest of us, telling them how things are done here. I had to think about how to put it.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Social</skill><xp>300</xp><felt>2</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R11P_ShownRound</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>showed me how things are done</label><description>When I was new here, they took the time to tell me how things are done.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>10</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R11P_Granted_WildFruit</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>brought in the wild crop</label><description>The wild plants near the colony were picked while they were ripe. I learned which ones are worth the walk.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Plants</skill><xp>300</xp><felt>2</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R11P_Granted_Gift</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>made something for a friend</label><description>I made a small piece at the bench for a friend and gave it to them. I worked harder on it than on anything for a while.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Artistic</skill><xp>350</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+</Defs>
