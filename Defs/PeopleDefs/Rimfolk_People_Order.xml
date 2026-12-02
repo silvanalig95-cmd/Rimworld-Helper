@@ -420,6 +420,8 @@
       </li>
     </specificApparelRequirements>
     <apparelTags>
+      <!-- The cape they wear anyway, so the list is never empty without the mods below (the game reads an empty list as any apparel at all). -->
+      <li>Rimfolk_Cape</li>
       <li MayRequire="VanillaExpanded.VARME">MedievalArmorBasic</li>
     </apparelTags>
     <apparelMoney>300~550</apparelMoney>

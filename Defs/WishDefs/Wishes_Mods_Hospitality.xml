@@ -23,7 +23,7 @@
     <grantedThought>Council_Granted_GuestRoom</grantedThought>
     <allowPetition>true</allowPetition>
     <envy>0</envy>
-    <template>Council_GuestRoom</template>
+    <template MayRequire="Orion.Hospitality">Council_GuestRoom</template>
     <fulfilledWhen>A room with a guest bed in it reaches {SUBJECT} (impressiveness {TARGET}).</fulfilledWhen>
     <ways><openness>2</openness><generosity>1</generosity></ways>
     <request>

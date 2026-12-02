@@ -88,7 +88,7 @@
   <ColonyCouncil.EpithetDef>
     <defName>Council_Epithet_Homegrown</defName>
     <label>Homegrown</label>
-    <record>TimeAsChildInColony</record>
+    <record MayRequire="Ludeon.RimWorld.Biotech">TimeAsChildInColony</record>
     <threshold>3600000</threshold>
     <earned>{PAWN_nameDef} has spent more of {PAWN_possessive} childhood here than anyone, and has never really known anywhere else. The colony calls {PAWN_objective} Homegrown, and means it warmly.</earned>
   </ColonyCouncil.EpithetDef>

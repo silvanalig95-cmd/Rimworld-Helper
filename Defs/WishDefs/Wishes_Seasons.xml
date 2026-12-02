@@ -167,7 +167,7 @@
     <luxury>true</luxury>
     <allowPetition>true</allowPetition>
     <envy>0</envy>
-    <template>Council_Sauna</template>
+    <template MayRequire="Dubwise.DubsBadHygiene">Council_Sauna</template>
     <talkInteraction>Council_Talk_Comfort</talkInteraction>
     <fulfilledWhen>The colony has a sauna.</fulfilledWhen>
     <request>
