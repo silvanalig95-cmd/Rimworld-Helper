@@ -47,6 +47,12 @@ namespace ColonyCouncil
         private readonly List<(IntVec3 cell, string text, bool held)> labels = new List<(IntVec3, string, bool)>();
         private int labelsLines = -1;
 
+        /// <summary>The selected line's name over its gate, worked out again only when the line, the lines or the survey change (not each frame).</summary>
+        private DefenseLine namedLine;
+        private DefenseSurvey namedWith;
+        private int namedLines = -1;
+        private string namedText;
+
         private DefenseLineReview drawnLine;
         private readonly List<IntVec3> lineSpan = new List<IntVec3>(), lineGate = new List<IntVec3>(), lineZone = new List<IntVec3>(),
             lineSees = new List<IntVec3>(), lineBlind = new List<IntVec3>(), lineShelter = new List<IntVec3>(), lineCross = new List<IntVec3>();
@@ -153,7 +159,16 @@ namespace ColonyCouncil
             if (Find.CameraDriver.CurrentZoom > CameraZoomRange.Far) return;
             var selectedLine = DefenseLines.Selected(map);
             if (selectedLine != null && drawnLine?.line == selectedLine && selectedLine.gate.InBounds(map))
-                GenMapUI.DrawThingLabel((selectedLine.gate - selectedLine.Outward * 2).ToVector3Shifted().MapToUIPosition(), DefenseLineReview.NameOf(selectedLine, map), SpanColor);
+            {
+                if (namedText == null || namedLine != selectedLine || namedWith != drawn || namedLines != labelsLines)
+                {
+                    namedText = DefenseLineReview.NameOf(selectedLine, map);
+                    namedLine = selectedLine;
+                    namedWith = drawn;
+                    namedLines = labelsLines;
+                }
+                GenMapUI.DrawThingLabel((selectedLine.gate - selectedLine.Outward * 2).ToVector3Shifted().MapToUIPosition(), namedText, SpanColor);
+            }
             foreach (var (cell, text, held) in labels)
                 GenMapUI.DrawThingLabel(cell.ToVector3Shifted().MapToUIPosition(), text, held ? HeldColor : GapColor);
         }

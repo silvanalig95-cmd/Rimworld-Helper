@@ -101,8 +101,6 @@ namespace ColonyCouncil
     public static class Patch_WeaponGearRow
     {
         private static bool broken;
-        private static readonly MethodInfo SelPawn = AccessTools.PropertyGetter(typeof(ITab_Pawn_Gear), "SelPawnForGear");
-
         public static void Prefix(ref float y, ref float width, Thing thing, out (float y, float width, bool on) __state)
         {
             __state = default;
@@ -116,7 +114,7 @@ namespace ColonyCouncil
             if (!__state.on || broken) return;
             try
             {
-                var pawn = SelPawn?.Invoke(__instance, null) as Pawn;
+                var pawn = GameGetters.GearPawn(__instance);
                 float x = __state.width - WeaponGearTab.RowRoom + 4f;
                 var badge = new Rect(x, __state.y + (28f - WeaponGearTab.BadgeH) / 2f, WeaponGearTab.BadgeW, WeaponGearTab.BadgeH);
                 var button = new Rect(badge.xMax + 4f, __state.y + (28f - WeaponGearTab.ButtonSize) / 2f, WeaponGearTab.ButtonSize, WeaponGearTab.ButtonSize);

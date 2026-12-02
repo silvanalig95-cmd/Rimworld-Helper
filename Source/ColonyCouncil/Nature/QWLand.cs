@@ -26,6 +26,8 @@ namespace ColonyCouncil
 
         private static bool looked;
         private static MethodInfo spawn;
+        /// <summary>Its spawn as a direct call when it returns nothing (no array of boxed arguments for each effect); else null and it is invoked.</summary>
+        private static Action<Map, FleckDef, Vector3, float, float, float, Color, Vector3, float, float, float, float> spawnCall;
         private static readonly Dictionary<FleckDef, float> speeds = new Dictionary<FleckDef, float>();
 
         private static void Look()
@@ -40,10 +42,14 @@ namespace ColonyCouncil
                     typeof(Map), typeof(FleckDef), typeof(Vector3), typeof(float), typeof(float), typeof(float), typeof(Color), typeof(Vector3),
                     typeof(float), typeof(float), typeof(float), typeof(float)
                 });
+                if (spawn != null && spawn.IsStatic && spawn.ReturnType == typeof(void))
+                    spawnCall = (Action<Map, FleckDef, Vector3, float, float, float, Color, Vector3, float, float, float, float>)Delegate.CreateDelegate(
+                        typeof(Action<Map, FleckDef, Vector3, float, float, float, Color, Vector3, float, float, float, float>), spawn, false);
             }
             catch (Exception e)
             {
                 spawn = null;
+                spawnCall = null;
                 CouncilLog.ErrorOnce("Quiet Wonders' effects on the land: finding its spawn", e);
             }
         }
@@ -58,10 +64,14 @@ namespace ColonyCouncil
         {
             var def = QuietWondersFx.Fleck(name);
             if (def == null || map == null || !at.ShouldSpawnMotesAt(map)) return false;
+            // Brief and out of sight: nothing made, and nothing for the caller to make in its place (QuietWondersFx.ShowWith's rule).
+            if (QuietWondersFxMath.Brief(height, life, rest) && !QuietWondersFx.OnScreen(map, at)) return true;
             Look();
             try
             {
-                if (spawn != null)
+                if (spawnCall != null)
+                    spawnCall(map, def, at, height, life, scale, color, vel, rotation, rotRate, orbit, rest);
+                else if (spawn != null)
                     spawn.Invoke(null, new object[] { map, def, at, height, life, scale, color, vel, rotation, rotRate, orbit, rest });
                 else
                     map.flecks.CreateFleck(new FleckCreationData
@@ -75,6 +85,7 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("Quiet Wonders' effects on the land: " + name, e);
                 spawn = null;
+                spawnCall = null;
                 return false;
             }
         }

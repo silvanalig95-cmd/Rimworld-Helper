@@ -87,18 +87,58 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>
+        /// The highlight made for each finding shown, kept while the review's list is the same one: each frame the overlay
+        /// shows, the same highlights are handed on again instead of new ones with their cells copied and their keys joined.
+        /// </summary>
+        private static readonly Dictionary<BaseFinding, MapHighlight> made = new Dictionary<BaseFinding, MapHighlight>();
+        private static List<BaseFinding> madeFor;
+
         /// <summary>Adds the findings' highlights for this frame (called from the map's update while showing).</summary>
         public static void Draw(Map map)
         {
-            if (map == null || !Showing) return;
+            if (map == null || !Showing)
+            {
+                Forget();
+                return;
+            }
             string hov = HoveredKey;
-            foreach (var f in BaseReview.For(map)) Highlight(map, f, hov != null && f.key == hov);
+            var findings = BaseReview.For(map);
+            if (!ReferenceEquals(findings, madeFor)) Forget();
+            madeFor = findings;
+            foreach (var f in findings)
+            {
+                if (f == null) continue;
+                bool bright = hov != null && f.key == hov;
+                if (made.TryGetValue(f, out var h) && h.map == map && h.bright == bright)
+                {
+                    MapHighlights.Add(h);
+                    continue;
+                }
+                h = Make(map, f, bright);
+                if (h == null) continue;
+                made[f] = h;
+                MapHighlights.Add(h);
+            }
+        }
+
+        /// <summary>Lets the kept highlights go (the overlay hidden, the review's list worked out again, another map).</summary>
+        public static void Forget()
+        {
+            if (made.Count > 0) made.Clear();
+            madeFor = null;
         }
 
         /// <summary>One finding on the map: its cells in its part's colour, the other room or store in white, the line between them, its short label.</summary>
         public static void Highlight(Map map, BaseFinding f, bool bright)
         {
-            if (map == null || f == null || f.cells.Count == 0 && !f.look.IsValid) return;
+            var h = Make(map, f, bright);
+            if (h != null) MapHighlights.Add(h);
+        }
+
+        private static MapHighlight Make(Map map, BaseFinding f, bool bright)
+        {
+            if (map == null || f == null || f.cells.Count == 0 && !f.look.IsValid) return null;
             var h = new MapHighlight
             {
                 key = "base:" + f.key, map = map, color = ColorOf(f), otherColor = OtherColor, bright = bright, labelAlways = true,
@@ -107,7 +147,7 @@ namespace ColonyCouncil
             };
             h.cells.AddRange(f.cells.Count > 0 ? f.cells : new List<IntVec3> { f.look });
             h.other.AddRange(f.other);
-            MapHighlights.Add(h);
+            return h;
         }
     }
 

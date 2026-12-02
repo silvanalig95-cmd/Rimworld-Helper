@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -16,7 +17,10 @@ namespace ColonyCouncil
     /// name, through its own <c>QWSpawn.Fleck</c> where found (its height bands and its check for air on a space map), each
     /// as Quiet Wonders' code makes it (<see cref="QuietWondersFxMath.Presets"/>). Its eight sounds play by name. Every call
     /// answers whether it showed anything, so the caller shows the game's own effect when it didn't: without Quiet Wonders,
-    /// with the setting off, or with a name it no longer has.
+    /// with the setting off, or with a name it no longer has. A brief effect (over within a few seconds) beyond the camera's
+    /// view of the map being looked at (a few cells past its edge, or the world map shown) is not made at all and answers
+    /// true, as if shown: nobody would see it, so the caller's own effect isn't made there either. A lasting one is made
+    /// wherever it is, so whoever looks there next sees it.
     /// </summary>
     public static class QuietWondersFx
     {
@@ -24,6 +28,8 @@ namespace ColonyCouncil
 
         private static bool looked;
         private static MethodInfo spawn;
+        /// <summary>QWSpawn.Fleck as a direct call (no array of boxed arguments for each effect), when it returns nothing; else null and it is invoked.</summary>
+        private static Action<Map, FleckDef, Vector3, float, float, float, Color, Vector3, float, float, float, float> spawnCall;
         private static bool loaded;
         private static readonly Dictionary<string, FleckDef> flecks = new Dictionary<string, FleckDef>();
         private static readonly Dictionary<string, SoundDef> sounds = new Dictionary<string, SoundDef>();
@@ -54,6 +60,9 @@ namespace ColonyCouncil
                     typeof(Map), typeof(FleckDef), typeof(Vector3), typeof(float), typeof(float), typeof(float), typeof(Color), typeof(Vector3),
                     typeof(float), typeof(float), typeof(float), typeof(float)
                 });
+                if (spawn != null && spawn.IsStatic && spawn.ReturnType == typeof(void))
+                    spawnCall = (Action<Map, FleckDef, Vector3, float, float, float, Color, Vector3, float, float, float, float>)Delegate.CreateDelegate(
+                        typeof(Action<Map, FleckDef, Vector3, float, float, float, Color, Vector3, float, float, float, float>), spawn, false);
             }
             catch (Exception e)
             {
@@ -95,6 +104,8 @@ namespace ColonyCouncil
         {
             var def = Fleck(QuietWondersFxMath.DefOf(name));
             if (def == null || map == null || !at.ShouldSpawnMotesAt(map)) return false;
+            // Brief and out of sight: nothing made, and nothing for the caller to make in its place.
+            if (QuietWondersFxMath.Brief(p.h1, p.life1, p.rest1) && !OnScreen(map, at)) return true;
             // One that floats on water ends at once anywhere else: not shown, so the caller's own effect is.
             if (QuietWondersFxMath.WaterOnly.Contains(name))
             {
@@ -109,7 +120,9 @@ namespace ColonyCouncil
             float rest = p.rest1 > 0f ? Rand.Range(p.rest0, p.rest1) : 0f;
             try
             {
-                if (spawn != null)
+                if (spawnCall != null)
+                    spawnCall(map, def, at, height, life, scale, color, vel, rotation, rotRate, orbit, rest);
+                else if (spawn != null)
                     spawn.Invoke(null, new object[] { map, def, at, height, life, scale, color, vel, rotation, rotRate, orbit, rest });
                 else
                     map.flecks.CreateFleck(new FleckCreationData
@@ -123,7 +136,29 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("Quiet Wonders' effects: showing " + name, e);
                 spawn = null;
+                spawnCall = null;
                 return false;
+            }
+        }
+
+        /// <summary>
+        /// The point is within the camera's view of the map (by <see cref="QuietWondersFxMath.ViewMargin"/> cells past its
+        /// edge, so an effect drifting in from just outside still shows); false with the world map shown. True when the view
+        /// can't be read, as before this check.
+        /// </summary>
+        public static bool OnScreen(Map map, Vector3 at)
+        {
+            try
+            {
+                if (map != Find.CurrentMap || Find.CameraDriver == null) return true;
+                if (WorldRendererUtility.WorldRendered) return false;
+                var view = Find.CameraDriver.CurrentViewRect;
+                var c = at.ToIntVec3();
+                return QuietWondersFxMath.InView(c.x, c.z, view.minX, view.minZ, view.maxX, view.maxZ);
+            }
+            catch
+            {
+                return true;
             }
         }
 

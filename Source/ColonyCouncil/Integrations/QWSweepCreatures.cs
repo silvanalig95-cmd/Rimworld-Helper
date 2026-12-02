@@ -16,8 +16,9 @@ namespace ColonyCouncil
     /// a light passing between mage and animal while they bind, sparkles when bound, memory lights when one dies); and dust
     /// behind the herds crossing the land, thick when they stampede. Where the game's own showed before, the call answers
     /// whether it showed anything and the caller shows the game's own when it didn't; the legendary's own and the herds'
-    /// dust showed nothing before, so nothing changes without Quiet Wonders there. Only in view, a few at a time. The pure
-    /// part is <see cref="QWSweepMath"/>.
+    /// dust showed nothing before, so nothing changes without Quiet Wonders there. Only in view, a few at a time; out of view
+    /// the call answers true without making anything, so the caller's own isn't made there either (QWSweep.Unseen). The
+    /// pure part is <see cref="QWSweepMath"/>.
     /// </summary>
     public static class QWSweepCreatures
     {
@@ -49,7 +50,8 @@ namespace ColonyCouncil
         /// <summary>A fire type warming the room it rests in: an ember or two going up off it. False when nothing was shown (the game's heat glow then).</summary>
         public static bool Warm(Map map, Pawn mon)
         {
-            if (mon == null || !QWSweep.InView(map, mon.DrawPos)) return false;
+            if (mon == null) return false;
+            if (!QWSweep.InView(map, mon.DrawPos)) return QWSweep.Unseen(map);
             bool shown = false;
             for (int i = 0, n = Rand.RangeInclusive(1, 2); i < n; i++)
                 shown |= QuietWondersFx.Show(map, QWSweepMath.Ember, Flat(mon.DrawPos) + Jitter(0.3f), EmberColors[Rand.Range(0, EmberColors.Length)]);
@@ -59,14 +61,15 @@ namespace ColonyCouncil
         /// <summary>An ice type cooling the room it rests in: a cold vapour off it. False when nothing was shown (the game's pale glow then).</summary>
         public static bool Cool(Map map, Pawn mon)
         {
-            if (mon == null || !QWSweep.InView(map, mon.DrawPos)) return false;
+            if (mon == null) return false;
+            if (!QWSweep.InView(map, mon.DrawPos)) return QWSweep.Unseen(map);
             return QuietWondersFx.Show(map, QWSweepMath.Vapor, Flat(mon.DrawPos) + Jitter(0.2f), ColdVapor, Rand.Range(0.5f, 0.65f));
         }
 
         /// <summary>A grass type helping the crops round it: pollen drifting up off one of them. False when nothing was shown (the game's green glows then).</summary>
         public static bool Grow(Map map, Vector3 crop)
         {
-            if (!QWSweep.InView(map, crop)) return false;
+            if (!QWSweep.InView(map, crop)) return QWSweep.Unseen(map);
             return QuietWondersFx.Show(map, QWSweepMath.Pollen, Flat(crop) + Jitter(0.3f), PollenGold, Rand.Range(0.8f, 1f));
         }
 
@@ -81,7 +84,7 @@ namespace ColonyCouncil
         /// <summary>A psychic type calming someone near a break: a soft light under it and sparkles over the one calmed. False when nothing was shown.</summary>
         public static bool Calm(Map map, Vector3 mon, Vector3 person)
         {
-            if (!QWSweep.InView(map, mon) && !QWSweep.InView(map, person)) return false;
+            if (!QWSweep.InView(map, mon) && !QWSweep.InView(map, person)) return QWSweep.Unseen(map);
             bool shown = QuietWondersFx.Show(map, QWSweepMath.Glow, Flat(mon), Lavender, Rand.Range(1f, 1.2f));
             for (int i = 0; i < 2; i++)
                 shown |= QuietWondersFx.Show(map, QWSweepMath.Sparkle, Flat(person) + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, Rand.Range(0.2f, 0.6f)), LavenderSparkle);
@@ -91,7 +94,7 @@ namespace ColonyCouncil
         /// <summary>A water type dousing a fire: splashes on it and steam going up. False when nothing was shown (the game's splash then).</summary>
         public static bool Douse(Map map, IntVec3 fire)
         {
-            if (!QWSweep.InView(map, fire)) return false;
+            if (!QWSweep.InView(map, fire)) return QWSweep.Unseen(map);
             var at = Flat(fire.ToVector3Shifted());
             var splash = QWLandMath.Made[QWLandMath.PondSplash];
             bool shown = false;
@@ -144,7 +147,7 @@ namespace ColonyCouncil
         /// <summary>A familiar's faint light wherever it is, and now and then a sparkle off it. False when nothing was shown (the game's tinted glow then).</summary>
         public static bool FamiliarGlow(Map map, Vector3 at)
         {
-            if (!QWSweep.InView(map, at)) return false;
+            if (!QWSweep.InView(map, at)) return QWSweep.Unseen(map);
             if (!QuietWondersFx.Show(map, QWSweepMath.Glow, Flat(at), FamiliarLight, Rand.Range(0.8f, 1f))) return false;
             if (Rand.Chance(0.3f)) QuietWondersFx.Show(map, QWSweepMath.Sparkle, Flat(at) + Jitter(0.3f), FamiliarSparkle, 0.9f);
             return true;
@@ -156,7 +159,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Binding(Map map, Vector3 animal, Vector3 mage)
         {
-            if (!QWSweep.InView(map, animal)) return false;
+            if (!QWSweep.InView(map, animal)) return QWSweep.Unseen(map);
             animal = Flat(animal);
             mage = Flat(mage);
             var way = mage - animal;
@@ -170,7 +173,7 @@ namespace ColonyCouncil
         /// <summary>The animal is bound as a mage's familiar: sparkles rising round it and its soft light. False when nothing was shown.</summary>
         public static bool Bound(Map map, Vector3 at)
         {
-            if (!QWSweep.InView(map, at)) return false;
+            if (!QWSweep.InView(map, at)) return QWSweep.Unseen(map);
             at = Flat(at);
             bool shown = false;
             for (int i = 0; i < QWSweepMath.FamiliarBound; i++) shown |= QuietWondersFx.Show(map, QWSweepMath.Sparkle, at + Jitter(0.6f), FamiliarSparkle);
@@ -181,7 +184,7 @@ namespace ColonyCouncil
         /// <summary>A mage's familiar has died: memory lights rising over the mage, in the familiar's colour. False when nothing was shown.</summary>
         public static bool FamiliarLost(Map map, Vector3 mage)
         {
-            if (!QWSweep.InView(map, mage)) return false;
+            if (!QWSweep.InView(map, mage)) return QWSweep.Unseen(map);
             mage = Flat(mage);
             bool shown = false;
             for (int i = 0; i < QWSweepMath.FamiliarLost; i++) shown |= QuietWondersFx.Show(map, QWSweepMath.Memory, mage + Jitter(0.6f), FamiliarMemory);

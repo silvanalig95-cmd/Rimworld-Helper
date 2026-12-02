@@ -6,13 +6,16 @@ It finds every entry point the game calls on a clock or often (tick methods and 
 the hour or of the day, per-frame window and overlay code, thought workers' state, thought mood offsets, stat parts,
 alerts, conversation weights, job tick lambdas and Harmony patches on hot game methods), follows the calls into the
 mod's own code, and counts what runs inside loops: LINQ, def lookups by name, string building, translation, scans of
-every pawn, room and region queries, lister scans and new collections. Each entry point gets an estimated cost:
-how often it runs in an in-game hour times the weighted work of one run (a loop multiplies what is inside it by how
-many things it is likely to go over in a large colony). The numbers are estimates for ranking, not measurements.
+every pawn, room and region queries, lister scans, new collections, effects made on the map (Quiet Wonders' and the
+game's) and reflection. Each entry point gets an estimated cost: how often it runs in an in-game hour times the
+weighted work of one run (a loop multiplies what is inside it by how many things it is likely to go over in a large
+colony). The numbers are estimates for ranking, not measurements.
 
-    python3 Tools/perf_audit.py                         # writes docs/perf-audit.md
+    python3 Tools/perf_audit.py                         # writes docs/perf-audit.md (and its top numbers, .json)
     python3 Tools/perf_audit.py --top 40 --json out.json
-    python3 Tools/perf_audit.py --compare before.json   # adds a before/after column
+    python3 Tools/perf_audit.py --compare before.json   # adds a before/after column (by default: the last run's kept numbers)
+
+What a review writes into the page between the kept markers (KEPT_START, KEPT_END) stays there on every run.
 
 Pure standard library; no game or build needed.
 """
@@ -79,8 +82,14 @@ PATTERNS = [
     ("reach or path", 20.0, r"\.CanReach\w*\s*\(|GenClosest\s*\.|\.reachability\s*\.|pathFinder|PathEndMode\.\w+\s*,\s*Danger|RCellFinder\s*\.|CellFinder\s*\.\s*TryFind|GenRadial\s*\.\s*RadialDistinctThingsAround|GenRadial\s*\.\s*RadialCellsAround|TryFindRandomSpot|\.CanReserveAndReach\s*\("),
     ("new collection", 0.5, r"new\s+(List|HashSet|Dictionary|Queue|Stack|SortedList|SortedDictionary)\s*<"),
     ("stat", 0.3, r"\.GetStatValue\s*\("),
+    # Effects on the map (added 2 December 2026): a fleck, a mote, an effecter or a sound made, Quiet Wonders' or the game's.
+    ("effect", 1.0, r"QuietWondersFx\s*\.\s*\w+\s*\(|FleckMaker\s*\.\s*\w+\s*\(|\.CreateFleck\s*\(|MoteMaker\s*\.\s*\w+\s*\(|\.PlayOneShot\w*\s*\(|\.TrySpawnSustainer\s*\(|\.SpawnAttached\s*\(|\.SpawnMaintained\s*\("),
+    # Reflection, which soft integrations lean on: a lookup by name, a call or a field read through it.
+    ("reflection", 5.0, r"AccessTools\s*\.\s*(Method|DeclaredMethod|Field|Property|PropertyGetter|PropertySetter|TypeByName|Inner|Constructor)\s*\("),
+    ("reflection", 2.0, r"GenTypes\s*\.\s*GetTypeInAnyAssembly\s*\(|\b\w*(Method|Getter|Setter|Info|Mi)\??\s*\.\s*Invoke\s*\(|\.\s*Invoke\s*\(\s*[\w\.]+\s*,\s*(null\s*\)|new\s+object\s*\[)"),
+    ("reflection", 1.0, r"\b\w*(Field|Fi|Prop|Property)\??\s*\.\s*(GetValue|SetValue)\s*\("),
 ]
-CATEGORIES = ["LINQ", "def by name", "def scan", "string", "Translate", "pawn scan", "room query", "lister scan", "reach or path", "new collection", "stat"]
+CATEGORIES = ["LINQ", "def by name", "def scan", "string", "Translate", "pawn scan", "room query", "lister scan", "reach or path", "new collection", "stat", "effect", "reflection"]
 LOOP_STEP = 0.05  # a loop iteration's own bookkeeping
 LOOP_CAP = 2e4  # nested loops: no more than this many times round in one method, however deep
 FILTER_PASS = 0.2  # "if (...) continue;" at the top of a loop: the share of items that get past it
@@ -119,6 +128,80 @@ HARMONY_FREQ = {
     # The colonist bar: painted once a frame per colonist; its clicks are handled every GUI event.
     "ColonistBarColonistDrawer.DrawColonist": FRAMES_PER_HOUR * COLONISTS, "ColonistBarColonistDrawer.HandleClicks": GUI_PER_HOUR * COLONISTS,
 }
+# The game's hot methods the mod also patches (added 2 December 2026; before, these counted as a game event, twice an
+# hour). Rough counts for the large colony above: 120 pawns on the map, about 30 of them drawn in a frame, a job search
+# per pawn every ten in-game minutes or so, some 40 work givers asked in a colonist's search, 20 things looked at by each.
+PAWNS = 120
+ON_SCREEN = 30
+PAWN_TICKS = PAWNS * TICKS_PER_HOUR  # once a tick for every pawn on the map
+JOB_SEARCHES = PAWNS * 6  # every pawn's think tree looking for its next job
+WORK_SEARCHES = COLONISTS * 6  # a colonist's search through its work givers
+HARMONY_FREQ.update({
+    # every tick, per pawn (or per job, per thing)
+    "Pawn_HealthTracker.HealthTickInterval": PAWN_TICKS, "JobDriver.DriverTick": PAWN_TICKS, "JobDriver.DriverTickInterval": PAWN_TICKS,
+    "Pawn_RotationTracker.UpdateRotation": PAWN_TICKS, "PawnFootprintMaker.ProcessPostTickVisuals": PAWN_TICKS,
+    "SkillRecord.Interval": COLONISTS * 12 * TICKS_PER_HOUR / 200, "SkillRecord.LearnRateFactor": COLONISTS * TICKS_PER_HOUR / 2,
+    "Need_Joy.GainJoy": COLONISTS * TICKS_PER_HOUR / 4, "CompRottable.TickInterval": 400 * TICKS_PER_HOUR / 250,
+    "WeatherWorker.WeatherTick": TICKS_PER_HOUR, "CompPowerTrader.PowerOutput": 50 * TICKS_PER_HOUR, "CompPowerTrader.PowerOn": 100000,
+    "CompPowerPlantSolar.DesiredPowerOutput": 5 * TICKS_PER_HOUR, "CompPowerBattery.DrawPower": TICKS_PER_HOUR,
+    "GameConditionManager.AggregateTemperatureOffset": 4 * TICKS_PER_HOUR, "WildPlantSpawner.CurrentPlantDensityFactor": TICKS_PER_HOUR,
+    "Plant.GrowthRate": 5000, "CompGlower.ShouldBeLitNow": 1000, "CompGlower.GlowRadius": 1000, "*.CompTick": TICKS_PER_HOUR,
+    # every frame (or every GUI event), per pawn drawn, per row, per open tab
+    "PawnRenderer.GetDrawParms": FRAMES_PER_HOUR * ON_SCREEN, "PawnRenderTree.ParallelPreDraw": FRAMES_PER_HOUR * ON_SCREEN,
+    "PawnRenderTree.Draw": FRAMES_PER_HOUR * ON_SCREEN, "PawnRenderer.PawnNeedsHediffMaterial": FRAMES_PER_HOUR * ON_SCREEN,
+    "CompFireOverlay.PostDraw": FRAMES_PER_HOUR * 10, "ThingWithComps.LabelNoCount": FRAMES_PER_HOUR * 10,
+    "Hediff.LabelBase": FRAMES_PER_HOUR * 10, "MainButtonWorker.DoButton": GUI_PER_HOUR * 12, "MainButtonWorker.Visible": GUI_PER_HOUR * 12,
+    "MapComponentUtility.MapComponentOnGUI": GUI_PER_HOUR, "WindowStack.WindowStackOnGUI": GUI_PER_HOUR,
+    "GlobalControls.GlobalControlsOnGUI": GUI_PER_HOUR, "GlobalControls.TemperatureString": GUI_PER_HOUR,
+    "PlaySettings.DoPlaySettingsGlobalControls": GUI_PER_HOUR, "ResourceReadout.ResourceReadoutOnGUI": GUI_PER_HOUR,
+    "AlertsReadout.AlertsReadoutOnGUI": GUI_PER_HOUR, "LetterStack.LettersOnGUI": GUI_PER_HOUR, "Selector.SelectorOnGUI": GUI_PER_HOUR,
+    "Message.Draw": GUI_PER_HOUR, "MainTabWindow_Inspect.ExtraOnGUI": GUI_PER_HOUR, "MainTabWindow_Inspect.DoInspectPaneButtons": GUI_PER_HOUR,
+    "InspectPaneFiller.DrawInspectString": GUI_PER_HOUR, "WorldInterface.WorldInterfaceOnGUI": GUI_PER_HOUR,
+    "MultiPawnGotoController.OnGUI": GUI_PER_HOUR, "HealthCardUtility.DrawPawnHealthCard": GUI_PER_HOUR,
+    "NeedsCardUtility.DrawThoughtListing": GUI_PER_HOUR, "SocialCardUtility.DrawSocialCard": GUI_PER_HOUR,
+    "ITab_Pawn_Social.FillTab": GUI_PER_HOUR, "ITab_Pawn_Gear.DrawThingRow": GUI_PER_HOUR * 15,
+    "ITab_Pawn_Gear.TryDrawComfyTemperatureRange": GUI_PER_HOUR, "Dialog_InfoCard.DoWindowContents": GUI_PER_HOUR,
+    "StartingPawnUtility.DrawPortraitArea": GUI_PER_HOUR, "DiaOption.OptOnGUI": GUI_PER_HOUR * 4,
+    "TradeUI.DrawTradeableRow": GUI_PER_HOUR * 30, "Dialog_Trade.FillMainRect": GUI_PER_HOUR, "Tradeable.GetPriceFor": GUI_PER_HOUR * 30,
+    "TransferableUIUtility.DoExtraIcons": GUI_PER_HOUR * 30, "*.Draw": GUI_PER_HOUR * 10, "*.FillTab": GUI_PER_HOUR, "*.FillTabGuest": GUI_PER_HOUR,
+    "*.DrawRecruitButton": GUI_PER_HOUR, "*.DrawThingRow": GUI_PER_HOUR * 15,
+    # while something is selected: its gizmos and inspect string, gathered once a frame
+    "Pawn.GetGizmos": FRAMES_PER_HOUR, "ThingWithComps.GetGizmos": FRAMES_PER_HOUR, "Building_Storage.GetGizmos": FRAMES_PER_HOUR,
+    "Zone_Growing.GetGizmos": FRAMES_PER_HOUR, "Frame.GetGizmos": FRAMES_PER_HOUR, "Blueprint_Build.GetGizmos": FRAMES_PER_HOUR,
+    "Settlement.GetGizmos": FRAMES_PER_HOUR, "Caravan.GetGizmos": FRAMES_PER_HOUR, "Zone_Growing.GetInspectString": FRAMES_PER_HOUR,
+    "Frame.GetInspectString": FRAMES_PER_HOUR, "Blueprint_Build.GetInspectString": FRAMES_PER_HOUR, "Building_Bed.GetInspectString": FRAMES_PER_HOUR,
+    "Caravan.GetInspectString": FRAMES_PER_HOUR, "AbandonedSettlement.GetInspectString": FRAMES_PER_HOUR, "JobDriver_LayDown.GetReport": FRAMES_PER_HOUR,
+    "Pawn.AnythingToStrip": FRAMES_PER_HOUR, "Plant.GrowthRateCalcDesc": FRAMES_PER_HOUR / 10, "*.HasResourcesForAbility": FRAMES_PER_HOUR * 4,
+    "*.CanCastPowerCheck": FRAMES_PER_HOUR * 4,
+    # the AI: job searches, work givers, hauling and reach
+    "Pawn_JobTracker.DetermineNextJob": JOB_SEARCHES, "Pawn_JobTracker.TryFindAndStartJob": JOB_SEARCHES, "Pawn_JobTracker.StartJob": JOB_SEARCHES,
+    "Pawn_JobTracker.CleanupCurrentJob": JOB_SEARCHES, "ThinkNode_Duty.TryIssueJobPackage": JOB_SEARCHES / 4,
+    "JobGiver_Work.TryIssueJobPackage": WORK_SEARCHES, "JobGiver_Work.PawnCanUseWorkGiver": WORK_SEARCHES * 40,
+    "JobGiver_GetFood.TryGiveJob": JOB_SEARCHES, "JobGiver_DropUnusedInventory.TryGiveJob": JOB_SEARCHES, "JobGiver_DropUnusedInventory.Drop": 20,
+    "JobGiver_OptimizeApparel.TryGiveJob": COLONISTS * 2, "JobGiver_OptimizeApparel.ApparelScoreGain": COLONISTS * 2 * 30,
+    "JobDriver.TryActuallyStartNextToil": JOB_SEARCHES * 4, "Toils_Haul.StartCarryThing": WORK_SEARCHES * 3, "Toils_Ingest.TryFindChairOrSpot": 60,
+    "HealthAIUtility.ShouldSeekMedicalRest": JOB_SEARCHES, "RestUtility.FindBedFor": 100, "RestUtility.FindPatientBedFor": 20,
+    "WorkGiver_Scanner.GetPriority": WORK_SEARCHES * 20, "WorkGiver_Scanner.Prioritized": WORK_SEARCHES * 40,
+    "WorkGiver_Tend.HasJobOnThing": WORK_SEARCHES * 20, "WorkGiver_Tend.JobOnThing": 20,
+    "WorkGiver_ConstructDeliverResourcesToFrames.HasJobOnThing": WORK_SEARCHES * 20, "WorkGiver_ConstructDeliverResourcesToFrames.JobOnThing": WORK_SEARCHES,
+    "WorkGiver_ConstructDeliverResourcesToBlueprints.HasJobOnThing": WORK_SEARCHES * 20, "WorkGiver_ConstructDeliverResourcesToBlueprints.JobOnThing": WORK_SEARCHES,
+    "WorkGiver_ConstructDeliverResources.ResourceDeliverJobFor": WORK_SEARCHES, "WorkGiver_ConstructFinishFrames.JobOnThing": WORK_SEARCHES,
+    "WorkGiver_GrowerSow.JobOnCell": WORK_SEARCHES * 20, "GenConstruct.HandleBlockingThingJob": WORK_SEARCHES * 4,
+    "Reachability.CanReach": 50000, "ForbidUtility.IsForbiddenToPass": 20000, "Building_Door.PawnCanOpen": 20000,
+    "Building_Door.StartManualOpenBy": 2000, "StoreUtility.IsInValidBestStorage": 20000, "StoreUtility.NoStorageBlockersIn": 20000,
+    "Building_Storage.Accepts": 20000, "HaulAIUtility.HaulToStorageJob": WORK_SEARCHES * 5, "HaulAIUtility.HaulToCellStorageJob": WORK_SEARCHES * 5,
+    "ItemAvailability.ThingsAvailableAnywhere": 2000, "RecipeWorkerCounter.CountProducts": 600,
+    "RecipeWorkerCounter_ButcherAnimals.CountProducts": 100, "RecipeWorkerCounter_MakeStoneBlocks.CountProducts": 100,
+    "Corpse.IngestibleNow": 2000, "Hediff.TendPriority": 1000, "StatPart_WorkTableRoomRole.Applies": 3000,
+    "Pawn_InteractionsTracker.TryInteractRandomly": 50 * TICKS_PER_HOUR / 60, "Pawn_InteractionsTracker.TryInteractWith": 100,
+    "InteractionWorker_Slight.RandomSelectionWeight": 30, "InteractionWorker_Insult.RandomSelectionWeight": 30,
+    # a little more often than an event
+    "GenSpawn.Spawn": 1000, "ThingMaker.MakeThing": 500, "Thing.SplitOff": 500, "Thing.TryAbsorbStack": 500, "GenDrop.TryDropSpawn": 200,
+    "Pawn_HealthTracker.AddHediff": 100, "HistoryEventsManager.RecordEvent": 100, "Pawn.PostApplyDamage": 50, "Lord.Notify_PawnDamaged": 50,
+    "RoofGrid.SetRoof": 50, "PortraitsCache.SetDirty": 50, "Messages.Message": 20, "Pawn_MindState.Notify_DamageTaken": 20,
+    "RoomRoleWorker_Workshop.GetScore": 200, "*.GetScore": 200, "Plant.PlantCollected": 30, "Mineable.DestroyMined": 30,
+    "Pawn.GetTooltip": 100, "Hediff.GetTooltip": 100, "SocialCardUtility.GetPawnRowTooltip": 100,
+})
 HARMONY_DEFAULT = 2  # a game event (a death, a raid, a trade, a letter)
 
 # Entry points the game calls without a clock of the mod's own: method name -> (calls per hour, what, kind).
@@ -156,6 +239,20 @@ ROOTS = {
     "TryGiveJob": (COLONISTS * 6, "each job search", "job"),
     "NeedInterval": (TICKS_PER_HOUR / 150 * COLONISTS, "every 150 ticks per pawn", "tick"),
     "SeverityChangePerDay": (TICKS_PER_HOUR / 200 * 3, "every 200 ticks per hediff", "tick"),
+    # Added 2 December 2026: rare ticks, the AI's conditions and work givers, a selected thing's pane, a stat's explanation.
+    "TickRare": (TICKS_PER_HOUR / 250, "every 250 ticks per thing", "tick"),
+    "CompTickRare": (TICKS_PER_HOUR / 250, "every 250 ticks per thing", "tick"),
+    "CompTickLong": (TICKS_PER_HOUR / 2000, "every 2,000 ticks per thing", "tick"),
+    "Satisfied": (PAWNS * 6, "each think-tree pass that reaches it", "job"),
+    "HasJobOnThing": (COLONISTS * 6 * 20, "each thing a work search looks at", "job"),
+    "JobOnThing": (COLONISTS * 6, "each job a work search gives", "job"),
+    "HasJobOnCell": (COLONISTS * 6 * 20, "each cell a work search looks at", "job"),
+    "ShouldSkip": (COLONISTS * 6, "each work search", "job"),
+    "GetPriority": (COLONISTS * 6 * 20, "each thing a prioritized work search looks at", "job"),
+    "GetInspectString": (FRAMES_PER_HOUR, "every frame while selected", "frame"),
+    "CompInspectStringExtra": (FRAMES_PER_HOUR, "every frame while selected", "frame"),
+    "GetGizmos": (FRAMES_PER_HOUR, "every frame while selected", "frame"),
+    "ExplanationPart": (10, "a stat's explanation, on hover", "stat"),
 }
 # Job lambdas the game calls every tick while the job runs.
 JOB_TICK_RX = re.compile(r"(tickAction|tickIntervalAction)\s*=|\.(AddPreTickAction|AddFailCondition|AddEndCondition|FailOn\w*)\s*\(")
@@ -620,8 +717,10 @@ def gate_factor(cond, negated, consts, now_names=("now", "t", "tick", "ticks", "
     notes = []
     c = re.sub(r"\s+", " ", cond)
     # tick % P == / != K
-    for m in re.finditer(r"%\s*([\w\.]+(?:\s*\*\s*\d+)?|\(\s*[\w\.]+\s*\*\s*\d+\s*\))\s*(==|!=)", c):
+    for m in re.finditer(r"%\s*([\w\.]+(?:\s*\([^()]*\))?(?:\s*\*\s*\d+)?|\(\s*[\w\.]+\s*\*\s*\d+\s*\))\s*(==|!=)", c):
         p = period_value(m.group(1), consts)
+        if not p and re.search(r"\b(now|ticks?|TicksGame|t)\b", c[:m.start()]):
+            p = 30  # a period of its own (a local, a setting): taken as every 30 ticks (added 2 December 2026)
         if p and p > 1:
             eq = m.group(2) == "=="
             if eq != negated:
@@ -632,6 +731,18 @@ def gate_factor(cond, negated, consts, now_names=("now", "t", "tick", "ticks", "
         if bool(runs) != negated:
             f = min(f, 1.0 / TICKS_PER_HOUR)
             notes.append("hourly")
+    # Sched.Mod(now, Sched.RareTicks) != Sched.RareTriage: the same as the tick's remainder.
+    for m in re.finditer(r"Sched\.Mod\s*\(\s*[\w\.]+\s*,\s*([\w\.]+(?:\s*\*\s*\d+)?)\s*\)\s*(==|!=)", c):
+        p = period_value(m.group(1), consts)
+        if p and p > 1 and (m.group(2) == "==") != negated:
+            f = min(f, 1.0 / p)
+            notes.append(f"every {p} ticks")
+    # if (Sched.Mod(now, Sched.HourTicks) >= Sched.RareTicks) return;: the first stretch of each period only.
+    for m in re.finditer(r"Sched\.Mod\s*\(\s*[\w\.]+\s*,\s*([\w\.]+)\s*\)\s*(>=|<)\s*([\w\.]+)", c):
+        p, r = period_value(m.group(1), consts), period_value(m.group(3), consts)
+        if p and r and 0 < r < p and (m.group(2) == "<") != negated:
+            f = min(f, r / p)
+            notes.append(f"the first {r} ticks of every {p}")
     m = re.search(r"(!?)\s*Sched\.Every\s*\(\s*[^,]+,\s*([^,]+),", c)
     if m:
         p = period_value(m.group(2), consts)
@@ -675,15 +786,23 @@ SELDOM = [
     (r"(?i)\b\w*pending\w*\b|\bjustLoaded\b|\bbuiltSomething\b|\bafterLoad\w*", 1e-3, "once after loading or building"),
     (r"(?i)\b(now|ticks?|TicksGame|t)\s*(>=|>|<=|<)\s*[\w\.]*(deadline|until|due|ends?\w*|expir\w*|starts?\w*|next\w*)\b", 0.05, "when due"),
     (r"(?i)\b(ended|queue\w*|later|toDo|todo|deferred)\s*\.\s*(Count\s*(>|!=)\s*0|Any\s*\(\s*\))", 1e-2, "only when something is queued"),
-    (r"Button\w*\s*\(|Clicked|MouseDown|KeyDownEvent|GetKeyDown|\.Pressed\b|ClickedInside|\.IsDownEvent", 1e-4, "on a click"),
+    (r"Button\w*\s*\(|Clicked|\bclicked\b|MouseDown|KeyDownEvent|GetKeyDown|\.Pressed\b|ClickedInside|\.IsDownEvent", 1e-4, "on a click"),
+    # A control the player just changed (bool before = x; Toggle(ref x); if (before != x || turned) ...), or a pass asked for.
+    (r"\b(changed|turned|toggled)\b|\bbefore\s*!=|!=\s*before\b", 1e-3, "on a change"),
+    (r"\b\w+Soon\b|\brequested\b", 1e-3, "when asked"),
+    # An effect or a label made only where the camera looks (a view check, the game's or the mod's).
+    (r"\b(OnScreen|InView)\s*\(|CurrentViewRect", 0.2, "in the camera's view"),
     (r"Prefs\.DevMode|DebugSettings\.|godMode|DevMode\b", 1e-3, "dev mode"),
     (r"Mouse\.IsOver\s*\(", 0.05, "on hover"),
     (r"realtimeSinceStartup|Time\.time\b|Time\.frameCount|\bframeCount\b", 1 / 60, "cached for a while"),
+    # if (had && now - st.tick < StateTicks) return st;: kept for so many ticks; if (now - h.adviceTick >= TicksPerHour)
+    # h.advice = Build(...);: built again when that old; Fresh.Holds(at, now, period): the same through the mod's helper.
+    (r"\b(now|ticks?|TicksGame)\s*-\s*[\w\.]+\s*(<|<=|>|>=)\s*[\w\.]+|\bFresh\s*\.\s*Holds\s*\(", 1 / 30, "cached for a while"),
     (r"(?i)\bcache\w*|\w+cache\b|\w*cached\w*|\bdirty\b|\w+Dirty\b|\bstale\b|\bbuiltAt\b|\brebuild", 1 / 30, "cached"),
 ]
 
 # Calls that start, end or announce something: a pass checks every time, and these follow now and then.
-EVENT_RX = re.compile(r"(Begin|Start|TryStart|End|Conclude|Finish|Complete|Fail|Fallback|Grant|Fire|TryFire|TryExecute|Send\w*Letter|Letter|Announce|Arrive|Leave|Spawn|Notify_\w+|Hold\w+|Settle\w*|Resolve\w*|Give\w*Thought|GiveMemory|Remember|Tell|Retire|Expire\w*|Break\w*|Kill)(\w*)$")
+EVENT_RX = re.compile(r"(Begin|Start|TryStart|End|Advance|Fizzle|Conclude|Finish|Complete|Fail|Fallback|Grant|Fire|TryFire|TryExecute|Send\w*Letter|Letter|Announce|Arrive|Leave|Spawn|Notify_\w+|Hold\w+|Settle\w*|Resolve\w*|Give\w*Thought|GiveMemory|Remember|Tell|Retire|Expire\w*|Break\w*|Kill)(\w*)$")
 EVENT_SHARE = 0.05
 
 # An early "return" on these means what follows is worked out once and kept (a lazy build, a memo).
@@ -910,25 +1029,47 @@ class Analyzer:
             return None
         return base_type(t)
 
-    def resolve_call(self, m, recv, name, env):
+    def resolve_call(self, m, recv, name, env, nargs=None):
         recv = recv.strip()
         if name in KEYWORDS:
             return []
         if not recv or recv in ("this.", "base."):
             ms = self.methods_in(m.cls, name, recv != "base.")
             if ms:
-                return ms
+                # Overloads and a subclass's method of the same name: those that take as many arguments, where any do.
+                fit = [x for x in ms if self.takes(x, nargs, False)]
+                return fit or ms
             # an outer class's member (nested types share a file)
             cands = [x for x in self.by_name.get(name, []) if x.file == m.file]
             if cands:
                 return cands
-            return [] if name in COMMON else self.unique(name)
+            # By name alone, only a method that takes as many arguments (a Special(a, b, c) of one class is not another's
+            # Special(map, state, ...): added 2 December 2026).
+            return [] if name in COMMON else [x for x in self.unique(name) if self.takes(x, nargs, False)]
         t = self.resolve_chain(recv, m, env)
         if t and t in self.types:
-            return self.methods_in(t, name, True)
+            ms = self.methods_in(t, name, True)
+            fit = [x for x in ms if self.takes(x, nargs, False)]
+            return fit or ms
         # A game or library type, or one that can't be told: only the mod's own extension methods, by name.
-        ext = [x for x in self.by_name.get(name, []) if x.params.strip().startswith("this ")]
+        ext = [x for x in self.by_name.get(name, []) if x.params.strip().startswith("this ") and self.takes(x, nargs, True)]
         return ext
+
+    @staticmethod
+    def arity(params):
+        """(required, most) arguments a parameter list takes; most is None with params."""
+        parts = [p for p in re.split(r",(?![^<\[(]*[>\])])", params or "") if p.strip()]
+        if any(re.match(r"\s*params\b", p) for p in parts):
+            return sum(1 for p in parts if "=" not in p and not re.match(r"\s*params\b", p)), None
+        return sum(1 for p in parts if "=" not in p), len(parts)
+
+    def takes(self, x, nargs, extension):
+        if nargs is None:
+            return True
+        lo, hi = self.arity(x.params)
+        if extension:
+            lo, hi = lo - 1, (hi - 1 if hi is not None else None)
+        return nargs >= lo and (hi is None or nargs <= hi)
 
     def unique(self, name):
         cands = self.by_name.get(name, [])
@@ -1084,6 +1225,23 @@ class Analyzer:
                     f = min(1.0, sum(fs))
                     gates.append((then_end + 1, self.enclosing_block_end(code, im.start(), b, e), f, [f"a gate kept in a variable"]))
                     continue
+                # if (slice < 0 || !Harm.On) return;: what follows runs when every part is false, so the gate's part
+                # thins it however the others read.
+                if "||" in cond and "&&" not in cond:
+                    fs = [runs_when_false(x) for x in cond.split("||")]
+                    known = [x for x in fs if x is not None]
+                    if known:
+                        f = 1.0
+                        for x in known:
+                            f *= x
+                        gates.append((then_end + 1, self.enclosing_block_end(code, im.start(), b, e), f, [f"a gate kept in a variable"]))
+                        continue
+                # if (versionSeen == Folder.Version) return; versionSeen = Folder.Version; (or a flag set or cleared): what
+                # follows runs once, or once each time it is asked for. A clock in the test is a due time, not this.
+                once = self.once_after(code, cond, then_end, e)
+                if once:
+                    gates.append((then_end + 1, self.enclosing_block_end(code, im.start(), b, e), 1e-3, [once]))
+                    continue
             mm = re.fullmatch(r"\s*(\w+)\s*>=\s*0\s*", cond)
             if mm and mm.group(1) in slice_vars:
                 gates.append((k, then_end, 1.0 / slice_vars[mm.group(1)], [f"a slice every {slice_vars[mm.group(1)]} ticks"]))
@@ -1093,6 +1251,11 @@ class Analyzer:
                 gates.append((k, then_end, gate_vars[mm.group(1)][0], gate_vars[mm.group(1)][1]))
                 continue
             memo = None
+            if "TryGetValue" in cond and "||" not in cond and not cond.lstrip().startswith("!") and (stmt.startswith("{") or stmt.startswith("continue")) \
+                    and re.search(r"\b(continue|return\b[^;]*);\s*\}?\s*$", stmt):
+                # if (kept.TryGetValue(key, out var h) && h.fresh) { Use(h); continue; }: what follows makes it anew on a miss.
+                gates.append((then_end + 1, self.enclosing_block_end(code, im.start(), b, e), 1 / 30, ["cached"]))
+                continue
             if re.fullmatch(r"return\b[^;]*;", stmt) and (MEMO_HIT_RX.search(cond) and "==" not in cond):
                 memo = (1e-3, ["built once"])
             elif re.fullmatch(r"return\b[^;]*;", stmt) and "TryGetValue" in cond:
@@ -1102,8 +1265,11 @@ class Analyzer:
             if nm and re.search(r"(?<![\w\.])" + re.escape(nm.group(1).split(".")[-1]) + r"\s*(=(?!=)|\?\?=)", stmt) and not stmt.startswith("return"):
                 memo = (1e-3, ["built once"])
             if re.match(r"\s*!\s*[\w\.]+\s*\.\s*TryGetValue\s*\(", cond) and not stmt.startswith("return") and not stmt.startswith("continue"):
-                # if (!kept.TryGetValue(key, out v)) kept[key] = v = Work(): the work runs on a miss only.
-                gates.append((k, then_end, 1 / 30, ["cached"]))
+                # if (!kept.TryGetValue(key, out v)) kept[key] = v = Work(): the work runs on a miss only. A memo kept to a
+                # size (if (kept.Count > 48) kept.Clear();) is keyed by what it was worked out for, not by the clock: it
+                # misses when those change.
+                capped = re.search(r"\.\s*Count\s*>=?\s*\w+\s*\)\s*\{?\s*[\w\.]+\s*\.\s*Clear\s*\(", stmt)
+                gates.append((k, then_end, 1e-4 if capped else 1 / 30, ["built once per key" if capped else "cached"]))
                 continue
             fm = re.fullmatch(r"\s*!\s*([\w\.]+)\s*", cond)
             if fm and re.search(r"(?<![\w\.])" + re.escape(fm.group(1).split(".")[-1]) + r"\s*=\s*true\b", stmt):
@@ -1128,6 +1294,8 @@ class Analyzer:
                     gates.append((then_end + 1, blk_end, f, notes))
             else:
                 f, notes = gate_factor(cond, False, self.consts)
+                if f >= 1.0:
+                    f, notes = self.change_gate(m, cond, stmt)
                 if f < 1.0:
                     gates.append((k, then_end, f, notes))
         # A switch statement runs one of its sections (a page of a window, a kind of event): each gets its share.
@@ -1173,6 +1341,67 @@ class Analyzer:
             gates.append((k, statement_end(code, k, e), 1e-3, ["built once"]))
         # A call guarded by "&&" in an expression: a ? b : c and cond && Call() are left alone.
         return loops, gates
+
+    def change_gate(self, m, cond, stmt):
+        """(factor, notes) for "if (cond) stmt" that runs on a change only: a queue drained inside (if (sweeps.Count > 0)
+        { ... sweeps.Clear(); }), or a test of what was drawn or worked out last against what is there now, where the
+        guarded code (or the method it calls) keeps the new one (if (s != drawn || stamp != labelsStamp) Prepare(s);)."""
+        qm = re.fullmatch(r"\s*([\w\.]+)\s*\.\s*Count\s*(>|!=)\s*0\s*", cond)
+        if qm:
+            q = re.escape(qm.group(1).split(".")[-1])
+            if re.search(r"\b" + q + r"\s*\.\s*(Clear|Dequeue|RemoveAt|RemoveAll)\s*\(", stmt):
+                return 1e-2, ["only when something is queued"]
+        parts = [p.strip().strip("()").strip() for p in cond.split("||")]
+        if not parts or "&&" in cond:
+            return 1.0, []
+        names = set()
+        for p in parts:
+            pm = re.fullmatch(r"([\w\.]+)\s*!=\s*([\w\.]+)", p)
+            if not pm:
+                return 1.0, []
+            names.update(x.split(".")[-1] for x in pm.groups())
+        if not names:
+            return 1.0, []
+        rx = re.compile(r"(?<![\w\.])(?:this\.)?(" + "|".join(re.escape(n) for n in names) + r")\s*=(?!=)")
+        if rx.search(stmt):
+            return 1 / 30, ["on a change"]
+        cm = re.match(r"\s*\{?\s*([A-Za-z_]\w*)\s*\(", stmt)
+        if cm:
+            for t in self.methods_in(m.cls, cm.group(1), False):
+                if rx.search(self.units[t.file].code[t.body_start:t.end]):
+                    return 1 / 30, ["on a change"]
+        return 1.0, []
+
+    @staticmethod
+    def once_after(code, cond, then_end, e):
+        """For "if (cond) return;": "built once" or "when asked" when the next statement sets a name the test reads
+        (a version stamp, a flag set once, a request flag cleared), else None. Tests on the clock are left to the due-time
+        rule (if (now < nextDue) return; nextDue = ...: it runs when due, not once)."""
+        if re.search(r"(?i)\b(now|ticks?|TicksGame|tick\w*|frame\w*|Time\.\w+|realtime\w*)\b", cond):
+            return None
+        k = then_end + 1
+        while k < e and code[k].isspace():
+            k += 1
+        names = set(re.findall(r"(?<![\w\.])(?:\w+\.)*(\w+)\b", cond))
+        nm = re.match(r"([A-Za-z_][\w\.]*)\s*(=|\+\+|\+=)(?!=)\s*([^;]*);", code[k:k + 200])
+        if not nm or nm.group(1).split(".")[-1] not in names:
+            # if (Current.Game == game) return; ...; game = Current.Game;: a stamp set at the end of what it guards. Only
+            # for a test of one name (a flag, or a stamp against what it stands for).
+            one = re.fullmatch(r"\s*(!?)\s*([\w\.]+)\s*", cond) or re.fullmatch(r"\s*[\w\.]+\s*(==|>=)\s*[\w\.]+\s*", cond)
+            if not one:
+                return None
+            end = Analyzer.enclosing_block_end(code, then_end + 1, then_end + 1, e)
+            rest = code[then_end + 1:end]
+            for n in names:
+                am = re.search(r"(?<![\w\.])(?:this\.)?" + re.escape(n) + r"\s*=(?!=)\s*([^;]*);", rest)
+                if am:
+                    if re.fullmatch(r"\s*!\s*[\w\.]+\s*", cond) and am.group(1).strip() == "false":
+                        return "when asked"
+                    return "built once"
+            return None
+        if re.fullmatch(r"\s*!\s*[\w\.]+\s*", cond) and nm.group(3).strip() == "false":
+            return "when asked"
+        return "built once"
 
     @staticmethod
     def enclosing_block_end(code, pos, b, e):
@@ -1247,7 +1476,13 @@ class Analyzer:
             if not recv.strip() and name in locals_:
                 continue
             # a method declared inside (a local function) is part of this one
-            targets = [x for x in self.resolve_call(m, recv, name, env) if x is not m]
+            p0 = m.body_start + cm.end() - 1
+            q0 = match_close(code, p0, "(", ")")
+            inner = code[p0 + 1:q0]
+            for _ in range(4):
+                inner = re.sub(r"\([^()]*\)|\{[^{}]*\}|\[[^\[\]]*\]|<[\w\s,\.<>\[\]]*>", "()", inner)
+            nargs = 0 if not inner.strip() else inner.count(",") + 1
+            targets = [x for x in self.resolve_call(m, recv, name, env, nargs) if x is not m]
             if not targets:
                 continue
             f, what, g, notes = self.factor_at(pos, loops, gates)
@@ -1406,6 +1641,19 @@ def find_patches(units, methods):
             if cm:
                 member = am.group(2) or am.group(3) or (".ctor" if am.group(4) == "Constructor" else am.group(4))
                 targets[cm.group(1)] = f"{am.group(1)}.{member}"
+        # [HarmonyPatch] with TargetMethod()/TargetMethods(): the first AccessTools lookup in the class names the target
+        # (a mod's type found by name reads as "*", so "*.CompTick" or "*.Draw" stands for it).
+        for am in re.finditer(r"\[HarmonyPatch\]\s*(?:\[[^\]]*\]\s*)*(?:public|internal)?\s*(?:static\s+)?class\s+(\w+)", u.text):
+            nxt = re.search(r"\[HarmonyPatch\b", u.text[am.end():])
+            body = u.text[am.end():am.end() + (nxt.start() if nxt else len(u.text))]
+            if "TargetMethod" not in body:
+                continue
+            for lm in re.finditer(r"AccessTools\.(?:Method|DeclaredMethod|PropertyGetter|PropertySetter)\(\s*(?:typeof\((\w+)\)|[^,()]+(?:\([^()]*\))?)\s*,\s*(?:\"(\w+)\"|nameof\(\s*(?:\w+\.)*(\w+)\s*\))", body):
+                line = body[body.rfind("\n", 0, lm.start()) + 1:lm.start()]
+                if "readonly" in line:
+                    continue  # a helper the patch keeps (a getter it calls), not what it patches
+                targets.setdefault(am.group(1), f"{lm.group(1) or '*'}.{lm.group(2) or lm.group(3)}")
+                break
     # The Needs tab's transpiler swaps the game's tooltip calls for its own.
     targets.setdefault("Patch_NeedsTabMoodHints", "NeedsCardUtility.DrawThoughtGroup")
     return targets
@@ -1414,6 +1662,9 @@ def find_patches(units, methods):
 def harmony_freq(target):
     if target in HARMONY_FREQ:
         return HARMONY_FREQ[target]
+    star = "*." + target.split(".")[-1]
+    if star in HARMONY_FREQ:
+        return HARMONY_FREQ[star]
     return HARMONY_DEFAULT
 
 
@@ -1433,7 +1684,7 @@ def collect_rows(an, units, methods):
             continue
         if m.name in ROOTS and not m.override:
             continue
-        if m.name in ("Tick",) and not any(re.match(r"ScenPart|ThingComp$|Building|Thing$|ThingWithComps$|Comp", b) for b in an.base_chain(m.cls)):
+        if m.name in ("Tick", "TickRare") and not any(re.match(r"ScenPart|ThingComp$|Building|Thing$|ThingWithComps$|Comp", b) for b in an.base_chain(m.cls)):
             continue
         freq, what, kind = spec
         if kind == "tick":
@@ -1543,6 +1794,11 @@ def cat_summary(cats, top=4):
     return ", ".join(f"{c} {100 * v / total:.0f}%" for c, v in items)
 
 
+KEPT_START = "<!-- kept: written by hand, kept as it is by each run -->"
+KEPT_END = "<!-- /kept -->"
+KEPT_ROWS = 80
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=os.path.join(ROOT, "docs", "perf-audit.md"))
@@ -1552,7 +1808,10 @@ def main():
     ap.add_argument("--top", type=int, default=40)
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--src", default=SRC, help="the source folder to read (default: Source/ColonyCouncil)")
+    ap.add_argument("--kept", default=None, help="where the top numbers are kept for the next run's \"before\" (default: beside --out, .json)")
     args = ap.parse_args()
+    if args.kept is None:
+        args.kept = os.path.splitext(args.out)[0] + ".json"
 
     units = []
     for dirpath, _, files in os.walk(args.src):
@@ -1608,6 +1867,10 @@ def main():
     before = None
     if args.compare and os.path.exists(args.compare):
         before = json.load(open(args.compare))
+    elif args.compare is None and os.path.exists(args.kept):
+        # The last run's kept numbers (docs/perf-audit.json): each run shows what changed since the one before.
+        before = json.load(open(args.kept))
+        args.compare_label = before.get("label") or "the last run (its numbers kept in " + os.path.relpath(args.kept, ROOT).replace(os.sep, "/") + ")"
     bmap = {b["name"]: b for b in before["rows"]} if before else {}
     hmap = {b["method"]: b for b in before["methods"]} if before else {}
 
@@ -1619,6 +1882,13 @@ def main():
     L = []
     L.append("# Performance audit (static)")
     L.append("")
+    # What a review wrote by hand between the markers is kept as it is, under the title (each run writes the rest).
+    if os.path.exists(args.out):
+        old_text = open(args.out, encoding="utf-8").read()
+        a, b = old_text.find(KEPT_START), old_text.find(KEPT_END)
+        if 0 <= a < b:
+            L.append(old_text[a:b + len(KEPT_END)])
+            L.append("")
     L.append("Written by `Tools/perf_audit.py` (run `python3 Tools/perf_audit.py` from the repository root; `--json` saves the")
     L.append("numbers, `--compare` adds an earlier run's). It reads the mod's C# without the game: it finds every entry point the")
     L.append("game calls on a clock or often, follows the calls into Rimfolk's own code, and weighs what runs inside loops. The")
@@ -1723,6 +1993,14 @@ def main():
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(text)
+    # The top numbers, kept for the next run's "before" (small enough to keep with the page).
+    kept = dict(label="the last run (" + os.path.relpath(args.out, ROOT).replace(os.sep, "/") + ", its numbers kept beside it)", total=total_cost,
+                kinds=dict(by_kind), rows=[dict(name=x["name"], where=x["where"], freq=x["freq"], work=round(x["work"], 2), cost=round(x["cost"]),
+                                                 cats={c: round(v, 2) for c, v in x["cats"].items() if v >= 0.01}) for x in out_rows[:KEPT_ROWS]],
+                methods=[dict(method=f"{m.cls}.{m.name}", where=f"{m.file}:{m.line}", cost=c) for m, c, _ in hot[:KEPT_ROWS]])
+    with open(args.kept, "w", encoding="utf-8") as f:
+        json.dump(kept, f, indent=0)
+        f.write("\n")
     if args.json:
         data = dict(total=total_cost, kinds=dict(by_kind),
                     rows=[dict(name=x["name"], where=x["where"], freq=x["freq"], work=x["work"], cost=x["cost"], cats=x["cats"]) for x in out_rows],

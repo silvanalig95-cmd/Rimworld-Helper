@@ -12,9 +12,10 @@ namespace ColonyCouncil
     /// CLAUDE.md): the storyteller's events and the dangers on the map, the answers' play-outs (a pyre, a fire laid, a stash
     /// burned, a likeness smashed), the peoples' events and their work, the old powers' knocking under the ground, and the
     /// founder's grave. Each call answers whether it showed anything, and the caller shows the game's own effect when it
-    /// didn't (without Quiet Wonders, with its setting off, or out of view), as before; where nothing showed before, nothing
-    /// shows without it. Only on the map being looked at, within the camera's view, a handful at a time, once a moment or on
-    /// the caller's own interval. No words, nothing of the gods. The creatures' part is <see cref="QWSweepCreatures"/>, the
+    /// didn't (without Quiet Wonders or with its setting off), as before; where nothing showed before, nothing shows without
+    /// it. Only on the map being looked at, within the camera's view, a handful at a time, once a moment or on the caller's
+    /// own interval; out of the view nothing is made, and the call answers true so the caller's own isn't made there either
+    /// (<see cref="Unseen"/>). No words, nothing of the gods. The creatures' part is <see cref="QWSweepCreatures"/>, the
     /// pure part <see cref="QWSweepMath"/>.
     /// </summary>
     public static class QWSweep
@@ -58,6 +59,13 @@ namespace ColonyCouncil
 
         internal static bool InView(Map map, IntVec3 cell) => cell.IsValid && InView(map, cell.ToVector3Shifted());
 
+        /// <summary>
+        /// What a helper here answers for a point out of the camera's view: with Quiet Wonders on and the map the one looked
+        /// at, true, though nothing was made: nobody would see it, so the caller's own effect (the game's dust puff, its
+        /// sparks) isn't made there either. Otherwise false, as before: the caller's own effect.
+        /// </summary>
+        internal static bool Unseen(Map map) => QuietWondersFx.On && map != null && map == Find.CurrentMap;
+
         private static Vector3 Flat(Vector3 v)
         {
             v.y = 0f;
@@ -98,7 +106,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Dust(Map map, IntVec3 cell, float size)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             var at = Flat(cell.ToVector3Shifted());
             var tint = Sandy(map, cell) ? Sand : Earth;
             float scale = Mathf.Clamp(size, 0.5f, 1.6f);
@@ -111,7 +119,7 @@ namespace ColonyCouncil
         /// <summary>Dust kicked up at the feet (a spar, a drill, a beast put through its paces, one snapping as it circles). False when nothing was shown.</summary>
         public static bool Kick(Map map, IntVec3 cell, float size)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             var at = Flat(cell.ToVector3Shifted());
             var tint = Sandy(map, cell) ? Sand : Earth;
             float scale = Mathf.Clamp(size * 1.4f, 0.6f, 1.8f);
@@ -130,7 +138,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Soil(Map map, IntVec3 cell, float size, int clods = 1)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             bool shown = QWLand.Crumbs(map, cell, clods);
             if (size >= 0.7f) shown |= QuietWondersFx.Show(map, QWSweepMath.Dust, Flat(cell.ToVector3Shifted()) + Jitter(0.2f), Earth, Mathf.Clamp(size * 0.7f, 0.5f, 1f));
             return shown;
@@ -142,7 +150,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Heave(Map map, IntVec3 cell, float size)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             bool shown = QWLand.Crumbs(map, cell, Mathf.Clamp(Mathf.RoundToInt(2f * size), 1, 5));
             var at = Flat(cell.ToVector3Shifted());
             for (int i = 0, n = size >= 1.5f ? 3 : 2; i < n; i++)
@@ -160,7 +168,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Stone(Map map, IntVec3 cell, ThingDef rock, int chips, float dust)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             return QWLand.RockFall(map, cell, rock, chips, dust);
         }
 
@@ -178,7 +186,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Trickle(Map map, IntVec3 cell, ThingDef rock, bool sound = false)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             var at = Flat(cell.ToVector3Shifted());
             var tone = rock != null ? QWLand.RockColour(rock) : Plaster;
             bool shown = false;
@@ -196,7 +204,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Wreck(Map map, IntVec3 cell, ThingDef stuff, float size)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             var tone = stuff?.stuffProps != null ? stuff.stuffProps.color : new Color(QWLandMath.StoneR, QWLandMath.StoneG, QWLandMath.StoneB);
             return Chips(map, Flat(cell.ToVector3Shifted()), tone, Mathf.Clamp(Mathf.RoundToInt(3f * size), 2, 5)) | Dust(map, cell, size);
         }
@@ -221,7 +229,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Set(Map map, IntVec3 cell, float size)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             var at = Flat(cell.ToVector3Shifted());
             var tint = Sandy(map, cell) ? Sand : Earth;
             bool shown = false;
@@ -245,7 +253,7 @@ namespace ColonyCouncil
         /// <summary>Cutting at burnt wood: ash dust and a chip of charred wood. False when nothing was shown.</summary>
         public static bool CharredCut(Map map, IntVec3 cell, float size)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             var at = Flat(cell.ToVector3Shifted());
             bool shown = QuietWondersFx.Show(map, QWSweepMath.Dust, at + Jitter(0.25f), AshDust, Mathf.Clamp(size, 0.5f, 1.2f));
             if (Rand.Chance(0.6f)) shown |= Chips(map, at, Charred, 1);
@@ -255,7 +263,7 @@ namespace ColonyCouncil
         /// <summary>Ash scattered on the ice at a cell: grey flecks dropping and a little grey dust. False when nothing was shown.</summary>
         public static bool AshStrewn(Map map, IntVec3 cell)
         {
-            if (!InView(map, cell)) return false;
+            if (!InView(map, cell)) return Unseen(map);
             var at = Flat(cell.ToVector3Shifted());
             bool shown = QuietWondersFx.ShowWith(map, QWSweepMath.Crumb, at + Jitter(0.4f), QWSweepMath.Trickle, Shade(AshFleck));
             if (Rand.Chance(0.5f)) shown |= QuietWondersFx.Show(map, QWSweepMath.Dust, at + Jitter(0.3f), AshDust, 0.6f);
@@ -270,6 +278,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Burn(Map map, Vector3 at, float size, int embers)
         {
+            // Out of view, false as before: the game's smoke in its place lingers long enough to be seen by whoever looks there next.
             if (!InView(map, at)) return false;
             at = Flat(at);
             bool shown = false;
@@ -284,7 +293,7 @@ namespace ColonyCouncil
         /// <summary>Embers going up off a fire. False when nothing was shown.</summary>
         public static bool Embers(Map map, Vector3 at, int count)
         {
-            if (!InView(map, at)) return false;
+            if (!InView(map, at)) return Unseen(map);
             at = Flat(at);
             bool shown = false;
             for (int i = 0; i < count; i++)
@@ -295,6 +304,7 @@ namespace ColonyCouncil
         /// <summary>Smoke rising (a smoulder in the dry grass, a pyre burning), and now and then an ember. False when nothing was shown.</summary>
         public static bool Smoke(Map map, Vector3 at, float size)
         {
+            // Out of view, false as before: the game's smoke in its place lingers long enough to be seen by whoever looks there next.
             if (!InView(map, at)) return false;
             at = Flat(at);
             if (!QuietWondersFx.Show(map, QWSweepMath.Smoke, at + Jitter(0.2f), SmokeGrey, Mathf.Clamp(size, 0.7f, 1.6f))) return false;
@@ -305,7 +315,7 @@ namespace ColonyCouncil
         /// <summary>A light struck or a fire coaxed alight: a spark and an ember. False when nothing was shown.</summary>
         public static bool Kindle(Map map, Vector3 at)
         {
-            if (!InView(map, at)) return false;
+            if (!InView(map, at)) return Unseen(map);
             at = Flat(at);
             return QuietWondersFx.Show(map, QWSweepMath.Spark, at + Jitter(0.15f)) | Embers(map, at, 1);
         }
@@ -318,7 +328,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Sparks(Map map, Vector3 at, int count = QWSweepMath.SparksWork)
         {
-            if (!InView(map, at)) return false;
+            if (!InView(map, at)) return Unseen(map);
             at = Flat(at);
             bool shown = false;
             for (int i = 0; i < count; i++) shown |= QuietWondersFx.Show(map, QWSweepMath.Spark, at + Jitter(0.25f));
@@ -351,7 +361,7 @@ namespace ColonyCouncil
         }
 
         /// <summary>A lantern carried through the dark: Quiet Wonders' soft light, as a torch's (QWPeople.Candle). False when nothing was shown.</summary>
-        public static bool LanternLight(Map map, Vector3 at) => InView(map, at) && QWPeople.Candle(map, at, Lantern, true);
+        public static bool LanternLight(Map map, Vector3 at) => InView(map, at) ? QWPeople.Candle(map, at, Lantern, true) : Unseen(map);
 
         // ================= Water =================
 
@@ -361,7 +371,7 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Splash(Map map, Vector3 at, float size)
         {
-            if (!InView(map, at)) return false;
+            if (!InView(map, at)) return Unseen(map);
             at = Flat(at);
             var splash = QWLandMath.Made[QWLandMath.PondSplash];
             bool shown = false;
@@ -375,7 +385,7 @@ namespace ColonyCouncil
         /// <summary>A hull let down into the water: splashes all round it and rings on the water. False when nothing was shown.</summary>
         public static bool Launch(Map map, IntVec3 at)
         {
-            if (!InView(map, at)) return false;
+            if (!InView(map, at)) return Unseen(map);
             var mid = Flat(at.ToVector3Shifted());
             var splash = QWLandMath.Made[QWLandMath.PondSplash];
             bool shown = false;
@@ -394,7 +404,7 @@ namespace ColonyCouncil
         /// <summary>Snow thrown down off a roof by a shovel: a few puffs of it falling away. False when nothing was shown.</summary>
         public static bool SnowThrown(Map map, Vector3 at)
         {
-            if (!InView(map, at)) return false;
+            if (!InView(map, at)) return Unseen(map);
             at = Flat(at);
             bool shown = false;
             for (int i = 0; i < 2; i++)
@@ -432,7 +442,7 @@ namespace ColonyCouncil
         /// <summary>A tree coming down: its leaves (none off a bare one), dust and earth torn up at its foot. False when nothing was shown.</summary>
         public static bool Felled(Map map, IntVec3 at, Plant tree)
         {
-            if (!InView(map, at)) return false;
+            if (!InView(map, at)) return Unseen(map);
             bool shown = Heave(map, at, 1.5f);
             if (!Bare(tree)) shown |= Leaves(map, Flat(at.ToVector3Shifted()), QWSweepMath.LeavesFelled, 1.4f, Autumn(map)) > 0;
             return shown;
@@ -441,7 +451,8 @@ namespace ColonyCouncil
         /// <summary>A tree leaning in the wind: a leaf or two shaken off its crown (none off a bare one). False when nothing was shown.</summary>
         public static bool Shaken(Map map, Plant tree)
         {
-            if (tree == null || !tree.Spawned || Bare(tree) || !InView(map, tree.Position)) return false;
+            if (tree == null || !tree.Spawned || Bare(tree)) return false;
+            if (!InView(map, tree.Position)) return Unseen(map);
             return Leaves(map, Flat(tree.DrawPos) + new Vector3(0f, 0f, 0.4f), QWSweepMath.LeavesShaken, 0.8f, Autumn(map)) > 0;
         }
 

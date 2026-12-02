@@ -1,5 +1,168 @@
 # Performance audit (static)
 
+<!-- kept: written by hand, kept as it is by each run -->
+## The review of 2 December 2026 (RPF)
+
+The player runs about 300 mods and long games; Rimfolk has grown a lot since the last audit of 15 November (the living land,
+Quiet Wonders' effects everywhere, the gods' will, PokéWorld's picks, Dynamic Atmosphere's indoor sky, content rounds 8 and 9).
+This review re-ran the audit, taught it what it missed, read the top entry points and every patch on a hot game method, and
+fixed the waste it could prove. This part is kept as it is by every run; everything after it (from "Written by") is written
+by `Tools/perf_audit.py` each time. A profiler in a real save has the last word.
+
+### The numbers
+
+| Run | Entry points | Units an hour |
+|---|---|---|
+| 15 November: the old script on the code of then (this page's old top 40) | 309 | 7,736,072,553 |
+| 2 December: the old script on today's code, before it was taught | 1,495 | 366,892,808,038 |
+| 2 December: the taught script, today's code before the fixes ("Before" below) | 1,546 | 1,709,997,879 |
+| 2 December: the taught script, after the fixes | 1,545 | 1,699,346,250 |
+
+The old script read 367 billion units mostly from gates it didn't know, not from new waste: `if (slice < 0 || !Harm.On) return;`
+counted as no gate (so the harm book's hourly part ran 2,500 times an hour), a one-time migration (`if (versesFrom >= 1)
+return; versesFrom = 1;`) as every call, a version stamp (`if (loadedVersion == Folder.Version) return;`) as every frame, a
+queue drained on a tick (`if (sweeps.Count > 0) { ...; sweeps.Clear(); }`) as every tick, a calculation redone only when a
+knob was turned as every frame, and calls resolved by name to an unrelated method of the same name (a weapon's
+`Special(...)` read as the climate's). Its top 10 then: FramedWindow.DoWindowContents 253,548,779,025; Window_DefensePlanner
+84,685,455,412; RimfolkTabWindow 19,566,136,982; ITab_Pawn_Story 2,082,402,607; Window_Search 1,909,984,267; the harm book
+into HarmFour.Hourly 1,821,419,102; ITab_Pawn_Culture 964,537,174; DefenseOverlay.MapComponentUpdate 655,222,541; the region
+book's hour 375,163,531; the haul book's sweep 126,762,358.
+
+The 15 November top 10, for the record: AilmentTracker.Slice 4,234,608,766; MainTabWindow_Council 3,413,509,400;
+PlayOutTracker.Step 57,189,755; Dialog_Camp 12,199,607; Window_FloorPicker 3,900,612; Window_DefensePlanner 3,310,463;
+Window_RoomPlanner 1,577,385; Patch_AilmentDiet 1,527,066; MainTabWindow_Rooms 1,331,270; DefenseOverlay.MapComponentOnGUI
+1,040,084.
+
+Before and after the fixes, with the taught script (top 10; per-frame entries cost only while their window is open):
+
+| # | Before | Units an hour | After | Units an hour |
+|---|---|---|---|---|
+| 1 | FramedWindow.DoWindowContents | 283,686,100 | FramedWindow.DoWindowContents | 274,372,203 |
+| 2 | Window_DefensePlanner.DoWindowContents | 257,546,536 | Window_DefensePlanner.DoWindowContents | 257,546,536 |
+| 3 | Patch_DeepStorageContentsRating.Postfix | 116,888,582 | Patch_DeepStorageContentsRating.Postfix | 116,888,582 |
+| 4 | RimfolkTabWindow.DoWindowContents | 113,985,712 | RimfolkTabWindow.DoWindowContents | 113,985,712 |
+| 5 | Patch_ShelfReserveFetch.Postfix | 108,886,924 | Patch_ShelfReserveFetch.Postfix | 108,886,924 |
+| 6 | Patch_ApparelGearRow.Postfix | 86,852,997 | Patch_ApparelGearRow.Postfix | 86,803,017 |
+| 7 | Patch_ApparelNiceInventoryRow.Postfix | 57,871,454 | Patch_ApparelNiceInventoryRow.Postfix | 57,871,454 |
+| 8 | Patch_ApparelNiceInventoryCell.Postfix | 57,871,454 | Patch_ApparelNiceInventoryCell.Postfix | 57,871,454 |
+| 9 | Patch_ApparelNiceInventorySlot.Postfix | 57,871,454 | Patch_ApparelNiceInventorySlot.Postfix | 57,871,454 |
+| 10 | PlayOutTracker.GameComponentTick → PlayOutTracker.Step | 54,592,931 | PlayOutTracker.GameComponentTick → PlayOutTracker.Step | 54,592,921 |
+
+What the fixes changed, one run of each (the audit's units; the work an entry point does each time it is called):
+
+| What | Before | After |
+|---|---|---|
+| Dialog_Camp.DoFramedContents (each GUI event while a camp is talked to) | 125,623 | 2,720 |
+| DefenseOverlay.MapComponentOnGUI (each GUI event with the defense overlay on) | 624 | 3.8 |
+| QuietWondersFx.Scatter (a few effects round a point) | 36.8 | 8.0 |
+| QuietWondersFx.ShowWith (one effect) | 3.0 | 0.6 |
+| QWLand.Raw (one of the land's effects) | 4.0 | 2.6 |
+| QWSweep.Dust (a puff where something is worked) | 9.8 | 4.0 |
+| GuestCheck.Size (Hospitality's guest tab, each GUI event) | 2.0 | 0 |
+| BaseOverlay.Draw (each frame with the base overlay on) | 185 | 174, and no new highlights, lists or keys each frame |
+
+### What the audit was taught (Tools/perf_audit.py)
+
+- Gates it now reads: `||` with a gate kept in a variable (`if (slice < 0 || !On) return;`); `Sched.Mod(now, P) != K` and
+  `Sched.Mod(now, P) >= R` (the first stretch of each period); a one-time pass or a version stamp set after its test (`if
+  (seen == Version) return; ...; seen = Version;`); a request flag cleared (`if (!refreshSoon) return; refreshSoon = false;`);
+  a queue drained where it is tested; a test of what was drawn last against what is there now whose code keeps the new one
+  (`if (s != drawn || stamp != labelsStamp) Prepare(s);`, looked up into `Prepare`); a control just changed (`before !=
+  x || turned`) and a `clicked` flag; a keyed memo kept to a size (`if (kept.Count > 48) kept.Clear();`: once per key); a
+  kept entry handed on in a loop (`if (kept.TryGetValue(k, out h) && fresh) { Use(h); continue; }`); an age test either way
+  (`now - x.tick < K`, `now - adviceTick >= TicksPerHour`) and `Fresh.Holds`; `% Period()` with a period of its own; the
+  camera's view (`OnScreen`, `InView`, `CurrentViewRect`) as a fifth; arcs advancing or fizzling as events.
+- Calls resolved by name alone now need the same number of arguments (and overloads and a subclass's method of the same
+  name are narrowed the same way).
+- Two new kinds of work: effects made on the map (Quiet Wonders' calls, `FleckMaker`, `MoteMaker`, sounds, effecters) and
+  reflection (a lookup by name, a reflected call such as `getter.Invoke(obj, null)` or `method.Invoke(null, new object[] {...})`,
+  a field read through it).
+- New entry points: rare and long ticks, the AI's conditions (`Satisfied`) and work givers (`HasJobOnThing`, `JobOnThing`,
+  `HasJobOnCell`, `ShouldSkip`, `GetPriority`), a selected thing's gizmos and inspect string, a stat's explanation.
+- Harmony: patches found through `TargetMethod()` (the first lookup that isn't a helper kept in a field; a mod's type found
+  by name reads as `*`), and how often the game calls about 150 hot methods the mod patches (per pawn per tick: the health
+  tick, the job driver's tick, the rotation, footprints; per pawn drawn per frame: `PawnRenderer.GetDrawParms`, the render
+  tree; the gear tab's rows, the trade rows, the main buttons, every GUI pass; job searches, work givers, hauling, reach and
+  doors; power, glowers, plant growth); before, each counted as a game event, twice an hour.
+- The page keeps this part between its markers, and the top 80 entry points and methods are kept in `docs/perf-audit.json`
+  for the next run's "Before" column (by default; `--compare` names another).
+
+### What was changed (behaviour kept; nothing of the game's rules or saves)
+
+1. Quiet Wonders' brief effects are not made out of the camera's view (`QuietWondersFx.ShowWith` and `QWLand.Raw`, through
+   `QuietWondersFx.OnScreen`: the map looked at, the view widened by six cells, the world map shown counts as out of view).
+   Brief: over within three seconds, its rise, life and rest together (`QuietWondersFxMath.Brief`; 18 of its 42 effects:
+   the work's dust, sparks, embers, glints, splashes, steam and glows); a lasting one (the mist lies twelve to twenty
+   seconds, smoke, a vapour, wisps, memory lights, birds, butterflies) is made wherever it is, as before, so whoever jumps
+   to an event sees what its words say. A brief effect out of view answers true, as if shown, so the caller's own effect
+   (the game's dust puff, sparks) isn't made there either; without Quiet Wonders, with its setting off or on another map
+   it answers false as before and the caller's own effect shows as it always did. The edits to the shared files:
+   `QuietWondersFx.cs` (the check after the existing map check; the direct call below) and `QuietWondersFxMath.cs` (lines
+   appended only: `ViewMargin`, the pure `InView`, `BriefSeconds` and `Brief`).
+2. Quiet Wonders' spawn is called directly (a delegate made once) when it returns nothing, instead of a reflected call with
+   an array of twelve boxed arguments for every effect; the reflected call stays for a version whose spawn returns
+   something. The same in `QWLand.Raw`.
+3. The sweep's helpers (`QWSweep`, `QWSweepCreatures`) answer `Unseen(map)` for a point out of view: true with Quiet Wonders
+   on and the map the one looked at (nothing made, by them or by the caller), false otherwise as before. Before, an
+   unseen point answered false and every caller then made the game's own effect off screen. The smoke and the burning
+   keep answering false out of view: the game's smoke in their place lingers long enough to be seen, and is still made.
+4. The gear tab's colonist for each row (`ITab_Pawn_Gear.SelPawnForGear`), Hospitality's guest tab's pawn (`ITab.SelPawn`)
+   and the inspect pane's top (`PaneTopY`) are read through direct calls made once (`Lean/GameGetters.cs`), not a reflected
+   call per row per frame (the weapon and apparel ratings and suggestions on the gear tab, the guest checklist).
+5. The camp's dialog works out its asks' rows (their words, tooltip and why one can't be asked) and the silver at hand once
+   a real second and at once after a click in it, not on every GUI event; the game is paused while a camp is talked to, and
+   an ask clicked is checked again as it is made (`Camp.DoAsk`).
+6. The defense overlay works out the selected line's name over its gate when the line, the lines or the survey change, not
+   on every GUI event (it went through every line's name to number those with the same one).
+7. The base overlay hands on the highlight it made for each finding while the review's list is the same and the finding is
+   drawn the same way, instead of a new highlight with its cells copied and its key joined each frame; they are let go when
+   the overlay is hidden, the list is worked out again or the map changes. The map's highlights come back in a kept list (no
+   iterator made three times a frame).
+
+### What the top entries are (read, not changed)
+
+- FramedWindow.DoWindowContents is the mean over Rimfolk's 44 framed windows. Its largest part, the room-rearranging
+  window, works its arrangement out only when a knob or the "move stocked" switch changes (the audit now reads it so); the
+  rest is the camp's dialog (fixed above) and the pages drawn in a window.
+- Window_DefensePlanner.DoWindowContents: the planner's layouts are built once for each choice of numbers and kept (48 at
+  most), so the cost the audit spreads over every frame is a click's; its own frame is about 70 fixed lines translated
+  (dictionary lookups), which the game's own windows also do.
+- Patch_DeepStorageContentsRating, Patch_ApparelGearRow, the Nice Inventory rows: one badge a row while the tab is open;
+  the rating is kept for each weapon and piece of apparel (by kind, or by the thing for an hour of game time), so the audit's
+  figure is mostly the first rating spread over frames.
+- Patch_ShelfReserveFetch, Patch_ShelfReserveCell, Patch_ShelfReserveAccepts: they return at once unless the colony has a
+  shelf with reserved slots; with one, each shelf's state is kept for 120 ticks.
+- PlayOutTracker.Step, the region book's hour, the camps' raids, the arcs' hour, the peoples' magic, the journeys: their
+  heavy parts (the herd walked home, a keepsake carried, the dropped cell beside a shrine, the exit of a journey) run when
+  something happens, which the audit can only guess at; no waste was found in them.
+
+### Noted for the other reviews (not changed here)
+
+- RAS (ailments and setbacks): the old top entry, AilmentTracker.Slice (4,234,608,766 units an hour on 15 November), now
+  reads 4,111,028 (a tenth of the colony each 250 ticks, each colonist once an hour). What is left in it is
+  AilmentTracker.Hour (Ailments/AilmentTracker.cs:271): for each counted cause with enough hours it builds a string key
+  (`def.defName + "|" + (int)c.trigger`) to see whether it rolled today; an int key (the def's index and the trigger) would
+  do without the strings. StatPart_Frailty.TransformValue translates nothing (its words are only built for the explanation);
+  the audit's figure for it is the explanation's. SetbackTracker.Refresh (every 60 ticks, 6,181 units a run by the audit's
+  reckoning) translates a caravan's trouble (Setbacks/SetbackTracker.cs:427) on every refresh while it lasts, for each
+  colonist in the caravan; only in a caravan in trouble, so nothing to change unless a profile says otherwise.
+- RSB (saints, old powers, beasts): Patch_SaintGizmo.Postfix (Gods/Saints/SaintsPatches.cs:198, every frame while a statue
+  is selected) has `SaintsPlaces.GizmoFor` ask `Choices()` (Gods/Saints/SaintsPlaces.cs:206: the saints that can be raised,
+  each with its words, 3,700 units) only to see whether there are none, before it looks whether the statue is raised
+  already (`if (Choices().Count == 0 && r == null)`): asking `r == null` first skips it for a raised statue, and keeping the
+  count for a second would do for the rest. OldPowers.Step and BeastBook.Rare showed nothing to change at their real pace
+  (their words are built when something ends or is found).
+
+### Not tried in the game
+
+Nothing here was seen in a game: the effects out of view (whether six cells and three seconds are enough for the gods'
+largest brief effects when the camera moves; Quiet Wonders' own spawn as a direct call), the camp's dialog after a click,
+the gear tab with Nice Inventory Tab and Hospitality's guest tab
+through the direct getters (if a game version changes those getters, they now answer nobody instead of failing on the
+first call), the base overlay left on. A profiler in a real save (Dubs Performance Analyzer) has the last word on all of
+the audit's estimates.
+<!-- /kept -->
+
 Written by `Tools/perf_audit.py` (run `python3 Tools/perf_audit.py` from the repository root; `--json` saves the
 numbers, `--compare` adds an earlier run's). It reads the mod's C# without the game: it finds every entry point the
 game calls on a clock or often, follows the calls into Rimfolk's own code, and weighs what runs inside loops. The
@@ -12,196 +175,198 @@ every 100 ticks per colonist, checks alerts every 24 frames and works out moods 
 what is in it by what it goes over (colonists 20, all pawns 120, things 400, cells 200, rooms 60, Rimfolk's defs 60,
 the game's big def lists 500 to 3,000, other lists 12). A pass gated by the tick of the hour runs once an hour, by
 the first hour of the day once a day, by `Rand.Chance(p)` p of the time. Weights (rough units, a LINQ iterator with its
-delegate is 1): LINQ; def by name; def scan; string; Translate; pawn scan; room query; lister scan; reach or path; new collection; stat — see `PATTERNS` in the script.
+delegate is 1): LINQ; def by name; def scan; string; Translate; pawn scan; room query; lister scan; reach or path; new collection; stat; effect; reflection — see `PATTERNS` in the script.
 
 Per-frame code (windows, tabs, overlays) only costs while it is on screen; it is ranked by its cost while open.
 
-Entry points found: 309. Estimated total: 7,736,072,553 units an hour.
+Entry points found: 1545. Estimated total: 1,699,346,250 units an hour (before: 1,709,997,879).
 
-| Kind | Units an hour | Share |
-|---|---|---|
-| tick | 4,294,925,783 | 56% |
-| frame | 3,438,760,378 | 44% |
-| patch | 2,071,488 | 0% |
-| mood | 177,059 | 0% |
-| job | 122,293 | 0% |
-| talk | 8,310 | 0% |
-| job tick | 3,875 | 0% |
-| stat | 1,800 | 0% |
-| alert | 1,334 | 0% |
-| event | 232 | 0% |
+"Before" is today's code before this review's fixes, read by this same script. An entry point that is gone or new shows "–".
+
+| Kind | Units an hour | Share | Before |
+|---|---|---|---|
+| frame | 717,060,228 | 42% | 727,439,172 |
+| patch | 665,635,969 | 39% | 665,746,468 |
+| tick | 296,054,910 | 17% | 296,217,095 |
+| job | 19,702,771 | 1% | 19,702,771 |
+| job tick | 298,250 | 0% | 298,250 |
+| mood | 274,836 | 0% | 274,836 |
+| stat | 171,710 | 0% | 171,710 |
+| alert | 134,144 | 0% | 134,144 |
+| event | 10,973 | 0% | 10,973 |
+| talk | 2,460 | 0% | 2,460 |
 
 ## Entry points, by estimated cost (top 40)
 
 Runs an hour × work a run = units an hour. "Work" lists the biggest kinds of work inside (inclusive of what it calls).
 
-| # | Entry point | Where | Runs an hour | Work a run | Units an hour | Work |
-|---|---|---|---|---|---|---|
-| 1 | AilmentTracker.GameComponentTick → AilmentTracker.Slice (a gate kept in a variable) | `Source/ColonyCouncil/Ailments/AilmentTracker.cs:199` | 10 | 423,460,877 | 4,234,608,766 | lister scan 98%, LINQ 1%, room query 1%, string 0% |
-| 2 | MainTabWindow_Council.DoWindowContents | `Source/ColonyCouncil/UI/MainTabWindow_Council.cs:187` | 1,666 | 2,048,925 | 3,413,509,400 | Translate 98%, lister scan 2%, LINQ 0%, string 0% |
-| 3 | PlayOutTracker.GameComponentTick → PlayOutTracker.Step (every 250 ticks) | `Source/ColonyCouncil/PlayOut/PlayOutTracker.cs:160` | 10 | 5,718,975 | 57,189,755 | reach or path 97%, room query 2%, LINQ 0%, Translate 0% |
-| 4 | Dialog_Camp.DoWindowContents | `Source/ColonyCouncil/Camps/CampUI.cs:120` | 1,666 | 7,323 | 12,199,607 | string 39%, Translate 30%, LINQ 23%, new collection 5% |
-| 5 | Window_FloorPicker.DoWindowContents | `Source/ColonyCouncil/Building/Window_FloorPicker.cs:190` | 1,666 | 2,341 | 3,900,612 | lister scan 70%, Translate 19%, LINQ 8%, new collection 2% |
-| 6 | Window_DefensePlanner.DoWindowContents | `Source/ColonyCouncil/Defense/Window_DefensePlanner.cs:90` | 1,666 | 1,987 | 3,310,463 | Translate 85%, string 8%, LINQ 6%, lister scan 1% |
-| 7 | Window_RoomPlanner.DoWindowContents | `Source/ColonyCouncil/Building/Window_RoomPlanner.cs:108` | 1,666 | 947 | 1,577,385 | Translate 49%, lister scan 31%, string 11%, LINQ 7% |
-| 8 | Patch_AilmentDiet.Postfix | `Source/ColonyCouncil/Ailments/Patch_AilmentDiet.cs:18` | 80 | 19,088 | 1,527,066 | lister scan 98%, LINQ 1%, room query 1%, string 0% |
-| 9 | MainTabWindow_Rooms.DoWindowContents | `Source/ColonyCouncil/UI/MainTabWindow_Rooms.cs:60` | 1,666 | 799 | 1,331,270 | LINQ 37%, Translate 28%, lister scan 20%, string 6% |
-| 10 | DefenseOverlay.MapComponentOnGUI | `Source/ColonyCouncil/Defense/DefenseOverlay.cs:145` | 1,666 | 624 | 1,040,084 | Translate 80%, string 13%, LINQ 7% |
-| 11 | LordJob_PlayOut.LordJobTick → LordJob_PlayOut.Serve (when due) | `Source/ColonyCouncil/PlayOut/PlayOutLord.cs:179` | 125 | 6,808 | 850,956 | reach or path 85%, LINQ 6%, Translate 4%, new collection 2% |
-| 12 | ITab_Pawn_Mood.FillTab | `Source/ColonyCouncil/Moods/ITab_Pawn_Mood.cs:57` | 1,666 | 488 | 812,842 | Translate 83%, string 17%, LINQ 0%, new collection 0% |
-| 13 | Patch_GoodTimesFade.Postfix | `Source/ColonyCouncil/Patches/Patch_GoodTimes.cs:31` | 400 | 1,228 | 491,247 | def by name 83%, string 10%, LINQ 4%, new collection 3% |
-| 14 | CouncilGameComponent.GameComponentTick → CouncilGameComponent.HourlyWishes (hourly) | `Source/ColonyCouncil/CouncilGameComponent.cs:315` | 1 | 369,592 | 369,592 | LINQ 50%, pawn scan 20%, Translate 10%, def by name 7% |
-| 15 | ITab_Pawn_Story.FillTab | `Source/ColonyCouncil/UI/ITab_Pawn_Story.cs:41` | 1,666 | 200 | 333,306 | Translate 96%, string 4%, LINQ 0%, new collection 0% |
-| 16 | Dialog_News.DoWindowContents | `Source/ColonyCouncil/UI/News.cs:404` | 1,666 | 190 | 316,748 | Translate 100%, string 0% |
-| 17 | StoriesComponent.GameComponentTick → Missions.Tick (every 250 ticks) | `Source/ColonyCouncil/Missions/Missions.cs:441` | 10 | 31,613 | 316,125 | LINQ 65%, Translate 29%, def by name 2%, string 1% |
-| 18 | VisualTouches.GameComponentTick → VisualTouches.Hourly (every 30 ticks) | `Source/ColonyCouncil/Touches/VisualTouches.cs:504` | 83.3 | 3,319 | 276,596 | room query 21%, new collection 19%, string 14%, LINQ 14% |
-| 19 | VisualTouches.GameComponentTick → WeatherTalk.Hourly (every 30 ticks) | `Source/ColonyCouncil/Immersion/WeatherTalk.cs:72` | 83.3 | 3,247 | 270,578 | room query 22%, new collection 19%, LINQ 14%, string 13% |
-| 20 | SetbackTracker.GameComponentTick → SetbackTracker.Refresh (every 60 ticks) | `Source/ColonyCouncil/Setbacks/SetbackTracker.cs:248` | 41.7 | 5,309 | 221,209 | Translate 61%, LINQ 23%, string 14%, new collection 3% |
-| 21 | DefenseOverlay.MapComponentUpdate | `Source/ColonyCouncil/Defense/DefenseOverlay.cs:71` | 833 | 249 | 207,097 | Translate 42%, LINQ 38%, new collection 13%, string 6% |
-| 22 | AilmentTracker.GameComponentTick → AilmentTracker.ProcessEnded (only when something is queued) | `Source/ColonyCouncil/Ailments/AilmentTracker.cs:1126` | 25 | 7,389 | 184,727 | LINQ 19%, def by name 19%, Translate 18%, new collection 13% |
-| 23 | Dialog_CalendarDay.DoWindowContents | `Source/ColonyCouncil/Calendar/CalendarPanel.cs:321` | 1,666 | 101 | 167,936 | Translate 63%, string 37% |
-| 24 | ArcTracker.GameComponentTick → ArcTracker.Hourly (hourly, passed along) | `Source/ColonyCouncil/Arcs/ArcTracker.cs:161` | 1 | 150,462 | 150,462 | string 30%, Translate 28%, LINQ 28%, pawn scan 6% |
-| 25 | ThoughtWorker_GroupBond.CurrentSocialStateInternal | `Source/ColonyCouncil/Social/Groups/GroupView.cs:238` | 2,375 | 59.5 | 141,421 | new collection 100% |
-| 26 | JoyGiver_Habit.TryGiveJob | `Source/ColonyCouncil/Immersion/SmallHabits.cs:348` | 120 | 932 | 111,876 | reach or path 97%, room query 2%, LINQ 1%, pawn scan 0% |
-| 27 | HeartTracker.GameComponentTick → HeartTracker.Slice (a gate kept in a variable) | `Source/ColonyCouncil/Heart/HeartTracker.cs:154` | 10 | 10,483 | 104,831 | Translate 65%, LINQ 26%, string 4%, pawn scan 2% |
-| 28 | TalkTracker.GameComponentTick → Talk.Step | `Source/ColonyCouncil/Social/Talk/Talk.cs:775` | 2,500 | 38.3 | 95,808 | room query 98%, new collection 2%, string 0% |
-| 29 | LordJob_PlayOut.LordJobTick → ToastDrinks.Pour (when due) | `Source/ColonyCouncil/Integrations/ToastDrinks.cs:28` | 125 | 544 | 67,998 | reach or path 87%, stat 7%, LINQ 6%, new collection 1% |
-| 30 | WorldSituations.GameComponentTick → WorldSituations.Hourly (hourly) | `Source/ColonyCouncil/World/WorldSituations.cs:127` | 1 | 27,033 | 27,033 | LINQ 38%, string 24%, Translate 23%, reach or path 6% |
-| 31 | HeartTracker.GameComponentTick → HeartLogic.Peek (once after loading or building, filtered) | `Source/ColonyCouncil/Heart/HeartLogic.cs:67` | 1/2 | 50,848 | 25,424 | Translate 64%, LINQ 29%, string 3%, pawn scan 2% |
-| 32 | CouncilGameComponent.GameComponentTick → AmbitionTracker.MeetingTick (every 60 ticks) | `Source/ColonyCouncil/Ambitions/Ambitions.cs:466` | 41.7 | 606 | 25,268 | reach or path 58%, Translate 34%, string 3%, room query 2% |
-| 33 | Patch_TalkBuilt.Postfix | `Source/ColonyCouncil/Social/Talk/TalkPatches.cs:30` | 30 | 626 | 18,793 | LINQ 100%, new collection 0%, pawn scan 0%, def by name 0% |
-| 34 | ThoughtWorker_Pressure.CurrentStateInternal | `Source/ColonyCouncil/Pressures/PressureThoughts.cs:82` | 500 | 35.2 | 17,588 | LINQ 61%, new collection 29%, def by name 10% |
-| 35 | PlantingWatch.GameComponentTick (its own work) | `Source/ColonyCouncil/Dilemmas/PlantingDay.cs:195` | 2,500 | 6.38 | 15,950 | Translate 86%, string 14% |
-| 36 | PlantingWatch.GameComponentTick → PlantingDay.Sown (when due) | `Source/ColonyCouncil/Dilemmas/PlantingDay.cs:42` | 125 | 122 | 15,275 | LINQ 100% |
-| 37 | CouncilGameComponent.GameComponentTick → CouncilGameComponent.DailySecond (hourly, first hour of the day, passed along) | `Source/ColonyCouncil/CouncilDynamics.cs:656` | 1/24 | 365,312 | 15,221 | LINQ 37%, def by name 35%, Translate 10%, string 8% |
-| 38 | Dialog_NameLine.DoWindowContents | `Source/ColonyCouncil/UI/DefenseLinesPanel.cs:686` | 1,666 | 9.00 | 14,994 | Translate 100% |
-| 39 | GameCondition_Hail.GameConditionTick → GameCondition_Hail.Crops (every 250 ticks) | `Source/ColonyCouncil/Happenings/Workers_Nature.cs:142` | 10 | 1,453 | 14,532 | new collection 100% |
-| 40 | Dialog_SelfCheck.DoWindowContents | `Source/ColonyCouncil/UI/SelfCheck.cs:315` | 1,666 | 8.71 | 14,517 | LINQ 55%, string 45% |
+| # | Entry point | Where | Runs an hour | Work a run | Units an hour | Work | Before |
+|---|---|---|---|---|---|---|---|
+| 1 | FramedWindow.DoWindowContents | `Source/ColonyCouncil/UI/WindowFrame.cs:569` | 1,666 | 164,689 | 274,372,203 | string 37%, new collection 33%, Translate 17%, LINQ 8% | 283,686,100 |
+| 2 | Window_DefensePlanner.DoWindowContents | `Source/ColonyCouncil/Defense/Window_DefensePlanner.cs:90` | 1,666 | 154,590 | 257,546,536 | Translate 85%, string 9%, LINQ 6%, lister scan 1% | 257,546,536 |
+| 3 | Patch_DeepStorageContentsRating.Postfix | `Source/ColonyCouncil/Weapons/StorageContentsRatings.cs:63` | 24,990 | 4,677 | 116,888,582 | new collection 67%, string 27%, LINQ 5%, Translate 1% | 116,888,582 |
+| 4 | RimfolkTabWindow.DoWindowContents | `Source/ColonyCouncil/UI/WindowTabs.cs:380` | 1,666 | 68,419 | 113,985,712 | string 77%, LINQ 18%, Translate 3%, new collection 2% | 113,985,712 |
+| 5 | Patch_ShelfReserveFetch.Postfix | `Source/ColonyCouncil/Building/ShelfReserves.cs:1300` | 20,000 | 5,444 | 108,886,924 | LINQ 53%, lister scan 29%, new collection 16%, room query 2% | 108,886,924 |
+| 6 | Patch_ApparelGearRow.Postfix | `Source/ColonyCouncil/Apparel/ApparelGearTab.cs:109` | 24,990 | 3,474 | 86,803,017 | new collection 81%, string 18%, LINQ 1%, room query 1% | 86,852,997 |
+| 7 | Patch_ApparelNiceInventoryRow.Postfix | `Source/ColonyCouncil/Apparel/ApparelGearTab.cs:152` | 16,660 | 3,474 | 57,871,454 | new collection 81%, string 18%, LINQ 1%, room query 1% | 57,871,454 |
+| 8 | Patch_ApparelNiceInventoryCell.Postfix | `Source/ColonyCouncil/Apparel/ApparelGearTab.cs:191` | 16,660 | 3,474 | 57,871,454 | new collection 81%, string 18%, LINQ 1%, room query 1% | 57,871,454 |
+| 9 | Patch_ApparelNiceInventorySlot.Postfix | `Source/ColonyCouncil/Apparel/ApparelGearTab.cs:232` | 16,660 | 3,474 | 57,871,454 | new collection 81%, string 18%, LINQ 1%, room query 1% | 57,871,454 |
+| 10 | PlayOutTracker.GameComponentTick → PlayOutTracker.Step (every 250 ticks) | `Source/ColonyCouncil/PlayOut/PlayOutTracker.cs:184` | 10 | 5,459,292 | 54,592,921 | reach or path 95%, room query 4%, Translate 1%, LINQ 1% | 54,592,931 |
+| 11 | RegionBook.GameComponentTick → RegionBook.Hourly (hourly) | `Source/ColonyCouncil/World/Region/RegionBook.cs:181` | 1 | 44,426,202 | 44,426,202 | reach or path 80%, LINQ 13%, new collection 3%, Translate 1% | 44,434,677 |
+| 12 | CampTracker.GameComponentTick → CampRaids.Watch (every 250 ticks) | `Source/ColonyCouncil/Camps/CampRaid.cs:642` | 10 | 4,211,785 | 42,117,852 | reach or path 55%, LINQ 26%, Translate 9%, string 5% | 42,117,904 |
+| 13 | Patch_WeaponGearRow.Postfix | `Source/ColonyCouncil/Weapons/WeaponGearTab.cs:113` | 24,990 | 1,204 | 30,085,570 | string 72%, LINQ 24%, Translate 2%, new collection 1% | 30,135,550 |
+| 14 | ITab_Pawn_Mood.FillTab | `Source/ColonyCouncil/Moods/ITab_Pawn_Mood.cs:76` | 1,666 | 17,243 | 28,727,069 | LINQ 81%, Translate 14%, string 3%, new collection 2% | 28,735,405 |
+| 15 | PeoplesMagicBook.GameComponentTick → PeoplesMagicWatch.Pass (every 250 ticks) | `Source/ColonyCouncil/Peoples/Magic/PeoplesMagicWatch.cs:150` | 10 | 2,870,063 | 28,700,629 | reach or path 97%, LINQ 2%, reflection 1%, string 0% | 28,700,629 |
+| 16 | Patch_ShelfReserveCell.Postfix | `Source/ColonyCouncil/Building/ShelfReserves.cs:1230` | 20,000 | 1,251 | 25,019,619 | LINQ 52%, lister scan 30%, new collection 16%, room query 2% | 25,019,619 |
+| 17 | Patch_ShelfReserveAccepts.Postfix | `Source/ColonyCouncil/Building/ShelfReserves.cs:1273` | 20,000 | 1,237 | 24,742,995 | LINQ 53%, lister scan 29%, new collection 16%, room query 2% | 24,742,995 |
+| 18 | JourneyBook.GameComponentTick → JourneyRun.Rare (every 250 ticks) | `Source/ColonyCouncil/Journeys/JourneyRun.cs:63` | 10 | 2,162,525 | 21,625,249 | reach or path 97%, LINQ 2%, string 1%, Translate 0% | 21,625,249 |
+| 19 | Patch_WeaponNiceInventoryRow.Postfix | `Source/ColonyCouncil/Weapons/WeaponGearTab.cs:156` | 16,660 | 1,204 | 20,062,600 | string 72%, LINQ 24%, Translate 2%, new collection 1% | 20,062,600 |
+| 20 | Patch_WeaponNiceInventoryCell.Postfix | `Source/ColonyCouncil/Weapons/WeaponGearTab.cs:195` | 16,660 | 1,204 | 20,062,600 | string 72%, LINQ 24%, Translate 2%, new collection 1% | 20,062,600 |
+| 21 | OwnHappeningsBook.GameComponentTick → OwnHappenings.Step (when due) | `Source/ColonyCouncil/Gods/OnMap/OwnHappenings.cs:482` | 125 | 143,945 | 17,993,134 | reach or path 96%, LINQ 2%, string 1%, Translate 1% | 18,010,781 |
+| 22 | Patch_HudPaint.Postfix | `Source/ColonyCouncil/Hud/HudPaint.cs:89` | 1,666 | 10,426 | 17,370,448 | string 77%, Translate 19%, new collection 2%, LINQ 2% | 17,370,448 |
+| 23 | JobGiver_CampLife.TryGiveJob | `Source/ColonyCouncil/Camps/CampWork.cs:45` | 120 | 131,881 | 15,825,676 | reach or path 90%, LINQ 9%, lister scan 0%, Translate 0% | 15,825,676 |
+| 24 | ITab_Pawn_Story.FillTab | `Source/ColonyCouncil/UI/ITab_Pawn_Story.cs:51` | 1,666 | 7,851 | 13,079,374 | string 71%, LINQ 16%, Translate 9%, new collection 2% | 13,079,374 |
+| 25 | GodPresenceComponent.GameComponentUpdate | `Source/ColonyCouncil/Gods/Presence/GodPresence.cs:354` | 833 | 14,305 | 11,916,001 | LINQ 42%, effect 33%, string 7%, Translate 6% | 11,929,332 |
+| 26 | StoriesComponent.GameComponentTick → Missions.Tick (every 250 ticks) | `Source/ColonyCouncil/Missions/Missions.cs:525` | 10 | 1,053,807 | 10,538,072 | reach or path 89%, LINQ 4%, Translate 3%, stat 2% | 10,538,078 |
+| 27 | CampTimer.GameComponentTick → CampTimer.HourAt (hourly) | `Source/ColonyCouncil/Camps/CampTimer.cs:62` | 1 | 10,412,708 | 10,412,708 | new collection 50%, reach or path 35%, LINQ 15%, def by name 0% | 10,412,708 |
+| 28 | RegionBook.GameComponentTick → RegionBook.Daily (every 60000 ticks) | `Source/ColonyCouncil/World/Region/RegionBook.cs:208` | 1/24 | 246,422,004 | 10,267,583 | new collection 54%, reach or path 29%, LINQ 16%, def by name 0% | 10,267,713 |
+| 29 | OutsiderBook.GameComponentTick → OutsiderAuto.Rare (every 250 ticks) | `Source/ColonyCouncil/Outsiders/OutsiderAuto.cs:53` | 10 | 877,874 | 8,778,736 | reach or path 71%, Translate 13%, LINQ 10%, string 6% | 8,778,736 |
+| 30 | HarmBook.GameComponentTick → HarmFour.Hourly (a gate kept in a variable) | `Source/ColonyCouncil/Harm/HarmFour.cs:103` | 10 | 727,523 | 7,275,232 | reach or path 91%, room query 8%, LINQ 0%, lister scan 0% | 7,275,232 |
+| 31 | Patch_TradeFoot.Postfix | `Source/ColonyCouncil/Trade/TradeScreen.cs:479` | 1,666 | 4,145 | 6,905,509 | new collection 33%, Translate 27%, lister scan 23%, LINQ 12% | 6,905,509 |
+| 32 | Patch_ApparelInfoCardButton.Postfix | `Source/ColonyCouncil/Apparel/ApparelInfoCard.cs:232` | 1,666 | 3,579 | 5,962,689 | new collection 80%, string 18%, Translate 1%, LINQ 1% | 5,962,689 |
+| 33 | Patch_SocialTabColumn.Postfix | `Source/ColonyCouncil/Patches/Patch_SocialTab.cs:133` | 1,666 | 3,573 | 5,952,522 | string 70%, LINQ 22%, Translate 6%, new collection 2% | 5,952,522 |
+| 34 | ITab_Pawn_Culture.FillTab | `Source/ColonyCouncil/UI/ITab_Pawn_Culture.cs:52` | 1,666 | 3,547 | 5,909,051 | string 72%, LINQ 22%, Translate 4%, new collection 2% | 5,909,051 |
+| 35 | Window_Search.DoWindowContents | `Source/ColonyCouncil/UI/Search.cs:377` | 1,666 | 3,426 | 5,708,284 | string 65%, LINQ 20%, Translate 13%, new collection 1% | 5,708,284 |
+| 36 | Patch_ArrivalDress.Prefix | `Source/ColonyCouncil/Visitors/WeatherDress.cs:503` | 1,000 | 4,656 | 4,656,377 | LINQ 97%, stat 2%, new collection 2%, string 0% | 4,656,377 |
+| 37 | AilmentTracker.GameComponentTick → AilmentTracker.Slice (a gate kept in a variable) | `Source/ColonyCouncil/Ailments/AilmentTracker.cs:207` | 10 | 411,103 | 4,111,028 | Translate 32%, LINQ 24%, string 24%, new collection 7% | 4,111,028 |
+| 38 | Patch_SaintGizmo.Postfix | `Source/ColonyCouncil/Gods/Saints/SaintsPatches.cs:198` | 833 | 3,737 | 3,113,228 | Translate 57%, LINQ 17%, string 13%, pawn scan 5% | 3,113,228 |
+| 39 | Patch_WeaponInfoCardButton.Postfix | `Source/ColonyCouncil/Weapons/WeaponInfoCard.cs:217` | 1,666 | 1,806 | 3,008,226 | string 72%, LINQ 24%, Translate 2%, new collection 1% | 3,008,226 |
+| 40 | CouncilGameComponent.GameComponentTick → CouncilGameComponent.HourlyEvents (hourly) | `Source/ColonyCouncil/CouncilGameComponent.cs:671` | 1 | 2,606,425 | 2,606,425 | reach or path 57%, Translate 14%, LINQ 12%, string 9% | 2,606,468 |
 
 ## Where the cost lands: methods by their own work (top 40)
 
 Each method's own work (not what it calls), times how often the entry points above reach it.
 
-| # | Method | Where | Units an hour | Work |
-|---|---|---|---|---|
-| 1 | Avail.CanBuild | `Source/ColonyCouncil/Avail.cs:83` | 3,518,085,245 | lister scan 100% |
-| 2 | DefensePlanner.PieceStateAt | `Source/ColonyCouncil/Defense/DefensePlanner.cs:240` | 2,758,054,373 | Translate 100%, lister scan 0% |
-| 3 | AdvisorWorker_WinterStores.Pemmican | `Source/ColonyCouncil/Advisor/AdvisorSignals5.cs:433` | 366,200,002 | lister scan 85%, LINQ 15%, def by name 0%, def scan 0% |
-| 4 | Avail.NeedsPower | `Source/ColonyCouncil/Avail.cs:132` | 319,825,931 |  |
-| 5 | DefensePlanner.Warnings | `Source/ColonyCouncil/Defense/DefensePlanner.cs:388` | 228,096,890 | Translate 98%, LINQ 2% |
-| 6 | TemplateLayout.RootFor | `Source/ColonyCouncil/Building/TemplateLayout.cs:125` | 137,053,918 |  |
-| 7 | DefensePlanner.Plan | `Source/ColonyCouncil/Defense/DefensePlanner.cs:131` | 99,498,874 | Translate 83%, lister scan 14%, LINQ 2%, new collection 1% |
-| 8 | DefensePlanner.ShelterIn | `Source/ColonyCouncil/Defense/DefensePlanner.cs:564` | 78,966,074 | lister scan 100% |
-| 9 | HerdHome.Destination | `Source/ColonyCouncil/Animals/HerdHome.cs:85` | 53,231,997 | reach or path 100%, LINQ 0% |
-| 10 | TemplateMath.RotatePoint | `Source/ColonyCouncil/Building/TemplateMath.cs:29` | 48,994,115 |  |
-| 11 | RoomUtil.HasFreezer | `Source/ColonyCouncil/RoomUtil.cs:108` | 25,181,442 | room query 100%, lister scan 0% |
-| 12 | DefensePlanner.Search | `Source/ColonyCouncil/Defense/DefensePlanner.cs:578` | 18,107,725 | LINQ 100% |
-| 13 | TemplatePlanner.GroundHolds | `Source/ColonyCouncil/Building/TemplatePlanner.cs:1139` | 10,540,151 |  |
-| 14 | Avail.IsFridge | `Source/ColonyCouncil/Avail.cs:417` | 6,391,266 |  |
-| 15 | DefensePlanner.CloseGap | `Source/ColonyCouncil/Defense/DefensePlanner.cs:338` | 4,465,380 | new collection 62%, LINQ 37%, lister scan 0% |
-| 16 | DefenseSurvey.Direction | `Source/ColonyCouncil/Defense/DefenseSurvey.cs:494` | 4,430,585 | Translate 86%, string 14% |
-| 17 | DefensePlan.Count | `Source/ColonyCouncil/Defense/DefensePlanner.cs:45` | 4,387,508 | LINQ 100% |
-| 18 | Persona.Word | `Source/ColonyCouncil/Persona/PersonaTracker.cs:324` | 4,343,676 | Translate 67%, string 33% |
-| 19 | DefensePlanner.Fit | `Source/ColonyCouncil/Defense/DefensePlanner.cs:630` | 2,851,553 | LINQ 100% |
-| 20 | LetterTags.Who | `Source/ColonyCouncil/Dilemmas/DilemmaChoices.cs:186` | 2,271,334 | string 100% |
-| 21 | AlmanacPanel.Inline | `Source/ColonyCouncil/Almanac/AlmanacPanel.cs:684` | 1,919,232 | string 100% |
-| 22 | DefenseLineReview.AutoName | `Source/ColonyCouncil/Defense/DefenseLineReview.cs:188` | 1,847,841 | Translate 67%, LINQ 22%, string 11% |
-| 23 | DefenseLayout.CarryLine | `Source/ColonyCouncil/Defense/DefenseLayout.cs:395` | 1,755,604 |  |
-| 24 | DefenseLinesPanel.Step | `Source/ColonyCouncil/UI/DefenseLinesPanel.cs:384` | 1,637,933 | Translate 93%, string 6%, new collection 1% |
-| 25 | Avail.HaveOrCanGet | `Source/ColonyCouncil/Avail.cs:195` | 1,613,318 | lister scan 100% |
-| 26 | PlaySpots.Ok | `Source/ColonyCouncil/PlayOut/PlaySpots.cs:327` | 1,466,650 | room query 93%, reach or path 7% |
-| 27 | LineTags.Match | `Source/ColonyCouncil/Lean/LineTags.cs:126` | 1,340,828 |  |
-| 28 | GroupView.Card | `Source/ColonyCouncil/Social/Groups/GroupView.cs:81` | 1,290,302 | Translate 72%, string 20%, LINQ 5%, room query 3% |
-| 29 | GroupView.RoleTip | `Source/ColonyCouncil/Social/Groups/GroupView.cs:192` | 1,039,919 | Translate 69%, string 23%, room query 4%, new collection 4% |
-| 30 | Beliefs.Bad | `Source/ColonyCouncil/Wishes/Beliefs.cs:175` | 1,003,789 |  |
-| 31 | CampAnswers.Silver | `Source/ColonyCouncil/Camps/CampAnswers.cs:38` | 911,984 | LINQ 76%, lister scan 24% |
-| 32 | DefenseLinesPanel.Notes | `Source/ColonyCouncil/UI/DefenseLinesPanel.cs:508` | 911,651 | Translate 60%, LINQ 25%, string 14% |
-| 33 | Camp.AskColonist | `Source/ColonyCouncil/Camps/CampAsks.cs:78` | 798,223 | LINQ 100% |
-| 34 | PlaySpots.Take | `Source/ColonyCouncil/PlayOut/PlaySpots.cs:479` | 762,460 | LINQ 92%, lister scan 8% |
-| 35 | LifeChecks.Illness | `Source/ColonyCouncil/Dilemmas/LifeChecks.cs:20` | 699,895 |  |
-| 36 | HappeningWorker_Setting.Ailment | `Source/ColonyCouncil/Happenings/Workers_Setting.cs:193` | 699,750 |  |
-| 37 | Pasts.Of | `Source/ColonyCouncil/Happenings/HappeningHelpers.cs:426` | 679,801 | LINQ 100% |
-| 38 | GroupView.EdgeTip | `Source/ColonyCouncil/Social/Groups/GroupView.cs:203` | 671,741 | Translate 86%, string 11%, new collection 4% |
-| 39 | Persona.Words | `Source/ColonyCouncil/Persona/PersonaTracker.cs:332` | 615,763 | LINQ 54%, Translate 46% |
-| 40 | TextUtil.JoinAnd | `Source/ColonyCouncil/Tone.cs:218` | 608,881 | Translate 46%, string 38%, LINQ 15% |
+| # | Method | Where | Units an hour | Work | Before |
+|---|---|---|---|---|---|
+| 1 | DefenseSight.LineOfSight | `Source/ColonyCouncil/Defense/DefenseSight.cs:90` | 214,220,705 |  | 214,220,705 |
+| 2 | Grid.IsDoorInside | `Source/ColonyCouncil/Building/RoomArrangeMath.cs:209` | 156,512,938 |  | 156,512,938 |
+| 3 | ApparelRateMath.AfterLayers | `Source/ColonyCouncil/Apparel/ApparelRateMath.cs:363` | 140,371,510 | new collection 100% | 140,371,510 |
+| 4 | WeaponRateMath.CellsInRadius | `Source/ColonyCouncil/Weapons/WeaponRateMath.cs:377` | 100,980,968 |  | 100,980,968 |
+| 5 | ShelfReserves.FetchableFrom | `Source/ColonyCouncil/Building/ShelfReserves.cs:913` | 78,868,536 | lister scan 100% | 78,868,536 |
+| 6 | ApparelZone.CoveredBy | `Source/ColonyCouncil/Apparel/ApparelRateMath.cs:28` | 68,321,186 |  | 68,321,186 |
+| 7 | ShelfReserves.OnMapDef | `Source/ColonyCouncil/Building/ShelfReserves.cs:876` | 64,027,682 | lister scan 100% | 64,027,682 |
+| 8 | HerdHome.Destination | `Source/ColonyCouncil/Animals/HerdHome.cs:85` | 44,359,934 | reach or path 100%, LINQ 0% | 44,359,934 |
+| 9 | LinkText.Pieces | `Source/ColonyCouncil/UI/Cards/LinkText.cs:194` | 43,274,887 |  | 43,274,887 |
+| 10 | RoomArrangeMath.InPlace | `Source/ColonyCouncil/Building/RoomArrangeMath.cs:893` | 34,372,202 |  | 34,372,202 |
+| 11 | WeaponRateMath.FalloffShare | `Source/ColonyCouncil/Weapons/WeaponRateMath.cs:657` | 32,750,585 |  | 32,750,585 |
+| 12 | WeaponRateMath.AfterArmour | `Source/ColonyCouncil/Weapons/WeaponRateMath.cs:356` | 28,194,081 |  | 28,194,081 |
+| 13 | PeoplesMagicWatch.Near | `Source/ColonyCouncil/Peoples/Magic/PeoplesMagicWatch.cs:280` | 25,920,000 | reach or path 100% | 25,920,000 |
+| 14 | PortraitLibraryMath.LibraryProblems | `Source/ColonyCouncil/UI/Faces/PortraitLibraryMath.cs:765` | 20,842,481 | string 78%, LINQ 22%, new collection 0% | 20,842,481 |
+| 15 | Offerings.DropCell | `Source/ColonyCouncil/Gods/Worship/Offerings.cs:484` | 18,455,040 | reach or path 100% | 18,455,040 |
+| 16 | JourneyPack.Exit | `Source/ColonyCouncil/Journeys/JourneyPack.cs:657` | 18,052,366 | reach or path 99%, LINQ 1%, new collection 0% | 18,052,366 |
+| 17 | Beliefs.Bad | `Source/ColonyCouncil/Wishes/Beliefs.cs:175` | 16,727,722 |  | 16,727,722 |
+| 18 | ApparelRateMath.LayersOn | `Source/ColonyCouncil/Apparel/ApparelRateMath.cs:389` | 16,015,541 | new collection 100% | 16,015,541 |
+| 19 | Camp.SeatAtTable | `Source/ColonyCouncil/Camps/CampDay.cs:354` | 15,801,199 | reach or path 90%, LINQ 10% | 15,801,199 |
+| 20 | DefenseSight.CanHit | `Source/ColonyCouncil/Defense/DefenseSight.cs:144` | 15,646,215 | new collection 100% | 15,646,215 |
+| 21 | UiKit.DrawInCircle | `Source/ColonyCouncil/UI/UiKit.cs:957` | 15,455,716 |  | 2,207,959 |
+| 22 | OwnHappenings.Beside | `Source/ColonyCouncil/Gods/OnMap/OwnSeven.cs:291` | 13,825,175 | reach or path 100%, LINQ 0% | 13,825,175 |
+| 23 | RoomArrangeMath.Score | `Source/ColonyCouncil/Building/RoomArrangeMath.cs:519` | 13,605,035 | LINQ 100% | 13,605,035 |
+| 24 | Item.UseCells | `Source/ColonyCouncil/Building/RoomArrangeMath.cs:156` | 12,370,537 | new collection 100% | 12,370,537 |
+| 25 | DefenseSight.CanHitTurret | `Source/ColonyCouncil/Defense/DefenseSight.cs:189` | 12,221,171 | new collection 100% | 12,221,171 |
+| 26 | LinkTextMath.Plain | `Source/ColonyCouncil/UI/Cards/LinkTextMath.cs:81` | 11,469,262 | string 100% | 11,469,265 |
+| 27 | DefenseSight.TurretCanHit | `Source/ColonyCouncil/Defense/DefenseSight.cs:158` | 11,209,783 | new collection 100% | 11,209,783 |
+| 28 | OfferingGifts.Rebuild | `Source/ColonyCouncil/Gods/Worship/OfferingGifts.cs:114` | 11,202,691 | LINQ 54%, new collection 44%, lister scan 2%, pawn scan 0% | 11,203,723 |
+| 29 | RoomArrangeMath.Valid | `Source/ColonyCouncil/Building/RoomArrangeMath.cs:423` | 10,514,600 |  | 10,514,600 |
+| 30 | UiKit.RadiusIndex | `Source/ColonyCouncil/UI/UiKitSkin.cs:147` | 10,257,765 |  | 10,257,765 |
+| 31 | Camp.NextToDoor | `Source/ColonyCouncil/Camps/CampLook.cs:1037` | 10,148,240 |  | 10,148,240 |
+| 32 | ApparelRateMath.Specials | `Source/ColonyCouncil/Apparel/ApparelRateMath.cs:1423` | 10,092,546 | string 100%, new collection 0% | 10,092,546 |
+| 33 | RoomArrangeMath.BesideReached | `Source/ColonyCouncil/Building/RoomArrangeMath.cs:460` | 9,845,723 |  | 9,845,723 |
+| 34 | ShelfReserves.Look | `Source/ColonyCouncil/Building/ShelfReserves.cs:617` | 9,426,028 | LINQ 75%, new collection 25%, room query 0% | 9,426,028 |
+| 35 | WeaponRateMath.StunValuePerSecond | `Source/ColonyCouncil/Weapons/WeaponRateMath.cs:706` | 9,160,404 |  | 9,160,404 |
+| 36 | WeaponRead.AddExtra | `Source/ColonyCouncil/Weapons/WeaponReadMath.cs:600` | 8,961,624 | string 100% | 8,961,624 |
+| 37 | Visitors.IndoorsCell | `Source/ColonyCouncil/Visitors/Visitors.cs:443` | 7,962,088 | reach or path 100%, LINQ 0%, room query 0%, new collection 0% | 7,962,088 |
+| 38 | WeaponRateMath.Curve | `Source/ColonyCouncil/Weapons/WeaponRateMath.cs:1324` | 7,906,529 |  | 7,906,529 |
+| 39 | UiKit.Draw9 | `Source/ColonyCouncil/UI/UiKitSkin.cs:157` | 7,740,209 |  | 7,740,209 |
+| 40 | RoleClothesMath.Open | `Source/ColonyCouncil/Faith/RoleClothesMath.cs:160` | 7,331,747 | LINQ 100% | 7,331,747 |
 
 ## What runs inside loops, by kind (the top entry points)
 
 For each of the top 15 entry points, the costly calls inside loops in the methods it reaches most, with the line.
 
-- **AilmentTracker.GameComponentTick → AilmentTracker.Slice**
-  - Avail.CanBuild (`Source/ColonyCouncil/Avail.cs:83`): 351,600,325 a run; in loops: lister scan ×1 (lines 91)
-  - AdvisorWorker_WinterStores.Pemmican (`Source/ColonyCouncil/Advisor/AdvisorSignals5.cs:433`): 36,606,799 a run; in loops: LINQ ×1 (lines 437); lister scan ×1 (lines 437)
-  - Avail.NeedsPower (`Source/ColonyCouncil/Avail.cs:132`): 31,963,666 a run; nothing costly in loops
-  - RoomUtil.HasFreezer (`Source/ColonyCouncil/RoomUtil.cs:108`): 2,517,227 a run; in loops: room query ×4 (lines 121, 122, 130, 131)
-- **MainTabWindow_Council.DoWindowContents**
-  - DefensePlanner.PieceStateAt (`Source/ColonyCouncil/Defense/DefensePlanner.cs:240`): 1,654,740 a run; in loops: Translate ×4 (lines 248, 285, 297, 312)
-  - DefensePlanner.Warnings (`Source/ColonyCouncil/Defense/DefensePlanner.cs:388`): 136,850 a run; in loops: Translate ×4 (lines 394, 395, 396, 416); LINQ ×1 (lines 414)
-  - TemplateLayout.RootFor (`Source/ColonyCouncil/Building/TemplateLayout.cs:125`): 82,158 a run; nothing costly in loops
-  - DefensePlanner.Plan (`Source/ColonyCouncil/Defense/DefensePlanner.cs:131`): 59,696 a run; in loops: Translate ×1 (lines 161); lister scan ×1 (lines 227)
-- **PlayOutTracker.GameComponentTick → PlayOutTracker.Step**
-  - HerdHome.Destination (`Source/ColonyCouncil/Animals/HerdHome.cs:85`): 443,600 a run; in loops: LINQ ×2 (lines 104, 106); reach or path ×2 (lines 107)
-  - PlaySpots.Ok (`Source/ColonyCouncil/PlayOut/PlaySpots.cs:327`): 12,205 a run; nothing costly in loops
-  - PlaySpots.Take (`Source/ColonyCouncil/PlayOut/PlaySpots.cs:479`): 6,354 a run; nothing costly in loops
-  - PlaySpots.FreeCellNear (`Source/ColonyCouncil/PlayOut/PlaySpots.cs:344`): 3,031 a run; nothing costly in loops
-- **Dialog_Camp.DoWindowContents**
-  - LetterTags.Who (`Source/ColonyCouncil/Dilemmas/DilemmaChoices.cs:186`): 1,363 a run; in loops: string ×2 (lines 189)
-  - LineTags.Match (`Source/ColonyCouncil/Lean/LineTags.cs:126`): 749 a run; nothing costly in loops
-  - CampAnswers.Silver (`Source/ColonyCouncil/Camps/CampAnswers.cs:38`): 547 a run; nothing costly in loops
-  - Camp.AskColonist (`Source/ColonyCouncil/Camps/CampAsks.cs:78`): 479 a run; nothing costly in loops
-- **Window_FloorPicker.DoWindowContents**
-  - Avail.HaveOrCanGet (`Source/ColonyCouncil/Avail.cs:195`): 868 a run; nothing costly in loops
-  - Avail.CanBuild (`Source/ColonyCouncil/Avail.cs:83`): 333 a run; in loops: lister scan ×1 (lines 91)
-  - Avail.BestStuff (`Source/ColonyCouncil/Avail.cs:145`): 294 a run; in loops: lister scan ×1 (lines 154)
-  - Window_FloorPicker.Tip (`Source/ColonyCouncil/Building/Window_FloorPicker.cs:433`): 279 a run; in loops: Translate ×1 (lines 448)
+- **FramedWindow.DoWindowContents**
+  - Grid.IsDoorInside (`Source/ColonyCouncil/Building/RoomArrangeMath.cs:209`): 93,945 a run; nothing costly in loops
+  - RoomArrangeMath.InPlace (`Source/ColonyCouncil/Building/RoomArrangeMath.cs:893`): 20,632 a run; nothing costly in loops
+  - RoomArrangeMath.Score (`Source/ColonyCouncil/Building/RoomArrangeMath.cs:519`): 8,166 a run; nothing costly in loops
+  - Item.UseCells (`Source/ColonyCouncil/Building/RoomArrangeMath.cs:156`): 7,425 a run; nothing costly in loops
 - **Window_DefensePlanner.DoWindowContents**
-  - DefensePlanner.PieceStateAt (`Source/ColonyCouncil/Defense/DefensePlanner.cs:240`): 754 a run; in loops: Translate ×4 (lines 248, 285, 297, 312)
-  - DefenseSurvey.Direction (`Source/ColonyCouncil/Defense/DefenseSurvey.cs:494`): 431 a run; nothing costly in loops
-  - Window_DefensePlanner.DoWindowContents (`Source/ColonyCouncil/Defense/Window_DefensePlanner.cs:90`): 305 a run; in loops: string ×12 (lines 127, 179, 183, 188, 190, 223); LINQ ×5 (lines 177, 178, 192); Translate ×5 (lines 179, 183, 194, 223, 224)
-  - DefenseLineReview.AutoName (`Source/ColonyCouncil/Defense/DefenseLineReview.cs:188`): 185 a run; nothing costly in loops
-- **Window_RoomPlanner.DoWindowContents**
-  - RoomTemplateDef.ThingInGroup (`Source/ColonyCouncil/Building/RoomTemplateDef.cs:726`): 247 a run; nothing costly in loops
-  - Window_RoomPlanner.DoWindowContents (`Source/ColonyCouncil/Building/Window_RoomPlanner.cs:108`): 196 a run; in loops: LINQ ×4 (lines 223, 225, 231); string ×3 (lines 226, 284, 285); Translate ×3 (lines 233, 284, 285)
-  - Avail.HaveOrCanGet (`Source/ColonyCouncil/Avail.cs:195`): 99.0 a run; nothing costly in loops
-  - Window_RoomPlanner.StyleRow (`Source/ColonyCouncil/Building/Window_RoomPlanner.cs:346`): 90.6 a run; in loops: string ×3 (lines 357, 363); Translate ×2 (lines 357, 363)
-- **Patch_AilmentDiet.Postfix**
-  - Avail.CanBuild (`Source/ColonyCouncil/Avail.cs:83`): 15,850 a run; in loops: lister scan ×1 (lines 91)
-  - AdvisorWorker_WinterStores.Pemmican (`Source/ColonyCouncil/Advisor/AdvisorSignals5.cs:433`): 1,650 a run; in loops: LINQ ×1 (lines 437); lister scan ×1 (lines 437)
-  - Avail.NeedsPower (`Source/ColonyCouncil/Avail.cs:132`): 1,441 a run; nothing costly in loops
-  - RoomUtil.HasFreezer (`Source/ColonyCouncil/RoomUtil.cs:108`): 113 a run; in loops: room query ×4 (lines 121, 122, 130, 131)
-- **MainTabWindow_Rooms.DoWindowContents**
-  - WallLights.IsAttached (`Source/ColonyCouncil/Building/WallLights.cs:21`): 138 a run; nothing costly in loops
-  - MainTabWindow_Rooms.BuildLayout (`Source/ColonyCouncil/UI/MainTabWindow_Rooms.cs:226`): 119 a run; in loops: LINQ ×3 (lines 234); new collection ×1 (lines 228)
-  - TemplateLayout.RootFor (`Source/ColonyCouncil/Building/TemplateLayout.cs:125`): 69.9 a run; nothing costly in loops
-  - RoomTemplateDef.Icon (`Source/ColonyCouncil/Building/RoomTemplateDef.cs:740`): 68.4 a run; in loops: def by name ×1 (lines 746)
-- **DefenseOverlay.MapComponentOnGUI**
-  - DefenseSurvey.Direction (`Source/ColonyCouncil/Defense/DefenseSurvey.cs:494`): 430 a run; nothing costly in loops
-  - DefenseLineReview.AutoName (`Source/ColonyCouncil/Defense/DefenseLineReview.cs:188`): 184 a run; nothing costly in loops
-  - DefenseLineReview.NameOf (`Source/ColonyCouncil/Defense/DefenseLineReview.cs:178`): 6.10 a run; nothing costly in loops
-  - DefenseLines.Get (`Source/ColonyCouncil/Defense/DefenseLines.cs:25`): 2.60 a run; nothing costly in loops
-- **LordJob_PlayOut.LordJobTick → LordJob_PlayOut.Serve**
-  - Beliefs.Bad (`Source/ColonyCouncil/Wishes/Beliefs.cs:175`): 5,769 a run; nothing costly in loops
-  - Beliefs.Disapproves (`Source/ColonyCouncil/Wishes/Beliefs.cs:150`): 417 a run; nothing costly in loops
-  - PlaySpots.BestMeal (`Source/ColonyCouncil/PlayOut/PlaySpots.cs:625`): 386 a run; in loops: reach or path ×2 (lines 634)
-  - Beliefs.BadMemoryFrom (`Source/ColonyCouncil/Wishes/Beliefs.cs:283`): 96.0 a run; nothing costly in loops
+  - DefenseSight.LineOfSight (`Source/ColonyCouncil/Defense/DefenseSight.cs:90`): 128,569 a run; nothing costly in loops
+  - DefenseSight.CanHit (`Source/ColonyCouncil/Defense/DefenseSight.cs:144`): 9,390 a run; nothing costly in loops
+  - DefenseSight.CanHitTurret (`Source/ColonyCouncil/Defense/DefenseSight.cs:189`): 7,335 a run; nothing costly in loops
+  - DefenseSight.TurretCanHit (`Source/ColonyCouncil/Defense/DefenseSight.cs:158`): 6,728 a run; nothing costly in loops
+- **Patch_DeepStorageContentsRating.Postfix**
+  - ApparelRateMath.AfterLayers (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:363`): 1,379 a run; in loops: new collection ×1 (lines 369)
+  - WeaponRateMath.CellsInRadius (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:377`): 1,079 a run; nothing costly in loops
+  - ApparelZone.CoveredBy (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:28`): 671 a run; nothing costly in loops
+  - WeaponRateMath.FalloffShare (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:657`): 350 a run; nothing costly in loops
+- **RimfolkTabWindow.DoWindowContents**
+  - LinkText.Pieces (`Source/ColonyCouncil/UI/Cards/LinkText.cs:194`): 19,704 a run; nothing costly in loops
+  - PortraitLibraryMath.LibraryProblems (`Source/ColonyCouncil/UI/Faces/PortraitLibraryMath.cs:765`): 8,357 a run; in loops: LINQ ×8 (lines 769, 770, 772); string ×8 (lines 771, 772, 773)
+  - UiKit.DrawInCircle (`Source/ColonyCouncil/UI/UiKit.cs:957`): 6,203 a run; nothing costly in loops
+  - LinkTextMath.Plain (`Source/ColonyCouncil/UI/Cards/LinkTextMath.cs:81`): 5,709 a run; nothing costly in loops
+- **Patch_ShelfReserveFetch.Postfix**
+  - ShelfReserves.FetchableFrom (`Source/ColonyCouncil/Building/ShelfReserves.cs:913`): 2,684 a run; nothing costly in loops
+  - ShelfReserves.OnMapDef (`Source/ColonyCouncil/Building/ShelfReserves.cs:876`): 2,179 a run; nothing costly in loops
+  - ShelfReserves.Look (`Source/ColonyCouncil/Building/ShelfReserves.cs:617`): 321 a run; in loops: LINQ ×10 (lines 690, 722, 725, 734, 737, 786); new collection ×4 (lines 664, 672, 675, 697)
+  - State.Barred (`Source/ColonyCouncil/Building/ShelfReserves.cs:556`): 117 a run; nothing costly in loops
+- **Patch_ApparelGearRow.Postfix**
+  - ApparelRateMath.AfterLayers (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:363`): 1,379 a run; in loops: new collection ×1 (lines 369)
+  - ApparelZone.CoveredBy (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:28`): 671 a run; nothing costly in loops
+  - WeaponRateMath.CellsInRadius (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:377`): 488 a run; nothing costly in loops
+  - WeaponRateMath.AfterArmour (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:356`): 170 a run; nothing costly in loops
+- **Patch_ApparelNiceInventoryRow.Postfix**
+  - ApparelRateMath.AfterLayers (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:363`): 1,379 a run; in loops: new collection ×1 (lines 369)
+  - ApparelZone.CoveredBy (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:28`): 671 a run; nothing costly in loops
+  - WeaponRateMath.CellsInRadius (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:377`): 488 a run; nothing costly in loops
+  - WeaponRateMath.AfterArmour (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:356`): 170 a run; nothing costly in loops
+- **Patch_ApparelNiceInventoryCell.Postfix**
+  - ApparelRateMath.AfterLayers (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:363`): 1,379 a run; in loops: new collection ×1 (lines 369)
+  - ApparelZone.CoveredBy (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:28`): 671 a run; nothing costly in loops
+  - WeaponRateMath.CellsInRadius (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:377`): 488 a run; nothing costly in loops
+  - WeaponRateMath.AfterArmour (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:356`): 170 a run; nothing costly in loops
+- **Patch_ApparelNiceInventorySlot.Postfix**
+  - ApparelRateMath.AfterLayers (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:363`): 1,379 a run; in loops: new collection ×1 (lines 369)
+  - ApparelZone.CoveredBy (`Source/ColonyCouncil/Apparel/ApparelRateMath.cs:28`): 671 a run; nothing costly in loops
+  - WeaponRateMath.CellsInRadius (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:377`): 488 a run; nothing costly in loops
+  - WeaponRateMath.AfterArmour (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:356`): 170 a run; nothing costly in loops
+- **PlayOutTracker.GameComponentTick → PlayOutTracker.Step**
+  - HerdHome.Destination (`Source/ColonyCouncil/Animals/HerdHome.cs:85`): 369,666 a run; in loops: LINQ ×2 (lines 104, 106); reach or path ×2 (lines 107)
+  - PlayBurial.Give (`Source/ColonyCouncil/PlayOut/PlayDead.cs:130`): 15,774 a run; in loops: reach or path ×6 (lines 140, 141, 164); LINQ ×3 (lines 141, 142)
+  - PlaySpots.Ok (`Source/ColonyCouncil/PlayOut/PlaySpots.cs:340`): 13,668 a run; nothing costly in loops
+  - PlayCremation.Give (`Source/ColonyCouncil/PlayOut/PlayDead.cs:250`): 6,428 a run; in loops: reach or path ×2 (lines 255)
+- **RegionBook.GameComponentTick → RegionBook.Hourly**
+  - Offerings.DropCell (`Source/ColonyCouncil/Gods/Worship/Offerings.cs:484`): 18,455,040 a run; in loops: reach or path ×2 (lines 492)
+  - OfferingGifts.Rebuild (`Source/ColonyCouncil/Gods/Worship/OfferingGifts.cs:114`): 11,154,319 a run; in loops: LINQ ×1 (lines 133); lister scan ×1 (lines 147); new collection ×1 (lines 125)
+  - GodLore.PageOf (`Source/ColonyCouncil/Gods/GodLore.cs:296`): 1,534,583 a run; nothing costly in loops
+  - SocialWeb.BuildCliques (`Source/ColonyCouncil/Social/SocialWeb.cs:881`): 1,449,550 a run; in loops: LINQ ×10 (lines 887, 890, 891, 893, 897); new collection ×1 (lines 892)
+- **CampTracker.GameComponentTick → CampRaids.Watch**
+  - Camp.NextToDoor (`Source/ColonyCouncil/Camps/CampLook.cs:1037`): 84,259 a run; nothing costly in loops
+  - Camp.PlantGift (`Source/ColonyCouncil/Camps/CampLook.cs:1008`): 56,383 a run; nothing costly in loops
+  - Camp.MakeGift (`Source/ColonyCouncil/Camps/CampLook.cs:961`): 44,533 a run; in loops: def by name ×1 (lines 966)
+  - Camp.BuildingCellNear (`Source/ColonyCouncil/Camps/CampLook.cs:984`): 37,295 a run; in loops: LINQ ×1 (lines 988)
+- **Patch_WeaponGearRow.Postfix**
+  - WeaponRateMath.CellsInRadius (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:377`): 590 a run; nothing costly in loops
+  - WeaponRateMath.FalloffShare (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:657`): 192 a run; nothing costly in loops
+  - WeaponRateMath.AfterArmour (`Source/ColonyCouncil/Weapons/WeaponRateMath.cs:356`): 125 a run; nothing costly in loops
+  - WeaponRead.AddExtra (`Source/ColonyCouncil/Weapons/WeaponReadMath.cs:600`): 103 a run; in loops: string ×3 (lines 634)
 - **ITab_Pawn_Mood.FillTab**
-  - MoodView.DrawButtons (`Source/ColonyCouncil/Moods/MoodView.cs:210`): 252 a run; nothing costly in loops
-  - MainTabWindow_Council.TabName (`Source/ColonyCouncil/UI/MainTabWindow_Council.cs:472`): 76.0 a run; nothing costly in loops
-  - TextUtil.ShortSpeech (`Source/ColonyCouncil/Tone.cs:180`): 40.8 a run; nothing costly in loops
-  - UiKit.FoldTitle (`Source/ColonyCouncil/UI/UiKit.cs:404`): 18.0 a run; nothing costly in loops
-- **Patch_GoodTimesFade.Postfix**
-  - MarkDefs.Build (`Source/ColonyCouncil/Persona/MarksDefs.cs:116`): 889 a run; in loops: new collection ×2 (lines 124, 132); def by name ×1 (lines 130)
-  - TraitChanges.Build (`Source/ColonyCouncil/Persona/TraitChanges.cs:268`): 145 a run; in loops: def by name ×4 (lines 286, 287, 288, 297); new collection ×2 (lines 283, 290)
-  - TraitTally.Split (`Source/ColonyCouncil/Persona/TraitChangeDefs.cs:64`): 69.1 a run; nothing costly in loops
-  - MarksMath.TryParseWhen (`Source/ColonyCouncil/Persona/MarksMath.cs:71`): 59.9 a run; in loops: string ×6 (lines 82, 89, 95)
-- **CouncilGameComponent.GameComponentTick → CouncilGameComponent.HourlyWishes**
-  - WallLights.IsAttached (`Source/ColonyCouncil/Building/WallLights.cs:21`): 167,566 a run; nothing costly in loops
-  - Beliefs.Bad (`Source/ColonyCouncil/Wishes/Beliefs.cs:175`): 94,597 a run; nothing costly in loops
-  - SocialWeb.BuildCliques (`Source/ColonyCouncil/Social/SocialWeb.cs:674`): 25,271 a run; in loops: LINQ ×8 (lines 680, 683, 684, 686); string ×1 (lines 689); Translate ×1 (lines 689); new collection ×1 (lines 685)
-  - WallLights.SideTaken (`Source/ColonyCouncil/Building/WallLights.cs:69`): 14,313 a run; nothing costly in loops
-- **ITab_Pawn_Story.FillTab**
-  - UiKit.FoldTitle (`Source/ColonyCouncil/UI/UiKit.cs:404`): 72.0 a run; nothing costly in loops
-  - StoryView.Draw (`Source/ColonyCouncil/UI/ITab_Pawn_Story.cs:83`): 60.7 a run; in loops: Translate ×1 (lines 123)
-  - CharacterView.DrawSection (`Source/ColonyCouncil/Persona/CharacterView.cs:136`): 24.0 a run; nothing costly in loops
-  - Persona.Word (`Source/ColonyCouncil/Persona/PersonaTracker.cs:324`): 14.5 a run; nothing costly in loops
+  - RoleClothesMath.Open (`Source/ColonyCouncil/Faith/RoleClothesMath.cs:160`): 4,397 a run; nothing costly in loops
+  - RoleClothesMath.Blocked (`Source/ColonyCouncil/Faith/RoleClothesMath.cs:157`): 4,378 a run; nothing costly in loops
+  - RoleClothesMath.Left (`Source/ColonyCouncil/Faith/RoleClothesMath.cs:163`): 4,032 a run; nothing costly in loops
+  - RoleClothesMath.Of (`Source/ColonyCouncil/Faith/RoleClothesMath.cs:167`): 1,037 a run; nothing costly in loops
+- **PeoplesMagicBook.GameComponentTick → PeoplesMagicWatch.Pass**
+  - PeoplesMagicWatch.Near (`Source/ColonyCouncil/Peoples/Magic/PeoplesMagicWatch.cs:280`): 2,592,000 a run; nothing costly in loops
+  - PeoplesMagicWatch.Illness (`Source/ColonyCouncil/Peoples/Magic/PeoplesMagicWatch.cs:290`): 48,708 a run; nothing costly in loops
+  - MagicModel.Learned (`Source/ColonyCouncil/Integrations/MagicModel.cs:225`): 32,973 a run; in loops: reflection ×3 (lines 247, 249, 250)
+  - PeoplesMagicMath.BaseSpell (`Source/ColonyCouncil/Peoples/Magic/PeoplesMagicMath.cs:127`): 31,104 a run; nothing costly in loops
 
