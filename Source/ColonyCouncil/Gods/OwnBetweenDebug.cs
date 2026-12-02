@@ -188,6 +188,17 @@ namespace ColonyCouncil
         [DebugAction("Rimfolk", "Gods: Tamiu's cat in the stores now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void MogMouser() => Fire(OwnHappening.MogMouser);
 
+        // ---- The content round 9 (Gods/OnMap/Between/BetweenRound9.cs) ----
+
+        [DebugAction("Rimfolk", "Gods: Cirrus's rain on the fire now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void CirrusFireRain() => Fire(OwnHappening.CirrusFireRain);
+
+        [DebugAction("Rimfolk", "Gods: Bellwether's newborn named now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void BellwetherNaming() => Fire(OwnHappening.BellwetherNaming);
+
+        [DebugAction("Rimfolk", "Gods: Smoulder's forge at night now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void SmoulderForgeNight() => Fire(OwnHappening.SmoulderForgeNight);
+
         // ---- The gods' rarest gifts (Gods/Touch/GodRareGifts.cs) ----
 
         [DebugAction("Rimfolk", "Gods: a rare gift (a god's weapon) now...", allowedGameStates = AllowedGameStates.PlayingOnMap)]

@@ -100,7 +100,7 @@ namespace ColonyCouncil
                 case OwnHappening.FaithBargain: return (25f, 12f, 20f);
                 case OwnHappening.FaithLightning: return (60f, 0f, 0f);
                 // The content round 8's three between two (Round8GodsCouncilMath.cs).
-                default: return IsRound8(h) ? Round8PaceOf(h) : (30f, 0f, 0f);
+                default: return IsRound9(h) ? Round9PaceOf(h) : IsRound8(h) ? Round8PaceOf(h) : (30f, 0f, 0f);
             }
         }
 
@@ -109,9 +109,9 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A happening is one of those between the colony's people (the content round 3's on the land come after them, then the
-        /// content round 8's, whose last three are between two again).
+        /// content round 8's, whose last three are between two again, then the content round 9's, whose last two are).
         /// </summary>
-        public static bool IsBetween(OwnHappening h) => h >= FirstBetween && !IsLand3(h) && !IsRound8Land(h);
+        public static bool IsBetween(OwnHappening h) => h >= FirstBetween && !IsLand3(h) && !IsRound8Land(h) && !IsRound9Land(h);
 
         /// <summary>
         /// The chance one that follows something (a fight, a fine piece, a body sealed, a newcomer, a hunt, an insult) comes

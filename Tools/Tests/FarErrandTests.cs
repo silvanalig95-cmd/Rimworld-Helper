@@ -34,7 +34,11 @@ public static class FarErrandTests
         // The content round's eighth part (Rimfolk_Round8_World.xml): the cook at the whale, a digger on the dust road, a grower
         // to the seed-short town, a builder to the cold hearths, a picker in the forest in fruit.
         ("Rimfolk_WS_Whale", "runner", 1, 2f), ("Rimfolk_WS_DustRoad", "diggers", 0, 2f), ("Rimfolk_WS_SeedCorn", "ask", 1, 3f),
-        ("Rimfolk_WS_ColdHearths", "ask", 1, 2f), ("Rimfolk_WS_Fruiting", "pickers", 1, 2f)
+        ("Rimfolk_WS_ColdHearths", "ask", 1, 2f), ("Rimfolk_WS_Fruiting", "pickers", 1, 2f),
+        // The content round's ninth part, the land and the world (Rimfolk_Round9_World.xml): a hunter to the year of game, a
+        // hand to the pressing, a builder to the bog road, one of the colony to the frost fair.
+        ("Rimfolk_WS_GameYear", "hunt", 0, 2f), ("Rimfolk_WS_Pressing", "hands", 0, 2f), ("Rimfolk_WS_BogRoad", "planks", 1, 2f),
+        ("Rimfolk_WS_FrostFair", "herald", 0, 2f)
     };
 
     public static int Run(Action<bool, string> check)

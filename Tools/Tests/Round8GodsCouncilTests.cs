@@ -55,8 +55,9 @@ public static class Round8GodsCouncilTests
         var land = OwnHappeningsMath.Round8Land;
         var between = OwnHappeningsMath.Round8Between;
         var eight = land.Concat(between).ToList();
-        C(eight.Count == 8 && eight.Distinct().Count() == 8 && eight.Select(h => (int)h).OrderBy(i => i).SequenceEqual(Enumerable.Range(all.Length - 8, 8)),
-            "eight, the last in the shared list, so a save's list of when each last came keeps its order");
+        C(eight.Count == 8 && eight.Distinct().Count() == 8 && eight.Select(h => (int)h).OrderBy(i => i).SequenceEqual(Enumerable.Range((int)OwnHappeningsMath.FirstRound8, 8))
+          && (int)OwnHappeningsMath.FirstRound9 == (int)OwnHappeningsMath.FirstRound8 + 8,
+            "eight, added after every older one and before the content round 9's, so a save's list of when each last came keeps its order");
         C(OwnHappeningsMath.FirstRound8 == OwnHappening.MurmurFishRain && (int)OwnHappening.MurmurFishRain == (int)OwnHappening.CirrusGlory + 1,
             "added straight after the content round 3's six");
         C(eight.All(OwnHappeningsMath.IsRound8) && !OwnHappeningsMath.IsRound8(OwnHappening.CirrusGlory) && !eight.Any(OwnHappeningsMath.IsLand3) && OwnHappeningsMath.IsLand3(OwnHappening.CirrusGlory),

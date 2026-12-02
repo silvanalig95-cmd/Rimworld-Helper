@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The content round 9, the land and the world (docs/content-round-9-world.md). The gods' cards and messages in plain
+       words, a god never named in a card's text: CC_GodR9_<what>_Title is a card's title, _TitleNamed the title where the
+       colony knows it was that god ({GOD}, the colony's name for it), _Text, _Text_2 and _Text_3 its three wordings.
+       CC_GodR9_Saw_ and CC_GodB_Saw_ lines are what the colony's book keeps, in its witness's words ({WHO}, else someone at
+       {HOME}). CC_GodB_ keys are the frame of the gods between the colony's people (Gods/OnMap/Between/Between.cs). CC_R9W_
+       keys are the round's events, council questions, camps and world events: plain words for messages and the answers'
+       impact lines. -->
+
+  <!-- ===== R9W-G1. The saplings taken ===== -->
+  <CC_GodR9_Saplings_Title>The young trees</CC_GodR9_Saplings_Title>
+  <CC_GodR9_Saplings_TitleNamed>{GOD}'s young trees</CC_GodR9_Saplings_TitleNamed>
+  <CC_GodR9_Saplings_Text>At sunrise the young trees the colony planted at {HOME} stand taller than they did yesterday, {COUNT} of them, as if a season had gone by for them overnight.</CC_GodR9_Saplings_Text>
+  <CC_GodR9_Saplings_Text_2>The {TREE} the colony planted have grown in the night. {COUNT} of the young trees at {HOME} are a good hand taller this morning than when they were last looked at.</CC_GodR9_Saplings_Text_2>
+  <CC_GodR9_Saplings_Text_3>The first sun this morning fell on the young trees planted at {HOME}, and they have come on as if it were the middle of summer: {COUNT} of them stand taller, the {TREE} among them.</CC_GodR9_Saplings_Text_3>
+  <CC_GodR9_Saw_Saplings>{WHO} found the young {TREE} the colony planted at {HOME} grown taller overnight, with the first sun on them.</CC_GodR9_Saw_Saplings>
+
+  <!-- ===== R9W-G2. The spring on the hillside ===== -->
+  <CC_GodR9_Spring_Title>A spring</CC_GodR9_Spring_Title>
+  <CC_GodR9_Spring_TitleNamed>{GOD}'s spring</CC_GodR9_Spring_TitleNamed>
+  <CC_GodR9_Spring_Text>After {DAYS} days without rain, water has come up out of the ground {PLACE} overnight. A small spring stands there now, a few steps across, clear and cold.</CC_GodR9_Spring_Text>
+  <CC_GodR9_Spring_Text_2>In the dry spell a spring has opened {PLACE}, out past the colony's ground. The earth there was dry yesterday, and this morning there is a pool of clean water on it.</CC_GodR9_Spring_Text_2>
+  <CC_GodR9_Spring_Text_3>The land round {HOME} has had no rain for {DAYS} days, but this morning there is water standing {PLACE}, bubbling up out of the ground.</CC_GodR9_Spring_Text_3>
+  <CC_GodR9_Saw_Spring>{WHO} found a spring come up out of the dry ground {PLACE} at {HOME} at dawn.</CC_GodR9_Saw_Spring>
+
+  <!-- ===== R9W-G3. The stray cat on the doorstep ===== -->
+  <CC_GodR9_StrayCat_Title>A cat on the doorstep</CC_GodR9_StrayCat_Title>
+  <CC_GodR9_StrayCat_TitleNamed>{GOD}'s cat</CC_GodR9_StrayCat_TitleNamed>
+  <CC_GodR9_StrayCat_Text>After the hard cold of the night, a cat was sitting on the doorstep at {HOME} at first light, waiting to be let in. It has not left since, and it is the colony's cat now.</CC_GodR9_StrayCat_Text>
+  <CC_GodR9_StrayCat_Text_2>A stray cat came in out of the frost in the night and was found at dawn sitting by one of the doors of {HOME}. It went in with the first person out, and it is staying.</CC_GodR9_StrayCat_Text_2>
+  <CC_GodR9_StrayCat_Text_3>Nobody saw it come, but this morning there is a cat on the doorstep at {HOME}, frost on its fur, looking at the door. It belongs to the colony now.</CC_GodR9_StrayCat_Text_3>
+  <CC_GodR9_Saw_StrayCat>{WHO} found a stray cat sitting on the doorstep at {HOME} after a hard cold night, and let it in.</CC_GodR9_Saw_StrayCat>
+
+  <!-- ===== R9W-G4. The rain on the fire (between two) ===== -->
+  <CC_GodB_CirrusFireRain_Title>Rain on the fire</CC_GodB_CirrusFireRain_Title>
+  <CC_GodB_CirrusFireRain_TitleNamed>{GOD}'s rain</CC_GodB_CirrusFireRain_TitleNamed>
+  <CC_GodB_CirrusFireRain_Text>{A} and {B} were beating out the fire at the edge of {HOME} when rain began to fall out of a sky that had been clear all day. It is putting the fire out.</CC_GodB_CirrusFireRain_Text>
+  <CC_GodB_CirrusFireRain_Text_2>Clouds came over {HOME} out of nowhere while {A} and {B} fought the fire at its edge, and now it is raining hard on the flames.</CC_GodB_CirrusFireRain_Text_2>
+  <CC_GodB_CirrusFireRain_Text_3>Rain is falling on the fire at {HOME}, and on {A} and {B}, who were beating it out. There was no rain in the sky an hour ago.</CC_GodB_CirrusFireRain_Text_3>
+  <CC_GodB_CirrusFireRain_What>the rain on the fire they fought</CC_GodB_CirrusFireRain_What>
+  <CC_GodB_Saw_CirrusFireRain>{WHO} and {OTHER} were beating out a fire at the edge of {HOME} when rain came down out of a clear sky onto it.</CC_GodB_Saw_CirrusFireRain>
+
+  <!-- ===== R9W-G5. The newborn named (between two) ===== -->
+  <CC_GodB_BellwetherNaming_Text>{A} and {B} went to look at the {BEAST} born to the colony's herd today, and between them they named it {NAME}.</CC_GodB_BellwetherNaming_Text>
+  <CC_GodB_BellwetherNaming_Text_2>The new {BEAST} has a name: {A} and {B} stood over it a while and agreed on {NAME}.</CC_GodB_BellwetherNaming_Text_2>
+  <CC_GodB_BellwetherNaming_Text_3>{A} and {B}, who look after the animals, went to see the newborn {BEAST} and called it {NAME}.</CC_GodB_BellwetherNaming_Text_3>
+  <CC_GodB_BellwetherNaming_What>the newborn {BEAST} named {NAME}</CC_GodB_BellwetherNaming_What>
+  <CC_GodB_Saw_BellwetherNaming>{WHO} and {OTHER} stood over the {BEAST} born at {HOME} today and named it {NAME}.</CC_GodB_Saw_BellwetherNaming>
+
+  <!-- ===== R9W-G6. The forge at night (between two) ===== -->
+  <CC_GodB_SmoulderForgeNight_Text>Late in the night {B} was still at the {FORGE}, and {A} came over and stayed a long while to watch the work.</CC_GodB_SmoulderForgeNight_Text>
+  <CC_GodB_SmoulderForgeNight_Text_2>{A} could not sleep and went to the {FORGE}, where {B} was working late, and watched until the work was done.</CC_GodB_SmoulderForgeNight_Text_2>
+  <CC_GodB_SmoulderForgeNight_Text_3>The {FORGE} was going late into the night, and {A} sat with {B} there and watched how the work is done.</CC_GodB_SmoulderForgeNight_Text_3>
+  <CC_GodB_SmoulderForgeNight_What>the work at the {FORGE} in the night</CC_GodB_SmoulderForgeNight_What>
+  <CC_GodB_Saw_SmoulderForgeNight>{WHO} watched {OTHER} at work at the {FORGE} late at night at {HOME}, the sparks flying.</CC_GodB_Saw_SmoulderForgeNight>
+
+  <!-- ===== The events on the map (R9W-E1 to R9W-E8) ===== -->
+  <CC_R9W_NoneRipe>None of the {PLANT} is ripe now.</CC_R9W_NoneRipe>
+  <CC_R9W_NoneLeft>None of the {PLANT} is left near the colony.</CC_R9W_NoneLeft>
+  <CC_R9W_Impact_Mark_harvest>{N} ripe {PLANT} near the colony marked for the growers to pick</CC_R9W_Impact_Mark_harvest>
+  <CC_R9W_Impact_Mark_harvestBrief>the ripe ones marked for picking</CC_R9W_Impact_Mark_harvestBrief>
+  <CC_R9W_Impact_Mark_cut>{N} {PLANT} near the colony marked for cutting, so it doesn't take hold</CC_R9W_Impact_Mark_cut>
+  <CC_R9W_Impact_Mark_cutBrief>marked for cutting</CC_R9W_Impact_Mark_cutBrief>
+  <CC_R9W_Marked_harvest>{N} ripe {PLANT} marked for picking.</CC_R9W_Marked_harvest>
+  <CC_R9W_Marked_cut>{N} {PLANT} marked for cutting.</CC_R9W_Marked_cut>
+  <CC_R9W_GrazersGone>The {BEASTS} have already gone from the fields.</CC_R9W_GrazersGone>
+  <CC_R9W_Impact_Drive>the {N} {BEASTS} in the fields run off the land</CC_R9W_Impact_Drive>
+  <CC_R9W_Impact_DriveBrief>driven off the fields</CC_R9W_Impact_DriveBrief>
+  <CC_R9W_Driven>{N} {BEASTS} driven off the colony's fields and off the land.</CC_R9W_Driven>
+  <CC_R9W_AllIn>Everyone is already in from the land.</CC_R9W_AllIn>
+  <CC_R9W_Impact_CallIn>the {N} of the colony out on the land walk home now and leave their work out there</CC_R9W_Impact_CallIn>
+  <CC_R9W_Impact_CallInBrief>everyone called in</CC_R9W_Impact_CallInBrief>
+  <CC_R9W_CalledIn>{N} of the colony are walking home out of the fog.</CC_R9W_CalledIn>
+
+  <!-- ===== The council's questions (R9W-C1 to R9W-C8) ===== -->
+  <CC_R9W_NoRock>There is no bare rock left near the colony to dig into.</CC_R9W_NoRock>
+  <CC_R9W_Impact_Dig>{N} cells of rock beside the colony marked for the miners, to be dug out as a cold store</CC_R9W_Impact_Dig>
+  <CC_R9W_Impact_DigBrief>rock marked for digging</CC_R9W_Impact_DigBrief>
+  <CC_R9W_DigMarked>{N} cells of rock marked for the miners, for a cold store in the hill.</CC_R9W_DigMarked>
+  <CC_R9W_NoGround>There is no open ground left on the felled patch for a tree.</CC_R9W_NoGround>
+  <CC_R9W_Impact_Plant>{N} young {TREE} planted on the felled ground, one each by those who go out</CC_R9W_Impact_Plant>
+  <CC_R9W_Impact_PlantBrief>young {TREE} planted</CC_R9W_Impact_PlantBrief>
+  <CC_R9W_NoScrub>There is no scrub left on the felled ground to cut.</CC_R9W_NoScrub>
+  <CC_R9W_Impact_Scrub>{N} bushes and young growth on the felled ground marked for cutting</CC_R9W_Impact_Scrub>
+  <CC_R9W_Impact_ScrubBrief>the scrub marked for cutting</CC_R9W_Impact_ScrubBrief>
+  <CC_R9W_ScrubMarked>{N} bushes and young growth on the felled ground marked for cutting.</CC_R9W_ScrubMarked>
+  <CC_R9W_NoFence>The colony can't build a fence yet.</CC_R9W_NoFence>
+  <CC_R9W_NoBank>There is no open bank by the water near the colony for a fence.</CC_R9W_NoBank>
+  <CC_R9W_Impact_Fence>a fence {N} cells long marked along the water's edge nearest the colony, for the builders</CC_R9W_Impact_Fence>
+  <CC_R9W_Impact_FenceBrief>a fence by the water</CC_R9W_Impact_FenceBrief>
+  <CC_R9W_FenceMarked>A fence {N} cells long is marked along the water's edge for the builders.</CC_R9W_FenceMarked>
+
+</LanguageData>

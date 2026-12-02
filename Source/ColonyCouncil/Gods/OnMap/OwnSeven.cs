@@ -88,6 +88,8 @@ namespace ColonyCouncil
                 Safe("the land's third round", () => OwnRound3.Hourly(b, map, now));
                 // The content round 8's five on the land (Gods/OnMap/OwnRound8.cs).
                 Safe("the land's eighth round", () => R8GLand.Hourly(b, map, now));
+                // The content round 9's three on the land (Gods/OnMap/OwnRound9.cs).
+                Safe("the land's ninth round", () => R9GLand.Hourly(b, map, now));
             }
         }
 

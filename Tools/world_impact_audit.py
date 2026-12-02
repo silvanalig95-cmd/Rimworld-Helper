@@ -183,6 +183,8 @@ CLASSES = {
     "DilemmaEffect_R8CWell": ("building",), "DilemmaEffect_R8CPaths": ("work",), "DilemmaEffect_R8CHaul": ("goods",),
     "DilemmaEffect_R8CBasket": ("goods",), "DilemmaEffect_R8CSchool": ("animal",), "WorldEffect_R8CWhaleShare": ("goods",),
     "WorldEffect_R8CStock": ("silver", "spend"), "WorldEffect_R8CForestBeasts": ("animal",),
+    # The content round's ninth part, the land and the world (World/Variety/WorldRound9.cs).
+    "WorldEffect_R9WGoods": ("goods",),
     # The gods' camps (Gods/World/GodCamps.cs): the pilgrims' prayers (their god notices, which nothing says), the seer's words.
     "DilemmaEffect_GodPilgrims": ("soft",), "DilemmaEffect_GodSeer": ("words",),
 }

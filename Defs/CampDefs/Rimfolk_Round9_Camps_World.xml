@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The content round 9's camps, the land and the world (docs/content-round-9-world.md, R9W-K1 to R9W-K4): shepherds on the
+    high pasture (the hills and mountains), eel-trappers (the marsh and the wet lands), swineherds at the pannage (the fall
+    woods) and naturalists come to see what is new on the land (the living land's newcomers, or its boom of game). Their ways
+    in Source/ColonyCouncil/Camps/CampRound9World.cs. Each in its people's age's form ([their:tribal]...). Camps' letters in
+    their flavour style; bubbles are speech, one sentence each. Goods and beasts of the player's mods first (by name), the
+    game's own after.
+  -->
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R9W_CampTendFlock</defName>
+    <reportString>tending the flock.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1500</ticks><holdTarget>true</holdTarget><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R9W_CampSpin</defName>
+    <reportString>spinning wool.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1800</ticks><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R9W_CampSetTraps</defName>
+    <reportString>setting eel traps.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1800</ticks><effecterNamed>Fishing</effecterNamed><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R9W_CampMindPigs</defName>
+    <reportString>minding the pigs.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1500</ticks><holdTarget>true</holdTarget></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_R9W_CampSketch</defName>
+    <reportString>sketching.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2000</ticks><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- ===================== R9W-K1. Shepherds on the high pasture ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_Shepherds</defName>
+    <label>shepherds</label>
+    <workerClass>ColonyCouncil.CampWorker_R9WShepherds</workerClass>
+    <arrives>8~15</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.35</weight>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <situationKinds>
+      <li>herds</li>
+      <li>drove</li>
+    </situationKinds>
+    <people>2~4</people>
+    <days>4~7</days>
+    <ages>12~65</ages>
+    <hireChance>0.1</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>RawFood</li>
+    </buys>
+    <pride>0.2</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.4</tensionPerDay>
+    <extendChance>0.35</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <tidy>Orderly</tidy>
+    <works><li>Gather</li></works>
+    <animals>
+      <li><kinds><li>Sheep</li><li>Goat</li></kinds><count>4~6</count><at>picket</at></li>
+      <li><kinds><li>Husky</li><li>LabradorRetriever</li></kinds><count>1~1</count><at>picket</at></li>
+    </animals>
+    <titles>
+      <li>Shepherds</li>
+      <li>[their:tribal] Herders on the high grass</li>
+      <li>[their:medieval] Shepherds at the summer grazing</li>
+      <li>[their:industrial] A sheep station's drovers</li>
+      <li>[their:spacer] Herders of a hill flock</li>
+    </titles>
+    <texts>
+      <li>A family of {FACTION} has brought its flock up onto the high ground, the dog working the stragglers in. {X_nameDef} told {A_nameDef} that every summer they follow the grass uphill as the snow goes off it, and asked to camp {PLACE} while the flock grazes.</li>
+      <li>[ws:herds] With {SITUATION} in the region, the shepherds of {FACTION} have taken their flock up the hills, out of the way of the great herds. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE}.</li>
+      <li>[their:tribal] Herders of {FACTION} have come up onto the high grass with their animals and a dog that never sits still. {X_nameDef} told {A_nameDef} their people take the flocks up every summer, as their grandparents did, and asked to camp {PLACE}.</li>
+      <li>[their:medieval] Shepherds of {FACTION} have driven their flock up to the summer grazing, crooks in their hands and a dog at their heels. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} until the grass gives out.</li>
+      <li>[their:industrial] Drovers of a sheep station of {FACTION} have brought a flock up into the hills for the summer. {X_nameDef} told {A_nameDef} the low pastures are grazed out, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] Herders of {FACTION} have brought a gene-bred hill flock up onto the high ground with a tracking collar on every animal. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} while the flock grazes.</li>
+    </texts>
+    <settled>
+      <li>The shepherds' camp is up {PLACE}, the flock spread over the slope below it and the dog lying with its eyes on them.</li>
+      <li>The shepherds of {FACTION} have made camp {PLACE}, and the flock has already found the best of the grass.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the shepherds camped {PLACE} says {X_pronoun} has spent enough summers on a hillside, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>The shepherds of {FACTION} whistled their flock together and drove it on over the hill.</li>
+      <li>The shepherds' camp {PLACE} is empty, and the grass where the flock grazed is cropped short.</li>
+    </farewell>
+    <lines>
+      <li>Count them again, I make it one short.</li>
+      <li>The dog does most of the work, I just walk behind.</li>
+      <li>The grass up here makes the best wool.</li>
+      <li>Keep them off the steep side, they don't know when to stop.</li>
+      <li>[morning] Out on the grass first, breakfast after.</li>
+      <li>[their:tribal] The flock knows the way up better than we do.</li>
+      <li>[their:industrial] The station wants the wool clipped before the autumn sales.</li>
+    </lines>
+    <momentLines>
+      <li>[flock] Hold still, let me look at that foot.</li>
+      <li>[flock] There's a burr in your fleece the size of my fist.</li>
+      <li>[spin] Twist and pull, twist and pull, that's all spinning is.</li>
+      <li>[spin] Another hank done, and a winter's worth to go.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} sat with the shepherds {PLACE} and heard about the summer the wolves came up the hill and the dog held them off alone.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>fleece</key>
+        <label>Buy a load of their fleece ({COUNT} silver)</label>
+        <tip>One of them carries a load of wool from their flock to the colony's gate.</tip>
+        <silver>60</silver>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and pulled a bundle of fleece off the pile. One of the family is carrying it to the colony's gate.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampBringsAny"><things><li>WoolSheep</li></things><count>40</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn how they keep a flock</label>
+        <tip>{A_nameDef} spends a few hours with them among the flock, learning to read a sheep's feet, teeth and fleece. Practice with animals.</tip>
+        <skill>Animals</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} has put a crook in {A_nameDef}'s hand and pointed at the nearest sheep.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Animals</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R9W-K2. Eel-trappers ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_EelTrappers</defName>
+    <label>eel-trappers</label>
+    <workerClass>ColonyCouncil.CampWorker_R9WEelTrappers</workerClass>
+    <arrives>8~15</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.35</weight>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <situationKinds>
+      <li>water</li>
+      <li>hunger</li>
+    </situationKinds>
+    <people>2~3</people>
+    <days>3~6</days>
+    <ages>14~65</ages>
+    <hireChance>0.1</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>Drink</li>
+    </buys>
+    <pride>0.2</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.5</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <tidy>Careless</tidy>
+    <works><li>Gather</li></works>
+    <titles>
+      <li>Eel-trappers</li>
+      <li>[their:tribal] Trappers of the wet ground</li>
+      <li>[their:medieval] Eel-trappers from the fens</li>
+      <li>[their:industrial] Marsh trappers</li>
+      <li>[their:spacer] A wetland survey crew that traps for its supper</li>
+    </titles>
+    <texts>
+      <li>A few of {FACTION} have come along the water with a stack of wicker traps on their backs, smelling of mud. {X_nameDef} told {A_nameDef} the eels run in this wet ground every year, and asked to camp {PLACE} and set their traps along the water.</li>
+      <li>[ws:water] With {SITUATION} in the region, trappers of {FACTION} have come this way looking for water the eels still run in. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE}.</li>
+      <li>[their:tribal] Trappers of {FACTION} have come out of the reeds with traps woven of willow and a canoe dragged behind them. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} and set their traps in the colony's water.</li>
+      <li>[their:medieval] Eel-trappers of {FACTION} have come up from the fens with their long wicker traps and a barrel of salt. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} a few days.</li>
+      <li>[their:industrial] Marsh trappers of {FACTION} have come with wire traps and a hand cart of salt barrels. {X_nameDef} told {A_nameDef} eels fetch a good price in the towns this year, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] A wetland survey crew of {FACTION} has set down near the colony's water with sample traps. {X_nameDef} said they eat what they catch, and asked to camp {PLACE}.</li>
+    </texts>
+    <settled>
+      <li>The eel-trappers' camp is up {PLACE}, wet traps stacked by the fire and a line of them already set along the water.</li>
+      <li>The trappers of {FACTION} have made camp {PLACE}, and there is a barrel of salt by the fire waiting for the first catch.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the eel-trappers camped {PLACE} says {X_pronoun} is tired of wet feet, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>The eel-trappers of {FACTION} took up their traps, salted the last of the catch and went on along the water.</li>
+      <li>The trappers' camp {PLACE} is empty, and only the stakes where the traps were tied are left along the bank.</li>
+    </farewell>
+    <lines>
+      <li>An eel will get out of anything if you let it think about it.</li>
+      <li>The best catch is always on the darkest night.</li>
+      <li>Salt them tonight, or they'll be no good tomorrow.</li>
+      <li>Mind the traps when you walk the bank.</li>
+      <li>[morning] Let's see what the night brought in.</li>
+      <li>[their:tribal] Weave the mouth narrow, and they can never find their way back out.</li>
+      <li>[their:industrial] Smoked, these go for three times the price in town.</li>
+    </lines>
+    <momentLines>
+      <li>[traps] Weight it down with a stone so the current doesn't take it.</li>
+      <li>[traps] There's one in this one, look at it go.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} sat with the eel-trappers {PLACE} and heard how the eels go all the way to the sea to breed and come back years later.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>eels</key>
+        <label>Buy a basket of their catch ({COUNT} silver)</label>
+        <tip>One of them carries a basket of the catch to the colony's gate: eels where Vanilla Fishing Expanded has them, else the fish of still water.</tip>
+        <silver>45</silver>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and tipped the night's catch into a basket. One of them is carrying it to the colony's gate.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampBringsAny"><things><li>VCEF_RawEel</li><li>Fish_Catfish</li><li>Fish_Tilapia</li></things><count>25</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn how they set a trap</label>
+        <tip>{A_nameDef} spends a few hours with them along the water, learning where to set a trap and how to weight it. Practice with animals, which trapping and fishing use.</tip>
+        <skill>Animals</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} has handed {A_nameDef} a wet trap and walked {A_objective} down to the water.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Animals</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R9W-K3. Swineherds at the pannage ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_Swineherds</defName>
+    <label>swineherds</label>
+    <workerClass>ColonyCouncil.CampWorker_R9WSwineherds</workerClass>
+    <arrives>8~14</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.35</weight>
+    <seasons>
+      <li>Fall</li>
+    </seasons>
+    <situationKinds>
+      <li>harvest</li>
+    </situationKinds>
+    <people>2~3</people>
+    <days>4~7</days>
+    <ages>12~65</ages>
+    <hireChance>0.1</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.12</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>RawFood</li>
+    </buys>
+    <pride>0.2</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.6</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <tidy>Careless</tidy>
+    <works><li>Gather</li></works>
+    <animals>
+      <li><kinds><li>Pig</li></kinds><count>3~5</count><at>picket</at></li>
+    </animals>
+    <titles>
+      <li>Swineherds</li>
+      <li>[their:tribal] Pig-keepers in the mast</li>
+      <li>[their:medieval] Swineherds at the pannage</li>
+      <li>[their:industrial] Hog drovers</li>
+      <li>[their:spacer] Keepers of a forest-raised herd</li>
+    </titles>
+    <texts>
+      <li>Swineherds of {FACTION} have come out of the trees with their pigs, the animals already rooting at the fallen nuts. {X_nameDef} told {A_nameDef} the woods here are thick with mast this fall, and asked to camp {PLACE} while the pigs fatten on it.</li>
+      <li>[ws:harvest] With {SITUATION} in the region, the swineherds of {FACTION} are out early to fatten their pigs before the markets. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE}.</li>
+      <li>[their:tribal] Pig-keepers of {FACTION} have come with a sounder of half-wild pigs that follow them like dogs. {X_nameDef} asked {A_nameDef} whether the pigs might eat the fallen mast under the colony's trees for a few days.</li>
+      <li>[their:medieval] Swineherds of {FACTION} have driven their pigs to the colony's woods for the pannage, as is the custom in the fall. {X_nameDef} offered the colony the usual fee, and asked to camp {PLACE}.</li>
+      <li>[their:industrial] Hog drovers of {FACTION} have come with a small herd to fatten on the woods before the sales. {X_nameDef} offered to pay for the grazing, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] Keepers of {FACTION} have brought a forest-raised herd to forage under the colony's trees, as their contract with the markets requires. {X_nameDef} asked to camp {PLACE}.</li>
+    </texts>
+    <settled>
+      <li>The swineherds' camp is up {PLACE}, and the pigs are already turning over the ground under the nearest trees.</li>
+      <li>The swineherds of {FACTION} have made camp {PLACE}, and the whole camp smells of pig.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the swineherds camped {PLACE} says {X_pronoun} has followed pigs through enough woods, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>The swineherds of {FACTION} drove their pigs on, fatter than they came, toward the market towns.</li>
+      <li>The swineherds' camp {PLACE} is empty, and the ground under the trees is turned over as if it had been ploughed.</li>
+    </farewell>
+    <lines>
+      <li>A pig on mast makes the best bacon there is.</li>
+      <li>Never turn your back on the old sow.</li>
+      <li>They'll eat anything, but they like nuts best.</li>
+      <li>Two more weeks of this and they'll be ready for market.</li>
+      <li>[morning] Count them before they spread out.</li>
+      <li>[their:tribal] The pigs find the food, we just follow them.</li>
+      <li>[their:medieval] The lord's steward takes one pig in ten for the pannage at home.</li>
+    </lines>
+    <momentLines>
+      <li>[pigs] Out of the mud, you, let me look at you.</li>
+      <li>[pigs] This one's put on weight already, feel that.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} sat with the swineherds {PLACE} and heard about the boar that followed their herd for three days and then walked into camp as if it belonged there.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>pork</key>
+        <label>Buy a side of pork ({COUNT} silver)</label>
+        <tip>One of them carries a side of pork from their own stores to the colony's gate.</tip>
+        <silver>45</silver>
+        <tension>-2</tension>
+        <warm>1</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} took the silver and cut a side from what was hanging. One of them is carrying it to the colony's gate.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampBringsAny"><things><li>Meat_Pig</li></things><count>30</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>pannage</key>
+        <label>Take their fee for the pannage</label>
+        <tip>Their pigs are eating the mast under the colony's trees, and the old custom is a fee for it: they set fifty silver out at the edge of their camp for the colony.</tip>
+        <tension>2</tension>
+        <warm>0</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} counted out the fee for the pannage and set it at the edge of their camp for the colony.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_CampGives"><what>silver</what><count>50</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn how they keep pigs</label>
+        <tip>{A_nameDef} spends a few hours with them among the pigs, learning how to move a herd and spot a sick one. Practice with animals.</tip>
+        <skill>Animals</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} has handed {A_nameDef} a stick and told {A_objective} to keep the pigs between {A_objective} and the trees.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Animals</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+  <!-- ===================== R9W-K4. Naturalists ===================== -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_Naturalists</defName>
+    <label>naturalists</label>
+    <workerClass>ColonyCouncil.CampWorker_R9WNaturalists</workerClass>
+    <arrives>8~15</arrives>
+    <minTech>Neolithic</minTech>
+    <weight>0.3</weight>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <situationKinds>
+      <li>gameyear</li>
+      <li>herds</li>
+    </situationKinds>
+    <situationWeight>3</situationWeight>
+    <people>2~3</people>
+    <days>3~5</days>
+    <ages>18~70</ages>
+    <hireChance>0.05</hireChance>
+    <joinChance>0.03</joinChance>
+    <helpChance>0.15</helpChance>
+    <help>
+      <li>tales</li>
+    </help>
+    <buys>
+      <li>Meal</li>
+      <li>Drink</li>
+    </buys>
+    <pride>0.3</pride>
+    <breakTerms>0.05</breakTerms>
+    <tensionPerDay>0.4</tensionPerDay>
+    <extendChance>0.3</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Tents</sleep>
+    <tidy>Orderly</tidy>
+    <works><li>Gather</li></works>
+    <titles>
+      <li>Naturalists</li>
+      <li>[their:tribal] Keepers of the beast-lore</li>
+      <li>[their:medieval] A herbalist and her students</li>
+      <li>[their:industrial] Naturalists from the university</li>
+      <li>[their:spacer] An ecological survey</li>
+    </titles>
+    <texts>
+      <li>A few of {FACTION} have come with notebooks, collecting jars and a great deal of patience. {X_nameDef} told {A_nameDef} they had heard there were plants and beasts on the colony's land that do not belong here, and asked to camp {PLACE} and see them.</li>
+      <li>[ws:gameyear] With {SITUATION} in the region, naturalists of {FACTION} have come to count the game. {X_nameDef} asked {A_nameDef} for leave to camp {PLACE} and walk the colony's land.</li>
+      <li>[their:tribal] Keepers of the beast-lore of {FACTION} have come to learn the new things growing and walking on this land, so their people will know them. {X_nameDef} asked {A_nameDef} to let them camp {PLACE}.</li>
+      <li>[their:medieval] A herbalist of {FACTION} has come with her students and a satchel of pressed leaves. {X_nameDef} told {A_nameDef} she has heard of strange plants on the colony's land and would see them before she dies, and asked to camp {PLACE}.</li>
+      <li>[their:industrial] Naturalists from a university of {FACTION} have come with sketchbooks and a camera on a tripod. {X_nameDef} told {A_nameDef} the colony's land is in their journals, and asked to camp {PLACE}.</li>
+      <li>[their:spacer] An ecological survey of {FACTION} has set down near the colony to record the new species on its land. {X_nameDef} asked {A_nameDef} whether they might camp {PLACE} for a few days.</li>
+    </texts>
+    <settled>
+      <li>The naturalists' camp is up {PLACE}, a table already covered in jars and drying leaves.</li>
+      <li>The naturalists of {FACTION} have made camp {PLACE}, and one of them is already lying in the grass with a notebook.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef} of the naturalists camped {PLACE} says there is more to see on the colony's land than anywhere {X_pronoun} has been, and asks whether the colony would have {X_objective}.</li>
+    </joinTexts>
+    <farewell>
+      <li>The naturalists of {FACTION} packed their jars and notebooks and went on, arguing about something they saw.</li>
+      <li>The naturalists' camp {PLACE} is empty, and the colony's land is a little better known than it was.</li>
+    </farewell>
+    <lines>
+      <li>Nobody has ever written this one down, as far as I know.</li>
+      <li>Don't touch it until I've drawn it.</li>
+      <li>It came from somewhere warmer, look at the leaves.</li>
+      <li>Every new thing on a land changes everything else on it.</li>
+      <li>[morning] The light is best for drawing now.</li>
+      <li>[their:tribal] Our children will need to know what this is called.</li>
+      <li>[their:spacer] The records say this shouldn't be here at all.</li>
+    </lines>
+    <momentLines>
+      <li>[sketch] Hold still, nearly done.</li>
+      <li>[sketch] Look at the shape of that, I've never seen one like it.</li>
+    </momentLines>
+    <helpTexts>
+      <li>[tales] {A_nameDef} sat with the naturalists {PLACE} and heard how the plants of the warm lands are moving north a little further every year.</li>
+    </helpTexts>
+    <asks>
+      <li>
+        <key>guide</key>
+        <label>Have {A_nameDef} guide them round the land</label>
+        <tip>{A_nameDef} spends a few hours walking the land with them, showing them where the new plants and beasts are, and learning a good deal from what they say. They pay for the guiding: forty silver set out at the edge of their camp.</tip>
+        <skill>Intellectual</skill>
+        <warm>2</warm>
+        <deed>traded</deed>
+        <outcomes>
+          <li>{X_nameDef} has a notebook open and is following {A_nameDef} out onto the land, asking questions the whole way.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Intellectual</skill><duration>2~3</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_CampGives"><what>silver</what><count>40</count></li>
+        </effects>
+      </li>
+      <li>
+        <key>learn</key>
+        <label>Have {A_nameDef} learn the plants with them</label>
+        <tip>{A_nameDef} spends a few hours at their table, learning to tell the plants of this land from the newcomers and which of them are good for anything. Practice in growing.</tip>
+        <skill>Plants</skill>
+        <warm>2</warm>
+        <outcomes>
+          <li>{X_nameDef} has spread out the pressed leaves on the table and is waiting for {A_nameDef} to name them.</li>
+        </outcomes>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><teacher>X</teacher><student>A</student><skill>Plants</skill><duration>2~3</duration></li>
+        </effects>
+      </li>
+    </asks>
+  </ColonyCouncil.CampKindDef>
+
+</Defs>
