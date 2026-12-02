@@ -284,6 +284,7 @@
     <workerClass>ColonyCouncil.DilemmaWorker_HerdTooBig</workerClass>
     <weight>1.2</weight>
     <cooldownDays>40</cooldownDays>
+    <cooldownGroup>herd-winter</cooldownGroup>
     <answerDays>1.5</answerDays>
     <texts>
       <li>The cold is coming, and {A_nameDef} has done the sums: the hay and kibble in store won't see the whole herd through to spring. {A_nameDef} would have {COUNT} of them marked for the butcher now, while they're fat, so the rest eat well. {B_nameDef} says the herd took years to build and spring might come early.</li>

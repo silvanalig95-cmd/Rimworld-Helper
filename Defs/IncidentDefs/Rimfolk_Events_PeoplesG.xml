@@ -106,6 +106,7 @@
     <modExtensions>
       <li Class="ColonyCouncil.HappeningExtension">
         <group>Visitors</group>
+        <cooldownGroup>gene-work</cooldownGroup>
         <mods>
           <li>Ludeon.RimWorld.Biotech</li>
         </mods>

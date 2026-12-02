@@ -684,6 +684,8 @@
       <li Class="ColonyCouncil.HappeningExtension">
         <leans><li>feasts</li></leans>
         <group>Nature</group>
+        <!-- Retired by the second review of the council's questions and the events (docs/review-events-council-2.md): kept so a save that holds it loads; never drawn. -->
+        <retired>true</retired>
         <seasons>
           <li>Winter</li>
         </seasons>

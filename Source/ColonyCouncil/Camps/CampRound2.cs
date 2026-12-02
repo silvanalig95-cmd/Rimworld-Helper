@@ -516,7 +516,8 @@ namespace ColonyCouncil
             var st = CampWorker_HerdApart.StateOf(c);
             var beast = c?.herd.Where(h => h != null && h.Spawned && !h.Dead).OrderBy(h => a != null ? h.Position.DistanceToSquared(a.Position) : 0).FirstOrDefault();
             var job = DefDatabase<JobDef>.GetNamedSilentFail("Rimfolk_R2_TendTheirHerd");
-            if (st == null || beast == null || a == null || job == null || !a.Spawned || a.Downed) return;
+            // Never one drafted, in a break or on the player's own order since the question came (OwnHappenings.Held).
+            if (st == null || beast == null || a == null || job == null || !a.Spawned || a.Downed || OwnHappenings.Held(a)) return;
             try
             {
                 if (!a.jobs.TryTakeOrderedJob(JobMaker.MakeJob(job, beast), JobTag.Misc)) return;

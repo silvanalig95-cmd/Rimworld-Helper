@@ -16,6 +16,7 @@
     <workerClass>ColonyCouncil.DilemmaWorker_HerdCount</workerClass>
     <weight>1</weight>
     <cooldownDays>40</cooldownDays>
+    <cooldownGroup>herd-winter</cooldownGroup>
     <minColonists>2</minColonists>
     <answerDays>2</answerDays>
     <texts>

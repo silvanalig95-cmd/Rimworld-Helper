@@ -100,6 +100,8 @@
     <modExtensions>
       <li Class="ColonyCouncil.HappeningExtension">
         <group>Nature</group>
+        <!-- Retired by the second review of the council's questions and the events (docs/review-events-council-2.md): kept so a save that holds it loads; never drawn. -->
+        <retired>true</retired>
         <answerDays>0.6</answerDays>
         <colonist>
           <bestAt>Animals</bestAt>

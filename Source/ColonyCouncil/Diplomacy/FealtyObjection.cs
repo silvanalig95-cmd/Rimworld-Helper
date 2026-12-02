@@ -145,6 +145,9 @@ namespace ColonyCouncil
     /// <summary>Rimfolk_DlmFealty_Swear: only from FealtyObjection.AskSwear, with their lord at the gate. Tags, why A objects: "avenger", "proud", "faith"; "pet" for a vengeance sworn for an animal.</summary>
     public class DilemmaWorker_FealtySwear : DilemmaWorker
     {
+        /// <summary>The player's own act brings it: asked at once, even in a fight (DilemmaWorker.ComesInAFight).</summary>
+        public override bool ComesInAFight => true;
+
         public override bool TryCast(Map map, out DilemmaContext ctx)
         {
             ctx = null;
@@ -207,6 +210,9 @@ namespace ColonyCouncil
     /// <summary>Rimfolk_DlmFealty_Renounce: only from FealtyObjection.AskRenounce. A the speaker; tags "clean" (they failed to protect the colony this season), "owed" (tribute still owed).</summary>
     public class DilemmaWorker_FealtyRenounce : DilemmaWorker
     {
+        /// <summary>The player's own act brings it: asked at once, even in a fight (DilemmaWorker.ComesInAFight).</summary>
+        public override bool ComesInAFight => true;
+
         public override bool TryCast(Map map, out DilemmaContext ctx)
         {
             ctx = null;

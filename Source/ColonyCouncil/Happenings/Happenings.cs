@@ -47,6 +47,17 @@ namespace ColonyCouncil
         /// </summary>
         public List<string> leans;
         /// <summary>
+        /// The subject it shares with questions and events that tell much the same thing: none of the group comes while another
+        /// of it came within its own wait, this event's minRefireDays (Dilemmas/SubjectMemory.cs).
+        /// </summary>
+        public string cooldownGroup;
+        /// <summary>
+        /// Retired: another question or event tells the same thing better (the second review of the council's questions and the
+        /// events, docs/review-events-council-2.md). Kept so a save that holds it still loads; never drawn and never fired by
+        /// Rimfolk's own timer.
+        /// </summary>
+        public bool retired;
+        /// <summary>
         /// One of Rimfolk's peoples of this calling is five times as likely to be the visitors' people (Peoples/: hungry
         /// pilgrims and pilgrims to a relic the pilgrim fellowship's, a travelling scholar and a book swapper the learned
         /// society's), for the events whose own worker picks it; nobody is shut out.

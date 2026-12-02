@@ -113,6 +113,7 @@
         <seasons>
           <li>Spring</li>
           <li>Summer</li>
+          <li>PermanentSummer</li>
         </seasons>
         <ages>14~78</ages>
         <count>6~9</count>
@@ -337,6 +338,7 @@
           <li>Spring</li>
           <li>Summer</li>
           <li>Fall</li>
+          <li>PermanentSummer</li>
         </seasons>
         <ages>16~65</ages>
         <count>2~3</count>

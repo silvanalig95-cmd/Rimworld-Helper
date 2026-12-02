@@ -175,7 +175,9 @@ public static class PeopleEvents6Tests
             C(silver.All(li => li.Element("steward")?.Value == "false"), $"{name}: the silver carried out is the sum the card says");
         }
         var tower = Ext(events["Rimfolk_Evt_StormTower"], "HappeningExtension")!;
-        C(tower.Element("seasons")!.Elements("li").Select(l => l.Value).SequenceEqual(new[] { "Spring", "Summer" }) && code.Contains("StormTower.Stormy(map)"),
+        // Spring and summer, and the summer that never ends in a jungle or a hot desert (the second review of the council's
+        // questions and the events: a summer piece comes there too).
+        C(tower.Element("seasons")!.Elements("li").Select(l => l.Value).SequenceEqual(new[] { "Spring", "Summer", "PermanentSummer" }) && code.Contains("StormTower.Stormy(map)"),
             "the storm tower only in the stormy months, on land that has storms");
         var contract = Ext(events["Rimfolk_Evt_BannerContract"], "HappeningExtension")!.Element("options")!.Elements("li").ToList();
         C(contract[1].Descendants("factor").Single().Value == "1.5" && contract[1].Descendants("tens").Single().Value == "true", "the company's share up front at half again, as the card says");

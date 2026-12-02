@@ -850,6 +850,10 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
+            // The autumn count asks the same each autumn, with the herd counted on the map and the winter's numbers
+            // (Rimfolk_Dlm_HerdCount, Animals/HerdCount.cs): where it runs, this one stands aside (the second review of the
+            // council's questions and the events).
+            if (HerdStory.On && PlayOuts.On) return false;
             var herd = YearFour.Grazers(map);
             if (herd.Count < YearFourMath.Herd) return false;
             float winter = YearFour.WinterAhead(map);

@@ -96,6 +96,9 @@ namespace ColonyCouncil
     /// </summary>
     public class DilemmaWorker_MatchAgainst : DilemmaWorker
     {
+        /// <summary>The player's own act brings it: asked at once, even in a fight (DilemmaWorker.ComesInAFight).</summary>
+        public override bool ComesInAFight => true;
+
         public override bool TryCast(Map map, out DilemmaContext ctx)
         {
             ctx = null;

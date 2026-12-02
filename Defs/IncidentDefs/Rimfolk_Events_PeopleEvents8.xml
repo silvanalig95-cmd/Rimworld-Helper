@@ -617,6 +617,7 @@
       <li Class="ColonyCouncil.HappeningExtension">
         <callings><li>editors</li></callings>
         <group>Visitors</group>
+        <cooldownGroup>gene-work</cooldownGroup>
         <mods>
           <li>Ludeon.RimWorld.Biotech</li>
         </mods>
@@ -684,6 +685,7 @@
       <li Class="ColonyCouncil.HappeningExtension">
         <callings><li>editors</li></callings>
         <group>Visitors</group>
+        <cooldownGroup>gene-work</cooldownGroup>
         <mods>
           <li>Ludeon.RimWorld.Biotech</li>
         </mods>

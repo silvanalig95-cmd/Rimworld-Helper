@@ -71,7 +71,8 @@ namespace ColonyCouncil
             var a = ctx?.a;
             var hive = CampWorker_Beekeepers.HiveOf(c, a);
             var job = DefDatabase<JobDef>.GetNamedSilentFail("Rimfolk_HelpAtHives");
-            if (hive == null || a == null || job == null || !a.Spawned || a.Downed) return;
+            // Never one drafted, in a break or on the player's own order since the question came (OwnHappenings.Held).
+            if (hive == null || a == null || job == null || !a.Spawned || a.Downed || OwnHappenings.Held(a)) return;
             try
             {
                 a.jobs.TryTakeOrderedJob(JobMaker.MakeJob(job, hive), JobTag.Misc);

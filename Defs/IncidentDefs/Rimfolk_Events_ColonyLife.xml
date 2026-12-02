@@ -451,6 +451,7 @@
     <modExtensions>
       <li Class="ColonyCouncil.HappeningExtension">
         <group>Challenge</group>
+        <cooldownGroup>child-asks</cooldownGroup>
         <minColonists>2</minColonists>
         <answerDays>1</answerDays>
         <titles>

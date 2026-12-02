@@ -94,6 +94,9 @@ namespace ColonyCouncil
     /// <summary>Rimfolk_DlmTruce_Avenger: only from TruceObjection.Ask, with their envoy at the gate. Tags: "pet" for a vendetta sworn for an animal.</summary>
     public class DilemmaWorker_TruceAvenger : DilemmaWorker
     {
+        /// <summary>The player's own act brings it: asked at once, even in a fight (DilemmaWorker.ComesInAFight).</summary>
+        public override bool ComesInAFight => true;
+
         public override bool TryCast(Map map, out DilemmaContext ctx)
         {
             ctx = null;
