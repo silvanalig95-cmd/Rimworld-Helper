@@ -1030,7 +1030,7 @@ most sense." So, in this order, three builds at a time:
   (R9P) and land and world (R9W). Running next, in worktrees: a review of the quests and storylines (RQS), a review of
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
   and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT), a review of the offices, social life and
-  character (RSO). Each is merged and released on its own.
+  character (RSO), content round 10's quests at home and storylines (R10Q). Each is merged and released on its own.
 - **Done (2 December 2026, 0.357.0; round 10): a review of the defence, trade, couriers and journeys**, in a worktree,
   merged; `docs/review-defence-trade-journeys.md`, `Tools/defence_trade_journeys_audit.py` (15 problems before, none
   after). Fixed: the defence survey counted every door as the colony's shut door (the save has 28 ruin doors round the
