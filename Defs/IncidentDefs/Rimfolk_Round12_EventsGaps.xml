@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 12's events for the gaps (docs/content-round-12-gaps.md, R12G-E1 to R12G-E8): eight events on the map, told
+    from data (HappeningWorker_R12G, a HappeningWorker_Setting that also reads the colony: Source/ColonyCouncil/Happenings/
+    Round12GapsEvents.cs), on what the second review found the events said least about: faith, the council's rules, prisoners
+    and drink, and winter. Each a trade-off the game keeps: a rule on drink (the colony's own drug policies) or a day's work to
+    make up for it, beer barrels moved in from the cold or warmed where they stand, a prisoner of another faith brought to the
+    colony's or asked to join, plain meals until the thaw or a hunt, a travelling priest's sermon or a meal and a bed, a prisoner
+    ready to join asked or let go, lamps at the dark doors or a walk round at dusk, and the drink a faith forbids sold or put
+    away. Each card has the tribal, medieval, industrial and spacer forms and one for any colony, and lines for the lands that
+    fit (Geological Landforms' among them). Nobody is hurt by the event's own doing (a hunted animal may turn as in any hunt,
+    named under the answer). No god is named and no line counts down. Plain words (event cards).
+  -->
+
+  <!-- ===================== R12G-E1. A rule on drink ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R12G_DrinkRule</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a rule on drink</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R12G</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>feasts</li></leans>
+        <group>Challenge</group>
+        <answerDays>0.6</answerDays>
+        <minColonists>3</minColonists>
+        <second>
+          <adult>true</adult>
+          <bestAt>Social</bestAt>
+        </second>
+        <titles>
+          <li>A rule on drink</li>
+          <li>{A_nameDef} and the drink</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef} has had too much to drink and is in no state to work. {B_nameDef} has brought it to the council: the colony should have a rule about drink, how often and how much. Others say {A_nameDef} should make up the lost work, and the rest of the colony should be left alone.</li>
+          <li>[hangover] {A_nameDef} drank too much last night and has done little all day for it. {B_nameDef} wants the council to make a rule about drink for everyone. Others say it is {A_nameDef}'s doing, and {A_nameDef} should make up the work.</li>
+          <li>[land:river] {A_nameDef} was found asleep on the river bank this afternoon with an empty cup beside {A_objective}. {B_nameDef} wants a rule about drink for the whole colony. Others say {A_nameDef} should make up the day's work and that will be the end of it.</li>
+          <li>[land:valley] {A_nameDef} has been drinking since the morning and the work in the valley fields has waited. {B_nameDef} asks the council for a rule on drink. Others would have {A_nameDef} make up the lost hours.</li>
+          <li>[tribal] {A_nameDef} drank too deep and lies by the fire instead of working. {B_nameDef} says the camp needs a rule about the drink. Others say {A_nameDef} should do {A_possessive} share and more tomorrow, and the rest be left alone.</li>
+          <li>[medieval] {A_nameDef} is in drink and has done no work today. {B_nameDef} asks the council to set a rule for the colony: how often its people may drink. Others say {A_nameDef} alone should answer for it with a day's labour.</li>
+          <li>[industrial] {A_nameDef} is drunk and unfit for work. {B_nameDef} wants the council to put limits on drinking for everyone. Others think {A_nameDef} should make up the hours and the matter should end there.</li>
+          <li>[spacer] {A_nameDef} is intoxicated and has missed today's work. {B_nameDef} proposes a colony rule on alcohol. Others propose that {A_nameDef} simply makes up the lost hours.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>A rule: no drinking for pleasure</label>
+            <outcome>The council made a rule for the colony: nobody drinks for pleasure from now on.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R12GDrinkRule" />
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} makes up for it with work</label>
+            <outcome>{A_nameDef} spends the next day cleaning and hauling for the colony to make up for it.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>{A_nameDef} making up the work</label><target>A</target><organizer>A</organizer><count>1</count><tasks><li>Clean</li><li>Haul</li></tasks><hours>8~18</hours><duration>3~4</duration></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Let it pass</label>
+            <outcome>The council let it pass.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R12GSetting">
+        <need>drunk</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R12G-E2. Beer in the cold ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R12G_ColdBeer</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>beer in the cold</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R12G</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>20</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>feasts</li></leans>
+        <group>Nature</group>
+        <answerDays>0.5</answerDays>
+        <seasons>
+          <li>Fall</li>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <colonist>
+          <bestAt>Cooking</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Construction</bestAt>
+        </second>
+        <titles>
+          <li>Beer in the cold</li>
+          <li>The barrels are cold</li>
+        </titles>
+        <texts>
+          <li>The barrels where the beer is brewing have gone cold, about {TALE} beside them this morning. {A_nameDef}, who brews, says beer hardly works in the cold, and spoils if it freezes. {COUNT} of the barrels have beer in them. They could be carried somewhere warm, or warmed where they stand.</li>
+          <li>[open] The beer barrels stand out in the open, and it is about {TALE} beside them. {A_nameDef} says the beer in them will barely work in this cold and will spoil if it freezes. {COUNT} of them are full. They could be carried indoors to a warm room.</li>
+          <li>[land:caves] Even in the rock the cold has reached the barrels, about {TALE} beside them. {A_nameDef} says the beer has nearly stopped working. {COUNT} of the barrels are full, and they could be moved to a warmer room or warmed where they stand.</li>
+          <li>[land:cliffs] The wind off the cliffs has chilled the room where the beer is brewing to about {TALE}. {A_nameDef} says it will spoil if it freezes. {COUNT} barrels are full.</li>
+          <li>[land:tundra] The cold has got into the beer barrels, about {TALE} beside them. Out here it will only get colder. {A_nameDef} says {COUNT} barrels of beer will spoil if they freeze.</li>
+          <li>[land:boreal] It is about {TALE} beside the beer barrels, and the forest nights are getting longer. {A_nameDef} says the {COUNT} full barrels need a warmer place.</li>
+          <li>[tribal] The brewing pots have gone cold, about {TALE} beside them. {A_nameDef} says the drink in them will spoil if the frost gets in. {COUNT} of them are full.</li>
+          <li>[medieval] The ale barrels have gone cold, about {TALE} beside them. {A_nameDef} the brewer says the ale will not work in the cold, and will be spoiled if it freezes. {COUNT} barrels are full.</li>
+          <li>[industrial] The fermenting barrels are at about {TALE}. {A_nameDef} says fermentation has nearly stopped and the beer will spoil if it freezes. {COUNT} barrels are full.</li>
+          <li>[spacer] The fermentation barrels read about {TALE}. {A_nameDef} reports that {COUNT} full barrels are at risk of spoiling if the temperature falls further.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Carry the barrels somewhere warm</label>
+            <outcome>The barrels are to be moved into a warm room, beer and all.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R12GMoveBarrels" />
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Warm the room they stand in</label>
+            <outcome>A fire is to be set in the room with the barrels, to keep the beer working.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R12GWarmBarrels" />
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Leave them</label>
+            <outcome>The barrels are left where they are.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R12GSetting">
+        <need>coldbarrel</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R12G-E3. Prayers behind the bars ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R12G_PrisonerFaith</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>prayers behind the bars</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R12G</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <answerDays>0.8</answerDays>
+        <second>
+          <adult>true</adult>
+          <bestAt>Social</bestAt>
+        </second>
+        <titles>
+          <li>Prayers behind the bars</li>
+          <li>{X_nameDef}'s faith</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, held in the colony's cell, keeps the faith of {TALE} and prays by {X_possessive} bed every morning and night. {A_nameDef}, who speaks for {BEAST} in the colony, wants the warden to bring {X_objective} to the colony's faith. {B_nameDef}, who keeps the cell, says {X_nameDef} will agree to join sooner if {X_possessive} faith is left alone.</li>
+          <li>[land:crater] {X_nameDef} prays in the cell every evening, facing the crater wall, in the way of {TALE}. {A_nameDef} wants {X_objective} brought to {BEAST}. {B_nameDef} says {X_nameDef} would join the colony sooner if {X_possessive} prayers were left alone.</li>
+          <li>[land:oasis] {X_nameDef} asked for water from the oasis to wash with before praying, as {TALE} teaches. {A_nameDef} says the colony should bring {X_objective} to {BEAST} instead. {B_nameDef} says the prayers do no harm, and that {X_nameDef} is close to joining.</li>
+          <li>[tribal] The captive {X_nameDef} sings to the spirits of {TALE} at dusk. {A_nameDef}, who keeps the colony's ways of {BEAST}, wants {X_objective} taught them. {B_nameDef} says the captive will come to the fire sooner if left to {X_possessive} own songs.</li>
+          <li>[medieval] The prisoner {X_nameDef} keeps the faith of {TALE} and will not be parted from it. {A_nameDef} would have the warden turn {X_objective} to {BEAST}. {B_nameDef} says a prisoner won over to the colony is worth more than one won over to a faith.</li>
+          <li>[industrial] {X_nameDef} is a believer in {TALE} and prays in the cell daily. {A_nameDef} wants the warden to work on converting {X_objective} to {BEAST}. {B_nameDef} thinks recruitment will go faster if the faith question is set aside.</li>
+          <li>[spacer] {X_nameDef} follows {TALE}. {A_nameDef} wants conversion to {BEAST} made part of the warden's work. {B_nameDef} recommends recruiting {X_objective} first and leaving faith alone.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Bring {X_objective} to {BEAST}</label>
+            <outcome>{A_nameDef} goes to the cell to speak with {X_nameDef}, and the warden is to bring {X_objective} to {BEAST}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R12GConvert" />
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>{A_nameDef} at the cell</label><to>Stranger</to><hours>9~19</hours><duration>1~1.5</duration></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Leave {X_possessive} faith alone and ask {X_objective} to join</label>
+            <outcome>The warden is to leave {X_nameDef}'s faith alone and ask {X_objective} to join the colony.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Resistance"><resistance>-3</resistance></li>
+              <li Class="ColonyCouncil.DilemmaEffect_PrisonerOrder"><mode>AttemptRecruit</mode></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Leave things as they are</label>
+            <outcome>The council left the warden's work as it was.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R12GSetting">
+        <need>otherfaith</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R12G-E4. The council's winter rule ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R12G_WinterRule</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the council's winter rule</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R12G</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <answerDays>0.8</answerDays>
+        <seasons>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <colonist>
+          <bestAt>Cooking</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Intellectual</bestAt>
+        </second>
+        <titles>
+          <li>The council's winter rule</li>
+          <li>A rule for the stores</li>
+        </titles>
+        <texts>
+          <li>The stores will feed the colony for about {COUNT} days, and the cooks are still making {THING}. {B_nameDef} has asked the council for a rule: plain meals only until the thaw, so the food lasts longer. {A_nameDef}, who cooks, says people work better fed well, and would rather the hunters went out for more.</li>
+          <li>[land:valley] Snow has filled the valley and the stores will feed the colony for about {COUNT} days. {B_nameDef} wants the council to rule that only plain meals are cooked until spring. {A_nameDef} would send the hunters up the valley instead.</li>
+          <li>[land:island] Nothing comes to the island in winter, and the stores will last about {COUNT} days. {B_nameDef} asks the council for a rule: no more {THING} until the thaw. {A_nameDef} says the hunters should go out first.</li>
+          <li>[land:mountains] The passes are closed and the stores hold about {COUNT} days of food. {B_nameDef} wants a council rule against cooking {THING} until spring. {A_nameDef} would rather the hunters tried the slopes.</li>
+          <li>[tribal] The meat pit holds about {COUNT} days of food, and the cooks still make {THING}. {B_nameDef} asks the council to rule that only plain food is cooked until the snow goes. {A_nameDef} says the hunters should go out first.</li>
+          <li>[medieval] The stores will last some {COUNT} days, and still the kitchen makes {THING}. {B_nameDef} would have the council forbid fine cooking until spring. {A_nameDef} would send the hunters out instead.</li>
+          <li>[industrial] At the current rate the food stocks last about {COUNT} days, and the kitchen is still making {THING}. {B_nameDef} wants a council rule: simple meals only until spring. {A_nameDef} wants a hunting trip instead.</li>
+          <li>[spacer] Food stocks will last approximately {COUNT} days at current consumption, including {THING} production. {B_nameDef} proposes a council rule limiting cooking to simple meals. {A_nameDef} proposes a hunting trip.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Plain meals until the thaw</label>
+            <outcome>The council ruled that only plain meals are cooked until the thaw. The orders for finer meals are paused.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R12GPlainMeals" />
+            </effects>
+            <ways><generosity>-1</generosity></ways>
+          </li>
+          <li>
+            <label>The hunters go out</label>
+            <outcome>The hunters go out after game for the stores.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_HuntParty"><label>a winter hunt for the stores</label><count>2</count><animals>2</animals><hours>8~15</hours></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Keep cooking as before</label>
+            <outcome>The council made no rule, and the kitchen carries on as before.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R12GSetting">
+        <need>finemeals</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R12G-E5. A priest on the winter road ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R12G_WinterPriest</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a priest on the winter road</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R12G</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>12</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>performers</li></leans>
+        <group>Visitors</group>
+        <seasons>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <ages>30~65</ages>
+        <stayHours>12~18</stayHours>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Social</bestAt>
+        </colonist>
+        <titles>
+          <li>A priest on the winter road</li>
+          <li>{X_nameDef} at the gate</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef} of {FACTION}, a priest of {X_possessive} people's faith, has come to the gate on the winter road, cold through. {X_pronoun} asks for a place by the fire for the night, and offers to give a sermon in the evening for anyone who wants to hear it.</li>
+          <li>[land:canyon] {X_nameDef}, a priest of {FACTION}, came down the canyon road in the snow and stopped at the gate. {X_pronoun} asks for shelter for the night, and offers to preach in the evening for anyone who wants to listen.</li>
+          <li>[land:hills] {X_nameDef}, a priest of {FACTION}, has walked over the snowy hills from one village to the next all winter. {X_pronoun} has stopped at the gate to ask for a fire for the night, and offers a sermon for those who want one.</li>
+          <li>[land:forest] {X_nameDef}, a priest of {FACTION}, came out of the snowy woods and up to the gate. {X_pronoun} asks for a warm place to sleep, and would preach to the colony in the evening if it wishes.</li>
+          <li>[tribal] {X_nameDef}, a spirit-speaker of {FACTION}, came to the camp through the snow. {X_pronoun} asks for a place at the fire tonight, and would tell the old stories of {X_possessive} people's faith to anyone who sits to hear them.</li>
+          <li>[medieval] {X_nameDef}, a wandering priest of {FACTION}, has come to the gate out of the snow. {X_pronoun} begs a place by the fire for the night, and offers in return to preach a sermon in the hall this evening.</li>
+          <li>[industrial] {X_nameDef}, a travelling preacher from {FACTION}, has reached the gate in the snow. {X_pronoun} asks to stay the night, and offers to hold a service in the evening for anyone interested.</li>
+          <li>[spacer] {X_nameDef}, a minister of {FACTION}'s faith, has arrived at the gate on foot through the snow. {X_pronoun} requests shelter for the night and offers to lead an evening service.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Hear {X_possessive} sermon</label>
+            <outcome>The colony gathers in the evening to hear {X_nameDef} speak of {X_possessive} faith.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Words"><label>{X_nameDef}'s sermon</label><organizer>X</organizer><spots><li>Fire</li><li>Gather</li><li>Dining</li></spots><hours>17~21</hours><duration>1~1.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>3</amount></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>A meal and a place by the fire</label>
+            <outcome>{A_nameDef} brings {X_nameDef} a hot meal, and {X_pronoun} sleeps by the gate until first light.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>a hot meal for {X_nameDef}</label><what>meals</what><count>1</count><to>Stranger</to><eat>true</eat><night>true</night></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>4</amount></li>
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Send {X_objective} on</label>
+            <outcome>{X_nameDef} went on down the winter road.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <visitorSkill>Social</visitorSkill>
+        <visitorLevel>8~14</visitorLevel>
+      </li>
+      <li Class="ColonyCouncil.R12GSetting">
+        <need>priest</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R12G-E6. The warden's word ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R12G_PrisonerReady</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the warden's word</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R12G</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>25</minRefireDays>
+    <earliestDay>8</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <answerDays>0.8</answerDays>
+        <colonist>
+          <bestAt>Social</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Shooting</bestAt>
+        </second>
+        <titles>
+          <li>The warden's word</li>
+          <li>{X_nameDef} would join</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef}, who keeps the cell, told the council today that {X_nameDef} has stopped arguing and would join the colony if asked. {B_nameDef} remembers how {X_nameDef} came here and is against it. The council can have the warden ask, let {X_objective} go home, or keep {X_objective} as before.</li>
+          <li>[land:island] There is nowhere to go from the island, and {X_nameDef} seems to have accepted it: {A_nameDef} says {X_pronoun} would join the colony if asked. {B_nameDef} does not trust {X_objective}. The council could also let {X_objective} go on the next boat.</li>
+          <li>[land:canyon] {A_nameDef} says {X_nameDef} has given up hoping {X_possessive} own people will come down the canyon for {X_objective}, and would join the colony if asked. {B_nameDef} says the council should not forget why {X_nameDef} came here.</li>
+          <li>[tribal] {A_nameDef} says the captive {X_nameDef} is ready to sit at the camp's fire as one of its own. {B_nameDef}, who fought {X_possessive} people, says no. The council must decide.</li>
+          <li>[medieval] The warden {A_nameDef} reports that the prisoner {X_nameDef} would swear to the colony if asked. {B_nameDef} counsels against it. The council may have {X_objective} asked, let {X_objective} go, or keep {X_objective} as before.</li>
+          <li>[industrial] {A_nameDef} reports that {X_nameDef}'s resistance is gone and {X_pronoun} would accept an offer to join. {B_nameDef} objects. The council has to decide.</li>
+          <li>[spacer] Warden's report: {X_nameDef} is ready to accept recruitment. {B_nameDef} has objected. The council must decide whether to recruit, release or hold.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Ask {X_objective} to join</label>
+            <outcome>The warden is to ask {X_nameDef} to join the colony.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_PrisonerOrder"><mode>AttemptRecruit</mode></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>150</xp></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Let {X_objective} go home</label>
+            <outcome>{X_nameDef} was let out of the cell and set off home.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R11CRelease" />
+            </effects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>Keep {X_objective} as before</label>
+            <outcome>The council left {X_nameDef} in the cell as before.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R12GSetting">
+        <need>ready</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R12G-E7. A dark door in the long nights ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R12G_DarkDoor</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a dark door in the long nights</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R12G</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.5</answerDays>
+        <seasons>
+          <li>Winter</li>
+          <li>PermanentWinter</li>
+        </seasons>
+        <colonist>
+          <bestAt>Shooting</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Construction</bestAt>
+        </second>
+        <titles>
+          <li>A dark door</li>
+          <li>The long nights</li>
+        </titles>
+        <texts>
+          <li>It is dark by the colony's outer doors from late afternoon now, with no light anywhere near them. {A_nameDef} came in this evening and nearly walked into the frame. {A_nameDef} wants lights set by the doors. {B_nameDef} says lights only show anyone outside where the doors are, and would rather someone walked round the walls at dusk.</li>
+          <li>[land:lake] Night comes early over the frozen lake, and there is no light by the colony's outer doors. {A_nameDef} wants lamps set there. {B_nameDef} would rather someone walked round the walls at dusk and looked out over the ice.</li>
+          <li>[land:cliffs] The cliffs cut off the last of the light early, and the colony's outer doors are dark well before supper. {A_nameDef} wants lamps there. {B_nameDef} would rather someone walked the walls at dusk.</li>
+          <li>[land:caves] The cave mouths are black from mid-afternoon, and so are the colony's outer doors. {A_nameDef} wants lamps set by them. {B_nameDef} says a walk round at dusk would do as well.</li>
+          <li>[land:crater] Shadow fills the crater early in winter, and the colony's outer doors are dark long before the meal. {A_nameDef} wants lights there. {B_nameDef} would have someone walk round at dusk instead.</li>
+          <li>[tribal] The dark comes early in the cold moon, and the ways into the camp have no fire by them. {A_nameDef} wants torches there. {B_nameDef} says it is better to walk round the camp at dusk than to light the way in for anyone.</li>
+          <li>[medieval] The long nights have come, and the doors stand dark from late afternoon. {A_nameDef} would set lights by them. {B_nameDef} would rather a watch walked the walls at dusk.</li>
+          <li>[industrial] It gets dark by four, and the outer doors have no lighting. {A_nameDef} wants lamps installed. {B_nameDef} would rather run a walk around the perimeter at dusk.</li>
+          <li>[spacer] The outer doors are unlit during the long winter evenings. {A_nameDef} wants lamps placed by them. {B_nameDef} recommends a perimeter walk at dusk instead.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Lamps by the outer doors</label>
+            <outcome>Lamps are to be set by the colony's dark outer doors.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R12GLamps" />
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>A walk round the walls at dusk</label>
+            <outcome>{A_nameDef} walks round the walls at dusk and looks out over the ground beyond.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>a walk round at dusk</label><to>Gate</to><hours>16~19</hours><duration>1.5~2</duration></li>
+            </effects>
+            <ways><openness>-1</openness></ways>
+          </li>
+          <li>
+            <label>Leave it as it is</label>
+            <outcome>The doors stay dark.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R12GSetting">
+        <need>darkgate</need>
+        <hourFrom>16</hourFrom>
+        <hourTo>21</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R12G-E8. Drink and the faith ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R12G_FaithAndDrink</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>beer and drugs in the stores</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R12G</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>12</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <answerDays>0.8</answerDays>
+        <second>
+          <adult>true</adult>
+          <bestAt>Cooking</bestAt>
+        </second>
+        <titles>
+          <li>Beer and drugs in the stores</li>
+          <li>What {BEAST} forbids</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef} keeps the faith of {BEAST}, which forbids beer, smokeleaf and other drugs, and has asked the council why the colony's stores hold {COUNT} of them, {THING} most of all. {B_nameDef} says not everyone here keeps that faith, and the stores belong to everyone. The drugs could be sold, or kept apart on a shelf of their own.</li>
+          <li>[land:oasis] The followers of {BEAST} come to the oasis to pray, and {A_nameDef} says beer and drugs have no place beside it. The stores hold {COUNT} of them, {THING} most of all. {B_nameDef} says others in the colony do not share that faith.</li>
+          <li>[land:coast] {A_nameDef}, who follows {BEAST}, found {COUNT} measures of beer, spirits and smokeleaf in the stores, {THING} most of all, brought in off the trading boats. {A_pronoun} wants the drugs gone. {B_nameDef} says not everyone follows {BEAST}.</li>
+          <li>[tribal] {A_nameDef} follows the ways of {BEAST}, which forbid the brew and the smoke. {A_pronoun} asks why the camp keeps {COUNT} measures of them, {THING} most of all. {B_nameDef} says the camp's stores are for everyone.</li>
+          <li>[medieval] {A_nameDef}, a follower of {BEAST}, has come before the council: the colony's stores hold {COUNT} measures of ale, spirits and the like, {THING} the most, and {A_pronoun} wants them gone. {B_nameDef} says not all the colony follows {BEAST}.</li>
+          <li>[industrial] {A_nameDef} follows {BEAST}, which forbids drugs and alcohol, and {A_pronoun} objects to the {COUNT} units of beer and drugs in storage, mostly {THING}. {B_nameDef} points out that not everyone shares that belief.</li>
+          <li>[spacer] {A_nameDef} has raised an objection: {BEAST} prohibits drug use, and storage holds {COUNT} units of drugs, mostly {THING}. {B_nameDef} notes that the colony's people do not all follow {BEAST}.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Sell the drugs</label>
+            <outcome>The council sent word to {FACTION}. Their people will come for the drugs and bring silver for them.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R12GStores"><what>social</what><count>40</count><upTo>true</upTo><sell>true</sell></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>A shelf of its own, out of the way</label>
+            <outcome>A small store of their own is marked for the drugs, out of the way of the rest.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R12GShelf" />
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Leave the stores as they are</label>
+            <outcome>The council left the stores as they are.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R12GSetting">
+        <need>faithdrink</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

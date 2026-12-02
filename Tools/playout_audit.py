@@ -540,6 +540,17 @@ PLAY = {
     "DilemmaEffect_R11CClearOut": "a clear-out at the fire",
     "DilemmaEffect_R11CNewBlade": "a weapon made at the bench",
     "DilemmaEffect_R11CSpareBlade": "a spare taken up",
+    # Content round 12, the gaps (docs/content-round-12-gaps.md).
+    "DilemmaEffect_R12GBrew": "a brewing ordered at the bench",
+    "DilemmaEffect_R12GStores": "goods carried to the gate by their people",
+    "DilemmaEffect_R12GWoodForGrain": "goods carried to the gate by their people",
+    "DilemmaEffect_R12GSchoolDesk": "a desk marked",
+    "DilemmaEffect_R12GHandPair": "animals led away by their people",
+    "DilemmaEffect_R12GField": "a field marked",
+    "DilemmaEffect_R12GMoveBarrels": "barrels moved by the builders",
+    "DilemmaEffect_R12GWarmBarrels": "a fire marked",
+    "DilemmaEffect_R12GLamps": "lamps marked",
+    "DilemmaEffect_R12GShelf": "a store marked",
 }
 
 # Words that say people do something together, or go somewhere on the map. Deliberately wide: the list is read by hand.

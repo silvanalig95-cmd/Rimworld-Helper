@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The content round 12's council questions and events for the gaps (docs/content-round-12-gaps.md): what each answer does,
+       on its sheet before the choice (CC_R12G_Impact_*, the short form *Brief), why an answer can't be given now, and the
+       messages as the work is set going. Plain words: event cards, messages and the interface. -->
+
+  <!-- ===================== Goods to a people at peace ===================== -->
+  <CC_R12G_NoPeople>There is no people at peace with the colony who can send someone for it now.</CC_R12G_NoPeople>
+  <CC_R12G_NotInStores>The stores do not hold enough {WHAT} for it now.</CC_R12G_NotInStores>
+  <CC_R12G_Impact_Courier>{PEOPLE}'s people come to the colony for it</CC_R12G_Impact_Courier>
+  <CC_R12G_Impact_CourierBrief>their people come for it</CC_R12G_Impact_CourierBrief>
+  <CC_R12G_StoresGo_sold>{PEOPLE} will send someone for the {N} {WHAT}, with the silver for it.</CC_R12G_StoresGo_sold>
+  <CC_R12G_StoresGo_given>{PEOPLE} will send someone for the {N} {WHAT}, a gift from the colony.</CC_R12G_StoresGo_given>
+
+  <!-- ===================== Council: the brewer's crop ===================== -->
+  <CC_R12G_BenchGone>The bench that brews it is gone or can't be used now.</CC_R12G_BenchGone>
+  <CC_R12G_CropGone>There is not enough {CROP} in the stores for a batch now.</CC_R12G_CropGone>
+  <CC_R12G_Impact_Brew>{N} batches of {DRINK} ordered at the {BENCH}, first in line, from the {CROP} in the stores</CC_R12G_Impact_Brew>
+  <CC_R12G_Impact_BrewBrief>{DRINK} brewed</CC_R12G_Impact_BrewBrief>
+  <CC_R12G_BrewOrdered>{N} batches of {DRINK} are ordered at the {BENCH}.</CC_R12G_BrewOrdered>
+
+  <!-- ===================== Council: the children's winter lessons ===================== -->
+  <CC_R12G_NoDeskKind>The colony can't build a school desk.</CC_R12G_NoDeskKind>
+  <CC_R12G_DeskThere>The colony already has a school desk.</CC_R12G_DeskThere>
+  <CC_R12G_NoDeskPlace>There is no room for a school desk in the dining room or the rec room now, or not enough to build it from.</CC_R12G_NoDeskPlace>
+  <CC_R12G_Impact_Desk>a {DESK} of {STUFF} marked in the {ROOM} for the builders; the colony's teachers can give lessons at it</CC_R12G_Impact_Desk>
+  <CC_R12G_Impact_DeskBrief>a school desk</CC_R12G_Impact_DeskBrief>
+  <CC_R12G_DeskMarked>A {DESK} is marked for the children's lessons.</CC_R12G_DeskMarked>
+
+  <!-- ===================== Council: wood for their grain ===================== -->
+  <CC_R12G_WoodForGrain>{PEOPLE} will bring {G} {GRAIN} and take {N} wood back with them.</CC_R12G_WoodForGrain>
+
+  <!-- ===================== Council: a sick prisoner and the medicine ===================== -->
+  <CC_R12G_Impact_Spare_HerbalOrWorse>{X} tended with herbal medicine or less from now on; the colony's other medicine is kept for its own</CC_R12G_Impact_Spare_HerbalOrWorse>
+  <CC_R12G_Impact_Spare_NoMeds>{X} tended without medicine from now on; the colony's medicine is kept for its own</CC_R12G_Impact_Spare_NoMeds>
+  <CC_R12G_Impact_SpareBrief>medicine kept for the colony</CC_R12G_Impact_SpareBrief>
+  <CC_R12G_Spared_HerbalOrWorse>{X} will be tended with herbal medicine or less.</CC_R12G_Spared_HerbalOrWorse>
+  <CC_R12G_Spared_NoMeds>{X} will be tended without medicine.</CC_R12G_Spared_NoMeds>
+
+  <!-- ===================== Council: the children out in the wild ===================== -->
+  <CC_R12G_NoChildFree>The colony's children already keep to an allowed area.</CC_R12G_NoChildFree>
+  <CC_R12G_Impact_HomeGround>{WHO} kept to the home area from now on (their allowed area)</CC_R12G_Impact_HomeGround>
+  <CC_R12G_Impact_HomeGroundBrief>the children kept to the home ground</CC_R12G_Impact_HomeGroundBrief>
+  <CC_R12G_HomeGroundSet>{WHO} will keep to the home area from now on.</CC_R12G_HomeGroundSet>
+
+  <!-- ===================== Council: a pair for the neighbours' herd ===================== -->
+  <CC_R12G_NoPair>There is no pair of the herd that could go now.</CC_R12G_NoPair>
+  <CC_R12G_Impact_Pair>{PAIR} led away by {PEOPLE}'s people</CC_R12G_Impact_Pair>
+  <CC_R12G_Impact_PairBrief>a pair from the herd</CC_R12G_Impact_PairBrief>
+  <CC_R12G_PairGoes_sold>{PEOPLE} will send someone with the price to lead {PAIR} away.</CC_R12G_PairGoes_sold>
+  <CC_R12G_PairGoes_given>{PEOPLE} will send someone to lead {PAIR} away, a gift from the colony.</CC_R12G_PairGoes_given>
+
+  <!-- ===================== Council: a field for the brewer or for bread ===================== -->
+  <CC_R12G_Impact_Field>a field of {N} cells beside the colony's fields, for {CROP}, for the growers to sow</CC_R12G_Impact_Field>
+  <CC_R12G_FieldMarked>A field of {N} cells is marked beside the colony's fields, for {CROP}.</CC_R12G_FieldMarked>
+
+  <!-- ===================== Events: a rule on drink ===================== -->
+  <CC_R12G_RuleThere>The colony's drug policies allow no drink for pleasure already.</CC_R12G_RuleThere>
+  <CC_R12G_Impact_Rule>no {DRINKS} for pleasure in the drug policies of the colony's grown people ({N}); a habit already formed is still fed</CC_R12G_Impact_Rule>
+  <CC_R12G_Impact_RuleBrief>a rule on drink</CC_R12G_Impact_RuleBrief>
+  <CC_R12G_RuleSet>The colony's drug policies no longer allow drink for pleasure.</CC_R12G_RuleSet>
+
+  <!-- ===================== Events: beer in the cold ===================== -->
+  <CC_R12G_NoWarmRoom>There is no warm room with space for the barrels now.</CC_R12G_NoWarmRoom>
+  <CC_R12G_Impact_MoveBarrels>{N} barrels moved by the builders into the {ROOM}, with the beer in them</CC_R12G_Impact_MoveBarrels>
+  <CC_R12G_Impact_MoveBarrelsBrief>the barrels moved somewhere warm</CC_R12G_Impact_MoveBarrelsBrief>
+  <CC_R12G_BarrelsMoving>{N} barrels are marked to be moved somewhere warm.</CC_R12G_BarrelsMoving>
+  <CC_R12G_BarrelsInOpen>The barrels stand in the open, where no fire would warm them, or there is no fire the colony can build there.</CC_R12G_BarrelsInOpen>
+  <CC_R12G_Impact_WarmBarrels>a {WARMER} marked in the room with the barrels, for the builders</CC_R12G_Impact_WarmBarrels>
+  <CC_R12G_Impact_WarmBarrelsBrief>a {WARMER} by the barrels</CC_R12G_Impact_WarmBarrelsBrief>
+  <CC_R12G_WarmerMarked>A {WARMER} is marked in the room with the barrels.</CC_R12G_WarmerMarked>
+
+  <!-- ===================== Events: prayers behind the bars ===================== -->
+  <CC_R12G_Impact_Convert>the warden works to bring {X} to {FAITH}</CC_R12G_Impact_Convert>
+  <CC_R12G_Impact_ConvertBrief>the warden converts</CC_R12G_Impact_ConvertBrief>
+  <CC_R12G_ConvertSet>The warden will work to bring {X} to {FAITH}.</CC_R12G_ConvertSet>
+
+  <!-- ===================== Events: the council's winter rule ===================== -->
+  <CC_R12G_NoFineBills>The kitchen has no orders for fine meals now.</CC_R12G_NoFineBills>
+  <CC_R12G_Impact_PlainMeals>{N} orders for {MEALS} paused until the player resumes them; plain meals only</CC_R12G_Impact_PlainMeals>
+  <CC_R12G_Impact_PlainMealsBrief>plain meals only</CC_R12G_Impact_PlainMealsBrief>
+  <CC_R12G_PlainMealsSet>{N} orders for fine meals are paused until the thaw.</CC_R12G_PlainMealsSet>
+
+  <!-- ===================== Events: a dark door ===================== -->
+  <CC_R12G_NoLampPlace>There is no place by the dark doors for a lamp the colony can build now.</CC_R12G_NoLampPlace>
+  <CC_R12G_Impact_Lamps>{N} {LAMP} marked by the dark outer doors for the builders</CC_R12G_Impact_Lamps>
+  <CC_R12G_Impact_LampsBrief>{LAMP} by the doors</CC_R12G_Impact_LampsBrief>
+  <CC_R12G_LampsMarked>{N} {LAMP} are marked by the colony's outer doors.</CC_R12G_LampsMarked>
+
+  <!-- ===================== Events: drink and the faith ===================== -->
+  <CC_R12G_NoShelf>There is no room for a store of its own now.</CC_R12G_NoShelf>
+  <CC_R12G_Impact_Shelf_room>a store of {N} cells in the {ROOM} that takes only drugs, first in line, so the haulers carry the drink there</CC_R12G_Impact_Shelf_room>
+  <CC_R12G_Impact_Shelf_open>a store of {N} cells beside the old one that takes only drugs, first in line, so the haulers carry the drink there</CC_R12G_Impact_Shelf_open>
+  <CC_R12G_Impact_ShelfBrief>a shelf for the drink</CC_R12G_Impact_ShelfBrief>
+  <CC_R12G_ShelfMarked>A store of {N} cells is marked for the colony's drink and drugs.</CC_R12G_ShelfMarked>
+
+</LanguageData>
