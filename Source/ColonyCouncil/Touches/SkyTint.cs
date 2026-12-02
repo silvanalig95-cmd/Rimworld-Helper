@@ -7,8 +7,9 @@ using Verse;
 namespace ColonyCouncil
 {
     /// <summary>
-    /// A faint color cast on the sky for two of Rimfolk's conditions: a cool night under the comet, warmer daylight in a
-    /// warm spell. Only the colors change. The light level (the sky's glow, which the game uses for plants, darkness
+    /// A faint color cast on the sky for three of Rimfolk's conditions: a cool night under the comet, warmer daylight in a
+    /// warm spell, a green sky before the hail and under it (its letter's "the sky has turned a sickly green"). Only the
+    /// colors change. The light level (the sky's glow, which the game uses for plants, darkness
     /// and work) is handed back exactly as it already is, so nothing grows, works or sleeps differently.
     /// </summary>
     /// <remarks>
@@ -74,6 +75,29 @@ namespace ColonyCouncil
             }
         }
 
+        // ---------------- The hail ----------------
+
+        /// <summary>The hail's sky, as its letter has it: a sickly green while it is coming, a grey-green while it falls.</summary>
+        private static readonly Color HailComing = new Color(0.92f, 1.04f, 0.88f), HailFalling = new Color(0.96f, 1f, 0.95f);
+
+        public static SkyTarget? Hail(GameCondition_Hail c, Map map) => HailLerp(c, map) > 0f ? Tinted(c, map, c.Coming ? HailComing : HailFalling, "hail sky") : null;
+
+        /// <summary>By day (a green sky can't be seen at night), faded in and out over half an hour.</summary>
+        public static float HailLerp(GameCondition c, Map map)
+        {
+            if (!VisualTouches.On || map == null || c == null) return 0f;
+            try
+            {
+                float day = Mathf.InverseLerp(0.2f, 0.5f, GenCelestial.CurCelestialSunGlow(map));
+                return Safe(MaxBlend * day * GameConditionUtility.LerpInOutValue(c, 1250f));
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("hail sky blend", e);
+                return 0f;
+            }
+        }
+
         // ---------------- The tint ----------------
 
         private static SkyTarget? Tinted(GameCondition c, Map map, Color m, string what)
@@ -120,7 +144,7 @@ namespace ColonyCouncil
                     manager.GetAllGameConditionsAffectingMap(map, conditions);
                     foreach (var other in conditions)
                     {
-                        if (other is GameCondition_Comet || other is GameCondition_WarmSpell) skies++;
+                        if (other is GameCondition_Comet || other is GameCondition_WarmSpell || other is GameCondition_Hail) skies++;
                         else if (other != null && other.SkyTarget(map).HasValue) skies += 2;
                     }
                     conditions.Clear();

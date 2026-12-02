@@ -152,6 +152,11 @@ namespace ColonyCouncil
         /// <summary>Still only coming: the sky warns of it.</summary>
         public bool Coming => TicksPassed < LeadTicks;
 
+        // The sky turns green as its letter says, by day, then grey-green under the hail (colors only: Touches/SkyTint.cs).
+        public override SkyTarget? SkyTarget(Map map) => SkyTint.Hail(this, map);
+
+        public override float SkyTargetLerpFactor(Map map) => SkyTint.HailLerp(this, map);
+
         /// <summary>Hail is falling on this map now (not just coming).</summary>
         public static bool Falling(Map map)
         {

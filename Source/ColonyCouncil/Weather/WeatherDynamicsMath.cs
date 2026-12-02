@@ -29,6 +29,8 @@ namespace ColonyCouncil
     {
         public float rainRate, snowRate;
         public bool storm, fog, windy, cloudy, dust, special;
+        /// <summary>A rain that floods (Odyssey's torrential rain: its name, its worker or its overlay say so, whatever its rain rate).</summary>
+        public bool torrent;
     }
 
     /// <summary>
@@ -104,13 +106,47 @@ namespace ColonyCouncil
             if (t.special) return WeatherKind.Special;
             if (t.storm) return t.rainRate > 0.1f || t.snowRate > 0.05f ? WeatherKind.Storm : WeatherKind.DryStorm;
             if (t.snowRate > 0.05f) return WeatherKind.Snow;
-            if (t.rainRate >= 1.5f) return WeatherKind.Downpour;
+            if (t.rainRate >= 1.5f || t.torrent && t.rainRate > 0.1f) return WeatherKind.Downpour;
             if (t.rainRate > 0.1f) return WeatherKind.Rain;
             if (t.fog) return WeatherKind.Fog;
             if (t.dust) return WeatherKind.Dust;
             if (t.windy) return WeatherKind.Windy;
             if (t.cloudy) return WeatherKind.Cloudy;
             return WeatherKind.Clear;
+        }
+
+        /// <summary>
+        /// The moods ordinary weather gives anyone out in it: the game's soaking wet (every rain of the game's and most mods'
+        /// carries it), ReGrowth's wet from its drizzles, and Odyssey's blowing sand. A weather with one of these is no
+        /// special weather for it (the review of the weather, 2 December 2026: the game's own rains were read as special for
+        /// their soaking, so nothing Rimfolk does with rain reached them).
+        /// </summary>
+        public static readonly string[] OrdinaryMoods = { "SoakingWet", "RG_Wet", "BlowingSand" };
+
+        /// <summary>A mood of its own: a weather thought that isn't one of the <see cref="OrdinaryMoods"/> (a pall's, a psychic rain's).</summary>
+        public static bool OwnMood(string mood) => !string.IsNullOrEmpty(mood) && Array.IndexOf(OrdinaryMoods, mood) < 0;
+
+        /// <summary>
+        /// A weather some event or other mod brings for its own reasons, which the dynamics leave alone: the only very good
+        /// one (a double rainbow); one that poisons, or whose name says it is toxic or acid; one a monolith brings; one with a
+        /// mood of its own; and a very bad one that isn't a storm (blood rain, acid or psychic rain, a long night). A very bad
+        /// storm (dry lightning, a dust storm) is weather like any other.
+        /// </summary>
+        public static bool Special(string defName, string mood, bool veryGood, bool veryBad, bool poisons, bool monolith, bool lightning)
+        {
+            string n = (defName ?? "").ToLowerInvariant();
+            return veryGood || poisons || monolith || OwnMood(mood) || veryBad && !lightning || n.Contains("tox") || n.Contains("acid");
+        }
+
+        /// <summary>A rain that floods by its name, its worker's or an overlay's name (Odyssey's torrential rain has the game's ordinary rain rate).</summary>
+        public static bool Torrential(string defName, string worker, IEnumerable<string> overlays)
+        {
+            bool Has(string s) => s != null && s.IndexOf("Torrential", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (Has(defName) || Has(worker)) return true;
+            if (overlays != null)
+                foreach (var o in overlays)
+                    if (Has(o)) return true;
+            return false;
         }
 
         /// <summary>Rain falls in it (rain, a downpour, a storm with rain).</summary>

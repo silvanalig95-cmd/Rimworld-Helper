@@ -363,12 +363,15 @@ namespace ColonyCouncil
             return Strip(fitting[(seed % fitting.Count + fitting.Count) % fitting.Count]);
         }
 
-        /// <summary>Thunderstorms, dust storms, petal storms: any weather with "storm" or "thunder" in its name.</summary>
+        /// <summary>
+        /// Thunderstorms, dust storms, petal storms, hurricanes (Dynamic Atmosphere's, Vanilla Psycasts Expanded's): any
+        /// weather with "storm", "thunder" or "hurricane" in its name.
+        /// </summary>
         public static bool IsStorm(WeatherDef w)
         {
             if (w == null) return false;
             string n = w.defName.ToLowerInvariant();
-            return n.Contains("thunder") || n.Contains("storm");
+            return n.Contains("thunder") || n.Contains("storm") || n.Contains("hurricane");
         }
 
         /// <summary>

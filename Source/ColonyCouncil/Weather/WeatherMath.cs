@@ -136,6 +136,15 @@ namespace ColonyCouncil
         /// <summary>Days in the game's year, and in a quadrum.</summary>
         public const int YearDays = 60, QuarterDays = 15;
 
+        /// <summary>
+        /// The chance in an hour that one layer of a filth under the open sky washes off (Weather/RainWash.cs): none in a
+        /// drizzle (a rain rate under 0.6: ReGrowth's drizzles, a rain only setting in) and none while it snows (the game's
+        /// snows carry a rain rate of 1 as well, and snow covers the yard rather than washing it), 15 % an hour in the
+        /// game's rain, a quarter at most.
+        /// </summary>
+        public static float WashChance(float rainRate, float snowRate) =>
+            snowRate >= 0.05f || !(rainRate >= 0.6f) ? 0f : Math.Min(0.25f, 0.15f * rainRate);
+
         /// <summary>One hour looked at.</summary>
         public static void AddHour(WeatherDay d, bool rain, bool snow, bool storm, bool fog, float temp, bool cover = false)
         {
