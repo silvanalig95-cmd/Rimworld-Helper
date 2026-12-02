@@ -328,12 +328,16 @@ namespace ColonyCouncil
             return R10QMath.DryMonths(summer, dry, drought);
         }
 
-        /// <summary>A plant the strip's cutting takes: grass, brush and trees, never a crop in a growing zone, a tree the game won't cut on its own (an anima tree), or the tree not of this land.</summary>
+        /// <summary>
+        /// A plant the strip's cutting takes: grass, brush and trees, never a crop in a growing zone, a tree the game won't cut on
+        /// its own (an anima tree), the tree not of this land, or a tree at all while someone at home holds felling wrong (as the
+        /// jungle cut back at the walls leaves them: Happenings/Round8Events.cs).
+        /// </summary>
         public static bool Cuttable(Map map, Plant p)
         {
             if (p == null || !p.Spawned || p.def.plant == null) return false;
             if (p.Position.GetZone(map) is Zone_Growing) return false;
-            if (p.def.plant.IsTree && !p.def.plant.allowAutoCut) return false;
+            if (p.def.plant.IsTree && (!p.def.plant.allowAutoCut || !R8E.TreesAllowed(map))) return false;
             return NewcomerBook.Of(map)?.tree != p;
         }
 
@@ -645,6 +649,21 @@ namespace ColonyCouncil
                 CouncilLog.ErrorOnce("round 10 quests: their caravan", e);
                 return false;
             }
+        }
+
+        /// <summary>
+        /// Over: the road is taken out of the snow-clearing area again, so the colony's cleaners don't walk out to the edge of
+        /// its land after every snowfall for good; a cell of the colony's home area is left as it is (the player's own).
+        /// </summary>
+        public override void Release(Mission m)
+        {
+            var map = m.Map;
+            var area = map?.areaManager?.SnowOrSandClear;
+            if (map == null || area == null || m.started < 0) return;
+            var home = map.areaManager.Home;
+            foreach (var c in RoadCells(map, R10Q.Rect(m)))
+                if (area[c] && (home == null || !home[c]))
+                    area[c] = false;
         }
 
         public override LookTargets Targets(Mission m)

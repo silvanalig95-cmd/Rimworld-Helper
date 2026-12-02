@@ -83,9 +83,10 @@
   <CC_R8G_Impact_CasketBrief>into the casket</CC_R8G_Impact_CasketBrief>
   <CC_R8G_CasketGoing>{PAWN_nameDef} is going to the casket, to sleep until a cure is found.</CC_R8G_CasketGoing>
   <CC_R8G_NoLights>No lights are left on in empty rooms now.</CC_R8G_NoLights>
-  <CC_R8G_Impact_Lights>{0} lights in empty rooms switched off by hand</CC_R8G_Impact_Lights>
+  <CC_R8G_Impact_Lights>{0} lights in empty rooms switched off by hand for the night, and on again at first light</CC_R8G_Impact_Lights>
   <CC_R8G_Impact_LightsBrief>lights switched off</CC_R8G_Impact_LightsBrief>
-  <CC_R8G_LightsMarked>{N} lights in empty rooms are to be switched off.</CC_R8G_LightsMarked>
+  <CC_R8G_LightsMarked>{N} lights in empty rooms are to be switched off for the night.</CC_R8G_LightsMarked>
+  <CC_R8G_LightsBack>It is light again: the {N} lights switched off for the night are to be switched on.</CC_R8G_LightsBack>
   <CC_R8G_NoRoom>{PAWN} has no bedroom.</CC_R8G_NoRoom>
   <CC_R8G_HasLight>The room already has a light.</CC_R8G_HasLight>
   <CC_R8G_Impact_Lamp>A {0} set up in {1}'s bedroom</CC_R8G_Impact_Lamp>

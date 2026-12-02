@@ -82,7 +82,9 @@ namespace ColonyCouncil
         /// <summary>The fourth round: what the storm threw up on the shore, gathered in or left to the sea.</summary>
         R4EShore,
         /// <summary>The fourth round: ice on the paths outside the doors, gritted or left until it thaws.</summary>
-        R4EIce
+        R4EIce,
+        /// <summary>The eighth round's council (Dilemmas/DilemmaWorkers_Round8.cs): lights switched off for a short night, switched back on at first light.</summary>
+        R8GLights
     }
 
     /// <summary>One thing an answer keeps on the map for a while, and when it ends.</summary>
@@ -291,6 +293,7 @@ namespace ColonyCouncil
                 case TimedKind.R4EShore:
                 case TimedKind.R4EIce:
                     return R4EMap.Step(k, now);
+                case TimedKind.R8GLights: return R8GLightsBack.Step(k, now);
                 default: return true;
             }
         }
@@ -362,6 +365,9 @@ namespace ColonyCouncil
                 case TimedKind.R4EShore:
                 case TimedKind.R4EIce:
                     R4EMap.End(k, early);
+                    break;
+                case TimedKind.R8GLights:
+                    R8GLightsBack.End(k);
                     break;
             }
         }

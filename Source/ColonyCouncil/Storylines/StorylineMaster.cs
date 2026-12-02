@@ -619,7 +619,8 @@ namespace ColonyCouncil
                 default:
                     Heir(m, s, map);
                     if (Stay(m, map, now, s.xName ?? x.LabelShort)) return;
-                    bool heir = s.Has("fine");
+                    // The heir's ending only with the master here to see it: their people alone tell of an evening remembering them.
+                    bool heir = MasterFlow.Heir(s.Has("fine"), s.Has("noMaster"));
                     Say(x, m, heir ? "heir" : "remembered");
                     SeeOff(m, map);
                     Missions.Goodwill(m, m.goodwill);

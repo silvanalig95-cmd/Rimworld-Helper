@@ -752,7 +752,7 @@ namespace ColonyCouncil
             try
             {
                 var td = a.training.NextTrainableToTrain();
-                if (td != null) a.training.Train(td, vet, false);
+                if (td != null) R8CCamps.TrainKeepingMaster(a, td, vet);
             }
             catch (Exception e)
             {

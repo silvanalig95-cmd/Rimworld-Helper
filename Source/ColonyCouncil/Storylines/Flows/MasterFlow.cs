@@ -7,9 +7,10 @@ namespace ColonyCouncil
     /// carver of a neighbouring people (the artisans' first): 1. asks to work some days at the colony's art bench and carve one
     /// last piece, the colony's carvers watching and learning beside them; at the end a card asks whether the piece stays with
     /// the colony or goes to their people's hall. 2. With someone of the colony taught, the master asks to see a piece of that
-    /// carver's own, good or better, and pays its worth. 3. A season later their people bring what the master left the colony
-    /// after the master died at home, old, and keep an evening of remembering at the colony. Nobody taught, or nothing made,
-    /// the master simply goes home.
+    /// carver's own, good or better, and pays its worth. 3. A season later the master, who has put the chisel down for good,
+    /// comes once more with one or two of their people and a last small piece for the colony (their people alone when the
+    /// master can no longer travel), and they spend the evening at the colony. Nobody taught, or nothing made, the master
+    /// simply goes home.
     /// </summary>
     public sealed class MasterFlow : StorylineFlow
     {
@@ -96,6 +97,12 @@ namespace ColonyCouncil
 
         /// <summary>What they pay for the pupil's piece: its worth, and a quarter more for a fine one.</summary>
         public static int TestPay(float worth, bool fine) => Math.Max(30, StorylineMath.Round10(Safe(worth) * (fine ? 1.25f : 1f)));
+
+        /// <summary>
+        /// The last visit ends as the pupil's heirship only when the pupil's piece was a fine one and the master came; with the
+        /// master no longer able to travel, their people's visit is one of remembering.
+        /// </summary>
+        public static bool Heir(bool finePiece, bool masterAway) => finePiece && !masterAway;
 
         /// <summary>The people who bring the master's legacy and keep the evening of remembering: two or three.</summary>
         public static int Mourners(float roll) => 2 + Clamp((int)Math.Floor(Safe(roll) * 2f), 0, 1);
