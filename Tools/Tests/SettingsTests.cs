@@ -130,9 +130,13 @@ public static class SettingsTests
         Check(peoples.IndexOf("diplomacyFealty") == peoples.IndexOf("diplomacyPacts") + 1, "fealty right under pacts");
         Check(Regex.IsMatch(File.ReadAllText(Path.Combine(sourceDir, "Diplomacy", "Fealty.cs")),
             @"public static bool On => Pacts\.On && \(ColonyCouncilMod\.Settings\?\.diplomacyFealty \?\? true\)"), "pacts off, no new pact of fealty either");
-        // A row hangs indented only under a parent on its own page; elsewhere it stands alone.
+        // A row hangs indented only under a parent under its own heading on its own page; elsewhere it stands alone (the
+        // interface review: a parent anywhere on the page made rows look as if they hung under the row above them).
         foreach (var e in all.Where(e => e.Parent != null))
-            Check(e.Indented == (SettingsCatalog.Find(e.Parent)?.page == e.page), $"{e.id}: indented only under a parent on its page");
+        {
+            var parentRow = SettingsCatalog.Find(e.Parent);
+            Check(e.Indented == (parentRow != null && parentRow.page == e.page && parentRow.section == e.section), $"{e.id}: indented only under a parent under its own heading");
+        }
         // Each page's headings come in one run each, so a heading is never drawn twice on a page.
         foreach (var p in SettingsCatalog.Pages)
         {
@@ -310,10 +314,10 @@ public static class SettingsTests
             Check(systems.Any(e => e.id == f), $"the setups reach {f}");
         Check(systems.All(e => Value("everything", e.id) == "true"), "everything on: every system on, the switches under them too");
         Check(systems.Where(e => SettingsCatalog.CouncilSections.Contains(e.section)).All(e => Value("councilOnly", e.id) == "true"), "council only: the council and the story on");
-        Check(systems.Where(e => !SettingsCatalog.CouncilSections.Contains(e.section)).All(e => e.Indented ? Value("councilOnly", e.id) == null : Value("councilOnly", e.id) == "false"),
+        Check(systems.Where(e => !SettingsCatalog.CouncilSections.Contains(e.section)).All(e => !SettingsCatalog.TopLevel(e) ? Value("councilOnly", e.id) == null : Value("councilOnly", e.id) == "false"),
             "council only: every other part's own switch off, the switches under them left as they are");
         Check(SettingsCatalog.AdvisorSystems.All(f => Value("advisorOnly", f) == "true")
-              && systems.Where(e => !SettingsCatalog.AdvisorSystems.Contains(e.id)).All(e => e.Indented ? Value("advisorOnly", e.id) == null : Value("advisorOnly", e.id) == "false"),
+              && systems.Where(e => !SettingsCatalog.AdvisorSystems.Contains(e.id)).All(e => !SettingsCatalog.TopLevel(e) ? Value("advisorOnly", e.id) == null : Value("advisorOnly", e.id) == "false"),
             "advisor only: the advisor and its plan, every other part's own switch off");
         Check(Value("advisorOnly", "stakes") == "AdvisorOnly" && Value("advisorOnly", "enableWishes") == "false", "advisor only: no wishes, no mood effects");
         Check(systems.All(e => fields.TryGetValue(e.id, out var t) && t.def == "true"), "every system the setups reach is on by default");

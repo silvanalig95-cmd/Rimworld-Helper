@@ -381,8 +381,10 @@
   <CC_Settings_HudMoodMargin_Tip>Someone this close above their own minor break line counts as at risk: orange on the board, first in its order, and on the hover card.</CC_Settings_HudMoodMargin_Tip>
   <CC_SetNote_HudMoodMargin>How close above their own break line someone turns orange on the board and the card.</CC_SetNote_HudMoodMargin>
   <CC_Settings_HudFoodWarn>Food orange under {0} days</CC_Settings_HudFoodWarn>
+  <CC_Settings_HudFoodWarn_Tip>The food line on the vitals panel turns orange when the colony has fewer days of food than this.</CC_Settings_HudFoodWarn_Tip>
   <CC_SetNote_HudFoodWarn>The vitals' food line turns orange with less food than this.</CC_SetNote_HudFoodWarn>
   <CC_Settings_HudFoodBad>Food red under {0} days</CC_Settings_HudFoodBad>
+  <CC_Settings_HudFoodBad_Tip>The food line on the vitals panel turns red when the colony has fewer days of food than this. Four days is where the advisor calls food low.</CC_Settings_HudFoodBad_Tip>
   <CC_SetNote_HudFoodBad>And red with less than this; four days is where the advisor calls food low.</CC_SetNote_HudFoodBad>
   <CC_Settings_HudReset>Put the panels and the hover card back as shipped</CC_Settings_HudReset>
   <CC_Settings_HudReset_Tip>Their places, sizes and options, and the switches under "On-screen panels" and "Hover card", as Rimfolk ships them.</CC_Settings_HudReset_Tip>
@@ -394,6 +396,7 @@
   <CC_Settings_HoverCard_Tip>Rest the mouse on a colonist on the map and, after a moment, a small card shows what matters most about them now: their mood and break lines, the two or three most pressing things, and what they're doing. It stays out of the game's way: not while dragging, placing, targeting, or over a window.</CC_Settings_HoverCard_Tip>
   <CC_SetNote_HoverCard>Rest the mouse on a colonist: their mood and what matters most right now.</CC_SetNote_HoverCard>
   <CC_Settings_HoverDelay>Wait before showing: {0} seconds</CC_Settings_HoverDelay>
+  <CC_Settings_HoverDelay_Tip>How long the mouse must rest on someone on the map before their hover card shows.</CC_Settings_HoverDelay_Tip>
   <CC_SetNote_HoverDelay>How long the mouse rests on someone before their card shows.</CC_SetNote_HoverDelay>
   <CC_SetLabel_HoverModifier>Only while holding</CC_SetLabel_HoverModifier>
   <CC_SetTip_HoverModifier>Show the card only while this key is held, so it never shows by itself.</CC_SetTip_HoverModifier>
@@ -406,7 +409,7 @@
   <CC_SetNote_HoverKey_Shift>The card shows only while Shift is held.</CC_SetNote_HoverKey_Shift>
   <CC_SetNote_HoverKey_Ctrl>The card shows only while Ctrl is held.</CC_SetNote_HoverKey_Ctrl>
   <CC_SetLabel_HoverWho>For</CC_SetLabel_HoverWho>
-  <CC_SetTip_HoverWho>Whom the card shows for.</CC_SetTip_HoverWho>
+  <CC_SetTip_HoverWho>Whose hover card shows when the mouse rests on them. Colonists means the colony's free colonists only; the other choice adds its slaves and prisoners.</CC_SetTip_HoverWho>
   <CC_HoverWho_Colonists>Colonists</CC_HoverWho_Colonists>
   <CC_HoverWho_Everyone>Colonists, slaves and prisoners</CC_HoverWho_Everyone>
   <CC_SetNote_HoverWho_Colonists>The colony's free colonists.</CC_SetNote_HoverWho_Colonists>
@@ -424,6 +427,7 @@
   <CC_Settings_HoverConcerns_Tip>The most pressing things about them, most urgent first: bleeding or a condition that can kill, a mental break or the break line, hunger and exhaustion, strain, a wish waiting, wavering certainty, and the biggest moods dragging them down with what would help.</CC_Settings_HoverConcerns_Tip>
   <CC_SetNote_HoverConcerns>Bleeding, a break, hunger, strain, a wish, the biggest moods dragging them down.</CC_SetNote_HoverConcerns>
   <CC_Settings_HoverLines>...at most {0} lines</CC_Settings_HoverLines>
+  <CC_Settings_HoverLines_Tip>The most lines of concerns the hover card lists for someone. Anything critical always shows, even past this number.</CC_Settings_HoverLines_Tip>
   <CC_SetNote_HoverLines>Anything critical always shows, even beyond this.</CC_SetNote_HoverLines>
   <CC_Settings_HoverDoing>What they're doing</CC_Settings_HoverDoing>
   <CC_Settings_HoverDoing_Tip>Their current job, in the game's words.</CC_Settings_HoverDoing_Tip>
@@ -432,8 +436,10 @@
   <CC_Settings_HoverHideGameTip_Tip>While the card shows for someone, the game's own small tooltip for them (name, weapon, health) stays away so it doesn't cover the card. Everyone else's tooltips are left alone.</CC_Settings_HoverHideGameTip_Tip>
   <CC_SetNote_HoverHideGameTip>The game's own tooltip for them is hidden while their card shows.</CC_SetNote_HoverHideGameTip>
   <CC_Settings_HoverScale>Card size: {0}</CC_Settings_HoverScale>
+  <CC_Settings_HoverScale_Tip>The size of the hover card. Larger is easier to read on a big screen; smaller covers less of the map.</CC_Settings_HoverScale_Tip>
   <CC_SetNote_HoverScale>Bigger for large screens, smaller to keep more of the map in view.</CC_SetNote_HoverScale>
   <CC_Settings_HoverOpacity>Card background: {0}</CC_Settings_HoverOpacity>
+  <CC_Settings_HoverOpacity_Tip>How solid the hover card's background is. Lower lets more of the map show through it.</CC_Settings_HoverOpacity_Tip>
   <CC_SetNote_HoverOpacity>Fainter to see the map through it.</CC_SetNote_HoverOpacity>
   <!-- The inventory -->
   <CC_Pnl_I_Empty>Nothing in storage.</CC_Pnl_I_Empty>

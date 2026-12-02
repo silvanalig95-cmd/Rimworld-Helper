@@ -204,7 +204,7 @@ public static class ReviewSaintsPowersBeastsTests
         C(Between(night, "internal static void DeadRoadStep(", "// ================= Another sky").Contains("if (p.count % 3 == 0) QWLand.Mist(map, cell, 1, 1.5f);"),
             "a low mist left lying along the dead's road");
         var trickle = Between(Code("Integrations/QWSweep.cs"), "public static bool Trickle(", "/// <summary>");
-        C(trickle.Contains("if (!InView(map, cell)) return false;") && Between(Code("Nature/QWLand.cs"), "internal static int Mist(Map map, IntVec3 at, int count, float radius = 4f)", ";").Contains("!On ||"),
+        C(trickle.Contains("if (!InView(map, cell)) return Unseen(map);") && Between(Code("Nature/QWLand.cs"), "internal static int Mist(Map map, IntVec3 at, int count, float radius = 4f)", ";").Contains("!On ||"),
             "each shows only with Quiet Wonders on and in view");
 
         // ---- Lighter passes ----

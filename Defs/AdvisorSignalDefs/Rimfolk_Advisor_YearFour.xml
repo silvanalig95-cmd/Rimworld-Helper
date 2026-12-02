@@ -78,7 +78,8 @@
     <defName>Rimfolk_Adv_SnowPaths</defName>
     <label>deep snow and nowhere to clear</label>
     <workerClass>ColonyCouncil.AdvisorWorker_SnowPaths</workerClass>
-    <article>Council_AlmMod_D_SeasonalWeather</article>
+    <!-- Rimfolk's weather page, shown in every game (the Seasonal Weather page it pointed to shows only with that mod). -->
+    <article>Council_Alm_C_Weather</article>
     <category>Work</category>
     <importance>0.6</importance>
     <tips>

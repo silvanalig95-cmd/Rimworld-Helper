@@ -475,6 +475,8 @@ namespace ColonyCouncil
         private int unread;
         private float unreadAt = -1f;
         private string unreadLabel;
+        // The dialog's fixed words, translated once when it opens rather than on every frame.
+        private readonly string intro, closeLabel, goLabel, goTip, markTip;
 
         protected override string FrameTitle => letter.Label.CapitalizeFirst();
 
@@ -487,6 +489,11 @@ namespace ColonyCouncil
             absorbInputAroundWindow = true;
             closeOnClickedOutside = true;
             doCloseX = true;
+            intro = "CC_News_Intro".Translate();
+            closeLabel = "CloseButton".Translate();
+            goLabel = "CC_News_Go".Translate();
+            goTip = "CC_News_GoTip".Translate();
+            markTip = "CC_Week_MarkRead_Tip".Translate();
         }
 
         public override Vector2 InitialSize => new Vector2(640f, Mathf.Min(660f, UI.screenHeight - 40f));
@@ -494,7 +501,7 @@ namespace ColonyCouncil
         protected override void DoFramedContents(Rect inRect)
         {
             float y = TitleTop(inRect, FrameTitle, 30f, 38f, 36f);
-            y += UiKit.Paragraph(inRect.x, y, inRect.width, "CC_News_Intro".Translate(), UiKit.Faint, GameFont.Tiny) + 6f;
+            y += UiKit.Paragraph(inRect.x, y, inRect.width, intro, UiKit.Faint, GameFont.Tiny) + 6f;
 
             var outer = new Rect(inRect.x, y, inRect.width, inRect.yMax - y - CloseButSize.y - 12f);
             var view = new Rect(0f, 0f, outer.width - 16f, Mathf.Max(viewHeight, outer.height - 1f));
@@ -521,7 +528,7 @@ namespace ColonyCouncil
             Widgets.EndScrollView();
 
             var close = new Rect(inRect.x + (inRect.width - CloseButSize.x) / 2f, inRect.yMax - CloseButSize.y, CloseButSize.x, CloseButSize.y);
-            if (UiKit.Button(close, "CloseButton".Translate()))
+            if (UiKit.Button(close, closeLabel))
             {
                 letter.PutAway();
                 Close();
@@ -543,7 +550,7 @@ namespace ColonyCouncil
                     WeekPanel.Dirty();
                     Close();
                 }
-                TooltipHandler.TipRegion(all, "CC_Week_MarkRead_Tip".Translate());
+                TooltipHandler.TipRegion(all, markTip);
             }
         }
 
@@ -565,13 +572,13 @@ namespace ColonyCouncil
             if (go)
             {
                 var b = new Rect(width - GoWidth, y + (h - 24f) / 2f, GoWidth, 24f);
-                if (UiKit.Button(b, "CC_News_Go".Translate()))
+                if (UiKit.Button(b, goLabel))
                 {
                     var target = item.look.TryGetPrimaryTarget();
                     Close();
                     CameraJumper.TryJumpAndSelect(target);
                 }
-                TooltipHandler.TipRegion(b, "CC_News_GoTip".Translate());
+                TooltipHandler.TipRegion(b, goTip);
             }
             return h + 2f;
         }

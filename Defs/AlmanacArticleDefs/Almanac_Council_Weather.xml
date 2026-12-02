@@ -115,6 +115,10 @@
         <text>The game already lets rain wash some filth off the open ground: blood, dirt, vomit and the like. Rimfolk makes it go faster the harder it rains, so a day of steady rain leaves the yard clean of most of it. A drizzle adds nothing, rubble and other filth that rain doesn't wash stay where they are, and nothing under a roof is touched. The setting "Rain washes the yard" (What's on page, under "The weather") turns it off.</text>
       </li>
       <li>
+        <heading>Deep snow at home</heading>
+        <text>Everyone walks at half pace through deep snow. When it lies on three tenths or more of the home area's open ground, it is no warmer than 5 °C outside, and 20 cells or fewer are set for snow clearing, the advisor's priorities say so. Their button, Mark the paths, marks the open ground within about four cells of the colony's doors for clearing, nearest the middle of the colony first and 400 cells at most; the colonists who clean do the rest.</text>
+      </li>
+      <li>
         <heading>The land over the seasons</heading>
         <text>The land of each home map changes with what happens on it and with the season, in four small passes a day. The growing days it counts are those the weather record kept at 6 °C or more on average; winter doesn't count.</text>
         <points>
@@ -147,7 +151,7 @@
           <li>The worn pasture: a stretch of grazing overgrazed for 4 days. Thin the herd by a quarter (1 to 4), turn as many loose, or sow it again (the worn ground given back and the bare sown with the land's grass).</li>
           <li>A land that changes: once the land's record shows a trend, a crop of the colony's that suits the land as it is now (a quicker one where the season shortens, a hardier one where it dries, a bigger one where it lengthens) for its biggest food field, the whole or half of it; each trend once in 10 years.</li>
         </points>
-        <after>What the gods make of a rite, an offering or a refusal is never said. Once in a lifetime keeps the climate's own believer's word, and is not read twice. The land's questions come and go with the rest of the council's ("Council dilemmas" on the settings page).</after>
+        <after>What the gods make of a rite, an offering or a refusal is never said. Once in a lifetime keeps the climate's own believer's word, and is not read twice. The land's questions come and go with the rest of the council's ("Council dilemmas" on the settings' What's on page).</after>
       </li>
       <li>
         <heading>The weather in people</heading>
