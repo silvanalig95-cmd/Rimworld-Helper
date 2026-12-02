@@ -264,7 +264,7 @@ namespace ColonyCouncil
                     pawn.skills?.Learn(SkillDefOf.Melee, PeoplesDMath.BoutXpSwing);
                 }
                 else mon.Drawer?.Notify_MeleeAttackOn(pawn);
-                if (swings % 3 == 0) FleckMaker.ThrowDustPuff(mon.Position, pawn.Map, 0.5f);
+                if (swings % 3 == 0 && !QWSweep.Kick(pawn.Map, mon.Position, 0.5f)) FleckMaker.ThrowDustPuff(mon.Position, pawn.Map, 0.5f);
             };
             bout.defaultCompleteMode = ToilCompleteMode.Delay;
             bout.defaultDuration = Mathf.Max(600, job.count);

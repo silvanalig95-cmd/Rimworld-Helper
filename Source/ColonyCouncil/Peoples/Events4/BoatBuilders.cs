@@ -168,7 +168,7 @@ namespace ColonyCouncil
                 t.SetFaction(c.faction);
                 st.hull = GenSpawn.Spawn(t, st.hullCell, map);
                 st.stage = stage;
-                FleckMaker.ThrowDustPuff(st.hullCell, map, 1.5f);
+                if (!QWSweep.Set(map, st.hullCell, 1.5f)) FleckMaker.ThrowDustPuff(st.hullCell, map, 1.5f);
                 var builder = c.Here.FirstOrDefault(p => p.RaceProps.Humanlike);
                 if (builder != null) c.SayMoment(builder, "hull");
                 c.Note(c.Text("CC_PEv4_Hull_" + stage, builder), MessageTypeDefOf.NeutralEvent, stage >= PeopleEvents4Math.HullStages ? Importance.Notable : Importance.Flavor, st.hull, true);
@@ -279,7 +279,7 @@ namespace ColonyCouncil
             if (!st.sold && st.hull != null && !st.hull.Destroyed && st.hull.Spawned)
             {
                 var at = st.hull.Position;
-                for (int i = 0; i < 4; i++) FleckMaker.WaterSplash((at + GenAdj.CardinalDirections[i]).ToVector3Shifted(), c.map, 1.2f, 0.5f);
+                if (!QWSweep.Launch(c.map, at)) for (int i = 0; i < 4; i++) FleckMaker.WaterSplash((at + GenAdj.CardinalDirections[i]).ToVector3Shifted(), c.map, 1.2f, 0.5f);
                 st.hull.Destroy();
                 if (st.stage >= PeopleEvents4Math.HullStages) c.Note(c.Text("CC_PEv4_HullFloated", c.leader), MessageTypeDefOf.NeutralEvent, Importance.Notable, null, true);
             }

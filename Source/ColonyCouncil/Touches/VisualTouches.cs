@@ -193,6 +193,8 @@ namespace ColonyCouncil
             if (pulses % 4 == 0) CampFire(map, view);
             // Quiet Wonders' effects at the round 8 camps' work and behind caravans coming in (Integrations/QWPCamps.cs).
             QWPCamps.Pulse(map, view, pulses);
+            // Quiet Wonders' dust behind the herds crossing the land, thick in a stampede (Integrations/QWSweepCreatures.cs).
+            QWSweepCreatures.Pulse(map, view, pulses);
             // Breath in the cold, steam off fires and the sauna (Immersion/WeatherTouches.cs).
             WeatherTouches.Pulse(map, view, pulses);
         }

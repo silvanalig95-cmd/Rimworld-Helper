@@ -89,7 +89,7 @@ namespace ColonyCouncil
                 h.whole = whole;
                 h.Severity = whole ? 1f : 0.5f;
                 on.health.AddHediff(h);
-                if (on.Spawned) FleckMaker.ThrowMicroSparks(on.DrawPos, on.Map);
+                if (on.Spawned && !QWSweep.Sparks(on.Map, on.DrawPos, 2)) FleckMaker.ThrowMicroSparks(on.DrawPos, on.Map);
             }
             catch (Exception e)
             {

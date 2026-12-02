@@ -107,6 +107,8 @@ namespace ColonyCouncil
                 return null;
             }
             if (p.mindState != null) p.mindState.exitMapAfterTick = now + Rand.Range(PokeWorldWildMath.StayMinTicks, PokeWorldWildMath.StayMaxTicks);
+            // Its type's own about it as it comes onto the land, where it is in view (Quiet Wonders'; Integrations/QWSweepCreatures.cs).
+            QWSweepCreatures.Legendary(p, true);
             Tell.Letter(NewsKind.Land, Importance.Important, map, "CC_PW_Visit_Label".Translate(p.KindLabel.Named("KIND")).Resolve(),
                 "CC_PW_Visit_Text".Translate(p.KindLabel.Named("KIND")).Resolve(), LetterDefOf.PositiveEvent, new LookTargets(p));
             return p;
@@ -128,7 +130,12 @@ namespace ColonyCouncil
                         Tell.Message(NewsKind.Land, Importance.Notable, map, "CC_PW_Visit_Left".Translate(v.KindLabel.Named("KIND")).Resolve(), null, MessageTypeDefOf.NeutralEvent);
                     book.visitor = null;
                 }
-                else book.visitorMap = v.Map;
+                else
+                {
+                    book.visitorMap = v.Map;
+                    // Now and then its type's own at its feet while it stays (Quiet Wonders'; Integrations/QWSweepCreatures.cs).
+                    QWSweepCreatures.Legendary(v, false);
+                }
                 return;
             }
             if (!Sched.Every(now, Sched.DayTicks, Sched.RarePokeVisits) || !On || !PokeWorldWildMath.VisitDue(now, book.lastVisit)) return;

@@ -248,7 +248,7 @@ namespace ColonyCouncil
             r.post = GenSpawn.Spawn(post, c, map);
             r.postCell = c;
             r.worked = true;
-            FleckMaker.ThrowDustPuff(c, map, 1.2f);
+            if (!QWSweep.Set(map, c, 1.2f)) FleckMaker.ThrowDustPuff(c, map, 1.2f);
             PeopleEvents5.Bell(map, c);
             PeoplesG.SayLine(by, DefDatabase<IncidentDef>.GetNamedSilentFail(EventDef), "post");
             Tell.Message(NewsKind.Land, Importance.Notable, map, "CC_PEv5_PostRaised".Translate(by.Named("PAWN")).Resolve(), new LookTargets(r.post), MessageTypeDefOf.PositiveEvent);

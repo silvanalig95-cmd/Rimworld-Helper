@@ -509,7 +509,7 @@ namespace ColonyCouncil
             work.tickIntervalAction = delta =>
             {
                 pawn.rotationTracker.FaceCell(job.targetB.Cell);
-                if (pawn.IsHashIntervalTick(400, delta)) FleckMaker.ThrowDustPuff(job.targetB.Cell, pawn.Map, 0.7f);
+                if (pawn.IsHashIntervalTick(400, delta) && !QWSweep.Stone(pawn.Map, job.targetB.Cell, null, QWSweepMath.ChipsWork, 0.7f)) FleckMaker.ThrowDustPuff(job.targetB.Cell, pawn.Map, 0.7f);
                 if (pawn.IsColonist && pawn.IsHashIntervalTick(60, delta)) pawn.skills?.Learn(SkillDefOf.Construction, 0.06f * 60);
             };
             work.WithProgressBarToilDelay(TargetIndex.A);

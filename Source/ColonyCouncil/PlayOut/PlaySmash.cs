@@ -88,6 +88,8 @@ namespace ColonyCouncil
                 CouncilLog.ErrorOnce("a sculpture smashed", e);
                 if (!piece.Destroyed) piece.Destroy();
             }
+            // Pieces of it flying as it breaks (Quiet Wonders' chips and dust; the game's own breaking as before).
+            QWSweep.Wreck(map, piece.Position, piece.Stuff, 1.2f);
             foreach (var c in cells.Where(c => c.Standable(map)).InRandomOrder().Take(4))
                 FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_RubbleBuilding, 1);
             if (by == null || by.Dead || !by.Spawned || by.Map != map || by.Downed || by.Drafted) return;

@@ -240,7 +240,7 @@ namespace ColonyCouncil
             var v = Of(p);
             if (v?.map == null) return;
             PeopleTowns.LayDocks(v.map, new List<IntVec3> { c }, BridgeOf(v));
-            FleckMaker.ThrowDustPuff(c, v.map, 1f);
+            if (!QWSweep.Dust(v.map, c, 1f)) FleckMaker.ThrowDustPuff(c, v.map, 1f);
             if (CellsOf(v).All(x => Laid(x, v.map)))
             {
                 Finish(v);
@@ -434,7 +434,7 @@ namespace ColonyCouncil
             work.tickIntervalAction = delta =>
             {
                 pawn.rotationTracker.FaceCell(job.targetA.Cell);
-                if (pawn.IsHashIntervalTick(300, delta)) FleckMaker.ThrowDustPuff(job.targetA.Cell, pawn.Map, 0.6f);
+                if (pawn.IsHashIntervalTick(300, delta) && !QWSweep.Dust(pawn.Map, job.targetA.Cell, 0.6f)) FleckMaker.ThrowDustPuff(job.targetA.Cell, pawn.Map, 0.6f);
             };
             work.WithProgressBarToilDelay(TargetIndex.A);
             work.handlingFacing = true;

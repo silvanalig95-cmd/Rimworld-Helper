@@ -164,7 +164,7 @@ namespace ColonyCouncil
             var map = k.map;
             if (k.count == 0)
             {
-                if (Rand.Chance(0.25f)) FleckMaker.ThrowDustPuff(k.cell, map, 0.8f);
+                if (Rand.Chance(0.25f) && !QWSweep.Trickle(map, k.cell, QWSweep.RockNear(map, k.cell))) FleckMaker.ThrowDustPuff(k.cell, map, 0.8f);
                 return now > k.until;
             }
             if (k.count != 1) return true;
@@ -185,7 +185,7 @@ namespace ColonyCouncil
             p.jobs.EndCurrentJob(JobCondition.InterruptForced);
             foreach (var c in GenRadial.RadialCellsAround(p.Position, 1.5f, true).Where(c => c.InBounds(map) && c.Standable(map)).InRandomOrder().Take(5))
                 FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_RubbleRock, 1);
-            FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 2f, new Color(0.8f, 0.75f, 0.65f));
+            if (!QWSweep.Rockfall(map, p.Position, rock?.def)) FleckMaker.ThrowDustPuffThick(p.DrawPos, map, 2f, new Color(0.8f, 0.75f, 0.65f));
             if (chunk != null && chunk.thingCategories != null && chunk.thingCategories.Contains(ThingCategoryDefOf.StoneChunks))
                 GenPlace.TryPlaceThing(ThingMaker.MakeThing(chunk), p.Position, map, ThingPlaceMode.Near);
             var h = Wound(p, HurtKind.Crush, Rand.Bool ? HurtWhere.Torso : HurtWhere.Arm, VarietyThreeMath.RockfallLow, VarietyThreeMath.RockfallHigh, "CC_Danger_Rockfall");
@@ -207,11 +207,11 @@ namespace ColonyCouncil
             bool windy = k.map.windManager.WindSpeed >= 1.5f;
             if (k.count == 0)
             {
-                if (Rand.Chance(0.1f)) FleckMaker.ThrowDustPuff(tree.Position, k.map, 0.7f);
+                if (Rand.Chance(0.1f) && !QWSweep.Soil(k.map, tree.Position, 0.7f)) FleckMaker.ThrowDustPuff(tree.Position, k.map, 0.7f);
                 return now > k.until;
             }
             if (k.count != 1) return true;
-            if (windy && Rand.Chance(0.15f)) FleckMaker.ThrowDustPuff(tree.Position, k.map, 0.9f);
+            if (windy && Rand.Chance(0.15f) && !QWSweep.Shaken(k.map, tree)) FleckMaker.ThrowDustPuff(tree.Position, k.map, 0.9f);
             if (Rand.Chance(VarietyThreeMath.TreeFallPerHour(windy) * StepOfHour))
             {
                 Fall(k, tree);
@@ -232,7 +232,7 @@ namespace ColonyCouncil
             var under = map.mapPawns.AllPawnsSpawned.Where(p => p.RaceProps.Humanlike && p.GetRoom() == side
                                                                 && (p.Position.DistanceTo(k.cell) <= 1.5f || p.Position.DistanceTo(from) <= 1.5f)).ToList();
             tree.Destroy(DestroyMode.Vanish);
-            FleckMaker.ThrowDustPuffThick(from.ToVector3Shifted(), map, 2.5f, new Color(0.6f, 0.55f, 0.45f));
+            if (!QWSweep.Felled(map, from, tree)) FleckMaker.ThrowDustPuffThick(from.ToVector3Shifted(), map, 2.5f, new Color(0.6f, 0.55f, 0.45f));
             FilthMaker.TryMakeFilth(from, map, ThingDefOf.Filth_LooseGround, 2);
             if (wall != null && wall.Spawned)
             {
@@ -270,7 +270,7 @@ namespace ColonyCouncil
         private static bool StepSmoulder(TimedThing k, int now)
         {
             var map = k.map;
-            FleckMaker.ThrowSmoke(k.cell.ToVector3Shifted(), map, 1.1f);
+            if (!QWSweep.Smoke(map, k.cell.ToVector3Shifted(), 1.1f)) FleckMaker.ThrowSmoke(k.cell.ToVector3Shifted(), map, 1.1f);
             if (k.count == 0) return now > k.until;
             if (k.count == 2)
             {
@@ -413,7 +413,7 @@ namespace ColonyCouncil
             var map = k.map;
             var body = k.things.FirstOrDefault();
             if (body == null || body.Destroyed) return true;
-            if (body.Spawned && Rand.Chance(0.3f)) FleckMaker.ThrowMicroSparks(body.DrawPos, map);
+            if (body.Spawned && Rand.Chance(0.3f) && !QWSweep.Sparks(map, body.DrawPos, 2)) FleckMaker.ThrowMicroSparks(body.DrawPos, map);
             if (k.count == 0) return now > k.until;
             if (k.count == 2)
             {
@@ -455,7 +455,7 @@ namespace ColonyCouncil
         private static void Spark(TimedThing k, Pawn p, float chance)
         {
             if (p == null) return;
-            if (p.Spawned) FleckMaker.ThrowMicroSparks(p.DrawPos, p.Map);
+            if (p.Spawned && !QWSweep.Sparks(p.Map, p.DrawPos)) FleckMaker.ThrowMicroSparks(p.DrawPos, p.Map);
             if (Rand.Chance(Harm.Chance(HarmKinds.Dangers, chance)) && Wound(p, HurtKind.Burn, Rand.Bool ? HurtWhere.Hand : HurtWhere.Arm, VarietyThreeMath.ScrapBurnLow, VarietyThreeMath.ScrapBurnHigh, "CC_Danger_ScrapBurn") != null)
                 Say(k, p, "hurt");
         }
@@ -495,7 +495,7 @@ namespace ColonyCouncil
                 if (mud != null && t != mud && !t.IsWater && t.natural) map.terrainGrid.SetTerrain(c, mud);
                 FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_LooseGround, 1);
             }
-            FleckMaker.ThrowDustPuff(p.Position, map, 1f);
+            if (!QWSweep.Soil(map, p.Position, 1f, 3)) FleckMaker.ThrowDustPuff(p.Position, map, 1f);
             bool crack = Rand.Range(0, VarietyThreeMath.GroundCrackOneIn) == 0;
             var h = crack
                 ? Wound(p, HurtKind.Crack, HurtWhere.Foot, VarietyThreeMath.GroundBruiseLow * 0.6f, VarietyThreeMath.GroundBruiseHigh * 0.6f, "CC_Danger_GroundCrack")
@@ -571,7 +571,7 @@ namespace ColonyCouncil
                 stopped.Add(c);
                 dm.RemoveDesignation(d);
             }
-            FleckMaker.ThrowDustPuff(ctx.spot, map, 1.2f);
+            if (!QWSweep.Trickle(map, ctx.spot, QWSweep.RockNear(map, ctx.spot), true)) FleckMaker.ThrowDustPuff(ctx.spot, map, 1.2f);
             var under = MapDangersCells.Open(ctx.spot, map, ctx.a.Position);
             if (under.IsValid) FilthMaker.TryMakeFilth(under, map, ThingDefOf.Filth_RubbleRock, 1);
             ctx.a.jobs.EndCurrentJob(JobCondition.InterruptForced);
@@ -741,7 +741,7 @@ namespace ColonyCouncil
             var tree = ctx.place;
             foreach (var c in GenAdj.CellsAdjacent8Way(tree).Where(c => c.InBounds(ctx.map) && c.Standable(ctx.map)).InRandomOrder().Take(3))
                 FilthMaker.TryMakeFilth(c, ctx.map, ThingDefOf.Filth_LooseGround, 1);
-            FleckMaker.ThrowDustPuff(tree.Position, ctx.map, 1f);
+            if (!QWSweep.Soil(ctx.map, tree.Position, 1f, 2)) FleckMaker.ThrowDustPuff(tree.Position, ctx.map, 1f);
             MapDangers.Say(MapDangers.Sign(TimedKind.Leaning, ctx, tree), ctx.a, "warn");
             return true;
         }
@@ -843,7 +843,7 @@ namespace ColonyCouncil
 
         protected override bool Begin(HappeningContext ctx, HappeningExtension ext)
         {
-            FleckMaker.ThrowSmoke(ctx.spot.ToVector3Shifted(), ctx.map, 1.5f);
+            if (!QWSweep.Smoke(ctx.map, ctx.spot.ToVector3Shifted(), 1.5f)) FleckMaker.ThrowSmoke(ctx.spot.ToVector3Shifted(), ctx.map, 1.5f);
             MapDangers.Say(MapDangers.Sign(TimedKind.Smoulder, ctx), ctx.a, "warn");
             return true;
         }
@@ -1096,7 +1096,7 @@ namespace ColonyCouncil
         protected override bool Begin(HappeningContext ctx, HappeningExtension ext)
         {
             var scrap = ctx.place;
-            for (int i = 0; i < 3; i++) FleckMaker.ThrowMicroSparks(scrap.DrawPos, ctx.map);
+            if (!QWSweep.Sparks(ctx.map, scrap.DrawPos, QWSweepMath.SparksScrap)) for (int i = 0; i < 3; i++) FleckMaker.ThrowMicroSparks(scrap.DrawPos, ctx.map);
             FilthMaker.TryMakeFilth(scrap.Position, ctx.map, ThingDefOf.Filth_MachineBits, 1);
             MapDangers.Say(MapDangers.Sign(TimedKind.Scrap, ctx, scrap), ctx.a, "warn");
             return true;

@@ -765,7 +765,7 @@ namespace ColonyCouncil
             var go = Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             go.AddPreTickIntervalAction(delta =>
             {
-                if (pawn.IsHashIntervalTick(45, delta) && pawn.Map != null) FleckMaker.ThrowFireGlow(pawn.DrawPos, pawn.Map, 0.9f);
+                if (pawn.IsHashIntervalTick(45, delta) && pawn.Map != null && !QWSweep.LanternLight(pawn.Map, pawn.DrawPos)) FleckMaker.ThrowFireGlow(pawn.DrawPos, pawn.Map, 0.9f);
             });
             yield return go;
             var look = ToilMaker.MakeToil("LanternLook");
@@ -774,7 +774,7 @@ namespace ColonyCouncil
             look.defaultDuration = 180;
             look.tickIntervalAction = delta =>
             {
-                if (pawn.IsHashIntervalTick(45, delta)) FleckMaker.ThrowFireGlow(pawn.DrawPos, pawn.Map, 0.9f);
+                if (pawn.IsHashIntervalTick(45, delta) && !QWSweep.LanternLight(pawn.Map, pawn.DrawPos)) FleckMaker.ThrowFireGlow(pawn.DrawPos, pawn.Map, 0.9f);
             };
             yield return look;
         }

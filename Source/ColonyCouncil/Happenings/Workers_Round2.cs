@@ -689,7 +689,7 @@ namespace ColonyCouncil
                     var t = ThingMaker.MakeThing(fish);
                     t.stackCount = Rand.RangeInclusive(1, 3);
                     GenPlace.TryPlaceThing(t, p.Position, map, ThingPlaceMode.Near);
-                    FleckMaker.WaterSplash(p.DrawPos, map, 1f, 2f);
+                    if (!QWSweep.Splash(map, p.DrawPos, 1f)) FleckMaker.WaterSplash(p.DrawPos, map, 1f, 2f);
                 }
             Bear(k);
             return false;
@@ -801,7 +801,7 @@ namespace ColonyCouncil
             hollow.GetEdifice(map)?.Destroy(DestroyMode.Vanish);
             FloodFillerFog.FloodUnfog(face, map);
             FilthMaker.TryMakeFilth(face, map, ThingDefOf.Filth_RubbleRock, 2);
-            FleckMaker.ThrowDustPuffThick(face.ToVector3Shifted(), map, 1.5f, new Color(0.75f, 0.7f, 0.6f));
+            if (!QWSweep.Stone(map, face, QWSweep.RockNear(map, face), QWSweepMath.ChipsDen, 1.5f)) FleckMaker.ThrowDustPuffThick(face.ToVector3Shifted(), map, 1.5f, new Color(0.75f, 0.7f, 0.6f));
             var bear = PawnGenerator.GeneratePawn(kind);
             GenSpawn.Spawn(bear, hollow, map);
             ctx.stranger = bear;
@@ -1139,7 +1139,7 @@ namespace ColonyCouncil
                 else if (field.ContainsCell(p.Position))
                 {
                     // Poured out: back to the water.
-                    FleckMaker.WaterSplash(p.DrawPos, map, 1f, 1.5f);
+                    if (!QWSweep.Splash(map, p.DrawPos, 1f)) FleckMaker.WaterSplash(p.DrawPos, map, 1f, 1.5f);
                     k.done++;
                     Round2Map.GoTo(p, water);
                 }
@@ -1301,7 +1301,7 @@ namespace ColonyCouncil
                 var c = k.cell + (Vector3Utility.FromAngleFlat(angle) * 2.5f).ToIntVec3();
                 if (c.InBounds(map) && c.Standable(map)) Round2Map.GoTo(x, c);
             }
-            if (Rand.Chance(0.3f)) FleckMaker.ThrowDustPuff(x.Position, map, 0.5f);
+            if (Rand.Chance(0.3f) && !QWSweep.Kick(map, x.Position, 0.5f)) FleckMaker.ThrowDustPuff(x.Position, map, 0.5f);
             return now > k.until;
         }
 

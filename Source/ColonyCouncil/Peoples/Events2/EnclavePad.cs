@@ -335,7 +335,7 @@ namespace ColonyCouncil
             work.tickIntervalAction = delta =>
             {
                 pawn.rotationTracker.FaceCell(job.targetA.Cell);
-                if (pawn.IsHashIntervalTick(240, delta)) FleckMaker.ThrowMicroSparks(job.targetA.Cell.ToVector3Shifted(), pawn.Map);
+                if (pawn.IsHashIntervalTick(240, delta) && !QWSweep.Sparks(pawn.Map, job.targetA.Cell.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(job.targetA.Cell.ToVector3Shifted(), pawn.Map);
             };
             work.WithProgressBarToilDelay(TargetIndex.A);
             work.handlingFacing = true;

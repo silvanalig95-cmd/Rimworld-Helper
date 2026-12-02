@@ -177,7 +177,7 @@ namespace ColonyCouncil
             }
             if (what == null) return;
             PeopleEventsBook.Gave(GiftKind, on);
-            FleckMaker.ThrowDustPuff(cell, map, 1f);
+            if (!QWSweep.Soil(map, cell, 1f)) FleckMaker.ThrowDustPuff(cell, map, 1f);
             PeoplesG.SayLine(carrier, v.incident, what == "tree" ? "planted" : "sown");
             Tell.Message(NewsKind.Land, Importance.Notable, map,
                 (what == "tree" ? "CC_PEv_SeedPlanted" : "CC_PEv_GroveSown").Translate(on.Named("PAWN"), (carrier?.LabelShort ?? "?").Named("CARRIER")).Resolve(),

@@ -953,7 +953,7 @@ namespace ColonyCouncil
             var map = chunk.MapHeld;
             var at = chunk.Position;
             if (chunk.Spawned) chunk.Destroy(DestroyMode.Vanish);
-            if (map != null) FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
+            if (map != null && !QWSweep.Sparks(map, at.ToVector3Shifted(), QWSweepMath.SparksCut)) FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
             if (!last) return;
             Tell.Message(NewsKind.Land, Importance.Notable, map, "CC_PeoplesF_ChunksCut".Translate((by?.Faction?.Name ?? "?").Named("FACTION")).Resolve(), by != null && by.Spawned ? new LookTargets(by) : LookTargets.Invalid,
                 MessageTypeDefOf.NeutralEvent);

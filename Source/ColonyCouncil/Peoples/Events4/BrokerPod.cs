@@ -206,7 +206,7 @@ namespace ColonyCouncil
         {
             if (crate == null || crate.Destroyed || !crate.Spawned) return;
             var map = crate.Map;
-            FleckMaker.ThrowDustPuff(crate.Position, map, 1.2f);
+            if (!QWSweep.Dust(map, crate.Position, 1.2f)) FleckMaker.ThrowDustPuff(crate.Position, map, 1.2f);
             crate.Destroy();
         }
 

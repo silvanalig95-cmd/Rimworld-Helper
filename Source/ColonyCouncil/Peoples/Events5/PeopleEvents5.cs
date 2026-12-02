@@ -220,18 +220,21 @@ namespace ColonyCouncil
                 var map = pawn.Map;
                 switch (Mark)
                 {
-                    case "sparks": FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
+                    case "sparks": if (!QWSweep.Sparks(map, at.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
                     // Mending by night (the Wheel's crew): sparks, and the glow of the lamp they work by.
                     case "lamp":
-                        FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
-                        FleckMaker.ThrowFireGlow(pawn.DrawPos, map, 0.5f);
+                        if (!QWSweep.Lamp(map, at.ToVector3Shifted(), pawn.DrawPos))
+                        {
+                            FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
+                            FleckMaker.ThrowFireGlow(pawn.DrawPos, map, 0.5f);
+                        }
                         break;
                     case "dig":
-                        FleckMaker.ThrowDustPuff(at, map, 0.7f);
+                        if (!QWSweep.Soil(map, at, 0.7f, 2)) FleckMaker.ThrowDustPuff(at, map, 0.7f);
                         if (pawn.IsHashIntervalTick(960, delta)) FilthMaker.TryMakeFilth(at, map, ThingDefOf.Filth_Dirt);
                         break;
                     case "quiet": break;
-                    default: FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
+                    default: if (!QWSweep.Dust(map, at, 0.5f)) FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
                 }
             };
             work.defaultCompleteMode = ToilCompleteMode.Delay;

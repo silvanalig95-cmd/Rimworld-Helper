@@ -423,7 +423,7 @@ namespace ColonyCouncil
             {
                 var cell = job.GetTarget(TargetIndex.A).Cell;
                 pawn.rotationTracker.FaceCell(cell);
-                if (Rand.Chance(0.05f * delta)) FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), pawn.Map);
+                if (Rand.Chance(0.05f * delta) && !QWSweep.Kindle(pawn.Map, cell.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), pawn.Map);
             };
             light.WithProgressBarToilDelay(TargetIndex.A);
             yield return light;

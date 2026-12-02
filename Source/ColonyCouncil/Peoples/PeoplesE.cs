@@ -100,7 +100,7 @@ namespace ColonyCouncil
             if (!(GenSpawn.Spawn(def, c, map) is Plant p)) return null;
             p.Growth = Rand.Range(PeoplesEMath.SaplingGrowthMin, PeoplesEMath.SaplingGrowthMax);
             p.sown = true;
-            FleckMaker.ThrowDustPuff(c, map, 0.6f);
+            if (!QWSweep.Soil(map, c, 0.6f)) FleckMaker.ThrowDustPuff(c, map, 0.6f);
             return p;
         }
 
@@ -150,8 +150,11 @@ namespace ColonyCouncil
                     if (!t.IsValid) return;
                     pawn.rotationTracker.FaceCell(t.Cell);
                     if (!pawn.IsHashIntervalTick(200, delta)) return;
-                    if (job.def == PeoplesE.RodJob || job.def == PeoplesE.BenchJob) FleckMaker.ThrowMicroSparks(t.Cell.ToVector3Shifted(), pawn.Map);
-                    else FleckMaker.ThrowDustPuff(t.Cell, pawn.Map, 0.4f);
+                    if (job.def == PeoplesE.RodJob || job.def == PeoplesE.BenchJob)
+                    {
+                        if (!QWSweep.Sparks(pawn.Map, t.Cell.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(t.Cell.ToVector3Shifted(), pawn.Map);
+                    }
+                    else if (!QWSweep.Dust(pawn.Map, t.Cell, 0.4f)) FleckMaker.ThrowDustPuff(t.Cell, pawn.Map, 0.4f);
                 };
                 work.WithProgressBarToilDelay(TargetIndex.A);
                 work.handlingFacing = true;
@@ -506,7 +509,7 @@ namespace ColonyCouncil
             var rod = ThingMaker.MakeThing(def);
             rod.SetFaction(Faction.OfPlayer);
             GenSpawn.Spawn(rod, c, map);
-            FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
+            if (!QWSweep.Sparks(map, c.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
             Tell.Message(NewsKind.Land, Importance.Notable, map, "CC_PeoplesE_RodSet".Translate((by?.LabelShort ?? "?").Named("PAWN")).Resolve(), new LookTargets(rod),
                 MessageTypeDefOf.PositiveEvent);
             if (by != null && by.Spawned && by.Faction != null && !by.Faction.IsPlayer) Arrivals.SendAway(new List<Pawn> { by });
@@ -895,7 +898,7 @@ namespace ColonyCouncil
             var comp = tree?.TryGetComp<CompTreeConnection>();
             if (comp == null || !comp.Connected) return;
             comp.ConnectionStrength = PeoplesEMath.Tended(comp.ConnectionStrength);
-            if (tree.Spawned) FleckMaker.ThrowDustPuff(tree.Position, tree.Map, 0.8f);
+            if (tree.Spawned && !QWSweep.Soil(tree.Map, tree.Position, 0.8f)) FleckMaker.ThrowDustPuff(tree.Position, tree.Map, 0.8f);
             Tell.Message(NewsKind.Land, Importance.Notable, tree.MapHeld,
                 "CC_PeoplesE_TreeTended".Translate((by?.LabelShort ?? "?").Named("PAWN"), (comp.ConnectedPawn?.LabelShort ?? "?").Named("CONNECTOR")).Resolve(), new LookTargets(tree),
                 MessageTypeDefOf.PositiveEvent);

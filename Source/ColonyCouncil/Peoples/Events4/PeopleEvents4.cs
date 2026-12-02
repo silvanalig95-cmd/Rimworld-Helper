@@ -156,14 +156,14 @@ namespace ColonyCouncil
                 var map = pawn.Map;
                 switch (Mark)
                 {
-                    case "water": FleckMaker.WaterSplash(at.ToVector3Shifted(), map, 1.2f, 0.4f); break;
+                    case "water": if (!QWSweep.Splash(map, at.ToVector3Shifted(), 1.2f)) FleckMaker.WaterSplash(at.ToVector3Shifted(), map, 1.2f, 0.4f); break;
                     case "fire":
                         FleckMaker.ThrowFireGlow(at.ToVector3Shifted(), map, 0.6f);
-                        FleckMaker.ThrowSmoke(at.ToVector3Shifted(), map, 0.6f);
+                        if (!QWSweep.Burn(map, at.ToVector3Shifted(), 0.6f, 2)) FleckMaker.ThrowSmoke(at.ToVector3Shifted(), map, 0.6f);
                         break;
-                    case "sparks": FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
+                    case "sparks": if (!QWSweep.Sparks(map, at.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
                     case "quiet": break;
-                    default: FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
+                    default: if (!QWSweep.Dust(map, at, 0.5f)) FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
                 }
             };
             work.defaultCompleteMode = ToilCompleteMode.Delay;

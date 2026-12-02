@@ -532,7 +532,7 @@ namespace ColonyCouncil
         {
             if (by?.Map == null) return;
             FilthMaker.TryMakeFilth(cell, by.Map, ThingDefOf.Filth_RubbleRock, 3);
-            FleckMaker.ThrowDustPuff(cell, by.Map, 1.2f);
+            if (!QWSweep.Stone(by.Map, cell, null, QWSweepMath.ChipsTornDown, 1.2f)) FleckMaker.ThrowDustPuff(cell, by.Map, 1.2f);
         }
 
         /// <summary>The work done: the stone used up, and it stands there, the colony's, its quality the guild's, a journeyman's name on it; told.</summary>
@@ -554,7 +554,7 @@ namespace ColonyCouncil
                     {
                         if (bridge.isFoundation) map.terrainGrid.SetFoundation(cell, bridge);
                         else map.terrainGrid.SetTerrain(cell, bridge);
-                        FleckMaker.ThrowDustPuff(cell, map, 0.8f);
+                        if (!QWSweep.Dust(map, cell, 0.8f)) FleckMaker.ThrowDustPuff(cell, map, 0.8f);
                     }
                 }
                 else
@@ -577,7 +577,7 @@ namespace ColonyCouncil
                         st.site = other;
                     }
                     made = GenSpawn.Spawn(thing, st.site, map, Rot4.North);
-                    FleckMaker.ThrowDustPuff(st.site, map, 1.5f);
+                    if (!QWSweep.Set(map, st.site, 1.5f)) FleckMaker.ThrowDustPuff(st.site, map, 1.5f);
                 }
             }
             catch (Exception e)

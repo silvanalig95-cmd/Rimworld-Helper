@@ -367,7 +367,7 @@ namespace ColonyCouncil
                 if (p == null || !p.Position.InHorDistOf(x.Position, 6f)) continue;
                 try
                 {
-                    FleckMaker.ThrowDustPuff(p.Position, map, 0.8f);
+                    if (!QWSweep.Uprooted(map, p.Position)) FleckMaker.ThrowDustPuff(p.Position, map, 0.8f);
                     p.Destroy(DestroyMode.Vanish);
                 }
                 catch (Exception e)
@@ -1115,7 +1115,7 @@ namespace ColonyCouncil
             var at = k.cells[k.done];
             if (b.Position.InHorDistOf(at, 1.5f))
             {
-                foreach (var c in GenRadial.RadialCellsAround(at, 1.5f, true).Where(c => c.InBounds(map))) FleckMaker.ThrowDustPuff(c, map, 0.6f);
+                foreach (var c in GenRadial.RadialCellsAround(at, 1.5f, true).Where(c => c.InBounds(map))) if (!QWSweep.AshStrewn(map, c)) FleckMaker.ThrowDustPuff(c, map, 0.6f);
                 if (k.done == 0) MapDangers.Say(k, b, "ash");
                 k.done++;
                 return;
@@ -1379,7 +1379,7 @@ namespace ColonyCouncil
                 {
                     if (c.GetPlant(map) is Plant p) p.Destroy(DestroyMode.Vanish);
                     var t = GenSpawn.Spawn(ThingMaker.MakeThing(chunk), c, map);
-                    FleckMaker.ThrowDustPuff(c, map, 1f);
+                    if (!QWSweep.Heave(map, c, 1f)) FleckMaker.ThrowDustPuff(c, map, 1f);
                     ctx.things.Add(t);
                 }
                 catch (Exception e)

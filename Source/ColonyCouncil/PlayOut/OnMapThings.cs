@@ -870,7 +870,7 @@ namespace ColonyCouncil
                 if (yard.IsValid)
                 {
                     FilthMaker.TryMakeFilth(yard, map, ThingDefOf.Filth_Ash, 2);
-                    for (int i = 0; i < 3; i++) FleckMaker.ThrowSmoke(yard.ToVector3Shifted(), map, 1.2f);
+                    if (!QWSweep.Burn(map, yard.ToVector3Shifted(), 1.2f, QWSweepMath.EmbersBurnt)) for (int i = 0; i < 3; i++) FleckMaker.ThrowSmoke(yard.ToVector3Shifted(), map, 1.2f);
                 }
                 ColonyCouncil.Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_Burned_Found".Translate(a.Named("PAWN"), what.Named("WHAT")).Resolve(),
                     yard.IsValid ? new LookTargets(yard, map) : new LookTargets(a), MessageTypeDefOf.NeutralEvent);

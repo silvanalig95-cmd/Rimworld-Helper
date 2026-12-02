@@ -134,7 +134,7 @@ namespace ColonyCouncil
         /// <summary>A turn at the frame done: sparks, and now and then a word.</summary>
         public static void Worked(Pawn by, IntVec3 cell)
         {
-            if (by?.Map != null) FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), by.Map);
+            if (by?.Map != null && !QWSweep.Sparks(by.Map, cell.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), by.Map);
             if (Rand.Chance(0.15f)) PeoplesG.SayLine(by, DefDatabase<IncidentDef>.GetNamedSilentFail(EventDef), "work");
         }
 
