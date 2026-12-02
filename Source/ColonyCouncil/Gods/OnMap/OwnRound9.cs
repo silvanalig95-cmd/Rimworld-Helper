@@ -19,7 +19,7 @@ namespace ColonyCouncil
         /// <summary>
         /// The chance one of the six comes this hour, for the reason found (its trigger, OwnHappeningsMath.*Trigger): the gods'
         /// pace through the frame's own door (OwnHappenings.Calls: free of its gap, its ramp, its god acting at this home and drawn
-        /// nearer). Every one of the six asks here, so a shared rule of a god's will can be put in at this one call.
+        /// nearer, and as much as the god wants to: GodWill, inside OwnHappenings.Due). Every one of the six asks here.
         /// </summary>
         public static bool Calls(OwnHappeningsBook b, OwnHappening h, GodPaceMath.Trigger t, God g, Map map, int now) =>
             OwnHappenings.Calls(b, h, t, g, map, now);

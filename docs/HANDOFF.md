@@ -1022,13 +1022,34 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
-- **Under way (2 December 2026; the player: "do another large content expansion & review & improvement", then "you can
-  just keep going until i have no tokens"): content round 9 and the reviews.** Seven parts in worktrees: reviews of the
-  living land (RLL), of diplomacy and the region (RDR), of the heart, decrees and harm (RHD); content round 9's land and
-  world (R9W) and its people (R9P); a Quiet Wonders sweep of the map events, play-outs, peoples' events and PokéWorld's
-  visits (QWS; the player: "are quiet wonders also considered for all kinsd of occurences besides gods? perhaps they also
-  fit elsewhere"); and the gods' frequency (GWL, below); then a review of the quests and storylines (RQS). Each merged and released
-  on its own.
+- **Round 9 done, the next reviews under way (2 December 2026; the player: "do another large content expansion &
+  review & improvement", then "you can just keep going until i have no tokens").** Round 9's seven parts are released
+  (0.347.0 to 0.353.0, the Done entries below): reviews of diplomacy and the region (RDR), the living land (RLL), the
+  heart, decrees and harm (RHD); a Quiet Wonders sweep (QWS; the player: "are quiet wonders also considered for all kinsd
+  of occurences besides gods? perhaps they also fit elsewhere"); the gods' frequency (GWL); content round 9's people
+  (R9P) and land and world (R9W). Running next, in worktrees: a review of the quests and storylines (RQS), a review of
+  the everyday ailments, setbacks and pressures against the harm rule (RAS). Each is merged and released on its own.
+- **Done (2 December 2026, 0.353.0; part of round 9 above): content round 9, the land and the world**, in a worktree,
+  merged; `docs/content-round-9-world.md`. Code `Happenings/Round9World*.cs` (`HappeningWorker_R9W`, effects `R9WDig`,
+  `R9WPlantFelled`, `R9WScrub`, `R9WFenceBank`), `Gods/OnMap/OwnRound9.cs` (`R9GGods`, `R9GLand`, the three between).
+  Eight events (a plant from another land, the birds gathering to go, fog down the hills, the wreck at low tide, the cold
+  came early, drifted in, grazers in the crops at night, the lean winter; five read the living land), eight council
+  questions (the long dark, which trees for the winter, a cellar in the hill, the beachcomber, the felled ground, the
+  herd on the hills, the children and the water, more fruit than anyone can eat), six happenings of the gods
+  (HeliosSaplings, MurmurSpring, MogStrayCat on the land; CirrusFireRain, BellwetherNaming, SmoulderForgeNight between
+  two people; each needs a colonist who holds the god, strong with two or its place, low base; all through
+  `R9GGods.Calls` to `OwnHappenings.Calls`/`Due`, so the god's will of 0.351.0 is on them; moved to gods with room, as the
+  tests keep each god to five on the land, Morel's logs dropped), five world events (the pass closing, a year of game,
+  the pressing, the bog road, the frost fair), four camps (shepherds, eel-trappers, swineherds, naturalists). Audits: no
+  flavour-only answers but plain refusals. Shared edits: the gods' enum and `PaceOf`, `OwnBetweenMath`,
+  `Round8GodsCouncilMath.IsRound8`, `OwnSeven` (the hour), `Between.cs`, `GodTouchMath` (`CC_GodR9_Saw_`),
+  `FactsMath` (camp tags), the Almanac's camps and world situations (a section each), the audits' lists. Not tried in
+  the game: how often each land state comes, the wreck finding the sea, drift depth at doors, grazers leaving at night,
+  the cellar's rock and the bank's fence, young trees on the felled patch, the spring's water and `LandWater`, the
+  forced rain giving way, the stray cat joining, forge detection by def name, the camps' work moments. A mod that would
+  help (subscribed, not enabled): Medieval Total Rim: Animals
+  (https://steamcommunity.com/sharedfiles/filedetails/?id=3806262056, 1.6 and 1.7) for sheep, pigs, herding dogs and
+  more grazers. Tests: Round9WorldTests.
 - **Done (2 December 2026, 0.352.0; part of round 9 above): content round 9, the people**, in a worktree, merged;
   `docs/content-round-9-people.md` (counts, gaps, each piece, what it is not a duplicate of). Code in
   `Arcs/Round9People.cs`, `Round9PeopleMath.cs`. Gaps filled after round 8: stories in doctoring, art, crafting, study;

@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.353.0</version>
+        <date>2 December 2026</date>
+        <title>Content round 9: the land and the world</title>
+        <points>
+          <li>Eight new events on the land: a plant come in from another land, birds gathering to leave before a cold winter, fog coming down the hills at evening, a wreck uncovered at low tide, an early cold, doors drifted shut with snow, wild grazers in the crops at night and a lean winter with a hungry hunter close by.</li>
+          <li>Eight new council questions about the land: the long dark of a northern winter, which trees to cut for the winter, a cold cellar dug into the hill, walking the shore at first light, the ground the colony felled, bringing the herd down off the hills, the children and the water, and more fruit than the colony can eat.</li>
+          <li>Five new world events: a mountain pass closing for the winter, a year of game after a boom on your land, the autumn pressing, a sunken road across the bog and a frost fair on a frozen river.</li>
+          <li>Four new camps: shepherds on the high pasture, eel-trappers in the marsh, swineherds in the autumn woods and naturalists who come to see what is new on your land.</li>
+          <li>Six more rare happenings at the colony, each only when something on the map gives a reason: young trees found taller at sunrise, a spring in a dry spell, a stray cat at the door after a cold night, rain on a fire, a newborn in the herd named, and a late night at the forge.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.352.0</version>
         <date>2 December 2026</date>
         <title>Content round 9: the people</title>

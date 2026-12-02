@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Content round 9: the land and the world
+
+*2 December 2026, version 0.353.0*
+
+- Eight new events on the land: a plant come in from another land, birds gathering to leave before a cold winter, fog coming down the hills at evening, a wreck uncovered at low tide, an early cold, doors drifted shut with snow, wild grazers in the crops at night and a lean winter with a hungry hunter close by.
+- Eight new council questions about the land: the long dark of a northern winter, which trees to cut for the winter, a cold cellar dug into the hill, walking the shore at first light, the ground the colony felled, bringing the herd down off the hills, the children and the water, and more fruit than the colony can eat.
+- Five new world events: a mountain pass closing for the winter, a year of game after a boom on your land, the autumn pressing, a sunken road across the bog and a frost fair on a frozen river.
+- Four new camps: shepherds on the high pasture, eel-trappers in the marsh, swineherds in the autumn woods and naturalists who come to see what is new on your land.
+- Six more rare happenings at the colony, each only when something on the map gives a reason: young trees found taller at sunrise, a spring in a dry spell, a stray cat at the door after a cold night, rain on a fire, a newborn in the herd named, and a late night at the forge.
+
 ## Content round 9: the people
 
 *2 December 2026, version 0.352.0*
