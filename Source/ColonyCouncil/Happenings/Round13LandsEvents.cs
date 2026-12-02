@@ -203,9 +203,15 @@ namespace ColonyCouncil
 
         // ---------------- E2: the cleared ground grows back ----------------
 
+        /// <summary>
+        /// A young tree on a new field's ground is cut for it only where nobody at home holds felling wrong (<paramref name="trees"/>:
+        /// R8E.TreesAllowed), as the jungle cut back and the rich field leave theirs (review of rounds 12 and 13).
+        /// </summary>
+        public static bool FieldGround(Map map, IntVec3 c, bool trees) => RR12Math.FieldCell(c.GetPlant(map) is Plant p && p.def.plant.IsTree, trees);
+
         /// <summary>The open soil of a felled wood growing back: no zone, nothing built or lying there, soil good enough for a field.</summary>
-        private static bool ClearingCell(Map map, IntVec3 c) =>
-            R11CCouncil.OpenGround(map, c) && map.fertilityGrid.FertilityAt(c) >= R13LMath.SoilFrom;
+        private static bool ClearingCell(Map map, IntVec3 c, bool trees) =>
+            R11CCouncil.OpenGround(map, c) && map.fertilityGrid.FertilityAt(c) >= R13LMath.SoilFrom && FieldGround(map, c, trees);
 
         /// <summary>The felled wood growing back nearest the colony's middle (brush or young trees now), and its open soil, side by side.</summary>
         public static LandPatch ClearingPatch(Map map, out List<IntVec3> cells)
@@ -214,6 +220,7 @@ namespace ColonyCouncil
             var book = LandBook.Of(map);
             if (book == null) return null;
             var mid = Middle(map);
+            bool trees = R8E.TreesAllowed(map);
             LandPatch best = null;
             foreach (var p in book.Patches.ToList())
             {
@@ -221,10 +228,10 @@ namespace ColonyCouncil
                 var center = new IntVec3(p.CenterX, 0, p.CenterZ);
                 float dist = center.DistanceTo(mid);
                 if (!R13LMath.GrowingBack((int)p.stage) || dist > R13LMath.ClearingReach) continue;
-                var first = CellRect.FromLimits(p.x0, p.z0, p.x1, p.z1).Cells.Where(c => c.InBounds(map) && ClearingCell(map, c)).OrderBy(c => c.DistanceToSquared(center))
+                var first = CellRect.FromLimits(p.x0, p.z0, p.x1, p.z1).Cells.Where(c => c.InBounds(map) && ClearingCell(map, c, trees)).OrderBy(c => c.DistanceToSquared(center))
                     .Select(c => (IntVec3?)c).FirstOrDefault();
                 if (first == null) continue;
-                var here = Patch(map, first.Value, R13LMath.ClearingMax, c => ClearingCell(map, c) && c.x >= p.x0 - 1 && c.x <= p.x1 + 1 && c.z >= p.z0 - 1 && c.z <= p.z1 + 1, 12f);
+                var here = Patch(map, first.Value, R13LMath.ClearingMax, c => ClearingCell(map, c, trees) && c.x >= p.x0 - 1 && c.x <= p.x1 + 1 && c.z >= p.z0 - 1 && c.z <= p.z1 + 1, 12f);
                 if (!R13LMath.Regrowing(true, (int)p.stage, dist, here.Count) || here.Count <= cells.Count) continue;
                 best = p;
                 cells = here;
@@ -359,7 +366,9 @@ namespace ColonyCouncil
         {
             if (map == null) return new List<IntVec3>();
             var mid = Middle(map);
-            bool Ok(IntVec3 c) => R11CCouncil.OpenGround(map, c) && map.fertilityGrid.FertilityAt(c) >= R13LMath.SoilFrom && !map.areaManager.Home[c] && !OverWater(map, mid, c);
+            bool trees = R8E.TreesAllowed(map);
+            bool Ok(IntVec3 c) => R11CCouncil.OpenGround(map, c) && map.fertilityGrid.FertilityAt(c) >= R13LMath.SoilFrom && !map.areaManager.Home[c] && FieldGround(map, c, trees)
+                                  && !OverWater(map, mid, c);
             // The nearest open soil first, a few tries at most: a patch big enough for a field, else none.
             int tries = 0;
             foreach (var c in GenRadial.RadialCellsAround(mid, R13LMath.NearReach, true))
@@ -431,7 +440,11 @@ namespace ColonyCouncil
             {
                 var room = bench.GetRoom();
                 if (room == null || room.PsychologicallyOutdoors || room.IsHuge) continue;
-                if (!R13LMath.HotWorkshop(room.Temperature, RoomUtil.RoomContains(room, Avail.IsCooler))) break;
+                // The hottest first: one not hot enough ends it; one already cooled is passed over for the next (review of rounds
+                // 12 and 13: a cooled workshop still hot hid every other).
+                var step = RR12Math.HotShop(room.Temperature, RoomUtil.RoomContains(room, Avail.IsCooler));
+                if (step == RR12Math.HotStep.Stop) break;
+                if (step == RR12Math.HotStep.Skip) continue;
                 var work = WorkOf(bench.def);
                 var a = VarietyThree.Best(Grown(map).Where(p => !p.Downed && R9PLives.Does(p, work)), SkillOf(bench.def), work);
                 if (a == null) continue;
@@ -674,7 +687,8 @@ namespace ColonyCouncil
             {
                 case "near": return R13LEvents.NearCells(map, Max);
                 case "grove":
-                    var by = R11CCouncil.NearGround(map, Max);
+                    bool trees = R8E.TreesAllowed(map);
+                    var by = R11CCouncil.NearGround(map, Max).Where(c => R13LEvents.FieldGround(map, c, trees)).ToList();
                     return by.Count >= From ? by : R13LEvents.NearCells(map, Max);
                 default:
                     R13LEvents.ClearingPatch(map, out var cells);
