@@ -26,6 +26,8 @@
       <li>[breaking] {A_nameDef} hasn't been right for a week. The {OFFICE}'s work still gets done, with a set jaw and hands that aren't quite steady. This morning {A_nameDef} asked the council to let the seat go to someone else.\n\n{B_nameDef} could stand in.</li>
       <li>[laidup] Ten days in a sickbed, and the work of the {OFFICE} has piled up beside it. {A_nameDef} sent word to the council that the seat ought to go to someone on their feet.\n\n{B_nameDef} could take it on while the council decides.</li>
       <li>[lowtech] {A_nameDef} came to the council fire and laid the {OFFICE}'s staff on the ground between them. "I've carried it as far as I can for now," {A_nameDef} said.\n\nThe others looked at {B_nameDef}, who knows the work.</li>
+      <li>[industrial] {A_nameDef} came to the council with the {OFFICE}'s keys and logbook and set them on the table. "Someone else should carry these for a while," {A_nameDef} said, and didn't sit down.\n\n{B_nameDef} knows enough of the seat's work to keep it going, if the council asks.</li>
+      <li>[spacer] {A_nameDef} has handed the council the {OFFICE}'s access codes and a written summary of everything still outstanding. "Someone else should have these for a while," {A_nameDef} said, and didn't sit down.\n\n{B_nameDef} knows enough of the seat's work to keep it going, if the council asks.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -85,6 +87,8 @@
       <li>{A_nameDef} has chalked an outline on the floor for {WISHA}. {B_nameDef} has chalked one over it for {WISHB}. Between them stands the colony's whole stock of {THING}, {COUNT} of it, which will make one or the other.</li>
       <li>[lowtech] The {THING} pile behind the workshop holds {COUNT} and no more. {A_nameDef} has been eyeing it for {WISHA} since before {B_nameDef} started eyeing it for {WISHB}, and both have started calling it "my {THING}" when they mean the colony's.</li>
       <li>[seat] {HOLDER_nameDef} has counted the {THING} twice, as the {OFFICE} does: {COUNT}, enough for {WISHA} for {A_nameDef}, who asked first, or for {WISHB} for {B_nameDef}, but not both. {HOLDER_nameDef} would like the council to say which before the two of them say it for each other.</li>
+      <li>[industrial] There are {COUNT} {THING} in the stores, and two people with plans drawn up for all of it. {A_nameDef} asked first, for {WISHA}. {B_nameDef} wants {WISHB}. Either could be made from what there is. Both can't, and neither of them is in a mood to wait for the next trader.</li>
+      <li>[spacer] The stores' inventory shows {COUNT} {THING}, and two requests for all of it: {A_nameDef}'s for {WISHA}, logged first, and {B_nameDef}'s for {WISHB}. Either could be made from what there is. Both can't, and neither of them is in a mood to wait.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>

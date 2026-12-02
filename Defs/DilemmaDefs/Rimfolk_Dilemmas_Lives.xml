@@ -23,6 +23,8 @@
       <li>"I was aiming at the post."\n"The post is over there."\n\n{A_nameDef} ran when the window went, then came back on {A_possessive} own, which {B_nameDef} counts in {A_possessive} favor. {B_nameDef} has brought it to the council anyway, mostly to see what the council will say.</li>
       <li>The chickens are out, the rain barrel is over, and the cook's bread has gone from the step. Every track leads to {A_nameDef}, who says it was an experiment. {B_nameDef} would like the council to decide what experiments are for.</li>
       <li>[lowtech] {A_nameDef} tried to climb onto the storehouse roof to see the hills and brought half the thatch down with {A_objective}. {A_nameDef} is fine. The roof is not. {B_nameDef} wants the council's word on it.</li>
+      <li>[industrial] {A_nameDef} was throwing stones at a tin can on the fence post and put one through the workshop window instead. {A_nameDef} ran when the glass went, then came back on {A_possessive} own, which {B_nameDef} counts in {A_possessive} favour. {B_nameDef} has brought it to the council anyway, mostly to see what the council will say.</li>
+      <li>[spacer] {A_nameDef} built a launcher out of spring wire and a length of tubing, and the first shot went straight through a window. Nobody was hurt, and {A_nameDef} is very proud of the range. {B_nameDef} has brought it to the council, mostly to see what the council will say.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -235,6 +237,8 @@
       <li>{A_nameDef} asked {B_nameDef} what the marks in a book mean, and {B_nameDef} realized the children here have been taught nothing but chores. {B_nameDef} has a plan, and wants the council's blessing.</li>
       <li>[lowtech] {B_nameDef} wants to teach the children their letters, the counting of seasons and the names of the stars. "Or they'll grow up knowing only how to dig," {B_nameDef} told the council.</li>
       <li>[colony:Hardworking] In a colony where everyone works from dawn, {B_nameDef} has asked for something unusual: two hours each morning for the children to learn, starting with {A_nameDef}.</li>
+      <li>[industrial] {A_nameDef} can't read the warning labels on the fuel drums, {B_nameDef} has noticed, because no one has ever taught {A_objective}. {B_nameDef} offers to give the children lessons every morning, if the council will spare the hours.</li>
+      <li>[spacer] {B_nameDef} found {A_nameDef} trying to work the comms console by guessing at the letters, because nobody has ever taught {A_objective} to read the screen. {B_nameDef} wants to give the children proper lessons every morning, if the council will spare the hours.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -454,6 +458,8 @@
       <li>{A_nameDef} has {ILLNESS} and won't let {B_nameDef} look at it. "I've had worse than this and lived," {A_nameDef} says, and goes on working, slower every day. {B_nameDef} has asked the council to make {A_objective} see sense.</li>
       <li>{B_nameDef} has been trying for days to get a look at {A_nameDef}'s {ILLNESS}. {A_nameDef} keeps finding urgent work at the other end of the colony. {B_nameDef} wants the council's backing.</li>
       <li>[lowtech] {A_nameDef} is treating {A_possessive} {ILLNESS} with an old family cure that smells terrible, and won't hear of anything else. {B_nameDef} has come to the council with a basket of proper herbs and a very tired face.</li>
+      <li>[industrial] {A_nameDef} has {ILLNESS} and won't let {B_nameDef} near {A_objective} with a stethoscope. "I've had worse than this and lived," {A_nameDef} says, and goes on working, slower every day. {B_nameDef} has asked the council to make {A_objective} see sense.</li>
+      <li>[spacer] {A_nameDef} has {ILLNESS} and won't go near the infirmary. "I don't need a machine to tell me I'm old," {A_nameDef} says, and goes on working, slower every day. {B_nameDef} has asked the council to make {A_objective} see sense.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -610,6 +616,8 @@
       <li>{A_nameDef} can't get warm: sleeps in {A_possessive} coat, eats beside the stove and still shivers at night. {B_nameDef} has noticed, and come to the council about it before {A_nameDef} would.</li>
       <li>The cold has got into {A_nameDef}'s joints, and some mornings {A_pronoun} can't close {A_possessive} hands until noon. {B_nameDef} wants to know what the colony can spare to keep {A_objective} warm.</li>
       <li>[lowtech] {A_nameDef} has taken to sleeping by the hearth, rolled in every blanket {A_pronoun} owns, and is still cold. {B_nameDef} wants more wood for {A_objective}, or a warmer bed, or both.</li>
+      <li>[industrial] {A_nameDef} can't get warm. {A_nameDef} sleeps in {A_possessive} coat, sits against the stove all evening and still shivers at night. {B_nameDef} has noticed, and come to the council about it before {A_nameDef} would.</li>
+      <li>[spacer] The cold has got into {A_nameDef}'s joints this year, and the colony's heating doesn't reach the corner where {A_pronoun} sleeps. Some mornings {A_nameDef} can't close {A_possessive} hands until noon. {B_nameDef} wants to know what the colony can spare to keep {A_objective} warm.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>

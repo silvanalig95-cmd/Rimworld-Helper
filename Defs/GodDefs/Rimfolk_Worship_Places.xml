@@ -494,6 +494,8 @@
       <li>{A_nameDef} came to the council with a quiet request. Every god the colony keeps has a corner, {A_pronoun} says, except {GOD}. Would the council give {GOD} a place?</li>
       <li>[lowtech] {A_nameDef} has found a stone {A_pronoun} thinks would do, and asks the council whether {GOD} may have it, and the ground it stands on.</li>
       <li>[priest] {A_nameDef} reminds the council that {GOD} has believers here and no place to be prayed to, and would like that put right.</li>
+      <li>[industrial] {A_nameDef} has prayed to {GOD} between shifts wherever {A_pronoun} happens to be, and asks the council for a place of {GOD}'s own at this home: an altar, a statue, a stone, whatever the colony can spare. {A_nameDef} would say the words there.</li>
+      <li>[spacer] {A_nameDef} has put a formal request to the council: a place of {GOD}'s own at this home, an altar, a statue or a stone, whatever the colony can spare. {GOD}'s believers have been praying in corridors long enough, {A_pronoun} says.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>
@@ -532,6 +534,8 @@
       <li>Two feasts fall this season, {GOD}'s and {GOD2}'s, and the two gods have never been able to stand each other. {A_nameDef} wants {GOD}'s kept in full, {B_nameDef} wants {GOD2}'s, and both say the colony can't afford two feasts and two sets of guests in one season.</li>
       <li>{A_nameDef} and {B_nameDef} have been arguing about the season's feasts since breakfast. {GOD}'s or {GOD2}'s: one gets the offering and the guests, the other is kept quietly. The council is asked to settle it.</li>
       <li>[lowtech] There's one season, two feasts, and enough food for one. {A_nameDef} speaks for {GOD}, {B_nameDef} for {GOD2}.</li>
+      <li>[industrial] Two feasts fall this season, {GOD}'s and {GOD2}'s, and the two gods have never been able to stand each other. {A_nameDef} wants {GOD}'s kept in full, {B_nameDef} wants {GOD2}'s, and both have worked out on paper that the colony can't afford two feasts and two sets of guests in one season.</li>
+      <li>[spacer] The colony's calendar has {GOD}'s feast and {GOD2}'s in the same season, and the stores can stand one of them in full. {A_nameDef} speaks for {GOD}, {B_nameDef} for {GOD2}, and the old stories say the two gods were never friends. The council is asked to settle it.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

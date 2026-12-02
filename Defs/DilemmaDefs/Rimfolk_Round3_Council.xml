@@ -22,6 +22,8 @@
       <li>{A_nameDef} has been woken every night this week by people coming in and going out past {A_possessive} bed, which stands nearest the door. {B_nameDef}'s bed is at the far wall, where nobody passes, and {B_nameDef} sleeps like a stone wherever {B_pronoun} lies.</li>
       <li>{A_nameDef} came to the council grey with lost sleep. The bed {A_pronoun} sleeps in is the first one by the door, and the door is never still at night. {A_pronoun} would like to change places with {B_nameDef}, at the quiet end, if the council will put it to {B_objective}.</li>
       <li>[lowtech] {A_nameDef} sleeps by the door of the long hut, and every time someone goes out to the fire or comes back from it, {A_pronoun} is awake again. {B_nameDef}, at the far end, never hears a thing.</li>
+      <li>[industrial] {A_nameDef}'s bed is the one nearest the door, and the door bangs every time the night shift comes in or goes out. {A_nameDef} hasn't slept through a night all week. {B_nameDef}'s bed is at the far wall, and {B_nameDef} sleeps like a stone wherever {B_pronoun} lies.</li>
+      <li>[spacer] {A_nameDef} sleeps nearest the door, and every time someone comes in or goes out in the night the corridor light wakes {A_objective}. {A_nameDef} would like to change places with {B_nameDef}, at the quiet end of the room, if the council will put it to {B_objective}.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -95,6 +97,8 @@
       <li>{PET_nameDef} died yesterday, and {A_nameDef} has hardly left the body since. {A_pronoun} asks that {PET_nameDef} be laid in one of the colony's graves, with the colony's own dead. {B_nameDef} says the colony's graves are for its people.</li>
       <li>{A_nameDef} sat beside {PET_nameDef} most of the night. In the morning {A_pronoun} came to the council and asked for one of the empty graves. {B_nameDef} thinks a grave is a lot to give an animal, and has said so.</li>
       <li>[lowtech] {PET_nameDef} slept at {A_nameDef}'s feet by the fire for years and followed {A_objective} everywhere by day. Now {A_nameDef} asks for a place for {PET_objective} in the ground where the colony lays its own. {B_nameDef} says the ground is for people.</li>
+      <li>[industrial] {PET_nameDef} died yesterday, and {A_nameDef} has hardly left the body since. {A_nameDef} asks that {PET_nameDef} be buried in one of the colony's graves, with a proper marker, beside the colony's own dead. {B_nameDef} says the cemetery is for people.</li>
+      <li>[spacer] {PET_nameDef} died yesterday. {A_nameDef} has asked the council for one of the colony's empty graves, rather than whatever the colony usually does with a dead animal. {B_nameDef} says the graves are for the colony's people, and has said so in front of {A_nameDef}.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -171,6 +175,8 @@
       <li>The stores have been stacked with {THING} since the insects were killed, {COUNT} meals of it at least. {A_nameDef}, who does the cooking, says meat is meat and the colony can't afford to waste it. {B_nameDef} says nobody will eat it knowing what it is.</li>
       <li>There is more {THING} in the cold store than anything else, and it does not smell like other meat. {A_nameDef} would cook it into the meals and say nothing. {B_nameDef} would rather the animals had it.</li>
       <li>[lowtech] The insects are dead and their meat is piled by the fire pit, pale and waxy. {A_nameDef} says the colony has eaten worse in hard winters. {B_nameDef} doubts that very much.</li>
+      <li>[industrial] The cold store has been stacked with {THING} since the insects were killed, {COUNT} meals of it at least. {A_nameDef}, who does the cooking, says meat is meat and the colony can't afford to waste it. {B_nameDef} says nobody will eat it knowing what it is.</li>
+      <li>[spacer] The colony's food analysis says the {THING} from the dead insects is safe to eat, and there are {COUNT} meals of it in the stores. {A_nameDef}, who does the cooking, wants to use it. {B_nameDef} says no analysis will make anyone eat it knowing what it is.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -240,6 +246,8 @@
       <li>[lowtech] In {A_nameDef}'s old village the young and the old went out together when the wild fruit was ripe, and came home singing. {A_nameDef} would like a day like that here.</li>
       <li>[again] The wild fruit is ripe again, and {A_nameDef} has the baskets out by the door. Last summer's picking day was a good one, {A_pronoun} says, and this one should be the same.</li>
       <li>[tradition] The picking day comes round with the ripe fruit now. {A_nameDef} has the baskets ready and wants only the council's word.</li>
+      <li>[industrial] The wild berries are ripe all round the colony, more than anyone can remember. {A_nameDef} has found every empty jar and crate in the stores and asks for a day when everyone goes out together to pick, and nobody minds the stains.</li>
+      <li>[spacer] {A_nameDef} has mapped every patch of wild fruit within an hour's walk, and all of it is ripe at once. {A_nameDef} asks for a day when everyone goes out together to pick it, before the animals get to it.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the picking day</traditionLabel>
@@ -313,6 +321,8 @@
       <li>There are about {COUNT} days of food left, and the new crops are a long way off. {A_nameDef}, who does the cooking, asks who is to come first when the pot runs short: the children, the old and the ill, or those at the hardest work. {B_nameDef} says the ones who bring the food in can't do it hungry.</li>
       <li>[winter] The stores are down to about {COUNT} days of food and the snow is still on the fields. {A_nameDef} says it's time the colony decided who comes first at the pot, before it has to decide in a hurry.</li>
       <li>[lowtech] The pots are getting thinner, and {A_nameDef}, who keeps them, asks the council: the little ones, the old and the sick first, as {A_possessive} people always did, or the ones who dig and haul? {B_nameDef} has an answer, and it is the second.</li>
+      <li>[industrial] The ration sheet on the kitchen wall says about {COUNT} days of food are left, and the new crops are a long way off. {A_nameDef}, who does the cooking, asks who is to come first when the food runs short: the children, the old and the ill, or those at the hardest work. {B_nameDef} says the ones who bring the food in can't do it hungry.</li>
+      <li>[spacer] By the colony's own count there are about {COUNT} days of food left, and the next harvest is a long way off. {A_nameDef}, who runs the kitchen, wants the council to set the order now: the children, the old and the ill first, or those at the hardest work. {B_nameDef} says the ones who keep the colony running can't do it hungry.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -450,6 +460,8 @@
       <li>The songs of {NAME} are being sung all over the region, and one of them is about the colony. {A_nameDef} says the colony ought to have a verse of its own to answer it, made up by its own people round the fire. {B_nameDef} says the colony has better things to do with an evening than rhyme.</li>
       <li>{A_nameDef} has been trying out lines under {A_possessive} breath all week, and has asked {B_nameDef} to help with the rest. If the colony is going to be sung about by {NAME}, {A_pronoun} says, it might as well have a say in it.</li>
       <li>[lowtech] Every traveller who passes is humming one of the tunes of {NAME}. {A_nameDef} would have the colony sit round the fire one night and make a song of its own, about the people here and what they have lived through.</li>
+      <li>[industrial] Every trader who calls on the comms this season has heard {NAME}'s song about the colony, and a few have sung it down the line. {A_nameDef} says the colony ought to answer it with a verse of its own, made up by its own people one evening. {B_nameDef} says the colony has better things to do with an evening than rhyme.</li>
+      <li>[spacer] Someone sent the colony a recording of {NAME}'s new song, and one verse of it is about the colony. {A_nameDef} wants the colony to make up a verse of its own in answer, one evening round the fire. {B_nameDef} says the colony has better things to do with an evening than rhyme.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -511,6 +523,8 @@
       <li>{A_nameDef} called {B_nameDef} by the wrong name twice yesterday, and stood a long time in the storeroom this morning without knowing what {A_pronoun} had come for. {A_pronoun} is still at {WORK} every day and will not hear of stopping. {B_nameDef} has come to the council, gently, about what is to be done.</li>
       <li>{A_nameDef} is forgetting things, more of them every season: names, the way to the stores, what {A_pronoun} said an hour ago. {A_pronoun} is still at {WORK} for the colony, and does it well enough most days. {B_nameDef} asks the council what should be done before something goes wrong.</li>
       <li>[lowtech] The old ones say the mind goes before the body in some people, and it has started to go in {A_nameDef}. {B_nameDef}, who sits nearest {A_objective} at the fire, has asked the council what can be done, and whether {A_nameDef} should keep on at {WORK}.</li>
+      <li>[industrial] {A_nameDef} called {B_nameDef} by the wrong name twice yesterday, and this morning left the stove on and walked away from it. {A_nameDef} is still at {WORK} every day and will not hear of stopping. {B_nameDef} has come to the council, gently, about what is to be done.</li>
+      <li>[spacer] The doctor has confirmed what {B_nameDef} had already seen: {A_nameDef}'s memory is going, a little more every season. {A_nameDef} is still at {WORK} every day, and does it well enough most days. {B_nameDef} asks the council what should be done before something goes wrong.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -583,6 +597,8 @@
       <li>{THIRD_nameDef} has been crying half the night, every night, and {A_nameDef} has been up with {THIRD_objective} through all of it. {A_pronoun} fell asleep over {A_possessive} bowl at breakfast. {B_nameDef} has offered to take a turn with the little one, if the council agrees.</li>
       <li>{A_nameDef} has the look of someone who has not slept properly in a week, because {A_pronoun} hasn't: {THIRD_nameDef} is hungry, or uncomfortable, or simply small, and cries until someone comes. {B_nameDef} says it is somebody else's turn.</li>
       <li>[lowtech] The little one, {THIRD_nameDef}, cries in the dark, and {A_nameDef} is always the one who gets up. The others hear it too. {B_nameDef} has said {B_pronoun} will take a turn.</li>
+      <li>[industrial] {THIRD_nameDef} has been crying half the night, every night, and {A_nameDef} has been up warming milk through all of it. {A_nameDef} fell asleep over {A_possessive} plate at breakfast. {B_nameDef} has offered to take a turn with the little one, if the council agrees.</li>
+      <li>[spacer] {A_nameDef} has kept a log of it: up eleven times in three nights for {THIRD_nameDef}, and never once relieved. {A_nameDef} hasn't slept properly in a week. {B_nameDef} says it is somebody else's turn, and has offered to take it.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -649,6 +665,8 @@
       <li>{A_nameDef} lost {A_possessive} temper the other day and broke what was nearest. {A_pronoun} is calm again now, and a little ashamed. {B_nameDef} wants the council to say whether {A_nameDef} mends the damage, says sorry in front of everyone, or whether it is to be forgotten.</li>
       <li>Everyone heard it: {A_nameDef} smashing things in a rage that went on for most of an afternoon. Now there is mending to be done round the colony, and {B_nameDef} asks whose job it is.</li>
       <li>[lowtech] When the rage took {A_nameDef}, {A_pronoun} kicked and broke whatever was near. {B_nameDef} says that among {B_possessive} people the one who breaks a thing mends it, and asks the council to say the same.</li>
+      <li>[industrial] {A_nameDef} lost {A_possessive} temper the other day and broke whatever was nearest, and the repair list on the workshop door has grown by a page. {A_nameDef} is calm again now, and a little ashamed. {B_nameDef} wants the council to say whether {A_nameDef} mends the damage, says sorry in front of everyone, or whether it is to be forgotten.</li>
+      <li>[spacer] The colony's damage log has a new page, and every line on it is {A_nameDef}'s, from the rage that went on most of an afternoon. {A_nameDef} is calm again and a little ashamed. {B_nameDef} wants the council to say whether {A_nameDef} mends it, says sorry in front of everyone, or whether it is to be forgotten.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -735,6 +753,8 @@
       <li>{DEAD} never had any time for the gods and said so, often, at supper. Now {DEAD} is in the ground, and {A_nameDef} would go to the grave at dusk and say {GOD}'s words over it all the same. {B_nameDef}, who was {DEAD}'s friend, says {DEAD} would have hated it.</li>
       <li>{A_nameDef} holds to {GOD}, and says nobody should go into the ground without the words said. {DEAD}, who lies there now, laughed at the words while living. {B_nameDef} would say something plainer at the grave, in {DEAD}'s own way, or nothing at all.</li>
       <li>[lowtech] Among {A_nameDef}'s people the dead are given to {GOD} with the old words, whatever they believed. {DEAD} believed in nothing but the fire and the next meal, {B_nameDef} says, and should be let be.</li>
+      <li>[industrial] {DEAD} never had any time for the gods and said so at every supper, louder than the radio. Now {DEAD} is in the ground, and {A_nameDef}, who holds to {GOD}, would go to the grave at dusk and say the words over it all the same. {B_nameDef}, who was {DEAD}'s friend, says {DEAD} would have hated it.</li>
+      <li>[spacer] {DEAD} called the gods a story for people without science, and said so to anyone who would listen. Now {DEAD} is in the ground, and {A_nameDef} would say {GOD}'s words over the grave at dusk all the same. {B_nameDef}, who was {DEAD}'s friend, would say something plainer, in {DEAD}'s own way, or nothing at all.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -825,6 +845,8 @@
       <li>{A_nameDef}'s faith forbids meat, and twice this week there was nothing else in the stores. {A_nameDef} ate it, and has not been right since. {A_pronoun} asks that the kitchen keep a pot without meat for those of the colony who hold to the same faith. {B_nameDef}, who does the cooking, says one pot is work enough.</li>
       <li>The faith {A_nameDef} holds to will not have meat, and the colony's meals are full of it. {A_nameDef} went hungry for a day, and then ate what there was. {B_nameDef} could cook a pot without meat beside the other, if the council asks it.</li>
       <li>[lowtech] There has been nothing but meat over the cooking fire for days, and {A_nameDef}, whose faith forbids it, has been eating it with {A_possessive} eyes shut. {B_nameDef} keeps the fire, and has been asked for a pot without.</li>
+      <li>[industrial] {A_nameDef}'s faith forbids meat, and twice this week the only meals in the stores had meat in them. {A_nameDef} ate them, and has not been right since. {A_nameDef} asks that the kitchen cook a batch without meat for those who hold to the same faith. {B_nameDef}, who runs the stove, says one batch is work enough.</li>
+      <li>[spacer] {A_nameDef}'s faith forbids meat, and the kitchen's meal plan has had nothing without it all week. {A_nameDef} went hungry a day, then ate what there was. {B_nameDef}, who cooks, could make a batch without meat alongside the rest, if the council asks it.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

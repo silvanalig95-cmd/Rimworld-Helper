@@ -102,6 +102,8 @@
       <li>[land:forest] There are trees enough on this land for a hundred winters. {A_nameDef} only wants the ones by the walls, because they're nearest. {B_nameDef} wants them left standing, and the cutting done out in the wood where nobody will miss them.</li>
       <li>[sacred] {A_nameDef} wants the trees by the walls down for the winter's wood. {B_nameDef}'s faith holds that a tree is not cut lightly, and the ones by the walls least of all, since they have watched over the colony from the start.</li>
       <li>[lowtech] The woodpile is low for a winter of cooking fires and the cold that comes with it. {A_nameDef} says the trees by the walls are the quickest wood there is. {B_nameDef} says the quickest wood is not always the wood to take.</li>
+      <li>[industrial] The woodpile stands at {WORD} logs and the winter will want a great deal more. {A_nameDef} has the saw sharpened and an eye on the trees by the walls: close to hand, no long haul. {B_nameDef} has sat under those trees every summer since the colony was built, and says the wood out past the fields will burn just as well.</li>
+      <li>[spacer] The woodpile stands at {WORD} logs, and by the colony's own figures the winter will want a great deal more. {A_nameDef} wants the trees by the walls: close to hand, no long haul. {B_nameDef}, who has sat under those trees every summer since the colony was built, says the wood out past the fields will burn just as well.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -419,6 +421,8 @@
       <li>[land:river] The river runs right past the colony, slow on top and quick underneath. {A_nameDef} wants to take the children in and teach them. {B_nameDef} has seen what a river does to a child who thought it was slow, and wants a fence along the bank.</li>
       <li>[land:coast] The children keep running down to the sea and back, shrieking at the waves. {A_nameDef} wants to take them in properly and teach them to swim. {B_nameDef} wants a fence along the water before anyone gets carried off.</li>
       <li>[lowtech] Every child of the old people could swim before they could carry a load, {A_nameDef} says. {B_nameDef} says the old people also lost children to the water, and remembers their names.</li>
+      <li>[industrial] It is hot, the water by the colony is shining, and the children have found it. {A_nameDef} says a child who lives by water should learn to swim, and today is the day for it. {B_nameDef} says the colony has wire and posts enough for a fence between the children and the water, and nobody drowns behind a fence.</li>
+      <li>[spacer] It is hot, and the children have found the water by the colony. {A_nameDef} says swimming is a thing every child should learn, whatever world they live on, and wants to teach them today. {B_nameDef} has read the colony's accident records and wants a fence between the children and the water instead.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

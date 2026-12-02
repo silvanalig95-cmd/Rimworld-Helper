@@ -95,6 +95,8 @@
     <texts>
       <li>{A_nameDef} pried up a loose board in the old shed and found {COUNT} {THING} wrapped in oilcloth. Whoever hid it hasn't been back for it in years.\n\nThe arguing started before {A_nameDef} had the board back down.</li>
       <li>{A_nameDef} was digging a trench when {A_possessive} shovel struck a buried crate. Inside were {COUNT} {THING}, still good, probably left by smugglers long before the colony came.\n\nWord got around fast.</li>
+      <li>[industrial] {A_nameDef} was clearing out the old generator shed and found a steel ammunition box behind the fuel drums, rusted shut. Inside were {COUNT} {THING}, still good. Nobody at the colony put it there.\n\nThe arguing started before {A_nameDef} had the lid back on.</li>
+      <li>[spacer] {A_nameDef} was running a count of the old storeroom and found a sealed cargo case nobody had ever logged, wedged behind the shelving. Inside were {COUNT} {THING}, still good, packed by someone who never came back for it.\n\nWord got around fast.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>

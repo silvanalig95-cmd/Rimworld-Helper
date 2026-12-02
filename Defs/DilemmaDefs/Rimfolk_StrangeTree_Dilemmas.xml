@@ -28,6 +28,8 @@
       <li>[nowhere] Nobody at the council has seen trees like the {THING} grow wild anywhere, and yet one stands {PLACE}, half grown. {B_nameDef} says a tree that comes from nowhere should go back to nowhere, by the axe. {A_nameDef} says it is the most interesting thing to grow on the land in years.</li>
       <li>[fruit] Trees like the {THING} {PLACE} bear fruit, {A_nameDef} says, though nobody here has eaten it. It is the only one of its kind on the land. {B_nameDef} would fell it before anyone gets sick from trying; {A_nameDef} would take its seed and plant a few by the colony, where the fruit could be had every year.</li>
       <li>[lowtech] The old foresters had a saying about trees that come up where they don't belong, and {B_nameDef} remembers it: such a tree brings change with it, and nobody can say whether good or bad. The {THING} {PLACE} is one of those. {B_nameDef} would have it down; {A_nameDef} would look after it.</li>
+      <li>[industrial] {A_nameDef} has looked the {THING} {PLACE} up in every book the colony has, and it is no tree of this land. How it got here, nobody can say. {B_nameDef} wants it down before it brings something with it. {A_nameDef} would rather look after it and see what it becomes.</li>
+      <li>[spacer] {A_nameDef} took a sample from the {THING} {PLACE} and ran it against the colony's plant records: it is no tree of this land, and nobody can say how it took root here. {B_nameDef} wants it down before it brings something with it. {A_nameDef} would tend it, or take its seed and plant a few where the colony can keep an eye on them.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>

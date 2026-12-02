@@ -105,6 +105,8 @@
     <texts>
       <li>{B_nameDef} went into {A_nameDef}'s room for a borrowed hammer, looked under the bed, and came back out with a list.\n\n{COUNT} {THING}, out of the stores\nThe two good kitchen knives\nFourteen spoons\nThe blanket the moths were blamed for\nThe hammer\n\n{A_nameDef} calls it a collection.</li>
       <li>The good chair went missing from the dining room three days ago. {B_nameDef} followed the scuff marks it left across the floor to {A_nameDef}'s door, and found it inside, with a row of spoons laid out on the seat and {COUNT} {THING} under the mattress.\n\n"I was keeping them safe," {A_nameDef} said. {B_nameDef} wants all of it back in the stores by supper.</li>
+      <li>[industrial] {B_nameDef} went into {A_nameDef}'s room for a borrowed wrench and found a footlocker under the bed: {COUNT} {THING} out of the stores, a box of spare fuses, the good kitchen knives and a tin full of spoons.\n\n{A_nameDef} calls it an emergency supply. {B_nameDef} wants all of it back in the stores by supper.</li>
+      <li>[spacer] The stores' count came up short three weeks running, and {B_nameDef} followed the gap to {A_nameDef}'s room: {COUNT} {THING} in a sealed crate under the bunk, the good kitchen knives and half the colony's cutlery.\n\n{A_nameDef} says somebody has to plan for a bad season.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -499,6 +501,8 @@
     <texts>
       <li>{A_nameDef}'s newest sculpture is {B_nameDef}, unmistakably, down to the squint, with a nose half again the size of the real one.\n\n{B_nameDef} wants the thing gone. {A_nameDef} says it's an honest likeness.</li>
       <li>{A_nameDef} calls the new piece "{PLACE}". The others recognized {B_nameDef} in it straight away, and laughed.\n\n{B_nameDef} has asked the council, very calmly, to have it removed before {B_nameDef} takes a hammer to it.</li>
+      <li>[industrial] {A_nameDef}'s new sculpture is {B_nameDef} to the life, grease on the cheek and a nose half again the size of the real one, and everyone coming off a shift stops to laugh at it.\n\n{B_nameDef} wants it gone. {A_nameDef} says it's an honest likeness.</li>
+      <li>[spacer] {A_nameDef} worked from {B_nameDef}'s scan in the medical records, then made the nose half again the size. Nobody can walk past the sculpture without laughing.\n\n{B_nameDef} has asked the council, very calmly, to have it removed.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -651,6 +655,8 @@
     <texts>
       <li>{A_nameDef} and {B_nameDef} have agreed to settle their quarrel with a fight. Fists only, at dawn, behind the stockpile, with anyone who wants to watch.\n\nThey want the council's blessing, mostly so the loser can't complain afterward.</li>
       <li>{B_nameDef} threw a glove at {A_nameDef}'s feet this morning. It was a dirty work glove, and {A_nameDef} took that as part of the insult.\n\nThey want to settle it in the yard, with witnesses, if the council will allow it.</li>
+      <li>[industrial] {A_nameDef} and {B_nameDef} have marked out a ring in the yard with a coil of cable and agreed to box in it at dawn, bare-knuckle, until one of them stays down. They want the council's blessing so the result stands.</li>
+      <li>[spacer] {A_nameDef} and {B_nameDef} want to settle their quarrel the old-fashioned way: fists, in the yard, at dawn, with a medic standing by and anyone who likes watching. They want the council's blessing, mostly so the loser can't appeal.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -905,6 +911,8 @@
     <texts>
       <li>{B_nameDef} swears that {A_nameDef} rode with the raiders who burned {B_possessive} home, years ago and far from here. {A_nameDef} hasn't denied it, and hasn't said anything else either.\n\nThe others are starting to take sides, and the council needs to speak first.</li>
       <li>It came out over dinner. {A_nameDef} was telling the story behind an old scar and named the place where {A_pronoun} got it, and {B_nameDef} was on {B_possessive} feet with a knife in hand. {B_nameDef} says {A_nameDef} helped burn that place to the ground.\n\n{A_nameDef} says it was a long time ago, with different people, and that {A_pronoun} was someone else then. The council has to decide whether that's enough.</li>
+      <li>[industrial] {B_nameDef} found an old photograph among {A_nameDef}'s things: {A_nameDef}, years younger, standing with the gang that burned {B_possessive} town to the ground. {A_nameDef} says {A_pronoun} left them long ago, and hasn't said anything else.\n\nThe others are starting to take sides, and the council needs to speak first.</li>
+      <li>[spacer] {B_nameDef} ran {A_nameDef}'s face through an old archive out of idle curiosity and found it on a wanted list, beside the name of the raiding crew that burned {B_possessive} settlement years ago. {A_nameDef} says {A_pronoun} was someone else then.\n\nThe council has to decide whether that's enough.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>

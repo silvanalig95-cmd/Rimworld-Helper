@@ -36,6 +36,8 @@
       <li>[rain] Soft rain on the open fields, the best weather for seed there is. {A_nameDef} wants everyone out in it tomorrow for a planting day: the whole crop in at once, and a word together when it's done.</li>
       <li>[colony:Traditional] The fields are open again, and {A_nameDef} has the seed ready. The colony keeps its customs, and {A_nameDef} asks for the planting day: all hands out to sow, and a few words at the field's edge.</li>
       <li>[small] There aren't many of them, and the fields are wide. {A_nameDef} says that's the reason to do it together: one day, everyone, every row.</li>
+      <li>[industrial] The ground has thawed and the seed is sorted. {A_nameDef} wants one day for the sowing: everyone who can be spared out in the fields, the workshop quiet until evening, and a few words at the field's edge when the last row is in.</li>
+      <li>[spacer] The soil is warm enough, and the seed is ready in the stores. {A_nameDef} would rather not leave the sowing to the work schedule this time: one day with everyone in the fields, the whole crop in before dark, and a few words at the field's edge when it's done.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the planting day</traditionLabel>
@@ -236,6 +238,8 @@
       <li>For a week now there's been stamping in the barn after supper. {A_nameDef} has been teaching a couple of the others an old harvest dance, and would like the council to make a night of it for everyone.</li>
       <li>[lowtech] The last sheaf is still standing in the far field. {A_nameDef} has asked that it stay there until tonight, so it can be carried in on someone's shoulders and danced around, the way it was done at home.</li>
       <li>[trait:Kind] {A_nameDef} noticed how tired the harvesters looked by the end, and asked the council for one night of music and dancing to make up for it.</li>
+      <li>[industrial] The harvest is in and the stores are full. {A_nameDef} wants a fire in an oil drum in the yard tonight, someone on a drum, and everyone up dancing until they can't stand.\n\nIt would cost nothing but a late night and a slow morning.</li>
+      <li>[spacer] The harvest is in, and {A_nameDef} has dug an old harvest dance out of the colony's archive, steps and drum pattern both. {A_nameDef} wants to try it tonight round a fire in the yard, with everyone dancing until they can't stand.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the harvest dance</traditionLabel>
@@ -312,6 +316,8 @@
       <li>There was frost on the ground this morning, the first of the year. {A_nameDef} wants to mark it the old way: one big pot of soup, the last of the garden thrown in, and everyone eating it together out of the same pot. It would take about {COUNT} raw food.</li>
       <li>The water trough had ice on it at dawn. {A_nameDef} says a first frost deserves a first soup, and has already put the big pot on the fire, waiting for the council to say yes. It would need about {COUNT} raw food.</li>
       <li>[trait:Gourmand] {A_nameDef} has been waiting all autumn for the first frost, because that's when the soup is made, and the soup is very important. About {COUNT} raw food, {A_nameDef} says, and worth every bite.</li>
+      <li>[industrial] The thermometer by the door read below freezing at dawn, and there was frost on the fields. {A_nameDef} wants to mark it with one big pot of soup, the last of the garden thrown in, and everyone eating from it together. It would take about {COUNT} raw food.</li>
+      <li>[spacer] The first frost came overnight. {A_nameDef} has a recipe for it, copied long ago from an old colony file: one big pot of soup with the last of the garden in it, eaten by everyone together out of the same pot. It would take about {COUNT} raw food.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>first-frost soup</traditionLabel>

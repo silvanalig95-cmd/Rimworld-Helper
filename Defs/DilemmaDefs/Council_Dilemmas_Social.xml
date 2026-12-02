@@ -27,6 +27,8 @@
     <texts>
       <li>Somebody carved a line down the middle of the dining table this week. {A_nameDef} eats on one side of it and {B_nameDef} on the other, and the rest of the colony has had to pick a side to sit on. Neither of them can say anymore how the feud started.\n\n{A_nameDef} and {B_nameDef} came to the council together, which has never happened before. Each wants it ended for good, and each has a clear idea of who should lose.</li>
       <li>Work crews are picked by side now. Jokes are told at one or the other's expense, and the dining room goes quiet whenever {A_nameDef} and {B_nameDef} are both in it. Yesterday someone asked, only half joking, which side the council was on.</li>
+      <li>[industrial] Somebody painted a line down the middle of the dining table this week. {A_nameDef} eats on one side of it and {B_nameDef} on the other, and the rest of the colony has had to pick a side to sit on. Even the work shifts are drawn up by side now.\n\n{A_nameDef} and {B_nameDef} came to the council together, which has never happened before. Each wants it ended for good, and each has a clear idea of who should lose.</li>
+      <li>[spacer] The feud between {A_nameDef} and {B_nameDef} has gone on so long that people check the work rota to see whose side they'll be stuck on that day. Neither of them can say anymore how it started.\n\nBoth have come to the council, separately, each wanting it ended on their own terms.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>
@@ -202,6 +204,8 @@
     <texts>
       <li>Rats got into the storeroom last week and ate through a good part of the food. The colony blamed a broken latch. It came out today that {A_nameDef} left the door open that night, and that {B_nameDef} knew and made up the story about the latch.\n\n{A_nameDef} is ashamed of it. {B_nameDef} isn't, and says {B_pronoun} would do the same for a friend again. The colony wants to know which of them the council blames.</li>
       <li>The fire that blackened the workshop last week "started on its own," according to {B_nameDef}, who was very convincing about it. In fact it started with {A_nameDef}, a lamp left burning and a long nap.\n\n{A_nameDef} has owned up. {B_nameDef} hasn't apologized for the lie and doesn't plan to. The colony is waiting to see whether the council punishes the mistake, the lie, or neither.</li>
+      <li>[industrial] The generator ran dry last week and the freezer thawed overnight, and {B_nameDef} told everyone the fuel line had cracked. It came out today that {A_nameDef} forgot to refuel it, and that {B_nameDef} knew and made up the story.\n\n{A_nameDef} is ashamed of it. {B_nameDef} isn't, and says {B_pronoun} would do the same for a friend again. The colony wants to know which of them the council blames.</li>
+      <li>[spacer] Half the colony's lights went out last week, and {B_nameDef} blamed a fault in the power system, very convincingly. In fact {A_nameDef} had switched the batteries off to work on them and forgot to switch them back on.\n\n{A_nameDef} has owned up. {B_nameDef} hasn't apologized for the lie and doesn't plan to. The colony is waiting to see whether the council punishes the mistake, the lie, or neither.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>

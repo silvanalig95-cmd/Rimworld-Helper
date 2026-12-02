@@ -127,6 +127,8 @@
       <li>The others in {A_nameDef}'s room have started sleeping with their blankets pulled over their faces. {A_nameDef} has {ILLNESS}, and someone has suggested moving {A_objective} out until it passes, to the storeroom or a bed of {A_possessive} own.\n\n{A_nameDef} heard about the suggestion before the council did.</li>
       <li>[ail:Typhus|ail:Tuberculosis] Everyone knows what {ILLNESS} can do among people who sleep side by side. {A_nameDef} has it. The others want {A_objective} out of the shared room tonight, and {A_nameDef}, who can barely sit up, wants to know if {A_pronoun} is being thrown out.</li>
       <li>[child] The grown-ups want {A_nameDef} kept away from the other children until {A_possessive} {ILLNESS} passes. {A_nameDef} has noticed the other children being called indoors whenever {A_pronoun} comes out, and has started asking why.</li>
+      <li>[industrial] {A_nameDef} has {ILLNESS}, and the others in {A_possessive} room have taken to sleeping with rags tied over their mouths. Someone has suggested moving {A_objective} to a cot in the infirmary or the storeroom until it passes, with a door between {A_objective} and everyone else.\n\n{A_nameDef} heard about the suggestion before the council did.</li>
+      <li>[spacer] {A_nameDef} has {ILLNESS}, and the colony's medical files say it spreads between people who share a room. The others want {A_objective} in a bed apart until it passes. {A_nameDef}, who heard them talking about it through the wall, wants to know if {A_pronoun} is being thrown out.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -207,6 +209,8 @@
       <li>Sniffing over the pot and wiping {A_possessive} nose on {A_possessive} sleeve between stirs, {A_nameDef} has cooked every meal this week with {ILLNESS}. The cooking won't do itself, {A_nameDef} says. Several people have started skipping it.</li>
       <li>[ail:StomachBug] {A_nameDef} has a stomach bug and won't stay out of the kitchen. "I wash my hands," {A_nameDef} says, between trips to the latrine. The others would like someone else at the pot until it passes, and have told the council rather than {A_nameDef}.</li>
       <li>Somebody saw {A_nameDef} cough into the bread dough this morning. By noon it was the whole batch; by supper it was the stew as well, and every meal since the cook came down with {ILLNESS}. {A_nameDef} says it was the flour, not the dough, and wants to keep cooking.</li>
+      <li>[industrial] {A_nameDef} has {ILLNESS} and has cooked every meal this week anyway, sniffing over the stove and wiping {A_possessive} nose between stirs. The cooking won't do itself, {A_nameDef} says. Several people have started skipping supper.</li>
+      <li>[spacer] {A_nameDef} has {ILLNESS} and has cooked every meal this week regardless, with a mask on that {A_pronoun} keeps pulling down to taste the food. The doctor says that's worse than no mask at all. Several people have started skipping meals, and told the council rather than {A_nameDef}.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -985,6 +989,8 @@
       <li>{A_nameDef} has done more than {A_possessive} share of every job the colony has. This morning {A_pronoun} came to the council and asked, calmly, to stop. Not to leave: to sit in the sun, mend things when {A_pronoun} feels like it, and let younger people like {B_nameDef} do the heavy work.\n\nThe colony isn't large enough to lose a pair of hands without feeling it.</li>
       <li>{A_nameDef} had to sit down halfway across the yard with a load of stone yesterday, and today asked the council for something {A_pronoun} has never asked for before: to be let off the heavy work for good. {A_nameDef} was hauling stone before {B_nameDef} was born.</li>
       <li>[winter] The cold has got into {A_nameDef}'s hands this winter, and {A_pronoun} can't close them around a tool handle in the mornings. {A_nameDef} wants to put down the tools and spend what's left of the winter near the hearth, teaching {B_nameDef} and the others what {A_pronoun} knows.</li>
+      <li>[industrial] {A_nameDef} has done more than {A_possessive} share of every job the colony has, from hauling steel to standing night watch. This morning {A_pronoun} came to the council and asked, calmly, to stop: not to leave, but to sit in the sun, fix the odd lamp when {A_pronoun} feels like it, and let younger people like {B_nameDef} do the heavy work.\n\nThe colony isn't large enough to lose a pair of hands without feeling it.</li>
+      <li>[spacer] The doctor's last check put {A_nameDef}'s joints at the age they are, and {A_nameDef} took the hint. This morning {A_pronoun} asked the council to be let off the heavy work for good, to mend things when {A_pronoun} feels like it, and to leave the lifting to younger people like {B_nameDef}.\n\nThe colony isn't large enough to lose a pair of hands without feeling it.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>
@@ -1059,6 +1065,8 @@
       <li>Why do some people here get rooms of their own and others don't, and is it because they're better? {A_nameDef} asked it in front of the people with rooms of their own.</li>
       <li>[winter] {A_nameDef} asked why the sun goes away in winter, and whether anyone is sure it will come back. When none of the grown-ups could explain it to {A_possessive} satisfaction, {A_nameDef} asked the council.</li>
       <li>[afterraid] {A_nameDef} watched them bury the raiders yesterday and today asked the council whether the raiders' families know yet, and who will tell them.</li>
+      <li>[industrial] {A_nameDef} has been listening to the radio again, and at supper asked why the voices on it always talk about fighting, and whether any of it is coming here. The grown-ups changed the subject, so {A_nameDef} has brought the question to the council.</li>
+      <li>[spacer] {A_nameDef} has been looking at the star charts, and wants to know which of the lights is the world the colony's people came from, why they left it, and whether anyone there remembers them. None of the grown-ups has given an answer {A_nameDef} likes.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>
@@ -1131,6 +1139,8 @@
       <li>[lowtech] Under a fallen tree near the river, {A_nameDef} found old bones, a broken staff and a bundle of bark pages tied with cord, covered in small, careful marks. The marks are {FACTION} writing. Whoever made them was walking somewhere and never got there.</li>
       <li>[land:desert] The wind uncovered it: a leather satchel half buried in the sand, and inside, a journal from someone of {FACTION} who crossed this land years ago, or tried to. {A_nameDef} brought it to the council with the sand still in its pages.</li>
       <li>[land:tundra|land:boreal] When the snow pulled back this year it left a frozen pack in the open, and inside it a journal. {A_nameDef} thawed the pages by the stove. The writer was from {FACTION}, and the last entry says the cold was getting into the ink.</li>
+      <li>[industrial] {A_nameDef} was clearing scrub along the far boundary and found a rotted pack with a notebook inside, sealed in a plastic bag and still readable. It belonged to a traveler from {FACTION}. The last entries are about the weather, a broken radio, and somebody waiting at home.</li>
+      <li>[spacer] {A_nameDef} found a sealed polymer case in the scrub along the far boundary. Inside was a handwritten journal, kept by a traveler of {FACTION} who didn't trust anything that needed a battery. The last entries are about the weather, a sore foot, and somebody waiting at home.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>
@@ -1463,6 +1473,8 @@
       <li>{A_nameDef} has been hanging around {B_nameDef}'s workbench every day, handing over tools before {B_nameDef} asks for them. Today {A_nameDef} asked to make something real, with real tools, start to finish.\n\n{B_nameDef} said to ask the council.</li>
       <li>{A_nameDef} took apart a broken chair this morning to see how it was made, and put most of it back together again. {B_nameDef} found the leftover pieces and the proud look, and came to the council to ask what to do with {A_objective}.</li>
       <li>[lowtech] For weeks {A_nameDef} has been watching {B_nameDef} work at the bench, and today brought {B_objective} a spoon {A_pronoun} had carved on {A_possessive} own with a borrowed knife. It's crooked. It holds soup. {A_nameDef} wants to learn properly.</li>
+      <li>[industrial] {A_nameDef} has been hanging round {B_nameDef}'s workbench every day, sorting bolts and handing over spanners before {B_nameDef} asks for them. Today {A_nameDef} asked to make something real, with the real tools, start to finish.\n\n{B_nameDef} said to ask the council.</li>
+      <li>[spacer] For weeks {A_nameDef} has been watching {B_nameDef} at the bench, and today brought {B_objective} a little lamp {A_pronoun} had put together from scrap components. It flickers. It works. {A_nameDef} wants to learn properly.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>

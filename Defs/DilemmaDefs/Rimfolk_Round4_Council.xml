@@ -100,6 +100,8 @@
       <li>{A_nameDef} has never been any good in the mornings, and it is getting worse. {A_pronoun} works half asleep all day and lies awake all night. {A_pronoun} asks the council to let {A_objective} keep the night hours, when {A_pronoun} is at {A_possessive} best. {B_nameDef} says the colony works by day, all of it, and that's that.</li>
       <li>[roommate] {A_nameDef} wants to work through the nights and sleep by day. {B_nameDef}, who shares {A_possessive} room, says that means someone coming in at dawn and the curtains drawn at noon, and isn't keen.</li>
       <li>[lowtech] {A_nameDef} sits up by the fire every night long after the others have gone to sleep, and is no use to anyone in the morning. {A_pronoun} would rather work while the others sleep, and sleep while they work. {B_nameDef} says the day is for work and the night is for sleep.</li>
+      <li>[industrial] {A_nameDef} has never been any good in the mornings and is getting worse: half asleep at the bench all day, wide awake under the lamp all night. {A_nameDef} asks the council to let {A_objective} work the night shift, when {A_pronoun} is at {A_possessive} best. {B_nameDef} says the colony works by day, all of it, and that's that.</li>
+      <li>[spacer] {A_nameDef}'s sleep log shows {A_objective} awake every night and dozing every afternoon, and it is getting worse. {A_nameDef} asks the council to let {A_objective} keep the night hours, when {A_pronoun} is at {A_possessive} best. {B_nameDef} says the colony runs on one schedule, all of it, and that's that.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -173,6 +175,8 @@
       <li>[caravan] {A_nameDef} is out on the road with the caravan, and nobody is doing the {OFFICE}'s work while {A_pronoun} is gone. {B_nameDef} has asked the council whether {B_pronoun} should take it on until {A_nameDef} is home.</li>
       <li>[far] {A_nameDef}, the {OFFICE}, is far from home, and the things that are the {OFFICE}'s to see to are piling up. {B_nameDef} says someone ought to see to them, and is willing.</li>
       <li>[lowtech] The {OFFICE} is away, and the matters that are {A_nameDef}'s to settle are piling up by the door of the long hut. {B_nameDef} has offered to settle them until {A_nameDef} is back by the fire.</li>
+      <li>[industrial] {A_nameDef}, the {OFFICE}, is away from the colony, and the seat's paperwork has piled up on {A_possessive} desk ever since {A_pronoun} left. {B_nameDef} knows enough of the work to keep it going, and has offered, if the council agrees.</li>
+      <li>[spacer] {A_nameDef}, the {OFFICE}, is away, and the requests addressed to the seat have been piling up unanswered since {A_pronoun} left. {B_nameDef} knows enough of the work to keep it going until {A_nameDef} is back, and has offered, if the council agrees.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -254,6 +258,8 @@
       <li>[injured] {A_nameDef}'s old injury has been bad since {DECREE} began, and {A_pronoun} came to the council favouring it. {B_nameDef} could take on {A_possessive} {WORK} while the decree lasts.</li>
       <li>[worn] {A_nameDef} is worn to the bone with {DECREE}, and says so. {B_nameDef} could take on {A_possessive} {WORK} until the decree ends, if the council asks it.</li>
       <li>[lowtech] Since the council's word went out for {DECREE}, {A_nameDef} has dragged {A_objective}self from the fire to the work and back, and has asked for ease. {B_nameDef} could do {A_possessive} {WORK} for a while.</li>
+      <li>[industrial] {DECREE} has the whole colony working harder, and {A_nameDef} has been falling asleep at the end of every shift. {A_nameDef} has asked the council for some ease while it lasts. {B_nameDef} could take on {A_possessive} {WORK}, if the council says so.</li>
+      <li>[spacer] {A_nameDef} has asked the council for some ease while {DECREE} lasts: the work it asks of everyone is more than {A_nameDef} can keep up with, and the doctor agrees. {B_nameDef} could take on {A_possessive} {WORK}, if the council says so.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -400,6 +406,8 @@
       <li>{A_nameDef} came back from the cell with frost on {A_possessive} sleeves and asked for a fire for {X_nameDef}, who can't stop shivering. {B_nameDef} would rather the wood went to the colony's own rooms.</li>
       <li>[lowtech] The cold has got into the cell hut, and {X_nameDef} of {FACTION} lies curled up against the wall. {A_nameDef} asks for a fire in there. {B_nameDef} says the colony's fires are for the colony.</li>
       <li>[seat] {HOLDER_nameDef}, the {OFFICE}, says the cell is too cold for anyone to sleep in. {A_nameDef} wants a fire lit in there for {X_nameDef}; {B_nameDef} doesn't see why.</li>
+      <li>[industrial] {X_nameDef}, in the colony's cell, is shaking with cold, and the heat from the rest of the colony never reaches that far. {A_nameDef}, who keeps the cell, wants something done about it. {B_nameDef} says a prisoner who is cold is a prisoner who thinks twice about raiding again.</li>
+      <li>[spacer] {X_nameDef}, in the colony's cell, is shaking with cold: the cell is off the colony's heating and hardly warmer than the yard. {A_nameDef}, who keeps the cell, wants something done about it. {B_nameDef} says the colony's heat is for the colony.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -481,6 +489,8 @@
       <li>{A_nameDef} has been watching {X_nameDef} at the work, and doesn't like what {A_pronoun} sees. {A_pronoun} wants {X_nameDef} given the rest of the day. {B_nameDef} says it would only be the first of many.</li>
       <li>[lowtech] {X_nameDef}, the colony's thrall, fell asleep standing at the work this morning. {A_nameDef} asks that {X_pronoun} be let off for the rest of the day. {B_nameDef} says the work doesn't stop because a thrall is tired.</li>
       <li>[seat] {HOLDER_nameDef}, the {OFFICE}, has said nothing either way, so {A_nameDef} has brought it to the council: {X_nameDef} is worn out and needs rest. {B_nameDef} says no.</li>
+      <li>[industrial] {X_nameDef} has worked the heaviest jobs in the colony, hauling steel and fuel, every day since {X_pronoun} was brought here, and it shows: {X_pronoun} moves like someone twice {X_possessive} age and hardly speaks. {A_nameDef} asks the council to give {X_objective} some rest. {B_nameDef} says the slaves are kept to their work, and rest only makes them bold.</li>
+      <li>[spacer] {X_nameDef} has not had a day of rest since {X_pronoun} was brought to the colony. {A_nameDef}, who checked {X_objective} over, says {X_pronoun} is close to collapse, and asks the council to give {X_objective} the rest of the day. {B_nameDef} says it would only be the first of many.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -575,6 +585,8 @@
       <li>{A_nameDef} has been letting {PET_nameDef} in at night anyway, and the council has heard about it. {A_pronoun} asks for a proper {THING} in {A_possessive} room for {PET_objective}. {B_nameDef} says the barn is where animals sleep.</li>
       <li>[lowtech] {PET_nameDef} curls up against the wall of {A_nameDef}'s hut every night, out in the cold. {A_nameDef} asks for a place for {PET_objective} inside, by {A_possessive} bed. {B_nameDef} says the animals have their own shelter and always have.</li>
       <li>[seat] {HOLDER_nameDef}, the {OFFICE}, has no objection to {PET_nameDef} sleeping in {A_nameDef}'s room. {B_nameDef} does, and says so.</li>
+      <li>[industrial] {PET_nameDef} sleeps in the barn with the other animals, and every morning {PET_pronoun} is waiting at {A_nameDef}'s door. {A_nameDef} wants a {THING} for {PET_objective} in the corner of {A_possessive} room. {B_nameDef}, who sees to the animals, says an animal in a bedroom means hair on everything, and an animal sleeps best with its own kind.</li>
+      <li>[spacer] {A_nameDef} has asked for a {THING} in {A_possessive} quarters for {PET_nameDef}, who sleeps out with the other animals and waits at {A_nameDef}'s door every morning. {B_nameDef}, who sees to the animals, says an animal in the living quarters means hair in everything, and an animal sleeps best with its own kind.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -650,6 +662,8 @@
       <li>{A_nameDef} has walked the edge of the colony twice today, looking at the dry brush where it meets the walls. {A_pronoun} wants a firebreak cut before the next lightning. {B_nameDef} would rather the hands went to the building.</li>
       <li>[lowtech] The grass grows right up to the huts, brown and dry as tinder. {A_nameDef} remembers a village that burned in a summer like this one, and wants it cut back. {B_nameDef} says there has always been grass by the huts.</li>
       <li>[seat] {HOLDER_nameDef}, the {OFFICE}, agrees with {A_nameDef} that the dry grass by the walls is a danger in this heat. {B_nameDef} says the colony has more pressing work.</li>
+      <li>[industrial] It hasn't rained in weeks, and the grass has grown tall and dry right up to the colony's walls. {A_nameDef} has seen what a grass fire does to wooden walls and power lines both, and wants a strip cut bare all the way round. {B_nameDef} says there is more pressing work than cutting grass.</li>
+      <li>[spacer] The ground round the colony hasn't seen rain in weeks, and the grass up to the walls is dry enough to burn from a single spark. {A_nameDef} wants a firebreak cut all the way round before the next lightning. {B_nameDef} says the colony has more pressing work than cutting grass.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -721,6 +735,8 @@
       <li>{A_nameDef} holds to {GOD}, and says the colony eats every evening without a word of thanks to anyone. {A_pronoun} would like {GOD}'s words said before supper, at the table, where everyone can hear them. {B_nameDef}, who holds to no god at all, says {B_pronoun} would like to eat {B_possessive} supper while it's hot.</li>
       <li>[priest] {A_nameDef}, who leads the colony's worship, asks that {GOD}'s words be said before supper. {B_nameDef} says {B_pronoun} will sit through no such thing, and would rather eat outside.</li>
       <li>[lowtech] Before the pot is passed round, {A_nameDef} wants {GOD} thanked, as {A_possessive} people always did. {B_nameDef} says the food was grown and cooked by the colony's own hands, and it is the hands that should be thanked.</li>
+      <li>[industrial] {A_nameDef} holds to {GOD}, and says the colony eats every evening with the radio on and not a word of thanks to anyone. {A_nameDef} would like {GOD}'s words said before supper, at the table, where everyone can hear them. {B_nameDef}, who holds to no god at all, says {B_pronoun} would like to eat {B_possessive} supper while it's hot.</li>
+      <li>[spacer] {A_nameDef} holds to {GOD}, and would like {GOD}'s words said at the table before supper, where everyone can hear them. {B_nameDef}, who holds to no god at all, says the food came from the colony's own work and a good deal of soil chemistry, and it is the people who grew and cooked it who should be thanked.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

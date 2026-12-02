@@ -22,6 +22,8 @@
       <li>The {WEATHER} has the water white and heaving, and {A_nameDef} wants to go out to the fishing ground anyway. The stores are thin, {A_pronoun} says, and the fish don't stop biting because it's raining. {B_nameDef} has seen what that water does to people who think like that.</li>
       <li>[land:coast] The sea has been throwing itself at the shore since dawn. {A_nameDef} is down by the water with the lines already, watching the waves and counting the days of food left in the stores. {B_nameDef} says no catch is worth a drowning.</li>
       <li>[lowtech] {A_nameDef} has the nets over {A_possessive} shoulder and is looking at the water the way other people look at a wall to be climbed. The {WEATHER} hasn't let up all day. {B_nameDef} wants {A_objective} to wait for it to pass, and the stores to wait with it.</li>
+      <li>[industrial] The {WEATHER} has the water white and heaving, and {A_nameDef} wants to go out to the fishing ground anyway. The stores are thin, {A_nameDef} says, and the fish don't stop biting because the barometer is falling. {B_nameDef} has seen what that water does to people who think like that.</li>
+      <li>[spacer] The {WEATHER} has the water white and heaving, and the wind readings are the worst of the season. {A_nameDef} wants to go out to the fishing ground anyway, since the stores are thin. {B_nameDef} says no catch is worth a drowning.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -255,6 +257,8 @@
       <li>[land:jungle] The jungle gets into everything, and into {A_nameDef}'s room through the floor. Something with too many legs crawled out of {A_possessive} blanket this morning. {A_pronoun} wants {FLOOR} laid. {B_nameDef} says the jungle will only get in under it.</li>
       <li>[land:swamp] Water stands in the corners of {A_nameDef}'s room whenever the rain comes, and in the marsh the rain always comes. {A_pronoun} asks for a floor of {FLOOR}. {B_nameDef}, who builds the colony's floors, sighs and reaches for a list.</li>
       <li>[lowtech] The earth floor of {A_nameDef}'s room is soft underfoot and smells of the wet. {A_pronoun} would like it covered, the way the better houses have it. {B_nameDef} says earth was good enough for {B_possessive} grandmother.</li>
+      <li>[industrial] It has rained for days, and the floor of {A_nameDef}'s room is mud again. {A_nameDef}'s bedding is damp, {A_possessive} boots never dry, and the cold comes straight up through the ground. {A_nameDef} wants {FLOOR} laid down, anything that isn't earth. {B_nameDef} would have to lay it, and has a work list as long as the rain.</li>
+      <li>[spacer] {A_nameDef}'s room is still on bare ground, in a colony that can build nearly anything, and after days of rain the floor is mud. {A_nameDef} wants {FLOOR} laid. {B_nameDef} would have to lay it, and has a list as long as the rain.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -400,6 +404,8 @@
       <li>{A_nameDef} was here for {WINTER}, and the first cold mornings of autumn have {A_objective} counting the stores again. {B_nameDef} came this year and thinks {A_pronoun} worries too much. {A_nameDef} says {B_nameDef} wasn't there.</li>
       <li>Every autumn since {WINTER}, {A_nameDef} has stood in the storeroom doorway doing sums. This year {A_pronoun} wants the colony to hunt and cut wood before the snow, while it still can. {B_nameDef}, who never saw that winter, says the stores look fine.</li>
       <li>[lowtech] By the fire last night {A_nameDef} told {B_nameDef} about {WINTER}: the empty pots, the cold in the huts, the ones who didn't see the spring. {B_nameDef} took it for a story. {A_nameDef} wants the council to take it for a warning.</li>
+      <li>[industrial] {A_nameDef} was here for {WINTER}, and still keeps the list of what ran out first. The first cold mornings of autumn have {A_objective} counting the stores again. {B_nameDef} came this year and thinks {A_nameDef} worries too much. {A_nameDef} says {B_nameDef} wasn't there.</li>
+      <li>[spacer] {A_nameDef} has pulled up the colony's records from {WINTER} and laid them beside this year's stores. {B_nameDef}, who came after that winter, says the stores look fine. {A_nameDef} says {B_nameDef} wasn't there, and wants the hunting and the wood seen to before the snow.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -486,6 +492,7 @@
       <li>{A_nameDef} is losing to the {ILLNESS}, and {B_nameDef} has done everything the colony's medicine can do. There is an empty {THING} in the colony. Asleep in it, {A_nameDef} would sleep until someone, somewhere, finds a cure, and grow no worse. {B_nameDef} wants one more night to try.</li>
       <li>[lowtech] The old ones' sleeping box stands empty in the colony, and nobody knows how it works, only that whoever goes in comes out as they went. {A_nameDef} is weaker every day with the {ILLNESS}. {B_nameDef} asks the council whether {A_pronoun} should go into the box.</li>
       <li>[spacer] {B_nameDef} has run the {THING} through its checks, and it will hold {A_nameDef} as long as it has to. The {ILLNESS} won't wait that long. {A_nameDef} says {A_pronoun} isn't ready to sleep for years. {B_nameDef} says {A_pronoun} may not have years awake.</li>
+      <li>[industrial] {A_nameDef} is losing to the {ILLNESS}, and {B_nameDef} has used every medicine in the infirmary. The colony has an empty {THING}, and nobody is quite sure how it works, only that whoever lies in it sleeps without getting worse. {B_nameDef} wants one more night to try before {A_nameDef} goes into it.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

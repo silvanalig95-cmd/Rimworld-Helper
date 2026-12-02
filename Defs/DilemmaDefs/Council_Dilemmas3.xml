@@ -721,6 +721,8 @@
     <texts>
       <li>Three nights running, {A_nameDef} has gotten up in {A_possessive} sleep and gone walking. Last night's route went through {B_nameDef}'s room, across {B_nameDef}'s bed, and over {B_nameDef}, who was in it.\n\n{A_nameDef} remembers none of it. {B_nameDef} wants something done before tonight.</li>
       <li>{B_nameDef} woke at three in the morning to find {A_nameDef} at the workbench, eyes open, carefully taking apart {B_nameDef}'s best work. Asked what was going on, {A_nameDef} said "the potatoes are listening" and went back to bed.\n\nThe damage is real, and {B_nameDef} wants a lock on {A_nameDef}'s door.</li>
+      <li>[industrial] At three this morning {B_nameDef} found {A_nameDef} at the workbench, eyes open and fast asleep, taking {B_nameDef}'s radio apart screw by screw. It's the third night of wandering this week, and {A_nameDef} remembers none of it.\n\n{B_nameDef} wants something done before tonight.</li>
+      <li>[spacer] {B_nameDef} woke last night to find {A_nameDef} standing over {B_possessive} bed in the dark, fast asleep, reciting the colony's stock count in a flat voice. It's the third night this week {A_nameDef} has walked in {A_possessive} sleep.\n\n{B_nameDef} wants something done before tonight.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>
