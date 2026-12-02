@@ -395,19 +395,33 @@ namespace ColonyCouncil
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            var game = AccessTools.PropertyGetter(typeof(DefDatabase<TransferableSorterDef>), nameof(DefDatabase<TransferableSorterDef>.AllDefsListForReading));
-            var ours = AccessTools.Method(typeof(Patch_TradeSortMenu), nameof(Menu));
-            foreach (var ci in instructions)
+            var list = instructions.ToList();
+            var result = new List<CodeInstruction>(list.Count);
+            bool found = false;
+            try
             {
-                if (game != null && ours != null && ci.Calls(game))
+                var game = AccessTools.PropertyGetter(typeof(DefDatabase<TransferableSorterDef>), nameof(DefDatabase<TransferableSorterDef>.AllDefsListForReading));
+                var ours = AccessTools.Method(typeof(Patch_TradeSortMenu), nameof(Menu));
+                foreach (var ci in list)
                 {
-                    var call = new CodeInstruction(System.Reflection.Emit.OpCodes.Call, ours);
-                    ci.MoveLabelsTo(call);
-                    ci.MoveBlocksTo(call);
-                    yield return call;
+                    if (game != null && ours != null && ci.Calls(game))
+                    {
+                        // A new instruction in its place, so the game's own list is left as it was should anything fail.
+                        var call = new CodeInstruction(System.Reflection.Emit.OpCodes.Call, ours) { labels = new List<System.Reflection.Emit.Label>(ci.labels), blocks = new List<ExceptionBlock>(ci.blocks) };
+                        result.Add(call);
+                        found = true;
+                    }
+                    else result.Add(ci);
                 }
-                else yield return ci;
             }
+            catch (Exception e)
+            {
+                found = false;
+                CouncilLog.ErrorOnce("trade sorts: the game's sort menu", e);
+            }
+            RimfolkPatches.Transpiled(nameof(Patch_TradeSortMenu), found,
+                "The game's sort menu isn't built the way Rimfolk expects, so Rimfolk's trade sorts also show in the caravan and transport pod windows, where they sort by value.");
+            return found ? result : list;
         }
 
         public static List<TransferableSorterDef> Menu()

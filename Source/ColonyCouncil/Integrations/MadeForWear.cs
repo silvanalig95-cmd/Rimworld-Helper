@@ -247,7 +247,9 @@ namespace ColonyCouncil
 
     /// <summary>
     /// A colonist has chosen their next job with nothing under way: a piece made for them and waiting, near now, is put on
-    /// first (Integrations/MadeForWear.cs). Never the game's regular look for a better job while one is under way.
+    /// first (Integrations/MadeForWear.cs). Never the game's regular look for a better job while one is under way. Just
+    /// before riding out (Patch_RideOutNextJob, last of all), so a colonist rides out for the job they end up with and a
+    /// beast is never sent for a job this one then puts aside.
     /// </summary>
     [HarmonyPatch(typeof(Pawn_JobTracker), "DetermineNextJob")]
     public static class Patch_MadeForWearNextJob
@@ -258,7 +260,7 @@ namespace ColonyCouncil
 
         public static string StandsDownWhy() => MadeForWear.StandsDownWhy;
 
-        [HarmonyPriority(Priority.Last)]
+        [HarmonyPriority(Priority.VeryLow)]
         public static void Postfix(Pawn_JobTracker __instance, Pawn ___pawn, ref ThinkResult __result)
         {
             if (broken || __result.Job == null || __instance?.curJob != null || ___pawn == null) return;

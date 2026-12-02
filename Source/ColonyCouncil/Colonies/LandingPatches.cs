@@ -156,22 +156,28 @@ namespace ColonyCouncil
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var list = instructions.ToList();
-            var target = AccessTools.Method(typeof(OptionListingUtility), nameof(OptionListingUtility.DrawOptionListing), new[] { typeof(Rect), typeof(List<ListableOption>) });
-            var ours = AccessTools.Method(typeof(LandingMenu), nameof(LandingMenu.Draw));
             bool done = false;
-            if (target != null && ours != null && ours.ReturnType == target.ReturnType)
-                foreach (var ins in list)
-                    if (ins.Calls(target))
-                    {
-                        ins.operand = ours;
-                        done = true;
-                        break;
-                    }
-            if (!done)
+            try
             {
-                LandingMenu.Missing = true;
-                Log.Warning("[Rimfolk] The game's menu isn't drawn the way Rimfolk expects, so \"Choose another landing site\" is only on the colony's card.");
+                var target = AccessTools.Method(typeof(OptionListingUtility), nameof(OptionListingUtility.DrawOptionListing), new[] { typeof(Rect), typeof(List<ListableOption>) });
+                var ours = AccessTools.Method(typeof(LandingMenu), nameof(LandingMenu.Draw));
+                if (target != null && ours != null && ours.ReturnType == target.ReturnType)
+                    foreach (var ins in list)
+                        if (ins.Calls(target))
+                        {
+                            ins.operand = ours;
+                            done = true;
+                            break;
+                        }
             }
+            catch (Exception e)
+            {
+                done = false;
+                CouncilLog.ErrorOnce("choosing another landing site: the game's menu", e);
+            }
+            LandingMenu.Missing = !done;
+            RimfolkPatches.Transpiled(nameof(Patch_LandingMenu), done,
+                "The game's menu isn't drawn the way Rimfolk expects, so \"Choose another landing site\" is only on the colony's card.");
             return list;
         }
     }

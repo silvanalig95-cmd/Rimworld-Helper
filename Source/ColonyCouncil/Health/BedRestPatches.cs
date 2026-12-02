@@ -44,19 +44,26 @@ namespace ColonyCouncil
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var list = instructions.ToList();
-            var game = AccessTools.Method(typeof(HealthAIUtility), nameof(HealthAIUtility.ShouldSeekMedicalRest), new[] { typeof(Pawn) });
-            var ours = AccessTools.Method(typeof(BedRest), nameof(BedRest.GameRest), new[] { typeof(Pawn) });
             int found = 0;
-            if (game != null && ours != null)
-                foreach (var ci in list)
-                    if (ci.Calls(game))
-                    {
-                        ci.operand = ours;
-                        found++;
-                    }
+            try
+            {
+                var game = AccessTools.Method(typeof(HealthAIUtility), nameof(HealthAIUtility.ShouldSeekMedicalRest), new[] { typeof(Pawn) });
+                var ours = AccessTools.Method(typeof(BedRest), nameof(BedRest.GameRest), new[] { typeof(Pawn) });
+                if (game != null && ours != null)
+                    foreach (var ci in list)
+                        if (ci.Calls(game))
+                        {
+                            ci.operand = ours;
+                            found++;
+                        }
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("bed rest only when it makes sense: the game's notice", e);
+            }
             BedRest.NoticeKept = found > 0;
-            if (found == 0)
-                Log.Warning("[Rimfolk] The game tells of a full recovery differently in this version, so bed rest only when it makes sense is off.");
+            RimfolkPatches.Transpiled(nameof(Patch_BedRestHealedNotice), found > 0,
+                "The game tells of a full recovery differently in this version, so bed rest only when it makes sense is off.");
             return list;
         }
     }

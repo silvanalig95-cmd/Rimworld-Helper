@@ -181,9 +181,10 @@ namespace ColonyCouncil
                 bool may = (hunter == null || !KinMemory.Ours(hunter) || Harm.MayAtOwnAttack(hunter, HurtClass.Injury)) && !book.IsCalm(pawn);
                 __result = HarmTwoMath.TurnChance(__result, Harm.Scale, may);
             }
-            catch
+            catch (Exception e)
             {
-                // The game's own chance, as it was.
+                // The game's own chance, as it was; said once, so a fault here isn't hidden for good.
+                CouncilLog.ErrorOnce("the hunts' game turning: its chance", e);
             }
         }
     }

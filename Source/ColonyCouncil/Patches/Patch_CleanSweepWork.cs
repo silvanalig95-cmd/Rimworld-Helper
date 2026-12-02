@@ -21,32 +21,44 @@ namespace ColonyCouncil
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase original)
         {
             var list = instructions.ToList();
-            var getter = AccessTools.PropertyGetter(typeof(Pawn_WorkSettings), nameof(Pawn_WorkSettings.WorkGiversInOrderNormal));
-            var ours = AccessTools.Method(typeof(CleanSweepWork), nameof(CleanSweepWork.WorkGivers));
-            var ps = original?.GetParameters();
-            int pawnArg = ps == null ? -1 : Array.FindIndex(ps, p => p.ParameterType == typeof(Pawn));
-            if (getter == null || ours == null || pawnArg < 0) return list;
-            // A static method's arguments start at 0; an instance method's at 1 (this).
-            int offset = original.IsStatic ? 0 : 1;
             bool found = false;
             var result = new List<CodeInstruction>(list.Count + 2);
-            foreach (var ci in list)
+            try
             {
-                if (ci.Calls(getter))
+                var getter = AccessTools.PropertyGetter(typeof(Pawn_WorkSettings), nameof(Pawn_WorkSettings.WorkGiversInOrderNormal));
+                var ours = AccessTools.Method(typeof(CleanSweepWork), nameof(CleanSweepWork.WorkGivers));
+                var ps = original?.GetParameters();
+                int pawnArg = ps == null ? -1 : Array.FindIndex(ps, p => p.ParameterType == typeof(Pawn));
+                if (getter != null && ours != null && pawnArg >= 0)
                 {
-                    // On the stack: the work settings. Add the colonist, and read the list through ours instead.
-                    var loadPawn = CodeInstruction.LoadArgument(pawnArg + offset);
-                    ci.MoveLabelsTo(loadPawn);
-                    ci.MoveBlocksTo(loadPawn);
-                    result.Add(loadPawn);
-                    result.Add(new CodeInstruction(System.Reflection.Emit.OpCodes.Call, ours));
-                    found = true;
-                    continue;
+                    // A static method's arguments start at 0; an instance method's at 1 (this).
+                    int offset = original.IsStatic ? 0 : 1;
+                    foreach (var ci in list)
+                    {
+                        if (ci.Calls(getter))
+                        {
+                            // On the stack: the work settings. Add the colonist, and read the list through ours instead. The
+                            // game's own instruction keeps its labels, so the list is as it was should anything fail.
+                            var loadPawn = CodeInstruction.LoadArgument(pawnArg + offset);
+                            loadPawn.labels.AddRange(ci.labels);
+                            loadPawn.blocks.AddRange(ci.blocks);
+                            result.Add(loadPawn);
+                            result.Add(new CodeInstruction(System.Reflection.Emit.OpCodes.Call, ours));
+                            found = true;
+                            continue;
+                        }
+                        result.Add(ci);
+                    }
                 }
-                result.Add(ci);
             }
-            if (!found) Log.Warning("[Rimfolk] The game looks for work differently in this version, so a clean sweep doesn't put cleaning first.");
-            return result;
+            catch (Exception e)
+            {
+                found = false;
+                CouncilLog.ErrorOnce("clean sweep: the game's work giver", e);
+            }
+            RimfolkPatches.Transpiled(nameof(Patch_CleanSweepWork), found,
+                "The game looks for work differently in this version, so a clean sweep doesn't put cleaning first.");
+            return found ? result : list;
         }
     }
 }

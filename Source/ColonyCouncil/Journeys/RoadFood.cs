@@ -239,8 +239,16 @@ namespace ColonyCouncil
     {
         public static void Postfix(Caravan __instance, ref IEnumerable<Gizmo> __result)
         {
-            if (!RimfolkPatches.On || !JourneyBook.On || __instance == null || !__instance.IsPlayerControlled || !__instance.PawnsListForReading.Any(RoadFood.Eats)) return;
-            __result = __result.Concat(new[] { RoadFood.Button() });
+            if (!RimfolkPatches.On || !JourneyBook.On || __instance == null || !__instance.IsPlayerControlled) return;
+            try
+            {
+                if (__instance.PawnsListForReading.Any(RoadFood.Eats)) __result = __result.Concat(new[] { RoadFood.Button() });
+            }
+            catch (Exception e)
+            {
+                // Asked each frame while the caravan is selected: said once, and the game's own buttons stay.
+                CouncilLog.ErrorOnce("the food policy on the road: the caravan's button", e);
+            }
         }
     }
 

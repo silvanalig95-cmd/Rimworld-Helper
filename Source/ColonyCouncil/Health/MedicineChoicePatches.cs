@@ -236,7 +236,14 @@ namespace ColonyCouncil
         {
             if (!(t is Pawn p)) return;
             SmartMedicineBridge.Refresh(p);
-            if (MedicineChoice.SettingOn && MedicineChoice.Cared(p)) MedicineChoice.Chose(pawn, p, MedicineChoice.NextTendingCare(p, true));
+            try
+            {
+                if (MedicineChoice.SettingOn && MedicineChoice.Cared(p)) MedicineChoice.Chose(pawn, p, MedicineChoice.NextTendingCare(p, true));
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("medicine by what is treated: the tending's care for Smart Medicine", e);
+            }
         }
     }
 
@@ -252,7 +259,14 @@ namespace ColonyCouncil
         public static void Prefix(Pawn healer, Pawn patient)
         {
             SmartMedicineBridge.Refresh(patient);
-            if (MedicineChoice.SettingOn && MedicineChoice.Cared(patient)) MedicineChoice.Chose(healer, patient, MedicineChoice.NextTendingCare(patient, true));
+            try
+            {
+                if (MedicineChoice.SettingOn && MedicineChoice.Cared(patient)) MedicineChoice.Chose(healer, patient, MedicineChoice.NextTendingCare(patient, true));
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("medicine by what is treated: the search's care for Smart Medicine", e);
+            }
         }
     }
 

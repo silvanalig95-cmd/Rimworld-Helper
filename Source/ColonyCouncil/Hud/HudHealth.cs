@@ -191,7 +191,7 @@ namespace ColonyCouncil
                 }
                 catch (Exception e)
                 {
-                    CouncilLog.ErrorOnce("health panel: " + p.LabelShort, e);
+                    CouncilLog.ErrorOnce("health panel: a colonist", e, p.LabelShort);
                     continue;
                 }
                 if (row == null) continue;

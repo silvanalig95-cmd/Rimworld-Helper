@@ -26,6 +26,33 @@ namespace ColonyCouncil
         /// <summary>Why no patch was tried at all (Harmony missing, the classes couldn't be listed), or null.</summary>
         public static string NotStarted;
 
+        /// <summary>
+        /// Hooks whose transpiler didn't find the game's code it changes, with what that leaves: the game's method stays as
+        /// it was, and <c>fallback</c> says whether the hook's work goes on another way (a postfix or another class). Harmony
+        /// runs a transpiler when its class is applied and again whenever another mod patches the same method, so each run
+        /// keeps this up to date (<see cref="Transpiled"/>). The self-check never lists a hook here without a fallback as applied.
+        /// </summary>
+        public static readonly Dictionary<string, (string why, bool fallback)> Unmatched = new Dictionary<string, (string, bool)>();
+
+        private static readonly HashSet<string> toldUnmatched = new HashSet<string>();
+
+        /// <summary>
+        /// Every transpiler reports each run here: whether it found the code it changes. When it didn't, it hands the
+        /// instructions back as they were, the plain sentence <paramref name="withoutIt"/> (what the player loses, or how the
+        /// work goes on instead) is said once in the log, and the self-check lists the hook as not applied (or as working
+        /// another way, with <paramref name="fallback"/>).
+        /// </summary>
+        public static void Transpiled(string patchClass, bool found, string withoutIt, bool fallback = false)
+        {
+            if (found)
+            {
+                Unmatched.Remove(patchClass);
+                return;
+            }
+            Unmatched[patchClass] = (withoutIt, fallback);
+            if (toldUnmatched.Add(patchClass)) Log.Warning("[Rimfolk] " + withoutIt);
+        }
+
         /// <summary>Whether the patches should do anything right now.</summary>
         public static bool On => ColonyCouncilMod.Settings?.deepHooks ?? true;
 
@@ -75,6 +102,13 @@ namespace ColonyCouncil
                         }
                         Failed.Add(type.Name);
                         FailedWhy[type.Name] = "skipped: the game's method isn't the one it expects in this version";
+                        continue;
+                    }
+                    // Patched, but its transpiler found nothing to change: the method is as it was, so it isn't applied.
+                    if (Unmatched.TryGetValue(type.Name, out var miss) && !miss.fallback)
+                    {
+                        Failed.Add(type.Name);
+                        FailedWhy[type.Name] = "the game's code inside the method isn't the one it expects: " + miss.why;
                         continue;
                     }
                     Applied.Add(type.Name);

@@ -35,7 +35,16 @@ namespace ColonyCouncil
             if (c == null) return 1f;
             var e = c.Effect;
             if (e != PresenceEffect.Growth && e != PresenceEffect.Rot && e != PresenceEffect.LongNoon && e != PresenceEffect.Rain) return 1f;
-            return GodPresenceOwnMath.Growth(e, c.Strength, c.Harsh, Kind(p), e == PresenceEffect.Rain && GodPresenceShows.WetGround(p.Map, p.Position));
+            try
+            {
+                return GodPresenceOwnMath.Growth(e, c.Strength, c.Harsh, Kind(p), e == PresenceEffect.Rain && GodPresenceShows.WetGround(p.Map, p.Position));
+            }
+            catch (Exception ex)
+            {
+                // Asked for every plant's growth while a presence lasts: said once, and the plant grows as the game has it.
+                CouncilLog.ErrorOnce("gods: a presence's hand on the plants", ex);
+                return 1f;
+            }
         }
 
         /// <summary>A plant as the presences see it: a fungus by its kind (cave plants, the mods' mushrooms), a crop sown by the colony, a tree, else wild.</summary>

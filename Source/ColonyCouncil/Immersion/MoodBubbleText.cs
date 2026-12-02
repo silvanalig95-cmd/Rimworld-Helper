@@ -20,7 +20,7 @@ namespace ColonyCouncil
 
         public static void Postfix(Pawn pawn, Thought thought, MoteBubble __result)
         {
-            if (__result == null || pawn == null || thought == null || !(ColonyCouncilMod.Settings?.moodBubbleText ?? true)) return;
+            if (__result == null || pawn == null || thought == null || !RimfolkPatches.On || !(ColonyCouncilMod.Settings?.moodBubbleText ?? true)) return;
             try
             {
                 var map = pawn.Map;

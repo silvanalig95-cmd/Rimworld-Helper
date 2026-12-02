@@ -90,7 +90,7 @@ namespace ColonyCouncil
                 }
                 catch (Exception e)
                 {
-                    CouncilLog.ErrorOnce("work panel: " + p.LabelShort, e);
+                    CouncilLog.ErrorOnce("work panel: a colonist", e, p.LabelShort);
                     continue;
                 }
                 present.Add(p.thingIDNumber);

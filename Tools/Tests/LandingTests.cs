@@ -184,7 +184,7 @@ public static class LandingTests
             "another place: the game's targeter and tile check, with Rimfolk's facts of the tile");
         C(window.Contains("Dialog_AdvancedGameConfig.MapSizes") && window.Contains("Prefs.TestMapSizes"), "the game's map sizes");
         C(Regex.IsMatch(patches, @"\[HarmonyPatch\(typeof\(MainMenuDrawer\), nameof\(MainMenuDrawer\.DoMainMenuControls\)\)\]") && patches.Contains("ins.operand = ours;")
-          && Regex.IsMatch(patches, @"done = true;\s*break;") && patches.Contains("Log.Warning("), "the menu's first option list goes through the entry's helper, once; if it isn't found, nothing changes and the log says so once");
+          && Regex.IsMatch(patches, @"done = true;\s*break;") && patches.Contains("RimfolkPatches.Transpiled(nameof(Patch_LandingMenu), done,"), "the menu's first option list goes through the entry's helper, once; if it isn't found, nothing changes and the log says so once");
         C(Code("Colonies/ColonyCards.cs").Contains("Dialog_Landing.Open()"), "the same entry on the colony's card");
 
         // ================= The words =================

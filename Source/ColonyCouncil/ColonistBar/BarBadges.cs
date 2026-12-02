@@ -332,7 +332,7 @@ namespace ColonyCouncil
                 {
                     e.count = 0;
                     e.ring = BarBreakLevel.None;
-                    CouncilLog.ErrorOnce("colonist bar badges for " + p.LabelShort, ex);
+                    CouncilLog.ErrorOnce("colonist bar badges", ex, p.LabelShort);
                 }
             }
             return e;

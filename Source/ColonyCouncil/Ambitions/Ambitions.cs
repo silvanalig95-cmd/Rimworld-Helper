@@ -1112,8 +1112,10 @@ namespace ColonyCouncil
             {
                 wishTemplate = w.Worker.SuggestedTemplate(w);
             }
-            catch
+            catch (System.Exception e)
             {
+                // No room for the ambition from this wish; said once, so a wish's fault isn't hidden for good.
+                CouncilLog.ErrorOnce("ambition helped by a wish: the wish's room", e);
             }
             if (wishTemplate != active.def.template || active.proposer == null || active.proposer.Dead) return;
             CouncilGameComponent.Instance?.standings.Change(active.proposer, 3f, "CC_Log_AmbitionHelped".Translate(active.def.label));

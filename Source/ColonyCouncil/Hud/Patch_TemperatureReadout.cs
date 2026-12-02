@@ -46,23 +46,33 @@ namespace ColonyCouncil
         {
             swapped = false;
             var list = instructions.ToList();
-            var words = AccessTools.Method(typeof(GlobalControls), "TemperatureString");
-            var label = AccessTools.Method(typeof(Widgets), nameof(Widgets.Label), new[] { typeof(Rect), typeof(string) });
-            var ours = AccessTools.Method(typeof(Patch_TemperatureReadout), nameof(Label));
-            if (words == null || label == null || ours == null) return list;
-            for (int i = 0; i < list.Count; i++)
+            try
             {
-                if (!list[i].Calls(words)) continue;
-                // The label that draws those words: the next call after them.
-                for (int j = i + 1; j < list.Count && j <= i + 3; j++)
-                {
-                    if (!list[j].Calls(label)) continue;
-                    list[j].operand = ours;
-                    swapped = true;
-                    break;
-                }
-                break;
+                var words = AccessTools.Method(typeof(GlobalControls), "TemperatureString");
+                var label = AccessTools.Method(typeof(Widgets), nameof(Widgets.Label), new[] { typeof(Rect), typeof(string) });
+                var ours = AccessTools.Method(typeof(Patch_TemperatureReadout), nameof(Label));
+                if (words != null && label != null && ours != null)
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        if (!list[i].Calls(words)) continue;
+                        // The label that draws those words: the next call after them.
+                        for (int j = i + 1; j < list.Count && j <= i + 3; j++)
+                        {
+                            if (!list[j].Calls(label)) continue;
+                            list[j].operand = ours;
+                            swapped = true;
+                            break;
+                        }
+                        break;
+                    }
             }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("the game's temperature in colour: the game's readout", e);
+            }
+            // Not found: Patch_TemperatureReadoutText colours the words themselves instead.
+            RimfolkPatches.Transpiled(nameof(Patch_TemperatureReadout), swapped,
+                "The game draws its temperature readout differently in this version, so only the words are coloured, without the thermometer.", true);
             return list;
         }
 
