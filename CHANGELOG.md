@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Neighbours and the region, reviewed
+
+*2 December 2026, version 0.347.0*
+
+- A colonist living at another people's town as an envoy, a youth or a hostage now comes home when that town is given up or destroyed, setting out from where its people went, instead of being lost on the road.
+- A town is no longer given up, and a trading post no longer closed, while one of the colony's people is staying there.
+- A new head who talks of a trade pact no longer offers it against "someone at war with both" when there is no common enemy.
+- An envoy kept away for a whole season by danger is now said not to be coming.
+- With Quiet Wonders, a pact's signal fire smokes and throws embers, a friendly band raises dust as it walks in, the feast's race and shooting match kick up dust, the winners stand in sparkles and the prize glints as it is handed over.
+
 ## Quiet Wonders for the gods
 
 *29 November 2026, version 0.346.0*

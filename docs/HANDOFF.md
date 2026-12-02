@@ -1028,6 +1028,19 @@ most sense." So, in this order, three builds at a time:
   world (R9W) and its people (R9P); a Quiet Wonders sweep of the map events, play-outs, peoples' events and PokéWorld's
   visits (QWS; the player: "are quiet wonders also considered for all kinsd of occurences besides gods? perhaps they also
   fit elsewhere"); and the gods' frequency (GWL, below). Each merged and released on its own.
+- **Done (2 December 2026, 0.347.0; part of round 9 above): a review of diplomacy and the region**, in a worktree,
+  merged; `docs/review-diplomacy-region.md`, `Tools/diplomacy_region_audit.py` (missing keys, enum-built keys, the 44
+  answers of the 16 choice letters, caravans home with no tile, Quiet Wonders places). Fixed: an envoy, youth or hostage
+  at a town given up or destroyed set out home on their own tile (none, kept off the map) and was lost; now from their
+  people's nearest town, or home, with a letter saying the town is gone. A town is not given up and a trading post not
+  closed while one of the colony's people stays there (`Diplomacy.StaysAt`). A pact offered with no common enemy has its
+  own text (`CC_Pact_Offer_NoEnemy`). An envoy kept away a season by danger is said not to be coming. Quiet Wonders
+  (`Diplomacy/QWDiplomacy.cs`, `QWDiplomacyMath.cs`): the defence pact's signal fire, dust as a band walks in
+  (`VisualTouches.BandArrives` from `Pacts.Arrive`), the feast race's stumble and the shooting match, sparkles round
+  winners, a glint at the prize. Left: an ignored pact renewal asked again once after a load (needs a new saved list); a
+  ransom paid hours before the people are defeated stays paid; the hamlet's harvest is vanilla crops. Not tried in the
+  game: the walk home from a lost town, the trade-pact letter, the effects, the envoy's message. Tests:
+  ReviewDiplomacyRegionTests.
 - **Under way (2 December 2026, the player's own request): how often the gods act, made to depend on the game.** The
   player: "also review how frequent gods event and occurences are. they should not always be too common by default.
   while there can always be a random general chance, but it should also be dynamic depending on what happens in the

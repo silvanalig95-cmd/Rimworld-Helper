@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.347.0</version>
+        <date>2 December 2026</date>
+        <title>Neighbours and the region, reviewed</title>
+        <points>
+          <li>A colonist living at another people's town as an envoy, a youth or a hostage now comes home when that town is given up or destroyed, setting out from where its people went, instead of being lost on the road.</li>
+          <li>A town is no longer given up, and a trading post no longer closed, while one of the colony's people is staying there.</li>
+          <li>A new head who talks of a trade pact no longer offers it against "someone at war with both" when there is no common enemy.</li>
+          <li>An envoy kept away for a whole season by danger is now said not to be coming.</li>
+          <li>With Quiet Wonders, a pact's signal fire smokes and throws embers, a friendly band raises dust as it walks in, the feast's race and shooting match kick up dust, the winners stand in sparkles and the prize glints as it is handed over.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.346.0</version>
         <date>29 November 2026</date>
         <title>Quiet Wonders for the gods</title>
