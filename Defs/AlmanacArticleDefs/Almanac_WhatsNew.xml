@@ -31,6 +31,17 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.396.0</version>
+        <date>2 December 2026</date>
+        <title>What other people are doing</title>
+        <points>
+          <li>When you select a visitor, a trader, someone from a camp, a raider or another people's animal, the panel at the bottom left now says what they are doing, as it does for your colonists.</li>
+          <li>While they only stand about or wander, it says what their group is there for, such as visiting the colony, trading, at their camp or leaving. The setting is "Show what other people are doing" on the How you're told page.</li>
+          <li>The hover card can now show for everyone on the map, with their name and what they are doing. With RimHUD's panel, add the line "Rimfolk: what others are doing" in RimHUD's settings.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.395.0</version>
         <date>2 December 2026</date>
         <title>Who is picked, a second look</title>

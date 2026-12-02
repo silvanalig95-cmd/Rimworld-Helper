@@ -5,6 +5,14 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## What other people are doing
+
+*2 December 2026, version 0.396.0*
+
+- When you select a visitor, a trader, someone from a camp, a raider or another people's animal, the panel at the bottom left now says what they are doing, as it does for your colonists.
+- While they only stand about or wander, it says what their group is there for, such as visiting the colony, trading, at their camp or leaving. The setting is "Show what other people are doing" on the How you're told page.
+- The hover card can now show for everyone on the map, with their name and what they are doing. With RimHUD's panel, add the line "Rimfolk: what others are doing" in RimHUD's settings.
+
 ## Who is picked, a second look
 
 *2 December 2026, version 0.395.0*

@@ -1083,11 +1083,22 @@ most sense." So, in this order, three builds at a time:
   around because they have done whatever they are scripted to do." What the lead found: a camper's choice
   (`Camps/CampWork.cs` `JobFor`) runs on one clock for all (`CampDayMath.HourOf`: work 7 to 17, supper 17 to 19, the
   evening fire), and when the day's chores run out it returns nothing and the duty's wander near the fire takes over.
-- **Under way (2 December 2026, the player's request): what other people are doing, shown when selected.** The player:
+- **Done (2 December 2026, 0.396.0, the player's request): what other people are doing, shown when selected.** The player:
   "In general, I really would like for each NPC, it's not my pawn, to, whenever possible, also see in the bottom left
   when I select them kind of what action they are doing. I feel like for a lot of stuff, this is not shown, and I'm
   interested to see what a pawn is actually doing. Same as I do, you know, for my own colonists, right? I don't know
-  why this information is hidden for NPCs."
+  why this information is hidden for NPCs." Built: the game writes the "group: job" line in `Pawn.GetInspectString`
+  only for its own people and those it hosts, and not in a mental break; `Patches/Patch_NpcDoingInspect.cs` (a
+  postfix, first among postfixes) adds it for everyone else under "Carrying:"/"Equipped:", built once per frame per
+  pawn (`UI/NpcDoing.cs`, rules `UI/NpcDoingMath.cs`), nothing added where the text already holds the job's words. A
+  real job shows the game's report ("Sitting by the camp fire."); standing or wandering shows what the group is there
+  for first ("Visiting the colony: wandering.", "At their camp: ...", "Gathering to attack: ...", "Leaving"), from
+  `Languages/English/Keyed/Rimfolk_OthersDoing.xml` (15 duties, 43 kinds of group). All 485 Rimfolk job defs have a
+  report, every code-made job fills the targets its report names. Setting `othersDoing` ("Show what other people are
+  doing", on, How you're told, needs the deeper hooks). The hover card's "For" gains "Everyone on the map" (default
+  still colonists; others get their name and doing). RimHUD (active) replaces the inspect text: a widget
+  `Council_Hud_Doing` ("Rimfolk: what others are doing") the player adds once in RimHUD's Content tab, "Add
+  third-party". Not tried in the game. Tests: NpcDoingTests.
 - **Done (2 December 2026, 0.395.0): the casting review, second part**, in a worktree, merged; `docs/review-casting.md`
   "# Second part". Fixed: `PlayCarry.Have` (about 65 readers) and `VarietyUtil.InStores` (about 45) now subtract
   `PlayCarry.Promised` once per check, so the events' own prices, loans, sales, offerings, ransoms and deals no longer
