@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What a camp's people do between their meals, their work and their sleep, each choosing for themselves
+       (Source/ColonyCouncil/Camps/CampRhythm.cs, NpcRhythmMath.cs). The rest of what they choose uses jobs that were
+       there before: the camp's own (sitting by the fire, cooking, praying, mending their camp) and the visitors' (a game
+       of cards, mending their clothes, seeing to a weapon, sparring, a pipe, a song, whittling, an animal brushed down,
+       a child at play). -->
+
+  <!-- A talk with one of their own at leisure: over to them, a while at their side. Over if the other walks off. -->
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampTalk</defName>
+    <reportString>talking with TargetA.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>900</ticks><social>true</social><stayNear>4</stayNear></li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- A story for the children, told sitting by the fire. -->
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampStories</defName>
+    <reportString>telling the children a story.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1500</ticks><social>true</social></li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- A child listening to the story: sat by whoever tells it. Over if the teller gets up. -->
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampListen</defName>
+    <reportString>listening to TargetA's story.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>1200</ticks><social>true</social><stayNear>5</stayNear></li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- A turn at the night's watch over the camp: at its edge, looking out. -->
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampKeepWatch</defName>
+    <reportString>keeping watch over the camp.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2500</ticks></li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- A stretch of a walk round the camp's ground: to a spot at its edge, and a look out from there. -->
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampWalkRound</defName>
+    <reportString>walking round the camp.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>300</ticks></li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- Their fire burning low: built up again from their own wood. -->
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampTendFire</defName>
+    <reportString>building up the camp fire.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>400</ticks></li>
+    </modExtensions>
+  </JobDef>
+
+</Defs>

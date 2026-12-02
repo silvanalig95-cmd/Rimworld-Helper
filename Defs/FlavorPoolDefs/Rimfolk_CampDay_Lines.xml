@@ -38,7 +38,9 @@
 
   <!-- Their day's work: [chop] felling, [craft] at their spot, [pack] packing up in their last hours, [grow] putting up
        something new as the camp settles in (Camps/CampGrow.cs), [timber] felling a tree for what they are building and
-       [stone] mining rock or cutting blocks for it (Camps/CampGather.cs). -->
+       [stone] mining rock or cutting blocks for it (Camps/CampGather.cs); and what each chooses to do (Camps/CampRhythm.cs):
+       [talk] to one of their own beside them ({OTHER}), [stories] to a child listening ({OTHER}), [watch] on their turn
+       at the night's watch, [walk] on a walk round the camp, [fire] building up the fire. -->
   <ColonyCouncil.FlavorPoolDef>
     <defName>Rimfolk_Pool_CampWork</defName>
     <lines>
@@ -75,6 +77,30 @@
         <li>[stone] A few more blocks and we can finish it.</li>
         <li>[stone] Cutting blocks is slow work, but they'll hold.</li>
         <li>[stone] I'll take this chunk back and square it up.</li>
+        <li>[talk] How's your foot holding up, {OTHER_nameDef}?</li>
+        <li>[talk] I think we'll stay a few more days if the weather holds.</li>
+        <li>[talk] Remind me to trade for salt before we go.</li>
+        <li>[talk] You were quiet on the road today, {OTHER_nameDef}.</li>
+        <li>[talk] I keep thinking about the last town we passed.</li>
+        <li>[talk] If you find more of those berries, bring me some.</li>
+        <li>[talk] My sister would like it here, I think.</li>
+        <li>[talk] The people over at the colony seem decent enough.</li>
+        <li>[stories] Sit down, {OTHER_nameDef}, and I'll tell you about the bear on the pass.</li>
+        <li>[stories] This is the story my mother told me when I was your age.</li>
+        <li>[stories] Once, before you were born, we walked all the way to the sea.</li>
+        <li>[stories] Quiet now, or you'll miss the best part.</li>
+        <li>[stories] No, the wolf doesn't win in this one, I promise.</li>
+        <li>[stories] Listen well, because I'll only tell this one once tonight.</li>
+        <li>[watch] All quiet out there so far.</li>
+        <li>[watch] I'll wake the next one when my turn is over.</li>
+        <li>[watch] Something moved by the trees, but it was only a fox.</li>
+        <li>[watch] It's a cold night to be on watch.</li>
+        <li>[walk] I'll take a walk round the camp before it gets dark.</li>
+        <li>[walk] I like to see what's around us when we stop somewhere new.</li>
+        <li>[walk] Just stretching my legs a bit.</li>
+        <li>[fire] This fire needs another log or two.</li>
+        <li>[fire] Keep it going, it'll be cold tonight.</li>
+        <li>[fire] The wood here burns well.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>

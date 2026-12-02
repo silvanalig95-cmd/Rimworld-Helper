@@ -25,6 +25,8 @@ namespace ColonyCouncil
                 return;
             }
             var toil = lord.CurLordToil;
+            // Those whose moment has come hear of the group's change of plan, or join its moment (CampRhythm.cs).
+            Turns();
             // Their guard against a band let go by their group's own clock (half a day and more): at ease again.
             if (guarding && !(toil is LordToil_CampGuard) && CampRaids.Against(this) == null) guarding = false;
             // Their stand against a beast let go the same way (CampHarm.cs).
@@ -34,6 +36,8 @@ namespace ColonyCouncil
             else if (toil is LordToil_ExitMapAndDefendSelf && phase != CampPhase.Leaving && phase != CampPhase.Fighting) Scattered();
             if (Settled)
             {
+                // The camp's look at itself, read by each of them as they choose what to do (CampRhythm.cs).
+                LookRound();
                 WatchHunts();
                 WatchTrees();
                 // A beast or an insect come at them: fought off by their fire, kept clear of by the rest; the camp stays (CampHarm.cs).

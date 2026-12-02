@@ -384,7 +384,7 @@ namespace ColonyCouncil
 
         // ---------------- Who ----------------
 
-        /// <summary>The kind of group a visitor is with: the game's visitors and caravans, Rimfolk's visits and envoys, Hospitality's guests; None for anyone else (raiders, camps, feasts, quests, the market's own).</summary>
+        /// <summary>The kind of group a visitor is with: the game's visitors and caravans, Rimfolk's visits, envoys, feast guests and parties waiting at the gate, Hospitality's guests; None for anyone else (raiders, camps, quests, the market's own).</summary>
         public static IdleGroup GroupOf(Pawn p, Lord lord)
         {
             var job = lord?.LordJob;
@@ -396,6 +396,9 @@ namespace ColonyCouncil
             if (job is LordJob_VisitColony) return IdleGroup.GameVisit;
             if (job is LordJob_RimfolkVisit) return IdleGroup.RimfolkVisit;
             if (job is LordJob_EnvoyStay) return IdleGroup.Envoys;
+            // Rimfolk's feast guests, and its parties that wait at the colony's gate for an answer (Diplomacy/).
+            if (job is LordJob_FeastGuests) return IdleGroup.Feast;
+            if (job is LordJob_Messenger || job is LordJob_MatchEscort || job is LordJob_Parley || job is LordJob_WardParty || job is LordJob_FealtyOath) return IdleGroup.Waiting;
             return IdleGroup.None;
         }
 
@@ -414,6 +417,11 @@ namespace ColonyCouncil
                     return toil is LordToil_EnvoyStay && p.mindState?.duty?.def == RansomDefOf.Rimfolk_EnvoyStay;
                 case IdleGroup.Hospitality:
                     return p.mindState?.duty?.def?.defName == "Relax";
+                case IdleGroup.Feast:
+                    return toil is LordToil_FeastGuests && p.mindState?.duty?.def == FeastDefOf.Rimfolk_FeastGuest;
+                case IdleGroup.Waiting:
+                    // At the gate, waiting: not on the walk in or out.
+                    return toil is LordToil_DefendPoint;
                 default:
                     return false;
             }
@@ -464,7 +472,12 @@ namespace ColonyCouncil
         /// <summary>A stint goes on: they are still at their stay, at peace, not leaving, not hungry or worn out; the rain still falls for one sheltering, the fire still burns for one by it, the water still holds fish.</summary>
         public static bool Still(Pawn p, IdleDoing d, Job job)
         {
-            if (!On || p?.Map == null || !p.Spawned) return false;
+            if (p?.Map == null || !p.Spawned) return false;
+            // One of a camp's people at something of their own at their camp (a game, mending, a pipe, a child at play:
+            // Camps/CampRhythm.cs): the camp's rules hold it, whatever the visitors' setting.
+            var camp = CampTracker.CampOf(p);
+            if (camp != null) return camp.StintHolds(p, d);
+            if (!On) return false;
             var lord = p.GetLord();
             var g = GroupOf(p, lord);
             if (g == IdleGroup.None || !AtStay(p, lord, g) || Outsiders.Leaving(p)) return false;

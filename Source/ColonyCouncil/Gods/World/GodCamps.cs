@@ -343,7 +343,8 @@ namespace ColonyCouncil
                 st.prayedDay = GenDate.DaysPassed * 2 + (hour == 18 ? 1 : 0);
                 var p = c.Here.Where(x => x.Awake()).RandomElementWithFallback();
                 if (p != null) c.SayMoment(p, "pray");
-                foreach (var x in c.Here.Where(x => x.Awake() && !x.Downed).Take(4)) SendToPray(c, st, x);
+                int order = 0;
+                foreach (var x in c.Here.Where(x => x.Awake() && !x.Downed).Take(4)) SendToPray(c, st, x, order++);
             }
         }
 
@@ -363,13 +364,14 @@ namespace ColonyCouncil
             return JobMaker.MakeJob(pray, spot, st.thing != null && st.thing.Spawned ? new LocalTargetInfo(st.thing) : new LocalTargetInfo(st.cell));
         }
 
-        private static void SendToPray(Camp c, GodPilgrimsState st, Pawn p)
+        private static void SendToPray(Camp c, GodPilgrimsState st, Pawn p, int order)
         {
             var job = PrayJob(st, p);
             if (job == null) return;
             try
             {
-                p.jobs.StartJob(job, JobCondition.InterruptOptional, null, true, true);
+                // Each goes in their own few minutes, the first at once (Camps/CampRhythm.cs).
+                c.JoinInTurn(p, job, order);
             }
             catch (Exception e)
             {

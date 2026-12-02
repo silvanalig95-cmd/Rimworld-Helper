@@ -64,7 +64,8 @@ namespace ColonyCouncil
             graph.AddToil(hunt);
             var toFight = new Transition(camp, hunt);
             toFight.AddTrigger(new Trigger_Memo(MemoFight));
-            toFight.AddPostAction(new TransitionAction_EndAllJobs());
+            // Each takes up arms in their own moment, within seconds of the call (CampRhythm.cs), not all on one tick.
+            toFight.AddPostAction(new TransitionAction_InTurn(NpcRhythmMath.FightSpread, true));
             graph.AddTransition(toFight);
             var back = new Transition(hunt, camp);
             back.AddTrigger(new Trigger_TickCondition(() => lord?.Map != null && !CampHarm.RealThreatOn(lord.Map, lord.faction)));
@@ -76,13 +77,14 @@ namespace ColonyCouncil
             graph.AddToil(guard);
             var toGuard = new Transition(camp, guard);
             toGuard.AddTrigger(new Trigger_Memo(MemoGuard));
-            toGuard.AddPostAction(new TransitionAction_WakeAll());
-            toGuard.AddPostAction(new TransitionAction_EndAllJobs());
+            // Word goes round the camp: each is woken and comes to the fire in their own few minutes (CampRhythm.cs).
+            toGuard.AddPostAction(new TransitionAction_InTurn(NpcRhythmMath.GuardSpread, true));
             graph.AddTransition(toGuard);
             var atEase = new Transition(guard, camp);
             atEase.AddTrigger(new Trigger_Memo(MemoAtEase));
             atEase.AddTrigger(new Trigger_TicksPassed(GenDate.TicksPerHour * 14));
-            atEase.AddPostAction(new TransitionAction_EndAllJobs());
+            // Back to their own doings one by one, over half an hour or so.
+            atEase.AddPostAction(new TransitionAction_InTurn(NpcRhythmMath.EaseSpread));
             graph.AddTransition(atEase);
 
             // At the spot (or near enough, after a long walk).
