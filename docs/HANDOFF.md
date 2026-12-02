@@ -1033,6 +1033,19 @@ most sense." So, in this order, three builds at a time:
   character (RSO), content round 10's quests at home and storylines (R10Q), a review of the
   integrations with the player's other mods (RIN), a review of the colony's voice and memory (RVO), a review of the interface, the Almanac and the
   advisor (RUI), a review of the practical helpers: building, fields, hauling, gear, animals (RQL). Each is merged and released on its own.
+- **Done (2 December 2026, 0.362.0; round 10): a review of the colony's voice and memory**, in a worktree, merged;
+  `docs/review-voice-memory.md`. The save (25 days): 123 journal lines (26 KB), 18 dreams, annals and history within
+  their caps, no unfilled placeholder, no line twice. Fixed: `Speech.Say` refuses a sleeping or unconscious speaker
+  unless the caller passes `asleepToo` (only the sleep talker, only while merely asleep); a god's name dream teaches
+  the colony the name before writing it (`GodDreams`); a memory's own words no longer written beside the happening's
+  line (`JournalTracker.WriteStandIn`); habit bubbles at most two an hour on a map; the keeper's line in the singular
+  and the table plainly named (`Text/VoiceMath.cs`, `PlainThing`); nothing after a colon in `CC_GodB_Journal`; the
+  thanks line needs a `[person]` errand (not a terror bird); the chronicle fills `{PLACE}` when shown; a habit passes
+  from a blood relative only when as close as a good friend (the colony is the family); six passion dreams give 150
+  practice in their skill; seven thin habit pools and the heat wave, cold snap and storm journal pools got 3 lines
+  each. Quiet Wonders: `QW_Bee` round the hive when the bees are told, `QW_LitFlake` at the first snow. Left: a juvenile
+  still picks up a parent's habit through the Parent bond (raising them); the god vision of who is whose friend kept as
+  what the dreamer told. Not tried in the game: all of it. Tests: ReviewVoiceMemoryTests.
 - **Done (2 December 2026, 0.361.0; round 10): content round 10, quests at home and storylines**, in a worktree,
   merged; `docs/content-round-10-quests.md`, a section at the end of `docs/quests-proposals.md`. Gaps: no quest at home
   for smithing, building, mining, cooking or cutting; none read the dry months, deep snow or the colony's rock; no

@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The colony's voice and memory, reviewed
+
+*2 December 2026, version 0.362.0*
+
+- Colonists no longer say anything over their heads while asleep or knocked out; the one who talks in their sleep still does, only while asleep.
+- A journal no longer gets two lines for one moment, and its lines read better: one entry written as one, a table named without its size or quality, a kindness remembered without a stray capital.
+- Dreams about one's own work (the fields, the stove, the rock face, building, study or art) now give a little practice in it.
+- Habits pass from one colonist to another through closeness only: a relative passes one on when as close as a good friend.
+- At most two habit remarks an hour show on the map, and seven habits and the journal's heat wave, cold snap and storm entries have more lines.
+- With Quiet Wonders, bees stir round the hive when they are told the news, and a lit snowflake settles on colonists in the first snow.
+
 ## Content round 10: quests at home and storylines
 
 *2 December 2026, version 0.361.0*
