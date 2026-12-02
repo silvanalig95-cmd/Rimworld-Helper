@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.358.0</version>
+        <date>2 December 2026</date>
+        <title>Offices, social life and character, reviewed</title>
+        <points>
+          <li>Someone arrested, held, or sent away and back as a visitor no longer keeps a council seat's bonus.</li>
+          <li>A seat holder who is kidnapped, given as a hostage or laid in a cryptosleep casket steps down, and the seat goes to a by-election.</li>
+          <li>The peacemaker's rivalries cool every day, even while most of the colony is away.</li>
+          <li>A relative swears vengeance, and speaks at the grave, only when they were close to the one lost; blood alone no longer decides it.</li>
+          <li>Secrets fit the person: no "can't read" for the researcher, no borrowed cooking for the cook, no relapse for a teetotaler, no fear of the dark for a night owl or an undergrounder.</li>
+          <li>The warden of guests now sits an hour at the camp's fire as the seat says, and with Quiet Wonders sparkles rise round each winner as the votes are counted.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.357.0</version>
         <date>2 December 2026</date>
         <title>Defence, trade, couriers and journeys, reviewed</title>

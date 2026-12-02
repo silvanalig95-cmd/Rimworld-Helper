@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Offices, social life and character, reviewed
+
+*2 December 2026, version 0.358.0*
+
+- Someone arrested, held, or sent away and back as a visitor no longer keeps a council seat's bonus.
+- A seat holder who is kidnapped, given as a hostage or laid in a cryptosleep casket steps down, and the seat goes to a by-election.
+- The peacemaker's rivalries cool every day, even while most of the colony is away.
+- A relative swears vengeance, and speaks at the grave, only when they were close to the one lost; blood alone no longer decides it.
+- Secrets fit the person: no "can't read" for the researcher, no borrowed cooking for the cook, no relapse for a teetotaler, no fear of the dark for a night owl or an undergrounder.
+- The warden of guests now sits an hour at the camp's fire as the seat says, and with Quiet Wonders sparkles rise round each winner as the votes are counted.
+
 ## Defence, trade, couriers and journeys, reviewed
 
 *2 December 2026, version 0.357.0*

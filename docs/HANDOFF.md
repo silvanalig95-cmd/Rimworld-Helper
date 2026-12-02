@@ -1031,6 +1031,19 @@ most sense." So, in this order, three builds at a time:
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
   and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT), a review of the offices, social life and
   character (RSO), content round 10's quests at home and storylines (R10Q). Each is merged and released on its own.
+- **Done (2 December 2026, 0.358.0; round 10): a review of the offices, the colony's social life and character**, in a
+  worktree, merged; `docs/review-offices-social.md`. The save: Cait speaker, Myst physician, Yun marshal, a by-election
+  for the quartermaster with McCoy unopposed; nothing wrong there. Fixed: seat bonuses off anyone not of the colony's
+  free people (`Offices.TakeOffOthers`); a holder kidnapped, given as a hostage or in a cryptosleep casket steps down
+  and a by-election follows (`Offices.Daily`); the peacemaker's day no longer waits with the election; a vendetta sworn
+  by closeness, blood one part (`VendettaMath.Swears`, the colony-is-the-family rule); who speaks at the grave by
+  `Inheritance.Closeness`, not +40 for any relation; secrets that contradicted their owner (`SecretDef.unskilled`,
+  `notTraitDegree`; can't read, someone else's cooking, a relapse, afraid of the dark); secrets drop discarded pawns on
+  save; the marshal's word checks the seat. The warden of guests sits an hour at a camp's fire as the card says
+  (`WardenHour`, `WardenSat`, case `SeatCamp`, with "Answers play out on the map" on); the herdmaster's yield says milk
+  and wool, not eggs. Quiet Wonders: sparkles round each winner at the count (`QWPeople.Elected`). The dropped council
+  tasks and keeper of secrets don't run or show. Not tried in the game: the warden's hour, the sparkles, bonuses coming
+  off, stepping down, the secrets' conditions. Tests: ReviewOfficesSocialTests.
 - **Done (2 December 2026, 0.357.0; round 10): a review of the defence, trade, couriers and journeys**, in a worktree,
   merged; `docs/review-defence-trade-journeys.md`, `Tools/defence_trade_journeys_audit.py` (15 problems before, none
   after). Fixed: the defence survey counted every door as the colony's shut door (the save has 28 ruin doors round the
