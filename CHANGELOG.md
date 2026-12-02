@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A performance review
+
+*2 December 2026, version 0.360.0*
+
+- Quiet Wonders' quick effects, and the game's own in their place, are no longer made where the camera isn't looking; lasting ones like mist and smoke still are.
+- Each Quiet Wonders effect is now made with less work, and the gear tab's ratings and Hospitality's guest checklist read who is selected more cheaply.
+- The camp's talk window, the defense overlay and the base overlay stop working the same things out on every frame.
+- The performance audit was brought up to date with the mod's new parts and keeps its numbers for the next review.
+
 ## Other mods' integrations, reviewed
 
 *2 December 2026, version 0.359.0*

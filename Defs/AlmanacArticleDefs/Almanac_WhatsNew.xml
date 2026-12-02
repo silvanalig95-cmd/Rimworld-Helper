@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.360.0</version>
+        <date>2 December 2026</date>
+        <title>A performance review</title>
+        <points>
+          <li>Quiet Wonders' quick effects, and the game's own in their place, are no longer made where the camera isn't looking; lasting ones like mist and smoke still are.</li>
+          <li>Each Quiet Wonders effect is now made with less work, and the gear tab's ratings and Hospitality's guest checklist read who is selected more cheaply.</li>
+          <li>The camp's talk window, the defense overlay and the base overlay stop working the same things out on every frame.</li>
+          <li>The performance audit was brought up to date with the mod's new parts and keeps its numbers for the next review.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.359.0</version>
         <date>2 December 2026</date>
         <title>Other mods' integrations, reviewed</title>

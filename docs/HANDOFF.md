@@ -1032,6 +1032,25 @@ most sense." So, in this order, three builds at a time:
   and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT), a review of the offices, social life and
   character (RSO), content round 10's quests at home and storylines (R10Q), a review of the
   integrations with the player's other mods (RIN), a review of the colony's voice and memory (RVO). Each is merged and released on its own.
+- **Done (2 December 2026, 0.360.0; round 10): a performance review**, in a worktree, merged; `docs/perf-audit.md`
+  (with a hand-written block kept between markers), `docs/perf-audit.json` (the top 80, the next run's "Before").
+  `Tools/perf_audit.py` taught: more gates (early returns, `Sched.Mod`, one-time passes, drained queues, change tests,
+  capped memos, age tests, `Fresh.Holds`, the camera's view), calls by name matched by argument count, effects and
+  reflection as work, rare and long ticks, AI conditions, work givers, gizmos, inspect strings, stat explanations,
+  Harmony patches through `TargetMethod()` with call rates for 151 hot game methods. Old script on today's code 367
+  billion units an hour (gates it couldn't read); taught script 1.71 billion before the fixes, 1.70 after; the top
+  entries (FramedWindow, Window_DefensePlanner, deep storage and shelf patches, gear rows) judged one by one as estimate
+  inflation, not waste. Changed (behaviour kept): Quiet Wonders' brief effects (over within 3 seconds, 18 of 42) not
+  made out of the camera's view with a 6-cell margin, answering true so the caller's own isn't made either; lasting ones
+  (mist, smoke, vapour, wisps, memory lights) still made off screen (`QuietWondersFx.ShowWith`; `QuietWondersFxMath`
+  `ViewMargin`, `InView`, `BriefSeconds`, `Brief`; `QWLand.Raw` the same); its spawn a delegate made once, not a
+  reflected call with twelve boxed arguments; `QWSweep`/`QWSweepCreatures` answer `Unseen(map)` out of view (Smoke and
+  Burn still false); gear tab and Hospitality guest tab getters direct (`Lean/GameGetters.cs`); the camp dialog works
+  out its asks once a second and after a click; the defense overlay keeps the selected line's name; the base overlay
+  reuses its highlights (`MapHighlights.Current` a kept list). Noted, not changed: `AilmentTracker.Hour` builds a string
+  key per cause hourly; `SetbackTracker.CaravanTrouble` translates while a caravan is in trouble. Not tried in the game:
+  the margin and 3 seconds for the gods' largest brief effects, the direct spawn, the camp dialog, the direct getters,
+  the base overlay; a profiler in a real save has the last word. Tests: ReviewPerformanceTests.
 - **Done (2 December 2026, 0.359.0; round 10): a review of the integrations with the player's other mods**, in a
   worktree, merged; `docs/review-integrations.md` (the table: integration, mod, enabled, status, change). Names were
   checked where they show (the save of 29 November, the mods' uploaded defs, the decompiled Nice Inventory Tab, Dynamic
