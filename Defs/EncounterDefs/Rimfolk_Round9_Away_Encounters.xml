@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 9, the people (docs/content-round-9-people.md, X1 to X3): three more moments between one of the colony's
+    grown people ({A_...}) and a visitor ({X_...}; {FACTION} their people), for the lands, seasons and needs the encounters
+    reach least: the glare of the snow in the cold lands' winter (the tundra had four), a hurt colonist shown how a visitor's
+    people bind an injury for the road (a moment that reads A's own state), and reeds cut by the water for a roof (a lake, a
+    river or a marsh; building had none). Lines are tagged for a visitor of a low-tech or a high-tech people (theirLowtech,
+    theirHightech). Each teaches what it shows, and the reeds send the colonist down to the water to look. Plain words; no god named.
+    Moods in Defs/ThoughtDefs/Rimfolk_Round9_Lives_Thoughts.xml.
+  -->
+
+  <!-- ===================== X1. Eyes against the glare ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R9P_Enc_Glare</defName>
+    <label>eyes against the glare</label>
+    <weight>1</weight>
+    <cooldownDays>10</cooldownDays>
+    <lands><li>tundra</li><li>boreal</li></lands>
+    <seasons><li>Winter</li><li>PermanentWinter</li></seasons>
+    <moment>day,outside</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} saw {A_nameDef} squinting against the glare off the snow and showed {A_objective} how {X_possessive} people cut a thin slit in a strip of wood or bone and tie it over the eyes.</li>
+      <li>[theirLowtech] {X_nameDef} took a piece of bone from {X_possessive} pack and showed {A_nameDef} how {X_possessive} people carve snow goggles with two narrow slits, so the bright snow doesn't burn the eyes.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} that {X_possessive} people wear tinted visors on the snow, and showed {A_objective} how to make do with a strip of dark cloth until the colony has some.</li>
+      <li>{X_nameDef} showed {A_nameDef} how {X_possessive} people rub soot under the eyes on bright snow days, and how to make a pair of slit goggles from whatever is to hand.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Crafting</skill><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_R9P_Enc_Glare</thought></li>
+    </effects>
+  </ColonyCouncil.EncounterDef>
+
+  <!-- ===================== X2. A splint that holds ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R9P_Enc_Splint</defName>
+    <label>a splint that holds</label>
+    <weight>1</weight>
+    <cooldownDays>12</cooldownDays>
+    <moment>hurt</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} saw {A_nameDef} favouring an injury and showed {A_objective} how {X_possessive} people bind one so it holds on a long road, firm but not too tight.</li>
+      <li>[theirLowtech] {X_nameDef} showed {A_nameDef} how {X_possessive} people splint a hurt limb with two straight sticks and strips of hide, and how to tell when it is tied too tight.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} what {X_possessive} people's field medics carry, then showed {A_objective} how to make a splint that holds from a board and a torn sheet.</li>
+      <li>{X_nameDef} looked at the way {A_nameDef}'s injury was bound and showed {A_objective} a better way to wrap it, so it wouldn't work loose while {A_pronoun} walked.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Medicine</skill><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_R9P_Enc_Splint</thought></li>
+    </effects>
+  </ColonyCouncil.EncounterDef>
+
+  <!-- ===================== X3. Reeds for a roof ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R9P_Enc_Reeds</defName>
+    <label>reeds for a roof</label>
+    <weight>1</weight>
+    <cooldownDays>10</cooldownDays>
+    <lands><li>lake</li><li>river</li><li>swamp</li></lands>
+    <seasons><li>Summer</li><li>Fall</li><li>PermanentSummer</li></seasons>
+    <moment>day</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} told {A_nameDef} which reeds {X_possessive} people cut for their roofs and how they are laid so the rain runs off, and {A_nameDef} went down to the water to look at the reeds there.</li>
+      <li>[theirLowtech] {X_nameDef} showed {A_nameDef} how {X_possessive} people cut the tall reeds late in the year, dry them in bundles and tie them onto a roof in rows from the bottom up, and {A_nameDef} went down to the water to find some.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} that {X_possessive} people still thatch their barns with reeds because it keeps them cool, and showed {A_objective} how the bundles are tied, and {A_nameDef} went to look at the reeds by the water.</li>
+      <li>{X_nameDef} showed {A_nameDef} how to tell good roofing reed from the weak kind by bending a stem, and {A_nameDef} went down to the water to try it.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>down to the reeds by the water</label><to>Water</to><waitHours>2</waitHours><duration>0.75~1.25</duration></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_R9P_Enc_Reeds</thought></li>
+    </effects>
+    <ways><openness>1</openness></ways>
+  </ColonyCouncil.EncounterDef>
+
+</Defs>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 9, the people: three life goals (docs/content-round-9-people.md, G1 to G3), for the skills the life goals
+    had least of after round 8: building (two goals before), talk (two) and art (three). All on the skill worker there is, so
+    reaching one marks the skill (GoalRewardMath.SkillFor: it never slips and comes a little faster). Each can be sparked by
+    one of the round's moments or stories (the words for the sparks are in Languages/English/Keyed/Rimfolk_Round9_People.xml).
+    Life goals, so the flavour style.
+  -->
+
+  <!-- ===================== G1. A builder they trust ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R9P_Asp_TrustedBuilder</defName>
+    <label>a builder they trust</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Construction</skill>
+    <level>10</level>
+    <gain>3</gain>
+    <weight>0.7</weight>
+    <goal>become the builder the others trust with the walls that matter</goal>
+    <deed>became the builder the others trust</deed>
+    <sparks><li>thought:Rimfolk_R9P_Frame</li></sparks>
+    <who><passion>Construction</passion></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R9P_Frame] We raised that frame together and it went up straight, and I want every wall I build to go up like that.</li>
+        <li>When a roof needs to hold through the worst storm of the year, I want them to send for me.</li>
+        <li>I'm going to {GOAL}, so that when I say a wall will stand, it stands.</li>
+        <li>[tribal] The builders of my people raised the great lodge that stood through a hundred winters, and I want to build like them.</li>
+        <li>[medieval] A master mason's word is worth more than a lord's, because walls don't lie, and I want a word like that.</li>
+        <li>[industrial] I want to be the one they ask to check the beams before anyone moves in.</li>
+        <li>[spacer] Out here a bad seal can kill everyone in a room, so I'm going to be the one who never makes one.</li>
+      </plain>
+      <warm><li>I want everyone here to sleep sound under a roof I put up.</li></warm>
+      <blunt><li>Going to build properly. Walls that stand.</li></blunt>
+      <cheerful><li>One day they'll point at a wall and say I built that one, and it will still be standing.</li></cheerful>
+      <gloomy><li>I've seen what happens when a wall gives way in a raid, and I'm not having it happen to something I built.</li></gloomy>
+      <cold><li>Sound buildings save lives and work, so I will become a builder who makes only sound ones.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>When something important needs building now, they come and find me, and it stands.</li>
+        <li>I've stopped worrying when the storms come, because I know what I built.</li>
+      </plain>
+      <warm><li>Everyone here sleeps under walls I'm proud of.</li></warm>
+      <blunt><li>They trust my walls now.</li></blunt>
+      <cheerful><li>A whole winter of storms and not one of my roofs has so much as dripped.</li></cheerful>
+      <cold><li>My work is reliable and known to be. The goal is met.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+  <!-- ===================== G2. Someone people listen to ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R9P_Asp_Listened</defName>
+    <label>someone people listen to</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Social</skill>
+    <level>10</level>
+    <gain>3</gain>
+    <weight>0.7</weight>
+    <goal>become someone people stop and listen to</goal>
+    <deed>became someone people listen to</deed>
+    <sparks><li>thought:Rimfolk_R9P_Song</li></sparks>
+    <who><passion>Social</passion></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R9P_Song] Everyone round the fire went quiet when the song started, and I'd like to be able to do that with words.</li>
+        <li>When I talk at supper, half the table carries on with their own conversations, and I want that to change.</li>
+        <li>I'm going to {GOAL}, the way the best talkers do it, without raising their voice.</li>
+        <li>[tribal] The best storyteller in the band could hold every ear at the fire, and I want to learn how.</li>
+        <li>[medieval] A good steward can talk a quarrel down before it comes to blows, and I'd like to learn that.</li>
+        <li>[industrial] I've seen a foreman talk a whole crew round with five words, and I want to learn those five words.</li>
+        <li>[spacer] On the ship the people who could explain things calmly were the ones everyone listened to in a crisis, and I want to be one.</li>
+      </plain>
+      <warm><li>I want people to come to me when they've something on their mind, and feel better after.</li></warm>
+      <blunt><li>Going to learn to talk so people listen.</li></blunt>
+      <cheerful><li>One day I'll tell a story at supper and nobody will reach for the salt until it's finished.</li></cheerful>
+      <gloomy><li>I keep saying the right thing at the wrong moment, or the wrong thing at the right one.</li></gloomy>
+      <cold><li>A colony runs better when someone can persuade it, so I will become that person.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I said a few words at supper tonight, and the whole table stopped to hear them.</li>
+        <li>People come to me now when there's something to settle, and they listen.</li>
+      </plain>
+      <warm><li>Someone told me they'd been waiting all day to talk to me, and that meant a great deal.</li></warm>
+      <blunt><li>People listen when I talk now.</li></blunt>
+      <cheerful><li>I told a story so well that someone forgot they were eating, and their soup went cold.</li></cheerful>
+      <cold><li>My words carry weight now. The goal is met.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+  <!-- ===================== G3. Something that outlasts me ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R9P_Asp_Outlasts</defName>
+    <label>something that outlasts me</label>
+    <workerClass>ColonyCouncil.AspirationWorker_Skill</workerClass>
+    <skill>Artistic</skill>
+    <level>10</level>
+    <gain>3</gain>
+    <weight>0.7</weight>
+    <goal>make art good enough that people will still look at it when I'm gone</goal>
+    <deed>made art that will outlast them</deed>
+    <sparks><li>thought:Rimfolk_R9P_Arc_PieceShown</li></sparks>
+    <who><passion>Artistic</passion></who>
+    <chosen>
+      <plain>
+        <li>[spark:Rimfolk_R9P_Arc_PieceShown] Everyone came to look at the piece in the hall, and I want to make things people will look at long after I'm gone.</li>
+        <li>Everything we build here will fall down one day, except maybe the things that are worth looking at.</li>
+        <li>I'm going to {GOAL}, the kind of piece people keep when they move house.</li>
+        <li>[tribal] The cave paintings of my people are older than anyone can remember, and I want to make something like that.</li>
+        <li>[medieval] The carvings over the old town gate were older than the village, and I want my work to last like that.</li>
+        <li>[industrial] There was a statue in the square back home that everyone met by, and I want to make something like that here.</li>
+        <li>[spacer] We left a whole world of art behind, so somebody has to start making it again.</li>
+      </plain>
+      <warm><li>I want people I'll never meet to look at something I made and feel what I felt.</li></warm>
+      <blunt><li>Going to make art that lasts.</li></blunt>
+      <cheerful><li>One day somebody will argue about what my piece means, long after I can tell them they're wrong.</li></cheerful>
+      <gloomy><li>We'll all be dust eventually, and I'd like to leave something behind that isn't.</li></gloomy>
+      <cold><li>Good art keeps its worth when everything else is used up, so I will make good art.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I made something today that I know will still be looked at when I'm gone.</li>
+        <li>My work is good enough to last now, and I can feel the difference in my hands.</li>
+      </plain>
+      <warm><li>Someday someone will look at my work and wonder about me, and that's enough.</li></warm>
+      <blunt><li>My art will last.</li></blunt>
+      <cheerful><li>I've made something that will outlive me, so I can stop worrying about my diet.</li></cheerful>
+      <cold><li>My work has reached the standard I set. The goal is met.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+</Defs>

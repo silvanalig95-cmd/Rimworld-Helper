@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What the ninth round's quirks sound like over a head (Immersion/HabitBubbles.cs, the list in
+    Source/ColonyCouncil/Arcs/Round9People.cs), one sentence each, when the quirk fits what they are doing: a word to the
+    wall while building or mending, a word to the patient while tending, and a word about the worn clothes of someone a few
+    steps away. In the colonist's own voice.
+  -->
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R9P_Wall</defName>
+    <lines>
+      <plain>
+        <li>There, that one will hold.</li>
+        <li>Good and straight, that is.</li>
+        <li>You'll stand for a long time, you will.</li>
+        <li>That's another one done properly.</li>
+        <li>Firm as you like.</li>
+        <li>[lowtech] Well lashed, that won't move.</li>
+        <li>[!lowtech] Level and square, that's how it should be.</li>
+      </plain>
+      <warm><li>Keep them warm in there, wall.</li></warm>
+      <blunt><li>Solid.</li></blunt>
+      <cheerful><li>Best wall on the place, don't tell the others.</li></cheerful>
+      <gloomy><li>Hold when it counts, that's all I ask.</li></gloomy>
+      <cold><li>Sound, as it should be.</li></cold>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R9P_Tend</defName>
+    <lines>
+      <plain>
+        <li>Hold still, this part stings a little.</li>
+        <li>I'm just cleaning it now, nearly done.</li>
+        <li>Breathe out slowly while I wrap it.</li>
+        <li>That's the worst part over.</li>
+        <li>You're doing well, keep still for me.</li>
+        <li>[lowtech] This herb will burn, then it'll ease.</li>
+        <li>[!lowtech] A little pressure now, then the dressing.</li>
+      </plain>
+      <warm><li>You're all right, I've got you.</li></warm>
+      <blunt><li>Still, please.</li></blunt>
+      <cheerful><li>You'll have a fine story to tell about this.</li></cheerful>
+      <gloomy><li>I've seen worse, believe it or not.</li></gloomy>
+      <cold><li>Clean, dressed, done.</li></cold>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R9P_Clothes</defName>
+    <lines>
+      <plain>
+        <li>That sleeve is coming apart, bring it to me later.</li>
+        <li>Your clothes have seen better days.</li>
+        <li>I could mend that seam in no time.</li>
+        <li>You'll need something new before the cold.</li>
+        <li>Look at those elbows, worn right through.</li>
+        <li>[winter] You'll freeze in something that thin.</li>
+      </plain>
+      <warm><li>Let me fix that for you, it won't take long.</li></warm>
+      <blunt><li>Worn through, that.</li></blunt>
+      <cheerful><li>Is that a shirt or a fishing net?</li></cheerful>
+      <gloomy><li>Everyone here is walking about in rags.</li></gloomy>
+      <cold><li>That garment needs replacing.</li></cold>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

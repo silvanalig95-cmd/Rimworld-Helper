@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Quirks the ninth round leaves the colony's people (docs/content-round-9-people.md, Q1 to Q3): each picked up after a
+    memory one of the round's moments, wishes or stories leaves (Defs/SocialEventDefs/Rimfolk_Round9_Together_SocialEvents.xml,
+    Defs/WishDefs/Rimfolk_Round9_Lives_Wishes.xml, Defs/ArcDefs/Rimfolk_Round9_Lives_Arcs.xml), at a small chance; each counts
+    toward the two quirks a colonist holds at most and fades in its time. Each shows on the map now and then as a word over
+    their head when it fits what they are doing (Immersion/HabitBubbles.cs, the list in Source/ColonyCouncil/Arcs/Round9People.cs,
+    the pools in Defs/FlavorPoolDefs/Rimfolk_Round9_Together_Bubbles.xml), and has a dream of its own
+    (Defs/DreamDefs/Rimfolk_Round9_Lives_Dreams.xml). Plain words; building had no habit of its own before, and doctoring and
+    the tailor's eye one or two.
+  -->
+
+  <ColonyCouncil.QuirkDef>
+    <defName>Rimfolk_R9P_Quirk_PatsTheWall</defName>
+    <label>pats every wall they build</label>
+    <afterThoughts>
+      <li>Rimfolk_R9P_Frame</li>
+    </afterThoughts>
+    <withinDays>3</withinDays>
+    <chance>0.06</chance>
+    <days>200</days>
+    <effect>gives every wall they finish a pat, and says something to it</effect>
+    <gained>
+      <plain>
+        <li>I've started patting every wall when I finish it. It feels like checking it will hold.</li>
+        <li>Since we raised that frame together, I give everything I build a slap on the side when it's done.</li>
+        <li>[tribal] My people touched the posts of a new lodge before anyone slept in it. I've started doing it again.</li>
+        <li>[spacer] On the stations we checked every seal by hand. Now I check every wall the same way.</li>
+      </plain>
+      <warm><li>A wall that keeps people safe deserves a pat on the side, I think.</li></warm>
+      <blunt><li>I pat my walls when they're done. That's all.</li></blunt>
+      <cheerful><li>Every wall I build gets a pat and a kind word. They seem to stand up better for it.</li></cheerful>
+      <gloomy><li>I pat each wall and hope it holds when it matters.</li></gloomy>
+      <cold><li>A firm slap shows whether a wall is sound. I do it every time now.</li></cold>
+    </gained>
+    <faded>
+      <plain><li>I finished a wall yesterday and walked away without touching it. I must have stopped doing that.</li></plain>
+      <cheerful><li>The walls will have to manage without my pats now.</li></cheerful>
+    </faded>
+  </ColonyCouncil.QuirkDef>
+
+  <ColonyCouncil.QuirkDef>
+    <defName>Rimfolk_R9P_Quirk_TalksThemThrough</defName>
+    <label>talks the patient through it</label>
+    <afterThoughts>
+      <li>Rimfolk_R9P_BedsideDoc</li>
+      <li>Rimfolk_R9P_Granted_FirstAid</li>
+      <li>Rimfolk_R9P_Arc_NursedThrough</li>
+    </afterThoughts>
+    <withinDays>3</withinDays>
+    <chance>0.06</chance>
+    <days>200</days>
+    <effect>tells the patient what they are doing at every step while they tend them</effect>
+    <gained>
+      <plain>
+        <li>I've started telling people what I'm doing while I tend them. They hold still better when they know.</li>
+        <li>I talk the whole time I'm tending someone now, about the wound and about anything else.</li>
+        <li>[tribal] The healer of my people sang to the hurt while she worked. I talk instead, but it helps the same way.</li>
+        <li>[industrial] A nurse once talked me through a bad wound, and I've started doing the same for others.</li>
+      </plain>
+      <warm><li>Nobody should be frightened and in pain at the same time if I can help it.</li></warm>
+      <blunt><li>I tell them what I'm doing. They take it better.</li></blunt>
+      <cheerful><li>I chat to my patients the whole time. Most of them are too busy listening to complain.</li></cheerful>
+      <gloomy><li>It hurts less when someone's talking to you. I learned that the hard way.</li></gloomy>
+      <cold><li>A calm patient is easier to treat. Talking keeps them calm, so I talk.</li></cold>
+    </gained>
+    <faded>
+      <plain><li>I tended someone today and didn't say a word the whole time. I must have got out of the habit.</li></plain>
+      <cold><li>I no longer talk through the tending. The habit has gone.</li></cold>
+    </faded>
+  </ColonyCouncil.QuirkDef>
+
+  <ColonyCouncil.QuirkDef>
+    <defName>Rimfolk_R9P_Quirk_EyeForClothes</defName>
+    <label>notices everyone's worn clothes</label>
+    <afterThoughts>
+      <li>Rimfolk_R9P_Arc_CoatMade</li>
+    </afterThoughts>
+    <withinDays>3</withinDays>
+    <chance>0.07</chance>
+    <days>180</days>
+    <effect>notices every worn seam and thin elbow on the people around them, and says so</effect>
+    <gained>
+      <plain>
+        <li>Since I made that coat, I can't stop looking at what people are wearing and how worn it is.</li>
+        <li>I notice every frayed cuff and torn seam in the colony now. I keep wanting to mend them.</li>
+        <li>[tribal] My mother could tell whose hide was wearing thin from across the fire. I've started doing the same.</li>
+        <li>[medieval] A good tailor's eye never rests, my old master said. I see what he meant now.</li>
+      </plain>
+      <warm><li>When someone's clothes are falling apart, it bothers me. I want them warm and decent.</li></warm>
+      <blunt><li>I see worn clothes everywhere now. I say so.</li></blunt>
+      <cheerful><li>I've become the colony's clothes inspector. Nobody asked me to.</li></cheerful>
+      <gloomy><li>Half the colony is walking about in rags, and now I can't stop noticing.</li></gloomy>
+      <cold><li>Worn clothing protects less. I point it out when I see it.</li></cold>
+    </gained>
+    <faded>
+      <plain><li>Someone walked past me with a torn sleeve today and I didn't even notice until later.</li></plain>
+      <cheerful><li>I've retired as the clothes inspector. Everyone can be scruffy in peace.</li></cheerful>
+    </faded>
+  </ColonyCouncil.QuirkDef>
+
+</Defs>

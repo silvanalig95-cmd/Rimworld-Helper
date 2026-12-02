@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 9, life between the colony's people (docs/content-round-9-people.md, M1 to M4): four more moments between
+    two colonists, for what the moments had least of after round 8: building side by side (none of its own), doctoring at the
+    bedside (three), a song in the evening and the spring (one moment came with the spring). Like every social event they
+    come at a waking hour between two who are near each other, as a share of the day's draw (SocialEvents.Daily counts the
+    day's events from the colony's size, never from the defs), so they make the colony's social life more varied, not busier.
+    Their moods are in Defs/ThoughtDefs/Rimfolk_Round9_Lives_Thoughts.xml, the memories they leave in
+    Defs/SharedMemoryDefs/Rimfolk_Round9_Together_Memories.xml (given by the fifth round's own effect, R5TMemoryEffect).
+
+    Read from the map: two at the same building work (sameWork; {WORK} names it and its skill is the one learned), one at the
+    game's own tending and one in bed (the doctor's work and the patient), two at their ease outside of an evening, and two out
+    in the open on a clear spring morning. Texts tagged [tribal], [medieval], [industrial], [spacer], [lowtech] or [!lowtech]
+    are told in that age only; the untagged ones in any. Plain words; no god is named.
+  -->
+
+  <!-- ===================== M1. Raising the frame ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R9P_Soc_Frame</defName>
+    <label>raising the frame</label>
+    <tone>warm</tone>
+    <weight>1.2</weight>
+    <minOpinion>-10</minOpinion>
+    <sameWork><li>Construction</li></sameWork>
+    <texts>
+      <li>{A_nameDef} held the beam steady while {B_nameDef} fixed it in place, and then they swapped, while they were {WORK}.</li>
+      <li>While they were {WORK}, {A_nameDef} showed {B_nameDef} how to check a wall was true by sighting along it.</li>
+      <li>{A_nameDef} and {B_nameDef} were {WORK} and got into a rhythm, one lifting and the other fixing, without needing to say much.</li>
+      <li>{B_nameDef} was about to fix a beam crooked while they were {WORK}, and {A_nameDef} caught it in time and showed {B_objective} why.</li>
+      <li>[lowtech] {A_nameDef} showed {B_nameDef} how to lash two poles so the joint wouldn't slip, while they were {WORK}.</li>
+      <li>[tribal] {A_nameDef} told {B_nameDef} how {A_possessive} people raised a lodge in a single day, while they were {WORK} side by side.</li>
+      <li>[medieval] {A_nameDef} and {B_nameDef} were {WORK}, and {A_nameDef} showed {B_nameDef} the old way of setting a joint with a wooden peg.</li>
+      <li>[industrial] {A_nameDef} handed {B_nameDef} the level while they were {WORK} and showed {B_objective} how to read it properly.</li>
+      <li>[spacer] While they were {WORK}, {A_nameDef} told {B_nameDef} how buildings were printed where {A_pronoun} came from, and they agreed this was slower but more satisfying.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_R9P_Frame</thought></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>raised a frame together</note>
+  </ColonyCouncil.SocialEventDef>
+
+  <!-- ===================== M2. A word at the bedside ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R9P_Soc_Bedside</defName>
+    <label>a word at the bedside</label>
+    <tone>warm</tone>
+    <weight>1.2</weight>
+    <minOpinion>-10</minOpinion>
+    <roleA><tags>work:Doctor</tags></roleA>
+    <roleB><tags>inbed</tags></roleB>
+    <texts>
+      <li>{A_nameDef} talked to {B_nameDef} the whole time {A_pronoun} was tending {B_objective}, about anything but the wound, and {B_nameDef} hardly noticed it being done.</li>
+      <li>{A_nameDef} told {B_nameDef} exactly what {A_pronoun} was going to do before {A_pronoun} did it, and {B_nameDef} said that made it easier to bear.</li>
+      <li>{B_nameDef} asked {A_nameDef} how bad it was, and {A_nameDef} told {B_objective} the truth plainly, and how long it would take to heal.</li>
+      <li>{A_nameDef} sat on the edge of {B_nameDef}'s bed for a while after tending {B_objective}, and they talked about nothing much.</li>
+      <li>[lowtech] {A_nameDef} hummed an old tune while {A_pronoun} changed {B_nameDef}'s dressing, and {B_nameDef} joined in by the end.</li>
+      <li>[tribal] {A_nameDef} told {B_nameDef} what {A_possessive} people say to the sick to keep their spirits up, while {A_pronoun} tended {B_objective}.</li>
+      <li>[medieval] {A_nameDef} told {B_nameDef} about the worst wound {A_pronoun} had ever seen mend, while binding {B_nameDef}'s.</li>
+      <li>[industrial] {A_nameDef} explained each thing {A_pronoun} was doing as {A_pronoun} tended {B_nameDef}, the way a good nurse does.</li>
+      <li>[spacer] {A_nameDef} apologised to {B_nameDef} for the lack of proper equipment, and talked {B_objective} through it step by step.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Medicine</skill><xp>150</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_R9P_BedsideDoc</thought></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_R9P_BedsideComfort</thought></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>talked at the bedside</note>
+  </ColonyCouncil.SocialEventDef>
+
+  <!-- ===================== M3. A song by the fire ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R9P_Soc_Song</defName>
+    <label>a song by the fire</label>
+    <tone>warm</tone>
+    <weight>1.1</weight>
+    <minOpinion>0</minOpinion>
+    <roleA><tags>evening,outside,relaxing</tags></roleA>
+    <roleB><tags>outside</tags></roleB>
+    <texts>
+      <li>{A_nameDef} started singing an old song in the evening, and {B_nameDef} joined in, and they kept going until neither could remember the words.</li>
+      <li>{A_nameDef} and {B_nameDef} sat out in the evening and taught each other a song from where they grew up.</li>
+      <li>{B_nameDef} hummed something without thinking, and {A_nameDef} knew it and sang the words, and they finished it together.</li>
+      <li>{A_nameDef} and {B_nameDef} sang together out in the evening air, badly, and laughed about it afterwards.</li>
+      <li>[tribal] {A_nameDef} taught {B_nameDef} a song {A_possessive} people sing at the fire after a good day, and they sang it twice.</li>
+      <li>[medieval] {A_nameDef} sang a ballad from {A_possessive} home village, and {B_nameDef} came in on the chorus.</li>
+      <li>[industrial] {A_nameDef} and {B_nameDef} sang the songs that used to be on the radio, arguing about the words.</li>
+      <li>[spacer] {A_nameDef} sang {B_nameDef} a song from the ship, and {B_nameDef} sang one back from the world {B_pronoun} came from.</li>
+      <li>[summer] It was a warm evening, and {A_nameDef} and {B_nameDef} sat outside singing until it got dark.</li>
+      <li>[fall] {A_nameDef} and {B_nameDef} sang outside in the cool autumn evening, with their breath just starting to show.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_R9P_Song</thought></li>
+      <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R9P_Mem_Song</memory><label>the singing in the {SEASON} of {YEAR}</label></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>sang together in the evening</note>
+  </ColonyCouncil.SocialEventDef>
+
+  <!-- ===================== M4. The first warm morning ===================== -->
+
+  <ColonyCouncil.SocialEventDef>
+    <defName>Rimfolk_R9P_Soc_WarmMorning</defName>
+    <label>the first warm morning</label>
+    <tone>warm</tone>
+    <weight>1.2</weight>
+    <minOpinion>0</minOpinion>
+    <roleA><tags>spring,morning,clear,outside</tags></roleA>
+    <roleB><tags>outside</tags></roleB>
+    <texts>
+      <li>{A_nameDef} and {B_nameDef} stopped work for a moment on a clear spring morning and stood in the sun with their eyes closed.</li>
+      <li>{A_nameDef} pointed out the first green shoots to {B_nameDef}, and they talked about what they would plant this year.</li>
+      <li>{A_nameDef} and {B_nameDef} took their coats off for the first time since autumn and stood about in the spring sun, talking.</li>
+      <li>{B_nameDef} said it was the first morning that felt like spring, and {A_nameDef} agreed, and they stayed out a while longer than they needed to.</li>
+      <li>[tribal] {A_nameDef} told {B_nameDef} that {A_possessive} people mark the first warm morning by washing their faces in the cold stream.</li>
+      <li>[medieval] {A_nameDef} and {B_nameDef} watched the first swallows come back, and {A_nameDef} said that meant the frosts were over.</li>
+      <li>[industrial] {A_nameDef} and {B_nameDef} sat on a crate in the sun on the first warm morning, and agreed the winter had been too long.</li>
+      <li>[spacer] {A_nameDef} told {B_nameDef} that {A_pronoun} would never get used to the seasons changing, and that spring was the best part.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>AAndB</target><thought>Rimfolk_R9P_WarmMorning</thought></li>
+      <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R9P_Mem_WarmMorning</memory><label>the first warm morning of {YEAR}</label></li>
+    </effects>
+    <changeTie>Friends</changeTie>
+    <change>2</change>
+    <note>stood in the first spring sun together</note>
+  </ColonyCouncil.SocialEventDef>
+
+</Defs>

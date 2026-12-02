@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The moods of content round 9, the people (docs/content-round-9-people.md): the ends of its personal stories
+    (Defs/ArcDefs/Rimfolk_Round9_Lives_Arcs.xml), its wishes granted (Defs/WishDefs/Rimfolk_Round9_Lives_Wishes.xml), what its
+    moments between the colony's people leave (Defs/SocialEventDefs/Rimfolk_Round9_Together_SocialEvents.xml), its three
+    encounters (Defs/EncounterDefs/Rimfolk_Round9_Away_Encounters.xml) and the hands lent for a neighbour's orchard
+    (Defs/MissionDefs/Rimfolk_Round9_Away_Missions.xml). Modest, as every story's, wish's and moment's are; the ones about
+    someone are opinions of them too, and the moments give something small instead of mood (RewardInstead), as the other new
+    moments do. Several are what a quirk of the round is picked up after (Defs/QuirkDefs/Rimfolk_Round9_Together_Quirks.xml)
+    or what sparks one of its life goals. Plain words.
+  -->
+
+  <!-- ===================== Personal stories ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Arc_CoatMade</defName>
+    <durationDays>10</durationDays>
+    <stages><li><label>made them a coat</label><description>I made a warm coat for someone who had nothing for the cold, and they wear it.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R9P_Arc_CoatGiven</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>made me a coat</label><description>They made me a coat for the winter, to my measure. I'm warm because of them.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>12</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Arc_NursedThrough</defName>
+    <durationDays>10</durationDays>
+    <stages><li><label>saw them through it</label><description>Someone I care about was ill, and I tended them until they were well again.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R9P_Arc_NursedMe</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>nursed me through</label><description>They tended me through the whole illness, night after night, and walked with me when I could get up.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>15</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Arc_PieceShown</defName>
+    <durationDays>12</durationDays>
+    <stages><li><label>my piece in the hall</label><description>I made something for the room where everyone eats, and everyone came to look at it.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Arc_BookRead</defName>
+    <durationDays>10</durationDays>
+    <stages><li><label>read from my book</label><description>I kept a record of the land for a whole season and read some of it out at supper. People listened.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== Wishes granted ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Granted_Bout</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>a good bout</label><description>I had a bout in the evening with someone better than me, and learned something from it.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Granted_FirstAid</defName>
+    <durationDays>5</durationDays>
+    <stages><li><label>I can bind a wound</label><description>I was shown how to clean and bind a wound. Next time someone is hurt I can help.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Granted_HerdIn</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>the herd safe in</label><description>The animals were brought in before dark while something was hunting near the colony.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Granted_HotMeal</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>took a hot meal out</label><description>I took a hot meal out to everyone working in the fields at midday. They were glad of it.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Granted_Ruins</defName>
+    <durationDays>4</durationDays>
+    <stages><li><label>looked round the ruins</label><description>I walked out to the old ruins on our land and looked round them. I have a better idea now of who was here before us.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Intellectual</skill><xp>350</xp><felt>3</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <!-- ===================== Moments between the colony's people ===================== -->
+
+  <ThoughtDef>
+    <defName>Rimfolk_R9P_Frame</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>raised the frame together</label><description>We built side by side, one holding while the other fixed it, and it went up straight.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R9P_BedsideDoc</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>talked them through it</label><description>I talked to them the whole time I was tending them, and they stayed calm.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><felt>2</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R9P_BedsideComfort</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>a word at my bedside</label><description>They talked to me while they tended me, and it took my mind off it.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>5</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><felt>2</felt><comfort>0.06</comfort></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R9P_Song</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>a song by the fire</label><description>We sang together by the fire in the evening until neither of us could remember any more words.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><felt>2</felt><joy>0.06</joy></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_R9P_WarmMorning</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>the first warm morning</label><description>We stood out in the sun together on the first warm morning of spring and talked about the year ahead.</description><baseMoodEffect>0</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><felt>2</felt><comfort>0.04</comfort></li></modExtensions>
+  </ThoughtDef>
+
+  <!-- ===================== The encounters ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Enc_Glare</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>eyes against the glare</label><description>A visitor showed me how their people keep the glare of the snow out of their eyes. I want to make a pair.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Enc_Splint</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>a splint that holds</label><description>A visitor saw I was hurt and showed me how their people bind an injury so it holds on the road.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R9P_Enc_Reeds</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>reeds for a roof</label><description>A visitor showed me how their people cut reeds by the water and lay them on a roof so the rain runs off.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== Hands lent ===================== -->
+
+  <ThoughtDef>
+    <defName>Rimfolk_R9P_Mission_Pruned</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>pruned their trees</label><description>A day and a half in another people's orchard in the cold, cutting back the trees while they sleep. They fed us well.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><joy>0.08</joy><felt>3</felt><feelings><li>Fellowship</li></feelings></li></modExtensions>
+  </ThoughtDef>
+
+</Defs>

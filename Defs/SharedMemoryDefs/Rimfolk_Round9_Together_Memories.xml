@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What the ninth round's moments and stories leave between two of the colony's people (docs/content-round-9-people.md, R1
+    to R3): the song by the fire and the first warm morning, given by their social events
+    (Defs/SocialEventDefs/Rimfolk_Round9_Together_SocialEvents.xml, R5TMemoryEffect) to the two who were there, and the coat
+    for the winter, given by the end of its story (Defs/ArcDefs/Rimfolk_Round9_Lives_Arcs.xml) to the tailor and the one it
+    was made for. Talked over in Defs/FlavorPoolDefs/Rimfolk_Round9_Together_Talk_Memories.xml. {LABEL} says when it was: "the
+    singing in the autumn of 5503", "the first warm morning of 5504", "the coat in the autumn of 5503".
+  -->
+
+  <ColonyCouncil.SharedMemoryDef>
+    <defName>Rimfolk_R9P_Mem_Song</defName>
+    <label>the song by the fire</label>
+    <text>joined in {LABEL} together</text>
+    <weight>0.9</weight>
+    <fadeDays>120</fadeDays>
+    <valence>1</valence>
+  </ColonyCouncil.SharedMemoryDef>
+
+  <ColonyCouncil.SharedMemoryDef>
+    <defName>Rimfolk_R9P_Mem_WarmMorning</defName>
+    <label>the first warm morning</label>
+    <text>stood out in the sun together on {LABEL}</text>
+    <weight>0.9</weight>
+    <fadeDays>120</fadeDays>
+    <valence>1</valence>
+  </ColonyCouncil.SharedMemoryDef>
+
+  <ColonyCouncil.SharedMemoryDef>
+    <defName>Rimfolk_R9P_Mem_Coat</defName>
+    <label>the coat</label>
+    <text>{A} made {B} {LABEL}</text>
+    <weight>1</weight>
+    <fadeDays>180</fadeDays>
+    <valence>1</valence>
+  </ColonyCouncil.SharedMemoryDef>
+
+</Defs>

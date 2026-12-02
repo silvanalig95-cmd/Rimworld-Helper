@@ -240,7 +240,10 @@ public static class ImmersionTests
         "Rimfolk_Pool_GodFeast_Say", "Rimfolk_Pool_GodBeast_Say",
         // The quirks of content round 8 over the head (Arcs/Round8Lives.cs): a word over a fresh kill, a mark left at the
         // rock face, the morning's word on the weather.
-        "Rimfolk_Pool_R8L_Kill", "Rimfolk_Pool_R8L_Rock", "Rimfolk_Pool_R8L_Sky"
+        "Rimfolk_Pool_R8L_Kill", "Rimfolk_Pool_R8L_Rock", "Rimfolk_Pool_R8L_Sky",
+        // The quirks of content round 9 over the head (Arcs/Round9People.cs): a word to the wall while building, a word to the
+        // patient while tending, a word about someone's worn clothes nearby.
+        "Rimfolk_Pool_R9P_Wall", "Rimfolk_Pool_R9P_Tend", "Rimfolk_Pool_R9P_Clothes"
     };
 
     /// <summary>Spoken pools said so rarely (a record broken, a lightning rod struck) that a handful of lines is enough.</summary>

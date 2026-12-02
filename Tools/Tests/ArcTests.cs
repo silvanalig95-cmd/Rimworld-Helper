@@ -167,7 +167,11 @@ public static class ArcTests
         "letpass", "lapsed",
         // The ages a line may be written for (Flavor.AddEraTags, every story line's tags), as content round 8's stories carry
         // them (Arcs/Round8Lives.cs), and its sparring partners' bout that landed for real.
-        "tribal", "medieval", "industrial", "spacer", "lowtech", "blow"
+        "tribal", "medieval", "industrial", "spacer", "lowtech", "blow",
+        // Content round 9's stories (Arcs/Round9People.cs): the season they are told in (Flavor's own season tags), the coat
+        // made but never worn, the piece for the hall set down and standing there, and the living land's character of the
+        // season for the year in a book.
+        "spring", "fall", "made", "placed", "installed", "wetseason", "dryseason", "warmseason", "coldseason", "snowyseason", "snowless"
     };
 
     private static readonly Regex LowerStart = new Regex(@"(^(\[[^\]]*\]\s*)?|[.!?]\s+)\{[A-Z]+_(pronoun|possessive|objective|definite|indefinite)\}");

@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Talking over what the ninth round's moments and stories leave between two of the colony's people
+    (Defs/SharedMemoryDefs/Rimfolk_Round9_Together_Memories.xml): per memory, the opening, the reply and the close, in every
+    voice. {LABEL} is what it was: "the singing in the autumn of 5503", "the first warm morning of 5504", "the coat in the
+    autumn of 5503". [first]: the first time it comes up. Plain words, one sentence each, said aloud.
+  -->
+
+  <!-- ===================== The singing ===================== -->
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R9P_TL_Song_Open</defName>
+    <memory>Rimfolk_R9P_Mem_Song</memory>
+    <turn>Open</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Do you remember {LABEL}, {OTHER}?</li>
+        <li>I've had that song in my head since {LABEL}.</li>
+        <li>I caught myself humming it again, the one from {LABEL}.</li>
+        <li>[first] I never told you how much I liked {LABEL}.</li>
+        <li>[evening] Evenings like this make me think of {LABEL}.</li>
+        <li>[winter] I could do with an evening like {LABEL} right now.</li>
+        <li>[lowtech] I taught the song from {LABEL} to one of the children.</li>
+        <li>[!lowtech] I tried to write down the words from {LABEL}.</li>
+      </plain>
+      <warm>
+        <li>That was a good evening, {LABEL}.</li>
+        <li>I liked singing with you on {LABEL}.</li>
+      </warm>
+      <blunt>
+        <li>We were loud on {LABEL}.</li>
+        <li>Good song, {LABEL}.</li>
+      </blunt>
+      <cheerful>
+        <li>We should do {LABEL} again, only louder.</li>
+        <li>Someone told me they heard us all the way from the fields on {LABEL}.</li>
+      </cheerful>
+      <gloomy>
+        <li>I don't sing much any more, but I did on {LABEL}.</li>
+        <li>I forgot every second line on {LABEL}.</li>
+      </gloomy>
+      <cold>
+        <li>That was a pleasant evening, {LABEL}.</li>
+        <li>You were slightly flat on {LABEL}.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R9P_TL_Song_Reply</defName>
+    <memory>Rimfolk_R9P_Mem_Song</memory>
+    <turn>Reply</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>I remember, we couldn't stop laughing by the end.</li>
+        <li>I still don't know the last verse.</li>
+        <li>You had a better voice than I expected.</li>
+        <li>[first] I liked it too, I'd sing it again.</li>
+        <li>I've been humming it ever since.</li>
+        <li>That song reminds me of home.</li>
+      </plain>
+      <warm>
+        <li>It was one of the best evenings I've had here.</li>
+        <li>Any time you want to sing, come and find me.</li>
+      </warm>
+      <blunt>
+        <li>We were bad, but it was fun.</li>
+        <li>Good evening.</li>
+      </blunt>
+      <cheerful>
+        <li>You only forgot the words three times.</li>
+        <li>Next time I'm choosing the song.</li>
+      </cheerful>
+      <gloomy>
+        <li>It made me miss the people I used to sing it with.</li>
+        <li>I sang the wrong words the whole way through.</li>
+      </gloomy>
+      <cold>
+        <li>It passed the evening well.</li>
+        <li>We should practise if we're going to do it again.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R9P_TL_Song_Close</defName>
+    <memory>Rimfolk_R9P_Mem_Song</memory>
+    <turn>Close</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Let's sing again some evening.</li>
+        <li>I'll teach you the last verse properly.</li>
+        <li>Well, back to it before I start singing now.</li>
+        <li>Bring that voice to the fire tonight.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <!-- ===================== The first warm morning ===================== -->
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R9P_TL_WarmMorning_Open</defName>
+    <memory>Rimfolk_R9P_Mem_WarmMorning</memory>
+    <turn>Open</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Do you remember {LABEL}, {OTHER}?</li>
+        <li>I was thinking about {LABEL} the other day.</li>
+        <li>The sun was lovely on {LABEL}.</li>
+        <li>[first] I never said how good it was to stand out with you on {LABEL}.</li>
+        <li>[winter] I keep thinking about {LABEL} in all this cold.</li>
+        <li>[spring] It feels like {LABEL} all over again today.</li>
+        <li>[lowtech] We'd barely got the seed in when {LABEL} came round.</li>
+        <li>[!lowtech] I put the heaters away the day after {LABEL}.</li>
+      </plain>
+      <warm>
+        <li>That was a good morning, {LABEL}.</li>
+        <li>I liked standing in the sun with you on {LABEL}.</li>
+      </warm>
+      <blunt>
+        <li>Warm, {LABEL}.</li>
+        <li>Good morning, {LABEL}.</li>
+      </blunt>
+      <cheerful>
+        <li>I took my coat off on {LABEL} and nearly danced.</li>
+        <li>I still say {LABEL} was the best morning of the year.</li>
+      </cheerful>
+      <gloomy>
+        <li>The cold came back soon after {LABEL}.</li>
+        <li>I thought the winter would never end before {LABEL}.</li>
+      </gloomy>
+      <cold>
+        <li>That was a pleasant morning, {LABEL}.</li>
+        <li>The work went quicker after {LABEL}.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R9P_TL_WarmMorning_Reply</defName>
+    <memory>Rimfolk_R9P_Mem_WarmMorning</memory>
+    <turn>Reply</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>I remember, we stood there with our eyes shut like a pair of cats.</li>
+        <li>I could have stayed out there all day.</li>
+        <li>That was when I knew the winter was over.</li>
+        <li>[first] It was good to have someone to share it with.</li>
+        <li>I still think about the smell of the ground that morning.</li>
+        <li>We were late back to work, I remember that.</li>
+      </plain>
+      <warm>
+        <li>It was a lovely morning, and good company.</li>
+        <li>I was glad it was you out there with me.</li>
+      </warm>
+      <blunt>
+        <li>Warm at last.</li>
+        <li>Good morning, that.</li>
+      </blunt>
+      <cheerful>
+        <li>And you said it was too warm by noon.</li>
+        <li>I've been waiting for the next one ever since.</li>
+      </cheerful>
+      <gloomy>
+        <li>It didn't last, but it was nice while it did.</li>
+        <li>I got sunburned, I'll have you know.</li>
+      </gloomy>
+      <cold>
+        <li>It was a welcome change in the weather.</li>
+        <li>The planting could finally start after that.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R9P_TL_WarmMorning_Close</defName>
+    <memory>Rimfolk_R9P_Mem_WarmMorning</memory>
+    <turn>Close</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Here's to the next warm morning.</li>
+        <li>Come and stand in the sun with me again sometime.</li>
+        <li>Well, the fields won't wait for the weather.</li>
+        <li>Spring will come round again, it always does.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <!-- ===================== The coat ===================== -->
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R9P_TL_Coat_Open</defName>
+    <memory>Rimfolk_R9P_Mem_Coat</memory>
+    <turn>Open</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Do you remember {LABEL}, {OTHER}?</li>
+        <li>I was thinking about {LABEL} this morning.</li>
+        <li>I still have all the scraps left over from {LABEL}.</li>
+        <li>[first] I never properly thanked you for {LABEL}.</li>
+        <li>[winter] I'm glad of {LABEL} on a day like this.</li>
+        <li>[winter] Cold again, and I'm thinking of {LABEL}.</li>
+        <li>[lowtech] My fingers were sore for a week after {LABEL}.</li>
+        <li>[!lowtech] I kept the pattern from {LABEL}, in case.</li>
+      </plain>
+      <warm>
+        <li>It meant a lot to me, {LABEL}.</li>
+        <li>I think of you every time I remember {LABEL}.</li>
+      </warm>
+      <blunt>
+        <li>Good work, {LABEL}.</li>
+        <li>Still warm, {LABEL}.</li>
+      </blunt>
+      <cheerful>
+        <li>Everyone's jealous of {LABEL}, you know.</li>
+        <li>I'd like another one like {LABEL}, in blue.</li>
+      </cheerful>
+      <gloomy>
+        <li>I'd have frozen last winter without {LABEL}.</li>
+        <li>I thought I'd never finish it, {LABEL}.</li>
+      </gloomy>
+      <cold>
+        <li>That was useful work, {LABEL}.</li>
+        <li>The seams of {LABEL} have held up well.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R9P_TL_Coat_Reply</defName>
+    <memory>Rimfolk_R9P_Mem_Coat</memory>
+    <turn>Reply</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>I still wear it every cold day.</li>
+        <li>It fits better than anything I've owned.</li>
+        <li>You measured me three times, I remember that.</li>
+        <li>[first] You don't need to thank me, I liked making it.</li>
+        <li>It's held up well, hasn't it?</li>
+        <li>I'll mend it for you if it ever tears.</li>
+      </plain>
+      <warm>
+        <li>I'm glad it keeps you warm.</li>
+        <li>I'd make you another tomorrow if you asked.</li>
+      </warm>
+      <blunt>
+        <li>It's a good coat.</li>
+        <li>Keeps the cold out.</li>
+      </blunt>
+      <cheerful>
+        <li>You stood in it like you'd won a prize.</li>
+        <li>I knew the extra collar was a good idea.</li>
+      </cheerful>
+      <gloomy>
+        <li>I was afraid it wouldn't be done before the snow.</li>
+        <li>I still see the crooked seam on the left sleeve.</li>
+      </gloomy>
+      <cold>
+        <li>It was well worth the cloth.</li>
+        <li>Keep it dry and it will last years.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+  <ColonyCouncil.TalkLinesDef>
+    <defName>Rimfolk_R9P_TL_Coat_Close</defName>
+    <memory>Rimfolk_R9P_Mem_Coat</memory>
+    <turn>Close</turn>
+    <outcomes><li>Reminisce</li></outcomes>
+    <lines>
+      <plain>
+        <li>Wrap up warm out there.</li>
+        <li>Bring it to me if it needs mending.</li>
+        <li>Well, back to the bench for me.</li>
+        <li>Stay warm, then.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.TalkLinesDef>
+
+</Defs>
