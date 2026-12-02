@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.378.0</version>
+        <date>2 December 2026</date>
+        <title>Content round 11, reviewed</title>
+        <points>
+          <li>The stores' clear-out now burns only clothes worn under half their strength, never the good clothes in the stores.</li>
+          <li>Wooden walls the wet gets into now show up for repair, so the mending party and the builders find them.</li>
+          <li>A bed of healing herbs is planted inside its own field, and the message names the plant.</li>
+          <li>A carcass dragged out past the fields stays out there, and that event never picks a Pokémon or a sacred animal.</li>
+          <li>Boatmen camp by the water and berry-pickers by the bushes, and charcoal-burners fell no trees for two days once the colony sells them logs.</li>
+          <li>A fence round a field has a gate toward the colony, a butcher spot moved out of the kitchen keeps its orders, and a new store goes only in a storeroom or a workshop.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.377.0</version>
         <date>2 December 2026</date>
         <title>Content round 11: the people</title>

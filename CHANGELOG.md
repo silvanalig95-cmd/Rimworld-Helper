@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Content round 11, reviewed
+
+*2 December 2026, version 0.378.0*
+
+- The stores' clear-out now burns only clothes worn under half their strength, never the good clothes in the stores.
+- Wooden walls the wet gets into now show up for repair, so the mending party and the builders find them.
+- A bed of healing herbs is planted inside its own field, and the message names the plant.
+- A carcass dragged out past the fields stays out there, and that event never picks a Pokémon or a sacred animal.
+- Boatmen camp by the water and berry-pickers by the bushes, and charcoal-burners fell no trees for two days once the colony sells them logs.
+- A fence round a field has a gate toward the colony, a butcher spot moved out of the kitchen keeps its orders, and a new store goes only in a storeroom or a workshop.
+
 ## Content round 11: the people
 
 *2 December 2026, version 0.377.0*

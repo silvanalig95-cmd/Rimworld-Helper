@@ -1050,6 +1050,22 @@ most sense." So, in this order, three builds at a time:
   (R11W), and its people with rewards in the game rather than moods (R11P); a review of
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11); second reviews of the council's
   questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2). Each is merged and released on its own.
+- **Done (2 December 2026, 0.378.0; round 11): a review of round 11's world and council parts**, in a worktree,
+  merged; `docs/review-round-11.md`, `Happenings/ReviewRound11Math.cs`, `Rimfolk_ReviewRound11.xml`. Fixed: E7's
+  clear-out set `bill.hpRange` (counts products only) and would burn any clothes (now the ingredient filter's
+  `AllowedHitPointsPercents`); E4's rot lowered hit points without telling the repair list
+  (`listerBuildingsRepairable.Notify_BuildingTookDamage`); E3's herb bed refused by the planting frame in its own field
+  (`DilemmaEffect_Plant.Ground` accepts a zone set to that plant; the message names it, `CC_RR11_Planted_*`); E1's
+  dragged carcass hauled back (now stays forbidden, never in a zone; never a Pokémon or a sacred animal,
+  `WildLife.KindOk`); K2's boatmen pitch by the nearest bank (283 of 701 sites near enough before); K5's burners fell
+  nothing the day the logs came and the next (`logsSold@day`); E7's new store only in a storeroom, workshop or a room
+  of no other use; C9's field fence has a gate toward the colony; C7's butcher spot re-marked at once with its bills
+  cloned; C4 and C8 gifts never the faith's relic or a persona weapon; E8's spare checked with `EquipmentUtility.CanEquip`;
+  C1 by `R8E.TreesAllowed` and never a plant the game won't auto-cut; K1's mowers leave `allowAutoCut` false plants.
+  Berry-pickers pitch by the bushes; E1's butcher bill keeps the recipe's fresh and rotten filters. Flagged, not
+  changed: older bills built the same way may drop the recipe's fresh filter (round 2's burning, round 3's meat,
+  Variety3's crafting and cooking). Shared: `PlayOut/OnMapThings.cs` (`Ground`), `OnMapTimed.cs` (`EndPlanting`'s
+  message), `Round11CouncilTests` one assertion. Not tried in the game: all of it. Tests: ReviewRound11Tests.
 - **Done (2 December 2026, 0.377.0; round 11): content round 11, the people**, in a worktree, merged;
   `docs/content-round-11-people.md`; code `Arcs/Round11People.cs`, `Round11PeopleMath.cs`. Rewards in the game, the
   memories practice instead of mood (`RewardInstead`, 300 to 400 xp; two give +2 for three days). Four stories: the
