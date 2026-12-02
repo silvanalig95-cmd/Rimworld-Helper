@@ -30,10 +30,13 @@ namespace ColonyCouncil
 
         public static ThingDef Honey => R9WWorld.First(Honeys);
 
-        /// <summary>A wild grass: a plant that is no tree, yields nothing to harvest and is eaten by grazers, sown by nobody.</summary>
+        /// <summary>
+        /// A wild grass: a plant that is no tree, yields nothing to harvest and is eaten by grazers, sown by nobody; never one the
+        /// game itself won't cut (the anima grass round its tree, the moss of a Gauranlen tree: review of round 11).
+        /// </summary>
         public static bool WildGrass(Plant p) =>
             p != null && !p.sown && p.def.plant != null && !p.def.plant.IsTree && p.def.plant.harvestedThingDef == null && p.def.ingestible != null
-            && !p.def.plant.Sowable;
+            && !p.def.plant.Sowable && p.def.plant.allowAutoCut;
 
         /// <summary>A wild berry bush: a plant sown by nobody whose harvest is berries (the game's, a mod's).</summary>
         public static bool BerryBush(Plant p)
@@ -56,7 +59,7 @@ namespace ColonyCouncil
             return n;
         }
 
-        /// <summary>On a map with water on it: any water cell outside the colony's home area, near the map's middle or not.</summary>
+        /// <summary>On a map with water near the colony: a bank within the wild's reach of its middle (WildLife.Water), today's look.</summary>
         public static bool Water(Map map) => map != null && WildLife.Water(map, GenLocalDate.Year(map) * WeatherMath.YearDays + GenLocalDate.DayOfYear(map)).IsValid;
 
         /// <summary>A grown wild tree near their fire and clear of the colony (nobody's, not marked for anything), or null.</summary>
@@ -69,6 +72,47 @@ namespace ColonyCouncil
                             && map.designationManager.DesignationOn(t) == null && c.ClearOfColony(t.Position))
                 .RandomElementWithFallback();
         }
+
+        /// <summary>
+        /// Where a camp that lives by something on the land pitches (review of round 11): open ground clear of the colony near the
+        /// nearest of <paramref name="cells"/> out past the colony's ground and seen, else where camps usually go.
+        /// </summary>
+        public static IntVec3 SiteBy(Map map, IntVec3 usual, bool shade, IEnumerable<IntVec3> cells, float min, float max)
+        {
+            if (map == null || cells == null) return usual;
+            var mid = CampSite.ColonyCenter(map);
+            if (!mid.IsValid) mid = map.Center;
+            var home = map.areaManager.Home;
+            var best = IntVec3.Invalid;
+            int bestD = int.MaxValue;
+            foreach (var c in cells)
+            {
+                if (!c.InBounds(map) || c.Fogged(map) || home != null && home[c] || c.InHorDistOf(mid, CampSite.MinFromColony - 3)) continue;
+                int d = c.DistanceToSquared(mid);
+                if (d >= bestD) continue;
+                bestD = d;
+                best = c;
+            }
+            if (!best.IsValid) return usual;
+            var site = CampLand.TryFindNear(map, best, min, max, shade);
+            return site.IsValid ? site : usual;
+        }
+
+        /// <summary>Water with dry standing ground beside it, a bank a boat is drawn up on: every other cell of the map looked at.</summary>
+        public static IEnumerable<IntVec3> Banks(Map map)
+        {
+            for (int x = 2; x < map.Size.x - 2; x += 2)
+                for (int z = 2; z < map.Size.z - 2; z += 2)
+                {
+                    var c = new IntVec3(x, 0, z);
+                    if (!(c.GetTerrain(map) is TerrainDef t) || !t.IsWater) continue;
+                    if (GenAdj.CardinalDirections.Any(d => (c + d).InBounds(map) && (c + d).Standable(map) && (c + d).GetTerrain(map)?.IsWater != true)) yield return c;
+                }
+        }
+
+        /// <summary>Where the land's wild berry bushes stand, outside any of the colony's zones.</summary>
+        public static IEnumerable<IntVec3> Bushes(Map map) =>
+            map.listerThings.ThingsInGroup(ThingRequestGroup.Plant).OfType<Plant>().Where(p => BerryBush(p) && map.zoneManager.ZoneAt(p.Position) == null).Select(p => p.Position);
 
         /// <summary>One of theirs at work on their own job's spot (standing on its cell, the job begun).</summary>
         public static bool AtWork(Pawn p, string job) =>
@@ -214,6 +258,12 @@ namespace ColonyCouncil
             return R11WMath.BoatmenFit(l.Contains("river") || l.Contains("lake") || l.Contains("coast"), R11WCamps.Water(map), map.mapTemperature.OutdoorTemp);
         }
 
+        /// <summary>
+        /// By the water: their boat is drawn up on the bank (review of round 11: pitched where camps usually go, on the player's
+        /// river map six sites in ten lay beyond the reach their mending looks for water in, and the boat was never seen to).
+        /// </summary>
+        public override IntVec3 SiteFor(Map map, IntVec3 usual, bool shade) => R11WCamps.SiteBy(map, usual, shade, R11WCamps.Banks(map), 5f, 18f);
+
         public override Job DayJob(Camp c, Pawn p)
         {
             var map = c.map;
@@ -294,6 +344,9 @@ namespace ColonyCouncil
         public override bool FitsMap(Map map) =>
             map != null && R11WMath.BerryFit(R11WWorld.Temp(map), R11WCamps.Count(map, R11WCamps.BerryBush, R11WMath.BerryBushes));
 
+        /// <summary>By the wild bushes they come for, so their day's gathering reaches them (review of round 11).</summary>
+        public override IntVec3 SiteFor(Map map, IntVec3 usual, bool shade) => R11WCamps.SiteBy(map, usual, shade, R11WCamps.Bushes(map), 4f, 16f);
+
         public override void Hourly(Camp c, int hour)
         {
             var map = c.map;
@@ -334,11 +387,28 @@ namespace ColonyCouncil
             return CampRound2.Work(Job, at, new LocalTargetInfo(c.FireCell));
         }
 
-        /// <summary>Each hour, smoke and an ember or two from the clamp being tended.</summary>
+        /// <summary>The ask that carries the colony's logs to their fire (its key in the def; asked once a stay, so its mark has no day).</summary>
+        public const string LogsAsk = "logs";
+
+        /// <summary>The day the logs were carried, kept among the camp's own marks the first hour after ("logsSold@123").</summary>
+        public const string LogsSold = "logsSold";
+
+        /// <summary>
+        /// Each hour, smoke and an ember or two from the clamp being tended; and with the colony's logs at their fire, none of the
+        /// land's trees felled for the clamp that day or the next, as the ask says (review of round 11: they felled as before).
+        /// </summary>
         public override void Hourly(Camp c, int hour)
         {
             var map = c.map;
             if (map == null) return;
+            var marks = c.asksMade;
+            if (marks != null)
+            {
+                int today = GenDate.DaysPassed;
+                if (marks.Contains(LogsAsk) && RR11Math.LastAsked(marks, LogsSold) < 0) marks.Add(LogsSold + "@" + today);
+                int sold = Math.Max(RR11Math.LastAsked(marks, LogsAsk), RR11Math.LastAsked(marks, LogsSold));
+                if (RR11Math.FellingSpared(sold, today)) c.chopsToday = Mathf.Min(c.chopsToday, c.dayChops);
+            }
             foreach (var p in CampRound3.Up(c).Where(x => R11WCamps.AtWork(x, Job))) Clamp(map, p.Position);
         }
 

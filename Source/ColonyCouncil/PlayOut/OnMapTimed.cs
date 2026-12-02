@@ -782,7 +782,12 @@ namespace ColonyCouncil
                 News.Post(k.text, new LookTargets(planted), NewsKind.Colony, MessageTypeDefOf.PositiveEvent, Importance.Notable);
                 return;
             }
-            string text = k.done == 1 ? "CC_Saplings_One".Translate().Resolve() : "CC_Saplings_Many".Translate(k.done).Resolve();
+            // Saplings for trees; a bed of herbs or a patch of crops by its own name (review of round 11).
+            var planting = DefDatabase<ThingDef>.GetNamedSilentFail(k.where ?? "");
+            bool tree = planting?.plant == null || planting.plant.IsTree;
+            string key = RR11Math.PlantedKey(tree, k.done);
+            string text = tree ? (k.done == 1 ? key.Translate().Resolve() : key.Translate(k.done).Resolve())
+                : key.Translate(k.done.Named("N"), (k.done == 1 ? planting.label : Find.ActiveLanguageWorker.Pluralize(planting.label, k.done)).Named("PLANT")).Resolve();
             Tell.Message(NewsKind.Colony, Importance.Notable, k.map, text, new LookTargets(planted), MessageTypeDefOf.NeutralEvent);
         }
 
