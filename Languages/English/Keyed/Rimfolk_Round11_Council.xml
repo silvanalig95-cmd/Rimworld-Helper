@@ -48,6 +48,8 @@
   <CC_R11C_Impact_ButcherMove>the {TABLE} marked to be moved out of the kitchen by the builders</CC_R11C_Impact_ButcherMove>
   <CC_R11C_Impact_ButcherMoveBrief>the butchering moved out of the kitchen</CC_R11C_Impact_ButcherMoveBrief>
   <CC_R11C_ButcherMoving>The {TABLE} is marked to be moved out of the kitchen.</CC_R11C_ButcherMoving>
+  <CC_R11C_Impact_ButcherSpot>the {TABLE} marked anew out of the kitchen, with the butcher's orders, and the old one taken up</CC_R11C_Impact_ButcherSpot>
+  <CC_R11C_ButcherSpotMoved>The {TABLE} is marked anew out of the kitchen, with the butcher's orders.</CC_R11C_ButcherSpotMoved>
 
   <!-- ===================== Council: the spare arms ===================== -->
   <CC_R11C_NoNeighbours>No people at peace with the colony has a town to send to.</CC_R11C_NoNeighbours>
@@ -61,6 +63,8 @@
   <CC_R11C_Impact_Fence>a fence {N} cells long marked round the field, for the builders; people step over it, the animals can't</CC_R11C_Impact_Fence>
   <CC_R11C_Impact_FenceBrief>a fence round the field</CC_R11C_Impact_FenceBrief>
   <CC_R11C_FenceMarked>A fence {N} cells long is marked round the field.</CC_R11C_FenceMarked>
+  <CC_R11C_Impact_FenceGate>a fence {N} cells long, with a gate on the side toward the colony, marked round the field for the builders; people step over it, the animals can't</CC_R11C_Impact_FenceGate>
+  <CC_R11C_FenceGateMarked>A fence {N} cells long, with a gate on the side toward the colony, is marked round the field.</CC_R11C_FenceGateMarked>
 
   <!-- ===================== Council: sent for it ===================== -->
   <CC_R11C_NoFavour>{FACTION} do not think well enough of the colony to be asked a favour.</CC_R11C_NoFavour>

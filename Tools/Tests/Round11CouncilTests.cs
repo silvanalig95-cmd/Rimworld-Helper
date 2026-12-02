@@ -157,7 +157,7 @@ public static class Round11CouncilTests
         C(Regex.Matches(events + council, @"FleckMaker\.").Count == Regex.Matches(events + council, @"== 0\)\s*FleckMaker\.").Count, "every one of the game's effects comes only when Quiet Wonders' showed nothing");
         C(events.Contains("R11CMath.RotLoss(") && events.Contains("MapMeshDirty"), "the rot takes a share of the walls' strength by the rule, shown on the map");
         C(events.Contains("GenGuest.PrisonerRelease(x)") && events.Contains("Loot.Make("), "the prisoner let go the game's way, their band's goods of the colony's age");
-        C(events.Contains("\"ButcherCorpseFlesh\"") && events.Contains("\"BurnApparel\"") && events.Contains("bill.hpRange") && events.Contains("JobDefOf.Equip"),
+        C(events.Contains("\"ButcherCorpseFlesh\"") && events.Contains("\"BurnApparel\"") && events.Contains("ingredientFilter.AllowedHitPointsPercents") && events.Contains("JobDefOf.Equip"),
             "the butchering, the clear-out and the new weapon are the game's own bills, the spare the game's own equipping");
         C(events.Contains("IsMedicine == true") && events.Contains("\"Plant_Healroot\""), "any mod's wild healing herb, the game's healroot first for the bed at home");
 

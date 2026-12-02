@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The review of content round 11 (docs/review-round-11.md): the hand planting's message when what went in was no tree
+       (a bed of healing herbs, a patch of a crop), by the plant's own name. Plain words: messages. -->
+  <CC_RR11_Planted_One>The {PLANT} is in the ground.</CC_RR11_Planted_One>
+  <CC_RR11_Planted_Many>{N} {PLANT} are in the ground.</CC_RR11_Planted_Many>
+
+</LanguageData>

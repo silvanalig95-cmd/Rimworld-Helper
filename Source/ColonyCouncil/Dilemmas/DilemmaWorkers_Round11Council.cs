@@ -85,10 +85,10 @@ namespace ColonyCouncil
             return cells.Count == 0 ? float.NaN : cells.Average(c => map.fertilityGrid.FertilityAt(c));
         }
 
-        /// <summary>Open ground a new field can go on: seen, under the sky, no zone, nothing built or lying there, no grown tree, never water.</summary>
         /// <summary>
-        /// Open ground a new field can go on: seen, under the sky, no zone, nothing built or lying there, never water; a grown
-        /// tree only with <paramref name="trees"/> (wild ground under trees, which the growers clear before they sow).
+        /// Open ground a new field can go on: seen, under the sky, no zone, nothing built or lying there, never water, never a
+        /// plant the game won't cut (an anima tree, a Gauranlen tree and their grass); a grown tree only with
+        /// <paramref name="trees"/> (wild ground under trees, which the growers clear before they sow).
         /// </summary>
         public static bool OpenGround(Map map, IntVec3 c, bool trees = false)
         {
@@ -96,11 +96,16 @@ namespace ColonyCouncil
             var t = c.GetTerrain(map);
             if (t == null || t.IsWater || !c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null) return false;
             if (map.blueprintGrid.InnerArray[map.cellIndices.CellToIndex(c)] != null) return false;
-            if (c.GetPlant(map) is Plant p && (!trees && p.def.plant.IsTree && p.Growth >= 0.5f || p.sown)) return false;
+            if (c.GetPlant(map) is Plant p && (!trees && p.def.plant.IsTree && p.Growth >= 0.5f || p.sown || !p.def.plant.allowAutoCut)) return false;
             return map.fertilityGrid.FertilityAt(c) > 0.5f;
         }
 
-        private static bool Rich(Map map, IntVec3 c, float fields) => OpenGround(map, c, true) && R11CMath.Richer(map.fertilityGrid.FertilityAt(c), fields);
+        /// <summary>
+        /// The rich ground's trees may be cleared for the field: only while nobody at home holds felling wrong, as the
+        /// firebreak and the jungle cut back leave theirs (review of round 11).
+        /// </summary>
+        private static bool Rich(Map map, IntVec3 c, float fields, bool trees) =>
+            OpenGround(map, c, trees) && (trees || !(c.GetPlant(map) is Plant p && p.def.plant.IsTree)) && R11CMath.Richer(map.fertilityGrid.FertilityAt(c), fields);
 
         /// <summary>The rich ground nearest the fields: its first cell, and the piece of it in one (cell by cell from there, at most <paramref name="max"/>).</summary>
         public static List<IntVec3> RichPiece(Map map, IntVec3 from, int max)
@@ -108,13 +113,14 @@ namespace ColonyCouncil
             var list = new List<IntVec3>();
             if (map == null || !from.IsValid) return list;
             float fields = FieldsFertility(map);
+            bool trees = R8E.TreesAllowed(map);
             var open = new Queue<IntVec3>();
             var seen = new HashSet<IntVec3> { from };
             open.Enqueue(from);
             while (open.Count > 0 && list.Count < max)
             {
                 var c = open.Dequeue();
-                if (!Rich(map, c, fields)) continue;
+                if (!Rich(map, c, fields, trees)) continue;
                 list.Add(c);
                 foreach (var d in GenAdj.CardinalDirections)
                 {
@@ -130,13 +136,14 @@ namespace ColonyCouncil
         {
             if (map == null) return IntVec3.Invalid;
             float fields = FieldsFertility(map);
+            bool trees = R8E.TreesAllowed(map);
             var mid = FieldsMiddle(map);
             var grid = map.fertilityGrid;
             int tries = 0;
             // The rich cells first (a cheap look at the soil), then the nearest of them.
             foreach (var c in map.AllCells.Where(c => R11CMath.Richer(grid.FertilityAt(c), fields) && c.InHorDistOf(mid, R11CMath.RichReach)).OrderBy(c => c.DistanceToSquared(mid)))
             {
-                if (!Rich(map, c, fields)) continue;
+                if (!Rich(map, c, fields, trees)) continue;
                 if (RichPiece(map, c, R11CMath.RichFrom).Count >= R11CMath.RichFrom) return c;
                 if (++tries > 40) break;
             }
@@ -273,14 +280,17 @@ namespace ColonyCouncil
                                                              && Find.WorldObjects.Settlements.Any(s => s.Faction == f))
                 .OrderByDescending(f => f.PlayerGoodwill).FirstOrDefault();
 
-        /// <summary>The finest piece in the colony's stores fit for a gift: a work of art, or anything excellent or better, worth enough.</summary>
+        /// <summary>
+        /// The finest piece in the colony's stores fit for a gift: a work of art, or anything excellent or better, worth enough;
+        /// never the faith's relic nor a weapon with a persona of its own (review of round 11).
+        /// </summary>
         public static Thing FinestPiece(Map map)
         {
             if (map == null) return null;
             return map.listerThings.AllThings.Where(t => t.Spawned && t.IsInAnyStorage() && !t.IsForbidden(Faction.OfPlayer) && t.def.category == ThingCategory.Item
                                                          && (t.def.IsArt || t.TryGetComp<CompQuality>() is CompQuality q && q.Quality >= QualityCategory.Excellent)
                                                          && !(t is Corpse) && !(t is Pawn) && t.MarketValue * t.stackCount >= R11CMath.PieceWorthFrom
-                                                         && !(t is Apparel ap && ap.WornByCorpse))
+                                                         && !(t is Apparel ap && ap.WornByCorpse) && !t.IsRelic() && t.TryGetComp<CompBladelinkWeapon>() == null)
                 .OrderByDescending(t => t.MarketValue * t.stackCount).FirstOrDefault();
         }
 
@@ -434,14 +444,42 @@ namespace ColonyCouncil
             return IntVec3.Invalid;
         }
 
+        /// <summary>A work place the game marks at once when it is laid out: no work to build it and nothing it costs (a butcher spot).</summary>
+        public static bool MarkedAtOnce(Building b) =>
+            b?.def != null && !b.def.Minifiable && b.def.costList.NullOrEmpty() && b.def.costStuffCount <= 0 && b.def.GetStatValueAbstract(StatDefOf.WorkToBuild, b.Stuff) <= 0f;
+
+        /// <summary>
+        /// A spot marked anew at <paramref name="at"/> (the colony's, as the game spawns a spot laid out), its bills copied over
+        /// as the game copies them, and the old one taken up; null when the new one could not be set down.
+        /// </summary>
+        public static Building_WorkTable MoveSpot(Building_WorkTable old, IntVec3 at, Rot4 rot)
+        {
+            var map = old?.Map;
+            if (map == null || !at.IsValid) return null;
+            var made = ThingMaker.MakeThing(old.def, old.Stuff);
+            made.SetFactionDirect(Faction.OfPlayer);
+            if (!(GenSpawn.Spawn(made, at, map, rot, WipeMode.VanishOrMoveAside) is Building_WorkTable spot)) return null;
+            foreach (var bill in old.BillStack.Bills.ToList())
+            {
+                var copy = bill.Clone();
+                copy.InitializeAfterClone();
+                spot.BillStack.AddBill(copy);
+            }
+            old.Destroy(DestroyMode.Deconstruct);
+            return spot;
+        }
+
         // ---------------- C8: the spare arms ----------------
 
-        /// <summary>Weapons in the colony's stores nobody carries (never one bound to its owner), the least worth first, at most <paramref name="max"/>.</summary>
+        /// <summary>
+        /// Weapons in the colony's stores nobody carries (never one bound to its owner, nor the faith's relic: review of round 11),
+        /// the least worth first, at most <paramref name="max"/>.
+        /// </summary>
         public static List<Thing> SpareArms(Map map, int max)
         {
             if (map == null) return new List<Thing>();
             return map.listerThings.ThingsInGroup(ThingRequestGroup.Weapon).Where(t => t.Spawned && t.IsInAnyStorage() && !t.IsForbidden(Faction.OfPlayer) && t.def.IsWeapon
-                                                                                       && t.TryGetComp<CompBladelinkWeapon>() == null && !t.def.IsStuff
+                                                                                       && t.TryGetComp<CompBladelinkWeapon>() == null && !t.IsRelic() && !t.def.IsStuff
                                                                                        && (t.TryGetComp<CompBiocodable>() == null || !t.TryGetComp<CompBiocodable>().Biocoded))
                 .OrderBy(t => t.MarketValue).Take(Math.Max(0, max)).ToList();
         }
@@ -503,6 +541,32 @@ namespace ColonyCouncil
         public static ThingDef Fence => DefDatabase<ThingDef>.GetNamedSilentFail("Fence");
 
         public static ThingDef FenceStuff(Map map) => R9WCouncil.FenceStuff(map);
+
+        /// <summary>The game's fence gate, where the colony can build it.</summary>
+        public static ThingDef Gate(Map map) => DefDatabase<ThingDef>.GetNamedSilentFail("FenceGate") is ThingDef g && map != null && Avail.CanBuild(g, map) ? g : null;
+
+        /// <summary>The gate's stuff: the colony's wood where it takes wood, else what it takes first.</summary>
+        public static ThingDef GateStuff(ThingDef gate) =>
+            gate == null || !gate.MadeFromStuff ? null
+            : ThingDefOf.WoodLog.stuffProps != null && gate.stuffCategories.Any(c => ThingDefOf.WoodLog.stuffProps.categories.Contains(c)) ? ThingDefOf.WoodLog : GenStuff.DefaultStuffFor(gate);
+
+        /// <summary>
+        /// A gate in the field's fence on the side toward the colony (beside the field, never a corner), where the game takes one;
+        /// Invalid with none. The herd in the field when the ring closes is led out through it by the colony's handlers (review of
+        /// round 11: a fence with no way through shut in the beasts it was raised against).
+        /// </summary>
+        public static IntVec3 GateCell(Zone_Growing z, Map map, List<IntVec3> ring)
+        {
+            var gate = Gate(map);
+            if (gate == null || z == null || ring.NullOrEmpty()) return IntVec3.Invalid;
+            var inField = new HashSet<IntVec3>(z.Cells);
+            var mid = Middle(map);
+            var stuff = GateStuff(gate);
+            foreach (var c in ring.OrderBy(c => c.DistanceToSquared(mid)))
+                if (GenAdj.CardinalDirections.Any(d => inField.Contains(c + d)) && GenConstruct.CanPlaceBlueprintAt(gate, c, Rot4.North, map, false, null, null, stuff).Accepted)
+                    return c;
+            return IntVec3.Invalid;
+        }
 
         // ---------------- C10: sent for it ----------------
 
@@ -1089,7 +1153,8 @@ namespace ColonyCouncil
         {
             var t = Table(ctx);
             if (t == null || !R11CCouncil.ButcherPlace(ctx.map, t, out _).IsValid) return;
-            sheet.Play("CC_R11C_Impact_ButcherMove".Translate(t.LabelNoCount.Named("TABLE")).Resolve(), "CC_R11C_Impact_ButcherMoveBrief".Translate().Resolve());
+            sheet.Play((t.def.Minifiable || !R11CCouncil.MarkedAtOnce(t) ? "CC_R11C_Impact_ButcherMove" : "CC_R11C_Impact_ButcherSpot").Translate(t.LabelNoCount.Named("TABLE")).Resolve(),
+                "CC_R11C_Impact_ButcherMoveBrief".Translate().Resolve());
         }
 
         public override void Apply(DilemmaContext ctx)
@@ -1102,7 +1167,22 @@ namespace ColonyCouncil
                 var at = R11CCouncil.ButcherPlace(map, t, out var rot);
                 if (!at.IsValid) return;
                 if (t.def.Minifiable)
+                {
+                    // The game's own reinstalling, as its order does it: any earlier move of the table called off first; the table
+                    // itself is carried, its orders with it.
+                    InstallBlueprintUtility.CancelBlueprintsFor(t);
                     GenConstruct.PlaceBlueprintForReinstall(t, at, map, rot, Faction.OfPlayer);
+                }
+                else if (R11CCouncil.MarkedAtOnce(t))
+                {
+                    // A spot (no work to build, nothing it costs) is marked anew at once, as the game marks one, and the butcher's
+                    // orders go with it; the old one is taken up (review of round 11: a new spot came without the orders).
+                    var moved = R11CCouncil.MoveSpot(t, at, rot);
+                    if (moved != null)
+                        Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R11C_ButcherSpotMoved".Translate(moved.LabelNoCount.Named("TABLE")).Resolve(),
+                            new LookTargets(moved), MessageTypeDefOf.NeutralEvent);
+                    return;
+                }
                 else if (GenConstruct.PlaceBlueprintForBuild(t.def, at, map, rot, Faction.OfPlayer, t.Stuff) != null && map.designationManager.DesignationOn(t, DesignationDefOf.Deconstruct) == null)
                     map.designationManager.AddDesignation(new Designation(t, DesignationDefOf.Deconstruct));
                 Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R11C_ButcherMoving".Translate(t.LabelNoCount.Named("TABLE")).Resolve(),
@@ -1234,8 +1314,11 @@ namespace ColonyCouncil
 
         public override void Describe(DilemmaContext ctx, ImpactSheet sheet)
         {
-            int n = ctx?.map == null ? 0 : R11CCouncil.FenceRing(Field(ctx), ctx.map, R11CMath.FenceMax).Count;
-            if (n > 0) sheet.Play("CC_R11C_Impact_Fence".Translate(n.Named("N")).Resolve(), "CC_R11C_Impact_FenceBrief".Translate().Resolve());
+            if (ctx?.map == null) return;
+            var ring = R11CCouncil.FenceRing(Field(ctx), ctx.map, R11CMath.FenceMax);
+            if (ring.Count == 0) return;
+            bool gate = R11CCouncil.GateCell(Field(ctx), ctx.map, ring).IsValid;
+            sheet.Play((gate ? "CC_R11C_Impact_FenceGate" : "CC_R11C_Impact_Fence").Translate(ring.Count.Named("N")).Resolve(), "CC_R11C_Impact_FenceBrief".Translate().Resolve());
         }
 
         public override void Apply(DilemmaContext ctx)
@@ -1245,12 +1328,18 @@ namespace ColonyCouncil
             if (map == null || fence == null) return;
             try
             {
-                var cells = R11CCouncil.FenceRing(Field(ctx), map, R11CMath.FenceMax);
+                var field = Field(ctx);
+                var cells = R11CCouncil.FenceRing(field, map, R11CMath.FenceMax);
                 var stuff = R11CCouncil.FenceStuff(map);
-                int n = cells.Count(c => GenConstruct.PlaceBlueprintForBuild(fence, c, map, Rot4.North, Faction.OfPlayer, stuff) != null);
+                // A gate on the side toward the colony first, so the beasts in the field can be led out once the ring is closed.
+                var gateAt = R11CCouncil.GateCell(field, map, cells);
+                var gate = R11CCouncil.Gate(map);
+                if (gateAt.IsValid && GenConstruct.PlaceBlueprintForBuild(gate, gateAt, map, Rot4.North, Faction.OfPlayer, R11CCouncil.GateStuff(gate)) != null) cells.Remove(gateAt);
+                else gateAt = IntVec3.Invalid;
+                int n = cells.Count(c => GenConstruct.PlaceBlueprintForBuild(fence, c, map, Rot4.North, Faction.OfPlayer, stuff) != null) + (gateAt.IsValid ? 1 : 0);
                 if (n > 0)
-                    Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R11C_FenceMarked".Translate(n.Named("N")).Resolve(), new LookTargets(new TargetInfo(cells[0], map)),
-                        MessageTypeDefOf.NeutralEvent);
+                    Tell.Message(NewsKind.Colony, Importance.Notable, map, (gateAt.IsValid ? "CC_R11C_FenceGateMarked" : "CC_R11C_FenceMarked").Translate(n.Named("N")).Resolve(),
+                        new LookTargets(new TargetInfo(gateAt.IsValid ? gateAt : cells[0], map)), MessageTypeDefOf.NeutralEvent);
             }
             catch (Exception e)
             {

@@ -625,7 +625,10 @@ namespace ColonyCouncil
 
         public static bool Ground(ThingDef tree, IntVec3 c, Map map)
         {
-            if (!c.InBounds(map) || c.Fogged(map) || c.Roofed(map) || c.GetZone(map) != null || c.GetEdifice(map) != null) return false;
+            if (!c.InBounds(map) || c.Fogged(map) || c.Roofed(map) || c.GetEdifice(map) != null) return false;
+            // No zone, but a field set to grow this very plant: the bed of healing herbs made a field before it is planted
+            // (review of round 11: every cell of it was refused, and the herbs went in beside it or nowhere).
+            if (c.GetZone(map) is Zone z && !(z is Zone_Growing g && g.GetPlantDefToGrow() == tree)) return false;
             if (c.GetPlant(map) is Plant p && p.def.plant.IsTree) return false;
             if (c.GetFirstItem(map) != null || c.GetFirstPawn(map) != null || map.designationManager.AllDesignationsAt(c).Any()) return false;
             return tree.CanEverPlantAt(c, map, true, false);

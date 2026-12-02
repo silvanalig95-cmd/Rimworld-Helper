@@ -140,13 +140,18 @@ namespace ColonyCouncil
 
         // ---------------- E1: the carcass ----------------
 
-        /// <summary>A dead wild animal near the colony's middle, out on its ground (not in storage, seen), big enough; the freshest, nearest first.</summary>
+        /// <summary>
+        /// A dead wild animal near the colony's middle, out on its ground (not in storage, seen), big enough; the freshest, nearest
+        /// first. Only a beast of the kinds the wild follows (no insect, dryad or thing of the dark), never a Pokémon nor one a
+        /// faith of the colony's holds sacred, as the hunt's own kill is chosen (review of round 11).
+        /// </summary>
         public static Corpse Carcass(Map map)
         {
             if (map == null) return null;
             var mid = Middle(map);
             return map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse).OfType<Corpse>()
                 .Where(c => c.Spawned && c.InnerPawn != null && !c.Position.Fogged(map) && !c.IsInAnyStorage() && c.InnerPawn.RaceProps.Animal
+                            && WildLife.KindOk(c.InnerPawn.kindDef) && !PokeWorldLink.IsPokemon(c.InnerPawn) && !SacredAnimals.HeldSacred(c.InnerPawn)
                             && R11CMath.CarcassNear(c.InnerPawn.Faction == null, c.InnerPawn.BodySize, c.GetRotStage() == RotStage.Fresh, c.GetRotStage() == RotStage.Dessicated,
                                 c.Position.DistanceTo(mid))
                             && map.designationManager.DesignationOn(c) == null)
@@ -366,8 +371,9 @@ namespace ColonyCouncil
                 if (list.Count >= max) break;
                 if (!Free(c) || !c.Roofed(map)) continue;
                 var room = c.GetRoom(map);
-                if (room == null || room.PsychologicallyOutdoors || room.Role == RoomRoleDefOf.Bedroom || room.Role == RoomRoleDefOf.Barracks || room.Role == RoomRoleDefOf.Hospital
-                    || room.Role == RoomRoleDefOf.PrisonCell) continue;
+                // A storeroom, a workshop or a room of no other use: never a prison, a barn, a containment room, a dining hall or a
+                // temple (review of round 11: any room but a bedroom or a sickroom was taken, a prison's barracks among them).
+                if (room == null || room.PsychologicallyOutdoors || room.IsPrisonCell || !RR11Math.StoreRoom(room.Role?.defName)) continue;
                 list.Add(c);
             }
             if (list.Count >= max / 2) return list;
@@ -394,10 +400,10 @@ namespace ColonyCouncil
                                                                                                              && b.CurrentlyUsableForBills());
         }
 
-        /// <summary>Tattered clothes in the colony's stores (under half their strength).</summary>
+        /// <summary>Tattered clothes in the colony's stores (under half their strength, read as the clear-out's bill reads it).</summary>
         public static int Tattered(Map map) =>
             map == null ? 0 : map.listerThings.ThingsInGroup(ThingRequestGroup.Apparel).Count(t => t.Spawned && t.IsInAnyStorage() && t.def.useHitPoints
-                                                                                                   && t.HitPoints < t.MaxHitPoints * R11CMath.TatteredBelow / 100f);
+                                                                                                   && RR11Math.Tattered(t.HitPoints, t.MaxHitPoints, R11CMath.TatteredBelow));
 
         // ---------------- E8: the blade worn thin ----------------
 
@@ -433,13 +439,16 @@ namespace ColonyCouncil
             return null;
         }
 
-        /// <summary>The best spare of the same kind (melee or ranged) in the colony's stores, sound enough, nobody's own.</summary>
-        public static Thing Spare(Map map, Thing worn)
+        /// <summary>
+        /// The best spare of the same kind (melee or ranged) in the colony's stores, sound enough, nobody's own, and one
+        /// <paramref name="who"/> may take up as the game allows (a people's, a role's or a body's own arms: review of round 11).
+        /// </summary>
+        public static Thing Spare(Map map, Thing worn, Pawn who = null)
         {
             if (map == null || worn == null) return null;
             bool melee = worn.def.IsMeleeWeapon;
             return R11CCouncil.SpareArms(map, 99).Where(t => t.def.IsMeleeWeapon == melee && t.def.IsRangedWeapon == worn.def.IsRangedWeapon && t.def.useHitPoints
-                                                             && t.HitPoints >= t.MaxHitPoints * R11CMath.SpareSoundFrom)
+                                                             && t.HitPoints >= t.MaxHitPoints * R11CMath.SpareSoundFrom && (who == null || EquipmentUtility.CanEquip(t, who)))
                 .OrderByDescending(t => t.MarketValue).FirstOrDefault();
         }
 
@@ -492,6 +501,9 @@ namespace ColonyCouncil
                 if (loss <= 0) continue;
                 b.HitPoints -= loss;
                 map.mapDrawer.MapMeshDirty(b.Position, MapMeshFlagDefOf.Buildings);
+                // Told to the game's list of what wants mending, as damage is: else neither the repair party nor the game's own
+                // builders ever saw the rot (review of round 11).
+                map.listerBuildingsRepairable.Notify_BuildingTookDamage(b);
                 n++;
                 if (QuietWondersFx.ScatterAny(map, new[] { "QW_WallCrumbs", "QW_Drip" }, b.TrueCenter(), 2, 0.5f) == 0) FleckMaker.ThrowDustPuff(b.TrueCenter(), map, 0.5f);
             }
@@ -538,7 +550,8 @@ namespace ColonyCouncil
             {
                 c.SetForbidden(false, false);
                 if (!(recipe.MakeNewBill() is Bill_Production bill)) return;
-                bill.ingredientFilter.SetDisallowAll();
+                // Every kind out but this body's; the recipe's own fresh and rotten settings stay as they were.
+                bill.ingredientFilter.SetDisallowAll(null, DefDatabase<SpecialThingFilterDef>.AllDefsListForReading);
                 bill.ingredientFilter.SetAllow(c.def, true);
                 bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
                 bill.repeatCount = 1;
@@ -576,7 +589,8 @@ namespace ColonyCouncil
             if (dir.sqrMagnitude < 1f) dir = new Vector3(1f, 0f, 0f);
             dir.Normalize();
             var target = (from.ToVector3() + dir * R11CMath.DragOut).ToIntVec3().ClampInsideMap(map);
-            return CellFinder.TryFindRandomCellNear(target, map, 6, c => c.Standable(map) && !c.Roofed(map) && !map.areaManager.Home[c] && c.GetFirstItem(map) == null, out var cell)
+            return CellFinder.TryFindRandomCellNear(target, map, 6, c => c.Standable(map) && !c.Roofed(map) && !map.areaManager.Home[c] && c.GetFirstItem(map) == null
+                                                                         && map.zoneManager.ZoneAt(c) == null, out var cell)
                 ? cell
                 : IntVec3.Invalid;
         }
@@ -605,7 +619,9 @@ namespace ColonyCouncil
             {
                 var to = Away(ctx.map, c.Position);
                 if (!to.IsValid || !p.CanReserveAndReach(c, PathEndMode.ClosestTouch, Danger.Some)) return;
-                c.SetForbidden(false, false);
+                // Forbidden, so the colony's haulers leave it out there for the scavengers (unforbidden, a store that takes
+                // bodies had it carried straight back in). The game's haul goes on with a thing forbidden when it began.
+                c.SetForbidden(true, false);
                 var job = JobMaker.MakeJob(JobDefOf.HaulToCell, c, to);
                 job.count = 1;
                 job.haulMode = HaulMode.ToCellNonStorage;
@@ -978,7 +994,9 @@ namespace ColonyCouncil
             {
                 int n = Math.Min(30, R11CEvents.Tattered(map));
                 if (n == 0 || !(DefDatabase<RecipeDef>.GetNamedSilentFail("BurnApparel")?.MakeNewBill() is Bill_Production bill)) return;
-                bill.hpRange = new FloatRange(0f, R11CMath.TatteredBelow / 100f);
+                // Only the worn-out ones: the bill's own hit points (what it takes). Its hpRange only counts what "do until" makes,
+                // and set alone it let the fire take any clothes, the good ones in the stores too (review of round 11).
+                bill.ingredientFilter.AllowedHitPointsPercents = new FloatRange(0f, RR11Math.BurnTop(R11CMath.TatteredBelow));
                 bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
                 bill.repeatCount = n;
                 VarietyThree.First(b, bill);
@@ -1039,13 +1057,13 @@ namespace ColonyCouncil
         public override string Unavailable(DilemmaContext ctx)
         {
             if (ctx?.map == null) return null;
-            if (R11CEvents.Spare(ctx.map, Worn(ctx)) == null) return "CC_R11C_NoSpare".Translate().Resolve();
+            if (R11CEvents.Spare(ctx.map, Worn(ctx), ctx.a) == null) return "CC_R11C_NoSpare".Translate().Resolve();
             return ctx.a == null || OwnHappenings.Held(ctx.a) ? "CC_R11C_NobodyFree".Translate().Resolve() : null;
         }
 
         public override void Describe(DilemmaContext ctx, ImpactSheet sheet)
         {
-            var s = ctx?.map == null ? null : R11CEvents.Spare(ctx.map, Worn(ctx));
+            var s = ctx?.map == null ? null : R11CEvents.Spare(ctx.map, Worn(ctx), ctx.a);
             if (s == null || ctx.a == null) return;
             sheet.Play("CC_R11C_Impact_Spare".Translate(ctx.a.LabelShort.Named("PAWN"), s.LabelNoCount.Named("SPARE")).Resolve(), "CC_R11C_Impact_SpareBrief".Translate().Resolve());
         }
@@ -1053,7 +1071,7 @@ namespace ColonyCouncil
         public override void Apply(DilemmaContext ctx)
         {
             var map = ctx?.map;
-            var s = map == null ? null : R11CEvents.Spare(map, Worn(ctx));
+            var s = map == null ? null : R11CEvents.Spare(map, Worn(ctx), ctx?.a);
             var a = ctx?.a;
             if (s == null || a == null || !a.Spawned || OwnHappenings.Held(a) || !a.CanReserveAndReach(s, PathEndMode.ClosestTouch, Danger.Some)) return;
             try
