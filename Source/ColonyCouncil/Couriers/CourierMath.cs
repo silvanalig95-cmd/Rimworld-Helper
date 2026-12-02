@@ -114,6 +114,12 @@ namespace ColonyCouncil
         /// <summary>Records of trips that are over, kept a while for watching the couriers walk off.</summary>
         public const int MaxKeepTicks = TicksPerDay * 2;
 
+        /// <summary>
+        /// Two trips the same answer asked for are one visit only when they would come within a day of each other: never a
+        /// courier who comes for something now joined to one bringing something back days later (a loan of seed repaid).
+        /// </summary>
+        public static bool SameVisit(int dueA, int dueB) => Math.Abs((long)dueA - dueB) <= TicksPerDay;
+
         // ---------------- Who sends them ----------------
 
         /// <summary>

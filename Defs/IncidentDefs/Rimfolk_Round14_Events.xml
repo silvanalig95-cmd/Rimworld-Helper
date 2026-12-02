@@ -726,7 +726,7 @@
             <label>Give them meat from the stores</label>
             <outcome>{X_nameDef} is given meat from the colony's stores to take back to {X_possessive} people.</outcome>
             <effects>
-              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>meat for {X_nameDef}</label><count>30</count><steward>false</steward><to>Stranger</to></li>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>meat for {X_nameDef}</label><what>meat</what><count>30</count><steward>false</steward><to>Stranger</to></li>
               <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>3</amount></li>
             </effects>
             <ways><generosity>1</generosity></ways>

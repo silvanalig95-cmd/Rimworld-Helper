@@ -445,8 +445,10 @@ namespace ColonyCouncil
         private static CourierTrip Register(CourierTrip t)
         {
             var tracker = CourierTracker.Instance;
+            // Not one already set for a later day (seed lent now, brought back ten days on: R14Loan): that stays a visit of its own.
             var same = tracker.trips.FirstOrDefault(x => x.state == CourierState.Pending && !x.settled && x.created == t.created && x.map == t.map
-                                                          && x.preferred == t.preferred && x.kind != CourierKind.Await && x.playId < 0 && CanMerge(x, t));
+                                                          && x.preferred == t.preferred && x.kind != CourierKind.Await && x.playId < 0 && CourierMath.SameVisit(x.due, t.due)
+                                                          && CanMerge(x, t));
             // The same answer sends something to the gate and is paid for it (medicine carried out, silver for it): the
             // one who comes to wait for the errand brings the payment.
             var waiting = same == null && t.kind == CourierKind.Deliver
