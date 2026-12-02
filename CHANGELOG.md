@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The land the colony lives on
+
+*2 December 2026, version 0.389.0*
+
+- Eight new events for the land the colony lives on, the jungle first: meat that won't keep in the heat, felled ground growing back, insect bites that can carry malaria, a ford on the way to the fields, a hot workshop, wood running short on cold land, colonists out in the deep cold, and wild fruit trees ripe near the colony.
+- Each answer does something on the map: food put up or given to the neighbours, a field or a woodlot on the cleared ground, shirts with sleeves, a plank bridge, a cooler, wood bought from a people at peace, warm clothes, or work handed for a few days to someone who stands the heat or the cold better.
+- Two new wishes for hot and cold lands: a bed brought in under a roof where the bites carry malaria, and a food store out in the frost on the tundra and in the boreal forest.
+- Two new life goals that belong to their land, sowing a land with no winter all year round and feeding a cold land's colony from the hunt, and two ambitions for the elders: a flower garden and their best craft taught to someone younger.
+- A new council question for a colony with only one door to the outside, with lines for caves, canyons, cliffs, craters, lakes, islands and oases.
+- The reason given after a small joy or letdown now starts with a capital letter.
+
 ## Faster questions and events in a large colony
 
 *2 December 2026, version 0.388.0*

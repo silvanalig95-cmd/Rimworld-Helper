@@ -1056,12 +1056,34 @@ most sense." So, in this order, three builds at a time:
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
   rounds 9 to 12 against the player's text rules (RWD, released 0.386.0); a check of sentences that open with a
   pronoun placeholder (RCP, released 0.387.0), and a second performance review after rounds 11 and 12 (RP2, released 0.388.0); content round 13,
-  the lands (R13L: events for the jungle first, then the other lands; lives by the hot and cold lands). The player asked on 2
+  the lands (R13L, released 0.389.0). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.389.0; round 13): the lands**, in a worktree, merged; `docs/content-round-13-lands.md`.
+  Eight events (`Rimfolk_Round13_*`, each with all four ages): meat turning in the heat (25 °C or more, 30 or more
+  meat that rots within 3 days: put up, given to a people at peace by courier, or left), the cleared ground growing
+  back (Rimfolk's regrowth near the middle: a field with the growth cut, a woodlot, or let it return), bites that carry
+  fever (where the biome brings malaria and bites are untended under a day old, the window `Harm/Untended.cs` already
+  uses: bed rest to be tended, sleeved shirts at the bench, or nothing), wading to the fields (2 to 20 cells of shallow
+  water on the line to the biggest field after rain: a plank bridge, a field this side, or keep wading), the workshop
+  in the heat (32 °C or more from 11 to 17 o'clock with nothing cooling: a cooler, or the work handed for 3 days to
+  someone who stands heat better), little wood on the cold land (a courier's 150 logs, the 12 nearest trees felled, or
+  make do), out in the deep cold (−15 °C: warm clothes ordered, or the outdoor work handed over for 3 days), fruit on
+  the wild trees (2 or more ripe within 60 cells: picked, a grove planted, or left); a council question, one way out (a
+  single outer door: a second door marked, a lantern and night watch, or leave it), in a colony's early seasons; two
+  wishes (a bed under a roof where malaria comes; a store out in the frost on the tundra and boreal), two life goals
+  (sow a land with no winter all year, 300 seeds; feed a cold land from the hunt, 12 animals), two ambitions for the
+  elders (a flower garden; each elder's best craft taught on). No mood, no saved collection, no Sched offset. Coverage:
+  events' lines for the jungle 0 to 6, swamp 1 to 6, coast 1 to 5, desert, tundra and hills 1 to 3, boreal 1 to 4;
+  the old's ambitions 1 to 3. `Tools/lives_coverage.py` now counts lands read in code (it had read the workers with
+  their strings blanked); `Tools/event_coverage.py` lists the white nights as a known exception to "a summer piece where
+  summer never ends". Same release: a small moment's reason opens with a capital (`Moods/SmallMoments.cs`). Not tried
+  in the game: the keeping-food recipe and the courier taking meat, the cleared-ground field or woodlot, a bitten
+  colonist tended in bed, the cooler's facing, work handed over and given back, a bed reinstalled indoors, the second
+  door, the woodlot's tree on a jungle map. Tests: Round13LandsTests.
 - **Done (2 December 2026, 0.388.0): a second performance review, after rounds 11 and 12**, in a worktree, merged;
   `docs/review-performance-2.md`, `docs/perf-audit.md` regenerated. Nothing the first review removed came back; the
   gods' will is already worked out once an hour per god per home. What grew: the council's ask tries all 379 questions
