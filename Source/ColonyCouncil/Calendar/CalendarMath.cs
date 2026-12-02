@@ -76,6 +76,23 @@ namespace ColonyCouncil
             dayOfQuadrum = day % DaysPerQuadrum + 1;
         }
 
+        // ---------------- The founding event and the faith's rite ----------------
+
+        /// <summary>
+        /// A founding day the founding event didn't keep in its days (its events off, a fight through them) still comes with
+        /// the calendar's own letter for this many days after; past them its year is spent without blame.
+        /// </summary>
+        public const int FoundingFallbackDays = 2;
+
+        /// <summary>The founding day may still come with the calendar's own letter (see <see cref="FoundingFallbackDays"/>).</summary>
+        public static bool FoundingFallsBack(int now, int waitedUntil) => now - waitedUntil <= FoundingFallbackDays * TicksPerDay;
+
+        /// <summary>
+        /// How long a day kept with the faith's own rite waits for the rite, in hours from the hour the council chose it: the
+        /// rest of today and all of tomorrow (its letter says "today or tomorrow").
+        /// </summary>
+        public static int RiteHours(int hourNow) => 48 - Math.Max(0, Math.Min(23, hourNow));
+
         // ---------------- One calendar per colony ----------------
 
         public const int TicksPerDay = 60000;
@@ -96,6 +113,12 @@ namespace ColonyCouncil
         /// </summary>
         public static bool FirstMember(int joined, int founded) => joined > founded + TicksPerDay * 2 && joined <= founded + TicksPerYear;
 
+        /// <summary>
+        /// Never with the colony: nothing on their record of time as a colonist (the game counts it for the colony's own
+        /// people wherever they are, a caravan included). Off the maps, it is one left behind when the colony set out.
+        /// </summary>
+        public static bool NeverWithColony(float ticksAsColonist) => ticksAsColonist <= 0f;
+
         public static int Join(int quadrum, int dayOfQuadrum) =>
             Wrap(Math.Max(0, Math.Min(3, quadrum)) * DaysPerQuadrum + Math.Max(1, Math.Min(DaysPerQuadrum, dayOfQuadrum)) - 1);
 
@@ -112,9 +135,24 @@ namespace ColonyCouncil
         /// <summary>A battle: a little more for a bigger fight, and more than any clean win for each of ours who fell.</summary>
         public static float BattleWeight(int kills, int fallen) => 28f + 0.5f * Math.Min(Math.Max(kills, 0), 20) + 16f * Math.Min(Math.Max(fallen, 0), 4);
 
-        /// <summary>A death: more for each who loved them, for their years with the colony, and for family left behind.</summary>
-        public static float DeathWeight(int lovedBy, float years, bool family) =>
-            22f + 8f * Math.Min(Math.Max(lovedBy, 0), 5) + 4f * Math.Min(Math.Max(years, 0f), 5f) + (family ? 10f : 0f);
+        /// <summary>A death: more for each who loved them, for their years with the colony, and for one very close to them left behind.</summary>
+        public static float DeathWeight(int lovedBy, float years, bool closeLeft) =>
+            22f + 8f * Math.Min(Math.Max(lovedBy, 0), 5) + 4f * Math.Min(Math.Max(years, 0f), 5f) + (closeLeft ? 10f : 0f);
+
+        /// <summary>
+        /// Loved the dead: as close as an opinion of 40 alone, closeness counted as for what the dead leave
+        /// (FamilyLifeMath.Closeness: the opinion, the social web's warmth, a partner, a relative by blood one part among
+        /// them; CLAUDE.md, "The colony is the family"). Since 2 December 2026; a relative by blood counted as loved whatever
+        /// they felt before.
+        /// </summary>
+        public const float LovedFrom = 40f;
+
+        /// <summary>Among those closest to the dead (the day's [kin] lines, the first to stand for it): as close as an opinion of 60 alone.</summary>
+        public const float ClosestFrom = 60f;
+
+        public static bool Loved(float closeness) => closeness >= LovedFrom;
+
+        public static bool Closest(float closeness) => closeness >= ClosestFrom;
 
         /// <summary>The day a founding member arrived, more for each year since.</summary>
         public static float ArrivalWeight(float years) => 18f + 3f * Math.Min(Math.Max(years, 0f), 5f);

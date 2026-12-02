@@ -295,6 +295,7 @@ namespace ColonyCouncil
             letter.dayId = d.id;
             letter.occurrence = occurrence;
             letter.ritual = ritual?.LabelCap;
+            letter.ritualId = RiteId(ritual);
             letter.keepLabel = keepLabel;
             letter.home = Homes.KeyOf(map);
             letter.atSupper = supper;
@@ -330,6 +331,8 @@ namespace ColonyCouncil
             foreach (var x in days)
             {
                 if (x == d || x.Personal || !x.Dated || x.kind == CalendarKind.Founding || !Joins(x.way)) continue;
+                // A god's festival whose eve the council answered (only its rite, or let pass) comes on its own day, as answered.
+                if (x.kind == CalendarKind.GodFestival && WorshipCouncilMore.EveAnswer(GodOfDay(x), map) is string eve && eve != "lean") continue;
                 int ahead = CalendarMath.Wrap(x.day - today);
                 if (!StageMath.KeptTogether(ahead) || x.lastYear >= OccurrenceAhead(x, map)) continue;
                 list.Add(x);
@@ -461,6 +464,10 @@ namespace ColonyCouncil
                     // Let pass: kept in the answers' log; a tradition broken by it has its own line in the chronicle.
                     Answers.Record("calendar", title, answerLabel, null, null, null, map, byDefault, minor: true);
                 }
+                else if (choice == ChoiceLetter_CalendarDay.RitualChoice && RiteWaits(letter, d, with, map))
+                {
+                    // Kept once the rite is held (WatchRite, Notify_RiteHeld); not held in its time, the day passes.
+                }
                 else
                 {
                     keepingWith = with;
@@ -478,6 +485,178 @@ namespace ColonyCouncil
             }
         }
 
+        // ---------------- Kept with the faith's own rite ----------------
+
+        /// <summary>
+        /// A day the council chose to keep with the faith's own rite, waiting for it to be held: the day, the year it came round
+        /// in, from when a rite held counts and until when, the rite (its load id and name), and the days kept with it
+        /// ("id@year;id@year"). Null day: none waits.
+        /// </summary>
+        private string riteDayId, riteId, riteName, riteWith;
+        private int riteYear, riteFrom = -1, riteUntil = -1;
+
+        private void ExposeRite()
+        {
+            Scribe_Values.Look(ref riteDayId, "riteDayId");
+            Scribe_Values.Look(ref riteId, "riteId");
+            Scribe_Values.Look(ref riteName, "riteName");
+            Scribe_Values.Look(ref riteWith, "riteWith");
+            Scribe_Values.Look(ref riteYear, "riteYear");
+            Scribe_Values.Look(ref riteFrom, "riteFrom", -1);
+            Scribe_Values.Look(ref riteUntil, "riteUntil", -1);
+        }
+
+        /// <summary>A rite's load id, or null.</summary>
+        private static string RiteId(Precept_Ritual r)
+        {
+            try
+            {
+                return r?.GetUniqueLoadID();
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("calendar rite id", e);
+                return null;
+            }
+        }
+
+        /// <summary>The colony's faith's rite by its load id (an older letter's by its name), or null.</summary>
+        private static Precept_Ritual RiteOf(string id, string name)
+        {
+            if (!ModsConfig.IdeologyActive || (id.NullOrEmpty() && name.NullOrEmpty())) return null;
+            try
+            {
+                var rites = Faction.OfPlayer?.ideos?.PrimaryIdeo?.PreceptsListForReading.OfType<Precept_Ritual>().ToList();
+                if (rites == null) return null;
+                return id.NullOrEmpty() ? rites.FirstOrDefault(r => r.LabelCap.ToString() == name) : rites.FirstOrDefault(r => RiteId(r) == id);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("calendar rite", e);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// The council chose to keep a day with the faith's own rite: it is kept once the rite is held, today or tomorrow (its
+        /// letter says holding it keeps the day), or at once if it was held since the letter came. False when nothing can hear
+        /// of a rite held (the deeper game hooks off, the rite gone, another day already waiting for one): kept at once, on the
+        /// council's word, as before.
+        /// </summary>
+        private bool RiteWaits(ChoiceLetter_CalendarDay letter, CalendarDay d, List<(CalendarDay day, int year)> with, Map map)
+        {
+            if (!RimfolkPatches.On || riteDayId != null || letter.ritual.NullOrEmpty()) return false;
+            var rite = RiteOf(letter.ritualId, letter.ritual);
+            string id = RiteId(rite);
+            if (id == null) return false;
+            int now = Find.TickManager.TicksGame;
+            riteDayId = d.id;
+            riteYear = letter.occurrence;
+            riteId = id;
+            riteName = letter.ritual;
+            riteFrom = Mathf.Min(letter.arrivalTick, now);
+            riteUntil = now + CalendarMath.RiteHours(GenLocalDate.HourOfDay(map)) * GenDate.TicksPerHour;
+            riteWith = string.Join(";", with.Select(w => w.day.id + "@" + w.year));
+            // Held already, between the letter and the answer.
+            var book = CalendarTracker.Instance;
+            if (book != null && book.ritesHeld.TryGetValue(id, out int held) && held >= riteFrom)
+            {
+                KeepWithRite();
+                return true;
+            }
+            Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_Cal_Ritual_Waits".Translate(TitleOf(d, with.Select(w => w.day).ToList()).Named("DAY"), riteName.Named("RITE")).Resolve(),
+                null, MessageTypeDefOf.NeutralEvent);
+            return true;
+        }
+
+        /// <summary>The days kept with the one waiting for its rite, and the year each comes round in.</summary>
+        private List<(CalendarDay day, int year)> RiteWith()
+        {
+            var list = new List<(CalendarDay day, int year)>();
+            if (riteWith.NullOrEmpty()) return list;
+            foreach (var part in riteWith.Split(';'))
+            {
+                int at = part.LastIndexOf('@');
+                if (at <= 0 || !int.TryParse(part.Substring(at + 1), out int year)) continue;
+                var x = Get(part.Substring(0, at));
+                if (x != null && x.id != riteDayId) list.Add((x, year));
+            }
+            return list;
+        }
+
+        private void ClearRite()
+        {
+            riteDayId = riteId = riteName = riteWith = null;
+            riteFrom = riteUntil = -1;
+        }
+
+        /// <summary>The rite was held: the day it waited for is kept, with the days kept with it, as the council answered.</summary>
+        private void KeepWithRite()
+        {
+            var map = HomeMap;
+            var d = Get(riteDayId);
+            string name = riteName;
+            int year = riteYear;
+            var with = RiteWith();
+            ClearRite();
+            if (d == null || map == null) return;
+            answerLabel = "CC_Cal_KeepRitual".Translate(name).Resolve();
+            answerByDefault = false;
+            keepingWith = with;
+            try
+            {
+                KeepDay(d, year, map, name, false, false, false, true);
+            }
+            finally
+            {
+                answerLabel = null;
+                keepingWith = null;
+            }
+        }
+
+        /// <summary>Once an hour while a day waits for its rite: not held in its time, the day passes this year, and the days kept with it.</summary>
+        private void WatchRite(Map map, int now)
+        {
+            var d = Get(riteDayId);
+            if (d == null)
+            {
+                ClearRite();
+                return;
+            }
+            if (now <= riteUntil) return;
+            string name = riteName;
+            var with = RiteWith();
+            ClearRite();
+            string title = TitleOf(d, with.Select(w => w.day).ToList());
+            Tell.Minor(NewsKind.Colony, Importance.Notable, map, "CC_Cal_Ritual_NotHeld".Translate(title.Named("DAY"), name.Named("RITE")).Resolve(), null, MessageTypeDefOf.NeutralEvent);
+            PassDay(d, map, true);
+            foreach (var w in with) PassDay(w.day, map, true);
+        }
+
+        /// <summary>
+        /// A rite of the colony's faith was held to its end (Epithets/NameRecords.cs, the hook on the game's rituals): a day
+        /// waiting for it at that home is kept now; and it is noted a while, for a day whose answer comes after it was held.
+        /// </summary>
+        public static void Notify_RiteHeld(Precept_Ritual rite, Map at)
+        {
+            var book = CalendarTracker.Instance;
+            string id = RiteId(rite);
+            if (book == null || id == null) return;
+            try
+            {
+                int now = Find.TickManager.TicksGame;
+                if (book.ritesHeld.Count > 40) book.ritesHeld.Clear();
+                book.ritesHeld[id] = now;
+                foreach (var cal in book.colonies.ToList())
+                    if (cal != null && cal.riteDayId != null && cal.riteId == id && now >= cal.riteFrom && (at == null || at == cal.HomeMap))
+                        cal.KeepWithRite();
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("calendar a rite held", e);
+            }
+        }
+
         /// <summary>The answer to a day's letter while it is carried out (KeepDay writes its record), else null.</summary>
         [Unsaved] private string answerLabel;
         [Unsaved] private bool answerByDefault;
@@ -492,7 +671,7 @@ namespace ColonyCouncil
         /// kept at supper instead of with a gathering of its own (the colony's pace). The days kept together with it
         /// (<see cref="keepingWith"/>) share its gathering, and each takes its step toward a tradition.
         /// </summary>
-        private void KeepDay(CalendarDay d, int occurrence, Map map, string ritual, bool byDefault, bool quiet = false, bool atSupper = false)
+        private void KeepDay(CalendarDay d, int occurrence, Map map, string ritual, bool byDefault, bool quiet = false, bool atSupper = false, bool riteHeld = false)
         {
             var comp = CouncilGameComponent.Instance;
             var home = AtHome(map);
@@ -503,7 +682,11 @@ namespace ColonyCouncil
             bool told = false;
             if (ritual != null)
             {
-                Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_Cal_Ritual_Chosen".Translate(d.label, ritual).Resolve(), null, MessageTypeDefOf.NeutralEvent);
+                // Held (the rite was waited for), or kept on the council's word where nothing hears of a rite held.
+                string said = riteHeld
+                    ? "CC_Cal_Ritual_Kept".Translate((with.Count > 0 ? title : d.label).CapitalizeFirst().Named("DAY"), ritual.Named("RITE")).Resolve()
+                    : "CC_Cal_Ritual_Chosen".Translate(d.label, ritual).Resolve();
+                Tell.Message(NewsKind.Colony, Importance.Notable, map, said, null, MessageTypeDefOf.NeutralEvent);
                 told = true;
             }
             else if (!quiet && atSupper && Gathers(d.way)) told = KeepAtSupper(d, map, home);
@@ -523,10 +706,18 @@ namespace ColonyCouncil
             if (!quiet) (ColonyState.For(map)?.offices ?? comp?.offices)?.Notify_CustomKept(home);
             if (!quiet) Journals(d, map, home, years);
             if (!quiet) Interplay.Notify_DayKept(d, home);
-            // A god's festival: its rite at the god's place, an offering, its people's visit (Gods/Worship/Festivals.cs).
+            // A god's festival: its rite at the god's place, an offering, its people's visit (Gods/Worship/Festivals.cs); one kept
+            // together with another day is kept as fully as on its own (let pass with it, it is let pass as on its own).
             if (!quiet && d.kind == CalendarKind.GodFestival) Safe("calendar a god's festival", () => Festivals.Kept(d, map, home));
+            if (!quiet)
+                foreach (var w in with.Where(w => w.day.kind == CalendarKind.GodFestival))
+                    Safe("calendar a god's festival kept with another day", () => Festivals.Kept(w.day, map, home));
             // The colony's midwinter (the winter god's festival, or the midwinter custom) with Vanilla Christmas Expanded's things (Gods/Among/Midwinter.cs).
-            if (!quiet) Safe("calendar midwinter", () => Midwinter.DayKept(d, map));
+            if (!quiet) Safe("calendar midwinter", () =>
+            {
+                Midwinter.DayKept(d, map);
+                foreach (var w in with) Midwinter.DayKept(w.day, map);
+            });
             // Kept together, and an empty place at the table (Social/Talk/SharedTimes.cs).
             if (!quiet) SharedTimes.DayKept(d, map, home);
             // The neighbours for good come to a day kept with a gathering (Camps/HoldingDays.cs).
@@ -745,6 +936,7 @@ namespace ColonyCouncil
                     if (S.socialWeb && comp?.social != null)
                         comp.social.Bump(giver, taker, TieKind.Friends, GiftTie, "CC_TieNote_Cal_Gift".Translate(day), true);
                     SocialLog.Add(giver, taker, "CC_Cal_GiftGiven".Translate(giver.Named("PAWN"), taker.Named("OTHER"), day.Named("DAY")).Resolve());
+                    QWDays.Gift(taker);
                 }, 16f, 1f);
             }
         }
@@ -909,8 +1101,11 @@ namespace ColonyCouncil
 
         // ---------------- Letting a day pass ----------------
 
-        /// <summary>The council lets the day pass this year. Nobody minds unless it was a tradition.</summary>
-        private void PassDay(CalendarDay d, Map map)
+        /// <summary>
+        /// The council lets the day pass this year. Nobody minds unless it was a tradition. <paramref name="quiet"/>: what let
+        /// it pass has said so already (a rite not held), so a day nobody expected passes without a line of its own.
+        /// </summary>
+        private void PassDay(CalendarDay d, Map map, bool quiet = false)
         {
             var comp = CouncilGameComponent.Instance;
             // A god's festival let pass displeases the god (Gods/Worship/Festivals.cs).
@@ -918,6 +1113,7 @@ namespace ColonyCouncil
             var result = CalendarMath.Pass(ref d.keptYears, ref d.tradition, ref d.breaks);
             if (result == CalendarMath.PassResult.Passed)
             {
+                if (quiet) return;
                 // Said its own way where the day has lines for it (a camp's gift, a world event, the faith's day, one brought home).
                 var home = AtHome(map);
                 var keeper = home.Count > 0 ? Keeper(d, home) : null;
@@ -960,6 +1156,7 @@ namespace ColonyCouncil
             }
             Tell.Letter(NewsKind.Colony, Importance.Notable, map, "CC_Tradition_BornTitle".Translate(d.label.CapitalizeFirst()).Resolve(), "CC_Tradition_BornText".Translate(d.label).Resolve(),
                 LetterDefOf.PositiveEvent);
+            QWDays.TraditionBorn(home);
             comp?.AddChronicle(new ChronicleEntry(ChronicleKind.Council, "CC_Chronicle_TraditionBorn".Translate(d.label).Resolve(), null));
             comp?.annals.Notify_TraditionBorn(d.label);
             CharacterTracker.For(map)?.Shift(new WayShift { tradition = 2f }, "CC_Cal_Way_Why".Translate(d.label).Resolve());
@@ -1123,9 +1320,9 @@ namespace ColonyCouncil
             }
             if (eveTalkDate == date || hour < 12 || hour > 20 || !Rand.Chance(0.25f)) return;
             int tomorrowYear = today + 1 >= CalendarMath.DaysPerYear ? year + 1 : year;
-            // Not a custom: its question may wait a few days for its weather.
-            var eve = days.Where(x => x.Dated && !x.Custom && !x.Personal && CalendarMath.DaysUntil(today, x.day) == 1 && x.lastYear < tomorrowYear
-                                      && (x.byPlayer || tomorrowYear > x.sinceYear))
+            // Not a custom: its question may wait a few days for its weather. Any day that comes tomorrow (as CalendarMath.Due
+            // has it, by the year it last came round): a god's festival in its first year too.
+            var eve = days.Where(x => x.Dated && !x.Custom && !x.Personal && CalendarMath.DaysUntil(today, x.day) == 1 && x.lastYear < tomorrowYear)
                 .OrderByDescending(x => x.Standing).FirstOrDefault();
             // Brought up once that evening, by two who are together (tried again at a later hour if nobody is).
             if (eve == null || DoTalk(eve, map, "Council_Cal_Talk_Eve", YearsOf(eve, tomorrowYear))) eveTalkDate = date;
@@ -1196,19 +1393,47 @@ namespace ColonyCouncil
         /// </summary>
         private void WatchFoundingEvent(Map map, int now)
         {
-            if (now > foundingWaitUntil)
+            var d = Get("founding");
+            if (d == null)
             {
                 foundingWaitUntil = -1;
                 return;
             }
             var feast = DefDatabase<ThoughtDef>.GetNamedSilentFail("Council_Evt_FoundingFeast");
             var supper = DefDatabase<ThoughtDef>.GetNamedSilentFail("Council_Evt_FoundingDay");
-            bool marked = AtHome(map).Any(p => p.needs?.mood?.thoughts?.memories?.Memories?.Any(m => m != null && (m.def == feast || m.def == supper) && m.age < GenDate.TicksPerDay) ?? false);
-            if (!marked) return;
+            // The event's answer may have come the day before the calendar's own date (its days are the game's, the calendar's
+            // the home's): any of its memories from the last few days.
+            bool marked = AtHome(map).Any(p => p.needs?.mood?.thoughts?.memories?.Memories?.Any(m => m != null && (m.def == feast || m.def == supper) && m.age < FoundingMarkTicks) ?? false);
+            if (marked)
+            {
+                foundingWaitUntil = -1;
+                KeepDay(d, foundingWaitYear, map, null, false, true);
+                return;
+            }
+            if (now <= foundingWaitUntil) return;
+            // The founding event didn't come in its days (its events off, a fight through them, a question waiting): the
+            // calendar keeps the day itself, with its own letter, at a daytime hour with nothing hostile about; past its
+            // grace, the day is spent without blame, as any day nobody could mark.
+            if (!CalendarMath.FoundingFallsBack(now, foundingWaitUntil))
+            {
+                foundingWaitUntil = -1;
+                if (!d.Personal) Tell.Minor(NewsKind.Colony, Importance.Notable, map, "CC_Cal_Missed".Translate(d.label.CapitalizeFirst()).Resolve(), null, MessageTypeDefOf.NeutralEvent);
+                return;
+            }
+            int hour = GenLocalDate.HourOfDay(map);
+            if (hour < 9 || hour > 20 || MapFacts.ThreatOn(map) || LetterWaiting(map)) return;
             foundingWaitUntil = -1;
-            var d = Get("founding");
-            if (d != null) KeepDay(d, foundingWaitYear, map, null, false, true);
+            var home = AtHome(map);
+            if (home.Count == 0) return;
+            SendLetter(d, foundingWaitYear, map, home, YearsOf(d, foundingWaitYear));
         }
+
+        /// <summary>The founding event's answer counts for the day from this long before the day came round.</summary>
+        private const int FoundingMarkTicks = GenDate.TicksPerDay * 3;
+
+        /// <summary>A day's letter of this colony still waiting (one of another colony's doesn't hold it back).</summary>
+        private static bool LetterWaiting(Map map) =>
+            Find.LetterStack.LettersListForReading.Any(l => l is ChoiceLetter_CalendarDay c && !c.resolved && Homes.HoldsBack(Homes.MapOf(c.home), map));
 
         // ---------------- Ideology ----------------
 
@@ -1303,7 +1528,8 @@ namespace ColonyCouncil
                 int until = CalendarMath.DaysUntil(today, d.day);
                 if (until == 0 || until > 5) continue;
                 int occ = today + until >= CalendarMath.DaysPerYear ? year + 1 : year;
-                if (d.lastYear >= occ || (!d.byPlayer && occ <= d.sinceYear)) continue;
+                // Whatever comes round (CalendarMath.Due, by the year it last came round): a god's festival or a birthday in its first year too.
+                if (d.lastYear >= occ) continue;
                 list.Add(new WorldNote
                 {
                     title = Named(this, d.label.CapitalizeFirst()),
@@ -1350,6 +1576,8 @@ namespace ColonyCouncil
         public bool resolved;
         /// <summary>The faith's rite that would suit the day (Ideology), by name; null when there's none.</summary>
         public string ritual;
+        /// <summary>That rite as the game knows it (its load id), so the day knows it when it is held; an older letter has none (by name).</summary>
+        public string ritualId;
         public string keepLabel;
         /// <summary>The colony whose day it is (its key, <see cref="Homes.KeyOf"/>); an older letter has none (the seat's).</summary>
         public int home = HomesMath.None;
@@ -1406,6 +1634,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref occurrence, "occurrence");
             Scribe_Values.Look(ref resolved, "resolved");
             Scribe_Values.Look(ref ritual, "ritual");
+            Scribe_Values.Look(ref ritualId, "ritualId");
             Scribe_Values.Look(ref keepLabel, "keepLabel");
             Scribe_Values.Look(ref home, "home", HomesMath.None);
             Scribe_Values.Look(ref atSupper, "atSupper");

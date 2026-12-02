@@ -126,6 +126,8 @@ namespace ColonyCouncil
         {
             if (d?.building == null || d.defName == null) return false;
             string n = d.defName;
+            // Not a shield that only carries the word (Vanilla Psycasts Expanded's shrineshields).
+            if (n.IndexOf("Shield", StringComparison.OrdinalIgnoreCase) >= 0) return false;
             return n.IndexOf("Altar", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Ideogram", StringComparison.OrdinalIgnoreCase) >= 0
                    || n.IndexOf("Shrine", StringComparison.OrdinalIgnoreCase) >= 0;
         }
@@ -351,10 +353,13 @@ namespace ColonyCouncil
             {
                 string cause = "CC_FaithEve_Cause".Translate().Resolve();
                 float sway = FaithCouncilMath.EveningSway(q);
+                // Through faith among the people (Faith/FaithPeople.cs), so each one's page says what moved them, and their
+                // view about faith keeps in step with how sure they are, as after a talk.
+                string note = "CC_FaithEve_Note".Translate(speaker.Named("OTHER"), faith.name.Named("FAITH")).Resolve();
                 foreach (var o in others)
-                    if (Faiths.Sway(o, speaker, sway, cause) == Faiths.SwayResult.Moved) moved.Add(o);
+                    if (FaithPeople.Sway(o, speaker, sway, cause, note) == Faiths.SwayResult.Moved) moved.Add(o);
                 float steady = FaithCouncilMath.EveningSteady(q) * Interplay.FaithFactor(play.map);
-                foreach (var b in believers) Faiths.Steady(b, steady);
+                foreach (var b in believers) FaithPeople.Steady(b, steady);
                 var thought = tier == EveningTier.Fine ? FaithCouncilDefs.FineEvening : FaithCouncilDefs.GoodEvening;
                 string why = "CC_FaithEve_ThoughtCause".Translate(faith.name.Named("FAITH"), speaker.Named("SPEAKER")).Resolve();
                 foreach (var a in attended)
@@ -363,6 +368,8 @@ namespace ColonyCouncil
                 if (mem != null)
                     foreach (var o in others)
                         SharedMemories.Add(speaker, o, mem, "CC_FaithEve_MemLabel".Translate(faith.name.Named("FAITH")).Resolve(), 0.7f);
+                // Quiet Wonders: a soft glow at the altar (over the speaker without one), a sparkle over each one it moved.
+                QWDays.Evening(play.map, atAltar ? plan.place : null, speaker, moved, tier == EveningTier.Fine);
             }
 
             // How it went, said when the gathering ends (its closing words), and kept in the chronicle and the journals.

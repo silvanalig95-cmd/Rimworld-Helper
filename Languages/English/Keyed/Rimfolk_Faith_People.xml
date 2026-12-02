@@ -60,7 +60,7 @@
   <CC_FaithP_NoteMoved>{WHAT}: certainty {PTS}</CC_FaithP_NoteMoved>
   <CC_FaithP_NoteConverted>took up {FAITH}</CC_FaithP_NoteConverted>
   <CC_FaithP_NoteCrisisTip>A crisis of faith: something hard that happened to them shook how firmly they hold their ideoligion. It is also listed among the things that shaped them.</CC_FaithP_NoteCrisisTip>
-  <CC_FaithP_NoteTalkTip>A talk about their ideoligion that moved them.</CC_FaithP_NoteTalkTip>
+  <CC_FaithP_NoteTalkTip>A talk about their ideoligion, an ideoligion evening they heard, or an evening spent learning another, that moved them.</CC_FaithP_NoteTalkTip>
   <CC_FaithP_CertaintyTip>Certainty is the game's own: how firmly someone holds their ideoligion, from 0 to 100%. Devout from {DEVOUT}, wavering under {WAVERING}. When it runs out, they take up the ideoligion of whoever wore it down.</CC_FaithP_CertaintyTip>
   <CC_FaithP_CertaintyDrift>The game moves it {0} a day now, by their mood: content colonists win certainty back, unhappy ones lose it.</CC_FaithP_CertaintyDrift>
   <CC_FaithP_AsksTip>Moods that come from the ideoligion's own precepts: what it expects of its believers (a ritual held lately, a table to eat at, a place of its own, a role filled) and doesn't have here. Giving the ideoligion what it asks improves their mood. If the bad mood goes on day after day, it can lower their certainty.</CC_FaithP_AsksTip>

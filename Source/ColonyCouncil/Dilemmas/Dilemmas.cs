@@ -1490,6 +1490,7 @@ namespace ColonyCouncil
                 {
                     foreach (var p in colonists) CouncilGameComponent.GiveThought(p, CouncilDefOf.Council_TraditionKept);
                     VisualTouches.Tradition(colonists, label);
+                    QWDays.TraditionBorn(colonists);
                     Tell.Letter(NewsKind.Colony, Importance.Notable, ctx.map, "CC_Tradition_BornTitle".Translate(label.CapitalizeFirst()).Resolve(),
                         "CC_Tradition_BornText".Translate(label).Resolve(), LetterDefOf.PositiveEvent);
                     comp.AddChronicle(new ChronicleEntry(ChronicleKind.Council, "CC_Chronicle_TraditionBorn".Translate(label).Resolve(), null));

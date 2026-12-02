@@ -49,6 +49,9 @@
   <CC_Cal_Ritual_Feast>The followers of {0} have a rite of their own for days like this: the {1}. Holding it instead of the colony's feast counts as keeping the day.</CC_Cal_Ritual_Feast>
   <CC_Cal_Ritual_Remembrance>The followers of {0} keep their own rite for the dead, the {1}. A memorial held today would suit the day.</CC_Cal_Ritual_Remembrance>
   <CC_Cal_Ritual_Chosen>The colony will keep {0} with the {1}. Start it from the ritual's spot when everyone is ready.</CC_Cal_Ritual_Chosen>
+  <CC_Cal_Ritual_Waits>The colony will keep {DAY} with the {RITE}. Start it from the ritual's spot when everyone is ready, today or tomorrow. Held, it keeps the day; if it isn't held by then, the day passes this year.</CC_Cal_Ritual_Waits>
+  <CC_Cal_Ritual_Kept>{DAY} was kept with the {RITE}.</CC_Cal_Ritual_Kept>
+  <CC_Cal_Ritual_NotHeld>The {RITE} wasn't held, so {DAY} passed this year.</CC_Cal_Ritual_NotHeld>
 
   <!-- Messages. -->
   <CC_Cal_Kept>{0} was kept ({1}).</CC_Cal_Kept>
