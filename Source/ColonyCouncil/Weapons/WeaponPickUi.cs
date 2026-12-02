@@ -435,14 +435,12 @@ namespace ColonyCouncil
     public static class Patch_WeaponPickGearTab
     {
         private static bool broken;
-        private static readonly MethodInfo SelPawn = AccessTools.PropertyGetter(typeof(ITab_Pawn_Gear), "SelPawnForGear");
-
         public static void Postfix(ITab_Pawn_Gear __instance, ref float curY, float width)
         {
             if (broken || !WeaponPickGearTab.On) return;
             try
             {
-                if (SelPawn?.Invoke(__instance, null) is Pawn p) WeaponPickGearTab.Draw(ref curY, width, p);
+                if (GameGetters.GearPawn(__instance) is Pawn p) WeaponPickGearTab.Draw(ref curY, width, p);
             }
             catch (Exception e)
             {

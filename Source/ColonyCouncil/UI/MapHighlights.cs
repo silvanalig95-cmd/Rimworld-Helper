@@ -62,9 +62,16 @@ namespace ColonyCouncil
             Add(h);
         }
 
-        /// <summary>The highlights still current (added within the last couple of frames, or held) on this map.</summary>
-        public static IEnumerable<MapHighlight> Current(Map map)
+        private static readonly List<MapHighlight> current = new List<MapHighlight>();
+
+        /// <summary>
+        /// The highlights still current (added within the last couple of frames, or held) on this map: a list kept for the
+        /// caller to read at once (the next call fills it again), so the map's every frame makes nothing new.
+        /// </summary>
+        public static List<MapHighlight> Current(Map map)
         {
+            current.Clear();
+            if (all.Count == 0) return current;
             int now = Time.frameCount;
             stale.Clear();
             float real = Time.realtimeSinceStartup;
@@ -72,7 +79,8 @@ namespace ColonyCouncil
                 if (now - kv.Value.frame > 2 && real > kv.Value.until) stale.Add(kv.Key);
             foreach (var k in stale) all.Remove(k);
             foreach (var h in all.Values)
-                if (h.map == map) yield return h;
+                if (h.map == map) current.Add(h);
+            return current;
         }
     }
 

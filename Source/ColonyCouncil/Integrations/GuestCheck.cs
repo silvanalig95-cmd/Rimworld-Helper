@@ -285,7 +285,6 @@ namespace ColonyCouncil
 
         /// <summary>The inspect pane's top as the guest tab saw it last (-1 until read).</summary>
         private static float paneTop = -1f;
-        private static readonly MethodInfo PaneTopGetter = AccessTools.PropertyGetter(typeof(InspectTabBase), "PaneTopY");
 
         /// <summary>The checklist's own height at this width (the verdict and the lines), as <see cref="DrawBody"/> draws it.</summary>
         private static float BodyHeight(Check c, Pawn g, float w)
@@ -420,7 +419,7 @@ namespace ColonyCouncil
         internal static void Size(ITab tab, Pawn g)
         {
             if (tab == null) return;
-            if (PaneTopGetter != null && PaneTopGetter.Invoke(tab, null) is float top) paneTop = top;
+            if (GameGetters.PaneTop(tab, out float top)) paneTop = top;
             ref Vector2 size = ref TabSize(tab);
             if (baseHeight < 0f) baseHeight = size.y;
             size.y = (On || GuestHelpTab.On) && g != null && g == sizedFor ? Mathf.Min(MaxTabHeight, Mathf.Max(baseHeight, wanted)) : baseHeight;
@@ -438,7 +437,6 @@ namespace ColonyCouncil
     {
         private static bool broken;
         private static FieldInfo listingField;
-        private static readonly MethodInfo SelPawnGetter = AccessTools.PropertyGetter(typeof(ITab), "SelPawn");
 
         public static bool Prepare() => Target() != null;
 
@@ -456,7 +454,7 @@ namespace ColonyCouncil
             {
                 listingField ??= AccessTools.Field(__instance.GetType(), "listingStandard");
                 var listing = listingField?.GetValue(listingField.IsStatic ? null : __instance) as Listing_Standard;
-                var pawn = SelPawnGetter?.Invoke(__instance, null) as Pawn;
+                var pawn = GameGetters.TabPawn(__instance);
                 if (help) GuestHelpTab.Draw(listing, pawn);
                 if (check) GuestCheck.Draw(listing, pawn);
                 GuestCheck.Grown(listing, pawn);
@@ -474,7 +472,6 @@ namespace ColonyCouncil
     public static class Patch_GuestCheckTabSize
     {
         private static bool broken;
-        private static readonly MethodInfo SelPawnGetter = AccessTools.PropertyGetter(typeof(ITab), "SelPawn");
 
         public static bool Prepare() => Target() != null;
 
@@ -489,7 +486,7 @@ namespace ColonyCouncil
             if (broken) return;
             try
             {
-                GuestCheck.Size(__instance as ITab, SelPawnGetter?.Invoke(__instance, null) as Pawn);
+                GuestCheck.Size(__instance as ITab, GameGetters.TabPawn(__instance));
             }
             catch (Exception e)
             {

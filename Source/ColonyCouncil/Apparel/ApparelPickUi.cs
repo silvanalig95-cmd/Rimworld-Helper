@@ -394,15 +394,13 @@ namespace ColonyCouncil
     public static class Patch_ApparelPickGearTab
     {
         private static bool broken;
-        private static readonly MethodInfo SelPawn = AccessTools.PropertyGetter(typeof(ITab_Pawn_Gear), "SelPawnForGear");
-
         [HarmonyPriority(Priority.Low)]
         public static void Postfix(ITab_Pawn_Gear __instance, ref float curY, float width)
         {
             if (broken || !ApparelPickGearTab.On) return;
             try
             {
-                if (SelPawn?.Invoke(__instance, null) is Pawn p) ApparelPickGearTab.Draw(ref curY, width, p);
+                if (GameGetters.GearPawn(__instance) is Pawn p) ApparelPickGearTab.Draw(ref curY, width, p);
             }
             catch (Exception e)
             {

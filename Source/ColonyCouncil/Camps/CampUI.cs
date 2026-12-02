@@ -175,6 +175,23 @@ namespace ColonyCouncil
         /// <summary>A row's acts and switches: as wide as they were, more on a wider window (DialogsMath).</summary>
         private static float actW = 360f, checkW = 460f;
 
+        /// <summary>One of the asks as its row shows it: its words, its tooltip, and why it can't be asked now (null: it can).</summary>
+        private sealed class AskRow
+        {
+            public CampAsk ask;
+            public string label, tip, why;
+        }
+
+        /// <summary>
+        /// The asks' rows and the silver at hand, worked out once a second and again after each click here, not on every GUI
+        /// event: the game is paused while a camp is talked to, so nothing else changes them meanwhile, and an ask is checked
+        /// again as it is made (Camp.DoAsk).
+        /// </summary>
+        private readonly List<AskRow> askRows = new List<AskRow>();
+        private int silverNow;
+        private float lookedAt = -10f;
+        private bool stale = true;
+
         public Dialog_Camp(Camp camp, bool terms) : base("Camp")
         {
             this.camp = camp;
@@ -215,6 +232,7 @@ namespace ColonyCouncil
                 y += UiKit.MeterHeight + 8f;
                 if (!reply.NullOrEmpty()) y += UiKit.Paragraph(0f, y, w, reply, UiKit.Quote) + 8f;
                 bool here = camp.Settled || camp.phase == CampPhase.Coming;
+                LookAgain();
 
                 // Trade
                 if (camp.trader != null)
@@ -250,7 +268,7 @@ namespace ColonyCouncil
                 // Gifts and hiring
                 y += UiKit.SectionTitle(0f, y, w, "CC_Camp_Dlg_Goodwill".Translate(), Icons.Heart, UiKit.Good);
                 int gift = CampAnswers.GiftSize(camp);
-                int silver = CampAnswers.Silver(camp.map);
+                int silver = silverNow;
                 if (Button(ref y, "CC_Camp_Opt_Gift".Translate(gift.Named("COUNT")).Resolve(), silver >= gift, silver >= gift ? null : NotEnough(gift)))
                     reply = CampAnswers.Gift(camp, gift);
                 var willing = camp.willing.Where(p => p != null && camp.Here.Contains(p)).ToList();
@@ -267,17 +285,11 @@ namespace ColonyCouncil
                 y += 6f;
 
                 // What the colony can ask of this kind of camp (CampAsks.cs): play at a feast, sit vigil, teach, sell a beast.
-                if (camp.kind.asks?.Any(x => x != null && !x.theyAsk) ?? false)
+                if (askRows.Count > 0)
                 {
                     y += UiKit.SectionTitle(0f, y, w, "CC_CampAsk_Section".Translate(), Icons.Visitor, UiKit.StrangerColor);
-                    foreach (var a in camp.kind.asks.Where(x => x != null && !x.theyAsk))
-                    {
-                        int cost = camp.AskCost(a);
-                        string thing = camp.AskThing(a);
-                        string why = camp.AskBlocked(a);
-                        string tip = a.tip.NullOrEmpty() ? null : camp.Format(a.tip, null, camp.AskColonist(a), cost, thing);
-                        if (Button(ref y, camp.Format(a.label, null, camp.AskColonist(a), cost, thing), why == null, why, null, tip)) reply = camp.DoAsk(a);
-                    }
+                    foreach (var row in askRows)
+                        if (Button(ref y, row.label, row.why == null, row.why, null, row.tip)) reply = camp.DoAsk(row.ask);
                     y += 6f;
                 }
 
@@ -319,6 +331,27 @@ namespace ColonyCouncil
 
         private string NotEnough(int amount) => "CC_Dilemma_NotEnough".Translate(amount, ThingDefOf.Silver.label).ToString();
 
+        /// <summary>The asks' rows and the silver at hand, again once a second or after a click here (<see cref="askRows"/>).</summary>
+        private void LookAgain()
+        {
+            float now = Time.realtimeSinceStartup;
+            if (!stale && now - lookedAt < 1f && now >= lookedAt) return;
+            stale = false;
+            lookedAt = now;
+            silverNow = CampAnswers.Silver(camp.map);
+            askRows.Clear();
+            if (camp.kind.asks == null) return;
+            foreach (var a in camp.kind.asks)
+            {
+                if (a == null || a.theyAsk) continue;
+                int cost = camp.AskCost(a);
+                string thing = camp.AskThing(a);
+                string why = camp.AskBlocked(a);
+                string tip = a.tip.NullOrEmpty() ? null : camp.Format(a.tip, null, camp.AskColonist(a), cost, thing);
+                askRows.Add(new AskRow { ask = a, label = camp.Format(a.label, null, camp.AskColonist(a), cost, thing), tip = tip, why = why });
+            }
+        }
+
         private static void Check(ref float y, float w, string label, ref bool value, string tip, bool possible)
         {
             var r = new Rect(0f, y, Mathf.Min(w, checkW), 26f);
@@ -333,7 +366,8 @@ namespace ColonyCouncil
             y += 28f;
         }
 
-        private static bool Button(ref float y, string label, bool active, string why, Pawn portrait = null, string tip = null)
+        /// <summary>A row's act; a click on it has the rows worked out again for the next frame.</summary>
+        private bool Button(ref float y, string label, bool active, string why, Pawn portrait = null, string tip = null)
         {
             float x = 0f;
             if (portrait != null)
@@ -343,6 +377,7 @@ namespace ColonyCouncil
             }
             var r = new Rect(x, y, actW, 28f);
             bool clicked = UiKit.Button(r, label, ButtonKind.Normal, active);
+            if (clicked) stale = true;
             string t = why ?? tip;
             if (!t.NullOrEmpty()) TooltipHandler.TipRegion(r, t);
             y += 34f;

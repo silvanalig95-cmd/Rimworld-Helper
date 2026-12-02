@@ -132,5 +132,25 @@ namespace ColonyCouncil
 
         /// <summary>A value between two by a share 0 to 1.</summary>
         public static float Between(float a, float b, float t) => a + (b - a) * (t < 0f ? 0f : t > 1f ? 1f : t);
+
+        /// <summary>
+        /// How many cells past the edge of the camera's view an effect is still made (its drift and its size can carry it in;
+        /// the largest the gods make are a few cells across).
+        /// </summary>
+        public const int ViewMargin = 6;
+
+        /// <summary>A cell within the view (its corners inclusive) widened by <see cref="ViewMargin"/>.</summary>
+        public static bool InView(int x, int z, int minX, int minZ, int maxX, int maxZ) =>
+            x >= minX - ViewMargin && x <= maxX + ViewMargin && z >= minZ - ViewMargin && z <= maxZ + ViewMargin;
+
+        /// <summary>
+        /// The longest an effect may last (its rise, its life and its rest, in seconds) to be left unmade out of view: over before
+        /// anyone could look there. A longer one (a mist, a vapour, a thread of smoke) is still made, so whoever jumps to an
+        /// event sees what its words say.
+        /// </summary>
+        public const float BriefSeconds = 3f;
+
+        /// <summary>An effect over within <see cref="BriefSeconds"/>.</summary>
+        public static bool Brief(float air, float life, float rest) => air + life + rest <= BriefSeconds;
     }
 }
