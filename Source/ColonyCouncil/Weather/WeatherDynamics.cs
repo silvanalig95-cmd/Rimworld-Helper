@@ -69,6 +69,8 @@ namespace ColonyCouncil
 
             public void Expose()
             {
+                // Whoever made the forecast is gone from the world (discarded): not saved by reference.
+                if (Scribe.mode == LoadSaveMode.Saving && by != null && by.Discarded) by = null;
                 Scribe_Collections.Look(ref pulls, "weatherPulls", LookMode.Value);
                 Scribe_Values.Look(ref pin, "forecastPin");
                 Scribe_Values.Look(ref said, "forecastSaid");
@@ -98,24 +100,30 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// A weather's traits from its def: lightning makes a storm, a fog overlay fog, sand dust; a double rainbow (the
-        /// only very good weather), one that poisons, one a monolith brings or one with a mood of its own is special.
+        /// A weather's traits from its def: lightning makes a storm (a sandstorm without it is dust), a fog overlay fog,
+        /// sand dust, Odyssey's torrential rain a downpour; special as <see cref="WeatherDynamicsMath.Special"/> reads it
+        /// (a double rainbow, one that poisons, one a monolith brings, one with a mood of its own, a very bad one that isn't
+        /// a storm). The game's soaking wet under rain is no mood of its own: read as one, every rain of the game's was
+        /// special and left out of everything here (the review of the weather, 2 December 2026).
         /// </summary>
         private static WeatherTraits TraitsOf(WeatherDef w)
         {
             string n = w.defName.ToLowerInvariant();
             bool lightning = w.eventMakers?.Any(e => e?.eventClass != null && e.eventClass.Name.IndexOf("Lightning", StringComparison.OrdinalIgnoreCase) >= 0) ?? false;
             bool fogOverlay = w.overlayClasses?.Any(t => t != null && t.Name.IndexOf("Fog", StringComparison.OrdinalIgnoreCase) >= 0) ?? false;
+            bool dust = w.sandRate > 0f || n.Contains("dust") || n.Contains("sand");
             return new WeatherTraits
             {
                 rainRate = w.rainRate,
                 snowRate = w.snowRate,
-                storm = lightning || Flavor.IsStorm(w),
+                storm = lightning || Flavor.IsStorm(w) && !dust,
                 fog = fogOverlay || n.Contains("fog"),
                 windy = n.Contains("wind") || (w.windSpeedFactor >= 2.5f && w.rainRate < 0.1f && w.snowRate < 0.05f),
                 cloudy = n.Contains("cloud") || n.Contains("overcast"),
-                dust = w.sandRate > 0f || n.Contains("dust") || n.Contains("sand"),
-                special = w.favorability == Favorability.VeryGood || w.doToxicBuildup || w.minMonolithLevel > 0 || w.weatherThought != null
+                dust = dust,
+                torrent = WeatherDynamicsMath.Torrential(w.defName, w.workerClass?.Name, w.overlayClasses?.Where(t => t != null).Select(t => t.Name)),
+                special = WeatherDynamicsMath.Special(w.defName, w.weatherThought?.defName, w.favorability == Favorability.VeryGood, w.favorability == Favorability.VeryBad,
+                    w.doToxicBuildup, w.minMonolithLevel > 0, lightning)
             };
         }
 
@@ -297,32 +305,55 @@ namespace ColonyCouncil
             return st.factors.TryGetValue(w, out float f) ? f : 1f;
         }
 
-        /// <summary>The factors for every weather the biome has, worked out once for the choice being made.</summary>
+        /// <summary>
+        /// The factors for every weather the game chooses among on this map (its own list: the biome's, and Odyssey's tile
+        /// weathers with it), worked out once for the choice being made. Each is weighed as the game weighs it now (the
+        /// rain held off, fifteen times the rain on a big fire, the conditions' factors, the warmth), so together the
+        /// ordinary weathers keep the very chance the game gives them; while they are worked out the factors are empty, so
+        /// the game's own weights come back unchanged.
+        /// </summary>
         private static void Share(Map map, WeatherBook book, int tick)
         {
             var st = book.dyn;
             st.factorsTick = tick;
             st.factors.Clear();
-            var list = map.Biome.baseWeatherCommonalities;
-            if (list == null || list.Count == 0) return;
+            var list = Choices(map);
+            if (list.Count == 0) return;
             var b = Land(map, st);
             var n = Now(map, book, b);
-            var cur = map.weatherManager.curWeather;
-            float temp = map.mapTemperature.OutdoorTemp;
+            var wd = map.weatherDecider;
             var ks = new WeatherKind[list.Count];
             var ws = new float[list.Count];
             var fs = new float[list.Count];
             for (int i = 0; i < list.Count; i++)
             {
-                var w = list[i]?.weather;
-                if (w == null) continue;
-                ks[i] = KindOf(w);
-                bool could = w.temperatureRange.Includes(temp) && !(w == cur && !w.repeatable);
-                ws[i] = could ? list[i].commonality * (w.commonalityRainfallFactor?.Evaluate(map.TileInfo.rainfall) ?? 1f) : 0f;
+                ks[i] = KindOf(list[i]);
+                ws[i] = Commonality(wd, list[i]);
             }
             WeatherDynamicsMath.Shared(ks, ws, n, b, fs);
-            for (int i = 0; i < list.Count; i++)
-                if (list[i]?.weather != null) st.factors[list[i].weather] = fs[i];
+            for (int i = 0; i < list.Count; i++) st.factors[list[i]] = fs[i];
+        }
+
+        /// <summary>The weathers the game chooses among on this map, each once (its WeatherCommonalities; the biome's list if that can't be read).</summary>
+        private static List<WeatherDef> Choices(Map map)
+        {
+            var list = new List<WeatherDef>();
+            try
+            {
+                var records = map.weatherDecider?.WeatherCommonalities;
+                if (records != null)
+                    foreach (var r in records)
+                        if (r?.weather != null && !list.Contains(r.weather)) list.Add(r.weather);
+            }
+            catch (Exception e)
+            {
+                list.Clear();
+                CouncilLog.ErrorOnce("weather choice: the game's list", e);
+            }
+            if (list.Count == 0 && map.Biome?.baseWeatherCommonalities != null)
+                foreach (var r in map.Biome.baseWeatherCommonalities)
+                    if (r?.weather != null && !list.Contains(r.weather)) list.Add(r.weather);
+            return list;
         }
 
         // ---------------- The temperature ----------------
@@ -409,6 +440,12 @@ namespace ColonyCouncil
             st.hourTemps[now / GenDate.TicksPerHour % 24] = map.mapTemperature.OutdoorTemp - st.offset;
             st.hoursSeen++;
             st.pulls.RemoveAll(p => !Pull(p, out _, out _, out int until) || until <= now);
+            // The one who foretold it died or is gone from the world: nobody expects it any more (the weather foretold still comes).
+            if (st.by != null && (st.by.Dead || st.by.Discarded))
+            {
+                st.by = null;
+                st.said = null;
+            }
             // Whoever got the last forecast wrong owns up to it now and then.
             if (st.missedBy != null)
             {
@@ -447,10 +484,10 @@ namespace ColonyCouncil
             var said = next;
             if (!Rand.Chance(accuracy))
             {
-                var other = map.Biome.baseWeatherCommonalities?
-                    .Where(r => r?.weather != null && Group(KindOf(r.weather)) != Group(KindOf(next)) && KindOf(r.weather) != WeatherKind.Special && Commonality(wd, r.weather) > 0f)
-                    .ToList();
-                if (!other.NullOrEmpty()) said = other.RandomElementByWeight(r => r.commonality).weather;
+                // Wrong: another weather that could come now, of another kind, by the game's own weights.
+                var weights = Choices(map).Where(w => Group(KindOf(w)) != Group(KindOf(next)) && KindOf(w) != WeatherKind.Special)
+                    .Select(w => (w, c: Commonality(wd, w))).Where(x => x.c > 0f).ToList();
+                if (weights.Count > 0) said = weights.RandomElementByWeight(x => x.c).w;
             }
             st.pin = next.defName;
             st.said = Group(KindOf(said));

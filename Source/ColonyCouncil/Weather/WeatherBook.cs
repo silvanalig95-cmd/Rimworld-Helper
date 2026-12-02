@@ -134,9 +134,11 @@ namespace ColonyCouncil
             }
             if (!Sched.Hourly(tick, Sched.Weather) || !map.IsPlayerHome || map.weatherManager == null) return;
             using var clock = PassClock.Time(Pass.Weather);
+            // A home with no weather of its own (a gravship's in orbit, a pocket map): no record, no rain to wash, no storm.
+            bool weather = HasWeather(map);
             try
             {
-                Hour(tick);
+                if (weather) Hour(tick);
             }
             catch (Exception e)
             {
@@ -160,13 +162,19 @@ namespace ColonyCouncil
             }
             try
             {
-                RainWash.Hourly(map);
+                if (weather) RainWash.Hourly(map);
             }
             catch (Exception e)
             {
                 CouncilLog.ErrorOnce("rain washing", e);
             }
         }
+
+        /// <summary>
+        /// The map has weather of its own to keep a record of: not in a vacuum (a home in orbit, where the coldest night
+        /// would be the void's and a season would be named for it), not a pocket map.
+        /// </summary>
+        public static bool HasWeather(Map map) => map != null && !map.IsPocketMap && !(map.Biome?.inVacuum ?? false);
 
         private void Hour(int tick)
         {

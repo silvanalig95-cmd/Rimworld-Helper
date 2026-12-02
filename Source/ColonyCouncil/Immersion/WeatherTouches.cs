@@ -13,6 +13,8 @@ namespace ColonyCouncil
     /// breath showing on a bitter morning (or any time in hard cold), steam off an outdoor fire's pot in the cold, steam
     /// from the sauna's door on a freezing day, and a colonist who dreads storms flinching at a lightning flash (anyone
     /// near a strike does too). Nothing is changed but what's drawn; the flinch is the game's own small jolt of a pawn.
+    /// The breath and the steam are Quiet Wonders' steam (and its vapour from a sauna door left open) where it shows, the
+    /// game's air puffs otherwise (the review of the weather, 2 December 2026).
     /// </summary>
     public static class WeatherTouches
     {
@@ -68,6 +70,8 @@ namespace ColonyCouncil
             {
                 if (!view.Contains(p.Position) || p.Position.Roofed(map) || !p.Awake() || !Rand.Chance(0.3f)) continue;
                 var at = p.DrawPos + new Vector3(Rand.Range(-0.1f, 0.1f), 0f, 0.35f);
+                // Quiet Wonders' steam, small, first; the game's air puff when it shows nothing.
+                if (QuietWondersFx.Show(map, "QW_Steam", at, null, 0.5f)) continue;
                 var data = FleckMaker.GetDataStatic(at, map, FleckDefOf.AirPuff, Rand.Range(0.25f, 0.35f));
                 data.velocityAngle = Rand.Range(-30f, 30f);
                 data.velocitySpeed = Rand.Range(0.15f, 0.3f);
@@ -83,7 +87,8 @@ namespace ColonyCouncil
                 if (fire == null || !fire.Spawned || !view.Contains(fire.Position) || !Rand.Chance(0.6f)) continue;
                 var fuel = fire.TryGetComp<CompRefuelable>();
                 if (fuel != null && !fuel.HasFuel) continue;
-                FleckMaker.ThrowAirPuffUp(fire.DrawPos + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, 0.25f), map);
+                var at = fire.DrawPos + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, 0.25f);
+                if (!QuietWondersFx.Show(map, "QW_Steam", at)) FleckMaker.ThrowAirPuffUp(at, map);
             }
         }
 
@@ -109,8 +114,14 @@ namespace ColonyCouncil
                     if (!c.InBounds(map) || !view.Contains(c)) continue;
                     var door = c.GetDoor(map);
                     if (door == null) continue;
-                    FleckMaker.ThrowAirPuffUp(door.DrawPos + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, 0.3f), map);
-                    if (door.Open) FleckMaker.ThrowAirPuffUp(door.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.5f), map);
+                    var at = door.DrawPos + new Vector3(Rand.Range(-0.2f, 0.2f), 0f, 0.3f);
+                    if (!QuietWondersFx.Show(map, "QW_Steam", at)) FleckMaker.ThrowAirPuffUp(at, map);
+                    if (door.Open)
+                    {
+                        // A cloud when the door stands open: Quiet Wonders' vapour, else the game's puff.
+                        var cloud = door.DrawPos + new Vector3(Rand.Range(-0.3f, 0.3f), 0f, 0.5f);
+                        if (!QuietWondersFx.Show(map, "QW_Vapor", cloud, null, 0.7f)) FleckMaker.ThrowAirPuffUp(cloud, map);
+                    }
                     break;
                 }
             }

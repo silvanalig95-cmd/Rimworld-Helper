@@ -65,6 +65,17 @@ without Quiet Wonders' effects:
 | `Nature/StrangeTree.cs`, its young planted from its seed | seed scattered round each young tree | nothing | |
 | `Nature/TiesCouncil.cs`, the worn pasture sown again | seed blowing over the pasture | nothing | |
 
+Added in the review of the weather (2 December 2026, `docs/review-weather.md`), where the weather showed something without
+Quiet Wonders' effects (the hail was left to the weather by the sweep):
+
+| Where | With Quiet Wonders | Without it (as before) | Sound |
+|---|---|---|---|
+| `Touches/VisualTouches.cs`, the hail falling on open ground in view | a hailstone bouncing up and lying a moment (its rock chip, in the ice's colour) | the game's pings of ice | |
+| `VisualTouches.cs`, the hail knocking a crop back | three hailstones and a burst of white (its snow puff) | the game's bigger ping | |
+| `Immersion/WeatherTouches.cs`, breath on a bitter morning | a small puff of its steam at the mouth | the game's air puff | |
+| `WeatherTouches.cs`, steam off an outdoor fire's pot in the cold | its steam rising | the game's air puff | |
+| `WeatherTouches.cs`, the sauna's door on a freezing day | its steam, and a cloud of its vapour while the door stands open | the game's air puffs | |
+
 The two events told from data carry a new effect, `DilemmaEffect_LandSight` (`birdsBack`, `strandedFish`), in their
 event's own effects; it does nothing without Quiet Wonders.
 

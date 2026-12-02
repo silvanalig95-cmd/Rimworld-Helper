@@ -271,9 +271,17 @@ namespace ColonyCouncil
 
         private static void Ping(Map map, IntVec3 c, bool hit)
         {
+            var at = c.ToVector3Shifted() + new Vector3(Rand.Range(-0.35f, 0.35f), 0f, Rand.Range(-0.35f, 0.35f));
+            // Quiet Wonders' first (the review of the weather, 2 December 2026): hailstones bouncing up off the ground and
+            // lying a moment (its rock chips in the ice's colour), and where a crop is knocked back a burst of white as well.
+            if (QuietWondersFx.On)
+            {
+                int shown = QuietWondersFx.Scatter(map, "QW_RockChip", at, hit ? 3 : 1, 0.3f, IceColor, 0.55f);
+                if (hit && QuietWondersFx.Show(map, "QW_SnowPuff", at, IceColor, 0.8f)) shown++;
+                if (shown > 0) return;
+            }
             var def = snowBits ?? FleckDefOf.AirPuff;
             float size = snowBits != null ? 1f : 0.5f;
-            var at = c.ToVector3Shifted() + new Vector3(Rand.Range(-0.35f, 0.35f), 0f, Rand.Range(-0.35f, 0.35f));
             int n = hit ? 4 : 2;
             for (int i = 0; i < n; i++)
             {
