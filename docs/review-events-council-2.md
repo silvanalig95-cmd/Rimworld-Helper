@@ -185,17 +185,17 @@ the partner saying no; the summer events in a jungle.
 
 Measured by `python3 Tools/event_coverage.py --write` (this part between the markers is rewritten each run).
 
-**Council's questions** (370 in play, of them 3 asked or fired only by their own frame; 0 retired)
+**Council's questions** (369 in play, of them 3 asked or fired only by their own frame; 0 retired)
 
-- By subject: building 45, food 40, council 37, animals 24, work 21, faith 19, trade 19, health 18, land 17, guests 15, death 14, fighting 13, fields 13, ties 12, learning 12, customs 11, the old 10, weather 10, children 8, prisoners 6, neighbours 3, drink 2, other 1.
-- By season of the def: any time 327, spring 15, summer 18, fall 15, winter 13; openings written for a season: spring 4, summer 8, fall 4, winter 86.
+- By subject: building 44, food 40, council 38, animals 24, work 22, faith 19, trade 19, health 18, land 16, guests 15, fields 14, death 13, ties 12, customs 12, learning 12, the old 11, fighting 11, weather 10, children 8, prisoners 6, neighbours 3, drink 2.
+- By season of the def: any time 326, spring 15, summer 18, fall 15, winter 13; openings written for a season: spring 4, summer 8, fall 4, winter 88.
 - A summer piece that never comes where summer never ends (the jungle, a hot desert): 0.
 - Lines for a land: desert 10, tundra 6, boreal 7, jungle 8, swamp 6, forest 2, grassland 2, mountains 6, hills 2, coast 9, river 3, lake 0, oasis 0, valley 0, canyon 0, island 0, caves 0, cliffs 0, crater 0; the worker reads the land in code: 37.
-- An opening of its own for the age: tribal 192, medieval 190, industrial 78, spacer 79; all four: 77; no opening fits an age: 0.
+- An opening of its own for the age: tribal 192, medieval 192, industrial 193, spacer 193; all four: 192; no opening fits an age: 0.
 - Answers that carry: flavour 353, map 333, state 277, items 108, skill 100, work 81, health 65, relations 62, needs 55, goodwill 55, people 49, buildings 40, animals 16, later 9, research 1.
 
 - Crowding a season: food in winter (5 of 13).
-- Fewest by subject: children 8, prisoners 6, neighbours 3, drink 2, other 1.
+- Fewest by subject: weather 10, children 8, prisoners 6, neighbours 3, drink 2.
 
 **Events on the map** (463 in play, of them 76 asked or fired only by their own frame; 2 retired)
 
@@ -204,12 +204,12 @@ Measured by `python3 Tools/event_coverage.py --write` (this part between the mar
 - A summer piece that never comes where summer never ends (the jungle, a hot desert): 1.
 - Lines for a land: desert 1, tundra 0, boreal 0, jungle 0, swamp 1, forest 2, grassland 2, mountains 1, hills 0, coast 0, river 1, lake 0, oasis 0, valley 0, canyon 0, island 0, caves 0, cliffs 0, crater 0; the worker reads the land in code: 107.
 - An opening of its own for the age: tribal 229, medieval 226, industrial 203, spacer 202; all four: 193; no opening fits an age: 0.
-- Answers that carry: map 407, items 242, state 210, flavour 178, goodwill 175, skill 148, people 59, later 51, buildings 47, work 31, needs 30, relations 13, health 11, animals 9, threat 8, research 4.
+- Answers that carry: map 407, items 242, state 210, flavour 178, goodwill 175, skill 147, people 59, later 51, buildings 47, work 31, needs 30, relations 13, health 11, animals 9, threat 8, research 4.
 
 - Crowding a season: weather in winter (10 of 17).
 - Fewest by subject: prisoners 8, council 7, drink 3, faith 3, other 1.
 
-Near-duplicates (two questions or two events of one subject whose words are alike by 0.42 or more, or a question and an event of one name whose openings share words): 14, of which not answered for: 0.
+Near-duplicates (two questions or two events of one subject whose words are alike by 0.42 or more, or a question and an event of one name whose openings share words): 13, of which not answered for: 0.
 
 | Alike | First | Second | Subject | How it stands |
 |---|---|---|---|---|
@@ -222,7 +222,6 @@ Near-duplicates (two questions or two events of one subject whose words are alik
 | 0.45 | `Rimfolk_Evt_ContractDue` | `Rimfolk_Evt_EnclaveContract` | trade | a chain: the contract's day comes of the contract |
 | 0.44 | `Rimfolk_Evt_GuildCollects` | `Rimfolk_Evt_GuildCommission` | trade | a chain: the guild collects the commission it gave |
 | 0.43 | `Rimfolk_Evt_MossSaplings` | `Rimfolk_Evt_MossSeed` | fields | the Mossborn's saplings for trees felled, and a seed as a gift: two different asks |
-| 0.42 | `Rimfolk_Evt_RationJoin` | `Rimfolk_Evt_RationPost` | food | a chain: one of the hungry asks at the ration post |
 | 0.42 | `Council_Evt_KinLetter` | `Council_Dilemma_LetterHome` | trade | a letter from A's kin come in, and A's own word sent to a spouse who thinks A dead |
 | 0.42 | `Council_Evt_LongestNight` | `Council_Dilemma_Midwinter` | food / customs | retired: `Council_Evt_LongestNight` |
 | 0.42 | `Council_Evt_PenRaider` | `Council_DlmA_PenStalker` | animals | retired: `Council_Evt_PenRaider` |
@@ -231,5 +230,7 @@ Near-duplicates (two questions or two events of one subject whose words are alik
 Triggers that can never be true: 0.
 
 Pieces with no opening for an age: 0.
+
+Council questions with an opening of their own for some ages but not all four: 0 (exempt: `Rimfolk_DlmR8_PowerShort`, comes only when the batteries run low, and only an electric colony (industrial or spacer) has batteries).
 
 <!-- event_coverage: end -->

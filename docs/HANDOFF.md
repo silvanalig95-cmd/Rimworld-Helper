@@ -1052,7 +1052,22 @@ most sense." So, in this order, three builds at a time:
   questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2); content round 12: the
   questions' and events' gaps (R12G) and the questions' industrial and spacer openings (R12A). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
-  quality-of-life list, screenshots if possible): being built as a published page from the docs. Each is merged and released on its own.
+  quality-of-life list, screenshots if possible): published as a private page
+  (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
+  Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
+  0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.381.0; round 12): the council's questions in every age**, in a worktree, merged;
+  `docs/content-round-12-ages.md`. 233 new openings on 115 older questions in 31 def files, each at the end of its own
+  `texts` in the `[industrial]`/`[spacer]` frame round 11 uses (most one of each; `Rimfolk_Ties_HardSeasonRite` four,
+  by drought and winter; `Council_Dilemma_RainWelcome` and `TreeSinging` a `[medieval]` line too;
+  `Rimfolk_DlmR8_Casket` the industrial only). Openings of their own by age, of 369 questions (the tool had read two
+  abstract parents as one): tribal 192, medieval 190 to 192, industrial 78 to 193, spacer 79 to 193; the other 176 have
+  one general opening for every age. Exempt: `Rimfolk_DlmR8_PowerShort` (only an electric colony has batteries).
+  `Tools/event_coverage.py --check` now fails on a question with some ages' own openings but not all four
+  (`partial_ages`, `AGES_EXEMPT`), counts `[lowtech]` with `[!lowtech]` as all four, skips abstract defs;
+  `docs/review-events-council-2.md` rewritten with `--write`. Not tried in the game: an industrial or spacer colony
+  hearing an older everyday question, the hard-season rite's forms in an electric colony. Tests: Round12AgesTests
+  (`LineTags.EraFits`: all four forms, floors, no old or low-tech words in later ages, placeholders its question fills).
 - **Done (2 December 2026, 0.380.0; round 11): a second review of the colonists' own lives**, in a worktree, merged;
   `docs/review-lives-2.md` with the new `Tools/lives_coverage.py` (68 stories, 158 wishes, 129 life goals, 82
   ambitions, 153 moments, 57 shared memories, 84 quirks, 315 dreams; 11 groups of identical life goals and 3 triggers

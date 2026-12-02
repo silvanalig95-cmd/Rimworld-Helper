@@ -5,6 +5,14 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The council's questions in every age
+
+*2 December 2026, version 0.381.0*
+
+- The council's older questions now have their own words for an industrial and a spacer colony: 233 new openings on 115 questions, so a colony with radios and generators, or one with records on file and a fabrication bench, hears its questions in its own age.
+- The rain welcome and the tree-singing now have a medieval form too, and the rite in a hard season has its own words for the drought and for the cold in each age.
+- A new check keeps it that way: a question with words of its own for one age has them for all four.
+
 ## The colonists' own lives, a second review
 
 *2 December 2026, version 0.380.0*
