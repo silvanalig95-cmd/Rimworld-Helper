@@ -1,0 +1,137 @@
+[h1]Rimfolk[/h1]
+[i]Their wishes. Their bonds. Their council. Their story.[/i]
+
+Rimfolk is a story and colony-life layer for RimWorld. Your colonists want things, remember things and form bonds, and a council puts the colony's hard questions to you. Around the colony are a living land, neighbouring peoples with long memories, camps at the gate and gods nobody can quite see, plus a lot of practical help, all in the form of your colony's age, tribal to spacer. (Formerly Colony Council: Wishes & Plans.)
+
+[h2]At a glance[/h2]
+[list]
+[*]369 council questions, about 500 events, 127 world events
+[*]158 wishes, 129 life goals, 68 personal stories, 315 dreams
+[*]116 kinds of camp, 23 peoples, 86 missions, 14 storylines
+[*]496 Almanac pages, about 440 settings
+[/list]
+
+[h2]The big features[/h2]
+[b]A council that asks[/b]
+[list]
+[*]369 questions where every answer costs someone; the card says what each does first.
+[*]45 decrees, yearly elections for up to fourteen seats, and meetings where colonists vote.
+[/list]
+[b]Their own lives[/b]
+[list]
+[*]Wishes, life goals, personal stories, dreams, quirks, secrets and a journal in their own voice.
+[*]Strain wears them down and good days lift them; give a worn-down colonist a day off.
+[/list]
+[b]Bonds and social life[/b]
+[list]
+[*]Friends, rivals, comrades and mentors, from what they live through.
+[*]Named groups, gossip, reputation, and a character that colours all they say.
+[/list]
+[b]Storytellers and events[/b]
+[list]
+[*]Fourteen storytellers named for how they play, and a story direction for any storyteller.
+[*]About 500 events for every age, many answered on the map.
+[/list]
+[b]The living land[/b]
+[list]
+[*]Seasons with a character, a slowly drifting climate, newcomer plants and animals.
+[*]Wild life that rises and falls, ground that grows back, caves and springs that stay.
+[/list]
+[b]Weather that behaves like weather[/b]
+[list]
+[*]Wet and dry spells that hold and break, and weather records remembered by name.
+[*]A forecast from your best weather reader, hail seen coming, fields that sow by the weather.
+[/list]
+[b]Peoples and diplomacy[/b]
+[list]
+[*]23 peoples of Rimfolk's own with towns, faith and gear, who change age and remember.
+[*]Letters carried by travellers, debts of honour, pacts, truces, envoys, feasts and hamlets.
+[/list]
+[b]Camps, visitors and strangers[/b]
+[list]
+[*]116 kinds of camp that build, work and ask things of you.
+[*]Visitors who come to do something, and familiar faces who come back.
+[/list]
+[b]World events, missions and storylines[/b]
+[list]
+[*]127 world events across the region, ending by what the colony did.
+[*]86 missions and 14 storylines, mostly played out on your own map.
+[/list]
+[b]The gods, unseen[/b]
+[list]
+[*]Signs, happenings and strangers nobody can fully explain; a god is named only when the colony knows.
+[*]Shrines, prayers, vows, and the colony's own book of the gods, written by its keeper.
+[*]With Quiet Wonders, signs and happenings show its effects.
+[/list]
+[b]Faith and the calendar[/b]
+[list]
+[*]Founding days, first snows and battles remembered; customs kept three years become traditions.
+[*]Festival days for the gods the colony holds, played out as their words say.
+[/list]
+[b]Saints, omens and old powers[/b]
+[list]
+[*]Saints named by the council, with graves and relics to pray at.
+[*]Fourteen strange happenings of the old powers, and omen animals.
+[/list]
+[b]Painted portraits[/b]
+[list]
+[*]A large portrait above the inspect pane, in front of where they are.
+[*]Painted pictures from a library you build with the separate Rimfolk Studio tool.
+[/list]
+[b]The Almanac[/b]
+[list]
+[*]496 in-game pages: Rimfolk's systems, good practice, the game's numbers, common mistakes.
+[*]122 pages about other mods, shown only when the mod is in your game.
+[/list]
+[b]Every age, tribal to spacer[/b]
+[list]
+[*]Every feature takes the form of your colony's age; nothing is switched off for it.
+[*]Plans and advice use only what your colony can build.
+[/list]
+[b]Help with running the colony[/b]
+[list]
+[*]Planners, ratings and panels that do the reading for you and act only when you click.
+[*]Automations for bills, research, lamps and firewood, all off until you switch them on.
+[/list]
+
+[h2]Quality of life (a few of over 120)[/h2]
+[list]
+[*]This week: one inbox for everything waiting on you, with search in every window
+[*]Event cards that show each answer's effects, costs and risks before you choose
+[*]A colonist card with mood, heart, skills and rated kit
+[*]An advisor watching 65 kinds of concern, every step with Undo
+[*]Building ahead: the next room suggested before you run short
+[*]Over 120 room plans in three styles and eight themes, using your materials
+[*]Rearrange a room, upgrade a room, save a room as your own plan
+[*]Build priorities on blueprints, and material counts in the build menu
+[*]Stock days, bills and fields worked out from what the colony really used
+[*]Production chains set in one click, and a shopping list for the next trader
+[*]Fields that sow by the weather, and a harvest before a killing frost
+[*]Harvest and Haul built in, and long material runs for builders
+[*]Reserved slots on shelves, best meals and medicine first
+[*]A Defences page that reads your map, with 19 plans and step-by-step defence lines
+[*]Ctrl and right-drag to send drafted colonists into cover
+[*]Every weapon and piece of apparel rated 1 to 10, with the best for each colonist
+[*]An item card that says what each thing is good for in this colony
+[*]A trade window with price marks, deal grades and best deals
+[*]A journey planner that picks who goes and packs for the road
+[*]Medicine by what is treated, and bed rest only when it makes sense
+[*]A Mood tab sorted by what you can fix, and badges on the colonist bar
+[*]Eight on-screen panels and a hover card for any colonist
+[*]The day's small news in one evening letter
+[*]Slower speeds of ½× and ¼×, and a "more" button for the bottom bar
+[*]Settings with search, quick setups and presets
+[/list]
+
+[h2]Works with your mods[/h2]
+All optional, each part on only when its mod is present. Parts are made for over 60 mods, among them A RimWorld of Magic, PokéWorld, Hospitality, Quiet Wonders, Dynamic Atmosphere, Dubs Bad Hygiene, the Vanilla Expanded family, Medieval Overhaul, Outland, Alpha Animals, Alpha Genes, Giddy-Up 2, Colony Manager, RimHUD, Smart Medicine, Move the Patient, RimMarket, Vanilla Trading Expanded, Nice Inventory Tab, Simple Sidearms and Faction Territories. Where Rimfolk picks weapons, apparel, animals or xenotypes, it draws on everything your mods add, with the base game as fallback.
+
+[h2]Requirements[/h2]
+[list]
+[*]RimWorld 1.6 or 1.7, and Harmony (load it first)
+[*]No DLC or other mod needed
+[*]Load after Harmony and the DLCs; the standalone Harvest and Haul can go, it is built in
+[*]Safe to add to an existing save; keep a backup before removing it
+[*]Every part can be switched off in the mod settings
+[*]English only
+[/list]
