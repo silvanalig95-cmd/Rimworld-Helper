@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The answers' shared work, read against the game
+
+*2 December 2026, version 0.393.0*
+
+- A small patch of seed sown beside the fields now goes beside them, never over the colony's own crop.
+- A work party patching the roofs now fills only the gaps in a room's roof, never a walled yard, a garden or a field.
+- A work party for the woodpile no longer marks trees to fell while someone at home holds felling wrong.
+- A colonist asked to teach a visitor at the gate now goes out to them, and the visitor learns.
+- A feast's answer now counts the meals in store the way the feast serves them.
+- Work is handed over only to someone who is at home to take it.
+
 ## Round 14 read against the game
 
 *2 December 2026, version 0.392.0*

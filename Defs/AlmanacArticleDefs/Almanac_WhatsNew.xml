@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.393.0</version>
+        <date>2 December 2026</date>
+        <title>The answers' shared work, read against the game</title>
+        <points>
+          <li>A small patch of seed sown beside the fields now goes beside them, never over the colony's own crop.</li>
+          <li>A work party patching the roofs now fills only the gaps in a room's roof, never a walled yard, a garden or a field.</li>
+          <li>A work party for the woodpile no longer marks trees to fell while someone at home holds felling wrong.</li>
+          <li>A colonist asked to teach a visitor at the gate now goes out to them, and the visitor learns.</li>
+          <li>A feast's answer now counts the meals in store the way the feast serves them.</li>
+          <li>Work is handed over only to someone who is at home to take it.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.392.0</version>
         <date>2 December 2026</date>
         <title>Round 14 read against the game</title>

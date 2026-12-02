@@ -1059,12 +1059,29 @@ most sense." So, in this order, three builds at a time:
   the lands (R13L, released 0.389.0); a review of rounds 12 and 13's workers against the game (RR12, released 0.390.0); content round 14,
   events of faith, drink and the neighbours (R14, released 0.391.0); a review of round 14 against
   the game (RR14, released 0.392.0); a review of the shared
-  answer effects (visits, work parties, handed-over work, bills, blueprints, couriers) against the game (RAE). The player asked on 2
+  answer effects (visits, work parties, handed-over work, bills, blueprints, couriers) against the game (RAE, released 0.393.0). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.393.0): a review of the answers' shared effects against the game**, in a worktree,
+  merged; `docs/review-answer-effects.md` (about 50 shared effects and helpers with their use counts: Thought 3,134,
+  Trust 813, Learn 453, CarryOut 399, Visit 314, EventGoodwill 304, SendAway 281, Consume 221, Lesson 166, WorkParty
+  126, Gathering 100, Feast 70; `Couriers.PaySilver` 80, `PlayCarry.Have` 70). Six bugs fixed (rules in
+  `PlayOut/ReviewAnswerEffectsMath.cs`, `RAEMath`): a seed patch "just outside the fields" took the biggest field's best
+  cells and wiped four grown plants of the crop (`OnMapThings.cs`, `DilemmaEffect_Plant.Ground`, `SowPatch.Patch`;
+  now never over a sown plant or in a field); "patch the roofs" roofed walled yards, gardens and fields (`PlayWork.cs`
+  `MarkRoofs`; now only a gap under a quarter of the room, never a growing zone or basin); the woodpile marked trees
+  while someone at home held felling wrong (`FellForPile`, now `R14Events.FellingWrong`); a lesson for a visitor from
+  outside never happened (the student was sent and a non-colonist can't go; `PlayOutTracker.TryStartVisit`,
+  `PlayOutJobs.cs`: now the teacher goes, `PlayOut.Teach`/`Learner`/`Teacher` in the existing `mode` field, nothing new
+  saved); the feast's answer counted meals by pieces (pemmican, paste, baby food; `PlayOutEffects.cs` now
+  `PlaySpots.CountMeals`); work handed to someone no longer at home (`AnswerShifts.HandOver`, `CanTake`). To watch: two
+  answers within hours promising the same goods, plans answered in the small hours covering two nights, a roof more
+  than a quarter open no longer patched, the courier cap of 12, a tame mark on a mod animal too wild to tame, SendAway
+  over a quest's own group, goods taken from wherever they lie, a stack lost with no room to set it down. Tests:
+  ReviewAnswerEffectsTests.
 - **Done (2 December 2026, 0.392.0): a review of round 14 against the game**, in a worktree, merged;
   `docs/review-round-14.md`. Eight bugs fixed (`Happenings/Round14Events.cs` unless named; rules in
   `Happenings/ReviewRound14Math.cs`, `RR14Math`): going to bed drunk picked an existing policy that could differ by
