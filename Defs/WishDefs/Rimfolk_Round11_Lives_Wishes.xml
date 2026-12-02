@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 11, the people: four wishes (docs/content-round-11-people.md, W1 to W4), for what the wishes had least of
+    after round 9: the way to the fields underfoot (building in the open, the wet lands), talk with a newcomer (talk had one
+    wish of its own), what grows wild in summer for the table (the summer had few, what grows wild only the herbs), and a
+    piece made by hand for a friend (art had none given). Each promise sets something going that the player sees and that
+    stays: a floor marked over the bare way to the fields, an hour with the newcomer that leaves the two friends, the wild
+    plants marked for the harvest, a carving made at the bench and carried over. The memories are practice instead of mood,
+    or a small mood (Defs/ThoughtDefs/Rimfolk_Round11_Lives_Thoughts.xml). Workers in
+    Source/ColonyCouncil/Arcs/Round11People.cs (R11PWishWorker_*); the reasons and the promises' messages in
+    Languages/English/Keyed/Rimfolk_Round11_People.xml (CC_R11P_*). None comes on its own (no triggers): each takes a share
+    of the wish roll. Wishes, so the flavour style.
+  -->
+
+  <!-- ===================== W1. A path to the fields ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R11P_Wish_Path</defName>
+    <label>a path to the fields</label>
+    <description>Someone who works the fields walks out to them every day over bare ground. They would like a proper floor laid along the way from the door to the field.</description>
+    <workerClass>ColonyCouncil.R11PWishWorker_Path</workerClass>
+    <category>Work</category>
+    <weight>0.9</weight>
+    <expiryDays>10</expiryDays>
+    <cooldownDays>60</cooldownDays>
+    <grantedThought>Rimfolk_R11P_Granted_Path</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Work</talkInteraction>
+    <fulfilledWhen>A floor is laid over the bare stretches of the way from the door to the fields. Promised, the floor is marked out for the colony's builders.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>Every morning I carry half the field back in on my boots, and every evening I carry it out again.</li>
+        <li>The way out to the fields is the same few paces of dirt every day, so let's lay something on them.</li>
+        <li>[rain] After a night's rain the walk to the fields is ankle deep, and the work starts late because of it.</li>
+        <li>[tribal] My people laid flat stones on the path to the planting ground, so the feet knew the way in the dark.</li>
+        <li>[medieval] Every manor I knew had a paved way to the fields, and we have a cart track without the cart.</li>
+        <li>[industrial] A few dozen tiles would save us an hour of slogging a week, and that's an easy sum.</li>
+        <li>[spacer] We crossed the stars, and I still come in with mud to the knees from the turnip patch.</li>
+      </plain>
+      <warm><li>Everyone who works the fields walks that way twice a day, and they'd all thank you for a dry path.</li></warm>
+      <blunt><li>Lay a floor to the fields.</li></blunt>
+      <cheerful><li>I want a path to the fields so smooth I could dance my way to work.</li></cheerful>
+      <gloomy><li>One of these days somebody will turn an ankle out there, carrying a full basket in the dark.</li></gloomy>
+      <cold><li>A path to the fields would make every trip faster, and those trips add up.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>The path to the fields is laid, and I walk out to work with clean boots.</li>
+        <li>We get to the fields quicker now, and back quicker with the harvest.</li>
+      </plain>
+      <warm><li>Thank you for the path, everyone who walks it is grateful.</li></warm>
+      <blunt><li>Good path. Thanks.</li></blunt>
+      <cheerful><li>I did dance my way to work this morning, and nobody saw, so it doesn't count.</li></cheerful>
+      <cold><li>The path saves time every day, which was the point.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>Still mud all the way to the fields, and nobody did anything about it.</li></plain>
+      <gloomy><li>I'll keep carrying the field in on my boots, it seems.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W2. Showing the newcomer round ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R11P_Wish_ShowRound</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>an hour with {OTHER_nameDef}, who is new here</label>
+    <description>Someone who has been at the colony a while would like to spend an hour with the newest of its people, telling them how things are done here.</description>
+    <workerClass>ColonyCouncil.R11PWishWorker_ShowRound</workerClass>
+    <category>Social</category>
+    <weight>1</weight>
+    <expiryDays>6</expiryDays>
+    <cooldownDays>30</cooldownDays>
+    <grantedThought>Rimfolk_R11P_Granted_ShowRound</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.05</objectionChance>
+    <talkInteraction>Council_Talk_Comfort</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} spends an hour with {OTHER_nameDef}, telling {OTHER_objective} how things are done here. Promised, it is set for the daytime; afterwards the two are friends, and {OTHER_nameDef} thinks well of {FOR_objective}.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>{OTHER_nameDef} is new and hasn't found anyone to ask yet, and I remember how that felt.</li>
+        <li>Nobody told me where anything was when I came, and I'd like {OTHER_nameDef} to have it easier.</li>
+        <li>[tribal] When someone joins the band, one of the old ones walks them round the fires, and I'd like to do that for {OTHER_nameDef}.</li>
+        <li>[medieval] A newcomer to the village is shown the well, the mill and who to keep away from, and {OTHER_nameDef} has been shown none of it.</li>
+        <li>[industrial] Every new hand at the works got a day with someone who knew the place, and {OTHER_nameDef} deserves the same.</li>
+        <li>[spacer] On the ship there was a briefing for everyone who came aboard, and here there's only me.</li>
+      </plain>
+      <warm><li>{OTHER_nameDef} looks lost at supper, and I'd like to sit with {OTHER_objective} for an hour.</li></warm>
+      <blunt><li>Let me show {OTHER_nameDef} how things work here.</li></blunt>
+      <cheerful><li>I know all the colony's best stories and none of them have been told to {OTHER_nameDef} yet.</li></cheerful>
+      <gloomy><li>If nobody helps {OTHER_nameDef} settle in, {OTHER_pronoun} won't stay long, and I wouldn't blame {OTHER_objective}.</li></gloomy>
+      <cold><li>A newcomer who knows how things work is useful sooner, so an hour spent now saves days later.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>{OTHER_nameDef} and I talked for an hour, and {OTHER_pronoun} knows how things are done here now.</li>
+        <li>I told {OTHER_nameDef} where everything is and who to ask, and I think I've made a friend.</li>
+      </plain>
+      <warm><li>{OTHER_nameDef} thanked me for the hour, and I think {OTHER_pronoun} feels a bit more at home.</li></warm>
+      <blunt><li>Showed {OTHER_nameDef} the ropes. Done.</li></blunt>
+      <cheerful><li>{OTHER_nameDef} laughed at all my stories, even the bad ones, so I like {OTHER_objective} already.</li></cheerful>
+      <cold><li>{OTHER_nameDef} knows the routines now and will be more useful for it.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>I never did get my hour with {OTHER_nameDef}, and {OTHER_pronoun} found out the hard way.</li></plain>
+      <gloomy><li>{OTHER_nameDef} still sits on {OTHER_possessive} own at supper.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W3. Fruit from the wild ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R11P_Wish_WildFruit</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>wild {SUBJECT} picked</label>
+    <description>Wild plants near the colony stand ripe with something to eat on them. Someone who grows or cooks for the colony would like them picked before the animals or the weather get them.</description>
+    <workerClass>ColonyCouncil.R11PWishWorker_WildFruit</workerClass>
+    <category>Work</category>
+    <weight>1</weight>
+    <expiryDays>6</expiryDays>
+    <cooldownDays>30</cooldownDays>
+    <grantedThought>Rimfolk_R11P_Granted_WildFruit</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.05</objectionChance>
+    <talkInteraction>Council_Talk_Food</talkInteraction>
+    <fulfilledWhen>Most of the ripe wild plants near the colony are picked and brought in. Promised, each plant is marked for the colony's harvest.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>I'd like us to pick the wild {SUBJECT} out past the fields before the birds do.</li>
+        <li>There's food standing out there for the picking, and all it costs is an afternoon.</li>
+        <li>[summer] It's the height of summer and the bushes out there are heavy, so let's not let the {SUBJECT} go to waste.</li>
+        <li>[tribal] My people walked the land every summer and picked what it gave, and the land is giving now.</li>
+        <li>[medieval] Gleaning the hedgerows was every child's summer where I grew up, and here the hedgerows are full and nobody gleans.</li>
+        <li>[industrial] Free food a short walk from the door, and we're eating out of the store.</li>
+        <li>[spacer] I never ate anything that grew wild until I came down here, and I'd like to do it more.</li>
+      </plain>
+      <warm><li>A basket of something fresh from the wild would cheer everyone at supper.</li></warm>
+      <blunt><li>Wild {SUBJECT}, ripe, close by. Pick them.</li></blunt>
+      <cheerful><li>I've had my eye on the wild {SUBJECT} for a week and I want some on the table.</li></cheerful>
+      <gloomy><li>Leave the plants a few more days and the animals will have everything, or it'll rot where it stands.</li></gloomy>
+      <cold><li>The wild crop is ready and close by, so picking it is food for very little work.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>We brought the wild {SUBJECT} in, and there's some on the table tonight.</li>
+        <li>We picked the wild plants while they were ripe, and the store is fuller for it.</li>
+      </plain>
+      <warm><li>Thank you for letting us bring the wild crop in, everyone's enjoyed it.</li></warm>
+      <blunt><li>Picked. Good.</li></blunt>
+      <cheerful><li>I ate more of the {SUBJECT} than I picked, and I'm not sorry.</li></cheerful>
+      <cold><li>The wild crop is in store, which is food we didn't have to grow.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>The birds got the wild {SUBJECT} in the end.</li></plain>
+      <gloomy><li>All that food out there, and we let it rot.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W4. Something made for a friend ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R11P_Wish_Gift</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>time at the bench to make {OTHER_nameDef} something</label>
+    <description>An artist would like time at the bench to make a small piece for a friend whose room has nothing of the kind in it, and carry it over to them.</description>
+    <workerClass>ColonyCouncil.R11PWishWorker_Gift</workerClass>
+    <category>Social</category>
+    <weight>0.9</weight>
+    <expiryDays>8</expiryDays>
+    <cooldownDays>40</cooldownDays>
+    <grantedThought>Rimfolk_R11P_Granted_Gift</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Beauty</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} makes a small piece at the bench and gives it to {OTHER_nameDef}. Promised, {FOR_pronoun} goes to the bench, makes it, and carries it over.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>{OTHER_nameDef}'s room is bare walls and a bed, and I could make something to change that in an afternoon.</li>
+        <li>I owe {OTHER_nameDef} more than I can say, so I'd like to make {OTHER_objective} something instead.</li>
+        <li>[tribal] Among my people you carve a gift for a friend with your own knife, and I haven't carved one for {OTHER_nameDef} yet.</li>
+        <li>[medieval] Where I come from, regard is shown with the work of your own hands, and I'd like an afternoon at the bench for {OTHER_nameDef}.</li>
+        <li>[industrial] Anything we have could be bought somewhere, but a thing I make for {OTHER_nameDef} couldn't.</li>
+        <li>[spacer] Everything on the ship came out of a fabricator, and I'd like {OTHER_nameDef} to have something made by a person.</li>
+      </plain>
+      <warm><li>{OTHER_nameDef} has been a good friend to me, and I want {OTHER_objective} to have something to look at that says so.</li></warm>
+      <blunt><li>I want to make {OTHER_nameDef} something. An afternoon will do.</li></blunt>
+      <cheerful><li>I've had an idea for {OTHER_nameDef} for weeks and my hands are itching to make it.</li></cheerful>
+      <gloomy><li>We don't know how long any of us have here, so I'd like {OTHER_nameDef} to have this now.</li></gloomy>
+      <cold><li>A piece in {OTHER_nameDef}'s room would make it a better room, and I can make one.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>I gave {OTHER_nameDef} the piece I made, and {OTHER_pronoun} turned it over in {OTHER_possessive} hands for a long time.</li>
+        <li>The piece for {OTHER_nameDef} is made and given, and I'm glad I did it.</li>
+      </plain>
+      <warm><li>{OTHER_nameDef} didn't say much, but {OTHER_pronoun} kept it close all evening.</li></warm>
+      <blunt><li>Made it. Gave it. Good.</li></blunt>
+      <cheerful><li>{OTHER_nameDef} asked how I knew what {OTHER_pronoun} wanted, and I said I listen.</li></cheerful>
+      <cold><li>The piece is finished and with {OTHER_nameDef}, which is where it belongs.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>The piece for {OTHER_nameDef} is still in my head and not on the bench.</li></plain>
+      <gloomy><li>There was never an afternoon to spare, and now the moment's gone.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+</Defs>

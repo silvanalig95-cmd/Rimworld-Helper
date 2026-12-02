@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 11, the people: four personal stories (docs/content-round-11-people.md, S1 to S4), for what the stories had
+    least of after round 9: growing (none of its own), building (none of its own), the hunt beside an animal, talk (one, the
+    weight of office), the spring and the summer (none and one). A bed laid out by the kitchen for the cook, an animal of the
+    colony's taken in hand to go with its hunter, a seat put up outside for the summer evenings, and a prisoner talked round.
+    Each pays off in the game itself: the bed stays (a growing zone of the colony's own) and its first crop comes in; the
+    animal has its master, its training and goes out with them; the seat stands; the prisoner joins, a friend from the first
+    day. The moods are small and short, or practice instead (Defs/ThoughtDefs/Rimfolk_Round11_Lives_Thoughts.xml). Workers
+    in Source/ColonyCouncil/Arcs/Round11People.cs (R11PArcWorker_*). Lines carry the ages ([tribal], [medieval],
+    [industrial], [spacer], [lowtech], [!lowtech]) and the season where it shows ([spring], [summer], [rain]). {NAME} is the
+    crop (from the bed's laying out on), the seat, or the prisoner. Stories keep the flavour style, true to the map. Nobody is
+    hurt; nothing reads kin.
+  -->
+
+  <!-- ===================== The talks they wait on ===================== -->
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R11P_Talk_Garden</defName>
+    <label>talked about a kitchen garden</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] what [RECIPIENT_pronoun] would grow by the kitchen door if [RECIPIENT_pronoun] could, and they talked about [crop].</li>
+        <li>crop->something green for the pot</li>
+        <li>crop->what keeps longest in the store</li>
+        <li>crop->what [RECIPIENT_pronoun] runs out of first</li>
+        <li>crop->what grew where [RECIPIENT_pronoun] came from</li>
+        <li>r_logentry->[INITIATOR_nameDef] paced out a bed by the kitchen door while [RECIPIENT_nameDef] told [INITIATOR_objective] what [RECIPIENT_pronoun] needed most.</li>
+        <li>r_logentry->[RECIPIENT_nameDef] told [INITIATOR_nameDef] [RECIPIENT_pronoun] was tired of walking out to the far fields for every handful, and [INITIATOR_nameDef] said [INITIATOR_pronoun] could do something about that.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R11P_Talk_Seat</defName>
+    <label>talked about a seat outside</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] where [RECIPIENT_pronoun] would sit of an evening if there were anywhere to sit, and [RECIPIENT_nameDef] pointed at [spot].</li>
+        <li>spot->the open ground in the middle of the colony</li>
+        <li>spot->where the sun goes down</li>
+        <li>spot->the place everyone stands about after supper anyway</li>
+        <li>r_logentry->[INITIATOR_nameDef] and [RECIPIENT_nameDef] stood about outside after supper with nowhere to sit, and [INITIATOR_nameDef] said [INITIATOR_pronoun] would put something up.</li>
+        <li>r_logentry->[RECIPIENT_nameDef] told [INITIATOR_nameDef] [RECIPIENT_pronoun] missed having somewhere to sit outside on a warm evening.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S1. The kitchen garden                                                                                -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R11P_Arc_KitchenGarden</defName>
+    <label>the kitchen garden</label>
+    <summary>In spring a grower asks the cook what the kitchen runs short of, and lays out a bed by the kitchen door to grow it. The colony's growers sow it, and the first of the crop goes straight to the cook. The bed stays.</summary>
+    <workerClass>ColonyCouncil.R11PArcWorker_Garden</workerClass>
+    <weight>1</weight>
+    <maxDays>50</maxDays>
+    <stages>
+      <li>
+        <label>what the kitchen needs</label>
+        <waiting>Next: {PAWN_nameDef} asks {OTHER_nameDef} what the kitchen runs short of.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} walks out to the far fields for every handful of anything. There is good ground right by the kitchen door going to waste.</li>
+            <li>[spring] The ground is soft again. I want to ask {OTHER_nameDef} what the kitchen needs before the sowing starts in earnest.</li>
+            <li>[tribal] Where I grew up, the cooking fire always had its own patch beside it. We should have one too.</li>
+            <li>[medieval] Every good kitchen I ever knew had its own garden behind it. Ours has bare ground and weeds.</li>
+            <li>[industrial] A kitchen garden is the cheapest thing you can build, and it pays every day. I'll talk to {OTHER_nameDef}.</li>
+            <li>[spacer] We grew greens under lights on the ship, a tray at a time. Here I can have a whole bed in the open.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} feeds all of us every day. The least I can do is grow what {OTHER_pronoun} needs close to hand.</li></warm>
+          <blunt><li>Bed by the kitchen. Ask the cook what to grow.</li></blunt>
+          <cheerful><li>I'm going to grow {OTHER_nameDef} a garden so close to the kitchen {OTHER_pronoun} can reach it from the door.</li></cheerful>
+          <gloomy><li>The fields are a long walk, and the cook goes without when nobody has time to fetch. A bed by the door would fix that.</li></gloomy>
+          <cold><li>A small bed by the kitchen would save a great many trips. I'll find out what to put in it.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} means to lay out a bed by the kitchen door for {OTHER_nameDef}.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R11P_Talk_Garden</talk><minDays>0.5</minDays><quietAfterDays>3</quietAfterDays><timeoutDays>10</timeoutDays></gate>
+      </li>
+      <li>
+        <label>the bed laid out</label>
+        <waiting>Next: the bed by the kitchen is sown with {NAME}.</waiting>
+        <journal>
+          <plain>
+            <li>The bed is marked out by the kitchen door. {OTHER_nameDef} wants {NAME}, so {NAME} it is.</li>
+            <li>Paced it out, a dozen good paces of soil. Now it only wants sowing.</li>
+            <li>[spring] Soft ground, warm days. The {NAME} should come up quickly.</li>
+            <li>[lowtech] I turned the first of the soil with my hands. It's good dark earth.</li>
+            <li>[!lowtech] I checked the soil and it's better than the far fields. It should grow well.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} came out to watch me mark the bed and kept telling me where the sun falls in the afternoon.</li></warm>
+          <blunt><li>Bed marked. Sowing next.</li></blunt>
+          <cheerful><li>I've told everyone the new bed is out of bounds for boots. Nobody listens, but I've told them.</li></cheerful>
+          <gloomy><li>If the weather turns, it will all be for nothing. I'm going ahead anyway.</li></gloomy>
+          <cold><li>The ground is marked and ready. The {NAME} goes in next.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has laid out a bed of {NAME} by the kitchen door for {OTHER_nameDef}.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.5</minDays><timeoutDays>12</timeoutDays></gate>
+      </li>
+      <li>
+        <label>coming up</label>
+        <waiting>Next: the {NAME} in the kitchen bed is ready.</waiting>
+        <journal>
+          <plain>
+            <li>The {NAME} is in the ground by the kitchen. I look at it every morning on my way out.</li>
+            <li>The first green is showing in the kitchen bed.</li>
+            <li>[rain] The rain has done the watering for me. The bed by the kitchen looks well.</li>
+            <li>[tribal] I left a little of the first water by the bed, the way my people did.</li>
+            <li>[spacer] No lights, no trays, and it still grows. I'm still not used to it.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} has been weeding the bed when I'm not there. I caught {OTHER_objective} at it.</li></warm>
+          <blunt><li>Growing. Not ready.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} asks me every day whether the {NAME} is ready. I tell {OTHER_objective} to stop counting the leaves.</li></cheerful>
+          <gloomy><li>Something has been at the edge of the bed. I hope it leaves the rest alone.</li></gloomy>
+          <cold><li>The crop is coming on as it should.</li></cold>
+        </journal>
+        <chronicle>
+          <li>The {NAME} {PAWN_nameDef} sowed by the kitchen door is coming up.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>2</minDays><timeoutDays>30</timeoutDays></gate>
+      </li>
+      <li>
+        <label>the first of it on the table</label>
+        <journal>
+          <plain>
+            <li>The first {NAME} from the kitchen bed went straight to {OTHER_nameDef}, and from {OTHER_possessive} hands into the pot. The bed is staying.</li>
+            <li>{OTHER_nameDef} said it was the first time in months {OTHER_pronoun} hadn't had to send anyone to the far fields.</li>
+            <li>[lowtech] We ate the first of it that same night. It tasted of the ground it grew in.</li>
+            <li>[!lowtech] {OTHER_nameDef} wrote the kitchen bed into {OTHER_possessive} plans for the week. That is how I know it worked.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} thanked me twice and then cooked me something special. I think we are friends now.</li></warm>
+          <blunt><li>Kitchen bed works. Keeping it.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} now considers the kitchen bed {OTHER_possessive} own and has started telling me how to grow things.</li></cheerful>
+          <gloomy><li>It's only a small bed. Still, it's one thing that went right this season.</li></gloomy>
+          <cold><li>The bed produced, the kitchen used it, and the trips to the fields are fewer. It stays.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} laid out a bed by my door and grew what I asked for. I cooked with it tonight.</li></plain>
+          <warm><li>Nobody ever asked what the kitchen needed before. {OTHER_nameDef} did, and then grew it.</li></warm>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} grew {NAME} by the kitchen door for {OTHER_nameDef}, and the bed stays.</li>
+          <li>The colony's kitchen has a bed of its own now, laid out by {PAWN_nameDef} for {OTHER_nameDef}.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R11P_Arc_GardenGrown</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R11P_Arc_GardenForMe</thought><target>B</target></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>6</amount></li>
+          <li Class="ColonyCouncil.ArcEffect_Passion"><chance>0.15</chance></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The kitchen bed never came to anything. The far fields will have to do.</li>
+        <li>[gone] The bed by the kitchen is gone. There was no keeping it.</li>
+        <li>[otherdead] I was growing it for {OTHER_nameDef}. I can't look at the bed now.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone, and there is nobody to grow the kitchen bed for.</li>
+        <li>The kitchen garden came to nothing. Maybe next spring.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to grow a kitchen bed for {OTHER_nameDef}, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} laid out the bed by my kitchen door. I'll keep it growing.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S2. A hound for the hunt                                                                              -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R11P_Arc_Hound</defName>
+    <label>a hound for the hunt</label>
+    <summary>A hunter takes one of the colony's animals in hand: theirs to keep, trained to come when called and to go when sent, and taken along on the hunt. Two hunts with it at heel, and it is the hunter's for good.</summary>
+    <workerClass>ColonyCouncil.R11PArcWorker_Hound</workerClass>
+    <weight>1</weight>
+    <maxDays>60</maxDays>
+    <stages>
+      <li>
+        <label>taken in hand</label>
+        <waiting>Next: {OTHER_nameDef} learns to come when {PAWN_nameDef} calls.</waiting>
+        <journal>
+          <plain>
+            <li>I've taken {OTHER_nameDef} as my own, since nobody else had claimed {OTHER_objective}, and {OTHER_pronoun} has the legs and the nose for the hunt.</li>
+            <li>{OTHER_nameDef} follows me about already. Now {OTHER_pronoun} has to learn to come when I call.</li>
+            <li>[tribal] My people hunted with a beast at their side. I mean to hunt the same way.</li>
+            <li>[medieval] A hunter without a hound is half a hunter. {OTHER_nameDef} will do.</li>
+            <li>[industrial] A good animal will flush and fetch better than any gadget. I'm training {OTHER_nameDef}.</li>
+            <li>[spacer] Out here a trained animal sees and smells what no scanner I own can. {OTHER_nameDef} is mine now.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} put {OTHER_possessive} head on my knee tonight. We'll be good together.</li></warm>
+          <blunt><li>Taking {OTHER_nameDef} for the hunt. Training starts now.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} has no idea what's coming. Mostly it's treats.</li></cheerful>
+          <gloomy><li>If I don't train {OTHER_nameDef}, someone will use {OTHER_objective} for something worse.</li></gloomy>
+          <cold><li>A trained animal makes a hunter more effective. I've chosen {OTHER_nameDef}.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has taken {OTHER_nameDef} in hand, to hunt with.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.R11PEffect_Hound" />
+        </effects>
+        <gate><kind>Custom</kind><minDays>1</minDays><timeoutDays>20</timeoutDays></gate>
+      </li>
+      <li>
+        <label>coming when called</label>
+        <waiting>Next: {OTHER_nameDef} learns to go when {PAWN_nameDef} sends {OTHER_objective}.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} comes when I call now, most of the time. Next {OTHER_pronoun} has to learn to go when I send {OTHER_objective}.</li>
+            <li>I whistled across the yard today and {OTHER_nameDef} came straight to me.</li>
+            <li>[lowtech] I've a word for come and a word for go. {OTHER_nameDef} knows the first one.</li>
+            <li>[!lowtech] Recall is solid. Now the hard part.</li>
+            <li>[summer] Long evenings for training. {OTHER_nameDef} is learning quickly.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} looks at me as if I'm the whole world. I'd better deserve it.</li></warm>
+          <blunt><li>Comes when called. Next lesson.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} comes when I call and also when anyone opens the food sack. We're working on it.</li></cheerful>
+          <gloomy><li>{OTHER_nameDef} still balks at things. I hope {OTHER_pronoun} doesn't balk in front of something with teeth.</li></gloomy>
+          <cold><li>The first part of the training holds. The second has begun.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{OTHER_nameDef} comes when {PAWN_nameDef} calls now.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>1</minDays><timeoutDays>30</timeoutDays></gate>
+      </li>
+      <li>
+        <label>out on the hunt</label>
+        <waiting>Next: {PAWN_nameDef} takes {OTHER_nameDef} out on the hunt.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} goes when I send {OTHER_objective} now. Next time I go out after game, {OTHER_pronoun} comes with me.</li>
+            <li>{OTHER_nameDef} knows the work. All that's left is the hunt itself.</li>
+            <li>[tribal] I took {OTHER_nameDef} out along the game trails and showed {OTHER_objective} the old marks.</li>
+            <li>[medieval] We'll go out at first light, {OTHER_nameDef} at heel, as it should be done.</li>
+            <li>[industrial] Trained and ready. I'll take {OTHER_nameDef} on the next hunt and see how {OTHER_pronoun} does.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} sleeps at the foot of my bed now. I haven't the heart to move {OTHER_objective}.</li></warm>
+          <blunt><li>Trained. Hunting next.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} has started bringing me sticks as if they were deer. I admire the spirit.</li></cheerful>
+          <gloomy><li>The real test is out there, with something that runs or fights back.</li></gloomy>
+          <cold><li>The training is complete. It remains to see how {OTHER_nameDef} works in the field.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{OTHER_nameDef} has learned to go when {PAWN_nameDef} sends {OTHER_objective}.</li>
+        </chronicle>
+        <gate><kind>Record</kind><record>KillsAnimals</record><amount>2</amount><minDays>1</minDays><timeoutDays>25</timeoutDays></gate>
+      </li>
+      <li>
+        <label>a hound for the hunt</label>
+        <journal>
+          <plain>
+            <li>Two hunts with {OTHER_nameDef} at my side, and {OTHER_pronoun} did everything I asked. We hunt together for good now.</li>
+            <li>{OTHER_nameDef} found the trail before I did today. I won't hunt without {OTHER_objective} again.</li>
+            <li>[lowtech] We came home with meat and {OTHER_nameDef} carried {OTHER_possessive} head high the whole way.</li>
+            <li>[!lowtech] {OTHER_nameDef} held the game in place until I had a clear shot. That's the whole job, done properly.</li>
+          </plain>
+          <warm><li>I talk to {OTHER_nameDef} more than to most people, and {OTHER_pronoun} listens better too.</li></warm>
+          <blunt><li>Good animal. Good hunts.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} gets the first scrap of every kill now, and has earned it.</li></cheerful>
+          <gloomy><li>One day I'll be too slow for the hunt. I hope {OTHER_nameDef} finds someone else as good.</li></gloomy>
+          <cold><li>{OTHER_nameDef} performs well on the hunt. A worthwhile use of the training.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} hunts with {OTHER_nameDef} at heel now.</li>
+          <li>{OTHER_nameDef} is {PAWN_nameDef}'s hound for the hunt, trained to come and to go.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R11P_Arc_HoundHunted</thought></li>
+          <li Class="ColonyCouncil.ArcEffect_AnimalBond"><chance>0.25</chance></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] {OTHER_nameDef} never took to the work. Some animals don't.</li>
+        <li>[gone] Someone else has {OTHER_nameDef} now. I'll leave them be.</li>
+        <li>[otherdead] {OTHER_nameDef} is dead. I keep reaching for the lead.</li>
+        <li>[otherleft] {OTHER_nameDef} is gone. I don't know where.</li>
+        <li>The hunting with {OTHER_nameDef} came to nothing.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to hunt with {OTHER_nameDef}, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} was training an animal to hunt with. It waits by the door for {OTHER_objective}.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S3. A seat outside                                                                                    -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R11P_Arc_Seat</defName>
+    <label>a seat outside</label>
+    <summary>In summer a builder notices everyone stands about outside after supper with nowhere to sit. They put up a seat in the open where people gather, and the first warm evening it stands, they sit out on it together.</summary>
+    <workerClass>ColonyCouncil.R11PArcWorker_Seat</workerClass>
+    <weight>1</weight>
+    <maxDays>30</maxDays>
+    <stages>
+      <li>
+        <label>nowhere to sit</label>
+        <waiting>Next: {PAWN_nameDef} and {OTHER_nameDef} talk about where a seat should go.</waiting>
+        <journal>
+          <plain>
+            <li>Everyone stands about outside after supper with nowhere to sit. I can build a {NAME}.</li>
+            <li>[summer] The evenings are long and warm, and we spend them on our feet. That's easy to fix.</li>
+            <li>[tribal] Every camp I ever knew had a log by the fire for the old ones to sit on. We don't even have that.</li>
+            <li>[medieval] A village green with no bench on it is a sorry thing. Ours hasn't got one.</li>
+            <li>[industrial] One {NAME} in the right place, and the evenings would be twice as pleasant.</li>
+            <li>[spacer] On the ship we had an observation deck with seats. Here we have a whole sky and nowhere to sit under it.</li>
+          </plain>
+          <warm><li>I want somewhere for {OTHER_nameDef} and the others to sit of an evening. It's the least they deserve.</li></warm>
+          <blunt><li>Need a seat outside. I'll build one.</li></blunt>
+          <cheerful><li>I'm going to build the colony a {NAME}, and then I'm going to sit on it.</li></cheerful>
+          <gloomy><li>We work all day and then stand about. It's a small thing, but it wears on people.</li></gloomy>
+          <cold><li>A seat in the open would be used every evening. It is worth the materials.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} means to put up a {NAME} outside for the summer evenings.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R11P_Talk_Seat</talk><minDays>0.5</minDays><quietAfterDays>3</quietAfterDays><timeoutDays>8</timeoutDays></gate>
+      </li>
+      <li>
+        <label>going up</label>
+        <waiting>Next: the {NAME} is built.</waiting>
+        <journal>
+          <plain>
+            <li>The {NAME} is marked out in the open, where everyone gathers. Now to build it.</li>
+            <li>{OTHER_nameDef} chose the spot. It catches the last of the sun.</li>
+            <li>[lowtech] I've picked out good timber for it. It should last years.</li>
+            <li>[!lowtech] Measured it twice. It will be level, unlike everything else here.</li>
+            <li>[summer] I want it up before the best of the summer is gone.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} has already said {OTHER_pronoun} wants the end nearest the sunset.</li></warm>
+          <blunt><li>Marked. Building it.</li></blunt>
+          <cheerful><li>Three people have already asked when they can sit on it. Patience.</li></cheerful>
+          <gloomy><li>Somebody will complain about where I put it. Somebody always does.</li></gloomy>
+          <cold><li>The location is set. Construction follows.</li></cold>
+        </journal>
+        <chronicle>
+          <li>A {NAME} is going up outside, {PAWN_nameDef}'s doing.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.5</minDays><timeoutDays>15</timeoutDays></gate>
+      </li>
+      <li>
+        <label>sat out together</label>
+        <journal>
+          <plain>
+            <li>The {NAME} stands, and we sat out on it tonight until the light went. {OTHER_nameDef} got the end by the sunset.</li>
+            <li>Built a seat, and the whole colony found time to sit on it the same evening.</li>
+            <li>[lowtech] We sat out on the {NAME} and talked until the fire was embers.</li>
+            <li>[!lowtech] It holds. It's level. People sit on it. That's all I wanted.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} sat beside me on it and said it was the best thing I'd built. I don't think that's true, but I'll take it.</li></warm>
+          <blunt><li>Seat's up. It gets used.</li></blunt>
+          <cheerful><li>There's already an argument about who gets the {NAME} after supper. That's how I know it's good.</li></cheerful>
+          <gloomy><li>It's only a seat. Still, I've seen people smile on it.</li></gloomy>
+          <cold><li>The seat is built and in use. A sound piece of work.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} put up a {NAME} outside. We sat on it tonight until it got dark.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} put up a {NAME} outside, and everyone sat out on it the first evening.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>an evening sat out together</label><spots><li>Outdoors</li></spots><hours>18~21</hours><duration>1~1.5</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R11P_Arc_SeatBuilt</thought></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>5</amount></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The {NAME} never got built. Other work came first.</li>
+        <li>[gone] Someone took the plan for the {NAME} away. Fine.</li>
+        <li>[otherdead] {OTHER_nameDef} wanted the end by the sunset. I can't build it now.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone, and the seat doesn't seem to matter.</li>
+        <li>The seat outside came to nothing.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to put up a seat outside, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} was building us a seat for the evenings. I'll see it finished.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S4. Talked round                                                                                      -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R11P_Arc_TalkedRound</defName>
+    <label>talked round</label>
+    <summary>A warden who talks well takes an interest in a prisoner the colony means to win over. The first visits find what to say to them, and they soften; once they join, the two are friends from the first day.</summary>
+    <workerClass>ColonyCouncil.R11PArcWorker_TalkedRound</workerClass>
+    <weight>1</weight>
+    <maxDays>50</maxDays>
+    <stages>
+      <li>
+        <label>the first visits</label>
+        <waiting>Next: {PAWN_nameDef} visits {NAME} in the cells.</waiting>
+        <journal>
+          <plain>
+            <li>{NAME} won't look at anyone who comes to the cells. I mean to find out what {NAME} will look at.</li>
+            <li>Everyone talks at {NAME}. I'm going to try talking with {NAME} instead.</li>
+            <li>[tribal] Among my people a captive was talked to every day until they were one of us. It works if you are patient.</li>
+            <li>[medieval] A prisoner well kept and well spoken to makes a loyal servant of the village. I'll speak to {NAME}.</li>
+            <li>[industrial] Everyone has a price, or a grudge, or a reason. I'll find {NAME}'s.</li>
+            <li>[spacer] {NAME} expects to be interrogated. I'm going to ask about home instead.</li>
+          </plain>
+          <warm><li>{NAME} is frightened, under the scowl. Frightened people need someone to talk to.</li></warm>
+          <blunt><li>Visiting {NAME}. Winning {NAME} over.</li></blunt>
+          <cheerful><li>Nobody can stay angry forever, and I can be very tiresome. {NAME} will crack.</li></cheerful>
+          <gloomy><li>{NAME} came to hurt us. I keep that in mind and go anyway.</li></gloomy>
+          <cold><li>{NAME} would be more use to the colony as one of us. I intend to make that happen.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has set out to talk {NAME} round.</li>
+        </chronicle>
+        <gate><kind>Record</kind><record>PrisonersChatted</record><amount>2</amount><minDays>0.5</minDays><timeoutDays>12</timeoutDays></gate>
+      </li>
+      <li>
+        <label>softening</label>
+        <waiting>Next: {NAME} joins the colony.</waiting>
+        <journal>
+          <plain>
+            <li>{NAME} talked about home today. Not much, but more than {NAME} has said to anyone.</li>
+            <li>I found the thing {NAME} cares about. After that it was easier.</li>
+            <li>[lowtech] I shared my meal with {NAME} through the bars. {NAME} ate it and said thank you.</li>
+            <li>[!lowtech] {NAME} asked what the colony is like. That's the first question {NAME} has asked.</li>
+            <li>[rain] We sat and listened to the rain on the roof, the two of us, and {NAME} laughed at something I said.</li>
+          </plain>
+          <warm><li>{NAME} is a decent sort under it all. I think {NAME} knows I mean well.</li></warm>
+          <blunt><li>{NAME} is coming round. Keep at it.</li></blunt>
+          <cheerful><li>{NAME} pretended not to laugh at my joke. I saw it.</li></cheerful>
+          <gloomy><li>{NAME} could still turn on us. I don't think {NAME} will.</li></gloomy>
+          <cold><li>{NAME}'s resistance is lower than it was. The approach is working.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{NAME} has begun to come round, thanks to {PAWN_nameDef}'s visits.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>1</minDays><timeoutDays>40</timeoutDays></gate>
+      </li>
+      <li>
+        <label>one of us</label>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} is one of us now. The first thing {OTHER_pronoun} did was come and find me.</li>
+            <li>{OTHER_nameDef} walked out of the cells and sat down next to me at supper. We talked half the night.</li>
+            <li>[lowtech] {OTHER_nameDef} eats at our fire now. I'm glad I kept going back.</li>
+            <li>[!lowtech] Signed on, or as near as we have here. {OTHER_nameDef} shook my hand on it.</li>
+          </plain>
+          <warm><li>I have a new friend. It took a while, and it was worth every visit.</li></warm>
+          <blunt><li>{OTHER_nameDef} joined. Good.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} says I talked {OTHER_objective} into it out of sheer stubbornness. That's fair.</li></cheerful>
+          <gloomy><li>{OTHER_nameDef} is one of us now. I hope the colony is kinder to {OTHER_objective} than whoever sent {OTHER_objective} here.</li></gloomy>
+          <cold><li>The colony gained a pair of hands, and I gained someone who trusts me. A good result.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} kept coming to the cells to talk to me when nobody else bothered. I'm one of them now, and that's why.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} talked {OTHER_nameDef} round, and {OTHER_nameDef} has joined the colony.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R11P_Arc_TalkedThemRound</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R11P_Arc_TalkedMeRound</thought><target>B</target></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>10</amount></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] {NAME} never came round. Some people won't, whatever you say.</li>
+        <li>[dead] {NAME} is dead. I was getting somewhere.</li>
+        <li>[released] {NAME} is gone from the cells. I hope {NAME} remembers the visits.</li>
+        <li>[escaped] {NAME} ran. I suppose that's my answer.</li>
+        <li>[gone] Nobody's trying to win {NAME} over any more, so I've stopped going.</li>
+        <li>I couldn't talk {NAME} round.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} tried to talk {NAME} round, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} was trying to talk a prisoner round. Somebody should keep visiting.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+</Defs>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 11, the people (docs/content-round-11-people.md, C1 to C3): three more callers at the gate, told from data as
+    the callers of rounds 6, 8 and 9 are (HappeningWorker_Setting), for the skills the callers hardly reach: art (two callers,
+    a photographer of the later ages and a fiddler for the weary), building (one, the master builder) and talk with a reward of
+    its own (the talkers who came asked or settled something). A woodcarver from the forests (a carving of the colony's age set
+    in the colony's hands, or one cut from the colony's own wood, or a day with its artist), a stonemason on hilly land (blocks
+    of the land's own stone, whatever rock it is, a mod's too; or a day at the building work), and a letter-writer who carries
+    the colony's word to their people's town (goodwill with them, or a day with the colony's talker). Each comes from a people
+    of about the colony's own age and opens in that age's form; at least two answers of each play out on the map or leave
+    something the game keeps, and saying nothing sends them on. Nobody is hurt, nothing gathers the colony, and no line counts
+    down. Plain words (event cards).
+  -->
+
+  <!-- ===================== C1. A woodcarver ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11P_Woodcarver</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a woodcarver</label>
+    <workerClass>ColonyCouncil.HappeningWorker_Setting</workerClass>
+    <baseChance>0.65</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>25~70</ages>
+        <stayHours>14~22</stayHours>
+        <amount>90~170</amount>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Artistic</bestAt>
+        </colonist>
+        <titles>
+          <li>A woodcarver at the gate</li>
+          <li>{X_nameDef}'s carvings</li>
+        </titles>
+        <texts>
+          <li>[tribal] {X_nameDef} of {FACTION} carves the faces of animals into fallen wood and trades them along the forest paths to {PLACE}. {X_pronoun} would leave the colony one for {COUNT} silver, cut one from the colony's own wood, or spend a day with its carver.</li>
+          <li>[medieval] {X_nameDef}, a woodcarver of {FACTION}, is on the road to the fair at {PLACE} with a pack of small carvings. {X_pronoun} would sell the colony one for {COUNT} silver, carve another from the colony's timber, or teach its carver for a day for half the price.</li>
+          <li>[industrial] {X_nameDef} carves wood by hand for {FACTION}'s settlements, the old way, and has stopped at the gate on the way to {PLACE}. {X_pronoun} has a carving to sell for {COUNT} silver, and would cut one from the colony's own logs.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} carves wood with hand tools for people who are tired of printed things, and has come up to the gate on the way to {PLACE}. {X_pronoun} would part with a carving for {COUNT} silver, or spend a day with the colony's artist.</li>
+          <li>{X_nameDef} of {FACTION} carves small pieces from forest wood and sells them on the road to {PLACE}. {X_pronoun} would leave the colony one for {COUNT} silver, carve one from the colony's own wood, or spend a day with its carver.</li>
+        </texts>
+        <defaultOption>3</defaultOption>
+        <options>
+          <li>
+            <label>Buy a carving ({COUNT} silver)</label>
+            <outcome>{X_nameDef} took the silver and unwrapped one of the carvings, and {A_nameDef} carried it in.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Made"><label>a carving from {X_nameDef}'s pack</label><things>@Carving|SculptureSmall</things><giver>X</giver><forWhom>A</forWhom><quality>Good</quality><stuff>WoodLog</stuff></li>
+            </effects>
+          </li>
+          <li>
+            <label>A day with {A_nameDef} (half that)</label>
+            <outcome>{X_nameDef} spent the day with {A_nameDef}, showing {A_objective} how to read the grain before cutting and how to finish a piece so it doesn't split.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><factor>0.5</factor><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Artistic</skill><xp>1200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>carving with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Artistic</skill><duration>3~4</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>A carving from our own wood (40 wood)</label>
+            <outcome>{X_nameDef} took forty logs from the colony's wood to work with, sat down by the gate and carved a piece from them, and {A_nameDef} fetched it when it was done.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>WoodLog</what><count>40</count><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Made"><label>a carving cut by {X_nameDef}</label><things>@Carving|SculptureSmall</things><maker>X</maker><forWhom>A</forWhom><skill>Artistic</skill><stuff>WoodLog</stuff><makeHours>2</makeHours></li>
+            </effects>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} shouldered the pack of carvings and went on toward {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <minRain>600</minRain>
+        <visitorSkill>Artistic</visitorSkill>
+        <visitorLevel>10~15</visitorLevel>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== C2. A stonemason ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11P_Stonemason</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a stonemason</label>
+    <workerClass>ColonyCouncil.HappeningWorker_Setting</workerClass>
+    <baseChance>0.65</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>12</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <seasons>
+          <li>Spring</li>
+          <li>Summer</li>
+          <li>Fall</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <ages>25~65</ages>
+        <stayHours>14~22</stayHours>
+        <amount>70~120</amount>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Construction</bestAt>
+        </colonist>
+        <titles>
+          <li>A stonemason at the gate</li>
+          <li>{X_nameDef}'s stone</li>
+        </titles>
+        <texts>
+          <li>[tribal] {X_nameDef} of {FACTION} shapes stone from the hills for the hearths and grave markers of {PLACE}. {X_pronoun} has a sledge of cut stone of this land's own rock, and would leave the colony sixty blocks of it for {COUNT} silver, or work a day beside its builder.</li>
+          <li>[medieval] {X_nameDef}, a mason of {FACTION}, has been cutting stone in the hills above {PLACE} and has a cartload of dressed blocks of the local rock. {X_pronoun} would sell the colony sixty for {COUNT} silver, or spend a day at the colony's building work for half that.</li>
+          <li>[industrial] {X_nameDef} runs a small quarry for {FACTION} in the hills near {PLACE}, and has stopped with a load of cut blocks of the rock round here. {X_pronoun} would sell sixty for {COUNT} silver, and asks for water and a meal.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} cuts stone by hand for people who build to last, and has come up to the gate with blocks of this land's rock on the way to {PLACE}. {X_pronoun} would part with sixty for {COUNT} silver, or spend a day with whoever builds for the colony.</li>
+          <li>{X_nameDef} of {FACTION} cuts stone in the hills and sells it to the settlements around {PLACE}. {X_pronoun} has sixty blocks of this land's own rock for {COUNT} silver, or would spend a day at the colony's building work.</li>
+        </texts>
+        <defaultOption>3</defaultOption>
+        <options>
+          <li>
+            <label>Buy sixty blocks ({COUNT} silver)</label>
+            <outcome>{X_nameDef} took the silver and stacked sixty blocks of the land's stone by the gate.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.R11PEffect_LandBlocks"><count>60</count></li>
+            </effects>
+          </li>
+          <li>
+            <label>A day at the building work with {A_nameDef} (half that)</label>
+            <outcome>{X_nameDef} spent the day at the building work with {A_nameDef}, showing {A_objective} how to set a course of stone level and how to bond a corner so it holds.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><factor>0.5</factor><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>1200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>building with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Construction</skill><duration>3~4</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Water and a meal for {X_nameDef}</label>
+            <outcome>{A_nameDef} carried water and a meal out to {X_nameDef}, who ate it sitting on the blocks before going on.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><what>meals</what><count>1</count><to>Stranger</to><label>water and a meal for {X_nameDef}</label><eat>true</eat></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} took up the load and went on toward {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <hills>true</hills>
+        <visitorSkill>Construction</visitorSkill>
+        <visitorLevel>10~15</visitorLevel>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== C3. A letter-writer ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R11P_LetterWriter</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a letter-writer</label>
+    <workerClass>ColonyCouncil.HappeningWorker_Setting</workerClass>
+    <baseChance>0.65</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>25~70</ages>
+        <stayHours>12~20</stayHours>
+        <amount>60~110</amount>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Social</bestAt>
+        </colonist>
+        <titles>
+          <li>A letter-writer at the gate</li>
+          <li>Word to {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[tribal] {X_nameDef} of {FACTION} carries spoken messages between the camps, word for word, and is on the way back to {PLACE}. {X_pronoun} would carry the colony's greeting to the elders there for {COUNT} silver, or spend a day teaching the colony's speaker how a message is shaped.</li>
+          <li>[medieval] {X_nameDef}, a scrivener of {FACTION}, writes letters for those who can't and carries them to {PLACE}. {X_pronoun} would write and carry a letter from the colony to the people there for {COUNT} silver, or spend a day with its best speaker for half that.</li>
+          <li>[industrial] {X_nameDef} types letters for {FACTION} and takes the post to {PLACE} once a week. {X_pronoun} would write the colony a proper letter to the people there and deliver it for {COUNT} silver, or show its talker how to put one together.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} carries messages between settlements where the relays don't reach, and is heading back to {PLACE}. {X_pronoun} would take a message from the colony to the people there for {COUNT} silver, or spend a day with whoever speaks for the colony.</li>
+          <li>{X_nameDef} of {FACTION} writes and carries letters on the road to {PLACE}. {X_pronoun} would carry a letter from the colony to the people there for {COUNT} silver, or spend a day with the colony's best speaker.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>A letter to {PLACE} ({COUNT} silver)</label>
+            <outcome>{A_nameDef} told {X_nameDef} what to say, {X_nameDef} took it down and the silver, and set off with the colony's letter to {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>5</amount></li>
+            </effects>
+          </li>
+          <li>
+            <label>A day with {A_nameDef} (half that)</label>
+            <outcome>{X_nameDef} spent the day with {A_nameDef}, showing {A_objective} how to open a letter so it's read, say what's wanted plainly, and close it so the answer comes.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><factor>0.5</factor><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>1200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>letters with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Social</skill><duration>3~4</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} put the writing case away and went on toward {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <visitorSkill>Social</visitorSkill>
+        <visitorLevel>9~14</visitorLevel>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

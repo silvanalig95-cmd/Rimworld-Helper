@@ -468,5 +468,6 @@
     <Compile Include="../../Source/ColonyCouncil/UI/WhatsNewMath.cs" Link="WhatsNewMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Peoples/Round10/R10PMath.cs" Link="R10PMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/World/Variety/Round11WorldMath.cs" Link="Round11WorldMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Arcs/Round11PeopleMath.cs" Link="Round11PeopleMath.cs" />
   </ItemGroup>
 </Project>

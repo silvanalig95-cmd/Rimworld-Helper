@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 11, the people (docs/content-round-11-people.md): two dreams that change something (D1, D2). Each leaves the
+    dreamer with a wish the council can grant, and the wish's promise sets something going on the map that stays: a floor
+    laid over the bare way to the fields (Rimfolk_R11P_Wish_Path), or a piece made at the bench and carried to a friend
+    (Rimfolk_R11P_Wish_Gift). Of the dreams that matter, none led to building in the open or to a gift made by hand before.
+    A dream whose wish can't be had then (no field far enough from a door, no bench for art) leaves only its mood, as every
+    wish-dream does. Fields as in Council_Dreams.xml. Lines are first person and plain, one or two sentences, in every voice;
+    no god is named or meant, and nothing reads kin.
+  -->
+
+  <!-- ===== D1. The mud: someone who loves growing dreams of the way to the fields ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R11P_Dream_Mud</defName>
+    <label>a dream of the mud</label>
+    <kind>Strange</kind>
+    <weight>0.3</weight>
+    <dreamer><passion>Plants</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I was walking out to the fields and the ground kept pulling at my boots, and I never got there.</li>
+        <li>I dreamt the way to the fields was twice as long as it is, and all of it mud.</li>
+        <li>[lowtech] I dreamt I laid flat stones all the way to the field, one after another, and walked out dry.</li>
+        <li>[!lowtech] I dreamt there was a paved path to the fields, and I could walk it with my eyes shut.</li>
+      </plain>
+      <warm><li>I dreamt everyone walked out to the fields together on a clean path, talking the whole way.</li></warm>
+      <blunt><li>Dreamt about the mud on the way to the fields. Want a path.</li></blunt>
+      <cheerful><li>I dreamt I lost both boots in the mud on the way to work. I'd like to keep my boots.</li></cheerful>
+      <gloomy><li>I dreamt I fell in the mud with a full basket and the whole harvest went in with me.</li></gloomy>
+      <cold><li>I dreamt of the walk to the fields. It wastes time every day, and a path would fix it.</li></cold>
+    </lines>
+    <wish>Rimfolk_R11P_Wish_Path</wish>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D2. The gift: an artist dreams of giving a friend something they made ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R11P_Dream_Gift</defName>
+    <label>a dream of a gift</label>
+    <kind>Sweet</kind>
+    <weight>0.3</weight>
+    <dreamer><passion>Artistic</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I made something for a friend and put it in their hands, and they didn't let go of it all evening.</li>
+        <li>I dreamt of a small carving, every line of it, and I knew exactly who it was for.</li>
+        <li>[lowtech] I dreamt I was carving by the fire and the wood knew what shape it wanted to be.</li>
+        <li>[!lowtech] I dreamt I finished a piece and wrapped it up for someone, and woke wanting to make it.</li>
+      </plain>
+      <warm><li>I dreamt I gave a friend something I'd made, and they cried a little. I want to do that for real.</li></warm>
+      <blunt><li>Dreamt of making a gift. Going to make it.</li></blunt>
+      <cheerful><li>I dreamt I made everyone presents and nobody guessed who they were from. I'll start with one.</li></cheerful>
+      <gloomy><li>I dreamt a friend left before I'd made them anything. I don't want that to happen.</li></gloomy>
+      <cold><li>I dreamt the design for a small piece. It would suit a friend's room.</li></cold>
+    </lines>
+    <wish>Rimfolk_R11P_Wish_Gift</wish>
+  </ColonyCouncil.DreamDef>
+
+</Defs>
