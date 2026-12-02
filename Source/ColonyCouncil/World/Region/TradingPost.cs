@@ -557,7 +557,8 @@ namespace ColonyCouncil
         /// <summary>
         /// A post may come off the map now without breaking anything: for every people the giving-up rules
         /// (SituationWorker_Abandoned.Safe: no map of it, no quest about it, no caravan or pods on their way, no caravan
-        /// request open, its people keeping another town). A post of the Empire's (whose own towns are never given up)
+        /// request open, none of the colony's people staying there, its people keeping another town). A post of the
+        /// Empire's (whose own towns are never given up)
         /// by the same rules but that one: the Empire opened it, and it may close it.
         /// </summary>
         public static bool SafeToClose(Settlement t)
@@ -578,6 +579,8 @@ namespace ColonyCouncil
                 if (q.State != QuestState.Ongoing && q.State != QuestState.NotYetAccepted) continue;
                 if (q.QuestLookTargets.Any(l => l.HasWorldObject && l.WorldObject == t)) return false;
             }
+            // One of the colony's people staying there (its envoy, its youth or hostage), as for every other people's town.
+            if (Diplomacy.StaysAt(t.ID)) return false;
             return true;
         }
 

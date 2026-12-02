@@ -312,6 +312,8 @@ namespace ColonyCouncil
                 if (q.State != QuestState.Ongoing && q.State != QuestState.NotYetAccepted) continue;
                 if (q.QuestLookTargets.Any(l => l.HasWorldObject && l.WorldObject == t)) return false;
             }
+            // One of the colony's people staying there (its envoy for the season, its youth or hostage: Diplomacy/).
+            if (Diplomacy.StaysAt(t.ID)) return false;
             return true;
         }
 

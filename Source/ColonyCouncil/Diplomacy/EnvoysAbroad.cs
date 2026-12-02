@@ -64,6 +64,39 @@ namespace ColonyCouncil
 
         public static Settlement TownOf(EnvoyAbroad a) => a == null ? null : NotableBook.TownOf(a.town);
 
+        /// <summary>The colony's envoy is at this town now (there for the season, not on the road): the colony's business there.</summary>
+        public static bool StaysAt(int town)
+        {
+            if (town < 0) return false;
+            foreach (var (_, a) in All())
+                if (a.town == town && a.stage == EnvoyStage.There)
+                    return true;
+            return false;
+        }
+
+        /// <summary>
+        /// The tile one of the colony's people lent to a town sets out for home from (EnvoyMath.Homeward): the town while it
+        /// stands, else their hosts' people's nearest town to the home (<paramref name="from"/>), else the home's own.
+        /// </summary>
+        public static PlanetTile HomewardTile(Settlement town, Faction people, Map home, out Settlement from)
+        {
+            bool stands = town != null && !town.Destroyed && town.Tile.Valid;
+            var other = stands ? null : TownFor(people, home);
+            bool otherStands = other != null && !other.Destroyed && other.Tile.Valid;
+            switch (EnvoyMath.Homeward(stands, otherStands))
+            {
+                case HomewardFrom.Town:
+                    from = town;
+                    return town.Tile;
+                case HomewardFrom.OtherTown:
+                    from = other;
+                    return other.Tile;
+                default:
+                    from = null;
+                    return home != null ? home.Tile : PlanetTile.Invalid;
+            }
+        }
+
         /// <summary>The town a home would send its envoy to: their nearest to it.</summary>
         public static Settlement TownFor(Faction f, Map home) => f != null && home != null ? WorldSituationWorker.NearestTown(f, home) : null;
 
@@ -374,11 +407,13 @@ namespace ColonyCouncil
         {
             var p = a.colonist;
             var f = a.people;
-            PlanetTile from = town != null && !town.Destroyed ? town.Tile : p.Tile;
+            // The town gone (given up, razed), they set out from where its people went, never from no tile at all.
+            bool gone = town == null || town.Destroyed;
+            var from = HomewardTile(town, f, map, out var fromTown);
             string gift = null;
             try
             {
-                Hosting.Provision(p, EnvoyMath.RoadDays(RoadDays(map, town)));
+                Hosting.Provision(p, EnvoyMath.RoadDays(RoadDays(map, fromTown)));
                 var head = f != null ? FavourCalls.HeadOf(f, map) : null;
                 if (town != null && !town.Destroyed && head != null && EnvoyMath.PartingGift(NotableBook.Opinion(head)))
                 {
@@ -401,7 +436,10 @@ namespace ColonyCouncil
             Find.WorldPawns.ForcefullyKeptPawns.Remove(p);
             a.stage = EnvoyStage.Leaving;
             Diplomacy.Dirty();
-            string text = RansomWords.T("CC_Envoy_Homeward", p.Named("PAWN"), (town?.Name ?? a.townName ?? "?").Named("TOWN"), RansomWords.People(f).Named("PEOPLE"));
+            string text = gone
+                ? RansomWords.T(fromTown != null ? "CC_Envoy_Homeward_TownGone" : "CC_Envoy_Homeward_TownGoneHome", p.Named("PAWN"), (a.townName ?? "?").Named("TOWN"),
+                    RansomWords.People(f).Named("PEOPLE"), (fromTown?.Name ?? "").Named("FROM"))
+                : RansomWords.T("CC_Envoy_Homeward", p.Named("PAWN"), (town?.Name ?? a.townName ?? "?").Named("TOWN"), RansomWords.People(f).Named("PEOPLE"));
             if (gift != null) text += "\n\n" + RansomWords.P("CC_Envoy_Homeward_Gift", p.Named("PAWN"), gift.Named("GIFT"));
             Tell.Letter(NewsKind.World, Importance.Notable, map, RansomWords.P("CC_Envoy_Homeward_Label", p.Named("PAWN")), text, LetterDefOf.NeutralEvent,
                 p.GetCaravan() != null ? new LookTargets(p.GetCaravan()) : LookTargets.Invalid, f);

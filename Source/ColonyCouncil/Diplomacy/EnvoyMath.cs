@@ -13,6 +13,17 @@ namespace ColonyCouncil
         Floor
     }
 
+    /// <summary>Where one of the colony's people lent to a town sets out for home from (EnvoyMath.Homeward).</summary>
+    public enum HomewardFrom
+    {
+        /// <summary>The town they stayed at.</summary>
+        Town,
+        /// <summary>Their hosts' people's nearest other town to the home: the town they stayed at is gone.</summary>
+        OtherTown,
+        /// <summary>The home itself: their hosts' people have no town left.</summary>
+        Home
+    }
+
     /// <summary>How their envoy's stay is going, in a word: content, cool, offended.</summary>
     public enum EnvoyMood
     {
@@ -170,6 +181,15 @@ namespace ColonyCouncil
 
         /// <summary>Their town gives them food for the road home: this many days at a full appetite, two at least.</summary>
         public static float RoadDays(float days) => Math.Max(2f, days * 1.5f);
+
+        /// <summary>
+        /// Where one of the colony's people lent to a town (its envoy, its youth, its hostage) sets out for home: the town while
+        /// it stands; with it gone (given up, razed), their hosts' people's nearest town to the home, where its families went;
+        /// with none left, the home itself (they are home at once). Never their own tile: kept in the world while away they
+        /// have none, and a caravan made on no tile is never put on the world map, so they were lost with it.
+        /// </summary>
+        public static HomewardFrom Homeward(bool townStands, bool otherTownStands) =>
+            townStands ? HomewardFrom.Town : otherTownStands ? HomewardFrom.OtherTown : HomewardFrom.Home;
 
         // ---------------- The facts ----------------
 

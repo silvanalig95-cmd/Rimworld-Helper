@@ -40,6 +40,16 @@ namespace ColonyCouncil
         /// <summary>At their town (not on the road there or home).</summary>
         public static bool There(WardStay w) => w != null && !w.Theirs && w.stage == WardStage.Away && w.since >= 0;
 
+        /// <summary>The colony's youth or hostage lives at this town now (not on the road): the colony's business there.</summary>
+        public static bool StaysAt(int town)
+        {
+            if (town < 0) return false;
+            foreach (var (_, w) in Wards.All())
+                if (w != null && w.town == town && There(w))
+                    return true;
+            return false;
+        }
+
         /// <summary>Youths of the home who could go: 10 to 19 where the game has children, else 14 to 19; free, not a lodger, not away already.</summary>
         public static List<Pawn> Youths(Map home)
         {
@@ -403,10 +413,12 @@ namespace ColonyCouncil
         {
             var p = w.pawn;
             var f = w.people;
-            PlanetTile from = town != null && !town.Destroyed ? town.Tile : p.Tile;
+            // The town gone (given up, razed), they set out from where its people went, never from no tile at all (EnvoysAbroad.HomewardTile).
+            bool gone = town == null || town.Destroyed;
+            var from = EnvoysAbroad.HomewardTile(town, f, map, out var fromTown);
             try
             {
-                Hosting.Provision(p, RoadDays(map, town));
+                Hosting.Provision(p, RoadDays(map, fromTown));
                 if (!Find.WorldPawns.Contains(p)) Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.KeepForever);
                 var c = CaravanMaker.MakeCaravan(new List<Pawn> { p }, Faction.OfPlayer, from, false);
                 if (map?.Parent != null) c.pather.StartPath(map.Tile, new CaravanArrivalAction_Enter(map.Parent), true);
@@ -420,9 +432,10 @@ namespace ColonyCouncil
             w.stage = WardStage.Going;
             w.due = Now;
             Diplomacy.Dirty();
+            string key = !gone ? w.Hostage ? "CC_Hostage_Homeward" : "CC_Ward_Homeward" : fromTown != null ? "CC_Ward_Homeward_TownGone" : "CC_Ward_Homeward_TownGoneHome";
             Tell.Letter(NewsKind.World, Importance.Notable, map, WardWords.P("CC_Ward_Homeward_Label", p.Named("PAWN")),
-                WardWords.T(w.Hostage ? "CC_Hostage_Homeward" : "CC_Ward_Homeward", p.Named("PAWN"), (town?.Name ?? w.townName ?? "?").Named("TOWN"),
-                    WardWords.People(f).Named("PEOPLE")), LetterDefOf.NeutralEvent, p.GetCaravan() != null ? new LookTargets(p.GetCaravan()) : LookTargets.Invalid, f);
+                WardWords.T(key, p.Named("PAWN"), (town?.Name ?? w.townName ?? "?").Named("TOWN"), WardWords.People(f).Named("PEOPLE"), (fromTown?.Name ?? "").Named("FROM")),
+                LetterDefOf.NeutralEvent, p.GetCaravan() != null ? new LookTargets(p.GetCaravan()) : LookTargets.Invalid, f);
         }
 
         /// <summary>
