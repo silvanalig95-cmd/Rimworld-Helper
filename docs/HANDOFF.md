@@ -1022,6 +1022,21 @@ most sense." So, in this order, three builds at a time:
   quests", and taming "Tame, hard by rarity" (the game's Tame order works on Pokémon: first stages as ordinary animals,
   final forms much harder, legendaries barely possible; a tamed one counts as caught in the Pokédex). To build after the
   living land's phase 2 is released (the player: finish first before continuing with other things).
+- **Under way (2 December 2026; the player: "do another large content expansion & review & improvement", then "you can
+  just keep going until i have no tokens"): content round 9 and the reviews.** Seven parts in worktrees: reviews of the
+  living land (RLL), of diplomacy and the region (RDR), of the heart, decrees and harm (RHD); content round 9's land and
+  world (R9W) and its people (R9P); a Quiet Wonders sweep of the map events, play-outs, peoples' events and PokéWorld's
+  visits (QWS; the player: "are quiet wonders also considered for all kinsd of occurences besides gods? perhaps they also
+  fit elsewhere"); and the gods' frequency (GWL, below). Each merged and released on its own.
+- **Under way (2 December 2026, the player's own request): how often the gods act, made to depend on the game.** The
+  player: "also review how frequent gods event and occurences are. they should not always be too common by default.
+  while there can always be a random general chance, but it should also be dynamic depending on what happens in the
+  game, whether the god "wants to involve themselves", meaning when something appropriate to the god happens, when there
+  is interest or belief in the god on the map character's, whether a god is satisfied or angry with pawns based on their
+  beliefs & actions etc. it should not just be completely random, otherwise it's not as convincing." Being built in a
+  worktree (GWL): every source of the gods' happenings measured, one shared rule of a god's will to involve itself (the
+  world's call, belief on the map, its temper with the people, a small random base), the default rates lowered. Round 9's
+  six new happenings of the gods (R9W) are wired through it at the merge.
 - **Done (29 November 2026, all eight picks: each god's own, shrines and offerings, the dead and remembrance, the gods'
   festivals, land and weather, people's moments, camps and visitors, its sounds; released in 0.345.0 and 0.346.0, the Done
   entries below): Quiet Wonders' effects for the gods and all of Rimfolk.** The player: "the Quiet Wonders mod should rewally also provide you with a ton of visual
