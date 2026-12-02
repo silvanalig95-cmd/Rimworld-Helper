@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.386.0</version>
+        <date>2 December 2026</date>
+        <title>The newer questions and events, read again</title>
+        <points>
+          <li>The industrial and spacer lines of the newer council questions and events now read like people talking, not like reports.</li>
+          <li>Answers say what really happens: the winter rule's meal orders stay paused until you resume them, the dusk watch goes to the gate, and small work parties are no longer called everyone.</li>
+          <li>Visitors such as the herbalist, the brewer and the felling foreman are no longer written as a man or a woman when the game may pick someone else.</li>
+          <li>Fewer repeated openings: visitors arrive in more ways, and the world news no longer always comes from the papers.</li>
+          <li>Old words such as physic, simples and ells are gone from everyday lines, and the quest and storyline people speak with ordinary contractions.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.385.0</version>
         <date>2 December 2026</date>
         <title>Rimfolk on a plain mod list</title>

@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The newer questions and events, read again
+
+*2 December 2026, version 0.386.0*
+
+- The industrial and spacer lines of the newer council questions and events now read like people talking, not like reports.
+- Answers say what really happens: the winter rule's meal orders stay paused until you resume them, the dusk watch goes to the gate, and small work parties are no longer called everyone.
+- Visitors such as the herbalist, the brewer and the felling foreman are no longer written as a man or a woman when the game may pick someone else.
+- Fewer repeated openings: visitors arrive in more ways, and the world news no longer always comes from the papers.
+- Old words such as physic, simples and ells are gone from everyday lines, and the quest and storyline people speak with ordinary contractions.
+
 ## Rimfolk on a plain mod list
 
 *2 December 2026, version 0.385.0*

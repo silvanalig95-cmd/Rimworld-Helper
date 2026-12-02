@@ -1054,12 +1054,28 @@ most sense." So, in this order, three builds at a time:
   0.381.0), the lives' gaps (R12L, released 0.384.0); a review of Rimfolk on a plain mod list, for sharing it (RPM, released 0.385.0: no DLC, each DLC
   alone, none of the player's mods) and of a new player's first days (RFD,
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
-  rounds 9 to 12 against the player's text rules (RWD). The player asked on 2
+  rounds 9 to 12 against the player's text rules (RWD, released 0.386.0). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.386.0): the words of content rounds 9 to 12, read again**, a review in a worktree,
+  merged; `docs/review-words-rounds-9-to-12.md`. About 2,760 lines of the rounds' own files and the 233 industrial and
+  spacer openings of round 12, against CLAUDE.md's text rules (the colonists' own lives left out: round 12's lives were
+  being written at the time). 135 lines in 21 files, words only: memo voice in industrial and spacer lines (33; "A
+  proposes X. B recommends Y."), repeated openings (40; "has come to the gate" 61 times, "The papers of {FACTION}
+  report"), words promising what the code doesn't do (15: the winter rule's fine-meal bills paused "until the thaw",
+  though nothing resumes them; "a walk round the walls" that sends the colonist to the gate; "everyone" for a party of
+  four; spacer motion lights and sensors the colony may not have; drink "off the trading boats"), speech without
+  contractions in round 10's quests and storylines (18), old words in later ages (11), endings naming their event twice
+  (6), a sex the game may not pick (5), twists at the end of plain lines (6), typos (2). Kept: the peoples' own sayings,
+  the eggs' "{DAYS}" line, the storylines' "within {DAYS}". Open: 473 lines in the mod start a sentence with a pronoun
+  placeholder ("{X_pronoun} asks"); world events capitalise each sentence, the council's letters were not confirmed.
+  Tests: ReviewWordsRounds9To12Tests (electric words in low-tech lines and old words in later ones across these rounds'
+  pieces, old turns in any industrial or spacer line of the mod, he/she/beard for a placeholder person, A and B with the
+  same verb anywhere, quest speech one contracted sentence of at most 90 characters, the winter rule and dusk watch
+  words against the code).
 - **Done (2 December 2026, 0.385.0): Rimfolk on a plain mod list, for sharing it**, a review in a worktree, merged;
   `docs/review-plain-modlist.md` with the new `Tools/plainlist_audit.py` (`--check`, `--write`; skips with reasons in
   `Tools/plainlist_skips.txt`; in `Tools/checks.sh`, about 25 seconds). It reads Rimfolk against the catalogue for
