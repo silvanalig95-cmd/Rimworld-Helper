@@ -117,11 +117,14 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A kind of work handed over for <paramref name="days"/> days: <paramref name="from"/> stops doing it, and
-        /// <paramref name="to"/> takes it at the place it had (or first, when it had none). Both are put back after.
+        /// <paramref name="to"/> takes it at the place it had (or first, when it had none). Both are put back after. Never
+        /// to someone not at home to take it (gone off on a caravan, carried off, gone over to another people since the
+        /// question was put): the work would have stopped for days with nobody doing it.
         /// </summary>
         public bool HandOver(Map map, Pawn from, Pawn to, WorkTypeDef work, float days, string label)
         {
             if (map == null || work == null || from?.workSettings == null || to?.workSettings == null || from == to) return false;
+            if (!CanTake(to, map)) return false;
             if (to.WorkTypeIsDisabled(work)) return false;
             int was = from.workSettings.GetPriority(work);
             if (was <= 0) return false;
@@ -136,6 +139,9 @@ namespace ColonyCouncil
             }
             return true;
         }
+
+        /// <summary>Someone who can take work handed to them now: alive, one of the colony, at home on this map (RAEMath.CanTakeOver).</summary>
+        public static bool CanTake(Pawn to, Map map) => to != null && map != null && RAEMath.CanTakeOver(to.Dead, to.Faction == Faction.OfPlayer, to.MapHeld == map);
 
         private void Add(AnswerShift s)
         {

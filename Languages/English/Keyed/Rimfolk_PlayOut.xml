@@ -27,6 +27,7 @@
   <CC_Play_Report_Speak>speaking to those gathered.</CC_Play_Report_Speak>
   <CC_Play_Report_Visit>keeping {OTHER_nameDef} company.</CC_Play_Report_Visit>
   <CC_Play_Report_Lesson>learning at {OTHER_nameDef}'s side.</CC_Play_Report_Lesson>
+  <CC_Play_Report_Teach>teaching {OTHER_nameDef}.</CC_Play_Report_Teach>
   <CC_Play_Report_Grave>sitting by a grave.</CC_Play_Report_Grave>
   <CC_Play_Report_Camp>visiting the camp.</CC_Play_Report_Camp>
   <CC_Play_Report_Walk>out on a long walk.</CC_Play_Report_Walk>
@@ -60,6 +61,7 @@
   <CC_Play_Fire_LaidPaid>There was no fire to gather at, so {PAWN_nameDef} laid one in the open, with the wood set aside for it.</CC_Play_Fire_LaidPaid>
   <CC_Play_Begin_Visit>{PAWN_nameDef} goes to spend some time with {OTHER_nameDef}.</CC_Play_Begin_Visit>
   <CC_Play_Begin_Lesson>{PAWN_nameDef} goes to work at {OTHER_nameDef}'s side for a while, and learn by watching.</CC_Play_Begin_Lesson>
+  <CC_Play_Begin_Teach>{PAWN_nameDef} goes out to {OTHER_nameDef} for a while to teach {OTHER_objective}.</CC_Play_Begin_Teach>
   <CC_Play_Begin_Grave>{PAWN_nameDef} goes to sit {WHERE} for a while.</CC_Play_Begin_Grave>
   <CC_Play_Begin_Camp>{PAWN_nameDef} walks over to sit by the camp's fire for a while.</CC_Play_Begin_Camp>
   <CC_Play_Begin_Walk>{PAWN_nameDef} goes out for a long walk.</CC_Play_Begin_Walk>

@@ -408,6 +408,15 @@ namespace ColonyCouncil
                 p.waitReason = why;
                 return;
             }
+            // A lesson for a student from outside (a builder at the gate, another people's apprentice) who hasn't joined: they
+            // aren't the colony's to send, so their teacher goes to them and teaches them where they are. It fell through
+            // here before, every time, the answer saying the colony's teacher would go out to them.
+            if (p.kind == PlayKind.Lesson && p.mode != PlayOut.Teach && p.visitor != null && !p.visitor.Dead && p.other != null && !p.other.Dead
+                && RAEMath.TeachWhereTheyAre(p.visitor.Faction == Faction.OfPlayer, PlayOuts.OurPerson(p.other)))
+            {
+                (p.visitor, p.other) = (p.other, p.visitor);
+                p.mode = PlayOut.Teach;
+            }
             var v = p.visitor;
             if (v == null || v.Dead || v.Faction != Faction.OfPlayer)
             {
@@ -535,7 +544,7 @@ namespace ColonyCouncil
                         }
                     }
                     target = o;
-                    begin = (p.kind == PlayKind.Lesson ? "CC_Play_Begin_Lesson" : "CC_Play_Begin_Visit")
+                    begin = (p.kind == PlayKind.Lesson ? p.mode == PlayOut.Teach ? "CC_Play_Begin_Teach" : "CC_Play_Begin_Lesson" : "CC_Play_Begin_Visit")
                         .Translate(v.Named("PAWN"), o.Named("OTHER"), (p.skill?.label ?? "").Named("SKILL")).Resolve();
                     break;
                 }

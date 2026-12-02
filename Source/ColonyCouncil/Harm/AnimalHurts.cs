@@ -134,8 +134,8 @@ namespace ColonyCouncil
             foreach (var p in tracker.plays)
             {
                 if (p == null || p.kind != PlayKind.Lesson || p.state != PlayState.Running || p.skill != SkillDefOf.Animals || lessons.Contains(p.id)) continue;
-                var hm = p.other;
-                var learner = p.visitor;
+                var hm = p.Teacher;
+                var learner = p.Learner;
                 if (hm == null || learner == null || !hm.Spawned || !learner.Spawned || hm.Map != learner.Map || !AnimalFacts.IsHerdmaster(hm)) continue;
                 var job = hm.CurJob;
                 if (job == null || job.workGiverDef?.workType != WorkTypeDefOf.Handling || !(job.targetA.Thing is Pawn animal) || animal.RaceProps?.Animal != true) continue;

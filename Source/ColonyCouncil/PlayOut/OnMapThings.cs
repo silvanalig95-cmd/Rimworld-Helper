@@ -629,7 +629,9 @@ namespace ColonyCouncil
             // No zone, but a field set to grow this very plant: the bed of healing herbs made a field before it is planted
             // (review of round 11: every cell of it was refused, and the herbs went in beside it or nowhere).
             if (c.GetZone(map) is Zone z && !(z is Zone_Growing g && g.GetPlantDefToGrow() == tree)) return false;
-            if (c.GetPlant(map) is Plant p && p.def.plant.IsTree) return false;
+            // A sapling or a seed goes in where the wild grass is, never over a tree, a crop someone sowed (the field's own
+            // corn, wiped for a seedling of the same) or one of its own kind already growing (review of the answers' effects).
+            if (c.GetPlant(map) is Plant p && RAEMath.PlantKeeps(p.def.plant.IsTree, p.sown, p.def == tree)) return false;
             if (c.GetFirstItem(map) != null || c.GetFirstPawn(map) != null || map.designationManager.AllDesignationsAt(c).Any()) return false;
             return tree.CanEverPlantAt(c, map, true, false);
         }
@@ -695,7 +697,10 @@ namespace ColonyCouncil
                 .OrderBy(d => d.plant.growDays).FirstOrDefault();
         }
 
-        /// <summary>Two by two cells the crop can grow in: the richest soil just outside the fields, or a corner at the edge of the home ground.</summary>
+        /// <summary>
+        /// Two by two cells the crop can grow in: the richest soil just outside the fields, or a corner at the edge of the
+        /// home ground; never in a field (the biggest field's own cells were the best soil nearest its middle).
+        /// </summary>
         private static List<IntVec3> Patch(Map map, ThingDef crop, bool outOfWay)
         {
             var center = TemplatePlanner.ColonyCenter(map);
@@ -707,7 +712,7 @@ namespace ColonyCouncil
             foreach (var c in GenRadial.RadialCellsAround(from, outOfWay ? 14f : 24f, true))
             {
                 var block = new List<IntVec3> { c, c + IntVec3.East, c + IntVec3.North, c + IntVec3.NorthEast };
-                if (!block.All(b => DilemmaEffect_Plant.Ground(crop, b, map))) continue;
+                if (!block.All(b => b.InBounds(map) && b.GetZone(map) == null && DilemmaEffect_Plant.Ground(crop, b, map))) continue;
                 float soil = block.Sum(b => map.fertilityGrid.FertilityAt(b));
                 // The best soil for the stranger's seeds; out of the way, the farthest from the middle of the colony.
                 float score = outOfWay ? c.DistanceTo(center) : soil * 10f - c.DistanceTo(from) * 0.1f;
