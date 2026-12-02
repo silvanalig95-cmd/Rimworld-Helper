@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The colonists' own lives, a second review
+
+*2 December 2026, version 0.380.0*
+
+- A kitchen bed or a new field is only laid out for a crop your growers can actually sow there.
+- A hunter only takes an animal for the hunt if it will accept them as its master, so it really follows them out.
+- Talked round counts the warden's own visits to that prisoner, and the path to the fields picks a floor that can be laid on muddy ground.
+- A piece made for a friend is now set up in the friend's room, and a newcomer is no longer sent for by everyone at once.
+- Three wishes, life goals and ambitions that were the same thing under two names now come up only once.
+
 ## The council's questions and the events, a second review
 
 *2 December 2026, version 0.379.0*

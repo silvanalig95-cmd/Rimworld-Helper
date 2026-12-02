@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.380.0</version>
+        <date>2 December 2026</date>
+        <title>The colonists' own lives, a second review</title>
+        <points>
+          <li>A kitchen bed or a new field is only laid out for a crop your growers can actually sow there.</li>
+          <li>A hunter only takes an animal for the hunt if it will accept them as its master, so it really follows them out.</li>
+          <li>Talked round counts the warden's own visits to that prisoner, and the path to the fields picks a floor that can be laid on muddy ground.</li>
+          <li>A piece made for a friend is now set up in the friend's room, and a newcomer is no longer sent for by everyone at once.</li>
+          <li>Three wishes, life goals and ambitions that were the same thing under two names now come up only once.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.379.0</version>
         <date>2 December 2026</date>
         <title>The council's questions and the events, a second review</title>

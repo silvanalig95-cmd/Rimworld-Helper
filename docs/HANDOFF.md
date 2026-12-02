@@ -1049,7 +1049,27 @@ most sense." So, in this order, three builds at a time:
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
   (R11W), and its people with rewards in the game rather than moods (R11P); a review of
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11); second reviews of the council's
-  questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2). Each is merged and released on its own.
+  questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2); content round 12: the
+  questions' and events' gaps (R12G) and the questions' industrial and spacer openings (R12A). The player asked on 2
+  December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
+  quality-of-life list, screenshots if possible): being built as a published page from the docs. Each is merged and released on its own.
+- **Done (2 December 2026, 0.380.0; round 11): a second review of the colonists' own lives**, in a worktree, merged;
+  `docs/review-lives-2.md` with the new `Tools/lives_coverage.py` (68 stories, 158 wishes, 129 life goals, 82
+  ambitions, 153 moments, 57 shared memories, 84 quirks, 315 dreams; 11 groups of identical life goals and 3 triggers
+  naming a missing memory before, none after). Retired three duplicates (weight 0, still load; `Tools/lives_coverage_retired.txt`):
+  `Rimfolk_LivR7_Wish_Cloth`, `Rimfolk_R9P_Asp_Listened` (its spark moved to `Council_Asp2_Orator`),
+  `Rimfolk_R9P_Amb_BusyBenches`; every frame skips weight 0 (one guard line in `CouncilGameComponent`, `CouncilDynamics`,
+  `Aspirations`, `Ambitions`); dead trigger names fixed (`CabinFever` to `NeedOutdoors` and `Council_DlmS_CabinFever`;
+  `MyFriendDied` dropped from two moments). Round 11's people: the kitchen bed and new field follow
+  `Command_SetPlantToGrow.IsPlantAvailable` (no pollution, darkness or cave crops); the hound's hunter must be accepted
+  as master (`TrainableUtility.CanBeMaster`); talked round counts the warden's own chats with that prisoner from the
+  play log; the path's floor is one the ground takes (wood where mud takes no stone); the gift gets an install
+  blueprint in the friend's room and counts after the hand-over; a newcomer under an open wish isn't asked about again;
+  a seat's frame counts as the seat. Load per colonist: one wish, one main story, one life goal at once; 5 to 7 wishes a
+  colonist-year. Gaps for a later round: fighting up close thinnest everywhere, then the hunt; mining 1 story; cooking
+  2 stories and 2 goals; art no shared memory; lands nearly absent outside dreams (jungle, coast, river, desert, cold);
+  stories thin by season; the old and teens; quirks, dreams and memories with hardly any age forms. Balance in its
+  targets. Not tried in the game: all of it. Tests: ReviewLives2Tests; `Round11PeopleTests` one check.
 - **Done (2 December 2026, 0.379.0; round 11): a second review of the council's questions and the events**, in a
   worktree, merged; `docs/review-events-council-2.md` written with the new `Tools/event_coverage.py` (370 questions,
   463 events in play, 2 retired; counts by subject, season, age and land; 0 never-true triggers, 0 pieces without an
