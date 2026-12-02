@@ -1029,7 +1029,7 @@ most sense." So, in this order, three builds at a time:
   of occurences besides gods? perhaps they also fit elsewhere"); the gods' frequency (GWL); content round 9's people
   (R9P) and land and world (R9W). Running next, in worktrees: a review of the quests and storylines (RQS), a review of
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
-  and the beasts (RSB). Each is merged and released on its own.
+  and the beasts (RSB), a performance review (RPF). Each is merged and released on its own.
 - **Done (2 December 2026, 0.354.0; round 10): a review of the quests at home and the storylines**, in a worktree,
   merged; `docs/review-quests-storylines.md`. Fixed: a storyline's ending put off by a fight past 20 days called `End`
   and `Wait` in turn without end (stack overflow; now closes without its scene, `StorylineMath.CloseWithoutScene`,
