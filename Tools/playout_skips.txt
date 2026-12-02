@@ -726,3 +726,9 @@ Rimfolk_Evt_R12G_WinterRule [option 2] refusal: the kitchen carries on as before
 # Defs/IncidentDefs/Rimfolk_Round13_Lands_Events.xml
 Rimfolk_Evt_R13L_HotShop [option 2] refusal: the work at the bench goes on in the heat, nothing set going
 Rimfolk_Evt_R13L_DeepCold [option 2] refusal: the colonist goes back out as before, nothing set going
+
+# Defs/IncidentDefs/Rimfolk_Round14_Events.xml
+Rimfolk_Evt_R14_Hangover [option 2] refusal: the colonist carries on with the work as before, nothing set going
+Rimfolk_Evt_R14_FeastDrink [option 2] refusal: the feast drinks what the stores hold, nothing set going
+Rimfolk_Evt_R14_NightCup [option 0] a drug policy of their own, nothing to walk out to
+Rimfolk_Evt_R14_NightCup [option 2] refusal: the council leaves the drinking alone, nothing set going

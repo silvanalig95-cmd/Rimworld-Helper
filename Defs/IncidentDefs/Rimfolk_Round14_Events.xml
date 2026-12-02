@@ -1,0 +1,821 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 14's events: faith, drink and the neighbours (docs/content-round-14-faith-drink-neighbours.md, R14-E1 to
+    R14-E12), the three subjects the coverage tool counted fewest events for. Told from data (HappeningWorker_R14, a
+    HappeningWorker_Setting that also reads the colony: Source/ColonyCouncil/Happenings/Round14Events.cs). Faith is the colonists'
+    own beliefs as the game has them, never the gods: with Ideology the lines tagged [faith] name the faith, without it the [plain]
+    ones speak of the colony's own prayers (the role and the quarrel come only with Ideology). Each card has the tribal,
+    medieval, industrial and spacer forms and one for any colony, and lines for the lands that fit. Nobody is hurt by the event's
+    own doing (the road beside the colony is the world's own, named under the answer). No god is named and no line counts down.
+    Plain words (event cards).
+  -->
+
+  <!-- ===================== R14-E1. A place for the rites ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_RitePlace</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a place for the rites</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>8</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <answerDays>0.8</answerDays>
+        <minColonists>3</minColonists>
+        <second>
+          <adult>true</adult>
+          <bestAt>Construction</bestAt>
+        </second>
+        <titles>
+          <li>A place for the rites</li>
+          <li>Nowhere to pray</li>
+        </titles>
+        <texts>
+          <li>[faith] {A_nameDef} says the colony has nowhere to hold the rites of {BEAST}: no ritual spot and no altar. A spot could be marked in the {PLACE} today. {B_nameDef} says if it is done at all, the builders should put up a proper altar there.</li>
+          <li>[plain] {A_nameDef} says the colony has no set place where its people gather to pray and to keep their days. A spot could be marked in the {PLACE} for it. {B_nameDef} says if it is done at all, it should be done properly.</li>
+          <li>[faith,land:grassland] Out on the open grass there is nowhere to hold the rites of {BEAST}, {A_nameDef} says, not even a marked spot. {B_nameDef} would rather the builders put up an altar in the {PLACE}.</li>
+          <li>[land:caves] {A_nameDef} says the colony lives in the rock but has no corner of it set aside for its rites. A spot could be marked in the {PLACE}. {B_nameDef} says the builders could do better than a spot.</li>
+          <li>[land:lake] {A_nameDef} says the people of the colony pray where they happen to be, some of them down by the lake. A spot for the rites could be marked in the {PLACE}. {B_nameDef} would have the builders put up something that lasts.</li>
+          <li>[tribal] {A_nameDef} says the camp has no place for its rites, and the people pray wherever they stand. A spot could be marked in the {PLACE}. {B_nameDef} says the builders could raise something worthy of it.</li>
+          <li>[medieval] {A_nameDef} has asked the council for a place where the colony can hold its rites. A spot could be marked in the {PLACE} at once. {B_nameDef} would rather the builders set up an altar there.</li>
+          <li>[industrial] {A_nameDef} wants a proper place for religious services. Right now there is none. A spot could be marked in the {PLACE}, or {B_nameDef} could have the builders put in an altar.</li>
+          <li>[spacer] {A_nameDef} has pointed out that the colony has no space set aside for religious observance. A spot in the {PLACE} would do for now. {B_nameDef} would rather build an altar there.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Mark a spot for the rites</label>
+            <outcome>A spot is marked in the {PLACE} where the colony can hold its rites and prayers.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14RitePlace"><mode>spot</mode></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Build a small altar</label>
+            <outcome>The builders are to put up a small altar in the {PLACE}, and {B_nameDef} goes to help.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14RitePlace"><mode>altar</mode></li>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>building the altar</label><target>B</target><organizer>B</organizer><count>1</count><tasks><li>Build</li><li>Haul</li></tasks><hours>8~18</hours><duration>3~4</duration></li>
+            </effects>
+            <ways><tradition>1</tradition><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Leave it for now</label>
+            <outcome>The colony keeps no set place for its rites for now.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>riteplace</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E2. An hour for prayer ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_PrayerHour</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>an hour for prayer</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>60</minRefireDays>
+    <earliestDay>12</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <answerDays>0.8</answerDays>
+        <minColonists>2</minColonists>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>An hour for prayer</li>
+          <li>{A_nameDef}'s evening prayers</li>
+        </titles>
+        <texts>
+          <li>[faith] {A_nameDef}, who keeps the faith of {BEAST} more closely than most, asks that its believers stop work for an hour each evening and pray together at the {PLACE}. That hour is part of their working day now. {B_nameDef} says the colony can't spare the hours.</li>
+          <li>[plain] {A_nameDef} asks that the colony stop work for an hour each evening and pray together at the {PLACE}, as people did where {A_pronoun} grew up. That hour is part of the working day now. {B_nameDef} says the work can't spare it.</li>
+          <li>[faith,land:crater] The evening shadow fills the crater early, and {A_nameDef} would have the believers of {BEAST} stop work then and pray together at the {PLACE}. {B_nameDef} says that is an hour a day the colony can't spare.</li>
+          <li>[land:cliffs] {A_nameDef} has been praying alone at the {PLACE} each evening while the light goes off the cliffs, and asks that the others be given the same hour free of work. {B_nameDef} says the work is behind as it is.</li>
+          <li>[land:grassland] {A_nameDef} asks for an hour each evening when the work in the fields stops and people pray together at the {PLACE}. {B_nameDef} says the fields need every hour of light there is.</li>
+          <li>[tribal] {A_nameDef} asks that the camp stop work for a while each evening and pray together at the {PLACE}. {B_nameDef} says there is still work to do while there is light.</li>
+          <li>[medieval] {A_nameDef} asks that the faithful leave their work for an hour each evening and pray together at the {PLACE}. {B_nameDef} says the colony cannot spare an hour of every day.</li>
+          <li>[industrial] {A_nameDef} wants an hour set aside each evening for prayer at the {PLACE}. {B_nameDef} says the work schedule is already tight.</li>
+          <li>[spacer] {A_nameDef} has asked for an hour of the evening schedule to be kept for prayer at the {PLACE}. {B_nameDef} says the colony needs those working hours.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>An hour of prayer each evening</label>
+            <outcome>The hour is kept free of work in their timetables from now on, and tonight they pray together at the {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14PrayerHour"><who>all</who></li>
+              <li Class="ColonyCouncil.DilemmaEffect_R14Prayers"><label>evening prayers at the {PLACE}</label><spots><li>Place</li><li>Gather</li><li>Fire</li><li>Dining</li></spots><hours>17~21</hours><duration>1~1</duration></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} alone keeps the hour</label>
+            <outcome>{A_nameDef} has the hour kept free of work from now on, and goes to pray at the {PLACE} this evening.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14PrayerHour"><who>a</who></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>{A_nameDef} at prayer</label><to>Place</to><orTo><li>Fire</li><li>Outdoors</li></orTo><hours>17~21</hours><duration>1~1</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>The work comes first</label>
+            <outcome>The council keeps the working hours as they are.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>prayerhour</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E3. A guest of another faith ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_FaithGuest</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a guest of another faith</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>25~65</ages>
+        <stayHours>14~20</stayHours>
+        <answerDays>0.5</answerDays>
+        <second>
+          <adult>true</adult>
+          <bestAt>Social</bestAt>
+        </second>
+        <titles>
+          <li>A guest of another faith</li>
+          <li>{X_nameDef} asks to pray</li>
+        </titles>
+        <texts>
+          <li>[faith] {X_nameDef} of {FACTION}, who keeps the faith of {TALE}, has come to the gate. {X_pronoun} asks to rest here tonight and to pray at the colony's {PLACE} before going on. {A_nameDef}, who speaks for {BEAST}, doesn't want another faith's prayers there. {B_nameDef} says it costs nothing to let {X_objective} pray.</li>
+          <li>[plain] {X_nameDef} of {FACTION} has come to the gate and asks to rest here tonight, and to pray at the colony's {PLACE} in the way of {X_possessive} own people before going on. {B_nameDef} says it costs nothing to let {X_objective}. Others would rather strangers kept to the gate.</li>
+          <li>[faith,land:lake] {X_nameDef} of {FACTION} walked round the lake to the colony's gate. {X_pronoun} keeps the faith of {TALE} and asks to pray at the colony's {PLACE} tonight. {A_nameDef} is against it. {B_nameDef} would let {X_objective}.</li>
+          <li>[land:grassland] {X_nameDef} of {FACTION} came across the grass to the gate at midday. {X_pronoun} asks for a place to sleep tonight and leave to pray at the colony's {PLACE}, by the customs of {X_possessive} own faith. {B_nameDef} would let {X_objective}.</li>
+          <li>[land:cliffs] {X_nameDef} of {FACTION} came down the cliff path to the gate and asks to rest here for the night. {X_pronoun} would like to pray at the colony's {PLACE} in {X_possessive} own faith's way before going on. {B_nameDef} sees no harm in it.</li>
+          <li>[tribal] {X_nameDef} of {FACTION} has come to the camp, a traveller of another faith. {X_pronoun} asks to sleep by the fire tonight and to pray at the {PLACE} in {X_possessive} own way. {B_nameDef} would let {X_objective}.</li>
+          <li>[medieval] {X_nameDef} of {FACTION}, a traveller of another faith, has come to the gate. {X_pronoun} asks shelter for the night and leave to pray at the colony's {PLACE}. {B_nameDef} would grant it.</li>
+          <li>[industrial] {X_nameDef}, a traveller from {FACTION}, is at the gate. {X_pronoun} follows another faith and asks to stay the night and use the colony's {PLACE} for prayer. {B_nameDef} doesn't see a problem.</li>
+          <li>[spacer] {X_nameDef} from {FACTION} has stopped at the gate. {X_pronoun} follows another faith and asks to stay the night and pray at the colony's {PLACE}. {B_nameDef} has no objection.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Let {X_objective} pray at the {PLACE}</label>
+            <outcome>{B_nameDef} takes {X_nameDef} to the {PLACE} this evening, and {X_pronoun} prays there before sleeping by the gate.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>{X_nameDef}'s prayers at the {PLACE}</label><target>B</target><organizer>B</organizer><guests>stranger</guests><guestCount>1</guestCount><spots><li>Place</li><li>Gather</li><li>Fire</li></spots><hours>17~21</hours><duration>1~1.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_R14GuestSway" />
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>5</amount></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>A meal and a night by the gate</label>
+            <outcome>{X_nameDef} is brought a hot meal and sleeps by the gate, and the colony's {PLACE} is kept for its own people.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>a hot meal for {X_nameDef}</label><what>meals</what><count>1</count><steward>false</steward><to>Stranger</to><eat>true</eat><night>true</night></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Send {X_objective} on</label>
+            <outcome>{X_nameDef} went on down the road.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>faithguest</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E4. A role left empty ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_EmptyRole</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a role of the faith left empty</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <answerDays>1</answerDays>
+        <minColonists>3</minColonists>
+        <mods>
+          <li>ludeon.rimworld.ideology</li>
+        </mods>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>A role of the faith left empty</li>
+          <li>The faith's {TALE}</li>
+        </titles>
+        <texts>
+          <li>Nobody in the colony holds the role of {TALE} in the faith of {BEAST}. {A_nameDef} and {B_nameDef} could both take it. Whoever takes it gains what the role gives, and gives up some kinds of work that the role doesn't allow.</li>
+          <li>[land:caves] The believers of {BEAST} in the colony have no {TALE}, and someone has said so at supper in the cave hall. {A_nameDef} is the best fit for the role and {B_nameDef} the next. The role would keep either of them from some of their work.</li>
+          <li>[land:crater] {A_nameDef} and {B_nameDef} both keep the faith of {BEAST}, and either could be its {TALE} in the colony, a role nobody holds now. Whoever takes it gives up some kinds of work for it.</li>
+          <li>[land:grassland] The faith of {BEAST} has no {TALE} among the colony's people on the grassland. {A_nameDef} would suit the role best, {B_nameDef} next. It comes with its own powers and keeps its holder from some work.</li>
+          <li>[tribal] The camp's believers of {BEAST} have no {TALE}. {A_nameDef} could take the role, or {B_nameDef}. Whoever does gains its powers and leaves some kinds of work to others.</li>
+          <li>[medieval] The role of {TALE} in the faith of {BEAST} stands empty in the colony. {A_nameDef} or {B_nameDef} could take it up, and whoever does gives up some kinds of work for it.</li>
+          <li>[industrial] The colony's faith, {BEAST}, has no one in the role of {TALE}. {A_nameDef} is the best candidate and {B_nameDef} the next. Whoever takes it will stop doing some kinds of work.</li>
+          <li>[spacer] The role of {TALE} in {BEAST} is unfilled in the colony. {A_nameDef} and {B_nameDef} both qualify. The role comes with its own abilities and rules out some kinds of work.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} takes the role</label>
+            <outcome>{A_nameDef} is named the faith's {TALE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14NameRole" />
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>{B_nameDef} takes the role</label>
+            <outcome>{B_nameDef} is named the faith's {TALE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14NameRole"><b>true</b></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Leave the role empty</label>
+            <outcome>The role stays empty, and nobody's work changes.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>emptyrole</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E5. Two faiths, one quarrel ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_FaithQuarrel</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a quarrel over faith</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <answerDays>0.6</answerDays>
+        <cooldownGroup>faith_clash</cooldownGroup>
+        <mods>
+          <li>ludeon.rimworld.ideology</li>
+        </mods>
+        <titles>
+          <li>A quarrel over faith</li>
+          <li>{A_nameDef} and {B_nameDef}</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef}, of the faith of {BEAST}, and {B_nameDef}, of {TALE}, quarrelled again today, and the argument came back to their faiths, as it usually does. {A_nameDef} wants to talk {B_nameDef} round to {BEAST}. Others think the two of them should sit down together and leave each other's faith alone.</li>
+          <li>[land:lake] {A_nameDef} and {B_nameDef} quarrelled on the way back from the lake, {A_nameDef} for {BEAST} and {B_nameDef} for {TALE}. {A_nameDef} wants a chance to win {B_nameDef} over. Others want the two of them to make peace and leave the faiths out of it.</li>
+          <li>[land:caves] Voices carry in the caves, and the whole colony heard {A_nameDef} and {B_nameDef} argue over {BEAST} and {TALE} today. {A_nameDef} would like to talk {B_nameDef} round. Others say they should sit down together and agree to differ.</li>
+          <li>[land:cliffs] {A_nameDef} and {B_nameDef} argued at the cliff's edge today, {BEAST} against {TALE}. {A_nameDef} wants to bring {B_nameDef} to {A_possessive} faith. Others want them sat down together to settle it.</li>
+          <li>[tribal] {A_nameDef} follows the ways of {BEAST} and {B_nameDef} those of {TALE}, and they quarrelled by the fire again. {A_nameDef} wants to win {B_nameDef} over. Others say they should sit together and let each keep their own ways.</li>
+          <li>[medieval] {A_nameDef}, who keeps the faith of {BEAST}, and {B_nameDef}, who keeps {TALE}, have quarrelled once more over whose faith is the true one. {A_nameDef} would bring {B_nameDef} to {BEAST}. Others would have them sit down and make peace.</li>
+          <li>[industrial] {A_nameDef} ({BEAST}) and {B_nameDef} ({TALE}) had another argument today that ended up being about religion. {A_nameDef} wants to try to convert {B_nameDef}. Others think they should sit down and agree to disagree.</li>
+          <li>[spacer] {A_nameDef}, a believer in {BEAST}, and {B_nameDef}, a believer in {TALE}, argued again today. {A_nameDef} wants the chance to convert {B_nameDef}. Others would rather the two of them talk it out and leave belief aside.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} speaks for {BEAST}</label>
+            <outcome>{A_nameDef} sits down with {B_nameDef} this evening and talks about {BEAST}. Whether {B_nameDef} comes round to it is up to {B_objective}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>{A_nameDef} talks with {B_nameDef} about {BEAST}</label><sit>true</sit><hours>17~21</hours><duration>1~1.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_R14Sway" />
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>They sit down and make peace</label>
+            <outcome>{A_nameDef} and {B_nameDef} sit down together this evening to talk it out, each keeping their own faith.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>{A_nameDef} and {B_nameDef} talk it out</label><sit>true</sit><hours>17~21</hours><duration>1~1.5</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_QuarrelMended"><amount>8</amount></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Let them sort it out</label>
+            <outcome>The council leaves {A_nameDef} and {B_nameDef} to sort it out themselves.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>faithquarrel</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E6. A hangover on a working morning ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_Hangover</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the morning after a drunken night</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>8</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>feasts</li></leans>
+        <group>Challenge</group>
+        <answerDays>0.15</answerDays>
+        <minColonists>3</minColonists>
+        <cooldownGroup>drink_day</cooldownGroup>
+        <titles>
+          <li>The morning after</li>
+          <li>{A_nameDef} the morning after</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef} got drunk last night and has a hangover this morning, and the {TALE} is going slowly. {B_nameDef} could take over the {TALE} for the day. Others say {A_nameDef} should just get on with it.</li>
+          <li>[land:valley] The morning mist is still in the valley, and {A_nameDef}, drunk until late last night, sits with {A_possessive} head in {A_possessive} hands. The {TALE} is waiting. {B_nameDef} could take it over for the day.</li>
+          <li>[land:lake] {A_nameDef} got drunk last night and went down to the lake at first light to splash cold water on {A_possessive} face. The {TALE} hasn't started yet. {B_nameDef} could do it today instead.</li>
+          <li>[land:grassland] {A_nameDef} is slow this morning after getting drunk last night, and the {TALE} is behind. {B_nameDef} could take it over for the day, or {A_nameDef} could do some cleaning and hauling instead.</li>
+          <li>[tribal] {A_nameDef} got drunk at the fire last night and moves slowly this morning. {B_nameDef} could do the {TALE} today instead.</li>
+          <li>[medieval] {A_nameDef} went to bed drunk last night and is sore-headed this morning, and the {TALE} goes badly. {B_nameDef} could take it over for the day.</li>
+          <li>[industrial] {A_nameDef} got drunk last night and is hung over, and the {TALE} is behind this morning. {B_nameDef} could cover for the day.</li>
+          <li>[spacer] {A_nameDef} got drunk last night and is slow at the {TALE} this morning. {B_nameDef} could take over for the day.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} sleeps it off</label>
+            <outcome>{A_nameDef} goes back to bed for the rest of the day, and {B_nameDef} does the {TALE} until tomorrow.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Rest"><target>A</target><sleep>true</sleep></li>
+              <li Class="ColonyCouncil.DilemmaEffect_R14HandWork" />
+            </effects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} cleans and hauls instead</label>
+            <outcome>{B_nameDef} does the {TALE} until tomorrow, and {A_nameDef} spends the morning cleaning and hauling instead.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14HandWork" />
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>{A_nameDef}'s lighter work</label><target>A</target><organizer>A</organizer><count>1</count><tasks><li>Clean</li><li>Haul</li></tasks><hours>7~14</hours><duration>3~4</duration></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>{A_nameDef} gets on with it</label>
+            <outcome>{A_nameDef} carries on with the {TALE} as well as {A_pronoun} can.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>hangover</need>
+        <hourFrom>7</hourFrom>
+        <hourTo>12</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E7. Drink for the feast ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_FeastDrink</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a brew for the feast</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.7</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>feasts</li></leans>
+        <group>Challenge</group>
+        <answerDays>0.8</answerDays>
+        <minColonists>2</minColonists>
+        <second>
+          <adult>true</adult>
+          <bestAt>Cooking</bestAt>
+        </second>
+        <titles>
+          <li>A brew for the feast</li>
+          <li>Dry cups</li>
+        </titles>
+        <texts>
+          <li>The colony keeps {TALE} in the next few days, and its stores hold less than a cup each of beer, wine or anything else to drink at it. {A_nameDef} wants to buy a cask of {THING} from {FACTION}. {B_nameDef} would rather brew something at the colony's own bench, even if it is only tea.</li>
+          <li>[land:valley] The colony keeps {TALE} soon, and the brew in its stores wouldn't go round half the table. {A_nameDef} would send to {FACTION} down the valley for a cask of {THING}. {B_nameDef} would brew something at home.</li>
+          <li>[land:grassland] {A_nameDef} counted the cups of beer and tea for {TALE}, and there are not enough to go round. {FACTION} could sell the colony a cask of {THING}. {B_nameDef} says the colony could brew something itself.</li>
+          <li>[land:crater] The colony keeps {TALE} soon, and the brew in its stores is nearly gone. {A_nameDef} would buy a cask of {THING} from {FACTION}. {B_nameDef} would rather brew something at home.</li>
+          <li>[tribal] The camp keeps {TALE} soon, and there is little brew left in the stores. {A_nameDef} wants a skin of {THING} from {FACTION}. {B_nameDef} says the camp can brew something itself.</li>
+          <li>[medieval] The colony keeps {TALE} within days, and the cellar holds little brew of any kind. {A_nameDef} would buy a cask of {THING} from {FACTION}. {B_nameDef} would rather brew something at home, if only tea.</li>
+          <li>[industrial] The colony keeps {TALE} in a few days, and there isn't enough beer or anything else to drink for everyone. {A_nameDef} wants to buy a crate of {THING} from {FACTION}. {B_nameDef} would rather brew something in the colony's own kitchen.</li>
+          <li>[spacer] The colony keeps {TALE} in a few days, and its stocks of beer and other drinks are low. {A_nameDef} wants to order {THING} from {FACTION}. {B_nameDef} wants to brew something at the colony's own station instead.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Buy a cask of {THING}</label>
+            <outcome>The council sent word to {FACTION}. Their people will bring the {THING} and take the silver for it.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14BuyDrink" />
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Brew something at the bench</label>
+            <outcome>Something to drink at the feast is ordered at the colony's bench, first in line.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14SoftDrink" />
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Water will do</label>
+            <outcome>The colony will drink what it has at the feast, and water after that.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>feastdrink</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E8. A cup every night ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_NightCup</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>going to bed drunk</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Challenge</group>
+        <answerDays>0.8</answerDays>
+        <minColonists>2</minColonists>
+        <titles>
+          <li>Going to bed drunk</li>
+          <li>{A_nameDef}'s evenings</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef} drinks {THING} every evening now, and lately {A_pronoun} has gone to bed drunk more than once. {B_nameDef}, who is closest to {A_objective}, is worried. The council could give {A_nameDef} a drug policy that allows no drink for pleasure, or {B_nameDef} could spend the evening with {A_objective} instead.</li>
+          <li>[land:lake] {A_nameDef} takes {THING} down to the lake shore every evening, and has come back drunk more than once lately. {B_nameDef} is worried. The council could stop {A_nameDef} drinking for pleasure, or {B_nameDef} could keep {A_objective} company.</li>
+          <li>[land:cliffs] Each evening {A_nameDef} sits at the top of the cliffs with {THING}, and lately {A_pronoun} comes down drunk. {B_nameDef} is worried about {A_objective}. The council could stop the drinking, or let {B_nameDef} go and sit with {A_objective}.</li>
+          <li>[land:grassland] {A_nameDef} has been drinking {THING} alone every evening, looking out over the grass, and going to bed drunk. {B_nameDef} is worried. The council could put a stop to it, or {B_nameDef} could spend the evening with {A_objective}.</li>
+          <li>[tribal] {A_nameDef} drinks {THING} by the fire every night and is often drunk by the end of it. {B_nameDef} is worried. The council could tell {A_objective} to stop, or {B_nameDef} could sit with {A_objective} instead.</li>
+          <li>[medieval] {A_nameDef} has taken to drinking {THING} every evening, and is drunk more nights than not. {B_nameDef} has come to the council about it. The council could forbid it, or {B_nameDef} could keep {A_objective} company.</li>
+          <li>[industrial] {A_nameDef} has been drinking {THING} every night, often until drunk. {B_nameDef} is concerned. The council could take drinking for pleasure off {A_nameDef}'s drug policy, or {B_nameDef} could spend the evening with {A_objective}.</li>
+          <li>[spacer] {A_nameDef} drinks {THING} every night now, often until drunk. {B_nameDef} is concerned. The council could change {A_nameDef}'s drug policy, or {B_nameDef} could spend the evening with {A_objective}.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>No drink for pleasure for {A_nameDef}</label>
+            <outcome>{A_nameDef}'s drug policy now allows no drink for pleasure. Anything on a schedule stays as it was.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14OwnPolicy" />
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>{B_nameDef} keeps {A_objective} company</label>
+            <outcome>{B_nameDef} sits with {A_nameDef} this evening, and they talk instead.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>{B_nameDef} sits with {A_nameDef}</label><who>B</who><sit>true</sit><hours>18~22</hours><duration>1.5~2</duration></li>
+            </effects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>It is {A_nameDef}'s own business</label>
+            <outcome>The council leaves {A_nameDef}'s drinking alone.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>nightcup</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E9. The neighbours' harvest ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_HarvestHands</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>hands for the neighbours</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>16~40</ages>
+        <stayHours>4~8</stayHours>
+        <answerDays>0.6</answerDays>
+        <minColonists>4</minColonists>
+        <seasons>
+          <li>Summer</li>
+          <li>Fall</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <titles>
+          <li>Hands for the neighbours</li>
+          <li>Hands for {FACTION}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, a runner from the neighbours' town of {PLACE}, came to the gate this morning. {FACTION} are short of hands to bring in their harvest, and ask whether the colony could send two people to the town for a couple of days. The neighbours would pay in {THING}.</li>
+          <li>[land:grassland] {X_nameDef} ran across the grassland from the neighbours' town of {PLACE}: {FACTION} haven't the hands to bring in their harvest. They ask for two of the colony's people in the town for a couple of days, paid in {THING}.</li>
+          <li>[land:valley] {X_nameDef} has come up the valley from {PLACE}, the neighbours' town. Their harvest is ready, and {FACTION} ask for two of the colony's people to help bring it in. The town would pay in {THING}.</li>
+          <li>[land:river] {X_nameDef} came along the river path from the neighbours' town of {PLACE}. {FACTION} have more harvest than hands this year, and ask the colony to send two people to the town for a couple of days. They would pay in {THING}.</li>
+          <li>[tribal] {X_nameDef} ran to the camp from {PLACE}, the neighbours' village. Their harvest is ready and they need hands. The neighbours ask for two of the camp's people for a couple of days, and would give {THING} for it.</li>
+          <li>[medieval] {X_nameDef}, sent by the neighbours of {PLACE}, says their harvest stands ready and the town lacks hands to bring it in. {FACTION} ask the colony to lend two people for a couple of days, paid in {THING}.</li>
+          <li>[industrial] {X_nameDef} from the neighbours' town of {PLACE} says {FACTION} are short of people for the harvest. The town would like two of the colony's people for a couple of days, and would pay in {THING}.</li>
+          <li>[spacer] {X_nameDef} from the neighbours' settlement at {PLACE} says their harvest is more than their people can bring in. The settlement is asking for two of the colony's people for a couple of days, paid in {THING}.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Send {A_nameDef} and {B_nameDef}</label>
+            <outcome>{A_nameDef} and {B_nameDef} set off for {PLACE} to help with the harvest, and {X_nameDef} goes ahead to tell them.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14Away"><mode>harvest</mode><two>true</two></li>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Send {A_nameDef} alone</label>
+            <outcome>{A_nameDef} sets off for {PLACE} to help with the harvest, and {X_nameDef} goes ahead to tell them.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14Away"><mode>harvest</mode></li>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>No hands to spare</label>
+            <outcome>{X_nameDef} took the answer back to {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>harvesthands</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E10. Seed grain lent ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_SeedLoan</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the neighbours come to borrow</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>12</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>25~60</ages>
+        <stayHours>8~12</stayHours>
+        <answerDays>0.6</answerDays>
+        <seasons>
+          <li>Spring</li>
+          <li>Summer</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <titles>
+          <li>The neighbours come to borrow</li>
+          <li>{X_nameDef} of {FACTION}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef} of {FACTION} has come to the gate from the neighbours' town. Their seed rotted in the store, and they ask to borrow some of the colony's {THING} to sow. The town would bring back a third more once their own crop is in.</li>
+          <li>[land:grassland] {X_nameDef} of {FACTION} has come over the grassland from the neighbours' town. Their seed rotted in a wet store, and they ask to borrow some of the colony's {THING}. The neighbours promise a third more back later in the season.</li>
+          <li>[land:river] {X_nameDef} of {FACTION} came along the river from the neighbours' town. The flood got into their seed store, and the town would like to borrow some of the colony's {THING}, a third more to be brought back later in the season.</li>
+          <li>[land:island] {X_nameDef} of {FACTION} has come across from the neighbours' town at the other end of the island. Their seed rotted over the winter, and they ask to borrow some of the colony's {THING}, to be brought back with a third more later in the season.</li>
+          <li>[tribal] {X_nameDef} of {FACTION} has come to the camp from the neighbours' village. Their seed rotted, and the neighbours ask to borrow some of the camp's {THING}. They will bring back a third more later in the season.</li>
+          <li>[medieval] {X_nameDef} of {FACTION} comes from the neighbours' town to ask a loan of the colony's {THING}, their own seed having rotted in the store. The town would return it with a third more later in the season.</li>
+          <li>[industrial] {X_nameDef} of {FACTION} says the seed stock in the neighbours' town was spoiled, and asks to borrow some of the colony's {THING}. The town would return it with a third more later in the season.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} reports that the seed stock in the neighbours' settlement failed, and asks to borrow some of the colony's {THING}. The settlement offers to return it with a third more later in the season.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Lend them {THING}</label>
+            <outcome>{X_nameDef} is to take the {THING} home, and the neighbours will bring back a third more later in the season.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14Loan" />
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Give them a little, as a gift</label>
+            <outcome>{X_nameDef} is given a sack of {THING} to take home, as a gift.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>a sack of {THING} for {X_nameDef}</label><count>20</count><steward>false</steward><to>Stranger</to></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>4</amount></li>
+            </effects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>The colony needs its own</label>
+            <outcome>{X_nameDef} went home empty-handed.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>seedloan</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E11. A shared hunt ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_SharedHunt</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a hunt with the neighbours</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>12</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Visitors</group>
+        <ages>20~50</ages>
+        <stayHours>4~8</stayHours>
+        <answerDays>0.5</answerDays>
+        <minColonists>3</minColonists>
+        <titles>
+          <li>A hunt with the neighbours</li>
+          <li>{FACTION}'s hunters</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef}, a hunter of {FACTION}, has come to the gate. {X_possessive} people are hunting the land beside the colony for the next couple of days, and {X_pronoun} asks whether the colony's hunter would come along for a share of the kill. {A_nameDef} would like to go.</li>
+          <li>[land:hills] {X_nameDef}, a hunter of {FACTION}, says the game has moved into the hills beside the colony, and {X_possessive} people are going after it. {X_pronoun} asks if {A_nameDef} would join them for a couple of days, for a share of the meat.</li>
+          <li>[land:forest] {X_nameDef} of {FACTION} has come out of the forest to the gate. {X_possessive} people are hunting the woods beside the colony and would welcome {A_nameDef} with them for a couple of days, for a share of the meat.</li>
+          <li>[land:grassland] {X_nameDef} of {FACTION} has followed a herd across the grassland to the colony. {X_possessive} people mean to hunt it for a couple of days, and {X_pronoun} asks if {A_nameDef} would come along for a share.</li>
+          <li>[tribal] {X_nameDef}, a hunter of {FACTION}, has come to the camp. {X_possessive} people are hunting the land beside it and ask {A_nameDef} to join them for a couple of days, for a share of the kill.</li>
+          <li>[medieval] {X_nameDef}, a huntsman of {FACTION}, asks whether the colony's hunter {A_nameDef} would go out with them for a couple of days, for a share of whatever they bring down.</li>
+          <li>[industrial] {X_nameDef}, a hunter from {FACTION}, says a group of them are hunting the area beside the colony for a couple of days. {A_nameDef} is welcome to join for a share of the meat.</li>
+          <li>[spacer] {X_nameDef} from {FACTION} says their hunting party will be working the land beside the colony for a couple of days, and invites {A_nameDef} along for a share of the meat.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} goes with them</label>
+            <outcome>{A_nameDef} sets out with {X_nameDef} for the hunt beside the colony, for a share of the meat when {A_pronoun} comes home.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14Away"><mode>hunt</mode></li>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Give them meat from the stores</label>
+            <outcome>{X_nameDef} is given meat from the colony's stores to take back to {X_possessive} people.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><label>meat for {X_nameDef}</label><count>30</count><steward>false</steward><to>Stranger</to></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>3</amount></li>
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Not this time</label>
+            <outcome>{X_nameDef} went back to {X_possessive} people.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>sharedhunt</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R14-E12. The neighbours' woodcutters ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R14_Woodcutters</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the neighbours' woodcutters</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R14</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>20~55</ages>
+        <stayHours>10~14</stayHours>
+        <count>3~3</count>
+        <answerDays>0.5</answerDays>
+        <titles>
+          <li>The neighbours' woodcutters</li>
+          <li>Timber for {FACTION}</li>
+        </titles>
+        <texts>
+          <li>{X_nameDef} and two other woodcutters of {FACTION} have come to the gate. Their town needs timber, and the trees near it are gone. They ask to fell some of the trees just outside the colony's home ground, and would leave the colony a pile of the logs. The colony could also sell them logs from its own woodpile.</li>
+          <li>[land:forest] {X_nameDef} and two other woodcutters of {FACTION} have come through the forest with their axes. Their town has cut all the trees near it, and they ask to fell some outside the colony's home ground, leaving the colony a pile of logs for it.</li>
+          <li>[land:jungle] {X_nameDef} and two others of {FACTION} have come out of the jungle with their axes. They want hardwood for their town and ask to fell some of the trees just outside the colony's home ground, leaving a pile of logs for the colony.</li>
+          <li>[land:boreal] {X_nameDef} and two other woodcutters of {FACTION} need timber for their town before the cold. They ask to fell some of the pines just outside the colony's home ground and would leave the colony a pile of logs.</li>
+          <li>[tribal] {X_nameDef} and two others of {FACTION} have come with their axes. Their village needs wood, and they ask to cut some of the trees outside the camp, leaving the camp a pile of logs.</li>
+          <li>[medieval] {X_nameDef} and two other woodcutters of {FACTION} ask leave to fell trees just outside the colony's home ground, their town's own woods being cut bare. They would leave the colony a pile of logs for it.</li>
+          <li>[industrial] {X_nameDef} and two other loggers from {FACTION} are at the gate. Their town is short of timber, and they'd like to cut some of the trees just outside the colony's home ground, leaving the colony a share of the logs.</li>
+          <li>[spacer] {X_nameDef} and two other workers from {FACTION} are at the gate. Their settlement needs timber, and they're asking to cut trees just outside the colony's home ground, leaving the colony a share of the logs.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Let them fell trees outside the home ground</label>
+            <outcome>{X_nameDef} and the others fell trees just outside the colony's home ground and leave a pile of logs by the stumps for the colony.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14Fell"><count>40</count><near>Stranger</near></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>4</amount></li>
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Sell them logs from the woodpile</label>
+            <outcome>Logs from the woodpile are carried out to {X_nameDef}, and {FACTION}'s woodcutters pay for them in silver.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R14SellLogs" />
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>The trees stay</label>
+            <outcome>The woodcutters went back the way they came.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+      </li>
+      <li Class="ColonyCouncil.R14Setting">
+        <need>woodcutters</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

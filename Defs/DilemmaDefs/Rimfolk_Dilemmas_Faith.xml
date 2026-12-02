@@ -19,6 +19,8 @@
     <workerClass>ColonyCouncil.DilemmaWorker_FaithClash</workerClass>
     <weight>1.2</weight>
     <cooldownDays>30</cooldownDays>
+    <!-- Shares its wait with the quarrel over faith (Rimfolk_Evt_R14_FaithQuarrel): two of the colony quarrelling across their faiths. -->
+    <cooldownGroup>faith_clash</cooldownGroup>
     <minColonists>4</minColonists>
     <texts>
       <li>The colony holds {COUNT} ideoligions now, and it shows. {A_nameDef} of {FAITH} and {B_nameDef} of {OTHERFAITH} both want the evenings, and neither will give way. {WHY}\n\nThey have asked the council to settle it.</li>
