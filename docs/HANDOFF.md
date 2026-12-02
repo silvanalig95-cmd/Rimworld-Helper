@@ -1069,7 +1069,7 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
-- **Under way (2 December 2026, the player's request): camps and other people on the map deciding for themselves.**
+- **Done (2 December 2026, 0.398.0, the player's request): camps and other people on the map deciding for themselves.**
   The player: "I want you to think of how the camps, and I guess also potentially other NPCs, where it applies, interact
   and act. I feel like with the camps, I just had the mourners now joining, but I feel like it's been that also with
   others, that they often take the same action all together, right? So first they come all together on the map, then at
@@ -1083,6 +1083,25 @@ most sense." So, in this order, three builds at a time:
   around because they have done whatever they are scripted to do." What the lead found: a camper's choice
   (`Camps/CampWork.cs` `JobFor`) runs on one clock for all (`CampDayMath.HourOf`: work 7 to 17, supper 17 to 19, the
   evening fire), and when the day's chores run out it returns nothing and the duty's wander near the fire takes over.
+  Built (`docs/npc-rhythm.md`): each camper's own rhythm from who they are and their traits (`Camps/NpcRhythmMath.cs`:
+  up between about 5 and 7:30, to bed between 9 and 11:30, meals up to 45 minutes apart, night owls, the industrious
+  and the lazy, gourmands and ascetics; nothing saved, the same person always the same); `CampWork.JobFor` keeps needs,
+  the night watch and what they were sent to do first, then a weighted choice (`Camps/CampRhythm.cs`) by their part of
+  the day, needs, skill and passion, traits, a taste of their own and what the others are doing (chores spread, one
+  cook and one storyteller, the fire and talk draw people), held half an hour to three hours; the pool: rest, build,
+  chores (building up the fire, new, with Quiet Wonders' embers), labour, cook, animals, market, fire, talk (new, one
+  sentence through `Speech.Say`), games, stories for the children (new), prayer, weapon care, mending, a pastime, a walk
+  round the ground (new), a night watch in turns (new, 21:00 to 6:00), children's play; the last resort is sitting by
+  their fire. Group moments joined in turn: arriving (a moment to take in the spot, then most build), packing (over a
+  quarter of the packing hours, someone minding the children), the lord's calls to fight, guard and ease
+  (`TransitionAction_InTurn`), the rites (`Camp.JoinInTurn`, over about 25 minutes); flight and war still at once.
+  Rimfolk's visitors (`VisitorWork.cs`) and hosted guests (`Hosting.WantsSleep`: feasts, envoys, callers, storyline
+  and mission guests) keep their own hours; feast guests (`IdleGroup.Feast`) and gate parties (`IdleGroup.Waiting`:
+  ransom messengers, match escort, parley, ward kin, oath retinue) find small things to do where they stand. All of it
+  in the camp's existing 250-tick pass and the think tree: no Sched slot, no patch, nothing saved. Not tried in the
+  game: supper by the best cook, the first hours after arriving, the night watch's place and waking, borrowed visitor
+  jobs ending at packing or an attack, gate parties staying put, rites now joined over about 25 minutes. Tests:
+  NpcRhythmTests (a simulation of five camps over three days).
 - **Done (2 December 2026, 0.397.0): the open ends of five reviews, settled**, in a worktree, merged;
   `docs/review-open-ends.md` (all 41 "to watch" items with a verdict: 22 fixed by 21 fixes, 6 fixed already by the
   casting review, 13 fine). Fixed: heaters, coolers and lamps marked out of a powered net's reach (now only within the

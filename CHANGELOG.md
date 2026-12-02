@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Each camper keeps a day of their own
+
+*2 December 2026, version 0.398.0*
+
+- Each camper now keeps a day of their own: early risers and night owls, quick and slow eaters, meals and sleep by their own hunger and tiredness, so a camp no longer eats, works and turns in on the same hour.
+- Between meals and sleep each one chooses what to do and keeps at it a while: the best cook makes supper, the industrious work longer and the lazy rest more, the kind look for company and loners walk the camp's ground.
+- Camps have more to do for their whole stay: building up the fire, mending, cards and talk, stories for the children, prayer, weapon practice, a pipe or a song, their animals, and a night watch kept in turns.
+- Group moments are joined one by one: on arriving most set up camp while the tired rest and one sees to the animals, packing starts person by person with someone minding the children, and a camp called to stand guard gathers within a few minutes.
+- Rimfolk's visitors and hosted guests go to bed and start their work at their own hours, and feast guests and parties waiting at the gate find small things of their own to do.
+
 ## Loose ends tied
 
 *2 December 2026, version 0.397.0*
