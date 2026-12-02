@@ -20,12 +20,14 @@ namespace ColonyCouncil
             try
             {
                 var c = new Card { pawn = p, at = now, refined = true };
-                if (p.needs?.mood != null)
+                // Someone who isn't the colony's (the card for everyone on the map): their name and what they're doing only.
+                bool ours = Ours(p);
+                if (ours && p.needs?.mood != null)
                 {
                     c.mood = HudMood.For(p);
                     HudLookFacts.Of(c.mood);
                 }
-                if (S.hoverConcerns)
+                if (ours && S.hoverConcerns)
                 {
                     int max = Mathf.Clamp(S.hoverLines, 1, 5);
                     foreach (var con in HudConcerns.For(p, c.mood))
@@ -39,7 +41,7 @@ namespace ColonyCouncil
                 if (h != null && h.off != TimeOffKind.None && h.offTip != null)
                     c.extra.Add((HudIcons.DayOff ?? Icons.Heart, h.offTip, h.off == TimeOffKind.BadDay ? UiKit.Soon : UiKit.Cool));
                 if (h != null && h.kitGap && h.kitWords != null) c.extra.Add((HudIcons.KitGap ?? Icons.Defenses, h.kitWords, UiKit.Soon));
-                if (S.hoverDoing) c.doing = HudConcerns.Doing(p);
+                if (S.hoverDoing) c.doing = ours ? HudConcerns.Doing(p) : HudConcerns.DoingOther(p);
                 if (c.more > 0) c.moreText = "CC_Pnl_AndMore".Translate(c.more).Resolve();
                 c.title = p.LabelShortCap + (p.IsPrisonerOfColony ? " (" + HudKit.T("CC_Pnl_Prisoner") + ")" : p.IsSlaveOfColony ? " (" + HudKit.T("CC_Pnl_Slave") + ")" : "");
                 float s = Scale;

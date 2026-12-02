@@ -409,11 +409,13 @@
   <CC_SetNote_HoverKey_Shift>The card shows only while Shift is held.</CC_SetNote_HoverKey_Shift>
   <CC_SetNote_HoverKey_Ctrl>The card shows only while Ctrl is held.</CC_SetNote_HoverKey_Ctrl>
   <CC_SetLabel_HoverWho>For</CC_SetLabel_HoverWho>
-  <CC_SetTip_HoverWho>Whose hover card shows when the mouse rests on them. Colonists means the colony's free colonists only; the other choice adds its slaves and prisoners.</CC_SetTip_HoverWho>
+  <CC_SetTip_HoverWho>Whose hover card shows when the mouse rests on them. Colonists means the colony's free colonists only; the second choice adds its slaves and prisoners; the third adds everyone else on the map (visitors, traders, people from a camp, raiders), whose card has only their name and what they are doing.</CC_SetTip_HoverWho>
   <CC_HoverWho_Colonists>Colonists</CC_HoverWho_Colonists>
   <CC_HoverWho_Everyone>Colonists, slaves and prisoners</CC_HoverWho_Everyone>
+  <CC_HoverWho_All>Everyone on the map</CC_HoverWho_All>
   <CC_SetNote_HoverWho_Colonists>The colony's free colonists.</CC_SetNote_HoverWho_Colonists>
   <CC_SetNote_HoverWho_Everyone>The colony's free colonists, its slaves and its prisoners.</CC_SetNote_HoverWho_Everyone>
+  <CC_SetNote_HoverWho_All>The colony's own as with the second choice, and anyone else on the map with their name and what they are doing.</CC_SetNote_HoverWho_All>
   <CC_SetLabel_HoverPlace>Where</CC_SetLabel_HoverPlace>
   <CC_SetTip_HoverPlace>Beside the mouse, or always in the same corner.</CC_SetTip_HoverPlace>
   <CC_HoverPlace_Cursor>By the mouse</CC_HoverPlace_Cursor>

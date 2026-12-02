@@ -601,6 +601,11 @@ namespace ColonyCouncil
         public bool godMusic = true;
         /// <summary>The name of a mood floats up beside the game's mood bubble over a colonist (Immersion/MoodBubbleText.cs).</summary>
         public bool moodBubbleText = true;
+        /// <summary>
+        /// What someone who isn't the colony's is doing, in their inspect text at the bottom left, as the game shows it for the
+        /// colony's own (UI/NpcDoing.cs, Patches/Patch_NpcDoingInspect.cs; a deeper game hook).
+        /// </summary>
+        public bool othersDoing = true;
         /// <summary>Recreation Rimfolk's knowledge makes likelier: graves visited, slow walks, the fire after a fight (Immersion/SmallHabits.cs).</summary>
         public bool smallHabits = true;
 
@@ -1272,6 +1277,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref godAura, "godAura", true);
             Scribe_Values.Look(ref godMusic, "godMusic", true);
             Scribe_Values.Look(ref moodBubbleText, "moodBubbleText", true);
+            Scribe_Values.Look(ref othersDoing, "othersDoing", true);
             Scribe_Values.Look(ref smallHabits, "smallHabits", true);
             Scribe_Values.Look(ref daysBetweenMeetings, "daysBetweenMeetings", 15f);
             Scribe_Values.Look(ref ambitionDeadlineFactor, "ambitionDeadlineFactor", 1f);

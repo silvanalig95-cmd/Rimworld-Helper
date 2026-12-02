@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===================== What other people are doing (Source/ColonyCouncil/UI/NpcDoing.cs) ===================== -->
+
+  <!-- The setting (How you're told, On the map and in the game's tabs). -->
+  <CC_Settings_OthersDoing>Show what other people are doing</CC_Settings_OthersDoing>
+  <CC_Settings_OthersDoing_Tip>When you select someone who isn't the colony's own (a visitor, a trader, someone from a camp, an envoy, a raider, another people's animal or a wild one), the panel at the bottom left says what they are doing, as the game does for your colonists, prisoners and guests: the game's words for their task ("Sitting by the camp fire."), and while they only stand about or wander, what their group is there for ("Visiting the colony: wandering.", "Leaving."). Nothing changes for the colony's own. With RimHUD's panel in place of the game's, add the line "Rimfolk: what others are doing" in RimHUD's settings (Content tab, "Add third-party"). Needs the deeper game hooks.</CC_Settings_OthersDoing_Tip>
+  <CC_SetNote_OthersDoing>What visitors, traders, raiders and other people's animals are doing, in the panel at the bottom left.</CC_SetNote_OthersDoing>
+
+  <!-- RimHUD's line (Integrations/RimHudMore.cs, RimHud_Doing). -->
+  <CC_Hud_Doing>Doing</CC_Hud_Doing>
+
+  <!--
+    What a group is there for, said before a job that only says they stand, wait or walk about ("Visiting the colony:
+    wandering."). By their duty first (CC_Doing_Duty_ and the duty's defName), where it means the same whatever the group;
+    then by the kind of group (CC_Doing_Lord_ and the lord job's class name; a kind made from another uses that one's words
+    when it has none of its own). A key ending in _Away is used instead off the colony's home map.
+  -->
+  <CC_Doing_Leaving>Leaving</CC_Doing_Leaving>
+
+  <CC_Doing_Duty_Kidnap>Carrying someone off</CC_Doing_Duty_Kidnap>
+  <CC_Doing_Duty_Steal>Stealing</CC_Doing_Duty_Steal>
+  <CC_Doing_Duty_TakeWoundedGuest>Carrying their wounded away</CC_Doing_Duty_TakeWoundedGuest>
+  <CC_Doing_Duty_Sapper>Digging through to the colony</CC_Doing_Duty_Sapper>
+  <CC_Doing_Duty_Breaching>Breaking through the walls</CC_Doing_Duty_Breaching>
+  <CC_Doing_Duty_AssaultColony>Attacking the colony</CC_Doing_Duty_AssaultColony>
+  <CC_Doing_Duty_AssaultColony_Away>Fighting</CC_Doing_Duty_AssaultColony_Away>
+  <CC_Doing_Duty_HuntEnemiesIndividual>Hunting for enemies</CC_Doing_Duty_HuntEnemiesIndividual>
+  <CC_Doing_Duty_HuntDownColonists>Hunting the colony's people</CC_Doing_Duty_HuntDownColonists>
+  <CC_Doing_Duty_ManClosestTurret>Manning a turret</CC_Doing_Duty_ManClosestTurret>
+  <CC_Doing_Duty_LoadAndEnterTransporters>Getting aboard</CC_Doing_Duty_LoadAndEnterTransporters>
+  <CC_Doing_Duty_EnterTransporterAndDefendSelf>Getting aboard</CC_Doing_Duty_EnterTransporterAndDefendSelf>
+  <CC_Doing_Duty_Escort>Escorting someone</CC_Doing_Duty_Escort>
+  <CC_Doing_Duty_DefendAndExpandHive>Guarding the hive</CC_Doing_Duty_DefendAndExpandHive>
+  <CC_Doing_Duty_DefendHiveAggressively>Guarding the hive</CC_Doing_Duty_DefendHiveAggressively>
+  <CC_Doing_Duty_Rimfolk_WarBandHunt>Hunting for enemies</CC_Doing_Duty_Rimfolk_WarBandHunt>
+
+  <!-- The game's own groups. -->
+  <CC_Doing_Lord_LordJob_VisitColony>Visiting the colony</CC_Doing_Lord_LordJob_VisitColony>
+  <CC_Doing_Lord_LordJob_TradeWithColony>Trading with the colony</CC_Doing_Lord_LordJob_TradeWithColony>
+  <CC_Doing_Lord_LordJob_AssaultColony>Attacking the colony</CC_Doing_Lord_LordJob_AssaultColony>
+  <CC_Doing_Lord_LordJob_AssaultColony_Away>Fighting</CC_Doing_Lord_LordJob_AssaultColony_Away>
+  <CC_Doing_Lord_LordJob_AssaultThings>Attacking</CC_Doing_Lord_LordJob_AssaultThings>
+  <CC_Doing_Lord_LordJob_StageThenAttack>Gathering to attack</CC_Doing_Lord_LordJob_StageThenAttack>
+  <CC_Doing_Lord_LordJob_Siege>Laying siege to the colony</CC_Doing_Lord_LordJob_Siege>
+  <CC_Doing_Lord_LordJob_DefendPoint>Standing guard</CC_Doing_Lord_LordJob_DefendPoint>
+  <CC_Doing_Lord_LordJob_DefendBase>Guarding their settlement</CC_Doing_Lord_LordJob_DefendBase>
+  <CC_Doing_Lord_LordJob_ExitMapBest>Leaving</CC_Doing_Lord_LordJob_ExitMapBest>
+  <CC_Doing_Lord_LordJob_ExitMapNear>Leaving</CC_Doing_Lord_LordJob_ExitMapNear>
+  <CC_Doing_Lord_LordJob_Travel>Travelling</CC_Doing_Lord_LordJob_Travel>
+  <CC_Doing_Lord_LordJob_TravelAndExit>Passing through</CC_Doing_Lord_LordJob_TravelAndExit>
+  <CC_Doing_Lord_LordJob_AssistColony>Helping the colony</CC_Doing_Lord_LordJob_AssistColony>
+  <CC_Doing_Lord_LordJob_DefendAndExpandHive>Guarding the hive</CC_Doing_Lord_LordJob_DefendAndExpandHive>
+  <CC_Doing_Lord_LordJob_EscortPawn>Escorting someone</CC_Doing_Lord_LordJob_EscortPawn>
+  <CC_Doing_Lord_LordJob_WaitForEscort>Waiting for an escort</CC_Doing_Lord_LordJob_WaitForEscort>
+  <CC_Doing_Lord_LordJob_Kidnap>Carrying someone off</CC_Doing_Lord_LordJob_Kidnap>
+  <CC_Doing_Lord_LordJob_Steal>Stealing</CC_Doing_Lord_LordJob_Steal>
+  <CC_Doing_Lord_LordJob_ManTurrets>Manning the turrets</CC_Doing_Lord_LordJob_ManTurrets>
+  <CC_Doing_Lord_LordJob_MechanoidsDefend>Guarding their ground</CC_Doing_Lord_LordJob_MechanoidsDefend>
+  <CC_Doing_Lord_LordJob_SleepThenMechanoidsDefend>Guarding their ground</CC_Doing_Lord_LordJob_SleepThenMechanoidsDefend>
+  <CC_Doing_Lord_LordJob_MechanoidDefendBase>Guarding their base</CC_Doing_Lord_LordJob_MechanoidDefendBase>
+  <CC_Doing_Lord_LordJob_BegForItems>Begging for goods</CC_Doing_Lord_LordJob_BegForItems>
+  <CC_Doing_Lord_LordJob_ExitOnShuttle>Waiting for their shuttle</CC_Doing_Lord_LordJob_ExitOnShuttle>
+  <CC_Doing_Lord_LordJob_LoadAndEnterTransporters>Getting aboard</CC_Doing_Lord_LordJob_LoadAndEnterTransporters>
+  <CC_Doing_Lord_LordJob_DefendAttackedTraderCaravan>Defending their caravan</CC_Doing_Lord_LordJob_DefendAttackedTraderCaravan>
+
+  <!-- Rimfolk's groups (gatherings, meetings and the election have reports of their own). -->
+  <CC_Doing_Lord_LordJob_RimfolkVisit>Visiting the colony</CC_Doing_Lord_LordJob_RimfolkVisit>
+  <CC_Doing_Lord_LordJob_Camp>At their camp</CC_Doing_Lord_LordJob_Camp>
+  <CC_Doing_Lord_LordJob_CampRaid>Attacking a camp</CC_Doing_Lord_LordJob_CampRaid>
+  <CC_Doing_Lord_LordJob_WarBand>With a war party</CC_Doing_Lord_LordJob_WarBand>
+  <CC_Doing_Lord_LordJob_Courier>On a courier's errand</CC_Doing_Lord_LordJob_Courier>
+  <CC_Doing_Lord_LordJob_PostRider>Carrying the post</CC_Doing_Lord_LordJob_PostRider>
+  <CC_Doing_Lord_LordJob_EnvoyStay>Staying as their people's envoy</CC_Doing_Lord_LordJob_EnvoyStay>
+  <CC_Doing_Lord_LordJob_FealtyOath>Come for the oath of fealty</CC_Doing_Lord_LordJob_FealtyOath>
+  <CC_Doing_Lord_LordJob_FeastGuests>A guest at the feast</CC_Doing_Lord_LordJob_FeastGuests>
+  <CC_Doing_Lord_LordJob_MatchEscort>Come to take a spouse home</CC_Doing_Lord_LordJob_MatchEscort>
+  <CC_Doing_Lord_LordJob_Messenger>A messenger at the gate</CC_Doing_Lord_LordJob_Messenger>
+  <CC_Doing_Lord_LordJob_Parley>Here for a parley</CC_Doing_Lord_LordJob_Parley>
+  <CC_Doing_Lord_LordJob_WardParty>Come about a ward</CC_Doing_Lord_LordJob_WardParty>
+  <CC_Doing_Lord_LordJob_StrayBeast>A stray, kept where it was found</CC_Doing_Lord_LordJob_StrayBeast>
+  <CC_Doing_Lord_LordJob_Drove>Driving a herd across the land</CC_Doing_Lord_LordJob_Drove>
+  <CC_Doing_Lord_LordJob_CampScouts>Scouting the colony</CC_Doing_Lord_LordJob_CampScouts>
+
+</LanguageData>

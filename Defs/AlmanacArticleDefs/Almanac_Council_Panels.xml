@@ -106,7 +106,7 @@ Above the rows, only when there's something to say: how many are idle and who ne
         <heading>The hover card</heading>
         <text>Rest the mouse on a colonist on the map and, after a moment, a small card shows beside it: their name and mood bar with their break lines, the two or three things that matter most about them right now, and what they're doing. Where something would help, it's said beside the mood, or on a line of its own when it doesn't fit. While the card shows, the game's own small tooltip for that colonist steps aside so it doesn't cover the card. It never gets in the game's way: it doesn't show while you hold a mouse button, place or target something, have a menu open, or point at a window, it never covers a window, and it isn't there on the world map.
 
-In the settings you can switch it off, change the wait before it shows, show it only while Alt, Shift or Ctrl is held, show it for slaves and prisoners too, keep it in a corner instead, pick which parts it shows and how many lines, let the game's tooltip show as well, and change its size and background.</text>
+In the settings you can switch it off, change the wait before it shows, show it only while Alt, Shift or Ctrl is held, show it for slaves and prisoners too or for everyone on the map (anyone who isn't the colony's gets a card with their name and what they're doing), keep it in a corner instead, pick which parts it shows and how many lines, let the game's tooltip show as well, and change its size and background.</text>
       </li>
       <li>
         <heading>What comes first</heading>
