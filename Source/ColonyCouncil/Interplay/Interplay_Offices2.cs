@@ -133,7 +133,9 @@ namespace ColonyCouncil
             if (camp != null && camp.map == w.Map && camp.Settled && camp.CanTalk && Ready("warden|camp|" + camp.id, 0.9f))
             {
                 var camper = camp.Here.Where(m => Together.Able(m)).InRandomOrder().FirstOrDefault();
-                if (camper != null)
+                // With the answers playing out on the map, the warden walks over and sits an hour at their fire (a seat's
+                // own visit: WardenHour); otherwise a word with one of them when the two meet, or the warden walking over.
+                if (camper != null && !WardenHour(w, camp, camper))
                     Together.When("warden|camp|" + camp.id, w, camper, () =>
                     {
                         // together: the warden is at the camp, beside one of them.
@@ -159,6 +161,40 @@ namespace ColonyCouncil
                     if (!text.NullOrEmpty()) News.Post(text, new LookTargets(w, guest), NewsKind.People, MessageTypeDefOf.SilentInput, Importance.Flavor);
                 }, 12f, 0f);
             }
+        }
+
+        /// <summary>
+        /// The warden's hour at the camp's fire, seen on the map (with "Answers play out on the map"): a seat's own visit
+        /// (Interplay_Seats.cs), never one of the colony's gatherings, let go quietly if it can't happen. When the hour is
+        /// over (<see cref="WardenSat"/>) the camp's tension eases and its news is told. False when it can't be set going.
+        /// </summary>
+        private static bool WardenHour(Pawn w, Camp camp, Pawn camper)
+        {
+            if (!PlayOuts.On || camp == null || camper == null) return false;
+            var at = camp.leader != null && camp.Here.Contains(camp.leader) ? camp.leader : camper;
+            var play = Begin(new DilemmaEffect_Visit
+            {
+                who = PlayWho.A, to = PlaySpot.Camp, label = OfficeNames.Key("CC_Seat_Label_Camp"),
+                hours = new IntRange(SeatMath.WardenFrom, SeatMath.WardenTo), duration = new FloatRange(SeatMath.WardenHours, SeatMath.WardenHours), waitHours = 12f
+            }, w, null, SeatCamp);
+            if (play == null) return false;
+            // Their own fire: this camp's, never another camp's beside it (CampTracker.PlayCamp reads it by one of theirs).
+            play.other = at;
+            return true;
+        }
+
+        /// <summary>The warden's hour at the camp's fire is over: tension there eases, and the news says what passed.</summary>
+        private static void WardenSat(PlayOut p)
+        {
+            var w = p?.visitor;
+            var camp = p?.map != null ? CampTracker.PlayCamp(p.map, p.other) : null;
+            if (!On || w == null || camp == null || !Holds(w, Warden) || !camp.Settled || !camp.CanTalk) return;
+            // The game's own camp visit already counted the evening and the warmth on arrival (Camp.Visited).
+            camp.AddTension(-WardenTension);
+            string text = Line("Council_Pool_Interplay_WardenCamp", w, null, (camp.Label ?? "").Named("PLACE"));
+            if (text.NullOrEmpty()) return;
+            p.outcome = text;
+            p.note = "";
         }
 
         // ---------------- The council of elders ----------------

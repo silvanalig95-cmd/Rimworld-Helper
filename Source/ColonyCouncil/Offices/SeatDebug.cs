@@ -46,6 +46,10 @@ namespace ColonyCouncil
         private static void DebugMarshal() =>
             Seat(Interplay.Marshal, "{0} walks the walls from look-out to look-out within the next hours, with a word for anyone drafted or on watch near a look-out.");
 
+        [DebugAction("Rimfolk", "Council seats: the warden of guests' hour at the camp's fire, now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugWarden() =>
+            Seat(Interplay.Warden, "{0} walks over to sit an hour at the fire of the camp on the colony's land within the next hours (with play-outs off, a word with one of them); its tension eases at the end.");
+
         [DebugAction("Rimfolk", "Council seats: ask a question of a seat's work...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugQuestion()
         {

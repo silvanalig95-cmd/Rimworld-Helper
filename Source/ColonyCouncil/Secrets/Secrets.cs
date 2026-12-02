@@ -61,12 +61,35 @@ namespace ColonyCouncil
         /// Optional: without it the teller simply says they kept it while the owner lived.
         /// </summary>
         [MustTranslate] public string grave;
+        /// <summary>
+        /// Skills the secret says they plainly can't do (can't read, can't cook): never given to someone good at one of them
+        /// or with a passion for it (<see cref="ShowsSkill"/>), so the truth never says the opposite of what everyone has
+        /// seen them do.
+        /// </summary>
+        public List<SkillDef> unskilled;
+        /// <summary>Traits at a degree the secret can't sit with (a teetotaler using again); a whole trait goes in <see cref="who"/>.</summary>
+        public List<SecretTraitDegree> notTraitDegree;
+
+        /// <summary>Good at a skill the secret says they can't do: this level or more, or a passion for it.</summary>
+        public const int ShownAt = 6;
+
+        /// <summary>Someone plainly does this: a level of <see cref="ShownAt"/> or more, or a passion for it.</summary>
+        public static bool ShowsSkill(int level, int passion) => level >= ShownAt || passion > 0;
 
         public bool Fits(Pawn p, out bool backstoryMatch)
         {
             backstoryMatch = false;
             if (p.ageTracker == null || Flavor.HumanAge(p) < minAge) return false;
             if (!DilemmaRole.Fits(who, p, false)) return false;
+            if (!unskilled.NullOrEmpty() && p.skills != null)
+                foreach (var sk in unskilled)
+                {
+                    var r = sk == null ? null : p.skills.GetSkill(sk);
+                    if (r != null && !r.TotallyDisabled && ShowsSkill(r.Level, People.PassionLevel(r))) return false;
+                }
+            if (!notTraitDegree.NullOrEmpty() && p.story?.traits != null)
+                foreach (var t in notTraitDegree)
+                    if (t?.def != null && p.story.traits.HasTrait(t.def, t.degree)) return false;
             if (!backstory.NullOrEmpty())
             {
                 string titles = ((p.story?.Childhood?.title ?? "") + " " + (p.story?.Adulthood?.title ?? "")).ToLowerInvariant();
@@ -82,6 +105,13 @@ namespace ColonyCouncil
             foreach (var e in base.ConfigErrors()) yield return e;
             if (truth.NullOrEmpty()) yield return "secret has no truth text";
         }
+    }
+
+    /// <summary>A trait at one degree (DrugDesire at -1 is the teetotaler), for a secret that can't sit with it.</summary>
+    public class SecretTraitDegree
+    {
+        public TraitDef def;
+        public int degree;
     }
 
     public class Secret : IExposable
@@ -114,6 +144,16 @@ namespace ColonyCouncil
 
         public void ExposeData()
         {
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // Someone the world let go of (one who left the colony and was never seen again) isn't saved by reference:
+                // the game may not find them on loading. A secret whose owner is gone so is let go on the next day's look.
+                if (owner != null && owner.Discarded) owner = null;
+                knowers?.RemoveAll(k => k == null || k.Discarded);
+                if (leaker != null && leaker.Discarded) leaker = null;
+                if (sayBy != null && sayBy.Discarded) sayBy = null;
+                if (confideTo != null && confideTo.Discarded) confideTo = null;
+            }
             Scribe_Defs.Look(ref def, "def");
             Scribe_References.Look(ref owner, "owner");
             Scribe_Collections.Look(ref knowers, "knowers", LookMode.Reference);

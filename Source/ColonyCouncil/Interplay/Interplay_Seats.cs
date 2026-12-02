@@ -25,6 +25,9 @@ namespace ColonyCouncil
 
         private const string SeatHear = SeatPrefix + "hear", SeatCount = SeatPrefix + "count", SeatFields = SeatPrefix + "fields", SeatWalls = SeatPrefix + "walls";
 
+        /// <summary>The warden of guests' hour at the camp's fire (Interplay_Offices2.cs, WardenHour).</summary>
+        private const string SeatCamp = SeatPrefix + "camp";
+
         private static readonly Color SeatColor = new Color(0.85f, 0.9f, 1f);
 
         /// <summary>One of the seats' own walks or sittings (not an answer the player gave, and not a gathering).</summary>
@@ -307,6 +310,9 @@ namespace ColonyCouncil
                 case SeatHear:
                     HeardOut(p.visitor, p.other, p);
                     break;
+                case SeatCamp:
+                    WardenSat(p);
+                    break;
                 case SeatCount:
                 {
                     var qm = p.hands.FirstOrDefault()?.pawn;
@@ -363,6 +369,11 @@ namespace ColonyCouncil
                         if (t <= 0 || Now - t > SeatMath.MarshalDays * Day) return "no attack in the last two days (raise a raid first)";
                         if (!PlayOuts.On) return "the marshal's walk needs \"Answers play out on the map\"";
                         MarshalDusk(holder);
+                        break;
+                    case Warden:
+                        if (!CampTracker.Enabled || CampTracker.VisitingAt(holder.Map, c => c.Settled && c.CanTalk) == null) return "no camp settled on the colony's land";
+                        foreach (var k in cooldowns.Keys.Where(k => k.StartsWith("warden|")).ToList()) cooldowns.Remove(k);
+                        WardenDay(holder);
                         break;
                 }
             }

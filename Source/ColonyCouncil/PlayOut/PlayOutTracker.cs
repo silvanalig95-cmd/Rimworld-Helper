@@ -565,7 +565,8 @@ namespace ColonyCouncil
                 p.started = -1;
                 return;
             }
-            Tell.Message(NewsKind.People, Importance.Notable, null, begin, new LookTargets(v), MessageTypeDefOf.NeutralEvent);
+            // A seat's own visit (the warden's hour at the camp's fire) is told as a seat's work is, not as an answer's.
+            Tell.Message(NewsKind.People, Interplay.IsSeatWork(p) ? Importance.Flavor : Importance.Notable, null, begin, new LookTargets(v), MessageTypeDefOf.NeutralEvent);
             // Someone sent away sets off now, with the visitor beside them; animals led along fall in behind (PlayDepart.cs).
             PlayDepart.Started(p);
         }
