@@ -8,7 +8,8 @@ namespace ColonyCouncil
     /// <summary>
     /// Dev mode: the ways to play ("Rimfolk", "Ways to play: ..."). The way leaning the game and every lever's value now in
     /// the log; the next story direction (the storyteller itself is switched in the game's own options, Gameplay, Change
-    /// storyteller); Rise and Fall's omen made to come now; who a raid with a reason would come from.
+    /// storyteller); Rise and Fall's omen made to come now; who a raid with a reason would come from; the storyteller's
+    /// parts as the event and threat densities have them now (Story/StoryPace.cs).
     /// </summary>
     public static class StoryWaysDebug
     {
@@ -19,6 +20,13 @@ namespace ColonyCouncil
         {
             Log.Message(StoryDirection.Describe());
             Say("the levers are in the log.");
+        }
+
+        [DebugAction("Rimfolk", "Storyteller's pace: every part now (log)", allowedGameStates = AllowedGameStates.Playing)]
+        private static void DebugPace()
+        {
+            Log.Message(StoryPace.Report(Find.Storyteller?.def));
+            Say("the storyteller's parts, their own pace and the pace now, are in the log.");
         }
 
         [DebugAction("Rimfolk", "Ways to play: next story direction", allowedGameStates = AllowedGameStates.Playing)]

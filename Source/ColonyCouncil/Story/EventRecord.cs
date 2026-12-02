@@ -86,11 +86,13 @@ namespace ColonyCouncil
             if (cat == IncidentCategoryDefOf.GiveQuest) return;
             bool threat = cat == IncidentCategoryDefOf.ThreatBig || cat == IncidentCategoryDefOf.ThreatSmall;
             Note(threat ? EventKind.Threat : EventKind.Everyday, def.LabelCap);
-            // The storyteller drew an everyday event while a question of Rimfolk's waited at this home: none of Rimfolk's
-            // events could be drawn then (IncidentWorker_Happening.ChanceFactorNow).
-            if (!threat && fi.source != null && cat == IncidentCategoryDefOf.Misc && S != null && S.worldEvents && S.eventsFromStoryteller
-                && map != null && HappeningTracker.WaitingAt(map))
-                Held(EventRecordMath.HeldDrawWait);
+            // The storyteller drew an everyday event while a question of Rimfolk's waited at this home, or while a fight was on
+            // there: none of Rimfolk's events could be drawn then (IncidentWorker_Happening.ChanceFactorNow).
+            if (!threat && fi.source != null && cat == IncidentCategoryDefOf.Misc && S != null && S.worldEvents && S.eventsFromStoryteller && map != null)
+            {
+                if (HappeningTracker.WaitingAt(map)) Held(EventRecordMath.HeldDrawWait);
+                else if (MapFacts.ThreatOn(map)) Held(EventRecordMath.HeldDrawFight);
+            }
         }
 
         /// <summary>The record's lines read back, oldest first.</summary>

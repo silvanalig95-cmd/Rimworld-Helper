@@ -20,10 +20,14 @@ namespace ColonyCouncil
     /// <item>a cycle's number of events (<c>numIncidentsRange</c>: the threat cycles, the threats generator's) and a yearly
     /// count (<c>baseIncidentsPerYear</c>: traders, visitors, allies) is that much more;</item>
     /// <item>a storyteller that draws everything from one pool (Randy) has its days between draws and its threat weights set
-    /// so both kinds come as asked (<see cref="StoryPaceMath.MixedMtb"/>).</item>
+    /// so both kinds come as asked (<see cref="StoryPaceMath.MixedMtb"/>), and so has a way's named happenings
+    /// (<see cref="StorytellerCompProperties_WayPicks"/>), whose strange threats (Old Powers') and troubles (Rise and Fall's)
+    /// come by the threat density and the rest by the event density;</item>
+    /// <item>a part whose count is made more keeps its fewest days between events while the larger count still fits its
+    /// days by the game's own rule, else they come just close enough together that it does (<see cref="StoryPaceMath.Spacing"/>).</item>
     /// </list>
     /// A part is a threat by its category (ThreatBig, ThreatSmall) or its event's; anything else counts as everyday.
-    /// Parts of other shapes (diseases by the land, the ship parts, the intro) are left as they are.
+    /// Parts of other shapes (diseases and the events by the land, the ship parts, the intro) are left as they are.
     /// </summary>
     [StaticConstructorOnStartup]
     public static class StoryPace
@@ -38,12 +42,18 @@ namespace ColonyCouncil
             public float own;
             public bool threat, count, range;
             public FloatRange ownRange;
+            /// <summary>For a count or a cycle: its holder's fewest days between events (minSpacingDays), or null, and its days on (a year for a count; 0 unknown).</summary>
+            public FieldInfo spacing;
+            public float ownSpacing, onDays;
         }
 
         private static readonly List<Part> parts = new List<Part>();
         /// <summary>The pool storytellers: their days between draws and each category's weight, with PokéWorld's own.</summary>
         private static readonly List<(StorytellerCompProperties_RandomMain props, float mtb, List<(IncidentCategoryEntry entry, float own, bool threat)> weights)> pools =
             new List<(StorytellerCompProperties_RandomMain, float, List<(IncidentCategoryEntry, float, bool)>)>();
+        /// <summary>The ways' named happenings: their days between draws and each pick's weight, a threat by its event's category.</summary>
+        private static readonly List<(StorytellerCompProperties_WayPicks props, float mtb, List<(WayPick pick, float own, bool threat)> picks)> wayPicks =
+            new List<(StorytellerCompProperties_WayPicks, float, List<(WayPick, float, bool)>)>();
 
         private static bool read;
 
@@ -72,12 +82,21 @@ namespace ColonyCouncil
                         p.field.SetValue(p.holder, r);
                     }
                     else p.field.SetValue(p.holder, p.count ? StoryPaceMath.Count(p.own, f) : StoryPaceMath.Mtb(p.own, f));
+                    // A larger count that no longer fits the part's days by the game's own rule comes just close enough together that it does.
+                    p.spacing?.SetValue(p.holder, StoryPaceMath.Spacing(p.ownSpacing, f, p.onDays, StoryPaceMath.Count(p.range ? p.ownRange.max : p.own, f)));
                 }
                 foreach (var (props, mtb, weights) in pools)
                 {
                     float total = weights.Sum(w => w.own), threat = weights.Where(w => w.threat).Sum(w => w.own);
-                    props.mtbDays = StoryPaceMath.MixedMtb(mtb, total > 0f ? threat / total : 0f, ev, th);
+                    props.mtbDays = StoryPaceMath.MixedMtb(mtb, StoryPaceMath.ThreatShare(threat, total), ev, th);
                     foreach (var (entry, own, isThreat) in weights) entry.weight = StoryPaceMath.MixedWeight(own, isThreat, ev, th);
+                }
+                // A way's named happenings: its strange threats and troubles by the threat density, the rest by the event density.
+                foreach (var (props, mtb, picks) in wayPicks)
+                {
+                    float total = picks.Sum(w => w.own), threat = picks.Where(w => w.threat).Sum(w => w.own);
+                    props.mtbDays = StoryPaceMath.MixedMtb(mtb, StoryPaceMath.ThreatShare(threat, total), ev, th);
+                    foreach (var (pick, own, isThreat) in picks) pick.weight = StoryPaceMath.MixedWeight(own, isThreat, ev, th);
                 }
             }
             catch (Exception e)
@@ -88,7 +107,53 @@ namespace ColonyCouncil
 
         /// <summary>A short line for the log and the debug page: how many parts are scaled, and by what.</summary>
         public static string Describe() =>
-            parts.Count + " storyteller parts and " + pools.Count + " pools scaled: events x" + Events.ToString("0.00") + ", threats x" + Threats.ToString("0.00");
+            parts.Count + " storyteller parts, " + pools.Count + " pools and " + wayPicks.Count + " ways' named happenings scaled: events x" + Events.ToString("0.00")
+            + ", threats x" + Threats.ToString("0.00");
+
+        /// <summary>
+        /// For the dev tools: every part of one storyteller, its own value and the value now (a threat's by the threat
+        /// density, the rest by the event density), or that it is left as it is.
+        /// </summary>
+        public static string Report(StorytellerDef teller)
+        {
+            var sb = new System.Text.StringBuilder("[Rimfolk] the storyteller's pace: " + Describe() + ".\n");
+            if (teller?.comps == null) return sb.Append("  No storyteller.").ToString();
+            sb.AppendLine("  " + teller.label + " (" + teller.defName + "):");
+            foreach (var props in teller.comps)
+            {
+                if (props == null) continue;
+                string name = props.GetType().Name.Replace("StorytellerCompProperties_", "");
+                bool any = false;
+                object gen = (props as StorytellerCompProperties_ThreatsGenerator)?.parms;
+                foreach (var p in parts)
+                {
+                    if (!ReferenceEquals(p.holder, props) && (gen == null || !ReferenceEquals(p.holder, gen))) continue;
+                    any = true;
+                    string what = p.range
+                        ? "events in a cycle " + p.ownRange.min.ToString("0.##") + "~" + p.ownRange.max.ToString("0.##") + ", now " + (FloatRange)p.field.GetValue(p.holder)
+                        : (p.count ? "a year " : "days between ") + p.own.ToString("0.##") + ", now " + ((float)p.field.GetValue(p.holder)).ToString("0.##");
+                    if (p.spacing != null) what += "; days apart " + p.ownSpacing.ToString("0.##") + ", now " + ((float)p.spacing.GetValue(p.holder)).ToString("0.##");
+                    sb.AppendLine("    " + name + (p.threat ? " (threats)" : "") + ": " + what);
+                }
+                foreach (var (main, mtb, weights) in pools)
+                {
+                    if (!ReferenceEquals(main, props)) continue;
+                    any = true;
+                    sb.AppendLine("    " + name + ": days between draws " + mtb.ToString("0.##") + ", now " + main.mtbDays.ToString("0.##") + "; "
+                                  + string.Join(", ", weights.Select(w => w.entry.category?.defName + " " + w.own.ToString("0.##") + ", now " + w.entry.weight.ToString("0.##"))));
+                }
+                foreach (var (wp, mtb, picks) in wayPicks)
+                {
+                    if (!ReferenceEquals(wp, props)) continue;
+                    any = true;
+                    var threats = picks.Where(x => x.threat).Select(x => x.pick.incident?.defName).ToList();
+                    sb.AppendLine("    " + name + ": days between " + mtb.ToString("0.##") + ", now " + wp.mtbDays.ToString("0.##") + "; threats among them: "
+                                  + (threats.Count > 0 ? string.Join(", ", threats) : "none"));
+                }
+                if (!any) sb.AppendLine("    " + name + ": as it is");
+            }
+            return sb.ToString();
+        }
 
         private static bool IsThreat(IncidentCategoryDef c) => c != null && (c == IncidentCategoryDefOf.ThreatBig || c == IncidentCategoryDefOf.ThreatSmall);
 
@@ -131,6 +196,13 @@ namespace ColonyCouncil
                 pools.Add((main, main.mtbDays, main.categoryWeights.Where(w => w != null).Select(w => (w, w.weight, IsThreat(w.category))).ToList()));
                 return;
             }
+            // A way's named happenings: a pool of its own, each pick a threat or not by its event (Old Powers' strange threats).
+            if (props is StorytellerCompProperties_WayPicks named)
+            {
+                if (named.picks == null || named.mtbDays <= 0f) return;
+                wayPicks.Add((named, named.mtbDays, named.picks.Where(w => w != null).Select(w => (w, w.weight, IsThreat(w.incident?.category))).ToList()));
+                return;
+            }
             var t = props.GetType();
             bool threat = props is StorytellerCompProperties_ThreatsGenerator || IsThreat(CategoryOf(props));
             if (props is StorytellerCompProperties_ThreatsGenerator gen)
@@ -143,7 +215,7 @@ namespace ColonyCouncil
                 parts.Add(new Part { holder = props, field = mtb, own = (float)mtb.GetValue(props), threat = threat });
             var perYear = AccessTools.Field(t, "baseIncidentsPerYear");
             if (perYear != null && perYear.FieldType == typeof(float) && (float)perYear.GetValue(props) > 0f)
-                parts.Add(new Part { holder = props, field = perYear, own = (float)perYear.GetValue(props), threat = threat, count = true });
+                parts.Add(WithSpacing(new Part { holder = props, field = perYear, own = (float)perYear.GetValue(props), threat = threat, count = true }));
             Range(props, AccessTools.Field(t, "numIncidentsRange"), threat);
         }
 
@@ -152,7 +224,25 @@ namespace ColonyCouncil
             if (f == null || f.FieldType != typeof(FloatRange)) return;
             var r = (FloatRange)f.GetValue(holder);
             if (r.max <= 0f) return;
-            parts.Add(new Part { holder = holder, field = f, ownRange = r, threat = threat, range = true });
+            parts.Add(WithSpacing(new Part { holder = holder, field = f, ownRange = r, threat = threat, range = true }));
+        }
+
+        /// <summary>
+        /// A count's or a cycle's fewest days between its events (minSpacingDays) and the days they fall in (a cycle's onDays,
+        /// a yearly count's year), read with it; none is left as it is.
+        /// </summary>
+        private static Part WithSpacing(Part p)
+        {
+            var t = p.holder.GetType();
+            var f = AccessTools.Field(t, "minSpacingDays");
+            if (f == null || f.FieldType != typeof(float)) return p;
+            float own = (float)f.GetValue(p.holder);
+            if (own <= 0f) return p;
+            p.spacing = f;
+            p.ownSpacing = own;
+            var on = AccessTools.Field(t, "onDays");
+            p.onDays = p.count ? StoryPaceMath.YearDays : on != null && on.FieldType == typeof(float) ? (float)on.GetValue(p.holder) : 0f;
+            return p;
         }
     }
 }

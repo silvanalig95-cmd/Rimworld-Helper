@@ -10,6 +10,17 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Quiet(int now, int lastAttack, int lastEngage, int window) => Long(now, lastAttack, window) && Long(now, lastEngage, window);
 
+        /// <summary>
+        /// The colony's danger from the game's rating (0 none, 1 low, 2 high) and whether a hostile that doesn't keep away is
+        /// on the map: the game's rating while one is; none while the only hostiles keep away. The game rates a group by its
+        /// strength alone (high past 400 combat power) however far off it keeps, and a colonist hurt by anything at all in
+        /// the last few seconds while they are there, so high with nothing coming for the colony is none too.
+        /// </summary>
+        public static int Danger(int gameRating, bool threat) => gameRating <= 0 || !threat ? 0 : gameRating;
+
+        /// <summary>The threat flag is looked at again for a high rating when it is older than this (the game rates its danger every 101 ticks).</summary>
+        public const int HighRecheckTicks = 100;
+
         private static bool Long(int now, int at, int window) => at < 0 || at <= now && now - at >= window;
     }
 }

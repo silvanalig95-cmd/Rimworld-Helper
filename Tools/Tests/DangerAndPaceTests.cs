@@ -36,7 +36,8 @@ public static class DangerAndPaceTests
         C(facts.Contains("p.GetLord() != null || p.InMentalState") && facts.Contains("p.mindState.enemyTarget != null") && facts.Contains("t.Faction == Faction.OfPlayer")
           && facts.Contains("KeepAwayRange = 15f") && facts.Contains("KeepAwayTicks = GenDate.TicksPerHour"),
             "a raid or group, a manhunter or berserk, one with a target or after one of the colony, or within 15 cells of the colony's own still counts");
-        C(facts.Contains("r == StoryDanger.Low && !ThreatOn(map) ? StoryDanger.None : r"), "the game's danger rating: low becomes none when the only hostiles keep away; high stays");
+        // Since the storyteller review (2 December 2026): high by a far-off group's strength alone is none too (ReviewStorytellerPaceTests).
+        C(facts.Contains("(StoryDanger)MapFactsMath.Danger((int)r, threat)"), "the game's danger rating: none when the only hostiles keep away, low or high");
         var direct = Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories).Where(f => !f.EndsWith("MapFacts.cs") && !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar))
             .Where(f => Regex.IsMatch(File.ReadAllText(f), @"\.dangerWatcher\??\.DangerRating")).Select(Path.GetFileName).ToList();
         C(direct.Count == 0, "every reading of the game's danger rating goes through MapFacts.DangerOf" + (direct.Count > 0 ? " (not: " + string.Join(", ", direct) + ")" : ""));

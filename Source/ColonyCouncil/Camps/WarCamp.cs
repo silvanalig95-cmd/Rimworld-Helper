@@ -426,6 +426,9 @@ namespace ColonyCouncil
     {
         private List<Pawn> made;
 
+        /// <summary>It comes because the colony is under attack: the storyteller may draw it in the fight (IncidentWorker_Happening.ChanceFactorNow).</summary>
+        protected override bool ComesInAFight => true;
+
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
             CampTracker.Enabled && CampTracker.Instance != null && CampTracker.WarBandAt(map) == null && MapFacts.ThreatOn(map) && WarCamps.CanCome(map, out _, out _);
 

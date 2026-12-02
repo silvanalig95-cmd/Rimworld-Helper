@@ -46,11 +46,12 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Why Rimfolk held something back: its own timer waited for a question to be answered, or for a fight to end; the
-        /// storyteller drew an everyday event while a question of Rimfolk's waited, so none of Rimfolk's could be drawn then.
+        /// storyteller drew an everyday event while a question of Rimfolk's waited, or while a fight was on at the home, so
+        /// none of Rimfolk's could be drawn then; the council's questions waited for a fight at the home to end.
         /// </summary>
-        public const string HeldWait = "wait", HeldFight = "fight", HeldDrawWait = "drawwait";
+        public const string HeldWait = "wait", HeldFight = "fight", HeldDrawWait = "drawwait", HeldDrawFight = "drawfight", HeldAskFight = "askfight";
 
-        public static readonly string[] HeldReasons = { HeldWait, HeldFight, HeldDrawWait };
+        public static readonly string[] HeldReasons = { HeldWait, HeldFight, HeldDrawWait, HeldDrawFight, HeldAskFight };
 
         /// <summary>One line of the record: when, what kind, and its name as the colony saw it (no "|" or line breaks in it).</summary>
         public static string Line(int tick, EventKind kind, string what) =>

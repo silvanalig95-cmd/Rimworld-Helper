@@ -49,6 +49,7 @@
   <CC_Record_How_Own>Rimfolk's events come on Rimfolk's own timer, about one every {DAYS} days.</CC_Record_How_Own>
   <CC_Record_How_Both>Rimfolk's events come when the storyteller draws them, and about one every {DAYS} days on Rimfolk's own timer besides.</CC_Record_How_Both>
   <CC_Record_How_Storyteller>Rimfolk's events come when the storyteller draws them from its everyday events, at most half of them.</CC_Record_How_Storyteller>
+  <CC_Record_How_Pace>The storyteller's everyday events come at {EVENTS} of the game's own pace and its threats at {THREATS} (Options, Rimfolk, How much happens).</CC_Record_How_Pace>
   <CC_Record_How_NoHooks>The deeper game hooks are off, so the game's quests come as the game has them, and this record takes in nothing new.</CC_Record_How_NoHooks>
   <CC_Record_How_Away>Quests out on the world map weigh {PCT} of what they would when the storyteller picks a quest, so more of those offered play out at home.</CC_Record_How_Away>
   <CC_Record_How_AwayAll>Quests out on the world map come as the game has them.</CC_Record_How_AwayAll>
@@ -59,6 +60,8 @@
   <CC_Record_Held_wait>Rimfolk's own timer waited on {COUNT} day(s) because a question of Rimfolk's was not answered yet.</CC_Record_Held_wait>
   <CC_Record_Held_fight>Rimfolk's own timer waited on {COUNT} day(s) because a fight was on.</CC_Record_Held_fight>
   <CC_Record_Held_drawwait>On {COUNT} day(s) the storyteller drew an everyday event while a question of Rimfolk's was not answered, so none of Rimfolk's events could be drawn then.</CC_Record_Held_drawwait>
+  <CC_Record_Held_drawfight>On {COUNT} day(s) the storyteller drew an everyday event while a fight was on at the colony, so none of Rimfolk's events could be drawn then.</CC_Record_Held_drawfight>
+  <CC_Record_Held_askfight>The council's questions waited on {COUNT} day(s) because a fight was on at the colony.</CC_Record_Held_askfight>
   <CC_Record_Held_Cap>Rimfolk's events are held to half of the storyteller's everyday events: today their chance is cut to {PCT} of what it would be.</CC_Record_Held_Cap>
   <CC_Record_Held_NoCap>Rimfolk's events make up less than half of the storyteller's everyday events today, so the half-share cap holds nothing back.</CC_Record_Held_NoCap>
   <CC_Record_Held_None>Nothing held back in these 30 days.</CC_Record_Held_None>
