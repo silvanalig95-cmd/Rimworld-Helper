@@ -122,8 +122,8 @@ public static class Round11PeopleTests
             "the seat: something to sit on of the game's or a mod's the colony can build, marked out for its own builders");
         C(code.Contains("PrisonerInteractionModeDefOf.AttemptRecruit") && code.Contains("guest.Recruitable") && code.Contains("R11PMath.ResistanceAfter("),
             "talked round: only a prisoner the colony means to win over, a share of the resistance off after the first visits");
-        C(code.Contains("DilemmaEffect_SoftGround.Floor(map") && code.Contains("GenConstruct.PlaceBlueprintForBuild(floor, c, map, Rot4.North, Faction.OfPlayer, null)"),
-            "the path: a floor the colony can build and pay for, stone first, marked out for its own builders");
+        C(code.Contains("PathFloor(map, bare)") && code.Contains("GenConstruct.PlaceBlueprintForBuild(floor, c, map, Rot4.North, Faction.OfPlayer, null)"),
+            "the path: a floor the colony can build and pay for that lies on the way, stone first, marked out for its own builders (the second review of the lives)");
         C(code.Contains("DesignationDefOf.HarvestPlant") && code.Contains("!p.sown") && code.Contains("h.ingestible.HumanEdible") && code.Contains("!p.def.plant.IsTree"),
             "fruit from the wild: any wild plant the game harvests for food, never a tree, marked for the game's own harvest");
         C(code.Contains("\"@Carving|@SmallArt|SculptureSmall\"") && code.Contains("maker = PlayWho.A") && code.Contains("forWhom = PlayWho.B"),

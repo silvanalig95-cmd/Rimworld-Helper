@@ -253,7 +253,7 @@
     <weight>1.2</weight>
     <minOpinion>5</minOpinion>
     <roleA><tags>persona:warm|persona:calm|trait:Kind</tags></roleA>
-    <bMemories><li>KnowColonistDied</li><li>PawnWithGoodOpinionDied</li><li>MyFriendDied</li></bMemories>
+    <bMemories><li>KnowColonistDied</li><li>PawnWithGoodOpinionDied</li></bMemories>
     <memoryDays>5</memoryDays>
     <texts>
       <li>{A_nameDef} stopped beside {B_nameDef} and said the name of the one they lost, and they stood a while without saying anything else.</li>

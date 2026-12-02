@@ -131,13 +131,14 @@
 
   <!-- ===================== Cloth and hides in store ===================== -->
 
+  <!-- Retired (docs/review-lives-2.md, 2 December 2026): the same wish as cloth put by for mending (Rimfolk_Wish_Mending): a tailor wants textiles in store before the cold. Weight 0, so it never comes; kept loadable for old saves. -->
   <ColonyCouncil.WishDef>
     <defName>Rimfolk_LivR7_Wish_Cloth</defName>
     <label>cloth and hides in store</label>
     <description>The cold months are coming, and someone who makes and mends the colony's clothes wants cloth, wool or hides put by for the winter's sewing.</description>
     <workerClass>ColonyCouncil.WishWorker_Stock</workerClass>
     <category>Work</category>
-    <weight>0.7</weight>
+    <weight>0</weight>
     <expiryDays>10</expiryDays>
     <cooldownDays>25</cooldownDays>
     <grantedThought>Rimfolk_LivR7_Granted_Cloth</grantedThought>

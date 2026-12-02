@@ -678,7 +678,8 @@ namespace ColonyCouncil
         {
             // Their own colony's decrees and its share of the wishes (ColonyState.cs).
             var colony = ColonyState.Of(p);
-            if (!Settings.enableWishes || def == null || (colony?.decrees ?? decrees).SuspendsWishes || OpenWishBy(p) != null || OnCooldown(p, def) || !CanVoiceWishes(p)) return null;
+            // A retired wish (weight 0, kept loadable for old saves) never comes, not from a dream either.
+            if (!Settings.enableWishes || def == null || def.weight <= 0f || (colony?.decrees ?? decrees).SuspendsWishes || OpenWishBy(p) != null || OnCooldown(p, def) || !CanVoiceWishes(p)) return null;
             if (OpenWishCount(colony) >= Settings.maxOpenWishes + 1) return null;
             var c = SafeCandidates(def, p).OrderByDescending(x => x.weight).FirstOrDefault();
             if (c == null) return null;
@@ -863,7 +864,8 @@ namespace ColonyCouncil
                         if (other == requester || OpenWishInvolving(other) != null) continue;
                         foreach (var def in DefDatabase<WishDef>.AllDefsListForReading)
                         {
-                            if (!def.allowForOthers || OnCooldown(other, def)) continue;
+                            // A retired wish (weight 0, kept loadable for old saves) is never asked for.
+                            if (!def.allowForOthers || def.weight <= 0f || OnCooldown(other, def)) continue;
                             foreach (var c in Candidates(def, other))
                             {
                                 AddOption(options, def, requester, other, c, def.weight * 0.5f, colony);

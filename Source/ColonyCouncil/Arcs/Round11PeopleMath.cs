@@ -77,6 +77,13 @@ namespace ColonyCouncil
             return s;
         }
 
+        /// <summary>
+        /// A crop the colony's growers can sow here (the second review of the lives): the game lets a zone be set to it (its
+        /// research, a crop sown only where it grows wild or only in the dark), and it needs no poisoned ground, doesn't die in
+        /// the light and isn't a cave's. A bed of one of those was laid out and never sown.
+        /// </summary>
+        public static bool CropAllowed(bool gameAllows, bool needsPollution, bool diesToLight, bool cavePlant) => gameAllows && !needsPollution && !diesToLight && !cavePlant;
+
         // ================= A hound for the hunt =================
 
         /// <summary>A hunter of the colony's: they hunt, and can hit something (Shooting).</summary>
@@ -147,6 +154,39 @@ namespace ColonyCouncil
             return Math.Max(0f, resistance - off);
         }
 
+        /// <summary>The first visits: this many of the warden's own chats with this prisoner (the second review of the lives).</summary>
+        public const int TalkedVisits = 2;
+
+        public static bool TalkedEnough(int chats) => chats >= TalkedVisits;
+
+        /// <summary>The game's warden's chats with a prisoner: wearing down resistance, or trying to recruit.</summary>
+        public static bool WardenChat(string interaction) => interaction == "BuildRapport" || interaction == "RecruitAttempt";
+
+        /// <summary>What the story keeps of the visits: how many so far, the last entry of the play log read, the warden's record when it began.</summary>
+        public static string ChatsKey(int chats, int lastLogId, float baseRecord) =>
+            "chats:" + chats.ToString(CultureInfo.InvariantCulture) + ":" + lastLogId.ToString(CultureInfo.InvariantCulture) + ":" + baseRecord.ToString("0.###", CultureInfo.InvariantCulture);
+
+        /// <summary>Reads <see cref="ChatsKey"/>; an older story's tag (none) reads as nothing counted, every entry still to read.</summary>
+        public static bool ReadChats(string tag, out int chats, out int lastLogId, out float baseRecord)
+        {
+            chats = 0;
+            lastLogId = -1;
+            baseRecord = 0f;
+            if (string.IsNullOrEmpty(tag) || !tag.StartsWith("chats:", StringComparison.Ordinal)) return false;
+            var parts = tag.Split(':');
+            if (parts.Length != 4) return false;
+            bool ok = int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out chats)
+                      & int.TryParse(parts[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out lastLogId)
+                      & float.TryParse(parts[3], NumberStyles.Float, CultureInfo.InvariantCulture, out baseRecord);
+            if (!ok)
+            {
+                chats = 0;
+                lastLogId = -1;
+                baseRecord = 0f;
+            }
+            return ok;
+        }
+
         // ================= A path to the fields (wish) =================
 
         /// <summary>
@@ -159,6 +199,17 @@ namespace ColonyCouncil
 
         /// <summary>Laid: four in five of the cells it named have a floor now.</summary>
         public static bool PathLaid(int laid, int cells) => cells > 0 && laid * 5 >= cells * 4;
+
+        /// <summary>
+        /// The floor for the way, as a score (0 or below, none): the cells of the way it will lie on first (soft or wet ground
+        /// takes no stone), stone before the rest, then the cheapest. The second review of the lives: the wish named every bare
+        /// cell and the soft ground's stone floor, so a way half over mud could never be laid.
+        /// </summary>
+        public static float PathFloorScore(int fits, bool stony, float costPerCell)
+        {
+            if (fits <= 0) return 0f;
+            return fits * 1000f + (stony ? 100f : 0f) + Math.Max(0f, 99f - Math.Min(99f, costPerCell));
+        }
 
         // ================= Showing the newcomer round (wish) =================
 

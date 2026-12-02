@@ -405,6 +405,8 @@ namespace ColonyCouncil
             var pool = new List<(AmbitionDef def, float w)>();
             foreach (var def in DefDatabase<AmbitionDef>.AllDefsListForReading)
             {
+                // A retired ambition (weight 0, kept loadable for old saves: one under way goes on) is never pitched.
+                if (def.weight <= 0f) continue;
                 bool possible;
                 bool met;
                 try

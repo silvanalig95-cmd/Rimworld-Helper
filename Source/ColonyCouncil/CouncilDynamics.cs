@@ -750,7 +750,8 @@ namespace ColonyCouncil
                 p.needs.mood.thoughts.GetAllMoodThoughts(tmpThoughts);
                 foreach (var def in DefDatabase<WishDef>.AllDefsListForReading)
                 {
-                    if (def.triggers == null || OnCooldown(p, def)) continue;
+                    // A retired wish (weight 0, kept loadable for old saves) never comes, whatever happened.
+                    if (def.triggers == null || def.weight <= 0f || OnCooldown(p, def)) continue;
                     foreach (var trig in def.triggers)
                     {
                         if (!trig.Matches(p, tmpThoughts)) continue;

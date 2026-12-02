@@ -204,7 +204,7 @@
     <maxOpinion>40</maxOpinion>
     <roleA><tags>quirk:WrongLaugh</tags></roleA>
     <bMemories>
-      <li>KnowColonistDied</li><li>PawnWithGoodOpinionDied</li><li>MyFriendDied</li><li>BondedAnimalDied</li>
+      <li>KnowColonistDied</li><li>PawnWithGoodOpinionDied</li><li>BondedAnimalDied</li>
       <li>MyFatherDied</li><li>MyMotherDied</li><li>MyBrotherDied</li><li>MySisterDied</li>
     </bMemories>
     <memoryDays>6</memoryDays>

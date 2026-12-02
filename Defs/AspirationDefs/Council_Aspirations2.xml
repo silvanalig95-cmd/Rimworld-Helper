@@ -293,7 +293,7 @@
     <weight>0.7</weight>
     <goal>become someone people listen to</goal>
     <deed>became someone people listen to</deed>
-    <sparks><li>thought:Council_LostElection</li></sparks>
+    <sparks><li>thought:Council_LostElection</li><li>thought:Rimfolk_R9P_Song</li></sparks>
     <who><passion>Social</passion></who>
     <chosen>
       <plain>
