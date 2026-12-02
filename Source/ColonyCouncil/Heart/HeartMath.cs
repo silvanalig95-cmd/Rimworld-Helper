@@ -217,8 +217,10 @@ namespace ColonyCouncil
                 case StrainSource.Unmet: return 3f;
                 // One act a day, up to NatureMath.MaxStrain.
                 case StrainSource.Nature: return 12f;
-                // Small letdowns, Rimfolk's and everyone's small bad moods together.
-                case StrainSource.Letdowns: return 1.5f;
+                // Small letdowns, Rimfolk's and everyone's small bad moods together: a point a day (1.5 until the balance
+                // review of 2 December 2026, when the content rounds' many small letdowns had a neglected colony's day off
+                // come more than once a colonist-year).
+                case StrainSource.Letdowns: return 1f;
                 // Heavy things sink in toward their weight (HeartFeltMath.SinkIn), never through this cap; from outside the hour, a little.
                 case StrainSource.Heavy: return 3f;
                 // Someone close worn down: a little a day, and never past HeartCountMath.SpreadCeiling.

@@ -19,8 +19,11 @@ namespace ColonyCouncil
     /// comforts (a fine room, their beliefs, trust in the council, a kind of memory had often lately) shrink most. Each
     /// good mood's line on the Mood tab shows what it counts for now, and one line in its tooltip says why. Life goals
     /// reached count in full and are left out. Bad moods are never touched, every good thing still helps (each point
-    /// more adds at least a quarter), and it eases in hard times, to nothing at the minor-break line, so it never pushes
-    /// anyone into a break. The arithmetic is in <see cref="GoodLifeMath"/>; the share is applied where the game adds up
+    /// more adds at least a quarter, a tenth for Rimfolk's own past their line), and it eases in hard times, to nothing
+    /// at the minor-break line, so it never pushes anyone into a break. Before it, Rimfolk's own good moods together
+    /// count in full up to a line of their own (8 points; three fifths of the rest no longer lift them, off Rimfolk's own
+    /// by how ordinary each is: the balance review of 2 December 2026), so the many good moods Rimfolk gives don't stack
+    /// past the game's. The arithmetic is in <see cref="GoodLifeMath"/>; the share is applied where the game adds up
     /// each mood group (Patches/Patch_GoodTimes.cs, Patch_ComfortStandards). One setting, "Good things grow ordinary".
     /// <para>
     /// The sum is worked out from the thoughts themselves, grouped and stacked as the game stacks them, never through
@@ -55,6 +58,8 @@ namespace ColonyCouncil
         {
             public int tick = int.MinValue;
             public float positives, line, takeBack;
+            /// <summary>Rimfolk's own good moods among them, and the part of those that no longer lifts them (GoodLifeMath.OwnTakeBack), as written and as felt.</summary>
+            public float own, ownTakeBack, ownFelt;
             /// <summary>How hard times are (PressureMath.HardTimes), and the part taken back as it's felt with that.</summary>
             public float hard, felt;
             /// <summary>The share of their good moods they still feel, all together (1: all of it).</summary>
@@ -84,7 +89,8 @@ namespace ColonyCouncil
         private static readonly List<ThoughtDef> tmpDefs = new List<ThoughtDef>();
         private static readonly List<float> tmpValues = new List<float>(), tmpWeights = new List<float>(), tmpShares = new List<float>();
         private static readonly List<int> tmpHeld = new List<int>();
-        private static readonly List<bool> tmpLasting = new List<bool>();
+        private static readonly List<bool> tmpLasting = new List<bool>(), tmpOwn = new List<bool>();
+        private static readonly List<float> tmpOwnWeights = new List<float>(), tmpOwnShares = new List<float>(), tmpLeft = new List<float>();
         private static readonly List<float> tmpAge = new List<float>(), tmpLasts = new List<float>(), tmpGroupValues = new List<float>();
         private static readonly List<Kind> tmpKinds = new List<Kind>();
         private static readonly List<Thought> tmpGroups = new List<Thought>();
@@ -189,21 +195,27 @@ namespace ColonyCouncil
                 r.kinds.Clear();
                 if (!Pressures.Eligible(p))
                 {
-                    r.positives = r.line = r.takeBack = r.hard = r.felt = 0f;
+                    r.positives = r.line = r.takeBack = r.hard = r.felt = r.own = r.ownTakeBack = r.ownFelt = 0f;
                     r.share = 1f;
                     return r;
                 }
                 r.positives = Positives(p, now);
+                r.own = 0f;
+                for (int i = 0; i < tmpValues.Count; i++)
+                    if (tmpOwn[i]) r.own += tmpValues[i];
                 r.line = GoodLifeMath.LineFor((int)Standards.LevelOf(p));
-                r.takeBack = GoodLifeMath.TakeBack(r.positives, r.line);
-                // People go easier on themselves when they're struggling: it fades out near the minor-break line.
+                // People go easier on themselves when they're struggling: both parts fade out near the minor-break line.
                 r.hard = Pressures.Hard(p);
-                r.felt = GoodLifeMath.InHardTimes(r.takeBack, r.hard);
-                r.share = GoodLifeMath.Share(r.positives, r.felt);
-                // The same amount, most of it off the everyday good moods and least off the new ones.
+                // Rimfolk's own good moods together first, then the one rule on what is left of all of them.
+                r.ownTakeBack = GoodLifeMath.OwnTakeBack(r.own);
+                GoodLifeMath.TakeBacks(r.positives, r.own, r.line, r.hard, out r.ownFelt, out r.felt);
+                r.takeBack = GoodLifeMath.TakeBack(r.positives - r.ownFelt, r.line);
+                r.share = GoodLifeMath.Share(r.positives, r.ownFelt + r.felt);
+                // The same amounts, most of it off the everyday good moods and least off the new ones; Rimfolk's own part
+                // only off Rimfolk's own.
                 tmpShares.Clear();
                 for (int i = 0; i < tmpValues.Count; i++) tmpShares.Add(1f);
-                GoodLifeMath.Spread(tmpValues, tmpWeights, r.felt, tmpShares);
+                GoodLifeMath.SpreadBoth(tmpValues, tmpWeights, tmpOwn, r.ownFelt, r.felt, tmpShares, tmpOwnWeights, tmpOwnShares, tmpLeft);
                 for (int i = 0; i < tmpDefs.Count; i++)
                 {
                     r.weights[tmpDefs[i]] = tmpWeights[i];
@@ -234,6 +246,10 @@ namespace ColonyCouncil
                 tmpShares.Clear();
                 tmpHeld.Clear();
                 tmpLasting.Clear();
+                tmpOwn.Clear();
+                tmpOwnWeights.Clear();
+                tmpOwnShares.Clear();
+                tmpLeft.Clear();
                 tmpAge.Clear();
                 tmpLasts.Clear();
                 tmpKinds.Clear();
@@ -273,8 +289,8 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Every good mood on their mind, as felt before this rule: the memories and the lasting moods that are on, grouped
-        /// and stacked as the game adds them up. Bad moods and life goals reached are left out. Each kind's total and how ordinary
-        /// it is are left in tmpDefs, tmpValues and tmpWeights for the spread.
+        /// and stacked as the game adds them up. Bad moods and life goals reached are left out. Each kind's total, how ordinary
+        /// it is and whether it is Rimfolk's own are left in tmpDefs, tmpValues, tmpWeights and tmpOwn for the spread.
         /// </summary>
         private static float Positives(Pawn p, int now)
         {
@@ -283,6 +299,7 @@ namespace ColonyCouncil
             tmpWeights.Clear();
             tmpHeld.Clear();
             tmpLasting.Clear();
+            tmpOwn.Clear();
             tmpAge.Clear();
             tmpLasts.Clear();
             tmpKinds.Clear();
@@ -349,6 +366,7 @@ namespace ColonyCouncil
                     tmpValues.Add(0f);
                     tmpHeld.Add(0);
                     tmpLasting.Add(first is Thought_Situational);
+                    tmpOwn.Add(IsRimfolk(first.def));
                     tmpAge.Add(float.MaxValue);
                     tmpLasts.Add(0f);
                     k = tmpDefs.Count - 1;
@@ -498,9 +516,17 @@ namespace ColonyCouncil
         public static string Why(Pawn p)
         {
             var r = ReadingOf(p);
-            if (!On || r == null || r.takeBack <= 0f) return null;
-            string why = "CC_GoodLife_Why".Translate(Whole(r.positives).Named("GOOD"), Whole(r.line).Named("LINE"), LevelLabel(p).Named("LEVEL"),
-                Mathf.RoundToInt(GoodLifeMath.FirstStretch).Named("FIRST"), r.share.ToStringPercent().Named("SHARE"), p.Named("PAWN")).Resolve();
+            if (!On || r == null || (r.takeBack <= 0f && r.ownTakeBack <= 0f)) return null;
+            string why = null;
+            // Rimfolk's own good moods together first, as the rule works them out.
+            if (r.ownTakeBack > 0f)
+                why = "CC_GoodLife_Own".Translate(Whole(r.own).Named("OWN"), Mathf.RoundToInt(GoodLifeMath.OwnLine).Named("OWNLINE"), p.Named("PAWN")).Resolve();
+            if (r.takeBack > 0f)
+            {
+                string all = "CC_GoodLife_Why".Translate(Whole(r.positives - r.ownFelt).Named("GOOD"), Whole(r.line).Named("LINE"), LevelLabel(p).Named("LEVEL"),
+                    Mathf.RoundToInt(GoodLifeMath.FirstStretch).Named("FIRST"), r.share.ToStringPercent().Named("SHARE"), p.Named("PAWN")).Resolve();
+                why = why == null ? all : why + " " + all;
+            }
             if (r.hard > 0f) why += " " + "CC_GoodLife_Hard".Translate(p.Named("PAWN")).Resolve();
             return why;
         }

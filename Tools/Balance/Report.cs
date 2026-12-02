@@ -36,7 +36,8 @@ namespace Balance
             sb.AppendLine("its good memories (small joys as their short moments), its bad memories (small letdowns as their short moments: setbacks,");
             sb.AppendLine("frictions, nuisances, quiet troubles, the pressures' and lasting setbacks' moments; a lapsed wish, a nightmare), and its");
             sb.AppendLine("steady moods (trust, the colony's ways, ailments, strain, and what good things growing ordinary takes off Rimfolk's own");
-            sb.AppendLine("good moods). The game's own moods aren't in it; what growing ordinary takes off them is in \"The colony's mood\" below.");
+            sb.AppendLine("good moods, Rimfolk's own past their line among it). The game's own moods aren't in it; what growing ordinary takes off");
+            sb.AppendLine("them is in \"The colony's mood\" below.");
             sb.AppendLine();
 
             // ---------------- Targets ----------------
@@ -80,7 +81,8 @@ namespace Balance
                 {
                     var g6 = R("default", st.key, 6).summary;
                     var g12 = R("default", st.key, 12).summary;
-                    sb.AppendLine($"| Steady / in good heart / in high spirits, {st.name} (for reference) | a well-run colony's reward | {P(g6.steady)} / {P(g6.goodHeart)} / {P(g6.highSpirits)} | {P(g12.steady)} / {P(g12.goodHeart)} / {P(g12.highSpirits)} |" + (before != null ? " - |" : ""));
+                    sb.AppendLine($"| Steady / in good heart / in high spirits, {st.name} (for reference) | a well-run colony's reward | {P(g6.steady)} / {P(g6.goodHeart)} / {P(g6.highSpirits)} | {P(g12.steady)} / {P(g12.goodHeart)} / {P(g12.highSpirits)} |"
+                        + Before("default|" + st.key + "|6", x => $"{P(x.steady)} / {P(x.goodHeart)} / {P(x.highSpirits)}"));
                 }
             }
             sb.AppendLine();
@@ -88,10 +90,11 @@ namespace Balance
             // ---------------- Before and after ----------------
             if (before != null)
             {
-                sb.AppendLine("## Before and after the heart's good side");
+                sb.AppendLine("## Before and after the balance review of 2 December 2026");
                 sb.AppendLine();
-                sb.AppendLine("The simulator on the code and defs as they were before the heart's good side (6 November 2026: strain alone, nothing");
-                sb.AppendLine("on the other side; `Tools/Balance/before.json`), and as they are now (default settings).");
+                sb.AppendLine("The simulator on the code and defs as they were before the balance review of 2 December 2026 (after content rounds 8");
+                sb.AppendLine("to 10, before Rimfolk's own good moods had a line of their own and small letdowns a point a day on the heart;");
+                sb.AppendLine("`Tools/Balance/before.json`), and as they are now (default settings).");
                 sb.AppendLine();
                 sb.AppendLine("| | 6 before | 6 after | 12 before | 12 after |");
                 sb.AppendLine("|---|---|---|---|---|");
@@ -113,6 +116,11 @@ namespace Balance
                 }
                 Row("Rimfolk's good moods at a high point (P99), well run", "well", x => N(x.goodP99));
                 Row("Time with +12 or more from Rimfolk's good moods, well run", "well", x => P(x.goodHigh));
+                foreach (var st in Rates.Styles)
+                    Row($"The colony's whole mood, {st.name}", st.key, x => P(x.mood));
+                Row("Time under the minor-break line, neglectful", "neglect", x => P(x.underMinor));
+                Row("The heart's day off a colonist-year, neglectful", "neglect", x => x.episodesPerYear.ToString("0.00"));
+                Row("Strained / worn / near breaking, neglectful", "neglect", x => $"{P(x.strained)} / {P(x.worn)} / {P(x.breaking)}");
                 Row("Trust, year's average, average play", "avg", x => N(x.trustMean, "0"));
                 Row("Questions per day, average play", "avg", x => D(x.decisionsPerDay));
                 Row("Questions within 12 hours of another, average play", "avg", x => P(x.clustered));
@@ -130,7 +138,8 @@ namespace Balance
             sb.AppendLine("## Rimfolk's mood per colonist");
             sb.AppendLine();
             sb.AppendLine("Good memories are as given (small joys as their moments); \"raw\" is the same. Steady moods are trust, the colony's");
-            sb.AppendLine("ways, ailments and strain, and what good things growing ordinary takes off Rimfolk's good moods. P10 and P90: a hard");
+            sb.AppendLine("ways, ailments and strain, and what good things growing ordinary takes off Rimfolk's good moods (Rimfolk's own past");
+            sb.AppendLine("their line first, `GoodLifeMath.OwnTakeBack`, then the one rule on what is left of all of them). P10 and P90: a hard");
             sb.AppendLine("and a good moment for one colonist.");
             sb.AppendLine();
             sb.AppendLine("| Case | Good memories (raw) | Bad memories | Steady good | Steady bad | **Net** | P10 / P90 | Good moods on the mind | Mood | Standards |");
@@ -206,7 +215,7 @@ namespace Balance
             {
                 var s = r.summary;
                 string name = $"{r.colonists} colonists, {r.style.name}" + (r.preset != null ? ", " + r.preset : "");
-                sb.AppendLine($"| {name} | {P(s.mood)} ({P(s.moodP10)} / {P(s.moodP90)}) | {P(s.underMinor)} | {N(-s.gameOrdinary)} | {N(s.parts.GetValueOrDefault("good things grown ordinary"))} |");
+                sb.AppendLine($"| {name} | {P(s.mood)} ({P(s.moodP10)} / {P(s.moodP90)}) | {P(s.underMinor)} | {N(-s.gameOrdinary)} | {N(s.parts.GetValueOrDefault("good things grown ordinary") + s.parts.GetValueOrDefault("Rimfolk's own past their line"))} |");
             }
             sb.AppendLine();
 

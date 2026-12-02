@@ -80,6 +80,77 @@ namespace ColonyCouncil
             return s < MinShare ? MinShare : s > 1f ? 1f : s;
         }
 
+        // ---------------- Rimfolk's own good moods together ----------------
+        //
+        // The balance review of 2 December 2026: the content rounds' many good moods of Rimfolk's own (moments, shared
+        // memories, wishes, ambitions, honours, worship, feasts; trust, the colony's ways and the heart's good side beside
+        // them) stacked well past the targets in a well-run colony. So Rimfolk's own good moods together count in full only
+        // up to a line of their own, before the one rule looks at all of them.
+
+        /// <summary>Rimfolk's own good moods together count in full up to this many points.</summary>
+        public const float OwnLine = 8f;
+
+        /// <summary>The share of Rimfolk's own good moods above <see cref="OwnLine"/> that no longer lifts them.</summary>
+        public const float OwnShare = 0.6f;
+
+        /// <summary>
+        /// How much of Rimfolk's own good moods together (<paramref name="own"/>, as written, a life goal reached left out) no
+        /// longer lifts them: nothing up to <see cref="OwnLine"/>, three fifths of the rest. Every point more still adds two fifths
+        /// of a point.
+        /// </summary>
+        public static float OwnTakeBack(float own)
+        {
+            if (float.IsNaN(own) || own <= OwnLine) return 0f;
+            return (own - OwnLine) * OwnShare;
+        }
+
+        /// <summary>
+        /// Both parts as felt, each eased in hard times: Rimfolk's own part (<paramref name="ownPart"/>) off Rimfolk's own good
+        /// moods (<paramref name="own"/> of the <paramref name="positives"/>), then the one rule (<paramref name="rest"/>) on
+        /// what is left of all of them, so Rimfolk's part makes room under the line for the game's moods and the colony's
+        /// whole mood moves little. More good moods still always mean a better mood.
+        /// </summary>
+        public static void TakeBacks(float positives, float own, float line, float hard, out float ownPart, out float rest)
+        {
+            if (float.IsNaN(positives) || positives <= 0f)
+            {
+                ownPart = rest = 0f;
+                return;
+            }
+            float o = float.IsNaN(own) ? 0f : Math.Max(0f, Math.Min(own, positives));
+            ownPart = InHardTimes(OwnTakeBack(o), hard);
+            rest = InHardTimes(TakeBack(positives - ownPart, line), hard);
+        }
+
+        /// <summary>
+        /// Each good mood's share with both parts: <paramref name="ownPart"/> spread over Rimfolk's own good moods
+        /// (<paramref name="own"/> true) by how ordinary each is, then <paramref name="rest"/> over what is left of every
+        /// good mood (<see cref="Spread"/> both times). A mood not Rimfolk's own loses only to the rest. Writes each mood's
+        /// share into <paramref name="shares"/>; <paramref name="ownWeights"/>, <paramref name="ownShares"/> and
+        /// <paramref name="left"/> are lists to work in, cleared first.
+        /// </summary>
+        public static void SpreadBoth(IList<float> values, IList<float> weights, IList<bool> own, float ownPart, float rest, IList<float> shares,
+            List<float> ownWeights, List<float> ownShares, List<float> left)
+        {
+            int n = values.Count;
+            ownWeights.Clear();
+            ownShares.Clear();
+            left.Clear();
+            for (int i = 0; i < n; i++)
+            {
+                ownWeights.Add(own[i] ? weights[i] : 0f);
+                ownShares.Add(1f);
+            }
+            Spread(values, ownWeights, ownPart, ownShares);
+            for (int i = 0; i < n; i++) left.Add(values[i] * ownShares[i]);
+            Spread(left, weights, rest, shares);
+            for (int i = 0; i < n; i++)
+            {
+                float s = shares[i] * ownShares[i];
+                shares[i] = s < MinShare && values[i] > 0f ? MinShare : s;
+            }
+        }
+
         // ---------------- Everyday comforts and fresh joys ----------------
 
         /// <summary>How ordinary something brand new is: it loses the least.</summary>

@@ -19,6 +19,8 @@ namespace Balance
         /// <summary>The setback group (Council, Life, Friction), or null.</summary>
         public string setbackGroup;
         public bool notGentle;
+        /// <summary>A life goal reached (Moods/Milestone.cs): counts in full, left out of good things growing ordinary.</summary>
+        public bool milestone;
 
         public bool Situational => worker != null;
         public float Stage(int i) => stages.Length == 0 ? 0f : stages[Math.Clamp(i, 0, stages.Length - 1)];
@@ -321,6 +323,7 @@ namespace Balance
                 {
                     string cls = (string)li.Attribute("Class") ?? "";
                     if (cls.EndsWith("RewardInstead")) t.rewardInstead = true;
+                    if (cls.EndsWith(".Milestone")) t.milestone = true;
                     if (cls.EndsWith("SetbackExtension"))
                     {
                         t.setbackGroup = (string)li.Element("group") ?? "Life";
