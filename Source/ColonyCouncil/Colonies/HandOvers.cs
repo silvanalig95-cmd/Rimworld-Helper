@@ -506,6 +506,8 @@ namespace ColonyCouncil
             Together.When("handover-token-" + plan.id, giver, head, () =>
             {
                 plan.tokenGiven = true;
+                // Quiet Wonders' sparkles round the new head as the banner, totem, keys or codes change hands (nothing showed here before).
+                QWPeople.Elected(head);
                 if (!Speech.On) return;
                 // together: said face to face, the moment the two are together (Together.When).
                 Speech.Say(giver, Flavor.FromPool("Rimfolk_Pool_HandOverGive", giver, null, null), head);
@@ -603,6 +605,46 @@ namespace ColonyCouncil
                 default:
                     if (going.Count > 0) FoundingLetters.AskHandOverCaravan(plan, home, going, null);
                     break;
+            }
+        }
+
+        /// <summary>The colony's prisoners and slaves on the map now.</summary>
+        public static List<Pawn> Captives(Map home) =>
+            home == null ? new List<Pawn>() : home.mapPawns.PrisonersOfColonySpawned.Concat(home.mapPawns.SlavesOfColonySpawned).Where(p => p != null && !p.Dead).Distinct().ToList();
+
+        /// <summary>Who goes in the caravan the player forms: those who go still here, and the prisoners and slaves when the player chose to take them along.</summary>
+        public static List<Pawn> TakenAlong(HandOverPlan plan, Map home)
+        {
+            var list = plan?.going.Where(p => p != null && !p.Dead && p.Spawned && p.Map == home).ToList() ?? new List<Pawn>();
+            if (plan != null && plan.captives == CaptiveFate.Go) list.AddRange(Captives(home).Where(p => !list.Contains(p)));
+            return list;
+        }
+
+        private static readonly System.Reflection.FieldInfo FormTransferables = AccessTools.Field(typeof(Dialog_FormCaravan), "transferables");
+
+        /// <summary>
+        /// The game's own window for forming a caravan, with these people already chosen in it (the player can change it as
+        /// ever); where the game's window keeps its list otherwise than this knows, it opens as it always did.
+        /// </summary>
+        public static void FormCaravan(Map map, ICollection<Pawn> with)
+        {
+            if (map == null) return;
+            var d = new Dialog_FormCaravan(map);
+            Find.WindowStack.Add(d);
+            if (with == null || with.Count == 0 || FormTransferables == null) return;
+            try
+            {
+                // Chosen before the window is first drawn: its mass, food and speed are worked out then, from these counts.
+                if (!(FormTransferables.GetValue(d) is List<TransferableOneWay> list)) return;
+                foreach (var t in list)
+                {
+                    if (!(t?.AnyThing is Pawn p) || !with.Contains(p) || t.CountToTransfer >= t.MaxCount || !t.CanAdjustTo(t.MaxCount).Accepted) continue;
+                    t.AdjustTo(t.MaxCount);
+                }
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("hand-over: those who go chosen in the caravan's window", e);
             }
         }
 

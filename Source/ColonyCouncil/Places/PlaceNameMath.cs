@@ -45,6 +45,9 @@ namespace ColonyCouncil
         /// <summary>The chance an evening hour at supper brings one up, once the gap is past.</summary>
         public const float SupperChance = 0.2f;
 
+        /// <summary>Quiet Wonders' memory lights rising where a place is named, as it is named (in view only).</summary>
+        public const int NamedLights = 3;
+
         /// <summary>How big each kind of place is, in cells from its middle.</summary>
         public static int Radius(string kind)
         {

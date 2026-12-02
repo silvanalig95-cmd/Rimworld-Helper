@@ -46,8 +46,8 @@
   <CC_Found_Against>against their wish</CC_Found_Against>
   <CC_Found_AgainstSent>Sent against their wish, {PAWN} will feel uprooted for a season, and may ask later to move back.</CC_Found_AgainstSent>
   <CC_Found_AgainstKept>Kept against their wish, {PAWN} will feel uprooted for a season, and may ask later to move to the new colony.</CC_Found_AgainstKept>
-  <CC_Found_Why_KinGoing>their own go (a partner, a child or a parent)</CC_Found_Why_KinGoing>
-  <CC_Found_Why_KinStaying>their own stay (a partner, a child or a parent)</CC_Found_Why_KinStaying>
+  <CC_Found_Why_KinGoing>their own go (a partner, or a child or parent they get on with)</CC_Found_Why_KinGoing>
+  <CC_Found_Why_KinStaying>their own stay (a partner, or a child or parent they get on with)</CC_Found_Why_KinStaying>
   <CC_Found_Why_AtOdds>at odds with most here</CC_Found_Why_AtOdds>
   <CC_Found_Why_FriendsGoing>close friends go</CC_Found_Why_FriendsGoing>
   <CC_Found_Why_FriendsStaying>close friends stay</CC_Found_Why_FriendsStaying>
@@ -152,6 +152,7 @@
   <CC_Found_NewcomersPaid>Their passage, {SILVER} silver's worth, was paid from the stores of {MOTHER}.</CC_Found_NewcomersPaid>
   <CC_Found_NewcomersHistory>{NAMES} came to {PLACE} as newcomers.</CC_Found_NewcomersHistory>
   <CC_Found_NewcomersLapsed>Nobody answered the call for newcomers to {PLACE}, so the call has lapsed.</CC_Found_NewcomersLapsed>
+  <CC_Found_NewcomersVacuum>{PLACE} is in space, where nobody can walk in from outside, so no newcomers are called there.</CC_Found_NewcomersVacuum>
 
   <!-- Asking to move -->
   <CC_Found_AskMoveLabel>{PAWN} asks to move</CC_Found_AskMoveLabel>

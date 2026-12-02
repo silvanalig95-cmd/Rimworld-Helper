@@ -60,6 +60,13 @@ namespace ColonyCouncil
 
         public void ExposeData()
         {
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // Nobody the game has let go (dead and gone) is saved by reference: it couldn't be found again on loading.
+                party.RemoveAll(p => p == null || p.Discarded);
+                sentAgainst.RemoveAll(p => p == null || p.Discarded);
+                keptAgainst.RemoveAll(p => p == null || p.Discarded);
+            }
             Scribe_Values.Look(ref id, "id");
             Scribe_Values.Look(ref from, "from", HomesMath.None);
             Scribe_Values.Look(ref fromName, "fromName");
@@ -151,7 +158,7 @@ namespace ColonyCouncil
             if (Scribe.mode == LoadSaveMode.Saving)
             {
                 foundings.RemoveAll(f => f == null);
-                asks.RemoveAll(a => a?.pawn == null || a.asked);
+                asks.RemoveAll(a => a?.pawn == null || a.pawn.Discarded || a.asked);
             }
             if (Scribe.mode != LoadSaveMode.Saving || foundings.Count > 0) Scribe_Collections.Look(ref foundings, "foundings", LookMode.Deep);
             if (Scribe.mode != LoadSaveMode.Saving || asks.Count > 0) Scribe_Collections.Look(ref asks, "foundingAsks", LookMode.Deep);

@@ -19,7 +19,23 @@ namespace ColonyCouncil
         /// <summary>Lines of each list in the pane at most (the rest as "and N more").</summary>
         private const int PaneLines = 8, GateLines = 4;
 
+        /// <summary>The pane as last worked out, and when (real time): the game asks for it every frame while the mailbag is selected.</summary>
+        private string pane;
+        private float paneAt = -10f;
+
         public override string GetInspectString()
+        {
+            float t = Time.realtimeSinceStartup;
+            if (pane == null || PostMath.PaneStale(paneAt, t))
+            {
+                pane = Pane();
+                paneAt = t;
+            }
+            return pane;
+        }
+
+        /// <summary>The pane: its letters, the mail coming, those waiting at the gate (half a second old at most).</summary>
+        private string Pane()
         {
             var parts = new List<string>();
             string b = base.GetInspectString();

@@ -310,6 +310,34 @@ namespace ColonyCouncil
                 by != null && by.Spawned ? new LookTargets(by) : LookTargets.Invalid, MessageTypeDefOf.NeutralEvent, Importance.Notable);
         }
 
+        // ---------------- A home given up ----------------
+
+        /// <summary>
+        /// The post's hour: letters waiting in the mailbag of a home that is no longer the colony's (given up, handed over, a
+        /// gravship's takeoff) go to the mailbag at the colony's seat, as its people move (review of the colonies, 2 December
+        /// 2026: nobody looked at a home the colony no longer had, and the letter waited there for good, holding its people's
+        /// one letter under way). Packed by a caravan's member, it stays packed and is on the road once the caravan is.
+        /// </summary>
+        public static void Hourly(int now)
+        {
+            var book = Book;
+            if (book == null || book.letters.Count == 0) return;
+            Map seat = null;
+            bool changed = false;
+            foreach (var l in book.letters)
+            {
+                if (l == null || l.stage != LetterStage.Outbox || !PostMath.Rehomed(l.map != null && Homes.IsHome(l.map))) continue;
+                seat ??= HappeningTracker.HomeMap() ?? Homes.Seat;
+                if (seat == null) return;
+                l.map = seat;
+                l.bringing = false;
+                if (!l.packed) l.packedBy = null;
+                l.stageTick = now;
+                changed = true;
+            }
+            if (changed) NotableBook.Changed();
+        }
+
         /// <summary>Taken out of the outbox again (the player's word, or the letter called off); one still in its writer's hand is kept by them.</summary>
         public static void TakeBack(NeighbourLetter l)
         {

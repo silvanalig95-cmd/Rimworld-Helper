@@ -129,7 +129,7 @@ namespace ColonyCouncil
         {
             var head = rec.people.leader;
             var n = TownLetters.HeadOf(rec);
-            var home = Homes.Seat;
+            var home = LetterHome(rec);
             var town = rec.Town;
             if (head == null || head.Dead || home == null || town == null) return;
             rec.lastLetter = now;
@@ -204,8 +204,9 @@ namespace ColonyCouncil
         // ================= Homecomings =================
 
         /// <summary>
-        /// Someone of the colony's own for a former colonist: their spouse or child among the colony's people (kin), else a
-        /// close friend; null for none. <paramref name="close"/>: the tie is kin.
+        /// Someone of the colony's own for a former colonist: their spouse, or a child of theirs they get on with, among the
+        /// colony's people (kin), else a close friend; null for none. <paramref name="close"/>: the tie is kin. Blood is one
+        /// part, never the whole (FoundingMath.OwnTie).
         /// </summary>
         public static Pawn KinInColony(Pawn p, out bool close)
         {
@@ -215,8 +216,9 @@ namespace ColonyCouncil
             foreach (var c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
             {
                 if (c?.relations == null || c == p || c.Dead || !c.RaceProps.Humanlike) continue;
-                // Their spouse, or their child (one whose parent they are).
-                if (p.relations.DirectRelationExists(PawnRelationDefOf.Spouse, c) || c.relations.DirectRelationExists(PawnRelationDefOf.Parent, p))
+                // Their spouse, or their child (one whose parent they are) they get on with.
+                bool spouse = p.relations.DirectRelationExists(PawnRelationDefOf.Spouse, c);
+                if ((spouse || c.relations.DirectRelationExists(PawnRelationDefOf.Parent, p)) && FoundingMath.OwnTie(spouse, p.relations.OpinionOf(c)))
                 {
                     close = true;
                     return c;
@@ -233,7 +235,7 @@ namespace ColonyCouncil
         /// </summary>
         internal static bool Homecomings(LedgerFormer rec, int now, bool force = false)
         {
-            if (!Tell.CanAsk && !force || Homes.Seat == null) return false;
+            if (!Tell.CanAsk && !force || HappeningTracker.HomeMap() == null) return false;
             bool hard = Struggling(rec);
             var head = rec.people.leader;
             Pawn best = null, bestKin = null;
@@ -260,8 +262,21 @@ namespace ColonyCouncil
             return true;
         }
 
-        /// <summary>The home they come back to: where the one they came home to lives, else the seat.</summary>
-        public static Map HomeFor(Pawn kin) => kin?.MapHeld != null && Homes.IsHome(kin.MapHeld) ? kin.MapHeld : Homes.Seat;
+        /// <summary>
+        /// The home they come back to: where the one they came home to lives, else the seat; on the ground, where someone can
+        /// walk in from the edge (a home in space is none: review of the colonies, 2 December 2026).
+        /// </summary>
+        public static Map HomeFor(Pawn kin) => kin?.MapHeld != null && Homes.IsHome(kin.MapHeld) && !MapFacts.InVacuum(kin.MapHeld) ? kin.MapHeld : HappeningTracker.HomeMap();
+
+        /// <summary>
+        /// The home a town's letters and invitations go to: the one those who went at the hand-over went to while it is the
+        /// colony's (they are who the town knew), else the seat; on the ground.
+        /// </summary>
+        public static Map LetterHome(LedgerFormer rec)
+        {
+            var went = rec != null ? Homes.MapOf(rec.wentTo) : null;
+            return went != null && !MapFacts.InVacuum(went) ? went : HappeningTracker.HomeMap();
+        }
 
         /// <summary>Why a homecoming can't be now (in words), or null: they are still the town's and free, and there is a home to come to.</summary>
         public static string HomecomingWhyNot(LedgerFormer rec, Pawn p, Pawn kin)
@@ -339,7 +354,7 @@ namespace ColonyCouncil
         {
             var day = FormerMath.DayComing(rec.founded, rec.handedAt, now, rec.lastInvite);
             if (day == TownDay.None) return;
-            var home = Homes.Seat;
+            var home = LetterHome(rec);
             if (home == null) return;
             if (!TownDayMission.Invite(rec, day, home)) return;
             rec.lastInvite = now;

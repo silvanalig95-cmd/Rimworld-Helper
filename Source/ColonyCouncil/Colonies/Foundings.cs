@@ -142,13 +142,14 @@ namespace ColonyCouncil
             {
                 if (o == p) continue;
                 bool goes = going != null && going.Contains(o);
-                if (Kin(p, o))
+                int opinion = p.relations?.OpinionOf(o) ?? 0;
+                // Their own: a partner, or a parent or child they get on with; one they don't is weighed by opinion as anyone is.
+                if (Kin(p, o) && FoundingMath.OwnTie(LovePartnerRelationUtility.LovePartnerRelationExists(p, o), opinion))
                 {
                     if (goes) t.kinGoing++;
                     else t.kinStaying++;
                     continue;
                 }
-                int opinion = p.relations?.OpinionOf(o) ?? 0;
                 if (opinion >= 40)
                 {
                     if (goes) t.friendsGoing++;
@@ -185,7 +186,7 @@ namespace ColonyCouncil
             return a.relations.DirectRelationExists(PawnRelationDefOf.Parent, b) || b.relations != null && b.relations.DirectRelationExists(PawnRelationDefOf.Parent, a);
         }
 
-        /// <summary>A close bond (decision 2A's "parted"): a partner, a parent or child, a sibling, or a close friend (the hand-over's farewells and moods too).</summary>
+        /// <summary>A close bond (decision 2A's "parted"): a partner, a parent, child or sibling they get on with, or a close friend (the hand-over's farewells and moods too).</summary>
         public static bool IsClose(Pawn a, Pawn b) => Close(a, b);
 
         private static bool Close(Pawn a, Pawn b)
@@ -617,7 +618,9 @@ namespace ColonyCouncil
                 h?.foundings.Remove(plan);
                 return;
             }
-            if (plan.newcomers && !plan.newcomersChosen && !plan.newcomersAsked && NewcomersOn)
+            // A new colony in space (a gravship's landing in orbit): nobody can walk in from its edge, so no newcomers are called.
+            bool walkIn = FoundingMath.NewcomersWalkIn(MapFacts.InVacuum(map));
+            if (plan.newcomers && !plan.newcomersChosen && !plan.newcomersAsked && NewcomersOn && walkIn)
             {
                 plan.newcomersAsked = true;
                 FoundingLetters.AskNewcomers(plan, map);
@@ -627,13 +630,14 @@ namespace ColonyCouncil
             if (plan.scenarioPeople.Count > 0) ScenarioStarts.SetUpWhenHere(plan, map);
             // Handed over in the same act (HandOver): the hand-over makes the town once those who go have left (Colonies/HandOvers.cs).
             if (!plan.keepOld && !plan.abandoned && !plan.handOver) AbandonWhenLeft(plan);
-            bool newcomersDone = !plan.newcomers || plan.newcomersChosen || !NewcomersOn || Now - plan.founded > 10 * GenDate.TicksPerDay;
+            bool newcomersDone = !plan.newcomers || plan.newcomersChosen || !NewcomersOn || !walkIn || Now - plan.founded > 10 * GenDate.TicksPerDay;
             if (plan.newcomers && !plan.newcomersChosen && newcomersDone)
             {
-                // The call was never answered: let go, and said.
+                // The call was never answered (or could never be, in space): let go, and said.
                 plan.newcomers = false;
                 FoundingLetters.RemoveNewcomerLetters(plan);
-                Tell.Minor(NewsKind.Colony, Importance.Notable, map, "CC_Found_NewcomersLapsed".Translate(Homes.Name(map).Named("PLACE")).Resolve(), new LookTargets(map.Parent));
+                Tell.Minor(NewsKind.Colony, Importance.Notable, map, (walkIn ? "CC_Found_NewcomersLapsed" : "CC_Found_NewcomersVacuum").Translate(Homes.Name(map).Named("PLACE")).Resolve(),
+                    new LookTargets(map.Parent));
             }
             if (plan.firstNight && (plan.keepOld || plan.abandoned || plan.handOver && HandOvers.OfFounding(plan.id) == null) && newcomersDone && plan.scenarioPeople.Count == 0)
                 h?.foundings.Remove(plan);
@@ -655,7 +659,8 @@ namespace ColonyCouncil
                 .ThenByDescending(p => p.ageTracker.AgeBiologicalYearsFloat).FirstOrDefault() ?? founders[0];
             string cause = "CC_Found_FirstNightCause".Translate(Homes.Name(map).Named("PLACE")).Resolve();
             var tracker = PlayOutTracker.Instance;
-            if (PlayOuts.On && tracker != null)
+            // A fire laid out in the open: never on a home in space, where the open is vacuum (the words and the mood alone there).
+            if (PlayOuts.On && tracker != null && !MapFacts.InVacuum(map))
             {
                 try
                 {
@@ -798,6 +803,21 @@ namespace ColonyCouncil
         {
             if (plan == null || pawns == null || pawns.Count == 0) return;
             var h = Homes.Instance;
+            var map = Homes.MapOf(plan.home);
+            var tile = plan.Tile;
+            // Where they are to come, looked at before anything is paid (review of the colonies, 2 December 2026: the passage
+            // was paid first, and a place taken since kept the silver and lost the newcomers chosen).
+            string no = map != null
+                ? FoundingMath.NewcomersWalkIn(MapFacts.InVacuum(map)) ? null : "CC_Found_NewcomersVacuum".Translate(Homes.Name(map).Named("PLACE")).Resolve()
+                : TileWhyNot(tile) ?? (Find.WorldObjects.AnySettlementBaseAt(tile) ? "CC_Found_No_Tile".Translate().ToString() : null);
+            if (no != null)
+            {
+                // direct: the answer to the player's own click in the newcomers' window.
+                Messages.Message(no, MessageTypeDefOf.RejectInput, false);
+                // Newcomers alone with nowhere to found: nothing comes of it, and other foundings are free again.
+                if (map == null && plan.means == FoundingMeans.Newcomers && plan.stage == FoundingStage.Going) CallOff(plan);
+                return;
+            }
             if (price > 0)
             {
                 var payFrom = Homes.MapOf(plan.from) ?? Homes.Seat;
@@ -806,19 +826,12 @@ namespace ColonyCouncil
             }
             plan.newcomersChosen = true;
             FoundingLetters.RemoveNewcomerLetters(plan);
-            var map = Homes.MapOf(plan.home);
             if (map != null)
             {
                 Arrive(map, pawns, possessions, plan, price, kit);
                 return;
             }
             // Nobody went from the colony: the settlement and its map made the game's way, then they walk in.
-            var tile = plan.Tile;
-            if (TileWhyNot(tile) != null || Find.WorldObjects.AnySettlementBaseAt(tile))
-            {
-                Messages.Message(TileWhyNot(tile) ?? "CC_Found_No_Tile".Translate().ToString(), MessageTypeDefOf.RejectInput, false);
-                return;
-            }
             var settlement = SettleUtility.AddNewHome(tile, Faction.OfPlayer);
             LongEventHandler.QueueLongEvent(() => GetOrGenerateMapUtility.GetOrGenerateMap(tile, Find.World.info.initialMapSize, null), "GeneratingMap", true,
                 GameAndMapInitExceptionHandlers.ErrorWhileGeneratingMap);

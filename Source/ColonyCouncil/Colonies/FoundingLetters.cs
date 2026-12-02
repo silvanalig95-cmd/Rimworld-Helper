@@ -132,7 +132,8 @@ namespace ColonyCouncil
                                 var map = plan != null ? Homes.MapOf(plan.home) : null;
                                 if (map == null) return;
                                 Current.Game.CurrentMap = map;
-                                Find.WindowStack.Add(new Dialog_FormCaravan(map));
+                                // The game's window, those who go (and the prisoners and slaves taken along) already chosen in it.
+                                HandOvers.FormCaravan(map, HandOvers.TakenAlong(plan, map));
                             },
                             resolveTree = true
                         };
@@ -233,6 +234,12 @@ namespace ColonyCouncil
         public override void ExposeData()
         {
             base.ExposeData();
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // Nobody the game has let go is saved by reference: it couldn't be found again on loading.
+                if (pawn != null && pawn.Discarded) pawn = null;
+                if (kin != null && kin.Discarded) kin = null;
+            }
             Scribe_Values.Look(ref ask, "ask");
             Scribe_Values.Look(ref founding, "founding", -1);
             Scribe_Values.Look(ref handOver, "handOver", -1);
@@ -313,6 +320,9 @@ namespace ColonyCouncil
         {
             string text = (to != null ? "CC_HandOver_CaravanTextHome" : "CC_HandOver_CaravanText").Translate(Foundings.Names(going).Named("NAMES"), (plan.homeName ?? "?").Named("HOME"),
                 (to != null ? Homes.Name(to) : "").Named("PLACE"), (plan.peopleName ?? "?").Named("PEOPLE")).Resolve();
+            // The prisoners and slaves the player chose to take along: named, and chosen in the caravan's window with them.
+            var held = plan.captives == CaptiveFate.Go ? HandOvers.Captives(home) : new List<Pawn>();
+            if (held.Count > 0) text += "\n\n" + "CC_HandOver_CaravanCaptives".Translate(Foundings.Names(held).Named("CAPTIVES")).Resolve();
             var l = Make("CC_HandOver_CaravanLabel".Translate((plan.homeName ?? "?").Named("HOME")).Resolve(), text, new LookTargets(going.Where(p => p.Spawned)));
             if (l == null) return;
             l.ask = ChoiceLetter_Founding.HandOverCaravan;

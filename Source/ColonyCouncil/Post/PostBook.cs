@@ -35,6 +35,10 @@ namespace ColonyCouncil
             {
                 if (carrier != null && (carrier.Discarded || carrier.Dead)) carrier = null;
                 if (chroniclePawn != null && chroniclePawn.Discarded) chroniclePawn = null;
+                // A home or a people the game no longer has is never saved by reference (it couldn't be found on loading):
+                // the mail for a home gone opens at the seat within the hour (MailIn.Hourly), as it would have.
+                if (map != null && !Find.Maps.Contains(map)) map = null;
+                if (from != null && !PostBook.FactionKept(from)) from = null;
             }
             Scribe_Values.Look(ref id, "id");
             Scribe_References.Look(ref map, "map");
@@ -71,6 +75,7 @@ namespace ColonyCouncil
 
         public void ExposeData()
         {
+            if (Scribe.mode == LoadSaveMode.Saving && people != null && !PostBook.FactionKept(people)) people = null;
             Scribe_References.Look(ref map, "map");
             Scribe_Values.Look(ref next, "next", -1);
             Scribe_Values.Look(ref last, "last", -1);
@@ -112,6 +117,13 @@ namespace ColonyCouncil
 
         public void ExposeData()
         {
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // The beast lost on the road, or a home the game no longer has: not saved by reference (the rider makes for
+                // another home of the colony's: OwnRiders, the road home).
+                if (mount != null && mount.Discarded) mount = null;
+                if (home != null && !Find.Maps.Contains(home)) home = null;
+            }
             Scribe_Values.Look(ref letterId, "letterId");
             Scribe_References.Look(ref rider, "rider", true);
             Scribe_References.Look(ref mount, "mount", true);
@@ -193,6 +205,9 @@ namespace ColonyCouncil
         }
 
         public PostItem Item(int id) => incoming.FirstOrDefault(i => i.id == id);
+
+        /// <summary>A people the game still has (one let go, a temporary people gone, can't be found again on loading).</summary>
+        internal static bool FactionKept(Faction f) => f != null && Find.FactionManager != null && Find.FactionManager.AllFactionsListForReading.Contains(f);
 
         public OwnRide RideOf(Pawn p) => p == null ? null : rides.FirstOrDefault(r => r.rider == p);
 

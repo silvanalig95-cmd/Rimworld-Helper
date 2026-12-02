@@ -462,6 +462,7 @@ namespace ColonyCouncil
                 MailIn.Hourly(now);
                 PostRider.Hourly(now);
                 OwnRiders.Hourly(now);
+                Outbox.Hourly(now);
             });
             // Dealings with whole peoples and towns, pen friends, the world's letters (Dealings/).
             Safe("dealings", () => Dealings.Hourly(now));

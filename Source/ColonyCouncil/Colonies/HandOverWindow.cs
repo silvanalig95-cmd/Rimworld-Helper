@@ -37,6 +37,9 @@ namespace ColonyCouncil
         private float listH = 400f, rightH = 900f;
         private readonly WorldAge age;
 
+        /// <summary>The captives' fate as it stands: taken along only while those who go form their own caravan.</summary>
+        private CaptiveFate Captives => HandOverMath.CaptivesFate(captives, where == HandOverWhere.Caravan, founding != null);
+
         public override Vector2 InitialSize => new Vector2(Mathf.Min(1040f, UI.screenWidth - 40f), Mathf.Min(800f, UI.screenHeight - 40f));
 
         protected override string FrameTitle => "CC_HandOver_Title".Translate(Homes.Name(home).Named("HOME")).Resolve();
@@ -325,11 +328,15 @@ namespace ColonyCouncil
             {
                 y += 4f;
                 y += UiKit.Paragraph(4f, y, w - 8f, "CC_HandOver_CaptivesHead".Translate(captives.Named("COUNT")).Resolve(), Color.white) + 2f;
+                // Taken along only in a caravan the player forms: the journey planner and a founding party take nobody held.
+                bool along = HandOverMath.CaptivesMayGo(where == HandOverWhere.Caravan, founding != null);
                 foreach (CaptiveFate c in Enum.GetValues(typeof(CaptiveFate)))
                 {
-                    if (Widgets.RadioButtonLabeled(new Rect(4f, y, w - 8f, 24f), ("CC_HandOver_Captives_" + c).Translate(), this.captives == c)) this.captives = c;
+                    if (c == CaptiveFate.Go && !along) continue;
+                    if (Widgets.RadioButtonLabeled(new Rect(4f, y, w - 8f, 24f), ("CC_HandOver_Captives_" + c).Translate(), Captives == c)) this.captives = c;
                     y += 26f;
                 }
+                if (!along) y += UiKit.Paragraph(4f, y, w - 8f, "CC_HandOver_CaptivesOnlyCaravan".Translate().Resolve(), UiKit.Faint, GameFont.Tiny) + 2f;
             }
             return y + 8f;
         }
@@ -400,7 +407,7 @@ namespace ColonyCouncil
             var plan = new HandOverPlan
             {
                 home = Homes.KeyOf(home), homeName = Homes.Name(home), age = age, peopleName = peopleName.Trim(), terms = terms, head = Head, second = Second,
-                going = goers, staying = stayers, where = where, toHome = where == HandOverWhere.Home ? toHome : HomesMath.None, captives = captives,
+                going = goers, staying = stayers, where = where, toHome = where == HandOverWhere.Home ? toHome : HomesMath.None, captives = Captives,
                 sentAgainst = rows.Where(r => r.grown && r.cant == null && going.Contains(r.pawn) && FoundingMath.AgainstWish(r.wish, true)).Select(r => r.pawn).ToList(),
                 keptAgainst = rows.Where(r => r.grown && r.cant == null && !going.Contains(r.pawn) && FoundingMath.AgainstWish(r.wish, false)).Select(r => r.pawn).ToList()
             };
