@@ -1069,6 +1069,25 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Under way (2 December 2026, the player's request): camps and other people on the map deciding for themselves.**
+  The player: "I want you to think of how the camps, and I guess also potentially other NPCs, where it applies, interact
+  and act. I feel like with the camps, I just had the mourners now joining, but I feel like it's been that also with
+  others, that they often take the same action all together, right? So first they come all together on the map, then at
+  the same time they start setting up camp, then at the same time they start doing some work, I guess. I mean, this is
+  great, but also I think every pawn should ultimately decide individually what to do when it's the right time to do
+  it. I mean, it makes sense that many or most of them set up camp at first, but maybe later one pawn wants to work and
+  one pawn will eat something, kind of that each pawn individually makes decisions that make sense. And if it's a group
+  decision still, that also makes sense, but it shouldn't always be a group decision by default. And pawns should also
+  be, so to say, doing something for as long as they're staying, whatever makes sense for the situation. Not that they
+  have like a script of coming in, doing a certain thing, maybe doing some work, and then eventually just hanging
+  around because they have done whatever they are scripted to do." What the lead found: a camper's choice
+  (`Camps/CampWork.cs` `JobFor`) runs on one clock for all (`CampDayMath.HourOf`: work 7 to 17, supper 17 to 19, the
+  evening fire), and when the day's chores run out it returns nothing and the duty's wander near the fire takes over.
+- **Under way (2 December 2026, the player's request): what other people are doing, shown when selected.** The player:
+  "In general, I really would like for each NPC, it's not my pawn, to, whenever possible, also see in the bottom left
+  when I select them kind of what action they are doing. I feel like for a lot of stuff, this is not shown, and I'm
+  interested to see what a pawn is actually doing. Same as I do, you know, for my own colonists, right? I don't know
+  why this information is hidden for NPCs."
 - **Done (2 December 2026, 0.395.0): the casting review, second part**, in a worktree, merged; `docs/review-casting.md`
   "# Second part". Fixed: `PlayCarry.Have` (about 65 readers) and `VarietyUtil.InStores` (about 45) now subtract
   `PlayCarry.Promised` once per check, so the events' own prices, loans, sales, offerings, ransoms and deals no longer
