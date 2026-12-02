@@ -203,7 +203,8 @@ public static class QWSweepTests
             {
                 if (!generic.IsMatch(lines[i]) || lines[i].Contains("static void Glow")) continue;
                 string near = string.Join("\n", lines.Skip(Math.Max(0, i - 3)).Take(Math.Min(4, i + 1)));
-                if (Kept.Contains(lines[i].Trim()) || Regex.IsMatch(near, @"!QW(Sweep|SweepCreatures|Land)\.")) continue;
+                // Quiet Wonders tried first: through the sweep's, the land's or another part's helper, or the shared one with its count.
+                if (Kept.Contains(lines[i].Trim()) || Regex.IsMatch(near, @"!QW\w*\.|QuietWondersFx\.(Show|ShowWith|Scatter|ScatterAny|Domain)\(")) continue;
                 left.Add(Path.GetRelativePath(src, f).Replace('\\', '/') + ":" + (i + 1));
             }
         }
