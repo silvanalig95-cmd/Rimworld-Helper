@@ -12414,7 +12414,8 @@ twice breaks. Each part has a rate on How much happens (`packAlphas`, `beastNeme
   owned) leaves any mental state and runs for the nearest edge (its own `LordJob_ExitMapNear`, jogging); off the map it
   is kept in the world (`ForcefullyKeptPawns`) and comes back 6 to 16 days later at 100% (`ReturnDays`), twice at most
   (`MayReturn`), once healed to 60% and when the map has no threat on and none came in the last half day, at an entry cell; one time in three
-  (`ForBlood`) it starts the game's own `Manhunter` state there, with a letter (`CC_BeastNem_Blood`); the nemeses tell
+  at the hurts' scale of 1 (`ForBlood(roll, Harm.Scale)`: the everyday hurts' setting and the storyteller's lean, never with
+  them off) it starts the game's own `Manhunter` state there, with a letter (`CC_BeastNem_Blood`); the nemeses tell
   the rest (`Returned`). Nemeses.cs names one that ran off unannounced as got away (`BeastNemeses.Fled`) instead of
   forgetting it, and never names a beast lying downed (`!x.Downed`). The hour (`Named`): a beast nemesis newly named
   (up, or away) that killed or maimed (`Grave`) gets `Rimfolk_BeastScars` (a mark, no stats), and three times in five
@@ -12444,7 +12445,10 @@ twice breaks. Each part has a rate on How much happens (`packAlphas`, `beastNeme
   on it (`GenStep_LegendGround`, linked to the site part: a standable open cell near the middle, unfogged). `Hourly`:
   dead by a colonist's hand, "slain" ({B} the slayer, {ITEM} the trophy's words); dead otherwise, "fell"; the colony's
   (tamed, or caught), "befriended" ({B} its master); lost or someone else's, "gone"; back in the world with no ground and
-  up again (the caravan left it there), its ground made again near the last, with a message. Time runs out: "moved".
+  up again (the caravan left it there), its ground made again near the last, with a message. Time runs out: "moved";
+  held a day at a time while a caravan of the colony is on the road to its ground or on it, or the beast is out on its
+  map (`Hold`, `BeastsMath.LegendHeld`, ten days at most); moving on with the caravan there, it walks off that map
+  (`WalksOff`).
   `Ended`: `BeastBook.legendEnded`, the site removed unless it has a map, for "slain" the trophy beside the body (its
   butcher products, horns or tusks, else a quarter of its leather, 10 to 60) and the name
   `Rimfolk_Epithet_GiantSlayer`, for "befriended" `Rimfolk_Epithet_BeastSpeaker`; journal lines. The "slain" ending
@@ -12466,8 +12470,9 @@ twice breaks. Each part has a rate on How much happens (`packAlphas`, `beastNeme
   of the hurt one, a projectile's launcher, or the fire), told at once (`Tell.Message`, threat). For 1.2 hours
   (`StampedeHours`) each runner of 1.2 body or more knocks down someone smaller than half again its size whose cell lies
   within 1.3 of its way since the last look (`SegmentDistSq`; once a stampede for each, three at most): only with
-  everyday hurts on, `Harm.May` and `Harm.Chance(TrampleChance)`, a blunt blow (`TrampleDamage`, 6 to 16 by its size)
-  from the runner, `Harm.Note`, and for one of the colony or its guests a message; and plants of growing zones on its
+  everyday hurts on, `Harm.May` and `Harm.Chance(TrampleChance)`, a bruise by the hurts' own wound (`Harm.Injure` within
+  `TrampleRange`, 6 to 16 by its size, on an arm, a leg or the torso, never the head or the neck, named for the runner,
+  noted for the cap and the budget), a moment's stun (`KnockedDownTicks`), and for one of the colony or its guests a message; and plants of growing zones on its
   way, a fifth of them, twelve at most (`Plant.Destroy`), told in the news once it is over. A herd of six or more in
   view and no threat on (once a herd, looked at hourly): up to three of the colony within 32 cells with sight of it and
   at ease (no job, wandering, waiting, at leisure, hauling or cleaning, not ordered, in no group) take
@@ -18823,13 +18828,17 @@ passes to anyone, and nothing reads a family.
   tended, or a passion, 8 and 150); two years devoted to a god, or as the priest. Each but the first needs a year with the
   colony besides (or a vow kept to the end, or a god's presence on the land). Never a scoffer, one who held the Hunger
   first, a child, a slave, a guest. Their god is the one they held first, else the one their deed speaks of. The death
-  waits for the council's card at most twelve days (`SaintsMath.CandidateDays`).
+  waits for the council's card at most twelve days (`SaintsMath.CandidateDays`). One brought back to life (a serum, a
+  spell, the void's own) is let go, never asked about or named, and a saint brought back has no day of their death kept
+  while they live (`Saints.LivesAgain`; the review of 2 December 2026, `docs/review-saints-powers-beasts.md`).
 - **The council's card** (`Rimfolk_Dlm_Saint`, `DilemmaWorker_Saint`, asked in its moment, `timely`, 30 days apart): the
   priest (else the most devout who holds the fallen one's god) asks the council to name them "a saint of Hollin" (by age:
   "an Ancestor who walks with Hollin"; "a saint" where the colony doesn't know the god). Named (`DilemmaEffect_NameSaint`,
   `Saints.Name`): the one who asked says the words at the grave that evening and those who come listen
   (`DilemmaEffect_SaintWords`, a play-out at the grave, else the god's place); the colony's people, never its scoffers and
-  never more for kin, "one of ours named a saint" +3 for five days; a relic of theirs set by the grave; the colony's book
+  never more for kin, "one of ours named a saint" +3 for five days; a relic of theirs set by the grave (else by the one
+  who asked, else the priest or someone of the colony at home: `Saints.SetsAside`; with Quiet Wonders memory lights rise
+  off it as it is laid); the colony's book
   under their god by those who saw it (`Worship.Booked`); a line in the asker's journal. Honoured without it: a few words
   at the grave. Let rest (the default): the asker trusts the council a little less.
 - **Their places** (`Gods/Saints/SaintsPlaces.cs`), each a lesser shrine: a colony saint's grave; a statue raised to a
@@ -18843,14 +18852,17 @@ passes to anyone, and nothing reads a family.
   (`PrayChance`, about once in two days at a home with one place) a devotee (one who holds the saint's god, the devout of
   the saint's faith, the priest) walks to one in their free time, faces it, says one sentence (`Rimfolk_Pool_Saint_Prayer`)
   and holds the saint's god a little more (a prayer at its place); +2 for a day, +3 before a relic where their faith keeps
-  relics (Ideology's relic precept). The inspect line says whose it is, and "of Hollin" only where the colony knows it.
+  relics (Ideology's relic precept). At a healer saint's place the sick and the hurt who are up and about come too,
+  devoted or not, and pray for their mending (`SaintsPlaces.SickComes`, `[healing]` lines); it heals nobody. The inspect line says whose it is, and "of Hollin" only where the colony knows it.
 - **Their day** (`SaintsMath.FeastDue`, `SaintsPlaces.Keep`): each year, from the year after they were named, on the day
   they died, in the evening, the devoted gather at the grave (else the statue, else the god's place) for an hour's words led
   by the priest or the most devoted, the keeper's sermon on the saint (`Rimfolk_Pool_Saint_Feast`); +3 for those who came,
-  belief as at a festival. With answers not played out on the map, they keep it quietly where they are.
+  belief as at a festival. With Quiet Wonders, memory lights rise off the grave as the day comes. With answers not played out on the map, they keep it quietly where they are.
 - **What a saint gives their god** (`Saints.Lean`, from round 3's `PawnGods.Sketch`): a faith's saints lean its believers
   toward each saint's god a little more (`SaintsMath.WithSaints`, +0.35 of the strongest lean, never past it); its damned
-  leave each believer uneasy about the god each is tied to, once (`SaintsMath.DamnedDread` 20, with its line of why).
+  leave each believer uneasy about the god each is tied to, once (`SaintsMath.DamnedDread` 20, with its line of why): the
+  dead's and the long gone's let go each day, and past the cap of two hundred nobody new is added, so nobody takes them to
+  heart again (`MayFear`).
 - **The book** (`Saints.BookLines`, `GodLorePage.SaintsPart`): "Of its saints", in the keeper's hand, under the chapter the
   colony keeps the god under: its own ("Saint Mira, who cared for the sick for years, named by the council on 5th of Aprimay,
   5502. Her day is kept each year on the day she died."), its faiths' ("The faith of the Way of Ash holds Saint Aranea among

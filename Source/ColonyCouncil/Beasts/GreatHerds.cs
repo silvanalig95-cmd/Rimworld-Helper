@@ -19,8 +19,8 @@ namespace ColonyCouncil
     /// biggest, or let them cross), asked when it can be. Every herd crossing a home's land (the game's own migration too,
     /// four head or more) can be spooked into a stampede by what really happens near it: one of it hurt (a shot, an arrow,
     /// a bite), a shot flying past, a fire close by. The herd then sprints for the edge away from it, and for the first
-    /// hour a big runner (a muffalo's size or more) can knock down someone smaller in its way (a blunt blow, by the
-    /// everyday hurts' scale and their shared cap, three in a stampede at most) and flatten a few plants of the fields
+    /// hour a big runner (a muffalo's size or more) can knock down someone smaller in its way (a bruise, the everyday hurts'
+    /// own wound, by their scale and their shared cap, three in a stampede at most) and flatten a few plants of the fields
     /// it runs through; each is shown where it happens. While a herd of six or more passes, up to three of the colony in
     /// sight of it and at nothing pressing stop to watch it go by. The herds on the map are read each time, nothing saved.
     /// </summary>
@@ -374,6 +374,8 @@ namespace ColonyCouncil
         {
             bool live = now - w.stampedeAt <= BeastsMath.StampedeHours * BeastsMath.HourTicks;
             float reach = BeastsMath.TrampleReach * BeastsMath.TrampleReach;
+            // Who is on the map, read once a look (not once a runner).
+            List<Pawn> about = null;
             foreach (var r in herd)
             {
                 var b = r.Position;
@@ -391,9 +393,10 @@ namespace ColonyCouncil
                         w.crops++;
                     }
                 if (!Harm.On || w.trampled >= BeastsMath.MaxTrampled) continue;
-                foreach (var p in map.mapPawns.AllPawnsSpawned.ToList())
+                about ??= map.mapPawns.AllPawnsSpawned.ToList();
+                foreach (var p in about)
                 {
-                    if (p == null || p == r || p.Dead || p.Downed || herd.Contains(p) || w.passed.Contains(p) || p.Flying) continue;
+                    if (p == null || p == r || !p.Spawned || p.Dead || p.Downed || herd.Contains(p) || w.passed.Contains(p) || p.Flying) continue;
                     if (!BeastsMath.CanTrample(r.BodySize, p.BodySize)) continue;
                     if (BeastsMath.SegmentDistSq(a.x, a.z, b.x, b.z, p.Position.x, p.Position.z) > reach) continue;
                     // Once a stampede: it went past them, knocking them down or not.
@@ -410,14 +413,19 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>A runner knocks someone down: a blunt blow from it, shown over them, and for one of the colony told at once.</summary>
+        /// <summary>
+        /// A runner knocks someone down: a bruise from it by the everyday hurts' own wound (Harm.Injure: an arm, a leg or the
+        /// torso, never the head, the neck or a vital part, never more than the part has left, the tough taking half; it had
+        /// been the game's raw blow, which could land on the head), they go down for a moment (the game's stun, shown over
+        /// them), and for one of the colony it is told at once.
+        /// </summary>
         private static void Knock(Pawn r, Pawn p, Map map, HerdWatch w)
         {
             try
             {
-                float dmg = BeastsMath.TrampleDamage(r.BodySize, Rand.Value);
-                p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, dmg, 0f, (p.Position - r.Position).AngleFlat, r));
-                Harm.Note(p, HarmKinds.Stampede);
+                var (low, high) = BeastsMath.TrampleRange(r.BodySize);
+                if (Harm.Injure(p, HurtKind.Bruise, HurtWhere.Any, low, high, HarmKinds.Stampede, HurtClass.Injury, r) == null) return;
+                if (p.Spawned) p.stances?.stunner?.StunFor(BeastsMath.KnockedDownTicks, r, false);
                 w.trampled++;
                 if (p.Faction == Faction.OfPlayer || p.HostFaction == Faction.OfPlayer)
                     Tell.Message(NewsKind.Land, Importance.Important, map, "CC_Herd_Trampled".Translate(p.Named("PAWN"), r.KindLabel.Named("ONE")).Resolve(), new LookTargets(p),

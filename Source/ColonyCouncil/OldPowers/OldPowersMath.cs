@@ -52,6 +52,13 @@ namespace ColonyCouncil
         /// <summary>Its short name ("seer", "oneway"), for the memory of the last ones and the lines' tags.</summary>
         public static string Name(OldPower e) => e.ToString().ToLowerInvariant();
 
+        /// <summary>
+        /// A happening that is one of the gods' own doings (a god going by in the night, its own signs and its own presence):
+        /// its chance takes that god's will (GodWill.Chance), as every one of the gods' doings does. The rest are the old
+        /// powers', no god's.
+        /// </summary>
+        public static bool GodsOwn(OldPower e) => e == OldPower.GodPasses;
+
         // ================= The pace =================
 
         /// <summary>None within this many days of another, at any lever: fewer, and stranger.</summary>

@@ -190,6 +190,10 @@
         <li>[place:grave] I brought nothing but myself today, {SAINT}, I hope that's enough.</li>
         <li>[place:statue] It doesn't look much like you, {SAINT}, but it's the thought that counts.</li>
         <li>[place:relic] I'll keep this safe for you, {SAINT}, I promise.</li>
+        <li>[healing] {SAINT}, you patched up half of us in your time, so keep an eye on me now.</li>
+        <li>[healing] I'm not well, {SAINT}, and you always knew what to do about that.</li>
+        <li>[olde,healing] {SAINT}, thou that didst tend the sick, look upon me now, for I am not well.</li>
+        <li>[olde,healing] {SAINT}, thou knewest the mending of wounds, so remember me in mine.</li>
         <li>[tribal] Ancestor, walk beside us when we go out past the fires.</li>
         <li>[spacer] {SAINT}, if any part of you is out there, we're still listening.</li>
         <li>[olde] {SAINT}, thou knewest this place, so watch over it for us.</li>

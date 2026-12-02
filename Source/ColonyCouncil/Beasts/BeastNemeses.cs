@@ -20,6 +20,8 @@ namespace ColonyCouncil
 
         public void ExposeData()
         {
+            // A beast the world let go since the last look (the day's pass lets its flight go): a reference to it would not load.
+            if (Scribe.mode == LoadSaveMode.Saving && beast != null && beast.Discarded) beast = null;
             Scribe_References.Look(ref beast, "beast");
             Scribe_Values.Look(ref home, "home", HomesMath.None);
             Scribe_Values.Look(ref fledTick, "fledTick", -1);
@@ -44,6 +46,7 @@ namespace ColonyCouncil
         public void ExposeData()
         {
             if (Scribe.mode == LoadSaveMode.Saving && beast != null && beast.Discarded) beast = null;
+            if (Scribe.mode == LoadSaveMode.Saving && sworn != null && sworn.Discarded) sworn = null;
             Scribe_References.Look(ref sworn, "sworn");
             Scribe_References.Look(ref beast, "beast");
             Scribe_Values.Look(ref beastName, "beastName");
@@ -254,7 +257,8 @@ namespace ColonyCouncil
             }
             f.returns++;
             f.state = "back";
-            if (!BeastsMath.ForBlood(Rand.Value)) return;
+            // For blood only as the hurts from everyday life allow (their setting and the storyteller's lean; never at 0%).
+            if (!BeastsMath.ForBlood(Rand.Value, Harm.On ? Harm.Scale : 0f)) return;
             bool mad = x.mindState?.mentalStateHandler != null && x.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter, null, true, false, false, null, false, false, false);
             if (!mad) return;
             string text = "CC_BeastNem_Blood".Translate(x.Named("X"), (n.victimName ?? "?").Named("VICTIM"), n.DeedText.Named("DEED")).Resolve();

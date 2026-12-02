@@ -101,6 +101,13 @@ namespace ColonyCouncil
         /// <summary>It came back for blood (a roll of 0 to 1 under the share).</summary>
         public static bool ForBlood(float roll) => roll < BloodChance;
 
+        /// <summary>
+        /// It came back for blood, as the hurts from everyday life allow: the share times their scale (their setting and the
+        /// storyteller's lean, Harm.Scale), never above certain, never with them off. It is the game's own manhunting, shown
+        /// with a letter, and counted beside the shared budget in the balance model (Tools/Balance/BeastSim.cs).
+        /// </summary>
+        public static bool ForBlood(float roll, float hurtsScale) => !float.IsNaN(hurtsScale) && hurtsScale > 0f && roll < Clamp01(BloodChance * hurtsScale);
+
         /// <summary>What it did that leaves it scarred and someone sworn against it: a death or a maiming (a colonist only knocked down leaves neither).</summary>
         public static bool Grave(string deed) => deed == "killed" || deed == "maimed";
 
@@ -134,6 +141,12 @@ namespace ColonyCouncil
 
         /// <summary>The bigger the likelier; a legendary Pokémon as likely as a beast of two and a half.</summary>
         public static float LegendWeight(float bodySize, bool pokemon) => pokemon ? 6.25f : bodySize * bodySize;
+
+        /// <summary>Days at most its end waits while the colony is out to meet it (a caravan on the road to its ground, or there).</summary>
+        public const int LegendHoldDays = 10;
+
+        /// <summary>Its end waits another day: the colony is out to meet it, and it hasn't waited its most yet.</summary>
+        public static bool LegendHeld(bool met, int heldDays) => met && heldDays >= 0 && heldDays < LegendHoldDays;
 
         /// <summary>A new legend may come: the setting on, the world's 40th day reached, the wait since the last one over.</summary>
         public static bool LegendDue(float setting, int now, int lastEnded) =>
@@ -194,6 +207,12 @@ namespace ColonyCouncil
 
         /// <summary>The blow, blunt: 6 to 16 by the runner's size, give or take a quarter.</summary>
         public static float TrampleDamage(float runner, float roll) => Clamp(4f + 3f * runner, 6f, 16f) * (0.75f + 0.5f * Clamp01(roll));
+
+        /// <summary>The blow's range for the everyday hurts' wound (Harm.Injure rolls within it): the size's least and most.</summary>
+        public static (float low, float high) TrampleRange(float runner) => (TrampleDamage(runner, 0f), TrampleDamage(runner, 1f));
+
+        /// <summary>How long someone knocked down by a runner stays down (ticks: about a second and a half).</summary>
+        public const int KnockedDownTicks = 90;
 
         /// <summary>Someone bigger than half again the runner is not knocked down by it.</summary>
         public static bool CanTrample(float runner, float victim) => runner >= TrampleMinBody && victim < runner * 1.5f;

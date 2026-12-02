@@ -54,6 +54,12 @@ namespace ColonyCouncil
             var c = Saints.Waiting(map, false);
             var g = c == null ? null : Gods.ById(c.god);
             if (c == null) return false;
+            // Brought back since they fell: the council isn't asked to name someone living a saint.
+            if (Saints.LivesAgain(c.pawnId))
+            {
+                Saints.Waiting(map, true);
+                return false;
+            }
             var a = GodSpeaker.Of(map, def.roleA, g) ?? GodSpeaker.Of(map, def.roleA);
             if (a == null) return false;
             Saints.Waiting(map, true);

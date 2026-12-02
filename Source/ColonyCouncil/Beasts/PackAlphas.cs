@@ -44,6 +44,9 @@ namespace ColonyCouncil
             {
                 pack?.RemoveAll(p => p == null || p.Discarded);
                 if (walking != null && walking.Discarded) walking = null;
+                // An ended story's alpha the world has let go (its body butchered or rotted away): a reference to it would not
+                // load. The story keeps its name and kind for the words.
+                if (alpha != null && alpha.Discarded) alpha = null;
             }
             Scribe_References.Look(ref alpha, "alpha");
             Scribe_Values.Look(ref name, "name");

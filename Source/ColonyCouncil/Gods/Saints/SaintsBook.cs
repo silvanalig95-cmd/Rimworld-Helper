@@ -202,7 +202,9 @@ namespace ColonyCouncil
                 var old = seen.FirstOrDefault(s => s.gone >= 0) ?? seen[0];
                 seen.Remove(old);
             }
-            while (feared.Count > SaintsMath.MaxFeared) feared.RemoveAt(0);
+            // Never past the cap: nobody new is added there (Saints.DamnedFeared) and the dead's are let go each day, so this
+            // never drops anyone; if it did, the newest go, never the oldest (who would be taken to heart again).
+            while (feared.Count > SaintsMath.MaxFeared) feared.RemoveAt(feared.Count - 1);
         }
 
         public override void ExposeData()

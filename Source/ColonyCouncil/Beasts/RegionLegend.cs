@@ -7,6 +7,8 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Verse.AI;
+using Verse.AI.Group;
 
 namespace ColonyCouncil
 {
@@ -266,7 +268,24 @@ namespace ColonyCouncil
                 if (site != null)
                     Tell.Message(NewsKind.World, Importance.Notable, map, "CC_Legend_StillOut".Translate((s.ctx.name ?? "?").Named("NAME")).Resolve(), new LookTargets(site), MessageTypeDefOf.NeutralEvent);
             }
+            Hold(s, x);
             return null;
+        }
+
+        /// <summary>
+        /// Its time is nearly up while the colony is out to meet it (a caravan on its way to its ground or standing on it, or
+        /// the beast out on its ground's map before them): it doesn't move out of the region under them. Its end waits a day at
+        /// a time, BeastsMath.LegendHoldDays at most; it had gone on the day, its ground taken off the map under a caravan still
+        /// on the road to it.
+        /// </summary>
+        private static void Hold(WorldSituation s, Pawn x)
+        {
+            int now = Now;
+            if (now < s.endTick - GenDate.TicksPerHour * 2) return;
+            bool met = x.Spawned || Awaited(GroundOf(s));
+            if (!BeastsMath.LegendHeld(met, s.Num("heldDays"))) return;
+            s.AddNum("heldDays");
+            s.endTick = now + GenDate.TicksPerDay;
         }
 
         /// <summary>The day: every five to nine days it moves on to new ground nearby (unless a caravan is on its way), and it is seen there.</summary>
@@ -357,6 +376,26 @@ namespace ColonyCouncil
             {
                 if (BeastsDefOf.Rimfolk_Epithet_BeastSpeaker != null) comp.epithets.Bestow(BeastsDefOf.Rimfolk_Epithet_BeastSpeaker, b, comp);
                 comp.journals.Write(b, "Rimfolk_Journal_LegendBefriended", null, (s.ctx.name ?? "?").Named("NAME"));
+            }
+            else if (ending?.key == "moved") WalksOff(Beast(s));
+        }
+
+        /// <summary>
+        /// It moved on out of the region while still out on its ground's map before the colony's caravan (its end held as long
+        /// as it may be): it walks off that map, unhurried, so what the words say is what the caravan sees.
+        /// </summary>
+        private static void WalksOff(Pawn x)
+        {
+            if (x == null || x.Dead || !x.Spawned || x.Downed || x.Faction != null || x.Map == null) return;
+            try
+            {
+                if (x.InMentalState) x.MentalState?.RecoverFromState();
+                Lords.Leave(x);
+                LordMaker.MakeNewLord(null, new LordJob_ExitMapBest(LocomotionUrgency.Walk, false, false), x.Map, new List<Pawn> { x });
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("legend: it moves on", e);
             }
         }
 

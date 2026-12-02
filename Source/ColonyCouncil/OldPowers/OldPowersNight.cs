@@ -259,6 +259,8 @@ namespace ColonyCouncil
             var at = stone.Spawned ? stone.Position : p.cell;
             OldPowers.Motes(map, at.ToVector3Shifted(), Hum, 3, 0.5f, "Mote_PsiCurrent", "Mote_Psi", "PsycastPsychicEffect");
             OldPowers.Sound(map, at, "TM_VibrationLow", "AnimaTreeProgress", "PsychicSootheGlobal");
+            // With Quiet Wonders, now and then a little grit shaken off the stone as it hums, in its own colour (nothing new without it).
+            if (Rand.Chance(0.5f)) QWSweep.Trickle(map, at, stone.def, false);
             // The beasts keep away from it.
             foreach (var a in map.mapPawns.AllPawnsSpawned.Where(x => x.RaceProps.Animal && !x.Dead && !x.Downed && x.Awake() && x.Position.InHorDistOf(at, 6f) && OwnHappenings.Yields(x)).Take(4).ToList())
             {
@@ -300,13 +302,13 @@ namespace ColonyCouncil
             return OldPowersMath.CasterOf(mage, psy, sens);
         }
 
-        /// <summary>A RimWorld of Magic's mana, filled (its need, by name); false without it.</summary>
+        /// <summary>A RimWorld of Magic's mana, filled (its need, by its class's name or its def's, as MagicModel.HasMana reads it); false without it.</summary>
         internal static bool FillMana(Pawn p)
         {
             var needs = p?.needs?.AllNeeds;
             if (needs == null) return false;
             foreach (var n in needs)
-                if (n != null && n.GetType().FullName == "TorannMagic.Need_Mana")
+                if (n != null && (n.GetType().FullName == "TorannMagic.Need_Mana" || n.def?.defName == "TM_Mana"))
                 {
                     n.CurLevel = n.MaxLevel;
                     return true;
@@ -324,18 +326,22 @@ namespace ColonyCouncil
             var casters = Casters(map);
             if (casters.Count == 0) return false;
             var names = new List<string>();
+            var got = new Dictionary<Pawn, OldPowersMath.Caster>();
             foreach (var c in casters)
             {
                 var kind = CasterOf(c);
                 OldPowers.Motes(map, c.DrawPos, Bright, 8, 0.5f, kind == OldPowersMath.Caster.Mage ? new[] { "Mote_ManaPuff", "Mote_ArcaneWaves", "Mote_Psi_Arcane" } : new[] { "Mote_Psi", "PsycastPsychicEffect" });
-                if (kind == OldPowersMath.Caster.Mage) FillMana(c);
-                else if (kind == OldPowersMath.Caster.Psycaster) c.psychicEntropy?.OffsetPsyfocusDirectly(OldPowersMath.PsyfocusGain);
+                // The card says what each one got: a mage whose mana couldn't be filled (no mana of the mod's to fill) only felt it.
+                if (kind == OldPowersMath.Caster.Mage && !FillMana(c)) kind = OldPowersMath.Caster.Sensitive;
+                else if (kind == OldPowersMath.Caster.Psycaster && c.psychicEntropy == null) kind = OldPowersMath.Caster.Sensitive;
+                else if (kind == OldPowersMath.Caster.Psycaster) c.psychicEntropy.OffsetPsyfocusDirectly(OldPowersMath.PsyfocusGain);
                 if (OldPowers.Awake(c) && OwnHappenings.Yields(c)) OwnHappenings.Stand(c, c.Position + IntVec3.North * 4, 900);
                 OldPowers.Memory(c, "Rimfolk_Thought_OldP_Charged");
                 names.Add(OldPowers.T("Charged_" + kind, c.LabelShort.Named("NAME")));
+                got[c] = kind;
             }
             OldPowers.Sound(map, casters[0].Position, "TM_Powerup", "MeditationGainPsyfocus", "PsychicPulseGlobal");
-            foreach (var c in casters.Where(OldPowers.Awake).Take(2)) OldPowers.Say(c, "charged," + CasterOf(c).ToString().ToLowerInvariant());
+            foreach (var c in casters.Where(OldPowers.Awake).Take(2)) OldPowers.Say(c, "charged," + got[c].ToString().ToLowerInvariant());
             // The light running out of one of them too fast: a burn across the hands, at the shared budget's rate.
             string burned = null;
             var hurt = casters.Where(OldPowers.Awake).RandomElementWithFallback();
@@ -386,6 +392,8 @@ namespace ColonyCouncil
             if (ModsConfig.AnomalyActive && Harm.On && Harm.Roll(HarmKinds.Uncanny, OldPowersMath.DeadWalkChance) && Shamblers(map, from, why))
             {
                 b.Came(OldPower.DeadRoad, Now, "walkers");
+                // The uncanny came: its kind rests a while within the shared harm budget, as a wound of it does.
+                HarmBook.Instance?.Came(HarmKinds.Uncanny, Now);
                 return true;
             }
             var p = OldPowers.Play(b, OldPower.DeadRoad, map, 3f, 60);
@@ -438,6 +446,8 @@ namespace ColonyCouncil
                 OldPowers.Drift(map, at + new Vector3(Rand.Range(-1.2f, 1.2f), 0f, Rand.Range(-1.2f, 1.2f)), Pale, angle, 0.55f, Rand.Range(0.8f, 1.1f), 3f, "Mote_Ghost");
             // Whoever of the colony sees them pass stops and watches, once.
             var cell = at.ToIntVec3();
+            // With Quiet Wonders, a low mist left lying along the road behind them (nothing new without it).
+            if (p.count % 3 == 0) QWLand.Mist(map, cell, 1, 1.5f);
             foreach (var w in map.mapPawns.FreeColonistsSpawned.Where(x => OwnHappenings.Ours(x) && OldPowers.Awake(x) && x.Position.InHorDistOf(cell, 35f) && OwnHappenings.Yields(x)
                                                                           && GenSight.LineOfSight(x.Position, cell, map, true)).ToList())
             {
