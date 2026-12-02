@@ -677,6 +677,8 @@ namespace ColonyCouncil
             Toggle("godAura", "CC_Settings_GodAura", "CC_SetNote_GodAura");
             Toggle("godMusic", "CC_Settings_GodMusic", "CC_SetNote_GodMusic");
             Toggle("moodBubbleText", "CC_Settings_MoodBubbleText", "CC_SetNote_MoodBubbleText");
+            // What someone who isn't the colony's is doing, in the inspect pane (UI/NpcDoing.cs, Patches/Patch_NpcDoingInspect.cs).
+            Toggle("othersDoing", "CC_Settings_OthersDoing", "CC_SetNote_OthersDoing", "deepHooks");
             Toggle("moodInsight", "CC_Settings_MoodInsight", "CC_SetNote_MoodInsight");
             Toggle("needsTabHints", "CC_Settings_NeedsTabHints", "CC_SetNote_NeedsTabHints", "moodInsight");
             // Which things have the wrong style for a colonist's ideoligion (Moods/StyleSurroundings.cs, with Ideology).
@@ -797,7 +799,7 @@ namespace ColonyCouncil
             Slider("hoverDelay", "CC_Settings_HoverDelay", "CC_SetNote_HoverDelay", 0f, 2f, 0.1f, "0.0", "hoverCard");
             Choice("hoverModifier", "CC_SetLabel_HoverModifier", "CC_SetTip_HoverModifier", "CC_HoverKey_", "CC_SetNote_HoverKey_",
                 new[] { "None", "Alt", "Shift", "Ctrl" }, "hoverCard");
-            Choice("hoverWho", "CC_SetLabel_HoverWho", "CC_SetTip_HoverWho", "CC_HoverWho_", "CC_SetNote_HoverWho_", new[] { "Colonists", "Everyone" }, "hoverCard");
+            Choice("hoverWho", "CC_SetLabel_HoverWho", "CC_SetTip_HoverWho", "CC_HoverWho_", "CC_SetNote_HoverWho_", new[] { "Colonists", "Everyone", "All" }, "hoverCard");
             Choice("hoverPlace", "CC_SetLabel_HoverPlace", "CC_SetTip_HoverPlace", "CC_HoverPlace_", "CC_SetNote_HoverPlace_", new[] { "Cursor", "Corner" },
                 "hoverCard");
             Toggle("hoverMood", "CC_Settings_HoverMood", "CC_SetNote_HoverMood", "hoverCard");

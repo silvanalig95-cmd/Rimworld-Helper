@@ -150,5 +150,22 @@ namespace ColonyCouncil
                 return null;
             }
         }
+
+        /// <summary>
+        /// What someone who isn't the colony's is doing, as their inspect pane says it (UI/NpcDoing.cs: the job's words, and
+        /// what their group is there for while they only stand or walk about), or their break; null when there's nothing.
+        /// </summary>
+        public static string DoingOther(Pawn p)
+        {
+            try
+            {
+                if (p.InMentalState) return p.MentalState?.InspectLine;
+                return NpcDoing.LineFor(p);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
     }
 }

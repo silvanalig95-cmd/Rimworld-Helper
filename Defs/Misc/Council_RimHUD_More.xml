@@ -48,6 +48,15 @@
     <apiVersion>1</apiVersion>
   </RimHUD.CustomValueDef>
 
+  <!-- What someone who isn't the colony's is doing (a visitor, a trader, a camper, a raider, another people's animal); blank for the colony's own. -->
+  <RimHUD.CustomValueDef MayRequire="jaxe.rimhud">
+    <defName>Council_Hud_Doing</defName>
+    <label>Rimfolk: what others are doing</label>
+    <textStyle>Small</textStyle>
+    <defClass>ColonyCouncil.RimHud_Doing</defClass>
+    <apiVersion>1</apiVersion>
+  </RimHUD.CustomValueDef>
+
   <!-- Recovery as a bar: it fills as they get their strength back, marked where they stop being weak. Hidden while they aren't convalescing. -->
   <RimHUD.CustomBarDef MayRequire="jaxe.rimhud">
     <defName>Council_Hud_RecoveryBar</defName>

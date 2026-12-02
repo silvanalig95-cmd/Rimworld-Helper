@@ -30,7 +30,9 @@ namespace ColonyCouncil
         /// <summary>The colony's free colonists.</summary>
         Colonists,
         /// <summary>Colonists, the colony's slaves and its prisoners.</summary>
-        Everyone
+        Everyone,
+        /// <summary>Everyone on the map: the colony's own as above, anyone else with their name and what they are doing (UI/NpcDoing.cs).</summary>
+        All
     }
 
     /// <summary>Where the hover card shows.</summary>

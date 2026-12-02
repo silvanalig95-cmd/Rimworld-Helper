@@ -12,8 +12,9 @@ namespace ColonyCouncil
     /// beside the mouse (or in a corner): their name and mood bar with its break lines and where it's heading, the two or
     /// three things that matter most about them right now by the shared ranking (bleeding, a dangerous condition, a break
     /// or the break line, hunger, strain, a wish waiting, the biggest moods dragging them down with what helps), and
-    /// what they're doing. It never takes the mouse: the pawn is found from the cell under it (the cell's things), the
-    /// card is kept half a second per pawn, and it stays away while a button is held, something is being placed or
+    /// what they're doing. With "for everyone on the map", anyone else gets a card too: their name and what they're doing
+    /// (UI/NpcDoing.cs), no mood and no concerns. It never takes the mouse: the pawn is found from the cell under it (the
+    /// cell's things), the card is kept half a second per pawn, and it stays away while a button is held, something is being placed or
     /// targeted, a window or menu is under the mouse, or the world map is up.
     /// </summary>
     public static partial class HudHoverCard
@@ -171,8 +172,13 @@ namespace ColonyCouncil
         {
             if (p.Dead || !p.RaceProps.Humanlike) return false;
             if (p.IsFreeNonSlaveColonist) return true;
-            return S.hoverWho == HoverWho.Everyone && (p.IsSlaveOfColony || p.IsPrisonerOfColony || p.IsFreeColonist);
+            if (S.hoverWho == HoverWho.Colonists) return false;
+            // Everyone on the map: anyone else too, with their name and what they're doing (UI/NpcDoing.cs).
+            return Ours(p) || S.hoverWho == HoverWho.All;
         }
+
+        /// <summary>The colony's own: its colonists, slaves and prisoners. Anyone else's card has no mood or concerns, only what they're doing.</summary>
+        private static bool Ours(Pawn p) => p.IsSlaveOfColony || p.IsPrisonerOfColony || p.IsFreeColonist;
 
         // ---------------- The card ----------------
 
@@ -183,8 +189,9 @@ namespace ColonyCouncil
             if (card != null && card.pawn == p && now - card.at < 0.5f && now >= card.at) return card;
             if (HudLook.Refined) return card = CardLook(p, now);
             var c = new Card { pawn = p, at = now };
-            if (p.needs?.mood != null) c.mood = HudMood.For(p);
-            if (S.hoverConcerns)
+            bool ours = Ours(p);
+            if (ours && p.needs?.mood != null) c.mood = HudMood.For(p);
+            if (ours && S.hoverConcerns)
             {
                 var all = HudConcerns.For(p, c.mood);
                 int max = Mathf.Clamp(S.hoverLines, 1, 5);
@@ -196,7 +203,7 @@ namespace ColonyCouncil
                     else c.more++;
                 }
             }
-            if (S.hoverDoing) c.doing = HudConcerns.Doing(p);
+            if (S.hoverDoing) c.doing = ours ? HudConcerns.Doing(p) : HudConcerns.DoingOther(p);
             if (c.more > 0) c.moreText = "CC_Pnl_AndMore".Translate(c.more).Resolve();
             c.title = p.LabelShortCap + (p.IsPrisonerOfColony ? " (" + HudKit.T("CC_Pnl_Prisoner") + ")" : p.IsSlaveOfColony ? " (" + HudKit.T("CC_Pnl_Slave") + ")" : "");
             float s = Scale;
