@@ -195,7 +195,7 @@
   <CC_Weapon_Remembered>a remembered sidearm</CC_Weapon_Remembered>
   <CC_Weapon_OverSidearmWeight>over the sidearm weight</CC_Weapon_OverSidearmWeight>
   <CC_Weapon_DualPair>Dual Wield: both hands together rate {RATING} (main hand {MAIN}, off hand {OFF}); at skill {LEVEL} the off hand's cooldown is {COOLDOWN}% longer and its aim {ACC}% worse.</CC_Weapon_DualPair>
-  <CC_Weapon_Pair>{PAWN_possessive} sensible pair: {GUN} and {BLADE}.</CC_Weapon_Pair>
+  <CC_Weapon_Pair>A sensible pair for {PAWN_nameDef}: {GUN} and {BLADE}.</CC_Weapon_Pair>
   <CC_Weapon_NoGun>no gun</CC_Weapon_NoGun>
   <CC_Weapon_Fists>bare fists</CC_Weapon_Fists>
   <CC_Weapon_PairRule>The best gun and the best melee weapon they hold or carry, a sidearm only within Simple Sidearms' default weights: {RANGED} kg for a gun, {MELEE} kg for a blade.</CC_Weapon_PairRule>

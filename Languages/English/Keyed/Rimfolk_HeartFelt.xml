@@ -45,7 +45,7 @@
   <CC_Settings_HeartSigns_Tip>A small sign over a colonist's head when a feeling grows strong (a tear for grief, a bolt for anger, a heart for love), in the feeling's colour, as the game shows a thought; now and then while it holds, once in eight hours at most.</CC_Settings_HeartSigns_Tip>
   <CC_SetNote_HeartSigns>A tear, a bolt, a heart over the head while a feeling runs strong.</CC_SetNote_HeartSigns>
   <CC_Settings_HeartMessages>Messages when a heart turns</CC_Settings_HeartMessages>
-  <CC_Settings_HeartMessages_Tip>A message when someone becomes worn down or near breaking, saying why ("Bautista is worn down: the plague and losing Ana."), when they come back from it, and when someone is in good heart or in high spirits, saying what filled it.</CC_Settings_HeartMessages_Tip>
+  <CC_Settings_HeartMessages_Tip>A message when someone becomes worn down or near breaking, saying why ("Bautista is worn down: The plague and losing Ana."), when they come back from it, and when someone is in good heart or in high spirits, saying what filled it.</CC_Settings_HeartMessages_Tip>
   <CC_SetNote_HeartMessages>Told when someone is worn down, near breaking, back from it, or in good heart.</CC_SetNote_HeartMessages>
   <CC_Settings_BarHeartLine>Heart line under each portrait</CC_Settings_BarHeartLine>
   <CC_Settings_BarHeartLine_Tip>A thin line under each colonist's name on the colonist bar: strain in its band's colour (softer below strained), the good side in green under it, both at once when both, each as long as it is full.</CC_Settings_BarHeartLine_Tip>

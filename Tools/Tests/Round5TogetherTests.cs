@@ -154,7 +154,7 @@ public static class Round5TogetherTests
                               || (Regex.IsMatch(ph, "^X_(nameDef|pronoun|possessive|objective)$") && scene == Round5TogetherMath.ChildGrief);
                     C(ok, $"{name}: {{{ph}}} is filled in \"{body}\"");
                 }
-                C(!Regex.IsMatch(body, @"(^|[.?]\s+)\{[ABX]_(pronoun|possessive|objective)\}"), $"{name}: no sentence starts with a lowercase word in \"{body}\"");
+                C(!Regex.IsMatch(body, @"^\{[ABX]_(pronoun|possessive|objective)\}"), $"{name}: the text doesn't open with a pronoun (the game leaves a text's first letter as it is) in \"{body}\"");
             }
             foreach (var li in e.Element("effects")?.Elements("li") ?? Enumerable.Empty<XElement>())
             {

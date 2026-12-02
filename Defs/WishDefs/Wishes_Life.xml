@@ -200,7 +200,7 @@
     <ways><tradition>-2</tradition></ways>
     <allowForOthers>true</allowForOthers>
     <talkInteraction>Council_Talk_Body</talkInteraction>
-    <fulfilledWhen>{FOR_possessive} {SUBJECT} is replaced, for example with {THING}. Craft or buy one, then have a doctor install it.</fulfilledWhen>
+    <fulfilledWhen>{FOR_nameDef}'s {SUBJECT} is replaced, for example with {THING}. Craft or buy one, then have a doctor install it.</fulfilledWhen>
     <request>
       <plain>
         <li>I've heard we could get {THING}. Life without my {SUBJECT} is harder than I let on.</li>

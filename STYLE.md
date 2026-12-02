@@ -125,7 +125,11 @@ with a closing line, and two short sections in prose.
 - No em dashes; use commas, colons, parentheses or a new sentence.
 - Placeholders stay exactly as they are: `{A_nameDef}`, `{OTHER_pronoun}`, `[INITIATOR_nameDef]`, `{0}`. A line may
   use a different form of a person it already names (`{A_nameDef}` → `{A_pronoun}`), never someone new.
-- Never start a sentence with a placeholder the game shows in lowercase: pronouns (`{A_pronoun}`), and animals or
-  things with an article (`{X_definite}` = "the muffalo", `{X_indefinite}`). Names (`{A_nameDef}`) are fine.
+- Never open a text (a line, a letter, a message, a sentence the code puts on its own) with a placeholder the game fills
+  in lowercase: pronouns (`{A_pronoun}`), and animals or things with an article (`{X_definite}` = "the muffalo",
+  `{X_indefinite}`). The game capitalizes the first letter after ". ", "!", "?", ":" and a line break inside a text,
+  but not the text's own first letter. So a later sentence of the same text may open with `{A_pronoun}`; the text
+  itself opens with a name (`{A_nameDef}`) or a word. Pieces the code puts inside another sentence ("against
+  {SIDE}", a list of reasons) open in lowercase on purpose (`Tools/Tests/TextOpeningTests.cs` lists them).
 - Leading tags (`[winter]`, `[trait:Kind]`, `[!lowtech]`) stay exactly as they are.
 - After editing, run `python3 Tools/textcheck.py` (structure, tags and placeholders) and the DefValidator.

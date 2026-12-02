@@ -93,7 +93,7 @@
     <texts>
       <li>The way {X_definite} set its load down beside {A_nameDef}, square to the wall and not a hand's width out, made {A_objective} laugh out loud.</li>
       <li>{A_nameDef} thanked {X_definite} for carrying the crate before remembering it couldn't hear, and then thanked it again anyway.</li>
-      <li>{X_definite} stopped and waited while {A_nameDef} crossed in front of it, then carried on with its load. {A_nameDef} thought that was more polite than most people.</li>
+      <li>{A_nameDef} crossed in front of {X_definite}, and it stopped and waited, then carried on with its load. {A_nameDef} thought that was more polite than most people.</li>
       <li>{A_nameDef} watched {X_definite} stack a load neatly against the wall and tried to work out how it always knows where the edge is.</li>
     </texts>
     <effects>

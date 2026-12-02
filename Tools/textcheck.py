@@ -24,8 +24,14 @@ from collections import Counter
 TAG_BLOCK = re.compile(r"^\[([^\]]*)\]\s*")
 BRACE = re.compile(r"\{([^{}]+)\}")
 SQUARE = re.compile(r"\[([^\[\]]+)\]")
-# A pronoun placeholder opening a sentence ("... home. {A_pronoun} said") isn't capitalized by the game.
-LOWER_START = re.compile(r"(^(\[[^\]]*\]\s*)?|[.!?]\s+|\\n)\{[A-Z]+_(pronoun|possessive|objective|definite|indefinite)\}")
+# A text that opens with a placeholder the game fills in lower case ("{A_pronoun} asks", "{X_definite} came back") shows
+# in lower case. The game's grammar (Translate with arguments, Formatted) capitalizes the first letter after ". ", "!",
+# "?", ":" and a line break inside a text, but leaves the text's own first letter as it is. The player's save (1.7,
+# 28 November 2026) shows both: "...where it meets the walls. She wants a firebreak cut" for Rimfolk_DlmR4_DryGrass's
+# "{A_pronoun} wants", and "Myst wished for a small bookcase for the colony" for the wish label "{THING} for the colony".
+# So a sentence later in the same text may open with {A_pronoun}; the text itself may not, unless it is a piece the code
+# puts inside another sentence or capitalizes (Tools/Tests/TextOpeningTests.cs lists those).
+LOWER_OPEN = re.compile(r"^(\[[^\]]*\]\s*)?\{[A-Z0-9]+_(pronoun|possessive|objective|definite|indefinite)\}")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 KNOWN_SUFFIXES = {
     "nameDef", "nameFull", "nameIndef", "labelShort", "label", "definite", "indefinite", "pronoun", "possessive",
@@ -160,8 +166,8 @@ def check(path):
         if onums - nnums:
             (errors if "Almanac" in path else warnings).append(
                 f"{path}: {p} numbers changed: lost {sorted(onums - nnums)}")
-        if LOWER_START.search(nt) and not LOWER_START.search(ot):
-            warnings.append(f"{path}: {p} a sentence starts with a pronoun placeholder (it would show lowercase): {nt.strip()[:80]!r}")
+        if LOWER_OPEN.search(nt.strip()) and not LOWER_OPEN.search(ot.strip()):
+            warnings.append(f"{path}: {p} the text opens with a placeholder the game shows in lower case: {nt.strip()[:80]!r}")
         if nt.count("->") != ot.count("->") or (ot.split("->")[0] if "->" in ot else "") != (nt.split("->")[0] if "->" in nt else ""):
             errors.append(f"{path}: {p} rule key changed")
 

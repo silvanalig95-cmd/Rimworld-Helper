@@ -129,7 +129,7 @@ public static class TogetherFourTests
                     bool ok = Regex.IsMatch(ph, "^(A|B)_(nameDef|pronoun|possessive|objective)$") || (ph == "WORK" && work) || (ph == "THING" && fine) || (ph == "ILLNESS" && ill);
                     C(ok, $"{name}: {{{ph}}} is filled in \"{body}\"");
                 }
-                C(!Regex.IsMatch(body, @"(^|[.?]\s+)\{[AB]_(pronoun|possessive|objective)\}"), $"{name}: no sentence starts with a lowercase word in \"{body}\"");
+                C(!Regex.IsMatch(body, @"^\{[AB]_(pronoun|possessive|objective)\}"), $"{name}: the text doesn't open with a pronoun (the game leaves a text's first letter as it is) in \"{body}\"");
             }
             foreach (var th in e.Descendants("thought")) C(defNames.Contains(th.Value), $"{name}: its thought {th.Value} exists");
             foreach (var mem in e.Descendants("memory")) C(defNames.Contains(mem.Value), $"{name}: its memory {mem.Value} exists");

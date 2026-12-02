@@ -313,7 +313,7 @@ public static class Round8LivesTests
                 C(Plain(body), $"{name}: plain words in \"{body}\"");
                 foreach (Match m in Regex.Matches(body, @"\{([A-Za-z_]+)\}"))
                     C(Regex.IsMatch(m.Groups[1].Value, "^(A|B)_(nameDef|pronoun|possessive|objective)$") || (m.Groups[1].Value == "WORK" && work), $"{name}: {{{m.Groups[1].Value}}} is filled in \"{body}\"");
-                C(!Regex.IsMatch(body, @"(^|[.?]\s+)\{[AB]_(pronoun|possessive|objective)\}"), $"{name}: no sentence starts with a lowercase word in \"{body}\"");
+                C(!Regex.IsMatch(body, @"^\{[AB]_(pronoun|possessive|objective)\}"), $"{name}: the text doesn't open with a pronoun (the game leaves a text's first letter as it is) in \"{body}\"");
             }
             foreach (var li in e.Element("effects")!.Elements("li"))
             {

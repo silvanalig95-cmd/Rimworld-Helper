@@ -92,7 +92,7 @@
   <!-- Homecomings -->
   <CC_TownAfter_HomeLabel>{PAWN_nameDef} asks to come home</CC_TownAfter_HomeLabel>
   <CC_TownAfter_HomeText>{PAWN_nameDef}, one of the colony's own who lives at {TOWN} now, has sent word asking to come home to the colony.</CC_TownAfter_HomeText>
-  <CC_TownAfter_HomeWhy_Kin>{PAWN_possessive} {RELATION} {KIN} lives in the colony, and {PAWN_pronoun} would live there too.</CC_TownAfter_HomeWhy_Kin>
+  <CC_TownAfter_HomeWhy_Kin>{KIN}, {PAWN_possessive} {RELATION}, lives in the colony, and {PAWN_pronoun} would live there too.</CC_TownAfter_HomeWhy_Kin>
   <CC_TownAfter_HomeWhy_Friend>{KIN}, a close friend of {PAWN_possessive}, lives in the colony.</CC_TownAfter_HomeWhy_Friend>
   <CC_TownAfter_HomeWhy_Hard>Times are hard at {TOWN}, and {PAWN_pronoun} would rather be among the colony's people.</CC_TownAfter_HomeWhy_Hard>
   <CC_TownAfter_HomeAsk>Welcomed, {PAWN_nameDef} walks in from the side of the map that faces the town, as one of the colony's own again.</CC_TownAfter_HomeAsk>

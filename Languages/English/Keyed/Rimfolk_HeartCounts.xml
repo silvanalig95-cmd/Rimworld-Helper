@@ -101,7 +101,7 @@
   <CC_Advice_RecreationBored>Recreation {PAWN_pronoun} likes: a free hour in {PAWN_possessive} schedule, and something other than {BORED}, which {PAWN_pronoun} is tired of.</CC_Advice_RecreationBored>
   <CC_Advice_Meal>A proper meal: hunger has worn on {PAWN_objective}; keep cooked meals in store and a table to eat at.</CC_Advice_Meal>
   <CC_Advice_Bed>A better bed: a bed and a room of {PAWN_possessive} own, warm and quiet, for better nights.</CC_Advice_Bed>
-  <CC_Advice_Pain>{PAWN_possessive} pain treated: a doctor's tending, medicine, and rest in bed.</CC_Advice_Pain>
+  <CC_Advice_Pain>Treatment for {PAWN_possessive} pain: a doctor's tending, medicine, and rest in bed.</CC_Advice_Pain>
   <CC_Advice_Peace>Keep {PAWN_objective} out of the next fight: leave {PAWN_objective} undrafted and back from the walls a while.</CC_Advice_Peace>
   <CC_Advice_Grieve>Time to grieve: a funeral, the grave visited, and company.</CC_Advice_Grieve>
   <CC_Advice_Light>More light where {PAWN_pronoun} sleeps and works.</CC_Advice_Light>
