@@ -776,11 +776,19 @@ namespace ColonyCouncil
             if (arc.stage != 2) return false;
             var blade = Blade(arc);
             if (blade == null) return false;
-            if (arc.other.equipment?.Primary == blade || (arc.other.inventory?.innerContainer?.Contains(blade) ?? false)) return true;
-            // Nothing handed over on the map: theirs from the stores.
-            if (!PlayOuts.On) return true;
-            return blade.Spawned && !blade.IsForbidden(Faction.OfPlayer) && arc.other.Spawned && blade.Map == arc.other.Map && blade.Position.InHorDistOf(arc.other.Position, R12LMath.HandedReach);
+            bool held = arc.other.equipment?.Primary == blade || (arc.other.inventory?.innerContainer?.Contains(blade) ?? false);
+            // Nothing handed over on the map: theirs from the stores. Handed over: it waits forbidden until it lies at their
+            // feet; the hour after, they may have walked on or the haulers carried it back to the stores, and then they go and
+            // take it up (review of rounds 12 and 13: the story waited out its days with the blade handed over).
+            bool here = blade.Spawned && arc.other.Spawned && blade.Map == arc.other.Map;
+            return RR12Math.BladeHandedOver(held, PlayOuts.On, here, blade.IsForbidden(Faction.OfPlayer), here && blade.Position.InHorDistOf(arc.other.Position, R12LMath.HandedReach),
+                here && CanFetch(arc.other, blade));
         }
+
+        /// <summary>Free to go and take the blade up where it lies: nothing in hand, up and about, not on the player's order, and able to reach it.</summary>
+        private static bool CanFetch(Pawn pupil, Thing blade) =>
+            pupil.equipment != null && pupil.equipment.Primary == null && PlayOuts.CanJoin(pupil) && PlayOuts.Interruptible(pupil) && !OwnHappenings.Held(pupil)
+            && EquipmentUtility.CanEquip(blade, pupil) && pupil.CanReserveAndReach(blade, PathEndMode.ClosestTouch, Danger.Some);
 
         private static void Call(Arc arc, int bouts, int day)
         {
@@ -820,7 +828,10 @@ namespace ColonyCouncil
                 else if (arc.stage == 2)
                 {
                     var blade = Blade(arc);
-                    if (blade != null && blade.Spawned) TakeUp(pupil, blade, !PlayOuts.On);
+                    if (blade == null || !blade.Spawned) return;
+                    // At their feet they take it up there; carried back to the stores since, they walk over and take it up (the game's own).
+                    if (!PlayOuts.On || blade.Map != pupil.Map || blade.Position.InHorDistOf(pupil.Position, R12LMath.HandedReach + 2f)) TakeUp(pupil, blade, !PlayOuts.On);
+                    else if (CanFetch(pupil, blade)) OwnHappenings.Job(pupil, JobMaker.MakeJob(JobDefOf.Equip, blade));
                 }
             }
             catch (Exception e)

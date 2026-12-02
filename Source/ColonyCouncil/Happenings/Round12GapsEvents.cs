@@ -197,7 +197,9 @@ namespace ColonyCouncil
             var list = new List<IntVec3>();
             if (map == null || barrel == null) return list;
             var mid = Middle(map);
-            foreach (var room in map.regionGrid.AllRooms.Where(r => r != null && !r.PsychologicallyOutdoors && !r.IsHuge && !r.IsPrisonCell && r.Temperature >= R12GMath.WarmFrom
+            // Below the heat that spoils the beer too (the barrel's own safe range; review of rounds 12 and 13).
+            float spoils = barrel.GetCompProperties<CompProperties_TemperatureRuinable>()?.maxSafeTemperature ?? float.NaN;
+            foreach (var room in map.regionGrid.AllRooms.Where(r => r != null && !r.PsychologicallyOutdoors && !r.IsHuge && !r.IsPrisonCell && RR12Math.WarmForBarrels(r.Temperature, spoils)
                                                                     && (RR11Math.StoreRoom(r.Role?.defName) || r.Role != null && r.Role == RoomUtil.Kitchen))
                          .OrderBy(r => r.Cells.First().DistanceToSquared(mid)))
                 foreach (var c in room.Cells)

@@ -44,9 +44,17 @@ namespace ColonyCouncil
                 var c = w.Position;
                 float dist = c.DistanceTo(first.Position);
                 if (dist < R13LMath.SecondDoorFrom || dist <= best) continue;
-                bool across = (Indoors(c + IntVec3.North, map) && Outdoors(c + IntVec3.South, map)) || (Indoors(c + IntVec3.South, map) && Outdoors(c + IntVec3.North, map))
-                              || (Indoors(c + IntVec3.East, map) && Outdoors(c + IntVec3.West, map)) || (Indoors(c + IntVec3.West, map) && Outdoors(c + IntVec3.East, map));
-                if (!across || GenAdj.CellsAdjacent8Way(w).Any(n => n.InBounds(map) && n.GetEdifice(map) is Building_Door)) continue;
+                // A room inside on one side, the open on the other.
+                Room inside = null;
+                foreach (var d in GenAdj.CardinalDirections)
+                    if (Indoors(c + d, map) && Outdoors(c - d, map))
+                    {
+                        inside = (c + d).GetRoom(map);
+                        break;
+                    }
+                if (inside == null || GenAdj.CellsAdjacent8Way(w).Any(n => n.InBounds(map) && n.GetEdifice(map) is Building_Door)) continue;
+                // Never into a prison cell or a freezer (review of rounds 12 and 13: the farthest wall could be either).
+                if (!RR12Math.DoorRoom(inside.IsPrisonCell, RoomUtil.RoomContains(inside, Avail.IsCooler), inside.Temperature)) continue;
                 var s = w.Stuff != null && GenStuff.AllowedStuffsFor(door).Contains(w.Stuff) ? w.Stuff : Round3Map.Stuff(map, door);
                 if (!GenConstruct.CanPlaceBlueprintAt(door, c, Rot4.North, map, false, null, null, s).Accepted) continue;
                 best = dist;

@@ -38,16 +38,28 @@ namespace ColonyCouncil
             return bed != null && bed.Spawned && bed.def.Minifiable && !Indoors(bed) ? bed : null;
         }
 
-        /// <summary>A place indoors for the bed: a cell in a bedroom or barracks (else any room but a kitchen, a cell or a hospital) where it fits.</summary>
+        /// <summary>
+        /// Where the bed may go (RR12Math.BedRoomRank): a barracks, a bedroom whose bed nobody else has, else a storeroom, a workshop
+        /// or a room of no other use. Never someone else's bedroom, a dining or rec room or a sickroom, which the bed would turn
+        /// into a bedroom (review of rounds 12 and 13).
+        /// </summary>
+        private static int Rank(Room r, Building_Bed bed)
+        {
+            if (r == null || r.PsychologicallyOutdoors || r.IsHuge || r.IsPrisonCell || r.CellCount > 200) return -1;
+            var mine = bed.OwnersForReading;
+            bool ofAnother = r.ContainedBeds.Any(b => b != bed && b.OwnersForReading.Any(o => !mine.Contains(o)));
+            return RR12Math.BedRoomRank(r.Role?.defName, ofAnother);
+        }
+
+        /// <summary>A place indoors for the bed: a cell in a room it may go to (<see cref="Rank"/>), the best first, where it fits.</summary>
         public static bool Place(Map map, Building_Bed bed, out IntVec3 cell, out Rot4 rot)
         {
             cell = IntVec3.Invalid;
             rot = Rot4.North;
             if (map == null || bed == null) return false;
             var mid = R13LEvents.Middle(map);
-            var rooms = map.regionGrid.AllRooms.Where(r => r != null && !r.PsychologicallyOutdoors && !r.IsHuge && !r.IsPrisonCell && r.Role != RoomUtil.Kitchen
-                                                           && r.Role != RoomRoleDefOf.Hospital && r.CellCount <= 200)
-                .OrderBy(r => r.Role == RoomRoleDefOf.Bedroom || r.Role == RoomRoleDefOf.Barracks ? 0 : 1).ThenBy(r => r.Cells.First().DistanceToSquared(mid)).Take(8);
+            var rooms = map.regionGrid.AllRooms.Select(r => (r, rank: Rank(r, bed))).Where(x => x.rank >= 0)
+                .OrderBy(x => x.rank).ThenBy(x => x.r.Cells.First().DistanceToSquared(mid)).Select(x => x.r).Take(8);
             foreach (var room in rooms)
                 foreach (var c in room.Cells)
                 {
@@ -84,9 +96,28 @@ namespace ColonyCouncil
             yield return c;
         }
 
+        /// <summary>
+        /// The bed on its way indoors: packed on the map or in someone's hands, or its reinstall still marked. The game takes the
+        /// owner off a bed while it is packed and gives it back once it is set up again (review of rounds 12 and 13: the wish fell
+        /// away while the bed was carried).
+        /// </summary>
+        private static bool Moving(Wish w)
+        {
+            var map = w.Beneficiary?.MapHeld;
+            if (map == null || !int.TryParse(w.subjectKey ?? "", out int id)) return false;
+            bool Is(Thing t) => t != null && (t.thingIDNumber == id || (t as MinifiedThing)?.InnerThing?.thingIDNumber == id);
+            if (map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint).OfType<Blueprint_Install>().Any(b => Is(b.MiniToInstallOrBuildingToReinstall))) return true;
+            if (map.listerThings.ThingsInGroup(ThingRequestGroup.MinifiedThing).Any(Is)) return true;
+            return map.mapPawns.AllPawnsSpawned.Any(p => Is(p.carryTracker?.CarriedThing));
+        }
+
         public override bool IsFulfilled(Wish w) => Indoors(Bed(w)) || Indoors(w.Beneficiary?.ownership?.OwnedBed);
 
-        public override bool StillValid(Wish w) => w.Beneficiary?.MapHeld != null && (Bed(w) != null || w.Beneficiary.ownership?.OwnedBed != null);
+        public override bool StillValid(Wish w)
+        {
+            bool stands = Bed(w) != null, owns = w.Beneficiary?.ownership?.OwnedBed != null;
+            return RR12Math.BedWishHolds(w.Beneficiary?.MapHeld != null, stands, owns, !stands && !owns && Moving(w));
+        }
 
         public override LookTargets LookAt(Wish w) => Bed(w) is Building_Bed b ? new LookTargets(b) : base.LookAt(w);
 
