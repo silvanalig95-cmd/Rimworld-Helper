@@ -136,7 +136,11 @@ public static class CampGatherTests
           && !Regex.IsMatch(work, @"public static Job BuildStep[\s\S]*?pawn\.CanReserve\(t\)[\s\S]*?private static bool Clearable"),
             "one of them at a frame at a time by their own count: the map's reservations never keep them from their own frame (the save's shelf was passed over)");
         C(work.Contains("CampGatherMath.BuildHour(hour, camp.phase == CampPhase.Building) && camp.BuildWork()"), "building comes in their working hours once the camp stands");
-        C(Regex.IsMatch(work, @"BuildWork\(\)\)[\s\S]*?Build\(camp, pawn\)[\s\S]*?Fetch\(camp, pawn\)[\s\S]*?Evening\(camp, pawn, hour\)[\s\S]*?Day\(camp, pawn\)"), "after meals and sleep, before the day's other work");
+        // Since 2 December 2026 each of them chooses (Camps/CampRhythm.cs, NpcRhythmMath): building is one of their doings,
+        // after meals and sleep, and while the camp goes up it draws most of them (NpcRhythmTests).
+        C(Regex.IsMatch(work, @"public static Job JobFor[\s\S]*?NpcRhythmMath\.Sleeps\([\s\S]*?camp\.Chosen\(")
+          && work.Contains("case CampDoing.Build: return CampGatherMath.BuildHour(hour, camp.phase == CampPhase.Building) && camp.BuildWork() ? Build(camp, pawn) : null;")
+          && Regex.IsMatch(work, @"private static Job Chores\(Camp camp, Pawn pawn\)\s*\{\s*var job = Fetch\(camp, pawn\);"), "after meals and sleep, one of the things they choose; their kills and wood fetched first among the chores");
         C(gather.Contains("public bool BuildWork() => Unfinished().Count > 0 || plans.Any(p => p.waiting && !p.placed && !p.dropped);"),
             "a piece waiting for its ground counts as building to do (it was never cleared once the camp stood)");
         C(work.Contains("return camp.GatherForBuildJob(pawn);") && gather.Contains("CampGatherMath.Next(f)") && gather.Contains("CampGatherMath.Gatherers(Hands)"), "short of something, one of them gathers it");

@@ -126,7 +126,7 @@ namespace ColonyCouncil
         {
             var ext = job.def.GetModExtension<VisitWorkExtension>() ?? new VisitWorkExtension();
             this.FailOnDespawnedOrNull(TargetIndex.A);
-            this.FailOn(() => Instrument == null || Instrument.IsBurning() || !VisitorWork.InHours(VisitorWork.Sing, GenLocalDate.HourOfDay(pawn.Map)));
+            this.FailOn(() => Instrument == null || Instrument.IsBurning() || !VisitorWork.InHours(VisitorWork.Sing, NpcRhythms.OwnHour(pawn)));
             // Their visit has moved on (leaving, or gone indoors for the night): so do they.
             this.FailOn(() => !(pawn.GetLord()?.CurLordToil is LordToil_VisitHere));
             AddFinishAction(_ =>

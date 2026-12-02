@@ -198,7 +198,8 @@ namespace ColonyCouncil
                         if (dance == null || !at.IsValid) continue;
                         var job = JobMaker.MakeJob(dance, at);
                         job.count = GenDate.TicksPerHour;
-                        p.jobs.StartJob(job, JobCondition.InterruptOptional, null, true, true);
+                        // The first starts, the others join the dance in their own few minutes (CampRhythm.cs).
+                        c.JoinInTurn(p, job, sent);
                         if (sent == 0) c.SayMoment(p, "rite");
                         sent++;
                     }

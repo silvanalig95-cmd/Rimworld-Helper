@@ -830,13 +830,15 @@ namespace ColonyCouncil
             st.rite = true;
             var pray = DefDatabase<JobDef>.GetNamedSilentFail("Council_CampPray");
             if (pray == null || st.made == null) return;
+            int order = 0;
             foreach (var p in c.Here.Where(x => x.RaceProps.Humanlike && !x.Downed && x.Awake()).Take(5))
             {
                 var at = CampRound2.Near(c, p, st.site, 3);
                 if (!at.IsValid) continue;
                 try
                 {
-                    p.jobs.StartJob(JobMaker.MakeJob(pray, at, st.made), JobCondition.InterruptOptional, null, true, true);
+                    // Each comes to kneel in their own few minutes, finishing what they were at first (CampRhythm.cs).
+                    c.JoinInTurn(p, JobMaker.MakeJob(pray, at, st.made), order++);
                 }
                 catch (Exception e)
                 {
@@ -1285,8 +1287,8 @@ namespace ColonyCouncil
                 }
                 try
                 {
-                    p.jobs.StartJob(JobMaker.MakeJob(pray, at, place), JobCondition.InterruptOptional, null, true, true);
-                    sent++;
+                    // Each walks over in their own few minutes, the first at once (CampRhythm.cs).
+                    if (c.JoinInTurn(p, JobMaker.MakeJob(pray, at, place), sent)) sent++;
                 }
                 catch (Exception e)
                 {

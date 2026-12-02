@@ -81,7 +81,14 @@ namespace ColonyCouncil
         /// <summary>Rimfolk's envoys staying the season.</summary>
         Envoys,
         /// <summary>Hospitality's guests: its own recreation first.</summary>
-        Hospitality
+        Hospitality,
+        /// <summary>Rimfolk's feast guests about the colony between the feast's own moments (Diplomacy/FeastLord.cs).</summary>
+        Feast,
+        /// <summary>
+        /// A party of Rimfolk's waiting at the colony's gate for its answer (a ransom's messengers, a match's escort, a
+        /// parley, a ward's kin, an oath's retinue): only what can be done where they stand.
+        /// </summary>
+        Waiting
     }
 
     /// <summary>What someone is in their group: the trader keeps near the trade, a caravan's guard stays on watch.</summary>
@@ -425,6 +432,7 @@ namespace ColonyCouncil
             if (d == IdleDoing.None) return "nothing";
             if (f.group == IdleGroup.None) return "no group";
             if (f.group == IdleGroup.Hospitality && !ForHospitality(d)) return "Hospitality's own";
+            if (f.group == IdleGroup.Waiting && !ForWaiting(d)) return "they wait at the gate for the colony's answer";
             bool grown = !f.child;
             switch (d)
             {
@@ -501,9 +509,9 @@ namespace ColonyCouncil
                     if (f.role == IdleRole.Guard) return "on watch";
                     return f.canTalk ? null : "can't sing";
                 case IdleDoing.Sleep:
-                    // The game's visitors and a caravan's people sleep on the ground; Rimfolk's visits, envoys and Hospitality's
-                    // guests have beds or a bedtime of their own.
-                    if (f.group != IdleGroup.GameVisit && f.group != IdleGroup.Caravan) return "their own beds or bedtime";
+                    // The game's visitors, a caravan's people and a party waiting the night at the gate sleep on the ground;
+                    // Rimfolk's visits, envoys, feast guests and Hospitality's guests have beds or a bedtime of their own.
+                    if (f.group != IdleGroup.GameVisit && f.group != IdleGroup.Caravan && f.group != IdleGroup.Waiting) return "their own beds or bedtime";
                     return f.role != IdleRole.Plain ? "on duty (the trader stays up for the trade, a guard on watch)" : null;
                 default:
                     return null;
@@ -724,7 +732,42 @@ namespace ColonyCouncil
         {
             if (g == IdleGroup.None) return 0f;
             float x = Night(hour) ? 0.6f : 0.9f;
+            // A party at the gate stands and waits for its answer part of the time.
+            if (g == IdleGroup.Waiting) return x * 0.7f;
             return g == IdleGroup.Hospitality ? x * 0.9f : x;
+        }
+
+        /// <summary>
+        /// What a party waiting at the gate may do there, near where it waits for the colony's answer: a talk or a game among
+        /// themselves, a bite or a smoke of their own, a seat or a fire close by, shelter from the rain, their clothes or
+        /// their weapon seen to, a song, their animals, the children at play, sleep on the ground on a long night; not off
+        /// round the colony.
+        /// </summary>
+        public static bool ForWaiting(IdleDoing d)
+        {
+            switch (d)
+            {
+                case IdleDoing.Chat:
+                case IdleDoing.Cards:
+                case IdleDoing.Snack:
+                case IdleDoing.OwnDrug:
+                case IdleDoing.Pipe:
+                case IdleDoing.Carve:
+                case IdleDoing.Mend:
+                case IdleDoing.Sharpen:
+                case IdleDoing.Sing:
+                case IdleDoing.Seat:
+                case IdleDoing.Fire:
+                case IdleDoing.Warm:
+                case IdleDoing.Shelter:
+                case IdleDoing.Animal:
+                case IdleDoing.Play:
+                case IdleDoing.Nap:
+                case IdleDoing.Sleep:
+                    return true;
+                default:
+                    return false;
+            }
         }
 
         /// <summary>
@@ -742,6 +785,9 @@ namespace ColonyCouncil
                 case IdleGroup.RimfolkVisit: return 14f;
                 case IdleGroup.Envoys: return 30f;
                 case IdleGroup.Hospitality: return HospitalityReach;
+                // Feast guests keep about where the day's feast takes them; a party at the gate within a few steps of it.
+                case IdleGroup.Feast: return 18f;
+                case IdleGroup.Waiting: return 5f;
                 default: return 0f;
             }
         }

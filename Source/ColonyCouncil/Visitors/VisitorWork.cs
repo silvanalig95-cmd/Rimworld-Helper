@@ -53,15 +53,29 @@ namespace ColonyCouncil
             return edifice == null || edifice.Faction != Faction.OfPlayer;
         }
 
-        /// <summary>Asleep soon: tired, or the night has come and they could do with it.</summary>
+        /// <summary>
+        /// Asleep soon: tired, or their own night has come and they could do with it (each by their own rhythm,
+        /// Camps/NpcRhythmMath.cs: an early sleeper lies down at nine, a late one near midnight, not all on one hour).
+        /// </summary>
         public static bool WantsSleep(Pawn p)
         {
             var rest = p.needs?.rest;
             if (rest == null) return false;
             float level = rest.CurLevelPercentage;
             if (level < 0.28f) return true;
-            int hour = GenLocalDate.HourOfDay(p.Map);
-            return (hour >= 22 || hour < 6) && level < 0.8f;
+            return NpcRhythms.PartOf(p) == CampHour.Night && level < 0.8f;
+        }
+
+        /// <summary>
+        /// Takes a stint of the work they came for, or an evening by their fire, now that it comes up: by the hour as they
+        /// live it (NpcRhythmMath.OwnHour), and not every time (the industrious more often, the lazy less, the kind sooner to
+        /// the fire), so they don't all set to and stop on the same hour, and the rest of the time is their own (IdleHours).
+        /// </summary>
+        public static bool Takes(Pawn p, string work)
+        {
+            if (p?.Map == null || !InHours(work, NpcRhythms.OwnHour(p))) return false;
+            var t = NpcRhythms.TraitsOf(p);
+            return Rand.Chance(work == Fire ? NpcRhythmMath.FireChance(t.social) : NpcRhythmMath.WorkStintChance(t.industry));
         }
 
         private static IntVec3 Focus(Pawn p) => p.mindState?.duty != null && p.mindState.duty.focus.IsValid ? p.mindState.duty.focus.Cell : p.Position;
@@ -194,7 +208,7 @@ namespace ColonyCouncil
         /// <summary>The next piece of work for one of them, or null when there's none to do now.</summary>
         public static Job JobFor(Pawn p, string work)
         {
-            if (p?.Map == null || work.NullOrEmpty() || !InHours(work, GenLocalDate.HourOfDay(p.Map)) || WantsSleep(p)) return null;
+            if (p?.Map == null || work.NullOrEmpty() || WantsSleep(p) || !Takes(p, work)) return null;
             IntVec3 at, face;
             switch (work)
             {
@@ -221,7 +235,7 @@ namespace ColonyCouncil
         protected override Job TryGiveJob(Pawn pawn)
         {
             var fire = VisitorCamp.FireOf(pawn);
-            if (fire == null || !VisitorWork.InHours(VisitorWork.Fire, GenLocalDate.HourOfDay(pawn.Map)) || VisitorWork.WantsSleep(pawn)) return null;
+            if (fire == null || VisitorWork.WantsSleep(pawn) || !VisitorWork.Takes(pawn, VisitorWork.Fire)) return null;
             return VisitorCamp.RingCell(pawn, fire.Position, out var cell) ? JobMaker.MakeJob(VisitorDefOf.Rimfolk_VisitFire, cell, fire) : null;
         }
     }
@@ -313,7 +327,7 @@ namespace ColonyCouncil
         protected override IEnumerable<Toil> MakeNewToils()
         {
             var ext = job.def.GetModExtension<VisitWorkExtension>() ?? new VisitWorkExtension();
-            this.FailOn(() => !ext.work.NullOrEmpty() && !VisitorWork.InHours(ext.work, GenLocalDate.HourOfDay(pawn.Map)));
+            this.FailOn(() => !ext.work.NullOrEmpty() && !VisitorWork.InHours(ext.work, NpcRhythms.OwnHour(pawn)));
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             var work = ToilMaker.MakeToil("VisitWork");
             work.defaultCompleteMode = ToilCompleteMode.Delay;

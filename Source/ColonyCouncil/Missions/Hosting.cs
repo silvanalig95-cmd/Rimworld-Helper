@@ -65,8 +65,8 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// Time for bed: worn out, or night has come and they're tired enough to fall asleep (under the game's own line
-        /// for it, so they don't lie awake and get up again).
+        /// Time for bed: worn out, or their own night has come and they're tired enough to fall asleep (under the game's own
+        /// line for it, so they don't lie awake and get up again).
         /// </summary>
         public static bool WantsSleep(Pawn p)
         {
@@ -74,8 +74,9 @@ namespace ColonyCouncil
             if (rest == null || p.Map == null) return false;
             float level = rest.CurLevelPercentage;
             if (level < 0.28f) return true;
-            int hour = GenLocalDate.HourOfDay(p.Map);
-            return (hour >= 22 || hour < 6) && level < 0.7f;
+            // Their own night (Camps/NpcRhythmMath.cs): an early sleeper turns in at nine, a late one near midnight, not every
+            // guest on the same hour.
+            return NpcRhythms.PartOf(p) == CampHour.Night && level < 0.7f;
         }
 
         // ---------------- Eating ----------------

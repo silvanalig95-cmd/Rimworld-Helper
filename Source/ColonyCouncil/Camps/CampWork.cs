@@ -27,17 +27,20 @@ namespace ColonyCouncil
         public bool holdTarget;
         /// <summary>The work shows its progress in a bar, as the game's own milking and shearing do.</summary>
         public bool progress;
+        /// <summary>The work takes each of them their own while (NpcRhythm.pace): a slow eater lingers over a meal.</summary>
+        public bool paced;
     }
 
     /// <summary>
-    /// The camp duty's job giver: what one of them does next. In order: eat, the last walk before they go (a healer's
-    /// round, a gift for the colony's gate), sleep, an errand into the colony, something to bring over for the colony
-    /// (herbs gathered at dawn, a beast's milk, a gift, goods it bought), tend a colonist lying hurt outdoors nearby,
-    /// build the camp, fetch their kills (to the butchering spot) and wood (to the stash), then by the time of day:
-    /// butchering, cooking and sitting by the fire in the evening; mending one of the colony's buildings as a gift,
-    /// dressing kills, a walk to buy at the colony's market, hunting, felling trees, porters' loads and their own work by
-    /// day. Only their own goods are ever
-    /// used, and nothing is taken from inside or near the colony's home area.
+    /// The camp duty's job giver: what one of them does next (CampWork.JobFor). Their needs and turns first, by their own
+    /// rhythm (Camps/NpcRhythmMath.cs): a meal at their own mealtimes, the last walk before they go (a healer's round, a
+    /// gift for the colony's gate), their turn at the night's watch, their own night's sleep; then for the grown-ups their
+    /// part in the packing up, an errand into the colony, something to bring over for the colony (herbs gathered at dawn, a
+    /// beast's milk, a gift, goods it bought), a colonist lying hurt outdoors nearby tended; then what they choose for
+    /// themselves among what is open to them, held a while (CampRhythm.cs): building, chores, the day's work, cooking and
+    /// dressing kills, their animals, the market, the fire, a talk or a game with one of their own, a story for the
+    /// children, prayer, practice with a weapon, mending, a pastime, a walk round the camp, a rest; children play and
+    /// listen. Only their own goods are ever used, and nothing is taken from inside or near the colony's home area.
     /// </summary>
     public class JobGiver_CampLife : ThinkNode_JobGiver
     {
@@ -101,65 +104,65 @@ namespace ColonyCouncil
             if (given.Count > 200) given.Clear();
             var map = pawn.Map;
             int hour = GenLocalDate.HourOfDay(map);
-            // The camper's day (CampDayMath): night in their own bed, meals at their table, work, the evening by the fire.
-            var part = CampDayMath.HourOf(hour);
-            bool night = part == CampHour.Night;
+            // Their own day (NpcRhythmMath, CampRhythm.cs): each gets up, eats and turns in by their own rhythm and needs (an
+            // early riser, a night owl, a big appetite), not the whole camp on the same hour.
+            var rhythm = NpcRhythms.Of(pawn);
+            float clock = NpcRhythms.Clock(map);
+            var part = NpcRhythmMath.PartOf(clock, rhythm);
+            int own = (int)NpcRhythmMath.OwnHour(clock, rhythm);
             var food = pawn.needs.food;
             var rest = pawn.needs.rest;
-            if (food != null && food.CurLevelPercentage < CampDayMath.MealBelow(part) && Camp.MealsOf(pawn) > 0) return Eat(camp, pawn);
+            if (food != null && food.CurLevelPercentage < NpcRhythmMath.MealBelow(part, rhythm) && Camp.MealsOf(pawn) > 0) return camp.Doing(pawn, CampDoing.Eat, Eat(camp, pawn));
             // The last walk before they go comes before anything but hunger and exhaustion (CampLook.cs).
             if (pawn == camp.walker && camp.WalkActive && (rest == null || rest.CurLevelPercentage > 0.1f))
             {
                 var walk = camp.WalkJob(pawn);
                 if (walk != null) return walk;
             }
+            bool adult = !pawn.DevelopmentalStage.Juvenile();
             // The night's own work of a land kind: the watch at the monolith, a bed in the colony out of the storm (CampKindsLand.cs).
-            if (!pawn.DevelopmentalStage.Juvenile())
+            if (adult)
             {
                 var nightWork = camp.LandNightJob(pawn, hour);
                 if (nightWork != null) return nightWork;
             }
-            if (rest != null && (rest.CurLevelPercentage < 0.2f || (night && rest.CurLevelPercentage < 0.95f))) return Sleep(camp, pawn);
-            bool adult = !pawn.DevelopmentalStage.Juvenile();
-            if (!adult) return Child(camp, pawn, hour);
-            // Packing up in their last hours: bedrolls, tents and furniture uninstalled and carried (CampPack.cs); the orderly
-            // tidy their ground before they set off (CampClean.cs).
-            if (camp.packingFor != null)
+            // Their turn at the night's watch over the camp, the turns going round (NpcRhythmMath.OnWatch), before their own sleep.
+            if (adult && (rest == null || rest.CurLevelPercentage > NpcRhythmMath.WatchRestFloor) && camp.OnWatchNow(pawn, hour))
             {
-                var pack = camp.PackJob(pawn);
-                if (pack != null) return pack;
-                if (camp.ToTidy())
+                var watch = camp.WatchJob(pawn);
+                if (watch != null) return camp.Doing(pawn, CampDoing.Watch, watch);
+            }
+            if (rest != null && NpcRhythmMath.Sleeps(part, rest.CurLevelPercentage)) return camp.Doing(pawn, CampDoing.Sleep, Sleep(camp, pawn));
+            if (adult)
+            {
+                // Packing up in their last hours: bedrolls, tents and furniture uninstalled and carried (CampPack.cs); the orderly
+                // tidy their ground before they set off (CampClean.cs). Each joins at their own pace, the one keeping the
+                // children last (Camp.JoinsPacking).
+                if (camp.packingFor != null && camp.JoinsPacking(pawn))
                 {
-                    var tidy = camp.CleanJob(pawn, true);
-                    if (tidy != null) return tidy;
+                    var pack = camp.PackJob(pawn);
+                    if (pack != null) return pack;
+                    if (camp.ToTidy())
+                    {
+                        var tidy = camp.CleanJob(pawn, true);
+                        if (tidy != null) return tidy;
+                    }
                 }
+                // An errand into the colony an ask or a request sent them on (CampRequests.cs).
+                var errand = camp.ErrandJob(pawn);
+                if (errand != null) return errand;
+                // Something to bring over for the colony: gathered, milked, from the stock or bought (CampCarry.cs).
+                var carry = camp.CarryJob(pawn);
+                if (carry != null) return carry;
+                var tend = Tend(camp, pawn);
+                if (tend != null) return tend;
             }
-            // An errand into the colony an ask or a request sent them on (CampRequests.cs).
-            var errand = camp.ErrandJob(pawn);
-            if (errand != null) return errand;
-            // Something to bring over for the colony: gathered, milked, from the stock or bought (CampCarry.cs).
-            var carry = camp.CarryJob(pawn);
-            if (carry != null) return carry;
-            var job = Tend(camp, pawn);
-            if (job != null) return job;
-            // Building their camp and what they add to it, and gathering what it needs (CampGather.cs): as they set up, at
-            // any waking hour; once it stands, in their working hours, so meals, sleep and the evening by the fire come first.
-            if (CampGatherMath.BuildHour(hour, camp.phase == CampPhase.Building) && camp.BuildWork())
-            {
-                job = Build(camp, pawn);
-                if (job != null) return job;
-            }
-            job = Fetch(camp, pawn);
-            if (job != null) return job;
-            // What they brought to build with and didn't use, back in a pack once the camp stands (CampStore.cs).
-            job = camp.RepackJob(pawn);
-            if (job != null) return job;
-            // Their goods lying loose carried into their own storage: the shelf, a basket, a firewood rack, their store tent (CampStore.cs).
-            job = camp.StowJob(pawn);
-            if (job != null) return job;
-            if (hour >= 17 && hour < 22) return Evening(camp, pawn, hour);
-            if (hour >= 7 && hour < 17 && camp.phase == CampPhase.Living) return Day(camp, pawn);
-            return null;
+            // A baby is carried and kept by the grown-ups; it chooses nothing.
+            if (pawn.DevelopmentalStage.Baby()) return null;
+            // Just at their spot: each takes it in a moment before setting to, over a spread of minutes, not on one tick.
+            if (camp.TakingItIn(pawn)) return null;
+            // Then what they choose for themselves among what is open to them, held a while (CampRhythm.cs).
+            return camp.Chosen(pawn, own, part);
         }
 
         // ---------------- Needs ----------------
@@ -181,13 +184,6 @@ namespace ColonyCouncil
             if (!CellFinder.TryFindRandomCellNear(camp.FireCell, map, 4, c => c.Standable(map) && c != camp.FireCell && c.GetFirstPawn(map) == null && c.GetEdifice(map) == null && !c.Roofed(map), out var cell))
                 cell = pawn.Position;
             return JobMaker.MakeJob(JobDefOf.LayDown, cell);
-        }
-
-        /// <summary>Children stay close: by the fire in the evening, near the grown-ups by day.</summary>
-        private static Job Child(Camp camp, Pawn pawn, int hour)
-        {
-            if (hour >= 17 && hour < 22 && Rand.Chance(0.5f)) return JobMaker.MakeJob(CampDefOf.Council_CampSit, SitCell(camp, pawn), camp.FireCell);
-            return null;
         }
 
         /// <summary>A colonist lying hurt out in the open near the camp: their healer goes to them.</summary>
@@ -451,15 +447,91 @@ namespace ColonyCouncil
             return job;
         }
 
-        // ---------------- Evening ----------------
+        // ---------------- Their doings (CampRhythm.cs) ----------------
 
-        private static Job Evening(Camp camp, Pawn pawn, int hour)
+        /// <summary>
+        /// The job for one of the doings they may choose (NpcRhythmMath), or null when there's none of it for them now.
+        /// <paramref name="hour"/> is the hour as they live it (NpcRhythmMath.OwnHour).
+        /// </summary>
+        internal static Job JobOf(Camp camp, Pawn pawn, CampDoing d, int hour, CamperFacts f)
         {
-            var dress = Butcher(camp, pawn);
-            if (dress != null) return dress;
-            if (camp.lastCookDay != GenDate.DaysPassed && !Busy(camp, CampDefOf.Council_CampCook) && (pawn == Cook(camp) || hour >= 19) && !pawn.WorkTagIsDisabled(WorkTags.Cooking))
+            switch (d)
+            {
+                case CampDoing.Rest: return camp.RestJob(pawn);
+                // Building their camp and what they add to it, and gathering what it needs (CampGather.cs): as they set up, at
+                // any waking hour; once it stands, in their working hours.
+                case CampDoing.Build: return CampGatherMath.BuildHour(hour, camp.phase == CampPhase.Building) && camp.BuildWork() ? Build(camp, pawn) : null;
+                case CampDoing.Chores: return Chores(camp, pawn);
+                case CampDoing.Labour: return camp.phase == CampPhase.Living ? Labour(camp, pawn) : null;
+                case CampDoing.Cook: return Kitchen(camp, pawn, hour);
+                case CampDoing.Animals: return camp.AnimalJob(pawn);
+                // One of them walks over to buy what the camp needs at the colony's market stalls (CampMarket.cs).
+                case CampDoing.Market: return camp.MarketJob(pawn);
+                case CampDoing.Fire: return FireJob(camp, pawn);
+                case CampDoing.Talk: return camp.TalkJob(pawn);
+                case CampDoing.Game: return camp.GameJob(pawn);
+                case CampDoing.Stories: return camp.StoriesJob(pawn);
+                case CampDoing.Listen: return camp.ListenJob(pawn);
+                case CampDoing.Pray: return camp.PrayJob(pawn);
+                case CampDoing.Practise: return camp.PractiseJob(pawn);
+                case CampDoing.Mend: return camp.MendOwnJob(pawn);
+                case CampDoing.Pastime: return camp.PastimeJob(pawn);
+                case CampDoing.Walk: return camp.WalkRoundJob(pawn);
+                case CampDoing.Play: return camp.PlayJob(pawn);
+                default: return null;
+            }
+        }
+
+        /// <summary>A seat by their fire, facing it.</summary>
+        internal static Job FireJob(Camp camp, Pawn pawn) => JobMaker.MakeJob(CampDefOf.Council_CampSit, SitCell(camp, pawn), camp.FireCell);
+
+        /// <summary>
+        /// The camp's chores: their kills fetched to the butchering spot and the wood of their felling to the stash, the fire
+        /// built up, what they brought to build with back in a pack, their goods put away in their own storage, a porter's
+        /// load, a piece of their camp mended, the filth on their ground cleaned (the orderly often, the careless seldom).
+        /// None at all: not looked for again for an hour.
+        /// </summary>
+        private static Job Chores(Camp camp, Pawn pawn)
+        {
+            var job = Fetch(camp, pawn);
+            if (job != null) return job;
+            job = camp.TendFireJob(pawn);
+            if (job != null) return job;
+            // What they brought to build with and didn't use, back in a pack once the camp stands (CampStore.cs).
+            job = camp.RepackJob(pawn);
+            if (job != null) return job;
+            // Their goods lying loose carried into their own storage: the shelf, a basket, a firewood rack, their store tent (CampStore.cs).
+            job = camp.StowJob(pawn);
+            if (job != null) return job;
+            // Porters: a load carried between the beasts and the fire, and back (CampKindDef.campGoods carryTo).
+            job = Carry(camp, pawn);
+            if (job != null) return job;
+            // A piece of their camp worn down, mended (CampDay.cs).
+            job = camp.LabourJob(pawn, CampLabour.Mend);
+            if (job != null) return job;
+            if (Rand.Chance(CampDayMath.CleanChance(camp.Tidy)))
+            {
+                job = camp.CleanJob(pawn);
+                if (job != null) return job;
+            }
+            camp.NoChores();
+            return null;
+        }
+
+        /// <summary>
+        /// Supper cooked at the fire by their best cook at their supper hour (another of them only once it's late and nobody
+        /// is at it), and a kill of theirs dressed (by day too, with a butchering spot of their own).
+        /// </summary>
+        private static Job Kitchen(Camp camp, Pawn pawn, int hour)
+        {
+            if (hour >= 17 || camp.ButchersByDay)
+            {
+                var dress = Butcher(camp, pawn);
+                if (dress != null) return dress;
+            }
+            if (camp.lastCookDay != GenDate.DaysPassed && GenLocalDate.HourOfDay(camp.map) >= 16 && !Busy(camp, CampDefOf.Council_CampCook)
+                && (pawn == Cook(camp) || hour >= 19) && !pawn.WorkTagIsDisabled(WorkTags.Cooking))
                 return JobMaker.MakeJob(CampDefOf.Council_CampCook, SitCell(camp, pawn), camp.FireCell);
-            if (Rand.Chance(0.6f)) return JobMaker.MakeJob(CampDefOf.Council_CampSit, SitCell(camp, pawn), camp.FireCell);
             return null;
         }
 
@@ -477,9 +549,12 @@ namespace ColonyCouncil
 
         private static bool Busy(Camp camp, JobDef def) => camp.Here.Any(p => p.CurJobDef == def);
 
-        // ---------------- Day ----------------
-
-        private static Job Day(Camp camp, Pawn pawn)
+        /// <summary>
+        /// The day's work, when they take it up: mending one of the colony's buildings as a gift (their smith), their
+        /// trader's stall, their own work on the land (their kind's), the hunt, the felling, then the rest of the day's work
+        /// by their kind's callings and what they're good at, and their kind's own task. Null once the day's work is done.
+        /// </summary>
+        private static Job Labour(Camp camp, Pawn pawn)
         {
             var kind = camp.kind;
             // Mending one of the colony's buildings as a gift: their smith walks over and does it (CampLook.cs).
@@ -488,17 +563,8 @@ namespace ColonyCouncil
                 var mend = camp.RepairJob(pawn);
                 if (mend != null) return mend;
             }
-            // Hunters with a butchering spot dress their kills as soon as they're in, not only in the evening.
-            if (camp.ButchersByDay)
-            {
-                var dress = Butcher(camp, pawn);
-                if (dress != null) return dress;
-            }
             // Their trader keeps to the stall, where the colony can find them.
-            if (pawn == camp.trader && kind.task != null && Rand.Chance(0.75f)) return Task(camp, pawn);
-            // One of them walks over to buy what the camp needs at the colony's market stalls (CampMarket.cs).
-            var shop = camp.MarketJob(pawn);
-            if (shop != null) return shop;
+            if (pawn == camp.trader && kind.task != null) return Task(camp, pawn);
             // Their own work on the land: fishing, stripping the ruins, reaping, mending the hull, watching (CampKindsLand.cs).
             var landWork = camp.LandJob(pawn);
             if (landWork != null) return landWork;
@@ -525,27 +591,14 @@ namespace ColonyCouncil
                 }
             }
             // The rest of the day's work, by their kind's callings and what they're good at (CampDayMath.Order): plain rock,
-            // wild plants, a catch, something made at their spot, mending their camp.
+            // wild plants, a catch, something made at their spot (hauling and mending are their chores).
             foreach (var w in CampDayMath.Order(kind.works, x => Camp.SkillFor(pawn, x)))
             {
+                if (w == CampLabour.Haul || w == CampLabour.Mend) continue;
                 var job = camp.LabourJob(pawn, w);
                 if (job != null) return job;
             }
-            // A free hour: the filth on their ground cleaned, the orderly often, the careless seldom (CampClean.cs).
-            if (Rand.Chance(CampDayMath.CleanChance(camp.Tidy)))
-            {
-                var clean = camp.CleanJob(pawn);
-                if (clean != null) return clean;
-            }
-            // Porters: a load carried between the beasts and the fire, and back (CampKindDef.campGoods carryTo).
-            if (Rand.Chance(0.3f))
-            {
-                var load = Carry(camp, pawn);
-                if (load != null) return load;
-            }
-            if (kind.task != null && Rand.Chance(0.45f)) return Task(camp, pawn);
-            if (Rand.Chance(0.2f)) return JobMaker.MakeJob(CampDefOf.Council_CampSit, SitCell(camp, pawn), camp.FireCell);
-            return null;
+            return kind.task != null ? Task(camp, pawn) : null;
         }
 
         /// <summary>
@@ -571,6 +624,18 @@ namespace ColonyCouncil
             return null;
         }
 
+        /// <summary>Drovers see to the herd itself, among the beasts (their kind's task at the herd); null with no beast of theirs about.</summary>
+        internal static Job HerdTask(Camp camp, Pawn pawn)
+        {
+            var map = pawn.Map;
+            if (camp.kind?.task == null || camp.kind.taskAt != "herd") return null;
+            var beast = camp.herd.Where(a => a != null && a.Spawned && !a.Dead && a.Map == map && camp.GroupOf(a)?.follow != true && pawn.CanReach(a, PathEndMode.Touch, Danger.Some)).RandomElementWithFallback();
+            if (beast == null) return null;
+            if (!CellFinder.TryFindRandomCellNear(beast.Position, map, 2, c => c.Standable(map) && c.GetEdifice(map) == null && c.GetFirstPawn(map) == null, out var cell)) cell = beast.Position;
+            camp.SayMoment(pawn, "herd", 0.25f);
+            return JobMaker.MakeJob(camp.kind.task, cell, beast);
+        }
+
         private static Job Task(Camp camp, Pawn pawn)
         {
             var map = pawn.Map;
@@ -579,13 +644,8 @@ namespace ColonyCouncil
             // Drovers see to the herd itself, among the beasts.
             if (camp.kind.taskAt == "herd")
             {
-                var beast = camp.herd.Where(a => a != null && a.Spawned && !a.Dead && a.Map == map && camp.GroupOf(a)?.follow != true && pawn.CanReach(a, PathEndMode.Touch, Danger.Some)).RandomElementWithFallback();
-                if (beast != null)
-                {
-                    if (!CellFinder.TryFindRandomCellNear(beast.Position, map, 2, c => c.Standable(map) && c.GetEdifice(map) == null && c.GetFirstPawn(map) == null, out cell)) cell = beast.Position;
-                    camp.SayMoment(pawn, "herd", 0.25f);
-                    return JobMaker.MakeJob(camp.kind.task, cell, beast);
-                }
+                var herdJob = HerdTask(camp, pawn);
+                if (herdJob != null) return herdJob;
             }
             var at = camp.plans.FirstOrDefault(p => p.role == camp.kind.taskAt)?.Built(map, camp.faction);
             if (at != null)
@@ -669,6 +729,21 @@ namespace ColonyCouncil
 
         // ---------------- When a camp job is done ----------------
 
+        /// <summary>A camp job's work begins, where it is done (JobDriver_CampTask): what is said as it begins (CampRhythm.cs).</summary>
+        public static void Begun(Pawn pawn, Job job)
+        {
+            var camp = CampTracker.CampOf(pawn);
+            if (camp == null || job == null) return;
+            try
+            {
+                camp.Begun(pawn, job);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("camp job begun " + job.def?.defName, e);
+            }
+        }
+
         public static void Done(Pawn pawn, Job job)
         {
             var camp = CampTracker.CampOf(pawn);
@@ -704,6 +779,7 @@ namespace ColonyCouncil
                 else if (def == CampDayDefOf.Rimfolk_CampPack) camp.Packed(pawn, job.targetA.Thing as Building);
                 else if (def == CampDayDefOf.Rimfolk_CampRepack) camp.Repacked(pawn, job.targetA.Thing);
                 else if (def == CampGatherDefOf.Rimfolk_CampCutStone) camp.CutStone(pawn, job.targetC.Thing);
+                else if (def == CampRhythmDefOf.Rimfolk_CampTendFire) camp.FireTended(pawn, job.targetA.Thing);
                 else camp.LandJobDone(pawn, job);
             }
             catch (Exception e)
@@ -826,15 +902,17 @@ namespace ColonyCouncil
             else yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             var work = ToilMaker.MakeToil("CampTask");
             work.defaultCompleteMode = ToilCompleteMode.Delay;
-            work.defaultDuration = Mathf.Max(60, ext?.ticks ?? 1000);
+            work.defaultDuration = Mathf.Max(60, Mathf.RoundToInt((ext?.ticks ?? 1000) * (ext != null && ext.paced ? NpcRhythms.Of(pawn).pace : 1f)));
             work.handlingFacing = true;
             work.socialMode = ext != null && ext.social ? RandomSocialMode.SuperActive : RandomSocialMode.Normal;
-            if (ext != null && ext.holdTarget)
-                work.initAction = () =>
-                {
-                    // The beast stands for it, as for the colony's own milking.
-                    if (job.targetA.Thing is Pawn beast && beast.Spawned && !beast.Downed && !beast.Dead) PawnUtility.ForceWait(beast, work.defaultDuration + 30, pawn);
-                };
+            work.initAction = () =>
+            {
+                // The beast stands for it, as for the colony's own milking.
+                if (ext != null && ext.holdTarget && job.targetA.Thing is Pawn beast && beast.Spawned && !beast.Downed && !beast.Dead)
+                    PawnUtility.ForceWait(beast, work.defaultDuration + 30, pawn);
+                // A word as it begins: to the one they talk with, the story begun, now and then on the watch (CampRhythm.cs).
+                CampWork.Begun(pawn, job);
+            };
             work.tickAction = () =>
             {
                 // An ice fisher keeps their hole open (CampWinter.cs).

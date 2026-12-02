@@ -6,8 +6,11 @@
 
   <!-- ===================== Life at the camp ===================== -->
 
-  <!-- Everything they do at the camp comes from JobGiver_CampLife (eating, sleeping, building, fetching, cooking,
-       hunting, felling trees, their own work); otherwise they wander near their fire. -->
+  <!-- Everything they do at the camp comes from JobGiver_CampLife: their meals and sleep by their own rhythm, their turn
+       at the watch, then what each chooses for themselves and keeps at a while (building, chores, the day's work,
+       cooking, their animals, the fire, a talk, a game, a story, prayer, practice, mending, a walk, a rest; children
+       play and listen: Camps/CampRhythm.cs). A wander near their fire is the last resort, while they take in their
+       spot on arriving or when nothing at all can be done. -->
   <DutyDef>
     <defName>Council_CampLife</defName>
     <thinkNode Class="ThinkNode_Priority">
@@ -29,7 +32,7 @@
     <defName>Council_CampEat</defName>
     <reportString>eating by the camp fire.</reportString>
     <modExtensions>
-      <li Class="ColonyCouncil.CampJobExtension"><ticks>500</ticks><social>true</social></li>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>500</ticks><social>true</social><paced>true</paced></li>
     </modExtensions>
   </JobDef>
 
@@ -61,7 +64,7 @@
     <defName>Council_CampSit</defName>
     <reportString>sitting by the camp fire.</reportString>
     <modExtensions>
-      <li Class="ColonyCouncil.CampJobExtension"><ticks>2000</ticks><social>true</social></li>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2000</ticks><social>true</social><paced>true</paced></li>
     </modExtensions>
   </JobDef>
 
