@@ -1062,7 +1062,8 @@ most sense." So, in this order, three builds at a time:
   answer effects (visits, work parties, handed-over work, bills, blueprints, couriers) against the game (RAE, released 0.393.0); a review of
   the shared casting, timing and conditions of the questions and events, and goods promised twice (RCA, released 0.394.0),
   and its second part (RC2: the social events and outsiders' talk, camps' good turns, envoys packing, the events' own
-  stores checks, a second person gone by the answer; released 0.395.0). The player asked on 2
+  stores checks, a second person gone by the answer; released 0.395.0); the open ends the last five reviews left
+  "to watch", settled one by one (ROE). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
