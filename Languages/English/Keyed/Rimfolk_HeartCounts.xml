@@ -35,12 +35,13 @@
   <CC_Count_DayOff_Button>Give a day off</CC_Count_DayOff_Button>
   <CC_Count_DayOff_ButtonIn>A day off (in {DAYS})</CC_Count_DayOff_ButtonIn>
   <CC_Count_DayOff_End>End the day off</CC_Count_DayOff_End>
-  <CC_Count_DayOff_Desc>Give {PAWN_nameDef} a day off: for a day {PAWN_possessive} work hours are free time and the first hours after {PAWN_pronoun} wakes a lie-in, so {PAWN_pronoun} rests, takes {PAWN_possessive} recreation, walks and sees friends, and does no ordinary work (a fire or someone needing a doctor still comes first). Strain eases faster while it runs and more when it runs its course. It ends early if danger comes. Once in five days for each colonist.</CC_Count_DayOff_Desc>
+  <CC_Count_DayOff_Desc>Give {PAWN_nameDef} a day off: for a day {PAWN_possessive} work hours are free time and the first hours after {PAWN_pronoun} wakes a lie-in, so {PAWN_pronoun} rests, takes {PAWN_possessive} recreation, walks and sees friends, and does no ordinary work (a fire or someone needing a doctor still comes first). Strain eases faster while it runs and more when it runs its course. It ends early if danger comes. Once in five days for each colonist; a day off danger cut short counts toward the wait only for the hours it ran.</CC_Count_DayOff_Desc>
   <CC_Count_DayOff_EndDesc>Bring {PAWN_nameDef} back to work now: {PAWN_possessive} timetable goes back as it was, and the day off counts for half.</CC_Count_DayOff_EndDesc>
   <CC_Count_DayOff_CardTip>A day of rest away from work, for someone strained: it eases strain well beyond an ordinary day, and the colony goes a day without their work.</CC_Count_DayOff_CardTip>
   <CC_Count_DayOff_Given>{PAWN_nameDef} has the day off: a lie-in, recreation, a walk and friends, and back to work this time tomorrow.</CC_Count_DayOff_Given>
   <CC_Count_DayOff_Over>{PAWN_nameDef} is back from {PAWN_possessive} day off, rested.</CC_Count_DayOff_Over>
   <CC_Count_DayOff_Cut>{PAWN_nameDef}'s day off was cut short: {WHY}.</CC_Count_DayOff_Cut>
+  <CC_Count_DayOff_CutSooner>Since it was cut short, another can be given in {DAYS}.</CC_Count_DayOff_CutSooner>
   <CC_Count_BadDay_Start>{PAWN_nameDef} has had enough for today ({WHY}) and leaves {PAWN_possessive} work for the afternoon.</CC_Count_BadDay_Start>
   <CC_Count_BadDay_StartNoWhy>{PAWN_nameDef} has had enough for today and leaves {PAWN_possessive} work for the afternoon.</CC_Count_BadDay_StartNoWhy>
   <CC_Count_BadDay_Over>{PAWN_nameDef} is back at work after a hard afternoon, and feels a little better for it.</CC_Count_BadDay_Over>

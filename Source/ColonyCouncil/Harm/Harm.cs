@@ -108,7 +108,7 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A kind's pass within the shared budget now (HarmBudgetMath): 1 with only the kinds built before it on and none
-        /// come lately; less once later kinds share it, and less again for a kind that came in the last fifteen days. It
+        /// come lately; less once later kinds share it, and less again for a kind that came in the last thirty days. It
         /// doesn't depend on the setting or the storyteller, which <see cref="Scale"/> brings in. Worked out every 250
         /// ticks, and again once a kind has come.
         /// </summary>
@@ -612,7 +612,7 @@ namespace ColonyCouncil
         private HashSet<int> calm = new HashSet<int>();
         /// <summary>Travellers' stays at sick towns, and the sickness one carries home until it shows (SickHome.cs).</summary>
         public List<SickStay> sick = new List<SickStay>();
-        /// <summary>The shared budget's memory: a kind's key, the tick it last hurt someone (pruned past fifteen days, when it has its whole share back).</summary>
+        /// <summary>The shared budget's memory: a kind's key, the tick it last hurt someone (pruned past thirty days, when it has its whole share back).</summary>
         private Dictionary<string, int> kindLast = new Dictionary<string, int>();
         /// <summary>Hurts from everyday life still to come (harm, part 4): a sickness caught and showing in a day or two, a sore loser, a rematch owed.</summary>
         public List<HarmWaiting> waiting = new List<HarmWaiting>();
@@ -663,7 +663,7 @@ namespace ColonyCouncil
             if (p != null) lastHurt[p.thingIDNumber] = now;
         }
 
-        /// <summary>The tick a kind last hurt someone (HarmMath.Never: not in the last fifteen days).</summary>
+        /// <summary>The tick a kind last hurt someone (HarmMath.Never: not in the last thirty days).</summary>
         public int LastOf(HarmKind kind) => kind != null && kindLast.TryGetValue(kind.key, out int t) ? t : HarmMath.Never;
 
         /// <summary>A kind hurt someone: it rests a while within the budget (HarmBudgetMath.Variety).</summary>

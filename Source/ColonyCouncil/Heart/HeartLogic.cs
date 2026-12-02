@@ -84,6 +84,13 @@ namespace ColonyCouncil
             if (p.needs?.mood?.thoughts == null) return;
             LookUpDefs();
             h.EnsureLists();
+            // A downing already under way (nothing about it is saved) is one already felt: it doesn't weigh again on every load,
+            // and its first day's shock is taken as past.
+            if (p.Downed && !h.wasDowned)
+            {
+                h.wasDowned = true;
+                h.downedHours = Mathf.Max(h.downedHours, HeartFeltMath.DownedShockHours);
+            }
             groups.Clear();
             p.needs.mood.thoughts.GetDistinctMoodThoughtGroups(groups);
             Feelings.Compute(p, h, m, groups, now, Heart.TraitsOf(p));
@@ -236,7 +243,9 @@ namespace ColonyCouncil
             float pain = health?.hediffSet?.PainTotal ?? 0f;
             if (pain >= 0.2f) Build(StrainSource.Pain, pain * 5f * hours);
             if ((health?.summaryHealth?.SummaryHealthPercent ?? 1f) < 0.6f) Build(StrainSource.Pain, 1f * hours);
-            if (p.Downed) Build(StrainSource.Downed, 3f * hours);
+            // Being downed for its first day; someone kept down for days isn't worn further by lying there.
+            if (p.Downed && HeartFeltMath.DownedBuilds(h.downedHours)) Build(StrainSource.Downed, 3f * hours);
+            h.downedHours = p.Downed ? h.downedHours + hours : 0f;
             bool awake = RestUtility.Awake(p);
             var needs = p.needs;
             if (awake && needs.rest != null && needs.rest.CurLevelPercentage < 0.12f) Build(StrainSource.Exhaustion, 1.5f * hours);
@@ -291,7 +300,8 @@ namespace ColonyCouncil
 
             // ---- Relief ----
             float sleep = 0f, rec = 0f, quiet = 0f;
-            bool calm = !threatHere && !p.Downed && pain < 0.3f;
+            // Down in a bed and looked after is calm too: a long downing eases a little each hour, not only in sleep.
+            bool calm = HeartFeltMath.Calm(threatHere, p.Downed, p.Downed && p.InBed(), pain);
             if (calm) quiet = 0.15f;
             if (!awake)
             {

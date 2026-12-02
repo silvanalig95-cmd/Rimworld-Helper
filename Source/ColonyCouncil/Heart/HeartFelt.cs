@@ -103,7 +103,7 @@ namespace ColonyCouncil
         public static void Downed(Pawn p, PawnHeart h, float speed, StrainTraits traits, int now)
         {
             bool down = p.Downed;
-            if (down && !h.wasDowned)
+            if (HeartFeltMath.NewDowning(down, h.wasDowned))
             {
                 float w = HeartFeltMath.DownedWeight * speed * HeartMath.TraitFactor(StrainSource.Downed, traits);
                 Weigh(h, WeightKind.Downed, w, "CC_Felt_Why_Downed".Translate(), null, now);

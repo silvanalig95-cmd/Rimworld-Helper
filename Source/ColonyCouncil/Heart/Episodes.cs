@@ -200,6 +200,7 @@ namespace ColonyCouncil
                 p.needs.mood.thoughts.memories.TryGainMemory(relief);
             }
             Tell.Message(NewsKind.People, Importance.Notable, null, "CC_Heart_Episode_Over".Translate(p.Named("PAWN")).Resolve(), p, MessageTypeDefOf.PositiveEvent);
+            QWHeart.LetItOut(p);
         }
 
         private static void LogicChange(Pawn p, float amount) => HeartLogic.Change(p, amount, StrainRelief.Episode);

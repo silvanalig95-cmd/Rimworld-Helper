@@ -95,8 +95,9 @@ namespace ColonyCouncil
         // the moment (famine bread while a famine lies over the region and the colony's own stores aren't low, else plain
         // rationing). Pairs that overlap without being one idea can't run together: festival days and a feast day (both
         // celebrations that raise standards), quiet hours and days of rest (both rest), on guard and a curfew (sleep in
-        // shifts, or everyone abed by ten). Rest when ill and quarantine stay apart and may run together: one heals the
-        // sick, the other keeps the well from catching it.
+        // shifts, or everyone abed by ten); and pairs that contradict each other: a feast against a fast or short rations,
+        // long hours against easier days. Rest when ill and quarantine stay apart and may run together: one heals the
+        // sick, the other keeps the well from catching it. A decree's card names the ones it doesn't run with.
 
         public const string Drills = "Council_Decree_Drills", Militia = "Council_Decree_Militia";
         public const string Rationing = "Council_Decree_Rationing", FamineBread = "Council_Decree_FamineBread";
@@ -114,8 +115,39 @@ namespace ColonyCouncil
             new[] { OneFaith, EveryFaith },
             // Evenings at the bench move the hours indoors; a building season and a harvest push move them out (content round 6).
             new[] { Bench, "Council_Decree_Building" },
-            new[] { Bench, "Council_Decree_Harvest" }
+            new[] { Bench, "Council_Decree_Harvest" },
+            // Eating more and eating less at once (the review of the heart, the decrees and harm, 2 December 2026): a feast day
+            // with a fast, rationing or famine bread, and a fast on top of rationing or famine bread (hunger slowed to under two
+            // fifths together, the stores lasting near three times as long for a mood).
+            new[] { FeastDay, Fast },
+            new[] { FeastDay, Rationing },
+            new[] { FeastDay, FamineBread },
+            new[] { Fast, Rationing },
+            new[] { Fast, FamineBread },
+            // Working longer and harder against the easier days: long hours with days of rest or festival days.
+            new[] { LongHours, "Council_Decree_Rest" },
+            new[] { LongHours, "Council_Decree_Festival" }
         };
+
+        public const string FeastDay = "Council_Decree_FeastDay", Fast = "Council_Decree_Fast", LongHours = "Council_Decree_LongHours";
+
+        /// <summary>
+        /// The decrees one can't run together with (the other form of its idea, the other of each pair it is in), for its card;
+        /// none for a decree of its own.
+        /// </summary>
+        public static List<string> ApartFrom(string defName)
+        {
+            var list = new List<string>();
+            if (defName == null) return list;
+            string other = OtherForm(defName);
+            if (other != null) list.Add(other);
+            foreach (var pair in Apart)
+            {
+                string b = pair[0] == defName ? pair[1] : pair[1] == defName ? pair[0] : null;
+                if (b != null && !list.Contains(b)) list.Add(b);
+            }
+            return list;
+        }
 
         /// <summary>Evenings at the bench (content round 6, Defs/DecreeDefs/Rimfolk_Round6_Decrees.xml).</summary>
         public const string Bench = "Rimfolk_DecreeR6_Bench";

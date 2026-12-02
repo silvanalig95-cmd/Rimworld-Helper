@@ -233,6 +233,8 @@ namespace ColonyCouncil
         /// feeling grows strong), a line waiting to be said, and when the last line and sign came.
         /// </summary>
         [Unsaved] public bool wasDowned;
+        /// <summary>Hours down in this downing (HeartFeltMath.DownedShockHours); 0 while up. A downing under way at a load counts as past its shock.</summary>
+        [Unsaved] public float downedHours;
         [Unsaved] public int lastBand = -1, lastGood = -1;
         [Unsaved] public FeelingDef lastStrong;
         [Unsaved] public string turnLine;

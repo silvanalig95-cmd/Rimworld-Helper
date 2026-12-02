@@ -160,6 +160,8 @@ namespace ColonyCouncil
             h.lastDayOffTick = now;
             string tag = "band:" + h.Band.ToString().ToLowerInvariant();
             if (!HeartActs.Say(p, null, "act:dayoff", tag)) HeartActs.Say(p, null, "act:dayoff", null);
+            // Shown on them as it begins: Quiet Wonders' soft light, else the game's sign of rest.
+            QWHeart.DayOff(p);
             Notify.Message("CC_Count_DayOff_Given".Translate(p.Named("PAWN")).Resolve(), p, MessageTypeDefOf.PositiveEvent, Importance.Notable);
             return true;
         }
@@ -300,8 +302,12 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("the heart's time off: the timetable put back", e);
             }
+            int started = h.offStart;
             h.offKind = 0;
             h.offStart = h.offUntil = -1;
+            // A day off a raid cut short (or their being downed in it) counts toward the wait for the next only as far as it ran.
+            bool sooner = kind == TimeOffKind.DayOff && !full && started >= 0 && (cut == "CC_Count_Cut_Danger" || cut == "CC_Count_Cut_Downed");
+            if (sooner) h.lastDayOffTick = Math.Min(h.lastDayOffTick, HeartCountMath.LastDayOffAfterCut(started, now, GenDate.TicksPerDay));
             if (p == null || p.Dead || quiet || !Heart.Eligible(p)) return;
             float eased = kind == TimeOffKind.DayOff ? HeartCountMath.DayOffEnd(full) : HeartCountMath.BadDayRelief(h.strain, full);
             if (eased > 0f) HeartLogic.Relieve(p, eased, StrainRelief.Episode);
@@ -309,7 +315,13 @@ namespace ColonyCouncil
             if (full) key = kind == TimeOffKind.DayOff ? "CC_Count_DayOff_Over" : "CC_Count_BadDay_Over";
             else key = kind == TimeOffKind.DayOff ? "CC_Count_DayOff_Cut" : "CC_Count_BadDay_Cut";
             string why = cut != null ? cut.Translate(p.Named("PAWN")).Resolve() : "";
-            Notify.Message(key.Translate(p.Named("PAWN"), why.Named("WHY")).Resolve(), p, full ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, Importance.Notable);
+            string text = key.Translate(p.Named("PAWN"), why.Named("WHY")).Resolve();
+            if (sooner)
+            {
+                float readyIn = HeartCountMath.DayOffReadyIn((now - h.lastDayOffTick) / (float)GenDate.TicksPerDay);
+                if (readyIn > 0f) text += " " + "CC_Count_DayOff_CutSooner".Translate(ReadyInText(readyIn).Named("DAYS")).Resolve();
+            }
+            Notify.Message(text, p, full ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, Importance.Notable);
             HeartView.Refresh(p, h);
         }
 

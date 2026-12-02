@@ -221,6 +221,22 @@ namespace ColonyCouncil
         /// <summary>Days until a day off can be given again (0: now).</summary>
         public static float DayOffReadyIn(float daysSinceLast) => Math.Max(0f, DayOffCooldownDays - Math.Max(0f, daysSinceLast));
 
+        /// <summary>
+        /// A day off cut short by danger, or by their being downed, counts toward the wait for the next only as far as it ran
+        /// (the review of the heart, the decrees and harm, 2 December 2026): the next may be given after that share of the five
+        /// days, so a raid in its first hour takes almost nothing from them; never a longer wait than counting from when it was
+        /// given. Ended at the player's word, or because they left or broke, the wait is the whole of it. Returns the tick to
+        /// count the wait from in place of when it was given (<paramref name="start"/>).
+        /// </summary>
+        public static int LastDayOffAfterCut(int start, int now, int ticksPerDay)
+        {
+            if (ticksPerDay <= 0 || now < start) return start;
+            float length = DayOffHours * (ticksPerDay / 24f);
+            float ran = Math.Max(0f, Math.Min(1f, (now - start) / length));
+            int full = (int)Math.Round(DayOffCooldownDays * ticksPerDay);
+            return Math.Min(start, now - full + (int)Math.Round(full * ran));
+        }
+
         // ---------------- Hearts spread a little ----------------
 
         /// <summary>
