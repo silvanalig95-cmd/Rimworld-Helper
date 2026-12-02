@@ -391,11 +391,14 @@ namespace ColonyCouncil
             return list;
         }
 
-        /// <summary>The land's own kinds that suit the season now, by a test, each with its weight on the land (times its number).</summary>
+        /// <summary>
+        /// The land's own kinds that suit the season now, by a test, each with its share of what the land's spawner would bring of
+        /// them (WildMath.SpawnShare: PokéWorld's slider first, as its spawner picks; times its number).
+        /// </summary>
         public static List<(PawnKindDef kind, float weight)> LandKinds(Map map, Func<PawnKindDef, bool> test)
         {
             var book = WildBook.Of(map);
-            var list = new List<(PawnKindDef, float)>();
+            var raw = new List<(PawnKindDef, float)>();
             var seen = new HashSet<PawnKindDef>();
             foreach (var b in map.Biomes)
                 foreach (var k in BiomeAnimals.Of(b))
@@ -403,12 +406,41 @@ namespace ColonyCouncil
                     if (k == null || !seen.Add(k) || !KindOk(k) || !test(k)) continue;
                     if (!map.mapTemperature.SeasonAndOutdoorTemperatureAcceptableFor(k.race)) continue;
                     float w = WildBook.LandWeight(map, k);
-                    if (w <= 0f) continue;
-                    var wk = book?.KindOf(k);
-                    if (wk != null && WildBook.NumbersOn) w *= wk.number;
-                    list.Add((k, w));
+                    if (w > 0f) raw.Add((k, w));
                 }
+            var list = new List<(PawnKindDef, float)>();
+            foreach (var kv in Shares(raw))
+            {
+                float w = kv.Value;
+                if (w <= 0f) continue;
+                var wk = book?.KindOf(kv.Key);
+                if (wk != null && WildBook.NumbersOn) w *= wk.number;
+                list.Add((kv.Key, w));
+            }
             return list;
+        }
+
+        /// <summary>
+        /// Kinds with their weights turned into their share of what the game's spawner brings (WildMath.SpawnShare): with PokéWorld,
+        /// its slider's share split between the Pokémon and the rest, each side by its weights; without it, the weights over their
+        /// whole. In the kinds' own order.
+        /// </summary>
+        public static Dictionary<PawnKindDef, float> Shares(IEnumerable<(PawnKindDef kind, float weight)> kinds)
+        {
+            var list = new List<(PawnKindDef kind, float weight, bool pokemon)>();
+            float pokemonSum = 0f, otherSum = 0f;
+            foreach (var (k, w) in kinds)
+            {
+                if (k == null || w <= 0f) continue;
+                bool p = PokeWorldLink.IsPokemon(k);
+                if (p) pokemonSum += w;
+                else otherSum += w;
+                list.Add((k, w, p));
+            }
+            float share = pokemonSum > 0f ? PokeWorldLink.PokemonShare() : 0f;
+            var d = new Dictionary<PawnKindDef, float>();
+            foreach (var (k, w, p) in list) d[k] = WildMath.SpawnShare(w, p, share, pokemonSum, otherSum);
+            return d;
         }
 
         /// <summary>The middle of the colony: its buildings', else its home area's.</summary>

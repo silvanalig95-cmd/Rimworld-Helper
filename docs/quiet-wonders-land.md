@@ -48,6 +48,23 @@ No god is shown (none of the gods' domains), and no words are added. Tested in `
 | `Defs/IncidentDefs/Council_Events_Land.xml`, the birds come back | two flocks flying in from an edge over the colony and coming down there, as the letter comes | nothing | |
 | `Defs/IncidentDefs/Rimfolk_Round8_Events.xml`, the pond drawn back | a few fish leaping in the water beside the mud the dry weather left, as the letter comes | nothing | fish splashing |
 
+Added in the review of the living land (2 December 2026, `docs/review-living-land.md`), where the land showed something
+without Quiet Wonders' effects:
+
+| Where | With Quiet Wonders | Without it (as before) | Sound |
+|---|---|---|---|
+| `Nature/WildMigrations.cs`, wild animals running from a big fire | dust kicked up as each breaks into a run | nothing | |
+| `Nature/WildWeather.cs`, grazers coming down to the fields in deep snow | snow (or dust) kicked up as each sets off | nothing | |
+| `WildWeather.cs`, the small game of a mild winter's spring | dust where they come onto the land | nothing | |
+| `WildWeather.cs`, a brown land's plants withering | dry leaves off each tree going bare, straw-coloured motes off grass and brush | nothing (the plant's bare look) | |
+| `Nature/WildHunt.cs`, hunters coming in on a herd's trail | dust where they come in | nothing | |
+| `Nature/NewcomerArrivals.cs`, newcomers from other lands | seeds drifting over a plant newcomer's first patch; dust where animals come onto the land | nothing | |
+| `Nature/LandSickness.cs`, a wild plant falling sick | brown leaves off a wilting tree, orange spores off rusting grass, grey mould off a rotting bush | nothing (the blighted look) | |
+| `LandSickness.cs`, the torch put to the sick plants | embers rising and a thread of smoke at the torch | the game's fire glow and smoke | |
+| `Nature/StrangeTreeCouncil.cs`, the tree from far away tended | water dropping and splashing at its foot | the game's dust puff | |
+| `Nature/StrangeTree.cs`, its young planted from its seed | seed scattered round each young tree | nothing | |
+| `Nature/TiesCouncil.cs`, the worn pasture sown again | seed blowing over the pasture | nothing | |
+
 The two events told from data carry a new effect, `DilemmaEffect_LandSight` (`birdsBack`, `strandedFish`), in their
 event's own effects; it does nothing without Quiet Wonders.
 

@@ -120,6 +120,8 @@ namespace ColonyCouncil
                 var job = JobMaker.MakeJob(JobDefOf.Goto, to);
                 job.locomotionUrgency = LocomotionUrgency.Sprint;
                 p.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
+                // Dust kicked up as it breaks into a run (Quiet Wonders', where it is on; nothing without it, as before).
+                QWLand.Running(map, p);
             }
             Tell.Message(NewsKind.Land, Importance.Notable, map, (toWater ? "CC_Wild_FireWater" : "CC_Wild_FireAway").Translate().Resolve(), new LookTargets(runners.Cast<Thing>()),
                 MessageTypeDefOf.NeutralEvent);

@@ -499,6 +499,52 @@ namespace ColonyCouncil
             return n;
         }
 
+        // ================= The wild on the move, plants that sicken, the colony's work out on the land =================
+
+        /// <summary>
+        /// Dust kicked up where an animal sets off running or comes onto the land, a puff of snow where it lies deep (the review of
+        /// 2 December 2026: animals running from a fire, grazers coming down in deep snow, hunters on a herd's trail, the small
+        /// game of a mild winter's spring, newcomers from other lands). False when nothing was shown.
+        /// </summary>
+        internal static bool Running(Map map, Pawn p)
+        {
+            if (!On || map == null || p == null || !p.Spawned || p.Map != map) return false;
+            bool snow = map.snowGrid != null && map.snowGrid.GetDepth(p.Position) >= QWLandMath.SnowPuffFrom;
+            return QuietWondersFx.Show(map, snow ? QWLandMath.SnowPuff : QWLandMath.RunDust, Flat(p.DrawPos) + Jitter(0.15f));
+        }
+
+        /// <summary>
+        /// A wild plant falling sick or withering (QWLandMath.WitherTone): a tree drops a few leaves in the colour of it, grass or a
+        /// bush gives off a few motes (a rust's orange spores, a rot's grey mould, a dry land's straw). How many; nothing without
+        /// it, where the plant's own look (blighted or bare) shows it as before.
+        /// </summary>
+        internal static int Withering(Map map, Plant p, int how)
+        {
+            if (!On || map == null || p == null || !p.Spawned || p.Map != map) return 0;
+            QWLandMath.WitherTone(how, out float r, out float g, out float b);
+            var at = Flat(p.Position.ToVector3Shifted());
+            var tint = new Color(r, g, b, 1f);
+            return p.def.plant?.IsTree == true
+                ? QuietWondersFx.Scatter(map, QWLandMath.Leaf, at, QWLandMath.LeavesFalling, 0.5f, tint)
+                : QuietWondersFx.Scatter(map, QWLandMath.Dust, at, QWLandMath.SporeMotes, 0.4f, tint);
+        }
+
+        /// <summary>A torch put to the sick plants (the council's burn): embers rising and a thread of smoke at the plant. False when nothing was shown.</summary>
+        internal static bool Torch(Map map, IntVec3 at)
+        {
+            if (!On || map == null || !at.InBounds(map)) return false;
+            var v = Flat(at.ToVector3Shifted());
+            return QuietWondersFx.Show(map, QWLandMath.Ember, v + Jitter(0.2f)) | QuietWondersFx.Show(map, QWLandMath.SmokeThread, v + Jitter(0.15f));
+        }
+
+        /// <summary>Water poured at the foot of a tree being tended: a drop falling and its splash on the soil. False when nothing was shown.</summary>
+        internal static bool Watering(Map map, IntVec3 at)
+        {
+            if (!On || map == null || !at.InBounds(map)) return false;
+            var v = Flat(at.ToVector3Shifted());
+            return QuietWondersFx.Show(map, QWLandMath.Drip, v + Jitter(0.3f)) | Made(map, QWLandMath.MudSplash, v + Jitter(0.3f));
+        }
+
         // ================= A pond drawn back =================
 
         /// <summary>

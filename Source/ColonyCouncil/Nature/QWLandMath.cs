@@ -22,6 +22,12 @@ namespace ColonyCouncil
         public const string Ember = "QW_Ember", AshNear = "QW_SnowNear", AshFar = "QW_SnowFar";
         public const string Crumb = "QW_Crumb", MiningDust = "QW_MiningDust";
 
+        /// <summary>
+        /// The wild on the move and the plants that sicken or wither (the review of 2 December 2026): dust (or snow) kicked up by
+        /// a running animal, a tree's falling leaves, motes of dust in a sickness's colour, and a thread of smoke at a torch.
+        /// </summary>
+        public const string RunDust = "QW_RunDust", SnowPuff = "QW_SnowPuff", Leaf = "QW_Leaf", Dust = "QW_Dust", SmokeThread = "QW_SmokeThread";
+
         /// <summary>Its three rock chips, picked at random for each (QWMining.ChipDef).</summary>
         public static readonly string[] Chips = { "QW_RockChip", "QW_RockChipB", "QW_RockChipC" };
 
@@ -29,7 +35,7 @@ namespace ColonyCouncil
         public static readonly string[] Effects =
         {
             FishRight, FishLeft, Frog, Splash, Ripple, Bubble, Drip, Surf, BirdBrown, BirdGrey, Seed, Mist, Steam, SpringSteam, Ember, AshNear, AshFar, Crumb, MiningDust,
-            Chips[0], Chips[1], Chips[2]
+            Chips[0], Chips[1], Chips[2], RunDust, SnowPuff, Leaf, Dust, SmokeThread
         };
 
         // ---------------- Its sounds ----------------
@@ -68,6 +74,38 @@ namespace ColonyCouncil
 
         /// <summary>Frogs out by the water when a pond rises over its banks; fish leaping in a pond drawn back.</summary>
         public const int FrogsOut = 3, StrandedFish = 4;
+
+        /// <summary>Leaves falling from a tree that sickens or withers, motes off grass or a bush, seeds over a newcomer's first plants or a field sown again.</summary>
+        public const int LeavesFalling = 3, SporeMotes = 4, SeedsWhereNew = 4;
+
+        /// <summary>Snow this deep (of the game's 0 to 1) where an animal runs puffs up as snow rather than dust.</summary>
+        public const float SnowPuffFrom = 0.25f;
+
+        /// <summary>How a plant sickens or withers, for its colour: a dry land's straw, a wilt's brown leaves, a rust's orange spores, a rot's grey mould.</summary>
+        public const int WitherDry = 0, WitherWilt = 1, WitherRust = 2, WitherRot = 3;
+
+        /// <summary>The colour a plant's sickness or withering shows in (<see cref="WitherDry"/> to <see cref="WitherRot"/>; anything else as dry).</summary>
+        public static void WitherTone(int how, out float r, out float g, out float b)
+        {
+            switch (how)
+            {
+                case WitherWilt:
+                    r = 0.55f; g = 0.4f; b = 0.2f;
+                    break;
+                case WitherRust:
+                    r = 0.86f; g = 0.46f; b = 0.16f;
+                    break;
+                case WitherRot:
+                    r = 0.56f; g = 0.58f; b = 0.52f;
+                    break;
+                default:
+                    r = 0.78f; g = 0.68f; b = 0.42f;
+                    break;
+            }
+        }
+
+        /// <summary>A sickness of the wild plants (LandSickKind: 0 the wilt, 1 the rust, 2 the rot) as its colour.</summary>
+        public static int WitherOfSickness(int kind) => kind == 1 ? WitherRust : kind == 2 ? WitherRot : WitherWilt;
 
         // ---------------- The sums ----------------
 

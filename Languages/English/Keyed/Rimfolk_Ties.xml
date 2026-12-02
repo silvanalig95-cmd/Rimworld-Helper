@@ -9,6 +9,7 @@
   <CC_Ties_Kept_Rite>The colony held a rite for {GOD} in {SEASON}.</CC_Ties_Kept_Rite>
   <CC_Ties_Dawn_rain>Rain came at first light, the morning after the rite.</CC_Ties_Dawn_rain>
   <CC_Ties_Dawn_cold>The cold snap broke at first light, the morning after the rite.</CC_Ties_Dawn_cold>
+  <CC_Ties_Dawn_coldeased>The cold eased at first light, the morning after the rite, though the winter is not over.</CC_Ties_Dawn_coldeased>
   <CC_Ties_Belief_rain>The rain that came the morning after the rite was {GOD}'s answer.</CC_Ties_Belief_rain>
   <CC_Ties_Belief_cold>The cold broke after the rite because {GOD} heard it.</CC_Ties_Belief_cold>
 

@@ -178,7 +178,8 @@ namespace ColonyCouncil
             {
                 var at = job.targetA.Thing?.Position ?? pawn.Position;
                 pawn.rotationTracker.FaceCell(at);
-                if (pawn.IsHashIntervalTick(300, delta)) FleckMaker.ThrowDustPuff(at.ToVector3Shifted(), pawn.Map, 0.6f);
+                // Water poured at its foot (Quiet Wonders', where it is on); the game's dust of the ground cleared otherwise.
+                if (pawn.IsHashIntervalTick(300, delta) && !QWLand.Watering(pawn.Map, at)) FleckMaker.ThrowDustPuff(at.ToVector3Shifted(), pawn.Map, 0.6f);
             };
             work.defaultCompleteMode = ToilCompleteMode.Delay;
             work.defaultDuration = NewcomerMath.TendTicks;

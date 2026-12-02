@@ -216,20 +216,23 @@ namespace ColonyCouncil
         // ================= A beast new to the land =================
 
         /// <summary>
-        /// A wild animal of a kind the land doesn't have (not among its wild animals, nor of the colony's own kinds), out in the
-        /// open on the map, calm, nobody's, not a god's; one of a kind the council was asked about before never. Null when none.
+        /// A wild animal of a kind the land doesn't have (not among the wild animals of any of the map's lands, nor of the colony's
+        /// own kinds), out in the open on the map, calm, nobody's, not a god's; one of a kind the council was asked about before
+        /// never. Null when none. The map's lands are all of them (GreatHerds.LandAnimals), as the wild's own passes read them: a
+        /// map with biome transitions has its swamp's or grassland's animals as its own too (the review of 2 December 2026: only the
+        /// main land's were counted, and the player's rainforest, with swamp and grassland at its edges, was asked about a bullfrog).
         /// </summary>
         public static Pawn NewBeast(Map map)
         {
             var book = TiesBook.Instance;
             if (map == null || book == null) return null;
             int hk = Homes.KeyOf(map);
-            var own = new HashSet<PawnKindDef>(BiomeAnimals.Of(map.Biome));
+            var own = new HashSet<ThingDef>(GreatHerds.LandAnimals(map).Select(k => k.race).Where(r => r != null));
             var colony = new HashSet<ThingDef>(map.mapPawns.SpawnedColonyAnimals.Select(a => a.def));
             foreach (var a in map.mapPawns.AllPawnsSpawned)
             {
                 if (a == null || a.Faction != null || a.RaceProps == null || !a.RaceProps.Animal || a.Dead || a.Downed || a.InMentalState || a.RaceProps.Dryad) continue;
-                if (a.Position.Fogged(map) || a.GetLord() != null || a.IsQuestLodger() || colony.Contains(a.def) || own.Contains(a.kindDef)) continue;
+                if (a.Position.Fogged(map) || a.GetLord() != null || a.IsQuestLodger() || colony.Contains(a.def) || own.Contains(a.def)) continue;
                 if (a.health?.hediffSet?.hediffs?.Any(h => h?.def?.defName != null && h.def.defName.StartsWith("Rimfolk_God")) == true) continue;
                 if (TiesBook.Has(book.kinds, hk, a.def.defName)) continue;
                 return a;

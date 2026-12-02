@@ -156,6 +156,12 @@ namespace ColonyCouncil
         /// <summary>Cells the water pass finds new edges with, and edge cells it works on.</summary>
         public const int WaterFind = 60, WaterWork = 100;
 
+        /// <summary>
+        /// The water bodies the pass remembers have outgrown the map's own (Odyssey makes its bodies anew as the edge moves, so each
+        /// change left the old one's cells behind): time to forget those the map no longer has (the review of 2 December 2026).
+        /// </summary>
+        public static bool TooManyBodies(int known, int now) => known > Math.Max(0, now) * 2 + 8;
+
         /// <summary>The cells looked at by each pass at its most, for the tests (each within <see cref="PassCap"/>).</summary>
         public static int[] PassCells => new[] { RegrowCells, GrazeBlocks * GrazeSamples, SickLooks + SpreadLooks, StartSamples, WaterFind + WaterWork };
 

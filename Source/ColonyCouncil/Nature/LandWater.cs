@@ -127,6 +127,7 @@ namespace ColonyCouncil
                 for (int i = 0; i < LandMath.WaterFind; i++) Know(map, b, CellFinder.RandomCell(map));
                 return;
             }
+            if (LandMath.TooManyBodies(bodyCells.Count + bodyOff.Count, bodies.Count)) Prune(bodies);
             var body = bodies[b.bodyAt % bodies.Count];
             var cells = CellsOf(map, body);
             if (cells == null)
@@ -145,6 +146,21 @@ namespace ColonyCouncil
                 }
                 Know(map, b, cells[b.bodyCellAt++]);
             }
+        }
+
+        /// <summary>The bodies remembered that no map has any more (made anew since the edge moved, or a map gone): forgotten.</summary>
+        private static void Prune(IList<WaterBody> now)
+        {
+            var keep = new HashSet<WaterBody>();
+            foreach (var m in Verse.Find.Maps)
+            {
+                var list = m?.waterBodyTracker?.Bodies;
+                if (list == null) continue;
+                foreach (var x in list) keep.Add(x);
+            }
+            foreach (var x in now) keep.Add(x);
+            foreach (var x in bodyCells.Keys.Where(x => !keep.Contains(x)).ToList()) bodyCells.Remove(x);
+            bodyOff.RemoveWhere(x => !keep.Contains(x));
         }
 
         /// <summary>A water body's cells, or null for one the water never moves (not fresh, or joined to a river, the sea or a hot spring).</summary>

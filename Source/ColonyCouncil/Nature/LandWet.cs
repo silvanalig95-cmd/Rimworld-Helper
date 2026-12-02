@@ -67,17 +67,20 @@ namespace ColonyCouncil
                 string n = c?.def?.defName;
                 if (n == "Drought" || n == "VEE_Drought") return true;
             }
-            return Running("Council_WS_Drought");
+            return Running("Council_WS_Drought", map);
         }
 
         /// <summary>The region's floods going on (a world event).</summary>
-        public static bool Flood(Map map) => map != null && Running("Council_WS_Flood");
+        public static bool Flood(Map map) => map != null && Running("Council_WS_Flood", map);
 
-        /// <summary>A world event of this name is running.</summary>
-        public static bool Running(string defName)
+        /// <summary>
+        /// A world event of this name is running for this home (one set at another home is that home's, as the climate's own
+        /// reading of them has it: LandClimate.WorldTemp); with no map, anywhere.
+        /// </summary>
+        public static bool Running(string defName, Map map = null)
         {
             var ws = WorldSituations.Instance;
-            return ws != null && ws.Running.Any(s => s.def?.defName == defName);
+            return ws != null && ws.Running.Any(s => s.def?.defName == defName && (map == null || s.ctx?.map == null || s.ctx.map == map));
         }
     }
 }

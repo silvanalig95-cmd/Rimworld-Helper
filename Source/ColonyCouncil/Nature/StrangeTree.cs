@@ -308,7 +308,10 @@ namespace ColonyCouncil
         {
             var map = by?.Map;
             if (map == null || def == null || !NewcomerArrivals.Spot(map, def, c, true)) return null;
-            return NewcomerArrivals.Set(map, def, c, NewcomerMath.SeedGrowth);
+            var young = NewcomerArrivals.Set(map, def, c, NewcomerMath.SeedGrowth);
+            // Seed scattered round the young tree as it is planted (Quiet Wonders', where it is on).
+            if (young != null) QWLand.Seeds(map, c, QWLandMath.SeedsWhereNew / 2, 0.8f);
+            return young;
         }
 
         /// <summary>The seeds taken and planted (the job done): the record and the news; the kind watched like a newcomer's.</summary>
