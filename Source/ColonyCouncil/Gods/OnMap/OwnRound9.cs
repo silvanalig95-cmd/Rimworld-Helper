@@ -260,7 +260,7 @@ namespace ColonyCouncil
         private static void StrayCatLook(OwnHappeningsBook b, Map map, int now)
         {
             var g = G("Mog");
-            if (g == null || Resting(b, OwnHappening.MogStrayCat, now) || DefDatabase<PawnKindDef>.GetNamedSilentFail("Cat") == null) return;
+            if (g == null || Resting(b, OwnHappening.MogStrayCat, now) || OwnHappenings.StrayCatKind() == null) return;
             float temp = map.mapTemperature.OutdoorTemp;
             if (temp > OwnHappeningsMath.StrayCold) return;
             var at = Doorstep(map);
@@ -270,12 +270,13 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// A cat (the game's) is found sitting on the doorstep at dawn after the hard cold night, and stays: it is the colony's now,
+        /// A house cat (any loaded: OwnHappenings.StrayCatKind) is found sitting on the doorstep at dawn after the hard cold night,
+        /// and stays: it is the colony's now,
         /// a gold light about it; the first to see it says so.
         /// </summary>
         public static bool StrayCat(OwnHappeningsBook b, God g, Map map, IntVec3 at, int now)
         {
-            var kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("Cat");
+            var kind = OwnHappenings.StrayCatKind();
             if (map == null || !at.IsValid || kind == null) return false;
             Pawn cat;
             try

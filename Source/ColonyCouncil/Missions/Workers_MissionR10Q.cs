@@ -219,13 +219,23 @@ namespace ColonyCouncil
                     Missions.Finish(m, MissionState.Failed, "lost", null);
                     return;
                 default:
-                    if (!w.Spawned) return;
+                    if (!w.Spawned)
+                    {
+                        // Somewhere it can't be set down from (a transport pod, a mod's container): the days well past, their people
+                        // take it as it is where it lies, so the quest never stays open for good.
+                        bool drafted = w.ParentHolder is Pawn_EquipmentTracker held && (held.pawn?.Drafted ?? false);
+                        if (!drafted && R10QMath.MendStuck(now - m.deadline)) Done(m, map, true, end);
+                        return;
+                    }
                     Collecting(m, map, now, end);
                     return;
             }
         }
 
-        /// <summary>Picked up by someone not mending it (a hauler, a mod's pack), or left in a pack: set down again where they are, kept aside.</summary>
+        /// <summary>
+        /// Picked up by someone not mending it (a hauler, a mod's pack), left in a pack, or taken up as someone's own weapon: set
+        /// down again where they are, kept aside.
+        /// </summary>
         private static void Unstick(Thing w)
         {
             try
@@ -237,6 +247,12 @@ namespace ColonyCouncil
                 else if (w.ParentHolder is Pawn_InventoryTracker inv && inv.pawn != null && inv.pawn.Spawned)
                 {
                     if (inv.innerContainer.TryDrop(w, inv.pawn.Position, inv.pawn.Map, ThingPlaceMode.Near, out var dropped)) dropped?.SetForbidden(true, false);
+                }
+                else if (w.ParentHolder is Pawn_EquipmentTracker eq && eq.pawn != null && eq.pawn.Spawned && !eq.pawn.Drafted && w is ThingWithComps weapon)
+                {
+                    // Taken up as someone's own weapon (by the player's order): once they are no longer drafted, set down at their
+                    // feet, kept aside again; never out of the hands of one the player is leading.
+                    eq.TryDropEquipment(weapon, out _, eq.pawn.Position, true);
                 }
             }
             catch (Exception e)
@@ -264,9 +280,9 @@ namespace ColonyCouncil
             else if (now - m.lastLook > GenDate.TicksPerDay * 3 / 2) Done(m, map, true);
         }
 
-        private void Done(Mission m, Map map, bool takeNow)
+        private void Done(Mission m, Map map, bool takeNow, MendEnd? how = null)
         {
-            var end = (MendEnd)m.lacks;
+            var end = how ?? (MendEnd)m.lacks;
             int pay = R10QMath.MendPay(m.reward, end);
             if (takeNow)
             {
@@ -699,11 +715,16 @@ namespace ColonyCouncil
             if (!line.NullOrEmpty()) Tell.Message(NewsKind.World, Importance.Important, map, line, new LookTargets(m.cell, map), MessageTypeDefOf.PositiveEvent);
         }
 
-        /// <summary>Their carts come for their share of what is in the stores: all of it, part of it, or nothing to take.</summary>
+        /// <summary>
+        /// Their carts come for their share of what came out of the seam (R10QMath.SeamDue: the share of the seam's cells dug
+        /// out), from what is in the stores: all of it, part of it, or nothing to take. Never more than the seam gave: the
+        /// colony's own stock of the same ore is no part of the bargain.
+        /// </summary>
         private void Share(Mission m, Map map)
         {
             var g = m.goals[0];
-            int take = Mathf.Min(g.count, Missions.Count(map, g.what));
+            int due = R10QMath.SeamDue(g.count, m.target, R10Q.SeamLeft(map, m.cell, Ore(m)));
+            int take = Mathf.Min(due, Missions.Count(map, g.what));
             var end = R10QMath.SeamOutcome(take, g.count, true);
             if (take > 0) StorylineRound3.Collect(map, m.faction, g.what, take, 0);
             string item = Missions.Need(new MissionGoal { what = g.what, count = take });

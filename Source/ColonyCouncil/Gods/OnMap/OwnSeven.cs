@@ -303,10 +303,26 @@ namespace ColonyCouncil
                                                          && a.CanReach(to, PathEndMode.Touch, Danger.Some))
                 .OrderBy(a => a.Position.DistanceToSquared(to)).FirstOrDefault();
 
-        /// <summary>A stray cat walking in from the edge of the land toward a place (the game's cat), or null.</summary>
+        private static List<PawnKindDef> catKinds;
+
+        /// <summary>
+        /// A house cat to come in as a stray, picked among every one loaded: the game's and the player's mods' (Vanilla Animals
+        /// Expanded's breeds; a kind the gods' belief counts as a cat, of flesh, no bigger than a cat is, never a great hunting
+        /// cat), the game's own cat where none other is (the full mod pool); null with none at all.
+        /// </summary>
+        public static PawnKindDef StrayCatKind()
+        {
+            catKinds ??= DefDatabase<PawnKindDef>.AllDefsListForReading
+                .Where(k => k?.race?.race != null && k.race.race.Animal && !k.race.race.Humanlike && k.race.race.IsFlesh
+                            && OwnHappeningsMath.HouseCat(k.race.defName, k.race.label, k.race.race.baseBodySize))
+                .GroupBy(k => k.race).Select(g => g.First()).ToList();
+            return catKinds.RandomElementWithFallback() ?? DefDatabase<PawnKindDef>.GetNamedSilentFail("Cat");
+        }
+
+        /// <summary>A stray cat walking in from the edge of the land toward a place (any house cat loaded: StrayCatKind), or null.</summary>
         public static Pawn StrayCat(Map map, IntVec3 toward)
         {
-            var kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("Cat");
+            var kind = StrayCatKind();
             if (kind == null || map == null) return null;
             try
             {

@@ -265,7 +265,11 @@ namespace ColonyCouncil
         /// <summary>No one at home whose faith holds felling trees wrong.</summary>
         public static bool TreesAllowed(Map map) => !map.mapPawns.FreeColonistsSpawned.Any(p => Beliefs.Forbids(p, Belief.NoTreeCutting));
 
-        /// <summary>The wild growth inside the colony's home area that cutting back takes (R8EMath.CutBack), nearest the middle first.</summary>
+        /// <summary>
+        /// The wild growth inside the colony's home area that cutting back takes (R8EMath.CutBack), nearest the middle first:
+        /// bushes, vines and young trees, as the letter tells; never the grass of the yard (LandPlants' grasses), which is no
+        /// jungle at the walls.
+        /// </summary>
         public static List<Plant> Overgrowth(Map map, int max)
         {
             var home = map.areaManager.Home;
@@ -274,7 +278,7 @@ namespace ColonyCouncil
             bool trees = TreesAllowed(map);
             return map.listerThings.ThingsInGroup(ThingRequestGroup.Plant).OfType<Plant>()
                 .Where(p => p.Spawned && home[p.Position] && p.Position.GetZone(map) == null && dm.DesignationOn(p) == null && !p.Position.Fogged(map)
-                            && (trees || !p.def.plant.IsTree)
+                            && (trees || !p.def.plant.IsTree) && LandPlants.ClassOf(p.def) != LandPlants.Grass
                             && !(p.HarvestableNow && (p.def.plant.harvestedThingDef?.IsNutritionGivingIngestible ?? false))
                             && R8EMath.CutBack(p.def.plant.IsTree, p.Growth, p.def.plant.Sowable && p.Position.GetZone(map) != null, !p.def.plant.allowAutoCut))
                 .OrderBy(p => p.Position.DistanceToSquared(center)).Take(Mathf.Max(0, max)).ToList();
@@ -311,7 +315,7 @@ namespace ColonyCouncil
         {
             var center = TemplatePlanner.ColonyCenter(map);
             var dm = map.designationManager;
-            foreach (var c in GenRadial.RadialCellsAround(center, R8EMath.OreReach, true))
+            foreach (var c in GenRadial.RadialCellsAround(center, Mathf.Min(R8EMath.OreReach, GenRadial.MaxRadialPatternRadius - 1f), true))
             {
                 if (!c.InBounds(map) || c.Fogged(map)) continue;
                 var m = c.GetFirstMineable(map);
@@ -466,8 +470,8 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// The wild growth inside the colony's home area cut back: up to <see cref="max"/> bushes, grass, vines and young trees (never
-    /// a crop, a grown tree, anything sown or set apart, nor a ripe food plant) marked for the game's own cutting, nearest the
+    /// The wild growth inside the colony's home area cut back: up to <see cref="max"/> bushes, vines and young trees (never the
+    /// yard's grass, a crop, a grown tree, anything sown or set apart, nor a ripe food plant) marked for the game's own cutting, nearest the
     /// middle of the colony first. Young trees only when nobody's faith at home holds felling wrong.
     /// </summary>
     public class DilemmaEffect_R8ECutBack : DilemmaEffect
@@ -560,10 +564,13 @@ namespace ColonyCouncil
         {
             var bed = p.ownership?.OwnedBed;
             if (bed == null || !bed.Spawned || bed.Map != map || bed.Medical) return null;
+            int now = Find.TickManager.TicksGame, hour = GenLocalDate.HourOfDay(map);
             foreach (var x in map.mapPawns.AllPawnsSpawned)
             {
                 if (x == p || x.Faction == null || x.Faction == Faction.OfPlayer || x.HostileTo(Faction.OfPlayer) || x.IsPrisoner || x.IsSlave) continue;
                 if (x.RaceProps?.Humanlike != true || x.Downed || x.Dead) continue;
+                // Here through the night: a trader come at first light kept nobody awake.
+                if (!R8EMath.HereOvernight(now - x.spawnedTick, hour)) continue;
                 if (!R8EMath.Near(x.Position.DistanceToSquared(bed.Position), R8EMath.GuestsNear)) continue;
                 return x.Faction.Name;
             }
@@ -582,9 +589,12 @@ namespace ColonyCouncil
         {
             var bed = p.ownership?.OwnedBed;
             if (bed == null || !bed.Spawned || bed.Map != map || bed.Medical) return null;
+            int now = Find.TickManager.TicksGame, hour = GenLocalDate.HourOfDay(map);
             foreach (var c in CampTracker.VisitorsAt(map))
             {
                 if (c == null || !c.Settled || c.Hostile || !c.center.IsValid || c.Here.Count == 0) continue;
+                // Camped there through the night: one that came this morning kept nobody awake.
+                if (c.arrivedTick < 0 || !R8EMath.HereOvernight(now - c.arrivedTick, hour)) continue;
                 if (!R8EMath.Near(c.center.DistanceToSquared(bed.Position), R8EMath.CampNear)) continue;
                 return c.faction?.Name ?? "";
             }

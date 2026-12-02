@@ -346,16 +346,19 @@ namespace ColonyCouncil
 
         private static bool Here(DilemmaContext ctx) => ctx?.stranger != null && !ctx.stranger.Dead && ctx.stranger.Spawned && ctx.stranger.Map == ctx.map;
 
+        /// <summary>The logs taken: the answer's, no more than the fire holds (the game's campfire takes 20: the rest would vanish unburned).</summary>
+        private int Logs => R8GCouncilMath.FireLogs(wood, ThingDefOf.Campfire?.GetCompProperties<CompProperties_Refuelable>()?.fuelCapacity ?? float.NaN);
+
         public override string Unavailable(DilemmaContext ctx)
         {
             if (!Here(ctx)) return "CC_R8G_Gone".Translate((ctx?.stranger?.LabelShort ?? "").Named("PAWN")).Resolve();
-            return R8GCouncil.WoodCount(ctx.map) < wood ? "CC_R8G_NoWood".Translate(wood.Named("COUNT")).Resolve() : null;
+            return R8GCouncil.WoodCount(ctx.map) < Logs ? "CC_R8G_NoWood".Translate(Logs.Named("COUNT")).Resolve() : null;
         }
 
         public override void Describe(DilemmaContext ctx, ImpactSheet sheet)
         {
             if (!Here(ctx) || ThingDefOf.Campfire == null) return;
-            sheet.Play("CC_R8G_Impact_Fire".Translate(ctx.stranger.LabelShort, wood).Resolve(), "CC_R8G_Impact_FireBrief".Translate().Resolve());
+            sheet.Play("CC_R8G_Impact_Fire".Translate(ctx.stranger.LabelShort, Logs).Resolve(), "CC_R8G_Impact_FireBrief".Translate().Resolve());
         }
 
         public override void Apply(DilemmaContext ctx)
@@ -369,8 +372,8 @@ namespace ColonyCouncil
                 var cell = CellFinder.RandomClosewalkCellNear(x.Position, map, 4, c => c.Standable(map) && !c.Roofed(map) && c.GetEdifice(map) == null && c.GetFirstItem(map) == null
                                                                                       && GenConstruct.CanPlaceBlueprintAt(def, c, Rot4.North, map).Accepted);
                 if (!cell.IsValid || cell == x.Position) return;
-                // The colony's own wood, taken from its stores.
-                int need = wood;
+                // The colony's own wood, taken from its stores: as much as the fire holds.
+                int logs = Logs, need = logs;
                 foreach (var log in R8GCouncil.StoredWood(map))
                 {
                     if (need <= 0) break;
@@ -385,7 +388,7 @@ namespace ColonyCouncil
                 if (fuel != null)
                 {
                     fuel.allowAutoRefuel = false;
-                    fuel.Refuel(Mathf.Min(wood - need, fuel.Props.fuelCapacity));
+                    fuel.Refuel(Mathf.Min(logs - need, fuel.Props.fuelCapacity));
                 }
                 OnMapTimed.Instance?.Add(new TimedThing { kind = TimedKind.Fire, map = map, things = new List<Thing> { fire }, until = Find.TickManager.TicksGame + GenDate.TicksPerDay });
                 Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R8G_FireLit".Translate(x.Named("PAWN"), (x.Faction?.Name ?? "").Named("FACTION")).Resolve(), new LookTargets(fire),
@@ -709,7 +712,9 @@ namespace ColonyCouncil
 
     /// <summary>
     /// The lights left on in rooms nobody is in (in the bedrooms only, with <see cref="bedroomsOnly"/>) marked to be switched
-    /// off, and the colony's people walk round and switch them off (the game's own switching).
+    /// off, and the colony's people walk round and switch them off (the game's own switching); for the night only, as the
+    /// question asks: at first light they are marked to be switched on again (<see cref="R8GLightsBack"/>), so no room is
+    /// left dark for the days after.
     /// </summary>
     public class DilemmaEffect_R8GLightsOut : DilemmaEffect
     {
@@ -732,13 +737,10 @@ namespace ColonyCouncil
             try
             {
                 var lights = R8GCouncil.LightsLeftOn(map, bedroomsOnly);
-                var want = AccessTools.Field(typeof(CompFlickable), "wantSwitchOn");
-                if (want == null || lights.Count == 0) return;
-                foreach (var t in lights)
-                {
-                    want.SetValue(t.TryGetComp<CompFlickable>(), false);
-                    FlickUtility.UpdateFlickDesignation(t);
-                }
+                if (!R8GLightsBack.CanSwitch || lights.Count == 0) return;
+                foreach (var t in lights) R8GLightsBack.Want(t, false);
+                // For the night only: switched on again at first light.
+                OnMapTimed.Instance?.Add(new TimedThing { kind = TimedKind.R8GLights, map = map, things = lights.ToList(), until = R8GLightsBack.Morning(map) });
                 Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R8G_LightsMarked".Translate(lights.Count.Named("N")).Resolve(), new LookTargets(lights.Take(20).ToArray()),
                     MessageTypeDefOf.NeutralEvent);
             }
@@ -746,6 +748,55 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("round 8 council: the lights", e);
             }
+        }
+    }
+
+    /// <summary>
+    /// The lights switched off for a short night (R8G-C8; OnMapTimed's TimedKind.R8GLights) switched on again at first light:
+    /// each still switched off is marked to be switched on by hand (the game's own switching), one someone switched on already
+    /// left as it is. Nothing kept but the lights and the hour.
+    /// </summary>
+    public static class R8GLightsBack
+    {
+        private static readonly System.Reflection.FieldInfo want = AccessTools.Field(typeof(CompFlickable), "wantSwitchOn");
+
+        /// <summary>The game's switch can be set from here (its field is where it was).</summary>
+        public static bool CanSwitch => want != null;
+
+        /// <summary>A light marked to be switched on or off by hand, as the game's own switch button does.</summary>
+        public static void Want(Thing t, bool on)
+        {
+            var flick = t?.TryGetComp<CompFlickable>();
+            if (flick == null || want == null) return;
+            want.SetValue(flick, on);
+            FlickUtility.UpdateFlickDesignation(t);
+        }
+
+        private static bool Wanted(Thing t)
+        {
+            var flick = t?.TryGetComp<CompFlickable>();
+            return flick == null || want == null || (bool)want.GetValue(flick);
+        }
+
+        /// <summary>The tick of the coming first light on this map (R8GCouncilMath.HoursToMorning).</summary>
+        public static int Morning(Map map) => Find.TickManager.TicksGame + R8GCouncilMath.HoursToMorning(GenLocalDate.HourOfDay(map)) * GenDate.TicksPerHour;
+
+        /// <summary>Over at first light, or once none of the lights is left.</summary>
+        public static bool Step(TimedThing k, int now) => now >= k.until || k.things.All(t => t == null || !t.Spawned);
+
+        /// <summary>First light: the lights still off are switched on again.</summary>
+        public static void End(TimedThing k)
+        {
+            int n = 0;
+            foreach (var t in k.things)
+            {
+                if (t == null || !t.Spawned || t.Map != k.map || Wanted(t)) continue;
+                Want(t, true);
+                n++;
+            }
+            if (n > 0 && k.map != null)
+                Tell.Message(NewsKind.Colony, Importance.Flavor, k.map, "CC_R8G_LightsBack".Translate(n.Named("N")).Resolve(),
+                    new LookTargets(k.things.Where(t => t != null && t.Spawned).Take(20).ToArray()), MessageTypeDefOf.NeutralEvent);
         }
     }
 

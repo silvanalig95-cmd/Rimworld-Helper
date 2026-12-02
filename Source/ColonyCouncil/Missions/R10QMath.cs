@@ -181,6 +181,16 @@ namespace ColonyCouncil
             return progress >= 0.5f ? MendEnd.Half : MendEnd.Unmended;
         }
 
+        /// <summary>
+        /// The weapon still out of reach (in a transport pod, a mod's container) a whole day after the days were up: their
+        /// people take it as it is where it lies, so the quest is never open for good. <paramref name="ticksPast"/> since the
+        /// deadline.
+        /// </summary>
+        public static bool MendStuck(int ticksPast) => ticksPast >= DayTicks;
+
+        /// <summary>A day in the game's ticks.</summary>
+        public const int DayTicks = 60000;
+
         /// <summary>The pay by how it ended: all of it mended, half for half the mending, else nothing.</summary>
         public static int MendPay(int reward, MendEnd end) => end == MendEnd.Mended ? Math.Max(0, reward) : end == MendEnd.Half ? HalfPay(reward) : 0;
 
@@ -220,6 +230,19 @@ namespace ColonyCouncil
 
         /// <summary>Their prospector taps the rock this long before the seam shows (ticks: about an hour).</summary>
         public const int ProspectTicks = 2500;
+
+        /// <summary>
+        /// What of their share has come out of the rock: their whole share once the seam is dug out, else the share of its
+        /// cells dug (rounded up), nothing while none is. <paramref name="placed"/> the seam's cells, <paramref name="left"/>
+        /// those still standing.
+        /// </summary>
+        public static int SeamDue(int share, int placed, int left)
+        {
+            if (share <= 0 || placed <= 0) return 0;
+            if (left <= 0) return share;
+            int dug = Math.Max(0, placed - Math.Min(left, placed));
+            return Math.Min(share, (int)Math.Ceiling(share * (double)dug / placed));
+        }
 
         /// <summary>Where the share stands: all of it stored, else at the time's end half of it at least, or less.</summary>
         public static SeamEnd SeamOutcome(int have, int share, bool timeUp)

@@ -89,8 +89,38 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// The rock here stands between two places: open ground on two sides of it that are not one room (a room and the
+        /// outside, two rooms, a room and a door). Dug out, it would open one into the other (the cold or the heat in, a way
+        /// for raiders through a mountain home's wall), so a cellar or a seam never takes it.
+        /// </summary>
+        public static bool Divides(Map map, IntVec3 c) => OpensOnto(map, c, null, out _);
+
+        /// <summary>
+        /// The room this rock borders (<paramref name="side"/>, the first one found), and whether it also borders open ground of
+        /// another (with <paramref name="only"/> given: any room but that one). A hollow dug from one room never reaches
+        /// another: each of its cells borders the room it is dug from and no other, so two layers of a wall are never taken
+        /// either, the one by the room and the one by the outside.
+        /// </summary>
+        public static bool OpensOnto(Map map, IntVec3 c, Room only, out Room side)
+        {
+            side = only;
+            if (map == null || !c.InBounds(map)) return false;
+            foreach (var d in GenAdj.CardinalDirections)
+            {
+                var n = c + d;
+                if (!n.InBounds(map) || !n.Standable(map)) continue;
+                var room = n.GetRoom(map);
+                if (room == null) continue;
+                if (side == null) side = room;
+                else if (room != side) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// The rock cells a cold room (or a niche) would be dug out of: natural rock (no ore) beside open ground nearest the
-        /// colony's stores, and the rock behind it, cell by cell into the hill; none marked already. At most <paramref name="max"/>.
+        /// colony's stores, and the rock behind it, cell by cell into the hill; none marked already, and never rock that stands
+        /// between two places (<see cref="Divides"/>: a wall of a mountain home). At most <paramref name="max"/>.
         /// </summary>
         public static List<IntVec3> CellarCells(Map map, int max)
         {
@@ -99,9 +129,10 @@ namespace ColonyCouncil
             var mid = TemplatePlanner.ColonyCenter(map);
             var dm = map.designationManager;
             IntVec3 face = IntVec3.Invalid;
+            Room from = null;
             foreach (var c in GenRadial.RadialCellsAround(mid, R9WMath.RockReach, true))
             {
-                if (!c.InBounds(map) || !Rock(map, c) || dm.DesignationAt(c, DesignationDefOf.Mine) != null) continue;
+                if (!c.InBounds(map) || !Rock(map, c) || dm.DesignationAt(c, DesignationDefOf.Mine) != null || OpensOnto(map, c, null, out from) || from == null) continue;
                 if (!GenAdj.CardinalDirections.Any(d => (c + d).InBounds(map) && (c + d).Standable(map) && !(c + d).Fogged(map))) continue;
                 face = c;
                 break;
@@ -113,7 +144,8 @@ namespace ColonyCouncil
             while (open.Count > 0 && cells.Count < max)
             {
                 var c = open.Dequeue();
-                if (!Rock(map, c) || dm.DesignationAt(c, DesignationDefOf.Mine) != null) continue;
+                // Into the hill from the one side only: never rock that also borders another room or the outside.
+                if (!Rock(map, c) || dm.DesignationAt(c, DesignationDefOf.Mine) != null || OpensOnto(map, c, from, out _)) continue;
                 cells.Add(c);
                 foreach (var d in GenAdj.CardinalDirections.OrderBy(d => (c + d).DistanceToSquared(face)))
                 {

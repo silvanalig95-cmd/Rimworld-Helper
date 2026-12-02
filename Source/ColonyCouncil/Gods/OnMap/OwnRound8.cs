@@ -171,7 +171,7 @@ namespace ColonyCouncil
                 fish.stackCount = Math.Max(1, Math.Min(def.stackLimit, Rand.RangeInclusive(OwnHappeningsMath.FishStackMin, OwnHappeningsMath.FishStackMax)));
                 GenPlace.TryPlaceThing(fish, c, map, ThingPlaceMode.Near);
                 if (QWGodFx.WaterSigns(map, c.ToVector3Shifted(), 2, 0.4f) == 0) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1.2f, 2f);
-                OwnHappenings.Glow(map, c, WaterBlue, 3, 0.8f, 0.35f);
+                OwnHappenings.Glow(map, c, WaterBlue, 3, 0.8f, 0.35f, "Murmur");
             }
             OwnHappenings.Came(b, OwnHappening.MurmurFishRain, now);
             string label = def.label;
@@ -228,7 +228,7 @@ namespace ColonyCouncil
             bool nearLeftOut = leftOut.Any(c => beast.Position.InHorDistOf(c, OwnHappeningsMath.GraveWatchReach));
             var place = (nearLeftOut ? leftOut : graves).OrderBy(c => c.DistanceToSquared(beast.Position)).First();
             var seat = SeatToward(map, place, beast.Position);
-            bool cat = seat.IsValid && (OwnHappenings.ColonyCat(map, seat) != null || DefDatabase<PawnKindDef>.GetNamedSilentFail("Cat") != null);
+            bool cat = seat.IsValid && (OwnHappenings.ColonyCat(map, seat) != null || OwnHappenings.StrayCatKind() != null);
             var t = OwnHappeningsMath.GraveWatchTrigger(!nearLeftOut, nearLeftOut, cat);
             if (!OwnHappenings.Calls(b, OwnHappening.MogGraveWatch, t, g, map, now)) return;
             BeginGraveWatch(b, map, beast, place, now);
@@ -284,7 +284,7 @@ namespace ColonyCouncil
                 }
                 // There: it sits on the grave facing the beast, and the beast turns and goes off the land.
                 OwnHappenings.Lead(s.cat, s.catAt, GenDate.TicksPerHour * 4);
-                OwnHappenings.Glow(map, s.catAt, Gold, 6, 0.8f, 0.4f);
+                OwnHappenings.Glow(map, s.catAt, Gold, 6, 0.8f, 0.4f, "Mog");
                 var beast = s.beast;
                 if (beast == null || beast.Dead || !beast.Spawned || beast.Map != map || beast.Faction != null || beast.InMentalState)
                 {
@@ -389,7 +389,7 @@ namespace ColonyCouncil
             }
             var cold = p.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Hypothermia);
             if (cold != null) cold.Severity = OwnHappeningsMath.WindbreakSeverity(cold.Severity);
-            OwnHappenings.Glow(map, p.Position, White, 6, 1.2f, 0.4f);
+            OwnHappenings.Glow(map, p.Position, White, 6, 1.2f, 0.4f, "Hush");
             OwnHappenings.Stand(p, (p.Position + IntVec3.FromVector3(dir * 2f)).ClampInsideMap(map), 400);
             OwnHappenings.Came(b, OwnHappening.HushWindbreak, now);
             OwnHappenings.Say(p, "r8windbreak", g);
@@ -459,7 +459,7 @@ namespace ColonyCouncil
                 plant.Growth = Rand.Range(0.15f, 0.35f);
                 GenSpawn.Spawn(plant, c, map);
             }
-            OwnHappenings.Glow(map, tree.Position, Green, 8, 2f, 0.45f);
+            OwnHappenings.Glow(map, tree.Position, Green, 8, 2f, 0.45f, "Hollin");
             OwnHappenings.Came(b, OwnHappening.HollinCleanGround, now);
             string what = tree.def.label, place = StorytellerEvents.Direction(map, tree.Position);
             OwnHappenings.CardOf(g, map, null, "CC_GodR8_CleanGround_Title", "CC_GodR8_CleanGround_TitleNamed",
@@ -535,8 +535,10 @@ namespace ColonyCouncil
                 if (GenPlace.TryPlaceThing(thing, at, map, ThingPlaceMode.Near)) labels.Add(d.label);
             }
             if (labels.Count == 0) return false;
-            for (int i = 0; i < 6; i++) FleckMaker.ThrowDustPuff(at.ToVector3Shifted() + new Vector3(Rand.Range(-1f, 1f), 0f, Rand.Range(-1f, 1f)), map, 1.2f);
-            OwnHappenings.Glow(map, at, Sand, 5, 1f, 0.4f);
+            // The sand blowing off the packs: Quiet Wonders' dust (sandier on sand), the game's own puffs where it is off.
+            if (!QWSweep.Dust(map, at, 1.4f))
+                for (int i = 0; i < 6; i++) FleckMaker.ThrowDustPuff(at.ToVector3Shifted() + new Vector3(Rand.Range(-1f, 1f), 0f, Rand.Range(-1f, 1f)), map, 1.2f);
+            OwnHappenings.Glow(map, at, Sand, 5, 1f, 0.4f, "Ducat");
             OwnHappenings.Came(b, OwnHappening.DucatLostCaravan, now);
             string goods = labels.ToCommaList(true), place = StorytellerEvents.Direction(map, at);
             OwnHappenings.CardOf(g, map, null, "CC_GodR8_LostCaravan_Title", "CC_GodR8_LostCaravan_TitleNamed",

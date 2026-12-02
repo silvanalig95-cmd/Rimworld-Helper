@@ -59,7 +59,8 @@ the missions' one draw (`MissionPool`), not again for a season.
 6. **Their road cleared of snow** (`HappeningWorker_MissionR10QSnowRoad`; winter, deep snow). A road three cells wide from
    the edge of the map toward the colony goes into the colony's own snow-clearing area, and its cleaners shovel it. Nine
    cells in ten clear by the day, their people pay and their caravan (the game's own trader caravan) comes along the road to
-   trade; half, half the pay and no caravan. The road stays in the snow-clearing area.
+   trade; half, half the pay and no caravan. Once it is over the road is taken out of the snow-clearing area again (the review of
+   rounds 8 to 10).
 
 ## The two storylines
 

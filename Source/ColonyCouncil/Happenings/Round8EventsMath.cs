@@ -95,8 +95,11 @@ namespace ColonyCouncil
 
         // ---------------- The prospector (R8E-C3) ----------------
 
-        /// <summary>How far from the colony's middle the vein may lie, and the most cells of it marked.</summary>
-        public const float OreReach = 60f;
+        /// <summary>
+        /// How far from the colony's middle the vein may lie, and the most cells of it marked. Inside the game's radial pattern
+        /// (GenRadial: about 56 cells; a wider look logs an error every time, as the prospector's first reach of 60 did).
+        /// </summary>
+        public const float OreReach = 50f;
         public const int OreMax = 14;
 
         // ---------------- The small troubles of visitors (R8E-N1, R8E-N2) ----------------
@@ -108,5 +111,19 @@ namespace ColonyCouncil
         public const float CampNear = 26f;
 
         public static bool Near(float distSquared, float within) => distSquared <= within * within;
+
+        /// <summary>The night the troubles tell of began at this hour of the evening before.</summary>
+        public const int NightFrom = 22;
+
+        /// <summary>
+        /// The guests or the camp were here through the night: on the map since the night began (<paramref name="ticksHere"/>
+        /// since they came, <paramref name="hourNow"/> the morning's hour; 2500 ticks an hour). One come at first light kept
+        /// nobody awake.
+        /// </summary>
+        public static bool HereOvernight(int ticksHere, int hourNow)
+        {
+            int hours = ((hourNow - NightFrom) % 24 + 24) % 24;
+            return ticksHere >= hours * 2500;
+        }
     }
 }

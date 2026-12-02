@@ -436,7 +436,7 @@
       </li>
       <li Class="ColonyCouncil.MissionText">
         <terms>
-          <li>The road is marked on the colony's map, {COUNT} cells wide in from the edge of its land, and put in the colony's snow-clearing area, so its cleaners shovel it as part of their work. If nine cells in ten are clear within {DAYS}, {FACTION} pay {ITEM} and their caravan comes along the road to trade; if half are clear, they pay half and do not come. The road stays in the snow-clearing area afterwards.\n\nIf less than half is clear, {FACTION} will be disappointed in the colony.</li>
+          <li>The road is marked on the colony's map, {COUNT} cells wide in from the edge of its land, and put in the colony's snow-clearing area, so its cleaners shovel it as part of their work. If nine cells in ten are clear within {DAYS}, {FACTION} pay {ITEM} and their caravan comes along the road to trade; if half are clear, they pay half and do not come. Once it is over, the road is taken out of the snow-clearing area again.\n\nIf less than half is clear, {FACTION} will be disappointed in the colony.</li>
         </terms>
         <accepted>
           <li>The road on the {TALE} side of the colony's land is marked and in the snow-clearing area.</li>

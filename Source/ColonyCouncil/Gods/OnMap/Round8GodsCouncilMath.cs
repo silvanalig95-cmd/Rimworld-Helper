@@ -177,6 +177,26 @@ namespace ColonyCouncil
         public const float MouserBodyMax = 0.4f;
         public const int MouserHours = 3;
 
+        /// <summary>
+        /// A house cat by its race's name and size (as the gods' belief counts cats: "cat" or "... cat", the game's Cat), no
+        /// bigger than one (a great hunting cat is no stray at the door), never an undead one: any mod's breed, for the strays.
+        /// </summary>
+        public static bool HouseCat(string defName, string label, float bodySize)
+        {
+            string l = (label ?? "").Trim().ToLowerInvariant(), d = defName ?? "";
+            bool cat = d == "Cat" || l == "cat" || l.EndsWith(" cat");
+            return cat && !float.IsNaN(bodySize) && bodySize > 0f && bodySize <= 1f && d.IndexOf("Undead", StringComparison.OrdinalIgnoreCase) < 0
+                   && l.IndexOf("undead", StringComparison.Ordinal) < 0;
+        }
+
+        /// <summary>
+        /// A wild beast the cat may go after: small enough, one the game lets a hunter take (its own predators leave some be),
+        /// and never one that bursts when it dies (a boomrat's blast and its fire in the stores would hurt the cat and burn the
+        /// food, a hurt outside the shared budget).
+        /// </summary>
+        public static bool MouserPrey(float bodySize, bool predatorPrey, bool bursts) =>
+            !float.IsNaN(bodySize) && bodySize <= MouserBodyMax && predatorPrey && !bursts;
+
         /// <summary>Vermin on the colony's ground with a cat of the colony's free to go after it, and two to come and look; strongly in the stores.</summary>
         public static GodPaceMath.Trigger MouserTrigger(bool vermin, bool inStores, bool cat, bool two) =>
             !vermin || !cat || !two ? GodPaceMath.Trigger.None : Pick(true, inStores);
@@ -202,6 +222,12 @@ namespace ColonyCouncil
         /// <summary>The cold that calls it (degrees), the cold that calls it with nobody chilled yet, and the wood the fire takes.</summary>
         public const float TravellersCold = -10f, TravellersBitter = -18f;
         public const int FireWood = 30, MealsOut = 3;
+
+        /// <summary>
+        /// The logs the travellers' fire takes from the stores: the answer's, but never more than the fire can hold (the game's
+        /// campfire takes twenty; any more would vanish from the stores unburned). Its whole when the fire's hold isn't known.
+        /// </summary>
+        public static int FireLogs(int wood, float capacity) => float.IsNaN(capacity) || capacity <= 0f ? Math.Max(0, wood) : Math.Max(0, Math.Min(wood, (int)Math.Floor(capacity)));
 
         public static bool TravellersChilled(float outdoorTemp, bool anyChilled) =>
             !float.IsNaN(outdoorTemp) && outdoorTemp <= TravellersCold && (anyChilled || outdoorTemp <= TravellersBitter);
@@ -257,6 +283,16 @@ namespace ColonyCouncil
 
         public static bool PowerShort(float stored, float capacity, float gain, int lightsOn) =>
             !float.IsNaN(stored) && !float.IsNaN(capacity) && capacity > 0f && stored < capacity * PowerLow && gain < 0f && lightsOn >= LightsOnFrom;
+
+        /// <summary>The hour of first light, when the lights switched off for the night are switched on again.</summary>
+        public const int MorningHour = 6;
+
+        /// <summary>Hours from <paramref name="hour"/> to the coming first light (three at least: a night, not a moment).</summary>
+        public static int HoursToMorning(int hour)
+        {
+            int h = ((MorningHour - hour) % 24 + 24) % 24;
+            return h < 3 ? h + 24 : h;
+        }
 
         // ---------------- The child afraid of the dark ----------------
 

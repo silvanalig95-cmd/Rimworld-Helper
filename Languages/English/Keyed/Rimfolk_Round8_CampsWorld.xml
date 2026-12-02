@@ -15,6 +15,7 @@
   <CC_R8C_Well_Done>{X_nameDef} and the well-diggers have reached water at the edge of the colony's ground, and the colony has a well there now.</CC_R8C_Well_Done>
   <CC_R8C_Well_HoleDone>{X_nameDef} and the well-diggers have dug down to water at the edge of the colony's ground, and it has filled a water hole.</CC_R8C_Well_HoleDone>
   <CC_R8C_Well_Refund>The well-diggers never started on the colony's well, and one of them is bringing the {COUNT} silver back to the gate.</CC_R8C_Well_Refund>
+  <CC_R8C_Well_RefundUnfinished>The well-diggers had to go before the colony's well was dug, and one of them is bringing the {COUNT} silver back to the gate.</CC_R8C_Well_RefundUnfinished>
   <CC_R8C_Well_Busy>They are already digging the colony's well.</CC_R8C_Well_Busy>
   <CC_R8C_Well_NoSite>There is no open ground at the edge of the colony's land for them to dig.</CC_R8C_Well_NoSite>
 
@@ -41,6 +42,7 @@
   <CC_R8C_School_Learned>{X} has worked with {ANIMAL} at the horse-breakers' camp, and it has learned {LESSON}.</CC_R8C_School_Learned>
   <CC_R8C_School_Step>{X} has worked with {ANIMAL} at the horse-breakers' camp, and it is a step further in {LESSON}.</CC_R8C_School_Step>
   <CC_R8C_School_Refund>The colony's animal was never brought to the horse-breakers, and one of them is bringing the {COUNT} silver back to the gate.</CC_R8C_School_Refund>
+  <CC_R8C_School_RefundStrayed>The colony's animal would not stay at the horse-breakers' camp long enough to be schooled, and one of them is bringing the {COUNT} silver back to the gate.</CC_R8C_School_RefundStrayed>
   <CC_R8C_School_Busy>They are already schooling one of the colony's animals.</CC_R8C_School_Busy>
   <CC_R8C_School_NoAnimal>None of the colony's animals that walk free has anything left to learn.</CC_R8C_School_NoAnimal>
 

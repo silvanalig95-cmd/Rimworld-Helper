@@ -272,14 +272,18 @@ namespace ColonyCouncil
     {
         public override OwnHappening H => OwnHappening.MogMouser;
 
-        /// <summary>A small wild beast on the colony's home ground (not a cat), in the stores first.</summary>
+        /// <summary>It bursts when it dies (the game's boomrat and boomalope, a mod's beast of the kind): its death is a blast.</summary>
+        public static bool Bursts(Pawn p) => (p?.RaceProps?.deathAction?.workerClass?.Name.IndexOf("Explosion", StringComparison.OrdinalIgnoreCase) ?? -1) >= 0;
+
+        /// <summary>A small wild beast on the colony's home ground (not a cat) that a cat may take (OwnHappeningsMath.MouserPrey), in the stores first.</summary>
         public static Pawn Vermin(Map map, out bool inStores)
         {
             inStores = false;
             if (map == null) return null;
             var home = map.areaManager.Home;
             var v = map.mapPawns.AllPawnsSpawned.Where(p => p.RaceProps?.Animal == true && p.Faction == null && !p.Dead && !p.Downed && !PawnGods.IsCat(p)
-                                                            && p.BodySize <= OwnHappeningsMath.MouserBodyMax && home[p.Position] && !p.Position.Fogged(map))
+                                                            && OwnHappeningsMath.MouserPrey(p.BodySize, p.RaceProps.canBePredatorPrey, Bursts(p))
+                                                            && home[p.Position] && !p.Position.Fogged(map))
                 .OrderByDescending(p => map.zoneManager.ZoneAt(p.Position) is Zone_Stockpile ? 1 : 0).FirstOrDefault();
             if (v != null) inStores = map.zoneManager.ZoneAt(v.Position) is Zone_Stockpile;
             return v;

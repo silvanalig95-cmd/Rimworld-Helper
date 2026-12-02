@@ -251,7 +251,7 @@ namespace ColonyCouncil
                 if (!rock.IsValid) continue;
                 faces++;
                 if (!map.reachability.CanReach(center, c, PathEndMode.OnCell, tp)) continue;
-                if (GenRadial.RadialCellsAround(rock, R10QSeamRadius, true).Count(x => PlainRock(map, x)) < cells) continue;
+                if (SeamRock(map, rock).Count < cells) continue;
                 if (GenRadial.RadialCellsAround(rock, R10QSeamRadius + 1f, true).Any(x => x.InBounds(map) && x.GetEdifice(map) is Building b && b.def.building?.isResourceRock == true)) continue;
                 spot = rock;
                 stand = c;
@@ -263,12 +263,25 @@ namespace ColonyCouncil
         /// <summary>How far round the seam's first cell its ore lies (cells).</summary>
         public const float R10QSeamRadius = 3.9f;
 
-        /// <summary>The seam: plain rock round the spot made ore, the nearest first, up to <paramref name="n"/> cells, each marked for the colony's miners.</summary>
+        /// <summary>
+        /// The plain rock round the spot a seam may lie in, the nearest first: never rock that also borders another room or the
+        /// outside than the side the spot faces (R9WCouncil.OpensOnto), so digging the seam out never opens a way through a
+        /// mountain home's wall or into a cave.
+        /// </summary>
+        public static List<IntVec3> SeamRock(Map map, IntVec3 spot)
+        {
+            if (map == null || !spot.IsValid) return new List<IntVec3>();
+            R9WCouncil.OpensOnto(map, spot, null, out var side);
+            return GenRadial.RadialCellsAround(spot, R10QSeamRadius, true).Where(x => PlainRock(map, x) && !R9WCouncil.OpensOnto(map, x, side, out _))
+                .OrderBy(x => x.DistanceToSquared(spot)).ToList();
+        }
+
+        /// <summary>The seam: plain rock round the spot made ore (SeamRock), the nearest first, up to <paramref name="n"/> cells, each marked for the colony's miners.</summary>
         public static List<IntVec3> PlaceSeam(Map map, IntVec3 spot, ThingDef ore, int n)
         {
             var placed = new List<IntVec3>();
             if (map == null || ore == null || !spot.IsValid) return placed;
-            foreach (var c in GenRadial.RadialCellsAround(spot, R10QSeamRadius, true).Where(x => PlainRock(map, x)).OrderBy(x => x.DistanceToSquared(spot)).Take(n).ToList())
+            foreach (var c in SeamRock(map, spot).Take(n).ToList())
             {
                 try
                 {

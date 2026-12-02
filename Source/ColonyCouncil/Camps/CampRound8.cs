@@ -58,6 +58,20 @@ namespace ColonyCouncil
         public static void Refund(Camp c, int fee, string key, Pawn colonist) => CampRound3.Refund(c, fee, key, colonist);
 
         /// <summary>
+        /// One step of a lesson given to one of the colony's animals by someone not of the colony (a horse-breaker, a visiting
+        /// trainer): the game's own training, but the animal keeps the master it had. The game makes whoever finishes its
+        /// obedience its master when it has none, and a visitor who walks off the land is no master for the colony's animal.
+        /// </summary>
+        public static void TrainKeepingMaster(Pawn a, TrainableDef td, Pawn trainer)
+        {
+            if (a?.training == null || td == null) return;
+            var before = a.playerSettings?.Master;
+            a.training.Train(td, trainer);
+            var after = a.playerSettings?.Master;
+            if (after != before && after != null && after.Faction != a.Faction) a.playerSettings.Master = before;
+        }
+
+        /// <summary>
         /// A splash where the water is worked: Quiet Wonders' splashes and rings where it is on (Integrations/QWPCamps.cs),
         /// with <paramref name="haul"/> the sound of fish in the net too; the game's own after.
         /// </summary>
@@ -391,7 +405,8 @@ namespace ColonyCouncil
 
         public override void Leaving(Camp c)
         {
-            // Half dug or more: they finish it before they go. Asked for and never begun: the fee goes back.
+            // Half dug or more: they finish it before they go. Asked for and never begun, or begun and left unfinished (less than
+            // half dug, or nowhere left to finish it): no well stands, and the fee goes back.
             var st = StateOf(c);
             if (st == null || !st.ordered || st.done) return;
             if (st.turns * 2 >= R8CMath.DigTurns)
@@ -399,9 +414,8 @@ namespace ColonyCouncil
                 Finish(c, st);
                 if (st.done) return;
             }
-            if (st.turns > 0) return;
             st.ordered = false;
-            R8CCamps.Refund(c, st.fee, "CC_R8C_Well_Refund", null);
+            R8CCamps.Refund(c, st.fee, st.turns > 0 ? "CC_R8C_Well_RefundUnfinished" : "CC_R8C_Well_Refund", null);
         }
 
         public override void AddMarks(Camp c, HashSet<string> marks)
@@ -1047,7 +1061,7 @@ namespace ColonyCouncil
             if (st.withFrom >= 0 && R8CCamps.Now - st.withFrom > GenDate.TicksPerDay / 2)
             {
                 // Never kept with them long enough (it kept wandering off): given up, the fee back.
-                R8CCamps.Refund(c, st.fee, "CC_R8C_School_Refund", null);
+                R8CCamps.Refund(c, st.fee, "CC_R8C_School_RefundStrayed", null);
                 st.animal = null;
                 st.withFrom = -1;
                 st.hoursWith = 0;
@@ -1096,7 +1110,7 @@ namespace ColonyCouncil
             int steps = R8CMath.Steps(trainer?.skills?.GetSkill(SkillDefOf.Animals)?.Level ?? 0);
             try
             {
-                for (int i = 0; i < steps && !a.training.HasLearned(td); i++) a.training.Train(td, trainer);
+                for (int i = 0; i < steps && !a.training.HasLearned(td); i++) R8CCamps.TrainKeepingMaster(a, td, trainer);
             }
             catch (Exception e)
             {
