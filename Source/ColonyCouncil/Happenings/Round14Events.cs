@@ -282,9 +282,15 @@ namespace ColonyCouncil
             return t != null && (t == TimeAssignmentDefOf.Work || t == TimeAssignmentDefOf.Anything);
         }
 
-        /// <summary>Those who would keep the hour: the faith's believers at home (without Ideology, everyone grown), with a timetable.</summary>
+        /// <summary>
+        /// They already have an hour off work among the evening's prayer hours (recreation or meditation: one this event gave them,
+        /// or the player's own), so the event asks no second hour of them.
+        /// </summary>
+        public static bool HourKept(Pawn p) => p?.timetable != null && RR14Math.EveningHourKept(R14Math.PrayerHours.Select(h => p.timetable.GetAssignment(h)?.defName));
+
+        /// <summary>Those who would keep the hour: the faith's believers at home (without Ideology, everyone grown), with a timetable and no evening hour off yet.</summary>
         public static List<Pawn> Keepers(Map map, Ideo faith) =>
-            Grown(map).Where(p => p.timetable != null && (faith == null || Faiths.Of(p) == faith)).ToList();
+            Grown(map).Where(p => p.timetable != null && (faith == null || Faiths.Of(p) == faith) && !HourKept(p)).ToList();
 
         private static bool PrayerHourNow(Map map, out R14Found found)
         {
@@ -311,9 +317,10 @@ namespace ColonyCouncil
                 return false;
             }
             if (grown.Count < R14Math.GrownFrom) return false;
+            var all = Keepers(map, null);
             foreach (int h in R14Math.PrayerHours)
             {
-                int working = grown.Count(p => Working(p, h));
+                int working = all.Count(p => Working(p, h));
                 if (!R14Math.WantsPrayerHour(working, true)) continue;
                 found = new R14Found { who = VarietyThree.Best(grown, SkillDefOf.Social), place = place, placeName = place.def.label, count = working, note = "plain,h" + h };
                 return found.who != null;
@@ -355,6 +362,19 @@ namespace ColonyCouncil
             try
             {
                 return !r.ChosenPawns().Any();
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>The game holds the role active (enough believers of the faith in the colony): only then does its holder get its powers.</summary>
+        private static bool Active(Precept_Role r)
+        {
+            try
+            {
+                return r.Active;
             }
             catch
             {
@@ -412,7 +432,7 @@ namespace ColonyCouncil
             if (name.NullOrEmpty() || faith == null) return null;
             try
             {
-                return faith.RolesListForReading.FirstOrDefault(r => r?.def?.defName == name && Empty(r));
+                return faith.RolesListForReading.FirstOrDefault(r => r?.def?.defName == name && Empty(r) && Active(r));
             }
             catch (Exception e)
             {
@@ -450,7 +470,8 @@ namespace ColonyCouncil
             {
                 if (!Specialist(r) || !Empty(r)) continue;
                 var fit = grown.Where(p => YearFour.CanGuide(r, p)).ToList();
-                if (!R14Math.RoleOpen(true, fit.Count)) continue;
+                // Never a role the game holds inactive (too few believers): its holder would get none of its powers.
+                if (!RR14Math.RoleOffered(true, Active(r), fit.Count)) continue;
                 var skills = RoleSkills(r);
                 fit = fit.OrderByDescending(p => Fitness(p, skills)).ThenByDescending(Faiths.Certainty).ToList();
                 found = new R14Found { who = fit[0], second = fit[1], beast = faith.name, tale = r.LabelCap, note = "faith,role:" + r.def.defName };
@@ -570,16 +591,27 @@ namespace ColonyCouncil
             return true;
         }
 
+        /// <summary>
+        /// A drink without alcohol to make for the feast: a fluid a teetotaler may have, never a dessert the game files as a social
+        /// drug (Vanilla Cooking Expanded's) nor one made from people (Vanilla Brewing Expanded's cannibal coffee).
+        /// </summary>
+        public static bool SoftDrink(ThingDef d) =>
+            d?.ingestible != null && RR14Math.SoftDrink((d.ingestible.foodType & FoodTypeFlags.Fluid) != 0,
+                d.GetCompProperties<CompProperties_Drug>()?.teetotalerCanConsume == true, d.ingestible.sourceDef?.race?.Humanlike == true);
+
+        /// <summary>How many one batch of a recipe makes (two cups of tea from one go at the bench, say).</summary>
+        public static int PerBatch(RecipeDef r) => Math.Max(1, r?.products?.FirstOrDefault(p => p?.thingDef != null && p.thingDef == r.ProducedThingDef)?.count ?? 1);
+
         /// <summary>A drink with no alcohol the colony's own benches make (tea, coffee, juice of any mod), the bench and the recipe; false when none.</summary>
         public static bool SoftDrinkBill(Map map, out Building_WorkTable bench, out RecipeDef recipe)
         {
             bench = null;
             recipe = null;
             if (map == null) return false;
-            foreach (var b in map.listerBuildings.allBuildingsColonist.OfType<Building_WorkTable>().Where(b => b.Spawned))
+            foreach (var b in map.listerBuildings.allBuildingsColonist.OfType<Building_WorkTable>().Where(b => b.Spawned && b.CurrentlyUsableForBills()))
             {
                 var r = b.def.AllRecipes?.FirstOrDefault(x => x?.ProducedThingDef != null && x.AvailableNow && ToastDrinks.IsToastDrink(x.ProducedThingDef)
-                                                              && x.ProducedThingDef.GetCompProperties<CompProperties_Drug>()?.teetotalerCanConsume == true);
+                                                              && x.ProducedThingDef.GetCompProperties<CompProperties_Drug>()?.teetotalerCanConsume == true && SoftDrink(x.ProducedThingDef));
                 if (r == null) continue;
                 bench = b;
                 recipe = r;
@@ -684,7 +716,8 @@ namespace ColonyCouncil
                                               p.equipment?.Primary?.def?.IsRangedWeapon == true) && PeopleEvents2.MayLeave(p, map))
                 .OrderByDescending(p => VarietyThree.Level(p, SkillDefOf.Shooting)).FirstOrDefault();
             if (a == null || GameMeat(map) == null) return false;
-            found = new R14Found { who = a, thing = MeatInStore(map) };
+            // The meat given instead is any raw meat in the stores, human and insect meat last (the errand's "meat").
+            found = new R14Found { who = a };
             return true;
         }
 
@@ -699,14 +732,10 @@ namespace ColonyCouncil
             return kind?.race?.race?.meatDef;
         }
 
-        /// <summary>The colony's most plentiful raw meat in store, or null.</summary>
-        public static ThingDef MeatInStore(Map map)
-        {
-            if (map == null || ThingCategoryDefOf.MeatRaw == null) return null;
-            return ThingCategoryDefOf.MeatRaw.DescendantThingDefs.Where(d => d?.ingestible != null).OrderByDescending(d => VarietyUtil.InStores(map, d)).FirstOrDefault(d => VarietyUtil.InStores(map, d) > 0);
-        }
-
-        /// <summary>Grown trees near the colony that a woodcutter could fell: outside the home ground and its zones, nothing sown or marked.</summary>
+        /// <summary>
+        /// Grown trees near the colony that a woodcutter could fell: those the felling itself takes (DilemmaEffect_Felled.Fellable:
+        /// outside the home ground and its zones, nothing sown, marked or special), grown.
+        /// </summary>
         public static int TreesNear(Map map)
         {
             if (map == null) return 0;
@@ -714,14 +743,14 @@ namespace ColonyCouncil
             int n = 0;
             foreach (var t in GenRadial.RadialDistinctThingsAround(mid, map, 40f, true).OfType<Plant>())
             {
-                if (!t.def.plant.IsTree || t.Growth < 0.9f || t.YieldNow() <= 0 || map.areaManager.Home[t.Position] || t.Position.GetZone(map) != null) continue;
-                if (map.designationManager.DesignationOn(t) != null || t.def.plant.harvestedThingDef != ThingDefOf.WoodLog) continue;
+                if (!DilemmaEffect_Felled.Fellable(t, map) || t.Growth < 0.9f || t.YieldNow() <= 0) continue;
                 n++;
             }
             return n;
         }
 
-        public static bool FellingWrong(Map map) => Grown(map).Any(p => Beliefs.Forbids(p, Belief.NoTreeCutting));
+        /// <summary>Someone at home holds felling wrong: anyone of the colony on the map (a child, a slave, one laid up too), as the felling itself reads it.</summary>
+        public static bool FellingWrong(Map map) => MapFacts.ResidentsOf(map).Any(p => Beliefs.Forbids(p, Belief.NoTreeCutting));
 
         private static bool WoodcuttersNow(Map map, out R14Found found)
         {
@@ -873,7 +902,8 @@ namespace ColonyCouncil
             if (who != "a" && R14Events.FaithForm(ctx) && faith == null) return list;
             var pool = who == "a" ? new List<Pawn> { ctx.a } : R14Events.Keepers(ctx.map, faith);
             int h = hour;
-            return pool.Where(p => p != null && !p.Dead && p.timetable != null && R14Events.Working(p, h)).ToList();
+            // Never a second evening hour for one who already keeps one (A too, alone).
+            return pool.Where(p => p != null && !p.Dead && p.timetable != null && R14Events.Working(p, h) && !R14Events.HourKept(p)).ToList();
         }
 
         public override string Unavailable(DilemmaContext ctx) => ctx?.map != null && Changed(ctx, out _).Count == 0 ? "CC_R14_NoHourToGive".Translate().Resolve() : null;
@@ -929,9 +959,10 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// A guest's prayers at the colony's place draw its wavering people a little toward the guest's faith (the game's own certainty
-    /// and conversion, through Faiths.Sway): only those of another faith than the guest's whose faith already wavers. Nothing
-    /// without Ideology's faiths.
+    /// A guest let pray at the colony's place: they rest here tonight, as they asked and the answer says (their visit kept to first
+    /// light, asleep by the colony's wall from nightfall, PlayStrangers.StayTheNight), and their prayers draw the colony's wavering
+    /// people a little toward the guest's faith (the game's own certainty and conversion, through Faiths.Sway): only those of
+    /// another faith than the guest's whose faith already wavers, and nothing of that without Ideology's faiths.
     /// </summary>
     public class DilemmaEffect_R14GuestSway : DilemmaEffect
     {
@@ -955,6 +986,16 @@ namespace ColonyCouncil
         public override void Apply(DilemmaContext ctx)
         {
             var x = ctx?.stranger;
+            // The night they asked for: here for the evening's prayers, then asleep by the gate until first light.
+            if (PlayOuts.On && x != null && x.Spawned && x.Map == ctx.map)
+                try
+                {
+                    PlayStrangers.StayTheNight(x);
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("round 14: a guest's night", e);
+                }
             foreach (var p in Wavering(ctx))
                 try
                 {
@@ -1013,6 +1054,8 @@ namespace ColonyCouncil
             try
             {
                 role.Assign(p, true);
+                // Told only once the game holds them in it.
+                if (!role.IsAssigned(p)) return;
                 if (p.Spawned && QuietWondersFx.Scatter(p.Map, "QW_Glint", p.TrueCenter(), 2, 0.4f) == 0) FleckMaker.ThrowLightningGlow(p.TrueCenter(), p.Map, 0.5f);
                 Tell.Message(NewsKind.People, Importance.Notable, ctx.map, "CC_R14_RoleNamed".Translate(p.Named("PAWN"), role.LabelCap.Named("ROLE")).Resolve(), new LookTargets(p),
                     MessageTypeDefOf.PositiveEvent);
@@ -1165,12 +1208,21 @@ namespace ColonyCouncil
 
         private static int Count(DilemmaContext ctx) => ctx?.map == null ? 0 : R14Math.BrewFor(R14Events.Grown(ctx.map).Count, R14Events.DrinksInStore(ctx.map));
 
+        /// <summary>The times the bill is done (a batch can make more than one cup), and the cups that makes.</summary>
+        private static int Batches(DilemmaContext ctx, RecipeDef recipe, out int cups)
+        {
+            int per = R14Events.PerBatch(recipe), batches = RR14Math.Batches(Count(ctx), per);
+            cups = batches * per;
+            return batches;
+        }
+
         public override string Unavailable(DilemmaContext ctx) => ctx?.map != null && !R14Events.SoftDrinkBill(ctx.map, out _, out _) ? "CC_R14_NoSoftDrink".Translate().Resolve() : null;
 
         public override void Describe(DilemmaContext ctx, ImpactSheet sheet)
         {
             if (!R14Events.SoftDrinkBill(ctx?.map, out var bench, out var recipe)) return;
-            sheet.Play("CC_R14_Impact_SoftDrink".Translate(Count(ctx).Named("N"), recipe.ProducedThingDef.label.Named("DRINK"), bench.LabelShort.Named("BENCH")).Resolve(),
+            Batches(ctx, recipe, out int cups);
+            sheet.Play("CC_R14_Impact_SoftDrink".Translate(cups.Named("N"), recipe.ProducedThingDef.label.Named("DRINK"), bench.LabelShort.Named("BENCH")).Resolve(),
                 "CC_R14_Impact_SoftDrinkBrief".Translate(recipe.ProducedThingDef.label.Named("DRINK")).Resolve());
         }
 
@@ -1178,10 +1230,10 @@ namespace ColonyCouncil
         {
             var map = ctx?.map;
             if (!R14Events.SoftDrinkBill(map, out var bench, out var recipe)) return;
-            int n = Count(ctx);
+            int batches = Batches(ctx, recipe, out int n);
             try
             {
-                if (R12LLives.Bill(bench, recipe, n, null) == null) return;
+                if (R12LLives.Bill(bench, recipe, batches, null) == null) return;
                 Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R14_SoftDrinkOrdered".Translate(n.Named("N"), recipe.ProducedThingDef.label.Named("DRINK"), bench.LabelShort.Named("BENCH")).Resolve(),
                     new LookTargets(bench), MessageTypeDefOf.NeutralEvent);
             }
@@ -1193,8 +1245,8 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// A drug policy of A's own that gives no drink for pleasure: the colony's policy that already does so and is otherwise most
-    /// like theirs, else a copy of theirs with drink for pleasure turned off (named for them). A habit is still fed and a drink on
+    /// A drug policy of A's own that gives no drink for pleasure: the colony's policy that already does so and is otherwise the
+    /// same as theirs, else a copy of theirs with drink for pleasure turned off (named for them). A habit is still fed and a drink on
     /// a schedule stays, as the game's policy has it. Stays until the player sets another.
     /// </summary>
     public class DilemmaEffect_R14OwnPolicy : DilemmaEffect
@@ -1203,26 +1255,37 @@ namespace ColonyCouncil
 
         private static bool Dry(DrugPolicy d) => d != null && !R12GEvents.DrinkEntries(d).Any();
 
-        private static int Alike(DrugPolicy a, DrugPolicy b)
+        private static RR14Math.DrugEntry Entry(DrugPolicyEntry e) => new RR14Math.DrugEntry(e.allowedForJoy, e.allowedForAddiction, e.allowScheduled, e.daysFrequency);
+
+        /// <summary>
+        /// <paramref name="other"/> is <paramref name="theirs"/> with no drink for pleasure and nothing else changed: every other
+        /// drug as theirs, every drink's habit and schedule as theirs (a policy one line off would take more than the card says).
+        /// </summary>
+        private static bool SameButDrink(DrugPolicy other, DrugPolicy theirs)
         {
-            int n = 0;
-            for (int i = 0; i < a.Count; i++)
+            for (int i = 0; i < theirs.Count; i++)
             {
-                var ea = a[i];
-                if (ea?.drug == null || R12GCouncil.Drink(ea.drug)) continue;
-                for (int j = 0; j < b.Count; j++)
-                    if (b[j]?.drug == ea.drug && b[j].allowedForJoy == ea.allowedForJoy && b[j].allowedForAddiction == ea.allowedForAddiction && b[j].allowScheduled == ea.allowScheduled)
-                        n++;
+                var t = theirs[i];
+                if (t?.drug == null) continue;
+                DrugPolicyEntry o = null;
+                for (int j = 0; j < other.Count && o == null; j++)
+                    if (other[j]?.drug == t.drug)
+                        o = other[j];
+                if (o == null || !RR14Math.SameButDrink(R12GCouncil.Drink(t.drug), Entry(t), Entry(o))) return false;
             }
-            return n;
+            return true;
         }
 
-        public override string Unavailable(DilemmaContext ctx) =>
-            ctx?.map != null && (ctx.a?.drugs?.CurrentPolicy == null || !R14Events.DrinksForPleasure(ctx.a)) ? "CC_R14_NoDrinkPolicy".Translate().Resolve() : null;
+        public override string Unavailable(DilemmaContext ctx)
+        {
+            if (ctx?.map == null) return null;
+            if (ctx.a != null && ctx.a.Dead) return "CC_St_Gone".Translate(ctx.a.LabelShort).Resolve();
+            return ctx.a?.drugs?.CurrentPolicy == null || !R14Events.DrinksForPleasure(ctx.a) ? "CC_R14_NoDrinkPolicy".Translate().Resolve() : null;
+        }
 
         public override void Describe(DilemmaContext ctx, ImpactSheet sheet)
         {
-            if (ctx?.a?.drugs?.CurrentPolicy == null || !R14Events.DrinksForPleasure(ctx.a)) return;
+            if (ctx?.a?.drugs?.CurrentPolicy == null || ctx.a.Dead || !R14Events.DrinksForPleasure(ctx.a)) return;
             sheet.Play("CC_R14_Impact_Policy".Translate(ctx.a.LabelShort.Named("A")).Resolve(), "CC_R14_Impact_PolicyBrief".Translate().Resolve());
         }
 
@@ -1231,10 +1294,11 @@ namespace ColonyCouncil
             var a = ctx?.a;
             var current = a?.drugs?.CurrentPolicy;
             var db = Current.Game?.drugPolicyDatabase;
-            if (current == null || db == null || !R14Events.DrinksForPleasure(a)) return;
+            if (current == null || db == null || a.Dead || !R14Events.DrinksForPleasure(a)) return;
             try
             {
-                var policy = db.AllPolicies.Where(Dry).OrderByDescending(d => Alike(d, current)).FirstOrDefault(d => Alike(d, current) >= Alike(current, current) - 1);
+                // One of the colony's own that is theirs but for drink (never one that also takes their smokeleaf or a schedule away).
+                var policy = db.AllPolicies.FirstOrDefault(d => d != current && Dry(d) && SameButDrink(d, current));
                 if (policy == null)
                 {
                     policy = db.MakeNewDrugPolicy();
@@ -1463,11 +1527,19 @@ namespace ColonyCouncil
 
     /// <summary>
     /// The neighbours' woodcutters fell trees near the colony (DilemmaEffect_Felled: outside the home ground and its zones, the
-    /// visitors with the axes, the logs by the stumps for the colony). Can't be chosen while someone at home holds felling wrong.
+    /// visitors with the axes, the logs by the stumps for the colony). Can't be chosen while someone at home holds felling wrong,
+    /// or once the woodcutters have gone on (with nobody of theirs to swing the axes, the felling would fall to nobody there).
     /// </summary>
     public class DilemmaEffect_R14Fell : DilemmaEffect_Felled
     {
-        public override string Unavailable(DilemmaContext ctx) => ctx?.map != null && R14Events.FellingWrong(ctx.map) ? "CC_R14_FellingWrong".Translate().Resolve() : null;
+        public override string Unavailable(DilemmaContext ctx)
+        {
+            var map = ctx?.map;
+            if (map == null) return null;
+            if (R14Events.FellingWrong(map)) return "CC_R14_FellingWrong".Translate().Resolve();
+            if (Couriers.InPerson(ctx.stranger, map)) return null;
+            return ctx.stranger != null ? "CC_Stranger_Gone".Translate(ctx.stranger.LabelShort).Resolve() : "CC_Play_Why_VisitorGone".Translate().Resolve();
+        }
     }
 
     /// <summary>

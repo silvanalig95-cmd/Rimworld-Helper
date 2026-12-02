@@ -57,13 +57,14 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// A drink to raise: a social drug that is alcohol (beer, wine, mead) or one a teetotaler may have (tea, coffee).
-        /// Never smokeleaf, psychite tea or anything else social that isn't a drink of that kind.
+        /// A drink to raise: a social drug that is alcohol (beer, wine, mead) or one a teetotaler may have (tea, coffee), and a
+        /// fluid. Never smokeleaf, psychite tea or anything else social that isn't a drink of that kind, nor a sweet the game
+        /// files as a social drug (Vanilla Cooking Expanded's desserts, which a teetotaler may have too).
         /// </summary>
         public static bool IsToastDrink(ThingDef d)
         {
             var ing = d?.ingestible;
-            if (ing == null || !d.IsDrug || ing.drugCategory != DrugCategory.Social) return false;
+            if (ing == null || !d.IsDrug || ing.drugCategory != DrugCategory.Social || (ing.foodType & FoodTypeFlags.Fluid) == 0) return false;
             var drug = d.GetCompProperties<CompProperties_Drug>();
             return drug != null && (drug.teetotalerCanConsume || (drug.chemical != null && drug.chemical == ChemicalDefOf.Alcohol));
         }
