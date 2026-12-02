@@ -63,6 +63,16 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>What trade ships need of RimMarket's stalls was found (for the self-check; <see cref="ShipsOn"/> adds the settings).</summary>
+        public static bool ShipsFound
+        {
+            get
+            {
+                Look();
+                return shipsReady;
+            }
+        }
+
         /// <summary>Rimfolk's window takes the place of RimMarket's sales table now.</summary>
         public static bool On => RimfolkPatches.On && (ColonyCouncilMod.Settings?.marketStallWindow ?? true) && Ready;
 
@@ -235,6 +245,10 @@ namespace ColonyCouncil
     [HarmonyPatch(typeof(WindowStack), nameof(WindowStack.Add))]
     public static class Patch_MarketStallWindow
     {
+        public static bool Prepare() => ModsConfig.IsActive(RimMarketStall.PackageId);
+
+        public static string StandsDownWhy() => ModsConfig.IsActive(RimMarketStall.PackageId) ? "" : "RimMarket isn't loaded";
+
         public static void Prefix(ref Window window)
         {
             if (window == null || !RimMarketStall.On || !RimMarketStall.IsTheirTable(window)) return;
@@ -259,6 +273,8 @@ namespace ColonyCouncil
     public static class Patch_StallGoodsForShips
     {
         public static bool Prepare() => ModsConfig.IsActive(RimMarketStall.PackageId);
+
+        public static string StandsDownWhy() => ModsConfig.IsActive(RimMarketStall.PackageId) ? "" : "RimMarket isn't loaded";
 
         public static void Postfix(Map map, ITrader trader, ref IEnumerable<Thing> __result)
         {
@@ -298,6 +314,8 @@ namespace ColonyCouncil
 
         public static bool Prepare() => ModsConfig.IsActive(RimMarketStall.PackageId);
 
+        public static string StandsDownWhy() => ModsConfig.IsActive(RimMarketStall.PackageId) ? "" : "RimMarket isn't loaded";
+
         public static void Postfix(TradeDeal __instance, Thing t, ref bool __result, ref string reason)
         {
             if (__result || t == null || t.Spawned || !(TradeSession.trader is TradeShip) || !RimMarketStall.ShipsOn) return;
@@ -321,6 +339,8 @@ namespace ColonyCouncil
     public static class Patch_StallGoodsSoldToShip
     {
         public static bool Prepare() => ModsConfig.IsActive(RimMarketStall.PackageId);
+
+        public static string StandsDownWhy() => ModsConfig.IsActive(RimMarketStall.PackageId) ? "" : "RimMarket isn't loaded";
 
         public static void Prefix(Thing toGive, int countToGive)
         {

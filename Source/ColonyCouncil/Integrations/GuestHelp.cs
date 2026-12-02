@@ -1020,6 +1020,8 @@ namespace ColonyCouncil
             r.thanksWhy = why;
             WorkTypesFor(g, r, CrisesOf(g));
             Say(g, ThanksPool, "t:" + why.ToString().ToLowerInvariant(), work);
+            // With Quiet Wonders, a few warm sparkles over them as they offer it; without it, the line over them says it.
+            if (g.Spawned) QuietWondersFx.Scatter(g.Map, QWPMath.Sparkle, g.DrawPos + new Vector3(0f, 0f, 0.55f), 3, 0.3f, ThanksLight);
             string line = ("CC_GuestHelp_Msg_Thanks_" + why).Translate(g.Named("PAWN"), PeopleName(g).Named("PEOPLE"), work.gerundLabel.Named("WORK")).Resolve();
             // apart: the line over them says it, and the day's work shows on the map; the evening's news and their history keep it.
             Tell.Minor(NewsKind.World, Importance.Notable, map, line, new LookTargets(g));
@@ -1043,6 +1045,9 @@ namespace ColonyCouncil
             FactionMemory.Instance?.deeds.Any(d => d != null && d.faction == g.Faction && d.kind == "feasted" && now - d.tick <= 3 * GenDate.TicksPerDay) ?? false;
 
         // ================= Words =================
+
+        /// <summary>The sparkles over a guest who offers a day of work in thanks (Quiet Wonders).</summary>
+        private static readonly Color ThanksLight = new Color(1f, 0.88f, 0.7f, 0.8f);
 
         public const string FitPool = "Rimfolk_Pool_GuestHelpFit", CrisisPool = "Rimfolk_Pool_GuestHelpCrisis", ThanksPool = "Rimfolk_Pool_GuestHelpThanks",
             StopPool = "Rimfolk_Pool_GuestHelpStop";

@@ -876,6 +876,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => MedicalTriage.Ready;
 
+        public static string StandsDownWhy() => People.ModActive(MedicalTriage.PackageId) ? "" : "Move the Patient isn't loaded";
+
         public static void Postfix(Pawn sleeper, Pawn traveler, bool checkSocialProperness, bool ignoreOtherReservations, GuestStatus? guestStatus, ref Building_Bed __result)
         {
             if (__result == null || !__result.Medical) return;
@@ -891,6 +893,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => MedicalTriage.Ready;
 
+        public static string StandsDownWhy() => People.ModActive(MedicalTriage.PackageId) ? "" : "Move the Patient isn't loaded";
+
         public static void Postfix(Pawn pawn, ref Building_Bed __result)
         {
             if (__result == null || !__result.Medical || pawn == null) return;
@@ -903,6 +907,8 @@ namespace ColonyCouncil
     public static class Patch_TriageBedInspect
     {
         public static bool Prepare() => MedicalTriage.Ready;
+
+        public static string StandsDownWhy() => People.ModActive(MedicalTriage.PackageId) ? "" : "Move the Patient isn't loaded";
 
         public static void Postfix(Building_Bed __instance, ref string __result)
         {
@@ -925,6 +931,8 @@ namespace ColonyCouncil
     public static class Patch_TriagePatientInspect
     {
         public static bool Prepare() => MedicalTriage.Ready;
+
+        public static string StandsDownWhy() => People.ModActive(MedicalTriage.PackageId) ? "" : "Move the Patient isn't loaded";
 
         public static void Postfix(Pawn __instance, ref string __result)
         {

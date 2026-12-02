@@ -247,6 +247,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => MagicPatchRescue.Present() && TargetMethod() != null;
 
+        public static string StandsDownWhy() => ModsConfig.IsActive(MagicGolems.PackageId) ? "" : "A RimWorld of Magic isn't loaded";
+
         public static MethodBase TargetMethod() => AccessTools.Method(AccessTools.TypeByName("HugsLib.ModBase"), "ApplyHarmonyPatches");
 
         public static bool Prefix(object __instance)
@@ -266,6 +268,10 @@ namespace ColonyCouncil
     public static class Patch_MagicHealingRain
     {
         public static bool Prepare() => MagicPatchRescue.RainMethod() != null;
+
+        public static string StandsDownWhy() =>
+            !ModsConfig.IsActive(MagicGolems.PackageId) ? "A RimWorld of Magic isn't loaded"
+            : MagicPatchRescue.RainMethod() == null ? "A RimWorld of Magic's own healing rain applies as it is" : "";
 
         public static void Postfix(Map map)
         {
@@ -289,6 +295,10 @@ namespace ColonyCouncil
     public static class Patch_MagicWandererTravel
     {
         public static bool Prepare() => MagicPatchRescue.CaravanMethod() != null && TargetMethod() != null;
+
+        public static string StandsDownWhy() =>
+            !ModsConfig.IsActive(MagicGolems.PackageId) ? "A RimWorld of Magic isn't loaded"
+            : MagicPatchRescue.CaravanMethod() == null ? "A RimWorld of Magic's own Wanderer travel applies as it is" : "";
 
         public static MethodBase TargetMethod() =>
             AccessTools.Method(typeof(Caravan_PathFollower), "CostToMove", new[] { typeof(Caravan), typeof(PlanetTile), typeof(PlanetTile), typeof(int?) });

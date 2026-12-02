@@ -382,6 +382,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => TargetMethod() != null;
 
+        public static string StandsDownWhy() => Territories.Active ? "" : "Faction Territories and Vassalage isn't loaded";
+
         public static MethodBase TargetMethod() => Territories.Method(Territories.ExpansionUtility, "TryCreateForFaction");
 
         public static void Postfix(Faction __0, int __1, bool __result)
@@ -403,6 +405,8 @@ namespace ColonyCouncil
     public static class Patch_WorldBuilt
     {
         public static bool Prepare() => TargetMethod() != null;
+
+        public static string StandsDownWhy() => Territories.Active ? "" : "Faction Territories and Vassalage isn't loaded";
 
         public static MethodBase TargetMethod() => Territories.Method(Territories.ExpansionUtility, "TryComplete");
 
@@ -426,6 +430,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => TargetMethod() != null;
 
+        public static string StandsDownWhy() => Territories.Active ? "" : "Faction Territories and Vassalage isn't loaded";
+
         public static MethodBase TargetMethod() => Territories.Method(Territories.ExpansionUtility, "IsDefeated");
 
         public static void Postfix(object __0, bool __result)
@@ -447,6 +453,8 @@ namespace ColonyCouncil
     public static class Patch_WorldTaken
     {
         public static bool Prepare() => TargetMethod() != null;
+
+        public static string StandsDownWhy() => Territories.Active ? "" : "Faction Territories and Vassalage isn't loaded";
 
         public static MethodBase TargetMethod() => Territories.Method(Territories.InvasionsUtility, "ResolveWithWinner");
 
@@ -484,6 +492,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => TargetMethod() != null;
 
+        public static string StandsDownWhy() => Territories.Active ? "" : "Faction Territories and Vassalage isn't loaded";
+
         public static MethodBase TargetMethod() => Territories.Method(Territories.VassaliseUtility, "ExecuteVassalisation");
 
         public static void Prefix(Settlement __0, out (Faction from, PlanetTile tile, int id, string name) __state) =>
@@ -508,6 +518,8 @@ namespace ColonyCouncil
     public static class Patch_WorldVassalAtTile
     {
         public static bool Prepare() => TargetMethod() != null;
+
+        public static string StandsDownWhy() => Territories.Active ? "" : "Faction Territories and Vassalage isn't loaded";
 
         public static MethodBase TargetMethod() => Territories.Method(Territories.VassaliseUtility, "ExecuteVassalisationAtTile");
 

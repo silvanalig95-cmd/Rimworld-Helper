@@ -112,6 +112,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => MagicGolems.Ready();
 
+        public static string StandsDownWhy() => ModsConfig.IsActive(MagicGolems.PackageId) ? "" : "A RimWorld of Magic isn't loaded";
+
         public static void Postfix(NeedDef nd, Pawn ___pawn, ref bool __result)
         {
             if (__result || nd == null || !MagicGolems.On || !MagicGolems.IsGolem(___pawn)) return;
@@ -135,6 +137,8 @@ namespace ColonyCouncil
     public static class Patch_MagicGolemTick
     {
         public static bool Prepare() => MagicGolems.Ready() && TargetMethod() != null;
+
+        public static string StandsDownWhy() => ModsConfig.IsActive(MagicGolems.PackageId) ? "" : "A RimWorld of Magic isn't loaded";
 
         public static MethodBase TargetMethod() => AccessTools.Method(AccessTools.TypeByName("TorannMagic.Golems.CompGolem"), "CompTick");
 

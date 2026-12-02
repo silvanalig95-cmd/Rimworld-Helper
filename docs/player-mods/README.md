@@ -12,7 +12,11 @@ other is listed in `mods.tsv` as not catalogued, with the reason. The same day t
 Quiet Wonders, Living Waters, Waves, Weather Reimagined, Wild Crops, Biome Compatibility Project, RimKeeper and Animal
 Traits System enabled (Atmosphere Overhaul, enabled for a while, was dropped by the player the same day and is read as
 not enabled): 462 subscribed, 306 active. Built by `python3 Tools/mod_pool.py <collected folder>
-docs/player-mods <save.rws>`; run it again when the player sends a new collection.
+docs/player-mods <save.rws>`; run it again when the player sends a new collection. On 2 December 2026 (the review of the
+integrations, `docs/review-integrations.md`) `defs.tsv.gz` was rebuilt from the same collection with the tables' rule: a
+def of a mod not in the player's list never stands for an enabled mod's of the same name (52 rows corrected, among them
+Giddy-Up 2 - Continued's jobs and the game's own shells, listed before as the unused Giddy-Up fork's and Combat
+Extended's); every other file came out byte for byte the same.
 
 **Build from the active rows.** Each table has a column `active`: yes when the mod adding the def is in the player's
 mod list (`ModsConfig.xml`; the game's own data and the DLCs always yes). The player's rule: "always consider the

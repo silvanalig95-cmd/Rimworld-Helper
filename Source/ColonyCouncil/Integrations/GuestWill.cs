@@ -921,6 +921,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => Target() != null;
 
+        public static string StandsDownWhy() => People.ModActive(Guests.Mod) ? "" : "Hospitality isn't loaded";
+
         public static MethodBase TargetMethod() => Target();
 
         private static MethodBase Target() => GenTypes.GetTypeInAnyAssembly("Hospitality.Utilities.DialogUtility") is Type t
@@ -952,6 +954,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => Target() != null;
 
+        public static string StandsDownWhy() => People.ModActive(Guests.Mod) ? "" : "Hospitality isn't loaded";
+
         public static MethodBase TargetMethod() => Target();
 
         private static MethodBase Target() => GenTypes.GetTypeInAnyAssembly("Hospitality.ITab_Pawn_Guest") is Type t ? AccessTools.Method(t, "GetRequiredFriends", new[] { typeof(Pawn) }) : null;
@@ -976,6 +980,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => Target() != null;
 
+        public static string StandsDownWhy() => People.ModActive(Guests.Mod) ? "" : "Hospitality isn't loaded";
+
         public static MethodBase TargetMethod() => Target();
 
         private static MethodBase Target() => GenTypes.GetTypeInAnyAssembly("Hospitality.IncidentWorker_HappyGuestJoins") is Type t ? AccessTools.Method(t, "IsHappyGuest", new[] { typeof(Pawn) }) : null;
@@ -999,6 +1005,8 @@ namespace ColonyCouncil
     public static class Patch_GuestWillRecruit
     {
         public static bool Prepare() => Target() != null;
+
+        public static string StandsDownWhy() => People.ModActive(Guests.Mod) ? "" : "Hospitality isn't loaded";
 
         public static MethodBase TargetMethod() => Target();
 
@@ -1028,6 +1036,8 @@ namespace ColonyCouncil
     public static class Patch_GuestWillAdopt
     {
         public static bool Prepare() => Target() != null;
+
+        public static string StandsDownWhy() => People.ModActive(Guests.Mod) ? "" : "Hospitality isn't loaded";
 
         public static MethodBase TargetMethod() => Target();
 

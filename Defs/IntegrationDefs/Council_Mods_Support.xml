@@ -5,8 +5,11 @@
     The mods and DLCs Rimfolk works with, and what it does with each: the registry behind the Almanac's compatibility
     table (Council_Alm_Mods_Compatibility, filled in when a game starts) and the self-check's "Mods Rimfolk works with"
     (the ones marked code: Rimfolk reads them in code). label: the mod's name. packageIds: any of them counts.
-    live: a reading the self-check can test (expertise, vsie, pokeworld, hospitality, foodalert). Keep "what" to a sentence or
-    two: it's a table cell. Almanac pages about a mod don't need an entry here; the table is for what Rimfolk does.
+    live: a reading the self-check can test (expertise, vsie, pokeworld, foodalert, or a mod read in several parts: hospitality,
+    rimmarket, giddyup, manager, vte, niceinventory, bwm, cleaningarea, territories, factionalwar, marriage,
+    dynamicatmosphere, smartmedicine, movethepatient, alphaskills, alphagenes, vfeempire; ModSupport.Parts). Keep "what"
+    to a sentence or two: it's a table cell. Almanac pages about a mod don't need an entry here; the table is for what
+    Rimfolk does.
   -->
 
   <!-- ===================== DLCs ===================== -->
@@ -52,7 +55,7 @@
     <code>true</code>
     <live>hospitality</live>
     <packageIds><li>orion.hospitality</li></packageIds>
-    <what>Guests are visitors with stories: eight encounters with journals, a guest who wants to stay (taken in Hospitality's own way) and a guest's complaint, a guest room wish and room plan, and a guest of note among the events. Guest beds never count as free beds. Its peoples remember a delighting or a disappointing visit. A lonely colonist may keep a guest company, guests raise their cups at the council's toasts and say a word about their stay, and This week lists who is staying and how it's going; guests always stay in Hospitality's own hands.</what>
+    <what>Guests are visitors with stories: eight encounters with journals, a guest who wants to stay (taken in Hospitality's own way) and a guest's complaint, a guest room wish and room plan, and a guest of note among the events. Guest beds never count as free beds. Its peoples remember a delighting or a disappointing visit. The guest tab spells out what recruiting a guest takes; a guest with a reason and room may stay of their own will; guests help with the work they love and pitch in when the colony is in trouble; a visiting group is cut to the free guest beds; a feast's guests and an envoy stay in its care. A lonely colonist may keep a guest company, guests raise their cups at the council's toasts and say a word about their stay, and This week lists who is staying and how it's going.</what>
   </ColonyCouncil.ModSupportDef>
 
   <ColonyCouncil.ModSupportDef>
@@ -115,8 +118,10 @@
     <defName>Council_Support_AlphaSkills</defName>
     <label>Alpha Skills</label>
     <order>17</order>
+    <code>true</code>
+    <live>alphaskills</live>
     <packageIds><li>sarg.alphaskills</li></packageIds>
-    <what>Its passions count by how fast they make someone learn, so apathy isn't a passion and critical passions count as burning. A colonist with the drunken or stoned passion often has a drink or a joint from the stores before work that trains it.</what>
+    <what>Its passions count by how fast they make someone learn, so apathy isn't a passion and critical passions count as burning. A colonist with the drunken or stoned passion often has a drink or a joint from the stores before work that trains it. A forbidden passion in a skill someone can never use is taken off, with its mood.</what>
   </ColonyCouncil.ModSupportDef>
 
   <ColonyCouncil.ModSupportDef>
@@ -184,8 +189,10 @@
     <defName>Council_Support_VFEEmpire</defName>
     <label>Vanilla Factions Expanded - Empire</label>
     <order>30</order>
+    <code>true</code>
+    <live>vfeempire</live>
     <packageIds><li>oskarpotocki.vfe.empire</li></packageIds>
-    <what>Deserters on the roads: a world event where a deserter from the Empire asks the colony for shelter. Its balls, exhibits, honors and titles' wants feed the feelings.</what>
+    <what>Deserters on the roads: a world event where a deserter from the Empire asks the colony for shelter. Its balls, exhibits, honors and titles' wants feed the feelings. Its ballroom is a room for music: a temple, a dining room or a room with only drums stays what it is.</what>
   </ColonyCouncil.ModSupportDef>
 
   <ColonyCouncil.ModSupportDef>
@@ -288,8 +295,10 @@
     <defName>Council_Support_AlphaGenes</defName>
     <label>Alpha Genes</label>
     <order>51</order>
+    <code>true</code>
+    <live>alphagenes</live>
     <packageIds><li>sarg.alphagenes</li></packageIds>
-    <what>Its xenotypes' needs are respected (no meal wishes for those who don't eat); sunfed people have their own tag. Nereids, efreet and drakonori have wishes of their own. Nereids talk of the deep, the warm-blooded warm cold hands, the lapis read the stone; helixans, wretches and mind devourers have social events of their own.</what>
+    <what>Its xenotypes' needs are respected (no meal wishes for those who don't eat); sunfed people have their own tag. Nereids, efreet and drakonori have wishes of their own. Nereids talk of the deep, the warm-blooded warm cold hands, the lapis read the stone; helixans, wretches and mind devourers have social events of their own. A disgusting or awe-inspiring look reaches nobody while its carrier is covered head to foot.</what>
   </ColonyCouncil.ModSupportDef>
 
   <ColonyCouncil.ModSupportDef>
@@ -341,8 +350,9 @@
     <label>Giddy-Up 2</label>
     <order>61</order>
     <code>true</code>
+    <live>giddyup</live>
     <packageIds><li>memegoddess.giddyup</li></packageIds>
-    <what>A hunter, a restless soul or an animal lover may wish for a mount of their own, from what Giddy-Up says can be ridden.</what>
+    <what>A hunter, a restless soul or an animal lover may wish for a mount of their own, from what Giddy-Up says can be ridden. Visitors who come with a mount ride in on it, and a colonist rides out to work far from home on their own beast and leaves it waiting near the work, by Giddy-Up's own rules.</what>
   </ColonyCouncil.ModSupportDef>
 
   <!-- ===================== The newer systems: the heart, health, lands and the sky ===================== -->
@@ -377,6 +387,7 @@
     <label>Move the Patient</label>
     <order>28</order>
     <code>true</code>
+    <live>movethepatient</live>
     <packageIds><li>konstantynopolitaneczka.movethepatient</li></packageIds>
     <what>Patients take the best free medical bed (its priority, then the game's medical quality), and a lighter case is carried to another bed with its "Transfer to bed" for someone worse off or for an operation in the surgery bed.</what>
   </ColonyCouncil.ModSupportDef>
@@ -386,6 +397,7 @@
     <label>Smart Medicine</label>
     <order>28</order>
     <code>true</code>
+    <live>smartmedicine</live>
     <packageIds><li>memegoddess.smartmedicine</li><li>uuugggg.smartmedicine</li></packageIds>
     <what>Medicine by what is treated fills in its choice for each injury where you set none (none for a bruise, herbal at most for a cut, the default for the serious), and Smart Medicine does the treating; a choice set by hand stands.</what>
   </ColonyCouncil.ModSupportDef>
@@ -516,6 +528,108 @@
     <order>76</order>
     <packageIds><li>vanillaexpanded.vcef</li></packageIds>
     <what>A fisher who holds to the god of the waters gives a fish of the morning's first catch back and fishes better for half a day; its fisherman trait draws toward that god.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <!-- ===================== Read in code: trade, work, the world and the sky (2 December 2026) ===================== -->
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_RimMarket</defName>
+    <label>RimMarket</label>
+    <order>77</order>
+    <code>true</code>
+    <live>rimmarket</live>
+    <packageIds><li>forti.rimmarket</li></packageIds>
+    <what>A colony stall's sales table opens as Rimfolk's own window, with how worn each piece is; with a powered orbital trade beacon, trade ships buy from the stalls' counters; visitors and people from a camp nearby buy at a stall; its stalls' goods show on the journey planner, and Hospitality's guests may always walk to the market to shop.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_ColonyManager</defName>
+    <label>Colony Manager</label>
+    <order>78</order>
+    <code>true</code>
+    <live>manager</live>
+    <packageIds><li>heaven.colonymanagerfork</li></packageIds>
+    <what>Planning ahead reads its jobs' stock targets and herd sizes; at your click it raises a target the colony has outgrown or takes up a job left waiting, and says when no manager desk works.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_VTradingE</defName>
+    <label>Vanilla Trading Expanded</label>
+    <order>79</order>
+    <code>true</code>
+    <live>vte</live>
+    <packageIds><li>vanillaexpanded.vanillatradingexpanded</li></packageIds>
+    <what>The trade screen shows its market: each good's price against its usual worth, its price history, the news that moved it, what the colony's trades are likely to do to it, the contracts on offer and the silver in its banks. Nothing of it is changed.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_NiceInventoryTab</defName>
+    <label>Nice Inventory Tab</label>
+    <order>80</order>
+    <code>true</code>
+    <live>niceinventory</live>
+    <packageIds><li>andromeda.niceinventorytab</li></packageIds>
+    <what>Its order to make a piece for someone lets you choose the material, and a piece made for someone who is away waits in storage until they are back near the base, then they put it on.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_BetterWorkbenches</defName>
+    <label>Better Workbench Management</label>
+    <order>81</order>
+    <code>true</code>
+    <live>bwm</live>
+    <packageIds><li>falconne.bwm</li></packageIds>
+    <what>A bill planning ahead changes is changed on every bench it is linked to, as the mod itself does.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_CleaningArea</defName>
+    <label>CleaningAreaTemp</label>
+    <order>82</order>
+    <code>true</code>
+    <live>cleaningarea</live>
+    <packageIds><li>s1.cleaningareatemp</li></packageIds>
+    <what>Rimfolk's own cleaning keeps to its cleaning area, so a sweep never sends anyone to filth outside it.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_FactionTerritories</defName>
+    <label>Faction Territories and Vassalage</label>
+    <order>83</order>
+    <code>true</code>
+    <live>territories</live>
+    <packageIds><li>jaeger972.factionterritories</li></packageIds>
+    <what>Its territories, its towns begun, built, razed or taken and the colony's vassals are written into the region's history and the world ledger; its messages about far-off towns go to the colony news.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_FactionalWar</defName>
+    <label>Factional War</label>
+    <order>84</order>
+    <code>true</code>
+    <live>factionalwar</live>
+    <packageIds><li>sr.modrimworld.factionalwarcontinued</li></packageIds>
+    <what>A battle between two peoples on one of the colony's homes, and who won it, are written into the world's history.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_DiplomaticMarriage</defName>
+    <label>Diplomatic Marriage +</label>
+    <order>85</order>
+    <code>true</code>
+    <live>marriage</live>
+    <packageIds><li>ionfrigate12345.diplomaticmarriageplus</li></packageIds>
+    <what>Its alliance by marriage shows in the world ledger as a tie between the allied people and the colony, about the colonist who married.</what>
+  </ColonyCouncil.ModSupportDef>
+
+  <ColonyCouncil.ModSupportDef>
+    <defName>Council_Support_DynamicAtmosphere</defName>
+    <label>Dynamic Atmosphere</label>
+    <order>86</order>
+    <code>true</code>
+    <live>dynamicatmosphere</live>
+    <packageIds><li>astryl.dynamicatmosphere</li></packageIds>
+    <what>Its cloud shadows, haze and sky tints are drawn only where the sky is open, not over roofed rooms, with a soft edge (a setting).</what>
   </ColonyCouncil.ModSupportDef>
 
 </Defs>

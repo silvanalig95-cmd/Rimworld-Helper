@@ -96,6 +96,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => TargetMethod() != null;
 
+        public static string StandsDownWhy() => FactionalWar.Active ? "" : "[SR]Factional War isn't loaded";
+
         public static MethodBase TargetMethod() => FactionalWar.Method("IncidentWorkerFactionWar", "TryExecuteWorker");
 
         public static void Postfix(object __instance, IncidentParms __0, bool __result)
@@ -117,6 +119,8 @@ namespace ColonyCouncil
     public static class Patch_WorldBattleWon
     {
         public static bool Prepare() => TargetMethod() != null;
+
+        public static string StandsDownWhy() => FactionalWar.Active ? "" : "[SR]Factional War isn't loaded";
 
         public static MethodBase TargetMethod() => FactionalWar.Method("TriggerFactionAssaultVictory", "ActivateOn");
 
