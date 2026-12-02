@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The storyteller's pace, reviewed
+
+*2 December 2026, version 0.367.0*
+
+- Old Powers' strange threats and Rise and Fall's troubles now come as often as the threat setting says, no longer a quarter more often along with the everyday events.
+- Rimfolk's events drawn by the storyteller and the council's questions now wait until a fight at the colony is over. Help in a fight still comes during it.
+- A strong group of hostiles that keeps far from the colony no longer holds back the colony's quiet doings, however strongly the game rates it.
+- With the event or threat setting raised, the extra traders, visitors and raids are spaced so they can all come.
+- The events record says how often the storyteller's everyday events and threats come now, and on which days a fight held Rimfolk's events and questions back.
+
 ## Content round 10: the peoples and the region
 
 *2 December 2026, version 0.366.0*

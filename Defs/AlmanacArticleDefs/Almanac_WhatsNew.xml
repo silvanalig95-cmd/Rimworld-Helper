@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.367.0</version>
+        <date>2 December 2026</date>
+        <title>The storyteller's pace, reviewed</title>
+        <points>
+          <li>Old Powers' strange threats and Rise and Fall's troubles now come as often as the threat setting says, no longer a quarter more often along with the everyday events.</li>
+          <li>Rimfolk's events drawn by the storyteller and the council's questions now wait until a fight at the colony is over. Help in a fight still comes during it.</li>
+          <li>A strong group of hostiles that keeps far from the colony no longer holds back the colony's quiet doings, however strongly the game rates it.</li>
+          <li>With the event or threat setting raised, the extra traders, visitors and raids are spaced so they can all come.</li>
+          <li>The events record says how often the storyteller's everyday events and threats come now, and on which days a fight held Rimfolk's events and questions back.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.366.0</version>
         <date>2 December 2026</date>
         <title>Content round 10: the peoples and the region</title>

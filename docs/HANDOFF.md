@@ -1036,6 +1036,23 @@ most sense." So, in this order, three builds at a time:
   content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO),
   a review of the storyteller layer and its pace (RST), a review of content rounds 8 to 10 (RR8), a review of the
   hooks into the game and the scheduler (RHP). Each is merged and released on its own.
+- **Done (2 December 2026, 0.367.0; round 10): a review of the storyteller layer and its pace**, in a worktree,
+  merged; `docs/review-storyteller-pace.md`, `Tools/Balance/story_pace.py` (also reads a save's letters with `--save`),
+  `--pace`/`--pace-before` for `--storytellers`. Letters a day at the defaults (Cassandra, events x1.25, threats x1):
+  threats 0.19, everyday events, traders and visitors 0.33, quests 0.21, Rimfolk's events from the pool 0.13, council
+  questions 0.50, wishes 0.47, Rimfolk's telling letters 0.39, evening news 0.17, camps 0.04, world events 0.06, gods'
+  cards 0.05, the game's other letters 0.74: all 3.3 a day (49 a season), Rimfolk's 1.8 (55%). The save, days 9 to
+  26: 4.5 a day (3.9 without the update letters and the decrees declared). About 3% of days have none, 22% five or
+  more: a few a day, so no kind was thinned. Fixed: the ways' named happenings (Old Powers' threats, Rise and Fall's
+  troubles) were scaled by the event density (Old Powers 8.5 big threats a year against the classic 8.0); now each
+  way's list is its own pool, threats by the threat density (8.2). Rimfolk's events drawn by the storyteller wait out
+  a fight at home (`ComesInAFight` exempts help; the record notes "drawfight"); the council's questions too ("askfight");
+  7.8% of questions came in a fight before, none now. A High danger rating only from hostiles that keep away reads as
+  none, a cached "no threat" rechecked after 100 ticks. Raised counts keep their spacing while they fit, else come just
+  close enough (the game's spacing x events <= 0.9 x days). The events record shows the storyteller's pace; a dev action
+  "Storyteller's pace: every part now (log)". `Camps/WarCamp.cs` one override; `DangerAndPaceTests` updated. Not tried
+  in the game: the dev action with Old Powers and Cassandra at threats 150%, a question due during a raid, hostile
+  drones at the edge. Tests: ReviewStorytellerPaceTests.
 - **Done (2 December 2026, 0.366.0; round 10): content round 10, the peoples and the region**, in a worktree,
   merged; `docs/content-round-10-peoples.md`. Ten peoples' events for the peoples with the fewest (four with 7, six
   with 8; `Defs/IncidentDefs/Rimfolk_Round10_Peoples.xml`, `Peoples/Round10/R10PPeoples.cs`), each in its people's age
