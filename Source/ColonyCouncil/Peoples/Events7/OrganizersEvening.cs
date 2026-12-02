@@ -30,7 +30,7 @@ namespace ColonyCouncil
         public static DecreeDef Rest => DefDatabase<DecreeDef>.GetNamedSilentFail("Council_Decree_Rest");
 
         private static List<Pawn> People(Map map) =>
-            map?.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && CouncilGameComponent.CanVoiceWishes(p)).ToList() ?? new List<Pawn>();
+            MapFacts.ResidentsOf(map).Where(p => CouncilGameComponent.CanVoiceWishes(p)).ToList();
 
         /// <summary>The long hours in force for this home's colony.</summary>
         public static bool LongHoursOn(Map map)

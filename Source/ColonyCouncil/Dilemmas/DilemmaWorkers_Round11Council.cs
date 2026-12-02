@@ -110,10 +110,17 @@ namespace ColonyCouncil
         /// <summary>The rich ground nearest the fields: its first cell, and the piece of it in one (cell by cell from there, at most <paramref name="max"/>).</summary>
         public static List<IntVec3> RichPiece(Map map, IntVec3 from, int max)
         {
-            var list = new List<IntVec3>();
-            if (map == null || !from.IsValid) return list;
+            if (map == null || !from.IsValid) return new List<IntVec3>();
             float fields = FieldsFertility(map);
             bool trees = R8E.TreesAllowed(map);
+            return RichPiece(map, from, max, fields, trees);
+        }
+
+        /// <summary>The same with the fields' soil and the felling rule already read (RichStart asks it for up to forty cells).</summary>
+        private static List<IntVec3> RichPiece(Map map, IntVec3 from, int max, float fields, bool trees)
+        {
+            var list = new List<IntVec3>();
+            if (map == null || !from.IsValid) return list;
             var open = new Queue<IntVec3>();
             var seen = new HashSet<IntVec3> { from };
             open.Enqueue(from);
@@ -140,11 +147,15 @@ namespace ColonyCouncil
             var mid = FieldsMiddle(map);
             var grid = map.fertilityGrid;
             int tries = 0;
-            // The rich cells first (a cheap look at the soil), then the nearest of them.
-            foreach (var c in map.AllCells.Where(c => R11CMath.Richer(grid.FertilityAt(c), fields) && c.InHorDistOf(mid, R11CMath.RichReach)).OrderBy(c => c.DistanceToSquared(mid)))
+            // The rich cells first (a cheap look at the soil), then the nearest of them: only the square within reach of the
+            // fields is looked at (the whole map's cells were, a 250 by 250 map's 62,500 for the 19,881 that can be in reach),
+            // in the map's own order, so the same cell is found.
+            int reach = (int)Math.Ceiling(R11CMath.RichReach);
+            var near = CellRect.CenteredOn(mid, reach).ClipInsideMap(map);
+            foreach (var c in near.Cells.Where(c => R11CMath.Richer(grid.FertilityAt(c), fields) && c.InHorDistOf(mid, R11CMath.RichReach)).OrderBy(c => c.DistanceToSquared(mid)))
             {
                 if (!Rich(map, c, fields, trees)) continue;
-                if (RichPiece(map, c, R11CMath.RichFrom).Count >= R11CMath.RichFrom) return c;
+                if (RichPiece(map, c, R11CMath.RichFrom, fields, trees).Count >= R11CMath.RichFrom) return c;
                 if (++tries > 40) break;
             }
             return IntVec3.Invalid;

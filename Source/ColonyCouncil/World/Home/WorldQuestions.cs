@@ -51,7 +51,7 @@ namespace ColonyCouncil
     public class DilemmaWorker_WorldSeason : DilemmaWorker
     {
         protected static List<Pawn> Pawns(Map map) =>
-            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && People.HasInnerLife(p)).ToList();
+            MapFacts.ResidentsOf(map).Where(p => People.HasInnerLife(p)).ToList();
 
         public override bool TryCast(Map map, out DilemmaContext ctx)
         {

@@ -15,7 +15,8 @@ using ColonyCouncil;
 /// instead of new ones; the map's highlights come back in a kept list; the selected defense line's name is worked out when
 /// something changes, not on every GUI event; the camp's dialog works its asks out once a second and after a click, not on
 /// every GUI event (the game is paused meanwhile). The audit's numbers kept with the page are the rest of the test: its
-/// total and its top entries stay under their caps, and the rows fixed here carry no reflection.
+/// total and its top entries stay under their caps, and the rows fixed here carry no reflection. The second review's own
+/// checks follow (<see cref="Second"/>).
 /// </summary>
 public static class ReviewPerformanceTests
 {
@@ -201,6 +202,105 @@ public static class ReviewPerformanceTests
             C(rows.Where(r => r.GetProperty("name").GetString().StartsWith("AilmentTracker.GameComponentTick", StringComparison.Ordinal)).All(r => r.GetProperty("cost").GetDouble() < 1e8),
                 "the old top entry (the ailments' slice, 4.2 billion units an hour on 15 November) stays under 100 million");
         }
+
+        Second(C, root, Code, Between, audit, page);
         return n;
+    }
+
+    /// <summary>
+    /// The second review (docs/review-performance-2.md), after content rounds 11 and 12: the colony's people at home worked
+    /// out once for a moment and shared by the council's questions and Rimfolk's events (each asked it for every one of their
+    /// hundreds of kinds); the rich ground's search over the ground within reach of the fields, not the whole map; the dark
+    /// doors looked at only in winter; the round 10 quests' marked ground drawn only for the stage it was marked for; the
+    /// audit taught the def lists' real sizes, the workers they call and the passes that do most on one tick.
+    /// </summary>
+    private static void Second(Action<bool, string> C, string root, Func<string, string> Code, Func<string, string, string, string> Between, string audit, string page)
+    {
+        // ================= The colony's people for a moment, shared =================
+
+        const int never = Fresh.Never;
+        C(!MapFactsMath.SameMoment(never, 5, 12, 0, 5, 12), "people never worked out are worked out when first asked");
+        C(MapFactsMath.SameMoment(1000, 7, 12, 1000, 7, 12), "asked again in the same tick and frame with nobody come or gone: the same list");
+        C(!MapFactsMath.SameMoment(1000, 7, 12, 1001, 7, 12) && !MapFactsMath.SameMoment(1000, 7, 12, 1000, 8, 12),
+            "the next tick, or the next frame of a paused game (whose tick stands still), works them out again");
+        C(!MapFactsMath.SameMoment(1000, 7, 12, 1000, 7, 13) && !MapFactsMath.SameMoment(1000, 7, 12, 1000, 7, 11),
+            "someone joining or leaving in that very moment has them worked out again at once");
+
+        string facts = Code("Lean/MapFacts.cs");
+        C(facts.Contains("public static List<Pawn> ResidentsOf(Map map) => map == null ? new List<Pawn>() : new List<Pawn>(Of(map).ResidentsNow());")
+          && facts.Contains("public static List<Pawn> PeopleOf(Map map) => map == null ? new List<Pawn>() : new List<Pawn>(Of(map).PeopleNow());"),
+            "every caller gets its own copy of the shared list, to keep or change as before");
+        string residentsNow = Between(facts, "private List<Pawn> ResidentsNow()", "private List<Pawn> PeopleNow()");
+        C(residentsNow.Contains("MapFactsMath.SameMoment(residentsAt, residentsFrame, residentsCount, now, frame, count)) return residents;")
+          && residentsNow.Contains("if (!all[i].IsQuestLodger())") && residentsNow.Contains("RealTime.frameCount"),
+            "the free colonists less the quest lodgers (the game's check goes through its quests for each), once a moment");
+        C(Between(facts, "private List<Pawn> PeopleNow()", "// ---------------- The colony").Contains("if (People.HasInnerLife(from[i]))"),
+            "those with an inner life, from the same list");
+
+        string lodger = Between(facts, "public static bool QuestLodger(Pawn p)", "private List<Pawn> ResidentsNow()");
+        C(lodger.Contains("if (free == null || !free.Contains(p)) return p.IsQuestLodger();") && lodger.Contains("return !Of(map).ResidentsNow().Contains(p);"),
+            "a free colonist at home is a quest lodger when the shared list leaves them out; anyone else is asked of the game as before");
+        C(Code("Dilemmas/Dilemmas.cs").Contains("p.InMentalState || MapFacts.QuestLodger(p)) return false;"),
+            "the council's roles (asked of every colonist for each question) read it from there");
+
+        string happening = Code("Happenings/IncidentWorker_Happening.cs");
+        C(happening.Contains("public static List<Pawn> Colonists(Map map) => MapFacts.PeopleOf(map);"),
+            "Rimfolk's events' colonists (asked by each of the hundreds of events as the storyteller draws) come from the shared list");
+        string dilemmas = Code("Dilemmas/Dilemmas.cs");
+        C(Between(dilemmas, "public virtual bool TryCast(Map map, out DilemmaContext ctx)", "public virtual void AddTags(").Contains("var pawns = MapFacts.ResidentsOf(map);"),
+            "the council's questions' own way of finding their people (most of the 381 questions) reads the shared list");
+        // (The question's context keeps its own lazy list for the answer's effects, as before: DilemmaContext.Colonists.)
+        var old = new Regex(@"\bmap\??\.mapPawns\.FreeColonistsSpawned\.Where\(([a-z]) => !\1\.IsQuestLodger\(\)(\)\.ToList|\s*&&)");
+        string src = Path.Combine(root, "Source", "ColonyCouncil");
+        var left = Directory.GetFiles(Path.Combine(src, "Dilemmas"), "*.cs").Where(f => old.IsMatch(File.ReadAllText(f))).Select(Path.GetFileName).ToList();
+        C(left.Count == 0, "no council question works the quest lodgers out again for itself (" + string.Join(", ", left) + ")");
+        int shared = Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories).Sum(f => Regex.Matches(File.ReadAllText(f), @"MapFacts\.ResidentsOf\(map\)").Count);
+        C(shared >= 40, "the questions' and the checks' colonist filters read the shared list (" + shared + ")");
+
+        // ================= The round 11 and 12 checks that walked the map =================
+
+        string r11 = Code("Dilemmas/DilemmaWorkers_Round11Council.cs");
+        string richStart = Between(r11, "public static IntVec3 RichStart(Map map)", "public static List<IntVec3> NearGround(");
+        C(!richStart.Contains("map.AllCells") && richStart.Contains("CellRect.CenteredOn(mid, reach).ClipInsideMap(map)") && richStart.Contains("c.InHorDistOf(mid, R11CMath.RichReach)")
+          && richStart.Contains("RichPiece(map, c, R11CMath.RichFrom, fields, trees)"),
+            "the rich ground: only the square within reach of the fields is looked at, the fields' soil read once for every try");
+        string piece = Between(r11, "public static List<IntVec3> RichPiece(Map map, IntVec3 from, int max)", "private static List<IntVec3> RichPiece(");
+        C(piece.Contains("float fields = FieldsFertility(map);") && piece.Contains("bool trees = R8E.TreesAllowed(map);") && piece.Contains("return RichPiece(map, from, max, fields, trees);"),
+            "the field's own piece of rich ground, asked by its answer, is found as before");
+
+        string r12 = Code("Happenings/Round12GapsEvents.cs");
+        string dark = Between(r12, "private static bool DarkGateNow(Map map, out R12GFound found)", "// ---------------- E8");
+        int winterAt = dark.IndexOf("if (!winter) return false;", StringComparison.Ordinal), doorsAt = dark.IndexOf("var dark = DarkDoors(map);", StringComparison.Ordinal);
+        C(winterAt > 0 && doorsAt > winterAt && dark.Contains("R12GMath.DarkDoors(winter, dark.Count)"),
+            "the dark doors (each outer door against every building for a light) are looked at only in winter, when the event can come");
+
+        string r10q = Code("Missions/R10QQuests.cs");
+        string overlay = Between(r10q, "public override void MapComponentUpdate()", "catch (Exception e)");
+        C(overlay.Contains("if (cellsFor == m.id && cellsStage == m.stage && cells != null)") && overlay.Contains("cellsStage = m.stage;"),
+            "a round 10 quest's ground is kept for the stage it was marked for: the shelter's plot isn't drawn once it is built");
+
+        // ================= The audit, taught again =================
+
+        foreach (var taught in new[]
+                 {
+                     "def count_defs(", "def known_def_counts(", "MOD_DEFS", "def origin(", "def flat_calls(", "WORK_SKIPPED", "EVENT_DRAWS", "BURSTS = ",
+                     "gm = re.match(r\"DefDatabase<(\\w+)>$\", part)", "an.methods_in(m.cls, \"ShouldSkip\", False)"
+                 })
+            C(audit.Contains(taught), "the audit knows " + taught);
+        C(page.Contains("## The longest single runs (top "), "the page shows the passes that do the most on one tick");
+        C(Regex.IsMatch(page, @"defs as many as its Defs folder holds of the kind \(.*DilemmaDef [\d,]+"), "the page names the def lists' sizes it read");
+        string keptPath = Path.Combine(root, "docs", "perf-audit.json");
+        if (File.Exists(keptPath))
+        {
+            using var doc = JsonDocument.Parse(File.ReadAllText(keptPath));
+            var top = doc.RootElement;
+            C(top.TryGetProperty("bursts", out var bursts) && bursts.GetArrayLength() > 0, "the longest single runs are kept with the numbers");
+            var rows = top.GetProperty("rows").EnumerateArray().ToList();
+            C(!rows.Any(r => r.GetProperty("name").GetString() == "WorkGiver_R10QWatch.HasJobOnThing" && r.GetProperty("cost").GetDouble() > 5e6),
+                "a quest's work giver is weighed by the searches its ShouldSkip lets through (it read 19 million units an hour before)");
+        }
+        string notes = File.Exists(Path.Combine(root, "docs", "review-performance-2.md")) ? File.ReadAllText(Path.Combine(root, "docs", "review-performance-2.md")) : "";
+        foreach (var part in new[] { "Before", "After", "MapFacts", "RichStart", "Not tried in the game" })
+            C(notes.Contains(part), "the second review's notes name " + part);
     }
 }

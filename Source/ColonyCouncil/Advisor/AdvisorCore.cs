@@ -151,7 +151,7 @@ namespace ColonyCouncil
             };
         }
 
-        protected static List<Pawn> Colonists(Map map) => map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+        protected static List<Pawn> Colonists(Map map) => MapFacts.ResidentsOf(map);
     }
 
     /// <summary>Caches advice for one map and refreshes it every in-game hour.</summary>

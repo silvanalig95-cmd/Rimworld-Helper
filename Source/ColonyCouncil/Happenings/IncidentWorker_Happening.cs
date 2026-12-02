@@ -179,9 +179,11 @@ namespace ColonyCouncil
         protected virtual bool CanHappen(Map map, HappeningExtension ext) =>
             ext.colonist == null || Colonists(map).Any(p => ext.colonist.Allows(p, null));
 
-        /// <summary>The colonists at home who have an inner life (no quest lodgers, no mechanoids).</summary>
-        public static List<Pawn> Colonists(Map map) =>
-            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && People.HasInnerLife(p)).ToList();
+        /// <summary>
+        /// The colonists at home who have an inner life (no quest lodgers, no mechanoids): worked out once for the moment and
+        /// shared (Lean/MapFacts.cs), since every event asks it as the storyteller draws; a copy each caller may change.
+        /// </summary>
+        public static List<Pawn> Colonists(Map map) => MapFacts.PeopleOf(map);
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {

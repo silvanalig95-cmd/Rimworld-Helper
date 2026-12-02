@@ -325,6 +325,8 @@ namespace ColonyCouncil
         private static readonly Color Edge = new Color(0.95f, 0.8f, 0.35f, 0.8f);
         private List<IntVec3> cells;
         private int cellsFor = -1;
+        /// <summary>The quest's stage the kept cells were marked for: the shelter's plot is drawn only while it is being built (its stage 0).</summary>
+        private int cellsStage = -1;
 
         public R10QAreaOverlay(Map map) : base(map)
         {
@@ -340,7 +342,9 @@ namespace ColonyCouncil
                 foreach (var m in Missions.All)
                 {
                     if (!m.Open || m.state != MissionState.Active || !R10Q.IsOurs(m) || !(Missions.Worker(m) is IR10QArea a) || m.Map != map) continue;
-                    if (cellsFor == m.id && cells != null)
+                    // The cells kept while the quest stays at the stage they were marked for: one whose ground is no longer
+                    // marked at its next stage (the shelter built) is asked again, and drawn no more.
+                    if (cellsFor == m.id && cellsStage == m.stage && cells != null)
                     {
                         open = m;
                         break;
@@ -349,6 +353,7 @@ namespace ColonyCouncil
                     open = m;
                     cells = marked;
                     cellsFor = m.id;
+                    cellsStage = m.stage;
                     break;
                 }
                 if (open == null)

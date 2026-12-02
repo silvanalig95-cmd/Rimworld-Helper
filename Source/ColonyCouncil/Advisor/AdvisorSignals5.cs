@@ -294,7 +294,7 @@ namespace ColonyCouncil
         public static string Lacks(Map map, CalendarDay d)
         {
             if (map == null || d == null) return null;
-            var home = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+            var home = MapFacts.ResidentsOf(map);
             int meals = d.way == DayWay.Feast ? AdvisorFacts.Meals(map) : 0;
             int hunters = d.way == DayWay.Hunt
                 ? home.Count(p => !p.DevelopmentalStage.Juvenile() && WorkTypeDefOf.Hunting != null && p.workSettings != null && p.workSettings.WorkIsActive(WorkTypeDefOf.Hunting)

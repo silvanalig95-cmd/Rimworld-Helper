@@ -319,6 +319,74 @@ namespace ColonyCouncil
             }
         }
 
+        // ---------------- This moment ----------------
+
+        private int residentsAt = Fresh.Never, residentsFrame, residentsCount;
+        private readonly List<Pawn> residents = new List<Pawn>();
+        private int peopleAt = Fresh.Never, peopleFrame, peopleCount;
+        private readonly List<Pawn> people = new List<Pawn>();
+
+        /// <summary>
+        /// The colony's own people at home on the map: its free colonists less those only lodging for a quest (the game's
+        /// IsQuestLodger, which goes through the game's quests for each of them). The council's questions ask it for each of
+        /// their hundreds of kinds when the council looks for one to ask, as Rimfolk's events ask <see cref="PeopleOf"/> for
+        /// each of theirs when the storyteller draws: worked out once for that moment (the tick and the frame, and again at
+        /// once when someone joins or leaves; MapFactsMath.SameMoment) instead of once for every kind. A copy, in the game's
+        /// order, for the caller to keep or change.
+        /// </summary>
+        public static List<Pawn> ResidentsOf(Map map) => map == null ? new List<Pawn>() : new List<Pawn>(Of(map).ResidentsNow());
+
+        /// <summary>
+        /// <see cref="ResidentsOf"/> with an inner life (People.HasInnerLife): the colonists Rimfolk's events are about
+        /// (IncidentWorker_Happening.Colonists). A copy, in the game's order.
+        /// </summary>
+        public static List<Pawn> PeopleOf(Map map) => map == null ? new List<Pawn>() : new List<Pawn>(Of(map).PeopleNow());
+
+        /// <summary>
+        /// The game's IsQuestLodger, read off the moment's shared list (<see cref="ResidentsOf"/>) for one of the colony's
+        /// free colonists on a map, asked of the game for anyone else: the council's roles ask it of every colonist for each
+        /// of the questions as the council looks for one to ask.
+        /// </summary>
+        public static bool QuestLodger(Pawn p)
+        {
+            if (p == null) return false;
+            var map = p.Spawned ? p.Map : null;
+            var free = map?.mapPawns?.FreeColonistsSpawned;
+            if (free == null || !free.Contains(p)) return p.IsQuestLodger();
+            return !Of(map).ResidentsNow().Contains(p);
+        }
+
+        private List<Pawn> ResidentsNow()
+        {
+            var all = map.mapPawns?.FreeColonistsSpawned;
+            int count = all?.Count ?? 0, now = Now, frame = RealTime.frameCount;
+            if (MapFactsMath.SameMoment(residentsAt, residentsFrame, residentsCount, now, frame, count)) return residents;
+            residents.Clear();
+            if (all != null)
+                for (int i = 0; i < all.Count; i++)
+                    if (!all[i].IsQuestLodger())
+                        residents.Add(all[i]);
+            residentsAt = now;
+            residentsFrame = frame;
+            residentsCount = count;
+            return residents;
+        }
+
+        private List<Pawn> PeopleNow()
+        {
+            int count = map.mapPawns?.FreeColonistsSpawnedCount ?? 0, now = Now, frame = RealTime.frameCount;
+            if (MapFactsMath.SameMoment(peopleAt, peopleFrame, peopleCount, now, frame, count)) return people;
+            var from = ResidentsNow();
+            people.Clear();
+            for (int i = 0; i < from.Count; i++)
+                if (People.HasInnerLife(from[i]))
+                    people.Add(from[i]);
+            peopleAt = now;
+            peopleFrame = frame;
+            peopleCount = count;
+            return people;
+        }
+
         // ---------------- The colony ----------------
 
         /// <summary>

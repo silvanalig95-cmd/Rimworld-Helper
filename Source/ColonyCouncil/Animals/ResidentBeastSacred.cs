@@ -42,7 +42,7 @@ namespace ColonyCouncil
             var rb = Beast(map);
             var taken = rb == null || rb.takenGod < 0 ? null : Gods.ById(rb.takenGod);
             if (rb == null || taken == null || !rb.Here || rb.animal.Map != map || !CanHappenNow(map)) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && People.HasInnerLife(p) && !p.DevelopmentalStage.Juvenile()).ToList();
+            var pawns = MapFacts.ResidentsOf(map).Where(p => People.HasInnerLife(p) && !p.DevelopmentalStage.Juvenile()).ToList();
             if (pawns.Count < def.minColonists) return false;
             var a = Here(rb.taker, map) ? rb.taker : Here(rb.namer, map) ? rb.namer : VarietyUtil.Best(map, SkillDefOf.Animals);
             if (a == null) return false;

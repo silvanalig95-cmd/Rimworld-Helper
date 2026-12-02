@@ -64,7 +64,7 @@ namespace ColonyCouncil
             var risk = new SicknessRisk();
             try
             {
-                var people = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.DevelopmentalStage.Baby()).ToList();
+                var people = MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Baby()).ToList();
                 risk.people = people.Count;
                 risk.crowded = people.Count(Crowded);
                 foreach (var room in RoomUtil.ColonyRooms(map))

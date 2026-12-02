@@ -55,7 +55,7 @@ namespace ColonyCouncil
     public static class VarietyThree
     {
         public static List<Pawn> Grown(Map map) =>
-            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.DevelopmentalStage.Juvenile() && !p.Downed).ToList();
+            MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && !p.Downed).ToList();
 
         public static int Level(Pawn p, SkillDef skill) => skill == null ? 0 : p?.skills?.GetSkill(skill)?.Level ?? 0;
 

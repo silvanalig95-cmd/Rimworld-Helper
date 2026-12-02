@@ -701,7 +701,7 @@ namespace ColonyCouncil
         private static List<Pawn> Out(TimedThing k, float reach)
         {
             var map = k.map;
-            return map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.Dead && !p.Downed && !p.Position.Roofed(map) && p.Position.InHorDistOf(k.cell, reach)).ToList();
+            return MapFacts.ResidentsOf(map).Where(p => !p.Dead && !p.Downed && !p.Position.Roofed(map) && p.Position.InHorDistOf(k.cell, reach)).ToList();
         }
 
         public static bool Step(TimedThing k, int now)

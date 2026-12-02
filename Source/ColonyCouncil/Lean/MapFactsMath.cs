@@ -22,5 +22,14 @@ namespace ColonyCouncil
         public const int HighRecheckTicks = 100;
 
         private static bool Long(int now, int at, int window) => at < 0 || at <= now && now - at >= window;
+
+        /// <summary>
+        /// The colony's people worked out at <paramref name="at"/> (a tick), in frame <paramref name="atFrame"/>, with
+        /// <paramref name="atCount"/> free colonists on the map, still hold now: the same tick and the same frame (a paused
+        /// game keeps its tick, so a click made while paused is seen the next frame), and nobody has joined or left since.
+        /// Never worked out (<see cref="Fresh.Never"/>) never holds.
+        /// </summary>
+        public static bool SameMoment(int at, int atFrame, int atCount, int now, int frame, int count) =>
+            at != Fresh.Never && at == now && atFrame == frame && atCount == count;
     }
 }

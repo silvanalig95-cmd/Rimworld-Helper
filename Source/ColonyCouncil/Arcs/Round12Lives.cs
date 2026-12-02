@@ -1446,7 +1446,7 @@ namespace ColonyCouncil
         public int level = R12LMath.FloorLevel;
 
         private List<SkillRecord> Able(Map map) =>
-            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.DevelopmentalStage.Juvenile() && !p.WorkTagIsDisabled(WorkTags.Violent))
+            MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && !p.WorkTagIsDisabled(WorkTags.Violent))
                 .Select(p => p.skills?.GetSkill(skill)).Where(r => r != null && !r.TotallyDisabled).ToList();
 
         public override bool Possible(Map map)

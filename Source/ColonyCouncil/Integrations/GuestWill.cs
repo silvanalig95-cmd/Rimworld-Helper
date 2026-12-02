@@ -434,7 +434,7 @@ namespace ColonyCouncil
             objection = null;
             var map = g.Map;
             if (map == null) return null;
-            var adults = map.mapPawns.FreeColonistsSpawned.Where(c => !c.IsQuestLodger() && !c.DevelopmentalStage.Juvenile() && People.HasInnerLife(c) && c.relations != null).ToList();
+            var adults = MapFacts.ResidentsOf(map).Where(c => !c.DevelopmentalStage.Juvenile() && People.HasInnerLife(c) && c.relations != null).ToList();
             var dislike = adults.Where(c => c.relations.OpinionOf(g) <= GuestWillMath.DislikeOpinion).OrderBy(c => c.relations.OpinionOf(g)).FirstOrDefault();
             if (dislike != null)
             {

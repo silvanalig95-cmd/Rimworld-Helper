@@ -150,7 +150,7 @@ namespace ColonyCouncil
             ctx = null;
             var comp = CouncilGameComponent.Instance;
             if (comp == null || !CanHappenNow(map)) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+            var pawns = MapFacts.ResidentsOf(map);
             foreach (var a in pawns.Where(p => Guardians.Unparented(p) && !comp.guardianAsked.Contains(p.thingIDNumber) && (!Guardians.OnlyOrphaned || Guardians.OrphanedTick(p) != int.MaxValue))
                          .OrderBy(Guardians.OrphanedTick).ThenBy(_ => Rand.Value))
             {

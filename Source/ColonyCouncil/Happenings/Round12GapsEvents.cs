@@ -330,8 +330,12 @@ namespace ColonyCouncil
         private static bool DarkGateNow(Map map, out R12GFound found)
         {
             found = null;
+            // Only in winter: the rest of the year the doors aren't looked at (each outer door against every building of the
+            // colony's for a light near it, each time the storyteller draws).
+            bool winter = R12GCouncil.Winter(map);
+            if (!winter) return false;
             var dark = DarkDoors(map);
-            if (!R12GMath.DarkDoors(R12GCouncil.Winter(map), dark.Count) || Lamp(map) == null) return false;
+            if (!R12GMath.DarkDoors(winter, dark.Count) || Lamp(map) == null) return false;
             found = new R12GFound { place = dark[0], count = dark.Count, thing = Lamp(map) };
             return true;
         }

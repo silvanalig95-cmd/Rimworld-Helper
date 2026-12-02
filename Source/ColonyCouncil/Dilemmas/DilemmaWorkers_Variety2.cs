@@ -32,7 +32,7 @@ namespace ColonyCouncil
         }
 
         private static List<Pawn> Outside(Map map) =>
-            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.Downed && p.Awake() && !p.Position.Roofed(map) && p.CurJob != null && p.CurJob.workGiverDef != null).ToList();
+            MapFacts.ResidentsOf(map).Where(p => !p.Downed && p.Awake() && !p.Position.Roofed(map) && p.CurJob != null && p.CurJob.workGiverDef != null).ToList();
 
         /// <summary>A's own bedroom, if it is one a fire can be kept in and cold enough to want one.</summary>
         public static Room ColdRoom(Pawn p)
@@ -46,7 +46,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+            var pawns = MapFacts.ResidentsOf(map);
             if (pawns.Count < def.minColonists) return false;
             var outside = Outside(map);
             var cold = pawns.Where(p => def.roleA.Allows(p, null) && ColdRoom(p) != null).OrderBy(p => ColdRoom(p).Temperature).FirstOrDefault();
@@ -124,7 +124,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+            var pawns = MapFacts.ResidentsOf(map);
             if (pawns.Count < def.minColonists) return false;
             var growers = pawns.Where(p => def.roleA.Allows(p, null) && !p.WorkTypeIsDisabled(WorkTypeDefOf.Growing))
                 .OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Plants)?.Level ?? 0).ToList();
@@ -230,7 +230,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.IsSlave).ToList();
+            var pawns = MapFacts.ResidentsOf(map).Where(p => !p.IsSlave).ToList();
             if (pawns.Count < def.minColonists) return false;
             foreach (var weapon in StoredWeapons.Fine(map).OrderByDescending(t => t.MarketValue).ToList())
             {
@@ -349,7 +349,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.IsSlave && !p.DevelopmentalStage.Juvenile()).ToList();
+            var pawns = MapFacts.ResidentsOf(map).Where(p => !p.IsSlave && !p.DevelopmentalStage.Juvenile()).ToList();
             if (pawns.Count < def.minColonists) return false;
             foreach (var pet in map.mapPawns.SpawnedColonyAnimals.Where(Fits).InRandomOrder().ToList())
             {
