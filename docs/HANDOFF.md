@@ -1054,7 +1054,8 @@ most sense." So, in this order, three builds at a time:
   0.381.0), the lives' gaps (R12L, released 0.384.0); a review of Rimfolk on a plain mod list, for sharing it (RPM, released 0.385.0: no DLC, each DLC
   alone, none of the player's mods) and of a new player's first days (RFD,
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
-  rounds 9 to 12 against the player's text rules (RWD, released 0.386.0). The player asked on 2
+  rounds 9 to 12 against the player's text rules (RWD, released 0.386.0); a fix for sentences that open with a
+  pronoun placeholder, shown in lower case (RCP), and a second performance review after rounds 11 and 12 (RP2). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
