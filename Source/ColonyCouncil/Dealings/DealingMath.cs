@@ -382,6 +382,12 @@ namespace ColonyCouncil
 
         public static bool Broken(int missedInARow, int missedInAll) => missedInARow >= MissedInARow || missedInAll >= MissedInAll;
 
+        /// <summary>
+        /// Relief, a joint work's share or the stall's fee was sent: their porters took all that was agreed (from the stores,
+        /// or the rest the old way when they couldn't finish). Short, it was never sent and comes to nothing.
+        /// </summary>
+        public static bool Sent(int amount, int taken) => amount <= 0 || taken >= amount;
+
         /// <summary>Goodwill for each delivery kept, at the end of a contract kept to its end, and when one is broken.</summary>
         public const int DeliveryGoodwill = 1, KeptGoodwill = 6, BrokenGoodwill = -10;
 

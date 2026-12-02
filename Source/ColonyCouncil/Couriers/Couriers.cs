@@ -337,6 +337,8 @@ namespace ColonyCouncil
                 {
                     t.bringLabel = Describe(pay);
                     t.bringTag = TagOf(pay[0].def);
+                    // What it is paid with: a share goes back should the stores no longer hold all of it (CourierTracker.Settle).
+                    t.NotePay(pay);
                     foreach (var thing in pay) t.goods.TryAdd(thing, true);
                 }
                 else t.kind = CourierKind.Collect;
@@ -379,6 +381,7 @@ namespace ColonyCouncil
                     var pay = Make(ThingDefOf.Silver, silver);
                     t.bringLabel = Describe(pay);
                     t.bringTag = "silver";
+                    t.NotePay(pay);
                     foreach (var thing in pay) t.goods.TryAdd(thing, true);
                 }
                 CourierTracker.Instance.Add(t);
@@ -422,6 +425,7 @@ namespace ColonyCouncil
                 {
                     t.bringLabel = Describe(pay);
                     t.bringTag = TagOf(pay[0].def);
+                    t.NotePay(pay);
                     foreach (var thing in pay) t.goods.TryAdd(thing, true);
                 }
                 Register(t);
@@ -468,6 +472,7 @@ namespace ColonyCouncil
                 same.bringLabel = Describe(same.goods.ToList());
                 if (same.bringTag == null) same.bringTag = t.bringTag;
             }
+            same.AddPay(t);
             if (t.amount > 0 || t.things.Count > 0)
             {
                 if (same.amount > 0 || same.things.Count > 0)

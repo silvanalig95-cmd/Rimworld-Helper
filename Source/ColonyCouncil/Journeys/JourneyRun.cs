@@ -86,7 +86,30 @@ namespace ColonyCouncil
                 Notify.Message("CC_Journey_ReadyNow".Translate(plan.Dest).Resolve(), new LookTargets(plan.travellers), MessageTypeDefOf.PositiveEvent, Importance.Important);
                 Depart(plan, null);
             }
+            else if (plan.stage == JourneyStage.Asking && JourneyMath.AskAgain(Asked(plan), plan.askedAt, now, HourTicks))
+            {
+                // Still waiting at the gate with nobody asked (the letter put away unanswered before it was kept, or taken
+                // off by another mod): the colony is asked again, rather than leaving them standing there for good.
+                Hour(plan);
+            }
         }
+
+        /// <summary>
+        /// The place the plan was made for (a town, a site) is gone from the world since (given up in the region's rise and
+        /// fall, razed, taken off by another mod): the plan's tile is left, with nothing there.
+        /// </summary>
+        public static bool DestGone(JourneyPlan plan)
+        {
+            if (plan == null || !plan.HasDestination || plan.destObject < 0) return false;
+            foreach (var o in Find.WorldObjects.AllWorldObjects)
+                if (o != null && o.ID == plan.destObject && !o.Destroyed)
+                    return false;
+            return true;
+        }
+
+        /// <summary>The letter asking what to do about this plan is in the letter stack.</summary>
+        public static bool Asked(JourneyPlan plan) =>
+            plan != null && Find.LetterStack.LettersListForReading.OfType<ChoiceLetter_Journey>().Any(l => l.planId == plan.id);
 
         // ---------------- The day before ----------------
 
@@ -133,6 +156,10 @@ namespace ColonyCouncil
         public static void BeginPreparing(JourneyPlan plan)
         {
             plan.stage = JourneyStage.Preparing;
+            // The town they planned for was given up or taken off the world since: said a day ahead, while it can be changed.
+            if (DestGone(plan))
+                Notify.Message("CC_Journey_DestGone".Translate(plan.Dest, When(plan)).Resolve(), new LookTargets(plan.travellers.Where(p => p != null && p.Spawned)),
+                    MessageTypeDefOf.CautionInput, Importance.Important);
             foreach (var p in plan.travellers.Where(p => p?.timetable != null && !p.Dead))
             {
                 var night = Night(p, plan.departAbs, plan.map, out int hourNow);
@@ -485,6 +512,7 @@ namespace ColonyCouncil
             var letter = LetterMaker.MakeLetter("CC_Journey_AskTitle".Translate(), key.Translate(When(plan), plan.Dest, list).Resolve() + ColdHurts.GateLetterLine(plan), JourneyDefOf.Rimfolk_JourneyLetter,
                 new LookTargets(plan.travellers.Where(p => p != null && p.Spawned)));
             if (letter is ChoiceLetter_Journey jl) jl.planId = plan.id;
+            plan.askedAt = NowAbs;
             Tell.Ask(letter);
         }
 
@@ -597,23 +625,39 @@ namespace ColonyCouncil
             string text = "CC_Journey_SetOff".Translate(Who(plan), plan.Dest).Resolve();
             if (!leftBehind.NullOrEmpty()) text += " " + "CC_Journey_Without".Translate(TextUtil.JoinAnd(leftBehind.Select(p => p.LabelShort).ToList())).Resolve();
             if (shortOf.Count > 0) text += " " + "CC_Journey_ShortOf".Translate(TextUtil.JoinAnd(shortOf)).Resolve();
+            if (DestGone(plan)) text += " " + "CC_Journey_DestGoneOff".Translate(plan.Dest).Resolve();
             Notify.Message(text, new LookTargets(going), MessageTypeDefOf.PositiveEvent, Importance.Important);
             // A founding party leaves for good: its words and its farewell are a parting's (Colonies/Foundings.cs).
             SeeOff(map, going, plan.gate, plan.founding >= 0);
         }
 
-        /// <summary>A word from one of the travellers, and those at home nearest the gate see them off.</summary>
+        /// <summary>
+        /// A word from one of the travellers, and those at home nearest the gate see them off. With Quiet Wonders, a few
+        /// memory lights between the traveller and each who sees them off near them, or, for a founding party leaving for
+        /// good, round each of those going (nothing showed here before, so without it nothing changes).
+        /// </summary>
         private static void SeeOff(Map map, List<Pawn> going, IntVec3 gate, bool founding)
         {
-            if (!Speech.On) return;
             try
             {
                 var traveller = going.Where(p => p.Spawned && p.RaceProps.Humanlike && p.Awake()).RandomElementWithFallback();
                 string pool = founding ? FoundingPool : Pool;
-                if (traveller != null) Say(traveller, "leave", pool);
                 var home = map.mapPawns.FreeColonistsSpawned.Where(p => !going.Contains(p) && PlayOuts.OurPerson(p) && p.Awake() && !p.Downed && !p.Drafted && !p.InMentalState)
-                    .OrderBy(p => gate.IsValid ? p.Position.DistanceToSquared(gate) : 0).Take(4).InRandomOrder().Take(2);
-                foreach (var p in home) Say(p, "seeoff", pool);
+                    .OrderBy(p => gate.IsValid ? p.Position.DistanceToSquared(gate) : 0).Take(4).InRandomOrder().Take(2).ToList();
+                if (Speech.On)
+                {
+                    if (traveller != null) Say(traveller, "leave", pool);
+                    foreach (var p in home) Say(p, "seeoff", pool);
+                }
+                if (founding)
+                {
+                    foreach (var p in going.Where(p => p.Spawned && p.RaceProps.Humanlike).Take(JourneyMath.FarewellLightsMost)) QWPeople.Farewell(p);
+                }
+                else if (traveller != null)
+                {
+                    foreach (var p in home)
+                        if (JourneyMath.PartingNear(traveller.Position.x, traveller.Position.z, p.Position.x, p.Position.z)) QWPeople.Parting(traveller, p);
+                }
             }
             catch (Exception e)
             {

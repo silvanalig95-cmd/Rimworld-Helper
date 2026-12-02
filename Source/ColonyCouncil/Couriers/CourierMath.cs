@@ -271,6 +271,45 @@ namespace ColonyCouncil
         /// </summary>
         public static bool CollectDone(int amount, int taken, int stillInStores) => Left(amount, taken) == 0 || stillInStores <= 0;
 
+        /// <summary>
+        /// What goes back with them of what they paid when the colony handed over less than agreed (a sale paid in full by the
+        /// gate, and the goods then no longer in the stores): the payment for what is left to take, rounded down, so the odd
+        /// coin stays the colony's. Nothing when all was handed over, or nothing was paid.
+        /// </summary>
+        public static int PayBack(int paid, int amount, int taken) => paid <= 0 || amount <= 0 ? 0 : (int)Math.Floor(paid * (double)Left(amount, taken) / amount);
+
+        /// <summary>
+        /// A trip that is over is kept at least this long after it ended, even with its people all gone, so whoever waits on
+        /// it (a dealing's relief or fee, read on the hour) sees how it went before the record is let go.
+        /// </summary>
+        public const int KeepEndedTicks = TicksPerHour * 2;
+
+        /// <summary>
+        /// The trip's people after a load, with one of them lost (a mod gone, a pawn the world let go): each lost one is taken
+        /// out with their beast's place, so <c>mounts[i]</c> stays <c>people[i]</c>'s; a beast whose rider was lost goes to
+        /// the end, past the people, riderless (it is still sent off with the rest).
+        /// </summary>
+        public static void DropLost<T>(List<T> people, List<T> mounts) where T : class
+        {
+            if (people == null || mounts == null) return;
+            var riderless = new List<T>();
+            for (int i = people.Count - 1; i >= 0; i--)
+            {
+                if (people[i] != null) continue;
+                people.RemoveAt(i);
+                if (i >= mounts.Count) continue;
+                if (mounts[i] != null) riderless.Add(mounts[i]);
+                mounts.RemoveAt(i);
+            }
+            // Past the people, in their old order, after any beast already there.
+            while (mounts.Count < people.Count && riderless.Count > 0) mounts.Add(null);
+            for (int i = riderless.Count - 1; i >= 0; i--) mounts.Add(riderless[i]);
+        }
+
+        /// <summary>A trip that is over can be let go: kept long enough to be read, then once its people are gone or it is two days old.</summary>
+        public static bool LetGo(int now, int endTick, bool allGone) =>
+            endTick < 0 || now - endTick > MaxKeepTicks || allGone && now - endTick >= KeepEndedTicks;
+
         /// <summary>A trip's business is over (or it has run out of time), and they can leave.</summary>
         public static bool WorkOver(int now, int arrived, int limit) => arrived >= 0 && now - arrived >= limit;
 

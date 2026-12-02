@@ -146,6 +146,8 @@ namespace ColonyCouncil
         [Unsaved] public Dictionary<Pawn, List<Apparel>> clothes;
         /// <summary>The step job each traveller was last given, to leave them to it.</summary>
         [Unsaved] public readonly Dictionary<int, Job> issued = new Dictionary<int, Job>();
+        /// <summary>When the letter asking what to do was last sent (absolute ticks; -1: not yet this session): asked again at most once an hour.</summary>
+        [Unsaved] public int askedAt = -1;
         [Unsaved] private HashSet<int> ids;
 
         /// <summary>Goods a traveller is fetching off a colony stall now (Integrations/RimMarketJourney.cs): not counted twice.</summary>
@@ -414,6 +416,12 @@ namespace ColonyCouncil
 
         /// <summary>The travellers still wait at the gate for the colony's answer (This week's Needs you counts it).</summary>
         public bool Waiting => !ArchivedOnly && Live != null;
+
+        /// <summary>
+        /// Not put away with a right click while it asks: the travellers stand at the gate, excused from work, until it is
+        /// answered (one put away unanswered left them there for good; JourneyRun.Rare asks again should it be gone).
+        /// </summary>
+        public override bool CanDismissWithRightClick => ArchivedOnly || Live == null;
 
         public override IEnumerable<DiaOption> Choices
         {

@@ -122,7 +122,8 @@ namespace ColonyCouncil
                     }
                 }
             }
-            trips.RemoveAll(t => t.state == CourierState.Done && (t.endTick < 0 || now - t.endTick > CourierMath.MaxKeepTicks || AllGone(t)));
+            // Kept a couple of hours after it ended at least, so a dealing waiting on it reads how it went (CourierMath.LetGo).
+            trips.RemoveAll(t => t.state == CourierState.Done && CourierMath.LetGo(now, t.endTick, AllGone(t)));
         }
 
         private void Step(CourierTrip t, int now)
@@ -552,15 +553,19 @@ namespace ColonyCouncil
                         if (lying != null) placed.Add(lying);
                     }
                 if (by != null) CourierWords.SayInPerson(by, t.bringTag);
+                QWCouriers.SetDown(placed);
                 if (!CourierWords.SendLetter(t, placed.Count > 0 ? new LookTargets(placed) : null))
                     CourierWords.HandedOver(t, by, placed);
                 return;
             }
             if (from == null || !t.toUnload.Contains(from)) return;
             var down = t.shutOut && !t.shutTold ? new List<Thing>() : null;
-            int n = DropAll(t, from, at, down);
+            var setDown = down ?? new List<Thing>();
+            int n = DropAll(t, from, at, setDown);
             t.toUnload.Remove(from);
             t.unloaded += n;
+            // Quiet Wonders: a little dust where the load goes down by the mailbag (nothing without it, as before).
+            if (n > 0) QWCouriers.SetDown(setDown);
             // The road's news when a world event runs on it (World/Home/WorldHome.cs, B3), else their usual word.
             if (by != null && n > 0 && !RoadNews.Say(by, t.faction, by.MapHeld)) CourierWords.Say(by, t, "deliver");
             // Set down short of the mailbag for want of a way in: the message says why, once a trip, the porter standing by it.
@@ -818,6 +823,14 @@ namespace ColonyCouncil
                     int got = CourierStock.TakeNow(t, left);
                     if (got > 0) outgoing = true;
                     t.taken += got;
+                }
+                // Paid in full by the gate for goods the stores no longer held: the payment for what is missing goes back
+                // with them (CourierMath.PayBack). Before, the colony kept the whole payment and the goods it no longer had.
+                int back = t.payDef != null ? CourierMath.PayBack(t.payCount, t.amount, t.taken) : 0;
+                if (back > 0)
+                {
+                    int paidBack = PlayCarry.Take(map, null, t.payDef, back);
+                    if (paidBack > 0) CourierWords.PaidBack(t, paidBack);
                 }
             }
             // A letter that waited for them comes now, whatever happened (it tells of something already decided).

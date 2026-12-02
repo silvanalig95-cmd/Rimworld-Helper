@@ -207,7 +207,8 @@ namespace ColonyCouncil
             foreach (var c in f.span)
             {
                 var ed = c.GetEdifice(map);
-                if (ed != null && (ed.def.IsDoor || ed.def.passability == Traversability.Impassable)) f.spanClosed++;
+                // A door closes the gap unless it is a ruin's of nobody's, which opens to anyone (DefenseMath.DoorKind).
+                if (ed != null && (ed.def.IsDoor ? ed.Faction != null : ed.def.passability == Traversability.Impassable)) f.spanClosed++;
                 else
                 {
                     if (PlannedWallOrDoor(c, map)) f.spanPlanned++;

@@ -210,6 +210,28 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>
+        /// They had paid in full by the gate, and the stores no longer held all they came for: <paramref name="count"/> of the
+        /// payment went back with them (CourierTracker.Settle).
+        /// </summary>
+        public static void PaidBack(CourierTrip t, int count)
+        {
+            if (t == null || t.quiet || count <= 0 || t.payDef == null) return;
+            try
+            {
+                string paid = Couriers.Amount(count, null, t.payDef);
+                bool came = t.people.Count > 0 && !t.bearerTrip;
+                string text = came
+                    ? "CC_Courier_PaidBack".Translate(People(t, true, out _), FactionName(t), paid, t.takeLabel ?? "").Resolve()
+                    : "CC_Courier_PaidBackAway".Translate(FactionName(t), paid, t.takeLabel ?? "").Resolve();
+                Notify.Message(text, came ? Look(t) : LookTargets.Invalid, MessageTypeDefOf.NeutralEvent, Importance.Notable);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("courier paid back words", e);
+            }
+        }
+
         /// <summary>The one they came for is gone (dead, freed, taken in): they leave without paying.</summary>
         public static void FetchGone(CourierTrip t)
         {

@@ -70,6 +70,9 @@
   <CC_Courier_End_Heat>{0} from {1} went home early because the heat was getting to them.</CC_Courier_End_Heat>
   <CC_Courier_End_In>What they still carried for the colony was set down before they went.</CC_Courier_End_In>
   <CC_Courier_End_Out>The rest of {0} went from the stores all the same.</CC_Courier_End_Out>
+  <!-- They had paid in full by the gate and the stores no longer held all they came for: {2} of the payment went back with them, {3} what was agreed -->
+  <CC_Courier_PaidBack>{0} from {1} took back {2} of their payment, since the stores no longer held all of the {3} agreed.</CC_Courier_PaidBack>
+  <CC_Courier_PaidBackAway>{0} took back {1} of their payment, since the stores no longer held all of the {2} agreed.</CC_Courier_PaidBackAway>
 
   <!-- What they're doing -->
   <CC_Courier_Report_Drop>setting down what they brought.</CC_Courier_Report_Drop>
