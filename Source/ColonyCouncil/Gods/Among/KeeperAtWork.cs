@@ -180,8 +180,13 @@ namespace ColonyCouncil
             int fresh = lore.entries.Count(e => e != null && e.tick > b.keeperWrote);
             if (lore.entries.Count > 0) b.keeperWrote = lore.entries.Max(e => e?.tick ?? -1);
             b.writer = null;
+            // The table as the keeper writes it ("wooden table", not "wooden table (2x2) (good)" with the quality's colour),
+            // and one entry as one (the player's save, 2 December 2026: "Wrote up 1 new entries ... at the wooden table (2x2)").
+            string at = VoiceMath.PlainThing(table?.LabelNoCount);
+            if (at.NullOrEmpty()) at = "CC_GA_Keeper_TableWord".Translate();
             if (fresh > 0)
-                CouncilGameComponent.Instance?.journals.WriteText(p, "CC_GA_Keeper_Journal".Translate(p.Named("PAWN"), fresh.Named("COUNT"), (table?.LabelNoCount ?? "").Named("TABLE")).Resolve());
+                CouncilGameComponent.Instance?.journals.WriteText(p, (fresh == 1 ? "CC_GA_Keeper_Journal_One" : "CC_GA_Keeper_Journal")
+                    .Translate(p.Named("PAWN"), fresh.Named("COUNT"), at.Named("TABLE")).Resolve());
         }
 
         // ================= Dev =================

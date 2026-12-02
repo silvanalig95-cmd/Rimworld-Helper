@@ -220,8 +220,8 @@
     (said by whoever leads it as they set off), lines while it goes on, a journal entry afterwards, and one from whoever
     was waiting for it when it never came about. Tags: the work ([clean], [haul], [repair], [build], [corpses], [snow],
     [sow], [harvest], [cut]), the place ([grave], [gate], [fields], [water], [walkout], [beside]: at someone's side),
-    [other] when there's someone it's for ({OTHER}), and the usual season, hour, weather and era. {NAME} is what the
-    answer called it ("the hauling race"), lower case.
+    [other] when there's someone it's for ({OTHER}), [person] when that is a person (not an animal), and the usual
+    season, hour, weather and era. {NAME} is what the answer called it ("the hauling race"), lower case.
   -->
 
   <!-- ===================== A work party ===================== -->
@@ -774,7 +774,7 @@
       <plain>
         <li>Carried the colony's gift out myself today. It was heavier than it looked.</li>
         <li>[gate] Carried it out to the gate and handed it over. They didn't stay to talk.</li>
-        <li>[other] Handed it to {OTHER_nameDef} myself, and got a look of surprise, then thanks.</li>
+        <li>[other,person] Handed it to {OTHER_nameDef} myself, and got a look of surprise, then thanks.</li>
       </plain>
       <warm>
         <li>Handed it over myself, and was thanked twice for it.</li>

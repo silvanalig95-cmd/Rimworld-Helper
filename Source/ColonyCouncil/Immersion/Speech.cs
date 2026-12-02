@@ -67,10 +67,16 @@ namespace ColonyCouncil
         /// <paramref name="other"/>, it is said to them, and only when the two are really together (otherwise nothing
         /// shows). Lines are never written into the social log; what matters goes to the news, the journals and the
         /// chronicle as before. True when it showed.
+        /// <para>
+        /// Never from someone asleep or knocked out (the review of the colony's voice, 2 December 2026: a hundred and more
+        /// callers said a line without asking, so a colonist in bed could greet a guest or remark on the weather), unless
+        /// <paramref name="asleepToo"/> says the line is one said in sleep (the sleep talker's).
+        /// </para>
         /// </summary>
-        public static bool Say(Pawn p, string line, Pawn other = null, Color? color = null)
+        public static bool Say(Pawn p, string line, Pawn other = null, Color? color = null, bool asleepToo = false)
         {
             if (!On || p == null || !p.Spawned || line.NullOrEmpty()) return false;
+            if (!VoiceMath.MaySpeak(p.Awake(), asleepToo)) return false;
             line = LinkTextMath.Plain(line);
             if (other != null && other != p && !Together.Can(p, other)) return false;
             // Only the map being looked at shows anything; nothing is made for the others.

@@ -178,6 +178,9 @@
         <li>[work:Growing] The leaves are curling in the fields. I watered twice and it wasn't enough.</li>
         <li>[lowtech] Kept a wet cloth on the back of my neck all day, and wet it again every hour.</li>
         <li>[child] It's so hot. We were allowed to splash water at each other.</li>
+        <li>Worked early and late today, and rested in the shade through the worst of the heat.</li>
+        <li>[work:Cooking] The kitchen was hotter than the yard today. I cooked as little as I could.</li>
+        <li>[old] The heat has me tired by midday. I sat in the coolest room I could find.</li>
       </plain>
       <blunt>
         <li>Hot. Slow work. Bad sleep.</li>
@@ -197,6 +200,9 @@
         <li>[lowtech] We kept the fires going all night, taking turns.</li>
         <li>[work:Growing] Frost on everything this morning. I'm afraid to look at the fields.</li>
         <li>[child] It was so cold my eyelashes had frost on them.</li>
+        <li>Everyone ate supper close to the fire tonight.</li>
+        <li>[work:Hauling] Carried firewood all day. The pile goes down as fast as I can fill it.</li>
+        <li>[old] My hands ache in this cold. I kept them wrapped all day.</li>
       </plain>
       <warm>
         <li>Bitter cold, so we all crowded into the warmest room and told stories until late.</li>
@@ -217,6 +223,9 @@
         <li>[dust] A dust storm today. There's grit in my teeth, my bed and my food.</li>
         <li>[otherstorm] The sky went a color I've never seen before. We all stayed in.</li>
         <li>[child] There was a big storm. I hid under the blanket, but only for a bit.</li>
+        <li>The storm kept us inside most of the day, so we mended the things that had been waiting.</li>
+        <li>[rain] Rain came in under the door in the storm, and we spent the evening drying things.</li>
+        <li>[old] I've seen worse storms than this one, but not many.</li>
       </plain>
       <gloomy>
         <li>Storm all day. Felt like the sky had a grudge against us.</li>

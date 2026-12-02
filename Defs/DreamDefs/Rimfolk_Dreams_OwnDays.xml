@@ -551,6 +551,11 @@
       <gloomy><li>Dreamt of blight, then dreamt it away. Going out to check the leaves.</li></gloomy>
       <cold><li>A dream about yields. I'll try closer planting on the south side.</li></cold>
     </lines>
+    <!-- A dream of their own work that leaves them with something for it, as its words say (the review of the colony's voice,
+         2 December 2026): a little practice in it. -->
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Plants</skill><xp>150</xp></li>
+    </effects>
   </ColonyCouncil.DreamDef>
 
   <ColonyCouncil.DreamDef>
@@ -571,6 +576,11 @@
       <gloomy><li>Dreamt everyone left their bowls full. I'll make the usual tonight, I think.</li></gloomy>
       <cold><li>I dreamt a recipe. Half of it is probably useful.</li></cold>
     </lines>
+    <!-- A dream of their own work that leaves them with something for it, as its words say (the review of the colony's voice,
+         2 December 2026): a little practice in it. -->
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Cooking</skill><xp>150</xp></li>
+    </effects>
   </ColonyCouncil.DreamDef>
 
   <ColonyCouncil.DreamDef>
@@ -590,6 +600,11 @@
       <gloomy><li>Dreamt the roof came down slowly, very slowly, and I watched it. I'll check the supports.</li></gloomy>
       <cold><li>A dream about the rock's grain. Possibly accurate.</li></cold>
     </lines>
+    <!-- A dream of their own work that leaves them with something for it, as its words say (the review of the colony's voice,
+         2 December 2026): a little practice in it. -->
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Mining</skill><xp>150</xp></li>
+    </effects>
   </ColonyCouncil.DreamDef>
 
   <ColonyCouncil.DreamDef>
@@ -611,6 +626,11 @@
       <gloomy><li>Dreamt everything I'd built fell down at once, very quietly. I'll go round and look.</li></gloomy>
       <cold><li>I dreamt a better way to lay out the rooms. I'll draw it before it goes.</li></cold>
     </lines>
+    <!-- A dream of their own work that leaves them with something for it, as its words say (the review of the colony's voice,
+         2 December 2026): a little practice in it. -->
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Construction</skill><xp>150</xp></li>
+    </effects>
   </ColonyCouncil.DreamDef>
 
   <ColonyCouncil.DreamDef>
@@ -630,6 +650,11 @@
       <gloomy><li>Dreamt I'd been wrong about all of it from the start. Going back over my notes.</li></gloomy>
       <cold><li>A dream that rearranged a problem. One part of it holds up in daylight.</li></cold>
     </lines>
+    <!-- A dream of their own work that leaves them with something for it, as its words say (the review of the colony's voice,
+         2 December 2026): a little practice in it. -->
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Intellectual</skill><xp>150</xp></li>
+    </effects>
   </ColonyCouncil.DreamDef>
 
   <ColonyCouncil.DreamDef>
@@ -650,6 +675,11 @@
       <gloomy><li>Dreamt I'd made the best thing I'll ever make, and it was already finished. Nothing after it.</li></gloomy>
       <cold><li>I dreamt a composition. I'll sketch it before it goes.</li></cold>
     </lines>
+    <!-- A dream of their own work that leaves them with something for it, as its words say (the review of the colony's voice,
+         2 December 2026): a little practice in it. -->
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><skill>Artistic</skill><xp>150</xp></li>
+    </effects>
   </ColonyCouncil.DreamDef>
 
   <ColonyCouncil.DreamDef>

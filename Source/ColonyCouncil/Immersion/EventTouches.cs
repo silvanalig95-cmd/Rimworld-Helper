@@ -108,6 +108,12 @@ namespace ColonyCouncil
                 var p = pawns[(start + i) % count];
                 if (p == null || !view.Contains(p.Position) || p.Position.Roofed(map) || !Rand.Chance(0.5f)) continue;
                 var at = p.DrawPos + new Vector3(Rand.Range(-0.25f, 0.25f), 0f, Rand.Range(0.35f, 0.75f));
+                // Quiet Wonders' lit snowflake where it is on (the review of the colony's voice, 2 December 2026), the game's own after.
+                if (QuietWondersFx.Show(map, VoiceMath.QwFlake, at, FlakeColor, Rand.Range(0.8f, 1f)))
+                {
+                    made++;
+                    continue;
+                }
                 var data = FleckMaker.GetDataStatic(at, map, snowBits ?? FleckDefOf.AirPuff, snowBits != null ? Rand.Range(0.3f, 0.45f) : 0.3f);
                 data.instanceColor = FlakeColor;
                 data.velocityAngle = Rand.Range(160f, 200f);

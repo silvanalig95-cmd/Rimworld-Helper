@@ -175,6 +175,26 @@ namespace ColonyCouncil
             string line = Flavor.FromPool(Pool, p, null, null, news.death ? "dead" : "new");
             // apart: a word to the bees, said to nobody else.
             if (!line.NullOrEmpty()) Speech.Say(p, line.Formatted((news.name ?? "").Named("NAME"), p.Named("PAWN")).Resolve().CapitalizeFirst());
+            Stir(hive);
+        }
+
+        /// <summary>
+        /// Quiet Wonders' bees stir round the hive as it is told, where it is on and in view (the review of the colony's voice,
+        /// 2 December 2026). Nothing showed at the hive before but the word, so without Quiet Wonders nothing changes.
+        /// </summary>
+        private static void Stir(Thing hive)
+        {
+            try
+            {
+                if (hive == null || !hive.Spawned || hive.Map != Find.CurrentMap || !QuietWondersFx.On) return;
+                var at = hive.TrueCenter();
+                for (int i = 0; i < VoiceMath.BeesAtTelling; i++)
+                    QuietWondersFx.Show(hive.Map, VoiceMath.QwBee, at + new UnityEngine.Vector3(Rand.Range(-0.6f, 0.6f), 0f, Rand.Range(-0.3f, 0.6f)));
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("telling the bees: Quiet Wonders' bees", e);
+            }
         }
 
         /// <summary>The round done: the grief eased a little after a death, a line in the journal and the news.</summary>

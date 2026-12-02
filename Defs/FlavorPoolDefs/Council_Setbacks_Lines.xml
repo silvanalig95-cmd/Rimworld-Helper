@@ -231,7 +231,7 @@
       <plain>
         <li>The operation on {OTHER_nameDef} went wrong. I keep going over it.</li>
         <li>Couldn't sleep. I keep seeing my hands during the operation on {OTHER_nameDef}.</li>
-        <li>Went to see {OTHER_nameDef} after. I didn't know what to say.</li>
+        <li>Went to see {OTHER_nameDef} after the operation went wrong. I didn't know what to say.</li>
       </plain>
       <warm>
         <li>{OTHER_nameDef} told me it wasn't my fault. It was.</li>

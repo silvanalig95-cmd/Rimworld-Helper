@@ -157,8 +157,9 @@ namespace ColonyCouncil
             if (inspiration > 0f && Rand.Chance(inspiration * scale)) Inspire(p, t);
             if (journal && comp != null)
             {
+                // A stand-in for the happening's own line: not beside it (JournalTracker.WriteStandIn).
                 string line = Line(t);
-                if (!line.NullOrEmpty()) comp.journals.WriteText(p, line);
+                if (!line.NullOrEmpty()) comp.journals.WriteStandIn(p, line);
             }
             Show(p, parts);
         }

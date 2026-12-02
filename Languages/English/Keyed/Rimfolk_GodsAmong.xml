@@ -36,6 +36,8 @@
   <CC_GA_KeeperLooked_Devout>I, {KEEPER}, went to the place after, and saw with my own eyes what was left there.</CC_GA_KeeperLooked_Devout>
   <CC_GA_KeeperLooked_Learned>The keeper, {KEEPER}, examined the place afterwards and confirmed what was left there.</CC_GA_KeeperLooked_Learned>
   <CC_GA_Keeper_Journal>Wrote up {COUNT} new entries in the colony's book of the gods at the {TABLE}.</CC_GA_Keeper_Journal>
+  <CC_GA_Keeper_Journal_One>Wrote up the new entry in the colony's book of the gods at the {TABLE}.</CC_GA_Keeper_Journal_One>
+  <CC_GA_Keeper_TableWord>table</CC_GA_Keeper_TableWord>
 
   <!-- ===================== The raiders' gods, heard at the wall (RaidersGods.cs) ===================== -->
   <CC_GA_RaiderOf>a raider of {PEOPLE}</CC_GA_RaiderOf>
