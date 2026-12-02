@@ -44,6 +44,8 @@ namespace ColonyCouncil
         private readonly List<PortraitPicture> pictures = new List<PortraitPicture>();
         private readonly Dictionary<string, int> byName = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly Dictionary<int, Looked> looked = new Dictionary<int, Looked>();
+        /// <summary>The creatures noted as missing while the library folder has no creature pictures at all (their ids), each once.</summary>
+        private readonly HashSet<int> notedWithout = new HashSet<int>();
         private int loadedVersion = -1;
 
         public string Name => "the creature pictures";
@@ -61,6 +63,7 @@ namespace ColonyCouncil
             pictures.Clear();
             byName.Clear();
             looked.Clear();
+            notedWithout.Clear();
             try
             {
                 foreach (var c in PortraitFolder.Creatures.OrderBy(x => x.record.name, StringComparer.Ordinal))
@@ -213,6 +216,26 @@ namespace ColonyCouncil
             PortraitNeeds.NoteCreature(p, CreaturePortraitMath.Word(stage), sex, kind ? "CC_PortraitNeed_NoCreatureStage" : "CC_PortraitNeed_NoCreature");
         }
 
+        /// <summary>
+        /// A creature asked for while the library folder has no creature pictures of any kind yet (so the pictures are off for
+        /// now): noted as missing all the same, once a session each, as the setting's words say ("creatures without a picture
+        /// of their kind ... are noted in missing.csv"); with the painted pictures or the creatures' setting off, nothing. Never
+        /// a Pokémon (<see cref="Note"/>).
+        /// </summary>
+        public void NoteWithout(Pawn p)
+        {
+            if (!IsCreature(p) || !(ColonyCouncilMod.Settings?.portraitLibrary ?? true) || !(ColonyCouncilMod.Settings?.portraitCreatures ?? true)) return;
+            if (!Load() || records.Count > 0 || !notedWithout.Add(p.thingIDNumber)) return;
+            try
+            {
+                Note(p);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("portraits: noting an animal or creature with no pictures yet", e);
+            }
+        }
+
         /// <summary>The record of the picture it shows now, or null.</summary>
         public CreatureRecord ShownFor(Pawn p)
         {
@@ -244,7 +267,11 @@ namespace ColonyCouncil
 
         public void Forget(int pawnId) => looked.Remove(pawnId);
 
-        public void NewGame() => looked.Clear();
+        public void NewGame()
+        {
+            looked.Clear();
+            notedWithout.Clear();
+        }
 
         // ---------------- Dev mode ----------------
 

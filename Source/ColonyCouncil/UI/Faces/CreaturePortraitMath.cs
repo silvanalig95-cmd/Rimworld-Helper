@@ -242,5 +242,45 @@ namespace ColonyCouncil
 
         /// <summary>The names of the records at these indices, in their order.</summary>
         public static List<string> Names(IList<CreatureRecord> records, IEnumerable<int> at) => at.Select(i => records[i].name).ToList();
+
+        /// <summary>
+        /// A picture chosen by hand for a creature kept (<paramref name="picture"/> empty: its choice let go), in
+        /// <paramref name="picks"/> by its id and last in <paramref name="order"/> (the order they were chosen in, the earliest
+        /// first); past <paramref name="most"/>, the earliest chosen let go. The order is kept apart from the dictionary's:
+        /// a dictionary lays a new entry where one was taken out, so its first entry is not the earliest one (the review of
+        /// 2 December 2026: once the cap was reached, every new choice was the one let go at once).
+        /// </summary>
+        public static void KeepPick(Dictionary<int, string> picks, List<int> order, int id, string picture, int most)
+        {
+            if (picks == null || order == null) return;
+            picks.Remove(id);
+            order.Remove(id);
+            if (string.IsNullOrEmpty(picture)) return;
+            picks[id] = picture;
+            order.Add(id);
+            while (picks.Count > most && order.Count > 0)
+            {
+                picks.Remove(order[0]);
+                order.RemoveAt(0);
+            }
+        }
+
+        /// <summary>The order of the picks as read from a save (the dictionary as loaded holds them in the order they were saved, the earliest first).</summary>
+        public static List<int> OrderOf(Dictionary<int, string> picks) => picks == null ? new List<int>() : picks.Keys.ToList();
+
+        /// <summary>The picks in their order, for saving: a dictionary filled in that order, so it is saved (and read back) earliest first.</summary>
+        public static Dictionary<int, string> InOrder(Dictionary<int, string> picks, IList<int> order)
+        {
+            var d = new Dictionary<int, string>();
+            if (picks == null) return d;
+            if (order != null)
+                foreach (int id in order)
+                    if (picks.TryGetValue(id, out var pic) && !d.ContainsKey(id))
+                        d[id] = pic;
+            foreach (var kv in picks)
+                if (!d.ContainsKey(kv.Key))
+                    d[kv.Key] = kv.Value;
+            return d;
+        }
     }
 }

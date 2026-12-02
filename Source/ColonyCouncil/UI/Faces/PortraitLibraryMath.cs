@@ -1789,11 +1789,13 @@ namespace ColonyCouncil
         /// for a baby, a toddler's for a toddler, a child's for a child, a teen's for a teen, a young, adult or middle-aged
         /// picture for any of those, an old or elder one for the old); 1 for a picture of the next stage among teens,
         /// grown-ups and the old (a colonist grown old with only a younger picture of their own keeps their own face rather
-        /// than a stranger's); 0 where it doesn't fit (or isn't pinned).
+        /// than a stranger's); 0 where it doesn't fit (or isn't pinned), and for someone of the other sex: a pin names a
+        /// person, and in another save a namesake (the same first or last name) of the other sex is someone else (the review
+        /// of 2 December 2026, docs/review-portraits-game.md).
         /// </summary>
         public static int PinFit(PortraitRecord r, PortraitLook l)
         {
-            if (r == null || l == null || !r.Pinned) return 0;
+            if (r == null || l == null || !r.Pinned || !SexAgrees(l.sex, r.sex)) return 0;
             PortraitStage pic = StageOf(r.age), now = StageOf(l.age);
             if (pic == now) return 2;
             bool grownSide = pic >= PortraitStage.Teen && now >= PortraitStage.Teen;
@@ -1894,6 +1896,28 @@ namespace ColonyCouncil
                 if (best < 0 || d[i] < d[best] || d[i] == d[best] && string.CompareOrdinal(records[i].name, records[best].name) < 0) best = i;
             }
             return best < 0 ? none : new PortraitPick { index = best, character = records[best].Character, distance = d[best] };
+        }
+
+        /// <summary>
+        /// The notables whose faces are let go now (their ids), of those kept as notables (<paramref name="notables"/>: id,
+        /// and whether they are one of the colony's own too): one found (<paramref name="known"/>: seen this session, the
+        /// colony's contacts, the factions' leaders, and those found in the world) who is one of the colony's own or no longer
+        /// a notable (<paramref name="stillNotable"/>: alive and mattering); and, where every other notable was looked for in
+        /// the world (<paramref name="lookedUp"/> not null, once a game), each not found anywhere (the game let them go).
+        /// </summary>
+        public static HashSet<int> NotablesToLetGo(IEnumerable<(int id, bool reserved)> notables, ICollection<int> known, ICollection<int> lookedUp, Func<int, bool> stillNotable)
+        {
+            var go = new HashSet<int>();
+            if (notables == null) return go;
+            foreach (var (id, reserved) in notables)
+            {
+                if (known != null && known.Contains(id))
+                {
+                    if (reserved || stillNotable == null || !stillNotable(id)) go.Add(id);
+                }
+                else if (lookedUp != null) go.Add(id);
+            }
+            return go;
         }
 
         /// <summary>Whose each reserved face is, all of the player's own: <see cref="Owners(IEnumerable{ValueTuple{int, string, int, PortraitRank}}, IEnumerable{KeyValuePair{string, int}})"/>.</summary>

@@ -141,6 +141,7 @@
   <CC_Portrait_ChooseEmpty>the library has no pictures</CC_Portrait_ChooseEmpty>
   <CC_Portrait_ChooseOff>painted portraits are off in the settings</CC_Portrait_ChooseOff>
   <CC_Portrait_ChooseNoneShort>no picture fits them</CC_Portrait_ChooseNoneShort>
+  <CC_Portrait_ChooseOnlyOne>theirs is the only picture that fits them</CC_Portrait_ChooseOnlyOne>
   <CC_Portrait_ChooseNone>No other painted picture fits {PAWN_nameDef}.</CC_Portrait_ChooseNone>
   <CC_Portrait_CreatureTip>{NAME}: click for the game's information on it, right-click to choose another painted picture of its kind or delete this one for good.</CC_Portrait_CreatureTip>
   <CC_Portrait_CreatureOnlyOne>the only picture of its kind and age</CC_Portrait_CreatureOnlyOne>

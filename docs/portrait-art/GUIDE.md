@@ -1,6 +1,6 @@
 # Rimfolk portraits: the guide
 
-Last changed: 28 November 2026 (the catalogue has looks for the other mods' animals and creatures too, waves 3 and 4, so Rimfolk Studio can plan their pictures; 0.318.4: "Pick again" for one colonist on the large portrait's menu, and once for every colonist in the settings; 0.306.1: no Pokémon in missing.csv; 0.306.0: a new picture that fits one of your people nearly exactly becomes theirs by itself; 0.305.0: dismiss a variant from the large portrait's menu, and a picture made for a name is free in a save where no one has that name; 0.304.0: painted conditions such as asleep or wounded, and the game's people list `people.csv`; before it the lists, styles and scripts come with Rimfolk Studio; before it the characters' fourth round, the creatures' variety round, pointed ears for the fantasy races, the Pokémon out of the creature lists, and 0.303.0: the gods' pictures). This guide is
+Last changed: 2 December 2026 (the review of the portraits in the game: a picture made for one of your people by name shows for them on the starting pawns' page already and never for a namesake of the other sex, "Choose another picture" is greyed out where their picture is the only one that fits, and a creature with no picture is listed in `missing.csv` even before the library has any creature pictures; 28 November 2026: the catalogue has looks for the other mods' animals and creatures too, waves 3 and 4, so Rimfolk Studio can plan their pictures; 0.318.4: "Pick again" for one colonist on the large portrait's menu, and once for every colonist in the settings; 0.306.1: no Pokémon in missing.csv; 0.306.0: a new picture that fits one of your people nearly exactly becomes theirs by itself; 0.305.0: dismiss a variant from the large portrait's menu, and a picture made for a name is free in a save where no one has that name; 0.304.0: painted conditions such as asleep or wounded, and the game's people list `people.csv`; before it the lists, styles and scripts come with Rimfolk Studio; before it the characters' fourth round, the creatures' variety round, pointed ears for the fantasy races, the Pokémon out of the creature lists, and 0.303.0: the gods' pictures). This guide is
 kept up to date with every change to the portrait kit (the player, 23 November 2026: "keeps the whole step-by-step
 procedure on track and documented with what it does ... when it changes, please update it"). It comes with every kit
 zip. The setup of each ComfyUI workflow, click by click, is in `SETUP-ComfyUI.md`; training the style is in
@@ -228,8 +228,10 @@ variant shown now (a condition, the expression on the face, a mark variant): it 
 picture and its other variants stay, and the next save asks for it again in `variants-wanted.csv`, so the Studio makes a
 new one. A picture made for one of your people (their name in the `pawn` column) is theirs alone in a game where someone
 of that name is in your colony; in another game, where no one has that name, it is an ordinary picture for whoever fits
-it best. On the starting pawns' page each pawn's
-painted portrait shows beside the page (right-click: choose another); the pawns you start with keep theirs.
+it best; and it goes only to someone of its sex, so a namesake of the other sex in another game never gets it. On the
+starting pawns' page each pawn's painted portrait shows beside the page (right-click: choose another), a picture made
+for one of them by name already there; the pawns you start with keep theirs. **Choose another picture** is greyed out
+where no other picture fits them, saying whether theirs is the only one or none fits.
 
 ## Training the style again
 

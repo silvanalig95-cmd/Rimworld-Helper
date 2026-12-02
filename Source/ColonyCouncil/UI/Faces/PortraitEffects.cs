@@ -181,6 +181,9 @@ namespace ColonyCouncil
         }
 
 
+        /// <summary>A new game or a loaded one: what was read of the last game's people let go (the ids start again).</summary>
+        public static void NewGame() => entries.Clear();
+
         /// <summary>Every few hundred frames, the people not shown for a minute let go.</summary>
         private static void Prune(float now)
         {

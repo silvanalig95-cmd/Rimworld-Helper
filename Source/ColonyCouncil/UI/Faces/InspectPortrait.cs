@@ -250,7 +250,8 @@ namespace ColonyCouncil
             string label = "CC_Portrait_ChooseAnother".Translate().Resolve();
             if (lib.Count == 0) options.Add(new FloatMenuOption(label + " (" + "CC_Portrait_ChooseEmpty".Translate().Resolve() + ")", null));
             else if (!(ColonyCouncilMod.Settings?.portraitLibrary ?? true)) options.Add(new FloatMenuOption(label + " (" + "CC_Portrait_ChooseOff".Translate().Resolve() + ")", null));
-            else if (!lib.CanChoose(p)) options.Add(new FloatMenuOption(label + " (" + "CC_Portrait_ChooseNoneShort".Translate().Resolve() + ")", null));
+            else if (!lib.CanChoose(p, out bool onlyTheirs))
+                options.Add(new FloatMenuOption(label + " (" + (onlyTheirs ? "CC_Portrait_ChooseOnlyOne" : "CC_Portrait_ChooseNoneShort").Translate().Resolve() + ")", null));
             else
                 options.Add(new FloatMenuOption(label, () =>
                 {
