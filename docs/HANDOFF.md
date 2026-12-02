@@ -1053,7 +1053,8 @@ most sense." So, in this order, three builds at a time:
   questions' and events' gaps (R12G, released 0.382.0), the questions' industrial and spacer openings (R12A, released
   0.381.0), the lives' gaps (R12L); a review of Rimfolk on a plain mod list, for sharing it (RPM: no DLC, each DLC
   alone, none of the player's mods) and of a new player's first days (RFD,
-  released 0.383.0, its 15 proposals on defaults waiting for the player). The player asked on 2
+  released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
+  rounds 9 to 12 against the player's text rules (RWD). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
