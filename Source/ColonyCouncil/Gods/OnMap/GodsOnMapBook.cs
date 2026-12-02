@@ -318,7 +318,7 @@ namespace ColonyCouncil
                 var ennu = Gods.All.FirstOrDefault(g => g != null && GodShapes.LineTag(g) == "ennu");
                 var at = b.beast.map;
                 if (ennu != null && at != null && Homes.IsHome(at)
-                    && GodsOnMapMath.GuestInHerSeason(Days(now, b.lastStranger), GodStranger.CanCome(at), Rand.Value))
+                    && GodsOnMapMath.GuestInHerSeason(Days(now, b.lastStranger), GodStranger.CanCome(at), Rand.Value, GodWill.Of(ennu, at)))
                     Plan(b, ComingKind.Stranger, at, ennu, Rand.RangeInclusive(1, 2));
                 return;
             }
@@ -327,16 +327,18 @@ namespace ColonyCouncil
             if (home == null || !home.IsPlayerHome) return;
             int day = GenDate.DaysPassedSinceSettle;
             // Very rarely, a god with no body rises from the land for an hour (Hollin), after its own long gap.
-            // The one drawn nearest is the likelier (Murmur in a long drought).
-            var riser = Gods.All.Where(g => g != null && GodShapes.Rises(g)).RandomElementByWeightWithFallback(g => 0.25f + GodNear.Of(g, home));
-            if (riser != null && GodsOnMapMath.RisingDue(day, Days(now, b.lastAny), Days(now, b.lastRising), true, Rand.Value, GodNear.Of(riser, home)))
+            // The one drawn nearest is the likelier (Murmur in a long drought), and the one that most wants to (GodWill).
+            var riser = Gods.All.Where(g => g != null && GodShapes.Rises(g)).RandomElementByWeightWithFallback(g => GodWill.Weight(g, home, 0.25f + GodNear.Of(g, home)));
+            if (riser != null && GodsOnMapMath.RisingDue(day, Days(now, b.lastAny), Days(now, b.lastRising), true, Rand.Value, GodNear.Of(riser, home), GodWill.Of(riser, home)))
             {
                 Plan(b, ComingKind.Rising, home, riser, Rand.RangeInclusive(GodsOnMapMath.OmenDaysMin, GodsOnMapMath.OmenDaysMax));
                 return;
             }
             bool strangerCan = GodStranger.CanCome(home);
             bool animalCan = SacredAnimal.AnyFor(home);
-            var kind = GodsOnMapMath.Due(day, Days(now, b.lastAny), Days(now, b.lastStranger), Days(now, b.lastAnimal), strangerCan, animalCan, Rand.Value, Rand.Value);
+            // As often as the god who most wants to come wants to (GodWill); which god it is, by the same will (PickGod).
+            float will = GodWill.Most(Gods.All.Where(g => g != null && (strangerCan && GodShapes.Stranger(g) || animalCan && SacredAnimal.KindsFor(g, home).Count > 0)), home);
+            var kind = GodsOnMapMath.Due(day, Days(now, b.lastAny), Days(now, b.lastStranger), Days(now, b.lastAnimal), strangerCan, animalCan, Rand.Value, Rand.Value, will);
             if (kind == ComingKind.None) return;
             Plan(b, kind, home, null, Rand.RangeInclusive(GodsOnMapMath.OmenDaysMin, GodsOnMapMath.OmenDaysMax));
         }

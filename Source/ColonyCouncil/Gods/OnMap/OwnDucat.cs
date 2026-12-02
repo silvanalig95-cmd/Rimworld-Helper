@@ -245,7 +245,7 @@ namespace ColonyCouncil
             bool devoted = giver != null && PawnGods.HoldOf(giver, g) >= PawnGodsMath.DevotedFrom;
             var t = OwnHappeningsMath.PurseTrigger(festival, devoted, visitor != null && Silver(map) >= OwnHappeningsMath.PurseMin);
             if (t == GodPaceMath.Trigger.None) return;
-            if (festival ? !Rand.Chance(0.35f) : !OwnHappenings.Calls(b, OwnHappening.DucatPurse, t, g, map, now)) return;
+            if (festival ? !GodWill.Roll(g, map, 0.35f) : !OwnHappenings.Calls(b, OwnHappening.DucatPurse, t, g, map, now)) return;
             BeginPurse(b, map, giver, visitor);
         }
 

@@ -43,7 +43,7 @@ namespace ColonyCouncil
                 bool priest = Worship.IsPriest(p);
                 bool psychic = Worship.Psychic(p);
                 float share = WorshipMath.GodDreamShare(g != null, priest, psychic, Worship.Devout(p), Worship.Scoffer(p)) * (GodWorshipDef.For(g)?.dreamFactor ?? 1f);
-                if (!Rand.Chance(share)) return false;
+                if (!GodWill.Roll(g, p.MapHeld, share)) return false;
                 // A god's dream is one to remember, not one of every few nights.
                 if (!Interplay.Ready("worship-godDream|" + p.thingIDNumber, WorshipMath.GodDreamGapDays)) return false;
                 var map = p.MapHeld;

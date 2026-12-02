@@ -45,10 +45,13 @@ namespace ColonyCouncil
 
         internal static void Quarrel(GodWorldBook b)
         {
-            if (b.Of("quarrel").Any() || !b.Gap("quarrel", GodWorldMath.QuarrelGap) || !GodWorld.Roll(GodWorldMath.DayChance(GodWorldMath.QuarrelDays, GodWorld.Lean()))) return;
+            if (b.Of("quarrel").Any() || !b.Gap("quarrel", GodWorldMath.QuarrelGap)) return;
             var home = Homes.Seat;
             if (home == null) return;
-            foreach (var a in GodWorld.Known.Where(g => GodWays.Sides(g).Count > 0).InRandomOrder().ToList())
+            // As often as the gods it could set against each other want to (GodWill), the most willing first.
+            var sides = GodWorld.Known.Where(g => GodWays.Sides(g).Count > 0).ToList();
+            if (!GodWorld.Roll(GodWorldMath.DayChance(GodWorldMath.QuarrelDays, GodWorld.Lean() * GodWill.Most(sides, home)))) return;
+            foreach (var a in sides.OrderByDescending(g => GodWill.Of(g, home) * Rand.Value).ToList())
             {
                 // Two gods tied to each other on opposed sides: the cold and the warm, the storm and the dry sky, growth and rot...
                 foreach (var other in Gods.TiesOf(a).Select(t => Gods.ById(t.Other(a.id))).Where(r => r != null && Gods.Known(r)).InRandomOrder())
@@ -201,10 +204,13 @@ namespace ColonyCouncil
 
         internal static void Ask(GodWorldBook b)
         {
-            if (!GodWorld.CanAsk || !b.Gap("ask", GodWorldMath.AskGap) || !GodWorld.Roll(GodWorldMath.DayChance(GodWorldMath.AskDays, GodWorld.Lean()))) return;
+            if (!GodWorld.CanAsk || !b.Gap("ask", GodWorldMath.AskGap)) return;
             var home = Homes.Seat;
             if (home == null) return;
-            foreach (var g in GodWorld.Near(home).InRandomOrder().ToList())
+            // As often as the god who would send them wants to (GodWill), the most willing first.
+            var near = GodWorld.Near(home);
+            if (!GodWorld.Roll(GodWorldMath.DayChance(GodWorldMath.AskDays, GodWorld.Lean() * GodWill.Most(near, home)))) return;
+            foreach (var g in near.OrderByDescending(x => GodWill.Of(x, home) * Rand.Value).ToList())
             {
                 var r = Gods.Rivals(g).Where(Gods.Known).RandomElementWithFallback();
                 if (r == null) continue;

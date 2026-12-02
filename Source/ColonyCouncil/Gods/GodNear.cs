@@ -196,6 +196,8 @@ namespace ColonyCouncil
                     int high = map.mapPawns.FreeColonistsSpawned.Count(p => RevelGoods.High(p) != null);
                     return Math.Max(GodNearMath.CountStir(high, 0f, 3f), OwnRevel.Party(map) != null ? 0.6f : 0f);
                 }
+                case GodStir.Fire:
+                    return GodNearMath.CountStir(map.listerThings.ThingsOfDef(ThingDefOf.Fire).Count, 0f, 8f);
             }
             return 0f;
         }

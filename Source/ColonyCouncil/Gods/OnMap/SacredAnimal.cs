@@ -119,7 +119,7 @@ namespace ColonyCouncil
             var mine = Gods.ColonyGods(home);
             var patron = Gods.Patron(home);
             return Gods.All.Where(g => g != null).RandomElementByWeightWithFallback(g =>
-                GodsOnMapMath.AnimalWeight(g.domain, g.kind, KindsFor(g, home).Count, mine.Contains(g), g == patron, g.known));
+                GodWill.Weight(g, home, GodsOnMapMath.AnimalWeight(g.domain, g.kind, KindsFor(g, home).Count, mine.Contains(g), g == patron, g.known)));
         }
 
         /// <summary>The sacred animal on the map, if this is it.</summary>
@@ -529,7 +529,7 @@ namespace ColonyCouncil
         private static void Follow(SacredStay s, Pawn a, int now)
         {
             if (s.chosen == null || s.chosen.Dead || !s.chosen.Spawned || s.chosen.Map != a.Map)
-                s.chosen = Homes.People(s.map).Where(p => p.Spawned && Together.Able(p) && !p.DevelopmentalStage.Baby()).RandomElementWithFallback();
+                s.chosen = Homes.People(s.map).Where(p => p.Spawned && Together.Able(p) && !p.DevelopmentalStage.Baby()).RandomElementByWeightWithFallback(p => GodWill.Lean(s.God, p));
             var c = s.chosen;
             if (c == null || !c.Spawned || c.Map != a.Map || a.CurJobDef == JobDefOf.FollowClose && a.CurJob?.targetA.Thing == c) return;
             if (a.InMentalState || a.Downed || !a.Awake()) return;

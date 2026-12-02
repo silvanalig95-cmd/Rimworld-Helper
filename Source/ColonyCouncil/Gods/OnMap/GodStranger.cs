@@ -180,7 +180,7 @@ namespace ColonyCouncil
             var mine = Gods.ColonyGods(home);
             var patron = Gods.Patron(home);
             return Gods.All.Where(g => g != null && GodShapes.Stranger(g)).RandomElementByWeightWithFallback(g =>
-                GodsOnMapMath.StrangerWeight(g.domain, g.second, g.kind, mine.Contains(g), g == patron, g.known));
+                GodWill.Weight(g, home, GodsOnMapMath.StrangerWeight(g.domain, g.second, g.kind, mine.Contains(g), g == patron, g.known)));
         }
 
         /// <summary>The traveller's word by the colony's age: a wanderer, a pilgrim, a drifter, a lost spacer.</summary>

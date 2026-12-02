@@ -334,7 +334,7 @@ namespace ColonyCouncil
             bool good = art.parent.TryGetComp<CompQuality>()?.Quality >= QualityCategory.Good;
             if (OwnHappenings.forced != OwnHappening.SmoulderName
                 && (!OwnHappeningsMath.Free(OwnHappening.SmoulderName, OwnHappenings.DaysSince(b, OwnHappening.SmoulderName, now))
-                    || !Rand.Chance(OwnHappeningsMath.NameChance(holds, Gods.Known(g), good, GodNear.Of(g, map)))))
+                    || !GodWill.Roll(g, map, OwnHappeningsMath.NameChance(holds, Gods.Known(g), good, GodNear.Of(g, map)))))
                 return;
             Name(b, g, map, art, by, now);
         }
