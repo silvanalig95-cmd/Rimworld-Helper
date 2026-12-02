@@ -1055,7 +1055,8 @@ most sense." So, in this order, three builds at a time:
   alone, none of the player's mods) and of a new player's first days (RFD,
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
   rounds 9 to 12 against the player's text rules (RWD, released 0.386.0); a check of sentences that open with a
-  pronoun placeholder (RCP, released 0.387.0), and a second performance review after rounds 11 and 12 (RP2). The player asked on 2
+  pronoun placeholder (RCP, released 0.387.0), and a second performance review after rounds 11 and 12 (RP2); content round 13,
+  the lands (R13L: events for the jungle first, then the other lands; lives by the hot and cold lands). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
