@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.390.0</version>
+        <date>2 December 2026</date>
+        <title>Rounds 12 and 13 read against the game</title>
+        <points>
+          <li>A bed moved indoors for a colonist's wish now counts as granted once it is set up, instead of the wish being lost while the bed was carried.</li>
+          <li>A bed moved indoors now goes to a barracks, a spare bedroom or an unused room, never into another colonist's bedroom or the dining hall.</li>
+          <li>The blade handed over at the end of "a blade of their own" is now taken up by its new owner, even if the haulers carried it back to the stores first.</li>
+          <li>The workshop heat event now finds a hot workshop without a cooler even when another hot workshop already has one.</li>
+          <li>New fields on cleared or wild ground leave young trees standing when someone's faith holds felling wrong, and a second door is never cut into the prison or the freezer.</li>
+          <li>Beer barrels moved out of the cold now go to a room that is warm but not hot enough to spoil the beer.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.389.0</version>
         <date>2 December 2026</date>
         <title>The land the colony lives on</title>

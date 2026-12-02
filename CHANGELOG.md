@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Rounds 12 and 13 read against the game
+
+*2 December 2026, version 0.390.0*
+
+- A bed moved indoors for a colonist's wish now counts as granted once it is set up, instead of the wish being lost while the bed was carried.
+- A bed moved indoors now goes to a barracks, a spare bedroom or an unused room, never into another colonist's bedroom or the dining hall.
+- The blade handed over at the end of "a blade of their own" is now taken up by its new owner, even if the haulers carried it back to the stores first.
+- The workshop heat event now finds a hot workshop without a cooler even when another hot workshop already has one.
+- New fields on cleared or wild ground leave young trees standing when someone's faith holds felling wrong, and a second door is never cut into the prison or the freezer.
+- Beer barrels moved out of the cold now go to a room that is warm but not hot enough to spoil the beer.
+
 ## The land the colony lives on
 
 *2 December 2026, version 0.389.0*

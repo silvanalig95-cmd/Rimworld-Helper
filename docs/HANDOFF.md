@@ -1056,12 +1056,27 @@ most sense." So, in this order, three builds at a time:
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
   rounds 9 to 12 against the player's text rules (RWD, released 0.386.0); a check of sentences that open with a
   pronoun placeholder (RCP, released 0.387.0), and a second performance review after rounds 11 and 12 (RP2, released 0.388.0); content round 13,
-  the lands (R13L, released 0.389.0); a review of rounds 12 and 13's workers against the game (RR12). The player asked on 2
+  the lands (R13L, released 0.389.0); a review of rounds 12 and 13's workers against the game (RR12, released 0.390.0). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.390.0): a review of content rounds 12 and 13 against the game**, in a worktree, merged;
+  `docs/review-rounds-12-to-13.md`. Seven bugs fixed: the "bed under a roof" wish was cancelled while its bed was
+  packed for moving (the game takes the owner off it; `Arcs/Round13Lives.cs`, now held while packed, carried or marked
+  for reinstall); the bed could go into another colonist's bedroom or a dining, rec, throne or temple room (now a
+  barracks, a bedroom nobody else owns, a storeroom, a workshop or an unused room); "a blade of their own" almost never
+  saw its hand-over (it looked for the blade within 4 cells hours later; now counted once set down unforbidden, the
+  pupil equips it by the game's own job when free; `Arcs/Round12Lives.cs`); the hot workshop search stopped at a cooled
+  room instead of skipping it (`Round13LandsEvents.cs`); new fields cut saplings while someone at home holds felling
+  wrong (the cleared ground, the near field, the grove); the second door could go into a prison cell or a freezer
+  (`DilemmaWorkers_Round13Lands.cs`); the warm room for cold barrels had no upper limit (now under the barrel's own
+  safe maximum; `Round12GapsEvents.cs`). Rules in `Happenings/ReviewRounds12To13Math.cs` (`RR12Math`). Checked sound:
+  reinstalled barrels keep their wort, the drink rule, the prisoner orders, couriers, work handed over and given back
+  across a save, the cooler's facing, the door's placement, bills, harm, the age openings. To watch: Biotech's classroom
+  role taking a small dining room, heaters and coolers needing a conduit, the frost store wearing things outdoors, the
+  meat courier taking another stack, the drugs store's cells in two rooms. Tests: ReviewRounds12To13Tests.
 - **Done (2 December 2026, 0.389.0; round 13): the lands**, in a worktree, merged; `docs/content-round-13-lands.md`.
   Eight events (`Rimfolk_Round13_*`, each with all four ages): meat turning in the heat (25 °C or more, 30 or more
   meat that rots within 3 days: put up, given to a people at peace by courier, or left), the cleared ground growing
