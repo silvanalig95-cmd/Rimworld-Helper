@@ -697,9 +697,9 @@ namespace Balance
         /// letdowns' and joys' moments in one row each that adds up), how ordinary the good ones are (GoodLifeMath.AgeWeight,
         /// for good things growing ordinary), and the small ones the heart's pile counts.
         /// </summary>
-        private (float good, float goodRaw, float bad, int goodCount, float goodWeighted, float smallBad, float smallGood) Memories(Colonist c)
+        private (float good, float goodRaw, float bad, int goodCount, float goodWeighted, float smallBad, float smallGood, float milestone) Memories(Colonist c)
         {
-            float good = 0f, raw = 0f, bad = 0f, weighted = 0f, smallBad = 0f, smallGood = 0f;
+            float good = 0f, raw = 0f, bad = 0f, weighted = 0f, smallBad = 0f, smallGood = 0f, milestone = 0f;
             int goods = 0;
             foreach (var g in c.mems.GroupBy(m => m.moment ? (object)(m.good ? "joys" : "letdowns") : m.def))
             {
@@ -734,12 +734,14 @@ namespace Balance
                 {
                     good += group;
                     raw += group;
-                    weighted += w * k;
+                    // A life goal reached stays out of good things growing ordinary (Moods/Milestone.cs).
+                    if (!moments && list[0].def.milestone) milestone += group;
+                    else weighted += w * k;
                     goods += list.Count;
                 }
                 else bad += group;
             }
-            return (good, raw, bad, goods, weighted, smallBad, smallGood);
+            return (good, raw, bad, goods, weighted, smallBad, smallGood, milestone);
         }
 
         private void UpdateMood(Colonist c, bool record)
@@ -749,7 +751,7 @@ namespace Balance
             var (sg, sb) = Steady(c);
             // A lasting letdown or joy that no longer holds is forgotten (it comes as a moment again when it's back).
             foreach (var k in c.lasting.Keys.Where(k => !seenLasting.Contains(k)).ToList()) c.lasting.Remove(k);
-            var (good, raw, bad, n, weighted, smallBadMem, smallGoodMem) = Memories(c);
+            var (good, raw, bad, n, weighted, smallBadMem, smallGoodMem, milestone) = Memories(c);
             float gameGood = Math.Max(0f, c.vanillaGood);
             // Good things grow ordinary (Moods/GoodLife.cs): part of every good mood above the line their standards set, the
             // game's and Rimfolk's alike, no longer lifts them, spread by how ordinary each is (GoodLifeMath.Spread): the
@@ -759,24 +761,33 @@ namespace Balance
             c.gameOrdinary = 0f;
             if (set.MoodEffects && set.B("goodGrowsOrdinary"))
             {
-                float positives = gameGood + good + sg;
+                // A life goal reached counts in full and is left out (Moods/Milestone.cs). Rimfolk's own good moods together
+                // count in full up to their own line first (GoodLifeMath.OwnTakeBack), then the one rule looks at what is left
+                // of all of them (GoodLifeMath.TakeBacks, both eased in hard times).
+                float own = Math.Max(0f, good + sg - milestone);
+                float positives = gameGood + own;
                 float line = GoodLifeMath.LineFor(set.B("risingStandards") ? GoodLifeMath.Level(c.standards) : 0);
-                float take = GoodLifeMath.InHardTimes(GoodLifeMath.TakeBack(positives, line), Hard(c));
-                float wGame = gameGood * Rates.GameOrdinaryWeight, wRim = weighted + sg;
+                GoodLifeMath.TakeBacks(positives, own, line, Hard(c), out float ownPart, out float take);
+                // What Rimfolk's own part took comes off theirs by how ordinary each is, so what is left of them weighs that much less.
+                float ownLeft = own > 0f ? 1f - ownPart / own : 1f;
+                float wGame = gameGood * Rates.GameOrdinaryWeight, wRim = (weighted + sg) * ownLeft;
                 if (take > 0f && wGame + wRim > 0f)
                 {
                     c.gameOrdinary = take * wGame / (wGame + wRim);
                     c.takenBack = take - c.gameOrdinary;
                 }
-                sb -= c.takenBack;
                 if (parts != null && c.takenBack > 0f) parts["good things grown ordinary"] = parts.GetValueOrDefault("good things grown ordinary") - c.takenBack;
+                if (parts != null && ownPart > 0f) parts["Rimfolk's own past their line"] = parts.GetValueOrDefault("Rimfolk's own past their line") - ownPart;
+                c.takenBack += ownPart;
+                sb -= c.takenBack;
             }
-            // The heart's pile (Moods/SmallMoments.cs): every small mood on their mind, the game's too, once they pile up.
+            // The heart's pile (Moods/SmallMoments.cs): every small mood on their mind, the game's too, once they pile up, each
+            // as felt (the game reads them after good things growing ordinary).
             if (Small)
             {
                 float gameBad = Math.Max(0f, -c.vanillaBad) * Rates.GameSmallBad;
                 float gameJoy = Math.Max(0f, gameGood - c.gameOrdinary) * Rates.GameSmallGood;
-                float allBad = smallBadMem + c.smallSteadyBad + gameBad, allGood = smallGoodMem + c.smallSteadyGood + gameJoy;
+                float allBad = smallBadMem + c.smallSteadyBad + gameBad, allGood = (smallGoodMem + c.smallSteadyGood) * RimfolkFelt(c, good + sg) + gameJoy;
                 float strain = SmallMomentMath.PileStrainPerHour(allBad);
                 if (strain > 0f)
                 {
@@ -832,6 +843,9 @@ namespace Balance
                 ill = c.ails.Any(a => !a.info.serious), illNotQuiet = c.ails.Any(a => !a.info.quiet && !a.info.serious), gameOrdinary = c.gameOrdinary, ordinary = c.takenBack
             }));
         }
+
+        /// <summary>The share of Rimfolk's good moods (<paramref name="rimfolk"/> in all) still felt after growing ordinary took its part.</summary>
+        private static float RimfolkFelt(Colonist c, float rimfolk) => rimfolk > 0f ? Math.Clamp(1f - c.takenBack / rimfolk, 0f, 1f) : 1f;
 
         /// <summary>What the heart's pile built or eased, split by who made the small moods behind it.</summary>
         private static void Split(Dictionary<string, double> into, float amount, float share, string a, string b)

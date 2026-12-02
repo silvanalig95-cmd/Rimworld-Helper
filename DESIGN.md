@@ -1145,8 +1145,8 @@ mod made.
   `Thought_Trouble`, or a `Council_Friction_` or `Council_Nuisance_` name) are each felt as a short, small mood at the
   moment they happen: three points at most, half a day at most. What they would have weighed beyond that moment (their
   size times their days, less the moment's) goes to the heart as strain (`StrainSource.Letdowns`, at the end of the
-  list, saved by position), 0.6 a mood-day, within the heart's caps (1.5 a day for the source, at 100% strength, their
-  traits counted), so a run of them wears while one passes. The memory that brought it goes on without a mood (its
+  list, saved by position), 0.6 a mood-day, within the heart's caps (1 a day for the source, 1.5 before the balance
+  review of 2 December 2026, at 100% strength, their traits counted), so a run of them wears while one passes. The memory that brought it goes on without a mood (its
   `moodPowerFactor` 0) for what else it does: a friction's opinion of the other, what dilemmas, arcs, speech and
   journals look for. The hook is the one every memory passes (`Patch_GoodTimesFade`'s prefix); the heart leaves such a
   memory to its moment (`SmallMoments.Converted`).
@@ -1185,7 +1185,9 @@ mod made.
   it, half of the first 20 points and three quarters of the rest no longer lift them, taken off the good moods by how
   ordinary each is: a fresh joy counts nearly in full and drifts down with its age, an everyday comfort (a lasting mood,
   a kind had often lately) shrinks most, a life goal reached never. One line in a good mood's tooltip says it ("Grown
-  ordinary: counts as +3 of +5, part of everyday life now."), one line under the Mood tab gives the sum. One setting,
+  ordinary: counts as +3 of +5, part of everyday life now."), one line under the Mood tab gives the sum. Since the
+  balance review of 2 December 2026, Rimfolk's own good moods together count in full only up to 8 points before the
+  line looks at them all, three fifths of the rest no longer lifting them ("Balance targets", "Back to the targets"). One setting,
   "Good things grow ordinary" (`goodGrowsOrdinary`); an older settings file sets it on if any of the four was
   (`GoodLifeMath.MergedSetting`, `ordinaryMerged`). Standards stay (they set the line, sting letdowns up to 40% more and
   make wishes come sooner); rewards are given at the reward strength alone.
@@ -7090,6 +7092,43 @@ colony, 35% and 43% at Adventure story (0.177.0: 8% to 32%); two at once 0.06 to
 Rimfolk's 0.02 at most. With the budget on Rimfolk's serious illnesses come more readily, so the main report's
 "Serious, per colony" reads higher when it is next written (about 0.31, 0.50 and 0.83 for six colonists, against 0.19,
 0.43 and 1.11 with the budget off).
+
+**Back to the targets** (the balance review of 2 December 2026). Content rounds 8 to 10 added many good moods of
+Rimfolk's own (moments between people, shared memories, wishes, ambitions, dreams, quirks, feasts and festivals), and
+with the heart's good side at +3, +6 and +10 they stacked: a well-run colony of six at +7.6 (+12 or more from Rimfolk's
+good moods 36% of the time, P99 +19.7), an average one at +3.0, and a neglected colony's day off 1.03 a colonist-year.
+No def stood out of line with its kind (before growing ordinary the biggest were the good side +3.9, trust +2.6 and an
+ambition reached +1.3; the rest a long tail of a few tenths each, worship's twenty-odd moods +1.7 together), so two
+shared levers, and no def's mood value changed:
+- **Rimfolk's own good moods together** (`GoodLifeMath.OwnLine`, `OwnShare`, `OwnTakeBack`, `TakeBacks`, `SpreadBoth`;
+  `GoodLife.Refresh`), part of good things growing ordinary and worked out before the line: Rimfolk's own good moods
+  (its defs, `GoodLife.IsRimfolk`: memories, small joys and lasting moods, trust, the colony's ways and the good side
+  among them; a life goal reached left out) count in full together up to 8 points, and three fifths of the rest no
+  longer lift them, off Rimfolk's own by how ordinary each is (`Spread` over Rimfolk's alone). Then the one rule looks
+  at what is left of all their good moods, so the room Rimfolk's part frees under the line goes back to the game's own
+  and the colony's whole mood moves by a point at most. A single good mood of Rimfolk's up to 8 is never touched, each
+  point more still adds two fifths of a point (a tenth past both lines), and it eases in hard times as the rule does.
+  The Mood tab's readout tooltip says it first (`CC_GoodLife_Own`), as do the setting's and the readout's tooltips and
+  the Almanac page "good things grow ordinary" (a section of its own). `MoodBalanceTests` keeps the rule and reads the
+  report against the targets.
+- **Small letdowns on the heart a point a day** (`HeartMath.SourceCap(StrainSource.Letdowns)`, 1.5 before): Rimfolk's
+  small letdowns and everyone's small bad moods together build at most 1 strain a day. The rounds' many small letdowns
+  kept a neglected colony at the old cap most days.
+- **The simulator** plays both (`Sim.UpdateMood` through `GoodLifeMath.TakeBacks`) and now, as the game does, leaves a
+  life goal reached out of growing ordinary (`ThoughtInfo.milestone`) and reads Rimfolk's small good moods in the
+  heart's pile as felt. `Tools/Balance/before.json` moved to the code just before this review (it was the code before the
+  heart's good side, 6 November 2026), so the report's "before" is this review's.
+- Tried and left: the line on Rimfolk's memories alone (it took more from average and neglected colonies than from
+  well-run ones, whose excess is their lasting moods); the good side left out of it (the line had to be lower, and
+  neglected colonies fell to -8.3); a line of 10 with half above (well run +5.7). The letdowns' cap at 1.2 gave a day off of
+  0.96 (720 runs), at 1 0.87.
+- Measured (6 colonists, 120 runs, before and after; 12 colonists in brackets): Rimfolk's mood well run +7.6 to +5.0
+  (+6.8 to +4.8), average +3.0 to +2.0 (+2.6 to +1.9), neglected -7.6 to -7.6 (-7.6 to -6.6); +12 or more from Rimfolk's
+  good moods, well run, 36% to 8% (24% to 7%), P99 +19.7 to +15.5 (+18.4 to +15.0); the colony's whole mood 69%, 64%
+  and 38% to 68%, 64% and 38%; time under the minor-break line, neglected, 37% to 35%; the day off, neglected, 1.03 to
+  0.84 a colonist-year (1.11 to 0.85); steady, in good heart and in high spirits, well run, 43/34/6% to 42/36/6%. The
+  presets each came nearer their own aims: Light touch +8.1, +5.7, -2.6 to +6.4, +4.7, -2.3; Story-rich +8.1, +3.8,
+  -7.2 to +5.1, +2.4, -7.0; Demanding +2.7, -2.9, -16.7 to +1.2, -3.6, -16.0.
 
 ## Building help: how far should the mod build things itself?
 
