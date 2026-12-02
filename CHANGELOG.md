@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Faith, drink and the neighbours
+
+*2 December 2026, version 0.391.0*
+
+- The colony's faiths now ask things of it: a place for the rites (a ritual spot, or a small altar the builders put up), an hour of prayer kept free in the evening timetables, and a guest of another faith who asks to pray at the colony's place.
+- With Ideology, a role of the colony's faith that nobody holds can be given to one of two believers, with the work it rules out shown first, and two colonists who quarrel across their faiths can be talked round or sat down together.
+- Someone hung over on a working morning can sleep it off while another takes their work for the day, and someone going to bed drunk every night can be given a drug policy of their own or company for the evening.
+- Before a feast day short of drink, the colony can buy a cask from the neighbours or make tea at its own bench.
+- Neighbours at peace ask for two hands at their harvest, borrow seed and bring back a third more, take the colony's hunter out for a couple of days, or fell trees outside the home ground and leave the colony the logs.
+
 ## Rounds 12 and 13 read against the game
 
 *2 December 2026, version 0.390.0*

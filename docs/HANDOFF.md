@@ -1057,12 +1057,31 @@ most sense." So, in this order, three builds at a time:
   rounds 9 to 12 against the player's text rules (RWD, released 0.386.0); a check of sentences that open with a
   pronoun placeholder (RCP, released 0.387.0), and a second performance review after rounds 11 and 12 (RP2, released 0.388.0); content round 13,
   the lands (R13L, released 0.389.0); a review of rounds 12 and 13's workers against the game (RR12, released 0.390.0); content round 14,
-  events of faith, drink and the neighbours (R14). The player asked on 2
+  events of faith, drink and the neighbours (R14, released 0.391.0). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.391.0; round 14): faith, drink and the neighbours**, in a worktree, merged;
+  `docs/content-round-14-faith-drink-neighbours.md`. Twelve events (`Rimfolk_Round14_Events.xml`,
+  `Happenings/Round14Events.cs`, `Round14Math.cs`), each with all four ages. Faith (the colonists' beliefs, never the
+  gods; the first three with a plain form without Ideology): a place for the rites (the game's ritual spot in a hall, or
+  the smallest altar of any mod; a gathering spot without Ideology), an hour for prayer (the believers' evening work hour
+  made free in the timetables, for all or one), a guest of another faith (prays at the colony's place, may draw a
+  wavering colonist by the game's conversion; goodwill), a role left empty (Ideology: given to one of two believers,
+  the work it rules out shown), a quarrel over faith (Ideology: talked round by conversion, or sat down together;
+  shares a wait with the council's clash question). Drink: the morning after (sleeps it off while another takes the
+  work for the day, or cleans and hauls; shares a wait with round 12's drink rule), a brew for the feast (1 to 3 days
+  before a calendar feast with less than a cup each: a cask by courier, tea or coffee at the bench, or water), going to
+  bed drunk (a drug policy of their own, or a friend's evening). Neighbours: hands for their harvest (two growers away
+  2 days by the world's roads, 50 grain each; `SeasonAway` kind `r14:away`), a loan of 60 plant food brought back as 80
+  by courier about ten days later, a shared hunt (2 days, 50 meat), their woodcutters (never while anyone holds felling
+  wrong: 40 logs left, or 75 sold). No mood, no saved collection, no Sched offset. Coverage: events faith 5 to 10, drink
+  5 to 8, neighbours 9 to 13 (491 in play). Not tried in the game: the ritual spot or altar's place and the rites using
+  it, the free hour and that evening's prayers, the guest's prayer and night by the gate, a role's clothes and work
+  rules, the quarrel's sitting, the hangover hand-over given back, the cask courier and the tea bill, the new drug
+  policy, growers and hunter away and home, the loan's return, the woodcutters. Tests: Round14Tests.
 - **Done (2 December 2026, 0.390.0): a review of content rounds 12 and 13 against the game**, in a worktree, merged;
   `docs/review-rounds-12-to-13.md`. Seven bugs fixed: the "bed under a roof" wish was cancelled while its bed was
   packed for moving (the game takes the owner off it; `Arcs/Round13Lives.cs`, now held while packed, carried or marked
