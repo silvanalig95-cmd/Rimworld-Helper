@@ -1035,7 +1035,25 @@ most sense." So, in this order, three builds at a time:
   advisor (RUI), a review of the practical helpers: building, fields, hauling, gear, animals (RQL),
   content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO),
   a review of the storyteller layer and its pace (RST), a review of content rounds 8 to 10 (RR8), a review of the
-  hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB). Each is merged and released on its own.
+  hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB), a review of the
+  weather (RWE). Each is merged and released on its own.
+- **Done (2 December 2026, 0.369.0; round 10): a review of the hooks into the game and the clock**, in a worktree,
+  merged; `docs/review-hooks-scheduler.md` (514 hook classes in 210 files: 304 postfix, 113 prefix, 64 prefix and
+  postfix, 22 prefix and finalizer, 5 with all three, 5 transpilers, 1 postfix and transpiler; 454 gated by the deep
+  hooks, 60 need none; 464 name their target, all found by ApiDiff on 1.6 and 1.7; 50 find it at run time). Fixed: a
+  transpiler that found nothing was shown as applied (each reports to `RimfolkPatches.Transpiled`, says so once, counts
+  as not applied, the self-check lists "didn't apply" or "working another way"); the six transpilers catch their own
+  failure and hand the code back, labels copied not moved; a raid held by two warnings could come twice (all seven
+  prefixes on `Storyteller.TryFire` check `__runOriginal`); `Patch_PeoplesMagicKeptOut*` stand down without RWoM;
+  `GuestHelp.MinorDoctor` checks `Any`; the mood bubbles' words and the world events above the letters follow the deep
+  hooks; hooks with no catch catch and log once; silent catches log once; nine once-log keys held a colonist's name (a
+  new `CouncilLog.ErrorOnce(context, e, about)`); the mod links (tick 917, untimed, on the news pass's tick) run on
+  `Sched.Health` with `Pass.ModLinks`; `LeanTests` reads every 250-tick slot by reflection (it missed
+  `RareGodPresence`; the one shared tick is 113); `CampTracker` checks its 250 ticks first; a piece made for someone is
+  put on before riding out is decided (`Priority.VeryLow`). DESIGN.md's ticking table updated. Not tried in the game:
+  a transpiler failing or re-run by another mod, the "working another way" line, the mod-links pass in the clock
+  window, a guest's tending with "guests help out" off, the double raid, the deep hooks off. Tests:
+  ReviewHooksSchedulerTests (3,968 checks), `LeanTests`, `LandingTests` updated.
 - **Done (2 December 2026, 0.368.0; round 10): a review of content rounds 8 to 10**, in a worktree, merged;
   `docs/review-rounds-8-to-10.md`. Fixed: the prospector (R8E-C3) looked 60 cells out through the game's radial
   pattern (about 56 at most), a red error each look on hills (now 50; the test reads every literal radius of the three

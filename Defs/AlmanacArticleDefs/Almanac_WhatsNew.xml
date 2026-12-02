@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.369.0</version>
+        <date>2 December 2026</date>
+        <title>The hooks into the game, reviewed</title>
+        <points>
+          <li>A raid that two warnings both held back (a friend's word and a landing party's watch) could come twice; now only the first warning holds it.</li>
+          <li>Rimfolk's self-check no longer lists a hook as applied when the game's code it changes wasn't found. It names the hook and says what is missing, or that it works another way, and the log says it once.</li>
+          <li>With the deeper game hooks off, the mood bubbles' words and the world events above the letters switch off too, and a Hospitality guest is kept to tending minor wounds only while guests help out.</li>
+          <li>An error tied to one colonist is now logged once, not once for every colonist.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.368.0</version>
         <date>2 December 2026</date>
         <title>Content rounds 8 to 10, reviewed</title>

@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The hooks into the game, reviewed
+
+*2 December 2026, version 0.369.0*
+
+- A raid that two warnings both held back (a friend's word and a landing party's watch) could come twice; now only the first warning holds it.
+- Rimfolk's self-check no longer lists a hook as applied when the game's code it changes wasn't found. It names the hook and says what is missing, or that it works another way, and the log says it once.
+- With the deeper game hooks off, the mood bubbles' words and the world events above the letters switch off too, and a Hospitality guest is kept to tending minor wounds only while guests help out.
+- An error tied to one colonist is now logged once, not once for every colonist.
+
 ## Content rounds 8 to 10, reviewed
 
 *2 December 2026, version 0.368.0*
