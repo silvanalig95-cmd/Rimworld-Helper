@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 9, the people: three ambitions (docs/content-round-9-people.md, A1 to A3), for the skills the ambitions had
+    least of after round 8: shooting (five before), talk (six) and the benches (eight). Two count the colony's people who are
+    good at something (Goal_SkillDepth: three good shots, two who can speak for the colony), one the game's own record while it
+    runs (Goal_Record: things made at the benches, only with someone crafting). Each shows its scene on the map when reached and
+    keeps its day on the calendar. Pitch lines may be tagged; achieved lines can't. Ambitions, so the flavour style.
+  -->
+
+  <!-- ===================== A1. A good eye ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R9P_Amb_GoodEyes</defName>
+    <label>good eyes on the walls</label>
+    <description>Three of the colony's grown people who can shoot well (Shooting 8 or more), so the hunt brings meat home and the walls are watched by people who can hit what they aim at.</description>
+    <days>30</days>
+    <weight>0.9</weight>
+    <relevantCategories><li>Defense</li><li>Food</li></relevantCategories>
+    <proposerSkills><li>Shooting</li></proposerSkills>
+    <forbiddenBy><li>NoViolence</li></forbiddenBy>
+    <goals>
+      <li Class="ColonyCouncil.Goal_SkillDepth">
+        <skill>Shooting</skill>
+        <count>3</count>
+        <level>8</level>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>When raiders come, half of us can't hit a barn door, so let's have three who can hit what matters.</li>
+        <li>Three good shots for the colony, for the hunt and for the walls.</li>
+        <li>[afterraid] Too many of our shots went wide at the wall, and I want that fixed before they come again.</li>
+        <li>[tribal] Every band needs hunters whose arrows go where they look, and we have too few.</li>
+        <li>[medieval] A village that can put three good bowmen on its wall is a village raiders pass by.</li>
+        <li>[industrial] Three marksmen and a stock of ammunition would make this place a hard nut to crack.</li>
+        <li>[spacer] Good optics don't help if the hand holding the rifle shakes, so let's train the hands.</li>
+      </plain>
+      <warm><li>I want everyone here to feel safe when they look up at the walls.</li></warm>
+      <blunt><li>Three good shots. Train them.</li></blunt>
+      <cheerful><li>A month at the targets, and whoever misses most does the washing up.</li></cheerful>
+      <gloomy><li>Sooner or later something will come at us that we have to stop at a distance.</li></gloomy>
+      <cold><li>Three capable shooters would cover the approaches and feed us besides. It is a sound use of the month.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Three of us can shoot straight now. The hunters come home heavier and the walls are better watched.</li></plain>
+      <warm><li>We practised hard, and I'm proud of every one of them.</li></warm>
+      <cheerful><li>Three good eyes on the walls, and the washing up got done every night.</li></cheerful>
+      <gloomy><li>We're ready now. I hope we only ever use it on deer.</li></gloomy>
+      <cold><li>Three capable shooters. The colony's defence and its larder are both stronger.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup to the colony's good shots</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day the colony had good eyes on its walls</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+  <!-- ===================== A2. Voices for the colony ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R9P_Amb_Voices</defName>
+    <label>voices for the colony</label>
+    <description>Two of the colony's grown people who can talk well (Social 10 or more), so that whoever comes to the gate, a trader, a neighbour or an envoy, meets someone who can speak for the colony.</description>
+    <days>40</days>
+    <weight>0.8</weight>
+    <relevantCategories><li>Work</li></relevantCategories>
+    <proposerSkills><li>Social</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.Goal_SkillDepth">
+        <skill>Social</skill>
+        <count>2</count>
+        <level>10</level>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>Every trader who comes through gets the better of us, because there's only one of us who can haggle.</li>
+        <li>Two of us who can talk to anyone, so the colony is never lost for words at the gate.</li>
+        <li>[tribal] My people always sent two to speak with strangers, so that one could listen while the other talked.</li>
+        <li>[medieval] A village needs more than one tongue that can deal with a lord's steward, and we have only the one.</li>
+        <li>[industrial] We need two who can negotiate, for the traders and for the neighbours, in case one of them is out.</li>
+        <li>[spacer] Diplomacy is a skill like any other, and it shouldn't rest on one person.</li>
+      </plain>
+      <warm><li>I'd like everyone who comes to our gate to leave thinking well of us.</li></warm>
+      <blunt><li>Two good talkers. For the gate.</li></blunt>
+      <cheerful><li>Six weeks of practising our manners on each other. What could go wrong?</li></cheerful>
+      <gloomy><li>One bad word at the gate and we could make an enemy for years. We need more than one who knows how to talk.</li></gloomy>
+      <cold><li>Better prices and better neighbours both come from good speakers. We need two.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Two of us can speak for the colony now, to anyone who comes to the gate.</li></plain>
+      <warm><li>Visitors leave smiling more often now. That's worth a great deal.</li></warm>
+      <cheerful><li>We got a trader to throw in a free bolt of cloth last week, out of sheer charm.</li></cheerful>
+      <gloomy><li>We can talk our way out of trouble now. Mostly.</li></gloomy>
+      <cold><li>The colony has two capable speakers. Our dealings will go better.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a toast to the colony's voices</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day the colony found its voices</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+  <!-- ===================== A3. Busy benches ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R9P_Amb_BusyBenches</defName>
+    <label>busy benches</label>
+    <description>Sixty things made at the colony's benches by its people while the project runs: clothes, tools, weapons, furniture, whatever the colony needs. Only for a colony where someone crafts.</description>
+    <days>30</days>
+    <weight>0.9</weight>
+    <relevantCategories><li>Work</li></relevantCategories>
+    <proposerSkills><li>Crafting</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.Goal_Record">
+        <record>ThingsCrafted</record>
+        <count>60</count>
+        <needsWork>Crafting</needsWork>
+      </li>
+    </goals>
+    <pitch>
+      <plain>
+        <li>The benches stand idle half the day while we go without. Let's keep them busy for a month.</li>
+        <li>Sixty things made at the benches in a month. Clothes, tools, anything we're short of.</li>
+        <li>[fall] Winter is coming, and everything we'll need for it has to be made before the snow.</li>
+        <li>[tribal] My people spent the cold months making what the warm months would need. We should do the same.</li>
+        <li>[medieval] A village with busy workshops never has to beg from the next village over.</li>
+        <li>[industrial] Keep the benches running and the colony runs. That's all I'm asking for.</li>
+        <li>[spacer] We can't order spares from anywhere. Whatever we need, we make.</li>
+      </plain>
+      <warm><li>I'd like everyone to have what they need, and the benches can give it to them.</li></warm>
+      <blunt><li>Sixty things. One month. Keep the benches going.</li></blunt>
+      <cheerful><li>A month of sawdust, thread and hammering. I can't wait.</li></cheerful>
+      <gloomy><li>We'll run short of something important one day. Better to make it now.</li></gloomy>
+      <cold><li>Idle benches are wasted investment. A month's steady production is the sensible course.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Sixty things made at the benches in a month. The stores are fuller than they've ever been.</li></plain>
+      <warm><li>Everyone has something new to show for this month. I'm proud of the makers.</li></warm>
+      <cheerful><li>We made so much we ran out of shelves. Somebody had better make more shelves.</li></cheerful>
+      <gloomy><li>It's done. My fingers will need a month to recover.</li></gloomy>
+      <cold><li>The production target is met. The colony is better supplied.</li></cold>
+    </achieved>
+    <achievedEffects>
+      <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>an evening for the makers</label><spots><li>Rec</li><li>Dining</li></spots><hours>17~21</hours><duration>1.5~2</duration></li>
+    </achievedEffects>
+    <dayLabel>the day the colony's benches never stopped</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+</Defs>

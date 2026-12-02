@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Content round 9, the people (docs/content-round-9-people.md, M1 and M2). Two more neighbours' requests on the frames there
+       are, for what the missions hardly reach: hands for a neighbour's orchard in winter (MissionHands: the colony's caravan with
+       two growers reaches the town and waits while they prune the sleeping trees; no hands mission asked for growers before, and
+       winter had four missions), and cloth for their winter clothes (MissionDelivery: cloth, leather or wool by the colony's own
+       means, collected at the gate by their carts, in autumn). As for the other missions, {A} is who deals with it, {FACTION} and
+       {PLACE} the people and their town, {HOST} the town's head when the region knows them, {COUNT} the pay, {TALE} the road to
+       the town for a journey and the goods for a delivery, {DEAD} the one of theirs named; in terms {ITEM} is the goods, in
+       endings what was paid. No line counts the days down: the Quests tab shows the time. Lines are tagged by the mission's form,
+       the asking people's age (their:tribal, their:medieval, their:industrial, their:spacer, their:lowtech, their:hightech,
+       their:empire) and, for endings, how it ended. Plain words; no god named. -->
+
+  <!-- ===================== M1. Hands for the orchard ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R9P_Mission_Pruning</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>hands for the orchard</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionHands</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>60</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <seasons>
+          <li>Winter</li>
+        </seasons>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>Hands for the orchard at {PLACE}</li>
+          <li>Trees to prune at {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[host] {HOST} of {PLACE} writes in {FACTION}'s name. The town's fruit trees must be pruned while they sleep through the winter, and too few of their people know how. They ask the colony for two of its growers for a day and a half, and will pay.</li>
+          <li>[their:tribal] A runner from {PLACE} says the fruit trees of {FACTION}'s grove have grown wild and tangled, and the old ones who pruned them are gone. They ask the colony for two people who know plants, for a day and a half, and will pay.</li>
+          <li>[their:medieval] The orchard at {PLACE} must be pruned before the sap rises, and {FACTION}'s gardener has broken an arm. Their reeve asks the colony for two people who can handle a pruning knife, for a day and a half, with pay.</li>
+          <li>[their:industrial] The orchard company at {PLACE} is short of hands for the winter pruning, and {FACTION} ask the colony for two good growers to work the rows for a day and a half.</li>
+          <li>[their:spacer] {FACTION} at {PLACE} keep an old orchard from before the machines, and nobody left there knows how to prune it properly. They ask the colony for two growers, for a day and a half.</li>
+          <li>[their:empire] The steward of the knight's estate at {PLACE} writes on the knight's behalf. The estate's orchard must be pruned in the dead of winter, and the gardeners are too few. Would the colony lend two of its growers for a day and a half? The Empire pays for help.</li>
+          <li>[their:friend] "Send {FRIEND_nameDef} if you can," the rider from {PLACE} says. {FACTION}'s orchard needs pruning, and they need two people who know trees for a day and a half.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Send growers to {PLACE}</label>
+            <outcome>The rider went home to say the colony's growers are coming.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will prune their trees with the hands they have.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionHands">
+        <kind>pruning</kind>
+        <restDays>60</restDays>
+        <rating>2</rating>
+        <maxTravelDays>3</maxTravelDays>
+        <skill>Plants</skill>
+        <minLevel>5</minLevel>
+        <work>Growing</work>
+        <hands>2</hands>
+        <hours>36</hours>
+        <reward>130~230</reward>
+        <gift>90</gift>
+        <xp>900</xp>
+        <thought>Rimfolk_R9P_Mission_Pruned</thought>
+        <deed>lentHands</deed>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>At least two of the colony's growers (Plants 5 or more), at {PLACE} by caravan (about {TALE} away), staying about a day and a half to prune the orchard. The caravan only needs to reach the town and wait there.\n\nThey'll come home with about {COUNT} silver and a gift of the town's, and {FACTION} will remember who came. Half the stay earns half the silver.</li>
+        </terms>
+        <accepted>
+          <li>The colony will send growers to {PLACE}. Form a caravan with at least two people who know plants, dressed for the cold, and send it there.</li>
+        </accepted>
+        <ready>
+          <li>The colony's growers have reached {PLACE} and gone out into the orchard with the town's knives and saws. Keep the caravan there while they work.</li>
+          <li>[their:lowtech] The colony's growers have reached {PLACE} and gone into the grove to cut back the old wood. Keep the caravan there while they work.</li>
+        </ready>
+        <reminder>
+          <li>The orchard at {PLACE} is still waiting for the colony's growers.</li>
+        </reminder>
+        <doneTitles>
+          <li>[worked] The orchard at {PLACE}</li>
+          <li>[partial] Part of the orchard at {PLACE}</li>
+        </doneTitles>
+        <done>
+          <li>[worked] The trees at {PLACE} are pruned and the cuttings burned, and {FACTION} thanked the colony's growers by the fire. Their pay and a gift of the town's are in the caravan's packs.</li>
+          <li>[worked,their:lowtech] The old wood is cut out of the grove at {PLACE}, and the trees will fruit better for it. The growers' pay and a gift are in the caravan's packs.</li>
+          <li>[worked,their:hightech] The orchard rows at {PLACE} are pruned and tidy. The growers' pay and a gift of the town's are in the caravan's packs.</li>
+          <li>[worked,their:empire] The estate's orchard is pruned, and the steward paid the colony's growers in person, as the Empire's code of honour asks. Their pay and a gift are in the caravan's packs.</li>
+          <li>[partial] The colony's growers pruned what they could at {PLACE} before they had to leave. {FACTION} paid them half and thanked them.</li>
+        </done>
+        <failTitles>
+          <li>[missed] Nobody came to {PLACE}</li>
+        </failTitles>
+        <fail>
+          <li>[missed] No growers came from the colony, and {FACTION} pruned what they could on their own. They know who said they would come.</li>
+        </fail>
+        <cancelled>
+          <li>The orchard at {PLACE} no longer needs the colony: the town, or the friendship, is gone.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== M2. Cloth for their winter clothes ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_R9P_Mission_WinterCloth</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>cloth for their winter clothes</label>
+    <workerClass>ColonyCouncil.HappeningWorker_MissionDelivery</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>75</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <seasons>
+          <li>Fall</li>
+        </seasons>
+        <answerDays>2</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>[hides] Hides for {PLACE}</li>
+          <li>[bolts] Cloth for {PLACE}</li>
+          <li>[cloth] Cloth for {PLACE}</li>
+          <li>[fabric] Cloth for {PLACE}</li>
+        </titles>
+        <texts>
+          <li>[host] {HOST} of {PLACE} writes in {FACTION}'s name. The town has more people than warm clothes this winter, and asks the colony for {TALE} to sew them from, by a set day, at a good price.</li>
+          <li>[their:tribal] {DEAD}, who sews for {FACTION}'s winter camp near {PLACE}, says the hunting was poor and there are not enough hides to keep everyone warm. They ask the colony for {TALE}, by a set day, and will pay well.</li>
+          <li>[their:medieval] {FACTION}'s flocks at {PLACE} were thin this year, and the weavers have little to work with. {DEAD}, their reeve, asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:industrial] The clothing works at {PLACE} has run out of cloth with the cold coming on. {DEAD} of {FACTION} asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:spacer] {FACTION}'s fabricators at {PLACE} are down, and their people need winter clothes sewn by hand. {DEAD} asks the colony for {TALE}, by a set day, at a good price.</li>
+          <li>[their:empire] The steward of the knight's household at {PLACE} writes under the Empire's seal. The household's servants must be clothed for the winter as befits its rank, and the steward, {DEAD}, asks the colony for {TALE}, at a price fitting the Empire's dignity.</li>
+        </texts>
+        <defaultOption>1</defaultOption>
+        <options>
+          <li>
+            <label>Accept the terms</label>
+            <outcome>The rider went home to tell {PLACE} the cloth is coming.</outcome>
+          </li>
+          <li>
+            <label>Decline</label>
+            <outcome>{FACTION} will have to find their cloth elsewhere.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.MissionDelivery">
+        <!-- The kind is also one of the lines' tags (Missions.Tags), so it is never one of the variants' tags. The goods follow the
+             colony's own means (any cloth, leather or wool: the textiles and everything under them); the words, the asking people's. -->
+        <kind>wintercloth</kind>
+        <restDays>75</restDays>
+        <rating>2</rating>
+        <days>9~13</days>
+        <rewardFactor>1.5</rewardFactor>
+        <goodwill>12</goodwill>
+        <penalty>6</penalty>
+        <person>30~60</person>
+        <variants>
+          <li>
+            <tag>hides</tag>
+            <era>tribal</era>
+            <goals>
+              <li><what>textiles</what><count>80~140</count></li>
+            </goals>
+          </li>
+          <li>
+            <tag>bolts</tag>
+            <era>medieval</era>
+            <goals>
+              <li><what>textiles</what><count>100~160</count></li>
+            </goals>
+          </li>
+          <li>
+            <tag>cloth</tag>
+            <era>industrial</era>
+            <goals>
+              <li><what>textiles</what><count>120~200</count></li>
+            </goals>
+          </li>
+          <li>
+            <tag>fabric</tag>
+            <era>spacer</era>
+            <goals>
+              <li><what>textiles</what><count>140~220</count></li>
+            </goals>
+          </li>
+        </variants>
+      </li>
+      <li Class="ColonyCouncil.MissionText">
+        <terms>
+          <li>{FACTION}'s list: {ITEM}, all of it in the colony's stockpiles by the day the Quests tab shows, when their carts come.\n\nFor everything, they'll pay {COUNT} silver, well over its worth. With at least half of it ready, they'll take what there is at its plain worth. Less than that, and they'll go elsewhere, and remember it.</li>
+        </terms>
+        <accepted>
+          <li>The colony has promised {PLACE} cloth for the winter: {ITEM}, in the stockpiles for {FACTION}'s carts.</li>
+        </accepted>
+        <ready>
+          <li>Everything {PLACE} asked for is stacked and ready, and {FACTION}'s carts are on their way.</li>
+        </ready>
+        <reminder>
+          <li>{FACTION}'s carts come soon for the cloth, and the stockpiles are still short: {ITEM}.</li>
+        </reminder>
+        <doneTitles>
+          <li>[delivered,hides] Hides for {PLACE}</li>
+          <li>[delivered,bolts] Cloth for {PLACE}</li>
+          <li>[delivered,cloth] Cloth for {PLACE}</li>
+          <li>[delivered,fabric] Cloth for {PLACE}</li>
+          <li>[partial] Some cloth for {PLACE}</li>
+        </doneTitles>
+        <done>
+          <li>[delivered] Everything is ready, and {FACTION}'s carts are coming for it with {ITEM} silver from {DEAD}.</li>
+          <li>[delivered,hides] {FACTION}'s sleds are coming for the hides with {ITEM} silver. {DEAD} sends word that the camp will sew through the first snows.</li>
+          <li>[delivered,bolts] {FACTION}'s carts are coming for the cloth with {ITEM} silver. {DEAD} sends word that the weavers and tailors of {PLACE} have work for the winter.</li>
+          <li>[delivered,cloth] {FACTION}'s truck is coming for the cloth with {ITEM} silver. {DEAD} sends word that the clothing works at {PLACE} will run again.</li>
+          <li>[partial] Only part of the list is ready. {FACTION}'s carts are coming for what there is, with its plain worth, {ITEM} silver, and they'll look elsewhere for the rest.</li>
+        </done>
+        <failTitles>
+          <li>[missed] No cloth for {PLACE}</li>
+        </failTitles>
+        <fail>
+          <li>[missed] There was far too little ready for {FACTION}'s carts to make the trip. Some at {PLACE} will be cold this winter, and {DEAD} has said so to anyone who will listen.</li>
+        </fail>
+        <cancelled>
+          <li>{FACTION} have broken with the colony, and the order for {PLACE}'s cloth is off.</li>
+        </cancelled>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

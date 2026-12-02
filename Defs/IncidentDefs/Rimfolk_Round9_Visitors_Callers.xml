@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 9, the people (docs/content-round-9-people.md, C1 to C3): three more callers at the gate, told from data as
+    the callers of the fourth round of neighbours, of round 6 and of round 8 are (HappeningWorker_Setting), for the lands and
+    skills the callers hardly reach: a herb-doctor up from the wet forests (doctoring had one caller, the jungle none), a camel
+    driver crossing the dry land (the desert had none; a young camel of Vanilla Animals Expanded's where it is loaded, else the
+    game's dromedary), and a weaver on the autumn road (the clothes' maker had none). Each comes from a people of about the
+    colony's own age and opens in that age's form; at least two answers of each play out on the map (goods set down at the
+    gate, a lesson at the visitor's side, a young animal handed over, a meal carried out), and saying nothing sends them on.
+    Nobody is hurt, nothing gathers the colony, and no line counts down. Plain words (event cards).
+  -->
+
+  <!-- ===================== C1. A herb-doctor ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9P_HerbDoctor</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a herb-doctor</label>
+    <workerClass>ColonyCouncil.HappeningWorker_Setting</workerClass>
+    <baseChance>0.65</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>30~65</ages>
+        <stayHours>14~22</stayHours>
+        <amount>80~150</amount>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Medicine</bestAt>
+        </colonist>
+        <titles>
+          <li>A herb-doctor at the gate</li>
+          <li>{X_nameDef}'s herbs</li>
+        </titles>
+        <texts>
+          <li>[tribal] {X_nameDef} of {FACTION} has come out of the wet forest with a basket of bundled leaves and roots on {X_possessive} back. {X_pronoun} treats the sick of {PLACE} with them, and would leave the colony ten bundles of herbal medicine for {COUNT} silver, or spend a day showing its healer which plants to gather.</li>
+          <li>[medieval] {X_nameDef}, a herb-doctor of {FACTION}, has walked up from the river villages on the way to {PLACE} with a pack of dried simples. {X_pronoun} would sell the colony ten bundles of herbal medicine for {COUNT} silver, or teach its doctor for a day for half that.</li>
+          <li>[industrial] {X_nameDef} runs a small clinic for {FACTION} in the forest settlements near {PLACE}, and makes most of {X_possessive} own medicine from the plants there. {X_pronoun} has ten bundles of it to spare for {COUNT} silver, and would spend a day with the colony's doctor.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} studies the healing plants of the wet forests, and has stopped at the gate on the way to {PLACE}. {X_pronoun} would part with ten bundles of herbal medicine for {COUNT} silver, or spend a day showing the colony's doctor how they are prepared.</li>
+          <li>{X_nameDef} of {FACTION} gathers healing plants in the wet forests and treats the sick along the way to {PLACE}. {X_pronoun} would leave the colony ten bundles of herbal medicine for {COUNT} silver, or spend a day with the colony's doctor.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Buy ten bundles of herbs ({COUNT} silver)</label>
+            <outcome>{X_nameDef} took the silver and set the bundles of herbal medicine down by the gate.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Spawn"><thing>MedicineHerbal</thing><count>10</count><by>Outsiders</by></li>
+            </effects>
+          </li>
+          <li>
+            <label>A day with {A_nameDef} (half that)</label>
+            <outcome>{X_nameDef} spent the day with {A_nameDef}, showing {A_objective} which plants stop bleeding, which bring a fever down, and how each is dried and kept.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><factor>0.5</factor><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Medicine</skill><xp>1200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>herbs with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Medicine</skill><duration>3~4</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} shouldered the basket and went on toward {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <minTileTemp>18</minTileTemp>
+        <minRain>1400</minRain>
+        <visitorSkill>Medicine</visitorSkill>
+        <visitorLevel>9~14</visitorLevel>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== C2. A camel driver ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9P_CamelDriver</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a camel driver</label>
+    <workerClass>ColonyCouncil.HappeningWorker_Setting</workerClass>
+    <baseChance>0.65</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>12</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>beasts</li></leans>
+        <group>Visitors</group>
+        <ages>22~60</ages>
+        <stayHours>16~24</stayHours>
+        <amount>150~260</amount>
+        <answerDays>0.7</answerDays>
+        <colonist>
+          <bestAt>Animals</bestAt>
+        </colonist>
+        <titles>
+          <li>A camel driver at the gate</li>
+          <li>{X_nameDef}'s camels</li>
+        </titles>
+        <texts>
+          <li>[tribal] {X_nameDef} of {FACTION} has brought a string of camels across the dry land and left them kneeling down the road. {X_pronoun} breeds them for the people of {PLACE}, and would sell the colony a young one for {COUNT} silver, or spend a day showing someone how they are handled.</li>
+          <li>[medieval] {X_nameDef}, a camel-man of {FACTION}, is leading a caravan of pack beasts across the waste to {PLACE}. {X_pronoun} has a young camel to spare for {COUNT} silver, and would teach the colony's handler for a day for half that.</li>
+          <li>[industrial] {X_nameDef} runs camels for {FACTION} where the trucks sink in the sand, and has stopped at the gate on the way to {PLACE}. {X_pronoun} would sell the colony a young camel for {COUNT} silver, and asks for water and a meal.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} keeps camels for the dry stretches where machines break down, and has come up to the gate on the way to {PLACE}. {X_pronoun} would part with a young one for {COUNT} silver, or spend a day with whoever handles the colony's animals.</li>
+          <li>{X_nameDef} of {FACTION} drives camels across the dry land between the settlements, and has left the string resting down the road. {X_pronoun} would sell the colony a young camel for {COUNT} silver, or spend a day teaching someone to work with them.</li>
+        </texts>
+        <defaultOption>3</defaultOption>
+        <options>
+          <li>
+            <label>Buy a young camel ({COUNT} silver)</label>
+            <outcome>{X_nameDef} took the silver and led one of the young camels up from the string, and it is the colony's now.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_SpawnAnimal"><kinds><li>AEXP_Camel</li><li>Dromedary</li></kinds></li>
+            </effects>
+          </li>
+          <li>
+            <label>A day with the camels for {A_nameDef} (half that)</label>
+            <outcome>{X_nameDef} spent the day with {A_nameDef}, showing {A_objective} how to make a camel kneel and rise, how to load it so it carries all day, and how to tell when it needs water.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><factor>0.5</factor><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>1200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>with {X_nameDef} and the camels</label><teacher>X</teacher><student>A</student><skill>Animals</skill><duration>3~4</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Water and a meal for {X_nameDef}</label>
+            <outcome>{A_nameDef} carried water and a meal out to {X_nameDef}, who ate it in the shade by the gate before going back to the camels.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_CarryOut"><what>meals</what><count>1</count><to>Stranger</to><label>water and a meal for {X_nameDef}</label><eat>true</eat></li>
+              <li Class="ColonyCouncil.DilemmaEffect_EventGoodwill"><amount>2</amount></li>
+            </effects>
+            <ways><generosity>1</generosity></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} went back down the road to the camels and led them on toward {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <minTileTemp>10</minTileTemp>
+        <maxRain>700</maxRain>
+        <visitorSkill>Animals</visitorSkill>
+        <visitorLevel>10~15</visitorLevel>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== C3. A weaver on the autumn road ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R9P_Weaver</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a weaver on the autumn road</label>
+    <workerClass>ColonyCouncil.HappeningWorker_Setting</workerClass>
+    <baseChance>0.65</baseChance>
+    <minRefireDays>45</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <seasons>
+          <li>Fall</li>
+        </seasons>
+        <ages>25~65</ages>
+        <stayHours>14~22</stayHours>
+        <amount>110~200</amount>
+        <answerDays>0.6</answerDays>
+        <colonist>
+          <bestAt>Crafting</bestAt>
+        </colonist>
+        <titles>
+          <li>A weaver at the gate</li>
+          <li>{X_nameDef}'s cloth</li>
+        </titles>
+        <texts>
+          <li>[tribal] {X_nameDef} of {FACTION} has come down the road with rolls of woven cloth on a carrying frame, made through the summer for the cold months. {X_pronoun} would let the colony have a hundred lengths of it for {COUNT} silver, or show its maker how {X_possessive} people weave.</li>
+          <li>[medieval] {X_nameDef}, a weaver of {FACTION}, is taking the summer's cloth to the autumn fair at {PLACE}, and has stopped at the gate. {X_pronoun} would sell the colony a hundred ells of it for {COUNT} silver before the winter, or spend a day with the colony's tailor for half that.</li>
+          <li>[industrial] {X_nameDef} works a loom for {FACTION} and carries bolts of cloth round the settlements before the cold sets in. {X_pronoun} has a hundred lengths to sell for {COUNT} silver, and would show the colony's tailor a thing or two about cutting it.</li>
+          <li>[spacer] {X_nameDef} of {FACTION} weaves cloth by hand, the old way, for people who can't get anything better before winter. {X_pronoun} has stopped at the gate on the way to {PLACE} with a hundred lengths for {COUNT} silver.</li>
+          <li>{X_nameDef} of {FACTION} weaves through the summer and sells the cloth on the autumn roads, before the cold. {X_pronoun} has stopped at the gate on the way to {PLACE} with a hundred lengths for {COUNT} silver, or would spend a day with the colony's tailor.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Buy the cloth ({COUNT} silver)</label>
+            <outcome>{X_nameDef} took the silver and set the rolls of cloth down by the gate, ready for the winter's sewing.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Spawn"><thing>Cloth</thing><count>100</count><by>Outsiders</by></li>
+            </effects>
+          </li>
+          <li>
+            <label>A day at the bench with {A_nameDef} (half that)</label>
+            <outcome>{X_nameDef} spent the day at the bench with {A_nameDef}, showing {A_objective} how to cut cloth so nothing is wasted and how to sew a seam that keeps the wind out.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Consume"><what>silver</what><factor>0.5</factor><by>Outsiders</by></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Crafting</skill><xp>1200</xp></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>cutting cloth with {X_nameDef}</label><teacher>X</teacher><student>A</student><skill>Crafting</skill><duration>3~4</duration></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Send them on</label>
+            <outcome>{X_nameDef} took up the frame of cloth and went on toward {PLACE}.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
+            </effects>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.HappeningSetting">
+        <visitor>true</visitor>
+        <people>own</people>
+        <maxTileTemp>18</maxTileTemp>
+        <visitorSkill>Crafting</visitorSkill>
+        <visitorLevel>9~14</visitorLevel>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

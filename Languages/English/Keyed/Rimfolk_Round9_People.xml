@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    Content round 9, the people (docs/content-round-9-people.md; Source/ColonyCouncil/Arcs/Round9People.cs): why a wish came
+    up, what a promise sets going and what the plans on the map are called. Plain words: they say what happens, and when, by
+    the hours of the day; no countdowns.
+  -->
+
+  <!-- ===================== Why a wish came up ===================== -->
+
+  <CC_R9P_Reason_Bout>{PAWN_nameDef} loves fighting up close, and would like a bout in the evening with {OTHER_nameDef}, who is good at it.</CC_R9P_Reason_Bout>
+  <CC_R9P_Reason_FirstAid>{PAWN_nameDef} has seen people hurt lately and can hardly tend a wound, and would like {OTHER_nameDef} to show {PAWN_objective} how.</CC_R9P_Reason_FirstAid>
+  <CC_R9P_Reason_HerdIn>A wild hunter has been seen near the colony while the herd is out, and {PAWN_nameDef} would like the animals brought in before dark.</CC_R9P_Reason_HerdIn>
+  <CC_R9P_Reason_HotMeal>It is autumn and the crops are ripe. {PAWN_nameDef} would like to take a hot meal out at midday to the people working in the fields.</CC_R9P_Reason_HotMeal>
+  <CC_R9P_Reason_Ruins>There is an old {THING} out on the colony's land, from before anyone here, and {PAWN_nameDef} would like to walk out and look round it.</CC_R9P_Reason_Ruins>
+
+  <!-- ===================== What a promise sets going ===================== -->
+
+  <CC_R9P_Promise_Bout>{FOR_nameDef} and {OTHER_nameDef} will be called to a bout in the open on an evening when both are free and the weather allows.</CC_R9P_Promise_Bout>
+  <CC_R9P_Promise_BoutOwn>{FOR_nameDef} and {OTHER_nameDef} practised together their own way.</CC_R9P_Promise_BoutOwn>
+  <CC_R9P_Promise_FirstAid>{FOR_nameDef} will spend a few hours at {OTHER_nameDef}'s side in the daytime, learning how to clean and bind a wound.</CC_R9P_Promise_FirstAid>
+  <CC_R9P_Promise_FirstAidOwn>{OTHER_nameDef} showed {FOR_nameDef} how to clean and bind a wound there and then.</CC_R9P_Promise_FirstAidOwn>
+  <CC_R9P_Promise_HerdIn>A couple of the colony's handlers will walk the herd home to the barn or the pen in the evening.</CC_R9P_Promise_HerdIn>
+  <CC_R9P_Promise_HerdInOwn>The colony's handlers will bring the herd in as part of their own work. It counts once the herd is home of an evening.</CC_R9P_Promise_HerdInOwn>
+  <CC_R9P_Promise_HotMeal>{FOR_nameDef} will take a meal from the stores out to each of the people working outside, around midday.</CC_R9P_Promise_HotMeal>
+  <CC_R9P_Promise_Ruins>{FOR_nameDef} will walk out to the {SUBJECT} in the daytime and spend an hour looking round it.</CC_R9P_Promise_Ruins>
+  <CC_R9P_Promise_RuinsWalk>{FOR_nameDef} walks out to the {SUBJECT}.</CC_R9P_Promise_RuinsWalk>
+
+  <!-- ===================== The plans on the map ===================== -->
+
+  <CC_R9P_Play_FirstAid>learning to tend a wound with {OTHER_nameDef}</CC_R9P_Play_FirstAid>
+  <CC_R9P_Play_HerdIn>the herd in before dark</CC_R9P_Play_HerdIn>
+  <CC_R9P_Play_HotMeal>a hot meal out to the field</CC_R9P_Play_HotMeal>
+  <CC_R9P_Play_Ruins>a look round the old {THING}</CC_R9P_Play_Ruins>
+
+  <!-- ===================== What sparked a life goal (the life goals' own words, CC_Asp_Spark_thought_*) ===================== -->
+
+  <CC_Asp_Spark_thought_Rimfolk_R9P_Frame>after raising a frame beside someone</CC_Asp_Spark_thought_Rimfolk_R9P_Frame>
+  <CC_Asp_Spark_thought_Rimfolk_R9P_Song>after a song by the fire</CC_Asp_Spark_thought_Rimfolk_R9P_Song>
+  <CC_Asp_Spark_thought_Rimfolk_R9P_Arc_PieceShown>after a piece of theirs was set up in the hall</CC_Asp_Spark_thought_Rimfolk_R9P_Arc_PieceShown>
+
+</LanguageData>

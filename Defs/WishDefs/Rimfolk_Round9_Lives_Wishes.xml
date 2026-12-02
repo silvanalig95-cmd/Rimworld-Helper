@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 9, the people: five wishes (docs/content-round-9-people.md, W1 to W5), for what the wishes had least of after
+    round 8: fighting up close (two wishes before), doctoring for someone who can't, the autumn, and the land itself (the wild's
+    hunters near the herd, the old ruins out on it); and lines in the medieval and industrial voice the wishes had fewest of.
+    Workers in Source/ColonyCouncil/Arcs/Round9People.cs (R9PWishWorker_*); their moods in
+    Defs/ThoughtDefs/Rimfolk_Round9_Lives_Thoughts.xml; the reasons and the promises' messages in
+    Languages/English/Keyed/Rimfolk_Round9_People.xml (CC_R9P_*). A promise sets something going that the player sees: an
+    evening bout in the open, a lesson at the doctor's side, the herd walked home, a meal carried out to the fields, a walk out
+    to the ruins. None comes on its own (no triggers): each takes a share of the wish roll. Wishes, so the flavour style.
+  -->
+
+  <!-- ===================== W1. An evening bout ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R9P_Wish_Bout</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a bout with {OTHER_nameDef}</label>
+    <description>Someone who loves fighting up close would like a bout in the evening with the colony's best hand at it, to see how they measure up.</description>
+    <workerClass>ColonyCouncil.R9PWishWorker_Bout</workerClass>
+    <forbiddenBy><li>NoViolence</li></forbiddenBy>
+    <category>Work</category>
+    <weight>0.9</weight>
+    <expiryDays>6</expiryDays>
+    <cooldownDays>30</cooldownDays>
+    <grantedThought>Rimfolk_R9P_Granted_Bout</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Fun</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} and {OTHER_nameDef} have their bout. Promised, the two are called to a bout in the open on an evening when both are free and the weather allows: pulled blows, mostly, though one in a great many lands for real.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>My arms remember how to fight, but they're getting lazy, and {OTHER_nameDef} could wake them up in one evening.</li>
+        <li>I'd like one bout with {OTHER_nameDef}, just to find out how far behind I am.</li>
+        <li>[tribal] Among my people the young ones wrestled the best fighter after the evening meal, and I miss the bruises.</li>
+        <li>[medieval] At home we fought with blunted blades on the green of an evening, and I'd give a lot for one round with {OTHER_nameDef}.</li>
+        <li>[industrial] There was a ring behind the hall where I grew up, and I'd like to step into one again with {OTHER_nameDef}.</li>
+        <li>[spacer] The ship had a sparring deck, and down here there's only {OTHER_nameDef}, which suits me fine.</li>
+      </plain>
+      <warm><li>{OTHER_nameDef} is better than me, and I'd like to learn from {OTHER_objective} with a fist or two between friends.</li></warm>
+      <blunt><li>One bout with {OTHER_nameDef}, this evening.</li></blunt>
+      <cheerful><li>I want a proper bout with {OTHER_nameDef}, and I want everyone watching when I lose gracefully.</li></cheerful>
+      <gloomy><li>If raiders get inside, I'll be fighting for real, so I'd rather find my weak spots against {OTHER_nameDef} first.</li></gloomy>
+      <cold><li>A bout against a better fighter is the quickest way to find what I'm doing wrong.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>{OTHER_nameDef} put me on the ground twice and showed me why both times.</li>
+        <li>We had our bout, and I know what to practise now.</li>
+      </plain>
+      <warm><li>{OTHER_nameDef} was patient with me, and I came away a little better and a lot happier.</li></warm>
+      <blunt><li>Good bout. Learned plenty.</li></blunt>
+      <cheerful><li>I lost, everyone laughed, and I'd do it again tomorrow.</li></cheerful>
+      <cold><li>The bout showed me three mistakes I've been making, and I'll correct them.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>I never did get my bout with {OTHER_nameDef}.</li></plain>
+      <gloomy><li>Every evening there was something else, and now the moment's gone.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W2. Shown how to tend a wound ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R9P_Wish_FirstAid</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>shown how to tend a wound by {OTHER_nameDef}</label>
+    <description>People have been hurt lately, and this colonist couldn't do anything for them. They would like the colony's doctor to show them how to clean and bind a wound.</description>
+    <workerClass>ColonyCouncil.R9PWishWorker_FirstAid</workerClass>
+    <category>Health</category>
+    <weight>1</weight>
+    <expiryDays>8</expiryDays>
+    <cooldownDays>40</cooldownDays>
+    <grantedThought>Rimfolk_R9P_Granted_FirstAid</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.05</objectionChance>
+    <talkInteraction>Council_Talk_Body</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} spends a few hours at {OTHER_nameDef}'s side learning to clean and bind a wound. Promised, the lesson is set for the daytime.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>Someone was bleeding in front of me and all I could do was shout for help, and I never want to feel that useless again.</li>
+        <li>{OTHER_nameDef} can't be everywhere at once, so the rest of us should know how to bind a wound.</li>
+        <li>[tribal] My grandmother could pack a wound with moss and stop the bleeding, and I never learned how.</li>
+        <li>[medieval] Every household where I come from had someone who could set a bone and bind a cut, and here it's only {OTHER_nameDef}.</li>
+        <li>[industrial] We had a first-aid course at the works I came from, and I slept through it, which I regret now.</li>
+        <li>[spacer] On the ship the medbay did all of this, and down here I have to learn it with my own hands.</li>
+      </plain>
+      <warm><li>If someone I care about gets hurt, I want to be the one who can help them.</li></warm>
+      <blunt><li>Teach me to bind a wound, {OTHER_nameDef}.</li></blunt>
+      <cheerful><li>I'll be a terrible doctor, but I'd like to be a terrible doctor who knows the basics.</li></cheerful>
+      <gloomy><li>Next time it might be {OTHER_nameDef} who's hurt, and then who tends the wound?</li></gloomy>
+      <cold><li>One doctor is a weakness, and a second pair of hands that can tend a wound would reduce it.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>{OTHER_nameDef} showed me how to clean a wound and bind it so it holds, and I practised on a sack of grain until I got it right.</li>
+        <li>I know what to do now when someone's hurt, or at least where to start.</li>
+      </plain>
+      <warm><li>Thank you for letting me learn, I hope I never have to use it.</li></warm>
+      <blunt><li>I can bind a wound now.</li></blunt>
+      <cheerful><li>I bandaged {OTHER_nameDef}'s arm for practice, and {OTHER_pronoun} only had to redo it once.</li></cheerful>
+      <cold><li>I have the basic skill now, which makes the colony safer.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>Nobody ever had time to show me, and I'm still the one who shouts for help.</li></plain>
+      <gloomy><li>When the next person gets hurt, I'll be standing there again doing nothing.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W3. The herd in before dark ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R9P_Wish_HerdIn</defName>
+    <label>the herd in before dark</label>
+    <description>A wild hunter has been seen near the colony, and the herd is still out. Someone who looks after the animals would like them brought in to the barn or the pen before night falls.</description>
+    <workerClass>ColonyCouncil.R9PWishWorker_HerdIn</workerClass>
+    <category>Safety</category>
+    <weight>1</weight>
+    <expiryDays>3</expiryDays>
+    <cooldownDays>20</cooldownDays>
+    <grantedThought>Rimfolk_R9P_Granted_HerdIn</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.05</objectionChance>
+    <talkInteraction>Council_Talk_Animals</talkInteraction>
+    <fulfilledWhen>The herd is home in the barn or the pen of an evening. Promised, a couple of the colony's handlers walk them home before dark.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>Something with teeth was walking the tree line this morning, and our animals are still out grazing within its reach.</li>
+        <li>I counted the herd twice today and both times I was watching the tree line instead.</li>
+        <li>[tribal] When the hunters of the wild come close, my people bring the herd into the circle of the fires, and we should do the same.</li>
+        <li>[medieval] A good herdsman pens his beasts before dusk when there are wolves about, and there are wolves about.</li>
+        <li>[industrial] There are tracks round the pasture that weren't there yesterday, and I don't want to find what made them in the pen tomorrow.</li>
+        <li>[spacer] Something on this land eats animals the size of ours, and ours are standing out in the open.</li>
+        <li>[winter] Hungry things come down out of the hills in winter, and the herd is the easiest meal for miles.</li>
+      </plain>
+      <warm><li>They trust us to keep them safe, so let's bring them in before dark.</li></warm>
+      <blunt><li>Predator about. Herd in tonight.</li></blunt>
+      <cheerful><li>I'd like every one of our animals to wake up tomorrow still counting as ours.</li></cheerful>
+      <gloomy><li>I've seen what's left of an animal after a night in the open with something like that about.</li></gloomy>
+      <cold><li>An animal under a roof is an animal we don't lose, so the sensible thing is to bring them in.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>The herd is in and the gate shut, and whatever is out there can go hungry tonight.</li>
+        <li>Every one of them is home, and I can sleep.</li>
+      </plain>
+      <warm><li>Thank you for bringing them in, they're safe and so is my peace of mind.</li></warm>
+      <blunt><li>Herd's in. Good.</li></blunt>
+      <cheerful><li>All present and accounted for, including the one that always wanders off.</li></cheerful>
+      <cold><li>The animals are secured for the night, which is what was needed.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>The herd stayed out in the dark, and I lay awake listening for them.</li></plain>
+      <gloomy><li>Nobody brought them in, so I suppose we'll count them in the morning and see.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W4. A hot meal out to the field ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R9P_Wish_HotMeal</defName>
+    <label>a hot meal out to the field</label>
+    <description>It's autumn and the crops are ripe, and the people bringing them in work through the day. A cook would like to take a hot meal out to each of them at midday.</description>
+    <workerClass>ColonyCouncil.R9PWishWorker_HotMeal</workerClass>
+    <category>Work</category>
+    <weight>0.9</weight>
+    <expiryDays>5</expiryDays>
+    <cooldownDays>40</cooldownDays>
+    <grantedThought>Rimfolk_R9P_Granted_HotMeal</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.05</objectionChance>
+    <talkInteraction>Council_Talk_Food</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} takes a meal from the stores out to each of the people working outside at midday. Promised, it is set for around noon.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>They're out in the fields from first light to dark, and the least I can do is take the food to them.</li>
+        <li>Half the harvest hands skip their midday meal because the walk back takes too long, and I could carry it out to them.</li>
+        <li>[fall] The harvest won't wait, but the people bringing it in still have to eat, so let me take them a hot meal.</li>
+        <li>[tribal] When the band gathered seeds in autumn, the old women carried the food out to them, and that should be my job here.</li>
+        <li>[medieval] At harvest the lady's kitchen sent bread and broth out to the reapers at noon, and I'd like to do the same.</li>
+        <li>[industrial] At harvest the farm used to send a van out to the far fields with hot food, and I can do the same on foot.</li>
+        <li>[spacer] On the ship we never went hungry at our posts, and it shouldn't be different down here.</li>
+      </plain>
+      <warm><li>I want them to look up from the rows and see me coming with something hot.</li></warm>
+      <blunt><li>Harvest. Hot food out to the fields.</li></blunt>
+      <cheerful><li>I'll be the most popular person in the colony for exactly one afternoon.</li></cheerful>
+      <gloomy><li>They'll work themselves to the bone out there if nobody makes them stop and eat.</li></gloomy>
+      <cold><li>Workers who eat at midday harvest more in the afternoon, so it is efficient.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>I took the food out at noon, and everyone stopped work and ate in the field together.</li>
+        <li>Every harvest hand had a hot meal today, and the rows went quicker after it.</li>
+      </plain>
+      <warm><li>They smiled when they saw me coming, which was worth the walk.</li></warm>
+      <blunt><li>Fed them. Good.</li></blunt>
+      <cheerful><li>Someone tried to hug me with muddy hands, and I let them.</li></cheerful>
+      <cold><li>The workers ate and returned to the harvest, as intended.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>The harvest is nearly in, and nobody ever took them anything at noon.</li></plain>
+      <gloomy><li>They ate cold food in the field all autumn, if they ate at all.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W5. A look round the old ruins ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R9P_Wish_Ruins</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a look round the old {SUBJECT}</label>
+    <description>There are old ruins out on the colony's land, from before anyone here, and someone curious would like to walk out and look round them.</description>
+    <workerClass>ColonyCouncil.R9PWishWorker_Ruins</workerClass>
+    <category>Comfort</category>
+    <weight>0.8</weight>
+    <expiryDays>8</expiryDays>
+    <cooldownDays>45</cooldownDays>
+    <grantedThought>Rimfolk_R9P_Granted_Ruins</grantedThought>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Fun</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef} walks out to the old {SUBJECT} and spends an hour looking round it. Promised, {FOR_pronoun} goes out by day.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>Somebody built that {SUBJECT} out there long before us, and I'd like to know who they were.</li>
+        <li>I've walked past those ruins a dozen times and never once stopped to look at them properly.</li>
+        <li>[tribal] The old ones who left those stones knew this land before us, and I'd like to see what they left.</li>
+        <li>[medieval] There are ruins on our land older than any castle I know of, and I'd like an hour among them.</li>
+        <li>[industrial] Whatever stood there was built with tools better than ours, and I'd like to see how.</li>
+        <li>[spacer] Those are the remains of a world that had what we had and lost it, and I want to see them up close.</li>
+      </plain>
+      <warm><li>Someone lived there once, and I'd like to go and remember them for a while.</li></warm>
+      <blunt><li>The old ruins. I want to look round them.</li></blunt>
+      <cheerful><li>Old walls, old wrecks, maybe something interesting under the dirt, so let me go and poke about.</li></cheerful>
+      <gloomy><li>Those ruins are what's left of people who thought they'd last, and I'd like to see what that looks like.</li></gloomy>
+      <cold><li>The ruins may tell us something about this land that nobody here knows.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>I spent an hour among the ruins and came back with more questions than I went with.</li>
+        <li>I walked all round the old {SUBJECT}, and I think I can tell now what it was for.</li>
+      </plain>
+      <warm><li>It was quiet out there, and I thought about the people who built it.</li></warm>
+      <blunt><li>Looked round the ruins. Interesting.</li></blunt>
+      <cheerful><li>I found an old bolt with the thread still on it, and I'm keeping it.</li></cheerful>
+      <cold><li>I examined the remains closely, and the time was well spent.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>The ruins are still out there, and I never went.</li></plain>
+      <gloomy><li>They've waited a few hundred years, so I suppose they can wait a bit longer.</li></gloomy>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+</Defs>

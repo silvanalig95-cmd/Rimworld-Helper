@@ -87,6 +87,8 @@ namespace ColonyCouncil
                 Round5Together.Bubbles(Add);
                 // The quirks of the hunt, the rock face and the weather (content round 8, Arcs/Round8Lives.cs).
                 R8LLives.Bubbles(Add);
+                // The quirks of the wall, the bedside and the tailor's eye (content round 9, Arcs/Round9People.cs).
+                R9PLives.Bubbles(Add);
                 return bubbles;
             }
         }

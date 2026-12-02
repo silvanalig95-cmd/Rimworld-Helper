@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 9, the people (docs/content-round-9-people.md): five dreams that change something (D1 to D5), and the
+    dreams of the round's three quirks (Defs/QuirkDefs/Rimfolk_Round9_Together_Quirks.xml). The five fill what the dreams that
+    matter had least of after round 8: practice dreamt at doctoring, talk and art (none before), the autumn and winter nights,
+    and someone who can't doctor after a fight. Each leaves the dreamer with something the game keeps: practice in a skill they
+    love, or a wish the council can grant (the herd brought in before dark, a lesson in tending a wound). Fields as in
+    Council_Dreams.xml. Lines are first person and plain, one or two sentences, in every voice; no god is named or meant, and
+    nothing reads kin.
+  -->
+
+  <!-- ===== D1. The bandage: a doctor practises in their sleep ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R9P_Dream_Bandage</defName>
+    <label>a dream of the bandage</label>
+    <kind>Strange</kind>
+    <weight>0.3</weight>
+    <dreamer><passion>Medicine</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I was binding a wound that kept moving, and in the end I found a way to wrap it that held.</li>
+        <li>I dreamt I tended the whole colony in one night, one after another, and I remember what I did for each.</li>
+        <li>[lowtech] I dreamt I was grinding herbs for a poultice, and I worked out the right amount of each.</li>
+        <li>[!lowtech] I dreamt I was stitching a cut, and I finally saw how to keep the stitches even.</li>
+      </plain>
+      <warm><li>I dreamt everyone I'd ever tended came to tell me they were well. I want to do better for the next one.</li></warm>
+      <blunt><li>Dreamt about tending. Learned something.</li></blunt>
+      <cheerful><li>I dreamt I could heal a cut just by frowning at it. I still had to do it properly, but I remember how.</li></cheerful>
+      <gloomy><li>I dreamt I tied a dressing too loose and it bled through, and I woke knowing what I'd done wrong.</li></gloomy>
+      <cold><li>I went over my last few patients in my sleep. I see where I can improve.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Medicine</skill><xp>400</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D2. The right words: a talker finds them in their sleep ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R9P_Dream_RightWords</defName>
+    <label>a dream of the right words</label>
+    <kind>Sweet</kind>
+    <weight>0.3</weight>
+    <dreamer><passion>Social</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I settled an argument with a few words, and when I woke I still knew what they were.</li>
+        <li>I dreamt I was talking to a crowd and every one of them was listening, and I remember how I did it.</li>
+        <li>[lowtech] I dreamt I sat at the fire and told a story so well that nobody wanted me to stop.</li>
+        <li>[!lowtech] I dreamt I was haggling with a trader and got the better of the deal, and I can see how now.</li>
+      </plain>
+      <warm><li>I dreamt I said exactly the right thing to someone who was sad, and they smiled. I want to do that today.</li></warm>
+      <blunt><li>Dreamt I talked well. Remember how.</li></blunt>
+      <cheerful><li>I dreamt I talked a bear out of eating me. I think I could talk a trader round now.</li></cheerful>
+      <gloomy><li>I dreamt I said the wrong thing, then went back and said the right one. I know what it was now.</li></gloomy>
+      <cold><li>I rehearsed a difficult conversation in my sleep. I am better prepared for it.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>400</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D3. The likeness: an artist sees the piece in their sleep ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R9P_Dream_Likeness</defName>
+    <label>a dream of the likeness</label>
+    <kind>Strange</kind>
+    <weight>0.3</weight>
+    <dreamer><passion>Artistic</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I carved a face so like the person that they spoke to me, and I woke knowing how I'd done the eyes.</li>
+        <li>I dreamt of a piece I've never made, every line of it, and I've been sketching it since I woke.</li>
+        <li>[lowtech] I dreamt my knife knew where to cut before I did, and I remember the feel of it.</li>
+        <li>[!lowtech] I dreamt I was in a gallery full of my own work, and I could see what made the best of them good.</li>
+      </plain>
+      <warm><li>I dreamt I made something for everyone here, and they all saw themselves in it.</li></warm>
+      <blunt><li>Dreamt about my work. Know what to change.</li></blunt>
+      <cheerful><li>I dreamt my sculpture got up and bowed. I'd settle for one that looks that good standing still.</li></cheerful>
+      <gloomy><li>I dreamt everything I'd made was ugly, and then I saw why, and how to fix it.</li></gloomy>
+      <cold><li>I worked through a problem of proportion in my sleep. It is solved.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Artistic</skill><xp>400</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D4. Something at the pens: an autumn or winter nightmare that leaves a wish ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R9P_Dream_AtThePens</defName>
+    <label>a dream of something at the pens</label>
+    <kind>Nightmare</kind>
+    <weight>0.3</weight>
+    <seasons><li>Fall</li><li>Winter</li><li>PermanentWinter</li></seasons>
+    <dreamer><passion>Animals</passion></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt something came out of the dark and took one of the animals, and I couldn't get there in time.</li>
+        <li>I dreamt I counted the herd in the morning and one was missing, and there were tracks in the frost.</li>
+        <li>[lowtech] I dreamt I heard the herd crying out in the night and the fire had gone out.</li>
+        <li>[!lowtech] I dreamt the pen gate was open and the floodlights were dark, and something was moving out there.</li>
+      </plain>
+      <warm><li>I dreamt one of the animals came to me hurt, and I want them all under a roof tonight.</li></warm>
+      <blunt><li>Bad dream about the herd. Bring them in tonight.</li></blunt>
+      <cheerful><li>I dreamt a fox ran off with the whole herd. It's silly, but I'd still like them in tonight.</li></cheerful>
+      <gloomy><li>I dreamt I found what was left in the morning. I keep looking at the tree line.</li></gloomy>
+      <cold><li>I dreamt we lost an animal to a predator. It would be prudent to bring them in at night.</li></cold>
+    </lines>
+    <wish>Rimfolk_R9P_Wish_HerdIn</wish>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===== D5. The bleeding: a nightmare after a fight that leaves a wish ===== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R9P_Dream_Bleeding</defName>
+    <label>a dream of the bleeding</label>
+    <kind>Nightmare</kind>
+    <weight>0.35</weight>
+    <dreamer><tags>afterraid</tags></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt someone was bleeding in front of me and I didn't know what to do, and I woke up with my hands shaking.</li>
+        <li>I dreamt I was the only one there when someone got hurt, and I just stood there.</li>
+        <li>[lowtech] I dreamt I was pressing moss on a wound and it kept bleeding through, and nobody came.</li>
+        <li>[!lowtech] I dreamt I opened the medical kit and couldn't remember what any of it was for.</li>
+      </plain>
+      <warm><li>I dreamt a friend was hurt and I couldn't help them. I want to learn how, so that never happens.</li></warm>
+      <blunt><li>Bad dream. Someone bled. I couldn't help. Need to learn.</li></blunt>
+      <cheerful><li>I dreamt I tried to bandage someone and wrapped myself up instead. I should really learn properly.</li></cheerful>
+      <gloomy><li>I dreamt about the last fight, except this time nobody came to help, and it was my fault for not knowing how.</li></gloomy>
+      <cold><li>I dreamt of a wound I couldn't treat. I should learn the basics from the doctor.</li></cold>
+    </lines>
+    <wish>Rimfolk_R9P_Wish_FirstAid</wish>
+  </ColonyCouncil.DreamDef>
+
+  <!-- ===================== The quirks' dreams ===================== -->
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R9P_Dream_Walls</defName>
+    <label>a dream of the walls</label>
+    <kind>Strange</kind>
+    <dreamer><tags>quirk:Rimfolk_R9P_Quirk_PatsTheWall</tags></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I walked round the whole colony patting every wall, and one of them gave a little, and I knew how to fix it.</li>
+        <li>[quirk:Rimfolk_R9P_Quirk_PatsTheWall] I dreamt every wall I'd ever built was in a row, and I could see which ones I'd do differently.</li>
+        <li>I dreamt I built a house in a night, and in the morning it was still standing.</li>
+      </plain>
+      <warm><li>I dreamt everyone was asleep inside walls I'd built, and they were all warm.</li></warm>
+      <blunt><li>Dreamt about building. Know better now.</li></blunt>
+      <cheerful><li>I dreamt the walls patted me back. I'll take that as a compliment.</li></cheerful>
+      <gloomy><li>I dreamt a wall fell in on someone, and I saw the weak joint that did it.</li></gloomy>
+      <cold><li>I went over a joint I wasn't sure of in my sleep. I know the right way now.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>150</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R9P_Dream_Patient</defName>
+    <label>a dream of the patient</label>
+    <kind>Strange</kind>
+    <dreamer><tags>quirk:Rimfolk_R9P_Quirk_TalksThemThrough</tags></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt I talked someone through a bad wound all night, and by morning I'd found a better way to dress it.</li>
+        <li>[quirk:Rimfolk_R9P_Quirk_TalksThemThrough] I dreamt the patient talked me through the tending instead, and they were right about everything.</li>
+        <li>I dreamt I was tending someone I'd never met, and I knew exactly what to do.</li>
+      </plain>
+      <warm><li>I dreamt someone I'd tended held my hand and said thank you. I want to be good enough to deserve it.</li></warm>
+      <blunt><li>Dreamt about tending. Better at it now.</li></blunt>
+      <cheerful><li>I dreamt I talked so much the wound healed just to get away from me.</li></cheerful>
+      <gloomy><li>I dreamt a patient stopped answering me, and I woke knowing what I'd missed.</li></gloomy>
+      <cold><li>I reviewed a treatment in my sleep. I would do it differently now.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Medicine</skill><xp>150</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+  <ColonyCouncil.DreamDef>
+    <defName>Rimfolk_R9P_Dream_Seams</defName>
+    <label>a dream of the seams</label>
+    <kind>Strange</kind>
+    <dreamer><tags>quirk:Rimfolk_R9P_Quirk_EyeForClothes</tags></dreamer>
+    <lines>
+      <plain>
+        <li>I dreamt everyone in the colony walked past me in clothes I'd mended, and every seam held.</li>
+        <li>[quirk:Rimfolk_R9P_Quirk_EyeForClothes] I dreamt I could see every worn thread on everyone, and I knew how to mend each one.</li>
+        <li>I dreamt I was sewing a coat with no end to it, and I worked out a faster stitch.</li>
+      </plain>
+      <warm><li>I dreamt everyone here was warm and well dressed, and I'd made it all.</li></warm>
+      <blunt><li>Dreamt about sewing. Learned a stitch.</li></blunt>
+      <cheerful><li>I dreamt I made trousers for the whole colony in one night, and they all fitted.</li></cheerful>
+      <gloomy><li>I dreamt a seam I'd sewn came apart in the snow, and I saw where I'd gone wrong.</li></gloomy>
+      <cold><li>I worked out a better pattern for a coat in my sleep.</li></cold>
+    </lines>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Crafting</skill><xp>150</xp></li>
+    </effects>
+  </ColonyCouncil.DreamDef>
+
+</Defs>

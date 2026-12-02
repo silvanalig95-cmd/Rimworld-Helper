@@ -1,0 +1,582 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 9, the people: four personal stories (docs/content-round-9-people.md, S1 to S4), for the skills the stories
+    had least of after round 8 (doctoring three, art four, crafting five, study six) and the seasons they hardly reached (one
+    autumn story): a coat made for someone in autumn, a friend nursed through an illness, a piece made for the hall, and a
+    season of the land written down, read by the living land's own character of the season. Workers in
+    Source/ColonyCouncil/Arcs/Round9People.cs (R9PArcWorker_*), moods in Defs/ThoughtDefs/Rimfolk_Round9_Lives_Thoughts.xml.
+    Each takes a share of the colony's stories a year (ArcMath.PerYear) like every other. Lines carry the ages where an age sees
+    it differently ([tribal], [medieval], [industrial], [spacer], [lowtech], [!lowtech]), the season where it shows ([fall],
+    [winter], [snow], [spring], [summer]) and, for the book, the season's character ([wetseason], [dryseason], [warmseason],
+    [coldseason], [snowyseason], [snowless]). {NAME} is the coat or the illness, {SKILL} the story's skill as a noun. Stories
+    keep the flavour style, true to the map. Nobody is hurt; nothing reads kin.
+  -->
+
+  <!-- ===================== The talks they wait on ===================== -->
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R9P_Talk_Coat</defName>
+    <label>measured up for a coat</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] measured [RECIPIENT_nameDef] across the shoulders and down the arms with a length of string, for a coat.</li>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] about [topic], for the coat [INITIATOR_pronoun] means to make.</li>
+        <li>topic->how long the sleeves should be</li>
+        <li>topic->whether a hood would get in the way</li>
+        <li>topic->how [RECIPIENT_pronoun] works outside in the cold</li>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] [INITIATOR_pronoun] was making [RECIPIENT_objective] something warm for the winter, and [RECIPIENT_nameDef] stood still to be measured.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R9P_Talk_Nursed</defName>
+    <label>talked about getting better</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] and [RECIPIENT_nameDef] talked about the illness, now that it is over, and how bad the worst night was.</li>
+        <li>r_logentry->[RECIPIENT_nameDef] thanked [INITIATOR_nameDef] for sitting up with [RECIPIENT_objective], and [INITIATOR_nameDef] told [RECIPIENT_objective] to [advice].</li>
+        <li>advice->take it slowly for a few days</li>
+        <li>advice->eat properly now [RECIPIENT_pronoun] can</li>
+        <li>advice->come and find [INITIATOR_objective] if the fever comes back</li>
+        <li>r_logentry->[INITIATOR_nameDef] and [RECIPIENT_nameDef] laughed about the things [RECIPIENT_nameDef] had said in the fever.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R9P_Talk_Piece</defName>
+    <label>talked about a piece for the hall</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] what [RECIPIENT_pronoun] would like to look at over supper, and they talked about [subject].</li>
+        <li>subject->the colony's first days</li>
+        <li>subject->the animals on the land</li>
+        <li>subject->the people who aren't here any more</li>
+        <li>subject->something cheerful, for a change</li>
+        <li>r_logentry->[INITIATOR_nameDef] sketched an idea for [RECIPIENT_nameDef] in the dirt, and [RECIPIENT_nameDef] said it would look good in the hall.</li>
+        <li>r_logentry->[INITIATOR_nameDef] told [RECIPIENT_nameDef] the hall needed something on it worth looking at, and [RECIPIENT_nameDef] agreed.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <InteractionDef ParentName="Council_ArcTalkBase">
+    <defName>Rimfolk_R9P_Talk_OldYears</defName>
+    <label>talked about the years before</label>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] what the land was like in the first years, and wrote down [answer].</li>
+        <li>answer->which winter was the worst</li>
+        <li>answer->when the rains came, year by year</li>
+        <li>answer->which animals used to come down to the water</li>
+        <li>answer->the year the crops failed</li>
+        <li>r_logentry->[RECIPIENT_nameDef] told [INITIATOR_nameDef] about the years before [INITIATOR_pronoun] came, and [INITIATOR_nameDef] took notes the whole time.</li>
+        <li>r_logentry->[INITIATOR_nameDef] read [RECIPIENT_nameDef] a page of the weather and asked whether it had always been like that here.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S1. A coat for the winter                                                                             -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R9P_Arc_WinterCoat</defName>
+    <label>a coat for the winter</label>
+    <summary>In autumn a tailor notices someone they like has nothing warm to wear for the winter. They measure them up, make the warmest coat the colony's benches can turn out, and see it on their back before the snow.</summary>
+    <workerClass>ColonyCouncil.R9PArcWorker_Coat</workerClass>
+    <weight>1</weight>
+    <maxDays>45</maxDays>
+    <stages>
+      <li>
+        <label>measured up</label>
+        <waiting>Next: {PAWN_nameDef} measures {OTHER_nameDef} for a {NAME}.</waiting>
+        <journal>
+          <plain>
+            <li>The leaves are turning and {OTHER_nameDef} still walks about in summer clothes. Somebody has to do something about it, and I have a needle.</li>
+            <li>I watched {OTHER_nameDef} rub {OTHER_possessive} arms at the fire last night. A {NAME} would put an end to that.</li>
+            <li>[fall] The first cold mornings are here. {OTHER_nameDef} won't last the winter dressed like that.</li>
+            <li>[tribal] My mother sewed a warm hide for each of us before the snows. I'll do the same for {OTHER_nameDef}.</li>
+            <li>[medieval] A good village sees its people clothed before winter. {OTHER_nameDef} will have a proper {NAME} if I have to sew it by candlelight.</li>
+            <li>[industrial] There's cloth in the stores and a pattern in my head. {OTHER_nameDef} is getting a {NAME}.</li>
+            <li>[spacer] We have good fabric and good tools. {OTHER_nameDef} has no reason to be cold this winter.</li>
+          </plain>
+          <warm><li>I like {OTHER_nameDef} too much to watch {OTHER_objective} shiver all winter.</li></warm>
+          <blunt><li>{OTHER_nameDef} needs a coat. I make coats.</li></blunt>
+          <cheerful><li>I'm going to make {OTHER_nameDef} the warmest {NAME} on this side of the hills, and {OTHER_pronoun} doesn't even know yet.</li></cheerful>
+          <gloomy><li>Last winter somebody went without, and I saw what it did to them. Not again.</li></gloomy>
+          <cold><li>{OTHER_nameDef} is poorly dressed for the cold. I can fix that.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} came at me with a bit of string today and told me to hold my arms out. I think I'm getting a coat.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} has noticed {OTHER_nameDef} has nothing warm for the winter, and means to make {OTHER_objective} a {NAME}.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R9P_Talk_Coat</talk><minDays>0.5</minDays><quietAfterDays>3</quietAfterDays><timeoutDays>10</timeoutDays></gate>
+      </li>
+      <li>
+        <label>at the bench</label>
+        <waiting>Next: {PAWN_nameDef} makes the {NAME} at the bench.</waiting>
+        <journal>
+          <plain>
+            <li>I have {OTHER_nameDef}'s measure. The {NAME} is first on my list at the bench now.</li>
+            <li>Cut the pieces for {OTHER_nameDef}'s {NAME} today. Tomorrow the long seams.</li>
+            <li>[lowtech] My fingers are sore from pushing the needle through, but the {NAME} is taking shape.</li>
+            <li>[!lowtech] The pattern is laid out and the first pieces are cut. It's coming along.</li>
+            <li>[snow] Snow already. I need to get this {NAME} finished.</li>
+          </plain>
+          <warm><li>Every stitch I put in, I think of {OTHER_nameDef} warm in it.</li></warm>
+          <blunt><li>Sewing. Nearly there.</li></blunt>
+          <cheerful><li>I've made the collar twice as warm as it needs to be. {OTHER_nameDef} will have to put up with it.</li></cheerful>
+          <gloomy><li>If the cold comes early, I'll be too late. I'm working as fast as I can.</li></gloomy>
+          <cold><li>The work goes well. The {NAME} will be done soon.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} is at the bench making a {NAME} for {OTHER_nameDef}.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0.5</minDays><timeoutDays>25</timeoutDays></gate>
+      </li>
+      <li>
+        <label>trying it on</label>
+        <waiting>Next: {OTHER_nameDef} puts the {NAME} on.</waiting>
+        <journal>
+          <plain>
+            <li>The {NAME} is finished. I told {OTHER_nameDef} to come and put it on before anyone else gets ideas.</li>
+            <li>Finished. It isn't my best work, but it will keep the cold out.</li>
+          </plain>
+          <warm><li>I can't wait to see {OTHER_nameDef} in it.</li></warm>
+          <blunt><li>Done. Now wear it.</li></blunt>
+          <cheerful><li>I held it up to the light and couldn't find a crooked seam. That never happens.</li></cheerful>
+          <gloomy><li>I hope it fits. If it doesn't, I've wasted the cloth.</li></gloomy>
+          <cold><li>The {NAME} is made. It only remains for {OTHER_nameDef} to wear it.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has finished the {NAME} for {OTHER_nameDef}.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0</minDays><timeoutDays>6</timeoutDays></gate>
+      </li>
+      <li>
+        <label>warm for the winter</label>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} put the {NAME} on and stood about in it for a while, pretending not to be pleased. It fits.</li>
+            <li>Saw {OTHER_nameDef} out in the cold this morning in the {NAME} I made, not shivering for once.</li>
+            <li>[snow] The snow came, and {OTHER_nameDef} walked out in it in my {NAME} like it was nothing.</li>
+            <li>[tribal] {OTHER_nameDef} wears my work against the cold now, the way it was done among my people.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} hugged me in it. I think that means it's warm.</li></warm>
+          <blunt><li>The {NAME} fits. Good.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} has worn it every day since. I may have to make {OTHER_objective} a second one so the first can be washed.</li></cheerful>
+          <gloomy><li>One person warm this winter who wouldn't have been. It's something.</li></gloomy>
+          <cold><li>The {NAME} is worn and it does its job. Good work.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} made me a {NAME} for the winter, to my measure. I haven't been this warm since I came here.</li></plain>
+          <warm><li>Nobody has made me anything with their own hands in a long time. I'm wearing it now.</li></warm>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} made {OTHER_nameDef} a {NAME} for the winter, and {OTHER_nameDef} wears it.</li>
+          <li>{OTHER_nameDef} is warm this winter in a {NAME} {PAWN_nameDef} made for {OTHER_objective}.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R9P_Arc_CoatMade</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R9P_Arc_CoatGiven</thought><target>B</target></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>8</amount></li>
+          <li Class="ColonyCouncil.R5TMemoryEffect"><memory>Rimfolk_R9P_Mem_Coat</memory><label>the coat in the {SEASON} of {YEAR}</label></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout,!made] The {NAME} never got made. Other work came first, and now it's too late to matter.</li>
+        <li>[timeout,made] I made the {NAME}, and {OTHER_nameDef} never put it on. It's in the stores for whoever wants it.</li>
+        <li>[otherdead] I was making {OTHER_nameDef} a {NAME}. I don't know what to do with the pieces now.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone, and the {NAME} I was making for {OTHER_objective} is half finished.</li>
+        <li>[gone] We can't make the {NAME} any more. {OTHER_nameDef} will have to make do.</li>
+        <li>The coat for {OTHER_nameDef} came to nothing. I'm sorry for it.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to make {OTHER_nameDef} a {NAME}, but it never came to anything.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} was making me a {NAME} for the winter. I'll wear whatever {OTHER_pronoun} finished of it.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S2. Nursed through                                                                                    -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R9P_Arc_Nursed</defName>
+    <label>nursed through</label>
+    <summary>Someone the colony's doctor cares about falls ill with something the body has to fight off. The doctor tends them night after night until it breaks, talks it over once they're up, and sits with them a while before the two go back to their work.</summary>
+    <workerClass>ColonyCouncil.R9PArcWorker_Nursed</workerClass>
+    <weight>1</weight>
+    <maxDays>45</maxDays>
+    <stages>
+      <li>
+        <label>the first night</label>
+        <waiting>Next: {PAWN_nameDef} tends {OTHER_nameDef} and the others.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} has the {NAME}. I've seen people come through it and I've seen people not. I'll be with {OTHER_objective} for this one.</li>
+            <li>Sat up with {OTHER_nameDef} most of the night. The {NAME} has a hold on {OTHER_objective}.</li>
+            <li>[tribal] I mixed the old remedy for {OTHER_nameDef} and kept the fire going beside {OTHER_objective} till dawn.</li>
+            <li>[medieval] I have bled no one and burned no feathers. I have kept {OTHER_nameDef} clean, fed and watched, which does more.</li>
+            <li>[industrial] Temperature taken every few hours, water by the bed, and a chair pulled up. It's going to be a long week.</li>
+            <li>[spacer] Without a proper medical bay this comes down to patience and clean hands. I have both.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} squeezed my hand when I changed the cloth on {OTHER_possessive} forehead. I'm not going anywhere.</li></warm>
+          <blunt><li>{OTHER_nameDef} is sick. I'm tending {OTHER_objective}.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} complains about everything I do, which is a very good sign.</li></cheerful>
+          <gloomy><li>The {NAME} took someone I knew once. I keep thinking about that while I sit here.</li></gloomy>
+          <cold><li>The {NAME} will run its course. My job is to make sure {OTHER_nameDef} is still here when it does.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>I'm ill, properly ill. {OTHER_nameDef} has been in to see me more times than I can count.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{OTHER_nameDef} is down with the {NAME}, and {PAWN_nameDef} is nursing {OTHER_objective}.</li>
+        </chronicle>
+        <gate><kind>Practice</kind><amount>300</amount><minDays>0.5</minDays><timeoutDays>5</timeoutDays><timeoutPasses>true</timeoutPasses></gate>
+      </li>
+      <li>
+        <label>the long nights</label>
+        <waiting>Next: {OTHER_nameDef} gets over the {NAME}.</waiting>
+        <journal>
+          <plain>
+            <li>Another night by {OTHER_nameDef}'s bed. The fever comes and goes, and I keep the water coming.</li>
+            <li>I've learned more about the {NAME} this week than I wanted to know. {OTHER_nameDef} is still fighting it.</li>
+            <li>[winter] The cold makes everything worse. I've moved another blanket onto {OTHER_nameDef}'s bed.</li>
+            <li>[rain] It rained all night and I listened to it from the chair by {OTHER_nameDef}'s bed.</li>
+          </plain>
+          <warm><li>I told {OTHER_nameDef} stories half the night to keep {OTHER_possessive} mind off it.</li></warm>
+          <blunt><li>Still sick. Still tending. Not long now, I think.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} asked for real food today instead of broth. I nearly cried.</li></cheerful>
+          <gloomy><li>Some nights I'm not sure which way it's going.</li></gloomy>
+          <cold><li>The illness is near its turn. I'm watching for the signs.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has been sitting up nights with {OTHER_nameDef} through the {NAME}.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>1</minDays><timeoutDays>30</timeoutDays></gate>
+      </li>
+      <li>
+        <label>up again</label>
+        <waiting>Next: {PAWN_nameDef} and {OTHER_nameDef} talk it over now it's done.</waiting>
+        <journal>
+          <plain>
+            <li>The {NAME} has gone out of {OTHER_nameDef}, and this morning {OTHER_pronoun} was up and walking about, slowly.</li>
+            <li>{OTHER_nameDef} is over it. I slept a whole night for the first time in days.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} came and found me to say thank you. I didn't know what to say back.</li></warm>
+          <blunt><li>{OTHER_nameDef} is well. Good.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} is back to telling me I fuss too much. Everything is right with the world.</li></cheerful>
+          <gloomy><li>It broke, and {OTHER_pronoun} is all right. I'm only now letting myself think about how it could have gone.</li></gloomy>
+          <cold><li>The illness is over and the patient has recovered. Satisfactory.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{OTHER_nameDef} is over the {NAME}, and up again.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R9P_Talk_Nursed</talk><minDays>0.5</minDays><quietAfterDays>3</quietAfterDays><timeoutDays>10</timeoutDays><timeoutPasses>true</timeoutPasses></gate>
+      </li>
+      <li>
+        <label>seen through it</label>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} and I sat together a while once {OTHER_pronoun} was strong enough. Neither of us said much. We didn't need to.</li>
+            <li>I saw {OTHER_nameDef} through the {NAME}. Of all the work I do, this is the part I'll remember.</li>
+            <li>[tribal] {OTHER_nameDef} gave me a piece of carved bone today, for the nights. I'll keep it.</li>
+          </plain>
+          <warm><li>We're closer now, {OTHER_nameDef} and I. Long nights do that.</li></warm>
+          <blunt><li>Nursed {OTHER_nameDef} through. Done.</li></blunt>
+          <cheerful><li>{OTHER_nameDef} says I'm the best doctor in the world. I'm the only one who would sit through all that complaining, anyway.</li></cheerful>
+          <gloomy><li>Not everyone comes back from the {NAME}. {OTHER_nameDef} did. I'll take that.</li></gloomy>
+          <cold><li>I kept {OTHER_nameDef} alive through a serious illness. That is what I am here for.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} nursed me through the {NAME}, night after night. I owe {OTHER_objective} more than I can say.</li></plain>
+          <warm><li>Every time I woke up in the night, {OTHER_nameDef} was there. I won't forget it.</li></warm>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} nursed {OTHER_nameDef} through the {NAME}, and the two are close for it.</li>
+          <li>{OTHER_nameDef} came through the {NAME} with {PAWN_nameDef} sitting up beside {OTHER_objective} every night.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>an hour with {B_nameDef}, now {B_pronoun} is up</label><who>A</who><to>Person</to><whom>B</whom><sit>true</sit><hours>10~20</hours><duration>1~1.5</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R9P_Arc_NursedThrough</thought></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R9P_Arc_NursedMe</thought><target>B</target></li>
+          <li Class="ColonyCouncil.ArcEffect_Tie"><kind>Friends</kind><amount>10</amount></li>
+          <li Class="ColonyCouncil.ArcEffect_Passion"><chance>0.15</chance></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[otherdead] I did everything I knew, and the {NAME} took {OTHER_nameDef} anyway. I keep going over it.</li>
+        <li>[otherleft] {OTHER_nameDef} has gone, still not well. I hope someone looks after {OTHER_objective}.</li>
+        <li>[timeout] {OTHER_nameDef} got better in the end, mostly without me. I was needed elsewhere.</li>
+        <li>I wasn't the one who saw {OTHER_nameDef} through it, in the end.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to nurse {OTHER_nameDef} through the {NAME}, but it didn't come to that.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain><li>{OTHER_nameDef} sat up with me when I had the fever. Now {OTHER_pronoun} is gone, and I can't return it.</li></plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S3. A piece for the hall                                                                              -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R9P_Arc_HallPiece</defName>
+    <label>a piece for the hall</label>
+    <summary>An artist who has been here a while looks round the room where everyone eats and finds nothing on it worth looking at. They talk over what to make, make something good, and see it set up in the hall, where everyone comes to look at it.</summary>
+    <workerClass>ColonyCouncil.R9PArcWorker_Hall</workerClass>
+    <weight>0.9</weight>
+    <maxDays>55</maxDays>
+    <needsOther>false</needsOther>
+    <stages>
+      <li>
+        <label>a bare hall</label>
+        <waiting>Next: {PAWN_nameDef} talks over what to make with {OTHER_nameDef}.</waiting>
+        <journal>
+          <plain>
+            <li>We eat together every day in a room with nothing in it to look at. I can do something about that.</li>
+            <li>I sat in the hall at supper and stared at the bare wall the whole meal. It needs something.</li>
+            <li>[tribal] My people's longhouse had the stories of the band carved round its posts. Ours has nothing.</li>
+            <li>[medieval] Every hall worth the name has something on it to tell a guest who lives there. Ours doesn't, yet.</li>
+            <li>[industrial] A dining room should have one good thing in it. I'm going to make it.</li>
+            <li>[spacer] We've got a roof, tables and food. Something worth looking at would be the next step.</li>
+          </plain>
+          <warm><li>I want to make something everyone sees every day and likes a little more each time.</li></warm>
+          <blunt><li>The hall is bare. I'll make something for it.</li></blunt>
+          <cheerful><li>The hall is about to get a lot more interesting. Nobody knows yet.</li></cheerful>
+          <gloomy><li>It's a sad room to eat in. Maybe that's why supper always feels so quiet.</li></gloomy>
+          <cold><li>A good piece in the common room would lift everyone's mood a little every day. It's a sensible thing to make.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} wants to make something for the colony's hall.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R9P_Talk_Piece</talk><minDays>0.5</minDays><quietAfterDays>4</quietAfterDays><timeoutDays>12</timeoutDays></gate>
+      </li>
+      <li>
+        <label>making it</label>
+        <waiting>Next: {PAWN_nameDef} makes something good for the hall.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} liked the idea. Now I have to make it good enough to look at every day.</li>
+            <li>Started on the piece for the hall. I've thrown away the first try already.</li>
+            <li>[lowtech] I picked the block myself and spent the morning just looking at it before I made the first cut.</li>
+            <li>[!lowtech] I've done three studies of it on paper. Tomorrow I start on the real thing.</li>
+          </plain>
+          <warm><li>I keep thinking about everyone sitting down to supper and looking up at it.</li></warm>
+          <blunt><li>Working on the piece. Slow.</li></blunt>
+          <cheerful><li>It's going to be the best thing I've ever made, or I'll make it again until it is.</li></cheerful>
+          <gloomy><li>Everyone will see it every day. If it's bad, everyone will see that every day too.</li></gloomy>
+          <cold><li>The piece is under way. I'm taking care with it.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} is working on a piece for the hall.</li>
+        </chronicle>
+        <gate><kind>Made</kind><quality>Good</quality><amount>3000</amount><minDays>1</minDays><timeoutDays>35</timeoutDays></gate>
+      </li>
+      <li>
+        <label>setting it up</label>
+        <waiting>Next: the piece is set up in the hall.</waiting>
+        <journal>
+          <plain>
+            <li>It's finished, and it came out well. Now it needs to go where people can see it.</li>
+            <li>[placed] I've picked the spot in the hall for it, by the wall where everyone faces at supper.</li>
+          </plain>
+          <warm><li>I hope everyone likes it as much as I liked making it.</li></warm>
+          <blunt><li>Done. Needs setting up.</li></blunt>
+          <cheerful><li>I want to see faces when they walk in and find it there.</li></cheerful>
+          <gloomy><li>It's done. I keep finding things I'd change.</li></gloomy>
+          <cold><li>The piece is complete. It should be installed in the hall.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has finished the piece for the hall.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>0</minDays><timeoutDays>6</timeoutDays><timeoutPasses>true</timeoutPasses></gate>
+      </li>
+      <li>
+        <label>everyone came to look</label>
+        <journal>
+          <plain>
+            <li>Everyone came to look at what I made. Some of them stood there for a long time.</li>
+            <li>[installed] It stands in the hall now. People look at it while they eat, and I try not to watch them doing it.</li>
+            <li>[installed,tribal] It stands in the hall now, the way the carved posts stood in my people's longhouse.</li>
+            <li>[installed,!lowtech] It stands in the dining room now. Someone has already started arguing about what it means.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} told me it's the first thing {OTHER_pronoun} looks at every morning. That's all I wanted.</li></warm>
+          <blunt><li>It's up. People like it.</li></blunt>
+          <cheerful><li>Somebody asked me to make another one. I'm pretending to think about it.</li></cheerful>
+          <gloomy><li>They liked it. I'm surprised, and a little relieved.</li></gloomy>
+          <cold><li>The piece has been received well. The hall is better for it.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} made a piece for the hall, and everyone came to look at it.</li>
+          <li>The colony's hall has something worth looking at now, made by {PAWN_nameDef}.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>everyone in to see {A_nameDef}'s {THING}</label><spots><li>Dining</li><li>Rec</li></spots><hours>17~21</hours><duration>1~1.5</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R9P_Arc_PieceShown</thought></li>
+          <li Class="ColonyCouncil.ArcEffect_Passion"><chance>0.2</chance></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The piece for the hall never came out right. I've put it aside for now.</li>
+        <li>The hall is still bare. I couldn't make it work.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} meant to make a piece for the hall, but it came to nothing.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} wanted to make something for the hall, for all of us to look at over supper. The wall is still bare.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+  <!-- ===================================================================================================== -->
+  <!-- S4. The year in a book                                                                                -->
+  <!-- ===================================================================================================== -->
+
+  <ColonyCouncil.ArcDef>
+    <defName>Rimfolk_R9P_Arc_WeatherBook</defName>
+    <label>the year in a book</label>
+    <summary>Someone who likes to know things starts writing down the weather, the land and the animals: days at it, a talk with the one who has been here longest about the years before, a whole season written down, and some of it read out at supper. What the book shows helps the colony's research.</summary>
+    <workerClass>ColonyCouncil.R9PArcWorker_Book</workerClass>
+    <weight>0.8</weight>
+    <maxDays>60</maxDays>
+    <needsOther>false</needsOther>
+    <stages>
+      <li>
+        <label>the first pages</label>
+        <waiting>Next: {PAWN_nameDef} works at the book between other studies.</waiting>
+        <journal>
+          <plain>
+            <li>I've started writing down the weather every day, and what the animals are doing. Nobody else is keeping track.</li>
+            <li>First page of the book: the wind, the sky, the frost at dawn, the birds. It looks like nothing yet.</li>
+            <li>[wetseason] Rain again today, and yesterday, and the day before. I want to know if this is usual here.</li>
+            <li>[dryseason] No rain for days. I've started measuring how far the water has drawn back from the bank.</li>
+            <li>[warmseason] It's warmer than it should be for the time of year, I'm sure of it. Now I'm writing it down to be certain.</li>
+            <li>[coldseason] This cold has come early. I want a record of it, in case it comes again.</li>
+            <li>[tribal] I've started cutting a mark in a stick for each day of rain, the way the old ones counted the seasons.</li>
+            <li>[medieval] I keep a book now, like the old chroniclers did: the weather, the crops and the beasts, day by day.</li>
+            <li>[spacer] No satellites, no forecasts. So I'm doing it by hand: a log of the weather, every day.</li>
+          </plain>
+          <warm><li>If we know the land better, we'll get hurt by it less. That's why I'm doing this.</li></warm>
+          <blunt><li>Keeping a weather book. Every day.</li></blunt>
+          <cheerful><li>I've written six pages about clouds. I regret nothing.</li></cheerful>
+          <gloomy><li>The land has caught us out before. I'd like it not to happen again.</li></gloomy>
+          <cold><li>A record of the weather will let us plan the year. I've begun it.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} has started keeping a book of the weather and the land.</li>
+        </chronicle>
+        <gate><kind>Practice</kind><amount>800</amount><minDays>2</minDays><timeoutDays>20</timeoutDays></gate>
+      </li>
+      <li>
+        <label>the years before</label>
+        <waiting>Next: {PAWN_nameDef} asks {OTHER_nameDef} about the years before.</waiting>
+        <journal>
+          <plain>
+            <li>My pages only go back to when I started. {OTHER_nameDef} has been here longer than anyone. I need to ask {OTHER_objective}.</li>
+            <li>I've got the weather of this season. I want to know what the seasons were like before I came.</li>
+            <li>[snowless] There's been no snow this winter. I need to know whether {OTHER_nameDef} has ever seen that here.</li>
+            <li>[snowyseason] The snow is the deepest I've seen. {OTHER_nameDef} might remember worse.</li>
+          </plain>
+          <warm><li>{OTHER_nameDef} remembers so much. I'd like to get it written down before it's lost.</li></warm>
+          <blunt><li>Need the old years. Asking {OTHER_nameDef}.</li></blunt>
+          <cheerful><li>I'm going to get {OTHER_nameDef} talking about the old days. Shouldn't be hard.</li></cheerful>
+          <gloomy><li>Half of what this land does, nobody wrote down. I'm trying to fix that.</li></gloomy>
+          <cold><li>One season is not enough data. {OTHER_nameDef} can give me more.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} wants to hear about the colony's early years from {OTHER_nameDef}, for the book.</li>
+        </chronicle>
+        <gate><kind>Talk</kind><talk>Rimfolk_R9P_Talk_OldYears</talk><minDays>0.5</minDays><quietAfterDays>5</quietAfterDays><timeoutDays>12</timeoutDays></gate>
+      </li>
+      <li>
+        <label>a season written down</label>
+        <waiting>Next: the season turns, and the book follows it through.</waiting>
+        <journal>
+          <plain>
+            <li>{OTHER_nameDef} told me things about this land I'd never have guessed. I'm keeping on until the season turns.</li>
+            <li>Every morning I go out, look at the sky and the ground, and write it down. The book is getting thick.</li>
+            <li>[wetseason] Most of this season's pages say the same thing: rain. That's worth knowing too.</li>
+            <li>[dryseason] The dry has gone on so long that I can see it in the pages: the same short line, day after day.</li>
+            <li>[warmseason] The warmth has held all season. {OTHER_nameDef} says it was never like this before.</li>
+            <li>[coldseason] I've filled pages with the cold. The book will show the next ones what to expect.</li>
+          </plain>
+          <warm><li>I like these mornings. Just me, the sky and a page to fill.</li></warm>
+          <blunt><li>Still writing. Season's nearly done.</li></blunt>
+          <cheerful><li>I've started predicting the weather from the book. I'm right more often than I'm wrong. Slightly.</li></cheerful>
+          <gloomy><li>The book shows things are changing. I'm not sure I like what it shows.</li></gloomy>
+          <cold><li>I'm recording until the season ends. Then the record will be complete.</li></cold>
+        </journal>
+        <chronicle>
+          <li>{PAWN_nameDef} is writing down the land and the weather, season by season.</li>
+        </chronicle>
+        <gate><kind>Custom</kind><minDays>1</minDays><timeoutDays>20</timeoutDays><timeoutPasses>true</timeoutPasses></gate>
+      </li>
+      <li>
+        <label>read out at supper</label>
+        <journal>
+          <plain>
+            <li>I read some of the book out at supper: the first frost, the rains, when the animals came down to the water. People listened.</li>
+            <li>A whole season is in the book now. I read the best of it out at supper, and someone asked me to keep going.</li>
+            <li>[tribal] I told the season from my marked stick at the fire, and the others added what they remembered.</li>
+            <li>[!lowtech] I read the season out from the book after supper, and it turned into an argument about next year's planting.</li>
+          </plain>
+          <warm><li>Everyone added something of their own when I'd finished. The book belongs to all of us now.</li></warm>
+          <blunt><li>Read it out. They liked it.</li></blunt>
+          <cheerful><li>I've been made the colony's keeper of the weather. Nobody voted. I just announced it.</li></cheerful>
+          <gloomy><li>Looking back over a whole season, I could see the hard days coming before they came. Next time we'll be ready.</li></gloomy>
+          <cold><li>The record is complete for one season and has already been useful. I will continue it.</li></cold>
+        </journal>
+        <otherJournal>
+          <plain><li>{OTHER_nameDef} read out the season from {OTHER_possessive} book, and some of it was what I'd told {OTHER_objective}. It's good someone wrote it down.</li></plain>
+        </otherJournal>
+        <chronicle>
+          <li>{PAWN_nameDef} kept a book of the land for a whole season and read some of it out at supper.</li>
+        </chronicle>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>{A_nameDef} reads from the book</label><organizer>A</organizer><hours>18~21</hours></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Research"><share>0.08</share><max>500</max></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><thought>Rimfolk_R9P_Arc_BookRead</thought></li>
+        </effects>
+      </li>
+    </stages>
+    <fizzle>
+      <plain>
+        <li>[timeout] The book has gone a while without a new page. I'll start it again some day.</li>
+        <li>I stopped keeping the book. There was always something more pressing.</li>
+      </plain>
+    </fizzle>
+    <fizzleChronicle>
+      <li>{PAWN_nameDef} kept a book of the weather for a while, then let it go.</li>
+    </fizzleChronicle>
+    <eulogy>
+      <plain>
+        <li>{OTHER_nameDef} was writing down the weather and the land every day. I'll keep the book going for {OTHER_objective}.</li>
+      </plain>
+    </eulogy>
+  </ColonyCouncil.ArcDef>
+
+</Defs>

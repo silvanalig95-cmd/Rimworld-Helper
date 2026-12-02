@@ -69,7 +69,9 @@ public static class NeighboursFourTests
             // Content round 5, the colony out in the world (Missions/Round5Away.cs, Tools/Tests/Round5AwayTests.cs).
             "Rimfolk_Round5_Missions.xml",
             // Content round 8's two missions of the cold months (Tools/Tests/Round8EventsTests.cs).
-            "Rimfolk_Round8_Away_Missions.xml" };
+            "Rimfolk_Round8_Away_Missions.xml",
+            // Content round 9's two missions, the orchard and the winter cloth (Tools/Tests/Round9PeopleTests.cs).
+            "Rimfolk_Round9_Away_Missions.xml" };
         float before = 0f, after = 0f;
         foreach (var f in missionFiles)
             foreach (var d in XDocument.Load(f).Root!.Elements("IncidentDef"))
