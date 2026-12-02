@@ -197,17 +197,17 @@ Measured by `python3 Tools/event_coverage.py --write` (this part between the mar
 - Crowding a season: none.
 - Fewest by subject: children 11, weather 10, prisoners 8, drink 5, neighbours 5.
 
-**Events on the map** (479 in play, of them 76 asked or fired only by their own frame; 2 retired)
+**Events on the map** (491 in play, of them 76 asked or fired only by their own frame; 2 retired)
 
-- By subject: trade 100, land 41, building 29, food 29, guests 27, fields 27, weather 26, animals 25, health 20, death 19, work 19, the old 18, learning 18, fighting 14, ties 11, customs 9, council 9, children 9, neighbours 9, prisoners 9, drink 5, faith 5, other 1.
-- By season of the def: any time 404, spring 37, summer 35, fall 36, winter 21; openings written for a season: spring 28, summer 51, fall 21, winter 116.
+- By subject: trade 100, land 41, building 29, food 29, guests 27, fields 27, weather 26, animals 25, health 20, death 19, work 19, the old 18, learning 18, fighting 14, neighbours 13, ties 11, faith 10, customs 9, council 9, children 9, prisoners 9, drink 8, other 1.
+- By season of the def: any time 414, spring 38, summer 37, fall 37, winter 21; openings written for a season: spring 28, summer 51, fall 21, winter 116.
 - A summer piece that never comes where summer never ends (the jungle, a hot desert): 0 (and 1 of the far north and south that rightly don't).
-- Lines for a land: desert 3, tundra 3, boreal 4, jungle 6, swamp 6, forest 4, grassland 2, mountains 4, hills 3, coast 5, river 4, lake 2, oasis 5, valley 3, canyon 3, island 3, caves 2, cliffs 2, crater 2; the worker reads the land in code: 123.
-- An opening of its own for the age: tribal 245, medieval 242, industrial 219, spacer 218; all four: 209; no opening fits an age: 0.
-- Answers that carry: map 423, items 246, state 210, flavour 192, goodwill 176, skill 153, people 61, buildings 54, later 51, work 38, needs 31, relations 13, health 11, animals 9, threat 8, research 4.
+- Lines for a land: desert 3, tundra 3, boreal 5, jungle 7, swamp 6, forest 6, grassland 12, mountains 4, hills 4, coast 5, river 6, lake 7, oasis 5, valley 6, canyon 3, island 4, caves 5, cliffs 6, crater 5; the worker reads the land in code: 135.
+- An opening of its own for the age: tribal 257, medieval 254, industrial 231, spacer 230; all four: 221; no opening fits an age: 0.
+- Answers that carry: map 435, items 251, state 212, flavour 200, goodwill 180, skill 152, people 62, buildings 55, later 52, work 42, needs 32, relations 14, health 11, animals 9, threat 8, research 4.
 
 - Crowding a season: weather in winter (10 of 21).
-- Fewest by subject: neighbours 9, prisoners 9, drink 5, faith 5, other 1.
+- Fewest by subject: council 9, children 9, prisoners 9, drink 8, other 1.
 
 Near-duplicates (two questions or two events of one subject whose words are alike by 0.42 or more, or a question and an event of one name whose openings share words): 14, of which not answered for: 0.
 
@@ -217,7 +217,7 @@ Near-duplicates (two questions or two events of one subject whose words are alik
 | 0.57 | `Rimfolk_Dlm_NewAge_Medieval` | `Rimfolk_Dlm_NewAge_Spacer` | the old | one for each age the colony enters, each once |
 | 0.54 | `Rimfolk_Dlm_NewAge_Industrial` | `Rimfolk_Dlm_NewAge_Spacer` | the old | one for each age the colony enters, each once |
 | 0.52 | `Rimfolk_Dlm_NewAge_Industrial` | `Rimfolk_Dlm_NewAge_Medieval` | the old | one for each age the colony enters, each once |
-| 0.48 | `Rimfolk_Evt_GeneTakenOut` | `Rimfolk_Evt_WholeXenogerm` | trade | cooldown group gene-work |
+| 0.49 | `Rimfolk_Evt_GeneTakenOut` | `Rimfolk_Evt_WholeXenogerm` | trade | cooldown group gene-work |
 | 0.46 | `Rimfolk_Evt_CompanyMarch` | `Rimfolk_Evt_OtherSideContract` | trade | a chain of the free company |
 | 0.45 | `Rimfolk_Evt_ContractDue` | `Rimfolk_Evt_EnclaveContract` | trade | a chain: the contract's day comes of the contract |
 | 0.44 | `Rimfolk_Evt_GuildCollects` | `Rimfolk_Evt_GuildCommission` | trade | a chain: the guild collects the commission it gave |

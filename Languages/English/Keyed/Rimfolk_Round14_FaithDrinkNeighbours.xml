@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Content round 14, faith, drink and the neighbours (docs/content-round-14-faith-drink-neighbours.md): what the events'
+       answers do, on their sheet before the choice (CC_R14_Impact_*, the short form *Brief), why an answer can't be given now,
+       and the messages as the work is set going and the people sent away come home. Plain words: event cards, messages and
+       the interface. -->
+
+  <!-- ===================== A place for the rites ===================== -->
+  <CC_R14_TheOpen>open ground near the middle of the colony</CC_R14_TheOpen>
+  <CC_R14_PlaceThere>The colony has a place for its rites now.</CC_R14_PlaceThere>
+  <CC_R14_NoAltar>The colony has no altar it can build now.</CC_R14_NoAltar>
+  <CC_R14_NoRoomFor>There is no free space for it in the hall or near the middle of the colony.</CC_R14_NoRoomFor>
+  <CC_R14_Impact_Place>a {WHAT} marked in the {ROOM} for the builders, where the colony can hold its rites</CC_R14_Impact_Place>
+  <CC_R14_Impact_PlaceBrief>a {WHAT} marked</CC_R14_Impact_PlaceBrief>
+  <CC_R14_PlaceMarked>A {WHAT} is marked for the colony's rites.</CC_R14_PlaceMarked>
+
+  <!-- ===================== An hour for prayer ===================== -->
+  <CC_R14_NoHourToGive>Nobody works through that hour any more.</CC_R14_NoHourToGive>
+  <CC_R14_Impact_Hour>{WHO}: the hour from {FROM}:00 to {TO}:00 kept free of work in their timetables from now on, {N} hours of work a day</CC_R14_Impact_Hour>
+  <CC_R14_Impact_HourBrief>an hour less work each day</CC_R14_Impact_HourBrief>
+  <CC_R14_HourSet>The hour from {FROM}:00 to {TO}:00 is free of work for {WHO} from now on.</CC_R14_HourSet>
+
+  <!-- ===================== A guest of another faith ===================== -->
+  <CC_R14_Impact_GuestSway>{WHO}, whose faith is wavering, may be drawn a little toward {FAITH} by the guest's prayers</CC_R14_Impact_GuestSway>
+  <CC_R14_Impact_GuestSwayBrief>the wavering may be drawn to the guest's faith</CC_R14_Impact_GuestSwayBrief>
+  <CC_R14_GuestSwayCause>{X}'s prayers at the colony</CC_R14_GuestSwayCause>
+  <CC_R14_GuestSwayNote>Watched {X} pray at the colony's place.</CC_R14_GuestSwayNote>
+
+  <!-- ===================== A role of the faith left empty ===================== -->
+  <CC_R14_RoleTaken>The role has been filled, or the faith no longer has it.</CC_R14_RoleTaken>
+  <CC_R14_Impact_Role>{PAWN} takes the role of {ROLE}, with its powers and what it asks of them</CC_R14_Impact_Role>
+  <CC_R14_Impact_RoleBrief>{PAWN} takes the role</CC_R14_Impact_RoleBrief>
+  <CC_R14_Impact_RoleSkill>{PAWN} brings {SKILL} at {LEVEL} to the role</CC_R14_Impact_RoleSkill>
+  <CC_R14_Impact_RoleWork>{PAWN} stops doing {WORK}, which the role doesn't allow</CC_R14_Impact_RoleWork>
+  <CC_R14_Impact_RoleWorkBrief>work given up for the role</CC_R14_Impact_RoleWorkBrief>
+  <CC_R14_RoleNamed>{PAWN_nameDef} is now the faith's {ROLE}.</CC_R14_RoleNamed>
+
+  <!-- ===================== A quarrel over faith ===================== -->
+  <CC_R14_SameFaith>They no longer hold different faiths.</CC_R14_SameFaith>
+  <CC_R14_Impact_Sway>{B}'s faith is shaken toward {FAITH}, by about {PCT} in a hundred; if it gives way, {B} converts</CC_R14_Impact_Sway>
+  <CC_R14_Impact_SwayBrief>a try at converting</CC_R14_Impact_SwayBrief>
+  <CC_R14_SwayCause>a talk with {A} about faith</CC_R14_SwayCause>
+  <CC_R14_SwayNote>Talked about faith with {A} after a quarrel.</CC_R14_SwayNote>
+
+  <!-- ===================== A hangover on a working morning ===================== -->
+  <CC_R14_NoHandOver>Nobody else can take that work over now, or it is no longer theirs.</CC_R14_NoHandOver>
+  <CC_R14_Impact_HandWork>{B} takes {A}'s {WORK} for the rest of the day; then both go back to their own work</CC_R14_Impact_HandWork>
+  <CC_R14_Impact_HandWorkBrief>{B} takes over for the day</CC_R14_Impact_HandWorkBrief>
+  <CC_R14_HandWorkLabel>the {WORK} the morning after</CC_R14_HandWorkLabel>
+  <CC_R14_HandedWork>{B_nameDef} takes over {A_nameDef}'s {WORK} for the rest of the day.</CC_R14_HandedWork>
+
+  <!-- ===================== Drink for the feast ===================== -->
+  <CC_R14_NoSilver>The stores don't hold the {PRICE} silver it would cost.</CC_R14_NoSilver>
+  <CC_R14_DrinkBought>{PEOPLE} will send someone with {N} {DRINK}, and take {PRICE} silver for it.</CC_R14_DrinkBought>
+  <CC_R14_NoSoftDrink>None of the colony's benches makes a drink like tea or juice.</CC_R14_NoSoftDrink>
+  <CC_R14_Impact_SoftDrink>{N} {DRINK} ordered at the {BENCH}, first in line</CC_R14_Impact_SoftDrink>
+  <CC_R14_Impact_SoftDrinkBrief>{DRINK} made for the feast</CC_R14_Impact_SoftDrinkBrief>
+  <CC_R14_SoftDrinkOrdered>{N} {DRINK} are ordered at the {BENCH} for the feast.</CC_R14_SoftDrinkOrdered>
+
+  <!-- ===================== A drink every night ===================== -->
+  <CC_R14_NoDrinkPolicy>Their drug policy already allows no drink for pleasure.</CC_R14_NoDrinkPolicy>
+  <CC_R14_Impact_Policy>{A} gets a drug policy that allows no drink for pleasure; what is on a schedule stays</CC_R14_Impact_Policy>
+  <CC_R14_Impact_PolicyBrief>no drink for pleasure</CC_R14_Impact_PolicyBrief>
+  <CC_R14_PolicyLabel>No drink for pleasure ({A})</CC_R14_PolicyLabel>
+  <CC_R14_PolicySet>{A_nameDef} now follows the drug policy "{POLICY}", which allows no drink for pleasure.</CC_R14_PolicySet>
+
+  <!-- ===================== Sent to the neighbours ===================== -->
+  <CC_R14_HuntGround>the land beside the colony</CC_R14_HuntGround>
+  <CC_R14_AwayThere_harvest>{PAWN_nameDef} has reached {PLACE} and is helping {FACTION} bring in their harvest.</CC_R14_AwayThere_harvest>
+  <CC_R14_AwayThere_hunt>{PAWN_nameDef} has joined {FACTION}'s hunters on {PLACE}.</CC_R14_AwayThere_hunt>
+  <CC_R14_AwayHome_harvest>{PAWN_nameDef} is home from the harvest at {PLACE}, with {N} {WHAT} from {FACTION} for the colony's stores.</CC_R14_AwayHome_harvest>
+  <CC_R14_AwayHome_hunt>{PAWN_nameDef} is home from the hunt with {FACTION}, with {N} {WHAT} as the colony's share.</CC_R14_AwayHome_hunt>
+  <CC_R14_AwayHomeEarly>{PAWN_nameDef} is home from {PLACE} before the work there was done, with nothing to show for it.</CC_R14_AwayHomeEarly>
+
+  <!-- ===================== Seed lent ===================== -->
+  <CC_R14_NoCouriers>Goods don't come and go on the map in this game, so nobody would bring a loan back.</CC_R14_NoCouriers>
+  <CC_R14_NoFoodToLend>The stores no longer hold enough of it to lend.</CC_R14_NoFoodToLend>
+  <CC_R14_Impact_LoanBack>{N} {WHAT} brought back by {PEOPLE}'s people in about {DAYS} days</CC_R14_Impact_LoanBack>
+  <CC_R14_Impact_LoanBackBrief>a third more back later</CC_R14_Impact_LoanBackBrief>
+  <CC_R14_LoanBackTitle>{FACTION} repay the loan</CC_R14_LoanBackTitle>
+  <CC_R14_LoanBackText>{FACTION}'s crop is in, and their people have brought back the seed the colony lent them: {N} {WHAT}, a third more than the {LENT} they borrowed. They set it down by the gate.</CC_R14_LoanBackText>
+  <CC_R14_Lent>{LENT} {WHAT} go to {PEOPLE} as a loan of seed.</CC_R14_Lent>
+
+  <!-- ===================== The neighbours' woodcutters ===================== -->
+  <CC_R14_FellingWrong>Someone at home holds the felling of trees wrong.</CC_R14_FellingWrong>
+  <CC_R14_FewLogs>The woodpile holds fewer than {N} logs.</CC_R14_FewLogs>
+  <CC_R14_LogsSold>{N} logs go to {PEOPLE}, who pay {PRICE} silver for them.</CC_R14_LogsSold>
+
+</LanguageData>

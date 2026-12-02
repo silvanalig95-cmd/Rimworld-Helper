@@ -30,6 +30,8 @@
         <group>Challenge</group>
         <answerDays>0.6</answerDays>
         <minColonists>3</minColonists>
+        <!-- Shares its wait with the hangover on a working morning (Rimfolk_Evt_R14_Hangover). -->
+        <cooldownGroup>drink_day</cooldownGroup>
         <second>
           <adult>true</adult>
           <bestAt>Social</bestAt>

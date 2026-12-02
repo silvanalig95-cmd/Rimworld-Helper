@@ -560,6 +560,18 @@ PLAY = {
     "DilemmaEffect_R13LWear": "clothes made at the bench",
     "DilemmaEffect_R13LBuyWood": "goods carried to the gate by their people",
     "DilemmaEffect_R13LDoor": "a door marked",
+    # Content round 14, faith, drink and the neighbours (docs/content-round-14-faith-drink-neighbours.md).
+    "DilemmaEffect_R14RitePlace": "a place for the rites marked",
+    "DilemmaEffect_R14PrayerHour": "an hour of the timetables set free",
+    "DilemmaEffect_R14Prayers": "gathering",
+    "DilemmaEffect_R14NameRole": "a role of the faith given",
+    "DilemmaEffect_R14HandWork": "work handed over",
+    "DilemmaEffect_R14BuyDrink": "goods carried to the gate by their people",
+    "DilemmaEffect_R14SoftDrink": "a drink made at the bench",
+    "DilemmaEffect_R14Away": "set out on the road",
+    "DilemmaEffect_R14Loan": "goods carried out to the visitor",
+    "DilemmaEffect_R14Fell": "trees felled",
+    "DilemmaEffect_R14SellLogs": "goods carried out to the visitor",
 }
 
 # Words that say people do something together, or go somewhere on the map. Deliberately wide: the list is read by hand.

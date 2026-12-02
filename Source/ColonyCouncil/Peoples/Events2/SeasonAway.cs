@@ -59,7 +59,9 @@ namespace ColonyCouncil
             // A world event's answer that sends a colonist to a far town (World/FarErrands.cs).
             [FarErrandMath.Key] = new FarErrandAway(),
             // A vowed pilgrimage to a holy place of the vower's god in the region (Gods/Among/VowPilgrimage.cs).
-            [VowPilgrimage.AwayKey] = new VowPilgrimAway()
+            [VowPilgrimage.AwayKey] = new VowPilgrimAway(),
+            // Content round 14's (Happenings/Round14Events.cs): hands for the neighbours' harvest, a shared hunt beside the colony.
+            [R14Away.AwayKey] = new R14Away()
         };
 
         private static int Now => Find.TickManager.TicksGame;
