@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Defence, trade, couriers and journeys, reviewed
+
+*2 December 2026, version 0.357.0*
+
+- The defence survey now treats the doors of old ruins as open, since raiders open a door that belongs to nobody, so the ways in, the narrow places and the advice no longer count a ruin's doors as part of the colony's wall.
+- The question at the gate when not everyone is ready for a journey can no longer be put away and forgotten; if it is gone, the colony is asked again, so the travellers are never left waiting there.
+- Porters who paid by the gate and then found the goods gone from the stores take back the share of their payment for what was missing.
+- Relief, a shared work's part, a market stall's fee or a granted request that the porters could not find in the stores now comes to nothing instead of counting as sent.
+- A journey planned to a town that is no longer there is pointed out a day before setting off.
+- With Quiet Wonders, a little dust shows where porters set their load down by the mailbag, and lights rise when a journey's party is seen off at the gate.
+
 ## Saints, old powers and beasts, reviewed
 
 *2 December 2026, version 0.356.0*

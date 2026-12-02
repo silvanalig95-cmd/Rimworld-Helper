@@ -1031,6 +1031,25 @@ most sense." So, in this order, three builds at a time:
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
   and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT), a review of the offices, social life and
   character (RSO). Each is merged and released on its own.
+- **Done (2 December 2026, 0.357.0; round 10): a review of the defence, trade, couriers and journeys**, in a worktree,
+  merged; `docs/review-defence-trade-journeys.md`, `Tools/defence_trade_journeys_audit.py` (15 problems before, none
+  after). Fixed: the defence survey counted every door as the colony's shut door (the save has 28 ruin doors round the
+  colony's 15, bending raider routes and closing gaps in the advice); now only the colony's doors are doors
+  (`DefenseMath.DoorKind`, `DefenseSurvey.KindAt`), another people's door an obstacle, a nobody's door on an owned
+  building its owner's (`DoorOwnerBeneath`, for multi-cell doors), a line's gap closed only by a non-ruin door
+  (`DefenseLines.FromChoke`, `DefenseLineFacts.Span`). The journey's "not everyone is ready" letter can't be dismissed
+  while waiting, and is asked again at most hourly if gone (`JourneyMath.AskAgain`). Porters paid by the gate for goods
+  then gone from the stores take back that share (`CourierTrip.payDef`/`payCount` saved, `CourierMath.PayBack`,
+  `CC_Courier_PaidBack`); relief, a joint work's share, a stall's fee or a granted request found missing ends short
+  (`DealingMath.Sent`, `CC_Deal_ShortPart`; ended trips kept two hours, `CourierMath.LetGo`); a lost porter's mount slot
+  goes with them after a load (`CourierMath.DropLost`); a journey to a town gone is told a day ahead
+  (`CC_Journey_DestGone`). Quiet Wonders: dust where porters set a load down (`Couriers/QWCouriers.cs`), memory lights
+  at a journey's seeing-off and a founding party's leaving. Left: a supply season's +1 goodwill given when the porters
+  are sent for; a dealing whose porters the colony hurt still counts as sent. Not tried in the game: the survey on the
+  ruined town, a sale whose goods are sold before the porters come, a dealing found short, the journey letter
+  dismissed, a journey to a town gone, the effects, a Doors Expanded door. A mod (subscribed, not enabled): Medieval
+  Walls (https://steamcommunity.com/sharedfiles/filedetails/?id=2883913520), 1.2 to 1.6, not marked for 1.7. Tests:
+  ReviewDefenceTradeJourneysTests.
 - **Done (2 December 2026, 0.356.0; round 10): a review of the saints, the old powers and the beasts**, in a worktree,
   merged; `docs/review-saints-powers-beasts.md`, `Tools/saints_powers_beasts_audit.py`. Fixed: the stampede's blow (the
   game's raw blunt 6 to 16, head and neck possible) is `Harm.Injure`, a bruise on an arm, a leg or the torso, noted
