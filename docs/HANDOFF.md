@@ -1038,7 +1038,7 @@ most sense." So, in this order, three builds at a time:
   hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB), a review of the
   weather (RWE), a review of the calendar and the faith (RCF), content round 11's council
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
-  (R11W); a review of the portraits in the game (RPT). Each is merged and released on its own.
+  (R11W), and its people with rewards in the game rather than moods (R11P). Each is merged and released on its own.
 - **Done (2 December 2026, 0.373.0; round 10): a review of the portraits in the game**, in a worktree, merged;
   `docs/review-portraits-game.md`; `docs/portrait-art/GUIDE.md` and `STUDIO-HANDOVER.md`'s changes list updated. No file
   format changed. Fixed: on the starting pawns' page pins by name were never read (the colony's lists are empty before
