@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Content round 10's quests at home and storylines (Source/ColonyCouncil/Missions/R10QQuests.cs, Workers_MissionR10Q.cs,
+       Workers_MissionR10Q2.cs; Storylines/StorylineMaster.cs, StorylineDeserter.cs). -->
+
+  <!-- ===================== An old fighter's weapon mended ===================== -->
+  <CC_R10Q_Mend_Report>mending {OWNER}'s {THING}.</CC_R10Q_Mend_Report>
+  <CC_R10Q_Mend_Status0>{NAME} is bringing the {THING} to the colony's gate.</CC_R10Q_Mend_Status0>
+  <CC_R10Q_Mend_Status1>Mended so far: {DONE}%.</CC_R10Q_Mend_Status1>
+  <CC_R10Q_Mend_Bench>The colony's crafters mend it at the {BENCH} as part of their smithing work.</CC_R10Q_Mend_Bench>
+  <CC_R10Q_Mend_NoBench>The colony has no bench that makes weapons it can work at now (a smithy, a forge or a machining table, fuelled or powered).</CC_R10Q_Mend_NoBench>
+  <CC_R10Q_Mend_Status2>{FACTION}'s people are coming for it.</CC_R10Q_Mend_Status2>
+
+  <!-- ===================== A shelter on their road ===================== -->
+  <CC_R10Q_Shelter_Word_tribal>a lean-to</CC_R10Q_Shelter_Word_tribal>
+  <CC_R10Q_Shelter_Word_medieval>a wayhouse</CC_R10Q_Shelter_Word_medieval>
+  <CC_R10Q_Shelter_Word_industrial>a roadside hut</CC_R10Q_Shelter_Word_industrial>
+  <CC_R10Q_Shelter_Word_spacer>a waystation</CC_R10Q_Shelter_Word_spacer>
+  <CC_R10Q_Shelter_Word_empire>a waystation</CC_R10Q_Shelter_Word_empire>
+  <CC_R10Q_Shelter_Status0>Build it inside the marked ground: walls and a roof over all of it, {CELLS} cells or more inside, a door, and a bed, a bedroll or a sleeping spot.</CC_R10Q_Shelter_Status0>
+  <CC_R10Q_Shelter_Status1>{NAME} is coming to look the shelter over.</CC_R10Q_Shelter_Status1>
+  <CC_R10Q_Shelter_Gone>The shelter by the road is no longer whole, so {NAME} went home without paying. Put it right before the days are up.</CC_R10Q_Shelter_Gone>
+
+  <!-- ===================== A seam in the rock ===================== -->
+  <CC_R10Q_Seam_Status0>{NAME} is coming to show where the seam is.</CC_R10Q_Seam_Status0>
+  <CC_R10Q_Seam_Status1>Still in the rock: {LEFT} of the seam's {ALL} cells.</CC_R10Q_Seam_Status1>
+
+  <!-- ===================== A dish their old one remembers ===================== -->
+  <CC_R10Q_Dish_Report>cooking {THING} for {OWNER}.</CC_R10Q_Dish_Report>
+  <CC_R10Q_Dish_Status0>Cooked so far: {DONE}%.</CC_R10Q_Dish_Status0>
+  <CC_R10Q_Dish_NoStove>The colony has no stove it can cook at now.</CC_R10Q_Dish_NoStove>
+  <CC_R10Q_Dish_NoFood>The stockpiles hold less than the {COUNT} raw food it takes.</CC_R10Q_Dish_NoFood>
+  <CC_R10Q_Dish_Status1>The dish is set aside, and {NAME} is coming to eat it.</CC_R10Q_Dish_Status1>
+  <CC_R10Q_Dish_Status2>{NAME} is at the colony for the dish.</CC_R10Q_Dish_Status2>
+
+  <!-- ===================== The firebreak and the road under snow ===================== -->
+  <CC_R10Q_Firebreak_Status>Still to cut: {LEFT} of {ALL} patches.</CC_R10Q_Firebreak_Status>
+  <CC_R10Q_Snow_Status>Still under snow: {LEFT} of the road's {ALL} cells.</CC_R10Q_Snow_Status>
+
+  <!-- ===================== The master's last work ===================== -->
+  <CC_R10Q_Master_Block_tribal>wood</CC_R10Q_Master_Block_tribal>
+  <CC_R10Q_Master_Block_medieval>stone</CC_R10Q_Master_Block_medieval>
+  <CC_R10Q_Master_Block_industrial>steel</CC_R10Q_Master_Block_industrial>
+  <CC_R10Q_Master_Block_spacer>steel</CC_R10Q_Master_Block_spacer>
+  <CC_R10Q_Master_Block_empire>stone</CC_R10Q_Master_Block_empire>
+  <CC_R10Q_Master_CarveReport>carving at the {BENCH}.</CC_R10Q_Master_CarveReport>
+  <CC_R10Q_Master_WatchReport>working beside {MASTER}.</CC_R10Q_Master_WatchReport>
+  <CC_R10Q_Master_Coming>{NAME} will come within {DAYS}.</CC_R10Q_Master_Coming>
+  <CC_R10Q_Master_Watched>The colony's carvers have worked beside the master for {HOURS} hours ({TAUGHT} or more to learn a good deal).</CC_R10Q_Master_Watched>
+  <CC_R10Q_Master_ImpactKeep>The master's piece stays at the colony.</CC_R10Q_Master_ImpactKeep>
+  <CC_R10Q_Master_ImpactKeepBrief>the piece kept</CC_R10Q_Master_ImpactKeepBrief>
+  <CC_R10Q_Master_ImpactSend>The master's people come and carry the piece to their hall.</CC_R10Q_Master_ImpactSend>
+  <CC_R10Q_Master_ImpactSendBrief>the piece sent to their hall</CC_R10Q_Master_ImpactSendBrief>
+  <CC_R10Q_Master_TestStatus>No piece of {NAME}'s good enough yet: a work of art with {NAME}'s name on it, good or better, packed up and not forbidden.</CC_R10Q_Master_TestStatus>
+  <CC_R10Q_Master_TestCollect>{FACTION}'s people are coming for the piece.</CC_R10Q_Master_TestCollect>
+  <CC_R10Q_Master_LegacyComing>{NAME} will come within {DAYS}.</CC_R10Q_Master_LegacyComing>
+
+  <!-- ===================== The deserter ===================== -->
+  <CC_R10Q_Deserter_Force_tribal>war band</CC_R10Q_Deserter_Force_tribal>
+  <CC_R10Q_Deserter_Force_medieval>lord's host</CC_R10Q_Deserter_Force_medieval>
+  <CC_R10Q_Deserter_Force_industrial>regiment</CC_R10Q_Deserter_Force_industrial>
+  <CC_R10Q_Deserter_Force_spacer>guard</CC_R10Q_Deserter_Force_spacer>
+  <CC_R10Q_Deserter_Force_empire>legion</CC_R10Q_Deserter_Force_empire>
+  <CC_R10Q_Deserter_Coming>{NAME} will come within {DAYS}.</CC_R10Q_Deserter_Coming>
+  <CC_R10Q_Deserter_AtGate>{RIVAL} and the searchers are waiting at the gate for the colony's answer.</CC_R10Q_Deserter_AtGate>
+  <CC_R10Q_Deserter_Looking>{RIVAL} and the searchers are looking round the colony.</CC_R10Q_Deserter_Looking>
+  <CC_R10Q_Deserter_Talking>{PAWN} is to go and speak with {RIVAL} at the gate.</CC_R10Q_Deserter_Talking>
+  <CC_R10Q_Deserter_ImpactHand>{NAME} goes home with the searchers.</CC_R10Q_Deserter_ImpactHand>
+  <CC_R10Q_Deserter_ImpactHandBrief>handed over</CC_R10Q_Deserter_ImpactHandBrief>
+  <CC_R10Q_Deserter_ImpactHide>The searchers look round the colony for a few hours, and about {CHANCE}% of the time they find the deserter all the same.</CC_R10Q_Deserter_ImpactHide>
+  <CC_R10Q_Deserter_ImpactHideBrief>the searchers look round</CC_R10Q_Deserter_ImpactHideBrief>
+  <CC_R10Q_Deserter_ImpactSpeak>{PAWN} goes to the gate to ask for a pardon, and about {CHANCE}% of the time the officer grants it.</CC_R10Q_Deserter_ImpactSpeak>
+  <CC_R10Q_Deserter_ImpactSpeakBrief>a pardon asked</CC_R10Q_Deserter_ImpactSpeakBrief>
+  <CC_R10Q_Deserter_FineStatus>Silver in the stockpiles: {HAVE} of {COUNT}.</CC_R10Q_Deserter_FineStatus>
+  <CC_R10Q_Deserter_OathStatus>{NAME} will come to the gate within {DAYS}.</CC_R10Q_Deserter_OathStatus>
+
+</LanguageData>

@@ -335,6 +335,7 @@
     <Compile Include="../../Source/ColonyCouncil/Missions/HomeQuestsMath.cs" Link="HomeQuestsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Missions/HomeQuests2Math.cs" Link="HomeQuests2Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/Missions/HomeQuests3Math.cs" Link="HomeQuests3Math.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Missions/R10QMath.cs" Link="R10QMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Social/TogetherFourMath.cs" Link="TogetherFourMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Integrations/PokeWorldSoundsMath.cs" Link="PokeWorldSoundsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Integrations/PokeWorldShelvesMath.cs" Link="PokeWorldShelvesMath.cs" />

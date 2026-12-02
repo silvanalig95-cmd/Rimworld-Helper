@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 10's quests at home (Source/ColonyCouncil/Missions/Workers_MissionR10Q.cs, Workers_MissionR10Q2.cs): said
+    over a head, one plain sentence each. Lines tagged [fine] or [plain] come for how the dish was cooked; untagged lines come
+    for any.
+  -->
+
+  <!-- The old fighter, leaving the weapon at the gate. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R10Q_MendLeave</defName>
+    <lines>
+      <plain>
+        <li>Take good care of it, it has seen a lot.</li>
+        <li>It has kept me alive more than once, so be gentle with it.</li>
+        <li>I will send someone for it when it is done.</li>
+        <li>The grip was always the weak part, you will see.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- The colony's crafter, when the weapon is whole again. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R10Q_MendDone</defName>
+    <lines>
+      <plain>
+        <li>That should hold for another twenty years.</li>
+        <li>Good as new, or close enough.</li>
+        <li>Whoever made this knew their work, it was a pleasure to mend.</li>
+        <li>Done, and it balances better than it did.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- Their surveyor, having walked through the shelter by the road. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R10Q_ShelterLooked</defName>
+    <lines>
+      <plain>
+        <li>This will keep the weather off our people.</li>
+        <li>Dry, closed in, and somewhere to lie down, that will do.</li>
+        <li>Our people will be glad to see this on a wet night.</li>
+        <li>Good work, and quicker than I expected.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- The prospector, tapping the rock where the seam is. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R10Q_SeamTap</defName>
+    <lines>
+      <plain>
+        <li>Listen to how it rings here, that is the seam.</li>
+        <li>Give me an hour and I will show you where to dig.</li>
+        <li>The colour of this dust tells me we are close.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- The prospector, once the seam shows. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R10Q_SeamFound</defName>
+    <lines>
+      <plain>
+        <li>There it is, right where I said.</li>
+        <li>Dig it out, and do not forget our share.</li>
+        <li>That is a good seam, so look after it.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- The colony's cook, when the dish is made. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R10Q_DishCooked</defName>
+    <lines>
+      <plain>
+        <li>I hope this is how they remember it.</li>
+        <li>I followed their recipe as closely as I could.</li>
+        <li>It smells right, at least.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- The old one, having eaten the dish. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_R10Q_DishEaten</defName>
+    <lines>
+      <plain>
+        <li>[fine] That is exactly how it tasted when I was young.</li>
+        <li>[fine] I had not tasted that in fifty years, thank you.</li>
+        <li>[plain] Not quite as I remember it, but close, and thank you.</li>
+        <li>[plain] It is a little different, but it brought back a good deal.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

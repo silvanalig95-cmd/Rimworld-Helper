@@ -474,9 +474,10 @@ def walk(code, flt=None):
                     c = cls_of(li)
                     if c == "HappeningExtension":
                         ext = li
-                    elif c in ("StoryText", "MissionText"):
+                    elif c in ("StoryText", "MissionText", "StorylinePart", "StorylineCard"):
                         other = True
-                # The storylines' cards are the quests' frame: their answers act through the storyline's next part.
+                # The storylines' cards are the quests' frame: their answers act through the storyline's next part (by their
+                # extension wherever their file is, content round 10's in Rimfolk_Round10_Storylines.xml among them).
                 if ext is None or other or os.path.basename(path).startswith("Rimfolk_Storyline_"):
                     continue
                 worker = text_of(d.find("workerClass")).split(".")[-1]
