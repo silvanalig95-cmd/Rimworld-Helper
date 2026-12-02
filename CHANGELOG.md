@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Good moods back in balance
+
+*2 December 2026, version 0.370.0*
+
+- Rimfolk's own good moods now count in full together up to 8 points. Past that, three fifths of the rest no longer lift a colonist, most of it off the lasting ones, so a well-run colony's good moods from Rimfolk no longer pile far past the game's own.
+- The game's own good moods count for a little more again, so the colony's whole mood stays where it was.
+- Small letdowns now wear on the heart by at most 1 a day instead of 1.5, so a neglected colonist needs a day to themselves less often.
+- The good times tooltip on the Mood tab, the setting's tooltip and the Almanac page on good things growing ordinary explain how Rimfolk's own good moods count together.
+
 ## The hooks into the game, reviewed
 
 *2 December 2026, version 0.369.0*

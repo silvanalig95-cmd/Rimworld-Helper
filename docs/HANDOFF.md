@@ -1037,6 +1037,23 @@ most sense." So, in this order, three builds at a time:
   a review of the storyteller layer and its pace (RST), a review of content rounds 8 to 10 (RR8), a review of the
   hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB), a review of the
   weather (RWE), a review of the calendar and the faith (RCF). Each is merged and released on its own.
+- **Done (2 December 2026, 0.370.0; round 10): the moods brought back to their balance targets**, in a worktree,
+  merged; `docs/balance-report.md` regenerated (6 colonists, 12 in brackets): well run +7.6 (+6.8) to +5.0 (+4.8),
+  average +3.0 to +2.0, neglectful -7.6 to -7.6 (-6.6), P99 well run +19.7 to +15.5, time with +12 or more 36% to 8%,
+  whole mood 69/64/38% to 68/64/38%, time under the minor line (neglectful) 37% to 35%, the neglected day off 1.03 to
+  0.84. No def's mood value changed. A line for Rimfolk's own good moods together (`GoodLifeMath.OwnLine` 8, `OwnShare`
+  0.6: past 8, three fifths of the rest no longer lift; off Rimfolk's own only, the lasting ones first, before the main
+  "grow ordinary" rule, so the room goes back to the game's own; eases in hard times; a life goal reached stays out;
+  `OwnTakeBack`, `TakeBacks`, `SpreadBoth`, `GoodLife.Refresh`, `Positives`, `Why`; `GoodLife.IsRimfolk`). Small
+  letdowns on the heart at most 1 a day (`HeartMath.SourceCap(StrainSource.Letdowns)`, was 1.5). The simulator plays
+  both levers, leaves a life goal out of the main rule (`ThoughtInfo.milestone`), its report has new before/after rows;
+  `Tools/Balance/before.json` now holds this review's starting code (undo: `git checkout ffd48c2b --
+  Tools/Balance/before.json`). The report generator keeps the illness budget's hand-written tables when it writes again
+  (`Report.KeepIllnessTables`; the tables had been lost in ffd48c2b and were restored from d6426326). Words:
+  `CC_GoodLife_Own`, the good times and setting tooltips, a section in the Almanac's "good things grow ordinary", the
+  letdowns cap on two pages ("1.5 until December 2026"). Not tried in the game: the tooltip next to the old one, the
+  "counts as X of Y" lines for a well-run colonist's good side and trust, `Refresh`'s two spreads, the letdowns' pace in
+  a neglected save. Tests: MoodBalanceTests (fails if a later round pushes the report out of the targets).
 - **Done (2 December 2026, 0.369.0; round 10): a review of the hooks into the game and the clock**, in a worktree,
   merged; `docs/review-hooks-scheduler.md` (514 hook classes in 210 files: 304 postfix, 113 prefix, 64 prefix and
   postfix, 22 prefix and finalizer, 5 with all three, 5 transpilers, 1 postfix and transpiler; 454 gated by the deep
