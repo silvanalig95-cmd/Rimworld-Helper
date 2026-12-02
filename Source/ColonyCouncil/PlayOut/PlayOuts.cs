@@ -428,6 +428,18 @@ namespace ColonyCouncil
         public bool toast;
         public string toastLine;
 
+        /// <summary>
+        /// A lesson given where its student from outside stands (<see cref="mode"/>): the teacher is the one who goes
+        /// (<see cref="visitor"/>) and the student the one visited (RAEMath.TeachWhereTheyAre).
+        /// </summary>
+        public const string Teach = "teach";
+
+        /// <summary>Who learns at a lesson: the one who goes to work at the teacher's side, or the student taught where they are.</summary>
+        public Pawn Learner => kind == PlayKind.Lesson && mode == Teach ? other : visitor;
+
+        /// <summary>Who teaches at a lesson.</summary>
+        public Pawn Teacher => kind == PlayKind.Lesson && mode == Teach ? visitor : other;
+
         public bool IsGathering => kind == PlayKind.Gathering || kind == PlayKind.Feast || kind == PlayKind.Bonfire || kind == PlayKind.Toast;
 
         /// <summary>A work party, a walk together, a vigil, a search, an errand or a hunt: people on jobs of their own, never in a lord.</summary>

@@ -247,7 +247,8 @@ namespace ColonyCouncil
         private WorkTypeDef Work => DefDatabase<WorkTypeDef>.GetNamedSilentFail(work);
 
         private bool Can(DilemmaContext ctx) =>
-            Work is WorkTypeDef w && ctx?.a?.workSettings != null && ctx.b?.workSettings != null && ctx.a != ctx.b && ctx.a.workSettings.GetPriority(w) > 0 && !ctx.b.WorkTypeIsDisabled(w);
+            Work is WorkTypeDef w && ctx?.a?.workSettings != null && ctx.b?.workSettings != null && ctx.a != ctx.b && ctx.a.workSettings.GetPriority(w) > 0 && !ctx.b.WorkTypeIsDisabled(w)
+            && AnswerShifts.CanTake(ctx.b, ctx.map);
 
         public override void Describe(DilemmaContext ctx, ImpactSheet sheet)
         {

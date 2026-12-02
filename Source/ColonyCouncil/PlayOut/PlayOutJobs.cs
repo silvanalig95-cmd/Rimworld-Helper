@@ -31,7 +31,8 @@ namespace ColonyCouncil
             var play = Play;
             var other = OtherPawn;
             if (other != null)
-                return (play?.kind == PlayKind.Lesson ? "CC_Play_Report_Lesson" : "CC_Play_Report_Visit").Translate(other.Named("OTHER")).Resolve();
+                return (play?.kind == PlayKind.Lesson ? play.mode == PlayOut.Teach ? "CC_Play_Report_Teach" : "CC_Play_Report_Lesson" : "CC_Play_Report_Visit")
+                    .Translate(other.Named("OTHER")).Resolve();
             switch (play?.to)
             {
                 case PlaySpot.Grave: return "CC_Play_Report_Grave".Translate();
@@ -149,7 +150,8 @@ namespace ColonyCouncil
                 Talk(play);
                 if (play?.kind == PlayKind.Lesson && play.skill != null && play.xpPerHour > 0f)
                 {
-                    var rec = pawn.skills?.GetSkill(play.skill);
+                    // The student learns: the one at the teacher's side, or the one from outside taught where they are.
+                    var rec = (play.Learner ?? pawn).skills?.GetSkill(play.skill);
                     if (rec != null && !rec.TotallyDisabled) rec.Learn(play.xpPerHour / PlayOutMath.TicksPerHour * delta);
                 }
             }

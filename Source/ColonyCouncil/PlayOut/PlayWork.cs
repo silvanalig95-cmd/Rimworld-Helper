@@ -339,7 +339,9 @@ namespace ColonyCouncil
 
         /// <summary>
         /// No logs lying about: a tree near the colony (ordinary timber, nothing sown, marked or in a zone: OnMapThings'
-        /// Fellable) is marked for cutting, the nearest first, two for each of the party at most, and they fell it.
+        /// Fellable) is marked for cutting, the nearest first, two for each of the party at most, and they fell it. Never
+        /// while anyone at home holds felling wrong, as the felling of an answer holds back (R14Events.FellingWrong): the
+        /// party then carries in what lies about, and the trees the player marked, and no more.
         /// </summary>
         private static Job FellForPile(PlayOut p, Pawn x, IntVec3 center, out Thing target)
         {
@@ -347,6 +349,7 @@ namespace ColonyCouncil
             var map = p.map;
             if (Beliefs.Forbids(x, Belief.NoTreeCutting) || Beliefs.Forbids(x, Belief.Indoors) || x.WorkTypeIsDisabled(WorkTypeDefOf.PlantCutting)) return null;
             if (p.marked >= Math.Max(2, p.hands.Count * 2)) return null;
+            if (R14Events.FellingWrong(map)) return null;
             var tree = GenRadial.RadialDistinctThingsAround(center, map, WoodReach, true).OfType<Plant>()
                 .Where(t => DilemmaEffect_Felled.Fellable(t, map) && !t.IsForbidden(x) && x.CanReserveAndReach(t, PathEndMode.Touch, Danger.Some))
                 .OrderBy(t => t.Position.DistanceToSquared(center)).FirstOrDefault();
@@ -404,7 +407,9 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Once, when the party first looks for roof work: the gaps in the roofs of the colony's rooms (on its home ground,
-        /// not where the colony wants no roof) are marked for the game's own roof building.
+        /// not where the colony wants no roof) are marked for the game's own roof building. Only a gap: a room the game
+        /// still counts as indoors (RAEMath.RoofGap), never a walled yard, garden or pen left open, and never over a field
+        /// or a grower, whose light comes through it.
         /// </summary>
         private static void MarkRoofs(PlayOut p)
         {
@@ -417,9 +422,11 @@ namespace ColonyCouncil
                 foreach (var room in map.regionGrid.AllRooms.ToList())
                 {
                     if (room == null || room.Dereferenced || room.TouchesMapEdge || room.IsDoorway || room.CellCount > 600 || room.OpenRoofCount == 0) continue;
+                    if (!RAEMath.RoofGap(room.CellCount, room.OpenRoofCount)) continue;
                     foreach (var c in room.Cells)
                     {
                         if (c.Roofed(map) || !map.areaManager.Home[c] || map.areaManager.NoRoof[c] || c.Fogged(map)) continue;
+                        if (c.GetZone(map) is Zone_Growing || c.GetEdifice(map) is Building_PlantGrower) continue;
                         map.areaManager.BuildRoof[c] = true;
                         if (++n >= 200) return;
                     }

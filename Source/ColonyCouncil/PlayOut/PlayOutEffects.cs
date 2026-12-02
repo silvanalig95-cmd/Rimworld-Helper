@@ -219,8 +219,9 @@ namespace ColonyCouncil
         protected override void Costs(DilemmaContext ctx, ImpactSheet sheet, List<Pawn> who)
         {
             // Everyone who comes is sent to eat a cooked meal from the stores; raw food the answer spends is cooked for it first.
-            var cat = DefDatabase<ThingCategoryDef>.GetNamedSilentFail("FoodMeals");
-            int meals = cat == null ? 0 : ctx.map.resourceCounter.GetCountIn(cat);
+            // The meals counted as the feast counts them when it starts (servings by nutrition, only what it serves): the stores'
+            // count of their meals category took every pemmican as a meal, and nutrient paste and baby food, which it never serves.
+            int meals = PlaySpots.CountMeals(ctx.map);
             sheet.Add(ImpactKind.Goods, -1, "CC_Impact_FeastMeals".Translate(who.Count, meals).Resolve(), "CC_Impact_FeastMealsBrief".Translate(who.Count).Resolve(), "feastmeals");
         }
 
