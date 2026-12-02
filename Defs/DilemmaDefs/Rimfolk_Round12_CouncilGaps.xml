@@ -1,0 +1,662 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The content round 12's council questions for the gaps (docs/content-round-12-gaps.md, R12G-C1 to R12G-C10;
+       Source/ColonyCouncil/Dilemmas/DilemmaWorkers_Round12Gaps.cs): ten, each a trade-off the game keeps rather than a mood, on
+       what the second review of the council's questions found it asked least about: the neighbours, drink, prisoners and
+       children, and winter, with lines for the lands it had fewest for (the forest, the grassland, the hills and the river) and
+       for Geological Landforms' lands in the player's list (the lake, the oasis, the valley, the canyon, the island, the caves,
+       the cliffs, the crater). Every opening has the tribal, medieval, industrial and spacer forms and one for any colony.
+       Council questions, so the flavour style; each answer plays out on the map. -->
+
+  <!-- ===================== R12G-C1. An extra mouth for the winter ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_WinterMouth</defName>
+    <label>a prisoner through a lean winter</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GWinterMouth</workerClass>
+    <weight>1</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <seasons>
+      <li>Winter</li>
+      <li>PermanentWinter</li>
+    </seasons>
+    <texts>
+      <li>The stores will feed everyone for about {COUNT} days, and the winter is far from over. {B_nameDef}, who does the cooking, has started counting the bowls, and one of them goes to {X_nameDef} in the cell. {B_nameDef} says the colony should let the prisoner go while {X_pronoun} can still walk home. {A_nameDef}, who keeps the cell, says a winter of evenings at the bars might win {X_objective} over.</li>
+      <li>[land:hills] Snow has closed the hill paths, and what is in the cellar will last about {COUNT} days. {B_nameDef} says {X_nameDef} should be walked down to the low road and let go before the last way through is shut. {A_nameDef} says the prisoner would be better kept, and talked round over the winter.</li>
+      <li>[land:valley] The valley is white from one side to the other, and the stores are good for about {COUNT} days. {B_nameDef} would let {X_nameDef} go down the valley toward {X_possessive} own people. {A_nameDef} would keep {X_objective}, and use the long evenings to bring {X_objective} round.</li>
+      <li>[land:boreal] Snow lies deep among the pines and the stores will see the colony through about {COUNT} days. {B_nameDef} counts the prisoner's bowl with the rest and does not like the sum. {A_nameDef} says {X_nameDef} is the best hope the colony has of another pair of hands by spring.</li>
+      <li>[land:tundra] The cold out here does not let go, and the stores hold about {COUNT} days of food. {B_nameDef} says the colony cannot feed a stranger through it. {A_nameDef} says sending {X_nameDef} out onto the ice now would be the end of {X_objective}, and asks to keep {X_objective} and win {X_objective} over.</li>
+      <li>[tribal] The cold moon is long and the meat in the pit runs low, about {COUNT} days of it. {B_nameDef} says the captive eats from the same pot as everyone and should be sent back to {X_possessive} own people. {A_nameDef} says a captive who eats from the camp's pot all winter may sit at its fire by spring.</li>
+      <li>[medieval] {B_nameDef} has reckoned the winter stores and finds them thin: {COUNT} days, or near it. The prisoner in the cell eats as much as any of the colony. {B_nameDef} would set {X_nameDef} free to find {X_possessive} own way home. {A_nameDef}, who keeps the keys, asks leave to spend the winter evenings winning {X_objective} to the colony.</li>
+      <li>[industrial] The ration count says {COUNT} days of food at the present rate, the prisoner included. {B_nameDef} wants {X_nameDef} released while the roads are still passable. {A_nameDef} thinks a few more weeks of work would bring {X_objective} in, and says a pair of hands by spring is worth a winter of meals.</li>
+      <li>[spacer] The colony's stores come to {COUNT} days of food with the prisoner fed. {B_nameDef} wants {X_nameDef} released now. {A_nameDef} has been talking with {X_objective} most days, and would rather use the winter to bring {X_objective} round.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Let {X_objective} go before the snow deepens</label>
+        <outcome>{X_nameDef} was let out of the cell and set off toward {X_possessive} own people, and there is one bowl fewer at every meal.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R11CRelease" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_WardenUndone</thought></li>
+        </effects>
+        <ways><mercy>1</mercy></ways>
+      </li>
+      <li>
+        <label>{A_nameDef} wins {X_objective} over through the winter</label>
+        <outcome>{A_nameDef} spends the winter evenings at the cell, talking with {X_nameDef}, and the warden's orders are to bring {X_objective} into the colony.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Resistance"><resistance>-6</resistance></li>
+          <li Class="ColonyCouncil.DilemmaEffect_PrisonerOrder"><mode>AttemptRecruit</mode></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>an evening at the cell</label><to>Stranger</to><hours>17~21</hours><duration>1~1.5</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>250</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR12G_BowlsCounted</thought></li>
+        </effects>
+        <ways><openness>1</openness></ways>
+      </li>
+      <li>
+        <label>Keep {X_objective} as before</label>
+        <outcome>The council left things as they were. {X_nameDef} stays in the cell and eats with the rest.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR12G_BowlsCounted</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_WardenUndone</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the prisoner let go</label><description>The council let the prisoner go before I could finish talking them round.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_BowlsCounted</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>a bowl for the prisoner</label><description>We are feeding a prisoner from stores that won't see out the winter.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R12G-C2. The brewer's crop ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_BrewersCrop</defName>
+    <label>the brewer's crop</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GBrewersCrop</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <cooldownGroup>brewing</cooldownGroup>
+    <texts>
+      <li>There are {COUNT} {THING} in the stores, enough for a good brewing. {A_nameDef} wants it all made into {WORD} for the colony. {B_nameDef} has heard that {FACTION} are short of it this year and would pay well over its worth, and says silver in the chest keeps better than drink in the barrel.</li>
+      <li>[land:river] The {THING} came in well along the river bank this year, {COUNT} of it drying in the stores. {A_nameDef} wants to brew it. {B_nameDef} says {FACTION} bring their boats past every season, and would take it off the colony's hands for good silver.</li>
+      <li>[land:grassland] Out on the open grass the {THING} grew tall, and {COUNT} of it now hangs in the stores. {A_nameDef} has the brewing planned already. {B_nameDef} says {FACTION} would pay for it, and the colony could buy what it lacks.</li>
+      <li>[land:valley] The valley's warm side gave {COUNT} {THING} this year. {A_nameDef} wants {WORD} brewed from it before the season turns. {B_nameDef} says {FACTION} down the valley grow none, and would pay for it.</li>
+      <li>[land:oasis] Water is the oasis's wealth, and the {THING} that grew beside it is the next best thing: {COUNT} of it in the stores. {A_nameDef} would brew it. {B_nameDef} says {FACTION} would trade silver for it gladly, out here where so little grows.</li>
+      <li>[tribal] {A_nameDef} has {COUNT} {THING} gathered and wants to make {WORD} for the cold nights. {B_nameDef} says the people of {FACTION} have none, and would give silver for it, which would buy what the camp cannot make.</li>
+      <li>[medieval] {A_nameDef} the brewer has {COUNT} {THING} in the stores and wants to set it brewing. {B_nameDef} says the folk of {FACTION} would pay a good price for it this year, and that coin in the chest is worth more than ale in the cask.</li>
+      <li>[industrial] There are {COUNT} units of {THING} in storage. {A_nameDef} wants to put it through the brewery. {B_nameDef} has a buyer in {FACTION} who would pay above market, and says the colony needs the silver more than the drink.</li>
+      <li>[spacer] The stores hold {COUNT} {THING}. {A_nameDef} would process it into {WORD}. {B_nameDef} notes that {FACTION} are offering above its value this season, and would sell.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Brew it</label>
+        <outcome>The {THING} is set to be brewed at the colony's bench, as much of it as the stores hold.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GBrew" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Cooking</skill><xp>200</xp></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>Sell it to {FACTION}</label>
+        <outcome>{B_nameDef} sent word to {FACTION}. Their people will come for the {THING} and bring the silver with them.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GStores"><sell>true</sell><goodwill>3</goodwill></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Social</skill><xp>200</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_CropSold</thought></li>
+        </effects>
+        <ways><generosity>-1</generosity></ways>
+      </li>
+      <li>
+        <label>Leave it in the stores for now</label>
+        <outcome>The council left the {THING} where it is. It will keep.</outcome>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_CropSold</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the crop sold</label><description>The crop I was going to brew went to the neighbours.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R12G-C3. The children's winter lessons ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_WinterLessons</defName>
+    <label>the children's winter lessons</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GWinterLessons</workerClass>
+    <weight>1</weight>
+    <cooldownDays>50</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <seasons>
+      <li>Winter</li>
+      <li>PermanentWinter</li>
+    </seasons>
+    <roleA>
+      <child>true</child>
+    </roleA>
+    <texts>
+      <li>The children are indoors most of the day now, and {A_nameDef} has been under everyone's feet since the first snow. {B_nameDef}, who reads better than anyone here, offers to teach letters and numbers at the table in the evenings. Others say the colony should give the children a desk of their own, and let whoever teaches use it all winter.</li>
+      <li>[desk] The children are indoors most of the day now, and the school desk stands empty more often than not. {B_nameDef}, who reads better than anyone here, offers to sit down with {A_nameDef} in the evenings. Others say the desk is there, and the children will learn at it in their own time.</li>
+      <li>[land:crater] Snow fills the crater from rim to rim, and nobody goes out who does not have to. {A_nameDef} has nothing to do but get in the way. {B_nameDef} offers to teach the children their letters at the table, or to set up a desk for them where it is warm.</li>
+      <li>[land:caves] The cold drives everyone deep into the rock, and {A_nameDef} and the other children have taken to running through the dark passages. {B_nameDef} says they would do better learning their letters, and offers to teach at the table in the evenings, or to set up a desk for them in the hall.</li>
+      <li>[land:mountains] The passes are closed and the children have run out of things to do. {B_nameDef} would teach {A_nameDef} at the table after supper. Others want a proper desk for them, so lessons can be had any day of the winter.</li>
+      <li>[land:forest] The woods are deep in snow and the children cannot go out to play under the trees. {B_nameDef} says the winter is the time for letters, and offers to teach {A_nameDef} in the evenings, or to set up a desk for the children by the fire.</li>
+      <li>[tribal] The children sit by the fire all day in the cold moon. {B_nameDef} knows the marks and the counting better than anyone, and would teach {A_nameDef} at the fire after the meal. Others say a place for the children to learn should be made, so the teaching does not wait for {B_nameDef}'s evenings.</li>
+      <li>[medieval] {B_nameDef} is the only one of the colony with any learning to speak of, and has offered to teach {A_nameDef} letters and sums over the winter, after the day's work. Others say a schoolroom desk would serve better, and that whoever has an hour could teach at it.</li>
+      <li>[industrial] With the children kept in by the weather, {B_nameDef} has offered to give {A_nameDef} lessons in the evenings. Others think the colony should build a proper school desk instead, so lessons can go on all winter.</li>
+      <li>[spacer] {A_nameDef} is falling behind in reading. {B_nameDef} offers to tutor {A_nameDef} through the winter evenings. Others would rather the colony build a school desk, so teaching can happen whenever someone is free.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>{B_nameDef} teaches {A_nameDef} at the table</label>
+        <outcome>{B_nameDef} sits down with {A_nameDef} after the day's work, with letters and numbers, as long as the winter evenings allow.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>letters at the table</label><teacher>B</teacher><student>A</student><skill>Intellectual</skill><hours>17~21</hours><duration>2~3</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_Lessons</thought></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>A school desk for the children</label>
+        <outcome>A school desk is marked out in the colony's hall, where the children can be taught on any winter day.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GSchoolDesk" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Intellectual</skill><xp>100</xp></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Let them play until spring</label>
+        <outcome>The council said the children can play until spring.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR12G_NoLessons</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_Lessons</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>lessons at the table</label><description>Letters and numbers in the evenings. It's hard, but I'm getting it.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_NoLessons</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>a winter without lessons</label><description>A whole winter indoors and the children learn nothing from it.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R12G-C4. Firewood for the neighbours ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_NeighboursWood</defName>
+    <label>firewood for the neighbours</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GNeighboursWood</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <seasons>
+      <li>Winter</li>
+      <li>PermanentWinter</li>
+    </seasons>
+    <texts>
+      <li>Word has come from {FACTION}: their woodpiles are running low, and the winter has a long way to go. {A_nameDef} says the colony has wood enough to spare a load of {COUNT}, and that neighbours remember who helped them through a cold winter. {B_nameDef}, who cut most of it, says if it goes at all it should go for their grain.</li>
+      <li>[land:forest] {FACTION} have cut the woods bare around their own town, and their messenger asks whether the colony could spare {COUNT} logs. {A_nameDef} says the forest here gives the colony more than it burns. {B_nameDef} says the logs were cut and hauled by the colony's own hands, and asks for {WORD} in return.</li>
+      <li>[land:boreal] The pines grow thick around the colony, but {FACTION} live where the trees are thin, and they are cold. {A_nameDef} wants to send them {COUNT} logs. {B_nameDef} says a load of wood is worth a load of {WORD}, and the colony could use it.</li>
+      <li>[land:hills] {FACTION}'s messenger came over the hill path with snow to the knee, asking for firewood. {A_nameDef} would send {COUNT} logs back the same way. {B_nameDef} says the colony will burn every log it has before the thaw, unless it gets something to eat in return.</li>
+      <li>[land:canyon] The wind comes down the canyon like a knife, and {FACTION}, further down, have run short of wood to burn against it. {A_nameDef} wants {COUNT} logs sent to them. {B_nameDef} would rather trade the wood for their {WORD}.</li>
+      <li>[tribal] A runner from {FACTION} came to the fire: their people are cold, and their wood is nearly gone. {A_nameDef} says the camp has wood to spare, {COUNT} logs at least. {B_nameDef} says wood is life in the cold moon, and should not go for nothing.</li>
+      <li>[medieval] {FACTION} send to ask whether the colony can spare firewood, their own having run short before midwinter. {A_nameDef} counsels generosity: {COUNT} logs, freely given, and their goodwill for years. {B_nameDef} says a fair trade for their {WORD} would serve the colony better.</li>
+      <li>[industrial] {FACTION} have radioed: their fuel stocks are low and the cold is not letting up. {A_nameDef} wants to send them {COUNT} logs. {B_nameDef} would sell them the wood for {WORD}, which the colony could use.</li>
+      <li>[spacer] {FACTION}'s settlement is short of fuel for the winter and has asked the colony for wood. {A_nameDef} proposes sending {COUNT} logs as a gift. {B_nameDef} proposes trading them for {WORD}.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Send them {COUNT} logs</label>
+        <outcome>{A_nameDef} sent word back to {FACTION}. Their people will come for the wood.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GStores"><what>wood</what><count>150</count><goodwill>8</goodwill></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>150</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR12G_WoodGone</thought></li>
+        </effects>
+        <ways><generosity>2</generosity></ways>
+      </li>
+      <li>
+        <label>The wood for their {WORD}</label>
+        <outcome>{FACTION} agreed to trade. Their people will bring the {WORD} and take the wood back with them.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GWoodForGrain" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Social</skill><xp>150</xp></li>
+        </effects>
+        <ways><generosity>-1</generosity></ways>
+      </li>
+      <li>
+        <label>The colony needs its wood</label>
+        <outcome>The council sent word to {FACTION} that the colony has no wood to spare this winter.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_NeighboursCold</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_WoodGone</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>wood given away</label><description>Half a winter's wood went to the neighbours for nothing.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_NeighboursCold</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the neighbours left cold</label><description>The neighbours asked for wood and we sent them nothing.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R12G-C5. Drink for the long nights ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_LongNights</defName>
+    <label>beer for the long nights</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GLongNights</workerClass>
+    <weight>1</weight>
+    <cooldownDays>40</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <seasons>
+      <li>Winter</li>
+      <li>PermanentWinter</li>
+    </seasons>
+    <texts>
+      <li>The nights are long and the colony goes to bed early for want of anything else to do. There are {COUNT} measures of beer and spirits in the stores, {THING} most of it. {A_nameDef} wants one evening's worth poured for everyone. {B_nameDef}, who brewed most of it, says a cask sent to {FACTION}, who have no beer this winter, would be remembered longer.</li>
+      <li>[land:lake] The lake has frozen hard and the wind across it finds every gap in the walls. {A_nameDef} says a cup of {THING} round the fire would do everyone good, and there are {COUNT} measures of beer and spirits in the stores. {B_nameDef} would rather send a cask of it to {FACTION}, across the ice.</li>
+      <li>[land:island] Out here on the island the winter nights are long and nobody comes. There are {COUNT} measures of beer and spirits in the stores. {A_nameDef} wants an evening with them. {B_nameDef} says a cask of beer sent across to {FACTION} would keep them friendly, and the island needs its friends.</li>
+      <li>[land:cliffs] The wind comes off the cliffs all night and the colony huddles indoors. {A_nameDef} says the {THING} in the stores, {COUNT} measures of beer and spirits in all, would be best drunk together. {B_nameDef} says {FACTION} would value a cask of it more than the colony would value one evening.</li>
+      <li>[land:coast] The sea is grey and the nights are long. {A_nameDef} would open some of the {COUNT} measures of beer in the stores for an evening by the fire. {B_nameDef} would send a cask along the shore to {FACTION}, who have no beer to keep the cold out.</li>
+      <li>[tribal] The cold moon's nights are long and the camp is quiet. {A_nameDef} says the {THING} should be shared round the fire, all {COUNT} measures of the brew if it comes to it. {B_nameDef} says a skin of it sent to {FACTION} would be remembered longer than one night's warmth.</li>
+      <li>[medieval] The long nights have come, and the colony has {COUNT} measures of ale and spirits in the cellar, most of it {THING}. {A_nameDef} wants a cask broached for an evening in the hall. {B_nameDef} says the cask would serve the colony better as a gift to {FACTION}, who have no ale this winter.</li>
+      <li>[industrial] It's dark by late afternoon and spirits are low. {A_nameDef} wants to break out some of the {COUNT} beers in storage for a night together. {B_nameDef} would rather send a crate of {THING} to {FACTION}, who are short of beer this winter.</li>
+      <li>[spacer] The winter's long nights are wearing on everyone. {A_nameDef} proposes an evening with some of the {COUNT} measures of beer and spirits in storage. {B_nameDef} proposes sending a case of {THING} to {FACTION} instead, as a gesture.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>An evening's beer for everyone</label>
+        <outcome>The colony gathers in the evening, and a cup is poured from the stores for everyone who comes.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup against the long night</label><target>Colony</target><spots><li>Fire</li><li>Rec</li><li>Dining</li></spots><hours>18~21</hours><duration>1~1.5</duration></li>
+        </effects>
+        <ways><tradition>-1</tradition></ways>
+      </li>
+      <li>
+        <label>A cask of beer for {FACTION}</label>
+        <outcome>{B_nameDef} sent word to {FACTION}. Their people will come for the cask.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GStores"><what>drink</what><count>6</count></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Social</skill><xp>150</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_CaskShut</thought></li>
+        </effects>
+        <ways><generosity>1</generosity></ways>
+      </li>
+      <li>
+        <label>Keep it in the stores</label>
+        <outcome>The council kept the drink in the stores for another night.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_CaskShut</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_CaskShut</defName>
+    <durationDays>1</durationDays>
+    <stages><li><label>the cask kept shut</label><description>The longest nights of the year, and the drink stays in the stores.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R12G-C6. A fever in the cell ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_PrisonerFever</defName>
+    <label>the prisoner in the cell</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GPrisonerFever</workerClass>
+    <weight>1</weight>
+    <cooldownDays>35</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.6</answerDays>
+    <texts>
+      <li>{X_nameDef}, in the colony's cell, is down with {WORD}, and the doctor has been to look. {A_nameDef} says there are {COUNT} doses of medicine in the stores, no more, and the colony's own may need every one. {B_nameDef}, who keeps the cell, says a prisoner who is cared for listens better, and wants {X_objective} given the best the colony has.</li>
+      <li>[land:jungle] The jungle's sickness has reached the cell, and {X_nameDef} lies there with {WORD}. {A_nameDef} has {COUNT} doses of medicine left and the wet season is long. {B_nameDef} says the colony should treat {X_objective} as it would treat its own.</li>
+      <li>[land:swamp] The marsh air has given {X_nameDef} {WORD}, and the cell is damp at the best of times. {A_nameDef} counts {COUNT} doses of medicine and says they are for the colony. {B_nameDef} wants the prisoner given the best.</li>
+      <li>[land:lake] The mist off the lake has got into the cell, and {X_nameDef} has {WORD}. {A_nameDef} says the {COUNT} doses of medicine in the stores are all there is until the traders come. {B_nameDef} says the prisoner should have them all the same.</li>
+      <li>[land:oasis] Even at the oasis the sickness finds its way in, and {X_nameDef} has {WORD}. The medicine comes a long way to get here, and {A_nameDef} has {COUNT} doses of it. {B_nameDef} says a prisoner treated well is a prisoner half won.</li>
+      <li>[land:river] The river fever has come up to the colony, and {X_nameDef} in the cell is the worst of it, with {WORD}. {A_nameDef} has {COUNT} doses of medicine left. {B_nameDef} wants the prisoner given the best.</li>
+      <li>[tribal] The captive {X_nameDef} lies sick with {WORD}. {A_nameDef}, who knows the healing herbs, says there are only {COUNT} bundles of medicine and the camp's own may need them. {B_nameDef} says a captive cared for is a captive who stays quiet.</li>
+      <li>[medieval] The prisoner {X_nameDef} is sick with {WORD}, and the colony has but {COUNT} doses of physic. {A_nameDef} the healer would keep them for the colony. {B_nameDef} says a prisoner cared for is a prisoner half won, and would spend the medicine.</li>
+      <li>[industrial] {X_nameDef} has {WORD}. {A_nameDef} reports {COUNT} doses of medicine in stock and wants them kept for colonists. {B_nameDef} argues the prisoner should get full treatment, and says it will make the recruiting easier.</li>
+      <li>[spacer] {X_nameDef} is ill with {WORD}. Medical stock stands at {COUNT}. {A_nameDef} recommends rationing it to colonists. {B_nameDef} recommends full treatment, for the prisoner's goodwill.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Give {X_objective} the best the colony has</label>
+        <outcome>{X_nameDef} is to be treated with the best medicine in the stores, as any of the colony would be.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_MedCare"><target>X</target></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Resistance"><resistance>-2</resistance></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Medicine</skill><xp>150</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_MedicineSpent</thought></li>
+        </effects>
+        <ways><mercy>1</mercy></ways>
+      </li>
+      <li>
+        <label>Herbs and bandages for {X_objective}</label>
+        <outcome>{X_nameDef} is to have herbs and bandages only. The colony's best stays in the stores for its own.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GSpareMedicine" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR12G_PrisonerStinted</thought></li>
+        </effects>
+        <ways><generosity>-1</generosity></ways>
+      </li>
+      <li>
+        <label>Leave it to the doctor</label>
+        <outcome>The council left it to {A_nameDef} to tend {X_nameDef} as {A_pronoun} sees fit.</outcome>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_MedicineSpent</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>medicine on a prisoner</label><description>Our best medicine, used on a prisoner, with so little left.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_PrisonerStinted</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the prisoner stinted</label><description>The prisoner is sick and the council would not spare the medicine.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R12G-C7. The children out in the wild ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_ChildrenRoaming</defName>
+    <label>the children out in the wild</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GChildrenRoaming</workerClass>
+    <weight>1</weight>
+    <cooldownDays>45</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.6</answerDays>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <roleA>
+      <child>true</child>
+    </roleA>
+    <texts>
+      <li>{A_nameDef} was seen today {COUNT} paces out from the colony, alone, poking about in the wild. The children have taken to going further every week. Some say they should be kept to the home ground, where someone can see them. {B_nameDef}, who knows the land, says they would be safer learning it, and offers to take them out and show them.</li>
+      <li>[land:forest] {A_nameDef} came back at dusk with leaves in {A_possessive} hair and no idea how far {A_pronoun} had gone into the woods; {COUNT} paces, {B_nameDef} reckons. Some want the children kept within sight of the walls. {B_nameDef} says a child who knows the woods is safer in them than one who doesn't, and would take them out.</li>
+      <li>[land:grassland] The grass is taller than the children, and {A_nameDef} was found today {COUNT} paces out in it, with no one in sight. Some want them kept to the home ground. {B_nameDef} would teach them the plain instead: the tracks, the plants, where the animals lie up.</li>
+      <li>[land:jungle] {A_nameDef} went into the green this morning and was a long while coming back, {COUNT} paces out at least. The jungle hides everything. Some want the children kept to the clearing. {B_nameDef} says they had better learn what grows there and what lives there, and offers to teach them.</li>
+      <li>[land:canyon] {A_nameDef} was seen climbing about the canyon walls {COUNT} paces out from the colony. Some want the children kept to the home ground. {B_nameDef} says forbidding it only makes it more tempting, and would rather show them the safe ways.</li>
+      <li>[land:cliffs] {A_nameDef} was found at the foot of the cliffs today, {COUNT} paces from the walls, looking for nests. Some want the children kept close. {B_nameDef} would take them out and teach them the cliffs properly.</li>
+      <li>[tribal] The young ones wander further every day; {A_nameDef} was {COUNT} paces from the fire when {B_nameDef} found {A_objective}. Some say the children should keep within call of the camp. {B_nameDef} says the old way is to teach them the land, not to fence them from it.</li>
+      <li>[medieval] {A_nameDef} has been wandering beyond the colony's bounds, {COUNT} paces out at the last sighting. Some would forbid the children to leave the home ground. {B_nameDef}, who knows the land, would rather teach them it, as children were always taught.</li>
+      <li>[industrial] {A_nameDef} was spotted {COUNT} meters out from the colony, alone. Some want a rule keeping children inside the home area. {B_nameDef} would prefer to take them out and teach them the terrain.</li>
+      <li>[spacer] {A_nameDef}'s position was logged {COUNT} meters outside the home area. Some propose restricting the children to the home zone. {B_nameDef} proposes supervised field lessons instead.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Keep the children to the home ground</label>
+        <outcome>The colony's children are to keep to the home ground from now on, where the grown-ups can see them.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GHomeGround" />
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_KeptClose</thought></li>
+        </effects>
+        <ways><openness>-1</openness></ways>
+      </li>
+      <li>
+        <label>{B_nameDef} takes them out to learn the land</label>
+        <outcome>{B_nameDef} takes {A_nameDef} out to learn the land: what grows, what lives there, and the way home.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>out on the land</label><teacher>B</teacher><student>A</student><hours>8~16</hours><duration>2~3</duration></li>
+        </effects>
+        <ways><openness>1</openness></ways>
+      </li>
+      <li>
+        <label>Let them roam</label>
+        <outcome>The council said children have always roamed, and left them to it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR12G_ChildrenOut</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_KeptClose</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>kept to the yard</label><description>I'm not allowed past the home ground any more.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_ChildrenOut</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>the children out alone</label><description>The children are out in the wild with nobody watching them.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R12G-C8. The youngest's first hunt ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_FirstHunt</defName>
+    <label>the youngest's first hunt</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GFirstHunt</workerClass>
+    <weight>1</weight>
+    <cooldownDays>50</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <cooldownGroup>hunt</cooldownGroup>
+    <texts>
+      <li>{A_nameDef}, the youngest grown of the colony, has asked to go out with the hunters. {A_pronoun} has a weapon and has been practising, though not well. {B_nameDef}, who leads the hunts, says the only way to learn is to go. Others say {A_nameDef} should be taught at home first, where a missed shot costs nothing.</li>
+      <li>[land:hills] There is game on the hillsides and {A_nameDef}, the youngest grown, wants to go after it with {B_nameDef}. Some say the hills are no place to learn, with the footing what it is. {B_nameDef} says the hills are where the game is.</li>
+      <li>[land:grassland] The herds are grazing out on the open grass, and {A_nameDef} has asked {B_nameDef} to take {A_objective} along. Some say a first hunt on open ground, with nowhere to hide, is a hard one. {B_nameDef} says it is the best place to learn patience.</li>
+      <li>[land:forest] {A_nameDef}, the youngest grown, has been watching the hunters go into the woods for a season, and wants to go with them. {B_nameDef} would take {A_objective}. Others say a few lessons at home first would do no harm.</li>
+      <li>[land:valley] The game comes down the valley in the evenings, and {A_nameDef} wants to be at the stand with {B_nameDef} when it does. Some would rather {A_nameDef} learned to shoot straight at home first.</li>
+      <li>[tribal] {A_nameDef} is old enough now to hunt with the others, and has asked {B_nameDef} to take {A_objective} out. Some say the young one should learn at the camp first, as the old people did. {B_nameDef} says the old people learned in the hunt.</li>
+      <li>[medieval] {A_nameDef}, the youngest grown of the colony, asks leave to ride out with the hunt. {B_nameDef}, master of the hunt, would take {A_objective}. Others counsel that {A_nameDef} should learn the bow at the butts first.</li>
+      <li>[industrial] {A_nameDef}, the youngest adult, wants to go hunting with {B_nameDef}. {A_nameDef}'s shooting is still poor. Some think range practice first would be wiser. {B_nameDef} says real hunting teaches faster.</li>
+      <li>[spacer] {A_nameDef} has requested to join the hunting detail. {B_nameDef} supports it. Others recommend more target practice first.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>{A_nameDef} goes out with the hunters</label>
+        <outcome>{A_nameDef} goes out with the hunting party after game, and learns the way the hunters always have.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_HuntParty"><label>{A_nameDef}'s first hunt</label><who>A</who><count>2</count><animals>1</animals></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Shooting</skill><xp>150</xp></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_FirstHunt</thought></li>
+        </effects>
+        <ways><tradition>-1</tradition></ways>
+      </li>
+      <li>
+        <label>{B_nameDef} teaches {A_objective} at home first</label>
+        <outcome>{B_nameDef} spends the afternoon with {A_nameDef} at home, on how to hold a weapon steady and how to wait.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lesson"><label>shooting at home</label><teacher>B</teacher><student>A</student><skill>Shooting</skill><xpPerHour>200</xpPerHour><hours>9~16</hours><duration>3~4</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Shooting</skill><xp>300</xp></li>
+        </effects>
+        <ways><openness>-1</openness></ways>
+      </li>
+      <li>
+        <label>Not yet</label>
+        <outcome>The council said {A_nameDef} can wait another season.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_NotYet</thought></li>
+        </effects>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_FirstHunt</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>my first hunt</label><description>They took me out with the hunters at last.</description><baseMoodEffect>1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_NotYet</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>not yet</label><description>They still won't take me hunting.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===================== R12G-C9. A pair for the neighbours' herd ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_HerdPair</defName>
+    <label>the neighbours ask for a pair</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GHerdPair</workerClass>
+    <weight>1</weight>
+    <cooldownDays>50</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <texts>
+      <li>The colony has {COUNT} {WORD} now, more than it needs. The neighbours at {FACTION}'s town have sent to ask whether they could have a pair to start their own. {A_nameDef}, who keeps them, says the colony could ask a fair price. {B_nameDef} says a pair given freely would do more for the colony's goodwill with its neighbours than silver ever could.</li>
+      <li>[land:grassland] There is grass enough out here for any number of {WORD}, and the colony has {COUNT} of them. The neighbours at {FACTION}'s town want a pair. {A_nameDef} would sell them. {B_nameDef} would give them, and let the neighbours remember who started theirs.</li>
+      <li>[land:hills] The colony's {WORD} graze the hillsides, {COUNT} of them now. {FACTION}'s envoy says their town over the hill has none, and has asked for a pair. {A_nameDef} wants silver for them. {B_nameDef} wants them given, for the goodwill.</li>
+      <li>[land:valley] The valley floor feeds the colony's {COUNT} {WORD} well. {FACTION}, the neighbours further up the valley, have asked for a pair. {A_nameDef} says they should pay. {B_nameDef} says neighbours in the same valley ought to help each other.</li>
+      <li>[land:river] The {WORD} drink at the river morning and evening, {COUNT} of them now. {FACTION}'s messenger asked after a pair to take back across to their town. {A_nameDef} would name a price. {B_nameDef} would make the neighbours a gift of them.</li>
+      <li>[tribal] The camp has {COUNT} {WORD}. The neighbouring people of {FACTION} have asked for two of them to start their own. {A_nameDef} says they should give something for them. {B_nameDef} says such a gift between neighbours is never forgotten.</li>
+      <li>[medieval] The colony's {WORD} number {COUNT}, and the neighbours of {FACTION} have sent asking to buy a pair. {A_nameDef}, who tends them, would ask a fair price. {B_nameDef} would rather make the neighbours a present of the pair, for the goodwill it buys.</li>
+      <li>[industrial] The colony has {COUNT} {WORD}. The neighbouring settlement of {FACTION} wants a pair. {A_nameDef} wants them sold at market value. {B_nameDef} thinks a gift would do more for relations with the neighbours.</li>
+      <li>[spacer] The colony has {COUNT} {WORD}. The neighbouring settlement of {FACTION} has requested a pair. {A_nameDef} recommends a sale. {B_nameDef} recommends a gift, for the neighbours' goodwill.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Sell them a pair</label>
+        <outcome>{A_nameDef} picked out a pair. {FACTION}'s people will come with the price and lead them away.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GHandPair"><sell>true</sell></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>150</xp></li>
+        </effects>
+        <ways><generosity>-1</generosity></ways>
+      </li>
+      <li>
+        <label>Give them a pair</label>
+        <outcome>{A_nameDef} picked out a pair. {FACTION}'s people will come and lead them home, a gift from the colony.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GHandPair" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Social</skill><xp>150</xp></li>
+        </effects>
+        <ways><generosity>2</generosity></ways>
+      </li>
+      <li>
+        <label>Keep them all</label>
+        <outcome>The council told the neighbours the colony would keep all of them for now.</outcome>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <!-- ===================== R12G-C10. Hops or grain ===================== -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR12G_HopsOrGrain</defName>
+    <label>beer or bread</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R12GHopsOrGrain</workerClass>
+    <weight>1</weight>
+    <cooldownDays>55</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>0.8</answerDays>
+    <cooldownGroup>brewing</cooldownGroup>
+    <seasons>
+      <li>Spring</li>
+      <li>Summer</li>
+      <li>Fall</li>
+      <li>PermanentSummer</li>
+    </seasons>
+    <texts>
+      <li>There is a stretch of good ground beside the fields that nobody has sown. {A_nameDef}, who brews, wants it for {THING}: the colony makes {WORD} but grows nothing to make it from. {B_nameDef}, who works the fields, says ground that good should grow {PLAIN}, and the colony can buy its drink.</li>
+      <li>[land:hills] The south slope below the fields gets the sun all day, and {A_nameDef} wants {THING} on it for the brewing. {B_nameDef} says the slope is the best ground the colony has, and should be in {PLAIN}.</li>
+      <li>[land:valley] Down by the fields the valley floor is open and good. {A_nameDef} wants a plot of {THING} there, for the {WORD}. {B_nameDef} wants it in {PLAIN}, while the valley gives the colony the chance.</li>
+      <li>[land:river] The river bank beside the fields would grow anything. {A_nameDef} says {THING}, so the brewing need not wait on traders. {B_nameDef} says {PLAIN}, so nobody goes hungry if the traders don't come.</li>
+      <li>[land:island] Ground is scarce on the island, and there is one more good stretch beside the fields. {A_nameDef} wants it for {THING}. {B_nameDef} says the island cannot spare ground for anything but {PLAIN}.</li>
+      <li>[land:crater] The crater floor holds the warmth, and there is a stretch of it beside the fields still unsown. {A_nameDef} wants {THING} there. {B_nameDef} wants {PLAIN}.</li>
+      <li>[tribal] {A_nameDef} wants a patch of {THING} beside the camp's fields, to make {WORD} without trading for it. {B_nameDef} says the ground should feed the camp, and wants {PLAIN} in it.</li>
+      <li>[medieval] {A_nameDef} the brewer asks for a strip of the good land beside the fields for {THING}. {B_nameDef} says bread comes before ale, and would sow {PLAIN}.</li>
+      <li>[industrial] There's an open plot next to the fields. {A_nameDef} wants {THING} in it for the brewery. {B_nameDef} wants {PLAIN} for the stores.</li>
+      <li>[spacer] An unallocated plot borders the fields. {A_nameDef} requests it for {THING}, for {WORD} production. {B_nameDef} requests it for {PLAIN}.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>Sow {THING} for the brewer</label>
+        <outcome>The ground beside the fields is marked out for {THING}, and the growers will sow it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GField"><crop>brew</crop></li>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>sowing the brewer's plot</label><target>Colony</target><tasks><li>Sow</li></tasks><count>2</count><hours>6~17</hours><duration>2~3</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Rimfolk_DlmR12G_GroundForDrink</thought></li>
+        </effects>
+        <ways><tradition>-1</tradition></ways>
+      </li>
+      <li>
+        <label>Sow {PLAIN}</label>
+        <outcome>The ground beside the fields is marked out for {PLAIN}, and the growers will sow it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R12GField"><crop>main</crop></li>
+          <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>sowing the new plot</label><target>Colony</target><tasks><li>Sow</li></tasks><count>2</count><hours>6~17</hours><duration>2~3</duration></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Rimfolk_DlmR12G_NoBrewField</thought></li>
+        </effects>
+        <ways><toil>1</toil></ways>
+      </li>
+      <li>
+        <label>Leave the ground as it is</label>
+        <outcome>The council left the ground unsown for now.</outcome>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_GroundForDrink</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>good ground for drink</label><description>The best ground by the fields, and it goes to a crop nobody can eat.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_DlmR12G_NoBrewField</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>no ground for the brewing</label><description>The colony brews, but it will go on buying what it brews from.</description><baseMoodEffect>-1</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

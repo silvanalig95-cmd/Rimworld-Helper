@@ -714,3 +714,11 @@ Rimfolk_DlmR11C_Paths [option 2] refusal: the track stays as it is, nothing set 
 
 # Defs/IncidentDefs/Rimfolk_Round11_Events.xml
 Rimfolk_Evt_R11C_WornWeapon [option 2] refusal: the colonist keeps the weapon they carry, nothing set going
+
+# Defs/DilemmaDefs/Rimfolk_Round12_CouncilGaps.xml
+Rimfolk_DlmR12G_WinterMouth [option 2] refusal: the prisoner stays in the cell as before, nothing set going
+Rimfolk_DlmR12G_LongNights [option 2] refusal: the drink stays in the stores, nothing set going
+
+# Defs/IncidentDefs/Rimfolk_Round12_EventsGaps.xml
+Rimfolk_Evt_R12G_DrinkRule [option 0] a rule set in the colony's drug policies, nothing to walk out to
+Rimfolk_Evt_R12G_WinterRule [option 2] refusal: the kitchen carries on as before, nothing set going

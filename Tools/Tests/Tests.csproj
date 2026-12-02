@@ -470,6 +470,7 @@
     <Compile Include="../../Source/ColonyCouncil/World/Variety/Round11WorldMath.cs" Link="Round11WorldMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Arcs/Round11PeopleMath.cs" Link="Round11PeopleMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Happenings/ReviewRound11Math.cs" Link="ReviewRound11Math.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Happenings/Round12GapsMath.cs" Link="Round12GapsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Dilemmas/SubjectMemoryMath.cs" Link="SubjectMemoryMath.cs" />
   </ItemGroup>
 </Project>
