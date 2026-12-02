@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Content round 10: the peoples and the region
+
+*2 December 2026, version 0.366.0*
+
+- Ten new events from the peoples who had the fewest: a league cart's broken axle, the herders' beast-doctor, a relic resting by the wall, the Choir coming to hear the colony's music, a hospitaller's word on a dirty ward, a scholar's notes at the research bench, a storm-walker filling a vial, a journeyman's plain word on worn walls, a letter on the Signal Line, and the Hollow Fleet's rations for fresh food.
+- A hamlet's harvest now grows on its own land: beets and oats in the cold, dates and chickpeas in the dry, taro and cassava in the wet, peas, onions or grapes in between, from the crop mods in the list, with potatoes, corn or rice as the fallback.
+- Three new fortunes in the region: wolves at a town's folds, a good clip of wool and a new seam of ore. Each moves the town's fortune and its traders' prices, and brings its people to the gate.
+- Two new feast contests: a felling match at the trees near the gate, and a shearing and milking match with the colony's beasts. The wood, wool and milk stay with the colony.
+
 ## Colonies, places and the post, reviewed
 
 *2 December 2026, version 0.365.0*

@@ -8,7 +8,7 @@ generous guesses; sizes are rough XML sizes. Caps named as constants are read fr
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
 Saved collections found: 861; modelled: 861; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,261 KB** after a year, **4,092 KB** after two, **4,587 KB** after five.
+Rimfolk's part of the save, roughly: **3,262 KB** after a year, **4,092 KB** after two, **4,587 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -87,10 +87,10 @@ Rimfolk's part of the save, roughly: **3,261 KB** after a year, **4,092 KB** aft
 | `Offices/Election.cs:ballots` | one ranked ballot a voter a seat, while it lasts | while | 280 | 280 | 280 | 10.9 |
 | `Post/PostBook.cs:incoming` | answers and the world's letters waiting for a carrier: PostMath.MaxIncoming at most (the oldest goes by messenger), each gone once it opens | cap | 16 | 16 | 16 | 10.9 |
 | `Offices/Election.cs:entries` | two or three candidates a seat, with their platform, while it lasts | while | 42 | 42 | 42 | 10.7 |
+| `World/WorldSituations.cs:lastEnded` | one per situation def | defs | 121 | 121 | 121 | 10.6 |
 | `Couriers/CourierTracker.cs:trips` | trips waiting or under way: CourierMath.MaxTrips; ended ones dropped within two days | cap | 12 | 12 | 12 | 10.5 |
 | `Happenings/Happenings.cs:memos` | memos 3 years (children's 10), used ones a day | window | 18 | 36 | 54 | 10.5 |
 | `Gods/Touch/GodTouch.cs:last` | when each god's effects and each occurrence's last came at the home, one key each, overwritten | fixed | 119 | 119 | 119 | 10.5 |
-| `World/WorldSituations.cs:lastEnded` | one per situation def | defs | 118 | 118 | 118 | 10.4 |
 | `Standing.cs:asked` | per colonist, one per wish def asked for | colonists | 300 | 300 | 300 | 10.3 |
 | `Camps/CampTracker.cs:camps` | per colony: the camps visiting, one at the usual level, four at most on a huge map at "How many camps": Crowded (CampCrowdMath.MostAtOnce); each one's rows (members, plans...) are counted once above, a second to fourth adds as much again | while | 4 | 4 | 4 | 10.2 |
 | `CouncilGameComponent.cs:nextSteps` | the colony's next steps: the plan, at most 8 proposals, done ones for 5 days, let-go ones for 15 (Building/NextSteps.cs) | fixed | 40 | 40 | 40 | 10.2 |

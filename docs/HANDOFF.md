@@ -1035,6 +1035,27 @@ most sense." So, in this order, three builds at a time:
   advisor (RUI), a review of the practical helpers: building, fields, hauling, gear, animals (RQL),
   content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO),
   a review of the storyteller layer and its pace (RST), a review of content rounds 8 to 10 (RR8). Each is merged and released on its own.
+- **Done (2 December 2026, 0.366.0; round 10): content round 10, the peoples and the region**, in a worktree,
+  merged; `docs/content-round-10-peoples.md`. Ten peoples' events for the peoples with the fewest (four with 7, six
+  with 8; `Defs/IncidentDefs/Rimfolk_Round10_Peoples.xml`, `Peoples/Round10/R10PPeoples.cs`), each in its people's age
+  with three answers: the league's broken axle, the herders' beast-doctor (only with hurt or sick animals), the
+  pilgrims' relic at rest (a vigil), the Choir's evening of the colony's music, the hospitallers' clean ward (only with
+  a dirty medical room), the scholars' afternoon at the bench (moves the current project), the Stormglass storm vial
+  (only in rain or snow), the Kiln Guild's work said plainly (three or more worn buildings), a letter on the Signal
+  Line (+6 or +4 goodwill with the people on the worst terms), the Hollow Fleet's rations. The hamlet's harvest by its
+  land (`World/Region/R10PRegion.cs` from `HamletLife.Harvest`: cold, dry, wet or temperate; crops from Vanilla Plants
+  Expanded and More, VCE, Vanilla Exploration, Medieval 2, only if a sowable plant yields it; potatoes, corn or rice as
+  fallback; the same crop all year). Three region fortunes (`Defs/WorldSituationDefs/Rimfolk_Round10_Region.xml`):
+  wolves at the folds (-3, a far errand for the best shot, the predator's leather sold later), a good clip (+3, the
+  land's wool, a Crafting lesson), a new seam (+4, steel or plasteel, a Mining lesson); `RegionPricesMath` `Lacks` and
+  a new `Plenty`. Two feast contests (`Diplomacy/R10PFeasts.cs`, `FeastMath`, `FeastContests`): the felling (the most
+  grown trees near the gate with the game's cutting; Quiet Wonders' felling effect) and the shearing and milking; the
+  wood, wool and milk stay with the colony. No harm, no Sched offset, nothing new saved. The feasts' frame builds its
+  own key names (`CC_Feast_*_Felling`, `_Shearing`, `CC_Renown_KnownAs_Contest_*`), kept in
+  `Rimfolk_Round10_Peoples.xml`. `Tools/peoples_impact_audit.py` reads `Rimfolk_Round*_Peoples*.xml`. Not tried in the
+  game: the triggers on a real map, the vet rounds with the handler, the vigil, the Choir as guests, the mods' crops
+  found, the predator's leather and the clip's wool, guests felling and shearing. A mod (subscribed, not enabled):
+  Medieval Total Rim: Animals (3806262056) for beasts to shear and milk. Tests: Round10PeoplesTests.
 - **Done (2 December 2026, 0.365.0; round 10): a review of the colonies, scenarios, places and the post**, in a
   worktree, merged; `docs/review-colonies-places.md`. Fixed: the hand-over's "taken along by those who go" was saved
   and never read (now offered when those who go form their own caravan, named in the letter, pre-chosen in the game's
