@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.383.0</version>
+        <date>2 December 2026</date>
+        <title>A clearer start for someone new</title>
+        <points>
+          <li>Someone new to Rimfolk who loads a save that already had it now gets the welcome letter, not an update letter about changes they never saw.</li>
+          <li>The welcome letter and "Start here" say when things begin in a new colony: the first wishes after three days, the first council meeting after about four, dilemmas and Rimfolk's events after about five.</li>
+          <li>Both also say that the Alerts and Inventory panels stand in for the game's alert list and resource list, and how to get the game's own lists back.</li>
+          <li>The portrait library is described as optional everywhere: Rimfolk comes without painted pictures, and without a library folder every portrait is the game's own drawing.</li>
+          <li>The letter after an update no longer holds back the council's next question for half a day.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.382.0</version>
         <date>2 December 2026</date>
         <title>Prisoners, drink, children and winter</title>

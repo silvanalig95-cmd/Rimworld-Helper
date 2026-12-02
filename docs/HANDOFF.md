@@ -1052,12 +1052,35 @@ most sense." So, in this order, three builds at a time:
   questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2); content round 12: the
   questions' and events' gaps (R12G, released 0.382.0), the questions' industrial and spacer openings (R12A, released
   0.381.0), the lives' gaps (R12L); a review of Rimfolk on a plain mod list, for sharing it (RPM: no DLC, each DLC
-  alone, none of the player's mods) and of a new player's first days (RFD). The player asked on 2
+  alone, none of the player's mods) and of a new player's first days (RFD,
+  released 0.383.0, its 15 proposals on defaults waiting for the player). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **To do when the player asks (2 December 2026, from the first days review): the defaults a newcomer meets.** The
+  player wants to share Rimfolk with friends; the review (`docs/review-first-days.md`, "Proposals") lists 15 defaults
+  that suit the player's long game but could swamp someone new. Nothing changed; the player picks. In short: (1) the
+  gods' own happenings counted from the landing, not "long past"; (2) the game's alert and resource lists kept, or three
+  panels, for a new settings file; (3) Rimfolk's item, colonist and trade windows off for a new settings file; (4) a
+  "What Rimfolk changes" section in Start here (care, hauling, frost harvest, weapons picked up, reserved shelves);
+  (5) colonists' own small plans (`autonomyPlans`) off at first; (6) everyday events at 100% rather than 125% for a new
+  file; (7) world-map quests moved home at 0% rather than half for a new file; (8) the welcome letter naming the ways
+  to die and everyday hurts, or offering the Light touch preset; (9) the letter pointing to the presets; (10) the
+  settings window opening on "What's on" or the quick setups; (11) the portrait rows greyed with no library; (12)
+  Interaction Bubbles recommended in the description; (13) weather moving temperatures in the section of (4); (14) the
+  label "Travelers to the remote"; (15) a short "Your first hour" page before Start here (about 3,400 words).
+- **Done (2 December 2026, 0.383.0): a new player's first days**, a review in a worktree, merged;
+  `docs/review-first-days.md` (what fires in a new colony's first three days on the defaults, and on adding Rimfolk to
+  a running save: no nulls in the 126 components, no letter flood). Fixed: someone who never saw any version (a save
+  passed on, a settings file deleted) got "Rimfolk has been updated ... since you last played" and now gets the welcome
+  letter (`UI/WhatsNewMath.cs`, `UI/WhatsNew.cs`); the update letter counted as one of Rimfolk's questions and held
+  the next one back 12 hours (`Lean/LetterGap.cs`); the welcome letter and Start here now say when things begin (the
+  day counts the code uses, kept in step by the test) and that the Alerts and Inventory panels stand in for the game's
+  lists; the portrait library is described as optional in Start here and the portrait settings; two settings labels
+  (outsiders' talk, the classic panels). Not tried in the game: a fresh colony's first three days, an old save loaded
+  with Rimfolk added, a save loaded after deleting Rimfolk's settings file. Tests: ReviewFirstDaysTests.
 - **Done (2 December 2026, 0.382.0; round 12): the questions' and events' gaps**, in a worktree, merged;
   `docs/content-round-12-gaps.md`. Ten council questions (`Defs/DilemmaDefs/Rimfolk_Round12_CouncilGaps.xml`,
   `Dilemmas/DilemmaWorkers_Round12Gaps.cs`: a prisoner through a lean winter, the brewer's crop, the children's winter

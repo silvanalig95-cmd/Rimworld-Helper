@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A clearer start for someone new
+
+*2 December 2026, version 0.383.0*
+
+- Someone new to Rimfolk who loads a save that already had it now gets the welcome letter, not an update letter about changes they never saw.
+- The welcome letter and "Start here" say when things begin in a new colony: the first wishes after three days, the first council meeting after about four, dilemmas and Rimfolk's events after about five.
+- Both also say that the Alerts and Inventory panels stand in for the game's alert list and resource list, and how to get the game's own lists back.
+- The portrait library is described as optional everywhere: Rimfolk comes without painted pictures, and without a library folder every portrait is the game's own drawing.
+- The letter after an update no longer holds back the council's next question for half a day.
+
 ## Prisoners, drink, children and winter
 
 *2 December 2026, version 0.382.0*
