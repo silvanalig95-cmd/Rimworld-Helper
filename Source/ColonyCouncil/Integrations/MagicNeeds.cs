@@ -95,6 +95,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => MagicNeeds.Ready();
 
+        public static string StandsDownWhy() => ModsConfig.IsActive(MagicGolems.PackageId) ? "" : "A RimWorld of Magic isn't loaded";
+
         public static void Postfix(NeedDef nd, Pawn ___pawn, ref bool __result)
         {
             if (!__result || !MagicNeeds.On) return;

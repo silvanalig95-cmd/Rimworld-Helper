@@ -124,6 +124,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => TargetMethod() != null;
 
+        public static string StandsDownWhy() => ModsConfig.IsActive(TerritoryNews.PackageId) ? "" : "Faction Territories and Vassalage isn't loaded";
+
         public static MethodBase TargetMethod() => TerritoryNews.Target("TryCreateForFaction");
 
         public static void Prefix() => TerritoryNews.depth++;
@@ -141,6 +143,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => TargetMethod() != null;
 
+        public static string StandsDownWhy() => ModsConfig.IsActive(TerritoryNews.PackageId) ? "" : "Faction Territories and Vassalage isn't loaded";
+
         public static MethodBase TargetMethod() => TerritoryNews.Target("TryComplete");
 
         public static void Prefix() => TerritoryNews.depth++;
@@ -157,6 +161,8 @@ namespace ColonyCouncil
     public static class Patch_TerritoryNewsMessage
     {
         public static bool Prepare() => TerritoryNews.Target("TryCreateForFaction") != null || TerritoryNews.Target("TryComplete") != null;
+
+        public static string StandsDownWhy() => ModsConfig.IsActive(TerritoryNews.PackageId) ? "" : "Faction Territories and Vassalage isn't loaded";
 
         public static bool Prefix(string text, LookTargets lookTargets, MessageTypeDef def, bool historical)
         {

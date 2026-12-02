@@ -455,6 +455,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => BeforeWork.AnyReady();
 
+        public static string StandsDownWhy() => ModsConfig.IsActive(BeforeWork.PackageId) ? "" : "Alpha Skills isn't loaded";
+
         public static void Postfix(JobGiver_Work __instance, Pawn pawn, ref ThinkResult __result)
         {
             // Only a choice made between jobs: never in an emergency, never in place of work already going on.
@@ -480,6 +482,8 @@ namespace ColonyCouncil
     public static class Patch_BeforeWorkHad
     {
         public static bool Prepare() => BeforeWork.AnyReady();
+
+        public static string StandsDownWhy() => ModsConfig.IsActive(BeforeWork.PackageId) ? "" : "Alpha Skills isn't loaded";
 
         public static void Postfix(Thing __instance, Pawn ingester)
         {

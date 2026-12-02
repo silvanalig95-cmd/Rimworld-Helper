@@ -89,6 +89,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => TargetMethod() != null;
 
+        public static string StandsDownWhy() => People.ModActive(Guests.Mod) ? "" : "Hospitality isn't loaded";
+
         public static MethodBase TargetMethod() =>
             GenTypes.GetTypeInAnyAssembly("Hospitality.IncidentWorker_VisitorGroup") is Type t ? AccessTools.Method(t, "GetPawnsToSpawn", new[] { typeof(IncidentParms) }) : null;
 

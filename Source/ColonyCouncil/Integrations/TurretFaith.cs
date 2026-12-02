@@ -87,6 +87,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => TargetMethods().Any();
 
+        public static string StandsDownWhy() => TargetMethods().Any() ? "" : "no precept in this game minds turrets";
+
         public static IEnumerable<MethodBase> TargetMethods()
         {
             var seen = new HashSet<MethodBase>();

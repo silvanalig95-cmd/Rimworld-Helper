@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.Sound;
 
@@ -25,6 +26,8 @@ namespace ColonyCouncil
         private static MethodInfo orderFor, openForSale, keeperAt, keeperFactor, saleFactor, cashCell, takeAndPlace, browseCell, demandOf, demandRecord, vteSold, colonySale, hegemonyTrade;
         private static bool touchesLooked;
         private static SoundDef silverDrop;
+        /// <summary>The coins' glint on the counter (Quiet Wonders).</summary>
+        private static readonly Color CoinGlint = new Color(1f, 0.97f, 0.88f, 0.85f);
         private static ThoughtDef boughtThought;
 
         /// <summary>RimMarket is loaded and its shoppers' sale was found: someone may buy off a colony stall's counter.</summary>
@@ -249,6 +252,9 @@ namespace ColonyCouncil
             try
             {
                 if (silverDrop != null && stall != null && stall.Spawned) silverDrop.PlayOneShot(new TargetInfo(stall.Position, stall.Map));
+                // With Quiet Wonders, the coins glint on the counter as they land; without it, the sound and the price over
+                // the buyer's head as before.
+                if (stall != null && stall.Spawned) QuietWondersFx.Scatter(stall.Map, QWPMath.Glint, stall.TrueCenter(), 3, 0.3f, CoinGlint);
                 if (buyer != null && buyer.Spawned && !sale.labelShort.NullOrEmpty())
                 {
                     string key = "RimMarket.MoteBought".CanTranslate() ? "RimMarket.MoteBought" : "CC_VisitTrade_Mote";

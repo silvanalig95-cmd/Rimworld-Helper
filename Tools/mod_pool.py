@@ -651,7 +651,11 @@ def main(root, out, save=None):
     for pid, e in defs:
         dn = text(e, "defName")
         if dn:
-            every[(e.tag.split(".")[-1], dn)] = (pid, "yes" if pid in active_set or pid.startswith("ludeon.") else "no")
+            # As in the tables (Last): one of a mod not in the player's list never replaces one that is (2 December 2026:
+            # the unused Giddy-Up 2 Forked, loaded after, stood for the enabled Giddy-Up 2 - Continued's own JobDefs).
+            key, row = (e.tag.split(".")[-1], dn), (pid, "yes" if pid in active_set or pid.startswith("ludeon.") else "no")
+            if key not in every or every[key][1] != "yes" or row[1] == "yes":
+                every[key] = row
     with gzip.open(os.path.join(out, "defs.tsv.gz"), "wt", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(["type", "defName", "mod", "active"])

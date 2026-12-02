@@ -54,6 +54,16 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>Better Workbench Management's linked bills can be read (for the self-check).</summary>
+        public static bool LinksFound
+        {
+            get
+            {
+                Look();
+                return storageType != null && setOf != null && billsOf != null;
+            }
+        }
+
         /// <summary>The bills Better Workbench Management links with this one, itself first; just itself without the mod or a link.</summary>
         public static List<Bill_Production> Linked(Bill_Production b)
         {

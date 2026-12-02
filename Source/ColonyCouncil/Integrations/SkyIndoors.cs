@@ -282,6 +282,8 @@ namespace ColonyCouncil
 
         public static bool Prepare() => SkyIndoors.Target() != null;
 
+        public static string StandsDownWhy() => GenTypes.GetTypeInAnyAssembly(SkyIndoors.ComponentType) == null ? "Dynamic Atmosphere isn't loaded" : "";
+
         public static void Postfix(RoofGrid __instance)
         {
             try

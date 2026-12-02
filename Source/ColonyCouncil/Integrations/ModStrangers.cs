@@ -245,6 +245,16 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>Hospitality's score of how a visit is going was found (for the self-check).</summary>
+        public static bool ScoreFound
+        {
+            get
+            {
+                Look();
+                return visitScore != null;
+            }
+        }
+
         /// <summary>
         /// A fix to Hospitality: it keeps each guest's record (its CompGuest: arrived or not, the areas set on the guest
         /// tab) in a table of its own, by pawn, and never empties it. The game counts two pawns as the same when they

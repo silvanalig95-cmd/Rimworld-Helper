@@ -124,12 +124,16 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => MarketGuests.Active;
 
+        public static string StandsDownWhy() => MarketGuests.Active ? "" : "RimMarket and Hospitality aren't both loaded";
+
         [HarmonyPriority(Priority.Last)]
         public static void Postfix(Reachability __instance, ref bool __result, IntVec3 start, LocalTargetInfo dest, PathEndMode peMode, TraverseParms traverseParams)
         {
-            if (__result || !MarketGuests.On) return;
+            if (__result) return;
             var p = traverseParams.pawn;
-            if (p == null || !p.Spawned || !dest.IsValid || !MarketGuests.AtStall(p.Map, dest.Cell)) return;
+            // Only another people's pawn can be a guest: the colony's own failed reaches (most of them) stop here.
+            if (p == null || p.Faction == null || p.Faction.IsPlayer || !MarketGuests.On) return;
+            if (!p.Spawned || !dest.IsValid || !MarketGuests.AtStall(p.Map, dest.Cell)) return;
             // Only the stall's own place, and never into a room visitors keep out of (a bedroom, a cold store: KeepOut).
             if (KeepOut.KeptFrom(p, dest.Cell)) return;
             try

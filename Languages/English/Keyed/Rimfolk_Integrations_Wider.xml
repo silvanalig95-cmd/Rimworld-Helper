@@ -22,6 +22,7 @@
   <CC_PM_Compat_Yes>yes</CC_PM_Compat_Yes>
   <CC_PM_Compat_YesCount>yes, {0} things written for it</CC_PM_Compat_YesCount>
   <CC_PM_Compat_NotRead>found, but Rimfolk couldn't read it (see the self-check)</CC_PM_Compat_NotRead>
+  <CC_PM_Compat_PartNotRead>found, but Rimfolk couldn't read {0}, so that part stays off (see the self-check)</CC_PM_Compat_PartNotRead>
   <CC_PM_Compat_NoneHere>None of the mods Rimfolk works with is active in this game. Rimfolk plays the same without them.</CC_PM_Compat_NoneHere>
 
 </LanguageData>

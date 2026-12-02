@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -17,7 +18,10 @@ namespace ColonyCouncil
     /// may be Suspended, and is Completed at its target. The jobs hide the base class's Trigger with their own, so the
     /// field is read from the job's own type down. The manager's work needs its Managing work type and a manager desk
     /// (FluffyManager.Building_ManagerStation). Nothing here makes a manager where the map has none; without the mod
-    /// nothing is found, and anything that can't be read leaves the bridge quiet.
+    /// nothing is found, and anything that can't be read leaves the bridge quiet. Each member is looked up on its own,
+    /// from the type it is asked of down to the nearest base that declares it (<see cref="ModMembers"/>): a member the
+    /// fork declares again over its base's threw AmbiguousMatchException from Type.GetProperty, and the player's log of
+    /// 23 November 2026 showed the whole bridge off for it ("Colony Manager's jobs couldn't be read").
     /// </summary>
     public static class ColonyManagerBridge
     {
@@ -39,7 +43,11 @@ namespace ColonyCouncil
         private static Type managerType, jobType, stationType, thresholdType, pawnKindType;
         private static PropertyInfo stackProp, suspendedProp, managedProp, completedProp, labelProp, currentProp, countsProp, forestryTypeProp;
         private static MethodInfo fullStack;
-        private static FieldInfo targetField, maxField, filterField, countTargetsField, pawnKindField, mineralsField;
+        private static FieldInfo stackField, targetField, maxField, filterField, countTargetsField, pawnKindField, mineralsField;
+
+        private static PropertyInfo Prop(Type t, string name) => ModMembers.Prop(t, name);
+
+        private static FieldInfo Fld(Type t, string name) => ModMembers.Field(t, name);
 
         private static void Look()
         {
@@ -49,26 +57,35 @@ namespace ColonyCouncil
             {
                 managerType = GenTypes.GetTypeInAnyAssembly("FluffyManager.Manager");
                 if (managerType == null) return;
-                const BindingFlags I = BindingFlags.Public | BindingFlags.Instance;
                 jobType = GenTypes.GetTypeInAnyAssembly("FluffyManager.ManagerJob");
                 stationType = GenTypes.GetTypeInAnyAssembly("FluffyManager.Building_ManagerStation");
                 thresholdType = GenTypes.GetTypeInAnyAssembly("FluffyManager.Trigger_Threshold");
                 pawnKindType = GenTypes.GetTypeInAnyAssembly("FluffyManager.Trigger_PawnKind");
-                stackProp = managerType.GetProperty("JobStack", I);
-                fullStack = stackProp?.PropertyType.GetMethod("FullStack", I, null, Type.EmptyTypes, null);
-                suspendedProp = jobType?.GetProperty("Suspended", I);
-                managedProp = jobType?.GetProperty("Managed", I);
-                completedProp = jobType?.GetProperty("Completed", I);
-                labelProp = jobType?.GetProperty("Label", I);
-                targetField = thresholdType?.GetField("TargetCount", I);
-                maxField = thresholdType?.GetField("MaxUpperThreshold", I);
-                filterField = thresholdType?.GetField("ThresholdFilter", I);
-                currentProp = thresholdType?.GetProperty("CurrentCount", I);
-                countTargetsField = pawnKindType?.GetField("CountTargets", I);
-                pawnKindField = pawnKindType?.GetField("pawnKind", I);
-                countsProp = pawnKindType?.GetProperty("Counts", I);
-                forestryTypeProp = GenTypes.GetTypeInAnyAssembly("FluffyManager.ManagerJob_Forestry")?.GetProperty("Type", I);
-                mineralsField = GenTypes.GetTypeInAnyAssembly("FluffyManager.ManagerJob_Mining")?.GetField("AllowedMinerals", I);
+                // The job stack, as a property or a field (the save keeps it as JobStack either way).
+                stackProp = Prop(managerType, "JobStack");
+                stackField = stackProp == null ? Fld(managerType, "JobStack") : null;
+                var stackType = stackProp?.PropertyType ?? stackField?.FieldType;
+                try
+                {
+                    fullStack = stackType == null ? null : AccessTools.Method(stackType, "FullStack", Type.EmptyTypes);
+                }
+                catch (Exception)
+                {
+                    fullStack = null;
+                }
+                suspendedProp = Prop(jobType, "Suspended");
+                managedProp = Prop(jobType, "Managed");
+                completedProp = Prop(jobType, "Completed");
+                labelProp = Prop(jobType, "Label");
+                targetField = Fld(thresholdType, "TargetCount");
+                maxField = Fld(thresholdType, "MaxUpperThreshold");
+                filterField = Fld(thresholdType, "ThresholdFilter");
+                currentProp = Prop(thresholdType, "CurrentCount");
+                countTargetsField = Fld(pawnKindType, "CountTargets");
+                pawnKindField = Fld(pawnKindType, "pawnKind");
+                countsProp = Prop(pawnKindType, "Counts");
+                forestryTypeProp = Prop(GenTypes.GetTypeInAnyAssembly("FluffyManager.ManagerJob_Forestry"), "Type");
+                mineralsField = Fld(GenTypes.GetTypeInAnyAssembly("FluffyManager.ManagerJob_Mining"), "AllowedMinerals");
                 if (fullStack == null || jobType == null || suspendedProp == null || targetField == null || currentProp == null)
                 {
                     broken = true;
@@ -131,12 +148,20 @@ namespace ColonyCouncil
         /// <summary>The job's own trigger: the field the job's type declares (it hides the base class's), read from the job's type down.</summary>
         private static object TriggerOf(object job)
         {
+            const BindingFlags D = BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly;
             for (var t = job.GetType(); t != null && t != typeof(object); t = t.BaseType)
             {
-                var f = t.GetField("Trigger", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
-                if (f == null) continue;
-                var v = f.GetValue(job);
-                if (v != null) return v;
+                try
+                {
+                    // A field in the versions read so far; a property is taken as well, in case a version makes it one.
+                    object v = t.GetField("Trigger", D)?.GetValue(job);
+                    if (v == null && t.GetProperty("Trigger", D) is PropertyInfo p && p.GetIndexParameters().Length == 0) v = p.GetValue(job, null);
+                    if (v != null) return v;
+                }
+                catch (Exception)
+                {
+                    // Not this level's: the next base is asked.
+                }
             }
             return null;
         }
@@ -157,7 +182,7 @@ namespace ColonyCouncil
         private static IEnumerable<object> RawJobs(Map map)
         {
             var manager = ManagerOf(map);
-            var stack = manager == null ? null : Read(stackProp, manager);
+            var stack = manager == null ? null : stackProp != null ? Read(stackProp, manager) : ReadField<object>(stackField, manager, null);
             if (stack == null) yield break;
             IEnumerable list;
             try

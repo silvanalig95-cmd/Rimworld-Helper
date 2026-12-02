@@ -362,6 +362,10 @@ namespace ColonyCouncil
     [HarmonyPatch(typeof(Lord), nameof(Lord.Notify_PawnDamaged))]
     public static class Patch_InvitedGuestHarmed
     {
+        public static bool Prepare() => People.ModActive(Guests.Mod);
+
+        public static string StandsDownWhy() => People.ModActive(Guests.Mod) ? "" : "Hospitality isn't loaded";
+
         public static void Postfix(Lord __instance, Pawn victim, DamageInfo dinfo)
         {
             if (!RimfolkPatches.On || victim == null || !InvitedGuests.Hosted(__instance)) return;

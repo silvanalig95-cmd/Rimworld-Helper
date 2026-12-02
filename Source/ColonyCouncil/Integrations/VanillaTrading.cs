@@ -104,7 +104,16 @@ namespace ColonyCouncil
             recorders = AccessTools.Field(manager, "priceHistoryRecorders");
             records = recorder != null ? AccessTools.Field(recorder, "records") : null;
             if (records != null && records.FieldType != typeof(List<float>)) records = null;
-            pending = AccessTools.Field(manager, "thingsAffectedBySoldPurchasedMarketValue");
+            // The colony's trades not yet reckoned: by the field's name as read when this was built, else by the name the
+            // player's save of 29 November 2026 keeps that dictionary under (VTE saves no field by the first name).
+            pending = null;
+            foreach (var name in new[] { "thingsAffectedBySoldPurchasedMarketValue", "playerTransactionsBySoldPurchasedMarketValue" })
+            {
+                var f = AccessTools.Field(manager, name);
+                if (f == null || f.IsStatic || f.FieldType != typeof(Dictionary<ThingDef, float>)) continue;
+                pending = f;
+                break;
+            }
             allNews = AccessTools.Field(manager, "allNews");
             if (news != null)
             {

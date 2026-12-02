@@ -442,6 +442,8 @@ namespace ColonyCouncil
 
         public static bool Prepare() => Target() != null;
 
+        public static string StandsDownWhy() => People.ModActive(Guests.Mod) ? "" : "Hospitality isn't loaded";
+
         public static MethodBase TargetMethod() => Target();
 
         private static MethodBase Target() => GenTypes.GetTypeInAnyAssembly("Hospitality.ITab_Pawn_Guest") is Type t ? AccessTools.Method(t, "FillTabGuest") : null;
@@ -475,6 +477,8 @@ namespace ColonyCouncil
         private static readonly MethodInfo SelPawnGetter = AccessTools.PropertyGetter(typeof(ITab), "SelPawn");
 
         public static bool Prepare() => Target() != null;
+
+        public static string StandsDownWhy() => People.ModActive(Guests.Mod) ? "" : "Hospitality isn't loaded";
 
         public static MethodBase TargetMethod() => Target();
 

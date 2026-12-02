@@ -43,6 +43,8 @@ namespace ColonyCouncil
     [HarmonyPatch]
     public static class Patch_CoveredLooks
     {
+        public static string StandsDownWhy() => ModsConfig.IsActive("sarg.alphagenes") ? "" : "Alpha Genes isn't loaded";
+
         private static FieldInfo thoughtField;
 
         public static bool Prepare()

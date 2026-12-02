@@ -30,8 +30,9 @@ namespace ColonyCouncil
             var type = o.GetType();
             if (!pawnLists.TryGetValue(type, out var prop))
             {
-                prop = type.GetProperty("AllPawns", BindingFlags.Public | BindingFlags.Instance);
-                if (prop != null && !typeof(IEnumerable<Pawn>).IsAssignableFrom(prop.PropertyType)) prop = null;
+                // The nearest declaration (an outpost kind that declares it again over the base's is never ambiguous).
+                prop = ModMembers.Prop(type, "AllPawns");
+                if (prop != null && (!prop.GetGetMethod(true).IsPublic || !typeof(IEnumerable<Pawn>).IsAssignableFrom(prop.PropertyType))) prop = null;
                 pawnLists[type] = prop;
             }
             if (prop == null) return Enumerable.Empty<Pawn>();

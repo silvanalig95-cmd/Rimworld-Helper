@@ -115,6 +115,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => PokeWorldLink.Active;
 
+        public static string StandsDownWhy() => PokeWorldLink.Active ? "" : "PokéWorld isn't loaded";
+
         [HarmonyPriority(Priority.First)]
         public static void Postfix(bool __result) => PokeWorldTaming.canTameBefore = __result;
     }
@@ -124,6 +126,8 @@ namespace ColonyCouncil
     public static class Patch_PokemonCanTameAfter
     {
         public static bool Prepare() => PokeWorldLink.Active;
+
+        public static string StandsDownWhy() => PokeWorldLink.Active ? "" : "PokéWorld isn't loaded";
 
         [HarmonyPriority(Priority.Last)]
         public static void Postfix(Pawn pawn, ref bool __result)
@@ -138,6 +142,8 @@ namespace ColonyCouncil
     {
         public static bool Prepare() => PokeWorldLink.Active;
 
+        public static string StandsDownWhy() => PokeWorldLink.Active ? "" : "PokéWorld isn't loaded";
+
         [HarmonyPriority(Priority.First)]
         public static void Postfix(bool __result) => PokeWorldTaming.boxBefore = __result;
     }
@@ -147,6 +153,8 @@ namespace ColonyCouncil
     public static class Patch_PokemonTameBoxAfter
     {
         public static bool Prepare() => PokeWorldLink.Active;
+
+        public static string StandsDownWhy() => PokeWorldLink.Active ? "" : "PokéWorld isn't loaded";
 
         [HarmonyPriority(Priority.Last)]
         public static void Postfix(Pawn pawn, ref bool __result)
@@ -160,6 +168,8 @@ namespace ColonyCouncil
     public static class Patch_PokemonTameChance
     {
         public static bool Prepare() => PokeWorldLink.Active;
+
+        public static string StandsDownWhy() => PokeWorldLink.Active ? "" : "PokéWorld isn't loaded";
 
         public static void Prefix(Pawn recipient)
         {
@@ -186,6 +196,8 @@ namespace ColonyCouncil
     public static class Patch_PokemonTamedObeys
     {
         public static bool Prepare() => PokeWorldLink.Active && TargetMethod() != null;
+
+        public static string StandsDownWhy() => PokeWorldLink.Active ? "" : "PokéWorld isn't loaded";
 
         public static MethodBase TargetMethod() => AccessTools.Method(typeof(InteractionWorker_RecruitAttempt), nameof(InteractionWorker_RecruitAttempt.DoRecruit),
             new[] { typeof(Pawn), typeof(Pawn), typeof(string).MakeByRefType(), typeof(string).MakeByRefType(), typeof(bool), typeof(bool) });
