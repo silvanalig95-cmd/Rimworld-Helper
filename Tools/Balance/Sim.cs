@@ -143,6 +143,10 @@ namespace Balance
         public float ailmentDays;
         /// <summary>Days with each ailment, all colonists together (for the report's list of what fills the time).</summary>
         public readonly Dictionary<string, double> ailmentDaysBy = new Dictionary<string, double>();
+        /// <summary>How often each ailment came on in the measured year, all colonists together (AilmentRates.cs, with --ailments).</summary>
+        public readonly Dictionary<string, int> onsetsBy = new Dictionary<string, int>();
+        /// <summary>How often each setback was given in the measured year, all colonists together (AilmentRates.cs).</summary>
+        public readonly Dictionary<string, int> setbacksBy = new Dictionary<string, int>();
         private int hour;
         private readonly List<Wish> wishes = new List<Wish>();
         private readonly Dictionary<string, int> defLast = new Dictionary<string, int>();
@@ -512,6 +516,7 @@ namespace Balance
             }
             float own = t.Stage(stage);
             factor = SetbackMath.AtLeastOnePoint(own, factor * BadScale(c));
+            if (Measuring) setbacksBy[thought] = setbacksBy.GetValueOrDefault(thought) + 1;
             if (!Moment(c, t, own * factor)) AddMemory(c, t, own * factor);
         }
 
@@ -1622,11 +1627,21 @@ namespace Balance
 
         private int EverydayCount(Colonist c) => c.ails.Count(a => !a.info.serious);
 
-        private bool CanGet(Colonist c, AilmentInfo a, bool roomAsked = false)
+        /// <summary>The key of a colonist's last everyday ailment with a message, for the gap (AilmentMath.EverydayGapDays).</summary>
+        private const string SpacedKey = "|spaced";
+
+        /// <summary>The gap in days (BALANCE_GAP=days to try another).</summary>
+        private static readonly float GapDays = float.TryParse(Environment.GetEnvironmentVariable("BALANCE_GAP"), System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture, out float g) ? g : AilmentMath.EverydayGapDays;
+
+        private bool CanGet(Colonist c, AilmentInfo a, bool roomAsked = false, bool caught = false)
         {
             if (!set.B("ailments") || (a.serious && !set.B("seriousIllnesses"))) return false;
             if (c.ails.Any(x => x.info == a)) return false;
             if (c.ailLast.TryGetValue(a.name, out int t) && hour - t < a.cooldownDays * 24) return false;
+            // One at a time, spaced out: a cold going round doesn't wait (AilmentTracker.CanGet).
+            if (!caught && AilmentMath.Spaced(a.serious, a.quiet, a.lingering) && c.ailLast.TryGetValue(SpacedKey, out int sp)
+                && !AilmentMath.Rested(sp, hour, 24, GapDays)) return false;
             if (a.serious)
             {
                 // The catching clock's victims were asked the colony's room and the budget's, and spared, as it picked them.
@@ -1792,11 +1807,19 @@ namespace Balance
             if (a.serious) TwoAtOnce(c, true);
             c.ails.Add(new Ail { info = a, until = hour + Math.Max(1, (int)(days * 24)), mood = mood });
             c.ailLast[a.name] = hour;
+            Onset(c, a);
             if (a.serious) SeriousStarted();
             Count(a.serious ? "serious illnesses" : a.lingering ? "after-effects" : "ailments");
             if (a.lingering) return;
             if (a.serious) Send("health", Channel.Letter);
             else News("ailments", !a.quiet);
+        }
+
+        /// <summary>An ailment came on (counted in the measured year only).</summary>
+        private void Onset(Colonist c, AilmentInfo a)
+        {
+            if (AilmentMath.Spaced(a.serious, a.quiet, a.lingering)) c.ailLast[SpacedKey] = hour;
+            if (Measuring) onsetsBy[a.name] = onsetsBy.GetValueOrDefault(a.name) + 1;
         }
 
         private void EndAilment(Colonist c, Ail x)
@@ -1901,12 +1924,13 @@ namespace Balance
             var chosen = order.Take(n).ToList();
             if (serious) chosen = Spare(chosen, order);
             foreach (var c in chosen)
-                if (CanGet(c, a, serious))
+                if (CanGet(c, a, serious, true))
                 {
                     var (days, mood) = Course(a, a.initialSeverity);
                     if (serious) TwoAtOnce(c, true);
                     c.ails.Add(new Ail { info = a, until = hour + Math.Max(1, (int)(days * 24)), mood = mood });
                     c.ailLast[a.name] = hour;
+                    Onset(c, a);
                     got++;
                 }
             if (got == 0) return;

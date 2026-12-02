@@ -183,10 +183,11 @@
         <spreadNeedsDirt>true</spreadNeedsDirt>
         <spreadWhileTended>0.2</spreadWhileTended>
         <startSeverity>0.3~0.45</startSeverity>
-        <gotText>{PAWN_nameDef} has an itchy red ring on {PAWN_possessive} arm: ringworm, from the animals.</gotText>
+        <gotText>[!spread] {PAWN_nameDef} has an itchy red ring on {PAWN_possessive} arm: ringworm, from the animals.</gotText>
         <gotTexts>
           <li>[again] {PAWN_nameDef} has ringworm again, a new ring on the other arm.</li>
-          <li>[child] {PAWN_nameDef} came in from the animals with an itchy red ring on {PAWN_possessive} wrist: ringworm.</li>
+          <li>[child][!spread] {PAWN_nameDef} came in from the animals with an itchy red ring on {PAWN_possessive} wrist: ringworm.</li>
+          <li>[spread] {PAWN_nameDef} has an itchy red ring on {PAWN_possessive} arm: ringworm, caught from someone who sleeps in the same room.</li>
         </gotTexts>
         <notes>
           <li>A salve on it twice a day, and the bedding washed. Keep it covered.</li>

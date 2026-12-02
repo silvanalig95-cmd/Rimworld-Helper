@@ -22,6 +22,13 @@
     <Compile Include="../../Source/ColonyCouncil/Pressures/PressureMath.cs" Link="Linked/PressureMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Setbacks/SetbackMath.cs" Link="Linked/SetbackMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/SettingsCatalog.cs" Link="Linked/SettingsCatalog.cs" />
+    <!-- What the settings catalog's descriptions read (the pace, the events' and quests' records, the faces). -->
+    <Compile Include="../../Source/ColonyCouncil/Story/StoryPaceMath.cs" Link="Linked/StoryPaceMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Story/EventRecordMath.cs" Link="Linked/EventRecordMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Story/QuestPlaceMath.cs" Link="Linked/QuestPlaceMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/Faces/*Math.cs" Link="Linked/Faces/%(Filename)%(Extension)" />
+    <Compile Include="../../Source/ColonyCouncil/UI/WindowFrameMath.cs" Link="Linked/WindowFrameMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/SkinMath.cs" Link="Linked/SkinMath.cs" />
     <!-- The teller and the colony's pace (Scenes.cs, with &#45;&#45;scenes and &#45;&#45;tell): the very rules the game keeps. -->
     <Compile Include="../../Source/ColonyCouncil/Lean/Sched.cs" Link="Linked/Sched.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/TellMath.cs" Link="Linked/TellMath.cs" />

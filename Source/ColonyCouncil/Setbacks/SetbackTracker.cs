@@ -1012,12 +1012,24 @@ namespace ColonyCouncil
             int now = Now;
             last.RemoveAll(kv => kv.Value > now || now - kv.Value > GenDate.TicksPerDay * 20);
             CouncilGameComponent.PruneByPawn(last);
-            built.RemoveAll(r => r == null || r.builder == null || r.builder.Dead || !People.StillOurs(r.builder));
+            PruneRecords(now);
+            var maps = new HashSet<int>(Find.Maps.Select(m => m.uniqueID));
+            foreach (var k in lastGathering.Keys.Where(k => !maps.Contains(k)).ToList()) lastGathering.Remove(k);
+        }
+
+        /// <summary>
+        /// Who built what and who sowed which field, kept only for the colony's own people (and a sowing for 90 days): someone
+        /// gone, dead or no longer the colony's drops out, so no saved record points at a pawn the game has let go.
+        /// </summary>
+        private void PruneRecords(int now)
+        {
+            built.RemoveAll(r => r == null || r.builder == null || !People.StillOurs(r.builder));
             builtById = null;
             foreach (var r in sown)
             {
+                if (r == null) continue;
                 for (int i = r.sowers.Count - 1; i >= 0; i--)
-                    if (r.sowers[i] == null || r.sowers[i].Dead || now - r.ticks[i] > GenDate.TicksPerDay * 90)
+                    if (r.sowers[i] == null || !People.StillOurs(r.sowers[i]) || now - r.ticks[i] > GenDate.TicksPerDay * 90)
                     {
                         r.sowers.RemoveAt(i);
                         r.ticks.RemoveAt(i);
@@ -1025,8 +1037,6 @@ namespace ColonyCouncil
             }
             sown.RemoveAll(r => r == null || r.sowers.Count == 0);
             sownByKey = null;
-            var maps = new HashSet<int>(Find.Maps.Select(m => m.uniqueID));
-            foreach (var k in lastGathering.Keys.Where(k => !maps.Contains(k)).ToList()) lastGathering.Remove(k);
         }
 
         // ---------------- Saving ----------------
@@ -1034,11 +1044,8 @@ namespace ColonyCouncil
         public override void ExposeData()
         {
             base.ExposeData();
-            if (Scribe.mode == LoadSaveMode.Saving)
-            {
-                built.RemoveAll(r => r == null || r.builder == null || r.builder.Dead);
-                sown.RemoveAll(r => r == null || r.sowers.Count == 0);
-            }
+            // The same pruning as the day's before writing: a pawn let go since then is never written as a reference.
+            if (Scribe.mode == LoadSaveMode.Saving) PruneRecords(Now);
             Scribe_Collections.Look(ref built, "built", LookMode.Deep);
             Scribe_Collections.Look(ref sown, "sown", LookMode.Deep);
             Scribe_Collections.Look(ref last, "last", LookMode.Value, LookMode.Value);

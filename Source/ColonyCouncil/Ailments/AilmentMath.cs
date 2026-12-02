@@ -129,5 +129,27 @@ namespace ColonyCouncil
 
         /// <summary>The factor on a meal or a drink for someone who has (or hasn't) had fruit or vegetables lately (gout: 0.5 when they have).</summary>
         public static float FreshFactor(bool ateFresh, float factor) => ateFresh ? factor : 1f;
+
+        /// <summary>
+        /// Days a colonist is spared a new everyday ailment from what they do, after one that came with a message: a season
+        /// (the review of the ailments, 2 December 2026, docs/review-ailments-setbacks.md). The everyday ailments with a
+        /// message came about twice as often as the game's own food poisoning and diseases together in an average colony,
+        /// and in bunches in a neglected one; now each colonist has at most one from their day in a season. A cold going
+        /// round, what passes between roommates and the serious illnesses don't wait for it.
+        /// </summary>
+        public const float EverydayGapDays = 15f;
+
+        /// <summary>
+        /// An everyday ailment that keeps the gap: one that comes with a message (not a quiet one like hiccups, not what an
+        /// illness leaves behind, not a serious illness).
+        /// </summary>
+        public static bool Spaced(bool serious, bool quiet, bool lingering) => !serious && !quiet && !lingering;
+
+        /// <summary>
+        /// The gap since their last everyday ailment with a message has passed (or there was none: <paramref name="lastTick"/>
+        /// below nothing, or a time from a save played on).
+        /// </summary>
+        public static bool Rested(int lastTick, int now, int dayTicks, float gapDays = EverydayGapDays) =>
+            lastTick < 0 || lastTick > now || now - lastTick >= gapDays * dayTicks;
     }
 }

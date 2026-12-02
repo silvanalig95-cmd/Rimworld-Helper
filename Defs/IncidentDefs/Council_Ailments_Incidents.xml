@@ -155,7 +155,7 @@
           <li>[one] {PAWN_nameDef} woke up asking about a room the colony doesn't have. It's dreamfever.</li>
           <li>[again] Dreamfever is back. These colonists are sleeping badly and waking unsure of what was real:</li>
         </letters>
-        <letterAfter>It spreads among people who sleep close together, and passes in under a week.</letterAfter>
+        <letterAfter>It came to these few at once, and passes in under a week.</letterAfter>
       </li>
     </modExtensions>
   </IncidentDef>

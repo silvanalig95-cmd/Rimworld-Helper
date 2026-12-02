@@ -388,7 +388,9 @@ namespace ColonyCouncil
         /// </summary>
         public static string Pick(string first, List<string> more, Pawn p, params string[] extra)
         {
-            if (more.NullOrEmpty()) return first;
+            // The first line may carry a tag of its own ([!spread]: not for a case caught from a roommate), never shown.
+            string plain = first != null ? Flavor.Strip(first) : null;
+            if (more.NullOrEmpty()) return plain;
             var all = new List<string>(more.Count + 1);
             if (!first.NullOrEmpty()) all.Add(first);
             all.AddRange(more);
@@ -396,7 +398,7 @@ namespace ColonyCouncil
             foreach (var t in extra)
                 if (!t.NullOrEmpty())
                     tags.Add(t);
-            return Flavor.PickFresh(all, tags, more) ?? first;
+            return Flavor.PickFresh(all, tags, more) ?? plain;
         }
     }
 }

@@ -277,7 +277,8 @@ namespace ColonyCouncil
                 if ((mask & (1L << t)) != 0) d.hours[t] += 1f;
             Announce(p);
             if (!circumstance) return;
-            // Counted causes: once the day holds enough hours of it, one roll a day.
+            // Counted causes: once the day holds enough hours of it, one roll a day; one cause brings one ailment a day at
+            // most (a day's wading gives athlete's foot or leeches, not both).
             foreach (var def in Defs)
             {
                 var info = InfoOf(def);
@@ -285,11 +286,13 @@ namespace ColonyCouncil
                 foreach (var c in info.causes)
                 {
                     if (c == null || !AilmentChecks.Counted(c.trigger) || d.hours[(int)c.trigger] < c.hours) continue;
+                    string gave = GaveKey(c.trigger);
+                    if (d.rolled.Contains(gave)) continue;
                     string key = def.defName + "|" + (int)c.trigger;
                     if (!d.rolled.Add(key)) continue;
                     if (!Rand.Chance(c.chance * Freq * PersonFactor(p, info) * Boost(p, c) * Lean(info))) continue;
                     if (!CanGet(p, def, info, false)) continue;
-                    Give(p, def, info, false);
+                    if (Give(p, def, info, false)) d.rolled.Add(gave);
                 }
             }
             // Lice go round with the everyday ailments; the serious ones only while they're on.
@@ -302,6 +305,9 @@ namespace ColonyCouncil
             if (!d.rolled.Contains("Wound")) Wounds(p, d);
             if (!d.rolled.Contains("AfterCold")) AfterCold(p, d);
         }
+
+        /// <summary>The day's note that a counted cause has brought an ailment already (one a day from each cause).</summary>
+        private static string GaveKey(AilmentTrigger t) => "gave|" + (int)t;
 
         /// <summary>
         /// The ailments given through the harm service's cap take their turn within its shared budget (Harm.PassOf: the
@@ -400,6 +406,9 @@ namespace ColonyCouncil
             if (info.once && HadBefore(p, def)) return false;
             int now = Find.TickManager.TicksGame;
             if (last.TryGetValue(p.ThingID + "|" + def.defName, out int t) && t <= now && now - t < info.cooldownDays * GenDate.TicksPerDay) return false;
+            // One at a time, spaced out: an everyday ailment with a message waits some days after their last one
+            // (AilmentMath.EverydayGapDays); what passes between roommates doesn't wait.
+            if (!spreading && AilmentMath.Spaced(info.serious, info.quiet, info.lingering) && !Rested(p, now)) return false;
             try
             {
                 if (p.health.immunity.DiseaseContractChanceFactor(def) <= 0f) return false;
@@ -416,6 +425,27 @@ namespace ColonyCouncil
             }
             return EverydayCount(p) < MaxEverydayAtOnce;
         }
+
+        /// <summary>
+        /// They carry one of Rimfolk's ailments that comes from this (insect bites from the insects, a stiff neck from a hard
+        /// bed): a nuisance of the same cause adds nothing to it (Strangers/Nuisances.cs).
+        /// </summary>
+        public static bool CarriesFrom(Pawn p, AilmentTrigger t)
+        {
+            var hs = p?.health?.hediffSet?.hediffs;
+            if (hs == null) return false;
+            for (int i = 0; i < hs.Count; i++)
+                if (InfoOf(hs[i]?.def)?.HasCause(t) ?? false)
+                    return true;
+            return false;
+        }
+
+        /// <summary>The key in <see cref="last"/> of their last everyday ailment with a message, for the gap.</summary>
+        private static string SpacedKey(Pawn p) => p.ThingID + "|spaced";
+
+        /// <summary>The gap since their last everyday ailment with a message has passed (AilmentMath.EverydayGapDays).</summary>
+        public bool Rested(Pawn p, int now) =>
+            p == null || !last.TryGetValue(SpacedKey(p), out int t) || AilmentMath.Rested(t, now, GenDate.TicksPerDay);
 
         private static int EverydayCount(Pawn p)
         {
@@ -465,7 +495,8 @@ namespace ColonyCouncil
             }
         }
 
-        private void Give(Pawn p, HediffDef def, HediffCompProperties_Ailment info, bool spreading)
+        /// <summary>Gives it (through the harm service for the land's and the work's); false when it didn't take.</summary>
+        private bool Give(Pawn p, HediffDef def, HediffCompProperties_Ailment info, bool spreading)
         {
             Hediff h;
             if (info.capped)
@@ -473,14 +504,14 @@ namespace ColonyCouncil
                 // Through the harm service, which checks the cap again and counts it.
                 bool race = def.CompProps<HediffCompProperties_Immunizable>() != null;
                 h = Harm.Ail(p, def, race ? def.initialSeverity : info.startSeverity.RandomInRange, HarmKinds.LandAilments, info.hurt);
-                if (h == null) return;
+                if (h == null) return false;
             }
             else
             {
                 h = HediffMaker.MakeHediff(def, p);
                 if (h.TryGetComp<HediffComp_Immunizable>() == null) h.Severity = info.startSeverity.RandomInRange;
                 p.health.AddHediff(h);
-                if (!p.health.hediffSet.hediffs.Contains(h)) return;
+                if (!p.health.hediffSet.hediffs.Contains(h)) return false;
             }
             int now = Find.TickManager.TicksGame;
             bool again = HadBefore(p, def);
@@ -496,7 +527,8 @@ namespace ColonyCouncil
                 seriousNow.Add(def);
                 casesNow[def] = CasesOf(def) + 1;
             }
-            if (h.Visible) Shown(p, h, info, again);
+            if (h.Visible) Shown(p, h, info, again, spreading);
+            return true;
         }
 
         private void Remember(Pawn p, HediffDef def, int now)
@@ -504,6 +536,10 @@ namespace ColonyCouncil
             last[p.ThingID + "|" + def.defName] = now;
             last[p.ThingID + "|any"] = now;
             had.Add(p.ThingID + "|" + def.defName);
+            // The gap before the next everyday ailment with a message starts with this one, however it came (a cold going
+            // round, a hurt of the harm service's: Notify_Caught).
+            var info = InfoOf(def);
+            if (info != null && AilmentMath.Spaced(info.serious, info.quiet, info.lingering)) last[SpacedKey(p)] = now;
         }
 
         public bool HadBefore(Pawn p, HediffDef def) => p != null && def != null && had.Contains(p.ThingID + "|" + def.defName);
@@ -529,9 +565,11 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The first time an illness shows: a message for an everyday one, a letter with a doctor's note for a serious
-        /// one, and now and then a line in their journal. <paramref name="again"/>: they've had it before (lines tagged [again]).
+        /// one, and now and then a line in their journal. <paramref name="again"/>: they've had it before (lines tagged [again]);
+        /// <paramref name="spread"/>: caught from someone in the same room (lines tagged [spread], and [!spread] for the
+        /// lines that name the ailment's own cause).
         /// </summary>
-        private void Shown(Pawn p, Hediff h, HediffCompProperties_Ailment info, bool again = false)
+        private void Shown(Pawn p, Hediff h, HediffCompProperties_Ailment info, bool again = false, bool spread = false)
         {
             if (!announced.Add(h.loadID)) return;
             if (info.serious)
@@ -545,7 +583,7 @@ namespace ColonyCouncil
                 string text;
                 try
                 {
-                    string raw = AilmentTexts.Pick(info.gotText, info.gotTexts, p, again ? "again" : null);
+                    string raw = AilmentTexts.Pick(info.gotText, info.gotTexts, p, again ? "again" : null, spread ? "spread" : null);
                     text = raw.NullOrEmpty() ? null : raw.Formatted(p.Named("PAWN"), NameOf(h.def).Named("ILLNESS")).Resolve();
                 }
                 catch (Exception e)
@@ -1579,9 +1617,11 @@ namespace ColonyCouncil
                          return i <= 0 || !ids.Contains(kv.Value.Substring(0, i));
                      }).Select(kv => kv.Key).ToList())
                 healing.Remove(k);
-            // Hediffs that are gone: the colonists' current ones are all that matter.
+            // Hediffs that are gone: the colony's people's current ones are all that matter, wherever they are. Someone away
+            // (a journey, an outpost, a season with another people) keeps theirs, or a serious illness they carry would get
+            // its letter again on their return and a wound already rolled for tetanus another roll.
             var live = new HashSet<int>();
-            foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.ToList())
+            foreach (var p in OursAnywhere())
             {
                 var hs = p?.health?.hediffSet?.hediffs;
                 if (hs == null) continue;
@@ -1593,6 +1633,22 @@ namespace ColonyCouncil
             foreach (var k in doctors.Keys.Where(k => !live.Contains(k)).ToList()) doctors.Remove(k);
             foreach (var p in days.Keys.Where(p => p == null || p.Dead || p.Destroyed || !Eligible(p)).ToList()) days.Remove(p);
             PruneBudget();
+        }
+
+        /// <summary>
+        /// The colony's people anywhere: on the maps, in caravans and transporters, waiting in the world (a journey, a stay
+        /// away) or at an outpost.
+        /// </summary>
+        private static List<Pawn> OursAnywhere()
+        {
+            var seen = new HashSet<Pawn>();
+            foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.ToList())
+                if (p != null) seen.Add(p);
+            foreach (var p in PawnsFinder.AllMapsWorldAndTemporary_Alive.ToList())
+                if (p != null && p.Faction == Faction.OfPlayer && People.StillOurs(p)) seen.Add(p);
+            foreach (var p in People.OffMapColonists().ToList())
+                if (p != null && People.StillOurs(p)) seen.Add(p);
+            return seen.ToList();
         }
 
         public override void ExposeData()
