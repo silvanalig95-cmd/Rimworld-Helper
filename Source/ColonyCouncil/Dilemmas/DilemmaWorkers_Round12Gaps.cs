@@ -167,12 +167,42 @@ namespace ColonyCouncil
             return GenStuff.AllowedStuffsFor(desk).Where(s => map.resourceCounter.GetCount(s) >= desk.costStuffCount).OrderByDescending(s => map.resourceCounter.GetCount(s)).FirstOrDefault();
         }
 
-        /// <summary>A place for a desk in the colony's warm hall: the dining room or the rec room, against nothing in the way.</summary>
+        /// <summary>
+        /// The room keeps the role it has with <paramref name="building"/> placed in it, by the game's own scores (each room role's
+        /// worker, with what the building would add to it), as the game gives a room the role that scores it highest. The review
+        /// of the open ends: Biotech counts school desks toward a classroom, and one desk could make a dining room with a table
+        /// or two a classroom, its dining room's mood gone.
+        /// </summary>
+        public static bool KeepsRole(Room room, ThingDef building)
+        {
+            var now = room?.Role;
+            if (now == null || building == null) return true;
+            var roles = DefDatabase<RoomRoleDef>.AllDefsListForReading;
+            var scores = new List<float>(roles.Count);
+            foreach (var r in roles)
+            {
+                float s;
+                try
+                {
+                    s = r.Worker.GetScore(room) + r.Worker.GetScoreDeltaIfBuildingPlaced(room, building);
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("a room's role with a building in it", e);
+                    s = float.NaN;
+                }
+                scores.Add(s);
+            }
+            int top = ReviewOpenEndsMath.TopRole(scores);
+            return top >= 0 && roles[top] == now;
+        }
+
+        /// <summary>A place for a desk in the colony's warm hall: the dining room or the rec room, one it stays (<see cref="KeepsRole"/>), against nothing in the way.</summary>
         public static IntVec3 DeskPlace(Map map, ThingDef desk, ThingDef stuff, out Rot4 rot)
         {
             rot = Rot4.South;
             if (map == null || desk == null) return IntVec3.Invalid;
-            var rooms = map.regionGrid.AllRooms.Where(r => r != null && !r.PsychologicallyOutdoors && !r.IsHuge && !r.IsPrisonCell && RoomUtil.IsCommonRoom(r))
+            var rooms = map.regionGrid.AllRooms.Where(r => r != null && !r.PsychologicallyOutdoors && !r.IsHuge && !r.IsPrisonCell && RoomUtil.IsCommonRoom(r) && KeepsRole(r, desk))
                 .OrderByDescending(r => r.CellCount).ToList();
             foreach (var room in rooms)
                 foreach (var c in room.Cells.OrderBy(c => c.DistanceToSquared(room.Cells.First())))

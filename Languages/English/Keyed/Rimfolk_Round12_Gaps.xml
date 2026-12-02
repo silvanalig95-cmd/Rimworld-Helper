@@ -23,7 +23,7 @@
   <!-- ===================== Council: the children's winter lessons ===================== -->
   <CC_R12G_NoDeskKind>The colony can't build a school desk.</CC_R12G_NoDeskKind>
   <CC_R12G_DeskThere>The colony already has a school desk.</CC_R12G_DeskThere>
-  <CC_R12G_NoDeskPlace>There is no room for a school desk in the dining room or the rec room now, or not enough to build it from.</CC_R12G_NoDeskPlace>
+  <CC_R12G_NoDeskPlace>There is no room for a school desk in the dining room or the rec room now, none that would still be a dining or rec room with a desk in it, or not enough to build it from.</CC_R12G_NoDeskPlace>
   <CC_R12G_Impact_Desk>a {DESK} of {STUFF} marked in the {ROOM} for the builders; the colony's teachers can give lessons at it</CC_R12G_Impact_Desk>
   <CC_R12G_Impact_DeskBrief>a school desk</CC_R12G_Impact_DeskBrief>
   <CC_R12G_DeskMarked>A {DESK} is marked for the children's lessons.</CC_R12G_DeskMarked>

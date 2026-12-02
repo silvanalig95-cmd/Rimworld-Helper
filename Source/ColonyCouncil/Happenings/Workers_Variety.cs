@@ -121,8 +121,26 @@ namespace ColonyCouncil
                 var silver = ThingMaker.MakeThing(ThingDefOf.Silver);
                 silver.stackCount = Mathf.Min(amount, ThingDefOf.Silver.stackLimit);
                 amount -= silver.stackCount;
-                GenPlace.TryPlaceThing(silver, cell, map, ThingPlaceMode.Near);
+                SetDown(silver, cell, map);
             }
+        }
+
+        /// <summary>
+        /// Something handed over, set down near <paramref name="near"/> as the game sets things down; where it finds no room there
+        /// (a corner packed full, a closed room), near the spot where traders leave their goods, then anywhere a drop can land.
+        /// The review of the open ends: the stack the game found no room for was never set down, and was lost. True once it lies
+        /// on the map (or went onto a stack there).
+        /// </summary>
+        public static bool SetDown(Thing t, IntVec3 near, Map map)
+        {
+            if (t == null || map == null) return false;
+            if (near.IsValid && near.InBounds(map) && GenPlace.TryPlaceThing(t, near, map, ThingPlaceMode.Near)) return true;
+            if (t.Destroyed || t.Spawned) return true;
+            var trade = DropCellFinder.TradeDropSpot(map);
+            if (trade.IsValid && trade.InBounds(map) && GenPlace.TryPlaceThing(t, trade, map, ThingPlaceMode.Near)) return true;
+            if (t.Destroyed || t.Spawned) return true;
+            var any = DropCellFinder.RandomDropSpot(map, true);
+            return any.IsValid && any.InBounds(map) && GenPlace.TryPlaceThing(t, any, map, ThingPlaceMode.Near);
         }
 
         /// <summary>"wood x40", the way the game writes a number of something.</summary>

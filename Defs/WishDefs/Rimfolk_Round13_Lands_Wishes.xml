@@ -67,7 +67,7 @@
     <defName>Rimfolk_R13L_Wish_FrostStore</defName>
     <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
     <label>a store out in the frost</label>
-    <description>On the tundra or in the boreal forest, in the deep cold, a cook sees the colony's raw food kept warm enough to spoil while the land outside would freeze it. They want a store marked out under the open sky, where the cold keeps the meat. In the thaw it should be cleared again, or the food in it will turn.</description>
+    <description>On the tundra or in the boreal forest, in the deep cold, a cook sees the colony's raw food kept warm enough to spoil while the land outside would freeze it. They want a store marked out in the open, where the cold keeps the meat. In the thaw it should be cleared again, or the food in it will turn.</description>
     <workerClass>ColonyCouncil.R13LWishWorker_FrostStore</workerClass>
     <category>Work</category>
     <weight>0.9</weight>
@@ -78,7 +78,7 @@
     <envy>0</envy>
     <objectionChance>0.1</objectionChance>
     <talkInteraction>Council_Talk_Food</talkInteraction>
-    <fulfilledWhen>A store for the meat lies out in the frost, below freezing. Promised, a small store is marked out under the sky near the kitchen, taking the colony's raw meat and raw food first.</fulfilledWhen>
+    <fulfilledWhen>A store for the meat lies out in the frost, below freezing. Promised, a small store is marked out in the open near the kitchen, taking the colony's raw meat and raw food first, with a roof marked over it where a wall nearby can hold one.</fulfilledWhen>
     <request>
       <plain>
         <li>It's freezing out there and the meat is going off in here, and that makes no sense to me.</li>

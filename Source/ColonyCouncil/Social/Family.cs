@@ -291,19 +291,40 @@ namespace ColonyCouncil
             // once the fight is over: a raider taken in the middle of it is looked at the first hour after, not marked as
             // looked at while the question waits out the fight (the review of casting).
             if (MapFacts.ThreatOn(map)) return;
+            int now = Find.TickManager.TicksGame;
             foreach (var x in map.mapPawns.PrisonersOfColonySpawned)
             {
-                if (!asked.Add(x.thingIDNumber)) continue;
-                if (!colonists.Any(c => Of(c, x))) continue;
-                (DilemmaTracker.For(map) ?? comp.dilemmas).TryFire(false, d => d.defName == "Council_DlmS_KinInChains");
+                if (asked.Contains(x.thingIDNumber)) continue;
+                if (!colonists.Any(c => Of(c, x)))
+                {
+                    asked.Add(x.thingIDNumber);
+                    continue;
+                }
+                // Held back by a question already waiting, or the council not asking just now: looked at again the next hour, for
+                // the first days they are held (the review of the open ends: marked as looked at, the question about them never came).
+                if (!firstSeen.TryGetValue(x.thingIDNumber, out int since)) firstSeen[x.thingIDNumber] = since = now;
+                if ((DilemmaTracker.For(map) ?? comp.dilemmas).TryFire(false, d => d.defName == "Council_DlmS_KinInChains")
+                    || ReviewOpenEndsMath.KinAskOver(now - since, GenDate.TicksPerDay))
+                    asked.Add(x.thingIDNumber);
             }
-            if (asked.Count > 300) asked.Clear();
+            if (asked.Count > 300)
+            {
+                asked.Clear();
+                firstSeen.Clear();
+            }
         }
 
         /// <summary>Prisoners looked at for family once this session (a question about them is the dilemma's own to time).</summary>
         private static readonly HashSet<int> asked = new HashSet<int>();
 
-        public static void Reset() => asked.Clear();
+        /// <summary>When a prisoner of a colonist's family was first looked at this session, while their question waits to be asked.</summary>
+        private static readonly Dictionary<int, int> firstSeen = new Dictionary<int, int>();
+
+        public static void Reset()
+        {
+            asked.Clear();
+            firstSeen.Clear();
+        }
 
         // ---------------- A death in the family by marriage ----------------
 

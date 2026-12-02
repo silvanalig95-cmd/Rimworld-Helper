@@ -68,8 +68,8 @@
   <CC_R13L_Promise_DryBed>{FOR_nameDef}'s {SUBJECT} is marked to be moved indoors, into a room under a roof.</CC_R13L_Promise_DryBed>
   <CC_R13L_SelfHelp_DryBed>{FOR_nameDef} got tired of waiting and marked {FOR_possessive} {SUBJECT} to be moved indoors.</CC_R13L_SelfHelp_DryBed>
   <CC_R13L_Reason_FrostStore>{PAWN_nameDef} sees the colony's raw food kept warm enough to spoil, while the land outside is cold enough to freeze it.</CC_R13L_Reason_FrostStore>
-  <CC_R13L_Promise_FrostStore>A small store is marked out under the sky near the kitchen, where the frost keeps the meat. It takes the colony's raw meat and raw food first.</CC_R13L_Promise_FrostStore>
-  <CC_R13L_SelfHelp_FrostStore>{FOR_nameDef} got tired of waiting and marked out a store under the sky near the kitchen, where the frost keeps the meat.</CC_R13L_SelfHelp_FrostStore>
+  <CC_R13L_Promise_FrostStore>A small store is marked out in the open near the kitchen, where the frost keeps the meat, with a roof marked over it where a wall nearby can hold one. It takes the colony's raw meat and raw food first.</CC_R13L_Promise_FrostStore>
+  <CC_R13L_SelfHelp_FrostStore>{FOR_nameDef} got tired of waiting and marked out a store in the open near the kitchen, where the frost keeps the meat, with a roof over it where a wall nearby can hold one.</CC_R13L_SelfHelp_FrostStore>
 
   <!-- ===================== Ambitions ===================== -->
   <CC_R13L_Goal_Garden>{0} flowers sown and growing in the colony's home ground ({1} now; the colony can sow {2})</CC_R13L_Goal_Garden>

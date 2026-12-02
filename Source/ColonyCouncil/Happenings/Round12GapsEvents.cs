@@ -219,7 +219,23 @@ namespace ColonyCouncil
             if (map == null) return null;
             bool power = map.powerNetManager?.AllNetsListForReading?.Any(n => n.CurrentEnergyGainRate() > 0f) ?? false;
             if (power && ThingDefOf.Heater != null && Avail.CanBuild(ThingDefOf.Heater, map)) return ThingDefOf.Heater;
-            return ThingDefOf.Campfire != null && Avail.CanBuild(ThingDefOf.Campfire, map) ? ThingDefOf.Campfire : null;
+            return Campfire(map);
+        }
+
+        /// <summary>The game's campfire, where the colony can build one, else null.</summary>
+        public static ThingDef Campfire(Map map) => ThingDefOf.Campfire != null && Avail.CanBuild(ThingDefOf.Campfire, map) ? ThingDefOf.Campfire : null;
+
+        /// <summary>
+        /// A powered building marked at <paramref name="c"/> gets power there: something that carries power (a conduit, a
+        /// battery, a generator) of a net with power coming in lies within the game's reach of the cell, as the game connects
+        /// it (PowerConnectionMaker). The review of the open ends: a heater, a cooler or a standing lamp was marked wherever it
+        /// warmed, cooled or lit, power or not, and never ran where no conduit reached.
+        /// </summary>
+        public static bool PoweredAt(Map map, IntVec3 c)
+        {
+            if (map == null || !c.IsValid || !c.InBounds(map)) return false;
+            var net = PowerConnectionMaker.BestTransmitterForConnector(c, map, null)?.PowerNet;
+            return ReviewOpenEndsMath.PoweredHere(net != null, net != null && (net.HasActivePowerSource || net.CurrentEnergyGainRate() > 0f));
         }
 
         // ---------------- E3: a prisoner of another faith ----------------
@@ -313,20 +329,32 @@ namespace ColonyCouncil
             bool power = map.powerNetManager?.AllNetsListForReading?.Any(n => n.CurrentEnergyGainRate() > 0f) ?? false;
             var standing = DefDatabase<ThingDef>.GetNamedSilentFail("StandingLamp");
             if (power && standing != null && Avail.CanBuild(standing, map)) return standing;
-            var torch = DefDatabase<ThingDef>.GetNamedSilentFail("TorchLamp");
-            return torch != null && Avail.CanBuild(torch, map) ? torch : null;
+            return Torch(map);
         }
 
-        /// <summary>Where a lamp goes by a door: an open cell outside it, a step or two out, that the lamp can stand on.</summary>
+        /// <summary>
+        /// Where a lamp goes by a door: an open cell outside it, a step or two out, that the lamp can stand on; for a lamp that
+        /// needs power, only where the power reaches it (<see cref="PoweredAt"/>).
+        /// </summary>
         public static IntVec3 LampCell(Building_Door d, Map map, ThingDef lamp, ThingDef stuff)
         {
+            bool powered = lamp?.ConnectToPower ?? false;
             foreach (var c in GenRadial.RadialCellsAround(d.Position, 2.3f, false))
             {
                 if (!Outdoors(c, map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null || map.blueprintGrid.InnerArray[map.cellIndices.CellToIndex(c)] != null) continue;
                 if (GenAdj.CellsAdjacentCardinal(d).Contains(c)) continue;
-                if (GenConstruct.CanPlaceBlueprintAt(lamp, c, Rot4.North, map, false, null, null, stuff).Accepted) return c;
+                if (!GenConstruct.CanPlaceBlueprintAt(lamp, c, Rot4.North, map, false, null, null, stuff).Accepted) continue;
+                if (powered && !PoweredAt(map, c)) continue;
+                return c;
             }
             return IntVec3.Invalid;
+        }
+
+        /// <summary>The game's torch, where the colony can build one, else null.</summary>
+        public static ThingDef Torch(Map map)
+        {
+            var torch = DefDatabase<ThingDef>.GetNamedSilentFail("TorchLamp");
+            return torch != null && Avail.CanBuild(torch, map) ? torch : null;
         }
 
         private static bool DarkGateNow(Map map, out R12GFound found)
@@ -483,8 +511,8 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// A fire for the barrels' room (the game's heater where the colony has power and the learning, else a campfire), marked in
-    /// the room they stand in. Can't be chosen when they stand in the open, where no fire warms them.
+    /// A fire for the barrels' room (the game's heater where the colony has the learning and a conduit reaches it, else a
+    /// campfire), marked in the room they stand in. Can't be chosen when they stand in the open, where no fire warms them.
     /// </summary>
     public class DilemmaEffect_R12GWarmBarrels : DilemmaEffect
     {
@@ -498,15 +526,27 @@ namespace ColonyCouncil
             if (warmer == null || cold.Count == 0) return false;
             var room = cold[0].GetRoom();
             if (room == null || room.PsychologicallyOutdoors || room.IsHuge) return false;
-            var w = warmer;
-            foreach (var c in room.Cells.OrderBy(c => c.DistanceToSquared(cold[0].Position)))
+            at = Cell(map, room, cold[0].Position, warmer);
+            // The heater only where a conduit reaches it, as the game connects it; else a campfire (the review of the open ends:
+            // it was marked by the barrels wherever no conduit reached, and never ran).
+            if (!at.IsValid && warmer.ConnectToPower && R12GEvents.Campfire(map) is ThingDef fire)
+            {
+                warmer = fire;
+                at = Cell(map, room, cold[0].Position, warmer);
+            }
+            return at.IsValid;
+        }
+
+        private static IntVec3 Cell(Map map, Room room, IntVec3 near, ThingDef w)
+        {
+            foreach (var c in room.Cells.OrderBy(c => c.DistanceToSquared(near)))
             {
                 if (c.GetEdifice(map) != null || c.GetFirstItem(map) != null || map.blueprintGrid.InnerArray[map.cellIndices.CellToIndex(c)] != null) continue;
                 if (!GenConstruct.CanPlaceBlueprintAt(w, c, Rot4.North, map, false, null, null, null).Accepted) continue;
-                at = c;
-                return true;
+                if (w.ConnectToPower && !R12GEvents.PoweredAt(map, c)) continue;
+                return c;
             }
-            return false;
+            return IntVec3.Invalid;
         }
 
         public override string Unavailable(DilemmaContext ctx) => ctx?.map != null && !Plan(ctx.map, out _, out _) ? "CC_R12G_BarrelsInOpen".Translate().Resolve() : null;
@@ -615,6 +655,20 @@ namespace ColonyCouncil
         private static List<IntVec3> Cells(Map map, out ThingDef lamp, out ThingDef stuff)
         {
             lamp = R12GEvents.Lamp(map);
+            var list = Cells(map, lamp, out stuff);
+            // Standing lamps only where the power reaches them (R12GEvents.LampCell); torches instead when they would light more
+            // of the dark doors (the review of the open ends).
+            var torch = lamp != null && lamp.ConnectToPower ? R12GEvents.Torch(map) : null;
+            if (torch == null) return list;
+            var torches = Cells(map, torch, out var torchStuff);
+            if (torches.Count <= list.Count) return list;
+            lamp = torch;
+            stuff = torchStuff;
+            return torches;
+        }
+
+        private static List<IntVec3> Cells(Map map, ThingDef lamp, out ThingDef stuff)
+        {
             stuff = lamp != null && lamp.MadeFromStuff ? GenStuff.DefaultStuffFor(lamp) : null;
             var list = new List<IntVec3>();
             if (lamp == null) return list;

@@ -331,7 +331,8 @@ namespace ColonyCouncil
         public override string Unavailable(DilemmaContext ctx)
         {
             if (ctx.map == null) return "CC_CampAsk_NotNow".Translate();
-            return ctx.map.resourceCounter.GetCount(Part) < Count ? "CC_Dilemma_NotEnough".Translate(Count, Part.label).ToString() : null;
+            // What no answer given already promised, as every answer's goods are read (the review of the open ends).
+            return VarietyUtil.InStores(ctx.map, Part) < Count ? "CC_Dilemma_NotEnough".Translate(Count, Part.label).ToString() : null;
         }
 
         public override void Apply(DilemmaContext ctx)

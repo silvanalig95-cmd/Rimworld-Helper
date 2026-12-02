@@ -108,8 +108,8 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The next stack to take: the trip's particular things, else the goods the trip names from the stores (stored
-        /// stacks before loose ones, the nearest to the gate first); only what they may reserve and reach, and nothing
-        /// the colony has forbidden.
+        /// stacks before loose ones, then what turns soonest at the heat it lies in, then the nearest to the gate); only what
+        /// they may reserve and reach, and nothing the colony has forbidden.
         /// </summary>
         public static Thing Stack(CourierTrip t, Pawn pawn)
         {
@@ -118,13 +118,22 @@ namespace ColonyCouncil
             bool particular = CourierStock.Particular(t);
             var cands = particular ? CourierStock.Of(t, map) : CourierStock.Of(t, map).Where(x => x != null && x.Spawned && !x.IsForbidden(Faction.OfPlayer));
             var spot = t.spot;
-            foreach (var x in cands.OrderByDescending(x => x.IsInAnyStorage()).ThenBy(x => x.Position.DistanceToSquared(spot)).Take(40))
+            // The meat about to turn goes before the meat in the freezer (the review of the open ends: the courier for the meat
+            // turning in the heat took the nearest, frozen or not).
+            foreach (var x in cands.OrderByDescending(x => x.IsInAnyStorage()).ThenBy(SpoilRank).ThenBy(x => x.Position.DistanceToSquared(spot)).Take(40))
             {
                 if (!pawn.CanReserve(x, 1, -1, null, false)) continue;
                 if (!pawn.CanReach(x, PathEndMode.ClosestTouch, Danger.Deadly)) continue;
                 return x;
             }
             return null;
+        }
+
+        /// <summary>0 for a stack that is fresh and turns within days at the heat it lies in (R13LMath.Turning), else 1.</summary>
+        private static int SpoilRank(Thing x)
+        {
+            var rot = x?.TryGetComp<CompRottable>();
+            return ReviewOpenEndsMath.SpoilRank(rot != null && R13LMath.Turning(rot.Stage == RotStage.Fresh, rot.TicksUntilRotAtCurrentTemp / (float)GenDate.TicksPerDay));
         }
     }
 

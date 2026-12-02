@@ -382,7 +382,7 @@ namespace ColonyCouncil
             if (!PlayOuts.On || ctx?.map == null) return null;
             // B, who walks or is walked to and sat with, died or left the colony since the question was put: nobody walks out to
             // them, and they walk nowhere. The outcome named them all the same (the review of casting, second part).
-            if ((who == PlayWho.B || ToPerson && Whom == PlayWho.B) && ctx.BGone) return ReviewCastingMath.BGone.Translate(ctx.b.Named("PAWN")).Resolve();
+            if (NeedsB(ctx) && ctx.BGone) return ReviewCastingMath.BGone.Translate(ctx.b.Named("PAWN")).Resolve();
             if (!ToVisitor) return null;
             var v = PlayOuts.Who(who, ctx);
             if (v == null || v.Dead) return null;
@@ -391,6 +391,9 @@ namespace ColonyCouncil
             // Named when the colony knows who it was; else (their letter let go of them as they left) plainly.
             return o != null ? "CC_Stranger_Gone".Translate(o.LabelShort).Resolve() : "CC_Play_Why_VisitorGone".Translate().Resolve();
         }
+
+        /// <summary>B walks, or is walked to and sat with: the visit can't be without them (played out on the map).</summary>
+        public bool NeedsB(DilemmaContext ctx) => PlayOuts.On && ctx?.map != null && (who == PlayWho.B || ToPerson && Whom == PlayWho.B);
 
         public PlayWho who = PlayWho.A;
         public PlaySpot to = PlaySpot.Person;
@@ -512,9 +515,12 @@ namespace ColonyCouncil
         /// answer can't be given (the default always can, and then nothing is set going; the review of casting, second part).
         /// </summary>
         public override string Unavailable(DilemmaContext ctx) =>
-            PlayOuts.On && ctx?.map != null && (teacher == PlayWho.B || student == PlayWho.B) && ctx.BGone
+            NeedsB(ctx) && ctx.BGone
                 ? ReviewCastingMath.BGone.Translate(ctx.b.Named("PAWN")).Resolve()
                 : null;
+
+        /// <summary>B teaches or learns: there is no lesson without them (played out on the map).</summary>
+        public bool NeedsB(DilemmaContext ctx) => PlayOuts.On && ctx?.map != null && (teacher == PlayWho.B || student == PlayWho.B);
 
         protected override bool Fill(PlayOut p, DilemmaContext ctx)
         {

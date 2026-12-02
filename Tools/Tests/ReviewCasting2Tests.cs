@@ -129,10 +129,11 @@ public static class ReviewCasting2Tests
             .Sum(f => Regex.Matches(File.ReadAllText(f), @"PlayCarry\.Have\(|VarietyUtil\.InStores\(").Count);
         C(readers >= 100, "the events' own checks that now leave out what is promised (" + readers + ")");
         var promised = Between(carry, "public static int Promised(Map map, string what, ThingDef def)", "public static string Why(");
-        C(promised.Contains("if (key == \"rawfood\") n += PlayCook.Held(p);"), "raw food held for a feast still to be cooked counts as promised");
-        C(promised.Contains("if (CourierStock.Particular(t))") && promised.Contains("x.def?.defName == key && !x.IsForbidden(Faction.OfPlayer)") && promised.Contains("n += x.stackCount;"),
+        C(promised.Contains("if (Same(key, keyDef, \"rawfood\", null)) n += PlayCook.Held(p);"), "raw food held for a feast still to be cooked counts as promised");
+        C(promised.Contains("if (CourierStock.Particular(t))") && promised.Contains("Same(key, keyDef, x.def.defName, x.def) && !x.IsForbidden(Faction.OfPlayer)") && promised.Contains("n += x.stackCount;"),
             "so do the particular things a courier is still to collect (a neighbour's cargo), counted by their own thing");
-        C(promised.Contains("if (p.kind != PlayKind.Carry || KeyOf(p.what, p.thing) != key) continue;") && promised.Contains("if (KeyOf(t.what, t.def) == key) n += t.LeftToTake;"),
+        C(promised.Contains("if (p.kind != PlayKind.Carry || !Same(key, keyDef, KeyOf(p.what, p.thing), DefOf(p.what, p.thing))) continue;")
+          && promised.Contains("if (Same(key, keyDef, KeyOf(t.what, t.def), DefOf(t.what, t.def))) n += t.LeftToTake;"),
             "an errand's and a courier's own goods are counted as before");
         C(Between(Code("PlayOut/PlayCook.cs"), "public static int Held(PlayOut p)", "public static bool Waits(").Contains("p.cookOver || p.state != PlayState.Pending"),
             "a feast's food is held only while it waits and its pot isn't over (what the feast leaves stays in the stores)");
@@ -155,10 +156,11 @@ public static class ReviewCasting2Tests
             "never one still here or away with a caravan, nor one who was never the colony's (an event's B: only dead counts)");
         var effects = Code("PlayOut/PlayOutEffects.cs");
         var visit = Between(effects, "public class DilemmaEffect_Visit", "public PlayWho who = PlayWho.A;");
-        C(visit.Contains("if ((who == PlayWho.B || ToPerson && Whom == PlayWho.B) && ctx.BGone) return ReviewCastingMath.BGone.Translate(ctx.b.Named(\"PAWN\")).Resolve();"),
+        C(visit.Contains("if (NeedsB(ctx) && ctx.BGone) return ReviewCastingMath.BGone.Translate(ctx.b.Named(\"PAWN\")).Resolve();")
+          && visit.Contains("public bool NeedsB(DilemmaContext ctx) => PlayOuts.On && ctx?.map != null && (who == PlayWho.B || ToPerson && Whom == PlayWho.B);"),
             "an answer where B walks, or someone walks out to B to sit with them, can't be given once B is gone");
         var lesson = Between(effects, "public class DilemmaEffect_Lesson", "protected override bool Fill(");
-        C(lesson.Contains("(teacher == PlayWho.B || student == PlayWho.B) && ctx.BGone"), "nor one where B teaches or is taught");
+        C(lesson.Contains("NeedsB(ctx) && ctx.BGone") && lesson.Contains("PlayOuts.On && ctx?.map != null && (teacher == PlayWho.B || student == PlayWho.B)"), "nor one where B teaches or is taught");
         C(dilemmas.Contains("string why = i == ctx.def.defaultOption ? null : o.effects.Select(e => e.Unavailable(ctx)).FirstOrDefault(r => r != null);"),
             "the default answer can always be given (then nothing is set going), so the letter never traps the player");
         var keyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_ReviewCasting.xml"));
