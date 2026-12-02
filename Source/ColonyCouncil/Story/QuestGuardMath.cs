@@ -9,6 +9,15 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Broken(string name, string description) => Unresolved(name) || Unresolved(description);
 
-        private static bool Unresolved(string s) => !string.IsNullOrEmpty(s) && s.TrimStart().StartsWith("ERR", System.StringComparison.Ordinal);
+        /// <summary>
+        /// "ERR" on its own at the start ("ERR: ...", "ERR [x]", or nothing more): the grammar's mark. A word that only begins
+        /// with those letters in capitals ("ERRANT KNIGHT", a mod's shouted title) is a name, not the mark.
+        /// </summary>
+        private static bool Unresolved(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return false;
+            var t = s.TrimStart();
+            return t.StartsWith("ERR", System.StringComparison.Ordinal) && (t.Length == 3 || !char.IsLetterOrDigit(t[3]));
+        }
     }
 }

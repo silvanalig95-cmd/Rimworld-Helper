@@ -245,11 +245,15 @@ namespace ColonyCouncil
                     NoTrade(f);
                     return true;
                 case StorylineMath.Faded:
-                    // It could not go on: she comes for whatever of hers the colony still keeps.
+                    // It could not go on: she comes for whatever of hers the colony still keeps. Past waiting for the fight on the
+                    // map to end, she doesn't come, and what is left of hers stays with the colony (the record closed all the same).
                     if (Record(s) is TrustRecord r && !r.done && Here(s, map).Count > 0)
                     {
-                        if (MapFacts.ThreatOn(map)) return false;
-                        Fetch(s, map, 0, false);
+                        if (MapFacts.ThreatOn(map))
+                        {
+                            if (!StorylineMath.GivenUp(s.tries)) return false;
+                        }
+                        else Fetch(s, map, 0, false);
                     }
                     Close(s, "lapsed");
                     return true;

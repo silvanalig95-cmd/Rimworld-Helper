@@ -914,6 +914,10 @@ namespace ColonyCouncil
                         return;
                     }
                     Say(keeper, m, "laid");
+                    // The keeper's lamp lit where it is laid (Quiet Wonders' lantern light where it is enabled, the game's own small
+                    // fire glow else): the pilgrims' own light, nothing that could be taken for a sign.
+                    var glow = s.thing.TrueCenter();
+                    if (!QWSweep.LanternLight(map, glow)) FleckMaker.ThrowFireGlow(glow, map, 0.5f);
                     Missions.Goodwill(m, m.goodwill);
                     End(m, MissionState.Done, "kept", new LookTargets(s.thing), shrine.LabelShortCap);
                     return;

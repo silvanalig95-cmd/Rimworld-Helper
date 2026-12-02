@@ -170,7 +170,13 @@ namespace ColonyCouncil
                         Missions.Finish(m, MissionState.Failed, "lost", null);
                         return;
                     }
-                    if (now < m.due || !m.thing.Spawned) return;
+                    if (now < m.due) return;
+                    if (!m.thing.Spawned)
+                    {
+                        // Kept in someone's pack a day past the time they came for it: taken from there, and paid, at once.
+                        if (HomeQuestsMath.HeldTooLong(m.due, now)) Returned(m, map, true);
+                        return;
+                    }
                     m.stage = 2;
                     m.lastLook = now;
                     if (!Couriers.CollectThings(map, new List<Thing> { m.thing }, m.faction, HomeQuests.PayThings(m, m.reward))) Returned(m, map, true);

@@ -109,6 +109,7 @@
         <lines>
           <li>[seen] Did you see that light over the {KIND}?</li>
           <li>[unwatched] I waited, but nobody kept the watch with me.</li>
+          <li>[quiet] We kept the watch, and nothing came.</li>
         </lines>
       </li>
       <li Class="ColonyCouncil.StorylinePart">
@@ -123,10 +124,12 @@
         <endTitles>
           <li>[seen] A light at the {KIND}</li>
           <li>[unwatched] No watch at the {KIND}</li>
+          <li>[quiet] A quiet watch at the {KIND}</li>
         </endTitles>
         <ends>
           <li>[seen] {ITEM} was keeping the watch at the {KIND} in the night when a light came over it for a short while. {GIVER} says this is what the dream meant.</li>
           <li>[unwatched] Nobody of the colony kept the watch at the {KIND} for long enough, and nothing was seen there.</li>
+          <li>[quiet] {ITEM} kept the watch at the {KIND} for two hours of the night, and nothing was seen there. {GIVER} still believes the dream.</li>
         </ends>
         <good><li>seen</li></good>
       </li>

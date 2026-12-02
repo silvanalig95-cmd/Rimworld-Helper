@@ -5039,7 +5039,11 @@ pool, old, scarred and legendary like them. It starts only with fights possible 
   game's panic flee); still here a day and a half after it came, it goes off on its own; down at the end of that time,
   it dies of its wounds. Killed (or tamed): the colony keeps the body and a trophy (its horns or tusks, else a part of its
   hide), +15 (+20 with their hunters beside it). Driven off or gone: it comes back next season (13 to 17 days, a quiet
-  wait), at most twice, then it stays away. Declined: the hunters turn it away.
+  wait), at most twice, then it stays away. Declined: the hunters turn it away. Since the review of the quests and
+  storylines (`docs/review-quests-storylines.md`): its coming is a fight a storyline brings, rolled once within the shared
+  harm budget (`HarmKinds.StoryFight`; the storyline doesn't start with those fights off), and held back it turns aside
+  before it reaches the land (it may come next season); one that can't find its way off the land (walled in) stops a day
+  after it should have gone and stays there, calm, and turns on the colony again where it is next season.
 
 **S8, the children from the burned village** (`Storylines/StorylineChildren.cs`; needs Biotech, for the children). A
 small village of a people at peace burned down (never one of their towns on the world map), and one of its grown-ups
@@ -5194,8 +5198,9 @@ other (at war, or their goodwill toward each other below nothing, and the game l
   two peoples are at war, their goodwill toward each other -80), **warn the first** (they cross, the strike fails; the
   first's goodwill toward the other falls 30, the first +12, the second -10), or **stop them at the gate** (they wait there
   two hours and turn back, the peace holding, +10 and -5; or they force their way in, 15 % plus 8 % for each of them over
-  the colony's people able to fight, 5 % to 50 %: cast out by their own people as outlaws, a fight at the gate, shown;
-  fought off, +12 and -8). All with the reasons of `Rimfolk_GoodwillReasons` (the peoples' relations change by the game's
+  the colony's people able to fight, 5 % to 50 %, within the shared harm budget (`HarmKinds.StoryFight`, since the review
+  of the quests and storylines): cast out by their own people as outlaws, a fight at the gate, shown; fought off, +12 and
+  -8). All with the reasons of `Rimfolk_GoodwillReasons` (the peoples' relations change by the game's
   `TryAffectGoodwillWith` between them, war at -75, which the World page's web of peoples and their page show).
 
 **The rules held.** At home, but S5's one part within three tiles. Every age: the illness by the people's age, the herd by
@@ -5247,7 +5252,9 @@ priest three times likelier). Its parts are the colony's own missions.
   within five cells counts. Partway through it, a light comes over the place for a short while: the god's own sign
   (`Worship.Sign`, the presence's moment, else a glow and a line in the news), named after it only as the colony may name
   it ("some say"), and kept in the colony's book through those who saw it. No watch kept: nothing is seen, and the dream
-  comes back all the same.
+  comes back all the same. Since the review of the quests and storylines, whether the light comes is the god's own: one
+  roll at the moment it would come, with the god's will on it (`GodWill.Roll`, `DreamFlow.SignChance`); nothing coming,
+  the watch is kept to its end, quiet, and the dream comes back all the same.
 - **Part 3, the offering** (two to five days later): the dream comes back (told again, the book's dream) and asks for an
   offering of a kind the god likes (`GodWorshipDef.Likes`) at the place within three days: the worship's own demand of a
   dream (a `DemandRecord` and a planned offering, the dreamer carrying it first). Set down there: given, and the colony's

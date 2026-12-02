@@ -144,6 +144,18 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>The beast's fight can come at all: the shared harm budget's storyline fights are on (HarmKinds.StoryFight).</summary>
+        public static bool FightsOn => Harm.On && Harm.SystemOn(HarmKinds.StoryFight.system);
+
+        /// <summary>
+        /// The beast comes this time: one roll within the shared harm budget (HarmKinds.StoryFight), as every fight a storyline
+        /// brings. Held back (other hurts lately, the setting turned down), it turns aside at the edge of the land.
+        /// </summary>
+        public static bool MayCome() => FightsOn && Harm.Roll(HarmKinds.StoryFight, 1f);
+
+        /// <summary>The beast came: the budget's storyline fights rest a while, as after any of them.</summary>
+        public static void Came(int now) => HarmBook.Instance?.Came(HarmKinds.StoryFight, now);
+
         /// <summary>The beast, if it is on a map, goes off: its rage ends and it walks away.</summary>
         public static void SendOff(Pawn beast)
         {
@@ -156,6 +168,21 @@ namespace ColonyCouncil
         {
             if (key == "away" || key == StorylineMath.Faded) SendOff(s.y);
             return true;
+        }
+
+        /// <summary>
+        /// Between its comings: a beast that stayed on the land (walled in) and was killed or tamed there by the colony ends it,
+        /// the hunters honouring the colony as for a kill in the fight, never a second beast sent after it.
+        /// </summary>
+        public override void Hourly(Storyline s, Map map, int now)
+        {
+            if (s.missionId >= 0 || s.next != "beast" || s.y == null || s.y.Discarded) return;
+            bool tamed = !s.y.Dead && s.y.Faction == Faction.OfPlayer;
+            if (!s.y.Dead && !tamed) return;
+            if (tamed) s.Set("tamed");
+            else Trophy(s.y);
+            StoryChains.Goodwill(s.giver, 15, GoodwillWhy.Task(15));
+            Storylines.End(s, "killed", map);
         }
 
         /// <summary>Its people are at war with the colony: the warning comes to nothing, a beast on the map goes off on its own, and their hunters leave.</summary>
@@ -178,7 +205,8 @@ namespace ColonyCouncil
         protected override int Rating => 3;
 
         protected override bool Possible(Map map) =>
-            IncidentWorker_Happening.FightsPossible && LegendWorker.Running() == null && Storylines.Rules(StorylineMath.Beast).Giver(map) != null && BeastRules.Kinds(map).Count > 0;
+            IncidentWorker_Happening.FightsPossible && BeastRules.FightsOn && LegendWorker.Running() == null && Storylines.Rules(StorylineMath.Beast).Giver(map) != null
+            && BeastRules.Kinds(map).Count > 0;
 
         protected override bool Setup(Mission m, HappeningContext ctx, HappeningExtension ext)
         {
@@ -368,6 +396,10 @@ namespace ColonyCouncil
         {
             var s = Story(m);
             if (s == null) return false;
+            // How it went the last time it came is no longer the news (the offer's words read it; this part's own end won't).
+            s.flags.Remove("turned");
+            s.flags.Remove("stays");
+            s.flags.Remove("roused");
             m.stage = 0;
             m.due = Find.TickManager.TicksGame + Mathf.RoundToInt(Rand.Range(0.3f, 0.8f) * GenDate.TicksPerDay);
             StorylineKit.Accepted(P, s, m, map, null);
@@ -391,7 +423,24 @@ namespace ColonyCouncil
                     m.due = now + GenDate.TicksPerHour * 3;
                     return;
                 }
+                // Tamed since it last came (it stayed on the land, calm): the colony's now, and the hunters honour it.
+                if (s.y != null && !s.y.Dead && s.y.Faction == Faction.OfPlayer)
+                {
+                    s.Set("tamed");
+                    StoryChains.Goodwill(s.giver, 15, GoodwillWhy.Task(15));
+                    End(m, MissionState.Done, "killed", s.y.Spawned ? new LookTargets(s.y) : null);
+                    return;
+                }
+                // A fight a storyline brings, within the shared harm budget: held back, it turns aside before it reaches the land.
+                if (!BeastRules.MayCome())
+                {
+                    s.Set("turned");
+                    if (s.Times("beast") > StorylineMath.MaxReturns) s.Set("last");
+                    End(m, MissionState.Done, "left");
+                    return;
+                }
                 if (!Arrive(m, s, map)) End(m, MissionState.Done, "left");
+                else BeastRules.Came(now);
                 return;
             }
             var beast = s.y;
@@ -442,22 +491,48 @@ namespace ColonyCouncil
                 s.Set("leaving");
                 BeastRules.SendOff(beast);
                 Note(m, map, "leaving", new LookTargets(beast));
+                return;
+            }
+            if (s.Has("fled") || s.Has("leaving"))
+            {
+                // Its panic spent and still on the land: it makes for the edge.
+                if (!beast.InMentalState) BeastRules.SendOff(beast);
+                // A day past its time and still here (walled in, no way off): it stays on the land, calm, a wild animal of it,
+                // and the part ends. It may turn on the colony again next season.
+                if (now >= m.due + GenDate.TicksPerDay)
+                {
+                    if (s.Times("beast") > StorylineMath.MaxReturns) s.Set("last");
+                    s.Set("stays");
+                    Arrivals.SendAway(m.group);
+                    End(m, MissionState.Done, s.Has("fled") ? "driven" : "left", new LookTargets(beast));
+                }
             }
         }
 
         /// <summary>It comes onto the land, enraged, from the side of its tracks; the hunters with it when they help.</summary>
         private bool Arrive(Mission m, Storyline s, Map map)
         {
-            var beast = s.y != null && !s.y.Dead && !s.y.Discarded && !s.y.Spawned ? s.y : BeastRules.Make(s, map);
+            // Still on the land since it last came (it stayed, walled in): it turns on the colony again where it is.
+            bool stayed = s.y != null && !s.y.Dead && !s.y.Discarded && s.y.Spawned && s.y.Map == map && s.y.Faction == null;
+            var beast = stayed ? s.y : s.y != null && !s.y.Dead && !s.y.Discarded && !s.y.Spawned ? s.y : BeastRules.Make(s, map);
             if (beast == null) return false;
             IntVec3 cell = IntVec3.Invalid;
-            bool near = s.Has("found") && s.spot.IsValid && s.spot.InBounds(map)
-                        && CellFinder.TryFindRandomEdgeCellNearWith(s.spot, 20f, map, c => c.Standable(map) && !c.Fogged(map), out cell);
-            if (!near && !RCellFinder.TryFindRandomPawnEntryCell(out cell, map, 0f)) return false;
-            Find.WorldPawns.ForcefullyKeptPawns.Remove(beast);
-            if (Find.WorldPawns.Contains(beast)) Find.WorldPawns.RemovePawn(beast);
-            GenSpawn.Spawn(beast, cell, map);
+            bool near = false;
+            if (stayed) cell = beast.Position;
+            else
+            {
+                near = s.Has("found") && s.spot.IsValid && s.spot.InBounds(map)
+                       && CellFinder.TryFindRandomEdgeCellNearWith(s.spot, 20f, map, c => c.Standable(map) && !c.Fogged(map), out cell);
+                if (!near && !RCellFinder.TryFindRandomPawnEntryCell(out cell, map, 0f)) return false;
+                Find.WorldPawns.ForcefullyKeptPawns.Remove(beast);
+                if (Find.WorldPawns.Contains(beast)) Find.WorldPawns.RemovePawn(beast);
+                GenSpawn.Spawn(beast, cell, map);
+            }
+            beast.mindState.exitMapAfterTick = -99999;
+            if (stayed) s.Set("roused");
             beast.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, null, true);
+            // The dust it kicks up as it comes (Quiet Wonders' where it is enabled, the game's own puff else).
+            if (!QWSweep.Kick(map, beast.Position, Mathf.Clamp(beast.BodySize * 0.5f, 0.8f, 1.6f))) FleckMaker.ThrowDustPuffThick(beast.DrawPos, map, 2f, new Color(0.6f, 0.55f, 0.45f));
             s.y = beast;
             s.yName = beast.LabelShort;
             s.flags.Remove("fled");
