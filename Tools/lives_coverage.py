@@ -127,6 +127,39 @@ def worker_code(code, el):
     return la.worker_bodies(code, w) if w else ""
 
 
+_raw = {}
+
+
+def raw_class(code, name):
+    """A class's text as written, its strings kept (the code reader blanks them), comments out: for the lands a worker names."""
+    if name in _raw:
+        return _raw[name]
+    c = code.classes.get(name)
+    out = ""
+    if c:
+        try:
+            with open(os.path.join(HERE, c["file"]), encoding="utf-8-sig") as fh:
+                s = re.sub(r"//[^\n]*|/\*.*?\*/", " ", fh.read(), flags=re.S)
+            m = re.search(r"\bclass\s+" + re.escape(name) + r"\b[^{]*\{", s)
+            if m:
+                out = ia.block(s, m.end() - 1)
+        except OSError:
+            pass
+    _raw[name] = out
+    return out
+
+
+def worker_words(code, el):
+    """A worker's code with its bases', strings kept: the land it asks Lands.Of for by name ("jungle", "coast")."""
+    base = text_of(el, "workerClass").split(".")[-1]
+    out, seen = "", 0
+    while base in code.classes and seen < 6:
+        out += raw_class(code, base)
+        base = code.classes[base]["base"]
+        seen += 1
+    return out
+
+
 class Piece:
     def __init__(self, frame, name, path, el):
         self.frame = frame
@@ -329,7 +362,7 @@ def gather():
             if re.search(r"Hilliness|IsCoastal|CoastalTile|LandMath\.Hilly", wc):
                 p.lands.add("mountains and hills" if "Hilliness" in wc or "Hilly" in wc else "the coast")
             if wc and re.search(r"Lands\.(?:Of|Fits)\(", wc):
-                for word in re.findall(r'"(' + "|".join(LAND_TAGS) + r')"', wc):
+                for word in re.findall(r'"(' + "|".join(LAND_TAGS) + r')"', worker_words(code, el)):
                     p.lands.update(LAND_TAGS[word])
             for word in re.findall(r"\[[^\]]*?\bland:(\w+)", "\n".join(lines_of(el))):
                 p.lands.update(LAND_TAGS.get(word, []))

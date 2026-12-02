@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 13, the lands: two ambitions for the colony's elders (docs/content-round-13-lands.md, A1 and A2), where the second
+    review of the lives found only one ambition for the old. A garden of flowers round the colony for its elders to sit in (the
+    game's roses and daylilies, any mod's flower: Vanilla Plants Expanded's in the player's list); the elders' best crafts taught on
+    to someone younger. Each ends with something set going on the map: a supper for the old among the flowers, a cup raised to the
+    elders. The goals are the round's own (R13LGoal_*, Source/ColonyCouncil/Arcs/Round13Lives.cs), each proposed only while an elder
+    is at home. Pitch lines may be tagged; achieved lines can't. Ambitions, so the flavour style.
+  -->
+
+  <!-- ===================== A1. A garden for the elders ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R13L_Amb_ElderGarden</defName>
+    <label>a garden for the elders</label>
+    <description>Twelve flowers sown and growing in the colony's home ground at once, in beds or in pots, so the colony's elders have somewhere pleasant to sit in their old age. When it is reached, the elders are given a supper among the flowers.</description>
+    <days>40</days>
+    <weight>0.8</weight>
+    <relevantCategories><li>Comfort</li></relevantCategories>
+    <proposerSkills><li>Plants</li><li>Social</li></proposerSkills>
+    <proposerTraits><li>Kind</li></proposerTraits>
+    <goals>
+      <li Class="ColonyCouncil.R13LGoal_ElderGarden" />
+    </goals>
+    <pitch>
+      <plain>
+        <li>Our old ones spend their days in a colony with nothing growing in it but food, and they deserve something better to look at.</li>
+        <li>I'd like the elders to have a garden to sit in, with flowers, the way old people should.</li>
+        <li>[tribal] Among my people the old ones were given the place where the flowers grew, to sit and remember.</li>
+        <li>[medieval] Every great house had its garden of flowers where the old lord walked in the evenings, and ours can have one too.</li>
+        <li>[industrial] A small flower garden costs almost nothing to grow, and the elders would use it every day.</li>
+        <li>[spacer] On the ships the old crew had a garden deck, and I'd like our elders to have the same here.</li>
+      </plain>
+      <warm><li>Let's grow them something pretty. They've given us so much.</li></warm>
+      <blunt><li>Flowers for the old ones. A dozen.</li></blunt>
+      <cheerful><li>Roses for the elders, and they can tell us all the names they know for them.</li></cheerful>
+      <gloomy><li>The elders won't be with us forever, and they should have something beautiful while they are.</li></gloomy>
+      <cold><li>A garden is cheap, and the elders' good mood is worth having.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>There's a garden for the elders now, and they were sitting in it this evening when I walked by.</li></plain>
+      <warm><li>The old ones have their flowers, and they look happier for it.</li></warm>
+      <cheerful><li>The elders have taken over the garden completely, which is exactly what it was for.</li></cheerful>
+      <gloomy><li>The flowers will fade in their season, but the elders have them now.</li></gloomy>
+      <cold><li>The garden is grown. The elders use it.</li></cold>
+    </achieved>
+    <sceneOffice>Council_Office_Elder</sceneOffice>
+    <achievedEffects>
+      <li Class="ColonyCouncil.DilemmaEffect_Feast"><label>a supper for the elders among the flowers</label><toast>true</toast><hours>17~21</hours><duration>2~2.5</duration></li>
+    </achievedEffects>
+    <dayLabel>the day the elders had their garden</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+  <!-- ===================== A2. The elders' craft taught on ===================== -->
+
+  <ColonyCouncil.AmbitionDef>
+    <defName>Rimfolk_R13L_Amb_EldersCraft</defName>
+    <label>the elders' craft taught on</label>
+    <description>Each elder of the colony who is a master of a craft (their best skill at 10 or more) has someone younger at home who has come on in it (6 or more), so that what the old know stays with the colony in their old age and after. When it is reached, the colony raises a cup to the elders.</description>
+    <days>60</days>
+    <weight>0.8</weight>
+    <relevantCategories><li>Work</li></relevantCategories>
+    <proposerSkills><li>Social</li><li>Intellectual</li></proposerSkills>
+    <goals>
+      <li Class="ColonyCouncil.R13LGoal_CraftsTaught" />
+    </goals>
+    <pitch>
+      <plain>
+        <li>Our elders know things nobody else here knows, and one day they won't be here to show us.</li>
+        <li>Every craft the old ones have should have a younger pair of hands learning it, before it's too late.</li>
+        <li>[tribal] My people said an elder who dies untaught is a fire that goes out with nobody to carry the ember.</li>
+        <li>[medieval] Every master in the guild towns took a journeyman, so the craft outlived the man, and ours should too.</li>
+        <li>[industrial] We can't afford to lose what the old hands know. Someone younger needs to learn each of their trades.</li>
+        <li>[spacer] There are no archives here to keep what the elders know, only the people they teach.</li>
+      </plain>
+      <warm><li>The elders would like to know that what they know goes on after them.</li></warm>
+      <blunt><li>The old ones teach. The young ones learn. All of it.</li></blunt>
+      <cheerful><li>Let's get the elders teaching, before they decide to keep their secrets.</li></cheerful>
+      <gloomy><li>Every time one of the old ones dies, a craft dies with them, unless we do something.</li></gloomy>
+      <cold><li>Skills held by one old colonist are a risk to the colony. Spread them.</li></cold>
+    </pitch>
+    <achieved>
+      <plain><li>Every craft our elders know has a younger pair of hands that knows it too now.</li></plain>
+      <warm><li>The elders have passed on what they know, and they seem lighter for it.</li></warm>
+      <cheerful><li>The young ones are nearly as good as the old ones now, and the old ones won't stop telling them so.</li></cheerful>
+      <gloomy><li>When the elders go, what they knew will stay with us. That's something.</li></gloomy>
+      <cold><li>No craft of the colony depends on one old colonist any more.</li></cold>
+    </achieved>
+    <sceneOffice>Council_Office_Elder</sceneOffice>
+    <achievedEffects>
+      <li Class="ColonyCouncil.DilemmaEffect_Toast"><label>a cup to the elders and what they taught</label><organizer>A</organizer><hours>17~21</hours></li>
+    </achievedEffects>
+    <dayLabel>the day the elders' crafts were taught on</dayLabel>
+  </ColonyCouncil.AmbitionDef>
+
+</Defs>

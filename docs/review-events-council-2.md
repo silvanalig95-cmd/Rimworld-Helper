@@ -185,26 +185,26 @@ the partner saying no; the summer events in a jungle.
 
 Measured by `python3 Tools/event_coverage.py --write` (this part between the markers is rewritten each run).
 
-**Council's questions** (379 in play, of them 3 asked or fired only by their own frame; 0 retired)
+**Council's questions** (380 in play, of them 3 asked or fired only by their own frame; 0 retired)
 
-- By subject: building 44, food 40, council 38, animals 24, work 22, faith 19, trade 19, health 18, land 16, guests 15, fields 14, death 13, ties 12, customs 12, learning 12, the old 11, fighting 11, children 11, weather 10, prisoners 8, drink 5, neighbours 5.
-- By season of the def: any time 329, spring 18, summer 21, fall 18, winter 17; openings written for a season: spring 4, summer 8, fall 4, winter 88.
+- By subject: building 45, food 40, council 38, animals 24, work 22, faith 19, trade 19, health 18, land 16, guests 15, fields 14, death 13, ties 12, customs 12, learning 12, the old 11, fighting 11, children 11, weather 10, prisoners 8, drink 5, neighbours 5.
+- By season of the def: any time 330, spring 18, summer 21, fall 18, winter 17; openings written for a season: spring 4, summer 8, fall 4, winter 88.
 - A summer piece that never comes where summer never ends (the jungle, a hot desert): 0.
-- Lines for a land: desert 10, tundra 7, boreal 9, jungle 10, swamp 7, forest 6, grassland 6, mountains 7, hills 7, coast 10, river 7, lake 2, oasis 2, valley 5, canyon 2, island 2, caves 1, cliffs 2, crater 2; the worker reads the land in code: 37.
-- An opening of its own for the age: tribal 202, medieval 202, industrial 203, spacer 203; all four: 202; no opening fits an age: 0.
-- Answers that carry: flavour 363, map 343, state 277, items 112, skill 109, work 82, health 65, relations 62, needs 55, goodwill 55, people 53, buildings 42, animals 18, later 9, research 1.
+- Lines for a land: desert 10, tundra 7, boreal 9, jungle 10, swamp 7, forest 6, grassland 6, mountains 8, hills 8, coast 10, river 7, lake 3, oasis 3, valley 5, canyon 3, island 3, caves 2, cliffs 3, crater 3; the worker reads the land in code: 37.
+- An opening of its own for the age: tribal 203, medieval 203, industrial 204, spacer 204; all four: 203; no opening fits an age: 0.
+- Answers that carry: flavour 364, map 344, state 277, items 112, skill 110, work 82, health 65, relations 62, needs 55, goodwill 55, people 53, buildings 43, animals 18, later 9, research 1.
 
 - Crowding a season: none.
 - Fewest by subject: children 11, weather 10, prisoners 8, drink 5, neighbours 5.
 
-**Events on the map** (471 in play, of them 76 asked or fired only by their own frame; 2 retired)
+**Events on the map** (479 in play, of them 76 asked or fired only by their own frame; 2 retired)
 
-- By subject: trade 100, land 38, building 29, food 28, guests 27, weather 26, fields 26, animals 25, health 19, death 19, the old 18, learning 18, work 17, fighting 14, ties 11, customs 9, council 9, children 9, neighbours 9, prisoners 9, drink 5, faith 5, other 1.
-- By season of the def: any time 397, spring 36, summer 34, fall 35, winter 21; openings written for a season: spring 28, summer 51, fall 21, winter 116.
-- A summer piece that never comes where summer never ends (the jungle, a hot desert): 1.
-- Lines for a land: desert 1, tundra 1, boreal 1, jungle 0, swamp 1, forest 3, grassland 2, mountains 2, hills 1, coast 1, river 2, lake 1, oasis 2, valley 2, canyon 2, island 2, caves 2, cliffs 2, crater 2; the worker reads the land in code: 115.
-- An opening of its own for the age: tribal 237, medieval 234, industrial 211, spacer 210; all four: 201; no opening fits an age: 0.
-- Answers that carry: map 415, items 244, state 210, flavour 184, goodwill 176, skill 148, people 61, later 51, buildings 50, work 33, needs 30, relations 13, health 11, animals 9, threat 8, research 4.
+- By subject: trade 100, land 41, building 29, food 29, guests 27, fields 27, weather 26, animals 25, health 20, death 19, work 19, the old 18, learning 18, fighting 14, ties 11, customs 9, council 9, children 9, neighbours 9, prisoners 9, drink 5, faith 5, other 1.
+- By season of the def: any time 404, spring 37, summer 35, fall 36, winter 21; openings written for a season: spring 28, summer 51, fall 21, winter 116.
+- A summer piece that never comes where summer never ends (the jungle, a hot desert): 0 (and 1 of the far north and south that rightly don't).
+- Lines for a land: desert 3, tundra 3, boreal 4, jungle 6, swamp 6, forest 4, grassland 2, mountains 4, hills 3, coast 5, river 4, lake 2, oasis 5, valley 3, canyon 3, island 3, caves 2, cliffs 2, crater 2; the worker reads the land in code: 123.
+- An opening of its own for the age: tribal 245, medieval 242, industrial 219, spacer 218; all four: 209; no opening fits an age: 0.
+- Answers that carry: map 423, items 246, state 210, flavour 192, goodwill 176, skill 153, people 61, buildings 54, later 51, work 38, needs 31, relations 13, health 11, animals 9, threat 8, research 4.
 
 - Crowding a season: weather in winter (10 of 21).
 - Fewest by subject: neighbours 9, prisoners 9, drink 5, faith 5, other 1.

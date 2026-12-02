@@ -367,6 +367,12 @@ AGES_EXEMPT = {
     "Rimfolk_DlmR8_PowerShort": "comes only when the batteries run low, and only an electric colony (industrial or spacer) has batteries",
 }
 
+# Summer pieces that rightly never come where summer never ends, with why (content round 13, docs/content-round-13-lands.md):
+# the game's endless summer is the tropics', and these belong to the far north or south.
+SUMMER_EXEMPT = {
+    "Council_Evt_WhiteNights": "white nights come only on cold land far from the equator (a tile at 4 C or colder), where summer ends",
+}
+
 
 def partial_ages(res):
     """Council questions with an opening of their own for some ages but not all four (and not exempt), sorted by name."""
@@ -544,8 +550,10 @@ def tables(res):
         tagged = Counter(alts[0] for p in mine for t in p.texts for alts in tags_of(t) if len(alts) == 1 and alts[0] in ("spring", "summer", "fall", "winter"))
         L.append("- By season of the def: " + ", ".join("%s %d" % (k, seas[k]) for k in ("any time", "spring", "summer", "fall", "winter"))
                  + "; openings written for a season: " + ", ".join("%s %d" % (k, tagged[k]) for k in ("spring", "summer", "fall", "winter")) + ".")
-        never_perm = sum(1 for p in mine if p.seasons and "Summer" in p.seasons and "PermanentSummer" not in p.seasons)
-        L.append("- A summer piece that never comes where summer never ends (the jungle, a hot desert): %d." % never_perm)
+        never_perm = sum(1 for p in mine if p.seasons and "Summer" in p.seasons and "PermanentSummer" not in p.seasons and p.name not in SUMMER_EXEMPT)
+        exempt = sum(1 for p in mine if p.name in SUMMER_EXEMPT)
+        L.append("- A summer piece that never comes where summer never ends (the jungle, a hot desert): %d%s." % (
+            never_perm, " (and %d of the far north and south that rightly don't)" % exempt if exempt else ""))
         lands = Counter(l for p in mine for l in p.lands)
         L.append("- Lines for a land: " + ", ".join("%s %d" % (l, lands[l]) for l in LANDS) + "; the worker reads the land in code: %d." % sum(1 for p in mine if p.land_code))
         own = Counter(a for p in mine for a in p.ages_own)

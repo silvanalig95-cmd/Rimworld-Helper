@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Content round 13's council question for the lands (docs/content-round-13-lands.md, R13L-C1;
+       Source/ColonyCouncil/Dilemmas/DilemmaWorkers_Round13Lands.cs): the lands the council had fewest lines for after round 12
+       (the caves one, the lake, the oasis, the canyon, the island, the cliffs and the crater two each), with the hills and the
+       mountains. One way out of the colony: a second door cut in the far wall, or a lantern and a watch kept at the one door. The
+       tribal, medieval, industrial and spacer forms and one for any colony. A council question, so the flavour style; each answer
+       plays out on the map. -->
+
+  <ColonyCouncil.DilemmaDef>
+    <defName>Rimfolk_DlmR13L_OneWayOut</defName>
+    <label>one way out</label>
+    <workerClass>ColonyCouncil.DilemmaWorker_R13LOneWayOut</workerClass>
+    <weight>1</weight>
+    <cooldownDays>60</cooldownDays>
+    <minColonists>3</minColonists>
+    <answerDays>1</answerDays>
+    <texts>
+      <li>Everyone goes in and out of the colony by the one door, and {A_nameDef} has been looking at it for days. If trouble ever stood in that doorway, {A_pronoun} says, there would be nowhere else to go. {B_nameDef} could cut a second door in the far wall. Others say one door is one door to watch, and would keep a lantern and someone awake beside it at night.</li>
+      <li>[land:caves] The colony's only way out is the one door at the mouth of the cave, and {A_nameDef} has been looking at the rock round it. Anything that came in by that door, {A_pronoun} says, would find everyone shut in behind it. {B_nameDef} could cut a second way out through the far wall. Others would rather keep the one door lit and watched at night.</li>
+      <li>[land:canyon] Between the canyon walls the colony has one door to the open, and {A_nameDef} says anything that came up the canyon would find everyone shut in behind it. {B_nameDef} could cut a second door on the far side. Others say one door is easier to watch, with a lantern by it after dark.</li>
+      <li>[land:cliffs] With the cliff at its back, the colony has the one door, facing out. {A_nameDef} has stood at the foot of the rock and does not like being penned against it. {B_nameDef} could open a second door in the far wall. Others would keep a lamp and a watch on the one door they have.</li>
+      <li>[land:crater] Down in the crater the colony keeps one door toward the rim path, and {A_nameDef} says that if it were ever held, everyone would be trapped in the bowl. {B_nameDef} could cut a second door the other way. Others would rather light the one door and watch it.</li>
+      <li>[land:lake] The colony's one door looks out over the lake, and {A_nameDef} says a house with one door and the water at its back is a trap for those inside. {B_nameDef} could cut a second door in the far wall. Others would keep a lantern and a watch at the one door instead.</li>
+      <li>[land:island] On an island there is nowhere to run to, {A_nameDef} says, and the colony has only the one door to run from. {B_nameDef} could cut a second in the far wall. Others say there is little sense in two doors to watch where one will do, with a lantern by it at night.</li>
+      <li>[land:oasis] Round the water the colony has built close and tight, with the one door to the sand. {A_nameDef} says that if raiders came out of the desert and stood in it, everyone would be shut in. {B_nameDef} could cut a second door on the far side. Others would keep a lamp and a watch on the one door.</li>
+      <li>[land:mountains] Dug into the mountain, the colony has one door to the open air, and {A_nameDef} has thought about it more than {A_pronoun} likes. If it were held, everyone would be shut in the rock. {B_nameDef} could cut a second door through the far wall. Others would rather watch the one door well.</li>
+      <li>[land:hills] On its hill the colony has one door, and {A_nameDef} says everyone inside would be caught if trouble came up the slope to it. {B_nameDef} could cut a second door on the other side. Others would keep a lantern and someone awake by the one door at night.</li>
+      <li>[tribal] The whole camp goes in and out by the one gap in the wall. {A_nameDef} says if raiders ever stood in it, the band would be shut in like goats in a pen. {B_nameDef} could open a second way through the far side. Others say one gap is easier to guard, with a torch and someone awake beside it.</li>
+      <li>[medieval] There is but the one door to the colony, and {A_nameDef} has walked the walls and does not like it. Should an enemy hold it, {A_pronoun} says, every soul inside would be trapped. {B_nameDef} would cut a small back door in the far wall. Others hold that one door is one door to keep, and would set a lantern and a watch upon it.</li>
+      <li>[industrial] The colony has a single exit, and {A_nameDef} calls it a death trap in a fire or a raid. {B_nameDef} could put a second door in the far wall. Others point out that one exit means one place to guard, and would light it and post a night watch.</li>
+      <li>[spacer] {A_nameDef} has run through it: one exit, and everyone inside caught if it is blocked. {B_nameDef} could cut a second door through the far wall. Others prefer one door, lit and watched through the night.</li>
+    </texts>
+    <defaultOption>2</defaultOption>
+    <options>
+      <li>
+        <label>A second door in the far wall</label>
+        <outcome>{B_nameDef} has marked out a second door in the far wall, and the builders will cut it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_R13LDoor" />
+          <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Construction</skill><xp>150</xp></li>
+        </effects>
+        <ways><openness>1</openness></ways>
+      </li>
+      <li>
+        <label>A lantern and a watch at the one door</label>
+        <outcome>A lantern is set out by the door at dusk, and {A_nameDef} takes the first watch beside it.</outcome>
+        <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Lanterns"><count>1</count><at>gate</at></li>
+          <li Class="ColonyCouncil.DilemmaEffect_Vigil"><label>the watch at the one door</label><target>A</target><to>Gate</to><hours>21~3</hours><duration>5~6</duration></li>
+        </effects>
+        <ways><tradition>1</tradition></ways>
+      </li>
+      <li>
+        <label>One door will do</label>
+        <outcome>The council left the walls as they are. The colony keeps its one door.</outcome>
+      </li>
+    </options>
+  </ColonyCouncil.DilemmaDef>
+
+</Defs>

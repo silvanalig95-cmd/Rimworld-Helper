@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 13, the lands: two wishes that read the hot and the cold lands (docs/content-round-13-lands.md, W1 and W2), where
+    the second review of the lives found the wishes thinnest (the jungle none, the cold lands one). On hot wet land where the bites
+    carry malaria (the jungle, the swamp), someone whose bed stands out in the open wants it brought in under a roof; on a cold
+    land (the tundra, the boreal forest), a cook in the deep cold wants a store out in the frost, where the land's own cold keeps the
+    meat. Each promise sets something going that the player sees: the bed marked to be moved indoors, a store marked out under the
+    sky. The memories are trust and practice instead of mood (Defs/ThoughtDefs/Rimfolk_Round13_Lands_Thoughts.xml). Workers in
+    Source/ColonyCouncil/Arcs/Round13Lives.cs; the reasons and the promises' messages in
+    Languages/English/Keyed/Rimfolk_Round13_Lands.xml (CC_R13L_*). None comes on its own: each takes a share of the wish roll.
+    Wishes, so the flavour style.
+  -->
+
+  <!-- ===================== W1. A bed under a roof ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R13L_Wish_DryBed</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a bed under a roof</label>
+    <description>In the jungle or the swamp, where the insects' bites can carry malaria, someone whose bed stands out in the open wants it brought in under a roof. A bed indoors halves the chance that bites turn to fever.</description>
+    <workerClass>ColonyCouncil.R13LWishWorker_DryBed</workerClass>
+    <category>Health</category>
+    <weight>1</weight>
+    <expiryDays>10</expiryDays>
+    <cooldownDays>45</cooldownDays>
+    <grantedThought>Rimfolk_R13L_Granted_DryBed</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Body</talkInteraction>
+    <fulfilledWhen>{FOR_nameDef}'s {SUBJECT} stands in a room under a roof. Promised, it is marked to be moved indoors, for the colony's haulers and builders.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>Every night the insects find me out there, and every morning I count the bites.</li>
+        <li>I sleep under the open sky with the whole swarm of them, and I'd like a roof and four walls between us.</li>
+        <li>[tribal] The old ones of my people slept inside the smoke of the long house, where the biting things don't come.</li>
+        <li>[medieval] In the fen country we knew the fever came from sleeping out, and nobody slept out who had a roof.</li>
+        <li>[industrial] Every manual on the tropics says the same thing: sleep indoors, under a net, and you'll keep the fever off.</li>
+        <li>[spacer] On the ships nobody slept anywhere a mosquito could reach them, and I'd like the same here.</li>
+      </plain>
+      <warm><li>I'd sleep easier indoors with everyone else, and so would whoever has to nurse me if I get the fever.</li></warm>
+      <blunt><li>My bed. Inside. Before the fever.</li></blunt>
+      <cheerful><li>The insects love me, and I'd like to see a bit less of them.</li></cheerful>
+      <gloomy><li>One night the bites will carry the fever, and I'll be lying out here in the open when they do.</li></gloomy>
+      <cold><li>A bed indoors halves the risk from the bites. It's an easy thing to fix.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>My bed is indoors now, and I slept through the night with hardly a bite.</li>
+        <li>I lay awake listening to the insects outside the wall, and for once they couldn't reach me.</li>
+      </plain>
+      <warm><li>Thank you. It's good to sleep under the same roof as everyone else.</li></warm>
+      <blunt><li>Bed's inside. Fewer bites.</li></blunt>
+      <cheerful><li>The insects will have to find someone else to eat.</li></cheerful>
+      <cold><li>The bed is indoors and the risk is lower, as I asked.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>My bed is still out in the open, and the insects still find me every night.</li></plain>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+  <!-- ===================== W2. A store out in the frost ===================== -->
+
+  <ColonyCouncil.WishDef>
+    <defName>Rimfolk_R13L_Wish_FrostStore</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>a store out in the frost</label>
+    <description>On the tundra or in the boreal forest, in the deep cold, a cook sees the colony's raw food kept warm enough to spoil while the land outside would freeze it. They want a store marked out under the open sky, where the cold keeps the meat. In the thaw it should be cleared again, or the food in it will turn.</description>
+    <workerClass>ColonyCouncil.R13LWishWorker_FrostStore</workerClass>
+    <category>Work</category>
+    <weight>0.9</weight>
+    <expiryDays>10</expiryDays>
+    <cooldownDays>45</cooldownDays>
+    <grantedThought>Rimfolk_R13L_Granted_FrostStore</grantedThought>
+    <allowPetition>true</allowPetition>
+    <envy>0</envy>
+    <objectionChance>0.1</objectionChance>
+    <talkInteraction>Council_Talk_Food</talkInteraction>
+    <fulfilledWhen>A store for the meat lies out in the frost, below freezing. Promised, a small store is marked out under the sky near the kitchen, taking the colony's raw meat and raw food first.</fulfilledWhen>
+    <request>
+      <plain>
+        <li>It's freezing out there and the meat is going off in here, and that makes no sense to me.</li>
+        <li>The whole land outside is a cold store, and we keep the food indoors by the fire.</li>
+        <li>[tribal] My people buried the winter meat in the snow, and it was still good at the thaw.</li>
+        <li>[medieval] In the northern villages the meat hung in the open all winter in the frost, and none of it spoiled.</li>
+        <li>[industrial] Out here the outdoors is a freezer for half the year, and we're not using it.</li>
+        <li>[spacer] Out there is colder than any cold room we could build, and it costs nothing to use.</li>
+      </plain>
+      <warm><li>If the food keeps, nobody goes hungry before spring, and that's all I want.</li></warm>
+      <blunt><li>Put the meat outside. It's freezing.</li></blunt>
+      <cheerful><li>The one good thing about this cold is that it keeps the meat, so let's use it.</li></cheerful>
+      <gloomy><li>Every bit of meat that spoils is a meal we won't have in the hungry weeks.</li></gloomy>
+      <cold><li>The outdoor temperature will keep the meat frozen at no cost.</li></cold>
+    </request>
+    <thanks>
+      <plain>
+        <li>The meat is out in the frost now, frozen hard, and it will keep.</li>
+        <li>I went out to the store this morning and everything in it was frozen solid.</li>
+      </plain>
+      <warm><li>Thank you. Now nothing goes to waste this winter.</li></warm>
+      <blunt><li>Meat's frozen. Good.</li></blunt>
+      <cheerful><li>The cold is finally doing something useful for us.</li></cheerful>
+      <cold><li>The food is stored where it freezes. It will keep.</li></cold>
+    </thanks>
+    <expired>
+      <plain><li>The meat is still kept warm indoors while the land outside freezes.</li></plain>
+    </expired>
+  </ColonyCouncil.WishDef>
+
+</Defs>
