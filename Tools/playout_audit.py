@@ -551,6 +551,15 @@ PLAY = {
     "DilemmaEffect_R12GWarmBarrels": "a fire marked",
     "DilemmaEffect_R12GLamps": "lamps marked",
     "DilemmaEffect_R12GShelf": "a store marked",
+    # Content round 13, the lands (docs/content-round-13-lands.md).
+    "DilemmaEffect_R13LKeep": "food put up at the bench",
+    "DilemmaEffect_R13LField": "a field marked",
+    "DilemmaEffect_R13LBridge": "a bridge marked",
+    "DilemmaEffect_R13LCooler": "a cooler marked",
+    "DilemmaEffect_R13LHandOver": "work handed over",
+    "DilemmaEffect_R13LWear": "clothes made at the bench",
+    "DilemmaEffect_R13LBuyWood": "goods carried to the gate by their people",
+    "DilemmaEffect_R13LDoor": "a door marked",
 }
 
 # Words that say people do something together, or go somewhere on the map. Deliberately wide: the list is read by hand.

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What content round 13, the lands (docs/content-round-13-lands.md) leaves in the colonists' minds: its two wishes granted
+    (Defs/WishDefs/Rimfolk_Round13_Lands_Wishes.xml). The rule of the last rounds holds: a reward in the game, not a mood. A bed
+    brought in under a roof gives rest and a little trust; a store out in the frost gives the cook practice. No mood of its own, so
+    Rimfolk's moods stay where the balance pass put them. Plain words.
+  -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R13L_Granted_DryBed</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>a bed under a roof</label><description>My bed is indoors now, out of the insects' way. I slept through the night.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><rest>0.1</rest><trust>1</trust><felt>2</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_R13L_Granted_FrostStore</defName>
+    <durationDays>3</durationDays>
+    <stages><li><label>a store out in the frost</label><description>The meat is out in the frost now, where it keeps. I sorted it myself.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><skill>Cooking</skill><xp>150</xp><felt>2</felt><journal>true</journal></li></modExtensions>
+  </ThoughtDef>
+
+</Defs>

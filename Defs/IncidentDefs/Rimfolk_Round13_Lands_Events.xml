@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 13, the lands (docs/content-round-13-lands.md, R13L-E1 to R13L-E8): eight events on the map for what the land
+    itself brings, the jungle first, then the desert, the cold lands and the boreal forest, the swamp, the river, the coast and the
+    hills. Told from data (HappeningWorker_R13L, a HappeningWorker_Setting that also reads the land and the colony:
+    Source/ColonyCouncil/Happenings/Round13LandsEvents.cs). Each a trade-off the game keeps: meat put up or given away before it
+    turns in the heat, felled ground sown or planted with trees before the wild growth takes it back, a bitten colonist rested for
+    the doctor or sleeved shirts made against the bites that carry malaria, a bridge over the ford or a field this side of the
+    water, a cooler for a hot workshop or the work handed to one who stands the heat, wood bought or the far trees felled on a
+    cold land, warm clothes made or the outdoor work handed to one who stands the cold, wild fruit picked or a grove of the
+    colony's own. Each card has the tribal, medieval, industrial and spacer forms and one for any colony, and lines for the lands
+    that fit. Nobody is hurt by the event's own doing: the malaria the bites can carry is the existing rule of untended bites
+    (Harm/Untended.cs, the shared budget), named in the letter. No god is named and no line counts down. Plain words (event cards).
+  -->
+
+  <!-- ===================== R13L-E1. It won't keep in this heat ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R13L_Spoiling</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>meat turning in the heat</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R13L</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>8</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.5</answerDays>
+        <colonist>
+          <bestAt>Cooking</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Social</bestAt>
+        </second>
+        <titles>
+          <li>It won't keep in this heat</li>
+          <li>Meat turning in the stores</li>
+        </titles>
+        <texts>
+          <li>It is hot, and the {COUNT} {THING} in the stores will not keep much longer. {A_nameDef}, who does the cooking, wants it put up as food that keeps. {B_nameDef} says {FACTION} would take it as a gift while it is still good.</li>
+          <li>[land:jungle] Nothing keeps for long in the wet heat of the jungle. The {THING} from the last hunt, {COUNT} of it, has started to smell, and flies are around the store. {A_nameDef} wants it put up so it lasts. {B_nameDef} says {FACTION} would be glad of it today.</li>
+          <li>[land:desert] The desert sun has heated the stores all day, and the {COUNT} {THING} in there will soon turn. {A_nameDef} says it can be put up to keep. {B_nameDef} would give it to {FACTION} before it is wasted.</li>
+          <li>[land:swamp] Everything in the stores is warm and damp, and the {COUNT} {THING} is close to going off. {A_nameDef} wants it put up. {B_nameDef} says to send it to {FACTION} while it is still fit to eat.</li>
+          <li>[land:oasis] Even by the water the stores are hot, and the {COUNT} {THING} will not last. {A_nameDef} wants it put up to keep. {B_nameDef} would send it to {FACTION}.</li>
+          <li>[land:coast] The warm wind off the sea has not cooled the stores, and the {COUNT} {THING} there will soon go bad. {A_nameDef} wants it put up. {B_nameDef} would give it to {FACTION} while it is fresh.</li>
+          <li>[tribal] The meat from the last hunt lies in the heat and the flies have found it, {COUNT} of {THING}. {A_nameDef} wants it cut and dried so it lasts. {B_nameDef} says it would be better given to {FACTION} while it is still good.</li>
+          <li>[medieval] There is {COUNT} of {THING} in the larder and the heat is on it. {A_nameDef} the cook would put it up to last. {B_nameDef} would send it to {FACTION} as a gift before it spoils.</li>
+          <li>[industrial] The stores hold {COUNT} {THING} with no cold room to keep it, and it is close to turning in this heat. {A_nameDef} wants it preserved. {B_nameDef} suggests giving it to {FACTION} while it is fresh.</li>
+          <li>[spacer] The {COUNT} {THING} in the stores will spoil in this heat without cold storage. {A_nameDef} wants it processed into food that keeps. {B_nameDef} would rather give it to {FACTION} now.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Put it up so it keeps</label>
+            <outcome>{A_nameDef} has an order at the stove to put the meat up as food that keeps, before anything else.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LKeep"><batches>2</batches></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Cooking</skill><xp>200</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Give it to {FACTION}</label>
+            <outcome>{FACTION} will send someone for the {THING}, a gift from the colony while it is still good.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R12GStores"><what>thing</what><count>75</count><upTo>true</upTo><goodwill>4</goodwill></li>
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Let it be</label>
+            <outcome>Nothing is done about the meat. What is not eaten soon will rot.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R13LSetting">
+        <need>spoiling</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R13L-E2. The cleared ground grows back ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R13L_Clearing</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the cleared ground grows back</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R13L</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.7</answerDays>
+        <seasons>
+          <li>Spring</li>
+          <li>Summer</li>
+          <li>Fall</li>
+          <li>PermanentSummer</li>
+        </seasons>
+        <colonist>
+          <bestAt>Plants</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>The cleared ground grows back</li>
+          <li>Where the trees were cut</li>
+        </titles>
+        <texts>
+          <li>The ground where the colony cut the trees is growing back. {A_nameDef} says it is good soil, about {COUNT} cells of it, and would make a field if it were cleared again now. {B_nameDef} says it could be planted with trees instead, for wood in the years to come.</li>
+          <li>[saplings] Young trees are coming up thick where the colony felled the wood. {A_nameDef} says the soil under them is good, about {COUNT} cells of it, and it should be cleared and sown before they grow. {B_nameDef} would plant it with trees of the colony's choosing, for wood.</li>
+          <li>[land:jungle] The jungle grows back fast. Where the colony cut the trees, the ground is already thick with vines and young trees. {A_nameDef} says if it is not cleared and sown now, it will be forest again soon. {B_nameDef} says it could be planted with trees for wood instead.</li>
+          <li>[land:forest] Bushes and saplings have filled the felled ground at the edge of the woods. {A_nameDef} wants it cleared and sown as a field, {COUNT} cells of it. {B_nameDef} would plant it with trees for wood.</li>
+          <li>[land:boreal] Young growth is coming up thick where the colony felled the wood. {A_nameDef} says the ground is good enough for a field in the short summer. {B_nameDef} says the winters here burn a lot of wood and would plant it with trees.</li>
+          <li>[land:swamp] The felled ground at the edge of the marsh is green again with reeds, bushes and young trees. {A_nameDef} wants it cleared and sown while it is dry enough to work. {B_nameDef} would plant trees on it instead.</li>
+          <li>[tribal] The clearing the band made for wood is filling in again with bushes and young trees. {A_nameDef} says the soil there is good and would grow food if it were cleared once more. {B_nameDef} would rather plant trees in it, for the fires in years to come.</li>
+          <li>[medieval] The wood the colony cut is coming back, bush and sapling, over some {COUNT} cells of good ground. {A_nameDef} would clear it and sow it as a field. {B_nameDef} says it would serve better planted with trees and cut for timber.</li>
+          <li>[industrial] The cleared lot is growing back. {A_nameDef} says the soil is good, {COUNT} cells or so, and should be cleared and planted with crops before the trees take it. {B_nameDef} thinks a planted woodlot would give more in the long run.</li>
+          <li>[spacer] Regrowth is covering the cleared ground: {COUNT} cells of good soil. {A_nameDef} wants it cleared for crops. {B_nameDef} proposes planting a timber stand there instead.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Clear it and sow a field</label>
+            <outcome>The felled ground is marked as a field, and the wild growth on it is marked for cutting so the growers can sow.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LField"><where>clearing</where><crop>main</crop></li>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>clearing the felled ground</label><target>Colony</target><tasks><li>Cut</li><li>Sow</li></tasks><count>3</count><hours>6~17</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>200</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Plant it with trees for wood</label>
+            <outcome>The felled ground is marked for planting with trees, and the wild growth on it is marked for cutting first.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LField"><where>clearing</where><crop>tree</crop></li>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>planting the woodlot</label><target>Colony</target><tasks><li>Cut</li><li>Sow</li></tasks><count>2</count><hours>6~17</hours><duration>3~4</duration></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Let the wood come back</label>
+            <outcome>The felled ground is left to the wild growth.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R13LSetting">
+        <need>clearing</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R13L-E3. Bitten in the wet season ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R13L_Bites</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>bites that carry fever</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R13L</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>8</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.3</answerDays>
+        <second>
+          <adult>true</adult>
+          <bestAt>Medicine</bestAt>
+        </second>
+        <titles>
+          <li>Bites that carry fever</li>
+          <li>Bitten by the insects</li>
+        </titles>
+        <texts>
+          <li>{A_nameDef} came in covered in insect bites. In this land, bites left untended for a day can carry malaria. {B_nameDef} says {A_nameDef} should lie down so the bites can be tended. Others say the real answer is shirts with long sleeves for everyone who works outside.</li>
+          <li>[land:jungle] The jungle's insects came out after the rain and found {A_nameDef}. In this jungle a bite left untended for a day can carry malaria. {B_nameDef} wants {A_nameDef} to lie down so the bites can be tended. Others want long sleeves for everyone who goes out under the trees.</li>
+          <li>[land:swamp] {A_nameDef} came back from the edge of the swamp covered in bites. The insects here carry malaria, and a bite left a day untended can pass it on. {B_nameDef} wants the bites seen to now. Others say sleeves would stop most of the bites in the first place.</li>
+          <li>[land:river] The insects along the river bank bit {A_nameDef} all over this morning. In this land a bite left a day can bring malaria. {B_nameDef} wants {A_nameDef} in bed so the bites can be tended. Others want sleeved shirts for those who work by the water.</li>
+          <li>[land:coast] The biting flies on the wet sand by the sea got {A_nameDef} badly. Here an untended bite can carry malaria after a day. {B_nameDef} wants the bites tended now. Others want long sleeves for everyone who works on the shore.</li>
+          <li>[tribal] The biting flies found {A_nameDef} at the edge of the camp, and the bites are swollen. In this land a bite left alone for a day can bring the shaking fever. {B_nameDef} wants to dress them now. Others say everyone should cover their arms when they go out.</li>
+          <li>[medieval] {A_nameDef} is bitten all over by the flies of the wet ground. In these parts such bites bring the marsh fever if they are not seen to within the day. {B_nameDef} would have {A_objective} abed and the bites dressed. Others would have long sleeves sewn for all who work outdoors.</li>
+          <li>[industrial] {A_nameDef} has dozens of mosquito bites. In this climate an untended bite can pass on malaria within a day. {B_nameDef} wants {A_objective} off work so the bites can be tended. Others say long-sleeved shirts for the outdoor workers would prevent most of it.</li>
+          <li>[spacer] {A_nameDef} has insect bites, and the local insects can carry malaria if a bite is left untended for a day. {B_nameDef} recommends rest and a doctor's care now. Others want sleeved clothing made for the people without it.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>{A_nameDef} rests so the bites can be tended</label>
+            <outcome>{A_nameDef} goes to bed for the rest of the day, where the doctor can tend the bites.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_Rest"><target>A</target><sleep>true</sleep></li>
+            </effects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>Long sleeves for those without</label>
+            <outcome>Shirts with sleeves are ordered at the bench for those who go about with bare arms.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LWear"><mode>sleeves</mode></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>Let them scratch</label>
+            <outcome>{A_nameDef} goes back to work. If the bites are not tended within the day, malaria may follow.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R13LSetting">
+        <need>bites</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R13L-E4. The ford in the rains ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R13L_Ford</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>wading to the fields</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R13L</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.7</answerDays>
+        <weather>
+          <li>rain:3/7</li>
+        </weather>
+        <colonist>
+          <bestAt>Plants</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+          <bestAt>Construction</bestAt>
+        </second>
+        <titles>
+          <li>Wading to the fields</li>
+          <li>The ford after the rains</li>
+        </titles>
+        <texts>
+          <li>The way from the colony to the {TALE} goes through the water, {COUNT} cells of it, and after the rains it is deeper and slower. {A_nameDef} came back soaked to the waist again. {B_nameDef} says a plank bridge would put an end to it. {A_nameDef} would rather have a field on this side of the water.</li>
+          <li>[land:river] The river is up after the rains, and the ford on the way to the {TALE} comes up to the waist. {A_nameDef} has crossed it four times today with loads on {A_possessive} back. {B_nameDef} says planks over the ford would save everyone the wade. {A_nameDef} would rather sow a field on the near bank.</li>
+          <li>[land:jungle] In the wet season the stream between the colony and the {TALE} runs deep and brown. {A_nameDef} came back soaked and covered in mud. {B_nameDef} wants a bridge over it. {A_nameDef} would rather clear a field on this side of the water.</li>
+          <li>[land:swamp] The water on the way to the {TALE} has spread with the rain, {COUNT} cells of it to wade. {A_nameDef} is tired of coming back wet to the knees. {B_nameDef} says a plank bridge would carry the path over it. {A_nameDef} would rather have a field on this side.</li>
+          <li>[land:valley] Rain off the valley sides has swollen the water between the colony and the {TALE}. {A_nameDef} waded it again today. {B_nameDef} wants planks laid over it. {A_nameDef} would sooner start a field on this side of the valley floor.</li>
+          <li>[land:lake] The lake has risen after the rains, and the way to the {TALE} now goes through {COUNT} cells of its water. {A_nameDef} came back wet through. {B_nameDef} would build a plank bridge over the shallows. {A_nameDef} would rather sow a field on the dry side.</li>
+          <li>[tribal] The path to the {TALE} crosses the water, and the rain has made it a wade to the waist. {A_nameDef} carried the baskets over again today and is tired of it. {B_nameDef} says planks laid across would make a bridge. {A_nameDef} would rather clear new ground on this side.</li>
+          <li>[medieval] To reach the {TALE} the colony must ford the water, {COUNT} cells of it, and the rains have swollen it. {A_nameDef} came back soaked and muddy. {B_nameDef} would build a plank bridge over the ford. {A_nameDef} would sooner break new ground on the near side.</li>
+          <li>[industrial] The route to the {TALE} crosses {COUNT} cells of water, and after the rain it slows everyone down and soaks them through. {B_nameDef} wants a plank bridge built. {A_nameDef} would rather have a new field on this side.</li>
+          <li>[spacer] The {TALE} is across {COUNT} cells of water, and the rain has made the crossing slow. {B_nameDef} wants a bridge built. {A_nameDef} would rather plant a new field on the near side.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>A plank bridge over the ford</label>
+            <outcome>A bridge is marked over the ford for the builders, and a few of them start on it.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LBridge" />
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the bridge over the ford</label><organizer>B</organizer><target>Colony</target><tasks><li>Build</li><li>Haul</li></tasks><count>2</count><hours>7~17</hours><duration>3~4</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Construction</skill><xp>200</xp></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>A field on this side of the water</label>
+            <outcome>A new field is marked on the near side of the water, and the growers will sow it.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LField"><where>near</where><crop>main</crop></li>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>sowing the near field</label><target>Colony</target><tasks><li>Cut</li><li>Sow</li></tasks><count>2</count><hours>6~17</hours><duration>3~4</duration></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Wade as before</label>
+            <outcome>The colony keeps wading through the ford.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R13LSetting">
+        <need>ford</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R13L-E5. The workshop in the heat ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R13L_HotShop</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>the workshop in the heat</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R13L</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.5</answerDays>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>The workshop in the heat</li>
+          <li>Too hot to work</li>
+        </titles>
+        <texts>
+          <li>It is {TALE} in the workshop, and {A_nameDef} has been at the {PLACE} all day in it. {A_pronoun} says the heat makes the work slow and the hands careless. {B_nameDef} stands the heat better and could take the work for a few days. Others want something to cool the room.</li>
+          <li>[land:desert] The desert heat has got into the workshop, {TALE} inside, and {A_nameDef} at the {PLACE} can hardly keep working. {B_nameDef} minds the heat less and offers to take over for a few days. Others say the room needs cooling.</li>
+          <li>[land:jungle] The air in the workshop is hot and wet, {TALE}, and {A_nameDef} at the {PLACE} is soaked with sweat. {B_nameDef} stands the jungle heat better and could do the work for a few days. Others want something to cool the room.</li>
+          <li>[land:oasis] Away from the water the workshop bakes, {TALE} inside, and {A_nameDef} at the {PLACE} is suffering. {B_nameDef} bears it better and could take the work. Others want the room cooled.</li>
+          <li>[land:canyon] The canyon walls hold the day's heat, and the workshop is {TALE}. {A_nameDef} at the {PLACE} has had enough of it. {B_nameDef} stands the heat better and offers to take over for a few days. Others want the room cooled.</li>
+          <li>[tribal] Inside the work hut it is {TALE}, and {A_nameDef} has sat at the {PLACE} sweating since morning. {B_nameDef}, who minds the heat less, could take the work for a few days. Others say the hut needs cooling.</li>
+          <li>[medieval] The workshop is {TALE} and close, and {A_nameDef} at the {PLACE} can barely hold the tools for sweat. {B_nameDef} bears the heat better and offers to take the work for a few days. Others would have the room cooled.</li>
+          <li>[industrial] The workshop thermometer reads {TALE}, and {A_nameDef} at the {PLACE} is suffering. {B_nameDef} handles heat better and could cover the work for a few days. Others want a cooler put in.</li>
+          <li>[spacer] Workshop temperature: {TALE}. {A_nameDef} at the {PLACE} is close to heatstroke. {B_nameDef} has a higher tolerance for heat and could cover for a few days. Others want a cooling unit.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Cool the workshop</label>
+            <outcome>A cooler is marked in the workshop for the builders.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LCooler" />
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>{B_nameDef} takes the work for a few days</label>
+            <outcome>{B_nameDef} takes over {A_nameDef}'s work at the {PLACE} for a few days, and {A_nameDef} works where it is cooler.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LHandOver"><mode>heat</mode></li>
+            </effects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>Carry on</label>
+            <outcome>The work at the {PLACE} goes on in the heat.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R13LSetting">
+        <need>hotshop</need>
+        <hourFrom>11</hourFrom>
+        <hourTo>17</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R13L-E6. Little wood on the cold land ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R13L_Firewood</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>little wood on the cold land</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R13L</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.7</answerDays>
+        <second>
+          <adult>true</adult>
+          <bestAt>Plants</bestAt>
+        </second>
+        <titles>
+          <li>Little wood on the cold land</li>
+          <li>The woodpile runs low</li>
+        </titles>
+        <texts>
+          <li>There are {COUNT} logs in the woodpile, and the fires burn more every cold night. Hardly a tree stands near the colony. {A_nameDef} says the colony could buy a load of wood from {FACTION}. {B_nameDef} says there are trees farther out, and a party could go and fell them.</li>
+          <li>[notrees] Not one tree stands near the colony, and the woodpile is down to {COUNT} logs with the cold still on. {A_nameDef} wants to buy a load from {FACTION}. {B_nameDef} says the nearest trees are a long walk out, but a party could fell them.</li>
+          <li>[land:tundra] Nothing taller than a bush grows on the tundra near the colony, and the woodpile is down to {COUNT} logs. {A_nameDef} says {FACTION} would sell a load. {B_nameDef} would take a party out to the few trees there are, however far.</li>
+          <li>[land:boreal] The colony has cut the trees near the walls, and the woodpile is down to {COUNT} logs with the cold still on. {A_nameDef} would buy a load from {FACTION}. {B_nameDef} would send a felling party out to the trees farther off.</li>
+          <li>[land:mountains] Up here the trees are few and far down the slopes, and there are {COUNT} logs left in the pile. {A_nameDef} would buy wood from {FACTION}. {B_nameDef} would take a party down to fell what there is.</li>
+          <li>[land:hills] The hills near the colony are bare of trees now, and the woodpile is down to {COUNT} logs. {A_nameDef} says {FACTION} could bring a load. {B_nameDef} says a party could fell the trees beyond the next rise.</li>
+          <li>[land:coast] The wind off the cold sea makes the fires burn faster, and there are {COUNT} logs left with few trees near. {A_nameDef} would buy a load from {FACTION}. {B_nameDef} would take a party inland to the trees.</li>
+          <li>[tribal] The fire pile is down to {COUNT} logs and the cold nights eat it fast. The near trees were cut long ago. {A_nameDef} says {FACTION} have wood and would trade it. {B_nameDef} says a party could walk out to the far trees with axes.</li>
+          <li>[medieval] The woodshed holds {COUNT} logs and the cold takes more each day. No tree stands near the walls any more. {A_nameDef} would buy a cartload from {FACTION}. {B_nameDef} would send the woodcutters out to the far trees.</li>
+          <li>[industrial] Fuel is low: {COUNT} logs left, and few trees anywhere close. {A_nameDef} would buy a load from {FACTION}. {B_nameDef} would send a felling party to the distant trees.</li>
+          <li>[spacer] Wood stock: {COUNT} logs. Trees nearby: almost none. {A_nameDef} wants to buy wood from {FACTION}. {B_nameDef} wants to send cutters farther out.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Buy a load of wood from {FACTION}</label>
+            <outcome>{FACTION} will send someone with a load of wood, and take the silver for it.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LBuyWood" />
+            </effects>
+            <ways><openness>1</openness></ways>
+          </li>
+          <li>
+            <label>Fell the far trees</label>
+            <outcome>The nearest trees, far as they are, are marked for felling, and a party goes out with the axes.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R8EMarkTrees"><count>12</count></li>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>the far felling</label><organizer>B</organizer><target>Colony</target><tasks><li>Cut</li><li>Wood</li></tasks><count>3</count><hours>8~16</hours><duration>3~4</duration></li>
+            </effects>
+            <ways><toil>2</toil></ways>
+          </li>
+          <li>
+            <label>Make the wood last</label>
+            <outcome>The colony makes do with the wood it has.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R13LSetting">
+        <need>firewood</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R13L-E7. Out in the deep cold ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R13L_DeepCold</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>out in the deep cold</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R13L</workerClass>
+    <baseChance>0.6</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>10</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Nature</group>
+        <answerDays>0.5</answerDays>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>Out in the deep cold</li>
+          <li>Not dressed for it</li>
+        </titles>
+        <texts>
+          <li>It is {TALE} outside, and {A_nameDef} came in from work shaking with cold. {A_possessive} clothes are not warm enough for this. {B_nameDef}, who stands the cold better, could take the outdoor work for a few days. Others say the colony should make warmer clothes for those who go out.</li>
+          <li>[hunting] It is {TALE} outside, and {A_nameDef} came back from the hunt with white fingers and no feeling in them. {B_nameDef} stands the cold better and offers to do the hunting for a few days. Others want warm clothes made for the hunters.</li>
+          <li>[land:tundra] The wind across the tundra has dropped the cold to {TALE}, and {A_nameDef} came in shaking. {A_possessive} clothes are not made for this. {B_nameDef} stands the cold better and could take the outdoor work. Others want proper winter clothes made.</li>
+          <li>[land:boreal] It is {TALE} among the trees, and {A_nameDef} came in grey with cold from the day's work. {B_nameDef} minds the cold less and could take the outdoor work for a few days. Others want warmer clothes made at the bench.</li>
+          <li>[land:mountains] Up on the mountain it is {TALE}, and {A_nameDef} came in with frost on {A_possessive} face. {B_nameDef} stands the cold better and could go out instead for a few days. Others want warmer clothes for those who work outside.</li>
+          <li>[land:hills] The wind over the hills has brought the cold down to {TALE}, and {A_nameDef} came in shaking. {B_nameDef} could take the outdoor work for a few days. Others want warmer clothes made.</li>
+          <li>[tribal] It is {TALE} outside and {A_nameDef} came back to the fire shaking, {A_possessive} hands stiff. {B_nameDef}, who feels the cold less, could go out instead for a few days. Others say the band should sew warmer furs for those who go out.</li>
+          <li>[medieval] The frost is bitter, {TALE}, and {A_nameDef} came in from the work blue with cold. {B_nameDef} bears the cold better and offers to go out in {A_possessive} place for a few days. Others would have warmer cloaks and coats made.</li>
+          <li>[industrial] It is {TALE} out there, and {A_nameDef} came in with the first signs of frostbite. {B_nameDef} has a better tolerance for the cold and could cover the outdoor work for a few days. Others want proper cold-weather gear made.</li>
+          <li>[spacer] Outside temperature: {TALE}. {A_nameDef} is not dressed for it and came in close to hypothermia. {B_nameDef} has a lower cold threshold and could cover the outdoor work. Others want insulated clothing made.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Warm clothes for those who go out</label>
+            <outcome>Warm clothes are ordered at the bench for those who work outside without them.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LWear"><mode>warm</mode></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>{B_nameDef} takes the outdoor work for a few days</label>
+            <outcome>{B_nameDef} takes over {A_nameDef}'s outdoor work for a few days, and {A_nameDef} works indoors.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LHandOver"><mode>cold</mode></li>
+            </effects>
+            <ways><mercy>1</mercy></ways>
+          </li>
+          <li>
+            <label>Carry on</label>
+            <outcome>{A_nameDef} goes back out in the clothes {A_pronoun} has.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R13LSetting">
+        <need>deepcold</need>
+        <hourFrom>8</hourFrom>
+        <hourTo>17</hourTo>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== R13L-E8. Fruit on the wild trees ===================== -->
+
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_R13L_Fruit</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>fruit on the wild trees</label>
+    <workerClass>ColonyCouncil.HappeningWorker_R13L</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>8</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <leans><li>finds</li></leans>
+        <group>Nature</group>
+        <answerDays>0.7</answerDays>
+        <colonist>
+          <bestAt>Plants</bestAt>
+        </colonist>
+        <second>
+          <adult>true</adult>
+        </second>
+        <titles>
+          <li>Fruit on the wild trees</li>
+          <li>The wild trees are ripe</li>
+        </titles>
+        <texts>
+          <li>Out past the colony, {COUNT} wild {PLACE} are ripe with {TALE}. {A_nameDef} wants a few hands to pick it before the animals get to it. {B_nameDef} asks whether the colony could plant some trees of its own near the fields.</li>
+          <li>[land:jungle] Under the jungle canopy near the colony, {COUNT} wild {PLACE} are heavy with {TALE}. {A_nameDef} wants it picked before the birds and animals take it. {B_nameDef} would rather plant a few of the trees by the fields, where they can be picked every year.</li>
+          <li>[land:oasis] Near the water of the oasis, {COUNT} wild {PLACE} are ripe with {TALE}. {A_nameDef} wants it picked. {B_nameDef} says the colony should plant some of its own by the fields.</li>
+          <li>[land:coast] Along the shore {COUNT} wild {PLACE} are ripe with {TALE}. {A_nameDef} wants a few hands to pick it. {B_nameDef} would plant a few trees of the colony's own nearer home.</li>
+          <li>[land:island] On the island {COUNT} wild {PLACE} are ripe with {TALE}. {A_nameDef} wants it picked before it falls. {B_nameDef} says some of the trees should be planted by the fields.</li>
+          <li>[land:swamp] On the dry ground by the marsh, {COUNT} wild {PLACE} are ripe with {TALE}. {A_nameDef} wants it picked. {B_nameDef} would plant a few by the fields.</li>
+          <li>[tribal] The foragers found {COUNT} wild {PLACE} heavy with {TALE} near the camp. {A_nameDef} wants to pick it before the animals do. {B_nameDef} would rather plant some of the trees by the camp's fields.</li>
+          <li>[medieval] {COUNT} wild {PLACE} stand ripe with {TALE} beyond the fields. {A_nameDef} would send pickers out. {B_nameDef} would rather plant an orchard of them nearer home.</li>
+          <li>[industrial] There are {COUNT} wild {PLACE} near the colony with ripe {TALE} on them. {A_nameDef} wants a picking party sent out. {B_nameDef} suggests planting a small orchard by the fields instead.</li>
+          <li>[spacer] {COUNT} wild {PLACE} nearby are ripe with {TALE}. {A_nameDef} wants it harvested. {B_nameDef} proposes planting a stand of them by the fields.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Pick it now</label>
+            <outcome>The ripe trees are marked for picking, and a few of the colony go out to bring the fruit in.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R9WMarkKind"><mode>harvest</mode></li>
+              <li Class="ColonyCouncil.DilemmaEffect_WorkParty"><label>picking the wild fruit</label><target>Colony</target><tasks><li>Harvest</li><li>Haul</li></tasks><count>2</count><hours>7~17</hours><duration>3~4</duration></li>
+            </effects>
+            <ways><toil>1</toil></ways>
+          </li>
+          <li>
+            <label>A grove of the colony's own</label>
+            <outcome>A small grove is marked by the fields for planting the trees, and the growers will sow it.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_R13LField"><where>grove</where><crop>thing</crop></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>200</xp></li>
+            </effects>
+            <ways><tradition>1</tradition></ways>
+          </li>
+          <li>
+            <label>Leave it</label>
+            <outcome>The wild fruit is left on the trees.</outcome>
+          </li>
+        </options>
+      </li>
+      <li Class="ColonyCouncil.R13LSetting">
+        <need>fruit</need>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

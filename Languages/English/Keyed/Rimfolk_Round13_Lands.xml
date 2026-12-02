@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Content round 13, the lands (docs/content-round-13-lands.md): what the events' and the council question's answers do, on
+       their sheet before the choice (CC_R13L_Impact_*, the short form *Brief), why an answer can't be given now, and the messages
+       as the work is set going; the wishes' reasons and promises, and the ambitions' goals. Plain words: event cards, messages and
+       the interface. -->
+
+  <!-- ===================== It won't keep in this heat ===================== -->
+  <CC_R13L_NoKeeping>The colony can't make any food that keeps from meat now.</CC_R13L_NoKeeping>
+
+  <!-- ===================== New fields: the felled ground, this side of the water, a grove ===================== -->
+  <CC_R13L_NoCrop>The colony has no crop it can sow now.</CC_R13L_NoCrop>
+  <CC_R13L_NoSow>The colony can't sow {PLANT} here, or has nothing it can plant there now.</CC_R13L_NoSow>
+  <CC_R13L_Impact_Field_clearing>{N} cells of the felled ground marked to grow {CROP}, the wild growth on it marked for cutting first</CC_R13L_Impact_Field_clearing>
+  <CC_R13L_Impact_Field_near>{N} cells of open ground this side of the water marked as a field for {CROP}</CC_R13L_Impact_Field_near>
+  <CC_R13L_Impact_Field_grove>{N} cells beside the fields marked to grow {CROP}</CC_R13L_Impact_Field_grove>
+  <CC_R13L_FieldMarked_clearing>The felled ground is marked to grow {CROP}, {N} cells, and the wild growth on it is marked for cutting.</CC_R13L_FieldMarked_clearing>
+  <CC_R13L_FieldMarked_near>A field for {CROP} is marked this side of the water, {N} cells.</CC_R13L_FieldMarked_near>
+  <CC_R13L_FieldMarked_grove>A grove of {CROP} is marked beside the fields, {N} cells.</CC_R13L_FieldMarked_grove>
+
+  <!-- ===================== The ford in the rains ===================== -->
+  <CC_R13L_NoFord>There is no ford left on the way to the field, or nowhere a bridge can go.</CC_R13L_NoFord>
+  <CC_R13L_Impact_Bridge>a plank bridge marked over the ford's {N} cells of water, for the builders</CC_R13L_Impact_Bridge>
+  <CC_R13L_Impact_BridgeBrief>a bridge over the ford</CC_R13L_Impact_BridgeBrief>
+  <CC_R13L_BridgeMarked>A bridge is marked over the ford, {N} cells.</CC_R13L_BridgeMarked>
+
+  <!-- ===================== The workshop in the heat ===================== -->
+  <CC_R13L_NoCooler>The colony can't build a cooler for that room now, or the room already has one.</CC_R13L_NoCooler>
+  <CC_R13L_Impact_Cooler>a {COOLER} marked in the {ROOM} for the builders</CC_R13L_Impact_Cooler>
+  <CC_R13L_Impact_CoolerBrief>a {COOLER} for the workshop</CC_R13L_Impact_CoolerBrief>
+  <CC_R13L_CoolerMarked>A {COOLER} is marked in the workshop.</CC_R13L_CoolerMarked>
+
+  <!-- ===================== Work handed over: the heat, the cold ===================== -->
+  <CC_R13L_NoOneStands_heat>Nobody who can do the work stands the heat much better.</CC_R13L_NoOneStands_heat>
+  <CC_R13L_NoOneStands_cold>Nobody who can do the work stands the cold much better.</CC_R13L_NoOneStands_cold>
+  <CC_R13L_Impact_HandOver>{B} takes {A}'s {WORK} for {DAYS} days; then both go back to their own work</CC_R13L_Impact_HandOver>
+  <CC_R13L_Impact_HandOverBrief>{B} takes the {WORK}</CC_R13L_Impact_HandOverBrief>
+  <CC_R13L_HandOverLabel_heat>the {WORK} in the heat</CC_R13L_HandOverLabel_heat>
+  <CC_R13L_HandOverLabel_cold>the {WORK} in the cold</CC_R13L_HandOverLabel_cold>
+  <CC_R13L_HandedOver>{B_nameDef} takes over {A_nameDef}'s {WORK} for a few days.</CC_R13L_HandedOver>
+
+  <!-- ===================== Clothes made: sleeves, warm clothes ===================== -->
+  <CC_R13L_NobodyWants_sleeves>Everyone already has sleeves.</CC_R13L_NobodyWants_sleeves>
+  <CC_R13L_NobodyWants_warm>Nobody who works outside is short of warm clothes now.</CC_R13L_NobodyWants_warm>
+  <CC_R13L_NoClothes_sleeves>The colony can't make anything with sleeves at its benches now, or has nothing to make it from.</CC_R13L_NoClothes_sleeves>
+  <CC_R13L_NoClothes_warm>The colony can't make anything warm at its benches now, or has nothing to make it from.</CC_R13L_NoClothes_warm>
+  <CC_R13L_OfStuff>{WHAT} of {STUFF}</CC_R13L_OfStuff>
+  <CC_R13L_Impact_Wear_sleeves>{N} {WHAT} ordered at the {BENCH}, first in line, for those without sleeves</CC_R13L_Impact_Wear_sleeves>
+  <CC_R13L_Impact_Wear_warm>{N} {WHAT} ordered at the {BENCH}, first in line, for those out in the cold without warm clothes</CC_R13L_Impact_Wear_warm>
+  <CC_R13L_Impact_WearBrief_sleeves>sleeves made</CC_R13L_Impact_WearBrief_sleeves>
+  <CC_R13L_Impact_WearBrief_warm>warm clothes made</CC_R13L_Impact_WearBrief_warm>
+  <CC_R13L_WearOrdered_sleeves>{N} {WHAT} are ordered at the {BENCH} for those without sleeves.</CC_R13L_WearOrdered_sleeves>
+  <CC_R13L_WearOrdered_warm>{N} {WHAT} are ordered at the {BENCH} for those who work out in the cold.</CC_R13L_WearOrdered_warm>
+
+  <!-- ===================== Little wood on the cold land ===================== -->
+  <CC_R13L_NoSilver>The stores don't hold the {PRICE} silver the wood would cost.</CC_R13L_NoSilver>
+  <CC_R13L_WoodBought>{PEOPLE} will send someone with {N} logs, and take {PRICE} silver for them.</CC_R13L_WoodBought>
+
+  <!-- ===================== Council: one way out ===================== -->
+  <CC_R13L_NoSecondDoor>The colony has another door to the open now, or no wall where a second could be cut.</CC_R13L_NoSecondDoor>
+  <CC_R13L_Impact_Door>a door of {STUFF} marked in the far wall of the {ROOM}, for the builders</CC_R13L_Impact_Door>
+  <CC_R13L_Impact_DoorBrief>a second door</CC_R13L_Impact_DoorBrief>
+  <CC_R13L_DoorMarked>A second door is marked in the colony's far wall.</CC_R13L_DoorMarked>
+
+  <!-- ===================== Wishes ===================== -->
+  <CC_R13L_Reason_DryBed>{PAWN_nameDef} sleeps out in the open where the insects bite, and in this land the bites can carry malaria.</CC_R13L_Reason_DryBed>
+  <CC_R13L_Promise_DryBed>{FOR_nameDef}'s {SUBJECT} is marked to be moved indoors, into a room under a roof.</CC_R13L_Promise_DryBed>
+  <CC_R13L_SelfHelp_DryBed>{FOR_nameDef} got tired of waiting and marked {FOR_possessive} {SUBJECT} to be moved indoors.</CC_R13L_SelfHelp_DryBed>
+  <CC_R13L_Reason_FrostStore>{PAWN_nameDef} sees the colony's raw food kept warm enough to spoil, while the land outside is cold enough to freeze it.</CC_R13L_Reason_FrostStore>
+  <CC_R13L_Promise_FrostStore>A small store is marked out under the sky near the kitchen, where the frost keeps the meat. It takes the colony's raw meat and raw food first.</CC_R13L_Promise_FrostStore>
+  <CC_R13L_SelfHelp_FrostStore>{FOR_nameDef} got tired of waiting and marked out a store under the sky near the kitchen, where the frost keeps the meat.</CC_R13L_SelfHelp_FrostStore>
+
+  <!-- ===================== Ambitions ===================== -->
+  <CC_R13L_Goal_Garden>{0} flowers sown and growing in the colony's home ground ({1} now; the colony can sow {2})</CC_R13L_Goal_Garden>
+  <CC_R13L_Goal_Crafts>each elder's best craft known by someone younger at {0} or more ({1} of {2}: {3})</CC_R13L_Goal_Crafts>
+
+</LanguageData>

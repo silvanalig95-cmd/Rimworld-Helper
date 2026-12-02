@@ -722,3 +722,7 @@ Rimfolk_DlmR12G_LongNights [option 2] refusal: the drink stays in the stores, no
 # Defs/IncidentDefs/Rimfolk_Round12_EventsGaps.xml
 Rimfolk_Evt_R12G_DrinkRule [option 0] a rule set in the colony's drug policies, nothing to walk out to
 Rimfolk_Evt_R12G_WinterRule [option 2] refusal: the kitchen carries on as before, nothing set going
+
+# Defs/IncidentDefs/Rimfolk_Round13_Lands_Events.xml
+Rimfolk_Evt_R13L_HotShop [option 2] refusal: the work at the bench goes on in the heat, nothing set going
+Rimfolk_Evt_R13L_DeepCold [option 2] refusal: the colonist goes back out as before, nothing set going

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 13, the lands: two life goals that read the land (docs/content-round-13-lands.md, G1 and G2), where the second
+    review of the lives found none for the hot or the cold lands. Each has a reason the land gives it: on hot land with no winter
+    (the jungle, the desert, the swamp, on a tile that stays warm) the fields can be sown the year round, and a grower sets their
+    heart on sowing them; on a cold land (the tundra, the boreal forest) little grows, and a hunter sets theirs on feeding the colony
+    from the hunt. Both count the game's own records (seeds sown, animals killed). Workers in Source/ColonyCouncil/Arcs/Round13Lives.cs
+    (R13LAspWorker_HotLand, R13LAspWorker_ColdLand). Life goals, so the flavour style.
+  -->
+
+  <!-- ===================== G1. Sow this land the year round ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R13L_Asp_SowAllYear</defName>
+    <label>sow this land the year round</label>
+    <workerClass>ColonyCouncil.R13LAspWorker_HotLand</workerClass>
+    <record>PlantsSown</record>
+    <amount>300</amount>
+    <!-- The skill it marks when reached (GoalRewardMath.SkillFor reads the goal's own skill first: seeds sown are a grower's). -->
+    <skill>Plants</skill>
+    <weight>0.8</weight>
+    <goal>sow this land through every season it gives</goal>
+    <deed>sowed the hot land the year round</deed>
+    <chosen>
+      <plain>
+        <li>There is no winter here to stop the sowing, and I mean to {GOAL}.</li>
+        <li>Anywhere else a field rests half the year, and here it never has to, if someone keeps it sown.</li>
+        <li>[tribal] My people sowed when the rains told them to, and here the rains never stop telling.</li>
+        <li>[medieval] At home we sowed in spring and prayed for the harvest, and here every month is a spring.</li>
+        <li>[industrial] A field that can be sown every month of the year is a field that should never stand empty.</li>
+        <li>[spacer] The growing season here never ends, and the only limit on the yield is how many seeds go in.</li>
+      </plain>
+      <warm><li>If I keep the fields sown, nobody here will ever be hungry.</li></warm>
+      <blunt><li>No winter. So I sow all year.</li></blunt>
+      <cheerful><li>Everything grows here if you just put it in the ground, so I'm going to put a lot in the ground.</li></cheerful>
+      <gloomy><li>The heat that grows the crops rots them as fast, so the only answer is to keep sowing.</li></gloomy>
+      <cold><li>The land produces all year. Leaving a field empty is waste.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I've sown these fields through every season the land has, and they've never stood empty.</li>
+        <li>Three hundred seeds and more in this ground, and every one of them came up.</li>
+      </plain>
+      <warm><li>The fields are full and the stores with them, and that's what I wanted for everyone.</li></warm>
+      <blunt><li>Sowed it all year. Done.</li></blunt>
+      <cheerful><li>The land kept growing and I kept up with it, which I'm a little proud of.</li></cheerful>
+      <cold><li>The fields have been kept sown the year round, as I intended.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+  <!-- ===================== G2. Feed the colony from the hunt ===================== -->
+
+  <ColonyCouncil.AspirationDef>
+    <defName>Rimfolk_R13L_Asp_ColdHunt</defName>
+    <label>feed the colony from the hunt</label>
+    <workerClass>ColonyCouncil.R13LAspWorker_ColdLand</workerClass>
+    <record>KillsAnimals</record>
+    <amount>12</amount>
+    <weight>0.8</weight>
+    <goal>feed the colony from the hunt through the cold</goal>
+    <deed>fed the colony from the hunt on the cold land</deed>
+    <forbiddenBy><li>NoHunting</li></forbiddenBy>
+    <who><canFight>true</canFight></who>
+    <chosen>
+      <plain>
+        <li>Little grows on this land and the winters are long, so the meat has to come from the hunt, and I mean to {GOAL}.</li>
+        <li>The fields give us a few weeks a year here, and the hunt has to give us the rest.</li>
+        <li>[tribal] In the cold country the hunters fed the band and the band sang their names, and I'd like mine sung.</li>
+        <li>[medieval] In the northern holds the hunters kept the larder full through the dark months, and here someone must do the same.</li>
+        <li>[industrial] On land like this a good hunter is worth more than a field, and I intend to be one.</li>
+        <li>[spacer] Hydroponics would feed us, but we don't have them, and the land is full of game.</li>
+      </plain>
+      <warm><li>As long as I can hunt, nobody here goes hungry through the winter.</li></warm>
+      <blunt><li>Cold land. Little grows. I hunt.</li></blunt>
+      <cheerful><li>The animals here are fat with winter fur, and I'm going to bring them home.</li></cheerful>
+      <gloomy><li>A cold land kills the colonies that can't feed themselves, and I won't let it kill this one.</li></gloomy>
+      <cold><li>The land's best food walks on four legs. Someone has to bring it in.</li></cold>
+    </chosen>
+    <achieved>
+      <plain>
+        <li>I've brought in enough game to see the colony through the cold, and the larder has never been empty.</li>
+        <li>A dozen beasts brought home, and every one of them eaten when nothing else would grow.</li>
+      </plain>
+      <warm><li>Everyone ate through the winter, and that's all I wanted.</li></warm>
+      <blunt><li>Fed the colony. From the hunt.</li></blunt>
+      <cheerful><li>Nobody here is hungry, and half of them are wearing my furs.</li></cheerful>
+      <cold><li>The hunt has kept the colony fed through the cold, as I set out to do.</li></cold>
+    </achieved>
+  </ColonyCouncil.AspirationDef>
+
+</Defs>
