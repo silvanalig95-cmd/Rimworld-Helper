@@ -1038,6 +1038,24 @@ most sense." So, in this order, three builds at a time:
   hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB), a review of the
   weather (RWE), a review of the calendar and the faith (RCF), content round 11's council
   questions and events, trade-offs rather than moods (R11C). Each is merged and released on its own.
+- **Done (2 December 2026, 0.371.0; round 10): a review of the weather**, in a worktree, merged; `docs/review-weather.md`.
+  The main fault, since 0.16.0: almost every rain was read as a "special" weather (the game's rain, thunderstorm, foggy
+  rain, Odyssey's torrential rain and sandstorm and most mods' rain carry the ordinary "soaking wet" mood, and any mood
+  made a weather special), so the weather system never touched rain (no wet or dry spells, no wet season, no pulls),
+  rain was never foretold, every land read as a desert (clear nights 3 degrees colder instead of 1.5, rain never cooled
+  a hot day), and everything looking for the land's rain found none (the gods' rain, the rite's rain at first light,
+  the Stormglass Conclave breaking a drought, Bellwether's horn child). Fixed in `WeatherDynamicsMath.Special` (the
+  ordinary moods soaking wet, ReGrowth's wet, blowing sand); torrential rain is a downpour (`Torrential`), a sandstorm
+  without lightning dust; tested against 36 real defs. Rainforest: wet days 31 to 33, the average wet spell 3.3 to 4.5
+  days, with a wet season. The weather choice's shares on the game's own list and weights (`Choices`,
+  `CurrentWeatherCommonality`); a home in orbit or a pocket map keeps no weather record (`WeatherBook.HasWeather`); snow
+  and drizzle don't wash the yard (`WeatherMath.WashChance`); a dead forecaster not kept by reference; hurricanes are
+  storms (`Flavor.IsStorm`); the hail's green sky (`SkyTint.Hail`). Quiet Wonders: hailstones (`QW_RockChip` in ice
+  colour), a puff on a crop hit, breath in the cold, steam off an outdoor pot and the sauna door. Flagged, not changed:
+  Rimfolk's hail comes about once a century (base chance 0.8; about 4 would match the game's flashstorm). Proposed, not
+  built: Dynamic Atmosphere's hurricane as a disaster with a clean-up party (it damages nothing). Not tried in the game:
+  the dev weather chances after wet and dry days, a rain forecast, a rite's rain, a clear night's temperature, the
+  hail, breath and steam, an orbital home's Overview, Seasonal Weather's season lists. Tests: ReviewWeatherTests.
 - **Done (2 December 2026, 0.370.0; round 10): the moods brought back to their balance targets**, in a worktree,
   merged; `docs/balance-report.md` regenerated (6 colonists, 12 in brackets): well run +7.6 (+6.8) to +5.0 (+4.8),
   average +3.0 to +2.0, neglectful -7.6 to -7.6 (-6.6), P99 well run +19.7 to +15.5, time with +12 or more 36% to 8%,

@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The weather, reviewed
+
+*2 December 2026, version 0.371.0*
+
+- Rain now counts as rain for Rimfolk's weather: wet spells hold and break, a long dry spell ends in rain or a storm, and a tropical land has its wet season.
+- The colony's best weather reader now also says when rain or a thunderstorm is coming.
+- The weather's push on the temperature fits the land: a forest's clear nights are no longer as cold as a desert's, and rain cools a hot afternoon.
+- Rain that a rite or the Stormglass Conclave calls for is the land's own rain again, so a drought can be broken.
+- Before a hailstorm the sky turns green, and with Quiet Wonders hailstones bounce off the ground and breath and steam show in the cold.
+- Snow and drizzle no longer wash the yard, a home in orbit keeps no weather record, and hurricanes count as storms.
+
 ## Good moods back in balance
 
 *2 December 2026, version 0.370.0*
