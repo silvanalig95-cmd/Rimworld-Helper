@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.377.0</version>
+        <date>2 December 2026</date>
+        <title>Content round 11: the people</title>
+        <points>
+          <li>Four new personal stories: a grower lays out a bed by the kitchen for the cook, a hunter trains one of the colony's animals to hunt beside them, a builder puts up a seat outside for summer evenings, and a warden talks a prisoner round.</li>
+          <li>Four new wishes that leave something behind: a floor along the way to the fields, an hour with the newest colonist, the ripe wild plants picked, and a carving made for a friend's room.</li>
+          <li>New life goals for growing, crafting and animals, and new ambitions for the colony's growers, makers and artists that end with a new field, a student taken on, or a large piece of art.</li>
+          <li>Three new callers at the gate: a woodcarver, a stonemason with stone of the land's own rock, and a letter-writer.</li>
+          <li>Two new dreams that leave a wish, and the round's pieces reward with skills, things and friendships rather than good moods.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.376.0</version>
         <date>2 December 2026</date>
         <title>Rimfolk's things and buildings, reviewed</title>

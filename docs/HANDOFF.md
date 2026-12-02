@@ -1049,6 +1049,25 @@ most sense." So, in this order, three builds at a time:
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
   (R11W), and its people with rewards in the game rather than moods (R11P); a review of
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11). Each is merged and released on its own.
+- **Done (2 December 2026, 0.377.0; round 11): content round 11, the people**, in a worktree, merged;
+  `docs/content-round-11-people.md`; code `Arcs/Round11People.cs`, `Round11PeopleMath.cs`. Rewards in the game, the
+  memories practice instead of mood (`RewardInstead`, 300 to 400 xp; two give +2 for three days). Four stories: the
+  kitchen garden (a 12-cell growing zone by the door nearest the cooking bench, a crop the colony doesn't grow yet),
+  a hound for the hunt (an animal that can learn Release: master, obedience and Release on, follow on fieldwork, waits
+  for two kills), a seat outside (the cheapest seat marked near the middle, a bench first; thrones, pews, sauna seats,
+  toilets never), talked round (after the warden's first two chats three tenths of resistance off; friends when the
+  prisoner joins, never as a slave). Four wishes: a path to the fields (a floor over 10 to 50 bare cells), an hour with
+  the newcomer, wild fruit picked (six or more ripe wild food plants), something made for a friend (a carving carried
+  to a friend's room with no art). Three life goals (growing, crafting, animals; each marks its skill). Three
+  ambitions (two at skill 8: growers end with a 24-cell field, makers with a real mentorship, artists with a bill for
+  the biggest piece). Three callers (a woodcarver on wet land, a stonemason on hills with the land's own rock, a
+  letter-writer for +5 goodwill). Two dreams leaving a wish when its trigger holds. Balance in its targets (well run
+  +5.0 to +5.1, average +2.0, neglectful -7.6 to -7.4, +12 or more 8% to 9%, the neglected day off 0.84 to 0.79;
+  `docs/balance-report.md` regenerated). Not tried in the game: the kitchen bed's place and crop, which animals can
+  learn Release and whether they follow on a hunt, which seat, whether the warden's chats count for the story's warden,
+  the path's floor and cost, the carving handed over, the woodcarver at the gate and the stonemason's blocks. Mods
+  (subscribed, not enabled): Medieval Total Rim: Animals (3806262056; hunting dogs), Outland - Furniture & Decor
+  (2897435739; a bench and stools). Tests: Round11PeopleTests.
 - **Done (2 December 2026, 0.376.0; round 11): a review of the things and buildings Rimfolk adds**, in a worktree,
   merged; `docs/review-things-buildings.md` written by `python3 Tools/things_audit.py --write` (12 buildings, 15 items,
   3 meals, 1 ethereal, 3 flecks, 1 effecter, 7 recipes, 4 work givers, 483 jobs; no apparel, weapon, plant, terrain or

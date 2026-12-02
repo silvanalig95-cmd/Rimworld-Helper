@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Content round 11: the people
+
+*2 December 2026, version 0.377.0*
+
+- Four new personal stories: a grower lays out a bed by the kitchen for the cook, a hunter trains one of the colony's animals to hunt beside them, a builder puts up a seat outside for summer evenings, and a warden talks a prisoner round.
+- Four new wishes that leave something behind: a floor along the way to the fields, an hour with the newest colonist, the ripe wild plants picked, and a carving made for a friend's room.
+- New life goals for growing, crafting and animals, and new ambitions for the colony's growers, makers and artists that end with a new field, a student taken on, or a large piece of art.
+- Three new callers at the gate: a woodcarver, a stonemason with stone of the land's own rock, and a letter-writer.
+- Two new dreams that leave a wish, and the round's pieces reward with skills, things and friendships rather than good moods.
+
 ## Rimfolk's things and buildings, reviewed
 
 *2 December 2026, version 0.376.0*

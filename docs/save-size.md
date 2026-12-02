@@ -8,7 +8,7 @@ generous guesses; sizes are rough XML sizes. Caps named as constants are read fr
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
 Saved collections found: 861; modelled: 861; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,264 KB** after a year, **4,094 KB** after two, **4,589 KB** after five.
+Rimfolk's part of the save, roughly: **3,264 KB** after a year, **4,095 KB** after two, **4,590 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -115,10 +115,10 @@ Rimfolk's part of the save, roughly: **3,264 KB** after a year, **4,094 KB** aft
 | `Gods/GodBook.cs:vows` | colonists' vows to a god, the open ones and the newest done, GodBook.MaxVows | cap | 6 | 12 | 30 | 7.6 |
 | `Journal.cs:griefSeen` | cleared at 500 | cap | 30 | 60 | 150 | 7.3 |
 | `World/WorldSituations.cs:history` | 40 past | cap | 6 | 12 | 30 | 7.3 |
+| `Ambitions/Ambitions.cs:lastOffered` | one per ambition def | defs | 82 | 82 | 82 | 7.2 |
 | `Building/Suggest/Suggestions.cs:declinedTitles` | with the above: the words they had | fixed | 80 | 80 | 80 | 7.0 |
 | `Epithets/Epithets.cs:holders` | one per title | defs | 80 | 80 | 80 | 7.0 |
 | `Gods/Worship/WorshipBook.cs:marks` | a person's crises (a month), turnings and pilgrimages, WorshipBook.MaxMarks | cap | 12 | 24 | 60 | 7.0 |
-| `Ambitions/Ambitions.cs:lastOffered` | one per ambition def | defs | 79 | 79 | 79 | 6.9 |
 | `Building/ColonyUse.cs:amounts` | with the above: how much | window | 280 | 280 | 280 | 6.8 |
 | `Building/ColonyUse.cs:days` | the record of use: one entry a day per thing used, bench product and bench hand, today and UseLog.WindowDays before it | window | 280 | 280 | 280 | 6.8 |
 | `Dreams/Dreams.cs:seen` | dream counts of known pawns | known | 55 | 60 | 75 | 6.6 |
@@ -134,10 +134,10 @@ Rimfolk's part of the save, roughly: **3,264 KB** after a year, **4,094 KB** aft
 | `World/FactionMemory.cs:notes` | who tended or freed whom: 30 days, 60 at most, dropped when the stranger dies | window | 30 | 30 | 30 | 5.9 |
 | `Camps/CampGround.cs:held` | who held each old site, the newest CampGroundMath.MostHolders of each of six sites | fixed | 36 | 36 | 36 | 5.6 |
 | `Visitors/VisitorTracker.cs:trips` | visits waiting or under way: VisitorMath.MaxTrips; ended ones dropped within a day | cap | 8 | 8 | 8 | 5.5 |
+| `CouncilGameComponent.cs:everWished` | one per wish def | defs | 158 | 158 | 158 | 5.4 |
 | `ColonyLife/LifeBook.cs:aims` | aims said at the year's first supper, the newest LifeBook.MaxAims (A27) | cap | 18 | 30 | 30 | 5.3 |
 | `CouncilGameComponent.cs:cooldowns` | dropped once over | window | 60 | 60 | 60 | 5.3 |
 | `Story/EventRecord.cs:lines` | one line ("tick|kind|name", about 60 characters) per threat, everyday event, Rimfolk event, council question and god's card, and one a day per held reason; 30 days, at most EventRecordMath.MaxLines (200) | window | 90 | 90 | 90 | 5.3 |
-| `CouncilGameComponent.cs:everWished` | one per wish def | defs | 154 | 154 | 154 | 5.3 |
 | `Nature/LandBook.cs:worn` | LandMath.MaxWorn: cells the colony's animals grazed bare, with what each was, per home map | fixed | 240 | 240 | 240 | 5.2 |
 | `Apparel/ApparelPickBook.cs:asks` | each colonist's last ask for better clothes (one each), those of the gone kept fifteen days | colonists | 20 | 20 | 20 | 5.1 |
 | `Building/Suggest/Suggestions.cs:done` | the steps done lately, SuggestMath.DoneKept at most, each with its undo and check | fixed | 20 | 20 | 20 | 5.1 |
