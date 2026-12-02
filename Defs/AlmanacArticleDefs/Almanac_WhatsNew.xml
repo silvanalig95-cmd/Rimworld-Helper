@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.368.0</version>
+        <date>2 December 2026</date>
+        <title>Content rounds 8 to 10, reviewed</title>
+        <points>
+          <li>The prospector at the gate no longer writes errors to the log on maps with hills or mountains.</li>
+          <li>Lights switched off to save power for the night are switched back on at first light, and the fire built for travellers in the cold takes only the logs it can burn.</li>
+          <li>Quests at home always come to an end. A seam's share is only what was dug from it, a cellar or a seam is never dug through the walls of a mountain home, and a road cleared of snow leaves the snow-clearing area when the quest is over.</li>
+          <li>A horse-breaker or visiting trainer who teaches one of the colony's animals no longer becomes its master, and the well-diggers give the fee back when no well is dug.</li>
+          <li>The cat sent after vermin in the stores never goes after a boomrat, a stray cat at the door can be any breed from the player's mods, and the jungle cut back at the walls leaves the yard's grass.</li>
+          <li>Guests or a camp only keep someone awake if they were there through the night.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.367.0</version>
         <date>2 December 2026</date>
         <title>The storyteller's pace, reviewed</title>

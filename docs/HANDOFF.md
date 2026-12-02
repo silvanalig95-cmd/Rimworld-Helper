@@ -1035,7 +1035,25 @@ most sense." So, in this order, three builds at a time:
   advisor (RUI), a review of the practical helpers: building, fields, hauling, gear, animals (RQL),
   content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO),
   a review of the storyteller layer and its pace (RST), a review of content rounds 8 to 10 (RR8), a review of the
-  hooks into the game and the scheduler (RHP). Each is merged and released on its own.
+  hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB). Each is merged and released on its own.
+- **Done (2 December 2026, 0.368.0; round 10): a review of content rounds 8 to 10**, in a worktree, merged;
+  `docs/review-rounds-8-to-10.md`. Fixed: the prospector (R8E-C3) looked 60 cells out through the game's radial
+  pattern (about 56 at most), a red error each look on hills (now 50; the test reads every literal radius of the three
+  rounds); the cat in the stores (R8G-8) could go after a boomrat (now only prey the game lets predators take, none
+  that bursts); a horse-breaker or visiting trainer (`Visitors/Callers.cs`) became the animal's master (it keeps its
+  own); the old fighter's weapon (R10Q) dropped at the holder's feet and taken as it is a day past the deadline; the
+  seam's share is what was dug from it; the cellar (R9W-C3) and the seam dig from one side only, never through a
+  mountain home's wall (`R9WCouncil.OpensOnto`); lights off for the night (R8G-C8) come on at first light
+  (`TimedKind.R8GLights` in `PlayOut/OnMapTimed.cs`); the snow road leaves the snow-clearing area at the end; the
+  master's last visit ends as the heir's only when the master came; the jungle at the walls (R8E-E6) leaves the yard's
+  grass; the well-diggers (R8C-C2) give the fee back when no well is dug; the travellers' fire (R8G-C2) takes what it
+  holds; guests or a camp up late (R8E-N1, N2) count only those there all night. The gods' strays can be any of the
+  nine Vanilla Animals Expanded house cats (`OwnSeven.StrayCatKind`); round 8's five land happenings show each god's own
+  Quiet Wonders look. Flagged, not changed (rare on purpose?): an early spring comes in 10% of springs, a winter
+  without snow in 14% of snowy winters, the cold came early in 12% of falls (ClimateMath over 400 tiles x 50 years),
+  with the storyteller's draw on top. The save (a hot jungle, day 25) has no still water, no booms, no newcomers yet.
+  Not tried in the game: the lights at first light, a VAE cat at the door, a cellar in a mountain home, a half-dug
+  seam's share, the breakers' lesson, the prospector on hills. Tests: ReviewRounds8To10Tests.
 - **Done (2 December 2026, 0.367.0; round 10): a review of the storyteller layer and its pace**, in a worktree,
   merged; `docs/review-storyteller-pace.md`, `Tools/Balance/story_pace.py` (also reads a save's letters with `--save`),
   `--pace`/`--pace-before` for `--storytellers`. Letters a day at the defaults (Cassandra, events x1.25, threats x1):

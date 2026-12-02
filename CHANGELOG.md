@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Content rounds 8 to 10, reviewed
+
+*2 December 2026, version 0.368.0*
+
+- The prospector at the gate no longer writes errors to the log on maps with hills or mountains.
+- Lights switched off to save power for the night are switched back on at first light, and the fire built for travellers in the cold takes only the logs it can burn.
+- Quests at home always come to an end. A seam's share is only what was dug from it, a cellar or a seam is never dug through the walls of a mountain home, and a road cleared of snow leaves the snow-clearing area when the quest is over.
+- A horse-breaker or visiting trainer who teaches one of the colony's animals no longer becomes its master, and the well-diggers give the fee back when no well is dug.
+- The cat sent after vermin in the stores never goes after a boomrat, a stray cat at the door can be any breed from the player's mods, and the jungle cut back at the walls leaves the yard's grass.
+- Guests or a camp only keep someone awake if they were there through the night.
+
 ## The storyteller's pace, reviewed
 
 *2 December 2026, version 0.367.0*
