@@ -44,6 +44,14 @@ namespace ColonyCouncil
 
         /// <summary>A way's cost without its shut doors: the walking alone (-1 for no way).</summary>
         public static int Walking(int cost) => cost < 0 ? -1 : cost % ShutDoorCost;
+
+        /// <summary>
+        /// What a door on the map is to raiders: the colony's own is a <see cref="Door"/> (shut to them unless held open or a
+        /// line's way through); a door of nobody's (an old ruin's, left as it was found) is <see cref="Open"/> ground, since
+        /// anyone who walks up to it opens it, raiders too (the game's <c>RaceProperties.canOpenFactionlessDoors</c>); another
+        /// people's door is <see cref="Other"/>, shut to raiders and not the colony's to hold or to have broken.
+        /// </summary>
+        public static byte DoorKind(bool owned, bool ours) => ours ? Door : owned ? Other : Open;
         /// <summary>The widest place still counted as a choke point.</summary>
         public const int MaxChokeWidth = 13;
         /// <summary>How far each side of a cell a gap is measured before it counts as open country.</summary>

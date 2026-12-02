@@ -482,15 +482,41 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// What a cell is for the survey: unexplored, a door, rock, the colony's wall, something else in the way, deep
-        /// water, a bridge or open ground, and what it costs to walk.
+        /// A door of nobody's that is only part of a bigger one (a mod's door over several cells, whose own building stands on
+        /// the same cell, as Doors Expanded's): the faction of that building; null for a door on its own (a ruin's).
+        /// </summary>
+        private static Faction DoorOwnerBeneath(Map map, IntVec3 c, Thing door)
+        {
+            var things = c.GetThingList(map);
+            for (int i = 0; i < things.Count; i++)
+                if (things[i] != door && things[i] is Building b && b.Faction != null && b.def.passability != Traversability.Standable) return b.Faction;
+            return null;
+        }
+
+        /// <summary>
+        /// What a cell is for the survey: unexplored, a door (only the colony's own: a ruin's of nobody's is open ground,
+        /// another people's is in the way), rock, the colony's wall, something else in the way, deep water, a bridge or open
+        /// ground, and what it costs to walk.
         /// </summary>
         public static byte KindAt(Map map, IntVec3 c, Faction player, Verse.AI.PathGrid pg, out int cost)
         {
             cost = 0;
             if (c.Fogged(map)) return DefenseMath.Unknown;
             var ed = c.GetEdifice(map);
-            if (ed != null && ed.def.IsDoor) return DefenseMath.Door;
+            if (ed != null && ed.def.IsDoor)
+            {
+                // Only the colony's own doors are shut to raiders; a ruin's door of nobody's opens to anyone, raiders too
+                // (DefenseMath.DoorKind), and is walked over as the ground it stands on.
+                var owner = ed.Faction ?? DoorOwnerBeneath(map, c, ed);
+                byte door = DefenseMath.DoorKind(owner != null, owner == player);
+                if (door != DefenseMath.Open) return door;
+                if (pg != null)
+                {
+                    int raw = pg.Cost(c);
+                    cost = raw >= 10000 ? 0 : Mathf.Clamp(raw, 0, 600);
+                }
+                return DefenseMath.Open;
+            }
             if (ed != null && ed.def.passability == Traversability.Impassable)
             {
                 bool rock = ed.def.building != null && (ed.def.building.isNaturalRock || (ed.def.mineable && ed.Faction == null));

@@ -522,8 +522,15 @@ namespace ColonyCouncil
             Collected(d, home);
         }
 
-        private static void Short(Dealing d, Map home, ThingDef def)
+        /// <summary>What the colony was to send wasn't there (none, or only <paramref name="sent"/> of it, which their porters took): it came to nothing.</summary>
+        private static void Short(Dealing d, Map home, ThingDef def, int sent = 0)
         {
+            if (sent > 0)
+            {
+                End(d, DealStage.Ended, W("CC_Deal_ShortPart", Council(d.people, d.Town).Named("COUNCIL"), Couriers.Amount(sent, null, def).Named("SENT"),
+                    Couriers.Amount(d.count, null, def).Named("GOODS")));
+                return;
+            }
             End(d, DealStage.Ended, W("CC_Deal_Short", Couriers.Amount(d.count, null, def).Named("GOODS"), Council(d.people, d.Town).Named("COUNCIL")));
         }
 
@@ -824,6 +831,14 @@ namespace ColonyCouncil
                 if (d.kind == DealKind.Supply)
                 {
                     d.tripId = -1;
+                    return;
+                }
+                // Their porters found less than was promised in the stores (used or sold meanwhile): the relief, the work's
+                // share or the stall's fee was never sent, and the dealing ends short (before, it counted as sent all the same).
+                if (trip != null && CourierMath.SettleOutgoing(trip.end) && !DealingMath.Sent(trip.amount, trip.taken))
+                {
+                    d.tripId = -1;
+                    Short(d, home, DefDatabase<ThingDef>.GetNamedSilentFail(d.goods ?? "") ?? trip.def, trip.taken);
                     return;
                 }
                 Collected(d, home);

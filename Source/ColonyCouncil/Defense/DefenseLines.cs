@@ -62,7 +62,8 @@ namespace ColonyCouncil
             var g = s.grid;
             var cells = c.c.span.Select(i => new IntVec3(i % g.w, 0, i / g.w)).ToList();
             var gate = c.cell;
-            var door = cells.Where(x => x.InBounds(map) && x.GetEdifice(map) is Building_Door).OrderBy(x => x.DistanceTo(c.cell)).FirstOrDefault();
+            // The colony's own door in the gap (a ruin's door of nobody's is open ground to raiders, no gate: DefenseMath.DoorKind).
+            var door = cells.Where(x => x.InBounds(map) && x.GetEdifice(map) is Building_Door d && d.Faction == Faction.OfPlayer).OrderBy(x => x.DistanceTo(c.cell)).FirstOrDefault();
             if (door.IsValid && door != default && door.InBounds(map) && door.GetEdifice(map) is Building_Door) gate = door;
             string place = c.c.bridge ? "bridge" : c.gated ? "gate" : c.c.endA == DefenseMath.Rock && c.c.endB == DefenseMath.Rock ? "pass" : "gap";
             return Add(gate, c.c.facing, cells, c.c.width, place);

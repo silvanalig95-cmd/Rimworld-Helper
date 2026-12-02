@@ -806,7 +806,8 @@ fitting era. An errand carried out to the gate is handed to one of them waiting 
 is fetched by their riders, a runaway animal handed back is led off by their herder, and a visitor who pays or brings
 a gift carries it in and sets it down. Letters about a venture, a market or a fair come with the goods. They come only
 when it's safe and leave at the first sign of danger; whatever they can't do is settled the old way, and if the colony
-hurts one of them, the deal holds only as far as it got. A setting (Events & world, on by default) makes it all
+hurts one of them, the deal holds only as far as it got. Porters who paid by the gate and then find the goods gone from
+the stores take back the share of their payment for what is missing. A setting (Events & world, on by default) makes it all
 instant again.
 
 They come in by the way nearest the colony's mailbag (or its gate) and walk straight to it, each to their own place beside

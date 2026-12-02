@@ -153,6 +153,7 @@
   <CC_Deal_Gathering_Fair>the colony's fair</CC_Deal_Gathering_Fair>
   <CC_Deal_Msg_Porters>Porters sent by {COUNCIL} are coming to the gate for {GOODS}.</CC_Deal_Msg_Porters>
   <CC_Deal_Short>The stores no longer hold {GOODS}, so nothing went to {COUNCIL}, and it came to nothing.</CC_Deal_Short>
+  <CC_Deal_ShortPart>The porters of {COUNCIL} found only {SENT} of the {GOODS} in the stores and took that, but it was not what was agreed, so it came to nothing.</CC_Deal_ShortPart>
   <CC_Deal_EndLabel_Kept>{DEAL}: done</CC_Deal_EndLabel_Kept>
   <CC_Deal_EndLabel_Broken>{DEAL}: broken</CC_Deal_EndLabel_Broken>
   <CC_Deal_EndLabel_Ended>{DEAL}: over</CC_Deal_EndLabel_Ended>

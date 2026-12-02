@@ -30,6 +30,20 @@ namespace ColonyCouncil
         /// <summary>Waiting for someone who isn't ready moves the departure by an hour.</summary>
         public const int WaitHours = 1;
 
+        /// <summary>
+        /// The travellers wait at the gate for the colony's answer and no letter asks it (put away unanswered, or taken off):
+        /// ask again, at most once an hour (<paramref name="askedAt"/> -1: not yet asked this session).
+        /// </summary>
+        public static bool AskAgain(bool asked, int askedAt, int now, int hourTicks) => !asked && (askedAt < 0 || now - askedAt >= hourTicks);
+
+        // ---------------- Seen off (Quiet Wonders) ----------------
+
+        /// <summary>A founding party leaving for good: memory lights round at most this many of them.</summary>
+        public const int FarewellLightsMost = 4;
+
+        /// <summary>One seeing a traveller off stands near enough to them for the parting's lights between the two (within ten cells).</summary>
+        public static bool PartingNear(int ax, int az, int bx, int bz) => (ax - bx) * (ax - bx) + (az - bz) * (az - bz) <= 100;
+
         /// <summary>The plan's changes to timetables start this many hours before the departure (the timetable is a day long).</summary>
         public const int PrepareHours = 24;
 

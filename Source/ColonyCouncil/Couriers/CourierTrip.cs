@@ -90,6 +90,42 @@ namespace ColonyCouncil
         /// <summary>Where the goods come from: the stores by PlayCarry's words (null), or a mission's goods ("mission": Missions.Matching).</summary>
         public string source;
 
+        /// <summary>
+        /// What they pay for what they take (a sale paid by the gate, a finder's fee), when it is one kind of thing: so the share
+        /// for what the stores no longer held goes back with them (CourierMath.PayBack). Null: nothing paid, or several kinds.
+        /// </summary>
+        public ThingDef payDef;
+        public int payCount;
+
+        /// <summary>The payment they bring for what they take, if it is one kind of thing (<see cref="payDef"/>).</summary>
+        public void NotePay(List<Thing> pay)
+        {
+            payDef = null;
+            payCount = 0;
+            if (pay.NullOrEmpty() || pay[0] == null) return;
+            var def = pay[0].def;
+            if (pay.Any(x => x == null || x.def != def)) return;
+            payDef = def;
+            payCount = pay.Sum(x => x.stackCount);
+        }
+
+        /// <summary>Another trip's payment joins this one's (one visit for both): the same kind adds up, two kinds can't be shared out.</summary>
+        public void AddPay(CourierTrip other)
+        {
+            if (other == null || other.payDef == null || other.payCount <= 0) return;
+            if (payDef == null && payCount <= 0)
+            {
+                payDef = other.payDef;
+                payCount = other.payCount;
+            }
+            else if (payDef == other.payDef) payCount += other.payCount;
+            else
+            {
+                payDef = null;
+                payCount = 0;
+            }
+        }
+
         // ---- Someone handed over to them ----
 
         /// <summary>A prisoner sold to them, an animal given back: they come for them, and they leave with them.</summary>
@@ -256,6 +292,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref takeTag, "takeTag");
             Scribe_Values.Look(ref takeNoun, "takeNoun");
             Scribe_Values.Look(ref source, "source");
+            Scribe_Defs.Look(ref payDef, "payDef");
+            Scribe_Values.Look(ref payCount, "payCount");
             Scribe_References.Look(ref fetch, "fetch");
             Scribe_Values.Look(ref fetchPrisoner, "fetchPrisoner");
             Scribe_References.Look(ref fetchFaction, "fetchFaction");
@@ -287,9 +325,11 @@ namespace ColonyCouncil
                 if (things == null) things = new List<Thing>();
                 things.RemoveAll(t => t == null);
                 if (people == null) people = new List<Pawn>();
-                people.RemoveAll(p => p == null);
-                // Kept in step with the people (a gap stays a gap), so each rider's beast is still theirs.
                 if (mounts == null) mounts = new List<Pawn>();
+                // One of them lost in loading goes with their beast's place, so each rider's beast is still theirs (removing
+                // the person alone shifted everyone after them onto the beast before: CourierMath.DropLost).
+                CourierMath.DropLost(people, mounts);
+                // Kept in step with the people (a gap stays a gap).
                 if (toUnload == null) toUnload = new List<Pawn>();
                 toUnload.RemoveAll(p => p == null);
             }

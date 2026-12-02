@@ -7187,6 +7187,14 @@ take an open way however long, and with none left they pick a door or a stretch 
 - **Not changed.** The choke points, their widths and facings, the walled-in test (`Enclosed`: no way in without passing
   a door, held open or not), the trap corridor's way up to the gate (`DefenseApproach`, which now also avoids a shut door
   in front of the gate while an open way is there), and the plan check's walks (`CheckWay`) all use the same costs.
+- **Whose door (the review of 2 December 2026, `docs/review-defence-trade-journeys.md`).** Only the colony's own doors are
+  doors to the survey (`DefenseMath.DoorKind`). A door of nobody's, a ruin's left as it was found, opens to anyone who walks
+  up to it, raiders too (the game's `RaceProperties.canOpenFactionlessDoors`), so it is open ground, walked over as the ground
+  it stands on; another people's door is in the way, as their wall is, never the colony's to hold or to have broken. A door
+  of nobody's standing on a building of a people (a door over several cells whose parts belong to nobody) is that people's.
+  The player's map stands in a ruined town with 28 such doors, which had turned the ways aside and stood in the gaps as
+  gates. A line made on a gap takes the colony's own door there as its gate, and a line's gap counts as closed by a door
+  only when it isn't a ruin's.
 
 ---
 
@@ -12873,6 +12881,20 @@ What it does now:
 - **Dev mode:** "Couriers: porters bring 50 silver now" (`Couriers/CourierDebug.cs`).
 - **Not run in the game:** the walk round to the nearest cell outside a closed wall and the message as it reads; the trip
   starting its business there.
+
+### Paid for and not there (the review of 2 December 2026, `docs/review-defence-trade-journeys.md`)
+
+Porters who come to buy set their payment down by the mailbag first, then take the goods from the stores; what the stores
+no longer held when they got there (used, sold to a trader meanwhile) was not taken, and the colony kept the payment too.
+Now a trip that takes goods and is paid for them (`Couriers.Exchange`, `CollectOrder`, `CollectThings`) keeps what it is
+paid with when that is one kind of thing (`CourierTrip.payDef`, `payCount`, saved; two trips made one visit add theirs).
+When it settles, where the rest is taken the old way (never when the colony hurt them, their people turned on it, or the
+map is gone), the payment for what is still missing goes back from the stores, rounded down (`CourierMath.PayBack`), and a
+message says so ("The porters from X took back 120 silver of their payment, since the stores no longer held all of the 50
+steel agreed": `CC_Courier_PaidBack`, `..._PaidBackAway`). A dealing waiting on porters (relief, a work's share, the
+stall's fee, a request granted) that took less than agreed comes to nothing (`DealingMath.Sent`, `CC_Deal_ShortPart`); a
+trip that ended is kept two hours at least so the dealing's hour reads it (`CourierMath.LetGo`). With Quiet Wonders, a
+little dust where a load goes down by the mailbag (`Couriers/QWCouriers.cs`).
 
 ### Supplies for the colony's own rider (the player's request, 10 November 2026; released 0.210.0)
 

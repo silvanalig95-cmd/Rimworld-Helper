@@ -31,6 +31,8 @@
   <CC_Journey_SetOff>{0} set off for {1}: they load up at the gate and leave together.</CC_Journey_SetOff>
   <CC_Journey_Without>They go without {0}.</CC_Journey_Without>
   <CC_Journey_ShortOf>The stores were short of {0}.</CC_Journey_ShortOf>
+  <CC_Journey_DestGone>{0}, where the journey planned for {1} is going, is no longer there. Change the plan in the journey planner or call it off; else they set off toward where it stood.</CC_Journey_DestGone>
+  <CC_Journey_DestGoneOff>{0} is no longer there: they head for where it stood.</CC_Journey_DestGoneOff>
   <CC_Journey_ReadyNow>Everyone is ready now: the travellers set off for {0}.</CC_Journey_ReadyNow>
   <CC_Journey_Waiting>The travellers for {0} wait at the gate: they set off at {1} if everyone is ready by then.</CC_Journey_Waiting>
   <CC_Journey_CalledOff>The journey to {0} is called off: the travellers put their packs back and go back to work.</CC_Journey_CalledOff>
