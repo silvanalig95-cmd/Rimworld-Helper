@@ -1030,7 +1030,8 @@ most sense." So, in this order, three builds at a time:
   (R9P) and land and world (R9W). Running next, in worktrees: a review of the quests and storylines (RQS), a review of
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
   and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT), a review of the offices, social life and
-  character (RSO), content round 10's quests at home and storylines (R10Q). Each is merged and released on its own.
+  character (RSO), content round 10's quests at home and storylines (R10Q), a review of the
+  integrations with the player's other mods (RIN). Each is merged and released on its own.
 - **Done (2 December 2026, 0.358.0; round 10): a review of the offices, the colony's social life and character**, in a
   worktree, merged; `docs/review-offices-social.md`. The save: Cait speaker, Myst physician, Yun marshal, a by-election
   for the quartermaster with McCoy unopposed; nothing wrong there. Fixed: seat bonuses off anyone not of the colony's
