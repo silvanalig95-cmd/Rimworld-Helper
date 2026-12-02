@@ -1031,7 +1031,7 @@ most sense." So, in this order, three builds at a time:
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
   and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT), a review of the offices, social life and
   character (RSO), content round 10's quests at home and storylines (R10Q), a review of the
-  integrations with the player's other mods (RIN). Each is merged and released on its own.
+  integrations with the player's other mods (RIN), a review of the colony's voice and memory (RVO). Each is merged and released on its own.
 - **Done (2 December 2026, 0.359.0; round 10): a review of the integrations with the player's other mods**, in a
   worktree, merged; `docs/review-integrations.md` (the table: integration, mod, enabled, status, change). Names were
   checked where they show (the save of 29 November, the mods' uploaded defs, the decompiled Nice Inventory Tab, Dynamic
