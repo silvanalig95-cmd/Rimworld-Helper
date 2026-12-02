@@ -102,6 +102,7 @@ namespace ColonyCouncil
             ClearSplits();
             ClearStaged();
             PortraitSources.NewGame();
+            PortraitEffects.NewGame();
             game = Current.Game;
         }
 

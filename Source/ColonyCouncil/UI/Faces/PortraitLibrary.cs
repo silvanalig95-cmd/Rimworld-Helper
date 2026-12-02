@@ -94,6 +94,8 @@ namespace ColonyCouncil
         /// <summary>The notables seen this session, for the look every minute whether they still live and matter.</summary>
         private readonly Dictionary<int, Pawn> notablePawns = new Dictionary<int, Pawn>();
         private float sweepUntil = -1f;
+        /// <summary>Every notable kept was looked for in the world this game (once a game, at the first sweep).</summary>
+        private bool notablesLookedUp;
 
         /// <summary>How often someone kept with no picture is looked at again for a free one, how often who is on a map is read, and the notables looked at, in real seconds.</summary>
         private const float RetryEvery = 30f, OnMapsEvery = 3f, SweepEvery = 60f;
@@ -417,21 +419,35 @@ namespace ColonyCouncil
             return pic;
         }
 
-        /// <summary>The colony's own people's names, for the pins: read again every few seconds at most.</summary>
+        /// <summary>
+        /// The colony's own people's names, for the pins: read again every few seconds at most. Before the game starts, the
+        /// starting pawns' page's (no map holds them yet, so the game's lists of the colony's people are empty there).
+        /// </summary>
         private void ReadNames()
         {
             float now = Time.realtimeSinceStartup;
             if (now < namesUntil) return;
             namesUntil = now + NamesEvery;
+            var was = new Dictionary<string, int>(pinOwners, StringComparer.OrdinalIgnoreCase);
             pinOwners.Clear();
             freePins.Clear();
             var pins = records.Where(r => r.MadeFor).Select(r => r.pawn).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             if (pins.Count == 0) return;
             var colonists = new List<KeyValuePair<int, PortraitLibraryMath.PinNames>>();
-            foreach (var c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
+            var ids = new HashSet<int>();
+            void Take(Pawn c)
             {
-                if (c?.Name == null || c.RaceProps == null || !c.RaceProps.Humanlike) continue;
+                if (c?.Name == null || c.RaceProps == null || !c.RaceProps.Humanlike || !ids.Add(c.thingIDNumber)) return;
                 colonists.Add(new KeyValuePair<int, PortraitLibraryMath.PinNames>(c.thingIDNumber, NamesOf(c)));
+            }
+            foreach (var c in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction) Take(c);
+            if (Current.ProgramState != ProgramState.Playing)
+            {
+                var page = Current.Game?.InitData?.startingAndOptionalPawns;
+                if (page != null)
+                    foreach (var c in page)
+                        if (c != null && c.Faction != null && c.Faction == Faction.OfPlayerSilentFail)
+                            Take(c);
             }
             foreach (var pin in pins)
             {
@@ -439,9 +455,10 @@ namespace ColonyCouncil
                 pinOwners[pin] = owner;
                 if (owner < 0) freePins.Add(pin);
             }
-            // A picture made for a name no one of this save has: an ordinary picture here, its face free; the faces' owners
-            // read again, and everyone shown looked at again, where that changed.
-            if (PortraitLibraryMath.FreePins(records, pin => pinOwners.TryGetValue(pin, out int o) ? o : -1))
+            // A picture made for a name no one of this save has: an ordinary picture here, its face free; and a pin that now
+            // names someone else: the faces' owners read again, and everyone shown looked at again, where either changed.
+            bool moved = was.Count != pinOwners.Count || pinOwners.Any(kv => !was.TryGetValue(kv.Key, out int o) || o != kv.Value);
+            if (PortraitLibraryMath.FreePins(records, pin => pinOwners.TryGetValue(pin, out int o) ? o : -1) | moved)
             {
                 ownersVersion = int.MinValue;
                 looked.Clear();
@@ -517,7 +534,9 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Every minute at most: a notable's face is let go once they have died or no longer matter (looked at for those seen
-        /// this session, the colony's contacts and the factions' leaders; anyone else keeps it until seen again).
+        /// this session, the colony's contacts and the factions' leaders). Once a game, every other notable is looked for in
+        /// the world too: one gone from it (let go by the game) or dead lets their face go, so faces aren't held for good by
+        /// people long gone (<see cref="PortraitLibraryMath.NotablesToLetGo"/>).
         /// </summary>
         private void SweepNotables(PortraitKeeper keeper)
         {
@@ -533,8 +552,25 @@ namespace ColonyCouncil
             foreach (var f in Find.FactionManager.AllFactionsListForReading)
                 if (f?.leader != null)
                     known[f.leader.thingIDNumber] = f.leader;
-            foreach (var k in keeper.Notables.ToList())
-                if (known.TryGetValue(k.id, out var p) && (k.reserved || !IsNotable(p)))
+            var notables = keeper.Notables.ToList();
+            HashSet<int> found = null;
+            if (!notablesLookedUp && notables.Any(k => !known.ContainsKey(k.id)))
+            {
+                found = new HashSet<int>();
+                var want = new HashSet<int>(notables.Where(k => !known.ContainsKey(k.id)).Select(k => k.id));
+                foreach (var q in PawnsFinder.All_AliveOrDead)
+                    if (q != null && want.Remove(q.thingIDNumber))
+                    {
+                        known[q.thingIDNumber] = q;
+                        found.Add(q.thingIDNumber);
+                        if (want.Count == 0) break;
+                    }
+            }
+            notablesLookedUp = true;
+            var letGo = PortraitLibraryMath.NotablesToLetGo(notables.Select(k => (k.id, k.reserved)), known.Keys, found,
+                id => known.TryGetValue(id, out var q) && IsNotable(q));
+            foreach (var k in notables)
+                if (letGo.Contains(k.id))
                 {
                     keeper.SetNotable(k, false);
                     notablePawns.Remove(k.id);
@@ -723,6 +759,7 @@ namespace ColonyCouncil
             retryAt.Clear();
             notablePawns.Clear();
             notablesVersion = -1;
+            notablesLookedUp = false;
             onMapsUntil = sweepUntil = -1f;
             namesUntil = -1f;
         }
@@ -739,8 +776,18 @@ namespace ColonyCouncil
         {
             if (!PortraitReader.LookOf(p, out var look)) return -1;
             int id = p.thingIDNumber;
-            if (StartingPortraits.Trial(id, out string had) && byName.TryGetValue(had, out int hadAt) && PortraitLibraryMath.StillFits(records[hadAt], look)) return RootOf(hadAt);
+            // Whose each face is in the game being made (the pins of the page's pawns), never the last game's colonists'.
+            ReadOwners(PortraitKeeper.Instance);
             var pin = PortraitLibraryMath.PinFor(look, records, r => Theirs(r, p));
+            if (StartingPortraits.Trial(id, out string had) && byName.TryGetValue(had, out int hadAt))
+            {
+                // Held while it still stands for them and is no one else's; a picture pinned to them comes before a face the
+                // matcher gave (as it would the moment the game starts), never before one chosen by hand.
+                int root = RootOf(hadAt);
+                if (PortraitLibraryMath.StillFits(records[hadAt], look) && !Taken(records[root].Character, id)
+                    && (!pin.Any || RootOf(pin.index) == root || StartingPortraits.ChosenByHand(id)))
+                    return root;
+            }
             var pick = pin.Any ? pin : PortraitLibraryMath.Pick(look, records, id, c => 0, c => Taken(c, id) || StartingPortraits.TakenByOther(c, id), (c, r) => true);
             if (!pick.Any)
             {
@@ -757,9 +804,8 @@ namespace ColonyCouncil
         private string ChooseTrial(Pawn p, PortraitLook look)
         {
             int id = p.thingIDNumber;
-            var choices = PortraitLibraryMath.Choices(look, records, r => Theirs(r, p), Mode, c => Taken(c, id) || StartingPortraits.TakenByOther(c, id)).Select(RootOf).Distinct().ToList();
-            StartingPortraits.Trial(id, out string had);
-            int next = PortraitLibraryMath.NextChoice(choices, records, had ?? "");
+            var choices = ChoicesFor(p, look, out string had);
+            int next = PortraitLibraryMath.NextChoice(choices, records, had);
             if (next < 0) return "CC_Portrait_ChooseNone".Translate(p.Named("PAWN")).Resolve();
             var r = records[next];
             StartingPortraits.Note(id, r.name, r.Character, true, PortraitLibraryMath.Distance(look, r), r.Pinned);
@@ -826,8 +872,40 @@ namespace ColonyCouncil
 
         // ---------------- Choose another picture ----------------
 
-        /// <summary>Whether "Choose another picture" has anything to offer this person (the library is on and has a picture that may stand for them).</summary>
-        public bool CanChoose(Pawn p) => On && PortraitReader.LookOf(p, out var look) && PortraitLibraryMath.Choices(look, records, r => Theirs(r, p), Mode, c => Taken(c, p.thingIDNumber)).Count > 0;
+        /// <summary>
+        /// The pictures "Choose another picture" steps through for a person (each face by its picture: a mark variant stands
+        /// for the picture it is a version of), and the one they have now (by name, "" for none): in the game the one they
+        /// keep, on the starting pawns' page their trial pick, never a face another pawn on the page holds. Whose each face
+        /// is read first, so a face that has become another's is never offered.
+        /// </summary>
+        private List<int> ChoicesFor(Pawn p, PortraitLook look, out string now)
+        {
+            int id = p.thingIDNumber;
+            ReadNames();
+            ReadOwners(PortraitKeeper.Instance);
+            bool trial = Current.ProgramState != ProgramState.Playing;
+            if (trial) now = StartingPortraits.Trial(id, out string had) ? had ?? "" : "";
+            else now = PortraitKeeper.Instance?.Get(id)?.picture ?? "";
+            return PortraitLibraryMath.Choices(look, records, r => Theirs(r, p), Mode, c => Taken(c, id) || trial && StartingPortraits.TakenByOther(c, id))
+                .Select(RootOf).Distinct().ToList();
+        }
+
+        /// <summary>Whether "Choose another picture" has anything to offer this person: a picture that may stand for them other than the one they have.</summary>
+        public bool CanChoose(Pawn p) => CanChoose(p, out _);
+
+        /// <summary>
+        /// As <see cref="CanChoose(Pawn)"/>; <paramref name="onlyTheirs"/> where pictures may stand for them but the one they
+        /// have is the only one (the menu says so, rather than that none fits).
+        /// </summary>
+        public bool CanChoose(Pawn p, out bool onlyTheirs)
+        {
+            onlyTheirs = false;
+            if (!On || !PortraitReader.LookOf(p, out var look)) return false;
+            var choices = ChoicesFor(p, look, out string now);
+            if (PortraitLibraryMath.NextChoice(choices, records, now) >= 0) return true;
+            onlyTheirs = choices.Count > 0;
+            return false;
+        }
 
         /// <summary>
         /// The next of the pictures that may stand for them (their pins, then the nearest faces), kept for them as chosen by
@@ -838,10 +916,9 @@ namespace ColonyCouncil
             if (!On || !PortraitReader.LookOf(p, out var look)) return "CC_Portrait_ChooseNone".Translate(p.Named("PAWN")).Resolve();
             if (Current.ProgramState != ProgramState.Playing) return ChooseTrial(p, look);
             // Each face by its picture (a mark variant stands for the picture it is a version of).
-            var choices = PortraitLibraryMath.Choices(look, records, r => Theirs(r, p), Mode, c => Taken(c, p.thingIDNumber)).Select(RootOf).Distinct().ToList();
+            var choices = ChoicesFor(p, look, out string now);
             var keeper = PortraitKeeper.Instance;
-            var k = keeper?.Get(p.thingIDNumber);
-            int next = PortraitLibraryMath.NextChoice(choices, records, k?.picture ?? "");
+            int next = PortraitLibraryMath.NextChoice(choices, records, now);
             if (next < 0 || keeper == null) return "CC_Portrait_ChooseNone".Translate(p.Named("PAWN")).Resolve();
             var r = records[next];
             float d = PortraitLibraryMath.Distance(look, r);

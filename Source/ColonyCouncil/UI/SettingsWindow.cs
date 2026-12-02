@@ -626,6 +626,8 @@ namespace ColonyCouncil
                 case "portraitFolderRow":
                 {
                     // The portrait library folder (UI/Faces/PortraitFolder.cs): its path typed or pasted, and a button to read it again.
+                    // Its reading brought in while the row shows, so "Reload the library" answers on the main menu too.
+                    PortraitStore.Pump();
                     float bw = Mathf.Min(170f, width * 0.35f);
                     var field = new Rect(x, y + 2f, width - bw - 6f, ButtonH - 4f);
                     var b = new Rect(field.xMax + 6f, y, bw, ButtonH);

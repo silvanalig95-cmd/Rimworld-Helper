@@ -122,7 +122,7 @@ public static class CreaturePortraitTests
             C(folder.Contains("got.creatures);") && folder.Contains("if (got.pictures.Contains(PortraitFolderMath.FileKey(c.texPath))) Creatures.Add(c);")
               && folder.Contains("foreach (var c in Creatures.Where(x => names.Contains(x.record.name)).ToList())"),
                 "the folder's reading keeps those whose file is there, and a deletion lets them go");
-            C(keeper.Contains("Scribe_Collections.Look(ref creaturePicks, \"creaturePicks\"") && keeper.Contains("while (creaturePicks.Count > MaxCreaturePicks)")
+            C(keeper.Contains("Scribe_Collections.Look(ref creaturePicks, \"creaturePicks\"") && keeper.Contains("CreaturePortraitMath.KeepPick(creaturePicks, creatureOrder, id, picture, MaxCreaturePicks)")
               && lib.Contains("keeper.SetCreaturePick(p.thingIDNumber, names[next]);"),
                 "a picture chosen by hand kept in the save, at most a few hundred");
             C(del.Contains("job.creature = true;") && del.Contains("keeper.LetGoCreaturePicture(n);") && del.Contains("foreach (var c in PortraitFolder.Creatures)"),

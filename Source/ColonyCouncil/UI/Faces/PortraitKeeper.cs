@@ -81,6 +81,8 @@ namespace ColonyCouncil
         private Dictionary<int, string> creaturePicks = new Dictionary<int, string>();
         private List<int> creatureIds;
         private List<string> creaturePictures;
+        /// <summary>The creatures' ids in the order their pictures were chosen, the earliest first (saved as the picks' order).</summary>
+        [Unsaved] private List<int> creatureOrder = new List<int>();
 
         [Unsaved] private readonly Dictionary<int, KeptPortrait> byId = new Dictionary<int, KeptPortrait>();
         [Unsaved] private readonly Dictionary<string, int> uses = new Dictionary<string, int>();
@@ -124,6 +126,26 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>
+        /// Every frame of the game: the portrait library's work done on worker threads brought in (the folder read, a picture
+        /// loaded, the lists written at a save, a deletion or correction written) and the day's look at the colony for the
+        /// missing list, whether or not a portrait is drawn this frame (<see cref="PortraitStore.Pump"/>, at most once a frame).
+        /// Before, only drawing a portrait did it, so with no portrait on the screen between two saves the lists' writing
+        /// waited and the next save wrote none of them (the review of 2 December 2026).
+        /// </summary>
+        public override void GameComponentUpdate()
+        {
+            base.GameComponentUpdate();
+            try
+            {
+                PortraitStore.Pump();
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("portraits: bringing in the library's work", e);
+            }
+        }
+
         /// <summary>A new game started: each colonist keeps the picture the starting pawns' page showed them (UI/Faces/StartingPortraits.cs).</summary>
         public override void StartedNewGame()
         {
@@ -149,11 +171,14 @@ namespace ColonyCouncil
                 PortraitPeople.Write();
             }
             Scribe_Collections.Look(ref kept, "kept", LookMode.Deep);
+            // Saved earliest first, so the order they were chosen in comes back with them.
+            if (Scribe.mode == LoadSaveMode.Saving) creaturePicks = CreaturePortraitMath.InOrder(creaturePicks, creatureOrder);
             Scribe_Collections.Look(ref creaturePicks, "creaturePicks", LookMode.Value, LookMode.Value, ref creatureIds, ref creaturePictures);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 kept ??= new List<KeptPortrait>();
                 creaturePicks ??= new Dictionary<int, string>();
+                creatureOrder = CreaturePortraitMath.OrderOf(creaturePicks);
                 int now = Find.TickManager?.TicksGame ?? 0;
                 // A colonist's face is kept while they are remembered, alive or dead, and a notable's while they matter: never
                 // let go for not being pictured.
@@ -301,20 +326,14 @@ namespace ColonyCouncil
         /// <summary>The picture chosen by hand for an animal or creature, or null.</summary>
         public string CreaturePick(int id) => creaturePicks.TryGetValue(id, out var pic) ? pic : null;
 
-        /// <summary>A picture chosen by hand for an animal or creature, kept for it; at most <see cref="MaxCreaturePicks"/>, the earliest let go.</summary>
-        public void SetCreaturePick(int id, string picture)
-        {
-            creaturePicks.Remove(id);
-            if (picture.NullOrEmpty()) return;
-            creaturePicks[id] = picture;
-            while (creaturePicks.Count > MaxCreaturePicks) creaturePicks.Remove(creaturePicks.Keys.First());
-        }
+        /// <summary>A picture chosen by hand for an animal or creature, kept for it; at most <see cref="MaxCreaturePicks"/>, the earliest chosen let go (<see cref="CreaturePortraitMath.KeepPick"/>).</summary>
+        public void SetCreaturePick(int id, string picture) => CreaturePortraitMath.KeepPick(creaturePicks, creatureOrder, id, picture, MaxCreaturePicks);
 
         /// <summary>A creature picture deleted for good: whoever had it chosen by hand gets theirs by their id again. Returns how many.</summary>
         public int LetGoCreaturePicture(string picture)
         {
             var ids = creaturePicks.Where(kv => kv.Value == picture).Select(kv => kv.Key).ToList();
-            foreach (int id in ids) creaturePicks.Remove(id);
+            foreach (int id in ids) CreaturePortraitMath.KeepPick(creaturePicks, creatureOrder, id, null, MaxCreaturePicks);
             return ids.Count;
         }
 

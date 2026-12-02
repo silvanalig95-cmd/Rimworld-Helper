@@ -80,7 +80,12 @@ namespace ColonyCouncil
             var s = CreatureLibrary.Source;
             try
             {
-                if (!s.On) return null;
+                if (!s.On)
+                {
+                    // No creature pictures yet: noted as missing all the same.
+                    s.NoteWithout(p);
+                    return null;
+                }
                 var pic = s.PictureFor(p);
                 return pic != null && (pic.texture != null || pic.loading) ? pic : null;
             }

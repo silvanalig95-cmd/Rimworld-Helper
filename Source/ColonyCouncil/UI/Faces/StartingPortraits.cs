@@ -67,6 +67,9 @@ namespace ColonyCouncil
 
         public static void Forget(int id) => picks.Remove(id);
 
+        /// <summary>The picture held for this person on the page was chosen by hand there.</summary>
+        public static bool ChosenByHand(int id) => picks.TryGetValue(id, out var t) && t.byHand;
+
         /// <summary>Whether another person on the page holds this face.</summary>
         public static bool TakenByOther(string character, int id)
         {
@@ -218,7 +221,8 @@ namespace ColonyCouncil
             var lib = PortraitLibrary.Source;
             string label = "CC_Portrait_ChooseAnother".Translate().Resolve();
             if (lib == null || lib.Count == 0) options.Add(new FloatMenuOption(label + " (" + "CC_Portrait_ChooseEmpty".Translate().Resolve() + ")", null));
-            else if (!lib.CanChoose(p)) options.Add(new FloatMenuOption(label + " (" + "CC_Portrait_ChooseNoneShort".Translate().Resolve() + ")", null));
+            else if (!lib.CanChoose(p, out bool onlyTheirs))
+                options.Add(new FloatMenuOption(label + " (" + (onlyTheirs ? "CC_Portrait_ChooseOnlyOne" : "CC_Portrait_ChooseNoneShort").Translate().Resolve() + ")", null));
             else
                 options.Add(new FloatMenuOption(label, () =>
                 {

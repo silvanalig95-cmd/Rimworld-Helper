@@ -55,6 +55,18 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **Rimfolk, the review of the portraits in the game (2 December 2026, `docs/review-portraits-game.md`).** No file
+  format changed: records.xml, missing.csv, people.csv, variants-wanted.csv, deleted.csv, corrections.csv, training.csv
+  and the save's `PortraitKeeper` (its `creaturePicks` now saved earliest chosen first, the same dictionary) are as they
+  were. Copied files changed: `PortraitLibraryMath.cs` (`PinFit` is 0 for a person of the other sex than the pinned
+  picture's, so a namesake of the other sex in another save never gets a pin; `PinFor`, `StillFits` and `Choices` follow
+  from it; new `NotablesToLetGo`, the notables whose held faces are let go) and `CreaturePortraitMath.cs` (new `KeepPick`,
+  `OrderOf`, `InOrder`: a creature's picture chosen by hand kept in the order chosen, the earliest let go past the cap).
+  In the game, not copied: the starting pawns' page reads its pawns' names for the pins; a creature with no picture is
+  a "creature" line in missing.csv even while the library has no creature pictures at all (never a Pokémon); the game
+  brings in its written lists' results every frame, so `people.csv`, `variants-wanted.csv` and `missing.csv` are written
+  at every save even when no portrait was on the screen since the last one.
+
 - **Catalogue (28 November 2026): looks for creature waves 3 and 4.** The player chose to have them written now.
   `creatures.csv` has a `look` for 354 of the 360 wave 3 creatures (the other mods' animals) and 263 of the 270 in wave
   4 (genetic hybrids, magic summons, other mods' mechanoids and drones): 835 creatures with a look in all, against 218
