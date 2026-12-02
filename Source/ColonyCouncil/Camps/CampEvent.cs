@@ -25,7 +25,7 @@ namespace ColonyCouncil
             setup = tracker.Prepare(ctx.map);
             if (setup == null) return false;
             // Their people remember one of the colony's by name (who set theirs free, who tended them): they ask for them.
-            ctx.a = KinMemory.Greeter(setup.faction, ctx.map) ?? Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile())
+            ctx.a = KinMemory.Greeter(setup.faction, ctx.map) ?? Colonists(ctx.map).Where(GrownAndUp)
                 .RandomElementByWeightWithFallback(p => 1f + (p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0) * 0.2f);
             if (ctx.a == null) return false;
             ctx.faction = setup.faction;

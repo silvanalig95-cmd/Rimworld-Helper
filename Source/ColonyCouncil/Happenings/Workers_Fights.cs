@@ -67,7 +67,7 @@ namespace ColonyCouncil
             ctx.dead = n.victimName;
             // Told from the one they hurt, if that person is still with us.
             ctx.a = n.victim != null && !n.victim.Dead && n.victim.Spawned && n.victim.Map == ctx.map ? n.victim
-                : Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+                : Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             return ctx.a != null;
         }
 
@@ -113,7 +113,7 @@ namespace ColonyCouncil
             if (g == null) return false;
             ctx.enemy = g.faction;
             ctx.dead = g.Name;
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             return ctx.a != null;
         }
 
@@ -135,7 +135,7 @@ namespace ColonyCouncil
         {
             ctx.enemy = Raids.Enemy(HasHome);
             if (ctx.enemy == null) return false;
-            var pawns = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).ToList();
+            var pawns = Colonists(ctx.map).Where(GrownAndUp).ToList();
             ctx.a = pawns.OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).FirstOrDefault();
             if (ctx.a == null) return false;
             ctx.count = Mathf.Clamp(Mathf.RoundToInt(ctx.map.wealthWatcher.WealthTotal * Rand.Range(0.008f, 0.014f) / 10f) * 10, 150, 2500);

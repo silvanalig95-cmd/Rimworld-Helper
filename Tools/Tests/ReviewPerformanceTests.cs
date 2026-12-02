@@ -234,8 +234,8 @@ public static class ReviewPerformanceTests
         C(residentsNow.Contains("MapFactsMath.SameMoment(residentsAt, residentsFrame, residentsCount, now, frame, count)) return residents;")
           && residentsNow.Contains("if (!all[i].IsQuestLodger())") && residentsNow.Contains("RealTime.frameCount"),
             "the free colonists less the quest lodgers (the game's check goes through its quests for each), once a moment");
-        C(Between(facts, "private List<Pawn> PeopleNow()", "// ---------------- The colony").Contains("if (People.HasInnerLife(from[i]))"),
-            "those with an inner life, from the same list");
+        C(Between(facts, "private List<Pawn> PeopleNow()", "// ---------------- The colony").Contains("if (People.HasInnerLife(from[i]) && !People.SettingOut(from[i]))"),
+            "those with an inner life, from the same list (less anyone walking out to set off: the review of casting)");
 
         string lodger = Between(facts, "public static bool QuestLodger(Pawn p)", "private List<Pawn> ResidentsNow()");
         C(lodger.Contains("if (free == null || !free.Contains(p)) return p.IsQuestLodger();") && lodger.Contains("return !Of(map).ResidentsNow().Contains(p);"),
@@ -247,14 +247,14 @@ public static class ReviewPerformanceTests
         C(happening.Contains("public static List<Pawn> Colonists(Map map) => MapFacts.PeopleOf(map);"),
             "Rimfolk's events' colonists (asked by each of the hundreds of events as the storyteller draws) come from the shared list");
         string dilemmas = Code("Dilemmas/Dilemmas.cs");
-        C(Between(dilemmas, "public virtual bool TryCast(Map map, out DilemmaContext ctx)", "public virtual void AddTags(").Contains("var pawns = MapFacts.ResidentsOf(map);"),
-            "the council's questions' own way of finding their people (most of the 381 questions) reads the shared list");
+        C(Between(dilemmas, "public virtual bool TryCast(Map map, out DilemmaContext ctx)", "public virtual void AddTags(").Contains("var pawns = MapFacts.PeopleOf(map);"),
+            "the council's questions' own way of finding their people (most of the 381 questions) reads the shared list (of those with an inner life since the review of casting)");
         // (The question's context keeps its own lazy list for the answer's effects, as before: DilemmaContext.Colonists.)
         var old = new Regex(@"\bmap\??\.mapPawns\.FreeColonistsSpawned\.Where\(([a-z]) => !\1\.IsQuestLodger\(\)(\)\.ToList|\s*&&)");
         string src = Path.Combine(root, "Source", "ColonyCouncil");
         var left = Directory.GetFiles(Path.Combine(src, "Dilemmas"), "*.cs").Where(f => old.IsMatch(File.ReadAllText(f))).Select(Path.GetFileName).ToList();
         C(left.Count == 0, "no council question works the quest lodgers out again for itself (" + string.Join(", ", left) + ")");
-        int shared = Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories).Sum(f => Regex.Matches(File.ReadAllText(f), @"MapFacts\.ResidentsOf\(map\)").Count);
+        int shared = Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories).Sum(f => Regex.Matches(File.ReadAllText(f), @"MapFacts\.(ResidentsOf|PeopleOf)\(map\)").Count);
         C(shared >= 40, "the questions' and the checks' colonist filters read the shared list (" + shared + ")");
 
         // ================= The round 11 and 12 checks that walked the map =================

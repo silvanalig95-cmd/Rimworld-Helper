@@ -28,7 +28,7 @@ namespace ColonyCouncil
 
         protected override bool CanHappen(Map map, HappeningExtension ext) => CanCome(map) && base.CanHappen(map, ext);
 
-        protected static List<Pawn> Grown(Map map) => Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile() && !p.Downed).ToList();
+        protected static List<Pawn> Grown(Map map) => Colonists(map).Where(GrownAndUp).ToList();
 
         protected static Faction People(Func<Faction, float> factor = null) => Arrivals.Friendly(Visitors.Usable, factor);
 

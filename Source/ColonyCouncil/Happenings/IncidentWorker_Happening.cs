@@ -185,6 +185,25 @@ namespace ColonyCouncil
         /// </summary>
         public static List<Pawn> Colonists(Map map) => MapFacts.PeopleOf(map);
 
+        /// <summary>
+        /// One of the colony's grown-ups, up and in their right mind: who an event names when it has no role of its own (the
+        /// one who meets the visitors, hears the news, speaks for the colony), as a role's people are (DilemmaRole.Allows).
+        /// Events, camps and world events named a colonist lying down in a sickbed after a raid, or in a mental break, as the
+        /// one who went to the gate (the review of casting, docs/review-casting.md).
+        /// </summary>
+        public static bool GrownAndUp(Pawn p) => p != null && ReviewCastingMath.MayBeNamed(p.DevelopmentalStage.Juvenile(), p.Downed, p.InMentalState);
+
+        /// <summary>
+        /// The one of the colony a world event names in its letters (who hears the news, who the town asks for): a grown-up up
+        /// and in their right mind (<see cref="GrownAndUp"/>), else any grown-up, as before, for a world event goes ahead
+        /// whoever is at home. Null with no grown-up at all.
+        /// </summary>
+        public static Pawn OneToName(Map map)
+        {
+            var pawns = Colonists(map);
+            return pawns.Where(GrownAndUp).RandomElementWithFallback() ?? pawns.Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+        }
+
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
             var map = parms.target as Map;
@@ -263,7 +282,7 @@ namespace ColonyCouncil
         protected virtual bool Cast(HappeningContext ctx, HappeningExtension ext)
         {
             var pawns = Colonists(ctx.map);
-            ctx.a = ext.colonist != null ? PickA(pawns, ext) : pawns.Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = ext.colonist != null ? PickA(pawns, ext) : pawns.Where(GrownAndUp).RandomElementWithFallback();
             if (ctx.a == null) return false;
             if (ext.second != null)
             {

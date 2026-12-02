@@ -773,7 +773,7 @@ namespace ColonyCouncil
             ctx.faction = m.faction;
             ctx.enemy = LivingEvents.FactionById(m.amount);
             ctx.variant = m.def == "middle" ? 1 : 0;
-            ctx.a = LivingEvents.AtHome(m.other, ctx.map) ? m.other : Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = LivingEvents.AtHome(m.other, ctx.map) ? m.other : Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             ctx.b = m.other;
             chosen = m;
             return ctx.a != null && ctx.enemy != null;
@@ -1599,7 +1599,7 @@ namespace ColonyCouncil
             int n = Mathf.Max(2, ext.count.RandomInRange);
             MakeGroup(ctx, ext, n, ext.ages);
             ctx.count = Mathf.RoundToInt(n * (Avail.IsPreIndustrial ? 12f : 20f) / 5f) * 5;
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             return ctx.stranger != null && ctx.a != null;
         }
 

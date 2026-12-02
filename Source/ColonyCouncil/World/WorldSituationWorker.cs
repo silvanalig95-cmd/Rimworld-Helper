@@ -222,7 +222,7 @@ namespace ColonyCouncil
                     .OrderByDescending(p => def.colonist.bestAt != null ? p.skills?.GetSkill(def.colonist.bestAt)?.Level ?? 0 : Rand.Value).FirstOrDefault();
                 if (ctx.a == null) return false;
             }
-            else ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            else ctx.a = IncidentWorker_Happening.OneToName(map);
             if (!def.names.NullOrEmpty()) ctx.name = Pick(def.names, s);
             return true;
         }
@@ -301,7 +301,7 @@ namespace ColonyCouncil
             {
                 // A letter from the far town is from the colonist sent there, away from the map (FarErrands).
                 if (ctx.a == null || ctx.a.Dead || !ctx.a.IsColonist || !ctx.a.Spawned && !(beat.atPlace && FarErrands.Away(ctx.a)))
-                    ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+                    ctx.a = IncidentWorker_Happening.OneToName(map);
                 return true;
             }
             var pool = IncidentWorker_Happening.Colonists(map).Where(p => beat.colonist == null ? !p.DevelopmentalStage.Juvenile() && !p.Downed && !p.InMentalState : beat.colonist.Allows(p, null));

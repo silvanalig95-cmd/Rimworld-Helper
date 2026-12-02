@@ -340,7 +340,7 @@ namespace ColonyCouncil
             var reasons = Reasons.Where(r => r != "mine" || !Avail.IsPreIndustrial || Rand.Chance(0.5f)).ToList();
             if ((map.TileInfo as SurfaceTile)?.Rivers.NullOrEmpty() ?? true) reasons.Remove("river");
             s.flags.Add(reasons.RandomElement());
-            s.ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            s.ctx.a = IncidentWorker_Happening.OneToName(map);
             if (!def.names.NullOrEmpty()) s.ctx.name = Pick(def.names, s);
             return true;
         }

@@ -34,7 +34,7 @@ namespace ColonyCouncil
             ctx = null;
             if (!CanHappenNow(map)) return false;
             var o = LandSickness.Askable(map);
-            var pawns = MapFacts.ResidentsOf(map);
+            var pawns = MapFacts.PeopleOf(map);
             if (o == null || pawns.Count < def.minColonists) return false;
             var growers = pawns.Where(p => def.roleA.Allows(p, null) && !p.WorkTypeIsDisabled(WorkTypeDefOf.Growing))
                 .OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Plants)?.Level ?? 0).ToList();

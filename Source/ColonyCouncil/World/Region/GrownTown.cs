@@ -131,7 +131,7 @@ namespace ColonyCouncil
                 ctx.a = friend;
                 s.flags.Add("friend");
             }
-            else ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            else ctx.a = IncidentWorker_Happening.OneToName(map);
             var family = WorldLedger.HousesOf(town.ID).FirstOrDefault(h => h != null && h.founding && !h.name.NullOrEmpty())?.name;
             if (!family.NullOrEmpty())
             {

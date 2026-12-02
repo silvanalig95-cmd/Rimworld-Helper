@@ -132,7 +132,7 @@ namespace ColonyCouncil
             MakeGroup(ctx, ext, 1, ext.ages);
             var r = ctx.stranger.skills?.GetSkill(SkillDefOf.Social);
             if (r != null && !r.TotallyDisabled && r.Level < 8) r.Level = Rand.RangeInclusive(8, 14);
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).FirstOrDefault();
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp).OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).FirstOrDefault();
             return ctx.a != null;
         }
 
@@ -188,7 +188,7 @@ namespace ColonyCouncil
             if (r != null && !r.TotallyDisabled && r.Level < 8) r.Level = Rand.RangeInclusive(8, 15);
             int people = Colonists(ctx.map).Count;
             ctx.count = Mathf.RoundToInt(people * (Avail.IsPreIndustrial ? 10f : 18f) / 5f) * 5;
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0).FirstOrDefault();
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp).OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0).FirstOrDefault();
             return ctx.a != null;
         }
 

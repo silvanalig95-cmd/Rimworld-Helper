@@ -640,7 +640,7 @@ namespace ColonyCouncil
         protected override bool Cast(HappeningContext ctx, HappeningExtension ext)
         {
             ctx.faction = Arrivals.Friendly(Suits);
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile())
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp)
                 .RandomElementByWeightWithFallback(p => p.story?.traits?.HasTrait(TraitDefOf.Kind) == true ? 2f : 1f);
             if (ctx.faction == null || ctx.a == null) return false;
             var kind = ctx.faction.def.basicMemberKind;

@@ -41,7 +41,7 @@ namespace ColonyCouncil
             ctx = null;
             if (!CanHappenNow(map)) return false;
             var tree = StrangeTree.Askable(map);
-            var pawns = MapFacts.ResidentsOf(map);
+            var pawns = MapFacts.PeopleOf(map);
             if (tree == null || pawns.Count < def.minColonists) return false;
             var a = pawns.Where(p => def.roleA.Allows(p, null) && !p.WorkTypeIsDisabled(WorkTypeDefOf.Growing))
                 .OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Plants)?.Level ?? 0).FirstOrDefault();

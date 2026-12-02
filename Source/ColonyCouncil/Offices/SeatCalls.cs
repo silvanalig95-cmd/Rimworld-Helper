@@ -48,8 +48,9 @@ namespace ColonyCouncil
         // ---------------- The holder in the question ----------------
 
         /// <summary>
-        /// The holder of the seat whose work the question is about: of the colony of its map, at home on that map, up, and
-        /// neither A, B nor the stranger. Null for a question of no seat's work, or with nobody to speak for it.
+        /// The holder of the seat whose work the question is about: of the colony of its map, at home on that map, up and in
+        /// their right mind (a holder in a mental break spoke in the question: the review of casting), and neither A, B nor
+        /// the stranger. Null for a question of no seat's work, or with nobody to speak for it.
         /// </summary>
         public static Pawn HolderFor(DilemmaContext ctx)
         {
@@ -57,7 +58,7 @@ namespace ColonyCouncil
             var office = ctx.def.SeatOffice;
             if (office == null) return null;
             var h = Interplay.Officer(office.defName, ctx.map);
-            if (h == null || h == ctx.a || h == ctx.b || h == ctx.stranger || h.Dead || !h.Spawned || h.Map != ctx.map || h.Downed) return null;
+            if (h == null || h == ctx.a || h == ctx.b || h == ctx.stranger || h.Dead || !h.Spawned || h.Map != ctx.map || h.Downed || h.InMentalState) return null;
             return h;
         }
 

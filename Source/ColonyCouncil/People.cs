@@ -29,6 +29,13 @@ namespace ColonyCouncil
             return player != null && (p.Faction == player || p.HostFaction == player);
         }
 
+        /// <summary>
+        /// On their way out: walking to the map's edge to set out as a caravan of their own (a season away, a far errand, an
+        /// envoy or a ward to a town, the post's rider: ReviewCastingMath.SetOutJobs), still on the map until they reach it.
+        /// No question or event is about them meanwhile (MapFacts.PeopleOf).
+        /// </summary>
+        public static bool SettingOut(Pawn p) => p != null && ReviewCastingMath.SettingOut(p.CurJobDef?.defName);
+
         private static bool deadLooked;
         private static TraitDef undeadTrait;
         private static HediffDef undeadHediff;

@@ -46,7 +46,7 @@ namespace ColonyCouncil
             s.SetNum("god", g.id + 1);
             ctx.item = Gods.NameBy(g, ctx.faction.leader);
             if (Gods.ColonyGods(map).Contains(g)) s.Set("ourGod");
-            ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = IncidentWorker_Happening.OneToName(map);
             if (!def.names.NullOrEmpty()) ctx.name = Pick(def.names, s);
             return true;
         }

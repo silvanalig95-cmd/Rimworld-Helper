@@ -58,7 +58,7 @@ namespace ColonyCouncil
             s.At(town);
             s.ctx.tale = Where(map, town.Tile);
             s.ctx.stranger = pendingFounder;
-            s.ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            s.ctx.a = IncidentWorker_Happening.OneToName(map);
             if (!def.names.NullOrEmpty()) s.ctx.name = Pick(def.names, s);
             return true;
         }

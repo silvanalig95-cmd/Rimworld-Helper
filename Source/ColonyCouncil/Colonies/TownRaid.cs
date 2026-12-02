@@ -112,7 +112,7 @@ namespace ColonyCouncil
             s.At(town);
             s.ctx.other = rec.people.leader != null && !rec.people.leader.Dead ? rec.people.leader : null;
             s.ctx.tale = SituationWorker_NewTown.Where(map, town.Tile);
-            s.ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            s.ctx.a = IncidentWorker_Happening.OneToName(map);
             s.SetNum("town", rec.key);
             // The town's own means of calling (its age at the hand-over): a runner or a rider at the gate, the radio, comms.
             s.flags.Add(TownLifeMath.CallMeans(rec.age));

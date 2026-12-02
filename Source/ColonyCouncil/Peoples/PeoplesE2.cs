@@ -521,7 +521,7 @@ namespace ColonyCouncil
             ctx.count = PeoplesEMath.GuildPay(StatDefOf.MarketValue.Worker.GetValueAbstract(c.def, c.made.Stuff), (int)q);
             var maker = c.maker;
             ctx.a = maker != null && !maker.Dead && maker.IsColonist && maker.Spawned && maker.Map == ctx.map ? maker
-                : Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+                : Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             ctx.note = maker == ctx.a ? "maker" : null;
             return ctx.a != null;
         }
@@ -589,7 +589,7 @@ namespace ColonyCouncil
             ctx.stranger = Arrivals.Make(PeoplesD.TraderKind(ctx.faction), ctx.faction, ext.ages);
             if (ctx.stranger == null) return false;
             var maker = MakerOf(piece, ctx.map);
-            ctx.a = maker != null && !maker.Downed ? maker : Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = maker != null && !maker.Downed ? maker : Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             ctx.note = maker == ctx.a && maker != null ? "maker" : null;
             ctx.placeName = LivingEvents.TownOf(ctx.faction, ctx.map) ?? ctx.faction.Name;
             ctx.variant = (int)q;

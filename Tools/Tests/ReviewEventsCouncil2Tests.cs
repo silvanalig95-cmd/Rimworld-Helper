@@ -64,8 +64,8 @@ public static class ReviewEventsCouncil2Tests
         // ---- The frame: the fight's wait, the subject's memory, the people gone ----
         var dilemmas = Code("Dilemmas/Dilemmas.cs");
         var tryFire = Between(dilemmas, "public bool TryFire(bool force", "public static bool IsSeasonalCustom");
-        C(tryFire.Contains("bool fight = force && MapFacts.ThreatOn(map);") && tryFire.Contains(".Where(d => !fight || d.Worker.ComesInAFight)"),
-            "a question its moment brings (force) waits out a fight at the home unless its worker comes in a fight");
+        C(tryFire.Contains("bool fight = MapFacts.ThreatOn(map);") && tryFire.Contains(".Where(d => !fight || d.Worker.ComesInAFight)"),
+            "a question its moment brings (force, and since the review of casting any caller) waits out a fight at the home unless its worker comes in a fight");
         C(tryFire.Contains("EventRecord.Held(EventRecordMath.HeldAskFight)"), "the events record says a question waited out a fight");
         C(tryFire.Contains(".Where(d => force || !SubjectMemory.QuestionWaits(this, d, map))"), "the schedule's questions keep the subject's memory");
         C(dilemmas.Contains("public virtual bool ComesInAFight => false;"), "a question waits out a fight unless its worker says otherwise");

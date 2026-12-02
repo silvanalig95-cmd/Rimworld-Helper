@@ -338,7 +338,7 @@ namespace ColonyCouncil
             ctx.pet = Mouser(ctx.map);
             ctx.variant = ctx.pet != null ? 1 : 0;
             ctx.a = ctx.pet != null ? PetTracker.PersonOf(ctx.pet) : null;
-            ctx.a = ctx.a ?? Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = ctx.a ?? Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             if (ctx.a == null) return false;
             if (ctx.variant == 0)
             {

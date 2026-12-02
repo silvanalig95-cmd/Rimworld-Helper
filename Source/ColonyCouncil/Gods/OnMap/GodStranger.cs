@@ -920,7 +920,7 @@ namespace ColonyCouncil
             ctx.note = god.id.ToString();
             ctx.tale = GodStranger.Traveller(GodStranger.Age);
             // The one who goes out to the gate: someone grown, the most sociable first.
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile())
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp)
                 .OrderByDescending(p => (p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0) + Rand.Range(0, 6)).FirstOrDefault();
             return ctx.a != null;
         }

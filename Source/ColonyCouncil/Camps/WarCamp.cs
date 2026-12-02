@@ -442,7 +442,7 @@ namespace ColonyCouncil
             ctx.stranger = made[0];
             ctx.group = made.Skip(1).ToList();
             ctx.count = made.Count;
-            ctx.a = KinMemory.Greeter(helper, ctx.map) ?? Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = KinMemory.Greeter(helper, ctx.map) ?? Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             return ctx.a != null;
         }
 

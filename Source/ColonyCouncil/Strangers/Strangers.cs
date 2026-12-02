@@ -300,7 +300,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (def.stranger == null || !ColonyCouncilMod.Settings.strangers || !CanHappenNow(map)) return false;
-            var pawns = MapFacts.ResidentsOf(map);
+            var pawns = MapFacts.PeopleOf(map);
             if (pawns.Count < def.minColonists) return false;
             var strangers = Strangers.On(map, def.stranger.kind).ToList();
             if (strangers.Count == 0) return false;
