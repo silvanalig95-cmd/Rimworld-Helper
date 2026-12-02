@@ -86,6 +86,10 @@ public static class SmallMomentTests
 
         // ---------- The code keeps the rules ----------
         string moments = Code("Moods/SmallMoments.cs");
+        // The game capitalises after a full stop only inside a formatted text; the reason is added after the item's own
+        // full stop ("{LABEL}: {SIZE}."), so it opens its own sentence with a capital.
+        C(moments.Contains("item += \" \" + m.why.CapitalizeFirst().Colorize(ColoredText.SubtleGrayColor);"),
+            "the reason after a moment's line opens with a capital");
         C(moments.Contains("t.moodPowerFactor = 0f;") && moments.Contains("if (p == null || t?.def == null || t is Thought_SmallMoment"),
             "the memory goes on without a mood; a moment is never taken again");
         C(Regex.IsMatch(moments, @"public static SmallKind LetdownKind\(ThoughtDef def\)[\s\S]{0,400}GoodLife\.IsRimfolk\(def\)"), "only Rimfolk's own become moments");

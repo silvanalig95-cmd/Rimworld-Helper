@@ -535,7 +535,7 @@ namespace ColonyCouncil
             foreach (var m in all)
             {
                 string item = "CC_Small_Item".Translate((m.label ?? m.what?.label ?? "?").CapitalizeFirst().Named("LABEL"), MoodView.Number(m.size).Named("SIZE")).Resolve();
-                if (!m.why.NullOrEmpty()) item += " " + m.why.Colorize(ColoredText.SubtleGrayColor);
+                if (!m.why.NullOrEmpty()) item += " " + m.why.CapitalizeFirst().Colorize(ColoredText.SubtleGrayColor); // after the item's full stop, so a sentence of its own
                 lines.Add(item);
             }
             lines.Add("");
