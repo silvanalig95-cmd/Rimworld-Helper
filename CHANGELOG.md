@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Who is picked, a second look
+
+*2 December 2026, version 0.395.0*
+
+- Goods already promised to an errand or a courier now count as gone in the events' own checks too, so two answers within hours no longer offer the same silver, and raw food set aside for a feast counts as well.
+- The day's small social events, talks with visitors and stargazing at a comet only ever involve living people, never a raised undead or a ghoul.
+- Someone packing for the road or walking out to set off is no longer stopped for a chat, pulled into a gathering or asked about moving on.
+- An answer that needs a second person to walk, teach or sit with someone is greyed out once that person has died or left.
+- A baby no longer raises a toast, sits with an expecting mother or gives up a room, and a child visitor no longer talks like a teenager.
+- A camp's good turn names a grown-up of the colony, never a child.
+
 ## Who the questions and events pick
 
 *2 December 2026, version 0.394.0*

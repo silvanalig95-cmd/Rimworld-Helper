@@ -1062,12 +1062,29 @@ most sense." So, in this order, three builds at a time:
   answer effects (visits, work parties, handed-over work, bills, blueprints, couriers) against the game (RAE, released 0.393.0); a review of
   the shared casting, timing and conditions of the questions and events, and goods promised twice (RCA, released 0.394.0),
   and its second part (RC2: the social events and outsiders' talk, camps' good turns, envoys packing, the events' own
-  stores checks, a second person gone by the answer). The player asked on 2
+  stores checks, a second person gone by the answer; released 0.395.0). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.395.0): the casting review, second part**, in a worktree, merged; `docs/review-casting.md`
+  "# Second part". Fixed: `PlayCarry.Have` (about 65 readers) and `VarietyUtil.InStores` (about 45) now subtract
+  `PlayCarry.Promised` once per check, so the events' own prices, loans, sales, offerings, ransoms and deals no longer
+  offer goods already promised (the errand's own check, the carry-out's greying and `WorkThatStays`' before-and-after
+  read the raw count through `PlayCarry.Stocked`/`VarietyUtil.Stocked`); `Promised` also counts raw food held for a
+  feast (`PlayCook.Held`) and particular things a courier still has to collect; undead and ghouls cast in the social
+  events, the outsiders' talk and its onlookers, the comet stargazer, the colony's talk, the shared family name and the
+  wedding plans; people packing or walking out (`People.SettingOut` now reads the job queue when it holds something)
+  pulled into gatherings (`PlayOuts.CanJoin`), moments (`Together.Able`), the moving-on questions, encounters and
+  nuisances; answers needing B to walk, teach or be sat with given after B died or left (`DilemmaEffect_Visit` and
+  `_Lesson`, 105 answers in 89 questions and 36 in 33 events, greyed with `CC_RC_BGone`; `DilemmaContext.bOurs`
+  remembers whether B was the colony's); a baby raising a toast, sitting with an expecting mother, admiring a try-out,
+  giving up a room; camps' good turns naming any colonist (now `OneToName`); a child outsider tagged as a teen
+  (`FactsWho.cs`). To watch: 14 questions whose default answer needs B; about 80 direct reads of the game's resource
+  counter (the stakes in `Workers_Challenges.cs` and `Workers_NewEvents.cs` ignore promised goods); particular things
+  matched by their own def only; round 11's runner fallback taking silver at once; `Banishment.ColonyAt` counting
+  someone setting out for a season. Tests: ReviewCasting2Tests.
 - **Done (2 December 2026, 0.394.0): a review of the shared casting, timing and conditions**, in a worktree, merged;
   `docs/review-casting.md` (158 of 380 questions cast through the base, the rest in 31 places of their own; the events'
   `Cast`/`PickA`, camps, world events; the re-check at the answer; `TryFire`, `ComesInAFight`, `SubjectMemory`,

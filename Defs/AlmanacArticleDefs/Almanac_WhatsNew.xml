@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.395.0</version>
+        <date>2 December 2026</date>
+        <title>Who is picked, a second look</title>
+        <points>
+          <li>Goods already promised to an errand or a courier now count as gone in the events' own checks too, so two answers within hours no longer offer the same silver, and raw food set aside for a feast counts as well.</li>
+          <li>The day's small social events, talks with visitors and stargazing at a comet only ever involve living people, never a raised undead or a ghoul.</li>
+          <li>Someone packing for the road or walking out to set off is no longer stopped for a chat, pulled into a gathering or asked about moving on.</li>
+          <li>An answer that needs a second person to walk, teach or sit with someone is greyed out once that person has died or left.</li>
+          <li>A baby no longer raises a toast, sits with an expecting mother or gives up a room, and a child visitor no longer talks like a teenager.</li>
+          <li>A camp's good turn names a grown-up of the colony, never a child.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.394.0</version>
         <date>2 December 2026</date>
         <title>Who the questions and events pick</title>
