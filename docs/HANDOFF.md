@@ -1051,7 +1051,7 @@ most sense." So, in this order, three builds at a time:
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11); second reviews of the council's
   questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2); content round 12: the
   questions' and events' gaps (R12G, released 0.382.0), the questions' industrial and spacer openings (R12A, released
-  0.381.0), the lives' gaps (R12L); a review of Rimfolk on a plain mod list, for sharing it (RPM: no DLC, each DLC
+  0.381.0), the lives' gaps (R12L, released 0.384.0); a review of Rimfolk on a plain mod list, for sharing it (RPM: no DLC, each DLC
   alone, none of the player's mods) and of a new player's first days (RFD,
   released 0.383.0, its 15 proposals on defaults waiting for the player); a review of the words of content
   rounds 9 to 12 against the player's text rules (RWD). The player asked on 2
@@ -1060,6 +1060,24 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.384.0; round 12): the colonists' own lives where they were thinnest**, in a worktree,
+  merged; `docs/content-round-12-lives.md`. 24 pieces: five stories (the old hand at the rock face, meat for the lean
+  months, a blade of their own, handing over the kitchen, the winter carving), six wishes (taught to fight, out on the
+  hunt, stone worth carving, a seat by the water, out after game once more, blades for those with none), three life
+  goals (keep my hand in, cook for the whole colony, game of my own), three ambitions (everyone able to hold their own,
+  carved from our own rock, the land's own larder), three moments between a grown-up and a teen, two shared memories
+  (the first blade, the evenings at the bench) and two quirks with knacks (a blade at dawn, waiting for the clean
+  shot). No memory of the round has a mood: practice, recreation, trust, a mentorship, a 5% inspiration. Coverage
+  (`lives_coverage.py`, which now also counts a moment's second role's ages and lands read by `Lands.Of` or a
+  `[land:x]` line; `docs/review-lives-2.md` rewritten): fighting up close stories 3 to 4, wishes 7 to 9; the old
+  stories 1 to 3, wishes 0 to 3; teens wishes 0 to 2, moments 0 to 3; cooking stories 2 to 4; stories now in the
+  coast, desert, jungle and cold lands. Still thin: the old's ambitions (one), wishes and life goals by the hot and
+  cold lands. Mood balance (6 colonists) within its targets: well run +5.2, average +2.1, neglectful -7.7, time at +12
+  or more 8% (`docs/balance-report.md` regenerated, the illness tables kept). `Tools/Tests/ArcTests.cs` StoryTags
+  gained seven land tags. Not tried in the game: the rock face marked on the jungle map, the keeping-food recipe the
+  bill picks, the blade carried over and taken up, the younger cook's supper bill, the carving's lesson, a fine vein
+  near the colony, the water seat at the edge of its 40-cell reach, the elder's hunting party, the three ambitions'
+  goals. Tests: Round12LivesTests.
 - **To do when the player asks (2 December 2026, from the first days review): the defaults a newcomer meets.** The
   player wants to share Rimfolk with friends; the review (`docs/review-first-days.md`, "Proposals") lists 15 defaults
   that suit the player's long game but could swamp someone new. Nothing changed; the player picks. In short: (1) the

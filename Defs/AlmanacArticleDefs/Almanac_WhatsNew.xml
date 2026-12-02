@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.384.0</version>
+        <date>2 December 2026</date>
+        <title>Elders, teens and the old crafts</title>
+        <points>
+          <li>Five new personal stories: an elder shows a younger colonist the rock face, a hunter and a cook fill the larder for the lean months, a fighter gives someone unarmed a blade of their own, an old cook hands over the kitchen, and an artist teaches at the bench through the winter.</li>
+          <li>Teens now have wishes and moments of their own: to be taught to fight, to go out on the hunt, and lessons from the grown in how to stand, reading tracks and carving.</li>
+          <li>The colony's elders have wishes of their own: a seat by the water, one more hunt, and blades for those who carry none.</li>
+          <li>New life goals, ambitions and habits: an elder keeps their hand in, a teen learns to cook or brings home game, the colony learns to hold its own up close, carves its own stone and fills a larder with the land's own game.</li>
+          <li>These pay off in the game rather than in mood: practice, someone to teach them, food that keeps, weapons, a piece of art, a seat that stays.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.383.0</version>
         <date>2 December 2026</date>
         <title>A clearer start for someone new</title>
