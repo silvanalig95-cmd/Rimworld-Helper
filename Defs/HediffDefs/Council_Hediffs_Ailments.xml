@@ -315,7 +315,7 @@
   <HediffDef ParentName="Council_AilmentBase">
     <defName>Council_Ail_Dreamfever</defName>
     <label>dreamfever</label>
-    <description>A rim fever with no known cause that spreads among people who sleep near each other. It brings a mild fever and dreams so vivid they spill over into the waking day: the sick are confused, slow and restless at night. Most shake it off in five or six days. Rest, quiet and cool cloths help; no medicine does much.</description>
+    <description>A rim fever with no known cause that several people of a household come down with at once. It brings a mild fever and dreams so vivid they spill over into the waking day: the sick are confused, slow and restless at night. Most shake it off in five or six days. Rest, quiet and cool cloths help; no medicine does much.</description>
     <initialSeverity>0.05</initialSeverity>
     <tendable>true</tendable>
     <comps>
@@ -1435,7 +1435,7 @@
   <HediffDef ParentName="Council_AilmentBase">
     <defName>Council_Ail_ColdSore</defName>
     <label>cold sore</label>
-    <description>A small, painful blister at the edge of the lip, from a virus that sleeps in the skin and wakes with worry, strong sun or a cold. It crusts over and heals in under a week, and passes to others by kissing and shared cups while it weeps. Modern medicine (an antiviral cream) shortens it a good deal.</description>
+    <description>A small, painful blister at the edge of the lip, from a virus that sleeps in the skin and wakes with worry, strong sun or a cold. It crusts over and heals in under a week. Modern medicine (an antiviral cream) shortens it a good deal.</description>
     <tendable>true</tendable>
     <comps>
       <li Class="ColonyCouncil.HediffCompProperties_Ailment">
@@ -1502,6 +1502,7 @@
         <gotTexts>
           <li>[again] {PAWN_nameDef} has lice again.</li>
           <li>Lice have found their way into {PAWN_nameDef}'s hair and bedding.</li>
+          <li>[spread] {PAWN_nameDef} has lice, caught from someone who sleeps in the same room.</li>
         </gotTexts>
         <notes>
           <li>A fine comb, every evening, and all the bedding boiled. Then scrub that room.</li>

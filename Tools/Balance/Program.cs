@@ -20,6 +20,9 @@
 //   dotnet run -c Release --project Tools/Balance -- --illness [repo root] [--runs N] [--interval F]
 // The gods' happenings a colony-year, each by its own rules, as a check (GodsSim.cs, printed; exit code 1 when one comes too often):
 //   dotnet run -c Release --project Tools/Balance -- --gods [--runs N] [--seed S]
+// Everyday ailments and setbacks a colonist-year by play style, beside the game's own food poisoning and diseases and the
+// shared harm budget (AilmentRates.cs, printed):
+//   dotnet run -c Release --project Tools/Balance -- --ailments [repo root] [--runs N] [--colonists N]
 // The fourteen ways to play a colony-year each beside the classic storyteller: threats and their points, the ways' own
 // happenings, sickness, traders and visitors, then Rimfolk's levers (StorytellerSim.cs, printed; exit code 1 when a way's
 // threats come above the classic pace):
@@ -66,6 +69,11 @@ if (args.Contains("--schemes"))
 if (args.Contains("--illness"))
 {
     IllnessSim.Run(args);
+    return;
+}
+if (args.Contains("--ailments"))
+{
+    AilmentRates.Run(args);
     return;
 }
 if (args.Contains("--storytellers"))

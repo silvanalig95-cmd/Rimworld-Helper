@@ -202,7 +202,11 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>The thing it's about (its label), "" when it's about no one thing, or null when it doesn't fit.</summary>
+        /// <summary>
+        /// The thing it's about (its label), "" when it's about no one thing, or null when it doesn't fit. Smoke, insects and
+        /// a hard bed are no nuisance to someone already carrying the ailment they bring (a smoke cough, insect bites, a stiff
+        /// neck): that ailment's own mood says it, once.
+        /// </summary>
         private static string Check(NuisanceCheck check, Pawn p, Map map)
         {
             switch (check)
@@ -212,13 +216,13 @@ namespace ColonyCouncil
                 case NuisanceCheck.SpoilingFood: return SpoilingFood(p);
                 case NuisanceCheck.CrampedBedroom: return CrampedBedroom(p);
                 case NuisanceCheck.NoisyGenerator: return NoisyGenerator(p, map);
-                case NuisanceCheck.SmokyRoom: return SmokyRoom(p);
+                case NuisanceCheck.SmokyRoom: return AilmentTracker.CarriesFrom(p, AilmentTrigger.SmokyRoom) ? null : SmokyRoom(p);
                 case NuisanceCheck.LongWalk: return LongWalk(p, map);
-                case NuisanceCheck.Insects: return Insects(p, map);
+                case NuisanceCheck.Insects: return AilmentTracker.CarriesFrom(p, AilmentTrigger.Insects) ? null : Insects(p, map);
                 case NuisanceCheck.AnimalFilth: return AnimalFilth(p, map);
                 case NuisanceCheck.Clutter: return Clutter(p, map);
                 case NuisanceCheck.ShoddyClothes: return ShoddyClothes(p);
-                case NuisanceCheck.HardBed: return HardBed(p);
+                case NuisanceCheck.HardBed: return AilmentTracker.CarriesFrom(p, AilmentTrigger.HardBed) ? null : HardBed(p);
                 case NuisanceCheck.DirtyRoom: return DirtyRoom(p);
                 case NuisanceCheck.ChillyRoom: return ChillyRoom(p, map);
                 case NuisanceCheck.StuffyRoom: return StuffyRoom(p);

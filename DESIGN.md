@@ -6237,6 +6237,33 @@ tending, the serious ones its immunity race with a hidden incubation (`Rimfolk_H
   and mechanites never come in the simulator's temperate colony; they take the place there of the chilblains and snow
   glare a desert never has.
 
+### Everyday ailments spaced out (the review of 2 December 2026)
+
+The review of the ailments, setbacks and pressures (`docs/review-ailments-setbacks.md`) measured how often a colonist gets
+an everyday ailment against the game's own food poisoning and diseases (`dotnet run -c Release --project Tools/Balance --
+--ailments`, `Tools/Balance/AilmentRates.cs`). The ones with a message came about twice as often as those in an average
+colony, and in bunches in a neglected one. Now:
+- **A season between them** (`AilmentMath.EverydayGapDays`, 15 days; `Spaced`, `Rested`; `AilmentTracker.CanGet`,
+  `Remember`): after an everyday ailment that came with a message (not a quiet one, not an after-effect, not a serious
+  illness), the colonist gets no other from their day (their work, their sleep, their meals, what happened to them) for
+  a season. Its start is kept in the tracker's `last` under "ThingID|spaced"; a cold going round, a hurt of the harm
+  service's and anything caught set it as well, and what passes between roommates (`spreading`) never waits for it.
+- **One cause, one ailment a day** (`AilmentTracker.Hour`, `GaveKey`): a counted cause that brought an ailment today
+  rolls no other that day (a day's wading gives athlete's foot or leeches, not both).
+- **Sealed in a suit** (`AilmentChecks.Sample`): out in the vacuum of a map in orbit, no weather, sun, cold, ground or air
+  of the land counts (no frostnip or chilblains through a vacsuit); inside the ship's rooms all is as anywhere.
+- **The colony's people anywhere keep their notes** (`AilmentTracker.OursAnywhere`, `Prune`): someone away on a journey,
+  at an outpost or in the world keeps their hediffs' announced, rolled and tended notes, so a serious illness carried home
+  gets no second letter and a wound already rolled for tetanus no second roll.
+- **A spread case says so** (`Shown`'s `spread` tag): lice and ringworm caught from a roommate are told as caught from
+  someone in the same room, never "from the animals".
+- **No nuisance on top of its ailment** (`AilmentTracker.CarriesFrom`, `Strangers/Nuisances.cs`): smoke, insects and a
+  hard bed are no nuisance to someone carrying the smoke cough, insect bites or stiff neck they bring.
+
+Measured (6 colonists, 240 colony-years a case; everyday ailments with a message, caught ones and serious ones a
+colonist-year, before and after): well run 1.52 and 1.16, average 1.93 and 1.45, neglectful 3.64 and 2.25; time with an
+ailment 10%, 15% and 30% before, 8%, 12% and 23% after. The game's own food poisoning and diseases: 0.45, 0.93 and 3.33.
+
 ### The shared illness budget (the player's choice, 8 November 2026; made soft, 9 November 2026)
 
 The player asked whether the game's own rate of health problems still holds, or whether Rimfolk's illnesses stack on

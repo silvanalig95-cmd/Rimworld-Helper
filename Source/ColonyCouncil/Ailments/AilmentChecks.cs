@@ -95,11 +95,14 @@ namespace ColonyCouncil
             var map = p.Map;
             var room = p.GetRoom();
             bool outdoors = room == null || room.PsychologicallyOutdoors;
+            // Out in the vacuum of a map in orbit (Odyssey) they are sealed in a suit: no weather, sun, ground or air of the
+            // land reaches them there. Inside the ship's rooms it's as anywhere.
+            bool sealedIn = outdoors && MapFacts.InVacuum(map);
             if (Smoky(room)) mask |= Bit(AilmentTrigger.SmokyRoom);
             float temp = p.AmbientTemperature;
             // The heat and cold lines move with their own comfortable range: genes, traits, race (Health/BodyMath.cs).
             BodyFit.TempShift(p, out float cold, out float heat);
-            if (BodyMath.Sweltering(temp, WetBiome(map), heat)) mask |= Bit(AilmentTrigger.Sweltering);
+            if (!sealedIn && BodyMath.Sweltering(temp, WetBiome(map), heat)) mask |= Bit(AilmentTrigger.Sweltering);
             if (outdoors && temp >= 18f && WetBiome(map)) mask |= Bit(AilmentTrigger.Insects);
             bool arid = AridBiome(map);
             if (awake && AilmentCauseMath.Sandflies(arid, outdoors, temp, GenLocalDate.HourOfDay(map))) mask |= Bit(AilmentTrigger.Sandflies);
@@ -144,7 +147,7 @@ namespace ColonyCouncil
             if (job != null && job.def == JobDefOf.Clean && !outdoors && Birds(room)) mask |= Bit(AilmentTrigger.BirdBarn);
             if ((moving || heavy || hands) && OldLimb(p)) mask |= Bit(AilmentTrigger.OldLimb);
             if (arid && outdoors && AilmentCauseMath.DesertDust(true, true, Digging(job, work, map), Raining(map))) mask |= Bit(AilmentTrigger.DesertDust);
-            if (outdoors)
+            if (outdoors && !sealedIn)
             {
                 if (working && BodyMath.ColdWork(temp, cold)) mask |= Bit(AilmentTrigger.ColdWork);
                 if (BodyMath.BitterCold(temp, cold)) mask |= Bit(AilmentTrigger.BitterCold);

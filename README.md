@@ -5965,7 +5965,9 @@ illness.
   for colonists of 45 and over, half as often with fruit or vegetables lately; a smoker's morning cough; and with Alpha
   Bees, stings at the hives (less for a skilled handler). The commonest small ones (lice, damp and smoke coughs,
   sleepless nights, heartburn) come a little less often than they did, so the colony is not sick more overall. Never
-  more than two at once, never the same one again within days, and never on guests, prisoners or babies.
+  more than two at once, never the same one again within days, and never on guests, prisoners or babies. After one
+  that comes with a message, a colonist is spared another from their day for a season (15 days): a cold going round
+  and what passes between roommates still come, and the smallest ones (hiccups, heartburn) don't count.
 - **Of the land, the work and the age**, each named as the colony's age would name it: swimmer's itch (a tribe's pond
   itch) after a swim in a lake, a pond or a marsh, never the river; trench foot (marsh foot) from hours in cold water or
   mud; sandfly fever (three-day fever) from evenings out in a desert or dry scrubland; jungle rot in a wound left
