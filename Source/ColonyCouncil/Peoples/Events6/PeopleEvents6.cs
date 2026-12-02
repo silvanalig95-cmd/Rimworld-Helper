@@ -192,7 +192,7 @@ namespace ColonyCouncil
                 var rod = ThingMaker.MakeThing(def);
                 rod.SetFaction(f);
                 GenSpawn.Spawn(rod, c, map);
-                FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
+                if (!QWSweep.Sparks(map, c.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
                 return rod;
             }
             catch (Exception e)
@@ -206,7 +206,7 @@ namespace ColonyCouncil
         public static void Unrod(Thing rod)
         {
             if (rod == null || rod.Destroyed || !rod.Spawned) return;
-            FleckMaker.ThrowDustPuff(rod.Position, rod.Map, 0.5f);
+            if (!QWSweep.Dust(rod.Map, rod.Position, 0.5f)) FleckMaker.ThrowDustPuff(rod.Position, rod.Map, 0.5f);
             rod.Destroy();
         }
 
@@ -304,24 +304,27 @@ namespace ColonyCouncil
                 var map = pawn.Map;
                 switch (Mark)
                 {
-                    case "sparks": FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
+                    case "sparks": if (!QWSweep.Sparks(map, at.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
                     // The Conclave's glass at work: a spark at the rod and the pale glow of the vials.
                     case "glass":
-                        FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
-                        FleckMaker.ThrowLightningGlow(at.ToVector3Shifted(), map, 0.6f);
+                        if (!QWSweep.Glass(map, at.ToVector3Shifted()))
+                        {
+                            FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
+                            FleckMaker.ThrowLightningGlow(at.ToVector3Shifted(), map, 0.6f);
+                        }
                         break;
-                    case "sow": FleckMaker.ThrowDustPuff(at, map, 0.6f); break;
+                    case "sow": if (!QWSweep.Soil(map, at, 0.6f)) FleckMaker.ThrowDustPuff(at, map, 0.6f); break;
                     case "chop":
-                        FleckMaker.ThrowDustPuff(at, map, 0.7f);
+                        if (!QWSweep.CharredCut(map, at, 0.7f)) FleckMaker.ThrowDustPuff(at, map, 0.7f);
                         if (pawn.IsHashIntervalTick(960, delta)) FilthMaker.TryMakeFilth(at, map, ThingDefOf.Filth_Ash);
                         break;
                     // The Banner's drill: a step and a turn where they stand, dust at their feet.
                     case "drill":
                         pawn.Rotation = new Rot4((pawn.Rotation.AsInt + 1) % 4);
-                        FleckMaker.ThrowDustPuff(pawn.Position, map, 0.5f);
+                        if (!QWSweep.Kick(map, pawn.Position, 0.5f)) FleckMaker.ThrowDustPuff(pawn.Position, map, 0.5f);
                         break;
                     case "quiet": break;
-                    default: FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
+                    default: if (!QWSweep.Dust(map, at, 0.5f)) FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
                 }
             };
             work.defaultCompleteMode = ToilCompleteMode.Delay;

@@ -172,7 +172,7 @@ namespace ColonyCouncil
             if (!On || !a.Spawned) return;
             var map = a.Map;
             // It glows faintly wherever it is.
-            if (AnimalPowers.InView(map, a.Position)) AnimalPowers.Glow(map, a.DrawPos, FamiliarColor, 0.9f, 0.5f);
+            if (AnimalPowers.InView(map, a.Position) && !QWSweepCreatures.FamiliarGlow(map, a.DrawPos)) AnimalPowers.Glow(map, a.DrawPos, FamiliarColor, 0.9f, 0.5f);
             if (!mage.Spawned || mage.Map != map || a.Downed || !a.Position.InHorDistOf(mage.Position, AnimalPowersMath.FamiliarNear)) return;
             var need = ManaOf(mage);
             if (need != null) need.CurLevel = AnimalPowersMath.ManaAfter(need.CurLevel, need.MaxLevel, AnimalPowersMath.FamiliarManaPerPass);
@@ -208,7 +208,7 @@ namespace ColonyCouncil
             comp?.journals.Write(mage, "Rimfolk_Journal_Fam_Died", null, name.Named("NAME"));
             if (mage.Spawned)
             {
-                if (AnimalPowers.InView(mage.Map, mage.Position)) AnimalPowers.Glow(mage.Map, mage.DrawPos, new Color(0.5f, 0.3f, 0.75f, 0.6f), 2.2f, 0.8f);
+                if (AnimalPowers.InView(mage.Map, mage.Position) && !QWSweepCreatures.FamiliarLost(mage.Map, mage.DrawPos)) AnimalPowers.Glow(mage.Map, mage.DrawPos, new Color(0.5f, 0.3f, 0.75f, 0.6f), 2.2f, 0.8f);
                 if (Speech.On)
                 {
                     string line = Interplay.Line("Rimfolk_Pool_Fam_Died", mage, null, name.Named("NAME"));
@@ -271,8 +271,11 @@ namespace ColonyCouncil
         public static void BindingSits(Pawn mage, Pawn a, int sat)
         {
             if (sat % 300 != 0 || mage?.Map == null || a == null || !AnimalPowers.InView(mage.Map, a.Position)) return;
-            AnimalPowers.Glow(mage.Map, a.DrawPos, FamiliarColor, 1.1f + sat / 3000f, 0.5f);
-            AnimalPowers.Glow(mage.Map, mage.DrawPos, FamiliarColor, 0.8f, 0.4f);
+            if (!QWSweepCreatures.Binding(mage.Map, a.DrawPos, mage.DrawPos))
+            {
+                AnimalPowers.Glow(mage.Map, a.DrawPos, FamiliarColor, 1.1f + sat / 3000f, 0.5f);
+                AnimalPowers.Glow(mage.Map, mage.DrawPos, FamiliarColor, 0.8f, 0.4f);
+            }
         }
 
         /// <summary>The binding stayed through: the animal is the mage's familiar.</summary>
@@ -291,7 +294,7 @@ namespace ColonyCouncil
             var comp = CouncilGameComponent.Instance;
             comp?.AddChronicle(new ChronicleEntry(ChronicleKind.Life, "CC_Fam_Chronicle_Bound".Translate(mage.Named("PAWN"), a.Named("PET")).Resolve(), mage));
             comp?.journals.Write(mage, "Rimfolk_Journal_Fam_Bound", null, a.Named("PET"));
-            if (mage.Map != null && AnimalPowers.InView(mage.Map, a.Position)) AnimalPowers.Glow(mage.Map, a.DrawPos, FamiliarColor, 2.4f, 0.8f);
+            if (mage.Map != null && AnimalPowers.InView(mage.Map, a.Position) && !QWSweepCreatures.Bound(mage.Map, a.DrawPos)) AnimalPowers.Glow(mage.Map, a.DrawPos, FamiliarColor, 2.4f, 0.8f);
             if (Speech.On && mage.Map == Find.CurrentMap)
             {
                 string line = Interplay.Line("Rimfolk_Pool_Fam_Bound", mage, null, a.Named("PET"));

@@ -418,9 +418,9 @@ namespace ColonyCouncil
                 var map = pawn.Map;
                 switch (Mark)
                 {
-                    case "sparks": FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
+                    case "sparks": if (!QWSweep.Sparks(map, at.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
                     case "cross": FleckMaker.ThrowMetaIcon(at, map, FleckDefOf.HealingCross); break;
-                    case "dust": FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
+                    case "dust": if (!QWSweep.Dust(map, at, 0.5f)) FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
                     case "look":
                     case "quiet": break;
                 }

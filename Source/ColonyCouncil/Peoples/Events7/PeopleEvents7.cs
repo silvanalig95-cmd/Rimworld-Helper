@@ -228,24 +228,27 @@ namespace ColonyCouncil
                 var map = pawn.Map;
                 switch (Mark)
                 {
-                    case "sparks": FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
+                    case "sparks": if (!QWSweep.Sparks(map, at.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
                     // The Line's work on the wire: sparks at the mast and a glint of the copper.
                     case "wire":
-                        FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
-                        if (pawn.IsHashIntervalTick(720, delta)) FleckMaker.ThrowLightningGlow(at.ToVector3Shifted(), map, 0.3f);
+                        if (!QWSweep.Wire(map, at.ToVector3Shifted()))
+                        {
+                            FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map);
+                            if (pawn.IsHashIntervalTick(720, delta)) FleckMaker.ThrowLightningGlow(at.ToVector3Shifted(), map, 0.3f);
+                        }
                         break;
                     // The guild's chisels: dust, and chips of the stone underfoot now and then.
                     case "chisel":
-                        FleckMaker.ThrowDustPuff(at, map, 0.7f);
+                        if (!QWSweep.Stone(map, at, QWSweep.RockNear(map, at), QWSweepMath.ChipsChisel, 0.6f)) FleckMaker.ThrowDustPuff(at, map, 0.7f);
                         if (pawn.IsHashIntervalTick(1200, delta)) FilthMaker.TryMakeFilth(at, map, ThingDefOf.Filth_RubbleRock);
                         break;
                     case "drill":
-                        FleckMaker.ThrowDustPuff(at, map, 0.9f);
+                        if (!QWSweep.Soil(map, at, 0.9f, 2)) FleckMaker.ThrowDustPuff(at, map, 0.9f);
                         if (pawn.IsHashIntervalTick(960, delta)) FilthMaker.TryMakeFilth(at, map, ThingDefOf.Filth_Dirt);
                         break;
                     case "look":
                     case "quiet": break;
-                    default: FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
+                    default: if (!QWSweep.Dust(map, at, 0.5f)) FleckMaker.ThrowDustPuff(at, map, 0.5f); break;
                 }
             };
             work.defaultCompleteMode = ToilCompleteMode.Delay;

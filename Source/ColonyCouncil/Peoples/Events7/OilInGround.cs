@@ -151,7 +151,7 @@ namespace ColonyCouncil
                         var well = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
                         well.SetFaction(Faction.OfPlayer);
                         var made = GenSpawn.Spawn(well, cell, map, Rot4.North);
-                        FleckMaker.ThrowDustPuff(cell, map, 1.5f);
+                        if (!QWSweep.Set(map, cell, 1.5f)) FleckMaker.ThrowDustPuff(cell, map, 1.5f);
                         if (crew.Count > 0) PeoplesG.SayLine(crew[0], v.incident, "done");
                         if (v.stake == 1)
                             PeopleEvents7Book.Instance?.AddShare(new ShareRecord
@@ -170,7 +170,7 @@ namespace ColonyCouncil
                     if (seam.IsValid && ore != null)
                     {
                         if (crew.Count > 0) PeoplesG.SayLine(crew[0], v.incident, "marked");
-                        FleckMaker.ThrowMicroSparks(seam.ToVector3Shifted(), map);
+                        if (!QWSweep.Sparks(map, seam.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(seam.ToVector3Shifted(), map);
                         PeopleEvents7.Goodwill(f, PeopleEvents7Math.OilGoodwill, GoodwillWhy.Paid);
                         Tell.Message(NewsKind.Land, Importance.Notable, map,
                             "CC_PEv7_SeamMarked".Translate(deep.Named("COUNT"), ore.label.Named("ORE"), (f?.Name ?? "?").Named("FACTION")).Resolve(), new LookTargets(seam, map),

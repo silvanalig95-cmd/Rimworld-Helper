@@ -161,7 +161,7 @@ namespace ColonyCouncil
             if (mech != null && !mech.Dead && f != null)
             {
                 if (mech.Faction != f) mech.SetFaction(f);
-                if (mech.Spawned) FleckMaker.ThrowMicroSparks(mech.DrawPos, mech.Map);
+                if (mech.Spawned && !QWSweep.Sparks(mech.Map, mech.DrawPos)) FleckMaker.ThrowMicroSparks(mech.DrawPos, mech.Map);
                 int pay = PeopleEvents9Math.FeralPay(mech.MarketValue);
                 Couriers.PaySilver(map, warden != null && warden.Spawned ? warden.Position : mech.PositionHeld, pay, f, PeoplesG.Up(warden, map) ? warden : null);
                 PeoplesG.SayLine(warden, v.incident, "relinked");

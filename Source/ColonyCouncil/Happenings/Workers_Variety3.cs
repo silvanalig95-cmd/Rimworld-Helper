@@ -132,7 +132,7 @@ namespace ColonyCouncil
             var stuff = fence.Stuff;
             fence.Destroy(DestroyMode.Vanish);
             FilthMaker.TryMakeFilth(ctx.spot, map, ThingDefOf.Filth_RubbleBuilding, 2);
-            FleckMaker.ThrowDustPuff(ctx.spot, map, 1.2f);
+            if (!QWSweep.Wreck(map, ctx.spot, stuff, 1.2f)) FleckMaker.ThrowDustPuff(ctx.spot, map, 1.2f);
             if (stuff != null && Rand.Chance(0.6f)) StorytellerEvents.Hand(stuff, Rand.RangeInclusive(1, 2), map, ctx.spot);
             return true;
         }

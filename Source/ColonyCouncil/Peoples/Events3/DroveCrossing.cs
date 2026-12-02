@@ -270,7 +270,7 @@ namespace ColonyCouncil
                 if (!Harm.Roll(p, HarmKinds.DroversBull, PeopleEvents3Math.KickChance, cls)) return;
                 var h = Harm.Injure(p, HurtKind.Bruise, Rand.Bool ? HurtWhere.Leg : HurtWhere.Torso, cls == HurtClass.Mild ? 1f : 2f, cls == HurtClass.Mild ? 3f : 6f, HarmKinds.DroversBull, cls, beast);
                 if (h == null) return;
-                FleckMaker.ThrowDustPuff(beast.Position, map, 1.2f);
+                if (!QWSweep.Kick(map, beast.Position, 1.2f)) FleckMaker.ThrowDustPuff(beast.Position, map, 1.2f);
                 Tell.Message(NewsKind.Health, Importance.Notable, map, "CC_PEv3_DroveKick".Translate(p.Named("PAWN"), beast.Named("ANIMAL"), (h.Part?.Label ?? "").Named("PART")).Resolve(),
                     new LookTargets(p), MessageTypeDefOf.NegativeHealthEvent);
                 return;

@@ -164,7 +164,7 @@ namespace ColonyCouncil
                 var map = pawn.Map;
                 if (job.def == PeoplesG.DrawJob || job.def == PeoplesG.GeneJob) FleckMaker.ThrowMetaIcon(t.Cell, map, FleckDefOf.HealingCross);
                 else if (job.def == PeoplesG.ListenJob) FleckMaker.ThrowMetaIcon(pawn.Position, map, FleckDefOf.Meditating);
-                else if (job.def == PeoplesG.RepairJob || job.def == PeoplesG.RelinkJob || job.def == PeoplesG.TurretJob) FleckMaker.ThrowMicroSparks(t.Cell.ToVector3Shifted(), map);
+                else if ((job.def == PeoplesG.RepairJob || job.def == PeoplesG.RelinkJob || job.def == PeoplesG.TurretJob) && !QWSweep.Sparks(map, t.Cell.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(t.Cell.ToVector3Shifted(), map);
             };
             work.WithProgressBarToilDelay(TargetIndex.A);
             work.handlingFacing = true;
@@ -663,7 +663,7 @@ namespace ColonyCouncil
             if (mech != null && !mech.Dead && ModsConfig.BiotechActive)
             {
                 for (int i = 0; i < 30000 && MechRepairUtility.CanRepair(mech); i++) MechRepairUtility.RepairTick(mech);
-                if (mech.Spawned) FleckMaker.ThrowMicroSparks(mech.DrawPos, mech.Map);
+                if (mech.Spawned && !QWSweep.Sparks(mech.Map, mech.DrawPos)) FleckMaker.ThrowMicroSparks(mech.DrawPos, mech.Map);
             }
             if (!last || tender == null) return;
             Tell.Message(NewsKind.Land, Importance.Notable, tender.MapHeld, "CC_PeoplesG_Mended".Translate(tender.LabelShort.Named("PAWN")).Resolve(),
@@ -771,7 +771,7 @@ namespace ColonyCouncil
             wardens.TryGetValue(warden.thingIDNumber, out var incident);
             wardens.Remove(warden.thingIDNumber);
             PeoplesG.SayLine(warden, incident, "relinked");
-            if (mech != null && mech.Spawned) FleckMaker.ThrowMicroSparks(mech.DrawPos, mech.Map);
+            if (mech != null && mech.Spawned && !QWSweep.Sparks(mech.Map, mech.DrawPos)) FleckMaker.ThrowMicroSparks(mech.DrawPos, mech.Map);
             if (f != null && !f.IsPlayer && f.HasGoodwill) WorldSituationWorker.Goodwill(f, PeoplesGMath.ReturnedGoodwill, GoodwillWhy.Returned);
             Tell.Message(NewsKind.World, Importance.Notable, warden.MapHeld, "CC_PeoplesG_Relinked".Translate(warden.LabelShort.Named("PAWN"), (mech?.LabelShort ?? "?").Named("MECH")).Resolve(),
                 new LookTargets(warden), MessageTypeDefOf.PositiveEvent);
@@ -1001,7 +1001,7 @@ namespace ColonyCouncil
             var turret = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
             turret.SetFaction(Faction.OfPlayer);
             GenSpawn.Spawn(turret, c, map);
-            FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
+            if (!QWSweep.Sparks(map, c.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
             Tell.Message(NewsKind.Land, Importance.Notable, map, "CC_PeoplesG_TurretRaised".Translate(by.LabelShort.Named("PAWN")).Resolve(), new LookTargets(turret),
                 MessageTypeDefOf.PositiveEvent);
             if (by.Faction != null && !by.Faction.IsPlayer) PeoplesG.Home(new List<Pawn> { by });

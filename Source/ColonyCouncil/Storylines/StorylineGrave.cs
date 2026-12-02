@@ -253,6 +253,8 @@ namespace ColonyCouncil
                 End(m, MissionState.Failed, StorylineMath.Ended);
                 return;
             }
+            // Memory lights rising off the grave as it is marked (Quiet Wonders'; Integrations/QWSweep.cs).
+            QWSweep.Remembered(map, t.TrueCenter(), QWSweepMath.GraveFound);
             m.area = IntVec3.Invalid;
             m.stage = 2;
             StorylineRound3.Forget(m);
@@ -443,6 +445,7 @@ namespace ColonyCouncil
             {
                 m.stage = 2;
                 Say(here[0], m, "mourn");
+                if (marker != null) QWSweep.Remembered(map, marker.TrueCenter(), QWSweepMath.GraveMourned);
             }
             if (now - m.lastLook < GraveFlow.MournHours * GenDate.TicksPerHour && here.Count > 0) return;
             string how = (m.lacks & (int)Hosting.Lack.Food) == 0 ? "hosted" : "poorly";

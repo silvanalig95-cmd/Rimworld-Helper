@@ -171,7 +171,8 @@ namespace ColonyCouncil
 
         private static void Knock(Map map, IntVec3 cell, float size)
         {
-            for (int i = 0; i < 3; i++) FleckMaker.ThrowDustPuffThick(cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.6f, 0.6f), 0f, Rand.Range(-0.6f, 0.6f)), map, size, Earth);
+            if (!QWSweep.Heave(map, cell, size))
+                for (int i = 0; i < 3; i++) FleckMaker.ThrowDustPuffThick(cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.6f, 0.6f), 0f, Rand.Range(-0.6f, 0.6f)), map, size, Earth);
             OldPowers.Sound(map, cell, "TM_SoftExplosion", "Explosion_Thump", "ChunkRock_Drop");
         }
 
@@ -241,7 +242,7 @@ namespace ColonyCouncil
             int i = GodPaceMath.Pick(Finds, weights, forms, Rand.Value);
             var find = i < 0 ? OldPowersMath.BuriedFind.Cache : (OldPowersMath.BuriedFind)i;
             if (find == OldPowersMath.BuriedFind.Waker && !Harm.Roll(HarmKinds.Uncanny, OldPowersMath.WakerChance)) find = OldPowersMath.BuriedFind.Cache;
-            FleckMaker.ThrowDustPuffThick(p.cell.ToVector3Shifted(), map, 2.4f, Earth);
+            if (!QWSweep.Heave(map, p.cell, 2.4f)) FleckMaker.ThrowDustPuffThick(p.cell.ToVector3Shifted(), map, 2.4f, Earth);
             OldPowers.Sound(map, p.cell, "TM_SoftExplosion", "Explosion_Thump", "ChunkRock_Drop");
             GodPaceMath.Note(b.lately, OldPowersMath.Name(OldPower.Buried), Finds[(int)find]);
             if (find == OldPowersMath.BuriedFind.Waker && Wake(map, p.cell))

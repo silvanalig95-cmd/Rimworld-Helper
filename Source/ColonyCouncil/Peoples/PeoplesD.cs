@@ -140,8 +140,11 @@ namespace ColonyCouncil
                 pawn.rotationTracker.FaceTarget(t);
                 if (pawn.IsHashIntervalTick(240, delta))
                 {
-                    if (job.def == PeoplesD.StripJob) FleckMaker.ThrowMicroSparks(t.DrawPos, pawn.Map);
-                    else FleckMaker.ThrowDustPuff(t.Position, pawn.Map, 0.4f);
+                    if (job.def == PeoplesD.StripJob)
+                    {
+                        if (!QWSweep.Sparks(pawn.Map, t.DrawPos)) FleckMaker.ThrowMicroSparks(t.DrawPos, pawn.Map);
+                    }
+                    else if (!QWSweep.Dust(pawn.Map, t.Position, 0.4f)) FleckMaker.ThrowDustPuff(t.Position, pawn.Map, 0.4f);
                 }
             };
             work.defaultCompleteMode = ToilCompleteMode.Delay;

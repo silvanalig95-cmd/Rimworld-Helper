@@ -1002,7 +1002,7 @@ namespace ColonyCouncil
             if (k.on)
             {
                 var fire = k.things.FirstOrDefault(t => !(t is Corpse));
-                if (fire != null && fire.Spawned && Rand.Chance(0.35f)) FleckMaker.ThrowSmoke(fire.Position.ToVector3Shifted(), map, 1.5f);
+                if (fire != null && fire.Spawned && Rand.Chance(0.35f) && !QWSweep.Smoke(map, fire.Position.ToVector3Shifted(), 1.5f)) FleckMaker.ThrowSmoke(fire.Position.ToVector3Shifted(), map, 1.5f);
                 if (now < k.until && fire != null && fire.Spawned) return false;
                 BurnOut(k);
                 // The answer's outcome ("burned on a pyre that went all night") now that it has.
@@ -1155,8 +1155,8 @@ namespace ColonyCouncil
                     if (!(t is Corpse c) || !c.Spawned) continue;
                     var v = c.DrawPos;
                     if (Rand.Chance(0.6f)) FleckMaker.ThrowFireGlow(v, map, Rand.Range(1.1f, 1.8f));
-                    if (Rand.Chance(0.25f)) FleckMaker.ThrowMicroSparks(v, map);
-                    if (Rand.Chance(0.15f)) FleckMaker.ThrowSmoke(v, map, Rand.Range(1f, 1.6f));
+                    if (Rand.Chance(0.25f) && !QWSweep.Embers(map, v, 2)) FleckMaker.ThrowMicroSparks(v, map);
+                    if (Rand.Chance(0.15f) && !QWSweep.Smoke(map, v, 1.3f)) FleckMaker.ThrowSmoke(v, map, Rand.Range(1f, 1.6f));
                     if (Rand.Chance(0.1f)) FleckMaker.ThrowHeatGlow(c.Position, map, 1.4f);
                 }
             }

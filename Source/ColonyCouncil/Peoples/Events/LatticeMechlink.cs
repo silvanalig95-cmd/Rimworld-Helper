@@ -64,7 +64,7 @@ namespace ColonyCouncil
             try
             {
                 on.health.AddHediff(HediffDefOf.MechlinkImplant, on.health.hediffSet.GetBrain());
-                if (on.Spawned) FleckMaker.ThrowMicroSparks(on.DrawPos, on.Map);
+                if (on.Spawned && !QWSweep.Sparks(on.Map, on.DrawPos, 2)) FleckMaker.ThrowMicroSparks(on.DrawPos, on.Map);
                 if (mech != null && mech.Spawned && mech.Map == map)
                 {
                     v.group.Remove(mech);

@@ -165,7 +165,7 @@ namespace ColonyCouncil
                 mast.SetFaction(c.faction);
                 GenSpawn.Spawn(mast, cell, map);
                 st.mast = mast;
-                FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), map);
+                if (!QWSweep.Sparks(map, cell.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), map);
             }
             catch (Exception e)
             {
@@ -292,7 +292,7 @@ namespace ColonyCouncil
             }
             else
             {
-                FleckMaker.ThrowDustPuff(mast.Position, c.map, 1f);
+                if (!QWSweep.Dust(c.map, mast.Position, 1f)) FleckMaker.ThrowDustPuff(mast.Position, c.map, 1f);
                 mast.Destroy();
             }
             st.mast = null;

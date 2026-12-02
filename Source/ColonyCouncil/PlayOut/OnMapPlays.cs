@@ -149,8 +149,11 @@ namespace ColonyCouncil
             if (ThingDefOf.Filth_Ash != null) FilthMaker.TryMakeFilth(at, map, ThingDefOf.Filth_Ash, 2);
             var v = at.ToVector3Shifted();
             FleckMaker.ThrowFireGlow(v, map, 1f);
-            FleckMaker.ThrowMicroSparks(v, map);
-            for (int i = 0; i < 3; i++) FleckMaker.ThrowSmoke(v, map, 1.2f);
+            if (!QWSweep.Burn(map, v, 1.2f, QWSweepMath.EmbersBurnt))
+            {
+                FleckMaker.ThrowMicroSparks(v, map);
+                for (int i = 0; i < 3; i++) FleckMaker.ThrowSmoke(v, map, 1.2f);
+            }
         }
 
         /// <summary>

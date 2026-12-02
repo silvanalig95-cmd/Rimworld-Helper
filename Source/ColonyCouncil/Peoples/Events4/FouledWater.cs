@@ -143,7 +143,7 @@ namespace ColonyCouncil
                 if (!CellFinder.TryFindRandomCellNear(from, map, 14, c => c.Standable(map) && !Water(c, map) && !ByWater(c, map) && c.GetFirstItem(map) == null, out var dry)) return;
                 t.DeSpawn();
                 GenPlace.TryPlaceThing(t, dry, map, ThingPlaceMode.Near);
-                FleckMaker.WaterSplash(from.ToVector3Shifted(), map, 1.5f, 0.5f);
+                if (!QWSweep.Splash(map, from.ToVector3Shifted(), 1.5f)) FleckMaker.WaterSplash(from.ToVector3Shifted(), map, 1.5f, 0.5f);
                 return;
             }
             if (!ModsConfig.BiotechActive || map.pollutionGrid == null) return;

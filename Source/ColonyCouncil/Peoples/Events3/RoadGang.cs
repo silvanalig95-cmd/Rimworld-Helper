@@ -340,7 +340,7 @@ namespace ColonyCouncil
             {
                 cell.GetPlant(map)?.Destroy();
                 map.terrainGrid.SetTerrain(cell, floor);
-                FleckMaker.ThrowDustPuff(cell, map, 0.8f);
+                if (!QWSweep.Paved(map, cell, 0.8f)) FleckMaker.ThrowDustPuff(cell, map, 0.8f);
                 if (p.IsColonist)
                 {
                     p.skills?.Learn(SkillDefOf.Construction, PeopleEvents3Math.RoadCellXp, true);
@@ -712,7 +712,7 @@ namespace ColonyCouncil
             work.tickIntervalAction = delta =>
             {
                 pawn.rotationTracker.FaceCell(job.targetA.Cell);
-                if (pawn.IsHashIntervalTick(200, delta)) FleckMaker.ThrowDustPuff(job.targetA.Cell, pawn.Map, 0.5f);
+                if (pawn.IsHashIntervalTick(200, delta) && !QWSweep.Paved(pawn.Map, job.targetA.Cell, 0.5f)) FleckMaker.ThrowDustPuff(job.targetA.Cell, pawn.Map, 0.5f);
             };
             work.WithProgressBarToilDelay(TargetIndex.A);
             work.handlingFacing = true;

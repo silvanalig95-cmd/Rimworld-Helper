@@ -401,17 +401,17 @@ namespace ColonyCouncil
                 var map = pawn.Map;
                 switch (Ext?.mark)
                 {
-                    case "sparks": FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
+                    case "sparks": if (!QWSweep.Sparks(map, at.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(at.ToVector3Shifted(), map); break;
                     case "hum": FleckMaker.ThrowMetaIcon(on.Position, map, FleckDefOf.Meditating); break;
                     case "storm":
                         FleckMaker.ThrowMetaIcon(on.Position, map, FleckDefOf.Meditating);
                         FleckMaker.ThrowMetaIcon(pawn.Position, map, FleckDefOf.Meditating);
                         break;
-                    case "sow": FleckMaker.ThrowDustPuff(Place.IsValid ? Place.Cell : on.Position, map, 0.5f); break;
+                    case "sow": if (!QWSweep.Soil(map, Place.IsValid ? Place.Cell : on.Position, 0.5f)) FleckMaker.ThrowDustPuff(Place.IsValid ? Place.Cell : on.Position, map, 0.5f); break;
                     // Talk or a cord tied (round 4's examination and page): nothing over their heads but the bar.
                     case "quiet": break;
                     // A beast put through its paces (round 5's tamers): dust kicked up at its feet.
-                    case "train": FleckMaker.ThrowDustPuff(on.Position, map, 0.6f); break;
+                    case "train": if (!QWSweep.Kick(map, on.Position, 0.6f)) FleckMaker.ThrowDustPuff(on.Position, map, 0.6f); break;
                     default: FleckMaker.ThrowMetaIcon(on.Position, map, FleckDefOf.HealingCross); break;
                 }
             };

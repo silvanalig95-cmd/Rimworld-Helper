@@ -200,7 +200,7 @@ namespace ColonyCouncil
             var f = trader?.Faction;
             if (PeopleEvents6.Thanks(f)) WorldSituationWorker.Goodwill(f, PeopleEvents6Math.SeedGoodwill, GoodwillWhy.TheirWork);
             if (trader != null) PeoplesG.SayLine(trader, incident, "sown");
-            FleckMaker.ThrowDustPuff(rect.CenterCell, map, 1f);
+            if (!QWSweep.Soil(map, rect.CenterCell, 1f)) FleckMaker.ThrowDustPuff(rect.CenterCell, map, 1f);
             Tell.Message(NewsKind.Land, Importance.Notable, map,
                 "CC_PEv6_SeedsSown".Translate((trader?.LabelShort ?? "?").Named("X"), (grower?.LabelShort ?? "?").Named("PAWN"), plant.label.Named("PLANT"), n.Named("COUNT")).Resolve(),
                 new LookTargets(rect.CenterCell, map), MessageTypeDefOf.PositiveEvent);

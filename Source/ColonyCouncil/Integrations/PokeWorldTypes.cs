@@ -175,8 +175,11 @@ namespace ColonyCouncil
             GenTemperature.PushHeat(p.Position, map, energy);
             if (AnimalPowers.InView(map, p.Position))
             {
-                if (warm) FleckMaker.ThrowHeatGlow(p.Position, map, 0.3f);
-                else AnimalPowers.Glow(map, p.DrawPos, CoolColor, 1.3f);
+                if (warm)
+                {
+                    if (!QWSweepCreatures.Warm(map, p)) FleckMaker.ThrowHeatGlow(p.Position, map, 0.3f);
+                }
+                else if (!QWSweepCreatures.Cool(map, p)) AnimalPowers.Glow(map, p.DrawPos, CoolColor, 1.3f);
             }
             Line(warm ? PokemonPower.Warm : PokemonPower.Cool, p, map, now, c => c.GetRoom() == room);
         }
@@ -213,8 +216,11 @@ namespace ColonyCouncil
             if (pushed == 0) return;
             if (shown != null && AnimalPowers.InView(map, shown.Position))
             {
-                AnimalPowers.Glow(map, shown.DrawPos, GrowColor, 1.1f);
-                AnimalPowers.Glow(map, p.DrawPos, GrowColor, 1.2f);
+                if (!QWSweepCreatures.Grow(map, shown.DrawPos))
+                {
+                    AnimalPowers.Glow(map, shown.DrawPos, GrowColor, 1.1f);
+                    AnimalPowers.Glow(map, p.DrawPos, GrowColor, 1.2f);
+                }
             }
             Line(PokemonPower.Growth, p, map, now, c => c.Position.InHorDistOf(p.Position, 8f));
         }
@@ -248,8 +254,11 @@ namespace ColonyCouncil
             bat.AddEnergy(AnimalPowersMath.BatteryPush(AnimalPowersMath.BatteryWatts));
             if (AnimalPowers.InView(map, p.Position))
             {
-                FleckMaker.ThrowMicroSparks(bat.parent.DrawPos, map);
-                AnimalPowers.Glow(map, p.DrawPos, SparkColor, 1f);
+                if (!QWSweepCreatures.Charge(map, bat.parent.DrawPos, p.DrawPos))
+                {
+                    FleckMaker.ThrowMicroSparks(bat.parent.DrawPos, map);
+                    AnimalPowers.Glow(map, p.DrawPos, SparkColor, 1f);
+                }
             }
             Line(PokemonPower.Battery, p, map, now, c => c.Position.InHorDistOf(p.Position, 8f));
         }
@@ -285,8 +294,11 @@ namespace ColonyCouncil
                 CouncilGameComponent.GiveThought(best, calmed);
             if (AnimalPowers.InView(map, best.Position))
             {
-                AnimalPowers.Glow(map, p.DrawPos, CalmColor, 1.4f, 0.6f);
-                AnimalPowers.Glow(map, best.DrawPos + new Vector3(0f, 0f, 0.5f), CalmColor, 1f, 0.6f);
+                if (!QWSweepCreatures.Calm(map, p.DrawPos, best.DrawPos))
+                {
+                    AnimalPowers.Glow(map, p.DrawPos, CalmColor, 1.4f, 0.6f);
+                    AnimalPowers.Glow(map, best.DrawPos + new Vector3(0f, 0f, 0.5f), CalmColor, 1f, 0.6f);
+                }
             }
             if (Speech.On && map == Find.CurrentMap)
             {
@@ -332,7 +344,7 @@ namespace ColonyCouncil
                 var at = near.Position;
                 near.TakeDamage(new DamageInfo(DamageDefOf.Extinguish, AnimalPowersMath.DouseDamage));
                 p.rotationTracker?.FaceCell(at);
-                if (AnimalPowers.InView(map, at)) FleckMaker.WaterSplash(at.ToVector3Shifted(), map, 1.4f, 3f);
+                if (AnimalPowers.InView(map, at) && !QWSweepCreatures.Douse(map, at)) FleckMaker.WaterSplash(at.ToVector3Shifted(), map, 1.4f, 3f);
                 Line(PokemonPower.Douse, p, map, now, c => c.Position.InHorDistOf(at, 12f));
                 return;
             }
@@ -404,7 +416,7 @@ namespace ColonyCouncil
                 pawn.skills?.Learn(SkillDefOf.Melee, AnimalPowersMath.SparXpSwing);
             }
             else mon.Drawer?.Notify_MeleeAttackOn(pawn);
-            if (swing % 3 == 0 && AnimalPowers.InView(pawn.Map, mon.Position)) FleckMaker.ThrowDustPuff(mon.Position, pawn.Map, 0.5f);
+            if (swing % 3 == 0 && AnimalPowers.InView(pawn.Map, mon.Position) && !QWSweep.Kick(pawn.Map, mon.Position, 0.5f)) FleckMaker.ThrowDustPuff(mon.Position, pawn.Map, 0.5f);
         }
 
         /// <summary>

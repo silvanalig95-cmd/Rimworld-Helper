@@ -208,7 +208,7 @@ namespace ColonyCouncil
                 var placed = GenSpawn.Spawn(t, cell, map);
                 Fuel(placed);
                 v.stake--;
-                if (Floating != null) FleckMaker.WaterSplash(cell.ToVector3Shifted(), map, 0.8f, 0.3f);
+                if (Floating != null && !QWSweep.Splash(map, cell.ToVector3Shifted(), 0.8f)) FleckMaker.WaterSplash(cell.ToVector3Shifted(), map, 0.8f, 0.3f);
                 if (Rand.Chance(0.4f)) PeoplesG.SayLine(boatman, v.incident, "lantern");
             }
             catch (Exception e)

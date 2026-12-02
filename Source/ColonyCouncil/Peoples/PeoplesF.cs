@@ -148,8 +148,11 @@ namespace ColonyCouncil
                 pawn.rotationTracker.FaceCell(t.Cell);
                 if (!pawn.IsHashIntervalTick(200, delta)) return;
                 if (job.def == PeoplesF.CountJob) return;
-                if (job.def == PeoplesF.DrillJob) FleckMaker.ThrowDustPuff(t.Cell, pawn.Map, 0.6f);
-                else FleckMaker.ThrowMicroSparks(t.Cell.ToVector3Shifted(), pawn.Map);
+                if (job.def == PeoplesF.DrillJob)
+                {
+                    if (!QWSweep.Soil(pawn.Map, t.Cell, 0.6f, 2)) FleckMaker.ThrowDustPuff(t.Cell, pawn.Map, 0.6f);
+                }
+                else if (!QWSweep.Sparks(pawn.Map, t.Cell.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(t.Cell.ToVector3Shifted(), pawn.Map);
             };
             work.WithProgressBarToilDelay(TargetIndex.A);
             work.handlingFacing = true;
@@ -290,7 +293,7 @@ namespace ColonyCouncil
             var mast = ThingMaker.MakeThing(def);
             mast.SetFaction(Faction.OfPlayer);
             GenSpawn.Spawn(mast, c, map);
-            FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
+            if (!QWSweep.Sparks(map, c.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
             Tell.Message(NewsKind.Land, Importance.Notable, map, (def == PplAges.TowerDef ? "CC_PplR8_TowerRaised" : "CC_PeoplesF_MastRaised").Translate((by?.LabelShort ?? "?").Named("PAWN")).Resolve(),
                 new LookTargets(mast), MessageTypeDefOf.PositiveEvent);
             if (by != null && by.Spawned && by.Faction != null && !by.Faction.IsPlayer) Arrivals.SendAway(new List<Pawn> { by });
@@ -314,7 +317,7 @@ namespace ColonyCouncil
         {
             if (mast == null || mast.Destroyed || !mast.Spawned) return;
             mast.HitPoints = mast.MaxHitPoints;
-            FleckMaker.ThrowMicroSparks(mast.DrawPos, mast.Map);
+            if (!QWSweep.Sparks(mast.Map, mast.DrawPos)) FleckMaker.ThrowMicroSparks(mast.DrawPos, mast.Map);
             Tell.Message(NewsKind.Land, Importance.Notable, mast.Map, "CC_PeoplesF_MastKept".Translate((by?.LabelShort ?? "?").Named("PAWN")).Resolve(), new LookTargets(mast),
                 MessageTypeDefOf.PositiveEvent);
             if (by != null && by.Spawned && by.Faction != null && !by.Faction.IsPlayer) Arrivals.SendAway(new List<Pawn> { by });
@@ -336,7 +339,7 @@ namespace ColonyCouncil
             int at = PeoplesF.Now + PeoplesFMath.WarnHours(Rand.Value) * GenDate.TicksPerHour;
             if (!Find.Storyteller.incidentQueue.Add(new QueuedIncident(fi, at, PeoplesFMath.WarnRetryHours * GenDate.TicksPerHour))) return false;
             var mast = Of(map);
-            if (mast != null) FleckMaker.ThrowMicroSparks(mast.DrawPos, map);
+            if (mast != null && !QWSweep.Sparks(map, mast.DrawPos)) FleckMaker.ThrowMicroSparks(mast.DrawPos, map);
             var line = PeoplesD.Friendly(PeoplesMath.Linesmen);
             string who = fi.parms.faction != null ? fi.parms.faction.Name : "CC_PeoplesF_RaidWarnSomeone".Translate().Resolve();
             Tell.Letter(NewsKind.Land, Importance.Important, map, "CC_PeoplesF_RaidWarnLabel".Translate().Resolve(),
@@ -756,7 +759,7 @@ namespace ColonyCouncil
                 foreach (var t in Couriers.Make(s.ore, theirs))
                     if (pawn.inventory?.innerContainer == null || !pawn.inventory.innerContainer.TryAdd(t))
                         t.Destroy();
-            FleckMaker.ThrowDustPuff(at, map, 1.2f);
+            if (!QWSweep.Stone(map, at, null, 3, 1.2f)) FleckMaker.ThrowDustPuff(at, map, 1.2f);
             PeoplesF.SayLine(pawn, s.incident, "done");
             Tell.Message(NewsKind.Land, Importance.Notable, map, "CC_PeoplesF_Drilled".Translate(got, s.ore.label, ours, (pawn.Faction?.Name ?? "?").Named("FACTION")).Resolve(),
                 new LookTargets(at, map), MessageTypeDefOf.PositiveEvent);

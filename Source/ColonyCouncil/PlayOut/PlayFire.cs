@@ -179,7 +179,7 @@ namespace ColonyCouncil
             fire = GenSpawn.Spawn(fire, cell, map);
             var refuel = fire.TryGetComp<CompRefuelable>();
             refuel?.Refuel(refuel.Props.fuelCapacity);
-            FleckMaker.ThrowSmoke(cell.ToVector3Shifted(), map, 1.2f);
+            if (!QWSweep.Burn(map, cell.ToVector3Shifted(), 1.2f, QWSweepMath.EmbersLit)) FleckMaker.ThrowSmoke(cell.ToVector3Shifted(), map, 1.2f);
             Laid(by, cell, fire);
             return fire;
         }
@@ -226,7 +226,7 @@ namespace ColonyCouncil
             {
                 var cell = job.GetTarget(TargetIndex.A).Cell;
                 pawn.rotationTracker.FaceCell(cell);
-                if (Rand.Chance(0.04f * delta)) FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), pawn.Map);
+                if (Rand.Chance(0.04f * delta) && !QWSweep.Kindle(pawn.Map, cell.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(cell.ToVector3Shifted(), pawn.Map);
             };
             lay.WithProgressBarToilDelay(TargetIndex.A);
             yield return lay;

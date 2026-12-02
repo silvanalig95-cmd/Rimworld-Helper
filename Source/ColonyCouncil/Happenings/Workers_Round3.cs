@@ -536,10 +536,10 @@ namespace ColonyCouncil
                 if (k.cells.Count > 0 && Rand.Chance(0.3f))
                 {
                     var c = k.cells.RandomElement();
-                    if (c.InBounds(map) && !c.Fogged(map)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1f, 1.8f);
+                    if (c.InBounds(map) && !c.Fogged(map) && !QWSweep.Splash(map, c.ToVector3Shifted(), 1f)) FleckMaker.WaterSplash(c.ToVector3Shifted(), map, 1f, 1.8f);
                 }
             }
-            else if (Rand.Chance(0.3f)) FleckMaker.ThrowDustPuff(x.Position, map, 0.6f);
+            else if (Rand.Chance(0.3f) && !QWSweep.Soil(map, x.Position, 0.6f)) FleckMaker.ThrowDustPuff(x.Position, map, 0.6f);
         }
 
         private static void Go(IEnumerable<Pawn> beasts, LocomotionUrgency urgency)
@@ -1107,7 +1107,7 @@ namespace ColonyCouncil
             var map = k.map;
             var r = k.cell.IsValid ? k.cell.GetRoom(map) : null;
             if (r == null) return;
-            foreach (var c in r.Cells.InRandomOrder().Take(2)) FleckMaker.ThrowDustPuff(c, map, 0.8f);
+            foreach (var c in r.Cells.InRandomOrder().Take(2)) if (!QWSweep.Trickle(map, c, null)) FleckMaker.ThrowDustPuff(c, map, 0.8f);
             Round3Map.Sound(map, k.cell, "Roof_Start");
         }
 
@@ -1173,7 +1173,7 @@ namespace ColonyCouncil
                 at++;
                 Round2Map.Hold(p, 0.5f);
                 // The snow thrown down off the roof: puffs of it, and the snow heaped against the wall.
-                FleckMaker.ThrowAirPuffUp(p.DrawPos + new Vector3(0f, 0f, 0.6f), map);
+                if (!QWSweep.SnowThrown(map, p.DrawPos + new Vector3(0f, 0f, 0.6f))) FleckMaker.ThrowAirPuffUp(p.DrawPos + new Vector3(0f, 0f, 0.6f), map);
                 foreach (var n in GenAdj.CardinalDirections.Select(d => spot + d).Where(n => n.InBounds(map) && !map.roofGrid.Roofed(n)))
                     map.snowGrid.AddDepth(n, 0.03f);
                 if (Rand.Chance(0.08f)) MapDangers.Say(k, p, "shovel");

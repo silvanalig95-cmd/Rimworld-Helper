@@ -387,6 +387,7 @@ namespace ColonyCouncil
                         var plant = c.GetPlant(map);
                         if (plant == null || plant.def.plant == null || plant.def.plant.IsTree || !Rand.Chance(BeastsMath.CropChance)) continue;
                         plant.Destroy(DestroyMode.KillFinalize);
+                        if (!QWSweep.Uprooted(map, c)) FleckMaker.ThrowDustPuff(c, map, 0.6f);
                         w.crops++;
                     }
                 if (!Harm.On || w.trampled >= BeastsMath.MaxTrampled) continue;

@@ -405,7 +405,7 @@ namespace ColonyCouncil
                 swings++;
                 if (swings % 2 == 1) pawn.Drawer?.Notify_MeleeAttackOn(o);
                 else o.Drawer?.Notify_MeleeAttackOn(pawn);
-                if (swings % 3 == 0) FleckMaker.ThrowDustPuff(o.Position, pawn.Map, 0.5f);
+                if (swings % 3 == 0 && !QWSweep.Kick(pawn.Map, o.Position, 0.5f)) FleckMaker.ThrowDustPuff(o.Position, pawn.Map, 0.5f);
             };
             bout.defaultCompleteMode = ToilCompleteMode.Delay;
             bout.defaultDuration = Mathf.Max(600, job.count);
