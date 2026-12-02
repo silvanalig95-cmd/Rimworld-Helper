@@ -1039,7 +1039,7 @@ most sense." So, in this order, three builds at a time:
   weather (RWE), a review of the calendar and the faith (RCF), content round 11's council
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
   (R11W), and its people with rewards in the game rather than moods (R11P); a review of
-  the things and buildings Rimfolk adds (RTB). Each is merged and released on its own.
+  the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11). Each is merged and released on its own.
 - **Done (2 December 2026, 0.375.0; round 11): content round 11, the council's questions and events on the map**, in
   a worktree, merged; `docs/content-round-11-council.md`. Trade-offs rather than moods (17 small memories, at most +-2
   for 3 days). Ten council questions (`Dilemmas/DilemmaWorkers_Round11Council.cs`; every opening in four ages and
