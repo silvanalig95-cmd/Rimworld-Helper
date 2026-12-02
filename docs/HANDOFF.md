@@ -1036,7 +1036,7 @@ most sense." So, in this order, three builds at a time:
   content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO),
   a review of the storyteller layer and its pace (RST), a review of content rounds 8 to 10 (RR8), a review of the
   hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB), a review of the
-  weather (RWE). Each is merged and released on its own.
+  weather (RWE), a review of the calendar and the faith (RCF). Each is merged and released on its own.
 - **Done (2 December 2026, 0.369.0; round 10): a review of the hooks into the game and the clock**, in a worktree,
   merged; `docs/review-hooks-scheduler.md` (514 hook classes in 210 files: 304 postfix, 113 prefix, 64 prefix and
   postfix, 22 prefix and finalizer, 5 with all three, 5 transpilers, 1 postfix and transpiler; 454 gated by the deep
