@@ -57,6 +57,8 @@ namespace ColonyCouncil
                 case PlaySpot.Walk: tags.Add("walkout"); break;
             }
             if (p.other != null && p.other != speaker) tags.Add("other");
+            // A person it's for, who can thank them (an errand to an animal has no "thanks" in it).
+            if (p.other != null && p.other != speaker && (p.other.RaceProps?.Humanlike ?? false)) tags.Add("person");
             // The new plays' own: a watch on the walls, a gift or a stash burned, rounds outdoors, the pyre or the tree line.
             if (p.patrol) tags.Add("walls");
             if (!p.mode.NullOrEmpty() && (p.kind == PlayKind.Give || p.kind == PlayKind.Rounds || p.kind == PlayKind.Haul)) tags.Add(p.mode);

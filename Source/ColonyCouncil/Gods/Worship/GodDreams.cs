@@ -60,10 +60,12 @@ namespace ColonyCouncil
                         return Demand(comp, b, p, g, map);
                     case GodDreamKind.Name:
                     {
+                        // The dream is the god saying its name, so the colony knows it from the dream's first word: learned
+                        // before the words are made, or {GOD} is "a god" ("a god I had never heard of called a god came to
+                        // me", the player's save, 2 December 2026).
                         var other = unknown.RandomElement();
-                        bool had = Have(comp, p, other, "name", null, null);
-                        if (had) Gods.Learn(other, "dream");
-                        return had;
+                        Gods.Learn(other, "dream");
+                        return Have(comp, p, other, "name", null, null);
                     }
                     default:
                         return Have(comp, p, g, "vision", null, null);

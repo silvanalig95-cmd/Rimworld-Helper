@@ -52,7 +52,7 @@
       <plain>
         <li>[inherited] {NAME}'s Pokémon still looks for {NAME} at the gate. I'll {GOAL}, so {NAME}'s work wasn't wasted.</li>
         <li>Mine's still learning. I want to see it at its full strength, every move it can learn.</li>
-        <li>[sparked] It took a hit for me in that fight. I'm going to make sure next time it hits back harder.</li>
+        <li>[sparked] My Pokémon took a hit for me in that fight. I'm going to make sure next time it hits back harder.</li>
       </plain>
       <warm><li>It tries so hard. I want to help it become everything it could be.</li></warm>
       <blunt><li>Level {COUNT}. Then nobody touches us.</li></blunt>

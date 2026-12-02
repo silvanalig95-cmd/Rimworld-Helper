@@ -180,7 +180,7 @@ namespace ColonyCouncil
         {
             if (e == null) return "";
             if (e.folded) return FoldWords(e);
-            string text = History.Text(e);
+            string text = PlaceFilled(History.Text(e), e);
             if (HistoryKinds.Matches(e.kind, AnswerMath.Family))
             {
                 if (text.NullOrEmpty()) text = AnswerLine(AnswerMath.Get(e.values, AnswerMath.Question), AnswerMath.Get(e.values, AnswerMath.Answer), AnswerMath.ByDefault(e.values));
@@ -189,6 +189,26 @@ namespace ColonyCouncil
                 return text;
             }
             return text.NullOrEmpty() ? CardWords.HistoryLine(e, false) : text;
+        }
+
+        /// <summary>
+        /// A line kept with its town still open ("The timber rafts of {PLACE}: ..."): a world event begun before 0.344.1 kept
+        /// its name unfilled, and the history keeps the line as it was told (the player's save, 2 December 2026). Shown with
+        /// the town the line is about, when the history knows it; as written otherwise.
+        /// </summary>
+        private static string PlaceFilled(string text, HistoryEntry e)
+        {
+            if (text.NullOrEmpty() || text.IndexOf("{PLACE}", StringComparison.Ordinal) < 0 || e.place.kind != RefKind.Town) return text;
+            try
+            {
+                string town = NotableBook.TownOf(e.place.id)?.Name ?? WorldLedger.TownRecord(e.place.id)?.name;
+                return town.NullOrEmpty() ? text : Texts.Fill(text, ("PLACE", town));
+            }
+            catch (Exception ex)
+            {
+                CouncilLog.ErrorOnce("chronicle: a town's name", ex);
+                return text;
+            }
         }
 
         /// <summary>An answer's line: "{QUESTION}: the council chose "{ANSWER}"." (or that no answer came in time).</summary>

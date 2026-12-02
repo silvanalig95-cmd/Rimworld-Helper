@@ -99,14 +99,46 @@ namespace ColonyCouncil
         }
 
         /// <summary>Adds a line already written in the colonist's voice (a dream, say).</summary>
-        public void WriteText(Pawn p, string line)
+        public void WriteText(Pawn p, string line) => Add(p, line, false);
+
+        /// <summary>
+        /// A memory's own words, written in place of a mood (Moods/RewardInstead.cs): a stand-in for the line of the happening
+        /// that gave the memory. Not written when that happening already has its line this moment, and given way to when the
+        /// happening writes its line just after (<see cref="VoiceMath.StandInGivesWay"/>): one happening, one line. The
+        /// player's save (2 December 2026) had "They've given me a name. I'm not sure it's a compliment." in the same moment
+        /// as the name's own line, "I've been Jailbird since breakfast. Too good a day to mind!".
+        /// </summary>
+        public void WriteStandIn(Pawn p, string line)
+        {
+            if (p == null || WroteWithin(p)) return;
+            Add(p, line, true);
+        }
+
+        /// <summary>Each one's latest stand-in line, by ThingID, while it may still give way (a moment). Not saved.</summary>
+        private readonly Dictionary<string, JournalEntry> standIns = new Dictionary<string, JournalEntry>();
+
+        private void Add(Pawn p, string line, bool standIn)
         {
             if (!ColonyCouncilMod.Settings.journals || p == null || p.Dead || !p.RaceProps.Humanlike || line.NullOrEmpty()) return;
             // Never the very words they already have in their journal (a line with one wording, a thought's own words):
             // the pools' lines are kept apart when picked (Flavor.OwnLines), this is the last word for the rest.
             if (LineMemory.Repeats(For(p)?.entries.Select(e => e.text), line)) return;
             var j = For(p, true);
-            j.entries.Add(new JournalEntry { tick = Find.TickManager.TicksGame, date = DateNow(p), text = line });
+            int now = Find.TickManager.TicksGame;
+            // The happening's own line comes just after a memory's stand-in for it: the stand-in gives way.
+            if (standIns.Count > 0 && standIns.TryGetValue(p.ThingID, out var held))
+            {
+                standIns.Remove(p.ThingID);
+                if (!standIn && j.entries.Count > 0 && VoiceMath.StandInGivesWay(held.tick, now, j.entries[j.entries.Count - 1] == held, SameHappeningTicks))
+                    j.entries.RemoveAt(j.entries.Count - 1);
+            }
+            var entry = new JournalEntry { tick = now, date = DateNow(p), text = line };
+            j.entries.Add(entry);
+            if (standIn)
+            {
+                if (standIns.Count > 40) standIns.Clear();
+                standIns[p.ThingID] = entry;
+            }
             if (j.entries.Count > MaxEntries) j.entries.RemoveAt(0);
         }
 

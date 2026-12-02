@@ -20,7 +20,8 @@ namespace ColonyCouncil
     /// <remarks>
     /// Once an hour (CouncilGameComponent), with the quirks and small habits settings on and speech showing: a colonist
     /// with one of these habits, in view on the map being looked at and with no danger on it, has about a one in four
-    /// chance of a line while the habit fits what they're doing, and says at most one every six hours from this. Lines
+    /// chance of a line while the habit fits what they're doing, and says at most one every six hours from this; at most
+    /// two such lines come in an hour on the map, however many keep habits. Lines
     /// come from the <c>Council_Pool_Bubble...</c> pools in their own voice, through <see cref="Speech.Say"/>. Only those
     /// who have a quirk are looked at; nothing is saved.
     /// </remarks>
@@ -30,6 +31,9 @@ namespace ColonyCouncil
         private const int RestTicks = GenDate.TicksPerHour * 6;
 
         private static readonly Color SpeechColor = new Color(0.9f, 0.92f, 0.88f);
+
+        /// <summary>The one habit said in sleep (Speech.Say speaks for a sleeper only when asked).</summary>
+        private const string SleepTalker = "Council_Quirk_SleepTalker";
 
         private sealed class Bubble
         {
@@ -54,7 +58,8 @@ namespace ColonyCouncil
                 }
                 Add("Council_Quirk_Hums", "Council_Pool_BubbleHums", (p, hour) => p.Awake() && AtWork(p));
                 Add("Council_Quirk_SingsAtStove", "Council_Pool_BubbleStove", (p, hour) => p.Awake() && Work(p)?.defName == "Cooking");
-                Add("Council_Quirk_SleepTalker", "Council_Pool_BubbleSleepTalk", (p, hour) => !p.Awake() && (hour >= 22 || hour < 6));
+                // Asleep, not knocked out: one unconscious from a wound or a fever says nothing in their sleep.
+                Add(SleepTalker, "Council_Pool_BubbleSleepTalk", (p, hour) => !p.Awake() && Asleep(p) && (hour >= 22 || hour < 6));
                 Add("Council_Quirk_BestBiteLast", "Council_Pool_BubbleBestBite", (p, hour) => p.Awake() && p.CurJobDef == JobDefOf.Ingest);
                 Add("Council_Quirk_MeasuresTwice", "Council_Pool_BubbleMeasure", (p, hour) => p.Awake() && Work(p) == WorkTypeDefOf.Construction);
                 Add("Council_Quirk_StrongBack", "Council_Pool_BubbleHaul", (p, hour) => p.Awake() && Work(p) == WorkTypeDefOf.Hauling);
@@ -100,6 +105,9 @@ namespace ColonyCouncil
                 if (list[i].quirk == def) return list[i];
             return null;
         }
+
+        /// <summary>Merely asleep: they could wake (the game's own consciousness check), so not out cold.</summary>
+        private static bool Asleep(Pawn p) => p.health?.capacities != null && p.health.capacities.CanBeAwake;
 
         /// <summary>The kind of work they're at, or null.</summary>
         private static WorkTypeDef Work(Pawn p) => p.CurJob?.workGiverDef?.workType;
@@ -151,7 +159,9 @@ namespace ColonyCouncil
             int hour = GenLocalDate.HourOfDay(map);
             int count = quirks.Count;
             int start = Rand.Range(0, count);
-            for (int i = 0; i < count; i++)
+            // At most a couple an hour on the map, however many keep habits (VoiceMath.HabitBubblesPerHour).
+            int saidNow = 0;
+            for (int i = 0; i < count && saidNow < VoiceMath.HabitBubblesPerHour; i++)
             {
                 var q = quirks[(start + i) % count];
                 var p = q?.pawn;
@@ -160,8 +170,10 @@ namespace ColonyCouncil
                 if (b == null || !b.fits(p, hour) || !Rand.Chance(Chance)) continue;
                 string line = Flavor.FromPool(b.pool, p);
                 if (line.NullOrEmpty()) continue;
-                // apart: said to nobody in particular, over their own head.
-                if (Speech.Say(p, line.Formatted(p.Named("PAWN")).Resolve(), null, SpeechColor)) Said(p, now);
+                // apart: said to nobody in particular, over their own head (the sleep talker's in their sleep).
+                if (!Speech.Say(p, line.Formatted(p.Named("PAWN")).Resolve(), null, SpeechColor, b.quirk.defName == SleepTalker)) continue;
+                Said(p, now);
+                saidNow++;
             }
         }
 

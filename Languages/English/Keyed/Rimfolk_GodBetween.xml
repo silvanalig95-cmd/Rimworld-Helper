@@ -329,7 +329,7 @@
   <CC_GodB_Journal_Jealous>Everyone made a fuss about {WHAT}. I don't see why it had to be {OTHER}.</CC_GodB_Journal_Jealous>
   <CC_GodB_Journal_Wary>I saw {WHAT}. I don't know what {OTHER} was doing, and I don't like it.</CC_GodB_Journal_Wary>
   <CC_GodB_Journal_Laughed>{OTHER} laughed at me over {WHAT}.</CC_GodB_Journal_Laughed>
-  <CC_GodB_Journal_Kind>{OTHER} looked out for me today: {WHAT}.</CC_GodB_Journal_Kind>
-  <CC_GodB_Journal_Proud>Today: {WHAT}. I'm proud of it.</CC_GodB_Journal_Proud>
+  <CC_GodB_Journal_Kind>{OTHER} looked out for me today. I'll remember {WHAT}.</CC_GodB_Journal_Kind>
+  <CC_GodB_Journal_Proud>I'm proud of myself over {WHAT} today.</CC_GodB_Journal_Proud>
 
 </LanguageData>

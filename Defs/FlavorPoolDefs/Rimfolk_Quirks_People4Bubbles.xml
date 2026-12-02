@@ -31,6 +31,9 @@
         <li>Roof first, then the face.</li>
         <li>That one rang true, so I can dig.</li>
         <li>Listen to the rock before you cut it.</li>
+        <li>A good ring from the rock, so on we go.</li>
+        <li>I'll knock again before the next stretch.</li>
+        <li>Tap, listen, then the pick.</li>
       </plain>
       <blunt><li>Knock, listen, dig.</li></blunt>
       <gloomy><li>Sounds sound, for now.</li></gloomy>
@@ -46,6 +49,9 @@
         <li>Dry feet tomorrow, that's the rule.</li>
         <li>Just turning my boots so the toes dry.</li>
         <li>Never again with the wet feet.</li>
+        <li>Wet boots in the morning make a cold day all day.</li>
+        <li>Leave a bit of room by the fire for the boots, please.</li>
+        <li>[tribal] Foot wraps by the fire, so they're dry by morning.</li>
       </plain>
       <warm><li>Put yours here too, there's room.</li></warm>
       <cheerful><li>Toasty boots in the morning, my favorite thing.</li></cheerful>
@@ -60,6 +66,9 @@
         <li>Hands washed, water boiled, then we eat.</li>
         <li>I'll wait for the kettle, thanks.</li>
         <li>Not a drop that hasn't been on the fire.</li>
+        <li>Put the pot on first, and the drink can wait for it.</li>
+        <li>If it hasn't bubbled, I'm not drinking it.</li>
+        <li>[child] I have to wait for the water to boil, that's the rule.</li>
       </plain>
       <blunt><li>Boiled, or I'm not drinking it.</li></blunt>
       <gloomy><li>One cup of bad water was all it took last time.</li></gloomy>
@@ -75,6 +84,9 @@
         <li>Same flame as the first night, passed along.</li>
         <li>I remember how few of us sat round the first one.</li>
         <li>Keep it fed, it's older than it looks.</li>
+        <li>Bring a coal from this one when you light the next.</li>
+        <li>Don't let this one go out, it came from the first night.</li>
+        <li>[winter] The first night's ember is keeping us warm tonight.</li>
       </plain>
       <warm><li>Every one of us has warmed their hands at this fire.</li></warm>
       <cheerful><li>Still burning, all the way from the first night.</li></cheerful>
@@ -89,6 +101,9 @@
         <li>I hope they've got enough firewood over there.</li>
         <li>Another thing to tell them, when I see them.</li>
         <li>The road looks long from here at night.</li>
+        <li>I wonder if they still sit up this late over there.</li>
+        <li>It's quiet tonight, and I hope it's quiet over there too.</li>
+        <li>They'd laugh at me, standing out here looking down the road.</li>
       </plain>
       <warm><li>Sleep well over there, all of you.</li></warm>
       <gloomy><li>I should have said more, before we parted.</li></gloomy>
@@ -103,6 +118,9 @@
         <li>How did the strangers' song go, the second verse?</li>
         <li>Hum the road song, and the work goes quicker.</li>
         <li>La la, something about a river, la la.</li>
+        <li>That road song is stuck in my head again.</li>
+        <li>Something about a long road and a warm fire, I forget the rest.</li>
+        <li>[child] I know three verses of the road song now.</li>
       </plain>
       <cheerful><li>Everybody, the chorus, you know this one.</li></cheerful>
       <gloomy><li>It's a song about leaving, and they left.</li></gloomy>
@@ -117,6 +135,9 @@
         <li>This is when the flies come out.</li>
         <li>Quickly now, before the biting starts.</li>
         <li>I don't like being out after dark any more.</li>
+        <li>Getting dark, time to be inside.</li>
+        <li>I'm not giving the flies another evening.</li>
+        <li>Sun's down, so in we go.</li>
       </plain>
       <blunt><li>Dark, so I'm going in.</li></blunt>
       <cold><li>The flies feed at dusk, so I should be indoors.</li></cold>
