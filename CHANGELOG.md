@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The council's questions and the events, a second review
+
+*2 December 2026, version 0.379.0*
+
+- Council questions that a day or a moment brings, such as a custom's day, the herd count or a child coming of age, now wait for a fight at the colony to end. Questions about something the player just did still come at once.
+- A question about someone who died or left the colony before it was answered is now dropped with a message saying why, instead of nothing happening.
+- Questions and events that tell nearly the same story no longer come close together. Two events that repeated a council question were retired, and seven sets of similar ones now share one wait.
+- Four summer events, the hail, the Long Walk, the nets on the bank and the storm tower, now also come where summer never ends, such as the jungle.
+- A partner from outside who is asked to join the colony may now say no and go home, and a colonist who keeps the lambing watch alone now learns from it.
+
 ## Content round 11, reviewed
 
 *2 December 2026, version 0.378.0*

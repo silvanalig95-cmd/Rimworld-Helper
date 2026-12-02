@@ -1050,6 +1050,24 @@ most sense." So, in this order, three builds at a time:
   (R11W), and its people with rewards in the game rather than moods (R11P); a review of
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11); second reviews of the council's
   questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2). Each is merged and released on its own.
+- **Done (2 December 2026, 0.379.0; round 11): a second review of the council's questions and the events**, in a
+  worktree, merged; `docs/review-events-council-2.md` written with the new `Tools/event_coverage.py` (370 questions,
+  463 events in play, 2 retired; counts by subject, season, age and land; 0 never-true triggers, 0 pieces without an
+  age's opening; 14 near-duplicates flagged and answered, 5 more by reading). Changed: questions a moment brings (a
+  custom's day, the herd count, coming of age, the land's sickness, a secret...) wait out a fight at home
+  (`DilemmaWorker.ComesInAFight`: only the player's own acts and kin at the gate come at once); a question about someone
+  who died or left before the answer falls away with a message and drops its references (`DilemmaGoneMath`, a new saved
+  flag `aOurs`); a per-subject memory (`Dilemmas/SubjectMemory.cs`, `SubjectMemoryMath.cs`, `cooldownGroup`, seven
+  groups; nothing new saved); two events retired (`HappeningExtension.retired`: Council_Evt_PenRaider,
+  Council_Evt_LongestNight; still load, never drawn); `Rimfolk_DlmY_HerdTooBig` stands aside where the autumn count
+  runs; the hail, the Long Walk, the river nets and the storm tower come where summer never ends; "ask X to join" may be
+  refused (30% then 20%); the lambing watch alone gives 400 Animals; two camp errands respect `OwnHappenings.Held`.
+  `docs/dilemma-balance.md` regenerated (its `--check` exits 1 as at HEAD: 72 questions flagged, was 74). Gaps for a
+  later round: questions about neighbours, drink, prisoners, children; events of faith, the council, prisoners, drink;
+  winter; Geological Landforms lands; forest, grassland, hills and river for the questions; industrial and spacer
+  openings (78 and 79 against about 190). Left: Hush's sign for the retired longest night never fires; an event's
+  outcome may still name a colonist who died before the answer. Not tried in the game: all of it. Tests:
+  ReviewEventsCouncil2Tests; `PeopleEvents6Tests` one check.
 - **Done (2 December 2026, 0.378.0; round 11): a review of round 11's world and council parts**, in a worktree,
   merged; `docs/review-round-11.md`, `Happenings/ReviewRound11Math.cs`, `Rimfolk_ReviewRound11.xml`. Fixed: E7's
   clear-out set `bill.hpRange` (counts products only) and would burn any clothes (now the ingredient filter's

@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.379.0</version>
+        <date>2 December 2026</date>
+        <title>The council's questions and the events, a second review</title>
+        <points>
+          <li>Council questions that a day or a moment brings, such as a custom's day, the herd count or a child coming of age, now wait for a fight at the colony to end. Questions about something the player just did still come at once.</li>
+          <li>A question about someone who died or left the colony before it was answered is now dropped with a message saying why, instead of nothing happening.</li>
+          <li>Questions and events that tell nearly the same story no longer come close together. Two events that repeated a council question were retired, and seven sets of similar ones now share one wait.</li>
+          <li>Four summer events, the hail, the Long Walk, the nets on the bank and the storm tower, now also come where summer never ends, such as the jungle.</li>
+          <li>A partner from outside who is asked to join the colony may now say no and go home, and a colonist who keeps the lambing watch alone now learns from it.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.378.0</version>
         <date>2 December 2026</date>
         <title>Content round 11, reviewed</title>
