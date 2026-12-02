@@ -1034,7 +1034,7 @@ most sense." So, in this order, three builds at a time:
   integrations with the player's other mods (RIN), a review of the colony's voice and memory (RVO), a review of the interface, the Almanac and the
   advisor (RUI), a review of the practical helpers: building, fields, hauling, gear, animals (RQL),
   content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO),
-  a review of the storyteller layer and its pace (RST). Each is merged and released on its own.
+  a review of the storyteller layer and its pace (RST), a review of content rounds 8 to 10 (RR8). Each is merged and released on its own.
 - **Done (2 December 2026, 0.365.0; round 10): a review of the colonies, scenarios, places and the post**, in a
   worktree, merged; `docs/review-colonies-places.md`. Fixed: the hand-over's "taken along by those who go" was saved
   and never read (now offered when those who go form their own caravan, named in the letter, pre-chosen in the game's
