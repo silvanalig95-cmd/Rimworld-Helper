@@ -1128,6 +1128,8 @@ namespace ColonyCouncil
                 actors.Add(new HistoryActor(Refs.Of(f), r.people == f ? HistoryRole.Did : HistoryRole.With));
             // The contest's kind as its key: a champion's own name says what they won (Diplomacy/Renown.cs).
             Diplomacy.Write(DiplomacyMath.Contest, actors, Diplomacy.Colony(map), FeastWords.Result(r), false, r.kind.ToString());
+            // Quiet Wonders' sparkles round the winner where it is on (Diplomacy/QWDiplomacy.cs).
+            QWDiplomacy.Won(r.winner, false);
             // apart: the contest's end told in a message; the winner's cheer is said on the map.
             Tell.Message(NewsKind.World, Importance.Notable, map, FeastWords.Result(r), r.winner != null && r.winner.Spawned ? new LookTargets(r.winner) : LookTargets.Invalid,
                 r.ours ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent);
@@ -1256,6 +1258,8 @@ namespace ColonyCouncil
                 if (r.winner != null && r.winner.Spawned)
                     // together: said aloud at the feast, by the winner standing with the others.
                     Outsiders.Say(r.winner, "feastwinner", null);
+            // Quiet Wonders' sparkles round the champion where it is on (Diplomacy/QWDiplomacy.cs).
+            QWDiplomacy.Won(champ, true);
             bool guest = p.GuestOf(champ) != null;
             string text = FeastWords.T(guest ? "CC_Feast_Champion_Guest" : "CC_Feast_Champion_Ours", champ.Named("CHAMPION"), FeastWords.Name(map).Named("FEAST"),
                 (guest ? FeastWords.People(champ.Faction) : "").Named("PEOPLE"));
@@ -1309,6 +1313,8 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("feasts: the prize handed over", e);
             }
+            // Quiet Wonders' glint where the prize changes hands, where it is on (Diplomacy/QWDiplomacy.cs).
+            QWDiplomacy.PrizeHanded(carrier, champ);
             // together: handed over face to face.
             Outsiders.Say(carrier, "feastprize", champ);
             Outsiders.Say(champ, "feastprizethanks", carrier);

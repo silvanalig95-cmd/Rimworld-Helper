@@ -323,10 +323,11 @@ namespace ColonyCouncil
             var head = FavourCalls.HeadOf(f, home);
             var form = PactWords.PactForm(home, f);
             string who = head != null ? NotableBook.Called(head) : PactWords.People(f);
+            // An offer with no enemy in common (a new head's talk of a trade pact: World/Region/NewHeads.cs) names none.
             string text = renew != null
                 ? PactWords.T("CC_Pact_Renew", who.Named("WHO"), PactWords.People(f).Named("PEOPLE"), form.word.Named("WORD"), form.rite.Named("RITE"), PactWords.Kind(k).Named("KIND"))
-                : PactWords.T("CC_Pact_Offer", who.Named("WHO"), PactWords.People(f).Named("PEOPLE"), form.word.Named("WORD"), form.rite.Named("RITE"), PactWords.Kind(k).Named("KIND"),
-                    PactWords.People(enemy).Named("ENEMY"));
+                : PactWords.T(enemy != null ? "CC_Pact_Offer" : "CC_Pact_Offer_NoEnemy", who.Named("WHO"), PactWords.People(f).Named("PEOPLE"), form.word.Named("WORD"),
+                    form.rite.Named("RITE"), PactWords.Kind(k).Named("KIND"), PactWords.People(enemy).Named("ENEMY"));
             text += "\n\n" + PactWords.P("CC_Pact_What_" + k, PactWords.People(f).Named("PEOPLE"));
             // A hostage given for the year goes home with it (Hostages.EndOf), renewed or not; the renewal may ask for a new one.
             if (renew != null && k == PactKind.Defence && Hostages.For(renew).Count > 0) text += "\n\n" + PactWords.P("CC_Pact_Renew_Hostage", PactWords.People(f).Named("PEOPLE"));
@@ -611,6 +612,8 @@ namespace ColonyCouncil
                 return false;
             }
             band.called = called;
+            // Their band raises the road's dust as it walks in, Quiet Wonders' where it is on (Touches/VisualTouches.cs), else the game's.
+            VisualTouches.BandArrives(home, pawns);
             Write(f, home, enemy, hist);
             Tell.Letter(NewsKind.World, Importance.Important, home, PactWords.P(keys + "_Label", PactWords.People(f).Named("PEOPLE")),
                 PactWords.T(keys, PactWords.People(f).Named("PEOPLE"), PactWords.People(enemy).Named("ENEMY"), pawns.Count.Named("COUNT"), form.word.Named("WORD")),

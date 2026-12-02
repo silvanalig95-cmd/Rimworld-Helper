@@ -225,7 +225,9 @@ namespace ColonyCouncil
                     lit = fire != null;
                     if (!lit) return;
                     if (pawn.carryTracker?.CarriedThing != null) pawn.carryTracker.DestroyCarriedThing();
-                    FleckMaker.ThrowSmoke(job.GetTarget(TargetIndex.A).Cell.ToVector3Shifted(), pawn.Map, 2.5f);
+                    // Quiet Wonders' smoke and embers going up from it where it is on (Diplomacy/QWDiplomacy.cs), else the game's smoke.
+                    var at = job.GetTarget(TargetIndex.A).Cell;
+                    if (QWDiplomacy.SignalFire(pawn.Map, at) == 0) FleckMaker.ThrowSmoke(at.ToVector3Shifted(), pawn.Map, 2.5f);
                     Outsiders.Say(pawn, "signalfire", null);
                     PactCalls.FireLit(pawn.Map, pawn);
                 }

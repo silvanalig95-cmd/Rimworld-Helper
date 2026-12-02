@@ -158,6 +158,7 @@
   <!-- Their offer of a pact, or to renew one -->
   <CC_Pact_Offer_Label>A pact offered: {PEOPLE}</CC_Pact_Offer_Label>
   <CC_Pact_Offer>{WHO} writes for {PEOPLE}: with {ENEMY} at war with both, they offer the colony {KIND} for a year, {RITE} as their ways ask.</CC_Pact_Offer>
+  <CC_Pact_Offer_NoEnemy>{WHO} writes for {PEOPLE}: they offer the colony {KIND} for a year, {RITE} as their ways ask.</CC_Pact_Offer_NoEnemy>
   <CC_Pact_Offer_2>{PEOPLE} want {KIND} with the colony. {WHO} puts it plainly: {ENEMY} are enemies of both, and two can hold them off better than one.</CC_Pact_Offer_2>
   <CC_Pact_Renew_Label>The pact with {PEOPLE}</CC_Pact_Renew_Label>
   <CC_Pact_Renew>The year of {KIND} with {PEOPLE} is over. {WHO} writes that they would keep it another year, {RITE} as before.</CC_Pact_Renew>

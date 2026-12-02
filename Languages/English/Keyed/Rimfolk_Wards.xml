@@ -161,6 +161,8 @@
   <CC_Ward_Note_Ours>{PAWN} of the colony is living among them, and wrote home well of them</CC_Ward_Note_Ours>
   <CC_Ward_Homeward_Label>{PAWN} homeward</CC_Ward_Homeward_Label>
   <CC_Ward_Homeward>{PAWN}'s year at {TOWN} is over. {PEOPLE} gave them food for the road, and they have set out for home.</CC_Ward_Homeward>
+  <CC_Ward_Homeward_TownGone>{TOWN} is gone, so {PAWN}'s time there ends early. {PAWN} went on with {PEOPLE} to {FROM} and has set out for home from there.</CC_Ward_Homeward_TownGone>
+  <CC_Ward_Homeward_TownGoneHome>{TOWN} is gone, so {PAWN}'s time there ends early. {PEOPLE} have no other town to go to, and {PAWN} has come straight home.</CC_Ward_Homeward_TownGoneHome>
   <CC_Ward_Back_Label>Home again: {PAWN}</CC_Ward_Back_Label>
   <CC_Ward_Back>{PAWN} is home from a year among {PEOPLE} at {TOWN}.</CC_Ward_Back>
   <CC_Ward_Back_Page>{PAWN} is home from a year as a page at {TOWN}. {PEOPLE} think the better of the colony for it.</CC_Ward_Back_Page>

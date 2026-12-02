@@ -224,7 +224,8 @@ namespace ColonyCouncil
                     return;
                 }
                 ticksLeftThisToil = FeastMath.StumbleTicks(Rand.Value);
-                FleckMaker.ThrowDustPuff(pawn.Position, pawn.Map, 1f);
+                // Quiet Wonders' dust where it is on (Diplomacy/QWDiplomacy.cs), else the game's puff.
+                if (!QWDiplomacy.Stumble(pawn)) FleckMaker.ThrowDustPuff(pawn.Position, pawn.Map, 1f);
             };
             down.defaultDuration = 120;
             yield return down;
@@ -316,7 +317,8 @@ namespace ColonyCouncil
                 var at = hit ? target.Position : target.Position + GenAdj.AdjacentCells[Rand.Range(0, 8)];
                 if (at.InBounds(map))
                 {
-                    FleckMaker.ThrowDustPuff(at, map, hit ? 0.6f : 0.9f);
+                    // Quiet Wonders' dust where it is on (Diplomacy/QWDiplomacy.cs), else the game's puff.
+                    if (!QWDiplomacy.ShotLands(map, at, hit)) FleckMaker.ThrowDustPuff(at, map, hit ? 0.6f : 0.9f);
                     if (hit) FleckMaker.Static(at, map, FleckDefOf.ShotHit_Dirt);
                 }
                 pawn.skills?.Learn(SkillDefOf.Shooting, 20f);

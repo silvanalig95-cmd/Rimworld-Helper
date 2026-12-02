@@ -120,5 +120,23 @@ namespace ColonyCouncil
         public static bool Deals(Faction f) => FactionMemory.Remembers(f) && !f.defeated;
 
         public static bool Hostile(Faction f) => f != null && f.HostileTo(Faction.OfPlayer);
+
+        /// <summary>
+        /// One of the colony's people stays at this town now (its envoy for the season, its youth or hostage): the colony's
+        /// business there, so the town is not given up meanwhile (SituationWorker_Abandoned.Safe, World/Region/RiseFall.cs),
+        /// as with a caravan of the colony's on its way there.
+        /// </summary>
+        public static bool StaysAt(int town)
+        {
+            try
+            {
+                return EnvoysAbroad.StaysAt(town) || WardsAbroad.StaysAt(town);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("diplomacy: the colony's people at a town", e);
+                return false;
+            }
+        }
     }
 }

@@ -256,7 +256,11 @@ namespace ColonyCouncil
                     if (now < s.due || MapFacts.ThreatOn(map)) return;
                     if (now - s.due > EnvoyMath.StayDays * EnvoyMath.DayTicks)
                     {
+                        // Kept away a whole season by danger at the gate: they won't come, and the colony hears so.
                         Clear(h, s);
+                        // apart: the stay agreed won't come; told in a message.
+                        Tell.Message(NewsKind.World, Importance.Notable, map, RansomWords.P("CC_Envoy_Msg_NotComing", RansomWords.People(f).Named("PEOPLE")), LookTargets.Invalid,
+                            MessageTypeDefOf.NeutralEvent);
                         return;
                     }
                     Arrive(h, s, map);

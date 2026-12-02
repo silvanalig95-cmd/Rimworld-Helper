@@ -291,6 +291,8 @@
   <CC_Envoy_Homeward_Label>{PAWN} is coming home</CC_Envoy_Homeward_Label>
   <CC_Envoy_Homeward>{PAWN}'s season at {TOWN} is over, and {PAWN} has set out for home with food for the road from their hosts.</CC_Envoy_Homeward>
   <CC_Envoy_Homeward_2>{PEOPLE} have seen {PAWN} off from {TOWN} with food for the road, and {PAWN} is on the way home.</CC_Envoy_Homeward_2>
+  <CC_Envoy_Homeward_TownGone>{TOWN} is gone, so {PAWN}'s season there ends early. {PAWN} went on with {PEOPLE} to {FROM} and has set out for home from there.</CC_Envoy_Homeward_TownGone>
+  <CC_Envoy_Homeward_TownGoneHome>{TOWN} is gone, so {PAWN}'s season there ends early. {PEOPLE} have no other town to go to, and {PAWN} has come straight home.</CC_Envoy_Homeward_TownGoneHome>
   <CC_Envoy_Homeward_Gift>{PAWN} carries a parting gift from their head: {GIFT}.</CC_Envoy_Homeward_Gift>
   <CC_Envoy_Hist_Back>{PAWN} came home from a season at {TOWN} as the colony's envoy ({WORD}).</CC_Envoy_Hist_Back>
   <CC_Envoy_Msg_Back>{PAWN} is home from {TOWN}, and the season there has made {PAWN} better with people.</CC_Envoy_Msg_Back>
