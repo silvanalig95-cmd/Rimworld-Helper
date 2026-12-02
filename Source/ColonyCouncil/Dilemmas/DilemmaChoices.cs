@@ -383,13 +383,16 @@ namespace ColonyCouncil
                         : "CC_Needs_Skill".Translate(skill.LabelCap, minLevel).Resolve();
                 return "CC_Needs_Someone".Translate().Resolve();
             }
-            if (!what.NullOrEmpty() && Have(ctx) < Mathf.Max(1, count))
+            // What an answer given already promised, and an errand or a courier has yet to take, counts as gone (PlayCarry.Promised).
+            int need = Mathf.Max(1, count), promised = 0;
+            string why = what.NullOrEmpty() ? null : PlayCarry.Why(ctx.map, what, null, Have(ctx), need, out promised);
+            if (why != null)
             {
                 string label = what == "silver" ? ThingDefOf.Silver.label
                     : what == "rawfood" ? "CC_Dilemma_RawFood".Translate().Resolve()
                     : what == "medicine" ? "CC_Dilemma_Medicine".Translate().Resolve()
                     : DefDatabase<ThingDef>.GetNamedSilentFail(what)?.label ?? what;
-                return "CC_Dilemma_NotEnough".Translate(Mathf.Max(1, count), label).Resolve();
+                return why.Translate(need, label, promised).Resolve();
             }
             return null;
         }

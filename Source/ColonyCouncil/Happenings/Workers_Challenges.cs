@@ -379,7 +379,7 @@ namespace ColonyCouncil
             ctx.stranger = Sellers(ctx.map).RandomElementWithFallback();
             if (ctx.stranger == null) return false;
             ctx.faction = ctx.stranger.Faction;
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).FirstOrDefault();
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp).OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).FirstOrDefault();
             if (ctx.a == null) return false;
             float wealth = Mathf.Clamp(ctx.map.wealthWatcher.WealthTotal / 50000f, 0.6f, 2.5f);
             ctx.count = Mathf.RoundToInt(ext.amount.RandomInRange * wealth / 10f) * 10;

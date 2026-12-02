@@ -400,7 +400,10 @@ namespace ColonyCouncil
         {
             var map = ctx?.map ?? HappeningTracker.HomeMap();
             int need = Need(ctx);
-            return PlayCarry.Have(map, what, Def(ctx)) < need ? "CC_Dilemma_NotEnough".Translate(need, PlayCarry.Label(what, Def(ctx))).ToString() : null;
+            var def = Def(ctx);
+            // What an answer given already promised, and an errand or a courier has yet to take, counts as gone (PlayCarry.Promised).
+            string why = PlayCarry.Why(map, what, def, PlayCarry.Have(map, what, def), need, out int promised);
+            return why?.Translate(need, PlayCarry.Label(what, def), promised).ToString();
         }
 
         public override void Apply(DilemmaContext ctx)

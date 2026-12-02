@@ -287,7 +287,10 @@ namespace ColonyCouncil
                             new LookTargets(new[] { c, h }), MessageTypeDefOf.NeutralEvent);
                     }
             }
-            // Family in the cells: the council is asked about them when it can be (a question already waiting holds it back).
+            // Family in the cells: the council is asked about them when it can be (a question already waiting holds it back),
+            // once the fight is over: a raider taken in the middle of it is looked at the first hour after, not marked as
+            // looked at while the question waits out the fight (the review of casting).
+            if (MapFacts.ThreatOn(map)) return;
             foreach (var x in map.mapPawns.PrisonersOfColonySpawned)
             {
                 if (!asked.Add(x.thingIDNumber)) continue;

@@ -206,7 +206,7 @@ namespace ColonyCouncil
             var council = OfficeTracker.For(map);
             if (council == null) return false;
             int now = Find.TickManager.TicksGame;
-            var home = MapFacts.ResidentsOf(map);
+            var home = MapFacts.PeopleOf(map);
             if (home.Count < def.minColonists) return false;
             foreach (var office in OfficeTracker.Offices.InRandomOrder())
                 for (int seat = 0; seat < office.Seats; seat++)

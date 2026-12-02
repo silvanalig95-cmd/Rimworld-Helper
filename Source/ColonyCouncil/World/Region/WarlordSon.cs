@@ -198,7 +198,7 @@ namespace ColonyCouncil
             if (son.Faction != banner) son.SetFaction(banner);
             ctx.stranger = son;
             if (parent != null && son.relations != null && son.relations.DirectRelationExists(PawnRelationDefOf.Parent, parent)) s.flags.Add("kin");
-            ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = IncidentWorker_Happening.OneToName(map);
             if (!def.names.NullOrEmpty()) ctx.name = Pick(def.names, s);
             return CastBranch(s, map, f);
         }

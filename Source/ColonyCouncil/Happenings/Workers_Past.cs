@@ -321,7 +321,7 @@ namespace ColonyCouncil
             ctx.stranger = x;
             ctx.xWaiting = true;
             ctx.variant = d.quit ? 1 : 0;
-            var colonists = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).ToList();
+            var colonists = Colonists(ctx.map).Where(GrownAndUp).ToList();
             // Whoever was closest to them hears first.
             ctx.a = colonists.OrderByDescending(p => p.relations?.OpinionOf(x) ?? 0).FirstOrDefault();
             if (ctx.a == null) return false;

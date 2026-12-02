@@ -337,8 +337,11 @@ namespace ColonyCouncil
         public static List<Pawn> ResidentsOf(Map map) => map == null ? new List<Pawn>() : new List<Pawn>(Of(map).ResidentsNow());
 
         /// <summary>
-        /// <see cref="ResidentsOf"/> with an inner life (People.HasInnerLife): the colonists Rimfolk's events are about
-        /// (IncidentWorker_Happening.Colonists). A copy, in the game's order.
+        /// <see cref="ResidentsOf"/> with an inner life (People.HasInnerLife), less anyone walking to the map's edge to set
+        /// out (People.SettingOut): the colonists Rimfolk's events and the council's questions are about
+        /// (IncidentWorker_Happening.Colonists, DilemmaWorker.TryCast, DilemmaContext.Colonists). Raised undead and ghouls
+        /// were cast in the council's questions, which read <see cref="ResidentsOf"/> (the review of casting,
+        /// docs/review-casting.md). A copy, in the game's order.
         /// </summary>
         public static List<Pawn> PeopleOf(Map map) => map == null ? new List<Pawn>() : new List<Pawn>(Of(map).PeopleNow());
 
@@ -379,7 +382,7 @@ namespace ColonyCouncil
             var from = ResidentsNow();
             people.Clear();
             for (int i = 0; i < from.Count; i++)
-                if (People.HasInnerLife(from[i]))
+                if (People.HasInnerLife(from[i]) && !People.SettingOut(from[i]))
                     people.Add(from[i]);
             peopleAt = now;
             peopleFrame = frame;

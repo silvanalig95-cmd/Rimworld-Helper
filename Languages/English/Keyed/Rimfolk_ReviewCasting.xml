@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    The review of casting and timing (docs/review-casting.md): an answer that takes goods from the stores is greyed out when
+    what the stores hold is already promised to an answer given within the last hours, whose errand or courier has yet to
+    take it (PlayCarry.Promised, PlayOut/PlayCarry.cs). {0} what the answer needs, {1} the goods, {2} how many are promised.
+  -->
+  <CC_RC_Promised>Needs {0} {1}: {2} of those in the stores are promised already, still to be carried out or collected</CC_RC_Promised>
+
+</LanguageData>

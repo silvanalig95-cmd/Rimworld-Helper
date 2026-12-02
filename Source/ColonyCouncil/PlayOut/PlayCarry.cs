@@ -193,6 +193,60 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// The one word goods are counted by, for what answers promised: a kind ("rawfood", "medicine", "meals", "coat"...) as
+        /// it is, else the thing's defName (silver, wood, a named thing, the event's own thing). Null for several kinds at
+        /// once or nothing at all.
+        /// </summary>
+        public static string KeyOf(string what, ThingDef def)
+        {
+            if (Parts(what) != null) return null;
+            var d = DefOf(what, def);
+            if (d != null) return d.defName;
+            return what.NullOrEmpty() ? null : what;
+        }
+
+        /// <summary>
+        /// What answers given already have promised of these goods and not yet taken from the stores: an errand still to carry
+        /// them out (less what is in the carrier's hands, off the shelves already), and a courier still to come for them or to
+        /// fetch the rest. Two answers given within hours of each other promised the same silver, since an errand or a courier
+        /// takes it hours later (the review of casting and timing, docs/review-casting.md).
+        /// </summary>
+        public static int Promised(Map map, string what, ThingDef def)
+        {
+            string key = KeyOf(what, def);
+            if (map == null || key == null) return 0;
+            int n = 0;
+            var plays = PlayOutTracker.Instance?.plays;
+            if (plays != null)
+                foreach (var p in plays)
+                {
+                    if (p == null || p.kind != PlayKind.Carry || p.state == PlayState.Done || p.map != map || KeyOf(p.what, p.thing) != key) continue;
+                    var h = p.hands?.FirstOrDefault();
+                    var held = p.state == PlayState.Running && h != null && !h.left && PlayGroups.OnIt(p, h.pawn) ? h.pawn.carryTracker?.CarriedThing : null;
+                    n += ReviewCastingMath.Owed(p.amount, p.tally, held != null && !(held is Pawn) ? held.stackCount : 0);
+                }
+            var trips = CourierTracker.Instance?.trips;
+            if (trips != null)
+                foreach (var t in trips)
+                {
+                    if (t == null || t.settled || !t.Takes || t.map != map || CourierStock.Particular(t) || KeyOf(t.what, t.def) != key) continue;
+                    n += t.LeftToTake;
+                }
+            return n;
+        }
+
+        /// <summary>
+        /// Why an answer that takes <paramref name="need"/> of these from the stores, which hold <paramref name="have"/>, can't
+        /// be given now, as the key of its words ({0} the need, {1} the goods, {2} what is promised), or null when it can: the
+        /// stores hold too few, or what they hold is promised to an answer given already (ReviewCastingMath.Why).
+        /// </summary>
+        public static string Why(Map map, string what, ThingDef def, int have, int need, out int promised)
+        {
+            promised = have >= need ? Promised(map, what, def) : 0;
+            return ReviewCastingMath.Why(have, promised, need);
+        }
+
+        /// <summary>
         /// Takes so many from the stores (as many as there are, if fewer). How many were taken. Never what someone else is
         /// about to use (an ingredient a cook has claimed, the medicine a doctor is fetching, a stack being hauled);
         /// <paramref name="carrier"/>'s own claim (the rest of the stack they took their load from) doesn't count.

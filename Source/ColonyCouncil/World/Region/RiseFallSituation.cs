@@ -58,7 +58,7 @@ namespace ColonyCouncil
             if (next == null) s.flags.Add("nowhere");
             s.SetNum("town", town.ID);
             s.flags.Add(Cause(town.Faction));
-            s.ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            s.ctx.a = IncidentWorker_Happening.OneToName(map);
             if (!def.names.NullOrEmpty()) s.ctx.name = Pick(def.names, s);
             return true;
         }

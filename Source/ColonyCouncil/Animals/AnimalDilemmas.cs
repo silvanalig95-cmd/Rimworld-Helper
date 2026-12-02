@@ -99,7 +99,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!ModsConfig.IdeologyActive || !CanHappenNow(map)) return false;
-            var pawns = MapFacts.ResidentsOf(map);
+            var pawns = MapFacts.PeopleOf(map);
             if (pawns.Count < def.minColonists) return false;
             var objectors = pawns.Where(p => Beliefs.Forbids(p, Belief.NoPets) && (def.roleB == null || def.roleB.Allows(p, null))).ToList();
             if (objectors.Count == 0) return false;

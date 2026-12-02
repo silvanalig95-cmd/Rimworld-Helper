@@ -146,7 +146,7 @@ namespace ColonyCouncil
             var census = Faiths.Census();
             if (census.Count < 2) return false;
             var faith = census[0].ideo;
-            var pawns = MapFacts.ResidentsOf(map);
+            var pawns = MapFacts.PeopleOf(map);
             if (pawns.Count < def.minColonists) return false;
             var quarrel = FaithClash.Quarrel(map, faith);
             var a = pawns.Where(p => Faiths.Of(p) == faith && def.roleA.Allows(p, null))

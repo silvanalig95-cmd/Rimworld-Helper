@@ -129,7 +129,7 @@ namespace ColonyCouncil
             ctx.faction = holy.ctx.faction;
             s.At(NearestTown(ctx.faction, map), ctx.faction.Name);
             s.Set("holyYear");
-            ctx.a = IncidentWorker_Happening.Colonists(map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = IncidentWorker_Happening.OneToName(map);
             if (!def.names.NullOrEmpty()) ctx.name = Pick(def.names, s);
             return true;
         }

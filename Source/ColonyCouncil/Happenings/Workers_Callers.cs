@@ -85,7 +85,7 @@ namespace ColonyCouncil
             ctx.tale = inner.TryGetComp<CompArt>()?.Title ?? inner.LabelNoCount;
             ctx.count = CallerMath.SalePrice(inner.MarketValue);
             var maker = MakerOf(piece, ctx.map);
-            ctx.a = maker != null && !maker.Downed ? maker : Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = maker != null && !maker.Downed ? maker : Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             ctx.b = DilemmaEffect_ArtCommission.Sculptor(ctx.map);
             ctx.note = maker == ctx.a && maker != null ? "maker" : null;
             return ctx.a != null;
@@ -139,7 +139,7 @@ namespace ColonyCouncil
             ctx.count = CallerMath.CommissionPrice(c.made.MarketValue);
             var maker = c.maker;
             ctx.a = maker != null && !maker.Dead && maker.IsColonist && maker.Spawned && maker.Map == ctx.map ? maker
-                : Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+                : Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             ctx.note = maker == ctx.a ? "maker" : null;
             return ctx.a != null;
         }
@@ -424,7 +424,7 @@ namespace ColonyCouncil
             ctx.place = MarriageSpot(ctx.map);
             ctx.count = CallerMath.FeastFood(Colonists(ctx.map).Count + list.Count);
             ctx.variant = Mathf.RoundToInt(ctx.count * 0.8f);
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).FirstOrDefault();
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp).OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).FirstOrDefault();
             return ctx.a != null;
         }
 
@@ -557,7 +557,7 @@ namespace ColonyCouncil
             }
             ctx.variant = dead.Count;
             ctx.count = CallerMath.GraveFee(Mathf.Min(dead.Count, CallerMath.MaxGraves));
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp).RandomElementWithFallback();
             return ctx.a != null;
         }
 

@@ -168,7 +168,9 @@ namespace ColonyCouncil
 
         protected override bool Extra(DilemmaContext ctx)
         {
-            if (!base.Extra(ctx)) return false;
+            // Up and about too soon: never a baby, who neither carries sacks nor sneaks out to play (the role takes children
+            // too, its [child] opening for them; the review of casting).
+            if (!base.Extra(ctx) || ctx.a.DevelopmentalStage.Baby()) return false;
             var h = HealthTracker.ConvalescenceOf(ctx.a);
             return h != null && h.Severity >= 0.3f;
         }

@@ -87,7 +87,8 @@ namespace ColonyCouncil
                     if (mood < 0.3f) tags.Add("lowmood");
                     else if (mood > 0.7f) tags.Add("highmood");
                     if (p.DevelopmentalStage.Child()) tags.Add("child");
-                    else if (p.ageTracker != null && HumanAge(p) < 20f) tags.Add("teen");
+                    // A teen by years, never a baby (under three and under twenty: a baby read a teen's lines, the review of casting).
+                    else if (p.ageTracker != null && !p.DevelopmentalStage.Baby() && HumanAge(p) < 20f) tags.Add("teen");
                     else if (p.ageTracker != null && HumanAge(p) >= 60f) tags.Add("old");
                     if (p.health?.hediffSet != null && p.health.summaryHealth.SummaryHealthPercent < 0.85f) tags.Add("hurt");
                     if (p.story?.traits != null)

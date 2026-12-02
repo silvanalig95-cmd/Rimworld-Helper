@@ -948,7 +948,7 @@ namespace ColonyCouncil
             var x = m.pawn;
             ctx.stranger = x != null && !x.Dead && !x.Discarded && !x.Spawned && x.Faction == m.faction ? x : null;
             ctx.scenario = true;
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile())
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp)
                 .OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).FirstOrDefault();
             story = m.def == "heist" ? "heist" : "loan";
             return ctx.a != null;

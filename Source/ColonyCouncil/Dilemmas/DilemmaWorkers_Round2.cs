@@ -117,7 +117,7 @@ namespace ColonyCouncil
 
         /// <summary>The colony's oldest grown-up, an elder by preference.</summary>
         public static Pawn Elder(Map map) =>
-            MapFacts.ResidentsOf(map).Where(p => p.RaceProps.Humanlike && !p.DevelopmentalStage.Juvenile() && !p.Downed && !p.InMentalState)
+            MapFacts.PeopleOf(map).Where(p => p.RaceProps.Humanlike && !p.DevelopmentalStage.Juvenile() && !p.Downed && !p.InMentalState)
                 .OrderByDescending(Flavor.HumanAge).FirstOrDefault();
     }
 
@@ -156,7 +156,7 @@ namespace ColonyCouncil
                     continue;
                 }
                 var comp = CouncilGameComponent.Instance;
-                var adults = MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && def.roleA.Allows(p, null)).ToList();
+                var adults = MapFacts.PeopleOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && def.roleA.Allows(p, null)).ToList();
                 var friend = adults.Where(p => p.relations != null && p.relations.OpinionOf(dead) >= Round2EventsMath.FriendOpinion).OrderByDescending(p => p.relations.OpinionOf(dead)).FirstOrDefault();
                 if (friend == null) continue;
                 var keeper = GodLore.Keeper(out _);
@@ -405,7 +405,7 @@ namespace ColonyCouncil
             ctx = null;
             var g = Gods.On && Worship.On ? Gods.ByKey("Smoulder") : null;
             if (g == null || !CanHappenNow(map) || map.mapPawns.FreeColonistsSpawnedCount < def.minColonists) return false;
-            var adults = MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && !p.Downed && !p.InMentalState).ToList();
+            var adults = MapFacts.PeopleOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && !p.Downed && !p.InMentalState).ToList();
             var devout = adults.Where(p => PawnGods.HoldOf(p, g) >= DevoutFrom && !PawnGods.Dreads(p, g)).OrderByDescending(p => PawnGods.HoldOf(p, g)).ToList();
             foreach (var asker in devout)
                 foreach (var a in adults.Where(p => p != asker && def.roleA.Allows(p, null)).InRandomOrder())
@@ -535,7 +535,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!Gods.On || !CanHappenNow(map) || map.mapPawns.FreeColonistsSpawnedCount < def.minColonists) return false;
-            var warden = MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && !p.WorkTypeIsDisabled(WorkTypeDefOf.Warden) && def.roleA.Allows(p, null))
+            var warden = MapFacts.PeopleOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && !p.WorkTypeIsDisabled(WorkTypeDefOf.Warden) && def.roleA.Allows(p, null))
                 .OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).FirstOrDefault();
             if (warden == null) return false;
             foreach (var x in map.mapPawns.PrisonersOfColonySpawned.InRandomOrder())
@@ -712,7 +712,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!Gods.On || !Worship.On || !CanHappenNow(map) || map.mapPawns.FreeColonistsSpawnedCount < def.minColonists) return false;
-            var adults = MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && !p.Downed && !p.InMentalState).ToList();
+            var adults = MapFacts.PeopleOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && !p.Downed && !p.InMentalState).ToList();
             foreach (var a in adults)
             {
                 if (!def.roleA.Allows(a, null)) continue;

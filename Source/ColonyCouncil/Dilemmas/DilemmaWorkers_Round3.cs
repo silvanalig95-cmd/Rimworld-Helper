@@ -30,7 +30,7 @@ namespace ColonyCouncil
 
         /// <summary>The colony's grown-ups at home, up and in their right mind.</summary>
         public static List<Pawn> Grown(Map map) =>
-            MapFacts.ResidentsOf(map).Where(p => p.RaceProps.Humanlike && !p.DevelopmentalStage.Juvenile() && !p.Downed && !p.InMentalState).ToList();
+            MapFacts.PeopleOf(map).Where(p => p.RaceProps.Humanlike && !p.DevelopmentalStage.Juvenile() && !p.Downed && !p.InMentalState).ToList();
 
         public static int Opinion(Pawn of, Pawn about) => of?.relations == null || about == null || of == about ? 0 : of.relations.OpinionOf(about);
 

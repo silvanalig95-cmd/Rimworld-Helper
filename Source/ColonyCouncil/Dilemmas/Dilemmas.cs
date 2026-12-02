@@ -234,6 +234,9 @@ namespace ColonyCouncil
             if (tie != TieKind.None && (a == null || !ColonyCouncilMod.Settings.socialWeb || (CouncilGameComponent.Instance?.social.Strength(p, a, tie) ?? 0f) < minTie)) return false;
             if (notTie != TieKind.None && a != null && (CouncilGameComponent.Instance?.social.Strength(p, a, notTie) ?? 0f) >= 20f) return false;
             if (p == null || p == a || !p.Spawned || p.Downed || p.InMentalState || MapFacts.QuestLodger(p)) return false;
+            // A person, not a raised undead or a ghoul, and not one walking out to set off: whatever list the question's worker
+            // casts from (the coming of age's teacher, a secret's other, the seat's halfway mark read the free colonists).
+            if (!People.HasInnerLife(p) || People.SettingOut(p)) return false;
             var traits = p.story?.traits;
             if (child) { if (!p.DevelopmentalStage.Child()) return false; }
             else if (adult && p.DevelopmentalStage.Juvenile()) return false;
@@ -354,7 +357,12 @@ namespace ColonyCouncil
             args.Add(Family.Relation(a, stranger).Named("RELATION"));
         }
 
-        public IEnumerable<Pawn> Colonists => map == null ? Enumerable.Empty<Pawn>() : map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger());
+        /// <summary>
+        /// The colony's people at home: those with an inner life, never a quest lodger, a raised undead or a ghoul, nor one
+        /// walking out to set off (MapFacts.PeopleOf, shared for the moment). Who "everyone", "the others" and an answer's
+        /// helper are drawn from.
+        /// </summary>
+        public IEnumerable<Pawn> Colonists => map == null ? Enumerable.Empty<Pawn>() : MapFacts.PeopleOf(map);
 
         public virtual void ExposeData()
         {
@@ -413,7 +421,8 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
-            var pawns = MapFacts.ResidentsOf(map);
+            // The colony's people with an inner life (MapFacts.PeopleOf): a raised undead or a ghoul is no one to ask about.
+            var pawns = MapFacts.PeopleOf(map);
             if (pawns.Count < def.minColonists) return false;
             var aOptions = pawns.Where(p => def.roleA.Allows(p, null)).ToList();
             if (def.roleA.bestAt != null) aOptions = aOptions.OrderByDescending(p => p.skills?.GetSkill(def.roleA.bestAt)?.Level ?? 0).Take(1).ToList();
@@ -1011,8 +1020,16 @@ namespace ColonyCouncil
             return def == null ? 0 : ctx.map.resourceCounter.GetCount(def);
         }
 
-        public override string Unavailable(DilemmaContext ctx) =>
-            Have(ctx) < Need(ctx) ? "CC_Dilemma_NotEnough".Translate(Need(ctx), Label(ctx)).ToString() : null;
+        /// <summary>
+        /// Greyed out without enough in the stores; what an answer given already promised, and an errand or a courier has yet
+        /// to take, counts as gone (PlayCarry.Promised).
+        /// </summary>
+        public override string Unavailable(DilemmaContext ctx)
+        {
+            int need = Need(ctx);
+            string why = PlayCarry.Why(ctx.map, what, what.NullOrEmpty() ? ctx.thing : null, Have(ctx), need, out int promised);
+            return why?.Translate(need, Label(ctx), promised).ToString();
+        }
 
         public override bool ChanceEach => false;
 
@@ -1333,7 +1350,8 @@ namespace ColonyCouncil
         /// <summary>Roughly every few days; sooner when everyone of the colony is in a good mood, because that's when things get comfortable.</summary>
         private int Interval()
         {
-            var pawns = PawnsFinder.AllMaps_FreeColonistsSpawned.Where(p => p.needs?.mood != null && Ours(p)).ToList();
+            // Those with an inner life: a raised undead's mood is pinned at full and would bring the questions sooner.
+            var pawns = PawnsFinder.AllMaps_FreeColonistsSpawned.Where(p => p.needs?.mood != null && People.HasInnerLife(p) && Ours(p)).ToList();
             float mood = pawns.Count > 0 ? pawns.Average(p => p.needs.mood.CurLevelPercentage) : 0.5f;
             float factor = Mathf.Clamp(1.6f - mood, 0.6f, 1.3f);
             return Mathf.RoundToInt(S.daysBetweenDilemmas * factor * Rand.Range(0.7f, 1.3f) * GenDate.TicksPerDay);
@@ -1349,8 +1367,9 @@ namespace ColonyCouncil
             int now = Find.TickManager.TicksGame;
             // A question its moment brings (a custom's day, the herd's count, a child come of age, the land's sickness) waits
             // out a fight at the home as the schedule's do; its caller asks again the next hour it can. Only one the player's
-            // own act brings comes at once (DilemmaWorker.ComesInAFight).
-            bool fight = force && MapFacts.ThreatOn(map);
+            // own act brings comes at once (DilemmaWorker.ComesInAFight). Whoever asks: the kin in the cells, the help sent
+            // home and a camp's trouble ask without force, and came in the middle of a raid (the review of casting).
+            bool fight = MapFacts.ThreatOn(map);
             // One seasonal custom a season (the colony's pace, PlayOut/Stage.cs): none in a season that holds a custom's day on
             // the calendar, and a custom on the calendar with a date comes on its day, not as one of the council's questions;
             // a tradition still comes round when its time does.

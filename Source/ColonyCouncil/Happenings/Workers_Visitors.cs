@@ -195,7 +195,7 @@ namespace ColonyCouncil
             int n = ext.count.RandomInRange;
             MakeGroup(ctx, ext, n, ext.ages);
             ctx.count = 20 * n;
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementByWeightWithFallback(p => p.story?.traits?.HasTrait(TraitDefOf.Kind) == true ? 3f : 1f);
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp).RandomElementByWeightWithFallback(p => p.story?.traits?.HasTrait(TraitDefOf.Kind) == true ? 3f : 1f);
             return ctx.a != null;
         }
 
@@ -228,7 +228,7 @@ namespace ColonyCouncil
             MakeGroup(ctx, ext, 1, ext.ages);
             var r = ctx.stranger.skills?.GetSkill(SkillDefOf.Intellectual);
             if (r != null && !r.TotallyDisabled && r.Level < 10) r.Level = Rand.RangeInclusive(10, 17);
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile())
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp)
                 .OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0).FirstOrDefault();
             return ctx.a != null;
         }
@@ -276,7 +276,7 @@ namespace ColonyCouncil
                 return false;
             }
             ctx.stranger = x;
-            ctx.a = Colonists(ctx.map).Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementByWeightWithFallback(p => p.story?.traits?.HasTrait(TraitDefOf.Kind) == true ? 3f : 1f);
+            ctx.a = Colonists(ctx.map).Where(GrownAndUp).RandomElementByWeightWithFallback(p => p.story?.traits?.HasTrait(TraitDefOf.Kind) == true ? 3f : 1f);
             return ctx.a != null;
         }
 

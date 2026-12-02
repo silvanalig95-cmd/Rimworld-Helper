@@ -478,5 +478,6 @@
     <Compile Include="../../Source/ColonyCouncil/Happenings/Round14Math.cs" Link="Round14Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/Happenings/ReviewRound14Math.cs" Link="ReviewRound14Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/PlayOut/ReviewAnswerEffectsMath.cs" Link="ReviewAnswerEffectsMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Dilemmas/ReviewCastingMath.cs" Link="ReviewCastingMath.cs" />
   </ItemGroup>
 </Project>

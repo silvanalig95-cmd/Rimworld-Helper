@@ -306,7 +306,7 @@ namespace ColonyCouncil
             if (!SeatCalls.On || !CanHappenNow(map)) return false;
             var council = OfficeTracker.For(map);
             if (council == null || council.election != null) return false;
-            var home = MapFacts.ResidentsOf(map);
+            var home = MapFacts.PeopleOf(map);
             if (home.Count < def.minColonists) return false;
             foreach (var office in OfficeTracker.Offices.InRandomOrder())
                 for (int seat = 0; seat < office.Seats; seat++)
