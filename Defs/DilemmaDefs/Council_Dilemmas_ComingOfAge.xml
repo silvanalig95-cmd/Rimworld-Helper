@@ -22,6 +22,8 @@
     <texts>
       <li>{B_nameDef} has already cleared a corner of the workbench. {A_nameDef} came of age this week, and {B_nameDef}, the best crafter the colony has, wants {A_objective} as an apprentice before anyone else can ask.\n\n{A_nameDef} hasn't been asked what {A_pronoun} wants.</li>
       <li>"I've watched {A_objective} take apart every broken thing in this colony for years," {B_nameDef} told the council, now that {A_nameDef} has come of age. "There's a crafter in there."</li>
+      <li>[industrial] {A_nameDef} came of age this week, and {B_nameDef}, who runs the machining table, wants {A_objective} as an apprentice before anyone else asks: oiling the machines first, then holding the work, then making parts of {A_possessive} own.\n\n{A_nameDef} hasn't been asked what {A_pronoun} wants.</li>
+      <li>[spacer] {A_nameDef} is of age now, and {B_nameDef} has already cleared a place at the fabrication bench. There's more to the work than following the schematics, {B_nameDef} says, and {A_nameDef} has the hands for it.\n\nNobody has asked {A_nameDef} yet.</li>
     </texts>
     <options>
       <li>

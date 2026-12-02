@@ -143,6 +143,8 @@
     <texts>
       <li>{FACTION} are in mourning at {PLACE}, and {NAME} has emptied their streets of everything but black. {A_nameDef} asks that the colony show it too: dark colours worn by everyone until the mourning is over, as good neighbours do.\n\nIt costs nothing but a little dye, {A_nameDef} says, and {FACTION} will see it.</li>
       <li>[lowtech] The bells and drums at {PLACE} have gone slow for days. {A_nameDef} says that among neighbours the dead are mourned by everyone, and asks that the colony put on dark colours for {FACTION}'s dead until {NAME} has run its course.\n\nTheir people pass the colony often enough to notice.</li>
+      <li>[industrial] A trader on the comms passed the news along: {FACTION} are mourning {NAME} at {PLACE}, and their people wear nothing but dark colours. {A_nameDef} asks that the colony do the same until the mourning is over, as good neighbours do.\n\nIt costs nothing but a little dye, {A_nameDef} says, and {FACTION} will see it.</li>
+      <li>[spacer] {FACTION} have been mourning {NAME} at {PLACE} for days, and every report from their lands says the same: dark colours on everyone until the mourning is over. {A_nameDef} asks that the colony wear them too, as good neighbours do.\n\nIt costs nothing but a little dye, {A_nameDef} says, and {FACTION} will see it.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>

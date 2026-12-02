@@ -22,6 +22,8 @@
       <li>{B_nameDef} says {A_nameDef} has walked the rows behind {B_objective} since {A_pronoun} was small enough to be lost in the corn, pulling the wrong weeds with great confidence. Now that {A_nameDef} has come of age, {B_nameDef} would like {A_objective} to learn which ones are the right ones.</li>
       <li>"Ask {A_objective} which field wants resting and {A_pronoun}'ll tell you," {B_nameDef} told the council. {A_nameDef} came of age this week, and {B_nameDef} wants {A_objective} in the fields with {B_objective} before the next sowing.</li>
       <li>[lowtech] {B_nameDef} has kept the seed baskets for years and means to hand the knack on to someone. {A_nameDef}, just come of age, is the one {B_pronoun} has in mind.</li>
+      <li>[industrial] {B_nameDef} has had {A_nameDef} along on the rounds of the fields since {A_pronoun} was small, pulling weeds and reading the thermometer by the gate. Now that {A_nameDef} has come of age, {B_nameDef} wants {A_objective} in the fields properly, learning the crops and the sowing dates before the next season.</li>
+      <li>[spacer] {B_nameDef} has watched {A_nameDef} follow the growers about since {A_pronoun} could walk, asking what every packet in the seed store was for. {A_nameDef} came of age this week, and {B_nameDef} wants {A_objective} as an apprentice grower: soil, light, water and timing, learned properly before the next sowing.</li>
     </texts>
     <options>
       <li>
@@ -114,6 +116,8 @@
       <li>{B_nameDef} has taken to leaving the gate to the pens open whenever {A_nameDef} is about, and pretending not to notice who closes it. {A_nameDef} has come of age, and {B_nameDef} thinks {A_pronoun} should stop closing gates and start learning what is behind them.</li>
       <li>The animals follow {A_nameDef} about the yard, {B_nameDef} told the council, and that can't be taught. The rest can. {A_nameDef} came of age this week, and {B_nameDef} wants {A_objective} at the pens.</li>
       <li>[lowtech] {B_nameDef} says the beasts have known {A_nameDef}'s step since {A_pronoun} was a child, and calm at it. Now that {A_nameDef} is grown, {B_nameDef} would teach {A_objective} the rest of the handler's trade.</li>
+      <li>[industrial] The animals follow {A_nameDef} about the yard and settle when {A_pronoun} comes into the barn, {B_nameDef} told the council, and that can't be taught. The rest can: the feeding, the vet's kit, the birthing. {A_nameDef} came of age this week, and {B_nameDef} wants {A_objective} at the pens.</li>
+      <li>[spacer] {B_nameDef} has kept the colony's animals healthy with a good eye, the medical kit and a great deal of patience, and wants to hand all three on. {A_nameDef}, who came of age this week and whom the animals already follow about the yard, is the one {B_pronoun} has in mind.</li>
     </texts>
     <options>
       <li>
@@ -159,6 +163,8 @@
       <li>Half the walls in this colony have {A_nameDef}'s handprints in the mortar, {B_nameDef} says, from the years {A_pronoun} was too small to be any help and helped anyway. {A_nameDef} has come of age, and {B_nameDef} wants {A_objective} on the building crew properly.</li>
       <li>"Someone has to know how the roof stays up when I'm gone," {B_nameDef} told the council, "and {A_nameDef} already asks." {A_nameDef} came of age this week.</li>
       <li>[lowtech] {B_nameDef} raised most of the colony's walls with {B_possessive} own hands, and would teach {A_nameDef}, just come of age, how a wall is laid so it still stands in fifty winters.</li>
+      <li>[industrial] {B_nameDef} wants {A_nameDef}, just come of age, on the building crew properly: mixing concrete, reading a level, wiring a lamp so it doesn't start a fire. "Someone has to know how the roof stays up when I'm gone," {B_nameDef} told the council.</li>
+      <li>[spacer] "Someone has to know how the roof stays up when I'm gone," {B_nameDef} told the council. {A_nameDef} came of age this week and already reads the colony's building plans for fun. {B_nameDef} wants {A_objective} on the construction crew properly, learning the work from the foundations up.</li>
     </texts>
     <options>
       <li>

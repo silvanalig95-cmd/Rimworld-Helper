@@ -219,6 +219,8 @@
       <li>The season has turned to where it was a year ago, when {SEASON} came down on the colony. {A_nameDef} says it was {GOD}, and that a day kept for {GOD} at {PLACE} would be a small price against another like it.</li>
       <li>[lowtech] {A_nameDef} has marked the day on the post by the door: a year since {SEASON} began. {GOD} sent it, {A_pronoun} says, and {GOD} should be asked at {PLACE}, with everyone there, not to send it twice.</li>
       <li>[priest] It falls to the priest to remember such things. {A_nameDef} reminds the council of {SEASON}, which {A_pronoun} took for {GOD}'s, and asks for a day kept against its coming again.</li>
+      <li>[industrial] {A_nameDef} has circled the date on the calendar: a year since {SEASON} came down on the colony. It was {GOD}'s doing, {A_nameDef} holds, and {A_pronoun} asks the council to keep a day against its coming again, with words said at {PLACE} and the colony's people there to hear them.</li>
+      <li>[spacer] The colony's records put it at a year to the day since {SEASON} began. {A_nameDef} holds that it was {GOD}'s doing, whatever the records say about weather, and asks the council to keep a day against it: words said at {PLACE}, with the colony's people there to hear them.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>

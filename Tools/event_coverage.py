@@ -37,8 +37,10 @@ frame's own gates:
 
 Usage: python3 Tools/event_coverage.py [--write] [--check] [--pairs N] [--print subjects|ages|lands|seasons|pairs|never]
   (no flags: the counts; --write writes docs/review-events-council-2.md's measured part between its markers; --check
-  exits 1 when a trigger can never be true, an opening fits no line for an age, or a near-duplicate above the bar is
-  neither retired nor in a cooldown group with its pair; --pairs N lists the N closest pairs)
+  exits 1 when a trigger can never be true, an opening fits no line for an age, a near-duplicate above the bar is
+  neither retired nor in a cooldown group with its pair, or a council question has an opening of its own for some ages
+  but not for all four (AGES_EXEMPT names the few that can never come in the others, and why); --pairs N lists the N
+  closest pairs)
 """
 import glob
 import importlib.util
@@ -178,6 +180,8 @@ def read_pieces():
         rel = os.path.relpath(path, ROOT)
         for d in root:
             dn = text_of(d.find("defName"))
+            if d.tag in ("ColonyCouncil.DilemmaDef", "IncidentDef") and (d.get("Abstract") == "True" or not dn):
+                continue  # an abstract parent (the paths' and the new ages' bases) is no question or event of its own
             if d.tag == "ColonyCouncil.DilemmaDef":
                 p = Piece("question", dn, text_of(d.find("label")), rel, d)
                 p.texts = lis(d, "texts")
@@ -355,6 +359,19 @@ KEPT_APART = {
     frozenset(("Rimfolk_DlmFealty_Swear", "Rimfolk_DlmTruce_Avenger")): "objections to two different acts of the player's, an oath and a truce",
     frozenset(("Council_Evt_KinLetter", "Council_Dilemma_LetterHome")): "a letter from A's kin come in, and A's own word sent to a spouse who thinks A dead",
 }
+
+
+# Council questions with an opening of their own for some ages that can never come in the others, with why. Every other
+# question with an opening of its own for one age has one for each of the four (content round 12, docs/content-round-12-ages.md).
+AGES_EXEMPT = {
+    "Rimfolk_DlmR8_PowerShort": "comes only when the batteries run low, and only an electric colony (industrial or spacer) has batteries",
+}
+
+
+def partial_ages(res):
+    """Council questions with an opening of their own for some ages but not all four (and not exempt), sorted by name."""
+    return sorted((p for p in res["pieces"].values() if p.source == "question" and not p.retired and p.ages_own
+                   and len(p.ages_own) < len(AGES) and p.name not in AGES_EXEMPT), key=lambda p: p.name)
 
 
 def handled(p, q):
@@ -576,6 +593,12 @@ def report(res):
     for p in sorted(noage, key=lambda p: p.name):
         L.append("- %s `%s`: none for %s" % (p.source, p.name, ", ".join(a for a in AGES if a in p.ages_none)))
     L.append("")
+    partial = partial_ages(res)
+    L.append("Council questions with an opening of their own for some ages but not all four: %d (exempt: %s)." % (
+        len(partial), "; ".join("`%s`, %s" % kv for kv in sorted(AGES_EXEMPT.items()))))
+    for p in partial:
+        L.append("- `%s`: none of its own for %s" % (p.name, ", ".join(a for a in AGES if a not in p.ages_own)))
+    L.append("")
     L.append(END)
     return L
 
@@ -603,9 +626,13 @@ def main():
     pairs = near(res)
     unhandled = [(c, p, q) for c, p, q in pairs if not handled(p, q)]
     noage = [p for p in res["pieces"].values() if p.ages_none and not p.retired]
-    print("Near-duplicates: %d (not answered for %d); never true: %d; no opening for an age: %d" % (len(pairs), len(unhandled), len(res["never"]), len(noage)))
+    partial = partial_ages(res)
+    print("Near-duplicates: %d (not answered for %d); never true: %d; no opening for an age: %d; a question with some ages' own openings but not all four: %d"
+          % (len(pairs), len(unhandled), len(res["never"]), len(noage), len(partial)))
     for c, p, q in unhandled:
         print("  not answered for: %.2f %s %s / %s" % (c, p.source, p.name, q.name))
+    for p in partial:
+        print("  not every age: question %s, none of its own for %s" % (p.name, ", ".join(a for a in AGES if a not in p.ages_own)))
     if "--pairs" in args:
         n = int(args[args.index("--pairs") + 1])
         for c, p, q in res["pairs"][:n]:
@@ -627,7 +654,7 @@ def main():
     if "--write" in args:
         write(res)
         print("Wrote", os.path.relpath(OUT, ROOT))
-    if "--check" in args and (unhandled or res["never"] or noage):
+    if "--check" in args and (unhandled or res["never"] or noage or partial):
         sys.exit(1)
 
 

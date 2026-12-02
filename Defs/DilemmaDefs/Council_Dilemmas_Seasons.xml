@@ -208,6 +208,8 @@
     <texts>
       <li>It started as a joke at dinner, the idea that the new year needs a name, and now the colony is arguing about it. {A_nameDef} has proposed "the year of {A_nameDef}," loudly and often, and has already started dating things that way.</li>
       <li>Chalked on the wall by the door, as of this morning:\n\nThe year of {A_nameDef}: one vote, in {A_nameDef}'s handwriting.\nThe year of our dead: several.\nThe year of the muffalo: more than anyone expected.\n\nThe council has been asked to settle it.</li>
+      <li>[industrial] Spring, and the calendar on the kitchen wall needs a name for the new year. {A_nameDef} has written {A_possessive} own across the top in marker. Someone else has written the colony's dead underneath, and somebody, for reasons no one will explain, the muffalo.\n\nThe council has been asked to settle it.</li>
+      <li>[spacer] The new year needs a name for the colony's records, and the argument has spilled over into every meal. {A_nameDef} has entered {A_possessive} own name in the log already. Others want the year named for the colony's dead, and a determined few for the muffalo.</li>
     </texts>
     <traditionOption>2</traditionOption>
     <traditionLabel>naming the year after a muffalo</traditionLabel>
@@ -328,6 +330,8 @@
     <texts>
       <li>The raiders lie where they fell. Graves, a pyre, or the treeline and the scavengers: {A_nameDef} wants the council to choose, and the colony is split three ways on it.</li>
       <li>{A_nameDef} has been standing over the bodies outside the wall since the fighting stopped. "They were people," {A_nameDef} says. "Somebody's people. What do we do with them?"</li>
+      <li>[industrial] The raiders lie where they fell, with spent shell casings all round them. Graves, a pyre, or the treeline and the scavengers: {A_nameDef} wants the council to choose, and the colony is split three ways on it.</li>
+      <li>[spacer] The raiders lie where they fell outside the wall. {A_nameDef} has collected the identity tags from the ones who wore them, and wants the council to decide what's done with the bodies: graves, a pyre, or the treeline and the scavengers.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>burying the enemy dead</traditionLabel>
@@ -403,6 +407,8 @@
     <texts>
       <li>The attack is over, and people are laughing too loudly at things that aren't funny, the way they do after. {A_nameDef} wants a victory feast tonight, about {COUNT} raw food, while the feeling lasts.\n\nThe repairs would wait until morning.</li>
       <li>The fighting stopped an hour ago, and {A_nameDef} is already asking the council for a feast. "We earned it," {A_nameDef} says, wiping someone else's blood off {A_possessive} sleeve.</li>
+      <li>[industrial] The shooting has stopped and people are laughing too loudly at things that aren't funny, the way they do after. {A_nameDef} wants a victory feast tonight, about {COUNT} raw food, while the feeling lasts.\n\nThe repairs would wait until morning.</li>
+      <li>[spacer] The attack is over and the colony is still standing. {A_nameDef} wants a victory feast tonight, real cooking and not packaged meals, about {COUNT} raw food, with the damage survey left until morning.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the victory feast</traditionLabel>

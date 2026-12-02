@@ -25,6 +25,8 @@
       <li>[lowtech] Every autumn the old herders counted their beasts and counted their hay, and {A_nameDef} has done the same: {HEAD} head, and feed for about {FEED} days. The young ones could go to the next traders, or the oldest to the knife for the winter's meat. {B_nameDef} says the herd is the colony's wealth and should be kept whole.</li>
       <li>[skill:Animals] {A_nameDef} knows every animal in the pens and has counted them twice: {HEAD} head. The yearlings would fetch a fair price from the next traders, and the oldest would see the colony through the cold in meat. {B_nameDef} would sooner stretch the hay and keep them all.</li>
       <li>[short,lastwinter] {A_nameDef} came back from the pens with a long face: {HEAD} head, and hay for {FEED} days, when last winter the cold held for {WINTER} days. Something has to give before the snow, {A_pronoun} says. {B_nameDef} asks the council to remember that the herd took years to build.</li>
+      <li>[industrial] {A_nameDef} has done the autumn count with a clipboard and a pencil: {HEAD} head in the pens, and hay and kibble in store for about {FEED} days, with a winter of some {WINTER} days ahead. The yearlings would fetch a fair price from the next traders, and the oldest would see the colony through the cold in meat. {B_nameDef} would rather not part with a single one.</li>
+      <li>[spacer] The autumn count is in the colony's records: {HEAD} head, feed in store for about {FEED} days, and a winter of some {WINTER} days ahead. {A_nameDef} has run the numbers twice and asks the council what the colony keeps through to spring. {B_nameDef} has already said what {B_pronoun} thinks of selling good stock.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>

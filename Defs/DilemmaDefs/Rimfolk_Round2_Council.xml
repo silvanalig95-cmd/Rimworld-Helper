@@ -306,6 +306,8 @@
       <li>{GOD}'s festival falls tomorrow, and {DEAD} has been in the ground only a few days. {A_nameDef} asks the council how the day is to be kept: as always, with a place set for {DEAD}; with the rite and no feast; or later, when the mourning days are past.</li>
       <li>{A_nameDef} says the colony has no heart for dancing with {DEAD} so newly buried, and yet {GOD}'s day comes tomorrow whether anyone is ready for it or not.</li>
       <li>[lowtech] The festival of {GOD} is at sunrise, and the grave of {DEAD} is still fresh. {A_nameDef} asks whether a cup is to be poured for the dead at the feast, or whether the feast should wait.</li>
+      <li>[industrial] {GOD}'s festival falls tomorrow, and {DEAD} was buried only a few days ago. {A_nameDef} has the bunting half up in the dining room and has stopped to ask the council how the day is to be kept: as always, with a place set for {DEAD}; with the rite and no feast; or later, when the mourning days are past.</li>
+      <li>[spacer] The colony's calendar shows {GOD}'s festival tomorrow, and {DEAD} has been in the ground only a few days. {A_nameDef} asks the council how the day is to be kept: as always, with a place set for {DEAD}; with the rite and no feast; or later, when the mourning days are past.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>
@@ -361,6 +363,8 @@
       <li>{A_nameDef} came of age this week and has asked, in front of everyone, to follow {B_nameDef}, who keeps the colony's book of the gods. {A_pronoun} has followed {B_objective} about since {A_pronoun} was small, asking what each sign meant, and now {A_pronoun} would like to learn to write them down.</li>
       <li>"Somebody will have to keep the book after me," {B_nameDef} told the council. {A_nameDef}, just come of age, holds to {GOD} as few of the young do, and has asked to walk out with {B_nameDef} when there is something to be seen and written.</li>
       <li>[lowtech] {A_nameDef} is grown now, and wants to sit at {B_nameDef}'s side at the evening writing and learn the old tales of the gods by heart.</li>
+      <li>[industrial] {A_nameDef} came of age this week and has asked, in front of everyone, to follow {B_nameDef}, who keeps the colony's book of the gods. {A_nameDef} has read every page of it twice by lamplight, and now wants to learn to write in it, and to go out with {B_nameDef} when there is something to be seen.</li>
+      <li>[spacer] {B_nameDef} keeps the colony's book of the gods on paper, though nearly everything else the colony knows is kept on file. {A_nameDef}, just come of age, has asked in front of everyone to learn to keep it too, and to walk out with {B_nameDef} when there is something to be seen and written.</li>
     </texts>
     <options>
       <li>
@@ -489,6 +493,8 @@
       <li>{DEAD} of the camp died in the night, and {X_nameDef} came up from their fire at first light to ask the colony a thing that is hard for a guest to ask: whether {DEAD} might be laid in the colony's ground, or must be carried home over the road.</li>
       <li>The camp has a death. {X_nameDef}, who speaks for them, stood at the edge of the colony with {X_possessive} hat in {X_possessive} hands and asked whether there is room in the colony's ground for {DEAD}, who will not see the road again.</li>
       <li>[lowtech] {DEAD} of {FACTION} died at the camp's fire before dawn. {X_nameDef} asks whether the colony will give a grave, or whether {DEAD}'s people must carry {DEAD} home on their shoulders.</li>
+      <li>[industrial] {DEAD} of the camp died in the night. {X_nameDef} came up from their fire at first light, cap in hand, to ask a thing that is hard for a guest to ask: whether {DEAD} might be buried in the colony's ground, or must be carried home over the road.</li>
+      <li>[spacer] {DEAD} of the camp died in the night. {X_nameDef}, who speaks for them, came to the colony's gate at first light to ask whether there is room in the colony's ground for {DEAD}, or whether they must carry {DEAD} home over the road.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>

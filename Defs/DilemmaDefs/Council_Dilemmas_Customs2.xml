@@ -28,6 +28,8 @@
       <li>A notched stick, one notch for every day's light, kept by {A_nameDef} all winter. By its count the sun clears the far ridge tomorrow for the first time since the dark, and {A_nameDef} wants everyone out to see it, with a fire to stand round.</li>
       <li>[lowtech] In {A_nameDef}'s village the first spring sunrise was met with a fire on the hill and every voice in the place shouting it up. {A_nameDef} has already started carrying wood up to the high ground.</li>
       <li>[devout] {A_nameDef} wants the colony to greet the returning sun with a fire and the faith's morning words, the way the faithful of the cold lands always have.</li>
+      <li>[industrial] The days are lengthening at last, and {A_nameDef} has kept the sunrise times on a chart by the door all winter. By the chart, the sun clears the far ridge tomorrow for the first time since the dark. {A_nameDef} wants everyone up on the high ground before dawn, with a fire going, to watch it come back.</li>
+      <li>[spacer] {A_nameDef} worked out the hour from the colony's star charts: tomorrow the sun clears the far ridge for the first time since the long dark. {A_nameDef} wants everyone up on the high ground before dawn, with a fire going, to see it come back.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the sun's return</traditionLabel>
@@ -95,6 +97,9 @@
       <li>Rain at last, dark spots spreading on the dust. {A_nameDef} has already put every pot and bucket the colony owns out under the eaves, and wants the colony out in it together to welcome it, as desert people do.</li>
       <li>[tribal] Rain has to be danced in, or it won't come back. Every child among {A_nameDef}'s people knows that, and {A_nameDef} is already barefoot in the yard.</li>
       <li>[devout] {A_nameDef} says the rain is a gift, and gifts are given thanks for, out loud and together.</li>
+      <li>[medieval] In {A_nameDef}'s home country the first good rain after a dry spell was met at the door with every bucket and a cheer, and the work was left to wait. {A_nameDef} has the buckets out already, and asks for the colony to come out into it together.</li>
+      <li>[industrial] It's raining properly for the first time in weeks, drumming on every roof in the colony. {A_nameDef} has rolled every empty barrel out under the eaves to catch it, and wants everyone to stop work and come out into the rain for a while.</li>
+      <li>[spacer] {A_nameDef} has checked the sky every morning for weeks, and today it's finally pouring. {A_nameDef} is out in the yard with {A_possessive} face turned up, and asks the council to send everyone out into it for a while, work or no work.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the rain welcome</traditionLabel>
@@ -164,6 +169,8 @@
       <li>{A_nameDef} has baked a small round loaf with a mark on top and asks the council for one morning: everyone at the water's edge, the loaf given to the water, and a word for a kind year from it.</li>
       <li>[lowtech] No boat went out in {A_nameDef}'s village until the water had been blessed and given its bread. {A_nameDef} has the loaf baked already.</li>
       <li>[devout] {A_nameDef} wants the faith's blessing said over the water at the start of the year, with everyone there to hear it.</li>
+      <li>[industrial] The ice is off the water and the spring flood has gone down. {A_nameDef} wants the colony at the water's edge in the morning, before work starts: a few words said over the water, and a small loaf given to it, for the fishing, the crossings and the drinking water of the year.</li>
+      <li>[spacer] {A_nameDef} tested the water this morning, and it runs clean again after the thaw. {A_nameDef} would still like it blessed the old way: the colony at the water's edge in the morning, a few words said over it, and a small loaf given to the water for a kind year.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the blessing of the waters</traditionLabel>
@@ -222,6 +229,8 @@
       <li>The fever season is here, the air thick with insects every evening. {A_nameDef} wants the colony to walk the bounds after dark with torches of green wood, the smoke driving the biting things back into the wet dark beyond the fields, and the lights telling whatever lives out there that this ground is taken.</li>
       <li>Bundles of wet wood and reeds are stacked by {A_nameDef}'s door, a week's worth of tying. Lit, they smoke like anything. {A_nameDef} wants everyone out one evening to carry them round the colony's edge.</li>
       <li>[lowtech] The marsh villages {A_nameDef} grew up among walk their bounds with smoking torches on the longest evening of the fever season, to keep off the biting things and the fevers with them. By {A_nameDef}'s count, that evening is tonight.</li>
+      <li>[industrial] The fever season is here and the insects rise thick off the wet ground every evening. {A_nameDef} has tied torches of green wood that smoke worse than the generator, and wants everyone out after dark to carry them round the colony's edge and drive the biting things back.</li>
+      <li>[spacer] The fever season is here, and the insects come off the wet ground in clouds every evening. {A_nameDef} says no screen keeps them out as well as the old marsh way does: torches of green wood, smoking hard, carried round the colony's edge after dark by everyone together.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the marsh lights</traditionLabel>
@@ -283,6 +292,8 @@
       <li>The harvest is in and the air is clear enough to see for miles. {A_nameDef} wants the colony to climb to the high ground one evening, all of them, and look out over everything the colony has made and everything around it, before the winter closes the view.</li>
       <li>{A_nameDef} found a ledge above the colony where you can see every field and wall at once, and the far hills beyond. {A_nameDef} says they should all see it together, once a year.</li>
       <li>[lowtech] Hill people climb to the high stones every autumn, {A_nameDef} says, to see their land whole and count what they have. {A_nameDef} has found the right stones already.</li>
+      <li>[industrial] The harvest is in and the air has gone clear and cold. {A_nameDef} wants the colony to climb to the high ground one evening, all of them, and look out over every roof, field and wall it has built before the winter closes the view. From up there, {A_nameDef} says, you can see what all the long shifts were for.</li>
+      <li>[spacer] {A_nameDef} has the colony's maps on file, but says a map isn't the same as seeing it. Before the winter closes in, {A_nameDef} wants everyone up on the high ground one clear evening, to look out over every roof and field the colony has made.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the high watch</traditionLabel>
@@ -341,6 +352,8 @@
       <li>The longest nights are here. {A_nameDef} asks that the faithful keep a vigil, as the faith has always kept one in the dark of the year: a lamp lit at dusk, the old words said through the night, and the colony gathered until the first light.</li>
       <li>{A_nameDef} spent the afternoon trimming every lamp in the colony. Tonight, if the council allows it, they'd burn from dusk till dawn for a vigil of the faith, so the colony begins the turn of the year awake and together.</li>
       <li>[lowtech] {A_nameDef} remembers the vigils of {A_possessive} childhood: candles, the words said and answered, the cold coming in under the door. {A_nameDef} would like to keep one here.</li>
+      <li>[industrial] The longest nights are here. {A_nameDef} asks that the faithful keep a vigil, as the faith always has in the dark of the year: the electric lights off, one oil lamp lit at dusk, the old words said through the night, and the colony gathered until first light.</li>
+      <li>[spacer] {A_nameDef} wants the faithful to keep the old vigil through the longest night of the year: the colony's lights turned down, one lamp lit at dusk, and the words said and answered until first light.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the night vigil</traditionLabel>
@@ -408,6 +421,9 @@
       <li>The trees are in full leaf. {A_nameDef} asks that the colony go out to the oldest tree near the walls one afternoon and sing to it, all together, as the faith teaches: the land was here first, and it should hear that the colony knows it.</li>
       <li>{A_nameDef} has been sitting under the big tree every evening this week, humming the same tune. Asked about it, {A_nameDef} sang the council the words: "We took your shade and we took your wood, and we thank you for both." {A_nameDef} wants them all out there once a year to sing it properly.</li>
       <li>[tribal] "Every spring, a song for the trees." {A_nameDef}'s grandmother said it, and her people before her, so the forest would go on feeding them. {A_nameDef} would like the colony to sing too.</li>
+      <li>[medieval] In {A_nameDef}'s home village the oldest tree on the common was sung to once a year, so it would go on giving shade and wood. {A_nameDef} has picked out the oldest tree near the walls and would like the colony to sing to it one afternoon.</li>
+      <li>[industrial] The trees are in full leaf, and the woodcutters have taken a good many of their neighbours this year. {A_nameDef} wants the colony out at the oldest tree near the walls one afternoon to sing to it, as the faith teaches, and thank it for the shade and the wood.</li>
+      <li>[spacer] {A_nameDef} found a song for the trees in the colony's archive, written on a world that had none left. {A_nameDef} wants to sing it to the oldest tree near the walls one afternoon, everyone together, as thanks for the shade and the wood.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the tree-singing</traditionLabel>
@@ -475,6 +491,8 @@
       <li>The year is turning. {A_nameDef} asks for a supper with a place laid for each of the colony's dead: their bowl filled, their names said at the start, and the faith's words for those who went before. It would take about {COUNT} raw food.</li>
       <li>{A_nameDef} has been carving little name-boards for the colony's dead, one for each, to set at a long table so they can eat with the living once a year. One evening and about {COUNT} raw food, {A_nameDef} reckons.</li>
       <li>[lowtech] Once a year, in {A_nameDef}'s village, the dead were fed: a full bowl at the head of the table, and the door left open so they could come in. {A_nameDef} would like to lay that table here, with about {COUNT} raw food.</li>
+      <li>[industrial] The year is turning. {A_nameDef} asks for a supper with a place laid for each of the colony's dead: a photograph or a name card at each, their bowl filled, and their names said before anyone eats. It would take about {COUNT} raw food.</li>
+      <li>[spacer] The year is turning. {A_nameDef} has gone through the colony's records and printed a card for each of its dead, to set at a long table so they eat with the living once a year, their names said at the start. It would take about {COUNT} raw food.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the ancestors' supper</traditionLabel>

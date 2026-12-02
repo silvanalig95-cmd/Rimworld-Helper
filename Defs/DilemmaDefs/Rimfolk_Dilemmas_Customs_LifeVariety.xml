@@ -90,6 +90,8 @@
       <li>[again] The elders' day again. The elders have pretended all week not to know about it, badly.</li>
       <li>[tradition] It's the elders' day, and {A_nameDef} has been setting places at the head of the table since noon.</li>
       <li>[missed] Last autumn the elders' day came and went with nothing, and one of the elders mentioned it, once, at supper.</li>
+      <li>[industrial] {A_nameDef} has noticed that the oldest among them eat last and say least at supper, while the radio does the talking. One evening in the autumn, {A_pronoun} says, the radio should be off, the cup raised to the elders, and the rest of the colony should listen to them for once.</li>
+      <li>[spacer] {A_nameDef} says the colony keeps everything in its records except the things only its elders remember. One evening in the autumn, {A_pronoun} would like a supper for them, the children making them something at the bench, and the rest of the colony listening to them for once.</li>
     </texts>
     <traditionOption>0</traditionOption>
     <traditionLabel>the elders' day</traditionLabel>

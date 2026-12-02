@@ -22,6 +22,8 @@
       <li>The new plans run straight into {PLACE}. {B_nameDef} would sooner build through it and be done; {A_nameDef} has stepped in front of it and says {GOD} was there first. The council is asked to settle where the walls go.</li>
       <li>{A_nameDef} came to the council with chalk on {A_possessive} hands: somebody has marked out a wall right over {PLACE}. Move it with the proper words, {A_pronoun} says, or build round it, but nobody tears it down without asking.</li>
       <li>[lowtech] The stakes for the new building cross the stones of {PLACE}. {B_nameDef} says stones can be carried. {A_nameDef} says {GOD} cannot.</li>
+      <li>[industrial] The new building plans run straight through {PLACE}. {B_nameDef} has the crew ready and would sooner build through it; {A_nameDef} has stepped in front of it and says {GOD} was there first. The council is asked to settle where the walls go.</li>
+      <li>[spacer] The construction plan for the new rooms runs straight over {PLACE}, because it is the best ground for them. {B_nameDef} would build as planned. {A_nameDef} says {GOD} was there first and the plan can be drawn again. The council is asked to settle where the walls go.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -69,6 +71,8 @@
       <li>{GOD}'s festival falls tomorrow, and the larder is thin and the walls still scarred. {A_nameDef} asks the council how it is to be kept: as it ought, with less on the table, or with the rite alone, or not at all this year.</li>
       <li>{A_nameDef} has been counting what is left in the stores and does not like the sum. Tomorrow is {GOD}'s day, {A_pronoun} says, and the god will be watching what the colony does with it.</li>
       <li>[lowtech] The hard days have not ended, and {GOD}'s day is on us at sunrise. {A_nameDef} asks whether there is bread to spare for a feast, or only for a prayer.</li>
+      <li>[industrial] {GOD}'s festival falls tomorrow, and the stores are thin and the walls still scarred. {A_nameDef} has done the sums on the back of a ration list and asks the council how the day is to be kept: as it ought, with less on the table, or with the rite alone, or not at all this year.</li>
+      <li>[spacer] The calendar says {GOD}'s festival is tomorrow, and the stores report says the colony can barely afford an ordinary day. {A_nameDef} asks the council how it is to be kept: as it ought, with less on the table, or with the rite alone, or not at all this year.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>
@@ -116,6 +120,8 @@
       <li>{B_nameDef} laughed at {GOD} in front of the faithful the other day, loud enough for all to hear. {A_nameDef} wants {B_objective} kept away from {GOD}'s rites for a season; {B_nameDef} says a joke never hurt a god that was really there.</li>
       <li>{A_nameDef} has not forgiven {B_nameDef} for the laughing. Let {B_pronoun} stay away from {PLACE}, {A_pronoun} says, or let {B_pronoun} carry the next offering there with {B_possessive} own hands and see how funny it is then.</li>
       <li>[lowtech] {B_nameDef} mocked the old ways before {GOD}'s faithful. {A_nameDef} asks the council what a mocker is owed: the door, or the load.</li>
+      <li>[industrial] {B_nameDef} called {GOD} a story for people who have never seen a machine work, and said it in front of the faithful. {A_nameDef} wants {B_objective} kept away from {GOD}'s rites for a season; {B_nameDef} says a joke never hurt a god that was really there.</li>
+      <li>[spacer] {B_nameDef} told the faithful, in front of {PLACE}, that {GOD} is a superstition the colony should have left behind on the old worlds. {A_nameDef} wants {B_objective} kept away from {GOD}'s rites for a season, or set to carry the next offering there with {B_possessive} own hands.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -163,6 +169,8 @@
       <li>Nobody left at home keeps {GOD} any more, and {PLACE} stands with dust on it. {A_nameDef} asks the council what is to become of it: kept for the god all the same, given over to another, or left to fall.</li>
       <li>The last of {GOD}'s faithful is gone from among us, and {A_nameDef} has noticed that nobody walks out to {PLACE} now. A place of a god left untended sits ill, {A_pronoun} says, one way or the other.</li>
       <li>[lowtech] {GOD}'s stones stand with nobody to sweep them. {A_nameDef} asks: tend them still, give them to a god somebody here keeps, or let the weeds have them.</li>
+      <li>[industrial] Nobody left at home keeps {GOD} any more. {PLACE} has dropped off the cleaning rota without anyone saying so, and stands with dust on it. {A_nameDef} asks the council what is to become of it: kept for the god all the same, given over to another, or left to fall.</li>
+      <li>[spacer] Nobody at home keeps {GOD} any more, and {PLACE} hasn't had a visitor in weeks. A place of a god left untended sits ill, {A_nameDef} says, and asks the council what is to become of it: kept for {GOD} all the same, given to another god, or left to fall.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>

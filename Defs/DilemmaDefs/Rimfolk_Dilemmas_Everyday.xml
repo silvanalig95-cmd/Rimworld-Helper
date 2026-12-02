@@ -166,6 +166,8 @@
       <li>{COUNT} plants stand ripe in the fields and {A_nameDef} can't bring them in fast enough alone. {A_nameDef} wants every hand out there until it's done. {B_nameDef}, who has work of {B_possessive} own on the bench, says the growers grow and the rest of the colony has its own work.</li>
       <li>[lowtech] The crop is ready and the weather won't wait for it. {A_nameDef} wants everyone out with a sickle. {B_nameDef} says the last time that happened the tools went unmended for a week.</li>
       <li>[seat] {HOLDER_nameDef} walked the fields this morning, as {OFFICE}, and counted {COUNT} plants ripe and waiting. {A_nameDef} wants every hand out to bring them in. {B_nameDef} would rather the growers saw to it while the rest of the colony kept to its own work.</li>
+      <li>[industrial] {COUNT} plants are ripe in the fields and {A_nameDef} can't bring them in fast enough alone. {A_nameDef} wants the workshop shut and every hand out with a sickle until it's done. {B_nameDef}, who has orders waiting at the bench, says the growers grow and the rest of the colony has its own work.</li>
+      <li>[spacer] {COUNT} plants are ripe, and they won't stand in the field forever. {A_nameDef} wants every hand in the colony out harvesting until it's done. {B_nameDef}, with a fabrication job half finished on the bench, says the growers grow and the rest of the colony has its own work.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -221,6 +223,8 @@
       <li>There are {COUNT} fine meals in the stores, the best the colony has eaten in a long time, and {A_nameDef} cooked every one of them. {A_nameDef} wants them eaten at a proper supper while they're good. {B_nameDef} wants them kept for the bad days that always come.</li>
       <li>[lowtech] {A_nameDef} spent two days over the fire making the best food the colony has had all season, and wants everyone at one table to eat it. {B_nameDef} says good food lasts better in the store than in the belly.</li>
       <li>[seat] {HOLDER_nameDef} has counted {COUNT} fine meals in the stores, as the {OFFICE} counts everything. {A_nameDef}, who cooked them, wants them eaten tonight. {B_nameDef} wants them kept, and {HOLDER_nameDef} would like the council to say which before anyone helps themselves.</li>
+      <li>[industrial] There are {COUNT} fine meals in the stores, the best the colony has eaten in a long time, and {A_nameDef} cooked every one of them on the stove. {A_nameDef} wants them eaten at a proper supper while they're good. {B_nameDef} wants them kept back for the bad days that always come.</li>
+      <li>[spacer] {COUNT} fine meals sit in the stores, the closest thing to glitterworld cooking the colony has managed, and {A_nameDef} cooked every one. {A_nameDef} wants them eaten tonight at a proper supper. {B_nameDef} wants them kept for the bad days that always come.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -272,6 +276,8 @@
       <li>The stores are low, and everyone has been told to take one helping. {A_nameDef} takes two. {B_nameDef} has watched {A_objective} do it three nights running and wants the council to say something.</li>
       <li>[lowtech] There's little enough in the pot these days, and {A_nameDef} always seems to be at it twice. {B_nameDef} has started counting the bowls.</li>
       <li>[seat] {HOLDER_nameDef} keeps the count of what's left, as {OFFICE}, and it isn't much. {A_nameDef} has been taking a second helping all week, and {B_nameDef} has asked the council to make it stop.</li>
+      <li>[industrial] The stores are low and the ration list on the kitchen door says one helping each. {A_nameDef} takes two. {B_nameDef} has watched {A_objective} do it three nights running and wants the council to say something.</li>
+      <li>[spacer] The food stores are low, and the colony has been on one helping each for a week. The kitchen log says {A_nameDef} has had two every night. {B_nameDef} read the log and wants the council to say something.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -368,6 +374,8 @@
       <li>{A_nameDef} wants a patch of ground to call {A_possessive} own: two steps by two, sown with {A_possessive} own hands and on nobody's list. {B_nameDef} says every patch of good ground is the colony's, and if everyone had one the fields would be full of other people's corners.</li>
       <li>[lowtech] {A_nameDef} has been saving seed in a pouch for weeks and wants a corner of ground to put it in. {B_nameDef} says the ground belongs to everyone or to no one.</li>
       <li>[seat] {A_nameDef} asked {HOLDER_nameDef}, as {OFFICE}, for a little patch of ground of {A_possessive} own, and {HOLDER_nameDef} said it was for the council to say. {B_nameDef} has already said it: every patch belongs to the colony.</li>
+      <li>[industrial] {A_nameDef} wants a patch of ground to call {A_possessive} own: two steps by two, sown with {A_possessive} own seed and on nobody's work list. {B_nameDef} says every patch of good soil is the colony's, and if everyone had one the fields would be full of other people's corners.</li>
+      <li>[spacer] {A_nameDef} has asked for a small growing plot of {A_possessive} own, two steps by two, for plants nobody else in the colony would bother with. {B_nameDef} says every square of good soil is on the colony's growing plan, and there's no room on it for hobbies.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -418,6 +426,8 @@
       <li>{A_nameDef} has been in the sickbed for days now and has counted the cracks in the ceiling twice. {B_nameDef} wants to sit with {A_objective} in the evenings. Someone always says rest is rest, and this time it's half the colony.</li>
       <li>[lowtech] {A_nameDef} has lain on the sick-pallet for days, staring at the roof and getting no better for it. {B_nameDef} wants to sit with {A_objective} of an evening and talk.</li>
       <li>[seat] {A_nameDef} is bored to tears in the sickbed. {B_nameDef} wants to keep {A_objective} company in the evenings, and {HOLDER_nameDef}, the {OFFICE}, says the patient needs quiet more than conversation.</li>
+      <li>[industrial] {A_nameDef} has been in the sickbed for days and has read every page of the colony's one magazine twice. {B_nameDef} wants to sit with {A_objective} in the evenings. Someone always says rest is rest, and this time it's half the colony.</li>
+      <li>[spacer] {A_nameDef} has been in the sickbed for days with nothing to look at but the ceiling panels. {B_nameDef} wants to sit with {A_objective} in the evenings and talk. Half the colony says the patient needs rest, not company.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -468,6 +478,8 @@
       <li>{A_nameDef} does all the colony's doctoring and is starting to look like {A_pronoun} needs a doctor {A_objective}self. {B_nameDef} knows the work well enough and has never once been asked. {A_nameDef} says {B_nameDef} has never once offered.</li>
       <li>[lowtech] {A_nameDef} has been the only one at the sick-pallets for weeks. {B_nameDef} knows the herbs nearly as well, and says so, from a safe distance.</li>
       <li>[seat] {HOLDER_nameDef} has watched {A_nameDef} carry the colony's doctoring alone, as {OFFICE}, and wants it shared. {B_nameDef} could do some of it, and hasn't.</li>
+      <li>[industrial] {A_nameDef} does all the colony's doctoring, from the stitches to the night calls, and is starting to look like {A_pronoun} needs a doctor {A_objective}self. {B_nameDef} knows the work well enough and has never once been asked. {A_nameDef} says {B_nameDef} has never once offered.</li>
+      <li>[spacer] {A_nameDef} has been the colony's only doctor for weeks, checking on every patient every shift. {B_nameDef} has the training to share the load and hasn't. {A_nameDef} says {B_nameDef} has never once offered, and {B_nameDef} says {B_pronoun} was never once asked.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -518,6 +530,8 @@
       <li>There's a patient in the sickroom and dirt on its floor, and {A_nameDef} won't have the two in one room. {A_nameDef} wants it scrubbed today. {B_nameDef}, who does most of the cleaning, says the whole colony is dirty and the sickroom will get its turn.</li>
       <li>[lowtech] The sick-hut's floor is filthy, and {A_nameDef} says filth and fever are old friends. {B_nameDef} says there's filth everywhere and only two hands.</li>
       <li>[seat] {HOLDER_nameDef}, the {OFFICE}, has seen the floor of the sickroom and wants it scrubbed before anything else. {A_nameDef} agrees. {B_nameDef}, who does most of the cleaning, says the sickroom will get its turn.</li>
+      <li>[industrial] There's a patient in the infirmary and dirt on its floor, and {A_nameDef} has read enough about infection to know what that means. {A_nameDef} wants it scrubbed with disinfectant today. {B_nameDef}, who does most of the cleaning, says the whole colony is dirty and the infirmary will get its turn.</li>
+      <li>[spacer] The infirmary's floor is dirty again with a patient in the bed, and {A_nameDef} says no doctor worth the name would work in it. {A_nameDef} wants it cleaned today, before anything else. {B_nameDef}, who does most of the cleaning, says the infirmary will get its turn like every other room.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -568,6 +582,8 @@
       <li>{A_nameDef} has been following {PET_nameDef} round the colony for days, and {PET_nameDef} has started following {A_nameDef} back. {A_nameDef} wants the afternoon with {PET_objective}. {B_nameDef}, who looks after the animals, says an animal isn't a toy and a child should be learning something.</li>
       <li>[lowtech] {A_nameDef} has taken to saving scraps for {PET_nameDef} and leaving them by the pen. {B_nameDef} says the child is spoiling a working animal.</li>
       <li>[seat] {A_nameDef} wants to play with {PET_nameDef} this afternoon. {HOLDER_nameDef}, as {OFFICE}, would rather {A_nameDef} learned how the animals are kept first, and {B_nameDef} agrees.</li>
+      <li>[industrial] {A_nameDef} has been following {PET_nameDef} round the colony for days, and {PET_nameDef} has started following {A_nameDef} back, even into the workshop. {A_nameDef} wants the afternoon with {PET_objective}. {B_nameDef}, who looks after the animals, says an animal isn't a toy and a child should be at lessons.</li>
+      <li>[spacer] {A_nameDef} has read everything in the colony's files about {PET_nameDef}'s kind, and wants the afternoon with {PET_objective} to see how much of it is true. {B_nameDef}, who looks after the animals, says an animal isn't a toy, and reading about one isn't learning to keep one.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -714,6 +730,8 @@
       <li>{A_nameDef} feeds and tends every animal the colony keeps, and has started talking to them more than to people. {B_nameDef} handles animals well enough and leaves them all to {A_nameDef}. {A_nameDef} wants that to change.</li>
       <li>[lowtech] Every beast in the pens knows {A_nameDef}'s step and nobody else's. {B_nameDef} could take a share and doesn't, and {A_nameDef} has brought it to the council.</li>
       <li>[seat] {HOLDER_nameDef}, the {OFFICE}, says the herd leans on {A_nameDef} alone and wants a second pair of hands at it. {B_nameDef} has the skill and has never been asked.</li>
+      <li>[industrial] {A_nameDef} feeds and tends every animal the colony keeps, mucks out the barn, and has started talking to the animals more than to people. {B_nameDef} handles animals well enough and leaves them all to {A_nameDef}. {A_nameDef} wants that to change.</li>
+      <li>[spacer] The colony's work schedule has {A_nameDef} down for every animal the colony keeps, morning and evening. {B_nameDef} has the skill for it and isn't on the schedule once. {A_nameDef} has brought it to the council.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -802,6 +820,8 @@
       <li>{PET_nameDef} answers to nobody in particular, and two people would like that to change. {A_nameDef} wants {PET_objective} at {A_possessive} heel. So does {B_nameDef}, who says {B_pronoun} had the idea first.</li>
       <li>[lowtech] {PET_nameDef} is one of the best of the young beasts and follows nobody yet. {A_nameDef} and {B_nameDef} have both been feeding {PET_objective} from their hands, each hoping.</li>
       <li>[seat] {HOLDER_nameDef}, as {OFFICE}, would like {PET_nameDef} to have a master. {A_nameDef} and {B_nameDef} both want to be it, and neither will give way.</li>
+      <li>[industrial] {PET_nameDef} answers to nobody in particular, and two people would like that to change. {A_nameDef} has been training {PET_objective} with scraps after every shift. So has {B_nameDef}, who says {B_pronoun} started first.</li>
+      <li>[spacer] {PET_nameDef} is the best of the young animals and follows nobody yet. {A_nameDef} and {B_nameDef} both put in a request to be {PET_nameDef}'s master on the same day, and neither will withdraw it.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -854,6 +874,8 @@
       <li>{X_nameDef} of {FACTION} is at the colony with the other visitors, and has been eating out of a pack by the gate. {A_nameDef} wants to bring them in to supper. {B_nameDef} says strangers at the table is how things go missing from the table.</li>
       <li>[lowtech] There are travellers by the gate, and the smell of the cooking fire is reaching them. {A_nameDef} wants {X_nameDef} and the rest brought to the fire to eat. {B_nameDef} would sooner they kept their distance.</li>
       <li>[seat] {HOLDER_nameDef}, the {OFFICE}, has been out to see the visitors. {A_nameDef} wants {X_nameDef} and the others brought in to supper; {B_nameDef} doesn't want strangers past the gate at all.</li>
+      <li>[industrial] {X_nameDef} of {FACTION} is at the colony with the other visitors, and has been eating cold food out of a tin by the gate. {A_nameDef} wants to bring them in to supper. {B_nameDef} says strangers at the table is how things go missing from the table.</li>
+      <li>[spacer] {X_nameDef} of {FACTION} and the rest of the visitors have been living on packaged rations by the gate since they arrived. {A_nameDef} wants them brought in to a proper supper. {B_nameDef} says strangers past the door is how things go missing.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -913,6 +935,8 @@
       <li>{X_nameDef} of {FACTION} has been on the roads for months and has the look of someone with news. {A_nameDef} wants to hear all of it, tonight, by the fire. {B_nameDef} says the colony has work to do and travellers' talk keeps people up.</li>
       <li>[lowtech] {X_nameDef} has come a long way and talks like it. {A_nameDef} wants the colony round the fire tonight to hear what's out there. {B_nameDef} says what's out there can wait until the work is done.</li>
       <li>[seat] {HOLDER_nameDef}, the {OFFICE}, says {X_nameDef} of {FACTION} would be glad to sit at the fire tonight. {A_nameDef} can hardly wait. {B_nameDef} says the colony will be useless in the morning.</li>
+      <li>[industrial] {X_nameDef} of {FACTION} has been on the roads for months and knows more than the radio does. {A_nameDef} wants to hear all of it tonight, round the fire. {B_nameDef} says the colony has work to do and travellers' talk keeps people up.</li>
+      <li>[spacer] {X_nameDef} of {FACTION} has been across half the planet and has news the comms never carry. {A_nameDef} wants the colony round the fire tonight to hear it. {B_nameDef} says the colony will be useless on the morning shift.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -968,6 +992,8 @@
       <li>{A_nameDef} and {B_nameDef} have been friends since anyone can remember, and for days now they haven't said a word to each other. Nobody knows quite what started it. Both of them have asked the council, separately, to tell the other one to apologise.</li>
       <li>[lowtech] {A_nameDef} and {B_nameDef} used to share a bowl and a blanket on the cold nights. Now they eat at opposite ends of the fire, and everyone in between feels it.</li>
       <li>[seat] {HOLDER_nameDef}, as {OFFICE}, has tried a word with each of them and got nowhere. {A_nameDef} and {B_nameDef} were the best of friends until a few days ago, and now they won't sit at the same table.</li>
+      <li>[industrial] {A_nameDef} and {B_nameDef} used to work the same shifts and eat at the same table every night. For days now they haven't said a word to each other, and nobody knows quite what started it. Both of them have asked the council, separately, to tell the other one to apologise.</li>
+      <li>[spacer] {A_nameDef} and {B_nameDef} have been friends for as long as anyone here can remember, and for days now they haven't spoken. Each has asked to be moved off the other's work rota, and each has asked the council, separately, to tell the other one to apologise.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -1065,6 +1091,8 @@
       <li>{A_nameDef} said something about {B_nameDef} that wasn't meant to get back to {B_objective}. It got back to {B_objective}. {B_nameDef} wants an apology, and wants it said where everyone can hear.</li>
       <li>[lowtech] Words travel fast round a fire, and {A_nameDef}'s about {B_nameDef} travelled faster than most. {B_nameDef} wants {A_nameDef} to take them back in front of everyone.</li>
       <li>[seat] {HOLDER_nameDef}, the {OFFICE}, has heard both sides of what {A_nameDef} said about {B_nameDef} behind {B_possessive} back. {B_nameDef} wants an apology in front of everyone. {A_nameDef} says it was only talk.</li>
+      <li>[industrial] {A_nameDef} said something about {B_nameDef} in the workshop, over the noise of the machines, and said it louder than {A_pronoun} meant to. It got back to {B_nameDef} before the shift was over. {B_nameDef} wants an apology, and wants it said where everyone can hear.</li>
+      <li>[spacer] {A_nameDef} wrote something about {B_nameDef} in a message meant for one person, and it went to the whole colony. {B_nameDef} has read it. {B_nameDef} wants an apology, said where everyone can hear.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -1198,6 +1226,8 @@
       <li>The storm has been building all evening, and every crack of thunder makes {A_nameDef} jump. {B_nameDef} wants the colony to sit up in one room until it passes. Others say a storm is a storm and there's work in the morning.</li>
       <li>[achild] The thunder has {A_nameDef} hiding under the blankets. {B_nameDef} wants the colony in one room until the storm passes, so that nobody is alone in it.</li>
       <li>[lowtech] Thunder over the huts, and rain coming through the roof in two places. {A_nameDef} hasn't stopped shaking since the first crack. {B_nameDef} wants everyone round the fire until it's over.</li>
+      <li>[industrial] The storm has been building all evening, the lights flicker with every strike, and every crack of thunder makes {A_nameDef} jump. {B_nameDef} wants the colony to sit up in one room until it passes. Others say a storm is a storm and there's work in the morning.</li>
+      <li>[spacer] Lightning has been hitting the hills all evening, and {A_nameDef} jumps at every strike, walls or no walls. {B_nameDef} wants everyone in one room until the storm passes. Others say the colony was built for weather like this, and there's work in the morning.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

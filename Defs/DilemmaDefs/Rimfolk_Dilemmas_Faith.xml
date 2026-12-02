@@ -25,6 +25,8 @@
       <li>{B_nameDef} says {FAITH} behaves as if the colony were already theirs. {A_nameDef} says {OTHERFAITH} has never once offered to share. {WHY}\n\nWith {COUNT} ideoligions under one roof, the council is asked how they should live together.</li>
       <li>[b:faith:devout] {B_nameDef} eats standing up in the kitchen now, rather than sit at the table while {A_nameDef} says the words of {FAITH} over the food. {WHY}\n\nThe council is asked to find a way for {COUNT} ideoligions to share one colony.</li>
       <li>[lowtech] There is one fire to gather at, and {COUNT} ideoligions that want it. {A_nameDef} speaks for {FAITH}, {B_nameDef} for {OTHERFAITH}. {WHY}\n\nThe council must say how the colony keeps its ideoligions.</li>
+      <li>[industrial] The colony holds {COUNT} ideoligions now, and the dining room is where it shows. {A_nameDef} of {FAITH} wants the room in the evenings after the last shift. So does {B_nameDef} of {OTHERFAITH}, and neither will give way. {WHY}\n\nThey have asked the council to settle it.</li>
+      <li>[spacer] {A_nameDef} of {FAITH} and {B_nameDef} of {OTHERFAITH} have both put their meetings on the colony's schedule for the same evenings, and both refuse to move. {WHY}\n\nWith {COUNT} ideoligions under one roof, the council is asked how they should live together.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -82,6 +84,8 @@
       <li>[persona:warm] {A_nameDef} would like to hold an evening of {FAITH}, with the old stories, for anyone who cares to listen. It would mean a great deal to {A_objective}.</li>
       <li>[lowtech] {A_nameDef} asks for an evening by the fire to tell the stories of {FAITH}, the way they were told to {A_objective}.</li>
       <li>[faith:alone] {A_nameDef} is the only one of {FAITH} in the colony, and would like one evening to tell the others what {A_pronoun} believes and why.</li>
+      <li>[industrial] {A_nameDef} has asked the council for an evening in the dining room to speak for {FAITH}, with the radio off and the lamps turned low. Whoever wants to come may come, and nobody will be made to. {A_nameDef} says some of the colony have been asking questions.</li>
+      <li>[spacer] {A_nameDef} has put together an evening's talk on {FAITH}, with pictures from the colony's archive and the old texts read aloud, for anyone who has asked about it. Whoever wants to come may come, and nobody will be made to.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

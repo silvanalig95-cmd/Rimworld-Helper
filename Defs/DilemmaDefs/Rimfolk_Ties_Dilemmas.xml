@@ -39,6 +39,10 @@
       <li>[winter,priest,!noplace] The priest has been to {PLACE} every evening since {SEASON} set in, and {A_nameDef} now asks the council for a proper rite there, with everyone. {B_nameDef} counts the logs in the woodpile and asks for the day instead.</li>
       <li>[winter,lowtech] The cold has gone on longer than anyone likes. {A_nameDef} says the elders would have gone to {GOD} with gifts by now. {B_nameDef} says the elders would also have filled the woodpile, and asks for the day to do it.</li>
       <li>[winter,scoffer] {A_nameDef} says the cold is {GOD}'s doing and wants a rite. {B_nameDef} says cold is cold, and that wood keeps people alive better than words do.</li>
+      <li>[industrial,drought] The rain gauge by the door has stayed dry all through {SEASON}, and {A_nameDef} is sure it is {GOD}'s anger. {A_nameDef} asks the council for a rite for {GOD}, with the colony's people there to hear the words, or at the least an offering carried from the stores. {B_nameDef} says the colony would do better to spend the day cutting back the dry grass round the fields before a spark finds it.</li>
+      <li>[spacer,drought] The moisture readings have dropped every day of {SEASON}, and {A_nameDef} says no reading explains it as well as {GOD}'s anger does. {A_nameDef} asks for a rite for {GOD} with the colony gathered, or an offering from the stores at the least. {B_nameDef} says the dry grass round the fields will burn whatever the readings say, and the day is better spent cutting it.</li>
+      <li>[industrial,winter] The thermometer by the door hasn't climbed above freezing all through {SEASON}, and {A_nameDef} says {GOD} is behind it. {A_nameDef} asks for a rite for {GOD}, the colony gathered to hear the words, or an offering carried from the stores. {B_nameDef} would rather everyone who can swing an axe went out for wood while the light lasts.</li>
+      <li>[spacer,winter] The cold of {SEASON} has lasted longer than any of the colony's estimates, and {A_nameDef} says {GOD} is behind it. {A_nameDef} asks for a rite for {GOD} with the colony gathered, or an offering from the stores at the least. {B_nameDef} says the colony needs wood more than {GOD} needs words, and asks for the day to cut it.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -110,6 +114,8 @@
       <li>[hollin] {A_nameDef} has marked the old {TREE} {WAY} in {A_possessive} head as the winter's wood. {B_nameDef} holds that a tree that old is {GOD}'s, and that the colony should take its wood from anywhere else.</li>
       <li>[sacred] {B_nameDef}'s faith forbids the felling of trees, and {B_nameDef} has been watching {A_nameDef} walk round the great {TREE} {WAY} with an axe on {A_possessive} shoulder. The winter's wood is short, and that tree is a good part of it.</li>
       <li>[lowtech] There is a {TREE} {WAY} that was old when the colony came. {A_nameDef} says its wood would see everyone through the cold. {B_nameDef} says the old people never cut such a tree, and kept their fires with fallen wood instead.</li>
+      <li>[industrial] The oldest {TREE} on the colony's land stands {WAY}, older than anyone here, with a trunk two people couldn't reach round. The woodpile is low for the cold months coming, and {A_nameDef} has sharpened the big saw for it. {B_nameDef} doesn't want it touched.</li>
+      <li>[spacer] By {A_nameDef}'s measurements the {TREE} {WAY} is the oldest living thing on the colony's land, and with the wood short for the cold months, it is also the most wood in one place. {A_nameDef} wants it down. {B_nameDef} says the colony can find its wood anywhere else.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -174,6 +180,8 @@
       <li>[fodder] {A_nameDef} wants to rest {FIELD} this season. It has been sown {COUNT} seasons running, and {A_nameDef} would put {CROP} in it for the beasts instead of {THING}, which is easier on the ground. {B_nameDef} says the colony eats {THING}, not {CROP}.</li>
       <li>[lean] It is a lean year, and {A_nameDef} still wants {FIELD} rested after {COUNT} seasons of {THING}. If the ground isn't given a rest now, {A_nameDef} says, it will only be harder later. {B_nameDef} says a lean year is the worst time to give up a field.</li>
       <li>[lowtech] The old farmers let a field lie one season in every few. {A_nameDef} says {FIELD} has gone {COUNT} seasons without that rest. {B_nameDef} says the old farmers also had more fields.</li>
+      <li>[industrial] {A_nameDef} has been testing the soil in {FIELD} and doesn't like the numbers: {COUNT} seasons of {THING} running, without a rest. {A_nameDef} wants it left alone this season so the ground can come back richer. {B_nameDef} counts what {FIELD} puts on the table and doesn't like the idea of a season without its {THING}.</li>
+      <li>[spacer] {A_nameDef} has the colony's records for {FIELD} open: {COUNT} seasons of {THING} running, and not one season's rest. {A_nameDef} wants it rested this season. {B_nameDef} would rather keep sowing and worry about the soil later.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -228,6 +236,8 @@
       <li>[short] The stores are low and {SEASON} has only begun. {A_nameDef} counts {COUNT} head of game on the land and says they are meat the colony needs. {B_nameDef} would take a few and leave the rest.</li>
       <li>[bellwether] {A_nameDef} wants a hard hunt while the year is lean. {B_nameDef} holds that the herds are {GOD}'s, and that a hunter who takes more than the colony needs will be remembered for it.</li>
       <li>[lowtech] In a lean year the old hunters took the old beasts and the lame and let the rest go. {A_nameDef} says this year the colony can't afford to be so choosy, with {COUNT} head of game on the land. {B_nameDef} thinks it can't afford not to be.</li>
+      <li>[industrial] It is {SEASON}, the year is lean, and the stores won't stretch far. {A_nameDef} has counted {COUNT} head of game on the land through binoculars and wants the hunters to take as many as they can bring home. {B_nameDef} says that if the game is hunted out this year, there will be nothing left to hunt next year.</li>
+      <li>[spacer] It is {SEASON}, and the colony's count of game on the land comes to {COUNT} head. {A_nameDef} wants the hunters out now to take as much as they can while it is there. {B_nameDef} says the animals left alive this year are next year's herds, and would take a few and leave the rest.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -281,6 +291,8 @@
       <li>Word came from {FACTION}: their wells have gone low in the drought, and they ask whether {COUNT} of their people may come and draw from the colony's water. {A_nameDef} thinks it would be remembered kindly. {B_nameDef} has watched the water's edge creep back every day and doesn't want anyone else drinking from it.</li>
       <li>A rider from {FACTION} is waiting at the edge of the land. Their own water has nearly gone, and {COUNT} of them would like to come with skins and buckets. {A_nameDef} says neighbours should help each other in a dry year. {B_nameDef} says the colony may need every drop itself.</li>
       <li>[lowtech] {FACTION} sent someone on foot to ask for water. The drought has dried their spring, and {COUNT} of them would come to fill their skins at the colony's. {A_nameDef} wants to say yes, and {B_nameDef} wants to ask a price, or say no.</li>
+      <li>[industrial] {FACTION} have sent word that their water has nearly gone in the drought, and ask whether {COUNT} of their people may come and draw from the colony's. {A_nameDef} thinks it would be remembered kindly. {B_nameDef} has been marking the water's edge with a stake every morning and doesn't like how far it has moved.</li>
+      <li>[spacer] {FACTION} have sent word: the drought has taken their water, and {COUNT} of them would like to come and draw from the colony's. {A_nameDef} says it would be remembered kindly. {B_nameDef} has the colony's water figures for the season and says the colony may need every drop itself.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -331,6 +343,8 @@
       <li>[predator] There is {X_indefinite} {WAY}, a hunter by the look of its teeth, and of a kind nobody here knows. {B_nameDef} says a beast nobody knows is a beast nobody knows how to guard against. {A_nameDef} thinks it might be tamed.</li>
       <li>[big] There is {X_indefinite} grazing {WAY}, larger than anything the colony's people have seen on this land. {A_nameDef} wants it for the colony if it can be tamed. {B_nameDef} sees a great deal of meat.</li>
       <li>[lowtech] The children came running: there is {X_indefinite} {WAY}, and nobody has seen its like on this land. {A_nameDef} wants to see if it will come to the hand. {B_nameDef} says strange beasts bring strange sicknesses, and should be driven off.</li>
+      <li>[industrial] {A_nameDef} came back with a story and a sketch: {X_indefinite} is wandering the land {WAY}, and nobody here has seen its kind in these parts before. {A_nameDef} would like to try taming it. {B_nameDef} has already checked the rifle.</li>
+      <li>[spacer] {X_indefinite} has turned up {WAY}, and the colony's animal records have nothing on its kind in these parts. {A_nameDef} wants to watch it for a while and try taming it. {B_nameDef} says an animal nobody has records for is an animal nobody knows how to guard against.</li>
     </texts>
     <defaultOption>3</defaultOption>
     <options>
@@ -387,6 +401,8 @@
       <li>The pasture {WAY} is grazed down almost to the dirt. {A_nameDef} says the herd is too big for the grass there, and something has to give. {B_nameDef} says the ground can be sown again if the colony spends a day on it.</li>
       <li>[worn] There are bare patches in the pasture {WAY} now, packed hard where the beasts stand. {A_nameDef} wants the herd smaller before the whole stretch goes the same way. {B_nameDef} would rather put grass back in it.</li>
       <li>[lowtech] The herders say a pasture tells you when the herd is too big, and the one {WAY} is saying it. {A_nameDef} would thin the herd by {COUNT}. {B_nameDef} would sow the ground again and keep the beasts.</li>
+      <li>[industrial] The pasture {WAY} is grazed down almost to the dirt. {A_nameDef} has walked it with a notebook and says the herd is too big for the grass there, and something has to give. {B_nameDef} says the ground can be sown again if the colony spends a day on it.</li>
+      <li>[spacer] The colony's grazing records show the pasture {WAY} eaten down faster than it grows back. {A_nameDef} wants the herd smaller before the whole stretch goes bare. {B_nameDef} would rather put grass back in it.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -435,6 +451,8 @@
       <li>[hardy] {TREND} {A_nameDef} says {CROP} copes with poor ground better than {THING} does, and wants {FIELD} sown with it. {B_nameDef} would wait another year and see.</li>
       <li>[long] {TREND} {A_nameDef} says the colony could grow {CROP} in {FIELD}, which needs the longer season and gives more for it. {B_nameDef} doesn't want to give up {THING}.</li>
       <li>[lowtech] The elders say the land isn't what it was. {TREND} {A_nameDef} wants {FIELD} put to {CROP}. {B_nameDef} says {THING} is what the colony has always grown there.</li>
+      <li>[industrial] {A_nameDef} has kept the weather in a notebook for years, and the numbers say it plainly. {TREND} {A_nameDef} wants {FIELD} sown with {CROP} instead of {THING}, something that suits the land as it is now. {B_nameDef} says {THING} has done well enough so far.</li>
+      <li>[spacer] {A_nameDef} has gone through the colony's climate records year by year. {TREND} {A_nameDef} wants {FIELD} sown with {CROP} instead of {THING}, to suit the land as it is now. {B_nameDef} isn't sure the change is real yet.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

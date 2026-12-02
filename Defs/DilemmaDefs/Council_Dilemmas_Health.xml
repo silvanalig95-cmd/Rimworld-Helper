@@ -32,6 +32,8 @@
       <li>[lowtech] {A_nameDef} washed {X_nameDef}'s body and sat by the grave until the fire went out. Now {A_pronoun} wants a day to walk the land alone before taking up the healer's work again.\n\n{B_nameDef} says {A_nameDef} shouldn't be alone at all.</li>
       <li>[trait:Kind|trait:Nervous] {A_nameDef} hasn't slept properly since {X_nameDef} died under {A_possessive} care. {A_nameDef} jumps at every knock on the infirmary door, and has asked for a day off in a voice the council had to lean in to hear.\n\n{B_nameDef} has offered to keep {A_objective} company.</li>
       <li>[skill:Medicine] {A_nameDef} used to hum at the infirmary bench. Since {X_nameDef} died under {A_possessive} hands, {A_nameDef} hasn't, and this morning asked the council for a day away from it all.\n\n{B_nameDef} has offered to spend the day with {A_objective}.</li>
+      <li>[industrial] Since {X_nameDef} died under {A_possessive} care, {A_nameDef} has kept working, short with everyone, scrubbing the same instruments twice. This morning {A_nameDef} asked the council for a day away from the infirmary. No patients, no bandages. One day.\n\nIf someone is hurt today, there's no one else who can do what {A_nameDef} does. {B_nameDef} has offered to spend the day with {A_objective}.</li>
+      <li>[spacer] {X_nameDef} died in {A_nameDef}'s care, and {A_nameDef} has been through the medical logs every night since, looking for what {A_pronoun} missed. This morning {A_nameDef} asked the council for one day away from the infirmary.\n\nIf someone is hurt today, there's nobody else who can do what {A_nameDef} does. {B_nameDef} has offered to spend the day with {A_objective}.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
@@ -181,6 +183,8 @@
       <li>[lowtech] The healer has set a day to cut {A_nameDef}. {B_nameDef}, who is family, says that in the old way the family sits together and agrees before such a thing is done. This time {B_nameDef} wasn't asked.</li>
       <li>[trait:Nervous|trait:Wimp] {A_nameDef} is to have an operation and is frightened of it. {B_nameDef} has asked the council to wait until the two of them have talked, and {A_nameDef} seems relieved that someone said it out loud.</li>
       <li>[old] {A_nameDef} has lived a long time and says the operation is {A_possessive} own business. {B_nameDef} says that is exactly why {B_pronoun} wants a say: {B_pronoun} would like a few more years of {A_objective}.</li>
+      <li>[industrial] {A_nameDef} is on the doctor's list for an operation, and {B_nameDef}, who is closer to {A_objective} than anyone, has come to the council about it. {B_nameDef} doesn't say the operation is wrong. {B_nameDef} says {B_pronoun} wasn't asked, that the anaesthetic alone is a risk, and that {B_pronoun} wants a day or two to talk it through with {A_nameDef} first.</li>
+      <li>[spacer] {B_nameDef} saw {A_nameDef}'s name on the infirmary's surgery list before anyone thought to tell {B_objective}. {B_nameDef}, who is closer to {A_nameDef} than anyone, doesn't say the operation is wrong. {B_nameDef} wants a day or two to go over the odds with {A_nameDef} and the doctor first.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>
@@ -243,6 +247,8 @@
       <li>[old] {A_nameDef} has brought several of the colony's children into the world and says {A_possessive} hands won't be steady forever. {A_nameDef} wants {B_nameDef} to start learning now.</li>
       <li>[afterraid] The last raid set {A_nameDef} thinking: had {A_pronoun} been hurt, who would have delivered the next baby? {A_nameDef} wants {B_nameDef} to start learning now, while there's time.</li>
       <li>[trait:Kind] {A_nameDef} says the colony's babies deserve two pairs of hands that know what they're doing, not one, and has asked for {B_nameDef} to learn.</li>
+      <li>[industrial] {A_nameDef} has delivered most of the colony's babies so far, and says it's time someone else learned, before the night a baby comes and {A_nameDef} is ill, or away, or laid up after a raid. {A_nameDef} has picked {B_nameDef}, and has the medical books out already.\n\nTeaching takes time that would otherwise go to work.</li>
+      <li>[spacer] {A_nameDef} has delivered most of the colony's children, and says the colony can't keep trusting the next birth to one pair of hands. {A_nameDef} wants {B_nameDef} trained: the procedures, the instruments, and the hours of practice in between.\n\nTeaching takes time that would otherwise go to work.</li>
     </texts>
     <defaultOption>1</defaultOption>
     <options>
