@@ -1036,7 +1036,8 @@ most sense." So, in this order, three builds at a time:
   content round 10's peoples and region (R10P), a review of the colonies, scenarios, places and the post (RCO),
   a review of the storyteller layer and its pace (RST), a review of content rounds 8 to 10 (RR8), a review of the
   hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB), a review of the
-  weather (RWE), a review of the calendar and the faith (RCF). Each is merged and released on its own.
+  weather (RWE), a review of the calendar and the faith (RCF), content round 11's council
+  questions and events, trade-offs rather than moods (R11C). Each is merged and released on its own.
 - **Done (2 December 2026, 0.370.0; round 10): the moods brought back to their balance targets**, in a worktree,
   merged; `docs/balance-report.md` regenerated (6 colonists, 12 in brackets): well run +7.6 (+6.8) to +5.0 (+4.8),
   average +3.0 to +2.0, neglectful -7.6 to -7.6 (-6.6), P99 well run +19.7 to +15.5, time with +12 or more 36% to 8%,
