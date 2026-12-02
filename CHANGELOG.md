@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Content round 11: the council and the map
+
+*2 December 2026, version 0.375.0*
+
+- Ten new council questions that change things on the map: a field on rich ground out past the fields, stone walls or a stone floor for the kitchen, the growers' winter at the bench or at the building, a gift for a cool neighbour, a path to the fields, the rough stone rooms smoothed, the butcher's table moved out of the kitchen, the spare weapons in the stores, the herd in the crops, and a runner sent for what the colony is short of.
+- Eight new events on the map: a carcass near the colony, a prisoner's bargain, wild healing herbs, rot in the wooden walls after a warm wet spell, a mild day in winter, eggs that could hatch, the stores full, and a weapon worn thin.
+- Every answer trades something real (goods, silver, work, skills, goodwill, the land or a building) rather than a mood, and the moods that come with them are small.
+- Every new council question opens in the tribal, medieval, industrial and spacer forms, with lines for the jungle, the marsh, the river, the desert, the hills and the cold lands.
+
 ## Content round 11: camps, the world and the road
 
 *2 December 2026, version 0.374.0*

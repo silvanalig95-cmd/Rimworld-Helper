@@ -1040,6 +1040,27 @@ most sense." So, in this order, three builds at a time:
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
   (R11W), and its people with rewards in the game rather than moods (R11P); a review of
   the things and buildings Rimfolk adds (RTB). Each is merged and released on its own.
+- **Done (2 December 2026, 0.375.0; round 11): content round 11, the council's questions and events on the map**, in
+  a worktree, merged; `docs/content-round-11-council.md`. Trade-offs rather than moods (17 small memories, at most +-2
+  for 3 days). Ten council questions (`Dilemmas/DilemmaWorkers_Round11Council.cs`; every opening in four ages and
+  plain, lines for six lands): the rich ground (a field on rich soil out past the fields, or 20 cells beside them;
+  holds on the save's map), wood or stone (a replacing blueprint for the kitchen's wooden walls, or a stone floor;
+  needs 4 wooden walls and 40 blocks), the growers' winter (a crafting lesson or a work party; four-season lands), a gift
+  for cool neighbours (80 raw food or the finest piece), the path to the fields (flagstone or planks to 30 cells), the
+  rough stone (floors or walls marked for smoothing), the butcher's block (reinstalled outside the kitchen, or a scrub),
+  the spare arms (sent to a people at peace, or a drill), the herd in the crops (a fence to 48 cells, or a herding
+  party), sent for it (a runner with medicine, food, steel or components: silver or a favour of 8 goodwill). Eight
+  events (`Happenings/Round11Events.cs`): a carcass near the colony (butcher or drag off; holds), a prisoner's bargain
+  (let go and walk to the cache, a lie one time in four), wild healing herbs (pick, or plant a healroot bed; holds),
+  rot in the timbers (a warm wet spell weakens up to six wooden walls; repair or mark for stone; holds on 6 of 18 days),
+  a mild day in winter (temperate every winter, never in boreal; a building party or a hunt through the harm budget),
+  eggs that could hatch, the stores full (a new stockpile or a clear-out bill), a weapon worn thin. `dilemma_balance`:
+  only plain refusals dominated. Not tried in the game: a stone-wall replacing blueprint over wood (greyed if refused),
+  growers clearing a rich-ground field, the butcher's table reinstalled with its bills, the herd behind the fence, the
+  carcass dragged, the prisoner's walk and the cache, the healroot bed, the rot and its repair, eggs hatching, the
+  clear-out bill, the spare weapon equipped, the frost record. Mods (subscribed, not enabled): Outland - More Floors
+  (https://steamcommunity.com/sharedfiles/filedetails/?id=2873199953, to 1.7; used automatically), Gerrymon's Misc
+  Props: Fences (3797400517, 1.6 and 1.7; one line to pick them). Tests: Round11CouncilTests.
 - **Done (2 December 2026, 0.374.0; round 11): content round 11, camps, the world, missions and encounters**, in a
   worktree, merged; `docs/content-round-11-world.md`. Triggers measured on the save's decoded world grid (130,536 land
   tiles): six world events (herb year 79%, lambing 93%, grass fire 27%, fever season 31% with the far errand's
