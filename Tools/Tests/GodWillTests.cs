@@ -33,8 +33,8 @@ public static class GodWillTests
             "every reason at once raises a god a little past its old chance, never without end");
         float stir = GodWillMath.Will(1f, 0f, 0f), held = GodWillMath.Will(0f, 1f, 0f), temper = GodWillMath.Will(0f, 0f, 1f);
         C(stir > none && held > none && temper > none, "a fitting stir, believers and a strong temper each raise it alone");
-        C(stir >= 0.9f && held >= 0.9f && temper >= 0.9f && stir <= 1.3f && held <= 1.3f && temper <= 1.3f,
-            "one reason at its strongest brings a god about as often as before the rule");
+        C(stir >= 0.8f && held >= 0.8f && temper >= 0.8f && stir <= 1.2f && held <= 1.2f && temper <= 1.2f,
+            "one reason at its strongest brings a god about as often as before the rule, or a little less (the gods rarer by default)");
         C(GodWillMath.Will(1f, 1f, 0f) > stir && GodWillMath.Will(1f, 1f, 1f) > GodWillMath.Will(1f, 1f, 0f), "two reasons count more than one, three more than two");
         bool rising = true;
         for (int i = 0; i < 10; i++)

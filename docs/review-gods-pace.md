@@ -78,9 +78,11 @@ council's questions of the gods, and the peoples' letters, envoys, holy wars, pi
 ## The rule: how much a god wants to involve itself
 
 `GodWillMath.Will(call, interest, temper)` = `Base + (Most - Base) * reason`, where `reason` = 1 - (1 - 0.8 call) (1 - 0.6
-interest) (1 - 0.6 temper): each reason (0 to 1) lifts what the others leave. `Base` is 0.2 (the random base: never
-nothing, so nobody can say a god will not come), `Most` is 1.5. One reason at its strongest brings a god about as often as
-before the rule (1.24 for a full call, 0.98 for full interest or a full temper); every reason at once about 1.46.
+interest) (1 - 0.6 temper): each reason (0 to 1) lifts what the others leave. `Base` is 0.12 (the random base: never
+nothing, so nobody can say a god will not come), `Most` is 1.3. One reason at its strongest brings a god about as often as
+before the rule or a little less (1.06 for a full call, 0.83 for full interest or a full temper); every reason at once
+about 1.28. (The worktree's first numbers were 0.2 and 1.5, a typical colony at 76 a year against 110; the lead lowered
+them at the merge so the gods are rarer by default, as the player asked: a typical colony 65, one that minds no god 22.)
 
 - **The world's call** (`GodWillMath.Call`): how strongly its stirs hold on the map now (`GodNear.Situation`: a drought,
   a storm, the moon, a herd, the dead lying, guests, machines, silver, a party, and now fire loose on the land for the god
@@ -99,13 +101,13 @@ before the rule (1.24 for a full call, 0.98 for full interest or a full temper);
 How it is applied: a source's chance is multiplied by the will (`GodWill.Chance`), and where a doing first picks a god, the
 god is picked by its weight times its will (`GodWill.Weight`), and a doing that rolls before it picks takes the will of the
 most willing god that could do it (`GodWill.Most`). The base rates in the code are left as they were written: they now mean
-"a god with a reason"; the will lowers them to a fifth for a god with none and raises them to about one and a half times
+"a god with a reason"; the will lowers them to an eighth for a god with none and raises them to about 1.3 times
 for one with every reason. Each doing keeps its own gap, its ramp and the memory that leans to a different form; there is
 no blanket cap (`GodPaceMath`'s rule).
 
-The wills the table uses: no reason 0.20; a god the colony has only heard of 0.28; the colony's god (its faith holds it, a
-devoted and a leaner on the map, a prayer lately, a little favour) 0.83; called (its stir, a deed in its domain, something
-the colony did, a place, believers, a strong temper) 1.39.
+The wills the table uses: no reason 0.12; a god the colony has only heard of 0.19; the colony's god (its faith holds it, a
+devoted and a leaner on the map, a prayer lately, a little favour) 0.69; called (its stir, a deed in its domain, something
+the colony did, a place, believers, a strong temper) 1.20.
 
 ## Before and after
 
@@ -113,24 +115,24 @@ From `python3 Tools/Balance/gods_pace.py` (60 runs of 10 years of 60 days, one h
 
 | Source | Before | After: no reason | After: heard of only | After: the colony's god | After: called | After: a typical colony |
 |---|---|---|---|---|---|---|
-| a god coming: the stranger at the gate, the sacred animal (no reason needed) | 0.73 | 0.29 | 0.37 | 0.70 | 0.82 | 0.74 |
-| a god with no body rising from the land (no reason needed) | 0.07 | 0.04 | 0.04 | 0.06 | 0.08 | 0.07 |
-| the gods' own happenings on the land, drawn (42, each by its reason) | 46.03 | 13.82 | 18.35 | 41.23 | 54.90 | 30.96 |
-| the gods' own happenings on the land with a chance of their own (9) | 8.50 | 2.04 | 2.81 | 7.28 | 10.94 | 5.14 |
-| between the colony's people, drawn (29) | 22.38 | 5.79 | 7.83 | 19.47 | 28.19 | 14.23 |
-| between the colony's people, following a moment (19) | 18.62 | 4.64 | 6.25 | 16.00 | 23.45 | 11.42 |
-| a god answering in the weather (a favour moved) | 3.69 | 2.92 | 3.04 | 3.65 | 4.03 | 3.72 |
-| the moon returning a deed by night | 0.84 | 0.21 | 0.29 | 0.74 | 1.08 | 0.83 |
-| the rock rumbling over deep mining (a mountain colony) | 3.75 | 1.20 | 1.55 | 3.37 | 4.47 | 3.61 |
-| a god's share of the priest's dreams | 3.06 | 0.96 | 1.30 | 2.77 | 3.62 | 2.94 |
-| the keeper of the dead keeping a new grave | 0.41 | 0.06 | 0.11 | 0.34 | 0.60 | 0.37 |
-| the god of silver answering a debt paid or let lapse | 0.73 | 0.15 | 0.20 | 0.61 | 0.99 | 0.68 |
-| a quarrel between two gods in the weather (no reason needed) | 0.18 | 0.05 | 0.07 | 0.16 | 0.22 | 0.16 |
-| one hunted for their gods' quarrel, at the gate (no reason needed) | 0.26 | 0.07 | 0.10 | 0.23 | 0.33 | 0.22 |
-| a pleased god's kindness at a home (one god, pleased) | 0.67 | 0.43 | 0.45 | 0.67 | 0.88 | 0.66 |
-| a favoured god's lasting gift (one god, favoured) | 0.40 | 0.35 | 0.37 | 0.43 | 0.49 | 0.43 |
-| **All of them** | 110.3 | 33.0 | 43.1 | 97.7 | 135.1 | 76.2 |
-| **With nothing calling the gods** (only what needs no reason) | 1.24 | 0.44 | 0.58 | 1.15 | 1.45 | 1.19 |
+| a god coming: the stranger at the gate, the sacred animal (no reason needed) | 0.73 | 0.21 | 0.30 | 0.64 | 0.80 | 0.68 |
+| a god with no body rising from the land (no reason needed) | 0.07 | 0.02 | 0.03 | 0.07 | 0.08 | 0.06 |
+| the gods' own happenings on the land, drawn (42, each by its reason) | 46.03 | 8.67 | 13.24 | 36.59 | 50.86 | 26.23 |
+| the gods' own happenings on the land with a chance of their own (9) | 8.50 | 1.26 | 1.94 | 6.21 | 9.74 | 4.24 |
+| between the colony's people, drawn (29) | 22.38 | 3.54 | 5.57 | 16.90 | 25.55 | 11.72 |
+| between the colony's people, following a moment (19) | 18.62 | 2.82 | 4.43 | 13.98 | 21.20 | 9.33 |
+| a god answering in the weather (a favour moved) | 3.69 | 2.64 | 2.80 | 3.48 | 3.88 | 3.57 |
+| the moon returning a deed by night | 0.84 | 0.13 | 0.20 | 0.66 | 0.98 | 0.73 |
+| the rock rumbling over deep mining (a mountain colony) | 3.75 | 0.77 | 1.14 | 3.00 | 4.14 | 3.29 |
+| a god's share of the priest's dreams | 3.06 | 0.60 | 0.92 | 2.47 | 3.37 | 2.66 |
+| the keeper of the dead keeping a new grave | 0.41 | 0.04 | 0.06 | 0.29 | 0.50 | 0.32 |
+| the god of silver answering a debt paid or let lapse | 0.73 | 0.09 | 0.14 | 0.52 | 0.89 | 0.58 |
+| a quarrel between two gods in the weather (no reason needed) | 0.18 | 0.03 | 0.05 | 0.14 | 0.20 | 0.14 |
+| one hunted for their gods' quarrel, at the gate (no reason needed) | 0.26 | 0.05 | 0.07 | 0.20 | 0.29 | 0.20 |
+| a pleased god's kindness at a home (one god, pleased) | 0.67 | 0.34 | 0.39 | 0.59 | 0.78 | 0.60 |
+| a favoured god's lasting gift (one god, favoured) | 0.40 | 0.31 | 0.33 | 0.40 | 0.45 | 0.37 |
+| **All of them** | 110.3 | 21.5 | 31.6 | 86.1 | 123.7 | 64.7 |
+| **With nothing calling the gods** (only what needs no reason) | 1.24 | 0.31 | 0.46 | 1.05 | 1.38 | 1.08 |
 
 Each column puts every god at that will; the kindness and the gift carry their own standing (pleased, favoured), and the
 weather's answer carries the act that moved the god. A typical colony: its faith holds three of the fifteen gods, it has

@@ -1028,6 +1028,34 @@ most sense." So, in this order, three builds at a time:
   world (R9W) and its people (R9P); a Quiet Wonders sweep of the map events, play-outs, peoples' events and PokéWorld's
   visits (QWS; the player: "are quiet wonders also considered for all kinsd of occurences besides gods? perhaps they also
   fit elsewhere"); and the gods' frequency (GWL, below). Each merged and released on its own.
+- **Done (2 December 2026, 0.351.0, the player's own request): how often the gods act, made to depend on the game.**
+  The player: "also review how frequent gods event and occurences are. they should not always be too common by default.
+  while there can always be a random general chance, but it should also be dynamic depending on what happens in the
+  game, whether the god "wants to involve themselves", meaning when something appropriate to the god happens, when there
+  is interest or belief in the god on the map character's, whether a god is satisfied or angry with pawns based on their
+  beliefs & actions etc. it should not just be completely random, otherwise it's not as convincing." In a worktree (GWL),
+  merged; `docs/review-gods-pace.md` (every source, before and after), `Tools/Balance/gods_pace.py` (the estimator).
+  `Gods/GodWillMath.cs`: a god's will = Base + (Most - Base) x reason, reason = 1 - (1 - 0.8 call)(1 - 0.6
+  interest)(1 - 0.6 temper); the call from its stirs (`GodNear.Situation`, a new stir `GodStir.Fire` for Smoulder),
+  deeds in its domain lately, colony acts that moved it by 3 or more, a quarrel it is in; interest from the map's
+  believers and those who dread it, its places, offerings and prayers lately, the book knowing it, the faith holding it;
+  temper from its standing either way. `Gods/GodWill.cs` reads the game (cached an hour per god and home; two dev
+  actions to the log, never shown). Wired: `OwnHappenings.Due` (and `Calls`), `OwnBetween.Follows`, 12 land happenings
+  with their own chance, the comings (the most willing god's will, the god picked by weight x will), the rising, the
+  Guest, the weather's answer, the moon's return, the deep rumble, Tamiu's grave, the god's dream, Ducat's debts,
+  `GodWorld.Factor` (kindness, the fever eased, wrath, gifts, a rival's undoing, the void), the quarrel and the ask; the
+  small sacred beast leans to believers (`GodWill.Lean`). Left: what only follows another doing (omens, stays,
+  presences, touch, the 19 follows) and the colonists' own acts. The worktree had Base 0.2 and Most 1.5 (a typical
+  colony 110 to 76 a year); the lead lowered them at the merge to 0.12 and 1.3 so the gods are rarer by default: per home
+  and 60-day year, all of the gods' doings 110 before; now 22 for a colony that minds no god, 32 for gods only heard of,
+  86 for the colony's own gods, 124 when called, 65 for a typical colony. To wire a new happening: its roll through
+  `GodWill.Chance(god, map, chance)` or `GodWill.Roll`; a pick of gods by `GodWill.Weight(god, map, w)` (a roll before
+  the pick times `GodWill.Most(candidates, map)`); a pick of pawns by `GodWill.Lean(god, pawn)`; anything through
+  `OwnHappenings.Due`, `Calls` or `OwnBetween.Follows` is wired already (`GodWillTests` names any new OwnHappening with
+  no pace). Not tried in the game: the dev action "Gods: how much each god wants to act here (log)" before and after a
+  shrine, an offering and a festival; a year to judge whether ignored gods feel too rare (levers `InterestPull`, `Base`).
+  Known: `Tools/Balance` (GodsSim) failed to build before this (`SettingsCatalog.cs` needs files it doesn't link). Tests:
+  GodWillTests.
 - **Done (2 December 2026, 0.350.0; part of round 9 above): the Quiet Wonders sweep**, in a worktree, merged;
   `docs/quiet-wonders-sweep.md`. `Integrations/QWSweepMath.cs` (names, counts, three special-made effects, each Pokémon
   type's own), `QWSweep.cs` (the map's moments: dust, earth, stone, fire, sparks, water, snow, leaves, memory lights),
@@ -1080,15 +1108,6 @@ most sense." So, in this order, three builds at a time:
   ransom paid hours before the people are defeated stays paid; the hamlet's harvest is vanilla crops. Not tried in the
   game: the walk home from a lost town, the trade-pact letter, the effects, the envoy's message. Tests:
   ReviewDiplomacyRegionTests.
-- **Under way (2 December 2026, the player's own request): how often the gods act, made to depend on the game.** The
-  player: "also review how frequent gods event and occurences are. they should not always be too common by default.
-  while there can always be a random general chance, but it should also be dynamic depending on what happens in the
-  game, whether the god "wants to involve themselves", meaning when something appropriate to the god happens, when there
-  is interest or belief in the god on the map character's, whether a god is satisfied or angry with pawns based on their
-  beliefs & actions etc. it should not just be completely random, otherwise it's not as convincing." Being built in a
-  worktree (GWL): every source of the gods' happenings measured, one shared rule of a god's will to involve itself (the
-  world's call, belief on the map, its temper with the people, a small random base), the default rates lowered. Round 9's
-  six new happenings of the gods (R9W) are wired through it at the merge.
 - **Done (29 November 2026, all eight picks: each god's own, shrines and offerings, the dead and remembrance, the gods'
   festivals, land and weather, people's moments, camps and visitors, its sounds; released in 0.345.0 and 0.346.0, the Done
   entries below): Quiet Wonders' effects for the gods and all of Rimfolk.** The player: "the Quiet Wonders mod should rewally also provide you with a ton of visual

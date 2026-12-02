@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The gods come when they have a reason
+
+*2 December 2026, version 0.351.0*
+
+- The gods turn up less often by chance alone, and a colony that pays them no mind will seldom meet them.
+- A god is more often seen when something on the land suits it, such as a storm, a drought, a full moon or a fire.
+- Where the colony's people believe in a god, keep its place and bring it offerings, it shows itself about as often as before.
+- A god that has been greatly pleased or angered is more likely to act.
+- When a god's doing turns to one of the colony, it more often turns to someone who believes in it or fears it.
+
 ## Quiet Wonders across the happenings
 
 *2 December 2026, version 0.350.0*

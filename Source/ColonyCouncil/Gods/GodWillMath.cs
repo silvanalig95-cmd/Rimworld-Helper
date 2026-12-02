@@ -20,17 +20,17 @@ namespace ColonyCouncil
     /// indifferent one least.</item>
     /// </list>
     /// With none of them a god keeps <see cref="Base"/> of its chance (never nothing: nobody can say it will not come); with
-    /// one reason it comes about as often as before this rule; with every reason at once up to <see cref="Most"/>. No blanket
+    /// one reason it comes about as often as before this rule, or a little less; with every reason at once up to <see cref="Most"/>. No blanket
     /// cap: each doing keeps its own gap, ramp and memory (GodPaceMath). Hidden state like the gods' favour: never shown, told
     /// or put in words. No game types, so Tools/Tests and Tools/Balance read the same numbers.
     /// </summary>
     public static class GodWillMath
     {
         /// <summary>The share of its chance a god with no reason at all keeps: the small random base (rare, never nothing).</summary>
-        public const float Base = 0.2f;
+        public const float Base = 0.12f;
 
         /// <summary>The most a god's will multiplies its chance by, with every reason at once.</summary>
-        public const float Most = 1.5f;
+        public const float Most = 1.3f;
 
         /// <summary>How far each reason alone lifts the will from <see cref="Base"/> toward <see cref="Most"/> at its strongest.</summary>
         public const float CallPull = 0.8f, InterestPull = 0.6f, TemperPull = 0.6f;
