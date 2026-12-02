@@ -383,7 +383,8 @@ namespace ColonyCouncil
         /// <summary>Raiders the colony knows of not listed as a warning to them, and why (World/Warnings.cs).</summary>
         private List<string> unlisted = new List<string>();
 
-        public override Vector2 InitialSize => new Vector2(600f, 860f);
+        // Within the screen with Rimfolk's moving windows off too (a 1280 by 720 screen is 720 high).
+        public override Vector2 InitialSize => new Vector2(600f, Mathf.Min(860f, UI.screenHeight - 40f));
 
         private static string title;
 

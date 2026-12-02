@@ -677,9 +677,13 @@
   <CC_Stakes_AdvisorOnly_Tip>No mood effects from this mod at all. Wishes and ambitions are pure suggestions.</CC_Stakes_AdvisorOnly_Tip>
   <CC_Settings_Wishes>Wishes</CC_Settings_Wishes>
   <CC_Settings_DaysBetweenWishes>Average days between new wishes: {0}</CC_Settings_DaysBetweenWishes>
+  <CC_Settings_DaysBetweenWishes_Tip>How often, on average, someone in the colony speaks up with a new wish. Lower means wishes come more often; higher means fewer of them.</CC_Settings_DaysBetweenWishes_Tip>
   <CC_Settings_MaxOpenWishes>Maximum open wishes at once: {0}</CC_Settings_MaxOpenWishes>
+  <CC_Settings_MaxOpenWishes_Tip>The most wishes that can wait for an answer at the same time. While this many are open, new wishes wait until one is granted, refused or lapses.</CC_Settings_MaxOpenWishes_Tip>
   <CC_Settings_WishDuration>How long wishes stay open: {0}</CC_Settings_WishDuration>
+  <CC_Settings_WishDuration_Tip>How long a wish stays open before it lapses. Higher gives you more time to grant it.</CC_Settings_WishDuration_Tip>
   <CC_Settings_Reward>Mood reward strength: {0}</CC_Settings_Reward>
+  <CC_Settings_Reward_Tip>How much mood a granted wish, a reached ambition or a welcome decision gives. At 100% they give what Rimfolk was balanced for.</CC_Settings_Reward_Tip>
   <CC_Settings_ForOthers>Kind colonists can ask on behalf of others</CC_Settings_ForOthers>
   <CC_Settings_ForOthers_Tip>A kind colonist may notice someone else's hardship and ask for them. Both are happier if it's granted.</CC_Settings_ForOthers_Tip>
   <CC_Settings_Petitions>Petitions</CC_Settings_Petitions>
@@ -690,11 +694,14 @@
   <CC_Settings_GrantedLetters_Tip>Off (default): a short message when a wish comes true.</CC_Settings_GrantedLetters_Tip>
   <CC_Settings_Meetings>Council meetings</CC_Settings_Meetings>
   <CC_Settings_DaysBetweenMeetings>Days between council meetings: {0}</CC_Settings_DaysBetweenMeetings>
+  <CC_Settings_DaysBetweenMeetings_Tip>How many days pass between council meetings, where the colony chooses its next ambition. A new colony's first meeting comes within four days.</CC_Settings_DaysBetweenMeetings_Tip>
   <CC_Settings_AmbitionDeadline>Time allowed for ambitions: {0}</CC_Settings_AmbitionDeadline>
+  <CC_Settings_AmbitionDeadline_Tip>How long the colony has to reach an ambition once the council has chosen it. Higher gives more time.</CC_Settings_AmbitionDeadline_Tip>
   <CC_Settings_MeetingsCallFromWork>Meetings call people from their work</CC_Settings_MeetingsCallFromWork>
   <CC_Settings_MeetingsCallFromWork_Tip>When a council meeting starts, the chair calls everyone over. Colonists put down ordinary work and walk to the meeting, and sleepers are woken (and grumble about it). No colonist is pulled from urgent work such as tending, rescues, surgery, firefighting or feeding, and children, the sick and the worn out are left to sleep.\n\nTurned off, colonists come only when they are free, as they would for a party.\n\nEither way, the letter says who came, who was late and who missed it.</CC_Settings_MeetingsCallFromWork_Tip>
   <CC_Settings_Touches>Personal touches</CC_Settings_Touches>
   <CC_Settings_DaysBetweenTouches>Average days between personal touches: {0}</CC_Settings_DaysBetweenTouches>
+  <CC_Settings_DaysBetweenTouches_Tip>How often, on average, a colonist plans a small piece of furniture for their own bedroom. Lower means more often.</CC_Settings_DaysBetweenTouches_Tip>
   <CC_Settings_Alerts>Alerts</CC_Settings_Alerts>
   <CC_Settings_AdvisorAlert>Alert for urgent advice</CC_Settings_AdvisorAlert>
   <CC_Settings_AdvisorAlert_Tip>Shows the council's most urgent concern in the alerts on the right.</CC_Settings_AdvisorAlert_Tip>
@@ -703,6 +710,7 @@
   <CC_Settings_Reset>Reset to defaults</CC_Settings_Reset>
 
   <CC_Settings_Penalty>Strength of downsides: {0}</CC_Settings_Penalty>
+  <CC_Settings_Penalty_Tip>How much mood an ignored wish, a broken promise or a slight costs. At 100% they cost what Rimfolk was balanced for; Demanding stakes add half again on top.</CC_Settings_Penalty_Tip>
   <CC_Settings_Jealousy>Jealousy and favoritism</CC_Settings_Jealousy>
   <CC_Settings_Jealousy_Tip>When a wish comes true, the jealous, the greedy, rivals and those who have waited longer may resent it, and some will ask for the same thing.</CC_Settings_Jealousy_Tip>
   <CC_Settings_EventWishes>Wishes after events</CC_Settings_EventWishes>
@@ -1076,6 +1084,7 @@ Granting one of {PAWN_possessive} wishes, or keeping a promise, can win {PAWN_ob
   <CC_Settings_Dilemmas>Council dilemmas: hard choices now and then</CC_Settings_Dilemmas>
   <CC_Settings_Dilemmas_Tip>Every so often the council has to settle something: a thief, a feud, a forgotten stash, a confession. Every answer costs someone something. They come more often while everyone is happy.</CC_Settings_Dilemmas_Tip>
   <CC_Settings_DaysBetweenDilemmas>Days between dilemmas: about {0}</CC_Settings_DaysBetweenDilemmas>
+  <CC_Settings_DaysBetweenDilemmas_Tip>About how many days pass between the council's questions. The gap varies by up to three tenths either way, and is shorter while the colony is in good spirits and longer while it is unhappy.</CC_Settings_DaysBetweenDilemmas_Tip>
   <CC_Dev_Dilemma>Dev: dilemma now</CC_Dev_Dilemma>
   <CC_Decree_NeedsGrief>Only while someone is grieving</CC_Decree_NeedsGrief>
 
@@ -1856,7 +1865,7 @@ Those against it ({WHO}) will trust the council less and resent it more than usu
   <CC_Settings_DeepHooks_Tip>Small, careful changes to how the game itself behaves (through Harmony), such as Rimfolk's hints in the game's own Needs tab. Each one switches itself off if it can't work with your other mods. Active now: {0}; skipped: {1}. Turning this off takes effect at once.</CC_Settings_DeepHooks_Tip>
   <CC_Settings_NeedsTabHints>... and in the game's Needs tab</CC_Settings_NeedsTabHints>
   <CC_Settings_NeedsTabHints_Tip>Hovering a mood in the game's own Needs tab also shows, at the end of the same tooltip, which mod it comes from, why it's there and what to do about it. A line at the top of the mood list sorts the moods by what you can do (you can fix, will pass, ideoligion, lifting); click it to open the Mood tab.</CC_Settings_NeedsTabHints_Tip>
-  <CC_Settings_LetterNotes>... and notes in the game's letters</CC_Settings_LetterNotes>
+  <CC_Settings_LetterNotes>Notes in the game's own letters</CC_Settings_LetterNotes>
   <CC_Settings_LetterNotes_Tip>Some of the game's own letters get a line of what Rimfolk knows: the nemesis riding with a raid (who now arrives with it), what was weighing on a colonist who breaks down, and, when a colonist dies, how long they'd been here and what they never got to do.</CC_Settings_LetterNotes_Tip>
 
   <!-- Notes added to the game's own letters (Social/LetterNotes.cs) -->

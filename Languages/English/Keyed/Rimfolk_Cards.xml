@@ -118,6 +118,7 @@
   <CC_Settings_LinkPreviews_Tip>In Rimfolk's windows, a name rested on for a moment shows a small card: who or what it is and what matters about it now. Move the mouse into it to keep it open, and click it to open the whole card. Off, a name still opens its card on a click.</CC_Settings_LinkPreviews_Tip>
   <CC_SetNote_LinkPreviews>Rest the mouse on a name in Rimfolk's windows: a small card says who or what it is.</CC_SetNote_LinkPreviews>
   <CC_Settings_LinkPreviewDelay>Pause before a preview: {0} seconds</CC_Settings_LinkPreviewDelay>
+  <CC_Settings_LinkPreviewDelay_Tip>How long the mouse must rest on a name in Rimfolk's windows before a small preview of its card shows.</CC_Settings_LinkPreviewDelay_Tip>
   <CC_SetNote_LinkPreviewDelay>How long the mouse rests on a name before its preview shows.</CC_SetNote_LinkPreviewDelay>
 
 </LanguageData>

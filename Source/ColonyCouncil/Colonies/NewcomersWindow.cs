@@ -44,7 +44,8 @@ namespace ColonyCouncil
         private static readonly Vector2 ConfirmButtonSize = new Vector2(150f, 38f);
         private static readonly FloatRange ExcludeBiologicalAgeRange = new FloatRange(12.1f, 13f);
 
-        public override Vector2 InitialSize => new Vector2(1020f, 790f);
+        // Within the screen with Rimfolk's moving windows off too (a 1280 by 720 screen is 720 high).
+        public override Vector2 InitialSize => new Vector2(Mathf.Min(1020f, UI.screenWidth - 20f), Mathf.Min(790f, UI.screenHeight - 40f));
 
         private static List<Pawn> Pawns => Find.GameInitData.startingAndOptionalPawns;
 

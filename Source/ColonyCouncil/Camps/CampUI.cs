@@ -206,7 +206,8 @@ namespace ColonyCouncil
             closeOnClickedOutside = false;
         }
 
-        public override Vector2 InitialSize => new Vector2(640f, 720f);
+        // Within the screen with Rimfolk's moving windows off too (a 1280 by 720 screen is 720 high).
+        public override Vector2 InitialSize => new Vector2(640f, Mathf.Min(720f, UI.screenHeight - 40f));
 
         protected override void DoFramedContents(Rect inRect)
         {

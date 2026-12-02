@@ -18,7 +18,7 @@
       </li>
       <li>
         <heading>How the targets are worked out</heading>
-        <text>Food is weighed by its nutrition and storage by its cells, never by the number of pieces: a big pile of a crop with little nutrition in each piece is a small stock. A target is a day's use times the days set in the settings (Building, Planning ahead), cut to what keeps before it rots and to the room in the stores.</text>
+        <text>Food is weighed by its nutrition and storage by its cells, never by the number of pieces: a big pile of a crop with little nutrition in each piece is a small stock. A target is a day's use times the days set in the settings (What's on, Planning ahead), cut to what keeps before it rots and to the room in the stores.</text>
         <table>
           <li>Stock | A day | To keep</li>
           <li>Meals | The hunger of everyone who eats here (or what the record shows, if more) | 2 days by default; without a freezer no more than half the days a meal keeps (2 for a simple meal)</li>

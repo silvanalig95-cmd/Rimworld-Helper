@@ -77,8 +77,11 @@ namespace ColonyCouncil
         public bool IsField => !notAField;
 
         /// <summary>
-        /// Drawn under the switch it hangs on, when that switch is on the same page (a rate or a knob on another page
-        /// stands alone). Worked out once, when the catalog is built.
+        /// Drawn under the switch it hangs on, when that switch is under the same heading on the same page; a row whose
+        /// switch is elsewhere (the deeper game hooks at the What's on page's foot, the world's memory in another section,
+        /// a rate on another page) stands alone, greyed with the reason while that switch is off. Until the interface
+        /// review a row was indented under a switch anywhere on its page, so 42 rows looked as if they hung under the row
+        /// above them. Worked out once, when the catalog is built.
         /// </summary>
         public bool Indented { get; internal set; }
 
@@ -219,8 +222,8 @@ namespace ColonyCouncil
             Build();
             foreach (var e in all)
             {
-                string parent = e.Parent;
-                e.Indented = parent != null && Find(parent)?.page == e.page;
+                var parent = e.Parent == null ? null : Find(e.Parent);
+                e.Indented = parent != null && parent.page == e.page && parent.section == e.section;
             }
             BuildPresets();
         }
@@ -1016,13 +1019,17 @@ namespace ColonyCouncil
         /// <summary>
         /// The parts the "what's on" setups and story-rich reach: the What's on page's sections about the colony's life
         /// and its world (the council, people's lives, bonds, the story, strangers, Rimfolk's events, world events, the region,
-        /// the bonds with other peoples, neighbours and letters). The tools after them (journeys, the weather, building, the
-        /// planner, the automations, planning ahead, the hooks) are the player's own and no setup touches them.
+        /// the bonds with other peoples, the gods, neighbours and letters, the living land and the wild, and a colonist's
+        /// personal touches to their room). The tools (journeys, many colonies, the weather, the build menu, the stores, the
+        /// planner, the automations, planning ahead, the trade screen, the hooks) are the player's own and no setup touches
+        /// them. The land, the wild and the personal touches were left out until the interface review, so Council
+        /// only and Advisor only kept them on although their tooltips said every other part goes off.
         /// </summary>
         public static readonly string[] SystemSections =
         {
             "CC_Settings_Layers", "CC_SetSec_Lives", "CC_Settings_Bonds", "CC_SetSec_Story", "CC_Settings_Strangers", "CC_Settings_WorldEventsHeader",
-            "CC_Settings_WorldSituationsHeader", "CC_SetSec_Region", "CC_SetSec_Peoples", "CC_SetSec_Gods", "CC_SetSec_Neighbours"
+            "CC_Settings_WorldSituationsHeader", "CC_SetSec_Region", "CC_SetSec_Peoples", "CC_SetSec_Gods", "CC_SetSec_Neighbours", "CC_SetSec_Land",
+            "CC_SetSec_Wild", "CC_Settings_Touches"
         };
 
         /// <summary>The council and the colony's story: what "Council only" keeps on.</summary>
@@ -1034,8 +1041,16 @@ namespace ColonyCouncil
         /// <summary>Every switch of a part of the colony's life, in the setups' order: the What's on page's rows under <see cref="SystemSections"/>.</summary>
         public static IEnumerable<SettingEntry> Systems => all.Where(e => e.page == SettingsPage.WhatsOn && e.kind == SettingKind.Toggle && SystemSections.Contains(e.section));
 
-        /// <summary>A system's own switch, not one that hangs under another's (those keep their values while their parent is off).</summary>
-        public static bool TopLevel(SettingEntry e) => !e.Indented;
+        /// <summary>
+        /// A system's own switch, which the quick setups set: one with no switch above it, or whose switch above is none the
+        /// setups set (the deeper game hooks). One under another system's switch keeps its value while that one is off, so
+        /// the player's choice comes back with it.
+        /// </summary>
+        public static bool TopLevel(SettingEntry e)
+        {
+            string parent = e.Parent;
+            return parent == null || !Systems.Any(s => s.id == parent);
+        }
 
         private static void BuildPresets()
         {

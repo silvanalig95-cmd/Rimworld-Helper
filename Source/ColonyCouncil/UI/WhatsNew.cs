@@ -117,7 +117,11 @@ namespace ColonyCouncil
             CouncilSettings.SaveNow();
         }
 
-        public static void Send()
+        /// <summary>
+        /// The letter: the newest round with its points and, when more updates came since <paramref name="lastSeen"/> (the
+        /// version the player saw before this one), the others by title, newest first (WhatsNewMath).
+        /// </summary>
+        public static void Send(string lastSeen = null)
         {
             var page = Page;
             var round = page?.Latest;
@@ -128,6 +132,19 @@ namespace ColonyCouncil
             {
                 text.Append("\n\n").Append(round.title).Append(" (").Append(When(round)).Append(")");
                 foreach (var p in round.points ?? new List<string>()) text.Append("\n  - ").Append(p);
+                var rounds = page.rounds.Where(r => r != null).ToList();
+                var missed = WhatsNewMath.MissedBesidesNewest(rounds.Select(r => r.version).ToList(), lastSeen);
+                if (missed.Count > 0)
+                {
+                    text.Append("\n\n").Append("CC_WhatsNew_AlsoSince".Translate(lastSeen.Named("SEEN")).Resolve());
+                    int named = WhatsNewMath.Named(missed.Count);
+                    for (int i = 0; i < named; i++)
+                    {
+                        var r = rounds[missed[i]];
+                        text.Append("\n  - ").Append(r.title).Append(" (").Append(r.version).Append(")");
+                    }
+                    if (missed.Count > named) text.Append("\n  - ").Append("CC_WhatsNew_AndMore".Translate((missed.Count - named).Named("COUNT")).Resolve());
+                }
             }
             text.Append("\n\n").Append("CC_WhatsNew_More".Translate());
             var def = DefDatabase<LetterDef>.GetNamedSilentFail("Council_UpdateLetter");
@@ -202,8 +219,10 @@ namespace ColonyCouncil
             due = false;
             try
             {
+                // The version seen before, read before it is marked seen, so the letter can name every update missed since.
+                string seen = ColonyCouncilMod.Settings?.lastSeenVersion;
                 WhatsNew.MarkSeen();
-                WhatsNew.Send();
+                WhatsNew.Send(seen);
             }
             catch (System.Exception e)
             {
