@@ -90,7 +90,7 @@ namespace ColonyCouncil
             {
                 try
                 {
-                    Prune();
+                    Prune(true);
                 }
                 catch (Exception e)
                 {
@@ -196,7 +196,7 @@ namespace ColonyCouncil
         /// Drops the hearts of the dead, the destroyed and those no longer the colony's (kidnapped, gone, banished). A
         /// colonist away on a caravan or at an outpost keeps theirs.
         /// </summary>
-        public void Prune()
+        public void Prune(bool saving = false)
         {
             if (hearts.Count == 0) return;
             List<Pawn> gone = null;
@@ -205,16 +205,34 @@ namespace ColonyCouncil
                 var p = kv.Key;
                 bool keep = p != null && !p.Dead && !p.Destroyed && !p.Discarded && p.Faction == Faction.OfPlayer && !p.IsPrisoner && Heart.Eligible(p, false);
                 if (keep) continue;
+                // Time off under way is put back first, on the hour rather than while the game saves (their timetable is the pawn's).
+                if (saving && kv.Value != null && kv.Value.AnyOff) continue;
                 (gone ??= new List<Pawn>()).Add(p);
             }
             if (gone == null) return;
-            foreach (var p in gone) hearts.Remove(p);
+            foreach (var p in gone) Forget(p);
         }
 
-        /// <summary>Forgets one colonist at once (they died or left).</summary>
+        /// <summary>
+        /// Forgets one colonist at once (they died, left, or were arrested). A day off or a bad afternoon under way ends quietly
+        /// first, so the hours it gave to recreation go back to what they were: an arrested colonist let out again, or one who
+        /// came back, kept them as recreation for good.
+        /// </summary>
         public void Forget(Pawn p)
         {
-            if (p != null) hearts.Remove(p);
+            if (p == null) return;
+            if (hearts.TryGetValue(p, out var h) && h != null && h.AnyOff)
+            {
+                try
+                {
+                    HeartTimeOff.End(p, h, Find.TickManager?.TicksGame ?? 0, false, null, true);
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("heart time off at a farewell", e);
+                }
+            }
+            hearts.Remove(p);
         }
     }
 
@@ -330,7 +348,10 @@ namespace ColonyCouncil
             var t = comp?.happenings;
             if (t != null)
             {
-                int fights = t.raids.Count(r => r != null && r.faction != null && (r.map == null || r.map == map) && r.tick - now < GenDate.TicksPerDay * 15);
+                // A fight promised by a people since at peace with the colony, or gone, never comes (HappeningTracker drops it when due):
+                // no dread of it meanwhile.
+                int fights = t.raids.Count(r => r != null && r.faction != null && !r.faction.defeated && r.faction.HostileTo(Faction.OfPlayer)
+                                                && (r.map == null || r.map == map) && r.tick - now < GenDate.TicksPerDay * 15);
                 if (fights > 0) dread.Add(("CC_Heart_Cause_FightComing".Translate(), Mathf.Min(8f, 4f * fights)));
                 if (Debts.AnyOwed(t)) dread.Add(("CC_Heart_Cause_Debt".Translate(), 3f));
             }

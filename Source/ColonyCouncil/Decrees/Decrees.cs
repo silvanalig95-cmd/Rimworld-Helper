@@ -1009,7 +1009,12 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>Puts the decrees' hediffs on everyone of the colony they apply to, and takes off the ones that ended.</summary>
+        /// <summary>
+        /// Puts the decrees' hediffs on everyone of the colony they apply to, and takes off the ones that ended. Someone no
+        /// longer one of the colony's free people (arrested and held, gone over to another people, still on a map or in a
+        /// caravan) keeps none of them: the list of the colony's people never reached them, so a fast or long hours stayed on
+        /// an arrested colonist for good.
+        /// </summary>
         public void SyncHediffs()
         {
             var wanted = new HashSet<HediffDef>(active.Where(a => a.def.hediff != null).Select(a => a.def.hediff));
@@ -1030,6 +1035,44 @@ namespace ColonyCouncil
                     else if (!applies && existing != null) p.health.RemoveHediff(existing);
                 }
             }
+            TakeOffOthers();
+        }
+
+        private static HashSet<HediffDef> decreeHediffs;
+        private static int decreeHediffsGeneration = -1;
+
+        /// <summary>Every decree's hediff, gathered once a game's defs.</summary>
+        private static HashSet<HediffDef> DecreeHediffs
+        {
+            get
+            {
+                if (decreeHediffs == null || decreeHediffsGeneration != DefRefs.Generation)
+                {
+                    decreeHediffs = new HashSet<HediffDef>(DefDatabase<DecreeDef>.AllDefsListForReading.Where(d => d.hediff != null).Select(d => d.hediff));
+                    decreeHediffsGeneration = DefRefs.Generation;
+                }
+                return decreeHediffs;
+            }
+        }
+
+        private static readonly List<Hediff> takeOffTmp = new List<Hediff>();
+
+        /// <summary>A decree's hediff on anyone on the maps or in caravans who isn't one of the colony's free people comes off.</summary>
+        private static void TakeOffOthers()
+        {
+            var defs = DecreeHediffs;
+            if (defs.Count == 0) return;
+            foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive)
+            {
+                if (p?.RaceProps == null || !p.RaceProps.Humanlike || p.IsFreeColonist) continue;
+                var hs = p.health?.hediffSet?.hediffs;
+                if (hs == null) continue;
+                takeOffTmp.Clear();
+                for (int i = 0; i < hs.Count; i++)
+                    if (hs[i]?.def != null && defs.Contains(hs[i].def)) takeOffTmp.Add(hs[i]);
+                foreach (var h in takeOffTmp) p.health.RemoveHediff(h);
+            }
+            takeOffTmp.Clear();
         }
 
         public void ExposeData()

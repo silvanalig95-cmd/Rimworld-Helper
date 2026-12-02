@@ -130,7 +130,7 @@
     <effects>
       <li>Wounds heal 20% faster and immunity builds 8% faster.</li>
       <li>Everyone works 5% slower, covering for the sick.</li>
-      <li>Doctors, the sickly, the wounded and the lazy like it; the industrious hate it, and hard workers and the tough dislike it.</li>
+      <li>The sickly love it and doctors, the wounded and the lazy like it; the industrious hate it, and hard workers and the tough dislike it.</li>
     </effects>
     <support>
       <plain>
@@ -256,7 +256,7 @@
     <heartCost>a day with everyone working 15% slower and eating more, and standards rise a little</heartCost>
     <effects>
       <li>A day: everyone gets hungry 40% faster and eats more.</li>
-      <li>Everyone works 15% slower, and standards rise slightly.</li>
+      <li>Everyone works 15% slower, and standards rise slightly. With "Answers play out on the map" on, the colony sits down that afternoon or evening to a meal of the best food in the stores.</li>
       <li>Most colonists like it and gourmands and the greedy love it; ascetics and the industrious dislike it.</li>
     </effects>
     <support>

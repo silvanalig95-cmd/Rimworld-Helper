@@ -6,5 +6,7 @@
     decree in its form of the moment, and two that overlap don't run together.
   -->
   <CC_Decree_Overlaps>{DECREE} is in force, and the two don't run together.</CC_Decree_Overlaps>
+  <!-- On each card, the decrees it can't be in force with (a fast and a feast day, long hours and days of rest...). -->
+  <CC_Decree_NotTogether>Doesn't run at the same time as {LIST}.</CC_Decree_NotTogether>
 
 </LanguageData>

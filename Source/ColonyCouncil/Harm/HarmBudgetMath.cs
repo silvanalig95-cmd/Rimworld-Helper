@@ -297,8 +297,8 @@ namespace ColonyCouncil
     /// shared cap and its exclusions stand as they were (HarmMath.Bar).
     /// <list type="bullet">
     /// <item>The budget: the founding kinds switched on, their base rates together (<see cref="Budget"/>).</item>
-    /// <item>Variety (<see cref="Variety"/>): a kind just come weighs 0.4 of its rate, back to all of it over fifteen days
-    /// (a quadrum) since it last hurt someone.</item>
+    /// <item>Variety (<see cref="Variety"/>): a kind just come weighs a quarter of its rate, back to all of it over
+    /// thirty days (two quadrums) since it last hurt someone.</item>
     /// <item>The pass (<see cref="Passes"/>): its variety times the budget over the kinds on, each its base rate times its
     /// variety; so the kinds' base rates times their passes always add up to the budget. Never more than twice a kind's
     /// own rate.</item>
@@ -309,10 +309,10 @@ namespace ColonyCouncil
     {
         public const int DayTicks = HarmMath.DayTicks;
 
-        /// <summary>Days over which a kind that came gets back its whole share: a quadrum.</summary>
+        /// <summary>Days over which a kind that came gets back its whole share: two quadrums.</summary>
         public const float VarietyDays = 30f;
 
-        /// <summary>A kind just come weighs this much less (0.6 less: 0.4 of its rate), easing off over <see cref="VarietyDays"/>.</summary>
+        /// <summary>A kind just come weighs this much less (three quarters less: a quarter of its rate), easing off over <see cref="VarietyDays"/>.</summary>
         public const float VarietyDip = 0.75f;
 
         /// <summary>No kind passes at more than twice its own rate, however many others rest.</summary>
@@ -322,7 +322,7 @@ namespace ColonyCouncil
         public const float LongAgo = 9999f;
 
         /// <summary>
-        /// How much a kind weighs now by when it last came: 0.4 the day it came, rising evenly to 1 over fifteen days;
+        /// How much a kind weighs now by when it last came: a quarter the day it came, rising evenly to 1 over thirty days;
         /// 1 for one that never came (or a time from a save played on: <paramref name="daysSince"/> below nothing).
         /// </summary>
         public static float Variety(float daysSince)

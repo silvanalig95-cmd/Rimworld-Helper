@@ -163,6 +163,8 @@ namespace ColonyCouncil
                 if (p.Dead || other.Dead || !Heart.Eligible(other)) return;
                 string line = Flavor.FromPool(KindPool, p, null, null, tags.ToArray());
                 if (!line.NullOrEmpty()) Speech.Say(p, line, other);
+                // Shown over the one who hears it: Quiet Wonders' sparkles, else the game's heart.
+                QWHeart.KindWord(p, other);
                 var memories = other.needs?.mood?.thoughts?.memories;
                 if (S.MoodEffects && memories != null && ThoughtMaker.MakeThought(KindWordDef) is Thought_Memory t)
                 {

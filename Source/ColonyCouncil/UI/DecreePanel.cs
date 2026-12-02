@@ -450,6 +450,9 @@ namespace ColonyCouncil
             // One faith for the colony: which faith it names (Decrees/DecreeFaith.cs).
             string faithLine = DecreeFaith.CardLine(def);
             if (faithLine != null) l.effects += "\n- " + faithLine;
+            // The decrees it doesn't run together with (DecreeMath.Excludes), named before it's tried rather than after.
+            string apartLine = ApartLine(def);
+            if (apartLine != null) l.effects += "\n- " + apartLine;
             var req = tracker.RequestFor(def);
             l.asked = req?.pawn != null;
             l.note = req?.pawn == null ? null
@@ -517,6 +520,21 @@ namespace ColonyCouncil
             l.height = Mathf.Max(h, Mathf.Max(74f, acts));
             layouts[def] = l;
             return l;
+        }
+
+        /// <summary>
+        /// "Doesn't run at the same time as festival days and a fast.": the decrees this one can't be in force with, those this
+        /// game lists (another age's form, another faith's, a missing mod's left out). Null when there are none.
+        /// </summary>
+        private static string ApartLine(DecreeDef def)
+        {
+            var names = new List<string>();
+            foreach (var other in DecreeMath.ApartFrom(def.defName))
+            {
+                var d = DefDatabase<DecreeDef>.GetNamedSilentFail(other);
+                if (d != null && !d.Hidden) names.Add(d.label);
+            }
+            return names.Count == 0 ? null : "CC_Decree_NotTogether".Translate(TextUtil.JoinAnd(names).Named("LIST")).Resolve();
         }
 
         /// <summary>

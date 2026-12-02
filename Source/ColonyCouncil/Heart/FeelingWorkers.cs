@@ -18,7 +18,8 @@ namespace ColonyCouncil
             int now = Find.TickManager.TicksGame;
             bool here = map.map != null && p.Spawned && p.Map == map.map;
             if (here && map.threat) sink.Add(p.Drafted ? 8f : 6f, "CC_Heart_Cause_Hostiles".Translate());
-            if (p.Downed) sink.Add(8f, "CC_Heart_Cause_Downed".Translate());
+            // The fear of lying helpless is the first day's; danger and pain are counted on their own.
+            if (p.Downed && HeartFeltMath.DownedBuilds(heart.downedHours)) sink.Add(8f, "CC_Heart_Cause_Downed".Translate());
             float pain = p.health?.hediffSet?.PainTotal ?? 0f;
             if (pain >= 0.15f) sink.Add(pain * 20f, "CC_Heart_Cause_Pain".Translate());
             var mind = p.mindState;

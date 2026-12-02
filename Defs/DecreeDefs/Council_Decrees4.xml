@@ -91,7 +91,7 @@
     <effects>
       <li>Everyone's schedule is set to sleep from ten at night until six in the morning (night owls and anyone who never needs sleep keep their hours); the schedule goes back when it ends.</li>
       <li>Social fights happen 60% less often.</li>
-      <li>The nervous like it; the industrious and the abrasive hate it, and most people dislike being sent to bed.</li>
+      <li>The volatile love it and the nervous like it, and ascetics and night owls don't mind; the industrious and the abrasive hate it, and most people dislike being sent to bed.</li>
     </effects>
     <support>
       <plain>
@@ -143,7 +143,7 @@
     </reactions>
     <effects>
       <li>Everyone who can fight practices shooting and melee a little every waking hour, for twelve days.</li>
-      <li>Everyone works 3% slower.</li>
+      <li>Everyone works 3% slower. With "Answers play out on the map" on, the colony holds its first muster that evening.</li>
       <li>Fighters and the bloodthirsty like it; wimps, the kind and those whose ideoligion abhors violence dislike it; most people don't mind.</li>
     </effects>
     <support>
@@ -246,7 +246,7 @@
     <heartCost>everyone works 8% slower for three days</heartCost>
     <effects>
       <li>Those of the colony's ideoligion grow 3% more certain of it each day (half again with a chaplain), and everyone keeps a little steadier.</li>
-      <li>Everyone works 8% slower.</li>
+      <li>Everyone works 8% slower. With "Answers play out on the map" on, the colony gathers for prayers on the first evening.</li>
       <li>The devout love it and the faithful like it; those of another ideoligion, those who despise religion and the industrious dislike it.</li>
     </effects>
     <support>
@@ -435,7 +435,7 @@
     <effects>
       <li>Illnesses pass between people sharing a bedroom a fifth as often, and immunity builds 6% faster.</li>
       <li>Fewer visitors and travelers come: Rimfolk's visitor events come about a third as often.</li>
-      <li>Social impact down 10% and work 4% slower. The sickly and doctors like it; the sociable and the kind dislike it.</li>
+      <li>Social impact down 10% and work 4% slower. The sickly love it and doctors and the volatile like it; the sociable and the kind dislike it.</li>
     </effects>
     <support>
       <plain>

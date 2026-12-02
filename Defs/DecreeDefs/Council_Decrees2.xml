@@ -269,7 +269,7 @@
     <heartCost>everyone works 10% slower for three days</heartCost>
     <effects>
       <li>Everyone works 10% slower.</li>
-      <li>Strain drains 75% faster while it lasts.</li>
+      <li>Strain drains 75% faster while it lasts. With "Answers play out on the map" on, the rest of the first day's working hours become free time for everyone but the industrious.</li>
       <li>Most colonists like it and the lazy love it; the industrious hate it and hard workers dislike it.</li>
     </effects>
     <support>

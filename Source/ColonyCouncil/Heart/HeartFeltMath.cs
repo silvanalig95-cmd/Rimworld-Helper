@@ -154,6 +154,29 @@ namespace ColonyCouncil
         /// <summary>Being downed: once a downing.</summary>
         public const float DownedWeight = 22f;
 
+        /// <summary>
+        /// A downing weighs once, when it begins: down now and not at the last look. A downing already under way when a game is
+        /// loaded counts as seen (HeartLogic.Peek), so loading again and again while someone lies down adds nothing (it added a
+        /// whole downing's weight each time, up to the most the weights hold strain at).
+        /// </summary>
+        public static bool NewDowning(bool down, bool wasDowned) => down && !wasDowned;
+
+        /// <summary>
+        /// Being downed is a shock for its first day: the strain of it (and the fear of lying helpless) comes for so many hours
+        /// of a downing, not for as long as they lie down. Before, someone kept down for days (a spine, both legs) built it every
+        /// hour with nothing to ease it, and stayed at the top of strain until they were up again.
+        /// </summary>
+        public const float DownedShockHours = 24f;
+
+        /// <summary>Being downed still builds strain after so many hours of the downing.</summary>
+        public static bool DownedBuilds(float hoursDown) => !float.IsNaN(hoursDown) && hoursDown < DownedShockHours;
+
+        /// <summary>
+        /// The quiet of the hour eases them: no danger here, little pain, and up and about, or down but lying in a bed and
+        /// looked after (before, nobody down was ever calm, so a long downing eased only in sleep).
+        /// </summary>
+        public static bool Calm(bool danger, bool downed, bool inBed, float pain) => !danger && pain < 0.3f && (!downed || inBed);
+
         /// <summary>A fight at home going badly, while it lasts: by how many of the colony's own are down.</summary>
         public static float RaidWeight(int downed) => downed <= 0 ? 0f : Math.Min(36f, 12f + 8f * downed);
 
