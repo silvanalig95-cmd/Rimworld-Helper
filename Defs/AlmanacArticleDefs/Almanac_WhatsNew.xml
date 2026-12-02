@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.363.0</version>
+        <date>2 December 2026</date>
+        <title>The practical helpers, reviewed</title>
+        <points>
+          <li>The base review no longer offers to take down a pen's gate, and neither does the automation, because a fence counts as a wall beside a door.</li>
+          <li>Walls and doors still being built, and power lines still being laid, are no longer offered for taking down as leftovers.</li>
+          <li>A floor picked in the floor picker that the colony can't lay gives way to the plan's own floor, and the room planner's choices start fresh when another save is loaded.</li>
+          <li>The freezer's airlock is planned with a door the colony can build and walls of material it has in store.</li>
+          <li>Builders leaving trees to the cutters no longer keep marks from a save loaded earlier.</li>
+          <li>The people's sculpture finds the colony's hall by its tables and games, and with Quiet Wonders dust shows where an animal knocks a stack over.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.362.0</version>
         <date>2 December 2026</date>
         <title>The colony's voice and memory, reviewed</title>

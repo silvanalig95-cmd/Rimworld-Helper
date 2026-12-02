@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The practical helpers, reviewed
+
+*2 December 2026, version 0.363.0*
+
+- The base review no longer offers to take down a pen's gate, and neither does the automation, because a fence counts as a wall beside a door.
+- Walls and doors still being built, and power lines still being laid, are no longer offered for taking down as leftovers.
+- A floor picked in the floor picker that the colony can't lay gives way to the plan's own floor, and the room planner's choices start fresh when another save is loaded.
+- The freezer's airlock is planned with a door the colony can build and walls of material it has in store.
+- Builders leaving trees to the cutters no longer keep marks from a save loaded earlier.
+- The people's sculpture finds the colony's hall by its tables and games, and with Quiet Wonders dust shows where an animal knocks a stack over.
+
 ## The colony's voice and memory, reviewed
 
 *2 December 2026, version 0.362.0*

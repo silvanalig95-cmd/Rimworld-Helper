@@ -1034,6 +1034,20 @@ most sense." So, in this order, three builds at a time:
   integrations with the player's other mods (RIN), a review of the colony's voice and memory (RVO), a review of the interface, the Almanac and the
   advisor (RUI), a review of the practical helpers: building, fields, hauling, gear, animals (RQL),
   content round 10's peoples and region (R10P). Each is merged and released on its own.
+- **Done (2 December 2026, 0.363.0; round 10): a review of the practical helpers**, in a worktree, merged;
+  `docs/review-practical-helpers.md`. Fixed in the base review (`Building/BaseReview.cs`, `BaseReviewMath.ClosesSide`):
+  a pen's gate between fences read as a pointless door (a fence now closes a door's side, `isFence`); walls still going
+  up read as stubs (a run with a wall, door or fence blueprint or frame beside it is not one; Replace Stuff's frames
+  count); doors in a wall still going up skipped (`BesideWallToCome`); a half-laid power line not offered as orphan
+  conduits (`BuildingOnOrBeside`). A floor picked that the loaded colony can't lay gives way to the plan's own
+  (`RoomPlanConfig.ChosenFloorHolds`), the configs reset on another game. The freezer airlock takes the colony's own
+  door and walls of a stored material (`MaterialPicker`). The builders-and-trees caches reset on a game change.
+  `WorkThatStays.Hall` accepts `RoomUtil.IsCommonRoom`. Quiet Wonders' dust where an animal knocks a stack over. Words
+  in `Rimfolk_Base.xml` say what is left out. Read and sound: `Avail.CanBuild`, hauling, bills, shelf reserves, build
+  priorities, fields by the weather, pet hunts, animal moments, gear picks, MaterialChoice, bed rest and medicine
+  (stand down with Smart Medicine), outsider tending, medic kits. Not tried in the game: a pen's gate and the review
+  page, a room built off a wall with the automation on, a conduit toward a generator blueprint, the floor picker after
+  loading a younger save, a ruin's freezer with an ancient door. Tests: ReviewPracticalHelpersTests.
 - **Done (2 December 2026, 0.362.0; round 10): a review of the colony's voice and memory**, in a worktree, merged;
   `docs/review-voice-memory.md`. The save (25 days): 123 journal lines (26 KB), 18 dreams, annals and history within
   their caps, no unfilled placeholder, no line twice. Fixed: `Speech.Say` refuses a sleeping or unconscious speaker
