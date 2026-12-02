@@ -1040,6 +1040,23 @@ most sense." So, in this order, three builds at a time:
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
   (R11W), and its people with rewards in the game rather than moods (R11P); a review of
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11). Each is merged and released on its own.
+- **Done (2 December 2026, 0.376.0; round 11): a review of the things and buildings Rimfolk adds**, in a worktree,
+  merged; `docs/review-things-buildings.md` written by `python3 Tools/things_audit.py --write` (12 buildings, 15 items,
+  3 meals, 1 ethereal, 3 flecks, 1 effecter, 7 recipes, 4 work givers, 483 jobs; no apparel, weapon, plant, terrain or
+  research of its own; only the mailbag built by hand). The DefValidator's 3,448 warnings sorted (`--warnings`): 2,047
+  base-game defs, 493 not references, 309 DLC behind MayRequire, 306 Rimfolk's own in lists it can't follow, 289 other
+  mods' behind MayRequire, 4 real: the relay mast, flag tower, bell-post and stormglass rod were in `BuildingsMisc`
+  (Minify Everything's), now `BuildingsSpecial` (3,444 now). Fixed: `Rimfolk_SignalTower` and `Rimfolk_StormglassMast`
+  had no `BuildingBase` parent (no category, not selectable); the relay mast, flag tower, crew tower, glass mast and
+  stormglass rod are no longer claimable (the colony's own set as its own, a kept crew mast handed over by
+  `SetFaction`); `Council_Surgery_RemoveAppendix` added at startup to every humanlike race that has surgery (its own
+  lists, not the cached `AllRecipes`). Quiet Wonders: the old shrine's lamp lit (dust round the stones, light on the
+  capstone; the game's glow as fallback), the Conclave rod's glow at each strike, a wooden flag tower's dust
+  (`RelayMast.Raised`); `QWSweepTests` counts updated. Kept on purpose: the hull drawn wider than its cell, packable
+  masts, the founder's grave marker's instant teardown. Not tried in the game: the tower and mast selectable, a claim
+  refused, the appendix on a creepjoiner, the effects. Mods (subscribed, not enabled): Outland - Furniture & Decor
+  (https://steamcommunity.com/sharedfiles/filedetails/?id=2897435739, to 1.7) for a gravestone and oil lanterns. Tests:
+  ReviewThingsBuildingsTests.
 - **Done (2 December 2026, 0.375.0; round 11): content round 11, the council's questions and events on the map**, in
   a worktree, merged; `docs/content-round-11-council.md`. Trade-offs rather than moods (17 small memories, at most +-2
   for 3 days). Ten council questions (`Dilemmas/DilemmaWorkers_Round11Council.cs`; every opening in four ages and

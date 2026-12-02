@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.376.0</version>
+        <date>2 December 2026</date>
+        <title>Rimfolk's things and buildings, reviewed</title>
+        <points>
+          <li>The Signal Line's flag tower and the Stormglass Conclave's glass mast at a crew's camp can be selected now, so their card can be read.</li>
+          <li>A people's relay mast, flag tower, glass mast or stormglass rod can no longer be claimed and carried home; the colony's own are still its own.</li>
+          <li>The appendix operation is offered on every humanlike race the game operates on, such as a creepjoiner, not only on baseliners.</li>
+          <li>With Quiet Wonders, an old shrine's lamp gives a soft light when it is blessed, the Conclave's rod glows as it takes a strike, and a wooden flag tower raises dust when it goes up.</li>
+          <li>Four of the peoples' buildings are kept with the game's special buildings, so they no longer need Minify Everything.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.375.0</version>
         <date>2 December 2026</date>
         <title>Content round 11: the council and the map</title>

@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Rimfolk's things and buildings, reviewed
+
+*2 December 2026, version 0.376.0*
+
+- The Signal Line's flag tower and the Stormglass Conclave's glass mast at a crew's camp can be selected now, so their card can be read.
+- A people's relay mast, flag tower, glass mast or stormglass rod can no longer be claimed and carried home; the colony's own are still its own.
+- The appendix operation is offered on every humanlike race the game operates on, such as a creepjoiner, not only on baseliners.
+- With Quiet Wonders, an old shrine's lamp gives a soft light when it is blessed, the Conclave's rod glows as it takes a strike, and a wooden flag tower raises dust when it goes up.
+- Four of the peoples' buildings are kept with the game's special buildings, so they no longer need Minify Everything.
+
 ## Content round 11: the council and the map
 
 *2 December 2026, version 0.375.0*
