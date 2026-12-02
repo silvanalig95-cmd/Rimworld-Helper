@@ -1027,7 +1027,25 @@ most sense." So, in this order, three builds at a time:
   living land (RLL), of diplomacy and the region (RDR), of the heart, decrees and harm (RHD); content round 9's land and
   world (R9W) and its people (R9P); a Quiet Wonders sweep of the map events, play-outs, peoples' events and PokéWorld's
   visits (QWS; the player: "are quiet wonders also considered for all kinsd of occurences besides gods? perhaps they also
-  fit elsewhere"); and the gods' frequency (GWL, below). Each merged and released on its own.
+  fit elsewhere"); and the gods' frequency (GWL, below); then a review of the quests and storylines (RQS). Each merged and released
+  on its own.
+- **Done (2 December 2026, 0.352.0; part of round 9 above): content round 9, the people**, in a worktree, merged;
+  `docs/content-round-9-people.md` (counts, gaps, each piece, what it is not a duplicate of). Code in
+  `Arcs/Round9People.cs`, `Round9PeopleMath.cs`. Gaps filled after round 8: stories in doctoring, art, crafting, study;
+  wishes in melee, doctoring, autumn; life goals in talk, building, art; moments in building and spring; quirks in
+  building; callers from the desert and jungle; a growers' mission; dreams of doctoring, talk and art. Four stories (a
+  coat for the winter, any mod's cold-weather body garment never armour; nursed through, any illness the body builds
+  immunity to; a piece for the hall, an install blueprint on a hall wall; the year in a book, research moved 8% at most
+  500), five wishes (a bout with someone better, one blow in 25 through the harm budget; shown how to tend a wound; the
+  herd in before dark; a hot meal out to the field; a look round the old ruins), three life goals, three ambitions, four
+  moments with three shared memories, three quirks, five dreams, three callers (a herb-doctor, a camel driver with
+  Vanilla Animals Expanded's camel or the game's dromedary, a weaver), three encounters, two missions. Nothing by kin, no
+  god named, nothing new saved, no Sched offset. Shared appends: `Immersion/HabitBubbles.cs` (`R9PLives.Bubbles`),
+  `ImmersionTests`, `ArcTests`, `NeighboursFourTests`. Not tried in the game: which garments the benches offer for the
+  coat, where the hall piece lands, the bout, the herd walked home, the midday meals, what counts as ruins, the callers'
+  land conditions, the young camel. A mod that would help (subscribed, not enabled): Medieval Tailor Continued
+  (https://steamcommunity.com/sharedfiles/filedetails/?id=3512201406, 1.5 to 1.7) for a medieval coat. Tests:
+  Round9PeopleTests.
 - **Done (2 December 2026, 0.351.0, the player's own request): how often the gods act, made to depend on the game.**
   The player: "also review how frequent gods event and occurences are. they should not always be too common by default.
   while there can always be a random general chance, but it should also be dynamic depending on what happens in the

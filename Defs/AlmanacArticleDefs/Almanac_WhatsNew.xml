@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round once. The 
     <rounds>
 
       <li>
+        <version>0.352.0</version>
+        <date>2 December 2026</date>
+        <title>Content round 9: the people</title>
+        <points>
+          <li>Four new personal stories: a tailor makes a warm coat for someone before winter, a doctor nurses a friend through an illness, an artist makes a piece that is set up in the hall, and a curious colonist keeps a book of the weather for a season.</li>
+          <li>Five new wishes: an evening bout with the best fighter, a lesson in tending wounds after a fight, the herd brought in when a predator is near, a hot meal carried out to the fields in autumn, and a walk out to the old ruins on the land.</li>
+          <li>New life goals for builders, talkers and artists, and new colony ambitions for good shots, good talkers and busy workbenches.</li>
+          <li>New moments between colonists (raising a frame, a word at the bedside, a song by the fire, the first warm spring morning), with new shared memories, quirks and dreams.</li>
+          <li>Three new callers at the gate (a herb-doctor, a camel driver, a weaver in autumn), three new encounters, and two new requests from neighbours: growers for an orchard in winter and cloth for winter clothes.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.351.0</version>
         <date>2 December 2026</date>
         <title>The gods come when they have a reason</title>

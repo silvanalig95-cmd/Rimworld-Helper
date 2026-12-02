@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Content round 9: the people
+
+*2 December 2026, version 0.352.0*
+
+- Four new personal stories: a tailor makes a warm coat for someone before winter, a doctor nurses a friend through an illness, an artist makes a piece that is set up in the hall, and a curious colonist keeps a book of the weather for a season.
+- Five new wishes: an evening bout with the best fighter, a lesson in tending wounds after a fight, the herd brought in when a predator is near, a hot meal carried out to the fields in autumn, and a walk out to the old ruins on the land.
+- New life goals for builders, talkers and artists, and new colony ambitions for good shots, good talkers and busy workbenches.
+- New moments between colonists (raising a frame, a word at the bedside, a song by the fire, the first warm spring morning), with new shared memories, quirks and dreams.
+- Three new callers at the gate (a herb-doctor, a camel driver, a weaver in autumn), three new encounters, and two new requests from neighbours: growers for an orchard in winter and cloth for winter clothes.
+
 ## The gods come when they have a reason
 
 *2 December 2026, version 0.351.0*
