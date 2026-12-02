@@ -1029,7 +1029,8 @@ most sense." So, in this order, three builds at a time:
   of occurences besides gods? perhaps they also fit elsewhere"); the gods' frequency (GWL); content round 9's people
   (R9P) and land and world (R9W). Running next, in worktrees: a review of the quests and storylines (RQS), a review of
   the everyday ailments, setbacks and pressures against the harm rule (RAS), a review of the saints, the old powers
-  and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT). Each is merged and released on its own.
+  and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT), a review of the offices, social life and
+  character (RSO). Each is merged and released on its own.
 - **Done (2 December 2026, 0.356.0; round 10): a review of the saints, the old powers and the beasts**, in a worktree,
   merged; `docs/review-saints-powers-beasts.md`, `Tools/saints_powers_beasts_audit.py`. Fixed: the stampede's blow (the
   game's raw blunt 6 to 16, head and neck possible) is `Harm.Injure`, a bruise on an arm, a leg or the torso, noted
