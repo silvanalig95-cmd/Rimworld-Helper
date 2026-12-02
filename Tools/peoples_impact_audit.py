@@ -7,7 +7,7 @@ gods_impact_audit.py are its models).
 It reads:
 
   events     every one of the peoples' events (an IncidentDef with a HappeningExtension in Defs/IncidentDefs/
-             Rimfolk_Events_People*.xml): its people (the def's callings, else the PeoplesMath callings its worker or its file
+             Rimfolk_Events_People*.xml and the content rounds' Rimfolk_Round*_Peoples*.xml): its people (the def's callings, else the PeoplesMath callings its worker or its file
              names), whether the storyteller draws it or its own code fires it when its moment comes, the forms of the age its
              texts are written in ([age0] to [age3], [tribal] to [spacer]), and its answers read as impact_audit reads every
              event's: what the game keeps, a play-out on the map, Rimfolk's own numbers, or only a mood and words.
@@ -154,7 +154,8 @@ class Event:
 
 def event_files():
     d = os.path.join(ROOT, "Defs", "IncidentDefs")
-    return sorted(glob.glob(os.path.join(d, "Rimfolk_Events_People*.xml")))
+    # The content rounds' own files of peoples' events (Rimfolk_Round10_Peoples.xml) beside the peoples' rounds'.
+    return sorted(glob.glob(os.path.join(d, "Rimfolk_Events_People*.xml")) + glob.glob(os.path.join(d, "Rimfolk_Round*_Peoples*.xml")))
 
 
 def class_text(code, cls):

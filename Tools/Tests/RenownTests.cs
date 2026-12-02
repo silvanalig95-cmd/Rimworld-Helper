@@ -79,7 +79,9 @@ public static class RenownTests
         // ================= Where renown comes from =================
 
         string keyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Renown.xml"));
-        string colonyKeyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Renown_Colony.xml"));
+        string colonyKeyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Renown_Colony.xml"))
+                             // The content round 10's two contests keep their words with the round's (R10PFeasts.cs).
+                             + File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Round10_Peoples.xml"));
         foreach (var kv in RenownMath.Sources)
         {
             C(kv.Value.key == kv.Key && kv.Value.cap > 0f && kv.Value.points != 0f, $"the source {kv.Key}: its key, points and cap");

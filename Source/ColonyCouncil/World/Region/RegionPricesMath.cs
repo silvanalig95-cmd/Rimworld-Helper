@@ -56,11 +56,23 @@ namespace ColonyCouncil
             ["Rimfolk_WS_TimberScarce"] = RegionGoods.Wood,
             ["Rimfolk_WS_BridgeDown"] = RegionGoods.Wood,
             // The content round's bad coin (World/Variety/WorldRound2.cs): good metal bought dear where the coin is mistrusted.
-            ["Rimfolk_WS_BadCoin"] = RegionGoods.Steel
+            ["Rimfolk_WS_BadCoin"] = RegionGoods.Steel,
+            // The content round 10's region (World/Region/R10PRegion.cs): wool and leather short with the folds raided.
+            ["Rimfolk_WS_R10P_Wolves"] = RegionGoods.Textiles
         };
 
         /// <summary>The bumper year: food cheaper at their town.</summary>
         public const string Bumper = "Council_WS_Bumper";
+
+        /// <summary>
+        /// The good years besides the bumper harvest, what they make cheaper at their towns (the content round 10, World/Region/R10PRegion.cs):
+        /// cloth and leather after a good clip, steel from a new seam.
+        /// </summary>
+        private static readonly Dictionary<string, RegionGoods> Plenty = new Dictionary<string, RegionGoods>
+        {
+            ["Rimfolk_WS_R10P_GoodClip"] = RegionGoods.Textiles,
+            ["Rimfolk_WS_R10P_NewSeam"] = RegionGoods.Steel
+        };
 
         /// <summary>Every world event that moves a price (its defName), for the tests and the Almanac.</summary>
         public static IEnumerable<string> Events
@@ -69,6 +81,7 @@ namespace ColonyCouncil
             {
                 foreach (var k in Lacks.Keys) yield return k;
                 yield return Bumper;
+                foreach (var k in Plenty.Keys) yield return k;
             }
         }
 
@@ -81,6 +94,11 @@ namespace ColonyCouncil
             {
                 dear = false;
                 return RegionGoods.Food;
+            }
+            if (Plenty.TryGetValue(situation, out var cheap))
+            {
+                dear = false;
+                return cheap;
             }
             return Lacks.TryGetValue(situation, out var g) ? g : RegionGoods.None;
         }

@@ -20,7 +20,17 @@ namespace ColonyCouncil
         /// Singers in turn, at one of the colony's instruments (the game's harp, harpsichord, piano or drum, a mod's), or by
         /// the fire without one, judged on Artistic and Social (the content update's B28).
         /// </summary>
-        Singing
+        Singing,
+        /// <summary>
+        /// The felling (the content round 10, Diplomacy/R10PFeasts.cs): fellers of both sides each fell a grown tree near the gate with
+        /// the game's own cutting, then another; the most felled wins, and the wood stays the colony's.
+        /// </summary>
+        Felling,
+        /// <summary>
+        /// The shearing and milking (the content round 10, Diplomacy/R10PFeasts.cs): two a side shear or milk the colony's beasts that are
+        /// ready, with the game's own work; the most beasts done wins, and the wool and milk stay the colony's.
+        /// </summary>
+        Shearing
     }
 
     /// <summary>What guests come to the colony for: a feast of the colony's own, or a wedding (release 2b.2 hosts its guests here).</summary>
@@ -299,12 +309,17 @@ namespace ColonyCouncil
                 case ContestKind.Hunt: return HuntTicks + HourTicks;
                 case ContestKind.Tables: return TableTicks + HourTicks;
                 case ContestKind.Singing: return 3 * HourTicks;
+                case ContestKind.Felling: return 4 * HourTicks;
+                case ContestKind.Shearing: return 3 * HourTicks;
                 default: return 3 * HourTicks;
             }
         }
 
-        /// <summary>Held out of doors (it waits for fine weather and the light): not the tables, nor the singing at an instrument or a fire.</summary>
-        public static bool Outdoor(ContestKind k) => k != ContestKind.Tables && k != ContestKind.Singing;
+        /// <summary>
+        /// Held out of doors (it waits for fine weather and the light): not the tables, nor the singing at an instrument or a fire, nor
+        /// the shearing and milking, which go on wherever the beasts are.
+        /// </summary>
+        public static bool Outdoor(ContestKind k) => k != ContestKind.Tables && k != ContestKind.Singing && k != ContestKind.Shearing;
 
         // ---------------- The singing (B28) ----------------
 

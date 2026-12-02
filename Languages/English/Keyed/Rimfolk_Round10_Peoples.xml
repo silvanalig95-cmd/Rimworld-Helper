@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    The content round 10's part for the peoples and the region (docs/content-round-10-peoples.md). The ten peoples' events carry
+    their words in their defs (Defs/IncidentDefs/Rimfolk_Round10_Peoples.xml), the region's three fortunes in theirs
+    (Defs/WorldSituationDefs/Rimfolk_Round10_Region.xml). Here: the feasts' two new contests, whose keys are built from the
+    contest's name by the feasts' frame (FeastWords, FeastContests, RenownWords), and the hamlet's line when wolves at the folds
+    reach it (HamletAsk, CC_Hamlet_Region_ and the world event's name). Plain words.
+  -->
+
+  <!-- The felling (Diplomacy/R10PFeasts.cs) -->
+  <CC_Feast_Contest_Felling>a felling match</CC_Feast_Contest_Felling>
+  <CC_Feast_ContestThe_Felling>The felling</CC_Feast_ContestThe_Felling>
+  <CC_Feast_Dlg_Contest_Felling>Woodcutters of both sides fell the grown trees near the gate. The wood is the colony's.</CC_Feast_Dlg_Contest_Felling>
+  <CC_Feast_Dlg_ContestTip_Felling>Up to three of the colony's woodcutters and three guests each go to a grown tree near the gate (ordinary timber nobody has marked, outside the home area and any zone) and fell it with the game's own cutting, then the next. The most trees felled wins, the first to fell one of equal counts. The logs stay the colony's.</CC_Feast_Dlg_ContestTip_Felling>
+  <CC_Feast_Msg_Begins_Felling>The felling begins: {COUNT} woodcutters of the colony and its guests go to the trees near the gate.</CC_Feast_Msg_Begins_Felling>
+  <CC_Feast_Result_Felling>{WINNER} won the felling, bringing down {COUNT} trees.</CC_Feast_Result_Felling>
+  <CC_Feast_Result_None_Felling>Nobody brought a tree down in the felling.</CC_Feast_Result_None_Felling>
+  <CC_Feast_CWhy_Fellers>Nobody of the colony cuts wood.</CC_Feast_CWhy_Fellers>
+  <CC_Feast_CWhy_Trees>There aren't two grown trees near the gate that nobody has marked, outside the home area and any zone.</CC_Feast_CWhy_Trees>
+  <CC_Renown_KnownAs_Contest_Felling>the felling</CC_Renown_KnownAs_Contest_Felling>
+
+  <!-- The shearing and milking (Diplomacy/R10PFeasts.cs) -->
+  <CC_Feast_Contest_Shearing>a shearing and milking match</CC_Feast_Contest_Shearing>
+  <CC_Feast_ContestThe_Shearing>The shearing and milking</CC_Feast_ContestThe_Shearing>
+  <CC_Feast_Dlg_Contest_Shearing>Handlers of both sides shear or milk the colony's beasts that are ready. The wool and milk are the colony's.</CC_Feast_Dlg_Contest_Shearing>
+  <CC_Feast_Dlg_ContestTip_Shearing>Up to two of the colony's handlers and two guests shear or milk the colony's beasts whose wool or milk is ready, one beast after another, with the game's own work. The most beasts done wins, the first to finish one of equal counts. The wool and the milk stay the colony's.</CC_Feast_Dlg_ContestTip_Shearing>
+  <CC_Feast_Msg_Begins_Shearing>The shearing and milking begins: {COUNT} handlers of the colony and its guests go to the colony's beasts.</CC_Feast_Msg_Begins_Shearing>
+  <CC_Feast_Result_Shearing>{WINNER} won the shearing and milking, with {COUNT} beasts done.</CC_Feast_Result_Shearing>
+  <CC_Feast_Result_None_Shearing>Nobody finished a beast in the shearing and milking.</CC_Feast_Result_None_Shearing>
+  <CC_Feast_CWhy_Shearers>Nobody of the colony handles animals.</CC_Feast_CWhy_Shearers>
+  <CC_Feast_CWhy_Beasts>Fewer than two of the colony's beasts have wool or milk ready.</CC_Feast_CWhy_Beasts>
+  <CC_Renown_KnownAs_Contest_Shearing>the shearing and milking</CC_Renown_KnownAs_Contest_Shearing>
+
+  <!-- The region: wolves at the folds reaching the hamlet (World/Region/HamletAsk.cs) -->
+  <CC_Hamlet_Region_Rimfolk_WS_R10P_Wolves>The wolves at the folds {WHERE} have taken {HAMLET}'s beasts too, and there is little left to eat this season.</CC_Hamlet_Region_Rimfolk_WS_R10P_Wolves>
+
+</LanguageData>

@@ -143,6 +143,11 @@ namespace ColonyCouncil
                 case ContestKind.Singing:
                     return all.Where(p => !p.DevelopmentalStage.Baby() && p.health.capacities.CapableOf(PawnCapacityDefOf.Talking))
                         .OrderByDescending(p => (p.skills?.GetSkill(SkillDefOf.Artistic)?.Level ?? 0) + (p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0) / 2).ToList();
+                // The content round 10's two (R10PFeasts.cs): woodcutters for the felling, handlers for the shearing and milking.
+                case ContestKind.Felling:
+                    return all.Where(p => R10PFeasts.CanFell(p, ours)).OrderByDescending(p => R10PFeasts.Skill(p, k)).ToList();
+                case ContestKind.Shearing:
+                    return all.Where(p => R10PFeasts.CanShear(p, ours)).OrderByDescending(p => R10PFeasts.Skill(p, k)).ToList();
                 default:
                     return new List<Pawn>();
             }
@@ -255,6 +260,12 @@ namespace ColonyCouncil
                     case ContestKind.Singing:
                         if (Fit(k, home.mapPawns.FreeColonistsSpawned.ToList(), null, true).Count == 0) return FeastWords.P("CC_Feast_CWhy_Singing");
                         return SingAt(home, IntVec3.Invalid) == null ? FeastWords.P("CC_Feast_CWhy_SingPlace") : null;
+                    case ContestKind.Felling:
+                        if (Fit(k, home.mapPawns.FreeColonistsSpawned.ToList(), null, true).Count == 0) return FeastWords.P("CC_Feast_CWhy_Fellers");
+                        return R10PFeasts.WhyNot(k, home);
+                    case ContestKind.Shearing:
+                        if (Fit(k, home.mapPawns.FreeColonistsSpawned.ToList(), null, true).Count == 0) return FeastWords.P("CC_Feast_CWhy_Shearers");
+                        return R10PFeasts.WhyNot(k, home);
                 }
             }
             catch (Exception e)
@@ -292,6 +303,10 @@ namespace ColonyCouncil
                         break;
                     case ContestKind.Singing:
                         why = StartSinging(p, r);
+                        break;
+                    case ContestKind.Felling:
+                    case ContestKind.Shearing:
+                        why = R10PFeasts.Start(p.id, k, r.map, Ours(k, r.map), Theirs(p, k, r.map), r.entrants, out r.spot);
                         break;
                     default:
                         why = StartShooting(p, r);
@@ -494,7 +509,7 @@ namespace ColonyCouncil
         /// <summary>The guests not taking part, and two or three of the colony's with nothing pressing, come and watch.</summary>
         private static void Watchers(GuestFeast p, Run r)
         {
-            if (!r.spot.IsValid || r.kind == ContestKind.Hunt || r.kind == ContestKind.Tables) return;
+            if (!r.spot.IsValid || r.kind == ContestKind.Hunt || r.kind == ContestKind.Tables || R10PFeasts.Ours(r.kind)) return;
             var map = r.map;
             var taken = new List<IntVec3>();
             int i = 3;
@@ -533,6 +548,9 @@ namespace ColonyCouncil
                         return TablesStep(p, r, false);
                     case ContestKind.Singing:
                         return SingingStep(p, r, false);
+                    case ContestKind.Felling:
+                    case ContestKind.Shearing:
+                        return R10PStep(p, r, false);
                     default:
                         return ShootingStep(p, r, false);
                 }
@@ -568,6 +586,10 @@ namespace ColonyCouncil
                         break;
                     case ContestKind.Singing:
                         result = SingingStep(p, r, true);
+                        break;
+                    case ContestKind.Felling:
+                    case ContestKind.Shearing:
+                        result = R10PStep(p, r, true);
                         break;
                     default:
                         result = WrestlingResult(p, r);
@@ -607,6 +629,7 @@ namespace ColonyCouncil
                         if (a != null && a.Spawned && !a.Dead)
                             r.map.designationManager.RemoveAllDesignationsOn(a);
                 if (r.bout != null && !r.bout.over) Outsiders.CallOff(r.bout);
+                if (R10PFeasts.Ours(r.kind)) R10PFeasts.Stop(r.plan);
             }
             catch (Exception e)
             {
@@ -852,6 +875,12 @@ namespace ColonyCouncil
             var winner = best >= 0 ? shooters[best] : null;
             return Result(p, r, winner, winner != null ? r.scored[winner] : 0, r.target?.def?.label);
         }
+
+        // ================= The felling and the shearing (the content round 10) =================
+
+        /// <summary>The felling or the shearing's look (R10PFeasts.cs): its result once it is over, else null.</summary>
+        private static FeastResult R10PStep(GuestFeast p, Run r, bool timeUp) =>
+            R10PFeasts.Step(p.id, timeUp, out var winner, out int count) ? Result(p, r, winner, count) : null;
 
         // ================= The singing (B28) =================
 

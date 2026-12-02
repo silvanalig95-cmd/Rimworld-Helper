@@ -38,7 +38,9 @@ public static class FarErrandTests
         // The content round's ninth part, the land and the world (Rimfolk_Round9_World.xml): a hunter to the year of game, a
         // hand to the pressing, a builder to the bog road, one of the colony to the frost fair.
         ("Rimfolk_WS_GameYear", "hunt", 0, 2f), ("Rimfolk_WS_Pressing", "hands", 0, 2f), ("Rimfolk_WS_BogRoad", "planks", 1, 2f),
-        ("Rimfolk_WS_FrostFair", "herald", 0, 2f)
+        ("Rimfolk_WS_FrostFair", "herald", 0, 2f),
+        // The content round 10's region (Rimfolk_Round10_Region.xml): the colony's best shot to sit up over a town's folds.
+        ("Rimfolk_WS_R10P_Wolves", "hunter", 0, 3f)
     };
 
     public static int Run(Action<bool, string> check)
