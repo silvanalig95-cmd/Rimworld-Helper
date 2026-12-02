@@ -46,7 +46,7 @@
     <texts>
       <li>[theirTribal] The wet spring has brought up every healing plant the old women of {FACTION} know, and some they had not seen in years. The gatherers of {PLACE} come home with their baskets full and go out again before noon. They call it {NAME}.</li>
       <li>[theirMedieval] {FACTION} write that the meadows and hedges round {PLACE} are thick with herbs this year, and the herb-wives cannot dry them fast enough. Every loft in the town smells of them. They call it {NAME}.</li>
-      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the medicinal crops round {PLACE} have come up so well that the dispensaries are selling off what they cannot store, and the price of medicine has fallen.</li>
+      <li>[theirIndustrial] {FACTION}'s dispensaries are calling it {NAME}: the medicinal crops round {PLACE} have come up so well that they are selling off what they cannot store, and the price of medicine has fallen.</li>
       <li>[theirSpacer] {FACTION} report {NAME}: the medicinal plots at {PLACE} have yielded far beyond the forecast, and the surplus is being sold across the region.</li>
     </texts>
     <summaries>
@@ -100,7 +100,7 @@
           <li>The herb gardens of {PLACE}</li>
         </titles>
         <texts>
-          <li>{X_nameDef}, who keeps the herb gardens of {FACTION} at {PLACE}, has come to the gate. There is more to gather than hands to gather it, {X_pronoun} says, and {A_nameDef} would be welcome for two days, with a share of the herbs to bring home. Or {X_pronoun} could stay the afternoon and show {A_objective} which of them heal what.</li>
+          <li>{X_nameDef}, who keeps the herb gardens of {FACTION} at {PLACE}, has walked over to the colony. There is more to gather than hands to gather it, {X_pronoun} says, and {A_nameDef} would be welcome for two days, with a share of the herbs to bring home. Or {X_pronoun} could stay the afternoon and show {A_objective} which of them heal what.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has come with green-stained hands and a satchel of cuttings. {X_pronoun} asks for {A_nameDef} at the gathering for two days, or will sit with {A_objective} at the gate and name the herbs one by one.</li>
           <li>[theirHightech] {X_nameDef}, the head grower of the {PLACE} dispensary, has come to the gate. {X_pronoun} needs another pair of skilled hands in the plots for two days, or would spend the afternoon showing {A_nameDef} how they grade the crop.</li>
         </texts>
@@ -165,7 +165,7 @@
         <texts>
           <li>A wet spell came before the herbs of {NAME} were all dry, and {FACTION} lost part of them to mould in the lofts. It was still a good year.</li>
         </texts>
-        <chronicle>The herbs of {NAME} were a good year for {FACTION}, mould and all.</chronicle>
+        <chronicle>{NAME} was a good year for {FACTION}, mould and all.</chronicle>
       </li>
     </endings>
   </ColonyCouncil.WorldSituationDef>
@@ -202,7 +202,7 @@
       <li>[theirTribal] The {TALE} of {FACTION} have dropped their young all at once this spring, two and three to a mother, and the herders at {PLACE} sleep in the folds. They call it {NAME}, and there are more young beasts than the grass round the camp will feed.</li>
       <li>[theirMedieval] {FACTION} write that the lambing at {PLACE} has been the biggest in memory: every fold is full, the shepherds have not slept in a week, and the young {TALE} are being sold off cheaply before the summer grazing. They call it {NAME}.</li>
       <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the stock farms round {PLACE} have had a record spring, and the sale yards are selling young {TALE} for less than anyone can remember.</li>
-      <li>[theirSpacer] {FACTION} report {NAME}: the breeding programme at {PLACE} has overshot its targets, and the surplus young {TALE} are being sold to anyone with grazing.</li>
+      <li>[theirSpacer] The breeding programme of {FACTION} at {PLACE} has overshot its targets, and they are calling it {NAME}: the surplus young {TALE} are being sold to anyone with grazing.</li>
     </texts>
     <summaries>
       <li>Herders of {FACTION} may bring a pair of young {TALE} to the gate, for silver or for food, and may ask for a hand at the lambing.</li>
@@ -218,7 +218,7 @@
           <li>Young {TALE} from {PLACE}</li>
         </titles>
         <texts>
-          <li>{X_nameDef}, a herder of {FACTION}, has come to the gate with young {TALE} from {NAME}. The folds are too full, {X_pronoun} says, and the colony can have a pair for {COUNT} silver, or for food to see the mothers through.</li>
+          <li>{X_nameDef}, a herder of {FACTION}, is at the gate with young {TALE} from {NAME}. The folds are too full, {X_pronoun} says, and the colony can have a pair for {COUNT} silver, or for food to see the mothers through.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has walked from {PLACE} with two young {TALE} on a rope. {X_pronoun} would let the colony have them for {COUNT} silver, or for food to feed the mothers.</li>
           <li>[theirHightech] {X_nameDef} of {FACTION} has stopped at the gate with a trailer of young {TALE} from the {PLACE} yards. A pair is the colony's for {COUNT} silver, or for feed for the breeding stock.</li>
         </texts>
@@ -359,7 +359,7 @@
     <texts>
       <li>[theirTribal] A dry storm set the long grass alight above {PLACE}, and the fire ran with the wind for two days across the grazing of {FACTION}. The herds were driven clear, but there is nothing left for them to eat. They call it {NAME}.</li>
       <li>[theirMedieval] {FACTION} write that a fire has burned the summer pastures round {PLACE} to the ground, and came within a field of the town walls before it turned. The flocks are saved, but the hay meadows are ash. They call it {NAME}.</li>
-      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: a range fire has burned thousands of acres of grazing round {PLACE}, the stockmen are short of fodder, and food prices in the town are going up.</li>
+      <li>[theirIndustrial] The radio from {FACTION} has been full of {NAME}: a range fire has burned thousands of acres of grazing round {PLACE}, the stockmen are short of fodder, and food prices in the town are going up.</li>
       <li>[theirSpacer] {FACTION} report {NAME}: a wildfire swept the grasslands round {PLACE} faster than the suppression drones could follow, and the herds have no grazing left.</li>
     </texts>
     <summaries>
@@ -426,7 +426,7 @@
         <texts>
           <li>{X_nameDef} of {FACTION} has run to the gate from {PLACE}. The fire is still burning in the long grass, {X_pronoun} says, and the town is cutting a firebreak round its fields. They ask for {A_nameDef}, who knows how to clear ground, for two days, or food for the crews.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has come with a blackened hoe over {X_possessive} shoulder. {X_pronoun} asks for {A_nameDef} to help cut the grass back from the fields for two days, or a few meals for those who are cutting.</li>
-          <li>[theirHightech] {X_nameDef}, a fire warden of {FACTION}, has come to the gate. The crews round {PLACE} are short-handed, and {X_pronoun} asks for {A_nameDef} for two days at the firebreaks, or meals for the crews.</li>
+          <li>[theirHightech] {X_nameDef}, a fire warden of {FACTION}, has driven over from the fire line. The crews round {PLACE} are short-handed, and {X_pronoun} asks for {A_nameDef} for two days at the firebreaks, or meals for the crews.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -476,8 +476,8 @@
           <li>The fields of {PLACE} saved</li>
         </titles>
         <texts>
-          <li>The fire of {NAME} burned itself out against the breaks round {PLACE}, and the town's fields were saved. {FACTION} say the colony stood by them.</li>
-          <li>[break] {FACTION} send word that the fire of {NAME} stopped at the break the colony's grower helped to cut, and the fields of {PLACE} are green.</li>
+          <li>{NAME} burned itself out against the breaks round {PLACE}, and the town's fields were saved. {FACTION} say the colony stood by them.</li>
+          <li>[break] {FACTION} send word that {NAME} stopped at the break the colony's grower helped to cut, and the fields of {PLACE} are green.</li>
         </texts>
         <chronicle>The fields of {PLACE} were saved from {NAME}, with the colony's help.</chronicle>
         <effects>
@@ -491,7 +491,7 @@
           <li>The fields of {PLACE} burned</li>
         </titles>
         <texts>
-          <li>The fire of {NAME} jumped the breaks round {PLACE} and took part of the town's fields before the rain came. {FACTION} face a hungry year.</li>
+          <li>{NAME} jumped the breaks round {PLACE} and took part of the town's fields before the rain came. {FACTION} face a hungry year.</li>
         </texts>
         <chronicle>{NAME} took part of the fields of {PLACE}.</chronicle>
         <effects>
@@ -536,7 +536,7 @@
       <li>[theirTribal] The biting flies came early with the heat, and now half the camp of {FACTION} at {PLACE} lies shaking under their blankets in the noon sun. The healers go from fire to fire and cannot keep up. They call it {NAME}.</li>
       <li>[theirMedieval] {FACTION} write that the fever has come to {PLACE} with the hot weather, as it does in bad years: the town's sickhouse is full, the market is empty, and the herb-wives have run out of bark and leaves. They call it {NAME}.</li>
       <li>[theirIndustrial] The papers of {FACTION} report {NAME}: a fever is going through {PLACE}, the clinics are turning people away, and medicine is selling for twice its price.</li>
-      <li>[theirSpacer] {FACTION} report {NAME}: a fever their scanners cannot name has spread through {PLACE}, and their medical stores are running low.</li>
+      <li>[theirSpacer] {FACTION} have sent out a warning of {NAME}: a fever their scanners cannot name has spread through {PLACE}, and their medical stores are running low.</li>
     </texts>
     <summaries>
       <li>{FACTION} may ask to buy medicine at a good price, and their healer may ask for the colony's doctor. Medicine is dear at {FACTION}'s towns while it lasts.</li>
@@ -554,7 +554,7 @@
         <texts>
           <li>{X_nameDef} of {FACTION} has come to the gate from the fever at {PLACE}, a cloth over {X_possessive} mouth. The sickhouse has nothing left, {X_pronoun} says, and {X_pronoun} has {COUNT} silver for six doses of the colony's medicine.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has run from {PLACE} with a bag of silver from the whole camp. {X_pronoun} asks for six doses of medicine, and offers {COUNT} silver.</li>
-          <li>[theirHightech] {X_nameDef}, an orderly of the {PLACE} clinic, has come to the gate. {X_pronoun} offers {COUNT} silver for six doses of the colony's medicine.</li>
+          <li>[theirHightech] {X_nameDef}, an orderly of the {PLACE} clinic, is at the gate. {X_pronoun} offers {COUNT} silver for six doses of the colony's medicine.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -603,7 +603,7 @@
         <texts>
           <li>{X_nameDef}, a healer of {FACTION}, has come to the gate looking as if {X_pronoun} has not slept since the fever came. {X_pronoun} asks for {A_nameDef} for three days at the sickhouse in {PLACE}, or thirty cloth for bandages and bedding.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has come from the sick at {PLACE} with herb-stained hands. {X_pronoun} asks whether {A_nameDef} would come and tend the sick for three days, or send cloth for their beds.</li>
-          <li>[theirHightech] {X_nameDef}, a doctor of the {PLACE} clinic, has come to the gate. {X_pronoun} asks for {A_nameDef} for three days on the wards, or thirty cloth for dressings.</li>
+          <li>[theirHightech] {X_nameDef}, a doctor of the {PLACE} clinic, has come out to the colony in person. {X_pronoun} asks for {A_nameDef} for three days on the wards, or thirty cloth for dressings.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -668,7 +668,7 @@
           <li>A hard season at {PLACE}</li>
         </titles>
         <texts>
-          <li>The fever of {NAME} has burned itself out, but {FACTION} buried many at {PLACE} before it did, and the town will be a long time getting over it.</li>
+          <li>{NAME} has burned itself out, but {FACTION} buried many at {PLACE} before it did, and the town will be a long time getting over it.</li>
         </texts>
         <chronicle>{FACTION} buried many at {PLACE} in {NAME}.</chronicle>
         <effects>
@@ -715,7 +715,7 @@
       <li>[coast] The spring storms filled the harbour at {PLACE} with sand, and the boats of {FACTION} cannot get in or out until it is dug clear. They call it {NAME}.</li>
       <li>[theirTribal] The water the canoes of {FACTION} use to reach {PLACE} has gone too shallow to float them, and the people carry everything round on their backs. They call it {NAME}.</li>
       <li>[theirMedieval] {FACTION} write that the water at {PLACE} has gone too shallow for the barges, the boatmen sit idle on the landings, and the merchants are sending their goods round by cart. They call it {NAME}.</li>
-      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the water at {PLACE} is too shallow for the barges, and goods are piling up on the quays.</li>
+      <li>[theirIndustrial] {FACTION}'s shippers are calling it {NAME}: the water at {PLACE} is too shallow for the barges, and goods are piling up on the quays.</li>
       <li>[theirSpacer] {FACTION} report {NAME}: the channel at {PLACE} has silted past the hulls' clearance, and the cargo is being moved overland.</li>
     </texts>
     <summaries>
@@ -734,7 +734,7 @@
         <texts>
           <li>Boatmen of {FACTION} have come to the gate with their cargo on their backs, a long way from the water at {PLACE}. They cannot get it where it was going, {X_nameDef} says, and the colony can have {THING} for {COUNT} silver, well under its worth.</li>
           <li>[theirLowtech] {X_nameDef} and the other boatmen of {FACTION} have carried their load overland from {PLACE}. They would rather sell it here than carry it any further: {THING} for {COUNT} silver.</li>
-          <li>[theirHightech] {X_nameDef} of {FACTION} has come to the gate with a truckload that should have gone by water from {PLACE}. The colony can have {THING} for {COUNT} silver.</li>
+          <li>[theirHightech] {X_nameDef} of {FACTION} has pulled up at the gate with a truckload that should have gone by water from {PLACE}. The colony can have {THING} for {COUNT} silver.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -782,7 +782,7 @@
           <li>A channel at {PLACE}</li>
         </titles>
         <texts>
-          <li>{X_nameDef}, a boatmaster of {FACTION}, has come to the gate. They mean to dig a channel through the shallows at {PLACE}, {X_pronoun} says, and need someone who knows how to shore a bank. {X_pronoun} would pay {A_nameDef} {COUNT} silver for two days, or buy thirty logs for rollers to drag the boats over.</li>
+          <li>{X_nameDef}, a boatmaster of {FACTION}, has walked up from the water. They mean to dig a channel through the shallows at {PLACE}, {X_pronoun} says, and need someone who knows how to shore a bank. {X_pronoun} would pay {A_nameDef} {COUNT} silver for two days, or buy thirty logs for rollers to drag the boats over.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has come with a spade over {X_possessive} shoulder. {X_pronoun} asks for {A_nameDef} for two days at the shallows of {PLACE}, for {COUNT} silver, or logs to roll the boats across.</li>
           <li>[theirHightech] {X_nameDef}, a harbour engineer of {FACTION}, has come to the gate with plans of the channel at {PLACE}. {X_pronoun} offers {A_nameDef} {COUNT} silver for two days' work, or will buy thirty logs for rollers.</li>
         </texts>
@@ -892,7 +892,7 @@
       <li>[theirTribal] The people of {FACTION} at {PLACE} are cutting a new garden out of the forest, as they do when the old one tires, and the whole camp is at the felling. They call it {NAME}, and the logs are stacked higher than the huts.</li>
       <li>[theirMedieval] {FACTION} write that the lord of {PLACE} has given a great stretch of woodland over to the plough, and every axe in the town is at work while the sap is down. They call it {NAME}, and timber is cheap in the town's market.</li>
       <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the woods east of {PLACE} are being cleared for new farms, the sawmills cannot take it all, and timber is selling for half its price.</li>
-      <li>[theirSpacer] {FACTION} report {NAME}: a stretch of forest by {PLACE} is being cleared for new fields, and the timber is being sold off rather than processed.</li>
+      <li>[theirSpacer] {FACTION} are calling it {NAME}: a stretch of forest by {PLACE} is being cleared for new fields, and the timber is being sold off rather than processed.</li>
     </texts>
     <summaries>
       <li>Carters of {FACTION} may sell logs cheaply at the gate, and their reeve may ask for the colony's woodcutter at the felling. Wood is cheap at {FACTION}'s towns while it lasts.</li>
@@ -945,8 +945,8 @@
           <li>An axe for {NAME}</li>
         </titles>
         <texts>
-          <li>{X_nameDef}, who runs the felling of {FACTION} at {PLACE}, has come to the gate. They want the clearing done before the thaw, {X_pronoun} says, and asks for {A_nameDef} for two days. A cart of the logs would follow {A_objective} home as pay.</li>
-          <li>[theirLowtech] {X_nameDef} of {FACTION} has come with an axe on {X_possessive} shoulder and sawdust in {X_possessive} beard. {X_pronoun} asks whether {A_nameDef} would cut with them for two days, for a share of the logs.</li>
+          <li>{X_nameDef}, who runs the felling of {FACTION} at {PLACE}, has walked over with an axe still on {X_possessive} belt. They want the clearing done before the thaw, {X_pronoun} says, and asks for {A_nameDef} for two days. A cart of the logs would follow {A_objective} home as pay.</li>
+          <li>[theirLowtech] {X_nameDef} of {FACTION} has come with an axe on {X_possessive} shoulder and sawdust in {X_possessive} hair. {X_pronoun} asks whether {A_nameDef} would cut with them for two days, for a share of the logs.</li>
           <li>[theirHightech] {X_nameDef}, the clearance foreman of {FACTION}, has come to the gate. {X_pronoun} needs another experienced feller for two days, and would send a load of timber back with {A_nameDef}.</li>
         </texts>
         <defaultOption>1</defaultOption>

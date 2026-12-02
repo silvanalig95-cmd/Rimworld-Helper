@@ -47,7 +47,7 @@
       <plain>
         <!-- R9W-G4: the rain on the fire -->
         <li>[cirrusfirerain_rain] Feel that, {OTHER}, it's raining on it.</li>
-        <li>[cirrusfirerain_rain] Where did that rain come from, the sky was clear.</li>
+        <li>[cirrusfirerain_rain] Where did this rain come from, when the sky was clear?</li>
         <li>[cirrusfirerain_rain] Keep beating, the rain will do the rest now.</li>
         <li>[cirrusfirerain_rain,named] {GOD} heard us, {OTHER}, look at the sky.</li>
         <li>[cirrusfirerain_answer] I'm too tired to ask where it came from, I'm just glad of it.</li>

@@ -662,7 +662,7 @@
       <li>
         <key>logs</key>
         <label>Sell them sixty logs for the clamp</label>
-        <tip>One of the colony carries sixty logs from the stores down to their camp, so they need fell less of the land's wood, and they pay a little over the wood's worth, set out at the edge of their camp.</tip>
+        <tip>One of the colony carries sixty logs from the stores down to their camp, so they need to fell less of the land's wood, and they pay a little over the wood's worth, set out at the edge of their camp.</tip>
         <tension>-3</tension>
         <warm>1</warm>
         <deed>traded</deed>

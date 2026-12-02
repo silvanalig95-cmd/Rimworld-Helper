@@ -35,10 +35,10 @@
         </titles>
         <texts>
           <li>[age0|age1] {X_nameDef}, a carter of {FACTION}, has come up to the gate with a guard and the two halves of a cart's axle over {X_possessive} shoulder. The axle cracked on the road past the colony, and the cart is standing there with its load. {X_pronoun} asks whether {A_nameDef} could make a new one at the gate from {TALE}, and the league would pay {COUNT} silver for it.</li>
-          <li>[age0|age1,winter] {X_nameDef} of {FACTION} has come to the gate through the cold with a guard and a split axle on {X_possessive} back. The cart is stuck on the road past the colony, and the oxen won't stand in the snow for long. {X_pronoun} asks whether {A_nameDef} could make a new axle from {TALE}, and the league would pay {COUNT} silver.</li>
+          <li>[age0|age1,winter] {X_nameDef} of {FACTION} has trudged up to the gate through the cold with a guard and a split axle on {X_possessive} back. The cart is stuck on the road past the colony, and the oxen won't stand in the snow for long. {X_pronoun} asks whether {A_nameDef} could make a new axle from {TALE}, and the league would pay {COUNT} silver.</li>
           <li>[age2] {X_nameDef} of {FACTION} has walked up to the gate with a guard, carrying a cracked half-shaft wrapped in sacking. The league's truck broke down on the road past the colony with its load still on it. {X_pronoun} asks whether {A_nameDef} could make a new one at the gate from {TALE}, for {COUNT} silver.</li>
-          <li>[age3] {X_nameDef}, a hauler of {FACTION}, has come to the gate with a guard and a burnt-out drive coupling in a case. The league's hauler has stopped on the road past the colony and won't go on without it. {X_pronoun} asks whether {A_nameDef} could make a new one at the gate from {TALE}, for {COUNT} silver.</li>
-          <li>[age2|age3] {X_nameDef}, a wayfarer of {FACTION}, is at the gate with a guard and a broken part of the league's truck. It needs {TALE} and a good crafter, {X_pronoun} says, and the league pays {COUNT} silver for good work and writes the colony into the Waystone Book in good ink.</li>
+          <li>[age3] {X_nameDef}, a hauler of {FACTION}, is at the gate with a guard and a burnt-out drive coupling in a case. The league's hauler has stopped on the road past the colony and won't go on without it. {X_pronoun} asks whether {A_nameDef} could make a new one at the gate from {TALE}, for {COUNT} silver.</li>
+          <li>[age2|age3] {X_nameDef}, a wayfarer of {FACTION}, is at the gate with a guard and a broken part of the league's truck. It needs {TALE} and a good crafter, {X_pronoun} says, and the league pays {COUNT} silver for good work and notes it in the Waystone Book.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -74,7 +74,7 @@
         </options>
         <lines>
           <li>[mended] That's better than the one the cart came with, and the book will say so.</li>
-          <li>[mended] Good work, and good ink for the colony in the Waystone Book.</li>
+          <li>[mended] Good work, and it goes in the Waystone Book under the colony's name.</li>
           <li>[bought] That will do, and we'll have it fitted before dark.</li>
           <li>[later] Then we'll wait on the road for the next league carter.</li>
         </lines>
@@ -104,10 +104,10 @@
           <li>A herder for the colony's beasts</li>
         </titles>
         <texts>
-          <li>[age0|age1] {X_nameDef}, a herder of {FACTION}, has come to the gate with a bag of herbs and a pot on {X_possessive} back. Word reached the camp that {COUNT} of the colony's animals are hurt or sick, and the herders look after any beast they hear of. {X_pronoun} wants no silver for it, only to eat from the colony's pot, as any guest does in a herders' camp.</li>
+          <li>[age0|age1] {X_nameDef}, a herder of {FACTION}, has walked over from the herders' camp with a bag of herbs and a pot on {X_possessive} back. Word reached the camp that {COUNT} of the colony's animals are hurt or sick, and the herders look after any beast they hear of. {X_pronoun} wants no silver for it, only to eat from the colony's pot, as any guest does in a herders' camp.</li>
           <li>[age0|age1,winter] {X_nameDef} of {FACTION} has come down to the gate through the snow with a bag of herbs and salves. {X_pronoun} heard that {COUNT} of the colony's animals are hurt or sick, and the herders never leave a beast in a bad way if they can help it. {X_pronoun} asks only to eat from the colony's pot.</li>
           <li>[age2] {X_nameDef}, a herder of {FACTION}, is at the gate with a vet's bag and a coil of rope. {X_pronoun} heard at the camp that {COUNT} of the colony's animals are hurt or sick, and has come to see to them. The herders take no silver for it, {X_pronoun} says, only a meal, because a guest eats from the same pot.</li>
-          <li>[age3] {X_nameDef} of {FACTION} has come to the gate with a hand scanner and a case of the herders' own medicine. {X_pronoun} heard that {COUNT} of the colony's animals are hurt or sick, and would see to them for a meal, as the herders still do for anyone's beasts.</li>
+          <li>[age3] {X_nameDef} of {FACTION} has turned up at the gate with a hand scanner and a case of the herders' own medicine. {X_pronoun} heard that {COUNT} of the colony's animals are hurt or sick, and would see to them for a meal, as the herders still do for anyone's beasts.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -176,8 +176,8 @@
           <li>[age0] {X_nameDef}, a keeper of {FACTION}, has come to the gate with two bearers and a bundle wrapped in hide: the bones of one of the fellowship's first walkers, which they are carrying to {PLACE}. They ask to rest it by the colony's wall for the night and keep their vigil by it, and say anyone of the colony may sit with them.</li>
           <li>[age1] {X_nameDef}, a keeper of {FACTION}, and two bearers have brought a carved reliquary on poles to the gate, on its way to the shrine at {PLACE}. They ask to rest it by the colony's wall tonight and keep the vigil by it as the fellowship does, and anyone of the colony may sit with them.</li>
           <li>[age1,winter] {X_nameDef} of {FACTION} has come to the gate with two bearers, their reliquary on poles between them and snow on its lid. It is going to {PLACE}, and they ask to rest it by the colony's wall tonight and keep their vigil by it.</li>
-          <li>[age2] {X_nameDef}, a keeper of {FACTION}, has come to the gate with two bearers and a locked case on a hand-cart: a relic of the fellowship, on its way to {PLACE}. They ask to rest it by the colony's wall tonight and sit their vigil by it, and the colony's people may sit with them.</li>
-          <li>[age3] {X_nameDef} of {FACTION} has come to the gate with two bearers and a sealed case: a relic of the fellowship, carried on foot to {PLACE} as the fellowship still carries them. They ask to rest it by the colony's wall tonight and keep their vigil by it, and anyone of the colony may sit with them.</li>
+          <li>[age2] {X_nameDef}, a keeper of {FACTION}, has stopped at the gate with two bearers and a locked case on a hand-cart: a relic of the fellowship, on its way to {PLACE}. They ask to rest it by the colony's wall tonight and sit their vigil by it, and the colony's people may sit with them.</li>
+          <li>[age3] {X_nameDef} of {FACTION} is at the gate with two bearers and a sealed case: a relic of the fellowship, carried on foot to {PLACE} as the fellowship still carries them. They ask to rest it by the colony's wall tonight and keep their vigil by it, and anyone of the colony may sit with them.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -243,7 +243,7 @@
         </titles>
         <texts>
           <li>[age2|age3,instrument] {X_nameDef}, a cantor of {FACTION}, has come to the gate with two listeners in pale robes. The Choir listens to the Spire all its life, and now and then it goes out to hear how other people make music. They have heard that {A_nameDef} plays the colony's instrument, and would pay {COUNT} silver for an evening of it.</li>
-          <li>[age2|age3,noinstrument] {X_nameDef}, a cantor of {FACTION}, has come to the gate with two listeners in pale robes. The Choir listens to the Spire all its life, and now and then it goes out to hear how other people sing. They have heard that {A_nameDef} sings well, and would pay {COUNT} silver for an evening of it.</li>
+          <li>[age2|age3,noinstrument] {X_nameDef}, a cantor of {FACTION}, is at the gate with two listeners in pale robes. The Choir listens to the Spire all its life, and now and then it goes out to hear how other people sing. They have heard that {A_nameDef} sings well, and would pay {COUNT} silver for an evening of it.</li>
           <li>[age0|age1] {X_nameDef}, a cantor of {FACTION}, and two listeners have walked to the gate from the halls round the Spire. They say the hum is not silence, but it is not a song either, and they have come to hear the colony's: {A_nameDef}'s, if {A_pronoun} would play or sing for them. They offer {COUNT} silver.</li>
           <li>[age0|age1|age2|age3,winter] {X_nameDef} of {FACTION} has come to the gate through the cold with two listeners, to hear the colony's music on a winter evening. {X_pronoun} offers {COUNT} silver if {A_nameDef} will play or sing for them.</li>
         </texts>
@@ -283,7 +283,7 @@
         <lines>
           <li>[evening] We'll sit at the back and listen, as we listen to the Spire.</li>
           <li>[song] One song is enough to carry home, thank you.</li>
-          <li>[later] Then we'll listen to the road instead.</li>
+          <li>[later] Then we'll go back to the Spire, and thank you all the same.</li>
         </lines>
       </li>
     </modExtensions>
@@ -312,8 +312,8 @@
         </titles>
         <texts>
           <li>[age0] {X_nameDef}, a hospitaller of {FACTION}, has come to the gate after looking in at the colony's sickroom on the way. {X_pronoun} says plainly that it is too dirty to heal in, and that the order keeps its wards swept and smoked with herbs every morning. {X_pronoun} would stay the afternoon to show {A_nameDef} how, if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
-          <li>[age1] {X_nameDef}, a hospitaller of {FACTION}, has come to the gate after looking in at the colony's sickroom. {X_pronoun} says plainly that it is too dirty to heal in, and that the order keeps its wards with lye and boiled linen. {X_pronoun} would stay the afternoon to show {A_nameDef} how, if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
-          <li>[age2] {X_nameDef} of {FACTION} has come to the gate with carbolic on {X_possessive} hands, after looking in at the colony's sickroom. {X_pronoun} says plainly that it is too dirty to heal in, and the order would never let a ward get that way. {X_pronoun} would show {A_nameDef} how the order keeps one, if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
+          <li>[age1] {X_nameDef}, a hospitaller of {FACTION}, looked in at the colony's sickroom on the way past and has stopped at the gate about it. {X_pronoun} says plainly that it is too dirty to heal in, and that the order keeps its wards with lye and boiled linen. {X_pronoun} would stay the afternoon to show {A_nameDef} how, if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
+          <li>[age2] {X_nameDef} of {FACTION} is at the gate with carbolic on {X_possessive} hands, having looked in at the colony's sickroom on the way. {X_pronoun} says plainly that it is too dirty to heal in, and the order would never let a ward get that way. {X_pronoun} would show {A_nameDef} how the order keeps one, if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
           <li>[age3] {X_nameDef}, a hospitaller of {FACTION}, has come to the gate with a sterilant spray at {X_possessive} belt, after looking in at the colony's sickroom. {X_pronoun} says plainly that it is too dirty to heal in, and would show {A_nameDef} how the order keeps a ward if the colony cleans up, or take {COUNT} cloth for the order's own wards.</li>
         </texts>
         <defaultOption>2</defaultOption>
@@ -416,7 +416,7 @@
         <lines>
           <li>[notes] Nothing known should be lost, and now it's yours as well.</li>
           <li>[copy] The archive at {PLACE} will have it on a shelf by spring.</li>
-          <li>[later] Then I'll argue it out with the next archive instead.</li>
+          <li>[later] Then I'll take it on to the next archive.</li>
         </lines>
       </li>
     </modExtensions>
@@ -446,8 +446,8 @@
         <texts>
           <li>[age2|age3,rain] {X_nameDef}, a storm-walker of {FACTION}, has come to the gate in a dripping oilskin with a case of brass-capped vials. The Conclave keeps every storm that crosses the region as a sealed vial of its rain, and this one hasn't been taken yet. {X_pronoun} will fill one at the gate and teach {A_nameDef} to read the glass while it fills, or the towers would pay {COUNT} silver for the colony's own record of its weather.</li>
           <li>[age2|age3,snow] {X_nameDef}, a storm-walker of {FACTION}, has come to the gate through the snow with a case of brass-capped vials. The Conclave keeps every storm that crosses the region as a sealed vial, snow melted down too, and this one hasn't been taken yet. {X_pronoun} will fill one at the gate and teach {A_nameDef} to read the glass while it fills, or pay {COUNT} silver for the colony's own record of its weather.</li>
-          <li>[age1] {X_nameDef}, a storm-walker of {FACTION}, has come to the gate with a satchel of stoppered glass. The Conclave keeps every storm as a sealed vial of its rain, with the date and what followed scratched on it, and {X_pronoun} has come for this one. {X_pronoun} would teach {A_nameDef} to read the glass while the vial fills, or pay {COUNT} silver for the colony's own record of its weather.</li>
-          <li>[age0] {X_nameDef}, a storm-walker of {FACTION}, has come to the gate with a string of sealed gourds over {X_possessive} shoulder. {X_possessive} people keep every storm as a gourd of its rain, and {X_pronoun} has come for this one. {X_pronoun} would show {A_nameDef} how they read the weather while the gourd fills, or give {COUNT} silver for what the colony remembers of its own weather.</li>
+          <li>[age1] {X_nameDef}, a storm-walker of {FACTION}, has walked up to the gate with a satchel of stoppered glass. The Conclave keeps every storm as a sealed vial of its rain, with the date and what followed scratched on it, and {X_pronoun} has come for this one. {X_pronoun} would teach {A_nameDef} to read the glass while the vial fills, or pay {COUNT} silver for the colony's own record of its weather.</li>
+          <li>[age0] {X_nameDef}, a storm-walker of {FACTION}, is at the gate with a string of sealed gourds over {X_possessive} shoulder. {X_possessive} people keep every storm as a gourd of its rain, and {X_pronoun} has come for this one. {X_pronoun} would show {A_nameDef} how they read the weather while the gourd fills, or give {COUNT} silver for what the colony remembers of its own weather.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -535,7 +535,7 @@
           </li>
           <li>
             <label>Thank {X_objective} for the word</label>
-            <outcome>{X_nameDef} shrugs, says the walls will say it again soon enough, and goes on.</outcome>
+            <outcome>{X_nameDef} shrugs, says the damage will only get worse, and goes on.</outcome>
             <effects>
               <li Class="ColonyCouncil.DilemmaEffect_SendAway" />
             </effects>
@@ -573,8 +573,8 @@
         </titles>
         <texts>
           <li>[age2] {X_nameDef}, an operator of {FACTION}, has come to the gate. The Line's wire reaches the towns of {ENEMY}, and {X_pronoun} has heard the colony isn't on good terms with them. {A_nameDef} could send them a short message with {X_objective} at the gate, on the wire at once for {COUNT} silver, or write them a long letter that goes in the sack with the rest for half.</li>
-          <li>[age3] {X_nameDef}, an operator of {FACTION}, has come to the gate. The Line's band reaches {ENEMY}, and the colony isn't on good terms with them. {A_nameDef} could send them a short message with {X_objective} at the gate, at once for {COUNT} silver, or write them a long letter that goes with the rest of the day's traffic for half.</li>
-          <li>[age1] {X_nameDef} of {FACTION} has come to the gate with a satchel of letters. The Line's riders and beacon towers reach the towns of {ENEMY}, and {X_pronoun} has heard the colony isn't on good terms with them. {A_nameDef} could send them a short message by the beacons at once for {COUNT} silver, or write them a long letter that goes in the satchel with the rest for half.</li>
+          <li>[age3] {X_nameDef}, an operator of {FACTION}, is at the gate. The Line's band reaches {ENEMY}, and the colony isn't on good terms with them. {A_nameDef} could send them a short message with {X_objective} at the gate, at once for {COUNT} silver, or write them a long letter that goes with the rest of the day's traffic for half.</li>
+          <li>[age1] {X_nameDef} of {FACTION} has stopped at the gate with a satchel of letters. The Line's riders and beacon towers reach the towns of {ENEMY}, and {X_pronoun} has heard the colony isn't on good terms with them. {A_nameDef} could send them a short message by the beacons at once for {COUNT} silver, or write them a long letter that goes in the satchel with the rest for half.</li>
           <li>[age0] {X_nameDef}, a runner of {FACTION}, has come to the gate. The Line's runners go from fire to fire as far as the camps of {ENEMY}, and the colony isn't on good terms with them. {A_nameDef} could give {X_objective} a short message to carry at once for {COUNT} silver, or a long one for the next runner for half.</li>
         </texts>
         <defaultOption>2</defaultOption>
@@ -641,7 +641,7 @@
         <texts>
           <li>[age3] {X_nameDef}, a quartermaster of {FACTION}, has come to the gate in the ship's grey uniform with a deckhand and a sled. The hull has lived on the ship's stores for longer than anyone aboard remembers, and the crew would be glad of fresh food. {X_pronoun} asks for sixty of the colony's raw food, weighed and counted, and offers {TALE} from the ship's stores for it, a third over its worth.</li>
           <li>[age2] {X_nameDef}, a quartermaster of {FACTION}, is at the gate with a deckhand and a hand-cart, in the ship's grey uniform. The hull eats from its own tins, and the crew would be glad of something fresh. {X_pronoun} asks for sixty of the colony's raw food, weighed and counted, and offers {TALE} from the ship's stores, a third over its worth.</li>
-          <li>[age0|age1] {X_nameDef} of {FACTION} has come to the gate with a deckhand, both in the grey of the old ship. The crew keep their watches in the grounded hull and eat what they put by, and they would be glad of fresh food. {X_pronoun} asks for sixty of the colony's raw food, weighed and counted, and offers {TALE} from the hull's stores for it, a third over its worth.</li>
+          <li>[age0|age1] {X_nameDef} of {FACTION} and a deckhand have walked over from the old ship, both in its grey. The crew keep their watches in the grounded hull and eat what they put by, and they would be glad of fresh food. {X_pronoun} asks for sixty of the colony's raw food, weighed and counted, and offers {TALE} from the hull's stores for it, a third over its worth.</li>
           <li>[age0|age1|age2|age3,winter] {X_nameDef}, a quartermaster of {FACTION}, has come to the gate through the cold with a deckhand and a sled. The hull's winter stores are all tins and dried rations, and the crew would be glad of fresh food. {X_pronoun} asks for sixty of the colony's raw food, weighed and counted, and offers {TALE} for it, a third over its worth.</li>
         </texts>
         <defaultOption>2</defaultOption>

@@ -71,8 +71,8 @@
       <li>{GOD}'s festival falls tomorrow, and the larder is thin and the walls still scarred. {A_nameDef} asks the council how it is to be kept: as it ought, with less on the table, or with the rite alone, or not at all this year.</li>
       <li>{A_nameDef} has been counting what is left in the stores and does not like the sum. Tomorrow is {GOD}'s day, {A_pronoun} says, and the god will be watching what the colony does with it.</li>
       <li>[lowtech] The hard days have not ended, and {GOD}'s day is on us at sunrise. {A_nameDef} asks whether there is bread to spare for a feast, or only for a prayer.</li>
-      <li>[industrial] {GOD}'s festival falls tomorrow, and the stores are thin and the walls still scarred. {A_nameDef} has done the sums on the back of a ration list and asks the council how the day is to be kept: as it ought, with less on the table, or with the rite alone, or not at all this year.</li>
-      <li>[spacer] The calendar says {GOD}'s festival is tomorrow, and the stores report says the colony can barely afford an ordinary day. {A_nameDef} asks the council how it is to be kept: as it ought, with less on the table, or with the rite alone, or not at all this year.</li>
+      <li>[industrial] {GOD}'s festival falls tomorrow, and the stores are thin and the walls still scarred. {A_nameDef} has done the sums on the back of a ration list and asks the council how the day is to be kept: properly, with less on the table, or with the rite alone, or not at all this year.</li>
+      <li>[spacer] The calendar says {GOD}'s festival is tomorrow, and the stores report says the colony can barely afford an ordinary day. {A_nameDef} asks the council how it is to be kept: properly, with less on the table, or with the rite alone, or not at all this year.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>
@@ -170,7 +170,7 @@
       <li>The last of {GOD}'s faithful is gone from among us, and {A_nameDef} has noticed that nobody walks out to {PLACE} now. A place of a god left untended sits ill, {A_pronoun} says, one way or the other.</li>
       <li>[lowtech] {GOD}'s stones stand with nobody to sweep them. {A_nameDef} asks: tend them still, give them to a god somebody here keeps, or let the weeds have them.</li>
       <li>[industrial] Nobody left at home keeps {GOD} any more. {PLACE} has dropped off the cleaning rota without anyone saying so, and stands with dust on it. {A_nameDef} asks the council what is to become of it: kept for the god all the same, given over to another, or left to fall.</li>
-      <li>[spacer] Nobody at home keeps {GOD} any more, and {PLACE} hasn't had a visitor in weeks. A place of a god left untended sits ill, {A_nameDef} says, and asks the council what is to become of it: kept for {GOD} all the same, given to another god, or left to fall.</li>
+      <li>[spacer] Nobody at home keeps {GOD} any more, and {PLACE} hasn't had a visitor in weeks. A god's place left untended is a bad sign, {A_nameDef} says, and asks the council what is to become of it: kept for {GOD} all the same, given to another god, or left to fall.</li>
     </texts>
     <defaultOption>0</defaultOption>
     <options>

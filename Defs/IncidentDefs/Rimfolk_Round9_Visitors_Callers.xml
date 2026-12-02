@@ -38,7 +38,7 @@
         </titles>
         <texts>
           <li>[tribal] {X_nameDef} of {FACTION} has come out of the wet forest with a basket of bundled leaves and roots on {X_possessive} back. {X_pronoun} treats the sick of {PLACE} with them, and would leave the colony ten bundles of herbal medicine for {COUNT} silver, or spend a day showing its healer which plants to gather.</li>
-          <li>[medieval] {X_nameDef}, a herb-doctor of {FACTION}, has walked up from the river villages on the way to {PLACE} with a pack of dried simples. {X_pronoun} would sell the colony ten bundles of herbal medicine for {COUNT} silver, or teach its doctor for a day for half that.</li>
+          <li>[medieval] {X_nameDef}, a herb-doctor of {FACTION}, has walked up from the river villages on the way to {PLACE} with a pack of dried herbs. {X_pronoun} would sell the colony ten bundles of herbal medicine for {COUNT} silver, or teach its doctor for a day for half that.</li>
           <li>[industrial] {X_nameDef} runs a small clinic for {FACTION} in the forest settlements near {PLACE}, and makes most of {X_possessive} own medicine from the plants there. {X_pronoun} has ten bundles of it to spare for {COUNT} silver, and would spend a day with the colony's doctor.</li>
           <li>[spacer] {X_nameDef} of {FACTION} studies the healing plants of the wet forests, and has stopped at the gate on the way to {PLACE}. {X_pronoun} would part with ten bundles of herbal medicine for {COUNT} silver, or spend a day showing the colony's doctor how they are prepared.</li>
           <li>{X_nameDef} of {FACTION} gathers healing plants in the wet forests and treats the sick along the way to {PLACE}. {X_pronoun} would leave the colony ten bundles of herbal medicine for {COUNT} silver, or spend a day with the colony's doctor.</li>
@@ -193,7 +193,7 @@
         </titles>
         <texts>
           <li>[tribal] {X_nameDef} of {FACTION} has come down the road with rolls of woven cloth on a carrying frame, made through the summer for the cold months. {X_pronoun} would let the colony have a hundred lengths of it for {COUNT} silver, or show its maker how {X_possessive} people weave.</li>
-          <li>[medieval] {X_nameDef}, a weaver of {FACTION}, is taking the summer's cloth to the autumn fair at {PLACE}, and has stopped at the gate. {X_pronoun} would sell the colony a hundred ells of it for {COUNT} silver before the winter, or spend a day with the colony's tailor for half that.</li>
+          <li>[medieval] {X_nameDef}, a weaver of {FACTION}, is taking the summer's cloth to the autumn fair at {PLACE}, and has stopped at the gate. {X_pronoun} would sell the colony a hundred lengths of it for {COUNT} silver before the winter, or spend a day with the colony's tailor for half that.</li>
           <li>[industrial] {X_nameDef} works a loom for {FACTION} and carries bolts of cloth round the settlements before the cold sets in. {X_pronoun} has a hundred lengths to sell for {COUNT} silver, and would show the colony's tailor a thing or two about cutting it.</li>
           <li>[spacer] {X_nameDef} of {FACTION} weaves cloth by hand, the old way, for people who can't get anything better before winter. {X_pronoun} has stopped at the gate on the way to {PLACE} with a hundred lengths for {COUNT} silver.</li>
           <li>{X_nameDef} of {FACTION} weaves through the summer and sells the cloth on the autumn roads, before the cold. {X_pronoun} has stopped at the gate on the way to {PLACE} with a hundred lengths for {COUNT} silver, or would spend a day with the colony's tailor.</li>

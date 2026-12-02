@@ -223,8 +223,8 @@
       <li>[theirSpacer] {FACTION} treat the colony as beneath their notice. {A_nameDef} believes a gift of quality would change that. {B_nameDef} doubts they would even notice it.</li>
       <li>[tribal] {A_nameDef} says the people of {FACTION} pass the camp without a greeting, and that a share of the harvest sent to them would change it. {B_nameDef} says a full store is worth more than a greeting.</li>
       <li>[medieval] {A_nameDef} would have the colony send {FACTION} a gift, as neighbours do who mean to stay neighbours. {B_nameDef} says the colony has kept its own and should keep doing so.</li>
-      <li>[industrial] {A_nameDef} proposes sending {FACTION} a goodwill shipment, food or something of value. {B_nameDef} says the colony cannot afford to buy friends.</li>
-      <li>[spacer] {A_nameDef} suggests a gift to {FACTION} to improve relations. {B_nameDef} questions whether it would make any difference.</li>
+      <li>[industrial] {A_nameDef} wants to send {FACTION} a goodwill shipment, food or something of value. {B_nameDef} says the colony cannot afford to buy friends.</li>
+      <li>[spacer] {A_nameDef} thinks a well-chosen gift might make {FACTION} take the colony seriously. {B_nameDef} says people like that can't be bought with a crate of food.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -359,7 +359,7 @@
       <li>[tribal] The lodge's floor is raw stone, and the old ones stumble on it in the dark. {A_nameDef} says it should be worked smooth, as a proper dwelling. {B_nameDef} says there is more pressing work.</li>
       <li>[medieval] {A_nameDef} says the colony lives like miners in a pit, and that dressed stone underfoot is the mark of a proper household. {B_nameDef} says dressing stone is a mason's whole season.</li>
       <li>[industrial] The floors are still raw rock, hard on the feet and impossible to keep clean. {A_nameDef} wants them ground smooth. {B_nameDef} says it is a waste of hours the colony does not have.</li>
-      <li>[spacer] {A_nameDef} wants the rough rock of the living quarters finished smooth. {B_nameDef} points out the hours it would take.</li>
+      <li>[spacer] {A_nameDef} wants the rough rock of the living quarters finished smooth. {B_nameDef} has worked out the hours it would take and does not like the answer.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -472,7 +472,7 @@
       <li>[tribal] {COUNT} spears, bows and blades lie in the stores, taken from raiders. {A_nameDef} says the neighbouring camps would value them as a gift. {B_nameDef}, still young, wants to be taught to use them.</li>
       <li>[medieval] The armoury holds {COUNT} weapons beyond what the colony needs. {A_nameDef} says they would make a fine gift to friends nearby. {B_nameDef} asks instead that the young be drilled with them.</li>
       <li>[industrial] There are {COUNT} spare weapons in storage. {A_nameDef} thinks a friendly settlement would appreciate them. {B_nameDef} wants to train with them.</li>
-      <li>[spacer] {COUNT} surplus weapons sit in storage. {A_nameDef} suggests giving them to a friendly settlement. {B_nameDef} would rather put them to use in training.</li>
+      <li>[spacer] {COUNT} surplus weapons sit in storage, gathering dust. {A_nameDef} would give them to a friendly settlement that could use them. {B_nameDef} would rather the colony's own people trained with them.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>
@@ -521,7 +521,7 @@
       <li>[tribal] The herd wandered into the {THING} again, and {A_nameDef} chased them out shouting. {A_nameDef} wants a fence of stakes round the field. {B_nameDef} says the animals just need herding properly.</li>
       <li>[medieval] {A_nameDef} has complained to the council that the colony's beasts are in the {THING} again. Every farm worth the name has its fields fenced, {A_nameDef} says. {B_nameDef} says a herder's work is to keep them where they belong.</li>
       <li>[industrial] The livestock got into the {THING} field again. {A_nameDef} wants it fenced off. {B_nameDef} says the animals should be kept in their pen, which is what it is for.</li>
-      <li>[spacer] {A_nameDef} reports crop losses from the colony's own livestock grazing in the {THING}. A fence would end it. {B_nameDef} would sooner keep them penned.</li>
+      <li>[spacer] {A_nameDef} has counted the {THING} lost this season, and most of it went to the colony's own livestock. A fence would end it, {A_nameDef} says. {B_nameDef} would sooner keep them penned.</li>
       <li>[land:grassland] With good grazing on every side, the herd still makes for the {THING}. {A_nameDef} wants the field fenced. {B_nameDef} says the herd should be kept out on the grass where it belongs.</li>
     </texts>
     <defaultOption>2</defaultOption>
@@ -579,7 +579,7 @@
       <li>[tribal] The colony is short of {THING}, and {B_nameDef} has been asking for it for days. {A_nameDef} says a runner could go to {FACTION} for {COUNT}. Whether to pay them or ask it of them as friends, the council must say.</li>
       <li>[medieval] {A_nameDef} would send a rider to {FACTION} for {COUNT} {THING}, which the colony lacks and {B_nameDef} needs. The council must say whether to pay in silver or ask it as a kindness between neighbours.</li>
       <li>[industrial] {A_nameDef} wants to radio {FACTION} for {COUNT} {THING}, which the colony has run out of. {B_nameDef} needs it. Pay their price, or ask it as a favour?</li>
-      <li>[spacer] {A_nameDef} proposes contacting {FACTION} for {COUNT} {THING}, which the colony needs urgently. They will want paying, or they will want the colony in their debt.</li>
+      <li>[spacer] {A_nameDef} wants to call {FACTION} for {COUNT} {THING}, which the colony needs urgently. They will want paying, or they will want the colony in their debt.</li>
     </texts>
     <defaultOption>2</defaultOption>
     <options>

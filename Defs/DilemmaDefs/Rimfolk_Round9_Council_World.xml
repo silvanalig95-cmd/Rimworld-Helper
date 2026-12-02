@@ -269,7 +269,7 @@
   <ThoughtDef ParentName="Council_MemoryBase">
     <defName>Rimfolk_DlmR9W_ShoreWalked</defName>
     <durationDays>2</durationDays>
-    <stages><li><label>walked the shore</label><description>I walked the shore before anyone was up. Cold feet, a full sack.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+    <stages><li><label>walked the shore</label><description>I walked the shore before anyone was up and came back with a full sack.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
   </ThoughtDef>
 
   <ThoughtDef ParentName="Council_MemoryBase">
@@ -332,7 +332,7 @@
   <ThoughtDef ParentName="Council_MemoryBase">
     <defName>Rimfolk_DlmR9W_TreesPutBack</defName>
     <durationDays>3</durationDays>
-    <stages><li><label>trees put back</label><description>We planted young trees where the old ones stood. Somebody will cut them one day, but not us.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+    <stages><li><label>trees put back</label><description>We planted young trees where the old ones stood, so there will be wood there again one day.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
   </ThoughtDef>
 
   <ThoughtDef ParentName="Council_MemoryBase">

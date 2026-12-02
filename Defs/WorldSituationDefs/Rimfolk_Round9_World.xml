@@ -44,7 +44,7 @@
     <texts>
       <li>[theirTribal] The first deep snow has come down on the high trail to the camps of {FACTION} at {PLACE}, and the old people of {FACTION} say it will not open again before the thaw. The last of their traders are hurrying down while they still can. They call it {NAME}.</li>
       <li>[theirMedieval] {FACTION} write that snow has closed the pass to {PLACE} earlier than any year in memory. The town behind it is cut off until spring, and the last carters have come down the mountain with whatever they could load. They call it {NAME}.</li>
-      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the road over the pass to {PLACE} is shut by snow for the winter, the ploughs have given up, and the last trucks down are selling their loads wherever they stop.</li>
+      <li>[theirIndustrial] The radio of {FACTION} has talked of nothing but {NAME} all week: the road over the pass to {PLACE} is shut by snow for the winter, the ploughs have given up, and the last trucks down are selling their loads wherever they stop.</li>
       <li>[theirSpacer] {FACTION} report {NAME}: storms over the mountains have shut the high route to {PLACE} for the season, and nothing will fly or drive over it until spring.</li>
     </texts>
     <summaries>
@@ -223,7 +223,7 @@
         <texts>
           <li>{X_nameDef}, who leads the hunters of {FACTION}, has come to the gate. There is more game than they have shots for, {X_pronoun} says, and {A_nameDef} would be welcome at the hunt for two days, with a share of the meat to bring home. Or the colony can have {THING} from their smokehouse for {COUNT} silver.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has come with a bow on {X_possessive} back and blood on {X_possessive} sleeves. {X_pronoun} wants {A_nameDef} at the great hunt, or will sell the colony {THING} for {COUNT} silver.</li>
-          <li>[theirHightech] {X_nameDef}, the hunt organiser of {FACTION}, has come to the gate with a map of the hunting grounds. A good shot like {A_nameDef} would be welcome for two days, {X_pronoun} says, or the colony can buy {THING} for {COUNT} silver.</li>
+          <li>[theirHightech] {X_nameDef}, the hunt organiser of {FACTION}, has turned up with a map of the hunting grounds. A good shot like {A_nameDef} would be welcome for two days, {X_pronoun} says, or the colony can buy {THING} for {COUNT} silver.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -336,7 +336,7 @@
     <texts>
       <li>[theirTribal] The fruit has ripened all at once round the camps of {FACTION}, and the whole of {PLACE} is crushing it in hollow logs and setting it to brew. They call it {NAME}, and say there is more than they have hands for.</li>
       <li>[theirMedieval] {FACTION} write that the fruit at {PLACE} is in and the presses are running from dawn to dark. They call it {NAME}, and want every hand they can get before the fruit turns.</li>
-      <li>[theirIndustrial] The papers of {FACTION} report a fine year for {NAME}: the presses at {PLACE} are running double shifts, and the town is hiring.</li>
+      <li>[theirIndustrial] A newspaper from {FACTION} calls it a fine year for {NAME}: the presses at {PLACE} are running double shifts, and the town is hiring.</li>
       <li>[theirSpacer] {FACTION} report that their orchards at {PLACE} have had a record year, and {NAME} is under way with every press and vat they have.</li>
     </texts>
     <summaries>
@@ -356,7 +356,7 @@
         <texts>
           <li>{X_nameDef} of {FACTION} has come to the gate with purple to the elbows. They need hands at the press for two days, {X_pronoun} says, and {A_nameDef} would be paid in the new drink. Or the colony can buy {THING} now for {COUNT} silver.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has walked over from {PLACE} with a skin of last year's brew for the gate. {X_pronoun} wants {A_nameDef} at the crushing for two days, or will sell {THING} for {COUNT} silver.</li>
-          <li>[theirHightech] {X_nameDef}, a press foreman of {FACTION}, has come to the gate. Two days of {A_nameDef}'s work would be paid in kind, {X_pronoun} says, or the colony can buy {THING} for {COUNT} silver.</li>
+          <li>[theirHightech] {X_nameDef}, a press foreman of {FACTION}, has walked over from the presses. Two days of {A_nameDef}'s work would be paid in kind, {X_pronoun} says, or the colony can buy {THING} for {COUNT} silver.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
@@ -472,7 +472,7 @@
     <texts>
       <li>[theirTribal] The log path the people of {FACTION} keep across the bog to {PLACE} has rotted through and sunk, and the black water stands over it in places. They call it {NAME}, and anyone going to {PLACE} must go the long way round.</li>
       <li>[theirMedieval] {FACTION} write that the plank causeway across the bog to {PLACE} has given way along half its length. They call it {NAME}, and the carts must go round by the high ground, two days out of their way.</li>
-      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the boardwalk road across the marsh to {PLACE} has collapsed into the peat, and the town is calling for timber and labour.</li>
+      <li>[theirIndustrial] {FACTION} have put out a call for timber and labour after {NAME}: the boardwalk road across the marsh to {PLACE} has collapsed into the peat.</li>
       <li>[theirSpacer] {FACTION} report {NAME}: the floating road across the marsh to {PLACE} has broken up, and they are rebuilding it by hand while the parts are found.</li>
     </texts>
     <summaries>
@@ -545,7 +545,7 @@
           <li>A carter stuck on this side</li>
         </titles>
         <texts>
-          <li>{X_nameDef}, a carter of {FACTION}, has come to the gate. With {NAME} down, {X_pronoun} can't get the load across, and won't drag it round the long way. The colony can have {THING} for {COUNT} silver.</li>
+          <li>{X_nameDef}, a carter of {FACTION}, has pulled up at the gate. With {NAME} down, {X_pronoun} can't get the load across, and won't drag it round the long way. The colony can have {THING} for {COUNT} silver.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has given up on the bog with a laden beast. {X_pronoun} will sell the colony {THING} for {COUNT} silver rather than carry it round.</li>
         </texts>
         <defaultOption>2</defaultOption>

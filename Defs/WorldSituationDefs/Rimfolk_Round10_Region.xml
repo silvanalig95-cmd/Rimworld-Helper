@@ -44,8 +44,8 @@
     <texts>
       <li>[theirTribal] The {TALE} have come down out of the high country, thin and bold, and every night now they take a beast from the folds of {FACTION} at {PLACE}. The herders sit up with spears and fires, and still they lose one or two by morning. They call it {NAME}.</li>
       <li>[theirMedieval] {FACTION} write that the {TALE} have grown bold round {PLACE} this year, and break into the folds by night whatever the dogs do. The shepherds have lost a score of beasts already, and wool and hides are getting dear in the town's market. They call it {NAME}.</li>
-      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: {TALE} have been taking the herds round {PLACE} night after night, the fences don't hold them, and wool and leather have doubled in price at the town's market.</li>
-      <li>[theirSpacer] {FACTION} report {NAME}: {TALE} are getting past the perimeter round {PLACE} and taking the herds, and the sensors don't see them coming in the dark.</li>
+      <li>[theirIndustrial] {FACTION}'s stockmen are calling it {NAME}: {TALE} have been taking the herds round {PLACE} night after night, the fences don't hold them, and wool and leather have doubled in price at the town's market.</li>
+      <li>[theirSpacer] {FACTION}'s herders have a name for it now, {NAME}: {TALE} are getting past the perimeter round {PLACE} and taking the herds, and the sensors don't see them coming in the dark.</li>
     </texts>
     <summaries>
       <li>The herders of {PLACE} may ask for the colony's best shot to sit up over the folds with them for a few nights, and later their hunters may sell the pelts of the ones they killed at the gate. Wool and leather are dear at {FACTION}'s towns while it lasts.</li>
@@ -190,7 +190,7 @@
     <texts>
       <li>[theirTribal] The {TALE} of {FACTION} came through the winter fat, and when the camps at {PLACE} cut their fleeces this spring there was more wool than they had bags for. They call it {NAME}, and every tent is spinning.</li>
       <li>[theirMedieval] {FACTION} write that the shearing at {PLACE} has been the best in living memory: the {TALE} gave thick fleeces, the bales are stacked to the barn roofs, and the weavers can't keep up. They call it {NAME}.</li>
-      <li>[theirIndustrial] The papers of {FACTION} report {NAME}: the {TALE} round {PLACE} gave a record clip, the mills are running double shifts, and cloth is cheaper in the town's market than it has been for years.</li>
+      <li>[theirIndustrial] {FACTION}'s wool buyers are calling it {NAME}: the {TALE} round {PLACE} gave a record clip, the mills are running double shifts, and cloth is cheaper in the town's market than it has been for years.</li>
       <li>[theirSpacer] {FACTION} report {NAME}: the {TALE} of {PLACE} gave far more fibre than the processors expected, and the surplus is being sold off at the town's market.</li>
     </texts>
     <summaries>
@@ -246,7 +246,7 @@
         <texts>
           <li>{X_nameDef}, a spinner of {FACTION}, has come to the gate with a spindle and a bag of carded wool. The town has more wool than hands this year, and {X_pronoun} is going round the region showing people how {FACTION} work it. {X_pronoun} would spend the afternoon with {A_nameDef}.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION} has come from {PLACE} with a drop spindle and fleece in a basket, and offers to show {A_nameDef} how the camps spin and felt their wool.</li>
-          <li>[theirHightech] {X_nameDef} of {FACTION} has come to the gate with samples from the {PLACE} mills, and offers to show {A_nameDef} how the mills grade and work their wool.</li>
+          <li>[theirHightech] {X_nameDef} of {FACTION} has stopped by with samples from the {PLACE} mills, and offers to show {A_nameDef} how the mills grade and work their wool.</li>
         </texts>
         <defaultOption>1</defaultOption>
         <options>
@@ -289,7 +289,7 @@
         <texts>
           <li>A wet spell got into the barns at {PLACE} before the wool of {NAME} was all sold, and {FACTION} lost some of it to the damp. It was still a good year.</li>
         </texts>
-        <chronicle>The wool of {NAME} was a good year for {FACTION}, damp and all.</chronicle>
+        <chronicle>{NAME} was a good year for {FACTION}, damp and all.</chronicle>
       </li>
     </endings>
   </ColonyCouncil.WorldSituationDef>
@@ -323,7 +323,7 @@
       <li>[theirTribal] Children of {FACTION} digging for clay above {PLACE} found red stone that rings when it's struck, and the camp's smiths have been at it ever since. They call it {NAME}, and every camp in the region has heard.</li>
       <li>[theirMedieval] {FACTION} write that their miners above {PLACE} have broken into a seam of good ore, the best the region has seen, and the town's forges are working day and night. They call it {NAME}.</li>
       <li>[theirIndustrial] The papers of {FACTION} report {NAME}: a new seam above {PLACE}, rich and near the surface, and the town is hiring every hand that can hold a pick.</li>
-      <li>[theirSpacer] {FACTION} report {NAME}: their survey above {PLACE} found a rich deposit close to the surface, and the extraction rigs are already in.</li>
+      <li>[theirSpacer] {FACTION} have announced {NAME}: their survey above {PLACE} found a rich deposit close to the surface, and the extraction rigs are already in.</li>
     </texts>
     <summaries>
       <li>Their smiths may sell the colony metal from the new seam cheaply, and their foreman may show the colony's miner how they work it. Steel is cheap at {FACTION}'s towns while it lasts.</li>
@@ -376,7 +376,7 @@
           <li>The foreman of {NAME}</li>
         </titles>
         <texts>
-          <li>{X_nameDef}, a foreman of {FACTION} from {NAME}, has come to the gate on the way back from the town's market. {X_pronoun} heard that the colony has a miner, {A_nameDef}, and would show {A_objective} how they are timbering the new shaft, for the asking.</li>
+          <li>{X_nameDef}, a foreman of {FACTION} from {NAME}, has stopped by on the way back from the town's market. {X_pronoun} heard that the colony has a miner, {A_nameDef}, and would show {A_objective} how they are timbering the new shaft, for the asking.</li>
           <li>[theirLowtech] {X_nameDef} of {FACTION}, who found the first of {NAME}, has come to the gate with a pick over {X_possessive} shoulder, and offers to show {A_nameDef} how they follow the red stone into the hill.</li>
           <li>[theirHightech] {X_nameDef}, a site foreman of {FACTION}, has stopped at the gate with the plans of the {PLACE} workings, and offers to go over them with {A_nameDef}.</li>
         </texts>
