@@ -429,5 +429,22 @@ namespace Balance
             sb.AppendLine("before and after are in DESIGN.md (\"Balance targets\", \"One heart\").");
             return sb.ToString();
         }
-    }
+    
+        /// <summary>
+        /// The illness budget's hand-written section (from "\"Serious, per colony\" above" to the presets' heading) of the
+        /// report already there, put in place of the short paragraph a new report writes, when it holds the measured
+        /// tables; otherwise the new report as it is.
+        /// </summary>
+        public static string KeepIllnessTables(string old, string fresh)
+        {
+            const string from = "\"Serious, per colony\" above", to = "\n## The presets";
+            int oa = old.IndexOf(from, System.StringComparison.Ordinal), na = fresh.IndexOf(from, System.StringComparison.Ordinal);
+            if (oa < 0 || na < 0) return fresh;
+            int ob = old.IndexOf(to, oa, System.StringComparison.Ordinal), nb = fresh.IndexOf(to, na, System.StringComparison.Ordinal);
+            if (ob < 0 || nb < 0) return fresh;
+            string kept = old.Substring(oa, ob - oa);
+            if (!kept.Contains("| Case | The game's own |")) return fresh;
+            return fresh.Substring(0, na) + kept + fresh.Substring(nb);
+        }
+}
 }

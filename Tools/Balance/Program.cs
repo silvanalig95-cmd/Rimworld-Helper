@@ -176,7 +176,11 @@ if (jsonPath != null)
     File.WriteAllText(jsonPath, JsonSerializer.Serialize(summaries, new JsonSerializerOptions { WriteIndented = true }));
 }
 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath)));
-File.WriteAllText(outPath, Report.Write(defs, src, results, before, runs));
+string reportText = Report.Write(defs, src, results, before, runs);
+// The illness budget's tables (measured with --illness and written into the report by hand) are kept from the report
+// already there: IllnessBudgetTests reads them, and this run doesn't measure them.
+if (File.Exists(outPath)) reportText = Report.KeepIllnessTables(File.ReadAllText(outPath), reportText);
+File.WriteAllText(outPath, reportText);
 Console.WriteLine("wrote " + outPath);
 foreach (var r in results)
 {
