@@ -95,6 +95,13 @@ namespace ColonyCouncil
 
         public const float MarshalHours = 1f;
 
+        // ---------------- The warden of guests at the camp's fire ----------------
+
+        /// <summary>The hours the warden goes to sit at the fire of a camp on the colony's land, and how long (hours).</summary>
+        public const int WardenFrom = 9, WardenTo = 20;
+
+        public const float WardenHours = 1f;
+
         /// <summary>A dusk walk is due: an attack in the last two days, and no walk in the last most of a day.</summary>
         public static bool MarshalDue(float daysSinceThreat, float daysSinceWalk) =>
             daysSinceThreat >= 0f && daysSinceThreat <= MarshalDays && daysSinceWalk >= 0.75f;

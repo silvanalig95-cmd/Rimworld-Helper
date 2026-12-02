@@ -1192,6 +1192,8 @@ namespace ColonyCouncil
             if (after == 0)
             {
                 Say(counter, sc.unopposed || sc.counted == 0 ? "Rimfolk_Pool_CountUnopposed" : "Rimfolk_Pool_CountWinner", sc.winner, sc.race.office);
+                // Quiet Wonders' sparkles round the winner as they are named, when they are there to hear it.
+                if (here.Contains(sc.winner)) QWPeople.Elected(sc.winner);
                 return;
             }
             if (after == 1)

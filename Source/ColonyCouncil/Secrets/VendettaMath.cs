@@ -81,6 +81,15 @@ namespace ColonyCouncil
             return pick;
         }
 
+        /// <summary>
+        /// Who swears vengeance for one of the colony killed or carried off (VendettaTracker.Swear), and counts the loss as
+        /// one that can change what they want from life: a partner; a friend the social web knows as one (a bond of 30 or
+        /// more, <paramref name="friendTie"/>); anyone else as close as an opinion of 60 alone, a relative by blood as one
+        /// part of it (<see cref="KinWeight"/>). Never by blood alone (the player's rule of 5 November 2026: the colony is
+        /// the family, never a dynasty), as the vendetta's heir and the room left are chosen.
+        /// </summary>
+        public static bool Swears(Bond b, bool friendTie) => b.partner || friendTie || Closeness(b) >= AtLeast;
+
         /// <summary>The told lines' tag for what they were to the dead: partner, kin (a relative by blood), or friend.</summary>
         public static string Tag(Bond b) => b.partner ? "partner" : b.kin ? "kin" : "friend";
 

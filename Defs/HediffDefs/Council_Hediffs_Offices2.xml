@@ -71,7 +71,7 @@
   <HediffDef>
     <defName>Council_Office_HerdmasterColony</defName>
     <label>a good herdmaster</label>
-    <description>The herdmaster keeps the animals well. Milk, wool and eggs come a little more freely for everyone.</description>
+    <description>The herdmaster keeps the animals well. Milk and wool come a little more freely for everyone.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.85, 0.75, 0.5)</defaultLabelColor>
     <isBad>false</isBad>

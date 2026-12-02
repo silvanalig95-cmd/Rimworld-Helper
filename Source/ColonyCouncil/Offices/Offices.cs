@@ -275,8 +275,11 @@ namespace ColonyCouncil
         public void Daily(CouncilGameComponent comp)
         {
             // A holder who can no longer do the seat's work (an injury, a new incapability) steps down with the dead and
-            // the departed.
-            foreach (var k in holders.Where(kv => !Valid(kv.Value) || !(DefDatabase<OfficeDef>.GetNamedSilentFail(DefNameOf(kv.Key))?.CanHold(kv.Value) ?? true) || MovedAway(kv.Value))
+            // the departed, and so does one carried off and held by another people (the game's captivity keeps them of the
+            // colony's faction: kidnapped, or given as a hostage), who can't sit for the colony from there, and one laid
+            // down to sleep in a cryptosleep casket, who may not wake for years.
+            foreach (var k in holders.Where(kv => !Valid(kv.Value) || !People.StillOurs(kv.Value) || kv.Value.ParentHolder is Building_CryptosleepCasket
+                                                  || !(DefDatabase<OfficeDef>.GetNamedSilentFail(DefNameOf(kv.Key))?.CanHold(kv.Value) ?? true) || MovedAway(kv.Value))
                          .Select(kv => kv.Key).ToList())
             {
                 var gone = holders[k];
@@ -297,25 +300,31 @@ namespace ColonyCouncil
                 election = null;
                 return;
             }
-            // The colony's own home and its own year.
+            // The colony's own home and its own year: an election only from the eighth day, with three at home to vote.
             var map = HomeMap;
-            if (map == null || Find.TickManager.TicksGame < GenDate.TicksPerDay * 8) return;
-            // An election already under way: the day's look is its own (Offices/OfficesElection.cs).
-            if (election != null) ElectionDaily(comp);
-            else
+            if (map != null && Find.TickManager.TicksGame >= GenDate.TicksPerDay * 8)
             {
-                if (Eligible().Count < 3) return;
-                int year = GenLocalDate.Year(map);
-                bool firstEver = lastElectionYear < 0;
-                bool newYear = year > lastElectionYear;
-                // An open seat with nobody in it, and someone free to fill it (a small colony doesn't vote every few days for seats it can't fill).
-                var eligible = Eligible();
-                bool vacancy = Offices.Any(o => o.OpenFor(eligible.Count) && Enumerable.Range(0, o.Seats).Any(s => HolderOf(o, s) == null)
-                                                && eligible.Any(p => OfficeOf(p) == null && o.CanHold(p)))
-                               && Find.TickManager.TicksGame - lastElectionTick > GenDate.TicksPerDay * 3;
-                if (firstEver || newYear) Call(comp, year, false);
-                else if (vacancy) Call(comp, year, true);
+                // An election already under way: the day's look is its own (Offices/OfficesElection.cs).
+                if (election != null) ElectionDaily(comp);
+                else
+                {
+                    var eligible = Eligible();
+                    if (eligible.Count >= 3)
+                    {
+                        int year = GenLocalDate.Year(map);
+                        bool firstEver = lastElectionYear < 0;
+                        bool newYear = year > lastElectionYear;
+                        // An open seat with nobody in it, and someone free to fill it (a small colony doesn't vote every few days for seats it can't fill).
+                        bool vacancy = Offices.Any(o => o.OpenFor(eligible.Count) && Enumerable.Range(0, o.Seats).Any(s => HolderOf(o, s) == null)
+                                                        && eligible.Any(p => OfficeOf(p) == null && o.CanHold(p)))
+                                       && Find.TickManager.TicksGame - lastElectionTick > GenDate.TicksPerDay * 3;
+                        if (firstEver || newYear) Call(comp, year, false);
+                        else if (vacancy) Call(comp, year, true);
+                    }
+                }
             }
+            // The peacemaker's day whatever the vote's: rivalries cool each day even while most of the colony is away on
+            // the road (fewer than three at home used to skip it).
             try
             {
                 Peacemaking(comp);
@@ -885,6 +894,54 @@ namespace ColonyCouncil
                         else if (!on && h != null) p.health.RemoveHediff(h);
                     }
                 }
+            }
+            TakeOffOthers();
+        }
+
+        private static HashSet<HediffDef> seatHediffs;
+        private static int seatHediffsGeneration = -1;
+
+        /// <summary>Every seat's hediff, the holder's and the colony's, gathered once a game's defs.</summary>
+        private static HashSet<HediffDef> SeatHediffs
+        {
+            get
+            {
+                if (seatHediffs == null || seatHediffsGeneration != DefRefs.Generation)
+                {
+                    seatHediffs = new HashSet<HediffDef>();
+                    foreach (var o in DefDatabase<OfficeDef>.AllDefsListForReading)
+                    {
+                        if (o.hediff != null) seatHediffs.Add(o.hediff);
+                        if (o.colonyHediff != null) seatHediffs.Add(o.colonyHediff);
+                    }
+                    seatHediffsGeneration = DefRefs.Generation;
+                }
+                return seatHediffs;
+            }
+        }
+
+        private static readonly List<Hediff> takeOffTmp = new List<Hediff>();
+
+        /// <summary>
+        /// A seat's hediff on anyone on the maps or in caravans who isn't one of the colony's free people comes off: someone
+        /// arrested and held, a guest, or one sent away who comes back as a visitor keeps no "speaker of the council" or
+        /// "a steady marshal" (each council puts them on and takes them off its own free people only).
+        /// </summary>
+        internal static void TakeOffOthers()
+        {
+            var defs = SeatHediffs;
+            if (defs.Count == 0) return;
+            foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive)
+            {
+                if (p?.RaceProps == null || !p.RaceProps.Humanlike || p.IsFreeColonist) continue;
+                var hs = p.health?.hediffSet?.hediffs;
+                if (hs == null) continue;
+                takeOffTmp.Clear();
+                foreach (var h in hs)
+                    if (h?.def != null && defs.Contains(h.def))
+                        takeOffTmp.Add(h);
+                foreach (var h in takeOffTmp) p.health.RemoveHediff(h);
+                takeOffTmp.Clear();
             }
         }
 

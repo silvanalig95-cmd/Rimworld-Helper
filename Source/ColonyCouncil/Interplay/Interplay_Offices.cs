@@ -301,7 +301,8 @@ namespace ColonyCouncil
                 var them = p;
                 Together.When("marshal|" + them.thingIDNumber, marshal, them, () =>
                 {
-                    if (!Heart.On || !Heart.Eligible(them)) return;
+                    // Still the marshal when the word comes (up to half a day later), as every seat's word asks.
+                    if (!On || !Holds(marshal, Marshal) || !Heart.On || !Heart.Eligible(them)) return;
                     Ease(them, MarshalRelief, StrainRelief.Friends);
                     string word = Line("Council_Pool_Together_MarshalWord", marshal, null, them.Named("OTHER"))
                                   ?? "CC_Together_MarshalWord".Translate(marshal.Named("PAWN"), them.Named("OTHER")).Resolve();

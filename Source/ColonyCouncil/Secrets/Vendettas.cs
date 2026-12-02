@@ -246,7 +246,9 @@ namespace ColonyCouncil
             var e = new PendingEulogy { dead = dead, killers = killers, dueTick = now + Rand.Range(GenDate.TicksPerHour * 10, GenDate.TicksPerHour * 20) };
             var speakers = PawnsFinder.AllMaps_FreeColonists.Where(Eligible).Where(p => !p.DevelopmentalStage.Juvenile() && p.relations != null).ToList();
             if (speakers.Count == 0) return e;
-            float Closeness(Pawn p) => p.relations.OpinionOf(dead) + comp.social.Warmth(p, dead) + (p.GetRelations(dead).Any() ? 40f : 0f);
+            // How close they were, as the vendetta's heir and the room left measure it (Inheritance.Closeness: a partner
+            // and a relative by blood each one part among the others), never any relation at all as the closest.
+            float Closeness(Pawn p) => Inheritance.Closeness(comp, p, dead);
             e.speaker = speakers.OrderByDescending(Closeness).First();
             e.close = Closeness(e.speaker) >= 20f;
             e.rival = comp.social.Strength(e.speaker, dead, TieKind.Rivals) >= 20f;
@@ -311,12 +313,18 @@ namespace ColonyCouncil
             comp.AddChronicle(new ChronicleEntry(ChronicleKind.Loss, text, first));
         }
 
+        /// <summary>
+        /// Close enough to the lost to swear for them (VendettaMath.Swears): a partner, a friend of the social web's, or
+        /// anyone as close as an opinion of 60 alone, a relative by blood as one part of it, never by blood alone.
+        /// </summary>
         private static bool Close(CouncilGameComponent comp, Pawn p, Pawn lostOne)
         {
-            if (p == lostOne || p.relations == null) return false;
-            if (p.GetRelations(lostOne).Any(r => r.familyByBloodRelation || r == PawnRelationDefOf.Spouse || r == PawnRelationDefOf.Lover || r == PawnRelationDefOf.Fiance)) return true;
-            if (comp.social.ties.Any(t => t.announced && t.Between(p, lostOne) && t.kind != TieKind.Rivals && t.strength >= 30f)) return true;
-            return p.relations.OpinionOf(lostOne) >= 60;
+            if (p == lostOne || p.relations == null || lostOne == null) return false;
+            var rels = p.GetRelations(lostOne).ToList();
+            var bond = new VendettaMath.Bond(p.relations.OpinionOf(lostOne), comp.social?.Warmth(p, lostOne) ?? 0f,
+                rels.Any(r => r == PawnRelationDefOf.Spouse || r == PawnRelationDefOf.Lover || r == PawnRelationDefOf.Fiance), rels.Any(r => r.familyByBloodRelation));
+            bool friend = comp.social != null && comp.social.ties.Any(t => t.announced && t.Between(p, lostOne) && t.kind != TieKind.Rivals && t.strength >= 30f);
+            return VendettaMath.Swears(bond, friend);
         }
 
         // ---------------- Fights ----------------
@@ -485,7 +493,9 @@ namespace ColonyCouncil
             var dead = e.dead;
             var speakers = PawnsFinder.AllMaps_FreeColonists.Where(Eligible).Where(p => !p.DevelopmentalStage.Juvenile() && p.relations != null).ToList();
             if (speakers.Count == 0) return;
-            float Closeness(Pawn p) => p.relations.OpinionOf(dead) + comp.social.Warmth(p, dead) + (p.GetRelations(dead).Any() ? 40f : 0f);
+            // How close they were, as the vendetta's heir and the room left measure it (Inheritance.Closeness: a partner
+            // and a relative by blood each one part among the others), never any relation at all as the closest.
+            float Closeness(Pawn p) => Inheritance.Closeness(comp, p, dead);
             // Chosen when they died, while their bonds were still on record; someone else if that person is gone too.
             bool close = e.close && e.speaker != null && speakers.Contains(e.speaker);
             var speaker = close ? e.speaker : speakers.OrderByDescending(Closeness).First();

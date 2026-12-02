@@ -42,6 +42,9 @@
   <CC_Seat_Walls>{PAWN_nameDef} walked the walls at dusk, as the marshal does after an attack.</CC_Seat_Walls>
   <CC_Seat_WallsWord>{PAWN_nameDef} walked the walls at dusk and had a word with those on watch.</CC_Seat_WallsWord>
 
+  <!-- The warden of guests at the camp's fire (the review of the offices, 2 December 2026). -->
+  <CC_Seat_Label_Camp>an hour at the camp's fire for the warden of guests</CC_Seat_Label_Camp>
+
   <!-- A seat's walk begins: one person at their work. -->
   <CC_Seat_BeginRound>{LABEL}: {NAMES} goes {WHERE}.</CC_Seat_BeginRound>
   <CC_Seat_BeginWalls>{LABEL}: {NAMES} walks the walls from one look-out to the next.</CC_Seat_BeginWalls>

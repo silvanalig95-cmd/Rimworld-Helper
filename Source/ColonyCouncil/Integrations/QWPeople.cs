@@ -71,6 +71,24 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// The count on election day names them the winner of a seat, where they stand among those who came to hear it
+        /// (Offices/OfficesElection.cs): a few sparkles round them, as at a granted wish. Nothing showed there before, so
+        /// without Quiet Wonders nothing changes.
+        /// </summary>
+        public static void Elected(Pawn p)
+        {
+            try
+            {
+                if (!QuietWondersFx.On || !Here(p)) return;
+                Sparkles(p, QWPMath.GrantedSparkles);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("Quiet Wonders at an election's winner", e);
+            }
+        }
+
+        /// <summary>
         /// The dream they had came true: a wisp or two over their bed (over them, if they have none here), pale blue for a
         /// good omen, greyer for a bad one.
         /// </summary>
