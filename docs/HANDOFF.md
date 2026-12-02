@@ -1032,6 +1032,29 @@ most sense." So, in this order, three builds at a time:
   and the beasts (RSB), a performance review (RPF), a review of the defence, trade, couriers and journeys (RDT), a review of the offices, social life and
   character (RSO), content round 10's quests at home and storylines (R10Q), a review of the
   integrations with the player's other mods (RIN). Each is merged and released on its own.
+- **Done (2 December 2026, 0.359.0; round 10): a review of the integrations with the player's other mods**, in a
+  worktree, merged; `docs/review-integrations.md` (the table: integration, mod, enabled, status, change). Names were
+  checked where they show (the save of 29 November, the mods' uploaded defs, the decompiled Nice Inventory Tab, Dynamic
+  Atmosphere's source, the Player.log of 23 November); the mods' GitHub sources weren't reachable. Fixed: the Colony
+  Manager bridge was off in the player's game ("AmbiguousMatchException" in their log): members now looked up one at a
+  time from the type down to the nearest declaring base (`Integrations/ModMembers.cs`; Outposts' occupants use it too);
+  Vanilla Trading Expanded's recent trades read under either name (`playerTransactionsBySoldPurchasedMarketValue` is
+  the save's); the catalogue (`Tools/mod_pool.py`, `docs/player-mods/defs.tsv.gz`) let a def of an unused mod loaded
+  later replace an enabled mod's of the same name (52 rows corrected, e.g. Giddy-Up's jobs, core pila and shells);
+  46 patch classes stand down with a reason (`StandsDownWhy`) instead of showing red in the self-check; two hooks
+  (`Patch_MarketStallWindow`, `Patch_InvitedGuestHarmed`) have a `Prepare` tied to their mod; ten more mods in
+  `Council_Mods_Support.xml` (`Council_Support_VTradingE` for Vanilla Trading Expanded), 17 read part by part
+  (`ModSupport.Parts`, `CC_PM_Compat_PartNotRead`); the market guests' reach hook checks the faction first. Quiet
+  Wonders: coins glint on a stall's counter at a sale, sparkles over a guest who offers a day's work in thanks. Same
+  release: the creature catalogue lacked two of A RimWorld of Magic's creatures (`TM_EtherServant`,
+  `TM_TowerServitor`, active in `races.tsv` since the continuation's collection of 28 November, so `test_creatures.py`
+  failed); added in wave 4 with no look yet. Not tried in the game: the Colony Manager bridge (the self-check should say
+  "every part read"), which VTE name is real, the self-check and compatibility page with the real mods, the effects.
+  Mods Rimfolk already supports, subscribed but not enabled: Outland - Core (2755501685, 1.7), Medieval Total Rim: Core
+  (3806242927, 1.7), Medieval Overhaul (3219596926, 1.6 only), Tavern (3775694305, 1.7), RimTraits General Traits
+  (2206957172) and Medieval Talents (1916352291, 1.7), Gauranlen Tree Expanded (Continued) (3025108023, 1.7), Epochs -
+  Incense (3072579620, 1.7), RimTalk (3551203752, 1.7; Rimfolk's talk steps back), Vanilla Christmas Expanded
+  (3380695249, 1.7), Rimedieval (2516523040, to 1.6). Tests: ReviewIntegrationsTests.
 - **Done (2 December 2026, 0.358.0; round 10): a review of the offices, the colony's social life and character**, in a
   worktree, merged; `docs/review-offices-social.md`. The save: Cait speaker, Myst physician, Yun marshal, a by-election
   for the quartermaster with McCoy unopposed; nothing wrong there. Fixed: seat bonuses off anyone not of the colony's

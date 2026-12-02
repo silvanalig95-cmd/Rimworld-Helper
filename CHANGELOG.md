@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Other mods' integrations, reviewed
+
+*2 December 2026, version 0.359.0*
+
+- Colony Manager's stock targets are read again: a lookup that failed on the Colony Manager Fork had turned off planning ahead's help with its jobs.
+- The self-check and the Almanac's page on your mods now list ten more mods Rimfolk works with, among them RimMarket, Colony Manager, Vanilla Trading Expanded, Nice Inventory Tab and Faction Territories, and say which part of a mod Rimfolk couldn't read after an update.
+- A hook for a mod you don't have is listed as standing down, not as failed, and two hooks are no longer put in at all without their mod.
+- The trade screen reads Vanilla Trading Expanded's recent trades under either name the mod may use, so it can say what your trades will do to a price.
+- With Quiet Wonders, coins glint on a market stall's counter when a visitor buys, and a guest who offers a day of work in thanks has a few warm sparkles over them.
+
 ## Offices, social life and character, reviewed
 
 *2 December 2026, version 0.358.0*
