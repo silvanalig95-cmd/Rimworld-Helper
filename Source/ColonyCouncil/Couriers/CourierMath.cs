@@ -92,7 +92,7 @@ namespace ColonyCouncil
         public const int DayFrom = 7;
         public const int DayTo = 18;
 
-        /// <summary>More than this many trips at once and the oldest waiting one is settled the old way.</summary>
+        /// <summary>More than this many trips at once and the waiting one due soonest is settled the old way (ReviewOpenEndsMath.SettleFirst).</summary>
         public const int MaxTrips = 12;
 
         /// <summary>A trip that can't come within this long (never safe, no way in) is settled the old way.</summary>

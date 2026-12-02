@@ -151,6 +151,13 @@ namespace ColonyCouncil
         /// <summary>Trees enough near the colony to spare, the logs they leave, and the logs sold from the woodpile.</summary>
         public const int TreesFrom = 6, Logs = 40, SoldLogs = 75, WoodGoodwill = 4, SoldGoodwill = 2;
 
+        /// <summary>
+        /// How far out the trees are counted (from the colony's middle) and how far the woodcutters' felling reaches for them (from
+        /// where they stand): the same, so the felling finds the trees the event counted (the review of the open ends: it reached
+        /// twenty-four cells, and in thin woods set the logs down with no tree cut).
+        /// </summary>
+        public const float TreesReach = 40f;
+
         public static bool TreesToSpare(int treesNear, bool feltWrong) => treesNear >= TreesFrom && !feltWrong;
 
         public static int LogPrice(float worthEach, int n) => worthEach <= 0f || float.IsNaN(worthEach) || n <= 0 ? 0 : (int)Math.Round(worthEach * n);

@@ -176,6 +176,21 @@ namespace ColonyCouncil
 
         public static Thing RitePlaceOn(Map map) => map == null ? null : Avail.ColonyBuildings(map, IsRitePlace).FirstOrDefault(b => b.Spawned);
 
+        /// <summary>
+        /// A place for the rites (or, with <paramref name="gathering"/>, a gathering spot) the colony has marked to build and not yet
+        /// built: a blueprint or a frame of its own. The review of the open ends: the event came, and its answer marked another,
+        /// while the player's own altar was being built.
+        /// </summary>
+        public static bool PlaceMarked(Map map, bool gathering = false)
+        {
+            if (map == null) return false;
+            foreach (var group in new[] { ThingRequestGroup.Blueprint, ThingRequestGroup.BuildingFrame })
+                foreach (var t in map.listerThings.ThingsInGroup(group))
+                    if (t.Faction == Faction.OfPlayer && t.def.entityDefToBuild is ThingDef d && (gathering ? d == GatherSpotDef : IsRitePlace(d)))
+                        return true;
+            return false;
+        }
+
         public static Thing GatherSpot(Map map)
         {
             var d = GatherSpotDef;
@@ -256,7 +271,7 @@ namespace ColonyCouncil
             found = null;
             var grown = Grown(map);
             bool faiths = Faiths.On;
-            if (!R14Math.NoRitePlace(faiths, RitePlaceOn(map) != null, GatherSpot(map) != null, grown.Count)) return false;
+            if (!R14Math.NoRitePlace(faiths, RitePlaceOn(map) != null || PlaceMarked(map), GatherSpot(map) != null || PlaceMarked(map, true), grown.Count)) return false;
             var spot = faiths ? RitualSpot : GatherSpotDef;
             var cell = spot == null || !Avail.CanBuild(spot, map) ? IntVec3.Invalid : PlaceCell(map, spot, null);
             if (!cell.IsValid) return false;
@@ -608,16 +623,37 @@ namespace ColonyCouncil
             bench = null;
             recipe = null;
             if (map == null) return false;
+            // One whose ingredients the stores hold first (tea from the leaves in store, not coffee with no beans to brew); else the
+            // first that fits, whose bill waits for them (the review of the open ends).
+            Dictionary<ThingDef, int> stock = null;
             foreach (var b in map.listerBuildings.allBuildingsColonist.OfType<Building_WorkTable>().Where(b => b.Spawned && b.CurrentlyUsableForBills()))
+                foreach (var r in b.def.AllRecipes?.Where(x => x?.ProducedThingDef != null && x.AvailableNow && ToastDrinks.IsToastDrink(x.ProducedThingDef)
+                                                               && x.ProducedThingDef.GetCompProperties<CompProperties_Drug>()?.teetotalerCanConsume == true && SoftDrink(x.ProducedThingDef))
+                                  ?? Enumerable.Empty<RecipeDef>())
+                {
+                    if (recipe == null)
+                    {
+                        bench = b;
+                        recipe = r;
+                    }
+                    stock ??= Making.Stock(map);
+                    if (!Stocked(r, stock)) continue;
+                    bench = b;
+                    recipe = r;
+                    return true;
+                }
+            return recipe != null;
+        }
+
+        /// <summary>The stores hold enough of each ingredient for one go of the recipe.</summary>
+        private static bool Stocked(RecipeDef r, Dictionary<ThingDef, int> stock)
+        {
+            foreach (var ing in r.ingredients ?? new List<IngredientCount>())
             {
-                var r = b.def.AllRecipes?.FirstOrDefault(x => x?.ProducedThingDef != null && x.AvailableNow && ToastDrinks.IsToastDrink(x.ProducedThingDef)
-                                                              && x.ProducedThingDef.GetCompProperties<CompProperties_Drug>()?.teetotalerCanConsume == true && SoftDrink(x.ProducedThingDef));
-                if (r == null) continue;
-                bench = b;
-                recipe = r;
-                return true;
+                if (ing?.filter == null) continue;
+                if (!ing.filter.AllowedThingDefs.Any(d => d != null && r.IsIngredient(d) && stock.TryGetValue(d, out int n) && n >= ing.CountRequiredOfFor(d, r, null))) return false;
             }
-            return false;
+            return true;
         }
 
         // ================= Drink: a cup every night =================
@@ -741,7 +777,7 @@ namespace ColonyCouncil
             if (map == null) return 0;
             var mid = Middle(map);
             int n = 0;
-            foreach (var t in GenRadial.RadialDistinctThingsAround(mid, map, 40f, true).OfType<Plant>())
+            foreach (var t in GenRadial.RadialDistinctThingsAround(mid, map, R14Math.TreesReach, true).OfType<Plant>())
             {
                 if (!DilemmaEffect_Felled.Fellable(t, map) || t.Growth < 0.9f || t.YieldNow() <= 0) continue;
                 n++;
@@ -850,7 +886,8 @@ namespace ColonyCouncil
         {
             var map = ctx?.map;
             if (map == null) return null;
-            if (Faiths.On ? R14Events.RitePlaceOn(map) != null : R14Events.GatherSpot(map) != null || R14Events.RitePlaceOn(map) != null) return "CC_R14_PlaceThere".Translate().Resolve();
+            bool rites = R14Events.RitePlaceOn(map) != null || R14Events.PlaceMarked(map);
+            if (Faiths.On ? rites : R14Events.GatherSpot(map) != null || R14Events.PlaceMarked(map, true) || rites) return "CC_R14_PlaceThere".Translate().Resolve();
             if (mode == "altar" && R14Events.Altar(map) == null) return "CC_R14_NoAltar".Translate().Resolve();
             return Plan(map, out _, out _, out _) ? null : "CC_R14_NoRoomFor".Translate().Resolve();
         }
@@ -870,6 +907,9 @@ namespace ColonyCouncil
             try
             {
                 if (GenConstruct.PlaceBlueprintForBuild(def, at, map, Rot4.North, Faction.OfPlayer, stuff) == null) return;
+                // The outcome names where it went: an altar too big for the hall the letter named goes to the next (the review of the
+                // open ends: the outcome said the hall of the letter).
+                if (ctx is HappeningContext h) h.placeName = R14Events.PlaceName(map, at);
                 if (QuietWondersFx.Scatter(map, "QW_BuildDust", at.ToVector3Shifted(), 2, 0.5f) == 0) FleckMaker.ThrowDustPuff(at, map, 0.5f);
                 Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R14_PlaceMarked".Translate(def.label.Named("WHAT")).Resolve(), new LookTargets(new TargetInfo(at, map)),
                     MessageTypeDefOf.NeutralEvent);
@@ -960,8 +1000,8 @@ namespace ColonyCouncil
 
     /// <summary>
     /// A guest let pray at the colony's place: they rest here tonight, as they asked and the answer says (their visit kept to first
-    /// light, asleep by the colony's wall from nightfall, PlayStrangers.StayTheNight), and their prayers draw the colony's wavering
-    /// people a little toward the guest's faith (the game's own certainty and conversion, through Faiths.Sway): only those of
+    /// light, asleep by the colony's wall from nightfall, PlayStrangers.StayTheNight), and their prayers, once over, draw the colony's
+    /// wavering people a little toward the guest's faith (the game's own certainty and conversion, through Faiths.Sway): only those of
     /// another faith than the guest's whose faith already wavers, and nothing of that without Ideology's faiths.
     /// </summary>
     public class DilemmaEffect_R14GuestSway : DilemmaEffect
@@ -991,6 +1031,11 @@ namespace ColonyCouncil
                 try
                 {
                     PlayStrangers.StayTheNight(x);
+                    // Answered once this evening's hours for the prayers are past, they wait for the next evening: the guest stays
+                    // for them (the review of the open ends: gone at first light, the prayers were held without them).
+                    var prayers = PlayOuts.Collected().FirstOrDefault(p => p != null && p.IsGathering && p.state != PlayState.Done);
+                    if (prayers != null)
+                        PlayStrangers.StayFor(x, Mathf.RoundToInt(AnswerShiftMath.HoursUntil(GenLocalDate.HourFloat(ctx.map), prayers.hourTo, 0f) * GenDate.TicksPerHour) + prayers.durationTicks);
                 }
                 catch (Exception e)
                 {
@@ -999,8 +1044,10 @@ namespace ColonyCouncil
             foreach (var p in Wavering(ctx))
                 try
                 {
-                    FaithPeople.Sway(p, x, R14Math.GuestSway, "CC_R14_GuestSwayCause".Translate(x.LabelShort.Named("X")).Resolve(),
-                        "CC_R14_GuestSwayNote".Translate(x.LabelShort.Named("X")).Resolve());
+                    string cause = "CC_R14_GuestSwayCause".Translate(x.LabelShort.Named("X")).Resolve(), note = "CC_R14_GuestSwayNote".Translate(x.LabelShort.Named("X")).Resolve();
+                    // When the prayers are over this evening, while the guest is still here, not at the answer: nobody comes round to
+                    // the guest's faith before the guest has prayed (the review of the open ends).
+                    if (!PlayOuts.HoldSway(p, x, R14Math.GuestSway, cause, note, true)) FaithPeople.Sway(p, x, R14Math.GuestSway, cause, note);
                 }
                 catch (Exception e)
                 {
@@ -1068,8 +1115,8 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// A speaks for their faith to B (the game's own certainty and conversion, through Faiths.Sway: B may come round to A's faith in
-    /// time, or not at all). Can't be chosen once they share a faith or one of them is gone.
+    /// A speaks for their faith to B at the table, the pull given when the talk is over (the game's own certainty and conversion,
+    /// through Faiths.Sway: B may come round to A's faith in time, or not at all). Can't be chosen once they share a faith or one of them is gone.
     /// </summary>
     public class DilemmaEffect_R14Sway : DilemmaEffect
     {
@@ -1092,7 +1139,10 @@ namespace ColonyCouncil
             if (!Fits(ctx)) return;
             try
             {
-                FaithPeople.Sway(ctx.b, ctx.a, R14Math.QuarrelSway, "CC_R14_SwayCause".Translate(ctx.a.LabelShort.Named("A")).Resolve(), "CC_R14_SwayNote".Translate(ctx.a.LabelShort.Named("A")).Resolve());
+                string cause = "CC_R14_SwayCause".Translate(ctx.a.LabelShort.Named("A")).Resolve(), note = "CC_R14_SwayNote".Translate(ctx.a.LabelShort.Named("A")).Resolve();
+                // At the table this evening, when the talk is over, not at the answer: nobody comes round before sitting down (the review
+                // of the open ends).
+                if (!PlayOuts.HoldSway(ctx.b, ctx.a, R14Math.QuarrelSway, cause, note)) FaithPeople.Sway(ctx.b, ctx.a, R14Math.QuarrelSway, cause, note);
             }
             catch (Exception e)
             {
@@ -1527,11 +1577,36 @@ namespace ColonyCouncil
 
     /// <summary>
     /// The neighbours' woodcutters fell trees near the colony (DilemmaEffect_Felled: outside the home ground and its zones, the
-    /// visitors with the axes, the logs by the stumps for the colony). Can't be chosen while someone at home holds felling wrong,
+    /// visitors with the axes, the logs by the stumps for the colony), as far out as the event counted the trees, their visit kept
+    /// for as long as the felling may take. Can't be chosen while someone at home holds felling wrong,
     /// or once the woodcutters have gone on (with nobody of theirs to swing the axes, the felling would fall to nobody there).
     /// </summary>
     public class DilemmaEffect_R14Fell : DilemmaEffect_Felled
     {
+        public DilemmaEffect_R14Fell()
+        {
+            // As far out as the event counted the trees (R14Events.TreesNear), not the felling's own twenty-four cells (the review of
+            // the open ends).
+            radius = R14Math.TreesReach;
+        }
+
+        public override void Apply(DilemmaContext ctx)
+        {
+            base.Apply(ctx);
+            // Their visit lasts as long as the felling may (OnMapTimed's own time for it), so they don't go home with the work half
+            // done (the review of the open ends: their visit wasn't stretched for it).
+            var x = ctx?.stranger;
+            if (ctx?.map != null && Couriers.InPerson(x, ctx.map))
+                try
+                {
+                    PlayStrangers.StayFor(x, OnMapMath.FellingTicks);
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("round 14: the woodcutters' stay", e);
+                }
+        }
+
         public override string Unavailable(DilemmaContext ctx)
         {
             var map = ctx?.map;

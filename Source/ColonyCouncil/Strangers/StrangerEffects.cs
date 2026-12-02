@@ -98,13 +98,23 @@ namespace ColonyCouncil
         private static Pawn Whom(DilemmaContext ctx, bool group) =>
             group ? (ctx as HappeningContext)?.group.FirstOrDefault(g => g != null && g.Spawned && g.Map == ctx.map) : ctx.stranger;
 
-        /// <summary>Hospitality's guests leave when their visit ends, not when the council says: the answer can't be given.</summary>
+        /// <summary>
+        /// Hospitality's guests leave when their visit ends, not when the council says: the answer can't be given. Nor for one a
+        /// quest of the game's holds (<see cref="OfQuest"/>).
+        /// </summary>
         public override string Unavailable(DilemmaContext ctx)
         {
             var x = Whom(ctx, ofGroup);
             if (x != null && !x.Dead && x.Spawned && Strangers.IsHospitalityGuest(x)) return "CC_Stranger_HospitalitySendAway".Translate(x.LabelShort).ToString();
+            if (x != null && !x.Dead && x.Spawned && OfQuest(x)) return "CC_ROE_QuestSendAway".Translate(x.Named("PAWN")).Resolve();
             return null;
         }
+
+        /// <summary>
+        /// One a quest of the game's holds, or whose group is a quest's: their quest ends their stay, and sending them off in a group
+        /// of Rimfolk's would take them out of the quest's own (the review of the open ends).
+        /// </summary>
+        public static bool OfQuest(Pawn x) => x != null && (QuestUtility.IsReservedByQuestOrQuestBeingGenerated(x) || !(x.GetLord()?.questTags).NullOrEmpty());
 
         public override void Apply(DilemmaContext ctx)
         {
@@ -125,8 +135,10 @@ namespace ColonyCouncil
             if (x == null || x.Dead || !x.Spawned || x.Faction == null || x.Faction.IsPlayer || x.IsPrisoner) return;
             var map = x.Map;
             var lord = x.GetLord();
-            // Hospitality runs its own visits; leave its guests to it rather than break its bookkeeping.
+            // Hospitality runs its own visits; leave its guests to it rather than break its bookkeeping. A quest's people are left
+            // to their quest the same way.
             if (lord?.LordJob != null && lord.LordJob.GetType().Namespace == "Hospitality") return;
+            if (OfQuest(x)) return;
             var group = (lord != null ? lord.ownedPawns.ToList() : new List<Pawn> { x }).Where(p => p.Spawned && !p.Dead && !p.Downed).ToList();
             if (group.Count == 0) return;
             if (lord != null) map.lordManager.RemoveLord(lord);
@@ -289,10 +301,22 @@ namespace ColonyCouncil
 
         public DesignationDef designation;
 
+        /// <summary>
+        /// An animal the game won't let anyone tame (too wild, a mod's beast no hand can tame, already someone's) can't be marked
+        /// for taming, as the events' own taming answers read it (the review of the open ends: it was marked and never taken).
+        /// </summary>
+        public override string Unavailable(DilemmaContext ctx)
+        {
+            var x = ctx?.stranger;
+            if (designation != DesignationDefOf.Tame || x == null || x.Dead || !x.Spawned) return null;
+            return TameUtility.CanTame(x) ? null : "Rimfolk_Evt_CantTame".Translate(x.KindLabel).ToString();
+        }
+
         public override void Apply(DilemmaContext ctx)
         {
             var x = ctx.stranger;
             if (designation == null || x == null || x.Dead || !x.Spawned) return;
+            if (designation == DesignationDefOf.Tame && !TameUtility.CanTame(x)) return;
             if (chance < 1f && !Rand.Chance(chance)) return;
             var dm = x.Map.designationManager;
             if (dm.DesignationOn(x) != null) return;

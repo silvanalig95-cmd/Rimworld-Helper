@@ -19,6 +19,10 @@ namespace ColonyCouncil
         public string condition;
         /// <summary>What it was for ("the heat wave's hours"), for the word when it's put back.</summary>
         public string label;
+        /// <summary>A plan not begun yet (AnswerShiftMath.StartIn): its hours are set at this tick, and it is 0 from then on.</summary>
+        public int from;
+        /// <summary>The plan set at <see cref="from"/>.</summary>
+        public string plan;
 
         public void ExposeData()
         {
@@ -28,6 +32,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref until, "until");
             Scribe_Values.Look(ref condition, "condition");
             Scribe_Values.Look(ref label, "label");
+            Scribe_Values.Look(ref from, "from");
+            Scribe_Values.Look(ref plan, "plan");
         }
     }
 
@@ -77,8 +83,8 @@ namespace ColonyCouncil
 
         private static int Now => Find.TickManager.TicksGame;
 
-        /// <summary>Someone's hours already changed by an answer and not yet put back (a plan isn't laid over another).</summary>
-        public bool Shifted(Pawn p) => p != null && shifts.Any(s => s.pawn == p && AnswerShiftMath.Read(s.changes).Any(c => !c.work));
+        /// <summary>Someone's hours already changed by an answer and not yet put back, or a plan of hours for them still to begin (a plan isn't laid over another).</summary>
+        public bool Shifted(Pawn p) => p != null && shifts.Any(s => s.pawn == p && (s.from > 0 || AnswerShiftMath.Read(s.changes).Any(c => !c.work)));
 
         /// <summary>
         /// A timetable plan (AnswerShiftMath.Plan) for each of these colonists, until its time is up or
@@ -91,28 +97,45 @@ namespace ColonyCouncil
             if (map == null || who == null) return given;
             float hours = AnswerShiftMath.Hours(plan, GenLocalDate.HourFloat(map));
             int until = Now + (int)(hours * GenDate.TicksPerHour);
+            // A night at work or a late start that would run more than a day begins when a day of it is left, so none of its hours
+            // comes round twice (the review of the open ends).
+            int from = Now + (int)(AnswerShiftMath.StartIn(plan, hours) * GenDate.TicksPerHour);
             foreach (var p in who.Distinct())
             {
                 if (p?.timetable == null || p.Dead || Shifted(p)) continue;
-                // The rest day of their own colony.
-                var cal = ColonyCalendar.Of(p);
-                var changes = AnswerShiftMath.Plan(plan, h => p.timetable.GetAssignment(h)?.defName);
-                if (changes.Count == 0) continue;
-                var done = new List<AnswerShiftMath.Change>();
-                foreach (var c in changes)
+                if (from > Now)
                 {
-                    var set = DefDatabase<TimeAssignmentDef>.GetNamedSilentFail(c.set);
-                    if (set == null) continue;
-                    // An hour today's rest day had turned goes back, later, to what it was before that.
-                    string was = cal?.TakeRestHour(p, c.hour) ?? c.was;
-                    p.timetable.SetAssignment(c.hour, set);
-                    done.Add(AnswerShiftMath.Hour(c.hour, was, c.set));
+                    if (AnswerShiftMath.Plan(plan, h => p.timetable.GetAssignment(h)?.defName).Count == 0) continue;
+                    Add(new AnswerShift { pawn = p, map = map, changes = "", from = from, plan = plan, until = until, condition = condition, label = label });
+                    given.Add(p);
+                    continue;
                 }
-                if (done.Count == 0) continue;
-                Add(new AnswerShift { pawn = p, map = map, changes = AnswerShiftMath.Write(done), until = until, condition = condition, label = label });
+                string done = Lay(p, plan);
+                if (done.NullOrEmpty()) continue;
+                Add(new AnswerShift { pawn = p, map = map, changes = done, until = until, condition = condition, label = label });
                 given.Add(p);
             }
             return given;
+        }
+
+        /// <summary>A plan's hours set on their timetable now, written as the changes to put back after (empty: nothing changed).</summary>
+        private static string Lay(Pawn p, string plan)
+        {
+            if (p?.timetable == null) return "";
+            // The rest day of their own colony.
+            var cal = ColonyCalendar.Of(p);
+            var changes = AnswerShiftMath.Plan(plan, h => p.timetable.GetAssignment(h)?.defName);
+            var done = new List<AnswerShiftMath.Change>();
+            foreach (var c in changes)
+            {
+                var set = DefDatabase<TimeAssignmentDef>.GetNamedSilentFail(c.set);
+                if (set == null) continue;
+                // An hour today's rest day had turned goes back, later, to what it was before that.
+                string was = cal?.TakeRestHour(p, c.hour) ?? c.was;
+                p.timetable.SetAssignment(c.hour, set);
+                done.Add(AnswerShiftMath.Hour(c.hour, was, c.set));
+            }
+            return done.Count == 0 ? "" : AnswerShiftMath.Write(done);
         }
 
         /// <summary>
@@ -168,6 +191,12 @@ namespace ColonyCouncil
                 try
                 {
                     done = s.pawn == null || s.pawn.Dead || now >= s.until || !Still(s);
+                    // A plan's day come: its hours are set now.
+                    if (!done && s.from > 0 && now >= s.from)
+                    {
+                        s.changes = Lay(s.pawn, s.plan);
+                        s.from = 0;
+                    }
                 }
                 catch (Exception e)
                 {

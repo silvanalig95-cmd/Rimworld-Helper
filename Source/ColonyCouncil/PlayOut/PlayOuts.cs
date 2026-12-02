@@ -181,6 +181,15 @@ namespace ColonyCouncil
         /// <summary>Or, instead of a memory, what they learn there: this much of a skill (a lesson's).</summary>
         public SkillDef skill;
         public float xp;
+        /// <summary>
+        /// Or a faith's pull: this much toward the faith of <see cref="by"/>, who spoke or prayed there (Faiths.Sway), given only
+        /// while <see cref="by"/> is still at the colony; <see cref="note"/> the line their faith's notes keep of it.
+        /// </summary>
+        public Pawn by;
+        public float sway;
+        public string note;
+        /// <summary>Given when it's over to them whether they were there or not (the guest's prayers draw the colony's wavering).</summary>
+        public bool anyone;
 
         public void ExposeData()
         {
@@ -190,12 +199,22 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref cause, "cause");
             Scribe_Defs.Look(ref skill, "skill");
             Scribe_Values.Look(ref xp, "xp");
+            Scribe_References.Look(ref by, "by");
+            Scribe_Values.Look(ref sway, "sway");
+            Scribe_Values.Look(ref note, "note");
+            Scribe_Values.Look(ref anyone, "anyone");
         }
 
-        /// <summary>The memory or the learning, now (if they're still here to have it).</summary>
+        /// <summary>The memory, the learning or the faith's pull, now (if they're still here to have it).</summary>
         public void Give()
         {
             if (pawn == null || pawn.Dead) return;
+            if (sway > 0f)
+            {
+                if (by == null || by.Dead || !by.Spawned || by.Map != pawn.MapHeld) return;
+                FaithPeople.Sway(pawn, by, sway, cause, note);
+                return;
+            }
             if (skill != null)
             {
                 var rec = pawn.skills?.GetSkill(skill);
@@ -587,7 +606,7 @@ namespace ColonyCouncil
                 if (risks == null) risks = new List<HeldRisk>();
                 if (led == null) led = new List<Pawn>();
                 led.RemoveAll(x => x == null);
-                moods.RemoveAll(m => m == null || m.pawn == null || m.thought == null && m.skill == null);
+                moods.RemoveAll(m => m == null || m.pawn == null || m.thought == null && m.skill == null && (m.sway <= 0f || m.by == null));
             }
         }
     }
@@ -750,6 +769,23 @@ namespace ColonyCouncil
             var play = scope.plays.FirstOrDefault(x => x.state != PlayState.Done && x.TakesPart(p));
             if (play == null) return false;
             play.moods.Add(new HeldMood { pawn = p, skill = skill, xp = xp, cause = Causes.Current });
+            return true;
+        }
+
+        /// <summary>
+        /// A faith's pull an answer gives toward <paramref name="by"/>'s faith (a talk at the table, a guest's prayers): kept with
+        /// what the answer set going and given when it's over, while <paramref name="by"/> is still at the colony; to those who
+        /// took part, or with <paramref name="anyone"/> to them whether they were there or not; if it falls through, to nobody.
+        /// Never at the answer, so nobody comes round to a faith before sitting down (the review of the open ends). False: give
+        /// it now.
+        /// </summary>
+        public static bool HoldSway(Pawn p, Pawn by, float amount, string cause, string note, bool anyone = false)
+        {
+            if (scopes.Count == 0 || p == null || by == null || amount <= 0f) return false;
+            var scope = scopes[scopes.Count - 1];
+            var play = scope.plays.FirstOrDefault(x => x.state != PlayState.Done && (anyone || x.TakesPart(p)));
+            if (play == null) return false;
+            play.moods.Add(new HeldMood { pawn = p, by = by, sway = amount, cause = cause, note = note, anyone = anyone });
             return true;
         }
 

@@ -85,11 +85,13 @@ namespace ColonyCouncil
             t.id = nextId++;
             t.state = CourierState.Pending;
             trips.Add(t);
-            // Too many at once: the oldest still waiting is settled the old way now.
+            // Too many at once: the waiting trip due soonest is settled the old way now, never one set for a later day while another
+            // is due before it (the review of the open ends: the oldest waiting could be a loan's return ten days off, set down early).
             if (trips.Count(x => x.state != CourierState.Done) > CourierMath.MaxTrips)
             {
-                var old = trips.FirstOrDefault(x => x.state == CourierState.Pending && x != t);
-                if (old != null) SettleNow(old, CourierEnd.NoWay, true);
+                var waiting = trips.Where(x => x.state == CourierState.Pending && x != t).ToList();
+                int first = ReviewOpenEndsMath.SettleFirst(waiting.Select(x => x.due).ToList());
+                if (first >= 0) SettleNow(waiting[first], CourierEnd.NoWay, true);
             }
         }
 

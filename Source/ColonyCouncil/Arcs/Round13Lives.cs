@@ -149,9 +149,10 @@ namespace ColonyCouncil
     /// <summary>
     /// A store out in the frost (Rimfolk_R13L_Wish_FrostStore): a cook (or someone who cooks well) on a cold land (the tundra, the
     /// boreal forest) in the deep cold, with raw food in the stores that isn't frozen and no store of the colony's that freezes. The
-    /// land's own cold keeps the meat: promised (or done by themselves), a small store out under the sky near the kitchen takes the
-    /// colony's raw meat and raw plant food first (the game's own stockpile; the player clears it in the thaw). Met once a store for
-    /// meat lies below freezing. subjectKey: the store's first cell.
+    /// land's own cold keeps the meat: promised (or done by themselves), a small store out in the open near the kitchen takes the
+    /// colony's raw meat and raw plant food first (the game's own stockpile; the player clears it in the thaw), with a roof marked
+    /// over it where a wall nearby can carry one, so the weather doesn't wear what lies there. Met once a store for meat lies
+    /// below freezing. subjectKey: the store's first cell.
     /// </summary>
     public class R13LWishWorker_FrostStore : WishWorker
     {
@@ -241,6 +242,12 @@ namespace ColonyCouncil
                 if (ThingCategoryDefOf.MeatRaw != null) zone.settings.filter.SetAllow(ThingCategoryDefOf.MeatRaw, true);
                 if (ThingCategoryDefOf.PlantFoodRaw != null) zone.settings.filter.SetAllow(ThingCategoryDefOf.PlantFoodRaw, true);
                 zone.settings.Priority = StoragePriority.Preferred;
+                // A roof over it where a wall or a column nearby can carry one, as the stores in the rain are roofed (OpenStores):
+                // open at the sides, it stays as cold as the land, and the weather no longer wears what lies there (the review
+                // of the open ends: out under the sky, the frozen meat lost its strength by the thaw).
+                foreach (var c in cells)
+                    if (!map.areaManager.NoRoof[c] && RoofCollapseUtility.WithinRangeOfRoofHolder(c, map))
+                        map.areaManager.BuildRoof[c] = true;
                 w.subjectKey = cells[0].x + "|" + cells[0].z;
                 if (QuietWondersFx.Scatter(map, "QW_SnowPuff", cells[0].ToVector3Shifted(), 3, 1f) == 0) FleckMaker.ThrowDustPuff(cells[0], map, 0.5f);
                 return true;

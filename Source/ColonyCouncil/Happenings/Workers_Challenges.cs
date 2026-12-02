@@ -228,7 +228,8 @@ namespace ColonyCouncil
         public bool stake;
 
         public override string Unavailable(DilemmaContext ctx) =>
-            stake && ctx.map != null && ctx.map.resourceCounter.Silver < ctx.count ? "CC_Dilemma_NotEnough".Translate(ctx.count, ThingDefOf.Silver.label).ToString() : null;
+            // The silver no answer given already promised, as every answer's goods are read (the review of the open ends).
+            stake && ctx.map != null && VarietyUtil.InStores(ctx.map, ThingDefOf.Silver) < ctx.count ? "CC_Dilemma_NotEnough".Translate(ctx.count, ThingDefOf.Silver.label).ToString() : null;
 
         public override void Apply(DilemmaContext ctx)
         {

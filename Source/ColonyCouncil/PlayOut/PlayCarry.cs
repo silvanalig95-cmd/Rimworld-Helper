@@ -233,6 +233,7 @@ namespace ColonyCouncil
         {
             string key = KeyOf(what, def);
             if (map == null || key == null) return 0;
+            var keyDef = DefOf(what, def);
             int n = 0;
             var plays = PlayOutTracker.Instance?.plays;
             if (plays != null)
@@ -241,10 +242,10 @@ namespace ColonyCouncil
                     if (p == null || p.state == PlayState.Done || p.map != map) continue;
                     if (p.kind == PlayKind.Feast)
                     {
-                        if (key == "rawfood") n += PlayCook.Held(p);
+                        if (Same(key, keyDef, "rawfood", null)) n += PlayCook.Held(p);
                         continue;
                     }
-                    if (p.kind != PlayKind.Carry || KeyOf(p.what, p.thing) != key) continue;
+                    if (p.kind != PlayKind.Carry || !Same(key, keyDef, KeyOf(p.what, p.thing), DefOf(p.what, p.thing))) continue;
                     var h = p.hands?.FirstOrDefault();
                     var held = p.state == PlayState.Running && h != null && !h.left && PlayGroups.OnIt(p, h.pawn) ? h.pawn.carryTracker?.CarriedThing : null;
                     n += ReviewCastingMath.Owed(p.amount, p.tally, held != null && !(held is Pawn) ? held.stackCount : 0);
@@ -257,13 +258,53 @@ namespace ColonyCouncil
                     if (CourierStock.Particular(t))
                     {
                         foreach (var x in t.things)
-                            if (x != null && !x.Destroyed && x.Spawned && x.Map == map && x.def?.defName == key && !x.IsForbidden(Faction.OfPlayer))
+                            if (x != null && !x.Destroyed && x.Spawned && x.Map == map && x.def != null && Same(key, keyDef, x.def.defName, x.def) && !x.IsForbidden(Faction.OfPlayer))
                                 n += x.stackCount;
                         continue;
                     }
-                    if (KeyOf(t.what, t.def) == key) n += t.LeftToTake;
+                    if (Same(key, keyDef, KeyOf(t.what, t.def), DefOf(t.what, t.def))) n += t.LeftToTake;
                 }
             return n;
+        }
+
+        /// <summary>
+        /// Goods promised under one word (<paramref name="other"/>, its thing <paramref name="otherDef"/> or none for a kind) that the
+        /// goods counted under <paramref name="key"/> may lose to it: the same word, or a kind and a thing of that kind either way
+        /// round (ReviewOpenEndsMath.Overlaps). The review of the open ends: medicine promised as a kind was not counted against
+        /// the herbal medicine another answer counted by its name, nor the other way round.
+        /// </summary>
+        private static bool Same(string key, ThingDef keyDef, string other, ThingDef otherDef)
+        {
+            if (key == null || other == null) return false;
+            bool holds = keyDef == null ? KindHolds(key, otherDef) : otherDef == null && KindHolds(other, keyDef);
+            return ReviewOpenEndsMath.Overlaps(key, keyDef == null, other, otherDef == null, holds);
+        }
+
+        /// <summary>A thing of this kind, as the kind's own stock reads it: raw food, raw meat, medicine, meals. Any other kind only by name.</summary>
+        public static bool KindHolds(string kind, ThingDef d)
+        {
+            var ing = d?.ingestible;
+            switch (kind)
+            {
+                case "rawfood":
+                    return RawFoodDef(d);
+                case Meat:
+                    return d != null && d.IsMeat && RawFoodDef(d);
+                case "medicine":
+                    return d != null && d.IsMedicine;
+                case "meals":
+                    return ing != null && ing.IsMeal && ing.HumanEdible && !d.IsDrug;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>Raw food by its kind alone (<see cref="IsRawFood"/> without where it lies).</summary>
+        private static bool RawFoodDef(ThingDef d)
+        {
+            var ing = d?.ingestible;
+            return ing != null && d.IsNutritionGivingIngestible && !d.IsCorpse && !d.IsDrug && ing.HumanEdible
+                   && (ing.preferability == FoodPreferability.RawBad || ing.preferability == FoodPreferability.RawTasty);
         }
 
         /// <summary>

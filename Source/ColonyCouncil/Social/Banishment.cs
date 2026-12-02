@@ -300,11 +300,13 @@ namespace ColonyCouncil
             return false;
         }
 
-        /// <summary>The colony at this home with a say: its free colonists here, lodgers and babies aside.</summary>
+        /// <summary>The colony at this home with a say: its free colonists here, lodgers, babies and those setting out aside.</summary>
         public static List<Pawn> ColonyAt(Map map)
         {
             var colony = ColonyState.For(map);
-            return MapFacts.ResidentsOf(map).Where(p => !p.IsSlave && !p.DevelopmentalStage.Baby() && People.HasInnerLife(p)
+            // Never one walking out to set off (a season away, an envoy): away in all but name, as those already gone are, and
+            // never the one asked about or the eldest who tells them (the review of the open ends).
+            return MapFacts.ResidentsOf(map).Where(p => !p.IsSlave && !p.DevelopmentalStage.Baby() && People.HasInnerLife(p) && !People.SettingOut(p)
                                                     && (colony == null || colony.Has(p))).ToList();
         }
 
@@ -377,7 +379,7 @@ namespace ColonyCouncil
             title = null;
             if (map == null) return null;
             bool Able(Pawn x) => x != null && x != about && !x.Dead && x.Spawned && x.Map == map && x.IsFreeColonist && !x.IsSlave && x.DevelopmentalStage.Adult()
-                                 && People.HasInnerLife(x) && !x.IsQuestLodger();
+                                 && People.HasInnerLife(x) && !x.IsQuestLodger() && !People.SettingOut(x);
             var offices = S.offices ? OfficeTracker.For(map) : null;
             var speaker = offices?.HolderOf("Council_Office_Speaker");
             if (Able(speaker))

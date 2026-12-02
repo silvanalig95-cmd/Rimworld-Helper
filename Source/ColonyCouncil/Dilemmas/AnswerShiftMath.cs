@@ -139,19 +139,29 @@ namespace ColonyCouncil
         /// <summary>
         /// How long a plan lasts, in hours, unless its condition ends sooner: the heat wave's hours, a midday rest and the
         /// cold snap's short days until the heat wave or the cold snap ends (at most <see cref="MaxDays"/> days); a night at
-        /// work until 11 o'clock the morning after (the next 11 o'clock at least 9 hours away, so a night already begun
-        /// counts); a late start until 9 the next morning; the nights apart <see cref="ApartDays"/> days.
+        /// work until 11 o'clock the morning after (the next 11 o'clock at least 6 hours away, so a night already begun counts
+        /// until its last hour of work at five); a late start until 9 the next morning; the nights apart <see cref="ApartDays"/>
+        /// days. A night at work or a late start that would run more than a day begins later (<see cref="StartIn"/>).
         /// </summary>
         public static float Hours(string plan, float hourNow)
         {
             switch (plan)
             {
-                case Night: return HoursUntil(hourNow, 11, 9f);
+                case Night: return HoursUntil(hourNow, 11, 6f);
                 case Late: return HoursUntil(hourNow, 9, 6f);
                 case Apart: return ApartDays * 24f;
                 default: return MaxDays * 24f;
             }
         }
+
+        /// <summary>
+        /// How long before a plan begins once it is answered, in hours: a plan for one night or one morning (a night at work, a
+        /// late start) that would run more than a day begins when a day of it is left, so none of its hours comes round twice
+        /// on the timetable's one day (the review of the open ends: answered at eight, a night at the bench sent them to bed
+        /// until ten first; answered between two and five in the morning it took that night and the next; answered before
+        /// dawn, a late start slept late that morning and the next). Any other plan begins at once.
+        /// </summary>
+        public static float StartIn(string plan, float hours) => (plan == Night || plan == Late) && hours > 24f ? hours - 24f : 0f;
 
         /// <summary>A shift tied to a condition (a heat wave) ends with it, or after this many days at most.</summary>
         public const float MaxDays = 15f;

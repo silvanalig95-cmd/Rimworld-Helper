@@ -1593,7 +1593,9 @@ namespace ColonyCouncil
             try
             {
                 var cook = VarietyThree.Best(VarietyThree.Grown(map), SkillDefOf.Cooking, R9PLives.Cooking);
-                if (R12LLives.Bill(bench, recipe, batches, cook) == null) return;
+                var bill = R12LLives.Bill(bench, recipe, batches, cook);
+                if (bill == null) return;
+                Narrow(bill, ctx);
                 Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R12L_KeepingBill".Translate(recipe.ProducedThingDef.label.Named("FOOD")).Resolve(), new LookTargets(bench),
                     MessageTypeDefOf.PositiveEvent);
             }
@@ -1601,6 +1603,11 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("round 12: food put up", e);
             }
+        }
+
+        /// <summary>What goes into the bill beyond the recipe's own (none here).</summary>
+        protected virtual void Narrow(Bill_Production bill, DilemmaContext ctx)
+        {
         }
     }
 }

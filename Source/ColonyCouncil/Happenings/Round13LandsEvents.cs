@@ -394,7 +394,7 @@ namespace ColonyCouncil
 
         public static float ColdMin(Pawn p) => p == null ? float.NaN : p.GetStatValue(StatDefOf.ComfyTemperatureMin);
 
-        /// <summary>A cooler the colony can build for a room: the game's electric one set in its wall where there is power, else a passive one inside.</summary>
+        /// <summary>A cooler the colony can build for a room: the game's electric one set in its wall where the power reaches it, else a passive one inside.</summary>
         public static bool CoolerPlan(Map map, Room room, out ThingDef cooler, out IntVec3 at, out Rot4 rot)
         {
             cooler = null;
@@ -414,6 +414,9 @@ namespace ColonyCouncil
                         var hot = c + IntVec3.North.RotatedBy(r);
                         if (!cold.InBounds(map) || !hot.InBounds(map) || !room.ContainsCell(cold) || !(hot.GetRoom(map) is Room outside) || !outside.PsychologicallyOutdoors) continue;
                         if (!GenConstruct.CanPlaceBlueprintAt(wallCooler, c, r, map).Accepted) continue;
+                        // Only where a conduit reaches it, as the game connects it; else the passive one inside (the review of the
+                        // open ends: it was set in the wall wherever no conduit reached, and never ran).
+                        if (!R12GEvents.PoweredAt(map, c)) break;
                         cooler = wallCooler;
                         at = c;
                         rot = r;
@@ -648,6 +651,19 @@ namespace ColonyCouncil
     {
         public override string Unavailable(DilemmaContext ctx) =>
             ctx?.map != null && R12LLives.KeepingRecipe(ctx.map, out _) == null ? "CC_R13L_NoKeeping".Translate().Resolve() : null;
+
+        /// <summary>
+        /// Only the meat turning in the heat goes in (the event's own kind, {THING}): any other raw meat is left out of the bill's
+        /// ingredients, the rest as the recipe has them. The review of the open ends: the cook took whatever meat the recipe
+        /// allows, the nearest first, and the meat about to turn could be left to spoil.
+        /// </summary>
+        protected override void Narrow(Bill_Production bill, DilemmaContext ctx)
+        {
+            var kind = ctx?.thing;
+            if (bill?.ingredientFilter == null || kind == null || !kind.IsMeat || !bill.recipe.IsIngredient(kind)) return;
+            foreach (var d in bill.ingredientFilter.AllowedThingDefs.Where(d => d != null && d.IsMeat && d != kind).ToList())
+                bill.ingredientFilter.SetAllow(d, false);
+        }
     }
 
     /// <summary>
@@ -781,7 +797,7 @@ namespace ColonyCouncil
 
     /// <summary>
     /// A cooler for the hot workshop (the event's bench's room): the game's electric one set in its outer wall where the colony has
-    /// power and the learning, else a passive one inside, for the builders. Can't be chosen once the room has one or none fits.
+    /// the learning and a conduit reaches it, else a passive one inside, for the builders. Can't be chosen once the room has one or none fits.
     /// </summary>
     public class DilemmaEffect_R13LCooler : DilemmaEffect
     {

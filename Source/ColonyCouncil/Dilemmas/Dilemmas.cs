@@ -976,7 +976,7 @@ namespace ColonyCouncil
                 t.stackCount = Mathf.Min(n, def.stackLimit);
                 n -= t.stackCount;
                 if (forbidden) t.SetForbidden(true, false);
-                GenPlace.TryPlaceThing(t, at.Position, at.Map, ThingPlaceMode.Near);
+                VarietyUtil.SetDown(t, at.Position, at.Map);
             }
         }
     }
@@ -1081,7 +1081,9 @@ namespace ColonyCouncil
                 var def = what.NullOrEmpty() ? ctx.thing : DefDatabase<ThingDef>.GetNamedSilentFail(what);
                 things = def == null ? Enumerable.Empty<Thing>() : ctx.map.listerThings.ThingsOfDef(def);
             }
-            foreach (var t in things.Where(t => t.Spawned && !t.IsForbidden(Faction.OfPlayer)).ToList())
+            // From the stores first, as the answer counted them, then what lies about the colony; never from under the fog, an
+            // ancient room nobody has opened (the review of the open ends: silver and named goods were taken wherever they lay).
+            foreach (var t in things.Where(t => t.Spawned && !t.IsForbidden(Faction.OfPlayer) && !t.Position.Fogged(ctx.map)).OrderByDescending(t => t.IsInAnyStorage()).ToList())
             {
                 if (left <= 0) break;
                 int take = Mathf.Min(left, t.stackCount);
@@ -1471,9 +1473,18 @@ namespace ColonyCouncil
                 return;
             }
             string gone = DilemmaGoneMath.Key(ctx.a.Dead, ctx.aOurs, ctx.a.Faction == Faction.OfPlayer);
+            // The same for B when the answer given needs them (to walk, to be sat with, to teach): only the default can be given
+            // then, the others greyed out, and it told of B sitting up with the sick or taking on the apprentice while nothing was
+            // set going (the review of the open ends).
+            var about = ctx.a;
+            if (gone == null && ctx.BGone && NeedsB(option, ctx))
+            {
+                gone = DilemmaGoneMath.Key(ctx.b.Dead, ctx.bOurs, ctx.b.Faction == Faction.OfPlayer);
+                about = ctx.b;
+            }
             if (gone != null)
             {
-                Tell.Message(NewsKind.Colony, Importance.Notable, ctx.map, gone.Translate(ctx.def.label.Named("QUESTION"), ctx.a.LabelShort.Named("PAWN")).Resolve(),
+                Tell.Message(NewsKind.Colony, Importance.Notable, ctx.map, gone.Translate(ctx.def.label.Named("QUESTION"), about.LabelShort.Named("PAWN")).Resolve(),
                     LookTargets.Invalid, MessageTypeDefOf.NeutralEvent);
                 Let(ctx);
                 return;
@@ -1525,6 +1536,16 @@ namespace ColonyCouncil
         }
 
         /// <summary>The letter's text is already written; let go of the people and places so old saves don't hold them.</summary>
+        /// <summary>The answer needs B on the map: B walks, is walked to and sat with, teaches or is taught (DilemmaEffect_Visit, DilemmaEffect_Lesson).</summary>
+        public static bool NeedsB(DilemmaOption option, DilemmaContext ctx)
+        {
+            if (option == null) return false;
+            foreach (var e in (option.effects ?? new List<DilemmaEffect>()).Concat(option.riskEffects ?? new List<DilemmaEffect>()))
+                if (e is DilemmaEffect_Visit v && v.NeedsB(ctx) || e is DilemmaEffect_Lesson l && l.NeedsB(ctx))
+                    return true;
+            return false;
+        }
+
         private static void Let(DilemmaContext ctx)
         {
             ctx.a = ctx.b = ctx.pet = ctx.stranger = ctx.holder = null;

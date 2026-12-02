@@ -707,7 +707,7 @@ namespace ColonyCouncil
             }
             foreach (var m in p.moods)
             {
-                if (!took.Contains(m.pawn)) continue;
+                if (!took.Contains(m.pawn) && !m.anyone) continue;
                 try
                 {
                     m.Give();

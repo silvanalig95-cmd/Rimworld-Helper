@@ -294,7 +294,7 @@ namespace ColonyCouncil
                 var thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
                 thing.stackCount = Mathf.Min(count, Mathf.Max(1, def.stackLimit));
                 count -= thing.stackCount;
-                GenPlace.TryPlaceThing(thing, cell, map, ThingPlaceMode.Near);
+                VarietyUtil.SetDown(thing, cell, map);
                 if (first == null && thing.Spawned) first = thing;
             }
             return first;

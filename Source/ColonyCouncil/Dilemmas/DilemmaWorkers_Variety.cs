@@ -107,7 +107,8 @@ namespace ColonyCouncil
         {
             var p = Who(ctx);
             if (ctx?.thing == null || p == null) return null;
-            if (ctx.map != null && ctx.map.resourceCounter.GetCount(ctx.thing) <= 0) return "CC_Dilemma_NotEnough".Translate(1, ctx.thing.label).ToString();
+            // One no answer given already promised (the review of the open ends).
+            if (ctx.map != null && VarietyUtil.InStores(ctx.map, ctx.thing) <= 0) return "CC_Dilemma_NotEnough".Translate(1, ctx.thing.label).ToString();
             return Find(p, ctx.thing, out _, out _) ? null : "CC_DlmV_NoPartFor".Translate(p.LabelShort, ctx.thing.label).Resolve();
         }
 

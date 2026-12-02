@@ -492,7 +492,8 @@ namespace ColonyCouncil
         {
             if (option == 2) return null;
             if (ctx.stranger == null || ctx.stranger.Dead || !ctx.stranger.Spawned) return "CC_Stranger_Gone".Translate(ctx.stranger?.LabelShort ?? "?").ToString();
-            if (option == 0 && ctx.map != null && ctx.map.resourceCounter.Silver < ctx.count) return "CC_Dilemma_NotEnough".Translate(ctx.count, ThingDefOf.Silver.label).ToString();
+            // The silver no answer given already promised, as every answer's goods are read (the review of the open ends).
+            if (option == 0 && ctx.map != null && VarietyUtil.InStores(ctx.map, ThingDefOf.Silver) < ctx.count) return "CC_Dilemma_NotEnough".Translate(ctx.count, ThingDefOf.Silver.label).ToString();
             return null;
         }
 

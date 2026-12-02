@@ -356,7 +356,7 @@ namespace ColonyCouncil
             return true;
         }
 
-        /// <summary>Open cells for a new store: a roofed room's free floor that is neither a bedroom nor a sickroom, else the open ground beside the biggest stockpile.</summary>
+        /// <summary>Open cells for a new store, in one piece: a roofed room's free floor that is neither a bedroom nor a sickroom, else the open ground beside the biggest stockpile.</summary>
         public static List<IntVec3> NewStoreCells(Map map, int max)
         {
             var list = new List<IntVec3>();
@@ -366,26 +366,33 @@ namespace ColonyCouncil
                                     && map.blueprintGrid.InnerArray[map.cellIndices.CellToIndex(c)] == null;
             var store = map.zoneManager.AllZones.OfType<Zone_Stockpile>().Where(Store).OrderByDescending(z => z.Cells.Count).FirstOrDefault();
             var from = store != null && store.Cells.Count > 0 ? store.Cells[0] : Middle(map);
+            // In one piece, in one room (the review of the open ends: the nearest free cells could lie in two rooms or apart among
+            // what lies on the floor, and the game drops the part of a stockpile cut off from the rest once anything is built on
+            // it): the nearest free cell of a fitting room, and the free cells side by side with it in that room.
+            int tries = 0;
+            var tried = new HashSet<IntVec3>();
             foreach (var c in GenRadial.RadialCellsAround(from, 20f, true))
             {
-                if (list.Count >= max) break;
-                if (!Free(c) || !c.Roofed(map)) continue;
+                if (tried.Contains(c) || !Free(c) || !c.Roofed(map)) continue;
                 var room = c.GetRoom(map);
                 // A storeroom, a workshop or a room of no other use: never a prison, a barn, a containment room, a dining hall or a
                 // temple (review of round 11: any room but a bedroom or a sickroom was taken, a prison's barracks among them).
                 if (room == null || room.PsychologicallyOutdoors || room.IsPrisonCell || !RR11Math.StoreRoom(room.Role?.defName)) continue;
-                list.Add(c);
+                var patch = R13LEvents.Patch(map, c, max, x => Free(x) && x.Roofed(map) && x.GetRoom(map) == room, 20f);
+                if (patch.Count >= max / 2) return patch;
+                tried.UnionWith(patch);
+                if (++tries >= 8) break;
             }
-            if (list.Count >= max / 2) return list;
-            list.Clear();
             if (store == null) return list;
+            // Else beside the old store, in one piece along its side.
             var inStore = new HashSet<IntVec3>(store.Cells);
+            tries = 0;
             foreach (var c in GenRadial.RadialCellsAround(from, 12f, true))
             {
-                if (list.Count >= max) break;
-                if (inStore.Contains(c) || !Free(c)) continue;
-                if (!GenAdj.CardinalDirections.Any(d => inStore.Contains(c + d) || list.Contains(c + d))) continue;
-                list.Add(c);
+                if (inStore.Contains(c) || !Free(c) || !GenAdj.CardinalDirections.Any(d => inStore.Contains(c + d))) continue;
+                var patch = R13LEvents.Patch(map, c, max, x => !inStore.Contains(x) && Free(x), 8f);
+                if (patch.Count > list.Count) list = patch;
+                if (list.Count >= max || ++tries >= 8) break;
             }
             return list;
         }

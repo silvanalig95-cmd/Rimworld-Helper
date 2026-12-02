@@ -120,7 +120,7 @@ public static class ReviewCastingTests
             "a question asked without force (the kin in the cells, the help sent home, a camp's trouble) waits out a fight too; it came in the middle of a raid");
         var family = Between(Code("Social/Family.cs"), "private static void KinAmongRaiders(", "private static readonly HashSet<int> asked");
         int wait = family.IndexOf("if (MapFacts.ThreatOn(map)) return;", StringComparison.Ordinal);
-        int add = family.IndexOf("if (!asked.Add(x.thingIDNumber)) continue;", StringComparison.Ordinal);
+        int add = family.IndexOf("if (asked.Contains(x.thingIDNumber)) continue;", StringComparison.Ordinal);
         C(wait >= 0 && add > wait, "a raider of a colonist's kin taken in the fight is looked at once it is over, not marked as looked at while the question waits");
 
         // ---- Babies ----
@@ -142,10 +142,10 @@ public static class ReviewCastingTests
             "too little in the stores at all says so, as before");
         var carry = Code("PlayOut/PlayCarry.cs");
         var promised = Between(carry, "public static int Promised(Map map, string what, ThingDef def)", "public static string Why(");
-        C(promised.Contains("if (p == null || p.state == PlayState.Done || p.map != map) continue;") && promised.Contains("if (p.kind != PlayKind.Carry || KeyOf(p.what, p.thing) != key) continue;")
+        C(promised.Contains("if (p == null || p.state == PlayState.Done || p.map != map) continue;") && promised.Contains("if (p.kind != PlayKind.Carry || !Same(key, keyDef, KeyOf(p.what, p.thing), DefOf(p.what, p.thing))) continue;")
           && promised.Contains("ReviewCastingMath.Owed(p.amount, p.tally,"),
             "what an errand still to happen or under way owes, of the same goods on the same map");
-        C(promised.Contains("if (t == null || t.settled || !t.Takes || t.map != map) continue;") && promised.Contains("if (KeyOf(t.what, t.def) == key) n += t.LeftToTake;"),
+        C(promised.Contains("if (t == null || t.settled || !t.Takes || t.map != map) continue;") && promised.Contains("if (Same(key, keyDef, KeyOf(t.what, t.def), DefOf(t.what, t.def))) n += t.LeftToTake;"),
             "and what a courier still to come, or fetching the rest, has yet to take (an errand's courier waiting at the gate is counted by the errand)");
         C(Between(carry, "public static string KeyOf(string what, ThingDef def)", "public static int Promised(").Contains("var d = DefOf(what, def);"),
             "goods are counted by one word: silver as silver whichever answer says it");

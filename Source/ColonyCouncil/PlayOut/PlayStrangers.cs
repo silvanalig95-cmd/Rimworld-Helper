@@ -123,6 +123,18 @@ namespace ColonyCouncil
             nights.Add(new Night { pawns = party, map = map, near = PlaySpots.GateCell(map, to), until = until });
         }
 
+        /// <summary>
+        /// Their visit lasts at least <paramref name="ticks"/> more, for work an answer gave them on the map (the woodcutters'
+        /// felling); never cut short.
+        /// </summary>
+        public static void StayFor(Pawn to, int ticks)
+        {
+            var lord = to?.GetLord();
+            if (lord == null || ticks <= 0) return;
+            Hold(lord, ticks);
+            Couriers.StayUntil(lord, Find.TickManager.TicksGame + ticks);
+        }
+
         // The game keeps a visit's length and a timed trigger's length to itself: found by name, once.
         private static bool looked;
         private static AccessTools.FieldRef<LordJob_VisitColony, int?> visitLength;

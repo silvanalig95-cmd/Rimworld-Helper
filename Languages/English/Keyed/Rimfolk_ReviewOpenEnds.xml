@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    The review of the open ends (docs/review-open-ends.md): an answer that sends a visitor and their group on their way
+    (DilemmaEffect_SendAway) can't be given for one a quest of the game's holds; the quest ends their stay.
+  -->
+  <CC_ROE_QuestSendAway>{PAWN_nameDef} is here for a quest, and leaves when the quest is over, not when the council says.</CC_ROE_QuestSendAway>
+
+</LanguageData>
