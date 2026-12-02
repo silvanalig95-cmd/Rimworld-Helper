@@ -5,6 +5,18 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Prisoners, drink, children and winter
+
+*2 December 2026, version 0.382.0*
+
+- The council now asks about a prisoner in a lean winter, a sick prisoner and the medicine, the children's winter lessons, children roaming far out, and the youngest's first hunt.
+- Neighbours can ask for firewood in winter or a pair from the herd, and offer to buy the brewer's crop; they pay, trade or remember the gift.
+- The colony can decide over beer: brew the crop or sell it, pour a toast on a long night, grow hops or grain, and set a rule after someone is drunk.
+- Beer barrels left in the cold can be moved into a warm room or given a heater before the wort spoils.
+- A priest may come to the gate in winter, a prisoner of another faith can be brought to the colony's own, and the warden can ask a broken prisoner to join.
+- A lean winter can bring a council rule of plain meals or a hunt, dark doors on winter evenings can be given lamps, and drugs a colonist's faith forbids can be sold or stored apart.
+- Questions and events now have lines for lakes, oases, valleys, canyons, islands, caves, cliffs and craters, and more for forests, grasslands, hills and rivers.
+
 ## The council's questions in every age
 
 *2 December 2026, version 0.381.0*

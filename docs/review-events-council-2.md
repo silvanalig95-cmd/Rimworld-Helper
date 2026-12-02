@@ -185,31 +185,31 @@ the partner saying no; the summer events in a jungle.
 
 Measured by `python3 Tools/event_coverage.py --write` (this part between the markers is rewritten each run).
 
-**Council's questions** (369 in play, of them 3 asked or fired only by their own frame; 0 retired)
+**Council's questions** (379 in play, of them 3 asked or fired only by their own frame; 0 retired)
 
-- By subject: building 44, food 40, council 38, animals 24, work 22, faith 19, trade 19, health 18, land 16, guests 15, fields 14, death 13, ties 12, customs 12, learning 12, the old 11, fighting 11, weather 10, children 8, prisoners 6, neighbours 3, drink 2.
-- By season of the def: any time 326, spring 15, summer 18, fall 15, winter 13; openings written for a season: spring 4, summer 8, fall 4, winter 88.
+- By subject: building 44, food 40, council 38, animals 24, work 22, faith 19, trade 19, health 18, land 16, guests 15, fields 14, death 13, ties 12, customs 12, learning 12, the old 11, fighting 11, children 11, weather 10, prisoners 8, drink 5, neighbours 5.
+- By season of the def: any time 329, spring 18, summer 21, fall 18, winter 17; openings written for a season: spring 4, summer 8, fall 4, winter 88.
 - A summer piece that never comes where summer never ends (the jungle, a hot desert): 0.
-- Lines for a land: desert 10, tundra 6, boreal 7, jungle 8, swamp 6, forest 2, grassland 2, mountains 6, hills 2, coast 9, river 3, lake 0, oasis 0, valley 0, canyon 0, island 0, caves 0, cliffs 0, crater 0; the worker reads the land in code: 37.
-- An opening of its own for the age: tribal 192, medieval 192, industrial 193, spacer 193; all four: 192; no opening fits an age: 0.
-- Answers that carry: flavour 353, map 333, state 277, items 108, skill 100, work 81, health 65, relations 62, needs 55, goodwill 55, people 49, buildings 40, animals 16, later 9, research 1.
+- Lines for a land: desert 10, tundra 7, boreal 9, jungle 10, swamp 7, forest 6, grassland 6, mountains 7, hills 7, coast 10, river 7, lake 2, oasis 2, valley 5, canyon 2, island 2, caves 1, cliffs 2, crater 2; the worker reads the land in code: 37.
+- An opening of its own for the age: tribal 202, medieval 202, industrial 203, spacer 203; all four: 202; no opening fits an age: 0.
+- Answers that carry: flavour 363, map 343, state 277, items 112, skill 109, work 82, health 65, relations 62, needs 55, goodwill 55, people 53, buildings 42, animals 18, later 9, research 1.
 
-- Crowding a season: food in winter (5 of 13).
-- Fewest by subject: weather 10, children 8, prisoners 6, neighbours 3, drink 2.
+- Crowding a season: none.
+- Fewest by subject: children 11, weather 10, prisoners 8, drink 5, neighbours 5.
 
-**Events on the map** (463 in play, of them 76 asked or fired only by their own frame; 2 retired)
+**Events on the map** (471 in play, of them 76 asked or fired only by their own frame; 2 retired)
 
-- By subject: trade 100, land 38, building 28, food 28, guests 27, weather 26, fields 26, animals 25, health 19, death 19, the old 18, learning 18, work 17, fighting 14, ties 11, customs 9, children 9, neighbours 9, prisoners 8, council 7, drink 3, faith 3, other 1.
-- By season of the def: any time 393, spring 36, summer 34, fall 34, winter 17; openings written for a season: spring 28, summer 51, fall 21, winter 116.
+- By subject: trade 100, land 38, building 29, food 28, guests 27, weather 26, fields 26, animals 25, health 19, death 19, the old 18, learning 18, work 17, fighting 14, ties 11, customs 9, council 9, children 9, neighbours 9, prisoners 9, drink 5, faith 5, other 1.
+- By season of the def: any time 397, spring 36, summer 34, fall 35, winter 21; openings written for a season: spring 28, summer 51, fall 21, winter 116.
 - A summer piece that never comes where summer never ends (the jungle, a hot desert): 1.
-- Lines for a land: desert 1, tundra 0, boreal 0, jungle 0, swamp 1, forest 2, grassland 2, mountains 1, hills 0, coast 0, river 1, lake 0, oasis 0, valley 0, canyon 0, island 0, caves 0, cliffs 0, crater 0; the worker reads the land in code: 107.
-- An opening of its own for the age: tribal 229, medieval 226, industrial 203, spacer 202; all four: 193; no opening fits an age: 0.
-- Answers that carry: map 407, items 242, state 210, flavour 178, goodwill 175, skill 147, people 59, later 51, buildings 47, work 31, needs 30, relations 13, health 11, animals 9, threat 8, research 4.
+- Lines for a land: desert 1, tundra 1, boreal 1, jungle 0, swamp 1, forest 3, grassland 2, mountains 2, hills 1, coast 1, river 2, lake 1, oasis 2, valley 2, canyon 2, island 2, caves 2, cliffs 2, crater 2; the worker reads the land in code: 115.
+- An opening of its own for the age: tribal 237, medieval 234, industrial 211, spacer 210; all four: 201; no opening fits an age: 0.
+- Answers that carry: map 415, items 244, state 210, flavour 184, goodwill 176, skill 148, people 61, later 51, buildings 50, work 33, needs 30, relations 13, health 11, animals 9, threat 8, research 4.
 
-- Crowding a season: weather in winter (10 of 17).
-- Fewest by subject: prisoners 8, council 7, drink 3, faith 3, other 1.
+- Crowding a season: weather in winter (10 of 21).
+- Fewest by subject: neighbours 9, prisoners 9, drink 5, faith 5, other 1.
 
-Near-duplicates (two questions or two events of one subject whose words are alike by 0.42 or more, or a question and an event of one name whose openings share words): 13, of which not answered for: 0.
+Near-duplicates (two questions or two events of one subject whose words are alike by 0.42 or more, or a question and an event of one name whose openings share words): 14, of which not answered for: 0.
 
 | Alike | First | Second | Subject | How it stands |
 |---|---|---|---|---|
@@ -222,6 +222,7 @@ Near-duplicates (two questions or two events of one subject whose words are alik
 | 0.45 | `Rimfolk_Evt_ContractDue` | `Rimfolk_Evt_EnclaveContract` | trade | a chain: the contract's day comes of the contract |
 | 0.44 | `Rimfolk_Evt_GuildCollects` | `Rimfolk_Evt_GuildCommission` | trade | a chain: the guild collects the commission it gave |
 | 0.43 | `Rimfolk_Evt_MossSaplings` | `Rimfolk_Evt_MossSeed` | fields | the Mossborn's saplings for trees felled, and a seed as a gift: two different asks |
+| 0.42 | `Rimfolk_Evt_FishRunning` | `Rimfolk_Evt_R3Seals` | land | the fish running and seals on the fishing ground: two different things there |
 | 0.42 | `Council_Evt_KinLetter` | `Council_Dilemma_LetterHome` | trade | a letter from A's kin come in, and A's own word sent to a spouse who thinks A dead |
 | 0.42 | `Council_Evt_LongestNight` | `Council_Dilemma_Midwinter` | food / customs | retired: `Council_Evt_LongestNight` |
 | 0.42 | `Council_Evt_PenRaider` | `Council_DlmA_PenStalker` | animals | retired: `Council_Evt_PenRaider` |

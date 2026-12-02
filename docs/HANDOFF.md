@@ -1050,13 +1050,29 @@ most sense." So, in this order, three builds at a time:
   (R11W), and its people with rewards in the game rather than moods (R11P); a review of
   the things and buildings Rimfolk adds (RTB); a review of round 11's first two parts (RR11); second reviews of the council's
   questions and events (RQ2) and of the colonists' own lives with round 11's people (RL2); content round 12: the
-  questions' and events' gaps (R12G), the questions' industrial and spacer openings (R12A, released 0.381.0), the
-  lives' gaps (R12L). The player asked on 2
+  questions' and events' gaps (R12G, released 0.382.0), the questions' industrial and spacer openings (R12A, released
+  0.381.0), the lives' gaps (R12L). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (2 December 2026, 0.382.0; round 12): the questions' and events' gaps**, in a worktree, merged;
+  `docs/content-round-12-gaps.md`. Ten council questions (`Defs/DilemmaDefs/Rimfolk_Round12_CouncilGaps.xml`,
+  `Dilemmas/DilemmaWorkers_Round12Gaps.cs`: a prisoner through a lean winter, the brewer's crop, the children's winter
+  lessons, firewood for the neighbours, beer for the long nights, the prisoner in the cell, the children out in the
+  wild, the youngest's first hunt, the neighbours ask for a pair, beer or bread) and eight events
+  (`Defs/IncidentDefs/Rimfolk_Round12_EventsGaps.xml`, `Happenings/Round12GapsEvents.cs` and `Round12GapsMath.cs`: a
+  rule on drink, beer in the cold, prayers behind the bars, the council's winter rule, a priest on the winter road, the
+  warden's word, a dark door in the long nights, beer and drugs in the stores), each with a game trade-off and small
+  moods, every age, nothing saved. Coverage (`event_coverage.py`, `docs/review-events-council-2.md` rewritten):
+  questions neighbours 3 to 5, drink 2 to 5, prisoners 6 to 8, children 8 to 11, winter 13 to 17; events faith 3 to
+  5, council 7 to 9, prisoners 8 to 9, drink 3 to 5, winter 17 to 21; the eight Geological Landforms lands from 0
+  lines to 1 to 5 each. Not tried in the game: reinstalled barrels keeping their wort, the no-pleasure drink policy
+  and the toasts, Ideology's conversion order beside the recruit order, where the school desk and the door lamps go,
+  the children's allowed area, the pair led away by the courier, the visitor priest's sermon, the drug store. Mods
+  that would help (subscribed, not enabled): Tavern (3775694305) and [1001] Electric Braziers (2880247055; picked by
+  name, a line needed). Tests: Round12GapsTests.
 - **Done (2 December 2026, 0.381.0; round 12): the council's questions in every age**, in a worktree, merged;
   `docs/content-round-12-ages.md`. 233 new openings on 115 older questions in 31 def files, each at the end of its own
   `texts` in the `[industrial]`/`[spacer]` frame round 11 uses (most one of each; `Rimfolk_Ties_HardSeasonRite` four,
