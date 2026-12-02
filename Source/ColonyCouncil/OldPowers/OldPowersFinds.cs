@@ -69,8 +69,7 @@ namespace ColonyCouncil
             {
                 var grimoire = DefDatabase<ThingDef>.GetNamedSilentFail("TM_Grimoire");
                 if (grimoire != null && Rand.Chance(0.15f)) return grimoire;
-                var spell = DefDatabase<ThingDef>.AllDefsListForReading.Where(d => d.thingCategories != null && d.thingCategories.Contains(scrolls) && d.defName.StartsWith("SpellOf_"))
-                    .RandomElementWithFallback();
+                var spell = Spells(scrolls).RandomElementWithFallback();
                 if (spell != null) return spell;
             }
             var names = OldPowers.Age <= 1 ? new[] { "Tome", "TextBook" } : new[] { "Schematic", "TextBook" };
@@ -80,6 +79,19 @@ namespace ColonyCouncil
                 if (d != null) return d;
             }
             return null;
+        }
+
+        private static List<ThingDef> spells;
+
+        /// <summary>
+        /// A RimWorld of Magic's spell scrolls, read once (the defs don't change in play): the scroll's call is looked at
+        /// every hour of its window once its gap is over, and went through every thing the game has each time.
+        /// </summary>
+        private static List<ThingDef> Spells(ThingCategoryDef scrolls)
+        {
+            if (spells != null) return spells;
+            spells = DefDatabase<ThingDef>.AllDefsListForReading.Where(d => d.thingCategories != null && d.thingCategories.Contains(scrolls) && d.defName.StartsWith("SpellOf_")).ToList();
+            return spells;
         }
 
         public static bool Scroll(OldPowersBook b, Map map)
@@ -353,6 +365,8 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("the old powers: the dead waking", e);
             }
+            // The uncanny came: its kind rests a while within the shared harm budget, as a wound of it does.
+            HarmBook.Instance?.Came(HarmKinds.Uncanny, Now);
             var w = OldPowers.Witness(map, cell, 30f);
             if (w != null) OldPowers.Say(w, "buried,waker");
             OldPowers.Card(map, "BuriedWaker", OldPowers.T("BuriedWaker_Text", risen.Count.ToString().Named("COUNT")), new LookTargets(risen), LetterDefOf.ThreatSmall);
@@ -467,6 +481,9 @@ namespace ColonyCouncil
         }
 
         // ================= A god going by =================
+
+        /// <summary>The god that would go by at a home now (the colony's drawn nearest with signs of its own that can show there), or null.</summary>
+        internal static God Passing(Map map) => map == null ? null : PassingGod(map, out _);
 
         /// <summary>The god of the colony's drawn nearest, with signs of its own that can show here; or null.</summary>
         private static God PassingGod(Map map, out float near)

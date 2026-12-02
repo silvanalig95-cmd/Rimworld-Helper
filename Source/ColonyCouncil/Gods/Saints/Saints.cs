@@ -264,6 +264,28 @@ namespace ColonyCouncil
             b.Trim();
         }
 
+        /// <summary>
+        /// The one a saint's record is about lives again (brought back by a serum, a spell, the void's own): found alive anywhere,
+        /// at a home, on the road or in the world. Their death no longer waits for the council, the council names no one living
+        /// a saint, and their day isn't kept while they live. Looked at rarely (the card, the day's pass, a saint's day).
+        /// </summary>
+        public static bool LivesAgain(string pawnId)
+        {
+            int number = SaintsMath.IdNumber(pawnId);
+            if (number < 0 || Current.Game == null) return false;
+            try
+            {
+                foreach (var p in PawnsFinder.AllMapsWorldAndTemporary_Alive)
+                    if (p != null && p.thingIDNumber == number && !p.Dead && p.ThingID == pawnId)
+                        return true;
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("saints: one brought back", e);
+            }
+            return false;
+        }
+
         /// <summary>The death waiting longest at a home that still may be asked about (taken off the list), or null.</summary>
         public static SaintCandidate Waiting(Map map, bool take)
         {
@@ -286,6 +308,8 @@ namespace ColonyCouncil
             if (b == null || c == null || map == null) return null;
             var have = b.ByPawn(c.pawnId);
             if (have != null) return have;
+            // Brought back since the council was asked: nobody living is named a saint.
+            if (LivesAgain(c.pawnId)) return null;
             var s = new ColonySaint
             {
                 id = b.nextId++, name = c.name, fullName = c.fullName, pawnId = c.pawnId, gender = c.gender, god = c.god, ideo = c.ideo,
@@ -328,13 +352,17 @@ namespace ColonyCouncil
         /// <summary>
         /// A relic of the saint set aside: a keepsake of theirs in the colony's age's form (a lock of hair bound in cord, a
         /// finger bone in a small box, a lock of hair under glass, their voice kept on a chip), laid by their grave, else by the
-        /// one who asked; told plainly, so what the words say is what the map shows.
+        /// one who asked, else (the one who asked away from home when the council answered) by the priest or someone else of
+        /// the colony at home, as the card promised; told plainly, so what the words say is what the map shows, and with Quiet
+        /// Wonders a few memory lights rising off it.
         /// </summary>
         private static void Relic(ColonySaint s, Map map, Thing grave, Pawn by)
         {
             var def = SaintsDefOf.Rimfolk_SaintRelic;
             if (def == null || map == null) return;
-            var at = grave != null && grave.Spawned && grave.Map == map ? grave.Position : by != null && by.Spawned && by.Map == map ? by.Position : IntVec3.Invalid;
+            bool atGrave = grave != null && grave.Spawned && grave.Map == map;
+            if (!atGrave) by = SetsAside(map, by);
+            var at = atGrave ? grave.Position : by != null ? by.Position : IntVec3.Invalid;
             if (!at.IsValid) return;
             var t = ThingMaker.MakeThing(def);
             var comp = t.TryGetComp<CompSaintRelic>();
@@ -343,11 +371,25 @@ namespace ColonyCouncil
                 comp.saint = s.id;
                 comp.age = s.age;
             }
-            if (!GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near)) return;
+            if (!GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near, out var laid)) return;
+            if (laid != null && laid.Spawned) QWSweep.Remembered(map, laid.DrawPos, QWSweepMath.GraveFound);
             string form = ("CC_Saint_RelicForm_" + Mathf.Clamp(s.age, 0, 3)).Translate().Resolve();
             Tell.Message(NewsKind.Colony, Importance.Notable, map,
-                (grave != null ? "CC_Saint_RelicSet_Grave" : "CC_Saint_RelicSet").Translate(Title(s).Named("SAINT"), form.Named("FORM"), (by?.LabelShort ?? "?").Named("PAWN")).Resolve(),
-                t, MessageTypeDefOf.PositiveEvent);
+                (atGrave ? "CC_Saint_RelicSet_Grave" : "CC_Saint_RelicSet").Translate(Title(s).Named("SAINT"), form.Named("FORM"), (by?.LabelShort ?? "?").Named("PAWN")).Resolve(),
+                laid ?? t, MessageTypeDefOf.PositiveEvent);
+        }
+
+        /// <summary>
+        /// Who sets a relic aside where the saint has no grave on the map: the one who asked, if they are at home; else the
+        /// priest, else the first of the colony's people up and about there; null with nobody at home.
+        /// </summary>
+        private static Pawn SetsAside(Map map, Pawn asked)
+        {
+            bool Here(Pawn p) => p != null && p.Spawned && p.Map == map && !p.Dead && !p.Downed;
+            if (Here(asked)) return asked;
+            var priest = Worship.Priest(map);
+            if (Here(priest)) return priest;
+            return Homes.People(map).FirstOrDefault(p => Here(p) && Worship.Ours(p));
         }
 
         // ================= The passes =================
@@ -367,7 +409,8 @@ namespace ColonyCouncil
         {
             var b = Book;
             if (b == null) return;
-            b.waiting.RemoveAll(c => c == null || now - c.died > SaintsMath.CandidateDays * GenDate.TicksPerDay);
+            // A death waited too long, or the one it was is alive again (brought back): let go.
+            b.waiting.RemoveAll(c => c == null || now - c.died > SaintsMath.CandidateDays * GenDate.TicksPerDay || LivesAgain(c.pawnId));
             Worship.Safe("saints: the faith's saints seen", () => Seen(b, now));
             Worship.Safe("saints: the damned", () => DamnedFeared(b));
             b.Trim();
@@ -397,10 +440,19 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Each of the colony's people takes their faith's damned to heart once: uneasy about the god each is tied to
-        /// (SaintsMath.DamnedDread), a pawn fact with its line of why, never a prayer to it.
+        /// (SaintsMath.DamnedDread), a pawn fact with its line of why, never a prayer to it. Those no longer alive anywhere are
+        /// let go from the list first, and past its cap nobody new is added (SaintsMath.MayFear): never the same one again.
         /// </summary>
         private static void DamnedFeared(SaintsBook b)
         {
+            if (b.feared.Count > 0)
+            {
+                var alive = new HashSet<int>();
+                foreach (var x in PawnsFinder.AllMapsWorldAndTemporary_Alive)
+                    if (x != null)
+                        alive.Add(x.thingIDNumber);
+                b.feared.RemoveAll(k => !alive.Contains(SaintsMath.FearedPawn(k)));
+            }
             foreach (var map in Homes.All)
                 foreach (var p in Homes.People(map))
                 {
@@ -408,8 +460,9 @@ namespace ColonyCouncil
                     foreach (var s in Of(p.Ideo))
                     {
                         if (!s.damned || s.god == null || !Gods.Known(s.god)) continue;
-                        string key = p.thingIDNumber + "|" + s.god.id + "|" + s.name;
+                        string key = SaintsMath.FearedKey(p.thingIDNumber, s.god.id, s.name);
                         if (b.feared.Contains(key)) continue;
+                        if (!SaintsMath.MayFear(b.feared.Count)) return;
                         b.feared.Add(key);
                         PawnGods.Fear(p, s.god, SaintsMath.DamnedDread,
                             "CC_Saint_Why_Damned".Translate(Title(s).Named("SAINT"), (p.Ideo.name ?? "").Named("FAITH")).Resolve());

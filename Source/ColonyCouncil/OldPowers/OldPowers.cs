@@ -74,7 +74,11 @@ namespace ColonyCouncil
                     float since = DaysSince(b.Last(e), now);
                     if (since < OldPowersMath.PaceOf(e).gap) continue;
                     var why = CallSafe(e, map);
-                    if (why == GodPaceMath.Trigger.None || !Rand.Chance(OldPowersMath.CheckChance(e, since, why, lever))) continue;
+                    if (why == GodPaceMath.Trigger.None) continue;
+                    float chance = OldPowersMath.CheckChance(e, since, why, lever);
+                    // A god going by is that god's own doing: its chance takes the god's will, as every one of the gods' doings does.
+                    if (OldPowersMath.GodsOwn(e)) chance = GodWill.Chance(OldPowersFinds.Passing(map), map, chance);
+                    if (!Rand.Chance(chance)) continue;
                     if (BeginSafe(b, e, map, why)) return;
                 }
             }

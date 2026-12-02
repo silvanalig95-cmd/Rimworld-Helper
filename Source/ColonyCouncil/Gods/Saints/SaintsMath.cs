@@ -385,7 +385,38 @@ namespace ColonyCouncil
         /// <summary>The faith's saints seen at the colony, for the book's "kept no more" (the oldest gone let go past it).</summary>
         public const int MaxSeen = 40;
 
-        /// <summary>Who already took their faith's damned to heart (person and god), the oldest let go past it.</summary>
+        /// <summary>
+        /// Who already took their faith's damned to heart (person, god and the damned's name). Never more than this: past
+        /// it nobody new takes them to heart, and the dead's and the long gone's are let go each day. Letting the oldest go
+        /// instead had a large colony's people take the same damned to heart again every few days, their dread growing each
+        /// time (the review of the saints, the old powers and the beasts).
+        /// </summary>
         public const int MaxFeared = 200;
+
+        /// <summary>The key of one who took a faith's damned to heart: their pawn's number, the god's id and the damned's name.</summary>
+        public static string FearedKey(int pawn, int god, string name) => pawn + "|" + god + "|" + (name ?? "");
+
+        /// <summary>The pawn's number a key of <see cref="FearedKey"/> starts with, or -1.</summary>
+        public static int FearedPawn(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return -1;
+            int bar = key.IndexOf('|');
+            return bar > 0 && int.TryParse(key.Substring(0, bar), out int n) ? n : -1;
+        }
+
+        /// <summary>Another may take their faith's damned to heart: the list not at its cap.</summary>
+        public static bool MayFear(int kept) => kept < MaxFeared;
+
+        /// <summary>
+        /// The number a thing's id ends with ("Human1234": 1234), the game's thingIDNumber, to find someone by the id the
+        /// colony keeps for a saint without building every pawn's id; -1 for none.
+        /// </summary>
+        public static int IdNumber(string thingId)
+        {
+            if (string.IsNullOrEmpty(thingId)) return -1;
+            int i = thingId.Length;
+            while (i > 0 && char.IsDigit(thingId[i - 1])) i--;
+            return i < thingId.Length && int.TryParse(thingId.Substring(i), out int n) ? n : -1;
+        }
     }
 }

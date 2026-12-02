@@ -79,6 +79,8 @@ namespace ColonyCouncil
             {
                 if (s == null || s.home != home || !SaintsMath.FeastDue(day, hour, year, s.feastDay, s.namedYear, s.lastFeastYear)) continue;
                 s.lastFeastYear = year;
+                // Brought back and alive: no day of their death kept while they walk among the living.
+                if (Saints.LivesAgain(s.pawnId)) continue;
                 Keep(s, map, now);
                 return;
             }
@@ -100,6 +102,8 @@ namespace ColonyCouncil
                           ?? (g == null ? null : Shrines.Of(map, g).Select(x => x.thing).FirstOrDefault());
             var priest = Worship.Priest(map);
             var lead = priest != null && who.Contains(priest) ? priest : who.OrderByDescending(p => g == null ? 0f : PawnGods.HoldOf(p, g)).First();
+            // Their day is the day they died: with Quiet Wonders, memory lights rise off the grave as it comes, as they do on a death's day.
+            if (place is Building_Grave && place.Spawned) QWSweep.Remembered(map, place.TrueCenter(), QWSweepMath.GraveMourned);
             string title = Saints.Title(s);
             string label = "CC_Saint_FeastLabel".Translate(title.Named("SAINT")).Resolve();
             string cause = "CC_Saint_Cause_Feast".Translate(title.Named("SAINT")).Resolve();
@@ -145,7 +149,8 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The region's hour: now and then (SaintsMath.PrayChance, more with more places) one of the devoted, free and near
-        /// enough, walks to a saint's place to pray (SaintsMath.PrayGapDays apart for each).
+        /// enough, walks to a saint's place to pray (SaintsMath.PrayGapDays apart for each). At a healer's place the sick and
+        /// the hurt who are up and about come too, devoted or not, as the council was asked to let them.
         /// </summary>
         public static void Prayers(Map map, int now)
         {
@@ -154,14 +159,33 @@ namespace ColonyCouncil
             var places = On(map);
             if (places.Count == 0 || !Rand.Chance(SaintsMath.PrayChance(places.Count))) return;
             var (t, v) = places.RandomElement();
+            bool healer = v.colony != null && v.colony.reason == SaintReason.Healer;
             foreach (var p in map.mapPawns.FreeColonistsSpawned.InRandomOrder().ToList())
             {
-                if (p.DevelopmentalStage.Baby() || !Devotee(p, v.god, v.ideo) || !WorshipJobs.Free(p)) continue;
+                if (p.DevelopmentalStage.Baby() || !(Devotee(p, v.god, v.ideo) || healer && SickComes(p)) || !WorshipJobs.Free(p)) continue;
                 if (!p.CanReach(t, PathEndMode.Touch, Danger.None)) continue;
                 if (!Interplay.Ready("saint-prayer|" + p.thingIDNumber, SaintsMath.PrayGapDays)) continue;
                 WorshipJobs.Start(p, JobMaker.MakeJob(def, t));
                 return;
             }
+        }
+
+        /// <summary>
+        /// One of the colony's own, no scoffer, ill or hurt and still up and about (a sickness the game marks as one, or a
+        /// wound not yet healed): they would go and pray at a healer saint's place.
+        /// </summary>
+        public static bool SickComes(Pawn p)
+        {
+            if (p == null || p.Downed || !Worship.Ours(p) || Worship.Scoffer(p)) return false;
+            var hs = p.health?.hediffSet?.hediffs;
+            if (hs == null) return false;
+            for (int i = 0; i < hs.Count; i++)
+            {
+                var h = hs[i];
+                if (h == null || !h.Visible) continue;
+                if (h.def.makesSickThought || h is Hediff_Injury injury && !injury.IsPermanent()) return true;
+            }
+            return false;
         }
 
         /// <summary>Dev: someone prays at the nearest saint's place now.</summary>
@@ -178,8 +202,10 @@ namespace ColonyCouncil
         {
             var v = Saints.ViewAt(t);
             if (v == null) return;
+            // The sick and the hurt at a healer's place pray for their own mending ([healing] lines).
+            bool healing = v.colony != null && v.colony.reason == SaintReason.Healer && SickComes(p);
             string line = Worship.LineWith("Rimfolk_Pool_Saint_Prayer", p, v.god, null, Saints.Args(v), Saints.OfGod(v.god) != null ? "known" : null,
-                "place:" + v.kind.ToString().ToLowerInvariant());
+                "place:" + v.kind.ToString().ToLowerInvariant(), healing ? "healing" : null);
             if (!line.NullOrEmpty()) Speech.Say(p, line);
             if (p.Map != null && QWGodFx.Shrine(p.Map, t.TrueCenter(), v.god?.colour ?? new Color(1f, 0.9f, 0.7f), true) == 0) FleckMaker.ThrowMetaIcon(p.Position, p.Map, FleckDefOf.Meditating);
         }
@@ -408,8 +434,20 @@ namespace ColonyCouncil
                 icon = t.def.uiIcon ?? BaseContent.BadTex,
                 action = () => Menu(t)
             };
-            if (Choices().Count == 0 && r == null) cmd.Disable("CC_Saint_Gizmo_None".Translate());
+            if (r == null && !AnyChoice()) cmd.Disable("CC_Saint_Gizmo_None".Translate());
             return cmd;
+        }
+
+        /// <summary>
+        /// A statue can be raised to someone: the colony has a saint of its own, or one of its people's faiths has a holy one.
+        /// The button asks it every frame a statue is selected, so without building the menu's words.
+        /// </summary>
+        private static bool AnyChoice()
+        {
+            var b = Saints.Book;
+            if (b == null) return false;
+            if (b.saints.Any(x => x != null)) return true;
+            return Saints.ColonyFaiths().Any(i => Saints.Of(i).Any(x => !x.damned));
         }
 
         private static void Menu(Thing t)
