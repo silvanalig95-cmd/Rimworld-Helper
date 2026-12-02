@@ -202,7 +202,7 @@ namespace ColonyCouncil
             try
             {
                 if (!(more.recipe.MakeNewBill() is Bill_Production bill)) return;
-                bill.ingredientFilter.SetDisallowAll();
+                bill.ingredientFilter.SetDisallowAll(null, DefDatabase<SpecialThingFilterDef>.AllDefsListForReading); // the recipe's own fresh and rotten settings kept
                 bill.ingredientFilter.SetAllow(stuff, true);
                 bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
                 bill.repeatCount = 1;
@@ -516,7 +516,7 @@ namespace ColonyCouncil
             try
             {
                 if (!(more.recipe.MakeNewBill() is Bill_Production bill)) return;
-                bill.ingredientFilter.SetDisallowAll();
+                bill.ingredientFilter.SetDisallowAll(null, DefDatabase<SpecialThingFilterDef>.AllDefsListForReading); // the recipe's own fresh and rotten settings kept
                 bill.ingredientFilter.SetAllow(ctx.thing, true);
                 bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
                 bill.repeatCount = Math.Max(1, Count(ctx));

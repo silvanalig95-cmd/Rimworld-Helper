@@ -1062,9 +1062,10 @@ most sense." So, in this order, three builds at a time:
   of no other use; C9's field fence has a gate toward the colony; C7's butcher spot re-marked at once with its bills
   cloned; C4 and C8 gifts never the faith's relic or a persona weapon; E8's spare checked with `EquipmentUtility.CanEquip`;
   C1 by `R8E.TreesAllowed` and never a plant the game won't auto-cut; K1's mowers leave `allowAutoCut` false plants.
-  Berry-pickers pitch by the bushes; E1's butcher bill keeps the recipe's fresh and rotten filters. Flagged, not
-  changed: older bills built the same way may drop the recipe's fresh filter (round 2's burning, round 3's meat,
-  Variety3's crafting and cooking). Shared: `PlayOut/OnMapThings.cs` (`Ground`), `OnMapTimed.cs` (`EndPlanting`'s
+  Berry-pickers pitch by the bushes; E1's butcher bill keeps the recipe's fresh and rotten filters. The lead then fixed the
+  older bills built the same way (round 2's burning, round 3's meat, Variety3's crafting and cooking, round 11's art):
+  a bare `ingredientFilter.SetDisallowAll()` also turned off "fresh", so fresh meat, food or a fresh body was never taken;
+  all now keep the special filters (`ReviewRound11Tests` checks no bare call is left). Shared: `PlayOut/OnMapThings.cs` (`Ground`), `OnMapTimed.cs` (`EndPlanting`'s
   message), `Round11CouncilTests` one assertion. Not tried in the game: all of it. Tests: ReviewRound11Tests.
 - **Done (2 December 2026, 0.377.0; round 11): content round 11, the people**, in a worktree, merged;
   `docs/content-round-11-people.md`; code `Arcs/Round11People.cs`, `Round11PeopleMath.cs`. Rewards in the game, the

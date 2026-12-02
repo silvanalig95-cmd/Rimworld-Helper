@@ -1161,7 +1161,7 @@ namespace ColonyCouncil
                 bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
                 bill.repeatCount = 1;
                 bill.SetPawnRestriction(artist);
-                bill.ingredientFilter.SetDisallowAll();
+                bill.ingredientFilter.SetDisallowAll(null, DefDatabase<SpecialThingFilterDef>.AllDefsListForReading); // the recipe's own fresh and rotten settings kept
                 bill.ingredientFilter.SetAllow(stuff, true);
                 VarietyThree.First(bench, bill);
                 Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_R11P_HallArt".Translate(artist.Named("PAWN"), recipe.ProducedThingDef.label.Named("THING"), stuff.label.Named("STUFF")).Resolve(),

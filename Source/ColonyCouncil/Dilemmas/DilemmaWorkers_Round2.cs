@@ -368,7 +368,7 @@ namespace ColonyCouncil
                 case "fire":
                     var at = Round2Council.Crematorium(map, out var recipe);
                     if (at == null || !(recipe.MakeNewBill() is Bill_Production bill)) return;
-                    bill.ingredientFilter.SetDisallowAll();
+                    bill.ingredientFilter.SetDisallowAll(null, DefDatabase<SpecialThingFilterDef>.AllDefsListForReading); // the recipe's own fresh and rotten settings kept
                     bill.ingredientFilter.SetAllow(corpse.def, true);
                     bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
                     bill.repeatCount = 1;

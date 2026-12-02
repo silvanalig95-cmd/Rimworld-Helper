@@ -15,6 +15,7 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 - A carcass dragged out past the fields stays out there, and that event never picks a Pokémon or a sacred animal.
 - Boatmen camp by the water and berry-pickers by the bushes, and charcoal-burners fell no trees for two days once the colony sells them logs.
 - A fence round a field has a gate toward the colony, a butcher spot moved out of the kitchen keeps its orders, and a new store goes only in a storeroom or a workshop.
+- Work orders Rimfolk sets for one thing (a body to burn, meat to cook, a dish, a piece of work) keep the recipe's own fresh and rotten settings, so they no longer wait for ingredients that never count.
 
 ## Content round 11: the people
 

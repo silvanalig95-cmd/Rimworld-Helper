@@ -431,7 +431,7 @@ namespace ColonyCouncil
                 if (ingredients == "plants" && ctx.thing != null && r.fixedIngredientFilter != null)
                 {
                     // The question's meat for the meat, and plant food (or hay) for the rest: no other meat goes in.
-                    bill.ingredientFilter.SetDisallowAll();
+                    bill.ingredientFilter.SetDisallowAll(null, DefDatabase<SpecialThingFilterDef>.AllDefsListForReading); // the recipe's own fresh and rotten settings kept
                     foreach (var d in r.fixedIngredientFilter.AllowedThingDefs)
                         if (d == ctx.thing || d == ThingDefOf.Hay || d.IsWithinCategory(ThingCategoryDefOf.PlantFoodRaw))
                             bill.ingredientFilter.SetAllow(d, true);

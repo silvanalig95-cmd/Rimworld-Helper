@@ -99,6 +99,10 @@ public static class ReviewRound11Tests
         var butcher = Between(events, "class DilemmaEffect_R11CButcher ", "class DilemmaEffect_R11CDragOut");
         C(butcher.Contains("SetDisallowAll(null, DefDatabase<SpecialThingFilterDef>.AllDefsListForReading)") && butcher.Contains("SetAllow(c.def, true)"),
             "the carcass's bill narrows the kinds only; the special filters (fresh, rotten) stay as the recipe set them");
+        // The same for every bill Rimfolk narrows (round 2's burning, round 3's meat, Variety3's crafting and cooking, round 11's art):
+        // a bare SetDisallowAll() would also turn off "fresh", so fresh meat, food or a fresh body would never be taken.
+        var bare = Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories).Where(f => File.ReadAllText(f).Contains("ingredientFilter.SetDisallowAll()")).Select(Path.GetFileName).ToList();
+        C(bare.Count == 0, "no bill's ingredient filter is cleared with its special filters (fresh, rotten) too" + (bare.Count == 0 ? "" : " (" + string.Join(", ", bare) + ")"));
 
         // ---- The bed of healing herbs ----
         var ground = Between(things, "public static bool Ground(ThingDef tree, IntVec3 c, Map map)", "\n        }");

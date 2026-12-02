@@ -41,6 +41,7 @@ When you load a save after an update, a letter lists the newest round's highligh
           <li>A carcass dragged out past the fields stays out there, and that event never picks a Pokémon or a sacred animal.</li>
           <li>Boatmen camp by the water and berry-pickers by the bushes, and charcoal-burners fell no trees for two days once the colony sells them logs.</li>
           <li>A fence round a field has a gate toward the colony, a butcher spot moved out of the kitchen keeps its orders, and a new store goes only in a storeroom or a workshop.</li>
+          <li>Work orders Rimfolk sets for one thing (a body to burn, meat to cook, a dish, a piece of work) keep the recipe's own fresh and rotten settings, so they no longer wait for ingredients that never count.</li>
         </points>
       </li>
 
