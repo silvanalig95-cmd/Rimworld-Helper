@@ -109,6 +109,17 @@ namespace ColonyCouncil
         public static bool PlayersElsewhere(int grownGoing, int colonistsElsewhere, bool newcomers) => grownGoing > 0 || colonistsElsewhere > 0 || newcomers;
 
         /// <summary>
+        /// The colony's prisoners and slaves can be taken along only by those who go in a caravan the player forms: the
+        /// journey planner's plan to another home and a founding party's journey take nobody held (review of the colonies,
+        /// 2 December 2026: the choice was offered with every way and read by nothing).
+        /// </summary>
+        public static bool CaptivesMayGo(bool ownCaravan, bool founding) => ownCaravan && !founding;
+
+        /// <summary>The captives' fate as the plan keeps it: taken along only where they may go, else set free in the town.</summary>
+        public static CaptiveFate CaptivesFate(CaptiveFate chosen, bool ownCaravan, bool founding) =>
+            chosen == CaptiveFate.Go && CaptivesMayGo(ownCaravan, founding) ? CaptiveFate.Go : CaptiveFate.Free;
+
+        /// <summary>
         /// What the town still waits for once the ceremony is over, as the key of its words (CC_HandOver_Wait_*), or null
         /// when it can be made: those who go still on the map, a guest of the colony's still there (they go with those who
         /// go), the new colony of the same act not yet standing when nobody goes from here, fewer than three grown-ups left

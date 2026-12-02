@@ -396,14 +396,19 @@ namespace ColonyCouncil
                 }
                 case RideStage.Back:
                 {
-                    if (p.Spawned && p.Map == ride.home)
+                    // Home at any of the colony's homes (the player sent them on to another, or their own was given up meanwhile):
+                    // the answer opens there (review of the colonies, 2 December 2026: only their own home's map counted, so a
+                    // rider who came in elsewhere kept the answer for good).
+                    if (p.Spawned && RiderPackMath.HomeAgain(p.Map == ride.home, Homes.IsHome(p.Map)))
                     {
+                        ride.home = p.Map;
                         Home(book, ride, l, p);
                         return;
                     }
                     var c = p.GetCaravan();
-                    if (c != null && !c.pather.Moving && !c.pather.Paused && ride.home?.Parent != null)
-                        c.pather.StartPath(ride.home.Tile, new CaravanArrivalAction_Enter(ride.home.Parent), true);
+                    var to = HomeFor(ride);
+                    if (c != null && !c.pather.Moving && !c.pather.Paused && to?.Parent != null)
+                        c.pather.StartPath(to.Tile, new CaravanArrivalAction_Enter(to.Parent), true);
                     return;
                 }
             }
@@ -438,11 +443,15 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>Where the rider makes for on the way back: the home they set out from while it is the colony's, else the colony's seat on the ground.</summary>
+        private static Map HomeFor(OwnRide ride) => ride.home != null && Homes.IsHome(ride.home) ? ride.home : HappeningTracker.HomeMap();
+
         /// <summary>On the road home, with the answer (or with none).</summary>
         private static void Homeward(OwnRide ride, Caravan c)
         {
             ride.stage = RideStage.Back;
-            if (ride.home?.Parent != null) c.pather.StartPath(ride.home.Tile, new CaravanArrivalAction_Enter(ride.home.Parent), true);
+            var to = HomeFor(ride);
+            if (to?.Parent != null) c.pather.StartPath(to.Tile, new CaravanArrivalAction_Enter(to.Parent), true);
             // apart: the rider's caravan on the world map, turning for home.
             Notify.Message(PostWords.P("CC_Mail_Msg_RiderHomeward", ride.rider.Named("PAWN"), (ride.townName ?? "?").Named("TOWN")), new LookTargets(c),
                 MessageTypeDefOf.NeutralEvent, Importance.Notable);

@@ -79,6 +79,12 @@ namespace ColonyCouncil
         /// <summary>The wait at the town for the answer, by the roll the rider's arrival makes.</summary>
         public static float TownWaitDays(float roll) => NotableMath.ReplyDays(roll) * TownShare;
 
+        /// <summary>
+        /// The colony's rider on the way back is home: on their own home's map, or on any home of the colony's (sent on to
+        /// another, or their own given up while they were away); the answer opens there.
+        /// </summary>
+        public static bool HomeAgain(bool ownHome, bool anyHome) => ownHome || anyHome;
+
         /// <summary>The longest wait at the town: the supplies are packed for it.</summary>
         public static float TownDays => TownWaitDays(1f);
 

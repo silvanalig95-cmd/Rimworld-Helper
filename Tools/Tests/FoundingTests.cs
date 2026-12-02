@@ -56,8 +56,11 @@ public static class FoundingTests
         C(!FoundingMath.AskMoveDue(15 * Day, 0, false) && FoundingMath.AskMoveLapsed(15 * Day, 0), "and not once the season is over");
         C(!FoundingMath.AskMoveDue(5 * Day, 0, true), "asked once");
 
-        C(FoundingMath.Close(true, false, false, 0) && FoundingMath.Close(false, true, false, -20) && FoundingMath.Close(false, false, true, 0),
-            "a partner, a parent or child, a sibling: close whatever they think");
+        // The review of the colonies (2 December 2026): blood is one part, never the whole (CLAUDE.md, "The colony is the family").
+        C(FoundingMath.Close(true, false, false, -20) && FoundingMath.Close(false, true, false, FoundingMath.KinOpinion) && FoundingMath.Close(false, false, true, FoundingMath.KinOpinion),
+            "a partner close whatever they think; a parent, child or sibling they get on with");
+        C(!FoundingMath.Close(false, true, false, -20) && !FoundingMath.Close(false, false, true, FoundingMath.KinOpinion - 1),
+            "a parent, child or sibling they don't get on with is not missed for being family");
         C(FoundingMath.Close(false, false, false, 60) && !FoundingMath.Close(false, false, false, 59), "a friend close from an opinion of 60");
 
         // ---------------- Who may be sent ----------------

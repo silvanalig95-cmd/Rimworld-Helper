@@ -151,13 +151,25 @@ namespace ColonyCouncil
         public static bool AskMoveLapsed(int now, int founded) => founded < 0 || now - founded >= AskMoveToDays * DayTicks;
 
         /// <summary>
-        /// A close bond split between the two colonies, felt as "parted" for a season: a spouse, lover or betrothed, a
-        /// parent or child, a sibling, or a close friend (a good opinion of <see cref="CloseOpinion"/> or more).
+        /// A close bond split between the two colonies, felt as "parted" for a season: a spouse, lover or betrothed; a
+        /// parent, child or sibling they get on with (an opinion of <see cref="KinOpinion"/> or more); or a close friend (a
+        /// good opinion of <see cref="CloseOpinion"/> or more). Blood is one part, never the whole (CLAUDE.md, "The colony
+        /// is the family"; the review of the colonies, 2 December 2026: a brother one couldn't stand was missed for a season).
         /// </summary>
         public static bool Close(bool partner, bool parentOrChild, bool sibling, int opinion) =>
-            partner || parentOrChild || sibling || opinion >= CloseOpinion;
+            partner || (parentOrChild || sibling) && opinion >= KinOpinion || opinion >= CloseOpinion;
 
         public const int CloseOpinion = 60;
+
+        /// <summary>A relative by blood counts as one's own only when the two get on this well (the game's own kin warmth is about this much by itself).</summary>
+        public const int KinOpinion = 10;
+
+        /// <summary>
+        /// One of their own for a wish to go or stay (decision 2A) or a town's homecoming: a partner always (a bond chosen), a
+        /// parent or child only when the two get on (<see cref="KinOpinion"/>); one they don't is weighed as anyone else is,
+        /// by opinion.
+        /// </summary>
+        public static bool OwnTie(bool partner, int opinion) => partner || opinion >= KinOpinion;
 
         /// <summary>The most "parted" moods one colonist gets at a founding (the closest first).</summary>
         public const int MaxParted = 3;
@@ -218,6 +230,12 @@ namespace ColonyCouncil
 
         /// <summary>With the old colony kept, newcomers come at most once a year (<paramref name="lastPaid"/>: when they last came so, or -1).</summary>
         public static bool NewcomersMayCome(bool abandoning, int now, int lastPaid) => abandoning || lastPaid < 0 || now - lastPaid >= YearTicks;
+
+        /// <summary>
+        /// Newcomers walk in (or come down) only to a home on the ground: a new colony in space (a gravship's landing in orbit)
+        /// has no edge anyone can walk in from (review of the colonies, 2 December 2026).
+        /// </summary>
+        public static bool NewcomersWalkIn(bool homeInVacuum) => !homeInVacuum;
 
         /// <summary>When they may next come with the old colony kept (-1: now).</summary>
         public static int NewcomersNext(int now, int lastPaid) => lastPaid < 0 || now - lastPaid >= YearTicks ? -1 : lastPaid + YearTicks;

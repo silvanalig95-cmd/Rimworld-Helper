@@ -287,22 +287,36 @@ namespace ColonyCouncil
         {
             if (!ModsConfig.BiotechActive || Faction.OfPlayerSilentFail == null) yield break;
             int n = Mathf.Clamp(count.RandomInRange, 1, 6);
+            // Children of the colony's own people (a tribe's in a tribe's clothes: every age), the game's colonist kind where
+            // the people's own can't make a child (review of the colonies, 2 December 2026: always the colonist kind before).
+            var own = Faction.OfPlayer.def?.basicMemberKind;
             for (int i = 0; i < n; i++)
             {
                 Pawn child = null;
-                try
+                foreach (var kind in WardKinds(own))
                 {
-                    var req = new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer,
-                        forceGenerateNewPawn: true, canGeneratePawnRelations: false, colonistRelationChanceFactor: 0f,
-                        developmentalStages: DevelopmentalStage.Child, biologicalAgeRange: ages);
-                    child = PawnGenerator.GeneratePawn(req);
-                }
-                catch (Exception e)
-                {
-                    CouncilLog.ErrorOnce("scenario wards", e);
+                    try
+                    {
+                        var req = new PawnGenerationRequest(kind, Faction.OfPlayer, PawnGenerationContext.NonPlayer,
+                            forceGenerateNewPawn: true, canGeneratePawnRelations: false, colonistRelationChanceFactor: 0f,
+                            developmentalStages: DevelopmentalStage.Child, biologicalAgeRange: ages);
+                        child = PawnGenerator.GeneratePawn(req);
+                    }
+                    catch (Exception e)
+                    {
+                        CouncilLog.ErrorOnce("scenario wards: a child of " + kind.defName, e);
+                    }
+                    if (child != null) break;
                 }
                 if (child != null) yield return child;
             }
+        }
+
+        /// <summary>The kinds a ward is made as, in turn: the colony's own people's (a person's kind), then the game's colonist.</summary>
+        private static IEnumerable<PawnKindDef> WardKinds(PawnKindDef own)
+        {
+            if (own?.RaceProps?.Humanlike == true && own != PawnKindDefOf.Colonist) yield return own;
+            yield return PawnKindDefOf.Colonist;
         }
 
         public override void Setup(ScenarioSetupContext ctx)

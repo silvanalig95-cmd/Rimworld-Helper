@@ -420,6 +420,15 @@ namespace ColonyCouncil
         /// <summary>Mail for the colony kept waiting for a carrier at once; past it the oldest is brought by a messenger now.</summary>
         public const int MaxIncoming = 16;
 
+        /// <summary>The mailbag's pane is worked out again after this many seconds of real time (it is asked for every frame while selected).</summary>
+        public const float PaneSeconds = 0.5f;
+
+        /// <summary>The pane is old (or the clock went back, a game loaded): worked out again.</summary>
+        public static bool PaneStale(float at, float now) => now < at || now - at >= PaneSeconds;
+
+        /// <summary>A letter waiting in a mailbag moves to the seat's when the home it waits at is no longer the colony's (nobody would come for it there).</summary>
+        public static bool Rehomed(bool stillAHome) => !stillAHome;
+
         /// <summary>A tribal colony gives a spoken message to the carrier rather than writing.</summary>
         public static bool Spoken(WorldAge colony) => colony == WorldAge.Tribal;
 

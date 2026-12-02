@@ -216,6 +216,8 @@ namespace ColonyCouncil
                 // apart: said over their own head, to nobody in particular, by the one naming the place.
                 if (!line.NullOrEmpty()) Speech.Say(namer, line.Formatted(namer.Named("PAWN"), name.Named("PLACE")).Resolve().CapitalizeFirst());
                 Tell.Message(NewsKind.Colony, Importance.Notable, map, message, new LookTargets(new TargetInfo(cell, map)), MessageTypeDefOf.PositiveEvent);
+                // Quiet Wonders' memory lights rising where the place is, as the colony takes it into its memory (nothing showed here before).
+                QWSweep.Remembered(map, cell.ToVector3Shifted(), PlaceNameMath.NamedLights);
                 CouncilGameComponent.Instance?.AddChronicle(new ChronicleEntry(ChronicleKind.Life,
                     "CC_Place_Chronicle".Translate(namer.Named("PAWN"), name.Named("PLACE")).Resolve(), namer));
             }

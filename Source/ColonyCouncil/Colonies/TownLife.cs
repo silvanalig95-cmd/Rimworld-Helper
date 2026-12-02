@@ -286,7 +286,7 @@ namespace ColonyCouncil
         /// </summary>
         private static void Gate(LedgerFormer rec, int now)
         {
-            var home = Homes.Seat;
+            var home = HappeningTracker.HomeMap();
             var town = rec.Town;
             if (!rec.Standing || town == null)
             {

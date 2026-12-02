@@ -53,6 +53,16 @@ namespace ColonyCouncil
 
         public void ExposeData()
         {
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // Nobody the game has let go (dead and gone) is saved by reference: it couldn't be found again on loading.
+                if (head != null && head.Discarded) head = null;
+                if (second != null && second.Discarded) second = null;
+                going.RemoveAll(p => p == null || p.Discarded);
+                staying.RemoveAll(p => p == null || p.Discarded);
+                sentAgainst.RemoveAll(p => p == null || p.Discarded);
+                keptAgainst.RemoveAll(p => p == null || p.Discarded);
+            }
             Scribe_Values.Look(ref id, "id");
             Scribe_Values.Look(ref home, "home", HomesMath.None);
             Scribe_Values.Look(ref homeName, "homeName");

@@ -95,6 +95,7 @@
   <CC_HandOver_CaptivesHead>The colony's prisoners and slaves here ({COUNT}):</CC_HandOver_CaptivesHead>
   <CC_HandOver_Captives_Free>Set free in the town: prisoners go back to their own people, slaves live there as free folk</CC_HandOver_Captives_Free>
   <CC_HandOver_Captives_Go>Taken along by those who go, in the caravan you form (any still here are set free)</CC_HandOver_Captives_Go>
+  <CC_HandOver_CaptivesOnlyCaravan>They can be taken along only in a caravan you form; going to another home or founding a new colony, those who go take nobody held, and the prisoners and slaves are set free in the town.</CC_HandOver_CaptivesOnlyCaravan>
   <CC_HandOver_StaysHead>What stays with the place</CC_HandOver_StaysHead>
   <CC_HandOver_StaysLine>{BUILDINGS} buildings, {FIELDS} fields, goods worth {GOODS} silver, and {ANIMALS} animals unless they go along. The town keeps them as its own.</CC_HandOver_StaysLine>
   <CC_HandOver_StaysMore>As with the game's own abandon, whatever the town can't keep goes with the map: held entities and what lies about. A relic stays theirs. Mechs go with their mechanitor, or stay. The game closes the map once those who go have left; if it is ever made again, it is the colony as it was left, with the town's people at home in it.</CC_HandOver_StaysMore>
@@ -135,6 +136,7 @@
   <CC_HandOver_CaravanLabel>Those who go from {HOME}</CC_HandOver_CaravanLabel>
   <CC_HandOver_CaravanText>{NAMES} are ready to leave {HOME}. Form their caravan the game's way, or send them by pods, the shuttle or the gravship. Once the last of them has left, the place is the {PEOPLE}'s.</CC_HandOver_CaravanText>
   <CC_HandOver_CaravanTextHome>{NAMES} are ready to leave {HOME} for {PLACE}, but the journey planner can't take them now. Form their caravan the game's way, or send them by pods or the shuttle. Once the last of them has left, the place is the {PEOPLE}'s.</CC_HandOver_CaravanTextHome>
+  <CC_HandOver_CaravanCaptives>Take the prisoners and slaves along with them: {CAPTIVES}. They are chosen in the caravan's window already. Any of them still here when the last of those who go has left is set free in the town.</CC_HandOver_CaravanCaptives>
   <CC_HandOver_Choice_FormCaravan>Form their caravan</CC_HandOver_Choice_FormCaravan>
   <CC_HandOver_Wait_Going>{NAMES} are still at {HOME}: it becomes a town once they have left.</CC_HandOver_Wait_Going>
   <CC_HandOver_Wait_Lodgers>{NAMES}, guests of the colony, are still at {HOME}: they go with those who go, and it becomes a town once they have left.</CC_HandOver_Wait_Lodgers>

@@ -40,8 +40,12 @@ namespace ColonyCouncil
                 chroniclePawn = chroniclePawn, letterId = letterId, arrive = arrive, urgency = urgency, bringLabel = bringLabel
             };
             book.incoming.Add(item);
-            // Too many waiting: the oldest is brought by a messenger now.
-            if (book.incoming.Count > PostMath.MaxIncoming) Messenger(book.incoming.OrderBy(i => i.arrive).First(i => i.carrier == null));
+            // Too many waiting: the oldest is brought by a messenger now (none, while every one of them is being carried in).
+            if (book.incoming.Count > PostMath.MaxIncoming)
+            {
+                var oldest = book.incoming.OrderBy(i => i.arrive).FirstOrDefault(i => i.carrier == null);
+                if (oldest != null) Messenger(oldest);
+            }
             NotableBook.Changed();
             return item.id;
         }
@@ -113,6 +117,16 @@ namespace ColonyCouncil
                 book.incoming.Remove(i);
                 Open(i, new LookTargets(carrier), carrier, "CC_Mail_BroughtBy");
             }
+            // The bag set down at the mailbag: Quiet Wonders' dust where it lands, the game's own puff without it.
+            if (carrier.Spawned)
+                try
+                {
+                    if (!QWSweep.Dust(carrier.Map, carrier.Position, 0.5f)) FleckMaker.ThrowDustPuff(carrier.Position, carrier.Map, 0.5f);
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("post: the bag set down", e);
+                }
             // The road's news when a world event runs on it (World/Home/WorldHome.cs, B3), else the post's usual word.
             if (!RoadNews.Say(carrier, carrier.Faction != null && !carrier.Faction.IsPlayer ? carrier.Faction : null, carrier.MapHeld)) PostWords.Say(carrier, "drop", null);
             NotableBook.Changed();
