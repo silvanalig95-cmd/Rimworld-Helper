@@ -54,10 +54,14 @@ public static class RegionYearsTests
             // The content round (World/Variety/WorldRound2.cs): good metal bought dear while the coin is mistrusted.
             ["Rimfolk_WS_BadCoin"] = RegionGoods.Steel,
             // The content round 10 (World/Region/R10PRegion.cs): wool and leather short with wolves at the folds.
-            ["Rimfolk_WS_R10P_Wolves"] = RegionGoods.Textiles
+            ["Rimfolk_WS_R10P_Wolves"] = RegionGoods.Textiles,
+            // The content round 11 (World/Variety/WorldRound11.cs): food short with the grazing burned, medicine in the fever.
+            ["Rimfolk_WS_R11W_GrassFire"] = RegionGoods.Food, ["Rimfolk_WS_R11W_Fever"] = RegionGoods.Medicine
         };
         // The content round 10's good years besides the bumper harvest: cloth and leather after a good clip, steel from a new seam.
-        var plenty = new Dictionary<string, RegionGoods> { ["Rimfolk_WS_R10P_GoodClip"] = RegionGoods.Textiles, ["Rimfolk_WS_R10P_NewSeam"] = RegionGoods.Steel };
+        var plenty = new Dictionary<string, RegionGoods> { ["Rimfolk_WS_R10P_GoodClip"] = RegionGoods.Textiles, ["Rimfolk_WS_R10P_NewSeam"] = RegionGoods.Steel,
+            // The content round 11's good years: medicine after the herb year, wood from the great clearing.
+            ["Rimfolk_WS_R11W_HerbYear"] = RegionGoods.Medicine, ["Rimfolk_WS_R11W_Clearing"] = RegionGoods.Wood };
         foreach (var kv in plenty)
         {
             C(RegionPricesMath.Goods(kv.Key, out bool plentyDear) == kv.Value && !plentyDear, $"{kv.Key} makes {kv.Value} cheap at its town");

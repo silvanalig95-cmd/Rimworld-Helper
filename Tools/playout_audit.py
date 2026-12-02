@@ -507,6 +507,12 @@ PLAY = {
     "DilemmaEffect_R9WScrub": "growth marked",
     "DilemmaEffect_R9WFenceBank": "a fence marked",
     "WorldEffect_R9WGoods": "goods carried to the gate by their people",
+    # Content round 11's world part (World/Variety/WorldRound11.cs, Camps/CampRound11World.cs): young beasts handed over at the
+    # gate, silver set out at a camp's edge for goods carried to it, goods carried to the gate by a camp's people.
+    "WorldEffect_R11WYoung": "young beasts handed over",
+    "DilemmaEffect_R11WCampPays": "silver set out at the camp's edge",
+    "DilemmaEffect_R11WCargo": "goods carried to the gate by their people",
+    "DilemmaEffect_R11WHoneyShare": "goods set out at the camp's edge",
 }
 
 # Words that say people do something together, or go somewhere on the map. Deliberately wide: the list is read by hand.

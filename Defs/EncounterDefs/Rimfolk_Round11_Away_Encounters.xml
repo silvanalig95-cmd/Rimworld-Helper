@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Content round 11, the world part (docs/content-round-11-world.md, R11W-X1 to R11W-X4): four more moments between one of the
+    colony's grown people ({A_...}) and a visitor ({X_...}; {FACTION} their people), out on the colony's land, for the lands,
+    weather and skills the encounters reach least: meat kept in the heat (a hot day; cooking was taught by one encounter
+    before), tracks in the grass (grassland in spring and summer; shooting by one), stone that rings true (the hills, mountains,
+    caves, canyons and cliffs; mining by one), and dry tinder in the wet (the woods, the jungle and the marsh in the rain).
+    Each teaches what it shows; the tracks send the colonist out along the game trails to look. No mood: what they learn is the
+    point. Lines are tagged for a visitor of a low-tech or a high-tech people (theirLowtech, theirHightech). Plain words; no god
+    named.
+  -->
+
+  <!-- ===================== X1. Meat kept in the heat ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R11W_Enc_HeatMeat</defName>
+    <label>meat kept in the heat</label>
+    <weight>1</weight>
+    <cooldownDays>10</cooldownDays>
+    <moment>hot</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} saw {A_nameDef} fanning flies off the meat in the heat and showed {A_objective} how {X_possessive} people cut it in thin strips, salt it and hang it in the shade and the wind, so it keeps for days.</li>
+      <li>[theirLowtech] {X_nameDef} showed {A_nameDef} how {X_possessive} people smoke meat over a low fire of green wood on hot days, and how to tell by the colour when it will keep.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} that {X_possessive} people keep meat in cold rooms, and then showed {A_objective} the old way, salt and sun, for when the power fails.</li>
+      <li>{X_nameDef} showed {A_nameDef} how {X_possessive} people wrap meat in wet leaves and bury it in the cool ground for a day, and how to cook it after so it doesn't turn.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Cooking</skill><xp>250</xp></li>
+    </effects>
+  </ColonyCouncil.EncounterDef>
+
+  <!-- ===================== X2. Tracks in the grass ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R11W_Enc_GrassTracks</defName>
+    <label>tracks in the grass</label>
+    <weight>1</weight>
+    <cooldownDays>10</cooldownDays>
+    <lands><li>grassland</li></lands>
+    <seasons><li>Spring</li><li>Summer</li><li>PermanentSummer</li></seasons>
+    <moment>day,outside</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} pointed out to {A_nameDef} the trails the game makes through the long grass, and showed {A_objective} how to tell which way a herd passed and how long ago, and how close to get before a shot. {A_nameDef} walked out along the trails to look.</li>
+      <li>[theirLowtech] {X_nameDef} knelt in the grass with {A_nameDef} and showed {A_objective} bent stems and droppings, and how {X_possessive} people's hunters creep up downwind. {A_nameDef} went out along the game trails to try it.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} how {X_possessive} people's hunters read the grass before they trust their scopes, and pointed out a trail. {A_nameDef} walked out along it to look.</li>
+      <li>{X_nameDef} showed {A_nameDef} where grazers had lain down in the grass in the night, and how to judge the wind before stalking them. {A_nameDef} went out along the trails to look.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>out along the game trails</label><to>Walk</to><waitHours>2</waitHours><duration>0.75~1.25</duration></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Shooting</skill><xp>200</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Animals</skill><xp>100</xp></li>
+    </effects>
+  </ColonyCouncil.EncounterDef>
+
+  <!-- ===================== X3. Stone that rings true ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R11W_Enc_RingingStone</defName>
+    <label>stone that rings true</label>
+    <weight>1</weight>
+    <cooldownDays>12</cooldownDays>
+    <lands><li>hills</li><li>mountains</li><li>caves</li><li>canyon</li><li>cliffs</li></lands>
+    <moment>day</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} picked up a lump of the colony's stone, tapped it with a knife and listened, and showed {A_nameDef} how {X_possessive} people tell sound rock from rotten by the ring of it before they quarry.</li>
+      <li>[theirLowtech] {X_nameDef} showed {A_nameDef} how {X_possessive} people find the grain in a rock face and split it with wedges and water, so it breaks where they want.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} how {X_possessive} people's quarries read a rock face for cracks before they drill, and showed {A_objective} what to look for with the naked eye.</li>
+      <li>{X_nameDef} looked at the hills round the colony and showed {A_nameDef} where the good building stone shows at the surface, and where the rock is likely to crumble.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Mining</skill><xp>250</xp></li>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Construction</skill><xp>100</xp></li>
+    </effects>
+  </ColonyCouncil.EncounterDef>
+
+  <!-- ===================== X4. Dry tinder in the wet ===================== -->
+
+  <ColonyCouncil.EncounterDef>
+    <defName>Rimfolk_R11W_Enc_DryTinder</defName>
+    <label>dry tinder in the wet</label>
+    <weight>1</weight>
+    <cooldownDays>10</cooldownDays>
+    <lands><li>jungle</li><li>forest</li><li>boreal</li><li>swamp</li></lands>
+    <moment>rain</moment>
+    <stranger><kind>Visitor</kind><adult>true</adult></stranger>
+    <texts>
+      <li>{X_nameDef} of {FACTION} showed {A_nameDef} how {X_possessive} people find dry wood in the rain: split a dead branch still on the tree, and the heart of it burns even when the bark is soaked.</li>
+      <li>[theirLowtech] {X_nameDef} showed {A_nameDef} which tree's bark {X_possessive} people peel for tinder in the wet season, and how they carry it dry inside their clothes.</li>
+      <li>[theirHightech] {X_nameDef} told {A_nameDef} that {X_possessive} people's scouts carry fire-starters, and then showed {A_objective} how to find dry wood under the rain anyway, in case they run out.</li>
+      <li>{X_nameDef} showed {A_nameDef} how to tell from the outside which fallen branches are dry inside and which are rotten through, and which trees' resin catches in the rain.</li>
+    </texts>
+    <effects>
+      <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>A</target><skill>Plants</skill><xp>200</xp></li>
+    </effects>
+  </ColonyCouncil.EncounterDef>
+
+</Defs>
