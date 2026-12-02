@@ -1038,7 +1038,7 @@ most sense." So, in this order, three builds at a time:
   hooks into the game and the scheduler (RHP), the moods brought back to their balance targets (RMB), a review of the
   weather (RWE), a review of the calendar and the faith (RCF), content round 11's council
   questions and events, trade-offs rather than moods (R11C), and its camps, world events, missions and encounters
-  (R11W). Each is merged and released on its own.
+  (R11W); a review of the portraits in the game (RPT). Each is merged and released on its own.
 - **Done (2 December 2026, 0.372.0; round 10): a review of the calendar and the faith**, in a worktree, merged;
   `docs/review-calendar-faith.md`. The save: nine days, none kept twice; six "away since tick 1311" are the starting
   colonists not chosen (world pawns of the player's faction); Yun's near-death crisis, two mild burdens, three small
