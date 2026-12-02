@@ -52,7 +52,7 @@ namespace ColonyCouncil
 
         /// <summary>The colony's children at home (the game's own childhood), up and about.</summary>
         public static List<Pawn> Children(Map map) =>
-            map?.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && p.DevelopmentalStage.Child() && !p.Downed).ToList() ?? new List<Pawn>();
+            MapFacts.ResidentsOf(map).Where(p => p.DevelopmentalStage.Child() && !p.Downed).ToList();
 
         /// <summary>A people at peace with the colony that has a town and can send someone, the warmest first, not yet its ally.</summary>
         public static Faction PeacePeople(Map map) =>

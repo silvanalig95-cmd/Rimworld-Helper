@@ -304,8 +304,8 @@ namespace ColonyCouncil
         public static List<Pawn> ColonyAt(Map map)
         {
             var colony = ColonyState.For(map);
-            return map?.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.IsSlave && !p.DevelopmentalStage.Baby() && People.HasInnerLife(p)
-                                                                 && (colony == null || colony.Has(p))).ToList() ?? new List<Pawn>();
+            return MapFacts.ResidentsOf(map).Where(p => !p.IsSlave && !p.DevelopmentalStage.Baby() && People.HasInnerLife(p)
+                                                    && (colony == null || colony.Has(p))).ToList();
         }
 
         /// <summary>A partner, or kin by blood, marriage or adoption.</summary>

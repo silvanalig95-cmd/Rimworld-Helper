@@ -29,7 +29,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.IsSlave && !p.Dead).ToList();
+            var pawns = MapFacts.ResidentsOf(map).Where(p => !p.IsSlave && !p.Dead).ToList();
             if (pawns.Count < def.minColonists) return false;
             var parts = map.resourceCounter.AllCountedAmounts.Where(kv => kv.Value > 0 && kv.Key.isTechHediff).Select(kv => kv.Key).InRandomOrder().ToList();
             foreach (var part in parts)
@@ -206,7 +206,7 @@ namespace ColonyCouncil
             if (cooking == null || !CanHappenNow(map) || PlayWork.Kitchen(map) == null) return false;
             var sick = BadBatch.Sick(map);
             if (sick.Count < 2) return false;
-            var cooks = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.Downed && !p.DevelopmentalStage.Juvenile() && p.workSettings != null
+            var cooks = MapFacts.ResidentsOf(map).Where(p => !p.Downed && !p.DevelopmentalStage.Juvenile() && p.workSettings != null
                                                                      && !p.WorkTypeIsDisabled(cooking)).ToList();
             var a = cooks.Where(p => p.workSettings.GetPriority(cooking) > 0)
                 .OrderBy(p => p.workSettings.GetPriority(cooking)).ThenByDescending(p => p.skills?.GetSkill(SkillDefOf.Cooking)?.Level ?? 0).FirstOrDefault();
@@ -327,7 +327,7 @@ namespace ColonyCouncil
         }
 
         private static List<Pawn> Outside(Map map) =>
-            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.Downed && p.Awake() && !p.Position.Roofed(map) && p.CurJob != null && p.CurJob.workGiverDef != null).ToList();
+            MapFacts.ResidentsOf(map).Where(p => !p.Downed && p.Awake() && !p.Position.Roofed(map) && p.CurJob != null && p.CurJob.workGiverDef != null).ToList();
 
         protected override bool Extra(DilemmaContext ctx) => base.Extra(ctx) && Outside(ctx.map).Contains(ctx.a);
     }

@@ -38,7 +38,7 @@ namespace ColonyCouncil
             ctx = null;
             if (!CanHappenNow(map)) return false;
             var role = def.GetModExtension<FamilyRole>() ?? new FamilyRole();
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+            var pawns = MapFacts.ResidentsOf(map);
             if (pawns.Count < def.minColonists) return false;
             foreach (var a in pawns.Where(p => def.roleA.Allows(p, null)).InRandomOrder())
             {

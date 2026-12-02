@@ -7,9 +7,10 @@ the hour or of the day, per-frame window and overlay code, thought workers' stat
 alerts, conversation weights, job tick lambdas and Harmony patches on hot game methods), follows the calls into the
 mod's own code, and counts what runs inside loops: LINQ, def lookups by name, string building, translation, scans of
 every pawn, room and region queries, lister scans, new collections, effects made on the map (Quiet Wonders' and the
-game's) and reflection. Each entry point gets an estimated cost: how often it runs in an in-game hour times the
-weighted work of one run (a loop multiplies what is inside it by how many things it is likely to go over in a large
-colony). The numbers are estimates for ranking, not measurements.
+game's), reflection and the game's quest-lodger check. Each entry point gets an estimated cost: how often it runs in an
+in-game hour times the weighted work of one run (a loop multiplies what is inside it by how many things it is likely to
+go over in a large colony; a list of the mod's defs by how many its Defs folder holds). The numbers are estimates for
+ranking, not measurements.
 
     python3 Tools/perf_audit.py                         # writes docs/perf-audit.md (and its top numbers, .json)
     python3 Tools/perf_audit.py --top 40 --json out.json
@@ -58,6 +59,45 @@ DEFAULT_DOMAIN = (12, "list")
 # A line's tags and their alternatives, a word's parts: a handful (checked before the domains above).
 SMALL_DOMAIN = (r"(?i)^\s*(\w+\.)?(alts|era|tags|parts|words|args|pair|pieces|stages|sides|faces)\s*$", 3, "few")
 
+# The defs of each kind there are in the mod's Defs folder (added for the second review of 2 December 2026): a loop over
+# DefDatabase<DilemmaDef> goes over the council's questions (379 that day), a pass over the wishes over their 164, where
+# every list of the mod's own defs counted 60 before. A kind of the mod's own (a class of its source) counts what its Defs
+# hold; one of the game's counts the larger of that and its bucket above (the mod's 665 events beside the game's). Filled by main()
+# (count_defs, then known_def_counts) before the calls are weighed; empty, the buckets above stand as before.
+MOD_DEFS = {}
+DEF_RX = re.compile(r"^[ \t]{1,8}<(?:ColonyCouncil\.)?([A-Z]\w*Def)\b([^>]*)>", re.M)
+
+
+def count_defs(defs_dir):
+    """How many defs of each kind the Defs folder holds (by the XML element's name; abstract parents left out)."""
+    counts = defaultdict(int)
+    for dirpath, _, files in os.walk(defs_dir):
+        for f in files:
+            if not f.endswith(".xml"):
+                continue
+            try:
+                text = open(os.path.join(dirpath, f), encoding="utf-8-sig", errors="replace").read()
+            except OSError:
+                continue
+            for m in DEF_RX.finditer(text):
+                if re.search(r"Abstract\s*=\s*\"[Tt]rue\"", m.group(2)):
+                    continue
+                counts[m.group(1)] += 1
+    return dict(counts)
+
+
+def known_def_counts(counts, own_types):
+    """{kind: (how many a loop over them goes over, what)} for the loops over DefDatabase<kind>."""
+    out = {}
+    for kind, n in counts.items():
+        if kind in own_types:
+            out[kind] = (max(1, n), "Rimfolk's " + kind + "s")
+        else:
+            bucket = next((d for rx, d, _ in DOMAINS if re.search(rx, "DefDatabase<" + kind + ">")), DEFAULT_DOMAIN[0])
+            if n > bucket:
+                out[kind] = (n, kind + "s (Rimfolk's alone)")
+    return out
+
 # Costly things, weighted in rough units of work (a LINQ iterator with its delegate is about 1).
 # (category, weight, regex on the masked code). The regexes run on code with comments and string contents blanked.
 PATTERNS = [
@@ -88,8 +128,11 @@ PATTERNS = [
     ("reflection", 5.0, r"AccessTools\s*\.\s*(Method|DeclaredMethod|Field|Property|PropertyGetter|PropertySetter|TypeByName|Inner|Constructor)\s*\("),
     ("reflection", 2.0, r"GenTypes\s*\.\s*GetTypeInAnyAssembly\s*\(|\b\w*(Method|Getter|Setter|Info|Mi)\??\s*\.\s*Invoke\s*\(|\.\s*Invoke\s*\(\s*[\w\.]+\s*,\s*(null\s*\)|new\s+object\s*\[)"),
     ("reflection", 1.0, r"\b\w*(Field|Fi|Prop|Property)\??\s*\.\s*(GetValue|SetValue)\s*\("),
+    # The game's quest-lodger check, which looks through the quests under way for parts that name the pawn (added for the
+    # second review: the council's questions and the events asked it of every colonist for each of their kinds).
+    ("quest scan", 3.0, r"\.(IsQuestLodger|HasExtraHomeFaction|HasExtraMiniFaction|GetExtraHomeFaction|GetExtraMiniFaction)\s*\("),
 ]
-CATEGORIES = ["LINQ", "def by name", "def scan", "string", "Translate", "pawn scan", "room query", "lister scan", "reach or path", "new collection", "stat", "effect", "reflection"]
+CATEGORIES = ["LINQ", "def by name", "def scan", "string", "Translate", "pawn scan", "room query", "lister scan", "reach or path", "new collection", "stat", "effect", "reflection", "quest scan"]
 LOOP_STEP = 0.05  # a loop iteration's own bookkeeping
 LOOP_CAP = 2e4  # nested loops: no more than this many times round in one method, however deep
 FILTER_PASS = 0.2  # "if (...) continue;" at the top of a loop: the share of items that get past it
@@ -254,6 +297,12 @@ ROOTS = {
     "GetGizmos": (FRAMES_PER_HOUR, "every frame while selected", "frame"),
     "ExplanationPart": (10, "a stat's explanation, on hover", "stat"),
 }
+# A work giver's questions that its ShouldSkip guards, and the share of the searches that get past it (second review).
+WORK_ROOTS = ("HasJobOnThing", "JobOnThing", "HasJobOnCell", "GetPriority")
+WORK_SKIPPED = 0.1
+# Draws that ask every event of a category whether it can come: the storyteller's misc draw and Rimfolk's own timer, about
+# twice a day between them (second review).
+EVENT_DRAWS = 2 / 24
 # Job lambdas the game calls every tick while the job runs.
 JOB_TICK_RX = re.compile(r"(tickAction|tickIntervalAction)\s*=|\.(AddPreTickAction|AddFailCondition|AddEndCondition|FailOn\w*)\s*\(")
 
@@ -670,14 +719,25 @@ def dict_key(t):
     return m.group(1) if m else None
 
 
+def flat_calls(expr):
+    """Every call's arguments left out, however deep: `a.Where(d => f(d) && (x || y)).ToList()` -> `a.Where().ToList()`
+    (second review: the old way left a group that held an empty call as it was)."""
+    for _ in range(12):
+        nxt = re.sub(r"\([^()]*\)", "\u2039\u203a", expr)
+        if nxt == expr:
+            break
+        expr = nxt
+    return expr.replace("\u2039\u203a", "()")
+
+
 def domain_of(expr):
     # What a chain goes over is what its start goes over: the arguments of calls along it don't count.
-    flat = expr
-    for _ in range(4):
-        flat = re.sub(r"\([^()]*\)", "()", flat)
-    expr = flat
+    expr = flat_calls(expr)
     if re.search(SMALL_DOMAIN[0], expr):
         return SMALL_DOMAIN[1], SMALL_DOMAIN[2]
+    dm = re.search(r"DefDatabase<(\w+)>", expr)
+    if dm and dm.group(1) in MOD_DEFS:
+        return MOD_DEFS[dm.group(1)]
     for rx, n, what in DOMAINS:
         if re.search(rx, expr):
             return n, what
@@ -799,6 +859,9 @@ SELDOM = [
     # h.advice = Build(...);: built again when that old; Fresh.Holds(at, now, period): the same through the mod's helper.
     (r"\b(now|ticks?|TicksGame)\s*-\s*[\w\.]+\s*(<|<=|>|>=)\s*[\w\.]+|\bFresh\s*\.\s*Holds\s*\(", 1 / 30, "cached for a while"),
     (r"(?i)\bcache\w*|\w+cache\b|\w*cached\w*|\bdirty\b|\w+Dirty\b|\bstale\b|\bbuiltAt\b|\brebuild", 1 / 30, "cached"),
+    # Worked out once for the moment (the tick and the frame) and shared by every caller in it: the hundreds of the council's
+    # questions or of Rimfolk's events asked in one pass (Lean/MapFacts.cs, MapFactsMath.SameMoment; second review).
+    (r"\bSameMoment\s*\(", 1 / 100, "shared for the moment"),
 ]
 
 # Calls that start, end or announce something: a pass checks every time, and these follow now and then.
@@ -933,6 +996,8 @@ class Analyzer:
             if nm:
                 env[lm.group(1)] = clean_type(nm.group(1))
                 continue
+            # The operators of the expression itself, not those inside a call's lambda (`.Where(d => a == b)`: second review).
+            rhs = flat_calls(rhs)
             rhs = re.split(r"\s(\?\?|\?|&&|\|\||==|!=)\s", rhs)[0]
             t = self.chain_type(rhs, m, env)
             env[lm.group(1)] = t or FOREIGN
@@ -955,9 +1020,17 @@ class Analyzer:
 
     def chain_type(self, recv, m, env):
         """The type (full text) a receiver expression has, as far as it can be told; None when it can't."""
-        recv = re.sub(r"\s+", "", recv).replace("?.", ".").replace("!.", ".").rstrip(".").strip("()")
+        recv = re.sub(r"\s+", "", recv).replace("?.", ".").replace("!.", ".").rstrip(".")
+        # Brackets round the whole of it only ("(x as Foo)"); a chain ending in a call keeps it (`pool.InRandomOrder()`,
+        # whose last call was cut off before and the chain lost: second review).
+        while recv.startswith("(") and match_close(recv, 0, "(", ")") == len(recv) - 1:
+            recv = recv[1:-1]
+        recv = recv.lstrip("(")
         if not recv:
             return m.cls
+        # A call's arguments don't change what the chain is (a lambda's `=>` and `<=` read as the brackets of a generic
+        # before: second review).
+        recv = flat_calls(recv)
         parts = []
         depth = 0
         cur = ""
@@ -981,7 +1054,12 @@ class Analyzer:
                 return None
             name = nm.group(1)
             if k == 0:
-                if name == "this":
+                gm = re.match(r"DefDatabase<(\w+)>$", part)
+                if gm:
+                    # The game's list of a kind of def (added for the second review): its defs, and each one's worker, are
+                    # the mod's types, so `def.Worker.TryCast(...)` in a loop over them is followed into the workers.
+                    t = "DefDatabase<" + gm.group(1) + ">"
+                elif name == "this":
                     t = m.cls
                 elif name in env:
                     t = env[name]
@@ -996,6 +1074,15 @@ class Analyzer:
             else:
                 if t is None or t == FOREIGN:
                     return None
+                dm = re.match(r"DefDatabase<(\w+)>$", t)
+                if dm:
+                    if name in ("AllDefsListForReading", "AllDefs"):
+                        t = "IEnumerable<" + dm.group(1) + ">"
+                    elif call and name in ("GetNamed", "GetNamedSilentFail"):
+                        t = dm.group(1)
+                    else:
+                        return None
+                    continue
                 bt = base_type(t)
                 if bt in self.types:
                     if call:
@@ -1078,6 +1165,18 @@ class Analyzer:
         return []
 
     # ---- loops and gates inside one method ----
+    @staticmethod
+    def origin(code, b, e, expr):
+        """A loop over a local list made from a def list goes over those defs (added for the second review, 2 December
+        2026): `var pool = DefDatabase<DilemmaDef>.AllDefsListForReading.Where(...).ToList();` and then `foreach (var def in
+        pool.InRandomOrder()...)` asks every question, where the loop read as a list of 12 before. Any other expression is
+        handed back as it is."""
+        nm = re.match(r"\s*([A-Za-z_]\w*)\b(?!\s*[\(<])", expr or "")
+        if not nm:
+            return expr
+        am = re.search(r"\b(?:var|List<[\w\.]+>|IEnumerable<[\w\.]+>)\s+" + re.escape(nm.group(1)) + r"\s*=\s*([^;]+);", code[b:e])
+        return am.group(1) if am and "DefDatabase<" in am.group(1) else expr
+
     def regions(self, m):
         """Loop regions (start, end, factor, what) and guarded regions (start, end, factor, notes)."""
         u = self.units[m.file]
@@ -1097,7 +1196,7 @@ class Analyzer:
             body_end = statement_end(code, q + 1, e)
             if lm.group(1) == "foreach":
                 src = header.split(" in ", 1)[1] if " in " in header else header
-                n, what = domain_of(src)
+                n, what = domain_of(self.origin(code, b, e, src))
             elif lm.group(1) == "for":
                 parts = header.split(";")
                 cond = parts[1] if len(parts) > 1 else header
@@ -1122,7 +1221,7 @@ class Analyzer:
             if "=>" not in inner and not re.match(r"\s*\w+\s*\)?$", inner):
                 continue
             recv = receiver_before(code, lm.start())
-            n, what = domain_of(recv)
+            n, what = domain_of(self.origin(code, b, e, recv))
             loops.append((p, q, n, what + " (lambda)", lm.start()))
         gates = []
         # Lambdas: deferred ones (run on a click or a hover) and the UI cache's makers (run once a second or so).
@@ -1687,6 +1786,16 @@ def collect_rows(an, units, methods):
         if m.name in ("Tick", "TickRare") and not any(re.match(r"ScenPart|ThingComp$|Building|Thing$|ThingWithComps$|Comp", b) for b in an.base_chain(m.cls)):
             continue
         freq, what, kind = spec
+        # A work giver that says when to skip it is looked at only while it has work (added for the second review, 2 December
+        # 2026): the game asks ShouldSkip first and leaves the rest when it answers yes (a quest's carvers, cooks and smiths
+        # while their quest asks for them).
+        if m.name in WORK_ROOTS and an.methods_in(m.cls, "ShouldSkip", False):
+            freq, what = freq * WORK_SKIPPED, what + ", while its ShouldSkip lets it"
+        # The base of the mod's events is asked once for every one of its events each time the storyteller draws from their
+        # category (added for the second review, 2 December 2026; before, twice an hour in all).
+        if m.name == "CanFireNowSub" and len(an.subtypes(m.cls)) >= 20:
+            n = MOD_DEFS.get("IncidentDef", (100, ""))[0]
+            freq, what = EVENT_DRAWS * n, f"each draw of the storyteller or Rimfolk's own timer, for each of {n} events"
         if kind == "tick":
             # Split a tick method into the passes it gates.
             total, cats, sites, calls = an.local(m)
@@ -1797,6 +1906,8 @@ def cat_summary(cats, top=4):
 KEPT_START = "<!-- kept: written by hand, kept as it is by each run -->"
 KEPT_END = "<!-- /kept -->"
 KEPT_ROWS = 80
+# The longest single runs shown and kept (second review).
+BURSTS = 15
 
 
 def main():
@@ -1826,6 +1937,9 @@ def main():
     types, methods = {}, []
     for u in units:
         parse_unit(u, types, methods)
+    # The defs there are of each kind, from the Defs folder beside the source (Source/ColonyCouncil's mod root).
+    MOD_DEFS.clear()
+    MOD_DEFS.update(known_def_counts(count_defs(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(args.src))), "Defs")), set(types)))
     an = Analyzer(units, types, methods)
     an.build_graph()
     rows = collect_rows(an, units, methods) + job_tick_rows(an, units, methods)
@@ -1898,8 +2012,10 @@ def main():
     L.append("**Assumptions.** A large colony: %d colonists, 120 pawns on the map, a few thousand things; speed 3 at 60 frames a" % COLONISTS)
     L.append("second (an in-game hour is about %d frames; GUI code runs at least twice a frame). Vanilla asks situational moods" % FRAMES_PER_HOUR)
     L.append("every 100 ticks per colonist, checks alerts every 24 frames and works out moods every 150 ticks. A loop multiplies")
-    L.append("what is in it by what it goes over (colonists %d, all pawns 120, things 400, cells 200, rooms 60, Rimfolk's defs 60," % COLONISTS)
-    L.append("the game's big def lists 500 to 3,000, other lists 12). A pass gated by the tick of the hour runs once an hour, by")
+    L.append("what is in it by what it goes over (colonists %d, all pawns 120, things 400, cells 200, rooms 60, a list of Rimfolk's" % COLONISTS)
+    biggest = sorted(((n, k) for k, (n, _) in MOD_DEFS.items() if k.startswith(("Dilemma", "Wish", "Arc", "Incident", "Dream", "Encounter"))), reverse=True)
+    L.append("defs as many as its Defs folder holds of the kind (" + ", ".join(f"{k} {n:,}" for n, k in biggest[:6]) + "), the game's big def")
+    L.append("lists 500 to 3,000, other lists 12). A pass gated by the tick of the hour runs once an hour, by")
     L.append("the first hour of the day once a day, by `Rand.Chance(p)` p of the time. Weights (rough units, a LINQ iterator with its")
     L.append("delegate is 1): " + "; ".join(f"{c}" for c in CATEGORIES) + " — see `PATTERNS` in the script.")
     L.append("")
@@ -1916,6 +2032,26 @@ def main():
     for k, v in sorted(by_kind.items(), key=lambda kv: -kv[1]):
         L.append(f"| {k} | {fmt_cost(v)} | {100 * v / (total_cost or 1):.0f}% |" + (f" {fmt_cost(before['kinds'].get(k, 0))} |" if before else ""))
     L.append("")
+    # The passes that do the most on the one tick they run (added for the second review, 2 December 2026): the game waits for
+    # all of it on that tick, so a large one is a stutter even when the hour's total is small.
+    bursts = sorted((x for x in out_rows if x["kind"] in ("tick", "event")), key=lambda x: -x["work"])[:BURSTS]
+    if bursts:
+        L.append(f"## The longest single runs (top {BURSTS})")
+        L.append("")
+        L.append("The passes on the game's clock (and the events' checks) by the work of one run: everything in a run happens on one")
+        L.append("tick, so a large one is felt as a stutter however seldom it comes. Most of each figure is what the audit cannot tell")
+        L.append("is rare inside the pass (something found, a letter sent), so these are where to look first with a profiler.")
+        L.append("")
+        bw = {b["name"]: b for b in before.get("bursts", [])} if before else {}
+        L.append("| # | Pass | Where | Runs an hour | Work a run |" + (" Before |" if before else ""))
+        L.append("|---|---|---|---|---|" + ("---|" if before else ""))
+        for i, x in enumerate(bursts, 1):
+            line = f"| {i} | {x['name']} | `{x['where']}` | {fmt_freq(x['freq'])} | {fmt_cost(x['work'])} |"
+            if before:
+                b = bw.get(x["name"]) or bmap.get(x["name"])
+                line += f" {fmt_cost(b['work']) if b and 'work' in b else '–'} |"
+            L.append(line)
+        L.append("")
     L.append(f"## Entry points, by estimated cost (top {args.top})")
     L.append("")
     L.append("Runs an hour × work a run = units an hour. \"Work\" lists the biggest kinds of work inside (inclusive of what it calls).")
@@ -1997,14 +2133,16 @@ def main():
     kept = dict(label="the last run (" + os.path.relpath(args.out, ROOT).replace(os.sep, "/") + ", its numbers kept beside it)", total=total_cost,
                 kinds=dict(by_kind), rows=[dict(name=x["name"], where=x["where"], freq=x["freq"], work=round(x["work"], 2), cost=round(x["cost"]),
                                                  cats={c: round(v, 2) for c, v in x["cats"].items() if v >= 0.01}) for x in out_rows[:KEPT_ROWS]],
-                methods=[dict(method=f"{m.cls}.{m.name}", where=f"{m.file}:{m.line}", cost=c) for m, c, _ in hot[:KEPT_ROWS]])
+                methods=[dict(method=f"{m.cls}.{m.name}", where=f"{m.file}:{m.line}", cost=c) for m, c, _ in hot[:KEPT_ROWS]],
+                bursts=[dict(name=x["name"], where=x["where"], freq=x["freq"], work=round(x["work"], 2)) for x in bursts])
     with open(args.kept, "w", encoding="utf-8") as f:
         json.dump(kept, f, indent=0)
         f.write("\n")
     if args.json:
         data = dict(total=total_cost, kinds=dict(by_kind),
                     rows=[dict(name=x["name"], where=x["where"], freq=x["freq"], work=x["work"], cost=x["cost"], cats=x["cats"]) for x in out_rows],
-                    methods=[dict(method=f"{m.cls}.{m.name}", where=f"{m.file}:{m.line}", cost=c) for m, c, _ in hot])
+                    methods=[dict(method=f"{m.cls}.{m.name}", where=f"{m.file}:{m.line}", cost=c) for m, c, _ in hot],
+                    bursts=[dict(name=x["name"], where=x["where"], freq=x["freq"], work=x["work"]) for x in bursts])
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=1)
     if not args.quiet:

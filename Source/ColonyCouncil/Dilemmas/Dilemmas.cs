@@ -233,7 +233,7 @@ namespace ColonyCouncil
             if (office != null && !Interplay.Holds(p, office.defName)) return false;
             if (tie != TieKind.None && (a == null || !ColonyCouncilMod.Settings.socialWeb || (CouncilGameComponent.Instance?.social.Strength(p, a, tie) ?? 0f) < minTie)) return false;
             if (notTie != TieKind.None && a != null && (CouncilGameComponent.Instance?.social.Strength(p, a, notTie) ?? 0f) >= 20f) return false;
-            if (p == null || p == a || !p.Spawned || p.Downed || p.InMentalState || p.IsQuestLodger()) return false;
+            if (p == null || p == a || !p.Spawned || p.Downed || p.InMentalState || MapFacts.QuestLodger(p)) return false;
             var traits = p.story?.traits;
             if (child) { if (!p.DevelopmentalStage.Child()) return false; }
             else if (adult && p.DevelopmentalStage.Juvenile()) return false;
@@ -413,7 +413,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+            var pawns = MapFacts.ResidentsOf(map);
             if (pawns.Count < def.minColonists) return false;
             var aOptions = pawns.Where(p => def.roleA.Allows(p, null)).ToList();
             if (def.roleA.bestAt != null) aOptions = aOptions.OrderByDescending(p => p.skills?.GetSkill(def.roleA.bestAt)?.Level ?? 0).Take(1).ToList();

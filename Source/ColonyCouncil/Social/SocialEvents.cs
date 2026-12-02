@@ -162,7 +162,7 @@ namespace ColonyCouncil
         }
 
         private static List<Pawn> Available(Map map) =>
-            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.DevelopmentalStage.Baby() && !p.Downed && !p.InMentalState && !p.Drafted).ToList();
+            MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Baby() && !p.Downed && !p.InMentalState && !p.Drafted).ToList();
 
         /// <summary>One social event now; <paramref name="near"/>: only between two who are near each other (see SocialLog.Near).</summary>
         public static bool TryOne(CouncilGameComponent comp, Map map, List<Pawn> pawns, bool near = false)

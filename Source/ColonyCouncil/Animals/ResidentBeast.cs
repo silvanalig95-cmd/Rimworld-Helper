@@ -418,7 +418,7 @@ namespace ColonyCouncil
             ctx = null;
             var rb = Beast(map);
             if (rb == null || !rb.Here || rb.animal.Map != map || !CanHappenNow(map)) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && People.HasInnerLife(p) && !p.DevelopmentalStage.Juvenile()).ToList();
+            var pawns = MapFacts.ResidentsOf(map).Where(p => People.HasInnerLife(p) && !p.DevelopmentalStage.Juvenile()).ToList();
             if (pawns.Count < def.minColonists) return false;
             var n = rb.namer;
             var a = n != null && !n.Dead && n.Spawned && n.Map == map && n.IsColonist && !n.DevelopmentalStage.Juvenile() ? n : VarietyUtil.Best(map, SkillDefOf.Animals);

@@ -19,7 +19,7 @@ namespace ColonyCouncil
         {
             grown = outside = 0;
             if (map == null) return;
-            var people = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.DevelopmentalStage.Juvenile() && People.HasInnerLife(p)).ToList();
+            var people = MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Juvenile() && People.HasInnerLife(p)).ToList();
             var social = CouncilGameComponent.Instance?.social;
             foreach (var p in people)
             {

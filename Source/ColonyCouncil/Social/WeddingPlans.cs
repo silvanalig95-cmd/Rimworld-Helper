@@ -147,7 +147,7 @@ namespace ColonyCouncil
             if (comp == null || !CanHappenNow(map)) return false;
             if (map.lordManager.lords.Any(l => l.LordJob is LordJob_Joinable_MarriageCeremony)) return false;
             int now = Find.TickManager.TicksGame;
-            foreach (var a in map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && p.DevelopmentalStage.Adult() && p.relations != null).InRandomOrder())
+            foreach (var a in MapFacts.ResidentsOf(map).Where(p => p.DevelopmentalStage.Adult() && p.relations != null).InRandomOrder())
             {
                 foreach (var r in a.relations.DirectRelations.Where(r => r.def == PawnRelationDefOf.Fiance).ToList())
                 {

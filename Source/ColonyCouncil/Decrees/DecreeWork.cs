@@ -201,7 +201,7 @@ namespace ColonyCouncil
         private static bool OrWhenNow(DecreeDef d, Map map)
         {
             if (d.orWhen.NullOrEmpty() || map == null) return false;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+            var pawns = MapFacts.ResidentsOf(map);
             return d.orWhen.Any(m => m != DecreeMoment.Situation && DecreeTracker.MomentNow(m, map, pawns, d));
         }
 

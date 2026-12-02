@@ -464,7 +464,7 @@ namespace ColonyCouncil
             needs[def] = n;
             var map = HomeMap;
             if (map == null) return n;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && People.HasInnerLife(p)).ToList();
+            var pawns = MapFacts.ResidentsOf(map).Where(p => People.HasInnerLife(p)).ToList();
             if (pawns.Count == 0) return n;
             int strength = 0;
             foreach (var m in MomentsOf(def))
@@ -884,7 +884,7 @@ namespace ColonyCouncil
             // The colony's own people at its own home ask.
             var map = HomeMap;
             if (map == null) return;
-            var pawns = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && CouncilGameComponent.CanVoiceWishes(p)).ToList();
+            var pawns = MapFacts.ResidentsOf(map).Where(p => CouncilGameComponent.CanVoiceWishes(p)).ToList();
             if (pawns.Count == 0) return;
             // A decree half the colony resents: someone who hates it asks for it to be lifted.
             foreach (var a in active.InRandomOrder())

@@ -609,7 +609,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
-            var people = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && p.RaceProps.Humanlike && !p.DevelopmentalStage.Baby()).ToList();
+            var people = MapFacts.ResidentsOf(map).Where(p => p.RaceProps.Humanlike && !p.DevelopmentalStage.Baby()).ToList();
             if (people.Count < def.minColonists) return false;
             foreach (var a in people.Where(p => def.roleA.Allows(p, null) && R8GCouncil.LosingTo(p) != null).InRandomOrder())
             {
@@ -818,7 +818,7 @@ namespace ColonyCouncil
             if (light == null) return false;
             var season = GenLocalDate.Season(map);
             bool longNights = season == Season.Winter || season == Season.PermanentWinter || season == Season.Fall;
-            var people = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && p.RaceProps.Humanlike && !p.Downed && !p.InMentalState).ToList();
+            var people = MapFacts.ResidentsOf(map).Where(p => p.RaceProps.Humanlike && !p.Downed && !p.InMentalState).ToList();
             if (people.Count < def.minColonists) return false;
             foreach (var a in people.Where(p => p.DevelopmentalStage == DevelopmentalStage.Child).InRandomOrder())
             {

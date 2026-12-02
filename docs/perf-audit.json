@@ -1,38 +1,39 @@
 {
 "label": "the last run (docs/perf-audit.md, its numbers kept beside it)",
-"total": 1699346250.3887963,
+"total": 1746884114.8043325,
 "kinds": {
-"frame": 717060228.0670077,
-"patch": 665635969.2056115,
-"tick": 296054909.7296421,
-"job": 19702770.858470388,
-"mood": 274835.59230469324,
-"stat": 171709.65472238095,
-"alert": 134143.96292780587,
-"job tick": 298250.0,
-"event": 10973.469392133971,
-"talk": 2459.8487165318043
+"frame": 739080405.5642301,
+"patch": 663786318.2400688,
+"tick": 320511913.9791781,
+"job": 22248740.04733977,
+"event": 346769.9340733897,
+"mood": 291142.55175889324,
+"stat": 171727.71772238094,
+"alert": 134671.7382609725,
+"job tick": 309500.0,
+"talk": 2925.031699000279
 },
 "rows": [
 {
 "name": "FramedWindow.DoWindowContents",
 "where": "Source/ColonyCouncil/UI/WindowFrame.cs:569",
 "freq": 1666,
-"work": 164689.2,
-"cost": 274372203,
+"work": 165163.55,
+"cost": 275162480,
 "cats": {
-"string": 2714.72,
-"Translate": 1243.23,
-"LINQ": 609.36,
-"def by name": 2.66,
+"string": 2713.56,
+"Translate": 1232.51,
+"LINQ": 612.76,
+"def by name": 2.58,
 "effect": 5.76,
-"new collection": 2404.85,
-"room query": 26.27,
-"lister scan": 143.21,
-"def scan": 0.82,
-"reach or path": 149.51,
-"pawn scan": 1.36,
-"stat": 8.84,
+"new collection": 2405.58,
+"room query": 100.33,
+"lister scan": 147.74,
+"def scan": 0.66,
+"reach or path": 163.89,
+"pawn scan": 1.41,
+"quest scan": 385.12,
+"stat": 8.8,
 "reflection": 1.26
 }
 },
@@ -40,8 +41,8 @@
 "name": "Window_DefensePlanner.DoWindowContents",
 "where": "Source/ColonyCouncil/Defense/Window_DefensePlanner.cs:90",
 "freq": 1666,
-"work": 154589.76,
-"cost": 257546536,
+"work": 154589.73,
+"cost": 257546486,
 "cats": {
 "LINQ": 115.87,
 "string": 168.67,
@@ -54,12 +55,12 @@
 "name": "Patch_DeepStorageContentsRating.Postfix",
 "where": "Source/ColonyCouncil/Weapons/StorageContentsRatings.cs:63",
 "freq": 24990,
-"work": 4677.41,
-"cost": 116888582,
+"work": 4678.26,
+"cost": 116909773,
 "cats": {
 "LINQ": 48.05,
 "Translate": 6.7,
-"string": 272.12,
+"string": 272.88,
 "new collection": 673.96,
 "room query": 5.32,
 "def by name": 0.04
@@ -69,20 +70,21 @@
 "name": "RimfolkTabWindow.DoWindowContents",
 "where": "Source/ColonyCouncil/UI/WindowTabs.cs:380",
 "freq": 1666,
-"work": 68418.79,
-"cost": 113985712,
+"work": 67406.59,
+"cost": 112299382,
 "cats": {
-"Translate": 367.34,
-"new collection": 216.26,
-"string": 10674.88,
+"Translate": 351.18,
+"new collection": 214.43,
+"string": 10665.55,
 "effect": 20.06,
-"def by name": 0.93,
-"LINQ": 2426.87,
-"pawn scan": 1.02,
-"room query": 34.54,
+"def by name": 0.84,
+"LINQ": 2426.04,
+"pawn scan": 1.01,
+"quest scan": 5.39,
+"room query": 31.58,
 "stat": 0.04,
-"lister scan": 9.12,
-"reach or path": 28.31
+"lister scan": 6.21,
+"reach or path": 23.49
 }
 },
 {
@@ -164,81 +166,104 @@
 }
 },
 {
-"name": "PlayOutTracker.GameComponentTick \u2192 PlayOutTracker.Step",
-"where": "Source/ColonyCouncil/PlayOut/PlayOutTracker.cs:184",
-"freq": 10.0,
-"work": 5459292.07,
-"cost": 54592921,
-"cats": {
-"Translate": 39582.6,
-"string": 2227.73,
-"LINQ": 37641.7,
-"new collection": 3222.29,
-"room query": 187337.63,
-"pawn scan": 199.91,
-"def scan": 7.06,
-"effect": 0.54,
-"reflection": 0.68,
-"def by name": 222.78,
-"stat": 5.82,
-"lister scan": 8247.79,
-"reach or path": 4852868.84
-}
-},
-{
 "name": "RegionBook.GameComponentTick \u2192 RegionBook.Hourly",
 "where": "Source/ColonyCouncil/World/Region/RegionBook.cs:181",
 "freq": 1.0,
-"work": 44426201.61,
-"cost": 44426202,
+"work": 46956572.67,
+"cost": 46956573,
 "cats": {
-"LINQ": 3697163.41,
-"string": 200156.59,
-"new collection": 825371.98,
-"Translate": 380560.19,
-"room query": 78382.27,
-"pawn scan": 101150.76,
-"def scan": 316.41,
-"def by name": 13698.11,
-"lister scan": 24211.18,
-"reflection": 35122.96,
-"effect": 61586.17,
-"reach or path": 22237878.45,
-"stat": 13139.69
+"LINQ": 3822554.77,
+"string": 188226.32,
+"new collection": 849035.48,
+"Translate": 379617.01,
+"room query": 89727.4,
+"pawn scan": 103552.81,
+"def scan": 747.17,
+"quest scan": 927165.89,
+"def by name": 17282.04,
+"reflection": 25128.96,
+"stat": 13620.22,
+"lister scan": 35409.05,
+"reach or path": 22240143.03,
+"effect": 61588.33
 }
 },
 {
 "name": "CampTracker.GameComponentTick \u2192 CampRaids.Watch",
 "where": "Source/ColonyCouncil/Camps/CampRaid.cs:642",
 "freq": 10.0,
-"work": 4211785.15,
-"cost": 42117852,
+"work": 3863803.96,
+"cost": 38638040,
 "cats": {
-"LINQ": 434736.05,
-"new collection": 27250.13,
+"LINQ": 434736.04,
+"new collection": 29303.74,
 "pawn scan": 87.51,
 "lister scan": 1254.34,
 "reach or path": 919092.15,
-"string": 89032.41,
+"string": 89033.22,
 "room query": 26740.67,
 "Translate": 143938.29,
 "def by name": 20561.25,
 "stat": 102.65,
 "reflection": 1.57,
+"quest scan": 48981.87,
 "effect": 5.97,
 "def scan": 10.42
+}
+},
+{
+"name": "GodPresenceComponent.GameComponentUpdate",
+"where": "Source/ColonyCouncil/Gods/Presence/GodPresence.cs:354",
+"freq": 833,
+"work": 40693.98,
+"cost": 33898087,
+"cats": {
+"LINQ": 5168.67,
+"new collection": 533.45,
+"def by name": 242.24,
+"string": 791.92,
+"effect": 3444.44,
+"reflection": 2.98,
+"pawn scan": 46.84,
+"Translate": 579.6,
+"room query": 288.0,
+"stat": 86.4,
+"reach or path": 152.73,
+"lister scan": 137.45
+}
+},
+{
+"name": "JourneyBook.GameComponentTick \u2192 JourneyRun.Rare",
+"where": "Source/ColonyCouncil/Journeys/JourneyRun.cs:63",
+"freq": 10.0,
+"work": 3283475.62,
+"cost": 32834756,
+"cats": {
+"LINQ": 56578.06,
+"string": 19117.78,
+"Translate": 7507.8,
+"new collection": 2765.17,
+"room query": 943.73,
+"stat": 427.16,
+"reach or path": 2986847.96,
+"lister scan": 285.63,
+"def by name": 407.67,
+"reflection": 4148.41,
+"pawn scan": 151.35,
+"quest scan": 2160.03,
+"effect": 12442.07
 }
 },
 {
 "name": "Patch_WeaponGearRow.Postfix",
 "where": "Source/ColonyCouncil/Weapons/WeaponGearTab.cs:113",
 "freq": 24990,
-"work": 1203.9,
-"cost": 30085570,
+"work": 1204.75,
+"cost": 30106762,
 "cats": {
 "LINQ": 41.97,
 "Translate": 3.18,
-"string": 124.96,
+"string": 125.73,
 "new collection": 2.17,
 "room query": 0.25
 }
@@ -247,16 +272,17 @@
 "name": "ITab_Pawn_Mood.FillTab",
 "where": "Source/ColonyCouncil/Moods/ITab_Pawn_Mood.cs:76",
 "freq": 1666,
-"work": 17243.14,
-"cost": 28727069,
+"work": 18070.73,
+"cost": 30105831,
 "cats": {
-"LINQ": 7661.87,
-"string": 305.38,
+"LINQ": 7721.39,
+"string": 900.58,
 "Translate": 1332.34,
 "new collection": 153.79,
 "def scan": 0.11,
 "pawn scan": 2.28,
 "lister scan": 0.22,
+"quest scan": 51.83,
 "def by name": 0.28,
 "reflection": 0.84,
 "room query": 0.7,
@@ -268,18 +294,19 @@
 "name": "PeoplesMagicBook.GameComponentTick \u2192 PeoplesMagicWatch.Pass",
 "where": "Source/ColonyCouncil/Peoples/Magic/PeoplesMagicWatch.cs:150",
 "freq": 10.0,
-"work": 2870062.95,
-"cost": 28700629,
+"work": 3002063.87,
+"cost": 30020639,
 "cats": {
-"LINQ": 50335.91,
-"new collection": 1082.95,
-"string": 12022.54,
+"LINQ": 54751.81,
+"new collection": 2509.14,
+"string": 12137.06,
 "Translate": 1080.44,
 "room query": 7920.58,
 "def by name": 360.5,
 "pawn scan": 1296.42,
 "stat": 432.17,
 "reflection": 13987.54,
+"quest scan": 0.04,
 "reach or path": 2592000.0,
 "lister scan": 540.0
 }
@@ -315,37 +342,16 @@
 }
 },
 {
-"name": "JourneyBook.GameComponentTick \u2192 JourneyRun.Rare",
-"where": "Source/ColonyCouncil/Journeys/JourneyRun.cs:63",
-"freq": 10.0,
-"work": 2162524.87,
-"cost": 21625249,
-"cats": {
-"LINQ": 39404.75,
-"string": 16378.09,
-"Translate": 4980.6,
-"new collection": 1576.18,
-"room query": 631.56,
-"stat": 333.56,
-"reach or path": 2019932.6,
-"lister scan": 250.83,
-"def by name": 156.79,
-"reflection": 0.89,
-"pawn scan": 100.9,
-"effect": 0.31
-}
-},
-{
 "name": "Patch_WeaponNiceInventoryRow.Postfix",
 "where": "Source/ColonyCouncil/Weapons/WeaponGearTab.cs:156",
 "freq": 16660,
-"work": 1204.24,
-"cost": 20062600,
+"work": 1205.09,
+"cost": 20076728,
 "cats": {
 "reflection": 0.33,
 "LINQ": 41.97,
 "Translate": 3.18,
-"string": 124.96,
+"string": 125.73,
 "new collection": 2.17,
 "room query": 0.25
 }
@@ -354,13 +360,13 @@
 "name": "Patch_WeaponNiceInventoryCell.Postfix",
 "where": "Source/ColonyCouncil/Weapons/WeaponGearTab.cs:195",
 "freq": 16660,
-"work": 1204.24,
-"cost": 20062600,
+"work": 1205.09,
+"cost": 20076728,
 "cats": {
 "reflection": 0.33,
 "LINQ": 41.97,
 "Translate": 3.18,
-"string": 124.96,
+"string": 125.73,
 "new collection": 2.17,
 "room query": 0.25
 }
@@ -369,17 +375,18 @@
 "name": "OwnHappeningsBook.GameComponentTick \u2192 OwnHappenings.Step",
 "where": "Source/ColonyCouncil/Gods/OnMap/OwnHappenings.cs:482",
 "freq": 125.0,
-"work": 143945.07,
-"cost": 17993134,
+"work": 156429.03,
+"cost": 19553629,
 "cats": {
-"string": 772.92,
-"LINQ": 2503.14,
-"new collection": 253.25,
+"string": 751.61,
+"LINQ": 2699.68,
+"new collection": 390.18,
 "Translate": 715.11,
 "pawn scan": 55.73,
 "def by name": 84.0,
 "stat": 84.71,
 "room query": 228.91,
+"quest scan": 439.99,
 "lister scan": 51.75,
 "reflection": 23.68,
 "reach or path": 127574.47,
@@ -390,8 +397,8 @@
 "name": "Patch_HudPaint.Postfix",
 "where": "Source/ColonyCouncil/Hud/HudPaint.cs:89",
 "freq": 1666,
-"work": 10426.44,
-"cost": 17370448,
+"work": 10425.98,
+"cost": 17369681,
 "cats": {
 "string": 5946.42,
 "Translate": 1483.4,
@@ -408,94 +415,143 @@
 "name": "JobGiver_CampLife.TryGiveJob",
 "where": "Source/ColonyCouncil/Camps/CampWork.cs:45",
 "freq": 120,
-"work": 131880.63,
-"cost": 15825676,
+"work": 131894.57,
+"cost": 15827348,
 "cats": {
 "reach or path": 96200.33,
 "string": 0.99,
 "Translate": 1.8,
 "LINQ": 10093.33,
-"new collection": 0.02,
+"new collection": 0.03,
 "room query": 0.01,
-"lister scan": 6.0
+"lister scan": 12.3,
+"quest scan": 0.08
+}
+},
+{
+"name": "PlayOutTracker.GameComponentTick \u2192 PlayOutTracker.Step",
+"where": "Source/ColonyCouncil/PlayOut/PlayOutTracker.cs:184",
+"freq": 10.0,
+"work": 1557475.82,
+"cost": 15574758,
+"cats": {
+"Translate": 39589.76,
+"string": 2230.23,
+"LINQ": 36662.92,
+"new collection": 3245.59,
+"room query": 187337.2,
+"quest scan": 573.3,
+"def by name": 222.82,
+"reflection": 0.65,
+"pawn scan": 199.92,
+"stat": 5.85,
+"def scan": 7.06,
+"effect": 0.46,
+"lister scan": 8278.95,
+"reach or path": 960001.19
 }
 },
 {
 "name": "ITab_Pawn_Story.FillTab",
 "where": "Source/ColonyCouncil/UI/ITab_Pawn_Story.cs:51",
 "freq": 1666,
-"work": 7850.76,
-"cost": 13079374,
+"work": 7347.58,
+"cost": 12241060,
 "cats": {
-"string": 1154.01,
-"new collection": 32.45,
-"Translate": 147.32,
-"LINQ": 266.84,
-"def by name": 0.45,
-"room query": 5.08,
+"string": 1149.34,
+"new collection": 31.54,
+"Translate": 139.24,
+"LINQ": 266.42,
+"def by name": 0.41,
+"room query": 3.6,
 "pawn scan": 0.43,
+"quest scan": 2.35,
 "stat": 0.02,
-"lister scan": 4.56,
-"reach or path": 14.12,
+"lister scan": 3.1,
+"reach or path": 11.71,
 "effect": 2.5
 }
 },
 {
-"name": "GodPresenceComponent.GameComponentUpdate",
-"where": "Source/ColonyCouncil/Gods/Presence/GodPresence.cs:354",
-"freq": 833,
-"work": 14304.92,
-"cost": 11916001,
+"name": "AilmentTracker.GameComponentTick \u2192 AilmentTracker.Slice",
+"where": "Source/ColonyCouncil/Ailments/AilmentTracker.cs:207",
+"freq": 10.0,
+"work": 1220259.4,
+"cost": 12202594,
 "cats": {
-"LINQ": 4285.85,
-"new collection": 248.33,
-"def by name": 242.24,
-"string": 769.03,
-"effect": 3444.44,
-"reflection": 2.98,
-"pawn scan": 46.84,
-"Translate": 579.6,
-"room query": 288.0,
-"stat": 86.4,
-"reach or path": 152.73,
-"lister scan": 137.45
+"string": 32240.38,
+"pawn scan": 1669.32,
+"LINQ": 58677.46,
+"new collection": 17864.15,
+"Translate": 41746.36,
+"room query": 8097.57,
+"quest scan": 2145.94,
+"def by name": 2594.78,
+"stat": 4188.38,
+"reflection": 11.47,
+"effect": 2.1
+}
+},
+{
+"name": "CalendarTracker.GameComponentTick \u2192 ColonyCalendar.Hourly",
+"where": "Source/ColonyCouncil/Calendar/ColonyCalendar.cs:254",
+"freq": 1.0,
+"work": 10609368.22,
+"cost": 10609368,
+"cats": {
+"string": 36227.52,
+"LINQ": 2553739.31,
+"Translate": 17537.35,
+"new collection": 180134.91,
+"def scan": 5169.72,
+"room query": 142281.12,
+"def by name": 45182.35,
+"pawn scan": 28822.21,
+"stat": 7663.02,
+"reflection": 197.04,
+"quest scan": 705076.14,
+"lister scan": 136760.36,
+"reach or path": 3340616.7,
+"effect": 128.53
 }
 },
 {
 "name": "StoriesComponent.GameComponentTick \u2192 Missions.Tick",
 "where": "Source/ColonyCouncil/Missions/Missions.cs:525",
 "freq": 10.0,
-"work": 1053807.21,
-"cost": 10538072,
+"work": 1054632.04,
+"cost": 10546320,
 "cats": {
-"LINQ": 22067.1,
-"string": 9847.45,
-"lister scan": 2975.44,
-"room query": 1590.33,
-"new collection": 2772.74,
-"Translate": 15236.84,
-"pawn scan": 103.53,
-"def by name": 307.86,
-"reflection": 1.26,
-"reach or path": 524251.96,
-"stat": 10106.05,
-"effect": 3.16
+"LINQ": 22713.7,
+"string": 11099.2,
+"new collection": 3025.93,
+"lister scan": 2905.57,
+"room query": 1556.03,
+"Translate": 17153.06,
+"quest scan": 4891.76,
+"pawn scan": 102.09,
+"def by name": 300.01,
+"reflection": 1.3,
+"reach or path": 511903.28,
+"stat": 9870.7,
+"effect": 2.9
 }
 },
 {
 "name": "CampTimer.GameComponentTick \u2192 CampTimer.HourAt",
 "where": "Source/ColonyCouncil/Camps/CampTimer.cs:62",
 "freq": 1.0,
-"work": 10412708.2,
-"cost": 10412708,
+"work": 10409484.14,
+"cost": 10409484,
 "cats": {
-"LINQ": 757610.71,
-"def by name": 16889.44,
-"string": 509.24,
-"new collection": 2584509.59,
+"LINQ": 756527.56,
+"def by name": 16885.01,
+"string": 509.16,
+"new collection": 2584509.53,
 "reach or path": 1797543.01,
 "Translate": 1482.08,
-"pawn scan": 4.07,
+"quest scan": 132.23,
+"pawn scan": 3.71,
 "def scan": 1.73,
 "room query": 10.27,
 "lister scan": 142.4,
@@ -507,35 +563,37 @@
 "name": "RegionBook.GameComponentTick \u2192 RegionBook.Daily",
 "where": "Source/ColonyCouncil/World/Region/RegionBook.cs:208",
 "freq": 0.04166666666666667,
-"work": 246422003.59,
-"cost": 10267583,
+"work": 249150899.85,
+"cost": 10381287,
 "cats": {
-"new collection": 62481045.51,
-"LINQ": 18540296.85,
-"string": 91408.5,
-"reflection": 1825.02,
-"pawn scan": 5656.45,
-"room query": 9997.51,
-"def by name": 446423.79,
-"lister scan": 5648.38,
-"Translate": 122715.97,
-"effect": 8468.25,
-"def scan": 132.79,
-"reach or path": 34058998.06,
-"stat": 17305.17
+"new collection": 62529274.14,
+"LINQ": 19451130.73,
+"string": 99295.99,
+"reflection": 1893.88,
+"pawn scan": 16658.29,
+"room query": 67906.68,
+"def by name": 462809.72,
+"lister scan": 61799.48,
+"quest scan": 113941.31,
+"Translate": 122421.01,
+"effect": 8556.92,
+"def scan": 2285.52,
+"stat": 20231.67,
+"reach or path": 33977007.43
 }
 },
 {
 "name": "OutsiderBook.GameComponentTick \u2192 OutsiderAuto.Rare",
 "where": "Source/ColonyCouncil/Outsiders/OutsiderAuto.cs:53",
 "freq": 10.0,
-"work": 877873.58,
-"cost": 8778736,
+"work": 883083.28,
+"cost": 8830833,
 "cats": {
 "LINQ": 24472.82,
 "string": 15447.16,
 "pawn scan": 59.72,
 "new collection": 553.08,
+"quest scan": 5209.7,
 "Translate": 32844.96,
 "def by name": 25.23,
 "room query": 43.2,
@@ -545,28 +603,72 @@
 }
 },
 {
+"name": "CampTracker.GameComponentTick \u2192 Camp.Tick250",
+"where": "Source/ColonyCouncil/Camps/CampLife.cs:18",
+"freq": 10.0,
+"work": 837957.42,
+"cost": 8379574,
+"cats": {
+"LINQ": 46930.77,
+"string": 1618.0,
+"new collection": 773.95,
+"lister scan": 85.46,
+"Translate": 662.72,
+"def by name": 5836.55,
+"pawn scan": 46.81,
+"room query": 145.58,
+"quest scan": 11575.3,
+"effect": 0.14,
+"reach or path": 460804.98
+}
+},
+{
 "name": "HarmBook.GameComponentTick \u2192 HarmFour.Hourly",
 "where": "Source/ColonyCouncil/Harm/HarmFour.cs:103",
 "freq": 10.0,
-"work": 727523.21,
-"cost": 7275232,
+"work": 728554.6,
+"cost": 7285546,
 "cats": {
-"string": 33.27,
-"LINQ": 3095.99,
+"string": 33.82,
+"LINQ": 3117.19,
 "Translate": 5.69,
-"new collection": 9.55,
+"new collection": 16.4,
 "def by name": 2.52,
 "pawn scan": 4.1,
 "room query": 58634.05,
 "stat": 2.31,
+"quest scan": 397.36,
 "effect": 0.34,
 "reach or path": 645192.12,
 "lister scan": 58.4
 }
 },
 {
+"name": "CouncilGameComponent.GameComponentTick \u2192 CouncilGameComponent.HourlyPeople",
+"where": "Source/ColonyCouncil/CouncilGameComponent.cs:627",
+"freq": 1.0,
+"work": 7032428.31,
+"cost": 7032428,
+"cats": {
+"string": 90383.7,
+"LINQ": 2305356.62,
+"pawn scan": 35618.16,
+"def by name": 42582.26,
+"Translate": 113393.6,
+"new collection": 133263.48,
+"room query": 147692.32,
+"stat": 7484.63,
+"reflection": 212.83,
+"quest scan": 312248.98,
+"reach or path": 84354.78,
+"def scan": 26341.59,
+"effect": 11.33,
+"lister scan": 125750.09
+}
+},
+{
 "name": "Patch_TradeFoot.Postfix",
-"where": "Source/ColonyCouncil/Trade/TradeScreen.cs:479",
+"where": "Source/ColonyCouncil/Trade/TradeScreen.cs:493",
 "freq": 1666,
 "work": 4144.96,
 "cost": 6905509,
@@ -598,13 +700,14 @@
 "name": "Patch_SocialTabColumn.Postfix",
 "where": "Source/ColonyCouncil/Patches/Patch_SocialTab.cs:133",
 "freq": 1666,
-"work": 3572.94,
-"cost": 5952522,
+"work": 3572.67,
+"cost": 5952073,
 "cats": {
 "string": 383.24,
 "Translate": 34.76,
 "new collection": 9.77,
 "LINQ": 118.11,
+"quest scan": 0.13,
 "def by name": 0.51,
 "pawn scan": 0.02,
 "effect": 0.75,
@@ -615,8 +718,8 @@
 "name": "ITab_Pawn_Culture.FillTab",
 "where": "Source/ColonyCouncil/UI/ITab_Pawn_Culture.cs:52",
 "freq": 1666,
-"work": 3546.85,
-"cost": 5909051,
+"work": 3546.51,
+"cost": 5908484,
 "cats": {
 "string": 380.56,
 "new collection": 9.45,
@@ -625,6 +728,7 @@
 "def by name": 0.01,
 "room query": 1.22,
 "pawn scan": 0.02,
+"quest scan": 0.07,
 "stat": 0.01,
 "effect": 0.75
 }
@@ -633,8 +737,8 @@
 "name": "Window_Search.DoWindowContents",
 "where": "Source/ColonyCouncil/UI/Search.cs:377",
 "freq": 1666,
-"work": 3426.34,
-"cost": 5708284,
+"work": 3425.53,
+"cost": 5706940,
 "cats": {
 "string": 769.82,
 "Translate": 156.06,
@@ -660,50 +764,38 @@
 }
 },
 {
-"name": "AilmentTracker.GameComponentTick \u2192 AilmentTracker.Slice",
-"where": "Source/ColonyCouncil/Ailments/AilmentTracker.cs:207",
+"name": "CourierTracker.GameComponentTick \u2192 CourierTracker.Step",
+"where": "Source/ColonyCouncil/Couriers/CourierTracker.cs:130",
 "freq": 10.0,
-"work": 411102.82,
-"cost": 4111028,
+"work": 397983.97,
+"cost": 3979840,
 "cats": {
-"string": 31699.81,
-"pawn scan": 1662.78,
-"LINQ": 31706.65,
-"new collection": 9152.62,
-"Translate": 41834.47,
-"room query": 8113.5,
-"def by name": 2627.08,
-"stat": 4215.85,
-"reflection": 11.49,
-"effect": 2.1
-}
-},
-{
-"name": "Patch_SaintGizmo.Postfix",
-"where": "Source/ColonyCouncil/Gods/Saints/SaintsPatches.cs:198",
-"freq": 833,
-"work": 3737.37,
-"cost": 3113228,
-"cats": {
-"string": 315.0,
-"Translate": 1422.0,
-"LINQ": 421.45,
-"new collection": 76.1,
-"pawn scan": 120.0,
-"room query": 120.0,
-"def by name": 0.14
+"string": 4674.53,
+"Translate": 92085.62,
+"new collection": 2436.68,
+"LINQ": 94955.22,
+"pawn scan": 188.2,
+"reach or path": 3433.69,
+"def by name": 33.14,
+"room query": 128.63,
+"reflection": 15.85,
+"stat": 184.44,
+"quest scan": 38108.14,
+"effect": 2.68,
+"lister scan": 1.43,
+"def scan": 2.38
 }
 },
 {
 "name": "Patch_WeaponInfoCardButton.Postfix",
 "where": "Source/ColonyCouncil/Weapons/WeaponInfoCard.cs:217",
 "freq": 1666,
-"work": 1805.66,
-"cost": 3008226,
+"work": 1806.93,
+"cost": 3010345,
 "cats": {
 "Translate": 6.0,
 "LINQ": 62.34,
-"string": 187.11,
+"string": 188.26,
 "new collection": 3.25,
 "room query": 0.37
 }
@@ -712,44 +804,23 @@
 "name": "CouncilGameComponent.GameComponentTick \u2192 CouncilGameComponent.HourlyEvents",
 "where": "Source/ColonyCouncil/CouncilGameComponent.cs:671",
 "freq": 1.0,
-"work": 2606425.05,
-"cost": 2606425,
+"work": 2736203.7,
+"cost": 2736204,
 "cats": {
-"string": 147482.42,
-"LINQ": 187637.23,
-"pawn scan": 260.34,
-"new collection": 101371.58,
-"def by name": 9327.28,
-"def scan": 0.17,
-"room query": 3423.62,
-"stat": 119.12,
-"reflection": 32.66,
-"reach or path": 910294.24,
-"lister scan": 661.13,
-"Translate": 222454.48,
-"effect": 65.64
-}
-},
-{
-"name": "ArcTracker.GameComponentTick \u2192 ArcTracker.Hourly",
-"where": "Source/ColonyCouncil/Arcs/ArcTracker.cs:165",
-"freq": 1.0,
-"work": 2543269.19,
-"cost": 2543269,
-"cats": {
-"LINQ": 198089.71,
-"string": 13991.64,
-"Translate": 28504.95,
-"pawn scan": 258.03,
-"new collection": 603110.89,
-"room query": 7104.74,
-"def by name": 4625.0,
-"reflection": 96.22,
-"reach or path": 340172.98,
-"stat": 160.53,
-"effect": 285.76,
-"lister scan": 2454.17,
-"def scan": 0.96
+"string": 148741.77,
+"LINQ": 199293.63,
+"pawn scan": 487.33,
+"quest scan": 994.36,
+"new collection": 130991.35,
+"def by name": 9695.19,
+"def scan": 0.44,
+"room query": 6741.29,
+"stat": 130.52,
+"reflection": 69.43,
+"lister scan": 1000.94,
+"reach or path": 928970.07,
+"Translate": 224849.67,
+"effect": 107.39
 }
 },
 {
@@ -767,11 +838,74 @@
 }
 },
 {
+"name": "ArcTracker.GameComponentTick \u2192 ArcTracker.Hourly",
+"where": "Source/ColonyCouncil/Arcs/ArcTracker.cs:165",
+"freq": 1.0,
+"work": 2415828.56,
+"cost": 2415829,
+"cats": {
+"LINQ": 188561.1,
+"string": 15939.82,
+"Translate": 31046.15,
+"pawn scan": 246.34,
+"new collection": 563447.12,
+"room query": 20497.73,
+"def by name": 4202.48,
+"reflection": 260.22,
+"quest scan": 1891.06,
+"reach or path": 317389.8,
+"stat": 152.28,
+"effect": 424.88,
+"lister scan": 3094.46,
+"def scan": 1.4
+}
+},
+{
+"name": "AilmentTracker.GameComponentTick \u2192 AilmentTracker.ProcessEnded",
+"where": "Source/ColonyCouncil/Ailments/AilmentTracker.cs:1423",
+"freq": 25.0,
+"work": 96235.89,
+"cost": 2405897,
+"cats": {
+"LINQ": 4076.39,
+"string": 851.07,
+"Translate": 1348.29,
+"def by name": 208.99,
+"new collection": 1749.57,
+"room query": 426.05,
+"pawn scan": 247.93,
+"stat": 248.4,
+"reflection": 0.87,
+"quest scan": 518.43
+}
+},
+{
+"name": "GuestHelpBook.GameComponentTick \u2192 GuestHelp.Rare",
+"where": "Source/ColonyCouncil/Integrations/GuestHelp.cs:692",
+"freq": 10.0,
+"work": 233353.56,
+"cost": 2333536,
+"cats": {
+"LINQ": 2122.65,
+"def by name": 292.41,
+"def scan": 1.44,
+"string": 696.02,
+"reflection": 139.12,
+"pawn scan": 8.73,
+"lister scan": 0.05,
+"new collection": 692.2,
+"Translate": 1141.92,
+"quest scan": 1036.8,
+"room query": 115.25,
+"effect": 98.04
+}
+},
+{
 "name": "VisitorTracker.GameComponentTick \u2192 VisitorTracker.Step",
 "where": "Source/ColonyCouncil/Visitors/VisitorTracker.cs:174",
 "freq": 10.0,
-"work": 231749.86,
-"cost": 2317499,
+"work": 231652.26,
+"cost": 2316523,
 "cats": {
 "LINQ": 41059.38,
 "string": 66.41,
@@ -787,11 +921,98 @@
 }
 },
 {
+"name": "NotableBook.GameComponentTick \u2192 Diplomacy.Hourly",
+"where": "Source/ColonyCouncil/Diplomacy/Diplomacy.cs:33",
+"freq": 1.0,
+"work": 2223456.42,
+"cost": 2223456,
+"cats": {
+"string": 44089.96,
+"LINQ": 508816.16,
+"new collection": 44849.01,
+"room query": 29925.82,
+"Translate": 78079.02,
+"pawn scan": 5425.55,
+"def by name": 9670.48,
+"lister scan": 26191.82,
+"quest scan": 46211.19,
+"reflection": 122.14,
+"stat": 2573.45,
+"effect": 8.84,
+"reach or path": 14426.84,
+"def scan": 976.48
+}
+},
+{
+"name": "LordJob_PlayOut.LordJobTick \u2192 LordJob_PlayOut.Serve",
+"where": "Source/ColonyCouncil/PlayOut/PlayOutLord.cs:244",
+"freq": 125.0,
+"work": 16653.81,
+"cost": 2081727,
+"cats": {
+"LINQ": 73.15,
+"quest scan": 177.44,
+"Translate": 18.9,
+"def by name": 2.75,
+"string": 7.5,
+"room query": 4.2,
+"new collection": 18.35,
+"reach or path": 1453.82,
+"pawn scan": 3.07,
+"stat": 2.52
+}
+},
+{
+"name": "HarmBook.GameComponentTick \u2192 HarmSeven.Slice",
+"where": "Source/ColonyCouncil/Harm/HarmSeven.cs:74",
+"freq": 10.0,
+"work": 204214.85,
+"cost": 2042148,
+"cats": {
+"pawn scan": 338.43,
+"string": 1478.99,
+"room query": 1533.79,
+"def by name": 364.99,
+"quest scan": 22641.64,
+"LINQ": 20475.24,
+"Translate": 2185.2,
+"new collection": 2183.05,
+"stat": 546.24,
+"reflection": 1.53,
+"effect": 727.13,
+"lister scan": 0.86,
+"reach or path": 14136.49
+}
+},
+{
+"name": "NewcomerBook.MapComponentTick \u2192 NewcomerBook.Day",
+"where": "Source/ColonyCouncil/Nature/NewcomerBook.cs:94",
+"freq": 10.0,
+"work": 203639.17,
+"cost": 2036392,
+"cats": {
+"string": 4166.28,
+"LINQ": 77906.36,
+"def by name": 1564.54,
+"new collection": 3515.16,
+"reflection": 17.8,
+"Translate": 92.7,
+"def scan": 179.8,
+"pawn scan": 908.3,
+"reach or path": 1152.49,
+"effect": 35.45,
+"room query": 4823.65,
+"stat": 244.49,
+"quest scan": 6925.24,
+"lister scan": 4687.02
+}
+},
+{
 "name": "Window_RoomPlanner.DoWindowContents",
 "where": "Source/ColonyCouncil/Building/Window_RoomPlanner.cs:108",
 "freq": 1666,
-"work": 1207.18,
-"cost": 2011169,
+"work": 1214.18,
+"cost": 2022829,
 "cats": {
 "LINQ": 88.22,
 "string": 172.99,
@@ -800,47 +1021,56 @@
 "def scan": 0.02,
 "new collection": 4.26,
 "def by name": 0.93,
-"lister scan": 256.11
+"lister scan": 262.09
 }
 },
 {
-"name": "CourierTracker.GameComponentTick \u2192 CourierTracker.Step",
-"where": "Source/ColonyCouncil/Couriers/CourierTracker.cs:129",
+"name": "DefenseOverlay.MapComponentUpdate",
+"where": "Source/ColonyCouncil/Defense/DefenseOverlay.cs:79",
+"freq": 833,
+"work": 2419.91,
+"cost": 2015789,
+"cats": {
+"lister scan": 0.47,
+"new collection": 0.44,
+"LINQ": 18.79,
+"def by name": 0.02,
+"string": 33.58,
+"Translate": 201.67
+}
+},
+{
+"name": "NewcomerBook.MapComponentTick \u2192 StrangeTree.Hour",
+"where": "Source/ColonyCouncil/Nature/StrangeTree.cs:101",
 "freq": 10.0,
-"work": 196639.5,
-"cost": 1966395,
+"work": 199289.24,
+"cost": 1992892,
 "cats": {
-"string": 4673.89,
-"Translate": 92085.62,
-"new collection": 2423.51,
-"LINQ": 13966.77,
-"pawn scan": 188.2,
-"reach or path": 3433.69,
-"room query": 128.63,
-"def by name": 33.14,
-"reflection": 15.85,
-"stat": 184.44,
-"effect": 2.68,
-"lister scan": 1.43,
-"def scan": 2.38
+"LINQ": 77945.33,
+"pawn scan": 913.61,
+"def by name": 1556.5,
+"string": 1015.59,
+"Translate": 88.14,
+"new collection": 3495.43,
+"room query": 4829.79,
+"stat": 250.0,
+"reflection": 5.74,
+"quest scan": 6979.24,
+"lister scan": 4679.82,
+"def scan": 179.49,
+"reach or path": 1285.49
 }
 },
 {
-"name": "LordJob_PlayOut.LordJobTick \u2192 LordJob_PlayOut.Serve",
-"where": "Source/ColonyCouncil/PlayOut/PlayOutLord.cs:244",
-"freq": 125.0,
-"work": 15706.68,
-"cost": 1963335,
+"name": "WorkGiver_R10QWatch.HasJobOnThing",
+"where": "Source/ColonyCouncil/Missions/R10QQuests.cs:691",
+"freq": 240.0,
+"work": 8025.5,
+"cost": 1926120,
 "cats": {
-"LINQ": 47.4,
-"Translate": 18.9,
-"def by name": 2.75,
-"string": 6.83,
-"room query": 4.2,
-"new collection": 10.04,
-"reach or path": 1453.82,
-"pawn scan": 3.07,
-"stat": 2.52
+"LINQ": 3.6,
+"pawn scan": 0.3,
+"reach or path": 8000.0
 }
 },
 {
@@ -863,19 +1093,20 @@
 "name": "GodsOnMapBook.GameComponentTick \u2192 GodStranger.Step",
 "where": "Source/ColonyCouncil/Gods/OnMap/GodStranger.cs:592",
 "freq": 125.0,
-"work": 14061.94,
-"cost": 1757743,
+"work": 13590.35,
+"cost": 1698794,
 "cats": {
-"new collection": 102.63,
+"new collection": 166.97,
 "effect": 129.06,
-"string": 325.51,
-"LINQ": 2622.74,
+"string": 287.98,
+"LINQ": 1935.48,
 "def by name": 48.55,
-"reflection": 5033.05,
+"reflection": 150.61,
 "pawn scan": 22.96,
 "Translate": 366.72,
 "room query": 68.74,
 "stat": 69.14,
+"quest scan": 247.67,
 "reach or path": 236.38,
 "lister scan": 24.0
 }
@@ -884,10 +1115,10 @@
 "name": "Callers.GameComponentTick \u2192 Callers.Step",
 "where": "Source/ColonyCouncil/Visitors/Callers.cs:404",
 "freq": 10.0,
-"work": 164596.37,
-"cost": 1645964,
+"work": 164592.47,
+"cost": 1645925,
 "cats": {
-"LINQ": 295.82,
+"LINQ": 294.44,
 "string": 69.52,
 "new collection": 8.4,
 "reach or path": 153360.62,
@@ -901,15 +1132,15 @@
 },
 {
 "name": "Patch_StartingPortraitPanel.Postfix",
-"where": "Source/ColonyCouncil/UI/Faces/StartingPortraits.cs:249",
+"where": "Source/ColonyCouncil/UI/Faces/StartingPortraits.cs:253",
 "freq": 1666,
-"work": 902.01,
-"cost": 1502750,
+"work": 934.35,
+"cost": 1556634,
 "cats": {
-"LINQ": 13.82,
-"new collection": 83.15,
-"string": 44.61,
-"Translate": 3.7,
+"LINQ": 18.68,
+"new collection": 83.2,
+"string": 47.61,
+"Translate": 21.7,
 "def by name": 0.02,
 "room query": 0.04
 }
@@ -918,8 +1149,8 @@
 "name": "HudPanel.DoWindowContents",
 "where": "Source/ColonyCouncil/Hud/HudPanel.cs:290",
 "freq": 1666,
-"work": 869.58,
-"cost": 1448717,
+"work": 869.54,
+"cost": 1448653,
 "cats": {
 "string": 495.53,
 "Translate": 123.62,
@@ -932,53 +1163,16 @@
 }
 },
 {
-"name": "Building_Mailbag.GetInspectString",
-"where": "Source/ColonyCouncil/Post/Building_Mailbag.cs:23",
-"freq": 833,
-"work": 1696.89,
-"cost": 1413512,
-"cats": {
-"LINQ": 51.07,
-"string": 340.54,
-"new collection": 2.51,
-"Translate": 1212.18,
-"lister scan": 0.58,
-"room query": 0.07,
-"reach or path": 1.94
-}
-},
-{
-"name": "CouncilGameComponent.GameComponentTick \u2192 CouncilGameComponent.HourlyPeople",
-"where": "Source/ColonyCouncil/CouncilGameComponent.cs:627",
-"freq": 1.0,
-"work": 1349816.7,
-"cost": 1349817,
-"cats": {
-"string": 68346.98,
-"LINQ": 230597.22,
-"pawn scan": 11505.04,
-"def by name": 1270.46,
-"Translate": 112659.11,
-"new collection": 40040.48,
-"room query": 23400.03,
-"stat": 1017.86,
-"reflection": 60.2,
-"reach or path": 57608.73,
-"def scan": 831.47,
-"effect": 11.37,
-"lister scan": 1152.12
-}
-},
-{
 "name": "HaulBook.GameComponentTick \u2192 HarvestHaul.Sweep",
 "where": "Source/ColonyCouncil/Hauling/HarvestHaul.cs:185",
 "freq": 25.0,
-"work": 50779.82,
-"cost": 1269496,
+"work": 50815.82,
+"cost": 1270396,
 "cats": {
 "string": 25.16,
 "lister scan": 2400.0,
 "stat": 19.01,
+"quest scan": 36.0,
 "reflection": 69.12,
 "effect": 5.76
 }
@@ -999,11 +1193,34 @@
 }
 },
 {
+"name": "CouncilGameComponent.GameComponentTick \u2192 CouncilGameComponent.HourlyWishes",
+"where": "Source/ColonyCouncil/CouncilGameComponent.cs:592",
+"freq": 1.0,
+"work": 1199615.65,
+"cost": 1199616,
+"cats": {
+"string": 4262.35,
+"LINQ": 125425.23,
+"pawn scan": 11607.63,
+"new collection": 14760.17,
+"quest scan": 471072.55,
+"def by name": 369.77,
+"Translate": 6587.85,
+"def scan": 53.16,
+"room query": 7454.44,
+"reflection": 76.07,
+"stat": 197.37,
+"effect": 174.98,
+"lister scan": 7387.31,
+"reach or path": 3369.59
+}
+},
+{
 "name": "GuestHelpBook.GameComponentTick \u2192 InvitedGuests.Rare",
 "where": "Source/ColonyCouncil/Integrations/InvitedGuests.cs:339",
 "freq": 10.0,
-"work": 117087.66,
-"cost": 1170877,
+"work": 117118.44,
+"cost": 1171184,
 "cats": {
 "new collection": 174.82,
 "LINQ": 832.21,
@@ -1014,31 +1231,56 @@
 "pawn scan": 0.2,
 "stat": 2009.67,
 "reflection": 6.42,
+"quest scan": 7.3,
 "effect": 0.35,
 "lister scan": 213.05,
-"reach or path": 94052.89
+"reach or path": 94052.85
 }
 },
 {
 "name": "NotableBook.GameComponentTick \u2192 MailWatch.Rare",
 "where": "Source/ColonyCouncil/Post/MailWatch.cs:53",
 "freq": 10.0,
-"work": 109914.96,
-"cost": 1099150,
+"work": 110615.21,
+"cost": 1106152,
 "cats": {
-"LINQ": 4312.28,
-"string": 1864.7,
+"LINQ": 3681.39,
+"string": 1767.58,
 "Translate": 2869.79,
-"new collection": 558.96,
-"room query": 47.71,
+"new collection": 577.3,
+"room query": 47.74,
 "reach or path": 84592.81,
-"pawn scan": 11.93,
-"def by name": 27.48,
+"pawn scan": 11.94,
+"quest scan": 16.8,
+"def by name": 27.49,
 "def scan": 0.22,
+"lister scan": 32.27,
 "reflection": 0.33,
 "stat": 14.4,
-"effect": 0.02,
-"lister scan": 32.24
+"effect": 0.02
+}
+},
+{
+"name": "OldPowersBook.GameComponentTick \u2192 OldPowers.Step",
+"where": "Source/ColonyCouncil/OldPowers/OldPowers.cs:200",
+"freq": 125.0,
+"work": 8679.59,
+"cost": 1084949,
+"cats": {
+"string": 10.81,
+"LINQ": 1117.13,
+"new collection": 6.26,
+"def by name": 28.18,
+"effect": 374.35,
+"Translate": 10.32,
+"room query": 1.4,
+"pawn scan": 0.27,
+"reach or path": 2681.87,
+"quest scan": 26.59,
+"lister scan": 0.06,
+"def scan": 0.01,
+"reflection": 0.34,
+"stat": 0.13
 }
 },
 {
@@ -1046,7 +1288,7 @@
 "where": "Source/ColonyCouncil/Apparel/ApparelPickUi.cs:399",
 "freq": 1666,
 "work": 631.54,
-"cost": 1052145,
+"cost": 1052148,
 "cats": {
 "Translate": 150.62,
 "LINQ": 17.54,
@@ -1058,14 +1300,30 @@
 }
 },
 {
+"name": "OutsiderBook.GameComponentTick \u2192 OutsiderTalk.Rare",
+"where": "Source/ColonyCouncil/Outsiders/OutsiderTalk.cs:542",
+"freq": 10.0,
+"work": 104927.81,
+"cost": 1049278,
+"cats": {
+"LINQ": 451.93,
+"pawn scan": 7.2,
+"new collection": 6.04,
+"quest scan": 14544.0,
+"string": 11524.63,
+"Translate": 34572.96,
+"room query": 576.0
+}
+},
+{
 "name": "Patch_WeaponCardGizmo.Postfix",
 "where": "Source/ColonyCouncil/Weapons/WeaponGizmo.cs:17",
 "freq": 833,
-"work": 1200.82,
-"cost": 1000285,
+"work": 1201.67,
+"cost": 1000991,
 "cats": {
 "LINQ": 41.98,
-"string": 125.14,
+"string": 125.9,
 "Translate": 0.4,
 "new collection": 2.17,
 "room query": 0.26
@@ -1085,45 +1343,50 @@
 }
 },
 {
-"name": "NotableBook.GameComponentTick \u2192 Diplomacy.Hourly",
-"where": "Source/ColonyCouncil/Diplomacy/Diplomacy.cs:33",
-"freq": 1.0,
-"work": 959966.13,
-"cost": 959966,
+"name": "GodTouchBook.GameComponentTick \u2192 GodTouch.Step",
+"where": "Source/ColonyCouncil/Gods/Touch/GodTouch.cs:413",
+"freq": 125.0,
+"work": 6820.48,
+"cost": 852560,
 "cats": {
-"string": 38580.01,
-"LINQ": 81413.93,
-"new collection": 24062.7,
-"room query": 3823.27,
-"Translate": 77916.99,
-"pawn scan": 518.41,
-"def by name": 1257.25,
-"lister scan": 864.61,
-"reflection": 91.08,
-"stat": 1253.39,
-"effect": 8.84,
-"reach or path": 8985.13,
-"def scan": 5.14
+"LINQ": 884.23,
+"quest scan": 170.91,
+"def by name": 27.69,
+"new collection": 77.33,
+"string": 197.68,
+"reflection": 2.06,
+"pawn scan": 11.27,
+"lister scan": 6.22,
+"Translate": 177.46,
+"effect": 556.98,
+"room query": 18.05,
+"stat": 26.68,
+"reach or path": 322.43
 }
 },
 {
-"name": "OutsiderBook.GameComponentTick \u2192 OutsiderTalk.Rare",
-"where": "Source/ColonyCouncil/Outsiders/OutsiderTalk.cs:542",
-"freq": 10.0,
-"work": 90383.81,
-"cost": 903838,
+"name": "LordJob_PlayOut.LordJobTick \u2192 Tempers.SecondRound",
+"where": "Source/ColonyCouncil/Harm/Tempers.cs:502",
+"freq": 125.0,
+"work": 6768.52,
+"cost": 846065,
 "cats": {
-"LINQ": 451.93,
-"pawn scan": 7.2,
-"new collection": 6.04,
-"string": 11524.63,
-"Translate": 34572.96,
-"room query": 576.0
+"LINQ": 84.95,
+"string": 2.27,
+"lister scan": 0.5,
+"reach or path": 5760.0,
+"new collection": 3.69,
+"quest scan": 90.0,
+"Translate": 1.51,
+"def by name": 0.5,
+"room query": 2.02,
+"pawn scan": 0.3,
+"stat": 0.6
 }
 },
 {
 "name": "Patch_InvitedGuestHarmed.Postfix",
-"where": "Source/ColonyCouncil/Integrations/InvitedGuests.cs:366",
+"where": "Source/ColonyCouncil/Integrations/InvitedGuests.cs:370",
 "freq": 50,
 "work": 16671.79,
 "cost": 833590,
@@ -1138,30 +1401,11 @@
 }
 },
 {
-"name": "LordJob_PlayOut.LordJobTick \u2192 Tempers.SecondRound",
-"where": "Source/ColonyCouncil/Harm/Tempers.cs:502",
-"freq": 125.0,
-"work": 6494.73,
-"cost": 811841,
-"cats": {
-"LINQ": 78.8,
-"string": 2.11,
-"lister scan": 0.5,
-"reach or path": 5760.0,
-"new collection": 1.7,
-"Translate": 1.51,
-"def by name": 0.5,
-"room query": 2.02,
-"pawn scan": 0.3,
-"stat": 0.6
-}
-},
-{
 "name": "Patch_ShrineGizmo.Postfix",
 "where": "Source/ColonyCouncil/Gods/Worship/Shrines.cs:404",
 "freq": 833,
-"work": 937.94,
-"cost": 781302,
+"work": 974.03,
+"cost": 811366,
 "cats": {
 "string": 2.04,
 "Translate": 15.15,
@@ -1169,8 +1413,32 @@
 "LINQ": 159.08,
 "pawn scan": 10.0,
 "room query": 10.0,
+"quest scan": 36.09,
 "def by name": 0.01,
 "reach or path": 0.02
+}
+},
+{
+"name": "LordJob_CouncilMeeting.LordJobTick \u2192 CouncilMeeting.Talk",
+"where": "Source/ColonyCouncil/Ambitions/CouncilMeeting.cs:261",
+"freq": 8.333333333333334,
+"work": 92110.08,
+"cost": 767584,
+"cats": {
+"LINQ": 6864.7,
+"def by name": 152.23,
+"string": 919.46,
+"Translate": 1401.02,
+"quest scan": 548.91,
+"effect": 12.36,
+"pawn scan": 24.55,
+"room query": 775.39,
+"new collection": 17554.99,
+"stat": 30.68,
+"reflection": 7.66,
+"lister scan": 92.29,
+"reach or path": 10451.68,
+"def scan": 0.16
 }
 },
 {
@@ -1204,54 +1472,34 @@
 }
 },
 {
-"name": "LordJob_CouncilMeeting.LordJobTick \u2192 CouncilMeeting.Talk",
-"where": "Source/ColonyCouncil/Ambitions/CouncilMeeting.cs:261",
-"freq": 8.333333333333334,
-"work": 87280.21,
-"cost": 727335,
+"name": "CampTracker.GameComponentTick \u2192 Camp.Hourly",
+"where": "Source/ColonyCouncil/Camps/CampLife.cs:134",
+"freq": 0.004,
+"work": 168859545.38,
+"cost": 675438,
 "cats": {
-"LINQ": 6845.34,
-"def by name": 164.82,
-"string": 862.7,
-"Translate": 1335.24,
-"effect": 8.27,
-"pawn scan": 24.91,
-"room query": 373.73,
-"new collection": 18658.29,
-"stat": 30.93,
-"reflection": 2.88,
-"lister scan": 73.38,
-"reach or path": 11132.35,
-"def scan": 0.15
-}
-},
-{
-"name": "GodTouchBook.GameComponentTick \u2192 GodTouch.Step",
-"where": "Source/ColonyCouncil/Gods/Touch/GodTouch.cs:413",
-"freq": 125.0,
-"work": 5426.7,
-"cost": 678338,
-"cats": {
-"LINQ": 938.09,
-"def by name": 27.69,
-"new collection": 60.41,
-"string": 211.41,
-"reflection": 2.06,
-"pawn scan": 11.27,
-"lister scan": 6.22,
-"Translate": 177.46,
-"effect": 556.7,
-"room query": 18.05,
-"stat": 26.68,
-"reach or path": 322.43
+"LINQ": 10592198.15,
+"new collection": 25944473.56,
+"string": 41558.22,
+"lister scan": 360537.44,
+"Translate": 83501.07,
+"def by name": 497950.61,
+"pawn scan": 13965.65,
+"room query": 4845083.78,
+"stat": 8309.73,
+"reflection": 827.31,
+"quest scan": 162341.85,
+"effect": 514.62,
+"reach or path": 45594969.76,
+"def scan": 2606.44
 }
 },
 {
 "name": "KeepOutBook.GameComponentTick \u2192 KeepOut.Rare",
 "where": "Source/ColonyCouncil/Visitors/KeepOut.cs:241",
 "freq": 10.0,
-"work": 60810.81,
-"cost": 608108,
+"work": 60811.74,
+"cost": 608117,
 "cats": {
 "LINQ": 5246.33,
 "new collection": 34.66,
@@ -1259,191 +1507,8 @@
 "room query": 183.4,
 "string": 288.0,
 "lister scan": 720.0,
-"reach or path": 5734.04
-}
-},
-{
-"name": "CouncilGameComponent.GameComponentTick \u2192 CouncilGameComponent.HourlyWishes",
-"where": "Source/ColonyCouncil/CouncilGameComponent.cs:592",
-"freq": 1.0,
-"work": 603339.78,
-"cost": 603340,
-"cats": {
-"string": 4168.52,
-"LINQ": 93583.42,
-"pawn scan": 10119.61,
-"new collection": 11817.91,
-"def by name": 359.12,
-"Translate": 6582.96,
-"def scan": 52.35,
-"room query": 8453.85,
-"reflection": 72.94,
-"stat": 197.6,
-"effect": 173.28,
-"lister scan": 2377.29,
-"reach or path": 4366.64
-}
-},
-{
-"name": "AilmentTracker.GameComponentTick \u2192 AilmentTracker.ProcessEnded",
-"where": "Source/ColonyCouncil/Ailments/AilmentTracker.cs:1385",
-"freq": 25.0,
-"work": 19847.25,
-"cost": 496181,
-"cats": {
-"LINQ": 1538.26,
-"string": 785.25,
-"Translate": 1348.29,
-"def by name": 208.87,
-"new collection": 929.84,
-"room query": 426.05,
-"pawn scan": 247.93,
-"stat": 248.4,
-"reflection": 0.87
-}
-},
-{
-"name": "HarmBook.GameComponentTick \u2192 HarmSeven.Slice",
-"where": "Source/ColonyCouncil/Harm/HarmSeven.cs:74",
-"freq": 10.0,
-"work": 48012.38,
-"cost": 480124,
-"cats": {
-"string": 1363.11,
-"pawn scan": 338.43,
-"room query": 1533.79,
-"def by name": 364.99,
-"LINQ": 16007.15,
-"Translate": 2185.2,
-"new collection": 740.01,
-"stat": 546.24,
-"reflection": 1.53,
-"effect": 727.13,
-"lister scan": 0.86,
-"reach or path": 14136.49
-}
-},
-{
-"name": "OnMapTimed.GameComponentTick \u2192 OnMapTimed.Step",
-"where": "Source/ColonyCouncil/PlayOut/OnMapTimed.cs:252",
-"freq": 10.0,
-"work": 47577.7,
-"cost": 475777,
-"cats": {
-"LINQ": 318.08,
-"string": 41.07,
-"Translate": 85.08,
-"pawn scan": 2.89,
-"new collection": 6.8,
-"room query": 90.32,
-"def by name": 6.22,
-"lister scan": 214.82,
-"reach or path": 42683.47,
-"effect": 90.17,
-"reflection": 11.75,
-"stat": 1.03
-}
-},
-{
-"name": "Patch_TradeSilverAfter.Postfix",
-"where": "Source/ColonyCouncil/Trade/TradeScreen.cs:458",
-"freq": 49980,
-"work": 9.5,
-"cost": 474820,
-"cats": {
-"string": 0.5,
-"Translate": 9.0
-}
-},
-{
-"name": "OldPowersBook.GameComponentTick \u2192 OldPowers.Step",
-"where": "Source/ColonyCouncil/OldPowers/OldPowers.cs:196",
-"freq": 125.0,
-"work": 3356.41,
-"cost": 419551,
-"cats": {
-"string": 6.69,
-"LINQ": 60.12,
-"new collection": 2.7,
-"def by name": 28.17,
-"effect": 374.13,
-"Translate": 10.32,
-"room query": 1.4,
-"pawn scan": 0.27,
-"reach or path": 2681.87,
-"lister scan": 0.06,
-"def scan": 0.01,
-"stat": 0.13,
-"reflection": 0.18
-}
-},
-{
-"name": "Patch_TradeRowMark.Postfix",
-"where": "Source/ColonyCouncil/Trade/TradeScreen.cs:432",
-"freq": 49980,
-"work": 8.2,
-"cost": 409982,
-"cats": {
-"string": 1.0,
-"Translate": 6.0
-}
-},
-{
-"name": "LordJob_PlayOut.LordJobTick \u2192 PlayGuests.Keep",
-"where": "Source/ColonyCouncil/PlayOut/PlayGuests.cs:95",
-"freq": 125.0,
-"work": 3128.22,
-"cost": 391028,
-"cats": {
-"LINQ": 2.97,
-"reach or path": 316.71,
-"new collection": 0.73,
-"string": 0.02,
-"def by name": 0.13,
-"pawn scan": 0.36,
-"room query": 24.36,
-"lister scan": 0.02
-}
-},
-{
-"name": "GameCondition_GodPresence.GameConditionTick \u2192 GodPresenceShows.Tick",
-"where": "Source/ColonyCouncil/Gods/Presence/GodPresenceShows.cs:33",
-"freq": 2500.0,
-"work": 147.02,
-"cost": 367550,
-"cats": {
-"LINQ": 1.94,
-"pawn scan": 0.55,
-"string": 0.02,
-"effect": 3.74,
-"def by name": 0.1,
-"lister scan": 0.05,
-"new collection": 0.17,
-"reflection": 0.2,
-"reach or path": 133.67,
-"Translate": 0.02,
-"room query": 0.02
-}
-},
-{
-"name": "AnimalPowersBook.GameComponentTick \u2192 AnimalPowers.Pass",
-"where": "Source/ColonyCouncil/Animals/AnimalPowers.cs:41",
-"freq": 10.0,
-"work": 35173.23,
-"cost": 351732,
-"cats": {
-"string": 431.9,
-"pawn scan": 28.28,
-"new collection": 248.65,
-"LINQ": 348.7,
-"def by name": 36.48,
-"Translate": 914.61,
-"room query": 187.36,
-"stat": 31.86,
-"reflection": 77.48,
-"effect": 345.43,
-"lister scan": 590.4,
-"reach or path": 2304.48
+"reach or path": 5734.04,
+"quest scan": 0.93
 }
 }
 ],
@@ -1451,7 +1516,7 @@
 {
 "method": "DefenseSight.LineOfSight",
 "where": "Source/ColonyCouncil/Defense/DefenseSight.cs:90",
-"cost": 214220705.15899014
+"cost": 215681991.61709023
 },
 {
 "method": "Grid.IsDoorInside",
@@ -1484,11 +1549,6 @@
 "cost": 64027682.20363636
 },
 {
-"method": "HerdHome.Destination",
-"where": "Source/ColonyCouncil/Animals/HerdHome.cs:85",
-"cost": 44359934.053810194
-},
-{
 "method": "LinkText.Pieces",
 "where": "Source/ColonyCouncil/UI/Cards/LinkText.cs:194",
 "cost": 43274886.75490909
@@ -1509,6 +1569,16 @@
 "cost": 28194080.985245395
 },
 {
+"method": "LineTags.Match",
+"where": "Source/ColonyCouncil/Lean/LineTags.cs:130",
+"cost": 27518802.64009148
+},
+{
+"method": "JourneyPack.Exit",
+"where": "Source/ColonyCouncil/Journeys/JourneyPack.cs:657",
+"cost": 26858397.599999998
+},
+{
 "method": "PeoplesMagicWatch.Near",
 "where": "Source/ColonyCouncil/Peoples/Magic/PeoplesMagicWatch.cs:280",
 "cost": 25920000.0
@@ -1524,14 +1594,9 @@
 "cost": 18455040.000000004
 },
 {
-"method": "JourneyPack.Exit",
-"where": "Source/ColonyCouncil/Journeys/JourneyPack.cs:657",
-"cost": 18052365.599999998
-},
-{
 "method": "Beliefs.Bad",
 "where": "Source/ColonyCouncil/Wishes/Beliefs.cs:175",
-"cost": 16727722.015010448
+"cost": 16231419.485268796
 },
 {
 "method": "ApparelRateMath.LayersOn",
@@ -1546,7 +1611,7 @@
 {
 "method": "DefenseSight.CanHit",
 "where": "Source/ColonyCouncil/Defense/DefenseSight.cs:144",
-"cost": 15646214.810693143
+"cost": 15752943.998268275
 },
 {
 "method": "UiKit.DrawInCircle",
@@ -1556,12 +1621,17 @@
 {
 "method": "OwnHappenings.Beside",
 "where": "Source/ColonyCouncil/Gods/OnMap/OwnSeven.cs:291",
-"cost": 13825175.392982181
+"cost": 13825174.160649382
 },
 {
 "method": "RoomArrangeMath.Score",
 "where": "Source/ColonyCouncil/Building/RoomArrangeMath.cs:519",
 "cost": 13605035.226414552
+},
+{
+"method": "LineTags.EraFits",
+"where": "Source/ColonyCouncil/Lean/LineTags.cs:154",
+"cost": 13231155.08982337
 },
 {
 "method": "Item.UseCells",
@@ -1571,22 +1641,22 @@
 {
 "method": "DefenseSight.CanHitTurret",
 "where": "Source/ColonyCouncil/Defense/DefenseSight.cs:189",
-"cost": 12221170.574490085
+"cost": 12304536.14388908
 },
 {
 "method": "LinkTextMath.Plain",
 "where": "Source/ColonyCouncil/UI/Cards/LinkTextMath.cs:81",
-"cost": 11469262.273103002
+"cost": 11473510.108397853
 },
 {
 "method": "DefenseSight.TurretCanHit",
 "where": "Source/ColonyCouncil/Defense/DefenseSight.cs:158",
-"cost": 11209783.40551298
+"cost": 11286249.892151393
 },
 {
 "method": "OfferingGifts.Rebuild",
 "where": "Source/ColonyCouncil/Gods/Worship/OfferingGifts.cs:114",
-"cost": 11202690.52541043
+"cost": 11202690.622605158
 },
 {
 "method": "RoomArrangeMath.Valid",
@@ -1601,7 +1671,7 @@
 {
 "method": "Camp.NextToDoor",
 "where": "Source/ColonyCouncil/Camps/CampLook.cs:1037",
-"cost": 10148239.552857643
+"cost": 10151726.555112446
 },
 {
 "method": "ApparelRateMath.Specials",
@@ -1629,14 +1699,14 @@
 "cost": 8961624.15911177
 },
 {
-"method": "Visitors.IndoorsCell",
-"where": "Source/ColonyCouncil/Visitors/Visitors.cs:443",
-"cost": 7962088.154271918
-},
-{
 "method": "WeaponRateMath.Curve",
 "where": "Source/ColonyCouncil/Weapons/WeaponRateMath.cs:1324",
 "cost": 7906528.59545684
+},
+{
+"method": "Visitors.IndoorsCell",
+"where": "Source/ColonyCouncil/Visitors/Visitors.cs:443",
+"cost": 7853839.707989576
 },
 {
 "method": "UiKit.Draw9",
@@ -1656,7 +1726,7 @@
 {
 "method": "LinkTextMath.AnyMarker",
 "where": "Source/ColonyCouncil/UI/Cards/LinkTextMath.cs:43",
-"cost": 7032510.677117249
+"cost": 7011600.6090962645
 },
 {
 "method": "Item.SpotCells",
@@ -1664,9 +1734,14 @@
 "cost": 6895632.451276801
 },
 {
+"method": "CampBuildMath.Plan",
+"where": "Source/ColonyCouncil/Camps/CampBuildMath.cs:694",
+"cost": 6812333.6433465015
+},
+{
 "method": "Camp.PlantGift",
 "where": "Source/ColonyCouncil/Camps/CampLook.cs:1008",
-"cost": 6790863.634120572
+"cost": 6793197.019796078
 },
 {
 "method": "RoleClothesMath.Left",
@@ -1674,9 +1749,14 @@
 "cost": 6722973.431999999
 },
 {
-"method": "CampBuildMath.Plan",
-"where": "Source/ColonyCouncil/Camps/CampBuildMath.cs:694",
-"cost": 6722870.374088148
+"method": "CampTake.Facts",
+"where": "Source/ColonyCouncil/Camps/CampTake.cs:42",
+"cost": 6534953.549221023
+},
+{
+"method": "CampSite.RoofNear",
+"where": "Source/ColonyCouncil/Camps/CampSite.cs:181",
+"cost": 6534723.484348292
 },
 {
 "method": "GamesDay.Clear",
@@ -1684,14 +1764,19 @@
 "cost": 6400000.0
 },
 {
+"method": "GodLore.PageOf",
+"where": "Source/ColonyCouncil/Gods/GodLore.cs:296",
+"cost": 6369913.947564782
+},
+{
 "method": "WeaponLive.ProjectileFacts",
 "where": "Source/ColonyCouncil/Weapons/WeaponLive.cs:266",
 "cost": 6171553.122035483
 },
 {
-"method": "Camp.MakeGift",
-"where": "Source/ColonyCouncil/Camps/CampLook.cs:961",
-"cost": 5363594.150559512
+"method": "HerdHome.Destination",
+"where": "Source/ColonyCouncil/Animals/HerdHome.cs:85",
+"cost": 5316385.318990852
 },
 {
 "method": "HediffComp_GodAvatar.Wear",
@@ -1701,17 +1786,17 @@
 {
 "method": "CampBuildMath.Turned",
 "where": "Source/ColonyCouncil/Camps/CampBuildMath.cs:574",
-"cost": 4501706.448635192
+"cost": 4561612.017793356
 },
 {
 "method": "MealWorth.Stocked",
 "where": "Source/ColonyCouncil/Things/MealWorth.cs:251",
-"cost": 4491917.948310302
+"cost": 4498949.0470063165
 },
 {
 "method": "Camp.BuildingCellNear",
 "where": "Source/ColonyCouncil/Camps/CampLook.cs:984",
-"cost": 4491843.736510758
+"cost": 4493387.163738295
 },
 {
 "method": "PortraitSources.For",
@@ -1729,9 +1814,14 @@
 "cost": 4158613.6666666665
 },
 {
+"method": "DilemmaEffect_Operation.Find",
+"where": "Source/ColonyCouncil/Dilemmas/DilemmaWorkers_Variety.cs:79",
+"cost": 4141225.725896575
+},
+{
 "method": "WeatherDress.Required",
 "where": "Source/ColonyCouncil/Visitors/WeatherDress.cs:111",
-"cost": 3898124.391586818
+"cost": 3901097.436177032
 },
 {
 "method": "WeaponRateMath.PayloadValue",
@@ -1759,9 +1849,9 @@
 "cost": 3456244.476261819
 },
 {
-"method": "LineTags.EraFits",
-"where": "Source/ColonyCouncil/Lean/LineTags.cs:154",
-"cost": 3168390.103296299
+"method": "GodBeasts.Bite",
+"where": "Source/ColonyCouncil/Gods/OnMap/GodBeasts.cs:246",
+"cost": 3354240.4560000007
 },
 {
 "method": "WeaponRateMath.MeleeShares",
@@ -1769,24 +1859,24 @@
 "cost": 3044100.201339329
 },
 {
-"method": "CampPiece.Cells",
-"where": "Source/ColonyCouncil/Camps/CampBuildMath.cs:80",
-"cost": 2915645.8662130754
-},
-{
 "method": "HistoryBook.Insert",
 "where": "Source/ColonyCouncil/World/Ledger/HistoryMath.cs:448",
-"cost": 2911916.708398622
+"cost": 2971859.6005138243
 },
 {
-"method": "CampTake.Facts",
-"where": "Source/ColonyCouncil/Camps/CampTake.cs:42",
-"cost": 2905493.3794543208
+"method": "CampPiece.Cells",
+"where": "Source/ColonyCouncil/Camps/CampBuildMath.cs:80",
+"cost": 2954445.2779735886
 },
 {
-"method": "CampSite.RoofNear",
-"where": "Source/ColonyCouncil/Camps/CampSite.cs:181",
-"cost": 2905493.3794543184
+"method": "JourneyPack.Gate",
+"where": "Source/ColonyCouncil/Journeys/JourneyPack.cs:702",
+"cost": 2937516.4758000006
+},
+{
+"method": "Couriers.Describe",
+"where": "Source/ColonyCouncil/Couriers/Couriers.cs:866",
+"cost": 2901545.0353867123
 },
 {
 "method": "ApparelRead.AddHediff",
@@ -1799,54 +1889,121 @@
 "cost": 2876643.855555556
 },
 {
-"method": "Couriers.Describe",
-"where": "Source/ColonyCouncil/Couriers/Couriers.cs:861",
-"cost": 2854894.209636154
-},
-{
 "method": "GodFx.Throw",
 "where": "Source/ColonyCouncil/Gods/Presence/GodFx.cs:59",
-"cost": 2777278.112420742
+"cost": 2777278.063905292
+},
+{
+"method": "SocialWeb.BuildCliques",
+"where": "Source/ColonyCouncil/Social/SocialWeb.cs:881",
+"cost": 2749946.582477194
+},
+{
+"method": "GuestHelp.HasTag",
+"where": "Source/ColonyCouncil/Integrations/GuestHelp.cs:1115",
+"cost": 2695392.0000000005
 },
 {
 "method": "PortraitPictureMath.Downscale",
 "where": "Source/ColonyCouncil/UI/Faces/PortraitPictureMath.cs:306",
-"cost": 2636316.945724953
+"cost": 2653790.360228953
 },
 {
 "method": "PlaySpots.Ok",
 "where": "Source/ColonyCouncil/PlayOut/PlaySpots.cs:340",
-"cost": 2632374.317585946
+"cost": 2644234.9116483936
+}
+],
+"bursts": [
+{
+"name": "RegionBook.GameComponentTick \u2192 RegionBook.Daily",
+"where": "Source/ColonyCouncil/World/Region/RegionBook.cs:208",
+"freq": 0.04166666666666667,
+"work": 249150899.85
 },
 {
-"method": "Camp.Aftermath",
-"where": "Source/ColonyCouncil/Camps/CampRaid.cs:202",
-"cost": 2525407.200000001
+"name": "CampTracker.GameComponentTick \u2192 Camp.Hourly",
+"where": "Source/ColonyCouncil/Camps/CampLife.cs:134",
+"freq": 0.004,
+"work": 168859545.38
 },
 {
-"method": "PortraitLibraryMath.SplitExpressions",
-"where": "Source/ColonyCouncil/UI/Faces/PortraitLibraryMath.cs:734",
-"cost": 2500017.1044519376
+"name": "RegionBook.GameComponentTick \u2192 RegionBook.Hourly",
+"where": "Source/ColonyCouncil/World/Region/RegionBook.cs:181",
+"freq": 1.0,
+"work": 46956572.67
 },
 {
-"method": "ApparelRateMath.BareDamage",
-"where": "Source/ColonyCouncil/Apparel/ApparelRateMath.cs:400",
-"cost": 2372890.7026194213
+"name": "CalendarTracker.GameComponentTick \u2192 ColonyCalendar.Hourly",
+"where": "Source/ColonyCouncil/Calendar/ColonyCalendar.cs:254",
+"freq": 1.0,
+"work": 10609368.22
 },
 {
-"method": "ApparelRateMath.ArmouredDamage",
-"where": "Source/ColonyCouncil/Apparel/ApparelRateMath.cs:408",
-"cost": 2355226.68301033
+"name": "CampTimer.GameComponentTick \u2192 CampTimer.HourAt",
+"where": "Source/ColonyCouncil/Camps/CampTimer.cs:62",
+"freq": 1.0,
+"work": 10409484.14
 },
 {
-"method": "PortraitLibrary.Load",
-"where": "Source/ColonyCouncil/UI/Faces/PortraitLibrary.cs:125",
-"cost": 2259737.464451837
+"name": "CouncilGameComponent.GameComponentTick \u2192 CouncilGameComponent.HourlyPeople",
+"where": "Source/ColonyCouncil/CouncilGameComponent.cs:627",
+"freq": 1.0,
+"work": 7032428.31
 },
 {
-"method": "RoomWalkMath.Distances",
-"where": "Source/ColonyCouncil/Building/RoomWalkMath.cs:96",
-"cost": 2227619.747054546
+"name": "CouncilGameComponent.GameComponentTick \u2192 CouncilGameComponent.DailySecond",
+"where": "Source/ColonyCouncil/CouncilDynamics.cs:799",
+"freq": 0.04166666666666667,
+"work": 5549425.56
+},
+{
+"name": "CampTracker.GameComponentTick \u2192 CampRaids.Watch",
+"where": "Source/ColonyCouncil/Camps/CampRaid.cs:642",
+"freq": 10.0,
+"work": 3863803.96
+},
+{
+"name": "JourneyBook.GameComponentTick \u2192 JourneyRun.Rare",
+"where": "Source/ColonyCouncil/Journeys/JourneyRun.cs:63",
+"freq": 10.0,
+"work": 3283475.62
+},
+{
+"name": "PeoplesMagicBook.GameComponentTick \u2192 PeoplesMagicWatch.Pass",
+"where": "Source/ColonyCouncil/Peoples/Magic/PeoplesMagicWatch.cs:150",
+"freq": 10.0,
+"work": 3002063.87
+},
+{
+"name": "CouncilGameComponent.GameComponentTick \u2192 CouncilGameComponent.HourlyEvents",
+"where": "Source/ColonyCouncil/CouncilGameComponent.cs:671",
+"freq": 1.0,
+"work": 2736203.7
+},
+{
+"name": "ArcTracker.GameComponentTick \u2192 ArcTracker.Hourly",
+"where": "Source/ColonyCouncil/Arcs/ArcTracker.cs:165",
+"freq": 1.0,
+"work": 2415828.56
+},
+{
+"name": "NotableBook.GameComponentTick \u2192 Diplomacy.Hourly",
+"where": "Source/ColonyCouncil/Diplomacy/Diplomacy.cs:33",
+"freq": 1.0,
+"work": 2223456.42
+},
+{
+"name": "CouncilGameComponent.GameComponentTick \u2192 CouncilGameComponent.DailyFirst",
+"where": "Source/ColonyCouncil/CouncilDynamics.cs:774",
+"freq": 0.04166666666666667,
+"work": 1618153.9
+},
+{
+"name": "PlayOutTracker.GameComponentTick \u2192 PlayOutTracker.Step",
+"where": "Source/ColonyCouncil/PlayOut/PlayOutTracker.cs:184",
+"freq": 10.0,
+"work": 1557475.82
 }
 ]
 }

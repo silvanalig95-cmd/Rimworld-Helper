@@ -19,7 +19,7 @@ namespace ColonyCouncil
     {
         /// <summary>People who sit at a table, sleep in a bed of their own and want something to do: everyone past babyhood.</summary>
         public static List<Pawn> People(Map map) =>
-            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.DevelopmentalStage.Baby()).ToList();
+            MapFacts.ResidentsOf(map).Where(p => !p.DevelopmentalStage.Baby()).ToList();
 
         /// <summary>
         /// The size of a room type whose plan has at least <paramref name="want"/> pieces of <paramref name="role"/> (the

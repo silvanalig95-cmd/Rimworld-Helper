@@ -19,7 +19,7 @@ namespace ColonyCouncil
     {
         /// <summary>The colony's grown people at home who can take part in a question now.</summary>
         public static List<Pawn> Home(Map map) =>
-            map?.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger() && !p.Downed && !p.InMentalState).ToList() ?? new List<Pawn>();
+            MapFacts.ResidentsOf(map).Where(p => !p.Downed && !p.InMentalState).ToList();
 
         public static List<Pawn> Grown(Map map) => Home(map).Where(p => !p.DevelopmentalStage.Juvenile()).ToList();
 
@@ -217,7 +217,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!CanHappenNow(map)) return false;
-            var all = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+            var all = MapFacts.ResidentsOf(map);
             if (all.Count < def.minColonists) return false;
             foreach (var a in all.Where(p => Life.LaidUpDays(p) >= EverydayMath.BedDays && (p.needs?.joy?.CurLevelPercentage ?? 1f) < EverydayMath.BoredJoy).InRandomOrder())
             {
@@ -286,7 +286,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (!ModsConfig.BiotechActive || !CanHappenNow(map)) return false;
-            var all = map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsQuestLodger()).ToList();
+            var all = MapFacts.ResidentsOf(map);
             if (all.Count < def.minColonists) return false;
             var a = all.Where(p => p.DevelopmentalStage.Child() && !p.Downed && !p.InMentalState).RandomElementWithFallback();
             var pet = map.mapPawns.SpawnedColonyAnimals.Where(Gentle).RandomElementWithFallback();
