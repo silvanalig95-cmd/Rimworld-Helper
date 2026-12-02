@@ -146,7 +146,9 @@
         <texts>
           <li>[!back,found] A few days ago the colony looked at {NAME}'s kill, {WAY}. Now the hunters of {FACTION} say {NAME} will reach the colony's land within a day, from that side.</li>
           <li>[!back,!found] A few days ago the hunters of {FACTION} found {NAME}'s kill at the edge of the colony's land. Now they say {NAME}, the huge {KIND}, will reach the colony's land within a day.</li>
-          <li>[back] Last season {NAME} came to the colony's land and got away. The hunters of {FACTION} say it is coming back.</li>
+          <li>[back,!turned,!stays] Last season {NAME} came to the colony's land and got away. The hunters of {FACTION} say it is coming back.</li>
+          <li>[back,turned] Last season {NAME} turned aside before it reached the colony's land. The hunters of {FACTION} say it is coming this way again.</li>
+          <li>[back,stays] Last season {NAME} stayed on the colony's land after the fight and has kept to itself since. The hunters of {FACTION} say it will turn on the colony again.</li>
         </texts>
         <defaultOption>1</defaultOption>
         <options>
@@ -171,8 +173,10 @@
           <li>{NAME} will be here within a day. Get the colony's fighters ready.</li>
         </accepted>
         <notes>
-          <li>[came,help] {NAME}, a huge {KIND}, has come onto the colony's land {WAY} and is attacking. Hunters of {FACTION} have come with it to help.</li>
-          <li>[came,!help] {NAME}, a huge {KIND}, has come onto the colony's land {WAY} and is attacking.</li>
+          <li>[came,!roused,help] {NAME}, a huge {KIND}, has come onto the colony's land {WAY} and is attacking. Hunters of {FACTION} have come with it to help.</li>
+          <li>[came,!roused,!help] {NAME}, a huge {KIND}, has come onto the colony's land {WAY} and is attacking.</li>
+          <li>[came,roused,help] {NAME}, the huge {KIND} that stayed on the colony's land, is attacking again. Hunters of {FACTION} have come to help.</li>
+          <li>[came,roused,!help] {NAME}, the huge {KIND} that stayed on the colony's land, is attacking again.</li>
           <li>[fled] {NAME} is badly hurt and running away.</li>
           <li>[leaving] {NAME} has stopped attacking and is leaving the colony's land.</li>
           <li>[died] {NAME} has died of its wounds.</li>
@@ -182,15 +186,22 @@
           <li>[killed,!tamed] {NAME} is dead</li>
           <li>[killed,tamed] {NAME} is tamed</li>
           <li>[driven] {NAME} was driven off</li>
-          <li>[left] {NAME} has left</li>
+          <li>[left,!turned,!stays] {NAME} has left</li>
+          <li>[left,turned] {NAME} turned aside</li>
+          <li>[left,stays] {NAME} stopped attacking</li>
+          <li>[driven,stays] {NAME} stopped attacking</li>
         </endTitles>
         <ends>
           <li>[killed,!tamed] {NAME} is dead. The colony keeps its body and a trophy from it, and {FACTION} honour the colony for the kill.</li>
           <li>[killed,tamed] {NAME} has been tamed and belongs to the colony now. {FACTION} honour the colony for it.</li>
-          <li>[driven,!last] {NAME} ran off badly hurt. The hunters of {FACTION} think it will come back next season.</li>
-          <li>[driven,last] {NAME} ran off badly hurt, and the hunters of {FACTION} think it will stay away now.</li>
-          <li>[left,!last] {NAME} left the colony's land. The hunters of {FACTION} think it will come back next season.</li>
-          <li>[left,last] {NAME} left the colony's land, and the hunters of {FACTION} think it will stay away now.</li>
+          <li>[driven,!stays,!last] {NAME} ran off badly hurt. The hunters of {FACTION} think it will come back next season.</li>
+          <li>[driven,!stays,last] {NAME} ran off badly hurt, and the hunters of {FACTION} think it will stay away now.</li>
+          <li>[left,!turned,!stays,!last] {NAME} left the colony's land. The hunters of {FACTION} think it will come back next season.</li>
+          <li>[left,!turned,!stays,last] {NAME} left the colony's land, and the hunters of {FACTION} think it will stay away now.</li>
+          <li>[left,turned,!last] {NAME} turned aside before it reached the colony's land. The hunters of {FACTION} think it will come this way again next season.</li>
+          <li>[left,turned,last] {NAME} turned aside before it reached the colony's land, and the hunters of {FACTION} think it will stay away now.</li>
+          <li>[driven|left,stays,!last] {NAME} has stopped attacking, but it could not find its way off the colony's land and stays there, keeping to itself. The hunters of {FACTION} think it will turn on the colony again next season.</li>
+          <li>[driven|left,stays,last] {NAME} has stopped attacking, but it could not find its way off the colony's land and stays there, keeping to itself. The hunters of {FACTION} think it will not attack again.</li>
         </ends>
         <good><li>killed</li><li>driven</li></good>
       </li>

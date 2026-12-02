@@ -211,6 +211,15 @@ namespace ColonyCouncil
         /// Where the prisoner's stay stands, in this order: dead, taken in by the colony, let go, off the map (escaped),
         /// the days held, else still holding.
         /// </summary>
+        /// <summary>
+        /// A thing their people come for (a messenger's letter, a keepsake found, the cache from the ruins) still in someone's
+        /// pack this long after they came for it: it is taken from there and paid for at once, so the quest never waits on a
+        /// pack for good.
+        /// </summary>
+        public const int HeldTooLongTicks = 60000;
+
+        public static bool HeldTooLong(int due, int now) => due > 0 && (long)now - due > HeldTooLongTicks;
+
         public static PrisonerEnd PrisonerOutcome(bool dead, bool ours, bool released, bool onMap, bool heldDays)
         {
             if (dead) return PrisonerEnd.Died;

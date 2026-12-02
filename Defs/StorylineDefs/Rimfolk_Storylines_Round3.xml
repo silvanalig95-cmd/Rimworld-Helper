@@ -21,6 +21,7 @@
       <li>[place,outcome:declined] the colony did not build it</li>
       <li>[watch,outcome:seen] a light seen at the {KIND} during the watch</li>
       <li>[watch,outcome:unwatched] nobody kept the watch</li>
+      <li>[watch,outcome:quiet] the watch kept, and nothing seen</li>
       <li>[watch,outcome:declined] the colony did not keep the watch</li>
       <li>[offering,outcome:given] the offering given</li>
       <li>[offering,outcome:notgiven] no offering in time</li>

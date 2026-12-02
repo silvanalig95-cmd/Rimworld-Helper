@@ -527,6 +527,9 @@ namespace ColonyCouncil
                 var m = Missions.ById(s.missionId);
                 if (m == null) MissionLost(s);
                 else if (!m.Open) MissionEnded(m, m.state, m.outcome);
+                // Under way long past its time: something it waits on never came to pass. It ends (its part's own cleanup
+                // runs: a colonist away comes home), so no part holds every other mission back for good.
+                else if (m.state == MissionState.Active && StorylineMath.Overdue(m.deadline, now)) Missions.Finish(m, MissionState.Failed, "ended", null);
                 else if (map != null) r?.Hourly(s, map, now);
                 return;
             }
@@ -568,7 +571,11 @@ namespace ColonyCouncil
         {
             s.due = now + GenDate.TicksPerHour * hours;
             s.tries += hours;
-            if (s.tries > StorylineMath.GiveUpDays * 24f) End(s, StorylineMath.Faded, s.Map);
+            if (!StorylineMath.GivenUp(s.tries)) return;
+            // A fading that can't play out now either (a fight on the map) closes without its scene: fading it again would
+            // only wait again, and again, without end.
+            if (StorylineMath.CloseWithoutScene(s.next, s.tries)) Close(s, StorylineMath.Faded, Context(s, s.Map));
+            else End(s, StorylineMath.Faded, s.Map);
         }
 
         /// <summary>The next part offered now: its event fired, reading this storyline. Not now while another mission is open, a question waits or a fight is on.</summary>
@@ -642,6 +649,13 @@ namespace ColonyCouncil
                     return;
                 }
             }
+            Close(s, key, ctx);
+        }
+
+        /// <summary>It has ended: how it ended kept, its letter and chronicle line, and the people it kept let go.</summary>
+        private static void Close(Storyline s, string key, HappeningContext ctx)
+        {
+            if (s == null || !s.Running) return;
             s.ending = key;
             s.endedTick = Now;
             s.next = null;

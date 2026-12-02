@@ -368,8 +368,19 @@ namespace ColonyCouncil
                     m.a = watcher;
                     if (m.tally >= m.target)
                     {
-                        Seen(m, s, place, map, watcher);
-                        return;
+                        // Whether anything comes is the god's own (its will on it, Gods/GodWill.cs), rolled once, at the moment it
+                        // would: stage 1, the sign; stage 2, nothing comes, and the watch is kept to its end all the same.
+                        if (m.stage == 0) m.stage = GodWill.Roll(DreamRules.GodOf(s), map, DreamFlow.SignChance) ? 1 : 2;
+                        if (m.stage == 1)
+                        {
+                            Seen(m, s, place, map, watcher);
+                            return;
+                        }
+                        if (m.tally >= DreamFlow.WatchTicks)
+                        {
+                            Quiet(m, s, place, map, watcher);
+                            return;
+                        }
                     }
                 }
             }
@@ -407,6 +418,13 @@ namespace ColonyCouncil
             Say(watcher, m, "seen");
             s.Set("seen");
             End(m, MissionState.Done, "seen", new LookTargets(place), watcher.LabelShort);
+        }
+
+        /// <summary>The watch kept to its end, and nothing came over the place: the dreamer believes the dream all the same.</summary>
+        private void Quiet(Mission m, Storyline s, Thing place, Map map, Pawn watcher)
+        {
+            Say(watcher, m, "quiet");
+            End(m, MissionState.Done, "quiet", new LookTargets(place), watcher.LabelShort);
         }
 
         public override LookTargets Targets(Mission m) => m.thing != null && m.thing.Spawned ? new LookTargets(m.thing) : LookTargets.Invalid;

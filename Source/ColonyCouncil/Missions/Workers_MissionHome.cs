@@ -900,8 +900,13 @@ namespace ColonyCouncil
         {
             var letter = Letter(m);
             if (letter == null || !HomeQuests.OnMap(letter, map)) return;
-            // Being carried this moment: looked at again shortly.
-            if (!letter.Spawned) return;
+            // Being carried this moment: looked at again shortly. Kept in someone's pack a day past the time their people
+            // came for it: taken from there, and paid, at once.
+            if (!letter.Spawned)
+            {
+                if (HomeQuestsMath.HeldTooLong(m.due, now)) Done(m, map, true);
+                return;
+            }
             m.stage = 4;
             m.lastLook = now;
             if (!Couriers.CollectThings(map, new List<Thing> { letter }, m.faction, HomeQuests.PayThings(m, m.reward))) Done(m, map, true);

@@ -39,6 +39,16 @@ namespace ColonyCouncil
         /// <summary>The second people gone, at war with the colony, or hidden: it can't go on with them.</summary>
         public static bool OtherGone(Storyline s) => s.other == null || s.other.defeated || s.other.Hidden || s.other.HostileTo(Faction.OfPlayer);
 
+        /// <summary>
+        /// The chance stopped fighters force their way in, as the shared harm budget has it now (HarmKinds.StoryFight: the
+        /// setting, the storyteller, other hurts lately): none with the storylines' fights off.
+        /// </summary>
+        public static float ForceChanceNow(float baseChance) =>
+            Harm.On && Harm.SystemOn(HarmKinds.StoryFight.system) ? Harm.Chance(HarmKinds.StoryFight, baseChance) : 0f;
+
+        /// <summary>Whether they force their way in this time (one roll of <see cref="ForceChanceNow"/>).</summary>
+        public static bool Forces(float baseChance) => Rand.Chance(ForceChanceNow(baseChance));
+
         /// <summary>Their goodwill toward each other changed by <paramref name="change"/> (the game's relations between peoples: war at -75).</summary>
         public static void Between(Faction a, Faction b, int change, string reason)
         {
@@ -513,7 +523,8 @@ namespace ColonyCouncil
                     }
                     if (!there && now - m.lastLook < GenDate.TicksPerHour * 4) return;
                     if (now - m.lastLook < QuarrelFlow.GateHours * GenDate.TicksPerHour) return;
-                    if (Rand.Chance(QuarrelFlow.ForceChance(QuarrelRules.Defenders(map), fighters.Count))) Force(m, s, map, fighters, now);
+                    // Forcing their way in is a fight a storyline brings: within the shared harm budget (HarmKinds.StoryFight).
+                    if (QuarrelRules.Forces(QuarrelFlow.ForceChance(QuarrelRules.Defenders(map), fighters.Count))) Force(m, s, map, fighters, now);
                     else
                     {
                         Lords.Leave(fighters);
@@ -662,6 +673,7 @@ namespace ColonyCouncil
                 }
             }
             LordMaker.MakeNewLord(outlaws, new LordJob_AssaultColony(outlaws, false, true, false, false, false), map, fighters);
+            HarmBook.Instance?.Came(HarmKinds.StoryFight, now);
             s.Set("forced");
             m.stage = 3;
             m.lastLook = now;
@@ -691,7 +703,7 @@ namespace ColonyCouncil
                     sheet.Goodwill(s.giver, first);
                     sheet.Goodwill(s.other, other);
                     var map = m?.Map ?? ctx.map;
-                    float chance = map == null ? 0.2f : QuarrelFlow.ForceChance(QuarrelRules.Defenders(map), Fighters(m, map).Count);
+                    float chance = QuarrelRules.ForceChanceNow(map == null ? 0.2f : QuarrelFlow.ForceChance(QuarrelRules.Defenders(map), Fighters(m, map).Count));
                     sheet.Play((chance >= 0.3f ? "CC_Storyline_Impact_StopLikely" : "CC_Storyline_Impact_Stop").Translate().Resolve(), "CC_Storyline_Impact_StopBrief".Translate().Resolve());
                     break;
                 }

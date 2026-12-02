@@ -432,6 +432,7 @@ namespace ColonyCouncil
                     }
                     if (StorylineKit.CardOut(s) || now - m.lastLook < VaultFlow.CardAfterHours * GenDate.TicksPerHour) return;
                     m.stage = 3;
+                    m.lastLook = now;
                     var c = s.thing;
                     if (!StorylineKit.Ask(Card, s, m, map, ctx => ctx.place = c)) Answered(m, s, StorylineKit.Context(s, m, map), 0, true);
                     return;
@@ -441,7 +442,10 @@ namespace ColonyCouncil
                     {
                         Missions.Goodwill(m, -m.goodwill);
                         End(m, MissionState.Failed, "lost");
+                        return;
                     }
+                    // A card lost without an answer: kept sealed, the default (the case would otherwise wait for an answer forever).
+                    if (!StorylineKit.CardOut(s) && now - m.lastLook > GenDate.TicksPerHour * 2) Answered(m, s, StorylineKit.Context(s, m, map), 0, true);
                     return;
                 case 4:
                 {
@@ -553,6 +557,7 @@ namespace ColonyCouncil
                 var mech = PawnGenerator.GeneratePawn(kind, mechs);
                 GenSpawn.Spawn(mech, CellFinder.RandomClosewalkCellNear(at, map, 2), map);
                 LordMaker.MakeNewLord(mechs, new LordJob_AssaultColony(mechs, false, false, false, false, false), map, new List<Pawn> { mech });
+                HarmBook.Instance?.Came(HarmKinds.StoryFight, Find.TickManager.TicksGame);
                 s.name = mech.LabelShort;
                 s.Set("machine");
                 StorylineKit.NoteLetter(P, s, m, map, "machine", new LookTargets(mech), LetterDefOf.ThreatBig);

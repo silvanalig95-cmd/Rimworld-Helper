@@ -27,7 +27,7 @@ namespace ColonyCouncil
             switch (part)
             {
                 case "place": return new[] { "built", "notbuilt" };
-                case "watch": return new[] { "seen", "unwatched" };
+                case "watch": return new[] { "seen", "quiet", "unwatched" };
                 case "offering": return new[] { "given", "notgiven" };
             }
             return new string[0];
@@ -47,6 +47,8 @@ namespace ColonyCouncil
                     return End("lost");
                 case "watch":
                     if (outcome == "seen") return To("offering", 2f, 5f, "seen");
+                    // The watch kept, and nothing came over the place (the god's own): the dream comes back all the same.
+                    if (outcome == "quiet") return To("offering", 2f, 5f, "nowatch");
                     // Nobody kept the watch, or the colony would not: the dream comes back all the same.
                     if (outcome == "unwatched" || outcome == StorylineMath.Declined) return To("offering", 2f, 5f, "nowatch");
                     return End("lost");
@@ -85,6 +87,15 @@ namespace ColonyCouncil
         /// so it never comes the moment someone arrives.
         /// </summary>
         public static float SignAt(float roll) => WatchHours * (0.5f + 0.5f * Clamp(Safe(roll), 0f, 1f));
+
+        /// <summary>The whole watch, in ticks: kept this long with nothing seen, it ends quiet.</summary>
+        public static int WatchTicks => (int)Math.Round(WatchHours * 2500f);
+
+        /// <summary>
+        /// The sign's chance before the god's will is on it (Gods/GodWill.cs: GodWill.Roll): a god with every reason to come
+        /// comes, one with none rarely. The gods come when they have a reason.
+        /// </summary>
+        public const float SignChance = 1f;
 
         /// <summary>Days to bring the offering, as every dream's demand of the gods' worship (WorshipMath.DemandDays).</summary>
         public const float OfferingDays = 3f;

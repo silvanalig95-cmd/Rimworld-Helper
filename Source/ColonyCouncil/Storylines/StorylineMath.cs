@@ -69,6 +69,24 @@ namespace ColonyCouncil
         /// <summary>A part that can't come yet (another mission open, a fight on) is tried again; after this long the storyline fades.</summary>
         public const float GiveUpDays = 20f;
 
+        /// <summary>Waited for its moment longer than <see cref="GiveUpDays"/> (counted in hours): it fades.</summary>
+        public static bool GivenUp(int triesHours) => triesHours > GiveUpDays * 24f;
+
+        /// <summary>
+        /// A fading that is itself waiting for its moment (a fight on the map) and has waited past <see cref="GiveUpDays"/>:
+        /// it closes without its scene, rather than fading again (which would only wait again).
+        /// </summary>
+        public static bool CloseWithoutScene(string next, int triesHours) => GivenUp(triesHours) && next == "end:" + Faded;
+
+        /// <summary>
+        /// A part's mission still under way this long after its own time ran out is ended: something it waited on never came to
+        /// pass (a beast that can't find its way off the land, a card lost), and no part may hold every other mission back for good.
+        /// Every part's own waits past its time are shorter than this.
+        /// </summary>
+        public const float OverdueDays = 10f;
+
+        public static bool Overdue(int deadline, int now) => deadline > 0 && (long)now - deadline > (long)(OverdueDays * DayTicks);
+
         /// <summary>A storyline as the pace sees it.</summary>
         public struct Run
         {

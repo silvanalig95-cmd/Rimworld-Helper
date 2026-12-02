@@ -229,10 +229,12 @@ namespace ColonyCouncil
         public static readonly HarmKind CampNight = new HarmKind("campNight", "something comes in the night for a neighbour's camp (quests)", "quests", 0.006f, false);
 
         /// <summary>
-        /// A fight a storyline brings to the colony (storylines, round 3: Storylines/StorylineRaiders.cs, StorylineVault.cs): the
-        /// raiders' small raid that tests the colony, the raid that comes for a price refused, and the machine in a sealed case
-        /// opened. The game's own raid or the game's own machine, within the budget; when the budget holds it back, the raiders
-        /// keep away and the case holds old goods instead. A part the colony took on, a few a year at most.
+        /// A fight a storyline brings to the colony (storylines, round 3: Storylines/StorylineRaiders.cs, StorylineVault.cs; and,
+        /// since the review of the quests and storylines, StorylineBeast.cs and StorylineQuarrel.cs): the raiders' small raid that
+        /// tests the colony, the raid that comes for a price refused, the machine in a sealed case opened, the beast coming down
+        /// the valley, and the fighters who force their way in at the gate. The game's own raid, machine, beast or band, within
+        /// the budget; when the budget holds it back, the raiders keep away, the case holds old goods instead, the beast turns
+        /// aside before it reaches the land, and the fighters turn back. A part the colony took on, a few a year at most.
         /// </summary>
         public static readonly HarmKind StoryFight = new HarmKind("storyFight", "a fight a storyline brings to the colony (quests)", "quests", 0.006f, false);
 

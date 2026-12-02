@@ -77,6 +77,8 @@ namespace ColonyCouncil
             string label = labelKey.Translate(s.other.Name.Named("OTHERPEOPLE"), (s.tale ?? "").Named("KIND")).Resolve();
             string text = textKey.Translate(s.other.Name.Named("OTHERPEOPLE"), (s.tale ?? "").Named("KIND"), (s.giver?.Name ?? "?").Named("FACTION")).Resolve();
             if (!Raids.Send(map, s.other, points, label, text)) return null;
+            // A storyline's fight came: the budget's storyline fights rest a while, as after any hurt.
+            HarmBook.Instance?.Came(HarmKinds.StoryFight, Find.TickManager.TicksGame);
             return map.lordManager.lords.Where(l => !before.Contains(l) && l.faction == s.other).SelectMany(l => l.ownedPawns).Where(p => p != null).Distinct().ToList();
         }
 

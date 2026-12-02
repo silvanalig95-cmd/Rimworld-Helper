@@ -454,10 +454,27 @@ namespace ColonyCouncil
             Note(m, map, "came", new LookTargets(sick), MessageTypeDefOf.NeutralEvent);
         }
 
-        /// <summary>Those still in the colony's beds stay its guests until they can walk, as the game's guests do.</summary>
+        /// <summary>
+        /// Those still in the colony's beds stay its guests until they are well, and then walk home (World/Region/TakenIn.cs:
+        /// the colony's beds for other peoples' hurt and sick, home when well, or after twenty days on their feet); the part's
+        /// end no longer looks after them, so without this nobody would send them home.
+        /// </summary>
         public override void Release(Mission m)
         {
             foreach (var p in m.group.Where(p => p != null && !p.Dead && !p.Spawned && m.started < 0 && p.GetCaravan() == null)) Arrivals.Discard(p);
+            if (m.started < 0) return;
+            var s = Story(m);
+            foreach (var p in m.group.Where(p => p != null && !p.Dead && p.Spawned && !p.IsPrisoner && p.Faction != Faction.OfPlayer && p.HostFaction == Faction.OfPlayer).ToList())
+            {
+                try
+                {
+                    TakenIn.Add(p, s?.giver ?? p.Faction, p.Map, TakenInMath.Wounded, m.place);
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("storyline: the sick still in bed", e);
+                }
+            }
         }
 
         public override LookTargets Targets(Mission m)
