@@ -95,6 +95,8 @@ namespace ColonyCouncil
             else if (EventRecordMath.BesidesOn(S.ownTimerShare))
                 how.Add("CC_Record_How_Both".Translate(EventRecordMath.BesidesDays(S.ownTimerShare).ToString("0.#").Named("DAYS")).Resolve());
             else how.Add("CC_Record_How_Storyteller".Translate());
+            // Every storyteller's own pace as the settings have it (Story/StoryPace.cs).
+            how.Add("CC_Record_How_Pace".Translate(StoryPace.Events.ToStringPercent().Named("EVENTS"), StoryPace.Threats.ToStringPercent().Named("THREATS")).Resolve());
             if (!RimfolkPatches.On)
             {
                 how.Add("CC_Record_How_NoHooks".Translate());

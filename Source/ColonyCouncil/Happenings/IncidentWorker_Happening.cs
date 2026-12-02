@@ -40,11 +40,18 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>Not while another of Rimfolk's letters waits for an answer, and rarely right after one.</summary>
+        /// <summary>An event that comes because a fight is on (help in a fight): the storyteller may draw it then.</summary>
+        protected virtual bool ComesInAFight => false;
+
+        /// <summary>
+        /// Not while another of Rimfolk's letters waits for an answer, nor on top of a fight at the home unless it comes for
+        /// the fight (as Rimfolk's own timer waits for both: the storyteller's slot goes to one of its own events then), and
+        /// rarely right after one.
+        /// </summary>
         public override float ChanceFactorNow(IIncidentTarget target)
         {
             float f = base.ChanceFactorNow(target);
-            if (HappeningTracker.WaitingAt(target as Map)) return 0f;
+            if (HappeningTracker.WaitingAt(target as Map) || !ComesInAFight && MapFacts.ThreatOn(target as Map)) return 0f;
             var t = CouncilGameComponent.Instance?.happenings;
             if (t != null && Find.TickManager.TicksGame - t.lastFiredTick < GenDate.TicksPerDay * 1.5f) f *= 0.3f;
             // With more than one colony, a quarantine shuts only its own colony's gates (with one, it is in the base chance).

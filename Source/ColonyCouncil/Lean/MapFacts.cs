@@ -114,14 +114,27 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// The game's danger rating of the map (its music and its story danger), as Rimfolk's quiet things read it: low
-        /// becomes none when the only hostiles keep away (<see cref="ThreatOn"/>); high (an attack under way, someone hurt,
-        /// a raid) stays as the game has it. None for no map.
+        /// The game's danger rating of the map (its music and its story danger), as Rimfolk's quiet things read it: the
+        /// game's own while a hostile that doesn't keep away is on the map (<see cref="ThreatOn"/>: a raid, an attack under
+        /// way, a manhunter), none while the only hostiles keep away (MapFactsMath.Danger). The game rates high by a group's
+        /// strength alone however far off it keeps (and for anyone of the colony hurt in the last seconds while they are
+        /// there), so a high rating has the threat flag looked at again when it is older than the game's own rating, and a
+        /// raid that has just come counts at once. None for no map.
         /// </summary>
         public static StoryDanger DangerOf(Map map)
         {
             var r = map?.dangerWatcher?.DangerRating ?? StoryDanger.None;
-            return r == StoryDanger.Low && !ThreatOn(map) ? StoryDanger.None : r;
+            if (r == StoryDanger.None) return r;
+            bool threat = r == StoryDanger.High ? Of(map).ThreatWithin(MapFactsMath.HighRecheckTicks) : ThreatOn(map);
+            return (StoryDanger)MapFactsMath.Danger((int)r, threat);
+        }
+
+        /// <summary><see cref="Threat"/>, a "no" looked at again when it is older than <paramref name="ticks"/>.</summary>
+        private bool ThreatWithin(int ticks)
+        {
+            int now = Now;
+            if (!threat && threatAt != Fresh.Never && (now < threatAt || now - threatAt >= ticks)) threatAt = Fresh.Never;
+            return Threat;
         }
 
         /// <summary>A hostile keeping away is left out when none of the colony is within this many cells of it.</summary>

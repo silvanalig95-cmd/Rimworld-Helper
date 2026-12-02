@@ -1276,6 +1276,13 @@ namespace ColonyCouncil
             if (!customsMoved) MoveCustoms();
             if (nextTick < 0) nextTick = now + Interval();
             if (now < GenDate.TicksPerDay * 5) return;
+            // Not on top of a fight at this colony's home: its questions wait for the fight to end, as Rimfolk's events do (a
+            // raid's aftermath comes once it is over; the schedule's next comes the first hour after).
+            if (MapFacts.ThreatOn(HomeMap))
+            {
+                EventRecord.Held(EventRecordMath.HeldAskFight);
+                return;
+            }
             // The aftermath of a raid on this colony's own home brings its own questions, outside the usual rhythm.
             int threat = Find.Maps.Where(m => m.IsPlayerHome && (colony == null || m == colony.Map)).Select(m => m.storyState.LastThreatBigTick).DefaultIfEmpty(0).Max();
             if (threat > 0 && now - threat > GenDate.TicksPerHour * 6 && now - threat < GenDate.TicksPerDay * 1.5f

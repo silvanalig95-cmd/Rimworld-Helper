@@ -9,8 +9,11 @@
 // happenings, sickness, traders, visitors and quests, in the first year and the two after; then each way's levers on
 // Rimfolk's own happenings over a year or an arc. Caravans on the road and friends sent in a fight are left out: they
 // depend on where the colony goes and when it is attacked. A way whose big threats over the years come above the
-// classic pace by more than a twentieth fails the run (exit code 1). Printed, nothing written:
-//   dotnet run -c Release --project Tools/Balance -- --storytellers [repo root] [--runs N] [--seed S]
+// classic pace by more than a twentieth fails the run (exit code 1). With --pace every storyteller plays at the event and
+// threat density Rimfolk sets by default (Story/StoryPace.cs, StoryPaceMath's defaults, or --events F --threats F), a way's
+// named happenings split into its threats and the rest; --pace-before scales those happenings all by the event density,
+// as before the storyteller review. Printed, nothing written:
+//   dotnet run -c Release --project Tools/Balance -- --storytellers [repo root] [--runs N] [--seed S] [--pace|--pace-before]
 
 using System.Globalization;
 using System.Xml.Linq;
@@ -67,7 +70,19 @@ namespace Balance
             {
                 if (args[i] == "--runs") runs = int.Parse(args[i + 1]);
                 if (args[i] == "--seed") seed = int.Parse(args[i + 1]);
+                if (args[i] == "--events") ev = float.Parse(args[i + 1], CultureInfo.InvariantCulture);
+                if (args[i] == "--threats") th = float.Parse(args[i + 1], CultureInfo.InvariantCulture);
             }
+            picksBefore = args.Contains("--pace-before");
+            if (args.Contains("--pace") || picksBefore)
+            {
+                if (!args.Contains("--events")) ev = StoryPaceMath.EventsDefault;
+                if (!args.Contains("--threats")) th = StoryPaceMath.ThreatsDefault;
+            }
+            ev = StoryPaceMath.Clamp(ev);
+            th = StoryPaceMath.Clamp(th);
+            if (ev != 1f || th != 1f)
+                Console.WriteLine($"At the pace: everyday events x{ev:0.00}, threats x{th:0.00}; a way's named happenings " + (picksBefore ? "all by the event density (before)." : "by their own kind (after)."));
             var doc = XDocument.Load(Path.Combine(root, "Defs", "StorytellerDefs", "Rimfolk_Storytellers.xml"));
             var tellers = new List<(string name, List<XElement> comps, StoryWayExtensionLite ext, float deeds)>
             {
@@ -150,6 +165,19 @@ namespace Balance
             Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "| {0} | {1} | {2:0.0} | {3:0} | {4:0.0} | {5:0.0} | {6:0.0} | {7:0.0} | {8:0.0} | {9:0.0} | {10:0.0} | {11:0.0} | {12:0.0} |",
                 name, year, t.big, t.points, t.small, t.picks, t.misc, t.sick, t.traders, t.visitors, t.travellers, t.orbital, t.quests));
 
+        // ================= The pace (Story/StoryPace.cs) =================
+
+        /// <summary>The event and threat densities the parts are scaled by (1: as written).</summary>
+        private static float ev = 1f, th = 1f;
+
+        /// <summary>A way's named happenings all by the event density, as before the storyteller review.</summary>
+        private static bool picksBefore;
+
+        private static bool IsThreat(string what) => what == "ThreatBig" || what == "ThreatSmall";
+
+        /// <summary>A part's factor: its threats' or its everyday events'.</summary>
+        private static float PaceOf(string what) => IsThreat(what) ? th : ev;
+
         // ================= One colony's years =================
 
         private static Tally[] Play(List<XElement> comps, float deeds, Random rng)
@@ -179,6 +207,7 @@ namespace Balance
                     {
                         float on = F(c, "onDays"), off = F(c, "offDays");
                         var range = Range(c.Element("numIncidentsRange")?.Value ?? "1");
+                        range = (StoryPaceMath.Count(range.min, PaceOf(what)), StoryPaceMath.Count(range.max, PaceOf(what)));
                         var curve = Curve(c.Element("acceptPercentFactorPerThreatPointsCurve"));
                         for (double start = minDays; start < total; start += on + off)
                         {
@@ -199,7 +228,7 @@ namespace Balance
                     case "StorytellerCompProperties_WayVisits":
                     {
                         if (what == "friends") break;
-                        float perYear = F(c, "baseIncidentsPerYear");
+                        float perYear = StoryPaceMath.Count(F(c, "baseIncidentsPerYear"), ev);
                         string lever = c.Element("lever")?.Value ?? StoryWaysMath.Visitors;
                         for (double start = minDays; start < total; start += YearDays)
                         {
@@ -217,7 +246,7 @@ namespace Balance
                     }
                     case "StorytellerCompProperties_CategoryMTB":
                     {
-                        float mtb = F(c, "mtbDays");
+                        float mtb = StoryPaceMath.Mtb(F(c, "mtbDays"), PaceOf(cat));
                         if (Targets(c).Contains("World")) break;
                         for (int day = (int)Math.Ceiling(minDays); day < total; day++)
                             if (rng.NextDouble() < 1 - Math.Exp(-1.0 / mtb)) At(day, t => Count(t, cat == "Misc" ? "misc" : "other", day));
@@ -238,8 +267,14 @@ namespace Balance
                     }
                     case "StorytellerCompProperties_WayPicks":
                     {
-                        float mtb = F(c, "mtbDays");
                         var picks = c.Element("picks").Elements("li").ToList();
+                        bool PickThreat(XElement p) => Category.TryGetValue(p.Element("incident").Value, out var pc) && IsThreat(pc);
+                        // At the pace: its threats by the threat density and the rest by the event density (StoryPace), or all by
+                        // the event density as before the review.
+                        float own = F(c, "mtbDays");
+                        float share = StoryPaceMath.ThreatShare(picks.Where(PickThreat).Sum(p => F(p, "weight")), picks.Sum(p => F(p, "weight")));
+                        float mtb = picksBefore ? StoryPaceMath.Mtb(own, ev) : StoryPaceMath.MixedMtb(own, share, ev, th);
+                        float Weight(XElement p) => picksBefore ? F(p, "weight") : StoryPaceMath.MixedWeight(F(p, "weight"), PickThreat(p), ev, th);
                         var last = new Dictionary<string, double>();
                         for (int day = (int)Math.Ceiling(minDays); day < total; day++)
                         {
@@ -248,7 +283,7 @@ namespace Balance
                             var trouble = StoryWaysMath.TroubleOf(StoryWaysMath.ArcCycle(day), seed);
                             var fit = picks.Where(p => Fits(p, Quarter(day), phase, trouble)).ToList();
                             if (fit.Count == 0) continue;
-                            var w = fit.Select(p => F(p, "weight") * StoryWaysMath.PickRecency(last.TryGetValue(p.Element("incident").Value, out var l) ? (float)(day - l) : float.NaN)).ToList();
+                            var w = fit.Select(p => Weight(p) * StoryWaysMath.PickRecency(last.TryGetValue(p.Element("incident").Value, out var l) ? (float)(day - l) : float.NaN)).ToList();
                             double x = rng.NextDouble() * w.Sum();
                             int pick = 0;
                             while (pick < w.Count - 1 && x >= w[pick]) x -= w[pick++];
@@ -262,7 +297,7 @@ namespace Balance
                     {
                         // A way's named quests, counted with the quests: about one every so many days (each needing its quest to be
                         // one the game can offer then, which only the game knows: here every time).
-                        float mtb = F(c, "mtbDays");
+                        float mtb = StoryPaceMath.Mtb(F(c, "mtbDays"), ev);
                         for (int day = (int)Math.Ceiling(minDays); day < total; day++)
                             if (rng.NextDouble() < 1 - Math.Exp(-1.0 / mtb)) At(day, t => t.quests++);
                         break;
@@ -271,6 +306,7 @@ namespace Balance
                     {
                         float on = F(c, "onDays");
                         var range = Range(c.Element("numIncidentsRange")?.Value ?? "1");
+                        range = (StoryPaceMath.Count(range.min, ev), StoryPaceMath.Count(range.max, ev));
                         for (double start = 0; start < total; start += on)
                         {
                             int n = RoundRandom(range.min + rng.NextDouble() * (range.max - range.min), rng);
