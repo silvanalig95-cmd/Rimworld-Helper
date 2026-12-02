@@ -10,16 +10,25 @@ test suite slow down when several run at once); pieces in the same area, or that
 after another, the later one starting from the merged earlier one. The player's bug reports are fixed in the main
 tree at once, alongside whatever runs. Each piece is merged as its own release, checks after every merge.
 
-## Start here for a new chat (17 November 2026)
+## Start here for a new chat (2 December 2026)
 
-**Where things stand.** The newest release is 0.265.0 (17 November 2026: what the gods leave behind), pushed on `claude/gifted-noether-32w12b` (the last
-session's branch) and on `claude/charming-pasteur-9qbjle` (the branch CLAUDE.md names). A new session works on the
-branch its own instructions give it, starting from that state, and pushes it and `claude/charming-pasteur-9qbjle`
-(`git push -u origin <its branch>`, then `git push origin <its branch>:claude/charming-pasteur-9qbjle`). The tree is
-clean, no worktree agent is running and nothing is half built. The last four releases were the quests: 0.261.0 six
-single quests at home, 0.262.0 the storyline frame with three storylines, 0.263.0 seven more single quests, 0.264.0
-four more storylines (`docs/quests-proposals.md` marks each). Nothing of them has been seen in the game yet; each
-release's entry below says what to try.
+**Where things stand.** The newest release is the top round of `Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml` (and
+`About/About.xml`'s modVersion); on 2 December 2026 it went from 0.346.0 to 0.376.0 and beyond, pushed on
+`claude/peaceful-maxwell-rpqlwu` (that session's branch) and on `claude/charming-pasteur-9qbjle` (the branch CLAUDE.md
+names). A new session works on the branch its own instructions give it, starting from that state, and pushes it and
+`claude/charming-pasteur-9qbjle` (`git push -u origin <its branch>`, then `git push origin <its
+branch>:claude/charming-pasteur-9qbjle`). On 2 December the player asked for "another large content expansion & review
+& improvement" and to "just keep going until i have no tokens": content rounds 9 to 11 and a review of nearly every
+part of Rimfolk were built in worktrees and released one by one (the Done entries of 2 December below, newest first;
+each says what was not tried in the game). The reviews' notes are `docs/review-*.md`; the content rounds'
+`docs/content-round-*.md`. Look at the top entries of 2 December for anything still under way and check `git worktree
+list`: a worktree left from a session that ended is stale and can be removed once its branch is merged or dropped.
+Open questions for the player from that day: Rimfolk's hail comes about once a century (base chance 0.8; about 4 would
+match the game's flashstorm), and an early spring, a winter without snow and the cold coming early each come in about
+one year in ten (`docs/review-rounds-8-to-10.md`); the "ERR" quest's cause (A RimWorld of Magic's Seers have no basic
+member kind) is noted at 0.354.0.
+
+The state of 17 November 2026, kept for reference: the newest release was then 0.265.0 (what the gods leave behind).
 
 **What is open, in the order the lead would take it** (nothing here is built until the player says "go", "do this now"
 or the like; CLAUDE.md, "New ideas and requests go on the to-do list first"; bug fixes come before features).
