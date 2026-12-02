@@ -1417,7 +1417,9 @@ namespace ColonyCouncil
             if (ctx.faction == null || ctx.faction.HostileTo(Faction.OfPlayer)) return "CC_R11C_NoNeighbours".Translate().Resolve();
             if (favour) return ctx.faction.PlayerGoodwill < R11CMath.FavourFrom ? "CC_R11C_NoFavour".Translate(ctx.faction.Named("FACTION")).Resolve() : null;
             int price = Price(ctx);
-            return ctx.map.resourceCounter.Silver < price ? "CC_Dilemma_NotEnough".Translate(price, ThingDefOf.Silver.label).ToString() : null;
+            // The silver in the stores no answer given already promised, as the courier who takes it reads it (Couriers.TakeFromStoresFor;
+            // the review of casting, second part).
+            return VarietyUtil.InStores(ctx.map, ThingDefOf.Silver) < price ? "CC_Dilemma_NotEnough".Translate(price, ThingDefOf.Silver.label).ToString() : null;
         }
 
         public override void Describe(DilemmaContext ctx, ImpactSheet sheet)

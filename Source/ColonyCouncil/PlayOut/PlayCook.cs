@@ -36,6 +36,20 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// The raw food an answer held for this feast (<see cref="Hold"/>) and not yet cooked: what it spent (at most what the
+        /// meals on the pot take, once it is on), less what is cooked already; none once the cooking is over, when what is left
+        /// stays in the stores. Counted as promised by the next answer that takes raw food (PlayCarry.Promised; the review of
+        /// casting, second part).
+        /// </summary>
+        public static int Held(PlayOut p)
+        {
+            if (p == null || p.kind != PlayKind.Feast || p.cookOver || p.state != PlayState.Pending || p.cookUnits <= 0) return 0;
+            var bill = p.cookBill;
+            int per = bill?.recipe != null && !bill.DeletedOrDereferenced ? Units(bill.recipe) : 0;
+            return ReviewCastingMath.FeastHeld(p.cookUnits, p.cookMeals, per, p.cooked);
+        }
+
+        /// <summary>
         /// On the feast's clock while it waits to start: puts the pot on when the feast is near, and true while the feast
         /// should wait for the cooking.
         /// </summary>

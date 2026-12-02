@@ -184,3 +184,164 @@ moving-on question's "Ask them to join", older than this review), poolcheck, `pl
 ## Mods that would help
 
 None of the fixes needs a mod.
+
+# Second part
+
+The first part left five things: the social events and the outsiders' talk were not read; a camp's good turn named any
+colonist; an envoy packing before the walk out could be cast; about 120 places of the events read the stores as they stand;
+and an answer whose B died or left was given all the same. This part takes them up by the same rules: only people with an
+inner life, nobody away or setting out, nobody down or in a mental break for a part that walks or talks, life stages
+respected, nobody in two parts.
+
+Read: `Social/` (`SocialEvents.cs`, `Together.cs`, `Family.cs`, `FamilyLife.cs`, `FamilyBonds.cs`, `FamilyNames.cs`,
+`FamilyInheritance.cs`, `FamilyYears.cs`, `WeddingPlans.cs`, `MovingOn.cs`, `MovingOnHeld.cs`, `MovingOnTown.cs`, `Bonds.cs`,
+`Moments.cs`, `Banishment.cs`, `SocialWeb.cs`, `Round5Together.cs`, `WorldReactions.cs`, `Autonomy.cs`, `FightSides.cs`,
+`Talk/`, `Groups/`, `Gossip/`), `Interactions.cs`, `Interplay/`, `Touches/`, `ColonyLife/`, `Aspirations/GoalRewards.cs`
+(the toast), `Outsiders/` (`Outsiders.cs`, `OutsiderTalk.cs`, `OutsiderAuto.cs`, `OutsiderOutcomes.cs`),
+`Text/Facts/FactsWho.cs`, `Strangers/` (`Encounters.cs`, `Nuisances.cs`, `Nemeses.cs`), `Visitors/` (`Callers.cs`,
+`KeepOut.cs`, `IdleHours.cs`); the camps' good turns (`Camps/Camp.cs` `Format`, `CampKinds.cs` `Blessed` and `MoreHelp`,
+`CampKindsLand.cs` `LandHelp`, `CampCarry.cs` `Brought`, `CampRequests.cs` `MendGear`); every way one of the colony sets out
+(`Diplomacy/EnvoysAbroad.cs`, `WardsAbroad.cs`, `Post/OwnRiders.cs`, `Peoples/Events2/SeasonAway.cs`, `PeoplesF2.cs`,
+`Events3/ThiefTrail.cs`, `Storylines/StorylineWell.cs`) and what casts or calls people meanwhile (`PlayOuts.CanTakePart`
+and `CanJoin`, `Together.Able`); every reader of `PlayCarry.Have` and `VarietyUtil.InStores` (about 110) and the errands and
+couriers they stand beside (`PlayGroups.cs`, `PlayCook.cs`, `Couriers/`); and the answers' play-outs that take B
+(`DilemmaEffect_Visit`, `DilemmaEffect_Lesson`, the carry-out, the gatherings), with every council question and event answer
+that uses them.
+
+The fixes are kept by `Tools/Tests/ReviewCasting2Tests.cs`; the rules are in `Dilemmas/ReviewCastingMath.cs` (its second
+part). Five of the first part's checks read changed lines and were brought up to date.
+
+## Fixed (second part)
+
+Most serious first.
+
+1. **About a hundred of the events' own checks read promised goods as still in the stores** (`PlayCarry.Have`,
+   `PlayOut/PlayCarry.cs:193`, about 65 readers; `VarietyUtil.InStores`, `Happenings/Workers_Variety.cs:92`, about 45). The
+   events' prices, loans, sales, offerings, tributes, pacts' carts, ransoms, deals and the letters' answers checked the
+   stores as they stood, so two answers within hours (a world event's silver, then a trader's price) offered the same
+   silver, and the second courier came for what was gone. Now both helpers leave out what an answer given already promised
+   and an errand or a courier has yet to take (`PlayCarry.Promised`, worked out once for the check), so every one of their
+   readers counts it as gone without a hand edit. The shelves as they stand are kept as their own count (`PlayCarry.Stocked`,
+   `VarietyUtil.Stocked`) for the few readers whose promise it is: the errand looking for its own goods (`PlayGroups.cs:354`
+   and `:591`, which would have given up at once), the carry-out's greying, which weighs the shelves against the promised
+   count itself (`PlayOutGroupEffects.cs:406`), and the stone for a work that stays, read before and after its errand
+   (`Peoples/Events7/WorkThatStays.cs:388`; the promised count would have read the errand's own share as taken and set the
+   stone down at the work as well). The promised count now also holds the raw food an answer set aside for a feast and not
+   yet cooked (`PlayCook.Held`, `PlayOut/PlayCook.cs:44`: all of it before the pot is on, then what the meals on the pot take
+   less what is cooked, none once the cooking is over; `ReviewCastingMath.FeastHeld`) and the particular things a courier is
+   still to collect (a neighbour's cargo, a sold piece), counted by their own thing. Two payment checks that read the game's
+   own count were moved onto the same helpers: a world event's silver paid at the answer (`World/SituationEffects.cs:644`)
+   and the runner sent for what the colony is short of (`Dilemmas/DilemmaWorkers_Round11Council.cs:1422`).
+2. **The day's social events, the outsiders' talk and the comet's stargazer cast a raised undead or a ghoul.** The social
+   events read the free colonists (`Social/SocialEvents.cs:169` `Available`), so with a necromancer in the colony a walking
+   corpse had a late-night talk, a quarrel over chores or a lesson; the colonist who chats with a visitor, by themselves or
+   at the colony's word (`Outsiders/OutsiderTalk.cs:605`, `OutsiderAuto.cs:160` `FreeColonist`), and those who come to watch
+   a bout and cheer (`OutsiderOutcomes.cs:1050`) were never asked for an inner life; the comet's stargazer was chosen by a
+   mood check a raised undead always passes, its mood pinned at full (`Touches/VisualTouches.cs:607` `Idle`); the colony's
+   talk named one as its newcomer or best cook (`Social/Talk/TalkScene.cs:108`). Two council questions in `Social/` still
+   cast from the free colonists: whether a couple takes one name (`FamilyNames.cs:313`) and a wedding's plans
+   (`WeddingPlans.cs:153`, whose couple was not checked for an inner life at all). Now all read the colony's people
+   (`MapFacts.PeopleOf`) or ask `People.HasInnerLife`.
+3. **One packing or walking out to set off was stopped, pulled in or asked about.** An envoy or a ward takes food for the
+   road first (the game's own `TakeInventory`), with the walk out queued after it, and `People.SettingOut` read only the job
+   at hand; now it reads the queue as well, when it holds anything (`People.cs:38`). A gathering or an errand the person was
+   asked to before took them off the road, since the play-outs' own check knew nothing of setting out
+   (`PlayOuts.CanJoin`, `PlayOut/PlayOuts.cs:815`), and the envoy's walk ended with the word that they didn't leave after
+   all. The moments between two (`Together.Able`, `Social/Together.cs:51`, which every moment and every line said to
+   someone asks) stopped them for a word. The moving-on questions asked one setting out for a season whether they wanted to
+   leave the colony (`MovingOn.Could`, `Social/MovingOn.cs:34`), and the strangers' encounters and the small nuisances cast
+   them (`Strangers/Encounters.cs:256`, `Nuisances.cs:132`). Now none do.
+4. **An answer that needs B could be given after B died or left.** A council question or an event whose answer has B walk
+   somewhere, has someone walk out to sit with B, or has B teach (`DilemmaEffect_Visit`, `DilemmaEffect_Lesson`; 105
+   answers of 89 council questions and 36 answers of 33 events) was given when B had died since the asking: nothing was set
+   going, and the outcome said that B sat up with the sick or taught the child. Now such an answer is greyed out with "{B}
+   has died or left the colony since this was asked, and can't take part" (`CC_RC_BGone`; `PlayOut/PlayOutEffects.cs:385`
+   and `:515`). Whether B was the colony's at the asking is kept with the question as it is for A (`DilemmaContext.bOurs`,
+   `Dilemmas/Dilemmas.cs:1451`; gone by `DilemmaGoneMath`'s rule, `ReviewCastingMath.Gone`); an event's B, never marked, is
+   gone only when dead. An answer that only names B stands, as the first part reasoned for a coming of age with its
+   mentor, and the default answer can always be given (then nothing is set going).
+5. **A baby took a grown part.** The one who raises a cup to a life goal or a mod's aim at the next gathering, else at
+   supper (`Aspirations/GoalRewards.cs:149`, `ColonyLife/ModAims.cs:136`), the friend who leads a quiet wedding's toast
+   (`Social/WeddingPlans.cs:121`), the friend who admires a try-out aloud (`ColonyLife/TryOuts.cs:174`) and the one who sits
+   with an expecting mother (`Social/FamilyLife.cs:278`; family first, so her baby came first; one in a mental break too,
+   and the visit fell through with nobody coming) could each be a baby. The one who gives up their room to a colonist kept
+   from leaving could be a child, a baby or a raised undead with a room (`Social/MovingOnHeld.cs:441`). None now.
+6. **A camp's good turn named any colonist, a child or a baby among them** (`Camps/CampKindsLand.cs:1419`, the fishers' and
+   the salvagers'; the blessing, the show, the song and the survey, `CampKinds.cs:191`, `:253`, `:301`, `:340`; what a camp
+   carried over, `CampCarry.cs:403`): "waved at {A} to come and take it", "walked {A} out to show them a seam". Now a
+   grown-up, up and about if anyone is (`IncidentWorker_Happening.OneToName`); a camp's words with nobody named name the
+   first grown-up up and about, not the first colonist of all (`Camp.cs:220`); the news of the road is never told to a baby
+   crawling by the fire (`CampKinds.cs:317`).
+7. **A child outsider was a teen in the talk** (`Text/Facts/FactsWho.cs:48`): under twenty years was enough, so a child of
+   eight said "More every year, and I'm not a child, whatever they tell you." Now a teen is under twenty and past childhood
+   (`ReviewCastingMath.Teen`), as the colony's own are.
+
+## Looked at and left (second part)
+
+- **Interplay** (the seats' days, the physician's rounds, the marshal's word, the chaplain, the elders): its people are the
+  colony's own with an inner life (`Interplay.Ours`), and each moment happens only when the two are together and up
+  (`Together.When`).
+- **The colony's talk** (`Social/Talk/`): `Talk.Eligible` and `EligibleChild` ask for an inner life and the life stage;
+  children have their own topics. **Groups, the social web, bonds, reputations and deeds, the heart**: each has its own
+  `Eligible` or `Public` with an inner life and no babies.
+- **The family's moments**: reunions and family suppers are moments and play-outs that look at each person when they
+  happen; the kin in the cells are cast through the roles. A room left goes to one with an inner life
+  (`FamilyInheritance.cs:88`); the family years' remark is between two of the line who are together.
+- **Visitors**: the colony's people at their leisure near a visitor (`SmallHabits.CanListen`), the carrier of a collector's
+  piece (`Callers.CanStand`, which asks `PlayOuts.Interruptible`, never true on the walk out) and the one who brings food
+  out (`KeepOut.CanCarry`, through `PlayOuts.CanTakePart`) are sound. A raised undead may carry a piece out to a collector:
+  carrying is labour, which the undead do.
+- **Nobody in two parts**: every pair is picked apart (`SocialEvents.Cast`, the sitter and the mother, the toast's raiser
+  and the one toasted, the couple and their friend, the room's giver and taker); a camp's member and the colonist it names
+  are of different peoples.
+- **The game's own interactions** (`Interactions.cs`): the game picks who talks; Rimfolk only weighs a topic.
+- **The camps' heal and mend**: the patient and the one whose gear is mended are those beside a camper or walked to
+  (`Together.Can`), a child among them as the words allow.
+
+## To watch (second part)
+
+- **The default answer that needs B.** It can always be given, so with B gone nothing is set going and its outcome still
+  names B. Fourteen council questions have such a default, the coming of age's paths among them (a lesson with the mentor).
+- **The game's own count.** About 80 places read the game's resource counter directly (`resourceCounter.Silver`,
+  `GetCount`); most weigh needs (the steel and wood the council looks at, the ambitions' goals, the advisor). Two payment
+  checks were moved onto the shared helpers; a contest's and a challenge's stake (`Workers_Challenges.cs:231`,
+  `Workers_NewEvents.cs:495`, taken later) still read the stores as they stand.
+- **Kinds and particular things.** A courier's particular things count against their own thing only (a neighbour's
+  medicine is not counted against "medicine"); goods of a kind (raw food, meals) count against the same kind's word only,
+  as in the first part.
+- **The runner's fallback.** The runner sent for what the colony is short of takes the silver at once when no courier comes
+  (`DilemmaWorkers_Round11Council.cs:1444`); with the silver promised, only its default answer, if it is that one, can reach
+  it.
+- **Banishment's own list** (`Banishment.ColonyAt`) does not leave out one away on their walk out for a season; an envoy is
+  held by their tie.
+- **A wait's every tick.** Two jobs that wait on another person (`Social/Together.cs:314`, `Diplomacy/Schemes.cs:999`) ask
+  `Together.Able` every tick, which now also looks at the job at hand by name and, only when one is queued, the queue.
+
+## Each piece (second part)
+
+| Piece | Found | Changed |
+|---|---|---|
+| PlayCarry.Have, VarietyUtil.InStores (about 110 readers) | promised goods read as in the stores | they leave out what is promised; `Stocked` for the errand's own (fix 1) |
+| PlayCarry.Promised | a feast's held raw food, a courier's particular things not counted | counted (fix 1) |
+| SituationEffects' silver, the R11C runner | the game's own count | the shared helpers (fix 1) |
+| SocialEvents.Available, FamilyNames, WeddingPlans | the free colonists | the colony's people (fixes 2, 3) |
+| OutsiderTalk, OutsiderAuto, OutsiderOutcomes, VisualTouches.Idle, TalkScene | no inner life asked | asked (fix 2) |
+| People.SettingOut | packing not counted | the queue read (fix 3) |
+| PlayOuts.CanJoin, Together.Able, MovingOn.Could, Encounters, Nuisances | one setting out taken | left out (fix 3) |
+| DilemmaEffect_Visit, DilemmaEffect_Lesson | B gone, the answer given | greyed out (fix 4) |
+| The toasts, the sitter, the try-out's friend, the room's giver | a baby, a child | the life stage asked (fix 5) |
+| The camps' good turns, Camp.Format | any colonist | a grown-up (fix 6) |
+| FactsWho | a child read as a teen | not (fix 7) |
+| Interplay, Talk, Groups, SocialWeb, Bonds, Reputations, Visitors, Interactions | sound | - |
+| Banishment.ColonyAt | one setting out for a season counted | to watch |
+
+## The checks (second part)
+
+Build (only the expected warning), the def validator (0 errors), the tests ("All tests passed", the second part's checks
+among them), labelcheck, almanaccheck against HEAD, save_estimate `--strict` (one flag kept with a waiting question, no
+new collection), interaction_audit `--open`, playout_audit (its candidates as before), poolcheck,
+`plainlist_audit.py --check`, `event_coverage.py --check`, and nothing the DLL uses changed in 1.7.
+
+## Mods that would help (second part)
+
+None of the fixes needs a mod.

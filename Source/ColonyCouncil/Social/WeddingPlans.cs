@@ -117,7 +117,8 @@ namespace ColonyCouncil
                 }
                 else if (w.style == Quiet)
                 {
-                    var friend = map.mapPawns.FreeColonistsSpawned.Where(o => o != x && o != y && !o.IsQuestLodger() && o.relations != null)
+                    // The one who raises the toast: one of the colony's people, never a baby (the review of casting, second part).
+                    var friend = MapFacts.PeopleOf(map).Where(o => o != x && o != y && !o.DevelopmentalStage.Baby() && o.relations != null)
                         .OrderByDescending(o => o.relations.OpinionOf(x) + o.relations.OpinionOf(y)).FirstOrDefault();
                     new DilemmaEffect_Toast
                     {
@@ -147,12 +148,15 @@ namespace ColonyCouncil
             if (comp == null || !CanHappenNow(map)) return false;
             if (map.lordManager.lords.Any(l => l.LordJob is LordJob_Joinable_MarriageCeremony)) return false;
             int now = Find.TickManager.TicksGame;
-            foreach (var a in MapFacts.ResidentsOf(map).Where(p => p.DevelopmentalStage.Adult() && p.relations != null).InRandomOrder())
+            // The couple from the colony's people at home (never a raised undead or a ghoul, nor one walking out to set off: the
+            // review of casting, second part), as the council's other questions are.
+            var people = MapFacts.PeopleOf(map);
+            foreach (var a in people.Where(p => p.DevelopmentalStage.Adult() && p.relations != null).InRandomOrder())
             {
                 foreach (var r in a.relations.DirectRelations.Where(r => r.def == PawnRelationDefOf.Fiance).ToList())
                 {
                     var b = r.otherPawn;
-                    if (b == null || b.Dead || !b.IsFreeColonist || !b.Spawned || b.Map != map || b.IsQuestLodger()) continue;
+                    if (b == null || !people.Contains(b)) continue;
                     if (now - r.startTicks < GenDate.TicksPerDay * 2 || WeddingPlans.Planned(a, b)) continue;
                     string key = WishWorker_ShareBed.PairKey(a, b);
                     if (comp.weddingAsked.Contains(key)) continue;

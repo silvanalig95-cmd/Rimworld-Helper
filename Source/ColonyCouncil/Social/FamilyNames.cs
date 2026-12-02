@@ -310,7 +310,7 @@ namespace ColonyCouncil
         {
             ctx = null;
             if (CouncilGameComponent.Instance == null || !CanHappenNow(map)) return false;
-            var pawns = MapFacts.ResidentsOf(map).Where(p => People.HasInnerLife(p) && !p.DevelopmentalStage.Juvenile()).ToList();
+            var pawns = MapFacts.PeopleOf(map).Where(p => !p.DevelopmentalStage.Juvenile()).ToList();
             var pairs = new List<(Pawn a, Pawn b)>();
             foreach (var a in pawns)
                 foreach (var b in pawns)

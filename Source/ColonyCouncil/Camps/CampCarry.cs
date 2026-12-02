@@ -399,7 +399,8 @@ namespace ColonyCouncil
         private void Brought(Pawn p, CampCarry c, int n, Thing look)
         {
             var colonists = IncidentWorker_Happening.Colonists(map);
-            var a = colonists.RandomElementWithFallback();
+            // The one of the colony its words name: a grown-up, up and about if anyone is (the review of casting, second part).
+            var a = IncidentWorker_Happening.OneToName(map);
             string text;
             switch (c.help)
             {

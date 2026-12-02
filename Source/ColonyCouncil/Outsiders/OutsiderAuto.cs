@@ -159,7 +159,8 @@ namespace ColonyCouncil
         /// </summary>
         private static bool FreeColonist(Pawn c, int now)
         {
-            if (c == null || c.DevelopmentalStage.Juvenile() || c.IsQuestLodger() || c.GetLord() != null) return false;
+            // One of the colony's people: never a raised undead or a ghoul (the review of casting, second part).
+            if (c == null || c.DevelopmentalStage.Juvenile() || c.IsQuestLodger() || c.GetLord() != null || !People.HasInnerLife(c)) return false;
             if (!(c.health?.capacities?.CapableOf(PawnCapacityDefOf.Talking) ?? false)) return false;
             if (OutsiderTalk.Busy(c)) return false;
             if (lastBy.TryGetValue(c.thingIDNumber, out int t) && !OutsiderAutoMath.ColonistRested(t, now)) return false;

@@ -188,7 +188,7 @@ namespace ColonyCouncil
             var blessed = DefDatabase<ThoughtDef>.GetNamedSilentFail("Council_Camp_Blessing");
             foreach (var c in colonists.Where(c => !(c.story?.traits?.HasTrait(TraitDefOf.Psychopath) ?? false)))
                 CouncilGameComponent.GiveThought(c, blessed);
-            Tell(Text("CC_Camp_HelpTitle"), HelpText("blessing", elder, colonists.RandomElement(), 0, null, errandTo), LetterDefOf.PositiveEvent, false);
+            Tell(Text("CC_Camp_HelpTitle"), HelpText("blessing", elder, IncidentWorker_Happening.OneToName(map), 0, null, errandTo), LetterDefOf.PositiveEvent, false);
         }
 
         /// <summary>The good turns of the newer kinds of camp. False if none came about today.</summary>
@@ -250,7 +250,7 @@ namespace ColonyCouncil
                         }
                         Arrivals.Say(star, Bubble(star));
                     }
-                    Tell(Text("CC_Camp_HelpTitle"), HelpText("show", star, colonists.RandomElement()), LetterDefOf.PositiveEvent, false);
+                    Tell(Text("CC_Camp_HelpTitle"), HelpText("show", star, IncidentWorker_Happening.OneToName(map)), LetterDefOf.PositiveEvent, false);
                     return true;
                 }
                 case "blessing":
@@ -298,7 +298,7 @@ namespace ColonyCouncil
                             CouncilGameComponent.GiveThought(c, heard);
                         Arrivals.Say(player, Bubble(player));
                     }
-                    Tell(Text("CC_Camp_HelpTitle"), HelpText("song", player, colonists.RandomElement()), LetterDefOf.PositiveEvent, false);
+                    Tell(Text("CC_Camp_HelpTitle"), HelpText("song", player, IncidentWorker_Happening.OneToName(map)), LetterDefOf.PositiveEvent, false);
                     return true;
                 }
                 case "milk":
@@ -312,8 +312,9 @@ namespace ColonyCouncil
                 case "tales":
                 {
                     // News from the road: a colonist sitting with one of them right now hears it (Together), the one who
-                    // has spent the most time at their fire first, and learns a little of how to listen.
-                    var listener = colonists.Where(c => here.Any(h => Together.Can(h, c))).OrderByDescending(c => warmth.TryGetValue(c, out int w) ? w : 0).FirstOrDefault();
+                    // has spent the most time at their fire first, and learns a little of how to listen; never a baby crawling
+                    // by (the review of casting, second part).
+                    var listener = colonists.Where(c => !c.DevelopmentalStage.Baby() && here.Any(h => Together.Can(h, c))).OrderByDescending(c => warmth.TryGetValue(c, out int w) ? w : 0).FirstOrDefault();
                     if (listener == null) return false;
                     var teller = here.Where(h => Together.Can(h, listener)).RandomElement();
                     listener.skills?.Learn(SkillDefOf.Social, 300f);
@@ -336,7 +337,7 @@ namespace ColonyCouncil
                     if (seam.Count == 0) return false;
                     surveys++;
                     var surveyor = here.OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Mining)?.Level ?? 0).First();
-                    ColonyCouncil.Tell.Letter(NewsKind.World, Importance.Notable, null, Text("CC_Camp_HelpTitle"), HelpText("survey", surveyor, colonists.RandomElement(), 0, ore.label),
+                    ColonyCouncil.Tell.Letter(NewsKind.World, Importance.Notable, null, Text("CC_Camp_HelpTitle"), HelpText("survey", surveyor, IncidentWorker_Happening.OneToName(map), 0, ore.label),
                         LetterDefOf.PositiveEvent, new LookTargets(seam[0]), faction);
                     return true;
                 }

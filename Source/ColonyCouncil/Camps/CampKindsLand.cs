@@ -1414,7 +1414,9 @@ namespace ColonyCouncil
             int given = GiveAway(from, give);
             if (given <= 0 || what == null) return false;
             var by = Here.Where(p => !p.DevelopmentalStage.Juvenile()).RandomElementWithFallback();
-            Tell(Text("CC_Camp_HelpTitle"), HelpText(h, by, IncidentWorker_Happening.Colonists(map).RandomElementWithFallback(), given, what.label), LetterDefOf.PositiveEvent, false);
+            // The one of the colony waved over to take it: a grown-up, up and about if anyone is, never a child or a baby (the
+            // review of casting, second part); so the good turns of the other kinds (CampKinds.MoreHelp, CampCarry.Brought).
+            Tell(Text("CC_Camp_HelpTitle"), HelpText(h, by, IncidentWorker_Happening.OneToName(map), given, what.label), LetterDefOf.PositiveEvent, false);
             return true;
         }
 

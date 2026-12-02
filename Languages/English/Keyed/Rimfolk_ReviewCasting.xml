@@ -8,4 +8,10 @@
   -->
   <CC_RC_Promised>Needs {0} {1}: {2} of those in the stores are promised already, still to be carried out or collected</CC_RC_Promised>
 
+  <!--
+    The second part of the review (docs/review-casting.md): an answer that needs B to walk, sit with someone or teach
+    (DilemmaEffect_Visit, DilemmaEffect_Lesson) is greyed out when B died or left the colony after the question was put.
+  -->
+  <CC_RC_BGone>{PAWN} has died or left the colony since this was asked, and can't take part.</CC_RC_BGone>
+
 </LanguageData>

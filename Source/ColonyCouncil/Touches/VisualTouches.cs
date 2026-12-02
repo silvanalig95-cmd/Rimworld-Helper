@@ -600,11 +600,14 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>Wandering about with nothing to do, and free to stop.</summary>
+        /// <summary>
+        /// One of the colony's people wandering about with nothing to do, and free to stop: never a raised undead, whose mood is
+        /// pinned at full and sent them to gaze at the comet (the review of casting, second part).
+        /// </summary>
         private static bool Idle(Pawn p) =>
             p != null && p.Spawned && !p.Downed && !p.Drafted && !p.InMentalState && p.Awake() && p.jobs != null && p.mindState != null
             && p.mindState.IsIdle && (p.CurJobDef == JobDefOf.Wait_Wander || p.CurJobDef == JobDefOf.GotoWander)
-            && p.GetLord() == null && !p.DevelopmentalStage.Baby() && !HealthAIUtility.ShouldSeekMedicalRest(p)
+            && p.GetLord() == null && !p.DevelopmentalStage.Baby() && People.HasInnerLife(p) && !HealthAIUtility.ShouldSeekMedicalRest(p)
             && (p.timetable == null || p.timetable.CurrentAssignment != TimeAssignmentDefOf.Sleep);
 
         /// <summary>Someone outside says a line about the sky or the weather Rimfolk brought. Sometimes, if anyone is in view.</summary>

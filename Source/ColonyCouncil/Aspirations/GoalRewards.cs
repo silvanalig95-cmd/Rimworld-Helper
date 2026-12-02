@@ -144,7 +144,9 @@ namespace ColonyCouncil
             var p = a.pawn;
             if (!PlayOuts.On || !p.Spawned || !p.Map.IsPlayerHome) return false;
             var map = p.Map;
-            var close = map.mapPawns.FreeColonistsSpawned.Where(o => o != p && !o.IsQuestLodger() && People.HasInnerLife(o) && o.relations != null
+            // Never their baby (family, and often the fondest): a baby raised the cup at supper and said the toast (the review
+            // of casting, second part).
+            var close = map.mapPawns.FreeColonistsSpawned.Where(o => o != p && !o.IsQuestLodger() && People.HasInnerLife(o) && !o.DevelopmentalStage.Baby() && o.relations != null
                                                                      && (o.relations.OpinionOf(p) >= 20 || Family.Of(o, p) || LovePartnerRelationUtility.LovePartnerRelationExists(o, p))).ToList();
             if (close.Count == 0) return false;
             var friend = close.OrderByDescending(o => o.relations.OpinionOf(p)).First();

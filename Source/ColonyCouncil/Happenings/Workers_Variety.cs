@@ -84,8 +84,15 @@ namespace ColonyCouncil
         private static IEnumerable<Thing> Stored(Map map, ThingDef def) =>
             map.listerThings.ThingsOfDef(def).Where(t => t.Spawned && !t.IsForbidden(Faction.OfPlayer) && t.IsInAnyStorage());
 
-        /// <summary>How many of this sit in the colony's stockpiles and shelves (not forbidden).</summary>
-        public static int InStores(Map map, ThingDef def) => map == null || def == null ? 0 : Stored(map, def).Sum(t => t.stackCount);
+        /// <summary>
+        /// How many of this sit in the colony's stockpiles and shelves (not forbidden) that no answer given already has promised
+        /// to an errand or a courier still to take them (PlayCarry.Promised, worked out once for the check): what the events read
+        /// before they offer or take goods (the review of casting, second part).
+        /// </summary>
+        public static int InStores(Map map, ThingDef def) => map == null || def == null ? 0 : ReviewCastingMath.Free(Stocked(map, def), PlayCarry.Promised(map, null, def));
+
+        /// <summary>How many of this sit in the colony's stockpiles and shelves (not forbidden), promised or not.</summary>
+        public static int Stocked(Map map, ThingDef def) => map == null || def == null ? 0 : Stored(map, def).Sum(t => t.stackCount);
 
         /// <summary>Takes this many out of the stores. False (and nothing taken) when there aren't enough.</summary>
         public static bool TakeFromStores(Map map, ThingDef def, int n)

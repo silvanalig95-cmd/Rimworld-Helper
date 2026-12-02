@@ -401,8 +401,9 @@ namespace ColonyCouncil
             var map = ctx?.map ?? HappeningTracker.HomeMap();
             int need = Need(ctx);
             var def = Def(ctx);
-            // What an answer given already promised, and an errand or a courier has yet to take, counts as gone (PlayCarry.Promised).
-            string why = PlayCarry.Why(map, what, def, PlayCarry.Have(map, what, def), need, out int promised);
+            // What an answer given already promised, and an errand or a courier has yet to take, counts as gone (PlayCarry.Promised),
+            // weighed against the shelves as they stand (PlayCarry.Stocked).
+            string why = PlayCarry.Why(map, what, def, PlayCarry.Stocked(map, what, def), need, out int promised);
             return why?.Translate(need, PlayCarry.Label(what, def), promised).ToString();
         }
 
