@@ -1059,7 +1059,8 @@ most sense." So, in this order, three builds at a time:
   the lands (R13L, released 0.389.0); a review of rounds 12 and 13's workers against the game (RR12, released 0.390.0); content round 14,
   events of faith, drink and the neighbours (R14, released 0.391.0); a review of round 14 against
   the game (RR14, released 0.392.0); a review of the shared
-  answer effects (visits, work parties, handed-over work, bills, blueprints, couriers) against the game (RAE, released 0.393.0). The player asked on 2
+  answer effects (visits, work parties, handed-over work, bills, blueprints, couriers) against the game (RAE, released 0.393.0); a review of
+  the shared casting, timing and conditions of the questions and events, and goods promised twice (RCA). The player asked on 2
   December for a shareable mod page in the style of a Workshop page (overview, detailed features, an extensive
   quality-of-life list, screenshots if possible): published as a private page
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
