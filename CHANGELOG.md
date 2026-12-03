@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Move a group of things together
+
+*3 December 2026, version 0.417.0*
+
+- Select several things the colony can reinstall, with a box or Shift-clicks, and press "Move together" beside the game's Reinstall. The whole group follows the mouse as the game's ghosts, green where a piece fits and red where it doesn't, and a note by the mouse says how many fit and why the rest don't.
+- Q and E, the rotate buttons or the mouse wheel turn the group a quarter at a time about its middle, every piece keeping its place beside the others. While a group is held, the wheel turns it and the camera doesn't zoom.
+- A click orders every piece that fits to be reinstalled at its new place, as the game's Reinstall does, and the rest stay where they stand. What stands on a selected piece, such as pots on a table, or hangs on a selected wall comes along.
+- A group set down partly over its old place, a cell to the side or turned where it stands, is uninstalled piece by piece and never taken apart. The button has its own key under Options, Keyboard, Rimfolk, with none set at first.
+
 ## A click on a picture in About this picture
 
 *3 December 2026, version 0.416.1*

@@ -1242,7 +1242,7 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
-- **Under way (3 December 2026, the player's go "Build it now"): move a group of things together.** The player, with a screenshot of a
+- **Done (3 December 2026, 0.417.0, the player's go "Build it now"): move a group of things together.** The player, with a screenshot of a
   dining table, its eight chairs and two flower pots: "It would be really awesome if I had ways to easier move certain
   items on the map. For example, here, if I could either drag and, hold and drag, select the table and all the chairs
   at once, or, select them each individually with Shift, and then, could kind of maybe with a hotkey press, click and
@@ -1265,6 +1265,36 @@ most sense." So, in this order, three builds at a time:
   The player's picks: turning with Q and E and the mouse wheel too (the wheel turns instead of zooming only while a group
   is held); a click moves what fits and leaves the rest where it stands; what stands on or against a selected piece
   (pots on a table, a lamp on a wall) comes along even if not selected.
+  Built (`Source/ColonyCouncil/Building/`: `GroupMoveMath.cs` pure, `GroupMove.cs`, `Designator_MoveTogether.cs`,
+  `GroupMovePatches.cs`): "Move together" (`Patch_GroupMoveGizmo` on `Building.GetGizmos`, once for the selection, the
+  game's Install icon with the count in its corner, key `Council_Key_MoveTogether` under Rimfolk with none set) shows for
+  two or more things the colony can reinstall (the game's Reinstall rule: the colony's, `Minifiable`, not marked for
+  deconstruction; MinifyEverything widens it by itself), or one with something on it. `GroupMove.Pick` adds what stands
+  on a selected piece (a non-edifice above `FloorEmplacement` wholly on its cells: no conduits or rugs) and what hangs on
+  a selected wall (`GenConstruct.GetAttachedBuildings` and wall-hung neighbours facing it). Held, the group draws as the
+  game's ghosts (`GhostDrawer.DrawGhostThing`, the game's can/can't-place colours), its old places outlined faintly, a
+  note by the mouse (`GroupMoveNote`: picked up and coming along, pills for what fits, what won't and the turn, up to 3
+  reasons with the staying piece's icon, the keys). Fit: `GenConstruct.CanPlaceBlueprintAt_NewTemp` with the group's
+  own pieces and their old install blueprints skipped; when that says no near the group's own pieces, a step-by-step
+  copy of the game's checks with them left out; up to 8 rounds (a piece that fails stays and the rest are checked
+  against it); a wall moves only with all hung on it; no two pieces on one cell unless one stands on the other. Q and E,
+  the rotate buttons and the wheel turn it a quarter about the middle of all it covers, always counted from the layout
+  picked up (`GroupMoveMath.Occupied` / `CentreFor`, the game's footprint rule for uneven sizes); the wheel is used up
+  in `CameraDriver.CameraDriverOnGUI` while a group is held (one turn per 0.15 s) and the zoom kept in
+  `CameraDriver.Update` as a backstop. The click (`GroupMove.Carry`): old install blueprints of the pieces cancelled,
+  then the game's `PlaceBlueprintForReinstall` for each that fits (an Uninstall mark taken off first; skipped where it
+  would wipe anything real), the placing sound, a message that points at what stays. A thing hung on a moving wall goes
+  through `GroupMoves` (a saved MapComponent run in the furniture-moves pass `Sched.RareRearrange`): marked to uninstall,
+  the wall's order placed once it is off, the thing's install order once the wall stands; entries end on arrival,
+  cancelling, or after 15 days, with a message. Never taken apart: `GenConstruct.HandleBlockingThingJob` and
+  `WorkGiver_DeconstructForBlueprint.JobOnThing` get a postfix (`GroupMoveMath.BlockerJob`) that swaps a deconstruct of a
+  piece being moved (in a group move under way, or with an install blueprint of its own) for the game's Uninstall,
+  keeps a deconstruct the player marked, and waits on a wall something moving still hangs on; a group's own cells count
+  as free only while both hooks applied (`GroupMove.SafeOverOwn`). Tests: GroupMoveTests (a builder simulation of 320
+  shuffled orders over a dining set, a workshop and a row of chairs, set down a cell over or turned in place: nothing
+  taken apart or lost). Almanac: the room plans' page, "Moving things together". Preview: `docs/group-move-preview.png`.
+  Only seen in the game: what the placing check's skip leaves out, a reinstall order carried over to the packed thing,
+  the wheel not zooming, mods' walls and things hung on them, Tucked Furniture's tuck after a move, the note's look.
 - **Done (3 December 2026, 0.416.1, the player's own request): a click on a picture in "About this picture".** The
   player, with a screenshot of the window's "The next pictures for them" (two of their own pictures and a pixie's): "these
   images here i should always also be able to right click delete or right click select as image for pawn". Now a click of

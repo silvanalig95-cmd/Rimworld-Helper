@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.417.0</version>
+        <date>3 December 2026</date>
+        <title>Move a group of things together</title>
+        <points>
+          <li>Select several things the colony can reinstall, with a box or Shift-clicks, and press "Move together" beside the game's Reinstall. The whole group follows the mouse as the game's ghosts, green where a piece fits and red where it doesn't, and a note by the mouse says how many fit and why the rest don't.</li>
+          <li>Q and E, the rotate buttons or the mouse wheel turn the group a quarter at a time about its middle, every piece keeping its place beside the others. While a group is held, the wheel turns it and the camera doesn't zoom.</li>
+          <li>A click orders every piece that fits to be reinstalled at its new place, as the game's Reinstall does, and the rest stay where they stand. What stands on a selected piece, such as pots on a table, or hangs on a selected wall comes along.</li>
+          <li>A group set down partly over its old place, a cell to the side or turned where it stands, is uninstalled piece by piece and never taken apart. The button has its own key under Options, Keyboard, Rimfolk, with none set at first.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.416.1</version>
         <date>3 December 2026</date>
         <title>A click on a picture in About this picture</title>
