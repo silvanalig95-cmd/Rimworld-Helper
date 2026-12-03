@@ -260,7 +260,8 @@ namespace ColonyCouncil
         private static float AwaySection(float y, float w)
         {
             var shown = shownCaravans;
-            int count = awayOthers.Count + shown.Count;
+            // The heading counts the colony's people away, each once: a caravan's people are its band, not rows of their own.
+            int count = away.Count;
             y += UiKit.SectionHeading(0f, y, w, "CC_Away_Ours".Translate(), count, folds, "away", out bool open);
             if (!open) return y + 4f;
             if (awayOthers.Count > 0)

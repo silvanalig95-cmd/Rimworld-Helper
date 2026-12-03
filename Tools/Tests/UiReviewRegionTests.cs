@@ -144,6 +144,7 @@ public static class UiReviewRegionTests
         C(hereAway.Contains("UiKitRegion.Band(x, r.y + 30f,") && hereAway.Contains("a.band.AddRange(") && hereAway.Contains("p.RaceProps.Humanlike"),
             "a caravan's people as a band of faces");
         C(hereAway.Contains("if (!(r?.link is Caravan c && shownCaravans.Any(a => a.c == c)))"), "a caravan's people not listed again one line each");
+        C(hereAway.Contains("int count = away.Count;"), "the heading still counts the people away, each once (not the rows)");
         C(hereAway.Contains("UiKit.ThingChip(cx, r.y + 5f, a.toThing, a.toName, null, a.to.Faction, null,") && hereAway.Contains("Words.OnTheMove")
           && hereAway.Contains("Words.Resting"), "on the move or resting as a pill, the town it heads for as a chip with its people's icon");
         C(hereAway.Contains("Cards.ShowOnMap(a.c)") && hereAway.Contains("Drawer.Open(RimfolkWindow.World, a.thing, true)"), "\"Show\" on the region map, a click its card");

@@ -378,7 +378,7 @@ for x0, after in ((bx, False), (ax, True)):
             yy += 22
     yy += 10
     text(x0, yy, K("CC_Away_Ours"), SMALL_B, HEAD)
-    text(x0 + tw(K("CC_Away_Ours"), SMALL_B) + 8, yy + 2, "2" if after else "8", TINY, FAINT)
+    text(x0 + tw(K("CC_Away_Ours"), SMALL_B) + 8, yy + 2, "7", TINY, FAINT)
     yy += 26
     words, skin, hair = away_map
     if after:
