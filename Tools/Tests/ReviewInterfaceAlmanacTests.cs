@@ -12,7 +12,7 @@ using ColonyCouncil;
 /// its own; a row is indented only under a switch under its own heading; the quick setups reach the land, the wild, the
 /// personal touches and the switches that need only the deeper game hooks, as their tooltips say; every Almanac page
 /// named in the code or the defs exists; no Almanac page names a settings page or a window's page that is gone, and every
-/// setting it quotes by its page is a setting of that name; the region window's five views are on "Start here", whose
+/// setting it quotes by its page is a setting of that name; the region window's six views are on "Start here", whose
 /// points are short enough to read; the advice for deep snow reads Rimfolk's own weather page, and no advice leads to a
 /// page shown only with a mod or DLC its worker doesn't need; the letter after an update names every update missed since
 /// the version last seen; every window of a plain size fits a 1280 by 720 screen; the colony news dialog translates its
@@ -214,14 +214,14 @@ public static class ReviewInterfaceAlmanacTests
             }
         C(quoted >= 20, $"read the settings the Almanac quotes with their page ({quoted})");
 
-        // Start here: the region window's five views, the Gods' book among them, and points short enough to read.
+        // Start here: the region window's six views, World events and the Gods' book among them, and points short enough to read.
         var start = pages.TryGetValue("Council_Alm_StartHere", out var sh) ? sh : null;
         C(start != null, "the Start here page is there");
         if (start != null)
         {
             string all = Text(start);
-            C(all.Contains("The region window has five views") && all.Contains("Gods' book") && all.Contains("the colony's own book of the gods"),
-                "Start here names the region window's five views, the Gods' book among them");
+            C(all.Contains("The region window has six views") && all.Contains("Gods' book") && all.Contains("the colony's own book of the gods") && all.Contains("World events:"),
+                "Start here names the region window's six views, World events and the Gods' book among them");
             var headings = start.Descendants("heading").Select(h => h.Value).ToList();
             C(headings.Contains("The windows themselves") && headings.Contains("Portraits"), "Start here keeps the windows' look and the portraits in sections of their own");
             C(Words(start.Element("description")?.Value) <= 250, $"Start here's opening is short ({Words(start.Element("description")?.Value)} words)");

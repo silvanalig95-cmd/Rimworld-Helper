@@ -93,7 +93,8 @@ namespace ColonyCouncil
                         break;
                 }
                 if (s == null) continue;
-                s.page = "WorldHistory";
+                // Its card on the World events page: what it is about, where, and what the colony has done.
+                s.page = "Events";
                 s.key = "world:" + sit.id;
                 yield return s;
             }

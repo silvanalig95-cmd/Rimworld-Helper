@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 861; modelled: 861; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,266 KB** after a year, **4,097 KB** after two, **4,592 KB** after five.
+Saved collections found: 862; modelled: 862; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,284 KB** after a year, **4,117 KB** after two, **4,619 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -57,6 +57,7 @@ Rimfolk's part of the save, roughly: **3,266 KB** after a year, **4,097 KB** aft
 | `Aspirations/Aspirations.cs:counters` | counters of known pawns | known | 165 | 180 | 225 | 19.8 |
 | `Dreams/Dreams.cs:recent` | 80 recent dreams | cap | 80 | 80 | 80 | 19.5 |
 | `Outsiders/OutsiderBook.cs:pairs` | OutsiderBook.MaxPairs pairs, the longest quiet go first; the gone dropped after 30 days | fixed | 60 | 60 | 60 | 19.3 |
+| `World/WorldSituations.cs:history` | 40 past, each with the colony's part and how it ended in words | cap | 6 | 12 | 30 | 19.0 |
 | `Standing.cs:log` | 8 lines per colonist | colonists | 160 | 160 | 160 | 18.8 |
 | `Colonies/TownLayout.cs:table` | per town the colony was: its kept layout, the grids deflated and the def names (64 KB at most a town); none for a town handed over before release 2b | cap | 0 | 1 | 2 | 18.5 |
 | `Arcs/ArcTracker.cs:past` | ArcTracker.MaxPast | cap | 18 | 36 | 90 | 17.6 |
@@ -69,6 +70,7 @@ Rimfolk's part of the save, roughly: **3,266 KB** after a year, **4,097 KB** aft
 | `Social/Groups/GroupTracker.cs:groups` | groups of 3 to 9, the dead and departed dropped daily, ended below two | cap | 6 | 6 | 6 | 14.6 |
 | `Social/Bonds.cs:pairs` | one short line per pair of colonists who met, pairs not both among the colony's people for 60 days dropped daily | pairs | 209 | 209 | 209 | 14.3 |
 | `CouncilGameComponent.cs:history` | a sample a day, 120 days | window | 60 | 120 | 120 | 14.1 |
+| `World/WorldSituation.cs:steps` | per running situation: its letters and answers, WorldEventsMath.MaxSteps at most | fixed | 32 | 32 | 32 | 14.1 |
 | `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent), WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 13.7 |
 | `Animals/AnimalBook.cs:marks` | a temperament for each named or bonded animal, AnimalNatureMath.MaxMarks at most, let go 120 days after last seen | cap | 30 | 60 | 150 | 13.2 |
 | `Gods/GodBook.cs:gods` | the pantheon: one record a god, built once per world, a few more as peoples arise and newborns come | cap | 3 | 6 | 15 | 13.2 |
@@ -115,7 +117,6 @@ Rimfolk's part of the save, roughly: **3,266 KB** after a year, **4,097 KB** aft
 | `Ambitions/Ambitions.cs:lastOffered` | one per ambition def | defs | 87 | 87 | 87 | 7.6 |
 | `Gods/GodBook.cs:vows` | colonists' vows to a god, the open ones and the newest done, GodBook.MaxVows | cap | 6 | 12 | 30 | 7.6 |
 | `Journal.cs:griefSeen` | cleared at 500 | cap | 30 | 60 | 150 | 7.3 |
-| `World/WorldSituations.cs:history` | 40 past | cap | 6 | 12 | 30 | 7.3 |
 | `Building/Suggest/Suggestions.cs:declinedTitles` | with the above: the words they had | fixed | 80 | 80 | 80 | 7.0 |
 | `Epithets/Epithets.cs:holders` | one per title | defs | 80 | 80 | 80 | 7.0 |
 | `Gods/Worship/WorshipBook.cs:marks` | a person's crises (a month), turnings and pilgrimages, WorshipBook.MaxMarks | cap | 12 | 24 | 60 | 7.0 |
@@ -158,6 +159,7 @@ Rimfolk's part of the save, roughly: **3,266 KB** after a year, **4,097 KB** aft
 | `Strangers/Nemeses.cs:all` | 30 that have ended | cap | 3 | 6 | 15 | 4.4 |
 | `Decrees/Decrees.cs:readyAt` | one per decree def | defs | 45 | 45 | 45 | 4.0 |
 | `Persona/Marks.cs:fights` | the last 8 fights won per person, a year at most | colonists | 160 | 160 | 160 | 3.9 |
+| `World/WorldSituations.cs:active` | 2 running, with the words of their start letters | fixed | 2 | 2 | 2 | 3.9 |
 | `Animals/AnimalBook.cs:gone` | animals that left alive with their handler, AnimalNatureMath.MaxGone at most, oldest first, forgotten after 120 days | cap | 3 | 6 | 15 | 3.8 |
 | `Gods/OnMap/GodsOnMapBook.cs:marks` | the marks the gods left, GodsOnMapMath.MaxMarks, let go after five years | cap | 3 | 6 | 15 | 3.8 |
 | `Dealings/DealingBook.cs:friends` | one per notable the colony exchanged letters with, a friend or not yet; the gone let go daily (DealingMath.MaxFriends friends) | cap | 6 | 12 | 24 | 3.8 |
@@ -188,7 +190,6 @@ Rimfolk's part of the save, roughly: **3,266 KB** after a year, **4,097 KB** aft
 | `Post/PostBook.cs:rides` | the colony's own riders out with a letter, until they're home: one a letter, a few at most | cap | 5 | 5 | 5 | 2.9 |
 | `Social/SocialWeb.cs:lost` | 40 lost bonds | cap | 3 | 6 | 15 | 2.9 |
 | `Wishes/Kept.cs:watches` | granted wishes still watched (grace days) | window | 8 | 8 | 8 | 2.9 |
-| `World/WorldSituations.cs:active` | 2 running | fixed | 2 | 2 | 2 | 2.9 |
 | `Animals/AnimalPowers.cs:familiars` | a mage's familiar: one a mage, AnimalPowersMath.MaxFamiliars kept | cap | 6 | 12 | 12 | 2.8 |
 | `Faith/FaithPeople.cs:waiting` | crises waiting to be felt: one per kind per colonist, let go after 6 days | cap | 9 | 18 | 20 | 2.7 |
 | `Lean/Homes.cs:ties` | one per colonist who has been on a home: the last home they lived on; the dead, discarded and those no longer the colony's dropped hourly | colonists | 20 | 20 | 20 | 2.7 |

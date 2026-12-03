@@ -14,8 +14,9 @@ namespace ColonyCouncil
     /// the corner on the right of the screen, just above the letters where the evening's Colony news comes in, in the
     /// alerts' column (the alerts, the game's or Rimfolk's panel, move up to make room): its name and where, as the colony
     /// heard of it. Resting on a line says what it is and how it has gone (the History page's chips' own words,
-    /// <see cref="WorldHistoryPage.RunningTip"/>); a click opens the region window where it is (the region map, the place
-    /// picked), or on its History page when it has no place. Three lines at most, the last "and N more" past that
+    /// <see cref="WorldHistoryPage.RunningTip"/>); a click opens the region window's World events page at that event (the
+    /// player, 3 December 2026: a click had landed on the region map with its town picked out of sight), where "Show on the
+    /// map" leads on to its place (UI/Region/WorldEventsView.cs). Three lines at most, the last "and N more" past that
     /// (<see cref="WorldEventsCornerMath"/>). Nothing while none runs, with world events off, or with the setting "World
     /// events in the corner" off. No world event names a god, so none is named here. Built at most every two seconds, so
     /// drawing asks nothing of the game.
@@ -28,8 +29,8 @@ namespace ColonyCouncil
         private sealed class Line
         {
             public string text, tip;
-            /// <summary>Where a click goes: the place on the region map; none, the region window's History.</summary>
-            public ThingRef place;
+            /// <summary>Where a click goes: the World events page at this world event (its id); 0, the page at its top.</summary>
+            public int id;
             public float h;
         }
 
@@ -112,28 +113,26 @@ namespace ColonyCouncil
                 var s = running[i];
                 string where = s.ctx?.placeName;
                 string text = where.NullOrEmpty() ? s.Label : "CC_WorldCorner_LineAt".Translate(s.Label.Named("LABEL"), where.Named("PLACE")).Resolve();
-                var place = !s.place.IsNone ? ThingRef.From(s.place) : ThingRef.None;
-                if (!place.IsPlace) place = ThingRef.None;
-                string click = (place.IsNone ? "CC_WorldCorner_ClickHistory" : "CC_WorldCorner_ClickPlace").Translate();
-                Add(text, WorldHistoryPage.RunningTip(s) + "\n\n" + click.Colorize(ColoredText.SubtleGrayColor), place);
+                Add(text, WorldHistoryPage.RunningTip(s) + "\n\n" + "CC_WorldCorner_ClickPage".Translate().ToString().Colorize(ColoredText.SubtleGrayColor), s.id);
             }
             if (more > 0)
             {
                 var rest = running.Skip(own).Select(s => s.Label).ToList();
                 Add("CC_WorldCorner_More".Translate(more).Resolve(),
-                    "CC_WorldCorner_MoreTip".Translate(TextUtil.JoinAnd(rest)).Resolve() + "\n\n" + "CC_WorldCorner_ClickHistory".Translate().ToString().Colorize(ColoredText.SubtleGrayColor),
-                    ThingRef.None);
+                    "CC_WorldCorner_MoreTip".Translate(TextUtil.JoinAnd(rest)).Resolve() + "\n\n" + "CC_WorldCorner_ClickAll".Translate().ToString().Colorize(ColoredText.SubtleGrayColor),
+                    0);
             }
         }
 
-        private static void Add(string text, string tip, ThingRef place) =>
-            lines.Add(new Line { text = text, tip = tip, place = place, h = Mathf.Max(RowH, Text.CalcHeight(text, TextWidth) + 4f) });
+        private static void Add(string text, string tip, int id) =>
+            lines.Add(new Line { text = text, tip = tip, id = id, h = Mathf.Max(RowH, Text.CalcHeight(text, TextWidth) + 4f) });
 
+        /// <summary>The World events page, at this world event (what it is about, where, what came of it) or at its top.</summary>
         private static void Go(Line l)
         {
             Cards.Click();
-            if (!l.place.IsNone) Cards.ShowOnMap(l.place);
-            else Pages.Open("WorldHistory");
+            if (l.id > 0) WorldEventsView.Show(l.id);
+            else Pages.Open(RegionView.Events);
         }
     }
 

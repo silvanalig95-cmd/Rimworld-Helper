@@ -19,7 +19,7 @@ namespace ColonyCouncil
     /// <summary>
     /// Where every page of Rimfolk's windows is: which window, which view of it (its section), in what order. Pure, so
     /// Tools/Tests can check it, and the one list the windows build their tabs and modes from (docs/design/interface.md,
-    /// "The windows and their views"). A window has at most five views, as its tabs; a view with more than one page
+    /// "The windows and their views"). A window has at most five views (the region window six), as its tabs; a view with more than one page
     /// shows them as its modes, at most five, as small buttons in its header. A page's name is its address: code asks
     /// for "Decrees" or "Defenses" (UI/Pages.cs) and the right window opens there, on that view and mode. Old addresses
     /// keep working (<see cref="Moved"/>): the council window's Roster and Everyone are People's table, its Dreams and
@@ -52,6 +52,15 @@ namespace ColonyCouncil
         /// <summary>At most this many views to a window and modes to a view (the design's rule).</summary>
         public const int MaxViews = 5, MaxModes = 5;
 
+        /// <summary>
+        /// The region window's views at most: six since World events became a view of its own (the player, 3 December 2026:
+        /// "there should be a dedicated world event part of the ui somewhere"); its tabs still show their names at 1010 wide.
+        /// </summary>
+        public const int MaxRegionViews = 6;
+
+        /// <summary>The most views a window may have: the region window six, the others five.</summary>
+        public static int MaxViewsOf(RimfolkWindow w) => w == RimfolkWindow.World ? MaxRegionViews : MaxViews;
+
         /// <summary>Every page, window by window and view by view, in the order of their tabs and modes.</summary>
         public static readonly Page[] All =
         {
@@ -71,12 +80,15 @@ namespace ColonyCouncil
             new Page("Overview", RimfolkWindow.Council, "Colony"),
             new Page("Calendar", RimfolkWindow.Council, "Colony"),
             new Page("Chronicle", RimfolkWindow.Council, "Colony"),
-            // The region window in five views (UI 2): the map with its lenses, the peoples, who is here and who is away,
-            // the colony's book of the gods, the history. Each view is one page; its own modes and lenses are parts of its address ("Map/Trade/List",
+            // The region window in six views (UI 2): the map with its lenses, the peoples, who is here and who is away,
+            // the world events, the colony's book of the gods, the history. Each view is one page; its own modes and lenses are parts of its address ("Map/Trade/List",
             // "Peoples/Faces": Modes and Lenses below).
             new Page("Map", RimfolkWindow.World, "Map"),
             new Page("Peoples", RimfolkWindow.World, "Peoples"),
             new Page("HereAndAway", RimfolkWindow.World, "HereAndAway"),
+            // The world events, running and over, each with what it is about, where, and what came of it (UI/Region/WorldEventsView.cs;
+            // the player, 3 December 2026: "there should be a dedicated world event part of the ui somewhere").
+            new Page("Events", RimfolkWindow.World, "Events"),
             // The colony's own book of the gods: what its people saw, were told and believe (Gods/GodLorePage.cs).
             new Page("Gods", RimfolkWindow.World, "Gods"),
             new Page("WorldHistory", RimfolkWindow.World, "WorldHistory"),
@@ -114,7 +126,7 @@ namespace ColonyCouncil
             ["Journeys"] = "HereAndAway",
             ["Household"] = "HereAndAway",
             ["Diplomacy"] = "Peoples",
-            ["Events"] = "WorldHistory",
+            // The old Events page is the World events view again (it was History's strip from UI 2 to 3 December 2026).
             // The council window's pages before it had four views (UI 4).
             ["Roster"] = "Table",
             ["Everyone"] = "Table",
@@ -160,6 +172,7 @@ namespace ColonyCouncil
             ["Map"] = "Council_Alm_C_Region",
             ["Peoples"] = "Council_Alm_C_Diplomacy",
             ["HereAndAway"] = "Council_Alm_C_Neighbours",
+            ["Events"] = "Council_Alm_C_WorldSituations",
             ["Gods"] = "Council_Alm_C_Gods",
             ["WorldHistory"] = "Council_Alm_C_WorldMemory",
             ["Plan"] = "Council_Alm_C_Ahead",

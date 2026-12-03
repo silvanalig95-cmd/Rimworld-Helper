@@ -666,8 +666,12 @@ MODEL = {
     "World/WorldSituation.cs:held": ("fixed", 4, P, "per situation"),
     "World/WorldSituation.cs:numbers": ("fixed", 4, D, "per situation"),
     "World/WorldSituation.cs:followUps": ("fixed", 2, 40, "per past situation: what followed from it, once per def (counted under history)"),
-    "World/WorldSituations.cs:active": ("fixed", C["SituationsActive"], 1500, "2 running"),
-    "World/WorldSituations.cs:history": ("cap", (40, 0.1), 250, "40 past"),
+    # What came of a running world event, for the World events page: its letters and the colony's answers, the newest
+    # WorldEventsMath.MaxSteps kept (a title, a sentence or two, the answer and what it changed: about 450 bytes each).
+    "World/WorldSituation.cs:steps": ("fixed", C["SituationsActive"] * const("World/WorldEventsMath.cs", "MaxSteps", 16), 450,
+                                      "per running situation: its letters and answers, WorldEventsMath.MaxSteps at most"),
+    "World/WorldSituations.cs:active": ("fixed", C["SituationsActive"], 2000, "2 running, with the words of their start letters"),
+    "World/WorldSituations.cs:history": ("cap", (40, 0.1), 650, "40 past, each with the colony's part and how it ended in words"),
     "World/WorldSituations.cs:lastEnded": ("defs", ("WorldSituationDef", 1), D, "one per situation def"),
     # Rimfolk's events
     "Happenings/Happenings.cs:group": ("fixed", 1, 300, "per raid or visit (counted with them)"),

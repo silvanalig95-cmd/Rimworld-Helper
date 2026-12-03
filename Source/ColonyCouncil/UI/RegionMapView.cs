@@ -226,6 +226,16 @@ namespace ColonyCouncil
         /// <summary>The place the drawer's card is (or the last place followed from), picked on the map; nothing picked with no card.</summary>
         private ThingRef pickedFor;
 
+        /// <summary>
+        /// The place picked lies past the drawn map on the same ground (a town of a people far off): where, in tiles from
+        /// home, and its name, for the arrow at the map's edge that points to it (the player's save, 3 December 2026: the
+        /// world event's town picked, "but i don't actually see where on the map it is").
+        /// </summary>
+        private bool pickedBeyond;
+        private double beyondX, beyondY;
+        private string beyondLabel, beyondTip;
+        private int beyondReach = -1;
+
         private void SyncPick()
         {
             var cur = Drawer.Current(RimfolkWindow.World);
@@ -236,6 +246,7 @@ namespace ColonyCouncil
             picked = null;
             pickedTile = -1;
             pickedCorners = null;
+            pickedBeyond = false;
             if (cur.IsNone || map == null) return;
             var wo = ThingRefs.WorldObject(cur);
             if (wo != null && map.TryIndex(wo.Tile, out int i))
@@ -249,6 +260,127 @@ namespace ColonyCouncil
             {
                 pickedTile = i;
                 pickedCorners = map.Corners(i);
+                return;
+            }
+            // Past the drawn map: an arrow at its edge points the way, with the place's name and how far.
+            if (t.Valid && RegionMap.Where(map.layer, map.home, t, out beyondX, out beyondY))
+            {
+                pickedBeyond = true;
+                int tiles = Mathf.RoundToInt((float)Math.Sqrt(beyondX * beyondX + beyondY * beyondY));
+                string dir = ("CC_WS_Dir_" + WorldEventsMath.Dir8(beyondX, beyondY)).Translate().Resolve();
+                string name = ThingRefs.Name(cur);
+                beyondLabel = "CC_Region_Beyond".Translate(name.Named("PLACE"), tiles.Named("TILES"), dir.Named("DIR")).Resolve();
+                beyondReach = WorldEventsMath.ReachFor(Math.Max(Math.Abs(beyondX), Math.Abs(beyondY)), ReachMin, ReachMax, ReachStep);
+                beyondTip = beyondReach > 0
+                    ? "CC_Region_BeyondWiden".Translate(name.Named("PLACE"), beyondReach.Named("REACH")).Resolve()
+                    : "CC_Region_BeyondFar".Translate(name.Named("PLACE"), ReachMax.Named("REACH")).Resolve();
+            }
+        }
+
+        // ---------------- A place shown from another page ----------------
+
+        /// <summary>A place to bring into view at the next drawing (Cards.ShowOnMap), and the colour its rings pulse in.</summary>
+        private static ThingRef focusWanted = ThingRef.None;
+        private static Color focusColor;
+
+        /// <summary>The place brought into view and when: rings pulse out from it for <see cref="PulseSeconds"/>.</summary>
+        private ThingRef pulseFor = ThingRef.None;
+        private float pulseAt = -100f;
+        private Color pulseColor;
+        private const float PulseSeconds = 3f;
+
+        /// <summary>
+        /// Shows a place at the region map's next drawing: the map turns to it and comes close enough to see it among the land
+        /// round it, and rings pulse out from it in <paramref name="pulse"/> (gold by default); a place past the map's edge
+        /// gets the whole map and an arrow at its edge.
+        /// </summary>
+        public static void Focus(ThingRef r, Color? pulse = null)
+        {
+            focusWanted = r;
+            focusColor = pulse ?? UiKit.Gold;
+        }
+
+        /// <summary>The place asked for is the one picked now: the view turns to it (or to the whole map, for one past its edge).</summary>
+        private void FocusNow(double w, double h)
+        {
+            if (focusWanted.IsNone || map == null) return;
+            // Asked for once: if something else is picked by now, it is let go.
+            var want = focusWanted;
+            focusWanted = ThingRef.None;
+            if (want != pickedFor) return;
+            double least = FitScale(w, h, map.half);
+            if (pickedTile >= 0)
+                view = new View(map.cx[pickedTile], map.cy[pickedTile], Math.Max(view.scale, least * 2.0));
+            else if (pickedBeyond)
+                view = new View(0, 0, least);
+            pulseFor = want;
+            pulseAt = Time.realtimeSinceStartup;
+            pulseColor = focusColor;
+        }
+
+        /// <summary>Rings pulsing out from the place just shown, for a few seconds.</summary>
+        private void DrawPulse(double w, double h)
+        {
+            if (Event.current.type != EventType.Repaint || pulseFor.IsNone || pulseFor != pickedFor || pickedTile < 0) return;
+            float age = Time.realtimeSinceStartup - pulseAt;
+            if (age < 0f || age > PulseSeconds) return;
+            ToScreen(view, w, h, map.cx[pickedTile], map.cy[pickedTile], out double px, out double py);
+            for (int k = 0; k < 2; k++)
+            {
+                float t = (age + k * 0.5f) % 1f;
+                float rad = 12f + 34f * t;
+                UiKit.RingDraw(new Rect((float)px - rad, (float)py - rad, 2f * rad, 2f * rad), UiKit.WithAlpha(pulseColor, 0.9f * (1f - t)));
+            }
+        }
+
+        /// <summary>
+        /// The place picked past the map's edge: an arrow at the edge pointing to it, with its name, which way and how far; a
+        /// click widens the map's reach to show it where the reach can go that far.
+        /// </summary>
+        private void DrawBeyond(Rect local, double w, double h)
+        {
+            if (!pickedBeyond || pickedTile >= 0) return;
+            ToScreen(view, w, h, beyondX, beyondY, out double sx, out double sy);
+            double dx = sx - w / 2, dy = sy - h / 2;
+            WorldEventsMath.EdgePoint(w, h, dx, dy, 24, out double ex, out double ey);
+            var c = new Vector2((float)ex, (float)ey);
+            var disc = new Rect(c.x - 14f, c.y - 14f, 28f, 28f);
+            var ink = pulseFor == pickedFor && pulseFor.IsPlace ? pulseColor : UiKit.Gold;
+            float age = Time.realtimeSinceStartup - pulseAt;
+            if (pulseFor == pickedFor && age >= 0f && age <= PulseSeconds)
+            {
+                float t = age % 1f;
+                float rad = 14f + 18f * t;
+                UiKit.RingDraw(new Rect(c.x - rad, c.y - rad, 2f * rad, 2f * rad), UiKit.WithAlpha(ink, 0.9f * (1f - t)));
+            }
+            UiKit.DiscFill(disc, MarkBack);
+            UiKit.RingDraw(disc, ink);
+            if (Event.current.type == EventType.Repaint && Icons.Forward != null)
+            {
+                var old = GUI.matrix;
+                UI.RotateAroundPivot(Mathf.Atan2((float)dy, (float)dx) * Mathf.Rad2Deg, c);
+                UiKit.Icon(disc.ContractedBy(6f), Icons.Forward, ink);
+                GUI.matrix = old;
+            }
+            // Its name, which way and how far, on a plate on the map's side of the arrow.
+            var font = Text.Font;
+            Text.Font = GameFont.Tiny;
+            float lw = Mathf.Min(Text.CalcSize(beyondLabel).x + 10f, (float)w - 16f);
+            Text.Font = font;
+            float lx = Mathf.Clamp(c.x - lw / 2f, 4f, (float)w - lw - 4f);
+            float ly = c.y > h / 2 ? c.y - 14f - 22f : c.y + 14f + 4f;
+            var plate = new Rect(lx, ly, lw, 18f);
+            Widgets.DrawBoxSolid(plate, LabelBack);
+            UiKit.LabelFit(new Rect(plate.x + 4f, plate.y, plate.width - 8f, plate.height), beyondLabel, ink, GameFont.Tiny, TextAnchor.MiddleCenter);
+            var hit = Rect.MinMaxRect(Mathf.Min(disc.x, plate.x), Mathf.Min(disc.y, plate.y), Mathf.Max(disc.xMax, plate.xMax), Mathf.Max(disc.yMax, plate.yMax));
+            TooltipHandler.TipRegion(hit, beyondTip);
+            if (Mouse.IsOver(hit)) UiKit.RingDraw(disc.ExpandedBy(3f), UiKit.WithAlpha(UiKit.Ink, 0.5f));
+            if (beyondReach > 0 && Widgets.ButtonInvisible(hit, false))
+            {
+                // Drawn again wide enough to hold it, and brought round to it.
+                focusWanted = pickedFor;
+                focusColor = ink;
+                SetReach(beyondReach);
             }
         }
 
@@ -264,6 +396,8 @@ namespace ColonyCouncil
             {
                 double w = rect.width, h = rect.height;
                 var local = new Rect(0f, 0f, rect.width, rect.height);
+                // A place shown from another page: the view turns to it (Cards.ShowOnMap).
+                FocusNow(w, h);
                 view = Clamp(view, w, h, map.half, MostScale(w, h));
                 ToScreen(view, w, h, -map.half, map.half, out double sx, out double sy);
                 float side = (float)(2 * map.half * view.scale);
@@ -280,6 +414,7 @@ namespace ColonyCouncil
                 DrawLines(w, h);
                 DrawEventTiles(w, h);
                 DrawMarks(marks, w, h);
+                DrawPulse(w, h);
                 DrawHeard(w, h);
                 Labels(marks, w, h);
                 // The lens's legend at the map's foot (the whole of it in the panel with nothing picked).
@@ -295,6 +430,8 @@ namespace ColonyCouncil
                     UiKit.RoundBox(zin, UiKit.Shade, UiKit.Edge, SkinMath.RadiusMedium);
                     UiKit.RoundBox(zout, UiKit.Shade, UiKit.Edge, SkinMath.RadiusMedium);
                 }
+                // The place picked past the map's edge: an arrow there, before the map's own mouse handling so its click stays its own.
+                DrawBeyond(local, w, h);
                 if (UiKit.IconPlate(zin, TexButton.Plus)) view = ZoomAt(view, w, h, w / 2, h / 2, view.scale * 1.5);
                 if (UiKit.IconPlate(zout, TexButton.Minus)) view = ZoomAt(view, w, h, w / 2, h / 2, view.scale / 1.5);
                 TooltipHandler.TipRegion(zin, "CC_Region_ZoomIn".Translate());
@@ -457,7 +594,12 @@ namespace ColonyCouncil
                 if (m.obj is Settlement town && PostRing.Ring(map.home, town, out var reach)) UiKit.RingDraw(r.ExpandedBy(9f), reach);
                 // The towns of the people chosen on Peoples (UI/Region/PeoplesView.cs), lit in gold.
                 if (RegionView.lit != null && m.obj is Settlement litTown && litTown.Faction == RegionView.lit) UiKit.RingDraw(r.ExpandedBy(6f), UiKit.Gold);
-                if (m.obj == picked) UiKit.RingDraw(r.ExpandedBy(7f), Color.white);
+                // What is picked: a white ring and a gold one round it, so it stands out on any land and through any lens.
+                if (m.obj == picked)
+                {
+                    UiKit.RingDraw(r.ExpandedBy(7f), Color.white);
+                    UiKit.RingDraw(r.ExpandedBy(11f), UiKit.WithAlpha(UiKit.Gold, 0.9f));
+                }
                 else if (m == hoverMark) UiKit.RingDraw(r.ExpandedBy(5f), UiKit.WithAlpha(UiKit.Ink, 0.5f));
                 if (m.icon != null)
                 {

@@ -54,8 +54,8 @@ namespace ColonyCouncil
         /// <summary>The four windows' icons at the corner's right.</summary>
         public const int CornerWindows = 4;
 
-        /// <summary>The most views a window has (PagesMath.MaxViews).</summary>
-        public const int MostViews = 5;
+        /// <summary>The most views a window has (PagesMath.MaxRegionViews: the region window's six; the others have five at most).</summary>
+        public const int MostViews = 6;
 
         /// <summary>
         /// The window's size on a screen <paramref name="uiWidth"/> by <paramref name="uiHeight"/> units: standard (1010 by
@@ -94,6 +94,9 @@ namespace ColonyCouncil
 
         /// <summary>A tab shows its icon and its name when a label this wide fits beside the icon (WindowTabs' first way).</summary>
         public static bool NameFits(float tabW, float labelW) => TabIconPad + labelW <= tabW - TabLabelPad;
+
+        /// <summary>A tab shows its name without its icon when the name fits in it (WindowTabs' last way, before the icon alone).</summary>
+        public static bool NameAloneFits(float tabW, float labelW) => labelW <= tabW - 16f;
 
         /// <summary>A tab has room for its icon at least (with the name on hover).</summary>
         public static bool IconFits(float tabW) => tabW >= TabIcon + 8f;

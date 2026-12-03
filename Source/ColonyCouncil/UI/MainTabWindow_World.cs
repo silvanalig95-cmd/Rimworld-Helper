@@ -41,10 +41,11 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// The region button's window: the Rimfolk map and everything beyond the colony, in five views (docs/design/interface.md,
+    /// The region button's window: the Rimfolk map and everything beyond the colony, in six views (docs/design/interface.md,
     /// UI 2): Map (the region map read through six lenses, with a List for each: Land, Stance and ties, Fortunes, Threats,
     /// Trade, Ours; UI/Region/MapView.cs), Peoples (the peoples, or their faces), Here and away (who is here from outside,
-    /// what is on its way, letters on the road, who of the colony's is away, missions, houses), the Gods' book (the colony's
+    /// what is on its way, letters on the road, who of the colony's is away, missions, houses), World events (each running
+    /// and ended one, what it is about, where, and what came of it; UI/Region/WorldEventsView.cs), the Gods' book (the colony's
     /// own book of the gods: what its people saw, were told and believe; Gods/GodLorePage.cs) and History (the world's
     /// history with its scope, the world's events running as a strip, letters lately). It opens on the map unless something
     /// asked for another view. The ten pages it had before forward to their view, mode or lens (UI/PagesMath.cs); a page
@@ -59,12 +60,13 @@ namespace ColonyCouncil
         /// <summary>The map's picture and view, kept for the session (the picture itself only while the window is open).</summary>
         private static readonly RegionMapView map = new RegionMapView();
 
-        /// <summary>The window's four views, made the first time they're needed (in the interface, after the textures are loaded).</summary>
+        /// <summary>The window's views, made the first time they're needed (in the interface, after the textures are loaded).</summary>
         private static List<WorldPage> BuiltIn() => new List<WorldPage>
         {
             Own(RegionView.Map, Icons.World, 0f, r => MapView.Draw(r, map)),
             Own(RegionView.Peoples, Icons.Trust ?? Icons.People, 20f, PeoplesView.Draw),
             Own(RegionView.HereAndAway, Icons.Away ?? Icons.Visitor, 30f, HereAndAwayView.Draw),
+            Own(RegionView.Events, Icons.WorldEvent ?? Icons.World, 35f, WorldEventsView.Draw),
             Own(RegionView.Gods, Icons.Journal ?? Icons.Chronicle, 40f, GodLorePage.Draw),
             Own(RegionView.History, Icons.History ?? Icons.Chronicle, 100f, WorldHistoryPage.Draw)
         };
@@ -186,7 +188,7 @@ namespace ColonyCouncil
             map.Release();
         }
 
-        /// <summary>One of the four views by its name, or null.</summary>
+        /// <summary>One of the views by its name, or null.</summary>
         private static WorldPage ViewNamed(string name)
         {
             if (name == null) return null;
@@ -208,7 +210,7 @@ namespace ColonyCouncil
         protected override void DrawContents(Rect inRect, bool cornerInTitle) => DrawRegion(inRect, cornerInTitle);
 
         /// <summary>
-        /// The region window's contents, the tab's and the floating window's alike: the four views as tabs (with the corner
+        /// The region window's contents, the tab's and the floating window's alike: the views as tabs (with the corner
         /// beside them, or in the title bar above with <paramref name="cornerInTitle"/>), and the view showing with its
         /// drawer in the body under them.
         /// </summary>
@@ -229,7 +231,7 @@ namespace ColonyCouncil
             var body = WindowTabs.DrawFor(inRect, tabs, RimfolkWindow.World, cornerInTitle);
             var content = body.ContractedBy(12f);
 
-            // The next and previous page keys step through the four views here.
+            // The next and previous page keys step through the views here.
             int step = comp != null ? CouncilKeys.PageStep() : 0;
             if (step != 0)
             {

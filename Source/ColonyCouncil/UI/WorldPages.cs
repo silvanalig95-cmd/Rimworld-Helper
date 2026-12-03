@@ -327,7 +327,8 @@ namespace ColonyCouncil
         private sealed class Running
         {
             public string label, tip;
-            public ThingRef thing;
+            /// <summary>The world event's id: a click opens it on the World events page.</summary>
+            public int id;
             public float width;
         }
 
@@ -446,9 +447,8 @@ namespace ColonyCouncil
             if (ws == null) return;
             foreach (var s in ws.Running.OrderBy(s => s.startTick))
             {
-                var thing = !s.place.IsNone ? ThingRef.From(s.place) : s.ctx?.faction != null ? ThingRefs.Of(s.ctx.faction) : ThingRef.None;
                 string label = s.Label;
-                running.Add(new Running { label = label, tip = RunningTip(s), thing = thing, width = UiKit.KeptWidth(label, GameFont.Tiny) + 30f });
+                running.Add(new Running { label = label, tip = RunningTip(s) + "\n\n" + "CC_WHist_EventClick".Translate().Resolve(), id = s.id, width = UiKit.KeptWidth(label, GameFont.Tiny) + 30f });
             }
         }
 
@@ -467,21 +467,41 @@ namespace ColonyCouncil
             return string.Join("\n\n", tip);
         }
 
-        /// <summary>The world's events running now, as chips along the top: a click leads to where each is (or to its people). Returns the height used.</summary>
+        private static string allEvents, allEventsTip;
+        private static float allEventsW;
+
+        /// <summary>
+        /// The world's events running now, as chips along the top: a click opens each on the World events page (what it is
+        /// about, where, what came of it). At the strip's right, a link to that page with every world event, running and over.
+        /// Returns the height used.
+        /// </summary>
         private static float Strip(Rect r)
         {
             UiKit.Icon(new Rect(r.x, r.y + 4f, 16f, 16f), Icons.WorldEvent, UiKit.WorldColor);
             float x = r.x + 22f;
+            if (allEvents == null)
+            {
+                allEvents = "CC_WHist_AllEvents".Translate().Resolve();
+                allEventsTip = "CC_WHist_AllEvents_Tip".Translate().Resolve();
+                allEventsW = UiKit.FilterChipWidth(allEvents) + 6f;
+            }
+            var link = new Rect(r.xMax - allEventsW, r.y, allEventsW, r.height);
+            if (UiKit.FilterChip(link, allEvents, false, allEventsTip))
+            {
+                Cards.Click();
+                Pages.Open(RegionView.Events);
+            }
+            float right = link.x - 8f;
             if (running.Count == 0)
             {
-                UiKit.LabelFit(new Rect(x, r.y, r.width - 22f, r.height), (ColonyCouncilMod.Settings.worldSituations ? "CC_WHist_NoEvents" : "CC_EventsPg_Off").Translate(),
+                UiKit.LabelFit(new Rect(x, r.y, Mathf.Max(0f, right - x), r.height), (ColonyCouncilMod.Settings.worldSituations ? "CC_WHist_NoEvents" : "CC_EventsPg_Off").Translate(),
                     UiKit.Faint, GameFont.Tiny);
                 return r.height;
             }
             for (int i = 0; i < running.Count; i++)
             {
                 var s = running[i];
-                float w = Mathf.Min(s.width, r.xMax - x);
+                float w = Mathf.Min(s.width, right - x);
                 if (w < 40f) break;
                 var c = new Rect(x, r.y + 1f, w, r.height - 2f);
                 bool over = Mouse.IsOver(c);
@@ -490,11 +510,10 @@ namespace ColonyCouncil
                 UiKit.DiscFill(new Rect(c.x + 7f, c.y + c.height / 2f - 3.5f, 7f, 7f), UiKit.WorldColor);
                 UiKit.LabelFit(new Rect(c.x + 18f, c.y, c.width - 22f, c.height), s.label, over ? UiKit.Ink : UiKit.WorldColor, GameFont.Tiny);
                 TooltipHandler.TipRegion(c, s.tip);
-                if (!s.thing.IsNone && Widgets.ButtonInvisible(c, false))
+                if (Widgets.ButtonInvisible(c, false))
                 {
                     Cards.Click();
-                    if (s.thing.IsPlace) Cards.ShowOnMap(s.thing);
-                    else Cards.Open(s.thing);
+                    WorldEventsView.Show(s.id);
                 }
                 x += w + 6f;
             }
