@@ -1069,12 +1069,23 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
-- **Under way (3 December 2026, the player's request): a weather page.** The player: "in the UI, could there be a
+- **Done (3 December 2026, 0.401.0, the player's request): a weather page.** The player: "in the UI, could there be a
   dedicated weather page with everything my colony knows about the weather, with the history, stats etc?" What the
   lead found: the colony's weather record (`Weather/WeatherBook.cs`: a month of days and three years of seasons, the
   records, the first snow, seasons against the year before, named seasons, the disasters by year; `ClimateDrift.cs`,
-  `LandClimate.cs`, `WeatherDynamics.cs`) is shown only as a few lines in the overview (`UI/OverviewPanel.cs`).
-- **Under way (3 December 2026, the player's request): a world events page that is easy to find, and the place shown.**
+  `LandClimate.cs`, `WeatherDynamics.cs`) is shown only as a few lines in the overview (`UI/OverviewPanel.cs`). Built: a fourth mode of the council window's
+  Colony view (`UI/WeatherPage.cs`, rules `Weather/WeatherPageMath.cs`; interface.md step 4: a new look at what is
+  already recorded is a mode of an existing view), reached from the Overview's weather card, its own key
+  (`Council_Key_Weather`), the search and the "?" (`Council_Alm_C_Weather`). Sections, each folding: now (the spell,
+  the temperature against the land's usual, today's low and high, snow lying, the land's climate, the weather reader's
+  words, the game's heat wave, cold snap, volcanic winter or fallout only, so no god shows), the last month (counts,
+  extremes, a bar chart of each day's low to high in its weather's colour, wet and dry spells, a day-by-day table), the
+  seasons of three years (against the usual and the year before, named seasons, first snow), the records, the
+  disasters by year with the work parties after, the climate over the years (`LandClimate`, up to 40 years). Newly kept:
+  the day the longest rain and dry spell were set (two fields at the end of the records' short line), three years of
+  disasters (`AfterStormMath.KeptYears`), the work parties done by year and kind with the last one's day and leader.
+  Not tried in the game. Tests: WeatherPageTests.
+- **Done (3 December 2026, 0.400.0, the player's request): a world events page that is easy to find, and the place shown.**
   The player: "also, i really can't seem to find where in the rimworld menus i see current world events? if you lok at
   the one ongoing in the save. when i click it on the right, i land on the map with something selected, but i don't
   actually see where on the map it is either. there should be a dedicated world event part of the ui somewhere ...
@@ -1082,6 +1093,21 @@ most sense." So, in this order, three builds at a time:
   events are a section of the region window's History page (`UI/WorldPages.cs`, `World/WorldSituationsPanel.cs`) and
   three lines in the corner (`UI/WorldEventsCorner.cs`), whose click opens the region map with the place picked
   (`Cards.ShowOnMap`); the save's running one is "the timber rafts of Itla Lodge" (`Rimfolk_WS_Rafts`, place `t29`).
+  Built: the region window's sixth view, World events (`UI/Region/WorldEventsView.cs`, cards in
+  `World/WorldSituationsPanel.cs`, rules `World/WorldEventsMath.cs`; `PagesMath.MaxViewsOf` six for the region window,
+  five for the others, noted in `docs/design/interface.md`), reached from the corner lines (scrolls to the card and
+  lights it), History's strip and its link chip, the search, the advisor's warnings and the "?". A card: what it is
+  about (the start letter's text), for the colony, who, where (by name, distance and direction, with Show on the map),
+  what has happened (its letters, messages and the colony's answers with what each changed, the newest 16; older
+  events from the history's log of answers), what the colony did, what is still open, how long it may last in words,
+  how it may end (only endings the colony could know); ended ones below with how they ended. Itla Lodge lay past the
+  drawn region map (the rafts pick their people's nearest town with no distance limit; 9 of 127 world event defs set
+  one), so the click showed a card and nothing on the map: now every Show on the map centres and zooms on the place
+  with pulsing rings, a picked place has a gold ring, a place past the edge gets an arrow at the edge with its name, way
+  and distance whose click widens the map up to 60 tiles, and a place that can't be drawn is said in words. Newly kept:
+  `about`, `steps` (modelled in `Tools/save_estimate.py`), `stepsKept`; the ended record's part, ending and place; a
+  deed saved with an unfilled `{PLACE}` mended at load; a world event's letter now written after the person it brings
+  arrives, so it names them. Not tried in the game. Tests: WorldEventsPageTests.
 - **Done (3 December 2026, 0.399.0, the player's report): hostiles shut in a room are no danger.** The player, with
   their save Eastern Menistan (day 30): "I think the council meeting and also election, if I'm not mistaken, never happen
   anymore, or almost never, because they kind of always break up for some reason ... There is actually danger on the

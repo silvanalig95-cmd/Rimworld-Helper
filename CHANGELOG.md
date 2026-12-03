@@ -5,6 +5,24 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A weather page
+
+*3 December 2026, version 0.401.0*
+
+- A weather page in the council window's Colony view shows everything the colony has recorded of the weather: today, the last month as a chart and day by day, the seasons of the last three years, the records and the disasters.
+- Each season is set against the land's usual and against the same season a year before, with its name when it is remembered by one, and each year's first snow.
+- The colony now keeps the day its longest rain and longest dry spell were set, three years of disasters, and the work parties after them with who led the last.
+- The Overview's weather card opens the page, and the page has a key of its own under Rimfolk in the keyboard options.
+
+## A world events page
+
+*3 December 2026, version 0.400.0*
+
+- The region window has a World events tab: every world event running now and those that are over, with what each is about, who and where, what has happened, what is still open and how it may end.
+- A click on a world event's line above the letters, or in History's strip, opens it on that page, and its Show on the map button turns the region map to the place and marks it.
+- A place past the edge of the region map now gets an arrow at the edge with its name, which way and how far, and a click on it widens the map to show it where the map can reach that far.
+- A world event's letters now name the person they bring to the gate, such as the raftsmen's foreman, where the name was missing.
+
 ## Hostiles shut in a room are no danger
 
 *3 December 2026, version 0.399.0*
