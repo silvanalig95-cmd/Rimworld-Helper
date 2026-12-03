@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 863; modelled: 863; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,286 KB** after a year, **4,119 KB** after two, **4,623 KB** after five.
+Saved collections found: 868; modelled: 868; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,290 KB** after a year, **4,127 KB** after two, **4,630 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -173,6 +173,7 @@ Rimfolk's part of the save, roughly: **3,286 KB** after a year, **4,119 KB** aft
 | `PlayOut/OnMapTimed.cs:kept` | kept a night to a few days, at most OnMapTimed.MaxKept at once | cap | 12 | 12 | 12 | 3.5 |
 | `PlayOut/PlayOutTracker.cs:results` | how the last ones went: PlayOutTracker.MaxResults | cap | 30 | 30 | 30 | 3.5 |
 | `Dilemmas/Dilemmas.cs:traditionBreaks` | per tradition | defs | 38 | 38 | 38 | 3.4 |
+| `Services/ServiceBook.cs:contracts` | contracts under way (one at a time) and closed, closed ones kept 30 days, ServiceMath.MaxClosed at most | cap | 5 | 9 | 9 | 3.3 |
 | `CouncilGameComponent.cs:movingOnHeld` | those kept from moving on, one per person and reason, until it resolves or after a season (Social/MovingOnHeld.cs) | fixed | 8 | 8 | 8 | 3.3 |
 | `Hud/HudComponent.cs:samples` | the mood trend: one packed number an hour, the last week (HudComponent.MaxSamples) | cap | 168 | 168 | 168 | 3.3 |
 | `Gods/Saints/SaintsBook.cs:seen` | the colony's faiths' saints seen, for the book's kept no more, SaintsMath.MaxSeen | cap | 3 | 6 | 15 | 3.2 |
@@ -191,6 +192,7 @@ Rimfolk's part of the save, roughly: **3,286 KB** after a year, **4,119 KB** aft
 | `Social/SocialWeb.cs:lost` | 40 lost bonds | cap | 3 | 6 | 15 | 2.9 |
 | `Wishes/Kept.cs:watches` | granted wishes still watched (grace days) | window | 8 | 8 | 8 | 2.9 |
 | `Animals/AnimalPowers.cs:familiars` | a mage's familiar: one a mage, AnimalPowersMath.MaxFamiliars kept | cap | 6 | 12 | 12 | 2.8 |
+| `Services/ServiceBook.cs:requests` | requests open (one at a time) and closed, closed ones kept 30 days, ServiceMath.MaxClosed at most | cap | 6 | 9 | 9 | 2.8 |
 | `Faith/FaithPeople.cs:waiting` | crises waiting to be felt: one per kind per colonist, let go after 6 days | cap | 9 | 18 | 20 | 2.7 |
 | `Lean/Homes.cs:ties` | one per colonist who has been on a home: the last home they lived on; the dead, discarded and those no longer the colony's dropped hourly | colonists | 20 | 20 | 20 | 2.7 |
 | `Offices/Election.cs:races` | an election's seats, while it lasts | while | 14 | 14 | 14 | 2.7 |
@@ -297,6 +299,7 @@ Rimfolk's part of the save, roughly: **3,286 KB** after a year, **4,119 KB** aft
 | `World/Notables.cs:losses` | deaths among the neighbours the colony knows of, 30 days, 12 at most | fixed | 12 | 12 | 12 | 1.4 |
 | `Beasts/BeastBook.cs:oaths` | oaths sworn against a beast that killed or maimed: a few a year, BeastsMath.MaxOaths kept, the ended going first | cap | 1 | 2 | 6 | 1.3 |
 | `Gods/Among/GodsAmongBook.cs:deadHeld` | the god each of the colony's dead held, kept five days for their eulogy, GodsAmongBook.MaxDeadHeld | cap | 3 | 6 | 12 | 1.3 |
+| `Services/ServiceBook.cs:stays` | the enemy groups on each home's land while they stay, BountyMath.MaxStays a home at most, let go when they are gone | cap | 8 | 8 | 8 | 1.2 |
 | `World/Region/TakenIn.cs:patients` | other peoples' hurt in the colony's beds, while they are here (twenty days at most) | fixed | 8 | 8 | 8 | 1.2 |
 | `Diplomacy/DiplomacyBook.cs:vassals` | per home: the hamlet sworn and the towns under its protection, FealtyMath.MaxVassals at most, each dropped once released, broken or gone | cap | 1 | 2 | 3 | 1.2 |
 | `World/Region/FollowUps.cs:waiting` | follow-ups waiting at a home: FollowUpsMath.MaxWaiting at most, each gone when it starts or 240 days after what it follows | cap | 1 | 1 | 3 | 1.2 |
@@ -842,6 +845,8 @@ Rimfolk's part of the save, roughly: **3,286 KB** after a year, **4,119 KB** aft
 | `Quirks/Practice.cs:hours` | per colonist: hours at each kind of work, in step with kinds (counted under practice) | fixed | 8 | 8 | 8 | (in its record) |
 | `Quirks/Practice.cs:kinds` | per colonist: the kinds of work they've done lately, 8 at most (counted under practice) | fixed | 8 | 8 | 8 | (in its record) |
 | `Secrets/Secrets.cs:knowers` | per secret (counted under secrets) | fixed | 3 | 3 | 3 | (in its record) |
+| `Services/ServiceBook.cs:offers` | per request: the peoples' answers, ServiceMath.MaxOffers at most (counted under requests) | fixed | 6 | 6 | 6 | (in its record) |
+| `Services/ServiceBook.cs:targets` | per request or contract: the enemies it is on, a group or those on the land (counted under requests) | fixed | 12 | 12 | 12 | (in its record) |
 | `Setbacks/SetbackTracker.cs:sowers` | per sown field (counted under sown) | fixed | 3 | 3 | 3 | (in its record) |
 | `Social/Groups/SocialGroup.cs:counts` | per work log (counted under work) | fixed | 6 | 6 | 6 | (in its record) |
 | `Social/Groups/SocialGroup.cs:formerNames` | per group: 10 names (counted under groups) | fixed | 10 | 10 | 10 | (in its record) |

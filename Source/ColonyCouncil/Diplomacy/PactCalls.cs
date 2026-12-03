@@ -96,6 +96,9 @@ namespace ColonyCouncil
         /// <summary>Still at the call (walking to the console, at it, or laying the fire).</summary>
         public static bool AtIt(Pawn p) => p != null && p.Spawned && (p.CurJobDef == PactsDefOf.Rimfolk_PactCall || p.CurJobDef == PactsDefOf.Rimfolk_SignalFire);
 
+        /// <summary>Wood for a signal fire another call lays (a request for hired work: Services/Services.cs).</summary>
+        public static Thing WoodFor(Map map, Pawn by) => Wood(map, by);
+
         /// <summary>Wood from the colony's stores for the fire, nearest the one who carries it.</summary>
         private static Thing Wood(Map map, Pawn by)
         {
@@ -121,12 +124,13 @@ namespace ColonyCouncil
             return IntVec3.Invalid;
         }
 
-        /// <summary>The fire burns by the gate: every defence pact being called from this home has its answer.</summary>
+        /// <summary>The fire burns by the gate: every defence pact being called from this home has its answer, and every request for hired work sent by fire has its word out.</summary>
         public static void FireLit(Map map, Pawn by)
         {
             foreach (var t in Pacts.Live())
                 if (t.terms.goods == Pacts.Calling && Pacts.HomeOf(t) == map)
                     Pacts.CallMade(t, map, by, true);
+            Services.FireLit(map, by);
         }
     }
 

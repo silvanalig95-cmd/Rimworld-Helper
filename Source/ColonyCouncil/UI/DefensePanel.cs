@@ -245,6 +245,8 @@ namespace ColonyCouncil
             y += boxH + SectionGap;
             y = Facts(x, y, w, "CC_Def_Card_From".Translate(), "from", m.from) + SectionGap;
             y = Facts(x, y, w, "CC_Def_Card_Face".Translate(), "face", m.face) + SectionGap;
+            // The enemies on the land now, by group, each with its bounty's act (Services/BountyPanels.cs).
+            y = BountyPanels.DefenseSection(x, y, w, s.map) + SectionGap;
             y = Facts(x, y, w, "CC_Def_Card_Fight".Translate(), "fight", m.fight) + SectionGap;
             y = Facts(x, y, w, "CC_Def_Card_Stand".Translate(), "stand", m.stand) + SectionGap;
             y = Facts(x, y, w, "CC_Def_Card_How".Translate(), "how", m.how);

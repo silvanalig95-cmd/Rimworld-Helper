@@ -16,6 +16,8 @@
           <targetAcquireRadius>65</targetAcquireRadius>
           <targetKeepRadius>72</targetKeepRadius>
         </li>
+        <!-- a bounty's hunters: its enemies first, wherever on the land (a quiet drone shut in, a wild predator) -->
+        <li Class="ColonyCouncil.JobGiver_BountyTargets" />
         <!-- a colonist drafted: with the nearest one -->
         <li Class="ColonyCouncil.JobGiver_WarBandWithColony" />
         <!-- an awake enemy further off: the game's own -->

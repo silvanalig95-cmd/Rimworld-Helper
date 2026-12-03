@@ -597,6 +597,18 @@ MODEL = {
     "Dealings/DealingBook.cs:letters": ("fixed", C["PenLetters"], V, "per notable exchanging letters: when each passed, DealingMath.MaxExchanges at most (counted under friends)"),
     "Dealings/DealingBook.cs:asks": ("cap", (C["WorldWaiting"] + 6, 0.15), 260,
                                      "the world's letters waiting for an answer (DealingMath.MaxWaiting at once) and answered ones kept a month"),
+    # The colony's hired work (Services/ServiceBook.cs, a game component of its own: an older save starts it empty): its
+    # requests (a bounty posted, or an offer brought unasked) with their offers, the contracts made from them, and the enemy
+    # groups staying on a home's land. Closed ones are kept 30 days, ServiceMath.MaxClosed at most; one open at a time.
+    "Services/ServiceBook.cs:requests": ("cap", (const("Services/ServiceMath.cs", "MaxClosed", 8) + 1, 0.1), 320,
+                                         "requests open (one at a time) and closed, closed ones kept 30 days, ServiceMath.MaxClosed at most"),
+    "Services/ServiceBook.cs:contracts": ("cap", (const("Services/ServiceMath.cs", "MaxClosed", 8) + 1, 0.08), 380,
+                                          "contracts under way (one at a time) and closed, closed ones kept 30 days, ServiceMath.MaxClosed at most"),
+    "Services/ServiceBook.cs:stays": ("cap", (const("Services/BountyMath.cs", "MaxStays", 8), 0.5), 160,
+                                      "the enemy groups on each home's land while they stay, BountyMath.MaxStays a home at most, let go when they are gone"),
+    "Services/ServiceBook.cs:offers": ("fixed", const("Services/ServiceMath.cs", "MaxOffers", 6), 220,
+                                       "per request: the peoples' answers, ServiceMath.MaxOffers at most (counted under requests)"),
+    "Services/ServiceBook.cs:targets": ("fixed", 12, P, "per request or contract: the enemies it is on, a group or those on the land (counted under requests)"),
     # Letters written out in full, kept to be read again (Letters/LetterBook.cs, a game component of its own): one exchange a
     # letter of the colony's or of theirs (about one every two or three days in a busy game), its pages (three at most) each
     # capped at LetterFormMath.MaxKept characters and MaxNote for the narrator's lines; the newest MaxPerNotable with any one
