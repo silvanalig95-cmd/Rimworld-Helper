@@ -5,6 +5,14 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Hail and the turns of the seasons more often
+
+*3 December 2026, version 0.415.0*
+
+- Rimfolk's hail comes about as often as the game's flashstorm, where before it came once in 50 to 100 years. Its letters now say what it does: a stone may bruise someone caught out in it, so call people in at the first stones.
+- An early spring, a winter without snow and the cold coming early each come about one year in six at the usual climate, where before it was about one in ten. A gentle climate brings them less often and a dramatic one more often.
+- When one of them comes, the colony hears of it in the season's first days, if the land has what the event needs: empty fields to sow, trees to fell, crops still standing. Before, each was one of several hundred events drawn at random and came once in many years.
+
 ## Camps that build on what earlier camps left
 
 *3 December 2026, version 0.414.0*

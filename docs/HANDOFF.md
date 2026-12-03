@@ -25,7 +25,7 @@ each says what was not tried in the game). The reviews' notes are `docs/review-*
 list`: a worktree left from a session that ended is stale and can be removed once its branch is merged or dropped.
 Open questions for the player from that day, answered 3 December 2026: the hail (about once a century, base chance 0.8)
 and the early spring, the winter without snow and the cold coming early (each about one year in ten) come more often,
-the player's pick "Both more often" (hail about as often as the game's flashstorm, the three about one year in six);
+the player's pick "Both more often" (hail about as often as the game's flashstorm, the three about one year in six; built in 0.415.0);
 the "ERR" quest's cause (A RimWorld of Magic's Seers have no basic member kind) is noted at 0.354.0. The same day, on
 the capital the game puts after every colon: "i want the words after colon to be capital", so nothing is reworded and
 new text keeps a capital after a colon; and the plain mod list check stays an extra the lead runs, not one of
@@ -1231,6 +1231,24 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
+- **Done (3 December 2026, 0.415.0, the player's pick "Both more often"): hail and the turns of the seasons more often.**
+  Asked: "Rimfolk's hail comes about once a century; about 5 times as often would match the game's flashstorm. An early
+  spring, a winter without snow and an early cold each come about one year in ten. Change them?"; picked "Hail as common
+  as a flashstorm, and the seasonal surprises about one year in six". (1) `Council_Evt_Hail` base chance 0.8 to 4 (the
+  weather review's figure for the flashstorm's rate, `docs/review-weather.md`); the harm model already counted 0.5 storms
+  a colony-year (`Tools/Balance/HarmSim.cs`), so the hail's weight in the harm budget stands. Three of its letter variants
+  said "It won't hurt anyone" while a stone may bruise (`Harm/Mishaps.cs`): now they say so. (2) The climate's season
+  draw gives each season's turn its share first (`ClimateMath.Turn`, `TurnLean`: spring warm 0.19, fall cold 0.13, a snow
+  winter snowless 0.12 of the seasons with a character), then the usual shares: measured over 400 lands and 50 years, an
+  early spring 16.9 %, a winter without snow 17.5 %, the cold come early 16.8 % at the usual strength (were 10.0, 13.6,
+  12.6), gentle about 11 %, dramatic 21 to 24 %; the ordinary share unchanged (48 %). (3) The three events
+  (`Rimfolk_Evt_R8E_EarlySpring`, `_SnowlessWinter`, `Rimfolk_Evt_R9W_EarlyCold`) carry `withSeason`: once a day at 9 at
+  each home, while they can fire (the season's turn, what they need, their 50-day wait), 35 % each
+  (`EventRecordMath.WithSeasonDaily`; 88 % by the fifth day), at the good and bad events' settings, one a day, not on a
+  fight or an unanswered letter (`HappeningTracker.SeasonEvents`, called whoever draws the rest). In the draw of several
+  hundred they came about once in many years whatever the climate. Almanac: the climate page says how often each turn
+  comes and that the colony hears of it. Tests: `WeatherChancesTests`. Not tried in the game: an event's arrival on the
+  first days of its season, the hail at its new rate.
 - **Closed (3 December 2026, the player's pick "Leave it as the game does"): meals a poor cook made.** The player: "When a meal causes food
   poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
   kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.

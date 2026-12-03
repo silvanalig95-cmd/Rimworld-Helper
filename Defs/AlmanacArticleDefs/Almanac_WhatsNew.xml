@@ -31,6 +31,17 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.415.0</version>
+        <date>3 December 2026</date>
+        <title>Hail and the turns of the seasons more often</title>
+        <points>
+          <li>Rimfolk's hail comes about as often as the game's flashstorm, where before it came once in 50 to 100 years. Its letters now say what it does: a stone may bruise someone caught out in it, so call people in at the first stones.</li>
+          <li>An early spring, a winter without snow and the cold coming early each come about one year in six at the usual climate, where before it was about one in ten. A gentle climate brings them less often and a dramatic one more often.</li>
+          <li>When one of them comes, the colony hears of it in the season's first days, if the land has what the event needs: empty fields to sow, trees to fell, crops still standing. Before, each was one of several hundred events drawn at random and came once in many years.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.414.0</version>
         <date>3 December 2026</date>
         <title>Camps that build on what earlier camps left</title>
