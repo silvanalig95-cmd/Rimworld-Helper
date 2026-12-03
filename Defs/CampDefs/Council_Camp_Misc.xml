@@ -38,7 +38,7 @@
 
   <JobDef ParentName="Council_CampJobBase">
     <defName>Council_CampCook</defName>
-    <reportString>cooking supper at the camp fire.</reportString>
+    <reportString>cooking supper for the camp.</reportString>
     <modExtensions>
       <li Class="ColonyCouncil.CampJobExtension"><ticks>1500</ticks></li>
     </modExtensions>

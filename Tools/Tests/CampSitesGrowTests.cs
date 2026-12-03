@@ -290,6 +290,12 @@ public static class CampSitesGrowTests
           && groundCode.Contains("Scribe_Collections.Look(ref added, \"added\", LookMode.Value)") && groundCode.Contains("added ??= new List<string>()"),
             "a site's stage, how its land lies and what each holder put up are saved, an older save's holders read with none");
         C(File.ReadAllText(Path.Combine(root, "Tools", "save_estimate.py")).Contains("\"Camps/CampGround.cs:added\""), "the new saved list has a model in the save estimate");
+        string growCode = Code("CampGrow.cs"), kitCode = Code("CampKit.cs");
+        C(kitCode.Contains("public static IEnumerable<CampStructure> GrowPieceChoices(CampKindDef kind, string role, Faction f)")
+          && growCode.Contains("CampKit.GrowPieceChoices(kind, role, faction).Skip(1)") && growCode.Contains("if (nextDef.MadeFromStuff && nextStuff == null) continue;"),
+            "a piece nothing round them could make (a stone hearth with no rock) gives way to the next the kit lists, not to nothing");
+        C(File.ReadAllText(Path.Combine(root, "Defs", "CampDefs", "Council_Camp_Misc.xml")).Contains("<reportString>cooking supper for the camp.</reportString>"),
+            "the cook's line is true at a hearth as at the fire");
         int choose = groundCode.IndexOf("public static CampGround Choose(", StringComparison.Ordinal), adopt = groundCode.IndexOf("public static List<CampPlan> Adopt(", StringComparison.Ordinal);
         string chooseCode = choose > 0 && adopt > choose ? groundCode.Substring(choose, adopt - choose) : "";
         C(!groundCode.Contains("ReuseChance") && chooseCode.Length > 0 && !chooseCode.Contains("CampCrowds.Level") && chooseCode.Contains("CampSiteGrowMath.TakeChance(") && chooseCode.Contains("CampSiteGrowMath.Fits("),

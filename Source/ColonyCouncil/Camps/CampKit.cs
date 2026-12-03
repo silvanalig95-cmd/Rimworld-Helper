@@ -91,23 +91,31 @@ namespace ColonyCouncil
         /// a second store its stash's shelf; the rest from its age's kit's grows, the first that exists and that its people
         /// know how to build, the Empire's own banner first for the Empire's people. Null when the game has none for them.
         /// </summary>
-        public static CampStructure GrowPiece(CampKindDef kind, string role, Faction f)
+        public static CampStructure GrowPiece(CampKindDef kind, string role, Faction f) => GrowPieceChoices(kind, role, f).FirstOrDefault();
+
+        /// <summary>
+        /// Every piece a camp could add for a growth role, best first (<see cref="GrowPiece"/> is the first): the next is
+        /// taken when the land gives nothing the first could be made of (VFE Medieval 2's hearth is of stone only, so with no
+        /// rock round them it is VFE Tribals' large fire or the game's own).
+        /// </summary>
+        public static IEnumerable<CampStructure> GrowPieceChoices(CampKindDef kind, string role, Faction f)
         {
-            if (role == "fireseat") return Piece(kind, "seat", f);
-            if (role == "store") return Piece(kind, "stash", f);
-            // A windbreak a site grows (CampSiteGrowMath.StageWants) is the kit's wall.
-            if (role == "windbreak") return Piece(kind, "wall", f);
+            if (role == "fireseat" || role == "store" || role == "windbreak")
+            {
+                // Seats round the fire are its seat, a second store its stash's shelf, a windbreak a site grows
+                // (CampSiteGrowMath.StageWants) the kit's wall.
+                var one = Piece(kind, role == "fireseat" ? "seat" : role == "store" ? "stash" : "wall", f);
+                if (one != null) yield return one;
+                yield break;
+            }
             var kit = For(AgeOf(f));
-            if (kit == null) return null;
+            if (kit == null) yield break;
             var parts = new List<CampStructure>();
             if (role == "banner" && f?.def != null && f.def == FactionDefOf.Empire && kit.Grow("imperialbanner") != null) parts.Add(kit.Grow("imperialbanner"));
             if (kit.Grow(role) != null) parts.Add(kit.Grow(role));
             foreach (var part in parts)
-            {
-                var def = part.defs?.Select(n => DefDatabase<ThingDef>.GetNamedSilentFail(n)).FirstOrDefault(d => d != null && d.category == ThingCategory.Building && Known(d, f));
-                if (def != null) return new CampStructure { role = role, defs = new List<string> { def.defName }, stuff = part.stuff, count = part.count };
-            }
-            return null;
+                foreach (var def in (part.defs ?? new List<string>()).Select(n => DefDatabase<ThingDef>.GetNamedSilentFail(n)).Where(d => d != null && d.category == ThingCategory.Building && Known(d, f)))
+                    yield return new CampStructure { role = role, defs = new List<string> { def.defName }, stuff = part.stuff, count = part.count };
         }
 
         /// <summary>The people know how to build it: what research it needs is within their age (their means).</summary>

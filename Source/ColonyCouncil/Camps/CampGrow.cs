@@ -165,6 +165,20 @@ namespace ColonyCouncil
             if (def == null) return false;
             int count = CampBuildMath.GrowPieces(role, Here.Count);
             var stuff = GrowStuff(piece, def, role == "fence" ? 16 : count);
+            // Nothing here to make the first of: the next piece the kit lists for the role (a stone hearth with no rock round
+            // them gives way to a large fire or the game's own).
+            if (def.MadeFromStuff && stuff == null)
+                foreach (var next in CampKit.GrowPieceChoices(kind, role, faction).Skip(1))
+                {
+                    var nextDef = next.Def;
+                    if (nextDef == null) continue;
+                    var nextStuff = GrowStuff(next, nextDef, role == "fence" ? 16 : count);
+                    if (nextDef.MadeFromStuff && nextStuff == null) continue;
+                    piece = next;
+                    def = nextDef;
+                    stuff = nextStuff;
+                    break;
+                }
             if (def.MadeFromStuff && stuff == null) return false;
             // Nobody of them could build it (the skill it asks): not laid out.
             if (!CanBuildPiece(def)) return false;
