@@ -88,7 +88,9 @@ namespace ColonyCouncil
                 foreach (var v in comp.vendettas.vendettas.Where(v => v.avenger != null && !v.avenger.Dead && v.avenger.IsColonist && v.faction != null && (focus == null || v.avenger == focus))
                              .OrderBy(v => v.settled).ThenByDescending(v => v.tick).Take(10))
                 {
-                    string line = v.LineKey.Translate(v.avenger.LabelShort, v.faction.Name, v.victim, v.kills, Vendetta.KillsToSettle).Resolve();
+                    // An open one's debt is drawn as marks beside the line (DrawVendettas), so its words leave out the count.
+                    string key = v.settled ? v.LineKey : v.kidnapped ? "CC_UiRevCP_VendettaTaken" : "CC_UiRevCP_Vendetta";
+                    string line = key.Translate(v.avenger.LabelShort, v.faction.Name, v.victim, v.kills, Vendetta.KillsToSettle).Resolve();
                     m.vendettas.Add((v, PaneLinks.Mark(PaneLinks.Mark(line, v.avenger), v.faction)));
                 }
             if (ColonyCouncilMod.Settings.nemeses)
@@ -609,10 +611,44 @@ namespace ColonyCouncil
                 var r = new Rect(0f, y, width, RowH);
                 UiKit.Zebra(r, i);
                 UiKit.Portrait(new Rect(4f, y + 3f, 22f, 22f), v.avenger, v.settled ? UiKit.Faint : UiKit.Sour);
-                LinkText.Line(new Rect(32f, y, width - 36f, RowH), line, v.settled ? UiKit.Faint : UiKit.Ink);
+                // On the right: the people it is sworn against by their own icon in their colour, and an open one's debt as
+                // marks, one filled for each paid of the three that settle it.
+                float right = width - 4f;
+                right -= VendettaPeople(new Rect(right - 20f, y + 4f, 20f, 20f), v);
+                if (!v.settled)
+                {
+                    int paid = CouncilPeopleLooksMath.Paid(v.kills, Vendetta.KillsToSettle);
+                    float mw = (Vendetta.KillsToSettle - 1) * 11f + 7f;
+                    var marks = new Rect(right - mw - 6f, y, mw + 6f, RowH);
+                    UiKitCouncilPeople.Marks(marks.x + 3f, y + RowH / 2f, Vendetta.KillsToSettle, paid, UiKit.Sour);
+                    TooltipHandler.TipRegion(marks, "CC_UiRevCP_VendettaPaid".Translate(paid.Named("PAID"), Vendetta.KillsToSettle.Named("OF")).Resolve());
+                    right = marks.x - 4f;
+                }
+                LinkText.Line(new Rect(32f, y, Mathf.Max(0f, right - 32f), RowH), line, v.settled ? UiKit.Faint : UiKit.Ink);
                 y += RowH;
             }
             return y - start + UiKit.SectionGap;
+        }
+
+        /// <summary>The people of a vendetta by their own icon in their colour (faint once settled), its name on hover. Returns the width used.</summary>
+        private static float VendettaPeople(Rect r, Vendetta v)
+        {
+            Texture2D icon = null;
+            var color = UiKit.Faint;
+            try
+            {
+                icon = v.faction?.def?.FactionIcon;
+                if (icon == BaseContent.BadTex) icon = null;
+                if (v.faction != null) color = v.faction.Color;
+            }
+            catch (System.Exception)
+            {
+                icon = null;
+            }
+            if (icon == null) return 0f;
+            UiKit.Icon(r, icon, v.settled ? UiKit.WithAlpha(color, 0.45f) : color);
+            if (v.faction != null) TooltipHandler.TipRegion(r, v.faction.Name);
+            return r.width + 6f;
         }
 
         private static float DrawNemeses(Model m, float width, float y)
@@ -626,12 +662,45 @@ namespace ColonyCouncil
                 var (n, line) = list[i];
                 var r = new Rect(0f, y, width, RowH);
                 UiKit.Zebra(r, i);
-                UiKit.Icon(new Rect(7f, y + (RowH - UiKit.IconRow) / 2f, UiKit.IconRow, UiKit.IconRow), Icons.Nemesis, n.ended ? UiKit.Faint : UiKit.Sour);
+                NemesisPicture(new Rect(4f, y + 3f, 22f, 22f), n);
                 LinkText.Line(new Rect(32f, y, width - 36f, RowH), line, n.ended ? UiKit.Faint : UiKit.Ink);
                 if (n.endText != null) TooltipHandler.TipRegion(r, n.endText);
                 y += RowH;
             }
             return y - start + UiKit.SectionGap;
+        }
+
+        /// <summary>
+        /// Who a nemesis is: a person by their face in a ring of the colony's grudge (faint once it ended), a beast by its own
+        /// kind's picture, and the nemesis mark when neither can be drawn.
+        /// </summary>
+        private static void NemesisPicture(Rect r, Nemesis n)
+        {
+            var ring = n.ended ? UiKit.Faint : UiKit.Sour;
+            var who = n.pawn;
+            try
+            {
+                if (who != null && !who.Discarded && who.RaceProps != null && who.RaceProps.Humanlike)
+                {
+                    UiKit.Portrait(r, who, ring, n.ended ? 0.6f : 1f);
+                    return;
+                }
+                var kind = who?.def;
+                if (kind != null && Widgets.CanDrawIconFor(kind))
+                {
+                    UiKit.DiscFill(r, UiKit.PortraitBack);
+                    UiKit.RingDraw(r, ring);
+                    GUI.color = n.ended ? UiKit.WithAlpha(Color.white, 0.6f) : Color.white;
+                    Widgets.DefIcon(r.ContractedBy(3f), kind);
+                    GUI.color = Color.white;
+                    return;
+                }
+            }
+            catch (System.Exception e)
+            {
+                CouncilLog.ErrorOnce("bonds page: a nemesis's picture", e);
+            }
+            UiKit.Icon(new Rect(r.x + 2f, r.y + 2f, UiKit.IconRow, UiKit.IconRow), Icons.Nemesis, ring);
         }
 
         /// <summary>Only what the colony could know: who has confided in whom (not what), and secrets that are out.</summary>

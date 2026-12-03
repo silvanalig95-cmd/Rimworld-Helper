@@ -56,6 +56,12 @@ namespace ColonyCouncil
         public bool waits = true;
         /// <summary>The note's and the act's widths, measured once when first drawn.</summary>
         public float noteWidth = -1f, actWidth = -1f;
+        /// <summary>
+        /// A mood as a small bar before the note (How people are: how near a break someone is), with its minor and major break
+        /// lines, in <see cref="meterColor"/>; -1 for none.
+        /// </summary>
+        public float meter = -1f, meterMinor = -1f, meterMajor = -1f;
+        public Color meterColor = UiKit.Faint;
 
         /// <summary>Two lines tall: a second line or steps under the sentence.</summary>
         public bool Tall => !sub.NullOrEmpty() || steps != null;
@@ -276,10 +282,18 @@ namespace ColonyCouncil
         internal static Color MoodColor(Pawn p, float mood)
         {
             if (p.InMentalState) return UiKit.Bad;
-            var br = p.mindState?.mentalBreaker;
-            float minor = 0.35f, major = 0.2f;
+            BreakLines(p, out float minor, out float major);
+            return mood < major ? UiKit.Bad : mood < minor ? UiKit.Warn : mood < minor + 0.1f ? UiKit.Gold : UiKit.Good;
+        }
+
+        /// <summary>Where someone's minor and major mental breaks begin (the game's own lines; 35% and 20% where it can't say).</summary>
+        internal static void BreakLines(Pawn p, out float minor, out float major)
+        {
+            minor = 0.35f;
+            major = 0.2f;
             try
             {
+                var br = p?.mindState?.mentalBreaker;
                 if (br != null)
                 {
                     minor = br.BreakThresholdMinor;
@@ -289,7 +303,16 @@ namespace ColonyCouncil
             catch
             {
             }
-            return mood < major ? UiKit.Bad : mood < minor ? UiKit.Warn : mood < minor + 0.1f ? UiKit.Gold : UiKit.Good;
+        }
+
+        /// <summary>A row's mood as a small bar with its break lines beside its note (UI/WeekPanel.cs).</summary>
+        internal static void MoodMeter(WeekRow row, Pawn p, float mood)
+        {
+            BreakLines(p, out float minor, out float major);
+            row.meter = mood;
+            row.meterMinor = minor;
+            row.meterMajor = major;
+            row.meterColor = MoodColor(p, mood);
         }
 
         /// <summary>

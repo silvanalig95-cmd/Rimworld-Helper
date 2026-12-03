@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The review of the looks of the council window's People pages and This week (docs/ui-review/council-people.md,
+       3 December 2026): the words beside the new bars, marks and chips. -->
+
+  <!-- People → Moods: where the moods come from, as chips with a little bar each -->
+  <CC_UiRevCP_MoodSources>Where the moods come from, per colonist:</CC_UiRevCP_MoodSources>
+
+  <!-- People → Bonds: an open vendetta's line, its debt drawn as marks beside it -->
+  <CC_UiRevCP_Vendetta>{0} has sworn vengeance on {1} for {2}.</CC_UiRevCP_Vendetta>
+  <CC_UiRevCP_VendettaTaken>{0} won't forgive {1} for taking {2}.</CC_UiRevCP_VendettaTaken>
+  <CC_UiRevCP_VendettaPaid>{PAID} of {OF} paid.</CC_UiRevCP_VendettaPaid>
+
+  <!-- People → Faiths: the colony divided among its faiths, as one bar -->
+  <CC_UiRevCP_FaithShares>How many hold each faith:</CC_UiRevCP_FaithShares>
+
+  <!-- People → Renown: how far a name carries (the marks' tooltip), and those with no name yet -->
+  <CC_UiRevCP_RenownReach>How far {PAWN}'s name carries: {RENOWN}.</CC_UiRevCP_RenownReach>
+  <CC_UiRevCP_RenownUnnamed>Not yet known by name outside the colony:</CC_UiRevCP_RenownUnnamed>
+
+</LanguageData>

@@ -110,6 +110,27 @@ namespace ColonyCouncil
             public float split;
             public int wavering;
             public string statText, splitTip, togetherText;
+            /// <summary>The faiths' shares of the colony for its bar, their widths worked out for <see cref="sharesFor"/>.</summary>
+            public readonly List<int> counts = new List<int>();
+            public readonly List<UiKitCouncilPeople.Share> shares = new List<UiKitCouncilPeople.Share>();
+            public float sharesFor = -1f;
+        }
+
+        /// <summary>Each faith's card's height as last drawn (by the ideoligion's id), so its box is drawn under its contents.</summary>
+        private static readonly Dictionary<int, float> cardHeights = new Dictionary<int, float>();
+
+        /// <summary>A meme's own icon, or none where it has no usable one.</summary>
+        private static Texture2D MemeIcon(MemeDef meme)
+        {
+            try
+            {
+                var icon = meme.Icon;
+                return icon == null || icon == BaseContent.BadTex ? null : icon;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
 
         private static Model model;
@@ -164,9 +185,14 @@ namespace ColonyCouncil
                     CouncilLog.ErrorOnce("faiths page: an ideoligion's icon", e);
                     card.color = UiKit.Gold;
                 }
+                // Each meme by its own picture, in its own colours as the game's ideoligion window shows it (a plain pill where
+                // it has none); the faith's colour is the card's edge and its icon.
                 if (ideo.memes != null)
                     foreach (var meme in ideo.memes.Where(x => x != null))
-                        card.memes.Add(new UiKit.PillSpec(meme.LabelCap, UiKit.Info, null, meme.description));
+                    {
+                        var icon = MemeIcon(meme);
+                        card.memes.Add(new UiKit.PillSpec(meme.LabelCap, icon != null ? Color.white : UiKit.Info, icon, meme.description));
+                    }
                 Roles(card, believers);
                 var asks = new Dictionary<string, AskRow>();
                 foreach (var p in believers.OrderByDescending(Faiths.Certainty))
@@ -220,6 +246,12 @@ namespace ColonyCouncil
                     s.shown = PaneLinks.Mark(s.text, new[] { s.speaker, s.listener });
                 }
                 m.cards.Add(card);
+            }
+            // The colony divided among its faiths, as one bar: each faith's share in its colour with its icon.
+            foreach (var card in m.cards)
+            {
+                m.counts.Add(card.believers.Count);
+                m.shares.Add(new UiKitCouncilPeople.Share { color = card.color, icon = card.icon, tip = card.name + "\n" + card.countText });
             }
             m.statText = m.cards.Count > 0 ? "CC_FaithPg_Stat".Translate(m.cards.Count.Named("N"), m.people.Named("PEOPLE")).Resolve() : null;
             m.splitTip = "CC_FaithPg_SplitTip".Translate(m.split.ToStringPercent().Named("PCT")).Resolve();
@@ -321,6 +353,8 @@ namespace ColonyCouncil
             float y = 0f, w = view.width;
             y += UiKit.Paragraph(0f, y, w, "CC_FaithPg_Intro".Translate(), UiKit.Faint) + 10f;
             if (m.cards.Count == 0) y += UiKit.EmptyState(0f, y, w, Icons.CatIdeology, "CC_FaithPg_None".Translate(), 90f);
+            // With more than one faith, how the colony is divided among them, before their cards (in the same order).
+            if (m.cards.Count > 1) y += DrawShares(m, y, w);
             foreach (var card in m.cards)
             {
                 try
@@ -347,8 +381,34 @@ namespace ColonyCouncil
 
         private const float Pad = UiKit.CardInset, Face = 34f, FaceW = 96f, Row = 20f, HeadH = 26f;
 
+        private static string sharesHead;
+
+        /// <summary>The colony divided among its faiths: a line saying so, then one bar of their shares by believers. Returns the height used.</summary>
+        private static float DrawShares(Model m, float y, float w)
+        {
+            if (Mathf.Abs(m.sharesFor - w) > 0.5f)
+            {
+                var widths = CouncilPeopleLooksMath.Shares(m.counts, w - 2f, 10f);
+                for (int i = 0; i < m.shares.Count && i < widths.Length; i++)
+                {
+                    var s = m.shares[i];
+                    s.width = widths[i];
+                    m.shares[i] = s;
+                }
+                m.sharesFor = w;
+            }
+            UiKit.LabelFit(new Rect(0f, y, w, 18f), sharesHead ??= "CC_UiRevCP_FaithShares".Translate(), UiKit.Faint, GameFont.Tiny);
+            if (!m.splitTip.NullOrEmpty()) TooltipHandler.TipRegion(new Rect(0f, y, w, 18f), m.splitTip);
+            UiKitCouncilPeople.ShareBar(new Rect(0f, y + 19f, w, 20f), m.shares);
+            return 19f + 20f + 12f;
+        }
+
         private static float DrawCard(Card card, float x, float y, float w)
         {
+            // The card's box first, as tall as it was drawn last (the layout pass before each painting measures it), so it
+            // lies under its contents in either look; the faith's colour down its edge.
+            int key = card.ideo?.id ?? 0;
+            if (cardHeights.TryGetValue(key, out float was) && was > 0f) UiKit.Card(new Rect(x, y, w, was), card.color, false, false);
             float cy = y + Pad;
             float ix = x + Pad + 4f, inner = w - Pad * 2f - 4f;
             // Its name (the card's one title) and its icon in the game's own colour for it; how many hold it and how firmly.
@@ -419,7 +479,8 @@ namespace ColonyCouncil
             // The council's buttons for this faith (see the hook at the top).
             cy += DrawButtons(ix, cy + 4f, inner, card.ideo, true);
             cy += Pad;
-            UiKit.Card(new Rect(x, y, w, cy - y), null, false, false);
+            if (cardHeights.Count > 64) cardHeights.Clear();
+            cardHeights[key] = cy - y;
             return cy - y;
         }
 

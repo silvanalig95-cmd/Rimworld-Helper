@@ -34,6 +34,11 @@ namespace ColonyCouncil
             public HeartView.ColonyModel heart;
             public CompactModel compact;
             public string nothingBad;
+            /// <summary>
+            /// Where the moods come from, per colonist: each source (the base game, Rimfolk, each mod) with its sum, its number
+            /// and its bar's share of the largest, worst first, drawn as chips (UiKitCouncilPeople.SourceChip).
+            /// </summary>
+            public readonly List<(string name, float sum, string number, float share)> sourceParts = new List<(string, float, string, float)>();
         }
 
         private static Report report;
@@ -81,8 +86,39 @@ namespace ColonyCouncil
                 if (inBreak > 0) r.summary += " " + "CC_Moods_InBreak".Translate(inBreak).Resolve();
                 string sources = MoodView.Sources(r.pawns.SelectMany(m => m.lines), r.pawns.Count);
                 if (sources != null) r.sources = sources + " " + "CC_Moods_PerColonist".Translate();
+                // The same sums as chips with a little bar each, against the largest (MoodView.Sources' grouping and cut).
+                var parts = r.pawns.SelectMany(m => m.lines).GroupBy(l => MoodInsight.SourceOf(l.def).name)
+                    .Select(g => (name: g.Key, sum: g.Sum(l => l.mood) / Mathf.Max(1, r.pawns.Count)))
+                    .Where(x => Mathf.Abs(x.sum) >= 0.5f).OrderBy(x => x.sum).ToList();
+                float widest = CouncilPeopleLooksMath.Widest(parts.Select(x => x.sum));
+                foreach (var (name, sum) in parts) r.sourceParts.Add((name, sum, MoodView.Number(sum), CouncilPeopleLooksMath.SourceShare(sum, widest)));
             }
             return r;
+        }
+
+        private static string sourcesHead;
+        private static string SourcesHead => sourcesHead ??= "CC_UiRevCP_MoodSources".Translate();
+
+        /// <summary>Where the moods come from as chips, each with its little bar and number, wrapping; the sentence as their tooltip. Returns the height used.</summary>
+        private static float DrawSources(Report r, float y, float w)
+        {
+            if (r.sourceParts.Count == 0) return UiKit.Paragraph(0f, y, w, r.sources, MoodView.Faint) + 2f;
+            float start = y;
+            float hw = UiKit.KeptWidth(SourcesHead, GameFont.Tiny) + 8f;
+            UiKit.LabelFit(new Rect(0f, y, hw, UiKit.PillHeight), SourcesHead, MoodView.Faint, GameFont.Tiny);
+            if (!r.sources.NullOrEmpty()) TooltipHandler.TipRegion(new Rect(0f, y, hw, UiKit.PillHeight), r.sources);
+            float x = hw;
+            foreach (var (name, sum, number, share) in r.sourceParts)
+            {
+                float cw = UiKitCouncilPeople.SourceWidth(name, number);
+                if (x > hw && x + cw > w)
+                {
+                    x = hw;
+                    y += UiKit.PillHeight + 4f;
+                }
+                x += UiKitCouncilPeople.SourceChip(x, y, name, number, sum, share, MoodView.ColorFor(sum), r.sources) + 4f;
+            }
+            return y - start + UiKit.PillHeight + 6f;
         }
 
         public static void Draw(Rect rect)
@@ -133,7 +169,7 @@ namespace ColonyCouncil
                     UiKit.DaysLineWithWord(new Rect(150f, y, 150f, 20f), r.moodDays, r.moodDays.Count, 0f, 100f, 2f);
                     y += 22f;
                 }
-                y += UiKit.Paragraph(0f, y, w, r.sources, MoodView.Faint) + 2f;
+                y += DrawSources(r, y, w);
                 y += UiKit.Paragraph(0f, y, w, "CC_Moods_Intro".Translate(), MoodView.Faint) + 10f;
                 // The groups' totals; a click goes down to the group.
                 if (r.compact != null)

@@ -249,6 +249,13 @@ namespace ColonyCouncil
                 UiKit.LabelFit(new Rect(right - nw, textTop, nw, lineH), row.note, row.noteColor, GameFont.Tiny, TextAnchor.MiddleRight);
                 right -= nw + 6f;
             }
+            // A mood as a small bar before its note, with where minor and major breaks begin: how near a break, at a glance.
+            if (row.meter >= 0f && right - x > CouncilPeopleLooksMath.WeekMoodBar * 2.5f)
+            {
+                var bar = new Rect(right - CouncilPeopleLooksMath.WeekMoodBar, textTop + (lineH - 6f) / 2f, CouncilPeopleLooksMath.WeekMoodBar, 6f);
+                UiKitCouncilPeople.MoodBar(bar, row.meter, row.meterMinor, row.meterMajor, row.meterColor);
+                right -= CouncilPeopleLooksMath.WeekMoodBar + 8f;
+            }
             var textRect = new Rect(x, textTop, Mathf.Max(0f, right - x), lineH);
             LinkText.Line(textRect, row.text, row.color);
             if (tall)
