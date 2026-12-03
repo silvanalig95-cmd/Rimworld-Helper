@@ -959,7 +959,7 @@ namespace ColonyCouncil
         public const float GrowStopDays = 1f;
 
         /// <summary>Everything a camp can add as it settles in, by the role its pieces take (Camps/CampGrow.cs; the kits' grows, Rimfolk_CampKits.xml).</summary>
-        public static readonly string[] GrowRoles = { "fireseat", "post", "fence", "drying", "stonework", "tailoring", "woodpile", "shrine", "banner", "latrine", "basket", "store" };
+        public static readonly string[] GrowRoles = { "fireseat", "post", "fence", "drying", "stonework", "tailoring", "woodpile", "shrine", "banner", "latrine", "basket", "store", "games" };
 
         /// <summary>
         /// How many times a camp adds to itself over its stay: none for a stay under two and a half days, about once for every
@@ -1003,6 +1003,8 @@ namespace ColonyCouncil
             // Well-off folk staying a while put up a storehouse for their goods first of all.
             if (f.means == CampMeans.WellOff && f.days >= 4f) common.Add("store");
             if (f.dines && f.people >= 2) common.Add("fireseat");
+            // A game of their own for the evenings (horseshoes, a board of their age) on a stay of a few days (CampWorkdayMath.GamesFrom).
+            if (f.people >= 3 && f.days >= CampWorkdayMath.GamesFrom) common.Add("games");
             if (f.stash && f.days >= 4f) common.Add("post");
             if (f.people >= 4 && f.days >= 4f) common.Add("latrine");
             if (f.days >= 5f && (f.empire || f.age != "tribal")) common.Add("banner");
@@ -1092,6 +1094,8 @@ namespace ColonyCouncil
                 case "stonework":
                 case "tailoring": return GrowOne(g, role, (0, 0), w, d, 3, 8, null);
                 case "shrine": return GrowOne(g, role, (0, 0), w, d, 5, 9, p => p.minZ >= 2);
+                // Their game a little out from the fire, where the evening's play doesn't get in the way.
+                case "games": return GrowOne(g, role, (0, 0), w, d, 4, 9, null);
                 case "banner": return GrowOne(g, role, (0, 0), w, d, 6, Reach, p => p.maxZ <= -4);
                 case "latrine":
                     return GrowOne(g, role, (0, 0), w, d, 7, Reach, p => p.minZ >= 3 && site.beds.All(b => Math.Abs(b.x - p.minX) + Math.Abs(b.z - p.minZ) >= 5));

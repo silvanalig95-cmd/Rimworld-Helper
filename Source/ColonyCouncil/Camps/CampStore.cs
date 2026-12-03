@@ -152,7 +152,7 @@ namespace ColonyCouncil
         /// <summary>The facts about one of their goods, for whether it goes into their storage (CampDayMath.Stows); storeTakes is filled by the caller.</summary>
         private StowFacts StowFactsOf(Thing t, Pawn carrier) => new StowFacts
         {
-            theirs = Owns(t), atCamp = t.Spawned && t.Map == map && t.Position.InHorDistOf(center, CampSite.CoreRadius + 6), corpse = t is Corpse, putOut = IsProp(t) || IsWare(t),
+            theirs = Owns(t), atCamp = t.Spawned && t.Map == map && t.Position.InHorDistOf(center, CampSite.CoreRadius + 6), corpse = t is Corpse, putOut = IsProp(t) || IsWare(t) || t is UnfinishedThing,
             inStore = InOwnStore(t), inColony = InColonyStore(t),
             busy = carrier != null && (!carrier.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some) || Here.Any(o => o != carrier && o.CurJob != null && o.CurJob.targetA.Thing == t))
         };

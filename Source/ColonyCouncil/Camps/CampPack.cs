@@ -65,6 +65,8 @@ namespace ColonyCouncil
             bool tidy = CampDayMath.TidiesBeforeLeaving(Tidy, CampPackMath.Orderly(reason)) && FilthOnGround() > 0;
             if (hours <= 0 || !Settled || !LordAlive || (ToPack().Count == 0 && !tidy)) return false;
             packingFor = reason;
+            // A piece left unfinished at a bench is taken apart, its materials packed with the rest (CampMake.cs).
+            PutAwayUnfinished();
             // At night they sleep on and pack in the morning.
             int hour = GenLocalDate.HourOfDay(map);
             int wait = CampDayMath.HourOf(hour) == CampHour.Night && CampPackMath.WaitsForMorning(reason) ? (6 - hour + 24) % 24 : 0;

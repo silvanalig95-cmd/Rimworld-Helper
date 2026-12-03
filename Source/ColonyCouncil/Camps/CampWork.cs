@@ -112,7 +112,12 @@ namespace ColonyCouncil
             int own = (int)NpcRhythmMath.OwnHour(clock, rhythm);
             var food = pawn.needs.food;
             var rest = pawn.needs.rest;
-            if (food != null && food.CurLevelPercentage < NpcRhythmMath.MealBelow(part, rhythm) && Camp.MealsOf(pawn) > 0) return camp.Doing(pawn, CampDoing.Eat, Eat(camp, pawn));
+            // A meal they carry, else one cooked at their fire taken first (CampMake.cs).
+            if (food != null && food.CurLevelPercentage < NpcRhythmMath.MealBelow(part, rhythm) && (Camp.MealsOf(pawn) > 0 || camp.MealsLying > 0))
+            {
+                var meal = Eat(camp, pawn);
+                if (meal != null) return camp.Doing(pawn, CampDoing.Eat, meal);
+            }
             // The last walk before they go comes before anything but hunger and exhaustion (CampLook.cs).
             if (pawn == camp.walker && camp.WalkActive && (rest == null || rest.CurLevelPercentage > 0.1f))
             {
@@ -149,6 +154,9 @@ namespace ColonyCouncil
                 // children last (Camp.JoinsPacking).
                 if (camp.packingFor != null && camp.JoinsPacking(pawn))
                 {
+                    // Their garden's ripe crop comes in before the rest is packed (CampWorkday.cs).
+                    var reap = camp.GardenReapJob(pawn);
+                    if (reap != null) return reap;
                     var pack = camp.PackJob(pawn);
                     if (pack != null) return pack;
                     if (camp.ToTidy())
@@ -176,9 +184,10 @@ namespace ColonyCouncil
 
         // ---------------- Needs ----------------
 
-        /// <summary>A meal: at their table where they have one (a seat facing it), else by the fire.</summary>
+        /// <summary>A meal: at their table where they have one (a seat facing it), else by the fire; one cooked at their fire taken first when they carry none.</summary>
         private static Job Eat(Camp camp, Pawn pawn)
         {
+            if (Camp.MealsOf(pawn) == 0) return camp.TakeMealJob(pawn);
             var at = camp.SeatAtTable(pawn);
             if (at.HasValue) return JobMaker.MakeJob(CampDefOf.Council_CampEat, at.Value.seat, at.Value.table);
             return JobMaker.MakeJob(CampDefOf.Council_CampEat, SitCell(camp, pawn), camp.FireCell);
@@ -551,7 +560,7 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Supper cooked at the fire by their best cook at their supper hour (another of them only once it's late and nobody
-        /// is at it), and a kill of theirs dressed (by day too, with a butchering spot of their own).
+        /// is at it), meal by meal by the game's recipes, and a kill of theirs dressed (by day too, with a butchering spot of their own).
         /// </summary>
         private static Job Kitchen(Camp camp, Pawn pawn, int hour)
         {
@@ -560,16 +569,10 @@ namespace ColonyCouncil
                 var dress = Butcher(camp, pawn);
                 if (dress != null) return dress;
             }
-            if (camp.lastCookDay != GenDate.DaysPassed && GenLocalDate.HourOfDay(camp.map) >= 16 && !Busy(camp, CampDefOf.Council_CampCook)
-                && (pawn == Cook(camp) || hour >= 19) && !pawn.WorkTagIsDisabled(WorkTags.Cooking))
-            {
-                // At the hearth their site grew, where one stands (CampSiteGrowMath: a cook's workshop, a hamlet's meeting place).
-                var hearth = camp.Standing("hearth");
-                if (hearth != null && CellFinder.TryFindRandomCellNear(hearth.Position, camp.map, 2, c => !hearth.OccupiedRect().Contains(c) && c.Standable(camp.map) && c.GetEdifice(camp.map) == null && c.GetFirstPawn(camp.map) == null, out var by)
-                    && pawn.CanReach(by, PathEndMode.OnCell, Danger.Some))
-                    return JobMaker.MakeJob(CampDefOf.Council_CampCook, by, hearth.Position);
-                return JobMaker.MakeJob(CampDefOf.Council_CampCook, SitCell(camp, pawn), camp.FireCell);
-            }
+            // Supper: the game's own meal recipes at their hearth or fire, from their raw food or provisions, two meals each
+            // set down for them to take (CampMake.cs); the best cook, another once it's late.
+            if (camp.lastCookDay != GenDate.DaysPassed && GenLocalDate.HourOfDay(camp.map) >= 16 && (pawn == Cook(camp) || hour >= 19))
+                return camp.CookJob(pawn);
             return null;
         }
 
@@ -618,7 +621,8 @@ namespace ColonyCouncil
                     return job;
                 }
             }
-            if (camp.dayChops < camp.chopsToday && camp.trees.Count == 0 && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.PlantCutting))
+            // Woodcutters fell side by side, half their hands at once; anyone else one tree at a time.
+            if (camp.dayChops + camp.trees.Count < camp.chopsToday && camp.trees.Count < camp.Fellers && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.PlantCutting))
             {
                 var tree = Tree(camp, pawn);
                 if (tree != null)
@@ -632,7 +636,15 @@ namespace ColonyCouncil
             // wild plants, a catch, something made at their spot (hauling and mending are their chores).
             foreach (var w in CampDayMath.Order(kind.works, x => Camp.SkillFor(pawn, x)))
             {
-                if (w == CampLabour.Haul || w == CampLabour.Mend) continue;
+                // Their bench is tried with the rest of the day's work below, unless it is their calling.
+                if (w == CampLabour.Haul || w == CampLabour.Mend || (w == CampLabour.Craft && !camp.Calls(w))) continue;
+                var job = camp.LabourJob(pawn, w);
+                if (job != null) return job;
+            }
+            // The land's share done: the rest of the day at their benches, with their beasts, in their garden, keeping the
+            // camp, hauling, by what they're best at (CampWorkdayMath.After), before their kind's own task.
+            foreach (var w in CampWorkdayMath.After(x => Camp.SkillFor(pawn, x)))
+            {
                 var job = camp.LabourJob(pawn, w);
                 if (job != null) return job;
             }
@@ -813,7 +825,11 @@ namespace ColonyCouncil
                 else if (def == CampDefOf.Council_CampErrand || def == CampDefOf.Council_CampErrandTo || def == CampDefOf.Council_CampErrandDig) camp.ErrandWorked(pawn, job);
                 else if (def == CampDefOf.Council_CampGather) camp.Gathered(pawn, job.targetA.Thing);
                 else if (def == CampDefOf.Council_CampMilk || def == CampDefOf.Council_CampShear) camp.Milked(pawn, job.targetA.Thing as Pawn);
-                else if (def == CampDayDefOf.Rimfolk_CampCraft) camp.Crafted(pawn, job.targetB.Thing as Building);
+                // Their making is its own driver now (CampMake.cs); a job of the old kind saved mid-way just ends.
+                else if (def == CampDayDefOf.Rimfolk_CampCraft) { }
+                else if (def == CampWorkdayDefOf.Rimfolk_CampTrainBeast) camp.Trained(pawn, job.targetA.Thing as Pawn);
+                else if (def == CampWorkdayDefOf.Rimfolk_CampTendGarden) camp.GardenTended(pawn);
+                else if (def == CampWorkdayDefOf.Rimfolk_CampTakeMeal) camp.TookMeal(pawn, job.targetA.Thing);
                 else if (def == CampDayDefOf.Rimfolk_CampMend) camp.Mended(pawn, job.targetA.Thing);
                 else if (def == CampDayDefOf.Rimfolk_CampPack) camp.Packed(pawn, job.targetA.Thing as Building);
                 else if (def == CampDayDefOf.Rimfolk_CampRepack) camp.Repacked(pawn, job.targetA.Thing);
@@ -924,7 +940,8 @@ namespace ColonyCouncil
         {
             // A body to butcher, a plant to gather from, a beast to milk: theirs alone while they work on it.
             var def = job.def;
-            if ((def == CampDefOf.Council_CampButcher || def == CampDefOf.Council_CampGather || def == CampDefOf.Council_CampMilk || def == CampDefOf.Council_CampShear || CampLand.Reserves(def)) && job.targetA.HasThing)
+            if ((def == CampDefOf.Council_CampButcher || def == CampDefOf.Council_CampGather || def == CampDefOf.Council_CampMilk || def == CampDefOf.Council_CampShear
+                 || def == CampWorkdayDefOf.Rimfolk_CampTrainBeast || CampLand.Reserves(def)) && job.targetA.HasThing)
                 return pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed);
             return true;
         }

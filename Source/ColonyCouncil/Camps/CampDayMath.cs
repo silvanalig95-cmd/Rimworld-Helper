@@ -30,7 +30,13 @@ namespace ColonyCouncil
         Gather,
         Craft,
         Haul,
-        Mend
+        Mend,
+        /// <summary>Their beasts milked, shorn and trained (CampWorkday.cs).</summary>
+        Herd,
+        /// <summary>A small garden sown, tended and harvested on a long stay (CampWorkday.cs).</summary>
+        Garden,
+        /// <summary>The camp kept: fires and torches refuelled with their wood, the ground swept (CampWorkday.cs).</summary>
+        Keep
     }
 
     /// <summary>

@@ -77,6 +77,27 @@
         <li>[stone] A few more blocks and we can finish it.</li>
         <li>[stone] Cutting blocks is slow work, but they'll hold.</li>
         <li>[stone] I'll take this chunk back and square it up.</li>
+        <li>[milk] She's full, this one, hold her still for me.</li>
+        <li>[milk] Fresh milk for the pot tonight.</li>
+        <li>[milk] Easy now, nearly done.</li>
+        <li>[shear] Hold still, you'll be cooler without all this.</li>
+        <li>[shear] Good thick wool on this one.</li>
+        <li>[shear] That's a fleece worth keeping.</li>
+        <li>[train] Come on, once more, you nearly had it.</li>
+        <li>[train] Good, that's it, that's what I want.</li>
+        <li>[train] A few more days and this one will have it.</li>
+        <li>[sow] A few rows here and we'll have something before we go.</li>
+        <li>[sow] The soil's decent here, it should come up quickly.</li>
+        <li>[sow] Space them out a bit, they need room.</li>
+        <li>[reap] Ripe enough, let's bring it in.</li>
+        <li>[reap] Not a bad crop for a few days' work.</li>
+        <li>[reap] That'll go in the pot tonight.</li>
+        <li>[refuel] The fire's low, I'll put more wood on.</li>
+        <li>[refuel] A few more logs and it'll last the night.</li>
+        <li>[refuel] Keep that torch going, it gets dark early.</li>
+        <li>[cook] Supper's on, it won't be long.</li>
+        <li>[cook] One more pot and there's enough for everyone.</li>
+        <li>[cook] Good meat this, whoever brought it in.</li>
         <li>[talk] How's your foot holding up, {OTHER_nameDef}?</li>
         <li>[talk] I think we'll stay a few more days if the weather holds.</li>
         <li>[talk] Remind me to trade for salt before we go.</li>

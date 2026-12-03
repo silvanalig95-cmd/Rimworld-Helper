@@ -179,7 +179,7 @@ namespace ColonyCouncil
         private sealed class Snapshot
         {
             public int tick = -99999;
-            public bool build, chores, cookDue, toDress, labour, market, fire, herd, rain;
+            public bool build, chores, cookDue, toDress, labour, market, fire, herd, rain, games;
             public int children;
             public float temperature;
             /// <summary>The best cook among them up and about.</summary>
@@ -258,7 +258,9 @@ namespace ColonyCouncil
                        && (kills.Any(k => k?.Corpse is Corpse c && c.Spawned && !c.Position.InHorDistOf(KillSpot, 2.5f)) || FireLow() != null);
             s.cookDue = lastCookDay != GenDate.DaysPassed && GenLocalDate.HourOfDay(map) >= 16;
             s.toDress = (ButchersByDay || GenLocalDate.HourOfDay(map) >= 17) && KillsAtCamp().Any(c => !RottableUtility.IsDessicated(c));
-            s.labour = dayHunts < huntsToday || dayChops < chopsToday || dayMines < minesToday || dayGathers < gathersToday || dayCrafts < craftsToday || dayFish < fishToday;
+            // The land's share for the day, then the rest of the working day (their benches, beasts, garden, the camp's keeping), looked at each hour (CampWorkday.cs).
+            s.labour = dayHunts < huntsToday || dayChops < chopsToday || dayMines < minesToday || dayGathers < gathersToday || dayFish < fishToday || moreWork;
+            s.games = Standing("games") != null;
             s.market = VisitorTrade.On && phase == CampPhase.Living && !Hostile && (holding || marketBuys < VisitorTradeMath.CampBuys) && (marketNext < 0 || Now >= marketNext);
             s.fire = Burning(Fire);
             s.herd = herd.Any(a => a != null && a.Spawned && !a.Dead && a.Map == map);
@@ -424,6 +426,7 @@ namespace ColonyCouncil
                 herd = s.herd,
                 children = s.children > (child ? 1 : 0),
                 companions = !child && Companion(p) != null,
+                games = !child && s.games,
                 worn = !child && OwnWorn(p) != null,
                 weapon = p.equipment?.Primary != null,
                 trader = p == trader && kind?.task != null,
@@ -451,7 +454,7 @@ namespace ColonyCouncil
                 if (job != null) return job;
             }
             var w = NpcRhythmMath.Weights(f);
-            if (held.doing != CampDoing.None) w[(int)held.doing] *= NpcRhythmMath.AgainShare;
+            if (held.doing != CampDoing.None) w[(int)held.doing] *= NpcRhythmMath.Again(held.doing, f);
             for (int tries = 0; tries < 6; tries++)
             {
                 var d = NpcRhythmMath.Pick(w, Rand.Value);
@@ -624,10 +627,20 @@ namespace ColonyCouncil
             return o == null ? null : JobMaker.MakeJob(CampRhythmDefOf.Rimfolk_CampTalk, o);
         }
 
-        /// <summary>A game of cards, dice or stones with one of their own at leisure (the visitors' own game, their people's form of it).</summary>
+        /// <summary>
+        /// A game: at their own game in the camp where one stands (horseshoes thrown at the pin, a board at the table: the
+        /// visitors' own play at a joy building, CampWorkday.cs), now and then or with nobody to play cards with; else cards,
+        /// dice or stones with one of their own at leisure (the visitors' own game, their people's form of it).
+        /// </summary>
         internal Job GameJob(Pawn p)
         {
             var o = Companion(p);
+            var own = Standing("games");
+            if (own != null && (o == null || Rand.Chance(0.6f)))
+            {
+                var cell = GameCell(own, p);
+                if (cell.IsValid) return JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleGame, cell, own);
+            }
             if (o == null) return null;
             var job = JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleCards, o);
             job.count = IdleHoursMath.CardsForm(IdleHoursMath.TheirAge((int)Peoples.TechOf(faction, TechLevel.Undefined)), Rand.Value);

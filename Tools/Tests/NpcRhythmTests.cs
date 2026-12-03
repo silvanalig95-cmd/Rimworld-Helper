@@ -272,7 +272,7 @@ public static class NpcRhythmTests
 
     // ---------------- The simulation ----------------
 
-    private sealed class Sim
+    internal sealed class Sim
     {
         public string name;
         public int seed;
@@ -291,19 +291,23 @@ public static class NpcRhythmTests
     /// for food and rest goes down awake and up asleep or at a meal; asleep they sleep on until rested (woken for their
     /// turn at the watch once rested enough); at the end of each of their jobs (half an hour to an hour) they decide as
     /// the game side does (their need and turn, what they are about if it holds, else a weighted choice). The day's work
-    /// runs out after a dozen stints, supper is cooked once a day. Five camps, each with its own luck: what must always
-    /// hold is checked in each, what shows over time (the cook, the industrious) over all of them.
+    /// is what the game offers an ordinary camp (CampWorkdayTests.OrdinaryHours: the land's share, their bench, beasts,
+    /// garden and the camp's keeping, by the hours each takes), used up by the hours they put in; supper is cooked once a
+    /// day. Five camps, each with its own luck: what must always hold is checked in each, what shows over time (the cook,
+    /// the industrious) over all of them.
     /// </summary>
-    private sealed class CampRun
+    internal sealed class CampRun
     {
         public List<Sim> people;
         public int decisions, nones, fireFallbacks;
     }
 
-    private const int SimDays = 3, SimStartHour = 6;
+    internal const int SimDays = 3, SimStartHour = 6;
 
-    private static CampRun Camp(int luck)
+    /// <summary>A camp's days as above; <paramref name="hoursFor"/>: the hours of work the camp has on each day (0, 1, 2), the ordinary camp's when null.</summary>
+    internal static CampRun Camp(int luck, Func<int, double> hoursFor = null)
     {
+        hoursFor ??= CampWorkdayTests.OrdinaryHours;
         var rng = new Random(luck);
         var people = new List<Sim>
         {
@@ -326,7 +330,8 @@ public static class NpcRhythmTests
         const int step = 5;
         int steps = SimDays * 24 * 60 / step;
         var run = new CampRun { people = people };
-        int labourLeft = 0, lastLabourDay = -1, cookedDay = -1;
+        double labourLeft = 0;
+        int lastLabourDay = -1, cookedDay = -1;
         var adults = people.Where(p => !p.child).OrderBy(p => p.seed).ToList();
         var others = new int[NpcRhythmMath.Count];
         for (int s = 0; s < steps; s++)
@@ -338,7 +343,7 @@ public static class NpcRhythmTests
             if (dayN != lastLabourDay)
             {
                 lastLabourDay = dayN;
-                labourLeft = 12;
+                labourLeft = hoursFor(dayN);
             }
             // Needs.
             foreach (var p in people)
@@ -366,7 +371,7 @@ public static class NpcRhythmTests
                     seed = p.seed, part = part, child = p.child, living = true, food = p.food, rest = p.rest, temperature = 16f,
                     industry = p.traits.industry, social = p.traits.social, aptBuild = 1f, aptCook = p.child ? 0f : p.aptCook > 0 ? p.aptCook : 0.8f,
                     aptCraft = 1f, aptAnimals = 1f, aptFight = 1f, aptTalk = p.child ? 0f : p.aptTalk, aptLabour = p.aptLabour, canHaul = !p.child,
-                    bestCook = p.bestCook, cookDue = cookedDay != dayN && (int)hour >= 16, toDress = false, labourOpen = labourLeft > 0,
+                    bestCook = p.bestCook, cookDue = cookedDay != dayN && (int)hour >= 16, toDress = false, labourOpen = labourLeft > 0.01,
                     choresWaiting = rng.NextDouble() < 0.3, fire = true, herd = true, children = people.Any(o => o.child && o != p && o.doing != CampDoing.Sleep),
                     companions = !p.child && people.Any(o => o != p && !o.child && NpcRhythmMath.Leisure(o.doing) && o.doing != CampDoing.None),
                     worn = p.worn, weapon = true, others = (int[])others.Clone()
@@ -389,7 +394,7 @@ public static class NpcRhythmTests
                     else
                     {
                         var w = NpcRhythmMath.Weights(f);
-                        if (p.doing != CampDoing.None) w[(int)p.doing] *= NpcRhythmMath.AgainShare;
+                        if (p.doing != CampDoing.None) w[(int)p.doing] *= NpcRhythmMath.Again(p.doing, f);
                         next = NpcRhythmMath.Pick(w, rng.NextDouble());
                         if (next == CampDoing.None && part != CampHour.Night)
                         {
@@ -400,7 +405,7 @@ public static class NpcRhythmTests
                         p.until = tick + NpcRhythmMath.HoldTicks(next, rng.NextDouble());
                     }
                     lengthMin = 30 + rng.Next(31);
-                    if (next == CampDoing.Labour) labourLeft--;
+                    if (next == CampDoing.Labour) labourLeft -= lengthMin / 60.0;
                     if (next == CampDoing.Cook && f.cookDue) cookedDay = dayN;
                 }
                 p.doing = next;
@@ -425,7 +430,7 @@ public static class NpcRhythmTests
             n++;
             C(ok, "a camp's days: " + what);
         }
-        var runs = new[] { 20261202, 7, 99, 4242, 31337 }.Select(Camp).ToList();
+        var runs = new[] { 20261202, 7, 99, 4242, 31337 }.Select(l => Camp(l)).ToList();
 
         // What they did, hour by hour, for the notes and the lead (RIMFOLK_RHYTHM_SAMPLE=1).
         if (print)

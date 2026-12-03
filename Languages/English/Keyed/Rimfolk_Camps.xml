@@ -243,6 +243,12 @@
   <CC_Camp_Work_Gather>gather wild plants</CC_Camp_Work_Gather>
   <CC_Camp_Work_Craft>make things at their crafting spot</CC_Camp_Work_Craft>
   <CC_Camp_Work_Mend>mend their camp</CC_Camp_Work_Mend>
+  <CC_Camp_Work_Herd>see to their animals</CC_Camp_Work_Herd>
+  <CC_Camp_Work_Garden>keep a small garden</CC_Camp_Work_Garden>
+  <CC_Camp_Work_Keep>keep their camp</CC_Camp_Work_Keep>
+  <!-- What a camper is making or cooking, by the game's recipe (CampMake.cs). -->
+  <CC_CampMake_Making>making {0}.</CC_CampMake_Making>
+  <CC_CampMake_Cooking>cooking {0}.</CC_CampMake_Cooking>
 
   <!-- What still stands as they go, and what the stay left behind (Camps/CampPack.cs), in the leaving message. -->
   <CC_CampLeft_Standing>Left standing where they camped, now nobody's: {THING}.</CC_CampLeft_Standing>
@@ -288,6 +294,7 @@
   <CC_CampGrow_What_latrine>a latrine</CC_CampGrow_What_latrine>
   <CC_CampGrow_What_basket>a basket for their food</CC_CampGrow_What_basket>
   <CC_CampGrow_What_store>another shelf for their goods</CC_CampGrow_What_store>
+  <CC_CampGrow_What_games>a game for their evenings</CC_CampGrow_What_games>
   <CC_CampGrow_What_forge>a forge</CC_CampGrow_What_forge>
   <CC_CampGrow_What_brewery>a brewery</CC_CampGrow_What_brewery>
   <CC_CampGrow_What_butchery>a butcher's table</CC_CampGrow_What_butchery>
