@@ -1135,6 +1135,12 @@ most sense." So, in this order, three builds at a time:
   80-day stretch without one about one time in ten. "What stopped a camp" no longer lists the pause. The other rules
   stay: none in the first twenty days (the player may want that gone too), as many at once as the setting and the land
   take, none while there is danger, extreme weather or a hazard on the map.
+  The player added the same day, while it was built: "also the different camp frequency settings should impact how many
+  camps occur, but never restrict how many camps can be on at the same time". Built with it: how many camps stand at once
+  is the map's room alone (`CampCrowdMath.Cap(cells, openShare)`: one under 225 by 225, two under 250, three under 275,
+  four above, one fewer on a map mostly mountain, marsh or water), at every level; a camp may come while another is here.
+  The daily chance counts the former stay of about five days at Rare and Usual (which took one at a time), so as many come
+  in a year as before: Rare about 1.7 in 100, Usual 2.5 (one in forty), Many 7.5, Crowded 23.
 - **To do when the player asks (3 December 2026): the shortcuts to Rimfolk's settings easier to find.** The player:
   "i know we added quicker shortcuts to the rimfolk settings somewhere, but i can't find them". Answered where they are
   (0.300.0): "Rimfolk settings..." on the right-click menu of every Rimfolk panel on the map (`HudPanel`), the
@@ -1154,6 +1160,48 @@ most sense." So, in this order, three builds at a time:
   opened from the main menu changes that starting point); the window says at its top that its settings are this
   colony's own. Left on the laptop unless the player wants them in the save too, as they belong to the computer: the
   portrait library's folder, the panels' places on the screen, the text scale.
+- **To do when the player asks (3 December 2026): camps that move into old sites and build up over time.** The player:
+  "also i don't think i've ever had a camp reuse and build up on a previous' camps gear, this should especially be more
+  frequent once more camps appear and over time. they should also build more elaborate structures, productions etc., over
+  time and depending on what the camp does. not just always some very basic furniture and that's it. it should be
+  depending on the camp, maybe a group of poor fishers will only set up tents, a more advanced camp will build more
+  elaborate structures etc., or a camp builds up on what is already there". Found: since 0.167.0 a camp leaves its walls,
+  huts, fire pit and spots standing (`CampGround.cs`, `CampGroundMath`), and a new camp may move in
+  (`CampGrounds.Choose`, 60% at Usual when a site is worth it), but three things keep it from happening: (1) only kinds
+  that pitch anywhere may move in, and the rule turns away every kind with a `needs` other than harvest, fleece or
+  children, though most such needs are a condition, not a place ("evening" 18 kinds, "theirWounded" 11, "herdMilk" 5,
+  "sick" 4, "notHired" 3, "wageDue" 2 and more), and 26 kinds leave no trace; (2) a site counts only while four in ten of
+  its pieces stand, nothing of the colony's (home area, zones, buildings) is within its reach and it has beds' places for
+  the kind's fewest; (3) camps were few (one or two a year). What camps add over a stay (`CampGrow.cs`,
+  `CampBuildMath.GrowWants`: seats round the fire, a lean-to, a pen, a drying rack, a stonecutter's or tailor's bench, a
+  firewood rack, a small altar, a banner, a latrine, a second store) is by kind and stay, never by the camp's means, and a
+  site keeps only its walls, fire and spots. Proposed, waiting for the player's word:
+  1. Move in more often (a fix first): only kinds that pitch by a place (the water, ruins, the monolith, the edge, woods,
+     a wild herd, a storm, a hull) go to their place; every other kind may take an old site. A site is worth it with its
+     fire pit or any shelter standing (the newcomers rebuild the rest); the colony's home area alone no longer rules it
+     out, only its zones and buildings near. The chance grows with how often the site was held (a known spot, up to about
+     nine in ten) and so with how many camps the land sees.
+  2. Sites that grow: a site keeps what every camp added (the lean-to, the pen, the racks and benches, the latrine, the
+     banner, the store; beds, tables and seats still go with those who leave), and a camp that moves in mends what is
+     broken and then adds its own next step. A site has a stage, raised by each stay that builds on it: a fire and tents
+     or bedrolls; huts with walls and a door and a windbreak; a fence or palisade round it, a storehouse and workshops; a
+     small hamlet with a meeting fire and seats, a shrine and a stable. Its name and card say so ("the old camp by the
+     water, grown into a small hamlet").
+  3. By the camp's means: poor camps (fishers, refugees, a hermit, penitents, pilgrims) put up only tents or bedrolls and a
+     fire, and add little; ordinary ones (hunters, woodcutters, herders, miners) huts, racks and a pen; well-off ones
+     (traders, a smith, a caravan, surveyors, healers, a noble's party, wardens) proper huts with doors, a table, lights, a
+     storehouse and their trade's workshop. Always in the form of their people's age, from the full mod pool.
+  4. Workshops by what the camp does, and worked at on the map (CampWork): a smith's forge (the game's fueled smithy),
+     brewers' brewery, a tailor's bench, fishers' and hunters' drying rack and butcher's table, healers' ailments shelf
+     (VFE Medieval 2), a cook's hearth (VFE Medieval 2's hearth, VFE Tribals' large fire), a crafter's bench (VFE
+     Classical); what they make goes into their trade goods.
+  5. Shown: the camp's card and the old sites' list show each site's stage as a pill, what stands by the game's own
+     pictures as chips, and its history as a short timeline of who held it and what each added; a preview image before
+     release.
+  Mods: the player's list already has what this needs (VFE Classical's tent, VFE Medieval 2's palisade, cloth and timbered
+  walls, hearth, fur beds and ailments shelf, VFE Tribals' large fire, Deep Storage's racks; the camps use only some of
+  them now). Tent mods on 1.6 exist (Camping Stuff, packed tents as items, workshop 1523058989; Camping Tent, workshop
+  2407128339, with some 1.6 errors reported) but neither is needed.
 - **To do when the player asks (3 December 2026): meals a poor cook made.** The player: "When a meal causes food
   poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
   kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.
