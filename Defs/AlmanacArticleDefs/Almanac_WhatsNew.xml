@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.414.0</version>
+        <date>3 December 2026</date>
+        <title>Camps that build on what earlier camps left</title>
+        <points>
+          <li>Now and then a camp moves into an old camp's site on your land, when the site suits them: room for them, the ground of their trade (fishers by water, miners by rock, woodcutters among trees), nothing of the colony's near and no enemy of theirs holding it. It stays a rarity, about one camp in seven at the usual level, and a well-known site draws them a little more.</li>
+          <li>Old sites grow from stay to stay: a fire and tents, then huts, then a settled camp with a palisade, a storehouse and workshops, then a small hamlet with seats round a hearth, an altar or a banner, and a pen. What a camp puts up stays when it leaves; beds, tables and lights go with them.</li>
+          <li>Camps build by their means: poor fishers and refugees put up tents and a fire, ordinary camps huts, racks and a pen, and well-off traders, surveyors and healers proper huts, a table, lights and a storehouse.</li>
+          <li>Each trade has its workshop and works it on the map: a smith's forge, a brewery, a butcher's table, a crafting bench, a healers' shelf of remedies, a cook's hearth, with VFE Medieval 2's, VFE Tribals' and VFE Classical's pieces where you have them. What they make goes into their trader's goods.</li>
+          <li>Here and away lists the old camps' sites, each with its stage, what stands by the game's own pictures, and who held it and what each put up; a camp's card shows its site's stage too.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.413.0</version>
         <date>3 December 2026</date>
         <title>Camps as they come, hired help in the council, settings in the save</title>

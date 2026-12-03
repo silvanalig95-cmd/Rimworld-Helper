@@ -1160,7 +1160,7 @@ most sense." So, in this order, three builds at a time:
   opened from the main menu changes that starting point); the window says at its top that its settings are this
   colony's own. Left on the laptop unless the player wants them in the save too, as they belong to the computer: the
   portrait library's folder, the panels' places on the screen, the text scale.
-- **Under way (3 December 2026, the player's go): camps that move into old sites and build up over time.** The player:
+- **Done (3 December 2026, 0.414.0, the player's go): camps that move into old sites and build up over time.** The player:
   "also i don't think i've ever had a camp reuse and build up on a previous' camps gear, this should especially be more
   frequent once more camps appear and over time. they should also build more elaborate structures, productions etc., over
   time and depending on what the camp does. not just always some very basic furniture and that's it. it should be
@@ -1207,7 +1207,27 @@ most sense." So, in this order, three builds at a time:
   takes an old site only when it suits it (its kind pitches anywhere, the site has room for them, fits their means and
   trade, isn't held by an enemy of theirs, their own people's old site likelier), and even then by a modest chance, never
   as a rule; over a long game a camp moving into an old site stays a rarity, a little less rare as more camps come and a
-  site is known from earlier stays. Under way.
+  site is known from earlier stays. Built in 0.414.0 (`CampSiteGrowMath.cs`, `CampSitesUI.cs`, `CampSitesGrowTests`,
+  preview `docs/camp-sites-preview.png`, DESIGN.md "Old camps' sites that grow, camps by their means and trade"). Why none
+  had moved in before: `Worth` wanted four in ten pieces standing, and camps pack all that can be uninstalled; now something
+  standing is enough and what camps add stays. Who may move in (`MayMoveIn`): kinds that leave their camp standing, don't
+  fight, need no place of their own and pick no place of their own (0.70 of the kinds' weight). A site fits (`Fits`): not
+  claimed, no colony zone or building near, no camp near, no enemy holding it, fire or shelter standing, beds' places for
+  their fewest, their means (poor up to huts, well-off a shelter or more) and trade (fishers by water, miners by rock,
+  woodcutters by trees: `lies`, read once). The chance (`TakeChance`): 0.35 at a site held once, +0.075 a later stay, at
+  most 0.5, own people's ×1.3, their workshop ×1.2, fading after 15 days empty to 0.35 of itself over 90; the simulated
+  share of camps that move in once sites exist: Rare 1 in 8.2, Usual 1 in 6.8, Many 1 in 5.2, Crowded 1 in 4.
+  `CampGroundMath.ReuseChance` (by the level) is gone. Stages (`StageOf`, `StageAfter`): fire and tents, huts, a settled
+  camp, a small hamlet, one step a stay at most, never past the means (poor 0, ordinary 2, well-off 3), falling back as
+  pieces go. Means (`MeansFor`, the def's `means` overrides for 17 kinds: 27 poor, 70 ordinary, 19 well-off of 116) and
+  trade (`TradeFor`, the def's `trade` for 12) shape tables, lights, additions and the workshops (the kits' grows: forge
+  `FueledSmithy`, brewery, butcher's table, `VFEC_CraftingBench` or `TableSculpting`, `VFEM2_AilmentsShelf` or a small
+  shelf, `VFEM2_Hearth`, `VFET_LargeFire` or the campfire or stove, `VFEM2_Palisade` or the chain link or the game's
+  fence); a piece the land gives nothing for falls back to the next listed (`CampKit.GrowPieceChoices`). Work at the
+  trade's workshop (`Camp.TradeWorkshop`), supper at the hearth, what is made into the trader's stock. Saved:
+  `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
+  above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
+  the hearth's supper and the cards' look are only seen in the game.
 - **To do when the player asks (3 December 2026): meals a poor cook made.** The player: "When a meal causes food
   poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
   kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.
