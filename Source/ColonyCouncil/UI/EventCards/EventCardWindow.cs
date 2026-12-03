@@ -431,7 +431,10 @@ namespace ColonyCouncil
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
             float y = pad + titleH + 6f;
-            UiKit.StateChip(x, y, m.kindWord, m.kindColour, Mathf.Max(60f, w - x - pad));
+            float kw = UiKit.StateChip(x, y, m.kindWord, m.kindColour, Mathf.Max(60f, w - x - pad));
+            // A state beside the kind (a slave's talks: how they ended), as a pill in its colour.
+            if (!m.status.NullOrEmpty() && w - x - pad - kw - 6f >= 60f)
+                UiKit.Pill(x + kw + 6f, y + (UiKit.ChipHeight - UiKit.PillHeight) / 2f, m.status, m.statusColour, m.statusIcon, m.statusTip, w - x - pad - kw - 6f);
             y += UiKit.ChipHeight + 8f;
             if (m.faction != null)
             {

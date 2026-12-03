@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace ColonyCouncil
@@ -57,6 +58,16 @@ namespace ColonyCouncil
         public int custom = -1;
 
         public string customText;
+
+        /// <summary>
+        /// A state the card shows as a pill beside its kind (a slave's talks: "asks to stay free"), in its colour and with
+        /// its icon, and its tooltip; null for none.
+        /// </summary>
+        public string status, statusTip;
+
+        public Color statusColour = Color.white;
+
+        public Texture2D statusIcon;
 
         public void Person(Pawn p)
         {

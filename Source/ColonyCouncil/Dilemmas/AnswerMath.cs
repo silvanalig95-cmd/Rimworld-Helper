@@ -62,7 +62,8 @@ namespace ColonyCouncil
             ("founding", ChronicleKind.World, "ChoiceLetter_Founding"),
             ("gods", ChronicleKind.World, "ChoiceLetter_GodWorld"),
             ("oldPowers", ChronicleKind.World, "ChoiceLetter_OldPowers"),
-            ("hired", ChronicleKind.World, "ChoiceLetter_HiredStay")
+            ("hired", ChronicleKind.World, "ChoiceLetter_HiredStay"),
+            ("slaves", ChronicleKind.Stranger, "ChoiceLetter_SlaveTalks")
         };
 
         /// <summary>The word for a small answer: kept in the history and the answers' log, but not one for the chronicle (an event that was never chronicled, "let the vote run").</summary>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Talks that win a slave over (Source/ColonyCouncil/Slaves/SlaveTalks.cs). Ideology only. -->
+
+  <!-- The slave tab's own option, right after the game's suppress. -->
+  <SlaveInteractionModeDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_WinOver</defName>
+    <label>win over</label>
+    <listOrder>15</listOrder>
+    <description>A warden will talk with this slave about once a day, to win them over to staying with the colony as a free colonist. The warden still suppresses them when it is needed, and while the talks go well their suppression falls more slowly.\n\nWon over, the slave asks to stay as a free colonist. If the talks go badly, they ask to go home to their people instead.</description>
+  </SlaveInteractionModeDef>
+
+  <WorkGiverDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_WinOverSlave</defName>
+    <label>win over slaves</label>
+    <giverClass>ColonyCouncil.WorkGiver_WinOverSlave</giverClass>
+    <workType>Warden</workType>
+    <verb>talk with</verb>
+    <gerund>talking with</gerund>
+    <priorityInType>64</priorityInType>
+    <requiredCapacities>
+      <li>Talking</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <JobDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_SlaveTalk</defName>
+    <driverClass>ColonyCouncil.JobDriver_SlaveTalk</driverClass>
+    <reportString>talking with TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <JobDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_SlaveListen</defName>
+    <driverClass>ColonyCouncil.JobDriver_SlaveListen</driverClass>
+    <reportString>talking with TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <!-- The talks going well: the slave's suppression falls more slowly (the game's own stat). Its severity is its stage. -->
+  <HediffDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_SlaveTalksEasing</defName>
+    <label>talks with a warden</label>
+    <description>A warden has been talking with this slave about staying on as a free colonist, and the talks are going well. Their suppression falls more slowly while it lasts.</description>
+    <hediffClass>ColonyCouncil.Hediff_SlaveTalks</hediffClass>
+    <defaultLabelColor>(0.6, 0.8, 0.75)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>2</maxSeverity>
+    <stages>
+      <li>
+        <label>listening</label>
+        <statOffsets>
+          <SlaveSuppressionFallRate>-0.03</SlaveSuppressionFallRate>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>1.5</minSeverity>
+        <label>coming round</label>
+        <statOffsets>
+          <SlaveSuppressionFallRate>-0.05</SlaveSuppressionFallRate>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <LetterDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_SlaveTalksLetter</defName>
+    <letterClass>ColonyCouncil.ChoiceLetter_SlaveTalks</letterClass>
+    <color>(160, 185, 200)</color>
+    <flashColor>(185, 210, 225)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+    <bounce>true</bounce>
+  </LetterDef>
+</Defs>

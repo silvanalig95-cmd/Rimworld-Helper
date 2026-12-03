@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A slave's memories of the talks that win them over (Source/ColonyCouncil/Slaves/SlaveTalks.cs). Ideology only. -->
+
+  <ThoughtDef ParentName="Council_MemoryBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_Thought_SlaveTalkGood</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>a fair talk</label>
+        <description>The warden talked with me as a person, about what my life here could be.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+        <baseOpinionOffset>4</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_Thought_SlaveTalkBad</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilSocial</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>a hard talk</label>
+        <description>The warden wanted me to agree to things I don't believe.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+        <baseOpinionOffset>-3</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_Thought_SlaveKept</defName>
+    <durationDays>10</durationDays>
+    <stages>
+      <li>
+        <label>kept a slave after all</label>
+        <description>I agreed to stay if I could stay free, and they kept me a slave anyway.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_Thought_SlaveHomeDenied</defName>
+    <durationDays>8</durationDays>
+    <stages>
+      <li>
+        <label>not let go home</label>
+        <description>I asked to go home to my people, and they said no.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>Rimfolk_Thought_SlaveFreed</defName>
+    <durationDays>12</durationDays>
+    <stages>
+      <li>
+        <label>free to stay</label>
+        <description>I was a slave here, and now I am one of the colony, free.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

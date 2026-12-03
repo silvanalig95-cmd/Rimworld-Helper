@@ -100,6 +100,10 @@ namespace ColonyCouncil
         public ThingDef thingDef;
         public Faction faction;
         public string stance, stanceTip;
+        // A state beside the kind, as a pill (EventCardFacts.status).
+        public string status, statusTip;
+        public Color statusColour;
+        public Texture2D statusIcon;
         // Who is involved, and what the council leans to.
         public readonly List<EventCardPerson> people = new List<EventCardPerson>();
         public string moreTip, moreText;
@@ -162,6 +166,10 @@ namespace ColonyCouncil
             thing = f.thing;
             thingDef = f.thingDef;
             faction = f.faction;
+            status = f.status;
+            statusTip = f.statusTip;
+            statusColour = f.statusColour;
+            statusIcon = f.statusIcon;
             if (faction != null)
             {
                 stance = DipWords.Stance(faction);

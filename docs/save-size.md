@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 880; modelled: 880; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,316 KB** after a year, **4,153 KB** after two, **4,658 KB** after five.
+Saved collections found: 881; modelled: 881; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,316 KB** after a year, **4,154 KB** after two, **4,661 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -224,6 +224,7 @@ Rimfolk's part of the save, roughly: **3,316 KB** after a year, **4,153 KB** aft
 | `LifeVariety/LifeVarietyBook.cs:firstAskers` | who first asked for each custom the colony keeps, one a custom; LifeVarietyBook.MaxAskers at most (A22) | cap | 9 | 18 | 40 | 2.3 |
 | `Offices/Election.cs:campaigners` | one per candidate, while it lasts | while | 20 | 20 | 20 | 2.3 |
 | `Persona/Marks.cs:watches` | one per person watched; known pawns only, empty ones dropped | colonists | 20 | 20 | 20 | 2.3 |
+| `Slaves/SlaveTalks.cs:records` | one per slave in talks or talked with, let go once they are no longer the colony's slave, SlaveTalksMath.MaxRecords at most | cap | 3 | 6 | 15 | 2.3 |
 | `Visitors/Callers.cs:tasks` | half a day to a day each, at most Callers.MaxTasks at once | cap | 6 | 8 | 8 | 2.3 |
 | `Diplomacy/DiplomacyBook.cs:homes` | one per colony (one home in the model): their envoy's stay and the colony's envoy away (one each at most), when an envoy was last offered, the feast with guests under way and the last one; a lost home's kept 30 days | fixed | 1 | 1 | 1 | 2.3 |
 | `Quirks/Quirks.cs:luckyPast` | LuckyItems.MaxPast | cap | 3 | 6 | 15 | 2.2 |
