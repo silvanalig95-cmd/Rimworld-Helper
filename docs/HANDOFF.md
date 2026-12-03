@@ -1069,6 +1069,19 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Under way (3 December 2026, the player's request): a weather page.** The player: "in the UI, could there be a
+  dedicated weather page with everything my colony knows about the weather, with the history, stats etc?" What the
+  lead found: the colony's weather record (`Weather/WeatherBook.cs`: a month of days and three years of seasons, the
+  records, the first snow, seasons against the year before, named seasons, the disasters by year; `ClimateDrift.cs`,
+  `LandClimate.cs`, `WeatherDynamics.cs`) is shown only as a few lines in the overview (`UI/OverviewPanel.cs`).
+- **Under way (3 December 2026, the player's request): a world events page that is easy to find, and the place shown.**
+  The player: "also, i really can't seem to find where in the rimworld menus i see current world events? if you lok at
+  the one ongoing in the save. when i click it on the right, i land on the map with something selected, but i don't
+  actually see where on the map it is either. there should be a dedicated world event part of the ui somewhere ...
+  Showing what the world event is about, what happened as a result of it etc". What the lead found: running world
+  events are a section of the region window's History page (`UI/WorldPages.cs`, `World/WorldSituationsPanel.cs`) and
+  three lines in the corner (`UI/WorldEventsCorner.cs`), whose click opens the region map with the place picked
+  (`Cards.ShowOnMap`); the save's running one is "the timber rafts of Itla Lodge" (`Rimfolk_WS_Rafts`, place `t29`).
 - **Done (3 December 2026, 0.399.0, the player's report): hostiles shut in a room are no danger.** The player, with
   their save Eastern Menistan (day 30): "I think the council meeting and also election, if I'm not mistaken, never happen
   anymore, or almost never, because they kind of always break up for some reason ... There is actually danger on the
