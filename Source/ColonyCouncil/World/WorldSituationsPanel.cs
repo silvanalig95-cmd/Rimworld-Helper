@@ -9,50 +9,117 @@ using Verse;
 namespace ColonyCouncil
 {
     /// <summary>
-    /// The cards of the region window's World events page (UI/Region/WorldEventsView.cs; the player, 3 December 2026: "there
-    /// should be a dedicated world event part of the ui somewhere ... Showing what the world event is about, what happened as a
-    /// result of it etc"). A running world event's card: its name and when it began; what it is about (its start letter's
-    /// own words); what it means for the colony and what it makes likelier or rarer; who it concerns (its people, the other
-    /// side, those its letters name, the colonist it sent away, those it hurt); where it is, in words and with "Show on the
-    /// map" where the region map can show it; what has happened (its letters and the colony's answers with what they
-    /// changed, the colony's part, its numbers in words); what is still open (a question waiting, with its letter a click
-    /// away, how long it may still last in words, never a countdown); and how it may end, of the endings the colony can know
-    /// of. An ended one's: how it ended, what came of it, where. Every name is a link to its card. The world events' own lines
-    /// keep their style; everything around them is plain. No world event names a god by more than its letters did. Built at
-    /// most once a second, measured again only when the width changes.
+    /// The model of the region window's World events page (UI/Region/WorldEventsView.cs, drawn by UI/Region/WorldEventCards.cs;
+    /// the player, 3 December 2026: "there should be a dedicated world event part of the ui somewhere ... Showing what the world
+    /// event is about, what happened as a result of it etc", then "review and improve the world events page for just visual
+    /// enhancement, clarity"). A running world event's card: its kind's glyph, its name, its people and a pill of where it
+    /// stands (waiting on the colony, under way, drawing to its end), how far along it is in words; a question waiting, with
+    /// its letter a click away; what it is about (its start letter's own words, folded to their start), what it means for the
+    /// colony and what it makes likelier or rarer; what has happened as a line of its letters and the colony's answers, each
+    /// answer under its question with what it changed as chips (goodwill, prosperity, goods and silver), and how it may end
+    /// as the line's dashed end (only endings the colony can know of); where it lies (a small sketch of the region map's square
+    /// with the place or an arrow toward it, in words, with "Show on the map"); who it concerns and the colony's part. An ended
+    /// one's row: the colony's part as a glyph, its name, its days and chips of what it changed, unfolding to how it ended,
+    /// what came of it and where; grouped by the season it ended in. Every name is a link to its card. The world events' own
+    /// lines keep their style; everything around them is plain. No world event names a god by more than its letters did.
+    /// Built at most once a second; the cards are measured again only when the width or a fold changes.
     /// </summary>
     public static class WorldSituationsPanel
     {
-        /// <summary>What goes on in the world: the world's colour (UI/UiKit.cs's tokens; the old tan gave way).</summary>
-        private static Color Accent => UiKit.World;
-        private const float IconX = 10f;
-        private const float TextX = 46f;
-        private const float ButtonH = 26f;
-
-        /// <summary>One part of a card: its small heading and its words (with links).</summary>
-        internal sealed class Part
+        /// <summary>A mark on a card's line of what happened, or of what may come.</summary>
+        internal enum MarkKind
         {
-            public string head, text;
-            public float h;
+            Began,
+            Letter,
+            Message,
+            Question,
+            Answer,
+            Note,
+            Coming,
+            Ending
         }
 
-        /// <summary>One world event's card: running (its id) or over (-1).</summary>
+        /// <summary>One mark on the line: its day, title and words, an answer's words and its chips.</summary>
+        internal sealed class Mark
+        {
+            public MarkKind kind;
+            public string day, title, text, answerLead, answer, note;
+            /// <summary>An answer drawn under the question it answers; the question still waiting; went by default; its gamble went wrong.</summary>
+            public bool under, open, byDefault, wrong;
+            /// <summary>Its day is written beside it: it differs from the day of the mark shown before it.</summary>
+            public bool dayShown;
+            public readonly List<UiKit.PillSpec> chips = new List<UiKit.PillSpec>();
+            // Measured with the card.
+            public float h, titleH, textH, answerH, noteH, chipsH;
+        }
+
+        /// <summary>One world event's card: running (its id, above 0) or over (-1).</summary>
         internal sealed class EventCard
         {
             public int id = -1;
-            public string title, sub, tip;
+            public bool Running => id > 0;
+            /// <summary>Its key on the page, for what is folded open (an ended one's row).</summary>
+            public string key;
+            public string title, sub, kindTip;
+            public Texture2D glyph;
             public Faction people;
-            public ThingRef place = ThingRef.None;
-            public string placeName;
-            public EventPlaceShow show;
-            public ChoiceLetter_Situation waiting;
-            public readonly List<Part> parts = new List<Part>();
-            public float width = -1f, height;
 
-            public bool HasButtons => WorldEventsMath.CanShow(show) || waiting != null;
+            // Running: where it stands.
+            public EventStatus status;
+            public string statusWord, statusTip, phaseTip;
+            public int phase;
+            public ChoiceLetter_Situation waiting;
+            public string waitingLine;
+
+            // What it is about and means for the colony.
+            public string about, lead, forColony, whileTip;
+            public readonly List<UiKit.PillSpec> whileLasts = new List<UiKit.PillSpec>();
+
+            // The line: what happened, then what may come; how many earlier steps are folded away.
+            public readonly List<Mark> marks = new List<Mark>();
+            public readonly List<Mark> coming = new List<Mark>();
+            public int earlier;
+            public string earlierLabel;
+            public readonly List<Mark> allMarks = new List<Mark>();
+
+            // Where, who, the colony's part.
+            public ThingRef place = ThingRef.None;
+            public string placeName, whereText, farText, mapText, tip;
+            public EventPlaceShow show;
+            public bool sketch;
+            public double px, py, half;
+            public string who, part;
+
+            // Over.
+            public EndedPart ended;
+            public string partWord, how, cameOf;
+            public int season;
+            public string seasonLabel;
+            public bool lately;
+            public readonly List<UiKit.PillSpec> chips = new List<UiKit.PillSpec>();
+
+            // Laid out for a width and the folds as they are (UI/Region/WorldEventCards.cs).
+            public float width = -1f, height;
+            public int foldsAt = -1;
+            public float headH, waitingH, aboutH, leadH, forH, whileH, lineH, comingH, sideH, whereH, whoH, partH, mainH, rowH, openH;
+            public float waitingTextH, aboutTextH, forTextH, whoTextH, partTextH, whereTextH, farTextH, mapTextH, howH, cameH;
+            public bool twoColumns;
+
+            public bool CanShow => WorldEventsMath.CanShow(show);
+        }
+
+        /// <summary>The page's words, translated once a build (no translating while drawing).</summary>
+        internal sealed class Words
+        {
+            public string about, forColony, happened, mayEnd, where, who, part, whileLasts, showOnMap, openLetter, openLetterTip, readAll, readLess,
+                earlierTip, fewer, running, over, waitingNone, phaseTipHead, ended, cameOf, sketchTip, moreChipsTip;
+            public readonly string[] phases = new string[WorldEventsMath.Phases.Length];
         }
 
         internal static List<EventCard> running = new List<EventCard>(), over = new List<EventCard>();
+        internal static Words words = new Words();
+        /// <summary>The page's strip: how many wait on the colony, how many ended lately, and the first running card waiting.</summary>
+        internal static int waitingCount, latelyCount, firstWaiting = -1;
         private static float builtAt = -1f;
         private static Game builtFor;
 
@@ -72,25 +139,71 @@ namespace ColonyCouncil
                 CouncilLog.ErrorOnce("world events page: the cards", e);
                 running = new List<EventCard>();
                 over = new List<EventCard>();
+                waitingCount = latelyCount = 0;
+                firstWaiting = -1;
             }
         }
 
         private static void Build(WorldSituations inst)
         {
+            words = MakeWords();
             var r = new List<EventCard>();
             var o = new List<EventCard>();
+            int waits = 0, lately = 0, first = -1;
             if (inst != null)
             {
                 int now = Find.TickManager.TicksGame;
                 foreach (var s in inst.Running.OrderBy(s => s.startTick))
                     if (s?.def != null)
-                        r.Add(Running(s, now));
+                    {
+                        var c = Running(s, now);
+                        r.Add(c);
+                        if (c.waiting == null) continue;
+                        waits++;
+                        if (first < 0) first = c.id;
+                    }
+                float longitude = Longitude();
                 for (int i = inst.history.Count - 1; i >= 0; i--)
                     if (inst.history[i] != null)
-                        o.Add(Over(inst.history[i]));
+                    {
+                        var c = Over(inst.history[i], now, longitude);
+                        o.Add(c);
+                        if (c.lately) lately++;
+                    }
             }
             running = r;
             over = o;
+            waitingCount = waits;
+            latelyCount = lately;
+            firstWaiting = first;
+        }
+
+        private static Words MakeWords()
+        {
+            var w = new Words
+            {
+                about = T("CC_WEv_About"), forColony = T("CC_WEv_ForColony"), happened = T("CC_WEv_Happened"), mayEnd = T("CC_WEv_MayEnd"),
+                where = T("CC_WEv_Where"), who = T("CC_WEv_Who"), part = T("CC_WEv_Part"), whileLasts = T("CC_WEv_WhileItLasts"),
+                showOnMap = T("CC_WEv_ShowOnMap"), openLetter = T("CC_WEv_OpenLetter"), openLetterTip = T("CC_WEv_OpenLetterTip"), readAll = T("CC_WEv_ReadAll"),
+                readLess = T("CC_WEv_ReadLess"), earlierTip = T("CC_WEv_EarlierTip"), fewer = T("CC_WEv_Fewer"), running = T("CC_WEv_Running"), over = T("CC_WEv_Over"),
+                waitingNone = T("CC_WEv_SumNoneWaiting"), phaseTipHead = T("CC_WEv_PhaseTip"), ended = T("CC_WEv_Ended"), cameOf = T("CC_WEv_CameOf"),
+                sketchTip = T("CC_WEv_SketchTip"), moreChipsTip = T("CC_WEv_MoreChipsTip")
+            };
+            for (int i = 0; i < WorldEventsMath.Phases.Length; i++) w.phases[i] = T("CC_WEv_Phase_" + WorldEventsMath.Phases[i]);
+            return w;
+        }
+
+        /// <summary>The home's longitude, for the season an ended one ended in (as the game's dates there).</summary>
+        private static float Longitude()
+        {
+            try
+            {
+                return RegionMap.HomeTile(out _, out var home) ? Find.WorldGrid.LongLatOf(home).x : 0f;
+            }
+            catch (Exception)
+            {
+                return 0f;
+            }
         }
 
         // ---------------- A running world event ----------------
@@ -98,23 +211,44 @@ namespace ColonyCouncil
         private static EventCard Running(WorldSituation s, int now)
         {
             var ctx = s.ctx;
-            var c = new EventCard { id = s.id, title = s.Label, people = ctx.faction };
+            var c = new EventCard { id = s.id, key = "r" + s.id, people = ctx.faction != null && !ctx.faction.defeated ? ctx.faction : null };
+            Head(c, s.def, ctx.name, s.Label);
             int ago = WorldEventsMath.DaysSince(now, s.startTick), day = WorldEventsMath.DayOf(s.startTick);
-            c.sub = ago <= 0 ? T("CC_WEv_BeganToday", day) : ago == 1 ? T("CC_WEv_BeganYesterday", day) : T("CC_WEv_Began", day, ago);
-            Add(c, "CC_WEv_About", AboutOf(s));
-            var forColony = new List<string>();
-            string summary = Summary(s);
-            if (!summary.NullOrEmpty()) forColony.Add(summary);
-            string changes = WhileItLasts(s);
-            if (!changes.NullOrEmpty()) forColony.Add(changes);
-            Add(c, "CC_WEv_ForColony", string.Join("\n", forColony));
-            Add(c, "CC_WEv_Who", Who(s));
-            Where(c, s.place, ctx.placeName, ctx.faction, true);
-            Add(c, "CC_WEv_Happened", Happened(s));
+            string began = ago <= 0 ? T("CC_WEv_BeganToday", day) : ago == 1 ? T("CC_WEv_BeganYesterday", day) : T("CC_WEv_Began", day, ago);
+            c.sub = ctx.name.NullOrEmpty() ? began : T("CC_WEv_SubKind", s.def.LabelCap.ToString(), began);
+            // Where it stands: a question waiting, how long it may still last (in words), the colonist away for it.
             c.waiting = Waiting(s);
-            Add(c, "CC_WEv_Open", Open(s, c.waiting));
-            Add(c, "CC_WEv_MayEnd", MayEnd(s));
+            var errand = FarErrands.Of(s);
+            var lasting = WorldEventsMath.Lasting(s.TicksLeft, s.pendingTick > 0 && !s.pendingEnding.NullOrEmpty(), errand != null);
+            c.status = WorldEventsMath.Status(c.waiting != null, lasting);
+            string away = errand?.x != null ? Person(errand.x, false) : null;
+            c.statusWord = c.status == EventStatus.Away && away != null ? T("CC_WEv_Status_AwayNamed", away) : T("CC_WEv_Status_" + c.status);
+            string lastingLine = lasting == EventLasting.WaitsForErrand && away != null ? T("CC_WEv_Last_WaitsForErrand", away) : T("CC_WEv_Last_" + lasting);
+            c.statusTip = T("CC_WEv_StatusTip_" + c.status) + (c.status == EventStatus.Waiting ? "" : "\n\n" + lastingLine);
+            c.phase = WorldEventsMath.Phase(lasting);
+            c.phaseTip = words.phaseTipHead + "\n\n" + lastingLine;
+            if (c.waiting != null) c.waitingLine = T("CC_WEv_Waiting", c.waiting.Label.Resolve());
+            // What it is about, folded to its start; what it means for the colony and what it makes likelier or rarer.
+            c.about = AboutOf(s);
+            c.lead = WorldEventsMath.Lead(c.about);
+            c.forColony = Summary(s);
+            WhileItLasts(s, c.whileLasts, out c.whileTip);
+            // The line of what happened, then what may come.
+            Happened(s, c);
+            Coming(s, c);
+            Where(c, s.place, ctx.placeName, ctx.faction, true);
+            c.who = Who(s, c.people != null);
+            c.part = Part(s);
             return c;
+        }
+
+        /// <summary>Its name (its own, or what it is), its kind's glyph and the kind's word.</summary>
+        private static void Head(EventCard c, WorldSituationDef def, string name, string label)
+        {
+            c.title = !name.NullOrEmpty() ? name.CapitalizeFirst() : def != null ? def.LabelCap.ToString() : label ?? "?";
+            var group = WorldEventsMath.GroupOf(def?.kind);
+            c.glyph = WorldEventCards.Glyph(group);
+            c.kindTip = T("CC_WEv_Group_" + group);
         }
 
         /// <summary>The same line for as long as nothing changes (picked with a seed, so it doesn't flicker).</summary>
@@ -212,8 +346,8 @@ namespace ColonyCouncil
             return forColonyStart = (cut > 0 ? raw.Substring(0, cut) : raw).TrimEnd();
         }
 
-        /// <summary>What it makes likelier or rarer while it lasts, in the game's names for them.</summary>
-        public static string WhileItLasts(WorldSituation s)
+        /// <summary>What it makes likelier or rarer while it lasts, in the game's names for them: a chip each, up or down, and the whole in words.</summary>
+        private static void WhileItLasts(WorldSituation s, List<UiKit.PillSpec> chips, out string tip)
         {
             var up = new List<string>();
             var down = new List<string>();
@@ -230,20 +364,23 @@ namespace ColonyCouncil
                 else if (!m.rimfolk.NullOrEmpty()) name = DefDatabase<IncidentDef>.GetNamedSilentFail(m.rimfolk)?.label;
                 else if (m.Group.HasValue) name = ("CC_WS_Group_" + m.Group.Value).Translate();
                 if (name.NullOrEmpty()) continue;
-                (m.factor > 1f ? up : down).Add(name);
+                var list = m.factor > 1f ? up : down;
+                if (!list.Contains(name)) list.Add(name);
             }
             var lines = new List<string>();
-            if (up.Count > 0) lines.Add("CC_WS_Likelier".Translate(TextUtil.JoinAnd(up.Distinct().ToList())).Resolve());
-            if (down.Count > 0) lines.Add("CC_WS_Rarer".Translate(TextUtil.JoinAnd(down.Distinct().ToList())).Resolve());
-            return lines.Count == 0 ? null : string.Join(" ", lines);
+            if (up.Count > 0) lines.Add("CC_WS_Likelier".Translate(TextUtil.JoinAnd(up)).Resolve());
+            if (down.Count > 0) lines.Add("CC_WS_Rarer".Translate(TextUtil.JoinAnd(down)).Resolve());
+            tip = lines.Count == 0 ? null : string.Join("\n", lines);
+            foreach (var n in up) chips.Add(new UiKit.PillSpec(n, UiKit.Cool, Icons.TrendUp, tip));
+            foreach (var n in down) chips.Add(new UiKit.PillSpec(n, UiKit.Cool, Icons.TrendDown, tip));
         }
 
-        /// <summary>Its people, the other side, the people its letters name, the colonist it is about or sent away, those it hurt.</summary>
-        private static string Who(WorldSituation s)
+        /// <summary>The other side, the people its letters name, the colonist it is about or sent away, those it hurt (its own people are in its head).</summary>
+        private static string Who(WorldSituation s, bool peopleInHead)
         {
             var ctx = s.ctx;
             var lines = new List<string>();
-            if (ctx.faction != null) lines.Add(T("CC_WEv_People", People(ctx.faction)));
+            if (ctx.faction != null && !peopleInHead) lines.Add(T("CC_WEv_People", People(ctx.faction)));
             if (ctx.enemy != null && ctx.enemy != ctx.faction) lines.Add(T("CC_WEv_Enemy", People(ctx.enemy)));
             var named = new List<string>();
             var seen = new HashSet<Pawn>();
@@ -259,30 +396,16 @@ namespace ColonyCouncil
             if (s.def.colonist != null && ctx.a != null && ctx.a.IsColonist && !ctx.a.Dead) lines.Add(T("CC_WEv_Colonist", Person(ctx.a)));
             var errand = FarErrands.Of(s);
             if (errand?.x != null) lines.Add(T("CC_WEv_AwayAt", Person(errand.x), ctx.placeName.NullOrEmpty() ? "CC_WS_Away_ThePlace".Translate().Resolve() : ctx.placeName));
-            var hurt = s.sufferers.Where(p => p != null).Select(Person).ToList();
+            var hurt = s.sufferers.Where(p => p != null).Select(p => Person(p)).ToList();
             if (hurt.Count > 0) lines.Add(T("CC_WEv_Hurt", TextUtil.JoinAnd(hurt)));
-            if (lines.Count == 0) lines.Add(T("CC_WEv_NoPeople"));
-            return string.Join("\n", lines);
+            if (lines.Count == 0 && ctx.faction == null) lines.Add(T("CC_WEv_NoPeople"));
+            return lines.Count == 0 ? null : string.Join("\n", lines);
         }
 
-        /// <summary>
-        /// What has happened: its letters and the colony's answers with what they changed, oldest first (from the history's
-        /// answers for one that began before the page kept them), the colony's part, and its numbers in words.
-        /// </summary>
-        private static string Happened(WorldSituation s)
+        /// <summary>The colony's part: what it did so far, how often it took part, its numbers in words, and what it did to its town's fortunes.</summary>
+        private static string Part(WorldSituation s)
         {
             var lines = new List<string>();
-            if (s.stepsKept)
-            {
-                foreach (var st in s.steps) lines.Add(StepLine(st));
-                if (lines.Count == 0) lines.Add(T("CC_WEv_NothingYet"));
-            }
-            else
-            {
-                // Begun before its steps were kept: the colony's answers from the history, and where its letters are.
-                lines.AddRange(OldAnswers(s));
-                lines.Add(T("CC_WEv_OldSteps"));
-            }
             if (s.deeds.Count > 0) lines.Add("CC_WS_ColonyPart".Translate(TextUtil.JoinAnd(s.deeds.Select(d => SituationContext.Filled(s.ctx, d)).Distinct().ToList())).Resolve());
             lines.Add(T("CC_WEv_Part_" + WorldEventsMath.PartKey(s.help), s.help));
             // Its numbers, where they mean something to the colony.
@@ -303,26 +426,113 @@ namespace ColonyCouncil
             return string.Join("\n", lines);
         }
 
-        /// <summary>One step in words: "Day 26: Timber from the rafts: ..." or "Day 26: The colony answered "...". ...".</summary>
-        private static string StepLine(SituationStep st)
+        /// <summary>
+        /// What has happened, as marks on the card's line, oldest first: when it began, its letters and messages, the colony's
+        /// answers (each under its question when it came right after it) with what they changed as chips. For one that began
+        /// before its steps were kept, the colony's answers from the history and a note on where its letters are. The newest
+        /// <see cref="WorldEventsMath.LineShown"/> show; the rest fold away under "earlier".
+        /// </summary>
+        private static void Happened(WorldSituation s, EventCard c)
         {
-            string body;
+            var all = c.allMarks;
+            all.Add(new Mark { kind = MarkKind.Began, day = Day(s.startTick), title = T("CC_WEv_ItBegan"), text = s.stepsKept && s.steps.Count == 0 ? T("CC_WEv_NothingYet") : null });
+            if (s.stepsKept)
+            {
+                var beats = new List<string>();
+                var asked = new List<bool>();
+                var answers = new List<bool>();
+                foreach (var st in s.steps)
+                {
+                    beats.Add(st?.beat);
+                    asked.Add(st != null && st.asked);
+                    answers.Add(st != null && st.IsAnswer);
+                }
+                int open = c.waiting != null ? WorldEventsMath.OpenQuestion(beats, asked, answers, c.waiting.beatKey) : -1;
+                for (int i = 0; i < s.steps.Count; i++)
+                {
+                    var st = s.steps[i];
+                    if (st == null) continue;
+                    var prev = i > 0 ? s.steps[i - 1] : null;
+                    bool under = prev != null && WorldEventsMath.UnderQuestion(prev.beat, prev.asked, prev.IsAnswer, st.beat, st.IsAnswer);
+                    all.Add(StepMark(st, under, i == open));
+                }
+            }
+            else
+            {
+                // Begun before its steps were kept: the colony's answers from the history, and where its letters are.
+                OldAnswers(s, all);
+                all.Add(new Mark { kind = MarkKind.Note, text = T("CC_WEv_OldSteps") });
+            }
+            Fold(c, false);
+        }
+
+        /// <summary>The marks shown: all, or the newest (the start always first, an answer never without its question).</summary>
+        internal static void Fold(EventCard c, bool showAll)
+        {
+            c.marks.Clear();
+            var all = c.allMarks;
+            if (all.Count == 0) return;
+            // The start is always first; the steps after it fold.
+            int steps = all.Count - 1;
+            int first = WorldEventsMath.FirstShown(steps, showAll, i => all[i + 1].under);
+            c.earlier = first;
+            c.earlierLabel = first == 1 ? T("CC_WEv_EarlierOne") : first > 0 ? T("CC_WEv_Earlier", first) : null;
+            c.marks.Add(all[0]);
+            for (int i = 1 + first; i < all.Count; i++) c.marks.Add(all[i]);
+            // A day is written once, beside the first of its marks.
+            string day = null;
+            foreach (var m in c.marks)
+            {
+                m.dayShown = !m.day.NullOrEmpty() && m.day != day;
+                if (!m.day.NullOrEmpty()) day = m.day;
+            }
+        }
+
+        private static Mark StepMark(SituationStep st, bool under, bool open)
+        {
+            var m = new Mark { day = Day(st.tick), under = under, open = open };
             if (st.IsAnswer)
             {
-                body = T(st.byDefault ? "CC_WEv_AnsweredByDefault" : "CC_WEv_Answered", st.answer.TrimEnd('.', ' '), st.text ?? "").TrimEnd();
-                if (st.risk) body += " " + T("CC_WEv_WentWrong");
+                m.kind = MarkKind.Answer;
+                m.title = under ? null : st.title;
+                m.byDefault = st.byDefault;
+                m.wrong = st.risk;
+                m.answerLead = T(st.byDefault ? "CC_WEv_AnswerByDefaultLead" : "CC_WEv_AnswerLead");
+                m.answer = (st.answer ?? "").TrimEnd('.', ' ');
+                m.text = st.text;
+                if (st.risk) m.note = T("CC_WEv_WentWrong");
             }
-            else body = st.title.NullOrEmpty() ? st.text ?? "" : st.text.NullOrEmpty() ? st.title : T("CC_WEv_TitleText", st.title, st.text);
-            if (!st.moved.NullOrEmpty()) body += " " + T("CC_WEv_Changed", st.moved);
-            return T("CC_WEv_DayLine", WorldEventsMath.DayOf(st.tick), body);
+            else
+            {
+                m.kind = st.asked ? MarkKind.Question : st.title.NullOrEmpty() ? MarkKind.Message : MarkKind.Letter;
+                m.title = st.title;
+                m.text = st.text;
+            }
+            Chips(m.chips, st.moved, st.gave);
+            return m;
+        }
+
+        /// <summary>What a step or an ending changed, a chip each: the colony's goods and silver first, then goodwill and fortunes; up or down by their sign.</summary>
+        private static void Chips(List<UiKit.PillSpec> chips, string moved, string gave)
+        {
+            foreach (var item in WorldEventsMath.SplitItems(gave))
+                chips.Add(Chip(item, "CC_WEv_GaveTip"));
+            foreach (var item in WorldEventsMath.SplitMoved(moved, "CC_And".Translate().Resolve()))
+                chips.Add(Chip(item, "CC_WEv_MovedTip"));
+        }
+
+        private static UiKit.PillSpec Chip(string item, string tipKey)
+        {
+            int sign = WorldEventsMath.SignOf(item);
+            return new UiKit.PillSpec(item, sign > 0 ? UiKit.Good : sign < 0 ? UiKit.Bad : UiKit.Faint, sign > 0 ? Icons.TrendUp : sign < 0 ? Icons.TrendDown : null,
+                T(tipKey, item));
         }
 
         /// <summary>The colony's answers to a world event that began before its steps were kept, from the history's answers' log.</summary>
-        private static List<string> OldAnswers(WorldSituation s)
+        private static void OldAnswers(WorldSituation s, List<Mark> marks)
         {
-            var lines = new List<string>();
             var who = s.ctx.faction != null ? Refs.Of(s.ctx.faction) : Ref.None;
-            if (who.IsNone) return lines;
+            if (who.IsNone) return;
             string question = s.def.LabelCap.ToString();
             var found = History.Of(who, new[] { AnswerMath.KindFor("worldEvent") }, s.startTick - 1, 24);
             for (int i = found.Count - 1; i >= 0; i--)
@@ -331,12 +541,16 @@ namespace ColonyCouncil
                 if (e?.values == null || AnswerMath.Get(e.values, AnswerMath.Question) != question || !WorldEventsMath.Within(e.tick, s.startTick, -1)) continue;
                 string answer = AnswerMath.Get(e.values, AnswerMath.Answer);
                 if (answer.NullOrEmpty()) continue;
-                string body = T(AnswerMath.ByDefault(e.values) ? "CC_WEv_AnsweredByDefault" : "CC_WEv_Answered", answer.TrimEnd('.', ' '), AnswerMath.Get(e.values, AnswerMath.Outcome)).TrimEnd();
+                bool byDefault = AnswerMath.ByDefault(e.values);
+                string body = AnswerMath.Get(e.values, AnswerMath.Outcome) ?? "";
                 string came = Chronicle.CameOf(e.values);
-                if (!came.NullOrEmpty()) body += " " + came;
-                lines.Add(T("CC_WEv_DayLine", WorldEventsMath.DayOf(e.tick), body));
+                if (!came.NullOrEmpty()) body = (body + " " + came).Trim();
+                marks.Add(new Mark
+                {
+                    kind = MarkKind.Answer, day = Day(e.tick), byDefault = byDefault, answerLead = T(byDefault ? "CC_WEv_AnswerByDefaultLead" : "CC_WEv_AnswerLead"),
+                    answer = answer.TrimEnd('.', ' '), text = body.NullOrEmpty() ? null : body
+                });
             }
-            return lines;
         }
 
         /// <summary>Its question waiting for the colony's answer on the letter stack, or null.</summary>
@@ -348,19 +562,6 @@ namespace ColonyCouncil
                 if (l is ChoiceLetter_Situation c && !c.resolved && c.ctx?.situationId == s.id)
                     return c;
             return null;
-        }
-
-        /// <summary>What is still open: a question waiting, what an answer set going, and how long it may still last, in words.</summary>
-        private static string Open(WorldSituation s, ChoiceLetter_Situation waiting)
-        {
-            var lines = new List<string>();
-            if (waiting != null) lines.Add(T("CC_WEv_Waiting", waiting.Label.Resolve()));
-            else lines.Add(T("CC_WEv_NothingWaits"));
-            if (s.beats.Any(b => s.def.Beat(b.key)?.called == true)) lines.Add(T("CC_WEv_StillToCome"));
-            var errand = FarErrands.Of(s);
-            var lasting = WorldEventsMath.Lasting(s.TicksLeft, s.pendingTick > 0 && !s.pendingEnding.NullOrEmpty(), errand != null);
-            lines.Add(lasting == EventLasting.WaitsForErrand && errand?.x != null ? T("CC_WEv_Last_WaitsForErrand", Person(errand.x)) : T("CC_WEv_Last_" + lasting));
-            return string.Join("\n", lines);
         }
 
         private static readonly Dictionary<WorldSituationDef, HashSet<string>> answerFlags = new Dictionary<WorldSituationDef, HashSet<string>>();
@@ -381,9 +582,13 @@ namespace ColonyCouncil
             return set;
         }
 
-        /// <summary>How it may end: the endings the colony can know of, in the order its time running out would try them.</summary>
-        private static string MayEnd(WorldSituation s)
+        /// <summary>
+        /// What may come, the line's dashed end: something an answer set going, then how it may end, of the endings the colony
+        /// can know of, in the order its time running out would try them.
+        /// </summary>
+        private static void Coming(WorldSituation s, EventCard c)
         {
+            if (s.beats.Any(b => s.def.Beat(b.key)?.called == true)) c.coming.Add(new Mark { kind = MarkKind.Coming, text = T("CC_WEv_StillToCome") });
             var def = s.def;
             var known = AnswerFlags(def);
             var flagsNow = new HashSet<string>(s.flags);
@@ -392,44 +597,62 @@ namespace ColonyCouncil
                 i => WorldEventsMath.EndingKnown(endings[i].requires, endings[i].forbids, known, flagsNow),
                 i => WorldEventsMath.EndingHelp(endings[i].minHelp, endings[i].maxHelp, s.help),
                 i => endings[i].chance >= 1f);
-            var lines = new List<string>();
+            var seen = new HashSet<string>();
             foreach (int i in show)
             {
                 var e = endings[i];
                 string title = Steady(s, e.titles, 7 + i);
                 if (title.NullOrEmpty() && !e.chronicle.NullOrEmpty()) title = WorldSituationWorker.Sentences(s.ctx.Format(e.chronicle));
-                if (title.NullOrEmpty() || lines.Contains(title)) continue;
-                lines.Add(WorldEventsMath.EndingHelp(e.minHelp, e.maxHelp, s.help) == 1 ? T("CC_WEv_MayEndHelp", title) : title);
+                if (title.NullOrEmpty() || !seen.Add(title)) continue;
+                c.coming.Add(new Mark { kind = MarkKind.Ending, text = WorldEventsMath.EndingHelp(e.minHelp, e.maxHelp, s.help) == 1 ? T("CC_WEv_MayEndHelp", title) : title });
             }
-            return string.Join("\n", lines);
         }
 
         // ---------------- One that is over ----------------
 
-        private static EventCard Over(SituationRecord r)
+        private static EventCard Over(SituationRecord r, int now, float longitude)
         {
             var def = DefDatabase<WorldSituationDef>.GetNamedSilentFail(r.defName ?? "");
-            var c = new EventCard { title = r.label ?? r.Called, people = r.faction != null && !r.faction.defeated ? r.faction : null };
+            var c = new EventCard { key = "o" + r.startTick + ":" + r.defName, people = r.faction != null && !r.faction.defeated ? r.faction : null };
+            Head(c, def, r.name, r.label ?? r.Called);
             int days = Mathf.Max(1, WorldEventsMath.DaysSince(r.endTick, r.startTick));
-            c.sub = T("CC_WEv_Ran", WorldEventsMath.DayOf(r.startTick), WorldEventsMath.DayOf(r.endTick), days);
+            c.sub = T("CC_WEv_RanShort", WorldEventsMath.DayOf(r.startTick), WorldEventsMath.DayOf(r.endTick));
+            c.lately = WorldEventsMath.Lately(now, r.endTick);
+            try
+            {
+                long abs = GenDate.TickGameToAbs(r.endTick);
+                var quadrum = GenDate.Quadrum(abs, longitude);
+                int year = GenDate.Year(abs, longitude);
+                c.season = WorldEventsMath.SeasonKey(year, (int)quadrum);
+                c.seasonLabel = T("CC_WEv_SeasonHead", quadrum.Label(), year);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("world events page: an ended one's season", e);
+                c.seasonLabel = "";
+            }
             string placeName = !r.placeName.NullOrEmpty() ? r.placeName : PlaceName(r.place);
             // How it ended: its ending letter's title and line, or, for one that ended before they were kept, its ending's line.
-            string how;
-            if (r.ending == WorldSituations.Quietly) how = T("CC_WEv_Quiet");
-            else if (!r.endTitle.NullOrEmpty()) how = r.endText.NullOrEmpty() ? r.endTitle : T("CC_WEv_TitleText", r.endTitle, r.endText);
+            if (r.ending == WorldSituations.Quietly) c.how = T("CC_WEv_Quiet");
+            else if (!r.endTitle.NullOrEmpty()) c.how = r.endText.NullOrEmpty() ? r.endTitle : T("CC_WEv_TitleText", r.endTitle, r.endText);
             else
             {
                 var e = def?.Ending(r.ending);
                 string line = e == null ? null : WorldEventsMath.FillBasic(Flavor.Strip(e.chronicle ?? e.titles?.FirstOrDefault() ?? ""), r.name ?? def.label, placeName, r.faction?.Name);
-                how = line.NullOrEmpty() ? T("CC_WEv_EndedPlain") : WorldSituationWorker.Sentences(line);
+                c.how = line.NullOrEmpty() ? T("CC_WEv_EndedPlain") : WorldSituationWorker.Sentences(line);
             }
-            Add(c, "CC_WEv_Ended", how);
+            // The colony's part, at the head of its row; what came of it in words; what it changed as chips.
+            c.ended = WorldEventsMath.PartOf(r.helped, r.faction != null, r.help);
+            c.partWord = T("CC_WEv_EndedPart_" + c.ended);
             var came = new List<string>();
-            if (!r.moved.NullOrEmpty()) came.Add(T("CC_WEv_Changed", r.moved));
             if (r.deeds.Count > 0) came.Add("CC_WS_YourPart".Translate(TextUtil.JoinAnd(r.deeds)).Resolve());
-            if (r.helped && r.faction != null) came.Add(T("CC_WEv_Helped", People(r.faction)));
-            else came.Add(T(r.help > 0 ? "CC_WEv_TookPart" : "CC_WEv_KeptOut"));
-            Add(c, "CC_WEv_CameOf", string.Join("\n", came));
+            if (c.ended == EndedPart.Helped) came.Add(T("CC_WEv_Helped", People(r.faction)));
+            else came.Add(T(c.ended == EndedPart.TookPart ? "CC_WEv_TookPart" : "CC_WEv_KeptOut"));
+            if (!r.moved.NullOrEmpty()) came.Add(T("CC_WEv_Changed", r.moved));
+            c.cameOf = string.Join("\n", came);
+            c.chips.Clear();
+            Chips(c.chips, r.moved, r.gave);
+            c.statusTip = T("CC_WEv_Ran", WorldEventsMath.DayOf(r.startTick), WorldEventsMath.DayOf(r.endTick), days);
             Where(c, r.place, placeName, r.faction, false);
             return c;
         }
@@ -447,8 +670,9 @@ namespace ColonyCouncil
         /// <summary>
         /// Where it is, in words, and whether the region map can show it: on the map (the map centres on it), past the map's
         /// edge (an arrow points to it there), gone, on another layer of the world, or with no one place (among its people).
-        /// With <paramref name="far"/> (a running one) also how far it is by caravan and which way: the game's caravan estimate,
-        /// kept per place, is left out for the ended ones so a long list costs nothing.
+        /// With <paramref name="far"/> (a running one) also how far it is by caravan and which way, and the small sketch of
+        /// where it lies on the map's square: the game's caravan estimate, kept per place, is left out for the ended ones so a
+        /// long list costs nothing.
         /// </summary>
         private static void Where(EventCard c, Ref place, string placeName, Faction people, bool far)
         {
@@ -469,32 +693,36 @@ namespace ColonyCouncil
             c.show = WorldEventsMath.PlaceShow(has, exists, same, onMap);
             c.placeName = placeName.NullOrEmpty() && has ? ThingRefs.Name(r) : placeName;
             string name = has && exists ? ThingRefs.Link(c.placeName, r) : c.placeName;
-            var lines = new List<string>();
+            c.farText = c.mapText = null;
             switch (c.show)
             {
                 case EventPlaceShow.None:
-                    lines.Add(people != null ? T("CC_WEv_NoPlace", People(people)) : T("CC_WEv_NoPlaceAtAll"));
+                    c.whereText = people != null ? T("CC_WEv_NoPlace", People(people)) : T("CC_WEv_NoPlaceAtAll");
                     break;
                 case EventPlaceShow.Gone:
-                    lines.Add(T("CC_WEv_Gone", c.placeName.NullOrEmpty() ? T("CC_WEv_ItsPlace") : c.placeName));
+                    c.whereText = T("CC_WEv_Gone", c.placeName.NullOrEmpty() ? T("CC_WEv_ItsPlace") : c.placeName);
                     break;
                 case EventPlaceShow.Elsewhere:
-                    lines.Add(T("CC_WEv_Elsewhere", name));
+                    c.whereText = T("CC_WEv_Elsewhere", name);
                     break;
                 default:
                     var town = ThingRefs.Settlement(r);
                     string what = town != null && r.kind == ThingKind.Town ? CardWords.TownKind(town) : null;
-                    lines.Add(what.NullOrEmpty() ? T("CC_WEv_At", name) : T("CC_WEv_AtTown", name, what));
+                    c.whereText = what.NullOrEmpty() ? T("CC_WEv_At", name) : T("CC_WEv_AtTown", name, what);
                     if (far && Math.Abs(x) + Math.Abs(y) > 0.5)
                     {
                         string distance = CardWords.Distance(tile);
                         string dir = T("CC_WEv_Toward", ("CC_WS_Dir_" + WorldEventsMath.Dir8(x, y)).Translate().Resolve());
-                        lines.Add(distance.NullOrEmpty() ? dir : distance + " " + dir);
+                        c.farText = distance.NullOrEmpty() ? dir : distance + " " + dir;
                     }
-                    lines.Add(c.show == EventPlaceShow.OnMap ? T("CC_WEv_OnMap") : T("CC_WEv_Beyond", reach));
+                    c.mapText = c.show == EventPlaceShow.OnMap ? T("CC_WEv_OnMap") : T("CC_WEv_Beyond", reach);
+                    // The sketch: home in the middle of the map's square, the place on it or an arrow at its edge toward it.
+                    c.sketch = far;
+                    c.px = x;
+                    c.py = y;
+                    c.half = RegionMapMath.Half(reach);
                     break;
             }
-            Add(c, "CC_WEv_Where", string.Join("\n", lines));
             c.tip = c.show == EventPlaceShow.Beyond ? T("CC_WEv_ShowBeyondTip", c.placeName) : T("CC_WEv_ShowTip", c.placeName);
         }
 
@@ -507,84 +735,10 @@ namespace ColonyCouncil
             return key.Translate(named).Resolve();
         }
 
+        private static string Day(int tick) => T("CC_WEv_Day", WorldEventsMath.DayOf(tick));
+
         private static string People(Faction f) => f == null ? "" : ThingRefs.Link(f.Name, ThingRefs.Of(f));
 
-        private static string Person(Pawn p) => p == null ? "" : ThingRefs.Link(p.LabelShort, ThingRefs.Of(p));
-
-        private static void Add(EventCard c, string headKey, string text)
-        {
-            if (text.NullOrEmpty()) return;
-            c.parts.Add(new Part { head = headKey.Translate().Resolve(), text = text });
-        }
-
-        // ---------------- Drawing ----------------
-
-        /// <summary>The card's height at this width, worked out again only when the width changes.</summary>
-        internal static float Measure(EventCard c, float w)
-        {
-            if (Mathf.Abs(c.width - w) < 0.5f) return c.height;
-            c.width = w;
-            float tw = w - TextX - 10f;
-            float h = 8f + 24f;
-            if (!c.sub.NullOrEmpty()) h += 18f;
-            foreach (var p in c.parts)
-            {
-                p.h = LinkText.Height(p.text, tw);
-                h += 6f + 16f + p.h;
-            }
-            if (c.HasButtons) h += 8f + ButtonH;
-            c.height = h + 10f;
-            return c.height;
-        }
-
-        /// <summary>A card: its badge, name and people, when, then each part under its small heading, and its buttons.</summary>
-        internal static void Draw(Rect r, EventCard c, bool lit)
-        {
-            UiKit.Card(r, UiKit.WithAlpha(Accent, c.id >= 0 ? 0.8f : 0.4f), lit, false);
-            UiKit.Badge(new Rect(r.x + IconX, r.y + 8f, 28f, 28f), Icons.WorldEvent, c.id >= 0 ? Accent : UiKit.Faint);
-            float x = r.x + TextX, w = r.width - TextX - 10f;
-            float cy = r.y + 6f;
-            float chipW = 0f;
-            if (c.people != null && !c.people.defeated)
-            {
-                float maxChip = Mathf.Min(220f, w * 0.45f);
-                chipW = UiKit.FactionChipWidth(c.people, 22f, maxChip);
-                UiKit.FactionChip(r.xMax - 8f - chipW, cy, c.people, 22f, maxChip, true);
-                chipW += 8f;
-            }
-            UiKit.LabelFit(new Rect(x, cy, w - chipW, 24f), c.title, UiKit.HeaderColor);
-            cy += 26f;
-            if (!c.sub.NullOrEmpty())
-            {
-                UiKit.LabelFit(new Rect(x, cy - 2f, w, 18f), c.sub, UiKit.Faint, GameFont.Tiny);
-                cy += 18f;
-            }
-            foreach (var p in c.parts)
-            {
-                cy += 6f;
-                UiKit.LabelFit(new Rect(x, cy, w, 16f), p.head, UiKit.WithAlpha(Accent, 0.95f), GameFont.Tiny);
-                cy += 16f;
-                LinkText.Draw(new Rect(x, cy, w, p.h), p.text, UiKit.Ink);
-                cy += p.h;
-            }
-            if (!c.HasButtons) return;
-            cy += 8f;
-            float bx = x;
-            if (WorldEventsMath.CanShow(c.show))
-            {
-                string label = "CC_WEv_ShowOnMap".Translate();
-                float bw = Mathf.Min(w, UiKit.KeptWidth(label, GameFont.Small) + 28f);
-                if (UiKit.Button(new Rect(bx, cy, bw, ButtonH), label, ButtonKind.Normal, true, c.tip))
-                    Cards.ShowOnMap(c.place, UiKit.WorldColor);
-                bx += bw + 8f;
-            }
-            if (c.waiting != null && !c.waiting.resolved)
-            {
-                string label = "CC_WEv_OpenLetter".Translate();
-                float bw = Mathf.Min(Mathf.Max(0f, x + w - bx), UiKit.KeptWidth(label, GameFont.Small) + 28f);
-                if (bw > 40f && UiKit.Button(new Rect(bx, cy, bw, ButtonH), label, ButtonKind.Normal, true, "CC_WEv_OpenLetterTip".Translate()))
-                    c.waiting.OpenLetter();
-            }
-        }
+        private static string Person(Pawn p, bool link = true) => p == null ? "" : link ? ThingRefs.Link(p.LabelShort, ThingRefs.Of(p)) : p.LabelShort;
     }
 }

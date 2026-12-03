@@ -666,6 +666,8 @@ namespace ColonyCouncil
                 bool risk = o.riskChance > 0f && Rand.Chance(worker.RiskChance(s, ctx, o));
                 // A colonist sent to a far town brings home how it went: the gamble's words are told then (WorldEffect_Away).
                 FarErrands.AnswerRisk = risk;
+                // The goods and silver it moves, as the answer's sheet under it in the letter had them, for its step's chips.
+                string gave = Gave(ctx, o, risk, byDefault);
                 // What the answer changes (goodwill, fortunes), for its step on the World events page.
                 moved.Clear();
                 recording = true;
@@ -717,7 +719,7 @@ namespace ColonyCouncil
                 s.Step(new SituationStep
                 {
                     beat = beat.key, title = letter.Label.Resolve(), answer = ctx.Format(o.label), text = WorldEventsMath.Short(told), byDefault = byDefault, risk = risk,
-                    moved = changed
+                    moved = changed, gave = gave
                 });
             }
             catch (Exception e)
@@ -733,6 +735,36 @@ namespace ColonyCouncil
                 ctx.map = null;
             }
             Changed();
+        }
+
+        /// <summary>
+        /// The colony's goods and silver an answer moves, one to a line ("-40 silver", "+100 wood"): the sure lines of the
+        /// sheet the letter shows under it (DilemmaImpact), of the effects that are applied (the gamble's when it went
+        /// wrong, none that only come when chosen if nobody answered). Null for none.
+        /// </summary>
+        private static string Gave(SituationContext ctx, SituationOption o, bool risk, bool byDefault)
+        {
+            try
+            {
+                var effects = new List<DilemmaEffect>();
+                if ((!risk || !o.riskReplaces) && o.effects != null) effects.AddRange(o.effects.Where(e => e != null && (!byDefault || !e.onlyIfChosen)));
+                if (risk && o.riskEffects != null) effects.AddRange(o.riskEffects.Where(e => e != null && (!byDefault || !e.onlyIfChosen)));
+                if (effects.Count == 0) return null;
+                var items = new List<string>();
+                foreach (var l in DilemmaImpact.Of(ctx, effects))
+                {
+                    if (l == null || l.kind != ImpactKind.Goods || !l.sum || l.chance < 1f) continue;
+                    bool silver = l.topic == HintTopic.Silver;
+                    int amount = Mathf.RoundToInt(silver ? l.amount : l.sign * l.amount);
+                    items.Add(WorldEventsMath.GaveItem(amount, silver ? ThingDefOf.Silver.label : l.about));
+                }
+                return WorldEventsMath.JoinItems(items);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("world situation answer's goods " + o?.label, e);
+                return null;
+            }
         }
 
         // ---------------- Ending ----------------
@@ -767,6 +799,9 @@ namespace ColonyCouncil
             var comp = CouncilGameComponent.Instance;
             // How it ended, for its card among the ended ones on the World events page.
             string endTitle = null, endText = null, endMoved = null;
+            // The goods and silver it moved, added up: its answers', and the silver it was owed, paid now.
+            var gave = new List<string>();
+            foreach (var st in s.steps) gave.AddRange(WorldEventsMath.SplitItems(st?.gave));
             if (def != null && worker != null)
             {
                 var map = s.ctx.map != null && Find.Maps.Contains(s.ctx.map) ? s.ctx.map : HappeningTracker.HomeMap();
@@ -779,7 +814,11 @@ namespace ColonyCouncil
                     try
                     {
                         // Carried home by their courier (Couriers/), or left where traders leave goods.
-                        if (owed > 0) Couriers.PaySilver(map, IntVec3.Invalid, owed, s.ctx.faction);
+                        if (owed > 0)
+                        {
+                            Couriers.PaySilver(map, IntVec3.Invalid, owed, s.ctx.faction);
+                            gave.Add(WorldEventsMath.GaveItem(owed, ThingDefOf.Silver.label));
+                        }
                         string cause = "CC_WS_Cause".Translate(def.LabelCap).Resolve();
                         s.ctx.cause = cause;
                         moved.Clear();
@@ -829,6 +868,7 @@ namespace ColonyCouncil
                         try
                         {
                             Couriers.PaySilver(map, IntVec3.Invalid, owed, s.ctx.faction);
+                            gave.Add(WorldEventsMath.GaveItem(owed, ThingDefOf.Silver.label));
                             News.Post("CC_WS_OwedPaid".Translate(owed, s.Label).Resolve(), LookTargets.Invalid, NewsKind.World, MessageTypeDefOf.PositiveEvent, Importance.Notable);
                         }
                         catch (Exception e)
@@ -856,7 +896,8 @@ namespace ColonyCouncil
                     defName = def.defName, label = s.Label, faction = s.ctx.faction, ending = key, help = s.help,
                     helped = ending != null && ending.helped, startTick = s.startTick, endTick = Now,
                     name = s.ctx.name, flags = s.flags.ToList(), place = s.place,
-                    deeds = s.deeds.Distinct().ToList(), endTitle = endTitle, endText = endText, moved = endMoved, placeName = s.ctx.placeName
+                    deeds = s.deeds.Distinct().ToList(), endTitle = endTitle, endText = endText, moved = endMoved, placeName = s.ctx.placeName,
+                    gave = WorldEventsMath.JoinItems(WorldEventsMath.Merge(gave))
                 });
                 while (history.Count > 40) history.RemoveAt(0);
             }

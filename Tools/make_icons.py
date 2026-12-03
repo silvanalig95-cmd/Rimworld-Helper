@@ -1192,6 +1192,108 @@ def g_wx_flash():
     return over(flame, m, 10)
 
 
+# ---------------------------------------------------------------- the world events page's glyphs
+
+
+def spear(deg):
+    """A spear pointing up, its leaf-shaped head at the top, rotated by deg about the middle."""
+    m = new()
+    rect(m, 119, 60, 137, 250, r=8)  # the shaft
+    poly(m, [(128, 2), (154, 40), (144, 66), (112, 66), (102, 40)])  # the head
+    rect(m, 108, 64, 148, 76, r=5)  # where the head meets the shaft
+    return m.rotate(-deg, resample=Image.BICUBIC, center=(128, 128))
+
+
+def g_wev_strife():
+    """Strife and raids (a world event's kind): two spears crossed behind a small round shield."""
+    spears = union(spear(40), spear(-40))
+    shield = new()
+    circle(shield, 128, 140, 50)
+    ring(shield, 128, 140, 28, 11, OFF)
+    return over(shield, spears, 12)
+
+
+def g_wev_hardship():
+    """Hardship (a world event's kind): an empty bowl, cracked."""
+    m = new()
+    ImageDraw.Draw(m).chord([22, 40, 234, 220], 0, 180, fill=ON)  # the bowl
+    rect(m, 14, 118, 242, 146, r=12)  # its rim
+    rect(m, 92, 216, 164, 236, r=8)  # its foot
+    line(m, [(150, 118), (128, 154), (156, 176), (124, 214)], 14, OFF, caps=False)  # the crack
+    rect(m, 138, 110, 160, 150, fill=OFF)
+    return m
+
+
+def g_wev_trade():
+    """Trade and goods (a world event's kind): a crate, a coin before it."""
+    m = new()
+    rect(m, 18, 56, 186, 210, r=14)  # the crate
+    rect(m, 40, 78, 164, 188, r=6, fill=OFF)
+    rect(m, 40, 124, 164, 142)  # a plank across
+    rect(m, 94, 78, 110, 188)  # and one down
+    coin = new()
+    circle(coin, 184, 180, 58)
+    ring(coin, 184, 180, 34, 12, OFF)
+    rect(coin, 177, 162, 191, 198, fill=OFF)
+    return over(coin, m, 12)
+
+
+def g_wev_roads():
+    """Roads and travel (a world event's kind): a road running off into the distance, its edges and its middle marked."""
+    m = new()
+    line(m, [(22, 240), (108, 24)], 22)  # its edges
+    line(m, [(234, 240), (148, 24)], 22)
+    for y0, y1, w in ((28, 58, 6), (86, 128, 9), (160, 216, 12)):
+        rect(m, 128 - w, y0, 128 + w, y1, r=4)
+    return m
+
+
+def g_wev_affairs():
+    """The peoples' affairs (a world event's kind): a banner hanging from its crossbar, a round mark on it."""
+    m = new()
+    rect(m, 20, 20, 236, 44, r=10)  # the crossbar
+    circle(m, 20, 32, 18)
+    circle(m, 236, 32, 18)
+    poly(m, [(52, 44), (204, 44), (204, 236), (128, 192), (52, 236)])  # the banner, swallow-tailed
+    ring(m, 128, 112, 36, 14, OFF)
+    return m
+
+
+def g_wev_faith():
+    """Faith and rites (a world event's kind): a candle burning on its dish."""
+    m = new()
+    rect(m, 92, 108, 164, 214, r=8)  # the candle
+    flame = bezier((128, 88), (82, 88), (100, 44), (126, 6)) + bezier((126, 6), (150, 46), (174, 88), (128, 88))[1:]
+    poly(m, flame)
+    rect(m, 30, 210, 226, 236, r=12)  # the dish
+    return m
+
+
+def g_wev_land():
+    """The land and the sky (a world event's kind): a hill, a bright star over it and a small one."""
+    m = new()
+    ImageDraw.Draw(m).chord([-30, 150, 286, 390], 180, 360, fill=ON)  # the hill
+    poly(m, star(168, 74, 62, 16, points=4, rot=-90))
+    poly(m, star(70, 70, 28, 8, points=4, rot=-90))
+    return m
+
+
+def g_wev_tookpart():
+    """The colony took part (an ended world event's row): a tick in a ring."""
+    m = new()
+    ring(m, 128, 128, 104, 22)
+    check(m, [(78, 132), (114, 168), (182, 96)], 26, ON)
+    return m
+
+
+def g_wev_keptout():
+    """The colony kept out of it (an ended world event's row): a ring with a bar across it."""
+    m = new()
+    ring(m, 128, 128, 104, 22)
+    rect(m, 70, 116, 186, 140, r=10)
+    return m
+
+
 def g_research():
     """Research: a flask with liquid in it."""
     m = new()
@@ -1459,6 +1561,11 @@ GLYPHS = [
     ("WxFireOut", g_wx_fireout), ("WxSteps", g_wx_steps), ("WxSolar", g_wx_solar), ("WxTurbine", g_wx_turbine), ("WxAim", g_wx_aim),
     ("WxDaylight", g_wx_daylight), ("WxQuake", g_wx_quake), ("WxTornado", g_wx_tornado), ("WxHail", g_wx_hail), ("WxFlood", g_wx_flood),
     ("WxFlash", g_wx_flash),
+    # the world events page's glyphs (Source/ColonyCouncil/UI/Region/WorldEventCards.cs): a world event's kind, the colony's
+    # part in one that is over
+    ("WevStrife", g_wev_strife), ("WevHardship", g_wev_hardship), ("WevTrade", g_wev_trade), ("WevRoads", g_wev_roads),
+    ("WevAffairs", g_wev_affairs), ("WevFaith", g_wev_faith), ("WevLand", g_wev_land), ("WevTookPart", g_wev_tookpart),
+    ("WevKeptOut", g_wev_keptout),
     # almanac categories
     ("CatBasics", g_cat_basics), ("CatFood", g_cat_food), ("CatDefense", g_cat_defense), ("CatHealth", g_cat_health),
     ("CatManagement", g_cat_management), ("CatLowTech", g_cat_lowtech), ("CatRoomDesign", g_cat_roomdesign),
