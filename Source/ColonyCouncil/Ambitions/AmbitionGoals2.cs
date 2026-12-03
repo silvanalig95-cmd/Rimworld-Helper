@@ -9,6 +9,8 @@ namespace ColonyCouncil
     /// <summary>A seat at a table indoors for everyone who eats (see <see cref="WishWorker_SeatsForAll"/>).</summary>
     public class Goal_SeatsForAll : AmbitionGoal
     {
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsChair, "DiningChair", "Stool");
+
         public override bool Possible(Map map) =>
             WishWorker_SeatsForAll.Diners(map) >= 2 && WishWorker_SeatsForAll.Seats(map) < WishWorker_SeatsForAll.Diners(map)
             && Avail.AnyBuildable(map, Avail.IsChair) && (WishWorker_DiningTable.HasDiningSpot(map) || Avail.AnyBuildable(map, Avail.IsEatingTable));
@@ -24,6 +26,8 @@ namespace ColonyCouncil
     {
         /// <summary>A bed that took wood or cloth to make: not a sleeping spot marked on the ground.</summary>
         public static bool RealBed(ThingDef d) => d != null && d.IsBed && (d.MadeFromStuff || !d.CostList.NullOrEmpty());
+
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsHumanBed, "Bed");
 
         private static int Count(Map map, out int total)
         {

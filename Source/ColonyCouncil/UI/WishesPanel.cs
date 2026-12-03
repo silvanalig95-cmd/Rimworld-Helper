@@ -344,15 +344,21 @@ namespace ColonyCouncil
         private static float HistoryRow(ChronicleLine e, float y, float width, int i)
         {
             const float dateW = 64f;
+            var comp = CouncilGameComponent.Instance;
+            // Whose wish it was, by their face before the words (as on the Chronicle).
+            var mark = UiKitCouncilColony.MarkOf(e, ChroniclePanel.Colonists(comp));
+            float shift = UiKitCouncilColonyMath.LineShift(mark.Has);
+            string text = ChroniclePanel.TextOf(e, comp);
             Text.Font = GameFont.Small;
-            float h = Mathf.Max(24f, LinkText.Height(ChroniclePanel.TextOf(e, CouncilGameComponent.Instance), width - dateW - 28f) + 4f);
+            float h = Mathf.Max(24f, LinkText.Height(text, width - dateW - 28f - shift) + 4f);
             var r = new Rect(0f, y, width, h);
             UiKit.Zebra(r, i);
             var color = UiKit.ChronicleColor(e.kind);
             UiKit.LabelFit(new Rect(4f, y + 2f, dateW - 6f, 20f), MainTabWindow_Council.AgoString(e.tick), UiKit.Faint, GameFont.Tiny);
             UiKit.Icon(new Rect(dateW, y + 4f, UiKit.IconDense, UiKit.IconDense), e.kind == ChronicleKind.WishGranted ? Icons.Promise : Icons.Wishes, color);
+            UiKitCouncilColony.LineMark(dateW + 22f, y + 3f, mark, UiKit.WithAlpha(color, 0.8f));
             // The kind's colour on its icon; the words in ink with the colonists they name as links.
-            LinkText.Draw(new Rect(dateW + 22f, y + 2f, width - dateW - 28f, h - 4f), ChroniclePanel.TextOf(e, CouncilGameComponent.Instance), color == UiKit.Faint ? UiKit.Faint : UiKit.Ink);
+            LinkText.Draw(new Rect(dateW + 22f + shift, y + 2f, width - dateW - 28f - shift, h - 4f), text, color == UiKit.Faint ? UiKit.Faint : UiKit.Ink);
             return h;
         }
 

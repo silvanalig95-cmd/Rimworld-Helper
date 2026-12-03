@@ -86,6 +86,18 @@ NAMES = {
     "thrumbo": ["Thrumbo.png"],
     "muffalo": ["Muffalo east.png"],
     "healroot": ["Healroot.png"],
+    "grave": ["Grave full south.png", "GraveEmpty.png"],
+    "horseshoes pin": ["Horseshoes pin.png"],
+    "dining chair": ["Dining chair south.png"],
+    "simple research bench": ["Research bench simple south.png"],
+    "cooler": ["Cooler south.png"],
+    "heater": ["Heater.png"],
+    "standing lamp": ["Standing lamp.png"],
+    "hunt": ["Hunt.png"],
+    "tame": ["Tame.png"],
+    "harvest": ["HarvestPlants.png"],
+    "growing zone": ["ZoneCreate Growing.png"],
+    "form caravan": ["Form Caravan.png"],
 }
 
 _memo = {}

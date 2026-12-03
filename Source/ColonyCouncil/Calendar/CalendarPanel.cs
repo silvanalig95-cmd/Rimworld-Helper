@@ -129,12 +129,18 @@ namespace ColonyCouncil
             public string nameShown, originShown;
             public Color statusColor;
             public bool soon;
+            /// <summary>What the day is about by the game's own picture (a face, a people's icon, the crop...), or none: the kind's glyph.</summary>
+            public UiKitCouncilColony.Mark mark;
+            /// <summary>How it is kept, by the game's picture on its pill (a fine meal, the campfire...), or none: the pill's dot alone.</summary>
+            public UiKitRegion.Picture wayPic;
         }
 
         private static List<Row> Rows(ColonyCalendar cal, Map map, int today)
         {
             var list = new List<Row>();
             var people = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists;
+            // The people the days are about by their ids, the dead among them (a death's day, a companion's).
+            var byId = UiKitCouncilColony.PeopleById(cal.days, map);
             // The days with a date soonest first; the first snow, and customs that come with their occasion, last.
             foreach (var d in cal.days.OrderBy(d => d.Dated ? CalendarMath.DaysUntil(today, d.day) : d.kind == CalendarKind.FirstSnow ? 998 : 999).ThenByDescending(d => d.Standing))
             {
@@ -168,6 +174,10 @@ namespace ColonyCouncil
                 }
                 r.nameShown = PaneLinks.Mark(r.name, people);
                 r.originShown = PaneLinks.Mark(r.origin, people);
+                r.mark = UiKitCouncilColony.DayMark(d, byId);
+                r.wayPic = UiKitCouncilColony.WayPicture(d.way, d.subject);
+                // A faith's day kept as an evening of faith: the faith once, as what the day is about.
+                if (UiKitCouncilColony.Same(r.mark.pic, r.wayPic)) r.wayPic = UiKitRegion.None;
                 list.Add(r);
             }
             return list;
@@ -206,7 +216,10 @@ namespace ColonyCouncil
             var r = new Rect(x, y, w, h);
             UiKit.Zebra(r, index);
             UiKit.RowHover(r);
-            UiKit.Icon(new Rect(x + 6f, y + 6f, 20f, 20f), KindIcon(d), row.soon ? UiKit.Gold : UiKit.Faint);
+            // What the day is about by the game's own picture (a face ringed gold when the day is near); else the kind's glyph.
+            if (row.mark.Has)
+                UiKitCouncilColony.DrawLinked(new Rect(x + 5f, y + 5f, UiKitCouncilColonyMath.DayMark, UiKitCouncilColonyMath.DayMark), row.mark, row.soon ? UiKit.Gold : UiKit.Faint);
+            else UiKit.Icon(new Rect(x + 6f, y + 6f, 20f, 20f), KindIcon(d), row.soon ? UiKit.Gold : UiKit.Faint);
 
             // The date column.
             UiKit.LabelFit(new Rect(x + 32f, y + 3f, dateW, 22f), row.date, row.soon ? UiKit.Gold : UiKit.Faint);
@@ -217,7 +230,7 @@ namespace ColonyCouncil
             float nameW = Mathf.Min(Text.CalcSize(row.name).x + 4f, nw * 0.55f);
             LinkText.Line(new Rect(nx, y + 3f, nameW, 22f), row.nameShown ?? row.name, UiKit.Ink);
             float px = nx + nameW + 8f;
-            px += UiKit.Pill(px, y + 5f, row.way, WayColor(d.way), null, row.wayTip) + 4f;
+            px += UiKitRegion.PicturePill(px, y + 5f, new UiKit.PillSpec(row.way, WayColor(d.way), null, row.wayTip), row.wayPic) + 4f;
             if (row.status != null) px += UiKit.Pill(px, y + 5f, row.status, row.statusColor, d.tradition ? Icons.Ways : null, row.statusTip) + 4f;
             if (d.byPlayer) UiKit.Pill(px, y + 5f, "CC_Cal_Pill_Named".Translate(), UiKit.Gold);
             if (oh > 0f) LinkText.Draw(new Rect(nx, y + 27f, nw, oh + 2f), row.originShown ?? row.origin, UiKit.Faint, GameFont.Tiny);
@@ -326,6 +339,21 @@ namespace ColonyCouncil
         /// <summary>The faith a day kept as an evening of faith speaks for (by name, as the day keeps it).</summary>
         private string faithName;
 
+        /// <summary>Each way's picture beside its choice (a fine meal, a grave, the campfire...), made once; the faith's with the faith chosen.</summary>
+        private readonly Dictionary<DayWay, UiKitRegion.Picture> wayPics = new Dictionary<DayWay, UiKitRegion.Picture>();
+        private string wayPicsFaith;
+
+        private UiKitRegion.Picture WayPic(DayWay wy)
+        {
+            if (wy == DayWay.Faith && wayPicsFaith != faithName)
+            {
+                wayPicsFaith = faithName;
+                wayPics.Remove(DayWay.Faith);
+            }
+            if (!wayPics.TryGetValue(wy, out var pic)) wayPics[wy] = pic = UiKitCouncilColony.WayPicture(wy, faithName);
+            return pic;
+        }
+
         protected override string FrameTitle => editing == null ? "CC_Cal_Dialog_New".Translate().Resolve() : "CC_Cal_Dialog_Change".Translate(editing.label.CapitalizeFirst()).Resolve();
 
         protected override Texture2D FrameIcon => CalendarPanel.Icon ?? Icons.Chronicle;
@@ -375,7 +403,9 @@ namespace ColonyCouncil
             {
                 foreach (var wy in Ways)
                 {
-                    var r = new Rect(0f, y, inRect.width, 26f);
+                    // The way's picture first (none for a rest day, gifts or a walk: the words alone), then its choice.
+                    UiKitRegion.Draw(new Rect(0f, y + 3f, 20f, 20f), WayPic(wy));
+                    var r = new Rect(26f, y, inRect.width - 26f, 26f);
                     if (Widgets.RadioButtonLabeled(r, ColonyCalendar.WayLabel(wy).CapitalizeFirst() + ": " + ("CC_Cal_Way_" + wy + "_Desc").Translate(), way == wy))
                         way = wy;
                     y += 28f;
