@@ -1265,7 +1265,7 @@ most sense." So, in this order, three builds at a time:
   The player's picks: turning with Q and E and the mouse wheel too (the wheel turns instead of zooming only while a group
   is held); a click moves what fits and leaves the rest where it stands; what stands on or against a selected piece
   (pots on a table, a lamp on a wall) comes along even if not selected.
-- **Fixed (3 December 2026, the player's report; released with the next round): camps slept on the ground before their
+- **Fixed (3 December 2026, the player's report; 0.416.0): camps slept on the ground before their
   beds were built.** The player, with a screenshot of a camp's tent and bedroll plans unbuilt, its stacks of materials
   lying by them, in the rain: "camps do rather sleep on the floor than finish their beds first before going to sleep".
   `CampWork`'s job giver put sleep (`NpcRhythmMath.Sleeps`: below 0.2 rest, or at night below 0.95) before any building,
@@ -1277,7 +1277,7 @@ most sense." So, in this order, three builds at a time:
   are, as before; a child sleeps. The rule is `NpcRhythmMath.BedFirst`, mirrored in `Need` (`CamperFacts.bedUnbuilt`).
   Tents of walls (two to a tent, with a door) are not waited for: their bedrolls are. Almanac: the camps' day. Tests:
   NpcRhythmTests.
-- **Fixed (3 December 2026, found by the faction census; released with the next round): the hand-over medieval people
+- **Fixed (3 December 2026, found by the faction census; 0.416.0): the hand-over medieval people
   dressed as dark elves.** `HandOverPeoples.Lend` gives Rimfolk's medieval (and spacer) hand-over people the pawn groups
   and traders of a loaded mod's people of that age; with the player's mods it picked the elves' `DevDesigner_DarkElvesFaction`
   (first by name), whose kinds are all dark elves, so a colony handed over in the medieval age became a town of dark
@@ -1313,7 +1313,7 @@ most sense." So, in this order, three builds at a time:
   skill and a dirty kitchen, with its cause), and rolls it when someone eats; most such meals are fine, so per the
   player's own condition nothing is thrown away. Offered as an idea, not built: colonists choosing the safer meal when
   there is a choice, or a setting to keep meals above a chance from being eaten.
-- **Under way (3 December 2026, the player's pick "Yes, build the talks"): a slave talked into staying free.** The player: "when having a
+- **Done (3 December 2026, 0.416.0, the player's pick "Yes, build the talks"): a slave talked into staying free.** The player: "when having a
   slave, I have a bunch of options how to, handle it. And while there is emancipate that would make it free, I feel
   like there should also be some option where I can convince the slave to become just a free pawn in my colony,
   right?" The lead first said emancipation keeps the slave as a free colonist; the player's screenshot of the slave
@@ -1325,6 +1325,24 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+  Built: the slave tab's own options gain "win over" (`Rimfolk_WinOver`, a `SlaveInteractionModeDef`, Ideology,
+  `listOrder` 15 between suppress and imprison). A warden (`WorkGiver_WinOverSlave`, priority 64 in Warden) walks to the
+  slave about once a day (`JobDriver_SlaveTalk`, the slave stops and faces them: `JobDriver_SlaveListen`) and they say
+  four lines in turn over their heads (`OutsiderTalk.Play`), and still suppresses them when it is due (the game's own
+  suppress giver serves only slaves set to suppress). Each talk moves a saved measure (`SlaveTalksMath`: 0 at the start,
+  won at 1, failed at -0.6; the warden's Social, the slave's mood, their opinion of the warden and of the free colonists,
+  their days here, their people's goodwill, war and kin there, their traits; at least 5 talks, at most 24; a fair warden
+  wins a neutral slave in about twelve days). While it goes well a hediff (`Rimfolk_SlaveTalksEasing`) slows the
+  game's suppression fall. Won over, a card asks: let them stay free (`DilemmaEffect_Emancipate.FreeIntoColony`, +10
+  mood) or keep them (back to suppress, -10 mood, their rebellion's mean time divided by 1.5 while it lasts, shown in the
+  game's own explanation); failed: let them go home (the game's own release) or refuse (-8 mood); their people gone or
+  at war, going home is greyed out and the talks just end. All through `Answers.Recorded` ("slaves"). Shown in words
+  only: the inspect line "Talks: coming round", a pill on the slave tab with a tooltip (who talked last, what helped and
+  held them back most), the card's faces, the people's emblem and a status pill (a new optional pill on the event card's
+  header). Almanac: the slavery page's new section. Saved: `SlaveTalksBook.records` (at most 40). Preview:
+  `docs/slave-talks-preview.png`. Tests: SlaveTalksTests. Only seen in the game: the tab's fit, the hediff's offset
+  through `StatWorker_SuppressionFallRate`, the rebellion patch on the private `InitiateSlaveRebellionMtbDaysHelper`,
+  the bubbles' timing. 1.7 caches each slave's rebellion time, so the change shows when the game refreshes it.
 - **Done (3 December 2026, 0.413.0, the player's go): camps without a set rest, hired help in the council window, a
   settings gear on every page, the settings kept in each save.** Four of the player's wishes of the day (their entries
   above, now marked done). (1) Camps: `CampCrowdMath.DailyChance(level, restShare, chanceBoost)` = 1 / (former stay at Rare

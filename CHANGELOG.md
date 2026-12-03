@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Winning a slave over, and camps that build their beds first
+
+*3 December 2026, version 0.416.0*
+
+- With Ideology, the slave tab has a new option, "win over". A warden talks with the slave about once a day, and the two say their lines in turn. The warden's Social skill, the slave's mood, how they get on with the warden and the colony, how long they have been here and their ties to their own people decide how the talks go.
+- Won over, the slave asks to stay as a free colonist. If the talks fail, they ask to go home to their people. Each ask comes as a card, and refusing it makes them unhappy. The slave tab and the inspect pane say in words how the talks stand, and the warden still suppresses them while it lasts.
+- A camp still going up no longer sleeps on the ground beside its unbuilt beds. At bedtime each grown-up first builds their own bedroll or tent from the camp's materials and then sleeps in it. Someone worn out still lies down where they are.
+- A colony handed over in the medieval age could become a town of dark elves when the elves' mod was on, and a spacer one could bring mechanoids. Rimfolk's peoples now take their fighters and traders only from a people of humans, mostly baseliners.
+
 ## Hail and the turns of the seasons more often
 
 *3 December 2026, version 0.415.0*
