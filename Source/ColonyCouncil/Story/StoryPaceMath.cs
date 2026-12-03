@@ -6,11 +6,30 @@ namespace ColonyCouncil
     /// The pure part of the storytellers' pace (Story/StoryPace.cs). The player, 28 November 2026: "could you please just
     /// increase the general event density of the game (all storytellers) by a little bit?". Every storyteller's events come
     /// a share more often: the everyday ones by the event density, threats by their own (as the game has them unless set).
+    /// The player again, 3 December 2026: "we can increase the overall event density a little bit ... only a little bit at
+    /// first, just across all storytellers": the everyday events' default from 125% to 135%.
     /// </summary>
     public static class StoryPaceMath
     {
-        /// <summary>The settings' bounds and defaults: events a quarter more often, threats as the game has them.</summary>
-        public const float Min = 0.5f, Max = 2f, EventsDefault = 1.25f, ThreatsDefault = 1f;
+        /// <summary>The settings' bounds and defaults: everyday events about a third more often, threats as the game has them.</summary>
+        public const float Min = 0.5f, Max = 2f, EventsDefault = 1.35f, ThreatsDefault = 1f;
+
+        /// <summary>
+        /// The everyday events' default before 3 December 2026. The game's settings file holds a value only when it differs from
+        /// the default it is saved with (Scribe_Values), so a file without the event density was on this default, never a
+        /// value chosen apart from it, and loads the new one; a value the file holds was chosen and stays. From now on a
+        /// chosen 125% differs from the default and is written, so it stays too.
+        /// </summary>
+        public const float EventsDefaultBefore = 1.25f;
+
+        /// <summary>
+        /// A setting as it loads, by the game's own way of saving: <paramref name="inFile"/> (the file holds it) keeps
+        /// <paramref name="saved"/>, the player's own; none was the default of its day and takes <paramref name="defaultNow"/>.
+        /// </summary>
+        public static float Loaded(bool inFile, float saved, float defaultNow) => inFile ? saved : defaultNow;
+
+        /// <summary>Whether the game's way of saving writes <paramref name="value"/> with <paramref name="defaultNow"/>: only when they differ.</summary>
+        public static bool Written(float value, float defaultNow) => !value.Equals(defaultNow);
 
         public static float Clamp(float f) => float.IsNaN(f) ? 1f : f < Min ? Min : f > Max ? Max : f;
 

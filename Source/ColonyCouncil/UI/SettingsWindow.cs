@@ -350,10 +350,12 @@ namespace ColonyCouncil
             string now = e.kind == SettingKind.Toggle ? AutomationTracker.SettingsLine(e.id) : null;
             if (!now.NullOrEmpty()) note = (note.NullOrEmpty() ? "" : note + "\n") + now.Colorize(UiKit.Info);
             float noteH = note.NullOrEmpty() ? 0f : NoteHeight(note, width);
-            float h = controlH + noteH + RowGap;
+            // Under the pace sliders, what they give in a usual year against the game's own, as they move (UI/PaceSettingsLook.cs).
+            float yearH = e.kind == SettingKind.Slider ? PaceSettingsLook.YearHeight(e.id, width) : 0f;
+            float h = controlH + noteH + yearH + RowGap;
             if (y + h < visibleTop || y > visibleBottom) return h;
 
-            var row = new Rect(x - 4f, y - 2f, width + 8f, controlH + noteH + 4f);
+            var row = new Rect(x - 4f, y - 2f, width + 8f, controlH + noteH + yearH + 4f);
             if (on && e.kind != SettingKind.Action) Widgets.DrawHighlightIfMouseover(row);
             if (e.Indented) Widgets.DrawBoxSolid(new Rect(x - IndentW + 8f, y + 3f, 1f, controlH + noteH - 4f), UiKit.DividerColor);
 
@@ -383,6 +385,7 @@ namespace ColonyCouncil
                 GUI.color = Color.white;
                 Text.Font = GameFont.Small;
             }
+            if (yearH > 0f) PaceSettingsLook.DrawYear(e.id, x, y + controlH + noteH, width, on);
             // Choices and actions carry their tooltips on their parts.
             if (e.kind != SettingKind.Choice && e.kind != SettingKind.Action)
             {
@@ -424,7 +427,15 @@ namespace ColonyCouncil
             string label = t.valueInLabel ? Standalone(e, e.label.Translate(valueText).Resolve()) : t.label + ": " + valueText;
             bool beside = SettingsLayoutMath.SliderBeside(width);
             float labelW = beside ? Mathf.Round(width * 0.55f) : width;
-            UiKit.LabelFit(new Rect(x, y, labelW - 8f, LineH), label, on ? Color.white : UiKit.Dim);
+            // The pace sliders carry the game's own icon for what they set (UI/PaceSettingsLook.cs).
+            var icon = PaceSettingsLook.Icon(e.id, out var tint);
+            float lx = x;
+            if (icon != null)
+            {
+                UiKit.Icon(new Rect(x, y + 3f, LineH - 6f, LineH - 6f), icon, on ? tint : UiKit.Dim);
+                lx += LineH - 2f;
+            }
+            UiKit.LabelFit(new Rect(lx, y, labelW - 8f - (lx - x), LineH), label, on ? Color.white : UiKit.Dim);
             var sr = beside ? new Rect(x + labelW, y + 2f, width - labelW, LineH - 4f) : new Rect(x + 6f, y + LineH + 2f, width - 12f, LineH - 4f);
             if (!on)
             {
@@ -748,9 +759,9 @@ namespace ColonyCouncil
             return UiKit.Paragraph(4f, y + 8f, width - 8f, text, UiKit.Faint) + 12f;
         }
 
-        /// <summary>A mod's name, as its heading on the other mods' page says it.</summary>
+        /// <summary>A mod's name, as its heading on the other mods' page says it; a DLC's (Odyssey's) as the game names it.</summary>
         private static string ModName(string packageId) =>
-            SettingsCatalog.ModSections.TryGetValue(packageId, out var key) ? SectionLabel(key) : packageId;
+            SettingsCatalog.ModSections.TryGetValue(packageId, out var key) ? SectionLabel(key) : ModLister.GetModWithIdentifier(packageId, true)?.Name ?? packageId;
 
         /// <summary>Why a row is grayed out: the mod it is for isn't loaded, the switch it needs, or its own reason.</summary>
         private static string WhyOff(CouncilSettings s, SettingEntry e)

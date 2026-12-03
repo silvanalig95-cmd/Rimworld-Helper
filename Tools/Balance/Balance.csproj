@@ -24,6 +24,7 @@
     <Compile Include="../../Source/ColonyCouncil/UI/SettingsCatalog.cs" Link="Linked/SettingsCatalog.cs" />
     <!-- What the settings catalog's descriptions read (the pace, the events' and quests' records, the faces). -->
     <Compile Include="../../Source/ColonyCouncil/Story/StoryPaceMath.cs" Link="Linked/StoryPaceMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Story/EventPaceMath.cs" Link="Linked/EventPaceMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/EventRecordMath.cs" Link="Linked/EventRecordMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/QuestPlaceMath.cs" Link="Linked/QuestPlaceMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/*Math.cs" Link="Linked/Faces/%(Filename)%(Extension)" />

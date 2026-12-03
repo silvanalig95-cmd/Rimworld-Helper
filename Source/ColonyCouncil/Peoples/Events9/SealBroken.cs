@@ -273,6 +273,9 @@ namespace ColonyCouncil
     /// </summary>
     public class HappeningWorker_SealBroken : HappeningWorker_Visitors
     {
+        /// <summary>A caravan of fighters to the vault: drawn at the share of quests out on the world map.</summary>
+        public override bool NeedsCaravan => true;
+
         protected override bool CanHappen(Map map, HappeningExtension ext)
         {
             var f = PeoplesD.Friendly(PeoplesMath.Vaultfolk);

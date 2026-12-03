@@ -165,10 +165,12 @@ Not changed: the player plays with these. For the player to choose.
    short section on "Start here", "What Rimfolk changes in the game's own rules", each with its setting.
 5. **Colonists placing plans by themselves** (`autonomyPlans`: on): a sleeping spot after a night on the ground, a lamp,
    a plant pot or a cooler in their room. Blueprints the player never placed appear on day 2. Suggestion: off at first.
-6. **Everyday events at 125%** (`eventDensity` 1.25): every storyteller's everyday events a quarter more often than the
-   game. Suggestion: 100% for a new settings file.
-7. **Half the world map's quests at home** (`awayQuestShare` 0.5). Quest offers differ from what a newcomer knows.
-   Suggestion: 100% for a new settings file.
+6. **Everyday events at 135%** (`eventDensity` 1.35 since 3 December 2026, 1.25 when this was written): every
+   storyteller's everyday events about a third more often than the game. Suggestion: 100% for a new settings file. (The
+   player asked for more instead, on 3 December 2026: "we can increase the overall event density a little bit".)
+7. **Most of the world map's quests at home** (`awayQuestShare` 0.15 since 3 December 2026, 0.5 when this was written).
+   Quest offers differ from what a newcomer knows. Suggestion: 100% for a new settings file. (The player asked for fewer
+   instead, the same day: "they should just be rare".)
 8. **Every realistic way to die on, everyday hurts at 100%** (`seriousIllnesses`, `crowdedSickness`, `frailty`,
    `dirtyWounds`, `endOfLife`, `everydayHurts`). Deaths the base game doesn't have. Suggestion: keep, but name them in the
    welcome letter, or offer the Light touch preset there for a first colony.

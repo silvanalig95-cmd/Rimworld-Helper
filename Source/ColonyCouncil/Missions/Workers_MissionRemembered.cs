@@ -120,6 +120,9 @@ namespace ColonyCouncil
     {
         public override bool OwnMemory => true;
 
+        /// <summary>A caravan to the people's town: drawn at the share of quests out on the world map.</summary>
+        public override bool NeedsCaravan => true;
+
         /// <summary>The farthest a town may be, in a caravan's days.</summary>
         protected virtual float MaxTravelDays => 3.5f;
 

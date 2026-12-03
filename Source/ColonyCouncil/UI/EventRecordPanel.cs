@@ -102,6 +102,9 @@ namespace ColonyCouncil
                 how.Add("CC_Record_How_NoHooks".Translate());
                 return;
             }
+            // Good and bad everyday events, when set apart (Story/EventSigns.cs).
+            if (EventSigns.Weighing)
+                how.Add("CC_Record_How_Signs".Translate(EventSigns.Good.ToStringPercent().Named("GOOD"), EventSigns.Bad.ToStringPercent().Named("BAD")).Resolve());
             how.Add(QuestPlaces.Holding
                 ? "CC_Record_How_Away".Translate(QuestPlaces.Share.ToStringPercent().Named("PCT")).Resolve()
                 : "CC_Record_How_AwayAll".Translate().ToString());

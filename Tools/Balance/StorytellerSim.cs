@@ -12,8 +12,13 @@
 // classic pace by more than a twentieth fails the run (exit code 1). With --pace every storyteller plays at the event and
 // threat density Rimfolk sets by default (Story/StoryPace.cs, StoryPaceMath's defaults, or --events F --threats F), a way's
 // named happenings split into its threats and the rest; --pace-before scales those happenings all by the event density,
-// as before the storyteller review. Printed, nothing written:
+// as before the storyteller review. The good and bad among the everyday pool's events by their settings (EventPaceMath's
+// defaults with --pace, or --good F --bad F) from their shares as the game has them, and the quests out on the world map
+// at the quests' share (QuestPlaceMath's default with --pace, or --away F) from the player's measured share; then a usual
+// year with the classic storyteller at these settings against the game's own (EventPaceMath.ClassicYear, the line under the
+// settings' pace sliders). Printed, nothing written:
 //   dotnet run -c Release --project Tools/Balance -- --storytellers [repo root] [--runs N] [--seed S] [--pace|--pace-before]
+//     [--events F] [--threats F] [--good F] [--bad F] [--away F]
 
 using System.Globalization;
 using System.Xml.Linq;
@@ -72,17 +77,30 @@ namespace Balance
                 if (args[i] == "--seed") seed = int.Parse(args[i + 1]);
                 if (args[i] == "--events") ev = float.Parse(args[i + 1], CultureInfo.InvariantCulture);
                 if (args[i] == "--threats") th = float.Parse(args[i + 1], CultureInfo.InvariantCulture);
+                if (args[i] == "--good") good = float.Parse(args[i + 1], CultureInfo.InvariantCulture);
+                if (args[i] == "--bad") bad = float.Parse(args[i + 1], CultureInfo.InvariantCulture);
+                if (args[i] == "--away") away = float.Parse(args[i + 1], CultureInfo.InvariantCulture);
             }
             picksBefore = args.Contains("--pace-before");
             if (args.Contains("--pace") || picksBefore)
             {
                 if (!args.Contains("--events")) ev = StoryPaceMath.EventsDefault;
                 if (!args.Contains("--threats")) th = StoryPaceMath.ThreatsDefault;
+                if (!args.Contains("--good")) good = EventPaceMath.Default;
+                if (!args.Contains("--bad")) bad = EventPaceMath.Default;
+                if (!args.Contains("--away")) away = QuestPlaceMath.DefaultAwayShare;
             }
             ev = StoryPaceMath.Clamp(ev);
             th = StoryPaceMath.Clamp(th);
+            good = EventPaceMath.Clamp(good);
+            bad = EventPaceMath.Clamp(bad);
+            away = QuestPlaceMath.Share(away);
+            EventPaceMath.Shares(EventPaceMath.GameGoodShare, EventPaceMath.GameBadShare, good, bad, out goodShare, out badShare);
+            awayShare = QuestPlaceMath.AwayAfter(QuestPlaceMath.AwayBeforePlayer, away);
             if (ev != 1f || th != 1f)
                 Console.WriteLine($"At the pace: everyday events x{ev:0.00}, threats x{th:0.00}; a way's named happenings " + (picksBefore ? "all by the event density (before)." : "by their own kind (after)."));
+            Console.WriteLine($"Good everyday events x{good:0.00}, bad x{bad:0.00} (of the everyday pool {goodShare:0%} good and {badShare:0%} bad, from the game's {EventPaceMath.GameGoodShare:0%} and {EventPaceMath.GameBadShare:0%}); "
+                              + $"quests out on the world map at {away:0%} (of the quests offered {awayShare:0%}, from the game's {QuestPlaceMath.AwayBeforePlayer:0%}).");
             var doc = XDocument.Load(Path.Combine(root, "Defs", "StorytellerDefs", "Rimfolk_Storytellers.xml"));
             var tellers = new List<(string name, List<XElement> comps, StoryWayExtensionLite ext, float deeds)>
             {
@@ -104,8 +122,8 @@ namespace Balance
 
             Console.WriteLine($"The ways to play a colony-year: {runs} runs of {Years} years ({YearDays} days each), six colonists, a temperate home, the usual difficulty.");
             Console.WriteLine("Threat points follow the game's own wealth by time and points curves, the same for all, so the points sent compare.\n");
-            Console.WriteLine("| Storyteller | Year | Big threats | Their points | Small threats | Way's own picks | Other home happenings | Sickness | Traders | Visitors | Travellers | Orbital | Quests |");
-            Console.WriteLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+            Console.WriteLine("| Storyteller | Year | Big threats | Their points | Small threats | Way's own picks | Other home happenings | Of them good / bad | Sickness | Traders | Visitors | Travellers | Orbital | Quests (out on the world map) |");
+            Console.WriteLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
             int failed = 0;
             double classicBig = -1;
             foreach (var (name, comps, ext, deeds) in tellers)
@@ -144,6 +162,13 @@ namespace Balance
                 }
             }
             Console.WriteLine(failed == 0 ? "\nEvery way's big threats over the years are at the classic pace or less." : $"\n{failed} way(s) above the classic pace.");
+            // The line under the settings' pace sliders, from the same rules (EventPaceMath.ClassicYear), at these settings and as the game has it.
+            var now = EventPaceMath.ClassicYear(ev, th, good, bad, EventPaceMath.GameGoodShare, EventPaceMath.GameBadShare, QuestPlaceMath.AwayBeforePlayer, away);
+            var game = EventPaceMath.GameYear(EventPaceMath.GameGoodShare, EventPaceMath.GameBadShare, QuestPlaceMath.AwayBeforePlayer);
+            Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
+                "\nA usual year with the classic storyteller at these settings (the settings' line): {0:0.0} everyday events, {1:0.0} good and {2:0.0} bad among them, {3:0.0} threats, "
+                + "{4:0.0} quests, {5:0.0} of them out on the world map. As the game has it: {6:0.0}, {7:0.0} and {8:0.0}, {9:0.0}, {10:0.0} and {11:0.0}.",
+                now.everyday, now.good, now.bad, now.threats, now.quests, now.away, game.everyday, game.good, game.bad, game.threats, game.quests, game.away));
             return failed == 0 ? 0 : 1;
         }
 
@@ -162,13 +187,21 @@ namespace Balance
         }
 
         private static void Row(string name, string year, Tally t) =>
-            Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "| {0} | {1} | {2:0.0} | {3:0} | {4:0.0} | {5:0.0} | {6:0.0} | {7:0.0} | {8:0.0} | {9:0.0} | {10:0.0} | {11:0.0} | {12:0.0} |",
-                name, year, t.big, t.points, t.small, t.picks, t.misc, t.sick, t.traders, t.visitors, t.travellers, t.orbital, t.quests));
+            Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
+                "| {0} | {1} | {2:0.0} | {3:0} | {4:0.0} | {5:0.0} | {6:0.0} | {7:0.0} / {8:0.0} | {9:0.0} | {10:0.0} | {11:0.0} | {12:0.0} | {13:0.0} | {14:0.0} ({15:0.0}) |",
+                name, year, t.big, t.points, t.small, t.picks, t.misc, t.misc * goodShare, t.misc * badShare, t.sick, t.traders, t.visitors, t.travellers, t.orbital, t.quests,
+                t.quests * awayShare));
 
         // ================= The pace (Story/StoryPace.cs) =================
 
         /// <summary>The event and threat densities the parts are scaled by (1: as written).</summary>
         private static float ev = 1f, th = 1f;
+
+        /// <summary>The good and bad everyday events' settings and the quests' share out on the world map (1: as the game has them).</summary>
+        private static float good = 1f, bad = 1f, away = 1f;
+
+        /// <summary>Of the everyday pool, the shares good and bad at those settings; of the quests offered, the share out on the world map.</summary>
+        private static float goodShare = EventPaceMath.GameGoodShare, badShare = EventPaceMath.GameBadShare, awayShare = QuestPlaceMath.AwayBeforePlayer;
 
         /// <summary>A way's named happenings all by the event density, as before the storyteller review.</summary>
         private static bool picksBefore;

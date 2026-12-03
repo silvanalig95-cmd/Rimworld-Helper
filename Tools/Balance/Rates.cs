@@ -10,7 +10,10 @@ namespace Balance
     {
         // ---------------- The game around Rimfolk ----------------
 
-        /// <summary>The storyteller's mean days between two everyday (Misc) events at home: Cassandra and Phoebe, 4.8.</summary>
+        /// <summary>
+        /// The storyteller's mean days between two everyday (Misc) events at home as the game has it: Cassandra and Phoebe, 4.8.
+        /// The run scales it by the event density the settings ship (Sim.Events, Story/StoryPace.cs).
+        /// </summary>
         public const float StorytellerMiscMtbDays = 4.8f;
 
         /// <summary>

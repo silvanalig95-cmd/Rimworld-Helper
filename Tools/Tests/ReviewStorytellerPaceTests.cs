@@ -151,7 +151,7 @@ public static class ReviewStorytellerPaceTests
 
         // ================= The measured pace at the defaults (Tools/Balance/story_pace.py) =================
 
-        C(ev == 1.25f && th == 1f, "the densities' defaults as the player asked: everyday events a quarter more often, threats as the game has them");
+        C(ev == 1.35f && th == 1f, "the densities' defaults as the player asked: everyday events about a third more often, threats as the game has them");
         // The classic storyteller's letters a day at the default pace: threats, its everyday pool, traders, visitors, quests, sickness.
         float big = 60f / 10.6f * 1.5f * th, small = 60f / 10.6f * 0.6f * 0.8f * th, misc = 60f / StoryPaceMath.Mtb(4.8f, ev);
         float traders = StoryPaceMath.Count(5f, ev), visitors = StoryPaceMath.Count(4f, ev), quests = 60f / 12f * 2f * ev, sick = 1f;

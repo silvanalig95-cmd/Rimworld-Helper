@@ -131,6 +131,17 @@
   <CC_SetNote_EventsFromStoryteller>On: they follow your storyteller's rhythm. Off: Rimfolk's own timer brings them.</CC_SetNote_EventsFromStoryteller>
   <CC_SetNote_EventDensity>Every storyteller's everyday events come this often, compared with the game's own pace.</CC_SetNote_EventDensity>
   <CC_SetNote_ThreatDensity>Every storyteller's threats come this often, compared with the game's own pace.</CC_SetNote_ThreatDensity>
+  <CC_SetNote_GoodEvents>How likely a good event is when a storyteller draws an everyday event, compared with the game's own.</CC_SetNote_GoodEvents>
+  <CC_SetNote_BadEvents>How likely a bad event that is not a threat is when a storyteller draws an everyday event, compared with the game's own.</CC_SetNote_BadEvents>
+  <CC_SetLine_PaceYear>In a usual year the classic storyteller (Cassandra) sends about {EVENTS} everyday events, {GOOD} good and {BAD} bad among them, and {THREATS} threats, and offers {QUESTS} quests, {AWAY} of them out on the world map. As the game has it: {GAMEEVENTS} everyday events ({GAMEGOOD} good, {GAMEBAD} bad), {GAMETHREATS} threats and {GAMEQUESTS} quests ({GAMEAWAY} out on the world map).</CC_SetLine_PaceYear>
+  <CC_SetYear_Title>A usual year with the classic storyteller (Cassandra), its everyday events and threats; the game's own in brackets</CC_SetYear_Title>
+  <CC_SetYear_Now>These settings</CC_SetYear_Now>
+  <CC_SetYear_Game>The game's own</CC_SetYear_Game>
+  <CC_SetYear_Good>{COUNT} good ({GAME})</CC_SetYear_Good>
+  <CC_SetYear_Neither>{COUNT} neither good nor bad ({GAME})</CC_SetYear_Neither>
+  <CC_SetYear_Bad>{COUNT} bad ({GAME})</CC_SetYear_Bad>
+  <CC_SetYear_Threats>{COUNT} threats ({GAME})</CC_SetYear_Threats>
+  <CC_SetYear_Away>{COUNT} of {QUESTS} quests out on the world map ({GAME} of {GAMEQUESTS})</CC_SetYear_Away>
   <CC_SetNote_StorytellerEventWeight>At 100%, each is about as likely as one of the game's own events.</CC_SetNote_StorytellerEventWeight>
   <CC_SetNote_DaysBetweenWorldEvents>On average; the same event won't come back soon.</CC_SetNote_DaysBetweenWorldEvents>
   <CC_SetNote_ScenarioThreat>Only the attacks a Rimfolk scenario promises; your storyteller's difficulty applies too.</CC_SetNote_ScenarioThreat>

@@ -23,6 +23,9 @@ namespace ColonyCouncil
     {
         protected override string Kind => HomeQuests3Math.CacheKind;
 
+        /// <summary>A caravan to the ruins: drawn at the share of quests out on the world map.</summary>
+        public override bool NeedsCaravan => true;
+
         protected override float RestDays => HomeQuests3Math.RestDays;
 
         protected override int Rating => 3;

@@ -55,8 +55,89 @@ namespace ColonyCouncil
         /// <summary>A quest the game made that is out on the world map: by its script, or by what it made.</summary>
         public static bool IsAway(Quest q) => q != null && (Seen(q) != null || IsAway(q.root));
 
-        /// <summary>The setting "Quests out on the world map", within its bounds.</summary>
-        public static float Share => QuestPlaceMath.Share(S?.awayQuestShare ?? QuestPlaceMath.DefaultAwayShare);
+        /// <summary>
+        /// The setting "Quests out on the world map", within its bounds; once the colony has a gravship (Odyssey), the setting
+        /// "Quests out on the world map with a gravship" instead, since it can fly to them.
+        /// </summary>
+        public static float Share => QuestPlaceMath.ShareNow(HasGravship, S?.awayQuestShare ?? QuestPlaceMath.DefaultAwayShare,
+            S?.awayQuestShareGravship ?? QuestPlaceMath.DefaultGravshipShare);
+
+        private static int gravshipAt = -1;
+        private static bool gravship;
+        private static Game gravshipGame;
+
+        /// <summary>
+        /// The colony has a gravship (Odyssey): a grav engine of its own on one of its maps, by the game's own check
+        /// (GravshipUtility.PlayerHasGravEngine, which Odyssey's quests ask too), or its gravship in flight. Looked at once an hour
+        /// at most; never without Odyssey or a game.
+        /// </summary>
+        public static bool HasGravship
+        {
+            get
+            {
+                if (!ModsConfig.OdysseyActive || Current.ProgramState != ProgramState.Playing || Current.Game == null) return false;
+                int now = Find.TickManager?.TicksGame ?? 0;
+                if (gravshipGame == Current.Game && gravshipAt >= 0 && now >= gravshipAt && now - gravshipAt < GenDate.TicksPerHour) return gravship;
+                gravshipGame = Current.Game;
+                gravshipAt = now;
+                try
+                {
+                    gravship = Find.CurrentGravship != null || GravshipUtility.PlayerHasGravEngine();
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("quests: whether the colony has a gravship", e);
+                    gravship = false;
+                }
+                return gravship;
+            }
+        }
+
+        /// <summary>
+        /// One of Rimfolk's own missions or events that needs the colony to send a caravan (IncidentWorker_Happening.NeedsCaravan):
+        /// its weight where it is drawn is the share, as a quest out on the world map's in the quest slot; any other's is its own.
+        /// As the game has it with the deeper game hooks off, as the share is.
+        /// </summary>
+        public static float EventFactor(IncidentDef def)
+        {
+            if (def == null || !RimfolkPatches.On || !Holding) return 1f;
+            return QuestPlaceMath.EventFactor(def.Worker is IncidentWorker_Happening h && h.NeedsCaravan, Share);
+        }
+
+        private static float awayBefore = -1f;
+        private static Game awayBeforeGame;
+
+        /// <summary>
+        /// The quests out on the world map among those the storyteller's quest slot can pick as the game has it, by their own
+        /// weights, read once a game from the game's own quests (the slot reads them anyway); on the main menu, or when they
+        /// can't be read, the player's measured share (QuestPlaceMath.AwayBeforePlayer).
+        /// </summary>
+        public static float AwayBeforeNow
+        {
+            get
+            {
+                if (Current.ProgramState != ProgramState.Playing || Current.Game == null) return QuestPlaceMath.AwayBeforePlayer;
+                if (awayBeforeGame == Current.Game && awayBefore >= 0f) return awayBefore;
+                awayBeforeGame = Current.Game;
+                awayBefore = QuestPlaceMath.AwayBeforePlayer;
+                try
+                {
+                    float all = 0f, away = 0f;
+                    foreach (var q in DefDatabase<QuestScriptDef>.AllDefsListForReading)
+                    {
+                        if (q == null || !q.IsRootRandomSelected || q.rootSelectionWeight <= 0f) continue;
+                        all += q.rootSelectionWeight;
+                        if (IsAway(q)) away += q.rootSelectionWeight;
+                    }
+                    if (all > 0f) awayBefore = away / all;
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("quests: the share out on the world map as the game has it", e);
+                }
+                return awayBefore;
+            }
+        }
 
         /// <summary>The setting holds some back (below 100%).</summary>
         public static bool Holding => Share < QuestPlaceMath.MaxAwayShare - 0.001f;

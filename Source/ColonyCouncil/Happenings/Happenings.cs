@@ -611,6 +611,9 @@ namespace ColonyCouncil
             float f = Mathf.Clamp(S.storytellerEventWeight, 0.05f, 4f) * ShareFactor(def.category);
             // Every mission offer shares one draw: a new kind takes a share of it (Missions/Workers_MissionNeighbours4.cs).
             f *= MissionPool.Factor(def);
+            // One that needs a caravan sent out on the world map comes at the share of the quests out there (Story/QuestPlaces.cs).
+            // Good and bad events are weighed in the chance this builds on (Story/EventSigns.cs).
+            f *= QuestPlaces.EventFactor(def);
             var t = CouncilGameComponent.Instance?.happenings;
             if (ext != null && t != null && ext.group == t.lastGroup) f *= 0.5f;
             if (ext != null && ext.addsPeople) f *= Mathf.Clamp(StorytellerUtilityPopulation.PopulationIntent + 0.35f, 0.05f, 1.5f);
@@ -641,7 +644,8 @@ namespace ColonyCouncil
             foreach (var d in DefDatabase<IncidentDef>.AllDefsListForReading)
             {
                 if (d.category != cat) continue;
-                if (d.HasModExtension<HappeningExtension>()) ours += d.baseChance * Mathf.Clamp(S.storytellerEventWeight, 0.05f, 4f);
+                // Good and bad events weighed alike on both sides (Story/EventSigns.cs: the game's chance below has it already).
+                if (d.HasModExtension<HappeningExtension>()) ours += d.baseChance * Mathf.Clamp(S.storytellerEventWeight, 0.05f, 4f) * EventSigns.Weight(d);
                 else
                 {
                     try
@@ -844,6 +848,9 @@ namespace ColonyCouncil
         {
             var ext = d.GetModExtension<HappeningExtension>();
             float w = d.baseChance * MissionPool.Factor(d);
+            // Good and bad events by their settings, and one that needs a caravan at the share of the quests out on the world map,
+            // as where the storyteller draws them (Story/EventSigns.cs, Story/QuestPlaces.cs).
+            w *= EventSigns.Weight(d) * QuestPlaces.EventFactor(d);
             // Variety: the same kind of event twice in a row is less likely.
             if (ext.group == lastGroup) w *= 0.35f;
             // Newcomers follow the storyteller's sense of how big the colony should be.
