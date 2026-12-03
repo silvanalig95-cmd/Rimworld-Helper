@@ -12,7 +12,10 @@ namespace ColonyCouncil
     /// Rimfolk's mod settings window: a search box at the top, the list of pages on the left with the presets under it,
     /// and the page on the right. Every row comes from <see cref="SettingsCatalog"/>, so a setting is drawn in one place
     /// and found by the search; each shows a grey line of what you'll notice with it on, and grays out with the reason
-    /// while what it needs is switched off. Everything scrolls, and the game's dialog is shrunk to fit a small screen.
+    /// while what it needs is switched off. Everything scrolls, and the game's dialog is shrunk to fit a small screen. Each
+    /// section's heading carries its picture: the game's own where the section is about a game thing (weapons, apparel, the
+    /// trade screen's silver, the stores' shelf, hauling, journeys, the wild, illness and hurts, the colonist bar, the
+    /// peoples, the neighbours' letters), else Rimfolk's glyph for its own idea (UiKitHudTabs.SectionIcon).
     /// </summary>
     public static class SettingsWindow
     {
@@ -245,7 +248,8 @@ namespace ColonyCouncil
                             scroll.y = y;
                             jumpTo = null;
                         }
-                        y += SectionHeader(0f, y, view.width, SectionLabel(section), SectionNoteKey(section), null, y == 0f);
+                        // Each section by its picture: the game's own where it is about a game thing, else Rimfolk's glyph (UiKitHudTabs).
+                        y += SectionHeader(0f, y, view.width, SectionLabel(section), SectionNoteKey(section), null, y == 0f, null, section);
                     }
                     y += DrawEntry(s, e, 0f, y, view.width, top, bottom);
                 }
@@ -314,10 +318,14 @@ namespace ColonyCouncil
             search.noResultsMatched = matches.Count == 0;
         }
 
-        private static float SectionHeader(float x, float y, float width, string text, string noteKey, Texture2D icon, bool first, string right = null)
+        /// <summary>A section's heading and its note; with <paramref name="pictureOf"/> (the section's key) it carries the section's picture.</summary>
+        private static float SectionHeader(float x, float y, float width, string text, string noteKey, Texture2D icon, bool first, string right = null,
+            string pictureOf = null)
         {
             float top = first ? 0f : 6f;
-            float h = top + UiKit.SectionTitle(x, y + top, width, text, icon, null, right);
+            float h = top + (pictureOf != null
+                ? UiKitHudTabs.SectionTitle(x, y + top, width, text, pictureOf, right)
+                : UiKit.SectionTitle(x, y + top, width, text, icon, null, right));
             if (noteKey != null)
             {
                 string note = noteKey.Translate();

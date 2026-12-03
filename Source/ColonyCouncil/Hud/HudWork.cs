@@ -35,6 +35,8 @@ namespace ColonyCouncil
             public int barOrder;
             /// <summary>Rimfolk's look: a day off or a bad afternoon under way (their idling explained).</summary>
             public TimeOffKind off;
+            /// <summary>The game's picture beside the mark: the colonist bar's idle or break mark, the draft command (UiKitHudTabs.Mark).</summary>
+            public UiKitHudTabsMath.MarkPicture markPic;
         }
 
         private sealed class Line
@@ -189,6 +191,12 @@ namespace ColonyCouncil
                 row.markColor = BarLow;
             }
             if (!st.Shows(PartStatus) && !row.idle) row.mark = null;
+            // The mark's picture, as the colonist bar shows it (time off under way is drawn without one, in Rimfolk's look).
+            if (row.mark != null)
+            {
+                bool medicalBed = p.Downed && p.InBed() && p.CurrentBed() is Building_Bed bed && bed.Medical;
+                row.markPic = UiKitHudTabsMath.MarkOf(inBreak, inBreak && p.InAggroMentalState, p.Downed, medicalBed, p.Drafted, row.idle, false);
+            }
             row.tip = Tip(p, report, row, idleHours);
             return row;
         }
@@ -442,6 +450,14 @@ namespace ColonyCouncil
                     float mw = Mathf.Min(HudKit.Width(row.mark, GameFont.Tiny) + 4f, rr.width * 0.3f);
                     HudKit.Label(new Rect(right - mw, rr.y, mw, rh), row.mark, row.markColor, GameFont.Tiny, TextAnchor.MiddleRight);
                     right -= mw + 3f;
+                    // The game's own picture before the word (the colonist bar's idle and break marks, the draft command).
+                    var pic = UiKitHudTabs.Mark(row.markPic);
+                    if (pic != null)
+                    {
+                        float ic = Mathf.Round(12f * s);
+                        UiKit.Icon(new Rect(right - ic, Mathf.Round(rr.y + (rh - ic) / 2f), ic, ic), pic, Color.white);
+                        right -= ic + 2f;
+                    }
                 }
                 // The name, then what they're doing.
                 float nameW = doing ? Mathf.Min(Mathf.Round(66f * s), HudKit.Width(row.name, main) + 4f) : right - x;
@@ -452,8 +468,8 @@ namespace ColonyCouncil
                     float dx = x + nameW + Mathf.Round(4f * s);
                     HudKit.Label(new Rect(dx, rr.y, Mathf.Max(0f, right - dx - 2f), rh), row.doing, row.idle ? BarLow : UiKit.Faint, minor);
                 }
-                var data = row;
-                if (Previews.Shown.IsNone) Tip(rr, () => data.tip, row.pawn.thingIDNumber ^ 0x48E2);
+                // The tooltip was made when the panel gathered; nothing is made here.
+                if (Previews.Shown.IsNone) Tip(rr, row.tip);
                 if (Clicked(rr))
                 {
                     if (Event.current.button == 1) OpenMenu();

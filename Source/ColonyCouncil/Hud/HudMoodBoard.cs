@@ -224,7 +224,12 @@ namespace ColonyCouncil
                 UiKit.Icon(r, tex, c);
                 Tip(r, tip, Gen.HashCombineInt(id, 0x4D41 + which));
             }
-            if (h.inBreak) Mark(Icons.Warning, UiKit.Bad, () => "CC_Pnl_C_InBreak".Translate(h.breakLabel ?? "?"), 1);
+            if (h.inBreak)
+            {
+                // The colonist bar's own mark for a break, in its own colours.
+                var bm = UiKitHudTabs.BreakMark(h.aggro);
+                Mark(bm ?? Icons.Warning, bm != null ? Color.white : UiKit.Bad, () => "CC_Pnl_C_InBreak".Translate(h.breakLabel ?? "?"), 1);
+            }
             if (h.band >= StrainBand.Worn) Mark(Icons.Heart, HeartView.BandColor(h.band), () => HeartView.BandLabel(h.band), 2);
             if (h.wish != null) Mark(Icons.Wishes, h.wish.stage >= 2 ? UiKit.Warn : UiKit.Gold, () => "CC_Pnl_WishMark".Translate(h.wish?.Label ?? "").Resolve(), 3);
             if (h.wavering) Mark(Icons.CatIdeology, UiKit.Faint, () => HudKit.T("CC_Pnl_C_Wavering"), 4);

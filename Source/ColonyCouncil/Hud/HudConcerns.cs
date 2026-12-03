@@ -14,6 +14,8 @@ namespace ColonyCouncil
         public Texture2D icon;
         /// <summary>What would help ("Give them a bedroom"), shown after the text, or on a line of its own when it doesn't fit.</summary>
         public string act;
+        /// <summary>The icon is one of the game's own (its drop of blood, the colonist bar's break mark): drawn in its own colours, not tinted.</summary>
+        public bool own;
 
         public HudConcern(float score, string text, Texture2D icon = null, string act = null)
         {
@@ -21,7 +23,15 @@ namespace ColonyCouncil
             this.text = text;
             this.icon = icon;
             this.act = act;
+            own = false;
         }
+
+        /// <summary>A concern shown by one of the game's own pictures where it has one, else by Rimfolk's glyph (tinted as before).</summary>
+        public static HudConcern Pictured(float score, string text, Texture2D game, Texture2D glyph) =>
+            new HudConcern(score, text, game ?? glyph) { own = game != null };
+
+        /// <summary>The colour its icon is drawn in: its own for one of the game's pictures, else the line's.</summary>
+        public Color IconColor(Color line) => own ? Color.white : line;
 
         public HudLevel Level => HudRank.LevelOf(score);
     }
@@ -59,7 +69,8 @@ namespace ColonyCouncil
                     string text = ticks < GenDate.TicksPerDay * 2
                         ? "CC_Pnl_C_BleedingDeath".Translate(TextUtil.DaysString(Mathf.Max(GenDate.TicksPerHour, ticks))).Resolve()
                         : "CC_Pnl_C_Bleeding".Translate().Resolve();
-                    list.Add(new HudConcern(HudRank.Bleeding(hours), text, Icons.CatHealth));
+                    // The game's own drop of blood, as its Health tab and the health panel show bleeding.
+                    list.Add(HudConcern.Pictured(HudRank.Bleeding(hours), text, UiKitHudTabs.Bleeding, Icons.CatHealth));
                 }
             }
             catch (Exception e)
@@ -116,7 +127,9 @@ namespace ColonyCouncil
             else if (h.now < h.minor + HudRank.AtTheLine) moodText = "CC_Pnl_C_AtMinor".Translate(h.now.ToStringPercent(), h.minor.ToStringPercent()).Resolve();
             else if (h.heading < h.minor) moodText = "CC_Pnl_C_Falling".Translate(h.heading.ToStringPercent(), h.minor.ToStringPercent()).Resolve();
             else moodText = "CC_Pnl_C_Close".Translate(h.now.ToStringPercent(), h.minor.ToStringPercent()).Resolve();
-            if (h.risk >= HudRank.SoonFloor) list.Add(new HudConcern(h.risk, moodText, h.inBreak ? Icons.Warning : Icons.Moods));
+            // A break by the colonist bar's own mark for it.
+            if (h.risk >= HudRank.SoonFloor)
+                list.Add(h.inBreak ? HudConcern.Pictured(h.risk, moodText, UiKitHudTabs.BreakMark(h.aggro), Icons.Warning) : new HudConcern(h.risk, moodText, Icons.Moods));
             // Strain.
             if (h.band == StrainBand.Breaking) list.Add(new HudConcern(HudRank.StrainBreaking, HeartView.BandLabel(h.band), Icons.Heart));
             else if (h.band == StrainBand.Worn) list.Add(new HudConcern(HudRank.StrainWorn, HeartView.BandLabel(h.band), Icons.Heart));

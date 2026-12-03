@@ -137,6 +137,15 @@ NAMES = {
     "coronet": ["Coronet.png"],
     "cape": ["Cape.png"],
     "hood": ["Hood.png"],
+    # The on-screen panels, the inspect tabs and the settings (docs/ui-review/hud-tabs.md): the colonist bar's own marks
+    # (UI/Icons/ColonistBar), the draft command, the haul designator and the Health tab's drop of blood.
+    "colonist bar idle": ["Colonist bar idle.png"],
+    "colonist bar break": ["Colonist bar non aggro mental state.png"],
+    "colonist bar break aggro": ["Colonist bar aggro mental state.png"],
+    "colonist bar medical rest": ["Colonist bar medical rest.png"],
+    "draft": ["Button - Draft.png"],
+    "haul": ["Haul.png"],
+    "bleeding": ["Bleeding icon.png"],
 }
 
 _memo = {}

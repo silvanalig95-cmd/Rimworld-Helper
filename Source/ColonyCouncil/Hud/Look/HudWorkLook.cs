@@ -11,7 +11,9 @@ namespace ColonyCouncil
     /// much they matter; then a row each, the stripe and the wash when it matters, their name as a link, what they are doing
     /// faint after it, and at the right their mark as a small chip (idle and for how long in amber, drafted in the accent,
     /// down in amber, a break in the danger colour; a day off or a bad afternoon under way in its place, so their idling is
-    /// explained) and food, rest and recreation as three short bars, one over the other, a low one in the danger colour.
+    /// explained), led by the game's own picture of it where it has one (the colonist bar's idle and break marks, the draft
+    /// command, the medical bed's), and food, rest and recreation as three short bars, one over the other, a low one in the
+    /// danger colour.
     /// </summary>
     public partial class HudWork
     {
@@ -95,12 +97,17 @@ namespace ColonyCouncil
                 if (!mark.NullOrEmpty())
                 {
                     var mc = row.off == TimeOffKind.DayOff ? UiKit.Cool : row.off == TimeOffKind.BadDay || row.markColor == BarLow ? UiKit.Soon : row.markColor;
-                    float mw = Mathf.Min(HudLook.Width(mark, GameFont.Tiny) + HudLookMath.At(8f, s), rr.width * 0.34f);
+                    // The game's own picture at the chip's start: the colonist bar's idle or break mark, the draft command.
+                    var pic = row.off == TimeOffKind.None ? UiKitHudTabs.Mark(row.markPic) : null;
                     float ch = Mathf.Min(rh - 4f, HudLookMath.At(15f, s));
+                    float ic = pic != null ? Mathf.Round(ch * UiKitHudTabsMath.MarkIconShare) : 0f;
+                    float lead = pic != null ? ic + HudLookMath.At(UiKitHudTabsMath.MarkIconGap, s) : 0f;
+                    float mw = Mathf.Min(HudLook.Width(mark, GameFont.Tiny) + HudLookMath.At(8f, s) + lead, rr.width * 0.34f);
                     var chip = new Rect(right - mw, Mathf.Round(rr.y + (rh - ch) / 2f), mw, ch);
                     // The chip in the mark's colour, its word in ink on it (a coloured word on its own tint would fall under 4.5:1).
                     if (Event.current.type == EventType.Repaint) UiKit.Round(chip, UiKit.WithAlpha(mc, 0.24f), SkinMath.RadiusSmall);
-                    HudLook.Label(chip, mark, UiKit.Ink, GameFont.Tiny, TextAnchor.MiddleCenter);
+                    if (pic != null) HudLook.Icon(new Rect(chip.x + HudLookMath.At(3f, s), chip.y + (ch - ic) / 2f, ic, ic), pic, Color.white);
+                    HudLook.Label(new Rect(chip.x + lead, chip.y, chip.width - lead, ch), mark, UiKit.Ink, GameFont.Tiny, TextAnchor.MiddleCenter);
                     right -= mw + HudLookMath.At(4f, s);
                 }
                 float nameW = doing ? Mathf.Min(HudLookMath.At(66f, s), HudLook.Width(row.name, main) + 4f) : right - x;
