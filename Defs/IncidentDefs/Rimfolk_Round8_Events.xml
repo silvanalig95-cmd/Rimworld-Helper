@@ -318,6 +318,7 @@
     <earliestDay>10</earliestDay>
     <modExtensions>
       <li Class="ColonyCouncil.HappeningExtension">
+        <withSeason>true</withSeason>
         <group>Nature</group>
         <seasons>
           <li>Winter</li>
@@ -529,6 +530,7 @@
     <earliestDay>10</earliestDay>
     <modExtensions>
       <li Class="ColonyCouncil.HappeningExtension">
+        <withSeason>true</withSeason>
         <group>Nature</group>
         <seasons>
           <li>Spring</li>

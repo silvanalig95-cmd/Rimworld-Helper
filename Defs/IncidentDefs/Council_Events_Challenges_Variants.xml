@@ -234,9 +234,9 @@
     <defName>Council_Var_Evt_Hail</defName>
     <incident>Council_Evt_Hail</incident>
     <texts>
-      <li>[summer] It was hot and still all morning, and then the sky went dark and dropped ice on the fields. The hail is shredding young crops in the open. It stings, but it won't hurt anyone, and it won't last. (Fields under a roof are safe.)</li>
-      <li>[spring] A spring storm has turned to hail, and the new seedlings in the open fields are taking a beating. It won't hurt anyone, only soak and sting them, and it will be over soon. (Fields under a roof are safe.)</li>
-      <li>[!lowtech] Hail is drumming on every roof in the colony loud enough to drown out talk. Young crops in the open will suffer. It won't hurt anyone, and it won't last long. (Fields under a roof are safe.)</li>
+      <li>[summer] It was hot and still all morning, and then the sky went dark and dropped ice on the fields. The hail is shredding young crops in the open. It stings, and anyone caught out in it may come away bruised, but it won't last. (Fields under a roof are safe.)</li>
+      <li>[spring] A spring storm has turned to hail, and the new seedlings in the open fields are taking a beating. It soaks and stings anyone out in it and may leave a bruise, and it will be over soon. (Fields under a roof are safe.)</li>
+      <li>[!lowtech] Hail is drumming on every roof in the colony loud enough to drown out talk. Young crops in the open will suffer, and anyone caught outside may be bruised, so call people in. It won't last long. (Fields under a roof are safe.)</li>
     </texts>
   </ColonyCouncil.LetterVariantsDef>
 

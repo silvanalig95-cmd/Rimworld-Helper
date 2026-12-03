@@ -312,6 +312,24 @@ namespace ColonyCouncil
 
         public static bool SnowSeason(ClimateLand l, int quadrum) => l.Quad(quadrum) <= SnowSeasonBelow;
 
+        /// <summary>
+        /// The turn a season is known for when it comes before its time or misses: a spring warm early, a fall cold early, a
+        /// winter where snow lies with little of it. None for summer, nor for a winter without snow to miss.
+        /// </summary>
+        public static SeasonKind Turn(int role, bool snowSeason) =>
+            role == 1 ? SeasonKind.Warm : role == 3 ? SeasonKind.Cold : role == 4 && snowSeason ? SeasonKind.Snowless : SeasonKind.Ordinary;
+
+        /// <summary>
+        /// The share of a season with a character that takes its turn before the usual draw, so each turn comes about one year in
+        /// six at the usual strength, one in ten when gentle and one in four or five when dramatic (the player's pick of 3
+        /// December 2026, "Both more often"; it was about one year in ten). The fall and the winter need less: a year without a
+        /// summer brings its cold fall, and a drought year its winter without snow.
+        /// </summary>
+        public static float TurnLean(int role, bool snowSeason) =>
+            role == 1 ? SpringLean : role == 3 ? FallLean : role == 4 && snowSeason ? WinterLean : 0f;
+
+        public const float SpringLean = 0.19f, FallLean = 0.13f, WinterLean = 0.12f;
+
         // ---------------- The year ----------------
 
         /// <summary>
@@ -361,11 +379,23 @@ namespace ColonyCouncil
                 float u = U(key, 1);
                 c.extreme = U(key, 2) < p.extremeShare;
                 float m = U(key, 3);
-                if (c.snowSeason)
-                    c.kind = u < 0.27f ? SeasonKind.Snowy : u < 0.50f ? SeasonKind.Snowless : u < 0.75f ? SeasonKind.Warm : SeasonKind.Cold;
+                // The season's own turn first (a warm spring, a cold fall, a winter with little snow), then the usual shares.
+                var turn = Turn(c.role, c.snowSeason);
+                float lean = TurnLean(c.role, c.snowSeason);
+                if (turn != SeasonKind.Ordinary && u < lean)
+                {
+                    c.kind = turn;
+                    Lean(ref c, c.kind, c.extreme, m, mag, summer, spring);
+                }
                 else
-                    c.kind = u < 0.27f ? SeasonKind.Wet : u < 0.54f ? SeasonKind.Dry : u < 0.77f ? SeasonKind.Warm : SeasonKind.Cold;
-                Lean(ref c, c.kind, c.extreme, m, mag, summer, spring);
+                {
+                    if (lean > 0f) u = (u - lean) / (1f - lean);
+                    if (c.snowSeason)
+                        c.kind = u < 0.27f ? SeasonKind.Snowy : u < 0.50f ? SeasonKind.Snowless : u < 0.75f ? SeasonKind.Warm : SeasonKind.Cold;
+                    else
+                        c.kind = u < 0.27f ? SeasonKind.Wet : u < 0.54f ? SeasonKind.Dry : u < 0.77f ? SeasonKind.Warm : SeasonKind.Cold;
+                    Lean(ref c, c.kind, c.extreme, m, mag, summer, spring);
+                }
             }
             // The year's own extreme takes the seasons it belongs to.
             var yk = YearKindOf(seed, year, l, s);

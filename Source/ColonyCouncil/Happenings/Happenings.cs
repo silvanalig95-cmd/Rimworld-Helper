@@ -58,6 +58,12 @@ namespace ColonyCouncil
         /// </summary>
         public bool retired;
         /// <summary>
+        /// It comes with the season it speaks of (an early spring, a winter without snow, the cold come early): while that
+        /// season's turn holds and it can come, Rimfolk brings it on a daily chance, besides the draw of the rest
+        /// (<see cref="HappeningTracker.SeasonEvents"/>), so it comes in most of the years its season does.
+        /// </summary>
+        public bool withSeason;
+        /// <summary>
         /// One of Rimfolk's peoples of this calling is five times as likely to be the visitors' people (Peoples/: hungry
         /// pilgrims and pilgrims to a relic the pilgrim fellowship's, a travelling scholar and a book swapper the learned
         /// society's), for the events whose own worker picks it; nobody is shut out.
@@ -708,8 +714,10 @@ namespace ColonyCouncil
             Safe("quests", () => Quests(comp));
             // The old powers' own strange happenings, on their own pace and the ways' lever (OldPowers/OldPowers.cs).
             Safe("the old powers", () => OldPowers.Hourly(now));
-            // With the storyteller in charge of them, Rimfolk's own timer stays quiet, unless the middle way runs it besides.
             if (!S.worldEvents) return;
+            // The events that come with their season, whoever draws the rest.
+            Safe("season events", SeasonEvents);
+            // With the storyteller in charge of them, Rimfolk's own timer stays quiet, unless the middle way runs it besides.
             if (!OwnTimerRuns)
             {
                 // Its waits start afresh when it runs again, so a wait from long ago doesn't bring an event the hour it starts.
@@ -772,6 +780,43 @@ namespace ColonyCouncil
                 if (TryFire(map, null)) timers[key] = now + Mathf.RoundToInt(Interval() * TravelLand.IntervalFactor(map, lastVisitorShare));
             }
             if (seat != HomesMath.None && timers.TryGetValue(seat, out int seatNext)) nextTick = seatNext;
+        }
+
+        private static List<IncidentDef> withSeason;
+
+        /// <summary>The events that come with their season (HappeningExtension.withSeason).</summary>
+        private static List<IncidentDef> WithSeason =>
+            withSeason ?? (withSeason = All.Where(d => d.GetModExtension<HappeningExtension>().withSeason && d.baseChance > 0f).ToList());
+
+        /// <summary>
+        /// The events that come with their season: once a day at each home (in the morning), while the season's turn they speak
+        /// of holds and they can come, each has <see cref="EventRecordMath.WithSeasonDaily"/> to come, at the good and bad events'
+        /// settings (Story/EventSigns.cs), one a day at most. Not on top of a fight, nor while an event waits for its answer. In
+        /// the draw of several hundred they came once in many years; this way most years their season comes, they come too.
+        /// </summary>
+        public static void SeasonEvents()
+        {
+            var list = WithSeason;
+            if (list.Count == 0) return;
+            foreach (var map in Homes.All)
+            {
+                if (MapFacts.InVacuum(map) || GenLocalDate.HourOfDay(map) != EventRecordMath.WithSeasonHour) continue;
+                if (WaitingAt(map) || MapFacts.ThreatOn(map)) continue;
+                foreach (var d in list)
+                {
+                    if (!Rand.Chance(EventRecordMath.WithSeasonDaily * Mathf.Clamp01(EventSigns.Weight(d)))) continue;
+                    try
+                    {
+                        var parms = StorytellerUtility.DefaultParmsNow(d.category, map);
+                        if (!d.TargetAllowed(map) || !d.Worker.CanFireNow(parms)) continue;
+                        if (Find.Storyteller.TryFire(new FiringIncident(d, null, parms), false)) return;
+                    }
+                    catch (Exception e)
+                    {
+                        CouncilLog.ErrorOnce("season event " + d.defName, e);
+                    }
+                }
+            }
         }
 
         /// <summary>An event letter nobody has answered yet, about any colony.</summary>

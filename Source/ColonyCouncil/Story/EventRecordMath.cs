@@ -157,6 +157,20 @@ namespace ColonyCouncil
             return counts;
         }
 
+        // ---------------- The events that come with their season ----------------
+
+        /// <summary>
+        /// The daily chance of an event that comes with its season (an early spring, a winter without snow, the cold come early)
+        /// while its season's turn holds and it can come: most come in the first days of the season.
+        /// </summary>
+        public const float WithSeasonDaily = 0.35f;
+
+        /// <summary>The local hour at which a home's season events are looked at, once a day.</summary>
+        public const int WithSeasonHour = 9;
+
+        /// <summary>The chance an event that comes with its season has come after this many days of it (none answered late).</summary>
+        public static float WithSeasonBy(int days) => days <= 0 ? 0f : 1f - (float)Math.Pow(1f - WithSeasonDaily, days);
+
         // ---------------- Rimfolk's own timer besides the storyteller ----------------
 
         /// <summary>The middle way's pace at 100%: one event about every this many days, the own timer's usual pace.</summary>

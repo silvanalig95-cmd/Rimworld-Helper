@@ -108,7 +108,8 @@
     <defName>Council_Evt_Hail</defName>
     <label>hailstorm</label>
     <workerClass>ColonyCouncil.HappeningWorker_Hail</workerClass>
-    <baseChance>0.8</baseChance>
+    <!-- About as often as the game's flashstorm (the player's pick of 3 December 2026; at 0.8 it came once in 50 to 100 years). -->
+    <baseChance>4</baseChance>
     <minRefireDays>30</minRefireDays>
     <earliestDay>8</earliestDay>
     <modExtensions>
