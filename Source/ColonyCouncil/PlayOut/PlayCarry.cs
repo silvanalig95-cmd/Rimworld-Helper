@@ -264,6 +264,10 @@ namespace ColonyCouncil
                     }
                     if (Same(key, keyDef, KeyOf(t.what, t.def), DefOf(t.what, t.def))) n += t.LeftToTake;
                 }
+            // What hired work holds until it is settled: a bounty's silver while it is posted, a contract's price until it is paid (Services/).
+            foreach (var (hw, hd, hn) in Services.Held(map))
+                if (Same(key, keyDef, KeyOf(hw, hd), DefOf(hw, hd)))
+                    n += hn;
             return n;
         }
 

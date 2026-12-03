@@ -72,6 +72,10 @@ namespace ColonyCouncil
         RareTies,
         /// <summary>PokéWorld's rare legendary visits: the visitor followed, and once a day the chance of one (Sched.RarePokeVisits).</summary>
         RarePokeVisits,
+        /// <summary>The colony's hired work: requests sent, offers coming in, a bounty's band due (Sched.RareServices).</summary>
+        RareServices,
+        /// <summary>The enemies on each home's land counted while they stay, on the tick of the hired work's own pass (Sched.RareServices).</summary>
+        EnemyStays,
 
         // Every 250 ticks, only while something waits, in the same order.
         RareRearrange,
@@ -192,6 +196,8 @@ namespace ColonyCouncil
             new PassInfo(Pass.RareNewcomers, "CC_Clock_Pass_RareNewcomers", nameof(Sched.RareNewcomers), R, Sched.RareNewcomers),
             new PassInfo(Pass.RareTies, "CC_Clock_Pass_RareTies", nameof(Sched.RareTies), R, Sched.RareTies),
             new PassInfo(Pass.RarePokeVisits, "CC_Clock_Pass_RarePokeVisits", nameof(Sched.RarePokeVisits), R, Sched.RarePokeVisits),
+            new PassInfo(Pass.RareServices, "CC_Clock_Pass_RareServices", nameof(Sched.RareServices), R, Sched.RareServices),
+            new PassInfo(Pass.EnemyStays, "CC_Clock_Pass_EnemyStays", nameof(Sched.RareServices), H, Sched.RareServices),
 
             new PassInfo(Pass.RareRearrange, "CC_Clock_Pass_RareRearrange", nameof(Sched.RareRearrange), R, Sched.RareRearrange, true),
             new PassInfo(Pass.RareTriage, "CC_Clock_Pass_RareTriage", nameof(Sched.RareTriage), R, Sched.RareTriage, true),

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    An offer for an enemy that has stayed on the colony's land a long time (Services/BountyOffer.cs; docs/bounties.md):
+    fired only by the stay's daily roll (Services/Bounties.cs, Stays), never drawn by the storyteller (base chance 0).
+    Someone with a reason comes to the gate (salvagers for machines, hunters for beasts, an old foe of the enemy's people,
+    mercenaries for the silver) and asks a price, or the spoils as their pay; never free. Yes plays out as a bounty the
+    colony posted. Tags: the enemy's kind (machines, beasts, people, other), spoils (they would take them), why they come
+    (calling, oldfoe, hire, ally), quiet (the enemies keep to themselves), and their people's age (age0 to age3).
+    Their lines (said by the one at the gate and by the band's first): taken, sentaway, arrive, done, gaveup, noway.
+  -->
+  <IncidentDef ParentName="Council_EventBase">
+    <defName>Rimfolk_Evt_BountyOffer</defName>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <label>an offer for an enemy on the land</label>
+    <workerClass>ColonyCouncil.HappeningWorker_BountyOffer</workerClass>
+    <baseChance>0</baseChance>
+    <minRefireDays>1</minRefireDays>
+    <earliestDay>0</earliestDay>
+    <modExtensions>
+      <li Class="ColonyCouncil.HappeningExtension">
+        <group>Visitors</group>
+        <ages>25~55</ages>
+        <stayHours>6~10</stayHours>
+        <answerDays>0.5</answerDays>
+        <notable>false</notable>
+        <titles>
+          <li>An offer for the enemies on the land</li>
+          <li>[machines] An offer for the machines on the land</li>
+          <li>[beasts] An offer to hunt the beast on the land</li>
+          <li>[people,oldfoe] An old enemy of theirs on the land</li>
+        </titles>
+        <texts>
+          <li>[machines,spoils] {X_nameDef}, a salvager of {FACTION}, has come to the gate. They have heard of {PLACE} on the colony's land and want the machines' parts. A band of theirs will come and break them, and take the wrecks as their pay; or, if the colony keeps the wrecks, {COUNT} silver when it is done.</li>
+          <li>[machines,spoils,quiet] {X_nameDef} of {FACTION} has come to the gate. Word has gone round that the colony has had {PLACE} on its land for days, and their salvagers want the parts. A band of theirs will break the machines and carry the wrecks off as their pay, or do it for {COUNT} silver when it is done.</li>
+          <li>[machines] {X_nameDef} of {FACTION} has come to the gate. They have heard of {PLACE} on the colony's land, and a band of theirs will come and destroy them for {COUNT} silver, paid when it is done.</li>
+          <li>[beasts,spoils] {X_nameDef}, a hunter of {FACTION}, has come to the gate. They have tracked {PLACE} onto the colony's land and want the hide and the meat. A party of theirs will hunt it down and carry the kill off as their pay; or, if the colony keeps the carcass, {COUNT} silver when it is done.</li>
+          <li>[beasts] {X_nameDef} of {FACTION} has come to the gate. They have heard of {PLACE} on the colony's land, and a party of theirs will hunt it down for {COUNT} silver, paid when it is done.</li>
+          <li>[people,oldfoe] {X_nameDef} of {FACTION} has come to the gate. {ENEMY} are old enemies of theirs, and they have heard that some of them are on the colony's land: {PLACE}. A war party of theirs will come for them and take what they carry as their pay; or {COUNT} silver when it is done, if the colony keeps the spoils.</li>
+          <li>[people] {X_nameDef} of {FACTION} has come to the gate. A band of theirs will come for {PLACE} of {ENEMY} on the colony's land for {COUNT} silver, paid when it is done.</li>
+          <li>[hire] {X_nameDef}, a captain of {FACTION}, has come to the gate. Word goes round that the colony has had {PLACE} on its land for days. The company will clear them for {COUNT} silver, paid when it is done, and not before.</li>
+          <li>[other] {X_nameDef} of {FACTION} has come to the gate. They have heard of {PLACE} on the colony's land, and a band of theirs will come and deal with it for {COUNT} silver, paid when it is done.</li>
+          <li>[age0,machines] {X_nameDef} of {FACTION} has walked to the gate with a spear across {X_possessive} shoulders. Their people have heard of {PLACE} on the colony's land; their fighters will come and break them for {COUNT} silver when it is done, or for the metal of the wrecks if the colony does not want it.</li>
+          <li>[age1,people] {X_nameDef} of {FACTION} has ridden to the gate. Their riders will come for {PLACE} of {ENEMY} on the colony's land for {COUNT} silver, paid when the work is done.</li>
+        </texts>
+        <defaultOption>2</defaultOption>
+        <options>
+          <li>
+            <label>Pay them when it is done ({COUNT} silver)</label>
+            <outcome>{X_nameDef} goes back to fetch the band. They will be paid {COUNT} silver once the work is done.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_BountyOffer"><pay>Silver</pay></li>
+            </effects>
+          </li>
+          <li>
+            <label>Let them have the spoils</label>
+            <outcome>{X_nameDef} goes back to fetch the band. What is left once the work is done will be theirs to carry off.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_BountyOffer"><pay>Spoils</pay></li>
+            </effects>
+          </li>
+          <li>
+            <label>Send them away</label>
+            <outcome>{X_nameDef} shrugs and goes back the way {X_pronoun} came.</outcome>
+            <effects>
+              <li Class="ColonyCouncil.DilemmaEffect_BountyOffer"><refuse>true</refuse></li>
+            </effects>
+          </li>
+        </options>
+        <lines>
+          <li>[taken] We'll be back with the others.</li>
+          <li>[taken] Keep your people inside when we come.</li>
+          <li>[sentaway] Your choice, they stay your trouble then.</li>
+          <li>[arrive] We've come for the bounty, stay out of our way.</li>
+          <li>[done] That's done, we'll take what was agreed.</li>
+          <li>[gaveup] We can't finish this, we're going home.</li>
+          <li>[noway] There's no way in to them, we're going home.</li>
+        </lines>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+</Defs>

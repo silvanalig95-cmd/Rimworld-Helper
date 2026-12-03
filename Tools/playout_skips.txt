@@ -732,3 +732,4 @@ Rimfolk_Evt_R14_Hangover [option 2] refusal: the colonist carries on with the wo
 Rimfolk_Evt_R14_FeastDrink [option 2] refusal: the feast drinks what the stores hold, nothing set going
 Rimfolk_Evt_R14_NightCup [option 0] a drug policy of their own, nothing to walk out to
 Rimfolk_Evt_R14_NightCup [option 2] refusal: the council leaves the drinking alone, nothing set going
+Rimfolk_Evt_BountyOffer [option 1] done by the event's own code: the hunters carry the remains off when the work is done (Services/Bounties.cs, CarrySpoils)

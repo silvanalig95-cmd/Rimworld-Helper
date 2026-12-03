@@ -33,6 +33,8 @@ namespace ColonyCouncil
         public bool toldAsleep, goIn;
         /// <summary>Whether an enemy was ever in their reach (seen and a way to it), and whether the colony was told none is.</summary>
         public bool metEnemy, toldShut;
+        /// <summary>A bounty's hunters (<see cref="called"/> "bounty"): the contract they work for (Services/Bounties.cs), else -1.</summary>
+        public int contract = -1;
         /// <summary>Where they wait near the sleeping enemy, worked out each hour (not saved).</summary>
         [Unsaved] public IntVec3 muster = IntVec3.Invalid;
 
@@ -69,6 +71,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref goIn, "goIn");
             Scribe_Values.Look(ref metEnemy, "metEnemy");
             Scribe_Values.Look(ref toldShut, "toldShut");
+            Scribe_Values.Look(ref contract, "contract", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 pawns ??= new List<Pawn>();
@@ -161,9 +164,11 @@ namespace ColonyCouncil
         private static bool CanSendFighters(Faction f) => f?.def?.pawnGroupMakers != null && f.def.pawnGroupMakers.Any(m => m.kindDef == PawnGroupKindDefOf.Combat);
 
         /// <summary>Fighters of theirs, as their people fight (the game's own war bands), about half as strong as the threat.</summary>
-        public static List<Pawn> MakeFighters(Faction f, Map map, float strength = 1f)
+        public static List<Pawn> MakeFighters(Faction f, Map map, float strength = 1f) => MakeFightersFor(f, map, StorytellerUtility.DefaultThreatPointsNow(map) * strength);
+
+        /// <summary>Fighters of theirs against a threat of this strength (a bounty's hunters by the enemies they come for: Services/Bounties.cs).</summary>
+        public static List<Pawn> MakeFightersFor(Faction f, Map map, float threat)
         {
-            float threat = StorytellerUtility.DefaultThreatPointsNow(map) * strength;
             int max = CampStoryMath.Fighters(threat);
             var parms = new PawnGroupMakerParms { groupKind = PawnGroupKindDefOf.Combat, faction = f, points = CampStoryMath.WarPoints(threat), tile = map.Tile };
             var list = new List<Pawn>();
@@ -187,7 +192,7 @@ namespace ColonyCouncil
         }
 
         /// <summary>They walk in from an edge and hunt the enemy.</summary>
-        public static WarBand Start(Map map, Faction f, Faction enemy, List<Pawn> pawns)
+        public static WarBand Start(Map map, Faction f, Faction enemy, List<Pawn> pawns, string called = null, int contract = -1)
         {
             var tracker = CampTracker.Instance;
             if (tracker == null || map == null || tracker.HomeOf(map).warBand != null || pawns.NullOrEmpty()) return null;
@@ -198,7 +203,7 @@ namespace ColonyCouncil
                 var cell = CellFinder.RandomClosewalkCellNear(entry, map, 4);
                 GenSpawn.Spawn(p, cell, map);
             }
-            var band = new WarBand { faction = f, enemy = enemy, map = map, pawns = pawns.ToList(), startTick = Now, came = pawns.Count };
+            var band = new WarBand { faction = f, enemy = enemy, map = map, pawns = pawns.ToList(), startTick = Now, came = pawns.Count, called = called, contract = contract };
             try
             {
                 band.lord = LordMaker.MakeNewLord(f, new LordJob_WarBand(entry), map, pawns);
@@ -211,7 +216,7 @@ namespace ColonyCouncil
             }
             tracker.HomeOf(map).warBand = band;
             // An enemy asleep or out of reach: they say where they wait for the colony's fighters, as they walk in.
-            WarBandOrders.Hour(band, WarBandOrders.AnyInReach(band));
+            if (called != Bounties.Called) WarBandOrders.Hour(band, WarBandOrders.AnyInReach(band));
             return band;
         }
 
@@ -234,6 +239,12 @@ namespace ColonyCouncil
 
         private static void Watch(WarBand b, CampTracker tracker)
         {
+            // A bounty's hunters work for their contract: its hunt and its end are the bounty's own (Services/Bounties.cs).
+            if (b.called == Bounties.Called)
+            {
+                Bounties.BandHour(b, tracker);
+                return;
+            }
             if (b.map == null || !Find.Maps.Contains(b.map) || !b.LordAlive || b.Here.Count == 0)
             {
                 tracker.Forget(b);

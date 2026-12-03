@@ -208,7 +208,13 @@ namespace ColonyCouncil
         public const int RareTies = 85;
         /// <summary>PokéWorld's rare legendary visits (Integrations/PokeWorldVisits.cs): the visitor followed, and once a day the chance of one.</summary>
         public const int RarePokeVisits = 109;
-        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand, RareWild, RareNewcomers, RareTies, RarePokeVisits };
+        /// <summary>
+        /// The colony's hired work (Services/ServiceBook.cs): requests being sent, offers coming in, a bounty's band due (cheap
+        /// with nothing open); on the pass's tick of the hour (155) the enemies on each home's land counted while they stay,
+        /// and the day's roll for someone to come with an offer for those that stay long.
+        /// </summary>
+        public const int RareServices = 155;
+        public static readonly int[] RareOffsets = { RareWorldKeep, RarePlanQueue, RareHeart, RareCamp, RareMissions, RareWelcome, RareAilments, RareHealth, RareDefenseLines, RareFightSides, RareSmoke, RareBuildPriority, RareWeather, RareHarm, RarePowers, RareBeasts, RareWeaponPicks, RareApparelPicks, RarePeoplesMagic, RareRideOut, RareMagicAutoCast, RareGround, RareLand, RareWild, RareNewcomers, RareTies, RarePokeVisits, RareServices };
 
         /// <summary>Passes on the 250-tick cycle that only run while something is waiting (the news of the evening, an answer playing out, the council window's memory).</summary>
         public const int RareNews = 167;

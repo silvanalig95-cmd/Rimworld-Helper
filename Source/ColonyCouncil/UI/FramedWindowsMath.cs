@@ -136,6 +136,9 @@ namespace ColonyCouncil
             new FrameKey("CalendarDay", 540f, 600f),
             new FrameKey("Clock", 640f, 480f),
             new FrameKey("Gift", 460f, 400f),
+            // A bounty posted on enemies on the land, and the offers for it (Services/BountyWindow.cs); both scroll.
+            new FrameKey("Bounty", 480f, 460f),
+            new FrameKey("BountyOffers", 440f, 360f),
             new FrameKey("SelfCheck", 560f, 420f),
             new FrameKey("ArrangeBar", 420f, 420f),
             new FrameKey("PanelOptions", 360f, 400f),

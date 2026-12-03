@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The colony's hired work (Source/ColonyCouncil/Services/; docs/bounties.md): a request posted, the word sent out,
+       offers coming in, a contract and its band, and payment. The bounty on enemies on the land is the first kind. -->
+
+  <!-- Words shared by every kind -->
+  <CC_Svc_Anyone>anyone who will take it</CC_Svc_Anyone>
+  <CC_Svc_Coin_Silver>{COUNT} silver</CC_Svc_Coin_Silver>
+  <CC_Svc_Coin_Spoils>what is left of the enemies</CC_Svc_Coin_Spoils>
+  <CC_Svc_Or> or </CC_Svc_Or>
+  <CC_Svc_OrInstead> (or {WAYS} instead)</CC_Svc_OrInstead>
+  <CC_Svc_Reason_None>no reason to</CC_Svc_Reason_None>
+  <CC_Svc_Reason_Ally>your ally</CC_Svc_Reason_Ally>
+  <CC_Svc_Reason_Mercenaries>they fight for pay</CC_Svc_Reason_Mercenaries>
+  <CC_Svc_Reason_Calling>their calling fits the work</CC_Svc_Reason_Calling>
+  <CC_Svc_Reason_OldFoe>old enemies of the enemy's people</CC_Svc_Reason_OldFoe>
+  <CC_Svc_Reason_Peace>at peace with you</CC_Svc_Reason_Peace>
+  <CC_Svc_Likely_likely>likely to answer</CC_Svc_Likely_likely>
+  <CC_Svc_Likely_may>may answer</CC_Svc_Likely_may>
+  <CC_Svc_Likely_unlikely>unlikely to answer</CC_Svc_Likely_unlikely>
+
+  <!-- Why not -->
+  <CC_Svc_Why_NoHome>This only works at one of the colony's homes.</CC_Svc_Why_NoHome>
+  <CC_Svc_Why_NoFireKnown>The colony has no comms console that reaches them, and doesn't know how to build a campfire for a signal fire.</CC_Svc_Why_NoFireKnown>
+  <CC_Svc_Why_TooFarFire>{PEOPLE} are too far away to see a signal fire, and the colony can't reach them by comms.</CC_Svc_Why_TooFarFire>
+  <CC_Svc_Why_NobodyNear>Nobody who would take it lives near enough to see a signal fire, and the colony can't reach anyone by comms.</CC_Svc_Why_NobodyNear>
+  <CC_Svc_Why_NoWood>A signal fire needs {COUNT} wood in the stores.</CC_Svc_Why_NoWood>
+  <CC_Svc_Why_NoCaller>Nobody is free to send the word (able to walk and use their hands).</CC_Svc_Why_NoCaller>
+  <CC_Svc_Why_OneOpen>A bounty is already posted at this home.</CC_Svc_Why_OneOpen>
+  <CC_Svc_Why_OneLive>A bounty is already under way at this home.</CC_Svc_Why_OneLive>
+  <CC_Svc_Why_Silver>It needs {COUNT} silver; the colony has {FREE} that isn't promised elsewhere.</CC_Svc_Why_Silver>
+  <CC_Svc_Why_Goods>It needs {GOODS}; the colony has {FREE} that isn't promised elsewhere.</CC_Svc_Why_Goods>
+  <CC_Svc_Why_NoSpoils>They don't take the spoils as pay.</CC_Svc_Why_NoSpoils>
+  <CC_Svc_Why_SilverOnly>{PEOPLE} want silver for this, not the spoils.</CC_Svc_Why_SilverOnly>
+  <CC_Svc_Why_Closed>The bounty is closed.</CC_Svc_Why_Closed>
+  <CC_Svc_Why_NotYet>Their answer hasn't come yet.</CC_Svc_Why_NotYet>
+  <CC_Svc_Why_TheyAreGone>{PEOPLE} can't take it now.</CC_Svc_Why_TheyAreGone>
+  <CC_Svc_Why_EnemiesGone>The enemies are already dead or gone.</CC_Svc_Why_EnemiesGone>
+  <CC_Svc_Why_NoEnemies>There are no enemies on the land to put a bounty on.</CC_Svc_Why_NoEnemies>
+  <CC_Svc_Why_AllShut>They are walled in where nobody can get to them.</CC_Svc_Why_AllShut>
+  <CC_Svc_Why_NobodyAtAll>No people nearby would take this now: nobody at peace with the colony who can send fighters and is not friends with the enemy's people.</CC_Svc_Why_NobodyAtAll>
+
+  <!-- The window: posting a bounty -->
+  <CC_Svc_Window_Title>A bounty on enemies on the land</CC_Svc_Window_Title>
+  <CC_Svc_Window_Intro>Fighters from outside come for enemies on your land, and are paid when the enemies are dead or gone. They are not yours to command, and your own people take no part. Whether anyone answers depends on who lives nearby, how they stand with the colony, the season and the road.</CC_Svc_Window_Intro>
+  <CC_Svc_Window_Whom>On whom</CC_Svc_Window_Whom>
+  <CC_Svc_Scope_One>This one: {ABOUT}</CC_Svc_Scope_One>
+  <CC_Svc_Scope_These>The ones selected: {ABOUT}</CC_Svc_Scope_These>
+  <CC_Svc_Scope_Group>Their whole group: {ABOUT}</CC_Svc_Scope_Group>
+  <CC_Svc_Scope_All>All enemies on the land: {ABOUT}</CC_Svc_Scope_All>
+  <CC_Svc_Reach_All>Fighters coming in from the edge of the map can get to them (doors that belong to nobody are opened by people).</CC_Svc_Reach_All>
+  <CC_Svc_Reach_Some>{COUNT} of them are walled in where nobody can get to them; the hunters will go for the others.</CC_Svc_Reach_Some>
+  <CC_Svc_Reach_None>They are walled in where nobody can get to them.</CC_Svc_Reach_None>
+  <CC_Svc_Window_Who>Who hears it</CC_Svc_Window_Who>
+  <CC_Svc_To_Anyone>Anyone who will take it</CC_Svc_To_Anyone>
+  <CC_Svc_To_One>{PEOPLE}: {WHY}, {LIKELY}</CC_Svc_To_One>
+  <CC_Svc_Window_Offer>What the colony offers</CC_Svc_Window_Offer>
+  <CC_Svc_Offer_Price>{COUNT} silver, paid when the enemies are dead or gone. The price follows how dangerous they are and the fighters' pay for the road.</CC_Svc_Offer_Price>
+  <CC_Svc_Offer_Generous>Offer half again as much</CC_Svc_Offer_Generous>
+  <CC_Svc_Offer_Generous_Tip>More peoples answer a higher price, and they answer more often.</CC_Svc_Offer_Generous_Tip>
+  <CC_Svc_Offer_Goods>They may ask for goods or the spoils instead</CC_Svc_Offer_Goods>
+  <CC_Svc_Offer_Goods_Tip>A people may ask for goods from your stores that they value instead of silver, or for what is left of the enemies (salvagers want a machine's parts, hunters a beast's hide and meat). You choose the payment when you take an offer.</CC_Svc_Offer_Goods_Tip>
+  <CC_Svc_Offer_Held>The silver stays in your stores but is held for the bounty until it is settled; you have {FREE} silver that isn't promised elsewhere.</CC_Svc_Offer_Held>
+  <CC_Svc_Window_Word>How the word goes out</CC_Svc_Window_Word>
+  <CC_Svc_Word_Comms>{PAWN} goes to the comms console and puts the word out: {MEANS}.</CC_Svc_Word_Comms>
+  <CC_Svc_Word_Fire>{PAWN} carries {COUNT} wood to the gate and lights {MEANS}, which the neighbors' watchers see.</CC_Svc_Word_Fire>
+  <CC_Svc_Word_After>Answers come back over the following hours, from the nearest first. You choose one; nobody comes until you do. If nobody answers in a few days, the bounty lapses and the silver is free again.</CC_Svc_Word_After>
+  <CC_Svc_Post>Post the bounty</CC_Svc_Post>
+  <CC_Svc_Post_Tip>Sends the word out now. Nothing is paid until the enemies are dead or gone.</CC_Svc_Post_Tip>
+
+  <!-- The window: the offers -->
+  <CC_Svc_Offers_Title>Offers for the bounty on {ABOUT}</CC_Svc_Offers_Title>
+  <CC_Svc_Step_Sending>word being sent</CC_Svc_Step_Sending>
+  <CC_Svc_Step_Out>word out</CC_Svc_Step_Out>
+  <CC_Svc_Step_Offers>offers in</CC_Svc_Step_Offers>
+  <CC_Svc_State_Sending>The word is being sent: {MEANS}.</CC_Svc_State_Sending>
+  <CC_Svc_State_Waiting>The word is out to {PEOPLE}. No answer yet.</CC_Svc_State_Waiting>
+  <CC_Svc_State_Offers>Take one of these offers, or wait for more. Their fighters set out once you choose.</CC_Svc_State_Offers>
+  <CC_Svc_Offer_Line>{PEOPLE} ({WHY})</CC_Svc_Offer_Line>
+  <CC_Svc_TakeFor>Take it for {PRICE}</CC_Svc_TakeFor>
+  <CC_Svc_TakeFor_Tip>Their fighters set out and come in some hours. They are paid this when the enemies are dead or gone; if they fail, they get nothing, or a part for those of theirs who fell.</CC_Svc_TakeFor_Tip>
+  <CC_Svc_Withdraw>Take the bounty back</CC_Svc_Withdraw>
+  <CC_Svc_Withdraw_Tip>The offers are turned down, and the silver is free again.</CC_Svc_Withdraw_Tip>
+
+  <!-- Messages as it goes -->
+  <CC_Svc_Send_Comms>{PAWN} goes to the comms console to put out the word of a bounty on {ABOUT}: {MEANS}.</CC_Svc_Send_Comms>
+  <CC_Svc_Send_Fire>{PAWN} carries wood out to the gate for {MEANS}, so the neighbors learn of a bounty on {ABOUT}.</CC_Svc_Send_Fire>
+  <CC_Svc_WordOut>The word of a bounty on {ABOUT} is out ({MEANS}), to {PEOPLE}. Answers will come back over the following hours.</CC_Svc_WordOut>
+  <CC_Svc_OfferCame>{PEOPLE} answer the bounty on {ABOUT}: they will do it for {PRICE}{WAYS}. Choose in This week, or on the button of one of the enemies.</CC_Svc_OfferCame>
+  <CC_Svc_Taken>The colony takes the offer of {PEOPLE} for {ABOUT}, for {PRICE} when it is done. Their fighters are setting out.</CC_Svc_Taken>
+  <CC_Svc_Withdrawn>The colony takes back the bounty on {ABOUT}. The silver is free again.</CC_Svc_Withdrawn>
+  <CC_Svc_NotSent>The word of the bounty on {ABOUT} was never sent. The silver is free again.</CC_Svc_NotSent>
+  <CC_Svc_EnemiesGoneFirst>The bounty on {ABOUT} is closed, as the enemies are dead or gone. The silver is free again.</CC_Svc_EnemiesGoneFirst>
+  <CC_Svc_LapsedNobody>Nobody took the bounty on {ABOUT}. The word reached {PEOPLE}, but no one answered. The silver is free again.</CC_Svc_LapsedNobody>
+  <CC_Svc_LapsedOffers>The bounty on {ABOUT} has lapsed without the colony taking an offer. The silver is free again.</CC_Svc_LapsedOffers>
+  <CC_Svc_Report_Call>calling about a bounty.</CC_Svc_Report_Call>
+
+  <!-- The hunt -->
+  <CC_Svc_About_None>nobody</CC_Svc_About_None>
+  <CC_Svc_Bounty_Late>The fighters of {PEOPLE} reached the colony's land after the enemies ({ABOUT}) were already dead or gone. They turned back, and nothing is owed.</CC_Svc_Bounty_Late>
+  <CC_Svc_Bounty_ArrivedLabel>Fighters of {PEOPLE} for the bounty</CC_Svc_Bounty_ArrivedLabel>
+  <CC_Svc_Bounty_Arrived>{COUNT} fighters of {PEOPLE} have come onto the colony's land for the bounty on {ABOUT}. They go after them on their own and are paid {PRICE} when it is done. They aren't the colony's to command, and the colony's people don't need to join in.</CC_Svc_Bounty_Arrived>
+  <CC_Svc_Bounty_ArrivedShut>Some of the enemies are walled in where nobody can get to them. The fighters will look for a way in.</CC_Svc_Bounty_ArrivedShut>
+  <CC_Svc_Bounty_NoWayYet>The fighters of {PEOPLE} can't find a way to {ABOUT}. They are waiting near the colony while they look for one.</CC_Svc_Bounty_NoWayYet>
+  <CC_Svc_Bounty_EndLabel_Done>The bounty is done</CC_Svc_Bounty_EndLabel_Done>
+  <CC_Svc_Bounty_EndLabel_Not>The bounty is not done</CC_Svc_Bounty_EndLabel_Not>
+  <CC_Svc_Bounty_End_Done>The fighters of {PEOPLE} have finished off {ABOUT}. {COUNT} came and {FELL} fell. They are going home.</CC_Svc_Bounty_End_Done>
+  <CC_Svc_Bounty_End_GaveUp>The fighters of {PEOPLE} have given up on {ABOUT} after days at it. {COUNT} came and {FELL} fell. They are owed {PAID} for their fallen, not the whole price.</CC_Svc_Bounty_End_GaveUp>
+  <CC_Svc_Bounty_End_Fled>None of the fighters of {PEOPLE} is left standing on the land, and the enemies ({ABOUT}) are still there. {COUNT} came and {FELL} fell. They are owed {PAID} for their fallen, not the whole price.</CC_Svc_Bounty_End_Fled>
+  <CC_Svc_Bounty_End_GaveUpNothing>The fighters of {PEOPLE} have given up on {ABOUT} after days at it. {COUNT} came and none of them fell, so nothing is owed.</CC_Svc_Bounty_End_GaveUpNothing>
+  <CC_Svc_Bounty_End_FledNothing>None of the fighters of {PEOPLE} is left standing on the land, and the enemies ({ABOUT}) are still there. {COUNT} came and none of them fell, so nothing is owed.</CC_Svc_Bounty_End_FledNothing>
+  <CC_Svc_Bounty_End_NoWay>The fighters of {PEOPLE} found no way to {ABOUT} and have gone home. Nothing is owed.</CC_Svc_Bounty_End_NoWay>
+  <CC_Svc_Bounty_End_Gone>The enemies ({ABOUT}) were gone before the fighters of {PEOPLE} came. Nothing is owed.</CC_Svc_Bounty_End_Gone>
+  <CC_Svc_Bounty_End_Betrayed>The colony turned on the fighters of {PEOPLE} it had hired for {ABOUT}. They are fighting their way out, and their people will remember the broken contract.</CC_Svc_Bounty_End_Betrayed>
+  <CC_Svc_Bounty_Spoils>They carry off the remains as their pay.</CC_Svc_Bounty_Spoils>
+  <CC_Svc_Bounty_NoSpoils>Nothing was left to carry off, and they ask for nothing more.</CC_Svc_Bounty_NoSpoils>
+  <CC_Svc_Bounty_PaidCourier>Their courier will come to the gate for {PAID}.</CC_Svc_Bounty_PaidCourier>
+  <CC_Svc_Bounty_PaidNow>{PAID} is taken from the stores.</CC_Svc_Bounty_PaidNow>
+  <CC_Svc_Bounty_Short>The stores couldn't cover the whole price, and {PEOPLE} will remember being paid short.</CC_Svc_Bounty_Short>
+
+  <!-- The offer brought unasked: what an answer does -->
+  <CC_Svc_Impact_Band>Fighters of {PEOPLE} come for {ABOUT} some hours later</CC_Svc_Impact_Band>
+  <CC_Svc_Impact_BandBrief>their fighters come</CC_Svc_Impact_BandBrief>
+  <CC_Svc_Impact_PayLater>{PRICE} when it is done (held from the stores until then)</CC_Svc_Impact_PayLater>
+  <CC_Svc_Impact_Spoils>They carry off the remains when it is done, nothing else</CC_Svc_Impact_Spoils>
+  <CC_Svc_Impact_PayBrief>paid when it is done</CC_Svc_Impact_PayBrief>
+
+  <!-- The button on an enemy -->
+  <CC_Svc_Gizmo_Post>Post a bounty</CC_Svc_Gizmo_Post>
+  <CC_Svc_Gizmo_Post_Desc>Put a price on these enemies and send the word out to peoples who might take the job. Fighters from outside come for them and are paid when they are dead or gone.</CC_Svc_Gizmo_Post_Desc>
+  <CC_Svc_Gizmo_Offers>Bounty offers</CC_Svc_Gizmo_Offers>
+  <CC_Svc_Gizmo_Offers_Desc>A bounty is posted on these enemies. See the offers that have come, take one, or take the bounty back.</CC_Svc_Gizmo_Offers_Desc>
+  <CC_Svc_Gizmo_Hunted>Bounty taken</CC_Svc_Gizmo_Hunted>
+  <CC_Svc_Gizmo_Hunted_Desc>Fighters of {PEOPLE} have taken the bounty on these enemies.</CC_Svc_Gizmo_Hunted_Desc>
+
+  <!-- This week -->
+  <CC_Svc_Week_Offers>{COUNT} offer(s) for the bounty on {ABOUT}</CC_Svc_Week_Offers>
+  <CC_Svc_Week_Choose>Choose</CC_Svc_Week_Choose>
+  <CC_Svc_Week_Posted>A bounty on {ABOUT} is posted</CC_Svc_Week_Posted>
+  <CC_Svc_Week_Hunt>Fighters of {PEOPLE} for the bounty on {ABOUT}</CC_Svc_Week_Hunt>
+  <CC_Svc_Step_Taken>taken</CC_Svc_Step_Taken>
+  <CC_Svc_Step_Road>on the road</CC_Svc_Step_Road>
+  <CC_Svc_Step_Hunting>hunting</CC_Svc_Step_Hunting>
+
+  <!-- The Defenses page -->
+  <CC_Svc_Def_Heading>Enemies on the land</CC_Svc_Def_Heading>
+  <CC_Svc_Def_None>No enemies on the land now.</CC_Svc_Def_None>
+  <CC_Svc_Def_Group>{ABOUT} of {PEOPLE}.</CC_Svc_Def_Group>
+  <CC_Svc_Def_GroupWild>{ABOUT}.</CC_Svc_Def_GroupWild>
+  <CC_Svc_Def_Days>On the land for {DAYS} days.</CC_Svc_Def_Days>
+  <CC_Svc_Def_Shut>Walled in where nobody can get to them.</CC_Svc_Def_Shut>
+  <CC_Svc_Def_Post>Post a bounty</CC_Svc_Def_Post>
+  <CC_Svc_Def_Offers>See offers</CC_Svc_Def_Offers>
+  <CC_Svc_Def_Hunted>Bounty taken</CC_Svc_Def_Hunted>
+
+  <!-- Rimfolk's clock -->
+  <CC_Clock_Pass_RareServices>The colony's hired work</CC_Clock_Pass_RareServices>
+  <CC_Clock_Pass_EnemyStays>Enemies that stay on the land</CC_Clock_Pass_EnemyStays>
+
+</LanguageData>

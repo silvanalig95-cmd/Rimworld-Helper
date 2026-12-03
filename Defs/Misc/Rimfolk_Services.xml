@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The colony's hired work (Services/; docs/bounties.md): the caller at the comms console sending the word of a request
+    (a bounty on enemies on the land). The signal fire by the gate is the pacts' own job (Rimfolk_SignalFire), which sends
+    the word of a request posted by fire too.
+  -->
+  <JobDef>
+    <defName>Rimfolk_ServiceCall</defName>
+    <driverClass>ColonyCouncil.JobDriver_ServiceCall</driverClass>
+    <reportString>sending word of a bounty.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+</Defs>
