@@ -91,6 +91,9 @@ namespace ColonyCouncil
             {
                 Text.Font = GameFont.Small;
                 Text.Anchor = TextAnchor.UpperLeft;
+                // Whose settings these are, in one line at the top: this colony's own, kept in its save, or the starting point
+                // for new games (SettingsInSave.cs).
+                inRect = SettingsInSave.DrawLine(inRect);
                 float leftW = SettingsLayoutMath.LeftWidth(inRect.width);
                 float gap = SettingsLayoutMath.Gap;
 

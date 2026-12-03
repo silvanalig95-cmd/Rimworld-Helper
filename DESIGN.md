@@ -16216,6 +16216,47 @@ they stood at 0.113.0; `SettingsTests` checks each is still saved under its key 
   what it covers (`_TipWhole` keys).
 - **Fealty's switch hangs under the pacts'** ("... and pacts of fealty", "Pacts of their own kind" under Diplomacy).
 
+### The settings kept in each save
+
+The player, 3 December 2026: "are rimfolk settings stored in the save or locally on the laptop? i'd rather have
+everything in the save", and once the proposal was accepted, "so that i can save my current run, and when i launch it on
+my other computer the next time, it uses the same settings right away". Until then the settings lived only in the game's
+Config folder (`Mod_<id>_ColonyCouncilMod.xml`), as every mod's do. Now each game keeps its own copy (`SettingsInSave.cs`,
+the pure parts in `SettingsInSaveMath.cs`), and the settings in force and the settings file stay one and the same:
+
+- **Saving a game** writes the settings in force into it, as `rimfolkSettings` at the head of the Council component
+  (`CouncilGameComponent.ExposeData` calls `SettingsInSave.Expose` first), through `CouncilSettings.ExposeData` itself
+  with `SettingsInSave.InGameSave` set.
+- **Loading a save** reads that copy while the game components load, before the world, the maps and every
+  `FinalizeInit`, so whatever reads a setting then sees the save's. It is read into a fresh `CouncilSettings`, the
+  changes are worked out, and only then set on the settings in force, so a fault (logged once) leaves the settings as
+  they were. Once the load is done (`SettingsInSave.Loaded` from `FinalizeInit` queues it with
+  `LongEventHandler.ExecuteWhenFinished`; writing the file is a Scribe session of its own, never inside the save's), the
+  settings file takes them through `ColonyCouncilMod.WriteSettings`, which also applies again what is set up from the
+  settings at start-up (the events' pools, PokéWorld's sounds, shelves and wild ones, every storyteller's pace), and
+  `SettingsAccess.AfterChange` puts the bottom bar's buttons in their order. No setting waits for a restart.
+- **A new game** starts from the settings in force, which are the file's: the settings last used, changed at the main
+  menu or in the last game loaded.
+- **A save from before** has no copy: the settings in force stay, and go into it at its next save.
+- **Settings changed in a game** are written to the file as always and go into the save at its next save.
+- **What is carried.** The game leaves a value at its default out of a save, so the copy also names every setting it
+  carries (`carried`). Loading, a setting the save named but left out goes back to its default; one it does not name (a
+  setting added to Rimfolk since) keeps the value in force. Every setting is saved under its own field's name
+  (`SettingsTests`), so the copy works from the fields by reflection and a new setting is carried without anyone listing
+  it. The one-time merges for an older settings file (`ordinaryMerged`, `planningMerged`) never run on a save's copy.
+- **What stays on the computer** (`SettingsInSaveMath.Local`, scribed only by `CouncilSettings.ExposeLocal`): the
+  portrait library's folder, the rooms saved to plan in any save (`savedRooms`), the panels' places and options
+  (`hudPanels`) with their layout's version, the windows' places and sizes and the large or standard window choice, the
+  slow-time buttons' place, the large portrait's size, the Almanac's and the panels' text size, the hover card's size,
+  the version whose update letter was last shown (so an older save does not bring it back) and whether the standalone
+  Harvest and Haul's settings file was read.
+- **The settings window** says whose settings these are in one line at its top: with a game loaded, the colony's chip
+  (its icon and name in its colour) and "These settings are this colony's own, kept in its save."; at the main menu, a
+  "New games" pill and "These settings are the starting point for new games; a loaded save uses its own." Its tooltip
+  says what that means and what stays on the computer.
+- An older Rimfolk does not know the copy: a save loaded there uses that computer's settings, and saved there it goes
+  without the copy until the newer Rimfolk saves it again.
+
 ### A colonist's tabs
 
 A colonist's inspect pane has four Rimfolk places, each a page of folding sections built a couple of times a second
@@ -22297,6 +22338,7 @@ on a map, in the world or in a caravan), so such a record is let go when the gam
 | Traits that change | changes made: known pawns only, 8 per person, 200 in all; what each colonist is watched for: deeds counted 240 days (12 per kind), 10 snapshots of a few records, when they were last unsettled; the once-in-a-colony changes (2 keys) |
 | Ailments | by pawn: last ailments 120 days, known pawns only; by hediff: only hediffs colonists still have; illnesses and injuries an ailment may follow: until over or healed, known pawns only; the shared illness budget: one ledger per home (a debt or two, each paid, let go as the game's own comes all the same, or let go within two to five years; the game's last disease and skip; the counts; the last record line), gone with the home or once all of it is older than a debt is kept |
 | Hurts from everyday life | each colonist's last Rimfolk-made hurt, pruned past three days (daily and at saving); each home's last evening drill, a map gone dropped; what the day's work counted and the evening's bouts not saved |
+| Rimfolk's settings | one copy in each save, the settings in force (`SettingsInSave.cs`): the names of the settings it carries and the values not at their default; what belongs to the computer stays in the settings file |
 | Health stories | healers, beds, convalescence, hard times not over yet: known pawns only; losses 30 days; tends 3 days; setbacks and trust lines 20 days; visits 30 days; cases while the patient lives |
 | Calendar | at most 12 days written by the colony and 8 named by the player (traditions and the founding day stay); days about people who are gone let go; days taken off by hand grow only with the player's clicks; who is away and each colonist's hunt: the colony's own only; crops grown: one per crop |
 | Personal stories | stories under way; 200 past; eulogies until given |

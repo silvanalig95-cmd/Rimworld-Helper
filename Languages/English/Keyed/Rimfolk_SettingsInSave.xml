@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Rimfolk's settings kept in each save (SettingsInSave.cs): the line at the top of the settings window and its tooltip. -->
+  <CC_SetUI_InSave_Colony>These settings are this colony's own, kept in its save.</CC_SetUI_InSave_Colony>
+  <CC_SetUI_InSave_NewGames>These settings are the starting point for new games; a loaded save uses its own.</CC_SetUI_InSave_NewGames>
+  <CC_SetUI_InSave_NewGamesPill>New games</CC_SetUI_InSave_NewGamesPill>
+  <CC_SetUI_InSave_Colony_Tip>Rimfolk keeps its settings in each save. A change made here is in force at once, goes into this colony's save the next time the game is saved, and comes with the save to another computer. A new game starts from the settings last used.</CC_SetUI_InSave_Colony_Tip>
+  <CC_SetUI_InSave_NewGames_Tip>A new game starts with these settings. Each save keeps its own settings and puts them in force when it is loaded, and they become the settings here too. A save from before Rimfolk kept them has none, so it takes these the first time it is loaded and keeps them from then on.</CC_SetUI_InSave_NewGames_Tip>
+  <CC_SetUI_InSave_Local_Tip>These stay on this computer and are not kept in a save: the on-screen panels' places and options, the windows' places and sizes, the slow-time buttons' place, the large portrait's size, the text size of the Almanac and of the panels, the hover card's size, the portrait library's folder, the rooms saved to plan in any save, and which update letter was last shown.</CC_SetUI_InSave_Local_Tip>
+
+</LanguageData>

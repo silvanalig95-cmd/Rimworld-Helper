@@ -14,7 +14,7 @@ namespace ColonyCouncil
     /// The bottom bar's buttons the player doesn't use, put away under one More button (three dots, just before the
     /// game's menu). Right-click a button on the bar to put it away; More lists the ones put away (click to open, the
     /// pin to put one back on the bar) and "Arrange the bottom bar", a window with every button. Which are put away is
-    /// a setting (CouncilSettings.barPutAway, by def name), the same in every save. A button put away still answers to
+    /// a setting (CouncilSettings.barPutAway, by def name), kept in each save with the others (SettingsInSave.cs). A button put away still answers to
     /// its key. Needs the deeper game hooks: the buttons are hidden by asking each button whether it shows
     /// (Patch_BarPutAway), so a mod's own switch for its button still works as before.
     /// </summary>

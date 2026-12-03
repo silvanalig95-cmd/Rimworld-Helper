@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 878; modelled: 878; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,128 KB** after two, **4,634 KB** after five.
+Saved collections found: 879; modelled: 879; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,309 KB** after a year, **4,146 KB** after two, **4,651 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -70,6 +70,7 @@ Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,128 KB** aft
 | `Peoples/Events3/RoadGang.cs:road` | the road gang's road, two wide across the map, while its camp stands | fixed | 600 | 600 | 600 | 14.6 |
 | `Social/Groups/GroupTracker.cs:groups` | groups of 3 to 9, the dead and departed dropped daily, ended below two | cap | 6 | 6 | 6 | 14.6 |
 | `Social/Bonds.cs:pairs` | one short line per pair of colonists who met, pairs not both among the colony's people for 60 days dropped daily | pairs | 209 | 209 | 209 | 14.3 |
+| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 454 | 454 | 454 | 14.2 |
 | `CouncilGameComponent.cs:history` | a sample a day, 120 days | window | 60 | 120 | 120 | 14.1 |
 | `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent), WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 13.7 |
 | `Animals/AnimalBook.cs:marks` | a temperament for each named or bonded animal, AnimalNatureMath.MaxMarks at most, let go 120 days after last seen | cap | 30 | 60 | 150 | 13.2 |
@@ -308,6 +309,9 @@ Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,128 KB** aft
 | `Building/BuildAhead.cs:defs` | per step: the blueprints taken out of a room's kept side, one strip at most | fixed | 30 | 30 | 30 | 1.2 |
 | `Building/BuildAhead.cs:stuffs` | with the above: their materials | fixed | 30 | 30 | 30 | 1.2 |
 | `Camps/CampTracker.cs:diary` | the camps' diary, one short line a day, thirty at most (CampTracker.DiaryMax), one per colony | fixed | 30 | 30 | 30 | 1.2 |
+| `CouncilSettings.cs:barPutAway` | the bottom bar's buttons put away, one name each: the settings file, and the save's copy of the settings | fixed | 40 | 40 | 40 | 1.2 |
+| `CouncilSettings.cs:councilPageState` | the council pages' filters and sorts: the settings file, and the save's copy of the settings | fixed | 30 | 30 | 30 | 1.2 |
+| `CouncilSettings.cs:planMaterials` | the room planner's last materials: the settings file, and the save's copy of the settings | fixed | 30 | 30 | 30 | 1.2 |
 | `Gods/OnMap/Between/Between.cs:scenes` | the happenings between the colony's people under way, BetweenState.MaxScenes | cap | 4 | 4 | 4 | 1.2 |
 | `Nature/GroundMap.cs:ash` | GroundMath.MaxCells: per home map, the cells where ash lies thickest until they turn rich (some days after a waking mountain's ash or Odyssey's), empty otherwise | fixed | 40 | 40 | 40 | 1.2 |
 | `Peoples/Events3/PeopleEvents3Book.cs:thefts` | the beasts raiders drove off and the herders' trail, PeopleEvents3Math.MaxThefts kept | cap | 1 | 2 | 4 | 1.2 |
@@ -764,11 +768,8 @@ Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,128 KB** aft
 | `ColonyLife/Readings.cs:lines` | per reading: the year's lines, five at most (counted under readings) | fixed | 5 | 5 | 5 | (in its record) |
 | `ColonyLife/Readings.cs:said` | per reading: who said their aim (counted under readings) | fixed | 8 | 8 | 8 | (in its record) |
 | `ColonyLife/Readings.cs:spoke` | per reading: who has had their turn at the supper (counted under readings) | fixed | 8 | 8 | 8 | (in its record) |
-| `CouncilSettings.cs:barPutAway` | the mod's settings file, not the save: the bottom bar's buttons put away, one name each | settings | 40 | 40 | 40 | (settings file) |
-| `CouncilSettings.cs:councilPageState` | the mod's settings file, not the save | settings | 30 | 30 | 30 | (settings file) |
 | `CouncilSettings.cs:hudPanels` | the mod's settings file, not the save: one per panel | settings | 8 | 8 | 8 | (settings file) |
-| `CouncilSettings.cs:planMaterials` | the mod's settings file, not the save | settings | 30 | 30 | 30 | (settings file) |
-| `CouncilSettings.cs:savedRooms` | the mod's settings file, not the save: rooms the player saved | settings | 10 | 10 | 10 | (settings file) |
+| `CouncilSettings.cs:savedRooms` | the mod's settings file, not the save: rooms the player saved, to plan in any save | settings | 10 | 10 | 10 | (settings file) |
 | `CouncilSettings.cs:windowPlaces` | the mod's settings file, not the save: one line per window of Rimfolk's that was moved or sized (UI/WindowFrame.cs) | settings | 4 | 4 | 4 | (settings file) |
 | `Dealings/DealingBook.cs:letters` | per notable exchanging letters: when each passed, DealingMath.MaxExchanges at most (counted under friends) | fixed | 8 | 8 | 8 | (in its record) |
 | `Defense/DefenseLine.cs:done` | per line: one per step (counted under lines) | defs | 11 | 11 | 11 | (in its record) |

@@ -1010,7 +1010,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref risingStandards, "risingStandards", true);
             Scribe_Values.Look(ref goodGrowsOrdinary, "goodGrowsOrdinary", true);
             Scribe_Values.Look(ref ordinaryMerged, "ordinaryMerged", false);
-            if (Scribe.mode == LoadSaveMode.LoadingVars && !ordinaryMerged)
+            // A save's copy of the settings (SettingsInSave.cs) is never an older settings file: the one-time merges skip it.
+            if (Scribe.mode == LoadSaveMode.LoadingVars && !ordinaryMerged && !SettingsInSave.InGameSave)
             {
                 // The four rules that softened good moods are one now: on if any of them was, off only if all four were off.
                 bool budget = true, comforts = true, fade = true, used = true;
@@ -1264,8 +1265,6 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref barBadgeSize, "barBadgeSize", BarBadgeSize.Normal);
             Scribe_Values.Look(ref barBadgeCorner, "barBadgeCorner", BarBadgeCorner.TopRight);
             Scribe_Values.Look(ref barBadgeMax, "barBadgeMax", 2);
-            Scribe_Values.Look(ref slowButtonsX, "slowButtonsX", -1f);
-            Scribe_Values.Look(ref slowButtonsY, "slowButtonsY", -1f);
             Scribe_Values.Look(ref dreamOmens, "dreamOmens", true);
             Scribe_Values.Look(ref allDreamMessages, "allDreamMessages", false);
             Scribe_Values.Look(ref messageLevel, "messageLevel", MessageLevel.Notable);
@@ -1284,7 +1283,6 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref wishLetters, "wishLetters", true);
             Scribe_Values.Look(ref grantedLetters, "grantedLetters", false);
             Scribe_Values.Look(ref whatsNewLetter, "whatsNewLetter", true);
-            Scribe_Values.Look(ref lastSeenVersion, "lastSeenVersion", "");
             // The old switch is written from the new choice, and an old settings file with it off reads as "off".
             if (Scribe.mode == LoadSaveMode.Saving) speechText = speechShows != SpeechMode.Off;
             Scribe_Values.Look(ref speechText, "speechText", true);
@@ -1418,15 +1416,9 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref materialRunDistance, "materialRunDistance", 30f);
             Scribe_Values.Look(ref haulOnTheWay, "haulOnTheWay", true);
             Scribe_Values.Look(ref haulLog, "haulLog", false);
-            Scribe_Values.Look(ref haulImported, "haulImported", false);
-            Scribe_Collections.Look(ref savedRooms, "savedRooms", LookMode.Deep);
             Scribe_Collections.Look(ref planMaterials, "planMaterials", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit || Scribe.mode == LoadSaveMode.LoadingVars)
-            {
-                savedRooms ??= new System.Collections.Generic.List<CustomRoomData>();
-                savedRooms.RemoveAll(r => r == null);
                 planMaterials ??= new System.Collections.Generic.List<string>();
-            }
             Scribe_Values.Look(ref buttonPosition, "buttonPosition", ButtonPosition.BeforeMenu);
             Scribe_Values.Look(ref roomsButton, "roomsButton", true);
             Scribe_Values.Look(ref planButton, "planButton", true);
@@ -1437,7 +1429,7 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref barPutAway, "barPutAway", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit || Scribe.mode == LoadSaveMode.LoadingVars) barPutAway = BarMoreMath.Clean(barPutAway);
             Scribe_Values.Look(ref planningMerged, "planningMerged", false);
-            if (Scribe.mode == LoadSaveMode.LoadingVars && !planningMerged)
+            if (Scribe.mode == LoadSaveMode.LoadingVars && !planningMerged && !SettingsInSave.InGameSave)
             {
                 // The rooms and planning buttons are one now: on the bar if either was, put away only if both were.
                 barPutAway = BarMoreMath.MergePlanning(barPutAway, roomsButton, planButton, out planButton);
@@ -1445,7 +1437,6 @@ namespace ColonyCouncil
             }
             Scribe_Values.Look(ref lastCouncilPage, "lastCouncilPage", "");
             Scribe_Values.Look(ref lastAlmanacPage, "lastAlmanacPage", "");
-            Scribe_Values.Look(ref almanacTextSize, "almanacTextSize", AlmanacTextSize.Normal);
             Scribe_Values.Look(ref almanacFolded, "almanacFolded", false);
             Scribe_Values.Look(ref moodDetails, "moodDetails", false);
             Scribe_Values.Look(ref councilOpensOn, "councilOpensOn", CouncilOpensOn.LastPage);
@@ -1453,7 +1444,6 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref regionMapRadius, "regionMapRadius", 35);
             Scribe_Values.Look(ref linkPreviews, "linkPreviews", true);
             Scribe_Values.Look(ref linkPreviewDelay, "linkPreviewDelay", 0.35f);
-            Scribe_Values.Look(ref windowSize, "windowSize", WindowSizeChoice.Standard);
             Scribe_Collections.Look(ref councilPageState, "councilPageState", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit || Scribe.mode == LoadSaveMode.LoadingVars)
                 councilPageState ??= new System.Collections.Generic.List<string>();
@@ -1464,7 +1454,6 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref colonistCardBar, "colonistCardBar", true);
             Scribe_Values.Look(ref colonistCardPane, "colonistCardPane", true);
             Scribe_Values.Look(ref inspectPortrait, "inspectPortrait", true);
-            Scribe_Values.Look(ref inspectPortraitSize, "inspectPortraitSize", 192f);
             Scribe_Values.Look(ref portraitHeadgear, "portraitHeadgear", false);
             Scribe_Values.Look(ref portraitClothes, "portraitClothes", true);
             Scribe_Values.Look(ref portraitPoses, "portraitPoses", true);
@@ -1481,25 +1470,18 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref portraitEffects, "portraitEffects", PortraitEffectsMode.Everywhere);
             Scribe_Values.Look(ref portraitFaces, "portraitFaces", true);
             Scribe_Values.Look(ref portraitBackdropAlive, "portraitBackdropAlive", true);
-            Scribe_Values.Look(ref portraitFolder, "portraitFolder", "");
-            if (Scribe.mode == LoadSaveMode.PostLoadInit || Scribe.mode == LoadSaveMode.LoadingVars) portraitFolder ??= "";
             Scribe_Values.Look(ref portraitDelete, "portraitDelete", PortraitDeleteMode.Bin);
-            Scribe_Collections.Look(ref windowPlaces, "windowPlaces", LookMode.Value);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit || Scribe.mode == LoadSaveMode.LoadingVars)
-                windowPlaces ??= new System.Collections.Generic.List<string>();
             Scribe_Values.Look(ref hudShown, "hudShown", true);
             Scribe_Values.Look(ref hudLock, "hudLock", false);
             Scribe_Values.Look(ref hudHideWithTabs, "hudHideWithTabs", false);
             Scribe_Values.Look(ref hudHideOnWorld, "hudHideOnWorld", true);
             Scribe_Values.Look(ref hudTheme, "hudTheme", HudTheme.Dark);
-            Scribe_Values.Look(ref hudFont, "hudFont", HudFont.Normal);
             Scribe_Values.Look(ref hudMoodMargin, "hudMoodMargin", 0.05f);
             Scribe_Values.Look(ref hudFoodWarnDays, "hudFoodWarnDays", 10f);
             Scribe_Values.Look(ref hudFoodBadDays, "hudFoodBadDays", 4f);
             Scribe_Values.Look(ref hudHideGameAlerts, "hudHideGameAlerts", true);
             Scribe_Values.Look(ref hudHideGameResources, "hudHideGameResources", true);
             Scribe_Values.Look(ref hudClassic, "hudClassic", false);
-            Scribe_Values.Look(ref hudVersion, "hudVersion", 0);
             Scribe_Values.Look(ref hoverCard, "hoverCard", true);
             Scribe_Values.Look(ref hoverDelay, "hoverDelay", 0.4f);
             Scribe_Values.Look(ref hoverModifier, "hoverModifier", HudModifier.None);
@@ -1509,14 +1491,44 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref hoverConcerns, "hoverConcerns", true);
             Scribe_Values.Look(ref hoverDoing, "hoverDoing", true);
             Scribe_Values.Look(ref hoverLines, "hoverLines", 3);
-            Scribe_Values.Look(ref hoverScale, "hoverScale", 1f);
             Scribe_Values.Look(ref hoverOpacity, "hoverOpacity", 0.9f);
             Scribe_Values.Look(ref hoverHideGameTip, "hoverHideGameTip", true);
+            // What belongs to this computer rather than the colony is kept in the settings file only, never in a game's save.
+            if (!SettingsInSave.InGameSave) ExposeLocal();
+        }
+
+        /// <summary>
+        /// The settings that belong to this computer rather than the colony (SettingsInSaveMath.Local, with why), written to
+        /// and read from the settings file only; a game's save carries every other setting (SettingsInSave.cs). They are the
+        /// portrait library's folder, the rooms saved to plan in any save, the panels' places and options with their layout's
+        /// version, the windows' places and sizes, the slow-time buttons' place, the large portrait's size, the windows' size
+        /// choice, the text size of the Almanac and of the panels, the hover card's size, the update last seen here, and
+        /// whether the standalone Harvest and Haul's file was read.
+        /// </summary>
+        private void ExposeLocal()
+        {
+            Scribe_Values.Look(ref portraitFolder, "portraitFolder", "");
+            Scribe_Collections.Look(ref savedRooms, "savedRooms", LookMode.Deep);
             Scribe_Collections.Look(ref hudPanels, "hudPanels", LookMode.Deep);
+            Scribe_Values.Look(ref hudVersion, "hudVersion", 0);
+            Scribe_Collections.Look(ref windowPlaces, "windowPlaces", LookMode.Value);
+            Scribe_Values.Look(ref slowButtonsX, "slowButtonsX", -1f);
+            Scribe_Values.Look(ref slowButtonsY, "slowButtonsY", -1f);
+            Scribe_Values.Look(ref inspectPortraitSize, "inspectPortraitSize", 192f);
+            Scribe_Values.Look(ref windowSize, "windowSize", WindowSizeChoice.Standard);
+            Scribe_Values.Look(ref almanacTextSize, "almanacTextSize", AlmanacTextSize.Normal);
+            Scribe_Values.Look(ref hudFont, "hudFont", HudFont.Normal);
+            Scribe_Values.Look(ref hoverScale, "hoverScale", 1f);
+            Scribe_Values.Look(ref lastSeenVersion, "lastSeenVersion", "");
+            Scribe_Values.Look(ref haulImported, "haulImported", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit || Scribe.mode == LoadSaveMode.LoadingVars)
             {
+                portraitFolder ??= "";
+                savedRooms ??= new System.Collections.Generic.List<CustomRoomData>();
+                savedRooms.RemoveAll(r => r == null);
                 hudPanels ??= new System.Collections.Generic.List<HudPanelState>();
                 hudPanels.RemoveAll(p => p == null || p.id.NullOrEmpty());
+                windowPlaces ??= new System.Collections.Generic.List<string>();
             }
         }
 
