@@ -968,7 +968,8 @@ namespace ColonyCouncil
             }
         }
 
-        private static string TrendLine(TrendKind t, float by)
+        /// <summary>What the land's record shows since the colony came, in words ("The winters are milder than when the colony came, by about 2 °C.").</summary>
+        public static string TrendLine(TrendKind t, float by)
         {
             switch (t)
             {
@@ -993,20 +994,37 @@ namespace ColonyCouncil
             var lines = new List<string>();
             var st = book.clim;
             if (!Works(map)) return lines;
-            Today(map, out int year, out int q, out int hour);
-            var c = Character(map, st, year, q);
-            if (st.said != null && st.saidKey == year * 4 + q && st.saidBy != null)
-            {
-                bool x = st.said.EndsWith("X");
-                if (Enum.TryParse(x ? st.said.Substring(0, st.said.Length - 1) : st.said, out SeasonKind kind))
-                    lines.Add("CC_Clim_OverviewSaid".Translate(st.saidBy.LabelShort, Phrase(kind, x, c.role, SeasonLabel(map, c))).Resolve());
-            }
-            var rare = RareNowKind(st, c, year, q, hour);
-            if (rare != RareKind.None && (st.Done("r" + (year * 4 + q)) || st.devRare != RareKind.None))
-                lines.Add("CC_Clim_OverviewRare".Translate(("CC_Clim_RareLabel_" + rare).Translate()).Resolve().CapitalizeFirst());
+            string said = SaidLine(map, book), rare = RareLine(map, book);
+            if (said != null) lines.Add(said);
+            if (rare != null) lines.Add(rare);
             var trend = ClimateMath.Trends(Years(st)).FirstOrDefault();
             if (trend.by > 0f) lines.Add(TrendLine(trend.kind, trend.by));
             return lines;
+        }
+
+        /// <summary>What the best reader of weather said of the season now when it began ("Hector expected a wet summer when it began."), or null.</summary>
+        public static string SaidLine(Map map, WeatherBook book)
+        {
+            var st = book?.clim;
+            if (st == null || !Works(map)) return null;
+            Today(map, out int year, out int q, out _);
+            if (st.said == null || st.saidKey != year * 4 + q || st.saidBy == null) return null;
+            var c = Character(map, st, year, q);
+            bool x = st.said.EndsWith("X");
+            if (!Enum.TryParse(x ? st.said.Substring(0, st.said.Length - 1) : st.said, out SeasonKind kind)) return null;
+            return "CC_Clim_OverviewSaid".Translate(st.saidBy.LabelShort, Phrase(kind, x, c.role, SeasonLabel(map, c))).Resolve();
+        }
+
+        /// <summary>Weather out of the ordinary for this land going on now, once it has been told ("Out of the ordinary for this land now: ..."), or null.</summary>
+        public static string RareLine(Map map, WeatherBook book)
+        {
+            var st = book?.clim;
+            if (st == null || !Works(map)) return null;
+            Today(map, out int year, out int q, out int hour);
+            var c = Character(map, st, year, q);
+            var rare = RareNowKind(st, c, year, q, hour);
+            if (rare == RareKind.None || !(st.Done("r" + (year * 4 + q)) || st.devRare != RareKind.None)) return null;
+            return "CC_Clim_OverviewRare".Translate(("CC_Clim_RareLabel_" + rare).Translate()).Resolve().CapitalizeFirst();
         }
 
         // ---------------- Words ----------------

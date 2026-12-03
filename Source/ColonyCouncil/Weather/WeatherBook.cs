@@ -15,7 +15,9 @@ namespace ColonyCouncil
     /// first snow against last year's; the recent weather Rimfolk's events ask for ("rain:5/7"), so an event never
     /// speaks of rain that didn't fall; last winter as the advisor reads it (how long the cold lasted, the coldest night,
     /// how long the snow lay: LastWinter); and the disasters, each with its work party after (Weather/AfterStorm.cs) and
-    /// counted for the annals. A month of days and three years of seasons are kept, as short lines.
+    /// counted for the annals. A month of days and three years of seasons are kept, as short lines. All of it shows on the
+    /// weather page (UI/WeatherPage.cs: Colony, Weather), with the days the longest spells were set and the work parties
+    /// after each disaster, kept for it since 3 December 2026.
     /// </summary>
     public class WeatherBook : MapComponent
     {
@@ -31,6 +33,11 @@ namespace ColonyCouncil
         /// </summary>
         private string stormsOn = "", disasters = "";
         internal string afterWaiting = "";
+        /// <summary>
+        /// The work parties after a disaster that did their work, counted by year and kind as the disasters are, and the last
+        /// one of each kind with its day and who led it ("kind@day@name;..."): kept since the weather page (3 December 2026).
+        /// </summary>
+        private string parties = "", lastParties = "";
         /// <summary>Kept before the disasters were: Seasonal Weather's earthquake and a tornado going on, and the year's quakes (read from an older save only).</summary>
         private bool quakeOn, tornadoOn;
         private int quakeYear = -1, quakeCount;
@@ -244,8 +251,28 @@ namespace ColonyCouncil
             set => stormsOn = value == null ? "" : string.Join(",", AfterStormMath.Kinds.Where(value.Contains));
         }
 
-        /// <summary>One more of a kind this year, for the annals.</summary>
-        internal void CountDisaster(int year, string kind) => disasters = AfterStormMath.Count(disasters, year, kind);
+        /// <summary>One more of a kind this year, for the annals and the weather page.</summary>
+        internal void CountDisaster(int year, string kind) => disasters = AfterStormMath.Count(disasters, year, kind, AfterStormMath.KeptYears);
+
+        /// <summary>A work party after a disaster did its work (AfterStorm.Over): counted for its year, and kept as the last of its kind.</summary>
+        internal void PartyDone(string kind, string leader)
+        {
+            int year = GenLocalDate.Year(map), doy = GenLocalDate.DayOfYear(map);
+            parties = AfterStormMath.Count(parties, year, kind, AfterStormMath.KeptYears);
+            lastParties = AfterStormMath.Last(lastParties, kind, year * WeatherMath.YearDays + doy, leader);
+        }
+
+        /// <summary>What the weather page reads besides the days, seasons and records (UI/WeatherPage.cs).</summary>
+        internal string DisastersKept => disasters ?? "";
+
+        internal string PartiesKept => parties ?? "";
+
+        internal string LastPartiesKept => lastParties ?? "";
+
+        /// <summary>The year of the last first snow the record saw, and its day of the year (-1 when it wasn't watched long enough before).</summary>
+        internal int FirstSnowYear => firstSnowYear;
+
+        internal int FirstSnowDoy => firstSnowDoy;
 
         // ---------------- Last winter (the advisor remembers it) ----------------
 
@@ -527,6 +554,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref stormsOn, "stormsOn", "");
             Scribe_Values.Look(ref afterWaiting, "afterWaiting", "");
             Scribe_Values.Look(ref disasters, "disasters", "");
+            Scribe_Values.Look(ref parties, "parties", "");
+            Scribe_Values.Look(ref lastParties, "lastParties", "");
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
                 // An older save's earthquake and tornado going on, and its year's quakes, carried over once.
@@ -549,6 +578,8 @@ namespace ColonyCouncil
                 stormsOn ??= "";
                 afterWaiting ??= "";
                 disasters ??= "";
+                parties ??= "";
+                lastParties ??= "";
                 if (quakeOn || tornadoOn)
                 {
                     var on = StormsOn;

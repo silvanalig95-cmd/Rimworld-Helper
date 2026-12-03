@@ -256,6 +256,8 @@ namespace ColonyCouncil
             if (lead == null) return;
             string key = kind == AfterStormMath.Quake ? "CC_Weather_QuakeChronicle" : "CC_After_Chronicle_" + kind;
             CouncilGameComponent.Instance?.AddChronicle(new ChronicleEntry(ChronicleKind.Note, key.Translate(lead.Named("PAWN")).Resolve(), lead));
+            // The weather page's disasters: what the colony did after each, and who led it last.
+            if (p.map != null) WeatherBook.Of(p.map)?.PartyDone(kind, lead.LabelShort);
         }
 
         /// <summary>Dev: the party after one of them, now, as if it had just ended.</summary>

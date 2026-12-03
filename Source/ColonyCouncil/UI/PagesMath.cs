@@ -56,7 +56,8 @@ namespace ColonyCouncil
         public static readonly Page[] All =
         {
             // The council window: This week; People (table, moods, bonds, ideoligions, renown); Council (offices and
-            // decrees, ambition, ways, wishes, dilemmas); Colony (overview, calendar, chronicle).
+            // decrees, ambition, ways, wishes, dilemmas); Colony (overview, calendar, chronicle, the weather the colony
+            // has recorded: UI/WeatherPage.cs, a mode of the Colony view by docs/design/interface.md's rule, step 4).
             new Page("Week", RimfolkWindow.Council, "Week"),
             new Page("Table", RimfolkWindow.Council, "People"),
             new Page("Moods", RimfolkWindow.Council, "People"),
@@ -71,6 +72,7 @@ namespace ColonyCouncil
             new Page("Overview", RimfolkWindow.Council, "Colony"),
             new Page("Calendar", RimfolkWindow.Council, "Colony"),
             new Page("Chronicle", RimfolkWindow.Council, "Colony"),
+            new Page("Weather", RimfolkWindow.Council, "Colony"),
             // The region window in five views (UI 2): the map with its lenses, the peoples, who is here and who is away,
             // the colony's book of the gods, the history. Each view is one page; its own modes and lenses are parts of its address ("Map/Trade/List",
             // "Peoples/Faces": Modes and Lenses below).
@@ -157,6 +159,7 @@ namespace ColonyCouncil
             ["Overview"] = "Council_Alm_Basics_ReadingTheCouncil",
             ["Calendar"] = "Council_Alm_C_Calendar",
             ["Chronicle"] = "Council_Alm_C_Names",
+            ["Weather"] = "Council_Alm_C_Weather",
             ["Map"] = "Council_Alm_C_Region",
             ["Peoples"] = "Council_Alm_C_Diplomacy",
             ["HereAndAway"] = "Council_Alm_C_Neighbours",

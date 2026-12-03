@@ -41,6 +41,8 @@ namespace ColonyCouncil
             /// <summary>Each graph's colour: where its last week is heading.</summary>
             public Color moodColor, trustColor, wealthColor, peopleColor;
             public List<string> needs, coming, character, lately, weather, land;
+            /// <summary>The home on screen keeps a weather record: its card shows (and leads to the weather page) even before it has lines.</summary>
+            public bool hasWeather;
         }
 
         private static Model model;
@@ -78,7 +80,8 @@ namespace ColonyCouncil
                 float colY = y;
                 float left = Column(0f, colY, gw, m.needs, "CC_Overview_Needs".Translate(), "Priorities", Icons.Priorities, UiKit.Faint);
                 left = Column(0f, left + 8f, gw, m.coming, "CC_Overview_Coming".Translate(), "Map/Threats/List", Icons.World, m.coming.Count > 0 ? Threat : UiKit.Faint);
-                if (m.weather.Count > 0) left = Column(0f, left + 8f, gw, m.weather, "CC_Overview_Weather".Translate(), "Chronicle", Icons.World, UiKit.Faint);
+                // The weather's lines open the weather page (Colony, Weather: UI/WeatherPage.cs), where all of the record is.
+                if (m.weather.Count > 0 || m.hasWeather) left = Column(0f, left + 8f, gw, m.weather, "CC_Overview_Weather".Translate(), "Weather", WeatherPage.Icon ?? Icons.World, UiKit.Faint);
                 // The herd's leader, the beast the colony watches, the neighbours settled for good (Animals/HerdStory.cs, ResidentBeast.cs, Camps/Holding.cs).
                 if (m.land.Count > 0) left = Column(0f, left + 8f, gw, m.land, "CC_Overview_Land".Translate(), "HereAndAway", Icons.Visitor, UiKit.Faint);
                 float right = Column(gw + 12f, colY, gw, m.character, "CC_Overview_KnownAs".Translate(), "Ways", Icons.Ways, UiKit.Faint);
@@ -118,6 +121,7 @@ namespace ColonyCouncil
             m.character = Character(comp, map);
             m.lately = Lately(comp);
             m.weather = WeatherBook.Of(map)?.OverviewLines() ?? new List<string>();
+            m.hasWeather = map != null && map.IsPlayerHome && WeatherBook.HasWeather(map);
             m.land = Land(comp, map);
             return m;
         }

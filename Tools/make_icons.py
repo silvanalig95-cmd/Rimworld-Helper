@@ -871,6 +871,21 @@ def g_temperature():
     return m
 
 
+def g_weather():
+    """The weather page (Colony, Weather): a cloud with three streaks of rain under it."""
+    m = new()
+    circle(m, 90, 108, 50)
+    circle(m, 149, 83, 57)
+    circle(m, 192, 120, 42)
+    circle(m, 46, 132, 32)
+    rect(m, 26, 100, 236, 164, r=32)
+    for x in (86, 138, 190):
+        line(m, [(x, 188), (x - 17, 228)], 18)
+        circle(m, x, 188, 9)
+        circle(m, x - 17, 228, 9)
+    return m
+
+
 def g_research():
     """Research: a flask with liquid in it."""
     m = new()
@@ -1126,7 +1141,7 @@ GLYPHS = [
     # the colonist bar's badges (Source/ColonyCouncil/ColonistBar/BarBadges.cs)
     ("Strain", g_strain), ("Leaving", g_leaving), ("BarDot", g_bar_dot), ("BarRing", g_bar_ring),
     # on-screen panels
-    ("Panels", g_panels), ("Power", g_power), ("Temperature", g_temperature), ("Research", g_research),
+    ("Panels", g_panels), ("Power", g_power), ("Temperature", g_temperature), ("Research", g_research), ("Weather", g_weather),
     ("Trend", g_trend), ("Vitals", g_vitals), ("Stock", g_stock), ("DayOff", g_day_off), ("KitGap", g_kit_gap),
     # a colonist's card (Source/ColonyCouncil/UI/ColonistCard/)
     ("ColonistCard", g_colonist_card),

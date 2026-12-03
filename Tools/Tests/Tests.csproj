@@ -482,5 +482,6 @@
     <Compile Include="../../Source/ColonyCouncil/UI/NpcDoingMath.cs" Link="NpcDoingMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Dilemmas/ReviewOpenEndsMath.cs" Link="ReviewOpenEndsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Camps/NpcRhythmMath.cs" Link="NpcRhythmMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Weather/WeatherPageMath.cs" Link="WeatherPageMath.cs" />
   </ItemGroup>
 </Project>
