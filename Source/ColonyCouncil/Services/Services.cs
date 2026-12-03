@@ -55,6 +55,8 @@ namespace ColonyCouncil
                     return Couriers.Amount(count, goods, def);
                 case ServicePay.Spoils:
                     return W("CC_Svc_Coin_Spoils");
+                case ServicePay.Share:
+                    return Hands.W("CC_Work_Price_Share");
                 default:
                     return W("CC_Svc_Coin_Silver", silver.Named("COUNT"));
             }
@@ -116,10 +118,12 @@ namespace ColonyCouncil
         public static string PostWhyNot(Map home, int silver, HiredWork kind = HiredWork.Bounty)
         {
             if (Book == null || home == null) return W("CC_Svc_Why_NoHome");
+            bool hands = HandsMath.IsHands(kind);
             if (Book.requests.Count(r => r != null && r.Live && r.home == home && r.kind == kind) >= ServiceMath.MaxOpen)
-                return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneOpen") : Hired.W("CC_Hire_Why_OneOpen_" + kind);
-            int most = kind == HiredWork.Guards ? ServiceMath.MaxGuardContracts : kind == HiredWork.Escort ? ServiceMath.MaxEscortContracts : 1;
-            if (LiveAt(home, kind).Count() >= most) return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneLive") : Hired.W("CC_Hire_Why_OneLive_" + kind);
+                return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneOpen") : hands ? Hands.W("CC_Work_Why_OneOpen", Hands.KindWord(kind).Named("KIND")) : Hired.W("CC_Hire_Why_OneOpen_" + kind);
+            int most = kind == HiredWork.Guards ? ServiceMath.MaxGuardContracts : kind == HiredWork.Escort ? ServiceMath.MaxEscortContracts : hands ? ServiceMath.MaxHandsContracts : 1;
+            if (LiveAt(home, kind).Count() >= most)
+                return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneLive") : hands ? Hands.W("CC_Work_Why_OneLive", Hands.KindWord(kind).Named("KIND")) : Hired.W("CC_Hire_Why_OneLive_" + kind);
             int free = PlayCarry.Have(home, "silver", ThingDefOf.Silver);
             if (free < silver) return W("CC_Svc_Why_Silver", silver.Named("COUNT"), free.Named("FREE"));
             return null;
@@ -178,8 +182,8 @@ namespace ColonyCouncil
             return true;
         }
 
-        /// <summary>A word's key by the kind of work: the bounty's own (CC_Svc_*), or the guards' and escorts' (CC_Hire_*).</summary>
-        public static string Key(HiredWork kind, string rest) => (kind == HiredWork.Bounty ? "CC_Svc_" : "CC_Hire_") + rest;
+        /// <summary>A word's key by the kind of work: the bounty's own (CC_Svc_*), the guards' and escorts' (CC_Hire_*), or work and skills' (CC_Work_*).</summary>
+        public static string Key(HiredWork kind, string rest) => (kind == HiredWork.Bounty ? "CC_Svc_" : HandsMath.IsHands(kind) ? "CC_Work_" : "CC_Hire_") + rest;
 
         /// <summary>The request a caller is sending (for the console's job), or null.</summary>
         public static ServiceRequest SendingBy(Pawn by) => by == null ? null : Book?.requests.FirstOrDefault(r => r != null && r.stage == RequestStage.Sending && r.sender == by);
@@ -208,6 +212,7 @@ namespace ColonyCouncil
             try
             {
                 if (r.kind == HiredWork.Bounty) Bounties.Offers(r);
+                else if (HandsMath.IsHands(r.kind)) Hands.Offers(r);
                 else Hired.Offers(r);
             }
             catch (Exception e)
@@ -231,11 +236,15 @@ namespace ColonyCouncil
                 o.heard = true;
                 Inbox.Dirty();
                 if (o.people == null || o.people.defeated || o.people.HostileTo(Faction.OfPlayer)) continue;
-                string ways = r.kind == HiredWork.Bounty ? OfferWays(o) : Hired.OfferWays(r, o);
-                string price = r.kind == HiredWork.Bounty ? Coin(ServicePay.Silver, o.silver, null, 0) : Hired.Price(r.kind, r.payWhen, ServicePay.Silver, o.silver, null, 0);
+                bool hands = HandsMath.IsHands(r.kind);
+                string ways = r.kind == HiredWork.Bounty || hands ? OfferWays(o) : Hired.OfferWays(r, o);
+                string price = r.kind == HiredWork.Bounty ? Coin(ServicePay.Silver, o.silver, null, 0)
+                    : hands ? Hands.Price(r.kind, ServicePay.Silver, o.silver, null, 0, o.rate, o.fee, r.work)
+                    : Hired.Price(r.kind, r.payWhen, ServicePay.Silver, o.silver, null, 0);
+                string who = hands ? Hands.Who(r.kind, Peoples.AgeOf(o.people), Mathf.Max(1, o.fighters)) : "";
                 // apart: their answer comes back by the colony's means (their call, their rider at the gate seen off at once).
                 Tell.Message(NewsKind.World, Importance.Important, r.home, W(Key(r.kind, "OfferCame"), People(o.people).Named("PEOPLE"), r.about.Named("ABOUT"),
-                    price.Named("PRICE"), ways.Named("WAYS"), o.fighters.Named("COUNT")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
+                    price.Named("PRICE"), ways.Named("WAYS"), o.fighters.Named("COUNT"), who.Named("WHO")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
             }
         }
 
@@ -245,15 +254,17 @@ namespace ColonyCouncil
             var parts = new List<string>();
             if (!o.goods.NullOrEmpty() && o.count > 0) parts.Add(Coin(ServicePay.Goods, 0, o.goods, o.count));
             if (o.spoils) parts.Add(Coin(ServicePay.Spoils, 0, null, 0));
+            if (o.share) parts.Add(Coin(ServicePay.Share, 0, null, 0));
             return parts.Count == 0 ? "" : W("CC_Svc_OrInstead", string.Join(W("CC_Svc_Or"), parts).Named("WAYS"));
         }
 
-        /// <summary>The ways an offer may be paid: silver always, goods and the spoils where they would take them.</summary>
+        /// <summary>The ways an offer may be paid: silver always, goods, the spoils and a share of the harvest where they would take them.</summary>
         public static IEnumerable<ServicePay> Ways(ServiceOffer o)
         {
             yield return ServicePay.Silver;
             if (!o.goods.NullOrEmpty() && o.count > 0) yield return ServicePay.Goods;
             if (o.spoils) yield return ServicePay.Spoils;
+            if (o.share) yield return ServicePay.Share;
         }
 
         /// <summary>Why the colony can't take this offer in this coin now, or null.</summary>
@@ -265,11 +276,13 @@ namespace ColonyCouncil
             if (r.kind == HiredWork.Bounty && Bounties.Alive(r.targets, r.home).Count == 0) return W("CC_Svc_Why_EnemiesGone");
             if (r.kind != HiredWork.Bounty)
             {
-                string why = Hired.AcceptWhyNot(r, o);
+                string why = HandsMath.IsHands(r.kind) ? Hands.AcceptWhyNot(r, o) : Hired.AcceptWhyNot(r, o);
                 if (why != null) return why;
             }
             switch (pay)
             {
+                case ServicePay.Share:
+                    return o.share ? null : W("CC_Svc_Why_NoSpoils");
                 case ServicePay.Goods:
                     var def = PlayCarry.DefOf(o.goods, null);
                     int have = PlayCarry.Have(r.home, o.goods, def);
@@ -302,16 +315,21 @@ namespace ColonyCouncil
             // Someone of theirs at the gate already (an offer unasked): their band is nearer.
             if (r.unasked) hours = Mathf.Min(hours, 8f);
             c.due = now + Mathf.RoundToInt(hours * GenDate.TicksPerHour);
-            // Guards and escorts: how many, how long, how they live, when they are paid (Services/Hired.cs).
-            if (r.kind != HiredWork.Bounty) Hired.Terms(c, r, o);
+            // Guards and escorts: how many, how long, how they live, when they are paid (Services/Hired.cs); work and skills theirs (Services/Hands.cs).
+            bool hands = HandsMath.IsHands(r.kind);
+            if (hands) Hands.Terms(c, r, o);
+            else if (r.kind != HiredWork.Bounty) Hired.Terms(c, r, o);
             b.contracts.Add(c);
             r.contract = c.id;
             Close(r, RequestStage.Taken, null);
             Inbox.Dirty();
-            string price = r.kind == HiredWork.Bounty ? Coin(pay, o.silver, o.goods, o.count) : Hired.Price(r.kind, c.when, pay, o.silver, o.goods, o.count);
+            string price = r.kind == HiredWork.Bounty ? Coin(pay, o.silver, o.goods, o.count)
+                : hands ? Hands.Price(r.kind, pay, o.silver, o.goods, o.count, o.rate, o.fee, c.work)
+                : Hired.Price(r.kind, c.when, pay, o.silver, o.goods, o.count);
+            string who = hands ? Hands.Who(r.kind, Peoples.AgeOf(o.people), c.fighters) : "";
             // apart: the colony's answer goes back by its means; their band walks in later, on the map.
             Tell.Message(NewsKind.World, Importance.Important, r.home, W(Key(r.kind, "Taken"), People(o.people).Named("PEOPLE"), r.about.Named("ABOUT"),
-                price.Named("PRICE"), c.fighters.Named("COUNT")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
+                price.Named("PRICE"), c.fighters.Named("COUNT"), who.Named("WHO")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
             return c;
         }
 
@@ -379,6 +397,8 @@ namespace ColonyCouncil
                     if (c.kind == HiredWork.Bounty) Bounties.Arrive(c);
                     else if (c.kind == HiredWork.Guards) Guards.Arrive(c);
                     else if (c.kind == HiredWork.Escort) Escorts.Arrive(c);
+                    else if (c.kind == HiredWork.Haulers) Haulers.Arrive(c);
+                    else if (HandsMath.Stays(c.kind)) Hands.Arrive(c);
                 }
                 catch (Exception e)
                 {
@@ -437,6 +457,12 @@ namespace ColonyCouncil
             foreach (var c in b.contracts)
             {
                 if (c == null || !c.Live || c.home != map) continue;
+                if (c.kind == HiredWork.Haulers)
+                {
+                    // Carriers: the load (or the silver to buy with) until they take it, a gift's fee until paid (Services/Haulers.cs).
+                    foreach (var h in Haulers.Held(c)) yield return h;
+                    continue;
+                }
                 if (c.kind != HiredWork.Bounty)
                 {
                     // Guards and escorts: the wages earned and not yet settled (Services/Hired.cs).

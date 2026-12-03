@@ -199,9 +199,9 @@ namespace ColonyCouncil
         /// One of them may ask to stay: after long service, in good spirits, with a circumstance worth a story, never asked before
         /// on this contract, and none at the colony for a long while. The weekly roll is <see cref="JoinRoll"/>.
         /// </summary>
-        public static bool MayAskToStay(float daysServed, float morale, bool circumstance, bool askedBefore, int colonyLast, int now)
+        public static bool MayAskToStay(float daysServed, float morale, bool circumstance, bool askedBefore, int colonyLast, int now, float afterDays = ServiceMath.JoinAfterDays)
         {
-            if (askedBefore || !circumstance || float.IsNaN(daysServed) || daysServed < ServiceMath.JoinAfterDays || float.IsNaN(morale) || morale < ServiceMath.JoinMorale) return false;
+            if (askedBefore || !circumstance || float.IsNaN(daysServed) || daysServed < afterDays || float.IsNaN(morale) || morale < ServiceMath.JoinMorale) return false;
             return colonyLast < 0 || now - colonyLast >= (int)(ServiceMath.JoinGapDays * ServiceMath.DayTicks);
         }
 

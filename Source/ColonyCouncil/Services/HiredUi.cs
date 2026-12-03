@@ -26,7 +26,8 @@ namespace ColonyCouncil
 
         public static Texture2D BountyIcon => Icons.Raid;
 
-        public static Texture2D KindIcon(HiredWork k) => k == HiredWork.Guards ? GuardsIcon : k == HiredWork.Escort ? EscortIcon : BountyIcon;
+        public static Texture2D KindIcon(HiredWork k) =>
+            k == HiredWork.Guards ? GuardsIcon : k == HiredWork.Escort ? EscortIcon : HandsMath.IsHands(k) ? HandsUi.KindIcon(k) ?? BoardIcon : BountyIcon;
 
         // ================= Money and goods =================
 
@@ -54,6 +55,7 @@ namespace ColonyCouncil
         public static float Coin(float x, float y, ServicePay pay, int silver, string goods, int count, string per = null, string tip = null, float maxWidth = 260f)
         {
             ThingDef def = pay == ServicePay.Goods ? PlayCarry.DefOf(goods, null) : pay == ServicePay.Silver ? ThingDefOf.Silver : null;
+            if (pay == ServicePay.Share) return Chip(x, y, HandsUi.HarvestIcon, Color.white, Hands.W("CC_Work_Price_Share"), per, tip, maxWidth);
             string amount = pay == ServicePay.Spoils ? Services.W("CC_Svc_Coin_Spoils") : pay == ServicePay.Goods ? count + " " + (def?.label ?? goods ?? "?") : silver.ToString();
             return Chip(x, y, pay == ServicePay.Spoils ? BountyIcon : IconOf(def), pay == ServicePay.Spoils ? UiKit.Faint : Color.white, amount, per, tip, maxWidth);
         }

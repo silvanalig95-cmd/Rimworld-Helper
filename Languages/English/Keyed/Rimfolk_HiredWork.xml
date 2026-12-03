@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Hired work and skills on the colony's request board (Source/ColonyCouncil/Services/Hands*.cs, Haulers.cs;
+       docs/hired-work.md, "Work and skills"): a building crew, harvest hands, carriers to a town, a travelling doctor, a
+       master who teaches and a tamer. The guards' and escorts' words are in Rimfolk_Hired.xml, the bounty's in
+       Rimfolk_Services.xml. -->
+
+  <!-- The board -->
+  <CC_Work_Board_Title>Work and skills</CC_Work_Board_Title>
+  <CC_Work_Ask_Builders>A building crew</CC_Work_Ask_Builders>
+  <CC_Work_Ask_Builders_Line>Builders come and build your blueprints from your own materials, paid for the work they do.</CC_Work_Ask_Builders_Line>
+  <CC_Work_Ask_Builders_Act>Hire builders</CC_Work_Ask_Builders_Act>
+  <CC_Work_Ask_Harvest>Harvest hands</CC_Work_Ask_Harvest>
+  <CC_Work_Ask_Harvest_Line>Hands bring your ripe crops in and carry them to your stores, by the day or for a share of what they reap.</CC_Work_Ask_Harvest_Line>
+  <CC_Work_Ask_Harvest_Act>Hire harvest hands</CC_Work_Ask_Harvest_Act>
+  <CC_Work_Ask_Haulers>Carriers to a town</CC_Work_Ask_Haulers>
+  <CC_Work_Ask_Haulers_Line>Carriers take a load of your goods to a town to sell or give, or buy goods there and bring them back. No caravan of yours goes.</CC_Work_Ask_Haulers_Line>
+  <CC_Work_Ask_Haulers_Act>Hire carriers</CC_Work_Ask_Haulers_Act>
+  <CC_Work_Ask_Doctor>A travelling doctor</CC_Work_Ask_Doctor>
+  <CC_Work_Ask_Doctor_Line>A doctor stays some days, tends your sick and wounded, and does the operations you ask for.</CC_Work_Ask_Doctor_Line>
+  <CC_Work_Ask_Doctor_Act>Hire a doctor</CC_Work_Ask_Doctor_Act>
+  <CC_Work_Ask_Teacher>A master who teaches</CC_Work_Ask_Teacher>
+  <CC_Work_Ask_Teacher_Line>A master of one skill stays some days and teaches it to the colonists you send to sit with them.</CC_Work_Ask_Teacher_Line>
+  <CC_Work_Ask_Teacher_Act>Hire a master</CC_Work_Ask_Teacher_Act>
+  <CC_Work_Ask_Tamer>A tamer and trainer</CC_Work_Ask_Tamer>
+  <CC_Work_Ask_Tamer_Line>A tamer tames the wild animals you name for the colony and trains your own, paid for each animal.</CC_Work_Ask_Tamer_Line>
+  <CC_Work_Ask_Tamer_Act>Hire a tamer</CC_Work_Ask_Tamer_Act>
+
+  <!-- Who they send, by the answering people's age -->
+  <CC_Work_Who_Builders_tribal>{COUNT} builders</CC_Work_Who_Builders_tribal>
+  <CC_Work_Who_Builders_medieval>{COUNT} masons</CC_Work_Who_Builders_medieval>
+  <CC_Work_Who_Builders_industrial>{COUNT} construction workers</CC_Work_Who_Builders_industrial>
+  <CC_Work_Who_Builders_spacer>{COUNT} construction technicians</CC_Work_Who_Builders_spacer>
+  <CC_Work_Who_Harvest_tribal>{COUNT} harvest hands</CC_Work_Who_Harvest_tribal>
+  <CC_Work_Who_Harvest_medieval>{COUNT} farmhands</CC_Work_Who_Harvest_medieval>
+  <CC_Work_Who_Harvest_industrial>{COUNT} farm workers</CC_Work_Who_Harvest_industrial>
+  <CC_Work_Who_Harvest_spacer>{COUNT} agricultural technicians</CC_Work_Who_Harvest_spacer>
+  <CC_Work_Who_Haulers_tribal>{COUNT} carriers</CC_Work_Who_Haulers_tribal>
+  <CC_Work_Who_Haulers_medieval>{COUNT} carters</CC_Work_Who_Haulers_medieval>
+  <CC_Work_Who_Haulers_industrial>{COUNT} haulers</CC_Work_Who_Haulers_industrial>
+  <CC_Work_Who_Haulers_spacer>{COUNT} freight handlers</CC_Work_Who_Haulers_spacer>
+  <CC_Work_Who_Doctor_tribal>a healer</CC_Work_Who_Doctor_tribal>
+  <CC_Work_Who_Doctor_medieval>a barber-surgeon</CC_Work_Who_Doctor_medieval>
+  <CC_Work_Who_Doctor_industrial>a doctor</CC_Work_Who_Doctor_industrial>
+  <CC_Work_Who_Doctor_spacer>a medic</CC_Work_Who_Doctor_spacer>
+  <CC_Work_Who_Teacher_tribal>an elder who teaches</CC_Work_Who_Teacher_tribal>
+  <CC_Work_Who_Teacher_medieval>a master</CC_Work_Who_Teacher_medieval>
+  <CC_Work_Who_Teacher_industrial>an instructor</CC_Work_Who_Teacher_industrial>
+  <CC_Work_Who_Teacher_spacer>a tutor</CC_Work_Who_Teacher_spacer>
+  <CC_Work_Who_Tamer_tribal>a beast-tamer</CC_Work_Who_Tamer_tribal>
+  <CC_Work_Who_Tamer_medieval>a tamer</CC_Work_Who_Tamer_medieval>
+  <CC_Work_Who_Tamer_industrial>an animal handler</CC_Work_Who_Tamer_industrial>
+  <CC_Work_Who_Tamer_spacer>an animal handler</CC_Work_Who_Tamer_spacer>
+  <CC_Work_Kind_Builders>a building crew</CC_Work_Kind_Builders>
+  <CC_Work_Kind_Harvest>harvest hands</CC_Work_Kind_Harvest>
+  <CC_Work_Kind_Haulers>carriers</CC_Work_Kind_Haulers>
+  <CC_Work_Kind_Doctor>a doctor</CC_Work_Kind_Doctor>
+  <CC_Work_Kind_Teacher>a master</CC_Work_Kind_Teacher>
+  <CC_Work_Kind_Tamer>a tamer</CC_Work_Kind_Tamer>
+
+  <!-- The work in words -->
+  <CC_Work_About_Builders>{COUNT} builders for {PIECES} blueprints</CC_Work_About_Builders>
+  <CC_Work_About_Harvest>{COUNT} harvest hands for {DAYS} days</CC_Work_About_Harvest>
+  <CC_Work_About_Haul_Sell>carriers to sell {LOAD} in {TOWN}</CC_Work_About_Haul_Sell>
+  <CC_Work_About_Haul_Deliver>carriers to take {LOAD} to {TOWN} as a gift</CC_Work_About_Haul_Deliver>
+  <CC_Work_About_Haul_Buy>carriers to buy {LOAD} in {TOWN}</CC_Work_About_Haul_Buy>
+  <CC_Work_About_Doctor>a doctor for {DAYS} days</CC_Work_About_Doctor>
+  <CC_Work_About_Teacher>a master of {SKILL} for {DAYS} days</CC_Work_About_Teacher>
+  <CC_Work_About_Tamer>a tamer for {COUNT} animal(s)</CC_Work_About_Tamer>
+  <CC_Work_Done_Builders>built {COUNT} piece(s)</CC_Work_Done_Builders>
+  <CC_Work_Done_Harvest>reaped {COUNT} plant(s) for {UNITS} of the harvest</CC_Work_Done_Harvest>
+  <CC_Work_Done_Doctor>tended {COUNT} time(s) and did {OPS} operation(s)</CC_Work_Done_Doctor>
+  <CC_Work_Done_Teacher>gave {COUNT} lesson(s)</CC_Work_Done_Teacher>
+  <CC_Work_Done_Tamer>tamed {COUNT} animal(s) and taught {TRAINED} skill(s)</CC_Work_Done_Tamer>
+  <CC_Work_Done_Haul_Sell>sold {LOAD} in {TOWN} for {SALE} silver</CC_Work_Done_Haul_Sell>
+  <CC_Work_Done_Haul_Deliver>took {LOAD} to {TOWN}</CC_Work_Done_Haul_Deliver>
+  <CC_Work_Done_Haul_Buy>bought {LOAD} in {TOWN}</CC_Work_Done_Haul_Buy>
+  <CC_Work_InHundred>{COUNT} in 100</CC_Work_InHundred>
+
+  <!-- Money -->
+  <CC_Work_Price_Builders>{RATE} silver for each 1000 work, about {TOTAL} for the whole</CC_Work_Price_Builders>
+  <CC_Work_Price_Share>a tenth of what they reap</CC_Work_Price_Share>
+  <CC_Work_Price_HaulSell>{CUT} of the sale, about {SILVER} silver</CC_Work_Price_HaulSell>
+  <CC_Work_Price_HaulFee>{PRICE} for the trip</CC_Work_Price_HaulFee>
+  <CC_Work_Price_Doctor>{PRICE} a day and {FEE} silver an operation</CC_Work_Price_Doctor>
+  <CC_Work_Price_Tamer>{PRICE} an animal tamed and {FEE} silver for each skill an animal learns</CC_Work_Price_Tamer>
+  <CC_Work_Per_Whole>for the whole</CC_Work_Per_Whole>
+  <CC_Work_Per_ThousandWork>for each 1000 work</CC_Work_Per_ThousandWork>
+  <CC_Work_Per_DayEach>a day each</CC_Work_Per_DayEach>
+  <CC_Work_Per_Sale>of the sale</CC_Work_Per_Sale>
+  <CC_Work_Per_Trip>for the trip</CC_Work_Per_Trip>
+  <CC_Work_Per_Operation>an operation</CC_Work_Per_Operation>
+  <CC_Work_Per_Tamed>an animal tamed</CC_Work_Per_Tamed>
+  <CC_Work_Per_Trained>a skill learnt</CC_Work_Per_Trained>
+  <CC_Work_Part_Work>the work</CC_Work_Part_Work>
+  <CC_Work_Part_Road>the road</CC_Work_Part_Road>
+  <CC_Work_Part_Cut>their cut</CC_Work_Part_Cut>
+  <CC_Work_Part_Goods>the goods</CC_Work_Part_Goods>
+  <CC_Work_Part_Fee>their fee</CC_Work_Part_Fee>
+  <CC_Work_ShareKept>They kept {COUNT} of the harvest as their share.</CC_Work_ShareKept>
+  <CC_Work_Req_Held>held</CC_Work_Req_Held>
+
+  <!-- Why not -->
+  <CC_Work_Why_OneOpen>The colony has already asked for {KIND} at this home.</CC_Work_Why_OneOpen>
+  <CC_Work_Why_OneLive>{KIND} already works for this home.</CC_Work_Why_OneLive>
+  <CC_Work_Why_CampsOff>Camps are switched off in Rimfolk's settings, so hired hands can only stay in the colony's beds.</CC_Work_Why_CampsOff>
+  <CC_Work_Why_NothingToBuild>There are no blueprints of the colony's in the set chosen.</CC_Work_Why_NothingToBuild>
+  <CC_Work_Why_LayOutFirst>Lay out blueprints first: builders build what the colony has planned.</CC_Work_Why_LayOutFirst>
+  <CC_Work_Why_NoCrops>The colony has no crops in its growing zones.</CC_Work_Why_NoCrops>
+  <CC_Work_Why_NoTown>No town of a people at peace with the colony is within reach.</CC_Work_Why_NoTown>
+  <CC_Work_Why_NoLoad>Choose the goods and how many.</CC_Work_Why_NoLoad>
+  <CC_Work_Why_TownGone>{TOWN} is gone, or at war with the colony now.</CC_Work_Why_TownGone>
+  <CC_Work_Why_NoSkill>Choose the skill to be taught.</CC_Work_Why_NoSkill>
+  <CC_Work_Why_NoStudents>Choose at least one colonist to sit with the master.</CC_Work_Why_NoStudents>
+  <CC_Work_Why_NoAnimals>Choose at least one animal to tame or train.</CC_Work_Why_NoAnimals>
+  <CC_Work_Why_HooksMark>The blueprint's button needs Rimfolk's deeper game hooks, which are switched off in the settings.</CC_Work_Why_HooksMark>
+  <CC_Work_Why_OnTheRoad>They have the load and are on the road; they can't be called back.</CC_Work_Why_OnTheRoad>
+
+  <!-- The request window -->
+  <CC_Work_Win_Title_Builders>Hire a building crew</CC_Work_Win_Title_Builders>
+  <CC_Work_Win_Title_Harvest>Hire harvest hands</CC_Work_Win_Title_Harvest>
+  <CC_Work_Win_Title_Haulers>Hire carriers to a town</CC_Work_Win_Title_Haulers>
+  <CC_Work_Win_Title_Doctor>Hire a travelling doctor</CC_Work_Win_Title_Doctor>
+  <CC_Work_Win_Title_Teacher>Hire a master who teaches</CC_Work_Win_Title_Teacher>
+  <CC_Work_Win_Title_Tamer>Hire a tamer and trainer</CC_Work_Win_Title_Tamer>
+  <CC_Work_Win_Intro_Builders>Builders from outside come and build the colony's blueprints, using the materials in its stores. They bring nothing of their own. They are paid for the work they put in, at a rate by their people's age and their skill, every few days and when they are done. They go home when everything in the set is built, or when there has been nothing they could do for two days.</CC_Work_Win_Intro_Builders>
+  <CC_Work_Win_Intro_Harvest>Hands from outside reap the colony's ripe crops in its growing zones and carry the harvest to its stores, for the days you choose. They are paid by the day, or keep a tenth of what they reap instead if their people will take that.</CC_Work_Win_Intro_Harvest>
+  <CC_Work_Win_Intro_Haulers>Carriers of another people take a load of the colony's goods to a town and sell it at the town's price less their cut, or give it to the town's people, or take the colony's silver there and bring goods back. No caravan of yours goes. The road is theirs, and now and then part of a load is lost on it.</CC_Work_Win_Intro_Haulers>
+  <CC_Work_Win_Intro_Doctor>A doctor from outside stays some days, tends whoever of the colony's own needs it, and does the operations you set as bills on a patient in bed. The game's own risks of tending and surgery are the same as with your own doctor.</CC_Work_Win_Intro_Doctor>
+  <CC_Work_Win_Intro_Teacher>A master of one skill stays some days. Each morning the colonists you choose sit with them for a lesson and learn the skill a little. The further below the master a student stands, the more they learn; nobody learns past what the master knows, and it is no shortcut to mastery.</CC_Work_Win_Intro_Teacher>
+  <CC_Work_Win_Intro_Tamer>A tamer from outside tries to tame the wild animals you name for the colony, a few tries each, and trains your animals that have training wanted. They are paid for each animal tamed and each skill an animal learns. A wild animal can turn on the one taming it; that risk is the tamer's.</CC_Work_Win_Intro_Tamer>
+  <CC_Work_Win_Which>Which blueprints</CC_Work_Win_Which>
+  <CC_Work_Win_All>Every blueprint</CC_Work_Win_All>
+  <CC_Work_Win_All_Line>Every blueprint and unfinished building of the colony's on this map: {COUNT} now, and those you lay out while they work.</CC_Work_Win_All_Line>
+  <CC_Work_Win_Area>In an area</CC_Work_Win_Area>
+  <CC_Work_Win_Area_Line>Those inside an area you drew with the game's area tool: {AREA}.</CC_Work_Win_Area_Line>
+  <CC_Work_Win_NoAreaChosen>none chosen yet</CC_Work_Win_NoAreaChosen>
+  <CC_Work_Win_ChooseArea>Choose the area</CC_Work_Win_ChooseArea>
+  <CC_Work_Win_ChooseArea_Tip>Pick one of this map's areas. Draw a new one with the game's area tool first if you need one.</CC_Work_Win_ChooseArea_Tip>
+  <CC_Work_Win_NoAreas>No areas on this map yet</CC_Work_Win_NoAreas>
+  <CC_Work_Win_Marked>Only those marked</CC_Work_Win_Marked>
+  <CC_Work_Win_Marked_Line>Only the blueprints you mark with their "For the hired builders" button: {COUNT} marked now. The button shows while this window is open.</CC_Work_Win_Marked_Line>
+  <CC_Work_Win_HowManyBuilders>How many builders</CC_Work_Win_HowManyBuilders>
+  <CC_Work_Win_HowManyHands>How many hands</CC_Work_Win_HowManyHands>
+  <CC_Work_Win_Fewer>A small people may send fewer than asked.</CC_Work_Win_Fewer>
+  <CC_Work_Win_TheWork>The work</CC_Work_Win_TheWork>
+  <CC_Work_Win_Pieces>{COUNT} pieces to build</CC_Work_Win_Pieces>
+  <CC_Work_Win_WorkTotal>{WORK} work in all</CC_Work_Win_WorkTotal>
+  <CC_Work_Win_NoMaterials>These pieces need no materials.</CC_Work_Win_NoMaterials>
+  <CC_Work_Win_Materials>The materials they need against what your stores hold. They use only what is in storage; what is short waits until you have it.</CC_Work_Win_Materials>
+  <CC_Work_Win_Material_Tip>{THING}: {NEED} needed, {HAVE} in the stores.</CC_Work_Win_Material_Tip>
+  <CC_Work_Win_Crops>Your crops</CC_Work_Win_Crops>
+  <CC_Work_Win_Ripe>{RIPE} ripe of {ALL}</CC_Work_Win_Ripe>
+  <CC_Work_Win_Ripe_Tip>Plants in your growing zones that give {CROP}: how many are ripe now, of all of them.</CC_Work_Win_Ripe_Tip>
+  <CC_Work_Win_HarvestPay>You choose how they are paid when you take an offer: by the day, or {SHARE} in 100 of what they reap, which they keep in their packs as they go. Not every people takes a share.</CC_Work_Win_HarvestPay>
+  <CC_Work_Win_Days>{DAYS} days</CC_Work_Win_Days>
+  <CC_Work_Win_Errand>What they do</CC_Work_Win_Errand>
+  <CC_Work_Win_Errand_Sell>Sell a load</CC_Work_Win_Errand_Sell>
+  <CC_Work_Win_Errand_Sell_Line>They sell your goods in the town at its price and bring the silver back, less their cut.</CC_Work_Win_Errand_Sell_Line>
+  <CC_Work_Win_Errand_Deliver>Give a load</CC_Work_Win_Errand_Deliver>
+  <CC_Work_Win_Errand_Deliver_Line>They take your goods to the town's people as a gift, and their people hear of it. You pay their fee when they are back.</CC_Work_Win_Errand_Deliver_Line>
+  <CC_Work_Win_Errand_Buy>Buy a load</CC_Work_Win_Errand_Buy>
+  <CC_Work_Win_Errand_Buy_Line>They take your silver to the town, buy the goods you choose at its price, and bring them back. Their fee goes with the silver.</CC_Work_Win_Errand_Buy_Line>
+  <CC_Work_Win_Town>Which town</CC_Work_Win_Town>
+  <CC_Work_Win_TownDays>about {DAYS} days there and back</CC_Work_Win_TownDays>
+  <CC_Work_Win_Goods>Which goods, from your stores</CC_Work_Win_Goods>
+  <CC_Work_Win_TownGoods>Which goods, from the town's market</CC_Work_Win_TownGoods>
+  <CC_Work_Win_HowMuch>How many</CC_Work_Win_HowMuch>
+  <CC_Work_Win_Carriers>carriers</CC_Work_Win_Carriers>
+  <CC_Work_Win_Carriers_Tip>The load weighs about {KG} kg. A people with pack animals sends fewer carriers.</CC_Work_Win_Carriers_Tip>
+  <CC_Work_Win_TownPays>the town pays</CC_Work_Win_TownPays>
+  <CC_Work_Win_TownAsks>the town asks</CC_Work_Win_TownAsks>
+  <CC_Work_Win_GiftWorth>the gift is worth</CC_Work_Win_GiftWorth>
+  <CC_Work_Win_Worth_Tip>The price in {TOWN}: a town pays about two thirds of what goods are worth and asks more than they are worth for its own; a town doing well pays and asks a little more.</CC_Work_Win_Worth_Tip>
+  <CC_Work_Win_ComesBack>comes back</CC_Work_Win_ComesBack>
+  <CC_Work_Win_Medicine>Their medicine</CC_Work_Win_Medicine>
+  <CC_Work_Win_OwnMedicine>Their own</CC_Work_Win_OwnMedicine>
+  <CC_Work_Win_OwnMedicine_Line>They bring {MEDICINE} and charge {DOSE} silver for each dose they use. When it runs out they use yours.</CC_Work_Win_OwnMedicine_Line>
+  <CC_Work_Win_OurMedicine>The colony's</CC_Work_Win_OurMedicine>
+  <CC_Work_Win_OurMedicine_Line>They fetch medicine from your shelves, as your medicine setting for each patient allows.</CC_Work_Win_OurMedicine_Line>
+  <CC_Work_Win_Patients>Who needs them now</CC_Work_Win_Patients>
+  <CC_Work_Win_NoPatients>Nobody needs tending now, and no operations are set. A doctor will tend whoever needs it while they stay.</CC_Work_Win_NoPatients>
+  <CC_Work_Win_Urgent>needs tending urgently</CC_Work_Win_Urgent>
+  <CC_Work_Win_ToTend>needs tending</CC_Work_Win_ToTend>
+  <CC_Work_Win_Operation>{PAWN}: {BILL}</CC_Work_Win_Operation>
+  <CC_Work_Win_DoctorRisk>Set operations as bills on the patient as you would for your own doctor. The patient must lie in bed. An operation can fail, as the game's own can.</CC_Work_Win_DoctorRisk>
+  <CC_Work_Win_Skill>The skill</CC_Work_Win_Skill>
+  <CC_Work_Win_Skill_Tip>{SKILL}: the colony's best stands at {BEST}.</CC_Work_Win_Skill_Tip>
+  <CC_Work_Win_Students>Who sits with the master ({COUNT} at most)</CC_Work_Win_Students>
+  <CC_Work_Win_LearnsADay>level {LEVEL}, about {XP} a day</CC_Work_Win_LearnsADay>
+  <CC_Work_Win_TooClose>level {LEVEL}, too close to the master to learn much</CC_Work_Win_TooClose>
+  <CC_Work_Win_CantLearn>can't learn this skill</CC_Work_Win_CantLearn>
+  <CC_Work_Win_Master>A master of about {LEVEL} is asked for: far enough above your best student for the lessons to count.</CC_Work_Win_Master>
+  <CC_Work_Win_Master_Tip>The master's level decides how much a student learns. Each people sends the best they have, which may be a little above or below what is asked.</CC_Work_Win_Master_Tip>
+  <CC_Work_Win_Wild>Wild animals to tame (three at most)</CC_Work_Win_Wild>
+  <CC_Work_Win_NoWild>No wild animal on this map can be tamed now.</CC_Work_Win_NoWild>
+  <CC_Work_Win_Train>Your animals to train</CC_Work_Win_Train>
+  <CC_Work_Win_NoTrainees>None of your animals has training wanted. Set it in the Animals tab.</CC_Work_Win_NoTrainees>
+  <CC_Work_Win_Dangerous>A {ANIMAL} may turn on whoever tries to tame it.</CC_Work_Win_Dangerous>
+  <CC_Work_Win_TamerRisk>The tamer tries each wild animal {TRIES} times at most, a few hours apart, and stays {DAYS} days at most. A try can fail, and the animal may attack the tamer; that risk is theirs.</CC_Work_Win_TamerRisk>
+  <CC_Work_Win_Camp_Line>They pitch a camp on your land and live off it and their packs. A quarter dearer.</CC_Work_Win_Camp_Line>
+  <CC_Work_Win_Price_Tip>What the colony offers, as the cheapest likely people would ask it. Each people asks by its own age and the skill of who it sends, an ally a little less, and now and then one asks half again.</CC_Work_Win_Price_Tip>
+  <CC_Work_Win_PriceBasis>as {PEOPLE} would ask it</CC_Work_Win_PriceBasis>
+  <CC_Work_Win_Rate>{RATE} silver for each 1000 work, at a middling skill</CC_Work_Win_Rate>
+  <CC_Work_Win_Goods_Tip>A people may ask to be paid in goods from your stores that they value instead of silver. You choose when you take an offer.</CC_Work_Win_Goods_Tip>
+  <CC_Work_Win_Held>The silver stays in your stores. What the request needs is held while it is open, and what they have earned is held until it is paid.</CC_Work_Win_Held>
+  <CC_Work_Win_After>Answers come back over the following hours, each with who they send, how skilled, and their price. You choose one; nobody comes until you do. If nobody answers in a few days, the request lapses.</CC_Work_Win_After>
+  <CC_Work_Win_Post>Post the request</CC_Work_Win_Post>
+  <CC_Work_Win_Post_Tip>Sends the word out now. Nothing is paid until they come.</CC_Work_Win_Post_Tip>
+
+  <!-- The offers -->
+  <CC_Work_Offer_Sends>they send {WHO}</CC_Work_Offer_Sends>
+  <CC_Work_Offer_Skill_Tip>The skill of who they send. The right person is not always to be found: a people whose ways fit the work sends a better one.</CC_Work_Offer_Skill_Tip>
+  <CC_Work_Offer_Rate>{RATE} for each 1000 work</CC_Work_Offer_Rate>
+  <CC_Work_Offer_Fee>and {FEE} an operation</CC_Work_Offer_Fee>
+  <CC_Work_Offer_TrainFee>and {FEE} for each skill an animal learns</CC_Work_Offer_TrainFee>
+  <CC_Work_Offer_Cut>{CUT} of the sale</CC_Work_Offer_Cut>
+  <CC_Work_Reason_Fits>their ways fit the work</CC_Work_Reason_Fits>
+  <CC_Work_TakeFor_Tip_Builders>Their builders come in some hours and work until the set is built. They are paid for the work done every few days.</CC_Work_TakeFor_Tip_Builders>
+  <CC_Work_TakeFor_Tip_Harvest>Their hands come in some hours and stay the days asked, paid as you choose here.</CC_Work_TakeFor_Tip_Harvest>
+  <CC_Work_TakeFor_Tip_Haulers>Their carriers come to the gate for the load in some hours and are back when the road allows.</CC_Work_TakeFor_Tip_Haulers>
+  <CC_Work_TakeFor_Tip_Doctor>Their doctor comes in some hours and stays the days asked, paid by the day and for each operation.</CC_Work_TakeFor_Tip_Doctor>
+  <CC_Work_TakeFor_Tip_Teacher>Their master comes in some hours and holds a lesson each morning for the days asked, paid by the day.</CC_Work_TakeFor_Tip_Teacher>
+  <CC_Work_TakeFor_Tip_Tamer>Their tamer comes in some hours and works the animals named, paid for each animal tamed and each skill learnt.</CC_Work_TakeFor_Tip_Tamer>
+
+  <!-- Messages as a request goes (the frame's own steps, Services.Key) -->
+  <CC_Work_Send_Comms>{PAWN} goes to the comms console to put out the word: the colony wants {ABOUT}, {MEANS}.</CC_Work_Send_Comms>
+  <CC_Work_Send_Fire>{PAWN} carries wood out to the gate for {MEANS}, so the neighbors learn that the colony wants {ABOUT}.</CC_Work_Send_Fire>
+  <CC_Work_WordOut>The word is out ({MEANS}) to {PEOPLE}: the colony wants {ABOUT}. Answers will come back over the following hours.</CC_Work_WordOut>
+  <CC_Work_OfferCame>{PEOPLE} answer the colony's request for {ABOUT}: they send {WHO} for {PRICE}{WAYS}. Choose on the Hired help page or in This week.</CC_Work_OfferCame>
+  <CC_Work_Taken>The colony takes the offer of {PEOPLE}: {WHO} for {PRICE}. They are setting out.</CC_Work_Taken>
+  <CC_Work_Withdrawn>The colony takes back its request for {ABOUT}.</CC_Work_Withdrawn>
+  <CC_Work_NotSent>The word of the request for {ABOUT} was never sent.</CC_Work_NotSent>
+  <CC_Work_LapsedNobody>Nobody took the request for {ABOUT}. The word reached {PEOPLE}, but no one answered.</CC_Work_LapsedNobody>
+  <CC_Work_LapsedOffers>The request for {ABOUT} has lapsed without the colony taking an offer.</CC_Work_LapsedOffers>
+  <CC_Work_Report_Call>calling for hired help.</CC_Work_Report_Call>
+
+  <!-- They come -->
+  <CC_Work_ArrivedLabel_Builders>Builders of {PEOPLE} have come</CC_Work_ArrivedLabel_Builders>
+  <CC_Work_ArrivedLabel_Harvest>Harvest hands of {PEOPLE} have come</CC_Work_ArrivedLabel_Harvest>
+  <CC_Work_ArrivedLabel_Doctor>A doctor of {PEOPLE} has come</CC_Work_ArrivedLabel_Doctor>
+  <CC_Work_ArrivedLabel_Teacher>A master of {PEOPLE} has come</CC_Work_ArrivedLabel_Teacher>
+  <CC_Work_ArrivedLabel_Tamer>A tamer of {PEOPLE} has come</CC_Work_ArrivedLabel_Tamer>
+  <CC_Work_Arrived_Builders>{WHO} of {PEOPLE} have come to build the colony's blueprints, for {PRICE}. The best of them has a construction skill of {SKILL}. They build from the materials in the colony's stores and are paid for the work they do every few days.</CC_Work_Arrived_Builders>
+  <CC_Work_Arrived_Harvest>{WHO} of {PEOPLE} have come to bring the colony's harvest in for {DAYS} days, for {PRICE}. They reap the ripe crops in its growing zones and carry the harvest to its stores.</CC_Work_Arrived_Harvest>
+  <CC_Work_Arrived_Doctor>{WHO} of {PEOPLE} has come to stay {DAYS} days, for {PRICE}, with a medicine skill of {SKILL}. They tend whoever of the colony's own needs it and do the operations set as bills on a patient in bed.</CC_Work_Arrived_Doctor>
+  <CC_Work_Arrived_Teacher>{WHO} of {PEOPLE} has come to teach {SKILLNAME} for {DAYS} days, for {PRICE}, with a skill of {SKILL}. Each morning the students named sit with them for a lesson.</CC_Work_Arrived_Teacher>
+  <CC_Work_Arrived_Tamer>{WHO} of {PEOPLE} has come to work the colony's animals, for {PRICE}, with an animals skill of {SKILL}. They try the wild animals named a few times each and train the colony's own that have training wanted.</CC_Work_Arrived_Tamer>
+  <CC_Work_Living_Camp>They are making their camp {PLACE}.</CC_Work_Living_Camp>
+  <CC_Work_Living_Beds>They sleep in the colony's beds and eat from its stores.</CC_Work_Living_Beds>
+  <CC_Work_BedsShort>Only {COUNT} beds are free for {NEED} of them: mark beds for them with the bed's button, or some will sleep on the floor.</CC_Work_BedsShort>
+  <CC_Work_NotYours>They aren't the colony's to command. They work as they see fit, keep out of fights that don't come at them, and go home when the work is done or the pay stops.</CC_Work_NotYours>
+  <CC_Work_NoCampSpot>{PEOPLE} found no spot for their camp, so their people take the colony's beds instead.</CC_Work_NoCampSpot>
+
+  <!-- While they work -->
+  <CC_Work_Fell>One of the hired people of {PEOPLE} has died on the colony's land. Their companions take it hard.</CC_Work_Fell>
+  <CC_Work_AskDoctor>{PAWN} of the hired people of {PEOPLE} is badly hurt, and they ask for the colony's doctor.</CC_Work_AskDoctor>
+  <CC_Work_Missed>The colony can't pay the hired people of {PEOPLE} what they have earned ({PRICE}). They will not stay long unpaid.</CC_Work_Missed>
+  <CC_Work_Lesson_Begins>{MASTER} begins the morning's lesson in {SKILL} with {STUDENTS}.</CC_Work_Lesson_Begins>
+  <CC_Work_Lesson_Nobody>{MASTER} waited for the morning's lesson in {SKILL}, but none of the students could come.</CC_Work_Lesson_Nobody>
+  <CC_Work_Tamed>{TAMER} has tamed the {ANIMAL} for the colony.</CC_Work_Tamed>
+  <CC_Work_TameTurned>The {ANIMAL} has turned on {TAMER}.</CC_Work_TameTurned>
+  <CC_Work_TameGivenUp>{TAMER} gives up on the {ANIMAL}: it will not be tamed.</CC_Work_TameGivenUp>
+  <CC_Work_Trained>{TAMER} has taught the colony's {ANIMAL} {SKILL}.</CC_Work_Trained>
+  <CC_Work_Report_Tend>tending {OTHER}.</CC_Work_Report_Tend>
+  <CC_Work_Report_Surgery>operating on {OTHER}.</CC_Work_Report_Surgery>
+  <CC_Work_Report_Teach>teaching a lesson.</CC_Work_Report_Teach>
+  <CC_Work_Report_Lesson>at a lesson in {SKILL} with {OTHER}.</CC_Work_Report_Lesson>
+  <CC_Work_Report_Tame>trying to tame {OTHER}.</CC_Work_Report_Tame>
+  <CC_Work_Report_Train>training {OTHER}.</CC_Work_Report_Train>
+
+  <!-- The blueprint's button -->
+  <CC_Work_Mark_Label>For the hired builders</CC_Work_Mark_Label>
+  <CC_Work_Mark_Desc>Mark this blueprint for the building crew the colony hires for marked blueprints. The mark stays as its frame rises and goes once it is built.</CC_Work_Mark_Desc>
+
+  <!-- The board's cards -->
+  <CC_Work_Status_Building>building</CC_Work_Status_Building>
+  <CC_Work_Status_WaitMaterials>waiting for materials</CC_Work_Status_WaitMaterials>
+  <CC_Work_Status_Harvesting>harvesting</CC_Work_Status_Harvesting>
+  <CC_Work_Status_WaitCrops>waiting for ripe crops</CC_Work_Status_WaitCrops>
+  <CC_Work_Status_Tending>tending</CC_Work_Status_Tending>
+  <CC_Work_Status_AtHand>at hand</CC_Work_Status_AtHand>
+  <CC_Work_Status_Teaching>teaching</CC_Work_Status_Teaching>
+  <CC_Work_Status_Taming>working the animals</CC_Work_Status_Taming>
+  <CC_Work_Status_KeepingOut>keeping out of the fight</CC_Work_Status_KeepingOut>
+  <CC_Work_Status_Haul_Gate>coming for the load</CC_Work_Status_Haul_Gate>
+  <CC_Work_Status_Haul_There>on the road there</CC_Work_Status_Haul_There>
+  <CC_Work_Status_Haul_Town>in the town</CC_Work_Status_Haul_Town>
+  <CC_Work_Status_Haul_Back>on the way back</CC_Work_Status_Haul_Back>
+  <CC_Work_Step_Work>at work</CC_Work_Step_Work>
+  <CC_Work_Step_Gate>at the gate</CC_Work_Step_Gate>
+  <CC_Work_Step_There>on the road</CC_Work_Step_There>
+  <CC_Work_Step_Town>in the town</CC_Work_Step_Town>
+  <CC_Work_Step_Back>coming back</CC_Work_Step_Back>
+  <CC_Work_Card_Coming>They are on their way.</CC_Work_Card_Coming>
+  <CC_Work_Card_HaulComing>Their carriers are on their way to the gate for the load.</CC_Work_Card_HaulComing>
+  <CC_Work_Card_Built>Built</CC_Work_Card_Built>
+  <CC_Work_Card_BuiltWords>{COUNT} done, {LEFT} to go</CC_Work_Card_BuiltWords>
+  <CC_Work_Card_Built_Tip>Pieces finished by the crew, and pieces in the set not yet built. They have put in {WORK} work so far.</CC_Work_Card_Built_Tip>
+  <CC_Work_Card_MaterialsOk>The materials for the next pieces are in the stores.</CC_Work_Card_MaterialsOk>
+  <CC_Work_Card_Rate_Tip>What they are paid for each 1000 of the blueprints' work to build, every few days for the work done.</CC_Work_Card_Rate_Tip>
+  <CC_Work_Card_Share_Tip>They keep a tenth of what they reap, in their packs as they go.</CC_Work_Card_Share_Tip>
+  <CC_Work_Card_Reaped>reaped from {COUNT} plants</CC_Work_Card_Reaped>
+  <CC_Work_Card_TheirShare>their share</CC_Work_Card_TheirShare>
+  <CC_Work_Card_Tended>tended</CC_Work_Card_Tended>
+  <CC_Work_Card_Ops>operations</CC_Work_Card_Ops>
+  <CC_Work_Card_Doses>of their medicine</CC_Work_Card_Doses>
+  <CC_Work_Card_Master_Tip>The master's skill. A student learns less as they come close to it.</CC_Work_Card_Master_Tip>
+  <CC_Work_Card_Tamed>tamed</CC_Work_Card_Tamed>
+  <CC_Work_Card_Trained>skills learnt</CC_Work_Card_Trained>
+  <CC_Work_Card_UntilDone>until the work is done</CC_Work_Card_UntilDone>
+  <CC_Work_Card_Load_Tip>The load, as it went or came back.</CC_Work_Card_Load_Tip>
+  <CC_Work_Card_Town>about {DAYS} days there and back</CC_Work_Card_Town>
+  <CC_Work_Card_Away>Their trip</CC_Work_Card_Away>
+  <CC_Work_Card_AwayDays>out {DAYS} day(s) so far</CC_Work_Card_AwayDays>
+  <CC_Work_Card_TheirCut>their cut</CC_Work_Card_TheirCut>
+  <CC_Work_Student_Line>{PAWN}: level {LEVEL}, {XP} learnt here</CC_Work_Student_Line>
+  <CC_Work_Student_Tip>The bar is the student's way to their next level; the number is what they have learnt at the master's side so far, after their own liking for the skill and the day's limit.</CC_Work_Student_Tip>
+  <CC_Work_Animal_Wild>wild, {WILD} in 100</CC_Work_Animal_Wild>
+  <CC_Work_Animal_Tamed>tamed</CC_Work_Animal_Tamed>
+  <CC_Work_Animal_GivenUp>given up</CC_Work_Animal_GivenUp>
+  <CC_Work_Animal_Training>learning {SKILL}</CC_Work_Animal_Training>
+  <CC_Work_Animal_Trained>trained</CC_Work_Animal_Trained>
+  <CC_Work_Animal_Dead>dead</CC_Work_Animal_Dead>
+  <CC_Work_Act_End_Tip>What they have earned is paid, and they go home in good order.</CC_Work_Act_End_Tip>
+  <CC_Work_Act_CallOff>Call them off</CC_Work_Act_CallOff>
+  <CC_Work_Act_CallOff_Tip>They don't come for the load, and nothing is owed.</CC_Work_Act_CallOff_Tip>
+
+  <!-- How it ends -->
+  <CC_Work_EndLabel_Builders>The builders of {PEOPLE} go</CC_Work_EndLabel_Builders>
+  <CC_Work_EndLabel_Harvest>The harvest hands of {PEOPLE} go</CC_Work_EndLabel_Harvest>
+  <CC_Work_EndLabel_Haulers>The carriers of {PEOPLE}</CC_Work_EndLabel_Haulers>
+  <CC_Work_EndLabel_Doctor>The doctor of {PEOPLE} goes</CC_Work_EndLabel_Doctor>
+  <CC_Work_EndLabel_Teacher>The master of {PEOPLE} goes</CC_Work_EndLabel_Teacher>
+  <CC_Work_EndLabel_Tamer>The tamer of {PEOPLE} goes</CC_Work_EndLabel_Tamer>
+  <CC_Work_End_Done>The work is done, and {WHO} of {PEOPLE} go home. They {DONE}; {PAID} was paid in all. Their people will remember a contract kept.</CC_Work_End_Done>
+  <CC_Work_End_Kept>Their days are over, and {WHO} of {PEOPLE} go home. They {DONE}; {PAID} was paid in all. Their people will remember a contract kept.</CC_Work_End_Kept>
+  <CC_Work_End_Dismissed>The colony has ended its contract with {PEOPLE}. {WHO} are paid what they earned and go home. They {DONE}; {PAID} was paid in all.</CC_Work_End_Dismissed>
+  <CC_Work_End_Idle>There has been nothing left that {WHO} of {PEOPLE} could do for a while, so they go home, paid for what they did. They {DONE}; {PAID} was paid in all.</CC_Work_End_Idle>
+  <CC_Work_End_Unpaid>{WHO} of {PEOPLE} went unpaid, and they are leaving. Their people will remember the broken contract.</CC_Work_End_Unpaid>
+  <CC_Work_End_Losses>{WHO} of {PEOPLE} have lost too many of their own on the colony's land and are going home. They {DONE}; {PAID} was paid in all.</CC_Work_End_Losses>
+  <CC_Work_End_Betrayed>The colony turned on {WHO} of {PEOPLE}, or their people are at war with it now. They are leaving, and their people will remember the broken contract.</CC_Work_End_Betrayed>
+  <CC_Work_End_Robbed>{WHO} of {PEOPLE} are gone. They {DONE}; {PAID} was paid in all.</CC_Work_End_Robbed>
+  <CC_Work_End_Gone>None of {WHO} of {PEOPLE} is on the colony's land any more, and the contract is over. They {DONE}; {PAID} was paid in all.</CC_Work_End_Gone>
+  <CC_Work_Haul_SetOut_Sell>{WHO} of {PEOPLE} are coming to the gate for {LOAD} and will sell it in {TOWN}.</CC_Work_Haul_SetOut_Sell>
+  <CC_Work_Haul_SetOut_Deliver>{WHO} of {PEOPLE} are coming to the gate for {LOAD} and will take it to {TOWN}.</CC_Work_Haul_SetOut_Deliver>
+  <CC_Work_Haul_SetOut_Buy>{WHO} of {PEOPLE} are coming to the gate for the colony's silver and will buy {LOAD} in {TOWN}.</CC_Work_Haul_SetOut_Buy>
+  <CC_Work_Haul_NoLoad>The carriers of {PEOPLE} came for {LOAD}, but the stores no longer hold it. They go home, and nothing is owed.</CC_Work_Haul_NoLoad>
+  <CC_Work_Haul_Off>The carriers of {PEOPLE} will not go to {TOWN} after all.</CC_Work_Haul_Off>
+  <CC_Work_Haul_End_Done_Sell>The carriers of {PEOPLE} sold {LOAD} in {TOWN} for {SALE} silver. They keep {CUT} as their cut, and their courier brings {NET} silver to the gate.</CC_Work_Haul_End_Done_Sell>
+  <CC_Work_Haul_End_Done_Deliver>The carriers of {PEOPLE} took {LOAD} to {TOWN} as the colony's gift, and the town's people heard who sent it. Their fee of {FEE} silver is paid.</CC_Work_Haul_End_Done_Deliver>
+  <CC_Work_Haul_End_Done_Buy>The carriers of {PEOPLE} bought {LOAD} in {TOWN}, and their courier brings it to the gate.</CC_Work_Haul_End_Done_Buy>
+  <CC_Work_Haul_End_Robbed_Sell>The carriers of {PEOPLE} lost {LOST} of the load on the road to {TOWN}. They sold the rest for {SALE} silver, keep {CUT} as their cut, and bring {NET} silver to the gate.</CC_Work_Haul_End_Robbed_Sell>
+  <CC_Work_Haul_End_Robbed_Deliver>The carriers of {PEOPLE} lost {LOST} of the load on the road to {TOWN}. The rest reached the town's people as the colony's gift. Their fee of {FEE} silver is paid.</CC_Work_Haul_End_Robbed_Deliver>
+  <CC_Work_Haul_End_Robbed_Buy>The carriers of {PEOPLE} lost {LOST} of what they bought on the road back from {TOWN}. Their courier brings the rest to the gate.</CC_Work_Haul_End_Robbed_Buy>
+  <CC_Work_Haul_End_Dismissed>The colony called off its carriers of {PEOPLE} before they came for the load. Nothing is owed.</CC_Work_Haul_End_Dismissed>
+  <CC_Work_Haul_End_Gone>The carriers of {PEOPLE} never came back from {TOWN}: their people are gone.</CC_Work_Haul_End_Gone>
+  <CC_Work_Haul_End_Kept>The carriers of {PEOPLE} are done.</CC_Work_Haul_End_Kept>
+  <CC_Work_Haul_End_Idle>The carriers of {PEOPLE} are done.</CC_Work_Haul_End_Idle>
+  <CC_Work_Haul_End_Unpaid>The carriers of {PEOPLE} are done.</CC_Work_Haul_End_Unpaid>
+  <CC_Work_Haul_End_Losses>The carriers of {PEOPLE} are done.</CC_Work_Haul_End_Losses>
+  <CC_Work_Haul_End_Betrayed>The carriers of {PEOPLE} are done, and their people will remember how it ended.</CC_Work_Haul_End_Betrayed>
+
+  <!-- One of them asks to stay -->
+  <CC_Work_Stay_Bond>{PAWN}, one of {WHO} of {PEOPLE} working for the colony, has come to the colony's people. In that time {PAWN} and {FRIEND} have grown close, and {PAWN} asks to stay with the colony for good rather than go home with the others.</CC_Work_Stay_Bond>
+  <CC_Work_Stay_PeopleGone>{PAWN}, one of the people working for the colony, has come to the colony's people. The people {PAWN} came from are gone, there is nothing to go back to, and {PAWN} asks to stay with the colony for good.</CC_Work_Stay_PeopleGone>
+  <CC_Work_Stay_DebtOfLife>{PAWN}, one of {WHO} of {PEOPLE} working for the colony, has come to the colony's people. The colony's doctor kept {PAWN_objective} alive when {PAWN_pronoun} went down, and {PAWN} asks to stay and repay it as one of the colony.</CC_Work_Stay_DebtOfLife>
+
+  <!-- Spoken lines: one sentence each -->
+  <CC_Work_Line_Arrive_Builders>Show us the plans and where the stone is kept.</CC_Work_Line_Arrive_Builders>
+  <CC_Work_Line_Arrive_Harvest>Point us to the fields and the storehouse.</CC_Work_Line_Arrive_Harvest>
+  <CC_Work_Line_Arrive_Doctor>Show me who is sick and where the beds are.</CC_Work_Line_Arrive_Doctor>
+  <CC_Work_Line_Arrive_Teacher>We start in the morning, so tell my students to be on time.</CC_Work_Line_Arrive_Teacher>
+  <CC_Work_Line_Arrive_Tamer>Show me the animals and give them room.</CC_Work_Line_Arrive_Tamer>
+  <CC_Work_Line_Built>That one is done.</CC_Work_Line_Built>
+  <CC_Work_Line_Reap>Good crop this year.</CC_Work_Line_Reap>
+  <CC_Work_Line_Lesson>Watch my hands first, then try it yourselves.</CC_Work_Line_Lesson>
+  <CC_Work_Line_Tamed>Easy now, you are theirs now.</CC_Work_Line_Tamed>
+  <CC_Work_Line_End_Done>The work is done, and we are going home.</CC_Work_Line_End_Done>
+  <CC_Work_Line_End_Kept>Our days here are over.</CC_Work_Line_End_Kept>
+  <CC_Work_Line_End_Dismissed>Paid and done, so we will go.</CC_Work_Line_End_Dismissed>
+  <CC_Work_Line_End_Idle>There is nothing left for us to do here.</CC_Work_Line_End_Idle>
+  <CC_Work_Line_End_Unpaid>No pay, no work.</CC_Work_Line_End_Unpaid>
+  <CC_Work_Line_End_Losses>We have lost enough of our own here.</CC_Work_Line_End_Losses>
+  <CC_Work_Line_End_Robbed>We are going home.</CC_Work_Line_End_Robbed>
+  <CC_Work_Line_End_Betrayed>We are leaving.</CC_Work_Line_End_Betrayed>
+  <CC_Work_Line_End_Gone>We are going home.</CC_Work_Line_End_Gone>
+
+  <!-- This week -->
+  <CC_Work_Week_UnderWay>{PEOPLE}: {ABOUT}</CC_Work_Week_UnderWay>
+  <CC_Work_Week_Unpaid>The hired people of {PEOPLE} are owed their pay, and the stores can't pay it</CC_Work_Week_Unpaid>
+  <CC_Work_Week_Doctor>The hired people of {PEOPLE} ask for the colony's doctor</CC_Work_Week_Doctor>
+
+</LanguageData>

@@ -109,11 +109,15 @@ namespace ColonyCouncil
             return leastAge = least;
         }
 
-        private static List<(Texture2D icon, string title, string line, int from, string per, string act, string why, Action go)> tiles;
+        private static List<(Texture2D icon, string title, string line, string from, string per, string act, string why, Action go, bool gameIcon)> tiles, workTiles;
         private static float tilesAt = -10f;
         private static Map tilesFor;
 
-        /// <summary>The three tiles' words, prices and why-nots, worked out once a second (the enemies on the land, the stores).</summary>
+        /// <summary>
+        /// The tiles' words, prices and why-nots, worked out once a second (the enemies on the land, the stores): the defence
+        /// three (guards, an escort, a bounty) and work and skills (builders, harvest hands, carriers, a doctor, a master, a
+        /// tamer), each by its own icon, its price from by the cheapest people at peace, and its act greyed with why not.
+        /// </summary>
         private static void Tiles(Map map)
         {
             if (tiles != null && tilesFor == map && Time.realtimeSinceStartup - tilesAt < 1f && Time.realtimeSinceStartup >= tilesAt) return;
@@ -123,37 +127,65 @@ namespace ColonyCouncil
             int least = HiredMath.GuardDayWage(ServiceMath.GuardsLeast, age, GuardLiving.Beds, false);
             int escort = HiredMath.EscortDayWage(ServiceMath.GuardsLeast, age, false);
             var enemies = Bounties.AllOnLand(map, true);
-            tiles = new List<(Texture2D icon, string title, string line, int from, string per, string act, string why, Action go)>
+            tiles = new List<(Texture2D icon, string title, string line, string from, string per, string act, string why, Action go, bool gameIcon)>
             {
-                (HiredUi.GuardsIcon, W("CC_Hire_Ask_Guards"), W("CC_Hire_Ask_Guards_Line"), least, Hired.Per(HiredWork.Guards, ServicePayWhen.PerDay), W("CC_Hire_Ask_Guards_Act"),
-                    Services.PostWhyNot(map, 0, HiredWork.Guards), () => Find.WindowStack.Add(new Dialog_Hire(map, HiredWork.Guards))),
-                (HiredUi.EscortIcon, W("CC_Hire_Ask_Escort"), W("CC_Hire_Ask_Escort_Line"), escort, Hired.Per(HiredWork.Escort, ServicePayWhen.PerDay), W("CC_Hire_Ask_Escort_Act"),
-                    !RimfolkPatches.On ? W("CC_Hire_Why_Hooks") : Services.PostWhyNot(map, 0, HiredWork.Escort), () => Find.WindowStack.Add(new Dialog_Hire(map, HiredWork.Escort))),
+                (HiredUi.GuardsIcon, W("CC_Hire_Ask_Guards"), W("CC_Hire_Ask_Guards_Line"), least.ToString(), Hired.Per(HiredWork.Guards, ServicePayWhen.PerDay), W("CC_Hire_Ask_Guards_Act"),
+                    Services.PostWhyNot(map, 0, HiredWork.Guards), () => Find.WindowStack.Add(new Dialog_Hire(map, HiredWork.Guards)), false),
+                (HiredUi.EscortIcon, W("CC_Hire_Ask_Escort"), W("CC_Hire_Ask_Escort_Line"), escort.ToString(), Hired.Per(HiredWork.Escort, ServicePayWhen.PerDay), W("CC_Hire_Ask_Escort_Act"),
+                    !RimfolkPatches.On ? W("CC_Hire_Why_Hooks") : Services.PostWhyNot(map, 0, HiredWork.Escort), () => Find.WindowStack.Add(new Dialog_Hire(map, HiredWork.Escort)), false),
                 (HiredUi.BountyIcon, W("CC_Hire_Ask_Bounty"), enemies.Count == 0 ? W("CC_Hire_Ask_Bounty_None") : W("CC_Hire_Ask_Bounty_Line", Bounties.About(enemies).Named("ABOUT")),
-                    ServiceMath.MinPrice, null, W("CC_Hire_Ask_Bounty_Act"), enemies.Count == 0 ? Services.W("CC_Svc_Why_NoEnemies") : Services.PostWhyNot(map, 0),
-                    () => Find.WindowStack.Add(new Dialog_Bounty(map, Bounties.AllOnLand(map, true).Take(1).ToList(), 2)))
+                    ServiceMath.MinPrice.ToString(), null, W("CC_Hire_Ask_Bounty_Act"), enemies.Count == 0 ? Services.W("CC_Svc_Why_NoEnemies") : Services.PostWhyNot(map, 0),
+                    () => Find.WindowStack.Add(new Dialog_Bounty(map, Bounties.AllOnLand(map, true).Take(1).ToList(), 2)), false)
+            };
+            (Texture2D, string, string, string, string, string, string, Action, bool) Work(HiredWork k, string from, string per, string extraWhy)
+            {
+                var kind = k;
+                return (HandsUi.KindIcon(k), Hands.W("CC_Work_Ask_" + k), Hands.W("CC_Work_Ask_" + k + "_Line"), from, per, Hands.W("CC_Work_Ask_" + k + "_Act"),
+                    extraWhy ?? Services.PostWhyNot(map, 0, k), () => Find.WindowStack.Add(new Dialog_HireHands(map, kind)), true);
+            }
+            bool anyBlueprint = map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint).Any(t => t.Faction == Faction.OfPlayer)
+                                || map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame).Any(t => t.Faction == Faction.OfPlayer);
+            workTiles = new List<(Texture2D icon, string title, string line, string from, string per, string act, string why, Action go, bool gameIcon)>
+            {
+                Work(HiredWork.Builders, Hands.Rate(HandsMath.BuildRate(age, 10)), Hands.W("CC_Work_Per_ThousandWork"), anyBlueprint ? null : Hands.W("CC_Work_Why_LayOutFirst")),
+                Work(HiredWork.Harvest, HandsMath.HandsDayWage(1, age).ToString(), Hands.W("CC_Work_Per_DayEach"), null),
+                Work(HiredWork.Haulers, Hands.Share(ServiceMath.HaulCut), Hands.W("CC_Work_Per_Sale"), Haulers.Towns(map).Count == 0 ? Hands.W("CC_Work_Why_NoTown") : null),
+                Work(HiredWork.Doctor, HandsMath.DoctorDayWage(age, ServiceMath.DoctorSkillLeast).ToString(), Hired.W("CC_Hire_Per_Day"), null),
+                Work(HiredWork.Teacher, HandsMath.MasterDayWage(age, ServiceMath.MasterSkillLeast).ToString(), Hired.W("CC_Hire_Per_Day"), null),
+                Work(HiredWork.Tamer, HandsMath.TrainFee(age).ToString(), Hands.W("CC_Work_Per_Trained"), null)
             };
         }
 
         private static float Asks(float x, float y, float w, Map map)
         {
             Tiles(map);
+            y += UiKit.SectionTitle(x, y, w, W("CC_Hire_Board_Defence"), HiredUi.GuardsIcon);
+            y = TileRows(tiles, x, y, w, 150f) + 12f;
+            y += UiKit.SectionTitle(x, y, w, Hands.W("CC_Work_Board_Title"), HandsUi.BuildersIcon);
+            return TileRows(workTiles, x, y, w, 140f);
+        }
+
+        /// <summary>Tiles three to a row (stacked when narrow): each with its icon, what it is, its price from as a silver chip, and its act.</summary>
+        private static float TileRows(List<(Texture2D icon, string title, string line, string from, string per, string act, string why, Action go, bool gameIcon)> list, float x, float y,
+            float w, float th)
+        {
             bool row = w >= 600f;
-            float tw = row ? (w - 20f) / 3f : w, th = 150f;
-            for (int i = 0; i < tiles.Count; i++)
+            float tw = row ? (w - 20f) / 3f : w;
+            for (int i = 0; i < list.Count; i++)
             {
-                var t = tiles[i];
-                var r = row ? new Rect(x + i * (tw + 10f), y, tw, th) : new Rect(x, y + i * (th + 8f), tw, th);
+                var t = list[i];
+                var r = row ? new Rect(x + i % 3 * (tw + 10f), y + i / 3 * (th + 10f), tw, th) : new Rect(x, y + i * (th + 8f), tw, th);
                 UiKit.Card(r, null, false, false);
-                UiKit.Icon(new Rect(r.x + 10f, r.y + 10f, 28f, 28f), t.icon, UiKit.Heading);
+                // The game's own icon for the work in its own colours; Rimfolk's in the heading's.
+                UiKit.Icon(new Rect(r.x + 10f, r.y + 10f, 28f, 28f), t.icon, t.gameIcon ? Color.white : UiKit.Heading);
                 UiKit.LabelFit(new Rect(r.x + 46f, r.y + 8f, r.width - 54f, 24f), t.title, UiKit.Ink, GameFont.Small);
                 UiKit.Paragraph(r.x + 46f, r.y + 30f, r.width - 54f, t.line, UiKit.Faint, GameFont.Tiny);
                 float cy = r.yMax - 62f;
                 UiKit.LabelFit(new Rect(r.x + 10f, cy, 40f, 22f), W("CC_Hire_Ask_From"), UiKit.Faint, GameFont.Tiny);
-                HiredUi.Silver(r.x + 46f, cy, t.from, t.per, W("CC_Hire_Ask_From_Tip"), r.width - 56f);
+                HiredUi.Chip(r.x + 46f, cy, HiredUi.IconOf(ThingDefOf.Silver), Color.white, t.from, t.per, W("CC_Hire_Ask_From_Tip"), r.width - 56f);
                 if (UiKit.ActButton(new Rect(r.x + 10f, r.yMax - 36f, r.width - 20f, 28f), t.act, t.why, t.line)) t.go();
             }
-            return row ? y + th : y + tiles.Count * (th + 8f);
+            return row ? y + (list.Count + 2) / 3 * (th + 10f) - 10f : y + list.Count * (th + 8f);
         }
 
         // ================= A contract =================
@@ -210,6 +242,12 @@ namespace ColonyCouncil
 
         private static float ContractCard(ServiceContract c, float x, float y, float w, int now)
         {
+            // Work and skills have cards of their own (Services/HandsBoard.cs), the same acts along the foot.
+            if (HandsMath.IsHands(c.kind))
+            {
+                float right = x + w - 12f, foot = y + HandsBoard.Height(c, w >= 620f) - 34f;
+                return HandsBoard.Card(c, x, y, w, now, (label, why, tip, go) => Act(ref right, foot, label, why, tip, go));
+            }
             bool wide = w >= 620f;
             float h = c.kind == HiredWork.Bounty ? 96f : wide ? 132f : 232f;
             var r = new Rect(x, y, w, h);
@@ -322,7 +360,13 @@ namespace ColonyCouncil
             UiKit.Steps(lx, ly + 30f, Mathf.Min(360f, w * 0.5f), steps, r.stage == RequestStage.Sending ? 0 : heard == 0 ? 1 : 2);
             float cy = ly + 58f, cx = lx;
             cx += HiredUi.People(cx, cy, r.to, 200f) + 8f;
-            cx += r.kind == HiredWork.Bounty ? HiredUi.Silver(cx, cy, r.silver, W("CC_Hire_WhenDone")) : HiredUi.Silver(cx, cy, r.silver, Hired.Per(r.kind, r.payWhen));
+            if (HandsMath.IsHands(r.kind))
+            {
+                // Work and skills: what the colony offered, and what is held from the stores for it while it is open.
+                if (r.silver > 0) cx += HiredUi.Silver(cx, cy, r.silver, Hands.W("CC_Work_Req_Held"), Hands.W("CC_Work_Win_Held")) + 8f;
+                if (r.kind == HiredWork.Haulers && Haulers.LoadDef(r.work) is ThingDef load) HandsUi.CountChip(cx, cy, load, r.work.loadCount);
+            }
+            else cx += r.kind == HiredWork.Bounty ? HiredUi.Silver(cx, cy, r.silver, W("CC_Hire_WhenDone")) : HiredUi.Silver(cx, cy, r.silver, Hired.Per(r.kind, r.payWhen));
             float ax = rect.xMax - 12f, ay = rect.yMax - 34f;
             Act(ref ax, ay, W("CC_Hire_Act_TakeBack"), null, Services.W("CC_Svc_Withdraw_Tip"), () => Services.Withdraw(r));
             Act(ref ax, ay, W("CC_Hire_Act_Offers"), r.stage == RequestStage.Sending ? Services.W("CC_Svc_Why_NotYet") : null, Services.W("CC_Svc_Gizmo_Offers_Desc"),
@@ -353,11 +397,14 @@ namespace ColonyCouncil
         private static IEnumerable<ServiceRequest> Choosing() =>
             Book?.requests.Where(r => r != null && r.Live && !r.unasked && r.kind != HiredWork.Bounty && r.stage == RequestStage.Open && r.Heard.Any()) ?? Enumerable.Empty<ServiceRequest>();
 
+        /// <summary>Guards and hired hands who stay (they are paid while here, and can be hurt here).</summary>
+        private static bool Staying(HiredWork k) => k == HiredWork.Guards || HandsMath.Stays(k);
+
         private static IEnumerable<ServiceContract> Unpaid() =>
-            Book?.contracts.Where(c => c != null && c.Live && c.kind == HiredWork.Guards && c.missedAt >= 0) ?? Enumerable.Empty<ServiceContract>();
+            Book?.contracts.Where(c => c != null && c.Live && Staying(c.kind) && c.missedAt >= 0) ?? Enumerable.Empty<ServiceContract>();
 
         private static IEnumerable<ServiceContract> Hurt() =>
-            Book?.contracts.Where(c => c != null && c.Live && c.kind == HiredWork.Guards && c.stage == DealStage.Running && c.doctorAsked >= 0 && Now - c.doctorAsked < GenDate.TicksPerDay
+            Book?.contracts.Where(c => c != null && c.Live && Staying(c.kind) && c.stage == DealStage.Running && c.doctorAsked >= 0 && Now - c.doctorAsked < GenDate.TicksPerDay
                                        && Guards.DoctorWhyNot(c) == null) ?? Enumerable.Empty<ServiceContract>();
 
         private static int NeedCount() => Choosing().Count() + Unpaid().Count() + Hurt().Count();
@@ -382,7 +429,8 @@ namespace ColonyCouncil
                     rows.Add(new WeekRow
                     {
                         icon = Icons.Warning, color = UiKit.Danger, faction = c.people,
-                        text = WeekModel.AtHome(c.home, W("CC_Hire_Week_Unpaid", ThingRefs.Link(Services.People(c.people), ThingRefs.Of(c.people)).Named("PEOPLE"))),
+                        text = WeekModel.AtHome(c.home, W(HandsMath.IsHands(c.kind) ? "CC_Work_Week_Unpaid" : "CC_Hire_Week_Unpaid",
+                            ThingRefs.Link(Services.People(c.people), ThingRefs.Of(c.people)).Named("PEOPLE"))),
                         act = W("CC_Hire_Week_Look"), actRun = Open, click = Open, order = c.missedAt, about = c
                     });
                 foreach (var c in Hurt())
@@ -391,7 +439,8 @@ namespace ColonyCouncil
                     rows.Add(new WeekRow
                     {
                         icon = Icons.Heart, color = UiKit.Soon, faction = c.people,
-                        text = WeekModel.AtHome(c.home, W("CC_Hire_Week_Doctor", ThingRefs.Link(Services.People(c.people), ThingRefs.Of(c.people)).Named("PEOPLE"))),
+                        text = WeekModel.AtHome(c.home, W(HandsMath.IsHands(c.kind) ? "CC_Work_Week_Doctor" : "CC_Hire_Week_Doctor",
+                            ThingRefs.Link(Services.People(c.people), ThingRefs.Of(c.people)).Named("PEOPLE"))),
                         act = W("CC_Hire_Act_Doctor"), actRun = () => Guards.SendDoctor(con), click = Open, order = c.doctorAsked, about = c
                     });
                 }
@@ -415,6 +464,21 @@ namespace ColonyCouncil
                 foreach (var c in b.contracts)
                 {
                     if (c == null || !c.Live || c.kind == HiredWork.Bounty) continue;
+                    if (HandsMath.IsHands(c.kind))
+                    {
+                        // Work and skills: a crew's steps (taken, on the road, at work); carriers' trip (taken, the gate, there, the town, back).
+                        bool haul = c.kind == HiredWork.Haulers;
+                        int now = Now;
+                        rows.Add(new WeekRow
+                        {
+                            icon = HiredUi.KindIcon(c.kind), color = UiKit.Warm, faction = c.people,
+                            text = WeekModel.AtHome(c.home, Hands.W("CC_Work_Week_UnderWay", ThingRefs.Link(Services.People(c.people), ThingRefs.Of(c.people)).Named("PEOPLE"),
+                                c.about.Named("ABOUT"))),
+                            steps = haul ? HandsBoard.HaulSteps : HandsBoard.HandSteps, step = haul ? HandsBoard.HaulStepIndex(c, now) : c.stage == DealStage.Agreed ? 1 : 2,
+                            follow = ThingRefs.Of(c.people), click = Open, order = c.made
+                        });
+                        continue;
+                    }
                     bool guards = c.kind == HiredWork.Guards;
                     int step = c.stage == DealStage.Agreed ? 1 : guards ? 2 : c.away < 0 ? 1 : 2;
                     rows.Add(new WeekRow

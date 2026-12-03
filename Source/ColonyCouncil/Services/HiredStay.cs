@@ -27,7 +27,10 @@ namespace ColonyCouncil
         {
             var def = GuardsDefOf.Rimfolk_HiredStayLetter;
             if (def == null || c == null || who == null) return;
-            string body = Hired.W("CC_Hire_Stay_" + why, who.Named("PAWN"), (friend != null ? friend.LabelShort : "").Named("FRIEND"), Services.People(c.people).Named("PEOPLE"))
+            // Hired hands (work and skills) are told as the work they came for, not as guards.
+            string key = (HandsMath.IsHands(c.kind) ? "CC_Work_Stay_" : "CC_Hire_Stay_") + why;
+            string body = Hired.W(key, who.Named("PAWN"), (friend != null ? friend.LabelShort : "").Named("FRIEND"), Services.People(c.people).Named("PEOPLE"),
+                              (HandsMath.IsHands(c.kind) ? Hands.Who(c.kind, c.work?.age ?? 1, c.fighters) : "").Named("WHO"))
                           + "\n\n" + Hired.W("CC_Hire_Stay_Never");
             var letter = (ChoiceLetter_HiredStay)LetterMaker.MakeLetter(Hired.W("CC_Hire_Stay_Label", who.Named("PAWN")), body, def, new LookTargets(who), c.people);
             letter.contract = c.id;

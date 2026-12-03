@@ -362,15 +362,25 @@ namespace ColonyCouncil
         private float OfferCard(ServiceRequest r, ServiceOffer o, float y, float w)
         {
             var ways = Services.Ways(o).ToList();
-            float h = 44f + ways.Count * 32f + (r.kind == HiredWork.Guards ? 18f : 0f);
+            bool hands = HandsMath.IsHands(r.kind);
+            var skill = hands ? Hands.SkillOf(r.kind, r.work) : null;
+            float h = 44f + ways.Count * 32f + (r.kind == HiredWork.Guards ? 18f : 0f) + (skill != null ? 26f : 0f);
             var card = new Rect(0f, y, w, h);
             UiKit.Card(card, o.people?.Color, false, false);
             float x = card.x + 10f;
             x += HiredUi.People(x, card.y + 8f, o.people, 260f) + 8f;
-            UiKit.LabelFit(new Rect(x, card.y + 8f, w - x - 10f, 22f), Services.W("CC_Svc_Reason_" + o.why)
-                                                                     + (r.kind != HiredWork.Bounty ? "  ·  " + Hired.W("CC_Hire_Offer_Sends", o.fighters.Named("COUNT")) : ""), UiKit.Faint,
-                GameFont.Tiny);
+            string sends = r.kind == HiredWork.Bounty ? ""
+                : hands ? "  ·  " + Hands.W("CC_Work_Offer_Sends", Hands.Who(r.kind, Peoples.AgeOf(o.people), Mathf.Max(1, o.fighters)).Named("WHO"))
+                : "  ·  " + Hired.W("CC_Hire_Offer_Sends", o.fighters.Named("COUNT"));
+            string why = hands && o.why == TakerWhy.Calling ? Hands.W("CC_Work_Reason_Fits") : Services.W("CC_Svc_Reason_" + o.why);
+            UiKit.LabelFit(new Rect(x, card.y + 8f, w - x - 10f, 22f), why + sends, UiKit.Faint, GameFont.Tiny);
             float cy = card.y + 36f;
+            if (skill != null)
+            {
+                // Who they send and how skilled: the right person is not always to be found.
+                HandsUi.SkillChip(card.x + 10f, cy - 4f, skill, o.skill, Hands.W("CC_Work_Offer_Skill_Tip"));
+                cy += 26f;
+            }
             if (r.kind == HiredWork.Guards)
             {
                 int shared = Hired.SharedFoes(o.people, out int foes);
@@ -380,12 +390,20 @@ namespace ColonyCouncil
             }
             foreach (var pay in ways)
             {
-                string per = r.kind == HiredWork.Bounty ? Services.W("CC_Svc_Offer_WhenDone") : Hired.Per(r.kind, r.payWhen);
-                HiredUi.Coin(card.x + 10f, cy, pay, o.silver, o.goods, o.count, per, null, w * 0.6f);
+                string per = r.kind == HiredWork.Bounty ? Services.W("CC_Svc_Offer_WhenDone") : hands ? Hands.Per(r.kind, r.work) : Hired.Per(r.kind, r.payWhen);
+                float used = HiredUi.Coin(card.x + 10f, cy, pay, o.silver, o.goods, o.count, pay == ServicePay.Share ? null : per, null, w * 0.6f);
+                // A crew's rate, a doctor's fee an operation, a tamer's for each skill an animal learns: beside the main price.
+                string more = !hands || pay == ServicePay.Share ? null
+                    : r.kind == HiredWork.Builders ? Hands.W("CC_Work_Offer_Rate", Hands.Rate(o.rate).Named("RATE"))
+                    : r.kind == HiredWork.Doctor ? Hands.W("CC_Work_Offer_Fee", o.fee.Named("FEE"))
+                    : r.kind == HiredWork.Tamer && r.work != null && r.work.train ? Hands.W("CC_Work_Offer_TrainFee", o.fee.Named("FEE"))
+                    : r.kind == HiredWork.Haulers && r.work?.errand == HaulErrand.Sell ? Hands.W("CC_Work_Offer_Cut", Hands.Share(o.rate).Named("CUT")) : null;
+                if (more != null) UiKit.LabelFit(new Rect(card.x + 16f + used, cy, w * 0.9f - used - 130f, 22f), more, UiKit.Faint, GameFont.Tiny);
                 string label = Services.W("CC_Svc_TakeIt");
                 float bw = Mathf.Max(110f, UiKit.ActButtonWidth(label));
                 if (UiKit.ActButton(new Rect(card.xMax - bw - 10f, cy - 2f, bw, 26f), label, Services.AcceptWhyNot(r, o, pay),
-                        r.kind == HiredWork.Bounty ? Services.W("CC_Svc_TakeFor_Tip") : Hired.W(r.kind == HiredWork.Escort ? "CC_Hire_TakeFor_TipEscort" : "CC_Hire_TakeFor_TipGuards")))
+                        r.kind == HiredWork.Bounty ? Services.W("CC_Svc_TakeFor_Tip") : hands ? Hands.W("CC_Work_TakeFor_Tip_" + r.kind)
+                        : Hired.W(r.kind == HiredWork.Escort ? "CC_Hire_TakeFor_TipEscort" : "CC_Hire_TakeFor_TipGuards")))
                 {
                     Services.Accept(r, o, pay);
                     Close();
