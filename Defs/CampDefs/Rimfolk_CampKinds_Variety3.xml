@@ -91,6 +91,7 @@
       <li><role>stall</role></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>ordinary</means>
     <works><li>Mine</li><li>Chop</li></works>
     <animals>
       <li><pack>true</pack><kinds><li>Donkey</li><li>Muffalo</li><li>Horse</li><li>Dromedary</li><li MayRequire="vanillaexpanded.vanillaanimalsexpanded">AEXP_IndianElephant</li></kinds><count>1~1</count><at>picket</at></li>
@@ -245,6 +246,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <trade>tailor</trade>
     <works><li>Chop</li><li>Gather</li></works>
     <animals>
       <li><pack>true</pack><kinds><li>Donkey</li><li>Horse</li><li>Muffalo</li></kinds><count>1~1</count><at>picket</at></li>

@@ -341,7 +341,8 @@ public static class CampGrowTests
             foreach (var g in grows)
             {
                 string role = g.Element("role")?.Value ?? "?";
-                Check(growRoles.Contains(role), $"{age}: {role} is a growth the camp knows");
+                // The usual growths, and those of a site that grows (CampSiteGrowMath.SiteRoles: the workshops, a palisade; CampSitesGrowTests).
+                Check(growRoles.Contains(role) || CampSiteGrowMath.SiteRoles.Contains(role), $"{age}: {role} is a growth the camp knows");
                 foreach (var d in g.Element("defs")?.Elements("li") ?? Enumerable.Empty<XElement>())
                 {
                     Check(things.TryGetValue(d.Value, out var t), $"{age} {role}: {d.Value} is in the player's catalogue");

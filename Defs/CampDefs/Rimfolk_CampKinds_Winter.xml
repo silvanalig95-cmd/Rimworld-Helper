@@ -636,6 +636,7 @@
       <li><role>butcher</role></li>
     </structures>
     <sleep>Ring</sleep>
+    <means>ordinary</means>
     <works><li>Hunt</li><li>Chop</li></works>
     <animals>
       <li><kinds><li>Husky</li><li>LabradorRetriever</li></kinds><count>1~2</count><follow>true</follow><named>true</named></li>

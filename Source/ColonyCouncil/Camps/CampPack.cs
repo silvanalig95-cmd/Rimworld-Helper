@@ -48,8 +48,11 @@ namespace ColonyCouncil
             return Buildings().Where(b => !b.Destroyed && b.Spawned && PackFateOf(b, true, hands) is PackFate f && (f == PackFate.Pack || f == PackFate.TakeDown)).ToList();
         }
 
-        private PackFate PackFateOf(Building b, bool orderly, bool hands) =>
-            CampPackMath.Fate(kind.leaves, Portable(b), orderly, hands, ending != "unpaid", StoreTentRole(plans.FirstOrDefault(x => x.def == b.def && x.cell == b.Position)?.role));
+        private PackFate PackFateOf(Building b, bool orderly, bool hands)
+        {
+            string role = plans.FirstOrDefault(x => x.def == b.def && x.cell == b.Position)?.role;
+            return CampPackMath.Fate(kind.leaves, Portable(b), orderly, hands, ending != "unpaid", StoreTentRole(role), CampSiteGrowMath.SiteKeeps(role));
+        }
 
         /// <summary>
         /// Leaving in their own time: they pack first, on the map, for a few hours (CampPackMath.PackHours). False when there

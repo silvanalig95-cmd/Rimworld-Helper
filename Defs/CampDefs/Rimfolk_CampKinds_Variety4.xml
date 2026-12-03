@@ -248,6 +248,7 @@
       <li><role>stall</role></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>ordinary</means>
     <works><li>Gather</li></works>
     <animals>
       <li><kinds><li>Pig</li><li MayRequire="vanillaexpanded.vanillaanimalsexpanded">AEXP_Beagle</li><li>LabradorRetriever</li></kinds><count>1~1</count><follow>true</follow><named>true</named></li>
@@ -493,6 +494,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>ordinary</means>
     <works><li>Chop</li></works>
     <animals>
       <li><pack>true</pack><kinds><li>Muffalo</li><li>Horse</li><li MayRequire="sarg.alphaanimals">AA_Thunderox</li><li MayRequire="spino.megafauna">Aurochs</li><li>Donkey</li></kinds><count>2~2</count><at>picket</at></li>
@@ -729,6 +731,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <trade>none</trade>
     <works><li>Hunt</li><li>Chop</li></works>
     <titles>
       <li>A games team on the road</li>

@@ -198,8 +198,10 @@ public static class CampCrowdTests
         g2.colonyNear = true;
         var g3 = site;
         g3.campNear = true;
-        var g4 = site;
-        g4.standing = 3;
+        // Since 3 December 2026 a site with little left standing still counts (a camp mends it and builds what is gone).
+        var little = site;
+        little.standing = 3;
+        C(CampGroundMath.Worth(little, 2), "a site with little standing is still worth it: they mend it and build what is gone");
         var g5 = site;
         g5.fireStands = false;
         g5.shelterStands = false;
@@ -207,15 +209,18 @@ public static class CampCrowdTests
         g6.beds = 1;
         var g7 = site;
         g7.standing = 0;
-        foreach (var (g, what) in new[] { (g1, "the colony's (claimed)"), (g2, "the colony's land up to it"), (g3, "another camp near or holding it"), (g4, "too little standing"), (g5, "no fire nor shelter"), (g6, "too few beds' places"), (g7, "nothing standing") })
+        foreach (var (g, what) in new[] { (g1, "the colony's (claimed)"), (g2, "the colony's land up to it"), (g3, "another camp near or holding it"), (g5, "no fire nor shelter"), (g6, "too few beds' places"), (g7, "nothing standing") })
             C(!CampGroundMath.Worth(g, 2), "not worth it: " + what);
         var fireOnly = site;
         fireOnly.shelterStands = false;
-        C(CampGroundMath.Worth(fireOnly, 2), "the fire pit alone with enough standing will do");
+        C(CampGroundMath.Worth(fireOnly, 2), "the fire pit alone will do");
         C(CampGroundMath.StillASite(1, false, false) && !CampGroundMath.StillASite(0, false, false) && !CampGroundMath.StillASite(5, true, false) && !CampGroundMath.StillASite(5, false, true),
             "a site while something stands, unclaimed, clear of the colony");
         C(CampGroundMath.People(8, 4, 2) == 4 && CampGroundMath.People(2, 6, 1) == 2 && CampGroundMath.People(3, 1, 2) == 2, "as many as its beds take, never fewer than the kind's fewest");
-        for (int i = 1; i < levels.Length; i++) C(CampGroundMath.ReuseChance(levels[i]) > CampGroundMath.ReuseChance(levels[i - 1]), $"{levels[i]}: the old sites taken more readily");
+        // The chance a camp moves in is no longer the level's (CampSiteGrowMath.TakeChance): a modest chance at a site that
+        // fits, the more camps come the more often it happens by itself (CampSitesGrowTests plays out a long game).
+        C(CampSiteGrowMath.TakeChance(1, 0f, false, false) < 0.5f && CampSiteGrowMath.TakeChance(6, 0f, true, true) <= CampSiteGrowMath.MostChance,
+            "an old site taken only now and then, whatever the level (one in two at most)");
         var one = new List<HoldFacts> { new HoldFacts { people = 1, how = "left" }, new HoldFacts { people = 1, how = "left" } };
         var two = new List<HoldFacts> { new HoldFacts { people = 1, how = "left" }, new HoldFacts { people = 2, how = "left" } };
         var driven = new List<HoldFacts> { new HoldFacts { people = 1, how = "driven" } };

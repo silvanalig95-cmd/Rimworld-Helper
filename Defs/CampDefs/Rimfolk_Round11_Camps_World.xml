@@ -614,6 +614,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <trade>woodcutter</trade>
     <tidy>Careless</tidy>
     <works><li>Chop</li></works>
     <titles>

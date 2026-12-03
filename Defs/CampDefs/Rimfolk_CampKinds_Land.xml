@@ -103,6 +103,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>poor</means>
     <works><li>Fish</li><li>Chop</li><li>Gather</li></works>
     <animals>
       <li><kinds><li>LabradorRetriever</li><li>Husky</li><li MayRequire="vanillaexpanded.vanillaanimalsexpanded">AEXP_Beagle</li><li MayRequire="vanillaexpanded.vanillaanimalsexpanded">AEXP_FrenchBulldog</li></kinds><count>1~1</count><follow>true</follow><named>true</named></li>
@@ -392,6 +393,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Hut</sleep>
+    <trade>cook</trade>
     <works><li>Gather</li></works>
     <titles>
       <li>Harvest hands</li>

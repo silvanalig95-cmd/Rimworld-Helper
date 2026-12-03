@@ -118,7 +118,8 @@ namespace ColonyCouncil
         /// <summary>
         /// What they do with their constructions when they go (CampPackMath.Fate): left standing, nobody's (the default),
         /// taken down (a people whose ways leave no trace, or who don't want to be followed), or handed to the colony (a
-        /// camp hired by contract). Portable furniture they own (bedrolls, tents, stools) is always packed and carried.
+        /// camp hired by contract). Portable furniture they own (bedrolls, tents, stools) is packed and carried, but for what
+        /// a camp that leaves its camp standing leaves to the site (CampSiteGrowMath.SiteKeeps: racks, benches, workshops, stores).
         /// </summary>
         public CampLeaves leaves = CampLeaves.Standing;
         /// <summary>Why this kind takes its constructions down or hands them over (for DESIGN.md and the tests; not shown).</summary>
@@ -310,6 +311,54 @@ namespace ColonyCouncil
         /// <summary>The land has what they come for (see <see cref="needs"/>).</summary>
         public bool FitsMap(Map map) => (needs.NullOrEmpty() || CampLand.Fits(this, map)) && (Worker?.FitsMap(map) ?? true);
 
+        /// <summary>
+        /// What they have to build with (CampSiteGrowMath.MeansFor): poor, ordinary or wellOff. None: by what they are (a
+        /// trader or a stall well-off, those who sleep round the fire or come alone poor, the rest ordinary).
+        /// </summary>
+        public string means;
+        /// <summary>
+        /// Their trade, for their workshop at the camp and the sites that suit them (CampSiteGrowMath.TradeFor, Trades):
+        /// smith, brewer, tailor, hunter, fisher, healer, cook, crafter, miner, woodcutter, herder, trader, faith, or none.
+        /// None given: by their task and first calling.
+        /// </summary>
+        public string trade;
+
+        [Unsaved] private CampMeans? meansInt;
+        [Unsaved] private string tradeInt;
+        [Unsaved] private bool tradeSet;
+        [Unsaved] private bool? ownPlaceInt;
+
+        /// <summary>What they have to build with (CampSiteGrowMath.MeansFor).</summary>
+        public CampMeans Means => meansInt ??= CampSiteGrowMath.MeansFor(trader, structures?.Any(s => s?.role == "stall") ?? false, sleep, people.max, means);
+
+        /// <summary>Their trade (CampSiteGrowMath.TradeFor), null for none.</summary>
+        public string Trade
+        {
+            get
+            {
+                if (!tradeSet)
+                {
+                    tradeInt = CampSiteGrowMath.TradeFor(task?.defName, works.NullOrEmpty() ? null : works[0].ToString(), trader, trade);
+                    tradeSet = true;
+                }
+                return tradeInt;
+            }
+        }
+
+        /// <summary>Its ways say where it pitches (a worker of its own that chooses its place): it never moves into an old site.</summary>
+        public bool PitchesOwnPlace
+        {
+            get
+            {
+                if (ownPlaceInt == null)
+                {
+                    var m = Worker?.GetType().GetMethod(nameof(CampWorker.SiteFor), new[] { typeof(Map), typeof(IntVec3), typeof(bool) });
+                    ownPlaceInt = m != null && m.DeclaringType != typeof(CampWorker);
+                }
+                return ownPlaceInt.Value;
+            }
+        }
+
         /// <summary>A kind with ways of its own (Camps/CampWorker.cs): the peoples' own camps (Peoples/Events/). None: the usual camp.</summary>
         public System.Type workerClass;
 
@@ -353,6 +402,8 @@ namespace ColonyCouncil
             if (seeks != null)
                 foreach (var s in seeks.Where(s => !TravelMath.Known(s)))
                     yield return "seeks names no reason the land can give: " + s;
+            if (!means.NullOrEmpty() && !CampSiteGrowMath.TryMeans(means, out _)) yield return "means must be poor, ordinary or wellOff: " + means;
+            if (!trade.NullOrEmpty() && trade != "none" && !CampSiteGrowMath.Trades.Contains(trade)) yield return "trade names no trade a camp knows: " + trade;
         }
     }
 

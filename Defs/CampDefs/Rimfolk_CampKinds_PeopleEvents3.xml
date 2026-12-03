@@ -216,6 +216,7 @@
       <li><role>table</role></li>
     </structures>
     <sleep>Hut</sleep>
+    <means>wellOff</means>
     <tidy>Orderly</tidy>
     <works><li>Gather</li></works>
     <titles>

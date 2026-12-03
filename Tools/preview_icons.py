@@ -161,6 +161,21 @@ NAMES = {
     "draft": ["Button - Draft.png"],
     "haul": ["Haul.png"],
     "bleeding": ["Bleeding icon.png"],
+    # Old camps' sites (docs/camp-sites-preview.png): the workshops and pieces a site grows, as the game draws them (white
+    # where the game tints them by their stuff), and two peoples' faction icons (white, tinted by the people's colour).
+    "brewery": ["Table brewery south.png"],
+    "butcher table": ["Table butcher south.png", "TableButcher.png"],
+    "fueled smithy south": ["Table smithing fueled south.png", "Fueled smithy.png"],
+    "hand tailor bench": ["Table tailor hand south.png", "TableTailor.png"],
+    "stonecutter table": ["Table stonecutter south.png", "StonecuttersTable.png"],
+    "art bench": ["Table sculpting south.png", "TableSculpting.png"],
+    "fueled stove": ["Table stove fueled south.png"],
+    "small shelf": ["ShelfSmall south.png"],
+    "small altar": ["Small altar.png"],
+    "fence": ["Fence.png"],
+    "column": ["Column.png"],
+    "gentle tribe": ["GentleTribe.png"],
+    "outlanders": ["Civil outlander.png"],
 }
 
 _memo = {}

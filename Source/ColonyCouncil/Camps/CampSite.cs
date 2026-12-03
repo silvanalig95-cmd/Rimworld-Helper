@@ -409,7 +409,8 @@ namespace ColonyCouncil
             }
             spec.windbreak = cold && spec.sleep == CampSleepForm.Ring && pieces.ContainsKey("wall");
             var table = pieces.TryGetValue("table", out var tb) ? tb.Def : null;
-            spec.tables = table == null ? 0 : CampBuildMath.TablesFor(people, days, kind.dines);
+            // By their means (CampSiteGrowMath): poor folk eat round the fire, well-off folk set a table even for a short stay.
+            spec.tables = table == null ? 0 : CampSiteGrowMath.Tables(kind.Means, CampBuildMath.TablesFor(people, days, kind.dines), kind.dines);
             if (table != null)
             {
                 spec.tableW = table.size.x;
@@ -428,7 +429,7 @@ namespace ColonyCouncil
             string store = CampBuildMath.StoreKind(days, pieces.ContainsKey("stash"), pieces.ContainsKey("tentwall") && pieces.ContainsKey("tentdoor"));
             spec.stash = store == "shelf";
             spec.cover = store == "tent";
-            spec.lights = CampBuildMath.LightsFor(people, pieces.ContainsKey("light"));
+            spec.lights = CampSiteGrowMath.Lights(kind.Means, CampBuildMath.LightsFor(people, pieces.ContainsKey("light")));
             return spec;
         }
 

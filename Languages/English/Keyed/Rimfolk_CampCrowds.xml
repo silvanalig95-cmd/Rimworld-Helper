@@ -52,9 +52,58 @@
   <CC_CampGround_Hold_held>a band of {PEOPLE}, who took it from {BY} on day {FROM} and held it a while</CC_CampGround_Hold_held>
   <CC_CampGround_HeldNow>the {NAME} of {FACTION} hold it now</CC_CampGround_HeldNow>
   <CC_CampGround_Contested>A contested spot.</CC_CampGround_Contested>
-  <CC_CampGround_PanelLine>Old camps' sites on our land: {0}.</CC_CampGround_PanelLine>
   <CC_CampGround_GaveWay>{OTHER} came for {GROUND} too; finding the {NAME} there, their {THING} made camp elsewhere, {OPLACE}.</CC_CampGround_GaveWay>
   <CC_CampGround_GaveWaySay>The old camp was taken, so we make ours here.</CC_CampGround_GaveWaySay>
+  <!-- A site that grows as camps come back to it (Camps/CampSiteGrowMath.cs): its stage, its pieces, its card. -->
+  <CC_CampGround_GrownInto>{NAME}, grown into {STAGE}</CC_CampGround_GrownInto>
+  <CC_CampGround_Stage_0>a camp with a fire and tents</CC_CampGround_Stage_0>
+  <CC_CampGround_Stage_1>a camp of huts</CC_CampGround_Stage_1>
+  <CC_CampGround_Stage_2>a settled camp</CC_CampGround_Stage_2>
+  <CC_CampGround_Stage_3>a small hamlet</CC_CampGround_Stage_3>
+  <CC_CampGround_StageLabel_0>Fire and tents</CC_CampGround_StageLabel_0>
+  <CC_CampGround_StageLabel_1>Huts</CC_CampGround_StageLabel_1>
+  <CC_CampGround_StageLabel_2>Settled camp</CC_CampGround_StageLabel_2>
+  <CC_CampGround_StageLabel_3>Small hamlet</CC_CampGround_StageLabel_3>
+  <CC_CampGround_StageTip>How far the site has grown as camps came back to it: a fire with tents or bedrolls; huts with walls and a door, or a windbreak; a settled camp with a fence or palisade, a store and a workshop; a small hamlet with a meeting place by the fire, an altar or a banner, and a pen. Each camp that builds on it raises it a step, as far as its means allow.</CC_CampGround_StageTip>
+  <CC_CampGround_SitesTitle>Old camps' sites</CC_CampGround_SitesTitle>
+  <CC_CampGround_SitesTip>What earlier camps left standing on our land. Now and then a later camp moves into one that suits it, mends it and adds to it.</CC_CampGround_SitesTip>
+  <CC_CampGround_Stands>Standing</CC_CampGround_Stands>
+  <CC_CampGround_NothingStands>Nothing of it stands any more.</CC_CampGround_NothingStands>
+  <CC_CampGround_HoldAdded>Put up: {THING}.</CC_CampGround_HoldAdded>
+  <CC_CampGround_EmptySince>Empty since day {DAY}</CC_CampGround_EmptySince>
+  <CC_CampGround_HeldNowPill>Held now</CC_CampGround_HeldNowPill>
+  <CC_CampGround_ContestedPill>Contested</CC_CampGround_ContestedPill>
+  <CC_CampGround_MoreHolders>and {0} before them</CC_CampGround_MoreHolders>
+  <CC_CampGround_Piece_hut>hut</CC_CampGround_Piece_hut>
+  <CC_CampGround_Piece_tentwall>tents</CC_CampGround_Piece_tentwall>
+  <CC_CampGround_Piece_storewall>store tent</CC_CampGround_Piece_storewall>
+  <CC_CampGround_Piece_fire>fire pit</CC_CampGround_Piece_fire>
+  <CC_CampGround_Piece_wall>windbreak</CC_CampGround_Piece_wall>
+  <CC_CampGround_Piece_windbreak>windbreak</CC_CampGround_Piece_windbreak>
+  <CC_CampGround_Piece_light>lights</CC_CampGround_Piece_light>
+  <CC_CampGround_Piece_picket>hitching spot</CC_CampGround_Piece_picket>
+  <CC_CampGround_Piece_stash>shelf</CC_CampGround_Piece_stash>
+  <CC_CampGround_Piece_stall>stall</CC_CampGround_Piece_stall>
+  <CC_CampGround_Piece_post>lean-to</CC_CampGround_Piece_post>
+  <CC_CampGround_Piece_fence>pen</CC_CampGround_Piece_fence>
+  <CC_CampGround_Piece_fireseat>seats by the fire</CC_CampGround_Piece_fireseat>
+  <CC_CampGround_Piece_drying>drying rack</CC_CampGround_Piece_drying>
+  <CC_CampGround_Piece_stonework>stonecutter's table</CC_CampGround_Piece_stonework>
+  <CC_CampGround_Piece_tailoring>tailor's bench</CC_CampGround_Piece_tailoring>
+  <CC_CampGround_Piece_woodpile>firewood rack</CC_CampGround_Piece_woodpile>
+  <CC_CampGround_Piece_shrine>altar</CC_CampGround_Piece_shrine>
+  <CC_CampGround_Piece_banner>banner</CC_CampGround_Piece_banner>
+  <CC_CampGround_Piece_latrine>latrine</CC_CampGround_Piece_latrine>
+  <CC_CampGround_Piece_basket>food basket</CC_CampGround_Piece_basket>
+  <CC_CampGround_Piece_store>storehouse shelf</CC_CampGround_Piece_store>
+  <CC_CampGround_Piece_forge>forge</CC_CampGround_Piece_forge>
+  <CC_CampGround_Piece_brewery>brewery</CC_CampGround_Piece_brewery>
+  <CC_CampGround_Piece_butchery>butcher's table</CC_CampGround_Piece_butchery>
+  <CC_CampGround_Piece_ailments>shelf of remedies</CC_CampGround_Piece_ailments>
+  <CC_CampGround_Piece_hearth>hearth</CC_CampGround_Piece_hearth>
+  <CC_CampGround_Piece_crafting>crafting bench</CC_CampGround_Piece_crafting>
+  <CC_CampGround_Piece_palisade>palisade</CC_CampGround_Piece_palisade>
+  <CC_CampGround_Piece_spot>work spot</CC_CampGround_Piece_spot>
 
   <!-- ===================== A band against a camp ===================== -->
 

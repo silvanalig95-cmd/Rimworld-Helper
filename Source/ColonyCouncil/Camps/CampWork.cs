@@ -531,7 +531,14 @@ namespace ColonyCouncil
             }
             if (camp.lastCookDay != GenDate.DaysPassed && GenLocalDate.HourOfDay(camp.map) >= 16 && !Busy(camp, CampDefOf.Council_CampCook)
                 && (pawn == Cook(camp) || hour >= 19) && !pawn.WorkTagIsDisabled(WorkTags.Cooking))
+            {
+                // At the hearth their site grew, where one stands (CampSiteGrowMath: a cook's workshop, a hamlet's meeting place).
+                var hearth = camp.Standing("hearth");
+                if (hearth != null && CellFinder.TryFindRandomCellNear(hearth.Position, camp.map, 2, c => !hearth.OccupiedRect().Contains(c) && c.Standable(camp.map) && c.GetEdifice(camp.map) == null && c.GetFirstPawn(camp.map) == null, out var by)
+                    && pawn.CanReach(by, PathEndMode.OnCell, Danger.Some))
+                    return JobMaker.MakeJob(CampDefOf.Council_CampCook, by, hearth.Position);
                 return JobMaker.MakeJob(CampDefOf.Council_CampCook, SitCell(camp, pawn), camp.FireCell);
+            }
             return null;
         }
 
@@ -647,7 +654,8 @@ namespace ColonyCouncil
                 var herdJob = HerdTask(camp, pawn);
                 if (herdJob != null) return herdJob;
             }
-            var at = camp.plans.FirstOrDefault(p => p.role == camp.kind.taskAt)?.Built(map, camp.faction);
+            // At their trade's workshop where one stands (the smith at the forge, the healer at the shelf of remedies), else where their kind works.
+            var at = camp.TradeWorkshop() ?? camp.plans.FirstOrDefault(p => p.role == camp.kind.taskAt)?.Built(map, camp.faction);
             if (at != null)
             {
                 face = at;

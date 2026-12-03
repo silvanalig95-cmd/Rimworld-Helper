@@ -19,7 +19,14 @@
        woodcutters, of the logs they cut); shrine (Ideology's small altar, for a people of a faith); banner (VFE Medieval 2's
        heraldic standing banner) and imperialbanner (VFE Empire's, for the Empire's people); latrine (Dubs Bad Hygiene's pit
        latrine); basket (LWM's Deep Storage food basket, a second store for their food). Seats round the fire are the kit's
-       seat, a second store for other goods the kit's stash. -->
+       seat, a second store for other goods the kit's stash.
+       A site that camps come back to grows (Source/ColonyCouncil/Camps/CampSiteGrowMath.cs): each trade's workshop, worked at
+       on the map, and the steps a site grows through. forge (the game's fueled smithy, for smiths); brewery (for brewers);
+       butchery (the butcher's table, for hunters and fishers); crafting (VFE Classical's crafting bench, else the game's art
+       bench, for crafters); ailments (VFE Medieval 2's ailments shelf, else a small shelf, for healers); hearth (VFE Medieval
+       2's hearth or VFE Tribals' large fire, else a campfire or a fueled stove, for cooks); palisade (VFE Medieval 2's
+       palisade or VFE Architect's chain link fence, else the game's fence, along a site's far side). A windbreak a site grows
+       is the kit's wall. -->
 
   <ColonyCouncil.CampKitDef>
     <defName>Rimfolk_CampKit_Tribal</defName>
@@ -55,6 +62,12 @@
       <li><role>imperialbanner</role><defs><li MayRequire="oskarpotocki.vfe.empire">VFEE_ImperialBanner</li></defs><stuff><li>Leather_Plain</li><li>Cloth</li></stuff></li>
       <li><role>latrine</role><defs><li MayRequire="dubwise.dubsbadhygiene">PitLatrine</li></defs><stuff><li>WoodLog</li></stuff></li>
       <li><role>basket</role><defs><li MayRequire="lwm.deepstorage">LWM_Food_Basket</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <!-- A site that grows (CampSiteGrowMath): the trades' workshops, a hearth, a palisade. -->
+      <li><role>brewery</role><defs><li>Brewery</li></defs></li>
+      <li><role>butchery</role><defs><li>TableButcher</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>crafting</role><defs><li MayRequire="oskarpotocki.vfe.classical">VFEC_CraftingBench</li><li>TableSculpting</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>hearth</role><defs><li MayRequire="oskarpotocki.vfe.tribals">VFET_LargeFire</li><li>Campfire</li></defs></li>
+      <li><role>palisade</role><defs><li MayRequire="oskarpotocki.vfe.medieval2">VFEM2_Palisade</li><li>Fence</li></defs><stuff><li>WoodLog</li></stuff></li>
     </grows>
   </ColonyCouncil.CampKitDef>
 
@@ -92,6 +105,14 @@
       <li><role>imperialbanner</role><defs><li MayRequire="oskarpotocki.vfe.empire">VFEE_ImperialBanner</li></defs><stuff><li>Cloth</li><li>Leather_Plain</li></stuff></li>
       <li><role>latrine</role><defs><li MayRequire="dubwise.dubsbadhygiene">PitLatrine</li></defs><stuff><li>WoodLog</li></stuff></li>
       <li><role>basket</role><defs><li MayRequire="lwm.deepstorage">LWM_Food_Basket</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <!-- A site that grows (CampSiteGrowMath): the trades' workshops, a hearth, a palisade. -->
+      <li><role>forge</role><defs><li>FueledSmithy</li></defs></li>
+      <li><role>brewery</role><defs><li>Brewery</li></defs></li>
+      <li><role>butchery</role><defs><li>TableButcher</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>crafting</role><defs><li MayRequire="oskarpotocki.vfe.classical">VFEC_CraftingBench</li><li>TableSculpting</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>ailments</role><defs><li MayRequire="oskarpotocki.vfe.medieval2">VFEM2_AilmentsShelf</li><li>ShelfSmall</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>hearth</role><defs><li MayRequire="oskarpotocki.vfe.medieval2">VFEM2_Hearth</li><li MayRequire="oskarpotocki.vfe.tribals">VFET_LargeFire</li><li>Campfire</li></defs></li>
+      <li><role>palisade</role><defs><li MayRequire="oskarpotocki.vfe.medieval2">VFEM2_Palisade</li><li>Fence</li></defs><stuff><li>WoodLog</li></stuff></li>
     </grows>
   </ColonyCouncil.CampKitDef>
 
@@ -129,6 +150,14 @@
       <li><role>imperialbanner</role><defs><li MayRequire="oskarpotocki.vfe.empire">VFEE_ImperialBanner</li></defs><stuff><li>Cloth</li><li>Synthread</li><li>Leather_Plain</li></stuff></li>
       <li><role>latrine</role><defs><li MayRequire="dubwise.dubsbadhygiene">PitLatrine</li></defs><stuff><li>WoodLog</li></stuff></li>
       <li><role>basket</role><defs><li MayRequire="lwm.deepstorage">LWM_Food_Basket</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <!-- A site that grows (CampSiteGrowMath): the trades' workshops, a hearth, a fence round it. -->
+      <li><role>forge</role><defs><li>FueledSmithy</li></defs></li>
+      <li><role>brewery</role><defs><li>Brewery</li></defs></li>
+      <li><role>butchery</role><defs><li>TableButcher</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>crafting</role><defs><li MayRequire="oskarpotocki.vfe.classical">VFEC_CraftingBench</li><li>TableSculpting</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>ailments</role><defs><li MayRequire="oskarpotocki.vfe.medieval2">VFEM2_AilmentsShelf</li><li>ShelfSmall</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>hearth</role><defs><li MayRequire="oskarpotocki.vfe.medieval2">VFEM2_Hearth</li><li>FueledStove</li></defs></li>
+      <li><role>palisade</role><defs><li MayRequire="vanillaexpanded.vfearchitect">VFEArch_ChainlinkFence</li><li>Fence</li></defs><stuff><li>Steel</li><li>WoodLog</li></stuff></li>
     </grows>
   </ColonyCouncil.CampKitDef>
 
@@ -166,6 +195,14 @@
       <li><role>imperialbanner</role><defs><li MayRequire="oskarpotocki.vfe.empire">VFEE_ImperialBanner</li></defs><stuff><li>Synthread</li><li>Cloth</li><li>Leather_Plain</li></stuff></li>
       <li><role>latrine</role><defs><li MayRequire="dubwise.dubsbadhygiene">PitLatrine</li></defs><stuff><li>WoodLog</li></stuff></li>
       <li><role>basket</role><defs><li MayRequire="lwm.deepstorage">LWM_Food_Basket</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <!-- A site that grows (CampSiteGrowMath): the trades' workshops, a hearth, a fence round it. -->
+      <li><role>forge</role><defs><li>FueledSmithy</li></defs></li>
+      <li><role>brewery</role><defs><li>Brewery</li></defs></li>
+      <li><role>butchery</role><defs><li>TableButcher</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>crafting</role><defs><li MayRequire="oskarpotocki.vfe.classical">VFEC_CraftingBench</li><li>TableSculpting</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <li><role>ailments</role><defs><li MayRequire="oskarpotocki.vfe.medieval2">VFEM2_AilmentsShelf</li><li>ShelfSmall</li></defs><stuff><li>Steel</li><li>WoodLog</li></stuff></li>
+      <li><role>hearth</role><defs><li MayRequire="oskarpotocki.vfe.medieval2">VFEM2_Hearth</li><li>FueledStove</li></defs></li>
+      <li><role>palisade</role><defs><li MayRequire="vanillaexpanded.vfearchitect">VFEArch_ChainlinkFence</li><li>Fence</li></defs><stuff><li>Steel</li><li>WoodLog</li></stuff></li>
     </grows>
   </ColonyCouncil.CampKitDef>
 

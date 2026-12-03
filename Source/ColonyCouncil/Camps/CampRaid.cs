@@ -264,7 +264,7 @@ namespace ColonyCouncil
         public string GroundPanelLine()
         {
             var g = groundId >= 0 ? CampGrounds.ById(groundId) : null;
-            return g == null ? null : CampGrounds.Says(this, "CC_CampGround_CardLine", g.name);
+            return g == null ? null : CampGrounds.Says(this, "CC_CampGround_CardLine", CampGrounds.Title(g));
         }
 
         /// <summary>The World page's line for a band come against them, or null.</summary>

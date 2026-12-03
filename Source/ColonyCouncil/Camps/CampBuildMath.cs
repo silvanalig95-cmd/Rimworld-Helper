@@ -165,6 +165,12 @@ namespace ColonyCouncil
         public bool looseFood;
         /// <summary>The role has a piece in this game that their people know how to build (the kit's, their age, the player's mods).</summary>
         public Func<string, bool> has;
+        /// <summary>What they have to build with (CampKindDef.Means; Ordinary unless said) and their trade (CampKindDef.Trade; null for none).</summary>
+        public CampMeans means;
+        public string trade;
+        /// <summary>They moved into an old site (CampGround), grown so far (CampSiteGrowMath.StageOf), and a hut or a windbreak stands there.</summary>
+        public bool atSite, sheltered;
+        public int stage;
     }
 
     /// <summary>
@@ -985,7 +991,8 @@ namespace ColonyCouncil
         /// </summary>
         public static List<string> GrowWants(GrowFacts f)
         {
-            var own = new List<string>();
+            // Their trade's workshop first of their own (CampSiteGrowMath.Workshops): the smith's forge, the healer's shelf...
+            var own = CampSiteGrowMath.Workshops(f.trade).Where(r => r != "store" && r != "shrine").ToList();
             if (f.beasts) own.Add("fence");
             if (f.hunts) own.Add("drying");
             if (f.calling == "Mine") own.Add("stonework");
@@ -993,12 +1000,16 @@ namespace ColonyCouncil
             if (f.calling == "Chop") own.Add("woodpile");
             if (f.faith && !f.ownSpot) own.Add("shrine");
             var common = new List<string>();
+            // Well-off folk staying a while put up a storehouse for their goods first of all.
+            if (f.means == CampMeans.WellOff && f.days >= 4f) common.Add("store");
             if (f.dines && f.people >= 2) common.Add("fireseat");
             if (f.stash && f.days >= 4f) common.Add("post");
             if (f.people >= 4 && f.days >= 4f) common.Add("latrine");
             if (f.days >= 5f && (f.empire || f.age != "tribal")) common.Add("banner");
             var list = new List<string>();
             if (f.loose > 0) list.Add(f.looseFood && (f.has == null || f.has("basket")) ? "basket" : "store");
+            // At an old site, its next step comes first (CampSiteGrowMath.StageWants).
+            list.AddRange(CampSiteGrowMath.StageWants(f));
             int i = 0, j = 0;
             while (i < own.Count || j < common.Count)
             {
@@ -1010,10 +1021,23 @@ namespace ColonyCouncil
 
         /// <summary>The next thing they add: the first wanted they haven't built or tried; null when there's nothing left, or they've grown as much as the stay allows.</summary>
         public static string GrowNext(GrowFacts f, ICollection<string> done, int grown) =>
-            grown >= GrowCeiling(f.people, f.days) ? null : GrowWants(f).FirstOrDefault(r => done == null || !done.Contains(r));
+            grown >= GrowCeilingFor(f) ? null : GrowWants(f).FirstOrDefault(r => done == null || !done.Contains(r));
 
-        /// <summary>How many pieces one addition is: a seat round the fire for each of them up to four, four posts for a lean-to, one of the rest (a pen's fences are counted when it's placed).</summary>
-        public static int GrowPieces(string role, int people) => role == "fireseat" ? Math.Max(2, Math.Min(4, people)) : role == "post" ? 4 : role == "fence" ? 16 : 1;
+        /// <summary>How many times this camp adds to itself: <see cref="GrowCeiling"/> by its means and whether it builds on an old site (CampSiteGrowMath.Ceiling).</summary>
+        public static int GrowCeilingFor(GrowFacts f) => CampSiteGrowMath.Ceiling(f.means, GrowCeiling(f.people, f.days), f.atSite);
+
+        /// <summary>An addition a camp makes over its stay: the usual ones and those of a site that grows (CampSiteGrowMath.SiteRoles).</summary>
+        public static bool IsGrowth(string role) => GrowRoles.Contains(role) || CampSiteGrowMath.SiteRoles.Contains(role);
+
+        /// <summary>
+        /// How many pieces one addition is: a seat round the fire for each of them up to four, four posts for a lean-to, five
+        /// lengths of a windbreak, nine of a palisade, one of the rest (a pen's fences are counted when it's placed).
+        /// </summary>
+        public static int GrowPieces(string role, int people) =>
+            role == "fireseat" ? Math.Max(2, Math.Min(4, people)) : role == "post" ? 4 : role == "fence" ? 16 : role == "windbreak" ? WindbreakLength : role == "palisade" ? PalisadeLength : 1;
+
+        /// <summary>A windbreak's lengths, put up behind the fire, and a palisade's, along the site's far side.</summary>
+        public const int WindbreakLength = 5, PalisadeLength = 9;
 
         /// <summary>A piece's front cell: where one stands to use it (a bench's place to stand), the middle of its side by its facing.</summary>
         public static (int x, int z) FrontCell(CampPiece p)
@@ -1071,8 +1095,38 @@ namespace ColonyCouncil
                 case "banner": return GrowOne(g, role, (0, 0), w, d, 6, Reach, p => p.maxZ <= -4);
                 case "latrine":
                     return GrowOne(g, role, (0, 0), w, d, 7, Reach, p => p.minZ >= 3 && site.beds.All(b => Math.Abs(b.x - p.minX) + Math.Abs(b.z - p.minZ) >= 5));
+                // A site that grows (CampSiteGrowMath): the trade's workshops near the fire, the butcher's table by the
+                // butcher's spot, a windbreak behind the fire, a palisade along the far side.
+                case "forge":
+                case "brewery":
+                case "crafting":
+                case "ailments": return GrowOne(g, role, (0, 0), w, d, 3, 8, null);
+                case "hearth": return GrowOne(g, role, (0, 0), w, d, 3, 6, null);
+                case "butchery": return GrowOne(g, role, site.butcher ?? (0, 0), w, d, site.butcher.HasValue ? 2 : 3, site.butcher.HasValue ? 5 : 8, null);
+                case "windbreak": return Row(g, role, Math.Max(3, count), 3, 6);
+                case "palisade": return Row(g, role, Math.Max(3, count), 7, Reach);
                 default: return null;
             }
+        }
+
+        /// <summary>
+        /// A straight row of lengths (a windbreak, a palisade) <paramref name="from"/> to <paramref name="to"/> cells out from
+        /// the fire, on the far side from the colony first, then the sides; two shorter if the full length won't fit.
+        /// </summary>
+        private static List<CampPiece> Row(Grid g, string role, int length, int from, int to)
+        {
+            var places = new List<(List<CampPiece>, List<(int, int)>)>();
+            foreach (int side in new[] { 0, 1, 3 })
+                foreach (int len in new[] { length, length - 2 }.Where(l => l >= 3).Distinct())
+                    for (int z = from; z <= to; z++)
+                        foreach (int shift in new[] { 0, -1, 1, -2, 2, -3, 3 })
+                        {
+                            var line = new List<CampPiece>();
+                            for (int x = 0; x < len; x++) line.Add(new CampPiece { role = role, minX = x - len / 2 + shift, maxX = x - len / 2 + shift, minZ = z, maxZ = z });
+                            places.Add((Turned(line, side, 0, 0), new List<(int, int)>()));
+                        }
+            var layout = new CampLayout();
+            return Place(g, places, layout) ? layout.pieces : null;
         }
 
         /// <summary>A piece (or a few) placed where it fits, nearest <paramref name="at"/> first, the far side from the colony first, its front toward the fire and kept free.</summary>

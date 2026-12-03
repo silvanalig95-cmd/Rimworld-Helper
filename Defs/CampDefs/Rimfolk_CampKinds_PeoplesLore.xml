@@ -59,6 +59,7 @@
       <li><role>stall</role></li>
     </structures>
     <sleep>Tents</sleep>
+    <trade>brewer</trade>
     <works><li>Chop</li><li>Gather</li></works>
     <!-- Their pack beasts (their own caravans' kind where the land allows) tethered by the stash, with the crates and the
          fodder beside them; porters carry goods between the beasts and the stall all day. -->

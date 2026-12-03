@@ -5603,11 +5603,9 @@ and these places become contested spots". Their map is 275 by 275.
   nobody's, leaves a site (`CampGrounds.Left`, from `Finish`): its layout as it was (the beds' places too), a name ("the old
   camp by the water", "in the trees", "under the rocks", else "the old camp of the woodcutters", with the way it lies from
   the colony when another has the same name), and who held it (people, kind, days, and left, driven off by whom, or sent
-  on by the colony), the newest six of each; six sites a home. A new camp takes one over (`Choose`: the level's reuse
-  chance, 0.5 to 0.8; a kind that pitches anywhere and leaves its constructions standing; `Worth`: fire pit or shelter
-  standing, four in ten of its constructions, beds' places for the kind's fewest, nothing the colony's, nothing of the
-  colony's near, no camp near; the people who held it before three times as likely), as many as its beds take
-  (`People`). Arriving, they take over what stands (`TakeOver`: the game's own buildings, their faction set, in their
+  on by the colony), the newest six of each; six sites a home. A new camp takes one over now and then (`Choose`; since
+  3 December 2026 by `CampSiteGrowMath`: who may, which sites fit and the modest chance, in "Old camps' sites that grow"
+  below), as many as its beds take (`People`). Arriving, they take over what stands (`TakeOver`: the game's own buildings, their faction set, in their
   group's keeping; mended by their own mend work), build anew what is missing of its shelter, fire, windbreak, lights and
   table, a bed in each place (their own kind's where it fits), and say what they took over. Nothing is carried for what
   stands. A site is let go once nothing of it stands, the colony claims it with the game's own claim (told once), or
@@ -5834,7 +5832,8 @@ then) and never set down again.
   (`CC_CampGrow_Done`: "The surveyors have put up a lean-to over their stash at their camp."), and one of them said a
   line as they began (`[grow]`, Rimfolk_Pool_CampWork). Going, what they added is packed or left by the rules of the
   rest: what can be uninstalled (stools, a shelf, a basket, a bench, a banner, the altar, the latrine) is packed and
-  carried in their last hours; the posts and fences, and anything that can't be uninstalled, stand where they are,
+  carried in their last hours (since 3 December 2026 a kind that leaves its camp standing leaves these to the site:
+  `CampSiteGrowMath.SiteKeeps`, below); the posts and fences, and anything that can't be uninstalled, stand where they are,
   nobody's (taken down by a kind that leaves no trace, the lean-to's roof first); the leaving message names a lean-to,
   a pen and seats round the fire left standing. An old site's next camp takes over what stands of it
   and adds only what it lacks.
@@ -5969,7 +5968,8 @@ over the stash halves it, and only a shelf or a closed, roofed room stops it.
 - **Taken home** (`CampPackMath.Fate` with `store`, `CampPack.Packed`): the store tent goes with them whatever their kind
   does with the rest, its roof first, a door that can be uninstalled packed, the walls taken down and three quarters of
   their materials carried; left only when they go in a hurry or have no hands for it ("their store tent" in the leaving
-  words). A shelf is packed as before. An old camp's site builds its store again when it is gone (`CampGround.Core`).
+  words). A shelf is packed as before (since 3 December 2026 left to the site by a kind that leaves its camp standing:
+  `CampSiteGrowMath.SiteKeeps`). An old camp's site builds its store again when it is gone (`CampGround.Core`).
 - **Every age**: by the camp's own people's age and what they know (their kit and the player's mods), the colony's age
   playing no part. **The camp's own**: the store is of their people (their faction), their goods in it forbidden to the
   colony; it stands within the camp's reach of ten cells and never on the colony's ground, as every piece of theirs.
@@ -5989,6 +5989,109 @@ over the stash halves it, and only a shelf or a closed, roofed room stops it.
 - **Not checked without the game**: that the game counts the roofed store tent a closed room (no "outdoors" on the
   things in it), the haul onto its floor by a camp's people, things set down at the stash landing inside it first, the
   repacking job, the walls and door taken down, and a mod's shelf (Deep Storage's, the food basket) keeping or not.
+
+### Old camps' sites that grow, camps by their means and trade (the player's go, 3 December 2026)
+
+The player: "also i don't think i've ever had a camp reuse and build up on a previous' camps gear, this should especially
+be more frequent once more camps appear and over time. they should also build more elaborate structures, productions
+etc., over time and depending on what the camp does. not just always some very basic furniture and that's it. it should
+be depending on the camp, maybe a group of poor fishers will only set up tents, a more advanced camp will build more
+elaborate structures etc., or a camp builds up on what is already there"; the go: "camp proposals all sound great! camps
+shouldn't necessarily be forced to reuse an old camp, but it should be used when it makes sense, and only a rarity".
+
+Why no camp ever moved in: `CampGroundMath.Worth` wanted four in ten of a site's pieces standing, but a camp packs
+everything that can be uninstalled (beds, tables, stools, its shelf, benches), so most sites stood well under it; and a
+site counted as near the colony as soon as the colony's home area reached near it. Now `Worth` asks only
+that something stands (the fire pit or a shelter, beds' places), the colony's nearness is its zones and buildings
+(`CampGrounds.ColonyNear`), and what camps add to a site stays there.
+
+- **Who may move in** (`CampSiteGrowMath.MayMoveIn`, `CampKindDef.PitchesOwnPlace`): a kind that leaves its camp
+  standing, comes in peace and pitches anywhere: no place it needs (`PlaceNeeds`: fish, ice, ruins, monolith, edge,
+  woods, stone, wildHerd), no work at a crashed hull, no worker that picks its own place (`SiteFor` overridden, read once
+  by reflection). 0.70 of the kinds' weight may.
+- **Which sites fit** (`Fits`, `Lies`, `SuitsMeans`, `SuitsTrade`, `CampGrounds.Choose`): none of it the colony's,
+  nothing the colony built near, no camp near, nobody hostile to them holding it, its fire pit or a shelter standing,
+  beds' places for their fewest; it suits their means (poor folk a site of stage 1 at most, well-off folk one with
+  shelter standing or of stage 1 or more) and their trade (fishers by water, miners by rock, woodcutters among trees, by
+  `CampGround.lies`: six water cells, eight rock or ten trees among half the cells within 11 of its fire, worked out
+  once and saved). Among the sites that fit, `SiteWeight`: their own people's three times, one with their trade's
+  workshop twice, a well-held one up to twice.
+- **How often** (`TakeChance`, `Fade`): 0.35 at a site held once, 0.075 more for each stay after, 0.5 at most; times 1.3
+  for their own people's site and 1.2 for one with their trade's workshop, still 0.5 at most; full for 15 days after the
+  last camp left, then fading over 90 days to 0.35 of itself. `CampGroundMath.ReuseChance` (0.5 to 0.8 by the level) is
+  gone: the level sets only how often camps come, so more camps make it more common by themselves. The long game in
+  `CampSitesGrowTests` (300 games of ten years, the kinds' own weights, the level's daily chance): of the camps that come
+  once a site stands, 0.147 move in at Usual (one in 6.8, 14.8 camps a game), one in 8.2 at Rare, one in 5.2 at Many,
+  one in 4.0 at Crowded; 161 sites became settled camps at Usual over the 300 games, 2659 at Crowded and 319 hamlets.
+- **Stages** (`StageOf`, `StageAfter`, `MaxStage`, `CampGround.stage`): 0 a fire with tents or bedrolls; 1 huts (a hut,
+  a door, walls or a windbreak); 2 a settled camp (that and two of a fence or palisade, a store, a workshop); 3 a small
+  hamlet (that and two of seats round the fire or a hearth, an altar or a banner, a pen). Set as the camp leaves
+  (`CampGrounds.Left`): a new site at most 1; a stay that built raises it one step at most, never past what stands nor
+  past the means' reach (poor 0, ordinary 2, well-off 3) unless it was there already; a stay that built nothing keeps it.
+  Each day an empty site falls back to what still stands (`Daily`). From stage 2 the site's name says it ("the old camp
+  by the water, grown into a small hamlet", `CampGrounds.Title`, in the take-over, claim, raid and history words).
+- **By their means** (`CampMeans`, `MeansFor`, `CampKindDef.means`): poor, ordinary or well-off by rule (a trader or a
+  stall well-off; sleeping round the fire, or one person at most, poor; else ordinary), the def's `means` over it.
+  Set in the defs for 17 kinds: poor the fishers, refugees, the flooded-out, rag-pickers and the war party; well-off the
+  surveyors, the wardens, the lord's hunt and the field sickhouse; ordinary the prospectors, herb-gatherers,
+  stonecutters, mushroom pickers, drovers, herd followers, stranded carters and the lone healer. Of 116 kinds: 27 poor,
+  70 ordinary, 19 well-off. What it changes: the table (`Tables`: poor none, well-off one even for a short stay), the
+  lights (`Lights`: poor one at most, well-off one more, three at most), how much they add (`Ceiling`: poor once at
+  most, ordinary as before and once more at an old site, well-off once more and once more again at an old site, six at
+  most), a well-off camp's storehouse shelf from four days, the stage they raise a site to and which sites suit them.
+- **Their trade and its workshop** (`TradeFor`, `Workshops`, `CampKindDef.trade`): by the def's `trade`, else their task
+  (the smith's forge, healing and tending, sorting herbs, herding, the stall, prayer or a vigil, prospecting, dressing
+  stone, splitting logs, stretching pelts, mending lines), else their first work (hunt, fish, mine), else a trader.
+  Set in the defs for 12 kinds (the league's winter quarters brewers, dyers and shearers tailors, cheesemakers and
+  harvest hands cooks, eel-trappers and seiners fishers, charcoal-burners woodcutters, woodcarvers and instrument-makers
+  crafters, wildfowlers hunters, the games team none); 53 of 116 kinds have a trade. The workshops are the kits' grows
+  (`Defs/CampDefs/Rimfolk_CampKits.xml`, each `MayRequire`d def before the game's own): forge `FueledSmithy` (medieval
+  and later); brewery `Brewery`; butchery `TableButcher`; crafting `VFEC_CraftingBench` (Vanilla Factions Expanded -
+  Classical), else `TableSculpting`; ailments `VFEM2_AilmentsShelf` (Medieval 2, medieval and later), else
+  `ShelfSmall`; hearth `VFEM2_Hearth` (Medieval 2), `VFET_LargeFire` (Tribals), else `Campfire` (tribal, medieval) or
+  `FueledStove` (industrial, spacer); palisade `VFEM2_Palisade` (Medieval 2; tribal and medieval) or
+  `VFEArch_ChainlinkFence` (Architect; industrial and spacer), else `Fence`; a windbreak is the kit's wall. The tailor's
+  bench, drying rack, stonecutter's table, firewood rack, store and altar are the grows of before. All checked against
+  the player's active mods (`python3 Tools/poolcheck.py`). They come first among what a camp adds (`GrowWants`), placed
+  by `CampBuildMath.GrowPlace` (a bench three to eight cells from the fire, the hearth three to six, the butcher's table
+  by the butcher's spot, a windbreak a straight row of five three to six cells out, a palisade a row of nine seven to
+  ten cells out, each on the far side from the colony first, else a flank, `Row`). Worked on the map: their day's task
+  at their trade's workshop where it stands (`Camp.TradeWorkshop`, `CampWork.Task`), supper cooked at the hearth (`Standing("hearth")`), their crafting at their
+  trade's workshop first (`CampDay.CraftSpots`), and what is made at a workshop goes into their trader's stock to sell
+  when their trader is at the camp (`Crafted`).
+- **What a camp at an old site builds** (`StageWants`, before the rest of `GrowWants`): to stage 1 a windbreak where
+  nothing shelters the fire; to 2 a palisade and their workshop, else a store; to 3 a hearth for cooks or else seats, an
+  altar for a people of a faith or else a banner, a pen for their beasts. `GrowFacts` carries `means`, `trade`, `atSite`,
+  `stage` and `sheltered` (`CampGrow.GrowFactsNow`).
+- **What stays** (`SiteKeeps`, `CampPackMath.Fate`'s `siteKeeps`, `CampPack.PackFateOf`): a kind that leaves its camp
+  standing leaves what camps add to a site even where it could be carried (posts, a pen, seats round the fire, racks,
+  benches, the workshops, a windbreak, a palisade, the altar, a banner, a latrine, the stores); beds, tables and their
+  seats, the stall, lights and a store tent go with them as before; a kind that leaves no trace takes all of it.
+- **History** (`CampHold.added`, at most `MostAdded` 8): what each camp put up at the site (not what it took over),
+  shown under its line.
+- **Shown** (`Camps/CampSitesUI.cs`, UiKit): on a camp's card at an old site, the site's stage pill (its colour by
+  stage, the building icon and three steps) and chips of what stands there, each with its building's own icon
+  (`DialogsUi.Item`); with no camp on the land, "Old camps' sites" (`Icons.History`, the count) under the reason none
+  has come: a card for each site with its title (a click goes to it on the map), its stage pill, "Held now",
+  "Contested" or "Empty since day N" pills, the chips, and a timeline of who held it (each people's icon and colour,
+  days, how they left, "Put up: ..."), four lines and "and N before them". Preview: `docs/camp-sites-preview.png`
+  (`Tools/camp_sites_preview.py`).
+- **Saved**: `CampGround.stage`, `lies`, `CampHold.added` (modelled in `Tools/save_estimate.py`: six sites, six
+  holders, eight roles). No new Sched slot: the stage falls back in the sites' own daily pass.
+- **Code map**: `Camps/CampSiteGrowMath.cs` (pure, linked in `Tools/Tests/Tests.csproj`), `CampBuildMath.cs`
+  (`GrowFacts`, `GrowWants`, `GrowCeilingFor`, `IsGrowth`, `GrowPlace`, `Row`), `CampGroundMath.cs` (`Worth`),
+  `CampGround.cs` (`Choose`, `Left`, `Daily`, `Title`, `StandingRoles`, `LiesOf`), `CampGrow.cs`, `CampKit.cs` (the
+  windbreak), `CampKindDef.cs` (`means`, `trade`, `PitchesOwnPlace`), `CampSite.cs` (`SpecFor`), `CampDay.cs`,
+  `CampWork.cs`, `CampPack.cs`, `CampPackMath.cs`, `CampRaid.cs`, `CampUI.cs`, `CampSitesUI.cs`; the kinds' defs; Keyed
+  `Rimfolk_CampCrowds.xml` (`CC_CampGround_*`), `Rimfolk_Camps.xml` (`CC_CampGrow_What_*`).
+- **Tests**: `Tools/Tests/CampSitesGrowTests.cs` (who may, every kind's means, trade and whether it may, the fit rules,
+  the chance and its fade, the long game at each level, the stages, the ceilings and wants, the kits' workshops in every
+  age, each new piece placed on open ground and among trees, what stays, the saved shape, the words);
+  `CampCrowdTests` and `CampGrowTests` updated to the new rules.
+- **Not checked without the game**: the workshops' own recipes at a camp (a brewery without hops makes nothing, and
+  they only work their task there), the hearth's supper, a crafted thing landing in the trader's stock and on sale, the
+  palisade's and windbreak's rows on a real map, the site's card and pills in the window. `Choose` is asked once for a
+  camp's people and once again when a new kind is picked, so the real share can be a little above the long game's.
 
 ## Harm from everyday life
 

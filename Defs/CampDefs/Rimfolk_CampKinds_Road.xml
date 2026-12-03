@@ -401,6 +401,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Ring</sleep>
+    <means>ordinary</means>
     <works><li>Chop</li><li>Gather</li></works>
     <!-- Part of their herd grazes beyond the camp (beasts that suit the weather here, those that live wild on this land
          likelier), and a dog keeps to a drover's heels. The beast the colony can buy is one of these. -->
@@ -944,6 +945,7 @@
       <li><role>stall</role></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>ordinary</means>
     <tidy>Orderly</tidy>
     <works><li>Gather</li></works>
     <titles>

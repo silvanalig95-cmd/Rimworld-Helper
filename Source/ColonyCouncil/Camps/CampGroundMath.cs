@@ -12,7 +12,7 @@ namespace ColonyCouncil
         public bool fireStands, shelterStands;
         /// <summary>Beds it had room for (the beds themselves went with the camp that left).</summary>
         public int beds;
-        /// <summary>Any of its pieces is the colony's now (claimed), or the colony's land, zones or buildings have come up to it.</summary>
+        /// <summary>Any of its pieces is the colony's now (claimed), or the colony's zones or buildings have come up to it (its home area alone doesn't count).</summary>
         public bool claimed, colonyNear;
         /// <summary>Another camp stands too close to it, or holds it now.</summary>
         public bool campNear;
@@ -41,9 +41,10 @@ namespace ColonyCouncil
     /// <summary>
     /// Old camps' sites (the player's request, 8 November 2026: "they could even move into structures from previous camps
     /// and these places become contested spots"): since 0.167.0 a camp leaves its walls, huts, fire pit and spots standing,
-    /// nobody's. A new camp may move into such a site when enough of it stands, it isn't the colony's and no other camp is
-    /// near; a site several peoples held, or one someone was driven off, is contested, and a rival may come for it, or two
-    /// may arrive for it together. Pure (no game types), so Tools/Tests checks it.
+    /// nobody's. A new camp may move into such a site, now and then, when its fire or some shelter stands, it isn't the
+    /// colony's and no other camp is near (which sites fit which camps, how often and how a site grows: CampSiteGrowMath);
+    /// a site several peoples held, or one someone was driven off, is contested, and a rival may come for it, or two may
+    /// arrive for it together. Pure (no game types), so Tools/Tests checks it.
     /// </summary>
     public static class CampGroundMath
     {
@@ -53,15 +54,15 @@ namespace ColonyCouncil
         public const int MostHolders = 6;
 
         /// <summary>
-        /// Worth moving into: none of it the colony's, nothing of the colony's near, no other camp near; its fire pit or some
-        /// shelter standing and at least four in ten of its constructions; beds for at least <paramref name="fewest"/> of
-        /// them (the kind's fewest).
+        /// Worth moving into for some camp: none of it the colony's, nothing of the colony's built near, no other camp near;
+        /// its fire pit or some shelter standing; beds for at least <paramref name="fewest"/> of them (the kind's fewest).
+        /// Since 3 December 2026 a site with little left standing still counts (a camp mends it and builds what is gone);
+        /// whether it suits a camp's means and trade, and the modest chance it moves in, are CampSiteGrowMath's.
         /// </summary>
         public static bool Worth(GroundFacts g, int fewest)
         {
             if (g.claimed || g.colonyNear || g.campNear || g.standing <= 0 || g.pieces <= 0) return false;
             if (!g.fireStands && !g.shelterStands) return false;
-            if (g.standing * 10 < g.pieces * 4) return false;
             return g.beds >= Math.Max(1, fewest);
         }
 
@@ -70,18 +71,6 @@ namespace ColonyCouncil
 
         /// <summary>How many come to it: as many as were coming, no more than its beds take, never fewer than the kind's fewest.</summary>
         public static int People(int coming, int beds, int fewest) => Math.Max(Math.Max(1, fewest), Math.Min(coming, beds));
-
-        /// <summary>A new camp takes a site worth it rather than a fresh spot: likelier the more camps the land takes (the good spots go first).</summary>
-        public static float ReuseChance(CampCrowd c)
-        {
-            switch (c)
-            {
-                case CampCrowd.Rare: return 0.5f;
-                case CampCrowd.Many: return 0.7f;
-                case CampCrowd.Crowded: return 0.8f;
-                default: return 0.6f;
-            }
-        }
 
         /// <summary>Contested: two peoples or more have held it, or someone was driven off it.</summary>
         public static bool Contested(IList<HoldFacts> held)

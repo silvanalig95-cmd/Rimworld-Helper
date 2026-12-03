@@ -21,6 +21,8 @@ namespace ColonyCouncil
         public string how;
         /// <summary>The people that drove them off, or that they took it from.</summary>
         public string by;
+        /// <summary>What they put up that still stood when they went, by role (hut, tents, fire, forge, palisade...), at most <see cref="CampGrounds.MostAdded"/>.</summary>
+        public List<string> added = new List<string>();
 
         public void ExposeData()
         {
@@ -31,6 +33,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref to, "to", -1);
             Scribe_Values.Look(ref how, "how");
             Scribe_Values.Look(ref by, "by");
+            Scribe_Collections.Look(ref added, "added", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) added ??= new List<string>();
         }
     }
 
@@ -51,9 +55,16 @@ namespace ColonyCouncil
         public int leftTick = -1;
         /// <summary>The camp holding it now (its id), -1 for none.</summary>
         public int holder = -1;
+        /// <summary>How far it has grown (CampSiteGrowMath.StageOf, StageAfter): 0 a fire with tents, 1 huts, 2 a settled camp, 3 a small hamlet.</summary>
+        public int stage;
+        /// <summary>How the land lies round it (CampSiteGrowMath.Lies): water, rock, trees or open; null until worked out.</summary>
+        public string lies;
 
         /// <summary>How many it has beds' places for.</summary>
         public int Beds => plans.Count(p => CampGrounds.IsBed(p.role));
+
+        /// <summary>How many camps have stayed at it (a band that held it a while doesn't count), of the newest CampGroundMath.MostHolders.</summary>
+        public int Stays => held.Count(h => h.how != "held");
 
         public void ExposeData()
         {
@@ -67,6 +78,8 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref held, "held", LookMode.Deep);
             Scribe_Values.Look(ref leftTick, "leftTick", -1);
             Scribe_Values.Look(ref holder, "holder", -1);
+            Scribe_Values.Look(ref stage, "stage");
+            Scribe_Values.Look(ref lies, "lies");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 plans ??= new List<CampPlan>();
@@ -102,6 +115,49 @@ namespace ColonyCouncil
         /// <summary>A construction that tells a site (a bed or other furniture goes with whoever leaves).</summary>
         private static bool Stays(string role) => !IsBed(role) && role != "table" && role != "seat";
 
+        /// <summary>The most of what one holder put up that a site's history keeps.</summary>
+        public const int MostAdded = 8;
+
+        /// <summary>A piece in a holder's additions, its parts as one: a hut's walls and door, a tent's, a store tent's.</summary>
+        public static string AddedRole(string role)
+        {
+            switch (role)
+            {
+                case "door": return "hut";
+                case "tentdoor": return "tentwall";
+                case "storedoor": return "storewall";
+                default: return role;
+            }
+        }
+
+        /// <summary>A piece of a site in words (its history, its card): a hut, tents, the fire pit, a forge, a palisade...; null for one that tells nothing.</summary>
+        public static string RoleWord(string role)
+        {
+            switch (AddedRole(role))
+            {
+                case "hut": return "CC_CampLeft_What_hut".Translate();
+                case "tentwall": return "CC_CampLeft_What_tents".Translate();
+                case "storewall": return "CC_CampLeft_What_store".Translate();
+                case "fire":
+                case "wall":
+                case "light":
+                case "picket":
+                case "stash":
+                case "stall":
+                case "post":
+                case "fence":
+                case "fireseat":
+                    return ("CC_CampLeft_What_" + role).Translate();
+                case "spot":
+                case "butcher":
+                case "craft":
+                    return null;
+                default:
+                    string key = "CC_CampGrow_What_" + role;
+                    return key.CanTranslate() ? key.Translate().Resolve() : null;
+            }
+        }
+
         /// <summary>The old sites on this home's map.</summary>
         public static IEnumerable<CampGround> On(Map map)
         {
@@ -130,15 +186,43 @@ namespace ColonyCouncil
         /// <summary>Any piece of it the colony's now: claimed with the game's own claim.</summary>
         private static bool Claimed(CampGround g) => g.plans.Any(p => Stays(p.role) && StandingAt(g.map, p, Faction.OfPlayer) != null);
 
-        /// <summary>The colony's land, zones or buildings have come up to it.</summary>
+        /// <summary>
+        /// The colony's zones or buildings have come up to it. Its home area alone no longer counts (3 December 2026): the
+        /// game marks home ground well past what a colony uses, and a site stays one until the colony builds or works there.
+        /// </summary>
         private static bool ColonyNear(CampGround g)
         {
             var map = g.map;
             if (map == null || !g.center.InBounds(map)) return true;
-            var home = map.areaManager.Home;
             foreach (var c in GenRadial.RadialCellsAround(g.center, CampSite.CoreRadius - 2, true))
-                if (c.InBounds(map) && (c.x + c.z) % 2 == 0 && ((home != null && home[c]) || map.zoneManager.ZoneAt(c) != null)) return true;
+                if (c.InBounds(map) && (c.x + c.z) % 2 == 0 && map.zoneManager.ZoneAt(c) != null) return true;
             return map.listerBuildings.allBuildingsColonist.Any(b => b.Position.InHorDistOf(g.center, CampSite.CoreRadius) && !g.plans.Any(p => p.cell == b.Position));
+        }
+
+        /// <summary>The roles of what stands of a site now, nobody's (or the holding camp's, <paramref name="owner"/>).</summary>
+        public static HashSet<string> StandingRoles(CampGround g, Faction owner = null) =>
+            new HashSet<string>(g.plans.Where(p => Stays(p.role) && StandingAt(g.map, p, owner) != null).Select(p => p.role));
+
+        /// <summary>How the land lies round the site (CampSiteGrowMath.Lies), worked out once.</summary>
+        public static string LiesOf(CampGround g)
+        {
+            if (g.lies != null || g.map == null || !g.center.InBounds(g.map)) return g.lies ?? "open";
+            g.lies = LiesAt(g.map, g.center);
+            return g.lies;
+        }
+
+        private static string LiesAt(Map map, IntVec3 at)
+        {
+            int water = 0, trees = 0, rock = 0;
+            foreach (var x in GenRadial.RadialCellsAround(at, 11f, true))
+            {
+                if (!x.InBounds(map) || (x.x + x.z) % 2 != 0) continue;
+                var terrain = x.GetTerrain(map);
+                if (terrain != null && terrain.IsWater) water++;
+                if (x.GetPlant(map) is Plant p && p.def.plant.IsTree) trees++;
+                if (x.GetFirstMineable(map) != null) rock++;
+            }
+            return CampSiteGrowMath.Lies(water, rock, trees);
         }
 
         /// <summary>What the rules need to know of a site now (CampGroundMath.Worth).</summary>
@@ -151,7 +235,7 @@ namespace ColonyCouncil
                 if (StandingAt(g.map, p) == null) continue;
                 f.standing++;
                 if (p.role == "fire") f.fireStands = true;
-                if (p.role == "hut" || p.role == "door" || p.role == "tentwall" || p.role == "tentdoor" || p.role == "wall") f.shelterStands = true;
+                if (p.role == "hut" || p.role == "door" || p.role == "tentwall" || p.role == "tentdoor" || p.role == "wall" || p.role == "windbreak") f.shelterStands = true;
             }
             var holding = g.holder >= 0 ? CampTracker.Instance?.ById(g.holder) : null;
             f.campNear = holding != null && holding.Active || CampCrowds.Fires(g.map, except).Any(c => !CampCrowdMath.FarEnough(c.x, c.z, g.center.x, g.center.z));
@@ -159,22 +243,35 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// An old site this kind of camp of these people would move into now, or null: by the chance the setting's level
-        /// gives (CampGroundMath.ReuseChance), a site worth it (CampGroundMath.Worth) for a kind that pitches anywhere and
-        /// leaves its constructions standing; one they held before likeliest, then the one with most still standing.
+        /// An old site this kind of camp of these people moves into now, or null, as a rarity (CampSiteGrowMath): only a kind
+        /// that pitches anywhere and leaves its constructions standing; only a site that fits them (its fire or some shelter
+        /// standing, beds' places for them, nothing of the colony's built near, no enemy of theirs holding it, suiting their
+        /// means and trade); their own people's old site likeliest, then one with their trade's workshop, then a well-known
+        /// one; and then only by a modest chance (CampSiteGrowMath.TakeChance), not by how many camps the land takes.
         /// </summary>
         public static CampGround Choose(Map map, CampKindDef kind, Faction f, string seek)
         {
-            if (map == null || kind == null || f == null || kind.leaves != CampLeaves.Standing || kind.fights) return null;
-            // A kind that pitches by what it came for (the water, the ruins, the monolith, the edge), or travellers after ruins or ore, go there.
-            if (!kind.needs.NullOrEmpty() && kind.needs != "harvest" && kind.needs != "fleece" && kind.needs != "children") return null;
-            if (seek == TravelMath.Ruins || seek == TravelMath.Ore) return null;
+            if (map == null || kind == null || f == null) return null;
+            // A kind that pitches by what it came for (the water, the ruins, the monolith, the edge, a hull), by its own ways,
+            // or travellers after ruins or ore, go there.
+            if (!CampSiteGrowMath.MayMoveIn(kind.needs, kind.work, kind.PitchesOwnPlace, kind.leaves == CampLeaves.Standing, kind.fights, seek == TravelMath.Ruins || seek == TravelMath.Ore))
+                return null;
             var all = On(map).ToList();
-            if (all.Count == 0 || !Rand.Chance(CampGroundMath.ReuseChance(CampCrowds.Level))) return null;
-            var worth = all.Select(g => (g, facts: Facts(g))).Where(x => CampGroundMath.Worth(x.facts, Mathf.Max(1, kind.people.min))
-                                                                        && !x.g.held.Any(h => h.faction != null && h.faction != f && h.how == "held" && h.faction.HostileTo(f))).ToList();
-            if (worth.Count == 0) return null;
-            return worth.RandomElementByWeight(x => x.facts.standing * (x.g.held.Any(h => h.faction == f) ? 3f : 1f)).g;
+            if (all.Count == 0) return null;
+            var means = kind.Means;
+            var trade = kind.Trade;
+            var shops = CampSiteGrowMath.Workshops(trade).Where(r => CampSiteGrowMath.WorkshopRoles.Contains(r)).ToList();
+            var fit = new List<(CampGround g, bool theirs, bool shop)>();
+            foreach (var g in all)
+            {
+                bool enemy = g.held.Any(h => h.faction != null && h.faction != f && h.how == "held" && h.faction.HostileTo(f));
+                if (!CampSiteGrowMath.Fits(Facts(g), Mathf.Max(1, kind.people.min), means, g.stage, trade, LiesOf(g), enemy)) continue;
+                fit.Add((g, g.held.Any(h => h.faction == f), shops.Count > 0 && StandingRoles(g).Any(shops.Contains)));
+            }
+            if (fit.Count == 0) return null;
+            var pick = fit.RandomElementByWeight(x => CampSiteGrowMath.SiteWeight(x.theirs, x.shop, x.g.Stays));
+            float empty = pick.g.leftTick < 0 ? 0f : (Now - pick.g.leftTick) / (float)GenDate.TicksPerDay;
+            return Rand.Chance(CampSiteGrowMath.TakeChance(pick.g.Stays, empty, pick.theirs, pick.shop)) ? pick.g : null;
         }
 
         /// <summary>
@@ -279,7 +376,7 @@ namespace ColonyCouncil
                 }
             }
             if (took.Count == 0) return;
-            c.Note(Says(c, "CC_CampGround_TookOver", g?.name, TextUtil.JoinAnd(took.Take(4).ToList())), MessageTypeDefOf.NeutralEvent, Importance.Notable, null, true);
+            c.Note(Says(c, "CC_CampGround_TookOver", g == null ? null : Title(g), TextUtil.JoinAnd(took.Take(4).ToList())), MessageTypeDefOf.NeutralEvent, Importance.Notable, null, true);
         }
 
         /// <summary>A camp's text with {GROUND} (the old site's name) and {THING}, besides the camp's own placeholders.</summary>
@@ -310,7 +407,8 @@ namespace ColonyCouncil
                 case "spot":
                     return "CC_CampLeft_What_spot".Translate(p.def.label.Named("THING"));
                 default:
-                    return null;
+                    // What camps added to the site over the stays (CampGrow.cs): a lean-to, a forge, a palisade...
+                    return CampBuildMath.IsGrowth(p.role) ? RoleWord(p.role) : null;
             }
         }
 
@@ -328,10 +426,11 @@ namespace ColonyCouncil
                 var home = t.HomeOf(c.map);
                 var g = home.grounds.FirstOrDefault(x => x.id == c.groundId);
                 bool stands = c.plans.Any(p => !p.dropped && Stays(p.role) && StandingAt(c.map, p) != null);
+                int before = g?.stage ?? -1;
                 if (g == null)
                 {
                     if (!stands || c.arrivedTick < 0) return;
-                    g = new CampGround { id = t.nextId++, map = c.map, center = c.FireCell, name = NameFor(c, home) };
+                    g = new CampGround { id = t.nextId++, map = c.map, center = c.FireCell, name = NameFor(c, home), lies = LiesAt(c.map, c.FireCell) };
                     home.grounds.Add(g);
                 }
                 g.plans = c.plans.Where(p => !p.dropped && p.def != null)
@@ -340,10 +439,14 @@ namespace ColonyCouncil
                 g.share = c.share;
                 g.leftTick = Now;
                 g.holder = -1;
+                // What they put up themselves that still stands (not what they took over), and how far the site has grown with it.
+                var added = c.plans.Where(p => !p.dropped && !p.reuse && p.def != null && Stays(p.role) && StandingAt(c.map, p) != null).Select(p => AddedRole(p.role)).Distinct().Take(MostAdded).ToList();
+                bool built = c.plans.Any(p => !p.dropped && !p.reuse && CampBuildMath.IsGrowth(p.role) && StandingAt(c.map, p) != null);
+                g.stage = CampSiteGrowMath.StageAfter(before, CampSiteGrowMath.StageOf(StandingRoles(g)), built, c.kind.Means);
                 g.held.Add(new CampHold
                 {
                     faction = c.faction, people = c.faction?.Name, kind = c.kind.label, from = c.arrivedTick >= 0 ? c.arrivedTick / GenDate.TicksPerDay + 1 : GenDate.DaysPassed,
-                    to = GenDate.DaysPassed + 1, how = c.drivenBy != null ? "driven" : CampGroundMath.HowLeft(c.ending), by = c.drivenBy
+                    to = GenDate.DaysPassed + 1, how = c.drivenBy != null ? "driven" : CampGroundMath.HowLeft(c.ending), by = c.drivenBy, added = added
                 });
                 g.held.RemoveRange(0, CampGroundMath.Drop(g.held.Count));
                 while (home.grounds.Count > CampGroundMath.MostSites) home.grounds.Remove(home.grounds.OrderBy(x => x.leftTick).First());
@@ -407,10 +510,15 @@ namespace ColonyCouncil
                     if (g.holder >= 0 && !(CampTracker.Instance?.ById(g.holder)?.Active ?? false)) g.holder = -1;
                     if (g.holder >= 0) continue;
                     var f = Facts(g);
-                    if (CampGroundMath.StillASite(f.standing, f.claimed, f.colonyNear)) continue;
+                    if (CampGroundMath.StillASite(f.standing, f.claimed, f.colonyNear))
+                    {
+                        // What made its stage taken down or claimed in the meantime: it is only what still stands.
+                        if (g.stage > 0) g.stage = Mathf.Min(g.stage, CampSiteGrowMath.StageOf(StandingRoles(g)));
+                        continue;
+                    }
                     h.grounds.Remove(g);
                     if (f.claimed)
-                        Tell.Minor(NewsKind.World, Importance.Flavor, g.map, "CC_CampGround_Claimed".Translate(g.name.Named("GROUND")).Resolve(), new LookTargets(new TargetInfo(g.center, g.map)));
+                        Tell.Minor(NewsKind.World, Importance.Flavor, g.map, "CC_CampGround_Claimed".Translate(Title(g).Named("GROUND")).Resolve(), new LookTargets(new TargetInfo(g.center, g.map)));
                 }
                 catch (Exception e)
                 {
@@ -420,6 +528,23 @@ namespace ColonyCouncil
         }
 
         // ---------------- Words ----------------
+
+        /// <summary>The site's name as the words use it: once it has grown into a settled camp or a small hamlet, said so ("the old camp by the water, grown into a small hamlet").</summary>
+        public static string Title(CampGround g) =>
+            g == null ? "" : g.stage >= 2 ? "CC_CampGround_GrownInto".Translate(g.name.Named("NAME"), StageWord(g.stage).Named("STAGE")).Resolve() : g.name;
+
+        /// <summary>How far a site has grown, in the words: a camp with a fire and tents, huts, a settled camp, a small hamlet.</summary>
+        public static string StageWord(int stage) => ("CC_CampGround_Stage_" + Mathf.Clamp(stage, 0, CampSiteGrowMath.Hamlet)).Translate().Resolve();
+
+        /// <summary>How far a site has grown, on its pill: Fire and tents, Huts, Settled camp, Small hamlet.</summary>
+        public static string StageLabel(int stage) => ("CC_CampGround_StageLabel_" + Mathf.Clamp(stage, 0, CampSiteGrowMath.Hamlet)).Translate().Resolve();
+
+        /// <summary>A piece of a site on its chip, in a word or two: hut, tents, fire pit, forge, palisade...</summary>
+        public static string PieceLabel(string role)
+        {
+            string key = "CC_CampGround_Piece_" + AddedRole(role);
+            return key.CanTranslate() ? key.Translate().Resolve() : null;
+        }
 
         /// <summary>One holder in the history's words: "the woodcutters of the Ashen, days 25 to 28, driven off by the Red Fangs".</summary>
         public static string HoldWords(CampHold h)
@@ -441,7 +566,7 @@ namespace ColonyCouncil
             string holds = g.held.Count == 0 ? null : string.Join("; ", g.held.Select(HoldWords));
             var holding = g.holder >= 0 ? CampTracker.Instance?.ById(g.holder) : null;
             string now = holding != null && holding.Active ? "CC_CampGround_HeldNow".Translate(holding.Label.Named("NAME"), (holding.faction?.Name ?? "").Named("FACTION")).Resolve() : null;
-            string line = g.name.CapitalizeFirst() + (holds == null ? "" : " (" + holds + ")");
+            string line = Title(g).CapitalizeFirst() + (holds == null ? "" : " (" + holds + ")");
             if (now != null) line += ": " + now;
             if (CampGroundMath.Contested(Holds(g))) line += " " + "CC_CampGround_Contested".Translate().Resolve();
             return line;
@@ -455,7 +580,7 @@ namespace ColonyCouncil
             if (g == null) return null;
             var stands = c.plans.Where(p => p.reuse).Select(p => Word(c, p)).Where(w => w != null).Distinct().Take(4).ToList();
             if (stands.Count == 0) return null;
-            string line = Says(c, "CC_CampGround_Facts", g.name, TextUtil.JoinAnd(stands));
+            string line = Says(c, "CC_CampGround_Facts", Title(g), TextUtil.JoinAnd(stands));
             var before = g.held.LastOrDefault();
             if (before != null && before.faction == c.faction) line += " " + c.Text("CC_CampGround_FactsTheirs");
             else if (before != null) line += " " + "CC_CampGround_FactsBefore".Translate(HoldWords(before).Named("WHO")).Resolve();
