@@ -649,6 +649,11 @@ MODEL = {
     "Services/ServiceBook.cs:buildMarks": ("cap", (40, 0.1), 90,
                                            "the blueprints marked for hired builders, a project's worth; let go once built or taken away, and when their map goes"),
     "Services/HandsJobs.cs:taken": ("fixed", 0, P, "a hired doctor's job: the colony's medicine or an operation's parts in their pack, only while the job runs (saved with the pawn's job, a few at most)"),
+    # Talks that win a slave over (Slaves/SlaveTalks.cs, a game component of its own: an older save starts it empty): one
+    # record a slave set to be won over or talked with; let go when they are freed, sold, gone or dead, and the oldest past
+    # SlaveTalksMath.MaxRecords.
+    "Slaves/SlaveTalks.cs:records": ("cap", (const("Slaves/SlaveTalksMath.cs", "MaxRecords", 40), 0.05), 160,
+                                     "one per slave in talks or talked with, let go once they are no longer the colony's slave, SlaveTalksMath.MaxRecords at most"),
     # Letters written out in full, kept to be read again (Letters/LetterBook.cs, a game component of its own): one exchange a
     # letter of the colony's or of theirs (about one every two or three days in a busy game), its pages (three at most) each
     # capped at LetterFormMath.MaxKept characters and MaxNote for the narrator's lines; the newest MaxPerNotable with any one

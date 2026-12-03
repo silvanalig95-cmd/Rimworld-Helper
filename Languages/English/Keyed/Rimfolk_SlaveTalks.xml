@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Talks that win a slave over (Source/ColonyCouncil/Slaves/SlaveTalks*.cs). Ideology only. The interface, the card and
+       the messages are plain; the lines said over heads are one sentence each, as a person talks. -->
+
+  <!-- How the talks stand, in words (never the measure). -->
+  <CC_SlvT_State_NotBegun>not begun</CC_SlvT_State_NotBegun>
+  <CC_SlvT_State_GoingBadly>going badly</CC_SlvT_State_GoingBadly>
+  <CC_SlvT_State_Unsure>unsure</CC_SlvT_State_Unsure>
+  <CC_SlvT_State_Listening>listening</CC_SlvT_State_Listening>
+  <CC_SlvT_State_ComingRound>coming round</CC_SlvT_State_ComingRound>
+  <CC_SlvT_State_AsksToStay>asks to stay free</CC_SlvT_State_AsksToStay>
+  <CC_SlvT_State_AsksToGoHome>asks to go home</CC_SlvT_State_AsksToGoHome>
+
+  <CC_SlvT_Inspect>Talks: {STATE}</CC_SlvT_Inspect>
+  <CC_SlvT_Tab_Label>Talks</CC_SlvT_Tab_Label>
+
+  <!-- The slave tab line's tooltip. -->
+  <CC_SlvT_Tip_State>Talks with {SLAVE}: {STATE}.</CC_SlvT_Tip_State>
+  <CC_SlvT_Tip_Warden>Last talked with {WARDEN}.</CC_SlvT_Tip_Warden>
+  <CC_SlvT_Tip_Help>What helped most: {WHAT}.</CC_SlvT_Tip_Help>
+  <CC_SlvT_Tip_Hold>What held them back most: {WHAT}.</CC_SlvT_Tip_Hold>
+  <CC_SlvT_Tip_Asked>Their ask is waiting for an answer in the letters.</CC_SlvT_Tip_Asked>
+  <CC_SlvT_Tip_Eased>While the talks go well, their suppression falls more slowly.</CC_SlvT_Tip_Eased>
+  <CC_SlvT_Tip_How>A warden talks with them about once a day, and still suppresses them when it is needed. Won over, they ask to stay as a free colonist; if the talks go badly, they ask to go home.</CC_SlvT_Tip_How>
+
+  <!-- What helps and what holds them back, as the tooltip names it. -->
+  <CC_SlvT_Help_Skill>a warden who talks well</CC_SlvT_Help_Skill>
+  <CC_SlvT_Help_Mood>a good mood</CC_SlvT_Help_Mood>
+  <CC_SlvT_Help_Warden>liking the warden</CC_SlvT_Help_Warden>
+  <CC_SlvT_Help_Colony>liking the colony's people</CC_SlvT_Help_Colony>
+  <CC_SlvT_Help_Time>time with the colony</CC_SlvT_Help_Time>
+  <CC_SlvT_Help_NoHome>no people to go back to</CC_SlvT_Help_NoHome>
+  <CC_SlvT_Help_Goodwill>their people's good terms with the colony</CC_SlvT_Help_Goodwill>
+  <CC_SlvT_Help_Traits>their nature</CC_SlvT_Help_Traits>
+  <CC_SlvT_Hold_Skill>a warden who doesn't talk well</CC_SlvT_Hold_Skill>
+  <CC_SlvT_Hold_Mood>a low mood</CC_SlvT_Hold_Mood>
+  <CC_SlvT_Hold_Warden>disliking the warden</CC_SlvT_Hold_Warden>
+  <CC_SlvT_Hold_Colony>disliking the colony's people</CC_SlvT_Hold_Colony>
+  <CC_SlvT_Hold_Time>being taken only lately</CC_SlvT_Hold_Time>
+  <CC_SlvT_Hold_Kin>family among their people</CC_SlvT_Hold_Kin>
+  <CC_SlvT_Hold_Hostile>their people at war with the colony</CC_SlvT_Hold_Hostile>
+  <CC_SlvT_Hold_Goodwill>their people's poor terms with the colony</CC_SlvT_Hold_Goodwill>
+  <CC_SlvT_Hold_Traits>their nature</CC_SlvT_Hold_Traits>
+
+  <!-- Job reports. -->
+  <CC_SlvT_Report_Going>going to talk with {SLAVE}.</CC_SlvT_Report_Going>
+  <CC_SlvT_Report_Talking>talking with {SLAVE}.</CC_SlvT_Report_Talking>
+  <CC_SlvT_Report_Suppress>suppressing {SLAVE}.</CC_SlvT_Report_Suppress>
+  <CC_SlvT_Report_Listen>talking with {WARDEN}.</CC_SlvT_Report_Listen>
+
+  <!-- The card at the end of the talks. -->
+  <CC_SlvT_TheWarden>a warden</CC_SlvT_TheWarden>
+  <CC_SlvT_Letter_WonLabel>{SLAVE} asks to stay free</CC_SlvT_Letter_WonLabel>
+  <CC_SlvT_Letter_FailLabel>{SLAVE} asks to go home</CC_SlvT_Letter_FailLabel>
+  <CC_SlvT_Letter_Won>{SLAVE} has talked with {WARDEN} over many days, and the talks have gone well. {SLAVE} now asks to stay with the colony as a free colonist instead of a slave.</CC_SlvT_Letter_Won>
+  <CC_SlvT_Letter_Fail>{SLAVE} has talked with {WARDEN} over many days, but the talks have gone badly. {SLAVE} asks to be let go home to {PEOPLE}.</CC_SlvT_Letter_Fail>
+  <CC_SlvT_Letter_FailHostile>{SLAVE} has talked with {WARDEN} over many days, but the talks have gone badly. {SLAVE} asks to go home to {PEOPLE}, but they are at war with the colony, so {SLAVE} can't be sent back to them.</CC_SlvT_Letter_FailHostile>
+  <CC_SlvT_Letter_FailNoHome>{SLAVE} has talked with {WARDEN} over many days, but the talks have gone badly. {SLAVE} asks to be let go, but has no people left to go back to.</CC_SlvT_Letter_FailNoHome>
+  <CC_SlvT_Letter_WonChoice>Let them stay free, and {SLAVE} becomes one of the colony's free colonists. Keep them as a slave, and the talks end and {SLAVE} takes it hard.</CC_SlvT_Letter_WonChoice>
+  <CC_SlvT_Letter_FailChoice>Let them go, and {SLAVE} is set free and leaves on foot for home. Refuse, and {SLAVE} stays a slave, takes it hard, and is suppressed as before.</CC_SlvT_Letter_FailChoice>
+  <CC_SlvT_Letter_FailStuck>{SLAVE} stays a slave, the talks end, and {SLAVE} is suppressed as before.</CC_SlvT_Letter_FailStuck>
+  <CC_SlvT_Option_Stay>Let {SLAVE} stay free</CC_SlvT_Option_Stay>
+  <CC_SlvT_Option_Keep>Keep {SLAVE} as a slave</CC_SlvT_Option_Keep>
+  <CC_SlvT_Option_GoHome>Let {SLAVE} go home</CC_SlvT_Option_GoHome>
+  <CC_SlvT_Option_Refuse>Refuse, and keep {SLAVE} as a slave</CC_SlvT_Option_Refuse>
+  <CC_SlvT_Option_Stays>{SLAVE} stays a slave</CC_SlvT_Option_Stays>
+  <CC_SlvT_Card_StatusTip>How the talks with {SLAVE} ended, after {COUNT} talks.</CC_SlvT_Card_StatusTip>
+
+  <!-- After the answer. -->
+  <CC_SlvT_Msg_Freed>{SLAVE} is a free colonist now.</CC_SlvT_Msg_Freed>
+  <CC_SlvT_Msg_Kept>{SLAVE} stays a slave. The talks are over, and {SLAVE} is taking it hard.</CC_SlvT_Msg_Kept>
+  <CC_SlvT_Msg_LetGo>{SLAVE} is free and is leaving for home, to {PEOPLE}.</CC_SlvT_Msg_LetGo>
+  <CC_SlvT_Msg_Refused>{SLAVE} stays a slave and is taking the refusal hard. The wardens suppress them as before.</CC_SlvT_Msg_Refused>
+  <CC_SlvT_Msg_Ended>{SLAVE} stays a slave, and the talks are over. The wardens suppress them as before.</CC_SlvT_Msg_Ended>
+  <CC_SlvT_Line_Freed>Thank you, I won't forget this.</CC_SlvT_Line_Freed>
+  <CC_SlvT_Line_Kept>So all that talk meant nothing.</CC_SlvT_Line_Kept>
+  <CC_SlvT_Line_LetGo>Thank you for letting me go home.</CC_SlvT_Line_LetGo>
+  <CC_SlvT_Line_Refused>Then I stay because I have no choice.</CC_SlvT_Line_Refused>
+  <CC_SlvT_Line_Ended>Then I suppose I stay.</CC_SlvT_Line_Ended>
+
+  <!-- The game's own explanation of a slave's rebellion chance. -->
+  <CC_SlvT_RebellionWhy>Kept a slave after being won over: x{FACTOR}</CC_SlvT_RebellionWhy>
+
+  <!-- The talk, said in turn over their heads: the warden's opening, the slave's answer, the warden's reply, the slave's
+       last word (what helps, what holds them back, or how it went; or their ask when the talks end there). -->
+  <CC_SlvT_Say_OpenFirst_1>I'd like to talk with you about how things could be different here.</CC_SlvT_Say_OpenFirst_1>
+  <CC_SlvT_Say_OpenFirst_2>You've worked hard, and I want to talk about what comes next for you.</CC_SlvT_Say_OpenFirst_2>
+  <CC_SlvT_Say_OpenFirst_3>Can we talk for a while about whether you'd want to stay here free?</CC_SlvT_Say_OpenFirst_3>
+  <CC_SlvT_Say_Open_1>Let's pick up where we left off yesterday.</CC_SlvT_Say_Open_1>
+  <CC_SlvT_Say_Open_2>Have you thought any more about what we talked about?</CC_SlvT_Say_Open_2>
+  <CC_SlvT_Say_Open_3>I wanted to see how you're doing and talk a little more.</CC_SlvT_Say_Open_3>
+  <CC_SlvT_Say_Open_4>I've come to talk again, if you'll listen.</CC_SlvT_Say_Open_4>
+
+  <CC_SlvT_Say_Answer_Good_1>I've been thinking about it more than I expected.</CC_SlvT_Say_Answer_Good_1>
+  <CC_SlvT_Say_Answer_Good_2>Maybe, if you mean what you say.</CC_SlvT_Say_Answer_Good_2>
+  <CC_SlvT_Say_Answer_Good_3>It's not as bad here as I first thought.</CC_SlvT_Say_Answer_Good_3>
+  <CC_SlvT_Say_Answer_Good_4>I'm listening, go on.</CC_SlvT_Say_Answer_Good_4>
+  <CC_SlvT_Say_Answer_Mixed_1>I don't know what to think yet.</CC_SlvT_Say_Answer_Mixed_1>
+  <CC_SlvT_Say_Answer_Mixed_2>Words are easy, I need to see it.</CC_SlvT_Say_Answer_Mixed_2>
+  <CC_SlvT_Say_Answer_Mixed_3>Some days I can see it, other days I can't.</CC_SlvT_Say_Answer_Mixed_3>
+  <CC_SlvT_Say_Answer_Mixed_4>I'll hear you out, that's all I'll promise.</CC_SlvT_Say_Answer_Mixed_4>
+  <CC_SlvT_Say_Answer_Bad_1>I have nothing to say to you.</CC_SlvT_Say_Answer_Bad_1>
+  <CC_SlvT_Say_Answer_Bad_2>You keep me as a slave and want me to like it here?</CC_SlvT_Say_Answer_Bad_2>
+  <CC_SlvT_Say_Answer_Bad_3>Leave me alone, I have work to do.</CC_SlvT_Say_Answer_Bad_3>
+  <CC_SlvT_Say_Answer_Bad_4>You won't talk me into anything.</CC_SlvT_Say_Answer_Bad_4>
+
+  <CC_SlvT_Say_Reply_Good_1>You'd have a bed of your own and a fair share of everything.</CC_SlvT_Say_Reply_Good_1>
+  <CC_SlvT_Say_Reply_Good_2>Nobody here would hold the past against you.</CC_SlvT_Say_Reply_Good_2>
+  <CC_SlvT_Say_Reply_Good_3>Take your time, the offer stands.</CC_SlvT_Say_Reply_Good_3>
+  <CC_SlvT_Say_Reply_Mixed_1>That's fair, I'll keep coming back.</CC_SlvT_Say_Reply_Mixed_1>
+  <CC_SlvT_Say_Reply_Mixed_2>I'm not asking for an answer today.</CC_SlvT_Say_Reply_Mixed_2>
+  <CC_SlvT_Say_Reply_Mixed_3>Then watch how we treat you and decide for yourself.</CC_SlvT_Say_Reply_Mixed_3>
+  <CC_SlvT_Say_Reply_Bad_1>I'll come back tomorrow all the same.</CC_SlvT_Say_Reply_Bad_1>
+  <CC_SlvT_Say_Reply_Bad_2>I know, but I'd rather you heard it from me.</CC_SlvT_Say_Reply_Bad_2>
+  <CC_SlvT_Say_Reply_Bad_3>Think about it, that's all I ask.</CC_SlvT_Say_Reply_Bad_3>
+
+  <CC_SlvT_Say_Help_Skill_1>You have a way of making it sound simple.</CC_SlvT_Say_Help_Skill_1>
+  <CC_SlvT_Say_Help_Mood_1>I'll admit I've been sleeping better lately.</CC_SlvT_Say_Help_Mood_1>
+  <CC_SlvT_Say_Help_Warden_1>You've always been fair with me.</CC_SlvT_Say_Help_Warden_1>
+  <CC_SlvT_Say_Help_Colony_1>Some of your people have been kind to me.</CC_SlvT_Say_Help_Colony_1>
+  <CC_SlvT_Say_Help_Time_1>I've been here long enough to know how things work.</CC_SlvT_Say_Help_Time_1>
+  <CC_SlvT_Say_Help_NoHome_1>There's nothing left for me to go back to.</CC_SlvT_Say_Help_NoHome_1>
+  <CC_SlvT_Say_Help_Goodwill_1>My people think well of this place, at least.</CC_SlvT_Say_Help_Goodwill_1>
+  <CC_SlvT_Say_Help_Traits_1>I'd like to believe you mean it.</CC_SlvT_Say_Help_Traits_1>
+  <CC_SlvT_Say_Hold_Skill_1>You don't make it easy to listen to you.</CC_SlvT_Say_Hold_Skill_1>
+  <CC_SlvT_Say_Hold_Mood_1>It's hard to think about anything when every day is this hard.</CC_SlvT_Say_Hold_Mood_1>
+  <CC_SlvT_Say_Hold_Mood_2>I'm too worn down to think about the future.</CC_SlvT_Say_Hold_Mood_2>
+  <CC_SlvT_Say_Hold_Warden_1>I don't trust you enough for this.</CC_SlvT_Say_Hold_Warden_1>
+  <CC_SlvT_Say_Hold_Colony_1>Your people don't treat me like one of them.</CC_SlvT_Say_Hold_Colony_1>
+  <CC_SlvT_Say_Hold_Time_1>I've only just got here, give me time.</CC_SlvT_Say_Hold_Time_1>
+  <CC_SlvT_Say_Hold_Kin_1>My family is still out there with my people.</CC_SlvT_Say_Hold_Kin_1>
+  <CC_SlvT_Say_Hold_Kin_2>I can't stay here while my family is with my people.</CC_SlvT_Say_Hold_Kin_2>
+  <CC_SlvT_Say_Hold_Hostile_1>My people are at war with you, so how could I stay?</CC_SlvT_Say_Hold_Hostile_1>
+  <CC_SlvT_Say_Hold_Goodwill_1>My people have nothing good to say about this place.</CC_SlvT_Say_Hold_Goodwill_1>
+  <CC_SlvT_Say_Hold_Traits_1>I'm not someone who gives in easily.</CC_SlvT_Say_Hold_Traits_1>
+  <CC_SlvT_Say_Last_Good_1>Come back tomorrow, I'll think about it.</CC_SlvT_Say_Last_Good_1>
+  <CC_SlvT_Say_Last_Mixed_1>We'll see.</CC_SlvT_Say_Last_Mixed_1>
+  <CC_SlvT_Say_Last_Mixed_2>I'll think about it, but I'm not promising anything.</CC_SlvT_Say_Last_Mixed_2>
+  <CC_SlvT_Say_Last_Bad_1>Don't expect me to change my mind.</CC_SlvT_Say_Last_Bad_1>
+
+  <CC_SlvT_Say_AskStay_1>I'll stay, but as one of you, not as a slave.</CC_SlvT_Say_AskStay_1>
+  <CC_SlvT_Say_AskStay_2>I want to stay here, as a free person.</CC_SlvT_Say_AskStay_2>
+  <CC_SlvT_Say_AskHome_1>Let me go home to {PEOPLE}, I won't change my mind.</CC_SlvT_Say_AskHome_1>
+  <CC_SlvT_Say_AskHome_2>All I want is to go back to {PEOPLE}.</CC_SlvT_Say_AskHome_2>
+  <CC_SlvT_Say_AskLeave_1>I'll never be one of you, so let me go.</CC_SlvT_Say_AskLeave_1>
+  <CC_SlvT_Say_AskLeave_2>Nothing you say will make me stay here.</CC_SlvT_Say_AskLeave_2>
+
+</LanguageData>

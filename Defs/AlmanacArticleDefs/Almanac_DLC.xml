@@ -494,6 +494,10 @@ Give a leader speech only when quality is high, since a terrible one costs -8; a
         </table>
         <after>Keep weapons at least 7 tiles from where slaves work and sleep, and haul dropped guns away after raids. House slaves in rooms that don't touch the map edge, and always leave at least one free colonist on the map, even when a caravan or a war party is out.</after>
       </li>
+      <li>
+        <heading>Winning a slave over (Rimfolk)</heading>
+        <text>Set a slave's option to "win over" in the slave tab and a warden talks with them about once a day, still suppressing them when it's needed. A warden with good Social, a slave in a fair mood who likes the warden and the colony's people, and time spent with the colony all help. Kin among their own people, a people at war with the colony, or a slave taken only lately hold the talks back. With a fair warden most slaves come round in about twelve days; while the talks go well, their suppression falls more slowly. Won over, the slave asks to stay as a free colonist; if the talks go badly, they ask to go home instead. Keeping a slave who asked to stay free, or refusing one who asked to go home, puts them in a bad mood, and a slave kept after being won over is more likely to rebel for a while.</text>
+      </li>
     </sections>
     <keywords>
       <li>slave</li>
