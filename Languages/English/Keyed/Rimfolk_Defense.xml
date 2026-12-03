@@ -81,7 +81,7 @@
 
   <!-- Who fights, what stands -->
   <CC_Def_Fight_Count>{0} who can fight: {1} with ranged weapons, {2} with melee.</CC_Def_Fight_Count>
-  <CC_Def_Fight_Unarmed>{0} have no weapon.</CC_Def_Fight_Unarmed>
+  <CC_Def_Fight_Unarmed>Without a weapon: {0}.</CC_Def_Fight_Unarmed>
   <CC_Def_Fight_Shooter>Best shot: {PAWN_nameDef} (shooting {1}, {2}).</CC_Def_Fight_Shooter>
   <CC_Def_Fight_Melee>Best in close: {PAWN_nameDef} (melee {1}, {2}).</CC_Def_Fight_Melee>
   <CC_Def_Fight_Reach>The longest reach: {0} cells.</CC_Def_Fight_Reach>

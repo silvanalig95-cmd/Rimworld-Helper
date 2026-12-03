@@ -6,9 +6,10 @@ tiles of work and skills and three contracts under way (a building crew with the
 short as chips, a master teaching with each student's bar, carriers on the road with their trip as steps), on the right the
 request window for a building crew. The palette is read from UI/SkinMath.cs, the words from the English language files and
 Rimfolk's glyphs from Textures/ColonyCouncil/Icons, so the preview follows them. It is not the game's own rendering: the
-game's icons (a wall, the harvest and tame designators, the form-caravan command, medicine, a textbook, silver, wood, stone
-blocks, steel, a campfire, a bed), the peoples' icons and the portraits are drawn as simple stand-ins, and the fonts and
-wrapping are close, not exact.
+game's icons (a wall, the harvest and tame designators, medicine, a textbook, a short bow, silver, wood, stone blocks,
+steel, corn, a campfire, a bed) come from the RimWorld wiki where it has them (Tools/preview_icons.py) and are drawn as
+simple stand-ins without it; the form-caravan command (the wiki has no plain copy), the peoples' icons and the portraits
+are stand-ins, and the fonts and wrapping are close, not exact.
 
 The sample (invented, to show the parts): three masons of the Kiln Guild building 14 blueprints, short of stone blocks; a
 master of shooting of the Ashen Banner with two students; carriers of the road league selling 200 corn in Ashford; a
@@ -20,9 +21,13 @@ Needs Pillow.
 """
 import os
 import re
+import sys
 import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from preview_icons import paste as game_paste  # the game's own icons from the RimWorld wiki, or None offline
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "Source", "ColonyCouncil")
@@ -247,6 +252,29 @@ def bed(x, y, s=16):
     rbox(x + 2, y + 5, 5, 5, rgb("#e0ddd5"), None, 2)
 
 
+def game_first(key, stand_in):
+    """The game's own icon for a thing where the wiki has it (Tools/preview_icons.py), else the drawn stand-in."""
+    def draw(x, y, s=16):
+        if not game_paste(img, key, x, y, int(s)):
+            stand_in(x, y, s)
+    return draw
+
+
+coin = game_first("silver", coin)
+wall = game_first("wall", wall)
+grain = game_first("harvest", grain)
+medkit = game_first("medicine", medkit)
+book = game_first("textbook", book)
+paw = game_first("tame", paw)
+gun = game_first("short bow", gun)
+wood = game_first("wood", wood)
+blocks = game_first("blocks", blocks)
+steel = game_first("steel", steel)
+corn = game_first("corn", corn)
+flame = game_first("campfire", flame)
+bed = game_first("bed", bed)
+
+
 def chip(x, y, draw_icon, main, per=None, short=False):
     """An icon chip (HiredUi.Chip): the thing's own icon, the amount in ink, what it is for in faint ink; a red foot when short."""
     w = 22 + 6 + tw(main, SMALL) + (4 + tw(per, TINY) if per else 0) + 8
@@ -441,7 +469,7 @@ steps(mx, y + 12, (WORDS["CC_Svc_Step_Taken"], K("CC_Work_Step_Gate"), K("CC_Wor
 meter(mx, y + 42, mw, 0.3, WARM, K("CC_Work_Card_Away"), K("CC_Work_Card_AwayDays", DAYS=1), cart)
 acts(x0 + inner - 12, y + h - 34, (K("CC_Work_Act_CallOff"),), (K("CC_Work_Act_CallOff"),))
 y += h + 10
-text(bx + 18, by + H - 2 * GAP - 22, "Sample data, drawn from the code's layout and words; the game's own icons and portraits are stand-ins here.", TINY, DIM)
+text(bx + 18, by + H - 2 * GAP - 22, "Sample data, drawn from the code's layout and words; the game's icons from the RimWorld wiki, the portraits stand-ins.", TINY, DIM)
 
 # ---------------------------------------------------------------- the request window for a building crew (right)
 

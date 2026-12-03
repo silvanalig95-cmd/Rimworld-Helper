@@ -72,23 +72,28 @@ namespace ColonyCouncil
             return ChipWidth(amount, per, maxWidth);
         }
 
+        /// <summary>A chip's width: its icon, its main words in the small font, what follows in the tiny one (the widths kept, not measured each frame).</summary>
         private static float ChipWidth(string main, string per, float maxWidth)
         {
-            var old = Text.Font;
-            Text.Font = GameFont.Small;
-            float w = ChipHeight + 6f + Text.CalcSize(main ?? "").x;
-            Text.Font = GameFont.Tiny;
-            if (!per.NullOrEmpty()) w += 4f + Text.CalcSize(per).x;
-            Text.Font = old;
+            float w = ChipHeight + 6f + UiKit.KeptWidth(main ?? "", GameFont.Small);
+            if (!per.NullOrEmpty()) w += 4f + UiKit.KeptWidth(per, GameFont.Tiny);
             return Mathf.Min(maxWidth, w + 8f);
         }
+
+        /// <summary>
+        /// A kind of hired work's icon tint: the game's own pictures (a wall, the harvest designator, medicine) in their own
+        /// colours, as on their tiles; Rimfolk's glyphs in the heading's colour. Quieter by <paramref name="alpha"/> (lately's rows).
+        /// </summary>
+        public static Color KindTint(HiredWork k, float alpha = 1f) => UiKit.WithAlpha(HandsMath.IsHands(k) ? Color.white : UiKit.Heading, alpha);
 
         /// <summary>An icon chip: a frame, the icon, the main words in ink, what follows in faint ink. Returns its width.</summary>
         public static float Chip(float x, float y, Texture2D icon, Color iconColor, string main, string per = null, string tip = null, float maxWidth = 260f)
         {
             float w = ChipWidth(main, per, maxWidth);
             var r = new Rect(x, y, w, ChipHeight);
-            Widgets.DrawBoxSolidWithOutline(r, UiKit.CardFill, UiKit.CardBorder, 1);
+            // The frame as the kit's other chips draw theirs: rounded and raised in Rimfolk's look, the game's box in its own.
+            if (UiKit.OwnLook) UiKit.RoundBox(r, UiKit.Raised, UiKit.Edge, SkinMath.RadiusSmall);
+            else Widgets.DrawBoxSolidWithOutline(r, UiKit.CardFill, UiKit.CardBorder, 1);
             float tx = x + 4f;
             if (icon != null)
             {
@@ -99,7 +104,7 @@ namespace ColonyCouncil
             tx += ChipHeight - 1f;
             var old = Text.Font;
             Text.Font = GameFont.Small;
-            float mw = Text.CalcSize(main ?? "").x;
+            float mw = UiKit.KeptWidth(main ?? "", GameFont.Small);
             UiKit.LabelFit(new Rect(tx, y, Mathf.Min(mw + 2f, r.xMax - tx - 2f), ChipHeight), main, UiKit.Ink, GameFont.Small);
             tx += mw + 4f;
             if (!per.NullOrEmpty() && tx < r.xMax - 6f) UiKit.LabelFit(new Rect(tx, y + 1f, r.xMax - tx - 2f, ChipHeight), per, UiKit.Faint, GameFont.Tiny);

@@ -275,11 +275,13 @@ namespace ColonyCouncil
                 return WorldBoard.Card(c, x, y, w, now, (label, why, tip, go) => Act(ref right, foot, label, why, tip, go));
             }
             bool wide = w >= 620f;
-            float h = c.kind == HiredWork.Bounty ? 96f : wide ? 132f : 232f;
+            // A bounty's card as tall as a guard's when wide (its pay used to sit under its foot); narrow, its steps and the
+            // hunted go under the rest.
+            float h = c.kind == HiredWork.Bounty ? (wide ? 132f : 204f) : wide ? 132f : 232f;
             var r = new Rect(x, y, w, h);
             UiKit.Card(r, c.people != null ? c.people.Color : (Color?)null, false, false);
             float lx = r.x + 12f, ly = r.y + 10f;
-            UiKit.Icon(new Rect(lx, ly + 2f, 20f, 20f), HiredUi.KindIcon(c.kind), UiKit.Heading);
+            UiKit.Icon(new Rect(lx, ly + 2f, 20f, 20f), HiredUi.KindIcon(c.kind), HiredUi.KindTint(c.kind));
             float fx = lx + 26f;
             fx += HiredUi.People(fx, ly, c.people, 260f) + 8f;
             string status = StatusWord(c, out var sc);
@@ -302,9 +304,19 @@ namespace ColonyCouncil
                 int owing = Hired.Owing(c, now);
                 if (owing > 0 && px < pmax - 60f) HiredUi.Coin(px, py, c.pay, owing, c.goods, owing, W("CC_Hire_Owing"), null, pmax - px);
             }
-            if (c.kind == HiredWork.Bounty) return y + h;
-            // The term and their spirits, and the acts under them: on the right when wide, else under the rest.
+            // On the right when wide, else under the rest: the trip's steps (as work and world cards show theirs), then the term
+            // and their spirits, an escort's days away, a bounty's hunted.
             float mx = wide ? r.x + w * 0.58f : lx, mw = wide ? w * 0.42f - 24f : w - 24f, my = wide ? ly + 2f : py + 32f;
+            if (c.kind == HiredWork.Bounty)
+            {
+                // The hunt's steps, and the enemies it is on by their faces (those dealt with ticked off) with how many are left.
+                huntSteps ??= new[] { Services.W("CC_Svc_Step_Taken"), Services.W("CC_Svc_Step_Road"), Services.W("CC_Svc_Step_Hunting") };
+                UiKit.Steps(mx, my, mw, huntSteps, DefenseLooksMath.HuntStep(c.stage == DealStage.Running));
+                DefenseUi.Hunted(mx, my + 36f, mw, c.targets, c.home);
+                return y + h;
+            }
+            guardSteps ??= new[] { Services.W("CC_Svc_Step_Taken"), Services.W("CC_Svc_Step_Road"), W("CC_Hire_Step_Watch") };
+            escortSteps ??= new[] { Services.W("CC_Svc_Step_Taken"), W("CC_Hire_Step_Gate"), W("CC_Hire_Step_Away") };
             if (c.stage == DealStage.Running)
             {
                 if (c.kind == HiredWork.Guards)
@@ -315,8 +327,14 @@ namespace ColonyCouncil
                 else if (c.away >= 0)
                     UiKit.Meter(new Rect(mx, my, mw, UiKit.MeterHeight), 1f, UiKit.Cool, W("CC_Hire_Away_Label"), W("CC_Hire_Away_Days", HiredMath.DaysOwed(c.away, now).Named("DAYS")));
                 else
-                    UiKit.Paragraph(mx, my, mw, W("CC_Hire_Escort_WaitingLine"), UiKit.Faint, GameFont.Tiny);
+                {
+                    // Waiting at the gate: the escort's steps, the words under them.
+                    UiKit.Steps(mx, my, mw, escortSteps, 1);
+                    UiKit.Paragraph(mx, my + 34f, mw, W("CC_Hire_Escort_WaitingLine"), UiKit.Faint, GameFont.Tiny);
+                }
             }
+            // On the road: the steps, the one they are at lit.
+            else UiKit.Steps(mx, my, mw, c.kind == HiredWork.Guards ? guardSteps : escortSteps, 1);
             // The colony's acts, right to left: wide, in the right column under the bars; narrow, along the card's foot.
             float ay = wide ? py : r.yMax - 34f, ax = r.xMax - 12f;
             Act(ref ax, ay, W("CC_Hire_Act_End"), c.stage != DealStage.Running ? W("CC_Hire_Why_NotYet") : c.kind == HiredWork.Escort && c.away >= 0 ? W("CC_Hire_Why_Away") : null,
@@ -369,7 +387,7 @@ namespace ColonyCouncil
 
         // ================= A request =================
 
-        private static string[] steps;
+        private static string[] steps, huntSteps;
 
         private static float RequestCard(ServiceRequest r, float x, float y, float w)
         {
@@ -377,13 +395,20 @@ namespace ColonyCouncil
             var rect = new Rect(x, y, w, h);
             UiKit.Card(rect, null, false, false);
             float lx = rect.x + 12f, ly = rect.y + 10f;
-            UiKit.Icon(new Rect(lx, ly + 2f, 20f, 20f), HiredUi.KindIcon(r.kind), UiKit.Heading);
+            UiKit.Icon(new Rect(lx, ly + 2f, 20f, 20f), HiredUi.KindIcon(r.kind), HiredUi.KindTint(r.kind));
             UiKit.LabelFit(new Rect(lx + 26f, ly, w * 0.5f, 24f), (r.kind == HiredWork.Bounty ? W("CC_Hire_Req_Bounty", r.about.Named("ABOUT")) : r.about).CapitalizeFirst(), UiKit.Ink);
             var heard = r.Heard.Count();
             float px = lx + 26f + Mathf.Min(w * 0.5f, Text.CalcSize(r.about ?? "").x + 120f) + 8f;
             if (heard > 0) HiredUi.Status(Mathf.Min(px, rect.xMax - 140f), ly + 3f, W("CC_Hire_Req_Offers", heard.Named("COUNT")), UiKit.Good);
             steps ??= new[] { Services.W("CC_Svc_Step_Sending"), Services.W("CC_Svc_Step_Out"), Services.W("CC_Svc_Step_Offers") };
-            UiKit.Steps(lx, ly + 30f, Mathf.Min(360f, w * 0.5f), steps, r.stage == RequestStage.Sending ? 0 : heard == 0 ? 1 : 2);
+            float stepsW = Mathf.Min(360f, w * 0.5f);
+            UiKit.Steps(lx, ly + 30f, stepsW, steps, r.stage == RequestStage.Sending ? 0 : heard == 0 ? 1 : 2);
+            // A bounty asked for: the enemies it is on by their faces, beside the steps where the card has room for them.
+            if (r.kind == HiredWork.Bounty && r.targets.Count > 0)
+            {
+                float hx = lx + stepsW + 16f;
+                DefenseUi.Hunted(hx, ly + 28f, rect.xMax - 12f - hx, r.targets, r.home);
+            }
             float cy = ly + 58f, cx = lx;
             cx += HiredUi.People(cx, cy, r.to, 200f) + 8f;
             if (HandsMath.IsHands(r.kind))
@@ -421,7 +446,7 @@ namespace ColonyCouncil
             const float h = 28f;
             var r = new Rect(x, y, w, h);
             Widgets.DrawBoxSolid(r, UiKit.ZebraFill);
-            UiKit.Icon(new Rect(x + 6f, y + 5f, 18f, 18f), HiredUi.KindIcon(c.kind), UiKit.Faint);
+            UiKit.Icon(new Rect(x + 6f, y + 5f, 18f, 18f), HiredUi.KindIcon(c.kind), HiredUi.KindTint(c.kind, 0.6f));
             float cx = x + 30f;
             cx += HiredUi.People(cx, y + 3f, c.people, 200f) + 8f;
             bool kept = c.stage == DealStage.Kept;

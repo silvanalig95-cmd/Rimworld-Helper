@@ -10,7 +10,8 @@ namespace ColonyCouncil
     /// <summary>
     /// Defense → Defenses: the colony's defense read from its map. On the left, the map with the ways raiders walk in and
     /// the narrow places on them, then where they come from, what the colony faces, who fights, what stands already, and
-    /// how it's commonly done. On the right, the defense lines, the advice (most urgent first, what's done marked), each
+    /// how it's commonly done (each gap as a row with marks; the threats, peoples, fighters and buildings by the game's own
+    /// pictures and the colonists' faces: UI/UiKitDefense.cs, docs/ui-review/defense.md). On the right, the defense lines, the advice (most urgent first, what's done marked), each
     /// with its reasoning and a button that puts the plan down at the place it's about, and the defense plans to place by
     /// hand. Drawn in the design's grammar (docs/design/interface.md, "The look"): the view header from the window (the
     /// "?" to its Almanac page), each part a section whose heading folds and carries its count, rows, acts greyed with why
@@ -38,12 +39,61 @@ namespace ColonyCouncil
         private const float Gap = 14f;
         private const float ButtonsW = 150f;
 
+        /// <summary>A line of facts: its words (names in them links) and the game's picture of what it is about, or none (a dot).</summary>
+        private struct Fact
+        {
+            public string text;
+            public UiKitRegion.Picture pic;
+
+            public Fact(string text, UiKitRegion.Picture pic = default)
+            {
+                this.text = text;
+                this.pic = pic;
+            }
+        }
+
+        /// <summary>A narrow place on the way in, as its row shows it (DefenseUi.GapRow).</summary>
+        private struct GapLook
+        {
+            public string head, raids, word, tip;
+            public int marks, state;
+            public bool held;
+        }
+
+        /// <summary>The best shot or the best in close: their face, their weapon by its own icon, their skill.</summary>
+        private struct Best
+        {
+            public Pawn p;
+            public ThingDef weapon, stuff;
+            public string caption, weaponTip, skill;
+        }
+
         private class Model
         {
             public DefenseSurvey s;
             public List<DefenseAdviceItem> advice;
-            public List<string> from = new List<string>(), face = new List<string>(), fight = new List<string>(), stand = new List<string>(), how = new List<string>();
-            public List<(DefenseTemplateDef t, string line, string reason)> plans = new List<(DefenseTemplateDef, string, string)>();
+            public List<Fact> from = new List<Fact>(), fromAfter = new List<Fact>(), faceTop = new List<Fact>(), face = new List<Fact>(), fight = new List<Fact>(),
+                fightAfter = new List<Fact>(), how = new List<Fact>();
+            public List<GapLook> gaps = new List<GapLook>();
+            /// <summary>The hostile peoples, each a chip with its icon in its colour and a link to its card.</summary>
+            public List<Faction> hostile = new List<Faction>();
+            public string hostileWord;
+            /// <summary>Who fights: how many fight each way, the fighters with how each fights and their weapon, the best two.</summary>
+            public int ranged, melee, unarmed;
+            public List<Pawn> fighters = new List<Pawn>();
+            public List<int> kinds = new List<int>();
+            public List<string> fighterTips = new List<string>();
+            public string[] fightTips = new string[3];
+            public List<UiKitCouncilPeople.Share> shares = new List<UiKitCouncilPeople.Share>();
+            public float sharesFor = -1f;
+            public Best shot, close;
+            /// <summary>What stands: the colony's own buildings of each kind as chips with their counts, walled in or not, the outer wall's thickness.</summary>
+            public List<PlanningUi.Chip> stand = new List<PlanningUi.Chip>();
+            public bool walled, showDouble;
+            public string walledWord, walledTip, doubleLabel, doubleValue, doubleTip;
+            public float doubleShare;
+            public List<(DefenseTemplateDef t, string line, string reason, List<PlanningUi.Chip> pieces)> plans =
+                new List<(DefenseTemplateDef, string, string, List<PlanningUi.Chip>)>();
             public Pawn marshal;
             /// <summary>The marshal's line, their name a link.</summary>
             public string marshalLine;
@@ -131,95 +181,187 @@ namespace ColonyCouncil
             m.open = m.advice.Count(a => !a.done && !a.standing);
             m.stat = "CC_Def_Stat".Translate(s.raidPoints.ToString("0")).Resolve();
 
-            // Where they come from.
-            if (r == null || r.unreachable) m.from.Add("CC_Def_From_None".Translate());
+            // Where they come from: the edges in sentences, then each narrow place as a row (where, how wide, how many raids
+            // in ten pass it, held or not), its old sentence as the row's tooltip.
+            if (r == null || r.unreachable) m.from.Add(new Fact("CC_Def_From_None".Translate()));
             else
             {
                 var sides = Enumerable.Range(0, 4).Where(i => r.sideReach[i] > 0).Select(i => DefenseSurvey.FacingWord(i)).ToList();
-                m.from.Add(sides.Count == 4 ? "CC_Def_From_All".Translate().ToString()
+                m.from.Add(new Fact(sides.Count == 4 ? "CC_Def_From_All".Translate().ToString()
                     : sides.Count == 1 ? "CC_Def_From_One".Translate(sides[0]).ToString()
-                    : "CC_Def_From_Many".Translate(TextUtil.JoinAnd(sides)).ToString());
-                if (r.concentration >= 0.35f) m.from.Add("CC_Def_From_Mostly".Translate(DefenseSurvey.Direction(DefenseMath.Compass(r.angle))).ToString());
-                if (r.enclosed) m.from.Add("CC_Def_Enclosed".Translate());
-                else if (r.openings > 0) m.from.Add("CC_Def_Openings".Translate(r.openings));
+                    : "CC_Def_From_Many".Translate(TextUtil.JoinAnd(sides)).ToString()));
+                if (r.concentration >= 0.35f) m.from.Add(new Fact("CC_Def_From_Mostly".Translate(DefenseSurvey.Direction(DefenseMath.Compass(r.angle))).ToString()));
+                if (r.enclosed) m.from.Add(new Fact("CC_Def_Enclosed".Translate()));
+                else if (r.openings > 0) m.from.Add(new Fact("CC_Def_Openings".Translate(r.openings)));
                 // Whose ways these are, and whether a shut door is on them: only where no open way is left (DefenseMath).
-                if (r.BreakAll) m.from.Add("CC_Def_Ways_Shut".Translate());
+                if (r.BreakAll) m.from.Add(new Fact("CC_Def_Ways_Shut".Translate()));
                 else if (r.TotalBreak > 0)
                 {
                     var shutSides = Enumerable.Range(0, 4).Where(i => r.sideBreak[i] > 0).Select(i => DefenseSurvey.FacingWord(i)).ToList();
-                    m.from.Add("CC_Def_Ways_ShutSome".Translate(TextUtil.JoinAnd(shutSides)).Resolve());
+                    m.from.Add(new Fact("CC_Def_Ways_ShutSome".Translate(TextUtil.JoinAnd(shutSides)).Resolve()));
                 }
-                else if (s.doors > 0) m.from.Add("CC_Def_Ways_Open".Translate());
+                else if (s.doors > 0) m.from.Add(new Fact("CC_Def_Ways_Open".Translate()));
                 for (int i = 0; i < s.chokes.Count && i < 3; i++)
                 {
                     var c = s.chokes[i];
-                    string gap = "CC_Def_GapSummary".Translate(DefenseAdvice.Where(s, c.cell), s.GapWords(c), DefenseSurvey.Cells(c.c.width), Mathf.Max(1, Mathf.RoundToInt(c.c.share * 10f))).Resolve();
+                    string where = DefenseAdvice.Where(s, c.cell), what = s.GapWords(c), wide = DefenseSurvey.Cells(c.c.width);
+                    int marks = DefenseLooksMath.GapMarks(c.c.share);
+                    string gap = "CC_Def_GapSummary".Translate(where, what, wide, marks).Resolve();
                     var holder = s.CoveringLine(c);
                     if (holder != null) gap += " " + "CC_Def_GapCovered".Translate(DefenseLineReview.NameOf(holder, s.map)).Resolve();
-                    m.from.Add(gap);
+                    int state = DefenseLooksMath.GapState(holder != null, c.gated);
+                    m.gaps.Add(new GapLook
+                    {
+                        head = "CC_UiDef_Gap_Head".Translate(where.Named("WHERE"), what.Named("WHAT"), wide.Named("WIDE")).Resolve(),
+                        raids = "CC_UiDef_Gap_Raids".Translate(marks.Named("COUNT")).Resolve(),
+                        word = (state == DefenseLooksMath.GapLine ? "CC_UiDef_Gap_Line" : state == DefenseLooksMath.GapGate ? "CC_UiDef_Gap_Gate" : "CC_UiDef_Gap_Open").Translate(),
+                        tip = gap, marks = marks, state = state, held = c.Held
+                    });
                 }
-                if (DefenseSurvey.Dirty(s.map)) m.from.Add("CC_Def_SurveyDirty".Translate());
-                if (s.chokes.Count == 0) m.from.Add("CC_Def_NoGaps".Translate());
+                if (DefenseSurvey.Dirty(s.map)) m.fromAfter.Add(new Fact("CC_Def_SurveyDirty".Translate()));
+                if (s.chokes.Count == 0) m.fromAfter.Add(new Fact("CC_Def_NoGaps".Translate()));
             }
 
-            // What they face.
-            m.face.Add("CC_Def_Face_Points".Translate(s.raidPoints.ToString("0")).Resolve());
+            // What they face: the raids' size by the game's threat letter, the hostile peoples by their icons, each threat by
+            // the game's own picture of it.
+            m.faceTop.Add(new Fact("CC_Def_Face_Points".Translate(s.raidPoints.ToString("0")).Resolve(), DefenseUi.Threat("points")));
             if (s.hostiles.Count > 0)
             {
-                var named = s.hostiles.Where(f => f != null).GroupBy(f => f.Name).Select(g => g.First()).Take(5).ToList();
-                m.face.Add(PaneLinks.Mark("CC_Def_Face_Hostile".Translate(TextUtil.JoinAnd(named.Select(f => f.Name).ToList())).Resolve(), named));
+                m.hostile = s.hostiles.Where(f => f != null).GroupBy(f => f.Name).Select(g => g.First()).Take(5).ToList();
+                m.hostileWord = "CC_UiDef_Hostile".Translate();
             }
-            else m.face.Add("CC_Def_Face_NoHostile".Translate());
-            if (s.canDrop) m.face.Add("CC_Def_Face_Pods".Translate());
-            if (s.canSiege) m.face.Add("CC_Def_Face_Siege".Translate());
-            if (s.canBreach) m.face.Add("CC_Def_Face_Breach".Translate());
-            if (s.mechanoids) m.face.Add((s.mechsYet ? "CC_Def_Face_Mechs" : "CC_Def_Face_MechsLater").Translate());
-            if (s.mechClusters) m.face.Add("CC_Def_Face_Cluster".Translate());
-            if (s.thickRoof >= 40) m.face.Add("CC_Def_Face_Insects".Translate(s.thickRoof));
-            if (s.anomaly) m.face.Add("CC_Def_Face_Anomaly".Translate());
-            if (s.wastepacks > 0) m.face.Add("CC_Def_Face_Waste".Translate(s.wastepacks));
+            else m.face.Add(new Fact("CC_Def_Face_NoHostile".Translate()));
+            if (s.canDrop) m.face.Add(new Fact("CC_Def_Face_Pods".Translate(), DefenseUi.Threat("pods")));
+            if (s.canSiege) m.face.Add(new Fact("CC_Def_Face_Siege".Translate(), DefenseUi.Threat("siege")));
+            if (s.canBreach) m.face.Add(new Fact("CC_Def_Face_Breach".Translate(), DefenseUi.Threat("breach")));
+            if (s.mechanoids) m.face.Add(new Fact((s.mechsYet ? "CC_Def_Face_Mechs" : "CC_Def_Face_MechsLater").Translate(), DefenseUi.Threat("mechs")));
+            if (s.mechClusters) m.face.Add(new Fact("CC_Def_Face_Cluster".Translate(), DefenseUi.Threat("mechs")));
+            if (s.thickRoof >= 40) m.face.Add(new Fact("CC_Def_Face_Insects".Translate(s.thickRoof), DefenseUi.Threat("insects")));
+            if (s.anomaly) m.face.Add(new Fact("CC_Def_Face_Anomaly".Translate(), DefenseUi.Threat("anomaly")));
+            if (s.wastepacks > 0) m.face.Add(new Fact("CC_Def_Face_Waste".Translate(s.wastepacks), DefenseUi.Threat("waste")));
 
-            // Who fights.
-            m.fight.Add("CC_Def_Fight_Count".Translate(s.fighters, s.ranged, s.melee).Resolve() + (s.unarmed > 0 ? " " + "CC_Def_Fight_Unarmed".Translate(s.unarmed).Resolve() : ""));
-            // The best shot and the best in close fighting by name, each a link to their card.
-            if (s.bestShooter != null)
-                m.fight.Add(PaneLinks.Mark("CC_Def_Fight_Shooter".Translate(s.bestShooter.Named("PAWN"), s.bestShooter.skills?.GetSkill(SkillDefOf.Shooting)?.Level ?? 0,
-                    s.bestShooter.equipment?.Primary?.LabelNoCount ?? "").Resolve(), s.bestShooter));
-            if (s.bestMelee != null)
-                m.fight.Add(PaneLinks.Mark("CC_Def_Fight_Melee".Translate(s.bestMelee.Named("PAWN"), s.bestMelee.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 0,
-                    s.bestMelee.equipment?.Primary?.LabelNoCount ?? "").Resolve(), s.bestMelee));
-            if (s.bestRange > 0f) m.fight.Add("CC_Def_Fight_Reach".Translate(s.bestRange.ToString("0")).Resolve());
+            // Who fights: the count, then one bar of how they fight, their faces, and the best shot and best in close by face,
+            // weapon and skill (a link to their card each).
+            m.fight.Add(new Fact("CC_Def_Fight_Count".Translate(s.fighters, s.ranged, s.melee).Resolve() + (s.unarmed > 0 ? " " + "CC_Def_Fight_Unarmed".Translate(s.unarmed).Resolve() : "")));
+            m.ranged = s.ranged;
+            m.melee = s.melee;
+            m.unarmed = s.unarmed;
+            m.fightTips[DefenseLooksMath.Ranged] = "CC_UiDef_Fight_Ranged".Translate(s.ranged.Named("COUNT")).Resolve();
+            m.fightTips[DefenseLooksMath.Melee] = "CC_UiDef_Fight_Melee".Translate(s.melee.Named("COUNT")).Resolve();
+            m.fightTips[DefenseLooksMath.Unarmed] = "CC_UiDef_Fight_Unarmed".Translate(s.unarmed.Named("COUNT")).Resolve();
+            foreach (var p in s.fighterPawns)
+            {
+                if (p == null) continue;
+                var weapon = p.equipment?.Primary;
+                m.fighters.Add(p);
+                m.kinds.Add(DefenseLooksMath.FightKind(weapon != null, weapon != null && weapon.def.IsRangedWeapon));
+                m.fighterTips.Add(p.LabelShortCap + "\n" + (weapon != null ? weapon.LabelCapNoCount : "CC_UiDef_NoWeapon".Translate().ToString()) + "\n\n" + "CC_UI_OpenPage".Translate());
+            }
+            if (s.bestShooter != null) m.shot = BestOf(s.bestShooter, SkillDefOf.Shooting, "CC_UiDef_BestShot");
+            if (s.bestMelee != null) m.close = BestOf(s.bestMelee, SkillDefOf.Melee, "CC_UiDef_BestClose");
+            if (s.bestRange > 0f) m.fightAfter.Add(new Fact("CC_Def_Fight_Reach".Translate(s.bestRange.ToString("0")).Resolve()));
 
-            // What stands already.
-            m.stand.Add("CC_Def_Stand_Walls".Translate(s.walls, s.doors).Resolve() + " " + (r != null && r.enclosed ? "CC_Def_Stand_Enclosed" : "CC_Def_Stand_Open").Translate().Resolve());
-            if (s.autoTurrets + s.mannedTurrets > 0) m.stand.Add("CC_Def_Stand_Turrets".Translate(s.autoTurrets + s.mannedTurrets).Resolve());
-            m.stand.Add("CC_Def_Stand_Cover".Translate(s.cover, s.traps).Resolve());
-            if (s.embrasures > 0) m.stand.Add("CC_Def_Stand_Embrasures".Translate(s.embrasures).Resolve());
-            if (s.mortars > 0) m.stand.Add("CC_Def_Stand_Mortars".Translate(s.mortars).Resolve());
-            if (s.outerWalls > 0) m.stand.Add("CC_Def_Stand_Double".Translate(Mathf.RoundToInt(s.doubleWalls * 100f)).Resolve());
+            // What stands already: the colony's own building of each kind (its commonest, in its material) with how many stand.
+            foreach (var kind in DefenseLooksMath.StandKinds)
+            {
+                int n = StandCount(s, kind);
+                if (n <= 0 && !DefenseLooksMath.ShowsNone(kind)) continue;
+                var (def, stuff) = DefenseUi.Standing(s, kind);
+                if (def == null) continue;
+                string tip = (n > 0 ? GenLabel.ThingLabel(def, stuff).CapitalizeFirst() + "\n\n" : "") + StandTip(s, kind);
+                var chip = new PlanningUi.Chip(def, n.ToString(), ("CC_UiDef_Stand_" + kind).Translate(), tip, stuff);
+                chip.dim = n <= 0;
+                m.stand.Add(chip);
+            }
+            m.walled = r != null && r.enclosed;
+            m.walledWord = (m.walled ? "CC_UiDef_Walled" : "CC_UiDef_NotWalled").Translate();
+            m.walledTip = (m.walled ? "CC_Def_Stand_Enclosed" : "CC_Def_Stand_Open").Translate();
+            m.showDouble = s.outerWalls > 0;
+            if (m.showDouble)
+            {
+                int pct = Mathf.RoundToInt(s.doubleWalls * 100f);
+                m.doubleShare = s.doubleWalls;
+                m.doubleLabel = "CC_UiDef_Double".Translate();
+                m.doubleValue = pct + "%";
+                m.doubleTip = "CC_Def_Stand_Double".Translate(pct).Resolve();
+            }
 
             // How it's commonly done.
             bool low = Avail.IsPreIndustrial;
             if (r != null && !r.unreachable)
             {
-                if (s.thickRoof >= 200) m.how.Add("CC_Def_How_Mountain".Translate());
-                else if (s.chokes.Count > 0 && s.chokes[0].c.share >= 0.6f && !s.chokes[0].gated) m.how.Add("CC_Def_How_Pass".Translate());
-                else if (r.openShare >= 0.5f) m.how.Add("CC_Def_How_Open".Translate());
+                if (s.thickRoof >= 200) m.how.Add(new Fact("CC_Def_How_Mountain".Translate()));
+                else if (s.chokes.Count > 0 && s.chokes[0].c.share >= 0.6f && !s.chokes[0].gated) m.how.Add(new Fact("CC_Def_How_Pass".Translate()));
+                else if (r.openShare >= 0.5f) m.how.Add(new Fact("CC_Def_How_Open".Translate()));
             }
-            for (int i = 0; i < 5; i++) m.how.Add(((low ? "CC_Def_How_Low_" : "CC_Def_How_High_") + i).Translate());
+            for (int i = 0; i < 5; i++) m.how.Add(new Fact(((low ? "CC_Def_How_Low_" : "CC_Def_How_High_") + i).Translate()));
 
-            // The plans.
+            // The plans: what each holds as chips (each piece by its own icon in its material, how many), the old line kept
+            // as the words for a plan the colony can't build yet.
             foreach (var t in DefenseTemplateDef.All)
             {
                 var pieces = t.ResolveCached(s.map, out string reason);
                 string line = reason ?? (pieces.Count == 0 ? "" : "CC_Build_Contains".Translate(string.Join(", ",
                     pieces.GroupBy(p => p.def).Select(g => g.Count() > 1 ? g.Count() + "× " + g.Key.label : g.Key.label))).Resolve());
-                m.plans.Add((t, line, reason));
+                var chips = new List<PlanningUi.Chip>();
+                if (reason == null)
+                    foreach (var g in pieces.GroupBy(p => p.def))
+                    {
+                        int n = g.Count();
+                        var stuff = g.First().stuff;
+                        chips.Add(new PlanningUi.Chip(g.Key, g.Key.LabelCap, n > 1 ? "×" + n : null, GenLabel.ThingLabel(g.Key, stuff).CapitalizeFirst(), stuff));
+                    }
+                m.plans.Add((t, line, reason, chips));
             }
             // The marshal of the colony whose home this is.
             if (ColonyCouncilMod.Settings.offices) m.marshal = OfficeTracker.For(s.map)?.HolderOf(Interplay.Marshal);
             if (m.marshal != null) m.marshalLine = PaneLinks.Mark(OfficeNames.Key("CC_Def_Marshal", m.marshal.Named("PAWN")), m.marshal);
             return m;
+        }
+
+        /// <summary>The best shot or best in close as a row's model: their weapon (its own icon in its material) and their skill's level.</summary>
+        private static Best BestOf(Pawn p, SkillDef skill, string captionKey)
+        {
+            var weapon = p.equipment?.Primary;
+            return new Best
+            {
+                p = p,
+                weapon = weapon?.def,
+                stuff = weapon?.Stuff,
+                caption = captionKey.Translate(),
+                weaponTip = weapon?.LabelCapNoCount,
+                skill = skill.label + " " + (p.skills?.GetSkill(skill)?.Level ?? 0)
+            };
+        }
+
+        /// <summary>How many of a kind of standing defence the survey counted.</summary>
+        private static int StandCount(DefenseSurvey s, string kind)
+        {
+            switch (kind)
+            {
+                case DefenseLooksMath.Wall: return s.walls;
+                case DefenseLooksMath.Door: return s.doors;
+                case DefenseLooksMath.Turret: return s.autoTurrets + s.mannedTurrets;
+                case DefenseLooksMath.Cover: return s.cover;
+                case DefenseLooksMath.Trap: return s.traps;
+                case DefenseLooksMath.Embrasure: return s.embrasures;
+                default: return s.mortars;
+            }
+        }
+
+        /// <summary>A standing defence chip's tooltip: the page's old sentence for it.</summary>
+        private static string StandTip(DefenseSurvey s, string kind)
+        {
+            switch (kind)
+            {
+                case DefenseLooksMath.Wall:
+                case DefenseLooksMath.Door: return "CC_Def_Stand_Walls".Translate(s.walls, s.doors).Resolve();
+                case DefenseLooksMath.Turret: return "CC_Def_Stand_Turrets".Translate(s.autoTurrets + s.mannedTurrets).Resolve();
+                case DefenseLooksMath.Cover:
+                case DefenseLooksMath.Trap: return "CC_Def_Stand_Cover".Translate(s.cover, s.traps).Resolve();
+                case DefenseLooksMath.Embrasure: return "CC_Def_Stand_Embrasures".Translate(s.embrasures).Resolve();
+                default: return "CC_Def_Stand_Mortars".Translate(s.mortars).Resolve();
+            }
         }
 
         // ---------------- Left: the map and the facts ----------------
@@ -243,14 +385,121 @@ namespace ColonyCouncil
             Legend(lx, y + mapH + 14f, CHome, "CC_Def_Legend_Home".Translate());
             Text.Font = GameFont.Small;
             y += boxH + SectionGap;
-            y = Facts(x, y, w, "CC_Def_Card_From".Translate(), "from", m.from) + SectionGap;
-            y = Facts(x, y, w, "CC_Def_Card_Face".Translate(), "face", m.face) + SectionGap;
+            y = From(m, x, y, w) + SectionGap;
+            y = Face(m, x, y, w) + SectionGap;
             // The enemies on the land now, by group, each with its bounty's act (Services/BountyPanels.cs).
             y = BountyPanels.DefenseSection(x, y, w, s.map) + SectionGap;
-            y = Facts(x, y, w, "CC_Def_Card_Fight".Translate(), "fight", m.fight) + SectionGap;
-            y = Facts(x, y, w, "CC_Def_Card_Stand".Translate(), "stand", m.stand) + SectionGap;
+            y = Fight(m, x, y, w) + SectionGap;
+            y = Stand(m, x, y, w) + SectionGap;
             y = Facts(x, y, w, "CC_Def_Card_How".Translate(), "how", m.how);
             return y + 8f;
+        }
+
+        /// <summary>Where they come from: the edges in sentences, each narrow place as a row with its marks and its state.</summary>
+        private static float From(Model m, float x, float y, float w)
+        {
+            y += UiKit.SectionHeading(x, y, w, "CC_Def_Card_From".Translate(), -1, folds, "from", out bool open);
+            if (!open) return y;
+            y = FactLines(x, y, w, m.from);
+            foreach (var g in m.gaps) y += DefenseUi.GapRow(x, y + 1f, w, g.head, g.marks, g.raids, g.word, DefenseUi.GapColor(g.state, g.held), g.tip) + 5f;
+            return FactLines(x, y, w, m.fromAfter);
+        }
+
+        /// <summary>What you face: the raids' size, the hostile peoples as chips (each a link to its card), each threat by its picture.</summary>
+        private static float Face(Model m, float x, float y, float w)
+        {
+            y += UiKit.SectionHeading(x, y, w, "CC_Def_Card_Face".Translate(), -1, folds, "face", out bool open);
+            if (!open) return y;
+            y = FactLines(x, y, w, m.faceTop);
+            if (m.hostile.Count > 0)
+            {
+                const float indent = 22f, chipH = 22f;
+                UiKit.LabelFit(new Rect(x + indent, y, w - indent, 18f), m.hostileWord, UiKit.Faint, GameFont.Tiny);
+                y += 18f;
+                float cx = x + indent, max = w - indent;
+                foreach (var f in m.hostile)
+                {
+                    float fw = UiKit.FactionChipWidth(f, chipH, max);
+                    if (cx > x + indent && cx + fw > x + w)
+                    {
+                        cx = x + indent;
+                        y += chipH + 4f;
+                    }
+                    cx += UiKit.FactionChip(cx, y, f, chipH, max, true) + 6f;
+                }
+                y += chipH + 6f;
+            }
+            return FactLines(x, y, w, m.face);
+        }
+
+        /// <summary>
+        /// Who fights: the count, one bar of ranged, melee and no weapon, the fighters' faces ringed by how they fight, the
+        /// best shot and the best in close by face, weapon and skill, and the longest reach.
+        /// </summary>
+        private static float Fight(Model m, float x, float y, float w)
+        {
+            y += UiKit.SectionHeading(x, y, w, "CC_Def_Card_Fight".Translate(), -1, folds, "fight", out bool open);
+            if (!open) return y;
+            y = FactLines(x, y, w, m.fight);
+            if (m.fighters.Count > 0)
+            {
+                if (m.sharesFor != w)
+                {
+                    // The bar's parts, made again only when the column's width changes.
+                    m.shares.Clear();
+                    var widths = DefenseLooksMath.FightWidths(m.ranged, m.melee, m.unarmed, w - 2f);
+                    for (int k = 0; k < 3; k++)
+                        if (widths[k] > 0f)
+                            m.shares.Add(new UiKitCouncilPeople.Share { width = widths[k], color = DefenseUi.FightColor(k), icon = DefenseUi.FightIcon(k), tip = m.fightTips[k] });
+                    m.sharesFor = w;
+                }
+                UiKitCouncilPeople.ShareBar(new Rect(x, y + 2f, w, 18f), m.shares);
+                y += 26f;
+                y += DefenseUi.FighterFaces(x, y, w, m.fighters, m.kinds, m.fighterTips) + 8f;
+            }
+            if (m.shot.p != null) y += BestRow(x, y, w, m.shot, DefenseUi.FightColor(DefenseLooksMath.Ranged));
+            if (m.close.p != null) y += BestRow(x, y, w, m.close, DefenseUi.FightColor(DefenseLooksMath.Melee));
+            return FactLines(x, y, w, m.fightAfter);
+        }
+
+        /// <summary>The best shot or the best in close: the caption, their face and name (a link), their weapon by its own icon, their skill.</summary>
+        private static float BestRow(float x, float y, float w, Best b, Color ring)
+        {
+            const float h = 24f, captionW = 78f, icon = 22f;
+            UiKit.LabelFit(new Rect(x, y, captionW, h), b.caption, UiKit.Faint, GameFont.Tiny);
+            float cx = x + captionW + 2f;
+            float skillW = UiKit.KeptWidth(b.skill, GameFont.Tiny) + 4f;
+            float chipMax = Mathf.Max(h + 30f, x + w - cx - icon - skillW - 10f);
+            cx += UiKit.PawnChip(cx, y, b.p, h - 2f, true, chipMax, ring, null, true, true) + 6f;
+            if (b.weapon != null)
+            {
+                var ir = new Rect(cx, y + 1f, icon, icon);
+                if (PlanningUi.DefIcon(ir, b.weapon, b.stuff))
+                {
+                    if (!b.weaponTip.NullOrEmpty()) TooltipHandler.TipRegion(ir, b.weaponTip);
+                    cx += icon + 4f;
+                }
+            }
+            UiKit.LabelFit(new Rect(cx, y, Mathf.Max(0f, x + w - cx), h), b.skill, UiKit.Faint, GameFont.Tiny);
+            return h + 4f;
+        }
+
+        /// <summary>What stands already: the colony's own buildings of each kind as chips with their counts, walled in or not, the outer wall as a meter.</summary>
+        private static float Stand(Model m, float x, float y, float w)
+        {
+            y += UiKit.SectionHeading(x, y, w, "CC_Def_Card_Stand".Translate(), -1, folds, "stand", out bool open);
+            if (!open) return y;
+            y += PlanningUi.Chips(x, y, w, m.stand, w) + 6f;
+            UiKit.Pill(x, y, m.walledWord, m.walled ? UiKit.Good : UiKit.Soon, null, m.walledTip);
+            y += UiKit.PillHeight + 6f;
+            if (m.showDouble)
+            {
+                int tone = DefenseLooksMath.WallTone(m.doubleShare);
+                var color = tone == DefenseLooksMath.ToneHolds ? UiKit.Good : tone == DefenseLooksMath.ToneClose ? UiKit.Soon : UiKit.Danger;
+                UiKit.Meter(new Rect(x, y, w, UiKit.MeterHeight), m.doubleShare, color, m.doubleLabel, m.doubleValue, null, m.doubleTip);
+                y += UiKit.MeterHeight + 2f;
+            }
+            return y;
         }
 
         /// <summary>Between two sections (docs/design/interface.md, "Spacing and sizes").</summary>
@@ -283,17 +532,37 @@ namespace ColonyCouncil
         /// A section of facts: its heading (folding, with its name) and a row for each line, a small dot before it, the names
         /// in it links. Returns the y under it.
         /// </summary>
-        private static float Facts(float x, float y, float w, string title, string key, List<string> lines)
+        private static float Facts(float x, float y, float w, string title, string key, List<Fact> lines)
         {
             y += UiKit.SectionHeading(x, y, w, title, -1, folds, key, out bool open);
             if (!open) return y;
-            float textW = w - 12f;
+            return FactLines(x, y, w, lines);
+        }
+
+        /// <summary>
+        /// Lines of facts: each with the game's picture of what it is about before it (a small dot where it has none), the
+        /// words lined up after the pictures, the names in them links. Returns the y under them.
+        /// </summary>
+        private static float FactLines(float x, float y, float w, List<Fact> lines)
+        {
+            if (lines == null || lines.Count == 0) return y;
+            bool pics = false;
+            foreach (var l in lines)
+                if (l.pic.Has)
+                {
+                    pics = true;
+                    break;
+                }
+            const float pic = 16f;
+            float indent = pics ? pic + 6f : 12f;
+            float textW = w - indent;
             foreach (var l in lines)
             {
-                float lh = Measure(l, textW, GameFont.Tiny);
-                Widgets.DrawBoxSolid(new Rect(x + 3f, y + 6f, 3f, 3f), UiKit.HeaderColor);
-                LinkText.Draw(new Rect(x + 12f, y, textW, lh), l, UiKit.Ink, GameFont.Tiny);
-                y += lh + 3f;
+                float lh = Measure(l.text, textW, GameFont.Tiny);
+                if (l.pic.Has) UiKitRegion.Draw(new Rect(x, y, pic, pic), l.pic);
+                else Widgets.DrawBoxSolid(new Rect(x + (pics ? pic / 2f - 1.5f : 3f), y + 6f, 3f, 3f), UiKit.HeaderColor);
+                LinkText.Draw(new Rect(x + indent, y, textW, lh), l.text, UiKit.Ink, GameFont.Tiny);
+                y += Mathf.Max(lh, l.pic.Has ? pic : 0f) + 3f;
             }
             Text.Font = GameFont.Small;
             return y;
@@ -449,8 +718,8 @@ namespace ColonyCouncil
             }
             y += UiKit.SectionHeading(x, y, w, "CC_Def_Plans".Translate(), m.plans.Count, folds, "plans", out bool plansOpen, "CC_Def_PlansSub".Translate().Resolve());
             if (plansOpen)
-                foreach (var (t, line, reason) in m.plans)
-                    y = PlanCard(t, line, reason, s, x, y, w) + 8f;
+                foreach (var (t, line, reason, pieces) in m.plans)
+                    y = PlanCard(t, line, reason, pieces, s, x, y, w) + 8f;
             return y;
         }
 
@@ -525,8 +794,11 @@ namespace ColonyCouncil
             return y + h;
         }
 
-        /// <summary>A defense plan as a row: its picture, name, size and purpose, what it holds, and its acts, greyed with why when it can't be built yet.</summary>
-        private static float PlanCard(DefenseTemplateDef t, string line, string reason, DefenseSurvey s, float x, float y, float w)
+        /// <summary>
+        /// A defense plan as a row: its picture, name, size and purpose, what it holds as chips (each piece by its own icon in
+        /// its material, how many), and its acts, greyed with why when it can't be built yet (its reason in the chips' place).
+        /// </summary>
+        private static float PlanCard(DefenseTemplateDef t, string line, string reason, List<PlanningUi.Chip> pieces, DefenseSurvey s, float x, float y, float w)
         {
             const float icon = 44f;
             float textX = x + icon + 18f;
@@ -536,7 +808,8 @@ namespace ColonyCouncil
             string purpose = t.purpose ?? t.description ?? "";
             float titleH = Measure(title, textW, GameFont.Small);
             float purposeH = Measure(purpose, textW, GameFont.Tiny);
-            float lineH = line.NullOrEmpty() ? 0f : Measure(line, textW, GameFont.Tiny);
+            bool chips = pieces != null && pieces.Count > 0;
+            float lineH = chips ? PlanningUi.ChipsHeight(pieces, textW, textW) + 4f : line.NullOrEmpty() ? 0f : Measure(line, textW, GameFont.Tiny);
             float h = Mathf.Max(icon + 12f, titleH + purposeH + lineH + 16f, 66f);
             var r = new Rect(x, y, w, h);
             UiKit.Card(r, reason != null ? UiKit.WithAlpha(HighColor, 0.5f) : (Color?)null, false, false);
@@ -549,7 +822,14 @@ namespace ColonyCouncil
             Text.Font = GameFont.Tiny;
             GUI.color = UiKit.Faint;
             Widgets.Label(new Rect(textX, y + 6f + titleH, textW, purposeH), purpose);
-            if (lineH > 0f)
+            if (chips)
+            {
+                Text.Font = GameFont.Small;
+                GUI.color = Color.white;
+                PlanningUi.Chips(textX, y + 6f + titleH + purposeH + 4f, textW, pieces, textW);
+                Text.Font = GameFont.Tiny;
+            }
+            else if (lineH > 0f)
             {
                 GUI.color = reason != null ? HighColor : UiKit.Faint;
                 Widgets.Label(new Rect(textX, y + 6f + titleH + purposeH + 2f, textW, lineH), line);

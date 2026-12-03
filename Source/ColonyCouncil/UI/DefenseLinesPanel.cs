@@ -229,8 +229,8 @@ namespace ColonyCouncil
             var current = r.CurrentStep;
             DefenseLineMath.Tally(r.steps.Select(s => s.state).ToList(), out int done, out int counted);
 
-            // Header: fold, name, aim.
-            const float aimW = 170f;
+            // Header: fold, name, the verdict as a pill, and the aim by its picture.
+            const float aimW = 170f, aimPic = 22f;
             if (draw)
             {
                 var foldRect = new Rect(x - 2f, y + 2f, 20f, 20f);
@@ -240,8 +240,12 @@ namespace ColonyCouncil
                     SoundDefOf.Click.PlayOneShotOnCamera();
                 }
                 TooltipHandler.TipRegion(foldRect, (line.folded ? "CC_DefLine_Unfold" : "CC_DefLine_Fold").Translate());
-                var nameRect = new Rect(x + 22f, y, w - 22f - aimW - 8f, 24f);
-                UiKit.LabelFit(nameRect, name.CapitalizeFirst(), UiKit.Gold);
+                string shownName = name.CapitalizeFirst();
+                bool verdict = r.strength != null;
+                float pillW = verdict ? DefenseUi.VerdictPillWidth(r.verdict) + 8f : 0f;
+                float room = Mathf.Max(40f, w - 22f - aimW - 8f - pillW);
+                var nameRect = new Rect(x + 22f, y, Mathf.Min(room, UiKit.KeptWidth(shownName, GameFont.Small) + 4f), 24f);
+                UiKit.LabelFit(nameRect, shownName, UiKit.Gold);
                 if (Widgets.ButtonInvisible(nameRect))
                 {
                     DefenseLines.Select(map, line);
@@ -249,25 +253,33 @@ namespace ColonyCouncil
                     SoundDefOf.Click.PlayOneShotOnCamera();
                 }
                 TooltipHandler.TipRegion(nameRect, "CC_DefLine_Name_Tip".Translate());
-                var aimRect = new Rect(x + w - aimW, y, aimW, ButtonH);
+                // How it stands against the raids now, the card's edge in words: holds well, holds, close, would break.
+                if (verdict) UiKit.Pill(nameRect.xMax + 6f, y + 3f, DefenseUi.VerdictWord(r.verdict), DefenseUi.VerdictColor(r.verdict), null, r.StrengthText());
+                // What the line is meant to become, by its picture: the colony's own door, cover, turret, or the best shot's weapon.
+                var (aimDef, aimStuff) = DefenseUi.AimPicture(line.aim, r.f.s);
+                var picRect = new Rect(x + w - aimW, y + 1f, aimPic, aimPic);
+                bool pic = PlanningUi.DefIcon(picRect, aimDef, aimStuff);
+                var aimRect = pic ? new Rect(picRect.xMax + 4f, y, aimW - aimPic - 4f, ButtonH) : new Rect(x + w - aimW, y, aimW, ButtonH);
                 if (UiKit.ActButton(aimRect, AimLabel(line.aim), null)) AimMenu(line);
-                TooltipHandler.TipRegion(aimRect, "CC_DefLine_Aim_Tip".Translate() + "\n\n" + AimTip(line.aim));
+                TooltipHandler.TipRegion(new Rect(x + w - aimW, y, aimW, ButtonH), "CC_DefLine_Aim_Tip".Translate() + "\n\n" + AimTip(line.aim));
             }
             y += 26f;
 
             if (line.folded)
             {
-                // One row: the next step and the strength.
+                // One row: the steps as marks (those done filled), the next step and the strength.
                 string row = current != null
                     ? "CC_DefLine_FoldedRow".Translate(done, counted, current.Label, r.points.ToString("N0")).Resolve()
                     : "CC_DefLine_FoldedDone".Translate(done, counted, r.points.ToString("N0")).Resolve();
                 if (draw)
                 {
-                    Text.Font = GameFont.Tiny;
-                    GUI.color = UiKit.Faint;
-                    Widgets.Label(new Rect(x + 22f, y, w - 22f, 18f), row.Truncate(w - 26f));
-                    GUI.color = UiKit.Ink;
-                    Text.Font = GameFont.Small;
+                    float mw = UiKitCouncilPeople.Marks(x + 23f, y + 9f, counted, done, DoneColor, 7f, 10f);
+                    TooltipHandler.TipRegion(new Rect(x + 22f, y, mw + 4f, 18f), row);
+                    string next = current != null
+                        ? "CC_UiDef_FoldedNext".Translate(current.Label.Named("STEP"), r.points.ToString("N0").Named("POINTS")).Resolve()
+                        : "CC_UiDef_FoldedDone".Translate(r.points.ToString("N0").Named("POINTS")).Resolve();
+                    float tx = x + 23f + mw + (mw > 0f ? 8f : 0f);
+                    UiKit.LabelFit(new Rect(tx, y, Mathf.Max(0f, x + w - tx), 18f), next, UiKit.Faint, GameFont.Tiny);
                 }
                 return y + 20f - y0 + 4f;
             }
@@ -675,17 +687,63 @@ namespace ColonyCouncil
             string text = r.StrengthText();
             float h = Measure(text, w, GameFont.Tiny);
             var color = r.verdict >= 1 ? DoneColor : r.verdict == 0 ? NowColor : UiKit.Bad;
+            var st = r.strength;
             if (draw)
             {
-                var bar = new Rect(x, y, w, 6f);
-                UiKit.Bar(bar, r.f.raidPoints > 0f ? Mathf.Clamp01(r.strength.total / (r.f.raidPoints * 2f)) : 1f, color);
-                // The raids now, as a tick at the middle of the bar (the bar runs to twice their size).
-                Widgets.DrawBoxSolid(new Rect(bar.center.x - 1f, bar.y - 2f, 2f, bar.height + 4f), UiKit.Ink);
-                var tr = new Rect(x, y + 8f, w, h);
-                Tiny(tr, text, color);
-                TooltipHandler.TipRegion(new Rect(x, y, w, h + 8f), r.StrengthTip());
+                // The parts it is made of side by side (its people, turrets and traps), the raids now as a mark across it
+                // (the bar runs to twice their size, or further when the line holds more).
+                var (people, turrets, traps, raid) = DefenseLooksMath.StrengthShares(st.people, st.turrets, st.traps, st.factor, r.f.raidPoints);
+                var bar = new Rect(x, y, w, 8f);
+                DefenseUi.PartsBar(bar, people, turrets, traps, raid);
+                TooltipHandler.TipRegion(new Rect(x, y - 2f, w, 12f), r.StrengthTip());
             }
-            return y + 8f + h + 4f;
+            y += 14f;
+            // Who and what hold it: the line's fighters by their faces, its turrets and traps by their own icons.
+            y += StrengthParts(r, x, y, w, draw);
+            if (draw)
+            {
+                var tr = new Rect(x, y, w, h);
+                Tiny(tr, text, color);
+                TooltipHandler.TipRegion(tr, r.StrengthTip());
+            }
+            return y + h + 4f;
+        }
+
+        private static readonly Dictionary<int, (DefenseLineReview r, PlanningUi.Chip turret, PlanningUi.Chip trap)> parts =
+            new Dictionary<int, (DefenseLineReview, PlanningUi.Chip, PlanningUi.Chip)>();
+
+        /// <summary>
+        /// Under the strength bar, its parts by what they are: the line's fighters as a band of faces over the people's
+        /// colour, its working turrets and its traps as chips with their own icons and counts, a foot in their colour each.
+        /// The chips made once for each review. Returns the height used (nothing when the line has none of them).
+        /// </summary>
+        private static float StrengthParts(DefenseLineReview r, float x, float y, float w, bool draw)
+        {
+            var f = r.f;
+            if (f.fighterPawns.Count == 0 && f.turretsWorking <= 0 && f.traps <= 0) return 0f;
+            if (!draw) return 28f;
+            if (!parts.TryGetValue(r.line.id, out var kept) || kept.r != r)
+            {
+                var turretDef = f.turrets.Count > 0 ? (f.turrets[0].def, f.turrets[0].Stuff) : DefenseUi.Standing(f.s, DefenseLooksMath.Turret);
+                var trapDef = DefenseUi.Standing(f.s, DefenseLooksMath.Trap);
+                var turret = new PlanningUi.Chip(turretDef.Item1, f.turretsWorking.ToString(), "CC_UiDef_Stand_turret".Translate(), r.StrengthTip(), turretDef.Item2);
+                turret.foot = DefenseUi.TurretColor;
+                var trap = new PlanningUi.Chip(trapDef.def, f.traps.ToString(), "CC_UiDef_Stand_trap".Translate(), r.StrengthTip(), trapDef.stuff);
+                trap.foot = DefenseUi.TrapColor;
+                if (parts.Count > 32) parts.Clear();
+                kept = (r, turret, trap);
+                parts[r.line.id] = kept;
+            }
+            float cx = x;
+            if (f.fighterPawns.Count > 0)
+            {
+                float bw = UiKitRegion.Band(cx, y, Mathf.Max(60f, w * 0.55f), f.fighterPawns, 20f);
+                Widgets.DrawBoxSolid(new Rect(cx, y + 22f, bw, 2f), DefenseUi.PeopleColor);
+                cx += bw + 10f;
+            }
+            if (f.turretsWorking > 0 && cx < x + w - 40f) cx += PlanningUi.DrawChip(cx, y, kept.turret, x + w - cx) + 6f;
+            if (f.traps > 0 && cx < x + w - 40f) PlanningUi.DrawChip(cx, y, kept.trap, x + w - cx);
+            return 28f;
         }
 
         /// <summary>
