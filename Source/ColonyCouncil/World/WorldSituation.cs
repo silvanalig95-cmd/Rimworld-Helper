@@ -100,6 +100,46 @@ namespace ColonyCouncil
         }
     }
 
+    /// <summary>
+    /// Something that came of a world event while it ran, for its card on the World events page (UI/Region/WorldEventsView.cs):
+    /// one of its letters or messages (a beat), or the colony's answer to one of its questions with what that changed.
+    /// </summary>
+    public class SituationStep : IExposable
+    {
+        public int tick;
+        /// <summary>The beat it was, by its key.</summary>
+        public string beat;
+        /// <summary>A letter's title (null for a message).</summary>
+        public string title;
+        /// <summary>Its words in the world event's own: a beat's text (its first sentence when long), an answer's outcome as told.</summary>
+        public string text;
+        /// <summary>The answer given, in the letter's words; null for a beat.</summary>
+        public string answer;
+        /// <summary>A beat that put a question to the colony.</summary>
+        public bool asked;
+        /// <summary>An answer nobody gave in time: the default happened.</summary>
+        public bool byDefault;
+        /// <summary>An answer whose gamble went wrong.</summary>
+        public bool risk;
+        /// <summary>What it changed as it happened (goodwill, a town's fortunes), joined; null for nothing.</summary>
+        public string moved;
+
+        public bool IsAnswer => answer != null;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref tick, "tick");
+            Scribe_Values.Look(ref beat, "beat");
+            Scribe_Values.Look(ref title, "title");
+            Scribe_Values.Look(ref text, "text");
+            Scribe_Values.Look(ref answer, "answer");
+            Scribe_Values.Look(ref asked, "asked");
+            Scribe_Values.Look(ref byDefault, "byDefault");
+            Scribe_Values.Look(ref risk, "risk");
+            Scribe_Values.Look(ref moved, "moved");
+        }
+    }
+
     /// <summary>One world situation as it runs: who it's about, how long it lasts, what the colony has done.</summary>
     public class WorldSituation : IExposable
     {
@@ -130,8 +170,25 @@ namespace ColonyCouncil
         /// has one, else none (a people with no town in reach). Set with the place's name (<see cref="At"/>); none in older saves.
         /// </summary>
         public Ref place;
+        /// <summary>What it is about, as its start letter told it (its own words, the colony's part apart); none in older saves.</summary>
+        public string about;
+        /// <summary>
+        /// What came of it while it ran: its letters and messages and the colony's answers, oldest first, the newest
+        /// <see cref="WorldEventsMath.MaxSteps"/> kept (<see cref="Step"/>). Kept since the World events page came
+        /// (<see cref="stepsKept"/>): one that began before reads its answers from the history instead.
+        /// </summary>
+        public List<SituationStep> steps = new List<SituationStep>();
+        public bool stepsKept;
 
         public WorldSituationWorker Worker => def?.Worker;
+
+        /// <summary>Notes something that came of it (World events page).</summary>
+        public void Step(SituationStep step)
+        {
+            if (step == null) return;
+            if (step.tick <= 0) step.tick = Now;
+            WorldEventsMath.Keep(steps, step);
+        }
 
         private static int Now => Find.TickManager.TicksGame;
 
@@ -222,12 +279,20 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref held, "held", LookMode.Reference);
             Scribe_Collections.Look(ref numbers, "numbers", LookMode.Value, LookMode.Value);
             Refs.Look(ref place, "place");
+            Scribe_Values.Look(ref about, "about");
+            Scribe_Collections.Look(ref steps, "steps", LookMode.Deep);
+            Scribe_Values.Look(ref stepsKept, "stepsKept");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (ctx == null) ctx = new SituationContext();
                 ctx.situationId = id;
                 if (flags == null) flags = new List<string>();
                 if (deeds == null) deeds = new List<string>();
+                // A deed saved with its event's name still holding its place ("bought timber from the timber rafts of {PLACE}"):
+                // mended once its people and place are read back, as the name is.
+                for (int i = 0; i < deeds.Count; i++) deeds[i] = SituationContext.Filled(ctx, deeds[i]);
+                if (steps == null) steps = new List<SituationStep>();
+                steps.RemoveAll(st => st == null);
                 if (beats == null) beats = new List<BeatState>();
                 beats.RemoveAll(b => b == null || b.key.NullOrEmpty());
                 if (sufferers == null) sufferers = new List<Pawn>();
@@ -258,6 +323,14 @@ namespace ColonyCouncil
         public List<string> followUps = new List<string>();
         /// <summary>Where it happened (<see cref="WorldSituation.place"/>): a town, a tile, or none (and none in older saves).</summary>
         public Ref place;
+        /// <summary>The colony's part, as its ending's letter told it (none in older saves).</summary>
+        public List<string> deeds = new List<string>();
+        /// <summary>How it ended: its ending letter's title and line (the chronicle's), in the world event's own words; null when it faded quietly or in older saves.</summary>
+        public string endTitle, endText;
+        /// <summary>What its ending changed (goodwill, fortunes), joined; null for nothing.</summary>
+        public string moved;
+        /// <summary>The place's name when it ended ({PLACE}), for a place that may since be gone.</summary>
+        public string placeName;
 
         public bool Followed(string defName) => followUps != null && followUps.Contains(defName);
 
@@ -286,10 +359,16 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref flags, "flags", LookMode.Value);
             Scribe_Collections.Look(ref followUps, "followUps", LookMode.Value);
             Refs.Look(ref place, "place");
+            Scribe_Collections.Look(ref deeds, "deeds", LookMode.Value);
+            Scribe_Values.Look(ref endTitle, "endTitle");
+            Scribe_Values.Look(ref endText, "endText");
+            Scribe_Values.Look(ref moved, "moved");
+            Scribe_Values.Look(ref placeName, "placeName");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (flags == null) flags = new List<string>();
                 if (followUps == null) followUps = new List<string>();
+                if (deeds == null) deeds = new List<string>();
             }
         }
     }

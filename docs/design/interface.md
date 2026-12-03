@@ -317,6 +317,25 @@ Widths: the list 320 beside a page of 618 at the standard window, 200 with compa
 (`PeoplesViewMath`). Faces stays the second mode. Choosing a people lights its towns on the map; the map's List has a
 "Closest first" chip. DESIGN.md, "The diplomacy screen: the peoples beside their page", has the whole of it.
 
+### World events: a view of its own (built 3 December 2026)
+
+The player: "i really can't seem to find where in the rimworld menus i see current world events? ... there should be a
+dedicated world event part of the ui somewhere ... Showing what the world event is about, what happened as a result of it
+etc". The world events had been History's strip and a line each above the letters, and a click on that line opened the
+region map with the event's town picked but out of sight (the town past the map's reach). So the region window has a sixth
+view, World events (`UI/Region/WorldEventsView.cs`, its cards in `World/WorldSituationsPanel.cs`, its rules in
+`World/WorldEventsMath.cs`), the one exception to "five views at most" (`PagesMath.MaxViewsOf`): at 1010 wide its six tabs
+still show their names (`LayoutTests`). Each running world event is a card with what it is about (its start letter's
+words), what it means for the colony and what it makes likelier or rarer, who (its people, the other side, those its letters
+name, the colonist it sent away, those it hurt), where (in words, with "Show on the map"), what has happened (its letters and
+the colony's answers with what they changed, kept as `WorldSituation.steps`; for one begun before, the answers from the
+history), what is still open (a question waiting with its letter a click away, how long it may last in words), and how it
+may end (only endings the colony can know of: never one that needs a flag the event keeps to itself). Below, the ended ones,
+newest first, with how each ended and what came of it. The lines above the letters, History's strip, the search, the advisor
+and the old address "Events" lead there. "Show" now brings the region map round to the place and pulses there, and a place
+past the map's edge gets an arrow at the edge with its name, which way and how far, whose click widens the reach where the
+map can go that far (`RegionMapView`).
+
 ### This week: one inbox
 
 This week already gathers most of what waits on the colony in twelve cards. It becomes the one inbox:

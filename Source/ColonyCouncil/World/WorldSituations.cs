@@ -332,7 +332,8 @@ namespace ColonyCouncil
 
         private WorldSituation Start(WorldSituationDef def, Map map)
         {
-            var s = new WorldSituation { id = nextId++, def = def, startTick = Now };
+            // What comes of it is noted as it runs, for its card on the World events page (UI/Region/WorldEventsView.cs).
+            var s = new WorldSituation { id = nextId++, def = def, startTick = Now, stepsKept = true };
             s.ctx.situationId = s.id;
             s.ctx.map = map;
             var worker = def.Worker;
@@ -394,6 +395,8 @@ namespace ColonyCouncil
                 if (!theirs.NullOrEmpty()) text += "\n\n" + theirs;
                 string extra = worker.StartExtra(s);
                 if (!extra.NullOrEmpty()) text += "\n\n" + extra;
+                // What it is about, as the letter tells it, for the World events page.
+                s.about = text.NullOrEmpty() ? null : text;
                 string summary = WorldSituationsPanel.Summary(s);
                 if (!summary.NullOrEmpty()) text += "\n\n" + "CC_WS_ForTheColony".Translate(summary, TextUtil.DaysString(s.Duration)).Resolve();
                 var letterDef = def.letter ?? (def.bad ? WorldSituationDefOf.Council_WorldNewsBad : WorldSituationDefOf.Council_WorldNews);
@@ -551,38 +554,51 @@ namespace ColonyCouncil
                 CouncilLog.ErrorOnce("world situation beat " + s.def.defName + "/" + beat.key, e);
                 return false;
             }
-            string label = worker.Line(beat.titles, s, ctx) ?? s.Label;
-            string text = worker.Line(beat.texts, s, ctx) ?? "";
+            // Its lines are picked now and filled in once its effects are done, so whoever it brings to the gate (the foreman
+            // at the gate, {X}) is named in its letter (the player's save, 3 December 2026: ", who poles the biggest raft").
+            string titleLine = worker.Pick(beat.titles, s), textLine = worker.Pick(beat.texts, s);
+            string label = Worded(titleLine, ctx) ?? s.Label;
             ctx.why = label;
             ctx.cause = "CC_WS_Cause".Translate(s.def.LabelCap).Resolve();
-            if (beat.effects != null)
-                using (Causes.Push(ctx.cause))
-                using (PlayOuts.Collect())
-                {
-                    // Whoever the letter says is at the gate comes first; if they can't get there, nothing of the beat
-                    // happens yet (no letter about someone who isn't there).
-                    var gates = AtGate(beat, ctx);
-                    if (gates.Count > 0)
+            // What its effects change (goodwill, fortunes), for its step on the World events page.
+            moved.Clear();
+            recording = true;
+            try
+            {
+                if (beat.effects != null)
+                    using (Causes.Push(ctx.cause))
+                    using (PlayOuts.Collect())
                     {
-                        // The event's own person who walks in at their head ({X} at the gate again) must be free to come.
-                        var x = ctx.stranger;
-                        if (x != null && !x.Spawned && gates.Any(g => g.withStranger && !(WorldSituationWorker.FreeInWorld(x) && x.Faction == Visitors.PeopleOf(ctx, g.enemy) && !x.Downed)))
+                        // Whoever the letter says is at the gate comes first; if they can't get there, nothing of the beat
+                        // happens yet (no letter about someone who isn't there).
+                        var gates = AtGate(beat, ctx);
+                        if (gates.Count > 0)
                         {
-                            wait = true;
-                            return false;
+                            // The event's own person who walks in at their head ({X} at the gate again) must be free to come.
+                            var x = ctx.stranger;
+                            if (x != null && !x.Spawned && gates.Any(g => g.withStranger && !(WorldSituationWorker.FreeInWorld(x) && x.Faction == Visitors.PeopleOf(ctx, g.enemy) && !x.Downed)))
+                            {
+                                wait = true;
+                                return false;
+                            }
+                            foreach (var g in gates) HappeningTracker.Safe(g, ctx);
+                            if (VisitorTracker.Instance?.CameWith(ctx) != true)
+                            {
+                                wait = true;
+                                return false;
+                            }
                         }
-                        foreach (var g in gates) HappeningTracker.Safe(g, ctx);
-                        if (VisitorTracker.Instance?.CameWith(ctx) != true)
-                        {
-                            wait = true;
-                            return false;
-                        }
+                        // What the beat sets going on the map (PlayOut/) comes first, so it can hold the moods of those taking part.
+                        foreach (var e in PlayOuts.Ordered(beat.effects))
+                            if (!(e is VisitEffect_AtGate g && gates.Contains(g)))
+                                HappeningTracker.Safe(e, ctx);
                     }
-                    // What the beat sets going on the map (PlayOut/) comes first, so it can hold the moods of those taking part.
-                    foreach (var e in PlayOuts.Ordered(beat.effects))
-                        if (!(e is VisitEffect_AtGate g && gates.Contains(g)))
-                            HappeningTracker.Safe(e, ctx);
-                }
+            }
+            finally
+            {
+                recording = false;
+            }
+            string changed = moved.Count > 0 ? TextUtil.JoinAnd(moved.Distinct().ToList()) : null;
             try
             {
                 worker.BeatHappened(s, beat, ctx);
@@ -591,14 +607,18 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("world situation beat " + s.def.defName + "/" + beat.key, e);
             }
+            label = Worded(titleLine, ctx) ?? s.Label;
+            string text = Worded(textLine, ctx) ?? "";
             var look = Look(ctx);
             if (beat.options.NullOrEmpty())
             {
                 if (text.NullOrEmpty()) return true;
                 if (beat.message) News.Post(text, look, NewsKind.World, MessageTypeDefOf.NeutralEvent, Importance.Notable);
                 else Tell.Letter(NewsKind.World, Importance.Notable, map, label, text, beat.letter ?? WorldSituationDefOf.Council_WorldNews, look);
+                s.Step(new SituationStep { beat = beat.key, title = beat.message ? null : label, text = WorldEventsMath.Short(text), moved = changed });
                 return true;
             }
+            s.Step(new SituationStep { beat = beat.key, title = label, text = WorldEventsMath.Short(text), asked = true, moved = changed });
             int ticks = Mathf.RoundToInt(Mathf.Max(0.1f, beat.answerDays) * GenDate.TicksPerDay);
             var def = beat.options[Mathf.Clamp(beat.defaultOption, 0, beat.options.Count - 1)];
             text += "\n\n" + "CC_Evt_Deadline".Translate(TextUtil.DaysString(ticks), ctx.Format(def.label)).Resolve();
@@ -609,6 +629,9 @@ namespace ColonyCouncil
             Tell.Ask(letter, map);
             return true;
         }
+
+        /// <summary>A line picked earlier, filled in and given its capitals now; null for none.</summary>
+        private static string Worded(string line, SituationContext ctx) => line.NullOrEmpty() ? null : WorldSituationWorker.Sentences(ctx.Format(line));
 
         private static LookTargets Look(SituationContext ctx)
         {
@@ -643,6 +666,9 @@ namespace ColonyCouncil
                 bool risk = o.riskChance > 0f && Rand.Chance(worker.RiskChance(s, ctx, o));
                 // A colonist sent to a far town brings home how it went: the gamble's words are told then (WorldEffect_Away).
                 FarErrands.AnswerRisk = risk;
+                // What the answer changes (goodwill, fortunes), for its step on the World events page.
+                moved.Clear();
+                recording = true;
                 if (!risk || !o.riskReplaces)
                 {
                     foreach (var e in PlayOuts.Ordered(o.effects))
@@ -668,6 +694,8 @@ namespace ColonyCouncil
                     if (o.riskFlags != null) foreach (var f in o.riskFlags) s.Set(f);
                     if (!o.riskNext.NullOrEmpty()) Call(s, o.riskNext, o.nextDays.RandomInRange);
                 }
+                recording = false;
+                string changed = moved.Count > 0 ? TextUtil.JoinAnd(moved.Distinct().ToList()) : null;
                 // The risk's words when it came true, else the plain ones, picked among their variants by the situation's tags.
                 // "visitorGone": the one the letter came with isn't on the map now (an answer's words for going out without them).
                 var tags = worker.Tags(s);
@@ -685,6 +713,12 @@ namespace ColonyCouncil
                 }
                 // How it went, in the history's answers' log (a line of the chronicle).
                 Answers.Record("worldEvent", s.def.LabelCap, ctx.Format(o.label), told, ctx.a, ctx.faction, ctx.map, byDefault, risk, plays: PlayOuts.Collected());
+                // And on its card on the World events page: the question, the answer and what it changed.
+                s.Step(new SituationStep
+                {
+                    beat = beat.key, title = letter.Label.Resolve(), answer = ctx.Format(o.label), text = WorldEventsMath.Short(told), byDefault = byDefault, risk = risk,
+                    moved = changed
+                });
             }
             catch (Exception e)
             {
@@ -692,6 +726,7 @@ namespace ColonyCouncil
             }
             finally
             {
+                recording = false;
                 FarErrands.AnswerRisk = false;
                 // The letter's text is written; let go of the people so the save doesn't hold them twice.
                 ctx.a = ctx.b = ctx.stranger = ctx.other = null;
@@ -730,6 +765,8 @@ namespace ColonyCouncil
             var ending = def?.Ending(key);
             int days = Mathf.Max(1, Mathf.RoundToInt((Now - s.startTick) / (float)GenDate.TicksPerDay));
             var comp = CouncilGameComponent.Instance;
+            // How it ended, for its card among the ended ones on the World events page.
+            string endTitle = null, endText = null, endMoved = null;
             if (def != null && worker != null)
             {
                 var map = s.ctx.map != null && Find.Maps.Contains(s.ctx.map) ? s.ctx.map : HappeningTracker.HomeMap();
@@ -772,6 +809,9 @@ namespace ColonyCouncil
                         var look = new LookTargets(new[] { s.ctx.stranger, s.ctx.other }.Where(p => p != null && p.Spawned));
                         Tell.Letter(NewsKind.World, Importance.Notable, null, label, text, ending.letter ?? WorldSituationDefOf.Council_WorldNews, look);
                         string line = ending.chronicle.NullOrEmpty() ? Flavor.Strip(FirstSentence(text)) : WorldSituationWorker.Sentences(s.ctx.Format(ending.chronicle));
+                        endTitle = label;
+                        endText = line;
+                        if (moved.Count > 0) endMoved = TextUtil.JoinAnd(moved.Distinct().ToList());
                         string part = s.deeds.Count > 0 ? " " + "CC_WS_ChroniclePart".Translate(TextUtil.JoinAnd(s.deeds.Distinct().ToList())).Resolve() : "";
                         using (History.Situation(s, "ended"))
                             comp?.AddChronicle(new ChronicleEntry(ChronicleKind.World, "CC_WS_ChronicleEnd".Translate(s.Label, TextUtil.DaysString(days * GenDate.TicksPerDay), line).Resolve() + part, s.ctx.a));
@@ -815,7 +855,8 @@ namespace ColonyCouncil
                 {
                     defName = def.defName, label = s.Label, faction = s.ctx.faction, ending = key, help = s.help,
                     helped = ending != null && ending.helped, startTick = s.startTick, endTick = Now,
-                    name = s.ctx.name, flags = s.flags.ToList(), place = s.place
+                    name = s.ctx.name, flags = s.flags.ToList(), place = s.place,
+                    deeds = s.deeds.Distinct().ToList(), endTitle = endTitle, endText = endText, moved = endMoved, placeName = s.ctx.placeName
                 });
                 while (history.Count > 40) history.RemoveAt(0);
             }

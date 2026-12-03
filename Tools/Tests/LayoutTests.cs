@@ -4,8 +4,9 @@ using ColonyCouncil;
 /// Rimfolk's four windows across screens (docs/design/interface.md, "Screens and interface scale", and decision 6), like
 /// TabFitMath's checks for the inspect tabs: on every screen from 768 to 2160 pixels high at every interface scale up to 2,
 /// at the standard size and the large one (WindowLayoutMath), the window stays on the screen; its top row has room for
-/// five views and the whole corner (back, forward, search, the inbox, following, the Almanac's book and the four windows),
-/// each tab at least its icon and, at 1010 wide, its icon and its name; the drawer sits beside the view from a content area
+/// six views (the region window's; five in the others) and the whole corner (back, forward, search, the inbox, following,
+/// the Almanac's book and the four windows), each tab at least its icon and, at 1010 wide, five tabs their icon and their
+/// name and six tabs at least their name; the drawer sits beside the view from a content area
 /// of 900 and over it below, always inside the window; the region map keeps a useful size beside the drawer or under it;
 /// and the People table keeps its first columns beside a card.
 /// </summary>
@@ -56,13 +57,17 @@ public static class LayoutTests
                                 && uh >= (large ? WindowLayoutMath.LargeH : WindowLayoutMath.StandardH) + WindowLayoutMath.EdgeY + WindowLayoutMath.BottomBar;
                     if (room) C(w == (large ? 1280f : 1010f) && h == (large ? 860f : 720f), $"{at}: the full size where the screen has the room");
 
-                    // ---- The top row: five views and the whole corner ----
+                    // ---- The top row: five views (six in the region window) and the whole corner ----
                     float tabsRoom = WindowLayoutMath.TabsRoom(w, corner);
                     C(tabsRoom >= WindowLayoutMath.TabsMin, $"{at}: the tabs and the corner never meet ({tabsRoom:0} for the tabs)");
-                    float tab5 = WindowLayoutMath.TabWidth(tabsRoom, WindowLayoutMath.MostViews);
+                    float tab5 = WindowLayoutMath.TabWidth(tabsRoom, 5);
                     C(WindowLayoutMath.IconFits(tab5), $"{at}: five tabs show at least their icons ({tab5:0} each)");
                     if (w >= WindowLayoutMath.StandardW)
                         C(tab5 >= 135f && WindowLayoutMath.NameFits(tab5, LongestViewName), $"{at}: at 1010 or more five tabs show icon and name ({tab5:0} each)");
+                    float tab6 = WindowLayoutMath.TabWidth(tabsRoom, WindowLayoutMath.MostViews);
+                    C(WindowLayoutMath.IconFits(tab6), $"{at}: the region window's six tabs show at least their icons ({tab6:0} each)");
+                    if (w >= WindowLayoutMath.StandardW)
+                        C(WindowLayoutMath.NameAloneFits(tab6, LongestViewName), $"{at}: at 1010 or more the region window's six tabs show at least their names ({tab6:0} each)");
                     float tab4 = WindowLayoutMath.TabWidth(tabsRoom, 4);
                     if (w >= 900f) C(WindowLayoutMath.NameFits(tab4, LongestViewName), $"{at}: four views show their names from 900 wide ({tab4:0} each)");
 

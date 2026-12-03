@@ -112,6 +112,30 @@ namespace ColonyCouncil
 
         private void Flat(Vector3 p, out double x, out double y) => Project(basis, V(p), origin, planetRadius, tileSize, out x, out y);
 
+        /// <summary>
+        /// Where a tile lies on the flat map drawn around <paramref name="home"/>, in tiles from it (east and north, its true
+        /// distance and bearing kept), without drawing anything: a place past the drawn square too. False for a tile on
+        /// another layer of the world, or when the world can't be read.
+        /// </summary>
+        public static bool Where(PlanetLayer layer, PlanetTile home, PlanetTile tile, out double x, out double y)
+        {
+            x = y = 0;
+            if (layer == null || !home.Valid || !tile.Valid || tile.Layer != layer || home.Layer != layer) return false;
+            try
+            {
+                var origin = V(layer.Origin);
+                var basis = BasisAt(V(layer.GetTileCenter(home)), origin, V(layer.NorthPolePos));
+                Project(basis, V(layer.GetTileCenter(tile)), origin, layer.Radius, layer.AverageTileSize, out x, out y);
+                return true;
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("region map: where a place lies", e);
+                x = y = 0;
+                return false;
+            }
+        }
+
         /// <summary>The tiles within the reach of home, drawn. Null when the world can't be read.</summary>
         public static RegionMap Build(PlanetLayer layer, PlanetTile home, int radius)
         {

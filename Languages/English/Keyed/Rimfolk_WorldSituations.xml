@@ -68,7 +68,83 @@
   <CC_WS_Away_Impact_SickBrief>Sickness at the town</CC_WS_Away_Impact_SickBrief>
 
   <CC_Settings_WorldSituations>World events</CC_Settings_WorldSituations>
-  <CC_Settings_WorldSituations_Tip>Rare happenings across the whole region that last from a few days to a month: a plague or a famine among the neighbors, a warlord rising among a hostile people, a chief's death and the fight over the seat, a town founded or abandoned, a great fair, a hard winter. While one lasts, it changes which events come (fewer caravans in a plague year, more raids from the warlord's people), puts questions to the council, and ends in a way that depends on what the colony did. At most two run at the same time. They come on Rimfolk's own slow rhythm, apart from the storyteller. The region window's History shows what's going on, in the strip at its top. Dev mode can start any of them (Debug actions, Rimfolk).</CC_Settings_WorldSituations_Tip>
+  <CC_Settings_WorldSituations_Tip>Rare happenings across the whole region that last from a few days to a month: a plague or a famine among the neighbors, a warlord rising among a hostile people, a chief's death and the fight over the seat, a town founded or abandoned, a great fair, a hard winter. While one lasts, it changes which events come (fewer caravans in a plague year, more raids from the warlord's people), puts questions to the council, and ends in a way that depends on what the colony did. At most two run at the same time. They come on Rimfolk's own slow rhythm, apart from the storyteller. The region window's World events page shows each one, what it is about, where it is and what came of it. Dev mode can start any of them (Debug actions, Rimfolk).</CC_Settings_WorldSituations_Tip>
   <CC_Settings_DaysBetweenWorldSituations>About one world event every {0} days</CC_Settings_DaysBetweenWorldSituations>
   <CC_Settings_DaysBetweenWorldSituations_Tip>On average; it varies by a third either way, and the first comes sooner. Each world event also waits a long while before it can come again.</CC_Settings_DaysBetweenWorldSituations_Tip>
+
+  <!-- The region window's World events page (Source/ColonyCouncil/UI/Region/WorldEventsView.cs, World/WorldSituationsPanel.cs):
+       every world event running and over, what it is about, who and where, what came of it. Plain words around the world
+       events' own lines, which keep their style. -->
+  <CC_WEv_Line>Every world event running in the region, and those that are over: what each is about, where it is, and what came of it.</CC_WEv_Line>
+  <CC_WEv_Stat>{0} running</CC_WEv_Stat>
+  <CC_WEv_StatNone>None running</CC_WEv_StatNone>
+  <CC_WEv_Running>Running now</CC_WEv_Running>
+  <CC_WEv_Over>Over</CC_WEv_Over>
+  <CC_WEv_OverNone>No world event has ended yet. One that ends stays here, with how it ended and what came of it.</CC_WEv_OverNone>
+  <CC_WEv_BeganToday>Began today, day {0}.</CC_WEv_BeganToday>
+  <CC_WEv_BeganYesterday>Began yesterday, day {0}.</CC_WEv_BeganYesterday>
+  <CC_WEv_Began>Began on day {0}, {1} days ago.</CC_WEv_Began>
+  <CC_WEv_Ran>From day {0} to day {1}.</CC_WEv_Ran>
+  <CC_WEv_About>What it is about</CC_WEv_About>
+  <CC_WEv_ForColony>For the colony</CC_WEv_ForColony>
+  <CC_WEv_Who>Who</CC_WEv_Who>
+  <CC_WEv_Where>Where</CC_WEv_Where>
+  <CC_WEv_Happened>What has happened</CC_WEv_Happened>
+  <CC_WEv_Open>Still open</CC_WEv_Open>
+  <CC_WEv_MayEnd>How it may end</CC_WEv_MayEnd>
+  <CC_WEv_Ended>How it ended</CC_WEv_Ended>
+  <CC_WEv_CameOf>What came of it</CC_WEv_CameOf>
+  <CC_WEv_People>Its people: {0}.</CC_WEv_People>
+  <CC_WEv_Enemy>The other side: {0}.</CC_WEv_Enemy>
+  <CC_WEv_Named>Named in its letters: {0}.</CC_WEv_Named>
+  <CC_WEv_Colonist>The colonist it is about: {0}.</CC_WEv_Colonist>
+  <CC_WEv_AwayAt>{0} is away at {1} for it.</CC_WEv_AwayAt>
+  <CC_WEv_Hurt>Hurt by it: {0}.</CC_WEv_Hurt>
+  <CC_WEv_NoPeople>It is not about any one people.</CC_WEv_NoPeople>
+  <CC_WEv_NothingYet>Nothing has come of it yet.</CC_WEv_NothingYet>
+  <CC_WEv_DayLine>Day {0}: {1}</CC_WEv_DayLine>
+  <CC_WEv_TitleText>{0}: {1}</CC_WEv_TitleText>
+  <CC_WEv_Answered>The colony answered "{0}". {1}</CC_WEv_Answered>
+  <CC_WEv_AnsweredByDefault>Nobody answered in time, so it went as "{0}". {1}</CC_WEv_AnsweredByDefault>
+  <CC_WEv_WentWrong>The gamble went wrong.</CC_WEv_WentWrong>
+  <CC_WEv_Changed>It changed: {0}.</CC_WEv_Changed>
+  <CC_WEv_OldSteps>It began before Rimfolk kept a world event's letters here, so only the colony's answers to it are listed. Its letters so far are under Messages in the game's History tab.</CC_WEv_OldSteps>
+  <CC_WEv_Part_None>The colony has not taken part so far.</CC_WEv_Part_None>
+  <CC_WEv_Part_Once>The colony has taken part once.</CC_WEv_Part_Once>
+  <CC_WEv_Part_More>The colony has taken part {0} times.</CC_WEv_Part_More>
+  <CC_WEv_Owed>The colony is owed {0} silver, to be paid when it ends.</CC_WEv_Owed>
+  <CC_WEv_Repelled>Their raids beaten off: {0}.</CC_WEv_Repelled>
+  <CC_WEv_Gifts>Gifts sent to them: {0}.</CC_WEv_Gifts>
+  <CC_WEv_Seen>Seen in a new place: {0} times.</CC_WEv_Seen>
+  <CC_WEv_Bounty>The colony has put a bounty of {0} silver on it.</CC_WEv_Bounty>
+  <CC_WEv_FortuneUp>It has made {0} better off over {1} days.</CC_WEv_FortuneUp>
+  <CC_WEv_FortuneDown>It has made {0} worse off over {1} days.</CC_WEv_FortuneDown>
+  <CC_WEv_Waiting>A question waits for the colony's answer: "{0}".</CC_WEv_Waiting>
+  <CC_WEv_NothingWaits>Nothing waits on the colony now.</CC_WEv_NothingWaits>
+  <CC_WEv_StillToCome>Something an answer set going is still to come.</CC_WEv_StillToCome>
+  <CC_WEv_Last_NearEnd>It is drawing to its end.</CC_WEv_Last_NearEnd>
+  <CC_WEv_Last_SomeDays>It may last some days more.</CC_WEv_Last_SomeDays>
+  <CC_WEv_Last_AWhile>It may go on a while yet.</CC_WEv_Last_AWhile>
+  <CC_WEv_Last_WaitsForErrand>It ends once {0} is home.</CC_WEv_Last_WaitsForErrand>
+  <CC_WEv_MayEndHelp>{0} (with the colony's help)</CC_WEv_MayEndHelp>
+  <CC_WEv_Quiet>It faded from the news.</CC_WEv_Quiet>
+  <CC_WEv_EndedPlain>It is over.</CC_WEv_EndedPlain>
+  <CC_WEv_Helped>The colony helped, and {0} remember it.</CC_WEv_Helped>
+  <CC_WEv_TookPart>The colony took part.</CC_WEv_TookPart>
+  <CC_WEv_KeptOut>The colony kept out of it.</CC_WEv_KeptOut>
+  <CC_WEv_NoPlace>It has no one place: it happens among {0}, wherever they are.</CC_WEv_NoPlace>
+  <CC_WEv_NoPlaceAtAll>It has no one place on the map.</CC_WEv_NoPlaceAtAll>
+  <CC_WEv_Gone>{0} is no longer there, so the map can't show it.</CC_WEv_Gone>
+  <CC_WEv_ItsPlace>Its place</CC_WEv_ItsPlace>
+  <CC_WEv_Elsewhere>{0} is not on the colony's part of the world, so the region map can't show it.</CC_WEv_Elsewhere>
+  <CC_WEv_At>At {0}.</CC_WEv_At>
+  <CC_WEv_AtTown>At {0}, {1}.</CC_WEv_AtTown>
+  <CC_WEv_Toward>It lies to the {0} of the colony.</CC_WEv_Toward>
+  <CC_WEv_OnMap>It is on the region map.</CC_WEv_OnMap>
+  <CC_WEv_Beyond>It is past the edge of the region map, which reaches {0} tiles each way. On the map, an arrow at the edge points to it.</CC_WEv_Beyond>
+  <CC_WEv_ShowOnMap>Show on the map</CC_WEv_ShowOnMap>
+  <CC_WEv_ShowTip>Opens the region map with {0} in the middle, marked, and its card beside the map.</CC_WEv_ShowTip>
+  <CC_WEv_ShowBeyondTip>Opens the region map with the card of {0} beside it. {0} is past the map's edge: an arrow there points to it, and a click on the arrow widens the map to show it where the map can reach that far.</CC_WEv_ShowBeyondTip>
+  <CC_WEv_OpenLetter>Open the letter</CC_WEv_OpenLetter>
+  <CC_WEv_OpenLetterTip>Opens the letter with its question, so the colony can answer it.</CC_WEv_OpenLetterTip>
 </LanguageData>

@@ -67,9 +67,11 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A place on the region map: the region window on its map, the place picked and its card the map's panel (a new
-        /// trail of cards). Anything that isn't a place opens its card instead.
+        /// trail of cards), the map brought round to it with rings pulsing out from it in <paramref name="pulse"/> (gold by
+        /// default), or, for a place past the map's edge, an arrow at the edge pointing to it (UI/RegionMapView.cs).
+        /// Anything that isn't a place opens its card instead.
         /// </summary>
-        public static void ShowOnMap(ThingRef r)
+        public static void ShowOnMap(ThingRef r, Color? pulse = null)
         {
             if (r.IsNone) return;
             if (!r.IsPlace)
@@ -79,6 +81,7 @@ namespace ColonyCouncil
             }
             Previews.Hide();
             Drawer.Open(RimfolkWindow.World, r, true);
+            RegionMapView.Focus(r, pulse);
             Pages.Open("Map");
         }
 

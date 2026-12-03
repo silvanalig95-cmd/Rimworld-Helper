@@ -5,12 +5,12 @@
        top right corner that lead to the others. -->
   <CC_Win_Tip>{WINDOW}: {WHAT}.</CC_Win_Tip>
   <CC_Win_What_Council>the colony's own life: this week, its people, the council and the colony</CC_Win_What_Council>
-  <CC_Win_What_World>the region map and everything beyond the colony</CC_Win_What_World>
+  <CC_Win_What_World>the region map, the world events and everything else beyond the colony</CC_Win_What_World>
   <CC_Win_What_Defense>the colony's defenses</CC_Win_What_Defense>
   <CC_Win_What_Planning>planning the base and its rooms</CC_Win_What_Planning>
 
   <CC_Settings_WorldButton>Show the "region" button in the bottom bar</CC_Settings_WorldButton>
-  <CC_Settings_WorldButton_Tip>A button next to the council's that opens the region window: the region map with its lenses, the peoples of the world and their faces, who is here and who is away, and the history. Hidden, the region window is still one click away in the top right corner of Rimfolk's other windows.</CC_Settings_WorldButton_Tip>
+  <CC_Settings_WorldButton_Tip>A button next to the council's that opens the region window: the region map with its lenses, the peoples of the world and their faces, who is here and who is away, the world events, the colony's book of the gods, and the history. Hidden, the region window is still one click away in the top right corner of Rimfolk's other windows.</CC_Settings_WorldButton_Tip>
   <CC_SetNote_WorldButton>A Region button in the bottom bar, with the region map and everything beyond the colony.</CC_SetNote_WorldButton>
 
   <!-- The region window's tabs (UI/MainTabWindow_World.cs): its four views, and the names of its pages before (their addresses forward). -->
@@ -159,6 +159,9 @@
   <CC_WHist_None_World>Nothing in the history matches yet; what the world remembers shows here as it happens.</CC_WHist_None_World>
   <CC_WHist_NoEvents>No world event is running now; plagues, famines, wars and hard winters show here while they last.</CC_WHist_NoEvents>
   <CC_WHist_EventAt>At {PLACE}.</CC_WHist_EventAt>
+  <CC_WHist_EventClick>Click to open it on the World events page.</CC_WHist_EventClick>
+  <CC_WHist_AllEvents>World events</CC_WHist_AllEvents>
+  <CC_WHist_AllEvents_Tip>Every world event on a page of its own, running and over: what each is about, where it is, and what came of it.</CC_WHist_AllEvents_Tip>
   <CC_WHist_Scope_Colony>This colony</CC_WHist_Scope_Colony>
   <CC_WHist_Scope_Region>The region</CC_WHist_Scope_Region>
   <CC_WHist_Scope_World>The world</CC_WHist_Scope_World>
