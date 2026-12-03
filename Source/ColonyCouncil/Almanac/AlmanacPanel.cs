@@ -218,12 +218,12 @@ namespace ColonyCouncil
             var view = new Rect(0f, 0f, outRect.width - (rows * 28f > outRect.height ? 16f : 0f), rows * 28f);
             Widgets.BeginScrollView(outRect, ref categoryScroll, view);
             float cy = 0f;
-            if (DrawCategoryButton(new Rect(0f, cy, view.width, 26f), "CC_Almanac_All".Translate(), visibleCount, category == null, Icons.Almanac)) category = null;
+            if (DrawCategoryButton(new Rect(0f, cy, view.width, 26f), "CC_Almanac_All".Translate(), visibleCount, category == null, null)) category = null;
             cy += 28f;
             foreach (AlmanacCategory c in System.Enum.GetValues(typeof(AlmanacCategory)))
             {
                 if (!counts.TryGetValue(c, out int n) || n == 0) continue;
-                if (DrawCategoryButton(new Rect(0f, cy, view.width, 26f), ("CC_AlmanacCat_" + c).Translate(), n, category == c, Icons.For(c)))
+                if (DrawCategoryButton(new Rect(0f, cy, view.width, 26f), ("CC_AlmanacCat_" + c).Translate(), n, category == c, c))
                 {
                     category = c;
                     listScroll = Vector2.zero;
@@ -237,10 +237,13 @@ namespace ColonyCouncil
             TooltipHandler.TipRegion(new Rect(rect.x, rect.yMax - checkH, rect.width, checkH), "CC_Almanac_AllDlc".Translate());
         }
 
-        private static bool DrawCategoryButton(Rect r, string label, int count, bool active, Texture2D icon)
+        /// <summary>A part of the Almanac in the list: its icon (the game's own for a part about one of its expansions), its name, how many pages.</summary>
+        private static bool DrawCategoryButton(Rect r, string label, int count, bool active, AlmanacCategory? cat)
         {
             UiKit.ListRow(r, active);
-            UiKit.Icon(new Rect(r.x + 6f, r.y + 5f, 16f, 16f), icon, active ? UiKit.Gold : Faint);
+            var ir = new Rect(r.x + 6f, r.y + 5f, 16f, 16f);
+            if (cat.HasValue) UiKitCards2.AlmanacIcon(ir, cat.Value, active ? UiKit.Gold : Faint, active);
+            else UiKit.Icon(ir, Icons.Almanac, active ? UiKit.Gold : Faint);
             UiKit.LabelFit(new Rect(r.x + 28f, r.y, r.width - 56f, r.height), label, active ? UiKit.Ink : UiKit.WithAlpha(UiKit.Ink, 0.85f));
             UiKit.LabelFit(new Rect(r.xMax - 28f, r.y, 25f, r.height), count.ToString(), Faint, GameFont.Tiny, TextAnchor.MiddleRight);
             return Widgets.ButtonInvisible(r);
@@ -261,7 +264,7 @@ namespace ColonyCouncil
             if (selected != null)
             {
                 var ir = new Rect(inner.center.x - 8f, y, 16f, 16f);
-                UiKit.Icon(ir, Icons.For(selected.category), UiKit.Gold);
+                UiKitCards2.AlmanacIcon(ir, selected.category, UiKit.Gold, true);
                 TooltipHandler.TipRegion(ir.ExpandedBy(4f), ("CC_AlmanacCat_" + selected.category).Translate());
                 y += 26f;
             }
@@ -357,7 +360,7 @@ namespace ColonyCouncil
                 string sub = a.summary ?? "";
                 var row = new Rect(0f, y, view.width, h);
                 UiKit.ListRow(row, a == selected);
-                if (icons) UiKit.Icon(new Rect(6f, y + 5f, 14f, 14f), Icons.For(a.category), a == selected ? UiKit.Gold : UiKit.Dim);
+                if (icons) UiKitCards2.AlmanacIcon(new Rect(6f, y + 5f, 14f, 14f), a.category, a == selected ? UiKit.Gold : UiKit.Dim, a == selected);
                 Text.Font = GameFont.Small;
                 Widgets.Label(new Rect(textX, y + 3f, view.width - textX - 4f, th), title);
                 if (sh > 0f)
@@ -436,7 +439,7 @@ namespace ColonyCouncil
             if (!a.mods.NullOrEmpty()) meta += "  ·  " + "CC_Almanac_FromMod".Translate(a.ModNames()).ToString() + (a.ModsActive ? "" : " (" + "CC_Almanac_NotActive".Translate().ToString() + ")");
             if (a.approximate) meta += "  ·  " + "CC_Almanac_Approximate".Translate();
             float icon = Mathf.Round(m.line * 0.64f);
-            UiKit.Icon(new Rect(0f, y + 2f, icon, icon), Icons.For(a.category), UiKit.Gold);
+            UiKitCards2.AlmanacIcon(new Rect(0f, y + 2f, icon, icon), a.category, UiKit.Gold, true);
             y += UiKit.Paragraph(icon + 6f, y, w - icon - 6f, meta, Faint, GameFont.Tiny) + 4f;
             UiKit.Divider(0f, y, w);
             y += m.paragraph;

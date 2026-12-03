@@ -313,8 +313,8 @@ namespace ColonyCouncil
             if (a.rows.Count > 0)
             {
                 h += 6f;
-                foreach (var r in a.rows) h += Text.CalcHeight(r.text, inner - 12f) + 1f;
-                if (a.moreRows > 0) h += Text.CalcHeight(a.moreText, inner - 12f);
+                foreach (var r in a.rows) h += RowHeight(r, inner - a.indent) + 1f;
+                if (a.moreRows > 0) h += Text.CalcHeight(a.moreText, inner - a.indent);
             }
             if (a.whyText != null) h += 3f + Text.CalcHeight(a.whyText, inner);
             if (a.leaned || a.custom != null || a.backers != null) h += 6f + 22f;
@@ -322,6 +322,13 @@ namespace ColonyCouncil
             return h + 10f;
         }
 
+
+        /// <summary>A line of what an answer does: its words' height (Tiny), at least its picture's where it has one.</summary>
+        private static float RowHeight(EventCardRow r, float width)
+        {
+            float h = Text.CalcHeight(r.text, width);
+            return r.HasPicture ? Mathf.Max(h, UiKitCards2Math.RowPictureSide + 1f) : h;
+        }
 
         // ---------------------------------------------------------------- the body
 
@@ -499,20 +506,25 @@ namespace ColonyCouncil
             if (a.rows.Count > 0)
             {
                 y += 6f;
+                float tx = x + a.indent, tw = inner - a.indent;
                 foreach (var row in a.rows)
                 {
-                    float h = Text.CalcHeight(row.text, inner - 12f);
+                    float h = RowHeight(row, tw);
                     var c = row.risk && row.sign == 0 ? UiKit.Soon : row.sign > 0 ? UiKit.Good : row.sign < 0 ? UiKit.Bad : UiKit.Faint;
-                    UiKit.DiscFill(new Rect(x + 1f, y + 5f, 6f, 6f), can ? c : UiKit.Dim);
+                    // The dot in the line's colour (a cost, a gain, the gamble), then the game's picture of what it names or the face of who it is about.
+                    UiKit.DiscFill(new Rect(x + 1f, y + 5f, UiKitCards2Math.RowDot, UiKitCards2Math.RowDot), can ? c : UiKit.Dim);
+                    if (row.HasPicture)
+                        UiKitCards2.LinePicture(new Rect(x + 1f + UiKitCards2Math.RowDot + UiKitCards2Math.RowGap, y, UiKitCards2Math.RowPictureSide, UiKitCards2Math.RowPictureSide),
+                            row.face, row.pic, c, can);
                     GUI.color = can ? (row.risk && row.sign == 0 ? UiKit.Soon : UiKit.Ink) : UiKit.Dim;
-                    Widgets.Label(new Rect(x + 12f, y, inner - 12f, h), row.text);
+                    Widgets.Label(new Rect(tx, y, tw, h), row.text);
                     y += h + 1f;
                 }
                 if (a.moreRows > 0)
                 {
-                    float h = Text.CalcHeight(a.moreText, inner - 12f);
+                    float h = Text.CalcHeight(a.moreText, tw);
                     GUI.color = UiKit.Dim;
-                    Widgets.Label(new Rect(x + 12f, y, inner - 12f, h), a.moreText);
+                    Widgets.Label(new Rect(tx, y, tw, h), a.moreText);
                     y += h;
                 }
             }
@@ -673,8 +685,11 @@ namespace ColonyCouncil
                 }
                 var r = new Rect(cx, y, bw, 28f);
                 if (UiKit.Button(r, "", ButtonKind.Quiet, true, l.label)) chosen = l;
-                if (l.linkDef is ThingDef td && Widgets.CanDrawIconFor(td)) Widgets.DefIcon(new Rect(r.x + 8f, r.y + 5f, 18f, 18f), td);
-                else UiKit.Icon(new Rect(r.x + 8f, r.y + 5f, 18f, 18f), TexButton.Info, UiKit.Faint);
+                // The game's own picture of what it opens (the thing, the people, the place, the faith, a gene or an ability), else the info mark.
+                var ir = new Rect(r.x + 8f, r.y + 5f, 18f, 18f);
+                if (l.linkPic.Has) UiKitRegion.Draw(ir, l.linkPic);
+                else if (l.linkDefIcon) Widgets.DefIcon(ir, l.linkDef);
+                else UiKit.Icon(ir, TexButton.Info, UiKit.Faint);
                 UiKit.LabelFit(new Rect(r.x + 32f, r.y, r.width - 36f, r.height), l.label, UiKit.Link);
                 cx += bw + 6f;
             }

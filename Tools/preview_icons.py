@@ -90,8 +90,6 @@ NAMES = {
     "great bow": ["Great bow.png"],
     "small sculpture": ["Small sculpture.png"],
     "large sculpture": ["Large sculpture.png"],
-    "armchair": ["Armchair.png"],
-    "stool": ["Stool.png"],
     # Buildings, furniture and floors (the planning window and the building windows' preview).
     "passive cooler": ["Passive cooler.png"],
     "dining chair": ["Dining chair south.png"],
@@ -117,6 +115,12 @@ NAMES = {
     "mine": ["Mine.png"],
     "tame": ["Tame.png"],
     "cut plants": ["CutPlants.png"],
+    # The expansions' own icons (ExpansionDef.iconPath), as the main menu and the Almanac's parts about them show them.
+    "royalty": ["RoyaltyIcon.png"],
+    "ideology": ["IdeologyIcon.png"],
+    "biotech": ["BiotechIcon.png"],
+    "anomaly": ["AnomalyIcon.png"],
+    "odyssey": ["OdysseyIcon.png"],
 }
 
 _memo = {}

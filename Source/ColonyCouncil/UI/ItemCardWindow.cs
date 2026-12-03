@@ -259,15 +259,15 @@ namespace ColonyCouncil
             return y;
         }
 
-        /// <summary>The colonist's heading with its button to choose another; returns the y under it.</summary>
+        /// <summary>The colonist's heading, with their face before it, and its button to choose another; returns the y under it.</summary>
         protected float ColonistHeading(float w, float y, string title, string chooseLabel, string chooseTip, string noneOnMap)
         {
-            y += UiKit.SectionTitle(0f, y, w - 150f, title);
+            y += UiKitCards2.FaceHeading(0f, y, w - 150f, who, title);
             if (UiKit.Button(new Rect(w - 144f, y - UiKit.SectionHeight + 1f, 144f, 24f), chooseLabel, ButtonKind.Normal, true, chooseTip)) Pick(noneOnMap);
             return y;
         }
 
-        /// <summary>The map's free colonists to choose from.</summary>
+        /// <summary>The map's free colonists to choose from, each by their portrait.</summary>
         private void Pick(string noneOnMap)
         {
             var opts = new List<FloatMenuOption>();
@@ -275,7 +275,7 @@ namespace ColonyCouncil
             foreach (var p in pawns)
             {
                 var pick = p;
-                opts.Add(new FloatMenuOption(p.LabelShortCap, () => Choose(pick)));
+                opts.Add(UiKitCards2.PawnOption(p.LabelShortCap, () => Choose(pick), p));
             }
             if (opts.Count == 0) opts.Add(new FloatMenuOption(noneOnMap, null));
             Find.WindowStack.Add(new FloatMenu(opts));
