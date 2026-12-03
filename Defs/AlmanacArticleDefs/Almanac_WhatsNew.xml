@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.409.0</version>
+        <date>3 December 2026</date>
+        <title>Hired work and skills</title>
+        <points>
+          <li>The Hired help page has a second row of tiles, Work and skills: a building crew, harvest hands, carriers to a town, a travelling doctor, a master who teaches and a tamer, each asked for like guards and answered by the peoples whose ways fit the work.</li>
+          <li>A building crew builds your blueprints (all of them, those in an area, or those you mark) from your own materials and is paid for the work done, and harvest hands bring the crops in for a day's wage or a tenth of the harvest.</li>
+          <li>Carriers take a load to a town to sell, give or buy, and bring back the silver or the goods without a caravan of yours, though now and then the road takes part of a load.</li>
+          <li>A travelling doctor tends your sick and wounded and does the operations you set, with their own medicine at a price or yours, and a master teaches one skill each morning to the colonists you choose, a little at a time.</li>
+          <li>A tamer tries to tame the wild animals you name for the colony and trains your own, paid for each animal, and the risk of a bite is theirs.</li>
+          <li>Each contract is a card on the board with the work's own icons: pieces built and materials short, each student's progress, each animal's state, a trip's steps.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.408.0</version>
         <date>3 December 2026</date>
         <title>Hired guards and escorts</title>

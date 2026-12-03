@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Hired work and skills
+
+*3 December 2026, version 0.409.0*
+
+- The Hired help page has a second row of tiles, Work and skills: a building crew, harvest hands, carriers to a town, a travelling doctor, a master who teaches and a tamer, each asked for like guards and answered by the peoples whose ways fit the work.
+- A building crew builds your blueprints (all of them, those in an area, or those you mark) from your own materials and is paid for the work done, and harvest hands bring the crops in for a day's wage or a tenth of the harvest.
+- Carriers take a load to a town to sell, give or buy, and bring back the silver or the goods without a caravan of yours, though now and then the road takes part of a load.
+- A travelling doctor tends your sick and wounded and does the operations you set, with their own medicine at a price or yours, and a master teaches one skill each morning to the colonists you choose, a little at a time.
+- A tamer tries to tame the wild animals you name for the colony and trains your own, paid for each animal, and the risk of a bite is theirs.
+- Each contract is a card on the board with the work's own icons: pieces built and materials short, each student's progress, each animal's state, a trip's steps.
+
 ## Hired guards and escorts
 
 *3 December 2026, version 0.408.0*

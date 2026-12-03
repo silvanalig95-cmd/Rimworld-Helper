@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 872; modelled: 872; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,127 KB** after two, **4,631 KB** after five.
+Saved collections found: 877; modelled: 877; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,128 KB** after two, **4,634 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -207,6 +207,7 @@ Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,127 KB** aft
 | `Pressures/Pressures.cs:firstSeen` | plans while they stand | while | 30 | 30 | 30 | 2.6 |
 | `Pressures/Pressures.cs:lastProgress` | frames while they stand | while | 30 | 30 | 30 | 2.6 |
 | `Pressures/Pressures.cs:lastWork` | frames while they stand | while | 30 | 30 | 30 | 2.6 |
+| `Services/ServiceBook.cs:buildMarks` | the blueprints marked for hired builders, a project's worth; let go once built or taken away, and when their map goes | cap | 6 | 12 | 30 | 2.6 |
 | `Secrets/Secrets.cs:rolled` | known pawns only | known | 55 | 60 | 75 | 2.6 |
 | `Journeys/Journeys.cs:packing` | the packing list: food, medicine, beds, tents, feed, what the player added from the stores and the suggestions they took off | fixed | 20 | 20 | 20 | 2.5 |
 | `Gods/Saints/SaintsBook.cs:saints` | the colony's own saints, by name only (never kin), SaintsMath.MaxSaints | cap | 1 | 2 | 6 | 2.5 |
@@ -729,6 +730,7 @@ Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,127 KB** aft
 | `Happenings/Happenings.cs:oldGrudges` | an older save's grudges, read on load and moved into the world ledger (one Grudge tie per people); never saved again | fixed | 0 | 0 | 0 | 0.0 |
 | `Outsiders/OutsiderBook.cs:oldFavours` | an older save's favours, read on load and moved into the world ledger (Favour ties); never saved again | fixed | 0 | 0 | 0 | 0.0 |
 | `Outsiders/OutsiderBook.cs:oldWords` | an older save's good words, read on load and moved into the world ledger (Promise ties); never saved again | fixed | 0 | 0 | 0 | 0.0 |
+| `Services/HandsJobs.cs:taken` | a hired doctor's job: the colony's medicine or an operation's parts in their pack, only while the job runs (saved with the pawn's job, a few at most) | fixed | 0 | 0 | 0 | 0.0 |
 | `UI/WeekMemory.cs:pinnedPawns` | colonists pinned before following: read from an older save only, then followed; never written | fixed | 0 | 0 | 0 | 0.0 |
 | `Ailments/IllnessBudget.cs:owed` | a home's debts: one at a time (two with a forced case on top), each paid by the game's next disease (held back three times in four, else let go as it comes) or let go after two to five years (counted under budget) | fixed | 1 | 1 | 1 | (in its record) |
 | `Ailments/IllnessBudget.cs:owedFor` | beside owed: the illness and who had it (counted under budget) | fixed | 1 | 1 | 1 | (in its record) |
@@ -847,10 +849,13 @@ Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,127 KB** aft
 | `Quirks/Practice.cs:kinds` | per colonist: the kinds of work they've done lately, 8 at most (counted under practice) | fixed | 8 | 8 | 8 | (in its record) |
 | `Secrets/Secrets.cs:knowers` | per secret (counted under secrets) | fixed | 3 | 3 | 3 | (in its record) |
 | `Services/ServiceBook.cs:beds` | per contract of guards in the colony's beds: the beds marked for them (counted under contracts) | fixed | 6 | 6 | 6 | (in its record) |
+| `Services/ServiceBook.cs:learnt` | per master's contract: what each student learnt, one each (counted under contracts) | fixed | 4 | 4 | 4 | (in its record) |
 | `Services/ServiceBook.cs:offers` | per request: the peoples' answers, ServiceMath.MaxOffers at most (counted under requests) | fixed | 6 | 6 | 6 | (in its record) |
 | `Services/ServiceBook.cs:party` | per escort's contract: the colony's people of the caravan they go with (counted under contracts) | fixed | 8 | 8 | 8 | (in its record) |
 | `Services/ServiceBook.cs:pawns` | per contract of guards or escorts: the band, ServiceMath.GuardsMost at most (counted under contracts) | fixed | 6 | 6 | 6 | (in its record) |
+| `Services/ServiceBook.cs:students` | per master's request or contract: the students named, ServiceMath.StudentsMost at most (counted under requests and contracts) | fixed | 4 | 4 | 4 | (in its record) |
 | `Services/ServiceBook.cs:targets` | per request or contract: the enemies it is on, a group or those on the land (counted under requests) | fixed | 12 | 12 | 12 | (in its record) |
+| `Services/ServiceBook.cs:tries` | per tamer's contract: the tries at each animal named, three wild and four to train at most (counted under contracts) | fixed | 7 | 7 | 7 | (in its record) |
 | `Setbacks/SetbackTracker.cs:sowers` | per sown field (counted under sown) | fixed | 3 | 3 | 3 | (in its record) |
 | `Social/Groups/SocialGroup.cs:counts` | per work log (counted under work) | fixed | 6 | 6 | 6 | (in its record) |
 | `Social/Groups/SocialGroup.cs:formerNames` | per group: 10 names (counted under groups) | fixed | 10 | 10 | 10 | (in its record) |

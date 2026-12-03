@@ -1089,6 +1089,25 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+- **Done (3 December 2026, 0.409.0, the player's request): hired work and skills.** On the services' frame
+  (`docs/hired-work.md`, "Work and skills"): a second group of tiles on the Hired help page, one request window
+  (`Dialog_HireHands`); answered by an ally, then peoples whose callings fit (builders artisans, drillers, citizens,
+  salvagers; hands herders, fishers, grovekeepers, pilgrims; carriers traders, brokers, fishers; doctors healers,
+  editors, pilgrims; tamers tamers, herders, hunters; a master any calling living by the skill), the player's active
+  mod peoples by faction name (checked against `factions.tsv`), a fitting people sending someone two levels better.
+  A building crew (1 to 4; all blueprints, an area's, or those marked "For the hired builders"; they turn blueprints
+  into the colony's own frames by the game's frame-making code, haul materials from storage only, build by
+  `JobDriver_HiredBuild`; paid by the work every 3 days); harvest hands (5, 10 or 15 days; a day's wage or a tenth of
+  what they reap); carriers to a town (sell, give or buy; through the couriers; their cut 15 in 100; now and then a third
+  of a load lost); a travelling doctor (3, 5 or 7 days; tending and the surgery bills set, success the game's own;
+  their medicine at worth plus a third or the colony's); a master (one of 12 skills, up to 4 students at ten each
+  morning for 2.5 hours, about 350 XP a day for a student of 4); a tamer and trainer (up to 3 wild to tame with 5 tries
+  each, up to 4 to train; a failed try may turn the beast on the tamer only). Staying in their own camp
+  (`Rimfolk_Camp_HandsOnContract`) or the colony's beds (`LordJob_HiredHands`, never going out after raiders); the bed
+  button now reads "For hired help". Knobs in `ServiceMath`'s "Work and skills" block. Preview
+  `docs/services-work-preview.png` by `Tools/services_work_preview.py`. To watch: frames as the colony's, the storage
+  search accepting a stranger's hauling, a full operation putting the patient under, the lesson pulling students from
+  work, a tame for the colony, the carriers' round trip. Not tried in the game. Tests: HiredWorkTests.
 - **Done (3 December 2026, 0.408.0, the player's request): hired guards, escorts and the request board.** On the
   bounty's frame (`docs/hired-work.md`, which `docs/bounties.md` points to). The board: the Defense window's second view,
   "Hired help" (page `Hired`): tiles for guards, an escort and a bounty with a "from" price, contracts under way as
