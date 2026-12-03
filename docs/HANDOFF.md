@@ -1089,6 +1089,9 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+- **Under way (3 December 2026, the player's request): the world events page, clearer and better to look at.** The
+  player, after the weather tab: "If you can also review and improve the world events page for just visual
+  enhancement, clarity, that would be great."
 - **Done (3 December 2026, 0.404.0, the player's request): the weather page in the region window, drawn rather than told.**
   The player, after 0.401.0: "All right, weather menu looks good so far. Now, I think this would fit better as a tab
   under the region menu rather than under the council. And really think how to best visually represent all the
