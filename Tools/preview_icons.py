@@ -128,6 +128,15 @@ NAMES = {
     "harvest": ["HarvestPlants.png"],
     "growing zone": ["ZoneCreate Growing.png"],
     "form caravan": ["Form Caravan.png"],
+    # The dialogs' review (docs/ui-review/dialogs.md): the growing zone's designator for a colony's fields, an animal, and
+    # the clothes a role asks for.
+    "alpaca": ["Alpaca east.png"],
+    "cat": ["Cat east.png"],
+    "robe": ["Robe.png"],
+    "crown": ["Crown.png"],
+    "coronet": ["Coronet.png"],
+    "cape": ["Cape.png"],
+    "hood": ["Hood.png"],
 }
 
 _memo = {}

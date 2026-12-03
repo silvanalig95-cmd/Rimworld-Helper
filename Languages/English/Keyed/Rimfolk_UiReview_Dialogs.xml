@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    The dialogs' review for looks (docs/ui-review/dialogs.md): the short words beside the chips, faces, bars and steps
+    the dialogs now show. The longer sentences they had before stay as the tooltips.
+  -->
+
+  <!-- Silver and goods as chips: the word after the number. -->
+  <CC_UiDlg_Each>each</CC_UiDlg_Each>
+  <CC_UiDlg_ForAll>for all</CC_UiDlg_ForAll>
+  <CC_UiDlg_StallAll>if all {COUNT} articles on {LINES} lines go</CC_UiDlg_StallAll>
+  <CC_UiDlg_Worth>worth</CC_UiDlg_Worth>
+  <CC_UiDlg_AtHand>at hand</CC_UiDlg_AtHand>
+  <CC_UiDlg_EachAtLeast>each, at least</CC_UiDlg_EachAtLeast>
+  <CC_UiDlg_InFood>worth in food</CC_UiDlg_InFood>
+  <CC_UiDlg_InGoods>in goods</CC_UiDlg_InGoods>
+  <CC_UiDlg_DealChipTip>{GOOD}: {COUNT}, worth about {PRICE}.</CC_UiDlg_DealChipTip>
+  <CC_UiDlg_AndMore>and {COUNT} more</CC_UiDlg_AndMore>
+
+  <!-- The feast: the meals against those wanted. -->
+  <CC_UiDlg_MealsLabel>Meals</CC_UiDlg_MealsLabel>
+  <CC_UiDlg_OfWanted>{HAVE} of {WANTED}</CC_UiDlg_OfWanted>
+
+  <!-- A new colony: who goes, what they can do, what they pay, what they take. -->
+  <CC_UiDlg_Party>The party</CC_UiDlg_Party>
+  <CC_UiDlg_SkillBest>{SKILL}: the best in the party is {PAWN}, at {LEVEL}.</CC_UiDlg_SkillBest>
+  <CC_UiDlg_SkillNobody>{SKILL}: nobody in the party can do it.</CC_UiDlg_SkillNobody>
+  <CC_UiDlg_Passage>Their passage from {HOME}:</CC_UiDlg_Passage>
+  <CC_UiDlg_KitHead>From the starting kit, on this map:</CC_UiDlg_KitHead>
+  <CC_UiDlg_Side_Colonist>Colonists ({COUNT})</CC_UiDlg_Side_Colonist>
+  <CC_UiDlg_Side_Prisoner>Prisoners ({COUNT})</CC_UiDlg_Side_Prisoner>
+  <CC_UiDlg_Side_Slave>Slaves ({COUNT})</CC_UiDlg_Side_Slave>
+  <CC_UiDlg_Side_Mech>Mechs ({COUNT})</CC_UiDlg_Side_Mech>
+  <CC_UiDlg_Side_Animal>Animals ({COUNT})</CC_UiDlg_Side_Animal>
+
+  <!-- Handing a colony over: what stays with the town. -->
+  <CC_UiDlg_Buildings>buildings</CC_UiDlg_Buildings>
+  <CC_UiDlg_Fields>fields</CC_UiDlg_Fields>
+  <CC_UiDlg_Animals>animals</CC_UiDlg_Animals>
+
+  <!-- A journey's route as steps. -->
+  <CC_UiDlg_Route_SetsOff>Sets off</CC_UiDlg_Route_SetsOff>
+  <CC_UiDlg_Route_There>{PLACE}, after {DAYS} days</CC_UiDlg_Route_There>
+  <CC_UiDlg_Route_Home>Home after {DAYS} days</CC_UiDlg_Route_Home>
+
+  <!-- A pawn's journal. -->
+  <CC_UiDlg_JournalCount>Entries in the journal: {COUNT}</CC_UiDlg_JournalCount>
+
+</LanguageData>

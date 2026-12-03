@@ -197,24 +197,36 @@ namespace ColonyCouncil
                 string sub = r.cant != null ? r.cant + " " + "CC_HandOver_CantStay".Translate().Resolve()
                     : r.grown ? string.Join(", ", r.reasons.Take(2)) : "CC_Found_ChildFollows".Translate().Resolve();
                 UiKit.LabelFit(new Rect(row.x + 68f, row.y + 20f, w - 190f, 18f), sub, UiKit.Faint, GameFont.Tiny);
-                var chip = new Rect(row.xMax - 118f, row.y + 9f, 114f, 22f);
+                // Whether they go or stay, and their wish, as pills in their colours.
+                float py = row.y + (40f - UiKit.PillHeight) / 2f;
+                float pr = row.xMax - 4f;
                 if (r.grown && r.cant == null)
                 {
                     bool against = FoundingMath.AgainstWish(r.wish, goes);
-                    Color c = r.wish == FoundingWish.Go ? UiKit.Good : r.wish == FoundingWish.Stay ? UiKit.Warn : UiKit.Faint;
-                    UiKit.LabelFit(chip, (goes ? "CC_HandOver_Goes" : "CC_HandOver_Stays").Translate().Resolve() + " · " + (against ? "CC_Found_Against" : "CC_Found_Wish_" + r.wish).Translate().Resolve(),
-                        against ? UiKit.Warn : c, GameFont.Tiny, TextAnchor.MiddleRight);
+                    pr -= DialogsUi.WishPill(pr, py, r.wish, against) + 4f;
+                    GoesPill(pr, py, goes);
                     string tip = ("CC_Found_Wish_" + r.wish).Translate().Resolve().CapitalizeFirst() + (r.reasons.Count > 0 ? ":\n" + string.Join("\n", r.reasons.Select(x => "  - " + x)) : ".");
                     if (against) tip += "\n\n" + (goes ? "CC_HandOver_AgainstSent" : "CC_HandOver_AgainstKept").Translate(r.pawn.Named("PAWN")).Resolve();
                     TooltipHandler.TipRegion(row, tip);
                 }
-                else UiKit.LabelFit(chip, (goes ? "CC_HandOver_Goes" : "CC_HandOver_Stays").Translate().Resolve(), UiKit.Faint, GameFont.Tiny, TextAnchor.MiddleRight);
+                else GoesPill(pr, py, goes);
                 // A click on the row moves them between staying and going; nobody is moved but by the player.
                 if (r.cant == null && founding == null && Widgets.ButtonInvisible(row)) Toggle(r);
                 y += 42f;
             }
             listH = y + 10f;
             Widgets.EndScrollView();
+        }
+
+        private static string goesWord, staysWord;
+
+        /// <summary>"Goes" or "stays" as a pill, right-aligned at <paramref name="right"/>.</summary>
+        private static void GoesPill(float right, float y, bool goes)
+        {
+            string word = goes ? goesWord ??= "CC_HandOver_Goes".Translate().Resolve().CapitalizeFirst() : staysWord ??= "CC_HandOver_Stays".Translate().Resolve().CapitalizeFirst();
+            var color = goes ? UiKit.Cool : UiKit.Gold;
+            float w = UiKit.PillWidth(word, null, color);
+            UiKit.Pill(right - w, y, word, color);
         }
 
         private void DrawRight(Rect rect)
@@ -240,7 +252,9 @@ namespace ColonyCouncil
             var second = Second;
             float labelW = Mathf.Min(150f, w * 0.35f);
             UiKit.LabelFit(new Rect(4f, y, labelW, 26f), "CC_HandOver_TheHead".Translate(HeadTitle().Named("TITLE")).Resolve(), Color.white);
-            if (UiKit.Button(new Rect(labelW + 8f, y, w - labelW - 12f, 26f), head?.LabelShort ?? "CC_HandOver_Nobody".Translate().Resolve(), ButtonKind.Normal, grown.Count > 0))
+            // The head and the second by their faces beside the choice.
+            if (head != null) DialogsUi.Face(new Rect(labelW + 8f, y, 26f, 26f), head, UiKit.Gold);
+            if (UiKit.Button(new Rect(labelW + 40f, y, w - labelW - 44f, 26f), head?.LabelShort ?? "CC_HandOver_Nobody".Translate().Resolve(), ButtonKind.Normal, grown.Count > 0))
                 Find.WindowStack.Add(new FloatMenu(grown.Select(p => new FloatMenuOption(p.LabelShort, () =>
                 {
                     pickedHead = p;
@@ -249,7 +263,8 @@ namespace ColonyCouncil
                 })).ToList()));
             y += 28f;
             UiKit.LabelFit(new Rect(4f, y, labelW, 26f), "CC_HandOver_TheSecond".Translate(HandOvers.SecondTitle(age).Named("TITLE")).Resolve(), Color.white);
-            if (UiKit.Button(new Rect(labelW + 8f, y, w - labelW - 12f, 26f), second?.LabelShort ?? "CC_HandOver_Nobody".Translate().Resolve(), ButtonKind.Normal, grown.Count > 1))
+            if (second != null) DialogsUi.Face(new Rect(labelW + 8f, y, 26f, 26f), second);
+            if (UiKit.Button(new Rect(labelW + 40f, y, w - labelW - 44f, 26f), second?.LabelShort ?? "CC_HandOver_Nobody".Translate().Resolve(), ButtonKind.Normal, grown.Count > 1))
                 Find.WindowStack.Add(new FloatMenu(grown.Where(p => p != head).Select(p => new FloatMenuOption(p.LabelShort, () =>
                 {
                     pickedSecond = p;
@@ -345,16 +360,34 @@ namespace ColonyCouncil
         private float DrawStays(float y, float w)
         {
             y += UiKit.SectionTitle(0f, y, w, "CC_HandOver_StaysHead".Translate().Resolve(), Icons.Base) + 2f;
-            int buildings = home.listerBuildings.allBuildingsColonist.Count;
-            int fields = home.zoneManager.AllZones.Count(z => z is Zone_Growing);
-            int goods = Mathf.RoundToInt(home.wealthWatcher.WealthItems);
-            int animals = home.mapPawns.SpawnedColonyAnimals.Count;
-            y += UiKit.Paragraph(4f, y, w - 8f, "CC_HandOver_StaysLine".Translate(buildings.Named("BUILDINGS"), fields.Named("FIELDS"), goods.ToString("#,0").Named("GOODS"),
-                animals.Named("ANIMALS")).Resolve(), Color.white) + 2f;
+            // What stays as chips by the game's own pictures (a wall, the growing zone, the silver, one of the animals), the
+            // sentence on each one's hover; counted once a second, not every frame.
+            var stays = UiCache.Get(this, 79, StaysChips);
+            y += DialogsUi.Items(4f, y, w - 8f, stays) + 4f;
             y += UiKit.Paragraph(4f, y, w - 8f, "CC_HandOver_StaysMore".Translate().Resolve(), UiKit.Faint, GameFont.Tiny) + 10f;
             // The colony's layout is kept (Colonies/TownLayout.cs): the town's map, when it is made again, is the colony as it was left.
             y += UiKit.Paragraph(4f, y, w - 8f, "CC_HandOver_StaysLayout".Translate().Resolve(), UiKit.Faint, GameFont.Tiny) + 10f;
             return y;
+        }
+
+        private List<DialogsUi.Item> StaysChips()
+        {
+            int buildings = home.listerBuildings.allBuildingsColonist.Count;
+            int fields = home.zoneManager.AllZones.Count(z => z is Zone_Growing);
+            int goods = Mathf.RoundToInt(home.wealthWatcher.WealthItems);
+            var beasts = home.mapPawns.SpawnedColonyAnimals;
+            string line = "CC_HandOver_StaysLine".Translate(buildings.Named("BUILDINGS"), fields.Named("FIELDS"), goods.ToString("#,0").Named("GOODS"),
+                beasts.Count.Named("ANIMALS")).Resolve();
+            var wall = ThingDefOf.Wall;
+            var list = new List<DialogsUi.Item>
+            {
+                new DialogsUi.Item(wall, buildings.ToStringCached(), "CC_UiDlg_Buildings".Translate().Resolve(), line, GenStuff.DefaultStuffFor(wall)),
+                new DialogsUi.Item((Thing)null, fields.ToStringCached(), "CC_UiDlg_Fields".Translate().Resolve(), line) { tex = DialogsUi.FieldIcon },
+                new DialogsUi.Item(ThingDefOf.Silver, goods.ToString("#,0"), "CC_UiDlg_InGoods".Translate().Resolve(), line)
+            };
+            if (DialogsUi.FieldIcon == null) list.RemoveAt(1);
+            if (beasts.Count > 0) list.Add(new DialogsUi.Item(beasts[0], beasts.Count.ToStringCached(), "CC_UiDlg_Animals".Translate().Resolve(), line));
+            return list;
         }
 
         /// <summary>The checks, the meeting's vote and the plain word on needing Rimfolk (decision 6B).</summary>
@@ -364,9 +397,10 @@ namespace ColonyCouncil
             int grownStaying = rows.Count(r => r.grown && !going.Contains(r.pawn));
             int grownGoing = rows.Count(r => r.grown && going.Contains(r.pawn));
             bool elsewhere = HandOverMath.PlayersElsewhere(grownGoing, HandOvers.ColonistsElsewhere(home, going), Newcomers);
+            // Each check by the game's own tick box, ticked when it is met; the "Yes" or "Not yet" sentence on its hover.
             void Check(bool ok, string text)
             {
-                y += UiKit.Paragraph(4f, y, w - 8f, (ok ? "CC_HandOver_CheckOk" : "CC_HandOver_CheckNo").Translate(text.Named("TEXT")).Resolve(), ok ? UiKit.Good : UiKit.Warn, GameFont.Tiny) + 2f;
+                y += DialogsUi.Ticked(4f, y, w - 8f, ok, text.CapitalizeFirst(), (ok ? "CC_HandOver_CheckOk" : "CC_HandOver_CheckNo").Translate(text.Named("TEXT")).Resolve());
             }
             Check(grownStaying >= HandOverMath.MinGrownStay, "CC_HandOver_Check_Three".Translate(HandOverMath.MinGrownStay.Named("COUNT"), grownStaying.Named("NOW")).Resolve());
             Check(elsewhere, "CC_HandOver_Check_Elsewhere".Translate().Resolve());

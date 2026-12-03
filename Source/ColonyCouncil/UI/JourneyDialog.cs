@@ -584,6 +584,8 @@ namespace ColonyCouncil
                 dirty = true;
             }
             y += 30f;
+            // The route as steps: setting off, the place, home again (the dates and days are the plan's, as above).
+            y += UiKit.Steps(4f, y + 2f, Mathf.Min(w - 8f, 520f), RouteWords(), 0) + 4f;
             if (!float.IsNaN(route.low))
             {
                 string weather = "CC_Journey_Weather".Translate(Temp(route.low), Temp(route.high)).Resolve();
@@ -592,6 +594,26 @@ namespace ColonyCouncil
                 y += UiKit.Paragraph(4f, y, w - 8f, weather, UiKit.Faint) + 4f;
             }
             return y + 4f;
+        }
+
+        private string[] routeWords;
+        private (float days, int ticks, bool back, string dest) routeFor;
+
+        /// <summary>The route's steps in words, made again only when the plan's length, place or way back changes.</summary>
+        private string[] RouteWords()
+        {
+            bool place = plan.HasDestination && route.oneWayTicks > 0;
+            var key = (plan.days, place ? route.oneWayTicks : 0, plan.andBack, place ? plan.Dest : null);
+            if (routeWords != null && routeFor.Equals(key)) return routeWords;
+            routeFor = key;
+            var steps = DialogsLooksMath.Route(place, plan.andBack);
+            routeWords = new string[steps.Length];
+            for (int i = 0; i < steps.Length; i++)
+                routeWords[i] = steps[i] == DialogsLooksMath.RouteStep.SetsOff ? "CC_UiDlg_Route_SetsOff".Translate().Resolve()
+                    : steps[i] == DialogsLooksMath.RouteStep.There
+                        ? "CC_UiDlg_Route_There".Translate(plan.Dest.Named("PLACE"), D(route.oneWayTicks / (float)GenDate.TicksPerDay).Named("DAYS")).Resolve()
+                        : "CC_UiDlg_Route_Home".Translate(D(plan.days).Named("DAYS")).Resolve();
+            return routeWords;
         }
 
         // ---------------- What they take ----------------

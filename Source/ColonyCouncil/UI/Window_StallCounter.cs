@@ -586,8 +586,11 @@ namespace ColonyCouncil
             if (l.sold > 0) parts.Add("CC_Stall_Sold".Translate(l.sold).Resolve());
             parts.Add(heldHere > 0 ? "CC_Stall_Held".Translate(heldHere).Resolve() : "CC_Stall_HeldNone".Translate().Resolve());
             parts.Add("CC_Stall_InColony".Translate(available).Resolve());
-            parts.Add("CC_Stall_ForAll".Translate(StallCounterMath.LineWorth(each, l.toSell)).Resolve());
-            UiKit.LabelFit(new Rect(x, r.y + 24f, r.xMax - x - 8f, 20f), string.Join(" · ", parts), UiKit.Faint, GameFont.Tiny);
+            // What the line fetches in all, as a silver chip at the line's end.
+            int lineWorth = StallCounterMath.LineWorth(each, l.toSell);
+            float allW = DialogsUi.SilverWidth(lineWorth, ForAllWord);
+            DialogsUi.Silver(r.xMax - 10f - allW, r.y + 23f, lineWorth, ForAllWord, "CC_Stall_ForAll".Translate(lineWorth).Resolve().CapitalizeFirst());
+            UiKit.LabelFit(new Rect(x, r.y + 24f, Mathf.Max(0f, r.xMax - x - allW - 18f), 20f), string.Join(" · ", parts), UiKit.Faint, GameFont.Tiny);
 
             // How many: minus, the number, plus, all.
             float cy = r.y + 46f;
@@ -609,9 +612,10 @@ namespace ColonyCouncil
             float px = all.xMax + 18f;
             string pillText = (demand == 3 ? "CC_Stall_Demand3" : demand == 2 ? "CC_Stall_Demand2" : demand == 1 ? "CC_Stall_Demand1" : "CC_Stall_Demand0").Translate();
             float pillW = UiKit.PillWidth(pillText);
-            string priceText = "CC_Stall_PriceEach".Translate(l.price.ToStringPercent(), each).Resolve();
-            Text.Font = GameFont.Small;
-            float labelW = Text.CalcSize(priceText).x + 8f;
+            // The price: its share of the worth, and what one fetches as a silver chip.
+            string priceText = l.price.ToStringPercent();
+            float pctW = UiKit.KeptWidth(priceText, GameFont.Small) + 6f;
+            float labelW = pctW + DialogsUi.SilverWidth(each, EachWord) + 8f;
             float sliderW = Mathf.Max(60f, r.xMax - 10f - pillW - 8f - labelW - px);
             float price = Widgets.HorizontalSlider(new Rect(px, cy + 4f, sliderW, 16f), l.price, StallCounterMath.MinPrice, StallCounterMath.MaxPrice, false, null, null, null,
                 StallCounterMath.PriceStep);
@@ -621,7 +625,8 @@ namespace ColonyCouncil
                 RimMarketStall.SetPrice(l.order, price);
                 newPrice = price;
             }
-            UiKit.LabelFit(new Rect(px + sliderW + 6f, cy, labelW, 24f), priceText, Color.white);
+            UiKit.LabelFit(new Rect(px + sliderW + 6f, cy, pctW, 24f), priceText, Color.white);
+            DialogsUi.Silver(px + sliderW + 6f + pctW, cy + 1f, each, EachWord, "CC_Stall_PriceEach".Translate(l.price.ToStringPercent(), each).Resolve());
             UiKit.Pill(r.xMax - 10f - pillW, cy + (24f - UiKit.PillHeight) / 2f, pillText, demandColor, null,
                 "CC_Stall_DemandTip".Translate(l.price.ToStringPercent(), chance.ToStringPercent()).Resolve());
             TooltipHandler.TipRegion(new Rect(px, cy, sliderW, 24f), "CC_Stall_PriceTip".Translate());
@@ -651,6 +656,10 @@ namespace ColonyCouncil
             if (UiKit.Button(more, "+")) SetReserve(l, l.reserve + step);
             TooltipHandler.TipRegion(more, keepTip);
         }
+
+        private static string eachWord, forAllWord;
+        private static string EachWord => eachWord ??= "CC_UiDlg_Each".Translate().Resolve();
+        private static string ForAllWord => forAllWord ??= "CC_UiDlg_ForAll".Translate().Resolve();
 
         private void SetReserve(RimMarketStall.Line l, int reserve)
         {
@@ -755,7 +764,9 @@ namespace ColonyCouncil
                 articles += l.toSell;
                 silver += StallCounterMath.LineWorth(PriceEach(UnitValue(GoodFor(l.def), l.quality), l.price), l.toSell);
             }
-            UiKit.LabelFit(new Rect(r.x, r.y + 2f, w, 22f), "CC_Stall_Summary".Translate(articles, lines.Count, silver).Resolve(), Color.white);
+            // What it all comes to as a silver chip, then how many articles on how many lines.
+            float sw = DialogsUi.Silver(r.x, r.y + 1f, silver, null, "CC_Stall_Summary".Translate(articles, lines.Count, silver).Resolve());
+            UiKit.LabelFit(new Rect(r.x + sw + 6f, r.y + 2f, Mathf.Max(0f, w - sw - 6f), 22f), "CC_UiDlg_StallAll".Translate(articles.Named("COUNT"), lines.Count.Named("LINES")).Resolve(), Color.white);
             int ticks = RimMarketStall.ShopperTicks(stall.Map, out float draw);
             string line;
             Color color;

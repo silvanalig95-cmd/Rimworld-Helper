@@ -180,20 +180,23 @@ namespace ColonyCouncil
             string need = Fixed ? ScenarioStarts.WhyNot(start, Chosen.ToList()) : null;
             string why = null;
             string line;
+            int silver = 0;
+            float food = 0f;
+            bool paying = false;
             if (price <= 0) line = "CC_Found_NewcomersFree".Translate().Resolve();
-            else if (Foundings.CanPay(PayFrom, price, out int silver, out float food))
+            else if (Foundings.CanPay(PayFrom, price, out silver, out food))
+            {
                 line = "CC_Found_PriceLine".Translate(price.Named("PRICE"), silver.Named("SILVER"), Mathf.RoundToInt(food).Named("FOOD"), Homes.Name(PayFrom).Named("HOME")).Resolve();
+                paying = true;
+            }
             else
             {
                 line = "CC_Found_CantPay".Translate(price.Named("SILVER")).Resolve();
                 why = line;
             }
-            if (need != null)
-            {
-                why ??= need;
-                line = need + "\n" + line;
-            }
-            UiKit.Paragraph(0f, confirm.y - 4f, confirm.x - 16f, line, why != null ? UiKit.Warn : UiKit.Faint, GameFont.Small);
+            if (need != null) why ??= need;
+            if (paying) Passage(new Rect(0f, confirm.y, confirm.x - 16f, confirm.height), silver, food, line, need);
+            else UiKit.Paragraph(0f, confirm.y - 4f, confirm.x - 16f, need != null ? need + "\n" + line : line, why != null ? UiKit.Warn : UiKit.Faint, GameFont.Small);
             if (why != null) TooltipHandler.TipRegion(confirm, why);
             if (UiKit.Button(confirm, "Confirm".Translate(), ButtonKind.Primary, why == null))
             {
@@ -210,6 +213,28 @@ namespace ColonyCouncil
             main.yMax = skills.yMin - 10f;
             StartingPawnUtility.DrawPortraitArea(main, curPawnIndex, true, true);
             StartingPawnUtility.DrawSkillSummaries(skills);
+        }
+
+        /// <summary>A meal's picture for the food of the passage (a mod's or the base game's), looked up once.</summary>
+        private static ThingDef meal;
+
+        /// <summary>
+        /// Their passage as it is paid: from which home, the silver by the silver's own icon and the food by a meal's, the
+        /// whole sentence on their hover; a scenario's want above it.
+        /// </summary>
+        private void Passage(Rect r, int silver, float food, string line, string need)
+        {
+            if (need != null) UiKit.LabelFit(new Rect(r.x, r.y - 24f, r.width, 22f), need, UiKit.Warn);
+            float y = r.y + (r.height - DialogsUi.ChipH) / 2f;
+            string head = "CC_UiDlg_Passage".Translate(Homes.Name(PayFrom).Named("HOME")).Resolve();
+            float hw = Mathf.Min(Mathf.Max(60f, r.width - 220f), UiKit.KeptWidth(head, GameFont.Small) + 6f);
+            UiKit.LabelFit(new Rect(r.x, y, hw, DialogsUi.ChipH), head, UiKit.Faint);
+            float x = r.x + hw + 4f;
+            if (silver > 0) x += DialogsUi.Silver(x, y, silver, null, line) + 6f;
+            int f = Mathf.RoundToInt(food);
+            meal ??= PlanningUi.FirstNamed("MealSimple", "Pemmican");
+            if (f > 0 && meal != null) DialogsUi.DrawItem(x, y, new DialogsUi.Item(meal, f.ToStringCached(), "CC_UiDlg_InFood".Translate().Resolve(), line));
+            TooltipHandler.TipRegion(r, line);
         }
 
         private void Confirm(int price)

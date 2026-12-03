@@ -88,7 +88,10 @@ namespace ColonyCouncil
             Text.Font = GameFont.Small;
             float textW = w - 20f;
             float textH = Text.CalcHeight(text, textW);
-            float h = 8f + 26f + textH + 6f + UiKit.MeterHeight + 8f + 30f + 8f;
+            // Who is there, as faces (looked at once a second, not every frame).
+            var here = UiCache.Get(c, 78, () => c.Here);
+            float facesH = here.Count > 0 ? DialogsUi.Faces(0f, 0f, textW, here, CampFace, UiKit.StrangerColor, false) + 6f : 0f;
+            float h = 8f + 26f + facesH + textH + 6f + UiKit.MeterHeight + 8f + 30f + 8f;
             var r = new Rect(0f, y, w, h);
             UiKit.Card(r, UiKit.WithAlpha(TensionColor(c.tension), 0.7f), false, false);
             float cy = r.y + 8f;
@@ -101,6 +104,11 @@ namespace ColonyCouncil
             }
             UiKit.LabelFit(new Rect(r.x + 10f, cy, w - chipW - 30f, 24f), neighbours ? c.HoldingName.CapitalizeFirst() : c.kind.LabelCap.ToString(), UiKit.StrangerColor);
             cy += 26f;
+            if (facesH > 0f)
+            {
+                DialogsUi.Faces(r.x + 10f, cy, textW, here, CampFace, UiKit.StrangerColor);
+                cy += facesH;
+            }
             Widgets.Label(new Rect(r.x + 10f, cy, textW, textH), text);
             cy += textH + 6f;
             UiKit.Meter(new Rect(r.x + 10f, cy, Mathf.Min(textW, 360f), UiKit.MeterHeight), c.tension / 100f, TensionColor(c.tension),
@@ -151,6 +159,9 @@ namespace ColonyCouncil
             return lines.Count == 0 ? null : "CC_CampGround_PanelLine".Translate(string.Join("; ", lines)).Resolve();
         }
 
+        /// <summary>The size of a face of the camp's people, on its card and in the talk.</summary>
+        public const float CampFace = 24f;
+
         public static Color TensionColor(float t) => t >= 70f ? UiKit.Bad : t >= 40f ? UiKit.Warn : t >= 15f ? UiKit.Gold : UiKit.Good;
     }
 
@@ -189,6 +200,9 @@ namespace ColonyCouncil
         /// </summary>
         private readonly List<AskRow> askRows = new List<AskRow>();
         private int silverNow;
+        /// <summary>Who of the camp is there now, as faces under its state (looked at with the rows).</summary>
+        private List<Pawn> hereNow = new List<Pawn>();
+        private string atHand;
         private float lookedAt = -10f;
         private bool stale = true;
 
@@ -227,13 +241,14 @@ namespace ColonyCouncil
             {
                 float w = view.width;
                 float y = 0f;
+                LookAgain();
                 y += UiKit.Paragraph(0f, y, w, camp.StatusLine() + "\n" + camp.TermsLine(), Color.white) + 6f;
+                if (hereNow.Count > 0) y += DialogsUi.Faces(0f, y, w, hereNow, CampPanel.CampFace, UiKit.StrangerColor) + 8f;
                 UiKit.Meter(new Rect(0f, y, Mathf.Min(w, 360f), UiKit.MeterHeight), camp.tension / 100f, CampPanel.TensionColor(camp.tension),
                     "CC_Camp_TensionLabel".Translate(), camp.TensionWord, null, "CC_Camp_TensionTip".Translate());
                 y += UiKit.MeterHeight + 8f;
                 if (!reply.NullOrEmpty()) y += UiKit.Paragraph(0f, y, w, reply, UiKit.Quote) + 8f;
                 bool here = camp.Settled || camp.phase == CampPhase.Coming;
-                LookAgain();
 
                 // Trade
                 if (camp.trader != null)
@@ -270,14 +285,17 @@ namespace ColonyCouncil
                 y += UiKit.SectionTitle(0f, y, w, "CC_Camp_Dlg_Goodwill".Translate(), Icons.Heart, UiKit.Good);
                 int gift = CampAnswers.GiftSize(camp);
                 int silver = silverNow;
-                if (Button(ref y, "CC_Camp_Opt_Gift".Translate(gift.Named("COUNT")).Resolve(), silver >= gift, silver >= gift ? null : NotEnough(gift)))
+                // The colony's silver at hand, as the price beside each act is: the silver's own icon and the amount.
+                DialogsUi.Silver(0f, y, silver, atHand ??= "CC_UiDlg_AtHand".Translate().Resolve());
+                y += DialogsUi.ChipH + 6f;
+                if (Button(ref y, "CC_Camp_Opt_Gift".Translate(gift.Named("COUNT")).Resolve(), silver >= gift, silver >= gift ? null : NotEnough(gift), null, null, gift))
                     reply = CampAnswers.Gift(camp, gift);
                 var willing = camp.willing.Where(p => p != null && camp.Here.Contains(p)).ToList();
                 if (willing.Count == 0) y += UiKit.Paragraph(0f, y, w, "CC_Camp_Dlg_NoHire".Translate(), UiKit.Faint) + 4f;
                 foreach (var p in willing)
                 {
                     int price = CampAnswers.HirePrice(p);
-                    if (Button(ref y, "CC_Camp_Dlg_Hire".Translate(p.Named("X"), price.Named("COUNT")).Resolve(), here && silver >= price, silver >= price ? null : NotEnough(price), p))
+                    if (Button(ref y, "CC_Camp_Dlg_Hire".Translate(p.Named("X"), price.Named("COUNT")).Resolve(), here && silver >= price, silver >= price ? null : NotEnough(price), p, null, price))
                     {
                         CampAnswers.Hire(camp, p, price);
                         reply = null;
@@ -297,7 +315,7 @@ namespace ColonyCouncil
                 // Ending it
                 y += UiKit.SectionTitle(0f, y, w, "CC_Camp_Dlg_Leave".Translate(), Icons.Warning, UiKit.Warn);
                 bool canAsk = camp.phase != CampPhase.Leaving && camp.phase != CampPhase.Fighting;
-                if (Button(ref y, "CC_Camp_Opt_AskGift".Translate(gift.Named("COUNT")).Resolve(), canAsk && silver >= gift, silver >= gift ? null : NotEnough(gift)))
+                if (Button(ref y, "CC_Camp_Opt_AskGift".Translate(gift.Named("COUNT")).Resolve(), canAsk && silver >= gift, silver >= gift ? null : NotEnough(gift), null, null, gift))
                 {
                     CampAnswers.AskToLeavePaid(camp, gift);
                     Close();
@@ -340,6 +358,7 @@ namespace ColonyCouncil
             stale = false;
             lookedAt = now;
             silverNow = CampAnswers.Silver(camp.map);
+            hereNow = camp.Here;
             askRows.Clear();
             if (camp.kind.asks == null) return;
             foreach (var a in camp.kind.asks)
@@ -367,8 +386,8 @@ namespace ColonyCouncil
             y += 28f;
         }
 
-        /// <summary>A row's act; a click on it has the rows worked out again for the next frame.</summary>
-        private bool Button(ref float y, string label, bool active, string why, Pawn portrait = null, string tip = null)
+        /// <summary>A row's act, and what it costs as a silver chip beside it (a red foot when the colony is short); a click on it has the rows worked out again for the next frame.</summary>
+        private bool Button(ref float y, string label, bool active, string why, Pawn portrait = null, string tip = null, int cost = 0)
         {
             float x = 0f;
             if (portrait != null)
@@ -378,6 +397,7 @@ namespace ColonyCouncil
             }
             var r = new Rect(x, y, actW, 28f);
             bool clicked = UiKit.Button(r, label, ButtonKind.Normal, active);
+            if (cost > 0) DialogsUi.Silver(r.xMax + 8f, y + (r.height - DialogsUi.ChipH) / 2f, cost, null, null, silverNow < cost);
             if (clicked) stale = true;
             string t = why ?? tip;
             if (!t.NullOrEmpty()) TooltipHandler.TipRegion(r, t);

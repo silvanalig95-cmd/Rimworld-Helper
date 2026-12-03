@@ -70,10 +70,46 @@ namespace ColonyCouncil
                 {
                     plan = Landing.Plan(Home);
                     planAt = Time.realtimeSinceStartup;
+                    ReadPlan(plan);
                 }
                 return plan;
             }
         }
+
+        /// <summary>Who comes, side by side (colonists, prisoners, slaves, mechs, animals): the side's words, its faces and its sentence.</summary>
+        private readonly List<(string label, string tip, List<Pawn> who)> sides = new List<(string, string, List<Pawn>)>();
+
+        /// <summary>The starting kit lying on the map, each kind by its own icon in its material with how many come.</summary>
+        private readonly List<DialogsUi.Item> kitChips = new List<DialogsUi.Item>();
+
+        private static readonly LandingSide[] Sides = { LandingSide.Colonist, LandingSide.Prisoner, LandingSide.Slave, LandingSide.Mech, LandingSide.Animal };
+
+        /// <summary>What the plan brings, read once with it (each second), not every frame.</summary>
+        private void ReadPlan(LandingPlan p)
+        {
+            sides.Clear();
+            kitChips.Clear();
+            kitLine = null;
+            if (p == null) return;
+            foreach (var side in Sides)
+            {
+                var who = p.Everyone.Where(x => Landing.SideOf(x) == side).ToList();
+                if (who.Count == 0) continue;
+                sides.Add((("CC_UiDlg_Side_" + side).Translate(who.Count.Named("COUNT")).Resolve(),
+                    ("CC_Landing_Side_" + side).Translate(Foundings.Names(who).Named("NAMES"), who.Count.Named("COUNT")).Resolve(), who));
+            }
+            var words = new List<string>();
+            foreach (var (def, stuff, count) in Landing.KitCounts(p))
+            {
+                string label = GenLabel.ThingLabel(def, stuff, count);
+                words.Add(label);
+                kitChips.Add(new DialogsUi.Item(def, count.ToStringCached(), def.label, label.CapitalizeFirst(), stuff));
+            }
+            // The whole kit in words too, on the head's hover, as the window said it before.
+            if (words.Count > 0) kitLine = "CC_Landing_ComesKit".Translate(string.Join(", ", words).Named("LIST")).Resolve();
+        }
+
+        private string kitLine;
 
         private List<string> Facts(PlanetTile t)
         {
@@ -183,16 +219,25 @@ namespace ColonyCouncil
             var p = Plan;
             var r = Landing.Record;
             y += UiKit.SectionTitle(0f, y, w, "CC_Landing_ComesHead".Translate().Resolve(), Icons.People) + 2f;
-            foreach (var side in new[] { LandingSide.Colonist, LandingSide.Prisoner, LandingSide.Slave, LandingSide.Mech, LandingSide.Animal })
+            // Each side by its faces (an animal or a mech by the game's picture of it), its names on the row's hover.
+            const float sideW = 120f;
+            foreach (var (label, tip, who) in sides)
             {
-                var who = p.Everyone.Where(x => Landing.SideOf(x) == side).ToList();
-                if (who.Count == 0) continue;
-                y += UiKit.Paragraph(4f, y, w - 8f, ("CC_Landing_Side_" + side).Translate(Foundings.Names(who).Named("NAMES"), who.Count.Named("COUNT")).Resolve(), Color.white) + 2f;
+                float fh = DialogsUi.Faces(4f + sideW, y, w - 8f - sideW, who, 28f);
+                UiKit.LabelFit(new Rect(4f, y, sideW - 6f, 28f), label, Color.white);
+                TooltipHandler.TipRegion(new Rect(4f, y, sideW, fh), tip);
+                y += Mathf.Max(28f, fh) + 6f;
             }
             y += UiKit.Paragraph(4f, y, w - 8f, "CC_Landing_ComesGear".Translate().Resolve(), UiKit.Faint) + 2f;
-            string kit = Landing.KitWords(p);
-            y += UiKit.Paragraph(4f, y, w - 8f, kit.NullOrEmpty() ? "CC_Landing_ComesKitNone".Translate().Resolve() : "CC_Landing_ComesKit".Translate(kit.Named("LIST")).Resolve(),
-                kit.NullOrEmpty() ? UiKit.Faint : Color.white) + 2f;
+            // The starting kit lying loose as chips, each by its own icon in its material and how many come.
+            if (kitChips.Count == 0) y += UiKit.Paragraph(4f, y, w - 8f, "CC_Landing_ComesKitNone".Translate().Resolve(), UiKit.Faint) + 2f;
+            else
+            {
+                float kh = UiKit.Paragraph(4f, y, w - 8f, "CC_UiDlg_KitHead".Translate().Resolve(), Color.white);
+                if (kitLine != null) TooltipHandler.TipRegion(new Rect(4f, y, w - 8f, kh), kitLine);
+                y += kh + 2f;
+                y += DialogsUi.Items(4f, y, w - 8f, kitChips) + 4f;
+            }
             string arrive = (r != null && r.ByPods ? "CC_Landing_Arrive_Pods" : "CC_Landing_Arrive_Standing").Translate().Resolve();
             if (p.loose.Any(x => LandingMath.PlaceOf(x.piece.kind) != LandingKind.Pods)) arrive += " " + "CC_Landing_ArriveScatter".Translate().Resolve();
             y += UiKit.Paragraph(4f, y, w - 8f, arrive, UiKit.Faint, GameFont.Tiny) + 8f;

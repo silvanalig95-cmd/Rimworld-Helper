@@ -226,6 +226,11 @@ namespace ColonyCouncil
             Widgets.Label(new Rect(inRect.x, y, inRect.width, sh), sub);
             GUI.color = Color.white;
             y += sh + 6f;
+            // Who gives and who is given to, by their faces.
+            float gx = inRect.x + UiKit.PawnChip(inRect.x, y, c, 28f, true, 200f, null, null, false) + 8f;
+            UiKit.LabelFit(new Rect(gx, y, 20f, 28f), "→", UiKit.Faint, GameFont.Small, TextAnchor.MiddleCenter);
+            UiKit.PawnChip(gx + 26f, y, x, 28f, true, 200f, UiKit.StrangerColor, null, false);
+            y += 34f;
             var outer = new Rect(inRect.x, y, inRect.width, inRect.yMax - y);
             var view = new Rect(0f, 0f, outer.width - 16f, Mathf.Max(outer.height, choices.Count * RowH));
             Widgets.BeginScrollView(outer, ref scroll, view);
@@ -242,15 +247,19 @@ namespace ColonyCouncil
                 Widgets.ThingIcon(new Rect(row.x + 2f, row.y + 2f, 26f, 26f), g.thing);
                 string label = g.count > 1 ? Couriers.Amount(g.count, null, g.thing.def) : g.thing.LabelNoCount;
                 Widgets.Label(new Rect(row.x + 34f, row.y + 4f, row.width * 0.5f - 34f, 24f), label.CapitalizeFirst().Truncate(row.width * 0.5f - 34f));
+                // How it would be taken as a pill in its colour, what it is worth as a silver chip.
                 string fit = g.against ? "CC_Out_GiftFit_Against".Translate().Resolve()
                     : g.suits ? (g.fine ? "CC_Out_GiftFit_SuitsFine" : "CC_Out_GiftFit_Suits").Translate().Resolve()
                     : g.fine ? "CC_Out_GiftFit_Fine".Translate().Resolve() : "";
-                string worth = "CC_Out_GiftWorth".Translate(Mathf.RoundToInt(g.value).Named("VALUE")).Resolve();
-                GUI.color = g.against ? UiKit.Bad : g.suits ? UiKit.Good : UiKit.Faint;
-                UiKit.LabelFit(new Rect(row.x + row.width * 0.5f, row.y + 4f, row.width * 0.3f, 24f), fit, GUI.color, GameFont.Tiny);
-                GUI.color = UiKit.Faint;
-                UiKit.LabelFit(new Rect(row.x + row.width * 0.8f, row.y + 4f, row.width * 0.2f, 24f), worth, UiKit.Faint, GameFont.Tiny);
-                GUI.color = Color.white;
+                int value = Mathf.RoundToInt(g.value);
+                float sw = DialogsUi.SilverWidth(value);
+                DialogsUi.Silver(row.xMax - sw - 2f, row.y + (row.height - DialogsUi.ChipH) / 2f, value, null,
+                    "CC_Out_GiftWorth".Translate(value.Named("VALUE")).Resolve().CapitalizeFirst());
+                if (!fit.NullOrEmpty())
+                {
+                    var tone = g.against ? UiKit.Bad : g.suits ? UiKit.Good : UiKit.Gold;
+                    UiKit.Pill(row.x + row.width * 0.5f, row.y + (row.height - UiKit.PillHeight) / 2f, fit.CapitalizeFirst(), tone, null, null, row.width * 0.5f - sw - 10f);
+                }
                 if (!g.against && Widgets.ButtonInvisible(row))
                 {
                     Outsiders.StartGift(c, x, g.thing, g.count);
@@ -258,7 +267,7 @@ namespace ColonyCouncil
                 }
                 ry += RowH;
             }
-            if (choices.Count == 0) Widgets.Label(new Rect(0f, 0f, view.width, 30f), "CC_Out_Why_NoGoods".Translate().Resolve());
+            if (choices.Count == 0) UiKit.EmptyState(0f, 0f, view.width, Icons.Promise, "CC_Out_Why_NoGoods".Translate().Resolve());
             Widgets.EndScrollView();
         }
     }

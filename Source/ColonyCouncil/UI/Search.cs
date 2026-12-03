@@ -35,6 +35,7 @@ namespace ColonyCouncil
         public static List<SearchItem> Index()
         {
             portraits.Clear();
+            places.Clear();
             var items = new List<SearchItem>();
             void Part(string what, Action add)
             {
@@ -191,6 +192,9 @@ namespace ColonyCouncil
         /// </summary>
         private static readonly Dictionary<string, Pawn> portraits = new Dictionary<string, Pawn>();
 
+        /// <summary>The places' world icons, found once per index like the portraits.</summary>
+        private static readonly Dictionary<string, UiKitRegion.Picture> places = new Dictionary<string, UiKitRegion.Picture>();
+
         /// <summary>A result's picture: a colonist's or a person's portrait, a people's banner, else its kind's icon.</summary>
         public static void Picture(Rect r, SearchItem item)
         {
@@ -212,7 +216,23 @@ namespace ColonyCouncil
                     if (ThingRef.TryParse(item.key, out var fr)) faction = ThingRefs.Faction(fr);
                     icon = Icons.People;
                     break;
-                case SearchKind.Place: icon = Icons.World; break;
+                case SearchKind.Place:
+                    // A place by its own icon on the world map (a town's people's banner, a camp's, a site's), else the world's.
+                    var place = UiKitRegion.None;
+                    if (item.key != null && !places.TryGetValue(item.key, out place))
+                    {
+                        place = ThingRef.TryParse(item.key, out var wr) ? UiKitRegion.Of(ThingRefs.WorldObject(wr)) : UiKitRegion.None;
+                        places[item.key] = place;
+                    }
+                    if (place.Has)
+                    {
+                        // On the portraits' disc, as a people's banner is drawn.
+                        UiKit.DiscFill(r, UiKit.PortraitBack);
+                        UiKitRegion.Draw(r.ContractedBy(Mathf.Round(r.width * 0.18f)), place);
+                        return;
+                    }
+                    icon = Icons.World;
+                    break;
                 case SearchKind.House: icon = Icons.People; break;
                 case SearchKind.View: icon = Icons.Overview; break;
                 case SearchKind.Article: icon = Icons.Almanac; break;

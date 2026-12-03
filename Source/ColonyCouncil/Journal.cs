@@ -285,6 +285,10 @@ namespace ColonyCouncil
 
         protected override Texture2D FrameIcon => Icons.Journal;
 
+        /// <summary>Who writes it, found once when it opens (null once the game has let them go).</summary>
+        private readonly Pawn writer;
+        private readonly string countLine;
+
         public Dialog_Journal(PawnJournal journal) : base("Journal")
         {
             this.journal = journal;
@@ -292,29 +296,55 @@ namespace ColonyCouncil
             closeOnClickedOutside = true;
             absorbInputAroundWindow = true;
             forcePause = false;
+            try
+            {
+                writer = PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead.FirstOrDefault(p => p != null && p.ThingID == journal.pawnId);
+            }
+            catch (System.Exception)
+            {
+                writer = null;
+            }
+            countLine = "CC_UiDlg_JournalCount".Translate(journal.entries.Count.Named("COUNT")).Resolve();
         }
+
+        private const float FaceSize = 40f, Rail = 18f;
 
         public override Vector2 InitialSize => new Vector2(560f, 640f);
 
         protected override void DoFramedContents(Rect inRect)
         {
             float top = TitleTop(inRect, FrameTitle, 30f, 40f);
+            // Whose journal it is: their face, their name and how many pages it has.
+            if (writer != null)
+            {
+                DialogsUi.Face(new Rect(inRect.x, top, FaceSize, FaceSize), writer);
+                UiKit.LabelFit(new Rect(inRect.x + FaceSize + 8f, top + 1f, inRect.width - FaceSize - 8f, 22f), writer.LabelShortCap, UiKit.Ink);
+                UiKit.LabelFit(new Rect(inRect.x + FaceSize + 8f, top + 21f, inRect.width - FaceSize - 8f, 18f), countLine, UiKit.Faint, GameFont.Tiny);
+                top += FaceSize + 8f;
+            }
             var outRect = new Rect(inRect.x, top, inRect.width, inRect.yMax - top);
+            if (journal.entries.Count == 0)
+            {
+                UiKit.EmptyState(outRect.x, outRect.y, outRect.width, Icons.Journal, "CC_Journal_Empty".Translate());
+                return;
+            }
             var view = new Rect(0f, 0f, outRect.width - 16f, height);
             Widgets.BeginScrollView(outRect, ref scroll, view);
             float y = 0f;
-            if (journal.entries.Count == 0) Widgets.Label(new Rect(0f, 0f, view.width, 30f), "CC_Journal_Empty".Translate());
+            float textW = view.width - Rail - 6f;
             for (int i = journal.entries.Count - 1; i >= 0; i--)
             {
                 var e = journal.entries[i];
-                GUI.color = UiKit.Faint;
-                Text.Font = GameFont.Tiny;
-                Widgets.Label(new Rect(0f, y, view.width, 18f), e.date);
+                Text.Font = GameFont.Small;
+                float h = Text.CalcHeight(e.text, textW);
+                // A timeline down the left: a dot by each day written, the line on to the next.
+                if (i > 0) Widgets.DrawBoxSolid(new Rect(Rail / 2f - 0.5f, y + 12f, 1f, 18f + h + 12f), UiKit.DividerColor);
+                UiKit.DiscFill(new Rect(Rail / 2f - 4f, y + 5f, 8f, 8f), i == journal.entries.Count - 1 ? UiKit.Gold : UiKit.Faint);
+                UiKit.LabelFit(new Rect(Rail + 6f, y, textW, 18f), e.date, UiKit.Faint, GameFont.Tiny);
                 Text.Font = GameFont.Small;
                 // The journal's own warm parchment in the game's look; Rimfolk's ink in its own.
                 GUI.color = UiKit.OwnLook ? UiKit.Ink : new Color(1f, 0.95f, 0.85f);
-                float h = Text.CalcHeight(e.text, view.width - 10f);
-                Widgets.Label(new Rect(10f, y + 18f, view.width - 10f, h), e.text);
+                Widgets.Label(new Rect(Rail + 6f, y + 18f, textW, h), e.text);
                 GUI.color = Color.white;
                 y += 18f + h + 12f;
             }
