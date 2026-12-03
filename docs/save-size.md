@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 880; modelled: 880; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,316 KB** after a year, **4,153 KB** after two, **4,658 KB** after five.
+Saved collections found: 881; modelled: 881; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,321 KB** after a year, **4,158 KB** after two, **4,664 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -137,6 +137,7 @@ Rimfolk's part of the save, roughly: **3,316 KB** after a year, **4,153 KB** aft
 | `World/FactionMemory.cs:notes` | who tended or freed whom: 30 days, 60 at most, dropped when the stranger dies | window | 30 | 30 | 30 | 5.9 |
 | `CouncilGameComponent.cs:everWished` | one per wish def | defs | 166 | 166 | 166 | 5.7 |
 | `Camps/CampGround.cs:held` | who held each old site, the newest CampGroundMath.MostHolders of each of six sites | fixed | 36 | 36 | 36 | 5.6 |
+| `Building/GroupMove.cs:entries` | per map: the pieces of a group moved together still on their way, and what waits to be hung again, gone once done, called off or after 15 days (Building/GroupMove.cs) | fixed | 40 | 40 | 40 | 5.5 |
 | `Visitors/VisitorTracker.cs:trips` | visits waiting or under way: VisitorMath.MaxTrips; ended ones dropped within a day | cap | 8 | 8 | 8 | 5.5 |
 | `ColonyLife/LifeBook.cs:aims` | aims said at the year's first supper, the newest LifeBook.MaxAims (A27) | cap | 18 | 30 | 30 | 5.3 |
 | `CouncilGameComponent.cs:cooldowns` | dropped once over | window | 60 | 60 | 60 | 5.3 |

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The key for "Move together" (Source/ColonyCouncil/Building/GroupMovePatches.cs), under "Rimfolk" in Options,
+    Keyboard. Like Rimfolk's other keys, none is set until the player picks one, so it never clashes with the game's own
+    keys or another mod's. With things selected, the key does what the button does.
+  -->
+
+  <KeyBindingDef ParentName="Council_KeyBase">
+    <defName>Council_Key_MoveTogether</defName>
+    <label>move together (the selected things as a group)</label>
+  </KeyBindingDef>
+
+</Defs>

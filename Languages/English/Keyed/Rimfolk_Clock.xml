@@ -89,7 +89,7 @@
   <CC_Clock_Pass_RareDefenseLines>Defense lines watch a raid</CC_Clock_Pass_RareDefenseLines>
 
   <!-- Every 250 ticks, only while something waits: -->
-  <CC_Clock_Pass_RareRearrange>A room's furniture moves</CC_Clock_Pass_RareRearrange>
+  <CC_Clock_Pass_RareRearrange>Furniture moves (a room's, or a group's)</CC_Clock_Pass_RareRearrange>
   <CC_Clock_Pass_RareTriage>Medical triage: someone moved for a patient worse off (Move the Patient)</CC_Clock_Pass_RareTriage>
   <CC_Clock_Pass_Triage>Medical triage: the hour's look at the medical beds (Move the Patient)</CC_Clock_Pass_Triage>
   <CC_Clock_Pass_RareCouriers>Courier trips</CC_Clock_Pass_RareCouriers>

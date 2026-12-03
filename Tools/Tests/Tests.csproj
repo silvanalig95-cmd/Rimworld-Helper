@@ -127,6 +127,7 @@
     <Compile Include="../../Source/ColonyCouncil/Building/UseLog.cs" Link="UseLog.cs" />
     <Compile Include="../../Source/ColonyCouncil/Building/AheadMath.cs" Link="AheadMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Building/BuildersTreesMath.cs" Link="BuildersTreesMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Building/GroupMoveMath.cs" Link="GroupMoveMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Health/MedicKitsMath.cs" Link="MedicKitsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Building/AheadMoreMath.cs" Link="AheadMoreMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Building/Suggest/SuggestMath.cs" Link="SuggestMath.cs" />

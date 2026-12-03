@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Moving a group of things together (Source/ColonyCouncil/Building/GroupMove.cs, Designator_MoveTogether.cs). -->
+  <CC_GroupMove_Label>Move together</CC_GroupMove_Label>
+  <CC_GroupMove_Desc>Pick up everything selected as one group, with what stands on it or hangs on it, and set it down somewhere else as it stood. Each piece shows green where it fits and red where it doesn't. Q and E, or the mouse wheel, turn the whole group. A click orders every piece that fits to be reinstalled at its new place; the rest stay where they are. A piece in the way of another is uninstalled first, never taken apart.</CC_GroupMove_Desc>
+
+  <!-- After the click: "Ordered 11 things to be moved; 2 stay where they are: a wall is in the way." -->
+  <CC_GroupMove_Done>Ordered {0} to be moved.</CC_GroupMove_Done>
+  <CC_GroupMove_DoneSome>Ordered {0} to be moved; {1}: {2}.</CC_GroupMove_DoneSome>
+  <CC_GroupMove_DoneNone>None of them can go here: {0}.</CC_GroupMove_DoneNone>
+  <CC_GroupMove_Count_One>{0} thing</CC_GroupMove_Count_One>
+  <CC_GroupMove_Count_Many>{0} things</CC_GroupMove_Count_Many>
+  <CC_GroupMove_Stay_One>1 stays where it is</CC_GroupMove_Stay_One>
+  <CC_GroupMove_Stay_Many>{0} stay where they are</CC_GroupMove_Stay_Many>
+  <CC_GroupMove_AndMore>{0}, and other reasons</CC_GroupMove_AndMore>
+
+  <!-- The note by the mouse while a group is held. -->
+  <CC_GroupMove_Note_Picked>{0} picked up</CC_GroupMove_Note_Picked>
+  <CC_GroupMove_Note_PickedAlong>{0} picked up, {1} coming along</CC_GroupMove_Note_PickedAlong>
+  <CC_GroupMove_Note_Fit>{0} fit</CC_GroupMove_Note_Fit>
+  <CC_GroupMove_Note_WontFit>{0} won't fit</CC_GroupMove_Note_WontFit>
+  <CC_GroupMove_Note_Turned>turned {0}°</CC_GroupMove_Note_Turned>
+  <CC_GroupMove_Note_Reason_Many>{0} of them: {1}</CC_GroupMove_Note_Reason_Many>
+  <CC_GroupMove_Note_Keys>{0} and {1} or the mouse wheel turn the group. Click to order the move, right-click to put it back.</CC_GroupMove_Note_Keys>
+
+  <!-- Why a piece stays where it is, as part of a sentence. -->
+  <CC_GroupMove_Why_InTheWay>{0} is in the way</CC_GroupMove_Why_InTheWay>
+  <CC_GroupMove_Planned>planned {0}</CC_GroupMove_Planned>
+  <CC_GroupMove_Why_WithHost>it only moves with {0}</CC_GroupMove_Why_WithHost>
+  <CC_GroupMove_Why_HeldBy>{0} hangs on it and can't be moved</CC_GroupMove_Why_HeldBy>
+  <CC_GroupMove_Why_Edge>it is too close to the edge of the map</CC_GroupMove_Why_Edge>
+  <CC_GroupMove_Why_Fog>that ground is still unexplored</CC_GroupMove_Why_Fog>
+  <CC_GroupMove_Why_Same>the same thing already stands there</CC_GroupMove_Why_Same>
+  <CC_GroupMove_Why_Ground>the ground there can't hold it</CC_GroupMove_Why_Ground>
+  <CC_GroupMove_Why_NoWall>there is no wall there to hang it on</CC_GroupMove_Why_NoWall>
+  <CC_GroupMove_Why_Cannot>it can't be placed there</CC_GroupMove_Why_Cannot>
+  <CC_GroupMove_Why_Crowded>another piece of the group would stand there</CC_GroupMove_Why_Crowded>
+  <CC_GroupMove_Why_Already>they already stand here</CC_GroupMove_Why_Already>
+
+  <!-- While the move goes on: a wall that can't follow what was taken down from it, a thing that can't be hung again. -->
+  <CC_GroupMove_Stays>{0} stays where it is: {1}.</CC_GroupMove_Stays>
+  <CC_GroupMove_Packed>{0} was taken down while {1} was moved and couldn't be hung again; it waits packed to be installed by hand.</CC_GroupMove_Packed>
+</LanguageData>
