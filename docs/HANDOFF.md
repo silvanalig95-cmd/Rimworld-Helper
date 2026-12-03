@@ -23,10 +23,13 @@ part of Rimfolk were built in worktrees and released one by one (the Done entrie
 each says what was not tried in the game). The reviews' notes are `docs/review-*.md`; the content rounds'
 `docs/content-round-*.md`. Look at the top entries of 2 December for anything still under way and check `git worktree
 list`: a worktree left from a session that ended is stale and can be removed once its branch is merged or dropped.
-Open questions for the player from that day: Rimfolk's hail comes about once a century (base chance 0.8; about 4 would
-match the game's flashstorm), and an early spring, a winter without snow and the cold coming early each come in about
-one year in ten (`docs/review-rounds-8-to-10.md`); the "ERR" quest's cause (A RimWorld of Magic's Seers have no basic
-member kind) is noted at 0.354.0.
+Open questions for the player from that day, answered 3 December 2026: the hail (about once a century, base chance 0.8)
+and the early spring, the winter without snow and the cold coming early (each about one year in ten) come more often,
+the player's pick "Both more often" (hail about as often as the game's flashstorm, the three about one year in six);
+the "ERR" quest's cause (A RimWorld of Magic's Seers have no basic member kind) is noted at 0.354.0. The same day, on
+the capital the game puts after every colon: "i want the words after colon to be capital", so nothing is reworded and
+new text keeps a capital after a colon; and the plain mod list check stays an extra the lead runs, not one of
+CLAUDE.md's checks (the player's pick "Keep it as an extra").
 
 The state of 17 November 2026, kept for reference: the newest release was then 0.265.0 (what the gods leave behind).
 
@@ -1080,7 +1083,7 @@ most sense." So, in this order, three builds at a time:
   committed). The review goes in eight groups (council week and people; council and colony; the region window; planning
   and building; the defense window with the hired help; the cards; the dialogs; the HUD, inspect tabs and settings), each
   with a verdict per page first (keep, or improve: what and why) in `docs/ui-review/`, a preview image, and its tests.
-- **To do when the player asks (3 December 2026, from the Studio's chat): pictures by faction, and raiders.** The player:
+- **Under way, (A) only (3 December 2026, the player's pick "Only the list for now (A)"): pictures by faction, and raiders.** The player:
   "what I think would also be cool would perhaps some image generation rounds that have images that are a bit more
   faction specific, better representing of different factions that appear in the game. Here we can also draw on
   Rimfolk's custom faction library as well and include that. As well, also maybe some raider specific images, you know,
@@ -1228,7 +1231,7 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
-- **To do when the player asks (3 December 2026): meals a poor cook made.** The player: "When a meal causes food
+- **Closed (3 December 2026, the player's pick "Leave it as the game does"): meals a poor cook made.** The player: "When a meal causes food
   poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
   kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.
   Instead, they should be disposed of. Can you please implement that? If it's not like a random chance on each meal."
@@ -1236,7 +1239,7 @@ most sense." So, in this order, three builds at a time:
   skill and a dirty kitchen, with its cause), and rolls it when someone eats; most such meals are fine, so per the
   player's own condition nothing is thrown away. Offered as an idea, not built: colonists choosing the safer meal when
   there is a choice, or a setting to keep meals above a chance from being eaten.
-- **To do when the player asks (3 December 2026): a slave talked into staying free.** The player: "when having a
+- **Under way (3 December 2026, the player's pick "Yes, build the talks"): a slave talked into staying free.** The player: "when having a
   slave, I have a bunch of options how to, handle it. And while there is emancipate that would make it free, I feel
   like there should also be some option where I can convince the slave to become just a free pawn in my colony,
   right?" The lead first said emancipation keeps the slave as a free colonist; the player's screenshot of the slave
@@ -1867,7 +1870,7 @@ most sense." So, in this order, three builds at a time:
   bill picks, the blade carried over and taken up, the younger cook's supper bill, the carving's lesson, a fine vein
   near the colony, the water seat at the edge of its 40-cell reach, the elder's hunting party, the three ambitions'
   goals. Tests: Round12LivesTests.
-- **To do when the player asks (2 December 2026, from the first days review): the defaults a newcomer meets.** The
+- **Closed (3 December 2026, the player: "none, i'm not sharing it"): the defaults a newcomer meets.** The
   player wants to share Rimfolk with friends; the review (`docs/review-first-days.md`, "Proposals") lists 15 defaults
   that suit the player's long game but could swamp someone new. Nothing changed; the player picks. In short: (1) the
   gods' own happenings counted from the landing, not "long past"; (2) the game's alert and resource lists kept, or three
