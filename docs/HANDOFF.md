@@ -1089,7 +1089,7 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
-- **Under way (3 December 2026, the player's request): a little more happening, with settings for good and bad
+- **Done (3 December 2026, 0.407.0, the player's request): a little more happening, with settings for good and bad
   events.** The player: "And then maybe another topic, the overall event density of the game. I feel like, of course,
   it's always hard to grasp from a player's perspective because you don't know when is an event going to pop up or not.
   But I feel like we can increase the overall event density a little bit, of course, only a little bit at first, just
@@ -1107,6 +1107,19 @@ most sense." So, in this order, three builds at a time:
   default for "Quests out on the world map" (`awayQuestShare`, was 0.5), a second share with a gravship, and Rimfolk's
   own caravan missions weighed the same way. Told: threats are the attack categories (ThreatBig, ThreatSmall); natural
   disasters are everyday events (bad ones under the new sliders); illnesses keep the game's own disease timer.
+  Built: everyday events 135% by default (the setting is written only when it differs from the default, so a missing
+  key loads the new one and a chosen value stays; a chosen 125% from before can't be told apart); "Good everyday
+  events" and "Bad everyday events" (100%, 0% to 200%, deeper hooks), by the event's letter (Core's Good/Neutral/Bad
+  grouping for those set in code; a mod's with none is neither; Rimfolk's by their own letter), as a weight where a
+  storyteller draws one among several (every pool, Randy's categories, Rimfolk's story parts, its half-share cap and
+  own timer, a way's named happenings), so the count is kept; "Quests out on the world map" 15% (floor 5%; the
+  story-rich preset 10%), a second share "with a gravship" 70% with Odyssey (`GravshipUtility.PlayerHasGravEngine()`
+  or the gravship in flight), and Rimfolk's caravan events drawn at the same share (a `NeedsCaravan` flag: the town
+  journeys and escorts, word to a far town, the ruins' cache, the Banner's contract, the vault's call); under the
+  sliders a usual year as two bars and chips with the game's icons (`docs/pace-settings-preview.png`). Cassandra's
+  usual year: everyday 42.5 (the game 31.5), good 3.4, bad 3.2, threats 11.2, quests out 2.5 of 13.5. The council's
+  questions now 0.52 a day, just over the 0.33 to 0.5 target (about 0.51 already since 0.343.0): to watch. Not tried
+  in the game. Tests: EventPaceTests and the pace tests.
 - **To do when the player asks (3 December 2026): hiring people for services, paid in silver or goods.** The player:
   "So this bounty system, or basically exchanging money or goods for services, could be expanded in many ways, and I
   want to build up and explore that. And I mean, first, for defense, it would be cool if I could, of course, now have a

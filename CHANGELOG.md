@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A little more happening, good and bad
+
+*3 December 2026, version 0.407.0*
+
+- Every storyteller's everyday events now come at 135% of the game's own pace by default, up from 125%; a value you set yourself is kept.
+- Two new settings on How much happens, Good everyday events and Bad everyday events, make good or bad events likelier or rarer each time the storyteller draws one, without changing how many come.
+- Under the pace settings, two bars and a row of counts show what they give in a usual year against the game's own: everyday events, the good and bad among them, threats and quests out on the world map.
+- Quests out on the world map are rarer, 15% by default, and Rimfolk's missions and events that need a caravan follow the same setting; with Odyssey, a gravship brings them back at 70%, a setting of its own.
+
 ## A bounty on enemies on the land
 
 *3 December 2026, version 0.406.0*

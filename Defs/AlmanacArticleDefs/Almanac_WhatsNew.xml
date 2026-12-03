@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.407.0</version>
+        <date>3 December 2026</date>
+        <title>A little more happening, good and bad</title>
+        <points>
+          <li>Every storyteller's everyday events now come at 135% of the game's own pace by default, up from 125%; a value you set yourself is kept.</li>
+          <li>Two new settings on How much happens, Good everyday events and Bad everyday events, make good or bad events likelier or rarer each time the storyteller draws one, without changing how many come.</li>
+          <li>Under the pace settings, two bars and a row of counts show what they give in a usual year against the game's own: everyday events, the good and bad among them, threats and quests out on the world map.</li>
+          <li>Quests out on the world map are rarer, 15% by default, and Rimfolk's missions and events that need a caravan follow the same setting; with Odyssey, a gravship brings them back at 70%, a setting of its own.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.406.0</version>
         <date>3 December 2026</date>
         <title>A bounty on enemies on the land</title>
