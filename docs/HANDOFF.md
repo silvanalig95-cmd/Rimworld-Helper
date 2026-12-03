@@ -1144,8 +1144,8 @@ most sense." So, in this order, three builds at a time:
   or extend the contract. I'm thinking of potentially even having like a permanent watch or guard paid if I can afford
   it, as I'm not the biggest fan of combat and I can outsource it a bit." So guards on contract may be open-ended:
   renewed while paid, ended when the pay stops or either side ends it.
-- **Under way (3 December 2026, the player's request): someone comes for an enemy that has stayed on the land a long
-  time.** The player: "So on these drones that are now on my map for a long time, are there any mechanics that can
+- **Done (3 December 2026, 0.406.0, the player's request): someone comes for an enemy that has stayed on the land a long
+  time, and a bounty the player posts.** The player: "So on these drones that are now on my map for a long time, are there any mechanics that can
   trigger, I don't know, other factions or characters or whatever to come in and just kill them, you know, because
   they hate them or because they want to help me? Not that I want this necessarily to be a free clearing of every enemy
   whenever I have issues, but especially if they are like in the map for a long time, that eventually something like
@@ -1154,7 +1154,27 @@ most sense." So, in this order, three builds at a time:
   which the shut-in drones no longer are since 0.399.0); nothing for an enemy that lingers.
   The player, next: "Yeah, I mean, if I could, for example, put up a bounty for enemies on my map, that would be cool,
   right? Then I can call it in when I don't want to do it myself, right? Without just having someone necessarily do it
-  for free."
+  for free." Built (`Source/ColonyCouncil/Services/`, `docs/bounties.md`): a general frame for hired work, its own small
+  book (`ServiceBook`; not the dealings' book, which is one letter to one town's council: its kind is switched on in 85
+  places and has no room for enemies, several offers or a band) reusing the dealings' contract stages and goods words,
+  `PlayCarry.Promised`, couriers, the pacts' call and fire, and the war band (which takes an optional saved contract):
+  a request, offers, a contract, a kind of work; pay in silver, goods or the spoils, up front, on completion or per
+  day. The bounty: "Post a bounty" on a selected enemy, dangerous beast (manhunter, insect, predator of 60 combat power
+  or more) or mech building, and the Defenses page's new "Enemies on the land" list (days stayed, walled in); on whom
+  (one, the group, all), who hears it (each people's reason and likelihood), the price (the enemies' strength and the
+  fighters' road pay, 150 silver at least, half again for more answers, goods or spoils allowed), the word by the comms
+  console or a signal fire of 20 wood, worded by age; offers over hours, nearest first; nobody in three days frees the
+  silver; one bounty a home; the band walks in from the edge, opens factionless doors, never controlled, never joins;
+  paid in full by courier when the enemies are dead or gone, 15% a fallen fighter (half at most) if they give up,
+  nothing if no way in; a broken contract is remembered. The unasked offer (`Rimfolk_Events_BountyOffer`): a group on
+  the land ten days or more, 8% a day, never in a fight, with a letter waiting or a bounty open, once a group a 30
+  days and a colony a 12; salvagers for machines, hunters for beasts, an old enemy's war party, mercenaries or an ally;
+  a price or the spoils; "Send them away" by default. Balance knobs in one block at the top of
+  `Services/ServiceMath.cs` (timings in `BountyMath.cs`). Sched rare offset 155. For the player's drones: 75 points of
+  strength, three fighters for about 200 silver; salvagers likeliest unasked. To watch: the button on a drone and a mech
+  building, the walled-in line, the fighters through the doors, the courier's pay, the spoils carried off, the predator
+  button on every big predator (may be noisy). Guards for a season already existed as a dealing (a guard camp by a
+  letter to a town's council). Not tried in the game. Tests: BountyTests.
 - **Done (3 December 2026, 0.405.0, the player's request): the world events page, clearer and better to look at.** The
   player, after the weather tab: "If you can also review and improve the world events page for just visual
   enhancement, clarity, that would be great." Built (`UI/Region/WorldEventCards.cs` draws, `World/WorldSituationsPanel.cs`

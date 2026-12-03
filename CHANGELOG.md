@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A bounty on enemies on the land
+
+*3 December 2026, version 0.406.0*
+
+- You can put a bounty on enemies on your land: select an enemy, a dangerous beast or a mech cluster's building and use "Post a bounty", or use the new "Enemies on the land" list on the Defenses page.
+- The word goes out by your comms console or a signal fire by the gate, and peoples nearby answer with offers over the following hours; you choose one and pay in silver, goods or the spoils.
+- Their fighters come onto the map and go after the enemies on their own; they are paid when the enemies are dead or gone, get a part for their fallen if they give up, and get nothing if they find no way in.
+- Enemies that stay on your land ten days or more may now and then bring salvagers, hunters or an old enemy of theirs to your gate with an offer, never for free.
+- Prices follow the danger and the fighters' pay, and whether anyone answers depends on who lives nearby, how they stand with you, the season and the road.
+
 ## World events at a glance
 
 *3 December 2026, version 0.405.0*
