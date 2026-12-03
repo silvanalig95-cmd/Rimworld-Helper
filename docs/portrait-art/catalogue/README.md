@@ -13,7 +13,7 @@ prompt by hand and no two pictures ever get the same name.
 **Since 24 November 2026 the lists, the styles and the planners are kept in Rimfolk Studio** (taken over at commit
 e10103f; `docs/portrait-art/STUDIO-HANDOVER.md`, section 0). This folder, the catalogue, stays here with its tools
 (`Tools/PortraitArt/catalogue_check.py`, `catalogue_words.py`, `save_census.py`, `creature_census.py`,
-`looks_to_defs.py`); the Studio plans from a copy of it. A new column is fine; a renamed or removed one needs a line to
+`faction_census.py`, `looks_to_defs.py`); the Studio plans from a copy of it. A new column is fine; a renamed or removed one needs a line to
 the Studio first, and every change to the catalogue gives the player a line for the Studio's chat naming the commit and
 what changed. What the sections below say about the lists and the planners is how they were made here until then.
 
@@ -25,6 +25,8 @@ what changed. What the sections below say about the lists and the planners is ho
 | `looks.csv` | Everything else a waist-up picture can show, 146 looks: faces and bearing from traits (a drinker, a pyromaniac, a psychopath, a beauty, a brawler ...), A RimWorld of Magic's classes (a fire mage with a flame in hand, an ice mage, a necromancer ...), psycasters, implants and conditions (a bionic arm, a clouded eye, a blindfold ...), genes that show (antennae, a third eye, mandibles ...), and 23 special looks that only their own pictures fit (conjoined twins, wings, extra limbs, ghouls, the undead, warcaskets). Each says what the game finds it by (traits, genes, conditions or a body) and how common it is in your save. |
 | `marks.csv` | The marks of the body the game reads by itself: a lost eye, an eye patch, a bionic eye, a missing ear, a scar or a burn on the head. Two more are proposed (a missing arm, a face tattoo) and wait for the game to read them. |
 | `roles.csv` | The 18 roles a person can have (scholar, doctor, soldier, warrior, hunter, scout, builder, miner, crafter, smith, farmer, herder, cook, artist, trader, leader, priest, labourer), how common each is in your save, and what shows it in each of the four ages of dress (a medieval scholar's book, an industrial one's lab coat, a spacer one's data slate). The game reads a person's role from their adult backstory, else their best skill with a passion; children have none. |
+| `creatures.csv` | Every animal, insect, mechanoid, entity and other creature of your enabled mods, with a look for the prompt (below, "The creature catalogue and lists"). |
+| `factions.csv` | Every humanlike faction of your enabled mods, Rimfolk's peoples among them (3 December 2026): what its people wear and carry, its colours, how hostile and how common it is, and a prompt's wording for how its people look (below, "The faction catalogue"). |
 | `COVERAGE.md` | No longer here: the planner's report of what the library and the lists hold against the catalogue is written in Rimfolk Studio. |
 
 ## How a picture finds its person
@@ -186,6 +188,57 @@ taken out, every other row kept as it was; the catalogue keeps them. `creatures-
 up, where they look different) and a baby more, each in a pose (`VARIETY_STANCE`, `VARIETY_BABY`) and a condition its
 pictures don't have yet, named on from the last. `creatures-05` to `08`: the round with `--variety 2`, 542 rows.
 
+## The faction catalogue
+
+`factions.csv` (the player, 3 December 2026: "what I think would also be cool would perhaps some image generation
+rounds that have images that are a bit more faction specific, better representing of different factions that appear in
+the game. Here we can also draw on Rimfolk's custom faction library as well and include that"; they chose the list
+first, "Only the list for now (A)"): every humanlike faction of the player's enabled mods (`docs/player-mods/factions.tsv`,
+the active rows), Rimfolk's own peoples among them, one row each. 91 in all: the game and its DLCs 24, other mods 40,
+Rimfolk 27 (its 23 peoples and the 4 hand-over peoples a colony can become). Left out (34, `LEFT_OUT` in the census with
+the reason): the player's own factions (25, one for each kind of start, the Maal Gravcamp convoys and the elves' player
+factions among them) and the factions that aren't people (the insects 2, the mechanoids, Anomaly's entities, and 5
+of monsters, summoned beings and Pokemon). Nothing reads it yet: a faction word in the records and the lists, and
+pictures of raiders, wait for the player.
+
+The columns:
+- `faction`: the FactionDef's name; `label` and `mod` as `factions.tsv` has them.
+- `family`: factions whose people dress alike share a word (`tribe`, `outlander`, `pirate`, `ancients`, `wanderers`,
+  `darkelves`, `highelves`, `woodelves`, `kingdom`, `clan`, `republic`, `settlers`, `rimsenalspacer`, `traders guild`;
+  49 rows), so one set of pictures can serve them all; empty where a faction looks like no other.
+- `age`: its own age of dress, `tribal`, `medieval`, `industrial` or `spacer` (its tech level, as
+  `catalogue_words.ERA_BY_TECH` reads it). `ages`: for a people whose age can change in play (Rimfolk's peoples, and the
+  dark elves through Rimfolk's foreign profile), every age it can reach, as the game works it out
+  (`PeopleAgesMath.Reachable`), `;` between; empty for the rest.
+- `hostile`: `permanent enemy`, `usually hostile` (a natural enemy at the start) or `friendly at start`.
+- `kinds`: its humanlike pawn kinds (`pawnkinds.tsv`), the commonest first by its pawn groups, a fighting group counting
+  twice (raids are how most of a faction's people are seen); animals and mechanoids in its groups are named in `notes`.
+- `wear`: what its people most often wear where a waist-up picture shows it (the body and the head), up to five, the
+  outer layer first; `carry`: their commonest weapons, up to three. Both from the kinds' apparel and weapon tags and
+  their required pieces, matched to `apparel.tsv` and `weapons.tsv` by how often the game picks each; the pieces of one
+  sort are taken together (every rifle a rifle) unless one piece is half of them or more; children's kinds and clothes
+  are left out.
+- `colours`: its colours as the game gives them, `#rrggbb=word` (a plain colour word), `;` between.
+- `prompt`: how one of its people looks, in plain words for a prompt: who they are, what they wear and what they carry.
+  The census writes a first wording; the misleading ones are written by hand (the Empire, the Horax cult, beggars,
+  pilgrims, refugees, the junkers in their warcaskets, wild people, the ape republic, the dark coven), and Rimfolk's 23
+  peoples from each people's "How alike they look" in `Defs/PeopleDefs` (their signature pieces are dyed in the
+  people's colour in play, so `wear`, from the tags, doesn't show them).
+- `howCommon`: `in every world`; `in a new world by default` (with `more can arise in play` for Rimfolk's peoples);
+  `only when chosen at world creation`; `never at world creation: made in play` (the hand-over peoples); `in every world,
+  hidden: met only through events` or `only through events` (hidden factions, no towns on the map).
+- `notes`: the xenotype most of its people have and its share, the kinds in its groups that aren't people, Rimfolk's
+  lending and the arms and kit of its peoples' other ages, and anything else a picture should know.
+
+`faction_census.py [--collection <the collected mod defs>]` keeps it (run with `python3 -I`; the collection is other
+modders' data): the enabled factions written again from `docs/player-mods` and Rimfolk's Defs, new ones added, gone ones
+left out and named. The tables have no pawn groups, so the game's and the other mods' factions' kinds, colours, enmity,
+numbers and their kinds' required pieces and xenotypes come from the player's collected defs (`Tools/Collect-ModDefs.ps1`,
+as `Tools/mod_pool.py` reads them): run it with the collection whenever `docs/player-mods` is built again from a new
+one; without it those columns are kept as they are. `family`, `prompt` and `notes` are written only where empty and then
+kept, so they can be changed by hand. Rimfolk's medieval hand-over people takes the pawn groups of the dark elves while
+their mod is on (`HandOverPeoples.Lend`), so its row shows dark elves; that looks unintended and is said in its notes.
+
 ## Names
 
 A row's name says what it shows: `p_<kind>_<m or f>_<age>_<role, look, plain or char>_<skin>_<hair>_<number>`, for
@@ -211,6 +264,8 @@ as they were):
 - `catalogue_check.py`: every name in the catalogue against the active rows of `docs/player-mods` ("OK").
 - `test_portrait_catalogue.py`: the catalogue's and the look defs' tests ("OK").
 - `creature_census.py`: the creature catalogue (above); `test_creatures.py` its tests.
+- `faction_census.py [--collection <the collected mod defs>]`: the faction catalogue (above); `test_factions.py` its
+  tests.
 
 ## Adding a new mod's kinds
 

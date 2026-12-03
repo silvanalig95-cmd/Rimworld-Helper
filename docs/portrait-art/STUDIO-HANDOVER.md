@@ -13,8 +13,9 @@ doesn't work anymore". The two projects and who owns what:
 - **This repository** (silvanalig95-cmd/rimworld-helper, default branch `claude/charming-pasteur-9qbjle`) owns the game
   mod and everything the game reads or writes: the file formats (section 4) and the portrait code the Studio copies; and
   the catalogue of everything a picture can show (`docs/portrait-art/catalogue`: `kinds.csv`, `looks.csv`, `marks.csv`,
-  `roles.csv`, `creatures.csv`, its `README.md`), with its tools (`Tools/PortraitArt/catalogue_check.py`,
-  `catalogue_words.py`, `creature_census.py`, `save_census.py`, `looks_to_defs.py`, their tests) and `docs/player-mods`.
+  `roles.csv`, `creatures.csv`, `factions.csv`, its `README.md`), with its tools (`Tools/PortraitArt/catalogue_check.py`,
+  `catalogue_words.py`, `creature_census.py`, `faction_census.py`, `save_census.py`, `looks_to_defs.py`, their tests)
+  and `docs/player-mods`. The Studio plans from a copy of the catalogue, `factions.csv` with it.
   A format or a catalogue column changes here first. `catalogue_words.py` (the catalogue's words for the pictures, which
   the kept tools here and the Studio's planners both read) stays here, and the Studio keeps a copy (the player, 25
   November 2026: "keep it here and with a copy in the studio ... as long as all data that's required by both is always
@@ -54,6 +55,14 @@ doesn't work anymore". The two projects and who owns what:
   A request with parts on both sides: each chat does its own part and hands the rest over as a prompt.
 
 ### Changes since the handover (newest first)
+
+- **Catalogue (3 December 2026): `factions.csv`, the faction catalogue.** New file in `docs/portrait-art/catalogue`,
+  kept here by `Tools/PortraitArt/faction_census.py` (tests `test_factions.py`): every humanlike faction of the player's
+  enabled mods, Rimfolk's peoples among them, 91 rows (the game 24, other mods 40, Rimfolk 27), with the columns
+  `faction,family,label,mod,age,ages,hostile,kinds,wear,carry,colours,prompt,howCommon,notes` (section 4). The player
+  asked for faction pictures and chose the list first ("Only the list for now (A)"): nothing in the records, the lists
+  or the game reads it yet, no record field or list column is added, and a `raider` look is not in `looks.csv`; a
+  faction word in the lists (B) and raiders' pictures (C) wait for the player. No other catalogue file changed.
 
 - **Rimfolk, the review of the portraits in the game (2 December 2026, `docs/review-portraits-game.md`).** No file
   format changed: records.xml, missing.csv, people.csv, variants-wanted.csv, deleted.csv, corrections.csv, training.csv
@@ -272,6 +281,20 @@ key, `god:<Key>:<age>` ... `godbeast:<Key>`):
 Rimfolk Studio since 24 November 2026 (its `plan_batches.py` for people, `plan_creatures.py` for creatures,
 `plan_gods.py` for the gods), from its copy of `docs/portrait-art/catalogue/` (`creatures.csv` kept here by
 `creature_census.py`); a list must be kept as long as pictures made from it exist.
+
+**The faction catalogue** `docs/portrait-art/catalogue/factions.csv` (since 3 December 2026; kept here by
+`faction_census.py`, read by nothing yet; like the catalogue's other files UTF-8 without a byte-order mark, LF,
+comma-separated, quoted where needed, lists inside a cell `;`-separated):
+`faction,family,label,mod,age,ages,hostile,kinds,wear,carry,colours,prompt,howCommon,notes`, one row for each humanlike
+faction of the player's enabled mods that isn't the player's own. `faction` the FactionDef's name (the key); `family` a word shared by factions whose people dress
+alike, or empty; `age` `tribal medieval industrial spacer` (its own); `ages` the ages a people can reach in play, or
+empty; `hostile` `permanent enemy`, `usually hostile` or `friendly at start`; `kinds` its humanlike PawnKindDef names,
+the commonest first; `wear` up to five apparel labels or plain words (`armor`, `shirt`), the outer layer first, body and
+head only; `carry` up to three weapon labels or plain words (`rifle`); `colours` `#rrggbb=word`; `prompt` a plain wording of how
+one of its people looks, starting "a" or "an"; `howCommon` one of `in every world`, `in a new world by default` (with
+`; more can arise in play`), `only when chosen at world creation`, `never at world creation: made in play`, `in every
+world, hidden: met only through events`, `only through events`; `notes` free text. `family`, `prompt` and `notes` are
+kept by hand once written; the rest is written again by the census.
 
 **Styles** `batches\style-*.json`: `label, style, frame, style_end, negative, width, height, count, guidance, steps,
 sampler_name, scheduler, loras[{name, strength}]`, optional `cut` (false for backdrops) and `for` (`creatures` for the
