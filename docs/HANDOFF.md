@@ -1105,6 +1105,14 @@ most sense." So, in this order, three builds at a time:
   siege or hostile group on the colony's map, or a member of an always-hostile faction), ranked first for them the same
   way; on joining (colonist or slave) the face is kept, `people.csv` notes "was a raider, joined", and a picture the Studio
   makes from the one they hold (same `character`, no `raider`) becomes theirs by itself.
+  The player corrected (C) the same day: "images should always be selected on best fit but never necessarily reseverd
+  for only specific type of people. each individual should have the most fitting image, and if it's a raider it should
+  prefer a raider image (assuming all the other characteristics fit), but the raider image can also be used for another
+  character if it fits their looks and characteristics". So the faction and raider words are preferences, never
+  restrictions (unlike the ordinary looks, which a picture may show only for someone who has them): a picture with the
+  person's faction or `raider` counts a little nearer (about 1.5, deciding among pictures that fit about equally well,
+  never over a different hair colour, skin or age), a picture with a word the person lacks a little further (about 0.75),
+  and any picture may go to anyone it fits best.
 - **To do when the player asks (3 December 2026): meals a poor cook made.** The player: "When a meal causes food
   poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
   kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.
