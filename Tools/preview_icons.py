@@ -141,7 +141,6 @@ NAMES = {
     "horseshoes pin": ["Horseshoes pin.png"],
     "simple research bench": ["Research bench simple south.png"],
     "cooler": ["Cooler south.png"],
-    "harvest": ["HarvestPlants.png"],
     "growing zone": ["ZoneCreate Growing.png"],
     "form caravan": ["Form Caravan.png"],
     # The dialogs' review (docs/ui-review/dialogs.md): the growing zone's designator for a colony's fields, an animal, and
