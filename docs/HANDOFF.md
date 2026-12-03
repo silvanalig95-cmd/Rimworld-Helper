@@ -1089,11 +1089,27 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
-- **Under way (3 December 2026, the player's request): the weather page in the region window, drawn rather than told.**
+- **Done (3 December 2026, 0.404.0, the player's request): the weather page in the region window, drawn rather than told.**
   The player, after 0.401.0: "All right, weather menu looks good so far. Now, I think this would fit better as a tab
   under the region menu rather than under the council. And really think how to best visually represent all the
   information in the weather, because that is really kind of where you can shine a lot. Having great visual
-  representation of all the stats and effects and temperatures, etc., etc."
+  representation of all the stats and effects and temperatures, etc., etc." Built: Weather is the region window's
+  seventh view, after Map (`PagesMath.MaxRegionViews` and `WindowLayoutMath.MostViews` 7; the Colony view back to
+  three modes; the address, key, card, search and "?" lead there; a narrow tab row drops icons before names,
+  `SkinMath.WordsOnly`). Drawn (`UI/WeatherPage.cs`, `UI/WeatherCharts.cs`, `Weather/WeatherChartMath.cs`): now (glyph,
+  temperature, the gap to the hour's usual, meters for today's low and high over a usual day's range, daylight, wind,
+  snow; chips for what the weather means, by the game's own measures: crops, frost, colonists too cold or hot outdoors
+  as dressed, the weather's mood, walking and shooting, fires, solar and wind power, the four game conditions and the
+  disasters; the weather reader's words), the last month (low-to-high bars coloured by temperature over the usual and
+  a usual day's range, danger zones, storm, rain and snow hours stacked with fog hatched, spells, a glyph a day), the
+  year (a heatmap of recorded years by 60 days, by temperature or by what fell, growing days and today marked; the
+  land's usual year as a line with the years' points), seasons as cards with diverging bars, record tiles, disasters on
+  their day, the climate as small bars; a diverging temperature scale (grey at 15 °C) and weather colours checked for
+  colour-blind viewers, all in UiKit's tokens; 26 new glyphs (`Tools/make_icons.py`); a home picker. Newly kept:
+  `yearDays`, a short line a year for 10 years with each day's low, high and weather and each disaster's day
+  (modelled in `Tools/save_estimate.py`; older saves fill the year from their kept month). Preview:
+  `docs/weather-tab-preview.png` by `Tools/weather_tab_preview.py` (a design preview, not the game's rendering). Not
+  tried in the game. Tests: WeatherPageTests, PagesTests.
 - **Done (3 December 2026, 0.402.0, the player's report): what others are doing, with RimHUD.** The player, with two
   screenshots: Rimfolk's RimHUD line ("Doing ... Begging for goods: wandering.") sat in the value column, not bold,
   beside RimHUD's own Equipped, unlike RimHUD's "Activity: <bold>" line: "If this could just be identical as the

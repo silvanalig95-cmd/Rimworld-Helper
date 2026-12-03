@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The weather, drawn
+
+*3 December 2026, version 0.404.0*
+
+- The weather page is now a tab of the region window, right after the map; its key, the Overview's weather card and the search lead there.
+- The weather now is drawn: the temperature against the usual, today's low and high, the day's light, the wind and the snow, with small chips for what the weather means for crops, people, fires and power.
+- The last month is a chart of each day's low to high over the usual, with the rain, snow, storm and fog under it, and every recorded year shows day by day in colour over the land's usual year.
+- The seasons are cards against the usual and the year before, the records are tiles, the disasters sit on the day they came, and the climate over the years is small bars; hover any mark for its numbers.
+
 ## A slave freed into the colony stays
 
 *3 December 2026, version 0.403.0*

@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.404.0</version>
+        <date>3 December 2026</date>
+        <title>The weather, drawn</title>
+        <points>
+          <li>The weather page is now a tab of the region window, right after the map; its key, the Overview's weather card and the search lead there.</li>
+          <li>The weather now is drawn: the temperature against the usual, today's low and high, the day's light, the wind and the snow, with small chips for what the weather means for crops, people, fires and power.</li>
+          <li>The last month is a chart of each day's low to high over the usual, with the rain, snow, storm and fog under it, and every recorded year shows day by day in colour over the land's usual year.</li>
+          <li>The seasons are cards against the usual and the year before, the records are tiles, the disasters sit on the day they came, and the climate over the years is small bars; hover any mark for its numbers.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.403.0</version>
         <date>3 December 2026</date>
         <title>A slave freed into the colony stays</title>
