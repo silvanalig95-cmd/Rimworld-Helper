@@ -1231,7 +1231,7 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
-- **To do when the player asks (3 December 2026): move a group of things together.** The player, with a screenshot of a
+- **Under way (3 December 2026, the player's go "Build it now"): move a group of things together.** The player, with a screenshot of a
   dining table, its eight chairs and two flower pots: "It would be really awesome if I had ways to easier move certain
   items on the map. For example, here, if I could either drag and, hold and drag, select the table and all the chairs
   at once, or, select them each individually with Shift, and then, could kind of maybe with a hotkey press, click and
@@ -1251,6 +1251,9 @@ most sense." So, in this order, three builds at a time:
   Mods checked: Home Mover (Workshop 2569949146, 1.3 to 1.6, needs MinifyEverything) did this with a box and a ghost, but
   its Workshop page says it has been removed from the community and is marked incompatible; Blueprints Forked (1.4 to
   1.6) copies a layout to build anew, it doesn't move what stands.
+  The player's picks: turning with Q and E and the mouse wheel too (the wheel turns instead of zooming only while a group
+  is held); a click moves what fits and leaves the rest where it stands; what stands on or against a selected piece
+  (pots on a table, a lamp on a wall) comes along even if not selected.
 - **Done (3 December 2026, 0.415.0, the player's pick "Both more often"): hail and the turns of the seasons more often.**
   Asked: "Rimfolk's hail comes about once a century; about 5 times as often would match the game's flashstorm. An early
   spring, a winter without snow and an early cold each come about one year in ten. Change them?"; picked "Hail as common
