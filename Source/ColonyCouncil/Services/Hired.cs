@@ -220,7 +220,10 @@ namespace ColonyCouncil
                 try
                 {
                     if (c.kind == HiredWork.Escort) Escorts.Look(c, now, hour);
-                    else if (hour) Guards.Hour(c, now);
+                    else if (!hour) continue;
+                    else if (c.kind == HiredWork.Haulers) Haulers.Hour(c, now);
+                    else if (HandsMath.Stays(c.kind)) Hands.Hour(c, now);
+                    else Guards.Hour(c, now);
                 }
                 catch (Exception e)
                 {
@@ -271,7 +274,9 @@ namespace ColonyCouncil
         /// <summary>What a live contract of guards or escorts holds of the stores until paid: the wages earned and not yet settled.</summary>
         public static int Owing(ServiceContract c, int now)
         {
-            if (c == null || !c.Live || c.stage != DealStage.Running) return 0;
+            if (c == null || !c.Live) return 0;
+            if (HandsMath.IsHands(c.kind)) return Hands.Owing(c, now);
+            if (c.stage != DealStage.Running) return 0;
             if (c.kind == HiredWork.Escort) return c.away < 0 ? 0 : HiredMath.EscortOwed(HireEnd.Kept, c.fighters, 0, Payment(c), HiredMath.DaysOwed(c.away, now), c.pay != ServicePay.Goods);
             if (c.when == ServicePayWhen.PerDay) return Payment(c) * HiredMath.DaysOwed(c.settled, now);
             return 0;

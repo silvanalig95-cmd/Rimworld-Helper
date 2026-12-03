@@ -1,7 +1,8 @@
-# Hired work: a bounty, guards on contract, escorts, and the request board (3 December 2026)
+# Hired work: a bounty, guards on contract, escorts, work and skills, and the request board (3 December 2026)
 
 This was `docs/bounties.md` (the bounty, 0.406.0); the guards, escorts and the board followed the same day (the sections
-after "The frame"). `docs/bounties.md` is a pointer here.
+after "The frame"), then work and skills (a building crew, harvest hands, carriers to a town, a travelling doctor, a master
+who teaches, a tamer; the section "Work and skills"). `docs/bounties.md` is a pointer here.
 
 ## The bounty
 
@@ -106,7 +107,8 @@ pointer to the board (`Dealings.WhyNot`, "CC_Hire_Deal_OnBoard"), so there is on
 hired by letter before goes on as it was. The Ashen Banner's squad still comes to the gate on its own now and then, as an
 event (someone come unasked, like the bounty's unasked offer).
 
-**How later services slot in** (built: guards on contract and escorts, below; the rest wait):
+**How later services slot in** (built: guards on contract and escorts, below; work crews, healers and teachers in "Work and
+skills"; scouts and goods on order wait):
 - **Work crews**: harvest hands, builders, haulers for a job (the camps' harvest hands, a dealing's crew today), paid on
   completion by the work done.
 - **Healers and teachers**: a visitor who stays some days to tend the sick or teach a skill, paid per day or per lesson.
@@ -215,6 +217,168 @@ changed.
   fallen (the bounty's 15 in 100 a fallen fighter, half at most). No caravan set out: the fee for coming. Turned on: nothing.
 - The escorts' wage a day away is a guard's times 1.2: three medieval escorts 54 silver a day; five days away, 390 with the
   fee.
+
+## Work and skills
+
+The player, 3 December 2026: "hiring people to do certain things, NPCs, could be expanded in many different ways ... and
+then also apply to perhaps other services that I could use, not only necessarily defense", and the go for all of them
+("start with the priorities I mentioned, but then go ahead with all the rest as well after"), with the same balance rules as
+the guards. Built on the same frame (`Services/`): six new kinds of `HiredWork` at the end (Builders, Harvest, Haulers,
+Doctor, Teacher, Tamer), each asked for from a tile on the board through one request window (`Dialog_HireHands`,
+`HandsWindow.cs`), answered by the frame's offers, taken as a contract, and played out by `Hands.cs` (the shared flow: who
+answers, offers, terms, coming, the hour, pay, the end), `HandsWork.cs` (the work on the map), `HandsJobs.cs` (the job
+drivers), `HandsCamp.cs` (their group in the colony, their camp's worker, the blueprint's button), `Haulers.cs` (carriers),
+`HandsBoard.cs` and `HandsUi.cs` (the board's cards and the looks), `HandsMath.cs` (the pure rules).
+
+What the work kinds share with the guards: a people at peace answers, their ally likeliest, then a people whose ways fit the
+work (`HandsMath.Fits`: Rimfolk's callings, and the player's mods' peoples by faction defName from the active rows of
+`docs/player-mods/factions.tsv`), then a neighbour by goodwill; each kind finds the right people less often than a bounty
+(`BuildFind` 0.85 to `TeacherFind` 0.6). An offer names who they send and how skilled (a people whose ways fit sends one
+`CallingSkill` 2 levels better), asks by their age and that skill, an ally a little less, a mere neighbour more, a quarter of
+the time half again, and may take goods instead. Those who stay live in their own camp (`Rimfolk_Camp_HandsOnContract`, a
+quarter dearer, feeding themselves) or in the colony's beds and meals (`LordJob_HiredHands`, duty `Rimfolk_HiredHandPost`,
+each choosing in the think tree, `JobGiver_HiredGuard`), the same bed button ("For hired help"); their spirits, missed pay
+(a day unpaid and they go), "Send a doctor" for one badly hurt, the colony's acts on the board, and joining only rarely by a
+circumstance worth a story, after `HandsJoinAfterDays` 10 (most work takes less than the guards' 30 days). They are never the
+colony's to command, keep out of a fight on the land (no work while it goes on; the game's own fight only against what comes
+within 8 cells of them), and work from six in the morning to nine at night (a doctor tends the urgent at any hour).
+
+### How hired hands work on the map, and why this way
+
+The game lets anyone with a job driver do work on any thing; what decides whose it is are the jobs' own small rules. Each
+kind is the game's own work done by someone not of the colony, through Rimfolk's own jobs where the game's would hand the
+result to the worker's people or check the colony's settings a stranger can't meet:
+- **Builders.** The game turns a blueprint into a frame when the first material arrives (`Blueprint.TryReplaceWithSolidThing`),
+  giving the frame its worker's faction: a building raised by a hired mason would be their people's, not the colony's. So the
+  crew lays out a blueprint as the colony's own frame itself (`HandsWork.MakeFrame`: the game's own `MakeSolidThing` by
+  reflection for its stuff and style, `SetFactionDirect(Faction.OfPlayer)`), only once something can be brought for it (an
+  empty frame waiting on nothing helps nobody). Materials come only from the colony's storage, never forbidden, by the game's
+  own `HaulToContainer`; a frame with all it needs is finished by `JobDriver_HiredBuild` (the camps' own builders' driver,
+  `JobDriver_CampBuild`, for a frame of the colony's: the builder's construction speed, the stuff's pace, the frame's effect,
+  the skill learnt, `Frame.CompleteConstruction` with its quality), the frame reserved so the colony's builders leave it to
+  them meanwhile; the work put in is counted for their pay. A wild plant or a loose item in the way is cleared by the game's
+  own jobs; nothing else of the colony's is touched (that piece waits). The logs of trees they fell are left free to the
+  colony each hour (the game drops a stranger's cuttings forbidden). The set: every blueprint of the colony's (those laid later
+  too), those inside one of the map's areas (the game's own area tool), or those marked with the blueprint's button ("For the
+  hired builders", kept by the cell so the mark holds as the frame rises; `ServiceBook.buildMarks`, let go once built). They
+  go home when nothing is left in the set, or after `IdleDays` 2 with nothing they can do (no materials).
+- **Harvest hands.** The colony's ripe crops in its growing zones (`CampLand.Crops`, not marked for cutting) reaped as the game
+  reaps one (`JobDriver_HiredReap`: the plant's harvest work at their pace, the game's effect, `Plant.PlantCollected`, the
+  yield by their harvest yield), the yield set down free to the colony and carried to its stores by the game's
+  `HaulToCellStorageJob`. Paid by the day, or (where their people take it, always for farmers) keeping a tenth of what they
+  reap (`HarvestShare`), in their packs as they go.
+- **Carriers to a town.** Sell a load of the colony's goods in a town of a people at peace (at the town's price, `TownBuys`
+  0.65 of the worth by its fortune, less their cut, `HaulCut` 15 in 100), give it to the town's people (a gift: goodwill by its
+  worth, 1 a 40 silver, 15 at most), or take the colony's silver to buy goods from the town's market (`TownSells` 1.4) and
+  bring them back. No caravan of the colony's goes, and no band stays: their carriers come to the gate through the couriers'
+  frame (`Couriers.Collect`: they walk in, take the load or the silver from the stores and go; with "goods come and go" off it
+  leaves the stores at once), are away the road's days there and back and a day in the town (`HaulTilesPerDay` 12), and
+  their courier brings the sale's silver (`Couriers.PaySilver`) or the goods (`Couriers.Deliver`) to the gate. The road is
+  theirs: now and then (`RoadLossChance` 0.06, more on a long road and in winter) a third of the load is lost and the colony
+  is told. How many carriers by the load's weight (`CarryEachKg` 60, twice with their people's pack animals, five at most).
+- **A travelling doctor.** Whoever of the colony's own (its people, slaves, prisoners and animals) the game says should be
+  tended now (`HealthAIUtility.ShouldBeTendedNowByPlayer`, the urgent first), tended by the game's own `TendUtility.DoTend`
+  (`JobDriver_HiredTend`: the patient keeps still, the game's time to tend), with their own medicine while it lasts (charged at
+  its worth and a third a dose, `OwnMedicineMarkup`) or the colony's, fetched from its shelf as its setting for the patient
+  allows (`HealthAIUtility.FindBestMedicine`). Operations: a bill the colony set on a patient lying in bed
+  (`JobDriver_HiredSurgery`): the ingredients fetched from the stores into their pack, the bill's work begun
+  (`Notify_BillWorkStarted`, the patient put under where the operation asks it), the recipe's work at their speed, the
+  ingredients used up (`RecipeWorker.ConsumeIngredient`) and the bill completed (`Bill_Medical.Notify_IterationCompleted`), its
+  success or failure the game's own. What they fetched and didn't use goes back down.
+- **A master who teaches.** A lesson needs the master's level known and each student's learning counted for the board, so it
+  is Rimfolk's own lesson rather than an answer's play-out (`DilemmaEffect_Lesson`, which teaches by a rate per hour and keeps
+  no count): once a day at ten, the master goes to a free spot by the colony's middle (`JobDriver_HiredTeach`) and each student
+  named who can come (`PlayOuts.CanJoin`, not pressed by hunger or tiredness, not in their sleeping hours) sits with them
+  (`JobDriver_HiredLesson`, taken from what they were doing, as the colony asked) for `LessonHours` 2.5, learning by the game's
+  own `SkillRecord.Learn` (passion and the day's limit apply): `LessonXpPerHour` 140 when far below the master, falling to
+  nothing within `LessonGapLeast` 2 levels. A student of 4 with a master of 16 learns about 350 a day, a level in about two
+  weeks: no shortcut. The master asked for stands `LessonGapFull` 8 levels above the best student, 12 at least.
+- **A tamer.** The wild animals named (three at most): one session at a time (`JobDriver_HiredTame`: the animal kept still, a
+  plain word to it, never the game's taming talk, whose own roll would tame it for the tamer's people), then one try at the
+  game's own odds (the tamer's `TameAnimalChance` by the game's own wildness curve), never sooner than the game's own wait
+  between tries (`TrainableUtility.TrainedTooRecently`), `TameTries` 5 each; tamed, the animal is the colony's
+  (`a.SetFaction(colony)`, the only faction change in hired work). A failed try may turn the animal on the tamer at the game's
+  own chance for that beast (`manhunterOnTameFailChance`): it attacks the tamer only (a job of its own, not the manhunter
+  state that would go for the colony too); that risk is theirs. The colony's animals with training wanted: a session, the
+  game's own odds (`TrainAnimalChance`), one step of training, the animal keeping its master (`R8CCamps.TrainKeepingMaster`).
+  They stay until the animals are done or `TamerMostDays` 6.
+
+### Asking
+
+The board's second group of tiles, "Work and skills", each by the game's own icon (a wall, the harvest designator, the
+form-caravan command, medicine, a textbook, the tame designator) with its price from (the cheapest people at peace) and its
+act, greyed with why not (no blueprints laid out, no town in reach, one already asked or at work). The request window, by
+kind: which blueprints (three choices, the area picked from the map's own areas), how many builders (one to four), the work as
+a bar and the materials it needs against the stores as chips by their own icons (red where short); how many harvest hands (one
+to five), for 5, 10 or 15 days, the crops ripe and ripening by the crop's icon; the errand, the town (each by its people's chip
+and the days there and back), the goods by their icons and how many (a slider), the carriers it takes and its worth at the town;
+the doctor's days (3, 5, 7), their medicine or the colony's (each by its icon), who needs tending now (portraits ringed by
+urgency) and the operations waiting; the skill (twelve cards by the icon of the thing that stands for it, the colony's best
+level), the students (portraits, up to four, each with what they would learn a day as a bar, or "too close to the master"), the
+master asked for; the wild animals (portraits, wildness as a pill, the fee) and the colony's own to train (portraits, the next
+skill as a pill). Then how they live, what the colony offers (the price as a silver chip and what it is made of as a stacked
+bar: the work or the wages, the road, their own camp, half again; for a sale what comes back against their cut), who hears it
+(each people by its icon, "their ways fit the work" where they do, likelihood as dots, who they would send in their age's
+words), and how the word goes out.
+
+### On the board
+
+Each contract a card in its people's colour (`HandsBoard.cs`): the work's own icon, a status pill (building, waiting for
+materials, harvesting, waiting for ripe crops, tending, at hand, teaching, working the animals, keeping out of the fight,
+unpaid; carriers: coming for the load, on the road there, in the town, on the way back), the band's portraits ringed by health
+and how they live with the skill of who came; the pay (a crew's rate for each 1000 work, a day's wage, the share by the crop's
+icon, a doctor's day and fee, a tamer's fees, carriers' cut or fee), paid so far and earned not yet paid; and how far the work
+has gone: pieces built as a bar with the materials short as chips, the harvest's yield and their share, those tended and the
+operations, the master's skill and each student's bar to their next level with what they learnt here, each animal by its
+portrait and a pill (wild, tamed, given up, learning a skill, trained), a carriers' trip as steps and a bar. Their spirits as
+a bar. Acts: End the contract (carriers: Call them off, only before they have the load), Send a doctor. This week: offers to
+choose, pay the stores can't make, one of them asking for the colony's doctor (Needs you); each contract in steps (Under way).
+
+### The words, every age
+
+Who comes is named by the answering people's age: builders, masons, construction workers, construction technicians; harvest
+hands, farmhands, farm workers, agricultural technicians; carriers, carters, haulers, freight handlers; a healer, a
+barber-surgeon, a doctor, a medic; an elder who teaches, a master, an instructor, a tutor; a beast-tamer, a tamer, an animal
+handler. Plain words for the cards, messages and the window; the camp's own lines by their people's age as the camps' are.
+
+### Balance: the knobs for work and skills
+
+In ServiceMath's one block ("Work and skills"): `HandDayWageByAge` 7, 10, 15, 22 (a hand's day); `BuildRateByAge` 2.2,
+2.8, 3.6, 4.8 silver for each 1000 work at skill 10 (the game counts 1000 work as worth about 3.6 silver), moved by the skill
+(`SkillRateStep` 0.05 a level, 0.8 to 1.3); `HarvestShare` 0.1; `DoctorDayWageByAge` 12, 18, 28, 42; `SurgeryFeeByAge` 15, 25,
+40, 60; `OwnMedicineMarkup` 1.3; `MasterDayWageByAge` 10, 15, 24, 36 at level 12; `TameFeeByAge` 25, 35, 50, 70 (times a half
+and the wildness); `TrainFeeByAge` 8, 12, 18, 26; `HaulCut` 0.15, `TownBuys` 0.65, `TownSells` 1.4, `CarryEachKg` 60,
+`RoadLossChance` 0.06, `RoadLossPart` 0.35, `HaulTilesPerDay` 12; `BuildersMost` 4, `HarvestMost` 5, `CarriersMost` 5; who
+comes: `HandSkillLeast` 6, `HandSkillMost` 14, `DoctorSkillLeast` 8, `MasterSkillLeast` 12, `CallingSkill` 2; the lesson:
+`LessonXpPerHour` 140, `LessonHours` 2.5, `LessonGapLeast` 2, `LessonGapFull` 8, `StudentsMost` 4; `TameTries` 5,
+`TamerMostDays` 6; finding them: `BuildFind` 0.85, `HarvestFind` 0.9, `HaulFind` 0.9, `DoctorFind` 0.7, `TeacherFind` 0.6,
+`TamerFind` 0.7; `HarvestDays` 5, 10, 15, `VisitDays` 3, 5, 7; `IdleDays` 2; `HandsJoinAfterDays` 10; `MaxHandsContracts` 1.
+Typical prices (medieval): three masons for a room of 12,000 work, about 34 silver and their road; four farmhands for ten days,
+400 silver or a tenth of the harvest; carriers selling 300 silver of goods in a steady town, 195 there, 29 their cut, 166 back;
+a barber-surgeon for five days, 90 silver and 25 an operation; a master of 16 for seven days, about 126 silver; a tamer, 35
+for a middling beast and 12 for each skill an animal learns.
+
+### Not tried in the game
+
+Built and checked by the build, the def validator and the tests (`Tools/Tests/HiredWorkTests.cs`), not played. To watch:
+the crew laying out frames (the colony's, with the blueprint's style) and carrying materials from the shelves, the frames
+reserved against the colony's own builders, a piece's quality, the logs of trees they cleared left free; the marked
+blueprints' button showing while the window is open and the mark holding as the frame rises; the crew going home idle when the
+stores run short; harvest hands reaping and carrying to the stockpiles (and a stockpile the game's storage search refuses a
+stranger, if any: the yield then lies for the colony's haulers); the share in their packs; a hired doctor tending a colonist
+on their feet (the game's wait), an animal, a prisoner; an operation (the patient in bed, the ingredients fetched, the
+anesthetic, the bill completed or failed as the game's own); the doctor's own medicine charged; the morning lesson pulling
+students from work at ten and the bars on the board; the tamer's sessions, a failed try turning a beast on the tamer, an animal
+tamed for the colony, training steps; carriers coming to the gate for the load and their courier with the silver days later;
+the board's two groups of tiles and the cards at both widths. Dev mode: the bounty's actions bring any taken band now ("Bounties:
+the band of a taken bounty due now") and hear every offer ("Bounties: hear every offer now").
+
+### Mods that would help
+
+None needed: the work uses the game's own icons and jobs, and the player's mods already give peoples whose ways fit by name
+(the stoneborn clans and the medieval kingdoms build, settlers and the gentle tribes farm, the Odyssey traders' guild and the
+convoys carry, the research expedition doctors and teaches, the demigryph knights and the wood elves tame). Hospitality
+(active) keeps its guest beds for its own guests; hired hands use the colony's beds as guards do.
 
 ## Every age
 

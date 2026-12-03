@@ -26,8 +26,21 @@ namespace ColonyCouncil
         /// <summary>Guards or escorts: how many fighters they would send (fewer than asked when they can't spare more), 0 for a bounty.</summary>
         public int fighters;
 
+        /// <summary>
+        /// Work and skills (Services/Hands*.cs): the skill of who they send; their rate (builders: silver for each 1000 work;
+        /// carriers: their cut of a sale; a tamer: what they ask against the usual fee), a fee on top (an operation, an animal
+        /// trained), and whether harvest hands would take a share of the harvest instead.
+        /// </summary>
+        public int skill, fee;
+        public float rate;
+        public bool share;
+
         public void ExposeData()
         {
+            Scribe_Values.Look(ref skill, "skill");
+            Scribe_Values.Look(ref fee, "fee");
+            Scribe_Values.Look(ref rate, "rate");
+            Scribe_Values.Look(ref share, "share");
             Scribe_References.Look(ref people, "people");
             Scribe_Values.Look(ref why, "why");
             Scribe_Values.Look(ref at, "at");
@@ -80,6 +93,9 @@ namespace ColonyCouncil
         public IntVec3 spot = IntVec3.Invalid;
         public ServicePayWhen payWhen;
 
+        /// <summary>Work and skills: what is asked (the blueprints, the load and the town, the skill and the students, the animals); null for the defence kinds.</summary>
+        public WorkOrder work;
+
         public bool Live => stage == RequestStage.Sending || stage == RequestStage.Open;
 
         public IEnumerable<ServiceOffer> Heard => offers.Where(o => o != null && o.heard);
@@ -117,6 +133,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref living, "living");
             Scribe_Values.Look(ref spot, "spot", IntVec3.Invalid);
             Scribe_Values.Look(ref payWhen, "payWhen");
+            Scribe_Deep.Look(ref work, "work");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 targets ??= new List<Thing>();
@@ -192,6 +209,9 @@ namespace ColonyCouncil
         /// <summary>When the colony was last asked for its doctor (-1: never).</summary>
         public int doctorAsked = -1;
 
+        /// <summary>Work and skills: what they were hired for, the terms taken and how far the work has gone; null for the defence kinds.</summary>
+        public WorkOrder work;
+
         public bool Live => stage == DealStage.Agreed || stage == DealStage.Running;
 
         public void ExposeData()
@@ -262,6 +282,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref stayAsked, "stayAsked");
             Scribe_Values.Look(ref debtOfLife, "debtOfLife");
             Scribe_Values.Look(ref doctorAsked, "doctorAsked", -1);
+            Scribe_Deep.Look(ref work, "work");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 targets ??= new List<Thing>();
@@ -273,6 +294,166 @@ namespace ColonyCouncil
                 party ??= new List<Pawn>();
                 party.RemoveAll(p => p == null);
             }
+        }
+    }
+
+    /// <summary>
+    /// What hired work and skills are for (Services/Hands*.cs, Services/Haulers.cs; docs/hired-work.md), kept with the request
+    /// and copied into the contract taken from it: which blueprints a crew builds, the load and the town for carriers, the
+    /// skill and the students of a master, the doctor's medicine; then the terms taken (their people's age, their rate and
+    /// fee, the skill of who came) and how far the work has gone (the work built, the crops reaped, those tended and the
+    /// operations done, what each student learnt, the animals tamed and trained, the trip). A tamer's animals are the
+    /// request's and contract's targets.
+    /// </summary>
+    public class WorkOrder : IExposable
+    {
+        // ---- A building crew
+        public BuildScope scope;
+        public Area area;
+        public string areaName;
+
+        // ---- Carriers
+        public HaulErrand errand;
+        /// <summary>The town (its world object's id) and its name and people, for when it is gone.</summary>
+        public int town = -1;
+        public string townName;
+        public Faction townPeople;
+        /// <summary>The goods (a defName) and how many; their worth at the town's price when asked (a sale, or a purchase's cost).</summary>
+        public string load;
+        public int loadCount, loadWorth;
+
+        // ---- A master
+        public SkillDef skill;
+        /// <summary>The master's level: asked for, then the one who came.</summary>
+        public int level;
+        public List<Pawn> students = new List<Pawn>();
+        /// <summary>What each student has learnt at the master's side (with <see cref="students"/>, one each).</summary>
+        public List<float> learnt = new List<float>();
+
+        // ---- A doctor, a tamer
+        public bool ownMedicine = true;
+        /// <summary>A tamer also trains the colony's animals named (the targets of the colony's own).</summary>
+        public bool train;
+        /// <summary>A tamer's tries at each wild animal (with the contract's targets, one each).</summary>
+        public List<int> tries = new List<int>();
+
+        // ---- The terms taken
+        /// <summary>The answering people's age (0 tribal to 3 spacer), -1 until taken.</summary>
+        public int age = -1;
+        /// <summary>Builders: silver for each 1000 work; carriers: their cut of a sale; a tamer: their asking against the usual fee.</summary>
+        public float rate;
+        /// <summary>A doctor's fee an operation; a tamer's an animal trained; carriers' fee for a trip.</summary>
+        public int fee;
+        /// <summary>The skill of who came (construction, plants, medicine, the skill taught, animals).</summary>
+        public int skillOf;
+
+        // ---- How far it has gone
+        /// <summary>Builders: the work they put in, and the set's work when asked (for the bar).</summary>
+        public float workDone, workTotal;
+        /// <summary>Pieces: built, crops reaped and their yield, their share kept, those tended, doses of theirs used, operations and those failed, lessons given, animals tamed and trained, tries failed.</summary>
+        public int built, reaped, units, shareUnits, tended, doses, ops, opsFailed, lessons, tamed, trained, failed;
+        public float shareCarry;
+        /// <summary>Silver earned beside the day's wage (the work by its rate, operations, doses, animals), and how much of it was paid.</summary>
+        public int earned, earnedPaid;
+        /// <summary>When they last found something to do (builders go home when idle too long), -1 never.</summary>
+        public int lastWorked = -1;
+        /// <summary>The day a lesson was last given.</summary>
+        public int lessonDay = -1;
+        /// <summary>Carriers: the load handed over, when they set out with it and when they are due back, what the town paid, what the road took.</summary>
+        public bool collected;
+        public int away = -1, back = -1, sale, lost;
+
+        public WorkOrder Copy()
+        {
+            var w = (WorkOrder)MemberwiseClone();
+            w.students = students?.ToList() ?? new List<Pawn>();
+            w.learnt = students?.Select(_ => 0f).ToList() ?? new List<float>();
+            w.tries = new List<int>();
+            return w;
+        }
+
+        /// <summary>Students no longer in the world let go, what the others learnt kept in step with them.</summary>
+        private void DropGone()
+        {
+            students ??= new List<Pawn>();
+            learnt ??= new List<float>();
+            while (learnt.Count < students.Count) learnt.Add(0f);
+            for (int i = students.Count - 1; i >= 0; i--)
+                if (students[i] == null || students[i].Discarded)
+                {
+                    students.RemoveAt(i);
+                    if (i < learnt.Count) learnt.RemoveAt(i);
+                }
+            if (learnt.Count > students.Count) learnt.RemoveRange(students.Count, learnt.Count - students.Count);
+        }
+
+        public void ExposeData()
+        {
+            if (Scribe.mode == LoadSaveMode.Saving) DropGone();
+            Scribe_Values.Look(ref scope, "scope");
+            Scribe_References.Look(ref area, "area");
+            Scribe_Values.Look(ref areaName, "areaName");
+            Scribe_Values.Look(ref errand, "errand");
+            Scribe_Values.Look(ref town, "town", -1);
+            Scribe_Values.Look(ref townName, "townName");
+            Scribe_References.Look(ref townPeople, "townPeople");
+            Scribe_Values.Look(ref load, "load");
+            Scribe_Values.Look(ref loadCount, "loadCount");
+            Scribe_Values.Look(ref loadWorth, "loadWorth");
+            Scribe_Defs.Look(ref skill, "skill");
+            Scribe_Values.Look(ref level, "level");
+            Scribe_Collections.Look(ref students, "students", LookMode.Reference);
+            Scribe_Collections.Look(ref learnt, "learnt", LookMode.Value);
+            Scribe_Values.Look(ref ownMedicine, "ownMedicine", true);
+            Scribe_Values.Look(ref train, "train");
+            Scribe_Collections.Look(ref tries, "tries", LookMode.Value);
+            Scribe_Values.Look(ref age, "age", -1);
+            Scribe_Values.Look(ref rate, "rate");
+            Scribe_Values.Look(ref fee, "fee");
+            Scribe_Values.Look(ref skillOf, "skillOf");
+            Scribe_Values.Look(ref workDone, "workDone");
+            Scribe_Values.Look(ref workTotal, "workTotal");
+            Scribe_Values.Look(ref built, "built");
+            Scribe_Values.Look(ref reaped, "reaped");
+            Scribe_Values.Look(ref units, "units");
+            Scribe_Values.Look(ref shareUnits, "shareUnits");
+            Scribe_Values.Look(ref tended, "tended");
+            Scribe_Values.Look(ref doses, "doses");
+            Scribe_Values.Look(ref ops, "ops");
+            Scribe_Values.Look(ref opsFailed, "opsFailed");
+            Scribe_Values.Look(ref lessons, "lessons");
+            Scribe_Values.Look(ref tamed, "tamed");
+            Scribe_Values.Look(ref trained, "trained");
+            Scribe_Values.Look(ref failed, "failed");
+            Scribe_Values.Look(ref shareCarry, "shareCarry");
+            Scribe_Values.Look(ref earned, "earned");
+            Scribe_Values.Look(ref earnedPaid, "earnedPaid");
+            Scribe_Values.Look(ref lastWorked, "lastWorked", -1);
+            Scribe_Values.Look(ref lessonDay, "lessonDay", -1);
+            Scribe_Values.Look(ref collected, "collected");
+            Scribe_Values.Look(ref away, "away", -1);
+            Scribe_Values.Look(ref back, "back", -1);
+            Scribe_Values.Look(ref sale, "sale");
+            Scribe_Values.Look(ref lost, "lost");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                tries ??= new List<int>();
+                DropGone();
+            }
+        }
+    }
+
+    /// <summary>A blueprint the colony marked for its hired builders (the blueprint's button): where it stands, kept as its frame rises.</summary>
+    public class BuildMark : IExposable
+    {
+        public Map map;
+        public IntVec3 cell = IntVec3.Invalid;
+
+        public void ExposeData()
+        {
+            if (Scribe.mode == LoadSaveMode.Saving && map != null && !Find.Maps.Contains(map)) map = null;
+            Scribe_References.Look(ref map, "map");
+            Scribe_Values.Look(ref cell, "cell", IntVec3.Invalid);
         }
     }
 
@@ -315,6 +496,8 @@ namespace ColonyCouncil
         public int lastStayAsk = -1;
         /// <summary>The colony's beds marked for hired guards (the bed's gizmo, Services/GuardBillets.cs): theirs first while a contract runs.</summary>
         public List<Building_Bed> guardBeds = new List<Building_Bed>();
+        /// <summary>The blueprints the colony marked for its hired builders (the blueprint's button, Services/HandsWork.cs), by where they stand.</summary>
+        public List<BuildMark> buildMarks = new List<BuildMark>();
 
         private static ServiceBook cached;
         private static Game cachedGame;
@@ -367,6 +550,8 @@ namespace ColonyCouncil
             while (requests.Count(r => !r.Live) > ServiceMath.MaxClosed) requests.Remove(requests.Where(r => !r.Live).OrderBy(r => r.closed).First());
             while (contracts.Count(c => !c.Live) > ServiceMath.MaxClosed) contracts.Remove(contracts.Where(c => !c.Live).OrderBy(c => c.closed).First());
             stays.RemoveAll(s => s == null || s.map == null || !Find.Maps.Contains(s.map));
+            // A builder's mark goes once its blueprint is built or taken away (nothing of the colony's to build there any more).
+            buildMarks.RemoveAll(m => m == null || m.map == null || !Find.Maps.Contains(m.map) || HandsWork.BuildableAt(m.map, m.cell) == null);
         }
 
         public override void ExposeData()
@@ -380,8 +565,12 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref lastStayAsk, "lastStayAsk", -1);
             if (Scribe.mode == LoadSaveMode.Saving) guardBeds?.RemoveAll(x => x == null || x.Destroyed || x.Discarded);
             Scribe_Collections.Look(ref guardBeds, "guardBeds", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.Saving) buildMarks?.RemoveAll(m => m == null || m.map == null || !Find.Maps.Contains(m.map));
+            Scribe_Collections.Look(ref buildMarks, "buildMarks", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                buildMarks ??= new List<BuildMark>();
+                buildMarks.RemoveAll(m => m == null || m.map == null);
                 guardBeds ??= new List<Building_Bed>();
                 guardBeds.RemoveAll(x => x == null);
                 requests ??= new List<ServiceRequest>();

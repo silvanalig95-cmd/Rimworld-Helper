@@ -14,7 +14,41 @@ namespace ColonyCouncil
         /// <summary>Guards stay on the colony's map while the contract runs, for a season or open-ended, paid by the day or the season (Services/Guards.cs).</summary>
         Guards,
         /// <summary>Fighters go with the colony's next caravan and come back with it, paid when back (Services/Escorts.cs).</summary>
-        Escort
+        Escort,
+        /// <summary>A building crew builds the colony's blueprints from its stores, paid by the work done (Services/Hands*.cs).</summary>
+        Builders,
+        /// <summary>Hands bring the colony's ripe crops in and carry them to its stores, by the day or for a share (Services/Hands*.cs).</summary>
+        Harvest,
+        /// <summary>Carriers take a load of the colony's goods to a town to sell or give, or bring one back (Services/Haulers.cs).</summary>
+        Haulers,
+        /// <summary>A travelling doctor tends the colony's sick and wounded for some days and does its operations (Services/Hands*.cs).</summary>
+        Doctor,
+        /// <summary>A master stays some days and teaches one skill to the colonists who sit with them (Services/Hands*.cs).</summary>
+        Teacher,
+        /// <summary>A tamer tames the wild animals the colony names and trains its own, paid an animal (Services/Hands*.cs).</summary>
+        Tamer
+    }
+
+    /// <summary>Which of the colony's blueprints a building crew builds. Saved by number.</summary>
+    public enum BuildScope : byte
+    {
+        /// <summary>Every blueprint and unfinished frame of the colony's on the map, those laid later too.</summary>
+        All,
+        /// <summary>Those inside one of the colony's areas (the game's own areas, drawn with its area tool).</summary>
+        Area,
+        /// <summary>Those the colony marked for them (the blueprint's button).</summary>
+        Marked
+    }
+
+    /// <summary>What carriers do with a load. Saved by number.</summary>
+    public enum HaulErrand : byte
+    {
+        /// <summary>Sell the colony's goods in a town, at its price less their cut.</summary>
+        Sell,
+        /// <summary>Give the colony's goods to a town's people, a gift their people hear of.</summary>
+        Deliver,
+        /// <summary>Buy goods in a town with the colony's silver and bring them back.</summary>
+        Buy
     }
 
     /// <summary>How the colony pays for a piece of work. Saved by number: new ones go at the end.</summary>
@@ -24,7 +58,9 @@ namespace ColonyCouncil
         /// <summary>Goods from the colony's stores they value (a defName, or PlayCarry's word), so many.</summary>
         Goods,
         /// <summary>What the work leaves (a machine's parts, a beast's hide and meat, what the enemies carried), carried off by them.</summary>
-        Spoils
+        Spoils,
+        /// <summary>A share of what they bring in (harvest hands: one in ten of what they reap), kept in their packs as they go.</summary>
+        Share
     }
 
     /// <summary>When the colony pays. A bounty is paid when it is done; guards would be paid by the day. Saved by number.</summary>
@@ -34,7 +70,11 @@ namespace ColonyCouncil
         UpFront,
         PerDay,
         /// <summary>A season's wages paid at its start, for less than by the day (guards).</summary>
-        PerSeason
+        PerSeason,
+        /// <summary>By the work done (a building crew: so much for each 1000 of the blueprints' work to build), settled every few days.</summary>
+        ByWork,
+        /// <summary>By the piece (a tamer: so much an animal tamed, so much an animal trained), settled every few days.</summary>
+        PerPiece
     }
 
     /// <summary>How hired guards live while they stay. Saved by number.</summary>
@@ -67,7 +107,13 @@ namespace ColonyCouncil
         /// <summary>No caravan set out for them to go with.</summary>
         NoCaravan,
         /// <summary>The caravan they went with is lost.</summary>
-        CaravanLost
+        CaravanLost,
+        /// <summary>The work is done: the blueprints built, the animals tamed, the load sold, given or brought back (work and skills).</summary>
+        Done,
+        /// <summary>Nothing left they could do for a while (no materials, nothing to build): they went home.</summary>
+        Idle,
+        /// <summary>Carriers lost the load on the road.</summary>
+        Robbed
     }
 
     /// <summary>Where a request stands. Saved by number: new ones go at the end.</summary>
@@ -245,6 +291,108 @@ namespace ColonyCouncil
 
         /// <summary>Guard contracts at once at a home (one band of guards), and escorts at once at a home.</summary>
         public const int MaxGuardContracts = 1, MaxEscortContracts = 1;
+
+        // ---------------- Work and skills (Services/Hands*.cs, Services/Haulers.cs, HandsMath) ----------------
+        // The player, 3 December 2026: "hiring people to do certain things, NPCs, could be expanded in many different ways ...
+        // not only necessarily defense", with the same rules as the guards: prices that cost something real, the right person
+        // not always found, hired people never the colony's to command, joining only rarely and never bought.
+
+        /// <summary>
+        /// A hand's wage a day for plain work (harvest hands, and carriers on the road), by their people's age (tribal, medieval,
+        /// industrial, spacer). Four medieval harvest hands for ten days: 400 silver.
+        /// </summary>
+        public static readonly float[] HandDayWageByAge = { 7f, 10f, 15f, 22f };
+
+        /// <summary>
+        /// Builders are paid by the work done: silver for each 1000 of the blueprints' work to build, by their people's age, at
+        /// a middling skill (10). The game itself counts 1000 work as worth about 3.6 silver (StatWorker_MarketValue). Three
+        /// medieval masons building a room's walls, door and floor of about 12,000 work: about 34 silver, and a mason working
+        /// all day earns some 40.
+        /// </summary>
+        public static readonly float[] BuildRateByAge = { 2.2f, 2.8f, 3.6f, 4.8f };
+
+        /// <summary>A builder's (or a doctor's, a master's, a tamer's) skill moves their price: this much a level from 10, within these bounds.</summary>
+        public const float SkillRateStep = 0.05f, SkillRateLow = 0.8f, SkillRateHigh = 1.3f;
+
+        /// <summary>Harvest hands paid by a share keep this share of what they reap, in their packs as they go (the camps' sheaf in ten).</summary>
+        public const float HarvestShare = 0.1f;
+
+        /// <summary>
+        /// A travelling doctor's wage a day, and their fee for each operation on top, by their people's age. A medieval
+        /// barber-surgeon for five days: 90 silver, and 25 an operation.
+        /// </summary>
+        public static readonly float[] DoctorDayWageByAge = { 12f, 18f, 28f, 42f };
+
+        public static readonly float[] SurgeryFeeByAge = { 15f, 25f, 40f, 60f };
+
+        /// <summary>Medicine the doctor brings is charged at its worth and this much more a dose; the colony's own costs only the dose.</summary>
+        public const float OwnMedicineMarkup = 1.3f;
+
+        /// <summary>
+        /// A master's wage a day at skill 12, by their people's age; a higher master asks more (<see cref="SkillRateStep"/> a
+        /// level). A medieval master of 16 for seven days: about 130 silver.
+        /// </summary>
+        public static readonly float[] MasterDayWageByAge = { 10f, 15f, 24f, 36f };
+
+        /// <summary>
+        /// A tamer's fee for each wild animal tamed (times half again its wildness and a half: a wilder beast is dearer) and for
+        /// each of the colony's animals trained, by their people's age. A medieval tamer for a muffalo: about 40 silver.
+        /// </summary>
+        public static readonly float[] TameFeeByAge = { 25f, 35f, 50f, 70f };
+
+        public static readonly float[] TrainFeeByAge = { 8f, 12f, 18f, 26f };
+
+        /// <summary>
+        /// Carriers: their cut of a sale; what a town pays for goods against their worth, and asks for what it sells (the
+        /// game's own traders are about there); the weight one carrier takes (twice with their people's pack animals); the
+        /// road's chance of losing part of the load each trip, and the part. 300 silver of goods sold in a town of steady
+        /// fortune: 195 paid there, 29 their cut, 166 back.
+        /// </summary>
+        public const float HaulCut = 0.15f, TownBuys = 0.65f, TownSells = 1.4f, CarryEachKg = 60f, RoadLossChance = 0.06f, RoadLossPart = 0.35f;
+
+        /// <summary>Carriers on the road cover this many tiles a day, and spend a day in the town.</summary>
+        public const float HaulTilesPerDay = 12f;
+
+        /// <summary>How many hands may be asked for: builders, harvest hands; carriers at most.</summary>
+        public const int BuildersMost = 4, HarvestMost = 5, CarriersMost = 5;
+
+        /// <summary>
+        /// The skill of who comes (the right person is not always to be found): builders, harvest hands and tamers between
+        /// <see cref="HandSkillLeast"/> and <see cref="HandSkillMost"/>, a doctor from <see cref="DoctorSkillLeast"/>, a master
+        /// from <see cref="MasterSkillLeast"/>; a people whose ways fit sends one <see cref="CallingSkill"/> levels better.
+        /// </summary>
+        public const int HandSkillLeast = 6, HandSkillMost = 14, DoctorSkillLeast = 8, MasterSkillLeast = 12, CallingSkill = 2;
+
+        /// <summary>
+        /// A lesson at the master's side: so much experience an hour at full use, falling to nothing as the student comes
+        /// within <see cref="LessonGapLeast"/> levels of the master (full at <see cref="LessonGapFull"/> levels below), so
+        /// many hours a day; the game's own passion and daily limit apply on top. A student of 4 with a master of 16: about
+        /// 350 a day, a level in two weeks; not a shortcut to mastery.
+        /// </summary>
+        public const float LessonXpPerHour = 140f, LessonHours = 2.5f;
+
+        public const int LessonGapLeast = 2, LessonGapFull = 8, StudentsMost = 4;
+
+        /// <summary>The tries a tamer gives one wild animal before giving up on it, and the most days a tamer stays.</summary>
+        public const int TameTries = 5, TamerMostDays = 6;
+
+        /// <summary>
+        /// The right people are not always to be found: a request for work draws this share of a bounty's answers, by kind
+        /// (a master who teaches is the hardest to find).
+        /// </summary>
+        public const float BuildFind = 0.85f, HarvestFind = 0.9f, HaulFind = 0.9f, DoctorFind = 0.7f, TeacherFind = 0.6f, TamerFind = 0.7f;
+
+        /// <summary>The terms on offer in days: harvest hands; a doctor and a master.</summary>
+        public static readonly int[] HarvestDays = { 5, 10, 15 }, VisitDays = { 3, 5, 7 };
+
+        /// <summary>Builders with nothing they can do (nothing left, no materials) for this long go home, paid for the work done.</summary>
+        public const float IdleDays = 2f;
+
+        /// <summary>One of them may ask to stay after this many days of work (shorter than the guards' 30: most work takes less).</summary>
+        public const float HandsJoinAfterDays = 10f;
+
+        /// <summary>Contracts of each kind of work at once at a home.</summary>
+        public const int MaxHandsContracts = 1;
 
         // ================= The price =================
 

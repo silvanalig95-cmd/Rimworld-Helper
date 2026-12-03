@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Hired hands in a camp of their own (Source/ColonyCouncil/Services/Hands.cs, HandsCamp.cs; docs/hired-work.md, "Work and
+       skills"): a building crew, harvest hands, a travelling doctor, a master who teaches or a tamer, hired through the
+       colony's request board, camped at the spot the colony picked (or where they see fit), feeding themselves off the land
+       and their packs. By day they do the work they were hired for (CampWorker_HiredHands); they don't fight for the colony.
+       Paid through the board, never by the camp's own asks; only the contract sends them off. Never comes by itself
+       (weight 0); joining the colony is the contract's own rare rule (joinChance 0). -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_HandsOnContract</defName>
+    <label>hired hands</label>
+    <fights>false</fights>
+    <weight>0</weight>
+    <people>1~5</people>
+    <days>5~15</days>
+    <ages>20~60</ages>
+    <huntsPerDay>0.3</huntsPerDay>
+    <chopsPerDay>0.2</chopsPerDay>
+    <hireChance>0</hireChance>
+    <joinChance>0</joinChance>
+    <helpChance>0</helpChance>
+    <pride>0.3</pride>
+    <breakTerms>0</breakTerms>
+    <tensionPerDay>0</tensionPerDay>
+    <canPay>false</canPay>
+    <extendChance>0</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Hut</sleep>
+    <tidy>Orderly</tidy>
+    <works><li>Chop</li><li>Hunt</li></works>
+    <leaves>Employer</leaves>
+    <leavesWhy>hands hired for the colony's work build their camp for the one who pays: when the work is done the camp is the colony's</leavesWhy>
+    <workerClass>ColonyCouncil.CampWorker_HiredHands</workerClass>
+    <titles>
+      <li>Hired hands of {FACTION} make camp</li>
+    </titles>
+    <texts>
+      <li>The people of {FACTION} the colony hired have made camp {PLACE}. By day they do the work they came for, and their wage comes from the colony's stores.</li>
+      <li>[their:tribal] The people {FACTION} sent have made camp {PLACE}, as the word over the fire asked. They will work for the colony by day while it pays them.</li>
+      <li>[their:medieval] The hired folk of {FACTION} have pitched their camp {PLACE}, tools stacked by the tents. While the colony pays, they work for it by day.</li>
+      <li>[their:hightech] The contract workers of {FACTION} have set up {PLACE}: a fire, their kit and a work list. While the contract is paid they work the colony's job.</li>
+    </texts>
+    <settled>
+      <li>The hired hands' fire is going {PLACE}, their tools laid out for the morning.</li>
+      <li>[shelter:hut] The hired hands {PLACE} have their huts up and their packs inside.</li>
+      <li>[their:tribal] The hired folk's camp {PLACE} has its fire lit and its baskets stacked.</li>
+      <li>[their:medieval] The hired folk {PLACE} have their tents squared and their tools in a row.</li>
+      <li>[their:hightech] The contract workers' camp {PLACE} has a work list pinned up by the fire.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef}, one of the hired hands camped {PLACE}, came to the gate to ask about staying.</li>
+    </joinTexts>
+    <farewell>
+      <li>The hired hands packed their tools {PLACE} when the work was over and went home, leaving their camp to the colony.</li>
+      <li>[carried] The hired hands of {FACTION} went home, carrying their dead with them.</li>
+      <li>The hired hands' camp {PLACE} is empty. {X_nameDef} led them home, paid for the work done.</li>
+      <li>[their:tribal] The hired folk of {FACTION} put out their fire {PLACE} and walked home with their pay.</li>
+      <li>[their:medieval] The hired folk struck their tents {PLACE}, loaded their tools and went home, paid and done.</li>
+    </farewell>
+    <lines>
+      <li>Where do we start today?</li>
+      <li>Steady work, fair pay.</li>
+      <li>We will be done before the season turns.</li>
+      <li>[their:tribal] Good work makes a good name.</li>
+      <li>[their:medieval] Measure twice, then get on with it.</li>
+      <li>[their:hightech] Log the hours before you sleep.</li>
+    </lines>
+    <momentLines>
+      <li>[work] Back to it.</li>
+      <li>[work] That part is done, on to the next.</li>
+      <li>[kill] Meat for the fire.</li>
+      <li>[butcher] We eat well tonight.</li>
+    </momentLines>
+  </ColonyCouncil.CampKindDef>
+</Defs>

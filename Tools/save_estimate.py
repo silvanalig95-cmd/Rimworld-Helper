@@ -618,6 +618,17 @@ MODEL = {
                                      "per contract of guards in the colony's beds: the beds marked for them (counted under contracts)"),
     "Services/ServiceBook.cs:party": ("fixed", 8, P, "per escort's contract: the colony's people of the caravan they go with (counted under contracts)"),
     "Services/ServiceBook.cs:guardBeds": ("cap", (12, 0.05), P, "the colony's beds marked for hired guards, a barracks' worth; destroyed beds let go when saved"),
+    # Hired work and skills (Services/Hands*.cs): each request's and contract's work order, kept with it (counted under
+    # requests and contracts): a master's students and what each learnt, a tamer's tries at each animal named; and the
+    # blueprints the colony marked for hired builders, let go once built (ServiceBook.Tidy).
+    "Services/ServiceBook.cs:students": ("fixed", const("Services/ServiceMath.cs", "StudentsMost", 4), P,
+                                         "per master's request or contract: the students named, ServiceMath.StudentsMost at most (counted under requests and contracts)"),
+    "Services/ServiceBook.cs:learnt": ("fixed", const("Services/ServiceMath.cs", "StudentsMost", 4), V,
+                                       "per master's contract: what each student learnt, one each (counted under contracts)"),
+    "Services/ServiceBook.cs:tries": ("fixed", 7, V, "per tamer's contract: the tries at each animal named, three wild and four to train at most (counted under contracts)"),
+    "Services/ServiceBook.cs:buildMarks": ("cap", (40, 0.1), 90,
+                                           "the blueprints marked for hired builders, a project's worth; let go once built or taken away, and when their map goes"),
+    "Services/HandsJobs.cs:taken": ("fixed", 0, P, "a hired doctor's job: the colony's medicine or an operation's parts in their pack, only while the job runs (saved with the pawn's job, a few at most)"),
     # Letters written out in full, kept to be read again (Letters/LetterBook.cs, a game component of its own): one exchange a
     # letter of the colony's or of theirs (about one every two or three days in a busy game), its pages (three at most) each
     # capped at LetterFormMath.MaxKept characters and MaxNote for the narrator's lines; the newest MaxPerNotable with any one

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Hired work and skills (Source/ColonyCouncil/Services/Hands*.cs; docs/hired-work.md, "Work and skills"): a building crew,
+    harvest hands, a travelling doctor, a master who teaches and a tamer, in the colony's beds or their own camp, each
+    choosing for themselves. In the colony's beds: the game's own fight against what comes right at them (never out after
+    raiders), then their own choice (a comrade down, a meal, a bed, the work they were hired for), else about the colony.
+    Never the colony's to command.
+  -->
+  <DutyDef>
+    <defName>Rimfolk_HiredHandPost</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <!-- something hostile right at them: the game's own fight, close by only -->
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>8</targetAcquireRadius>
+          <targetKeepRadius>12</targetKeepRadius>
+        </li>
+        <!-- their own choice: a comrade down, a meal, a bed, their work -->
+        <li Class="ColonyCouncil.JobGiver_HiredGuard" />
+        <!-- about the colony -->
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>10</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- A builder of the hired crew finishing a frame of the colony's: the game's own construction, counted for their pay. -->
+  <JobDef>
+    <defName>Rimfolk_HiredBuild</defName>
+    <driverClass>ColonyCouncil.JobDriver_HiredBuild</driverClass>
+    <reportString>building TargetA for the colony.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <!-- A harvest hand reaping one of the colony's ripe crops as the game reaps one. -->
+  <JobDef>
+    <defName>Rimfolk_HiredReap</defName>
+    <driverClass>ColonyCouncil.JobDriver_HiredReap</driverClass>
+    <reportString>harvesting TargetA for the colony.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <!-- A travelling doctor tending one of the colony's own, the game's own tend. -->
+  <JobDef>
+    <defName>Rimfolk_HiredTend</defName>
+    <driverClass>ColonyCouncil.JobDriver_HiredTend</driverClass>
+    <reportString>tending TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <!-- A travelling doctor doing an operation the colony asked for, the game's own surgery. -->
+  <JobDef>
+    <defName>Rimfolk_HiredSurgery</defName>
+    <driverClass>ColonyCouncil.JobDriver_HiredSurgery</driverClass>
+    <reportString>operating on TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <!-- A master at the lesson's place, the students about them. -->
+  <JobDef>
+    <defName>Rimfolk_HiredTeach</defName>
+    <driverClass>ColonyCouncil.JobDriver_HiredTeach</driverClass>
+    <reportString>teaching a lesson.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <!-- A student of the colony's at the master's side, learning the skill. -->
+  <JobDef>
+    <defName>Rimfolk_HiredLesson</defName>
+    <driverClass>ColonyCouncil.JobDriver_HiredLesson</driverClass>
+    <reportString>at a lesson with TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <!-- A tamer working a wild animal the colony named, one try at taming it. -->
+  <JobDef>
+    <defName>Rimfolk_HiredTame</defName>
+    <driverClass>ColonyCouncil.JobDriver_HiredTame</driverClass>
+    <reportString>taming TargetA for the colony.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+  <!-- A tamer working one of the colony's animals, one step of its training. -->
+  <JobDef>
+    <defName>Rimfolk_HiredTrain</defName>
+    <driverClass>ColonyCouncil.JobDriver_HiredTrain</driverClass>
+    <reportString>training TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+</Defs>

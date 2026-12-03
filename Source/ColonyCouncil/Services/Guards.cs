@@ -397,7 +397,7 @@ namespace ColonyCouncil
         /// Their spirits, a day at a time: in their own camp they are housed and feed themselves; in the colony's beds a night
         /// on the floor or a day going hungry weighs on them (seen each hour: GuardBillets marks it).
         /// </summary>
-        private static void Day(ServiceContract c, List<Pawn> here, int now)
+        internal static void Day(ServiceContract c, List<Pawn> here, int now)
         {
             foreach (var p in here)
                 if ((p.needs?.food?.CurLevelPercentage ?? 1f) < 0.12f)
@@ -556,9 +556,10 @@ namespace ColonyCouncil
         /// <summary>
         /// Rarely, one of them asks to stay with the colony: after long service, in good spirits, with a circumstance worth a
         /// story (a bond with one of the colony, their own people gone, a life the colony's doctor saved), once a week at the
-        /// knob's small chance, once a contract and once in a long while at the colony. A letter asks; never for pay.
+        /// knob's small chance, once a contract and once in a long while at the colony. A letter asks; never for pay. Hired
+        /// work and skills ask after fewer days of service (<paramref name="afterDays"/>: most work takes less than a season).
         /// </summary>
-        private static void AskToStay(ServiceContract c, List<Pawn> here, int now)
+        internal static void AskToStay(ServiceContract c, List<Pawn> here, int now, float afterDays = ServiceMath.JoinAfterDays)
         {
             var b = Book;
             if (b == null || c.came < 0 || GenLocalDate.HourOfDay(c.home) != 18 || GenDate.DaysPassed % 7 != (c.id % 7)) return;
@@ -576,7 +577,7 @@ namespace ColonyCouncil
                 who = here.FirstOrDefault(p => !p.Downed);
                 why = "DebtOfLife";
             }
-            if (who == null || !HiredMath.MayAskToStay(served, c.morale, true, c.stayAsked, b.lastStayAsk, now) || !HiredMath.JoinRoll(Rand.Value)) return;
+            if (who == null || !HiredMath.MayAskToStay(served, c.morale, true, c.stayAsked, b.lastStayAsk, now, afterDays) || !HiredMath.JoinRoll(Rand.Value)) return;
             c.stayAsked = true;
             b.lastStayAsk = now;
             ChoiceLetter_HiredStay.Send(c, who, friend, why);

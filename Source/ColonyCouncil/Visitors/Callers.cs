@@ -300,10 +300,11 @@ namespace ColonyCouncil
 
         private static bool Danger(Map map) => MapFacts.DangerOf(map) != StoryDanger.None;
 
-        /// <summary>One of this file's working jobs.</summary>
+        /// <summary>One of this file's working jobs, or a hired hand's that keeps the one worked on still (a doctor's tend, a tamer's session).</summary>
         public static bool Working(JobDef d) =>
             d != null && (d == CallerDefOf.Rimfolk_CallerView || d == CallerDefOf.Rimfolk_CallerCut || d == CallerDefOf.Rimfolk_CallerTend || d == CallerDefOf.Rimfolk_CallerTrain
-                          || d == CallerDefOf.Rimfolk_CallerDig || d == CallerDefOf.Rimfolk_CallerBury || d == CallerDefOf.Rimfolk_CallerLoad || d == CallerDefOf.Rimfolk_CallerTalk);
+                          || d == CallerDefOf.Rimfolk_CallerDig || d == CallerDefOf.Rimfolk_CallerBury || d == CallerDefOf.Rimfolk_CallerLoad || d == CallerDefOf.Rimfolk_CallerTalk
+                          || HandsWork.Holds(d));
 
         /// <summary>At something an answer of the colony's set going for them (a gathering, a visit): that comes first.</summary>
         private static bool AtPlay(Pawn x)

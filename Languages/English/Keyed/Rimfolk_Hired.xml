@@ -6,7 +6,7 @@
 
   <!-- The Defense window's second view: the board -->
   <CC_Tab_Hired>Hired help</CC_Tab_Hired>
-  <CC_Tab_Hired_Tip>The colony's request board: guards, escorts and bounties asked for, the offers that came, and the contracts it keeps.</CC_Tab_Hired_Tip>
+  <CC_Tab_Hired_Tip>The colony's request board: guards, escorts, bounties, builders, harvest hands, carriers, a doctor, a master or a tamer asked for, the offers that came, and the contracts it keeps.</CC_Tab_Hired_Tip>
   <CC_Hire_Board_Title>Hired help</CC_Hire_Board_Title>
   <CC_Hire_Board_Sub>What the colony asks of outsiders, the offers that come back, and the contracts it keeps and pays.</CC_Hire_Board_Sub>
   <CC_Hire_Board_Stat>{LIVE} under way, {OPEN} asked</CC_Hire_Board_Stat>
@@ -16,6 +16,7 @@
   <CC_Hire_Board_Asked>Asked for</CC_Hire_Board_Asked>
   <CC_Hire_Board_NoneAsked>Nothing is asked for now.</CC_Hire_Board_NoneAsked>
   <CC_Hire_Board_Lately>Lately</CC_Hire_Board_Lately>
+  <CC_Hire_Board_Defence>Defense</CC_Hire_Board_Defence>
 
   <CC_Hire_Ask_Guards>Guards for the colony</CC_Hire_Ask_Guards>
   <CC_Hire_Ask_Guards_Line>A band of fighters stays on your land and keeps watch while you pay them, for a season or for as long as you like.</CC_Hire_Ask_Guards_Line>
@@ -209,10 +210,13 @@
   <CC_Hire_Guards_End_None>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_None>
   <CC_Hire_Guards_End_NoCaravan>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_NoCaravan>
   <CC_Hire_Guards_End_CaravanLost>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_CaravanLost>
+  <CC_Hire_Guards_End_Done>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_Done>
+  <CC_Hire_Guards_End_Idle>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_Idle>
+  <CC_Hire_Guards_End_Robbed>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_Robbed>
 
   <!-- The bed's button -->
-  <CC_Hire_Bed_Label>For hired guards</CC_Hire_Bed_Label>
-  <CC_Hire_Bed_Desc>Keep this bed for the colony's hired guards. They sleep in the beds marked for them first, then in any free bed, else on the floor.</CC_Hire_Bed_Desc>
+  <CC_Hire_Bed_Label>For hired help</CC_Hire_Bed_Label>
+  <CC_Hire_Bed_Desc>Keep this bed for the people the colony hires to stay: guards, builders, harvest hands, a doctor, a master or a tamer. They sleep in the beds marked for them first, then in any free bed, else on the floor.</CC_Hire_Bed_Desc>
 
   <!-- Escorts -->
   <CC_Hire_Escort_ArrivedLabel>An escort of {PEOPLE} has come</CC_Hire_Escort_ArrivedLabel>
@@ -230,6 +234,9 @@
   <CC_Hire_Escort_End_Unpaid>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Unpaid>
   <CC_Hire_Escort_End_Quit>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Quit>
   <CC_Hire_Escort_End_Losses>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Losses>
+  <CC_Hire_Escort_End_Done>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Done>
+  <CC_Hire_Escort_End_Idle>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Idle>
+  <CC_Hire_Escort_End_Robbed>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Robbed>
 
   <!-- One of them asks to stay -->
   <CC_Hire_Stay_Label>{PAWN} asks to stay</CC_Hire_Stay_Label>

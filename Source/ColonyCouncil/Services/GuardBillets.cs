@@ -36,7 +36,7 @@ namespace ColonyCouncil
             }
             try
             {
-                LordMaker.MakeNewLord(c.people, new LordJob_HiredGuards(Post(map), c.id), map, pawns);
+                LordMaker.MakeNewLord(c.people, NewLord(c), map, pawns);
                 return true;
             }
             catch (Exception e)
@@ -47,12 +47,16 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>Their group's own way: guards keep the gate and go out after raiders; hired hands keep about the colony and work (Services/HandsCamp.cs).</summary>
+        private static LordJob NewLord(ServiceContract c) =>
+            HandsMath.Stays(c.kind) ? new LordJob_HiredHands(CampSite.ColonyCenter(c.home), c.id) : (LordJob)new LordJob_HiredGuards(Post(c.home), c.id);
+
         public static Lord LordOf(ServiceContract c)
         {
             var map = c?.home;
             if (map == null) return null;
             foreach (var l in map.lordManager.lords)
-                if (l?.LordJob is LordJob_HiredGuards j && j.contract == c.id)
+                if (l?.LordJob is LordJob_HiredGuards j && j.contract == c.id || l?.LordJob is LordJob_HiredHands h && h.contract == c.id)
                     return l;
             return null;
         }
@@ -68,7 +72,7 @@ namespace ColonyCouncil
             try
             {
                 if (lord != null) foreach (var p in lost) lord.AddPawn(p);
-                else LordMaker.MakeNewLord(c.people, new LordJob_HiredGuards(Post(c.home), c.id), c.home, lost);
+                else LordMaker.MakeNewLord(c.people, NewLord(c), c.home, lost);
             }
             catch (Exception e)
             {
@@ -202,11 +206,12 @@ namespace ColonyCouncil
         {
             rough = false;
             var owned = p.ownership?.OwnedBed;
-            if (c.kind == HiredWork.Guards && owned != null && owned.Spawned && owned.Map == p.Map && owned.Faction == Faction.OfPlayer
+            bool housed = c.kind != HiredWork.Escort;
+            if (housed && owned != null && owned.Spawned && owned.Map == p.Map && owned.Faction == Faction.OfPlayer
                 && p.CanReserveAndReach(owned, PathEndMode.OnCell, Danger.Some, owned.SleepingSlotsCount, 0))
                 return JobMaker.MakeJob(JobDefOf.LayDown, owned);
-            // Escorts sleep by the gate, on what they carry: the colony's beds are its guards'.
-            var beds = c.kind != HiredWork.Guards ? new List<Building_Bed>()
+            // Escorts sleep by the gate, on what they carry: the colony's beds are for its guards and hired hands.
+            var beds = !housed ? new List<Building_Bed>()
                 : Guards.BedsFor(c).OrderByDescending(b => c.beds.Contains(b)).ThenBy(b => b.Position.DistanceToSquared(p.Position)).ToList();
             foreach (var bed in beds)
             {
@@ -354,16 +359,18 @@ namespace ColonyCouncil
             var c = Hired.ContractOf(pawn);
             if (c == null || c.kind == HiredWork.Bounty || pawn.Downed || pawn.InMentalState || pawn.Map == null) return null;
             bool guard = c.kind == HiredWork.Guards;
+            // Hired hands (work and skills) live in the colony's beds and on its meals as guards do, and work (Services/HandsWork.cs).
+            bool hands = HandsMath.Stays(c.kind);
             try
             {
-                var beast = GuardBillets.BeastNear(pawn);
+                var beast = guard ? GuardBillets.BeastNear(pawn) : null;
                 if (beast != null) return JobGiver_BountyTargets.Attack(pawn, beast);
                 var tend = TendComrade(c, pawn);
                 if (tend != null) return tend;
                 var food = pawn.needs?.food;
                 if (food != null && food.CurLevelPercentage < 0.3f)
                 {
-                    if (guard)
+                    if (guard || hands)
                     {
                         var eat = GuardBillets.EatJob(pawn, out bool ours);
                         if (eat != null)
@@ -394,6 +401,7 @@ namespace ColonyCouncil
                     if (rough) c.roughToday = true;
                     return sleep;
                 }
+                if (hands) return HandsWork.WorkJob(c, pawn);
             }
             catch (Exception e)
             {
@@ -462,8 +470,8 @@ namespace ColonyCouncil
             if (book == null || bed.Faction != Faction.OfPlayer || !bed.Spawned || bed.Medical || bed.ForPrisoners || bed.ForSlaves || bed.def.building?.bed_humanlike != true) return null;
             var map = bed.Map;
             bool marked = Guards.Marked(bed);
-            bool wanted = marked || book.contracts.Any(c => c != null && c.Live && c.kind == HiredWork.Guards && c.living == GuardLiving.Beds && c.home == map)
-                          || book.requests.Any(r => r != null && r.Live && r.kind == HiredWork.Guards && r.living == GuardLiving.Beds && r.home == map);
+            bool wanted = marked || book.contracts.Any(c => c != null && c.Live && (c.kind == HiredWork.Guards || HandsMath.Stays(c.kind)) && c.living == GuardLiving.Beds && c.home == map)
+                          || book.requests.Any(r => r != null && r.Live && (r.kind == HiredWork.Guards || HandsMath.Stays(r.kind)) && r.living == GuardLiving.Beds && r.home == map);
             if (!wanted) return null;
             return new Command_Toggle
             {
