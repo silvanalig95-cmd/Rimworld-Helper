@@ -87,12 +87,20 @@ namespace ColonyCouncil
                 UiKit.Zebra(line, index++);
                 if (Mouse.IsOver(line)) Widgets.DrawHighlight(line);
                 string name = ("CC_AheadMore_Job_" + i.kind).Translate(i.label).Resolve();
-                UiKit.LabelFit(new Rect(Col(0), y, share[0] * inner - 4f, 22f), name, UiKit.Ink);
+                // The job by the game's own designator for its work (hunt, cut, mine, harvest, tame), its state as a pill.
+                var jobIcon = PlanningUi.ManagerJobIcon(i.kind);
+                float nx = Col(0);
+                if (jobIcon != null)
+                {
+                    UiKit.Icon(new Rect(nx, y + 3f, 16f, 16f), jobIcon, UiKit.Ink);
+                    nx += 20f;
+                }
+                UiKit.LabelFit(new Rect(nx, y, share[0] * inner - 4f - (nx - Col(0)), 22f), name, UiKit.Ink);
                 UiKit.LabelFit(new Rect(Col(1), y, share[1] * inner - 4f, 22f), i.goods ?? "-", UiKit.Faint, GameFont.Tiny);
                 UiKit.LabelFit(new Rect(Col(2), y, share[2] * inner - 10f, 22f), i.current.ToString(), UiKit.Ink, GameFont.Tiny, TextAnchor.MiddleRight);
                 UiKit.LabelFit(new Rect(Col(3), y, share[3] * inner - 10f, 22f), i.target.ToString(), UiKit.Faint, GameFont.Tiny, TextAnchor.MiddleRight);
                 string state = StateText(i, out var color);
-                UiKit.LabelFit(new Rect(Col(4), y, share[4] * inner - 4f, 22f), state, color, GameFont.Tiny);
+                UiKit.Pill(Col(4), y + 2f, state, color, null, null, share[4] * inner - 4f);
                 var tip = new List<string>
                 {
                     (i.threshold ? "CC_AheadMore_JobTip" : "CC_AheadMore_JobTipHerd").Translate(name.Named("JOB"), (i.goods ?? "-").Named("GOODS"), i.current.Named("NOW"), i.target.Named("TARGET")).Resolve()
@@ -133,14 +141,21 @@ namespace ColonyCouncil
                 UiKit.Zebra(line, index++);
                 if (Mouse.IsOver(line)) Widgets.DrawHighlight(line);
                 const TextAnchor num = TextAnchor.MiddleRight;
-                UiKit.LabelFit(new Rect(Col(0), y, share[0] * inner - 4f, 22f), n.label.CapitalizeFirst(), UiKit.Ink);
+                // The item by its own icon (any mod's), its worth beside the silver's icon, where to get it as a pill.
+                float nx = Col(0);
+                if (PlanningUi.DefIcon(new Rect(nx, y + 2f, 18f, 18f), PlanningUi.Named(n.key))) nx += 22f;
+                UiKit.LabelFit(new Rect(nx, y, share[0] * inner - 4f - (nx - Col(0)), 22f), n.label.CapitalizeFirst(), UiKit.Ink);
                 UiKit.LabelFit(new Rect(Col(1), y, share[1] * inner - 10f, 22f), n.Short.ToString(), UiKit.Soon, GameFont.Tiny, num);
                 UiKit.LabelFit(new Rect(Col(2), y, share[2] * inner - 10f, 22f), "CC_AheadMore_HaveOf".Translate(n.have, n.want).Resolve(), UiKit.Faint, GameFont.Tiny, num);
-                UiKit.LabelFit(new Rect(Col(3), y, share[3] * inner - 10f, 22f), Mathf.RoundToInt(n.Short * n.price).ToString(), UiKit.Faint, GameFont.Tiny, num);
+                string worth = Mathf.RoundToInt(n.Short * n.price).ToString();
+                float worthW = UiKit.KeptWidth(worth, GameFont.Tiny);
+                PlanningUi.DefIcon(new Rect(Col(3) + share[3] * inner - 10f - worthW - 17f, y + 4f, 14f, 14f), ThingDefOf.Silver);
+                UiKit.LabelFit(new Rect(Col(3), y, share[3] * inner - 10f, 22f), worth, UiKit.Ink, GameFont.Tiny, num);
                 string trader = n.traderHas > 0 ? "CC_AheadMore_TraderHas".Translate(n.traderHas).Resolve()
                     : n.managerMines ? "CC_AheadMore_ManagerMines".Translate().Resolve()
-                    : n.deposit ? "CC_AheadMore_CanMine".Translate().Resolve() : "-";
-                UiKit.LabelFit(new Rect(Col(4), y, share[4] * inner - 4f, 22f), trader, n.traderHas > 0 ? UiKit.Good : UiKit.Faint, GameFont.Tiny);
+                    : n.deposit ? "CC_AheadMore_CanMine".Translate().Resolve() : null;
+                if (trader == null) UiKit.LabelFit(new Rect(Col(4), y, share[4] * inner - 4f, 22f), "-", UiKit.Faint, GameFont.Tiny);
+                else UiKit.Pill(Col(4), y + 2f, trader, n.traderHas > 0 ? UiKit.Good : n.managerMines ? UiKit.Cool : UiKit.Faint, null, null, share[4] * inner - 4f);
                 var tip = new List<string> { AheadMore.ShopLine(n), "" };
                 foreach (var (why, want) in n.reasons) tip.Add("CC_AheadMore_ShopTipReason".Translate(why.CapitalizeFirst().Named("WHY"), want.Named("USE")).Resolve());
                 if (n.managerMines) tip.Add("CC_AheadMore_ShopTipManager".Translate().Resolve());

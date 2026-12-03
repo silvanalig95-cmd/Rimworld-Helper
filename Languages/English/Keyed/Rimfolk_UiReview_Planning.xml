@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The planning window's and the building windows' looks (docs/ui-review/planning.md; UI/UiKitPlanning.cs). -->
+
+  <!-- Building ahead: a room count as one bar, the rooms being built as steps with their materials as chips. -->
+  <CC_UiPlan_Build_BarTip>What is built (solid) and planned (fainter) against what the colony needs: the dark line is the need now, the faint line the need once what is coming has come.</CC_UiPlan_Build_BarTip>
+  <CC_UiPlan_Stage_clear>Clear</CC_UiPlan_Stage_clear>
+  <CC_UiPlan_Stage_walls>Walls</CC_UiPlan_Stage_walls>
+  <CC_UiPlan_Stage_climate>Climate</CC_UiPlan_Stage_climate>
+  <CC_UiPlan_Stage_floors>Floors</CC_UiPlan_Stage_floors>
+  <CC_UiPlan_Stage_furniture>Furniture</CC_UiPlan_Stage_furniture>
+  <CC_UiPlan_Project_Left>{LEFT} pieces left, about {HOURS} hours of building.</CC_UiPlan_Project_Left>
+  <CC_UiPlan_MaterialTip>{THING}: {NEED} still needed for this stage, {HAVE} in store or lying about.</CC_UiPlan_MaterialTip>
+
+  <!-- Planning ahead: the stock against what to keep as a bar, the done steps' states as pills. -->
+  <CC_UiPlan_Ahead_BarTip>What the colony has against what to keep, as a bar: full when there is enough.</CC_UiPlan_Ahead_BarTip>
+  <CC_UiPlan_Done_Worked>Worked</CC_UiPlan_Done_Worked>
+  <CC_UiPlan_Done_Failed>Didn't work</CC_UiPlan_Done_Failed>
+  <CC_UiPlan_Done_Undone>Undone</CC_UiPlan_Done_Undone>
+  <CC_UiPlan_Done_Waiting>To check</CC_UiPlan_Done_Waiting>
+  <CC_UiPlan_Done_NotYet>Not yet</CC_UiPlan_Done_NotYet>
+  <CC_UiPlan_Done_Done>Done</CC_UiPlan_Done_Done>
+
+  <!-- Making: a batch's parts as chips, a chain link's stock as a bar, the benches without bills as chips. -->
+  <CC_UiPlan_PartTip>{THING}: {HAVE} in stock, {NEED} for one batch.</CC_UiPlan_PartTip>
+  <CC_UiPlan_StockTip>{HAVE} in stock, {SHORT} more wanted.</CC_UiPlan_StockTip>
+  <CC_UiPlan_IdleNote>A bench with no bills makes nothing; the lines above say what each could be set to.</CC_UiPlan_IdleNote>
+  <CC_UiPlan_IdleTip>{BENCH} has no bills, or only paused ones. Things listed above that it could make now: {N}.</CC_UiPlan_IdleTip>
+  <CC_UiPlan_More>{0} more</CC_UiPlan_More>
+
+  <!-- The room planner's cost and the floor picker's materials. -->
+  <CC_UiPlan_CostPer>{THING}, {HAVE} here</CC_UiPlan_CostPer>
+  <CC_UiPlan_CostTip>A red line under it: not enough. An amber line: only just enough.</CC_UiPlan_CostTip>
+  <CC_UiPlan_Here>{0} here</CC_UiPlan_Here>
+
+  <!-- Rearranging a room: how it walks now and after, the pieces left without power. -->
+  <CC_UiPlan_Now>Now</CC_UiPlan_Now>
+  <CC_UiPlan_After>After</CC_UiPlan_After>
+  <CC_UiPlan_Walk_Narrowest>Narrowest way (cells)</CC_UiPlan_Walk_Narrowest>
+  <CC_UiPlan_Walk_Squeezes>Squeeze points</CC_UiPlan_Walk_Squeezes>
+  <CC_UiPlan_Walk_InWay>Work spots in someone's way</CC_UiPlan_Walk_InWay>
+  <CC_UiPlan_Walk_Slowed>Chairs and the like slowing the ways</CC_UiPlan_Walk_Slowed>
+  <CC_UiPlan_Walk_DeadEnds>Dead-end cells</CC_UiPlan_Walk_DeadEnds>
+  <CC_UiPlan_Walk_Lost>Floor nobody can reach</CC_UiPlan_Walk_Lost>
+  <CC_UiPlan_Walk_Open>Biggest open stretch (cells)</CC_UiPlan_Walk_Open>
+  <CC_UiPlan_Walk_Steps>Steps a day from the doors</CC_UiPlan_Walk_Steps>
+  <CC_UiPlan_Walk_Unlit>Work spots out of the lamps' light</CC_UiPlan_Walk_Unlit>
+  <CC_UiPlan_Unpowered>{0} piece(s) will have no conduit within reach at their new place. Run a conduit to them once they stand.</CC_UiPlan_Unpowered>
+</LanguageData>

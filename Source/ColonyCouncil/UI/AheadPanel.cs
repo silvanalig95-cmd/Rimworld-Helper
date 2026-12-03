@@ -21,7 +21,8 @@ namespace ColonyCouncil
         /// <summary>The sources whose steps this section shows: planning ahead, and the fields' frost harvest (Fields/FieldWeather.cs).</summary>
         private static readonly string[] Sources = { Ahead.Source, FieldWeather.Source };
 
-        private static readonly string[] Columns = { "CC_Ahead_Col_Good", "CC_Ahead_Col_Have", "CC_Ahead_Col_ADay", "CC_Ahead_Col_Days", "CC_Ahead_Col_Keep", "CC_Ahead_Col_Status" };
+        // The bar between the stock and its numbers has no heading of its own, only its tooltip (null here).
+        private static readonly string[] Columns = { "CC_Ahead_Col_Good", null, "CC_Ahead_Col_Have", "CC_Ahead_Col_ADay", "CC_Ahead_Col_Days", "CC_Ahead_Col_Keep", "CC_Ahead_Col_Status" };
 
         /// <summary>Draws the section; returns its height.</summary>
         public static float Draw(float x, float y, float width, Map map)
@@ -78,11 +79,28 @@ namespace ColonyCouncil
 
         private static string RowLabel(AheadRow r) => r.kind == AheadMath.Material ? r.label.CapitalizeFirst() : ("CC_Ahead_Kind_" + r.kind).Translate().Resolve();
 
+        // Each stock row's picture, found once for the row (the rows are worked out again each hour, with new objects).
+        private static readonly Dictionary<AheadRow, ThingDef> rowIcons = new Dictionary<AheadRow, ThingDef>();
+
+        private static ThingDef RowIcon(AheadRow r)
+        {
+            if (rowIcons.TryGetValue(r, out var d)) return d;
+            if (rowIcons.Count > 200) rowIcons.Clear();
+            d = PlanningUi.StockIcon(r.kind, r.key, r.parts);
+            rowIcons[r] = d;
+            return d;
+        }
+
+        /// <summary>
+        /// The stock rows: each by the game's own icon (a material by itself, food and the rest by what the colony holds
+        /// most of), what there is against what to keep as a bar, the numbers right-aligned, and how it stands as a pill.
+        /// </summary>
         private static float Rows(float x, float y, float width, AheadPlan plan, ColonyNeeds needs)
         {
             var rows = plan.rows.Where(r => r.kind == AheadMath.Material || r.have > 0f || r.useADay > 0f).ToList();
             if (rows.Count == 0) return 0f;
-            float[] share = { 0.27f, 0.13f, 0.12f, 0.12f, 0.13f, 0.23f };
+            // The status column wide enough for its pill ("80 short for the blueprints").
+            float[] share = { 0.22f, 0.12f, 0.09f, 0.09f, 0.09f, 0.09f, 0.30f };
             float inner = width - 2 * Pad;
             float Col(int i) => x + Pad + share.Take(i).Sum() * inner;
             float top = y;
@@ -91,10 +109,11 @@ namespace ColonyCouncil
             for (int i = 0; i < Columns.Length; i++)
             {
                 // The number columns (have, a day, days, aim) right-aligned, as their numbers are.
-                var r = new Rect(Col(i), y, share[i] * inner - (i >= 1 && i <= 4 ? 10f : 4f), 18f);
-                Text.Anchor = i >= 1 && i <= 4 ? TextAnchor.UpperRight : TextAnchor.UpperLeft;
-                Widgets.Label(r, Columns[i].Translate());
-                TooltipHandler.TipRegion(r, (Columns[i] == "CC_Ahead_Col_Keep" ? "CC_Ahead_KeepTipWhatsOn" : Columns[i] + "Tip").Translate());
+                bool numeric = i >= 2 && i <= 5;
+                var r = new Rect(Col(i), y, share[i] * inner - (numeric ? 10f : 4f), 18f);
+                Text.Anchor = numeric ? TextAnchor.UpperRight : TextAnchor.UpperLeft;
+                if (Columns[i] != null) Widgets.Label(r, Columns[i].Translate());
+                TooltipHandler.TipRegion(r, (Columns[i] == null ? "CC_UiPlan_Ahead_BarTip" : Columns[i] == "CC_Ahead_Col_Keep" ? "CC_Ahead_KeepTipWhatsOn" : Columns[i] + "Tip").Translate());
             }
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = UiKit.Ink;
@@ -105,19 +124,23 @@ namespace ColonyCouncil
                 var line = new Rect(x, y, width, 22f);
                 UiKit.Zebra(line, index++);
                 if (Mouse.IsOver(line)) Widgets.DrawHighlight(line);
+                var color = StatusColor(row.status);
+                PlanningUi.DefIcon(new Rect(Col(0), y + 2f, 18f, 18f), RowIcon(row), null, Icons.CatFood);
                 Text.Font = GameFont.Small;
-                UiKit.LabelFit(new Rect(Col(0), y, share[0] * inner - 4f, 22f), RowLabel(row), UiKit.Ink);
+                UiKit.LabelFit(new Rect(Col(0) + 22f, y, share[0] * inner - 26f, 22f), RowLabel(row), UiKit.Ink);
                 Text.Font = GameFont.Tiny;
                 bool material = row.kind == AheadMath.Material;
+                UiKit.Bar(new Rect(Col(1), y + 8f, share[1] * inner - 12f, 7f), PlanningLooksMath.Fill(row.have, row.target), color);
                 string have = row.food ? Num(row.have) : ((int)row.have).ToString();
                 const TextAnchor num = TextAnchor.MiddleRight;
-                UiKit.LabelFit(new Rect(Col(1), y, share[1] * inner - 10f, 22f), have, UiKit.Ink, GameFont.Tiny, num);
-                UiKit.LabelFit(new Rect(Col(2), y, share[2] * inner - 10f, 22f), material ? "-" : Num(row.useADay), UiKit.Faint, GameFont.Tiny, num);
-                UiKit.LabelFit(new Rect(Col(3), y, share[3] * inner - 10f, 22f), material ? "-" : Num(row.daysLeft), row.status == AheadMath.Short ? UiKit.Sour : UiKit.Faint, GameFont.Tiny, num);
-                UiKit.LabelFit(new Rect(Col(4), y, share[4] * inner - 10f, 22f), row.food ? Num(row.target) : ((int)row.target).ToString(), UiKit.Faint, GameFont.Tiny, num);
-                UiKit.LabelFit(new Rect(Col(5), y, share[5] * inner - 4f, 22f), material ? "CC_Ahead_Status_ShortBy".Translate((int)(row.target - row.have)).Resolve() : StatusText(row),
-                    StatusColor(row.status), GameFont.Tiny);
-                TooltipHandler.TipRegion(line, RowTip(row, needs));
+                UiKit.LabelFit(new Rect(Col(2), y, share[2] * inner - 10f, 22f), have, UiKit.Ink, GameFont.Tiny, num);
+                UiKit.LabelFit(new Rect(Col(3), y, share[3] * inner - 10f, 22f), material ? "-" : Num(row.useADay), UiKit.Faint, GameFont.Tiny, num);
+                UiKit.LabelFit(new Rect(Col(4), y, share[4] * inner - 10f, 22f), material ? "-" : Num(row.daysLeft), row.status == AheadMath.Short ? UiKit.Sour : UiKit.Faint, GameFont.Tiny, num);
+                UiKit.LabelFit(new Rect(Col(5), y, share[5] * inner - 10f, 22f), row.food ? Num(row.target) : ((int)row.target).ToString(), UiKit.Faint, GameFont.Tiny, num);
+                UiKit.Pill(Col(6), y + 2f, material ? "CC_Ahead_Status_ShortBy".Translate((int)(row.target - row.have)).Resolve() : StatusText(row), color, null, null,
+                    share[6] * inner - 4f);
+                var r0 = row;
+                TooltipHandler.TipRegion(line, () => RowTip(r0, needs), (r0.key ?? r0.kind ?? "").GetHashCode() ^ 0x4A11);
                 y += 22f;
             }
             Text.Font = GameFont.Small;
@@ -301,41 +324,55 @@ namespace ColonyCouncil
             y += UiKit.HeadingHeight;
             string undoLabel = "CC_Auto_Undo".Translate().Resolve();
             float bw = ButtonsWidth(new[] { undoLabel });
+            // Where each step stands as a pill in a column of its own (worked, didn't work, not yet, undone), the line after it.
+            float pillW = DonePillsWidth();
             foreach (var d in done)
             {
-                string state;
+                string state, word, after = null;
                 Color color;
                 switch (d.state)
                 {
                     case SuggestMath.Worked:
                         state = d.found.NullOrEmpty() ? "CC_Ahead_State_Worked".Translate().Resolve() : d.found.CapitalizeFirst();
+                        word = "CC_UiPlan_Done_Worked".Translate().Resolve();
+                        after = d.found.NullOrEmpty() ? null : d.found.CapitalizeFirst();
                         color = UiKit.Done;
                         break;
                     case SuggestMath.Failed:
                         state = "CC_Ahead_State_Failed".Translate(d.why ?? "").Resolve();
+                        word = "CC_UiPlan_Done_Failed".Translate().Resolve();
+                        after = d.why;
                         color = UiKit.Soon;
                         break;
                     case SuggestMath.Undone:
                         state = "CC_Ahead_State_Undone".Translate().Resolve();
+                        word = "CC_UiPlan_Done_Undone".Translate().Resolve();
                         color = UiKit.Dim;
                         break;
                     case SuggestMath.Waiting:
-                        state = d.tries > 0 && !d.why.NullOrEmpty() ? "CC_Ahead_State_NotYet".Translate(d.why).Resolve() : "CC_Ahead_State_Waiting".Translate().Resolve();
-                        color = UiKit.Faint;
+                        bool notYet = d.tries > 0 && !d.why.NullOrEmpty();
+                        state = notYet ? "CC_Ahead_State_NotYet".Translate(d.why).Resolve() : "CC_Ahead_State_Waiting".Translate().Resolve();
+                        word = (notYet ? "CC_UiPlan_Done_NotYet" : "CC_UiPlan_Done_Waiting").Translate().Resolve();
+                        after = notYet ? d.why : null;
+                        color = UiKit.Cool;
                         break;
                     default:
                         state = "CC_Ahead_State_Done".Translate().Resolve();
+                        word = "CC_UiPlan_Done_Done".Translate().Resolve();
                         color = UiKit.Faint;
                         break;
                 }
-                string text = MainTabWindow_Council.DayString(d.tick) + ": " + d.text + " " + state;
-                float tw = width - 2 * Pad - bw - 8f;
+                UiKit.Pill(x + Pad, y + 3f, word, color, null, state, pillW);
+                string text = MainTabWindow_Council.DayString(d.tick) + ": " + d.text + (after.NullOrEmpty() ? "" : " " + after);
+                float tx = x + Pad + pillW + 6f;
+                float tw = width - Pad - bw - 8f - (tx - x);
                 Text.Font = GameFont.Tiny;
                 float th = Text.CalcHeight(text, tw);
-                GUI.color = color;
-                Widgets.Label(new Rect(x + Pad, y, tw, th), text);
+                GUI.color = d.state == SuggestMath.Undone ? UiKit.Dim : UiKit.Faint;
+                Widgets.Label(new Rect(tx, y + 3f, tw, th), text);
                 GUI.color = UiKit.Ink;
                 Text.Font = GameFont.Small;
+                th += 3f;
                 if (d.CanUndo && UiKit.ActButton(new Rect(x + width - Pad - bw, y, bw, 24f), undoLabel, null, "CC_Ahead_UndoTip".Translate(d.text).Resolve()))
                 {
                     tracker.Undo(d);
@@ -344,6 +381,19 @@ namespace ColonyCouncil
                 y += Mathf.Max(th, 24f) + 4f;
             }
             return y - top;
+        }
+
+        private static float donePillsW = -1f;
+
+        /// <summary>The widest of the done steps' pills, measured once: their column's width.</summary>
+        private static float DonePillsWidth()
+        {
+            if (donePillsW > 0f) return donePillsW;
+            float w = 0f;
+            foreach (var k in new[] { "Worked", "Failed", "Undone", "NotYet", "Waiting", "Done" })
+                w = Mathf.Max(w, UiKit.PillWidth(("CC_UiPlan_Done_" + k).Translate().Resolve(), null, UiKit.Done));
+            donePillsW = Mathf.Min(w, 140f);
+            return donePillsW;
         }
 
         // ---------------- Set aside ----------------

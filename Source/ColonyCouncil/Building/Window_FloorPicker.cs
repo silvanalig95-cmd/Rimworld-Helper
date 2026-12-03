@@ -25,10 +25,12 @@ namespace ColonyCouncil
         private Vector2 scroll;
         private float contentHeight = 300f;
 
-        private static readonly Color Faint = new Color(0.7f, 0.7f, 0.7f);
-        private static readonly Color Short = new Color(1f, 0.5f, 0.45f);
-        private static readonly Color Chosen = new Color(0.55f, 0.85f, 0.55f);
-        private static readonly Color LockedColor = new Color(0.55f, 0.55f, 0.55f);
+        // The kit's tokens, which follow the look: the chosen design is a gold-edged chip, one short of material has a red
+        // foot, one still to research is greyed (UI/UiKitPlanning.cs), so each shows in Rimfolk's own look as in the game's.
+        private static Color Faint => UiKit.Faint;
+        private static Color Short => UiKit.Danger;
+        private static Color LockedColor => UiKit.Dim;
+        private static Color ChosenFill => UiKit.WithAlpha(UiKit.Good, 0.16f);
 
         private class Family
         {
@@ -141,6 +143,7 @@ namespace ColonyCouncil
             statsKept.Clear();
             tipKept.Clear();
             shownKept.Clear();
+            chipsKept.Clear();
             suggestedKept = template.FloorFor(cfg.style, map, cfg.theme) ?? template.ResolveFloor(map);
         }
 
@@ -199,11 +202,11 @@ namespace ColonyCouncil
             Keep(current);
             float y = TitleTop(inRect, FrameTitle, 30f, 34f, 32f);
 
-            // Quick picks: none, and what the plan would use on its own.
+            // Quick picks: none, and what the plan would use on its own (by its own picture), the one in use gold-edged.
             float bx = inRect.x;
-            if (QuickButton(ref bx, y, "CC_Planner_NoFloor".Translate(), current == null)) Pick(null, true);
+            if (QuickButton(ref bx, y, "CC_Planner_NoFloor".Translate(), current == null, null)) Pick(null, true);
             var suggested = suggestedKept;
-            if (suggested != null && QuickButton(ref bx, y, "CC_Floor_Suggested".Translate(suggested.label), current == suggested)) Pick(suggested, !suggested.MadeFromStuff);
+            if (suggested != null && QuickButton(ref bx, y, "CC_Floor_Suggested".Translate(suggested.label), current == suggested, suggested)) Pick(suggested, !suggested.MadeFromStuff);
             y += 30f;
             UiKit.Toggle(new Rect(inRect.x, y, inRect.width, 24f), "CC_Floor_OnlyAffordable".Translate(area), ref onlyAffordable);
             y += 26f;
@@ -257,8 +260,9 @@ namespace ColonyCouncil
         private TerrainDef materialsFor;
         private ThingDef materialsChosen;
         private List<ThingDef> materialsOptions;
-        private List<string> materialsLabels;
+        private List<PlanningUi.Chip> materialsChips;
         private float materialsAt = -1f;
+        private readonly Dictionary<Family, List<PlanningUi.Chip>> chipsKept = new Dictionary<Family, List<PlanningUi.Chip>>();
 
         private float DrawMaterials(TerrainDef floor, float width, float y)
         {
@@ -274,18 +278,19 @@ namespace ColonyCouncil
                     .OrderByDescending(s => Have(s))
                     .ThenBy(s => s.label)
                     .ToList();
-                materialsLabels = materialsOptions.Select(s => "CC_Floor_MaterialChip".Translate(s.LabelAsStuff.CapitalizeFirst(), Have(s)).ToString()).ToList();
+                // Each material by its own icon (granite blocks, steel, any mod's), what the colony has of it after its name.
+                materialsChips = materialsOptions.Select(s => new PlanningUi.Chip(s, s.LabelAsStuff.CapitalizeFirst(), "CC_UiPlan_Here".Translate(Have(s)).Resolve(),
+                    TipOf(floor, s), null, Have(s) < need) { lit = s == picked }).ToList();
             }
             var chosen = materialsChosen;
             var options = materialsOptions;
-            var labels = materialsLabels;
             const float iconSize = 36f;
             float textX = iconSize + 8f;
             float textW = width - textX;
-            float chipsH = ChipsHeight(labels, textW);
+            float chipsH = ChipsHeight(materialsChips, textW);
             float h = 48f + chipsH;
             var row = new Rect(0f, y, width, h);
-            Widgets.DrawBoxSolid(row, new Color(0.3f, 0.45f, 0.3f, 0.25f));
+            Widgets.DrawBoxSolid(row, ChosenFill);
             Widgets.DefIcon(new Rect(4f, y + 4f, iconSize, iconSize), floor, chosen);
             Widgets.Label(new Rect(textX, y + 2f, textW, 24f), "CC_Floor_MaterialOf".Translate(GenLabel.ThingLabel(floor, chosen).CapitalizeFirst()));
             GUI.color = Faint;
@@ -293,24 +298,28 @@ namespace ColonyCouncil
             Widgets.Label(new Rect(textX, y + 22f, textW, 20f), options.Count > 0 ? "CC_Floor_MaterialHint".Translate(need).ToString() : "CC_Floor_NoMaterial".Translate().ToString());
             Text.Font = GameFont.Small;
             GUI.color = Color.white;
-            float cx = textX, cyy = y + 44f;
+            var spots = ChipSpots(materialsChips, textW);
             for (int i = 0; i < options.Count; i++)
-            {
-                var s = options[i];
-                float w = Text.CalcSize(labels[i]).x + 14f;
-                if (cx + w > width && cx > textX)
-                {
-                    cx = textX;
-                    cyy += 26f;
-                }
-                var r = new Rect(cx, cyy, w, 24f);
-                GUI.color = s == chosen ? Chosen : Have(s) >= need ? Color.white : Short;
-                if (UiKit.Button(r, labels[i])) cfg.PickFloorStuff(s);
-                GUI.color = Color.white;
-                TooltipHandler.TipRegion(r, TipOf(floor, s));
-                cx += w + 4f;
-            }
+                if (PlanningUi.ChipButton(textX + spots[i].x, y + 44f + spots[i].row * (PlanningUi.ChipH + 4f), materialsChips[i], out _, textW) && options[i] != chosen)
+                    cfg.PickFloorStuff(options[i]);
             return h;
+        }
+
+        /// <summary>The designs of a family as chips: each floor's own picture in the material it would take, its name; kept with the rest.</summary>
+        private List<PlanningUi.Chip> FamilyChips(Family fam, List<TerrainDef> shown, TerrainDef current)
+        {
+            if (chipsKept.TryGetValue(fam, out var list)) return list;
+            list = shown.Select(f => new PlanningUi.Chip(f, fam.shortLabels[f], null, TipOf(f, StuffFor(f)), StuffFor(f), !Locked(f) && !Affordable(f))
+                { lit = f == current, dim = Locked(f) }).ToList();
+            chipsKept[fam] = list;
+            return list;
+        }
+
+        /// <summary>Where chips sit in rows across a width (as <see cref="PlanningUi.Chips"/> lays them).</summary>
+        private static List<(int row, float x)> ChipSpots(List<PlanningUi.Chip> chips, float width)
+        {
+            var widths = chips.Select(c => PlanningUi.ChipWidth(c, width)).ToList();
+            return PlanningLooksMath.ChipRows(widths, width, 4f, out _);
         }
 
         private float DrawFamily(Family fam, List<TerrainDef> shown, TerrainDef current, float width, float y)
@@ -323,10 +332,11 @@ namespace ColonyCouncil
 
             // Chips for families with several designs; a whole-row click for the rest.
             bool chips = fam.members.Count > 1;
-            float chipsHeight = chips ? ChipsHeight(shown.Select(f => fam.shortLabels[f]).ToList(), textW) : 0f;
+            var designs = chips ? FamilyChips(fam, shown, current) : null;
+            float chipsHeight = chips ? ChipsHeight(designs, textW) : 0f;
             float h = Mathf.Max(iconSize + 8f, 46f + chipsHeight);
             var row = new Rect(0f, y, width, h);
-            if (hasCurrent) Widgets.DrawBoxSolid(row, new Color(0.3f, 0.45f, 0.3f, 0.25f));
+            if (hasCurrent) Widgets.DrawBoxSolid(row, ChosenFill);
             else Widgets.DrawLightHighlight(row);
             UiKit.RowHover(row);
 
@@ -342,24 +352,11 @@ namespace ColonyCouncil
 
             if (chips)
             {
-                float cx = textX;
-                float cyy = y + 44f;
-                foreach (var f in shown)
+                var spots = ChipSpots(designs, textW);
+                for (int i = 0; i < shown.Count; i++)
                 {
-                    string label = fam.shortLabels[f];
-                    float w = Text.CalcSize(label).x + 14f;
-                    if (cx + w > width && cx > textX)
-                    {
-                        cx = textX;
-                        cyy += 26f;
-                    }
-                    var r = new Rect(cx, cyy, w, 24f);
-                    bool locked = Locked(f);
-                    GUI.color = f == current ? Chosen : locked ? LockedColor : Affordable(f) ? Color.white : Short;
-                    if (UiKit.Button(r, label, ButtonKind.Normal, !locked)) Pick(f, !f.MadeFromStuff);
-                    GUI.color = Color.white;
-                    TooltipHandler.TipRegion(r, TipOf(f, StuffFor(f)));
-                    cx += w + 4f;
+                    var f = shown[i];
+                    if (PlanningUi.ChipButton(textX + spots[i].x, y + 44f + spots[i].row * (PlanningUi.ChipH + 4f), designs[i], out _, textW, !Locked(f))) Pick(f, !f.MadeFromStuff);
                 }
             }
             else
@@ -367,45 +364,24 @@ namespace ColonyCouncil
                 var f = shown[0];
                 bool locked = Locked(f);
                 string flag = locked ? "CC_Floor_Locked".Translate().ToString() : !Affordable(f) ? "CC_Floor_Short".Translate().ToString() : null;
-                if (flag != null)
-                {
-                    GUI.color = locked ? LockedColor : Short;
-                    Text.Font = GameFont.Tiny;
-                    Widgets.Label(new Rect(width - 110f, y + 4f, 106f, 20f), flag);
-                    Text.Font = GameFont.Small;
-                    GUI.color = Color.white;
-                }
+                // Still to research, or short of material, as a pill at the row's end.
+                if (flag != null) UiKit.Pill(width - 4f - Mathf.Min(UiKit.PillWidth(flag, null, locked ? LockedColor : Short), 130f), y + 5f, flag, locked ? LockedColor : Short, null, null, 130f);
                 TooltipHandler.TipRegion(row, TipOf(f, StuffFor(f)));
                 if (!locked && Widgets.ButtonInvisible(row)) Pick(f, !f.MadeFromStuff);
             }
             return h;
         }
 
-        private static float ChipsHeight(List<string> labels, float width)
-        {
-            float cx = 0f;
-            int lines = 1;
-            foreach (var l in labels)
-            {
-                float w = Text.CalcSize(l).x + 14f;
-                if (cx + w > width && cx > 0f)
-                {
-                    cx = 0f;
-                    lines++;
-                }
-                cx += w + 4f;
-            }
-            return lines * 26f;
-        }
+        /// <summary>The height chips take in rows across the width, with the gap under the last row.</summary>
+        private static float ChipsHeight(List<PlanningUi.Chip> chips, float width) =>
+            chips == null || chips.Count == 0 ? 0f : PlanningUi.ChipsHeight(chips, width, width) + 4f;
 
-        private static bool QuickButton(ref float x, float y, string label, bool active)
+        /// <summary>A quick pick as a chip (the floor's own picture when it has one), gold-edged when it is the one in use.</summary>
+        private static bool QuickButton(ref float x, float y, string label, bool active, TerrainDef floor)
         {
-            float w = Mathf.Min(Text.CalcSize(label).x + 20f, 260f);
-            var r = new Rect(x, y, w, 26f);
+            var chip = new PlanningUi.Chip(floor, label) { lit = active };
+            bool clicked = PlanningUi.ChipButton(x, y + 2f, chip, out float w, 260f);
             x += w + 6f;
-            GUI.color = active ? Chosen : Color.white;
-            bool clicked = UiKit.Button(r, label);
-            GUI.color = Color.white;
             return clicked;
         }
 

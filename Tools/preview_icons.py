@@ -86,6 +86,31 @@ NAMES = {
     "thrumbo": ["Thrumbo.png"],
     "muffalo": ["Muffalo east.png"],
     "healroot": ["Healroot.png"],
+    # Buildings, furniture and floors (the planning window and the building windows' preview).
+    "passive cooler": ["Passive cooler.png"],
+    "dining chair": ["Dining chair south.png"],
+    "hospital bed": ["Hospital bed.png"],
+    "shelf": ["Shelf south.png"],
+    "stool": ["Stool.png"],
+    "door": ["Door.png"],
+    "standing lamp": ["Standing lamp.png"],
+    "torch lamp": ["Torch lamp.png"],
+    "heater": ["Heater.png"],
+    "armchair": ["Armchair.png"],
+    "end table": ["End table.png"],
+    "plant pot": ["Plant pot.png"],
+    "bedroll": ["Bedroll.png"],
+    "double bed": ["Double bed.png"],
+    "electric smelter": ["Electric smelter.png"],
+    "fueled smithy": ["Fueled smithy.png"],
+    "drug lab": ["Drug lab.png"],
+    "flagstone": ["Flagstone.png"],
+    "steel tile": ["Steel tile.png"],
+    # The game's designators, as the Colony Manager's jobs are drawn.
+    "hunt": ["Hunt.png"],
+    "mine": ["Mine.png"],
+    "tame": ["Tame.png"],
+    "cut plants": ["CutPlants.png"],
 }
 
 _memo = {}
