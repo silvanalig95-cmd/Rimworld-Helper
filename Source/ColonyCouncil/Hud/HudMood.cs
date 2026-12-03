@@ -34,6 +34,8 @@ namespace ColonyCouncil
         public PawnMood mood;
         public float now, heading, minor = 0.35f, major = 0.2f, extreme = 0.05f;
         public bool inBreak;
+        /// <summary>The break hurts (a berserk, a tantrum): the colonist bar's own mark for it.</summary>
+        public bool aggro;
         public string breakLabel;
         public StrainBand band;
         public Wish wish;
@@ -129,6 +131,7 @@ namespace ColonyCouncil
                 h.extreme = h.mood.extreme;
             }
             h.inBreak = p.InMentalState;
+            h.aggro = h.inBreak && p.InAggroMentalState;
             h.breakLabel = h.inBreak ? p.MentalStateDef?.label : null;
             var heart = Heart.ForView(p);
             h.band = heart?.Band ?? StrainBand.Steady;

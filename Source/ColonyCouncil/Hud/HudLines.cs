@@ -34,6 +34,12 @@ namespace ColonyCouncil
         /// temperature line (Hud/Thermometer.cs: the outdoor temperature); below 0, the line's icon.
         /// </summary>
         public float thermo = -1f;
+        /// <summary>
+        /// In the icon's place, a person's face (a followed colonist or person), else the game's own picture in its own
+        /// colours (the colony's meal and medicine, a people's icon, a place's world icon); with neither, the line's icon.
+        /// </summary>
+        public Pawn face;
+        public UiKitRegion.Picture picture;
 
         // Rimfolk's own look (Hud/Look/HudLinesLook.cs): a value with a range as a bar beside it, made when gathered.
         /// <summary>The bar's share (days of food against the warning line, medicine against the advisor's, research done); below 0 for none.</summary>
@@ -91,7 +97,8 @@ namespace ColonyCouncil
             shown.Clear();
             foreach (int i in keep) shown.Add(visible[i]);
             moreText = hidden > 0 ? "CC_Pnl_AndMore".Translate(hidden).Resolve() : null;
-            if (Refined && st.compact)
+            // The compact cell's tooltip, made here in either look rather than joined every frame.
+            if (st.compact)
                 foreach (var l in shown)
                     l.compactTip = l.text + (l.tip.NullOrEmpty() ? "" : "\n\n" + l.tip);
         }
@@ -144,8 +151,11 @@ namespace ColonyCouncil
                 if (Over(row)) Widgets.DrawBoxSolid(row, UiKit.CardHover);
                 var c = l.Color;
                 float x = row.x + 2f;
+                var iconRect = new Rect(x, row.y + (rh - icon) / 2f, icon, icon);
                 if (l.thermo >= 0f && Thermometer.Ready) Thermometer.Draw(new Rect(x, row.y + 1f, icon, rh - 2f), l.thermo, l.ValueColor);
-                else if (l.icon != null) UiKit.Icon(new Rect(x, row.y + (rh - icon) / 2f, icon, icon), l.icon, level >= HudLevel.Soon ? c : UiKit.WithAlpha(UiKit.HeaderColor, 0.85f));
+                // A face or the game's own picture in its own colours, else the line's glyph.
+                else if (!UiKitHudTabs.Lead(iconRect, rh, l.face, l.picture, level >= HudLevel.Soon ? c : UiKit.Neutral) && l.icon != null)
+                    UiKit.Icon(iconRect, l.icon, level >= HudLevel.Soon ? c : UiKit.WithAlpha(UiKit.HeaderColor, 0.85f));
                 x += icon + Mathf.Round(5f * s);
                 if (compact)
                 {
@@ -161,7 +171,7 @@ namespace ColonyCouncil
                     else HudKit.Label(tr, l.text, level >= HudLevel.Soon ? c : l.quiet, main);
                 }
                 var line = l;
-                string full = compact ? l.text + (l.tip.NullOrEmpty() ? "" : "\n\n" + l.tip) : l.tip;
+                string full = compact ? l.compactTip ?? l.tip : l.tip;
                 // A line that is a link shows its preview instead of its tooltip while the preview shows.
                 if (!full.NullOrEmpty() && (l.thing.IsNone || Previews.Shown != l.thing)) Tip(row, full);
                 if (Clicked(row))

@@ -34,7 +34,8 @@ namespace ColonyCouncil
 
         protected override string FrameTitle => "CC_Pnl_OptionsTitle".Translate(HudLayout.Label(id)).Resolve();
 
-        protected override Texture2D FrameIcon => Icons.Pin;
+        /// <summary>The panel's own icon, the one on its card's title row, so the options say which panel they are for.</summary>
+        protected override Texture2D FrameIcon => HudIcons.For(id) ?? Icons.Pin;
 
         /// <summary>In Rimfolk's frame (key "PanelOptions"), its title in the title bar.</summary>
         public Dialog_HudPanel(string id) : base("PanelOptions")

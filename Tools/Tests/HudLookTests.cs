@@ -61,7 +61,8 @@ public static class HudLookTests
             C(SkinMath.Contrast(SkinMath.Ink, cell) >= SkinMath.TextContrast, $"a compact cell's initials on the {name} fill: {SkinMath.Contrast(SkinMath.Ink, cell):0.00}:1");
         }
         C(Code("Hud/Look/HudMoodBoardLook.cs").Contains("float a = h.now < h.major ? 0.3f + 0.15f * HudKit.Pulse : 0.4f;"), "the compact cells' fill is light enough under the initials");
-        C(Code("Hud/Look/HudWorkLook.cs").Contains("HudLook.Label(chip, mark, UiKit.Ink, GameFont.Tiny, TextAnchor.MiddleCenter);"), "a work mark's word in ink on its chip");
+        C(Code("Hud/Look/HudWorkLook.cs").Contains("HudLook.Label(new Rect(chip.x + lead, chip.y, chip.width - lead, ch), mark, UiKit.Ink, GameFont.Tiny, TextAnchor.MiddleCenter);"),
+            "a work mark's word in ink on its chip, after the game's picture of it (docs/ui-review/hud-tabs.md)");
         C(HudLookMath.Over(0xffffff, 0.5f, 0x000000) == 0x808080 && HudLookMath.Over(0x123456, 1f, 0xffffff) == 0x123456 && HudLookMath.Over(0x123456, 0f, 0xabcdef) == 0xabcdef,
             "a colour laid over a ground mixes as the eye sees it");
         C(Code("Hud/HudLook.cs").Contains("public static Color MoodInk(") && Code("Hud/Look/HudMoodBoardLook.cs").Contains("HudLook.MoodInk(")
@@ -205,7 +206,7 @@ public static class HudLookTests
         var panels = new (string file, string look, string classic)[]
         {
             ("Hud/HudMoodBoard.cs", "Hud/Look/HudMoodBoardLook.cs", "HudKit.MoodBar(new Rect(x, by, barW, bh), h.now, h.heading, h.minor, h.major, h.extreme);"),
-            ("Hud/HudLines.cs", "Hud/Look/HudLinesLook.cs", "if (l.icon != null) UiKit.Icon(new Rect(x, row.y + (rh - icon) / 2f, icon, icon), l.icon,"),
+            ("Hud/HudLines.cs", "Hud/Look/HudLinesLook.cs", "UiKit.Icon(iconRect, l.icon, level >= HudLevel.Soon ? c : UiKit.WithAlpha(UiKit.HeaderColor, 0.85f));"),
             ("Hud/HudAlerts.cs", "Hud/Look/HudAlertsLook.cs", "Widgets.DrawBoxSolid(new Rect(rr.x, rr.y + 2f, 2f, rr.height - 4f), row.priority >= 1 ? c : UiKit.WithAlpha(Color.white, 0.25f));"),
             ("Hud/HudHealth.cs", "Hud/Look/HudHealthLook.cs", "float nx = row.visual && row.health >= 0f ? DrawHealthMark(x, topY, topH, row, s) : x;"),
             ("Hud/HudWork.cs", "Hud/Look/HudWorkLook.cs", "right = Bars(rr, right, row, s, st);"),
@@ -281,7 +282,7 @@ public static class HudLookTests
             "an empty weapon slot read from the colony's kept choice, again only when it was made again (never made here)");
         C(facts.Contains("KitState.Missing") && facts.Contains("HeartTimeOff.KindOf(heart)") && facts.Contains("HeartTimeOff.UntilText("), "the kit's gaps, time off under way and when it ends");
         string board = Code("Hud/Look/HudMoodBoardLook.cs");
-        foreach (var mark in new[] { "Icons.Warning, UiKit.Danger", "Icons.Heart, HeartView.BandColor(h.band)", "HudIcons.DayOff", "HudIcons.KitGap", "Icons.Wishes", "Icons.CatIdeology" })
+        foreach (var mark in new[] { "bm ?? Icons.Warning, bm != null ? Color.white : UiKit.Danger", "Icons.Heart, HeartView.BandColor(h.band)", "HudIcons.DayOff", "HudIcons.KitGap", "Icons.Wishes", "Icons.CatIdeology" })
             C(board.Contains(mark), $"the mood board's row has its mark: {mark}");
         C(board.Contains("HudLook.HeartLine(") && Code("Hud/Look/HudHoverCardLook.cs").Contains("HudLook.HeartLine("), "the heart's line on a colonist's row and on the hover card");
         C(look.Contains("HeartMeterMath.StrainTicks") && look.Contains("HeartView.BandColor(band)") && look.Contains("HeartView.GoodColor"), "in the heart's meters' colours and at their marks");

@@ -257,7 +257,10 @@ namespace ColonyCouncil
                     var st = HudLayout.State(id);
                     string label = HudLayout.Label(id);
                     Text.Font = GameFont.Small;
-                    float w = Text.CalcSize(label).x + 32f;
+                    // Each panel by the icon on its card's title row, then its name and its box.
+                    var icon = HudIcons.For(id);
+                    float iw = icon != null ? 20f : 0f;
+                    float w = Text.CalcSize(label).x + 32f + iw;
                     // On to a second line when the first is full.
                     if (x > inRect.x && x + w > inRect.xMax)
                     {
@@ -265,7 +268,8 @@ namespace ColonyCouncil
                         y += 26f;
                     }
                     bool on = st.on;
-                    Widgets.CheckboxLabeled(new Rect(x, y, w, 24f), label, ref on);
+                    if (icon != null) UiKit.Icon(new Rect(x, y + 4f, 16f, 16f), icon, on ? UiKit.Gold : UiKit.Faint);
+                    Widgets.CheckboxLabeled(new Rect(x + iw, y, w - iw, 24f), label, ref on);
                     if (on != st.on) HudManager.SetPanel(id, on);
                     x += w + 12f;
                 }

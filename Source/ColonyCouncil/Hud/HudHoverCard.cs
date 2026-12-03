@@ -349,7 +349,7 @@ namespace ColonyCouncil
                     {
                         var con = c.concerns[i];
                         var color = HudKit.ColorOf(con.Level, con.Level == HudLevel.Worth ? UiKit.Ink : UiKit.Faint);
-                        if (con.icon != null) UiKit.Icon(new Rect(x, y + (line - icon) / 2f, icon, icon), con.icon, color);
+                        if (con.icon != null) UiKit.Icon(new Rect(x, y + (line - icon) / 2f, icon, icon), con.icon, con.IconColor(color));
                         var tr = new Rect(x + icon + 5f, y, w - icon - 5f, line);
                         bool below = i < c.actBelow.Count && c.actBelow[i];
                         if (con.act.NullOrEmpty()) HudKit.Label(tr, con.text, color, font);

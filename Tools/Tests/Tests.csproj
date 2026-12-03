@@ -496,5 +496,6 @@
     <Compile Include="../../Source/ColonyCouncil/UI/UiKitRegionMath.cs" Link="UiKitRegionMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/UiKitCards2Math.cs" Link="UiKitCards2Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/UiKitCouncilColonyMath.cs" Link="UiKitCouncilColonyMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/UiKitHudTabsMath.cs" Link="UiKitHudTabsMath.cs" />
   </ItemGroup>
 </Project>

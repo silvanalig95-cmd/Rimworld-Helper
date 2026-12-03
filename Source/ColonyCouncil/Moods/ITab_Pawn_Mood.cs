@@ -42,6 +42,9 @@ namespace ColonyCouncil
         /// <summary>The compact view's folds, open card and groups' places.</summary>
         private static readonly CompactState state = new CompactState(false);
 
+        /// <summary>The face at the head of the tab, as high as the title's line.</summary>
+        private const float HeadFace = 28f;
+
         public ITab_Pawn_Mood()
         {
             size = new Vector2(500f, 540f);
@@ -87,10 +90,12 @@ namespace ColonyCouncil
                 Rebuild(p, isCompact);
             }
             var rect = new Rect(0f, 0f, size.x, size.y).ContractedBy(10f);
-            UiKit.Icon(new Rect(rect.x, rect.y + 4f, 22f, 22f), Icons.Moods, MoodView.ColorFor(mood.now - mood.minor));
+            // Their face ringed in the colour of their mood, as the Story and Culture tabs head their pages with it.
+            UiKit.Portrait(new Rect(rect.x, rect.y + 1f, HeadFace, HeadFace), p, MoodView.ColorFor(mood.now - mood.minor));
             // The switch and the title keep clear of the tab's close button in the top right corner.
             float toggleW = MoodCompact.DrawViewToggle(rect.xMax - 14f, rect.y + 3f);
-            UiKit.LabelFit(new Rect(rect.x + 30f, rect.y, Mathf.Max(0f, rect.width - 30f - 14f - toggleW - 8f), 30f), title, Color.white, GameFont.Medium);
+            float tx = HeadFace + 6f;
+            UiKit.LabelFit(new Rect(rect.x + tx, rect.y, Mathf.Max(0f, rect.width - tx - 14f - toggleW - 8f), 30f), title, Color.white, GameFont.Medium);
             Text.Font = GameFont.Small;
             float y = rect.y + 32f;
             MoodView.DrawBar(new Rect(rect.x, y, rect.width, 18f), mood);

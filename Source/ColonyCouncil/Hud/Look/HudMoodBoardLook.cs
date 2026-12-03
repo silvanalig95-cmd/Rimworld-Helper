@@ -163,7 +163,12 @@ namespace ColonyCouncil
                 HudLook.Icon(mr, tex, c);
                 Tip(mr, tip);
             }
-            if (h.inBreak) Mark(Icons.Warning, UiKit.Danger, h.breakTip);
+            // A break by the colonist bar's own mark for it, in its own colours (the row is in the danger colour already).
+            if (h.inBreak)
+            {
+                var bm = UiKitHudTabs.BreakMark(h.aggro);
+                Mark(bm ?? Icons.Warning, bm != null ? Color.white : UiKit.Danger, h.breakTip);
+            }
             if (h.band >= StrainBand.Worn) Mark(Icons.Heart, HeartView.BandColor(h.band), h.bandTip);
             if (h.off != TimeOffKind.None) Mark(HudIcons.DayOff ?? Icons.Heart, h.off == TimeOffKind.BadDay ? UiKit.Soon : UiKit.Cool, h.offTip);
             if (h.kitGap) Mark(HudIcons.KitGap ?? Icons.Defenses, UiKit.Soon, h.kitTip);

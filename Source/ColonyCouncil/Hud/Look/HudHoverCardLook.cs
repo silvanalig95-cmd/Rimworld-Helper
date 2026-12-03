@@ -145,7 +145,7 @@ namespace ColonyCouncil
                     float rowH = below ? line * 2f : line;
                     HudLook.Stripe(new Rect(x, y, w, rowH), level, s);
                     var tex = con.icon ?? HudLook.LevelIcon(level);
-                    if (tex != null) HudLook.Icon(HudLook.IconAt(ix, y, line, icon), tex, color);
+                    if (tex != null) HudLook.Icon(HudLook.IconAt(ix, y, line, icon), tex, con.icon != null ? con.IconColor(color) : color);
                     var tr = new Rect(ix + icon + 5f, y, Mathf.Max(0f, x + w - ix - icon - 5f), line);
                     if (!below) HudLook.Label(tr, i < c.joined.Count ? c.joined[i] : con.text, color, font);
                     else

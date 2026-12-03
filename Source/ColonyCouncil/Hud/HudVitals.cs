@@ -11,7 +11,9 @@ namespace ColonyCouncil
     /// medicine, the power grid's balance, the outdoor temperature and the next season, days since the last raid, and
     /// the research under way. Each goes orange or red when it runs low (food by the settings' lines, which start at the
     /// advisor's own; medicine at the advisor's two per colonist). A click goes where it can be dealt with: the advisor,
-    /// the temperature overlay, the defenses, the research tab.
+    /// the temperature overlay, the defenses, the research tab. Food and medicine show the game's own icon of the meal and
+    /// the medicine the colony keeps most of (docs/ui-review/hud-tabs.md); the rest keep Rimfolk's glyphs, the game having
+    /// no picture of power, a raid's days or the research as such.
     /// </summary>
     public class HudVitals : HudLinesPanel
     {
@@ -33,6 +35,10 @@ namespace ColonyCouncil
         private int comfortTick = -1;
         private Map comfortMap;
         private readonly System.Collections.Generic.List<FloatRange> comfort = new System.Collections.Generic.List<FloatRange>();
+
+        // The food and medicine lines by the colony's own meal and medicine (what it holds most of, any mod's alike), looked for
+        // every few seconds (UiKitHudTabs.Stock).
+        private readonly UiKitHudTabs.Stock mealPicture = new UiKitHudTabs.Stock(), medicinePicture = new UiKitHudTabs.Stock();
 
         public HudVitals() : base(HudLayout.Vitals)
         {
@@ -72,6 +78,8 @@ namespace ColonyCouncil
             string value = none ? "-" : "CC_Pnl_DaysValue".Translate(days < 10f ? days.ToString("0.#") : days.ToString("0")).Resolve();
             string tip = Tip("CC_Pnl_FoodTip".Translate(days.ToString("0.#"), warn.ToString("0"), bad.ToString("0")).Resolve(), HudKit.T("CC_Pnl_ClickAdvisor"));
             var line = Add(PartFood, Icons.CatFood, HudKit.T("CC_Pnl_Food"), value, none ? 10f : HudRank.Food(days, warn, bad), tip, () => MainTabWindow_Council.OpenTab("Priorities"));
+            // By the meal the colony keeps most of (a simple meal when it keeps none), as the game's resource list shows it.
+            line.picture = mealPicture.Of(map, UiKitHudTabs.Meals, ThingDefOf.MealSimple);
             // Rimfolk's look: the days as a bar, the warning line at its middle and the bad one before it.
             if (!none)
             {
@@ -95,6 +103,8 @@ namespace ColonyCouncil
                 HudKit.T("CC_Pnl_ClickAdvisor"));
             var line = Add(PartMedicine, Icons.CatHealth, HudKit.T("CC_Pnl_Medicine"), meds.ToString(), HudRank.Medicine(meds, colonists, tending, MedicinePerColonist), tip,
                 () => MainTabWindow_Council.OpenTab("Priorities"));
+            // By the medicine the colony keeps most of (industrial medicine when it keeps none).
+            line.picture = medicinePicture.Of(map, ThingCategoryDefOf.Medicine, ThingDefOf.MedicineIndustrial);
             // Rimfolk's look: the count as a bar, the advisor's line (two for each colonist) at its middle.
             if (colonists > 0)
             {
