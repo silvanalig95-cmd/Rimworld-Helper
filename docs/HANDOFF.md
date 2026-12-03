@@ -1091,6 +1091,20 @@ most sense." So, in this order, three builds at a time:
   record's field); (C) the game giving someone of a faction a picture of that faction first, a hostile raider a raider's
   picture, the raider's word lifted when they join (the face kept; a calmer picture made in the Studio from the one they
   hold). "Please propose A to C to me before building."
+  Proposed to the player the same day, waiting for their word (the facts: the matcher has no faction field; the
+  faction only gives the age of the clothes; ordinary looks are required one way and preferred at 0.75, special looks
+  required both ways; a kept face stays on joining, prisoners and slaves counting as the colony's own; no shared
+  raider test exists): (A) a new catalogue file `docs/portrait-art/catalogue/factions.csv`, one row per humanlike
+  faction the player's enabled mods add, Rimfolk's peoples included (about 95; player factions, insects, mechanoids and
+  monsters left out): `faction,family,label,mod,age,ages,hostile,kinds,wear,carry,colours,prompt,howCommon,notes`, the
+  wear and carry from the pawn kinds' apparel and weapon tags and Rimfolk's own defs, `family` for factions that dress
+  alike (the three tribes, VFE Medieval 2's kingdoms and clans); (B) a new record field and batch-list column `faction`
+  (a def name or a family word), and a new look `raider` in looks.csv that the game sets by itself; (C) a picture with a
+  faction goes only to that faction's people and is ranked first for them (weight about 4, so only a clearly different
+  hair colour or skin keeps a plain one ahead); a raider picture only to someone hostile who comes to attack (in a raid,
+  siege or hostile group on the colony's map, or a member of an always-hostile faction), ranked first for them the same
+  way; on joining (colonist or slave) the face is kept, `people.csv` notes "was a raider, joined", and a picture the Studio
+  makes from the one they hold (same `character`, no `raider`) becomes theirs by itself.
 - **To do when the player asks (3 December 2026): meals a poor cook made.** The player: "When a meal causes food
   poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
   kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.
