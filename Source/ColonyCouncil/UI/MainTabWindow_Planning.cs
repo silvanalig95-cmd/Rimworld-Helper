@@ -156,7 +156,7 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>A view's header extras: its modes, the one lit, and the "?" to the page's article.</summary>
+        /// <summary>A view's header extras: its modes, the one lit, the "?" to the page's article and the gear to its part of the settings.</summary>
         private static ViewHeadModel Head(string view)
         {
             if (!heads.TryGetValue(view, out var h))
@@ -178,6 +178,7 @@ namespace ColonyCouncil
             }
             h.lit = modes.IndexOf(page);
             h.article = PagesMath.ArticleOf(page);
+            h.settings = PagesMath.SettingsOf(page);
             return h;
         }
 

@@ -4,9 +4,8 @@
   <!-- Guards on contract and escorts, and the colony's request board (Source/ColonyCouncil/Services/Hired*.cs, Guards*.cs,
        Escorts.cs; docs/hired-work.md). The bounty's own words are in Rimfolk_Services.xml. -->
 
-  <!-- The Defense window's second view: the board -->
+  <!-- The board: the council window's fifth view, Hired help (its tab's tooltip is CC_View_Tip_Hired, Rimfolk_HiredMove.xml) -->
   <CC_Tab_Hired>Hired help</CC_Tab_Hired>
-  <CC_Tab_Hired_Tip>The colony's request board: guards, escorts, bounties, builders, harvest hands, carriers, a doctor, a master or a tamer asked for, the offers that came, and the contracts it keeps.</CC_Tab_Hired_Tip>
   <CC_Hire_Board_Title>Hired help</CC_Hire_Board_Title>
   <CC_Hire_Board_Sub>What the colony asks of outsiders, the offers that come back, and the contracts it keeps and pays.</CC_Hire_Board_Sub>
   <CC_Hire_Board_Stat>{LIVE} under way, {OPEN} asked</CC_Hire_Board_Stat>
@@ -284,6 +283,6 @@
   <CC_Camp_End_hiredLosses>The {NAME} from {FACTION} lost too many of their own. They struck their camp {PLACE} and went home with their dead.</CC_Camp_End_hiredLosses>
 
   <!-- The dealings: guards are hired on the board now -->
-  <CC_Hire_Deal_OnBoard>Guards are hired on the Defense window's Hired help page now, where any people at peace with the colony can answer.</CC_Hire_Deal_OnBoard>
+  <CC_Hire_Deal_OnBoard>Guards are hired on the council window's Hired help page now, where any people at peace with the colony can answer.</CC_Hire_Deal_OnBoard>
 
 </LanguageData>

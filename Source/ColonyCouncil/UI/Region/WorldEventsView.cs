@@ -89,7 +89,7 @@ namespace ColonyCouncil
             bool on = ColonyCouncilMod.Settings?.worldSituations ?? false;
             StripWords(on);
             float top = UiKit.ViewHeader(rect, Icons.WorldEvent ?? Icons.World, "CC_Tab_Events".Translate(), "CC_WEv_Line".Translate(), stat, null, 0f, null,
-                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.Events) });
+                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.Events), settings = PagesMath.SettingsOf(RegionView.Events) });
             float sy = rect.y + top + 2f;
             if (running.Count > 0 || over.Count > 0)
             {

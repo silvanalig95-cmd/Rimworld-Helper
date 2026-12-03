@@ -389,6 +389,8 @@ namespace ColonyCouncil
             y = Face(m, x, y, w) + SectionGap;
             // The enemies on the land now, by group, each with its bounty's act (Services/BountyPanels.cs).
             y = BountyPanels.DefenseSection(x, y, w, s.map) + SectionGap;
+            // Guards, escorts and bounties: hired on the council window's Hired help, a click away from here.
+            y = HiredCard(x, y, w, s.map) + SectionGap;
             y = Fight(m, x, y, w) + SectionGap;
             y = Stand(m, x, y, w) + SectionGap;
             y = Facts(x, y, w, "CC_Def_Card_How".Translate(), "how", m.how);
@@ -566,6 +568,71 @@ namespace ColonyCouncil
             }
             Text.Font = GameFont.Small;
             return y;
+        }
+
+        // ---------------- Guards, escorts and bounties ----------------
+
+        private static string hiredTitle, hiredNone, hiredOpen, hiredOpenTip;
+        private static readonly string[] hiredKindTips = new string[3];
+        private static readonly HiredWork[] HiredKinds = { HiredWork.Guards, HiredWork.Escort, HiredWork.Bounty };
+        private static readonly int[] hiredLive = new int[3];
+        private static int hiredLiveFor = -1;
+        private static string hiredLiveWord;
+
+        /// <summary>
+        /// Guards, escorts and bounties: hired on the council window's Hired help since it left this window (the player,
+        /// 3 December 2026: "the hired help doesn't make sense under the defense menu, since it doesn't just include defensive
+        /// options"), so a small card here under the enemies on the land: the board's icon and the three kinds by theirs, each
+        /// lit while one is under way at this home, how many, and a button that opens Hired help. Returns the y under it.
+        /// </summary>
+        private static float HiredCard(float x, float y, float w, Map map)
+        {
+            const float h = 58f, icon = 16f;
+            var card = new Rect(x, y, w, h);
+            UiKit.Card(card, null, false, false);
+            hiredTitle ??= "CC_DefHired_Title".Translate().Resolve();
+            hiredNone ??= "CC_DefHired_None".Translate().Resolve();
+            hiredOpen ??= "CC_DefHired_Open".Translate().Resolve();
+            hiredOpenTip ??= "CC_DefHired_OpenTip".Translate().Resolve();
+            UiKit.Icon(new Rect(x + 10f, y + 8f, 20f, 20f), HiredUi.BoardIcon, UiKit.Gold);
+            UiKit.LabelFit(new Rect(x + 38f, y + 6f, w - 46f, 24f), hiredTitle, UiKit.Ink);
+            // What is under way at this home, of the three.
+            int all = 0;
+            for (int k = 0; k < 3; k++) hiredLive[k] = 0;
+            var book = ServiceBook.Instance;
+            if (book != null)
+                foreach (var c in book.contracts)
+                {
+                    if (c == null || !c.Live || c.home != map) continue;
+                    int at = System.Array.IndexOf(HiredKinds, c.kind);
+                    if (at < 0) continue;
+                    hiredLive[at]++;
+                    all++;
+                }
+            float bw = UiKit.ActButtonWidth(hiredOpen);
+            var button = new Rect(card.xMax - bw - 8f, y + 29f, bw, 24f);
+            float cx = x + 38f;
+            for (int k = 0; k < 3; k++)
+            {
+                var r = new Rect(cx, y + 33f, icon, icon);
+                UiKit.Icon(r, HiredUi.KindIcon(HiredKinds[k]), hiredLive[k] > 0 ? UiKit.Good : UiKit.WithAlpha(UiKit.Faint, 0.6f));
+                hiredKindTips[k] ??= ("CC_Hire_Ask_" + HiredKinds[k]).Translate().Resolve();
+                TooltipHandler.TipRegion(r, hiredKindTips[k]);
+                cx += icon + 5f;
+            }
+            if (all > 0 && hiredLiveFor != all)
+            {
+                hiredLiveFor = all;
+                hiredLiveWord = "CC_DefHired_Live".Translate(all.Named("COUNT")).Resolve();
+            }
+            UiKit.LabelFit(new Rect(cx + 4f, y + 30f, Mathf.Max(0f, button.x - cx - 10f), 22f), all > 0 ? hiredLiveWord : hiredNone, all > 0 ? UiKit.Good : UiKit.Faint,
+                GameFont.Tiny);
+            if (UiKit.ActButton(button, hiredOpen, null, hiredOpenTip))
+            {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                Pages.Open("Hired");
+            }
+            return y + h;
         }
 
         // ---------------- The little map ----------------

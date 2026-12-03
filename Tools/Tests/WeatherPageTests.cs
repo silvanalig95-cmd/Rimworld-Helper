@@ -90,7 +90,7 @@ public static class WeatherPageTests
           && weatherArticle.Element("tip")!.Value.Contains("region window's Weather tab") && !weatherArticle.ToString().Contains("Colony view"),
             "the Almanac's weather page says where it is now");
         string guideText = File.ReadAllText(Path.Combine(root, "Defs", "AlmanacArticleDefs", "Almanac_Guide.xml"));
-        C(guideText.Contains("Colony (the overview, the calendar, the chronicle).") && guideText.Contains("The region window has seven views")
+        C(guideText.Contains("Colony (the overview, the calendar, the chronicle) and Hired help") && guideText.Contains("The region window has seven views")
           && guideText.Contains("The region window's Weather view"), "the Almanac's guide to the windows names it in the region window");
 
         // ================= The model, from a sample record =================

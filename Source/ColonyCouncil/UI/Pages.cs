@@ -153,9 +153,7 @@ namespace ColonyCouncil
                     case RimfolkWindow.Planning:
                         MainTabWindow_Planning.Select(page);
                         break;
-                    case RimfolkWindow.Defense:
-                        MainTabWindow_Defenses.Select(page);
-                        break;
+                    // The defense window has the one page.
                     case RimfolkWindow.Council:
                         MainTabWindow_Council.Select(page);
                         break;

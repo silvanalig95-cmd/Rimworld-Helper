@@ -9,8 +9,9 @@ namespace ColonyCouncil
 {
     /// <summary>
     /// What a view's header carries besides what its page says of itself: its modes (the same things shown another
-    /// way), the one lit, what a click on another does, and its Almanac article for the "?". A window makes one per view
-    /// and keeps it; its labels change only when their counts do.
+    /// way), the one lit, what a click on another does, its Almanac article for the "?", and its part of Rimfolk's
+    /// settings for the gear beside the "?". A window makes one per view and keeps it; its labels change only when their
+    /// counts do.
     /// </summary>
     public sealed class ViewHeadModel
     {
@@ -20,6 +21,8 @@ namespace ColonyCouncil
         public Action<int> pick;
         /// <summary>The Almanac article the "?" opens (its defName), or null for no "?".</summary>
         public string article;
+        /// <summary>The part of Rimfolk's settings the gear opens (a section's heading key, PagesMath.SettingsOf), or null for no gear.</summary>
+        public string settings;
 
         public bool HasModes => labels.Count > 1;
     }
@@ -86,9 +89,9 @@ namespace ColonyCouncil
     {
         /// <summary>
         /// A view's header (docs/design/interface.md, "The look", component 1): its icon, title, one line saying what it
-        /// is, the stat on the right and a "?" to its Almanac article beside it, then its modes as a row of small buttons
-        /// (component 2), one lit. <paramref name="reserveRight"/> leaves the page's own controls their room on the
-        /// right. Returns its height with the space below it.
+        /// is, the stat on the right, a "?" to its Almanac article beside it and the gear to its part of Rimfolk's settings
+        /// left of the "?", then its modes as a row of small buttons (component 2), one lit. <paramref name="reserveRight"/>
+        /// leaves the page's own controls their room on the right. Returns its height with the space below it.
         /// </summary>
         public static float ViewHeader(Rect rect, Texture2D icon, string title, string subtitle, string stat, Color? statColor, float reserveRight, string tip,
             ViewHeadModel extras)
@@ -101,11 +104,18 @@ namespace ColonyCouncil
             }
             float right = Mathf.Max(x, rect.xMax - reserveRight);
             var article = extras?.article == null ? null : DefDatabase<AlmanacArticleDef>.GetNamedSilentFail(extras.article);
-            if (article != null)
+            string settings = extras?.settings;
+            // The line under the title runs on under the buttons, to the "?"'s right edge.
+            float lineRight = right;
+            if (article != null || settings != null)
             {
-                float hx = rect.x + ViewHeadMath.HelpX(rect.width, reserveRight, x - rect.x, out float r);
-                HelpButton(new Rect(hx, rect.y + 6f, ViewHeadMath.Help, ViewHeadMath.Help), article);
+                // The "?" at the right; the gear left of it, or in the "?"'s place on a view without one.
+                float hx = rect.x + ViewHeadMath.HelpX(rect.width, reserveRight, x - rect.x, article != null && settings != null, out float gx, out float r);
+                if (article != null) HelpButton(new Rect(hx, rect.y + 6f, ViewHeadMath.Help, ViewHeadMath.Help), article);
+                float gearAt = article == null ? hx : gx >= 0f ? rect.x + gx : -1f;
+                if (settings != null && gearAt >= rect.x) SettingsButton(new Rect(gearAt, rect.y + 6f, ViewHeadMath.Help, ViewHeadMath.Help), settings);
                 right = rect.x + r;
+                lineRight = hx + ViewHeadMath.Help;
             }
             float statW = 0f;
             if (!stat.NullOrEmpty())
@@ -116,7 +126,6 @@ namespace ColonyCouncil
                 statW += 10f;
             }
             LabelFit(new Rect(x, rect.y + 1f, Mathf.Max(0f, right - statW - x), 32f), title, Ink, GameFont.Medium);
-            float lineRight = article != null ? right + ViewHeadMath.HelpGap + ViewHeadMath.Help : right;
             // With more than one colony, the colony in view in a chip at the end of the line, a click away from another (UI/ColonyView.cs).
             float chip = ColonyView.Chip(lineRight, rect.y + 30f, Mathf.Max(0f, (lineRight - x) * 0.45f));
             if (chip > 0f) lineRight -= chip + 8f;
@@ -234,6 +243,36 @@ namespace ColonyCouncil
             if (!Widgets.ButtonInvisible(r, false)) return;
             SoundDefOf.Click.PlayOneShotOnCamera();
             Window_Almanac.Open(article);
+        }
+
+        private static readonly Dictionary<string, string> gearTips = new Dictionary<string, string>();
+
+        /// <summary>
+        /// The gear beside a view's "?" (the player, 3 December 2026: "i know we added quicker shortcuts to the rimfolk
+        /// settings somewhere, but i can't find them"): Rimfolk's settings opened at <paramref name="section"/>, the part
+        /// about this view (PagesMath.SettingsOf), or at their top. As large as the "?" and lit as it is under the mouse,
+        /// in either look; its picture the game's own gear, or Rimfolk's where the game has none (Icons.Gear).
+        /// </summary>
+        public static void SettingsButton(Rect r, string section)
+        {
+            bool over = Mouse.IsOver(r);
+            if (own) RoundBox(r, over ? RaisedHover : Raised, over ? WithAlpha(Accent, 0.7f) : Edge, SkinMath.RadiusCard);
+            else Widgets.DrawBoxSolidWithOutline(r, over ? CardHover : CardFill, over ? WithAlpha(Gold, 0.7f) : CardBorder);
+            var gear = Icons.Gear;
+            if (gear != null) Icon(r.ContractedBy(4f), gear, over ? Gold : Faint);
+            else LabelFit(r, "*", over ? Gold : Faint, GameFont.Small, TextAnchor.MiddleCenter);
+            string key = section ?? PagesMath.SettingsTop;
+            if (!gearTips.TryGetValue(key, out var tip))
+            {
+                tip = key == PagesMath.SettingsTop || !key.CanTranslate()
+                    ? "CC_Gear_TipTop".Translate().Resolve()
+                    : "CC_Gear_Tip".Translate(key.Translate().Named("PART")).Resolve();
+                gearTips[key] = tip;
+            }
+            TooltipHandler.TipRegion(r, tip);
+            if (!Widgets.ButtonInvisible(r, false)) return;
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            SettingsWindow.Open(key);
         }
     }
 }

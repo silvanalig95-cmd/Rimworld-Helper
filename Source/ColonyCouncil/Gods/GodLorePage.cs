@@ -141,7 +141,7 @@ namespace ColonyCouncil
             if (lore != null) Refresh(lore);
             string stat = pages.Count > 0 ? "CC_GodLore_Stat".Translate(pages.Count.Named("COUNT")).Resolve() : null;
             float top = UiKit.ViewHeader(rect, Icons.Journal ?? Icons.Chronicle, "CC_Tab_Gods".Translate(), line, stat, null, 0f, null,
-                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.Gods) });
+                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.Gods), settings = PagesMath.SettingsOf(RegionView.Gods) });
             var body = new Rect(rect.x, rect.y + top + 4f, rect.width, rect.height - top - 4f);
             if (!Gods.On || lore == null)
             {

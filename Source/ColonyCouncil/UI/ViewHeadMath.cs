@@ -4,7 +4,7 @@ namespace ColonyCouncil
 {
     /// <summary>
     /// The measures of a view's header (docs/design/interface.md, "The look", components 1 and 2): the icon, the title
-    /// with the stat and the "?" on the right of its first line, the one line saying what it is under it, and, for a view
+    /// with the stat, the settings' gear and the "?" on the right of its first line, the one line saying what it is under it, and, for a view
     /// with modes, a row of small buttons under that, one lit. The modes keep their place whatever the title, so the
     /// buttons don't move under the mouse from one mode to the next. Pure: Tools/Tests checks it.
     /// </summary>
@@ -19,6 +19,8 @@ namespace ColonyCouncil
         public const float IconSpace = 42f;
         /// <summary>The "?" button, and the gap before what lies right of it.</summary>
         public const float Help = 22f, HelpGap = 8f;
+        /// <summary>The gap between the settings' gear and the "?" right of it (the gear is as large as the "?").</summary>
+        public const float GearGap = 4f;
         public const float ModeGap = 4f;
         /// <summary>Room around a mode's label, and the least a squeezed mode keeps.</summary>
         public const float ModePad = 20f, MinMode = 36f;
@@ -32,11 +34,20 @@ namespace ColonyCouncil
         /// The "?" button's left edge in a header <paramref name="width"/> wide whose last <paramref name="reserveRight"/>
         /// pixels hold the page's own controls; the right edge left for the stat is <paramref name="right"/>.
         /// </summary>
-        public static float HelpX(float width, float reserveRight, float iconSpace, out float right)
+        public static float HelpX(float width, float reserveRight, float iconSpace, out float right) => HelpX(width, reserveRight, iconSpace, false, out _, out right);
+
+        /// <summary>
+        /// The "?" button's left edge as above, and with <paramref name="gear"/> the settings' gear left of it
+        /// (<paramref name="gearX"/>, as large as the "?", <see cref="GearGap"/> between them); the stat then ends left of the
+        /// gear. Without the gear, or in a header too narrow for it beside the "?" (then -1), <paramref name="gearX"/> is not
+        /// drawn and the stat ends left of the "?".
+        /// </summary>
+        public static float HelpX(float width, float reserveRight, float iconSpace, bool gear, out float gearX, out float right)
         {
             float edge = Math.Max(iconSpace, width - reserveRight);
             float x = Math.Max(iconSpace, edge - Help);
-            right = Math.Max(iconSpace, x - HelpGap);
+            gearX = gear && x - GearGap - Help >= iconSpace ? x - GearGap - Help : -1f;
+            right = Math.Max(iconSpace, (gearX >= 0f ? gearX : x) - HelpGap);
             return x;
         }
 

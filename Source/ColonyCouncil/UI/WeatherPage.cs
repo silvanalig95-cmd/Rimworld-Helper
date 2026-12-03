@@ -222,7 +222,7 @@ namespace ColonyCouncil
             }
             var m = model;
             float top = UiKit.ViewHeader(rect, Icon ?? Icons.World, m.title, m.sub, m.stat, null, 0f, null,
-                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.Weather) });
+                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.Weather), settings = PagesMath.SettingsOf(RegionView.Weather) });
             if (m.homes.Count > 1) top += HomeChips(m, rect.x, rect.y + top, rect.width) + 6f;
             var outRect = new Rect(rect.x, rect.y + top, rect.width, rect.height - top);
             if (m.empty != null)
