@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""
+The game's own icons for Rimfolk's design previews (Tools/*_preview.py). The player, 3 December 2026: "in your mockup, for
+example the wood symbol, is this then taken from the game symbol or do you create your own one? ideally always use existing
+game images when possible". In the game Rimfolk's windows draw each thing by its own icon (ThingDef.uiIcon, the game's
+designators and commands); a preview made here has no game, so this fetches the same pictures from the RimWorld wiki once
+and keeps them in Tools/.preview-cache (not committed). Without the network, or with PREVIEW_ICONS=0, every call returns
+None and the preview draws its simple stand-in instead.
+
+    from preview_icons import icon
+    im = icon("wood", 18)          # an RGBA image 18 px square, or None
+
+A key is one of NAMES below, or a wiki file name itself ("Wood log.png"). A stack's icon is the game's biggest pile (the
+wiki's "c" picture), as the game shows it in a list.
+"""
+import io
+import os
+import urllib.parse
+import urllib.request
+
+try:
+    from PIL import Image
+except ImportError:  # the previews need Pillow anyway
+    Image = None
+
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".preview-cache")
+WIKI = "https://rimworldwiki.com/wiki/Special:FilePath/"
+
+# Rimfolk's names for the things its previews show, each with the wiki's pictures to try in order.
+NAMES = {
+    "silver": ["Silver c.png", "Silver.png"],
+    "gold": ["Gold c.png", "Gold.png"],
+    "wood": ["Wood log c.png", "Wood log.png"],
+    "steel": ["Steel c.png", "Steel.png"],
+    "plasteel": ["Plasteel c.png", "Plasteel.png"],
+    "blocks": ["Granite blocks c.png", "Granite blocks.png"],
+    "marble": ["Marble blocks c.png", "Marble blocks.png"],
+    "components": ["Component.png"],
+    "advanced components": ["Advanced component.png"],
+    "uranium": ["Uranium c.png", "Uranium.png"],
+    "jade": ["Jade c.png", "Jade.png"],
+    "cloth": ["Cloth c.png", "Cloth b.png"],
+    "leather": ["Muffalo leather c.png", "Muffalo leather.png"],
+    "wool": ["Wool c.png", "Wool.png"],
+    "hyperweave": ["Hyperweave c.png", "Hyperweave.png"],
+    "medicine": ["Medicine industrial c.png", "Medicine industrial a.png"],
+    "herbal medicine": ["Herbal medicine c.png", "Herbal medicine.png"],
+    "glitterworld medicine": ["Glitterworld medicine c.png", "Glitterworld medicine.png"],
+    "simple meal": ["Simple meal c.png", "Simple meal a.png"],
+    "fine meal": ["Fine meal c.png", "Fine meal a.png"],
+    "lavish meal": ["Lavish meal c.png", "Lavish meal a.png"],
+    "survival meal": ["Packaged survival meal c.png", "Packaged survival meal a.png"],
+    "pemmican": ["Pemmican c.png", "Pemmican.png"],
+    "corn": ["Corn c.png", "Corn.png"],
+    "rice": ["Rice c.png", "Rice.png"],
+    "potatoes": ["Potatoes c.png", "Potatoes.png"],
+    "berries": ["Berries c.png", "Berries.png"],
+    "milk": ["Milk c.png", "Milk.png"],
+    "beer": ["Beer c.png", "Beer.png"],
+    "hops": ["Hops c.png", "Hops.png"],
+    "smokeleaf": ["Smokeleaf joint c.png", "Smokeleaf joint.png"],
+    "psychite tea": ["Psychite tea.png"],
+    "chemfuel": ["Chemfuel c.png", "Chemfuel.png"],
+    "kibble": ["Kibble c.png", "Kibble.png"],
+    "textbook": ["Textbook.png"],
+    "wall": ["Wall.png"],
+    "campfire": ["Campfire.png"],
+    "bed": ["Bed.png"],
+    "longsword": ["Longsword.png"],
+    "spear": ["Spear.png"],
+    "mace": ["Mace.png"],
+    "club": ["Club.png"],
+    "knife": ["Knife.png"],
+    "gladius": ["Gladius.png"],
+    "revolver": ["Revolver.png"],
+    "bolt-action rifle": ["Bolt-action rifle.png"],
+    "assault rifle": ["Assault rifle.png"],
+    "parka": ["Parka.png"],
+    "duster": ["Duster.png"],
+    "tribalwear": ["Tribalwear.png"],
+    "flak vest": ["Flak vest.png"],
+    "cowboy hat": ["Cowboy hat.png"],
+    "tuque": ["Tuque.png"],
+    "husky": ["Husky.png"],
+    "elephant": ["Elephant.png"],
+    "thrumbo": ["Thrumbo.png"],
+    "muffalo": ["Muffalo east.png"],
+    "healroot": ["Healroot.png"],
+}
+
+_memo = {}
+
+
+def _enabled():
+    return Image is not None and os.environ.get("PREVIEW_ICONS", "1") != "0"
+
+
+def _fetch(file_name):
+    """The wiki's picture by its file name, from the cache or fetched once; None when it can't be had."""
+    safe = file_name.replace("/", "_").replace(" ", "_")
+    path = os.path.join(CACHE, safe)
+    miss = path + ".missing"
+    if os.path.exists(path):
+        return path
+    if os.path.exists(miss):
+        return None
+    try:
+        os.makedirs(CACHE, exist_ok=True)
+        url = WIKI + urllib.parse.quote(file_name.replace(" ", "_"))
+        req = urllib.request.Request(url, headers={"User-Agent": "rimfolk-preview-icons/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = r.read()
+        Image.open(io.BytesIO(data)).verify()
+        with open(path, "wb") as f:
+            f.write(data)
+        return path
+    except Exception as e:  # a missing picture is remembered; a network fault is not, so the next run tries again
+        if "404" in str(e):
+            try:
+                open(miss, "w").close()
+            except OSError:
+                pass
+        return None
+
+
+def icon(key, size=16):
+    """The game's icon for a key, fitted into a square of the given size (kept in proportion), or None."""
+    if not _enabled():
+        return None
+    memo = (key, size)
+    if memo in _memo:
+        return _memo[memo]
+    names = NAMES.get(key.lower(), [key])
+    out = None
+    for name in names:
+        path = _fetch(name)
+        if path is None:
+            continue
+        try:
+            im = Image.open(path).convert("RGBA")
+            bbox = im.getbbox()
+            if bbox:
+                im = im.crop(bbox)
+            im.thumbnail((size, size), Image.LANCZOS)
+            sq = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+            sq.paste(im, ((size - im.width) // 2, (size - im.height) // 2), im)
+            out = sq
+            break
+        except Exception:
+            continue
+    _memo[memo] = out
+    return out
+
+
+def paste(img, key, x, y, size=16):
+    """Pastes the game's icon for a key onto a Pillow image at (x, y); True when it did, False to draw a stand-in."""
+    im = icon(key, size)
+    if im is None:
+        return False
+    img.alpha_composite(im, (int(x), int(y))) if img.mode == "RGBA" else img.paste(im, (int(x), int(y)), im)
+    return True
+
+
+if __name__ == "__main__":
+    got = [k for k in NAMES if icon(k, 32) is not None]
+    print("%d of %d icons: %s" % (len(got), len(NAMES), ", ".join(sorted(set(NAMES) - set(got))) or "all there"))

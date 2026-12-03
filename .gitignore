@@ -9,3 +9,4 @@ Tools/**/obj/
 .claude/worktrees/
 __pycache__/
 *.pyc
+Tools/.preview-cache/
