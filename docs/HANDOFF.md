@@ -1069,6 +1069,11 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Under way (3 December 2026, the player's request): the weather page in the region window, drawn rather than told.**
+  The player, after 0.401.0: "All right, weather menu looks good so far. Now, I think this would fit better as a tab
+  under the region menu rather than under the council. And really think how to best visually represent all the
+  information in the weather, because that is really kind of where you can shine a lot. Having great visual
+  representation of all the stats and effects and temperatures, etc., etc."
 - **Done (3 December 2026, 0.402.0, the player's report): what others are doing, with RimHUD.** The player, with two
   screenshots: Rimfolk's RimHUD line ("Doing ... Begging for goods: wandering.") sat in the value column, not bold,
   beside RimHUD's own Equipped, unlike RimHUD's "Activity: <bold>" line: "If this could just be identical as the
