@@ -6,7 +6,6 @@
 
 Source/ColonyCouncil/Camps/CampKindsLand.cs KnowledgeCategoryDefOf.Basic only after CampLand.StudyOpen(), which asks ModsConfig.AnomalyActive and the def first
 Source/ColonyCouncil/Colonies/Landing.cs ThingDefOf.VoidMonolith only with an old monolith in hand (Find.Anomaly.monolith), which only Anomaly makes
-Source/ColonyCouncil/Dilemmas/DilemmaWorkers_Variety.cs SlaveInteractionModeDefOf.Emancipate only for one IsSlaveOfColony, and slaves are Ideology's
 Source/ColonyCouncil/Dilemmas/DilemmaWorkers_YearFour.cs PreceptDefOf.IdeoRole_Moralist held in a local and checked for null before use, on a faith that only Ideology has
 Source/ColonyCouncil/Faith/FaithEvenings.cs PreceptDefOf.IdeoRole_Moralist held in a local and checked for null before use, on a faith that only Ideology has
 Source/ColonyCouncil/Faith/FaithPeople.cs StatDefOf.ConversionPower only after Faiths.Holds for both, which asks ModsConfig.IdeologyActive
