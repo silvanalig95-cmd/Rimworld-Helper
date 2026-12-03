@@ -1089,6 +1089,14 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+- **Under way (3 December 2026, the player's request): someone comes for an enemy that has stayed on the land a long
+  time.** The player: "So on these drones that are now on my map for a long time, are there any mechanics that can
+  trigger, I don't know, other factions or characters or whatever to come in and just kill them, you know, because
+  they hate them or because they want to help me? Not that I want this necessarily to be a free clearing of every enemy
+  whenever I have issues, but especially if they are like in the map for a long time, that eventually something like
+  this can trigger, right?" What there was: a defence pact's or a favour's call ("Call {PEOPLE}", any enemy on the
+  land, `MapFacts.Hostiles`) and the war band that comes in a fight (`HappeningWorker_WarCamp`, needs `ThreatOn`,
+  which the shut-in drones no longer are since 0.399.0); nothing for an enemy that lingers.
 - **Done (3 December 2026, 0.405.0, the player's request): the world events page, clearer and better to look at.** The
   player, after the weather tab: "If you can also review and improve the world events page for just visual
   enhancement, clarity, that would be great." Built (`UI/Region/WorldEventCards.cs` draws, `World/WorldSituationsPanel.cs`
