@@ -1097,6 +1097,9 @@ most sense." So, in this order, three builds at a time:
   this can trigger, right?" What there was: a defence pact's or a favour's call ("Call {PEOPLE}", any enemy on the
   land, `MapFacts.Hostiles`) and the war band that comes in a fight (`HappeningWorker_WarCamp`, needs `ThreatOn`,
   which the shut-in drones no longer are since 0.399.0); nothing for an enemy that lingers.
+  The player, next: "Yeah, I mean, if I could, for example, put up a bounty for enemies on my map, that would be cool,
+  right? Then I can call it in when I don't want to do it myself, right? Without just having someone necessarily do it
+  for free."
 - **Done (3 December 2026, 0.405.0, the player's request): the world events page, clearer and better to look at.** The
   player, after the weather tab: "If you can also review and improve the world events page for just visual
   enhancement, clarity, that would be great." Built (`UI/Region/WorldEventCards.cs` draws, `World/WorldSituationsPanel.cs`
