@@ -8,7 +8,7 @@
   <JobDef>
     <defName>Rimfolk_ServiceCall</defName>
     <driverClass>ColonyCouncil.JobDriver_ServiceCall</driverClass>
-    <reportString>sending word of a bounty.</reportString>
+    <reportString>sending word out.</reportString>
     <casualInterruptible>false</casualInterruptible>
     <checkOverrideOnDamage>Always</checkOverrideOnDamage>
   </JobDef>

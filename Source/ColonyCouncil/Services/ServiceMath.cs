@@ -10,7 +10,11 @@ namespace ColonyCouncil
     public enum HiredWork : byte
     {
         /// <summary>A band of hunters comes for enemies on the land and is paid when they are dead or gone.</summary>
-        Bounty
+        Bounty,
+        /// <summary>Guards stay on the colony's map while the contract runs, for a season or open-ended, paid by the day or the season (Services/Guards.cs).</summary>
+        Guards,
+        /// <summary>Fighters go with the colony's next caravan and come back with it, paid when back (Services/Escorts.cs).</summary>
+        Escort
     }
 
     /// <summary>How the colony pays for a piece of work. Saved by number: new ones go at the end.</summary>
@@ -28,7 +32,42 @@ namespace ColonyCouncil
     {
         OnDone,
         UpFront,
-        PerDay
+        PerDay,
+        /// <summary>A season's wages paid at its start, for less than by the day (guards).</summary>
+        PerSeason
+    }
+
+    /// <summary>How hired guards live while they stay. Saved by number.</summary>
+    public enum GuardLiving : byte
+    {
+        /// <summary>Their own camp at a spot the colony picks (or one they choose), feeding themselves off the land: dearer.</summary>
+        Camp,
+        /// <summary>The colony's beds (those it marks for them first) and its meals: cheaper, and the colony's stores feed them.</summary>
+        Beds
+    }
+
+    /// <summary>How a contract of guards or escorts ended. Saved by number.</summary>
+    public enum HireEnd : byte
+    {
+        None,
+        /// <summary>The term was kept to its end (guards), or they came back with the caravan (escorts).</summary>
+        Kept,
+        /// <summary>The colony ended it and paid what was owed.</summary>
+        Dismissed,
+        /// <summary>The pay stopped: they left unpaid.</summary>
+        Unpaid,
+        /// <summary>They would not stay (their spirits too low).</summary>
+        Quit,
+        /// <summary>They lost too many of their own.</summary>
+        Losses,
+        /// <summary>None of them is left (fallen, or gone).</summary>
+        Gone,
+        /// <summary>The colony turned on them, or their people went to war with it.</summary>
+        Betrayed,
+        /// <summary>No caravan set out for them to go with.</summary>
+        NoCaravan,
+        /// <summary>The caravan they went with is lost.</summary>
+        CaravanLost
     }
 
     /// <summary>Where a request stands. Saved by number: new ones go at the end.</summary>
@@ -122,11 +161,90 @@ namespace ColonyCouncil
         /// <summary>Now and then an answer is a dear one: they ask half again as much.</summary>
         public const float DearChance = 0.25f, DearFactor = 1.5f;
 
-        /// <summary>Requests open at once at a home (one bounty at a time for now).</summary>
+        /// <summary>Requests of one kind open at once at a home (one bounty at a time).</summary>
         public const int MaxOpen = 1;
 
         /// <summary>A signal fire is seen by peoples whose nearest town is this near (tiles); a call over the comms console reaches any people with a radio.</summary>
         public const float FireTiles = 25f;
+
+        // ---------------- Guards on contract and escorts (Services/Guards.cs, Services/Escorts.cs, HiredMath) ----------------
+        // The player, 3 December 2026: prices that cost something real, the right people not always to be found, hired people
+        // always outsiders the colony never commands, joining the colony only by special circumstance and never bought.
+
+        /// <summary>
+        /// A guard's wage a day, by the worth of their people's age (tribal, medieval, industrial, spacer): their kit and
+        /// training cost what their age's do. Three medieval guards in the colony's beds: 45 silver a day, 680 a season.
+        /// </summary>
+        public static readonly float[] GuardDayWageByAge = { 11f, 15f, 22f, 32f };
+
+        /// <summary>
+        /// Their own camp, feeding themselves off the land, costs this much more than the colony's beds and meals (whose food
+        /// the colony pays for out of its stores instead).
+        /// </summary>
+        public const float CampExtra = 1.25f;
+
+        /// <summary>A season's wages paid at its start cost this share of fifteen days by the day (the board's discount for paying ahead).</summary>
+        public const float SeasonDiscount = 0.9f;
+
+        /// <summary>Guards in good spirits renew for this share of the old wage.</summary>
+        public const float RenewDiscount = 0.95f;
+
+        /// <summary>Mercenaries live by it and ask this much more than others for the same work.</summary>
+        public const float MercenaryWage = 1.15f;
+
+        /// <summary>An escort's wage a day away is a guard's times this (the road's risk); they also take the fee each (<see cref="FeeEach"/>) for coming.</summary>
+        public const float EscortFactor = 1.2f;
+
+        /// <summary>
+        /// How many fighters the colony may ask for: <see cref="GuardsLeast"/>, one more for each <see cref="WealthPerGuard"/>
+        /// of the home's wealth, <see cref="GuardsMost"/> at most; a people of one town spares <see cref="OneTownSends"/>, of two
+        /// or three <see cref="FewTownsSends"/>, of more <see cref="GuardsMost"/>.
+        /// </summary>
+        public const int GuardsLeast = 2, GuardsMost = 6, OneTownSends = 3, FewTownsSends = 4;
+
+        public const float WealthPerGuard = 40000f;
+
+        /// <summary>
+        /// The right people are not always to be found: a request for guards draws this share of a bounty's answers (a long
+        /// contract is a bigger ask), an open-ended one this share again, an escort this share; and an answer sends one fewer
+        /// than asked this often.
+        /// </summary>
+        public const float GuardFind = 0.8f, OpenEndedFind = 0.85f, EscortFind = 0.9f, FewerChance = 0.3f;
+
+        /// <summary>Wages by the day are settled this often (days), and at the end; a payment the stores can't make waits this many hours before they go.</summary>
+        public const int PayEveryDays = 3, UnpaidGraceHours = 24;
+
+        /// <summary>
+        /// Their spirits (0 to 100): they start at <see cref="MoraleStart"/>, renew a season only at <see cref="RenewAt"/> or
+        /// more, and give notice below <see cref="QuitBelow"/>. A day: housed in a bed or their own camp <see cref="MoraleHoused"/>,
+        /// sleeping rough <see cref="MoraleRough"/>, fed <see cref="MoraleFed"/>, going hungry <see cref="MoraleHungry"/>; a
+        /// payment on time <see cref="MoralePaid"/>, one missed <see cref="MoraleMissed"/>; a comrade lost <see cref="MoraleComrade"/>;
+        /// a fight won with them in it <see cref="MoraleFight"/>; tended by the colony's doctor <see cref="MoraleTended"/>.
+        /// </summary>
+        public const float MoraleStart = 60f, RenewAt = 45f, QuitBelow = 25f;
+
+        public const float MoraleHoused = 2f, MoraleRough = -6f, MoraleFed = 1f, MoraleHungry = -8f, MoralePaid = 3f, MoraleMissed = -15f, MoraleComrade = -18f,
+            MoraleFight = 5f, MoraleTended = 3f;
+
+        /// <summary>They end it themselves once this share of those who came has fallen.</summary>
+        public const float LosesTooMany = 0.5f;
+
+        /// <summary>
+        /// Joining the colony, rarely and never for pay: only after <see cref="JoinAfterDays"/> of service, with spirits at
+        /// <see cref="JoinMorale"/> or more and a circumstance worth a story (a bond with one of the colony, their own people
+        /// gone or broken, a debt of life); then once a week this chance, at most one a contract and one in
+        /// <see cref="JoinGapDays"/> at the colony.
+        /// </summary>
+        public const float JoinAfterDays = 30f, JoinMorale = 60f, JoinWeekly = 0.05f, JoinGapDays = 120f;
+
+        /// <summary>A bond strong enough to stay for: this opinion of one of the colony.</summary>
+        public const int JoinBond = 60;
+
+        /// <summary>Escorts wait at the gate this many days for a caravan to set out, then go home with the fee each for their trouble.</summary>
+        public const float EscortWaitDays = 4f;
+
+        /// <summary>Guard contracts at once at a home (one band of guards), and escorts at once at a home.</summary>
+        public const int MaxGuardContracts = 1, MaxEscortContracts = 1;
 
         // ================= The price =================
 

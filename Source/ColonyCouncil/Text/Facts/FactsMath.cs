@@ -85,8 +85,9 @@ namespace ColonyCouncil
             // caravan wintering by the colony's wall (Rimfolk_CampKinds_PeoplesLore.xml); the Ashen Banner's squad hired for
             // the season (Rimfolk_CampKinds_PeoplesE.xml).
             "them:camp:WinterHerd", "them:camp:LeagueWinter", "them:camp:BannerSquad",
-            // A guard detail hired from a town for the season (Dealings/, Rimfolk_CampKinds_Hired.xml).
-            "them:camp:HiredGuard",
+            // A guard detail hired from a town for the season (Dealings/, Rimfolk_CampKinds_Hired.xml), and guards on contract
+            // camped by the colony (Services/, Rimfolk_CampKinds_GuardsOnContract.xml).
+            "them:camp:HiredGuard", "them:camp:GuardsOnContract",
             // The winter folk (Rimfolk_CampKinds_Winter.xml).
             "them:camp:IceFishers", "them:camp:Trappers", "them:camp:SnowboundCaravan", "them:camp:HerdFollowers", "them:camp:WinterPilgrims",
             // The peoples' own camps of round 1 (Rimfolk_CampKinds_PeopleEvents.xml).

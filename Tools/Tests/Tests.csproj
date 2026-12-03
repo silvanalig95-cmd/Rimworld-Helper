@@ -385,6 +385,7 @@
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events6/PeopleEvents6Math.cs" Link="PeopleEvents6Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/Services/ServiceMath.cs" Link="ServiceMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Services/BountyMath.cs" Link="BountyMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Services/HiredMath.cs" Link="HiredMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events7/PeopleEvents7Math.cs" Link="PeopleEvents7Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events8/PeopleEvents8Math.cs" Link="PeopleEvents8Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events9/PeopleEvents9Math.cs" Link="PeopleEvents9Math.cs" />

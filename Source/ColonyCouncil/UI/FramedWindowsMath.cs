@@ -139,6 +139,8 @@ namespace ColonyCouncil
             // A bounty posted on enemies on the land, and the offers for it (Services/BountyWindow.cs); both scroll.
             new FrameKey("Bounty", 480f, 460f),
             new FrameKey("BountyOffers", 440f, 360f),
+            // Guards or an escort asked for (Services/HiredWindow.cs); it scrolls.
+            new FrameKey("Hire", 520f, 520f),
             new FrameKey("SelfCheck", 560f, 420f),
             new FrameKey("ArrangeBar", 420f, 420f),
             new FrameKey("PanelOptions", 360f, 400f),

@@ -70,6 +70,8 @@ namespace ColonyCouncil
             ["Rimfolk_GodWorldAsk"] = "Peoples",
             // The wandering enchanter's offer (OldPowers/OldPowersVisitors.cs): a traveller of a people at peace asks.
             ["Rimfolk_OldPowersLetter"] = "Peoples",
+            // One of the colony's hired guards asks to stay (Services/HiredStay.cs).
+            ["Rimfolk_HiredStayLetter"] = "Peoples",
             // The region and the colony's own.
             ["Rimfolk_HamletAsk"] = "Region",
             ["Rimfolk_RaidersCampTerms"] = "Region",

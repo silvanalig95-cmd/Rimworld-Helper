@@ -65,7 +65,8 @@ namespace ColonyCouncil
         // ================= This week =================
 
         private static IEnumerable<ServiceRequest> Choosing() =>
-            ServiceBook.Instance?.requests.Where(r => r != null && r.Live && !r.unasked && r.stage == RequestStage.Open && r.Heard.Any()) ?? Enumerable.Empty<ServiceRequest>();
+            ServiceBook.Instance?.requests.Where(r => r != null && r.Live && !r.unasked && r.kind == HiredWork.Bounty && r.stage == RequestStage.Open && r.Heard.Any())
+            ?? Enumerable.Empty<ServiceRequest>();
 
         private static int NeedCount() => Choosing().Count();
 
@@ -104,7 +105,7 @@ namespace ColonyCouncil
                 huntSteps ??= new[] { Services.W("CC_Svc_Step_Taken"), Services.W("CC_Svc_Step_Road"), Services.W("CC_Svc_Step_Hunting") };
                 foreach (var r in b.requests)
                 {
-                    if (r == null || !r.Live || r.unasked || r.Heard.Any()) continue;
+                    if (r == null || !r.Live || r.unasked || r.kind != HiredWork.Bounty || r.Heard.Any()) continue;
                     var req = r;
                     rows.Add(new WeekRow
                     {
@@ -114,7 +115,7 @@ namespace ColonyCouncil
                 }
                 foreach (var c in b.contracts)
                 {
-                    if (c == null || !c.Live) continue;
+                    if (c == null || !c.Live || c.kind != HiredWork.Bounty) continue;
                     rows.Add(new WeekRow
                     {
                         icon = Icons.Raid, color = UiKit.Warm, faction = c.people,
@@ -134,7 +135,20 @@ namespace ColonyCouncil
         private static readonly Folds folds = new Folds();
         private static float modelAt = -1f;
         private static Map modelFor;
-        private static readonly List<(string line, List<Thing> group, ServiceRequest request, ServiceContract contract)> groups = new List<(string, List<Thing>, ServiceRequest, ServiceContract)>();
+
+        /// <summary>A group of enemies on the land as the page shows it: who, their people, how long they stayed, walled in, and its bounty.</summary>
+        private sealed class Group
+        {
+            public string about;
+            public List<Thing> things;
+            public Faction people;
+            public int days;
+            public bool shut;
+            public ServiceRequest request;
+            public ServiceContract contract;
+        }
+
+        private static readonly List<Group> groups = new List<Group>();
 
         private static void Model(Map map)
         {
@@ -143,18 +157,16 @@ namespace ColonyCouncil
             modelAt = Time.realtimeSinceStartup;
             groups.Clear();
             var book = ServiceBook.Instance;
-            foreach (var g in Bounties.AllOnLand(map).GroupBy(Bounties.KeyOf))
+            foreach (var g in Bounties.AllOnLand(map, true).GroupBy(Bounties.KeyOf))
             {
                 var list = g.ToList();
                 var stay = book?.stays.FirstOrDefault(s => s.map == map && s.key == g.Key);
-                int days = stay == null ? 0 : stay.stayed / GenDate.TicksPerDay;
-                string people = list[0].Faction != null ? Services.People(list[0].Faction) : null;
-                string line = Services.W(people != null ? "CC_Svc_Def_Group" : "CC_Svc_Def_GroupWild", Bounties.About(list).Named("ABOUT"), (people ?? "").Named("PEOPLE")).CapitalizeFirst();
-                if (days >= 1) line += " " + Services.W("CC_Svc_Def_Days", days.Named("DAYS"));
-                if (list.All(t => !Bounties.HuntersCanGetTo(t))) line += " " + Services.W("CC_Svc_Def_Shut");
                 var contract = list.Select(Services.ContractOn).FirstOrDefault(c => c != null);
-                var request = contract == null ? list.Select(Services.RequestOn).FirstOrDefault(r => r != null) : null;
-                groups.Add((line, list, request, contract));
+                groups.Add(new Group
+                {
+                    about = Bounties.About(list).CapitalizeFirst(), things = list, people = list[0].Faction, days = stay == null ? 0 : stay.stayed / GenDate.TicksPerDay,
+                    shut = list.All(t => !Bounties.HuntersCanGetTo(t)), contract = contract, request = contract == null ? list.Select(Services.RequestOn).FirstOrDefault(r => r != null) : null
+                });
             }
         }
 
@@ -177,25 +189,34 @@ namespace ColonyCouncil
                 y += UiKit.Paragraph(x + 12f, y, w - 12f, Services.W("CC_Svc_Def_None"), UiKit.Faint, GameFont.Tiny) + 4f;
                 return y;
             }
-            foreach (var (line, group, request, contract) in groups)
+            foreach (var g in groups)
             {
-                const float bw = 112f;
-                Text.Font = GameFont.Tiny;
-                float lh = Mathf.Max(24f, Text.CalcHeight(line, w - bw - 18f));
-                Widgets.DrawBoxSolid(new Rect(x + 3f, y + 6f, 3f, 3f), UiKit.HeaderColor);
-                UiKit.Paragraph(x + 12f, y, w - bw - 18f, line, UiKit.Ink, GameFont.Tiny);
-                var r = new Rect(x + w - bw, y, bw, 24f);
-                if (contract != null)
-                    UiKit.LabelFit(r, Services.W("CC_Svc_Def_Hunted"), UiKit.Warm, GameFont.Tiny, TextAnchor.MiddleRight);
-                else if (request != null && !request.unasked)
+                // A card: the enemies by their portraits or icons, what they are, their people by its icon, pills for how long
+                // they have stayed and whether they are walled in, and the bounty's act.
+                // Row one: the enemies and what they are; row two: their people and pills on the left, the act on the right.
+                const float bw = 104f, h = 64f;
+                var card = new Rect(x, y, w, h);
+                UiKit.Card(card, g.people?.Color, false, false);
+                float ex = x + 8f + Dialog_Bounty.Enemies(x + 8f, y + 4f, g.things, w < 400f ? 3 : 6);
+                UiKit.LabelFit(new Rect(ex + 6f, y + 4f, card.xMax - ex - 14f, 26f), g.about, UiKit.Ink, GameFont.Tiny);
+                float px = x + 8f, py = y + 38f, pmax = card.xMax - bw - 14f;
+                if (g.people != null) px += UiKit.FactionChip(px, py - 2f, g.people, 22f, Mathf.Min(140f, pmax - px), true) + 6f;
+                string days = g.days >= 1 ? Services.W("CC_Svc_Def_DaysPill", g.days.Named("DAYS")) : null;
+                if (days != null && px + UiKit.PillWidth(days) <= pmax) px += UiKit.Pill(px, py, days, g.days >= BountyMath.StayDays ? UiKit.Soon : UiKit.Faint) + 4f;
+                string shutWord = Services.W("CC_Svc_Def_ShutPill");
+                if (g.shut && px + UiKit.PillWidth(shutWord) <= pmax) UiKit.Pill(px, py, shutWord, UiKit.Soon, null, Services.W("CC_Svc_Def_Shut"));
+                var r = new Rect(card.xMax - bw - 8f, y + 34f, bw, 26f);
+                if (g.contract != null)
+                    UiKit.Pill(r.x + 4f, r.y + 4f, Services.W("CC_Svc_Def_Hunted"), UiKit.Warm, null, Services.W("CC_Svc_Gizmo_Hunted_Desc", Services.People(g.contract.people).Named("PEOPLE")));
+                else if (g.request != null && !g.request.unasked)
                 {
                     if (UiKit.ActButton(r, Services.W("CC_Svc_Def_Offers"), null, Services.W("CC_Svc_Gizmo_Offers_Desc")))
-                        Find.WindowStack.Add(new Dialog_BountyOffers(request));
+                        Find.WindowStack.Add(new Dialog_BountyOffers(g.request));
                 }
                 else if (UiKit.ActButton(r, Services.W("CC_Svc_Def_Post"), Services.OpenAt(map) != null || Services.LiveAt(map).Any() ? Services.W("CC_Svc_Why_OneLive") : null,
                              Services.W("CC_Svc_Gizmo_Post_Desc")))
-                    Find.WindowStack.Add(new Dialog_Bounty(map, group));
-                y += lh + 4f;
+                    Find.WindowStack.Add(new Dialog_Bounty(map, g.things));
+                y += h + 6f;
             }
             Text.Font = GameFont.Small;
             return y;

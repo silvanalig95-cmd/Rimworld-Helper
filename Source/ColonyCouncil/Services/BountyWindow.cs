@@ -8,11 +8,13 @@ using Verse;
 namespace ColonyCouncil
 {
     /// <summary>
-    /// Posting a bounty (Services/Bounties.cs): on whom (the selected enemies, their group, or all on the land), who hears it
-    /// (anyone who will take it, or one people, each with why they would and how likely in words), what the colony offers
-    /// (the fair price by the enemies' strength and the hunters' wages, or half again as much; whether goods or the spoils
-    /// may be asked instead), and how the word goes out by the colony's means; "Post the bounty" greyed with why not. In
-    /// Rimfolk's frame (key "Bounty"). Opened from the button on an enemy and from the Defenses page.
+    /// Posting a bounty (Services/Bounties.cs): on whom (the selected enemies, their group, or all on the land, each shown by
+    /// their portraits or the thing's own icon), who hears it (anyone who will take it, or one people, each by its icon in
+    /// its colour with why they would and how likely as dots), what the colony offers (the price as a silver chip and a small
+    /// stacked bar of what it is made of: the enemies' danger, the fighters' pay for the road, half again for more answers;
+    /// whether goods or the spoils may be asked instead), and how the word goes out by the colony's means; "Post the bounty"
+    /// greyed with why not. In Rimfolk's frame (key "Bounty"). Opened from the button on an enemy, the Defenses page and the
+    /// board.
     /// </summary>
     public class Dialog_Bounty : FramedWindow
     {
@@ -50,14 +52,14 @@ namespace ColonyCouncil
             forcePause = true;
         }
 
-        public override Vector2 InitialSize => new Vector2(Mathf.Min(600f, UI.screenWidth - 40f), Mathf.Min(680f, UI.screenHeight - 40f));
+        public override Vector2 InitialSize => new Vector2(Mathf.Min(620f, UI.screenWidth - 40f), Mathf.Min(720f, UI.screenHeight - 40f));
 
         private void Work()
         {
             dirty = false;
             workedAt = Time.realtimeSinceStartup;
             scopes.Clear();
-            var all = Bounties.AllOnLand(map);
+            var all = Bounties.AllOnLand(map, true);
             if (picked.Count > 0)
             {
                 scopes.Add((Services.W(picked.Count == 1 ? "CC_Svc_Scope_One" : "CC_Svc_Scope_These", Bounties.About(picked).Named("ABOUT")), picked));
@@ -121,26 +123,31 @@ namespace ColonyCouncil
             float w = view.width, y = 0f;
             y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Window_Intro"), UiKit.Faint, GameFont.Tiny) + 10f;
 
-            // On whom.
+            // On whom: each choice with the enemies it is on, by their portraits or their own icons.
             y = Heading(y, w, Services.W("CC_Svc_Window_Whom"));
             if (scopes.Count == 0) y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Why_NoEnemies"), UiKit.Faint) + 4f;
             for (int i = 0; i < scopes.Count; i++)
             {
-                var r = new Rect(0f, y, w, 26f);
-                if (Widgets.RadioButtonLabeled(r, scopes[i].label, scope == i))
+                var r = new Rect(0f, y, w, 34f);
+                if (scope == i) Widgets.DrawBoxSolid(r, UiKit.WithAlpha(UiKit.Gold, 0.08f));
+                if (Widgets.RadioButtonLabeled(new Rect(0f, y + 5f, 24f, 24f), "", scope == i) || Widgets.ButtonInvisible(r))
                 {
                     scope = i;
                     dirty = true;
                 }
-                y += 28f;
+                float ex = 30f + Enemies(30f, y + 4f, scopes[i].things, 7);
+                UiKit.LabelFit(new Rect(ex + 6f, y + 4f, w - ex - 6f, 26f), scopes[i].label, UiKit.Ink, GameFont.Small);
+                TooltipHandler.TipRegion(r, scopes[i].label);
+                y += 36f;
             }
             if (targets.Count > 0)
             {
                 string reach = shut == 0 ? Services.W("CC_Svc_Reach_All") : shut == targets.Count ? Services.W("CC_Svc_Reach_None") : Services.W("CC_Svc_Reach_Some", shut.Named("COUNT"));
-                y += UiKit.Paragraph(0f, y, w, reach, shut == 0 ? UiKit.Faint : UiKit.Soon, GameFont.Tiny) + 10f;
+                HiredUi.Status(0f, y, shut == 0 ? Services.W("CC_Svc_Reach_Pill_Open") : Services.W("CC_Svc_Reach_Pill_Shut"), shut == 0 ? UiKit.Good : UiKit.Soon);
+                y += UiKit.Paragraph(110f, y, w - 110f, reach, shut == 0 ? UiKit.Faint : UiKit.Soon, GameFont.Tiny) + 10f;
             }
 
-            // Who hears it.
+            // Who hears it: each people by its icon in its colour, why, and how likely as dots.
             y = Heading(y, w, Services.W("CC_Svc_Window_Who"));
             if (takers.Count == 0) y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Why_NobodyAtAll"), UiKit.Faint) + 6f;
             else
@@ -150,25 +157,30 @@ namespace ColonyCouncil
                     to = null;
                     dirty = true;
                 }
-                y += 28f;
+                y += 30f;
                 foreach (var t in takers.Take(8))
                 {
-                    string label = Services.W("CC_Svc_To_One", Services.People(t.people).Named("PEOPLE"), Services.W("CC_Svc_Reason_" + t.why).Named("WHY"),
-                        Services.W("CC_Svc_Likely_" + ServiceMath.Likely(t.chance)).Named("LIKELY"));
-                    if (Widgets.RadioButtonLabeled(new Rect(0f, y, w, 26f), label.Truncate(w - 30f), to == t.people))
+                    var r = new Rect(0f, y, w, 30f);
+                    if (to == t.people) Widgets.DrawBoxSolid(r, UiKit.WithAlpha(UiKit.Gold, 0.08f));
+                    if (Widgets.RadioButtonLabeled(new Rect(0f, y + 3f, 24f, 24f), "", to == t.people) || Widgets.ButtonInvisible(r))
                     {
                         to = t.people;
                         dirty = true;
                     }
-                    TooltipHandler.TipRegion(new Rect(0f, y, w, 26f), label);
-                    y += 28f;
+                    float x = 28f;
+                    x += HiredUi.People(x, y + 4f, t.people, 230f) + 8f;
+                    UiKit.LabelFit(new Rect(x, y + 4f, Mathf.Max(60f, w - x - 44f), 22f), Services.W("CC_Svc_Reason_" + t.why), UiKit.Faint, GameFont.Tiny);
+                    HiredUi.Likely(w - 38f, y + 6f, t.chance);
+                    y += 32f;
                 }
                 y += 4f;
             }
 
-            // What the colony offers.
+            // What the colony offers: the price as a silver chip, and what it is made of.
             y = Heading(y, w, Services.W("CC_Svc_Window_Offer"));
-            y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Offer_Price", price.Named("COUNT")), UiKit.Ink) + 4f;
+            HiredUi.Silver(0f, y, price, Services.W("CC_Svc_Offer_WhenDone"), Services.W("CC_Svc_Offer_Price", price.Named("COUNT")));
+            y += 28f;
+            y += HiredUi.PriceBar(0f, y, w, Parts()) + 6f;
             bool g = generous;
             UiKit.Toggle(new Rect(0f, y, w, 24f), Services.W("CC_Svc_Offer_Generous"), ref g, Services.W("CC_Svc_Offer_Generous_Tip"));
             if (g != generous)
@@ -181,13 +193,15 @@ namespace ColonyCouncil
             UiKit.Toggle(new Rect(0f, y, w, 24f), Services.W("CC_Svc_Offer_Goods"), ref k, Services.W("CC_Svc_Offer_Goods_Tip"));
             goodsOk = k;
             y += 28f;
-            y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Offer_Held", free.Named("FREE")), UiKit.Faint, GameFont.Tiny) + 10f;
+            HiredUi.Silver(0f, y, free, Services.W("CC_Svc_Offer_FreeChip"), Services.W("CC_Svc_Offer_Held", free.Named("FREE")));
+            y += 32f;
 
-            // How the word goes out.
+            // How the word goes out: who sends it, and how.
             y = Heading(y, w, Services.W("CC_Svc_Window_Word"));
             string word = way == WordWay.None ? wayWhy : Services.W(way == WordWay.Comms ? "CC_Svc_Word_Comms" : "CC_Svc_Word_Fire", (by?.LabelShort ?? "?").Named("PAWN"),
                 Services.WayWords(way, map).Named("MEANS"), PlayFire.Cost.Named("COUNT"));
-            y += UiKit.Paragraph(0f, y, w, word, way == WordWay.None ? UiKit.Soon : UiKit.Ink) + 4f;
+            if (by != null) UiKit.PawnChip(0f, y, by, 24f, false);
+            y += UiKit.Paragraph(by != null ? 30f : 0f, y + 2f, w - 30f, word, way == WordWay.None ? UiKit.Soon : UiKit.Ink) + 4f;
             y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Word_After"), UiKit.Faint, GameFont.Tiny) + 6f;
             viewH = Mathf.Max(y + 4f, 100f);
             Widgets.EndScrollView();
@@ -206,6 +220,53 @@ namespace ColonyCouncil
             if (UiKit.ActButton(new Rect(foot.x, foot.y, 140f, 30f), "CancelButton".Translate(), null)) Close();
         }
 
+        /// <summary>The price's parts: the enemies' danger, the fighters' pay for the road, half again for more answers.</summary>
+        private List<(string, float, Color)> Parts()
+        {
+            float points = Bounties.Points(targets);
+            float danger = points * ServiceMath.DangerPerPoint;
+            float road = ServiceMath.Wages(BountyMath.Fighters(points), BountyMath.UsualTiles);
+            float fair = BountyMath.Price(points, BountyMath.UsualTiles);
+            // The least price lifts a small bounty: the lift goes to the danger's part, so the bar adds up to the price.
+            if (danger + road < fair) danger = fair - road;
+            return new List<(string, float, Color)>
+            {
+                (Services.W("CC_Svc_Part_Danger"), danger, UiKit.Danger),
+                (Services.W("CC_Svc_Part_Road"), road, UiKit.Cool),
+                (Services.W("CC_Svc_Part_Generous"), generous ? price - fair : 0f, UiKit.Gold)
+            };
+        }
+
+        /// <summary>The enemies as small portraits (a pawn) or their own icons (a building), up to so many and the rest as a count. Returns the width used.</summary>
+        public static float Enemies(float x, float y, List<Thing> things, int most)
+        {
+            float cx = x;
+            int n = 0;
+            foreach (var t in things)
+            {
+                if (n++ >= most) break;
+                var r = new Rect(cx, y, 26f, 26f);
+                if (t is Pawn p && p.RaceProps != null && p.RaceProps.Humanlike) UiKit.Portrait(r, p, UiKit.Danger);
+                else
+                    try
+                    {
+                        Widgets.ThingIcon(r, t, 1f, null, false, 1f, false);
+                    }
+                    catch (Exception)
+                    {
+                        UiKit.Icon(r, Icons.Raid, UiKit.Danger);
+                    }
+                TooltipHandler.TipRegion(r, t.LabelCap);
+                cx += 28f;
+            }
+            if (things.Count > most)
+            {
+                UiKit.LabelFit(new Rect(cx, y, 34f, 26f), "+" + (things.Count - most), UiKit.Faint, GameFont.Tiny);
+                cx += 34f;
+            }
+            return cx - x;
+        }
+
         private static float Heading(float y, float w, string text)
         {
             Text.Font = GameFont.Small;
@@ -218,9 +279,11 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// A bounty posted (Services/Bounties.cs): how far the word has gone, in steps, the offers that came, each people with why
-    /// they would and what they ask, each taken in one of its coins with a button greyed with why not; and taking the bounty
-    /// back. In Rimfolk's frame (key "BountyOffers"). Opened from This week, the button on its enemies and the Defenses page.
+    /// A request posted (a bounty, guards, an escort: Services/): how far the word has gone, in steps, the offers that came,
+    /// each people by its icon with why they would, how many fighters they send and, for guards, how many of the colony's
+    /// enemies they are at war with too; each way it may be paid as a chip with the thing's own icon and its button, greyed
+    /// with why not; and taking the request back. In Rimfolk's frame (key "BountyOffers"). Opened from This week, the button
+    /// on a bounty's enemies, the Defenses page and the board.
     /// </summary>
     public class Dialog_BountyOffers : FramedWindow
     {
@@ -228,9 +291,11 @@ namespace ColonyCouncil
         private Vector2 scroll;
         private float viewH = 300f;
 
-        protected override string FrameTitle => Services.W("CC_Svc_Offers_Title", (request?.about ?? "?").Named("ABOUT"));
+        protected override string FrameTitle => request?.kind == HiredWork.Bounty || request == null
+            ? Services.W("CC_Svc_Offers_Title", (request?.about ?? "?").Named("ABOUT"))
+            : Hired.W("CC_Hire_Offers_Title", request.about.Named("ABOUT"));
 
-        protected override Texture2D FrameIcon => Icons.Raid;
+        protected override Texture2D FrameIcon => HiredUi.KindIcon(request?.kind ?? HiredWork.Bounty);
 
         public Dialog_BountyOffers(ServiceRequest request) : base("BountyOffers")
         {
@@ -241,7 +306,7 @@ namespace ColonyCouncil
             forcePause = true;
         }
 
-        public override Vector2 InitialSize => new Vector2(Mathf.Min(560f, UI.screenWidth - 40f), Mathf.Min(520f, UI.screenHeight - 40f));
+        public override Vector2 InitialSize => new Vector2(Mathf.Min(600f, UI.screenWidth - 40f), Mathf.Min(560f, UI.screenHeight - 40f));
 
         private static string[] steps;
 
@@ -269,31 +334,11 @@ namespace ColonyCouncil
                     ? Services.W("CC_Svc_State_Sending", Services.WayWords(r.way, r.home).Named("MEANS"))
                     : heard.Count == 0 ? Services.W("CC_Svc_State_Waiting", Services.People(r.to).Named("PEOPLE")) : Services.W("CC_Svc_State_Offers");
                 y += UiKit.Paragraph(0f, y, w, state, UiKit.Faint, GameFont.Tiny) + 10f;
-                foreach (var o in heard)
-                {
-                    var card = new Rect(0f, y, w, 74f);
-                    UiKit.Card(card, null, false, false);
-                    UiKit.LabelFit(new Rect(card.x + 10f, card.y + 6f, w - 20f, 24f), Services.W("CC_Svc_Offer_Line", Services.People(o.people).Named("PEOPLE"),
-                        Services.W("CC_Svc_Reason_" + o.why).Named("WHY")), UiKit.Ink);
-                    float bx = card.x + 10f;
-                    foreach (var pay in Services.Ways(o))
-                    {
-                        string label = Services.W("CC_Svc_TakeFor", Services.Coin(pay, o.silver, o.goods, o.count).Named("PRICE"));
-                        float bw = UiKit.ActButtonWidth(label);
-                        if (bx + bw > card.xMax - 10f) break;
-                        if (UiKit.ActButton(new Rect(bx, card.y + 36f, bw, 28f), label, Services.AcceptWhyNot(r, o, pay), Services.W("CC_Svc_TakeFor_Tip")))
-                        {
-                            Services.Accept(r, o, pay);
-                            Close();
-                            break;
-                        }
-                        bx += bw + 8f;
-                    }
-                    y += card.height + 8f;
-                }
+                foreach (var o in heard) y = OfferCard(r, o, y, w) + 8f;
                 viewH = Mathf.Max(y + 4f, 100f);
                 Widgets.EndScrollView();
-                if (UiKit.ActButton(new Rect(foot.x, foot.y, 200f, 30f), Services.W("CC_Svc_Withdraw"), null, Services.W("CC_Svc_Withdraw_Tip")))
+                if (UiKit.ActButton(new Rect(foot.x, foot.y, 220f, 30f), r.kind == HiredWork.Bounty ? Services.W("CC_Svc_Withdraw") : Hired.W("CC_Hire_Act_TakeBack"), null,
+                        Services.W("CC_Svc_Withdraw_Tip")))
                 {
                     Services.Withdraw(r);
                     Close();
@@ -311,6 +356,44 @@ namespace ColonyCouncil
                 Text.Anchor = TextAnchor.UpperLeft;
                 GUI.color = Color.white;
             }
+        }
+
+        /// <summary>One people's offer as a card: their icon and name, why, how many they send; each way to pay as a chip and its button.</summary>
+        private float OfferCard(ServiceRequest r, ServiceOffer o, float y, float w)
+        {
+            var ways = Services.Ways(o).ToList();
+            float h = 44f + ways.Count * 32f + (r.kind == HiredWork.Guards ? 18f : 0f);
+            var card = new Rect(0f, y, w, h);
+            UiKit.Card(card, o.people?.Color, false, false);
+            float x = card.x + 10f;
+            x += HiredUi.People(x, card.y + 8f, o.people, 260f) + 8f;
+            UiKit.LabelFit(new Rect(x, card.y + 8f, w - x - 10f, 22f), Services.W("CC_Svc_Reason_" + o.why)
+                                                                     + (r.kind != HiredWork.Bounty ? "  ·  " + Hired.W("CC_Hire_Offer_Sends", o.fighters.Named("COUNT")) : ""), UiKit.Faint,
+                GameFont.Tiny);
+            float cy = card.y + 36f;
+            if (r.kind == HiredWork.Guards)
+            {
+                int shared = Hired.SharedFoes(o.people, out int foes);
+                UiKit.LabelFit(new Rect(card.x + 10f, cy - 4f, w - 20f, 18f), Hired.W("CC_Hire_Win_Foes", shared.Named("COUNT"), foes.Named("ALL")), shared > 0 ? UiKit.Faint : UiKit.Soon,
+                    GameFont.Tiny);
+                cy += 18f;
+            }
+            foreach (var pay in ways)
+            {
+                string per = r.kind == HiredWork.Bounty ? Services.W("CC_Svc_Offer_WhenDone") : Hired.Per(r.kind, r.payWhen);
+                HiredUi.Coin(card.x + 10f, cy, pay, o.silver, o.goods, o.count, per, null, w * 0.6f);
+                string label = Services.W("CC_Svc_TakeIt");
+                float bw = Mathf.Max(110f, UiKit.ActButtonWidth(label));
+                if (UiKit.ActButton(new Rect(card.xMax - bw - 10f, cy - 2f, bw, 26f), label, Services.AcceptWhyNot(r, o, pay),
+                        r.kind == HiredWork.Bounty ? Services.W("CC_Svc_TakeFor_Tip") : Hired.W(r.kind == HiredWork.Escort ? "CC_Hire_TakeFor_TipEscort" : "CC_Hire_TakeFor_TipGuards")))
+                {
+                    Services.Accept(r, o, pay);
+                    Close();
+                    break;
+                }
+                cy += 32f;
+            }
+            return y + h;
         }
     }
 }

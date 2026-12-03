@@ -49,6 +49,7 @@
   <CC_Inbox_Sub_Hamlet>a hamlet's ask</CC_Inbox_Sub_Hamlet>
   <CC_Inbox_Sub_Election>the election, while the council may still step in</CC_Inbox_Sub_Election>
   <CC_Inbox_Sub_Journey>a journey waiting at the gate</CC_Inbox_Sub_Journey>
+  <CC_Inbox_Sub_HiredStay>a hired guard who asks to stay</CC_Inbox_Sub_HiredStay>
   <CC_Inbox_Sub_At>{WHAT}, at {PLACE}</CC_Inbox_Sub_At>
   <CC_Inbox_Sub_Missing>what was granted is missing; put it back by {DATE}</CC_Inbox_Sub_Missing>
   <CC_Inbox_Sub_TakenBack>what was granted was taken back; make it right by {DATE}</CC_Inbox_Sub_TakenBack>

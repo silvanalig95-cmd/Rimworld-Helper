@@ -609,6 +609,15 @@ MODEL = {
     "Services/ServiceBook.cs:offers": ("fixed", const("Services/ServiceMath.cs", "MaxOffers", 6), 220,
                                        "per request: the peoples' answers, ServiceMath.MaxOffers at most (counted under requests)"),
     "Services/ServiceBook.cs:targets": ("fixed", 12, P, "per request or contract: the enemies it is on, a group or those on the land (counted under requests)"),
+    # Guards on contract and escorts (Services/Guards.cs, Escorts.cs): each contract's band (ServiceMath.GuardsMost at most), the
+    # beds marked for guards in the colony's beds, the colony's people of the caravan an escort goes with; and the beds the
+    # colony marked for hired guards at its homes (the bed's button), the destroyed let go when saved.
+    "Services/ServiceBook.cs:pawns": ("fixed", const("Services/ServiceMath.cs", "GuardsMost", 6), P,
+                                      "per contract of guards or escorts: the band, ServiceMath.GuardsMost at most (counted under contracts)"),
+    "Services/ServiceBook.cs:beds": ("fixed", const("Services/ServiceMath.cs", "GuardsMost", 6), P,
+                                     "per contract of guards in the colony's beds: the beds marked for them (counted under contracts)"),
+    "Services/ServiceBook.cs:party": ("fixed", 8, P, "per escort's contract: the colony's people of the caravan they go with (counted under contracts)"),
+    "Services/ServiceBook.cs:guardBeds": ("cap", (12, 0.05), P, "the colony's beds marked for hired guards, a barracks' worth; destroyed beds let go when saved"),
     # Letters written out in full, kept to be read again (Letters/LetterBook.cs, a game component of its own): one exchange a
     # letter of the colony's or of theirs (about one every two or three days in a busy game), its pages (three at most) each
     # capped at LetterFormMath.MaxKept characters and MaxNote for the narrator's lines; the newest MaxPerNotable with any one

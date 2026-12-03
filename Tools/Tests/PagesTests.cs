@@ -52,7 +52,7 @@ public static class PagesTests
                 C(PagesMath.ModesOf(w, v).Count <= PagesMath.MaxModes, $"the {w} window's {v} view has at most five modes ({PagesMath.ModesOf(w, v).Count})");
         }
         C(PagesMath.HasViews(RimfolkWindow.Council) && PagesMath.HasViews(RimfolkWindow.Planning) && PagesMath.HasViews(RimfolkWindow.World)
-          && !PagesMath.HasViews(RimfolkWindow.Defense), "the council, region and planning windows are made of views; the defense window is one");
+          && PagesMath.HasViews(RimfolkWindow.Defense), "every window is made of views; the defense window's two since the request board (3 December 2026)");
 
         // ---------------- The player's layout (4 November 2026, the council in four views) ----------------
         bool Same(IEnumerable<string> a, params string[] b) => a.SequenceEqual(b);
@@ -71,7 +71,8 @@ public static class PagesTests
         C(PagesMath.MaxRegionViews == 7 && PagesMath.MaxViewsOf(RimfolkWindow.World) == 7 && PagesMath.MaxViewsOf(RimfolkWindow.Council) == PagesMath.MaxViews
           && PagesMath.MaxViewsOf(RimfolkWindow.Planning) == PagesMath.MaxViews && WindowLayoutMath.MostViews == PagesMath.MaxRegionViews,
             "seven views for the region window, five for the others, and the layout measured for seven");
-        C(Same(PagesMath.PagesIn(RimfolkWindow.Defense), "Defenses"), "the defense window has the Defenses page, and only there");
+        C(Same(PagesMath.PagesIn(RimfolkWindow.Defense), "Defenses", "Hired") && Same(PagesMath.ViewsOf(RimfolkWindow.Defense), "Defense", "Hired"),
+            "the defense window: the Defenses page, and Hired help (the request board) since 3 December 2026");
         C(Same(PagesMath.ViewsOf(RimfolkWindow.Planning), "Plan", "Base", "Making", "Rooms"), "the planning window: Plan, Base, Making, Rooms");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Planning, "Plan"), "Plan", "Priorities"), "Plan: the plan, and the advisor's priorities joined to it");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Planning, "Rooms"), "Build", "Rooms"), "Rooms: the list of room plans, every room at a glance");
@@ -115,8 +116,8 @@ public static class PagesTests
         C(!PagesMath.IsPage(null) && !PagesMath.IsPage("") && !PagesMath.IsPage("Nowhere") && PagesMath.WindowOf("Nowhere") == null, "a name that is no page is none");
         C(PagesMath.IsView("People", out var vw, out var vv) && vw == RimfolkWindow.Council && vv == "People" && PagesMath.IsView("Rooms", out var vw2, out _) && vw2 == RimfolkWindow.Planning
             && PagesMath.IsView("Map", out var vw3, out _) && vw3 == RimfolkWindow.World
-            && !PagesMath.IsView("World", out _, out _) && !PagesMath.IsView("Defense", out _, out _) && !PagesMath.IsView("Roster", out _, out _),
-            "views by name: the council's and the planning window's, not a window of one view");
+            && !PagesMath.IsView("World", out _, out _) && PagesMath.IsView("Hired", out var vw4, out _) && vw4 == RimfolkWindow.Defense && !PagesMath.IsView("Roster", out _, out _),
+            "views by name: the council's, the planning window's and the defense window's");
         foreach (var kv in PagesMath.Moved)
         {
             C(!names.Contains(kv.Key, StringComparer.OrdinalIgnoreCase), $"the old name {kv.Key} is no page's own");

@@ -174,7 +174,7 @@ sections with a count that fold.
 | | **Peoples** (Peoples, Faces) | Peoples (since 8 November 2026 a list of peoples beside each one's page: below, "The Peoples view"); stage 2's Diplomacy page; Neighbours' "who's out there" (Faces: notables, known faces, old foes, those who left) |
 | | **Here and away** | Journeys (who of ours is away), Letters under way (messengers on the road), stage 2's Household page (who is here from outside, tasks, schemes) |
 | | **History** (scope: this colony, the region, the world) | World history; Events (world events running, as the strip at the top); letters lately (a filter) |
-| Defense | **Defenses** | as today |
+| Defense | **Defenses**, **Hired help** | as today; Hired help (the request board) since 3 December 2026, below |
 | Planning | **Plan**, **Base**, **Making**, **Rooms** (List, At a glance) | Priorities joins Plan; Build and Rooms are one view with two modes |
 
 That is 34 pages to 13 views. The Almanac leaves the council window for a window of its own (decision 4); the
@@ -408,6 +408,18 @@ diverging temperature scale, grey at a mild 15 °C, blue into the cold, sand, or
 a storm amber, fog a grey hatch, growing days green), each with its legend in words. Newly kept: each day's low, high and weather
 and each disaster's day, a short line a year (`WeatherYearStrip`, ten years). A design preview is `docs/weather-tab-preview.png`
 (`Tools/weather_tab_preview.py`).
+
+### Hired help: the Defense window's second view (built 3 December 2026)
+
+The colony's request board for everything it hires from outside (guards on contract, escorts, bounties; docs/hired-work.md,
+`Services/HiredBoard.cs`). A view, by rule 8 below, in the window it belongs to: the region window holds the seven views it
+takes; the Defenses page's left column (330 pixels) and its right one (lines, advice, gear) leave no room for cards; and a
+mode is the same things seen another way, which the board is not. So the Defense window has two views, Defenses and Hired
+help (page "Hired", its "?" to the diplomacy article's sections on bounties and hired guards). The page: three tiles of
+what can be asked for, contracts under way as cards in their people's colour (status pill, the band's portraits, the pay
+as silver or goods chips with the game's own icons, how they live, their term and spirits as bars in words, the acts),
+requests with their steps and offers, and what ended lately. This week carries its asks (offers, an unpaid wage, a doctor
+asked for) and its contracts in steps. A preview from sample data: `docs/services-preview.png`.
 
 ### This week: one inbox
 

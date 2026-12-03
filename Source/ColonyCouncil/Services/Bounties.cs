@@ -40,7 +40,8 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A thing a bounty may be put on: on a home map, a pawn hostile to the colony and up (a raider, a mech, a drone, a
-        /// manhunter, an insect), a dangerous wild beast, or a mech cluster's building.
+        /// manhunter, an insect), a wild beast that is a danger to the colony now (<see cref="BeastDanger"/>), or a mech
+        /// cluster's building.
         /// </summary>
         public static bool IsTarget(Thing t)
         {
@@ -50,9 +51,26 @@ namespace ColonyCouncil
                 if (p.Dead || p.Downed || p.IsPrisonerOfColony || p.Faction == Faction.OfPlayer || p.RaceProps == null) return false;
                 bool hostile = p.HostileTo(Faction.OfPlayer);
                 if (hostile) return true;
-                return p.Faction == null && p.RaceProps.Animal && BountyMath.DangerousBeast(p.RaceProps.predator, p.kindDef?.combatPower ?? 0f, false);
+                return p.Faction == null && p.RaceProps.Animal && BeastDanger(p);
             }
             return IsEnemyBuilding(t);
+        }
+
+        /// <summary>
+        /// A wild beast that is a danger to the colony now (BountyMath.BeastThreat; the player's note on 0.406.0: the button
+        /// showed on every big predator): a manhunter or one otherwise hostile, one hunting the colony's people or animals,
+        /// or one that attacked them within the day.
+        /// </summary>
+        public static bool BeastDanger(Pawn p)
+        {
+            if (p?.RaceProps == null || p.Dead || p.Downed || !p.RaceProps.Animal) return false;
+            bool hostile = p.HostileTo(Faction.OfPlayer);
+            var job = p.CurJob;
+            bool hunting = job != null && job.def == JobDefOf.PredatorHunt && job.targetA.Thing is Pawn prey && prey.Faction == Faction.OfPlayer;
+            var mind = p.mindState;
+            bool attacked = mind != null && mind.lastAttackedTarget.Thing is Thing hit && hit.Faction == Faction.OfPlayer && mind.lastAttackTargetTick >= 0
+                            && Find.TickManager.TicksGame - mind.lastAttackTargetTick < GenDate.TicksPerDay;
+            return BountyMath.BeastThreat(hostile, hunting, attacked);
         }
 
         /// <summary>Done with: dead, destroyed, downed, taken prisoner, or gone from the land.</summary>
