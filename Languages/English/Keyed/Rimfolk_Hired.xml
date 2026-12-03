@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Guards on contract and escorts, and the colony's request board (Source/ColonyCouncil/Services/Hired*.cs, Guards*.cs,
+       Escorts.cs; docs/hired-work.md). The bounty's own words are in Rimfolk_Services.xml. -->
+
+  <!-- The Defense window's second view: the board -->
+  <CC_Tab_Hired>Hired help</CC_Tab_Hired>
+  <CC_Tab_Hired_Tip>The colony's request board: guards, escorts and bounties asked for, the offers that came, and the contracts it keeps.</CC_Tab_Hired_Tip>
+  <CC_Hire_Board_Title>Hired help</CC_Hire_Board_Title>
+  <CC_Hire_Board_Sub>What the colony asks of outsiders, the offers that come back, and the contracts it keeps and pays.</CC_Hire_Board_Sub>
+  <CC_Hire_Board_Stat>{LIVE} under way, {OPEN} asked</CC_Hire_Board_Stat>
+  <CC_Hire_Board_NoHome>The board is for one of the colony's homes. Look at it from a home map.</CC_Hire_Board_NoHome>
+  <CC_Hire_Board_UnderWay>Under way</CC_Hire_Board_UnderWay>
+  <CC_Hire_Board_NoneLive>Nobody is working for the colony now.</CC_Hire_Board_NoneLive>
+  <CC_Hire_Board_Asked>Asked for</CC_Hire_Board_Asked>
+  <CC_Hire_Board_NoneAsked>Nothing is asked for now.</CC_Hire_Board_NoneAsked>
+  <CC_Hire_Board_Lately>Lately</CC_Hire_Board_Lately>
+
+  <CC_Hire_Ask_Guards>Guards for the colony</CC_Hire_Ask_Guards>
+  <CC_Hire_Ask_Guards_Line>A band of fighters stays on your land and keeps watch while you pay them, for a season or for as long as you like.</CC_Hire_Ask_Guards_Line>
+  <CC_Hire_Ask_Guards_Act>Hire guards</CC_Hire_Ask_Guards_Act>
+  <CC_Hire_Ask_Escort>An escort for a caravan</CC_Hire_Ask_Escort>
+  <CC_Hire_Ask_Escort_Line>Fighters wait at the gate, go with your next caravan and come back with it, paid for the days away.</CC_Hire_Ask_Escort_Line>
+  <CC_Hire_Ask_Escort_Act>Hire an escort</CC_Hire_Ask_Escort_Act>
+  <CC_Hire_Ask_Bounty>A bounty on enemies</CC_Hire_Ask_Bounty>
+  <CC_Hire_Ask_Bounty_Line>On the land now: {ABOUT}. Fighters come for them and are paid when they are dead or gone.</CC_Hire_Ask_Bounty_Line>
+  <CC_Hire_Ask_Bounty_None>No enemies are on the land now. Fighters from outside can be paid to come for enemies that stay.</CC_Hire_Ask_Bounty_None>
+  <CC_Hire_Ask_Bounty_Act>Post a bounty</CC_Hire_Ask_Bounty_Act>
+  <CC_Hire_Ask_From>from</CC_Hire_Ask_From>
+  <CC_Hire_Ask_From_Tip>The least it costs: two fighters of the cheapest people at peace with the colony. Better-armed peoples ask more.</CC_Hire_Ask_From_Tip>
+
+  <!-- Where it stands -->
+  <CC_Hire_Status_Road>on the road</CC_Hire_Status_Road>
+  <CC_Hire_Status_Watch>on watch</CC_Hire_Status_Watch>
+  <CC_Hire_Status_Fighting>fighting</CC_Hire_Status_Fighting>
+  <CC_Hire_Status_Holding>holding their post</CC_Hire_Status_Holding>
+  <CC_Hire_Status_Unpaid>unpaid</CC_Hire_Status_Unpaid>
+  <CC_Hire_Status_Waiting>waiting at the gate</CC_Hire_Status_Waiting>
+  <CC_Hire_Status_Away>away with the caravan</CC_Hire_Status_Away>
+  <CC_Hire_Status_Hunting>hunting</CC_Hire_Status_Hunting>
+  <CC_Hire_Closed_Kept>kept</CC_Hire_Closed_Kept>
+  <CC_Hire_Closed_Broken>broken</CC_Hire_Closed_Broken>
+  <CC_Hire_Closed_Ended>ended</CC_Hire_Closed_Ended>
+  <CC_Hire_Band_Well>well</CC_Hire_Band_Well>
+  <CC_Hire_Band_Hurt>hurt</CC_Hire_Band_Hurt>
+  <CC_Hire_Band_Down>down</CC_Hire_Band_Down>
+  <CC_Hire_Band_Dead>fallen</CC_Hire_Band_Dead>
+  <CC_Hire_Req_Bounty>A bounty on {ABOUT}</CC_Hire_Req_Bounty>
+  <CC_Hire_Req_Offers>{COUNT} offer(s)</CC_Hire_Req_Offers>
+
+  <!-- Money -->
+  <CC_Hire_Per_Day>a day</CC_Hire_Per_Day>
+  <CC_Hire_Per_Season>a season</CC_Hire_Per_Season>
+  <CC_Hire_Per_DayAway>a day away</CC_Hire_Per_DayAway>
+  <CC_Hire_PricePer>{PRICE} {PER}</CC_Hire_PricePer>
+  <CC_Hire_WhenDone>when it is done</CC_Hire_WhenDone>
+  <CC_Hire_PaidSoFar>paid so far</CC_Hire_PaidSoFar>
+  <CC_Hire_PaidInAll>paid in all</CC_Hire_PaidInAll>
+  <CC_Hire_Owing>earned, not yet paid</CC_Hire_Owing>
+  <CC_Hire_PayLabel>Wages for {PEOPLE}</CC_Hire_PayLabel>
+  <CC_Hire_PaidCourier>Their courier will come to the gate for {PAID}.</CC_Hire_PaidCourier>
+  <CC_Hire_PaidNow>{PAID} is taken from the stores.</CC_Hire_PaidNow>
+  <CC_Hire_Short>The stores couldn't cover all of it, and {PEOPLE} will remember being paid short.</CC_Hire_Short>
+  <CC_Hire_Part_Wages>wages</CC_Hire_Part_Wages>
+  <CC_Hire_Part_Camp>their own camp</CC_Hire_Part_Camp>
+  <CC_Hire_Part_Generous>half again</CC_Hire_Part_Generous>
+
+  <!-- The work in words -->
+  <CC_Hire_About_Season>{COUNT} guards for a season</CC_Hire_About_Season>
+  <CC_Hire_About_Open>{COUNT} guards, for as long as they are paid</CC_Hire_About_Open>
+  <CC_Hire_About_Escort>{COUNT} escorts for the next caravan</CC_Hire_About_Escort>
+  <CC_Hire_Fighters_tribal>warriors of {PEOPLE}</CC_Hire_Fighters_tribal>
+  <CC_Hire_Fighters_medieval>men-at-arms of {PEOPLE}</CC_Hire_Fighters_medieval>
+  <CC_Hire_Fighters_industrial>mercenaries of {PEOPLE}</CC_Hire_Fighters_industrial>
+  <CC_Hire_Fighters_spacer>mercenaries of {PEOPLE}</CC_Hire_Fighters_spacer>
+  <CC_Hire_Living_Camp>their own camp</CC_Hire_Living_Camp>
+  <CC_Hire_Living_Beds>the colony's beds</CC_Hire_Living_Beds>
+  <CC_Hire_Living_BedsNote>{COUNT} beds for {NEED}</CC_Hire_Living_BedsNote>
+
+  <!-- The term and their spirits -->
+  <CC_Hire_Term_Label>Their term</CC_Hire_Term_Label>
+  <CC_Hire_Term_early>early in the season</CC_Hire_Term_early>
+  <CC_Hire_Term_half>half the season kept</CC_Hire_Term_half>
+  <CC_Hire_Term_late>the season nearly kept</CC_Hire_Term_late>
+  <CC_Hire_Term_open>while they are paid</CC_Hire_Term_open>
+  <CC_Hire_Term_Renewed>(renewed {COUNT} time(s))</CC_Hire_Term_Renewed>
+  <CC_Hire_Term_OpenKept>open-ended, {COUNT} season(s) kept</CC_Hire_Term_OpenKept>
+  <CC_Hire_Term_Season>for a season</CC_Hire_Term_Season>
+  <CC_Hire_Term_Open>for as long as the colony pays them</CC_Hire_Term_Open>
+  <CC_Hire_Morale_Label>Their spirits</CC_Hire_Morale_Label>
+  <CC_Hire_Morale_good>in good spirits</CC_Hire_Morale_good>
+  <CC_Hire_Morale_content>content</CC_Hire_Morale_content>
+  <CC_Hire_Morale_grumbling>grumbling</CC_Hire_Morale_grumbling>
+  <CC_Hire_Morale_sour>sour, ready to go</CC_Hire_Morale_sour>
+  <CC_Hire_Morale_Tip>How they feel about the work: a bed or their own camp, enough to eat, pay on time, a fight won with them in it and the colony's doctor raise it; a night on the floor, going hungry, a missed wage and comrades lost lower it. In good spirits they renew for a little less; content, they renew; sour, they give up an open-ended watch when the season turns.</CC_Hire_Morale_Tip>
+  <CC_Hire_Away_Label>Away with the caravan</CC_Hire_Away_Label>
+  <CC_Hire_Away_Days>{DAYS} day(s) so far</CC_Hire_Away_Days>
+  <CC_Hire_Escort_WaitingLine>They wait at the gate for the colony's next caravan and go with it when it sets out. If none sets out within a few days, they go home with their fee for coming.</CC_Hire_Escort_WaitingLine>
+
+  <!-- The colony's acts -->
+  <CC_Hire_Act_Renew>Renew for a season</CC_Hire_Act_Renew>
+  <CC_Hire_Act_Renew_Tip>Their term runs another season on the same terms, a little cheaper if they are in good spirits.</CC_Hire_Act_Renew_Tip>
+  <CC_Hire_Act_Doctor>Send a doctor</CC_Hire_Act_Doctor>
+  <CC_Hire_Act_Doctor_Tip>The colony's best free doctor goes to their wounded with medicine from the stores.</CC_Hire_Act_Doctor_Tip>
+  <CC_Hire_Act_End>End the contract</CC_Hire_Act_End>
+  <CC_Hire_Act_End_Tip>What they have earned is paid, and they leave in good order. A season paid ahead is not given back.</CC_Hire_Act_End_Tip>
+  <CC_Hire_Act_EndEscort_Tip>They go home before any caravan sets out, and are paid their fee for coming.</CC_Hire_Act_EndEscort_Tip>
+  <CC_Hire_Act_Offers>See offers</CC_Hire_Act_Offers>
+  <CC_Hire_Act_TakeBack>Take the request back</CC_Hire_Act_TakeBack>
+
+  <!-- Why not -->
+  <CC_Hire_Why_OneOpen_Guards>Guards are already asked for at this home.</CC_Hire_Why_OneOpen_Guards>
+  <CC_Hire_Why_OneOpen_Escort>An escort is already asked for at this home.</CC_Hire_Why_OneOpen_Escort>
+  <CC_Hire_Why_OneLive_Guards>A band of guards already works for this home.</CC_Hire_Why_OneLive_Guards>
+  <CC_Hire_Why_OneLive_Escort>An escort is already hired at this home.</CC_Hire_Why_OneLive_Escort>
+  <CC_Hire_Why_CampsOff>Camps are switched off in Rimfolk's settings, so guards can only stay in the colony's beds.</CC_Hire_Why_CampsOff>
+  <CC_Hire_Why_Hooks>Escorts need Rimfolk's deeper game hooks, which are switched off in the settings.</CC_Hire_Why_Hooks>
+  <CC_Hire_Why_NotRenewable>Only a contract for a season, under way, can be renewed. An open-ended one runs while it is paid.</CC_Hire_Why_NotRenewable>
+  <CC_Hire_Why_WontRenew>{PEOPLE} are not in the spirits to stay another season.</CC_Hire_Why_WontRenew>
+  <CC_Hire_Why_NobodyHurt>None of them needs a doctor.</CC_Hire_Why_NobodyHurt>
+  <CC_Hire_Why_NoDoctor>No one of the colony is free to tend them.</CC_Hire_Why_NoDoctor>
+  <CC_Hire_Why_NotYet>They haven't come yet.</CC_Hire_Why_NotYet>
+  <CC_Hire_Why_Away>They are away with the caravan; they are paid when they come back.</CC_Hire_Why_Away>
+
+  <!-- The request window -->
+  <CC_Hire_Win_TitleGuards>Hire guards for the colony</CC_Hire_Win_TitleGuards>
+  <CC_Hire_Win_TitleEscort>Hire an escort for a caravan</CC_Hire_Win_TitleEscort>
+  <CC_Hire_Win_IntroGuards>A band of fighters from outside stays on your land while the contract runs and takes up arms against what comes. They are not yours to command. Whether anyone answers depends on who lives nearby, how they stand with the colony, the season and the road, and the right people are not always to be found.</CC_Hire_Win_IntroGuards>
+  <CC_Hire_Win_IntroEscort>Fighters from outside come and wait at the gate, go with the colony's next caravan, fight beside its people wherever it stops, and come back with it. They are not yours to command, and they are paid when they are back.</CC_Hire_Win_IntroEscort>
+  <CC_Hire_Win_HowMany>How many fighters</CC_Hire_Win_HowMany>
+  <CC_Hire_Win_Count_Tip>Ask for {COUNT}. A people may send fewer if it can't spare that many.</CC_Hire_Win_Count_Tip>
+  <CC_Hire_Win_Count_TooMany>The colony's wealth draws {COUNT} at most: a bigger company only answers a richer home.</CC_Hire_Win_Count_TooMany>
+  <CC_Hire_Win_Most>As many as {COUNT} answer a home as wealthy as this one. A small people sends fewer than asked.</CC_Hire_Win_Most>
+  <CC_Hire_Win_HowLong>How long</CC_Hire_Win_HowLong>
+  <CC_Hire_Win_Season>For a season</CC_Hire_Win_Season>
+  <CC_Hire_Win_Season_Line>Fifteen days. It can be renewed for another season while they are content.</CC_Hire_Win_Season_Line>
+  <CC_Hire_Win_Open>Open-ended</CC_Hire_Win_Open>
+  <CC_Hire_Win_Open_Line>They stay for as long as they are paid, and decide each season whether to go on. Fewer peoples take a watch with no end.</CC_Hire_Win_Open_Line>
+  <CC_Hire_Win_Living>How they live</CC_Hire_Win_Living>
+  <CC_Hire_Win_Camp>Their own camp</CC_Hire_Win_Camp>
+  <CC_Hire_Win_Camp_Line>They pitch a camp on your land and feed themselves by hunting and gathering. A quarter dearer.</CC_Hire_Win_Camp_Line>
+  <CC_Hire_Win_SpotTheirs>They choose the spot.</CC_Hire_Win_SpotTheirs>
+  <CC_Hire_Win_SpotPicked>They camp at the spot picked.</CC_Hire_Win_SpotPicked>
+  <CC_Hire_Win_SpotBad>The spot picked is in the colony's home area or near its buildings; they will choose another.</CC_Hire_Win_SpotBad>
+  <CC_Hire_Win_PickSpot>Pick the spot</CC_Hire_Win_PickSpot>
+  <CC_Hire_Win_PickSpot_Tip>Click a spot on the map for their camp: open ground outside the colony's home area, away from its buildings.</CC_Hire_Win_PickSpot_Tip>
+  <CC_Hire_Win_Beds>The colony's beds and meals</CC_Hire_Win_Beds>
+  <CC_Hire_Win_Beds_Line>They sleep in beds you mark for them (the bed's button), else in any free bed, and eat from your stores. Cheaper, but your food feeds them.</CC_Hire_Win_Beds_Line>
+  <CC_Hire_Win_BedsEnough>{COUNT} beds are free for {NEED} of them.</CC_Hire_Win_BedsEnough>
+  <CC_Hire_Win_BedsShort>Only {COUNT} beds are free for {NEED} of them: the rest sleep on the floor, which sours them.</CC_Hire_Win_BedsShort>
+  <CC_Hire_Win_Paid>How they are paid</CC_Hire_Win_Paid>
+  <CC_Hire_Win_ByDay>By the day</CC_Hire_Win_ByDay>
+  <CC_Hire_Win_ByDay_Line>Wages are counted each day and carried out to them every {DAYS} days. End the contract any time.</CC_Hire_Win_ByDay_Line>
+  <CC_Hire_Win_BySeason>By the season, ahead</CC_Hire_Win_BySeason>
+  <CC_Hire_Win_BySeason_Line>A season's wages are carried out as each season begins, {LESS} less than by the day. Not given back if you end it early.</CC_Hire_Win_BySeason_Line>
+  <CC_Hire_Win_Price_Tip>What the colony offers. Each people asks by its own worth: a better-armed people asks more, an ally a little less, and now and then one asks half again.</CC_Hire_Win_Price_Tip>
+  <CC_Hire_Win_PriceBasis>for fighters of {PEOPLE}</CC_Hire_Win_PriceBasis>
+  <CC_Hire_Win_Goods>They may ask for goods instead</CC_Hire_Win_Goods>
+  <CC_Hire_Win_Goods_Tip>A people may ask to be paid in goods from your stores that they value instead of silver. You choose when you take an offer.</CC_Hire_Win_Goods_Tip>
+  <CC_Hire_Win_Free>free now</CC_Hire_Win_Free>
+  <CC_Hire_Win_Held>The silver stays in your stores. The first payment is held for the request while it is open, and wages earned are held until they are paid.</CC_Hire_Win_Held>
+  <CC_Hire_Win_Foes>at war with {COUNT} of your {ALL} enemies</CC_Hire_Win_Foes>
+  <CC_Hire_Win_Foes_Tip>Hired fighters fight what is at war with their own people too. They won't fight their own friends, so guards at war with the peoples who raid you protect you best.</CC_Hire_Win_Foes_Tip>
+  <CC_Hire_Win_AfterGuards>Answers come back over the following hours, from the nearest first, each with how many they send and their price. You choose one; nobody comes until you do. If nobody answers in a few days, the request lapses.</CC_Hire_Win_AfterGuards>
+  <CC_Hire_Win_AfterEscort>Answers come back over the following hours. Take one before your caravan sets out; the escorts wait at the gate for it.</CC_Hire_Win_AfterEscort>
+  <CC_Hire_Win_Post>Post the request</CC_Hire_Win_Post>
+  <CC_Hire_Win_Post_Tip>Sends the word out now. Nothing is paid until they come.</CC_Hire_Win_Post_Tip>
+
+  <!-- The offers -->
+  <CC_Hire_Offers_Title>Offers: {ABOUT}</CC_Hire_Offers_Title>
+  <CC_Hire_Offer_Sends>they send {COUNT}</CC_Hire_Offer_Sends>
+  <CC_Hire_TakeFor_TipGuards>Their fighters set out and come in some hours. They are paid this as long as they stay, and they leave if the pay stops.</CC_Hire_TakeFor_TipGuards>
+  <CC_Hire_TakeFor_TipEscort>Their fighters come in some hours and wait at the gate for your next caravan. They are paid this for each day away when they are back.</CC_Hire_TakeFor_TipEscort>
+
+  <!-- Messages as a request goes (the frame's own steps, Services.Key) -->
+  <CC_Hire_Send_Comms>{PAWN} goes to the comms console to put out the word: {ABOUT}, {MEANS}.</CC_Hire_Send_Comms>
+  <CC_Hire_Send_Fire>{PAWN} carries wood out to the gate for {MEANS}, so the neighbors learn that the colony wants {ABOUT}.</CC_Hire_Send_Fire>
+  <CC_Hire_WordOut>The word is out ({MEANS}) to {PEOPLE}: the colony wants {ABOUT}. Answers will come back over the following hours.</CC_Hire_WordOut>
+  <CC_Hire_OfferCame>{PEOPLE} answer the colony's request for {ABOUT}: they send {COUNT} for {PRICE}{WAYS}. Choose on the Hired help page or in This week.</CC_Hire_OfferCame>
+  <CC_Hire_Taken>The colony takes the offer of {PEOPLE}: {COUNT} fighters for {PRICE}. They are setting out.</CC_Hire_Taken>
+  <CC_Hire_Withdrawn>The colony takes back its request for {ABOUT}.</CC_Hire_Withdrawn>
+  <CC_Hire_NotSent>The word of the request for {ABOUT} was never sent.</CC_Hire_NotSent>
+  <CC_Hire_LapsedNobody>Nobody took the request for {ABOUT}. The word reached {PEOPLE}, but no one answered.</CC_Hire_LapsedNobody>
+  <CC_Hire_LapsedOffers>The request for {ABOUT} has lapsed without the colony taking an offer.</CC_Hire_LapsedOffers>
+  <CC_Hire_Report_Call>calling for hired help.</CC_Hire_Report_Call>
+
+  <!-- Guards -->
+  <CC_Hire_Guards_ArrivedLabel>Guards of {PEOPLE} have come</CC_Hire_Guards_ArrivedLabel>
+  <CC_Hire_Guards_ArrivedCamp>{COUNT} {FIGHTERS} have come to guard the colony, {TERM}, for {PRICE}. They are making their camp {PLACE}, and feed themselves off the land. They keep watch in turns, one of them at the gate by day, and take up arms against raiders and dangerous beasts.</CC_Hire_Guards_ArrivedCamp>
+  <CC_Hire_Guards_ArrivedBeds>{COUNT} {FIGHTERS} have come to guard the colony, {TERM}, for {PRICE}. They keep their post at the gate, sleep in the colony's beds and eat from its stores. They keep watch in turns and take up arms against raiders and dangerous beasts.</CC_Hire_Guards_ArrivedBeds>
+  <CC_Hire_Guards_BedsEnough>The colony has {COUNT} beds free for them.</CC_Hire_Guards_BedsEnough>
+  <CC_Hire_Guards_BedsShort>The colony has only {COUNT} beds free for {NEED} of them. Mark beds for them with the bed's button, or some will sleep on the floor and grumble.</CC_Hire_Guards_BedsShort>
+  <CC_Hire_Guards_NotYours>They aren't the colony's to command. They fight what is at war with their own people as well as with yours, and hold back from a fight they can't win.</CC_Hire_Guards_NotYours>
+  <CC_Hire_NoCampSpot>{PEOPLE} found no spot for their camp, so their guards take the colony's beds instead.</CC_Hire_NoCampSpot>
+  <CC_Hire_Guards_Fell>One of the guards of {PEOPLE} has fallen. Their comrades take it hard.</CC_Hire_Guards_Fell>
+  <CC_Hire_Guards_Hold>The guards of {PEOPLE} hold their post: the attackers are too many for them to go out against. They fight what comes to them.</CC_Hire_Guards_Hold>
+  <CC_Hire_Guards_AskDoctor>{PAWN} of the guards of {PEOPLE} is badly hurt, and they ask for the colony's doctor.</CC_Hire_Guards_AskDoctor>
+  <CC_Hire_Guards_Missed>The colony can't pay the guards of {PEOPLE} their wage ({PRICE}). They will not stay long unpaid.</CC_Hire_Guards_Missed>
+  <CC_Hire_Guards_Renewed>The guards of {PEOPLE} stay another season, for {PRICE}.</CC_Hire_Guards_Renewed>
+  <CC_Hire_Guards_EndLabel>The guards of {PEOPLE} go</CC_Hire_Guards_EndLabel>
+  <CC_Hire_Guards_End_Kept>The guards of {PEOPLE} kept their contract to its end and are going home. {COUNT} came and {FELL} fell; {PAID} was paid in all. Their people will remember a contract kept.</CC_Hire_Guards_End_Kept>
+  <CC_Hire_Guards_End_Dismissed>The colony has ended its contract with the guards of {PEOPLE}. They are paid what they earned and are going home. {COUNT} came and {FELL} fell; {PAID} was paid in all.</CC_Hire_Guards_End_Dismissed>
+  <CC_Hire_Guards_End_Unpaid>The guards of {PEOPLE} went unpaid, and they are leaving. Their people will remember the broken contract.</CC_Hire_Guards_End_Unpaid>
+  <CC_Hire_Guards_End_Quit>The guards of {PEOPLE} will not stay another season and are going home. {COUNT} came and {FELL} fell; {PAID} was paid in all.</CC_Hire_Guards_End_Quit>
+  <CC_Hire_Guards_End_Losses>The guards of {PEOPLE} have lost too many of their own and are going home. {COUNT} came and {FELL} fell; {PAID} was paid in all.</CC_Hire_Guards_End_Losses>
+  <CC_Hire_Guards_End_Gone>None of the guards of {PEOPLE} is on the colony's land any more, and the contract is over. {COUNT} came and {FELL} fell; {PAID} was paid in all.</CC_Hire_Guards_End_Gone>
+  <CC_Hire_Guards_End_Betrayed>The colony turned on the guards of {PEOPLE}, or their people are at war with it now. They are fighting their way out, and their people will remember the broken contract.</CC_Hire_Guards_End_Betrayed>
+  <CC_Hire_Guards_End_None>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_None>
+  <CC_Hire_Guards_End_NoCaravan>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_NoCaravan>
+  <CC_Hire_Guards_End_CaravanLost>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_CaravanLost>
+
+  <!-- The bed's button -->
+  <CC_Hire_Bed_Label>For hired guards</CC_Hire_Bed_Label>
+  <CC_Hire_Bed_Desc>Keep this bed for the colony's hired guards. They sleep in the beds marked for them first, then in any free bed, else on the floor.</CC_Hire_Bed_Desc>
+
+  <!-- Escorts -->
+  <CC_Hire_Escort_ArrivedLabel>An escort of {PEOPLE} has come</CC_Hire_Escort_ArrivedLabel>
+  <CC_Hire_Escort_Arrived>{COUNT} {FIGHTERS} have come to escort the colony's next caravan, for {PRICE}. They wait at the gate; when a caravan sets out from here, they go with it, fight beside its people wherever it stops, and come back with it.</CC_Hire_Escort_Arrived>
+  <CC_Hire_Escort_SetOut>{COUNT} escorts of {PEOPLE} go with the caravan. They walk with it out of sight, carrying their own food, and come onto the land beside its people wherever it stops.</CC_Hire_Escort_SetOut>
+  <CC_Hire_Escort_Inspect>With them: {COUNT} hired escorts of {PEOPLE}</CC_Hire_Escort_Inspect>
+  <CC_Hire_Escort_EndLabel>The escort of {PEOPLE} is done</CC_Hire_Escort_EndLabel>
+  <CC_Hire_Escort_End_Kept>The escorts of {PEOPLE} came back with the caravan after {DAYS} day(s) away and are going home. {COUNT} went and {FELL} fell.</CC_Hire_Escort_End_Kept>
+  <CC_Hire_Escort_End_NoCaravan>No caravan set out with the escorts of {PEOPLE}, and they are going home with their fee for coming.</CC_Hire_Escort_End_NoCaravan>
+  <CC_Hire_Escort_End_CaravanLost>The caravan the escorts of {PEOPLE} went with is lost. Those of them still standing go home, owed half of their days away. {COUNT} went and {FELL} fell.</CC_Hire_Escort_End_CaravanLost>
+  <CC_Hire_Escort_End_Gone>None of the escorts of {PEOPLE} is left. {COUNT} went and {FELL} fell, and their people are owed a part for the fallen.</CC_Hire_Escort_End_Gone>
+  <CC_Hire_Escort_End_Betrayed>The colony turned on the escorts of {PEOPLE}, or their people are at war with it now. Nothing is owed, and their people will remember the broken contract.</CC_Hire_Escort_End_Betrayed>
+  <CC_Hire_Escort_End_None>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_None>
+  <CC_Hire_Escort_End_Dismissed>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Dismissed>
+  <CC_Hire_Escort_End_Unpaid>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Unpaid>
+  <CC_Hire_Escort_End_Quit>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Quit>
+  <CC_Hire_Escort_End_Losses>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Losses>
+
+  <!-- One of them asks to stay -->
+  <CC_Hire_Stay_Label>{PAWN} asks to stay</CC_Hire_Stay_Label>
+  <CC_Hire_Stay_Bond>{PAWN}, one of the hired guards of {PEOPLE}, has come to the colony's people after long service. In that time {PAWN} and {FRIEND} have grown close, and {PAWN} asks to stay with the colony for good rather than go home with the others.</CC_Hire_Stay_Bond>
+  <CC_Hire_Stay_PeopleGone>{PAWN}, one of the hired guards, has come to the colony's people. The people {PAWN} served are gone, there is nothing to go back to, and {PAWN} asks to stay with the colony for good.</CC_Hire_Stay_PeopleGone>
+  <CC_Hire_Stay_DebtOfLife>{PAWN}, one of the hired guards of {PEOPLE}, has come to the colony's people. The colony's doctor kept {PAWN_objective} alive when {PAWN_pronoun} went down, and {PAWN} asks to stay and repay it as one of the colony.</CC_Hire_Stay_DebtOfLife>
+  <CC_Hire_Stay_Never>This is not something the colony can buy: it comes only of long service and a reason to stay.</CC_Hire_Stay_Never>
+  <CC_Hire_Stay_Yes>Take {PAWN} in</CC_Hire_Stay_Yes>
+  <CC_Hire_Stay_No>Let them serve on as hired</CC_Hire_Stay_No>
+  <CC_Hire_Stay_Joined>{PAWN} leaves the band of {PEOPLE} and joins the colony.</CC_Hire_Stay_Joined>
+
+  <!-- Spoken lines: one sentence each -->
+  <CC_Hire_Line_Arrive_tribal>We will keep your fire as our own while you pay.</CC_Hire_Line_Arrive_tribal>
+  <CC_Hire_Line_Arrive_medieval>Show us the wall and the gate, and we will hold them.</CC_Hire_Line_Arrive_medieval>
+  <CC_Hire_Line_Arrive_industrial>Show us the approaches and we will set the watch.</CC_Hire_Line_Arrive_industrial>
+  <CC_Hire_Line_Arrive_spacer>Contract logged, perimeter next.</CC_Hire_Line_Arrive_spacer>
+  <CC_Hire_Line_Renewed>Another season, then.</CC_Hire_Line_Renewed>
+  <CC_Hire_Line_End_Kept>The contract is kept, and we are going home.</CC_Hire_Line_End_Kept>
+  <CC_Hire_Line_End_Dismissed>Paid and done, so we will go.</CC_Hire_Line_End_Dismissed>
+  <CC_Hire_Line_End_Unpaid>No pay, no watch.</CC_Hire_Line_End_Unpaid>
+  <CC_Hire_Line_End_Quit>We will not stay another season.</CC_Hire_Line_End_Quit>
+  <CC_Hire_Line_End_Losses>We have buried enough of our own here.</CC_Hire_Line_End_Losses>
+  <CC_Hire_Line_Escort_Kept>Home again, all of us who are left.</CC_Hire_Line_Escort_Kept>
+  <CC_Hire_Line_Escort_NoCaravan>Nobody is going anywhere, so we will go home.</CC_Hire_Line_Escort_NoCaravan>
+  <CC_Hire_Line_Escort_CaravanLost>There is no caravan left to guard.</CC_Hire_Line_Escort_CaravanLost>
+  <CC_Hire_Line_Escort_Gone>We are going home.</CC_Hire_Line_Escort_Gone>
+  <CC_Hire_Line_Stays>Then this is my home now.</CC_Hire_Line_Stays>
+  <CC_Hire_Line_StayNo>I understand, and I will serve on.</CC_Hire_Line_StayNo>
+
+  <!-- This week -->
+  <CC_Hire_Week_Offers>{COUNT} offer(s) for {ABOUT}</CC_Hire_Week_Offers>
+  <CC_Hire_Week_Posted>Asked for: {ABOUT}</CC_Hire_Week_Posted>
+  <CC_Hire_Week_Guards>Guards of {PEOPLE} ({COUNT})</CC_Hire_Week_Guards>
+  <CC_Hire_Week_Escort>Escort of {PEOPLE} ({COUNT})</CC_Hire_Week_Escort>
+  <CC_Hire_Week_Unpaid>The guards of {PEOPLE} are owed their wage, and the stores can't pay it</CC_Hire_Week_Unpaid>
+  <CC_Hire_Week_Doctor>The guards of {PEOPLE} ask for the colony's doctor</CC_Hire_Week_Doctor>
+  <CC_Hire_Week_Look>Look</CC_Hire_Week_Look>
+  <CC_Hire_Step_Watch>on watch</CC_Hire_Step_Watch>
+  <CC_Hire_Step_Gate>at the gate</CC_Hire_Step_Gate>
+  <CC_Hire_Step_Away>away</CC_Hire_Step_Away>
+
+  <!-- How a camp of hired guards ends (the camp's own letter, Camps/CampLife.cs TellEnding) -->
+  <CC_Camp_End_hiredUnpaid>The {NAME} from {FACTION} went unpaid, so they struck their camp {PLACE} and left. Their people will hear of it.</CC_Camp_End_hiredUnpaid>
+  <CC_Camp_End_hiredQuit>The {NAME} from {FACTION} would not stay another season. They struck their camp {PLACE} and went home.</CC_Camp_End_hiredQuit>
+  <CC_Camp_End_hiredLosses>The {NAME} from {FACTION} lost too many of their own. They struck their camp {PLACE} and went home with their dead.</CC_Camp_End_hiredLosses>
+
+  <!-- The dealings: guards are hired on the board now -->
+  <CC_Hire_Deal_OnBoard>Guards are hired on the Defense window's Hired help page now, where any people at peace with the colony can answer.</CC_Hire_Deal_OnBoard>
+
+</LanguageData>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Guards on contract and escorts (Source/ColonyCouncil/Services/Guards.cs, GuardBillets.cs, Escorts.cs; docs/hired-work.md).
+    Guards in the colony's beds keep their post at the colony's gate, each choosing for themselves: the game's own fight
+    against what comes near them, a beast that threatens the colony, a comrade down, a meal, their turn on watch, a bed; else
+    about their post. Never the colony's to command.
+  -->
+  <DutyDef>
+    <defName>Rimfolk_HiredGuardPost</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <!-- an enemy of theirs near the post: the game's own fight -->
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>28</targetAcquireRadius>
+          <targetKeepRadius>34</targetKeepRadius>
+        </li>
+        <!-- their own choice: a beast threatening the colony, a comrade down, a meal, the watch, a bed -->
+        <li Class="ColonyCouncil.JobGiver_HiredGuard" />
+        <!-- about their post -->
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>7</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- A hired guard's turn on watch at the colony's gate, facing out. -->
+  <JobDef>
+    <defName>Rimfolk_HiredWatch</defName>
+    <driverClass>ColonyCouncil.JobDriver_HiredWatch</driverClass>
+    <reportString>keeping watch for the colony.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+  </JobDef>
+
+  <!-- One of the colony's hired guards asks to stay with it, rarely, by a circumstance worth a story; never offered for pay. -->
+  <LetterDef>
+    <defName>Rimfolk_HiredStayLetter</defName>
+    <letterClass>ColonyCouncil.ChoiceLetter_HiredStay</letterClass>
+    <color>(150, 190, 175)</color>
+    <flashColor>(175, 215, 200)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+    <bounce>true</bounce>
+  </LetterDef>
+</Defs>

@@ -98,6 +98,8 @@ public static class CampWordsSaidTests
         ["CampWorker_GodPilgrims"] = new[] { "grief", "pray" },
         ["CampWorker_GodSeer"] = new[] { "foretell" },
         ["CampWorker_Beekeepers"] = new string[0],
+        // Guards on contract in a camp of their own (Services/GuardCamp.cs): their turn on watch at the colony's gate.
+        ["CampWorker_HiredGuards"] = new[] { "watch" },
         ["CampWorker_MushroomPickers"] = new string[0],
         ["CampWorker_StarWatchers"] = new string[0],
         // The content round's camps (Camps/CampRound2.cs) and the priest of a god put away (World/Variety/WorldRound2.cs).

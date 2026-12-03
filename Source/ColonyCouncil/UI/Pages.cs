@@ -99,7 +99,7 @@ namespace ColonyCouncil
             switch (w)
             {
                 case RimfolkWindow.World: return MainTabWindow_World.Page;
-                case RimfolkWindow.Defense: return "Defenses";
+                case RimfolkWindow.Defense: return MainTabWindow_Defenses.Page;
                 case RimfolkWindow.Planning: return MainTabWindow_Planning.Page;
                 default: return MainTabWindow_Council.Page;
             }
@@ -152,6 +152,9 @@ namespace ColonyCouncil
                         break;
                     case RimfolkWindow.Planning:
                         MainTabWindow_Planning.Select(page);
+                        break;
+                    case RimfolkWindow.Defense:
+                        MainTabWindow_Defenses.Select(page);
                         break;
                     case RimfolkWindow.Council:
                         MainTabWindow_Council.Select(page);

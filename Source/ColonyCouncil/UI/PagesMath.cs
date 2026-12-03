@@ -100,8 +100,11 @@ namespace ColonyCouncil
             // The colony's own book of the gods: what its people saw, were told and believe (Gods/GodLorePage.cs).
             new Page("Gods", RimfolkWindow.World, "Gods"),
             new Page("WorldHistory", RimfolkWindow.World, "WorldHistory"),
-            // The defense window.
+            // The defense window: the Defenses page; the colony's hired help (the request board: requests, offers, contracts
+            // and their pay, Services/HiredBoard.cs; the player, 3 December 2026, "the board itself ... where offers arrive and
+            // contracts are kept").
             new Page("Defenses", RimfolkWindow.Defense, "Defense"),
+            new Page("Hired", RimfolkWindow.Defense, "Hired"),
             // The planning window: Plan (the plan, the advisor's priorities); Base; Making; Rooms (the room plans as a
             // list, every room at a glance).
             new Page("Plan", RimfolkWindow.Planning, "Plan"),
@@ -190,7 +193,8 @@ namespace ColonyCouncil
             ["Making"] = "Council_Alm_C_Ahead",
             ["Build"] = "Council_Alm_9_00_RoomPlanner",
             ["Rooms"] = "Council_Alm_9_00_RoomPlanner",
-            ["Defenses"] = "Rimfolk_AlmDef_Overview"
+            ["Defenses"] = "Rimfolk_AlmDef_Overview",
+            ["Hired"] = "Council_Alm_C_Diplomacy"
         };
 
         /// <summary>A page's Almanac article (its defName), or null.</summary>

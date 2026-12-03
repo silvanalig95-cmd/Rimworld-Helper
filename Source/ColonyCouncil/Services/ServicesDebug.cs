@@ -39,10 +39,10 @@ namespace ColonyCouncil
         [DebugAction("Rimfolk", "Bounties: hear every offer now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugHear()
         {
-            var r = Services.OpenAt(Find.CurrentMap);
+            var r = Services.OpenAny(Find.CurrentMap);
             if (r == null || r.stage != RequestStage.Open)
             {
-                Say("no bounty with its word out here.");
+                Say("no request with its word out here.");
                 return;
             }
             foreach (var o in r.offers) o.at = Find.TickManager.TicksGame;
@@ -52,14 +52,44 @@ namespace ColonyCouncil
         [DebugAction("Rimfolk", "Bounties: the band of a taken bounty due now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugBand()
         {
-            var c = Services.LiveAt(Find.CurrentMap).FirstOrDefault(x => x.stage == DealStage.Agreed);
+            var c = ServiceBook.Instance?.contracts.FirstOrDefault(x => x != null && x.home == Find.CurrentMap && x.stage == DealStage.Agreed);
             if (c == null)
             {
-                Say("no taken bounty waiting for its band here.");
+                Say("no contract taken here waiting for its band.");
                 return;
             }
             c.due = Find.TickManager.TicksGame;
             Say("their band walks in at the next pass.");
+        }
+
+        [DebugAction("Rimfolk", "Hired guards: a day passes for their pay and spirits", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugGuardsDay()
+        {
+            var c = Guards.At(Find.CurrentMap);
+            if (c == null || c.stage != DealStage.Running)
+            {
+                Say("no hired guards here.");
+                return;
+            }
+            c.settled -= GenDate.TicksPerDay;
+            c.nextPay = Find.TickManager.TicksGame;
+            c.dayKey = -2;
+            Guards.Hour(c, Find.TickManager.TicksGame);
+            Say("their wages settled and their spirits weighed (" + HiredMath.MoraleWord(c.morale) + ", " + c.morale.ToString("0") + ").");
+        }
+
+        [DebugAction("Rimfolk", "Hired guards: one of them asks to stay, now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugGuardsStay()
+        {
+            var c = Guards.At(Find.CurrentMap);
+            var who = c == null ? null : Hired.Here(c).FirstOrDefault(p => !p.Downed);
+            if (who == null)
+            {
+                Say("no hired guards here.");
+                return;
+            }
+            ChoiceLetter_HiredStay.Send(c, who, null, "DebtOfLife");
+            Say("the letter is in.");
         }
 
         [DebugAction("Rimfolk", "Bounties: an offer for enemies that stay, now", allowedGameStates = AllowedGameStates.PlayingOnMap)]

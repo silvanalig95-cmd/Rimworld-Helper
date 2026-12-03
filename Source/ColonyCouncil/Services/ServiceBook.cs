@@ -23,6 +23,8 @@ namespace ColonyCouncil
         public bool spoils;
         /// <summary>The tiles to their nearest town, for how soon their band comes.</summary>
         public float tiles;
+        /// <summary>Guards or escorts: how many fighters they would send (fewer than asked when they can't spare more), 0 for a bounty.</summary>
+        public int fighters;
 
         public void ExposeData()
         {
@@ -35,6 +37,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref count, "count");
             Scribe_Values.Look(ref spoils, "spoils");
             Scribe_Values.Look(ref tiles, "tiles");
+            Scribe_Values.Look(ref fighters, "fighters");
         }
     }
 
@@ -67,6 +70,15 @@ namespace ColonyCouncil
         public int contract = -1;
         /// <summary>Brought by someone at the gate unasked (no word went out), with their one offer.</summary>
         public bool unasked;
+        /// <summary>
+        /// Guards or escorts (Services/Guards.cs, Escorts.cs): how many fighters, how long (days; 0 for open-ended, renewed while
+        /// paid), how guards live and where their camp goes (Invalid: where they see fit), and when they are paid. For these
+        /// <see cref="silver"/> is a payment: a day's wages by the day, a season's by the season.
+        /// </summary>
+        public int fighters, days;
+        public GuardLiving living;
+        public IntVec3 spot = IntVec3.Invalid;
+        public ServicePayWhen payWhen;
 
         public bool Live => stage == RequestStage.Sending || stage == RequestStage.Open;
 
@@ -100,6 +112,11 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref offers, "offers", LookMode.Deep);
             Scribe_Values.Look(ref contract, "contract", -1);
             Scribe_Values.Look(ref unasked, "unasked");
+            Scribe_Values.Look(ref fighters, "fighters");
+            Scribe_Values.Look(ref days, "days");
+            Scribe_Values.Look(ref living, "living");
+            Scribe_Values.Look(ref spot, "spot", IntVec3.Invalid);
+            Scribe_Values.Look(ref payWhen, "payWhen");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 targets ??= new List<Thing>();
@@ -142,6 +159,39 @@ namespace ColonyCouncil
         public int noWaySince = -1;
         public bool toldNoWay;
 
+        // ---------------- Guards and escorts (Services/Guards.cs, Escorts.cs) ----------------
+
+        /// <summary>The band: on the map, or (escorts on the road) held in the world with the caravan.</summary>
+        public List<Pawn> pawns = new List<Pawn>();
+        /// <summary>Guards in the colony's beds: the beds the colony marked for them.</summary>
+        public List<Thing> beds = new List<Thing>();
+        /// <summary>Escorts: the colony's people of the caravan they go with.</summary>
+        public List<Pawn> party = new List<Pawn>();
+        public GuardLiving living;
+        public IntVec3 spot = IntVec3.Invalid;
+        /// <summary>The term in days (0: open-ended, renewed while paid), when it ends (-1: open), when the next payment falls due, and when wages by the day were last settled.</summary>
+        public int days, termEnd = -1, nextPay = -1, settled = -1;
+        /// <summary>When a payment the stores couldn't make was missed (-1: none), and when the last season's turn was weighed.</summary>
+        public int missedAt = -1, seasonMark = -1;
+        /// <summary>Their spirits, 0 to 100 (HiredMath).</summary>
+        public float morale = ServiceMath.MoraleStart;
+        /// <summary>Guards in their own camp: its id (CampTracker), else -1.</summary>
+        public int campId = -1;
+        public HireEnd hireEnd;
+        /// <summary>Escorts: when they set out with the caravan (-1: still waiting at the gate), and how long they wait for one.</summary>
+        public int away = -1, waitUntil = -1;
+        public int renewals;
+        /// <summary>The day being counted for their spirits, and what it held so far.</summary>
+        public int dayKey = -1;
+        public bool fedToday, hungryToday, roughToday;
+        /// <summary>A fight on the land seen with them here; holding their post against a hopeless one; how many of the fallen were counted.</summary>
+        public bool fightSeen, holding;
+        public int fellSeen;
+        /// <summary>One of them asked to stay (once a contract); one of them owes the colony's doctor their life.</summary>
+        public bool stayAsked, debtOfLife;
+        /// <summary>When the colony was last asked for its doctor (-1: never).</summary>
+        public int doctorAsked = -1;
+
         public bool Live => stage == DealStage.Agreed || stage == DealStage.Running;
 
         public void ExposeData()
@@ -179,10 +229,49 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref end, "end");
             Scribe_Values.Look(ref noWaySince, "noWaySince", -1);
             Scribe_Values.Look(ref toldNoWay, "toldNoWay");
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                pawns?.RemoveAll(p => p == null || p.Discarded);
+                beds?.RemoveAll(t => t == null || t.Discarded || t.Destroyed);
+                party?.RemoveAll(p => p == null || p.Discarded);
+            }
+            Scribe_Collections.Look(ref pawns, "pawns", LookMode.Reference);
+            Scribe_Collections.Look(ref beds, "beds", LookMode.Reference);
+            Scribe_Collections.Look(ref party, "party", LookMode.Reference);
+            Scribe_Values.Look(ref living, "living");
+            Scribe_Values.Look(ref spot, "spot", IntVec3.Invalid);
+            Scribe_Values.Look(ref days, "days");
+            Scribe_Values.Look(ref termEnd, "termEnd", -1);
+            Scribe_Values.Look(ref nextPay, "nextPay", -1);
+            Scribe_Values.Look(ref settled, "settled", -1);
+            Scribe_Values.Look(ref missedAt, "missedAt", -1);
+            Scribe_Values.Look(ref seasonMark, "seasonMark", -1);
+            Scribe_Values.Look(ref morale, "morale", ServiceMath.MoraleStart);
+            Scribe_Values.Look(ref campId, "campId", -1);
+            Scribe_Values.Look(ref hireEnd, "hireEnd");
+            Scribe_Values.Look(ref away, "away", -1);
+            Scribe_Values.Look(ref waitUntil, "waitUntil", -1);
+            Scribe_Values.Look(ref renewals, "renewals");
+            Scribe_Values.Look(ref dayKey, "dayKey", -1);
+            Scribe_Values.Look(ref fedToday, "fedToday");
+            Scribe_Values.Look(ref hungryToday, "hungryToday");
+            Scribe_Values.Look(ref roughToday, "roughToday");
+            Scribe_Values.Look(ref fightSeen, "fightSeen");
+            Scribe_Values.Look(ref holding, "holding");
+            Scribe_Values.Look(ref fellSeen, "fellSeen");
+            Scribe_Values.Look(ref stayAsked, "stayAsked");
+            Scribe_Values.Look(ref debtOfLife, "debtOfLife");
+            Scribe_Values.Look(ref doctorAsked, "doctorAsked", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 targets ??= new List<Thing>();
                 targets.RemoveAll(t => t == null);
+                pawns ??= new List<Pawn>();
+                pawns.RemoveAll(p => p == null);
+                beds ??= new List<Thing>();
+                beds.RemoveAll(t => t == null);
+                party ??= new List<Pawn>();
+                party.RemoveAll(p => p == null);
             }
         }
     }
@@ -222,6 +311,10 @@ namespace ColonyCouncil
         public int nextId = 1;
         /// <summary>When someone last came with an offer unasked, at any home (-1: never).</summary>
         public int lastOffer = -1;
+        /// <summary>When one of the colony's hired people last asked to stay with it (-1: never; HiredMath.MayAskToStay).</summary>
+        public int lastStayAsk = -1;
+        /// <summary>The colony's beds marked for hired guards (the bed's gizmo, Services/GuardBillets.cs): theirs first while a contract runs.</summary>
+        public List<Building_Bed> guardBeds = new List<Building_Bed>();
 
         private static ServiceBook cached;
         private static Game cachedGame;
@@ -284,8 +377,13 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref stays, "stays", LookMode.Deep);
             Scribe_Values.Look(ref nextId, "nextId", 1);
             Scribe_Values.Look(ref lastOffer, "lastOffer", -1);
+            Scribe_Values.Look(ref lastStayAsk, "lastStayAsk", -1);
+            if (Scribe.mode == LoadSaveMode.Saving) guardBeds?.RemoveAll(x => x == null || x.Destroyed || x.Discarded);
+            Scribe_Collections.Look(ref guardBeds, "guardBeds", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                guardBeds ??= new List<Building_Bed>();
+                guardBeds.RemoveAll(x => x == null);
                 requests ??= new List<ServiceRequest>();
                 requests.RemoveAll(r => r == null);
                 contracts ??= new List<ServiceContract>();

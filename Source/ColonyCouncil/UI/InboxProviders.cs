@@ -339,6 +339,7 @@ namespace ColonyCouncil
                 case ChoiceLetter_Election e: return e.Waiting ? "CC_Inbox_Sub_Election" : null;
                 case ChoiceLetter_Journey j: return j.Waiting ? "CC_Inbox_Sub_Journey" : null;
                 case ChoiceLetter_GodWorld g: return g.Waiting ? "CC_Inbox_Sub_Gods" : null;
+                case ChoiceLetter_HiredStay s: return s.Waiting ? "CC_Inbox_Sub_HiredStay" : null;
                 default: return null;
             }
         }

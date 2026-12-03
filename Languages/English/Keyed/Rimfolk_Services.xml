@@ -78,7 +78,6 @@
   <CC_Svc_State_Waiting>The word is out to {PEOPLE}. No answer yet.</CC_Svc_State_Waiting>
   <CC_Svc_State_Offers>Take one of these offers, or wait for more. Their fighters set out once you choose.</CC_Svc_State_Offers>
   <CC_Svc_Offer_Line>{PEOPLE} ({WHY})</CC_Svc_Offer_Line>
-  <CC_Svc_TakeFor>Take it for {PRICE}</CC_Svc_TakeFor>
   <CC_Svc_TakeFor_Tip>Their fighters set out and come in some hours. They are paid this when the enemies are dead or gone; if they fail, they get nothing, or a part for those of theirs who fell.</CC_Svc_TakeFor_Tip>
   <CC_Svc_Withdraw>Take the bounty back</CC_Svc_Withdraw>
   <CC_Svc_Withdraw_Tip>The offers are turned down, and the silver is free again.</CC_Svc_Withdraw_Tip>
@@ -146,13 +145,22 @@
   <!-- The Defenses page -->
   <CC_Svc_Def_Heading>Enemies on the land</CC_Svc_Def_Heading>
   <CC_Svc_Def_None>No enemies on the land now.</CC_Svc_Def_None>
-  <CC_Svc_Def_Group>{ABOUT} of {PEOPLE}.</CC_Svc_Def_Group>
-  <CC_Svc_Def_GroupWild>{ABOUT}.</CC_Svc_Def_GroupWild>
-  <CC_Svc_Def_Days>On the land for {DAYS} days.</CC_Svc_Def_Days>
   <CC_Svc_Def_Shut>Walled in where nobody can get to them.</CC_Svc_Def_Shut>
   <CC_Svc_Def_Post>Post a bounty</CC_Svc_Def_Post>
   <CC_Svc_Def_Offers>See offers</CC_Svc_Def_Offers>
   <CC_Svc_Def_Hunted>Bounty taken</CC_Svc_Def_Hunted>
+  <CC_Svc_Def_DaysPill>{DAYS} days here</CC_Svc_Def_DaysPill>
+  <CC_Svc_Def_ShutPill>walled in</CC_Svc_Def_ShutPill>
+
+  <!-- The windows' chips, pills and the price's parts (the player's rule, 3 December 2026: "Looks matter") -->
+  <CC_Svc_Reach_Pill_Open>they can be reached</CC_Svc_Reach_Pill_Open>
+  <CC_Svc_Reach_Pill_Shut>some walled in</CC_Svc_Reach_Pill_Shut>
+  <CC_Svc_Offer_WhenDone>when it is done</CC_Svc_Offer_WhenDone>
+  <CC_Svc_Offer_FreeChip>free now</CC_Svc_Offer_FreeChip>
+  <CC_Svc_Part_Danger>their danger</CC_Svc_Part_Danger>
+  <CC_Svc_Part_Road>pay for the road</CC_Svc_Part_Road>
+  <CC_Svc_Part_Generous>half again</CC_Svc_Part_Generous>
+  <CC_Svc_TakeIt>Take this offer</CC_Svc_TakeIt>
 
   <!-- Rimfolk's clock -->
   <CC_Clock_Pass_RareServices>The colony's hired work</CC_Clock_Pass_RareServices>

@@ -60,6 +60,12 @@ namespace ColonyCouncil
         /// </summary>
         public static bool DangerousBeast(bool predator, float combatPower, bool hostile) => hostile || predator && combatPower >= 60f;
 
+        /// <summary>
+        /// A wild beast a bounty (and the hired guards) may be set on: one that is a danger to the colony now, hostile to it (a
+        /// manhunter), hunting its people or animals, or one that has attacked them lately; never a big predator merely there.
+        /// </summary>
+        public static bool BeastThreat(bool hostile, bool huntingOurs, bool attackedOurs) => hostile || huntingOurs || attackedOurs;
+
         /// <summary>Two of one group of enemies: the same people (or kind of beast), and this near each other.</summary>
         public const float GroupCells = 20f;
 

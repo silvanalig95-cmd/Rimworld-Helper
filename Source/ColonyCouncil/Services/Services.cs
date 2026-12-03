@@ -30,10 +30,15 @@ namespace ColonyCouncil
 
         // ================= Reading =================
 
-        /// <summary>The request still open (being sent, or taking offers) at a home, or null.</summary>
-        public static ServiceRequest OpenAt(Map home) => Book?.requests.FirstOrDefault(r => r != null && r.Live && r.home == home);
+        /// <summary>The request of this kind still open (being sent, or taking offers) at a home, or null.</summary>
+        public static ServiceRequest OpenAt(Map home, HiredWork kind = HiredWork.Bounty) => Book?.requests.FirstOrDefault(r => r != null && r.Live && r.home == home && r.kind == kind);
 
-        public static IEnumerable<ServiceContract> LiveAt(Map home) => Book?.contracts.Where(c => c != null && c.Live && c.home == home) ?? Enumerable.Empty<ServiceContract>();
+        /// <summary>The contracts of this kind under way at a home.</summary>
+        public static IEnumerable<ServiceContract> LiveAt(Map home, HiredWork kind = HiredWork.Bounty) =>
+            Book?.contracts.Where(c => c != null && c.Live && c.home == home && c.kind == kind) ?? Enumerable.Empty<ServiceContract>();
+
+        /// <summary>Every request still open, of any kind (dev mode, the board).</summary>
+        public static ServiceRequest OpenAny(Map home) => Book?.requests.FirstOrDefault(r => r != null && r.Live && r.home == home);
 
         /// <summary>The open request or live contract a thing is the target of, if any.</summary>
         public static ServiceRequest RequestOn(Thing t) => t == null ? null : Book?.requests.FirstOrDefault(r => r != null && r.Live && r.targets.Contains(t));
@@ -107,12 +112,14 @@ namespace ColonyCouncil
 
         // ================= Posting =================
 
-        /// <summary>Why the colony can't post a request at this home now (one already open, the silver it offers not free), or null.</summary>
-        public static string PostWhyNot(Map home, int silver)
+        /// <summary>Why the colony can't post a request of this kind at this home now (one already open, the silver it offers not free), or null.</summary>
+        public static string PostWhyNot(Map home, int silver, HiredWork kind = HiredWork.Bounty)
         {
             if (Book == null || home == null) return W("CC_Svc_Why_NoHome");
-            if (Book.requests.Count(r => r != null && r.Live && r.home == home) >= ServiceMath.MaxOpen) return W("CC_Svc_Why_OneOpen");
-            if (LiveAt(home).Any()) return W("CC_Svc_Why_OneLive");
+            if (Book.requests.Count(r => r != null && r.Live && r.home == home && r.kind == kind) >= ServiceMath.MaxOpen)
+                return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneOpen") : Hired.W("CC_Hire_Why_OneOpen_" + kind);
+            int most = kind == HiredWork.Guards ? ServiceMath.MaxGuardContracts : kind == HiredWork.Escort ? ServiceMath.MaxEscortContracts : 1;
+            if (LiveAt(home, kind).Count() >= most) return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneLive") : Hired.W("CC_Hire_Why_OneLive_" + kind);
             int free = PlayCarry.Have(home, "silver", ThingDefOf.Silver);
             if (free < silver) return W("CC_Svc_Why_Silver", silver.Named("COUNT"), free.Named("FREE"));
             return null;
@@ -166,10 +173,13 @@ namespace ColonyCouncil
             // apart: the player's request; the caller goes to the console or out to the gate to lay the fire, on the map.
             by.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
             if (by.CurJob != job) return false;
-            Tell.Message(NewsKind.World, Importance.Notable, r.home, W(way == WordWay.Comms ? "CC_Svc_Send_Comms" : "CC_Svc_Send_Fire", by.Named("PAWN"),
+            Tell.Message(NewsKind.World, Importance.Notable, r.home, W(Key(r.kind, way == WordWay.Comms ? "Send_Comms" : "Send_Fire"), by.Named("PAWN"),
                 WayWords(way, r.home).Named("MEANS"), r.about.Named("ABOUT")), new LookTargets(by), MessageTypeDefOf.NeutralEvent);
             return true;
         }
+
+        /// <summary>A word's key by the kind of work: the bounty's own (CC_Svc_*), or the guards' and escorts' (CC_Hire_*).</summary>
+        public static string Key(HiredWork kind, string rest) => (kind == HiredWork.Bounty ? "CC_Svc_" : "CC_Hire_") + rest;
 
         /// <summary>The request a caller is sending (for the console's job), or null.</summary>
         public static ServiceRequest SendingBy(Pawn by) => by == null ? null : Book?.requests.FirstOrDefault(r => r != null && r.stage == RequestStage.Sending && r.sender == by);
@@ -198,6 +208,7 @@ namespace ColonyCouncil
             try
             {
                 if (r.kind == HiredWork.Bounty) Bounties.Offers(r);
+                else Hired.Offers(r);
             }
             catch (Exception e)
             {
@@ -205,7 +216,7 @@ namespace ColonyCouncil
             }
             Inbox.Dirty();
             // apart: told when the call is made or the fire is lit; the answers come in later, each with its own message.
-            Tell.Message(NewsKind.World, Importance.Notable, r.home, W("CC_Svc_WordOut", WayWords(r.way, r.home).Named("MEANS"), r.about.Named("ABOUT"),
+            Tell.Message(NewsKind.World, Importance.Notable, r.home, W(Key(r.kind, "WordOut"), WayWords(r.way, r.home).Named("MEANS"), r.about.Named("ABOUT"),
                 People(r.to).Named("PEOPLE")), by != null && by.Spawned ? new LookTargets(by) : LookTargets.Invalid, MessageTypeDefOf.NeutralEvent);
         }
 
@@ -220,10 +231,11 @@ namespace ColonyCouncil
                 o.heard = true;
                 Inbox.Dirty();
                 if (o.people == null || o.people.defeated || o.people.HostileTo(Faction.OfPlayer)) continue;
-                string ways = OfferWays(o);
+                string ways = r.kind == HiredWork.Bounty ? OfferWays(o) : Hired.OfferWays(r, o);
+                string price = r.kind == HiredWork.Bounty ? Coin(ServicePay.Silver, o.silver, null, 0) : Hired.Price(r.kind, r.payWhen, ServicePay.Silver, o.silver, null, 0);
                 // apart: their answer comes back by the colony's means (their call, their rider at the gate seen off at once).
-                Tell.Message(NewsKind.World, Importance.Important, r.home, W("CC_Svc_OfferCame", People(o.people).Named("PEOPLE"), r.about.Named("ABOUT"),
-                    Coin(ServicePay.Silver, o.silver, null, 0).Named("PRICE"), ways.Named("WAYS")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
+                Tell.Message(NewsKind.World, Importance.Important, r.home, W(Key(r.kind, "OfferCame"), People(o.people).Named("PEOPLE"), r.about.Named("ABOUT"),
+                    price.Named("PRICE"), ways.Named("WAYS"), o.fighters.Named("COUNT")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
             }
         }
 
@@ -251,6 +263,11 @@ namespace ColonyCouncil
             if (r.stage != RequestStage.Open || !o.heard) return W("CC_Svc_Why_NotYet");
             if (o.people == null || o.people.defeated || o.people.HostileTo(Faction.OfPlayer)) return W("CC_Svc_Why_TheyAreGone", People(o.people).Named("PEOPLE"));
             if (r.kind == HiredWork.Bounty && Bounties.Alive(r.targets, r.home).Count == 0) return W("CC_Svc_Why_EnemiesGone");
+            if (r.kind != HiredWork.Bounty)
+            {
+                string why = Hired.AcceptWhyNot(r, o);
+                if (why != null) return why;
+            }
             switch (pay)
             {
                 case ServicePay.Goods:
@@ -285,13 +302,16 @@ namespace ColonyCouncil
             // Someone of theirs at the gate already (an offer unasked): their band is nearer.
             if (r.unasked) hours = Mathf.Min(hours, 8f);
             c.due = now + Mathf.RoundToInt(hours * GenDate.TicksPerHour);
+            // Guards and escorts: how many, how long, how they live, when they are paid (Services/Hired.cs).
+            if (r.kind != HiredWork.Bounty) Hired.Terms(c, r, o);
             b.contracts.Add(c);
             r.contract = c.id;
             Close(r, RequestStage.Taken, null);
             Inbox.Dirty();
+            string price = r.kind == HiredWork.Bounty ? Coin(pay, o.silver, o.goods, o.count) : Hired.Price(r.kind, c.when, pay, o.silver, o.goods, o.count);
             // apart: the colony's answer goes back by its means; their band walks in later, on the map.
-            Tell.Message(NewsKind.World, Importance.Important, r.home, W("CC_Svc_Taken", People(o.people).Named("PEOPLE"), r.about.Named("ABOUT"),
-                Coin(pay, o.silver, o.goods, o.count).Named("PRICE")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
+            Tell.Message(NewsKind.World, Importance.Important, r.home, W(Key(r.kind, "Taken"), People(o.people).Named("PEOPLE"), r.about.Named("ABOUT"),
+                price.Named("PRICE"), c.fighters.Named("COUNT")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
             return c;
         }
 
@@ -300,7 +320,7 @@ namespace ColonyCouncil
         {
             if (r == null || !r.Live) return;
             if (r.sender != null && AtIt(r.sender) && r.sender.CurJobDef == ServicesDefOf.Rimfolk_ServiceCall) r.sender.jobs.EndCurrentJob(JobCondition.InterruptForced);
-            Close(r, RequestStage.Withdrawn, W("CC_Svc_Withdrawn", r.about.Named("ABOUT")));
+            Close(r, RequestStage.Withdrawn, W(Key(r.kind, "Withdrawn"), r.about.Named("ABOUT")));
         }
 
         private static void Close(ServiceRequest r, RequestStage stage, string message)
@@ -333,7 +353,7 @@ namespace ColonyCouncil
                     {
                         // Nobody finished it (called away, the fire never lit): let go, and the silver is free again.
                         if (!AtIt(r.sender) || now - r.posted > ServiceMath.StaleSendingTicks)
-                            Close(r, RequestStage.Lapsed, W("CC_Svc_NotSent", r.about.Named("ABOUT")));
+                            Close(r, RequestStage.Lapsed, W(Key(r.kind, "NotSent"), r.about.Named("ABOUT")));
                         continue;
                     }
                     Hear(r, now);
@@ -343,7 +363,7 @@ namespace ColonyCouncil
                         continue;
                     }
                     if (ServiceMath.Closes(r.wordOut, now))
-                        Close(r, RequestStage.Lapsed, W(r.Heard.Any() ? "CC_Svc_LapsedOffers" : "CC_Svc_LapsedNobody", r.about.Named("ABOUT"), People(r.to).Named("PEOPLE")));
+                        Close(r, RequestStage.Lapsed, W(Key(r.kind, r.Heard.Any() ? "LapsedOffers" : "LapsedNobody"), r.about.Named("ABOUT"), People(r.to).Named("PEOPLE")));
                 }
                 catch (Exception e)
                 {
@@ -357,6 +377,8 @@ namespace ColonyCouncil
                 try
                 {
                     if (c.kind == HiredWork.Bounty) Bounties.Arrive(c);
+                    else if (c.kind == HiredWork.Guards) Guards.Arrive(c);
+                    else if (c.kind == HiredWork.Escort) Escorts.Arrive(c);
                 }
                 catch (Exception e)
                 {
@@ -364,6 +386,8 @@ namespace ColonyCouncil
                     End(c, DealStage.Ended);
                 }
             }
+            // Guards and escorts at work: their own look every 250 ticks (cheap), and their hour (Services/Hired.cs).
+            Hired.Rare(b, now, Sched.Every(now, Sched.HourTicks, Sched.RareServices));
             if (Sched.Every(now, Sched.DayTicks / 4, Sched.RareServices)) b.Tidy(now);
         }
 
@@ -409,9 +433,17 @@ namespace ColonyCouncil
             foreach (var r in b.requests)
                 if (r != null && r.Live && r.home == map && !r.unasked && r.silver > 0)
                     yield return ("silver", ThingDefOf.Silver, r.silver);
+            int now = Now;
             foreach (var c in b.contracts)
             {
                 if (c == null || !c.Live || c.home != map) continue;
+                if (c.kind != HiredWork.Bounty)
+                {
+                    // Guards and escorts: the wages earned and not yet settled (Services/Hired.cs).
+                    int owing = Hired.Owing(c, now);
+                    if (owing > 0) yield return (Hired.What(c), Hired.DefOf(c), owing);
+                    continue;
+                }
                 if (c.pay == ServicePay.Silver && c.silver - c.paid > 0) yield return ("silver", ThingDefOf.Silver, c.silver - c.paid);
                 else if (c.pay == ServicePay.Goods && !c.goods.NullOrEmpty() && c.count - c.paid > 0) yield return (c.goods, PlayCarry.DefOf(c.goods, null), c.count - c.paid);
             }
@@ -437,7 +469,7 @@ namespace ColonyCouncil
 
         public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed);
 
-        public override string GetReport() => Request != null ? Services.W("CC_Svc_Report_Call") : base.GetReport();
+        public override string GetReport() => Request != null ? Services.W(Services.Key(Request.kind, "Report_Call")) : base.GetReport();
 
         protected override IEnumerable<Toil> MakeNewToils()
         {

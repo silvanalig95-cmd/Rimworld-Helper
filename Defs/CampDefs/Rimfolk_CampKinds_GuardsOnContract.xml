@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Guards on contract in a camp of their own (Source/ColonyCouncil/Services/Guards.cs, GuardCamp.cs; docs/hired-work.md):
+       hired through the colony's request board on the Defenses page, a band of a people at peace with the colony camped at
+       the spot the colony picked (or where they see fit), feeding themselves off the land. They take up arms against what
+       comes at the colony while the contract runs, keep the night's watch over their camp in turns and the colony's gate by
+       day by turns (CampWorker_HiredGuards), go for a beast that threatens the colony, and hold their fire's ground against a
+       hopeless fight. Paid by the day or the season through the board, never by the camp's own asks; only the contract sends
+       them off. Never comes by itself (weight 0); joining the colony is the contract's own rare rule (joinChance 0). -->
+
+  <ColonyCouncil.CampKindDef>
+    <defName>Rimfolk_Camp_GuardsOnContract</defName>
+    <label>hired guards</label>
+    <fights>true</fights>
+    <weight>0</weight>
+    <people>2~6</people>
+    <days>15~15</days>
+    <ages>20~50</ages>
+    <huntsPerDay>0.4</huntsPerDay>
+    <chopsPerDay>0.2</chopsPerDay>
+    <armedHunters>true</armedHunters>
+    <hireChance>0</hireChance>
+    <joinChance>0</joinChance>
+    <helpChance>0</helpChance>
+    <pride>0.4</pride>
+    <breakTerms>0</breakTerms>
+    <tensionPerDay>0</tensionPerDay>
+    <canPay>false</canPay>
+    <extendChance>0</extendChance>
+    <structures>
+      <li><role>fire</role><defs><li>Campfire</li></defs></li>
+    </structures>
+    <sleep>Hut</sleep>
+    <tidy>Orderly</tidy>
+    <works><li>Chop</li><li>Hunt</li></works>
+    <leaves>Employer</leaves>
+    <leavesWhy>guards hired on contract build their post for the one who pays: when the contract ends the post is the colony's</leavesWhy>
+    <workerClass>ColonyCouncil.CampWorker_HiredGuards</workerClass>
+    <titles>
+      <li>Hired guards of {FACTION} make camp</li>
+    </titles>
+    <texts>
+      <li>The guards of {FACTION} the colony hired have made camp {PLACE}. While the contract runs they take up arms against whatever comes at the colony, one of them keeps the gate by day, and their wage comes from the colony's stores.</li>
+      <li>[their:tribal] The warriors {FACTION} sent have made camp {PLACE}, as the word over the fire asked. They will stand with the colony against whatever comes while it pays, one of them at the gate by day.</li>
+      <li>[their:medieval] The men-at-arms of {FACTION} have pitched their camp {PLACE}, banner up and spears stacked. While the colony pays, they hold its gate and ride out against whatever comes.</li>
+      <li>[their:hightech] The mercenaries of {FACTION} have set up {PLACE}: a fire, a rota and a field radio. While the contract is paid they cover the colony's approach.</li>
+    </texts>
+    <settled>
+      <li>The guards' fire is going {PLACE}, weapons within reach and someone always awake.</li>
+      <li>[shelter:hut] The hired guards {PLACE} have their post up: four walls, beds in a row, a watch kept by the door.</li>
+      <li>[their:tribal] The warriors' camp {PLACE} has its fire lit and its spears leaning ready by the hides.</li>
+      <li>[their:medieval] The men-at-arms {PLACE} have their tents squared and their banner up over the fire.</li>
+      <li>[their:hightech] The mercenaries' camp {PLACE} has a rota pinned up by the fire and a lookout posted.</li>
+    </settled>
+    <joinTexts>
+      <li>{X_nameDef}, one of the guards camped {PLACE}, came to the gate to ask about staying.</li>
+    </joinTexts>
+    <farewell>
+      <li>The hired guards packed their bedding {PLACE} at the contract's end and went home, leaving their post to the colony that hired them. The contract was kept.</li>
+      <li>[carried] The guards of {FACTION} kept their contract and went home, carrying their dead with them.</li>
+      <li>The guards' camp {PLACE} is empty. {X_nameDef} led them out: paid to the day, held to the day.</li>
+      <li>[their:tribal] The warriors of {FACTION} put out their fire {PLACE} and walked home, the colony's word kept and theirs too.</li>
+      <li>[their:medieval] The men-at-arms struck their tents {PLACE}, rolled their banner and marched home, paid and done.</li>
+    </farewell>
+    <lines>
+      <li>Who has the next watch?</li>
+      <li>Quiet out there.</li>
+      <li>Keep your eyes on the road.</li>
+      <li>Paid to the day, held to the day.</li>
+      <li>[their:tribal] The fire is ours, the walls are theirs.</li>
+      <li>[their:medieval] Keep your blade dry.</li>
+      <li>[their:hightech] Check your ammunition before you sleep.</li>
+    </lines>
+    <momentLines>
+      <li>[watch] My turn at the gate.</li>
+      <li>[watch] Nothing on the road yet.</li>
+      <li>[kill] Down, and stay down.</li>
+      <li>[butcher] Meat for the fire.</li>
+    </momentLines>
+  </ColonyCouncil.CampKindDef>
+</Defs>
