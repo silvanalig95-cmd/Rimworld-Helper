@@ -498,5 +498,7 @@
     <Compile Include="../../Source/ColonyCouncil/UI/UiKitCards2Math.cs" Link="UiKitCards2Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/UiKitCouncilColonyMath.cs" Link="UiKitCouncilColonyMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/UiKitHudTabsMath.cs" Link="UiKitHudTabsMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/CircleStripsMath.cs" Link="CircleStripsMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/BaseMiniMapMath.cs" Link="BaseMiniMapMath.cs" />
   </ItemGroup>
 </Project>

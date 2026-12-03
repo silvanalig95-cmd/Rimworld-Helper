@@ -971,44 +971,28 @@ namespace ColonyCouncil
         /// circle by <paramref name="right"/> and <paramref name="down"/> shares of it (the face engine sets a head on its
         /// body so), the circle itself staying put.
         /// </summary>
-        public static void DrawInCircle(Rect r, Texture tex, float right = 0f, float down = 0f)
-        {
-            int n = Mathf.Clamp(Mathf.RoundToInt(r.height / 2.5f), 6, 28);
-            float h = r.height / n;
-            float rad = r.width / 2f;
-            float cx = r.center.x, cy = r.center.y;
-            for (int i = 0; i < n; i++)
-            {
-                float y0 = r.y + i * h, y1 = y0 + h;
-                // The narrower end of the strip, so nothing pokes out of the circle.
-                float dy = Mathf.Max(Mathf.Abs(y0 - cy), Mathf.Abs(y1 - cy));
-                if (dy >= rad) continue;
-                float half = Mathf.Sqrt(rad * rad - dy * dy);
-                var strip = new Rect(cx - half, y0, half * 2f, h);
-                // Texture coordinates start at the bottom.
-                var uv = new Rect((strip.x - r.x) / r.width - right, 1f - (y1 - r.y) / r.height + down, strip.width / r.width, h / r.height);
-                GUI.DrawTextureWithTexCoords(strip, tex, uv);
-            }
-        }
+        public static void DrawInCircle(Rect r, Texture tex, float right = 0f, float down = 0f) => DrawInCircle(r, tex, new Rect(-right, down, 1f, 1f));
 
         /// <summary>
         /// A part of a texture drawn as a circle: <paramref name="view"/> is the part in the texture's coordinates (from its
-        /// foot up; a negative width draws it mirrored), spread over the circle in strips as above.
+        /// foot up; a negative width draws it mirrored), spread over the circle in horizontal strips. The circle is set on
+        /// whole screen pixels first and cut on whole pixel rows (CircleStripsMath), so each strip starts where the one
+        /// above it ends and no line shows between them; each strip's part of the picture is read from the same rows.
         /// </summary>
         public static void DrawInCircle(Rect r, Texture tex, Rect view)
         {
-            int n = Mathf.Clamp(Mathf.RoundToInt(r.height / 2.5f), 6, 28);
-            float h = r.height / n;
-            float rad = r.width / 2f;
-            float cx = r.center.x, cy = r.center.y;
-            for (int i = 0; i < n; i++)
+            var a = GUIUtility.AlignRectToDevice(r, out int wPx, out int hPx);
+            if (wPx <= 0 || hPx <= 0 || a.width <= 0f || a.height <= 0f) return;
+            // One screen pixel in this rect's own units (the interface scale and any zoom in between).
+            float ux = a.width / wPx, uy = a.height / hPx;
+            int step = CircleStripsMath.RowsPerStrip(hPx);
+            for (int top = 0; top < hPx; top += step)
             {
-                float y0 = r.y + i * h, y1 = y0 + h;
-                float dy = Mathf.Max(Mathf.Abs(y0 - cy), Mathf.Abs(y1 - cy));
-                if (dy >= rad) continue;
-                float half = Mathf.Sqrt(rad * rad - dy * dy);
-                var strip = new Rect(cx - half, y0, half * 2f, h);
-                float fx = (strip.x - r.x) / r.width, fw = strip.width / r.width, fy = 1f - (y1 - r.y) / r.height, fh = h / r.height;
+                int rows = Mathf.Min(step, hPx - top);
+                if (!CircleStripsMath.Strip(wPx, hPx, top, rows, out int left, out int cols)) continue;
+                var strip = Rect.MinMaxRect(a.x + left * ux, a.y + top * uy, a.x + (left + cols) * ux, a.y + (top + rows) * uy);
+                // Texture coordinates start at the bottom.
+                float fx = (float)left / wPx, fw = (float)cols / wPx, fy = 1f - (float)(top + rows) / hPx, fh = (float)rows / hPx;
                 GUI.DrawTextureWithTexCoords(strip, tex, new Rect(view.x + fx * view.width, view.y + fy * view.height, fw * view.width, fh * view.height));
             }
         }

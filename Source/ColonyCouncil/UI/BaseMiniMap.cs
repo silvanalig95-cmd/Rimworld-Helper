@@ -10,11 +10,15 @@ namespace ColonyCouncil
     /// The base in a few colours on the Base page, like the defense page's map: the rooms by what they're for, the
     /// walls and doors, the rock, and over them what the review found, each in its part's colour (the rooms it's
     /// about outlined, the pieces it names filled in). Hovering a finding here or in the list marks it on the other
-    /// and brightens it on the map; a click goes there. Drawn once per review into a texture.
+    /// and brightens it on the map; a click goes there. The cells' colours are worked out once per review; the picture is
+    /// made from them with each cell a block of as many pixels as it takes on the screen (BaseMiniMapMath), so the walls
+    /// stay sharp.
     /// </summary>
     public static class BaseMiniMap
     {
         private static Texture2D tex;
+        private static Color32[] cellPx;
+        private static int texPerCell;
         private static List<BaseFinding> texFor;
         private static Map texMap;
         private static CellRect bounds;
@@ -53,13 +57,12 @@ namespace ColonyCouncil
         /// <summary>Draws the map into the area (kept to the base's own bounds, centred) and handles the mouse over it. Returns the rect it filled.</summary>
         public static Rect Draw(Rect area, Map map, List<BaseFinding> findings)
         {
-            if (texFor != findings || texMap != map || tex == null)
+            if (texFor != findings || texMap != map)
             {
-                if (tex != null) Object.Destroy(tex);
-                tex = null;
+                Drop();
                 try
                 {
-                    tex = Make(map, findings);
+                    cellPx = Make(map, findings);
                 }
                 catch (System.Exception e)
                 {
@@ -68,8 +71,24 @@ namespace ColonyCouncil
                 texFor = findings;
                 texMap = map;
             }
-            if (tex == null) return area;
+            if (cellPx == null) return area;
             float scale = Mathf.Min(area.width / bounds.Width, area.height / bounds.Height);
+            int perCell = BaseMiniMapMath.PixelsPerCell(scale, Prefs.UIScale, bounds.Width, bounds.Height);
+            if (tex == null || texPerCell != perCell)
+            {
+                if (tex != null) Object.Destroy(tex);
+                tex = null;
+                try
+                {
+                    tex = Picture(cellPx, bounds.Width, bounds.Height, perCell);
+                }
+                catch (System.Exception e)
+                {
+                    CouncilLog.ErrorOnce("base mini map picture", e);
+                }
+                texPerCell = perCell;
+            }
+            if (tex == null) return area;
             var r = new Rect(area.x + (area.width - bounds.Width * scale) / 2f, area.y + (area.height - bounds.Height * scale) / 2f, bounds.Width * scale, bounds.Height * scale);
             GUI.DrawTexture(r, tex);
             Widgets.DrawBox(r);
@@ -133,7 +152,40 @@ namespace ColonyCouncil
 
         private static int Index(IntVec3 c) => (c.z - bounds.minZ) * bounds.Width + (c.x - bounds.minX);
 
-        private static Texture2D Make(Map map, List<BaseFinding> findings)
+        private static void Drop()
+        {
+            if (tex != null) Object.Destroy(tex);
+            tex = null;
+            cellPx = null;
+            texPerCell = 0;
+        }
+
+        /// <summary>The picture from the cells' colours, each cell a block of <paramref name="perCell"/> by <paramref name="perCell"/> pixels.</summary>
+        private static Texture2D Picture(Color32[] cells, int w, int h, int perCell)
+        {
+            int k = Mathf.Max(1, perCell), pw = w * k, ph = h * k;
+            var px = new Color32[pw * ph];
+            for (int z = 0; z < h; z++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    var c = cells[z * w + x];
+                    int row = z * k * pw + x * k;
+                    for (int dz = 0; dz < k; dz++)
+                    {
+                        int at = row + dz * pw;
+                        for (int dx = 0; dx < k; dx++) px[at + dx] = c;
+                    }
+                }
+            }
+            var t = new Texture2D(pw, ph, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "RimfolkBaseMap" };
+            t.SetPixels32(px);
+            t.Apply(false, true);
+            return t;
+        }
+
+        /// <summary>The cells' colours (sets the bounds), or null when there is nothing to draw.</summary>
+        private static Color32[] Make(Map map, List<BaseFinding> findings)
         {
             findingAt.Clear();
             findingBounds.Clear();
@@ -206,10 +258,7 @@ namespace ColonyCouncil
                 }
                 if (fminX <= fmaxX) findingBounds[f.key] = CellRect.FromLimits(fminX, fminZ, fmaxX, fmaxZ);
             }
-            var t = new Texture2D(bounds.Width, bounds.Height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            t.SetPixels32(px);
-            t.Apply(false, false);
-            return t;
+            return px;
         }
     }
 }
