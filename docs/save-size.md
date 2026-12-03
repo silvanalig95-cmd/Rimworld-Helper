@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 862; modelled: 862; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,284 KB** after a year, **4,117 KB** after two, **4,619 KB** after five.
+Saved collections found: 863; modelled: 863; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,284 KB** after a year, **4,117 KB** after two, **4,621 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -225,6 +225,7 @@ Rimfolk's part of the save, roughly: **3,284 KB** after a year, **4,117 KB** aft
 | `Gods/Among/GodsAmongBook.cs:seasons` | the named seasons taken for a god's doing, GodsAmongMath.MaxSeasons | cap | 2 | 4 | 10 | 2.1 |
 | `Nature/LandBook.cs:sickCells` | LandMath.Cap: the plants sick in the one sickness going on (140 grasses at most), per home map | while | 140 | 140 | 140 | 2.1 |
 | `Weather/WeatherBook.cs:days` | WeatherMath.MaxDays: the last month, a short line a day, per home map | fixed | 30 | 30 | 30 | 2.1 |
+| `Weather/WeatherBook.cs:yearDays` | WeatherChartMath.StripYears: the weather page's year picture, each day's low, high and weather in a short line a year, per home map | cap | 1 | 2 | 5 | 2.1 |
 | `Dealings/DealingBook.cs:asks` | the world's letters waiting for an answer (DealingMath.MaxWaiting at once) and answered ones kept a month | cap | 8 | 8 | 8 | 2.0 |
 | `Visitors/VisitorTracker.cs:calls` | a visitor group's purchases and next try at the market, while it is on a map; at most VisitorTrade.MaxCalls | cap | 16 | 16 | 16 | 2.0 |
 | `Weapons/WeaponPickBook.cs:raids` | raids the colony met: how many came, mechanoids, armoured, a siege, a tribe; WeaponPickBook.MaxRaids newest | cap | 12 | 12 | 12 | 2.0 |

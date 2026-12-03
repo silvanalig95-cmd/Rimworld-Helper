@@ -16,8 +16,9 @@ namespace ColonyCouncil
     /// speaks of rain that didn't fall; last winter as the advisor reads it (how long the cold lasted, the coldest night,
     /// how long the snow lay: LastWinter); and the disasters, each with its work party after (Weather/AfterStorm.cs) and
     /// counted for the annals. A month of days and three years of seasons are kept, as short lines. All of it shows on the
-    /// weather page (UI/WeatherPage.cs: Colony, Weather), with the days the longest spells were set and the work parties
-    /// after each disaster, kept for it since 3 December 2026.
+    /// weather page (UI/WeatherPage.cs: the region window's Weather view), with the days the longest spells were set and the
+    /// work parties after each disaster, kept for it since 3 December 2026, and the year picture's days: each day's low,
+    /// high and weather in a short line a year (WeatherChartMath.StripYears years), with the day each disaster came.
     /// </summary>
     public class WeatherBook : MapComponent
     {
@@ -38,6 +39,11 @@ namespace ColonyCouncil
         /// one of each kind with its day and who led it ("kind@day@name;..."): kept since the weather page (3 December 2026).
         /// </summary>
         private string parties = "", lastParties = "";
+        /// <summary>
+        /// The year picture's days (WeatherYearStrip.Pack, one short line a year, the newest WeatherChartMath.StripYears): kept
+        /// since the weather page was drawn rather than told (3 December 2026); an older save's month of days starts it.
+        /// </summary>
+        private List<string> yearDays = new List<string>();
         /// <summary>Kept before the disasters were: Seasonal Weather's earthquake and a tornado going on, and the year's quakes (read from an older save only).</summary>
         private bool quakeOn, tornadoOn;
         private int quakeYear = -1, quakeCount;
@@ -47,6 +53,7 @@ namespace ColonyCouncil
         [Unsaved] private WeatherDay now;
         [Unsaved] private WeatherQuarter cur;
         [Unsaved] private WeatherRecords rec = new WeatherRecords();
+        [Unsaved] private List<WeatherYearStrip> stripList = new List<WeatherYearStrip>();
 
         /// <summary>The weather dynamics' part (Weather/WeatherDynamics.cs): the forecast and the events' pulls are saved with the record.</summary>
         [Unsaved] internal readonly WeatherDynamics.State dyn = new WeatherDynamics.State();
@@ -101,6 +108,9 @@ namespace ColonyCouncil
         public WeatherQuarter Current => cur;
 
         public WeatherRecords Records => rec;
+
+        /// <summary>The year picture's days by year, oldest first (the weather page reads them; today is <see cref="Today"/>).</summary>
+        public List<WeatherYearStrip> YearStrips => stripList;
 
         /// <summary>
         /// The recent weather fits all of an event's requirements (WeatherMath.Fits). Off maps that aren't home, or before
@@ -251,8 +261,12 @@ namespace ColonyCouncil
             set => stormsOn = value == null ? "" : string.Join(",", AfterStormMath.Kinds.Where(value.Contains));
         }
 
-        /// <summary>One more of a kind this year, for the annals and the weather page.</summary>
-        internal void CountDisaster(int year, string kind) => disasters = AfterStormMath.Count(disasters, year, kind, AfterStormMath.KeptYears);
+        /// <summary>One more of a kind this year, for the annals and the weather page, and its day for the page's year picture.</summary>
+        internal void CountDisaster(int year, string kind)
+        {
+            disasters = AfterStormMath.Count(disasters, year, kind, AfterStormMath.KeptYears);
+            WeatherChartMath.NoteDisaster(stripList, year, GenLocalDate.DayOfYear(map), kind);
+        }
 
         /// <summary>A work party after a disaster did its work (AfterStorm.Over): counted for its year, and kept as the last of its kind.</summary>
         internal void PartyDone(string kind, string leader)
@@ -313,6 +327,7 @@ namespace ColonyCouncil
             if (!d.Counted) return;
             dayList.Add(d);
             WeatherMath.Trim(dayList, WeatherMath.MaxDays);
+            WeatherChartMath.Note(stripList, d);
             if (cur != null && cur.year == d.year && cur.quadrum == d.quadrum) WeatherMath.AddDay(cur, d, dayList);
             var spell = WeatherMath.SpellRecord(rec, dayList);
             if (spell != WeatherRecordKind.None) RecordBroken(spell, 0f, tick);
@@ -541,6 +556,7 @@ namespace ColonyCouncil
                 today = now != null ? WeatherMath.Pack(now) : null;
                 quarter = cur != null ? WeatherMath.Pack(cur) : null;
                 records = WeatherMath.Pack(rec);
+                yearDays = stripList.Select(s => s.Pack()).ToList();
             }
             Scribe_Collections.Look(ref days, "days", LookMode.Value);
             Scribe_Collections.Look(ref quarters, "quarters", LookMode.Value);
@@ -556,6 +572,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref disasters, "disasters", "");
             Scribe_Values.Look(ref parties, "parties", "");
             Scribe_Values.Look(ref lastParties, "lastParties", "");
+            Scribe_Collections.Look(ref yearDays, "yearDays", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
                 // An older save's earthquake and tornado going on, and its year's quakes, carried over once.
@@ -575,6 +592,13 @@ namespace ColonyCouncil
                 rec = (records != null ? WeatherMath.UnpackRecords(records) : null) ?? new WeatherRecords();
                 WeatherMath.Trim(dayList, WeatherMath.MaxDays);
                 WeatherMath.Trim(quarterList, WeatherMath.MaxQuarters);
+                stripList = (yearDays ?? new List<string>()).Select(WeatherYearStrip.Unpack).Where(s => s != null).GroupBy(s => s.year).Select(g => g.Last())
+                    .OrderBy(s => s.year).ToList();
+                // An older save, or days the strips missed: the month kept goes into the year picture at once.
+                foreach (var d in dayList)
+                    if (!(WeatherChartMath.StripFor(stripList, d.year, false)?.Seen(d.dayOfYear) ?? false))
+                        WeatherChartMath.Note(stripList, d);
+                while (stripList.Count > WeatherChartMath.StripYears) stripList.RemoveAt(0);
                 stormsOn ??= "";
                 afterWaiting ??= "";
                 disasters ??= "";
@@ -599,6 +623,7 @@ namespace ColonyCouncil
                 // Only the lists in memory are kept between saves.
                 days = new List<string>();
                 quarters = new List<string>();
+                yearDays = new List<string>();
             }
         }
     }

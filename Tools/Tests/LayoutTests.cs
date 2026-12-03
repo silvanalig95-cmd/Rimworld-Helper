@@ -4,9 +4,11 @@ using ColonyCouncil;
 /// Rimfolk's four windows across screens (docs/design/interface.md, "Screens and interface scale", and decision 6), like
 /// TabFitMath's checks for the inspect tabs: on every screen from 768 to 2160 pixels high at every interface scale up to 2,
 /// at the standard size and the large one (WindowLayoutMath), the window stays on the screen; its top row has room for
-/// six views (the region window's; five in the others) and the whole corner (back, forward, search, the inbox, following,
+/// seven views (the region window's; five in the others) and the whole corner (back, forward, search, the inbox, following,
 /// the Almanac's book and the four windows), each tab at least its icon and, at 1010 wide, five tabs their icon and their
-/// name and six tabs at least their name; the drawer sits beside the view from a content area
+/// name; the region window's seven names show in Rimfolk's own look from its least width (icons and words from 1010, the
+/// words alone where narrower), and in the game's look at 1010 all but the longest, which shows its icon with its name on
+/// hover; the drawer sits beside the view from a content area
 /// of 900 and over it below, always inside the window; the region map keeps a useful size beside the drawer or under it;
 /// and the People table keeps its first columns beside a card.
 /// </summary>
@@ -14,6 +16,15 @@ public static class LayoutTests
 {
     /// <summary>The longest view name a tab carries ("Here and away"), about this wide at the Small font.</summary>
     private const float LongestViewName = 90f;
+
+    /// <summary>
+    /// The region window's seven tabs' names at the Small font, about (Map, Weather, Peoples, Here and away, World events,
+    /// Gods' book, History): what the tab row has to fit.
+    /// </summary>
+    private static readonly float[] RegionNames = { 28f, 50f, 50f, LongestViewName, 82f, 68f, 48f };
+
+    /// <summary>The gap between Rimfolk's own tabs (WindowTabs.OwnTabGap).</summary>
+    private const float OwnTabGap = 4f;
 
     public static int Run(Action<bool, string> check)
     {
@@ -64,10 +75,13 @@ public static class LayoutTests
                     C(WindowLayoutMath.IconFits(tab5), $"{at}: five tabs show at least their icons ({tab5:0} each)");
                     if (w >= WindowLayoutMath.StandardW)
                         C(tab5 >= 135f && WindowLayoutMath.NameFits(tab5, LongestViewName), $"{at}: at 1010 or more five tabs show icon and name ({tab5:0} each)");
-                    float tab6 = WindowLayoutMath.TabWidth(tabsRoom, WindowLayoutMath.MostViews);
-                    C(WindowLayoutMath.IconFits(tab6), $"{at}: the region window's six tabs show at least their icons ({tab6:0} each)");
+                    // The region window's seven tabs in the game's look: as wide as each other, each its icon and name, its name
+                    // alone, or its icon with the name on hover (WindowTabs.Tabs).
+                    float tab7 = WindowLayoutMath.TabWidth(tabsRoom, WindowLayoutMath.MostViews);
+                    C(WindowLayoutMath.IconFits(tab7), $"{at}: the region window's seven tabs show at least their icons, their names on hover ({tab7:0} each)");
                     if (w >= WindowLayoutMath.StandardW)
-                        C(WindowLayoutMath.NameAloneFits(tab6, LongestViewName), $"{at}: at 1010 or more the region window's six tabs show at least their names ({tab6:0} each)");
+                        C(RegionNames.Count(l => WindowLayoutMath.NameAloneFits(tab7, l)) >= 6,
+                            $"{at}: at 1010 or more the region window's tabs in the game's look show their names, the longest at least its icon ({tab7:0} each)");
                     float tab4 = WindowLayoutMath.TabWidth(tabsRoom, 4);
                     if (w >= 900f) C(WindowLayoutMath.NameFits(tab4, LongestViewName), $"{at}: four views show their names from 900 wide ({tab4:0} each)");
 
@@ -93,6 +107,24 @@ public static class LayoutTests
                     CouncilLayoutMath.Layout((over ? content : viewW) - 16f, CouncilLayoutMath.PeopleMin, CouncilLayoutMath.PeopleWeight, CouncilLayoutMath.PeoplePriority, cx, cw, shown);
                     C(shown[0] && shown[1] && shown[3], $"{at}: the People table keeps the name, mood and trust beside a card");
                 }
+
+        // The region window's seven tabs in Rimfolk's own look, from its least width (720, the frame's) to the large size: each
+        // as wide as its icon and word where they all fit (1010 and up), the words alone where only they fit, never an icon
+        // alone (WindowTabs.DrawOwn).
+        var icons = RegionNames.Select(l => SkinMath.TabWidth(l, true)).ToArray();
+        var words = RegionNames.Select(l => SkinMath.TabWidth(l, false)).ToArray();
+        var ox = new float[7];
+        var ow = new float[7];
+        for (float rw = WindowFrameMath.RegionLeastW; rw <= WindowLayoutMath.LargeW; rw += 10f)
+        {
+            float room = WindowFrameMath.BodyWidth(rw, true) - 2f * SkinMath.RadiusCard;
+            bool wordsOnly = SkinMath.WordsOnly(icons, words, 7, room, OwnTabGap);
+            bool fits = SkinMath.RowWidth(icons, 7, OwnTabGap) <= room;
+            C(fits || wordsOnly, $"the region window {rw:0} wide in Rimfolk's own look: its seven tabs show every name ({(fits ? "with icons" : "the words alone")})");
+            SkinMath.Tabs(wordsOnly ? words : icons, 7, room, OwnTabGap, 44f, ox, ow);
+            C(ox[6] + ow[6] <= room + 0.5f, $"the region window {rw:0} wide: its seven tabs stay in their row");
+            if (rw >= WindowLayoutMath.StandardW) C(fits, $"the region window {rw:0} wide: each tab its icon and its name");
+        }
 
         // The numbers in the design: at 1920 by 1080, scale 1, the map 558 wide beside a 380 drawer; large, 828.
         WindowLayoutMath.Size(1920f, 1080f, false, out float w1, out float h1);

@@ -11,8 +11,8 @@ namespace ColonyCouncil
     /// decision 5). This week: what waits on the player. People: the colonists as a table, their moods, bonds,
     /// ideoligions and houses, each a mode of the one view; a colonist's card opens in the drawer beside the list, with
     /// their dreams and journal in it. Council: offices and decrees, the ambition and its meetings, the colony's ways,
-    /// wishes and petitions, dilemmas. Colony: the overview, the calendar, the chronicle (with dreams and journals as
-    /// its filters) and the weather (UI/WeatherPage.cs). Every view's header carries its modes and a "?" to its Almanac article, which opens in the Almanac's
+    /// wishes and petitions, dilemmas. Colony: the overview, the calendar and the chronicle (with dreams and journals as
+    /// its filters); the weather it had is the region window's Weather view since 3 December 2026. Every view's header carries its modes and a "?" to its Almanac article, which opens in the Almanac's
     /// own window. Which page is in which view is UI/PagesMath.cs; a card opened from any name here opens in this
     /// window's drawer (UI/Cards/Drawer.cs); the region, defense and planning windows are one click away in the corner.
     /// </summary>
@@ -218,7 +218,6 @@ namespace ColonyCouncil
                 case "Overview": OverviewPanel.Draw(content, comp, map); break;
                 case "Calendar": CalendarPanel.Draw(content); break;
                 case "Chronicle": ChroniclePanel.Draw(content, comp); break;
-                case "Weather": WeatherPage.Draw(content); break;
             }
         }
 
@@ -331,7 +330,6 @@ namespace ColonyCouncil
                 case "Ways": return Icons.Ways;
                 case "Chronicle": return Icons.Chronicle;
                 case "Calendar": return CalendarPanel.Icon ?? Icons.Chronicle;
-                case "Weather": return WeatherPage.Icon ?? Icons.World;
                 default: return Icons.Council;
             }
         }

@@ -872,7 +872,7 @@ def g_temperature():
 
 
 def g_weather():
-    """The weather page (Colony, Weather): a cloud with three streaks of rain under it."""
+    """The weather page (the region window's Weather view), and rain on it: a cloud with three streaks of rain under it."""
     m = new()
     circle(m, 90, 108, 50)
     circle(m, 149, 83, 57)
@@ -884,6 +884,312 @@ def g_weather():
         circle(m, x, 188, 9)
         circle(m, x - 17, 228, 9)
     return m
+
+
+# ---------------------------------------------------------------- the weather page's glyphs (the region window's Weather view)
+
+def wx_cloud(m, dy=0, fill=ON):
+    """The weather glyphs' cloud, its foot at y 164 + dy."""
+    circle(m, 90, 108 + dy, 50, fill)
+    circle(m, 149, 83 + dy, 57, fill)
+    circle(m, 192, 120 + dy, 42, fill)
+    circle(m, 46, 132 + dy, 32, fill)
+    rect(m, 26, 100 + dy, 236, 164 + dy, r=32, fill=fill)
+
+
+def wx_flake(m, cx, cy, r, w):
+    """A snowflake: six arms from the middle, each with a small fork pointing out."""
+    for k in range(6):
+        a = math.radians(90 + k * 60)
+        line(m, [(cx, cy), (cx + r * math.cos(a), cy - r * math.sin(a))], w)
+        bx, by = cx + 0.56 * r * math.cos(a), cy - 0.56 * r * math.sin(a)
+        for side in (42, -42):
+            b = a + math.radians(side)
+            line(m, [(bx, by), (bx + 0.34 * r * math.cos(b), by - 0.34 * r * math.sin(b))], w * 0.8)
+
+
+def wx_drop(m, cx, cy, s, fill=ON):
+    """A rain drop, its round foot at (cx, cy), s its radius."""
+    circle(m, cx, cy, s, fill)
+    poly(m, [(cx, cy - s * 2.3), (cx - s * 0.93, cy - s * 0.38), (cx + s * 0.93, cy - s * 0.38)], fill)
+
+
+def wx_bolt(m, x, y, s=1.0, fill=ON):
+    """A lightning bolt from its top at (x, y)."""
+    pts = [(0, 0), (-38, 62), (-6, 62), (-24, 112), (34, 40), (4, 40), (22, 0)]
+    poly(m, [(x + px * s, y + py * s) for px, py in pts], fill)
+
+
+def wx_wave(m, y, x0, x1, amp, w, phase=0.0):
+    pts = []
+    n = 24
+    for i in range(n + 1):
+        x = x0 + (x1 - x0) * i / n
+        pts.append((x, y + amp * math.sin(phase + i / n * math.pi * 3)))
+    line(m, pts, w)
+
+
+def g_wx_sun():
+    """Clear by day: the sun with eight rays."""
+    m = new()
+    circle(m, 128, 128, 50)
+    for k in range(8):
+        a = math.radians(k * 45)
+        line(m, [(128 + 78 * math.cos(a), 128 + 78 * math.sin(a)), (128 + 108 * math.cos(a), 128 + 108 * math.sin(a))], 22)
+    return m
+
+
+def g_wx_moon():
+    """Clear at night: a crescent moon."""
+    m = new()
+    circle(m, 124, 132, 96)
+    circle(m, 176, 96, 86, OFF)
+    return m
+
+
+def g_wx_cloud():
+    """Cloudy, or a little rain or snow: a cloud."""
+    m = new()
+    wx_cloud(m, 24)
+    return m
+
+
+def g_wx_rain():
+    """Rain: a cloud with three streaks under it."""
+    return g_weather()
+
+
+def g_wx_storm():
+    """A storm: a cloud with a lightning bolt out of it."""
+    m = new()
+    wx_cloud(m, -14)
+    bolt = new()
+    wx_bolt(bolt, 140, 128, 1.1)
+    return over(bolt, m, 12)
+
+
+def g_wx_snow():
+    """Snow: a snowflake."""
+    m = new()
+    wx_flake(m, 128, 128, 108, 20)
+    return m
+
+
+def g_wx_fog():
+    """Fog: three soft waves across."""
+    m = new()
+    wx_wave(m, 78, 30, 226, 10, 24, 0.0)
+    wx_wave(m, 130, 18, 214, 10, 24, 1.2)
+    wx_wave(m, 182, 42, 238, 10, 24, 0.4)
+    return m
+
+
+def g_wx_wind():
+    """Wind: three gusts, two curling at their end."""
+    m = new()
+    line(m, [(22, 92)] + bezier((22, 92), (120, 92), (176, 92), (176, 60), 16) + bezier((176, 60), (176, 28), (130, 28), (134, 60), 12), 22)
+    line(m, [(22, 140), (214, 140)], 22)
+    line(m, [(22, 188)] + bezier((22, 188), (120, 188), (196, 188), (196, 214), 16) + bezier((196, 214), (196, 240), (150, 240), (152, 214), 12), 22)
+    return m
+
+
+def g_wx_drop():
+    """A drop of rain (hours of rain, the longest rain)."""
+    m = new()
+    wx_drop(m, 128, 168, 62)
+    return m
+
+
+def g_wx_norain():
+    """Nothing falling (the longest dry spell): a drop struck through."""
+    m = new()
+    wx_drop(m, 128, 164, 70)
+    slash = new()
+    line(slash, [(40, 226), (216, 30)], 20)
+    return over(slash, m, 12)
+
+
+def g_wx_thermo(level):
+    m = new()
+    rect(m, 98, 18, 158, 170, r=30)
+    circle(m, 128, 192, 50)
+    rect(m, 116, 40, 140, 160, r=12, fill=OFF)
+    circle(m, 128, 192, 30, OFF)
+    circle(m, 128, 192, 22)
+    rect(m, 120, level, 136, 190, r=6)
+    return m
+
+
+def g_wx_cold():
+    """The coldest it has been: a thermometer low, a snowflake beside it."""
+    m = g_wx_thermo(150)
+    flake = new()
+    wx_flake(flake, 50, 70, 44, 14)
+    return over(flake, m, 8)
+
+
+def g_wx_hot():
+    """The hottest it has been: a thermometer high, rays of the sun beside it."""
+    m = g_wx_thermo(56)
+    sun = new()
+    circle(sun, 48, 70, 20)
+    for k in range(8):
+        a = math.radians(k * 45)
+        line(sun, [(48 + 30 * math.cos(a), 70 + 30 * math.sin(a)), (48 + 44 * math.cos(a), 70 + 44 * math.sin(a))], 12)
+    return over(sun, m, 8)
+
+
+def wx_sprout(m, cx, foot, s=1.0):
+    """A young plant: a stem and two leaves."""
+    line(m, [(cx, foot), (cx, foot - 110 * s)], 20 * s)
+    poly(m, bezier((cx, foot - 70 * s), (cx - 30 * s, foot - 140 * s), (cx - 90 * s, foot - 140 * s), (cx - 100 * s, foot - 120 * s))
+         + bezier((cx - 100 * s, foot - 120 * s), (cx - 90 * s, foot - 80 * s), (cx - 40 * s, foot - 64 * s), (cx, foot - 70 * s)))
+    poly(m, bezier((cx, foot - 104 * s), (cx + 30 * s, foot - 180 * s), (cx + 90 * s, foot - 180 * s), (cx + 104 * s, foot - 160 * s))
+         + bezier((cx + 104 * s, foot - 160 * s), (cx + 90 * s, foot - 118 * s), (cx + 40 * s, foot - 98 * s), (cx, foot - 104 * s)))
+
+
+def g_wx_sprout():
+    """Crops growing: a young plant over a line of soil."""
+    m = new()
+    wx_sprout(m, 128, 214, 1.05)
+    rect(m, 34, 208, 222, 232, r=10)
+    return m
+
+
+def g_wx_frost():
+    """A frost that kills crops: a young plant, a snowflake over it."""
+    m = new()
+    wx_sprout(m, 98, 222, 0.92)
+    rect(m, 20, 214, 180, 236, r=10)
+    flake = new()
+    wx_flake(flake, 190, 66, 54, 15)
+    return over(flake, m, 10)
+
+
+def g_wx_heat():
+    """Heat: the sun over three shimmering lines."""
+    m = new()
+    circle(m, 128, 92, 44)
+    for k in range(5):
+        a = math.radians(180 + k * 45)
+        line(m, [(128 + 64 * math.cos(a), 92 + 64 * math.sin(a)), (128 + 92 * math.cos(a), 92 + 92 * math.sin(a))], 18)
+    wx_wave(m, 168, 40, 216, 8, 16, 0.0)
+    wx_wave(m, 210, 40, 216, 8, 16, 1.4)
+    return m
+
+
+def g_wx_fireout():
+    """Rain putting out fires: a flame with a drop over it."""
+    m = new()
+    poly(m, bezier((96, 232), (30, 210), (30, 140), (78, 96)) + bezier((78, 96), (84, 130), (100, 140), (110, 130))
+         + bezier((110, 130), (100, 80), (120, 40), (150, 22)) + bezier((150, 22), (150, 70), (196, 110), (192, 170))
+         + bezier((192, 170), (190, 214), (150, 236), (96, 232)))
+    drop = new()
+    wx_drop(drop, 176, 186, 44)
+    return over(drop, m, 12)
+
+
+def g_wx_steps():
+    """Walking slower: two footprints in the snow."""
+    m = new()
+    for cx, cy, sgn in ((92, 150, 1), (166, 92, -1)):
+        ellipse(m, cx - 30, cy - 50, cx + 30, cy + 40)
+        ellipse(m, cx - 24, cy + 52, cx + 24, cy + 92)
+        circle(m, cx - 20 * sgn, cy - 70, 12)
+    return m
+
+
+def g_wx_solar():
+    """Solar panels: a panel in four squares under the sun."""
+    m = new()
+    circle(m, 70, 56, 34)
+    poly(m, [(64, 120), (226, 120), (246, 226), (36, 226)])
+    line(m, [(142, 114), (142, 232)], 12, OFF, False)
+    line(m, [(50, 172), (234, 172)], 12, OFF, False)
+    return m
+
+
+def g_wx_turbine():
+    """Wind turbines: three blades on a mast."""
+    m = new()
+    rect(m, 118, 104, 138, 242, r=6)
+    circle(m, 128, 96, 18)
+    for deg in (-90, 30, 150):
+        a = math.radians(deg)
+        tip = (128 + 104 * math.cos(a), 96 + 104 * math.sin(a))
+        b1 = math.radians(deg + 12)
+        poly(m, [(128 + 14 * math.cos(b1 - 1.2), 96 + 14 * math.sin(b1 - 1.2)), tip, (128 + 26 * math.cos(b1 + 0.4), 96 + 26 * math.sin(b1 + 0.4))])
+    return m
+
+
+def g_wx_aim():
+    """Shooting harder: a ring with its sights."""
+    m = new()
+    ring(m, 128, 128, 80, 20)
+    for a, b in (((128, 20), (128, 76)), ((128, 180), (128, 236)), ((20, 128), (76, 128)), ((180, 128), (236, 128))):
+        line(m, [a, b], 18)
+    circle(m, 128, 128, 14)
+    return m
+
+
+def g_wx_daylight():
+    """The day's light: the sun half up over the land."""
+    m = new()
+    circle(m, 128, 170, 58)
+    rect(m, 0, 170, S, S, fill=OFF)
+    for k in range(5):
+        a = math.radians(180 + k * 45)
+        line(m, [(128 + 78 * math.cos(a), 170 + 78 * math.sin(a)), (128 + 108 * math.cos(a), 170 + 108 * math.sin(a))], 18)
+    rect(m, 18, 186, 238, 206, r=10)
+    return m
+
+
+def g_wx_quake():
+    """An earthquake: the ground split by a crack."""
+    m = new()
+    rect(m, 16, 120, 240, 236, r=14)
+    line(m, [(116, 110), (140, 150), (104, 176), (138, 206), (118, 246)], 22, OFF)
+    line(m, [(70, 40), (70, 96)], 16)
+    line(m, [(186, 30), (186, 96)], 16)
+    line(m, [(128, 20), (128, 80)], 16)
+    return m
+
+
+def g_wx_tornado():
+    """A tornado: a funnel of gusts narrowing to the ground."""
+    m = new()
+    for y, x0, x1 in ((40, 22, 234), (82, 44, 214), (124, 70, 186), (166, 96, 164), (206, 112, 142)):
+        rect(m, x0, y - 13, x1, y + 13, r=13)
+    return m
+
+
+def g_wx_hail():
+    """Hail: a cloud with stones falling from it."""
+    m = new()
+    wx_cloud(m, -14)
+    for cx, cy in ((80, 200), (132, 222), (184, 196)):
+        circle(m, cx, cy, 20)
+    return m
+
+
+def g_wx_flood():
+    """A flood: a roof over rising water."""
+    m = new()
+    poly(m, [(128, 24), (226, 104), (196, 104), (196, 130), (60, 130), (60, 104), (30, 104)])
+    wx_wave(m, 168, 18, 238, 12, 24, 0.0)
+    wx_wave(m, 216, 18, 238, 12, 24, 1.3)
+    return m
+
+
+def g_wx_flash():
+    """A flashstorm: a bolt striking a fire."""
+    m = new()
+    wx_bolt(m, 120, 14, 1.15)
+    flame = new()
+    poly(flame, bezier((150, 240), (100, 230), (96, 184), (130, 150)) + bezier((130, 150), (134, 176), (150, 184), (156, 172))
+         + bezier((156, 172), (152, 150), (170, 130), (190, 120)) + bezier((190, 120), (192, 160), (226, 186), (214, 214))
+         + bezier((214, 214), (204, 236), (180, 242), (150, 240)))
+    return over(flame, m, 10)
 
 
 def g_research():
@@ -1145,6 +1451,14 @@ GLYPHS = [
     ("Trend", g_trend), ("Vitals", g_vitals), ("Stock", g_stock), ("DayOff", g_day_off), ("KitGap", g_kit_gap),
     # a colonist's card (Source/ColonyCouncil/UI/ColonistCard/)
     ("ColonistCard", g_colonist_card),
+    # the weather page's glyphs (Source/ColonyCouncil/UI/WeatherPage.cs, the region window's Weather view): the weather,
+    # what it means now, the records and the disasters
+    ("WxSun", g_wx_sun), ("WxMoon", g_wx_moon), ("WxCloud", g_wx_cloud), ("WxRain", g_wx_rain), ("WxStorm", g_wx_storm),
+    ("WxSnow", g_wx_snow), ("WxFog", g_wx_fog), ("WxWind", g_wx_wind), ("WxDrop", g_wx_drop), ("WxNoRain", g_wx_norain),
+    ("WxCold", g_wx_cold), ("WxHot", g_wx_hot), ("WxSprout", g_wx_sprout), ("WxFrost", g_wx_frost), ("WxHeat", g_wx_heat),
+    ("WxFireOut", g_wx_fireout), ("WxSteps", g_wx_steps), ("WxSolar", g_wx_solar), ("WxTurbine", g_wx_turbine), ("WxAim", g_wx_aim),
+    ("WxDaylight", g_wx_daylight), ("WxQuake", g_wx_quake), ("WxTornado", g_wx_tornado), ("WxHail", g_wx_hail), ("WxFlood", g_wx_flood),
+    ("WxFlash", g_wx_flash),
     # almanac categories
     ("CatBasics", g_cat_basics), ("CatFood", g_cat_food), ("CatDefense", g_cat_defense), ("CatHealth", g_cat_health),
     ("CatManagement", g_cat_management), ("CatLowTech", g_cat_lowtech), ("CatRoomDesign", g_cat_roomdesign),

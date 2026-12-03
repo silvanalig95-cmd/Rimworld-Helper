@@ -80,7 +80,7 @@ namespace ColonyCouncil
                 float colY = y;
                 float left = Column(0f, colY, gw, m.needs, "CC_Overview_Needs".Translate(), "Priorities", Icons.Priorities, UiKit.Faint);
                 left = Column(0f, left + 8f, gw, m.coming, "CC_Overview_Coming".Translate(), "Map/Threats/List", Icons.World, m.coming.Count > 0 ? Threat : UiKit.Faint);
-                // The weather's lines open the weather page (Colony, Weather: UI/WeatherPage.cs), where all of the record is.
+                // The weather's lines open the weather page (the region window's Weather view: UI/WeatherPage.cs), where all of the record is.
                 if (m.weather.Count > 0 || m.hasWeather) left = Column(0f, left + 8f, gw, m.weather, "CC_Overview_Weather".Translate(), "Weather", WeatherPage.Icon ?? Icons.World, UiKit.Faint);
                 // The herd's leader, the beast the colony watches, the neighbours settled for good (Animals/HerdStory.cs, ResidentBeast.cs, Camps/Holding.cs).
                 if (m.land.Count > 0) left = Column(0f, left + 8f, gw, m.land, "CC_Overview_Land".Translate(), "HereAndAway", Icons.Visitor, UiKit.Faint);

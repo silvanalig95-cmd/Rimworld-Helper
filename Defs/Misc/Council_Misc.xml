@@ -9,7 +9,7 @@
   <MainButtonDef>
     <defName>Council_MainButton</defName>
     <label>council</label>
-    <description>The colony's own life in four views: this week (what waits on you), its people (a table of everyone with each colonist's card beside it, their moods, bonds, ideoligions and houses), the council (offices and decrees, the ambition and its meetings, the colony's ways, wishes and petitions, dilemmas), and the colony (the overview, the calendar, the chronicle with the dreams and journals, and the weather the colony has recorded).</description>
+    <description>The colony's own life in four views: this week (what waits on you), its people (a table of everyone with each colonist's card beside it, their moods, bonds, ideoligions and houses), the council (offices and decrees, the ambition and its meetings, the colony's ways, wishes and petitions, dilemmas), and the colony (the overview, the calendar, the chronicle with the dreams and journals).</description>
     <tabWindowClass>ColonyCouncil.MainTabWindow_Council</tabWindowClass>
     <!-- The game's own button, with the count of what waits on you on its corner (the setting "inboxCountOnButton"). -->
     <workerClass>ColonyCouncil.MainButtonWorker_Council</workerClass>
@@ -22,7 +22,7 @@
   <MainButtonDef>
     <defName>Rimfolk_WorldButton</defName>
     <label>region</label>
-    <description>The Rimfolk map and everything beyond the colony: the region map, the peoples of the world, who is here and who is away, the world events running and over, the colony's book of the gods and the world's history.</description>
+    <description>The Rimfolk map and everything beyond the colony: the region map, the weather the colony has recorded with what it means now, the peoples of the world, who is here and who is away, the world events running and over, the colony's book of the gods and the world's history.</description>
     <tabWindowClass>ColonyCouncil.MainTabWindow_World</tabWindowClass>
     <!-- The region window floats while Rimfolk's windows move and resize (UI/Window_Region.cs); the tab otherwise. -->
     <workerClass>ColonyCouncil.MainButtonWorker_Region</workerClass>

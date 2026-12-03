@@ -14,7 +14,7 @@ namespace ColonyCouncil
     /// </summary>
     public static class RegionView
     {
-        public const string Map = "Map", Peoples = "Peoples", HereAndAway = "HereAndAway", Gods = "Gods", History = "WorldHistory", Events = "Events";
+        public const string Map = "Map", Peoples = "Peoples", HereAndAway = "HereAndAway", Gods = "Gods", History = "WorldHistory", Events = "Events", Weather = "Weather";
 
         /// <summary>The map's lens.</summary>
         public static Lens lens = Lens.Land;

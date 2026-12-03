@@ -5,7 +5,7 @@
        top right corner that lead to the others. -->
   <CC_Win_Tip>{WINDOW}: {WHAT}.</CC_Win_Tip>
   <CC_Win_What_Council>the colony's own life: this week, its people, the council and the colony</CC_Win_What_Council>
-  <CC_Win_What_World>the region map, the world events and everything else beyond the colony</CC_Win_What_World>
+  <CC_Win_What_World>the region map, the weather, the world events and everything else beyond the colony</CC_Win_What_World>
   <CC_Win_What_Defense>the colony's defenses</CC_Win_What_Defense>
   <CC_Win_What_Planning>planning the base and its rooms</CC_Win_What_Planning>
 

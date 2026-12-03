@@ -91,14 +91,17 @@ namespace ColonyCouncil
         /// <summary>The own look's row of tabs: its height, the gap between tabs, and the least a tab shrinks to (its icon alone).</summary>
         public const float OwnTabH = 34f, OwnTabGap = 4f, OwnTabLeast = 44f;
 
-        private static float[] ownNatural = new float[0], ownX = new float[0], ownW = new float[0];
+        private static float[] ownNatural = new float[0], ownWords = new float[0], ownX = new float[0], ownW = new float[0];
         private static readonly Dictionary<string, float> ownWidths = new Dictionary<string, float>();
+        /// <summary>The row shows its tabs' words without their icons this frame (SkinMath.WordsOnly).</summary>
+        private static bool ownWordsOnly;
 
         /// <summary>
         /// The tabs in Rimfolk's own look (UI/UiKitSkin.cs, OwnTab): a row of tabs that read as tabs along the top of
         /// <paramref name="inRect"/>, the lit one joined to the panel under it, which is drawn and returned. The window's
-        /// corner is in its title bar. Each tab as wide as its word where they all fit, shrunk alike where they don't, its
-        /// icon alone (the word on hover) at the narrowest.
+        /// corner is in its title bar. Each tab as wide as its icon and word where they all fit; where they don't but the
+        /// words alone do, the words without the icons (the region window's seven tabs at its least width); narrower still,
+        /// shrunk alike, its icon alone (the word on hover) at the narrowest.
         /// </summary>
         public static Rect DrawOwn(Rect inRect, List<WindowTab> tabs)
         {
@@ -108,6 +111,7 @@ namespace ColonyCouncil
             if (ownNatural.Length < n)
             {
                 ownNatural = new float[n];
+                ownWords = new float[n];
                 ownX = new float[n];
                 ownW = new float[n];
             }
@@ -120,9 +124,11 @@ namespace ColonyCouncil
                     ownWidths[label] = w = SkinMath.TabWidth(UiKit.KeptWidth(label, GameFont.Small), tabs[i].icon != null);
                 }
                 ownNatural[i] = w;
+                ownWords[i] = SkinMath.TabWidth(UiKit.KeptWidth(label, GameFont.Small), false);
             }
             float room = inRect.width - 2f * SkinMath.RadiusCard;
-            SkinMath.Tabs(ownNatural, n, room, OwnTabGap, OwnTabLeast, ownX, ownW);
+            ownWordsOnly = SkinMath.WordsOnly(ownNatural, ownWords, n, room, OwnTabGap);
+            SkinMath.Tabs(ownWordsOnly ? ownWords : ownNatural, n, room, OwnTabGap, OwnTabLeast, ownX, ownW);
             // The lit tab last, so it sits over the panel's edge and joins it.
             int litAt = -1;
             for (int i = 0; i < n; i++)
@@ -141,8 +147,8 @@ namespace ColonyCouncil
         private static void OneOwnTab(Rect inRect, WindowTab t, int i)
         {
             var r = new Rect(inRect.x + SkinMath.RadiusCard + ownX[i], inRect.y + 2f, ownW[i], OwnTabH - 2f);
-            bool iconOnly = t.icon != null && UiKit.KeptWidth(t.label ?? "", GameFont.Small) + 20f + 22f > ownW[i];
-            if (UiKit.OwnTab(r, t.label, t.icon, t.selected, t.tip, iconOnly)) t.click?.Invoke();
+            bool iconOnly = !ownWordsOnly && t.icon != null && UiKit.KeptWidth(t.label ?? "", GameFont.Small) + 20f + 22f > ownW[i];
+            if (UiKit.OwnTab(r, t.label, ownWordsOnly ? null : t.icon, t.selected, t.tip, iconOnly)) t.click?.Invoke();
         }
 
         private static readonly List<TabRecord> records = new List<TabRecord>();
