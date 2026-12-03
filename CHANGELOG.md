@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## What others are doing, with RimHUD
+
+*3 December 2026, version 0.402.0*
+
+- With RimHUD, its own Activity line can show what a visitor, a trader, someone from a camp or a raider is doing, in the same place and style as for your colonists: in RimHUD's settings, Content tab, select Activity and tick it for other humanlikes. The Almanac and the setting's note now say so.
+- RimHUD's default layout shows that line only for the colony's own people and animals, which is why it stayed empty for others.
+
 ## A weather page
 
 *3 December 2026, version 0.401.0*

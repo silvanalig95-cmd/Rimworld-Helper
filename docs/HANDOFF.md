@@ -1069,6 +1069,18 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (3 December 2026, 0.402.0, the player's report): what others are doing, with RimHUD.** The player, with two
+  screenshots: Rimfolk's RimHUD line ("Doing ... Begging for goods: wandering.") sat in the value column, not bold,
+  beside RimHUD's own Equipped, unlike RimHUD's "Activity: <bold>" line: "If this could just be identical as the
+  original action page." From the player's own RimHUD.dll (uploaded, read only): RimHUD's widget kinds for other mods
+  are CustomValueDef, CustomBarDef, CustomNeedDef, CustomSelectorDef and CustomWidgetDef (drawn by the mod itself, with
+  `OnDraw(Pawn, Rect)` and `GetMaxHeight()`); its own Activity (`ActivityValue`: the lord's report and the job's, the
+  value bold) has no check on whose pawn it is, but the default layouts give it `Targets="HC"` (the player's humanlikes
+  and creatures), so it is empty for others. The way to the same line: RimHUD's settings, Content tab, select Activity,
+  tick it for other humanlikes (and other creatures); then Rimfolk's "Rimfolk: what others are doing" is not needed.
+  The Almanac's RimHUD section, the Guide's checklist and the setting's tooltip now say so. Rimfolk doesn't change
+  RimHUD's saved layout itself (the player's own settings). If the player wants Rimfolk's line kept and drawn exactly
+  like RimHUD's, a CustomWidgetDef drawing it would do.
 - **Done (3 December 2026, 0.401.0, the player's request): a weather page.** The player: "in the UI, could there be a
   dedicated weather page with everything my colony knows about the weather, with the history, stats etc?" What the
   lead found: the colony's weather record (`Weather/WeatherBook.cs`: a month of days and three years of seasons, the

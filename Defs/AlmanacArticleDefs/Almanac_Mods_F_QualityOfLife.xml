@@ -548,7 +548,7 @@ With Snap Out!, talking someone down from a breakdown is tenderness in the feeli
     <sections>
       <li>
         <heading>Health, gear and the inspect pane</heading>
-        <text>RimHUD shows a selected pawn's needs, skills, health and more in a larger inspect pane or a floating window, with warnings for life-threatening conditions, untended wounds and shaky minds. Its options open from the gear icon that appears when you hover the panel. Its panel takes the place of the game's inspect text, so Rimfolk's line of what a visitor, a trader or a raider is doing shows there once you add "Rimfolk: what others are doing" (Content tab, "Add third-party").
+        <text>RimHUD shows a selected pawn's needs, skills, health and more in a larger inspect pane or a floating window, with warnings for life-threatening conditions, untended wounds and shaky minds. Its options open from the gear icon that appears when you hover the panel. Its panel takes the place of the game's inspect text. Its own Activity line is set by default to show only for the colony's own people and animals; to see what a visitor, a trader, someone from a camp or a raider is doing in the same line, open RimHUD's settings, Content tab, select Activity in the layout and tick it for other humanlikes (and other creatures). Rimfolk's own line, "Rimfolk: what others are doing" (Content tab, "Add third-party"), is then not needed.
 
 Nice Health Tab draws a body outline that shows where each injury, implant and missing part is, with injuries grouped by what needs attention. Right-click a body part to set up an operation; animals keep the normal tab.
 
