@@ -25,20 +25,25 @@ namespace ColonyCouncil
     {
         private static float total = -1f;
         private static int totalDay = -1;
+        private static float totalAway = -1f;
 
         public static float Factor(IncidentDef def)
         {
             if (def?.workerClass == null || !typeof(HappeningWorker_Mission).IsAssignableFrom(def.workerClass)) return 1f;
             // Worked out once a day: a mission only one of Rimfolk's peoples asks (Peoples/MissionPeople) takes its share
-            // only while a people of its calling is at peace with the colony, so a world without them draws as before.
+            // only while a people of its calling is at peace with the colony, so a world without them draws as before. A mission
+            // that needs a caravan counts at the share of the quests out on the world map (Story/QuestPlaces.cs), so those at home
+            // take the room it leaves; worked out again when that share changes.
             int day = Find.TickManager?.TicksGame / GenDate.TicksPerDay ?? 0;
-            if (total < 0f || day != totalDay)
+            float away = RimfolkPatches.On && QuestPlaces.Holding ? QuestPlaces.Share : 1f;
+            if (total < 0f || day != totalDay || away != totalAway)
             {
                 total = 0f;
                 totalDay = day;
+                totalAway = away;
                 foreach (var d in DefDatabase<IncidentDef>.AllDefsListForReading)
                     if (d.workerClass != null && typeof(HappeningWorker_Mission).IsAssignableFrom(d.workerClass) && d.baseChance > 0f && MissionPeople.Weighed(d))
-                        total += d.baseChance;
+                        total += d.baseChance * QuestPlaces.EventFactor(d);
             }
             return NeighboursFourMath.PoolFactor(total) * StoryDirection.Factor(StoryWaysMath.Missions);
         }

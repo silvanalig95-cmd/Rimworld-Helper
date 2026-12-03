@@ -228,6 +228,9 @@ namespace ColonyCouncil
     {
         protected override string Kind => "word";
 
+        /// <summary>A caravan to the far town: drawn at the share of quests out on the world map.</summary>
+        public override bool NeedsCaravan => true;
+
         protected override float RestDays => 60f;
 
         protected override int Rating => 2;

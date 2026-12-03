@@ -52,7 +52,7 @@ public static class DangerAndPaceTests
 
         // ================= The storytellers' pace =================
 
-        C(StoryPaceMath.EventsDefault == 1.25f && StoryPaceMath.ThreatsDefault == 1f, "by default the everyday events come a quarter more often, the threats as the game has them");
+        C(StoryPaceMath.EventsDefault == 1.35f && StoryPaceMath.ThreatsDefault == 1f, "by default the everyday events come about a third more often, the threats as the game has them");
         C(Math.Abs(StoryPaceMath.Mtb(4.8f, 1.25f) - 3.84f) < 1e-4 && StoryPaceMath.Mtb(4.8f, 1f) == 4.8f && StoryPaceMath.Mtb(-1f, 2f) == -1f && StoryPaceMath.Mtb(0f, 2f) == 0f,
             "about every 4.8 days becomes about every 3.8; never stays never");
         C(Math.Abs(StoryPaceMath.Count(6f, 1.25f) - 7.5f) < 1e-4 && StoryPaceMath.Count(2f, 1f) == 2f, "six traders a year become seven and a half");
@@ -71,7 +71,7 @@ public static class DangerAndPaceTests
         C(pace.Contains("LongEventHandler.ExecuteWhenFinished(Apply)") && File.ReadAllText(Path.Combine(src, "ColonyCouncilMod.cs")).Contains("StoryPace.Apply();"),
             "applied at startup and when the settings change, from the numbers read once");
         string settings = File.ReadAllText(Path.Combine(src, "CouncilSettings.cs")), catalog = File.ReadAllText(Path.Combine(src, "UI", "SettingsCatalog.cs"));
-        C(settings.Contains("public float eventDensity = 1.25f;") && settings.Contains("public float threatDensity = 1f;")
+        C(settings.Contains("public float eventDensity = 1.35f;") && settings.Contains("public float threatDensity = 1f;")
           && settings.Contains("Scribe_Values.Look(ref eventDensity, \"eventDensity\", StoryPaceMath.EventsDefault);")
           && catalog.Contains("Slider(\"eventDensity\"") && catalog.Contains("Slider(\"threatDensity\""), "two settings on the pace page, saved");
         string keyed = string.Join("\n", Directory.GetFiles(Path.Combine(root, "Languages", "English", "Keyed"), "*.xml").Select(File.ReadAllText));

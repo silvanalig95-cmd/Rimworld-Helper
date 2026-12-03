@@ -29,8 +29,37 @@ namespace ColonyCouncil
     /// </summary>
     public static class QuestPlaceMath
     {
-        /// <summary>The setting "Quests out on the world map": their weight when the storyteller's quest slot picks one, 100% as the game has it.</summary>
-        public const float DefaultAwayShare = 0.5f, MinAwayShare = 0.1f, MaxAwayShare = 1f;
+        /// <summary>
+        /// The setting "Quests out on the world map": their weight when the storyteller's quest slot picks one, 100% as the game
+        /// has it. 15% to begin with since 3 December 2026 (the player: "I just never do these quests really, or they should just
+        /// be rare"; 50% before, never written to a settings file that kept it, so those load the new one), as low as 5%: the
+        /// slot keeps offering as many quests, and quests a story, an item or a mod's chain gives are never held back.
+        /// </summary>
+        public const float DefaultAwayShare = 0.15f, MinAwayShare = 0.05f, MaxAwayShare = 1f;
+
+        /// <summary>The setting before 3 December 2026.</summary>
+        public const float DefaultAwayShareBefore = 0.5f;
+
+        /// <summary>
+        /// The setting "Quests out on the world map with a gravship" (Odyssey): the share once the colony has a gravship, which
+        /// can fly to the quests' places (the player: "once I have a graph ship ... that could become more likely again").
+        /// </summary>
+        public const float DefaultGravshipShare = 0.7f;
+
+        /// <summary>The share now: the gravship's once the colony has one, else the one for the colony on foot.</summary>
+        public static float ShareNow(bool gravship, float share, float gravshipShare) => Share(gravship ? gravshipShare : share);
+
+        /// <summary>
+        /// The quests out on the world map among those the slot offers, as the game has it: 46 of the 77 the player's own mod
+        /// list lets the slot pick (Tools/Tests/QuestPlaceTests.cs), when the game's own can't be read.
+        /// </summary>
+        public const float AwayBeforePlayer = 46f / 77f;
+
+        /// <summary>
+        /// One of Rimfolk's own missions or events that needs the colony to send a caravan to a town or a place: its weight where
+        /// it is drawn is the share, as a quest out on the world map's is; any other keeps its own.
+        /// </summary>
+        public static float EventFactor(bool needsCaravan, float share) => needsCaravan ? Share(share) : 1f;
 
         /// <summary>The game's node types that send the colony out on the world map.</summary>
         public static readonly string[] AwayNodes =

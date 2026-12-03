@@ -192,10 +192,16 @@ namespace ColonyCouncil
         public bool eventsFromStoryteller = true;
         /// <summary>How likely each of them is, compared with one of the game's own events.</summary>
         public float storytellerEventWeight = 1f;
-        /// <summary>How often every storyteller's everyday events come, 1 as the game has them (Story/StoryPace.cs): a quarter more by default.</summary>
-        public float eventDensity = 1.25f;
+        /// <summary>How often every storyteller's everyday events come, 1 as the game has them (Story/StoryPace.cs): about a third more by default (a quarter before 3 December 2026).</summary>
+        public float eventDensity = 1.35f;
         /// <summary>How often every storyteller's threats come, 1 as the game has them (Story/StoryPace.cs).</summary>
         public float threatDensity = 1f;
+        /// <summary>
+        /// Good and bad everyday events (Story/EventSigns.cs, EventPaceMath): how likely each good one, and each bad one that is
+        /// not a threat, is where a storyteller draws one event among many, 1 as the game has it; as many come either way.
+        /// </summary>
+        public float goodEvents = 1f;
+        public float badEvents = 1f;
         /// <summary>
         /// The middle way (Happenings/Happenings.cs, EventRecordMath.BesidesDays): with the storyteller drawing Rimfolk's events,
         /// a share of them also comes on Rimfolk's own timer besides, one about every 4 days at 100%; 0 is none, as before.
@@ -205,7 +211,12 @@ namespace ColonyCouncil
         /// The game's and the mods' quests out on the world map, as a share of their weight when the storyteller's quest slot
         /// picks one (Story/QuestPlaceMath.cs); the quests at home keep theirs. 100% is as the game has it.
         /// </summary>
-        public float awayQuestShare = 0.5f;
+        public float awayQuestShare = 0.15f;
+        /// <summary>
+        /// The same once the colony has a gravship (Odyssey: Story/QuestPlaces.cs), which can fly to the quests' places; 100% is
+        /// as the game has it. Drawn only with Odyssey.
+        /// </summary>
+        public float awayQuestShareGravship = 0.7f;
         /// <summary>How far from home a quest's site may be picked (Story/QuestPlaceMath.cs): as the game has it, nearer, near.</summary>
         public QuestSiteRange questSiteRange = QuestSiteRange.Nearer;
         /// <summary>
@@ -1094,10 +1105,16 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref daysBetweenWorldEvents, "daysBetweenWorldEvents", 4f);
             Scribe_Values.Look(ref eventsFromStoryteller, "eventsFromStoryteller", true);
             Scribe_Values.Look(ref storytellerEventWeight, "storytellerEventWeight", 1f);
+            // A pace setting's default moved (3 December 2026: the everyday events from 125% to 135%, the quests out on the world map
+            // from 50% to 15%): the game writes a value only when it differs from the default it is saved with, so a file without it
+            // was on the old default and loads the new one, and a value it holds was chosen and stays (StoryPaceMath.Loaded).
             Scribe_Values.Look(ref eventDensity, "eventDensity", StoryPaceMath.EventsDefault);
             Scribe_Values.Look(ref threatDensity, "threatDensity", StoryPaceMath.ThreatsDefault);
+            Scribe_Values.Look(ref goodEvents, "goodEvents", EventPaceMath.Default);
+            Scribe_Values.Look(ref badEvents, "badEvents", EventPaceMath.Default);
             Scribe_Values.Look(ref ownTimerShare, "ownTimerShare", 0f);
-            Scribe_Values.Look(ref awayQuestShare, "awayQuestShare", 0.5f);
+            Scribe_Values.Look(ref awayQuestShare, "awayQuestShare", QuestPlaceMath.DefaultAwayShare);
+            Scribe_Values.Look(ref awayQuestShareGravship, "awayQuestShareGravship", QuestPlaceMath.DefaultGravshipShare);
             Scribe_Values.Look(ref questSiteRange, "questSiteRange", QuestSiteRange.Nearer);
             Scribe_Values.Look(ref storyDirection, "storyDirection", StoryWay.None);
             Scribe_Values.Look(ref worldSituations, "worldSituations", true);

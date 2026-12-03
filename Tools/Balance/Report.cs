@@ -401,7 +401,8 @@ namespace Balance
             sb.AppendLine();
             sb.AppendLine("Mirrored in `Tools/Balance/Rates.cs` (estimates, not read from anywhere):");
             sb.AppendLine();
-            sb.AppendLine($"- The storyteller sends an everyday event every {Rates.StorytellerMiscMtbDays} days (Cassandra); the base game's own weigh {Rates.VanillaMiscWeight}, and Rimfolk's events share the rest up to the code's cap.");
+            float density = DefSet.F(src.SettingDefaults().GetValueOrDefault("eventDensity"), 1f);
+            sb.AppendLine($"- The storyteller sends an everyday event every {Rates.StorytellerMiscMtbDays} days as the game has it (Cassandra), every {ColonyCouncil.StoryPaceMath.Mtb(Rates.StorytellerMiscMtbDays, density):0.##} at the event density the settings ship ({density:0%}, `Story/StoryPace.cs`); the base game's own weigh {Rates.VanillaMiscWeight}, and Rimfolk's events share the rest up to the code's cap.");
             sb.AppendLine($"- A big threat every {Rates.BigThreatDays} days. Strangers at home: " + string.Join(", ", Rates.Present.Select(kv => $"{kv.Key.ToLowerInvariant()} {P(kv.Value)} of hours")) + ".");
             sb.AppendLine($"- {P(Rates.Castable)} of picked events can be cast; dilemmas, encounters and social events are cast {P(Rates.WorkerCasts)} of the time times how often the conditions they name hold (a tie, a memory of a death, an illness: `Rates.Gates`). Each trait a filter names reaches {P(Rates.TraitShare)} of colonists.");
             sb.AppendLine($"- Colonists talk {Rates.InteractionsPerHour} times a waking hour; the moments that fit (their weight times how often their conditions hold) compete with chitchat's 1.");

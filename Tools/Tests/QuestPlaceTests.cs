@@ -142,8 +142,8 @@ public static class QuestPlaceTests
 
         // ================= The share, and the mix it makes =================
 
-        C(QuestPlaceMath.Share(QuestPlaceMath.DefaultAwayShare) == 0.5f && QuestPlaceMath.Share(0f) == QuestPlaceMath.MinAwayShare && QuestPlaceMath.Share(3f) == 1f
-          && QuestPlaceMath.Share(float.NaN) == QuestPlaceMath.DefaultAwayShare, "the share: 50% to begin with, 10% to 100%");
+        C(QuestPlaceMath.Share(QuestPlaceMath.DefaultAwayShare) == 0.15f && QuestPlaceMath.Share(0f) == QuestPlaceMath.MinAwayShare && QuestPlaceMath.MinAwayShare == 0.05f
+          && QuestPlaceMath.Share(3f) == 1f && QuestPlaceMath.Share(float.NaN) == QuestPlaceMath.DefaultAwayShare, "the share: 15% to begin with (50% before 3 December 2026), 5% to 100%");
         C(QuestPlaceMath.WeightFactor(true, 0.5f) == 0.5f && QuestPlaceMath.WeightFactor(false, 0.5f) == 1f && QuestPlaceMath.WeightFactor(true, 1f) == 1f,
             "only a quest out on the world map weighs less; one at home keeps its weight");
         // The player's save: 46 of 77 quests out on the map, about six in ten.
@@ -228,15 +228,15 @@ public static class QuestPlaceTests
         // ================= The settings =================
 
         string settings = Code("CouncilSettings.cs");
-        C(settings.Contains("public float ownTimerShare = 0f;") && settings.Contains("public float awayQuestShare = 0.5f;")
-          && settings.Contains("public QuestSiteRange questSiteRange = QuestSiteRange.Nearer;"), "the defaults: none besides, 50% out on the map, nearer sites");
+        C(settings.Contains("public float ownTimerShare = 0f;") && settings.Contains("public float awayQuestShare = 0.15f;")
+          && settings.Contains("public QuestSiteRange questSiteRange = QuestSiteRange.Nearer;"), "the defaults: none besides, 15% out on the map, nearer sites");
         var own = SettingsCatalog.Find("ownTimerShare");
         var away = SettingsCatalog.Find("awayQuestShare");
         var sites = SettingsCatalog.Find("questSiteRange");
         C(own != null && own.page == SettingsPage.HowMuch && own.needs == "worldEvents,eventsFromStoryteller" && own.min == 0f && own.max == 1f,
             "the middle way beside the storyteller's weight, only while the storyteller draws Rimfolk's events");
         C(away != null && away.page == SettingsPage.HowMuch && away.min == QuestPlaceMath.MinAwayShare && away.max == 1f && away.needs == "deepHooks",
-            "the share of quests out on the world map on How much happens, 10% to 100%, with the deeper game hooks");
+            "the share of quests out on the world map on How much happens, 5% to 100%, with the deeper game hooks");
         C(sites != null && sites.kind == SettingKind.Choice && sites.options.SequenceEqual(new[] { "AsTheGame", "Nearer", "Near" }) && sites.needs == "deepHooks",
             "how far quest sites may be: as the game has it, nearer, near");
 
@@ -252,7 +252,10 @@ public static class QuestPlaceTests
         var own2 = XDocument.Load(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_EventRecord.xml")).Root!.Elements().ToList();
         C(own2.Count >= 40 && own2.All(e => !e.Value.Contains('—') && !e.Value.Contains('!')), "plain words: no em dash, no exclamation mark");
         string awayTip = keyed.GetValueOrDefault("CC_Settings_AwayQuests_Tip") ?? "";
-        C(awayTip.Contains("about four in ten") && awayTip.Contains("never held back") && awayTip.Contains("Work sites"), "the share's words say what it does, as the numbers have it");
+        C(awayTip.Contains("at 15%, the default") && awayTip.Contains("about two in ten") && awayTip.Contains("never held back") && awayTip.Contains("Work sites"),
+            "the share's words say what it does, as the numbers have it");
+        float atDefault = QuestPlaceMath.AwayAfter(before, QuestPlaceMath.DefaultAwayShare);
+        C(atDefault > 0.15f && atDefault < 0.25f, $"at the default, six in ten out on the map become about two in ten ({atDefault:0.00})");
         string siteTip = keyed.GetValueOrDefault("CC_Settings_QuestSites_Tip") ?? "";
         C(siteTip.Contains("between 7 and 27") && siteTip.Contains("16 tiles of 27") && siteTip.Contains("(9 tiles), and as close as 4") && siteTip.Contains("as the game would"),
             "the range's words say the numbers the rule has");

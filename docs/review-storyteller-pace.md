@@ -36,43 +36,48 @@ pace at the pace the game actually runs.
 
 ## The table: what reaches the player, by kind
 
-The storyteller's own, at the default pace (everyday events x1.25, threats x1):
+Worked out again on 3 December 2026 at the new default, everyday events x1.35 (the player: "we can increase the overall
+event density a little bit"), with the balance simulator now drawing Rimfolk's events at that pace too; at x1.25, when this
+review was written, the storyteller's own came to 1.07 a day with Cassandra, every letter to 3.3 a day, the council's
+questions to 0.50 and the days with five letters or more to 22%. What it says below was written at x1.25 and still holds.
+
+The storyteller's own, at the default pace (everyday events x1.35, threats x1):
 
 | Cassandra (the classic) | As the game has it, a day | At the default pace, a day | A season | A year |
 |---|---|---|---|---|
 | big threats | 0.14 | 0.14 | 2.1 | 8.5 |
 | small threats | 0.05 | 0.05 | 0.7 | 2.7 |
-| everyday events (the misc pool, Rimfolk's events among them) | 0.21 | 0.26 | 3.9 | 15.6 |
-| traders | 0.08 | 0.10 | 1.6 | 6.2 |
-| visitors | 0.07 | 0.08 | 1.2 | 5.0 |
-| travellers (messages) | 0.10 | 0.13 | 1.9 | 7.5 |
-| orbital traders (messages) | 0.07 | 0.08 | 1.2 | 5.0 |
-| quests offered | 0.17 | 0.21 | 3.1 | 12.5 |
+| everyday events (the misc pool, Rimfolk's events among them) | 0.21 | 0.28 | 4.2 | 16.9 |
+| traders | 0.08 | 0.11 | 1.7 | 6.8 |
+| visitors | 0.07 | 0.09 | 1.4 | 5.4 |
+| travellers (messages) | 0.10 | 0.14 | 2.0 | 8.1 |
+| orbital traders (messages) | 0.07 | 0.09 | 1.4 | 5.4 |
+| quests offered | 0.17 | 0.23 | 3.4 | 13.5 |
 | sickness | 0.02 | 0.02 | 0.2 | 1.0 |
-| **all** | 0.90 | 1.07 | 16 | 64 |
+| **all** | 0.90 | 1.14 | 17 | 68 |
 
-Randy (one pool, about every 1.35 days a draw) at the default pace: 1.03 a day (0.86 as the game has it), its threats 0.16 a
-day as the game has them, its everyday pool 0.35, its traders, visitors and travellers 0.24, quests 0.13.
+Randy (one pool, about every 1.35 days a draw) at the default pace: 1.10 a day (0.86 as the game has it), its threats 0.16 a
+day as the game has them, its everyday pool 0.38, its traders, visitors and travellers 0.26, quests 0.14.
 
 Every letter, the base game and Rimfolk at the defaults (Cassandra, six colonists, average play):
 
 | Kind | A day | A season | From |
 |---|---|---|---|
 | The storyteller's threats | 0.19 | 2.8 | its parts |
-| The storyteller's everyday events, traders and visitors | 0.33 | 5.0 | its parts, less Rimfolk's share of the misc pool |
-| Quests offered | 0.21 | 3.1 | its quest slot |
-| Rimfolk's events, drawn in the storyteller's everyday pool (at most) | 0.13 | 2.0 | at most half of it |
-| The council's questions (every kind: dilemmas, the calendar, meetings, events and world events with answers, camps) | 0.50 | 7.5 | balance simulator |
-| Wishes voiced (letters) | 0.47 | 7.0 | balance simulator |
-| Rimfolk's letters that only tell | 0.39 | 5.9 | balance simulator |
+| The storyteller's everyday events, traders and visitors | 0.36 | 5.4 | its parts, less Rimfolk's share of the misc pool |
+| Quests offered | 0.23 | 3.4 | its quest slot |
+| Rimfolk's events, drawn in the storyteller's everyday pool (at most) | 0.14 | 2.1 | at most half of it |
+| The council's questions (every kind: dilemmas, the calendar, meetings, events and world events with answers, camps) | 0.52 | 7.8 | balance simulator |
+| Wishes voiced (letters) | 0.50 | 7.5 | balance simulator |
+| Rimfolk's letters that only tell | 0.40 | 6.0 | balance simulator |
 | The evening's colony news (a letter on a day with something that matters) | 0.17 | 2.6 | the player's save |
 | Camps' letters and questions | 0.04 | 0.7 | 1.5 camps a year |
 | World events' letters and questions | 0.06 | 0.8 | 1.3 a year |
 | The gods' cards | 0.05 | 0.8 | the player's save, the gods' pace |
 | The game's own other letters | 0.74 | 11 | the player's save |
-| **All letters** | **3.3** | **49** | |
-| of them Rimfolk's | 1.8 | 27 | 55% |
-| Messages: Rimfolk's, and the game's travellers and orbital traders | 0.62 and 0.21 | | |
+| **All letters** | **3.4** | **51** | |
+| of them Rimfolk's | 1.9 | 28 | 55% |
+| Messages: Rimfolk's, and the game's travellers and orbital traders | 0.60 and 0.23 | | |
 | Lines in the evening's news | 1.7 | 26 | balance simulator |
 
 The player's save, days 9 to 26 (17.5 days, Randy on Hard, about two hundred mods), 78 letters, 4.5 a day:
@@ -98,9 +103,9 @@ after a big threat and a quarter after a small one, the rest as streams at their
 | | Before | After |
 |---|---|---|
 | Days with no letter | 3% | 3% |
-| Days with five letters or more | 22% | 22% |
+| Days with five letters or more | 24% | 24% |
 | Longest run of days with one letter or none (median year) | 2 | 2 |
-| Rimfolk's questions a day | 0.50 | 0.50 |
+| Rimfolk's questions a day | 0.52 | 0.52 |
 | of them asked while a fight is on | 7.8% | 0 |
 
 ## What it says
@@ -110,7 +115,8 @@ after a big threat and a quarter after a small one, the rest as streams at their
   (1.8 a day) and about two fifths in the player's game (1.6). The council's questions are at the defaults' own target
   ("about one question every two days or fewer"): 0.50 by the simulator, 0.52 in the save. So no kind of Rimfolk's was
   thinned and no gap was changed; what came on top of a fight now waits for it to end (below).
-- **The event density does what it says.** The everyday events come a quarter more often for every storyteller, the threats
+- **The event density does what it says.** The everyday events come a quarter more often for every storyteller (about a
+  third since 3 December 2026), the threats
   as the game has them; Randy's pool keeps its threats at the game's rate exactly (0.16 a day either way). Rimfolk's events
   ride in the everyday pool and so rise with it, never past half of it.
 - **Quiet and busy stretches follow the storyteller.** Rimfolk's questions came on top of a fight about one time in thirteen

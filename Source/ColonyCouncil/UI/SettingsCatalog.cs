@@ -264,6 +264,10 @@ namespace ColonyCouncil
             // Every storyteller's pace (Story/StoryPace.cs): the everyday events and the threats, each a factor on the game's own timing.
             Slider("eventDensity", "CC_Settings_EventDensity", "CC_SetNote_EventDensity", StoryPaceMath.Min, StoryPaceMath.Max, 0.05f, "%");
             Slider("threatDensity", "CC_Settings_ThreatDensity", "CC_SetNote_ThreatDensity", StoryPaceMath.Min, StoryPaceMath.Max, 0.05f, "%");
+            // Good and bad everyday events (Story/EventSigns.cs): which ones the storytellers draw, not how many; under them, what
+            // the four give in a usual year (StoryPace.SettingsLine).
+            Slider("goodEvents", "CC_Settings_GoodEvents", "CC_SetNote_GoodEvents", EventPaceMath.Min, EventPaceMath.Max, 0.05f, "%", "deepHooks");
+            Slider("badEvents", "CC_Settings_BadEvents", "CC_SetNote_BadEvents", EventPaceMath.Min, EventPaceMath.Max, 0.05f, "%", "deepHooks");
             Slider("encounterFrequency", "CC_Settings_FreqEncounters", "CC_SetNote_FreqEncounters", 0.25f, 3f, 0.25f, "%");
             Slider("storytellerEventWeight", "CC_Settings_StorytellerEventWeight", "CC_SetNote_StorytellerEventWeight", 0.25f, 2f, 0.05f, "%",
                 "worldEvents,eventsFromStoryteller");
@@ -275,6 +279,9 @@ namespace ColonyCouncil
             // The game's and the mods' quests (Story/QuestPlaceMath.cs): fewer out on the world map, so more at home.
             Slider("awayQuestShare", "CC_Settings_AwayQuests", "CC_SetNote_AwayQuests", QuestPlaceMath.MinAwayShare, QuestPlaceMath.MaxAwayShare, 0.05f, "%",
                 "deepHooks");
+            // Once the colony has a gravship, which can fly to them (Odyssey only).
+            Mod(Slider("awayQuestShareGravship", "CC_Settings_AwayQuestsGravship", "CC_SetNote_AwayQuestsGravship", QuestPlaceMath.MinAwayShare,
+                QuestPlaceMath.MaxAwayShare, 0.05f, "%", "deepHooks"), OdysseyId);
             Slider("daysBetweenWorldSituations", "CC_Settings_DaysBetweenWorldSituations", "CC_SetNote_DaysBetweenWorldSituations", 15f, 120f, 5f, "0",
                 "worldSituations");
             // The region (World/Region/): how much a remote home draws travellers, and how likely raiders' camps are.
@@ -953,6 +960,12 @@ namespace ColonyCouncil
         /// </summary>
         public const string PokeWorldId = "gargamiel.pokeworld";
 
+        /// <summary>
+        /// Odyssey, the game's DLC: its one row, the quests out on the world map with a gravship, stands beside the setting it goes
+        /// with on How much happens, shown only with Odyssey; a DLC has no heading of its own on the other mods' page.
+        /// </summary>
+        public const string OdysseyId = "ludeon.rimworld.odyssey";
+
         /// <summary>Each other mod's heading on its page, by package id: its name where a row says it isn't loaded.</summary>
         public static readonly Dictionary<string, string> ModSections = new Dictionary<string, string>
         {
@@ -1076,8 +1089,8 @@ namespace ColonyCouncil
                 V("gatheringsAWeek", "1"), V("daysBetweenWishes", "4"), V("maxOpenWishes", "3"), V("daysBetweenDilemmas", "15"), V("daysBetweenMeetings", "20"),
                 V("momentFrequency", "0.75"), V("socialEventFrequency", "0.5"), V("dreamFrequency", "0.5"), V("arcFrequency", "Rare"),
                 V("outsiderChatterFrequency", "0.5"), V("encounterFrequency", "0.5"), V("storytellerEventWeight", "0.5"), V("ownTimerShare", "0"),
-                // Every storyteller's own pace as the game has it (Story/StoryPace.cs).
-                V("eventDensity", "1"), V("threatDensity", "1"),
+                // Every storyteller's own pace as the game has it (Story/StoryPace.cs), good and bad events among them too (Story/EventSigns.cs).
+                V("eventDensity", "1"), V("threatDensity", "1"), V("goodEvents", "1"), V("badEvents", "1"),
                 V("daysBetweenWorldEvents", "8"), V("daysBetweenWorldSituations", "75"), V("remoteTravellers", "0.5"), V("raidersCamps", "0.5"),
                 V("theirSchemes", "0.5"), V("newPeoples", "0.5"), V("animalMoments", "0.5"), V("packAlphas", "0.5"), V("beastNemeses", "0.5"), V("regionLegends", "0.5"), V("greatHerds", "0.5"),
                 // How hard.
@@ -1109,7 +1122,7 @@ namespace ColonyCouncil
                 // Every storyteller's everyday events half again as often, its threats as the game has them (Story/StoryPace.cs).
                 V("eventDensity", "1.5"), V("threatDensity", "1"),
                 // More of Rimfolk's events besides the storyteller's, and more of the quests at home, where its stories play out.
-                V("ownTimerShare", "0.5"), V("awayQuestShare", "0.35"),
+                V("ownTimerShare", "0.5"), V("awayQuestShare", "0.1"), V("awayQuestShareGravship", "0.5"),
                 V("daysBetweenWorldEvents", "3"), V("daysBetweenWorldSituations", "30"), V("remoteTravellers", "1.5"), V("raidersCamps", "1.25"),
                 V("theirSchemes", "1.25"), V("newPeoples", "1.25"), V("animalMoments", "1.5"), V("packAlphas", "1.25"), V("beastNemeses", "1.25"), V("regionLegends", "1.25"), V("greatHerds", "1.25"),
                 // The heart's good side: brighter dreams and now and then an inspiration.

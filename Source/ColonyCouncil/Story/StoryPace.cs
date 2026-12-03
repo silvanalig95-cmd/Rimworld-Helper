@@ -28,6 +28,8 @@ namespace ColonyCouncil
     /// </list>
     /// A part is a threat by its category (ThreatBig, ThreatSmall) or its event's; anything else counts as everyday.
     /// Parts of other shapes (diseases and the events by the land, the ship parts, the intro) are left as they are.
+    /// Which everyday events come, good or bad, is the settings "Good everyday events" and "Bad everyday events"
+    /// (Story/EventSigns.cs); a way's named happenings take them here, their whole weight kept.
     /// </summary>
     [StaticConstructorOnStartup]
     public static class StoryPace
@@ -97,11 +99,79 @@ namespace ColonyCouncil
                     float total = picks.Sum(w => w.own), threat = picks.Where(w => w.threat).Sum(w => w.own);
                     props.mtbDays = StoryPaceMath.MixedMtb(mtb, StoryPaceMath.ThreatShare(threat, total), ev, th);
                     foreach (var (pick, own, isThreat) in picks) pick.weight = StoryPaceMath.MixedWeight(own, isThreat, ev, th);
+                    // Its good and bad everyday happenings by their settings (Story/EventSigns.cs), their whole weight kept, so they
+                    // come as often as before beside its threats and only their mix changes.
+                    if (!EventSigns.Weighing) continue;
+                    float n = 0f, g = 0f, b = 0f;
+                    foreach (var (pick, _, isThreat) in picks)
+                    {
+                        if (isThreat) continue;
+                        var sign = EventSigns.Sign(pick.incident);
+                        if (sign == EventSign.Good) g += pick.weight;
+                        else if (sign == EventSign.Bad) b += pick.weight;
+                        else n += pick.weight;
+                    }
+                    float keep = EventPaceMath.Keep(n, g, b, EventSigns.Good, EventSigns.Bad);
+                    foreach (var (pick, _, isThreat) in picks)
+                        if (!isThreat) pick.weight *= EventSigns.Weight(pick.incident) * keep;
                 }
             }
             catch (Exception e)
             {
                 CouncilLog.ErrorOnce("the storytellers' pace", e);
+            }
+        }
+
+        // ---------------- What the settings give in a usual year ----------------
+
+        /// <summary>The row the year's counts stand under: the last of the pace sliders (UI/PaceSettingsLook.cs draws them).</summary>
+        public const string YearLineUnder = "badEvents";
+
+        private static string yearWords;
+        private static EventPaceMath.Year yearNow, yearGame;
+        private static (float ev, float th, float good, float bad, float away, float g0, float b0, float before) yearKey;
+
+        /// <summary>
+        /// A usual year with the classic storyteller at the settings and as the game has it (everyday events, the good and bad
+        /// among them, threats, the quests and those out on the world map), and the same in words for the tooltip; worked out
+        /// again only when a setting moves. The good and bad as the game has them are read from the defs loaded
+        /// (EventSigns.PoolShares), the quests out on the world map from the game's own quests in a game (else the player's
+        /// measured share); with the deeper game hooks off, good, bad and the quests as the game has them. False when it can't
+        /// be worked out.
+        /// </summary>
+        public static bool Year(out EventPaceMath.Year now, out EventPaceMath.Year game, out string words)
+        {
+            try
+            {
+                bool hooks = RimfolkPatches.On;
+                float good = hooks ? EventSigns.Good : EventPaceMath.Default, bad = hooks ? EventSigns.Bad : EventPaceMath.Default;
+                float away = hooks ? QuestPlaces.Share : QuestPlaceMath.MaxAwayShare;
+                EventSigns.PoolShares(out float g0, out float b0);
+                float before = QuestPlaces.AwayBeforeNow;
+                var key = (Events, Threats, good, bad, away, g0, b0, before);
+                if (yearWords == null || key != yearKey)
+                {
+                    yearKey = key;
+                    yearNow = EventPaceMath.ClassicYear(Events, Threats, good, bad, g0, b0, before, away);
+                    yearGame = EventPaceMath.GameYear(g0, b0, before);
+                    yearWords = "CC_SetLine_PaceYear".Translate(
+                        EventPaceMath.Shown(yearNow.everyday).Named("EVENTS"), EventPaceMath.Shown(yearNow.good).Named("GOOD"), EventPaceMath.Shown(yearNow.bad).Named("BAD"),
+                        EventPaceMath.Shown(yearNow.threats).Named("THREATS"), EventPaceMath.Shown(yearNow.quests).Named("QUESTS"), EventPaceMath.Shown(yearNow.away).Named("AWAY"),
+                        EventPaceMath.Shown(yearGame.everyday).Named("GAMEEVENTS"), EventPaceMath.Shown(yearGame.good).Named("GAMEGOOD"),
+                        EventPaceMath.Shown(yearGame.bad).Named("GAMEBAD"), EventPaceMath.Shown(yearGame.threats).Named("GAMETHREATS"),
+                        EventPaceMath.Shown(yearGame.quests).Named("GAMEQUESTS"), EventPaceMath.Shown(yearGame.away).Named("GAMEAWAY")).Resolve();
+                }
+                now = yearNow;
+                game = yearGame;
+                words = yearWords;
+                return true;
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("the storytellers' pace: a usual year", e);
+                now = game = default;
+                words = null;
+                return false;
             }
         }
 

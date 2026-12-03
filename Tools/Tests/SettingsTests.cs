@@ -93,7 +93,7 @@ public static class SettingsTests
         var rates = new[]
         {
             "gatheringsAWeek", "daysBetweenWishes", "maxOpenWishes", "daysBetweenDilemmas", "daysBetweenMeetings", "momentFrequency", "socialEventFrequency",
-            "dreamFrequency", "arcFrequency", "daysBetweenPersonalTouches", "outsiderChatterFrequency", "encounterFrequency", "eventDensity", "threatDensity", "storytellerEventWeight", "ownTimerShare", "awayQuestShare",
+            "dreamFrequency", "arcFrequency", "daysBetweenPersonalTouches", "outsiderChatterFrequency", "encounterFrequency", "eventDensity", "threatDensity", "goodEvents", "badEvents", "storytellerEventWeight", "ownTimerShare", "awayQuestShare", "awayQuestShareGravship",
             "daysBetweenWorldEvents", "daysBetweenWorldSituations", "remoteTravellers", "raidersCamps", "theirSchemes", "newPeoples", "animalMoments", "packAlphas", "beastNemeses", "regionLegends", "greatHerds"
         };
         foreach (var r in rates) Check(SettingsCatalog.Find(r)?.page == SettingsPage.HowMuch, $"the rate {r} is on How much happens");
@@ -118,7 +118,9 @@ public static class SettingsTests
                 $"{r}: on Your other mods, shown only with its mod loaded");
         }
         Check(SettingsCatalog.Find("marketGuestsShop")?.mods?.Length == 2, "guests shopping at the market needs both RimMarket and Hospitality");
-        Check(SettingsCatalog.All.Where(e => e.mods != null).All(e => e.page == SettingsPage.OtherMods), "only the other mods' page has rows for other mods");
+        // A DLC's one row stands beside the setting it goes with (the quests out on the world map with Odyssey's gravship).
+        Check(SettingsCatalog.All.Where(e => e.mods != null).All(e => e.page == SettingsPage.OtherMods || e.id == "awayQuestShareGravship" && e.mods.SequenceEqual(new[] { SettingsCatalog.OdysseyId })),
+            "only the other mods' page has rows for other mods, Odyssey's gravship row aside");
         Check(SettingsCatalog.On(SettingsPage.OtherMods).All(e => e.mods != null || e.id == "faithTurretsHere" || e.id == "roleClothesReach"),
             "every row there is for a mod (a faith's precept and role clothes from any mod aside)");
         foreach (var kv in SettingsCatalog.ModSections)

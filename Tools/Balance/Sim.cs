@@ -1391,7 +1391,8 @@ namespace Balance
         {
             if (!set.B("worldEvents") || Day < 3) return;
             bool fire;
-            if (set.B("eventsFromStoryteller")) fire = Chance(EventShare() / (Rates.StorytellerMiscMtbDays * 24f));
+            // The storyteller's everyday pool comes at the event density, as every storyteller's does (Story/StoryPace.cs).
+            if (set.B("eventsFromStoryteller")) fire = Chance(EventShare() / (StoryPaceMath.Mtb(Rates.StorytellerMiscMtbDays, set.F("eventDensity", 1f)) * 24f));
             else
             {
                 if (nextOwnEvent < 0) nextOwnEvent = hour + (int)(Math.Max(0.5f, set.F("daysBetweenWorldEvents", 4)) * Range(0.6f, 1.4f) * 24);

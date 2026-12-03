@@ -46,6 +46,14 @@ namespace ColonyCouncil
         protected virtual bool ComesInAFight => false;
 
         /// <summary>
+        /// It asks the colony to send a caravan to a town or a place on the world map (a journey to a people's town, word carried
+        /// to a far town, the ruins' cache, a contract on an enemy camp, a vault's call for fighters): drawn at the share of the
+        /// setting "Quests out on the world map" (QuestPlaces.EventFactor), as the game's quests out there are. A colonist who
+        /// walks off on their own (a season away) is not one: the player has nothing to send.
+        /// </summary>
+        public virtual bool NeedsCaravan => false;
+
+        /// <summary>
         /// Not while another of Rimfolk's letters waits for an answer, nor on top of a fight at the home unless it comes for
         /// the fight (as Rimfolk's own timer waits for both: the storyteller's slot goes to one of its own events then), and
         /// rarely right after one.
