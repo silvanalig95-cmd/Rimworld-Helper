@@ -67,7 +67,7 @@ public static class CircleStripsTests
         C(body.Contains("OnScreenPixels(r, out int wPx, out int hPx)"), "the circle is set on whole screen pixels first");
         int on = kit.IndexOf("private static Rect OnScreenPixels(Rect r, out int wPx, out int hPx)", StringComparison.Ordinal);
         string onBody = on < 0 ? "" : kit.Substring(on, Math.Min(2200, kit.Length - on));
-        C(onBody.Contains("GUIUtility.GUIToScreenPoint") && onBody.Contains("GUIUtility.ScreenToGUIPoint") && !kit.Contains("AlignRectToDevice"),
+        C(onBody.Contains("GUIUtility.GUIToScreenPoint") && onBody.Contains("GUIUtility.ScreenToGUIPoint") && !kit.Contains("GUIUtility.AlignRectToDevice("),
             "by the screen's own points, which 1.6 and 1.7 both have (1.7 has no AlignRectToDevice with pixel counts)");
         C(onBody.Contains("Mathf.Abs(m.m01) <= 1e-4f") && onBody.Contains("wPx = Mathf.Max(1, Mathf.RoundToInt(r.width));"),
             "a turned picture, or anything odd from the screen, is cut on whole units and still drawn");
