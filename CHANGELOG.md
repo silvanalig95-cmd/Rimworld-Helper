@@ -5,6 +5,26 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Windows with the game's own pictures, part one
+
+*3 December 2026, version 0.411.0*
+
+- The region window, the People pages, the planning and building windows and the cards were reviewed for looks: where a line names a thing, a people, a town or a person, the game's own picture or the person's face now stands beside it, and pages that were already clear were kept as they were.
+- What came of a world event, an event card's costs and risks, and the materials a room or a build still needs show as chips with each thing's own picture and amount (have and need).
+- Numbers that are compared or tracked are drawn: trust, strain and a wish's patience as bars, a story's stages and how far a name carries as marks, a room's impressiveness, beauty, space and cleanliness as meters, a rearranged room as a now and after table.
+- Here and away shows each caravan as one card with its people as a row of faces and the town it heads for; letters read again show the one they are with and each writer by their face.
+- Fixed: in Rimfolk's own look a faith's card covered what it holds, the floor picker didn't show the chosen, short or locked floor, and a next step's picture was drawn over its title.
+
+## Hired help with the world and goods
+
+*3 December 2026, version 0.410.0*
+
+- Hired help has a third group of tiles, The world and goods: scouts, a guide for a journey, a messenger, an order for goods and a commissioned piece.
+- Scouts look for ruins, an enemy camp, a herd's grounds, a market town or a site the colony knows of, and mark what they find on the world map. Sometimes they come back with nothing.
+- A guide goes with your next caravan out of sight. The caravan travels faster, forages more and is often led around ambushes and demands.
+- A messenger carries your letters, a request's word or a warning to a friendly people, faster and further than the post, with a small risk on the road.
+- Order goods from what the region's towns have in stock, or commission a weapon, apparel, art or furniture in the material and quality you hope for. Its quality is the game's own roll for the craftsman's skill.
+
 ## Hired work and skills
 
 *3 December 2026, version 0.409.0*

@@ -31,6 +31,32 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.411.0</version>
+        <date>3 December 2026</date>
+        <title>Windows with the game's own pictures, part one</title>
+        <points>
+          <li>The region window, the People pages, the planning and building windows and the cards were reviewed for looks: where a line names a thing, a people, a town or a person, the game's own picture or the person's face now stands beside it, and pages that were already clear were kept as they were.</li>
+          <li>What came of a world event, an event card's costs and risks, and the materials a room or a build still needs show as chips with each thing's own picture and amount (have and need).</li>
+          <li>Numbers that are compared or tracked are drawn: trust, strain and a wish's patience as bars, a story's stages and how far a name carries as marks, a room's impressiveness, beauty, space and cleanliness as meters, a rearranged room as a now and after table.</li>
+          <li>Here and away shows each caravan as one card with its people as a row of faces and the town it heads for; letters read again show the one they are with and each writer by their face.</li>
+          <li>Fixed: in Rimfolk's own look a faith's card covered what it holds, the floor picker didn't show the chosen, short or locked floor, and a next step's picture was drawn over its title.</li>
+        </points>
+      </li>
+
+      <li>
+        <version>0.410.0</version>
+        <date>3 December 2026</date>
+        <title>Hired help with the world and goods</title>
+        <points>
+          <li>Hired help has a third group of tiles, The world and goods: scouts, a guide for a journey, a messenger, an order for goods and a commissioned piece.</li>
+          <li>Scouts look for ruins, an enemy camp, a herd's grounds, a market town or a site the colony knows of, and mark what they find on the world map. Sometimes they come back with nothing.</li>
+          <li>A guide goes with your next caravan out of sight. The caravan travels faster, forages more and is often led around ambushes and demands.</li>
+          <li>A messenger carries your letters, a request's word or a warning to a friendly people, faster and further than the post, with a small risk on the road.</li>
+          <li>Order goods from what the region's towns have in stock, or commission a weapon, apparel, art or furniture in the material and quality you hope for. Its quality is the game's own roll for the craftsman's skill.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.409.0</version>
         <date>3 December 2026</date>
         <title>Hired work and skills</title>

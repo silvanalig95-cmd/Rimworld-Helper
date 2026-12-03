@@ -1133,6 +1133,43 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+- **Done (3 December 2026, 0.411.0, the player's request): the windows' looks, part one.** The review asked for under
+  "Under way" above, four of its eight groups, each with a verdict per page in `docs/ui-review/` (keep, or improve: what
+  and why), a preview (`docs/ui-review-<group>-preview.png`, drawn with the game's icons through `Tools/preview_icons.py`)
+  and its tests (`UiReview<Group>Tests`). The region window (`UiKitRegion.cs`: world events' changes as chips with the
+  game's picture; Here and away by faces, each caravan one card with its band of faces and the town it heads for, the
+  heading counting the people away once; the web of peoples by their icons; a town's head and a town's named people by
+  their faces; World history's lines by their people's icon; the weather's crop, panel and turbine chips; kept: the
+  region map, the peoples list, a people's page, the Gods' book). The People pages and This week
+  (`UiKitCouncilPeople.cs`: trust from the middle, strain with its bands, a wish's patience, a story's stages, the mood
+  beside a name with its break lines, the moods' sources as chips, a vendetta's people and debt, a nemesis by face or
+  kind, memes by their icons, the faiths' share bar, renown's portraits and reach; fixed: a faith's card covered its
+  contents in Rimfolk's own look). Planning and building (`UiKitPlanning.cs`: building and making ahead with each kind's
+  icon, bars and pills, a room's stages and short materials as have/need chips; the bench, its parts and idle benches;
+  Colony Manager by the game's designators; the room planner's costs as chips and the room's stats as meters; the floor
+  picker's chips; the ground plan's reasons as pills; rearranging as a now/after table; reserved slots as cells; fixed: a
+  step's picture over its title, and the floor picker's chosen, short and locked floors unseen in Rimfolk's own look).
+  The cards (`UiKitCards2.cs`: an event card's costs by the game's pictures or the one person's face, its See also by the
+  picture of what it opens; a card's head chips; letters read again with the correspondent's head and each writer's
+  face; the letter window's people chip, the help by the game's medicine and food, faces in its menus; the item and
+  weapon cards' colonist by face; the Almanac's expansion parts by the game's expansion icons; the portrait About
+  window's pills and distance bars; kept: the card window, the colonist card, the gods' card, which shows nothing new).
+  Still to come: the council's Council and Colony views, the dialogs (both under way), the defense window with the
+  hired help, and the HUD, inspect tabs and settings.
+- **Done (3 December 2026, 0.410.0, the player's request): hired help with the world and goods.** The services' fourth
+  part (`docs/hired-work.md`, "The world and goods"; knobs in `ServiceMath.cs`'s block of that name; `HiredWorldTests`):
+  a third group of tiles. Scouts (1 to 3, out 4, 7 or 12 days within half the ground they cover; a find 55 in 100 for
+  ruins up to 85 for a quest's site, never above 95; a place on the world map named and shown, ruins
+  (`Rimfolk_ScoutedRuins`, 150 to 500 silver of goods, lowered by the lead from 250 to 900 so scouting for ruins isn't a
+  steady profit), a herd's grounds (`Rimfolk_ScoutedHerd`) or a bandit camp made by the game's `SiteMaker` for 30 days;
+  never a quest). A guide with the next caravan (deep hooks: 0.85 of the time a tile, forage 1.3 times, ambushes and
+  demands led around half the time, one that comes at 80 in 100 of its strength). A messenger (up to 4 letters through
+  the post's own carrying, a request's word to peoples within 60 tiles, or a warning to a people at peace: +6
+  goodwill, +9 an ally; held up 1 in 10, lost 3 in 100). An order for goods from the region's towns' own stock (1.4
+  times when rare; their courier brings it and takes the silver). A commissioned piece (weapon, apparel, art or
+  furniture of everything loaded that has a quality, the material named, the quality the game's own roll for a
+  craftsman of 6 to 16; half up front; the markup shared with the neighbours' commissions,
+  `CallerMath.CommissionFactor`). One of each at a time; the five kinds at the end of `HiredWork` (9 to 13).
 - **Done (3 December 2026, 0.409.0, the player's request): hired work and skills.** On the services' frame
   (`docs/hired-work.md`, "Work and skills"): a second group of tiles on the Hired help page, one request window
   (`Dialog_HireHands`); answered by an ally, then peoples whose callings fit (builders artisans, drillers, citizens,
