@@ -1089,6 +1089,16 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+- **Under way (3 December 2026, the player's request): a little more happening, with settings for good and bad
+  events.** The player: "And then maybe another topic, the overall event density of the game. I feel like, of course,
+  it's always hard to grasp from a player's perspective because you don't know when is an event going to pop up or not.
+  But I feel like we can increase the overall event density a little bit, of course, only a little bit at first, just
+  across all storytellers. But yeah, just a small bit, or maybe it could even be kind of a option in the Rimfolk
+  settings where I can have different event density modifiers that I can set. Be it good or bad ones, or, just
+  whatever would happen anyways would happen a little bit sooner or maybe a bit more sooner, depending on how I set it
+  in the settings. Since that ultimately makes a lot of excitement of the game, and I think a little bit more, I would
+  definitely not break it. can also go ahead with this immediately." What there was: "Everyday events" (eventDensity,
+  125% by default, 50% to 200%) and "Threats" (threatDensity, 100%), `Story/StoryPace.cs`, `StoryPaceMath`.
 - **To do when the player asks (3 December 2026): hiring people for services, paid in silver or goods.** The player:
   "So this bounty system, or basically exchanging money or goods for services, could be expanded in many ways, and I
   want to build up and explore that. And I mean, first, for defense, it would be cool if I could, of course, now have a
@@ -1122,6 +1132,10 @@ most sense." So, in this order, three builds at a time:
   And then: "So yeah, start with the priorities I mentioned, but then go ahead with all the rest as well after." So
   every service on the list is to be built: defence first, then work, skills, the world and goods, each on the same
   frame and rules.
+  The player, on the watch: "maybe on the defense watch. Maybe I could, for a season or indefinitely, as long as I pay,
+  or extend the contract. I'm thinking of potentially even having like a permanent watch or guard paid if I can afford
+  it, as I'm not the biggest fan of combat and I can outsource it a bit." So guards on contract may be open-ended:
+  renewed while paid, ended when the pay stops or either side ends it.
 - **Under way (3 December 2026, the player's request): someone comes for an enemy that has stayed on the land a long
   time.** The player: "So on these drones that are now on my map for a long time, are there any mechanics that can
   trigger, I don't know, other factions or characters or whatever to come in and just kill them, you know, because
