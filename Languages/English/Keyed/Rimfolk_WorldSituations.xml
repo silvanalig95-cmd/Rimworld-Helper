@@ -90,7 +90,6 @@
   <CC_WEv_Who>Who</CC_WEv_Who>
   <CC_WEv_Where>Where</CC_WEv_Where>
   <CC_WEv_Happened>What has happened</CC_WEv_Happened>
-  <CC_WEv_Open>Still open</CC_WEv_Open>
   <CC_WEv_MayEnd>How it may end</CC_WEv_MayEnd>
   <CC_WEv_Ended>How it ended</CC_WEv_Ended>
   <CC_WEv_CameOf>What came of it</CC_WEv_CameOf>
@@ -102,10 +101,7 @@
   <CC_WEv_Hurt>Hurt by it: {0}.</CC_WEv_Hurt>
   <CC_WEv_NoPeople>It is not about any one people.</CC_WEv_NoPeople>
   <CC_WEv_NothingYet>Nothing has come of it yet.</CC_WEv_NothingYet>
-  <CC_WEv_DayLine>Day {0}: {1}</CC_WEv_DayLine>
   <CC_WEv_TitleText>{0}: {1}</CC_WEv_TitleText>
-  <CC_WEv_Answered>The colony answered "{0}". {1}</CC_WEv_Answered>
-  <CC_WEv_AnsweredByDefault>Nobody answered in time, so it went as "{0}". {1}</CC_WEv_AnsweredByDefault>
   <CC_WEv_WentWrong>The gamble went wrong.</CC_WEv_WentWrong>
   <CC_WEv_Changed>It changed: {0}.</CC_WEv_Changed>
   <CC_WEv_OldSteps>It began before Rimfolk kept a world event's letters here, so only the colony's answers to it are listed. Its letters so far are under Messages in the game's History tab.</CC_WEv_OldSteps>
@@ -120,7 +116,6 @@
   <CC_WEv_FortuneUp>It has made {0} better off over {1} days.</CC_WEv_FortuneUp>
   <CC_WEv_FortuneDown>It has made {0} worse off over {1} days.</CC_WEv_FortuneDown>
   <CC_WEv_Waiting>A question waits for the colony's answer: "{0}".</CC_WEv_Waiting>
-  <CC_WEv_NothingWaits>Nothing waits on the colony now.</CC_WEv_NothingWaits>
   <CC_WEv_StillToCome>Something an answer set going is still to come.</CC_WEv_StillToCome>
   <CC_WEv_Last_NearEnd>It is drawing to its end.</CC_WEv_Last_NearEnd>
   <CC_WEv_Last_SomeDays>It may last some days more.</CC_WEv_Last_SomeDays>
@@ -147,4 +142,57 @@
   <CC_WEv_ShowBeyondTip>Opens the region map with the card of {0} beside it. {0} is past the map's edge: an arrow there points to it, and a click on the arrow widens the map to show it where the map can reach that far.</CC_WEv_ShowBeyondTip>
   <CC_WEv_OpenLetter>Open the letter</CC_WEv_OpenLetter>
   <CC_WEv_OpenLetterTip>Opens the letter with its question, so the colony can answer it.</CC_WEv_OpenLetterTip>
+  <!-- The page at a glance (UI/Region/WorldEventsView.cs, UI/Region/WorldEventCards.cs). -->
+  <CC_WEv_SumWaiting>{0} waiting on you</CC_WEv_SumWaiting>
+  <CC_WEv_SumNoneWaiting>Nothing waits on you</CC_WEv_SumNoneWaiting>
+  <CC_WEv_SumOver>{0} over</CC_WEv_SumOver>
+  <CC_WEv_SumOverLately>{0} over, {1} lately</CC_WEv_SumOverLately>
+  <CC_WEv_SumRunningTip>Go to the world events running now.</CC_WEv_SumRunningTip>
+  <CC_WEv_SumWaitingTip>Go to the world event whose question waits for the colony's answer.</CC_WEv_SumWaitingTip>
+  <CC_WEv_SumNoneWaitingTip>No question of a world event waits for the colony's answer.</CC_WEv_SumNoneWaitingTip>
+  <CC_WEv_SumOverTip>Go to the world events that are over. Lately means they ended in the last {0} days.</CC_WEv_SumOverTip>
+  <CC_WEv_SubKind>{0}. {1}</CC_WEv_SubKind>
+  <CC_WEv_Group_Strife>Strife and raids</CC_WEv_Group_Strife>
+  <CC_WEv_Group_Hardship>Hardship</CC_WEv_Group_Hardship>
+  <CC_WEv_Group_Trade>Trade and goods</CC_WEv_Group_Trade>
+  <CC_WEv_Group_Roads>Roads and travel</CC_WEv_Group_Roads>
+  <CC_WEv_Group_Affairs>The peoples' affairs</CC_WEv_Group_Affairs>
+  <CC_WEv_Group_Faith>Faith and rites</CC_WEv_Group_Faith>
+  <CC_WEv_Group_Land>The land and the sky</CC_WEv_Group_Land>
+  <CC_WEv_Group_Other>A world event</CC_WEv_Group_Other>
+  <CC_WEv_Status_Waiting>Waiting on you</CC_WEv_Status_Waiting>
+  <CC_WEv_Status_UnderWay>Under way</CC_WEv_Status_UnderWay>
+  <CC_WEv_Status_NearEnd>Drawing to its end</CC_WEv_Status_NearEnd>
+  <CC_WEv_Status_Away>Ends once ours is home</CC_WEv_Status_Away>
+  <CC_WEv_Status_AwayNamed>Ends once {0} is home</CC_WEv_Status_AwayNamed>
+  <CC_WEv_StatusTip_Waiting>A question of this world event waits for the colony's answer. "Open the letter" on its card opens it.</CC_WEv_StatusTip_Waiting>
+  <CC_WEv_StatusTip_UnderWay>It is running, and nothing of it waits on the colony now.</CC_WEv_StatusTip_UnderWay>
+  <CC_WEv_StatusTip_NearEnd>Nothing of it waits on the colony now.</CC_WEv_StatusTip_NearEnd>
+  <CC_WEv_StatusTip_Away>A colonist is away at a far town for it, and it does not end until they are back.</CC_WEv_StatusTip_Away>
+  <CC_WEv_Phase_Began>Began</CC_WEv_Phase_Began>
+  <CC_WEv_Phase_AWhile>A while yet</CC_WEv_Phase_AWhile>
+  <CC_WEv_Phase_SomeDays>Some days more</CC_WEv_Phase_SomeDays>
+  <CC_WEv_Phase_NearEnd>Near its end</CC_WEv_Phase_NearEnd>
+  <CC_WEv_PhaseTip>How far along it is, as the colony reckons it from what it has heard.</CC_WEv_PhaseTip>
+  <CC_WEv_WhileItLasts>While it lasts, likelier or rarer:</CC_WEv_WhileItLasts>
+  <CC_WEv_ReadAll>Read all of it</CC_WEv_ReadAll>
+  <CC_WEv_ReadLess>Show less</CC_WEv_ReadLess>
+  <CC_WEv_Day>Day {0}</CC_WEv_Day>
+  <CC_WEv_ItBegan>It began.</CC_WEv_ItBegan>
+  <CC_WEv_AnswerLead>The colony answered</CC_WEv_AnswerLead>
+  <CC_WEv_AnswerByDefaultLead>Nobody answered in time, so it went as</CC_WEv_AnswerByDefaultLead>
+  <CC_WEv_Earlier>{0} earlier steps</CC_WEv_Earlier>
+  <CC_WEv_EarlierOne>One earlier step</CC_WEv_EarlierOne>
+  <CC_WEv_EarlierTip>Shows the earlier letters and answers too.</CC_WEv_EarlierTip>
+  <CC_WEv_Fewer>Show only the newest</CC_WEv_Fewer>
+  <CC_WEv_GaveTip>{0}: what this answer took from the colony's stores or brought to them.</CC_WEv_GaveTip>
+  <CC_WEv_MovedTip>{0}: what this changed.</CC_WEv_MovedTip>
+  <CC_WEv_MoreChipsTip>More of what it changed: unfold the row to read it all.</CC_WEv_MoreChipsTip>
+  <CC_WEv_Part>The colony's part</CC_WEv_Part>
+  <CC_WEv_SketchTip>Where it lies from the colony on the region map's square: the colony in the middle, north at the top. A place past the map's edge has an arrow at the edge pointing to it.</CC_WEv_SketchTip>
+  <CC_WEv_RanShort>Days {0} to {1}</CC_WEv_RanShort>
+  <CC_WEv_SeasonHead>Ended in {0} {1}</CC_WEv_SeasonHead>
+  <CC_WEv_EndedPart_Helped>The colony helped.</CC_WEv_EndedPart_Helped>
+  <CC_WEv_EndedPart_TookPart>The colony took part.</CC_WEv_EndedPart_TookPart>
+  <CC_WEv_EndedPart_KeptOut>The colony kept out of it.</CC_WEv_EndedPart_KeptOut>
 </LanguageData>

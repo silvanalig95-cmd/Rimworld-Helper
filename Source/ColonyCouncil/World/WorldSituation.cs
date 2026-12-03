@@ -123,6 +123,11 @@ namespace ColonyCouncil
         public bool risk;
         /// <summary>What it changed as it happened (goodwill, a town's fortunes), joined; null for nothing.</summary>
         public string moved;
+        /// <summary>
+        /// The colony's goods and silver an answer moved, one to a line ("-40 silver", "+100 wood"), as the answer's own
+        /// sheet under it in the letter had them (WorldEventsMath.GaveItem); null for none, and in older saves.
+        /// </summary>
+        public string gave;
 
         public bool IsAnswer => answer != null;
 
@@ -137,6 +142,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref byDefault, "byDefault");
             Scribe_Values.Look(ref risk, "risk");
             Scribe_Values.Look(ref moved, "moved");
+            Scribe_Values.Look(ref gave, "gave");
         }
     }
 
@@ -331,6 +337,11 @@ namespace ColonyCouncil
         public string moved;
         /// <summary>The place's name when it ended ({PLACE}), for a place that may since be gone.</summary>
         public string placeName;
+        /// <summary>
+        /// The colony's goods and silver it moved over its days, added up (its answers', and silver it was owed when it
+        /// ended), one to a line ("-40 silver", "+100 wood"); null for none, and in older saves.
+        /// </summary>
+        public string gave;
 
         public bool Followed(string defName) => followUps != null && followUps.Contains(defName);
 
@@ -364,6 +375,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref endText, "endText");
             Scribe_Values.Look(ref moved, "moved");
             Scribe_Values.Look(ref placeName, "placeName");
+            Scribe_Values.Look(ref gave, "gave");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (flags == null) flags = new List<string>();

@@ -336,6 +336,49 @@ and the old address "Events" lead there. "Show" now brings the region map round 
 past the map's edge gets an arrow at the edge with its name, which way and how far, whose click widens the reach where the
 map can go that far (`RegionMapView`).
 
+The same day the player asked for the page to be clearer and better to look at ("review and improve the world events page for
+just visual enhancement, clarity"), after the weather view had been drawn. What had been hard to take in: every card was nine
+small headings with paragraphs under them, the same weight for all; what waited on the colony was one sentence among them; the
+answers and what they changed read as long "Day 26: The colony answered ..." lines; where it was came in three sentences; the
+ended ones were full cards as long as the running ones. Now (`UI/Region/WorldEventCards.cs` draws from the model in
+`World/WorldSituationsPanel.cs`, the rules in `World/WorldEventsMath.cs`; a design preview is `docs/world-events-preview.png` by
+`Tools/world_events_preview.py`):
+
+- **A strip at the top** (component 15's chips, fixed under the header): how many run, how many wait on the colony or that none
+  does, how many are over and how many of those lately (the last fifteen days); each chip goes there, the first waiting card lit.
+- **A running card's head**: the kind's glyph in a badge (seven kinds read from the def's `kind`: strife, hardship, trade, roads,
+  the peoples' affairs, faith, the land and the sky, `WorldEventsMath.GroupOf`; new glyphs `Wev*` in `Tools/make_icons.py`), its
+  own name, its people's chip, and a state chip for where it stands (waiting on you in Soon with the inbox glyph, under way in
+  World, drawing to its end or waiting for the colonist away in Cool); under them what it is and when it began, and how far along
+  it is as steps (component 10: began, a while yet, some days more, near its end; words only, never a time left).
+- **A question waiting** is a band in Soon's wash across the card with the letter's button, the page's one primary button.
+- **Two columns where the card is 660 wide or more**: the story on the left (what it is about, folded to its first paragraph or
+  sentences with "Read all of it"; what it means for the colony; what it makes likelier or rarer as chips with an up or down
+  arrow, in Cool since likelier is not good or bad), the facts on a quieter ground on the right (where, who, the colony's part).
+  Narrower, they stack.
+- **What happened is a line** (a timeline): a dot a step with its day once in a column before the line (began: filled World;
+  a letter: a World ring; a message: a small dot; a question: a ring, in Soon with a halo while it waits; the colony's answer:
+  gold, Dim when nobody answered, Danger when its gamble went wrong). An answer right after its question hangs under it with
+  "The colony answered" and its words as a gold chip, its outcome, and what it changed as chips: up in Warm with the up arrow,
+  down in Sour with the down arrow, the words in ink. The newest six steps show; the rest fold under "N earlier steps". The line
+  runs on dashed into "How it may end" (only endings the colony can know of), as the dashed line of what is not yet.
+- **Where it lies** as a small sketch of the region map's square (84 pixels): its edge, a cross through home, N at the top, home
+  a gold dot in the middle, the place a World dot where the map has it or, past the map, an arrow at the square's edge toward it
+  with a dotted line from home, as the map's own arrow (`WorldEventsMath.SketchPoint`); its words and "Show on the map" beside it.
+  No thumbnail of the region map's picture: it exists only while the map view is drawn, so the sketch is drawn from the place's
+  bearing alone and costs nothing.
+- **The ended ones are rows** (32 high), newest first under a heading for the season they ended in: the colony's part as a glyph
+  (helped, the heart in Gold; took part, a ticked ring in Gold; kept out, a barred ring in Dim), the kind's glyph, the name, the
+  chips of what it changed (as many as fit, then "+N") and its days; a click unfolds how it ended, what came of it and where,
+  each under its small heading, with "Show on the map".
+
+What it changed, as chips: goodwill and prosperity come from the words already kept (`moved`, cut before each signed amount,
+`WorldEventsMath.SplitMoved`); the colony's goods and silver are newly kept, `gave` on each answer's step (the sure goods and
+silver lines of the answer's own sheet under it in the letter, `DilemmaImpact`) and on the ended record (its answers' added up,
+with the silver it was owed and paid at its end; `Tools/save_estimate.py`; older saves have none and load). Every colour is a
+token beside a word or a glyph; the model is built at most once a second, a card laid out again only when the width or a fold
+changes, and drawing translates and measures nothing.
+
 ### Weather: a view of its own (built 3 December 2026)
 
 The player, after the weather page came as the council window's fourth Colony mode: "I think this would fit better as a tab
