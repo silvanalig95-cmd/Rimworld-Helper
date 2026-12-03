@@ -10,25 +10,25 @@
   <!-- ===================== The setting ===================== -->
 
   <CC_Settings_CampCrowd>How many camps</CC_Settings_CampCrowd>
-  <CC_Settings_CampCrowd_Tip>How often camps come and how many may stand on the land at once. There is no set rest after one leaves: two may come close together, or none for a long while. The map's size caps the count: a map under 225 by 225 takes one camp at most, under 250 by 250 two, under 275 by 275 three, larger the level's full count; a map with less than three tenths of its ground open to a camp takes one fewer, with less than an eighth only one. Camps keep 32 cells between their fires, never two peoples at war with each other on the same land, and now and then a band of a people at war with a camp's people comes against it: about one camp in nine at Usual.</CC_Settings_CampCrowd_Tip>
+  <CC_Settings_CampCrowd_Tip>How often camps come. It never limits how many may stand on the land at once: that is the map's room alone, at every level (a map under 225 by 225 takes one camp at most, under 250 by 250 two, under 275 by 275 three, larger four; a map with less than three tenths of its ground open to a camp takes one fewer, with less than an eighth only one). There is no set rest after one leaves, and one may come while another is here: two may come close together, or none for a long while. Camps keep 32 cells between their fires, never two peoples at war with each other on the same land, and now and then a band of a people at war with a camp's people comes against it: about one camp in nine at Usual.</CC_Settings_CampCrowd_Tip>
   <CC_CampCrowd_Rare>Rare</CC_CampCrowd_Rare>
-  <CC_CampCrowd_Rare_Tip>One camp at a time, about one a year (a chance of about 2 in 100 each day); a band comes against about one camp in sixteen.</CC_CampCrowd_Rare_Tip>
+  <CC_CampCrowd_Rare_Tip>About one camp a year (a chance of about 1.7 in 100 each day); a band comes against about one camp in sixteen.</CC_CampCrowd_Rare_Tip>
   <CC_CampCrowd_Usual>Usual</CC_CampCrowd_Usual>
-  <CC_CampCrowd_Usual_Tip>One camp at a time, one or two a year (a chance of about 3 in 100 each day); a band comes against about one camp in nine.</CC_CampCrowd_Usual_Tip>
+  <CC_CampCrowd_Usual_Tip>One or two camps a year (a chance of about 2.5 in 100 each day); a band comes against about one camp in nine.</CC_CampCrowd_Usual_Tip>
   <CC_CampCrowd_Many>Many</CC_CampCrowd_Many>
-  <CC_CampCrowd_Many_Tip>Up to two camps at once on a map of 225 by 225 or more, four or five a year (a chance of about 7.5 in 100 each day); a band comes against about one camp in eight.</CC_CampCrowd_Many_Tip>
+  <CC_CampCrowd_Many_Tip>Four or five camps a year (a chance of about 7.5 in 100 each day); a band comes against about one camp in eight.</CC_CampCrowd_Many_Tip>
   <CC_CampCrowd_Crowded>Crowded</CC_CampCrowd_Crowded>
-  <CC_CampCrowd_Crowded_Tip>Up to four camps at once on a map of 275 by 275 or more (three on 250, two on 225), about fourteen a year (a chance of about 23 in 100 each day); a band comes against about one camp in six.</CC_CampCrowd_Crowded_Tip>
-  <CC_SetNote_CampCrowd_Rare>Camps come seldom, one at a time.</CC_SetNote_CampCrowd_Rare>
-  <CC_SetNote_CampCrowd_Usual>One camp at a time, one or two a year.</CC_SetNote_CampCrowd_Usual>
-  <CC_SetNote_CampCrowd_Many>Up to two camps at once on a big enough map.</CC_SetNote_CampCrowd_Many>
-  <CC_SetNote_CampCrowd_Crowded>Up to four camps at once on a huge map, each on its own site.</CC_SetNote_CampCrowd_Crowded>
+  <CC_CampCrowd_Crowded_Tip>About fourteen camps a year (a chance of about 23 in 100 each day), often several side by side; a band comes against about one camp in six.</CC_CampCrowd_Crowded_Tip>
+  <CC_SetNote_CampCrowd_Rare>Camps come seldom, about one a year.</CC_SetNote_CampCrowd_Rare>
+  <CC_SetNote_CampCrowd_Usual>One or two camps a year.</CC_SetNote_CampCrowd_Usual>
+  <CC_SetNote_CampCrowd_Many>Four or five camps a year.</CC_SetNote_CampCrowd_Many>
+  <CC_SetNote_CampCrowd_Crowded>About fourteen camps a year, often several at once, each on its own site.</CC_SetNote_CampCrowd_Crowded>
 
   <!-- ===================== The World page and the diary ===================== -->
 
-  <CC_CampCrowd_RoomLine>At {LEVEL}, our land takes {CAP} camp(s) at once: room for {LEFT} more.</CC_CampCrowd_RoomLine>
-  <CC_CampCrowd_RoomFull>At {LEVEL}, our land takes {CAP} camp(s) at once, and they are here.</CC_CampCrowd_RoomFull>
-  <CC_CampCrowd_PanelTip>How many camps may stand at once follows the setting "How many camps" and the map: its size (one camp under 225 by 225, two under 250, three under 275, the level's full count above) and how much of its ground is open to a camp. Each camp keeps its own site, 32 cells or more from any other's fire and from an old camp's site, and two peoples at war with each other never camp here together.</CC_CampCrowd_PanelTip>
+  <CC_CampCrowd_RoomLine>Our land has room for {CAP} camp(s) at once: room for {LEFT} more.</CC_CampCrowd_RoomLine>
+  <CC_CampCrowd_RoomFull>Our land has room for {CAP} camp(s) at once, and they are here.</CC_CampCrowd_RoomFull>
+  <CC_CampCrowd_PanelTip>How many camps may stand at once follows the map alone, whatever the setting "How many camps" (which sets only how often they come): its size (one camp under 225 by 225, two under 250, three under 275, four above) and how much of its ground is open to a camp. Each camp keeps its own site, 32 cells or more from any other's fire and from an old camp's site, and two peoples at war with each other never camp here together.</CC_CampCrowd_PanelTip>
 
   <!-- ===================== Old camps' sites ===================== -->
 

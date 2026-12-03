@@ -4,8 +4,8 @@
   <!-- Rimfolk world event: a group that isn't hostile makes camp on the colony's map (Source/ColonyCouncil/Camps).
        The kind of camp (Defs/CampDefs/Council_CampKinds.xml) picks the letter's title and text; the answers here are
        the colony's first word on it. Later letters (tension, terms bent, someone asking to join, more time) and the
-       camp's card on the World page come from the camp itself. One camp at a time, never in the first twenty days,
-       only with room on the map; Settings: World events, camps. -->
+       camp's card on the World page come from the camp itself. As many at once as the map has room for, never in the
+       first twenty days; Settings: World events, camps. -->
 
   <IncidentDef ParentName="Council_EventBase">
     <defName>Council_Evt_Camp</defName>

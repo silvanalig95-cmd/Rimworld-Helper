@@ -196,8 +196,8 @@ namespace ColonyCouncil
             var map = Home;
             var lines = new List<string>
             {
-                "How many camps: " + CampCrowds.Level + "; this map (" + map.Size.x + " by " + map.Size.z + ", " + (CampSite.OpenShare(map) * 100f).ToString("0") + "% open) takes "
-                + CampCrowds.CapAt(map) + " at once; daily chance " + (TravelLand.CampChance(map) * 100f).ToString("0.0") + "%, no rest after one leaves."
+                "How many camps: " + CampCrowds.Level + "; this map (" + map.Size.x + " by " + map.Size.z + ", " + (CampSite.OpenShare(map) * 100f).ToString("0") + "% open) has room for "
+                + CampCrowds.CapAt(map) + " at once at every level; daily chance " + (TravelLand.CampChance(map) * 100f).ToString("0.0") + "%, no rest after one leaves."
             };
             foreach (var c in CampTracker.VisitorsAt(map))
                 lines.Add("  " + c.Label + " of " + c.faction?.Name + ": " + c.phase + " at " + c.FireCell + (c.groundId >= 0 ? ", at " + CampGrounds.ById(c.groundId)?.name : "")

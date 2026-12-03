@@ -12,9 +12,9 @@ namespace ColonyCouncil
     /// clock (CampHome: its own day to try, its own diary), while a camp could come (CampTracker.CanStartOn: room for another, never in
     /// the first twenty days, no really extreme weather, room on the map, a friendly people) and no other question is
     /// waiting, there's a <see cref="DailyChance"/> one makes camp, with no rest after the last one left (since 3 December
-    /// 2026): about one in five weeks, by day, unannounced, sometimes two close together, sometimes none for a long while.
-    /// The setting "How many camps" (CampCrowdMath) sets the chance and how many stand at once: the usual level is this,
-    /// one at a time.
+    /// 2026): about one in forty days, by day, unannounced, sometimes two close together or side by side, sometimes none
+    /// for a long while. The setting "How many camps" (CampCrowdMath) sets the chance, the usual level this; how many may
+    /// stand at once is the map's room alone (CampCrowdMath.Cap).
     /// <para>
     /// The day's one try comes at any hour alike, and which kind of camp comes follows the hour (CampKindDef.arrives:
     /// hunters and fishers at dawn, traders by day, minstrels toward evening, deserters by night, many at any hour). A
@@ -27,8 +27,8 @@ namespace ColonyCouncil
     /// </summary>
     public class CampTimer : GameComponent
     {
-        /// <summary>Each morning a camp could come, at the usual level: about five weeks' wait on average, with no rest after the last (more at a remote home and a colony of good hosts: TravelLand.CampChance; the setting's other levels: CampCrowdMath.DailyChance).</summary>
-        public const float DailyChance = 1f / 35f;
+        /// <summary>Each morning a camp could come, at the usual level: about forty days' wait on average, with no rest after the last and whether or not another is here (more at a remote home and a colony of good hosts: TravelLand.CampChance; the setting's other levels: CampCrowdMath.DailyChance).</summary>
+        public const float DailyChance = 1f / 40f;
 
         /// <summary>How often a passing reason may put the day's try off by an hour before the day counts as shut.</summary>
         public const int Retries = 23;

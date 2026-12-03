@@ -3,9 +3,11 @@ using System;
 namespace ColonyCouncil
 {
     /// <summary>
-    /// How many camps the colony's land takes (the setting "How many camps", the player's request of 8 November 2026: "my
+    /// How many camps come to the colony's land (the setting "How many camps", the player's request of 8 November 2026: "my
     /// current map is quite huge, so i don't mind a fair amount of camps ... maybe i can set a setting slider for different
-    /// levels of amount of camps possible"). Usual is one at a time, one or two a year.
+    /// levels of amount of camps possible"). Usual is one or two a year. Since 3 December 2026 the level sets only how often
+    /// they come, never how many may stand at once (the player: "the different camp frequency settings should impact how many
+    /// camps occur, but never restrict how many camps can be on at the same time"): that is the map's room alone.
     /// </summary>
     public enum CampCrowd
     {
@@ -17,10 +19,10 @@ namespace ColonyCouncil
 
     /// <summary>
     /// The levels' numbers and the rules for camps side by side (Camps/CampCrowds.cs): each level's daily chance (with no
-    /// rest after a camp leaves since 3 December 2026) and how many may stand at once; the map's size and open ground cap that count (a small map never
-    /// takes more than one or two, a huge one the level's full count); how far apart two camps keep; and that two peoples
-    /// at war with each other never camp on the same map, unless one came to attack the other. Pure (no game types), so
-    /// Tools/Tests checks it.
+    /// rest after a camp leaves since 3 December 2026); how many may stand at once, by the map's size and open ground alone
+    /// (a small map never takes more than one or two, a huge one four, at every level); how far apart two camps keep; and
+    /// that two peoples at war with each other never camp on the same map, unless one came to attack the other. Pure (no
+    /// game types), so Tools/Tests checks it.
     /// </summary>
     public static class CampCrowdMath
     {
@@ -56,33 +58,29 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// Each day's chance that a camp comes, while one could (CampTimer), with no rest after the last: as many camps in a
-        /// year as the former rest and chance gave, 1 / (rest × <paramref name="restShare"/> + 1 / (chance ×
-        /// <paramref name="chanceBoost"/>)). About 1.8 in 100 at Rare (about one camp a year of 60 days), 2.9 at Usual (one
-        /// or two), 7.5 at Many (four or five, up to two at once), 23 at Crowded (about fourteen, up to four at once). So two
-        /// camps may come within days of each other, or none for a long while: at Usual the next comes within a week of the
-        /// last leaving about one time in five, and none for 80 days about one time in ten. <paramref name="restShare"/> is
-        /// what shortened the rest (a colony of good hosts, ColonyTraitDef.campGap; a remote home, TravelMath.GapFactor),
-        /// <paramref name="chanceBoost"/> what raised the chance (a remote home, TravelMath.CampChance; the storyteller's
-        /// leaning, StoryDirection): each brings as many more camps a year as it did.
+        /// The days a camp's stay once kept the next one away, at the levels that took one camp at a time (Rare and Usual:
+        /// a stay of about five days, the camps' kinds' own <c>days</c> on average); none at the levels that took more.
+        /// </summary>
+        public static float FormerStayDays(CampCrowd c) => c == CampCrowd.Rare || c == CampCrowd.Usual ? 5f : 0f;
+
+        /// <summary>
+        /// Each day's chance that a camp comes, while one could (CampTimer), with no rest after the last and whether or not
+        /// others are here: as many camps in a year as the former stay, rest and chance gave, 1 / (stay + rest ×
+        /// <paramref name="restShare"/> + 1 / (chance × <paramref name="chanceBoost"/>)). About 1.7 in 100 at Rare (about one
+        /// camp a year of 60 days), 2.5 at Usual (one or two), 7.5 at Many (four or five), 23 at Crowded (about fourteen). So
+        /// two camps may come within days of each other, even stand side by side, or none come for a long while: at Usual
+        /// the next comes within a week about one time in six, a camp finds another still here about one time in eight, and
+        /// none comes for 80 days about one time in eight. <paramref name="restShare"/> is what shortened the rest (a colony
+        /// of good hosts, ColonyTraitDef.campGap; a remote home, TravelMath.GapFactor), <paramref name="chanceBoost"/> what
+        /// raised the chance (a remote home, TravelMath.CampChance; the storyteller's leaning, StoryDirection): each brings
+        /// as many more camps a year as it did.
         /// </summary>
         public static float DailyChance(CampCrowd c, float restShare = 1f, float chanceBoost = 1f)
         {
             float chance = FormerChance(c) * Math.Max(0f, chanceBoost);
             if (chance <= 0f) return 0f;
-            float wait = FormerRestDays(c) * Math.Max(0f, restShare) + 1f / chance;
+            float wait = FormerStayDays(c) + FormerRestDays(c) * Math.Max(0f, restShare) + 1f / chance;
             return wait <= 0f ? 1f : Math.Min(1f, 1f / wait);
-        }
-
-        /// <summary>The most camps visiting at once on a map that has room for them all.</summary>
-        public static int MostAtOnce(CampCrowd c)
-        {
-            switch (c)
-            {
-                case CampCrowd.Many: return 2;
-                case CampCrowd.Crowded: return 4;
-                default: return 1;
-            }
         }
 
         // ---------------- The map's room ----------------
@@ -91,10 +89,10 @@ namespace ColonyCouncil
         public const int SmallCells = 45000;
         /// <summary>Below this (250 by 250 is 62,500) two at most.</summary>
         public const int MediumCells = 57000;
-        /// <summary>Below this (275 by 275 is 75,625) three at most; this or more, the level's full count.</summary>
+        /// <summary>Below this (275 by 275 is 75,625) three at most; this or more, four.</summary>
         public const int LargeCells = 70000;
 
-        /// <summary>The most camps a map of this many cells takes, whatever the level.</summary>
+        /// <summary>The most camps a map of this many cells takes.</summary>
         public static int SizeCap(int cells) => cells < SmallCells ? 1 : cells < MediumCells ? 2 : cells < LargeCells ? 3 : 4;
 
         /// <summary>Below this share of the map open to a camp (ground a fire could stand on, clear of the colony), one camp fewer.</summary>
@@ -103,12 +101,13 @@ namespace ColonyCouncil
         public const float LittleRoom = 0.12f;
 
         /// <summary>
-        /// How many camps may visit this map at once: the level's count, no more than the map's size takes, one fewer on a map
-        /// mostly mountain, marsh, water or colony, one only on a map with little open ground left; never fewer than one.
+        /// How many camps may visit this map at once, at every level of "How many camps": as many as the map's size takes,
+        /// one fewer on a map mostly mountain, marsh, water or colony, one only on a map with little open ground left; never
+        /// fewer than one.
         /// </summary>
-        public static int Cap(CampCrowd level, int cells, float openShare)
+        public static int Cap(int cells, float openShare)
         {
-            int cap = Math.Min(MostAtOnce(level), SizeCap(cells));
+            int cap = SizeCap(cells);
             if (openShare < LittleRoom) cap = 1;
             else if (openShare < SomeRoom) cap--;
             return Math.Max(1, cap);

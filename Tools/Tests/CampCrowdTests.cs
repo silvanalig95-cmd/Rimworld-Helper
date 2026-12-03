@@ -7,8 +7,9 @@ using ColonyCouncil;
 
 /// <summary>
 /// Camps side by side, bands against a camp, old camps' sites (Camps/CampCrowdMath, CampRaidMath, CampGroundMath; the
-/// player's requests of 8 November 2026): the setting's levels (chance, rest, how many at once), the map's size and open
-/// ground capping the count (a small map one or two, the player's 275 by 275 the level's full count), how far apart camps
+/// player's requests of 8 November 2026): the setting's levels (how often, since 3 December 2026 with no rest and never how
+/// many at once), the map's size and open ground alone capping the count (a small map one or two, the player's 275 by 275
+/// four), how far apart camps
 /// keep, peoples at war never side by side, how many camps a band comes against and never on their first day, who may
 /// come against whom, how strong, whether the campers stand, how it ends and the thanks; moving into an old site, its
 /// history, contested spots and two parties for one site. Then the mod's side: the saved shape and the old save's.
@@ -28,37 +29,40 @@ public static class CampCrowdTests
 
         // ---------------- The levels ----------------
 
-        // No rest after a camp (the player, 3 December 2026: "i don't think there should be a "cooldown" for camps"): the
-        // chance is worked out from the former rest and chance, so as many come in a year (stays of about five days).
+        // No rest after a camp (the player, 3 December 2026: "i don't think there should be a "cooldown" for camps"), and
+        // the level sets only how often camps come, never how many stand at once (the same day: "the different camp frequency
+        // settings should impact how many camps occur, but never restrict how many camps can be on at the same time"). The
+        // chance is worked out from the former stay, rest and chance, so as many come in a year as before.
         bool Near(float a, float b, float tol) => Math.Abs(a - b) < tol;
-        C(Near(CampCrowdMath.DailyChance(CampCrowd.Usual), 1f / 35f, 1e-5f) && CampCrowdMath.MostAtOnce(CampCrowd.Usual) == 1,
-            "Usual: about one chance in thirty-five a day with no rest (as many a year as one in twenty after a fortnight's rest), one at a time");
-        C(Near(CampCrowdMath.DailyChance(CampCrowd.Rare), 0.0181f, 0.0005f) && Near(CampCrowdMath.DailyChance(CampCrowd.Many), 0.075f, 0.001f)
-            && Near(CampCrowdMath.DailyChance(CampCrowd.Crowded), 0.231f, 0.001f), "Rare about 1.8 in 100, Many 7.5, Crowded 23");
+        C(Near(CampCrowdMath.DailyChance(CampCrowd.Usual), 1f / 40f, 1e-5f),
+            "Usual: one chance in forty a day, whoever is here (as many a year as one in twenty after a five-day stay and a fortnight's rest)");
+        C(Near(CampCrowdMath.DailyChance(CampCrowd.Rare), 0.0166f, 0.0005f) && Near(CampCrowdMath.DailyChance(CampCrowd.Many), 0.075f, 0.001f)
+            && Near(CampCrowdMath.DailyChance(CampCrowd.Crowded), 0.231f, 0.001f), "Rare about 1.7 in 100, Many 7.5, Crowded 23");
         foreach (var l in levels)
         {
-            float stay = 5f, before = stay + CampCrowdMath.FormerRestDays(l) + 1f / CampCrowdMath.FormerChance(l), now = stay + 1f / CampCrowdMath.DailyChance(l);
-            C(Near(before, now, 0.01f), $"{l}: as many camps in a year as before (a camp every {now:0.0} days of stay and wait)");
+            // Rare and Usual took one at a time, so a camp's stay of about five days kept the next away; Many and Crowded took more.
+            float stay = l == CampCrowd.Rare || l == CampCrowd.Usual ? 5f : 0f;
+            float before = stay + CampCrowdMath.FormerRestDays(l) + 1f / CampCrowdMath.FormerChance(l), now = 1f / CampCrowdMath.DailyChance(l);
+            C(Near(before, now, 0.01f), $"{l}: as many camps in a year as before (one every {now:0.0} days, {60f / now:0.0} a year)");
         }
         // The shorter rest of a colony of good hosts and of a remote home, and a remote home's higher chance, bring as many more as they did.
-        C(Near(5f + 1f / CampCrowdMath.DailyChance(CampCrowd.Usual, 0.67f), 5f + 15f * 0.67f + 20f, 0.01f), "good hosts: as many more as the rest two-thirds as long gave");
-        C(Near(1f / CampCrowdMath.DailyChance(CampCrowd.Usual, 0.7f, 1.6f), 15f * 0.7f + 1f / 0.08f, 0.01f) && Near(CampCrowdMath.DailyChance(CampCrowd.Usual, 0.7f, 1.6f), 1f / 23f, 1e-4f),
-            "the most remote home: about one chance in twenty-three, as its shorter rest and higher chance gave");
+        C(Near(1f / CampCrowdMath.DailyChance(CampCrowd.Usual, 0.67f), 5f + 15f * 0.67f + 20f, 0.01f), "good hosts: as many more as the rest two-thirds as long gave");
+        C(Near(1f / CampCrowdMath.DailyChance(CampCrowd.Usual, 0.7f, 1.6f), 5f + 15f * 0.7f + 1f / 0.08f, 0.01f) && Near(CampCrowdMath.DailyChance(CampCrowd.Usual, 0.7f, 1.6f), 1f / 28f, 1e-4f),
+            "the most remote home: about one chance in twenty-eight, as its shorter rest and higher chance gave");
         C(CampCrowdMath.DailyChance(CampCrowd.Usual, 1f, 0f) == 0f && CampCrowdMath.DailyChance(CampCrowd.Usual, -1f, 1f) <= 1f && CampCrowdMath.DailyChance(CampCrowd.Crowded, 0f, 100f) <= 1f,
             "no chance with no chance, never above certain");
         {
-            // Close together or far apart: at Usual within a week about one time in five, none for 80 days about one in ten.
+            // Close together or far apart: at Usual within a week about one time in six, side by side with one still here
+            // (a stay of five days) about one in eight, none for 80 days about one in eight.
             double p = CampCrowdMath.DailyChance(CampCrowd.Usual);
-            double week = 1 - Math.Pow(1 - p, 7), long80 = Math.Pow(1 - p, 80);
-            C(week > 0.15 && week < 0.25 && long80 > 0.07 && long80 < 0.13, $"variety: the next within a week {week:P0} of the time, none for 80 days {long80:P0}");
+            double week = 1 - Math.Pow(1 - p, 7), beside = 1 - Math.Pow(1 - p, 5), long80 = Math.Pow(1 - p, 80);
+            C(week > 0.13 && week < 0.2 && beside > 0.1 && beside < 0.15 && long80 > 0.1 && long80 < 0.16,
+                $"variety: the next within a week {week:P0} of the time, beside one still here {beside:P0}, none for 80 days {long80:P0}");
         }
         for (int i = 1; i < levels.Length; i++)
         {
             C(CampCrowdMath.DailyChance(levels[i]) > CampCrowdMath.DailyChance(levels[i - 1]), $"{levels[i]} comes more often than {levels[i - 1]}");
-            C(CampCrowdMath.MostAtOnce(levels[i]) >= CampCrowdMath.MostAtOnce(levels[i - 1]), $"{levels[i]} takes at least as many at once as {levels[i - 1]}");
         }
-        C(CampCrowdMath.MostAtOnce(CampCrowd.Rare) == 1 && CampCrowdMath.MostAtOnce(CampCrowd.Many) == 2 && CampCrowdMath.MostAtOnce(CampCrowd.Crowded) == 4,
-            "one, one, two, four at most");
         foreach (var l in levels)
             C(CampCrowdMath.DailyChance(l) > 0f && CampCrowdMath.DailyChance(l) <= 0.35f, $"{l}: a chance short of every day");
 
@@ -67,18 +71,15 @@ public static class CampCrowdTests
         int Cells(int side) => side * side;
         C(CampCrowdMath.SizeCap(Cells(200)) == 1 && CampCrowdMath.SizeCap(Cells(225)) == 2 && CampCrowdMath.SizeCap(Cells(250)) == 3 && CampCrowdMath.SizeCap(Cells(275)) == 4
           && CampCrowdMath.SizeCap(Cells(325)) == 4, "the size caps the count: 200 one, 225 two, 250 three, 275 and up four");
-        foreach (var l in levels)
-        {
-            C(CampCrowdMath.Cap(l, Cells(200), 0.9f) == 1, $"{l}: a small map takes one camp, whatever the level");
-            C(CampCrowdMath.Cap(l, Cells(225), 0.9f) <= 2, $"{l}: a medium map never more than two");
-            C(CampCrowdMath.Cap(l, Cells(275), 0.8f) == CampCrowdMath.MostAtOnce(l), $"{l}: the player's 275 by 275 takes the level's full count ({CampCrowdMath.MostAtOnce(l)})");
-            C(CampCrowdMath.Cap(l, Cells(275), 0.05f) == 1, $"{l}: a map with little open ground takes one");
-            for (int side = 150; side <= 400; side += 25)
-                for (float open = 0f; open <= 1f; open += 0.1f)
-                    C(CampCrowdMath.Cap(l, Cells(side), open) >= 1 && CampCrowdMath.Cap(l, Cells(side), open) <= CampCrowdMath.MostAtOnce(l), $"{l} {side} {open:0.0}: one to the level's count");
-        }
-        C(CampCrowdMath.Cap(CampCrowd.Crowded, Cells(275), 0.2f) == 3, "a mostly mountain, marsh or water map takes one fewer");
-        C(CampCrowdMath.Cap(CampCrowd.Crowded, Cells(250), 0.8f) == 3 && CampCrowdMath.Cap(CampCrowd.Many, Cells(250), 0.8f) == 2, "a large map: three crowded, two many");
+        // The map's room alone: the level never limits how many stand at once.
+        C(CampCrowdMath.Cap(Cells(200), 0.9f) == 1, "a small map takes one camp");
+        C(CampCrowdMath.Cap(Cells(225), 0.9f) == 2 && CampCrowdMath.Cap(Cells(250), 0.8f) == 3, "a medium map two, a large one three");
+        C(CampCrowdMath.Cap(Cells(275), 0.8f) == 4, "the player's 275 by 275 takes four at once, at every level, Rare and Usual too");
+        C(CampCrowdMath.Cap(Cells(275), 0.05f) == 1, "a map with little open ground takes one");
+        C(CampCrowdMath.Cap(Cells(275), 0.2f) == 3, "a mostly mountain, marsh or water map takes one fewer");
+        for (int side = 150; side <= 400; side += 25)
+            for (float open = 0f; open <= 1f; open += 0.1f)
+                C(CampCrowdMath.Cap(Cells(side), open) >= 1 && CampCrowdMath.Cap(Cells(side), open) <= CampCrowdMath.SizeCap(Cells(side)), $"{side} {open:0.0}: one to the size's count");
         C(CampCrowdMath.Full(0, 1) == null && CampCrowdMath.Full(1, 1) == "here" && CampCrowdMath.Full(1, 2) == null && CampCrowdMath.Full(2, 2) == "full"
           && CampCrowdMath.Full(4, 4) == "full" && CampCrowdMath.Full(3, 4) == null && CampCrowdMath.Full(2, 1) == "here", "room for another until the count is reached; one alone reads as before");
 
@@ -244,6 +245,11 @@ public static class CampCrowdTests
         C(tracker.Contains("Scribe_Collections.Look(ref raids, \"campRaids\", LookMode.Deep)") && tracker.Contains("Scribe_Collections.Look(ref grounds, \"grounds\", LookMode.Deep)"), "bands and old sites saved with their home");
         C(tracker.Contains("CampCrowdMath.Full(here, CampCrowds.CapAt(map))") && !tracker.Contains("CampStoryMath.InGap(") && !tracker.Contains("return (\"gap\""),
             "the blocker reads the level's count, and no rest after the last camp");
+        string crowds = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "Camps", "CampCrowds.cs"));
+        C(crowds.Contains("return CampCrowdMath.Cap(map.Size.x * map.Size.z, CampSite.OpenShare(map));"), "how many stand at once reads the map alone, never the level");
+        string keyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_CampCrowds.xml"));
+        C(!keyed.Contains("at a time") && !keyed.Contains("full count") && keyed.Contains("It never limits how many may stand on the land at once"),
+            "the setting's words say it sets how often, not how many at once");
         string travel = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "World", "Region", "TravelLand.cs"));
         C(travel.Contains("CampCrowdMath.DailyChance(CampCrowds.Level, restShare, boost)") && travel.Contains("TravelMath.GapFactor(remote, Rate) * (CharacterTracker.For(home)?.traits?.CampGap ?? 1f)"),
             "the home's chance takes the good hosts' and the remote home's shorter rest as a higher chance");

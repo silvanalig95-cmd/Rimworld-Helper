@@ -473,7 +473,7 @@ namespace ColonyCouncil
                 case null: return null;
                 case "off": return "the camps setting or world events are off";
                 case "here": return "a camp is here already";
-                case "full": return a + " camps are here, as many as the land takes at \"How many camps\": " + CampCrowds.Level;
+                case "full": return a + " camps are here, as many as the map has room for at once";
                 case "nohome": return "there's no home map";
                 case "early": return "never in the first twenty days";
                 case "gap": return "the last camp left on day " + HomeOf(map).lastEndedTick / GenDate.TicksPerDay + ", and the next comes " + a + " days after";

@@ -8,7 +8,7 @@
 
   <!-- Settings -->
   <CC_Settings_Camps>... including groups who make camp on the map</CC_Settings_Camps>
-  <CC_Settings_Camps_Tip>Now and then a group that isn't hostile (hunters, refugees, prospectors, pilgrims, traders, a smith, a hermit, healers, a procession of the faithful, traveling players, surveyors) makes camp on the colony's map for a few days to a season. They build a small camp, hunt and cut wood around it, and can be traded with, given terms, hired, asked to leave or driven off. At most one camp at a time, never in a colony's first weeks. Off: no new camps (one already here stays until its time is up).</CC_Settings_Camps_Tip>
+  <CC_Settings_Camps_Tip>Now and then a group that isn't hostile (hunters, refugees, prospectors, pilgrims, traders, a smith, a hermit, healers, a procession of the faithful, traveling players, surveyors) makes camp on the colony's map for a few days to a season. They build a small camp, hunt and cut wood around it, and can be traded with, given terms, hired, asked to leave or driven off. As many at once as the map has room for (the setting "How many camps" sets how often they come), never in a colony's first weeks. Off: no new camps (one already here stays until its time is up).</CC_Settings_Camps_Tip>
 
   <!-- Where -->
   <CC_Camp_Dir_E>east of the colony</CC_Camp_Dir_E>
@@ -189,7 +189,7 @@
 
   <!-- No camp on the land: why (World page, Camps/CampTracker.cs Blocker). -->
   <CC_Camp_NoneLine>Nobody is camped on our land.</CC_Camp_NoneLine>
-  <CC_Camp_NoneTip>Camps come on their own time: once a day, at any hour (which kind comes follows the hour: hunters and fishers at dawn, traders by day, minstrels toward evening, deserters by night), if one could come (no camp here, no danger on the map, no extreme weather, a friendly people, room on the map, and no question of Rimfolk's waiting for an answer) there is about one chance in thirty-five that one does at the usual level. There is no set rest after a camp leaves: two may come close together, or none for a long while. A question that came in the last hours or a passing danger only puts it off by the hour, for up to a day. The line here keeps a record of the days since: on how many a camp could have come, and what stopped it on the others. "Rimfolk: check myself" in the mod settings tells the same in more detail.</CC_Camp_NoneTip>
+  <CC_Camp_NoneTip>Camps come on their own time: once a day, at any hour (which kind comes follows the hour: hunters and fishers at dawn, traders by day, minstrels toward evening, deserters by night), if one could come (room on the map for another camp, no danger on the map, no extreme weather, a friendly people, and no question of Rimfolk's waiting for an answer) there is about one chance in forty that one does at the usual level. There is no set rest after a camp leaves, and one may come while another is here: two may come close together, or none for a long while. A question that came in the last hours or a passing danger only puts it off by the hour, for up to a day. The line here keeps a record of the days since: on how many a camp could have come, and what stopped it on the others. "Rimfolk: check myself" in the mod settings tells the same in more detail.</CC_Camp_NoneTip>
   <CC_Camp_Why_Open>Nothing stops a camp now: one could come any day (about one day in {1}). {0} such day(s) have passed since the last camp.</CC_Camp_Why_Open>
   <!-- The camps' diary (CampTracker.DiaryLine): what each day brought since it began. -->
   <CC_Camp_Diary_Line>Since day {DAY}, a camp could have come on {OPEN} day(s), and {CAME} camp(s) came.</CC_Camp_Diary_Line>
@@ -211,8 +211,8 @@
   <CC_Camp_Diary_nofriends>no friendly people</CC_Camp_Diary_nofriends>
   <CC_Camp_Diary_noroom>nowhere far enough from the colony</CC_Camp_Diary_noroom>
   <CC_Camp_Why_off>Camps are switched off in the settings.</CC_Camp_Why_off>
-  <CC_Camp_Why_here>One is here.</CC_Camp_Why_here>
-  <CC_Camp_Why_full>{0} camps are here, as many as our land takes at once.</CC_Camp_Why_full>
+  <CC_Camp_Why_here>One is here, and our land has room for one at a time.</CC_Camp_Why_here>
+  <CC_Camp_Why_full>{0} camps are here, as many as our land has room for at once.</CC_Camp_Why_full>
   <CC_Camp_Why_nohome>There is no home to camp by.</CC_Camp_Why_nohome>
   <CC_Camp_Why_early>None comes in the first twenty days; {0} to go.</CC_Camp_Why_early>
   <CC_Camp_Why_gap>The last left not long ago; the next comes {0} days after at the soonest, in {1}.</CC_Camp_Why_gap>

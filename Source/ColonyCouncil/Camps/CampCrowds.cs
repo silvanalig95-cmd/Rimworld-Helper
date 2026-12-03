@@ -11,17 +11,17 @@ namespace ColonyCouncil
     /// </summary>
     public static class CampCrowds
     {
-        /// <summary>The level the player chose (Usual by default: one camp at a time, as camps always came).</summary>
+        /// <summary>The level the player chose (Usual by default: one or two camps a year, as camps always came). It sets how often camps come, never how many may stand at once.</summary>
         public static CampCrowd Level => ColonyCouncilMod.Settings?.campCrowd ?? CampCrowd.Usual;
 
         /// <summary>Each day's chance at this level, before a remote home's or a colony of good hosts' more (TravelLand.CampChance).</summary>
         public static float DailyChance => CampCrowdMath.DailyChance(Level);
 
-        /// <summary>How many camps may visit this map at once: the level's count by the map's size and open ground (worked out once a day).</summary>
+        /// <summary>How many camps may visit this map at once: by the map's size and open ground alone, whatever the level.</summary>
         public static int CapAt(Map map)
         {
             if (map == null) return 1;
-            return CampCrowdMath.Cap(Level, map.Size.x * map.Size.z, CampSite.OpenShare(map));
+            return CampCrowdMath.Cap(map.Size.x * map.Size.z, CampSite.OpenShare(map));
         }
 
         /// <summary>The visiting camps on this map now (coming, settled, leaving: all that still stand on it).</summary>
@@ -66,7 +66,7 @@ namespace ColonyCouncil
             return true;
         }
 
-        /// <summary>A line for the World page: how many camps this land takes at the level, and how many are here.</summary>
+        /// <summary>A line for the World page: how many camps this land has room for at once, and how many are here.</summary>
         public static string RoomLine(Map map)
         {
             int cap = CapAt(map), here = HereAt(map);
