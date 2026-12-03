@@ -1265,6 +1265,17 @@ most sense." So, in this order, three builds at a time:
   The player's picks: turning with Q and E and the mouse wheel too (the wheel turns instead of zooming only while a group
   is held); a click moves what fits and leaves the rest where it stands; what stands on or against a selected piece
   (pots on a table, a lamp on a wall) comes along even if not selected.
+- **Done (3 December 2026, 0.416.1, the player's own request): a click on a picture in "About this picture".** The
+  player, with a screenshot of the window's "The next pictures for them" (two of their own pictures and a pixie's): "these
+  images here i should always also be able to right click delete or right click select as image for pawn". Now a click of
+  either button on a picture in the window opens a menu, the picture lit under the mouse (`Window_PortraitAbout.Clicked`):
+  a next picture **Show this picture for [them]** (`PortraitLibrary.ChooseThis`: the picture itself where a mark variant
+  is named, kept by hand as "Choose another picture" keeps one, so it shows however far it is; on the starting pawns'
+  page theirs if the game starts with them; not past the hard rules or when someone else holds that face now, with a
+  message why) or **Delete this picture for good...** (`PortraitDelete.PictureOption`, the large portrait's own dialog and
+  reasons); the picture shown **Choose another picture** or **Delete this picture for good...**; a version **Delete this
+  variant for good...** (`PortraitDelete.VersionOption`). Each picture's tooltip says so. The guide (`GUIDE.md`) says so.
+  Tests: PortraitAboutTests.
 - **Fixed (3 December 2026, the player's report; 0.416.0): camps slept on the ground before their
   beds were built.** The player, with a screenshot of a camp's tent and bedroll plans unbuilt, its stacks of materials
   lying by them, in the rain: "camps do rather sleep on the floor than finish their beds first before going to sleep".

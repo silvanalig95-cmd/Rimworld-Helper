@@ -149,6 +149,11 @@
   <CC_Portrait_CreatureChooseDone>{NAME} now shows another painted picture ({AT} of {OF}), kept from now on.</CC_Portrait_CreatureChooseDone>
   <CC_Portrait_ChooseDone>{PAWN_nameDef} now has another painted picture ({AT} of {OF}), kept from now on.</CC_Portrait_ChooseDone>
   <CC_Portrait_ChooseTrial>{PAWN_nameDef} now has another painted picture ({AT} of {OF}), theirs if you start with them.</CC_Portrait_ChooseTrial>
+  <CC_Portrait_ChooseThisDone>{PAWN_nameDef} now has the picture you chose, kept from now on.</CC_Portrait_ChooseThisDone>
+  <CC_Portrait_ChooseThisTrial>{PAWN_nameDef} now has the picture you chose, theirs if you start with them.</CC_Portrait_ChooseThisTrial>
+  <CC_Portrait_ChooseThisTaken>Someone else has that face now, so it can't be shown for {PAWN_nameDef}.</CC_Portrait_ChooseThisTaken>
+  <CC_Portrait_ChooseThisUnfit>That picture no longer fits {PAWN_nameDef}.</CC_Portrait_ChooseThisUnfit>
+  <CC_Portrait_ChooseThisGone>That picture is no longer in the library.</CC_Portrait_ChooseThisGone>
   <CC_StartingPortrait_Tip>{PAWN_nameDef}'s painted picture from your portrait library, as the game will show it. If you start with {PAWN_objective}, it stays {PAWN_possessive}.\n\nRight-click: choose another picture.</CC_StartingPortrait_Tip>
 
   <!-- Keeping a picture for training (UI/Faces/PortraitTraining.cs) -->
@@ -377,6 +382,10 @@
   <CC_PortraitAbout_CondWhen_breaking>While they are in a mental break, or near one: their mood under the middle between their minor and extreme break lines.</CC_PortraitAbout_CondWhen_breaking>
   <CC_PortraitAbout_CondWhen_unconscious>While they are downed or can't wake.</CC_PortraitAbout_CondWhen_unconscious>
   <CC_PortraitAbout_DeleteVariant>Delete this variant for good...</CC_PortraitAbout_DeleteVariant>
+  <CC_PortraitAbout_ShowThis>Show this picture for {PAWN_nameDef}</CC_PortraitAbout_ShowThis>
+  <CC_PortraitAbout_NextTip>Click or right-click: show this picture for {PAWN_nameDef} from now on, or delete it for good.</CC_PortraitAbout_NextTip>
+  <CC_PortraitAbout_ShownTip>Click or right-click: choose another picture, or delete this one for good.</CC_PortraitAbout_ShownTip>
+  <CC_PortraitAbout_VersionTip>Click or right-click: delete this variant for good.</CC_PortraitAbout_VersionTip>
   <CC_PortraitAbout_Wanted>Not made yet</CC_PortraitAbout_Wanted>
   <CC_PortraitAbout_WantedLine>Listed in variants-wanted.csv when the game is saved, to be made as {FILE}.</CC_PortraitAbout_WantedLine>
   <CC_PortraitAbout_WantedOnly>Only the pictures of the colony's own people (their expressions, marks and conditions), and the expressions of notables' pictures, are listed in variants-wanted.csv.</CC_PortraitAbout_WantedOnly>

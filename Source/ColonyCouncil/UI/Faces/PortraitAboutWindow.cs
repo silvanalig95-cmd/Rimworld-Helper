@@ -270,7 +270,10 @@ namespace ColonyCouncil
         private float Record(float w, float y)
         {
             float pw = Mathf.Min(220f, w * 0.34f), ph = pw * 1.3f;
-            Thumb(new Rect(0f, y, pw, ph), m.pic);
+            var shown = new Rect(0f, y, pw, ph);
+            Thumb(shown, m.pic);
+            if (Clicked(shown)) ShownMenu();
+            TooltipHandler.TipRegion(shown, "CC_PortraitAbout_ShownTip".Translate().Resolve());
             float x = pw + 14f, lw = w - x;
             float ly = y + UiKit.SectionTitle(x, y, lw, "CC_PortraitAbout_Record".Translate().Resolve());
             var r = m.rec;
@@ -408,11 +411,14 @@ namespace ColonyCouncil
             {
                 float x = k * (tw + 8f);
                 var r = lib.RecordAt(m.next[k]);
-                Thumb(new Rect(x, y, tw, th), lib.FileAt(m.next[k]));
+                var cell = new Rect(x, y, tw, th);
+                Thumb(cell, lib.FileAt(m.next[k]));
                 string name = FileName(PortraitFolder.RecordNamed(r?.name)?.texPath ?? r?.name ?? "");
                 UiKit.LabelFit(new Rect(x, y + th + 2f, tw, 18f), name, UiKit.Ink, GameFont.Tiny);
                 UiKit.LabelFit(new Rect(x, y + th + 18f, tw, 18f), m.nextD[k].ToString("0.00", CultureInfo.InvariantCulture), UiKit.Faint, GameFont.Tiny);
-                TooltipHandler.TipRegion(new Rect(x, y, tw, th + 36f), name);
+                string picture = r?.name;
+                if (picture != null && Clicked(cell)) NextMenu(picture);
+                TooltipHandler.TipRegion(new Rect(x, y, tw, th + 36f), name + "\n\n" + "CC_PortraitAbout_NextTip".Translate(pawn.Named("PAWN")).Resolve());
             }
             return y + th + 38f;
         }
@@ -431,7 +437,18 @@ namespace ColonyCouncil
             foreach (var r in m.rows)
             {
                 float x = r.of != null && r.of != m.rootRec.name ? 24f : 0f;
-                Thumb(new Rect(x, y, tw, th), r.file);
+                var cell = new Rect(x, y, tw, th);
+                Thumb(cell, r.file);
+                if (r.deletable && r.name != null)
+                {
+                    string record = r.name;
+                    if (Clicked(cell))
+                    {
+                        Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption> { PortraitDelete.VersionOption(record) }));
+                        builtAt = -100f;
+                    }
+                    TooltipHandler.TipRegion(cell, "CC_PortraitAbout_VersionTip".Translate().Resolve());
+                }
                 float tx = x + tw + 10f, txw = w - tx - bw - 8f;
                 float ty = y;
                 UiKit.LabelFit(new Rect(tx, ty, txw, 22f), r.title, UiKit.Ink);
@@ -650,6 +667,53 @@ namespace ColonyCouncil
                 options.Add(new FloatMenuOption("CC_PortraitAbout_Add".Translate(word.Named("WORD")).Resolve() + (theirs.Contains(word) ? " (" + "CC_PortraitAbout_TheirLook".Translate(pawn.Named("PAWN")).Resolve() + ")" : ""),
                     () => Take(picture, x => PortraitCorrectMath.Apply(x, new PortraitFix("looks", "add:" + word)))));
             }
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        /// <summary>
+        /// A picture that has a menu (the player, 3 December 2026: "these images here i should always also be able to right
+        /// click delete or right click select as image for pawn"): lit under the mouse as the game lights a row, and a click of
+        /// either button opens it.
+        /// </summary>
+        private static bool Clicked(Rect r)
+        {
+            if (!Mouse.IsOver(r)) return false;
+            Widgets.DrawHighlight(r);
+            var ev = Event.current;
+            if (ev.type != EventType.MouseDown || (ev.button != 0 && ev.button != 1)) return false;
+            ev.Use();
+            return true;
+        }
+
+        /// <summary>One of the next pictures: shown for them from now on (chosen by hand), or deleted for good.</summary>
+        private void NextMenu(string picture)
+        {
+            var options = new List<FloatMenuOption>
+            {
+                new FloatMenuOption("CC_PortraitAbout_ShowThis".Translate(pawn.Named("PAWN")).Resolve(), () =>
+                {
+                    Messages.Message(PortraitLibrary.Source.ChooseThis(pawn, picture), MessageTypeDefOf.SilentInput, false);
+                    builtAt = -100f;
+                }),
+                PortraitDelete.PictureOption(pawn, picture)
+            };
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        /// <summary>The picture shown: another chosen (as on the large portrait), or deleted for good.</summary>
+        private void ShownMenu()
+        {
+            var options = new List<FloatMenuOption>();
+            var lib = PortraitLibrary.Source;
+            string label = "CC_Portrait_ChooseAnother".Translate().Resolve();
+            if (lib.CanChoose(pawn, out bool onlyTheirs))
+                options.Add(new FloatMenuOption(label, () =>
+                {
+                    Messages.Message(lib.ChooseAnother(pawn), MessageTypeDefOf.SilentInput, false);
+                    builtAt = -100f;
+                }));
+            else options.Add(new FloatMenuOption(label + " (" + (onlyTheirs ? "CC_Portrait_ChooseOnlyOne" : "CC_Portrait_ChooseNoneShort").Translate().Resolve() + ")", null));
+            if (m.rootRec != null) options.Add(PortraitDelete.PictureOption(pawn, m.rootRec.name));
             Find.WindowStack.Add(new FloatMenu(options));
         }
 

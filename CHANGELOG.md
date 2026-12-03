@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A click on a picture in About this picture
+
+*3 December 2026, version 0.416.1*
+
+- In "About this picture", click or right-click one of the next pictures for a colonist to show it for them from now on, kept as if you chose it, however far it is from their looks. The same menu deletes it for good.
+- The picture shown and its variants have a menu there too: choose another picture or delete it for good, and delete a variant for good. Each picture lights up under the mouse and its tooltip says what a click does.
+
 ## Winning a slave over, and camps that build their beds first
 
 *3 December 2026, version 0.416.0*

@@ -498,6 +498,31 @@ public static class PortraitAboutTests
                                                                                                                   && PortraitLibraryMath.EyePatchWords(PortraitLibraryMath.Tokens("EyePatch", "eye patch"))
                                                                                                                   && !PortraitLibraryMath.EyePatchWords(PortraitLibraryMath.Tokens("BionicEye", "bionic eye")),
             "the side from a part's words; an eye patch by its name (Alpha Memes' too), a bionic eye not");
+
+        // ---------------- A click on a picture (the player, 3 December 2026: "right click delete or right click select as image for pawn") ----------------
+        string library = Read("UI/Faces/PortraitLibrary.cs");
+        int nextAt = window.IndexOf("private float Next(float w, float y)", StringComparison.Ordinal), versionsAt = window.IndexOf("private float VersionsBlock(", StringComparison.Ordinal),
+            recordAt = window.IndexOf("private float Record(float w, float y)", StringComparison.Ordinal);
+        string nextPart = nextAt > 0 && versionsAt > nextAt ? window.Substring(nextAt, versionsAt - nextAt) : "";
+        string versionsPart = versionsAt > 0 ? window.Substring(versionsAt, Math.Min(4000, window.Length - versionsAt)) : "";
+        string recordPart = recordAt > 0 ? window.Substring(recordAt, Math.Min(1200, window.Length - recordAt)) : "";
+        C(nextPart.Contains("Clicked(cell)) NextMenu(picture)") && versionsPart.Contains("PortraitDelete.VersionOption(record)") && recordPart.Contains("if (Clicked(shown)) ShownMenu();"),
+            "the next pictures, the versions and the picture shown each open a menu on a click");
+        C(window.Contains("ev.button != 0 && ev.button != 1") && window.Contains("Widgets.DrawHighlight(r)") && window.Contains("ev.Use();"),
+            "either button opens it, the picture lit under the mouse, the click taken");
+        C(window.Contains("PortraitLibrary.Source.ChooseThis(pawn, picture)") && window.Contains("PortraitDelete.PictureOption(pawn, picture)")
+          && window.Contains("PortraitDelete.PictureOption(pawn, m.rootRec.name)") && window.Contains("lib.ChooseAnother(pawn)"),
+            "a next picture shown for them or deleted; the one shown changed or deleted");
+        int chooseAt = library.IndexOf("public string ChooseThis(Pawn p, string picture)", StringComparison.Ordinal);
+        string choose = chooseAt > 0 ? library.Substring(chooseAt, Math.Min(2400, library.Length - chooseAt)) : "";
+        C(choose.Contains("at = RootOf(at);") && choose.Contains("float.IsInfinity(d)") && choose.Contains("Taken(r.Character, id)") && choose.Contains("StartingPortraits.TakenByOther(r.Character, id)")
+          && choose.Contains("r.Pinned, true, d)") && choose.Contains("StartingPortraits.Note(id, r.name, r.Character, true, d, r.Pinned)") && choose.Contains("PortraitSources.Forget(id)"),
+            "a picture chosen from the window: the picture itself, kept by hand (shown however far), not past the hard rules or someone else's face; on the starting page theirs if they start");
+        C(delete.Contains("public static FloatMenuOption PictureOption(Pawn shown, string picture)") && delete.Contains("PortraitCorrect.RootOf(picture)?.record.name ?? picture")
+          && delete.Contains("public static FloatMenuOption VersionOption(string record)"),
+            "the delete from the window is the large portrait's own, with its reasons, for the picture itself");
+        foreach (var k in new[] { "CC_Portrait_ChooseThisDone", "CC_Portrait_ChooseThisTrial", "CC_Portrait_ChooseThisTaken", "CC_Portrait_ChooseThisUnfit", "CC_Portrait_ChooseThisGone" })
+            C(keyed.Contains("<" + k + ">") && choose.Contains("\"" + k + "\""), "the words for " + k);
         return n;
     }
 }

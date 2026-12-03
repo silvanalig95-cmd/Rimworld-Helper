@@ -929,6 +929,39 @@ namespace ColonyCouncil
             return "CC_Portrait_ChooseDone".Translate(p.Named("PAWN"), (choices.IndexOf(next) + 1).Named("AT"), choices.Count.Named("OF")).Resolve();
         }
 
+        /// <summary>
+        /// "Show this picture for them" on a picture in the window "About this picture" (the player, 3 December 2026: "these
+        /// images here i should always also be able to right click delete or right click select as image for pawn"): that
+        /// picture (the picture itself where a mark variant is named) kept for them as chosen by hand, as "Choose another
+        /// picture" keeps one, so it shows however far it is; on the starting pawns' page, theirs if the game starts with
+        /// them. Not where it can no longer stand for them by the hard rules or someone else holds that face now. Says what
+        /// happened.
+        /// </summary>
+        public string ChooseThis(Pawn p, string picture)
+        {
+            if (p == null || !On || !PortraitReader.LookOf(p, out var look) || picture.NullOrEmpty() || !byName.TryGetValue(picture, out int at))
+                return "CC_Portrait_ChooseThisGone".Translate().Resolve();
+            at = RootOf(at);
+            var r = records[at];
+            int id = p.thingIDNumber;
+            float d = PortraitLibraryMath.Distance(look, r);
+            ReadOwners(PortraitKeeper.Instance);
+            bool trial = Current.ProgramState != ProgramState.Playing;
+            if (float.IsInfinity(d)) return "CC_Portrait_ChooseThisUnfit".Translate(p.Named("PAWN")).Resolve();
+            if (Taken(r.Character, id) || trial && StartingPortraits.TakenByOther(r.Character, id)) return "CC_Portrait_ChooseThisTaken".Translate(p.Named("PAWN")).Resolve();
+            if (trial) StartingPortraits.Note(id, r.name, r.Character, true, d, r.Pinned);
+            else
+            {
+                var keeper = PortraitKeeper.Instance;
+                if (keeper == null) return "CC_Portrait_ChooseThisGone".Translate().Resolve();
+                keeper.Set(id, r.name, r.Character, look.Kind, look.Words, signature, PortraitLibraryMath.StageOf(look.age), r.Pinned, true, d);
+                if (ColonyOwn(p)) keeper.Reserve(keeper.Get(id));
+            }
+            Forget(id);
+            PortraitSources.Forget(id);
+            return (trial ? "CC_Portrait_ChooseThisTrial" : "CC_Portrait_ChooseThisDone").Translate(p.Named("PAWN")).Resolve();
+        }
+
         // ---------------- The log ----------------
 
         /// <summary>For the log: their looks, what they keep, their pins, and the nearest few pictures with their scores.</summary>

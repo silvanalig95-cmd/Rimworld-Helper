@@ -90,6 +90,26 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// "Delete this picture for good..." for a picture in the window "About this picture" (the one shown or one of the next
+        /// for them): the picture itself where a mark variant is named; greyed out with the reason as on the large portrait.
+        /// </summary>
+        public static FloatMenuOption PictureOption(Pawn shown, string picture)
+        {
+            string label = "CC_Portrait_Delete".Translate().Resolve();
+            string name = PortraitCorrect.RootOf(picture)?.record.name ?? picture;
+            string why = WhyNot(!name.NullOrEmpty() && PortraitFolder.PersonNamed(name) != null, "CC_Portrait_DeleteFromMod");
+            return why == null ? new FloatMenuOption(label, () => ConfirmPicture(shown, name)) : new FloatMenuOption(label + " (" + why + ")", null);
+        }
+
+        /// <summary>"Delete this variant for good..." for a version in the window "About this picture", greyed out with the reason.</summary>
+        public static FloatMenuOption VersionOption(string record)
+        {
+            string label = "CC_PortraitAbout_DeleteVariant".Translate().Resolve();
+            string why = WhyNot(!record.NullOrEmpty() && PortraitFolder.RecordNamed(record) != null, "CC_Portrait_DeleteFromMod");
+            return why == null ? new FloatMenuOption(label, () => ConfirmVersion(record)) : new FloatMenuOption(label + " (" + why + ")", null);
+        }
+
+        /// <summary>
         /// The variants of their picture shown on the large portrait now, each with its name in words and its record (the
         /// player, 25 November 2026: "when a variant is loaded, I should also be able through the game to right click this
         /// variant and dismiss this variant forever. So it's essentially deleted and requested anew later"): the painted

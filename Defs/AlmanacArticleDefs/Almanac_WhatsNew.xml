@@ -31,6 +31,16 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.416.1</version>
+        <date>3 December 2026</date>
+        <title>A click on a picture in About this picture</title>
+        <points>
+          <li>In "About this picture", click or right-click one of the next pictures for a colonist to show it for them from now on, kept as if you chose it, however far it is from their looks. The same menu deletes it for good.</li>
+          <li>The picture shown and its variants have a menu there too: choose another picture or delete it for good, and delete a variant for good. Each picture lights up under the mouse and its tooltip says what a click does.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.416.0</version>
         <date>3 December 2026</date>
         <title>Winning a slave over, and camps that build their beds first</title>
