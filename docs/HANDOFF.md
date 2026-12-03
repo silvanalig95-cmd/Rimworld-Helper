@@ -1099,6 +1099,14 @@ most sense." So, in this order, three builds at a time:
   in the settings. Since that ultimately makes a lot of excitement of the game, and I think a little bit more, I would
   definitely not break it. can also go ahead with this immediately." What there was: "Everyday events" (eventDensity,
   125% by default, 50% to 200%) and "Threats" (threatDensity, 100%), `Story/StoryPace.cs`, `StoryPaceMath`.
+  The player, next: "I think there's still a bit too many missions popping up that are away from my home base, since
+  the reality is that I just hardly ever do these. It's just not worth the effort to get everything prepared to go off
+  the map ... it's much too risky most of the time. So if these off-map missions could also just be reduced in general
+  and then made room maybe for other events or at least other missions on my map ... And maybe once I have a graph ship
+  [gravship] ... that could become more likely again ... they should just be rare." Added to the same piece: a lower
+  default for "Quests out on the world map" (`awayQuestShare`, was 0.5), a second share with a gravship, and Rimfolk's
+  own caravan missions weighed the same way. Told: threats are the attack categories (ThreatBig, ThreatSmall); natural
+  disasters are everyday events (bad ones under the new sliders); illnesses keep the game's own disease timer.
 - **To do when the player asks (3 December 2026): hiring people for services, paid in silver or goods.** The player:
   "So this bounty system, or basically exchanging money or goods for services, could be expanded in many ways, and I
   want to build up and explore that. And I mean, first, for defense, it would be cool if I could, of course, now have a
