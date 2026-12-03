@@ -1089,6 +1089,25 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+- **To do when the player asks (3 December 2026): hiring people for services, paid in silver or goods.** The player:
+  "So this bounty system, or basically exchanging money or goods for services, could be expanded in many ways, and I
+  want to build up and explore that. And I mean, first, for defense, it would be cool if I could, of course, now have a
+  bounty set out on a specific enemy on my map, maybe, or a dangerous animal, or I could maybe even hire guards, or send
+  out an ad for basically guards that protect my colony and then stay on my map for as long as I have a contract and
+  pay them. And then maybe I feed them and house them, or perhaps they can set up their own camp and get food
+  themselves. That would be cool. Or if I could hire guards for a caravan or an exploration. I mean, this was kind of
+  the defense aspect, but, hiring people to do certain things, NPCs, could be expanded in many different ways. And I
+  really like the idea that I then, can pay in silver or in other goods, depending on what they might want. Where I
+  can, again, create a request or ad of what I need, and people reach out, factions, and give their offer, or and then
+  also apply to perhaps other services that I could use, not only necessarily defense, right?" The bounty being built
+  is shaped as the first service of a general frame (a request, offers from peoples, a contract, the service on the
+  map, payment in silver or goods; `docs/bounties.md`). The proposal list given to the player, waiting for their pick:
+  defence (guards on contract, in their own camp or the colony's beds and fed or feeding themselves; caravan and
+  exploration escorts; a watch for a season of raids), work (a building crew for a plan, harvest hands, haulers to a
+  town), skills (a travelling doctor or surgeon, a master who teaches a skill for some days, a tamer and trainer),
+  the world (scouts who find places, a guide for a journey, a messenger), goods (an order for goods a people brings,
+  a commission of a piece by their craftsman), and the board itself (a request board where offers arrive and
+  contracts are kept, in the region window).
 - **Under way (3 December 2026, the player's request): someone comes for an enemy that has stayed on the land a long
   time.** The player: "So on these drones that are now on my map for a long time, are there any mechanics that can
   trigger, I don't know, other factions or characters or whatever to come in and just kill them, you know, because
