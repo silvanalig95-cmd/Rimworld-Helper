@@ -1069,6 +1069,28 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Under way (3 December 2026, the player's go): every window reviewed for looks.** The player, after the preview of
+  hired work and skills: "that's such an awesome UI!! please review all the current uis you have created for improvements
+  like these. however, you don't only have to change for the sake of changing something, it should be an improvement and
+  where things are already looking good and up to the standard, you can keep as is." And: "in your mockup, for example the
+  wood symbol, is this then taken from the game symbol or do you create your own one? ideally always use existing game
+  images when possible". Answered: in the game the cards draw the game's own icons (`ThingDef.uiIcon`, the designators);
+  the previews had drawn stand-ins, as the game's pictures aren't in the cloud workspace, so `Tools/preview_icons.py`
+  now fetches the same pictures from the RimWorld wiki for the previews (cached in `Tools/.preview-cache`, not
+  committed). The review goes in eight groups (council week and people; council and colony; the region window; planning
+  and building; the defense window with the hired help; the cards; the dialogs; the HUD, inspect tabs and settings), each
+  with a verdict per page first (keep, or improve: what and why) in `docs/ui-review/`, a preview image, and its tests.
+- **To do when the player asks (3 December 2026, from the Studio's chat): pictures by faction, and raiders.** The player:
+  "what I think would also be cool would perhaps some image generation rounds that have images that are a bit more
+  faction specific, better representing of different factions that appear in the game. Here we can also draw on
+  Rimfolk's custom faction library as well and include that. As well, also maybe some raider specific images, you know,
+  that they really look like raiders also and more aggressive. I guess maybe once a pawn becomes part of my colony
+  through any way, then we might have to generate an image that's maybe a little less aggressive." The Studio asks for
+  (A) a catalogue of the factions the game has, one row each (def name, label, age, what its people wear and carry,
+  colours, a prompt's wording); (B) a word a picture can carry for its faction and one for a raider (a column and a
+  record's field); (C) the game giving someone of a faction a picture of that faction first, a hostile raider a raider's
+  picture, the raider's word lifted when they join (the face kept; a calmer picture made in the Studio from the one they
+  hold). "Please propose A to C to me before building."
 - **To do when the player asks (3 December 2026): meals a poor cook made.** The player: "When a meal causes food
   poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
   kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.
