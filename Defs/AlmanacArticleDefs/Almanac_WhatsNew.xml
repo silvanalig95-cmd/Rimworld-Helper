@@ -31,6 +31,16 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.403.0</version>
+        <date>3 December 2026</date>
+        <title>A slave freed into the colony stays</title>
+        <points>
+          <li>The council's answer "Free them into the colony" now makes the slave a free colonist who stays. It used the game's emancipation, which sends a slave who still has a home faction back to it.</li>
+          <li>Their friend goes to tell them they are free, and the answer's card says they stay in the colony.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.402.0</version>
         <date>3 December 2026</date>
         <title>What others are doing, with RimHUD</title>

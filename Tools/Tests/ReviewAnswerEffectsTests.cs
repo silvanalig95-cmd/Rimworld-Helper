@@ -135,6 +135,19 @@ public static class ReviewAnswerEffectsTests
         C(Between(variety, "public class DilemmaEffect_HandOver", "public override void Describe(").Contains("AnswerShifts.CanTake(ctx.b, ctx.map)"),
             "and the answer's sheet doesn't promise one that won't happen");
 
+        // ---- A slave freed into the colony stays (the player, 3 December 2026) ----
+        // The game's emancipation sends a slave who still has a home faction back to it ("The slave will leave the map on
+        // foot and return to their home faction"), so the council's "Free them into the colony" doesn't use it.
+        var freed = Between(variety, "public class DilemmaEffect_Emancipate", "public static void GoHome(Pawn x)");
+        C(freed.Contains("FreeIntoColony(x);") && !freed.Contains("SlaveInteractionModeDefOf.Emancipate") && !freed.Contains("JobDefOf.SlaveEmancipation"),
+            "freed into the colony: made a free colonist, not the game's emancipation that sends them home");
+        C(freed.Contains("x.guest.SetGuestStatus(null);") && freed.Contains("if (x.Faction != Faction.OfPlayer) x.SetFaction(Faction.OfPlayer);"),
+            "the slave's status lifted, the colony's faction kept");
+        string newDefs = File.ReadAllText(Path.Combine(root, "Defs", "DilemmaDefs", "Rimfolk_Dilemmas_New.xml"));
+        var into = Between(newDefs, "<label>Free {X_nameDef} into the colony</label>", "</effects>");
+        C(into.Contains("DilemmaEffect_Visit") && into.Contains("<to>Stranger</to>") && into.Contains("DilemmaEffect_Emancipate"),
+            "their friend goes to tell them, on the map");
+
         return n;
     }
 }

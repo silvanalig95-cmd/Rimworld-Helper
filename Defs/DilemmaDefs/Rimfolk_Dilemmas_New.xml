@@ -442,9 +442,10 @@
     <options>
       <li>
         <label>Free {X_nameDef} into the colony</label>
-        <outcome>{X_nameDef} is to be freed into the colony, one of them now. {A_nameDef} has hardly stopped smiling. Not everyone is glad.</outcome>
+        <outcome>{X_nameDef} is free, and one of the colony now. {A_nameDef} went to tell {X_objective} and has hardly stopped smiling since. Not everyone is glad.</outcome>
         <ways><mercy>3</mercy><openness>2</openness></ways>
         <effects>
+          <li Class="ColonyCouncil.DilemmaEffect_Visit"><label>{A_nameDef} telling {X_nameDef} {X_pronoun} is free</label><to>Stranger</to><hours>7~20</hours><duration>0.5~1</duration></li>
           <li Class="ColonyCouncil.DilemmaEffect_Emancipate" />
           <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>A</target><thought>Council_DlmV_FriendFreed</thought></li>
           <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>Others</target><thought>Council_DlmV_SlaveFreed</thought><precepts>Slavery_Honorable|Slavery_Acceptable</precepts><groupLabel>slavery-minded</groupLabel></li>

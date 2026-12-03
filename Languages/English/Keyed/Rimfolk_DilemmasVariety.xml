@@ -52,9 +52,9 @@
   <CC_DlmV_HomeHostile>{0}'s people, {1}, are at war with the colony.</CC_DlmV_HomeHostile>
   <CC_Impact_FreedHome>{0} is set free and walks home to {1}, no longer one of the colony</CC_Impact_FreedHome>
   <CC_Impact_FreedHomeBrief>{0} goes home</CC_Impact_FreedHomeBrief>
-  <CC_Impact_Freed>{0} is freed into the colony by the game's own emancipation (a warden goes to them)</CC_Impact_Freed>
+  <CC_Impact_Freed>{0} becomes a free colonist and stays in the colony (not sent back to their own people)</CC_Impact_Freed>
   <CC_Impact_FreedBrief>{0} is freed</CC_Impact_FreedBrief>
-  <CC_DlmV_Emancipating>The wardens will free {0} into the colony.</CC_DlmV_Emancipating>
+  <CC_DlmV_Emancipating>{0} is free, and one of the colony now.</CC_DlmV_Emancipating>
 
   <!-- Who an effect is for -->
   <CC_Impact_Who_Faithful>the faithful ({0})</CC_Impact_Who_Faithful>

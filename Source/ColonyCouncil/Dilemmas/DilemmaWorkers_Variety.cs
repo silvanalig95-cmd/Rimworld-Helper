@@ -624,10 +624,12 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// The slave (X) freed: into the colony by the game's own emancipation (a warden goes to them and does it; with no
-    /// warden at work, the friend A does), or with <see cref="home"/>, to go home to their own people, set free when the
-    /// walk the same answer set going begins and on their way off the land with the friend beside them (PlayDepart).
-    /// Going home can't be chosen when they have no people to go to, or theirs are at war with the colony.
+    /// The slave (X) freed: into the colony, a free colonist from now on (the answer's friend goes to tell them, by the
+    /// question's own visit), or with <see cref="home"/>, to go home to their own people, set free when the walk the same
+    /// answer set going begins and on their way off the land with the friend beside them (PlayDepart). Going home can't
+    /// be chosen when they have no people to go to, or theirs are at war with the colony. The game's own emancipation
+    /// isn't used for the first: it sends a slave who still has a home faction back to it (the player, 3 December 2026,
+    /// from the slave tab's tooltip: "The slave will leave the map on foot and return to their home faction").
     /// </summary>
     public class DilemmaEffect_Emancipate : DilemmaEffect
     {
@@ -665,22 +667,23 @@ namespace ColonyCouncil
                     GoHome(x);
                     return;
                 }
-                x.guest.slaveInteractionMode = SlaveInteractionModeDefOf.Emancipate;
-                var map = x.Map;
-                bool warden = map != null && map.mapPawns.FreeColonistsSpawned.Any(p => !p.IsSlave && !p.Downed && p.workSettings != null && p.workSettings.WorkIsActive(WorkTypeDefOf.Warden));
-                var a = ctx.a;
-                // With no warden at work, the one who asked does it, if they are up to it now: never someone drafted (out of
-                // the player's hands), in a mental break or a slave themselves, nor one who can't reach the slave. Otherwise
-                // the slave's emancipation stays set for the game's own wardens, as it would from the slave's tab.
-                if (!warden && a != null && a.Spawned && !a.Downed && !a.Drafted && !a.InMentalState && !a.IsSlave && a.Map == map && JobDefOf.SlaveEmancipation != null
-                    && a.CanReach(x, PathEndMode.Touch, Danger.Some))
-                    a.jobs?.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.SlaveEmancipation, x), JobTag.Misc);
-                Tell.Message(NewsKind.Colony, Importance.Notable, map, "CC_DlmV_Emancipating".Translate(x.LabelShort).Resolve(), x, MessageTypeDefOf.NeutralEvent);
+                // A free colonist of the colony from now on: no longer a slave, still the colony's own, wherever their
+                // people are (the game's emancipation would send them home to a faction they still have).
+                FreeIntoColony(x);
+                Tell.Message(NewsKind.Colony, Importance.Notable, x.Map, "CC_DlmV_Emancipating".Translate(x.LabelShort).Resolve(), x, MessageTypeDefOf.PositiveEvent);
             }
             catch (Exception e)
             {
                 CouncilLog.ErrorOnce("slave freed", e);
             }
+        }
+
+        /// <summary>A slave of the colony made one of its free colonists: the slave's status lifted, the faction kept.</summary>
+        public static void FreeIntoColony(Pawn x)
+        {
+            if (x == null || x.Dead || !x.IsSlaveOfColony || x.guest == null) return;
+            if (x.Faction != Faction.OfPlayer) x.SetFaction(Faction.OfPlayer);
+            x.guest.SetGuestStatus(null);
         }
 
         /// <summary>Set free to go back to their own people: no longer the colony's, and on their way off the land.</summary>

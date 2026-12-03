@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A slave freed into the colony stays
+
+*3 December 2026, version 0.403.0*
+
+- The council's answer "Free them into the colony" now makes the slave a free colonist who stays. It used the game's emancipation, which sends a slave who still has a home faction back to it.
+- Their friend goes to tell them they are free, and the answer's card says they stay in the colony.
+
 ## What others are doing, with RimHUD
 
 *3 December 2026, version 0.402.0*

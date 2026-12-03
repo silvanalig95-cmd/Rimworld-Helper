@@ -1072,9 +1072,13 @@ most sense." So, in this order, three builds at a time:
 - **To do when the player asks (3 December 2026): a slave talked into staying free.** The player: "when having a
   slave, I have a bunch of options how to, handle it. And while there is emancipate that would make it free, I feel
   like there should also be some option where I can convince the slave to become just a free pawn in my colony,
-  right?" Told: the game's own emancipation already makes the slave a free colonist who stays in the colony
-  (`DilemmaEffect_Emancipate` uses it the same way; Rimfolk's council question can also free a slave into the colony
-  or send them home). Offered as an idea, not built: a warden's talks over some days that win the slave over (their
+  right?" The lead first said emancipation keeps the slave as a free colonist; the player's screenshot of the slave
+  tab corrected it: "A warden will free this slave. The slave will leave the map on foot and return to their home
+  faction, The White Ocean Bandits." So the game has no way to keep a slave who still has a home faction as a free
+  colonist, and Rimfolk's council answer "Free them into the colony" (`Council_DlmV_SlaveFreedom`), which used the
+  game's emancipation, sent such a slave home: fixed in 0.403.0 (`DilemmaEffect_Emancipate.FreeIntoColony`: the
+  slave's status lifted, the colony's faction kept; the friend's visit to tell them; the card's words). Offered as an
+  idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
 - **Under way (3 December 2026, the player's request): the weather page in the region window, drawn rather than told.**
