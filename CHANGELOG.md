@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## World events at a glance
+
+*3 December 2026, version 0.405.0*
+
+- The World events page is easier to read at a glance: a strip at the top counts what is running, what waits on you and what ended lately, and each chip takes you there.
+- Each running world event shows its kind, its people and where it stands in a small pill, how far along it is in words, and a waiting question as a band with its letter one click away.
+- What happened is now a line of steps, with the colony's answers in gold under their questions and small chips for what each changed: goodwill, prosperity, and the silver and goods it took or brought.
+- Where an event lies shows as a small square of the region map with an arrow toward places past its edge, and ended world events are short rows by season that unfold on a click.
+
 ## The weather, drawn
 
 *3 December 2026, version 0.404.0*

@@ -1089,9 +1089,20 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
-- **Under way (3 December 2026, the player's request): the world events page, clearer and better to look at.** The
+- **Done (3 December 2026, 0.405.0, the player's request): the world events page, clearer and better to look at.** The
   player, after the weather tab: "If you can also review and improve the world events page for just visual
-  enhancement, clarity, that would be great."
+  enhancement, clarity, that would be great." Built (`UI/Region/WorldEventCards.cs` draws, `World/WorldSituationsPanel.cs`
+  the model, `World/WorldEventsMath.cs` the rules): a strip under the header (running, waiting on you, over and
+  lately, each a jump); a card head with the kind's glyph (seven groups by the def's `kind`), the name, the people's
+  chip, a status pill (waiting on you, under way, drawing to its end, ends once someone is home) and dots for how far
+  along in words; a waiting question as a band with Open the letter; two columns from 660 px (the story folded to its
+  first paragraph, likelier and rarer as neutral chips; where, who and the colony's part on the right); what happened
+  as a timeline (a dot a step, the day once, each answer under its question with up and down chips, the newest six,
+  dashed on into how it may end); where as an 84 px sketch of the region map with the place or an edge arrow; ended
+  events as rows under season headings with the colony's part as a glyph, unfolding on a click. Newly kept: `gave` on
+  `SituationStep` and `SituationRecord` (an answer's sure goods and silver; modelled). Nine glyphs (`Wev*`). Preview
+  `docs/world-events-preview.png` by `Tools/world_events_preview.py` (the player's rafts; the foreman's name, the
+  people's colour and two ended events are sample data). Not tried in the game. Tests: WorldEventsPageTests.
 - **Done (3 December 2026, 0.404.0, the player's request): the weather page in the region window, drawn rather than told.**
   The player, after 0.401.0: "All right, weather menu looks good so far. Now, I think this would fit better as a tab
   under the region menu rather than under the council. And really think how to best visually represent all the

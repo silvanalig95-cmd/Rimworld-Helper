@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.405.0</version>
+        <date>3 December 2026</date>
+        <title>World events at a glance</title>
+        <points>
+          <li>The World events page is easier to read at a glance: a strip at the top counts what is running, what waits on you and what ended lately, and each chip takes you there.</li>
+          <li>Each running world event shows its kind, its people and where it stands in a small pill, how far along it is in words, and a waiting question as a band with its letter one click away.</li>
+          <li>What happened is now a line of steps, with the colony's answers in gold under their questions and small chips for what each changed: goodwill, prosperity, and the silver and goods it took or brought.</li>
+          <li>Where an event lies shows as a small square of the region map with an arrow toward places past its edge, and ended world events are short rows by season that unfold on a click.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.404.0</version>
         <date>3 December 2026</date>
         <title>The weather, drawn</title>
