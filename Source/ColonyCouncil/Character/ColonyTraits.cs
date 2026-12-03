@@ -47,7 +47,10 @@ namespace ColonyCouncil
         /// added to their nature when an answer goes with or against one of the ways (SetbackCouncil's "not my choice").
         /// </summary>
         public WayShift lean;
-        /// <summary>Camps come this much sooner after the last one while the colony is known for it (1: no change).</summary>
+        /// <summary>
+        /// The share of the former rest after a camp while the colony is known for it (1: no change); with no rest since
+        /// 3 December 2026 it raises the daily chance by as much (CampCrowdMath.DailyChance): 0.67 is about a seventh more camps.
+        /// </summary>
         public float campGap = 1f;
         /// <summary>The colony is known for it once the rolling daily amount per colonist reaches this.</summary>
         public float knownAt = 10f;
@@ -180,7 +183,7 @@ namespace ColonyCouncil
             return sum;
         }
 
-        /// <summary>How much sooner camps come after the last one, from what the colony is known for (1: no change).</summary>
+        /// <summary>The share of the former rest after a camp, from what the colony is known for (1: no change; read as a higher chance, TravelLand.CampChance).</summary>
         public float CampGap
         {
             get

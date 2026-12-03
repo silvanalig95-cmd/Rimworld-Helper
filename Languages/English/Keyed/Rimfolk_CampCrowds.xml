@@ -10,15 +10,15 @@
   <!-- ===================== The setting ===================== -->
 
   <CC_Settings_CampCrowd>How many camps</CC_Settings_CampCrowd>
-  <CC_Settings_CampCrowd_Tip>How often camps come, how long the land rests after one leaves, and how many may stand on it at once. The map's size caps the count: a map under 225 by 225 takes one camp at most, under 250 by 250 two, under 275 by 275 three, larger the level's full count; a map with less than three tenths of its ground open to a camp takes one fewer, with less than an eighth only one. Camps keep 32 cells between their fires, never two peoples at war with each other on the same land, and now and then a band of a people at war with a camp's people comes against it: about one camp in nine at Usual.</CC_Settings_CampCrowd_Tip>
+  <CC_Settings_CampCrowd_Tip>How often camps come and how many may stand on the land at once. There is no set rest after one leaves: two may come close together, or none for a long while. The map's size caps the count: a map under 225 by 225 takes one camp at most, under 250 by 250 two, under 275 by 275 three, larger the level's full count; a map with less than three tenths of its ground open to a camp takes one fewer, with less than an eighth only one. Camps keep 32 cells between their fires, never two peoples at war with each other on the same land, and now and then a band of a people at war with a camp's people comes against it: about one camp in nine at Usual.</CC_Settings_CampCrowd_Tip>
   <CC_CampCrowd_Rare>Rare</CC_CampCrowd_Rare>
-  <CC_CampCrowd_Rare_Tip>One camp at a time, about one a year, 22 days' rest after one leaves; a band comes against about one camp in sixteen.</CC_CampCrowd_Rare_Tip>
+  <CC_CampCrowd_Rare_Tip>One camp at a time, about one a year (a chance of about 2 in 100 each day); a band comes against about one camp in sixteen.</CC_CampCrowd_Rare_Tip>
   <CC_CampCrowd_Usual>Usual</CC_CampCrowd_Usual>
-  <CC_CampCrowd_Usual_Tip>One camp at a time, one or two a year, 15 days' rest after one leaves; a band comes against about one camp in nine. How camps always came.</CC_CampCrowd_Usual_Tip>
+  <CC_CampCrowd_Usual_Tip>One camp at a time, one or two a year (a chance of about 3 in 100 each day); a band comes against about one camp in nine.</CC_CampCrowd_Usual_Tip>
   <CC_CampCrowd_Many>Many</CC_CampCrowd_Many>
-  <CC_CampCrowd_Many_Tip>Up to two camps at once on a map of 225 by 225 or more, four or five a year, 5 days' rest after one leaves; a band comes against about one camp in eight.</CC_CampCrowd_Many_Tip>
+  <CC_CampCrowd_Many_Tip>Up to two camps at once on a map of 225 by 225 or more, four or five a year (a chance of about 7.5 in 100 each day); a band comes against about one camp in eight.</CC_CampCrowd_Many_Tip>
   <CC_CampCrowd_Crowded>Crowded</CC_CampCrowd_Crowded>
-  <CC_CampCrowd_Crowded_Tip>Up to four camps at once on a map of 275 by 275 or more (three on 250, two on 225), about fourteen a year, a day's rest after one leaves; a band comes against about one camp in six.</CC_CampCrowd_Crowded_Tip>
+  <CC_CampCrowd_Crowded_Tip>Up to four camps at once on a map of 275 by 275 or more (three on 250, two on 225), about fourteen a year (a chance of about 23 in 100 each day); a band comes against about one camp in six.</CC_CampCrowd_Crowded_Tip>
   <CC_SetNote_CampCrowd_Rare>Camps come seldom, one at a time.</CC_SetNote_CampCrowd_Rare>
   <CC_SetNote_CampCrowd_Usual>One camp at a time, one or two a year.</CC_SetNote_CampCrowd_Usual>
   <CC_SetNote_CampCrowd_Many>Up to two camps at once on a big enough map.</CC_SetNote_CampCrowd_Many>

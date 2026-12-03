@@ -51,10 +51,20 @@ namespace ColonyCouncil
         /// <summary>A home's remoteness as the rates read it (0 with the rates off, or for a map that isn't a home).</summary>
         public static float Remote(Map home) => On && home != null ? RegionTowns.Remoteness(home) : 0f;
 
-        /// <summary>A camp's daily chance at this home, from the setting's level ("How many camps", CampCrowds).</summary>
-        public static float CampChance(Map home) => TravelMath.CampChance(CampCrowds.DailyChance, Remote(home), Rate) * StoryDirection.Factor(StoryWaysMath.Camps);
+        /// <summary>
+        /// A camp's daily chance at this home, from the setting's level ("How many camps", CampCrowds), with no rest after the
+        /// last (CampCrowdMath.DailyChance): a remote home's and the storyteller's more as a higher chance, and the shorter
+        /// rest a remote home and a colony of good hosts (ColonyTraitDef.campGap) once had as a higher chance too.
+        /// </summary>
+        public static float CampChance(Map home)
+        {
+            float remote = Remote(home);
+            float restShare = TravelMath.GapFactor(remote, Rate) * (CharacterTracker.For(home)?.traits?.CampGap ?? 1f);
+            float boost = TravelMath.CampChance(1f, remote, Rate) * StoryDirection.Factor(StoryWaysMath.Camps);
+            return CampCrowdMath.DailyChance(CampCrowds.Level, restShare, boost);
+        }
 
-        /// <summary>The rest after a camp at this home, as a share of its usual length.</summary>
+        /// <summary>The rest after a camp this home once had, as a share of its usual length (now a higher chance: CampChance).</summary>
         public static float GapFactor(Map home) => TravelMath.GapFactor(Remote(home), Rate);
 
         /// <summary>One of Rimfolk's visitor events' weight at this home.</summary>

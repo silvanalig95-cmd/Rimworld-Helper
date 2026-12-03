@@ -497,13 +497,13 @@ namespace ColonyCouncil
         /// <summary>
         /// The first thing that keeps a camp from coming, as a short code with up to two details (null when nothing
         /// does): off, here (the land takes one and one is here), full (it takes more and they are all here), nohome,
-        /// early, gap (days between), threat, weather (the temperature), hazard (its name), era, nofriends, noroom.
+        /// early, threat, weather (the temperature), hazard (its name), era, nofriends, noroom ("gap", the days between
+        /// camps, is no longer given: there is no rest after a camp now).
         /// </summary>
         public (string code, string a, string b) Blocker(Map map)
         {
             if (!Enabled) return ("off", null, null);
-            // Each home has its own camps (as many at once as the setting and the map's room take: CampCrowds.cs), and its
-            // own gap since the last left.
+            // Each home has its own camps (as many at once as the setting and the map's room take: CampCrowds.cs).
             var home = HomeOf(map);
             int here = home.camps.Count(c => c != null);
             string full = CampCrowdMath.Full(here, CampCrowds.CapAt(map));
@@ -511,13 +511,9 @@ namespace ColonyCouncil
             if (full == "full") return ("full", here.ToString(), null);
             if (map == null || !map.IsPlayerHome) return ("nohome", null, null);
             if (GenDate.DaysPassed < 20) return ("early", (20 - GenDate.DaysPassed).ToString(), null);
-            // A colony known for its hospitality hears from the road sooner (ColonyTraitDef.campGap); the setting's level
-            // sets the rest itself (a fortnight at the usual level).
-            float gap = CampCrowdMath.GapDays(CampCrowds.Level) * (CharacterTracker.For(map)?.traits?.CampGap ?? 1f);
-            // And a remote home sooner still: the rest after a camp up to 30% shorter (World/Region/TravelLand.cs).
-            gap *= TravelLand.GapFactor(map);
-            if (CampStoryMath.InGap(Now, home.lastEndedTick, gap))
-                return ("gap", gap.ToString("0"), TextUtil.DaysString(Mathf.RoundToInt(GenDate.TicksPerDay * gap) - (Now - home.lastEndedTick)));
+            // No rest after the last camp left (the player, 3 December 2026: "i don't think there should be a "cooldown" for
+            // camps"): the daily chance alone spaces them (CampCrowdMath.DailyChance), a colony of good hosts and a remote
+            // home raising it (TravelLand.CampChance). "gap" is still read from older diaries.
             if (MapFacts.ThreatOn(map)) return ("threat", null, null);
             float temp = map.mapTemperature.OutdoorTemp;
             // Past the flat floor of the cold, only winter folk come (CampKindDef.winter), as the game's limits allow each of them.

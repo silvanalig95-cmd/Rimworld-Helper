@@ -5,7 +5,7 @@ namespace ColonyCouncil
     /// <summary>
     /// How many camps the colony's land takes (the setting "How many camps", the player's request of 8 November 2026: "my
     /// current map is quite huge, so i don't mind a fair amount of camps ... maybe i can set a setting slider for different
-    /// levels of amount of camps possible"). Usual is how camps always came: one at a time, a fortnight or so apart.
+    /// levels of amount of camps possible"). Usual is one at a time, one or two a year.
     /// </summary>
     public enum CampCrowd
     {
@@ -16,8 +16,8 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// The levels' numbers and the rules for camps side by side (Camps/CampCrowds.cs): each level's daily chance, its rest
-    /// after a camp leaves and how many may stand at once; the map's size and open ground cap that count (a small map never
+    /// The levels' numbers and the rules for camps side by side (Camps/CampCrowds.cs): each level's daily chance (with no
+    /// rest after a camp leaves since 3 December 2026) and how many may stand at once; the map's size and open ground cap that count (a small map never
     /// takes more than one or two, a huge one the level's full count); how far apart two camps keep; and that two peoples
     /// at war with each other never camp on the same map, unless one came to attack the other. Pure (no game types), so
     /// Tools/Tests checks it.
@@ -27,12 +27,24 @@ namespace ColonyCouncil
         // ---------------- The levels ----------------
 
         /// <summary>
-        /// Each day's chance that a camp comes, while one could (CampTimer; a remote home more, TravelLand). With the rests
-        /// below and stays of three to seven days, a home with room for them all sees about one camp a year (60 days) at
-        /// Rare, one and a half at Usual, four or five at Many, about fourteen at Crowded (about one on the land on average,
-        /// up to four at once).
+        /// The rest after a camp left that the levels once had, in days, before the next could come: no longer kept (the
+        /// player, 3 December 2026: "i don't think there should be a "cooldown" for camps, there chance should allow for
+        /// variety, two or more camps in short time or stretches without them"). The daily chance is worked out from it, so
+        /// as many camps come in a year as with it (<see cref="DailyChance"/>).
         /// </summary>
-        public static float DailyChance(CampCrowd c)
+        public static float FormerRestDays(CampCrowd c)
+        {
+            switch (c)
+            {
+                case CampCrowd.Rare: return 22f;
+                case CampCrowd.Many: return 5f;
+                case CampCrowd.Crowded: return 1f;
+                default: return 15f;
+            }
+        }
+
+        /// <summary>The daily chance the levels had after that rest.</summary>
+        public static float FormerChance(CampCrowd c)
         {
             switch (c)
             {
@@ -43,16 +55,23 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>Days of rest after a camp leaves before the next may come (a hospitable or remote home less).</summary>
-        public static float GapDays(CampCrowd c)
+        /// <summary>
+        /// Each day's chance that a camp comes, while one could (CampTimer), with no rest after the last: as many camps in a
+        /// year as the former rest and chance gave, 1 / (rest × <paramref name="restShare"/> + 1 / (chance ×
+        /// <paramref name="chanceBoost"/>)). About 1.8 in 100 at Rare (about one camp a year of 60 days), 2.9 at Usual (one
+        /// or two), 7.5 at Many (four or five, up to two at once), 23 at Crowded (about fourteen, up to four at once). So two
+        /// camps may come within days of each other, or none for a long while: at Usual the next comes within a week of the
+        /// last leaving about one time in five, and none for 80 days about one time in ten. <paramref name="restShare"/> is
+        /// what shortened the rest (a colony of good hosts, ColonyTraitDef.campGap; a remote home, TravelMath.GapFactor),
+        /// <paramref name="chanceBoost"/> what raised the chance (a remote home, TravelMath.CampChance; the storyteller's
+        /// leaning, StoryDirection): each brings as many more camps a year as it did.
+        /// </summary>
+        public static float DailyChance(CampCrowd c, float restShare = 1f, float chanceBoost = 1f)
         {
-            switch (c)
-            {
-                case CampCrowd.Rare: return 22f;
-                case CampCrowd.Many: return 5f;
-                case CampCrowd.Crowded: return 1f;
-                default: return 15f;
-            }
+            float chance = FormerChance(c) * Math.Max(0f, chanceBoost);
+            if (chance <= 0f) return 0f;
+            float wait = FormerRestDays(c) * Math.Max(0f, restShare) + 1f / chance;
+            return wait <= 0f ? 1f : Math.Min(1f, 1f / wait);
         }
 
         /// <summary>The most camps visiting at once on a map that has room for them all.</summary>

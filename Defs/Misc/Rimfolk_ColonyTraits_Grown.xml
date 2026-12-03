@@ -10,7 +10,7 @@
     count read each day (level: the calendar's days kept two years running and more, and its traditions).
     No skill, so no pride mood: what they do is in play. The tag is a name encounters, camps, world events and lines
     ask for ([colony:Hospitable]); lean is how the colony's old hands lean when an answer goes against it ("not my
-    choice"); campGap brings camps sooner after the last one. Camp kinds and world events that are drawnBy a tag come
+    choice"); campGap brings camps more often (a share of the rest after a camp they once had, now a higher daily chance). Camp kinds and world events that are drawnBy a tag come
     twice as often to a colony known for it.
   -->
 
@@ -29,7 +29,7 @@
     <tag>Hospitable</tag>
     <lean><openness>0.3</openness><generosity>0.15</generosity></lean>
     <campGap>0.67</campGap>
-    <earned>Camps have come and gone on the colony's land and left on good terms, guests have been fed and seen safely on their way, and the road has noticed. Travellers have started to call the colony good hosts, and to plan their journeys around it.\n\nCamps will come a little sooner after one another now, and those who have lived here a while will mind a door shut on strangers.</earned>
+    <earned>Camps have come and gone on the colony's land and left on good terms, guests have been fed and seen safely on their way, and the road has noticed. Travellers have started to call the colony good hosts, and to plan their journeys around it.\n\nCamps will come a little more often now, and those who have lived here a while will mind a door shut on strangers.</earned>
     <lost>The road has gone quiet, and travellers no longer speak of the colony as a place to stop.</lost>
   </ColonyCouncil.ColonyTraitDef>
 

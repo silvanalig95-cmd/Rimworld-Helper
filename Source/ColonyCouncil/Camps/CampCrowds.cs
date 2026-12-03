@@ -14,7 +14,7 @@ namespace ColonyCouncil
         /// <summary>The level the player chose (Usual by default: one camp at a time, as camps always came).</summary>
         public static CampCrowd Level => ColonyCouncilMod.Settings?.campCrowd ?? CampCrowd.Usual;
 
-        /// <summary>Each day's chance at this level, before a remote home's more (TravelLand.CampChance).</summary>
+        /// <summary>Each day's chance at this level, before a remote home's or a colony of good hosts' more (TravelLand.CampChance).</summary>
         public static float DailyChance => CampCrowdMath.DailyChance(Level);
 
         /// <summary>How many camps may visit this map at once: the level's count by the map's size and open ground (worked out once a day).</summary>

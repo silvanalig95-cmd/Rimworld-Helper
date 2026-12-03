@@ -118,7 +118,7 @@ public static class TravelTests
         string tracker = File.ReadAllText(Path.Combine(src, "Camps", "CampTracker.cs"));
         string happenings = File.ReadAllText(Path.Combine(src, "Happenings", "Happenings.cs"));
         C(timer.Contains("Rand.Chance(TravelLand.CampChance(map))"), "the camps' daily try reads its home's chance (per home, on the camps' own clock)");
-        C(tracker.Contains("gap *= TravelLand.GapFactor(map)"), "the rest after a camp reads its home's remoteness");
+        C(File.ReadAllText(Path.Combine(src, "World", "Region", "TravelLand.cs")).Contains("TravelMath.GapFactor(remote, Rate)"), "the shorter rest a remote home had counts toward its camps' chance");
         C(tracker.Contains("k.WeightNow(map) * k.HourFit(hourNow) * TravelLand.SeekWeight(k, map, land)"), "the kind is picked by the hour and by what the land has");
         C(happenings.Contains("TravelLand.VisitorFactor(map)") && happenings.Contains("TravelLand.IntervalFactor(map, lastVisitorShare)"),
             "Rimfolk's timer weighs a remote home's visitors and cuts its wait by their share");
