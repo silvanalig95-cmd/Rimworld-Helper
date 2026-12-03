@@ -1119,6 +1119,9 @@ most sense." So, in this order, three builds at a time:
   that I maybe house or provide just supplies or just pay." Prices that cost something real, answers not guaranteed,
   the balance numbers in one place to tune, hired people never under the player's control, and joining the colony
   only rarely, by circumstance, never for pay.
+  And then: "So yeah, start with the priorities I mentioned, but then go ahead with all the rest as well after." So
+  every service on the list is to be built: defence first, then work, skills, the world and goods, each on the same
+  frame and rules.
 - **Under way (3 December 2026, the player's request): someone comes for an enemy that has stayed on the land a long
   time.** The player: "So on these drones that are now on my map for a long time, are there any mechanics that can
   trigger, I don't know, other factions or characters or whatever to come in and just kill them, you know, because
