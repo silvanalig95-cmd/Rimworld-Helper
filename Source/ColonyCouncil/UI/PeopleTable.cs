@@ -70,6 +70,24 @@ namespace ColonyCouncil
             public Color moodColor;
             public bool attention, pinned;
             public string rowTip;
+            /// <summary>Trust as a bar from the middle, and its week's move as a mark beside it (null: it didn't move); leaving says so in words.</summary>
+            public float trust;
+            public string trend;
+            public Color trendColor;
+            public bool trendDown, leaving;
+            /// <summary>Strain as a bar with its bands' starts (with the heart on), its band's word and the feeling on top under it.</summary>
+            public bool hasStrain;
+            public float strain;
+            public Color strainColor;
+            public string strainWord;
+            public float strainWordWidth;
+            /// <summary>Their open wish's patience as the share of its time left (-1: no wish), and whether it was promised.</summary>
+            public float patience = -1f;
+            public Color patienceColor;
+            public bool promised;
+            /// <summary>Their personal story's stages as marks, the one they are at lit (-1: no story).</summary>
+            public int stage = -1, stages;
+            public string stageName;
         }
 
         private static List<Row> rows = new List<Row>();
@@ -214,6 +232,21 @@ namespace ColonyCouncil
                     case Col.Mood:
                         DrawMood(cr, row, ref cell);
                         break;
+                    case Col.Trust:
+                        DrawTrust(cr, row, ref cell);
+                        break;
+                    case Col.Strain:
+                        if (row.hasStrain) DrawStrain(cr, row, ref cell);
+                        else Lines(cr, ref cell);
+                        break;
+                    case Col.Wish:
+                        if (row.patience >= 0f) DrawWish(cr, row, ref cell);
+                        else Lines(cr, ref cell);
+                        break;
+                    case Col.Story:
+                        if (row.stage >= 0) DrawStory(cr, row, ref cell);
+                        else Lines(cr, ref cell);
+                        break;
                     default:
                         Lines(cr, ref cell);
                         break;
@@ -270,6 +303,70 @@ namespace ColonyCouncil
             // The minor break line.
             if (row.minor > 0f) Widgets.DrawBoxSolid(new Rect(bar.x + bar.width * row.minor, bar.y - 2f, 1f, bar.height + 4f), UiKit.WithAlpha(UiKit.Soon, 0.9f));
             UiKit.LabelFit(new Rect(cr.x + 4f, cr.y + 19f, cr.width - 8f, 18f), cell.text, row.moodColor, GameFont.Tiny, TextAnchor.MiddleRight);
+        }
+
+        /// <summary>
+        /// Trust: its word in its colour, and under it a bar from the middle (bitter to the left, devoted to the right) with
+        /// the week's move beside it as an arrow and a number; someone leaving says so in words instead.
+        /// </summary>
+        private static void DrawTrust(Rect cr, Row row, ref Cell cell)
+        {
+            var color = cell.color.a > 0f ? cell.color : UiKit.Ink;
+            UiKit.LabelFit(new Rect(cr.x + 4f, cr.y + 2f, cr.width - 10f, 20f), cell.text, color);
+            if (row.leaving)
+            {
+                UiKit.LabelFit(new Rect(cr.x + 4f, cr.y + 20f, cr.width - 10f, 18f), cell.sub, UiKit.Bad, GameFont.Tiny);
+                return;
+            }
+            float right = cr.xMax - 6f;
+            if (row.trend != null)
+            {
+                float tw = UiKit.KeptWidth(row.trend, GameFont.Tiny) + 2f;
+                UiKit.LabelFit(new Rect(right - tw, cr.y + 22f, tw, 16f), row.trend, row.trendColor, GameFont.Tiny, TextAnchor.MiddleRight);
+                right -= tw + 1f;
+                UiKit.Icon(new Rect(right - 9f, cr.y + 25.5f, 9f, 9f), row.trendDown ? Icons.TrendDown : Icons.TrendUp, row.trendColor);
+                right -= 13f;
+            }
+            CouncilPeopleLooksMath.TrustSpan(row.trust, out float from, out float to);
+            UiKitCouncilPeople.CentredBar(new Rect(cr.x + 4f, cr.y + 27f, Mathf.Max(16f, right - cr.x - 4f), 6f), from, to, color);
+        }
+
+        /// <summary>Strain: a bar to a hundred in its band's colour with ticks where each band begins, like the mood beside it; under it the band and the feeling on top.</summary>
+        private static void DrawStrain(Rect cr, Row row, ref Cell cell)
+        {
+            UiKitCouncilPeople.TickedBar(new Rect(cr.x + 4f, cr.y + 8f, Mathf.Max(10f, cr.width - 8f), 8f), CouncilPeopleLooksMath.StrainFill(row.strain), row.strainColor,
+                StrainTicks, UiKit.WithAlpha(UiKit.Ink, 0.35f));
+            float x = cr.x + 4f, room = cr.width - 8f;
+            float ww = Mathf.Min(row.strainWordWidth, room);
+            UiKit.LabelFit(new Rect(x, cr.y + 19f, ww, 18f), row.strainWord, cell.color, GameFont.Tiny);
+            if (!cell.sub.NullOrEmpty() && room - ww > 24f) UiKit.LabelFit(new Rect(x + ww + 4f, cr.y + 19f, room - ww - 4f, 18f), cell.sub, UiKit.Faint, GameFont.Tiny);
+        }
+
+        /// <summary>The bands' starts as shares of the strain bar, made once.</summary>
+        private static readonly float[] StrainTicks = Array.ConvertAll(CouncilPeopleLooksMath.StrainTicks, t => t / 100f);
+
+        /// <summary>Their open wish: what they want, and under it how much of its patience is left as a bar in the colour of how near it runs out; a promised one carries the promise's mark.</summary>
+        private static void DrawWish(Rect cr, Row row, ref Cell cell)
+        {
+            UiKit.LabelFit(new Rect(cr.x + 4f, cr.y + 2f, cr.width - 10f, 20f), cell.text, cell.color.a > 0f ? cell.color : UiKit.Ink);
+            float x = cr.x + 4f;
+            if (row.promised)
+            {
+                UiKit.Icon(new Rect(x, cr.y + 23.5f, 12f, 12f), Icons.Promise, UiKit.Gold);
+                x += 16f;
+            }
+            UiKit.Bar(new Rect(x, cr.y + 27f, Mathf.Max(10f, cr.xMax - 6f - x), 5f), row.patience, row.patienceColor);
+        }
+
+        /// <summary>Their personal story: its name, and under it a mark for each stage, the ones behind them filled and the one they are at ringed, with that stage's name.</summary>
+        private static void DrawStory(Rect cr, Row row, ref Cell cell)
+        {
+            UiKit.LabelFit(new Rect(cr.x + 4f, cr.y + 2f, cr.width - 10f, 20f), cell.text, cell.color.a > 0f ? cell.color : UiKit.Ink);
+            float room = cr.width - 10f;
+            CouncilPeopleLooksMath.StageMarks(row.stages, room, out float size, out float step);
+            float used = UiKitCouncilPeople.StageMarks(cr.x + 6f, cr.y + 29f, row.stages, row.stage, size, step);
+            float nx = cr.x + 6f + used + 6f;
+            if (cr.xMax - 6f - nx > 20f) UiKit.LabelFit(new Rect(nx, cr.y + 20f, cr.xMax - 6f - nx, 18f), row.stageName, UiKit.Faint, GameFont.Tiny);
         }
 
         /// <summary>A row clicked: the colonist's card in the drawer beside the table (where their whole story is).</summary>
@@ -460,29 +557,44 @@ namespace ColonyCouncil
             float trust = st?.trust ?? 0f;
             float? trend = WeekMemory.Instance?.TrustTrend(p, trust);
             bool leaving = st != null && st.leavingTick > 0;
+            bool moved = trend.HasValue && Mathf.Abs(trend.Value) >= CouncilPeopleLooksMath.TrendShownFrom;
             c[(int)Col.Trust] = new Cell
             {
                 text = ("CC_Trust_" + PawnStanding.LevelFor(trust)).Translate().CapitalizeFirst(),
                 color = UiKit.TrustColor(trust),
-                sub = leaving ? "CC_Trust_Leaving".Translate(TextUtil.DaysString(Mathf.Max(0, st.leavingTick - now))).Resolve()
-                    : trend.HasValue && Mathf.Abs(trend.Value) >= 1f ? "CC_Week_TrustMoved".Translate(trend.Value.ToString("+0;-0")).Resolve() : trust.ToString("0"),
-                subColor = leaving || (trend ?? 0f) <= -5f ? UiKit.Bad : (trend ?? 0f) >= 5f ? UiKit.Good : UiKit.Faint,
-                tip = TrustTip(comp, p, st),
+                sub = leaving ? "CC_Trust_Leaving".Translate(TextUtil.DaysString(Mathf.Max(0, st.leavingTick - now))).Resolve() : null,
+                subColor = UiKit.Bad,
+                // The bar shows where it stands and the mark how it moved; the tooltip says both in numbers.
+                tip = (moved ? "CC_Week_TrustMoved".Translate(trend.Value.ToString("+0;-0")).Resolve().CapitalizeFirst() + "\n\n" : "") + TrustTip(comp, p, st),
                 sort = trust
             };
+            row.trust = trust;
+            row.leaving = leaving;
+            row.trend = moved ? trend.Value.ToString("+0;-0") : null;
+            row.trendDown = moved && trend.Value < 0f;
+            row.trendColor = !moved ? UiKit.Faint : trend.Value <= -5f ? UiKit.Bad : trend.Value >= 5f ? UiKit.Good : UiKit.Quieter(row.trendDown ? UiKit.Bad : UiKit.Good);
 
             // Strain and the feeling on top.
             var h = Heart.ForView(p);
             if (h != null)
+            {
                 c[(int)Col.Strain] = new Cell
                 {
-                    text = HeartView.BandLabel(h.Band).CapitalizeFirst() + " (" + h.strain.ToString("0") + ")",
+                    text = HeartView.BandLabel(h.Band).CapitalizeFirst(),
                     color = HeartView.BandColor(h.Band),
                     sub = HeartView.DominantText(h),
                     subColor = UiKit.Faint,
+                    // Its number is the tooltip's first line ("Strain: worn down (62 of 100)"); the bar shows it.
                     tip = HeartView.StrainTip(p, h) + (h.feelings.Count > 0 ? "\n\n" + HeartView.FeelingsTip(h) : "") + NeedsPart(p, h),
                     sort = h.strain
                 };
+                // Filled in its band's colour from strained on, faintly below it (the Mood tab's strain meter, Heart/HeartMeter.cs).
+                row.hasStrain = true;
+                row.strain = h.strain;
+                row.strainColor = h.Band >= StrainBand.Strained ? HeartView.BandColor(h.Band) : UiKit.WithAlpha(HeartView.StrainedColor, 0.55f);
+                row.strainWord = c[(int)Col.Strain].text;
+                row.strainWordWidth = UiKit.KeptWidth(row.strainWord, GameFont.Tiny) + 2f;
+            }
             else c[(int)Col.Strain] = new Cell { sort = -1f };
 
             // Setbacks and pressures, worst first, with what helps.
@@ -498,12 +610,15 @@ namespace ColonyCouncil
                 {
                     text = wish.Label,
                     color = wish.promised ? UiKit.Gold : UiKit.Ink,
-                    sub = "CC_Week_Left".Translate(UiKit.Duration(left)).Resolve() + (wish.promised ? " · " + "CC_PromisedTag".Translate() : ""),
-                    subColor = UiKit.Urgency(frac),
+                    // The time left is the bar under the wish, and in words in the tooltip.
                     tip = "\"" + wish.quote + "\"" + (wish.reason.NullOrEmpty() ? "" : "\n\n" + "CC_Why".Translate() + ": " + wish.reason)
+                          + "\n\n" + ("CC_Week_Left".Translate(UiKit.Duration(left)).Resolve() + (wish.promised ? " · " + "CC_PromisedTag".Translate() : "")).CapitalizeFirst()
                           + "\n\n" + "CC_Week_ClickPage".Translate(MainTabWindow_Council.TabName("Wishes")).Resolve().Colorize(ColoredText.SubtleGrayColor),
                     sort = left
                 };
+                row.patience = CouncilPeopleLooksMath.PatienceLeft(left, wish.expiresTick - wish.createdTick);
+                row.patienceColor = UiKit.Urgency(frac);
+                row.promised = wish.promised;
             }
             else c[(int)Col.Wish] = new Cell { sort = float.MaxValue };
 
@@ -522,12 +637,13 @@ namespace ColonyCouncil
                 c[(int)Col.Story] = new Cell
                 {
                     text = arc.def.LabelCap,
-                    sub = "CC_Table_Stage".Translate(arc.Stage.label, arc.stage + 1, arc.def.stages.Count).Resolve(),
-                    subColor = UiKit.Faint,
                     color = UiKit.DreamColor,
                     tip = "CC_Arc_Story_Now".Translate(arc.def.LabelCap, arc.Stage.label, arc.stage + 1, arc.def.stages.Count).Resolve() + (waiting.NullOrEmpty() ? "" : "\n\n" + waiting),
                     sort = arc.stage
                 };
+                row.stages = arc.def.stages.Count;
+                row.stage = Mathf.Clamp(arc.stage, 0, Mathf.Max(0, row.stages - 1));
+                row.stageName = arc.Stage.label.CapitalizeFirst();
             }
 
             // Ailments and convalescence.

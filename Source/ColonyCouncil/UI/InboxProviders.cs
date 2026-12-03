@@ -635,6 +635,11 @@ namespace ColonyCouncil
                     color = inBreak || mood < major || band == StrainBand.Breaking ? UiKit.Bad : Color.white,
                     note = "CC_Week_MoodNote".Translate(mood.ToStringPercent()).Resolve(),
                     noteColor = WeekModel.MoodColor(p, mood),
+                    // The mood as a small bar with its break lines beside the note (UI/WeekPanel.cs).
+                    meter = mood,
+                    meterMinor = minor,
+                    meterMajor = major,
+                    meterColor = WeekModel.MoodColor(p, mood),
                     tip = Tip(body, "CC_Week_ClickMood".Translate(p.LabelShort).Resolve()),
                     click = WeekModel.Inspect(p, typeof(ITab_Pawn_Mood)),
                     follow = who,

@@ -99,6 +99,8 @@ namespace ColonyCouncil
                     {
                         row.note = "CC_Week_MoodNote".Translate(mood.ToStringPercent()).Resolve();
                         row.noteColor = WeekModel.MoodColor(pawn, mood);
+                        // And as a small bar with the break lines, as How people are shows it.
+                        WeekModel.MoodMeter(row, pawn, mood);
                     }
                     string summary = PeopleTable.Summary(pawn);
                     var h = Heart.ForView(pawn);
