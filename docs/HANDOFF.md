@@ -1295,6 +1295,19 @@ most sense." So, in this order, three builds at a time:
   taken apart or lost). Almanac: the room plans' page, "Moving things together". Preview: `docs/group-move-preview.png`.
   Only seen in the game: what the placing check's skip leaves out, a reinstall order carried over to the packed thing,
   the wheel not zooming, mods' walls and things hung on them, Tucked Furniture's tuck after a move, the note's look.
+- **To do when the player asks (3 December 2026, the player's report): camps that do real work through the day.** The
+  player: "camps are still just all chilling out and doing nothing most of the time, they feel very hollow and could be
+  taking many actual ingame actions instead". Found: the camp's own work is counted per day for the whole camp
+  (`CampDayMath.PerDay`, rolled each morning in `Camp.RollDay`): a camp of four with no calling gets about one tree, one
+  or two plants gathered, half a crafted piece and about one catch a day, a couple of hours of real work in all; once
+  they are done `Labour` is closed (`labourOpen`) and the weights leave the fire, talk, cards, a pipe, a song, whittling
+  and mending at the fire (`IdleHours` animations at a spot), so most of their waking hours are spent sitting. The
+  rhythm simulation (`NpcRhythmTests`, `Camp`) assumes 12 stints of work a day for six grown-ups, so it shows a busier
+  camp than the game does. Proposed as a list (the player's go needed): a full working day by hours rather than a few
+  pieces, within the land's limits; cooking real meals and crafting at a real bench with the game's own bills, the
+  meals eaten and the things made added to their stock; their animals milked, shorn and trained and a small garden sown
+  and harvested on a long stay; the camp kept by the game's own jobs (the fire and torches refuelled with wood, the ground
+  swept, things repaired) and games at real joy buildings of their own (horseshoes, a chess table, by their age).
 - **Done (3 December 2026, 0.416.1, the player's own request): a click on a picture in "About this picture".** The
   player, with a screenshot of the window's "The next pictures for them" (two of their own pictures and a pixie's): "these
   images here i should always also be able to right click delete or right click select as image for pawn". Now a click of
