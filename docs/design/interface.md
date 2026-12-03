@@ -169,7 +169,7 @@ sections with a count that fold.
 | Council | **This week** (the inbox) | This week; the advisor's top lines; the counts that sat on the section tabs |
 | | **People** (Table, Moods, Bonds, Faiths, Houses) | Roster and Everyone become one list with the person's card in the drawer; Moods, Bonds and Faiths become modes; Dreams and Journals become sections of the person's card and filters of the Chronicle; Houses comes with stage 2d |
 | | **Council** (Offices and decrees, Ambition, Ways, Wishes, Dilemmas) | the Council section's five pages as modes |
-| | **Colony** (Overview, Calendar, Chronicle) | Priorities moves to Planning → Plan, where its cards are acted on and which already shares its "Not this" |
+| | **Colony** (Overview, Calendar, Chronicle, Weather) | Priorities moves to Planning → Plan, where its cards are acted on and which already shares its "Not this"; Weather (3 December 2026) is everything the colony has recorded of the weather, a new way to look at the colony's own record (the rule, step 4) |
 | Region | **Map** (lenses Land, Stance and ties, Fortunes, Threats, Trade, Ours; Map or List) | Map; Neighbours' towns (the List under Stance); Trading posts (Trade); Raiders' camps (Threats); Hamlets (Ours); the camp and fights coming (Threats and This week) |
 | | **Peoples** (Peoples, Faces) | Peoples (since 8 November 2026 a list of peoples beside each one's page: below, "The Peoples view"); stage 2's Diplomacy page; Neighbours' "who's out there" (Faces: notables, known faces, old foes, those who left) |
 | | **Here and away** | Journeys (who of ours is away), Letters under way (messengers on the road), stage 2's Household page (who is here from outside, tasks, schemes) |

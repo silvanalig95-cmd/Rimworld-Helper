@@ -81,6 +81,11 @@ namespace ColonyCouncil
         public float coldest = 999f, hottest = -999f;
         public int coldestDay = -1, hottestDay = -1;
         public int longestWet, longestDry;
+        /// <summary>
+        /// The day the longest rain and the longest dry spell last reached their length (the day index of WeatherDay.day), or
+        /// -1: kept since the weather page (3 December 2026), so a record set before shows its length without the day.
+        /// </summary>
+        public int wetDay = -1, dryDay = -1;
         /// <summary>The first day the record looked at.</summary>
         public int since = -1;
         /// <summary>The wet (or dry) spell going on now is the one holding the record: it's told once, when it passes an earlier one.</summary>
@@ -279,6 +284,7 @@ namespace ColonyCouncil
                     r.wetHeld = true;
                 }
                 r.longestWet = wet;
+                r.wetDay = day;
             }
             if (dry > r.longestDry)
             {
@@ -288,6 +294,7 @@ namespace ColonyCouncil
                     r.dryHeld = true;
                 }
                 r.longestDry = dry;
+                r.dryDay = day;
             }
             return broken;
         }
@@ -490,7 +497,8 @@ namespace ColonyCouncil
             }
         }
 
-        public static string Pack(WeatherRecords r) => string.Join(",", F(r.coldest), F(r.hottest), r.coldestDay, r.hottestDay, r.longestWet, r.longestDry, r.since, r.wetHeld ? 1 : 0, r.dryHeld ? 1 : 0);
+        public static string Pack(WeatherRecords r) =>
+            string.Join(",", F(r.coldest), F(r.hottest), r.coldestDay, r.hottestDay, r.longestWet, r.longestDry, r.since, r.wetHeld ? 1 : 0, r.dryHeld ? 1 : 0, r.wetDay, r.dryDay);
 
         public static WeatherRecords UnpackRecords(string s)
         {
@@ -501,7 +509,8 @@ namespace ColonyCouncil
                 return new WeatherRecords
                 {
                     coldest = PF(p[0]), hottest = PF(p[1]), coldestDay = PI(p[2]), hottestDay = PI(p[3]), longestWet = PI(p[4]), longestDry = PI(p[5]), since = PI(p[6]),
-                    wetHeld = p.Length > 7 && p[7] == "1", dryHeld = p.Length > 8 && p[8] == "1"
+                    wetHeld = p.Length > 7 && p[7] == "1", dryHeld = p.Length > 8 && p[8] == "1",
+                    wetDay = p.Length > 9 ? PI(p[9]) : -1, dryDay = p.Length > 10 ? PI(p[10]) : -1
                 };
             }
             catch (FormatException)

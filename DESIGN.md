@@ -14687,7 +14687,7 @@ one to another keeps the frame):
 
 | Button (def) | Label | Window | Pages |
 |---|---|---|---|
-| `Council_MainButton` | council | `MainTabWindow_Council` | views Week (This week), People (modes Table, Moods, Bonds, Faiths, Renown), Council (Decrees, Ambition, Ways, Wishes, Dilemmas), Colony (Overview, Calendar, Chronicle) |
+| `Council_MainButton` | council | `MainTabWindow_Council` | views Week (This week), People (modes Table, Moods, Bonds, Faiths, Renown), Council (Decrees, Ambition, Ways, Wishes, Dilemmas), Colony (Overview, Calendar, Chronicle, Weather) |
 | `Rimfolk_WorldButton` | region | `MainTabWindow_World` | views Map (lenses Land, Stance, Fortunes, Threats, Trade, Ours; modes Map, List), Peoples (modes Peoples, Faces), HereAndAway, WorldHistory; pages other mods add under History's More |
 | `Council_DefenseButton` | defense | `MainTabWindow_Defenses` | Defenses |
 | `Council_RoomsButton` | planning | `MainTabWindow_Planning` | views Plan (modes Plan, Priorities), Base, Making, Rooms (modes Build, Rooms: List and At a glance) |
@@ -14813,7 +14813,7 @@ four views in one row, the planning window's five pages four views, and the Alma
 - **Views and modes.** A window made of views (`PagesMath.HasViews`) has them as its tabs; a view's pages are its
   modes, at most five, a row of small buttons under the view's title (`UiKit.ModeButtons`). The council window: This
   week; People (Table, Moods, Bonds, Faiths (shown with "Faith in the colony" on), Renown); Council (Offices and
-  decrees, Ambition, Ways, Wishes, Dilemmas); Colony (Overview, Calendar, Chronicle). The planning window: Plan (the
+  decrees, Ambition, Ways, Wishes, Dilemmas); Colony (Overview, Calendar, Chronicle, Weather). The planning window: Plan (the
   plan, Priorities), Base, Making, Rooms (Build as List, Rooms as At a glance). Each window keeps the mode last
   looked at in each view for the session; the council window's page is saved in the settings as before
   (`lastCouncilPage`, an old name read as where it went). The page keys step through the modes view by view. Tab and

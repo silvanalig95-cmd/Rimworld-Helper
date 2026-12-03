@@ -62,7 +62,7 @@ public static class PagesTests
         C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "People"), "Table", "Moods", "Bonds", "Faiths", "Renown"), "People: table, moods, bonds, ideoligions, renown");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "Council"), "Decrees", "Ambition", "Ways", "Wishes", "Dilemmas"),
             "Council: offices and decrees, ambition, ways, wishes, dilemmas");
-        C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "Colony"), "Overview", "Calendar", "Chronicle"), "Colony: overview, calendar, chronicle");
+        C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "Colony"), "Overview", "Calendar", "Chronicle", "Weather"), "Colony: overview, calendar, chronicle, weather");
         C(Same(PagesMath.PagesIn(RimfolkWindow.World), "Map", "Peoples", "HereAndAway", "Events", "Gods", "WorldHistory"),
             "the region window in six views (UI 2, and World events of its own since 3 December 2026): the map first, then peoples, here and away, the world events, the colony's book of the gods, history");
         C(Same(PagesMath.ViewsOf(RimfolkWindow.World), "Map", "Peoples", "HereAndAway", "Events", "Gods", "WorldHistory") && PagesMath.HasViews(RimfolkWindow.World),

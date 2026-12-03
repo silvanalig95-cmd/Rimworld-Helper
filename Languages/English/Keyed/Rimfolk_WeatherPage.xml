@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The weather page (Source/ColonyCouncil/UI/WeatherPage.cs: Colony, Weather): the home's own weather record. -->
+  <CC_Tab_Weather>Weather</CC_Tab_Weather>
+  <CC_WPage_Title>The weather</CC_WPage_Title>
+  <CC_WPage_TitleAt>The weather at {0}</CC_WPage_TitleAt>
+  <CC_WPage_Sub>What the colony has recorded of the weather since it came: today, the last month, the seasons, the records and the disasters.</CC_WPage_Sub>
+  <CC_WPage_NoHome>There is no home to keep a weather record for.</CC_WPage_NoHome>
+  <CC_WPage_NoWeather>This home has no weather of its own, so no weather record is kept here.</CC_WPage_NoWeather>
+  <CC_WPage_NotYet>Nothing is recorded yet. The colony notes the weather once an hour, and the first notes show here.</CC_WPage_NotYet>
+
+  <CC_WPage_Sec_Now>Now</CC_WPage_Sec_Now>
+  <CC_WPage_Sec_Month>The last month</CC_WPage_Sec_Month>
+  <CC_WPage_Sec_Seasons>The seasons</CC_WPage_Sec_Seasons>
+  <CC_WPage_Sec_Records>Records</CC_WPage_Sec_Records>
+  <CC_WPage_Sec_Disasters>Disasters</CC_WPage_Sec_Disasters>
+  <CC_WPage_Sec_Climate>The climate over the years</CC_WPage_Sec_Climate>
+
+  <!-- Now. -->
+  <CC_WPage_NowHeld>{0} for the last {1}.</CC_WPage_NowHeld>
+  <CC_WPage_NowHeldHour>{0} for the last hour.</CC_WPage_NowHeldHour>
+  <CC_WPage_NowHeldDay>{0} for the last day.</CC_WPage_NowHeldDay>
+  <CC_WPage_NowBegun>{0}, which has just begun.</CC_WPage_NowBegun>
+  <CC_WPage_NowTemp>It is {0} outside. The usual for this time of year here is {1}.</CC_WPage_NowTemp>
+  <CC_WPage_NowToday>Today so far: from {0} to {1}.</CC_WPage_NowToday>
+  <CC_WPage_NowWetRun>Rain on each of the last {0} days.</CC_WPage_NowWetRun>
+  <CC_WPage_NowDryRun>Nothing has fallen for {0} days.</CC_WPage_NowDryRun>
+  <CC_WPage_NowSnowRun>Snow on each of the last {0} days.</CC_WPage_NowSnowRun>
+  <CC_WPage_NowSnowLies>Snow lies on most of the open ground.</CC_WPage_NowSnowLies>
+  <CC_WPage_NowSeason>It is {0}, which is usually about {1} here.</CC_WPage_NowSeason>
+  <CC_WPage_NowLand>The land here is {0}, with about {1} mm of rain a year. Its seasons usually run from about {2} to {3}.</CC_WPage_NowLand>
+  <CC_WPage_NowGoing>Going on now: {0}.</CC_WPage_NowGoing>
+  <CC_WPage_On_quake>The earth is shaking.</CC_WPage_On_quake>
+  <CC_WPage_On_tornado>A tornado is crossing the land.</CC_WPage_On_tornado>
+  <CC_WPage_On_flashstorm>A flashstorm is coming down.</CC_WPage_On_flashstorm>
+  <CC_WPage_On_hail>Hail is falling.</CC_WPage_On_hail>
+  <CC_WPage_On_flood>The land is flooded.</CC_WPage_On_flood>
+
+  <!-- The last month. -->
+  <CC_WPage_MonthSince>since {0}</CC_WPage_MonthSince>
+  <CC_WPage_MonthNone>No full day is recorded yet.</CC_WPage_MonthNone>
+  <CC_WPage_MonthCounts>Of the last {0} days: rain on {1}, snow on {2}, a storm on {3}, fog on {4}, and nothing falling on {5}.</CC_WPage_MonthCounts>
+  <CC_WPage_MonthFrozen>It stayed below freezing all day on {0} of them.</CC_WPage_MonthFrozen>
+  <CC_WPage_MonthExtremes>The coldest it got was {0} on {1}, the warmest {2} on {3}.</CC_WPage_MonthExtremes>
+  <CC_WPage_ShortDate>{0} {1}</CC_WPage_ShortDate>
+  <CC_WPage_Today>Today, so far</CC_WPage_Today>
+  <CC_WPage_DayTip>{0}: {1}. From {2} to {3}; the usual for the time of year here is {4}.</CC_WPage_DayTip>
+  <CC_WPage_Day_storm>Storm</CC_WPage_Day_storm>
+  <CC_WPage_Day_snow>Snow</CC_WPage_Day_snow>
+  <CC_WPage_Day_rain>Rain</CC_WPage_Day_rain>
+  <CC_WPage_Day_fog>Fog</CC_WPage_Day_fog>
+  <CC_WPage_Day_some>A little rain or snow</CC_WPage_Day_some>
+  <CC_WPage_Day_dry>Dry</CC_WPage_Day_dry>
+  <CC_WPage_Legend_Usual>The usual for the time of year</CC_WPage_Legend_Usual>
+  <CC_WPage_Hours_rain>{0} hours of rain</CC_WPage_Hours_rain>
+  <CC_WPage_Hours_rain_One>an hour of rain</CC_WPage_Hours_rain_One>
+  <CC_WPage_Hours_snow>{0} hours of snow</CC_WPage_Hours_snow>
+  <CC_WPage_Hours_snow_One>an hour of snow</CC_WPage_Hours_snow_One>
+  <CC_WPage_Hours_storm>{0} hours of storm</CC_WPage_Hours_storm>
+  <CC_WPage_Hours_storm_One>an hour of storm</CC_WPage_Hours_storm_One>
+  <CC_WPage_Hours_fog>{0} hours of fog</CC_WPage_Hours_fog>
+  <CC_WPage_Hours_fog_One>an hour of fog</CC_WPage_Hours_fog_One>
+  <CC_WPage_Hours_cover>snow on the ground</CC_WPage_Hours_cover>
+  <CC_WPage_Spells>Wet and dry spells</CC_WPage_Spells>
+  <CC_WPage_SpellWet>Rain on {0} days running, from {1} to {2}.</CC_WPage_SpellWet>
+  <CC_WPage_SpellWetGoing>Rain every day since {1}, {0} days so far.</CC_WPage_SpellWetGoing>
+  <CC_WPage_SpellDry>Nothing fell for {0} days running, from {1} to {2}.</CC_WPage_SpellDry>
+  <CC_WPage_SpellDryGoing>Nothing has fallen since {1}, {0} days so far.</CC_WPage_SpellDryGoing>
+  <CC_WPage_SpellNone>No rain on two days running this month, and no four days running without rain or snow.</CC_WPage_SpellNone>
+  <CC_WPage_Days>Day by day</CC_WPage_Days>
+  <CC_WPage_Col_Day>Day</CC_WPage_Col_Day>
+  <CC_WPage_Col_Weather>Weather</CC_WPage_Col_Weather>
+  <CC_WPage_Col_Hours>Hours of it</CC_WPage_Col_Hours>
+  <CC_WPage_Col_Low>Low</CC_WPage_Col_Low>
+  <CC_WPage_Col_High>High</CC_WPage_Col_High>
+
+  <!-- The seasons. -->
+  <CC_WPage_SeasonsNone>No season is recorded yet.</CC_WPage_SeasonsNone>
+  <CC_WPage_Year>Year {0}</CC_WPage_Year>
+  <CC_WPage_YearSnow>first snow on {0}</CC_WPage_YearSnow>
+  <CC_WPage_YearNoSnow>no snow fell</CC_WPage_YearNoSnow>
+  <CC_WPage_SeasonSoFar>so far, {0} days</CC_WPage_SeasonSoFar>
+  <CC_WPage_SeasonSeen>{0} days recorded</CC_WPage_SeasonSeen>
+  <CC_WPage_SeasonMean_warmer>On average {0}, {1} warmer than usual here.</CC_WPage_SeasonMean_warmer>
+  <CC_WPage_SeasonMean_colder>On average {0}, {1} colder than usual here.</CC_WPage_SeasonMean_colder>
+  <CC_WPage_SeasonMean_usual>On average {0}, about as usual here.</CC_WPage_SeasonMean_usual>
+  <CC_WPage_SeasonRange>From {0} at its coldest to {1} at its warmest.</CC_WPage_SeasonRange>
+  <CC_WPage_SeasonFell>Rain on {0} of its days and snow on {1}, with {2} hours of storm.</CC_WPage_SeasonFell>
+  <CC_WPage_SeasonFellCalm>Rain on {0} of its days and snow on {1}, and no storm.</CC_WPage_SeasonFellCalm>
+  <CC_WPage_SeasonTip>Against the usual here: {0} (the usual for this season's days is {1}). The bar runs right when it was warmer and left when it was colder.</CC_WPage_SeasonTip>
+  <CC_WPage_BarLabel>against the usual</CC_WPage_BarLabel>
+  <CC_WPage_Vs_None>No record of the same season the year before.</CC_WPage_Vs_None>
+  <CC_WPage_Vs_Colder>{0} colder than the same season the year before.</CC_WPage_Vs_Colder>
+  <CC_WPage_Vs_Warmer>{0} warmer than the same season the year before.</CC_WPage_Vs_Warmer>
+  <CC_WPage_Vs_Wetter>Wetter than the year before: rain on {0} days against {1}.</CC_WPage_Vs_Wetter>
+  <CC_WPage_Vs_Drier>Drier than the year before: rain on {0} days against {1}.</CC_WPage_Vs_Drier>
+  <CC_WPage_Vs_Stormier>Stormier than the year before: {0} hours of storm against {1}.</CC_WPage_Vs_Stormier>
+  <CC_WPage_Vs_Same>Much like the same season the year before.</CC_WPage_Vs_Same>
+  <CC_WPage_VsSoFar_warmer>So far {0} warmer than the same season the year before.</CC_WPage_VsSoFar_warmer>
+  <CC_WPage_VsSoFar_colder>So far {0} colder than the same season the year before.</CC_WPage_VsSoFar_colder>
+  <CC_WPage_VsSoFar_usual>So far much like the same season the year before.</CC_WPage_VsSoFar_usual>
+
+  <!-- Records. -->
+  <CC_WPage_Rec_None>No records yet.</CC_WPage_Rec_None>
+  <CC_WPage_Rec_Coldest>The coldest it has been: {0}, on {1}.</CC_WPage_Rec_Coldest>
+  <CC_WPage_Rec_ColdestNoDay>The coldest it has been: {0}.</CC_WPage_Rec_ColdestNoDay>
+  <CC_WPage_Rec_Hottest>The hottest it has been: {0}, on {1}.</CC_WPage_Rec_Hottest>
+  <CC_WPage_Rec_HottestNoDay>The hottest it has been: {0}.</CC_WPage_Rec_HottestNoDay>
+  <CC_WPage_Rec_Wet>The longest rain: {0} days running, up to {1}.</CC_WPage_Rec_Wet>
+  <CC_WPage_Rec_WetNoDay>The longest rain: {0} days running.</CC_WPage_Rec_WetNoDay>
+  <CC_WPage_Rec_WetGoing>The longest rain: {0} days running, and it is still raining.</CC_WPage_Rec_WetGoing>
+  <CC_WPage_Rec_Dry>The longest dry spell: {0} days with nothing falling, up to {1}.</CC_WPage_Rec_Dry>
+  <CC_WPage_Rec_DryNoDay>The longest dry spell: {0} days with nothing falling.</CC_WPage_Rec_DryNoDay>
+  <CC_WPage_Rec_DryGoing>The longest dry spell: {0} days with nothing falling, and it is still dry.</CC_WPage_Rec_DryGoing>
+  <CC_WPage_Rec_Since>Kept since {0}.</CC_WPage_Rec_Since>
+  <CC_WPage_Rec_Early>Kept since {0}. A new record is remarked on once the colony has {1} days of weather behind it.</CC_WPage_Rec_Early>
+
+  <!-- Disasters. -->
+  <CC_WPage_Dis_Empty>No earthquake, tornado, flashstorm, hail or flood in the last {0} years.</CC_WPage_Dis_Empty>
+  <CC_WPage_Dis_Now>going on now</CC_WPage_Dis_Now>
+  <CC_WPage_Dis_Name_quake>Earthquakes</CC_WPage_Dis_Name_quake>
+  <CC_WPage_Dis_Name_tornado>Tornadoes</CC_WPage_Dis_Name_tornado>
+  <CC_WPage_Dis_Name_flashstorm>Flashstorms</CC_WPage_Dis_Name_flashstorm>
+  <CC_WPage_Dis_Name_hail>Hail</CC_WPage_Dis_Name_hail>
+  <CC_WPage_Dis_Name_flood>Floods</CC_WPage_Dis_Name_flood>
+  <CC_WPage_Dis_ByYear>By year: {0}.</CC_WPage_Dis_ByYear>
+  <CC_WPage_Dis_InYear>{0}: {1}</CC_WPage_Dis_InYear>
+  <CC_WPage_After_quake>Afterwards the builders go round the roofs and walls: they mend and rebuild what was damaged, patch the roofs, clean up and carry things back.</CC_WPage_After_quake>
+  <CC_WPage_After_tornado>Afterwards the builders clear the debris, mend and rebuild what was damaged, patch the roofs, clean up and carry things back.</CC_WPage_After_tornado>
+  <CC_WPage_After_flashstorm>Once its fires are out, the growers mark the burnt trees in and near the home area for cutting, clear them and the ash, and sow the fields again where the season allows.</CC_WPage_After_flashstorm>
+  <CC_WPage_After_hail>Afterwards the growers sow again where the hail flattened the young crops, and bring in what is ripe.</CC_WPage_After_hail>
+  <CC_WPage_After_flood>When the water goes down, what it left lying about is carried back to the stores and the dirt is cleaned up.</CC_WPage_After_flood>
+  <CC_WPage_Dis_Parties>A work party set to it {0} times in these years.</CC_WPage_Dis_Parties>
+  <CC_WPage_Dis_PartiesOnce>A work party set to it once in these years.</CC_WPage_Dis_PartiesOnce>
+  <CC_WPage_Dis_PartiesNone>No work party is on record for it.</CC_WPage_Dis_PartiesNone>
+  <CC_WPage_Dis_Last>The last was led by {0}, on {1}.</CC_WPage_Dis_Last>
+
+  <!-- The climate over the years: the land's record. -->
+  <CC_WPage_Clim_None>The land's record keeps each year once it is over. No year is over yet.</CC_WPage_Clim_None>
+  <CC_WPage_Clim_WinterColder>The last {0} winters were colder than the land's usual, by about {1} on average.</CC_WPage_Clim_WinterColder>
+  <CC_WPage_Clim_WinterMilder>The last {0} winters were milder than the land's usual, by about {1} on average.</CC_WPage_Clim_WinterMilder>
+  <CC_WPage_Clim_SummerHotter>The last {0} summers were hotter than the land's usual, by about {1} on average.</CC_WPage_Clim_SummerHotter>
+  <CC_WPage_Clim_SummerCooler>The last {0} summers were cooler than the land's usual, by about {1} on average.</CC_WPage_Clim_SummerCooler>
+  <CC_WPage_Clim_RecentUsual>The last {0} years were close to the land's usual, winter and summer.</CC_WPage_Clim_RecentUsual>
+  <CC_WPage_Clim_NoTrend>The land's record has {0} years. Nothing in it shows the climate changing since the colony came.</CC_WPage_Clim_NoTrend>
+  <CC_WPage_Clim_TooFew>The land's record has {0} years so far. It takes four to tell whether the climate is changing.</CC_WPage_Clim_TooFew>
+  <CC_WPage_ColY_Year>Year</CC_WPage_ColY_Year>
+  <CC_WPage_ColY_Winter>Winter</CC_WPage_ColY_Winter>
+  <CC_WPage_ColY_Summer>Summer</CC_WPage_ColY_Summer>
+  <CC_WPage_ColY_Rain>Days of rain</CC_WPage_ColY_Rain>
+  <CC_WPage_ColY_Grow>Growing days</CC_WPage_ColY_Grow>
+  <CC_WPage_ColY_Snow>First snow</CC_WPage_ColY_Snow>
+  <CC_WPage_ColY_Of>{0} of {1}</CC_WPage_ColY_Of>
+  <CC_WPage_ColY_SnowNone>none seen</CC_WPage_ColY_SnowNone>
+  <CC_WPage_ColY_Note>Winter and summer against the land's usual for them. Growing days are the days warm enough for crops to grow.</CC_WPage_ColY_Note>
+
+</LanguageData>

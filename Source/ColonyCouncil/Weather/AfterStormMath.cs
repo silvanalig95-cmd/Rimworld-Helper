@@ -101,12 +101,21 @@ namespace ColonyCouncil
             return d;
         }
 
-        /// <summary>One more of a kind in a year; only this year and the one before are kept (the annals read the year most of it fell in).</summary>
-        public static string Count(string packed, int year, string kind)
+        /// <summary>
+        /// The years the weather record keeps its disasters and work parties for (this year and the two before): the weather
+        /// page shows them by year beside the seasons, which are kept as long.
+        /// </summary>
+        public const int KeptYears = 3;
+
+        /// <summary>
+        /// One more of a kind in a year; only this year and the ones before it, <paramref name="keepYears"/> in all, are kept
+        /// (two by default: the annals read the year most of it fell in; the weather record keeps <see cref="KeptYears"/>).
+        /// </summary>
+        public static string Count(string packed, int year, string kind, int keepYears = 2)
         {
             if (!IsKind(kind)) return packed ?? "";
             var years = new SortedDictionary<int, Dictionary<string, int>>();
-            foreach (int y in new[] { year - 1, year })
+            for (int y = year - Math.Max(1, keepYears) + 1; y <= year; y++)
             {
                 var c = CountsFor(packed, y);
                 if (c.Count > 0) years[y] = c;
@@ -115,6 +124,36 @@ namespace ColonyCouncil
             now[kind] = (now.TryGetValue(kind, out int n) ? n : 0) + 1;
             return string.Join("|", years.Select(y => y.Key.ToString(CultureInfo.InvariantCulture) + ":" +
                                                       string.Join(",", Kinds.Where(y.Value.ContainsKey).Select(k => k + "=" + y.Value[k].ToString(CultureInfo.InvariantCulture)))));
+        }
+
+        // ---------------- The last work party of each kind: "kind@day@leader;kind@day@leader" ----------------
+
+        /// <summary>The last work party of each kind that did its work: the day (a WeatherDay.day) and who led it.</summary>
+        public static List<(string kind, int day, string leader)> UnpackLast(string s)
+        {
+            var list = new List<(string, int, string)>();
+            if (string.IsNullOrEmpty(s)) return list;
+            foreach (var part in s.Split(';'))
+            {
+                var p = part.Split('@');
+                if (p.Length < 3 || !IsKind(p[0]) || !int.TryParse(p[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out int day)) continue;
+                list.Add((p[0], day, p[2]));
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// A work party of a kind done on a day, led by someone: it takes the place of the last one of that kind. The name is
+        /// kept as text (without the line's own separators), so it reads the same after the leader has died or left.
+        /// </summary>
+        public static string Last(string packed, string kind, int day, string leader)
+        {
+            if (!IsKind(kind)) return packed ?? "";
+            string name = (leader ?? "").Replace(';', ' ').Replace('@', ' ').Trim();
+            var list = UnpackLast(packed).Where(x => x.kind != kind).ToList();
+            list.Add((kind, day, name));
+            return string.Join(";", Kinds.SelectMany(k => list.Where(x => x.kind == k))
+                .Select(x => x.kind + "@" + x.day.ToString(CultureInfo.InvariantCulture) + "@" + x.leader));
         }
 
         /// <summary>The year's disasters in the annals' order, each with how many.</summary>
