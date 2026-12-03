@@ -164,15 +164,19 @@ namespace ColonyCouncil
             }
             Text.Font = GameFont.Small;
             int lastDay = -1;
+            var colonists = Colonists(comp);
             for (int i = 0; i < list.Count; i++)
             {
                 var e = list[i];
                 int day = e.tick / GenDate.TicksPerDay;
                 bool firstOfDay = day != lastDay;
                 lastDay = day;
+                // Who the line is about, by their face (or the people it names by their icon), before its words.
+                var mark = UiKitCouncilColony.MarkOf(e, colonists);
+                float shift = UiKitCouncilColonyMath.LineShift(mark.Has);
                 if (!chronicleHeights.TryGetValue(e, out float h))
                 {
-                    h = Mathf.Max(26f, LinkText.Height(TextOf(e, comp), width - TextX - 6f) + 6f);
+                    h = Mathf.Max(26f, LinkText.Height(TextOf(e, comp), width - TextX - shift - 6f) + 6f);
                     chronicleHeights[e] = h;
                 }
                 // Only what's on screen is drawn; the rest just takes up its space.
@@ -191,7 +195,8 @@ namespace ColonyCouncil
                 // The kind's colour on its icon, beside the words; the words in ink (faint for what came to nothing).
                 var color = UiKit.ChronicleColor(e.kind);
                 UiKit.Badge(new Rect(RailX - 10f, y + 3f, 20f, 20f), Icons.For(e.kind), color);
-                LinkText.Draw(new Rect(TextX, y + 3f, width - TextX - 6f, h - 6f), TextOf(e, comp), color == UiKit.Faint ? UiKit.Faint : UiKit.Ink);
+                UiKitCouncilColony.LineMark(TextX, y + 4f, mark, UiKit.WithAlpha(color, 0.8f));
+                LinkText.Draw(new Rect(TextX + shift, y + 3f, width - TextX - shift - 6f, h - 6f), TextOf(e, comp), color == UiKit.Faint ? UiKit.Faint : UiKit.Ink);
                 // An answer's whole record (the question, the answer, the follow-up, how it went) on hover.
                 if (e.Tip.Length > 0) TooltipHandler.TipRegion(row, e.Tip);
                 GUI.color = UiKit.Ink;
@@ -235,8 +240,8 @@ namespace ColonyCouncil
             names.Add(new KeyValuePair<string, string>(p.LabelShort, thing.ToString()));
         }
 
-        /// <summary>The colony's people by who they are in the history, found again every few seconds.</summary>
-        private static Dictionary<Ref, Pawn> Colonists(CouncilGameComponent comp) =>
+        /// <summary>The colony's people by who they are in the history, found again every few seconds (the lines' faces, too).</summary>
+        internal static Dictionary<Ref, Pawn> Colonists(CouncilGameComponent comp) =>
             UiCache.Get(comp, 94, () =>
             {
                 var d = new Dictionary<Ref, Pawn>();

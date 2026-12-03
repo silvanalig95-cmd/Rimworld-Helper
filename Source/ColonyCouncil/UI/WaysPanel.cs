@@ -75,9 +75,9 @@ namespace ColonyCouncil
                 y += UiKit.RowDense + 8f;
             }
             int row = 0;
-            foreach (var e in Enumerable.Reverse(ch.recent))
+            // The lines are worked out once a second, newest first, not every frame.
+            foreach (string line in UiCache.Get(ch, 82, () => HistoryLines(ch)))
             {
-                string line = "CC_Ways_HistoryLine".Translate("CC_DayN".Translate(e.tick / GenDate.TicksPerDay + 1), e.what, e.shift).Resolve();
                 float h = Mathf.Max(24f, Text.CalcHeight(line, w - 28f) + 4f);
                 UiKit.Zebra(new Rect(0f, y, w, h), row++);
                 UiKit.Icon(new Rect(4f, y + 4f, UiKit.IconDense, UiKit.IconDense), Icons.Ways, UiKit.Faint);
@@ -86,6 +86,15 @@ namespace ColonyCouncil
             }
             height = Mathf.Max(y + 10f, 100f);
             Widgets.EndScrollView();
+        }
+
+        /// <summary>What shaped the colony's ways, newest first, as the page's lines.</summary>
+        private static List<string> HistoryLines(CharacterTracker ch)
+        {
+            var list = new List<string>();
+            foreach (var e in Enumerable.Reverse(ch.recent))
+                list.Add("CC_Ways_HistoryLine".Translate("CC_DayN".Translate(e.tick / GenDate.TicksPerDay + 1), e.what, e.shift).Resolve());
+            return list;
         }
 
         private class Rating
@@ -136,8 +145,8 @@ namespace ColonyCouncil
             Widgets.DrawBoxSolid(fill, v >= 0f ? Pos : Neg);
             // Where the colony stands, as a small marker.
             Widgets.DrawBoxSolid(new Rect(x - 2f, bar.y - 3f, 4f, bar.height + 6f), UiKit.Ink);
-            TooltipHandler.TipRegion(row, ("CC_Ways_Meaning_" + way + "_Pos").Translate() + "\n\n" + ("CC_Ways_Meaning_" + way + "_Neg").Translate()
-                                          + "\n\n" + "CC_Ways_Value".Translate(v.ToString("0")));
+            TooltipHandler.TipRegion(row, () => ("CC_Ways_Meaning_" + way + "_Pos").Translate() + "\n\n" + ("CC_Ways_Meaning_" + way + "_Neg").Translate()
+                                                + "\n\n" + "CC_Ways_Value".Translate(v.ToString("0")), 0x3A75 + (int)way);
             return rowH + 2f;
         }
 
@@ -161,11 +170,13 @@ namespace ColonyCouncil
                 float labelW = Mathf.Min(160f, w * 0.3f);
                 UiKit.LabelFit(new Rect(6f, y, labelW, rowH), d.LabelCap, UiKit.Ink);
                 var bar = new Rect(labelW + 12f, y + 9f, Mathf.Max(20f, w - labelW - 140f), 8f);
-                Widgets.DrawBoxSolidWithOutline(bar, UiKit.MeterBack, UiKit.MeterEdge, 1);
-                Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * progress, bar.height), known ? Pos : UiKit.Faint);
+                // The kit's own bar, as every other bar of the window.
+                UiKit.Bar(bar, progress, known ? Pos : UiKit.Faint);
                 string status = known ? "CC_Ways_TraitKnown".Translate().ToString() : "CC_Ways_TraitProgress".Translate(progress.ToStringPercent()).ToString();
                 UiKit.LabelFit(new Rect(bar.xMax + 8f, y, w - bar.xMax - 10f, rowH), status, known ? Pos : UiKit.Faint, GameFont.Tiny);
-                TooltipHandler.TipRegion(row, d.description + (d.skill != null ? "\n\n" + "CC_Ways_TraitPride".Translate(d.skill.label).Resolve() : ""));
+                var trait = d;
+                TooltipHandler.TipRegion(row, () => trait.description + (trait.skill != null ? "\n\n" + "CC_Ways_TraitPride".Translate(trait.skill.label).Resolve() : ""),
+                    trait.shortHash ^ 0x7A17);
                 y += rowH;
             }
             return y - start;

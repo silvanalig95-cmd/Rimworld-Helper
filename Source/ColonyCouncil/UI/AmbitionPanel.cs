@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -72,15 +73,20 @@ namespace ColonyCouncil
                     string desc = UiCache.Get(a, gi * 2 + 1, () => later
                         ? "CC_Ambition_LaterStage".Translate(g.Describe(a.map, g.Baseline(a.map))).ToString()
                         : g.Describe(a.map, a.Baseline(gi)));
+                    // What the goal is about, by the game's own picture of it (the meals, the beds, the wall, the bench, any mod's alike).
+                    var pic = UiCache.Get(a, 100 + gi, () => UiKitCouncilColony.GoalPicture(g, a.map), 3f);
+                    float picW = pic.Has ? UiKitCouncilColonyMath.DayMark + 6f : 0f;
                     float barW = Mathf.Min(120f, width * 0.2f);
-                    float textW = width - 40f - barW - 12f;
+                    float textW = width - 40f - picW - barW - 12f;
                     Text.Font = GameFont.Small;
                     float h = Mathf.Max(28f, Text.CalcHeight(desc, textW) + 6f);
                     var row = new Rect(0f, y, width, h);
                     UiKit.Zebra(row, i);
                     Widgets.CheckboxDraw(6f, y + (h - 22f) / 2f, done, false, 22f);
+                    if (pic.Has) UiKitCouncilColony.DrawLinked(new Rect(36f, y + (h - UiKitCouncilColonyMath.DayMark) / 2f, UiKitCouncilColonyMath.DayMark, UiKitCouncilColonyMath.DayMark),
+                        new UiKitCouncilColony.Mark(pic, null), UiKit.Faint);
                     GUI.color = done ? GoodColor : later ? UiKit.Faint : UiKit.Ink;
-                    Widgets.Label(new Rect(36f, y + 3f, textW, h - 6f), desc);
+                    Widgets.Label(new Rect(36f + picW, y + 3f, textW, h - 6f), desc);
                     GUI.color = UiKit.Ink;
                     UiKit.Bar(new Rect(width - barW - 6f, y + h / 2f - 4f, barW, 8f), p, done ? GoodColor : AmbitionColor);
                     y += h;
@@ -110,7 +116,10 @@ namespace ColonyCouncil
                 Text.Font = GameFont.Small;
                 float th = Text.CalcHeight(status, width - 40f);
                 float meterH = scheduled || inSession ? UiKit.MeterHeight + 10f : 0f;
-                float cardH = 16f + 36f + 8f + th + 10f + meterH + (inSession ? 0f : 32f) + 14f;
+                // Those who came and those still coming, by their faces under the words (who stays away, and why, the words say).
+                var who = scheduled || inSession ? UiCache.Get(tracker, -4, () => MeetingFaces(m)) : null;
+                float facesH = who != null && who.pawns.Count > 0 ? UiKitCouncilColonyMath.MeetingFace + 8f : 0f;
+                float cardH = 16f + 36f + 8f + th + 10f + facesH + meterH + (inSession ? 0f : 32f) + 14f;
                 UiKit.Card(new Rect(0f, y, width, cardH), null, false, false);
                 UiKit.Icon(new Rect(width / 2f - 18f, y + 16f, 36f, 36f), Icons.Council, UiKit.Dim);
                 Text.Anchor = TextAnchor.UpperCenter;
@@ -119,6 +128,12 @@ namespace ColonyCouncil
                 GUI.color = UiKit.Ink;
                 Text.Anchor = TextAnchor.UpperLeft;
                 float by = y + 60f + th + 10f;
+                if (facesH > 0f)
+                {
+                    float fw = UiKitCouncilColony.FacesWidth(who.pawns.Count, width - 40f);
+                    UiKitCouncilColony.Faces(Mathf.Max(20f, (width - fw) / 2f), by, width - 40f, who.pawns, who.rings);
+                    by += facesH;
+                }
                 if (scheduled)
                 {
                     UiKit.Countdown(new Rect(20f, by, width - 40f, UiKit.MeterHeight), m.scheduledTick - now, Mathf.Max(1, m.scheduledTick - m.calledTick), "CC_UI_StartsIn".Translate());
@@ -152,18 +167,23 @@ namespace ColonyCouncil
             y += UiKit.SectionTitle(0f, y, width, "CC_Ambition_History".Translate(), Icons.Chronicle);
             int shown = 0;
             const float dateW = 64f;
+            var colonists = ChroniclePanel.Colonists(comp);
             foreach (var e in Chronicle.Lines)
             {
                 if (shown >= 15) break;
                 if (e.kind < ChronicleKind.Meeting || e.kind > ChronicleKind.AmbitionAbandoned) continue;
                 var col = UiKit.ChronicleColor(e.kind);
                 string text = ChroniclePanel.TextOf(e, comp);
-                float h = Mathf.Max(24f, LinkText.Height(text, width - dateW - 28f) + 4f);
+                // Who put it forward or saw it through, by their face before the words (as on the Chronicle).
+                var mark = UiKitCouncilColony.MarkOf(e, colonists);
+                float shift = UiKitCouncilColonyMath.LineShift(mark.Has);
+                float h = Mathf.Max(24f, LinkText.Height(text, width - dateW - 28f - shift) + 4f);
                 UiKit.Zebra(new Rect(0f, y, width, h), shown);
                 UiKit.LabelFit(new Rect(4f, y + 2f, dateW - 6f, 20f), MainTabWindow_Council.AgoString(e.tick), UiKit.Faint, GameFont.Tiny);
                 UiKit.Icon(new Rect(dateW, y + 4f, UiKit.IconDense, UiKit.IconDense), Icons.For(e.kind), col);
+                UiKitCouncilColony.LineMark(dateW + 22f, y + 3f, mark, UiKit.WithAlpha(col, 0.8f));
                 // The kind's colour on its icon; the words in ink with the colonists they name as links.
-                LinkText.Draw(new Rect(dateW + 22f, y + 2f, width - dateW - 28f, h - 4f), text, col == UiKit.Faint ? UiKit.Faint : UiKit.Ink);
+                LinkText.Draw(new Rect(dateW + 22f + shift, y + 2f, width - dateW - 28f - shift, h - 4f), text, col == UiKit.Faint ? UiKit.Faint : UiKit.Ink);
                 y += h;
                 shown++;
             }
@@ -174,6 +194,35 @@ namespace ColonyCouncil
             }
             height = Mathf.Max(y + 10f, 100f);
             Widgets.EndScrollView();
+        }
+
+        /// <summary>A meeting's row of faces: who came (ringed as done), then who is still coming (UiKitCouncilColonyMath.MeetingRank).</summary>
+        private sealed class MeetingRow
+        {
+            public readonly List<Pawn> pawns = new List<Pawn>();
+            public readonly List<Color> rings = new List<Color>();
+        }
+
+        private static MeetingRow MeetingFaces(CouncilMeeting m)
+        {
+            var row = new MeetingRow();
+            if (m == null) return row;
+            for (int rank = 0; rank <= 1; rank++)
+                foreach (var i in m.invites)
+                {
+                    if (i?.pawn == null || i.pawn.Discarded || UiKitCouncilColonyMath.MeetingRank(i.Arrived, i.Expected) != rank) continue;
+                    row.pawns.Add(i.pawn);
+                    row.rings.Add(rank == 0 ? UiKit.Done : UiKit.Faint);
+                }
+            // A meeting under way from before the invitations were kept: those in the room.
+            if (row.pawns.Count == 0 && m.Started)
+                foreach (var p in m.attendees)
+                    if (p != null && !p.Discarded)
+                    {
+                        row.pawns.Add(p);
+                        row.rings.Add(UiKit.Done);
+                    }
+            return row;
         }
 
         private static string MeetingLine(AmbitionTracker tracker)

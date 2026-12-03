@@ -86,6 +86,8 @@ namespace ColonyCouncil
     public class Goal_StockStreak : AmbitionGoal
     {
         public string kind = "meals";
+
+        public override ThingDef Pictured(Map map) => Goal_Stock.PictureOf(map, kind);
         public int count = 10;
         /// <summary>This many per colonist, when that comes to more than <see cref="count"/>.</summary>
         public float perColonist;
@@ -157,6 +159,8 @@ namespace ColonyCouncil
 
         private static int Count(Map map) => Guests.Beds(map).Count(b => b.GetRoom() is Room r && !r.PsychologicallyOutdoors);
 
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsSingleBed, "Bed");
+
         public override bool Possible(Map map) =>
             People.ModActive(Guests.Mod) && Count(map) < count && Avail.BestBuildable(map, Avail.IsSingleBed, "Bed") != null;
 
@@ -172,6 +176,8 @@ namespace ColonyCouncil
         public override bool OwnWork(Verse.ThingDef def) => def?.building != null;
 
         public float impressiveness = 50f;
+
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsSingleBed, "Bed");
 
         public override bool Possible(Map map)
         {

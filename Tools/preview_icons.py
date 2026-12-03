@@ -121,6 +121,13 @@ NAMES = {
     "biotech": ["BiotechIcon.png"],
     "anomaly": ["AnomalyIcon.png"],
     "odyssey": ["OdysseyIcon.png"],
+    "grave": ["Grave full south.png", "GraveEmpty.png"],
+    "horseshoes pin": ["Horseshoes pin.png"],
+    "simple research bench": ["Research bench simple south.png"],
+    "cooler": ["Cooler south.png"],
+    "harvest": ["HarvestPlants.png"],
+    "growing zone": ["ZoneCreate Growing.png"],
+    "form caravan": ["Form Caravan.png"],
 }
 
 _memo = {}

@@ -419,6 +419,8 @@ namespace ColonyCouncil
             public int[] counts = new int[4];
             /// <summary>Each reaction's pill and its tooltip ("Loves it: ...").</summary>
             public string[] reactionLabels = new string[4], reactionTips = new string[4];
+            /// <summary>The support bar's tooltip: every reaction's line, joined once with the card.</summary>
+            public string reactionTip;
             /// <summary>Why it can't be enacted (null if it can), whether it can be forced, and the buttons' texts.</summary>
             public string why, enactLabel, forceTip, chance;
             public bool forcible, active, ready, asked, needed;
@@ -485,6 +487,7 @@ namespace ColonyCouncil
                 l.reactionLabels[i] = ("CC_UI_Reaction_" + r).Translate();
                 l.reactionTips[i] = l.faces[i].Count > 0 ? ReactionLine(r, l.faces[i]) : null;
             }
+            l.reactionTip = string.Join("\n", l.reactionTips.Where(t => t != null));
             l.net = l.counts[0] * 2 + l.counts[1] - l.counts[2] - l.counts[3] * 2;
             int forIt = l.counts[0] + l.counts[1], against = l.counts[2] + l.counts[3];
             l.supportLine = "CC_Decrees_Support".Translate(forIt, against, Mathf.Max(0, pawns.Count - forIt - against)).Resolve();
@@ -607,7 +610,7 @@ namespace ColonyCouncil
             Widgets.Label(new Rect(bar.xMax + 8f, cy - 3f, textW - bar.width - 8f, 18f), l.supportLine);
             GUI.color = UiKit.Ink;
             Text.Font = GameFont.Small;
-            TooltipHandler.TipRegion(new Rect(textX, cy - 2f, textW, 16f), string.Join("\n", l.reactionTips.Where(t => t != null)));
+            if (!l.reactionTip.NullOrEmpty()) TooltipHandler.TipRegion(new Rect(textX, cy - 2f, textW, 16f), l.reactionTip);
             cy += 14f;
 
             // Left: the lines and what it does; right: who minds.
@@ -759,20 +762,32 @@ namespace ColonyCouncil
                 if (holder != null)
                 {
                     UiKit.PawnChip(186f, y + 4f, holder, 24f, true, 180f, link: true);
-                    UiKit.LabelFit(new Rect(372f, y, Mathf.Max(0f, Mathf.Min(120f, width - 240f - 372f)), rh),
-                        "CC_Office_Competence".Translate(office.Competence(holder).ToString("0")), UiKit.Faint, GameFont.Tiny);
+                    // How well they hold it: a small bar on the skills' scale (a master's fills it), and the number.
+                    float competence = office.Competence(holder);
+                    float cw = Mathf.Max(0f, Mathf.Min(120f, width - 240f - 372f));
+                    float cx = 372f;
+                    if (cw >= 90f)
+                    {
+                        UiKit.Bar(new Rect(cx, y + rh / 2f - 3f, 40f, 6f), UiKitCouncilColonyMath.CompetenceFill(competence), UiKit.Gold);
+                        cx += 46f;
+                        cw -= 46f;
+                    }
+                    UiKit.LabelFit(new Rect(cx, y, cw, rh), "CC_Office_Competence".Translate(competence.ToString("0")), UiKit.Faint, GameFont.Tiny);
                 }
                 else UiKit.LabelFit(new Rect(186f, y, 180f, rh), "CC_Office_Empty".Translate(), UiKit.Dim);
-                TooltipHandler.TipRegion(new Rect(0f, y, 180f, rh), office.Description + "\n\n" + string.Join("\n", office.Duties.Select(d => "- " + d)));
+                var duty = office;
+                TooltipHandler.TipRegion(new Rect(0f, y, 180f, rh), () => duty.Description + "\n\n" + string.Join("\n", duty.Duties.Select(d => "- " + d)), duty.shortHash * 31 + seatNow + 0x0FF1);
                 if (UiKit.RowAct(new Rect(width - 230f, y + (rh - 22f) / 2f, 120f, 22f), "CC_Office_Appoint".Translate(), null))
                 {
                     var options = PawnsFinder.AllMaps_FreeColonistsSpawned
                         .Where(p => !p.IsQuestLodger() && !p.DevelopmentalStage.Juvenile() && !p.IsSlave && colony.Has(p))
                         .OrderByDescending(p => office.CanHold(p))
                         .ThenByDescending(p => office.Competence(p))
+                        // Each candidate by the game's own picture of them, as the game's menus of people show them.
                         .Select(p => office.CanHold(p)
-                            ? new FloatMenuOption(p.LabelShort + " (" + "CC_Office_Competence".Translate(office.Competence(p).ToString("0")) + ")", () => AppointNow(comp, offices, office, p, seatNow))
-                            : new FloatMenuOption(p.LabelShort + " (" + "CC_Office_CantHold".Translate() + ")", null))
+                            ? new FloatMenuOption(p.LabelShort + " (" + "CC_Office_Competence".Translate(office.Competence(p).ToString("0")) + ")", () => AppointNow(comp, offices, office, p, seatNow),
+                                p, Color.white)
+                            : new FloatMenuOption(p.LabelShort + " (" + "CC_Office_CantHold".Translate() + ")", null, p, Color.white))
                         .ToList();
                     if (options.Count > 0) Find.WindowStack.Add(new FloatMenu(options));
                 }

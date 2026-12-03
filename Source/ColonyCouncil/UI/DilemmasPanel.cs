@@ -42,6 +42,8 @@ namespace ColonyCouncil
             public int tick;
             public string day, question, answer, answerSub, who, went, wentSub, tip;
             public Color wentColor;
+            /// <summary>Who it was about by their face (a people by its icon), before their name; none when not found.</summary>
+            public UiKitCouncilColony.Mark whoMark;
         }
 
         private sealed class Model
@@ -122,8 +124,10 @@ namespace ColonyCouncil
                 for (int i = 0; i < m.waiting.Count; i++)
                 {
                     var (letter, text, left) = m.waiting[i];
-                    if (UiKit.Row(new Rect(0f, y, w, UiKit.RowStandard), i, text, UiKit.Ink, null, null, null, Icons.Decree, UiKit.Gold, left, UiKit.Faint,
-                            ClickLetter, true))
+                    // The letter's own look, as it waits in the letter stack (its envelope in its colour).
+                    var look = letter.def;
+                    if (UiKit.Row(new Rect(0f, y, w, UiKit.RowStandard), i, text, UiKit.Ink, null, null, null, look?.Icon ?? Icons.Decree, look?.color ?? UiKit.Gold, left,
+                            UiKit.Faint, ClickLetter, true))
                         letter.OpenLetter();
                     y += UiKit.RowStandard;
                 }
@@ -194,15 +198,24 @@ namespace ColonyCouncil
             Cell(r, 0, l.day, null, UiKit.Faint);
             Cell(r, 1, l.question, null, UiKit.Ink);
             Cell(r, 2, l.answer, l.answerSub, UiKit.Quote);
-            Cell(r, 3, l.who, null, UiKit.Faint);
-            Cell(r, 4, l.went, l.wentSub, l.wentColor);
+            Cell(r, 3, l.who, null, UiKit.Faint, l.whoMark);
+            Went(r, l);
             if (!l.tip.NullOrEmpty()) TooltipHandler.TipRegion(r, l.tip);
         }
 
-        private static void Cell(Rect r, int c, string text, string sub, Color color)
+        private static void Cell(Rect r, int c, string text, string sub, Color color, UiKitCouncilColony.Mark mark = default)
         {
             if (!colShown[c] || text.NullOrEmpty()) return;
             float x = r.x + colX[c] + 4f, w = colW[c] - 6f;
+            if (mark.Has && w > UiKitCouncilColonyMath.LineMark * 3f)
+            {
+                // Who, by their face before the name (the name itself is the link to their card).
+                float side = UiKitCouncilColonyMath.LineMark;
+                UiKitCouncilColony.Draw(new Rect(x, r.y + (r.height - side) / 2f, side, side), mark, UiKit.Faint);
+                float shift = UiKitCouncilColonyMath.LineShift(true);
+                x += shift;
+                w -= shift;
+            }
             if (sub.NullOrEmpty())
             {
                 // Names in the question and in who answered are links to their cards (marked with the model).
@@ -211,6 +224,18 @@ namespace ColonyCouncil
             }
             LinkText.Line(new Rect(x, r.y + 2f, w, 20f), text, color);
             UiKit.LabelFit(new Rect(x, r.y + 20f, w, 18f), sub, UiKit.Faint, GameFont.Tiny);
+        }
+
+        /// <summary>How it went as a status chip (a dot in its colour and its word), what came of it in a line beneath.</summary>
+        private static void Went(Rect r, Line l)
+        {
+            const int c = 4;
+            if (!colShown[c] || l.went.NullOrEmpty()) return;
+            float x = r.x + colX[c] + 4f, w = colW[c] - 6f;
+            bool sub = !l.wentSub.NullOrEmpty();
+            float chipY = sub ? r.y + 2f : r.y + (r.height - UiKit.ChipHeight) / 2f;
+            UiKit.StateChip(x, chipY, l.went, l.wentColor, w);
+            if (sub) UiKit.LabelFit(new Rect(x, r.y + 22f, w, 17f), l.wentSub, UiKit.Faint, GameFont.Tiny);
         }
 
         private static Model Build(CouncilGameComponent comp)
@@ -305,6 +330,7 @@ namespace ColonyCouncil
                 answer = r.answer,
                 answerSub = r.byDefault ? "CC_Dil_NoAnswer".Translate().ToString() : null,
                 who = PaneLinks.Mark(r.who, colonists),
+                whoMark = WhoMark(r.who, colonists),
                 went = DilemmaLog.WentLabel(r),
                 wentSub = wentSub,
                 wentColor = DilemmaLog.WentColor(went),
@@ -319,10 +345,13 @@ namespace ColonyCouncil
             string note = AnswerMath.Get(e.values, AnswerMath.NoteAt);
             string outcome = AnswerMath.Get(e.values, AnswerMath.Outcome);
             string who = null;
+            var whoMark = UiKitCouncilColony.None;
             foreach (var a in e.actors)
             {
                 who = Chronicle.NameOf(a.who) ?? (a.who.kind == RefKind.People ? Refs.Faction(a.who)?.Name : null);
-                if (!who.NullOrEmpty()) break;
+                if (who.NullOrEmpty()) continue;
+                whoMark = WhoMark(a.who, colonists);
+                break;
             }
             return new Line
             {
@@ -332,11 +361,39 @@ namespace ColonyCouncil
                 answer = AnswerMath.Get(e.values, AnswerMath.Answer),
                 answerSub = AnswerMath.ByDefault(e.values) ? "CC_Dil_NoAnswer".Translate().ToString() : null,
                 who = PaneLinks.Mark(who, colonists),
+                whoMark = whoMark,
                 went = ("CC_Dil_Went_" + went).Translate(),
                 wentSub = !note.NullOrEmpty() ? note.CapitalizeFirst() : Short(outcome),
                 wentColor = DilemmaLog.WentColor((DilemmaWent)(int)went),
                 tip = Chronicle.AnswerTip(e)
             };
+        }
+
+        /// <summary>The colonist a dilemma was about, by the short name it keeps (none when no one of the colony has it now).</summary>
+        private static UiKitCouncilColony.Mark WhoMark(string name, List<Pawn> colonists)
+        {
+            if (name.NullOrEmpty() || colonists == null) return UiKitCouncilColony.None;
+            foreach (var p in colonists)
+                if (p != null && p.LabelShort == name)
+                    return new UiKitCouncilColony.Mark(p);
+            return UiKitCouncilColony.None;
+        }
+
+        /// <summary>Who another question was about: a person by their face (the colony's, else as the world's ledger keeps them), a people by its icon.</summary>
+        private static UiKitCouncilColony.Mark WhoMark(Ref who, List<Pawn> colonists)
+        {
+            if (who.kind == RefKind.People)
+            {
+                var f = Refs.Faction(who);
+                return f == null || f.IsPlayer || f.Hidden ? UiKitCouncilColony.None : new UiKitCouncilColony.Mark(UiKitRegion.Of(f), f.Name);
+            }
+            if (!who.HasPawn) return UiKitCouncilColony.None;
+            if (colonists != null)
+                foreach (var p in colonists)
+                    if (p != null && Refs.Of(p) == who)
+                        return new UiKitCouncilColony.Mark(p);
+            var kept = WorldLedger.PawnOf(who);
+            return kept != null && !kept.Discarded ? new UiKitCouncilColony.Mark(kept) : UiKitCouncilColony.None;
         }
 
         /// <summary>The follow-up's first sentence, for the column (the whole of it is in the tooltip).</summary>

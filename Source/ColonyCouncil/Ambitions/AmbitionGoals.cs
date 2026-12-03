@@ -42,11 +42,33 @@ namespace ColonyCouncil
         /// builds nothing to stand by (a stock, a mood, a skill).
         /// </summary>
         public virtual Thing Showpiece(Map map) => null;
+
+        /// <summary>
+        /// The thing the goal is about, for its row's picture on the Ambition page (the game's own icon, any mod's thing alike;
+        /// UI/UiKitCouncilColony.GoalPicture): what was built for it when there is one, else what the colony would build or
+        /// keeps. Null for a goal about no one thing (a mood, a skill, goodwill, a streak of calm days). Read for the page only,
+        /// a few times a minute; it changes nothing.
+        /// </summary>
+        public virtual ThingDef Pictured(Map map) => null;
+
+        /// <summary>What was built for the goal, else the colony's own of the kind, else the best it could build.</summary>
+        protected ThingDef BuiltOr(Map map, System.Func<ThingDef, bool> pred, params string[] preferred)
+        {
+            var piece = Showpiece(map)?.def;
+            if (piece != null) return piece;
+            if (pred == null) return null;
+            foreach (var b in map.listerBuildings.allBuildingsColonist)
+                if (b != null && !b.def.IsFrame && pred(b.def))
+                    return b.def;
+            return Avail.BestBuildable(map, pred, preferred);
+        }
     }
 
     public class Goal_FoodDays : AmbitionGoal
     {
         public float days = 30f;
+
+        public override ThingDef Pictured(Map map) => ThingDefOf.MealSimple;
 
         public override float Progress(Map map, float baseline) => Ratio(MapFacts.Of(map).FoodDays, days);
 
@@ -60,6 +82,8 @@ namespace ColonyCouncil
         public override bool OwnWork(Verse.ThingDef def) => def?.building != null;
 
         public override bool Possible(Map map) => Avail.BestBuildable(map, Avail.IsSingleBed, "Bed") != null;
+
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsSingleBed, "Bed");
 
         private static int Count(Map map, out int total)
         {
@@ -143,6 +167,10 @@ namespace ColonyCouncil
             return AmbitionScenes.PieceIn(room, thingRole.NullOrEmpty() ? null : RoomTemplateDef.RolePredicate(thingRole));
         }
 
+        /// <summary>The piece the room asks for (its finest one where it stands); a room that asks for none, its finest piece.</summary>
+        public override ThingDef Pictured(Map map) =>
+            thingRole.NullOrEmpty() ? Showpiece(map)?.def : BuiltOr(map, RoomTemplateDef.RolePredicate(thingRole));
+
         public override string Describe(Map map, float baseline)
         {
             string roleLabel = Role?.label ?? role;
@@ -198,6 +226,8 @@ namespace ColonyCouncil
         /// <summary>The newest of the things built.</summary>
         public override Thing Showpiece(Map map) => AmbitionScenes.Newest(map, Pred);
 
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Pred);
+
         public override string Describe(Map map, float baseline)
         {
             int have = Avail.ColonyCount(map, Pred) - (int)baseline;
@@ -217,6 +247,8 @@ namespace ColonyCouncil
 
         /// <summary>The newest cooler.</summary>
         public override Thing Showpiece(Map map) => AmbitionScenes.Newest(map, d => d.thingClass != null && typeof(Building_Cooler).IsAssignableFrom(d.thingClass));
+
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsCooler, "Cooler");
 
         public override string Describe(Map map, float baseline) => "CC_Goal_Freezer".Translate();
     }
@@ -240,6 +272,8 @@ namespace ColonyCouncil
         /// <summary>The newest sun lamp or growing basin.</summary>
         public override Thing Showpiece(Map map) => AmbitionScenes.Newest(map, d => Avail.IsSunLamp(d) || Avail.IsHydroponics(d));
 
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsSunLamp, "SunLamp") ?? Avail.BestBuildable(map, Avail.IsHydroponics);
+
         public override string Describe(Map map, float baseline) => "CC_Goal_Greenhouse".Translate();
     }
 
@@ -248,6 +282,8 @@ namespace ColonyCouncil
         public int count = 5;
 
         public override bool Possible(Map map) => Avail.AnyBuildable(map, Avail.IsJoyGiver);
+
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsJoyGiver, "HorseshoesPin");
 
         public override float Progress(Map map, float baseline) => Ratio(Avail.JoyKindsOnMap(map), count);
 
@@ -338,6 +374,58 @@ namespace ColonyCouncil
 
         public override float Progress(Map map, float baseline) => Ratio(Count(map, kind), Wanted(map));
 
+        public override ThingDef Pictured(Map map) => PictureOf(map, kind);
+
+        /// <summary>
+        /// The thing a stock is of, for its picture: the medicine, meals, silver, firewood or drink the colony keeps most of where
+        /// several count (any mod's alike), a named thing as itself. Null for none the game knows.
+        /// </summary>
+        public static ThingDef PictureOf(Map map, string kind)
+        {
+            switch (kind)
+            {
+                case "medicine":
+                    return MostOf(map, medicines ??= DefDatabase<ThingDef>.AllDefsListForReading.Where(d => d.IsMedicine).ToList()) ?? ThingDefOf.MedicineHerbal;
+                case "meals":
+                case "fooddays":
+                    return ThingDefOf.MealSimple;
+                case "finemeals":
+                    return ThingDefOf.MealFine;
+                case "lavishmeals":
+                    return DefDatabase<ThingDef>.GetNamedSilentFail("MealLavish") ?? ThingDefOf.MealFine;
+                case "herbal":
+                    return ThingDefOf.MedicineHerbal;
+                case "silver":
+                    return ThingDefOf.Silver;
+                case "alcohol":
+                    return MostOf(map, Alcohol) ?? DefDatabase<ThingDef>.GetNamedSilentFail("Beer") ?? Alcohol.FirstOrDefault();
+                case "firewood":
+                    return MostOf(map, Goal_Woodpile.FirewoodDefs) ?? ThingDefOf.WoodLog;
+                default:
+                    return DefDatabase<ThingDef>.GetNamedSilentFail(kind);
+            }
+        }
+
+        private static List<ThingDef> medicines;
+
+        /// <summary>Of these, the one the colony has most of in its stores; null when it has none of any.</summary>
+        private static ThingDef MostOf(Map map, IEnumerable<ThingDef> defs)
+        {
+            if (map?.resourceCounter == null) return null;
+            ThingDef best = null;
+            int most = 0;
+            foreach (var d in defs)
+            {
+                int n = map.resourceCounter.GetCount(d);
+                if (n > most)
+                {
+                    most = n;
+                    best = d;
+                }
+            }
+            return best;
+        }
+
         public override string Describe(Map map, float baseline)
         {
             string label = ("CC_Stock_" + kind).CanTranslate() ? ("CC_Stock_" + kind).Translate().Resolve() : DefDatabase<ThingDef>.GetNamedSilentFail(kind)?.label ?? kind;
@@ -356,6 +444,8 @@ namespace ColonyCouncil
             map.listerBuildings.ColonistsHaveResearchBench() && DefDatabase<ResearchProjectDef>.AllDefsListForReading.Count(r => !r.IsFinished && r.CanStartNow) >= count;
 
         public override float Baseline(Map map) => Finished();
+
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsResearchBench, "SimpleResearchBench");
 
         public override float Progress(Map map, float baseline) => Ratio(Finished() - baseline, count);
 
@@ -410,6 +500,8 @@ namespace ColonyCouncil
         /// <summary>The newest work of art.</summary>
         public override Thing Showpiece(Map map) => AmbitionScenes.Newest(map, d => d.IsArt);
 
+        public override ThingDef Pictured(Map map) => BuiltOr(map, d => Avail.IsWorkstationFor(d, SkillDefOf.Artistic));
+
         public override string Describe(Map map, float baseline) => "CC_Goal_SharedArt".Translate(count, WishWorker_Artwork.SharedArtCount(map));
     }
 
@@ -442,6 +534,8 @@ namespace ColonyCouncil
 
         private static float Stored(Map map) => map.powerNetManager.AllNetsListForReading.Sum(n => n.CurrentStoredEnergy());
 
+        public override ThingDef Pictured(Map map) => BuiltOr(map, d => d.GetCompProperties<CompProperties_Battery>() != null, "Battery");
+
         public override float Progress(Map map, float baseline) => Ratio(Stored(map), storedWd);
 
         public override string Describe(Map map, float baseline) => "CC_Goal_Power".Translate(storedWd.ToString("0"), Stored(map).ToString("0"));
@@ -451,6 +545,8 @@ namespace ColonyCouncil
     {
         public override bool Possible(Map map) =>
             SeasonUtil.HasSeasons(map) && Avail.AnyBuildable(map, Avail.IsHeater) && SeasonUtil.MinTempNextTwelfths(map, 4) < 0f;
+
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsHeater, "Heater", "Brazier", "Campfire");
 
         private static int Count(Map map, out int total)
         {
@@ -482,6 +578,8 @@ namespace ColonyCouncil
 
         public override bool Possible(Map map) => RoomUtil.RoomsWithRole(map, RoomUtil.Kitchen).Any();
 
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsCookingStation);
+
         public override float Progress(Map map, float baseline)
         {
             var kitchens = RoomUtil.RoomsWithRole(map, RoomUtil.Kitchen).ToList();
@@ -512,6 +610,8 @@ namespace ColonyCouncil
 
         public override float Progress(Map map, float baseline) => Ratio(Share(map), share);
 
+        public override ThingDef Pictured(Map map) => ThingDefOf.Wall;
+
         public override string Describe(Map map, float baseline) => "CC_Goal_SafeWalls".Translate(share.ToStringPercent(), Share(map).ToStringPercent());
     }
 
@@ -526,6 +626,8 @@ namespace ColonyCouncil
         }
 
         public override bool Possible(Map map) => Avail.AnyBuildable(map, Avail.IsLight);
+
+        public override ThingDef Pictured(Map map) => BuiltOr(map, Avail.IsLight, "StandingLamp", "TorchLamp");
 
         public override float Progress(Map map, float baseline) => Dark(map) == 0 ? 1f : 0.3f;
 
