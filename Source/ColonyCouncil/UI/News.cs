@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using LudeonTK;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -554,11 +555,48 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>One piece of news: its line, and "Go there" when its place can still be gone to. Returns the height.</summary>
+        /// <summary>Who or what each piece is about (a person, a thing, a place on the world), found once a piece.</summary>
+        private readonly Dictionary<NewsItem, object> about = new Dictionary<NewsItem, object>();
+
+        private object About(NewsItem item)
+        {
+            if (about.TryGetValue(item, out var o)) return o;
+            o = null;
+            try
+            {
+                var t = item.look?.TryGetPrimaryTarget() ?? GlobalTargetInfo.Invalid;
+                if (t.HasThing && t.Thing != null) o = t.Thing;
+                else if (t.HasWorldObject && t.WorldObject != null)
+                {
+                    var pic = UiKitRegion.Of(t.WorldObject);
+                    if (pic.Has) o = pic;
+                }
+            }
+            catch (Exception)
+            {
+                o = null;
+            }
+            about[item] = o;
+            return o;
+        }
+
+        private const float PicSize = 24f;
+
+        /// <summary>The picture of who or what a piece is about: a person's face, a thing as the game draws it, a place by its world icon.</summary>
+        private static void Picture(Rect r, object o)
+        {
+            if (o is Pawn p) DialogsUi.Face(r, p);
+            else if (o is Thing t) DialogsUi.ThingPicture(r, t);
+            else if (o is UiKitRegion.Picture pic) UiKitRegion.Draw(r, pic);
+        }
+
+        /// <summary>One piece of news: who or what it is about by their picture, its line, and "Go there" when its place can still be gone to. Returns the height.</summary>
         private float Line(NewsItem item, float width, float y)
         {
             bool go = News.CanGo(item);
-            float textW = width - 12f - (go ? GoWidth + 8f : 0f);
+            var pic = About(item);
+            float textX = pic != null ? 12f + PicSize + 6f : 12f;
+            float textW = width - textX - (go ? GoWidth + 8f : 0f);
             Text.Font = GameFont.Small;
             float h = Mathf.Max(28f, Text.CalcHeight(item.text, textW) + 6f);
             var row = new Rect(0f, y, width, h);
@@ -568,7 +606,8 @@ namespace ColonyCouncil
                 item.look.TryHighlight();
             }
             Widgets.DrawBoxSolid(new Rect(2f, y + 6f, 3f, h - 12f), Tint(item));
-            Widgets.Label(new Rect(12f, y + 3f, textW, h - 3f), item.text);
+            if (pic != null) Picture(new Rect(12f, y + 3f, PicSize, PicSize), pic);
+            Widgets.Label(new Rect(textX, y + 3f, textW, h - 3f), item.text);
             if (go)
             {
                 var b = new Rect(width - GoWidth, y + (h - 24f) / 2f, GoWidth, 24f);

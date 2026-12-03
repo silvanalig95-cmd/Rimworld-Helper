@@ -311,8 +311,8 @@ namespace ColonyCouncil
             return plan;
         }
 
-        /// <summary>The starting kit lying on the map that comes along, in words: "450 steel, 30 medicine".</summary>
-        public static string KitWords(LandingPlan plan)
+        /// <summary>The starting kit lying on the map that comes along, each kind in its material with how much of it ("450 steel, 30 medicine"), the most first.</summary>
+        public static List<(ThingDef def, ThingDef stuff, int count)> KitCounts(LandingPlan plan)
         {
             var sums = new Dictionary<(ThingDef, ThingDef), int>();
             foreach (var (thing, count, _) in plan.loose)
@@ -322,7 +322,7 @@ namespace ColonyCouncil
                 sums.TryGetValue(key, out int n);
                 sums[key] = n + count;
             }
-            return string.Join(", ", sums.OrderByDescending(kv => kv.Value).Select(kv => GenLabel.ThingLabel(kv.Key.Item1, kv.Key.Item2, kv.Value)));
+            return sums.OrderByDescending(kv => kv.Value).Select(kv => (kv.Key.Item1, kv.Key.Item2, kv.Value)).ToList();
         }
 
         // ================= The move =================

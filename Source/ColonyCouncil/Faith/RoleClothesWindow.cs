@@ -286,14 +286,22 @@ namespace ColonyCouncil
             x += 44f;
             bool dim = !current && !row.allowed;
             bool outOfReach = !RoleClothesMath.Reachable(row.reach);
-            // The first line: the name, and on the right whether the colony has one (and if it is out of reach, or kept).
-            string right = row.has + (outOfReach ? "  ·  " + outTag : row.reach == RoleClothesMath.Reach.CalledFor ? "  ·  " + keptTag : "");
-            Text.Font = GameFont.Tiny;
-            float rw = Mathf.Min(r.width * 0.45f, Text.CalcSize(right).x + 6f);
-            Text.Font = GameFont.Small;
-            UiKit.LabelFit(new Rect(x, r.y + 3f, r.xMax - x - rw - 8f, 24f), row.label, dim ? UiKit.Faint : current && !row.met && pawn != null ? UiKit.Soon : Color.white);
-            UiKit.LabelFit(new Rect(r.xMax - rw - 4f, r.y + 3f, rw, 24f), right, outOfReach ? UiKit.Sour : row.reach == RoleClothesMath.Reach.Has ? UiKit.Warm : UiKit.Faint, GameFont.Tiny,
-                TextAnchor.MiddleRight);
+            // The first line: the name, and on the right as pills whether the colony has one, and if it is out of reach or kept.
+            float pr = r.xMax - 4f, py = r.y + 3f + (24f - UiKit.PillHeight) / 2f, room = r.width * 0.45f;
+            string tag = outOfReach ? outTag : row.reach == RoleClothesMath.Reach.CalledFor ? keptTag : null;
+            if (tag != null)
+            {
+                var tagColor = outOfReach ? UiKit.Sour : UiKit.Gold;
+                float tw = Mathf.Min(room, UiKit.PillWidth(tag, null, tagColor));
+                UiKit.Pill(pr - tw, py, tag, tagColor, null, null, tw);
+                pr -= tw + 4f;
+                room -= tw + 4f;
+            }
+            var hasColor = row.reach == RoleClothesMath.Reach.Has ? UiKit.Warm : UiKit.Faint;
+            float hw = Mathf.Min(Mathf.Max(0f, room), UiKit.PillWidth(row.has, null, hasColor));
+            if (hw > 30f) UiKit.Pill(pr - hw, py, row.has, hasColor, null, null, hw);
+            pr -= hw + 4f;
+            UiKit.LabelFit(new Rect(x, r.y + 3f, Mathf.Max(0f, pr - x - 4f), 24f), row.label, dim ? UiKit.Faint : current && !row.met && pawn != null ? UiKit.Soon : Color.white);
             // The second line: how to come by it, or why it can't take the place of the one replaced.
             string second = dim && !row.why.NullOrEmpty() ? row.why : row.how.CapitalizeFirst();
             UiKit.LabelFit(new Rect(x, r.y + 25f, r.xMax - x - 8f, 22f), second, dim ? UiKit.Soon : outOfReach ? UiKit.Sour : UiKit.Faint, GameFont.Tiny);

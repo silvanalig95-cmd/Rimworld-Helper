@@ -111,6 +111,16 @@ NAMES = {
     "mine": ["Mine.png"],
     "tame": ["Tame.png"],
     "cut plants": ["CutPlants.png"],
+    # The dialogs' review (docs/ui-review/dialogs.md): the growing zone's designator for a colony's fields, an animal, and
+    # the clothes a role asks for.
+    "growing zone": ["ZoneCreate Growing.png"],
+    "alpaca": ["Alpaca east.png"],
+    "cat": ["Cat east.png"],
+    "robe": ["Robe.png"],
+    "crown": ["Crown.png"],
+    "coronet": ["Coronet.png"],
+    "cape": ["Cape.png"],
+    "hood": ["Hood.png"],
 }
 
 _memo = {}

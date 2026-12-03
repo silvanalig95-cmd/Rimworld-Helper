@@ -182,6 +182,10 @@ namespace ColonyCouncil
 
         private string Place => Foundings.PlaceName(tile, from);
 
+        /// <summary>The party as faces, and its best in each skill, worked out with the rows (not every frame).</summary>
+        private List<Pawn> party = new List<Pawn>();
+        private List<DialogsUi.SkillBest> partyBest = new List<DialogsUi.SkillBest>();
+
         private void Refresh()
         {
             if (!dirty && Time.realtimeSinceStartup - rowsAt < 1f) return;
@@ -189,6 +193,8 @@ namespace ColonyCouncil
             rowsAt = Time.realtimeSinceStartup;
             dirty = false;
             going.RemoveWhere(p => rows.All(r => r.pawn != p) || rows.First(r => r.pawn == p).cant != null);
+            party = rows.Where(r => going.Contains(r.pawn)).Select(r => r.pawn).ToList();
+            partyBest = DialogsUi.Best(party);
         }
 
         private void Toggle(FounderRow r)
@@ -300,10 +306,9 @@ namespace ColonyCouncil
                 UiKit.LabelFit(new Rect(row.x + 68f, row.y + 20f, w - 190f, 18f), sub, UiKit.Faint, GameFont.Tiny);
                 if (r.grown && r.cant == null)
                 {
-                    var chip = new Rect(row.xMax - 118f, row.y + 9f, 114f, 22f);
-                    Color c = r.wish == FoundingWish.Go ? UiKit.Good : r.wish == FoundingWish.Stay ? UiKit.Warn : UiKit.Faint;
+                    // Their wish as a pill in its colour (amber when the choice goes against it).
                     bool against = FoundingMath.AgainstWish(r.wish, on);
-                    UiKit.LabelFit(chip, (against ? "CC_Found_Against" : "CC_Found_Wish_" + r.wish).Translate().Resolve(), against ? UiKit.Warn : c, GameFont.Tiny, TextAnchor.MiddleRight);
+                    DialogsUi.WishPill(row.xMax - 4f, row.y + (40f - UiKit.PillHeight) / 2f, r.wish, against);
                     string tip = ("CC_Found_Wish_" + r.wish).Translate().Resolve().CapitalizeFirst() + (r.reasons.Count > 0 ? ":\n" + string.Join("\n", r.reasons.Select(x => "  - " + x)) : ".");
                     if (against) tip += "\n\n" + (on ? "CC_Found_AgainstSent" : "CC_Found_AgainstKept").Translate(r.pawn.Named("PAWN")).Resolve();
                     TooltipHandler.TipRegion(row, tip);
@@ -325,6 +330,13 @@ namespace ColonyCouncil
             y += UiKit.SectionTitle(0f, y, w, "CC_Found_ThePlace".Translate().Resolve(), Icons.World) + 2f;
             foreach (var f in facts) y += UiKit.Paragraph(4f, y, w - 8f, f, Color.white) + 2f;
             y += 8f;
+            // The party: who goes as faces, and the best of them in each skill.
+            if (party.Count > 0)
+            {
+                y += UiKit.SectionTitle(0f, y, w, "CC_UiDlg_Party".Translate().Resolve(), Icons.People, null, party.Count.ToStringCached()) + 2f;
+                y += DialogsUi.Faces(4f, y, w - 8f, party, 28f, UiKit.Gold) + 6f;
+                y += DialogsUi.Skills(4f, y, w - 8f, partyBest) + 8f;
+            }
             // How they go.
             int goingCount = going.Count;
             if (goingCount > 0)
@@ -347,6 +359,7 @@ namespace ColonyCouncil
                 if (was != newcomers) dirty = true;
                 y += 26f;
                 string price;
+                bool paid = false;
                 if (handOver) price = "CC_HandOver_NewcomersFree".Translate().Resolve();
                 else if (!keepOld) price = "CC_Found_NewcomersFree".Translate().Resolve();
                 else if (!NewcomersMayCome)
@@ -355,7 +368,17 @@ namespace ColonyCouncil
                     price = "CC_Found_NewcomersNotYet".Translate(GenDate.DateFullStringAt(Find.TickManager.TicksAbs + Math.Max(0, next - Find.TickManager.TicksGame),
                         Find.WorldGrid.LongLatOf(from.Tile)).Named("DATE")).Resolve();
                 }
-                else price = "CC_Found_NewcomersPrice".Translate(FoundingMath.MinPassage.Named("SILVER"), Homes.Name(from).Named("HOME")).Resolve();
+                else
+                {
+                    price = "CC_Found_NewcomersPrice".Translate(FoundingMath.MinPassage.Named("SILVER"), Homes.Name(from).Named("HOME")).Resolve();
+                    paid = true;
+                }
+                // Their passage, at least so much silver each, as a chip with the silver's own icon.
+                if (paid)
+                {
+                    DialogsUi.Silver(4f, y, FoundingMath.MinPassage, "CC_UiDlg_EachAtLeast".Translate().Resolve());
+                    y += DialogsUi.ChipH + 4f;
+                }
                 y += UiKit.Paragraph(4f, y, w - 8f, price + " " + "CC_Found_NewcomersWhen".Translate().Resolve(), UiKit.Faint, GameFont.Tiny) + 8f;
                 if (newcomers) y = DrawStart(w, y);
             }

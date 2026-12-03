@@ -231,6 +231,9 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>The columns that are prices in silver (the last and best a good sold and was bought for).</summary>
+        private static bool Money(Col c) => c == Col.LastSold || c == Col.LastBought || c == Col.BestSold || c == Col.BestBought;
+
         private void Header(Rect r)
         {
             float x = r.x;
@@ -242,7 +245,20 @@ namespace ColonyCouncil
                 if (Mouse.IsOver(cell)) Widgets.DrawHighlight(cell);
                 GUI.color = active ? UiKit.Gold : UiKit.Faint;
                 Text.Anchor = c.col == Col.Good ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
-                Widgets.Label(c.col == Col.Good ? new Rect(cell.x + 30f, cell.y, cell.width - 30f, cell.height) : cell, c.head.Truncate(cell.width));
+                var coin = Money(c.col) ? HiredUi.IconOf(ThingDefOf.Silver) : null;
+                if (coin != null)
+                {
+                    // A price column's head with the silver's own icon before it, the two centred together.
+                    float lw = Mathf.Min(UiKit.KeptWidth(c.head, GameFont.Tiny), cell.width - 20f);
+                    float ix = cell.center.x - (lw + 16f) / 2f;
+                    var tint = GUI.color;
+                    GUI.color = Color.white;
+                    GUI.DrawTexture(new Rect(ix, cell.center.y - 7f, 14f, 14f), coin, ScaleMode.ScaleToFit);
+                    GUI.color = tint;
+                    Text.Anchor = TextAnchor.MiddleLeft;
+                    Widgets.Label(new Rect(ix + 16f, cell.y, lw + 4f, cell.height), c.head.Truncate(lw + 4f));
+                }
+                else Widgets.Label(c.col == Col.Good ? new Rect(cell.x + 30f, cell.y, cell.width - 30f, cell.height) : cell, c.head.Truncate(cell.width));
                 GUI.color = Color.white;
                 if (active) Widgets.DrawBoxSolid(new Rect(cell.x + 2f, cell.yMax - 2f, cell.width - 4f, 2f), UiKit.Gold);
                 TooltipHandler.TipRegion(cell, c.tip + "\n\n" + W(active ? "CC_Trade_Market_Sorted" : "CC_Trade_Market_SortBy"));

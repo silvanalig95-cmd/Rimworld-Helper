@@ -154,6 +154,10 @@ namespace ColonyCouncil
         private DealSums sums = new DealSums();
         private int colonyNow, colonyAfter, traderNow, traderAfter;
         private readonly List<string> impacts = new List<string>();
+        /// <summary>What the colony gives and gets in this deal as chips, each good by its own picture with how many, the most worth first; and how many more.</summary>
+        private readonly List<DialogsUi.Item> giveItems = new List<DialogsUi.Item>(), getItems = new List<DialogsUi.Item>();
+        private string giveMore, getMore;
+        private const int DealChipsMost = 6;
         private List<(string text, string tip)> readouts = new List<(string, string)>();
         private CaravanUIUtility.CaravanInfo caravanInfo;
 
@@ -511,6 +515,8 @@ namespace ColonyCouncil
             impacts.Clear();
             var moved = new HashSet<ThingDef>();
             int sold = 0, bought = 0;
+            var give = new List<(Row row, int count, float worth)>();
+            var get = new List<(Row row, int count, float worth)>();
             foreach (var r in rows)
             {
                 var t = r.t;
@@ -520,9 +526,13 @@ namespace ColonyCouncil
                 bool sale = action == TradeAction.PlayerSells;
                 if (sale) sold++;
                 else bought++;
-                lines.Add(new DealLine(sale, Math.Abs(c), t.GetPriceFor(action), sale ? r.usualSell : r.usualBuy, r.value));
+                float price = t.GetPriceFor(action);
+                lines.Add(new DealLine(sale, Math.Abs(c), price, sale ? r.usualSell : r.usualBuy, r.value));
+                (sale ? give : get).Add((r, Math.Abs(c), Math.Abs(c) * price));
                 if (market && r.pawn == null) moved.Add(t.ThingDef);
             }
+            giveMore = DealChips(give, giveItems);
+            getMore = DealChips(get, getItems);
             sums = TradeWindowMath.Sum(lines);
             colonyNow = currency.CountHeldBy(Transactor.Colony);
             traderNow = currency.CountHeldBy(Transactor.Trader);
@@ -543,6 +553,23 @@ namespace ColonyCouncil
                 Sub(sellList);
                 Sub(buyList);
             }
+        }
+
+        /// <summary>A side of the deal as chips (each good by its own picture, as the game draws it, with how many), the most worth first; returns "and N more" for the rest, or null.</summary>
+        private static string DealChips(List<(Row row, int count, float worth)> side, List<DialogsUi.Item> into)
+        {
+            into.Clear();
+            var worths = new List<float>(side.Count);
+            foreach (var s in side) worths.Add(Math.Max(0.01f, s.worth));
+            var top = DialogsLooksMath.Top(worths, DealChipsMost, out int more);
+            foreach (int i in top)
+            {
+                var (row, count, worth) = side[i];
+                var thing = row.t.AnyThing;
+                string tip = W("CC_UiDlg_DealChipTip", row.label.Named("GOOD"), count.Named("COUNT"), Money(worth).Named("PRICE"));
+                into.Add(thing != null ? new DialogsUi.Item(thing, count.ToStringCached(), row.label, tip) : new DialogsUi.Item(row.t.ThingDef, count.ToStringCached(), row.label, tip));
+            }
+            return more > 0 ? W("CC_UiDlg_AndMore", more.Named("COUNT")) : null;
         }
 
         /// <summary>A caravan's mass, speed, food days, foraging and visibility after the trade: the game's own calculators, as its own screen reads them (here over every good, not only the ones its search shows).</summary>
@@ -1692,12 +1719,19 @@ namespace ColonyCouncil
         private float Summary(float x, float y, float w)
         {
             if (!sums.Any) return Para(x, y, w, K("CC_TradeWin_DealEmpty"), UiKit.Faint, GameFont.Tiny);
+            // Each side's words, and under them what it is as chips: each good by its own picture with how many.
             if (sums.soldPieces > 0)
+            {
                 y = Para(x, y, w, W("CC_TradeWin_Give", sums.soldPieces.Named("COUNT"), Money(sums.soldValue).Named("VALUE"), Money(sums.soldSilver).Named("SILVER"),
                     sums.SoldShare.ToStringPercent().Named("SHARE")), UiKit.Ink);
+                y += DialogsUi.Items(x, y, w, giveItems, giveMore, w) + 4f;
+            }
             if (sums.boughtPieces > 0)
+            {
                 y = Para(x, y, w, W("CC_TradeWin_Get", sums.boughtPieces.Named("COUNT"), Money(sums.boughtValue).Named("VALUE"), Money(sums.boughtSilver).Named("SILVER"),
                     sums.BoughtShare.ToStringPercent().Named("SHARE")), UiKit.Ink);
+                y += DialogsUi.Items(x, y, w, getItems, getMore, w) + 4f;
+            }
             // The net silver as the game counts it for the silver row (its own rounding of the total).
             int net = colonyAfter - colonyNow;
             y = Para(x, y, w, net == 0 ? W("CC_TradeWin_NetEven") : W(net > 0 ? "CC_TradeWin_NetIn" : "CC_TradeWin_NetOut", Mathf.Abs(net).ToStringCached().Named("COUNT")),
@@ -1801,14 +1835,24 @@ namespace ColonyCouncil
             Widgets.Label(new Rect(inner.x, inner.y, inner.width, 18f), K("CC_TradeWin_WalletTitle"));
             Text.Font = GameFont.Medium;
             float numY = inner.y + 18f;
+            // The silver's own icon before the numbers (the player: "show the silver symbol as well next to it"); none when the
+            // deal is paid in the Empire's favour.
+            float nx = inner.x;
+            var coin = TradeSession.TradeCurrency == TradeCurrency.Silver ? HiredUi.IconOf(ThingDefOf.Silver) : null;
+            if (coin != null)
+            {
+                GUI.color = Color.white;
+                GUI.DrawTexture(new Rect(nx, numY + 2f, 30f, 30f), coin, ScaleMode.ScaleToFit);
+                nx += 36f;
+            }
             string now = colonyNow.ToStringCached(), after = colonyAfter.ToStringCached();
             GUI.color = UiKit.Ink;
             float nowW = Text.CalcSize(now).x;
-            Widgets.Label(new Rect(inner.x, numY, nowW + 4f, 34f), now);
+            Widgets.Label(new Rect(nx, numY, nowW + 4f, 34f), now);
             GUI.color = UiKit.Faint;
-            Widgets.Label(new Rect(inner.x + nowW + 8f, numY, 30f, 34f), "→");
+            Widgets.Label(new Rect(nx + nowW + 8f, numY, 30f, 34f), "→");
             GUI.color = shortOurs ? Short : colonyAfter < colonyNow ? UiKit.Gold : UiKit.Good;
-            Widgets.Label(new Rect(inner.x + nowW + 38f, numY, inner.width - nowW - 38f, 34f), after);
+            Widgets.Label(new Rect(nx + nowW + 38f, numY, inner.xMax - nx - nowW - 38f, 34f), after);
             Text.Font = GameFont.Small;
             float lineY = numY + 34f;
             int diff = colonyAfter - colonyNow;
