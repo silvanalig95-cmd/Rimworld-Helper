@@ -1265,6 +1265,18 @@ most sense." So, in this order, three builds at a time:
   The player's picks: turning with Q and E and the mouse wheel too (the wheel turns instead of zooming only while a group
   is held); a click moves what fits and leaves the rest where it stands; what stands on or against a selected piece
   (pots on a table, a lamp on a wall) comes along even if not selected.
+- **Fixed (3 December 2026, the player's report; released with the next round): camps slept on the ground before their
+  beds were built.** The player, with a screenshot of a camp's tent and bedroll plans unbuilt, its stacks of materials
+  lying by them, in the rain: "camps do rather sleep on the floor than finish their beds first before going to sleep".
+  `CampWork`'s job giver put sleep (`NpcRhythmMath.Sleeps`: below 0.2 rest, or at night below 0.95) before any building,
+  so a camp that arrived in the evening lay down on the ground by the fire with its beds still plans. Now, while the
+  camp is going up (`CampPhase.Building`) and a grown-up has no bed of their own (`Camp.BedFor`), bedtime first sends
+  them to the camp's unbuilt beds and tents that are beds, nearest first (`CampWork.BedWork`, the same `BuildStep` as
+  the day's building: their own materials carried, the frame set down, built), and they sleep in it once it stands;
+  worn out (below `NpcRhythmMath.BedFirstFloor`, 0.1 rest) or with nothing they can build it with, they sleep where they
+  are, as before; a child sleeps. The rule is `NpcRhythmMath.BedFirst`, mirrored in `Need` (`CamperFacts.bedUnbuilt`).
+  Tents of walls (two to a tent, with a door) are not waited for: their bedrolls are. Almanac: the camps' day. Tests:
+  NpcRhythmTests.
 - **Fixed (3 December 2026, found by the faction census; released with the next round): the hand-over medieval people
   dressed as dark elves.** `HandOverPeoples.Lend` gives Rimfolk's medieval (and spacer) hand-over people the pawn groups
   and traders of a loaded mod's people of that age; with the player's mods it picked the elves' `DevDesigner_DarkElvesFaction`

@@ -132,7 +132,16 @@ namespace ColonyCouncil
                 var watch = camp.WatchJob(pawn);
                 if (watch != null) return camp.Doing(pawn, CampDoing.Watch, watch);
             }
-            if (rest != null && NpcRhythmMath.Sleeps(part, rest.CurLevelPercentage)) return camp.Doing(pawn, CampDoing.Sleep, Sleep(camp, pawn));
+            if (rest != null && NpcRhythmMath.Sleeps(part, rest.CurLevelPercentage))
+            {
+                // Setting up with their bed not built yet: they finish it first and sleep in it, unless worn out (NpcRhythmMath.BedFirst).
+                if (NpcRhythmMath.BedFirst(camp.phase == CampPhase.Building, true, !adult, rest.CurLevelPercentage) && camp.BedFor(pawn) == null)
+                {
+                    var bedWork = BedWork(camp, pawn);
+                    if (bedWork != null) return camp.Doing(pawn, CampDoing.Build, bedWork);
+                }
+                return camp.Doing(pawn, CampDoing.Sleep, Sleep(camp, pawn));
+            }
             if (adult)
             {
                 // Packing up in their last hours: bedrolls, tents and furniture uninstalled and carried (CampPack.cs); the orderly
@@ -244,6 +253,28 @@ namespace ColonyCouncil
             // Short of something the land gives: a tree felled, rock mined, stone dressed (CampGather.cs).
             return camp.GatherForBuildJob(pawn);
         }
+
+        /// <summary>
+        /// Their beds before they sleep (NpcRhythmMath.BedFirst): the camp's unbuilt beds and tents that are beds, nearest first,
+        /// each a step of building (BuildStep: their materials carried to it, the frame set down, built). Null when none is
+        /// left or none can be worked on now (nothing to build it with), and they sleep.
+        /// </summary>
+        private static Job BedWork(Camp camp, Pawn pawn)
+        {
+            if (!CanBuild(pawn) && pawn.WorkTagIsDisabled(WorkTags.Hauling)) return null;
+            var beds = camp.Unfinished().Where(IsBedWork).ToList();
+            if (beds.Count == 0) return null;
+            var goods = camp.BuildGoods();
+            foreach (var t in beds.OrderBy(t => t.Position.DistanceToSquared(pawn.Position)))
+            {
+                var job = BuildStep(camp, pawn, t, goods, out _);
+                if (job != null) return job;
+            }
+            return null;
+        }
+
+        /// <summary>A blueprint or frame of a bed (a bedroll, a bed, a tent that is a bed).</summary>
+        public static bool IsBedWork(Thing t) => t?.def?.entityDefToBuild is ThingDef d && d.IsBed;
 
         /// <summary>Construction is open to this camper (their story and health allow it).</summary>
         public static bool CanBuild(Pawn pawn) => pawn != null && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Construction);

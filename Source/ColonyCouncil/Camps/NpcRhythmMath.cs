@@ -97,6 +97,8 @@ namespace ColonyCouncil
         public bool settingUp, living;
         /// <summary>In their first hours at the spot, after the road.</summary>
         public bool afterRoad;
+        /// <summary>Setting up, their bed (a bedroll, a tent, a bed in their hut) still stands as a plan or a frame they can work on.</summary>
+        public bool bedUnbuilt;
         public float food, rest;
         public float temperature;
         public bool rain;
@@ -272,6 +274,17 @@ namespace ColonyCouncil
 
         /// <summary>To bed now: worn out at any hour, or their own night and not fully rested.</summary>
         public static bool Sleeps(CampHour part, float rest) => rest < 0.2f || (part == CampHour.Night && rest < 0.95f);
+
+        /// <summary>Worn out below this rest, they lie down where they are even with their bed unbuilt.</summary>
+        public const float BedFirstFloor = 0.1f;
+
+        /// <summary>
+        /// Bedtime comes while the camp is still going up and their bed is not built: a grown-up finishes it first (carries
+        /// their materials to it, builds it) and sleeps in it, rather than on the ground beside it (the player, 3 December
+        /// 2026: "camps do rather sleep on the floor than finish their beds first before going to sleep"); worn out, they
+        /// sleep where they are. A child sleeps.
+        /// </summary>
+        public static bool BedFirst(bool settingUp, bool bedUnbuilt, bool child, float rest) => settingUp && bedUnbuilt && !child && rest >= BedFirstFloor;
 
         /// <summary>A visitor of Rimfolk's takes a stint of the work they came for when it comes up: the industrious nearly always, the lazy one time in two.</summary>
         public static float WorkStintChance(int industry) => Clamp(0.72f + 0.1f * industry, 0.45f, 0.95f);
@@ -546,12 +559,12 @@ namespace ColonyCouncil
             return true;
         }
 
-        /// <summary>What their needs and turns call for before any choice: a meal, their turn at the watch, their bed; None when nothing does.</summary>
+        /// <summary>What their needs and turns call for before any choice: a meal, their turn at the watch, their bed (built first while setting up); None when nothing does.</summary>
         public static CampDoing Need(CamperFacts f, NpcRhythm r, bool hasMeal, bool watchTurn)
         {
             if (hasMeal && f.food < MealBelow(f.part, r)) return CampDoing.Eat;
             if (watchTurn && !f.child && f.rest > WatchRestFloor) return CampDoing.Watch;
-            if (Sleeps(f.part, f.rest)) return CampDoing.Sleep;
+            if (Sleeps(f.part, f.rest)) return BedFirst(f.settingUp, f.bedUnbuilt, f.child, f.rest) ? CampDoing.Build : CampDoing.Sleep;
             return CampDoing.None;
         }
 

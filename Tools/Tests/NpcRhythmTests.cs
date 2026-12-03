@@ -156,6 +156,18 @@ public static class NpcRhythmTests
             "a meal when hungry at their mealtime, if they have one");
         C(NpcRhythmMath.Need(F(f => f.rest = 0.6f, CampHour.Night), a, true, true) == CampDoing.Watch && NpcRhythmMath.Need(F(f => f.rest = 0.2f, CampHour.Night), a, true, true) == CampDoing.Sleep,
             "their turn at the watch before their sleep, unless worn out");
+        // Bedtime while setting up, their bed still a plan (the player, 3 December 2026): they finish it first, unless worn out.
+        C(NpcRhythmMath.Need(F(f => { f.rest = 0.6f; f.settingUp = true; f.living = false; f.bedUnbuilt = true; }, CampHour.Night), a, true, false) == CampDoing.Build,
+            "bedtime while setting up with their bed unbuilt: they build it first");
+        C(NpcRhythmMath.Need(F(f => { f.rest = 0.05f; f.settingUp = true; f.living = false; f.bedUnbuilt = true; }, CampHour.Night), a, true, false) == CampDoing.Sleep,
+            "worn out, they sleep where they are");
+        C(NpcRhythmMath.Need(F(f => { f.rest = 0.6f; f.settingUp = true; f.living = false; f.bedUnbuilt = false; }, CampHour.Night), a, true, false) == CampDoing.Sleep
+          && NpcRhythmMath.Need(F(f => { f.rest = 0.6f; f.bedUnbuilt = true; }, CampHour.Night), a, true, false) == CampDoing.Sleep,
+            "their bed built, or the camp long put up, they sleep");
+        C(NpcRhythmMath.Need(F(f => { f.rest = 0.6f; f.child = true; f.settingUp = true; f.living = false; f.bedUnbuilt = true; }, CampHour.Night), a, true, false) == CampDoing.Sleep,
+            "a child sleeps");
+        C(!NpcRhythmMath.BedFirst(true, true, false, NpcRhythmMath.BedFirstFloor - 0.01f) && NpcRhythmMath.BedFirst(true, true, false, NpcRhythmMath.BedFirstFloor)
+          && NpcRhythmMath.BedFirstFloor < 0.2f, "the floor sits below the rest at which anyone lies down in the day");
 
         // ---------------- The watch in turns ----------------
 
