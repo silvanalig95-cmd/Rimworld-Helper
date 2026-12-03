@@ -11,7 +11,7 @@ the words from the English language files, the prices and odds from the knobs in
 are HiredWorldMath.QualityOdds, ported), and Rimfolk's glyphs from Textures/ColonyCouncil/Icons, so the preview follows
 them. It is not the game's own rendering: the game's icons (silver, steel, a longsword, a parka, a sculpture, an armchair,
 the letter, the materials), the peoples' icons, the world map under the sketch and the portraits are drawn as simple
-stand-ins, and the fonts and wrapping are close, not exact.
+stand-ins where the RimWorld wiki has no copy (Tools/preview_icons.py), and the fonts and wrapping are close, not exact.
 
 The sample (invented, to show the parts): two outriders of the Fenwatch Rangers out seven days looking for ruins; an order
 of 200 steel from Brackwater of the Saltmere Traders, half paid up front; a good steel longsword commissioned from a guild
@@ -27,6 +27,10 @@ import re
 import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
+
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from preview_icons import paste as game_paste  # the game's own icons from the RimWorld wiki, or None offline
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "Source", "ColonyCouncil")
@@ -334,6 +338,27 @@ def ruins(x, y, s=16):
         d.rectangle([x + (2 + i * 4.5) * k, y + (15 - hh) * k, x + (5 + i * 4.5) * k, y + 15 * k], fill=rgb("#a08a74"), outline=rgb("#6b5a4a"))
 
 
+def game_first(key, stand_in):
+    """The game's own icon for a thing where the wiki has it (Tools/preview_icons.py), else the drawn stand-in."""
+    def draw(x, y, s=16):
+        if not game_paste(img, key, x, y, int(s)):
+            stand_in(x, y, s)
+    return draw
+
+
+coin = game_first("silver", coin)
+steel = game_first("steel", steel)
+plasteel = game_first("plasteel", plasteel)
+sword = game_first("longsword", sword)
+spear = game_first("spear", spear)
+mace = game_first("mace", mace)
+bow = game_first("short bow", bow)
+gun = game_first("revolver", gun)
+parka = game_first("parka", parka)
+sculpture = game_first("small sculpture", sculpture)
+chair = game_first("armchair", chair)
+
+
 def gl(name, color=None):
     return lambda a, b, c: icon(name, a, b, c, color or HEAD)
 
@@ -638,8 +663,8 @@ chip(cx, y + 28, sword, "Crafting", "11")
 y += 64
 y = wheading(y, K("CC_Far_Win_Stuff"))
 cx = x1
-for i, (name, draw) in enumerate((("Steel", steel), ("Plasteel", plasteel), ("Silver", bar_of("#d8dce2", "#8a8e96")), ("Gold", bar_of("#e8c04a", "#a8802a")),
-                                  ("Uranium", bar_of("#6a8a6a", "#3a5a3a")))):
+for i, (name, draw) in enumerate((("Steel", steel), ("Plasteel", plasteel), ("Silver", game_first("silver", bar_of("#d8dce2", "#8a8e96"))), ("Gold", game_first("gold", bar_of("#e8c04a", "#a8802a"))),
+                                  ("Uranium", game_first("uranium", bar_of("#6a8a6a", "#3a5a3a"))))):
     cx += chip(cx, y, draw, name, None, i == 0) + 6
 y += 30
 # The quality hoped for, as pills in the game's quality colours, and the odds of each for the skill.

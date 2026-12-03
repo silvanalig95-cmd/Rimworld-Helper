@@ -473,8 +473,12 @@ namespace ColonyCouncil
         /// <summary>A place the scouts' finding put on the world map (ruins, a herd's grounds, an enemy camp) stays this many days unless visited (the game's own timeout).</summary>
         public const int ScoutSiteDays = 30;
 
-        /// <summary>What is left in ruins the scouts find, by its worth in silver (the game's own stockpile of things, between these).</summary>
-        public const float ScoutRuinsLootLeast = 250f, ScoutRuinsLootMost = 900f;
+        /// <summary>
+        /// What is left in ruins the scouts find, by its worth in silver (the game's own stockpile of things, between these). About
+        /// what the scouts cost on average, so that hiring them for ruins pays only with luck and the journey there (the player's
+        /// rule for hired help: prices that cost something real); 250 to 900 had made ruins a steady profit.
+        /// </summary>
+        public const float ScoutRuinsLootLeast = 150f, ScoutRuinsLootMost = 500f;
 
         /// <summary>
         /// A guide's wage for each day away with the caravan, by their people's age. A medieval guide on a ten-day journey: 120

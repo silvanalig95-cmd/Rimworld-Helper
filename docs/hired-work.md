@@ -421,7 +421,7 @@ at war with the colony, a running errand ends with nothing more owed. Everything
   and an enemy camp the map lacks are put there by the game's own site-making (`SiteMaker.MakeSite` on a free tile from
   `TileFinder.TryFindNewSiteTile` within the range, the game's `TimeoutComp` for `ScoutSiteDays` 30): ruins
   (`Rimfolk_ScoutedRuins`, a scatter of the game's old walls and the game's own stockpile of things worth `ScoutRuinsLootLeast`
-  250 to `ScoutRuinsLootMost` 900 near the middle), a herd's grounds (`Rimfolk_ScoutedHerd`, a herd of a grazing animal of that
+  150 to `ScoutRuinsLootMost` 500 near the middle), a herd's grounds (`Rimfolk_ScoutedHerd`, a herd of a grazing animal of that
   tile's biome, from the player's mods' animals with the game's, three to twelve, out in the open), or the game's own bandit
   camp (`SitePartDefOf.BanditCamp`) of a people at war with the colony at the storyteller's threat points. The site parts have
   no people of their own (`SitePartWorker_Scouted`, `GenStep_Scouted`), so visiting them is the colony's choice and harm comes
@@ -513,8 +513,8 @@ each; plain words for the cards, messages, letters and the window.
 
 In ServiceMath's one block ("The world and goods"): `ScoutDayWageByAge` 6, 9, 14, 20; `ScoutFindFeeByAge` 25, 40, 60, 90;
 `ScoutsMost` 3; `ScoutDays` 4, 7, 12; `ScoutTilesPerDay` 3; `ScoutFindBySeek` 0.55, 0.65, 0.75, 0.8, 0.85; `ScoutMoreEach` 0.08,
-`ScoutLongerEach` 0.015, `ScoutCallingMore` 0.1, `ScoutFindMost` 0.95; `ScoutSiteDays` 30; `ScoutRuinsLootLeast` 250,
-`ScoutRuinsLootMost` 900; `GuideDayWageByAge` 8, 12, 17, 24; `GuideSpeed` 0.85, `GuideAvoid` 0.5, `GuideWarnedPoints` 0.8,
+`ScoutLongerEach` 0.015, `ScoutCallingMore` 0.1, `ScoutFindMost` 0.95; `ScoutSiteDays` 30; `ScoutRuinsLootLeast` 150,
+`ScoutRuinsLootMost` 500; `GuideDayWageByAge` 8, 12, 17, 24; `GuideSpeed` 0.85, `GuideAvoid` 0.5, `GuideWarnedPoints` 0.8,
 `GuideForage` 1.3; `MessengerFeeByAge` 12, 20, 32, 48; `MessengerDayWageByAge` 5, 8, 12, 18; `MessengerPerLetter` 5;
 `MessengerHaste` 0.8; `MessengerDelayChance` 0.1, `MessengerDelayDays` 2, `MessengerLossChance` 0.03; `MessengerLettersMost`
 4; `MessengerWordTiles` 60, `MessengerWordDays` 3; `WarnGoodwill` 6, `WarnAllyGoodwill` 9, `WarnGapDays` 30, `WarnNearTiles`

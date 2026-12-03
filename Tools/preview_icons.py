@@ -86,6 +86,12 @@ NAMES = {
     "thrumbo": ["Thrumbo.png"],
     "muffalo": ["Muffalo east.png"],
     "healroot": ["Healroot.png"],
+    "short bow": ["Short bow.png"],
+    "great bow": ["Great bow.png"],
+    "small sculpture": ["Small sculpture.png"],
+    "large sculpture": ["Large sculpture.png"],
+    "armchair": ["Armchair.png"],
+    "stool": ["Stool.png"],
     # Buildings, furniture and floors (the planning window and the building windows' preview).
     "passive cooler": ["Passive cooler.png"],
     "dining chair": ["Dining chair south.png"],
