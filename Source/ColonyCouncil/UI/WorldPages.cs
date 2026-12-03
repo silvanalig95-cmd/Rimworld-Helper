@@ -264,7 +264,9 @@ namespace ColonyCouncil
     /// around it, the whole world) and "Letters lately" as chips; then the filters by a people, a town or a kind of event:
     /// History.Of for a people, History.At (and what the town itself did) for a town, the history's own words
     /// (History.Text) for each line, or the kind and who took part where it has none, each name it mentions a link to
-    /// its card and each day a link to the entry's own (UI/Cards/CardWords.HistoryLine). Built again when the history,
+    /// its card and each day a link to the entry's own (UI/Cards/CardWords.HistoryLine); beside each line its kind's glyph
+    /// and the people it is about by their own icon in their colour, so whose line it is shows at a glance (the colony's own
+    /// lines have none). Built again when the history,
     /// the scope or a filter changes, at most once a second. Its scope and filters are part of the way back
     /// (UI/Cards/Nav.cs). Pages other mods still add with MainTabWindow_World.Register are under its "More".
     /// </summary>
@@ -322,7 +324,13 @@ namespace ColonyCouncil
             public Color color;
             public ThingRef entry;
             public float width = -1f, h;
+            /// <summary>The people the line is about, by its own icon in its colour (UI/UiKitRegion.cs), and its name for the tooltip; none for the colony's own.</summary>
+            public UiKitRegion.Picture people;
+            public string peopleName;
         }
+
+        /// <summary>Where a line's words begin: after its date, its kind's glyph and its people's icon.</summary>
+        private const float TextX = DateW + 40f;
 
         private sealed class Running
         {
@@ -406,7 +414,7 @@ namespace ColonyCouncil
                         if (Mathf.Abs(r.width - w) >= 0.5f)
                         {
                             r.width = w;
-                            r.h = Mathf.Max(24f, LinkText.Height(r.text, w - DateW - 28f) + 4f);
+                            r.h = Mathf.Max(24f, LinkText.Height(r.text, w - TextX - 6f) + 4f);
                         }
                         // Only the rows on screen are drawn.
                         if (ry + r.h >= scroll.y && ry <= scroll.y + outRect.height)
@@ -416,7 +424,14 @@ namespace ColonyCouncil
                             UiKit.RowHover(row);
                             LinkText.Line(new Rect(4f, ry + 2f, DateW - 6f, 20f), r.date, UiKit.Faint, GameFont.Tiny);
                             UiKit.Icon(new Rect(DateW, ry + 4f, 14f, 14f), r.icon, r.color);
-                            LinkText.Draw(new Rect(DateW + 22f, ry + 2f, w - DateW - 28f, r.h), r.text, r.color);
+                            // Whose line it is: the people it is about by its own icon in its colour, named on hover.
+                            if (r.people.Has)
+                            {
+                                var pr = new Rect(DateW + 19f, ry + 3f, 16f, 16f);
+                                UiKitRegion.Draw(pr, r.people);
+                                TooltipHandler.TipRegion(pr, r.peopleName);
+                            }
+                            LinkText.Draw(new Rect(TextX, ry + 2f, w - TextX - 6f, r.h), r.text, r.color);
                             // A click on the row (not on a name) opens the entry's own card.
                             if (!r.entry.IsNone && Widgets.ButtonInvisible(row, false))
                             {
@@ -728,7 +743,7 @@ namespace ColonyCouncil
             string fam = HistoryKinds.Family(e.kind);
             // A line told for the chronicle or an answer shows as the chronicle shows it (ChronicleMath).
             int ck = ChronicleMath.KindOf(e.kind);
-            return new Row
+            var row = new Row
             {
                 entry = ThingRefs.Of(e),
                 date = CardWords.HistoryDate(e, true),
@@ -736,6 +751,48 @@ namespace ColonyCouncil
                 icon = ck >= 0 ? Icons.For((ChronicleKind)ck) : fam == HistoryKinds.Deed ? Icons.Trust ?? Icons.Chronicle : fam == HistoryKinds.Tie ? Icons.Promise : Icons.WorldEvent,
                 color = ck >= 0 ? UiKit.ChronicleColor((ChronicleKind)ck) : UiKit.WorldColor
             };
+            var f = PeopleOf(e);
+            if (f != null)
+            {
+                row.people = UiKitRegion.Of(f);
+                row.peopleName = f.Name;
+            }
+            return row;
+        }
+
+        private static readonly List<int> partyKinds = new List<int>();
+        private static readonly List<Ref> parties = new List<Ref>();
+
+        /// <summary>
+        /// The people a line of the history is about, for its icon: the first people among its place and those who took part,
+        /// else the people of the first town (UiKitRegionMath.LeadParty); never the colony's own, whose lines are its own.
+        /// </summary>
+        private static Faction PeopleOf(HistoryEntry e)
+        {
+            partyKinds.Clear();
+            parties.Clear();
+            var player = Faction.OfPlayerSilentFail;
+            var us = player != null ? Refs.Of(player) : Ref.None;
+            void Add(Ref r)
+            {
+                if (r.IsNone) return;
+                parties.Add(r);
+                partyKinds.Add(r == us ? -1 : (int)r.kind);
+            }
+            Add(e.place);
+            foreach (var a in e.actors) Add(a.who);
+            int i = UiKitRegionMath.LeadParty(partyKinds, (int)RefKind.People, (int)RefKind.Town);
+            if (i < 0) return null;
+            try
+            {
+                var r = parties[i];
+                var f = r.kind == RefKind.People ? Refs.Faction(r) : Refs.Town(r)?.Faction;
+                return f == null || f.IsPlayer || f.Hidden ? null : f;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
 
         /// <summary>A name for someone or somewhere in the history, while the game or the ledger still knows it; kept for the build.</summary>

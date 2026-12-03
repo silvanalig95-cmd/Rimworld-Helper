@@ -490,5 +490,6 @@
     <Compile Include="../../Source/ColonyCouncil/Weather/WeatherPageMath.cs" Link="WeatherPageMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Weather/WeatherChartMath.cs" Link="WeatherChartMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/EventPaceMath.cs" Link="EventPaceMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/UiKitRegionMath.cs" Link="UiKitRegionMath.cs" />
   </ItemGroup>
 </Project>

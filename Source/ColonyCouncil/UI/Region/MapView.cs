@@ -11,7 +11,8 @@ namespace ColonyCouncil
     /// Region → Map (docs/design/interface.md, "The region map as the hub"): the lens bar (Land, Stance and ties,
     /// Fortunes, Threats, Trade, Ours) and Map or List along the top, then the region map read through the lens
     /// (UI/RegionMapView.cs) or the lens's List: its rows in groups, nearest first within each (or all in one, closest
-    /// first, with its chip), every row opening its card in the drawer, its names links, "Show" picking it on the map, and
+    /// first, with its chip), every row opening its card in the drawer, its names links (a town's people known by name
+    /// after their faces), "Show" picking it on the map, and
     /// what came before at the foot. The lens's model
     /// (LensModel) is built at most once a second; rows are laid out once per width and drawn only in sight.
     /// </summary>
@@ -20,7 +21,7 @@ namespace ColonyCouncil
         private static Vector2 scroll;
         private static float height = 600f;
         private static readonly Folds folds = new Folds("past");
-        private const float RowH = 44f;
+        private const float RowH = 44f, FaceSize = 17f;
         private static AlmanacArticleDef article;
 
         /// <summary>The view in its rect: the lens bar and the modes, then the map or the List.</summary>
@@ -200,7 +201,17 @@ namespace ColonyCouncil
                 cx += UiKit.StateChip(cx, r.y + 4f, row.state, row.stateColor, right - cx) + 4f;
             if (row.moved != 0 && cx < right - 14f)
                 UiKit.Icon(new Rect(cx, r.y + 8f, 12f, 12f), row.moved > 0 ? Icons.TrendUp : Icons.TrendDown, row.moved > 0 ? UiKit.Good : UiKit.Bad);
-            if (!row.line.NullOrEmpty()) LinkText.Line(new Rect(x, r.y + 24f, tw, 18f), row.line, UiKit.Faint, GameFont.Tiny);
+            // The faces of those the line names (a town's people known by name), small and ringed in their regard, before it.
+            float lx = x;
+            if (row.faces != null)
+                for (int i = 0; i < row.faces.Count; i++)
+                {
+                    if (lx + FaceSize > x + tw * 0.4f) break;
+                    UiKit.Portrait(new Rect(lx, r.y + 24f, FaceSize, FaceSize), row.faces[i], row.faceRings[i]);
+                    lx += FaceSize + 2f;
+                }
+            if (lx > x) lx += 3f;
+            if (!row.line.NullOrEmpty()) LinkText.Line(new Rect(lx, r.y + 24f, Mathf.Max(0f, x + tw - lx), 18f), row.line, UiKit.Faint, GameFont.Tiny);
             if (!row.tip.NullOrEmpty()) TooltipHandler.TipRegion(new Rect(x, r.y + 22f, tw, 20f), row.tip);
             // Last, so the links, the act and "Show" keep their own clicks.
             if (!row.thing.IsNone && Widgets.ButtonInvisible(r, false))

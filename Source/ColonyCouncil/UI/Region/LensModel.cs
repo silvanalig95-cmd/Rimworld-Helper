@@ -25,6 +25,10 @@ namespace ColonyCouncil
         public Color stateColor;
         /// <summary>A second line, links allowed.</summary>
         public string line;
+        /// <summary>The faces before the second line (a town's people the colony knows by name, under Stance and ties), or null.</summary>
+        public List<Pawn> faces;
+        /// <summary>Each face's ring: how that person regards the colony.</summary>
+        public List<Color> faceRings;
         public string tip;
         /// <summary>A quiet note at the right (how far, when).</summary>
         public string note;
@@ -646,7 +650,7 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A town's people the colony knows by name on its row (the Stance list, which was the Neighbours page): each a
-        /// link with their title ("Edda Marsh, head"), and in the row's tooltip how each regards the colony.
+        /// link with their title ("Edda Marsh, head") after their faces, and in the row's tooltip how each regards the colony.
         /// </summary>
         private static void Notables(LensRow r, Settlement s)
         {
@@ -658,6 +662,12 @@ namespace ColonyCouncil
             {
                 string title = NotableBook.TitleOf(n);
                 string regard = NotableBook.RegardWords(NotableBook.Opinion(n));
+                // Their faces before the line, as many as the line names.
+                if (parts.Count < 4)
+                {
+                    (r.faces ??= new List<Pawn>()).Add(n.pawn);
+                    (r.faceRings ??= new List<Color>()).Add(NotableBook.RegardColor(NotableBook.Opinion(n)));
+                }
                 if (parts.Count < 4) parts.Add("CC_Lens_Notable".Translate(ThingRefs.Link(n.Name, ThingRefs.Of(n)).Named("NAME"), title.Named("TITLE")).Resolve());
                 tips.Add("CC_Lens_NotableTip".Translate(n.Name.Named("NAME"), title.Named("TITLE"), regard.Named("REGARD")).Resolve());
             }

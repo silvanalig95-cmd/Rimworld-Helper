@@ -13,7 +13,8 @@ namespace ColonyCouncil
     /// click away. Then, beside each other where the card is wide enough: on the left what it is about (its start, the rest
     /// a click away), what it means for the colony and what it makes likelier or rarer as chips, and the line of what
     /// happened: a dot a step, the colony's answers in gold under their questions with what they changed as chips (up in the
-    /// colour of good, down in the colour of bad, each with its arrow and words), the line going on dashed into what may come
+    /// colour of good, down in the colour of bad, each by the game's own picture of what it names: the silver's, the wood's, the
+    /// people's icon in its colour, the town's; UI/UiKitRegion.cs), the line going on dashed into what may come
     /// and how it may end; on the right where it lies (a small sketch of the region map's square, home in the middle and north
     /// up, the place on it or an arrow at its edge toward it, its words and "Show on the map"), who it concerns, and the
     /// colony's part.</para>
@@ -158,7 +159,7 @@ namespace ColonyCouncil
             bool quiet = m.kind == WorldSituationsPanel.MarkKind.Note;
             m.textH = m.text.NullOrEmpty() ? 0f : H(m.text, cw, quiet ? GameFont.Tiny : GameFont.Small);
             m.noteH = m.note.NullOrEmpty() ? 0f : UiKit.PillHeight + 4f;
-            m.chipsH = m.chips.Count > 0 ? UiKit.Pills(0f, 0f, cw, m.chips, false) + 4f : 0f;
+            m.chipsH = m.chips.Count > 0 ? UiKitRegion.ChangePills(0f, 0f, cw, m.chips, false) + 4f : 0f;
             m.h = Mathf.Max(20f, m.titleH + m.answerH + m.textH + m.noteH + m.chipsH) + (m.under ? 6f : 10f);
             return m.h;
         }
@@ -511,7 +512,8 @@ namespace ColonyCouncil
                 UiKit.Pill(cx, my + 2f, m.note, UiKit.Danger, Icons.Warning);
                 my += m.noteH;
             }
-            if (m.chipsH > 0f) UiKit.Pills(cx, my + 2f, cw, m.chips);
+            // What it changed: each by the game's own picture of it (the silver's, the wood's, the people's icon, the town's), its amount up or down.
+            if (m.chipsH > 0f) UiKitRegion.ChangePills(cx, my + 2f, cw, m.chips);
         }
 
         /// <summary>
@@ -606,7 +608,7 @@ namespace ColonyCouncil
             for (int i = 0; i < c.chips.Count; i++)
             {
                 var p = c.chips[i];
-                float pw = UiKit.PillWidth(p.label, p.icon, p.color) + 4f;
+                float pw = UiKitRegion.ChangeWidth(p) + 4f;
                 if (used + pw > room) break;
                 used += pw;
                 shown++;
@@ -619,7 +621,7 @@ namespace ColonyCouncil
             for (int i = 0; i < shown; i++)
             {
                 var p = c.chips[i];
-                px += UiKit.Pill(px, head.center.y - UiKit.PillHeight / 2f, p.label, p.color, p.icon, p.tip) + 4f;
+                px += UiKitRegion.ChangePill(px, head.center.y - UiKit.PillHeight / 2f, p) + 4f;
             }
             if (more != null) UiKit.Pill(px, head.center.y - UiKit.PillHeight / 2f, more, UiKit.Faint, null, W.moreChipsTip);
             UiKit.LabelFit(new Rect(nameX, head.y, Mathf.Max(20f, cx - 6f - nameX), RowH), c.title, UiKit.Ink);

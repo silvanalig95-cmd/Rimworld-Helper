@@ -14,7 +14,8 @@ namespace ColonyCouncil
     /// drawn rather than told, with words only where a picture can't say it. Now: the weather's glyph, the temperature large
     /// against the usual, today's low to high against a usual day's range, the day's light, the wind and the snow lying, and
     /// chips for what the weather means on the map now (crops, frost, people out in it, the mood, walking, shooting, fires, the
-    /// solar panels and turbines, the weather's conditions). The last month: each day's low to high as a bar in the
+    /// solar panels and turbines, the weather's conditions; the crop's and the colony's own panels' and turbines' chips by the
+    /// game's own pictures of them, UI/UiKitRegion.cs). The last month: each day's low to high as a bar in the
     /// temperature's colours over the usual, freezing and the danger for people and crops marked, the hours of rain, snow,
     /// storm and fog stacked under it, a glyph a day and its wet and dry spells. The year: every recorded year by day as a
     /// heatmap of temperature (or of what fell), the days warm enough for crops underlined, today marked, and the land's
@@ -122,6 +123,8 @@ namespace ColonyCouncil
             public float wind, snowShare;
             public string windValue, windTip, snowValue, snowTip;
             public readonly List<UiKit.PillSpec> chips = new List<UiKit.PillSpec>();
+            /// <summary>Each chip's picture of the game's (the crop, the colony's panel or turbine), or none: one each, in order.</summary>
+            public readonly List<UiKitRegion.Picture> chipPictures = new List<UiKitRegion.Picture>();
             public readonly List<(Texture2D icon, Color color, string line)> said = new List<(Texture2D, Color, string)>();
 
             // The last month.
@@ -298,7 +301,7 @@ namespace ColonyCouncil
             float heroH = 50f + 26f + UiKit.PillHeight + 4f + m.runs.Count * 16f;
             float gaugesH = 4f * GaugeRowH;
             float topH = wide ? Mathf.Max(heroH, gaugesH) : heroH + 8f + gaugesH;
-            float chipsH = m.chips.Count > 0 ? UiKit.Pills(0f, 0f, inner, m.chips, false) + 10f : 0f;
+            float chipsH = m.chips.Count > 0 ? UiKitRegion.PicturePills(0f, 0f, inner, m.chips, m.chipPictures, false) + 10f : 0f;
             float saidH = m.said.Count * 20f;
             var card = new Rect(0f, y, w, inset + topH + 8f + chipsH + saidH + inset);
             UiKit.Card(card, null, false, false);
@@ -333,7 +336,8 @@ namespace ColonyCouncil
 
             // What it means now, and what the colony's weather readers said.
             float cy = top + topH + 8f;
-            if (m.chips.Count > 0) cy += UiKit.Pills(x, cy, inner, m.chips) + 10f;
+            // What the weather means now; a chip that names the colony's crop, panels or turbines by the game's own picture of it.
+            if (m.chips.Count > 0) cy += UiKitRegion.PicturePills(x, cy, inner, m.chips, m.chipPictures) + 10f;
             foreach (var s in m.said)
             {
                 WeatherCharts.Glyph(new Rect(x, cy + 2f, 16f, 16f), s.icon, s.color);
@@ -1296,10 +1300,20 @@ namespace ColonyCouncil
                 e.mood = true;
                 e.moodOffset = thought.stages?.FirstOrDefault()?.baseMoodEffect ?? 0f;
             }
+            // The colony's own panels and turbines (any mod's alike), kept for the chips' pictures.
+            ThingDef solarDef = null, windDef = null;
             foreach (var b in map.listerBuildings.allBuildingsColonist)
             {
-                if (!e.solar && b.TryGetComp<CompPowerPlantSolar>() != null) e.solar = true;
-                if (!e.turbines && b.TryGetComp<CompPowerPlantWind>() != null) e.turbines = true;
+                if (!e.solar && b.TryGetComp<CompPowerPlantSolar>() != null)
+                {
+                    e.solar = true;
+                    solarDef = b.def;
+                }
+                if (!e.turbines && b.TryGetComp<CompPowerPlantWind>() != null)
+                {
+                    e.turbines = true;
+                    windDef = b.def;
+                }
                 if (e.solar && e.turbines) break;
             }
             var on = map.gameConditionManager?.ActiveConditions;
@@ -1308,7 +1322,11 @@ namespace ColonyCouncil
                     if (c?.def != null && Array.IndexOf(Conditions, c.def.defName) >= 0 && !e.conditions.Contains(c.def.defName))
                         e.conditions.Add(c.def.defName);
             foreach (var x in d.disasters.Where(x => x.now)) e.disasters.Add(x.kind);
-            foreach (var fx in WeatherChartMath.Effects(e)) m.chips.Add(Chip(fx, map, crop, outside, thoughtLabel, e));
+            foreach (var fx in WeatherChartMath.Effects(e))
+            {
+                m.chips.Add(Chip(fx, map, crop, outside, thoughtLabel, e));
+                m.chipPictures.Add(PictureOf(fx, crop, solarDef, windDef));
+            }
 
             // What people here said: the weather coming, and the season when it began (each a person's word, maybe wrong).
             string forecast = WeatherDynamics.ForecastLine(book);
@@ -1373,6 +1391,28 @@ namespace ColonyCouncil
             if (open == 0 || covered == 0) return;
             share = covered / (float)open;
             cat = WeatherBuildupUtility.GetBuildupCategory(depth / covered);
+        }
+
+        /// <summary>
+        /// The game's own picture for a chip that names something of the colony's (UI/UiKitRegion.cs): the crop for the crops'
+        /// chips, the colony's own solar panel and wind turbine for theirs; none for the rest, which keep the page's glyphs.
+        /// </summary>
+        private static UiKitRegion.Picture PictureOf(WeatherEffect fx, ThingDef crop, ThingDef solarDef, ThingDef windDef)
+        {
+            switch (fx.kind)
+            {
+                case WeatherEffectKind.CropsGrow:
+                case WeatherEffectKind.CropsSlow:
+                case WeatherEffectKind.CropsCold:
+                case WeatherEffectKind.CropsHot:
+                    return UiKitRegion.Of(crop);
+                case WeatherEffectKind.Solar:
+                    return UiKitRegion.Of(solarDef);
+                case WeatherEffectKind.Wind:
+                    return UiKitRegion.Of(windDef);
+                default:
+                    return UiKitRegion.None;
+            }
         }
 
         private static UiKit.PillSpec Chip(WeatherEffect fx, Map map, ThingDef crop, float outside, string thoughtLabel, WeatherEffectsInput e)
