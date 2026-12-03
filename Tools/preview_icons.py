@@ -86,6 +86,12 @@ NAMES = {
     "thrumbo": ["Thrumbo.png"],
     "muffalo": ["Muffalo east.png"],
     "healroot": ["Healroot.png"],
+    # The expansions' own icons (ExpansionDef.iconPath), as the main menu and the Almanac's parts about them show them.
+    "royalty": ["RoyaltyIcon.png"],
+    "ideology": ["IdeologyIcon.png"],
+    "biotech": ["BiotechIcon.png"],
+    "anomaly": ["AnomalyIcon.png"],
+    "odyssey": ["OdysseyIcon.png"],
 }
 
 _memo = {}

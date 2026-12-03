@@ -97,6 +97,10 @@ namespace ColonyCouncil
 
         private const float Pad = 10f, Pic = 34f;
 
+        private static string hintWord;
+        /// <summary>"Click to open its card", translated once (a preview is drawn every frame it shows).</summary>
+        private static string HintWord => hintWord ??= "CC_Card_PreviewHint".Translate().Resolve();
+
         private static float Height(CardModel m)
         {
             float w = PreviewMath.Width - Pad * 2f;
@@ -149,7 +153,7 @@ namespace ColonyCouncil
                 foreach (var g in m.glance) y += LinkText.Draw(new Rect(x, y, w, 999f), g, Color.white) + 2f;
                 y += 4f;
                 UiKit.Divider(x, y, w);
-                UiKit.LabelFit(new Rect(x, y + 2f, w, 18f), "CC_Card_PreviewHint".Translate(), UiKit.Dim, GameFont.Tiny);
+                UiKit.LabelFit(new Rect(x, y + 2f, w, 18f), HintWord, UiKit.Dim, GameFont.Tiny);
                 if (Widgets.ButtonInvisible(head, false))
                 {
                     Cards.Click();

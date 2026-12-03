@@ -128,6 +128,7 @@ namespace ColonyCouncil
         private readonly GodLetter letter;
         private Vector2 scroll;
         private float textH = -1f, laidW = -1f;
+        private string words;
 
         public GodCardWindow(GodLetter l) : base("GodCard")
         {
@@ -227,7 +228,8 @@ namespace ColonyCouncil
             var outer = new Rect(inner.x, y, inner.width, foot.y - 10f - y);
             Text.Anchor = TextAnchor.UpperLeft;
             Text.Font = GameFont.Small;
-            string text = letter.Text.Resolve();
+            // Its words made once (the card is drawn every frame it shows).
+            string text = words ??= letter.Text.Resolve();
             float w = outer.width - 16f;
             if (Math.Abs(w - laidW) > 0.5f)
             {

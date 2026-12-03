@@ -302,6 +302,8 @@ namespace ColonyCouncil
         private readonly RiderPackPart riderPack = new RiderPackPart();
         private List<string> reach = new List<string>();
         private List<LetterTopic> topics = new List<LetterTopic>();
+        /// <summary>The help a letter can ask for, by the game's own pictures of medicine and of food for the road of their age.</summary>
+        private UiKitRegion.Picture helpMedicine, helpFood;
 
         /// <summary>One purpose as the window offers it: its section, the one who answers it, why not, and its note (the occasion, or who passes it on).</summary>
         private sealed class Entry
@@ -333,6 +335,8 @@ namespace ColonyCouncil
             byCall = NeighbourLetters.ChannelWhyNot(to, LetterChannel.Console, map);
             byRider = byHand ?? OwnRiders.WhyNot(to, map);
             reach = PostWords.ReachLines(map, NotableBook.TownOf(to.town));
+            helpMedicine = UiKitRegion.Of(NeighbourLetters.HelpLook("medicine", to.faction, map));
+            helpFood = UiKitRegion.Of(NeighbourLetters.HelpLook("food", to.faction, map));
             header = LetterRoutes.Header(to, out other, map);
             entries.Clear();
             foreach (LetterPurpose p in Enum.GetValues(typeof(LetterPurpose)))
@@ -500,9 +504,13 @@ namespace ColonyCouncil
             var whom = new Rect(inRect.x + 52f, y, inRect.width - 52f, 24f);
             var mates = NotableBook.Instance?.notables.Where(x => x.town == to.town && x.Alive).ToList() ?? new List<Notable>();
             if (UiKit.Button(new Rect(whom.x, whom.y, Mathf.Min(whom.width, 380f), 24f), NotableBook.Called(to), ButtonKind.Normal, mates.Count > 1))
-                Find.WindowStack.Add(new FloatMenu(mates.Select(m => new FloatMenuOption(NotableBook.Called(m), () => Pick(m))).ToList()));
+                Find.WindowStack.Add(new FloatMenu(mates.Select(m => UiKitCards2.PawnOption(NotableBook.Called(m), () => Pick(m), m.pawn)).ToList()));
             int op = NotableBook.Opinion(to);
-            UiKit.LabelFit(new Rect(whom.x, y + 26f, whom.width, 18f), NotableBook.RegardWords(op).CapitalizeFirst(), NotableBook.RegardColor(op), GameFont.Tiny);
+            // Their people by its icon in its colour, then how they regard the colony in its colour.
+            float rx = whom.x;
+            var people = to.faction != null && !to.faction.IsPlayer && !to.faction.Hidden ? to.faction : null;
+            if (people != null) rx += UiKit.FactionChip(rx, y + 24f, people, 20f, Mathf.Min(220f, whom.width * 0.5f)) + 8f;
+            UiKit.LabelFit(new Rect(rx, y + 26f, Mathf.Max(0f, whom.xMax - rx), 18f), NotableBook.RegardWords(op).CapitalizeFirst(), NotableBook.RegardColor(op), GameFont.Tiny);
             y += 50f;
             // Who they are to their town, and whom to write to for its matters (World/LetterRoutes.cs).
             if (!header.NullOrEmpty())
@@ -580,16 +588,27 @@ namespace ColonyCouncil
             if (purpose == LetterPurpose.Help)
             {
                 Widgets.Label(new Rect(inRect.x, y + 2f, 120f, 24f), "CC_LetterDlg_Ask".Translate());
-                if (Widgets.RadioButtonLabeled(new Rect(inRect.x + 124f, y, 160f, 24f), "CC_Letter_Help_Medicine".Translate().CapitalizeFirst(), help == "medicine")) help = "medicine";
-                if (Widgets.RadioButtonLabeled(new Rect(inRect.x + 300f, y, 160f, 24f), "CC_Letter_Help_Food".Translate().CapitalizeFirst(), help == "food")) help = "food";
+                // Each by the game's own picture of it, before its words.
+                UiKitRegion.Draw(new Rect(inRect.x + 124f, y + 3f, 18f, 18f), helpMedicine);
+                UiKitRegion.Draw(new Rect(inRect.x + 300f, y + 3f, 18f, 18f), helpFood);
+                float hx = helpMedicine.Has ? 22f : 0f, fx = helpFood.Has ? 22f : 0f;
+                if (Widgets.RadioButtonLabeled(new Rect(inRect.x + 124f + hx, y, 160f - hx, 24f), "CC_Letter_Help_Medicine".Translate().CapitalizeFirst(), help == "medicine")) help = "medicine";
+                if (Widgets.RadioButtonLabeled(new Rect(inRect.x + 300f + fx, y, 160f - fx, 24f), "CC_Letter_Help_Food".Translate().CapitalizeFirst(), help == "food")) help = "food";
                 y += 30f;
             }
             // Who writes.
             var writers = NeighbourLetters.Writers(map, true);
             if (writer == null || !writers.Contains(writer)) writer = NeighbourLetters.DefaultWriter(map);
             Widgets.Label(new Rect(inRect.x, y + 2f, 120f, 24f), (NeighbourLetters.Spoken ? "CC_LetterDlg_WhoSpeaks" : "CC_LetterDlg_Who").Translate());
-            if (UiKit.Button(new Rect(inRect.x + 124f, y, Mathf.Min(inRect.width - 124f, 260f), 26f), writer != null ? WriterLabel(writer) : "-", ButtonKind.Normal, writers.Count > 0))
-                Find.WindowStack.Add(new FloatMenu(NeighbourLetters.ByWords(writers).Select(p => new FloatMenuOption(WriterLabel(p), () => writer = p)).ToList()));
+            // Who writes by their face before the button, and each to choose from by theirs.
+            float wx = inRect.x + 124f;
+            if (writer != null)
+            {
+                UiKit.Portrait(new Rect(wx, y + 1f, 24f, 24f), writer, UiKit.TrustRing(writer));
+                wx += 30f;
+            }
+            if (UiKit.Button(new Rect(wx, y, Mathf.Min(inRect.xMax - wx, 260f), 26f), writer != null ? WriterLabel(writer) : "-", ButtonKind.Normal, writers.Count > 0))
+                Find.WindowStack.Add(new FloatMenu(NeighbourLetters.ByWords(writers).Select(p => UiKitCards2.PawnOption(WriterLabel(p), () => writer = p, p)).ToList()));
             y += 30f;
             // How.
             Widgets.Label(new Rect(inRect.x, y + 2f, 120f, 24f), "CC_LetterDlg_How".Translate());
@@ -627,8 +646,14 @@ namespace ColonyCouncil
                     {
                         var riders = OwnRiders.Candidates(map);
                         if (rider == null || !riders.Contains(rider)) rider = riders.FirstOrDefault();
-                        if (UiKit.Button(new Rect(inRect.x + 340f, y, 200f, 24f), rider?.LabelShort ?? "-", ButtonKind.Normal, riders.Count > 1))
-                            Find.WindowStack.Add(new FloatMenu(riders.Select(p => new FloatMenuOption(p.LabelShort, () => rider = p)).ToList()));
+                        float rdx = inRect.x + 340f;
+                        if (rider != null)
+                        {
+                            UiKit.Portrait(new Rect(rdx, y, 24f, 24f), rider, UiKit.TrustRing(rider));
+                            rdx += 28f;
+                        }
+                        if (UiKit.Button(new Rect(rdx, y, inRect.x + 540f - rdx, 24f), rider?.LabelShort ?? "-", ButtonKind.Normal, riders.Count > 1))
+                            Find.WindowStack.Add(new FloatMenu(riders.Select(p => UiKitCards2.PawnOption(p.LabelShort, () => rider = p, p)).ToList()));
                     }
                 }
             }

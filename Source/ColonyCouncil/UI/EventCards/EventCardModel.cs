@@ -8,12 +8,21 @@ using Verse;
 
 namespace ColonyCouncil
 {
-    /// <summary>A line of what an answer costs or risks on its card: a cost, a gain within a risk, or the gamble's own line.</summary>
+    /// <summary>
+    /// A line of what an answer costs or risks on its card: a cost, a gain within a risk, or the gamble's own line; with the
+    /// game's picture of what it names (silver, the goods, the people) or the face of the one person it is about, found when
+    /// the card is built (UiKitCards2Math.PictureFor).
+    /// </summary>
     internal struct EventCardRow
     {
         public string text;
         public int sign;
         public bool risk;
+        public RowPicture kind;
+        public UiKitRegion.Picture pic;
+        public Pawn face;
+
+        public bool HasPicture => face != null || pic.Has;
     }
 
     /// <summary>One of a letter's options on the card, with what the card shows of it.</summary>
@@ -38,6 +47,11 @@ namespace ColonyCouncil
         public string backersText;
         /// <summary>A link's def, for its icon.</summary>
         public Def linkDef;
+        /// <summary>A link's picture (the thing, the people, the place, the faith), or a def the game draws an icon for; found once.</summary>
+        public UiKitRegion.Picture linkPic;
+        public bool linkDefIcon;
+        /// <summary>Where its lines' words start: after the dot, and after the pictures' room when any line has one.</summary>
+        public float indent = UiKitCards2Math.RowIndent(false);
     }
 
     /// <summary>Someone the letter is about, as the card shows them: read once, when it opens (the game is paused while it shows).</summary>
@@ -188,6 +202,9 @@ namespace ColonyCouncil
             leanText = null;
             leanBy = null;
             var options = node?.options ?? new List<DiaOption>();
+            // The names of the people it is about, for the lines that name one of them (their face before the line).
+            names.Clear();
+            foreach (var p in people) names.Add(p.pawn?.LabelShort);
             var leaveWords = LeaveWords();
             string jumpWord = Word("JumpToLocation"), questWord = Word("ViewRelatedQuest");
             for (int i = 0; i < options.Count; i++)
@@ -207,6 +224,8 @@ namespace ColonyCouncil
                 if (linked)
                 {
                     c.linkDef = o.hyperlink.def;
+                    c.linkPic = UiKitCards2.LinkPicture(o.hyperlink);
+                    c.linkDefIcon = !c.linkPic.Has && UiKitCards2.DefHasIcon(c.linkDef);
                     if (c.label.NullOrEmpty()) c.label = o.hyperlink.Label;
                 }
                 c.label = (c.label ?? "").StripTags();
@@ -214,6 +233,9 @@ namespace ColonyCouncil
                 if (c.role == CardOptionRole.Answer)
                 {
                     Impact(c, o as DiaOption_Impact);
+                    bool pictured = false;
+                    foreach (var row in c.rows) pictured |= row.HasPicture;
+                    c.indent = UiKitCards2Math.RowIndent(pictured);
                     if (c.moreRows > 0) c.moreText = "CC_EventCard_MoreLines".Translate(c.moreRows.Named("COUNT")).Resolve();
                     c.cardTip = c.whyText == null ? c.tip : c.tip.NullOrEmpty() ? c.whyText : c.whyText + "\n\n" + c.tip;
                     if (first)
@@ -290,8 +312,22 @@ namespace ColonyCouncil
         private static bool HasLink(Dialog_InfoCard.Hyperlink h) =>
             h.def != null || h.thing != null || h.worldObject != null || h.titleDef != null || h.faction != null || h.quest != null || h.ideo != null || h.researchProject != null;
 
+        /// <summary>The names of the people it is about, in the order of <see cref="people"/>.</summary>
+        private readonly List<string> names = new List<string>();
+
+        /// <summary>A line of what an answer does, with the game's picture of what it names or the face of the one person it is about.</summary>
+        private EventCardRow Row(ImpactLine l, string text, int sign, bool risk)
+        {
+            var row = new EventCardRow { text = text, sign = sign, risk = risk };
+            if (l == null) return row;
+            row.kind = UiKitCards2Math.PictureFor(l.topic, l.about, l.who, names, out int person);
+            if (row.kind == RowPicture.Person) row.face = people[person].pawn;
+            else if (row.kind != RowPicture.None) row.pic = UiKitCards2.PictureOf(row.kind, l.about);
+            return row;
+        }
+
         /// <summary>What an answer does, as the setting "What each answer does" shows it: the short line, the full list on hover, and what it costs or risks.</summary>
-        private static void Impact(EventCardOption c, DiaOption_Impact di)
+        private void Impact(EventCardOption c, DiaOption_Impact di)
         {
             if (di == null) return;
             c.line = di.compact;
@@ -305,7 +341,7 @@ namespace ColonyCouncil
                 if (l.Sign >= 0) continue;
                 string t = exact ? DilemmaImpact.LineText(l) : ImpactHints.Full(l, DilemmaImpact.Words);
                 if (t.NullOrEmpty()) continue;
-                if (costs++ < EventCardMath.CostLinesMost) c.rows.Add(new EventCardRow { text = t, sign = -1 });
+                if (costs++ < EventCardMath.CostLinesMost) c.rows.Add(Row(l, t, -1, false));
                 else c.moreRows++;
             }
             if (r.riskChance <= 0f) return;
@@ -322,7 +358,7 @@ namespace ColonyCouncil
             {
                 string t = exact ? DilemmaImpact.LineText(l) : ImpactHints.Full(l, DilemmaImpact.Words);
                 if (t.NullOrEmpty()) continue;
-                if (risks++ < EventCardMath.RiskLinesMost) c.rows.Add(new EventCardRow { text = t, sign = l.Sign, risk = true });
+                if (risks++ < EventCardMath.RiskLinesMost) c.rows.Add(Row(l, t, l.Sign, true));
                 else c.moreRows++;
             }
         }

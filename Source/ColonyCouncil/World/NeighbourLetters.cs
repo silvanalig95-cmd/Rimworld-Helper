@@ -1597,11 +1597,37 @@ namespace ColonyCouncil
                     : ThingRoles.CountFor(Rand.RangeInclusive(40, 65) * pemmican.BaseMarketValue, def, 3);
                 return Couriers.Make(def, count);
             }
-            var age = Ages.Of(f) < Ages.Of(map) ? Ages.Of(f) : Ages.Of(map);
-            if (Avail.IsPreIndustrial && age > WorldAge.Medieval) age = WorldAge.Medieval;
+            var age = MedicineAge(f, map);
             var med = ThingRoles.Pick(ThingRole.Medicine, age) ?? ThingDefOf.MedicineHerbal;
             // As much as the age's own medicine always came to (fewer of a dearer kind).
             return Couriers.Make(med, ThingRoles.CountFor(Rand.RangeInclusive(4, 8) * (ThingRoles.Fallback(ThingRole.Medicine, age) ?? med).BaseMarketValue, med, 2));
+        }
+
+        /// <summary>The age of the medicine they send: theirs or the colony's, whichever is the earlier (medieval at most before industry).</summary>
+        private static WorldAge MedicineAge(Faction f, Map map)
+        {
+            var age = Ages.Of(f) < Ages.Of(map) ? Ages.Of(f) : Ages.Of(map);
+            if (Avail.IsPreIndustrial && age > WorldAge.Medieval) age = WorldAge.Medieval;
+            return age;
+        }
+
+        /// <summary>
+        /// The kind of help a letter asks for, by the game's own thing of that age, for its picture in the letter window (the
+        /// help itself is chosen when it is sent, from every mod's things of the age: <see cref="HelpThings"/>): medicine of the
+        /// age they send it in, food that keeps on the road of theirs.
+        /// </summary>
+        public static ThingDef HelpLook(string help, Faction f, Map map)
+        {
+            try
+            {
+                return help == "food"
+                    ? ThingRoles.Fallback(ThingRole.Provisions, Ages.Of(f)) ?? ThingDefOf.Pemmican
+                    : ThingRoles.Fallback(ThingRole.Medicine, MedicineAge(f, map)) ?? ThingDefOf.MedicineHerbal;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
 
         // ---------------- Words ----------------

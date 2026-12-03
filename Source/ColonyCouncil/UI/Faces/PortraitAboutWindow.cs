@@ -347,18 +347,20 @@ namespace ColonyCouncil
             y += 6f;
             y += UiKit.Paragraph(0f, y, w, "CC_PortraitAbout_Costs".Translate().Resolve(), UiKit.Heading, GameFont.Tiny) + 2f;
             var p = m.parts;
-            y = Cost(w, y, "CC_PortraitAbout_CostSkin", p.skin);
-            y = Cost(w, y, "CC_PortraitAbout_CostHairColour", p.hairColour);
-            y = Cost(w, y, "CC_PortraitAbout_CostHair", p.hair);
-            y = Cost(w, y, "CC_PortraitAbout_CostBeard", p.beard);
-            y = Cost(w, y, "CC_PortraitAbout_CostBuild", p.build);
-            y = Cost(w, y, "CC_PortraitAbout_CostEra", p.era);
-            y = Cost(w, y, "CC_PortraitAbout_CostDress", p.dress);
-            y = Cost(w, y, "CC_PortraitAbout_CostFeatures", p.features);
-            y = Cost(w, y, "CC_PortraitAbout_CostMarks", p.marks);
-            y = Cost(w, y, "CC_PortraitAbout_CostLooks", p.looks);
-            UiKit.Divider(0f, y + 1f, Mathf.Min(w, 360f));
-            y = Cost(w, y + 3f, "CC_PortraitAbout_CostTotal", p.Total, true);
+            // Each part as a bar against the largest, so what weighs most in the choice shows at a glance.
+            float most = Mathf.Max(Mathf.Max(Mathf.Max(p.skin, p.hairColour), Mathf.Max(p.hair, p.beard)), Mathf.Max(Mathf.Max(p.build, p.era), Mathf.Max(Mathf.Max(p.dress, p.features), Mathf.Max(p.marks, p.looks))));
+            y = Cost(w, y, "CC_PortraitAbout_CostSkin", p.skin, most);
+            y = Cost(w, y, "CC_PortraitAbout_CostHairColour", p.hairColour, most);
+            y = Cost(w, y, "CC_PortraitAbout_CostHair", p.hair, most);
+            y = Cost(w, y, "CC_PortraitAbout_CostBeard", p.beard, most);
+            y = Cost(w, y, "CC_PortraitAbout_CostBuild", p.build, most);
+            y = Cost(w, y, "CC_PortraitAbout_CostEra", p.era, most);
+            y = Cost(w, y, "CC_PortraitAbout_CostDress", p.dress, most);
+            y = Cost(w, y, "CC_PortraitAbout_CostFeatures", p.features, most);
+            y = Cost(w, y, "CC_PortraitAbout_CostMarks", p.marks, most);
+            y = Cost(w, y, "CC_PortraitAbout_CostLooks", p.looks, most);
+            UiKit.Divider(0f, y + 1f, Mathf.Min(w, CostW));
+            y = Cost(w, y + 3f, "CC_PortraitAbout_CostTotal", p.Total, -1f, true);
             y += UiKit.Paragraph(0f, y, w, "CC_PortraitAbout_CloseNote".Translate(PortraitLibraryMath.CloseEnough.ToString("0", CultureInfo.InvariantCulture).Named("MOST")).Resolve(),
                 UiKit.Faint, GameFont.Tiny);
             return y;
@@ -373,15 +375,23 @@ namespace ColonyCouncil
             GUI.color = UiKit.Ink;
             Widgets.Label(new Rect(LabelW + 64f, y + 1f, tw - 64f, h), "CC_PortraitAbout_Theirs".Translate((theirs ?? "").Named("VALUE")).Resolve());
             GUI.color = Color.white;
-            UiKit.LabelFit(new Rect(w - mw, y, mw, 22f), (met ? "CC_PortraitAbout_Met" : "CC_PortraitAbout_NotMet").Translate().Resolve(), met ? UiKit.Good : UiKit.Bad, GameFont.Small,
-                TextAnchor.MiddleRight);
+            // Met or not as a pill in its colour, at the right.
+            string word = (met ? "CC_PortraitAbout_Met" : "CC_PortraitAbout_NotMet").Translate().Resolve();
+            float pw = Mathf.Min(mw, UiKit.PillWidth(word));
+            UiKit.Pill(w - pw, y + 2f, word, met ? UiKit.Good : UiKit.Bad, null, null, mw);
             return y + h;
         }
 
-        private static float Cost(float w, float y, string key, float cost, bool total = false)
+        /// <summary>The distance's column: its parts' names, their bars and their numbers.</summary>
+        private const float CostW = 560f;
+
+        /// <summary>A part of the distance: its name, a bar of its size against the largest part (none for the sum), and its number.</summary>
+        private static float Cost(float w, float y, string key, float cost, float most, bool total = false)
         {
-            float cw = Mathf.Min(w, 360f);
-            UiKit.LabelFit(new Rect(0f, y, cw - 70f, 22f), key.Translate().Resolve(), total ? UiKit.Ink : UiKit.Faint);
+            float cw = Mathf.Min(w, CostW);
+            float lw = total || most < 0f ? cw - 70f : Mathf.Min(LabelW + 110f, cw * 0.5f);
+            UiKit.LabelFit(new Rect(0f, y, lw, 22f), key.Translate().Resolve(), total ? UiKit.Ink : UiKit.Faint);
+            if (!total && most >= 0f) UiKit.Bar(new Rect(lw + 6f, y + 8f, Mathf.Max(10f, cw - 70f - lw - 12f), 6f), UiKitCards2Math.CostShare(cost, most), cost > 0f ? UiKit.Cool : UiKit.Dim);
             UiKit.LabelFit(new Rect(cw - 70f, y, 70f, 22f), cost.ToString("0.00", CultureInfo.InvariantCulture), total ? UiKit.Ink : cost > 0f ? UiKit.Ink : UiKit.Faint, GameFont.Small,
                 TextAnchor.MiddleRight);
             return y + 22f;

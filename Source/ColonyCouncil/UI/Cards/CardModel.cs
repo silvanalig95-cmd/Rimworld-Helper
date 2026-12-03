@@ -52,6 +52,9 @@ namespace ColonyCouncil
         public Faction faction;
         public Texture2D icon;
         public string tip;
+        /// <summary>A thing chip's picture of what it leads to, found when the card is built: a person's portrait, else a place's or a people's own picture.</summary>
+        public Pawn pawn;
+        public UiKitRegion.Picture pic;
     }
 
     /// <summary>What the colony can do from a card: its label, why it can't be now (null when it can), and what it does.</summary>
@@ -148,7 +151,10 @@ namespace ColonyCouncil
         public void Chip(ThingRef r, string text = null, Faction f = null, Texture2D icon = null)
         {
             if (r.IsNone) return;
-            chips.Add(new CardChip { thing = r, text = text ?? ThingRefs.Name(r), faction = f, icon = icon, color = UiKit.Link });
+            var c = new CardChip { thing = r, text = text ?? ThingRefs.Name(r), faction = f, icon = icon, color = UiKit.Link };
+            // What it leads to by its own picture (a person's face, a town's world icon, a people's icon), where none was given.
+            if (f == null && icon == null) c.pic = UiKitCards2.ChipPicture(r, out c.pawn);
+            chips.Add(c);
         }
 
         public CardAct Act(string label, string why, Action run, string tip = null)

@@ -459,7 +459,7 @@ namespace ColonyCouncil
             foreach (var p in pawns)
             {
                 var pick = p;
-                opts.Add(new FloatMenuOption(p.LabelShortCap, () => Choose(pick)));
+                opts.Add(UiKitCards2.PawnOption(p.LabelShortCap, () => Choose(pick), p));
             }
             if (opts.Count == 0) opts.Add(new FloatMenuOption("CC_Weapon_NoColonists".Translate(), null));
             Find.WindowStack.Add(new FloatMenu(opts));
@@ -484,7 +484,7 @@ namespace ColonyCouncil
         {
             if (who != null && (who.Destroyed || who.Dead)) who = null;
             string head = who != null ? "CC_Weapon_Sec_For".Translate(who.Named("PAWN")).Resolve() : "CC_Weapon_Sec_ForNone".Translate().Resolve();
-            y += UiKit.SectionTitle(0f, y, w - 150f, head);
+            y += UiKitCards2.FaceHeading(0f, y, w - 150f, who, head);
             if (UiKit.Button(new Rect(w - 144f, y - UiKit.SectionHeight + 1f, 144f, 24f), "CC_Weapon_ChooseColonist".Translate(), ButtonKind.Normal, true, "CC_Weapon_ChooseColonist_Tip".Translate()))
                 Pick();
             if (who == null)

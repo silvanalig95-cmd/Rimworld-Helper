@@ -151,7 +151,7 @@ namespace ColonyCouncil
                     cx = x;
                     cy += UiKit.ChipHeight + 4f;
                 }
-                cx += (c.thing.IsNone ? UiKit.StateChip(cx, cy, c.text, c.color, w, c.tip) : UiKit.ThingChip(cx, cy, c.thing, c.text, null, c.faction, c.icon, w)) + 4f;
+                cx += (c.thing.IsNone ? UiKit.StateChip(cx, cy, c.text, c.color, w, c.tip) : UiKitCards2.PictureChip(cx, cy, c.thing, c.text, c.pawn, c.faction, c.icon, c.pic, w)) + 4f;
             }
             return cy - y + UiKit.ChipHeight;
         }
