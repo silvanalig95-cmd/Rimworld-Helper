@@ -1083,7 +1083,7 @@ most sense." So, in this order, three builds at a time:
   committed). The review goes in eight groups (council week and people; council and colony; the region window; planning
   and building; the defense window with the hired help; the cards; the dialogs; the HUD, inspect tabs and settings), each
   with a verdict per page first (keep, or improve: what and why) in `docs/ui-review/`, a preview image, and its tests.
-- **Under way, (A) only (3 December 2026, the player's pick "Only the list for now (A)"): pictures by faction, and raiders.** The player:
+- **Done (A) (3 December 2026, the player's pick "Only the list for now (A)"; (B) and (C) wait for the player's word): pictures by faction, and raiders.** The player:
   "what I think would also be cool would perhaps some image generation rounds that have images that are a bit more
   faction specific, better representing of different factions that appear in the game. Here we can also draw on
   Rimfolk's custom faction library as well and include that. As well, also maybe some raider specific images, you know,
@@ -1116,6 +1116,17 @@ most sense." So, in this order, three builds at a time:
   person's faction or `raider` counts a little nearer (about 1.5, deciding among pictures that fit about equally well,
   never over a different hair colour, skin or age), a picture with a word the person lacks a little further (about 0.75),
   and any picture may go to anyone it fits best.
+  (A) built: `docs/portrait-art/catalogue/factions.csv` by `Tools/PortraitArt/faction_census.py` (tests
+  `test_factions.py`), 91 rows (the game and its DLCs 24, other mods 40, Rimfolk 27: its 23 peoples and the 4 hand-over
+  peoples), of the 125 active factions; left out 25 player factions (every start's own, the Maal Gravcamp convoys,
+  Odyssey's gravship crew, Anomaly's research expedition, VFE Tribals' wild men start, the Demigryph knights, the elves'
+  three) and 9 that are not people (insects, mechanoids, Anomaly's entities, monsters, RWoM's summoned, skeletal and
+  elemental factions, PokéWorld's). Kept in: 14 hidden or event-only peoples (the Ancients, beggars, pilgrims, refugees,
+  the Horax cult and others) and the ape republic (a humanlike race). `wear` the body and head pieces (up to 5), `carry`
+  up to 3 weapons, colour words from hue and lightness, prompts built from the faction's word for one of its people and
+  their dress, 32 written by hand (Rimfolk's peoples from their "How alike they look"); `family`, `prompt` and `notes` kept
+  once written. STUDIO-HANDOVER.md sections 0 and 4 and its changes list; the catalogue README. The census found a game
+  fault, its own entry below (the hand-over medieval people dressed as dark elves).
 - **Done (3 December 2026, 0.413.0, the player's go: "all proposals sound good, go ahead"): the hired help out of the defense window.** The player: "also i think
   the hired help doesn't make sense under the defense menu, since it doesn't just include defensive options." The Hired
   help page (`PagesMath.All`, `new Page("Hired", RimfolkWindow.Defense, "Hired")`) holds the guards, escorts and bounties
