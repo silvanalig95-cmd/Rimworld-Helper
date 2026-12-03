@@ -1113,7 +1113,7 @@ most sense." So, in this order, three builds at a time:
   person's faction or `raider` counts a little nearer (about 1.5, deciding among pictures that fit about equally well,
   never over a different hair colour, skin or age), a picture with a word the person lacks a little further (about 0.75),
   and any picture may go to anyone it fits best.
-- **To do when the player asks (3 December 2026): the hired help out of the defense window.** The player: "also i think
+- **Done (3 December 2026, 0.413.0, the player's go: "all proposals sound good, go ahead"): the hired help out of the defense window.** The player: "also i think
   the hired help doesn't make sense under the defense menu, since it doesn't just include defensive options." The Hired
   help page (`PagesMath.All`, `new Page("Hired", RimfolkWindow.Defense, "Hired")`) holds the guards, escorts and bounties
   but also the work and skills (crews, harvest hands, haulers, a doctor, a master, a tamer) and the world and goods
@@ -1123,7 +1123,7 @@ most sense." So, in this order, three builds at a time:
   the peoples, though it already has the seven views it may have; (3) a window of its own with a button on the bar. In
   each, the page keeps its address "Hired", its "?" and its Almanac page, and the defense page keeps a line "Guards,
   escorts and bounties" that opens it.
-- **To do when the player asks (3 December 2026): camps without a fixed pause.** The player: "i don't think there should
+- **Done (3 December 2026, 0.413.0, the player's go): camps without a fixed pause.** The player: "i don't think there should
   be a "cooldown" for camps, there chance should allow for variety, two or more camps in short time or stretches without
   them." (With a screenshot of Here and away: "The last left not long ago; the next comes 15 days after at the soonest,
   in 11.3 days.") Now: after a camp leaves none may come for a rest (`CampCrowdMath.GapDays`: Rare 22 days, Usual 15,
@@ -1141,7 +1141,7 @@ most sense." So, in this order, three builds at a time:
   four above, one fewer on a map mostly mountain, marsh or water), at every level; a camp may come while another is here.
   The daily chance counts the former stay of about five days at Rare and Usual (which took one at a time), so as many come
   in a year as before: Rare about 1.7 in 100, Usual 2.5 (one in forty), Many 7.5, Crowded 23.
-- **To do when the player asks (3 December 2026): the shortcuts to Rimfolk's settings easier to find.** The player:
+- **Done (3 December 2026, 0.413.0, the player's go): the shortcuts to Rimfolk's settings easier to find.** The player:
   "i know we added quicker shortcuts to the rimfolk settings somewhere, but i can't find them". Answered where they are
   (0.300.0): "Rimfolk settings..." on the right-click menu of every Rimfolk panel on the map (`HudPanel`), the
   "Settings" button on the Council at a glance panel's bar (`HudCouncil.HeaderButtons`, only while that panel is on),
@@ -1149,7 +1149,7 @@ most sense." So, in this order, three builds at a time:
   player's choosing (Options, Keyboard, "Rimfolk's settings: open", `Council_Key_Settings`, no key at first). Offered,
   waiting for the player's word: a gear button in the title bar of each Rimfolk window (council, region, planning,
   defense), beside its "?", that opens the settings at the part about that window.
-- **To do when the player asks (3 December 2026): Rimfolk's settings kept in the save.** The player: "are rimfolk
+- **Done (3 December 2026, 0.413.0, the player's go): Rimfolk's settings kept in the save.** The player: "are rimfolk
   settings stored in the save or locally on the laptop? i'd rather have everything in the save". Answered: on the laptop,
   as every mod's settings are (`CouncilSettings : ModSettings`, written by `ColonyCouncilMod.WriteSettings` to the game's
   Config folder, `Mod_<id>_ColonyCouncilMod.xml`), the on-screen panels' layout too (`HudLayout.Save`); the colony's own
@@ -1160,7 +1160,7 @@ most sense." So, in this order, three builds at a time:
   opened from the main menu changes that starting point); the window says at its top that its settings are this
   colony's own. Left on the laptop unless the player wants them in the save too, as they belong to the computer: the
   portrait library's folder, the panels' places on the screen, the text scale.
-- **To do when the player asks (3 December 2026): camps that move into old sites and build up over time.** The player:
+- **Under way (3 December 2026, the player's go): camps that move into old sites and build up over time.** The player:
   "also i don't think i've ever had a camp reuse and build up on a previous' camps gear, this should especially be more
   frequent once more camps appear and over time. they should also build more elaborate structures, productions etc., over
   time and depending on what the camp does. not just always some very basic furniture and that's it. it should be
@@ -1228,6 +1228,29 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+- **Done (3 December 2026, 0.413.0, the player's go): camps without a set rest, hired help in the council window, a
+  settings gear on every page, the settings kept in each save.** Four of the player's wishes of the day (their entries
+  above, now marked done). (1) Camps: `CampCrowdMath.DailyChance(level, restShare, chanceBoost)` = 1 / (former stay at Rare
+  and Usual + former rest × restShare + 1 / (former chance × boost)), so as many come a year as before with no rest after
+  one leaves and whether or not another is here (Rare about 1.7 in 100, Usual 2.5, Many 7.5, Crowded 23; the most remote
+  home 1 in 28, good hosts about a seventh more); the Blocker has no "gap" (its diary word stays for older diaries); how
+  many stand at once is the map's room alone (`Cap(cells, openShare)`), never the level (the player: "never restrict how
+  many camps can be on at the same time"); tests `CampCrowdTests`, `TravelTests`. (2) Hired help is the council window's
+  fifth view, "Hired" (`PagesMath.CouncilSections`, `MainTabWindow_Council`), the page's address, "?" and Almanac page as
+  they were; the defense window has one view, and its Defenses page a card "Guards, escorts and bounties" (`DefensePanel`,
+  `HiredCard`) that opens it; `Rimfolk_HiredMove.xml`, `HiredMoveTests`, preview `docs/hired-move-preview.png`. (3) A gear
+  left of the "?" in every view's header in the council, region, planning and defense windows (`UiKit.SettingsButton`,
+  the game's `UI/Buttons/OpenInspectSettings` with Rimfolk's `Icons/Settings.png` as fallback) opens the settings at the
+  page's part (`PagesMath.SettingsOf`, the table in `docs/design/interface.md`, "The settings gear"); the old shortcuts
+  stay. (4) The settings in each save (`SettingsInSave.cs`, `SettingsInSaveMath.cs`): written under the Council
+  component as "rimfolkSettings" with the names it carries; read into a fresh copy before the world and maps and put in
+  force, then written to the file and applied again after the load (a new game starts from the settings last used); a
+  save from before takes the settings in force; 14 fields stay on the computer (`SettingsInSaveMath.Local`: the portrait
+  folder, the panels and windows' places and sizes, text sizes, the hover card's size, saved rooms, the last update
+  letter shown, a one-time import); the settings window's top line says whose settings they are (the colony's chip, or
+  "New games" at the main menu); `Rimfolk_SettingsInSave.xml`, `SettingsInSaveTests`, preview
+  `docs/settings-in-save-preview.png`, DESIGN.md "The settings kept in each save". An older Rimfolk drops the copy when it
+  saves; the next save with this one writes it again.
 - **Done (3 December 2026, 0.412.0, the player's request; two fixes the player reported the same day): the windows' looks,
   part two, round portraits without lines, the base map sharp.** The other four groups of the review (verdicts in
   `docs/ui-review/council-colony.md`, `dialogs.md`, `defense.md`, `hud-tabs.md`, previews beside them, tests

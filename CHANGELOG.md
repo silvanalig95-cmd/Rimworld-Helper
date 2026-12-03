@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Camps as they come, hired help in the council, settings in the save
+
+*3 December 2026, version 0.413.0*
+
+- Camps have no set rest after one leaves: each day brings its own chance, so two may come close together, or none for a long while, about as many in a year as before.
+- The setting How many camps now sets only how often camps come. How many may stand at once follows the map's room alone, up to four on a large map at every level, and a camp may come while another is still there.
+- Rimfolk's settings are kept in each save, so a colony carried to another computer plays with the same settings. An older save takes the settings on this computer the first time it loads, and a new game starts from the settings last used.
+- The panels' places, the windows' sizes, the text sizes and the portrait library's folder stay on the computer; the line at the top of the settings window says whose settings these are.
+- Hired help is the council window's fifth view, after Colony, as it holds work, skills and errands as well as defense. The Defenses page keeps a card for guards, escorts and bounties that opens it.
+- A gear beside the "?" in every page's header opens Rimfolk's settings at the part about that page.
+
 ## Windows with the game's own pictures, part two
 
 *3 December 2026, version 0.412.0*
