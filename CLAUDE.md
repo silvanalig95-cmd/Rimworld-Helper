@@ -21,6 +21,15 @@ Work in progress and the next steps are in `docs/HANDOFF.md`: read it first.
   mods actually enabled in their list and save (the player: "always consider the actual mods i have enabled in my save
   and mod list"), and check every def name and tag against it.
 - Bug fixes come before features. No filler.
+- Looks matter (the player's rule since 3 December 2026: "I really care a lot about visual representations, how the menus
+  are designed, that it's using, I don't know, visually distinctive displays and using also the games. Resources, for
+  example ... when it says, it costs that much silver ... show the silver symbol as well next to it. So it's easily
+  recognizable. So this should just be a general philosophy for any new feature. They really spend time how it looks
+  like in the menus, especially, but also in general."): every new feature's windows and panels are designed, not just
+  laid out: the game's own icons beside what they name (silver, items and goods by their own icon, factions by their
+  icon and colour, pawns by their portrait), distinct visual forms for what is compared or tracked (chips, bars, small
+  charts, timelines, status pills), and Rimfolk's UiKit tokens; reviewed for looks before release, with a preview image
+  where the player can't see it yet (as the weather tab's and world events' previews).
 - Quiet Wonders' effects (the player's rule since 29 November 2026: "the Quiet Wonders mod should really also provide you
   with a ton of visual effects for gods and all other rimfolk occurences, please keep that in mind"): whatever Rimfolk
   shows on the map (the gods' happenings and signs, events, camps, moments, the land) uses Quiet Wonders' effects where

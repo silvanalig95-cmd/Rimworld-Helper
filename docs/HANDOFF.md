@@ -1140,6 +1140,10 @@ most sense." So, in this order, three builds at a time:
   And then: "So yeah, start with the priorities I mentioned, but then go ahead with all the rest as well after." So
   every service on the list is to be built: defence first, then work, skills, the world and goods, each on the same
   frame and rules.
+  The player, after 0.406.0: "for also this whole bounty setup, and generally for any new feature, really, I really
+  care a lot about visual representations ... So this should just be a general philosophy for any new feature ... And
+  please also review this the bounty system, and then also apply that to each addition to the system." Made a binding
+  rule in CLAUDE.md ("Looks matter"); the bounty's windows reviewed for looks within the defence services piece.
   The player, on the watch: "maybe on the defense watch. Maybe I could, for a season or indefinitely, as long as I pay,
   or extend the contract. I'm thinking of potentially even having like a permanent watch or guard paid if I can afford
   it, as I'm not the biggest fan of combat and I can outsource it a bit." So guards on contract may be open-ended:
