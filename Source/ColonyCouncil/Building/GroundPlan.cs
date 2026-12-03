@@ -248,7 +248,7 @@ namespace ColonyCouncil
             if (!TitleInBar)
             {
                 UiKit.Icon(new Rect(inRect.x, y + 2f, 24f, 24f), Icons.Plan, UiKit.Gold);
-                UiKit.LabelFit(new Rect(inRect.x + 30f, y, inRect.width - 30f, 30f), FrameTitle, Color.white, GameFont.Medium);
+                UiKit.LabelFit(new Rect(inRect.x + 30f, y, inRect.width - 30f, 30f), FrameTitle, UiKit.Ink, GameFont.Medium);
                 y += 32f;
             }
             else y += 4f;
@@ -275,25 +275,55 @@ namespace ColonyCouncil
             if (UiKit.Button(new Rect(inRect.xMax - 110f, by, 110f, 30f), "CC_Ground_Close".Translate())) Close(false);
         }
 
+        private static readonly Dictionary<GroundPlanRoom, List<UiKit.PillSpec>> reasonPills = new Dictionary<GroundPlanRoom, List<UiKit.PillSpec>>();
+
+        /// <summary>A room's best reasons as pills, a good one with good's dot and a bad one with sour's (made once a room).</summary>
+        private static List<UiKit.PillSpec> ReasonPills(GroundPlanRoom r)
+        {
+            if (reasonPills.TryGetValue(r, out var list)) return list;
+            if (reasonPills.Count > 60) reasonPills.Clear();
+            list = new List<UiKit.PillSpec>();
+            if (r.spot?.reasons != null)
+                foreach (var (text, good) in r.spot.reasons.Take(4))
+                    list.Add(new UiKit.PillSpec(text.CapitalizeFirst(), good ? UiKit.Good : UiKit.Sour));
+            reasonPills[r] = list;
+            return list;
+        }
+
         private static float Row(float y, float width, GroundPlanRoom r, int n, Map map)
         {
+            // The room by its plan's own picture in a plate edged in its colour on the map, its place in the order on the
+            // plate's corner; why there as pills, each good or bad by its dot (all of them in the tooltip).
+            const float plateW = 40f, textX = plateW + 18f;
+            float textW = width - 170f - textX;
             Text.Font = GameFont.Small;
-            string why = r.nowhere ? "CC_Ground_NoSpot".Translate().Resolve() : SpotText.Line(r.spot, 3);
-            Text.Font = GameFont.Tiny;
-            float whyH = Text.CalcHeight(why, width - 200f);
-            Text.Font = GameFont.Small;
-            float h = Mathf.Max(56f, 24f + whyH + 10f);
+            var pills = r.nowhere ? null : ReasonPills(r);
+            string why = r.nowhere ? "CC_Ground_NoSpot".Translate().Resolve() : pills.Count == 0 ? SpotText.Line(r.spot, 3) : null;
+            float whyH = 0f;
+            if (why != null)
+            {
+                Text.Font = GameFont.Tiny;
+                whyH = Text.CalcHeight(why, textW);
+                Text.Font = GameFont.Small;
+            }
+            else whyH = UiKit.Pills(textX, 0f, textW, pills, false);
+            float h = Mathf.Max(56f, 28f + whyH + 8f);
             var row = new Rect(0f, y, width, h);
             UiKit.Card(row, r.color);
             if (Mouse.IsOver(row) && !r.nowhere) GroundPlan.Hover(r);
-            Widgets.DrawBoxSolid(new Rect(10f, y + 10f, 14f, 14f), r.color);
-            UiKit.LabelFit(new Rect(30f, y + 4f, width - 200f - 30f, 24f), n + ". " + r.label, Color.white);
-            if (r.template?.Icon != null) GUI.DrawTexture(new Rect(width - 190f, y + 6f, 20f, 20f), r.template.Icon);
-            Text.Font = GameFont.Tiny;
-            GUI.color = r.nowhere ? UiKit.Warn : UiKit.Faint;
-            Widgets.Label(new Rect(30f, y + 26f, width - 200f - 30f, whyH), why);
-            GUI.color = Color.white;
-            Text.Font = GameFont.Small;
+            var plate = new Rect(8f, y + 8f, plateW, plateW);
+            PlanningUi.Plate(plate, null, r.template?.Icon, r.color);
+            UiKit.CountBadge(plate, n);
+            UiKit.LabelFit(new Rect(textX, y + 4f, textW, 24f), r.label, UiKit.Ink);
+            if (why != null)
+            {
+                Text.Font = GameFont.Tiny;
+                GUI.color = r.nowhere ? UiKit.Warn : UiKit.Faint;
+                Widgets.Label(new Rect(textX, y + 28f, textW, whyH), why);
+                GUI.color = Color.white;
+                Text.Font = GameFont.Small;
+            }
+            else UiKit.Pills(textX, y + 28f, textW, pills);
             if (r.spot != null)
             {
                 var spot = r.spot;

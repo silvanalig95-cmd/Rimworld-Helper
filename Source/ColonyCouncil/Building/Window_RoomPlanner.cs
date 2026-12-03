@@ -21,9 +21,11 @@ namespace ColonyCouncil
         private const float Width = 340f;
         private const float RowH = 26f;
 
-        private static readonly Color Faint = new Color(0.7f, 0.7f, 0.7f);
-        private static readonly Color Warn = new Color(1f, 0.75f, 0.35f);
-        private static readonly Color Short = new Color(1f, 0.45f, 0.45f);
+        // The kit's tokens, which follow the look (UI/UiKit.cs): faint words, amber warnings, what has to be dealt with first.
+        private static Color Faint => UiKit.Faint;
+        private static Color Warn => UiKit.Soon;
+        private static Color Short => UiKit.Danger;
+        private static Color Chosen => UiKit.Gold;
 
         public Window_RoomPlanner(Designator_PlanRoom des)
         {
@@ -218,8 +220,9 @@ namespace ColonyCouncil
             if (!des.upgradeMode)
             {
                 int wallUnits = RoomPlanConfig.WallCount(t);
+                // Each row by its own picture in the material picked: the wall in granite, the door in wood, the floor laid.
                 y = PickRow(y, w, "CC_Planner_Walls".Translate(), null, StuffLabel(walls, map), () => StuffMenu(ThingDefOf.Wall, walls, map, MaterialUse.Wall, wallUnits, cfg.PickWalls),
-                    stuffColor: Coverage(ThingDefOf.Wall, walls, wallUnits, map));
+                    null, ThingDefOf.Wall, Coverage(ThingDefOf.Wall, walls, wallUnits, map), walls);
                 var doorDef = cfg.DoorDef(map);
                 var doorStuff = cfg.DoorStuff(doorDef, walls, map);
                 y = PickRow(y, w, "CC_Planner_Door".Translate(), doorDef.LabelCap, doorStuff != null ? StuffLabel(doorStuff, map) : null, () =>
@@ -230,12 +233,12 @@ namespace ColonyCouncil
                         cfg.Changed();
                     }, d)).ToList();
                     if (opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
-                }, () => StuffMenu(doorDef, doorStuff, map, MaterialUse.Door, 1, cfg.PickDoorStuff), stuffColor: Coverage(doorDef, doorStuff, 1, map));
+                }, () => StuffMenu(doorDef, doorStuff, map, MaterialUse.Door, 1, cfg.PickDoorStuff), doorDef, Coverage(doorDef, doorStuff, 1, map), doorStuff);
             }
             var floor = cfg.Floor(t, map);
             var floorStuff = cfg.FloorStuff(floor, map, t.size.x * t.size.z);
             y = PickRow(y, w, "CC_Planner_Floor".Translate(), floor != null ? GenLabel.ThingLabel(floor, floorStuff).CapitalizeFirst() : "CC_Planner_NoFloor".Translate().ToString(), null,
-                () => Window_FloorPicker.Open(t, cfg, map, windowRect));
+                () => Window_FloorPicker.Open(t, cfg, map, windowRect), null, floor, null, floorStuff);
 
             // Furniture
             y += 4f;
@@ -263,7 +266,7 @@ namespace ColonyCouncil
                         if (opts.Count > 1) Find.WindowStack.Add(new FloatMenu(opts));
                         else Messages.Message("CC_Planner_NoVariants".Translate(), MessageTypeDefOf.RejectInput, false);
                     }, first.stuff == null ? (System.Action)null : () => StuffMenu(first.def, first.stuff, map, RoomTemplateDef.UseOf(tt), count, x => cfg.PickStuff(groupKey, x)),
-                        first.def, Coverage(first.def, first.stuff, count, map));
+                        first.def, Coverage(first.def, first.stuff, count, map), first.stuff);
                 }
             }
 
@@ -290,6 +293,12 @@ namespace ColonyCouncil
                     float imp = room.GetStat(RoomStatDefOf.Impressiveness);
                     var stage = RoomStatDefOf.Impressiveness.GetScoreStage(imp);
                     y += Label(y, w, "CC_Upgrade_Impressiveness".Translate(room.GetRoomRoleLabel().CapitalizeFirst(), imp.ToString("F0"), stage?.label ?? "-"));
+                    // The room's stats as meters, two to a row: each as far along its own stages as the room is.
+                    float mw = (w - 8f) / 2f;
+                    var stats = new[] { RoomStatDefOf.Impressiveness, RoomStatDefOf.Beauty, RoomStatDefOf.Space, RoomStatDefOf.Cleanliness };
+                    for (int i = 0; i < stats.Length; i++)
+                        PlanningUi.RoomStat(new Rect(i % 2 * (mw + 8f), y + 2f + i / 2 * (UiKit.MeterHeight + 2f), mw, UiKit.MeterHeight), room, stats[i]);
+                    y += 2f + 2f * (UiKit.MeterHeight + 2f);
                 }
                 GUI.color = Color.white;
             }
@@ -305,17 +314,9 @@ namespace ColonyCouncil
                     GUI.color = Faint;
                     y += Label(y, w, "CC_Planner_Free".Translate());
                 }
-                foreach (var kv in cost.OrderByDescending(k => k.Value))
-                {
-                    int stored = MaterialCounts.Stored(map, kv.Key);
-                    int lying = MaterialCounts.LyingAround(map, kv.Key);
-                    int have = stored + lying;
-                    GUI.color = have >= Mathf.CeilToInt(kv.Value * MaterialPicker.Margin) ? MaterialPicker.CoverageColor(2) : have >= kv.Value ? MaterialPicker.CoverageColor(1) : MaterialPicker.CoverageColor(0);
-                    string line = lying > 0
-                        ? "CC_Planner_CostLineLying".Translate(kv.Key.LabelCap, kv.Value, stored, lying).Resolve()
-                        : "CC_Planner_CostLine".Translate(kv.Key.LabelCap, kv.Value, stored).Resolve();
-                    y += Label(y, w, line);
-                }
+                // Each material as a chip: its own icon, what the room takes, what the colony has; a foot in amber when it only
+                // just covers it, in red when it is short. The old line (with what lies around) is its tooltip.
+                y += PlanningUi.Chips(0f, y + 1f, w, CostChips(plan, cost, map), w) + 4f;
                 GUI.color = Warn;
                 foreach (var warning in plan.warnings) y += Label(y, w, warning);
                 // Only what has to be dealt with first is red; what the ground can't hold is one of the amber warnings above.
@@ -358,7 +359,7 @@ namespace ColonyCouncil
                 string reason = vt.UnavailableReason(map);
                 bool current = vt == t;
                 if (current) Widgets.DrawHighlightSelected(r);
-                var color = reason != null ? Faint : current ? new Color(1f, 0.9f, 0.55f) : Color.white;
+                var color = reason != null ? Faint : current ? Chosen : Color.white;
                 if (Widgets.ButtonText(r, label.CapitalizeFirst().Truncate(bw - 6f), true, true, color))
                 {
                     if (reason != null) Messages.Message(reason, MessageTypeDefOf.RejectInput, false);
@@ -385,7 +386,7 @@ namespace ColonyCouncil
                 var r = new Rect(i * (bw + gap), y, bw, 24f);
                 bool current = cfg.style == style;
                 if (current) Widgets.DrawHighlightSelected(r);
-                if (Widgets.ButtonText(r, ("CC_Style_" + style).Translate(), true, true, current ? new Color(1f, 0.9f, 0.55f) : Color.white) && !current)
+                if (Widgets.ButtonText(r, ("CC_Style_" + style).Translate(), true, true, current ? Chosen : Color.white) && !current)
                 {
                     cfg.style = style;
                     cfg.Changed();
@@ -408,7 +409,7 @@ namespace ColonyCouncil
             var r = new Rect(0f, y, w, 24f);
             Text.Font = GameFont.Tiny;
             string current = cfg.theme != null ? cfg.theme.LabelCap.ToString() : "CC_Theme_None".Translate().CapitalizeFirst().ToString();
-            if (Widgets.ButtonText(r, "CC_Theme_Button".Translate(current), true, true, cfg.theme != null ? new Color(1f, 0.9f, 0.55f) : Color.white))
+            if (Widgets.ButtonText(r, "CC_Theme_Button".Translate(current), true, true, cfg.theme != null ? Chosen : Color.white))
             {
                 var opts = new List<FloatMenuOption>();
                 var none = new FloatMenuOption("CC_Theme_None".Translate().CapitalizeFirst(), () => PickTheme(cfg, null));
@@ -473,16 +474,52 @@ namespace ColonyCouncil
         private static Color? Coverage(BuildableDef def, ThingDef stuff, int units, Map map)
         {
             if (def == null || stuff == null) return null;
-            return MaterialPicker.CoverageColor(MaterialPicker.Coverage(def, stuff, units, map));
+            return PlanningUi.CoverColor(MaterialPicker.Coverage(def, stuff, units, map));
         }
 
-        /// <summary>A row: optional caption, a button for the thing, an optional button for its material (colored by how well the stock covers it).</summary>
-        private static float PickRow(float y, float w, string caption, string thingLabel, string stuffLabel, System.Action onThing, System.Action onStuff = null, ThingDef icon = null, Color? stuffColor = null)
+        private List<PlanningUi.Chip> costChips;
+        private object costOf;
+        private float costAt = -999f;
+
+        /// <summary>The cost as chips, made again when the plan changes or every half second (the stock counts are kept for a second).</summary>
+        private List<PlanningUi.Chip> CostChips(object plan, Dictionary<ThingDef, int> cost, Map map)
+        {
+            float now = Time.realtimeSinceStartup;
+            if (costChips != null && costOf == plan && now - costAt < 0.5f) return costChips;
+            costChips = new List<PlanningUi.Chip>();
+            foreach (var kv in cost.OrderByDescending(k => k.Value))
+            {
+                int stored = MaterialCounts.Stored(map, kv.Key);
+                int lying = MaterialCounts.LyingAround(map, kv.Key);
+                int have = stored + lying;
+                int cover = PlanningLooksMath.Cover(have, kv.Value, MaterialPicker.Margin);
+                string line = lying > 0
+                    ? "CC_Planner_CostLineLying".Translate(kv.Key.LabelCap, kv.Value, stored, lying).Resolve()
+                    : "CC_Planner_CostLine".Translate(kv.Key.LabelCap, kv.Value, stored).Resolve();
+                var chip = new PlanningUi.Chip(kv.Key, kv.Value.ToString(), "CC_UiPlan_CostPer".Translate(kv.Key.label.Named("THING"), have.Named("HAVE")).Resolve(),
+                    line + "\n\n" + "CC_UiPlan_CostTip".Translate().Resolve(), null, cover == 0);
+                if (cover == 1) chip.foot = UiKit.Soon;
+                costChips.Add(chip);
+            }
+            costOf = plan;
+            costAt = now;
+            return costChips;
+        }
+
+        /// <summary>
+        /// A row: optional caption, a button for the thing, an optional button for its material (colored by how well the stock
+        /// covers it); the thing's own picture first, in its material when one is given.
+        /// </summary>
+        private static float PickRow(float y, float w, string caption, string thingLabel, string stuffLabel, System.Action onThing, System.Action onStuff = null,
+            BuildableDef icon = null, Color? stuffColor = null, ThingDef iconStuff = null)
         {
             float x = 0f;
-            if (icon != null)
+            // The picture's column is kept on every captioned row (no floor: an empty place), so the captions line up.
+            if (icon != null || caption != null)
             {
-                Widgets.ThingIcon(new Rect(0f, y + 1f, 24f, 24f), icon);
+                var ir = new Rect(0f, y + 1f, 24f, 24f);
+                if (icon != null && PlanningUi.DefIcon(ir, icon, iconStuff))
+                    TooltipHandler.TipRegion(ir, iconStuff != null && icon is ThingDef td ? GenLabel.ThingLabel(td, iconStuff).CapitalizeFirst() : icon.LabelCap.ToString());
                 x = 28f;
             }
             if (caption != null)

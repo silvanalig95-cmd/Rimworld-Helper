@@ -108,8 +108,11 @@ namespace ColonyCouncil
             const float rowH = 56f, bottom = 44f;
             if (capacity > 0)
             {
-                UiKit.LabelFit(new Rect(inRect.x, y, inRect.width, 22f), "CC_Shelf_SlotsUsed".Translate(reserved, capacity),
-                    reserved > capacity ? UiKit.Warn : UiKit.Faint, GameFont.Tiny);
+                // The shelf's slots as cells beside the count: the reserved ones filled, all in danger's colour when over.
+                string used = "CC_Shelf_SlotsUsed".Translate(reserved, capacity).Resolve();
+                float uw = Mathf.Min(UiKit.KeptWidth(used, GameFont.Tiny) + 8f, inRect.width * 0.55f);
+                UiKit.LabelFit(new Rect(inRect.x, y, uw, 22f), used, reserved > capacity ? UiKit.Warn : UiKit.Faint, GameFont.Tiny);
+                PlanningUi.Slots(inRect.x + uw + 6f, y + 5f, Mathf.Min(300f, inRect.width - uw - 6f), reserved, capacity);
                 y += 24f;
             }
             var outRect = new Rect(inRect.x, y, inRect.width, inRect.yMax - y - bottom - 42f);
@@ -125,11 +128,17 @@ namespace ColonyCouncil
                 var row = new Rect(0f, ry, view.width, rowH);
                 UiKit.Zebra(row, i);
                 // The kind and where it stands.
+                // A kind of thing by the game's own icon for it (in its colour), a group by its category's icon.
                 var icon = kind?.Icon;
-                if (icon != null) GUI.DrawTexture(new Rect(4f, ry + 4f, 24f, 24f), icon);
-                UiKit.LabelFit(new Rect(34f, ry, view.width * 0.4f - 34f, 30f), kind?.Label ?? entry.kind, Color.white);
+                if (!PlanningUi.DefIcon(new Rect(4f, ry + 4f, 24f, 24f), kind?.def) && icon != null) GUI.DrawTexture(new Rect(4f, ry + 4f, 24f, 24f), icon);
+                UiKit.LabelFit(new Rect(34f, ry, view.width * 0.4f - 34f, 30f), kind?.Label ?? entry.kind, UiKit.Ink);
                 string status = st != null ? ShelfReserves.StatusOf(st, i) : "CC_Shelf_Unknown".Translate().Resolve();
-                UiKit.LabelFit(new Rect(view.width * 0.4f, ry, view.width * 0.6f - 34f, 30f), status, ShelfReserves.AllHere(st, i) ? UiKit.Good : UiKit.Faint, GameFont.Tiny);
+                bool allHere = ShelfReserves.AllHere(st, i);
+                // Where it stands with a dot in its colour: all here in good's, on its way or waiting in cool's.
+                var statusRect = new Rect(view.width * 0.4f, ry, view.width * 0.6f - 34f, 30f);
+                UiKit.DiscFill(new Rect(statusRect.x, statusRect.center.y - 3f, 6f, 6f), allHere ? UiKit.Good : st != null ? UiKit.Cool : UiKit.Dim);
+                UiKit.LabelFit(new Rect(statusRect.x + 10f, ry, statusRect.width - 10f, 30f), status, allHere ? UiKit.Good : UiKit.Faint, GameFont.Tiny);
+                TooltipHandler.TipRegion(statusRect, status);
                 var x = new Rect(view.width - 28f, ry + 4f, 22f, 22f);
                 TooltipHandler.TipRegion(x, "CC_Shelf_RemoveTip".Translate());
                 if (Widgets.ButtonImage(x, TexButton.Delete)) remove = i;

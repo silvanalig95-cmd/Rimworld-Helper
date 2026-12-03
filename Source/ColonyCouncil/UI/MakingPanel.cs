@@ -57,13 +57,15 @@ namespace ColonyCouncil
                 if (o.benchDef != lastBench)
                 {
                     lastBench = o.benchDef;
+                    // The bench by its own picture (in its material's colour), its name after it.
+                    float bx = PlanningUi.DefIcon(new Rect(8f, y + 5f, 20f, 20f), o.benchDef, o.bench?.Stuff) ? 34f : 8f;
                     Text.Font = GameFont.Small;
                     GUI.color = UiKit.Faint;
-                    Widgets.Label(new Rect(8f, y + 4f, view.width - 16f, 22f), o.benchDef.LabelCap);
+                    Widgets.Label(new Rect(bx, y + 4f, view.width - 8f - bx, 22f), o.benchDef.LabelCap);
                     GUI.color = UiKit.Ink;
-                    y += 26f;
+                    y += 28f;
                 }
-                y += DrawOption(o, 0f, y, view.width) + 4f;
+                y += DrawOption(o, r, 0f, y, view.width) + 4f;
             }
             y += UiKit.SectionGap - 4f;
 
@@ -91,10 +93,11 @@ namespace ColonyCouncil
 
             if (r.idle.Count > 0)
             {
+                // The benches standing without bills by their own pictures, as chips, and what that means under them.
                 y += UiKit.SectionTitle(0f, y, view.width, "CC_Making_Idle".Translate(r.idle.Count)) + 4f;
-                string names = string.Join(", ", r.idle.Take(8).Select(i => i.bench.LabelCap.ToString()));
-                if (r.idle.Count > 8) names += " ...";
-                y += UiKit.Paragraph(8f, y, view.width - 16f, "CC_Making_IdleLine".Translate(names), UiKit.Faint) + 8f;
+                var idle = IdleChips(r);
+                y += PlanningUi.Chips(8f, y, view.width - 16f, idle, 240f) + 4f;
+                y += UiKit.Paragraph(8f, y, view.width - 16f, "CC_UiPlan_IdleNote".Translate(), UiKit.Faint, GameFont.Tiny) + 8f;
             }
 
             // The automations: what each would do now, and the last things done, undone at a click (Building/Automations.cs).
@@ -122,7 +125,10 @@ namespace ColonyCouncil
                     // Lines with nothing to do by hand (the day's budget spent) still say so.
                     var said = texts.Where(t => !steps.Any(s => s.title == t)).Take(2).ToList();
                     string body = steps.Count == 0 && said.Count == 0 ? "CC_Auto_WouldNothing".Translate().Resolve() : string.Join(" ", said);
-                    y += UiKit.Paragraph(8f, y, view.width - 16f, label + " (" + state + ")" + (body.NullOrEmpty() ? "" : ": " + body), on ? UiKit.Ink : UiKit.Faint) + 4f;
+                    // Whether it is on as a pill before its name, rather than a word in brackets.
+                    float pw = UiKit.Pill(8f, y + 2f, state.CapitalizeFirst(), on ? UiKit.Good : UiKit.Faint, null, null, 90f);
+                    float ax = 8f + pw + 6f;
+                    y += Mathf.Max(UiKit.PillHeight + 4f, UiKit.Paragraph(ax, y, view.width - 8f - ax, label + (body.NullOrEmpty() ? "" : ": " + body), on ? UiKit.Ink : UiKit.Faint)) + 4f;
                     foreach (var s in steps)
                     {
                         if (SuggestTracker.Instance != null && !SuggestTracker.Instance.Offered(s.key, s.map)) continue;
@@ -169,15 +175,60 @@ namespace ColonyCouncil
             Widgets.EndScrollView();
         }
 
-        private static float DrawOption(MakingOption o, float x, float y, float width)
+        // ---------------- The parts as chips, kept per result ----------------
+
+        private static Making.Result chipsOf;
+        private static readonly Dictionary<object, List<PlanningUi.Chip>> chipsKept = new Dictionary<object, List<PlanningUi.Chip>>();
+
+        /// <summary>A batch's parts as chips (their own icons, have / need for one batch, a red foot when short), made once per result.</summary>
+        private static List<PlanningUi.Chip> PartChips(object key, List<(ThingDef def, float have, float need)> parts, Making.Result r)
+        {
+            if (chipsOf != r)
+            {
+                chipsKept.Clear();
+                chipsOf = r;
+            }
+            if (chipsKept.TryGetValue(key, out var list)) return list;
+            list = new List<PlanningUi.Chip>();
+            foreach (var (def, have, need) in parts)
+            {
+                if (def == null) continue;
+                string tip = "CC_UiPlan_PartTip".Translate(def.LabelCap.Named("THING"), ((int)have).Named("HAVE"), ((int)need).Named("NEED")).Resolve();
+                list.Add(PlanningUi.Count(def, (int)have, (int)need, tip));
+            }
+            chipsKept[key] = list;
+            return list;
+        }
+
+        /// <summary>The benches without bills as chips: each bench's own picture in its material, its name.</summary>
+        private static List<PlanningUi.Chip> IdleChips(Making.Result r)
+        {
+            if (chipsOf != r)
+            {
+                chipsKept.Clear();
+                chipsOf = r;
+            }
+            if (chipsKept.TryGetValue(r.idle, out var list)) return list;
+            list = new List<PlanningUi.Chip>();
+            foreach (var i in r.idle.Take(8))
+                if (i.bench != null) list.Add(new PlanningUi.Chip(i.bench.def, i.bench.LabelCap, null, "CC_UiPlan_IdleTip".Translate(i.bench.LabelCap.Named("BENCH"), i.options.Named("N")).Resolve(), i.bench.Stuff));
+            if (r.idle.Count > 8) list.Add(new PlanningUi.Chip(null, "CC_UiPlan_More".Translate(r.idle.Count - 8).Resolve()) { dim = true });
+            chipsKept[r.idle] = list;
+            return list;
+        }
+
+        private static float DrawOption(MakingOption o, Making.Result res, float x, float y, float width)
         {
             Text.Font = GameFont.Small;
             float textW = width - ButtonsW - 60f;
-            string line = "CC_Making_From".Translate(o.PartsLine.Named("PARTS")).Resolve() + (o.targetWhy != null ? " " + o.targetWhy : "");
+            // What a batch takes as chips with the parts' own icons; why the count is what it is after them.
+            var parts = PartChips(o, o.parts, res);
+            float chipsH = parts.Count > 0 ? PlanningUi.ChipsHeight(parts, textW, 220f) : 0f;
+            string line = parts.Count > 0 ? o.targetWhy : "CC_Making_From".Translate(o.PartsLine.Named("PARTS")).Resolve() + (o.targetWhy != null ? " " + o.targetWhy : "");
             Text.Font = GameFont.Tiny;
-            float lineH = Text.CalcHeight(line, textW);
+            float lineH = line.NullOrEmpty() ? 0f : Text.CalcHeight(line, textW);
             Text.Font = GameFont.Small;
-            float h = Mathf.Max(44f, 24f + lineH + 8f);
+            float h = Mathf.Max(44f, 26f + chipsH + (lineH > 0f ? (chipsH > 0f ? 3f : 0f) + lineH : 0f) + 8f);
             var row = new Rect(x, y, width, h);
             UiKit.Card(row, UiKit.Warm);
             if (Mouse.IsOver(row) && o.bench != null && o.bench.Spawned && o.bench.Map == Find.CurrentMap)
@@ -186,12 +237,18 @@ namespace ColonyCouncil
             string title = o.product.LabelCap + (o.productStock > 0 ? " " + "CC_Making_Have".Translate(o.productStock).Resolve() : "");
             if (o.wantedBy != null) title += " " + o.wantedBy;
             UiKit.LabelFit(new Rect(x + 46f, y + 4f, textW, 22f), title, o.wantedBy != null ? UiKit.Gold : UiKit.Ink);
-            Text.Font = GameFont.Tiny;
-            GUI.color = UiKit.Faint;
-            Widgets.Label(new Rect(x + 46f, y + 24f, textW, lineH), line);
-            GUI.color = UiKit.Ink;
-            Text.Font = GameFont.Small;
-            TooltipHandler.TipRegion(new Rect(x, y, width - ButtonsW, h), o.recipe.LabelCap + "\n" + (o.recipe.description ?? ""));
+            float ly = y + 26f;
+            if (chipsH > 0f) ly += PlanningUi.Chips(x + 46f, ly, textW, parts, 220f) + 3f;
+            if (lineH > 0f)
+            {
+                Text.Font = GameFont.Tiny;
+                GUI.color = UiKit.Faint;
+                Widgets.Label(new Rect(x + 46f, chipsH > 0f ? ly : y + 24f, textW, lineH), line);
+                GUI.color = UiKit.Ink;
+                Text.Font = GameFont.Small;
+            }
+            TooltipHandler.TipRegion(new Rect(x, y, 46f, h), o.recipe.LabelCap + "\n" + (o.recipe.description ?? ""));
+            TooltipHandler.TipRegion(new Rect(x + 46f, y, textW, 26f), o.recipe.LabelCap + "\n" + (o.recipe.description ?? ""));
             var br = new Rect(x + width - ButtonsW + 4f, y + 8f, ButtonsW - 12f, 26f);
             if (UiKit.ActButton(br, "CC_Making_SetBill".Translate(o.target), null))
             {
@@ -253,7 +310,12 @@ namespace ColonyCouncil
                 MapHighlights.Cells("chain:" + n.thing.defName + n.depth, n.bench.Map, n.bench.OccupiedRect().Cells, UiKit.Gold, n.thing.LabelCap, n.bench.Position);
             Widgets.ThingIcon(new Rect(x + 10f, y + 6f, 28f, 28f), n.thing);
             string title = n.thing.LabelCap + " " + "CC_Making_Have".Translate(n.stock).Resolve() + " " + "CC_Making_ShortLine".Translate(n.want).Resolve();
-            UiKit.LabelFit(new Rect(x + 46f, y + 4f, textW, 22f), title, n == root ? UiKit.Gold : UiKit.Ink);
+            // What there is of what is wanted as a bar at the title's end: full when nothing is short.
+            const float barW = 70f;
+            UiKit.LabelFit(new Rect(x + 46f, y + 4f, textW - barW - 8f, 22f), title, n == root ? UiKit.Gold : UiKit.Ink);
+            var bar = new Rect(x + 46f + textW - barW, y + 12f, barW, 7f);
+            UiKit.Bar(bar, PlanningLooksMath.Fill(n.stock, n.stock + n.want), n.want > 0 ? UiKit.Soon : UiKit.Good);
+            TooltipHandler.TipRegion(bar.ExpandedBy(0f, 6f), "CC_UiPlan_StockTip".Translate(n.stock.Named("HAVE"), n.want.Named("SHORT")).Resolve());
             Text.Font = GameFont.Tiny;
             GUI.color = UiKit.Faint;
             Widgets.Label(new Rect(x + 46f, y + 24f, textW, lineH), line);

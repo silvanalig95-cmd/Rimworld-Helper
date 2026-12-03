@@ -211,7 +211,7 @@ namespace ColonyCouncil
         private static int Knob(float x, float y, float width, string labelKey, string prefix, string[] names, int chosen)
         {
             var lr = new Rect(x, y, KnobLabelW, 26f);
-            UiKit.LabelFit(lr, labelKey.Translate(), Color.white);
+            UiKit.LabelFit(lr, labelKey.Translate(), UiKit.Ink);
             TooltipHandler.TipRegion(lr, (labelKey + "Tip").Translate());
             float bw = (width - KnobLabelW - 4f * (names.Length - 1)) / names.Length;
             int result = chosen;
@@ -221,7 +221,7 @@ namespace ColonyCouncil
                 bool on = i == chosen;
                 UiKit.Card(r, null, on);
                 if (on) Widgets.DrawBoxSolid(new Rect(r.x, r.yMax - 2f, r.width, 2f), UiKit.Gold);
-                UiKit.LabelFit(new Rect(r.x + 4f, r.y, r.width - 8f, r.height), (prefix + names[i]).Translate(), on ? UiKit.Gold : Color.white, GameFont.Small, TextAnchor.MiddleCenter);
+                UiKit.LabelFit(new Rect(r.x + 4f, r.y, r.width - 8f, r.height), (prefix + names[i]).Translate(), on ? UiKit.Gold : UiKit.Ink, GameFont.Small, TextAnchor.MiddleCenter);
                 TooltipHandler.TipRegion(r, (prefix + names[i] + "_Tip").Translate());
                 if (!on && Widgets.ButtonInvisible(r))
                 {
@@ -298,7 +298,7 @@ namespace ColonyCouncil
             if (!TitleInBar)
             {
                 UiKit.Icon(new Rect(inRect.x, y + 2f, 24f, 24f), Icons.Rooms, UiKit.Gold);
-                UiKit.LabelFit(new Rect(inRect.x + 30f, y, inRect.width - 30f, 30f), "CC_Rearr_Title".Translate(plan.roomLabel), Color.white, GameFont.Medium);
+                UiKit.LabelFit(new Rect(inRect.x + 30f, y, inRect.width - 30f, 30f), "CC_Rearr_Title".Translate(plan.roomLabel), UiKit.Ink, GameFont.Medium);
                 y += 32f;
             }
             else y += 4f;
@@ -337,19 +337,33 @@ namespace ColonyCouncil
             var view = new Rect(0f, 0f, outRect.width - 16f, height);
             Widgets.BeginScrollView(outRect, ref scroll, view);
             float vy = 0f;
-            // How the room walks and sits, as it stands and as arranged (RoomWalkMath).
-            var walk = WalkLines(plan);
+            // How the room walks and sits, as it stands and as arranged (RoomWalkMath): each measure now and after, the after
+            // in good's colour when it is better and danger's when worse; the old sentences are their tooltips.
+            var walk = WalkRows(plan);
             if (walk.Count > 0)
             {
                 vy += UiKit.SectionTitle(0f, vy, view.width, "CC_Rearr_Walk_Title".Translate(), Icons.Rooms, UiKit.HeaderColor) + 2f;
-                foreach (var line in walk) vy += UiKit.Paragraph(6f, vy, view.width - 12f, line, UiKit.Faint) + 2f;
-                vy += 6f;
+                PlanningUi.NowAfterHead(new Rect(6f, vy, view.width - 28f, 16f), "CC_UiPlan_Now".Translate(), "CC_UiPlan_After".Translate());
+                vy += 16f;
+                for (int i = 0; i < walk.Count; i++)
+                {
+                    var w = walk[i];
+                    var line = new Rect(6f, vy, view.width - 28f, 22f);
+                    UiKit.Zebra(new Rect(0f, vy, view.width, 22f), i);
+                    PlanningUi.NowAfter(line, w.label, w.now, w.after, w.better, w.tip);
+                    vy += 22f;
+                }
+                if (plan.after != null && !plan.after.doorsJoined)
+                    vy += 4f + UiKit.Paragraph(6f, vy + 4f, view.width - 12f, "CC_Rearr_Walk_Cut".Translate(), UiKit.Warn);
+                vy += 8f;
             }
             var unpowered = plan.Unpowered.ToList();
             if (unpowered.Count > 0)
             {
+                // The pieces left without power by their own pictures, as chips, under what that means.
                 vy += UiKit.SectionTitle(0f, vy, view.width, "CC_Rearr_Mind".Translate(), Icons.Warning, UiKit.Warn) + 2f;
-                vy += UiKit.Paragraph(6f, vy, view.width - 12f, "CC_Rearr_Unpowered".Translate(unpowered.Count, string.Join(", ", unpowered.Select(p => p.thing.LabelCap.ToString()))), UiKit.Warn) + 4f;
+                vy += UiKit.Paragraph(6f, vy, view.width - 12f, "CC_UiPlan_Unpowered".Translate(unpowered.Count), UiKit.Warn) + 4f;
+                vy += PlanningUi.Chips(6f, vy, view.width - 12f, UnpoweredChips(plan, unpowered), 220f) + 6f;
                 int conduits = plan.ConduitCount;
                 var lay = new Rect(6f, vy, view.width - 12f, 24f);
                 if (conduits > 0)
@@ -401,24 +415,81 @@ namespace ColonyCouncil
             if (UiKit.Button(new Rect(inRect.xMax - 110f, by, 110f, 30f), "CC_Rearr_Cancel".Translate())) Close(false);
         }
 
-        /// <summary>What the arranging does for the walking and the floor, in a few lines of now and after (nothing when nothing changes).</summary>
-        private static List<string> WalkLines(RearrangePlan plan)
+        private struct WalkRow
         {
-            var lines = new List<string>();
+            public string label, now, after, tip;
+            public int better;
+        }
+
+        private static RearrangePlan walkOf, unpoweredOf;
+        private static List<WalkRow> walkRows;
+        private static List<PlanningUi.Chip> unpoweredChips;
+
+        /// <summary>The measures of the room's walking, now and after, made once a plan (the conditions are the sentences').</summary>
+        private static List<WalkRow> WalkRows(RearrangePlan plan)
+        {
+            if (walkOf == plan && walkRows != null) return walkRows;
+            walkOf = plan;
+            walkRows = new List<WalkRow>();
+            var a = plan.before;
+            var b = plan.after;
+            if (a == null || b == null) return walkRows;
+            var said = WalkLines(plan);
+            string Said(string key) => said.FirstOrDefault(s => s.key == key).text;
+            void Add(string key, string group, float now, float after, bool moreIsBetter) => walkRows.Add(new WalkRow
+            {
+                label = ("CC_UiPlan_Walk_" + key).Translate().Resolve(),
+                now = Mathf.RoundToInt(now).ToString(),
+                after = Mathf.RoundToInt(after).ToString(),
+                better = PlanningLooksMath.Better(now, after, moreIsBetter),
+                tip = Said(group)
+            });
+            if (a.narrowest > 0 || b.narrowest > 0)
+            {
+                Add("Narrowest", "Ways", a.narrowest, b.narrowest, true);
+                Add("Squeezes", "Ways", a.squeezes, b.squeezes, false);
+            }
+            if (a.inWay + b.inWay + a.slowed + b.slowed > 0)
+            {
+                Add("InWay", "InWay", a.inWay, b.inWay, false);
+                Add("Slowed", "InWay", a.slowed, b.slowed, false);
+            }
+            Add("DeadEnds", "Floor", a.deadEnds, b.deadEnds, false);
+            Add("Lost", "Floor", a.lostFloor, b.lostFloor, false);
+            Add("Open", "Floor", a.open, b.open, true);
+            if (a.walk > 0f || b.walk > 0f) Add("Steps", "Steps", a.walk, b.walk, false);
+            if (plan.anyLight && plan.unlitBefore + plan.unlitAfter > 0) Add("Unlit", "Light", plan.unlitBefore, plan.unlitAfter, false);
+            return walkRows;
+        }
+
+        /// <summary>The pieces left without a conduit in reach as chips: each by its own picture in its material.</summary>
+        private static List<PlanningUi.Chip> UnpoweredChips(RearrangePlan plan, List<RearrangePiece> pieces)
+        {
+            if (unpoweredOf == plan && unpoweredChips != null) return unpoweredChips;
+            unpoweredOf = plan;
+            unpoweredChips = pieces.Where(p => p.thing != null)
+                .Select(p => new PlanningUi.Chip(p.thing.def, p.thing.LabelCap, null, p.Reason, p.thing.Stuff) { foot = UiKit.Soon }).ToList();
+            return unpoweredChips;
+        }
+
+        /// <summary>What the arranging does for the walking and the floor, in a few lines of now and after (nothing when nothing changes).</summary>
+        private static List<(string key, string text)> WalkLines(RearrangePlan plan)
+        {
+            var lines = new List<(string, string)>();
             var a = plan.before;
             var b = plan.after;
             if (a == null || b == null) return lines;
             string Pair(int now, int after) => now == after ? now.ToString() : "CC_Rearr_Walk_Change".Translate(now, after).Resolve();
             if (a.narrowest > 0 || b.narrowest > 0)
-                lines.Add("CC_Rearr_Walk_Ways".Translate(Pair(a.narrowest, b.narrowest), Pair(a.squeezes, b.squeezes)).Resolve());
+                lines.Add(("Ways", "CC_Rearr_Walk_Ways".Translate(Pair(a.narrowest, b.narrowest), Pair(a.squeezes, b.squeezes)).Resolve()));
             if (a.inWay + b.inWay + a.slowed + b.slowed > 0)
-                lines.Add("CC_Rearr_Walk_InWay".Translate(Pair(a.inWay, b.inWay), Pair(a.slowed, b.slowed)).Resolve());
-            lines.Add("CC_Rearr_Walk_Floor".Translate(Pair(a.deadEnds, b.deadEnds), Pair(a.lostFloor, b.lostFloor), Pair(a.open, b.open)).Resolve());
+                lines.Add(("InWay", "CC_Rearr_Walk_InWay".Translate(Pair(a.inWay, b.inWay), Pair(a.slowed, b.slowed)).Resolve()));
+            lines.Add(("Floor", "CC_Rearr_Walk_Floor".Translate(Pair(a.deadEnds, b.deadEnds), Pair(a.lostFloor, b.lostFloor), Pair(a.open, b.open)).Resolve()));
             if (a.walk > 0f || b.walk > 0f)
-                lines.Add("CC_Rearr_Walk_Steps".Translate(Pair(Mathf.RoundToInt(a.walk), Mathf.RoundToInt(b.walk))).Resolve());
+                lines.Add(("Steps", "CC_Rearr_Walk_Steps".Translate(Pair(Mathf.RoundToInt(a.walk), Mathf.RoundToInt(b.walk))).Resolve()));
             if (plan.anyLight && plan.unlitBefore + plan.unlitAfter > 0)
-                lines.Add("CC_Rearr_Walk_Light".Translate(Pair(plan.unlitBefore, plan.unlitAfter)).Resolve());
-            if (!b.doorsJoined) lines.Add("CC_Rearr_Walk_Cut".Translate().Resolve());
+                lines.Add(("Light", "CC_Rearr_Walk_Light".Translate(Pair(plan.unlitBefore, plan.unlitAfter)).Resolve()));
+            if (!b.doorsJoined) lines.Add(("Cut", "CC_Rearr_Walk_Cut".Translate().Resolve()));
             return lines;
         }
 
@@ -436,11 +507,11 @@ namespace ColonyCouncil
             UiKit.Card(r, color);
             if (Mouse.IsOver(r)) des.Hover(p);
             if (p.thing != null) Widgets.ThingIcon(new Rect(8f, y + 3f, 24f, 24f), p.thing);
-            UiKit.LabelFit(new Rect(40f, y + 2f, width - 48f, 22f), name, Color.white);
+            UiKit.LabelFit(new Rect(40f, y + 2f, width - 48f, 22f), name, UiKit.Ink);
             Text.Font = GameFont.Tiny;
             GUI.color = color;
             Widgets.Label(new Rect(40f, y + 22f, width - 48f, reasonH), reason);
-            GUI.color = Color.white;
+            GUI.color = UiKit.Ink;
             Text.Font = GameFont.Small;
             if (Widgets.ButtonInvisible(r) && p.thing != null)
             {

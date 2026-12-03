@@ -23,6 +23,8 @@ namespace ColonyCouncil
         {
             public float width = -1f, at, titleH, descH, lineH, height;
             public string title, desc, line, reason;
+            /// <summary>What the room holds as chips (each piece by its own icon in its material, how many), when it can be built.</summary>
+            public List<PlanningUi.Chip> pieces;
         }
 
         private static readonly Dictionary<RoomTemplateDef, Layout> layouts = new Dictionary<RoomTemplateDef, Layout>();
@@ -103,11 +105,21 @@ namespace ColonyCouncil
             l.line = reason ?? (furniture.Count == 0 ? "" : "CC_Build_Contains".Translate(string.Join(", ",
                 furniture.GroupBy(f => f.def).Select(g => g.Count() > 1 ? g.Count() + "× " + g.Key.label : g.Key.label))).Resolve());
             float textW = TextWidth(width);
+            // A room that can be built shows what it holds as chips with each piece's own icon; the sentence stays for the rest.
+            if (reason == null && furniture.Count > 0)
+            {
+                l.pieces = new List<PlanningUi.Chip>();
+                foreach (var g in furniture.Where(f => f.def != null).GroupBy(f => f.def))
+                {
+                    int n = g.Count();
+                    l.pieces.Add(new PlanningUi.Chip(g.Key, g.Key.LabelCap, n > 1 ? "×" + n : null, g.Key.description.NullOrEmpty() ? null : g.Key.LabelCap + "\n\n" + g.Key.description, g.First().stuff));
+                }
+            }
             Text.Font = GameFont.Small;
             l.titleH = Text.CalcHeight(l.title, textW);
             l.descH = l.desc.NullOrEmpty() ? 0f : Text.CalcHeight(l.desc, textW);
             Text.Font = GameFont.Tiny;
-            l.lineH = l.line.NullOrEmpty() ? 0f : Text.CalcHeight(l.line, textW);
+            l.lineH = l.pieces != null ? PlanningUi.ChipsHeight(l.pieces, textW, 200f) + 4f : l.line.NullOrEmpty() ? 0f : Text.CalcHeight(l.line, textW);
             Text.Font = GameFont.Small;
             l.height = Mathf.Max(IconW + 12f, l.titleH + l.descH + l.lineH + 16f);
             layouts[t] = l;
@@ -138,7 +150,8 @@ namespace ColonyCouncil
                 GUI.color = UiKit.Ink;
                 cy += l.descH;
             }
-            if (l.lineH > 0f)
+            if (l.pieces != null) PlanningUi.Chips(textX, cy + 3f, textW, l.pieces, 200f);
+            else if (l.lineH > 0f)
             {
                 Text.Font = GameFont.Tiny;
                 GUI.color = l.reason != null ? HighColor : UiKit.Faint;

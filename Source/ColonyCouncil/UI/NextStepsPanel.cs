@@ -138,6 +138,33 @@ namespace ColonyCouncil
 
         private static float TextWidth(float width, float buttonsW) => Mathf.Max(80f, width - LeftW - buttonsW - 12f);
 
+        private const float PictureW = 32f;
+        private static readonly Dictionary<NextStep, Def> pictures = new Dictionary<NextStep, Def>();
+
+        /// <summary>A step's own picture: its thing, else the first thing its research unlocks that the game can draw (looked up once a step).</summary>
+        private static Def PictureOf(NextStep s)
+        {
+            if (pictures.TryGetValue(s, out var d)) return d;
+            d = PlanningUi.CanDraw(s.thing) ? s.thing : null;
+            if (d == null && s.research != null)
+            {
+                try
+                {
+                    d = s.research.UnlockedDefs?.FirstOrDefault(u => u is ThingDef && PlanningUi.CanDraw(u));
+                }
+                catch (System.Exception)
+                {
+                    d = null;
+                }
+            }
+            if (pictures.Count > 300) pictures.Clear();
+            pictures[s] = d;
+            return d;
+        }
+
+        /// <summary>Whether a step has a picture to show: its own, or its room's or defense's icon.</summary>
+        private static bool HasPicture(NextStep s) => PictureOf(s) != null || s.template != null || s.defense != null;
+
         private static float DrawStep(NextStep s, int number, float x, float y, float width, bool inPlan, bool first, bool last)
         {
             var level = NextSteps.LevelOf(s);
@@ -166,6 +193,10 @@ namespace ColonyCouncil
             var spots = ButtonSpots(acts.Select(a => a.label).ToList(), buttonsW, out int buttonRows);
             Text.Font = GameFont.Small;
             float textW = TextWidth(width, buttonsW);
+            // The step's picture (the thing, the room's or the defense's icon, what the research unlocks) in a plate of its own
+            // beside the words, which keep clear of it.
+            bool picture = !s.Done && HasPicture(s);
+            if (picture) textW = Mathf.Max(80f, textW - PictureW - 6f);
             float titleH = Text.CalcHeight(s.title ?? "", textW);
             Text.Font = GameFont.Tiny;
             float detailH = s.detail.NullOrEmpty() ? 0f : Text.CalcHeight(s.detail, textW);
@@ -223,11 +254,12 @@ namespace ColonyCouncil
             {
                 UiKit.Pill(textX, y + h - 24f, "CC_Plan_DonePill".Translate(), UiKit.Done, null, null, 120f);
             }
-            else if (s.thing != null)
+            else if (picture)
             {
-                var iconRect = new Rect(textX + tw - 30f, y + 8f, 26f, 26f);
-                Widgets.ThingIcon(iconRect.ContractedBy(1f), s.thing);
-                TooltipHandler.TipRegion(iconRect, s.thing.LabelCap);
+                var plate = new Rect(textX + tw + 6f, y + 8f, PictureW, PictureW);
+                var def = PictureOf(s);
+                Def named = def ?? (Def)s.template ?? s.defense;
+                PlanningUi.Plate(plate, def, def == null ? s.template?.Icon ?? s.defense?.Icon : null, null, named?.LabelCap.ToString());
             }
             TooltipHandler.TipRegion(new Rect(textX, y, tw, h), KindTip(s));
 
