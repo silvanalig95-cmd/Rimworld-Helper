@@ -1295,7 +1295,7 @@ most sense." So, in this order, three builds at a time:
   taken apart or lost). Almanac: the room plans' page, "Moving things together". Preview: `docs/group-move-preview.png`.
   Only seen in the game: what the placing check's skip leaves out, a reinstall order carried over to the packed thing,
   the wheel not zooming, mods' walls and things hung on them, Tucked Furniture's tuck after a move, the note's look.
-- **To do when the player asks (3 December 2026, the player's report): camps that do real work through the day.** The
+- **Under way (3 December 2026, the player's report; their picks: all four parts, "Build it now"): camps that do real work through the day.** The
   player: "camps are still just all chilling out and doing nothing most of the time, they feel very hollow and could be
   taking many actual ingame actions instead". Found: the camp's own work is counted per day for the whole camp
   (`CampDayMath.PerDay`, rolled each morning in `Camp.RollDay`): a camp of four with no calling gets about one tree, one
