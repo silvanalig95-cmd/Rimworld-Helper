@@ -1069,6 +1069,14 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **To do when the player asks (3 December 2026): meals a poor cook made.** The player: "When a meal causes food
+  poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
+  kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.
+  Instead, they should be disposed of. Can you please implement that? If it's not like a random chance on each meal."
+  Answered: the game sets a chance on each meal when it is cooked (`CompFoodPoisonable.poisonPct`, from the cook's
+  skill and a dirty kitchen, with its cause), and rolls it when someone eats; most such meals are fine, so per the
+  player's own condition nothing is thrown away. Offered as an idea, not built: colonists choosing the safer meal when
+  there is a choice, or a setting to keep meals above a chance from being eaten.
 - **To do when the player asks (3 December 2026): a slave talked into staying free.** The player: "when having a
   slave, I have a bunch of options how to, handle it. And while there is emancipate that would make it free, I feel
   like there should also be some option where I can convince the slave to become just a free pawn in my colony,
