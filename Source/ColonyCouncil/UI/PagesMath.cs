@@ -6,7 +6,7 @@ namespace ColonyCouncil
     /// <summary>Rimfolk's four windows on the bottom bar, one button each.</summary>
     public enum RimfolkWindow
     {
-        /// <summary>The colony's own life: this week, its people, the council, the colony.</summary>
+        /// <summary>The colony's own life: this week, its people, the council, the colony, the help it hires.</summary>
         Council,
         /// <summary>The Rimfolk map and everything beyond the colony (the "region" button).</summary>
         World,
@@ -43,8 +43,12 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>The council window's views, in their order along its top (each a section of <see cref="All"/>).</summary>
-        public static readonly string[] CouncilSections = { "Week", "People", "Council", "Colony" };
+        /// <summary>
+        /// The council window's views, in their order along its top (each a section of <see cref="All"/>): five since Hired
+        /// help came over from the defense window (the player, 3 December 2026: "the hired help doesn't make sense under the
+        /// defense menu, since it doesn't just include defensive options"), as the council hires, pays and keeps the contracts.
+        /// </summary>
+        public static readonly string[] CouncilSections = { "Week", "People", "Council", "Colony", "Hired" };
 
         /// <summary>The section a window with no views of its own gives its pages.</summary>
         public static string OnlySection(RimfolkWindow w) => w.ToString();
@@ -68,8 +72,8 @@ namespace ColonyCouncil
         public static readonly Page[] All =
         {
             // The council window: This week; People (table, moods, bonds, ideoligions, renown); Council (offices and
-            // decrees, ambition, ways, wishes, dilemmas); Colony (overview, calendar, chronicle). The weather the colony has
-            // recorded was the Colony view's fourth mode until it became the region window's Weather view (3 December 2026).
+            // decrees, ambition, ways, wishes, dilemmas); Colony (overview, calendar, chronicle); Hired help. The weather the
+            // colony has recorded was the Colony view's fourth mode until it became the region window's Weather view (3 December 2026).
             new Page("Week", RimfolkWindow.Council, "Week"),
             new Page("Table", RimfolkWindow.Council, "People"),
             new Page("Moods", RimfolkWindow.Council, "People"),
@@ -84,6 +88,11 @@ namespace ColonyCouncil
             new Page("Overview", RimfolkWindow.Council, "Colony"),
             new Page("Calendar", RimfolkWindow.Council, "Colony"),
             new Page("Chronicle", RimfolkWindow.Council, "Colony"),
+            // The colony's hired help (the request board: requests, offers, contracts and their pay, Services/HiredBoard.cs):
+            // first the defense window's second view, here since 3 December 2026, as it holds work, skills, the world and goods
+            // besides guards, escorts and bounties. Its address, key, search entry, "?" and Almanac page are the ones it had
+            // there; the Defenses page keeps a card that opens it.
+            new Page("Hired", RimfolkWindow.Council, "Hired"),
             // The region window in seven views (UI 2): the map with its lenses, the home's weather, the peoples, who is here
             // and who is away, the world events, the colony's book of the gods, the history. Each view is one page; its own
             // modes and lenses are parts of its address ("Map/Trade/List", "Peoples/Faces": Modes and Lenses below).
@@ -100,11 +109,8 @@ namespace ColonyCouncil
             // The colony's own book of the gods: what its people saw, were told and believe (Gods/GodLorePage.cs).
             new Page("Gods", RimfolkWindow.World, "Gods"),
             new Page("WorldHistory", RimfolkWindow.World, "WorldHistory"),
-            // The defense window: the Defenses page; the colony's hired help (the request board: requests, offers, contracts
-            // and their pay, Services/HiredBoard.cs; the player, 3 December 2026, "the board itself ... where offers arrive and
-            // contracts are kept").
+            // The defense window: the Defenses page, its one view (Hired help was its second until it went to the council window).
             new Page("Defenses", RimfolkWindow.Defense, "Defense"),
-            new Page("Hired", RimfolkWindow.Defense, "Hired"),
             // The planning window: Plan (the plan, the advisor's priorities); Base; Making; Rooms (the room plans as a
             // list, every room at a glance).
             new Page("Plan", RimfolkWindow.Planning, "Plan"),
@@ -202,6 +208,63 @@ namespace ColonyCouncil
         {
             string p = Resolve(page);
             return p != null && Articles.TryGetValue(p, out var a) ? a : null;
+        }
+
+        /// <summary>
+        /// The settings' top: the first part of their first page (How much happens, the colony's pace). The gear of a page
+        /// with no part of the settings about it opens there.
+        /// </summary>
+        public const string SettingsTop = "CC_SetSec_Pace";
+
+        /// <summary>
+        /// The part of Rimfolk's settings about each window, which the gear beside each view's "?" opens (UiKit.SettingsButton;
+        /// the player, 3 December 2026: "i know we added quicker shortcuts to the rimfolk settings somewhere, but i can't find
+        /// them"): a part by its heading's key (UI/SettingsCatalog.cs), opened on the first settings page it is on.
+        /// </summary>
+        public static string WindowSettings(RimfolkWindow w)
+        {
+            switch (w)
+            {
+                case RimfolkWindow.World: return "CC_SetSec_Region";
+                case RimfolkWindow.Defense: return "CC_SetSec_Defense";
+                case RimfolkWindow.Planning: return "CC_SetSec_Planner";
+                default: return "CC_Settings_Layers";
+            }
+        }
+
+        /// <summary>
+        /// The pages with a part of the settings nearer to them than their window's: the people's lives, moods, bonds and
+        /// faiths, the peoples, the colony's story, the region's weather, letters, world events and gods, the automations and
+        /// planning ahead. Hired help has no settings of its own: its gear opens the top.
+        /// </summary>
+        public static readonly Dictionary<string, string> PageSettings = new Dictionary<string, string>
+        {
+            ["Table"] = "CC_SetSec_Lives",
+            ["Moods"] = "CC_SetSec_Moods",
+            ["Bonds"] = "CC_Settings_Bonds",
+            ["Faiths"] = "CC_Settings_Bonds",
+            ["Renown"] = "CC_SetSec_Peoples",
+            ["Calendar"] = "CC_SetSec_Story",
+            ["Chronicle"] = "CC_SetSec_Story",
+            ["Hired"] = SettingsTop,
+            ["Weather"] = "CC_SetSec_Weather",
+            ["Peoples"] = "CC_SetSec_Peoples",
+            ["HereAndAway"] = "CC_SetSec_Neighbours",
+            ["Events"] = "CC_Settings_WorldSituationsHeader",
+            ["Gods"] = "CC_SetSec_Gods",
+            ["WorldHistory"] = "CC_Settings_WorldSituationsHeader",
+            ["Plan"] = "CC_SetSec_Automations",
+            ["Priorities"] = "CC_SetSec_Automations",
+            ["Making"] = "CC_SetSec_Ahead"
+        };
+
+        /// <summary>The part of the settings a page's gear opens: its own, its window's, or the top for a name that is no page.</summary>
+        public static string SettingsOf(string page)
+        {
+            string p = Resolve(page);
+            if (p != null && PageSettings.TryGetValue(p, out var s)) return s;
+            var w = p != null && !IsAlmanac(p) ? WindowOf(p) : null;
+            return w != null ? WindowSettings(w.Value) : SettingsTop;
         }
 
         /// <summary>The most lenses the region map has: a seventh comes only by replacing one (docs/design/interface.md).</summary>

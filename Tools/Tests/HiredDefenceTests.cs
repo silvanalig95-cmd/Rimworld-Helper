@@ -12,7 +12,7 @@ using ColonyCouncil;
 /// people can spare, how often the right people are found, when wages fall due, their spirits, renewing and giving up, a
 /// hopeless fight, what is owed as it ends, and how rarely one of them asks to stay), the knobs in ServiceMath's one block,
 /// and the wiring: the kinds saved at the end, the camp kind, the duty, the watch, the letter, the words, the hooks into the
-/// caravans, the board as the Defense window's second view, the bounty's button only on a beast that is a danger now, the
+/// caravans, the board as the council window's fifth view, the bounty's button only on a beast that is a danger now, the
 /// dealings' guards pointing to the board, and the save.
 /// </summary>
 public static class HiredDefenceTests
@@ -200,12 +200,12 @@ public static class HiredDefenceTests
         C(!escorts.Contains("caravan.AddPawn") && !escorts.Contains(".AddPawn(p, ") && !escorts.Contains("SetGuestStatus"), "never put into the colony's caravan as its own");
         C(escorts.Contains("graph.StartingToil = wait;") && escorts.Contains("graph.AddToil(escortToil);"), "the escort group's toils in a fixed order, for a saved game");
 
-        // The board: the Defense window's second view.
-        C(PagesMath.PagesIn(RimfolkWindow.Defense).SequenceEqual(new[] { "Defenses", "Hired" }) && PagesMath.ViewsOf(RimfolkWindow.Defense).Count <= PagesMath.MaxViews,
-            "the board is the Defense window's second view");
+        // The board: the council window's fifth view (the Defense window's second until 3 December 2026; HiredMoveTests).
+        C(PagesMath.PagesIn(RimfolkWindow.Council, "Hired").SequenceEqual(new[] { "Hired" }) && PagesMath.ViewsOf(RimfolkWindow.Council).Count <= PagesMath.MaxViews,
+            "the board is the council window's fifth view");
         C(PagesMath.ArticleOf("Hired") != null && FramedWindowsMath.TryKey("Hire", out _), "its \"?\" opens the Almanac; the request window has its frame");
-        string window = File.ReadAllText(Path.Combine(src, "UI", "MainTabWindow_Defenses.cs"));
-        C(window.Contains("HiredBoard.Draw(") && window.Contains("Nav.Observe(RimfolkWindow.Defense, HiredPage"), "the window draws the board and keeps its place in back and forward");
+        string window = File.ReadAllText(Path.Combine(src, "UI", "MainTabWindow_Council.cs"));
+        C(window.Contains("case \"Hired\": HiredBoard.Draw(") && window.Contains("Nav.Observe(RimfolkWindow.Council, page"), "the window draws the board and keeps its place in back and forward");
         string board = File.ReadAllText(Path.Combine(svc, "HiredBoard.cs")), ui = File.ReadAllText(Path.Combine(svc, "HiredUi.cs"));
         C(ui.Contains("ThingDefOf.Silver") && ui.Contains("FactionChip(") && ui.Contains("UiKit.Portrait(") && ui.Contains("UiKit.Pill(") && ui.Contains("PriceBar("),
             "looks: silver by its icon, peoples by theirs, a band's portraits, pills, a price's parts");

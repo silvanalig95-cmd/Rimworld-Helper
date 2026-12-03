@@ -159,7 +159,7 @@ namespace ColonyCouncil
         public static string WhyNot(DealKind k, byte sub, Faction f, Settlement town, Map home)
         {
             if (f == null) return Why("NoOne");
-            // Guards are hired on the request board now (Services/Guards.cs; the Defense window's Hired help page), from any people
+            // Guards are hired on the request board now (Services/Guards.cs; the council window's Hired help page), from any people
             // at peace with the colony: one way of hiring guards, not two. A guard detail hired by letter before goes on as it was.
             if (k == DealKind.Hire && sub == (byte)HireKind.Guard) return "CC_Hire_Deal_OnBoard".Translate().Resolve();
             if (DealingMath.TownOnly(k) && town == null) return Why("NoTown");

@@ -8,9 +8,10 @@ using Verse;
 namespace ColonyCouncil
 {
     /// <summary>
-    /// The colony's request board (docs/hired-work.md; docs/design/interface.md): the Defense window's second view, Hired help,
-    /// a page of its own because the region window holds the seven views it takes and the Defenses page's two narrow columns
-    /// leave no room for cards; and hired fighters are the colony's defence. One place for everything hired: what can be
+    /// The colony's request board (docs/hired-work.md; docs/design/interface.md): the council window's fifth view, Hired help
+    /// (first the Defense window's second view; the player, 3 December 2026: "the hired help doesn't make sense under the
+    /// defense menu, since it doesn't just include defensive options"), as the council hires, pays and keeps the contracts;
+    /// the Defenses page keeps a card, "Guards, escorts and bounties", that opens it. One place for everything hired: what can be
     /// asked for (guards, an escort, a bounty), each with its price from; the contracts under way as cards (their people,
     /// where it stands, the band's portraits, the pay and what was paid, the term, their spirits, and the colony's acts:
     /// renew, send a doctor, end it); the requests out with their steps and offers; and what ended lately. In This week:

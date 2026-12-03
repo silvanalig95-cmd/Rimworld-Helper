@@ -100,7 +100,7 @@ namespace ColonyCouncil
             }
             Sort();
             float top = UiKit.ViewHeader(rect, Icons.Away ?? Icons.Visitor, "CC_Tab_HereAndAway".Translate(), "CC_Away_Line".Translate(), stat, null, 0f, null,
-                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.HereAndAway) });
+                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.HereAndAway), settings = PagesMath.SettingsOf(RegionView.HereAndAway) });
             var outRect = new Rect(rect.x, rect.y + top + 4f, rect.width, rect.height - top - 4f);
             var view = new Rect(0f, 0f, outRect.width - 16f, height);
             Widgets.BeginScrollView(outRect, ref scroll, view);

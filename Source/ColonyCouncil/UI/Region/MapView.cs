@@ -28,14 +28,17 @@ namespace ColonyCouncil
         public static void Draw(Rect rect, RegionMapView map)
         {
             var model = LensModel.Get(RegionView.lens);
-            // The "?" to the region's Almanac article at the right, as on every view.
+            // The "?" to the region's Almanac article at the right, and the gear to the region's part of the settings beside it,
+            // as on every view.
             float right = rect.xMax;
             article ??= DefDatabase<AlmanacArticleDef>.GetNamedSilentFail(PagesMath.ArticleOf(RegionView.Map) ?? "");
             if (article != null)
             {
                 UiKit.HelpButton(new Rect(right - 24f, rect.y + 1f, 24f, 24f), article);
-                right -= 30f;
+                right -= 24f + ViewHeadMath.GearGap;
             }
+            UiKit.SettingsButton(new Rect(right - 24f, rect.y + 1f, 24f, 24f), PagesMath.SettingsOf(RegionView.Map));
+            right -= 30f;
             float mw = Mathf.Min(UiKit.ModesWidth(RegionView.MapModes, RegionView.MapModeIcons), rect.width * 0.4f);
             int mode = UiKit.Modes(new Rect(right - mw, rect.y, mw, UiKit.ModesHeight), RegionView.MapModes, RegionView.list ? 1 : 0, RegionView.MapModeIcons,
                 RegionView.MapModeTips);

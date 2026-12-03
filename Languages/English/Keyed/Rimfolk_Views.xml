@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- The council window's four views and the planning window's (UI/MainTabWindow_Council.cs, MainTabWindow_Planning.cs,
+  <!-- The council window's five views (Hired help's tooltip is in Rimfolk_HiredMove.xml) and the planning window's (UI/MainTabWindow_Council.cs, MainTabWindow_Planning.cs,
        PagesMath.cs): each view's tab, what it holds, and its modes' buttons in the view's header (UI/UiKitViews.cs). -->
   <CC_View_Week>This week</CC_View_Week>
   <CC_View_People>People</CC_View_People>

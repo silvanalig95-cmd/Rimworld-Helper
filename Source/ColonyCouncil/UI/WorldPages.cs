@@ -393,7 +393,7 @@ namespace ColonyCouncil
             }
             string stat = letters ? "CC_WHist_StatLetters".Translate(LettersPage.LatelyCount.Named("COUNT")).Resolve() : "CC_WHist_Stat".Translate(rows.Count).Resolve();
             float y = rect.y + UiKit.ViewHeader(rect, Icons.History ?? Icons.Chronicle, "CC_Tab_WorldHistory".Translate(), "CC_WHist_Line".Translate(), stat, null, 0f, null,
-                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.History) });
+                head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.History), settings = PagesMath.SettingsOf(RegionView.History) });
             y += Strip(new Rect(rect.x, y + 2f, rect.width, 24f)) + 6f;
             y += Chips(new Rect(rect.x, y, rect.width, 24f)) + 6f;
             if (!letters) y += Filters(new Rect(rect.x, y, rect.width, 28f)) + 8f;

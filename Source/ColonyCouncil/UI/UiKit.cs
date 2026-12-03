@@ -48,6 +48,13 @@ namespace ColonyCouncil
         public static readonly Texture2D Inbox = Load("Inbox");
         public static readonly Texture2D Search = Load("Search");
 
+        /// <summary>The game's own gear (its inspect pane's settings button, and Rimfolk's panels' options), loaded softly.</summary>
+        public static readonly Texture2D GameGear = ContentFinder<Texture2D>.Get("UI/Buttons/OpenInspectSettings", false);
+        /// <summary>Rimfolk's own gear, where the game has none.</summary>
+        public static readonly Texture2D OwnGear = Load("Settings");
+        /// <summary>The gear beside each view's "?" that opens Rimfolk's settings (UiKit.SettingsButton): the game's, else Rimfolk's.</summary>
+        public static Texture2D Gear => GameGear ?? OwnGear;
+
         // The region window's views, its map's lenses and modes (UI/Region/)
         public static readonly Texture2D Away = Load("Away");
         public static readonly Texture2D LensLand = Load("LensLand");

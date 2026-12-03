@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- Guards on contract in a camp of their own (Source/ColonyCouncil/Services/Guards.cs, GuardCamp.cs; docs/hired-work.md):
-       hired through the colony's request board on the Defenses page, a band of a people at peace with the colony camped at
+       hired through the colony's request board (the council window's Hired help), a band of a people at peace with the colony camped at
        the spot the colony picked (or where they see fit), feeding themselves off the land. They take up arms against what
        comes at the colony while the contract runs, keep the night's watch over their camp in turns and the colony's gate by
        day by turns (CampWorker_HiredGuards), go for a beast that threatens the colony, and hold their fire's ground against a

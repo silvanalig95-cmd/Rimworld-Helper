@@ -4,7 +4,7 @@ using ColonyCouncil;
 
 /// <summary>
 /// Rimfolk's four windows (Source/ColonyCouncil/UI/PagesMath.cs): every page in one window and view, laid out as the
-/// player asked (the council in four views, This week, People, Council, Colony; the planning window's Plan, Base, Making,
+/// player asked (the council in five views, This week, People, Council, Colony, Hired help; the planning window's Plan, Base, Making,
 /// Rooms), no window over five views and no view over five modes; every old page name (the Roster, Everyone, Dreams,
 /// Journals, Priorities, the Almanac, the council window's World, Defenses, Planning and History pages and sections)
 /// still leads somewhere, to its view and mode or the Almanac's window; every view's "?" opens an Almanac article; a
@@ -52,12 +52,13 @@ public static class PagesTests
                 C(PagesMath.ModesOf(w, v).Count <= PagesMath.MaxModes, $"the {w} window's {v} view has at most five modes ({PagesMath.ModesOf(w, v).Count})");
         }
         C(PagesMath.HasViews(RimfolkWindow.Council) && PagesMath.HasViews(RimfolkWindow.Planning) && PagesMath.HasViews(RimfolkWindow.World)
-          && PagesMath.HasViews(RimfolkWindow.Defense), "every window is made of views; the defense window's two since the request board (3 December 2026)");
+          && !PagesMath.HasViews(RimfolkWindow.Defense), "the council, region and planning windows are made of views; the defense window is its one page again since Hired help went to the council (3 December 2026)");
 
         // ---------------- The player's layout (4 November 2026, the council in four views) ----------------
         bool Same(IEnumerable<string> a, params string[] b) => a.SequenceEqual(b);
-        C(PagesMath.CouncilSections.SequenceEqual(new[] { "Week", "People", "Council", "Colony" }) && Same(PagesMath.ViewsOf(RimfolkWindow.Council), "Week", "People", "Council", "Colony"),
-            "the council window: This week, People, Council, Colony, in that order, one row of tabs");
+        C(PagesMath.CouncilSections.SequenceEqual(new[] { "Week", "People", "Council", "Colony", "Hired" }) && Same(PagesMath.ViewsOf(RimfolkWindow.Council), "Week", "People", "Council", "Colony", "Hired"),
+            "the council window: This week, People, Council, Colony and Hired help (since 3 December 2026), in that order, one row of tabs");
+        C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "Hired"), "Hired"), "Hired help is one view without modes");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "Week"), "Week"), "This week is one view without modes");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "People"), "Table", "Moods", "Bonds", "Faiths", "Renown"), "People: table, moods, bonds, ideoligions, renown");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "Council"), "Decrees", "Ambition", "Ways", "Wishes", "Dilemmas"),
@@ -71,8 +72,8 @@ public static class PagesTests
         C(PagesMath.MaxRegionViews == 7 && PagesMath.MaxViewsOf(RimfolkWindow.World) == 7 && PagesMath.MaxViewsOf(RimfolkWindow.Council) == PagesMath.MaxViews
           && PagesMath.MaxViewsOf(RimfolkWindow.Planning) == PagesMath.MaxViews && WindowLayoutMath.MostViews == PagesMath.MaxRegionViews,
             "seven views for the region window, five for the others, and the layout measured for seven");
-        C(Same(PagesMath.PagesIn(RimfolkWindow.Defense), "Defenses", "Hired") && Same(PagesMath.ViewsOf(RimfolkWindow.Defense), "Defense", "Hired"),
-            "the defense window: the Defenses page, and Hired help (the request board) since 3 December 2026");
+        C(Same(PagesMath.PagesIn(RimfolkWindow.Defense), "Defenses") && Same(PagesMath.ViewsOf(RimfolkWindow.Defense), "Defense"),
+            "the defense window: the Defenses page, its one view (Hired help went to the council window on 3 December 2026)");
         C(Same(PagesMath.ViewsOf(RimfolkWindow.Planning), "Plan", "Base", "Making", "Rooms"), "the planning window: Plan, Base, Making, Rooms");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Planning, "Plan"), "Plan", "Priorities"), "Plan: the plan, and the advisor's priorities joined to it");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Planning, "Rooms"), "Build", "Rooms"), "Rooms: the list of room plans, every room at a glance");
@@ -116,8 +117,8 @@ public static class PagesTests
         C(!PagesMath.IsPage(null) && !PagesMath.IsPage("") && !PagesMath.IsPage("Nowhere") && PagesMath.WindowOf("Nowhere") == null, "a name that is no page is none");
         C(PagesMath.IsView("People", out var vw, out var vv) && vw == RimfolkWindow.Council && vv == "People" && PagesMath.IsView("Rooms", out var vw2, out _) && vw2 == RimfolkWindow.Planning
             && PagesMath.IsView("Map", out var vw3, out _) && vw3 == RimfolkWindow.World
-            && !PagesMath.IsView("World", out _, out _) && PagesMath.IsView("Hired", out var vw4, out _) && vw4 == RimfolkWindow.Defense && !PagesMath.IsView("Roster", out _, out _),
-            "views by name: the council's, the planning window's and the defense window's");
+            && !PagesMath.IsView("World", out _, out _) && PagesMath.IsView("Hired", out var vw4, out _) && vw4 == RimfolkWindow.Council && !PagesMath.IsView("Roster", out _, out _),
+            "views by name: the council's (Hired help among them), the planning window's and the region window's");
         foreach (var kv in PagesMath.Moved)
         {
             C(!names.Contains(kv.Key, StringComparer.OrdinalIgnoreCase), $"the old name {kv.Key} is no page's own");

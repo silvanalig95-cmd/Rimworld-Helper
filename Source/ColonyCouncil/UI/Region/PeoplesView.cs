@@ -30,7 +30,7 @@ namespace ColonyCouncil
 
         private static ViewHeadModel MakeHead()
         {
-            var m = new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.Peoples) };
+            var m = new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.Peoples), settings = PagesMath.SettingsOf(RegionView.Peoples) };
             m.labels.AddRange(RegionView.PeopleModes);
             m.tips.AddRange(RegionView.PeopleModeTips);
             m.pick = i =>

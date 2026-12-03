@@ -7,14 +7,17 @@ using Verse;
 namespace ColonyCouncil
 {
     /// <summary>
-    /// The council button's window: the colony's own life in four views, one row of tabs (docs/design/interface.md,
+    /// The council button's window: the colony's own life in five views, one row of tabs (docs/design/interface.md,
     /// decision 5). This week: what waits on the player. People: the colonists as a table, their moods, bonds,
     /// ideoligions and houses, each a mode of the one view; a colonist's card opens in the drawer beside the list, with
     /// their dreams and journal in it. Council: offices and decrees, the ambition and its meetings, the colony's ways,
     /// wishes and petitions, dilemmas. Colony: the overview, the calendar and the chronicle (with dreams and journals as
-    /// its filters); the weather it had is the region window's Weather view since 3 December 2026. Every view's header carries its modes and a "?" to its Almanac article, which opens in the Almanac's
-    /// own window. Which page is in which view is UI/PagesMath.cs; a card opened from any name here opens in this
-    /// window's drawer (UI/Cards/Drawer.cs); the region, defense and planning windows are one click away in the corner.
+    /// its filters); the weather it had is the region window's Weather view since 3 December 2026. Hired help: the
+    /// colony's request board (Services/HiredBoard.cs), here since 3 December 2026, as the council hires, pays and keeps
+    /// the contracts. Every view's header carries its modes, a "?" to its Almanac article, which opens in the Almanac's
+    /// own window, and the gear to its part of Rimfolk's settings. Which page is in which view is UI/PagesMath.cs; a card
+    /// opened from any name here opens in this window's drawer (UI/Cards/Drawer.cs); the region, defense and planning
+    /// windows are one click away in the corner.
     /// </summary>
     [StaticConstructorOnStartup]
     public class MainTabWindow_Council : RimfolkTabWindow
@@ -141,7 +144,7 @@ namespace ColonyCouncil
         protected override void DrawContents(Rect inRect, bool cornerInTitle) => DrawCouncil(inRect, cornerInTitle);
 
         /// <summary>
-        /// The council window's contents, the tab's and the floating window's alike: the four views as tabs (with the corner
+        /// The council window's contents, the tab's and the floating window's alike: the five views as tabs (with the corner
         /// beside them, or in the title bar above with <paramref name="cornerInTitle"/>), and the view showing with its
         /// drawer in the body under them.
         /// </summary>
@@ -218,10 +221,11 @@ namespace ColonyCouncil
                 case "Overview": OverviewPanel.Draw(content, comp, map); break;
                 case "Calendar": CalendarPanel.Draw(content); break;
                 case "Chronicle": ChroniclePanel.Draw(content, comp); break;
+                case "Hired": HiredBoard.Draw(content, map); break;
             }
         }
 
-        /// <summary>A view's header extras: its modes as they show, the one lit, and the "?" to the page's article.</summary>
+        /// <summary>A view's header extras: its modes as they show, the one lit, the "?" to the page's article and the gear to its part of the settings.</summary>
         private static ViewHeadModel Head(string view)
         {
             if (!heads.TryGetValue(view, out var h))
@@ -244,6 +248,7 @@ namespace ColonyCouncil
             }
             h.lit = modes.IndexOf(page);
             h.article = PagesMath.ArticleOf(page);
+            h.settings = PagesMath.SettingsOf(page);
             return h;
         }
 
@@ -308,6 +313,7 @@ namespace ColonyCouncil
                 case "Week": return Icons.Week ?? Icons.Overview;
                 case "People": return Icons.People;
                 case "Council": return Icons.Council;
+                case "Hired": return HiredUi.BoardIcon;
                 default: return Icons.Colony;
             }
         }
@@ -330,6 +336,7 @@ namespace ColonyCouncil
                 case "Ways": return Icons.Ways;
                 case "Chronicle": return Icons.Chronicle;
                 case "Calendar": return CalendarPanel.Icon ?? Icons.Chronicle;
+                case "Hired": return HiredUi.BoardIcon;
                 default: return Icons.Council;
             }
         }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Hired help as the council window's fifth view (UI/MainTabWindow_Council.cs, PagesMath.CouncilSections), since
+       3 December 2026: its tab's tooltip. -->
+  <CC_View_Tip_Hired>The colony's request board: guards, escorts, bounties, builders, harvest hands, carriers, a doctor, a master or a tamer asked for, the offers that came, and the contracts the colony keeps.</CC_View_Tip_Hired>
+
+  <!-- The settings gear beside the "?" in each view's header (UI/UiKitViews.cs, SettingsButton): opens Rimfolk's
+       settings at the part about the page ({PART} is that part's heading), or at the top where no part fits. -->
+  <CC_Gear_Tip>Rimfolk's settings for this page. Opens the settings at "{PART}".</CC_Gear_Tip>
+  <CC_Gear_TipTop>Rimfolk's settings. Opens the settings at the top.</CC_Gear_TipTop>
+
+  <!-- The Defenses page's card under the enemies on the land (UI/DefensePanel.cs, HiredCard): the guards, escorts and
+       bounties under way at this home, and a button that opens Hired help in the council window. -->
+  <CC_DefHired_Title>Guards, escorts and bounties</CC_DefHired_Title>
+  <CC_DefHired_None>None under way now.</CC_DefHired_None>
+  <CC_DefHired_Live>{COUNT} under way</CC_DefHired_Live>
+  <CC_DefHired_Open>Hired help</CC_DefHired_Open>
+  <CC_DefHired_OpenTip>Open Hired help in the council window, where guards, escorts and bounties are asked for, paid and kept.</CC_DefHired_OpenTip>
+
+</LanguageData>

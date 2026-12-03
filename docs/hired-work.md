@@ -121,11 +121,17 @@ section, and its knobs read from `ServiceMath`.
 
 ## The request board (Hired help)
 
-The Defense window's second view (`Services/HiredBoard.cs`, page "Hired", key and "?" to the Almanac's diplomacy article).
-Why a view and not a mode or a section: the region window holds the seven views it takes; the Defenses page's left column
-is 330 pixels and the right one holds the defence lines, advice and gear, too narrow and too full for cards; a mode is the
-same things seen another way, which this is not; and hired fighters are the colony's defence, which the player opens weekly
-(docs/design/interface.md, "Where a new thing goes", rule 8: a window with fewer than five views). It shows:
+The council window's fifth view, after Colony (`Services/HiredBoard.cs`, page "Hired", key and "?" to the Almanac's
+diplomacy article). It was built as the Defense window's second view and moved the same day, 3 December 2026 (the player:
+"the hired help doesn't make sense under the defense menu, since it doesn't just include defensive options"): the board
+holds work, skills, the world and goods besides guards, escorts and bounties, and the council is who hires, pays and keeps
+the contracts. Its address, key, search entry, "?", Almanac page and saved data did not change, so links, letters and
+This week's rows still open it. Why a view and not a mode or a section: the region window holds the seven views it takes;
+the Defenses page's left column is 330 pixels, too narrow for cards; a mode is the same things seen another way, which this
+is not (docs/design/interface.md, "Where a new thing goes", rule 8: a window with fewer than five views; the council had
+four). The Defenses page keeps a card under the enemies on the land, "Guards, escorts and bounties": the board's icon, the
+three kinds by their icons, lit while one is under way at this home, how many are under way, and a button "Hired help" that
+opens the view (`DefensePanel.HiredCard`). It shows:
 - three tiles of what can be asked for: guards, an escort, a bounty, each with what it is, its price from (a silver chip:
   two fighters of the cheapest people at peace), and its act greyed with why not;
 - **Under way**: each contract as a card in its people's colour: their icon and name, a status pill (on the road, on

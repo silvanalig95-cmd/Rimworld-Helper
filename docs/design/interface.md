@@ -170,11 +170,12 @@ sections with a count that fold.
 | | **People** (Table, Moods, Bonds, Faiths, Houses) | Roster and Everyone become one list with the person's card in the drawer; Moods, Bonds and Faiths become modes; Dreams and Journals become sections of the person's card and filters of the Chronicle; Houses comes with stage 2d |
 | | **Council** (Offices and decrees, Ambition, Ways, Wishes, Dilemmas) | the Council section's five pages as modes |
 | | **Colony** (Overview, Calendar, Chronicle) | Priorities moves to Planning → Plan, where its cards are acted on and which already shares its "Not this"; Weather was its fourth mode on 3 December 2026 and became the region window's Weather view the same day (below, "Weather: a view of its own") |
+| | **Hired help** | the request board, the Defense window's second view until 3 December 2026 (below, "Hired help: the council window's fifth view") |
 | Region | **Map** (lenses Land, Stance and ties, Fortunes, Threats, Trade, Ours; Map or List) | Map; Neighbours' towns (the List under Stance); Trading posts (Trade); Raiders' camps (Threats); Hamlets (Ours); the camp and fights coming (Threats and This week) |
 | | **Peoples** (Peoples, Faces) | Peoples (since 8 November 2026 a list of peoples beside each one's page: below, "The Peoples view"); stage 2's Diplomacy page; Neighbours' "who's out there" (Faces: notables, known faces, old foes, those who left) |
 | | **Here and away** | Journeys (who of ours is away), Letters under way (messengers on the road), stage 2's Household page (who is here from outside, tasks, schemes) |
 | | **History** (scope: this colony, the region, the world) | World history; Events (world events running, as the strip at the top); letters lately (a filter) |
-| Defense | **Defenses**, **Hired help** | as today; Hired help (the request board) since 3 December 2026, below |
+| Defense | **Defenses** | as today; a card "Guards, escorts and bounties" that opens Hired help in the council window |
 | Planning | **Plan**, **Base**, **Making**, **Rooms** (List, At a glance) | Priorities joins Plan; Build and Rooms are one view with two modes |
 
 That is 34 pages to 13 views. The Almanac leaves the council window for a window of its own (decision 4); the
@@ -183,8 +184,9 @@ History on the region.
 
 **The window's chrome.** One row at the top of every window: the views as the game's tabs on the left; on the right
 the corner, from left to right: back and forward, search, This week with its count, following, then the four windows'
-icons as today. A view's header carries its title, one line saying what it is, the stat on the right, its modes and a
-"?" to its Almanac article.
+icons as today. A view's header carries its title, one line saying what it is, the stat on the right, its modes, a
+"?" to its Almanac article and, left of the "?", a gear to Rimfolk's settings at the part about that page (since
+3 December 2026; below, "The settings gear").
 
 ### Things and their cards
 
@@ -409,17 +411,34 @@ a storm amber, fog a grey hatch, growing days green), each with its legend in wo
 and each disaster's day, a short line a year (`WeatherYearStrip`, ten years). A design preview is `docs/weather-tab-preview.png`
 (`Tools/weather_tab_preview.py`).
 
-### Hired help: the Defense window's second view (built 3 December 2026)
+### Hired help: the council window's fifth view (built 3 December 2026)
 
-The colony's request board for everything it hires from outside (guards on contract, escorts, bounties; docs/hired-work.md,
-`Services/HiredBoard.cs`). A view, by rule 8 below, in the window it belongs to: the region window holds the seven views it
-takes; the Defenses page's left column (330 pixels) and its right one (lines, advice, gear) leave no room for cards; and a
-mode is the same things seen another way, which the board is not. So the Defense window has two views, Defenses and Hired
-help (page "Hired", its "?" to the diplomacy article's sections on bounties and hired guards). The page: three tiles of
+The colony's request board for everything it hires from outside (guards on contract, escorts, bounties, work and skills,
+the world and goods; docs/hired-work.md, `Services/HiredBoard.cs`). Built as the Defense window's second view, it moved to
+the council window the same day (the player: "the hired help doesn't make sense under the defense menu, since it doesn't
+just include defensive options"), as the council hires, pays and keeps the contracts. A view, by rule 8 below, in the window
+it belongs to: the region window holds the seven views it takes; the Defenses page's left column (330 pixels) leaves no room
+for cards; and a mode is the same things seen another way, which the board is not. So the council window has five views,
+This week, People, Council, Colony and Hired help (page "Hired"; its address, key, search entry, "?" to the diplomacy
+article and the saved data are the ones it had), and the defense window one, Defenses, with a single tab as the other
+windows with one view have. Five tabs fit the council window's least width (680) in both looks. The page: three tiles of
 what can be asked for, contracts under way as cards in their people's colour (status pill, the band's portraits, the pay
 as silver or goods chips with the game's own icons, how they live, their term and spirits as bars in words, the acts),
 requests with their steps and offers, and what ended lately. This week carries its asks (offers, an unpaid wage, a doctor
-asked for) and its contracts in steps. A preview from sample data: `docs/services-preview.png`.
+asked for) and its contracts in steps. The Defenses page keeps a card under the enemies on the land, "Guards, escorts and
+bounties": the board's icon, the three kinds by their icons (lit while one is under way at this home), how many are under
+way, and a button "Hired help" that opens the view (`DefensePanel.HiredCard`). Previews from sample data:
+`docs/services-preview.png`, `docs/hired-move-preview.png`.
+
+### The settings gear (3 December 2026)
+
+Every view's header in the council, region, planning and defense windows has a gear left of its "?", the same size and
+hover as the "?" in both looks (`UiKit.SettingsButton`, placed by `ViewHeadMath.HelpX`). It opens Rimfolk's settings
+(`SettingsWindow.Open`) at the part about the page (`PagesMath.SettingsOf`: People's table at "People's lives", Weather
+at "The weather", the Defenses page at "Defense", the planning window at "Room planner" or "Automations", and so on), or
+at the top ("The colony's pace") where no part fits, as on Hired help; its tooltip names the part. The picture is the
+game's own gear (`UI/Buttons/OpenInspectSettings`, as its inspect panels use), loaded softly, with Rimfolk's own
+"Settings" glyph (`Tools/make_icons.py`) when the game's is missing. The shortcuts into the settings that were there stay.
 
 ### This week: one inbox
 
@@ -553,7 +572,7 @@ window, a panel and a card, tested):
 
 Each in `UiKit` with a measure and a draw, so layout is worked out once per width:
 
-1. **View header**: icon, title, one line, stat on the right, modes, "?".
+1. **View header**: icon, title, one line, stat on the right, modes, the gear, "?".
 2. **Modes**: up to five small buttons in a row, one lit.
 3. **Lens bar**: icon and name per lens, one lit, the legend at the map's foot.
 4. **Section heading**: name, count, fold caret, an optional act on the right.

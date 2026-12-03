@@ -439,6 +439,17 @@ def g_search():
     return m
 
 
+def g_settings():
+    """Rimfolk's settings (the gear beside each view's "?" where the game has no gear of its own): eight teeth round a ring."""
+    m = new()
+    circle(m, 128, 128, 82)
+    tooth = rrect_pts(128, 36, 46, 56, 0)  # one tooth at the top, its foot inside the ring
+    for k in range(8):
+        poly(m, rotate(tooth, 128, 128, k * 45))
+    circle(m, 128, 128, 36, OFF)
+    return m
+
+
 # The region window's views, its map's lenses and modes (Source/ColonyCouncil/UI/Region/)
 
 def g_away():
@@ -1526,8 +1537,8 @@ def g_cat_mods():
 GLYPHS = [
     # the corner's way back and forward
     ("Back", g_back), ("Forward", g_forward),
-    # the corner's inbox and search
-    ("Inbox", g_inbox), ("Search", g_search),
+    # the corner's inbox and search; the views' gear to Rimfolk's settings where the game has none
+    ("Inbox", g_inbox), ("Search", g_search), ("Settings", g_settings),
     # the region window's views, its map's lenses and modes
     ("Away", g_away), ("LensLand", g_lens_land), ("LensStance", g_lens_stance), ("LensFortunes", g_lens_fortunes),
     ("LensThreats", g_lens_threats), ("LensTrade", g_lens_trade), ("LensOurs", g_lens_ours), ("ModeMap", g_mode_map),
