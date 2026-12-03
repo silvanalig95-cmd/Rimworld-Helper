@@ -488,6 +488,8 @@ MODEL = {
     "Camps/Camp.cs:felled": ("while", 60, 30, "where their work was these two days (trees felled, rock mined, plants gathered), during one stay"),
     "Camps/Camp.cs:felledTicks": ("while", 60, V, "with the above"),
     "Camps/Camp.cs:owned": ("while", 40, V, "the camp's goods, pruned of the gone at saving"),
+    "Camps/CampWorkday.cs:garden": ("while", 12, 30, "the cells of a camp's garden on a long stay (CampWorkdayMath.GardenCells, a dozen at most), until they go"),
+    "Camps/CampMake.cs:placed": ("while", 4, V, "the ingredients a camper set down at their bench for the piece in hand (by reference), while the job lasts"),
     "Camps/CampStore.cs:brought": ("while", 8, V, "the stacks they set down to build with, by id, until back in their packs or used (only those still among their goods)"),
     "Camps/Camp.cs:asksMade": ("while", 15, 40, "asks made of the camp (once each, or once a day), while it stays"),
     "Camps/CampRequests.cs:errandPeople": ("while", 8, P, "those of the camp on an errand into the colony, while it lasts"),

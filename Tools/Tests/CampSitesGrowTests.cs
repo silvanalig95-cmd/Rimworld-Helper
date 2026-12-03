@@ -305,9 +305,9 @@ public static class CampSitesGrowTests
         C(groundCode.Contains("CampSiteGrowMath.StageAfter(before, CampSiteGrowMath.StageOf(StandingRoles(g)), built, c.kind.Means)"), "a site's stage worked out from what stands as each camp goes");
         C(Code("CampPack.cs").Contains("CampSiteGrowMath.SiteKeeps(role)"), "packing leaves what the site keeps");
         string day = Code("CampDay.cs");
-        C(day.Contains("CampSiteGrowMath.WorkshopRoles.Contains(x.role)") && day.Contains("trader.inventory.innerContainer.TryAdd(made)"), "work at the workshops, what is made there to their trader's stock");
+        C(day.Contains("CampSiteGrowMath.WorkshopRoles.Contains(x.role)") && Code("CampMake.cs").Contains("trader.inventory.innerContainer.TryAdd(made)"), "work at the workshops, what is made there to their trader's stock");
         string work = Code("CampWork.cs");
-        C(work.Contains("camp.TradeWorkshop() ??") && work.Contains("camp.Standing(\"hearth\")"), "their task at their workshop, supper at the hearth");
+        C(work.Contains("camp.TradeWorkshop() ??") && Code("CampMake.cs").Contains("Standing(\"hearth\") ?? (Thing)Fire"), "their task at their workshop, supper at the hearth");
         C(Code("CampGrow.cs").Contains("CampBuildMath.IsGrowth(p.role)") && Code("CampGrow.cs").Contains("f.stage = ground.stage"), "a camp at an old site knows its stage and counts the site's pieces as done");
         C(Code("CampSite.cs").Contains("CampSiteGrowMath.Tables(kind.Means") && Code("CampSite.cs").Contains("CampSiteGrowMath.Lights(kind.Means"), "tables and lights by their means");
         string ui = Code("CampSitesUI.cs");

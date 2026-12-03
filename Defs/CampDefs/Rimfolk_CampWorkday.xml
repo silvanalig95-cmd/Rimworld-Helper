@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A camp's working day (Source/ColonyCouncil/Camps/CampWorkday.cs): their beasts milked and shorn by the game's own
+       jobs (what they give is the camp's), trained a session a day, their garden tended, a meal cooked at their fire taken
+       to eat at their table. -->
+
+  <JobDef>
+    <defName>Rimfolk_CampMilkBeast</defName>
+    <driverClass>ColonyCouncil.JobDriver_CampMilk</driverClass>
+    <reportString>milking TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_CampShearBeast</defName>
+    <driverClass>ColonyCouncil.JobDriver_CampShear</driverClass>
+    <reportString>shearing TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampTrainBeast</defName>
+    <reportString>training TargetA.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>700</ticks><holdTarget>true</holdTarget><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampTendGarden</defName>
+    <reportString>tending their garden.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>900</ticks><effecter>Sow</effecter><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampTakeMeal</defName>
+    <reportString>taking a meal.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>90</ticks></li>
+    </modExtensions>
+  </JobDef>
+
+</Defs>

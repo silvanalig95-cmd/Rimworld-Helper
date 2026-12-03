@@ -117,6 +117,8 @@ namespace ColonyCouncil
         public bool fire, herd, children;
         /// <summary>One of their own at leisure near them, to talk to or play a game with.</summary>
         public bool companions;
+        /// <summary>A game of their own stands in the camp (horseshoes, a board: CampWorkday.cs), to play alone or with others.</summary>
+        public bool games;
         /// <summary>Their clothes worn, a weapon of their own.</summary>
         public bool worn, weapon;
         /// <summary>Their trader, who keeps the stall; a kind with work of its own (the fishers' catch, the hull, the watch).</summary>
@@ -164,6 +166,14 @@ namespace ColonyCouncil
 
         /// <summary>What they just gave up for want of anything left in it weighs this much less for the next choice.</summary>
         public const float AgainShare = 0.5f;
+
+        /// <summary>
+        /// How much what they were just at weighs for the next choice: less (<see cref="AgainShare"/>), so they turn to
+        /// something else now and then; but in their working hours, while the camp has work, a grown-up goes on at it
+        /// (the player's report, 3 December 2026: camps "chilling out and doing nothing most of the time").
+        /// </summary>
+        public static float Again(CampDoing d, CamperFacts f) =>
+            d == CampDoing.Labour && f.part == CampHour.Work && !f.child && (f.labourOpen || f.ownWork) ? 1f : AgainShare;
 
         // ---------------- Who they are ----------------
 
@@ -365,7 +375,8 @@ namespace ColonyCouncil
                     break;
                 case CampDoing.Labour:
                     if (!grown || !f.living || !(f.labourOpen || f.ownWork || f.trader)) return 0f;
-                    x = p == CampHour.Work ? 1.8f : p == CampHour.Morning ? 0.5f : p == CampHour.Noon ? 0.4f : 0f;
+                    // Their working hours are for work: most of them at it while the camp has work to do.
+                    x = p == CampHour.Work ? 3f : p == CampHour.Morning ? 0.5f : p == CampHour.Noon ? 0.4f : 0f;
                     if (x <= 0f) return 0f;
                     if (f.trader) x *= 1.3f;
                     x *= (1f + 0.3f * f.industry) * Math.Max(0.7f, f.aptLabour);
@@ -411,8 +422,10 @@ namespace ColonyCouncil
                     if (f.settingUp) x *= 0.3f;
                     break;
                 case CampDoing.Game:
-                    if (!grown || !f.companions || night) return 0f;
+                    if (!grown || !(f.companions || f.games) || night) return 0f;
                     x = p == CampHour.Evening ? 0.55f : p == CampHour.Noon || p == CampHour.Supper ? 0.2f : 0.06f;
+                    // Their own game standing in the camp draws them of an evening.
+                    if (f.games && p != CampHour.Work) x *= 1.4f;
                     if (f.social < 0) x *= 0.6f;
                     x /= 1f + Others(f, CampDoing.Game);
                     if (f.settingUp) x *= 0.2f;

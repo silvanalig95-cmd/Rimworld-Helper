@@ -176,6 +176,8 @@ namespace ColonyCouncil
             BuildHourly();
             // What they add as they settle in, a day or so apart (CampGrow.cs).
             GrowHour();
+            // The working day: their materials laid in, a garden on a long stay, what work is open beyond the land's (CampWorkday.cs).
+            WorkdayHour();
             WatchTrade();
             // Packing up in their last hours (CampPack.cs): no new events, and once it's done they set off. A real threat
             // still sends them at once (Ends), but not a band come against a camp far off (CampRaid.cs), nor a beast (CampHarm.cs).
@@ -324,13 +326,14 @@ namespace ColonyCouncil
                 owned.Remove(id);
                 OwnedSet.Remove(id);
             }
-            // Fires and torches burn down; they keep them going.
+            // Fires and torches burn down: they refuel them with their wood by day (CampWorkday.KeepJob); only one burning
+            // right down with nobody up to see to it keeps itself going here.
             foreach (var b in Buildings())
             {
                 // Theirs as a group: the colony damaging the camp counts as an attack on them.
                 if (b.GetLord() == null && LordAlive) lord.AddBuilding(b);
                 var fuel = b.TryGetComp<CompRefuelable>();
-                if (fuel == null || fuel.FuelPercentOfMax > 0.5f) continue;
+                if (fuel == null || fuel.FuelPercentOfMax > CampWorkdayMath.BackstopBelow) continue;
                 var wood = goods.FirstOrDefault(t => t.def == ThingDefOf.WoodLog);
                 if (wood != null)
                 {
@@ -931,7 +934,7 @@ namespace ColonyCouncil
                 Leave("lost");
                 return true;
             }
-            if (provisions <= 0 && here.All(p => MealsOf(p) == 0) && !Goods().Any(IsRawFood) && kills.Count == 0
+            if (provisions <= 0 && here.All(p => MealsOf(p) == 0) && mealsLying == 0 && !Goods().Any(IsRawFood) && kills.Count == 0
                 && here.Any(p => p.needs?.food != null && p.needs.food.CurLevelPercentage < 0.2f))
             {
                 Leave("hunger");

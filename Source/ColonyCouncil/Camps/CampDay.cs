@@ -47,6 +47,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref thingsMade, "thingsMade");
             Scribe_Values.Look(ref beastsDressed, "beastsDressed");
             ExposePack();
+            ExposeWorkday();
         }
 
         /// <summary>Their kind comes to do this work.</summary>
@@ -55,17 +56,27 @@ namespace ColonyCouncil
         /// <summary>Grown hands about the camp, up and able.</summary>
         public int Hands => Here.Count(p => !p.Downed && !p.DevelopmentalStage.Juvenile());
 
-        /// <summary>The day's counts of every work, from the kind's rates and callings and how many hands they have (CampDayMath).</summary>
+        /// <summary>
+        /// The day's counts of the work on the land (CampWorkdayMath.DayCount): a calling by the hours its hands give it, the
+        /// common work by the camp's needs (wood for their fire and bench), each held to the land's share of the stay spread
+        /// over the days they have left (CampWorkdayMath.LandShare), so the land is never stripped. The rest of their day is
+        /// open work, not counted: their benches, beasts, garden and the camp's keeping (CampWorkday.cs).
+        /// </summary>
         private void RollDay()
         {
             int hands = Hands;
-            float Rate(CampLabour w, float own) => CampDayMath.PerDay(w, Calls(w), own, hands);
-            huntsToday = CampDayMath.Roll(kind.huntsPerDay > 0f || Calls(CampLabour.Hunt) ? Rate(CampLabour.Hunt, kind.huntsPerDay) : 0f, Rand.Value);
-            chopsToday = CampDayMath.Roll(Rate(CampLabour.Chop, kind.chopsPerDay), Rand.Value);
-            minesToday = CampDayMath.Roll(Rate(CampLabour.Mine, 0f), Rand.Value);
-            gathersToday = CampDayMath.Roll(Rate(CampLabour.Gather, 0f), Rand.Value);
-            craftsToday = CampDayMath.Roll(Rate(CampLabour.Craft, 0f), Rand.Value);
-            fishToday = kind.work == "fish" ? 0 : CampDayMath.Roll(Rate(CampLabour.Fish, 0f), Rand.Value);
+            int Count(CampLabour w, float own)
+            {
+                int share = CampWorkdayMath.FromLand(w) ? ShareToday(w) : -1;
+                return CampWorkdayMath.DayCount(w, Calls(w), own, hands, share, Rand.Value);
+            }
+            huntsToday = kind.huntsPerDay > 0f || Calls(CampLabour.Hunt) ? Count(CampLabour.Hunt, kind.huntsPerDay) : 0;
+            int chopShare = ShareToday(CampLabour.Chop);
+            chopsToday = Mathf.Min(chopShare, CampWorkdayMath.DayCount(CampLabour.Chop, Calls(CampLabour.Chop), kind.chopsPerDay, hands, -1, Rand.Value) + WoodTrees());
+            minesToday = Count(CampLabour.Mine, 0f);
+            gathersToday = Count(CampLabour.Gather, 0f);
+            craftsToday = CampDayMath.Roll(CampDayMath.PerDay(CampLabour.Craft, Calls(CampLabour.Craft), 0f, hands), Rand.Value);
+            fishToday = kind.work == "fish" ? 0 : CampDayMath.Roll(CampDayMath.PerDay(CampLabour.Fish, Calls(CampLabour.Fish), 0f, hands), Rand.Value);
             dayMines = dayGathers = dayCrafts = dayFish = 0;
         }
 
@@ -127,6 +138,8 @@ namespace ColonyCouncil
                 case CampLabour.Mine: return p.WorkTypeIsDisabled(WorkTypeDefOf.Mining) ? -1 : Level(SkillDefOf.Mining);
                 case CampLabour.Craft: return p.WorkTagIsDisabled(WorkTags.Crafting) ? -1 : Level(SkillDefOf.Crafting);
                 case CampLabour.Mend: return p.WorkTypeIsDisabled(WorkTypeDefOf.Construction) ? -1 : Level(SkillDefOf.Construction);
+                case CampLabour.Herd: return p.WorkTypeIsDisabled(WorkTypeDefOf.Handling) ? -1 : Level(SkillDefOf.Animals);
+                case CampLabour.Garden: return p.WorkTypeIsDisabled(WorkTypeDefOf.Growing) ? -1 : Level(SkillDefOf.Plants);
                 default: return p.WorkTagIsDisabled(WorkTags.Hauling) ? -1 : 0;
             }
         }
@@ -138,11 +151,16 @@ namespace ColonyCouncil
             {
                 case CampLabour.Mine: return dayMines < minesToday ? MineJob(p) : null;
                 case CampLabour.Gather: return dayGathers < gathersToday ? GatherJob(p) : null;
-                case CampLabour.Craft: return dayCrafts < craftsToday ? CraftJob(p) : null;
+                // Their benches: the game's own recipes, from their materials, while their stock of things made isn't full (CampMake.cs).
+                case CampLabour.Craft: return MakeJob(p);
                 case CampLabour.Fish: return kind.work != "fish" && dayFish < fishToday && (CampLand.Odyssey || CampLand.FishingMod) ? CommonFishJob(p) : null;
                 case CampLabour.Mend: return MendJob(p);
                 // Hauling: their goods lying loose carried into their own storage (CampStore.cs).
                 case CampLabour.Haul: return StowJob(p);
+                // Their beasts milked, shorn and trained, their garden, the camp kept (CampWorkday.cs).
+                case CampLabour.Herd: return HerdJob(p);
+                case CampLabour.Garden: return GardenJob(p);
+                case CampLabour.Keep: return KeepJob(p);
                 default: return null;
             }
         }
@@ -249,10 +267,6 @@ namespace ColonyCouncil
 
         // ---------------- Something made at their spot ----------------
 
-        /// <summary>
-        /// Their work tables standing: the bench of their trade they put up over the stay (a stonecutter's table, a tailor's
-        /// bench: CampGrow.cs) first, then the kit's crafting spot, or their own spot where it is a work table (the smith's forge).
-        /// </summary>
         /// <summary>Their work tables: their trade's workshop first (the forge, the brewery, the crafting bench: CampSiteGrowMath.Workshops), then any bench they put up, then their work spots.</summary>
         private List<Building> CraftSpots()
         {
@@ -262,103 +276,7 @@ namespace ColonyCouncil
         }
 
         /// <summary>A workshop of theirs (CampSiteGrowMath.WorkshopRoles): what is made there is for trade.</summary>
-        private bool IsWorkshop(Building b) => b != null && plans.Any(x => x.def == b.def && x.cell == b.Position && CampSiteGrowMath.WorkshopRoles.Contains(x.role));
-
-        /// <summary>
-        /// Something simple to make at one of their work tables from what's in their stash: a recipe the table knows, needing no
-        /// more than their people's age knows, of their wood, leather, cloth or stone, worth little (stone blocks dressed from
-        /// a chunk of the rock they mined, at a stonecutter's table). Null when they have nothing to make it of.
-        /// </summary>
-        private (RecipeDef recipe, List<(Thing thing, int count)> use, ThingDef stuff, List<ThingDefCountClass> made)? CraftPlan(Building spot)
-        {
-            if (spot == null) return null;
-            var goods = Goods().Where(t => !IsProp(t) && !(t is Corpse)).ToList();
-            int tech = (int)(Peoples.TechOf(faction, TechLevel.Neolithic));
-            foreach (var r in spot.def.AllRecipes.InRandomOrder())
-            {
-                if (r == null || r.ingredients.NullOrEmpty() || r.workAmount > 12000f) continue;
-                // What it makes: its one product, or (stone blocks from a chunk) what the one ingredient is dressed into.
-                bool dressed = r.products.NullOrEmpty() && r.specialProducts != null && r.specialProducts.Contains(SpecialProductType.Butchery) && r.ingredients.Count == 1;
-                if (!dressed && (r.products == null || r.products.Count != 1)) continue;
-                var product = dressed ? null : r.products[0].thingDef;
-                if (!dressed && (product == null || product.category != ThingCategory.Item || product.BaseMarketValue > 200f || product.IsMedicine || product.IsDrug)) continue;
-                if (r.researchPrerequisite != null && !CampBuildMath.Within((int)r.researchPrerequisite.techLevel, tech)) continue;
-                if (r.researchPrerequisites != null && r.researchPrerequisites.Any(x => x != null && !CampBuildMath.Within((int)x.techLevel, tech))) continue;
-                var use = new List<(Thing, int)>();
-                ThingDef stuff = null;
-                bool ok = true;
-                foreach (var ing in r.ingredients)
-                {
-                    // One stack of theirs that covers it, as the game counts it (by value per piece for wood, leather, cloth).
-                    Thing have = null;
-                    int count = 0;
-                    foreach (var t in goods.Where(t => ing.filter.Allows(t) && (r.fixedIngredientFilter == null || r.fixedIngredientFilter.Allows(t)) && !use.Any(u => u.Item1 == t)).OrderByDescending(t => t.stackCount))
-                    {
-                        int n = ing.CountRequiredOfFor(t.def, r);
-                        if (n <= 0 || n > t.stackCount) continue;
-                        have = t;
-                        count = n;
-                        break;
-                    }
-                    if (have == null)
-                    {
-                        ok = false;
-                        break;
-                    }
-                    use.Add((have, count));
-                    if (!dressed && stuff == null && product.MadeFromStuff && have.def.IsStuff && GenStuff.AllowedStuffsFor(product).Contains(have.def)) stuff = have.def;
-                }
-                if (!ok || (!dressed && product.MadeFromStuff && stuff == null)) continue;
-                var made = dressed ? use[0].Item1.def.butcherProducts : new List<ThingDefCountClass> { r.products[0] };
-                if (made.NullOrEmpty() || made.Any(m => m?.thingDef == null || m.thingDef.category != ThingCategory.Item || m.thingDef.BaseMarketValue * m.count > 200f)) continue;
-                return (r, use, stuff, made);
-            }
-            return null;
-        }
-
-        private Job CraftJob(Pawn p)
-        {
-            if (SkillFor(p, CampLabour.Craft) < 0 || Here.Any(o => o.CurJobDef == CampDayDefOf.Rimfolk_CampCraft)) return null;
-            foreach (var spot in CraftSpots())
-            {
-                if (CraftPlan(spot) == null) continue;
-                var cell = spot.def.hasInteractionCell ? spot.InteractionCell : spot.Position;
-                if (!p.CanReach(cell, PathEndMode.OnCell, Danger.Some)) continue;
-                return JobMaker.MakeJob(CampDayDefOf.Rimfolk_CampCraft, cell, spot);
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// The work at their table done: what it was made of used up, what was made in their stash, of the maker's skill;
-        /// what is made at a workshop of theirs goes to their trader's stock to sell, when they have a trader here.
-        /// </summary>
-        public void Crafted(Pawn p, Building spot = null)
-        {
-            spot ??= CraftSpots().FirstOrDefault();
-            bool forTrade = IsWorkshop(spot) && trader != null && trader.inventory != null && Here.Contains(trader);
-            var plan = CraftPlan(spot);
-            if (plan == null) return;
-            var (recipe, use, stuff, products) = plan.Value;
-            foreach (var (t, n) in use)
-            {
-                if (t.Destroyed) return;
-                if (n >= t.stackCount) t.Destroy();
-                else t.SplitOff(n).Destroy();
-            }
-            foreach (var product in products)
-            {
-                var made = ThingMaker.MakeThing(product.thingDef, product.thingDef.MadeFromStuff ? stuff ?? GenStuff.DefaultStuffFor(product.thingDef) : null);
-                made.stackCount = Mathf.Max(1, Mathf.Min(product.count, product.thingDef.stackLimit));
-                made.TryGetComp<CompQuality>()?.SetQuality(QualityUtility.GenerateQualityCreatedByPawn(p, SkillDefOf.Crafting), ArtGenerationContext.Outsider);
-                if (forTrade && trader.inventory.innerContainer.TryAdd(made)) continue;
-                if (GenPlace.TryPlaceThing(made, stash, map, ThingPlaceMode.Near, out var put, null, AtStash) && put != null) Own(put);
-            }
-            dayCrafts++;
-            thingsMade++;
-            p.skills?.Learn(SkillDefOf.Crafting, 200f);
-            SayLine(p, "craft", 0.5f);
-        }
+        internal bool IsWorkshop(Building b) => b != null && plans.Any(x => x.def == b.def && x.cell == b.Position && CampSiteGrowMath.WorkshopRoles.Contains(x.role));
 
         // ---------------- Meals, beds and the evening ----------------
 

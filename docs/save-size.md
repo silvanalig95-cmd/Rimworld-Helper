@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 882; modelled: 882; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,159 KB** after two, **4,666 KB** after five.
+Saved collections found: 884; modelled: 884; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,159 KB** after two, **4,667 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -508,6 +508,7 @@ Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,159 KB** aft
 | `Annals.cs:goals` | the year in progress | yearly | 6 | 6 | 6 | 0.4 |
 | `Annals.cs:omens` | the year in progress | yearly | 6 | 6 | 6 | 0.4 |
 | `Building/Suggest/SameRules.cs:owners` | per store step: the stores whose priority or filter it changed | fixed | 12 | 12 | 12 | 0.4 |
+| `Camps/CampWorkday.cs:garden` | the cells of a camp's garden on a long stay (CampWorkdayMath.GardenCells, a dozen at most), until they go | while | 12 | 12 | 12 | 0.4 |
 | `Colonies/HomesMerge.cs:merges` | a colony whose home was lost while its people come to live at another, then the merge's first season (at most 24, one per home lost; let go after the old council's 30 days if nobody of theirs settles) | while | 1 | 1 | 1 | 0.4 |
 | `Health/HealthTracker.cs:bedHours` | known pawns only, while laid up | colonists | 4 | 4 | 4 | 0.4 |
 | `Health/HealthTracker.cs:lastTrustLine` | 20 days | window | 4 | 4 | 4 | 0.4 |
@@ -672,6 +673,7 @@ Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,159 KB** aft
 | `Ailments/AilmentTracker.cs:bitesRolled` | only hediffs colonists still have | colonists | 4 | 4 | 4 | 0.1 |
 | `Ambitions/Ambitions.cs:baselines` | per ambition's goals | fixed | 4 | 4 | 4 | 0.1 |
 | `Arcs/Arc.cs:heldOr` | per story | fixed | 4 | 4 | 4 | 0.1 |
+| `Camps/CampMake.cs:placed` | the ingredients a camper set down at their bench for the piece in hand (by reference), while the job lasts | while | 4 | 4 | 4 | 0.1 |
 | `Heart/HeartData.cs:feelingSinceTicks` | per heart | fixed | 4 | 4 | 4 | 0.1 |
 | `Heart/HeartData.cs:needLack` | per heart: the four needs | fixed | 4 | 4 | 4 | 0.1 |
 | `Nature/TiesBook.cs:drawn` | TiesMath.MaxDrawn: the neighbours drawing water, a few days, one a home | while | 4 | 4 | 4 | 0.1 |

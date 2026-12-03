@@ -62,6 +62,8 @@
       <li><role>imperialbanner</role><defs><li MayRequire="oskarpotocki.vfe.empire">VFEE_ImperialBanner</li></defs><stuff><li>Leather_Plain</li><li>Cloth</li></stuff></li>
       <li><role>latrine</role><defs><li MayRequire="dubwise.dubsbadhygiene">PitLatrine</li></defs><stuff><li>WoodLog</li></stuff></li>
       <li><role>basket</role><defs><li MayRequire="lwm.deepstorage">LWM_Food_Basket</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <!-- A game of their own for the evenings on a stay of a few days (CampWorkdayMath.GamesFrom), played as the visitors play at a joy building. -->
+      <li><role>games</role><defs><li>HoopstoneRing</li><li>HorseshoesPin</li><li>GameOfUrBoard</li></defs><stuff><li>WoodLog</li></stuff></li>
       <!-- A site that grows (CampSiteGrowMath): the trades' workshops, a hearth, a palisade. -->
       <li><role>brewery</role><defs><li>Brewery</li></defs></li>
       <li><role>butchery</role><defs><li>TableButcher</li></defs><stuff><li>WoodLog</li></stuff></li>
@@ -105,6 +107,8 @@
       <li><role>imperialbanner</role><defs><li MayRequire="oskarpotocki.vfe.empire">VFEE_ImperialBanner</li></defs><stuff><li>Cloth</li><li>Leather_Plain</li></stuff></li>
       <li><role>latrine</role><defs><li MayRequire="dubwise.dubsbadhygiene">PitLatrine</li></defs><stuff><li>WoodLog</li></stuff></li>
       <li><role>basket</role><defs><li MayRequire="lwm.deepstorage">LWM_Food_Basket</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <!-- A game of their own for the evenings on a stay of a few days (CampWorkdayMath.GamesFrom), played as the visitors play at a joy building. -->
+      <li><role>games</role><defs><li>HorseshoesPin</li><li>ChessTable</li><li>GameOfUrBoard</li></defs><stuff><li>WoodLog</li></stuff></li>
       <!-- A site that grows (CampSiteGrowMath): the trades' workshops, a hearth, a palisade. -->
       <li><role>forge</role><defs><li>FueledSmithy</li></defs></li>
       <li><role>brewery</role><defs><li>Brewery</li></defs></li>
@@ -150,6 +154,8 @@
       <li><role>imperialbanner</role><defs><li MayRequire="oskarpotocki.vfe.empire">VFEE_ImperialBanner</li></defs><stuff><li>Cloth</li><li>Synthread</li><li>Leather_Plain</li></stuff></li>
       <li><role>latrine</role><defs><li MayRequire="dubwise.dubsbadhygiene">PitLatrine</li></defs><stuff><li>WoodLog</li></stuff></li>
       <li><role>basket</role><defs><li MayRequire="lwm.deepstorage">LWM_Food_Basket</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <!-- A game of their own for the evenings on a stay of a few days (CampWorkdayMath.GamesFrom), played as the visitors play at a joy building. -->
+      <li><role>games</role><defs><li MayRequire="vanillaexpanded.vfecore">Joy_RouletteTable</li><li>PokerTable</li><li>ChessTable</li><li>HorseshoesPin</li></defs><stuff><li>WoodLog</li></stuff></li>
       <!-- A site that grows (CampSiteGrowMath): the trades' workshops, a hearth, a fence round it. -->
       <li><role>forge</role><defs><li>FueledSmithy</li></defs></li>
       <li><role>brewery</role><defs><li>Brewery</li></defs></li>
@@ -195,6 +201,8 @@
       <li><role>imperialbanner</role><defs><li MayRequire="oskarpotocki.vfe.empire">VFEE_ImperialBanner</li></defs><stuff><li>Synthread</li><li>Cloth</li><li>Leather_Plain</li></stuff></li>
       <li><role>latrine</role><defs><li MayRequire="dubwise.dubsbadhygiene">PitLatrine</li></defs><stuff><li>WoodLog</li></stuff></li>
       <li><role>basket</role><defs><li MayRequire="lwm.deepstorage">LWM_Food_Basket</li></defs><stuff><li>WoodLog</li></stuff></li>
+      <!-- A game of their own for the evenings on a stay of a few days (CampWorkdayMath.GamesFrom), played as the visitors play at a joy building. -->
+      <li><role>games</role><defs><li MayRequire="vanillaexpanded.vfecore">Joy_RouletteTable</li><li>BilliardsTable</li><li>PokerTable</li><li>ChessTable</li><li>HorseshoesPin</li></defs><stuff><li>WoodLog</li></stuff></li>
       <!-- A site that grows (CampSiteGrowMath): the trades' workshops, a hearth, a fence round it. -->
       <li><role>forge</role><defs><li>FueledSmithy</li></defs></li>
       <li><role>brewery</role><defs><li>Brewery</li></defs></li>
@@ -209,12 +217,11 @@
   <!-- The camp's newer work (Camps/CampDay.cs, CampPack.cs): something simple made at their crafting spot, their own
        building mended, and packing up in their last hours (a bedroll, a tent, a stool uninstalled and carried; or, for a
        kind that leaves no trace, a wall taken down). -->
+  <!-- Making at their benches and cooking at their fire by the game's own recipes (CampMake.cs): the report names the piece. -->
   <JobDef ParentName="Council_CampJobBase">
     <defName>Rimfolk_CampCraft</defName>
-    <reportString>making something at the crafting spot.</reportString>
-    <modExtensions>
-      <li Class="ColonyCouncil.CampJobExtension"><ticks>2400</ticks><progress>true</progress></li>
-    </modExtensions>
+    <driverClass>ColonyCouncil.JobDriver_CampMake</driverClass>
+    <reportString>making something.</reportString>
   </JobDef>
 
   <JobDef ParentName="Council_CampJobBase">
