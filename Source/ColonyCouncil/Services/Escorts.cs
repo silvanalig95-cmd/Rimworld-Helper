@@ -33,9 +33,9 @@ namespace ColonyCouncil
 
         private static string W(string key, params NamedArgument[] args) => Hired.W(key, args);
 
-        /// <summary>The escorts' live contracts.</summary>
+        /// <summary>The escorts' live contracts, and a guide's (Services/Guides.cs: one who goes with a caravan the same way).</summary>
         public static IEnumerable<ServiceContract> Live() =>
-            Book?.contracts.Where(c => c != null && c.kind == HiredWork.Escort && c.stage == DealStage.Running) ?? Enumerable.Empty<ServiceContract>();
+            Book?.contracts.Where(c => c != null && (c.kind == HiredWork.Escort || c.kind == HiredWork.Guide) && c.stage == DealStage.Running) ?? Enumerable.Empty<ServiceContract>();
 
         // ================= They come =================
 
@@ -84,6 +84,16 @@ namespace ColonyCouncil
             c.waitUntil = now + Mathf.RoundToInt(ServiceMath.EscortWaitDays * GenDate.TicksPerDay);
             Inbox.Dirty();
             VisualTouches.BandArrives(home, pawns);
+            if (c.kind == HiredWork.Guide)
+            {
+                // A guide: their own words, by their people's age (Services/Guides.cs).
+                Speech.Say(pawns[0], WorldHire.W("CC_Far_Line_Guide_Arrive"));
+                Tell.Letter(NewsKind.World, Importance.Important, home, WorldHire.W("CC_Far_Guide_ArrivedLabel", Services.People(f).Named("PEOPLE")),
+                    WorldHire.W("CC_Far_Guide_Arrived", WorldHire.Who(HiredWork.Guide, c.work?.age ?? Peoples.AgeOf(f), 1).Named("WHO"), Services.People(f).Named("PEOPLE"),
+                        WorldHire.Price(HiredWork.Guide, c.pay, c.silver, c.goods, c.count, 0, c.work).Named("PRICE")) + "\n\n" + W("CC_Hire_Guards_NotYours"),
+                    LetterDefOf.PositiveEvent, new LookTargets(pawns.Cast<Thing>()), f);
+                return;
+            }
             Speech.Say(pawns[0], W("CC_Hire_Line_Arrive_" + Hired.AgeWord(Peoples.AgeOf(f))));
             Tell.Letter(NewsKind.World, Importance.Important, home, W("CC_Hire_Escort_ArrivedLabel", Services.People(f).Named("PEOPLE")),
                 W("CC_Hire_Escort_Arrived", Hired.FightersOf(f).Named("FIGHTERS"), pawns.Count.Named("COUNT"), Hired.Price(HiredWork.Escort, c.when, c.pay, c.silver, c.goods, c.count).Named("PRICE"))
@@ -231,7 +241,9 @@ namespace ColonyCouncil
                     TakeIn(c, c.home);
                     Inbox.Dirty();
                     // apart: told as the caravan sets out; they walk with it from here, out of sight.
-                    Tell.Message(NewsKind.World, Importance.Notable, c.home, W("CC_Hire_Escort_SetOut", Services.People(c.people).Named("PEOPLE"), c.fighters.Named("COUNT")),
+                    Tell.Message(NewsKind.World, Importance.Notable, c.home, c.kind == HiredWork.Guide
+                            ? WorldHire.W("CC_Far_Guide_SetOut", Services.People(c.people).Named("PEOPLE"), WorldHire.Who(HiredWork.Guide, c.work?.age ?? 1, 1).Named("WHO"))
+                            : W("CC_Hire_Escort_SetOut", Services.People(c.people).Named("PEOPLE"), c.fighters.Named("COUNT")),
                         new LookTargets(cv), MessageTypeDefOf.NeutralEvent);
                     continue;
                 }
@@ -293,6 +305,7 @@ namespace ColonyCouncil
             {
                 if (c.away < 0 || !cv.PawnsListForReading.Any(p => c.party.Contains(p))) continue;
                 int n = Hired.Alive(c).Count(p => !p.Spawned);
+                if (n > 0 && c.kind == HiredWork.Guide) return WorldHire.W("CC_Far_Guide_Inspect", Services.People(c.people).Named("PEOPLE"));
                 if (n > 0) return W("CC_Hire_Escort_Inspect", n.Named("COUNT"), Services.People(c.people).Named("PEOPLE"));
             }
             return null;
@@ -312,7 +325,10 @@ namespace ColonyCouncil
             int now = Now;
             int days = c.away >= 0 ? HiredMath.DaysOwed(c.away, now) : 0;
             bool silver = c.pay != ServicePay.Goods;
-            int owed = end == HireEnd.NoCaravan ? (silver ? ServiceMath.Round10(c.fighters * ServiceMath.FeeEach) : 0) : HiredMath.EscortOwed(end, c.fighters, c.fell, Hired.Payment(c), days, silver);
+            // A guide (Services/Guides.cs): a day's wage for each day away, a day's for coming.
+            bool guide = c.kind == HiredWork.Guide;
+            int owed = guide ? Guides.Owed(c, end, days)
+                : end == HireEnd.NoCaravan ? (silver ? ServiceMath.Round10(c.fighters * ServiceMath.FeeEach) : 0) : HiredMath.EscortOwed(end, c.fighters, c.fell, Hired.Payment(c), days, silver);
             c.hireEnd = end;
             var map = at ?? c.home;
             var here = map != null ? c.pawns.Where(p => p != null && !p.Dead && p.Spawned && p.Map == map).ToList() : new List<Pawn>();
@@ -348,21 +364,22 @@ namespace ColonyCouncil
                     if (lord != null) lord.ReceiveMemo(LordJob_HiredEscort.MemoLeave);
                     else Arrivals.SendAway(here);
                     var speaker = here.FirstOrDefault(p => !p.Downed);
-                    if (speaker != null) Speech.Say(speaker, W("CC_Hire_Line_Escort_" + end));
+                    if (speaker != null) Speech.Say(speaker, guide ? WorldHire.W("CC_Far_Line_Guide_" + Guides.EndWord(end)) : W("CC_Hire_Line_Escort_" + end));
                 }
             }
             foreach (var p in c.pawns.Where(p => p != null && !p.Dead && !p.Spawned)) Arrivals.Release(p);
-            string text = W("CC_Hire_Escort_End_" + end, Services.People(f).Named("PEOPLE"), c.fighters.Named("COUNT"), c.fell.Named("FELL"), days.Named("DAYS"),
-                Services.Coin(c.pay, paid, c.goods, paid).Named("PAID"));
+            string text = guide ? Guides.EndText(c, end, days, Services.Coin(c.pay, paid, c.goods, paid))
+                : W("CC_Hire_Escort_End_" + end, Services.People(f).Named("PEOPLE"), c.fighters.Named("COUNT"), c.fell.Named("FELL"), days.Named("DAYS"),
+                    Services.Coin(c.pay, paid, c.goods, paid).Named("PAID"));
             if (paid > 0) text += " " + W(Couriers.On ? "CC_Hire_PaidCourier" : "CC_Hire_PaidNow", Services.Coin(c.pay, paid, c.goods, paid).Named("PAID"));
             if (!paidInFull) text += " " + W("CC_Hire_Short", Services.People(f).Named("PEOPLE"));
-            Tell.Letter(NewsKind.World, Importance.Notable, map, W("CC_Hire_Escort_EndLabel", Services.People(f).Named("PEOPLE")), text,
+            Tell.Letter(NewsKind.World, Importance.Notable, map, guide ? WorldHire.W("CC_Far_EndLabel_Guide", Services.People(f).Named("PEOPLE")) : W("CC_Hire_Escort_EndLabel", Services.People(f).Named("PEOPLE")), text,
                 end == HireEnd.Kept ? LetterDefOf.PositiveEvent : LetterDefOf.NeutralEvent, here.Count > 0 ? new LookTargets(here.Cast<Thing>()) : LookTargets.Invalid, f);
             CouncilGameComponent.Instance?.AddChronicle(new ChronicleEntry(ChronicleKind.World, text));
             Inbox.Dirty();
         }
 
-        /// <summary>The colony sends the escorts home before a caravan set out: their fee each for coming.</summary>
+        /// <summary>The colony sends the escorts (or a guide) home before a caravan set out: their fee each for coming (a guide's day's wage).</summary>
         public static void Dismiss(ServiceContract c)
         {
             if (c == null || c.away >= 0) return;

@@ -206,11 +206,11 @@ namespace ColonyCouncil
         {
             rough = false;
             var owned = p.ownership?.OwnedBed;
-            bool housed = c.kind != HiredWork.Escort;
+            bool housed = c.kind != HiredWork.Escort && c.kind != HiredWork.Guide;
             if (housed && owned != null && owned.Spawned && owned.Map == p.Map && owned.Faction == Faction.OfPlayer
                 && p.CanReserveAndReach(owned, PathEndMode.OnCell, Danger.Some, owned.SleepingSlotsCount, 0))
                 return JobMaker.MakeJob(JobDefOf.LayDown, owned);
-            // Escorts sleep by the gate, on what they carry: the colony's beds are for its guards and hired hands.
+            // Escorts and a guide sleep by the gate, on what they carry: the colony's beds are for its guards and hired hands.
             var beds = !housed ? new List<Building_Bed>()
                 : Guards.BedsFor(c).OrderByDescending(b => c.beds.Contains(b)).ThenBy(b => b.Position.DistanceToSquared(p.Position)).ToList();
             foreach (var bed in beds)

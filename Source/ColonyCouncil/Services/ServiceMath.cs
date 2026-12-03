@@ -5,7 +5,7 @@ namespace ColonyCouncil
     /// <summary>
     /// What the colony asks for when it hires people from outside for a piece of work (Services/; docs/bounties.md). The
     /// bounty on enemies on the land is the first; later kinds (guards on contract, escorts, work crews, healers, teachers,
-    /// scouts, goods on order) go at the end. Saved by number: new ones go at the end.
+    /// scouts, a guide, a messenger, goods on order, a commissioned piece) go at the end. Saved by number: new ones go at the end.
     /// </summary>
     public enum HiredWork : byte
     {
@@ -26,7 +26,52 @@ namespace ColonyCouncil
         /// <summary>A master stays some days and teaches one skill to the colonists who sit with them (Services/Hands*.cs).</summary>
         Teacher,
         /// <summary>A tamer tames the wild animals the colony names and trains its own, paid an animal (Services/Hands*.cs).</summary>
-        Tamer
+        Tamer,
+        /// <summary>Scouts go out some days and come back with a place of the kind asked for, found or not (Services/Scouts.cs).</summary>
+        Scouts,
+        /// <summary>A guide goes with the colony's next caravan, out of sight: faster, safer, finding food on the way (Services/Guides.cs).</summary>
+        Guide,
+        /// <summary>A messenger carries the colony's letters, a request's word or a warning further than its post (Services/Messengers.cs).</summary>
+        Messenger,
+        /// <summary>A people brings goods the colony orders from its towns' stock, by their courier (Services/Orders.cs).</summary>
+        Order,
+        /// <summary>A craftsman of a people makes one piece for the colony and their courier brings it (Services/Commissions.cs).</summary>
+        Commission
+    }
+
+    /// <summary>What scouts look for. Saved by number.</summary>
+    public enum ScoutSeek : byte
+    {
+        /// <summary>Ruins worth searching: an old place with something left in it.</summary>
+        Ruins,
+        /// <summary>A camp or town of a people at war with the colony.</summary>
+        EnemyCamp,
+        /// <summary>Where a herd of wild animals grazes.</summary>
+        Herd,
+        /// <summary>A town that trades in a kind of goods.</summary>
+        Market,
+        /// <summary>A site of the game's own quests that is near.</summary>
+        QuestSite
+    }
+
+    /// <summary>What a hired messenger carries. Saved by number.</summary>
+    public enum MessageErrand : byte
+    {
+        /// <summary>The colony's letters waiting in its mailbag (a dealing's among them), straight to their towns.</summary>
+        Letters,
+        /// <summary>The word of one of the colony's open requests, to the peoples its own word did not reach.</summary>
+        Word,
+        /// <summary>A warning to a friendly people of an enemy of theirs near the colony.</summary>
+        Warning
+    }
+
+    /// <summary>What kind of piece a craftsman makes for the colony. Saved by number.</summary>
+    public enum PieceKind : byte
+    {
+        Weapon,
+        Apparel,
+        Art,
+        Furniture
     }
 
     /// <summary>Which of the colony's blueprints a building crew builds. Saved by number.</summary>
@@ -393,6 +438,123 @@ namespace ColonyCouncil
 
         /// <summary>Contracts of each kind of work at once at a home.</summary>
         public const int MaxHandsContracts = 1;
+
+        // ---------------- The world and goods (Services/Scouts.cs, Guides.cs, Messengers.cs, Orders.cs, Commissions.cs, HiredWorldMath) ----------------
+        // The player, 3 December 2026: hired help for the world (scouts who find places, a guide for a journey, a messenger)
+        // and for goods (an order a people brings, a piece their craftsman makes), on the same frame and rules: prices that
+        // cost something real, the right person not always found, never the colony's to command.
+
+        /// <summary>
+        /// A scout's wage for each day out, and their fee when they come back with a place found, by their people's age (tribal,
+        /// medieval, industrial, spacer). Two medieval scouts out seven days: 126 silver, and 40 for a find.
+        /// </summary>
+        public static readonly float[] ScoutDayWageByAge = { 6f, 9f, 14f, 20f };
+
+        public static readonly float[] ScoutFindFeeByAge = { 25f, 40f, 60f, 90f };
+
+        /// <summary>How many scouts may be asked for, and the days out on offer.</summary>
+        public const int ScoutsMost = 3;
+
+        public static readonly int[] ScoutDays = { 4, 7, 12 };
+
+        /// <summary>The tiles a scout covers in a day out; they look within half of it (there and back): seven days, about ten tiles from the colony.</summary>
+        public const float ScoutTilesPerDay = 3f;
+
+        /// <summary>
+        /// The chance scouts come back with a place, by what they look for (ruins, an enemy camp, a herd, a market, a quest's
+        /// site), when there is one within their range: each scout beyond the first adds <see cref="ScoutMoreEach"/>, each day
+        /// out beyond four <see cref="ScoutLongerEach"/>, a people whose ways fit <see cref="ScoutCallingMore"/>; never above
+        /// <see cref="ScoutFindMost"/>.
+        /// </summary>
+        public static readonly float[] ScoutFindBySeek = { 0.55f, 0.65f, 0.75f, 0.8f, 0.85f };
+
+        public const float ScoutMoreEach = 0.08f, ScoutLongerEach = 0.015f, ScoutCallingMore = 0.1f, ScoutFindMost = 0.95f;
+
+        /// <summary>A place the scouts' finding put on the world map (ruins, a herd's grounds, an enemy camp) stays this many days unless visited (the game's own timeout).</summary>
+        public const int ScoutSiteDays = 30;
+
+        /// <summary>What is left in ruins the scouts find, by its worth in silver (the game's own stockpile of things, between these).</summary>
+        public const float ScoutRuinsLootLeast = 250f, ScoutRuinsLootMost = 900f;
+
+        /// <summary>
+        /// A guide's wage for each day away with the caravan, by their people's age. A medieval guide on a ten-day journey: 120
+        /// silver. The caravan with them takes <see cref="GuideSpeed"/> of the time over each tile; an ambush or a demand on the
+        /// road is led around <see cref="GuideAvoid"/> of the time, and one that comes all the same is seen coming, with
+        /// <see cref="GuideWarnedPoints"/> of the attackers' strength; the caravan forages <see cref="GuideForage"/> times as much.
+        /// </summary>
+        public static readonly float[] GuideDayWageByAge = { 8f, 12f, 17f, 24f };
+
+        public const float GuideSpeed = 0.85f, GuideAvoid = 0.5f, GuideWarnedPoints = 0.8f, GuideForage = 1.3f;
+
+        /// <summary>
+        /// A messenger's fee for a trip, their wage for each day on the road there, and so much for each letter beyond the
+        /// first, by their people's age, rounded to tens. A medieval messenger to a town four days off with two letters: 60 silver.
+        /// </summary>
+        public static readonly float[] MessengerFeeByAge = { 12f, 20f, 32f, 48f };
+
+        public static readonly float[] MessengerDayWageByAge = { 5f, 8f, 12f, 18f };
+
+        public const float MessengerPerLetter = 5f;
+
+        /// <summary>A hired messenger goes straight there and hard: this share of the days the same means take (no relays, and the colony's own range does not bind them).</summary>
+        public const float MessengerHaste = 0.8f;
+
+        /// <summary>The road's risks for a messenger: held up <see cref="MessengerDelayDays"/> now and then, and rarely lost with what they carry (more on a long road and in winter).</summary>
+        public const float MessengerDelayChance = 0.1f, MessengerDelayDays = 2f, MessengerLossChance = 0.03f;
+
+        /// <summary>Letters one messenger takes at once; how far they carry a request's word beyond the colony's own, and the days it takes.</summary>
+        public const int MessengerLettersMost = 4;
+
+        public const float MessengerWordTiles = 60f, MessengerWordDays = 3f;
+
+        /// <summary>A warning brought: the people's goodwill (an ally's more), not again to the same people within <see cref="WarnGapDays"/>.</summary>
+        public const int WarnGoodwill = 6, WarnAllyGoodwill = 9;
+
+        public const float WarnGapDays = 30f;
+
+        /// <summary>An enemy a warning may be about: a people at war with the warned with a town or a camp within so many tiles of the colony.</summary>
+        public const float WarnNearTiles = 40f;
+
+        /// <summary>
+        /// An order for goods: the town's own price for what it sells (<see cref="TownSells"/> by its fortune), dearer by
+        /// <see cref="OrderRare"/> for what is rare in the region (all its towns together hold less than <see cref="OrderRareStock"/>
+        /// times what is asked, or one town alone has it), a twentieth less when half is paid up front (<see cref="OrderAhead"/>),
+        /// and their carriers' fee for the road; a day to gather it. 200 steel from a steady town ten tiles off: 532 silver and
+        /// 50 for the road (two medieval carriers).
+        /// </summary>
+        public const float OrderRare = 1.4f, OrderRareStock = 2f, OrderAhead = 0.95f, OrderGatherDays = 1f;
+
+        /// <summary>The most one order may come to, in silver.</summary>
+        public const int OrderMost = 4000;
+
+        /// <summary>
+        /// A commissioned piece: its worth in the material chosen at the quality hoped for (<see cref="QualityValue"/>, the
+        /// game's own factors on worth), made to order at <see cref="CommissionMarkup"/> (what the colony itself asks when a
+        /// neighbour commissions a piece from it, CallerMath.CommissionFactor), moved by the craftsman's skill. Half up front,
+        /// half on delivery, and that half falls with the worth when the piece comes out worse than hoped. A steel longsword
+        /// (about 255 silver at normal) hoped good, by a craftsman of skill 10: 450 silver.
+        /// </summary>
+        public const float CommissionMarkup = CallerMath.CommissionFactor;
+
+        public static readonly float[] QualityValue = { 0.5f, 0.75f, 1f, 1.25f, 1.5f, 2.5f, 5f };
+
+        /// <summary>The craftsman who answers is between these skills, one whose people's ways fit <see cref="CallingSkill"/> better.</summary>
+        public const int CraftSkillLeast = 6, CraftSkillMost = 16;
+
+        /// <summary>The work a craftsman puts in a day, the days a piece takes at least and at most, and a day more for each step of care above normal hoped for.</summary>
+        public const float CraftWorkPerDay = 20000f, CommissionDaysLeast = 2f, CommissionDaysMost = 15f, QualityCareDays = 1f;
+
+        /// <summary>No piece worth more than this (in its material, at normal quality) is made to order.</summary>
+        public const float PieceWorthMost = 6000f;
+
+        /// <summary>
+        /// The right people are not always to be found: a request for the world and goods draws this share of a bounty's
+        /// answers, by kind (a craftsman for a piece the hardest to find, a messenger the easiest).
+        /// </summary>
+        public const float ScoutFind = 0.85f, GuideFind = 0.8f, MessengerFind = 0.95f, OrderFind = 0.85f, CommissionFind = 0.65f;
+
+        /// <summary>Contracts of each kind of the world and goods at once at a home.</summary>
+        public const int MaxWorldContracts = 1;
 
         // ================= The price =================
 

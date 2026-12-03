@@ -109,7 +109,7 @@ namespace ColonyCouncil
             return leastAge = least;
         }
 
-        private static List<(Texture2D icon, string title, string line, string from, string per, string act, string why, Action go, bool gameIcon)> tiles, workTiles;
+        private static List<(Texture2D icon, string title, string line, string from, string per, string act, string why, Action go, bool gameIcon)> tiles, workTiles, worldTiles;
         private static float tilesAt = -10f;
         private static Map tilesFor;
 
@@ -154,6 +154,24 @@ namespace ColonyCouncil
                 Work(HiredWork.Teacher, HandsMath.MasterDayWage(age, ServiceMath.MasterSkillLeast).ToString(), Hired.W("CC_Hire_Per_Day"), null),
                 Work(HiredWork.Tamer, HandsMath.TrainFee(age).ToString(), Hands.W("CC_Work_Per_Trained"), null)
             };
+            // The world and goods (Services/WorldHire.cs): scouts, a guide, a messenger, an order for goods, a commissioned piece.
+            (Texture2D, string, string, string, string, string, string, Action, bool) Far(HiredWork k, string from, string per, string extraWhy)
+            {
+                var kind = k;
+                return (WorldBoard.KindIcon(k), WorldHire.W("CC_Far_Ask_" + k), WorldHire.W("CC_Far_Ask_" + k + "_Line"), from, per, WorldHire.W("CC_Far_Ask_" + k + "_Act"),
+                    extraWhy ?? Services.PostWhyNot(map, 0, k), () => Find.WindowStack.Add(new Dialog_HireWorld(map, kind)), false);
+            }
+            var cheapest = Commissions.All(PieceKind.Weapon).FirstOrDefault();
+            bool towns = Haulers.Towns(map).Count > 0;
+            worldTiles = new List<(Texture2D icon, string title, string line, string from, string per, string act, string why, Action go, bool gameIcon)>
+            {
+                Far(HiredWork.Scouts, HiredWorldMath.ScoutWages(1, age, 1).ToString(), WorldHire.W("CC_Far_Per_ScoutDay"), null),
+                Far(HiredWork.Guide, HiredWorldMath.GuideDayWage(age).ToString(), Hired.W("CC_Hire_Per_DayAway"), RimfolkPatches.On ? null : WorldHire.W("CC_Far_Why_Hooks")),
+                Far(HiredWork.Messenger, HiredWorldMath.MessengerPrice(age, 1f, 1).ToString(), WorldHire.W("CC_Far_Per_Trip"), null),
+                Far(HiredWork.Order, HiredWorldMath.OrderRoadFee(10f, false, age, 20f).ToString(), WorldHire.W("CC_Far_Per_RoadFee"), towns ? null : Hands.W("CC_Work_Why_NoTown")),
+                Far(HiredWork.Commission, (cheapest == null ? 0 : HiredWorldMath.CommissionPrice(Commissions.Worth(cheapest, Commissions.DefaultStuff(cheapest)), 2, ServiceMath.CraftSkillLeast)).ToString(),
+                    WorldHire.W("CC_Far_Per_Piece"), cheapest == null ? WorldHire.W("CC_Far_Why_NoPiece") : null)
+            };
         }
 
         private static float Asks(float x, float y, float w, Map map)
@@ -162,7 +180,9 @@ namespace ColonyCouncil
             y += UiKit.SectionTitle(x, y, w, W("CC_Hire_Board_Defence"), HiredUi.GuardsIcon);
             y = TileRows(tiles, x, y, w, 150f) + 12f;
             y += UiKit.SectionTitle(x, y, w, Hands.W("CC_Work_Board_Title"), HandsUi.BuildersIcon);
-            return TileRows(workTiles, x, y, w, 140f);
+            y = TileRows(workTiles, x, y, w, 140f) + 12f;
+            y += UiKit.SectionTitle(x, y, w, WorldHire.W("CC_Far_Board_Title"), WorldBoard.KindIcon(HiredWork.Scouts));
+            return TileRows(worldTiles, x, y, w, 140f);
         }
 
         /// <summary>Tiles three to a row (stacked when narrow): each with its icon, what it is, its price from as a silver chip, and its act.</summary>
@@ -247,6 +267,12 @@ namespace ColonyCouncil
             {
                 float right = x + w - 12f, foot = y + HandsBoard.Height(c, w >= 620f) - 34f;
                 return HandsBoard.Card(c, x, y, w, now, (label, why, tip, go) => Act(ref right, foot, label, why, tip, go));
+            }
+            // The world and goods: cards of their own too (Services/WorldBoard.cs).
+            if (HiredWorldMath.IsWorld(c.kind))
+            {
+                float right = x + w - 12f, foot = y + WorldBoard.Height(c, w >= 620f) - 34f;
+                return WorldBoard.Card(c, x, y, w, now, (label, why, tip, go) => Act(ref right, foot, label, why, tip, go));
             }
             bool wide = w >= 620f;
             float h = c.kind == HiredWork.Bounty ? 96f : wide ? 132f : 232f;
@@ -366,6 +392,20 @@ namespace ColonyCouncil
                 if (r.silver > 0) cx += HiredUi.Silver(cx, cy, r.silver, Hands.W("CC_Work_Req_Held"), Hands.W("CC_Work_Win_Held")) + 8f;
                 if (r.kind == HiredWork.Haulers && Haulers.LoadDef(r.work) is ThingDef load) HandsUi.CountChip(cx, cy, load, r.work.loadCount);
             }
+            else if (HiredWorldMath.IsWorld(r.kind))
+            {
+                // The world and goods: what is held for it, and what it is about by its own icon (the goods, the piece, the seek).
+                if (r.silver > 0) cx += HiredUi.Silver(cx, cy, r.silver, Hands.W("CC_Work_Req_Held"), Hands.W("CC_Work_Win_Held")) + 8f;
+                var rw = r.work;
+                if (r.kind == HiredWork.Order && Haulers.LoadDef(rw) is ThingDef goods) HandsUi.CountChip(cx, cy, goods, rw.loadCount);
+                else if (r.kind == HiredWork.Commission && Commissions.PieceDef(rw) is ThingDef piece)
+                {
+                    var ir = new Rect(cx, cy - 3f, 26f, 26f);
+                    Widgets.ThingIcon(ir, piece, Commissions.StuffDef(rw, piece));
+                    UiKit.Pill(cx + 30f, cy + 2f, WorldBoard.QualityWord(rw.quality), WorldBoard.QualityColor(rw.quality));
+                }
+                else if (r.kind == HiredWork.Scouts && rw != null) HiredUi.Chip(cx, cy, WorldBoard.SeekIcon(rw.seek), UiKit.Heading, Scouts.SeekWords(rw), null, null, rect.xMax - cx - 240f);
+            }
             else cx += r.kind == HiredWork.Bounty ? HiredUi.Silver(cx, cy, r.silver, W("CC_Hire_WhenDone")) : HiredUi.Silver(cx, cy, r.silver, Hired.Per(r.kind, r.payWhen));
             float ax = rect.xMax - 12f, ay = rect.yMax - 34f;
             Act(ref ax, ay, W("CC_Hire_Act_TakeBack"), null, Services.W("CC_Svc_Withdraw_Tip"), () => Services.Withdraw(r));
@@ -388,7 +428,16 @@ namespace ColonyCouncil
             bool broken = c.stage == DealStage.Broken;
             cx += HiredUi.Status(cx, y + 5f, W(kept ? "CC_Hire_Closed_Kept" : broken ? "CC_Hire_Closed_Broken" : "CC_Hire_Closed_Ended"), kept ? UiKit.Good : broken ? UiKit.Danger : UiKit.Faint) + 8f;
             if (c.paid > 0) cx += HiredUi.Coin(cx, y + 3f, c.pay, c.paid, c.goods, c.paid, W("CC_Hire_PaidInAll")) + 8f;
-            UiKit.LabelFit(new Rect(cx, y, r.xMax - cx - 6f, h), c.about, UiKit.Faint, GameFont.Tiny);
+            float end = r.xMax - 6f;
+            if (WorldBoard.CanShowFound(c))
+            {
+                // Scouts who found a place: the world map shows it.
+                string label = WorldHire.W("CC_Far_Act_ShowFound");
+                float bw = UiKit.ActButtonWidth(label);
+                if (UiKit.ActButton(new Rect(end - bw, y + 1f, bw, h - 2f), label, null, WorldHire.W("CC_Far_Act_ShowFound_Tip", (c.work.foundName ?? "?").Named("PLACE")))) WorldBoard.ShowFound(c);
+                end -= bw + 6f;
+            }
+            UiKit.LabelFit(new Rect(cx, y, end - cx, h), c.about, UiKit.Faint, GameFont.Tiny);
             return y + h;
         }
 
@@ -476,6 +525,18 @@ namespace ColonyCouncil
                                 c.about.Named("ABOUT"))),
                             steps = haul ? HandsBoard.HaulSteps : HandsBoard.HandSteps, step = haul ? HandsBoard.HaulStepIndex(c, now) : c.stage == DealStage.Agreed ? 1 : 2,
                             follow = ThingRefs.Of(c.people), click = Open, order = c.made
+                        });
+                        continue;
+                    }
+                    if (HiredWorldMath.IsWorld(c.kind))
+                    {
+                        // The world and goods: the trip's steps (Services/WorldBoard.cs).
+                        rows.Add(new WeekRow
+                        {
+                            icon = HiredUi.KindIcon(c.kind), color = UiKit.Warm, faction = c.people,
+                            text = WeekModel.AtHome(c.home, WorldHire.W("CC_Far_Week_UnderWay", ThingRefs.Link(Services.People(c.people), ThingRefs.Of(c.people)).Named("PEOPLE"),
+                                c.about.Named("ABOUT"))),
+                            steps = WorldBoard.Steps(c.kind), step = WorldBoard.StepIndex(c, Now), follow = ThingRefs.Of(c.people), click = Open, order = c.made
                         });
                         continue;
                     }

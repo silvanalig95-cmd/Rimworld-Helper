@@ -135,7 +135,7 @@ namespace ColonyCouncil
         /// </summary>
         public static void Offers(ServiceRequest r)
         {
-            var takers = Takers(r.home, r.kind, r.generous, r.days == 0 && r.kind == HiredWork.Guards).Where(t => (r.to == null || t.people == r.to) && Bounties.Reached(t, r.way)).ToList();
+            var takers = Takers(r.home, r.kind, r.generous, r.days == 0 && r.kind == HiredWork.Guards).Where(t => (r.to == null || t.people == r.to) && Bounties.Reached(t, r)).ToList();
             foreach (var t in takers)
             {
                 if (r.offers.Count >= ServiceMath.MaxOffers) break;
@@ -219,10 +219,12 @@ namespace ColonyCouncil
                 if (c == null || c.stage != DealStage.Running || c.kind == HiredWork.Bounty) continue;
                 try
                 {
-                    if (c.kind == HiredWork.Escort) Escorts.Look(c, now, hour);
+                    // A guide goes with a caravan the escorts' way (Services/Guides.cs).
+                    if (c.kind == HiredWork.Escort || c.kind == HiredWork.Guide) Escorts.Look(c, now, hour);
                     else if (!hour) continue;
                     else if (c.kind == HiredWork.Haulers) Haulers.Hour(c, now);
                     else if (HandsMath.Stays(c.kind)) Hands.Hour(c, now);
+                    else if (HiredWorldMath.IsWorld(c.kind)) WorldHire.Hour(c, now);
                     else Guards.Hour(c, now);
                 }
                 catch (Exception e)
@@ -276,6 +278,7 @@ namespace ColonyCouncil
         {
             if (c == null || !c.Live) return 0;
             if (HandsMath.IsHands(c.kind)) return Hands.Owing(c, now);
+            if (HiredWorldMath.IsWorld(c.kind)) return WorldHire.Owing(c, now);
             if (c.stage != DealStage.Running) return 0;
             if (c.kind == HiredWork.Escort) return c.away < 0 ? 0 : HiredMath.EscortOwed(HireEnd.Kept, c.fighters, 0, Payment(c), HiredMath.DaysOwed(c.away, now), c.pay != ServicePay.Goods);
             if (c.when == ServicePayWhen.PerDay) return Payment(c) * HiredMath.DaysOwed(c.settled, now);

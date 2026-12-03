@@ -1,8 +1,9 @@
-# Hired work: a bounty, guards on contract, escorts, work and skills, and the request board (3 December 2026)
+# Hired work: a bounty, guards on contract, escorts, work and skills, the world and goods, and the request board (3 December 2026)
 
 This was `docs/bounties.md` (the bounty, 0.406.0); the guards, escorts and the board followed the same day (the sections
 after "The frame"), then work and skills (a building crew, harvest hands, carriers to a town, a travelling doctor, a master
-who teaches, a tamer; the section "Work and skills"). `docs/bounties.md` is a pointer here.
+who teaches, a tamer; the section "Work and skills"), then the world and goods (scouts, a guide for a journey, a messenger,
+an order for goods, a commissioned piece; the section "The world and goods"). `docs/bounties.md` is a pointer here.
 
 ## The bounty
 
@@ -379,6 +380,171 @@ None needed: the work uses the game's own icons and jobs, and the player's mods 
 (the stoneborn clans and the medieval kingdoms build, settlers and the gentle tribes farm, the Odyssey traders' guild and the
 convoys carry, the research expedition doctors and teaches, the demigryph knights and the wood elves tame). Hospitality
 (active) keeps its guest beds for its own guests; hired hands use the colony's beds as guards do.
+
+## The world and goods
+
+The player, 3 December 2026, the third group of tiles on the Hired help board: scouts who find a place of the kind asked, a
+guide for a journey, a messenger who carries further or faster than the post, an order for goods from the region's towns, and
+a commissioned piece made by another people's craftsman. The same frame (`Services/`) and rules: five new kinds of `HiredWork`
+at the end (Scouts 9, Guide 10, Messenger 11, Order 12, Commission 13; no new endings), asked for from a tile through one
+request window (`Dialog_HireWorld`, `WorldWindow.cs`), answered by the frame's offers (`WorldHire.cs`: who answers, the offer,
+the terms, coming, the hour, pay, the end), played out by `Scouts.cs`, `Guides.cs`, `Messengers.cs`, `Orders.cs` and
+`Commissions.cs`, shown by `WorldBoard.cs` (the cards, the sketch, the steps, the quality bar), with the pure rules in
+`HiredWorldMath.cs` and the knobs in their own block of ServiceMath's one place.
+
+What they share with the other hired help: a people at peace answers, their ally likeliest, then a people whose ways fit
+(`HiredWorldMath.Fits`: Rimfolk's callings, hunters, herders, salvagers and grovekeepers for scouts, traders, pilgrims, herders
+and hunters for a guide, traders, brokers, pilgrims and citizens for a messenger, traders, brokers and salvagers for an order,
+artisans, salvagers and drillers for a piece; and the player's mods' peoples by faction defName from the active rows of
+`docs/player-mods/factions.tsv`: the wood elves, the nomads, the junkers and the research expedition scout; the nomads' caravans
+guide; the merchants' guild, the kingdom, the demigryph knights and the central republic carry word; the traders' guild, the
+merchants' guild and the nomads' markets sell; the stoneborn, the high elves and the kingdom make), then a neighbour by
+goodwill; each kind finds the right people less often than a bounty (`MessengerFind` 0.95 to `CommissionFind` 0.65). An offer
+asks by their age, an ally a little less, a mere neighbour more, now and then dear; goods are paid for in silver, the other
+kinds may take goods instead. One of each kind asked and one at work at a time at a home (`MaxWorldContracts` 1). They are never
+the colony's to command (no faction change, no draft, no joining: none of them stays with the colony long enough to ask). Those
+who come to the gate (scouts, a messenger) walk in from the edge, stop a few hours and go (`WorldHire.AtTheGate`, through
+`Arrivals.Visit`), raising Quiet Wonders' dust as other hired bands do; a guide goes the escorts' way. Their people defeated or
+at war with the colony, a running errand ends with nothing more owed. Everything runs in the services' own pass
+(`Hired.Rare` calls `WorldHire.Hour`); no new clock and no new `Sched` offset.
+
+### How each works, and why this way
+
+- **Scouts.** One to three (`ScoutsMost`) come to the gate and go out for 4, 7 or 12 days (`ScoutDays`), looking within half the
+  ground they cover (`ScoutTilesPerDay` 3, there and back: about ten tiles in seven days). Back, by the chance for what they
+  sought (`ScoutFindBySeek` 0.55 ruins, 0.65 an enemy camp, 0.75 a herd, 0.8 a market, 0.85 a quest's site; `ScoutMoreEach`
+  0.08 a scout beyond the first, `ScoutLongerEach` 0.015 a day beyond four, `ScoutCallingMore` 0.1, at most `ScoutFindMost`
+  0.95), they walk in to the gate and tell what they found. A place already on the world map is marked by naming it in their
+  letter and showing it there (the letter's look target, and the board's "Show" on the closed contract jumps the world map to
+  it): an enemy's town or camp within the range, the town of a people at peace with the most of the kind of goods asked in its
+  trade stock (its worth named), or a site of one of the game's quests (only shown, never a new quest). Ruins, a herd's grounds
+  and an enemy camp the map lacks are put there by the game's own site-making (`SiteMaker.MakeSite` on a free tile from
+  `TileFinder.TryFindNewSiteTile` within the range, the game's `TimeoutComp` for `ScoutSiteDays` 30): ruins
+  (`Rimfolk_ScoutedRuins`, a scatter of the game's old walls and the game's own stockpile of things worth `ScoutRuinsLootLeast`
+  250 to `ScoutRuinsLootMost` 900 near the middle), a herd's grounds (`Rimfolk_ScoutedHerd`, a herd of a grazing animal of that
+  tile's biome, from the player's mods' animals with the game's, three to twelve, out in the open), or the game's own bandit
+  camp (`SitePartDefOf.BanditCamp`) of a people at war with the colony at the storyteller's threat points. The site parts have
+  no people of their own (`SitePartWorker_Scouted`, `GenStep_Scouted`), so visiting them is the colony's choice and harm comes
+  only from what is there (a herd that may turn when hunted, as the game's own, or the camp's defenders). Paid each scout's day
+  out and a fee for a find; nothing found, the days only.
+- **A guide.** Goes through the escorts' code (`Escorts.Arrive`, `Look`, `CaravanMade`, `End`): waits at the gate up to
+  `EscortWaitDays` 4 for the colony's next caravan, is held in the world beside it, appears beside its people on a map and comes
+  back with it. Four hooks, each only with the deep hooks on: the caravan's ticks a tile
+  (`CaravanTicksPerMoveUtility.GetTicksPerMove`, times `GuideSpeed` 0.85: they know the short ways), its forage
+  (`ForagedFoodPerDayCalculator.GetForagedFoodCountPerInterval`, times `GuideForage` 1.3: they know where food is), and the
+  road's ambush and demand (`IncidentWorker_Ambush.TryExecuteWorker`, `IncidentWorker_CaravanDemand.TryExecuteWorker`): led
+  around `GuideAvoid` 0.5 of the time (the colony told, nothing happens), else it comes as the game's own with
+  `GuideWarnedPoints` 0.8 of the attackers (seen coming). A guide helps but never makes a journey safe. Paid a day's wage for
+  each day away when back, a day's when no caravan set out. The tile is greyed when the deep hooks are off.
+- **A messenger.** Comes to the gate (to the mailbag when there are letters) and carries one errand (`MessageErrand`), at
+  `MessengerHaste` 0.8 of the days the same means take: the colony's letters waiting in the mailbag, up to
+  `MessengerLettersMost` 4, taken as any carrier takes them (`Outbox.Carried`, so the post's own letters, answers and replies
+  follow), to towns out of the post's reach too and with no relay; the word of one of the colony's open requests, carried
+  `MessengerWordDays` 3 to the peoples within `MessengerWordTiles` 60 tiles its own word did not reach (the frame's offers
+  again, `Messengers.Further`; the request stays open while they carry it); or a warning to a people at peace of an enemy of
+  theirs with a town or camp within `WarnNearTiles` 40 of the colony (`WarnGoodwill` 6, `WarnAllyGoodwill` 9, their memory of
+  it, not to the same people again within `WarnGapDays` 30). The road: held up `MessengerDelayDays` 2 at
+  `MessengerDelayChance` 0.1, lost with what they carry at `MessengerLossChance` 0.03 (the letters cancelled, nothing owed),
+  both more on a long road (twice at ten days) and in winter (half again). Paid for the trip when done.
+- **An order for goods.** The window lists what the region's towns have in their own trade stock (`Settlement.trader`, so the
+  player's mods' goods with the game's), each by its icon and how much the region holds. Each people with a town in reach that
+  holds it answers from its nearest such town, as much as it holds: the town's own selling price by its fortune
+  (`HandsMath.TownPrice`, `TownSells` 1.4), times `OrderRare` 1.4 when rare in the region (all its towns hold less than
+  `OrderRareStock` 2 times what is asked, or only one town has it), times `OrderAhead` 0.95 when half is paid up front, and
+  their carriers' fee for the road (`HandsMath.HaulFee`, pack animals carrying more), at most `OrderMost` 4000 silver. A day to
+  gather it (`OrderGatherDays`) and the road at `HaulTilesPerDay` 12; their courier brings the goods to the gate and takes the
+  silver in the same visit (`Couriers.Exchange`). The road's risk is the carriers' (`HandsMath.LossChance`, `RoadLossPart`), and
+  what did not come is not paid for (`HiredWorldMath.OrderOwed`). The town gone or at war with the colony when the word
+  reaches them, the order ends there, nothing paid.
+- **A commissioned piece.** Folded into the colony's own commissions: the markup is `CommissionMarkup` =
+  `CallerMath.CommissionFactor` 1.4, what the colony's neighbours pay when they commission a piece from it, so the two never
+  drift apart; the dialog for a neighbour's commission (`Visitors/Caller*.cs`) stays as it was. The pieces are every ThingDef
+  with a quality that is a weapon or apparel made by a recipe, a piece of art that can be carried, or furniture that can be
+  carried (`Commissions.KindOf`; tradeable, worth at most `PieceWorthMost` 6000 at normal), from everything loaded, so the
+  player's mods' swords, armour, sculptures and chairs with the game's; within the maker's age (`Peoples.TechOf`: the piece
+  and the material no later than their people's tech). The material is one the game allows for it (`GenStuff.AllowedStuffsFor`),
+  the quality hoped for from awful to masterwork. The craftsman's skill is rolled `CraftSkillLeast` 6 to `CraftSkillMost` 16
+  (two better from a people whose ways fit); the price is the piece's worth in that material at that quality (`QualityValue`,
+  the game's own factors on worth) times the markup and the skill's factor. The days: the work over `CraftWorkPerDay` 20,000,
+  a day more for each step hoped above normal (`QualityCareDays`), within `CommissionDaysLeast` 2 and `CommissionDaysMost`
+  15, then the road. Half when their word comes back; the piece's quality is the game's own roll for the craftsman's skill
+  (`QualityUtility.GenerateQualityCreatedByPawn`, art made by an outsider's hand), never set by the price; their courier
+  brings it (minified when it is furniture or art) and takes the second half, less by the worth when it came out worse than
+  hoped (`HiredWorldMath.SecondHalf`), never more for a better one. The window shows the odds of each quality for the skill
+  asked as a bar (`HiredWorldMath.QualityOdds`, a model of the game's roll: a value about the skill's middle, a masterwork
+  rolled again half the time; legendary only by inspiration, so never here), and each offer the chance of the quality hoped
+  for or better.
+
+### Asking
+
+The board's third group of tiles, "The world and goods", each with its icon (a search glass, the roads, the game's letter,
+the trader, making) and its price from (a scout's day, a guide's day, a short trip, the road for an order, the cheapest weapon at
+normal), greyed with why not (the deep hooks off for a guide, no town in reach for an order, one already asked or at work).
+The request window, by kind: what scouts look for as five cards with the chance as a pill (a market's goods as category chips
+by the game's icons), how many and for how long, and a small world-map sketch of the colony with the ring they search; the
+guide's three effects as facts with the game's icons; the messenger's errand as three cards, the letters waiting as a
+checklist, the open requests to choose from, the peoples at peace to warn by their chips and their enemies near by theirs, the
+trip's days and the chance of a delay as a pill; the region's goods as chips by their own icons with the stock, a slider, the
+towns that hold it, "rare in the region" as a pill, half ahead as a toggle; the piece's kind as four cards, a filter, a grid of
+the pieces by their icons, the chosen piece large, the materials as chips, the quality hoped for as pills in the game's quality
+colours and the odds bar. Then the offer (the price as a silver chip and its parts as a stacked bar), who hears it (each people
+by its icon, "their ways fit" where they do, likelihood as dots, who they would send in their age's words) and how the word
+goes out. An offer card shows the craftsman's skill and the chance of the quality hoped for or better.
+
+### On the board
+
+Each contract a card in its people's colour (`WorldBoard.Card`): the kind's icon, a status pill, the trip's steps after "taken" (scouts:
+at the gate, out searching, back; a guide: waiting for a caravan, on the journey; a messenger: at the gate, on the road,
+delivered; an order: gathering the goods, on the road, at the gate; a piece: making it, on the road, at the gate), how far
+along as a bar counting up, a small world-map sketch with home as a gold dot and the other place (the scouts' ring, the
+caravan, where the messenger goes, the order's town, the craftsman's people's town), the goods by their icon
+and count, the piece by its icon with its quality pill (hoped, and what came), the people's chip, who came, the pay and what is
+paid so far. A closed scouts' contract that found a place has "Show" to jump the world map to it. This week: each running one
+in its steps (Under way).
+
+### The words, every age
+
+Who comes is named by the answering people's age: trackers, outriders, scouts, survey scouts with a drone; a pathfinder, a
+guide, a road guide, a navigator; a runner, a herald, a courier, a courier with a drone; their porters, guild carters, a
+factory's freight crew, a cargo drone; a carver, a guild smith, a workshop, a fabricator. Their spoken lines are one sentence
+each; plain words for the cards, messages, letters and the window.
+
+### Balance: the knobs for the world and goods
+
+In ServiceMath's one block ("The world and goods"): `ScoutDayWageByAge` 6, 9, 14, 20; `ScoutFindFeeByAge` 25, 40, 60, 90;
+`ScoutsMost` 3; `ScoutDays` 4, 7, 12; `ScoutTilesPerDay` 3; `ScoutFindBySeek` 0.55, 0.65, 0.75, 0.8, 0.85; `ScoutMoreEach` 0.08,
+`ScoutLongerEach` 0.015, `ScoutCallingMore` 0.1, `ScoutFindMost` 0.95; `ScoutSiteDays` 30; `ScoutRuinsLootLeast` 250,
+`ScoutRuinsLootMost` 900; `GuideDayWageByAge` 8, 12, 17, 24; `GuideSpeed` 0.85, `GuideAvoid` 0.5, `GuideWarnedPoints` 0.8,
+`GuideForage` 1.3; `MessengerFeeByAge` 12, 20, 32, 48; `MessengerDayWageByAge` 5, 8, 12, 18; `MessengerPerLetter` 5;
+`MessengerHaste` 0.8; `MessengerDelayChance` 0.1, `MessengerDelayDays` 2, `MessengerLossChance` 0.03; `MessengerLettersMost`
+4; `MessengerWordTiles` 60, `MessengerWordDays` 3; `WarnGoodwill` 6, `WarnAllyGoodwill` 9, `WarnGapDays` 30, `WarnNearTiles`
+40; `OrderRare` 1.4, `OrderRareStock` 2, `OrderAhead` 0.95, `OrderGatherDays` 1, `OrderMost` 4000; `CommissionMarkup` (=
+`CallerMath.CommissionFactor` 1.4), `QualityValue` 0.5, 0.75, 1, 1.25, 1.5, 2.5, 5; `CraftSkillLeast` 6, `CraftSkillMost` 16;
+`CraftWorkPerDay` 20,000, `CommissionDaysLeast` 2, `CommissionDaysMost` 15, `QualityCareDays` 1; `PieceWorthMost` 6000;
+finding them: `ScoutFind` 0.85, `GuideFind` 0.8, `MessengerFind` 0.95, `OrderFind` 0.85, `CommissionFind` 0.65;
+`MaxWorldContracts` 1. Typical prices (medieval): two scouts out seven days, 126 silver and 40 for a find; a guide on a
+ten-day journey, 120; a messenger with two letters to a town four days off, 60; 200 steel from a steady town ten tiles off,
+532 and 50 for the road (745 when rare in the region); a steel longsword hoped good from a craftsman of 10, 450, half up front.
+
+### Not tried in the game
+
+Built and checked by the build, the def validator and the tests (`Tools/Tests/HiredWorldTests.cs`), not played. To watch:
+the scouts' sites on the world map (a free tile in range, the timeout, the ruins' map with the old walls and the stockpile,
+the herd grazing on its grounds, the bandit camp's points), a quest's site only shown; the "Show" act jumping the world map;
+a guide joining a caravan formed with the dialog and one walked off the edge, the caravan's speed and forage in its inspect
+pane, an ambush led around and one that comes weaker; letters taken from the mailbag and arriving through the post's own
+answers, a request's offers coming from further peoples, a warning's goodwill; the region's goods list (each town's trade
+stock is made by the game when first looked at), an order brought and paid by the courier in one visit, a part lost; the
+piece grid with a large mod list (it is built once), a commission's quality as rolled, furniture and art arriving minified,
+the second half less for a worse piece; the cards at both widths. Dev mode: "Bounties: the band of a taken bounty due now"
+brings any taken contract now and "Bounties: hear every offer now" brings the offers.
+
+### Mods that would help
+
+None needed: the pieces and goods are drawn from everything loaded, and the player's list already brings plenty (Vanilla
+Weapons Expanded and its modules, Vanilla Armour Expanded, Vanilla Apparel Expanded, Vanilla Factions Expanded - Medieval 2,
+Vanilla Furniture Expanded - Art, Melee Weapons For All Post-Medieval Tech Levels), with peoples whose ways fit by name. The
+gods are untouched here. Quiet Wonders (active) gives the dust of those walking in.
 
 ## Every age
 
