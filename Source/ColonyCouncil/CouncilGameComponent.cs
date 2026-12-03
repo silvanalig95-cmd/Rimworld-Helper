@@ -191,6 +191,8 @@ namespace ColonyCouncil
         public override void FinalizeInit()
         {
             base.FinalizeInit();
+            // A loaded save that changed Rimfolk's settings: written to the settings file and applied again once the load is done.
+            SettingsInSave.Loaded();
             // A pawn left with a job of no kind by an older version (the map grey while time ran, the pawn drawn as its name only): back to choosing a job.
             try
             {
@@ -324,6 +326,8 @@ namespace ColonyCouncil
         public override void ExposeData()
         {
             base.ExposeData();
+            // Rimfolk's settings, kept in each save and put in force as it loads, before anything of the colony's is read (SettingsInSave.cs).
+            SettingsInSave.Expose();
             if (Scribe.mode == LoadSaveMode.Saving) PruneCooldowns();
             Scribe_Collections.Look(ref wishes, "wishes", LookMode.Deep);
             if (Scribe.mode != LoadSaveMode.Saving) Scribe_Collections.Look(ref chronicle, "chronicle", LookMode.Deep);

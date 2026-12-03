@@ -392,6 +392,7 @@ for (int r = 0; r < 4; r++)
         Console.WriteLine($"Checked {StoryChainTests.Run(root, Check)} things about story chains told from data and event variants (routes, endings, flags, answers).");
         Console.WriteLine($"Checked {HealthTests.Run(root, Check)} claims about convalescence and healers.");
         Console.WriteLine($"Checked {SettingsTests.Run(root, Check)} things about the settings window (every field on one page, presets, keys, sizes).");
+        Console.WriteLine($"Checked {SettingsInSaveTests.Run(Check)} things about Rimfolk's settings kept in each save (every setting under its own name; what stays on this computer left out of the save; a setting the save left out back at its default, one it never knew kept; a save without the copy changing nothing; the old settings file's merges never run on a save's copy; put in force before the colony is read, written and applied once the load is done; the settings window's line; the save size model).");
         Console.WriteLine($"Checked {ImpactHintTests.Run(root, Check)} things about the hints in words under each answer (sizes, order, length, no numbers).");
         Console.WriteLine($"Checked {ImpactFlavourTests.Run(root, Check)} things about the flavour line under each answer (what it says, which way, no mechanics, length, variety).");
         Console.WriteLine($"Checked {AlmanacLayoutTests.Run(root, Check)} things about the Almanac's layout (columns, tables, text sizes).");

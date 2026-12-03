@@ -142,6 +142,14 @@ C = {
     "HistoryEvents": const("World/Ledger/HistoryMath.cs", "MaxEvents", 800),
 }
 
+def carried_settings():
+    """The settings a save carries (SettingsInSave.cs): CouncilSettings' fields less those kept on the computer."""
+    fields = re.findall(r"^\s*public\s+(?!static\b|const\b|override\b|void\b|class\b|enum\b)[\w.<>]+\s+(\w+)\s*(?:=(?!>)[^;]*)?;",
+                        text("CouncilSettings.cs"), re.M)
+    local = re.findall(r'\["(\w+)"\]\s*=', text("SettingsInSaveMath.cs"))
+    return len([f for f in fields if f not in local]) or 450
+
+
 # How many defs of a kind there are, counted from the mod's own XML (more with other mods' content).
 DEFS = {}
 
@@ -200,10 +208,14 @@ MODEL = {
     "CouncilGameComponent.cs:recentWishDefs": ("window", (20, 2), V, "recent wishes, 20 days"),
     "CouncilGameComponent.cs:recentWishTicks": ("window", (20, 2), V, "with the above"),
     "CouncilGameComponent.cs:everWished": ("defs", ("WishDef", 1), 35, "one per wish def"),
-    "CouncilSettings.cs:savedRooms": ("settings", 10, 2000, "the mod's settings file, not the save: rooms the player saved"),
-    "CouncilSettings.cs:planMaterials": ("settings", 30, 40, "the mod's settings file, not the save"),
-    "CouncilSettings.cs:barPutAway": ("settings", 40, 30, "the mod's settings file, not the save: the bottom bar's buttons put away, one name each"),
-    "CouncilSettings.cs:councilPageState": ("settings", 30, 40, "the mod's settings file, not the save"),
+    # Rimfolk's settings kept in each save (SettingsInSave.cs): one copy, the names of every setting it carries (so a setting
+    # added later keeps the value in force), the values not at their default beside them, and the lists below.
+    "SettingsInSave.cs:carriedNames": ("fixed", carried_settings(), 32, "one copy of Rimfolk's settings in each save: the name of every setting it carries, "
+                                       "and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file"),
+    "CouncilSettings.cs:savedRooms": ("settings", 10, 2000, "the mod's settings file, not the save: rooms the player saved, to plan in any save"),
+    "CouncilSettings.cs:planMaterials": ("fixed", 30, 40, "the room planner's last materials: the settings file, and the save's copy of the settings"),
+    "CouncilSettings.cs:barPutAway": ("fixed", 40, 30, "the bottom bar's buttons put away, one name each: the settings file, and the save's copy of the settings"),
+    "CouncilSettings.cs:councilPageState": ("fixed", 30, 40, "the council pages' filters and sorts: the settings file, and the save's copy of the settings"),
     "CouncilSettings.cs:windowPlaces": ("settings", 4, 50, "the mod's settings file, not the save: one line per window of Rimfolk's that was moved or sized (UI/WindowFrame.cs)"),
     # The on-screen panels (Hud/): their layout in the settings file, the mood trend in the save
     "CouncilSettings.cs:hudPanels": ("settings", 8, 400, "the mod's settings file, not the save: one per panel"),
