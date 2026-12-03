@@ -14,7 +14,8 @@ namespace ColonyCouncil
     /// name, its age with which way it is heading (0.169.0), its stance in words, its kind, and its regard with the meter,
     /// this season's trend and the deeds behind it. Then five tabs: Overview (what they want and fear from what Rimfolk
     /// knows of them, how to reach them now, and "Do something with...": UI/Region/PeopleActs.cs), Towns (closest first,
-    /// size, days, reach; a click shows the town on the region map), People (whom the colony knows of theirs by name, and
+    /// each by its world icon in their colour, size, who speaks for it by their face, days, reach, its words made once a
+    /// second; a click shows the town on the region map), People (whom the colony knows of theirs by name, and
     /// who of theirs is at the colony), Dealings (ties, debts each way, what is under way: Diplomacy/DiplomacyPanels.cs) and
     /// History (what they remember, their timeline with the colony). With all peoples chosen it is what is owed each way
     /// and what every people remembers. Lines are links; their layouts are kept per width (UI/Cards/LinkText.cs).
@@ -281,6 +282,16 @@ namespace ColonyCouncil
         private static float townHeardAt = -100f;
         private static PeopleEntry townHeardFor;
 
+        /// <summary>A town's row's words, made at most once a second with its news: its size and who speaks for it, their face, how the post reaches it.</summary>
+        private sealed class TownLine
+        {
+            public string speaks, reach, reachTip;
+            public Pawn head;
+            public Color ring;
+        }
+
+        private static readonly Dictionary<int, TownLine> townLines = new Dictionary<int, TownLine>();
+
         private static void TownsHeard(PeopleEntry e)
         {
             float t = Time.realtimeSinceStartup;
@@ -289,6 +300,28 @@ namespace ColonyCouncil
             townHeardAt = t;
             townHeard.Clear();
             peopleHeard.Clear();
+            townLines.Clear();
+            try
+            {
+                var home = PeoplesModel.Home;
+                foreach (var row in townRows)
+                {
+                    // Who speaks for it: its head, or that nobody the colony knows does yet (World/LetterRoutes.cs).
+                    var head = LetterRoutes.HeadOf(row.s.ID);
+                    var lines = home != null ? PostWords.ReachLines(home, row.s) : null;
+                    townLines[row.s.ID] = new TownLine
+                    {
+                        speaks = (row.size.NullOrEmpty() ? "" : row.size + " · ")
+                                 + (head != null ? "CC_Route_TownRow_Head".Translate(LetterRoutes.Short(head).Named("HEAD")).Resolve() : "CC_Route_TownRow_NoHead".Translate().Resolve()),
+                        head = head?.pawn != null && !head.pawn.Discarded ? head.pawn : null, ring = head != null ? NotableBook.RegardColor(NotableBook.Opinion(head)) : UiKit.Neutral,
+                        reach = lines != null && lines.Count > 0 ? lines[0] : "", reachTip = lines != null && lines.Count > 1 ? string.Join("\n", lines) : null
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                CouncilLog.ErrorOnce("region window: a people's towns' lines", ex);
+            }
             if (!Outsiders.On) return;
             try
             {
@@ -399,17 +432,22 @@ namespace ColonyCouncil
             UiKit.LabelFit(new Rect(right - dw, r.y + 3f, dw, 20f), days, UiKit.Faint, GameFont.Tiny, TextAnchor.MiddleRight);
             float x = pic.xMax + 10f;
             float nw = UiKit.NameLink(new Rect(x, r.y + 3f, Mathf.Max(0f, right - dw - x - 6f), 20f), t.s.Name, t.thing);
-            // Its size, and who speaks for it: its head, or that nobody the colony knows does yet (World/LetterRoutes.cs).
-            var head = LetterRoutes.HeadOf(t.s.ID);
-            string speaks = head != null ? "CC_Route_TownRow_Head".Translate(LetterRoutes.Short(head).Named("HEAD")).Resolve() : "CC_Route_TownRow_NoHead".Translate().Resolve();
-            var sizeRect = new Rect(x + nw + 8f, r.y + 3f, Mathf.Max(0f, right - dw - x - nw - 14f), 20f);
-            UiKit.LabelFit(sizeRect, (t.size.NullOrEmpty() ? "" : t.size + " · ") + speaks, UiKit.Faint, GameFont.Tiny);
+            // Its size, and who speaks for it: its head by their face (ringed by how they regard the colony), or that nobody
+            // the colony knows does yet (World/LetterRoutes.cs); made once a second with the town's news.
+            townLines.TryGetValue(t.s.ID, out var tl);
+            float sx = x + nw + 8f;
+            if (tl?.head != null && right - dw - sx > 60f)
+            {
+                var face = new Rect(sx, r.y + 3f, 20f, 20f);
+                UiKit.Portrait(face, tl.head, tl.ring);
+                if (Mouse.IsOver(face)) Previews.Hover(ThingRefs.Of(tl.head), face);
+                sx += 24f;
+            }
+            var sizeRect = new Rect(sx, r.y + 3f, Mathf.Max(0f, right - dw - sx - 6f), 20f);
+            UiKit.LabelFit(sizeRect, tl?.speaks ?? t.size ?? "", UiKit.Faint, GameFont.Tiny);
             TooltipHandler.TipRegion(sizeRect, new TipSignal(() => LetterRoutes.SpeaksFor(t.s), t.s.ID ^ 0x5EA4));
-            var home = PeoplesModel.Home;
-            var lines = home != null ? PostWords.ReachLines(home, t.s) : null;
-            string reach = lines != null && lines.Count > 0 ? lines[0] : "";
-            UiKit.LabelFit(new Rect(x, r.y + 24f, Mathf.Max(0f, r.xMax - 64f - x), 18f), reach, UiKit.Dim, GameFont.Tiny);
-            if (lines != null && lines.Count > 1) TooltipHandler.TipRegion(new Rect(x, r.y + 22f, Mathf.Max(0f, r.xMax - 64f - x), 22f), new TipSignal(() => string.Join("\n", lines), t.s.ID ^ 0x6A31));
+            UiKit.LabelFit(new Rect(x, r.y + 24f, Mathf.Max(0f, r.xMax - 64f - x), 18f), tl?.reach ?? "", UiKit.Dim, GameFont.Tiny);
+            if (tl?.reachTip != null) TooltipHandler.TipRegion(new Rect(x, r.y + 22f, Mathf.Max(0f, r.xMax - 64f - x), 22f), new TipSignal(tl.reachTip, t.s.ID ^ 0x6A31));
             // A click on the rest of the row shows the town on the region map, its card the map's panel.
             if (Widgets.ButtonInvisible(r, false))
             {

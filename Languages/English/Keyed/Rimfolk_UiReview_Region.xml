@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The region window's review for looks (3 December 2026; docs/ui-review/region.md, UI/UiKitRegion.cs). -->
+
+  <!-- Here and away: a caravan on the move, before the chip of the town it is heading for. -->
+  <CC_UiRegion_HeadingTo>to</CC_UiRegion_HeadingTo>
+
+</LanguageData>

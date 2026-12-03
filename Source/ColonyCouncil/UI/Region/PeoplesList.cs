@@ -249,6 +249,9 @@ namespace ColonyCouncil
         {
             public PeopleEntry e;
             public Vector2 at;
+            /// <summary>The people's own icon in its colour (UI/UiKitRegion.cs), and its colour for a dot where it has none; found when the web is laid out.</summary>
+            public UiKitRegion.Picture pic;
+            public Color color;
         }
 
         private static readonly List<Node> nodes = new List<Node>();
@@ -257,9 +260,10 @@ namespace ColonyCouncil
         private static Rect webRect;
 
         /// <summary>
-        /// Who stands with whom: the first peoples of the list round an ellipse, the colony in gold at its middle, a line in
-        /// warm green for allies and in red for a war between them (and from the colony to its own allies and enemies); a
-        /// people at war with everyone has a red ring instead of lines. A dot's name on hover; a click chooses it.
+        /// Who stands with whom: the first peoples of the list round an ellipse, each by its own icon in its colour (as its row
+        /// shows it; a dot of its colour where it has none), the colony in gold at its middle, a line in warm green for allies
+        /// and in red for a war between them (and from the colony to its own allies and enemies); a people at war with everyone
+        /// has a red ring instead of lines. A mark's name on hover; a click chooses it.
         /// </summary>
         private static float Web(Rect r)
         {
@@ -284,23 +288,17 @@ namespace ColonyCouncil
             foreach (var n in nodes)
             {
                 bool on = RegionView.chosen == n.e.f.loadID;
-                float s = on ? 12f : 9f;
+                // Each people by its own icon in its colour, on a small disc of the ground so it reads over the lines; a plain
+                // dot of its colour where it has no icon.
+                float s = n.pic.Has ? on ? UiKitRegionMath.WebIconChosen : UiKitRegionMath.WebIcon : on ? 12f : 9f;
                 var dot = new Rect(n.at.x - s / 2f, n.at.y - s / 2f, s, s);
                 if (e0.type == EventType.Repaint)
                 {
-                    Color fc;
-                    try
-                    {
-                        fc = n.e.f.Color;
-                    }
-                    catch
-                    {
-                        fc = UiKit.Faint;
-                    }
-                    UiKit.DiscFill(dot.ExpandedBy(1.5f), UiKit.Ground);
-                    UiKit.DiscFill(dot, fc);
-                    if (n.e.facts.permanentEnemy) UiKit.RingDraw(dot.ExpandedBy(3f), UiKit.Bad);
-                    if (on) UiKit.RingDraw(dot.ExpandedBy(4f), UiKit.Gold);
+                    UiKit.DiscFill(dot.ExpandedBy(n.pic.Has ? 3f : 1.5f), UiKit.Ground);
+                    if (n.pic.Has) UiKitRegion.Draw(dot, n.pic);
+                    else UiKit.DiscFill(dot, n.color);
+                    if (n.e.facts.permanentEnemy) UiKit.RingDraw(dot.ExpandedBy(n.pic.Has ? 4f : 3f), UiKit.Bad);
+                    if (on) UiKit.RingDraw(dot.ExpandedBy(n.pic.Has ? 5f : 4f), UiKit.Gold);
                 }
                 var hit = dot.ExpandedBy(4f);
                 if (Mouse.IsOver(hit)) hover = n;
@@ -311,13 +309,13 @@ namespace ColonyCouncil
                     PeoplesView.Choose(n.e.f);
                 }
             }
-            // The chosen people's name (or the one under the mouse) beside its dot.
+            // The chosen people's name (or the one under the mouse) under its mark.
             var named = hover ?? nodes.Find(n => RegionView.chosen == n.e.f.loadID);
             if (named != null && e0.type == EventType.Repaint)
             {
                 float lw = Mathf.Min(UiKit.KeptWidth(named.e.name, GameFont.Tiny) + 8f, area.width * 0.7f);
                 float lx = Mathf.Clamp(named.at.x - lw / 2f, r.x, r.xMax - lw);
-                var lr = new Rect(lx, named.at.y + 7f, lw, 15f);
+                var lr = new Rect(lx, named.at.y + (named.pic.Has ? 12f : 7f), lw, 15f);
                 Widgets.DrawBoxSolid(lr, UiKit.Shade);
                 UiKit.LabelFit(lr, named.e.name, Color.white, GameFont.Tiny, TextAnchor.MiddleCenter);
             }
@@ -340,7 +338,8 @@ namespace ColonyCouncil
             for (int i = 0; i < order.Count; i++)
             {
                 PeoplesViewMath.WebPoint(i, order.Count, area.center.x, area.center.y, area.width / 2f, area.height / 2f, out float x, out float y);
-                nodes.Add(new Node { e = order[i], at = new Vector2(x, y) });
+                var pic = UiKitRegion.Of(order[i].f);
+                nodes.Add(new Node { e = order[i], at = new Vector2(x, y), pic = pic, color = pic.tint.a > 0f ? pic.tint : UiKit.Faint });
             }
             try
             {
