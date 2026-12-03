@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Camps that work through the day
+
+*3 December 2026, version 0.418.0*
+
+- Camps no longer sit at the fire most of the day. Each grown-up spends most of their working hours, from 7 to 5, at real work: felling, gathering, hunting, fishing and hauling, held to what the land can give over the whole stay, so the land is never stripped.
+- Their cook makes real meals from the camp's own raw food at supper, about two for each of them, and they eat those. At their crafting spot or workshop they make things with the game's own recipes of their age, from your mods too, and add them to their store or their trader's stock.
+- They milk and shear their own animals with the game's own jobs, and train them a little each day. On a stay of five days or more they sow a small patch of a quick crop, tend it and harvest it before they leave.
+- They refuel their fire and torches with their own wood, sweep their ground and mend what wears. A stay of three days or more gets a games corner of their age, such as a hoopstone ring, horseshoes or a chess table, where they play in the evening.
+
 ## Move a group of things together
 
 *3 December 2026, version 0.417.0*

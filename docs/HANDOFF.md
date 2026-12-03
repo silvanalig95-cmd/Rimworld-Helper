@@ -1295,7 +1295,7 @@ most sense." So, in this order, three builds at a time:
   taken apart or lost). Almanac: the room plans' page, "Moving things together". Preview: `docs/group-move-preview.png`.
   Only seen in the game: what the placing check's skip leaves out, a reinstall order carried over to the packed thing,
   the wheel not zooming, mods' walls and things hung on them, Tucked Furniture's tuck after a move, the note's look.
-- **Under way (3 December 2026, the player's report; their picks: all four parts, "Build it now"): camps that do real work through the day.** The
+- **Done (3 December 2026, 0.418.0, the player's report; their picks: all four parts, "Build it now"): camps that do real work through the day.** The
   player: "camps are still just all chilling out and doing nothing most of the time, they feel very hollow and could be
   taking many actual ingame actions instead". Found: the camp's own work is counted per day for the whole camp
   (`CampDayMath.PerDay`, rolled each morning in `Camp.RollDay`): a camp of four with no calling gets about one tree, one
@@ -1308,6 +1308,32 @@ most sense." So, in this order, three builds at a time:
   meals eaten and the things made added to their stock; their animals milked, shorn and trained and a small garden sown
   and harvested on a long stay; the camp kept by the game's own jobs (the fire and torches refuelled with wood, the ground
   swept, things repaired) and games at real joy buildings of their own (horseshoes, a chess table, by their age).
+  Built (`Camps/CampWorkdayMath.cs` pure, `CampWorkday.cs`, `CampMake.cs`, `Defs/CampDefs/Rimfolk_CampWorkday.xml`):
+  the land's work is held to its share of the stay (`CampWorkdayMath.LandShare` of `StayCap`, spread over the days left),
+  a calling about 5 hours a grown-up a day (`DayCount`), more trees for the wood the fire, woodpile and bench need
+  (`WoodTrees`); an hourly `moreWork` keeps the work open while the bench, beasts, garden or keeping have something;
+  in working hours work weighs 3 (was 1.8) and a grown-up carries on while there is work (`NpcRhythmMath.Again`),
+  leisure unchanged in the evening, no labour for children. `JobDriver_CampMake` runs the game's own recipe and work
+  amount (effects, sound, progress bar; ingredients from their goods; a long piece left as an unfinished thing; products
+  by `GenRecipe.MakeRecipeProducts`), the recipes whatever the bench offers in the mod pool within their age, research
+  and a value cap, into their store or the trader's stock at a workshop of their trade; supper about 2 meals each from
+  their raw food (else provisions), eaten. Milking and shearing by the game's drivers subclassed so the products are the
+  camp's; training one session a day a beast (`Rimfolk_CampTrainBeast`, the game's chance and `training.Train`); on a
+  stay of 5 days or more a garden of 4 to 12 cells of a quick crop that ripens with a day to spare, sown, tended and
+  harvested by the game's jobs (never on the colony's zones or home area), harvested before they pack. Fires and
+  torches refuelled with their wood by the game's refuel job (the old automatic refuel only below 15%); swept, mended. A
+  "games" addition for a stay of 3 days or more (hoopstone ring, horseshoes, board of Ur, chess, poker, billiards, VEF's
+  roulette table softly), played through Rimfolk's idle game driver (the game's joy jobs need a joy need visitors lack).
+  Cloth or leather (and steel from medieval) laid in their store as work stock, up to 500, by hands and days. Measured
+  in the ordinary camp's simulation (6 grown-ups and 2 children, gatherers, medieval, 7 days at a wood's edge): real work
+  60% of a grown-up's working hours (was 32 to 38%, about 5.4 hours of 9), the camp's work itself 33% (was 13%); 24 of
+  150 trees and 15 of 30 wild plants taken; 16 meals a day, 21 things made, 12 milk every other day, 72 rice. Tests:
+  CampWorkdayTests (77), NpcRhythmTests on the real hours. Preview: `docs/camp-workday-preview.png`. Only seen in the
+  game: an unfinished thing's recipe set by reflection, `MakeRecipeProducts` at a camp's fire or spot, the game's milk,
+  shear, sow, harvest and refuel drivers and `training.Train` for a camp's pawns and beasts, the games' layout, the value
+  cap over the mod pool's recipes. Left: children's light jobs; work stock of vanilla materials only; no Quiet Wonders
+  effects added; the bench thins late in a long stay once the cloth is used (a second bench, such as carving at an art
+  bench, would be a new proposal).
 - **Done (3 December 2026, 0.416.1, the player's own request): a click on a picture in "About this picture".** The
   player, with a screenshot of the window's "The next pictures for them" (two of their own pictures and a pixie's): "these
   images here i should always also be able to right click delete or right click select as image for pawn". Now a click of
