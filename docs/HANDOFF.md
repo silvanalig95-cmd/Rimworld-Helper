@@ -1089,6 +1089,31 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+- **Done (3 December 2026, 0.408.0, the player's request): hired guards, escorts and the request board.** On the
+  bounty's frame (`docs/hired-work.md`, which `docs/bounties.md` points to). The board: the Defense window's second view,
+  "Hired help" (page `Hired`): tiles for guards, an escort and a bounty with a "from" price, contracts under way as
+  cards in their people's colour (icon chip, status pill, the band's portraits ringed by health, pay, paid and owed as
+  silver or goods chips; guards' way of living, term and spirits as bars; Renew, Send a doctor, End), requests with
+  their steps and offers, lately ended ones; This week's "Needs you" for offers, an unpaid wage, a doctor asked for.
+  Guards on contract: 2 to 6 by wealth, a season or open-ended, their own camp at a picked spot
+  (`Rimfolk_Camp_GuardsOnContract`, `CampWorker_HiredGuards`: hunting and gathering their own food, a night watch in
+  turns, one at the gate by day) or the colony's beds and meals (duty `Rimfolk_HiredGuardPost`, each choosing for
+  themselves; the "For hired guards" bed button); by the day (settled every 3 days) or a season ahead (10% less); they
+  go after raiders and threatening beasts, hold their post against a fight over three times their and the colony's
+  strength, tend their own and ask for the colony's doctor, are paid by a colonist's errand, leave a day after a missed
+  wage (goodwill -8); spirits from beds, food, pay, fights and losses decide renewal and an open watch's season turn;
+  half the band lost ends it; never draftable. The old town-council guard detail is greyed in the dealings with a
+  pointer to the board. Escorts: wait at the gate up to 4 days, go with the next caravan out of sight (kept in the
+  world), appear beside its people on any map it enters, follow by the game's escort duty, paid per day away plus 40
+  each back home (half the days if the caravan is lost, a part for the fallen, the fee only if none set out); hooks on
+  `CaravanMaker.MakeCaravan`, `CaravanEnterMapUtility.Enter`, `MapDeiniter.Deinit`, `Caravan.GetInspectString`.
+  Joining: after 30 days, spirits 60+, and a bond, their people defeated or a life saved; 5% a week, once a contract
+  and once in 120 days; never for sale. The bounty's windows redrawn by "Looks matter" and its beast button only while
+  a beast is a danger. Knobs in `ServiceMath` (wages 11/15/22/32 a day by age, own camp x1.25, season ahead x0.9,
+  escorts x1.2 plus 40; three medieval men-at-arms in the colony's beds 45 a day). Preview `docs/services-preview.png`
+  by `Tools/services_preview.py`. Known limits: guards won't fight raiders of a people at peace with their own; the
+  camp-spot pick's cancel doesn't reopen the window; gravship departures don't take escorts; downed escorts may stay
+  downed at the next map. Not tried in the game. Tests: HiredDefenceTests.
 - **Done (3 December 2026, 0.407.0, the player's request): a little more happening, with settings for good and bad
   events.** The player: "And then maybe another topic, the overall event density of the game. I feel like, of course,
   it's always hard to grasp from a player's perspective because you don't know when is an event going to pop up or not.

@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 868; modelled: 868; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,290 KB** after a year, **4,127 KB** after two, **4,630 KB** after five.
+Saved collections found: 872; modelled: 872; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,127 KB** after two, **4,631 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -464,6 +464,7 @@ Rimfolk's part of the save, roughly: **3,290 KB** after a year, **4,127 KB** aft
 | `Peoples/Events7/WorkThatStays.cs:cells` | the cells of the guild's work (a bridge's crossing two cells wide), while the camp stands | fixed | 24 | 24 | 24 | 0.5 |
 | `PlayOut/PlayOuts.cs:lines` | per play-out | fixed | 4 | 4 | 4 | 0.5 |
 | `PlayOut/PlayOuts.cs:moods` | per play-out | fixed | 4 | 4 | 4 | 0.5 |
+| `Services/ServiceBook.cs:guardBeds` | the colony's beds marked for hired guards, a barracks' worth; destroyed beds let go when saved | cap | 3 | 6 | 12 | 0.5 |
 | `Ailments/AilmentTracker.cs:carrying` | illnesses had now that an ailment may follow; let go when over, known pawns only | known | 6 | 6 | 8 | 0.4 |
 | `Building/LineRoutes.cs:list` | lines being laid again under the walls, one per net, kept only until their new lines stand | fixed | 3 | 3 | 3 | 0.4 |
 | `Calendar/CalendarWatch.cs:pendingCrops` | new crops until their first harvest (crop defs) | fixed | 5 | 5 | 5 | 0.4 |
@@ -845,7 +846,10 @@ Rimfolk's part of the save, roughly: **3,290 KB** after a year, **4,127 KB** aft
 | `Quirks/Practice.cs:hours` | per colonist: hours at each kind of work, in step with kinds (counted under practice) | fixed | 8 | 8 | 8 | (in its record) |
 | `Quirks/Practice.cs:kinds` | per colonist: the kinds of work they've done lately, 8 at most (counted under practice) | fixed | 8 | 8 | 8 | (in its record) |
 | `Secrets/Secrets.cs:knowers` | per secret (counted under secrets) | fixed | 3 | 3 | 3 | (in its record) |
+| `Services/ServiceBook.cs:beds` | per contract of guards in the colony's beds: the beds marked for them (counted under contracts) | fixed | 6 | 6 | 6 | (in its record) |
 | `Services/ServiceBook.cs:offers` | per request: the peoples' answers, ServiceMath.MaxOffers at most (counted under requests) | fixed | 6 | 6 | 6 | (in its record) |
+| `Services/ServiceBook.cs:party` | per escort's contract: the colony's people of the caravan they go with (counted under contracts) | fixed | 8 | 8 | 8 | (in its record) |
+| `Services/ServiceBook.cs:pawns` | per contract of guards or escorts: the band, ServiceMath.GuardsMost at most (counted under contracts) | fixed | 6 | 6 | 6 | (in its record) |
 | `Services/ServiceBook.cs:targets` | per request or contract: the enemies it is on, a group or those on the land (counted under requests) | fixed | 12 | 12 | 12 | (in its record) |
 | `Setbacks/SetbackTracker.cs:sowers` | per sown field (counted under sown) | fixed | 3 | 3 | 3 | (in its record) |
 | `Social/Groups/SocialGroup.cs:counts` | per work log (counted under work) | fixed | 6 | 6 | 6 | (in its record) |

@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Hired guards and escorts
+
+*3 December 2026, version 0.408.0*
+
+- You can hire guards from the new Hired help page in the Defense window: a band of fighters stays on your land for a season or for as long as you pay them, paid by the day or a season ahead.
+- Hired guards either make their own camp at a spot you pick and feed themselves, or sleep in your beds and eat your meals for less; the new bed button marks beds for them.
+- Guards keep watch in turns, go after raiders and beasts that threaten the colony, and hold their post against a fight they can't win; if the pay stops they leave, and their spirits decide whether they stay another season.
+- You can hire an escort for your next caravan: the fighters go with it, appear beside your people wherever it stops, and are paid for the days away when they are back.
+- The bounty windows now show icons, portraits and what a price is made of, and "Post a bounty" shows on a wild beast only while it is a danger to the colony.
+- Now and then, after a long and good contract, a hired guard may ask to stay with the colony; it is never for sale.
+
 ## A little more happening, good and bad
 
 *3 December 2026, version 0.407.0*
