@@ -1231,6 +1231,26 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
+- **To do when the player asks (3 December 2026): move a group of things together.** The player, with a screenshot of a
+  dining table, its eight chairs and two flower pots: "It would be really awesome if I had ways to easier move certain
+  items on the map. For example, here, if I could either drag and, hold and drag, select the table and all the chairs
+  at once, or, select them each individually with Shift, and then, could kind of maybe with a hotkey press, click and
+  drag the whole thing to the left, that it's one-on-one, essentially moved, and then gives order, to reinstall
+  everything over there, so that I don't have to do it, individually clicking every single one of them. And maybe if I
+  could also select them, drag, and then it's, so to say, I can hover different locations and see how and whether it
+  would be placed or how it would be placed. And maybe while I'm holding, I could scroll the wheel on the mouse or do
+  another hotkey to kind of rotate the whole thing and turn it in its whole, that it's still everything in the same
+  position or in relation to each other, but the whole group of things turns. So that I don't always have to do that
+  manually. That is applicable, kind of, that I can use this feature on any kind of item I could reinstall."
+  Proposed: with the game's own selection (a box or Shift-clicks), a "Move together" button (and a key) beside the
+  game's Reinstall when what is selected can be reinstalled; the whole group then follows the mouse as the game's own
+  ghosts, each green or red by the game's placing rules, turned as a whole around its middle; a click places the game's
+  own reinstall blueprints for every piece at once, so colonists uninstall, carry and reinstall each as with Reinstall;
+  a group moved onto its own old cells (a cell to the left) has its pieces uninstalled first, never deconstructed
+  (`GenConstruct.HandleBlockingThingJob`). MinifyEverything (in the player's list) makes walls and doors movable too.
+  Mods checked: Home Mover (Workshop 2569949146, 1.3 to 1.6, needs MinifyEverything) did this with a box and a ghost, but
+  its Workshop page says it has been removed from the community and is marked incompatible; Blueprints Forked (1.4 to
+  1.6) copies a layout to build anew, it doesn't move what stands.
 - **Done (3 December 2026, 0.415.0, the player's pick "Both more often"): hail and the turns of the seasons more often.**
   Asked: "Rimfolk's hail comes about once a century; about 5 times as often would match the game's flashstorm. An early
   spring, a winter without snow and an early cold each come about one year in ten. Change them?"; picked "Hail as common
