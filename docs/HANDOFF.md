@@ -1069,6 +1069,14 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **To do when the player asks (3 December 2026): a slave talked into staying free.** The player: "when having a
+  slave, I have a bunch of options how to, handle it. And while there is emancipate that would make it free, I feel
+  like there should also be some option where I can convince the slave to become just a free pawn in my colony,
+  right?" Told: the game's own emancipation already makes the slave a free colonist who stays in the colony
+  (`DilemmaEffect_Emancipate` uses it the same way; Rimfolk's council question can also free a slave into the colony
+  or send them home). Offered as an idea, not built: a warden's talks over some days that win the slave over (their
+  trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
+  to their people when the talks fail.
 - **Under way (3 December 2026, the player's request): the weather page in the region window, drawn rather than told.**
   The player, after 0.401.0: "All right, weather menu looks good so far. Now, I think this would fit better as a tab
   under the region menu rather than under the council. And really think how to best visually represent all the
