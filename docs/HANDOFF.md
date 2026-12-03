@@ -1202,6 +1202,12 @@ most sense." So, in this order, three builds at a time:
   walls, hearth, fur beds and ailments shelf, VFE Tribals' large fire, Deep Storage's racks; the camps use only some of
   them now). Tent mods on 1.6 exist (Camping Stuff, packed tents as items, workshop 1523058989; Camping Tent, workshop
   2407128339, with some 1.6 errors reported) but neither is needed.
+  The player's go, the same day: "camp proposals all sound great! camps shouldn't necessarily be forced to reuse an old
+  camp, but it should be used when it makes sense, and only a rarity". So all five are built, with (1) changed: a camp
+  takes an old site only when it suits it (its kind pitches anywhere, the site has room for them, fits their means and
+  trade, isn't held by an enemy of theirs, their own people's old site likelier), and even then by a modest chance, never
+  as a rule; over a long game a camp moving into an old site stays a rarity, a little less rare as more camps come and a
+  site is known from earlier stays. Under way.
 - **To do when the player asks (3 December 2026): meals a poor cook made.** The player: "When a meal causes food
   poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
   kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.
