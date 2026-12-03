@@ -135,6 +135,7 @@
     <Compile Include="../../Source/ColonyCouncil/Building/BaseReviewMath.cs" Link="BaseReviewMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Building/GroundPlanMath.cs" Link="GroundPlanMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/PlanningLooksMath.cs" Link="PlanningLooksMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/DefenseLooksMath.cs" Link="DefenseLooksMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Building/StorageReviewMath.cs" Link="StorageReviewMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Building/MakingMath.cs" Link="MakingMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Building/ConduitMath.cs" Link="ConduitMath.cs" />

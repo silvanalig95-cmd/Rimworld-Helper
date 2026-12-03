@@ -97,6 +97,8 @@ namespace ColonyCouncil
         public bool mountain;
         public float raidPoints;
         public List<float> fighters = new List<float>();
+        /// <summary>The fighters themselves, in the same order: the line's card shows them by their faces.</summary>
+        public List<Pawn> fighterPawns = new List<Pawn>();
         public int ranged;
         /// <summary>Shooters whose belief prefers combat in darkness (they aim better at targets in the dark), and the share of the kill zone left dark at night.</summary>
         public int darkBetter;
@@ -323,6 +325,7 @@ namespace ColonyCouncil
                 int skill = ranged ? p.skills?.GetSkill(SkillDefOf.Shooting)?.Level ?? 0 : p.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 0;
                 float worth = (30f + 8f * skill) * (weapon == null ? 0.5f : ranged ? 1.3f : 1f);
                 f.fighters.Add(worth);
+                f.fighterPawns.Add(p);
                 if (ranged) f.shooters.Add(p);
             }
         }

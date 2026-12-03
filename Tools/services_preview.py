@@ -5,8 +5,10 @@ drawn with Pillow in Rimfolk's own look: on the left the Defense window's Hired 
 asked for, a band of guards under way, an escort waiting at the gate, a request out), on the right the bounty's post window
 as redone for looks. The palette is read from UI/SkinMath.cs, the words from the English language files and Rimfolk's
 glyphs from Textures/ColonyCouncil/Icons, so the preview follows them. It is not the game's own rendering: the game's
-silver, campfire and bed icons, the peoples' icons and the portraits are drawn as simple stand-ins (a coin, a flame, a bed,
-a coloured badge, a face disc with initials), and the fonts and wrapping are close, not exact.
+silver, campfire and bed icons come from the RimWorld wiki where it has them (Tools/preview_icons.py) and are drawn as
+simple stand-ins without it (a coin, a flame, a bed); the peoples' icons and the portraits are stand-ins (a coloured badge,
+a face disc with initials), and the fonts and wrapping are close, not exact. The escort at the gate shows its steps
+(docs/ui-review/defense.md).
 
 The sample (invented, to show the parts): three men-at-arms of the Ashen Banner on watch for a season, in the colony's beds;
 three escorts of the Ironwood Tribe waiting at the gate; guards asked of anyone; a bounty on three wasp drones (the player's
@@ -18,9 +20,13 @@ Needs Pillow.
 """
 import os
 import re
+import sys
 import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from preview_icons import paste as game_paste  # the game's own icons from the RimWorld wiki, or None offline
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "Source", "ColonyCouncil")
@@ -55,7 +61,7 @@ def alpha(c, a):
 
 INK, FAINT, DIM, HEAD, GOLD, LINK = rgb(P["Ink"]), rgb(P["Faint"]), rgb(P["Dim"]), rgb(P["Heading"]), rgb(P["Accent"]), rgb(P["Link"])
 GROUND, PANEL, RAISED, EDGE = rgb(P["WindowGround"]), rgb(P["Panel"]), rgb(P["Raised"]), rgb(P["Edge"])
-GOOD, BAD, COOL, SOON, DANGER = rgb(P["Ally"]), rgb(P["Foe"]), rgb(P["Cool"]), rgb(P["Soon"]), rgb(P["Danger"])
+GOOD, BAD, COOL, SOON, DANGER, DONE = rgb(P["Ally"]), rgb(P["Foe"]), rgb(P["Cool"]), rgb(P["Soon"]), rgb(P["Danger"]), rgb(P["Done"])
 BANNER = rgb("#9a8f86")  # sample: the Ashen Banner's colour
 TRIBE = rgb("#6fa35a")   # sample: the Ironwood Tribe's colour
 PIRATE = rgb("#b5523e")  # sample: a mercenary people's colour
@@ -175,6 +181,19 @@ def bed(x, y, s=16):
     rbox(x + 2, y + 5, 5, 5, rgb("#e0ddd5"), None, 2)
 
 
+def game_first(key, stand_in):
+    """The game's own icon for a thing where the wiki has it (Tools/preview_icons.py), else the drawn stand-in."""
+    def draw(x, y, s=16):
+        if not game_paste(img, key, x, y, int(s)):
+            stand_in(x, y, s)
+    return draw
+
+
+coin = game_first("silver", coin)
+flame = game_first("campfire", flame)
+bed = game_first("bed", bed)
+
+
 def chip(x, y, draw_icon, main, per=None):
     """An icon chip (HiredUi.Chip): the thing's own icon, the amount in ink, what it is for in faint ink."""
     w = 22 + 6 + tw(main, SMALL) + (4 + tw(per, TINY) if per else 0) + 8
@@ -219,6 +238,23 @@ def button(x, y, w, label, dim=False):
 def dots(x, y, lit, color):
     for i in range(3):
         d.rectangle([x + i * 11, y + 5, x + i * 11 + 7, y + 12], fill=color if i < lit else alpha(FAINT, 0.3))
+
+
+def steps(x, y, w, words, at):
+    """Something under way in steps (UiKit.Steps): a dot for each, those done in done's colour, the one it is at gold, each with its word."""
+    n = len(words)
+    cell = w / n
+    ly = y + 6
+    d.line([x + cell / 2, ly, x + cell * (n - 0.5), ly], fill=EDGE)
+    for i, word in enumerate(words):
+        cx_ = x + cell * i + cell / 2
+        c = DONE if i < at else GOLD if i == at else DIM
+        if i <= at:
+            d.ellipse([cx_ - 5, ly - 5, cx_ + 5, ly + 5], fill=c)
+        else:
+            d.ellipse([cx_ - 5, ly - 5, cx_ + 5, ly + 5], outline=c, width=2)
+        text(cx_ - tw(word, TINY) / 2, ly + 7, word, TINY, INK if i == at else FAINT if i < at else DIM)
+    return 32
 
 
 def heading(x, y, w, label, count=None):
@@ -303,7 +339,9 @@ text(x0 + 12, y + 38, K("CC_Hire_About_Escort", COUNT=3).capitalize(), SMALL, IN
 for i, ini in enumerate(("KA", "WU", "NE")):
     face(x0 + 12 + i * 29, y + 62, 26, ini, GOOD, rgb("#7a6a58"))
 chip(x0 + 12, y + 96, coin, "40", K("CC_Hire_Per_DayAway"))
-para(mx, y + 10, K("CC_Hire_Escort_WaitingLine"), TINY, FAINT, mw)
+# The escort's steps (taken, at the gate, away), the one they are at lit; the words under them.
+steps(mx, y + 12, mw, (WORDS["CC_Svc_Step_Taken"], K("CC_Hire_Step_Gate"), K("CC_Hire_Step_Away")), 1)
+para(mx, y + 46, K("CC_Hire_Escort_WaitingLine"), TINY, FAINT, mw)
 label = K("CC_Hire_Act_End")
 button(x0 + inner - 12 - tw(label, SMALL) - 24, y + 96, tw(label, SMALL) + 24, label)
 y += h + 16
@@ -343,7 +381,7 @@ cx = x0 + 30 + people(x0 + 30, y + 3, "the Rustwind Salvagers", PIRATE, "RS") + 
 cx += pill(cx, y + 5, K("CC_Hire_Closed_Kept"), GOOD) + 8
 cx += chip(cx, y + 3, coin, "200", K("CC_Hire_PaidInAll")) + 8
 text(cx, y + 7, "3 wasps", TINY, FAINT)
-text(bx + 18, by + 1012 - 22, "Sample data, drawn from the code's layout and words; the game's own icons and portraits are stand-ins here.", TINY, DIM)
+text(bx + 18, by + 1012 - 22, "Sample data, drawn from the code's layout and words; the game's icons from the RimWorld wiki, the portraits stand-ins.", TINY, DIM)
 
 # ---------------------------------------------------------------- the bounty window (right)
 

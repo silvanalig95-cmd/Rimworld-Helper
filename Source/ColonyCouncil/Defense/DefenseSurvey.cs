@@ -42,6 +42,13 @@ namespace ColonyCouncil
         public DefenseUtil.Assessment assess;
         public int fighters, ranged, melee, unarmed;
         public Pawn bestShooter, bestMelee;
+        /// <summary>The colonists who can fight, as the survey met them: the Defenses page's faces (not saved).</summary>
+        public List<Pawn> fighterPawns = new List<Pawn>();
+        /// <summary>
+        /// The colony's commonest building of each kind that stands (wall, door, turret, cover, trap, embrasure, mortar:
+        /// DefenseLooksMath.StandKinds) with its material, any mod's: the Defenses page's pictures (not saved).
+        /// </summary>
+        public Dictionary<string, (ThingDef def, ThingDef stuff)> commonest = new Dictionary<string, (ThingDef def, ThingDef stuff)>();
         public float bestRange;
         /// <summary>Most of the ranged weapons are bows, crossbows and the like.</summary>
         public bool bows;
@@ -616,6 +623,7 @@ namespace ColonyCouncil
             {
                 if (p.Downed || p.WorkTagIsDisabled(WorkTags.Violent) || p.DevelopmentalStage.Juvenile() || p.IsQuestLodger()) continue;
                 s.fighters++;
+                s.fighterPawns.Add(p);
                 var weapon = p.equipment?.Primary;
                 int shooting = p.skills?.GetSkill(SkillDefOf.Shooting)?.Level ?? 0;
                 int meleeSkill = p.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 0;
@@ -664,22 +672,67 @@ namespace ColonyCouncil
         private static void Standing(Map map, DefenseSurvey s)
         {
             var home = map.areaManager.Home;
+            // Each kind's buildings by what they are and what they're made of, for the page's pictures (the commonest of each).
+            var tally = new Dictionary<(string kind, ThingDef def, ThingDef stuff), int>();
+            void Tally(string kind, Building of)
+            {
+                var key = (kind, of.def, of.Stuff);
+                tally.TryGetValue(key, out int n);
+                tally[key] = n + 1;
+            }
             foreach (var b in Avail.ColonyBuildings(map, d => d.building != null))
             {
                 var d = b.def;
-                if (d.IsDoor) s.doors++;
-                else if (d.IsWall) s.walls++;
-                if (DefenseTemplateDef.IsMortar(d)) s.mortars++;
-                else if (Avail.IsAutoTurret(d)) s.autoTurrets++;
-                else if (IsMannedTurret(d)) s.mannedTurrets++;
+                if (d.IsDoor)
+                {
+                    s.doors++;
+                    Tally(DefenseLooksMath.Door, b);
+                }
+                else if (d.IsWall)
+                {
+                    s.walls++;
+                    Tally(DefenseLooksMath.Wall, b);
+                }
+                if (DefenseTemplateDef.IsMortar(d))
+                {
+                    s.mortars++;
+                    Tally(DefenseLooksMath.Mortar, b);
+                }
+                else if (Avail.IsAutoTurret(d))
+                {
+                    s.autoTurrets++;
+                    Tally(DefenseLooksMath.Turret, b);
+                }
+                else if (IsMannedTurret(d))
+                {
+                    s.mannedTurrets++;
+                    Tally(DefenseLooksMath.Turret, b);
+                }
                 if (Avail.IsTrap(d))
                 {
                     s.traps++;
+                    Tally(DefenseLooksMath.Trap, b);
                     if (home[b.Position]) s.trapsInHome++;
                     if (b.def.thingClass != null && typeof(Building_TrapExplosive).IsAssignableFrom(b.def.thingClass) && b.def.defName.IndexOf("EMP", StringComparison.OrdinalIgnoreCase) >= 0) s.emp = true;
                 }
-                if (Avail.IsCover(d)) s.cover++;
-                if (IsEmbrasure(d)) s.embrasures++;
+                if (Avail.IsCover(d))
+                {
+                    s.cover++;
+                    Tally(DefenseLooksMath.Cover, b);
+                }
+                if (IsEmbrasure(d))
+                {
+                    s.embrasures++;
+                    Tally(DefenseLooksMath.Embrasure, b);
+                }
+            }
+            foreach (var kind in DefenseLooksMath.StandKinds)
+            {
+                var of = new List<((ThingDef def, ThingDef stuff) key, int count)>();
+                foreach (var kv in tally)
+                    if (kv.Key.kind == kind) of.Add(((kv.Key.def, kv.Key.stuff), kv.Value));
+                var most = DefenseLooksMath.Most(of);
+                if (most.def != null) s.commonest[kind] = most;
             }
             s.medicine = MapFacts.Of(map).Medicine;
             s.hospital = RoomUtil.ColonyRooms(map).Any(r => r.Role == RoomUtil.Hospital);

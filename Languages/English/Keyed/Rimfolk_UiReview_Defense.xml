@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The Defense window's looks (docs/ui-review/defense.md; UI/UiKitDefense.cs). -->
+
+  <!-- Where they come from: each narrow place as a row with ten marks and its state (the width before the words, so a cut keeps it). -->
+  <CC_UiDef_Gap_Head>To the {WHERE}, {WIDE} wide: {WHAT}</CC_UiDef_Gap_Head>
+  <CC_UiDef_Gap_Raids>about {COUNT} in 10 raids pass here</CC_UiDef_Gap_Raids>
+  <CC_UiDef_Gap_Line>held by a line</CC_UiDef_Gap_Line>
+  <CC_UiDef_Gap_Gate>a gate</CC_UiDef_Gap_Gate>
+  <CC_UiDef_Gap_Open>open</CC_UiDef_Gap_Open>
+
+  <!-- What you face: the hostile peoples as chips. -->
+  <CC_UiDef_Hostile>Hostile peoples:</CC_UiDef_Hostile>
+
+  <!-- Who fights: the bar's parts, a fighter without a weapon, the best two. -->
+  <CC_UiDef_Fight_Ranged>{COUNT} with a ranged weapon</CC_UiDef_Fight_Ranged>
+  <CC_UiDef_Fight_Melee>{COUNT} with a melee weapon</CC_UiDef_Fight_Melee>
+  <CC_UiDef_Fight_Unarmed>{COUNT} with no weapon</CC_UiDef_Fight_Unarmed>
+  <CC_UiDef_NoWeapon>No weapon</CC_UiDef_NoWeapon>
+  <CC_UiDef_BestShot>Best shot</CC_UiDef_BestShot>
+  <CC_UiDef_BestClose>Best in close</CC_UiDef_BestClose>
+
+  <!-- What stands already: each kind's chip, walled in or not, the outer wall. -->
+  <CC_UiDef_Stand_wall>walls</CC_UiDef_Stand_wall>
+  <CC_UiDef_Stand_door>doors</CC_UiDef_Stand_door>
+  <CC_UiDef_Stand_turret>turrets</CC_UiDef_Stand_turret>
+  <CC_UiDef_Stand_cover>cover</CC_UiDef_Stand_cover>
+  <CC_UiDef_Stand_trap>traps</CC_UiDef_Stand_trap>
+  <CC_UiDef_Stand_embrasure>embrasures</CC_UiDef_Stand_embrasure>
+  <CC_UiDef_Stand_mortar>mortars</CC_UiDef_Stand_mortar>
+  <CC_UiDef_Walled>walled in</CC_UiDef_Walled>
+  <CC_UiDef_NotWalled>not walled in</CC_UiDef_NotWalled>
+  <CC_UiDef_Double>Outer wall two thick or backed by rock</CC_UiDef_Double>
+
+  <!-- A defense line: its verdict as a pill, a folded line's row. -->
+  <CC_UiDef_Verdict_Well>holds well</CC_UiDef_Verdict_Well>
+  <CC_UiDef_Verdict_Holds>holds</CC_UiDef_Verdict_Holds>
+  <CC_UiDef_Verdict_Close>close</CC_UiDef_Verdict_Close>
+  <CC_UiDef_Verdict_Weak>would break</CC_UiDef_Verdict_Weak>
+  <CC_UiDef_FoldedNext>Next: {STEP}. Holds about {POINTS} points.</CC_UiDef_FoldedNext>
+  <CC_UiDef_FoldedDone>Every step done. Holds about {POINTS} points.</CC_UiDef_FoldedDone>
+
+  <!-- Hired help: how many of a bounty's enemies are left. -->
+  <CC_UiDef_Hunted_Left>{LEFT} of {ALL} left</CC_UiDef_Hunted_Left>
+</LanguageData>

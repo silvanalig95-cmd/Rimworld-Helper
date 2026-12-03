@@ -86,8 +86,8 @@ NAMES = {
     "thrumbo": ["Thrumbo.png"],
     "muffalo": ["Muffalo east.png"],
     "healroot": ["Healroot.png"],
-    "short bow": ["Short bow.png"],
-    "great bow": ["Great bow.png"],
+    "short bow": ["ShortBow.png", "Short bow.png"],  # the texture first: the wiki's "Short bow.png" is a screenshot
+    "great bow": ["GreatBow.png", "Great bow.png"],
     "small sculpture": ["Small sculpture.png"],
     "large sculpture": ["Large sculpture.png"],
     # Buildings, furniture and floors (the planning window and the building windows' preview).
@@ -115,6 +115,22 @@ NAMES = {
     "mine": ["Mine.png"],
     "tame": ["Tame.png"],
     "cut plants": ["CutPlants.png"],
+    "harvest": ["HarvestPlants.png"],
+    # Defences and threats (the Defense window's preview): the base game's own, as the Defenses page falls back to them.
+    "sandbags": ["Sandbags_MenuIcon.png", "Sandbags.png"],
+    "barricade": ["Barricade.png"],
+    "granite wall": ["Wall_granite.png", "Wall.png"],
+    "mini-turret": ["Turret_mini.png"],
+    "autocannon": ["Turret_autocannon.png"],
+    "mortar": ["Turret_mortar.png"],
+    "spike trap": ["Trap_spike_armed.png"],
+    "transport pod": ["TransportPod.png"],
+    "wastepack": ["Wastepack c.png"],
+    "recurve bow": ["RecurveBow.png"],
+    # The mechanoids' own sign (their faction's cog), the insects' hive, the pirates' skull (their faction's icon).
+    "mechanoids": ["Mechanoid hive.png"],
+    "insects": ["Hive.png"],
+    "pirates": ["Pirate.png"],
     # The expansions' own icons (ExpansionDef.iconPath), as the main menu and the Almanac's parts about them show them.
     "royalty": ["RoyaltyIcon.png"],
     "ideology": ["IdeologyIcon.png"],

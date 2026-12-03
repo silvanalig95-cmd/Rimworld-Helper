@@ -19,9 +19,10 @@ namespace ColonyCouncil
         private float contentHeight = 400f;
         private const float Width = 340f;
         private const float RowH = 26f;
-        private static readonly Color Faint = new Color(0.7f, 0.7f, 0.7f);
-        private static readonly Color Warn = new Color(1f, 0.75f, 0.35f);
-        private static readonly Color Short = new Color(1f, 0.45f, 0.45f);
+        // The kit's tokens, read each time so they follow the look (UI/UiKit.cs), as the room planner's.
+        private static Color Faint => UiKit.Faint;
+        private static Color Warn => UiKit.Soon;
+        private static Color Short => UiKit.Danger;
 
         public Window_DefensePlanner(Designator_PlanDefense des)
         {
@@ -143,8 +144,9 @@ namespace ColonyCouncil
                 {
                     var local = other;
                     string reason = other.UnavailableReason(map);
+                    // Each plan by its own picture (the game's icon of its main piece), as on the Defenses page.
                     var opt = new FloatMenuOption(reason == null ? other.LabelCapNow : other.LabelCapNow + " (" + reason + ")",
-                        reason == null ? () => des.SetTemplate(local) : (System.Action)null);
+                        reason == null ? () => des.SetTemplate(local) : (System.Action)null, other.Icon ?? BaseContent.ClearTex, Color.white);
                     opts.Add(opt);
                 }
                 Find.WindowStack.Add(new FloatMenu(opts));
@@ -223,7 +225,7 @@ namespace ColonyCouncil
                     if (opts.Count > 1) Find.WindowStack.Add(new FloatMenu(opts));
                     else Messages.Message("CC_Planner_NoVariants".Translate(), MessageTypeDefOf.RejectInput, false);
                 }, first.stuff == null ? (System.Action)null : () => StuffMenu(first.def, first.stuff, map, DefenseTemplateDef.UseOf(localRole), of.Count, x => cfg.PickStuff(localRole, x)),
-                    first.def, first.stuff != null ? MaterialPicker.CoverageColor(MaterialPicker.Coverage(first.def, first.stuff, of.Count, map)) : (Color?)null);
+                    first.def, first.stuff != null ? PlanningUi.CoverColor(MaterialPicker.Coverage(first.def, first.stuff, of.Count, map)) : (Color?)null, first.stuff);
             }
 
             // Clearing
@@ -243,16 +245,10 @@ namespace ColonyCouncil
                     GUI.color = Faint;
                     y += Label(y, w, "CC_Planner_Free".Translate());
                 }
-                foreach (var kv in cost.OrderByDescending(k => k.Value))
-                {
-                    int stored = MaterialCounts.Stored(map, kv.Key);
-                    int lying = MaterialCounts.LyingAround(map, kv.Key);
-                    int have = stored + lying;
-                    GUI.color = MaterialPicker.CoverageColor(have >= Mathf.CeilToInt(kv.Value * MaterialPicker.Margin) ? 2 : have >= kv.Value ? 1 : 0);
-                    y += Label(y, w, lying > 0
-                        ? "CC_Planner_CostLineLying".Translate(kv.Key.LabelCap, kv.Value, stored, lying).Resolve()
-                        : "CC_Planner_CostLine".Translate(kv.Key.LabelCap, kv.Value, stored).Resolve());
-                }
+                // Each material as a chip: its own icon, what the plan takes, what the colony has; a foot in amber when it only
+                // just covers it, in red when it is short (the room planner's). The old line (with what lies around) is its tooltip.
+                GUI.color = Color.white;
+                y += PlanningUi.Chips(0f, y + 1f, w, CostChips(plan, cost, map), w) + 4f;
                 GUI.color = Warn;
                 foreach (var warning in plan.warnings) y += Label(y, w, warning);
                 if (!plan.CanPlace)
@@ -374,12 +370,48 @@ namespace ColonyCouncil
             return h;
         }
 
-        private static float PickRow(float y, float w, string caption, string thingLabel, string stuffLabel, System.Action onThing, System.Action onStuff, ThingDef icon, Color? stuffColor)
+        private List<PlanningUi.Chip> costChips;
+        private object costOf;
+        private float costAt = -999f;
+
+        /// <summary>The cost's chips, made again at most twice a second or when the plan under the mouse changes.</summary>
+        private List<PlanningUi.Chip> CostChips(object plan, Dictionary<ThingDef, int> cost, Map map)
+        {
+            float now = Time.realtimeSinceStartup;
+            if (costChips != null && costOf == plan && now - costAt < 0.5f && now >= costAt) return costChips;
+            costChips = new List<PlanningUi.Chip>();
+            foreach (var kv in cost.OrderByDescending(k => k.Value))
+            {
+                int stored = MaterialCounts.Stored(map, kv.Key);
+                int lying = MaterialCounts.LyingAround(map, kv.Key);
+                int have = stored + lying;
+                int cover = PlanningLooksMath.Cover(have, kv.Value, MaterialPicker.Margin);
+                string line = lying > 0
+                    ? "CC_Planner_CostLineLying".Translate(kv.Key.LabelCap, kv.Value, stored, lying).Resolve()
+                    : "CC_Planner_CostLine".Translate(kv.Key.LabelCap, kv.Value, stored).Resolve();
+                var chip = new PlanningUi.Chip(kv.Key, kv.Value.ToString(), "CC_UiPlan_CostPer".Translate(kv.Key.label.Named("THING"), have.Named("HAVE")).Resolve(),
+                    line + "\n\n" + "CC_UiPlan_CostTip".Translate().Resolve(), null, cover == 0);
+                if (cover == 1) chip.foot = UiKit.Soon;
+                costChips.Add(chip);
+            }
+            costOf = plan;
+            costAt = now;
+            return costChips;
+        }
+
+        /// <summary>
+        /// A part's row: its caption, a button for the building and one for its material (coloured by how well the stores cover
+        /// it); the building's own picture first, in its chosen material, its name as the picture's tooltip.
+        /// </summary>
+        private static float PickRow(float y, float w, string caption, string thingLabel, string stuffLabel, System.Action onThing, System.Action onStuff, ThingDef icon, Color? stuffColor,
+            ThingDef iconStuff = null)
         {
             float x = 0f;
             if (icon != null)
             {
-                Widgets.ThingIcon(new Rect(0f, y + 1f, 24f, 24f), icon);
+                var ir = new Rect(0f, y + 1f, 24f, 24f);
+                if (PlanningUi.DefIcon(ir, icon, iconStuff))
+                    TooltipHandler.TipRegion(ir, iconStuff != null ? GenLabel.ThingLabel(icon, iconStuff).CapitalizeFirst() : icon.LabelCap.ToString());
                 x = 28f;
             }
             Text.Font = GameFont.Tiny;
