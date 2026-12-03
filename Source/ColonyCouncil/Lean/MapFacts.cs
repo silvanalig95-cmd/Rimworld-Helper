@@ -147,7 +147,8 @@ namespace ColonyCouncil
         /// The game's own test of an active threat (every hostile up, awake and not hidden in the fog), less the hostiles
         /// that keep away: one on its own (no raid or group with it), in its right mind (not manhunting or berserk), with no
         /// target, that hasn't attacked or gone for anyone in the last hour, and with none of the colony's own within 15 cells
-        /// of it. The player, 28 November 2026, of a colonist at the most strain for days: three of Odyssey's wasp drones had
+        /// of it that it could get to (<see cref="CanGetTo"/>: one shut in behind doors it can't open keeps away however near
+        /// they pass). The player, 28 November 2026, of a colonist at the most strain for days: three of Odyssey's wasp drones had
         /// wandered 16 cells outside the home area for eleven days without attacking anyone, and the map counted as in danger
         /// all that time (no strain break, no day off, no event played out). A raid, a manhunter, a predator after one of the
         /// colony, anything that attacks or comes near counts at once.
@@ -180,8 +181,27 @@ namespace ColonyCouncil
             if (!MapFactsMath.Quiet(now, p.mindState.lastAttackTargetTick, p.mindState.lastEngageTargetTick, KeepAwayTicks)) return false;
             float range2 = KeepAwayRange * KeepAwayRange;
             foreach (var o in ours)
-                if (o != null && o.Spawned && (o.Position - p.Position).LengthHorizontalSquared <= range2) return false;
+                if (o != null && o.Spawned && (o.Position - p.Position).LengthHorizontalSquared <= range2 && CanGetTo(p, o)) return false;
             return true;
+        }
+
+        /// <summary>
+        /// Whether a quiet hostile could get to one of the colony's own by the way it can go (doors it can't open stay shut).
+        /// The player, 3 December 2026: the same three wasp drones, shut since the start in a room of an ancient building
+        /// beside the base whose doors they can't open, counted as danger whenever a colonist walked past outside the wall,
+        /// and the council's meetings and elections broke up for it ("they are just in this room and never leave it").
+        /// One that could get to them, or through a door held open, still counts.
+        /// </summary>
+        private static bool CanGetTo(Pawn p, Pawn o)
+        {
+            try
+            {
+                return p.Map == o.Map && p.CanReach(o, Verse.AI.PathEndMode.Touch, Danger.Deadly);
+            }
+            catch
+            {
+                return true;
+            }
         }
 
         /// <summary>

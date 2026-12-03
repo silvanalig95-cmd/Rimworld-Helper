@@ -1069,6 +1069,21 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
+- **Done (3 December 2026, 0.399.0, the player's report): hostiles shut in a room are no danger.** The player, with
+  their save Eastern Menistan (day 30): "I think the council meeting and also election, if I'm not mistaken, never happen
+  anymore, or almost never, because they kind of always break up for some reason ... There is actually danger on the
+  map. I have these. Wasps in one of the rooms. They have been here since the beginning, and I mean, they are just in
+  this room and never leave it, so they're not really a danger in that sense, but are, a red dot on the map and
+  generally a danger. I don't know, I feel like this shouldn't necessarily cancel all possible events, etc. But yeah, I
+  should also get rid of them." The save: three of Odyssey's `Drone_Wasp` (the AncientsHostile faction, no lord, no
+  job) at (198,96), (197,85) and (198,98), inside the rooms of an ancient building beside the base (walls x 195 to 208,
+  z 84 to 103, four factionless doors), and McCoy at (185,93), 13.3 cells off outside the west wall; the election
+  "broke up" twice (11 Jugust, 1 Septober). The keep-away rule of 28 November (`MapFacts.KeepsAway`) let a quiet hostile
+  off only while none of the colony was within 15 cells. Now within 15 cells counts only for someone it could get to
+  by its own way (`MapFacts.CanGetTo`: the game's reach with doors it can't open shut; a door held open, a broken wall
+  or an attack counts again; a fault counts as danger). It is the one test behind `MapFacts.DangerOf` and `ThreatOn`
+  (about 450 readers: meetings, elections, days off, events, play-outs). Not tried in the game. Tests:
+  DangerAndPaceTests.
 - **Done (2 December 2026, 0.398.0, the player's request): camps and other people on the map deciding for themselves.**
   The player: "I want you to think of how the camps, and I guess also potentially other NPCs, where it applies, interact
   and act. I feel like with the camps, I just had the mourners now joining, but I feel like it's been that also with

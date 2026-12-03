@@ -36,6 +36,12 @@ public static class DangerAndPaceTests
         C(facts.Contains("p.GetLord() != null || p.InMentalState") && facts.Contains("p.mindState.enemyTarget != null") && facts.Contains("t.Faction == Faction.OfPlayer")
           && facts.Contains("KeepAwayRange = 15f") && facts.Contains("KeepAwayTicks = GenDate.TicksPerHour"),
             "a raid or group, a manhunter or berserk, one with a target or after one of the colony, or within 15 cells of the colony's own still counts");
+        // The player, 3 December 2026: the wasp drones shut in a room of an ancient building beside the base broke up every
+        // meeting and election whenever a colonist walked past outside its wall.
+        C(facts.Contains("<= range2 && CanGetTo(p, o)) return false;") && facts.Contains("p.CanReach(o, Verse.AI.PathEndMode.Touch, Danger.Deadly)"),
+            "within 15 cells counts only for someone it could get to by its own way (doors it can't open stay shut); one shut in keeps away");
+        C(facts.Contains("catch\n            {\n                return true;\n            }") || facts.Contains("catch\r\n            {\r\n                return true;\r\n            }"),
+            "a fault in the reach test counts the hostile as able to get there (danger, as before)");
         // Since the storyteller review (2 December 2026): high by a far-off group's strength alone is none too (ReviewStorytellerPaceTests).
         C(facts.Contains("(StoryDanger)MapFactsMath.Danger((int)r, threat)"), "the game's danger rating: none when the only hostiles keep away, low or high");
         var direct = Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories).Where(f => !f.EndsWith("MapFacts.cs") && !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar))

@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Hostiles shut in a room are no danger
+
+*3 December 2026, version 0.399.0*
+
+- A quiet hostile shut in a room whose doors it can't open, such as wasp drones in an ancient building, no longer counts as danger when colonists walk past outside. The council's meetings and elections, days off and events no longer break up or wait for it.
+- It counts again as soon as it could get out to someone, through an open door or a broken wall, or once it attacks.
+
 ## Each camper keeps a day of their own
 
 *2 December 2026, version 0.398.0*
