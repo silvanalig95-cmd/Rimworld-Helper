@@ -28,6 +28,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Ring</sleep>
+    <means>poor</means>
     <works><li>Hunt</li><li>Chop</li></works>
     <asks>
       <li>

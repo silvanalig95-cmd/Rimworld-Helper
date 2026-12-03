@@ -542,6 +542,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>wellOff</means>
     <works><li>Mine</li><li>Chop</li></works>
     <titles>
       <li>The surveyors come</li>

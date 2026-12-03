@@ -288,4 +288,12 @@
   <CC_CampGrow_What_latrine>a latrine</CC_CampGrow_What_latrine>
   <CC_CampGrow_What_basket>a basket for their food</CC_CampGrow_What_basket>
   <CC_CampGrow_What_store>another shelf for their goods</CC_CampGrow_What_store>
+  <CC_CampGrow_What_forge>a forge</CC_CampGrow_What_forge>
+  <CC_CampGrow_What_brewery>a brewery</CC_CampGrow_What_brewery>
+  <CC_CampGrow_What_butchery>a butcher's table</CC_CampGrow_What_butchery>
+  <CC_CampGrow_What_ailments>a shelf for their remedies</CC_CampGrow_What_ailments>
+  <CC_CampGrow_What_hearth>a hearth to cook at</CC_CampGrow_What_hearth>
+  <CC_CampGrow_What_crafting>a crafting bench</CC_CampGrow_What_crafting>
+  <CC_CampGrow_What_windbreak>a windbreak behind their fire</CC_CampGrow_What_windbreak>
+  <CC_CampGrow_What_palisade>a palisade along the far side of their camp</CC_CampGrow_What_palisade>
 </LanguageData>

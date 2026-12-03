@@ -233,6 +233,7 @@
       <li><role>light</role><defs><li>TorchLamp</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>poor</means>
     <works><li>Fish</li><li>Gather</li></works>
     <campGoods>
       <li><defs><li>Cloth</li></defs><count>20~35</count><at>wall</at></li>

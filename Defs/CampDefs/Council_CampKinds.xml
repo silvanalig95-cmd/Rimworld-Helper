@@ -222,6 +222,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Hut</sleep>
+    <means>poor</means>
     <works><li>Gather</li><li>Chop</li><li>Fish</li></works>
     <!-- Their washing, laid out to dry by the windbreak (tribal folk's tribalwear): theirs, packed when they go. -->
     <campGoods>
@@ -405,6 +406,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>ordinary</means>
     <works><li>Mine</li><li>Chop</li></works>
     <situationKinds>
       <li>rush</li>

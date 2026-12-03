@@ -123,13 +123,17 @@ namespace ColonyCouncil
         /// What becomes of a building of theirs: <paramref name="portable"/> (furniture that can be uninstalled) goes with
         /// them when they leave in their own time and have hands to carry it, else it's left; a construction (a wall, a door,
         /// a fire pit, a spot) stands, nobody's, unless the kind takes its own down or hands it to its employer (only when the
-        /// contract was <paramref name="kept"/>: a squad the colony didn't pay leaves its post to nobody).
+        /// contract was <paramref name="kept"/>: a squad the colony didn't pay leaves its post to nobody). What a camp adds to
+        /// its site (<paramref name="siteKeeps"/>, CampSiteGrowMath.SiteKeeps: racks, benches, workshops, a store, a pen) stays
+        /// standing for the camps that come after, even what could be carried, unless the kind leaves no trace.
         /// </summary>
-        public static PackFate Fate(CampLeaves leaves, bool portable, bool orderly, bool hands, bool kept = true, bool store = false)
+        public static PackFate Fate(CampLeaves leaves, bool portable, bool orderly, bool hands, bool kept = true, bool store = false, bool siteKeeps = false)
         {
             // Their store tent is theirs to take home whatever the kind does with the rest (21 November 2026): uninstalled where
             // it can be, else taken down and its materials carried; left only when they go in a hurry or have no hands for it.
             if (store) return orderly && hands ? portable ? PackFate.Pack : PackFate.TakeDown : PackFate.Leave;
+            // The site keeps what camps add to it (3 December 2026): a site that grows as camps come back to it.
+            if (siteKeeps && leaves == CampLeaves.Standing) return PackFate.Leave;
             if (portable) return orderly && hands ? PackFate.Pack : PackFate.Leave;
             if (!orderly) return PackFate.Leave;
             switch (leaves)

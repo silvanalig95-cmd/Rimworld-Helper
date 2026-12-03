@@ -474,6 +474,10 @@ MODEL = {
                                                       "(about fifty a site, six sites)"),
     "Camps/CampGround.cs:held": ("fixed", const("Camps/CampGroundMath.cs", "MostSites", 6) * const("Camps/CampGroundMath.cs", "MostHolders", 6), 160,
                                  "who held each old site, the newest CampGroundMath.MostHolders of each of six sites"),
+    "Camps/CampGround.cs:added": ("fixed", const("Camps/CampGroundMath.cs", "MostSites", 6) * const("Camps/CampGroundMath.cs", "MostHolders", 6)
+                                  * const("Camps/CampGround.cs", "MostAdded", 8), V,
+                                  "what each holder of an old site put up that still stood when they went (a role's word each), "
+                                  "CampGrounds.MostAdded at most per holder, six holders of six sites"),
     "Happenings/Happenings.cs:regulars": ("fixed", 5, R, "visitors the colony keeps up with, five at most (RegularMath.KeepMax), forgotten after half a year away"),
     "Animals/HerdStory.cs:lineIds": ("fixed", 60, V, "animals of the herd leader's line (ids), the newest 60 (HerdStory.LineMax)"),
     "Animals/HerdStory.cs:lineGens": ("fixed", 60, V, "their generations, beside the ids"),

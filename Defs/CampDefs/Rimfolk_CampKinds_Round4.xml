@@ -127,6 +127,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <trade>crafter</trade>
     <works><li>Chop</li><li>Gather</li></works>
     <animals>
       <li><pack>true</pack><kinds><li>Donkey</li><li>Horse</li><li>Muffalo</li></kinds><count>1~1</count><at>picket</at></li>
@@ -396,6 +397,7 @@
       <li><role>butcher</role></li>
     </structures>
     <sleep>Tents</sleep>
+    <trade>hunter</trade>
     <works><li>Gather</li></works>
     <animals>
       <li><kinds><li>LabradorRetriever</li><li MayRequire="vanillaexpanded.vanillaanimalsexpanded">AEXP_Beagle</li><li>Husky</li></kinds><count>1~1</count><follow>true</follow><named>true</named></li>
@@ -659,6 +661,7 @@
       <li><role>stall</role></li>
     </structures>
     <sleep>Tents</sleep>
+    <trade>cook</trade>
     <works><li>Gather</li><li>Chop</li></works>
     <animals>
       <li><kinds><li>Goat</li></kinds><count>3~4</count><at>pasture</at></li>
@@ -798,6 +801,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <trade>crafter</trade>
     <works><li>Chop</li><li>Gather</li></works>
     <animals>
       <li><pack>true</pack><kinds><li>Donkey</li><li>Horse</li><li>Muffalo</li></kinds><count>1~1</count><at>picket</at></li>

@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 879; modelled: 879; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,309 KB** after a year, **4,146 KB** after two, **4,651 KB** after five.
+Saved collections found: 880; modelled: 880; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,316 KB** after a year, **4,153 KB** after two, **4,658 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -119,6 +119,7 @@ Rimfolk's part of the save, roughly: **3,309 KB** after a year, **4,146 KB** aft
 | `Gods/GodBook.cs:vows` | colonists' vows to a god, the open ones and the newest done, GodBook.MaxVows | cap | 6 | 12 | 30 | 7.6 |
 | `Journal.cs:griefSeen` | cleared at 500 | cap | 30 | 60 | 150 | 7.3 |
 | `Building/Suggest/Suggestions.cs:declinedTitles` | with the above: the words they had | fixed | 80 | 80 | 80 | 7.0 |
+| `Camps/CampGround.cs:added` | what each holder of an old site put up that still stood when they went (a role's word each), CampGrounds.MostAdded at most per holder, six holders of six sites | fixed | 288 | 288 | 288 | 7.0 |
 | `Epithets/Epithets.cs:holders` | one per title | defs | 80 | 80 | 80 | 7.0 |
 | `Gods/Worship/WorshipBook.cs:marks` | a person's crises (a month), turnings and pilgrimages, WorshipBook.MaxMarks | cap | 12 | 24 | 60 | 7.0 |
 | `Building/ColonyUse.cs:amounts` | with the above: how much | window | 280 | 280 | 280 | 6.8 |

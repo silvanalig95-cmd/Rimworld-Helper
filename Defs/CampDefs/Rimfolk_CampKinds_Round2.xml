@@ -698,6 +698,7 @@
       <li><role>butcher</role></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>wellOff</means>
     <works><li>Hunt</li><li>Chop</li></works>
     <animals>
       <li><kinds><li MayRequire="vanillaexpanded.vanillaanimalsexpanded">AEXP_GermanShepherd</li><li>Husky</li><li>LabradorRetriever</li></kinds><count>1~2</count><follow>true</follow><named>true</named></li>

@@ -91,7 +91,9 @@ namespace ColonyCouncil
             // Who is there, as faces (looked at once a second, not every frame).
             var here = UiCache.Get(c, 78, () => c.Here);
             float facesH = here.Count > 0 ? DialogsUi.Faces(0f, 0f, textW, here, CampFace, UiKit.StrangerColor, false) + 6f : 0f;
-            float h = 8f + 26f + facesH + textH + 6f + UiKit.MeterHeight + 8f + 30f + 8f;
+            // The old site they moved into: how far it has grown and what of it stands (CampSitesUI.cs).
+            float siteH = CampSitesPanel.CampSiteHeight(c, textW);
+            float h = 8f + 26f + facesH + textH + 6f + siteH + UiKit.MeterHeight + 8f + 30f + 8f;
             var r = new Rect(0f, y, w, h);
             UiKit.Card(r, UiKit.WithAlpha(TensionColor(c.tension), 0.7f), false, false);
             float cy = r.y + 8f;
@@ -111,6 +113,11 @@ namespace ColonyCouncil
             }
             Widgets.Label(new Rect(r.x + 10f, cy, textW, textH), text);
             cy += textH + 6f;
+            if (siteH > 0f)
+            {
+                CampSitesPanel.CampSite(c, r.x + 10f, cy, textW);
+                cy += siteH;
+            }
             UiKit.Meter(new Rect(r.x + 10f, cy, Mathf.Min(textW, 360f), UiKit.MeterHeight), c.tension / 100f, TensionColor(c.tension),
                 "CC_Camp_TensionLabel".Translate(), c.TensionWord, null, "CC_Camp_TensionTip".Translate());
             cy += UiKit.MeterHeight + 8f;
@@ -126,7 +133,8 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Below the camps (or none on the land): one faint line on why no other has come or that one could any day, how many
-        /// camps the land takes at the setting's level, the diary, and the old camps' sites with who held them.
+        /// camps the land takes at the setting's level, the diary, and the old camps' sites, each a card with its stage, what
+        /// stands there and who held it (CampSitesPanel.Sites).
         /// </summary>
         private static float NoCamp(float y, float w, int here)
         {
@@ -136,7 +144,7 @@ namespace ColonyCouncil
             if (map == null) return y;
             var home = tracker.HomeOf(map);
             string why = UiCache.Get(home, 73, () => tracker.WhyNotForPlayer(map));
-            if (why.NullOrEmpty()) return y;
+            if (why.NullOrEmpty()) return CampSitesPanel.Sites(y, w, map);
             string text = (here == 0 ? "CC_Camp_NoneLine".Translate().Resolve() + " " : "") + why;
             string room = UiCache.Get(home, 76, () => CampCrowds.RoomLine(map));
             if (!room.NullOrEmpty() && (here > 0 || CampCrowds.CapAt(map) > 1)) text += " " + room;
@@ -144,19 +152,11 @@ namespace ColonyCouncil
             if (!known.NullOrEmpty()) text += " " + known;
             string diary = UiCache.Get(home, 75, () => home.DiaryLine());
             if (!diary.NullOrEmpty()) text += " " + diary;
-            string sites = UiCache.Get(home, 77, () => SitesLine(map));
-            if (!sites.NullOrEmpty()) text += "\n" + sites;
             UiKit.Icon(new Rect(2f, y + 2f, 16f, 16f), Icons.Visitor, UiKit.Dim);
             float h = UiKit.Paragraph(24f, y, w - 24f, text, UiKit.Faint, GameFont.Tiny);
             TooltipHandler.TipRegion(new Rect(0f, y, w, h), "CC_Camp_NoneTip".Translate() + "\n\n" + "CC_CampCrowd_PanelTip".Translate());
-            return y + h + 10f;
-        }
-
-        /// <summary>The old camps' sites on the land, each with who held it and how they left it (CampGround.cs).</summary>
-        private static string SitesLine(Map map)
-        {
-            var lines = CampGrounds.On(map).OrderBy(g => g.leftTick).Select(CampGrounds.HistoryLine).Where(l => !l.NullOrEmpty()).ToList();
-            return lines.Count == 0 ? null : "CC_CampGround_PanelLine".Translate(string.Join("; ", lines)).Resolve();
+            // The old camps' sites on the land, each a card: how far it has grown, what stands, who held it (CampSitesUI.cs).
+            return CampSitesPanel.Sites(y + h + 10f, w, map);
         }
 
         /// <summary>The size of a face of the camp's people, on its card and in the talk.</summary>

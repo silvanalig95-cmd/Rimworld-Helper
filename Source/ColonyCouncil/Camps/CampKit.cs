@@ -95,6 +95,8 @@ namespace ColonyCouncil
         {
             if (role == "fireseat") return Piece(kind, "seat", f);
             if (role == "store") return Piece(kind, "stash", f);
+            // A windbreak a site grows (CampSiteGrowMath.StageWants) is the kit's wall.
+            if (role == "windbreak") return Piece(kind, "wall", f);
             var kit = For(AgeOf(f));
             if (kit == null) return null;
             var parts = new List<CampStructure>();

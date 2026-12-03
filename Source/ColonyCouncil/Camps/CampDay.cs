@@ -253,9 +253,16 @@ namespace ColonyCouncil
         /// Their work tables standing: the bench of their trade they put up over the stay (a stonecutter's table, a tailor's
         /// bench: CampGrow.cs) first, then the kit's crafting spot, or their own spot where it is a work table (the smith's forge).
         /// </summary>
-        private List<Building> CraftSpots() =>
-            plans.Where(x => !x.dropped && x.def != null && x.def.IsWorkTable && (x.role == "stonework" || x.role == "tailoring" || x.role == "craft" || x.role == "spot"))
-                .OrderBy(x => x.role == "stonework" || x.role == "tailoring" ? 0 : 1).Select(x => x.Built(map, faction)).Where(b => b != null).Distinct().ToList();
+        /// <summary>Their work tables: their trade's workshop first (the forge, the brewery, the crafting bench: CampSiteGrowMath.Workshops), then any bench they put up, then their work spots.</summary>
+        private List<Building> CraftSpots()
+        {
+            var shops = CampSiteGrowMath.Workshops(kind?.Trade);
+            return plans.Where(x => !x.dropped && x.def != null && x.def.IsWorkTable && (CampSiteGrowMath.WorkshopRoles.Contains(x.role) || x.role == "craft" || x.role == "spot"))
+                .OrderBy(x => shops.Contains(x.role) ? 0 : CampSiteGrowMath.WorkshopRoles.Contains(x.role) ? 1 : 2).Select(x => x.Built(map, faction)).Where(b => b != null).Distinct().ToList();
+        }
+
+        /// <summary>A workshop of theirs (CampSiteGrowMath.WorkshopRoles): what is made there is for trade.</summary>
+        private bool IsWorkshop(Building b) => b != null && plans.Any(x => x.def == b.def && x.cell == b.Position && CampSiteGrowMath.WorkshopRoles.Contains(x.role));
 
         /// <summary>
         /// Something simple to make at one of their work tables from what's in their stash: a recipe the table knows, needing no
@@ -322,10 +329,15 @@ namespace ColonyCouncil
             return null;
         }
 
-        /// <summary>The work at their table done: what it was made of used up, what was made in their stash, of the maker's skill.</summary>
+        /// <summary>
+        /// The work at their table done: what it was made of used up, what was made in their stash, of the maker's skill;
+        /// what is made at a workshop of theirs goes to their trader's stock to sell, when they have a trader here.
+        /// </summary>
         public void Crafted(Pawn p, Building spot = null)
         {
-            var plan = CraftPlan(spot ?? CraftSpots().FirstOrDefault());
+            spot ??= CraftSpots().FirstOrDefault();
+            bool forTrade = IsWorkshop(spot) && trader != null && trader.inventory != null && Here.Contains(trader);
+            var plan = CraftPlan(spot);
             if (plan == null) return;
             var (recipe, use, stuff, products) = plan.Value;
             foreach (var (t, n) in use)
@@ -339,6 +351,7 @@ namespace ColonyCouncil
                 var made = ThingMaker.MakeThing(product.thingDef, product.thingDef.MadeFromStuff ? stuff ?? GenStuff.DefaultStuffFor(product.thingDef) : null);
                 made.stackCount = Mathf.Max(1, Mathf.Min(product.count, product.thingDef.stackLimit));
                 made.TryGetComp<CompQuality>()?.SetQuality(QualityUtility.GenerateQualityCreatedByPawn(p, SkillDefOf.Crafting), ArtGenerationContext.Outsider);
+                if (forTrade && trader.inventory.innerContainer.TryAdd(made)) continue;
                 if (GenPlace.TryPlaceThing(made, stash, map, ThingPlaceMode.Near, out var put, null, AtStash) && put != null) Own(put);
             }
             dayCrafts++;

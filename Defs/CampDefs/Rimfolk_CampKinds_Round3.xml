@@ -285,6 +285,7 @@
       <li><role>stall</role></li>
     </structures>
     <sleep>Tents</sleep>
+    <trade>tailor</trade>
     <works><li>Gather</li><li>Chop</li></works>
     <animals>
       <li><pack>true</pack><kinds><li>Donkey</li><li>Horse</li><li>Muffalo</li></kinds><count>1~1</count><at>picket</at></li>
@@ -537,6 +538,7 @@
       <li><role>fire</role><defs><li>Campfire</li></defs></li>
     </structures>
     <sleep>Tents</sleep>
+    <means>poor</means>
     <tidy>Careless</tidy>
     <works><li>Gather</li><li>Chop</li></works>
     <animals>

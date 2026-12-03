@@ -61,8 +61,18 @@ namespace ColonyCouncil
                 stash = plans.Any(p => p.role == "stash" && !p.dropped && p.def != null),
                 dines = kind?.dines ?? true,
                 empire = faction?.def != null && faction.def == FactionDefOf.Empire,
-                has = r => CampKit.GrowPiece(kind, r, faction)?.Def != null
+                has = r => CampKit.GrowPiece(kind, r, faction)?.Def != null,
+                // Their means and trade, and the old site they moved into: they add its next step (CampSiteGrowMath).
+                means = kind?.Means ?? CampMeans.Ordinary,
+                trade = kind?.Trade,
+                sheltered = plans.Any(p => !p.dropped && p.def != null && (p.role == "hut" || p.role == "door" || p.role == "wall" || p.role == "windbreak"))
             };
+            var ground = groundId >= 0 ? CampGrounds.ById(groundId) : null;
+            if (ground != null)
+            {
+                f.atSite = true;
+                f.stage = ground.stage;
+            }
             if (!planning)
             {
                 var (loose, food) = LooseWithoutRoom();
@@ -110,7 +120,7 @@ namespace ColonyCouncil
             if (untilTick != int.MaxValue && !holding && untilTick - Now < CampBuildMath.GrowStopDays * GenDate.TicksPerDay) return;
             if (tension >= 60f || MapFacts.ThreatOn(map) || Hands == 0) return;
             var facts = GrowFactsNow();
-            var done = new HashSet<string>(plans.Where(p => !p.dropped && CampBuildMath.GrowRoles.Contains(p.role)).Select(p => p.role));
+            var done = new HashSet<string>(plans.Where(p => !p.dropped && CampBuildMath.IsGrowth(p.role)).Select(p => p.role));
             done.UnionWith(growTried);
             string role = CampBuildMath.GrowNext(facts, done, grown);
             if (role == null)
@@ -421,6 +431,27 @@ namespace ColonyCouncil
             return CampBuildMath.PenInside(fences.Select(p => (p.cell.x, p.cell.z))).Select(c => new IntVec3(c.x, 0, c.z)).Where(c => c.InBounds(map) && c.Standable(map)).ToList();
         }
 
+        /// <summary>Their piece of this role standing (an addition, a workshop), or null.</summary>
+        public Building Standing(string role)
+        {
+            if (map == null || role == null) return null;
+            foreach (var p in plans)
+                if (p.role == role && !p.dropped && p.def != null && p.Built(map, faction) is Building b) return b;
+            return null;
+        }
+
+        /// <summary>Their trade's workshop where it stands (CampSiteGrowMath.Workshops): where their kind's task is done, the forge for a smith, the shelf of remedies for a healer.</summary>
+        public Building TradeWorkshop()
+        {
+            foreach (var role in CampSiteGrowMath.Workshops(kind?.Trade))
+            {
+                if (!CampSiteGrowMath.WorkshopRoles.Contains(role)) continue;
+                var b = Standing(role);
+                if (b != null) return b;
+            }
+            return null;
+        }
+
         /// <summary>One of their seats round the fire, free for this one of them to sit on (none: <see cref="IntVec3.Invalid"/>).</summary>
         public IntVec3 FireSeat(Pawn p)
         {
@@ -450,10 +481,10 @@ namespace ColonyCouncil
             try
             {
                 var facts = GrowFactsNow(true);
-                int ceiling = CampBuildMath.GrowCeiling(facts.people, facts.days);
+                int ceiling = CampBuildMath.GrowCeilingFor(facts);
                 foreach (var role in CampBuildMath.GrowWants(facts).Take(ceiling))
                 {
-                    if (role == "woodpile" || role == "store" || role == "basket") continue;
+                    if (role == "woodpile" || role == "store" || role == "basket" || role == "palisade" || role == "windbreak") continue;
                     var piece = CampKit.GrowPiece(kind, role, faction);
                     var def = piece?.Def;
                     if (def == null) continue;
