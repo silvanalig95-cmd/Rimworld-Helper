@@ -35,8 +35,18 @@ namespace ColonyCouncil
         public float rate;
         public bool share;
 
+        /// <summary>
+        /// The world and goods (Services/WorldHire.cs): how many of the goods ordered they can bring, the town that sends them
+        /// (its world object's id), and the days until the work is done (scouts back, the goods or the piece at the gate).
+        /// </summary>
+        public int supply, town = -1;
+        public float days;
+
         public void ExposeData()
         {
+            Scribe_Values.Look(ref supply, "supply");
+            Scribe_Values.Look(ref town, "town", -1);
+            Scribe_Values.Look(ref days, "days");
             Scribe_Values.Look(ref skill, "skill");
             Scribe_Values.Look(ref fee, "fee");
             Scribe_Values.Look(ref rate, "rate");
@@ -95,6 +105,12 @@ namespace ColonyCouncil
 
         /// <summary>Work and skills: what is asked (the blueprints, the load and the town, the skill and the students, the animals); null for the defence kinds.</summary>
         public WorkOrder work;
+
+        /// <summary>
+        /// A hired messenger is carrying the word further this moment (Messengers.Further): only the peoples its own word did
+        /// not reach may answer (Bounties.Reached). Never saved: it is set and cleared in one call.
+        /// </summary>
+        public bool furtherNow;
 
         public bool Live => stage == RequestStage.Sending || stage == RequestStage.Open;
 
@@ -363,12 +379,39 @@ namespace ColonyCouncil
         public bool collected;
         public int away = -1, back = -1, sale, lost;
 
+        // ---- The world and goods (Services/Scouts.cs, Guides.cs, Messengers.cs, Orders.cs, Commissions.cs)
+        /// <summary>Scouts: what they look for, and for a market the kind of goods (a ThingCategoryDef's defName).</summary>
+        public ScoutSeek seek;
+        public string seekGoods;
+        /// <summary>What scouts found: the world object's id and tile (-1 nothing), its name and a line about it, and whether it was put on the map for the finding.</summary>
+        public int foundId = -1, foundTile = -1;
+        public string foundName, foundNote;
+        public bool foundMade;
+        /// <summary>A guide: ambushes and demands led around, and those seen coming.</summary>
+        public int avoided, warned;
+        /// <summary>
+        /// A messenger: what they carry; the letters (the outbox's ids), the request whose word they carry further (its id),
+        /// the enemy they warn of (the people warned in <see cref="townPeople"/>); held up on the road, or lost on it.
+        /// </summary>
+        public MessageErrand message;
+        public List<int> letters = new List<int>();
+        public int requestOf = -1;
+        public Faction enemy;
+        public bool delayed, lostOnRoad;
+        /// <summary>An order or a commission: half paid up front (an order a twentieth cheaper for it); the goods rare in the region.</summary>
+        public bool halfAhead, rare;
+        /// <summary>A commission: the kind of piece, the piece and its material (defNames), the quality hoped for and the quality it came out (QualityCategory as a number, -1 not yet).</summary>
+        public PieceKind piece;
+        public string thing, stuff;
+        public int quality = 2, qualityGot = -1;
+
         public WorkOrder Copy()
         {
             var w = (WorkOrder)MemberwiseClone();
             w.students = students?.ToList() ?? new List<Pawn>();
             w.learnt = students?.Select(_ => 0f).ToList() ?? new List<float>();
             w.tries = new List<int>();
+            w.letters = letters?.ToList() ?? new List<int>();
             return w;
         }
 
@@ -435,9 +478,32 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref back, "back", -1);
             Scribe_Values.Look(ref sale, "sale");
             Scribe_Values.Look(ref lost, "lost");
+            Scribe_Values.Look(ref seek, "seek");
+            Scribe_Values.Look(ref seekGoods, "seekGoods");
+            Scribe_Values.Look(ref foundId, "foundId", -1);
+            Scribe_Values.Look(ref foundTile, "foundTile", -1);
+            Scribe_Values.Look(ref foundName, "foundName");
+            Scribe_Values.Look(ref foundNote, "foundNote");
+            Scribe_Values.Look(ref foundMade, "foundMade");
+            Scribe_Values.Look(ref avoided, "avoided");
+            Scribe_Values.Look(ref warned, "warned");
+            Scribe_Values.Look(ref message, "message");
+            Scribe_Collections.Look(ref letters, "letters", LookMode.Value);
+            Scribe_Values.Look(ref requestOf, "requestOf", -1);
+            Scribe_References.Look(ref enemy, "enemy");
+            Scribe_Values.Look(ref delayed, "delayed");
+            Scribe_Values.Look(ref lostOnRoad, "lostOnRoad");
+            Scribe_Values.Look(ref halfAhead, "halfAhead");
+            Scribe_Values.Look(ref rare, "rare");
+            Scribe_Values.Look(ref piece, "piece");
+            Scribe_Values.Look(ref thing, "thing");
+            Scribe_Values.Look(ref stuff, "stuff");
+            Scribe_Values.Look(ref quality, "quality", 2);
+            Scribe_Values.Look(ref qualityGot, "qualityGot", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 tries ??= new List<int>();
+                letters ??= new List<int>();
                 DropGone();
             }
         }

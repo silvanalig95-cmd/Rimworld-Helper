@@ -136,7 +136,7 @@ namespace ColonyCouncil
         /// <summary>The word is out: each people it reaches decides now whether it answers and what it asks; their answers come some hours later.</summary>
         public static void Offers(ServiceRequest r)
         {
-            var takers = Takers(r.home, r.kind, r.generous, r.work).Where(t => (r.to == null || t.people == r.to) && Bounties.Reached(t, r.way)).ToList();
+            var takers = Takers(r.home, r.kind, r.generous, r.work).Where(t => (r.to == null || t.people == r.to) && Bounties.Reached(t, r)).ToList();
             foreach (var t in takers)
             {
                 if (r.offers.Count >= ServiceMath.MaxOffers) break;

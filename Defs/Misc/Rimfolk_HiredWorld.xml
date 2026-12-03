@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Hired help with the world and goods (Source/ColonyCouncil/Services/Scouts.cs; docs/hired-work.md, "The world and
+       goods"): the places hired scouts find and mark on the world map when the world has none of its own of that kind.
+       Each is a site with no people of its own that lasts a while; its map is made with what the scouts saw there. -->
+
+  <SitePartDef>
+    <defName>Rimfolk_ScoutedRuins</defName>
+    <label>ruins the scouts found</label>
+    <description>Old walls that hired scouts found and judged worth searching. What was left there has not been taken yet.</description>
+    <workerClass>ColonyCouncil.SitePartWorker_Scouted</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>Rimfolk_ScoutedRuinsWalls</defName>
+    <linkWithSite>Rimfolk_ScoutedRuins</linkWithSite>
+    <order>250</order>
+    <genStep Class="GenStep_ScatterRuinsSimple">
+      <allowInWaterBiome>false</allowInWaterBiome>
+      <countPer10kCellsRange>3~6</countPer10kCellsRange>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>Rimfolk_ScoutedRuins</defName>
+    <linkWithSite>Rimfolk_ScoutedRuins</linkWithSite>
+    <order>1600</order>
+    <genStep Class="ColonyCouncil.GenStep_Scouted" />
+  </GenStepDef>
+
+  <SitePartDef>
+    <defName>Rimfolk_ScoutedHerd</defName>
+    <label>a herd's grounds</label>
+    <description>Where hired scouts saw a herd grazing and watering. The animals keep to these grounds for a while.</description>
+    <workerClass>ColonyCouncil.SitePartWorker_Scouted</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Manhunters</expandingIconTexture>
+    <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>Rimfolk_ScoutedHerd</defName>
+    <linkWithSite>Rimfolk_ScoutedHerd</linkWithSite>
+    <order>1600</order>
+    <genStep Class="ColonyCouncil.GenStep_Scouted" />
+  </GenStepDef>
+
+</Defs>

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Hired help with the world and goods on the colony's request board (Source/ColonyCouncil/Services/WorldHire.cs,
+       Scouts.cs, Guides.cs, Messengers.cs, Orders.cs, Commissions.cs, WorldWindow.cs, WorldBoard.cs; docs/hired-work.md,
+       "The world and goods"): scouts, a guide for a journey, a messenger, an order for goods and a commissioned piece.
+       Work and skills are in Rimfolk_HiredWork.xml, guards and escorts in Rimfolk_Hired.xml, the bounty in
+       Rimfolk_Services.xml. -->
+
+  <!-- The board -->
+  <CC_Far_Board_Title>The world and goods</CC_Far_Board_Title>
+  <CC_Far_Ask_Scouts>Scouts</CC_Far_Ask_Scouts>
+  <CC_Far_Ask_Scouts_Line>Scouts look for a place of the kind you ask for (ruins, an enemy camp, a herd, a market, a site) and mark it on the world map if they find it.</CC_Far_Ask_Scouts_Line>
+  <CC_Far_Ask_Scouts_Act>Send scouts</CC_Far_Ask_Scouts_Act>
+  <CC_Far_Ask_Guide>A guide for a journey</CC_Far_Ask_Guide>
+  <CC_Far_Ask_Guide_Line>A guide goes with your next caravan. It travels faster, finds more food on the way, and is led around ambushes or warned of them.</CC_Far_Ask_Guide_Line>
+  <CC_Far_Ask_Guide_Act>Hire a guide</CC_Far_Ask_Guide_Act>
+  <CC_Far_Ask_Messenger>A messenger</CC_Far_Ask_Messenger>
+  <CC_Far_Ask_Messenger_Line>A messenger carries your letters, a request's word or a warning to a friendly people, further and faster than the post.</CC_Far_Ask_Messenger_Line>
+  <CC_Far_Ask_Messenger_Act>Send a messenger</CC_Far_Ask_Messenger_Act>
+  <CC_Far_Ask_Order>An order for goods</CC_Far_Ask_Order>
+  <CC_Far_Ask_Order_Line>Order goods that the region's towns have in stock. Their courier brings them to the gate. Goods that are rare in the region cost more.</CC_Far_Ask_Order_Line>
+  <CC_Far_Ask_Order_Act>Place an order</CC_Far_Ask_Order_Act>
+  <CC_Far_Ask_Commission>A commissioned piece</CC_Far_Ask_Commission>
+  <CC_Far_Ask_Commission_Line>A craftsman of another people makes a weapon, apparel, art or furniture to order, of the material and quality you hope for.</CC_Far_Ask_Commission_Line>
+  <CC_Far_Ask_Commission_Act>Commission a piece</CC_Far_Ask_Commission_Act>
+
+  <!-- Who they send, by their people's age -->
+  <CC_Far_Who_Scouts_tribal>{COUNT} trackers</CC_Far_Who_Scouts_tribal>
+  <CC_Far_Who_Scouts_medieval>{COUNT} outriders</CC_Far_Who_Scouts_medieval>
+  <CC_Far_Who_Scouts_industrial>{COUNT} scouts</CC_Far_Who_Scouts_industrial>
+  <CC_Far_Who_Scouts_spacer>{COUNT} survey scouts with a drone</CC_Far_Who_Scouts_spacer>
+  <CC_Far_Who_Guide_tribal>a pathfinder</CC_Far_Who_Guide_tribal>
+  <CC_Far_Who_Guide_medieval>a guide</CC_Far_Who_Guide_medieval>
+  <CC_Far_Who_Guide_industrial>a road guide</CC_Far_Who_Guide_industrial>
+  <CC_Far_Who_Guide_spacer>a navigator</CC_Far_Who_Guide_spacer>
+  <CC_Far_Who_Messenger_tribal>a runner</CC_Far_Who_Messenger_tribal>
+  <CC_Far_Who_Messenger_medieval>a herald</CC_Far_Who_Messenger_medieval>
+  <CC_Far_Who_Messenger_industrial>a courier</CC_Far_Who_Messenger_industrial>
+  <CC_Far_Who_Messenger_spacer>a courier with a drone</CC_Far_Who_Messenger_spacer>
+  <CC_Far_Who_Order_tribal>their porters</CC_Far_Who_Order_tribal>
+  <CC_Far_Who_Order_medieval>guild carters</CC_Far_Who_Order_medieval>
+  <CC_Far_Who_Order_industrial>a factory's freight crew</CC_Far_Who_Order_industrial>
+  <CC_Far_Who_Order_spacer>a cargo drone</CC_Far_Who_Order_spacer>
+  <CC_Far_Who_Commission_tribal>a carver</CC_Far_Who_Commission_tribal>
+  <CC_Far_Who_Commission_medieval>a guild smith</CC_Far_Who_Commission_medieval>
+  <CC_Far_Who_Commission_industrial>a workshop</CC_Far_Who_Commission_industrial>
+  <CC_Far_Who_Commission_spacer>a fabricator</CC_Far_Who_Commission_spacer>
+  <CC_Far_Kind_Scouts>scouts</CC_Far_Kind_Scouts>
+  <CC_Far_Kind_Guide>a guide</CC_Far_Kind_Guide>
+  <CC_Far_Kind_Messenger>a messenger</CC_Far_Kind_Messenger>
+  <CC_Far_Kind_Order>an order for goods</CC_Far_Kind_Order>
+  <CC_Far_Kind_Commission>a commissioned piece</CC_Far_Kind_Commission>
+
+  <!-- What a payment is for -->
+  <CC_Far_Per_DaysOut>for the days out</CC_Far_Per_DaysOut>
+  <CC_Far_Per_ScoutDay>a scout a day out</CC_Far_Per_ScoutDay>
+  <CC_Far_Per_Trip>for the trip</CC_Far_Per_Trip>
+  <CC_Far_Per_HalfAhead>half up front, half on delivery</CC_Far_Per_HalfAhead>
+  <CC_Far_Per_Delivery>on delivery</CC_Far_Per_Delivery>
+  <CC_Far_Per_RoadFee>for the road, the goods at the town's price</CC_Far_Per_RoadFee>
+  <CC_Far_Per_Piece>for a plain weapon</CC_Far_Per_Piece>
+  <CC_Far_Price_Scouts>{PRICE} for the days out, and {FEE} silver more for a find</CC_Far_Price_Scouts>
+
+  <!-- The request frame's words -->
+  <CC_Far_Send_Comms>{PAWN} goes to the comms console to put out the word: the colony wants {ABOUT}, {MEANS}.</CC_Far_Send_Comms>
+  <CC_Far_Send_Fire>{PAWN} carries wood out to the gate for {MEANS}, so the neighbors learn that the colony wants {ABOUT}.</CC_Far_Send_Fire>
+  <CC_Far_WordOut>The word is out ({MEANS}) to {PEOPLE}: the colony wants {ABOUT}. Answers will come back over the following hours.</CC_Far_WordOut>
+  <CC_Far_OfferCame>{PEOPLE} answer the colony's request for {ABOUT}: they send {WHO} for {PRICE}{WAYS}. Choose on the Hired help page or in This week.</CC_Far_OfferCame>
+  <CC_Far_Taken>The colony takes the offer of {PEOPLE}: {WHO} for {PRICE}.</CC_Far_Taken>
+  <CC_Far_Withdrawn>The colony takes back its request for {ABOUT}.</CC_Far_Withdrawn>
+  <CC_Far_NotSent>The word of the request for {ABOUT} was never sent.</CC_Far_NotSent>
+  <CC_Far_LapsedNobody>Nobody took the request for {ABOUT}. The word reached {PEOPLE}, but no one answered.</CC_Far_LapsedNobody>
+  <CC_Far_LapsedOffers>The request for {ABOUT} has lapsed without the colony taking an offer.</CC_Far_LapsedOffers>
+  <CC_Far_Report_Call>calling for hired help.</CC_Far_Report_Call>
+  <CC_Far_About_Scouts>{COUNT} scouts to look for {SEEK}, {DAYS} days out</CC_Far_About_Scouts>
+  <CC_Far_About_Guide>a guide for the next caravan</CC_Far_About_Guide>
+  <CC_Far_About_Messenger_Letters>a messenger for {COUNT} letters</CC_Far_About_Messenger_Letters>
+  <CC_Far_About_Messenger_Word>a messenger to carry the word of {ABOUT}</CC_Far_About_Messenger_Word>
+  <CC_Far_About_Messenger_Warning>a messenger to warn {PEOPLE} of {ENEMY}</CC_Far_About_Messenger_Warning>
+  <CC_Far_About_Order>an order of {LOAD}</CC_Far_About_Order>
+  <CC_Far_About_Commission>a commission for {PIECE}</CC_Far_About_Commission>
+  <CC_Far_Piece>{THING} of {QUALITY} quality</CC_Far_Piece>
+
+  <!-- Why not -->
+  <CC_Far_Why_OneOpen>A request for {KIND} is already out.</CC_Far_Why_OneOpen>
+  <CC_Far_Why_OneLive>The colony already has {KIND} under way.</CC_Far_Why_OneLive>
+  <CC_Far_Why_Hooks>A guide needs Rimfolk's deeper game hooks, which are switched off in the settings.</CC_Far_Why_Hooks>
+  <CC_Far_Why_Closed>This contract is over.</CC_Far_Why_Closed>
+  <CC_Far_Why_OnTheirWay>They have set out already and can't be called back.</CC_Far_Why_OnTheirWay>
+  <CC_Far_Why_NoErrand>There is nothing for a messenger to carry.</CC_Far_Why_NoErrand>
+  <CC_Far_Why_RequestClosed>That request is no longer open.</CC_Far_Why_RequestClosed>
+  <CC_Far_Why_WarnGone>That people can't be warned now.</CC_Far_Why_WarnGone>
+  <CC_Far_Why_WarnedLately>A messenger warned {PEOPLE} not long ago.</CC_Far_Why_WarnedLately>
+  <CC_Far_Why_NoLetters>There are no letters in the mailbag for a messenger to take.</CC_Far_Why_NoLetters>
+  <CC_Far_Why_NoRequest>The colony has no request open whose word could go further.</CC_Far_Why_NoRequest>
+  <CC_Far_Why_NoEnemyNear>No friendly people has an enemy camped near the colony.</CC_Far_Why_NoEnemyNear>
+  <CC_Far_Why_NoGoods>The towns in reach have none of these goods in stock.</CC_Far_Why_NoGoods>
+  <CC_Far_Why_NoPiece>No piece is chosen, or the mod that adds it is gone.</CC_Far_Why_NoPiece>
+  <CC_Far_Why_TownGone>Their town is gone, or their people are at war with the colony.</CC_Far_Why_TownGone>
+
+  <!-- The request window -->
+  <CC_Far_Win_Title_Scouts>Send scouts</CC_Far_Win_Title_Scouts>
+  <CC_Far_Win_Title_Guide>Hire a guide for a journey</CC_Far_Win_Title_Guide>
+  <CC_Far_Win_Title_Messenger>Send a messenger</CC_Far_Win_Title_Messenger>
+  <CC_Far_Win_Title_Order>Place an order for goods</CC_Far_Win_Title_Order>
+  <CC_Far_Win_Title_Commission>Commission a piece</CC_Far_Win_Title_Commission>
+  <CC_Far_Win_Intro_Scouts>Scouts of another people come to the gate and go out for the days you ask, as far as they can go and come back in that time. If they find what you asked for, they mark it on the world map and come back to tell you. Sometimes they find nothing. They are paid for the days out, and a fee more for a find. They don't start a quest; what they find is a place you can go to.</CC_Far_Win_Intro_Scouts>
+  <CC_Far_Win_Intro_Guide>A guide of another people comes to the gate and waits for your next caravan. They go with it out of sight, the way escorts do, and come back with it. They are paid for each day away.</CC_Far_Win_Intro_Guide>
+  <CC_Far_Win_Intro_Messenger>A messenger of another people comes to the gate and carries one errand at their own pace, which is faster than the post's. On the road they are sometimes held up, and rarely lost along with what they carry. They are paid for the trip when they are back.</CC_Far_Win_Intro_Messenger>
+  <CC_Far_Win_Intro_Order>Name goods and an amount from what the region's towns have in stock. Each people with a town that has the goods answers with a price: the town's own price, more when the goods are rare in the region, and a fee for the road. Their courier brings the goods to the gate and takes the silver owed. Now and then part of an order is lost on the road, and what doesn't arrive isn't paid for.</CC_Far_Win_Intro_Order>
+  <CC_Far_Win_Intro_Commission>Name a piece, its material and the quality you hope for. Each people whose age can make it answers with a craftsman and a price. Half is paid up front. The craftsman's skill decides the quality, by the game's own roll, so a piece can come out worse or better than hoped; a worse one costs less on delivery. Their courier brings it to the gate.</CC_Far_Win_Intro_Commission>
+  <CC_Far_Win_After_Scouts>Answers come back over the following hours, each with how many scouts they send and their price. You choose one; nobody comes until you do.</CC_Far_Win_After_Scouts>
+  <CC_Far_Win_After_Guide>Answers come back over the following hours, each with who they send and their price a day. You choose one; the guide then comes to the gate and waits for a caravan for a few days.</CC_Far_Win_After_Guide>
+  <CC_Far_Win_After_Messenger>Answers come back over the following hours, each with how long the trip takes and their price. You choose one; their messenger then comes to the gate for the errand.</CC_Far_Win_After_Messenger>
+  <CC_Far_Win_After_Order>Answers come back over the following hours, each with how much their town can send, how long it takes and their price. You choose one; nothing is paid until the goods arrive, unless you pay half up front.</CC_Far_Win_After_Order>
+  <CC_Far_Win_After_Commission>Answers come back over the following hours, each with the craftsman's skill, the days the piece takes and their price. You choose one; half is paid when they start.</CC_Far_Win_After_Commission>
+  <CC_Far_Win_Post_Tip>Put out the word to the region's peoples with these terms.</CC_Far_Win_Post_Tip>
+  <CC_Far_Win_Price_Tip>What the colony would pay by the likeliest people's age. Each people asks its own price in its answer.</CC_Far_Win_Price_Tip>
+  <CC_Far_Win_Nobody_Scouts>No people at peace with the colony can send scouts now.</CC_Far_Win_Nobody_Scouts>
+  <CC_Far_Win_Nobody_Guide>No people at peace with the colony can send a guide now.</CC_Far_Win_Nobody_Guide>
+  <CC_Far_Win_Nobody_Messenger>No people at peace with the colony can send a messenger now.</CC_Far_Win_Nobody_Messenger>
+  <CC_Far_Win_Nobody_Order>No people at peace with the colony has a town in reach with these goods in stock.</CC_Far_Win_Nobody_Order>
+  <CC_Far_Win_Nobody_Commission>No people at peace with the colony can make this piece in this material.</CC_Far_Win_Nobody_Commission>
+  <CC_Far_Win_UpFront>half up front</CC_Far_Win_UpFront>
+  <CC_Far_Win_OnDelivery>half of it on delivery</CC_Far_Win_OnDelivery>
+  <CC_Far_Win_Seek>What to look for</CC_Far_Win_Seek>
+  <CC_Far_Win_Seek_Ruins>Ruins worth searching</CC_Far_Win_Seek_Ruins>
+  <CC_Far_Win_Seek_Ruins_Line>Old walls where something was left behind. The scouts mark the place, and it stays on the map for a month unless your people go there.</CC_Far_Win_Seek_Ruins_Line>
+  <CC_Far_Win_Seek_EnemyCamp>An enemy camp</CC_Far_Win_Seek_EnemyCamp>
+  <CC_Far_Win_Seek_EnemyCamp_Line>A camp or town of a people at war with the colony, within their reach. If none is known, they may find a camp that wasn't on the map.</CC_Far_Win_Seek_EnemyCamp_Line>
+  <CC_Far_Win_Seek_Herd>A herd's grounds</CC_Far_Win_Seek_Herd>
+  <CC_Far_Win_Seek_Herd_Line>Where a herd of the land's animals grazes. A caravan that goes there finds the herd in the open.</CC_Far_Win_Seek_Herd_Line>
+  <CC_Far_Win_Seek_Market>A town that trades in something</CC_Far_Win_Seek_Market>
+  <CC_Far_Win_Seek_Market_Line>The town in their reach with the most of a kind of goods in stock, and how much it has.</CC_Far_Win_Seek_Market_Line>
+  <CC_Far_Win_Seek_QuestSite>A site already known</CC_Far_Win_Seek_QuestSite>
+  <CC_Far_Win_Seek_QuestSite_Line>The nearest site of a quest the colony already has, within their reach, so you can see where it is.</CC_Far_Win_Seek_QuestSite_Line>
+  <CC_Far_Win_FindChance>{PCT}% to find</CC_Far_Win_FindChance>
+  <CC_Far_Win_FindChance_Tip>How likely they are to find it with this many scouts and days. More scouts and more days raise it, and a people whose ways fit the work does better.</CC_Far_Win_FindChance_Tip>
+  <CC_Far_Win_FindLabel>Chance to find it</CC_Far_Win_FindLabel>
+  <CC_Far_Win_HowManyScouts>How many scouts</CC_Far_Win_HowManyScouts>
+  <CC_Far_Win_MoreScouts>Each scout more raises the chance by about {PCT}%, and costs a scout's wage more.</CC_Far_Win_MoreScouts>
+  <CC_Far_Win_HowLong>How many days out</CC_Far_Win_HowLong>
+  <CC_Far_Win_Reach>In {DAYS} days they can go about {TILES} tiles from home and come back. The ring on the sketch is how far they reach.</CC_Far_Win_Reach>
+  <CC_Far_Win_FitsMore>The ways of {PEOPLE} fit the work, so their scouts find more.</CC_Far_Win_FitsMore>
+  <CC_Far_Win_GuideDoes>What a guide does for a caravan</CC_Far_Win_GuideDoes>
+  <CC_Far_Win_Guide_Speed>About {PCT}% faster on the road</CC_Far_Win_Guide_Speed>
+  <CC_Far_Win_Guide_Speed_Line>They know the roads, fords and passes. The caravan's travel time shows the guide's part.</CC_Far_Win_Guide_Speed_Line>
+  <CC_Far_Win_Guide_Ambush>{PCT}% of ambushes avoided</CC_Far_Win_Guide_Ambush>
+  <CC_Far_Win_Guide_Ambush_Line>They lead the caravan around about half of the ambushes and demands on the road. When they can't, they see it coming, and the attackers are about {PCT}% fewer.</CC_Far_Win_Guide_Ambush_Line>
+  <CC_Far_Win_Guide_Forage>About {PCT}% more food found</CC_Far_Win_Guide_Forage>
+  <CC_Far_Win_Guide_Forage_Line>They know where to find food along the way, so the caravan forages more.</CC_Far_Win_Guide_Forage_Line>
+  <CC_Far_Win_Guide_Wait>The guide waits at the gate for up to {DAYS} days. If no caravan sets out by then, they go home with a day's wage for coming. They carry their own food and are not yours to command.</CC_Far_Win_Guide_Wait>
+  <CC_Far_Win_Errand>What the messenger carries</CC_Far_Win_Errand>
+  <CC_Far_Errand_Letters>The colony's letters</CC_Far_Errand_Letters>
+  <CC_Far_Errand_Word>A request's word</CC_Far_Errand_Word>
+  <CC_Far_Errand_Warning>A warning</CC_Far_Errand_Warning>
+  <CC_Far_Win_Errand_Letters_Line>Letters waiting in the mailbag, carried straight to their towns without a relay, to towns the post doesn't reach as well.</CC_Far_Win_Errand_Letters_Line>
+  <CC_Far_Win_Errand_Word_Line>The word of one of the colony's open requests, carried to peoples further off that the colony's own word didn't reach. They can answer it as usual.</CC_Far_Win_Errand_Word_Line>
+  <CC_Far_Win_Errand_Warning_Line>A warning to a friendly people that one of their enemies is camped near the colony. They remember who warned them.</CC_Far_Win_Errand_Warning_Line>
+  <CC_Far_Win_Letters>Letters to carry (up to {MOST})</CC_Far_Win_Letters>
+  <CC_Far_Win_Letter>{PAWN} to {TO}</CC_Far_Win_Letter>
+  <CC_Far_Win_WhichRequest>Which request</CC_Far_Win_WhichRequest>
+  <CC_Far_Win_WordReach>The messenger takes the word to peoples up to about {TILES} tiles away who haven't heard it, and the request stays open for their answers.</CC_Far_Win_WordReach>
+  <CC_Far_Win_Warn>Whom to warn</CC_Far_Win_Warn>
+  <CC_Far_Win_OfWhom>Of their enemy</CC_Far_Win_OfWhom>
+  <CC_Far_Win_Ally>ally</CC_Far_Win_Ally>
+  <CC_Far_Win_WarnedLately>warned lately</CC_Far_Win_WarnedLately>
+  <CC_Far_Win_WarnGain>{PEOPLE} would think better of the colony for the warning (goodwill +{GOODWILL}).</CC_Far_Win_WarnGain>
+  <CC_Far_Win_TripDays>about {DAYS} days</CC_Far_Win_TripDays>
+  <CC_Far_Win_TripDays_Tip>How long the trip takes at the likeliest people's pace.</CC_Far_Win_TripDays_Tip>
+  <CC_Far_Win_Delay>{PCT}% chance of a delay</CC_Far_Win_Delay>
+  <CC_Far_Win_Delay_Tip>The chance they are held up a couple of days on the road. It is higher on a long trip and in winter. Rarely, a messenger is lost with what they carry; nothing is owed then.</CC_Far_Win_Delay_Tip>
+  <CC_Far_Win_RegionGoods>What the region's towns have in stock</CC_Far_Win_RegionGoods>
+  <CC_Far_Win_Good_Tip>{THING}: in stock in {TOWNS} town(s) in reach.</CC_Far_Win_Good_Tip>
+  <CC_Far_Win_HowMuch>How much</CC_Far_Win_HowMuch>
+  <CC_Far_Win_InTowns>{STOCK} in {TOWNS} town(s)</CC_Far_Win_InTowns>
+  <CC_Far_Win_InTowns_Tip>How much the towns in reach have in stock. Goods that only a few towns have, or that you ask for most of, are rare and cost more.</CC_Far_Win_InTowns_Tip>
+  <CC_Far_Win_TownDays>about {DAYS} days</CC_Far_Win_TownDays>
+  <CC_Far_Win_HalfAhead>Pay half up front</CC_Far_Win_HalfAhead>
+  <CC_Far_Win_HalfAhead_Tip>Their courier comes for half the price when they start gathering the goods, and the town asks {PCT}% less. The other half is paid on delivery for what arrives.</CC_Far_Win_HalfAhead_Tip>
+  <CC_Far_Win_PieceKind>What kind of piece</CC_Far_Win_PieceKind>
+  <CC_Far_Piece_Weapon>A weapon</CC_Far_Piece_Weapon>
+  <CC_Far_Piece_Apparel>Apparel</CC_Far_Piece_Apparel>
+  <CC_Far_Piece_Art>Art</CC_Far_Piece_Art>
+  <CC_Far_Piece_Furniture>Furniture</CC_Far_Piece_Furniture>
+  <CC_Far_Win_Piece>Which piece ({COUNT} that the region's peoples can make)</CC_Far_Win_Piece>
+  <CC_Far_Win_Piece_Tip>Worth {WORTH} silver of the usual material at normal quality. From {MOD}.</CC_Far_Win_Piece_Tip>
+  <CC_Far_Win_Filter>Find a piece by name</CC_Far_Win_Filter>
+  <CC_Far_Win_PieceWorth>worth at that quality</CC_Far_Win_PieceWorth>
+  <CC_Far_Win_Skill_Tip>The skill of a usual craftsman for this. The one they send can be better or worse.</CC_Far_Win_Skill_Tip>
+  <CC_Far_Win_Stuff>Material</CC_Far_Win_Stuff>
+  <CC_Far_Win_Stuff_Tip>Worth {WORTH} silver at normal quality in this material.</CC_Far_Win_Stuff_Tip>
+  <CC_Far_Win_Quality>Quality hoped for</CC_Far_Win_Quality>
+  <CC_Far_Win_Odds>A craftsman of skill {SKILL} makes it {QUALITY} or better {PCT}% of the time. Legendary only comes from inspiration, never to order.</CC_Far_Win_Odds>
+  <CC_Far_Odds_Tip>{QUALITY}: {PCT}%</CC_Far_Odds_Tip>
+
+  <!-- The price's parts -->
+  <CC_Far_Part_Goods>goods</CC_Far_Part_Goods>
+  <CC_Far_Part_Rare>rare</CC_Far_Part_Rare>
+  <CC_Far_Part_Road>road</CC_Far_Part_Road>
+  <CC_Far_Part_Worth>worth</CC_Far_Part_Worth>
+  <CC_Far_Part_Making>making to order</CC_Far_Part_Making>
+
+  <!-- The offers -->
+  <CC_Far_Offer_Sends>they send {WHO}</CC_Far_Offer_Sends>
+  <CC_Far_Reason_Fits>their ways fit the work</CC_Far_Reason_Fits>
+  <CC_Far_Offer_Scouts>{COUNT} of them, and {FEE} silver more for a find</CC_Far_Offer_Scouts>
+  <CC_Far_Offer_Days>about {DAYS} days</CC_Far_Offer_Days>
+  <CC_Far_Offer_Order>all {ASKED}, about {DAYS} days</CC_Far_Offer_Order>
+  <CC_Far_Offer_OrderPart>{COUNT} of the {ASKED} asked, about {DAYS} days</CC_Far_Offer_OrderPart>
+  <CC_Far_Offer_AtLeast>{QUALITY} or better: {PCT}%</CC_Far_Offer_AtLeast>
+  <CC_Far_Offer_AtLeast_Tip>The chance their craftsman's piece comes out as good as hoped or better, by the game's own roll for that skill.</CC_Far_Offer_AtLeast_Tip>
+  <CC_Far_TakeFor_Tip_Scouts>Their scouts come to the gate in some hours and set out from there.</CC_Far_TakeFor_Tip_Scouts>
+  <CC_Far_TakeFor_Tip_Guide>Their guide comes to the gate in some hours and waits for your next caravan.</CC_Far_TakeFor_Tip_Guide>
+  <CC_Far_TakeFor_Tip_Messenger>Their messenger comes to the gate in some hours for the errand.</CC_Far_TakeFor_Tip_Messenger>
+  <CC_Far_TakeFor_Tip_Order>Their town gathers the goods once the word reaches them, and their courier brings them.</CC_Far_TakeFor_Tip_Order>
+  <CC_Far_TakeFor_Tip_Commission>Their courier comes for the first half once the word reaches them, and the craftsman starts.</CC_Far_TakeFor_Tip_Commission>
+
+  <!-- The board's cards -->
+  <CC_Far_Status_Word>the word is on its way</CC_Far_Status_Word>
+  <CC_Far_Step_Gate>at the gate</CC_Far_Step_Gate>
+  <CC_Far_Step_Searching>out searching</CC_Far_Step_Searching>
+  <CC_Far_Step_Back>back</CC_Far_Step_Back>
+  <CC_Far_Step_Waiting>waiting for a caravan</CC_Far_Step_Waiting>
+  <CC_Far_Step_Journey>on the journey</CC_Far_Step_Journey>
+  <CC_Far_Step_Carrying>on the road</CC_Far_Step_Carrying>
+  <CC_Far_Step_Delivered>delivered</CC_Far_Step_Delivered>
+  <CC_Far_Step_Gathering>gathering the goods</CC_Far_Step_Gathering>
+  <CC_Far_Step_Making>making it</CC_Far_Step_Making>
+  <CC_Far_Step_Road>on the road</CC_Far_Step_Road>
+  <CC_Far_Card_FindFee>for a find</CC_Far_Card_FindFee>
+  <CC_Far_Card_FindFee_Tip>Paid only if they find what they were asked to look for.</CC_Far_Card_FindFee_Tip>
+  <CC_Far_Card_Reach>about {TILES} tiles</CC_Far_Card_Reach>
+  <CC_Far_Card_Avoided>{COUNT} avoided</CC_Far_Card_Avoided>
+  <CC_Far_Card_Warned>{COUNT} warned of</CC_Far_Card_Warned>
+  <CC_Far_Card_Delayed>held up</CC_Far_Card_Delayed>
+  <CC_Far_Card_Goods_Tip>The goods ordered.</CC_Far_Card_Goods_Tip>
+  <CC_Far_Card_Rare>rare in the region</CC_Far_Card_Rare>
+  <CC_Far_Card_Rare_Tip>Few of the region's towns have these goods, or the colony asked for most of what they have, so they cost more.</CC_Far_Card_Rare_Tip>
+  <CC_Far_Card_Hoped>{QUALITY} hoped</CC_Far_Card_Hoped>
+  <CC_Far_Card_GuideWaiting>Waiting at the gate for a caravan to set out.</CC_Far_Card_GuideWaiting>
+  <CC_Far_Card_OnTheirWay_Scouts>The scouts are on their way to the gate.</CC_Far_Card_OnTheirWay_Scouts>
+  <CC_Far_Card_OnTheirWay_Guide>The guide is on their way to the gate.</CC_Far_Card_OnTheirWay_Guide>
+  <CC_Far_Card_OnTheirWay_Messenger>The messenger is on their way to the gate.</CC_Far_Card_OnTheirWay_Messenger>
+  <CC_Far_Card_OnTheirWay_Order>The colony's word is on its way to their town.</CC_Far_Card_OnTheirWay_Order>
+  <CC_Far_Card_OnTheirWay_Commission>The colony's word is on its way to their craftsman.</CC_Far_Card_OnTheirWay_Commission>
+  <CC_Far_Card_Sketch_Scouts>Home is the gold dot. The ring is how far the scouts can go and come back in their days.</CC_Far_Card_Sketch_Scouts>
+  <CC_Far_Card_Sketch_Guide>Home is the gold dot; the caravan the guide is with is the other.</CC_Far_Card_Sketch_Guide>
+  <CC_Far_Card_Sketch_Messenger>Home is the gold dot; where the messenger is going is the other.</CC_Far_Card_Sketch_Messenger>
+  <CC_Far_Card_Sketch_Order>Home is the gold dot; the town the goods come from is the other.</CC_Far_Card_Sketch_Order>
+  <CC_Far_Card_Sketch_Commission>Home is the gold dot; the craftsman's people's nearest town is the other.</CC_Far_Card_Sketch_Commission>
+  <CC_Far_Along_Scouts>Out searching</CC_Far_Along_Scouts>
+  <CC_Far_Along_Messenger>On the road</CC_Far_Along_Messenger>
+  <CC_Far_Along_Order>Gathering and bringing the goods</CC_Far_Along_Order>
+  <CC_Far_Along_Commission>Making the piece</CC_Far_Along_Commission>
+  <CC_Far_Along_Days>{DAYS} day(s) so far</CC_Far_Along_Days>
+  <CC_Far_Act_CallOff_Tip>Call them off before they set out. Once they are on their way, they finish the errand.</CC_Far_Act_CallOff_Tip>
+  <CC_Far_Act_ShowFound>Show</CC_Far_Act_ShowFound>
+  <CC_Far_Act_ShowFound_Tip>Show {PLACE} on the world map.</CC_Far_Act_ShowFound_Tip>
+  <CC_Far_Week_UnderWay>{PEOPLE}: {ABOUT}</CC_Far_Week_UnderWay>
+  <CC_Far_Done_Scouts_Found>found {PLACE}</CC_Far_Done_Scouts_Found>
+  <CC_Far_Done_Scouts_None>found nothing</CC_Far_Done_Scouts_None>
+  <CC_Far_Done_Guide>led the caravan around {AVOIDED} and warned of {WARNED}</CC_Far_Done_Guide>
+
+  <!-- Scouts -->
+  <CC_Far_Seek_Ruins>ruins worth searching</CC_Far_Seek_Ruins>
+  <CC_Far_Seek_EnemyCamp>an enemy camp</CC_Far_Seek_EnemyCamp>
+  <CC_Far_Seek_Herd>a herd's grounds</CC_Far_Seek_Herd>
+  <CC_Far_Seek_Market>a town that trades in {GOODS}</CC_Far_Seek_Market>
+  <CC_Far_Seek_QuestSite>a site the colony knows of</CC_Far_Seek_QuestSite>
+  <CC_Far_Seek_AnyGoods>any goods</CC_Far_Seek_AnyGoods>
+  <CC_Far_Scouts_SetOut>{WHO} of {PEOPLE} set out from the gate to look for {SEEK}, {DAYS} days out, as far as about {TILES} tiles from home.</CC_Far_Scouts_SetOut>
+  <CC_Far_Scouts_Found_Ruins>The scouts of {PEOPLE} are back. They found {PLACE}, about {TILES} tiles from home: {NOTE}. They marked it on the world map.</CC_Far_Scouts_Found_Ruins>
+  <CC_Far_Scouts_Found_EnemyCamp>The scouts of {PEOPLE} are back. They found {PLACE}, about {TILES} tiles from home: {NOTE}. They marked it on the world map.</CC_Far_Scouts_Found_EnemyCamp>
+  <CC_Far_Scouts_Found_Herd>The scouts of {PEOPLE} are back. They found the grounds of a herd of {NOTE}, about {TILES} tiles from home, and marked them on the world map.</CC_Far_Scouts_Found_Herd>
+  <CC_Far_Scouts_Found_Market>The scouts of {PEOPLE} are back. They found {PLACE}, about {TILES} tiles from home: {NOTE}.</CC_Far_Scouts_Found_Market>
+  <CC_Far_Scouts_Found_QuestSite>The scouts of {PEOPLE} are back. They found {PLACE}, about {TILES} tiles from home: {NOTE}.</CC_Far_Scouts_Found_QuestSite>
+  <CC_Far_Scouts_Made>The place stays on the map for {DAYS} days unless your people go there.</CC_Far_Scouts_Made>
+  <CC_Far_Scouts_NoneFound>The scouts of {PEOPLE} are back. They looked for {SEEK} as far as about {TILES} tiles from home and found nothing.</CC_Far_Scouts_NoneFound>
+  <CC_Far_Note_Enemy>a camp of {PEOPLE}</CC_Far_Note_Enemy>
+  <CC_Far_Note_Market>it has about {WORTH} silver worth of {GOODS} in stock</CC_Far_Note_Market>
+  <CC_Far_Note_Quest>a site the colony already knows of</CC_Far_Note_Quest>
+  <CC_Far_Note_Ruins>old walls, and something left behind in them</CC_Far_Note_Ruins>
+  <CC_Far_Site_Ruins>Ruins the scouts found</CC_Far_Site_Ruins>
+  <CC_Far_Site_Herd>A herd's grounds</CC_Far_Site_Herd>
+  <CC_Far_Site_HerdOf>Grounds of a herd of {ANIMALS}</CC_Far_Site_HerdOf>
+  <CC_Far_Site_HerdArrived>The herd of {ANIMALS} the scouts saw is grazing here.</CC_Far_Site_HerdArrived>
+  <CC_Far_Site_RuinsArrived>What was left in the old walls is still here.</CC_Far_Site_RuinsArrived>
+  <CC_Far_Line_Scouts_Out>We will be back when our days are up.</CC_Far_Line_Scouts_Out>
+  <CC_Far_Line_Scouts_Found>We found it, and it is marked on your map.</CC_Far_Line_Scouts_Found>
+  <CC_Far_Line_Scouts_None>We looked everywhere we could reach and found nothing.</CC_Far_Line_Scouts_None>
+
+  <!-- A guide -->
+  <CC_Far_Guide_ArrivedLabel>A guide of {PEOPLE}</CC_Far_Guide_ArrivedLabel>
+  <CC_Far_Guide_Arrived>{WHO} of {PEOPLE} has come to guide the colony's next caravan, for {PRICE}. They wait at the gate; when a caravan sets out from here, they go with it and come back with it.</CC_Far_Guide_Arrived>
+  <CC_Far_Guide_SetOut>The guide of {PEOPLE} goes with the caravan: {WHO} who knows the roads.</CC_Far_Guide_SetOut>
+  <CC_Far_Guide_Inspect>With them: a hired guide of {PEOPLE}</CC_Far_Guide_Inspect>
+  <CC_Far_Guide_SpeedLine>Guide of {PEOPLE}: {SHARE}% of the time</CC_Far_Guide_SpeedLine>
+  <CC_Far_Guide_LedAround>The guide of {PEOPLE} saw an ambush ahead of {CARAVAN} and led the caravan around it.</CC_Far_Guide_LedAround>
+  <CC_Far_Guide_LedAroundDemand>The guide of {PEOPLE} saw people waiting on the road ahead of {CARAVAN} to make a demand, and led the caravan around them.</CC_Far_Guide_LedAroundDemand>
+  <CC_Far_Guide_Warned>The guide of {PEOPLE} saw an ambush coming for {CARAVAN} and warned them in time, so fewer of the attackers are ready.</CC_Far_Guide_Warned>
+  <CC_Far_Guide_WarnedDemand>The guide of {PEOPLE} saw people waiting on the road for {CARAVAN} and warned them before they arrived.</CC_Far_Guide_WarnedDemand>
+  <CC_Far_Guide_End_Kept>The guide of {PEOPLE} came back with the caravan after {DAYS} day(s) away and is going home. They led it around {AVOIDED} ambush(es) or demand(s) and warned of {WARNED}.</CC_Far_Guide_End_Kept>
+  <CC_Far_Guide_End_NoCaravan>No caravan set out with the guide of {PEOPLE}, and they are going home with a day's wage for coming.</CC_Far_Guide_End_NoCaravan>
+  <CC_Far_Guide_End_CaravanLost>The caravan the guide of {PEOPLE} went with is lost. If they are still alive they go home, owed half of their days away.</CC_Far_Guide_End_CaravanLost>
+  <CC_Far_Guide_End_Betrayed>The colony turned on the guide of {PEOPLE}, or their people are at war with it now. Their people will remember the broken contract.</CC_Far_Guide_End_Betrayed>
+  <CC_Far_Guide_End_Gone>The guide of {PEOPLE} is gone, and the contract is over.</CC_Far_Guide_End_Gone>
+  <CC_Far_Line_Guide_Arrive>Tell me when your caravan is ready, and I will show it the way.</CC_Far_Line_Guide_Arrive>
+  <CC_Far_Line_Guide_Kept>We are back, and I am going home.</CC_Far_Line_Guide_Kept>
+  <CC_Far_Line_Guide_NoCaravan>Nobody set out, so I am going home.</CC_Far_Line_Guide_NoCaravan>
+  <CC_Far_Line_Guide_CaravanLost>I lost the caravan, and I am going home.</CC_Far_Line_Guide_CaravanLost>
+  <CC_Far_Line_Guide_Betrayed>I am leaving.</CC_Far_Line_Guide_Betrayed>
+  <CC_Far_Line_Guide_Gone>I am going home.</CC_Far_Line_Guide_Gone>
+
+  <!-- A messenger -->
+  <CC_Far_Messenger_Name>{WHO} of {PEOPLE}</CC_Far_Messenger_Name>
+  <CC_Far_Messenger_SetOut_Letters>{WHO} of {PEOPLE} takes {COUNT} letter(s) from the mailbag and sets out on the road.</CC_Far_Messenger_SetOut_Letters>
+  <CC_Far_Messenger_SetOut_Word>{WHO} of {PEOPLE} sets out to carry the colony's request to peoples further off.</CC_Far_Messenger_SetOut_Word>
+  <CC_Far_Messenger_SetOut_Warning>{WHO} of {PEOPLE} sets out to warn {WARNED}.</CC_Far_Messenger_SetOut_Warning>
+  <CC_Far_Messenger_Nothing>The messenger of {PEOPLE} came to the gate, but there was nothing left to carry ({WHY}), so they went home, owed nothing.</CC_Far_Messenger_Nothing>
+  <CC_Far_Messenger_Done>The messenger of {PEOPLE} is back: {DONE}.</CC_Far_Messenger_Done>
+  <CC_Far_Messenger_Done_Letters>{COUNT} letter(s) were handed over</CC_Far_Messenger_Done_Letters>
+  <CC_Far_Messenger_Done_Word>the request for {ABOUT} reached peoples further off, and {COUNT} of them are sending an answer</CC_Far_Messenger_Done_Word>
+  <CC_Far_Messenger_Done_WordNobody>the request for {ABOUT} reached peoples further off, but none of them is answering</CC_Far_Messenger_Done_WordNobody>
+  <CC_Far_Messenger_Done_WordSettled>the request for {ABOUT} was already settled when they got back</CC_Far_Messenger_Done_WordSettled>
+  <CC_Far_Messenger_Done_Warning>{WARNED} were warned of {ENEMY} near the colony, and they will remember who sent the warning</CC_Far_Messenger_Done_Warning>
+  <CC_Far_Messenger_WasDelayed>They were held up on the road for a while.</CC_Far_Messenger_WasDelayed>
+  <CC_Far_Messenger_Lost_Letters>The messenger of {PEOPLE} never arrived, and their people say they were lost on the road. The letters they carried are lost with them, and nothing is owed.</CC_Far_Messenger_Lost_Letters>
+  <CC_Far_Messenger_Lost_Word>The messenger of {PEOPLE} never came back, and their people say they were lost on the road. Nothing is owed.</CC_Far_Messenger_Lost_Word>
+  <CC_Far_Messenger_Lost_Warning>The messenger of {PEOPLE} never reached {WARNED}, and their people say they were lost on the road. Nothing is owed.</CC_Far_Messenger_Lost_Warning>
+  <CC_Far_Letter_Lost>{PAWN}'s letter to {TO} was lost on the road with the messenger.</CC_Far_Letter_Lost>
+  <CC_Far_Line_Messenger_Letters>I will take your letters straight to their towns.</CC_Far_Line_Messenger_Letters>
+  <CC_Far_Line_Messenger_Word>I will take your word to the peoples further off.</CC_Far_Line_Messenger_Word>
+  <CC_Far_Line_Messenger_Warning>I will warn them before their enemy moves.</CC_Far_Line_Messenger_Warning>
+
+  <!-- An order for goods -->
+  <CC_Far_Order_Gathering>{PEOPLE} gather {LOAD} in {TOWN} for the colony's order. Their courier brings it to the gate when it is ready.</CC_Far_Order_Gathering>
+  <CC_Far_Order_GatheringHalf>{PEOPLE} gather {LOAD} in {TOWN} for the colony's order, with half the price paid up front ({PAID} silver). Their courier brings it to the gate when it is ready.</CC_Far_Order_GatheringHalf>
+  <CC_Far_Order_TownGone>The order from {PEOPLE} can't be filled: {TOWN} is gone, or at war with the colony. Nothing is owed.</CC_Far_Order_TownGone>
+  <CC_Far_Order_Done>The courier of {PEOPLE} brings {LOAD} from {TOWN} to the gate and takes what is owed. The colony paid {PAID} silver in all.</CC_Far_Order_Done>
+  <CC_Far_Order_Done_Lost>The courier of {PEOPLE} brings {LOAD} from {TOWN} to the gate. {LOST} was lost on the road and isn't paid for. The colony paid {PAID} silver in all.</CC_Far_Order_Done_Lost>
+
+  <!-- A commissioned piece -->
+  <CC_Far_Commission_Begun>{WHO} of {PEOPLE} starts work on {PIECE}. The first half of the price is paid ({PAID} silver). Their courier brings the piece when it is done.</CC_Far_Commission_Begun>
+  <CC_Far_Commission_NoPiece>The commission to {PEOPLE} can't be made: the piece is no longer known. Nothing is owed.</CC_Far_Commission_NoPiece>
+  <CC_Far_Commission_Done>The piece {WHO} of {PEOPLE} made is at the gate: {PIECE}. It came out {GOT}, as hoped. The colony paid {PAID} silver in all.</CC_Far_Commission_Done>
+  <CC_Far_Commission_Done_Better>The piece {WHO} of {PEOPLE} made is at the gate: {PIECE}. It came out {GOT}, better than hoped, for the price agreed. The colony paid {PAID} silver in all.</CC_Far_Commission_Done_Better>
+  <CC_Far_Commission_Done_Worse>The piece {WHO} of {PEOPLE} made is at the gate: {PIECE}. It came out {GOT}, worse than hoped, so the second half is less. The colony paid {PAID} silver in all.</CC_Far_Commission_Done_Worse>
+
+  <!-- The end -->
+  <CC_Far_EndLabel_Scouts>The scouts of {PEOPLE}</CC_Far_EndLabel_Scouts>
+  <CC_Far_EndLabel_Guide>The guide of {PEOPLE} goes</CC_Far_EndLabel_Guide>
+  <CC_Far_EndLabel_Messenger>The messenger of {PEOPLE}</CC_Far_EndLabel_Messenger>
+  <CC_Far_EndLabel_Order>An order from {PEOPLE}</CC_Far_EndLabel_Order>
+  <CC_Far_EndLabel_Commission>A piece from {PEOPLE}</CC_Far_EndLabel_Commission>
+  <CC_Far_End_Done>{PEOPLE} did what was asked: {ABOUT}.</CC_Far_End_Done>
+  <CC_Far_End_Kept>{PEOPLE} did what was asked: {ABOUT}.</CC_Far_End_Kept>
+  <CC_Far_End_Dismissed>The colony called off {KIND} from {PEOPLE} before they set out. Nothing is owed.</CC_Far_End_Dismissed>
+  <CC_Far_End_Idle>{PEOPLE} went out for {ABOUT} and came back with nothing to show.</CC_Far_End_Idle>
+  <CC_Far_End_Unpaid>{PEOPLE} went unpaid for {ABOUT}, and their people will remember the broken contract.</CC_Far_End_Unpaid>
+  <CC_Far_End_Losses>{PEOPLE} lost people on the errand for {ABOUT} and gave it up.</CC_Far_End_Losses>
+  <CC_Far_End_Betrayed>The colony turned on the people of {PEOPLE}, or they are at war with it now. Their people will remember the broken contract.</CC_Far_End_Betrayed>
+  <CC_Far_End_Robbed>{PEOPLE} did what was asked, but part of it was lost on the road: {ABOUT}.</CC_Far_End_Robbed>
+  <CC_Far_End_Gone>The contract with {PEOPLE} for {ABOUT} is over: their people are gone or at war with the colony, or the errand can't be done. Nothing more is owed.</CC_Far_End_Gone>
+
+</LanguageData>

@@ -7,7 +7,7 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 877; modelled: 877; growing without end: 0.
+Saved collections found: 878; modelled: 878; growing without end: 0.
 Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,128 KB** after two, **4,634 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
@@ -850,6 +850,7 @@ Rimfolk's part of the save, roughly: **3,291 KB** after a year, **4,128 KB** aft
 | `Secrets/Secrets.cs:knowers` | per secret (counted under secrets) | fixed | 3 | 3 | 3 | (in its record) |
 | `Services/ServiceBook.cs:beds` | per contract of guards in the colony's beds: the beds marked for them (counted under contracts) | fixed | 6 | 6 | 6 | (in its record) |
 | `Services/ServiceBook.cs:learnt` | per master's contract: what each student learnt, one each (counted under contracts) | fixed | 4 | 4 | 4 | (in its record) |
+| `Services/ServiceBook.cs:letters` | per messenger's request or contract: the letters they carry, ServiceMath.MessengerLettersMost at most (counted under requests and contracts) | fixed | 4 | 4 | 4 | (in its record) |
 | `Services/ServiceBook.cs:offers` | per request: the peoples' answers, ServiceMath.MaxOffers at most (counted under requests) | fixed | 6 | 6 | 6 | (in its record) |
 | `Services/ServiceBook.cs:party` | per escort's contract: the colony's people of the caravan they go with (counted under contracts) | fixed | 8 | 8 | 8 | (in its record) |
 | `Services/ServiceBook.cs:pawns` | per contract of guards or escorts: the band, ServiceMath.GuardsMost at most (counted under contracts) | fixed | 6 | 6 | 6 | (in its record) |

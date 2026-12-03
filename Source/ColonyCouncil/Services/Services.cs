@@ -118,12 +118,15 @@ namespace ColonyCouncil
         public static string PostWhyNot(Map home, int silver, HiredWork kind = HiredWork.Bounty)
         {
             if (Book == null || home == null) return W("CC_Svc_Why_NoHome");
-            bool hands = HandsMath.IsHands(kind);
+            bool hands = HandsMath.IsHands(kind), world = HiredWorldMath.IsWorld(kind);
             if (Book.requests.Count(r => r != null && r.Live && r.home == home && r.kind == kind) >= ServiceMath.MaxOpen)
-                return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneOpen") : hands ? Hands.W("CC_Work_Why_OneOpen", Hands.KindWord(kind).Named("KIND")) : Hired.W("CC_Hire_Why_OneOpen_" + kind);
-            int most = kind == HiredWork.Guards ? ServiceMath.MaxGuardContracts : kind == HiredWork.Escort ? ServiceMath.MaxEscortContracts : hands ? ServiceMath.MaxHandsContracts : 1;
+                return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneOpen") : hands ? Hands.W("CC_Work_Why_OneOpen", Hands.KindWord(kind).Named("KIND"))
+                    : world ? WorldHire.W("CC_Far_Why_OneOpen", WorldHire.KindWord(kind).Named("KIND")) : Hired.W("CC_Hire_Why_OneOpen_" + kind);
+            int most = kind == HiredWork.Guards ? ServiceMath.MaxGuardContracts : kind == HiredWork.Escort ? ServiceMath.MaxEscortContracts : hands ? ServiceMath.MaxHandsContracts
+                : world ? ServiceMath.MaxWorldContracts : 1;
             if (LiveAt(home, kind).Count() >= most)
-                return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneLive") : hands ? Hands.W("CC_Work_Why_OneLive", Hands.KindWord(kind).Named("KIND")) : Hired.W("CC_Hire_Why_OneLive_" + kind);
+                return kind == HiredWork.Bounty ? W("CC_Svc_Why_OneLive") : hands ? Hands.W("CC_Work_Why_OneLive", Hands.KindWord(kind).Named("KIND"))
+                    : world ? WorldHire.W("CC_Far_Why_OneLive", WorldHire.KindWord(kind).Named("KIND")) : Hired.W("CC_Hire_Why_OneLive_" + kind);
             int free = PlayCarry.Have(home, "silver", ThingDefOf.Silver);
             if (free < silver) return W("CC_Svc_Why_Silver", silver.Named("COUNT"), free.Named("FREE"));
             return null;
@@ -183,7 +186,8 @@ namespace ColonyCouncil
         }
 
         /// <summary>A word's key by the kind of work: the bounty's own (CC_Svc_*), the guards' and escorts' (CC_Hire_*), or work and skills' (CC_Work_*).</summary>
-        public static string Key(HiredWork kind, string rest) => (kind == HiredWork.Bounty ? "CC_Svc_" : HandsMath.IsHands(kind) ? "CC_Work_" : "CC_Hire_") + rest;
+        public static string Key(HiredWork kind, string rest) =>
+            (kind == HiredWork.Bounty ? "CC_Svc_" : HandsMath.IsHands(kind) ? "CC_Work_" : HiredWorldMath.IsWorld(kind) ? "CC_Far_" : "CC_Hire_") + rest;
 
         /// <summary>The request a caller is sending (for the console's job), or null.</summary>
         public static ServiceRequest SendingBy(Pawn by) => by == null ? null : Book?.requests.FirstOrDefault(r => r != null && r.stage == RequestStage.Sending && r.sender == by);
@@ -213,6 +217,7 @@ namespace ColonyCouncil
             {
                 if (r.kind == HiredWork.Bounty) Bounties.Offers(r);
                 else if (HandsMath.IsHands(r.kind)) Hands.Offers(r);
+                else if (HiredWorldMath.IsWorld(r.kind)) WorldHire.Offers(r);
                 else Hired.Offers(r);
             }
             catch (Exception e)
@@ -236,12 +241,14 @@ namespace ColonyCouncil
                 o.heard = true;
                 Inbox.Dirty();
                 if (o.people == null || o.people.defeated || o.people.HostileTo(Faction.OfPlayer)) continue;
-                bool hands = HandsMath.IsHands(r.kind);
-                string ways = r.kind == HiredWork.Bounty || hands ? OfferWays(o) : Hired.OfferWays(r, o);
+                bool hands = HandsMath.IsHands(r.kind), world = HiredWorldMath.IsWorld(r.kind);
+                string ways = r.kind == HiredWork.Bounty || hands || world ? OfferWays(o) : Hired.OfferWays(r, o);
                 string price = r.kind == HiredWork.Bounty ? Coin(ServicePay.Silver, o.silver, null, 0)
                     : hands ? Hands.Price(r.kind, ServicePay.Silver, o.silver, null, 0, o.rate, o.fee, r.work)
+                    : world ? WorldHire.Price(r.kind, ServicePay.Silver, o.silver, null, 0, o.fee, r.work)
                     : Hired.Price(r.kind, r.payWhen, ServicePay.Silver, o.silver, null, 0);
-                string who = hands ? Hands.Who(r.kind, Peoples.AgeOf(o.people), Mathf.Max(1, o.fighters)) : "";
+                string who = hands ? Hands.Who(r.kind, Peoples.AgeOf(o.people), Mathf.Max(1, o.fighters))
+                    : world ? WorldHire.Who(r.kind, Peoples.AgeOf(o.people), Mathf.Max(1, o.fighters)) : "";
                 // apart: their answer comes back by the colony's means (their call, their rider at the gate seen off at once).
                 Tell.Message(NewsKind.World, Importance.Important, r.home, W(Key(r.kind, "OfferCame"), People(o.people).Named("PEOPLE"), r.about.Named("ABOUT"),
                     price.Named("PRICE"), ways.Named("WAYS"), o.fighters.Named("COUNT"), who.Named("WHO")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
@@ -276,7 +283,7 @@ namespace ColonyCouncil
             if (r.kind == HiredWork.Bounty && Bounties.Alive(r.targets, r.home).Count == 0) return W("CC_Svc_Why_EnemiesGone");
             if (r.kind != HiredWork.Bounty)
             {
-                string why = HandsMath.IsHands(r.kind) ? Hands.AcceptWhyNot(r, o) : Hired.AcceptWhyNot(r, o);
+                string why = HandsMath.IsHands(r.kind) ? Hands.AcceptWhyNot(r, o) : HiredWorldMath.IsWorld(r.kind) ? WorldHire.AcceptWhyNot(r, o) : Hired.AcceptWhyNot(r, o);
                 if (why != null) return why;
             }
             switch (pay)
@@ -316,8 +323,9 @@ namespace ColonyCouncil
             if (r.unasked) hours = Mathf.Min(hours, 8f);
             c.due = now + Mathf.RoundToInt(hours * GenDate.TicksPerHour);
             // Guards and escorts: how many, how long, how they live, when they are paid (Services/Hired.cs); work and skills theirs (Services/Hands.cs).
-            bool hands = HandsMath.IsHands(r.kind);
+            bool hands = HandsMath.IsHands(r.kind), world = HiredWorldMath.IsWorld(r.kind);
             if (hands) Hands.Terms(c, r, o);
+            else if (world) WorldHire.Terms(c, r, o);
             else if (r.kind != HiredWork.Bounty) Hired.Terms(c, r, o);
             b.contracts.Add(c);
             r.contract = c.id;
@@ -325,8 +333,9 @@ namespace ColonyCouncil
             Inbox.Dirty();
             string price = r.kind == HiredWork.Bounty ? Coin(pay, o.silver, o.goods, o.count)
                 : hands ? Hands.Price(r.kind, pay, o.silver, o.goods, o.count, o.rate, o.fee, c.work)
+                : world ? WorldHire.Price(r.kind, pay, o.silver, o.goods, o.count, o.fee, c.work)
                 : Hired.Price(r.kind, c.when, pay, o.silver, o.goods, o.count);
-            string who = hands ? Hands.Who(r.kind, Peoples.AgeOf(o.people), c.fighters) : "";
+            string who = hands ? Hands.Who(r.kind, Peoples.AgeOf(o.people), c.fighters) : world ? WorldHire.Who(r.kind, Peoples.AgeOf(o.people), c.fighters) : "";
             // apart: the colony's answer goes back by its means; their band walks in later, on the map.
             Tell.Message(NewsKind.World, Importance.Important, r.home, W(Key(r.kind, "Taken"), People(o.people).Named("PEOPLE"), r.about.Named("ABOUT"),
                 price.Named("PRICE"), c.fighters.Named("COUNT"), who.Named("WHO")), LookTargets.Invalid, MessageTypeDefOf.PositiveEvent);
@@ -380,7 +389,8 @@ namespace ColonyCouncil
                         Close(r, RequestStage.Lapsed, W("CC_Svc_EnemiesGoneFirst", r.about.Named("ABOUT")));
                         continue;
                     }
-                    if (ServiceMath.Closes(r.wordOut, now))
+                    // A hired messenger still carrying its word further keeps it open until they are back (Services/Messengers.cs).
+                    if (ServiceMath.Closes(r.wordOut, now) && !Messengers.Carrying(r))
                         Close(r, RequestStage.Lapsed, W(Key(r.kind, r.Heard.Any() ? "LapsedOffers" : "LapsedNobody"), r.about.Named("ABOUT"), People(r.to).Named("PEOPLE")));
                 }
                 catch (Exception e)
@@ -399,6 +409,7 @@ namespace ColonyCouncil
                     else if (c.kind == HiredWork.Escort) Escorts.Arrive(c);
                     else if (c.kind == HiredWork.Haulers) Haulers.Arrive(c);
                     else if (HandsMath.Stays(c.kind)) Hands.Arrive(c);
+                    else if (HiredWorldMath.IsWorld(c.kind)) WorldHire.Arrive(c);
                 }
                 catch (Exception e)
                 {

@@ -272,12 +272,23 @@ namespace ColonyCouncil
         public static bool Reached(Taker t, WordWay way) => way == WordWay.Comms ? PostReach.Callable(t.people) || t.tiles <= ServiceMath.FireTiles : t.tiles <= ServiceMath.FireTiles;
 
         /// <summary>
+        /// Those a request's word reaches: by its own means; or, while a hired messenger carries it further (Messengers.Further),
+        /// those its own word did not reach, within the messenger's road, who have not answered yet.
+        /// </summary>
+        public static bool Reached(Taker t, ServiceRequest r)
+        {
+            if (t == null || r == null) return false;
+            if (!r.furtherNow) return Reached(t, r.way);
+            return !Reached(t, r.way) && t.tiles <= ServiceMath.MessengerWordTiles && !r.offers.Any(o => o != null && o.people == t.people);
+        }
+
+        /// <summary>
         /// The word is out (Services.WordOut): each people it reaches decides now, by its chance, whether it answers and what
         /// it asks, and its answer comes in some hours later, nearest first. Nobody may answer at all.
         /// </summary>
         public static void Offers(ServiceRequest r)
         {
-            var takers = Takers(r.home, r.enemy, r.enemyPeople, r.generous).Where(t => (r.to == null || t.people == r.to) && Reached(t, r.way)).ToList();
+            var takers = Takers(r.home, r.enemy, r.enemyPeople, r.generous).Where(t => (r.to == null || t.people == r.to) && Reached(t, r)).ToList();
             float points = Points(r.targets);
             int fighters = BountyMath.Fighters(points);
             bool remains = Remains(r.targets);

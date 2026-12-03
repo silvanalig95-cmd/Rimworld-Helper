@@ -626,6 +626,10 @@ MODEL = {
     "Services/ServiceBook.cs:learnt": ("fixed", const("Services/ServiceMath.cs", "StudentsMost", 4), V,
                                        "per master's contract: what each student learnt, one each (counted under contracts)"),
     "Services/ServiceBook.cs:tries": ("fixed", 7, V, "per tamer's contract: the tries at each animal named, three wild and four to train at most (counted under contracts)"),
+    # Hired help with the world and goods (Services/Messengers.cs): the ids of the colony's letters a hired messenger carries,
+    # ServiceMath.MessengerLettersMost at most, kept with the request and the contract (counted under them).
+    "Services/ServiceBook.cs:letters": ("fixed", const("Services/ServiceMath.cs", "MessengerLettersMost", 4), V,
+                                        "per messenger's request or contract: the letters they carry, ServiceMath.MessengerLettersMost at most (counted under requests and contracts)"),
     "Services/ServiceBook.cs:buildMarks": ("cap", (40, 0.1), 90,
                                            "the blueprints marked for hired builders, a project's worth; let go once built or taken away, and when their map goes"),
     "Services/HandsJobs.cs:taken": ("fixed", 0, P, "a hired doctor's job: the colony's medicine or an operation's parts in their pack, only while the job runs (saved with the pawn's job, a few at most)"),

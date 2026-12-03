@@ -27,7 +27,8 @@ namespace ColonyCouncil
         public static Texture2D BountyIcon => Icons.Raid;
 
         public static Texture2D KindIcon(HiredWork k) =>
-            k == HiredWork.Guards ? GuardsIcon : k == HiredWork.Escort ? EscortIcon : HandsMath.IsHands(k) ? HandsUi.KindIcon(k) ?? BoardIcon : BountyIcon;
+            k == HiredWork.Guards ? GuardsIcon : k == HiredWork.Escort ? EscortIcon : HandsMath.IsHands(k) ? HandsUi.KindIcon(k) ?? BoardIcon
+            : HiredWorldMath.IsWorld(k) ? WorldBoard.KindIcon(k) ?? BoardIcon : BountyIcon;
 
         // ================= Money and goods =================
 
