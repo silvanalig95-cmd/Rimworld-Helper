@@ -193,6 +193,11 @@ time" when it is looked for by name; a `Prepare`'s reason to stand down; a trans
 | Building/BuildPriority.cs | `Patch_BuildPriority_BlueprintInspect` | `Blueprint_Build.GetInspectString` | postfix | Rimfolk's own state | 1.6 and 1.7 |
 | Building/BuildPriority.cs | `Patch_BuildPriority_FrameInspect` | `Frame.GetInspectString` | postfix | Rimfolk's own state | 1.6 and 1.7 |
 | Building/BuildersTrees.cs | `Patch_BuildersLeaveTrees` | `GenConstruct.HandleBlockingThingJob` | postfix | deep hooks (`BuildersTrees.On`) | 1.6 and 1.7 |
+| Building/GroupMovePatches.cs | `Patch_GroupMoveUninstallBlocker` | `GenConstruct.HandleBlockingThingJob` | postfix | always on (only keeps a thing whole) | 1.6 and 1.7 |
+| Building/GroupMovePatches.cs | `Patch_GroupMoveUninstallForBlueprint` | `WorkGiver_DeconstructForBlueprint.JobOnThing` | postfix | always on (only keeps a thing whole) | 1.6 and 1.7 |
+| Building/GroupMovePatches.cs | `Patch_GroupMoveGizmo` | `Building.GetGizmos` | postfix | deep hooks | 1.6 and 1.7 |
+| Building/GroupMovePatches.cs | `Patch_GroupMoveWheel` | `CameraDriver.CameraDriverOnGUI` | prefix | Rimfolk's own state (a group held) | 1.6 and 1.7 |
+| Building/GroupMovePatches.cs | `Patch_GroupMoveKeepZoom` | `CameraDriver.Update` | prefix, postfix | Rimfolk's own state (a group held) | 1.6 and 1.7 |
 | Building/ChewSpots.cs | `Patch_ChewOutOfStores` | `Toils_Ingest.TryFindChairOrSpot` | postfix | deep hooks (`ChewSpots.On`) | 1.6 and 1.7 |
 | Building/ColonyUse.cs | `Patch_UseEaten` | `Thing.Ingested` | prefix, postfix | deep hooks | 1.6 and 1.7 |
 | Building/ColonyUse.cs | `Patch_UseTended` | `TendUtility.DoTend` | prefix | deep hooks | 1.6 and 1.7 |
