@@ -104,7 +104,7 @@ FAMILY = {
     'VFEM2_CivilClan': 'clan', 'VFEM2_ClanRough': 'clan', 'VFEM2_ClanSavage': 'clan',
     'VFEC_CentralRepublic': 'republic', 'VFEC_EasternRepublic': 'republic', 'VFEC_WesternRepublic': 'republic',
     'SettlerCivil': 'settlers', 'SettlerRough': 'settlers', 'SettlerSavage': 'settlers',
-    'SpacerCivil': 'rimsenalspacer', 'SpacerRough': 'rimsenalspacer', 'Rimfolk_People_Spacer': 'rimsenalspacer',
+    'SpacerCivil': 'rimsenalspacer', 'SpacerRough': 'rimsenalspacer', 'Rimfolk_People_Spacer': 'outlander',
     'Salvagers': 'traders guild', 'TradersGuild': 'traders guild',
 }
 
@@ -357,6 +357,32 @@ def xeno_chances(e, path='xenotypeSet/xenotypeChances'):
     return out
 
 
+def fight_town_kinds(d):
+    """The kinds of a faction's fighting and town groups' options (what HandOverPeoples.PeopleLikeOurs looks at)."""
+    out = set()
+    pg = d.find('pawnGroupMakers')
+    for g in (pg.findall('li') if pg is not None else []):
+        if text(g, 'kindDef') not in ('Combat', 'Settlement'):
+            continue
+        s = g.find('options')
+        for li in (list(s) if s is not None else []):
+            if not isinstance(li.tag, str):
+                continue
+            k = text(li, 'kind') if li.tag == 'li' else li.tag
+            if k:
+                out.add(k)
+    return out
+
+
+def baseliners(xenos):
+    """The baseliner's share of a xenotype set (the game's XenotypeSet.BaselinerChance): 1 with none."""
+    if not xenos:
+        return 1.0
+    if 'Baseliner' in xenos:
+        return min(1.0, xenos['Baseliner'])
+    return max(0.0, 1.0 - sum(xenos.values()))
+
+
 def faction_info(pid, d):
     w, groups = group_weights(d)
     ext = None
@@ -375,7 +401,7 @@ def faction_info(pid, d):
         'weights': w, 'groups': groups, 'hasGroups': d.find('pawnGroupMakers') is not None,
         'basic': text(d, 'basicMemberKind'), 'leaders': lis(d, 'fixedLeaderKinds'),
         'xenos': xeno_chances(d), 'royal': bool(lis(d, 'royalTitleTags')), 'singular': text(d, 'pawnSingular'),
-        'ext': ext, 'unresolved': d.attrib.get('_unresolved') == 'true',
+        'ext': ext, 'unresolved': d.attrib.get('_unresolved') == 'true', 'fightTown': fight_town_kinds(d),
     }
 
 
@@ -390,6 +416,7 @@ def kind_info(d):
     return {
         'race': text(d, 'race'), 'required': lis(d, 'apparelRequired'), 'apparelTags': lis(d, 'apparelTags'),
         'weaponTags': lis(d, 'weaponTags'), 'xenos': xeno_chances(d) if own else None, 'ageArms': arms,
+        'ownXenos': xeno_chances(d), 'usesPeoples': not own,
     }
 
 
@@ -590,16 +617,35 @@ def how_common(info, template):
     return 'only when chosen at world creation' + ('; can arise in play' if template else '')
 
 
-def lend_donor(age, infos):
+def people_like_ours(info, kinds):
+    """HandOverPeoples.PeopleLikeOurs: every kind of its fighting and town groups a human of the game's own race, and at
+    least half of them baseliners (HandOverMath.LendBaseliners) by the kind's and, where it takes them, its people's
+    xenotype chances."""
+    for k in info.get('fightTown', ()):
+        ki = kinds.get(k)
+        if ki is None:
+            continue
+        if (ki.get('race') or 'Human') != 'Human':
+            return False
+        share = baseliners(ki.get('ownXenos'))
+        if ki.get('usesPeoples', True):
+            share = min(share, baseliners(info.get('xenos')))
+        if share < 0.5:
+            return False
+    return True
+
+
+def lend_donor(age, infos, kinds):
     """The mod people whose pawn groups Rimfolk's hand-over people of this age takes at startup (HandOverPeoples.Lend):
-    peaceful, human, not the Empire's kind, not the game's own, with fighting and town groups; Medieval Overhaul's
-    first, then those not natural enemies, then by name."""
+    peaceful, human, not the Empire's kind, not the game's own, with fighting and town groups of people like the
+    colony's own (no elves, no mechanoids); Medieval Overhaul's first, then those not natural enemies, then by name."""
     tech = {'medieval': 'Medieval', 'spacer': 'Spacer'}.get(age)
     if not tech:
         return None
     cands = [n for n, i in infos.items() if i['pid'] != RIMFOLK and not i['pid'].startswith('ludeon.')
              and not i['isPlayer'] and not i['hidden'] and i['humanlike'] and not i['permanent'] and not i['royal']
-             and i['tech'] == tech and {'Combat', 'Settlement'} <= i['groups'] and i['ext'] is None]
+             and i['tech'] == tech and {'Combat', 'Settlement'} <= i['groups'] and i['ext'] is None
+             and people_like_ours(i, kinds)]
     mo = [n for n in cands if any(x in infos[n]['pid'] for x in ('medieval.overhaul', 'medievaloverhaul', 'dankpyon'))]
     cands.sort(key=lambda n: (0 if n in mo else 1, 1 if infos[n]['natural'] else 0, n))
     return cands[0] if cands else None
@@ -752,7 +798,7 @@ def build(pool=POOL, defs_dir=DEFS, catalogue=CATALOGUE, collection=None, log=pr
         if info and info['pid'] == RIMFOLK and not info['hasGroups'] and info['unresolved']:
             info = None   # one of the hand-over peoples, whose groups are the game's parents': kept without the collection
         if info and info['pid'] == RIMFOLK and info['ext'] is None and collection:
-            lent = lend_donor(row['age'], {n: i for n, i in infos.items() if n in tables})
+            lent = lend_donor(row['age'], {n: i for n, i in infos.items() if n in tables}, kinds)
             if lent:
                 donors[name] = lent
                 info = dict(info, weights=infos[lent]['weights'], groups=infos[lent]['groups'])
@@ -789,7 +835,8 @@ def build(pool=POOL, defs_dir=DEFS, catalogue=CATALOGUE, collection=None, log=pr
         # else: some of its kinds are the game's or another mod's, whose required apparel only the collection has.
         # Hand columns, filled where empty.
         if not row['family']:
-            row['family'] = FAMILY.get(name, '')
+            # A hand-over people dresses as the people it takes its groups from (HandOverPeoples.Lend).
+            row['family'] = FAMILY.get(lent, '') if lent else FAMILY.get(name, '')
         x = main_xenotype(weights, kinds, info)
         xl = xenos[x[0]]['label'] if x and x[0] in xenos and x[0] not in ('Baseliner',) else ''
         if 'random' in xl.lower():

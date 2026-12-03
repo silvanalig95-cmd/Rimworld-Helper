@@ -211,6 +211,13 @@ public static class HandOverTests
         C(peoples.Contains("FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def, default(IdeoGenerationParms), true))") && peoples.Contains("f.hidden = false")
           && peoples.Contains("Find.FactionManager.Add(f)") && peoples.Contains("SetPrimary(faith)"), "the people made the game's way: hidden at creation, then shown, its faith the colony's, then added");
         C(peoples.Contains("HandOverMath.AllyGoodwill") && peoples.Contains("HandOverMath.OtherGoodwill("), "its relations by the rule");
+        // The census of 3 December 2026: the medieval town handed over took the elves' groups (every one a dark elf).
+        C(HandOverMath.MostlyBaseliners(1f, 1f, true) && HandOverMath.MostlyBaseliners(0.5f, 1f, true) && !HandOverMath.MostlyBaseliners(0f, 1f, true)
+          && !HandOverMath.MostlyBaseliners(1f, 0f, true) && HandOverMath.MostlyBaseliners(1f, 0f, false) && !HandOverMath.MostlyBaseliners(0.4f, 0.9f, true),
+            "a people lends its groups only when its kinds are mostly baseliners, by their own and, where they take them, the people's xenotypes");
+        C(peoples.Contains("&& PeopleLikeOurs(d))") && peoples.Contains("k.race != ThingDefOf.Human") && peoples.Contains("PawnGroupKindDefOf.Combat && g.kindDef != PawnGroupKindDefOf.Settlement")
+          && peoples.Contains("ModsConfig.BiotechActive && !HandOverMath.MostlyBaseliners(KindBaseliners(k), PeopleBaseliners(d), k.useFactionXenotypes)"),
+            "and only when every kind of its fighting and town groups is a human of the game's own race: no elves, animals or mechanoids for a town the colony was");
         C(ho.Contains("s.SetFaction(people)") && ho.Contains("\"cachedMat\"") && ho.Contains("wasSpawnedViaGravShipLanding = false"),
             "the settlement theirs, its look cleared, a gravship-landed home closed Rimfolk's way");
         C(ho.Contains("people.leader = head") && ho.Contains("ColonyEnd.HandedOver") && ho.Contains("TownKind.Former") && ho.Contains("KeepFor.Former") && ho.Contains("FoundingMath.KindHandedOver"),

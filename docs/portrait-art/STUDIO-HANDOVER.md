@@ -63,6 +63,11 @@ doesn't work anymore". The two projects and who owns what:
   asked for faction pictures and chose the list first ("Only the list for now (A)"): nothing in the records, the lists
   or the game reads it yet, no record field or list column is added, and a `raider` look is not in `looks.csv`; a
   faction word in the lists (B) and raiders' pictures (C) wait for the player. No other catalogue file changed.
+  The same day two rows changed: the medieval hand-over people (`Rimfolk_People_Medieval`) now takes the groups of VFE
+  Medieval 2's civil clan (family `clan`), not the dark elves' (a fault in the game, fixed: a town the colony was takes
+  another people's groups only when they are humans, mostly baseliners, with no animals or mechanoids among its fighters),
+  and the spacer one (`Rimfolk_People_Spacer`) keeps the game's outlander groups (family `outlander`), as Rimsenal's
+  spacers bring mechanoids.
 
 - **Rimfolk, the review of the portraits in the game (2 December 2026, `docs/review-portraits-game.md`).** No file
   format changed: records.xml, missing.csv, people.csv, variants-wanted.csv, deleted.csv, corrections.csv, training.csv

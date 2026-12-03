@@ -12,8 +12,9 @@ namespace ColonyCouncil
     /// outlander parent, so their groups, caravans and town defenders are the game's own), peaceful, human, not hidden,
     /// never a permanent enemy, no fixed name and no royal titles. A save that holds one needs Rimfolk from then on (the
     /// game drops a people whose def is missing, with an error), which the hand-over window says. With a mod of a
-    /// medieval (or spacer) people loaded, Medieval Overhaul's first, its pawn groups and traders are lent to Rimfolk's
-    /// people of that age at startup, so their gear is of the age (a soft integration: nothing else is touched).
+    /// medieval (or spacer) people of humans loaded (mostly baseliners, no animals or mechanoids among their fighters),
+    /// Medieval Overhaul's first, its pawn groups and traders are lent to Rimfolk's people of that age at startup, so their
+    /// gear is of the age (a soft integration: nothing else is touched).
     /// </summary>
     [StaticConstructorOnStartup]
     public static class HandOverPeoples
@@ -63,8 +64,9 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A loaded mod's people of that age (Medieval Overhaul's first), peaceful, human and not the Empire's kind, with
-        /// fighting and town groups: its pawn groups and traders are Rimfolk's people's of that age too, so their gear is
-        /// the age's. None loaded: the game's tribal (or outlander) kinds, as the defs say.
+        /// fighting and town groups of people like the colony's own (<see cref="PeopleLikeOurs"/>): its pawn groups and
+        /// traders are Rimfolk's people's of that age too, so their gear is the age's. None loaded: the game's tribal (or
+        /// outlander) kinds, as the defs say.
         /// </summary>
         private static void Lend(FactionDef to, TechLevel tech)
         {
@@ -72,7 +74,8 @@ namespace ColonyCouncil
             var donor = DefDatabase<FactionDef>.AllDefsListForReading
                 .Where(d => d != null && !IsOursDef(d) && !Peoples.IsOursDef(d) && !d.isPlayer && !d.hidden && d.humanlikeFaction && !d.permanentEnemy && !d.HasRoyalTitles && d.techLevel == tech
                             && d.modContentPack != null && !d.modContentPack.IsCoreMod && !d.modContentPack.IsOfficialMod && d.pawnGroupMakers != null
-                            && d.pawnGroupMakers.Any(g => g?.kindDef == PawnGroupKindDefOf.Combat) && d.pawnGroupMakers.Any(g => g?.kindDef == PawnGroupKindDefOf.Settlement))
+                            && d.pawnGroupMakers.Any(g => g?.kindDef == PawnGroupKindDefOf.Combat) && d.pawnGroupMakers.Any(g => g?.kindDef == PawnGroupKindDefOf.Settlement)
+                            && PeopleLikeOurs(d))
                 .OrderByDescending(d => MedievalOverhaul(d) ? 1 : 0).ThenBy(d => d.naturalEnemy ? 1 : 0).ThenBy(d => d.defName, StringComparer.Ordinal).FirstOrDefault();
             if (donor == null) return;
             to.pawnGroupMakers = donor.pawnGroupMakers;
@@ -81,6 +84,33 @@ namespace ColonyCouncil
             if (!donor.visitorTraderKinds.NullOrEmpty()) to.visitorTraderKinds = donor.visitorTraderKinds;
             if (Prefs.DevMode) Log.Message("[Rimfolk] " + to.defName + " takes its people's kinds from " + donor.defName + " (" + donor.modContentPack.Name + ").");
         }
+
+        /// <summary>
+        /// Its fighting and town groups are people like the colony's own: each kind in them a person of the game's own human
+        /// race (no animals, mechanoids or another race), and at least half of them baseliners by the kind's and the people's
+        /// own xenotype chances. A people of elves (every one a dark elf) or one whose groups bring mechanoids would make the
+        /// colony's town theirs: the faction census of 3 December 2026 found the medieval town handed over dressed and born
+        /// as dark elves while the elves' mod was on.
+        /// </summary>
+        private static bool PeopleLikeOurs(FactionDef d)
+        {
+            foreach (var g in d.pawnGroupMakers)
+            {
+                if (g == null || (g.kindDef != PawnGroupKindDefOf.Combat && g.kindDef != PawnGroupKindDefOf.Settlement) || g.options == null) continue;
+                foreach (var o in g.options)
+                {
+                    var k = o?.kind;
+                    if (k == null) continue;
+                    if (k.race != ThingDefOf.Human) return false;
+                    if (ModsConfig.BiotechActive && !HandOverMath.MostlyBaseliners(KindBaseliners(k), PeopleBaseliners(d), k.useFactionXenotypes)) return false;
+                }
+            }
+            return true;
+        }
+
+        private static float KindBaseliners(PawnKindDef k) => k.xenotypeSet != null && k.xenotypeSet.Count > 0 ? k.xenotypeSet.BaselinerChance : 1f;
+
+        private static float PeopleBaseliners(FactionDef d) => d.xenotypeSet != null && d.xenotypeSet.Count > 0 ? d.xenotypeSet.BaselinerChance : 1f;
 
         private static bool MedievalOverhaul(FactionDef d)
         {

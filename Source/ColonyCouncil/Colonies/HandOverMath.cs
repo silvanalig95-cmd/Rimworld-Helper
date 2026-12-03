@@ -272,6 +272,17 @@ namespace ColonyCouncil
         /// <summary>The people's own kind by the colony's age (decision 6B): Rimfolk's own four, tribal, medieval, industrial, spacer.</summary>
         public static string DefName(WorldAge age) => "Rimfolk_People_" + age;
 
+        /// <summary>The least share of baseliners a people's kind may have to lend its groups to a town the colony was.</summary>
+        public const float LendBaseliners = 0.5f;
+
+        /// <summary>
+        /// A kind of another people is mostly baseliners: its own xenotype chances leave at least half to the baseliner, and so
+        /// do its people's when the kind takes its people's xenotypes too (1 where there are none). An elves' people (every one
+        /// a dark elf) is not.
+        /// </summary>
+        public static bool MostlyBaseliners(float kindBaseliners, float peopleBaseliners, bool usesPeoples) =>
+            Math.Min(kindBaseliners, usesPeoples ? peopleBaseliners : 1f) >= LendBaseliners;
+
         /// <summary>The key of the people's default name by the age's word ("the folk of Oakhold").</summary>
         public static string NameKey(WorldAge age) => "CC_HandOver_PeopleName_" + age;
 

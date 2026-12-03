@@ -1265,6 +1265,16 @@ most sense." So, in this order, three builds at a time:
   The player's picks: turning with Q and E and the mouse wheel too (the wheel turns instead of zooming only while a group
   is held); a click moves what fits and leaves the rest where it stands; what stands on or against a selected piece
   (pots on a table, a lamp on a wall) comes along even if not selected.
+- **Fixed (3 December 2026, found by the faction census; released with the next round): the hand-over medieval people
+  dressed as dark elves.** `HandOverPeoples.Lend` gives Rimfolk's medieval (and spacer) hand-over people the pawn groups
+  and traders of a loaded mod's people of that age; with the player's mods it picked the elves' `DevDesigner_DarkElvesFaction`
+  (first by name), whose kinds are all dark elves, so a colony handed over in the medieval age became a town of dark
+  elves; the spacer one took Rimsenal's `SpacerCivil`, whose fighting groups bring mechanoids. Now a donor's fighting and
+  town groups must be people like the colony's own (`PeopleLikeOurs`: every kind of the game's human race, mostly
+  baseliners by `HandOverMath.MostlyBaseliners`, 0.5): the medieval one takes VFE Medieval 2's civil clan, the spacer one
+  keeps the game's outlander groups. The census mirrors it (`faction_census.py`, `people_like_ours`, a hand-over people's
+  family that of its donor); the two rows rebuilt. A town handed over before keeps its people as made; new pawns of it
+  come from the new groups after a restart of the game. Tests: HandOverTests.
 - **Done (3 December 2026, 0.415.0, the player's pick "Both more often"): hail and the turns of the seasons more often.**
   Asked: "Rimfolk's hail comes about once a century; about 5 times as often would match the game's flashstorm. An early
   spring, a winter without snow and an early cold each come about one year in ten. Change them?"; picked "Hail as common
