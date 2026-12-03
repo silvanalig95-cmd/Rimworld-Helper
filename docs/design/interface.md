@@ -169,7 +169,7 @@ sections with a count that fold.
 | Council | **This week** (the inbox) | This week; the advisor's top lines; the counts that sat on the section tabs |
 | | **People** (Table, Moods, Bonds, Faiths, Houses) | Roster and Everyone become one list with the person's card in the drawer; Moods, Bonds and Faiths become modes; Dreams and Journals become sections of the person's card and filters of the Chronicle; Houses comes with stage 2d |
 | | **Council** (Offices and decrees, Ambition, Ways, Wishes, Dilemmas) | the Council section's five pages as modes |
-| | **Colony** (Overview, Calendar, Chronicle, Weather) | Priorities moves to Planning → Plan, where its cards are acted on and which already shares its "Not this"; Weather (3 December 2026) is everything the colony has recorded of the weather, a new way to look at the colony's own record (the rule, step 4) |
+| | **Colony** (Overview, Calendar, Chronicle) | Priorities moves to Planning → Plan, where its cards are acted on and which already shares its "Not this"; Weather was its fourth mode on 3 December 2026 and became the region window's Weather view the same day (below, "Weather: a view of its own") |
 | Region | **Map** (lenses Land, Stance and ties, Fortunes, Threats, Trade, Ours; Map or List) | Map; Neighbours' towns (the List under Stance); Trading posts (Trade); Raiders' camps (Threats); Hamlets (Ours); the camp and fights coming (Threats and This week) |
 | | **Peoples** (Peoples, Faces) | Peoples (since 8 November 2026 a list of peoples beside each one's page: below, "The Peoples view"); stage 2's Diplomacy page; Neighbours' "who's out there" (Faces: notables, known faces, old foes, those who left) |
 | | **Here and away** | Journeys (who of ours is away), Letters under way (messengers on the road), stage 2's Household page (who is here from outside, tasks, schemes) |
@@ -325,7 +325,7 @@ etc". The world events had been History's strip and a line each above the letter
 region map with the event's town picked but out of sight (the town past the map's reach). So the region window has a sixth
 view, World events (`UI/Region/WorldEventsView.cs`, its cards in `World/WorldSituationsPanel.cs`, its rules in
 `World/WorldEventsMath.cs`), the one exception to "five views at most" (`PagesMath.MaxViewsOf`): at 1010 wide its six tabs
-still show their names (`LayoutTests`). Each running world event is a card with what it is about (its start letter's
+still show their names (`LayoutTests`; seven since the weather joined them, below). Each running world event is a card with what it is about (its start letter's
 words), what it means for the colony and what it makes likelier or rarer, who (its people, the other side, those its letters
 name, the colonist it sent away, those it hurt), where (in words, with "Show on the map"), what has happened (its letters and
 the colony's answers with what they changed, kept as `WorldSituation.steps`; for one begun before, the answers from the
@@ -335,6 +335,36 @@ newest first, with how each ended and what came of it. The lines above the lette
 and the old address "Events" lead there. "Show" now brings the region map round to the place and pulses there, and a place
 past the map's edge gets an arrow at the edge with its name, which way and how far, whose click widens the reach where the
 map can go that far (`RegionMapView`).
+
+### Weather: a view of its own (built 3 December 2026)
+
+The player, after the weather page came as the council window's fourth Colony mode: "I think this would fit better as a tab
+under the region menu rather than under the council. And really think how to best visually represent all the information in
+the weather". So the region window has a seventh view, Weather (`UI/WeatherPage.cs`, its marks `UI/WeatherCharts.cs`, its rules
+`Weather/WeatherPageMath.cs` and `Weather/WeatherChartMath.cs`), right after the map: the land's sky beside the land. Its old
+address "Weather", its key, the search, the Overview's weather card and its "?" lead there. Seven tabs fit: in Rimfolk's own look
+each tab is as wide as its icon and word from 1010 wide, and where the window is narrower (the floating window's least, 720) the
+words show without their icons before any tab falls back to its icon alone (`SkinMath.WordsOnly`); in the game's look the tabs share
+the row alike, a name too long for its tab showing its icon with the name on hover (`LayoutTests`).
+
+The page draws the record rather than telling it, with words only where a picture can't say it, and a tooltip in plain words on
+every mark. Now: the weather's glyph, the temperature large with a chip against the usual for the hour, today's low to high as a
+bar in the temperature's colours over a usual day's range, the day's light from the sun's glow, the wind and the snow lying as
+meters, and chips for what the weather means on the map now, by the game's own measures (the crop's growth, a frost that strips
+plants, colonists out of their safe temperatures as dressed, the weather's mood, walking, shooting, rain or snow putting out fires,
+the colony's solar panels and turbines, the game's weather conditions and the record's disasters); the weather reader's words as
+theirs. The last month: each day's low to high as a bar in the temperature's colours over the usual and a usual day's range,
+freezing and the danger for people and crops faintly shaded, the coldest and warmest named, the hours of storm, rain, snow and
+fog stacked under it on the same days, a glyph a day and the wet and dry spells as brackets. The year: every recorded year by day
+as a heatmap (rows the years, sixty columns, the quadrums and this home's seasons named), coloured by the day's mean temperature or
+by what fell, the days warm enough for crops underlined, today framed in gold; under it on the same days the land's usual year
+from the twelfths' usuals, with the record's own every five days as points. The seasons as cards with diverging bars against the
+usual and the year before; the records as tiles; the disasters on a line a year by the day they came; the climate over the years
+as small bars of winters and summers against the land's usual and the growing days. The colours are tokens in UiKit's block (a
+diverging temperature scale, grey at a mild 15 °C, blue into the cold, sand, orange and red into the heat; rain blue, snow white,
+a storm amber, fog a grey hatch, growing days green), each with its legend in words. Newly kept: each day's low, high and weather
+and each disaster's day, a short line a year (`WeatherYearStrip`, ten years). A design preview is `docs/weather-tab-preview.png`
+(`Tools/weather_tab_preview.py`).
 
 ### This week: one inbox
 

@@ -88,10 +88,10 @@
     <label>previous page</label>
   </KeyBindingDef>
 
-  <!-- The colony's weather record (Source/ColonyCouncil/UI/WeatherPage.cs: Colony, Weather). -->
+  <!-- The colony's weather record (Source/ColonyCouncil/UI/WeatherPage.cs: the region window's Weather view). -->
   <KeyBindingDef ParentName="Council_KeyBase">
     <defName>Council_Key_Weather</defName>
-    <label>council: the weather</label>
+    <label>region: the weather</label>
   </KeyBindingDef>
 
 </Defs>

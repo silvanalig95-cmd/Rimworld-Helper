@@ -132,7 +132,7 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// The weather page's model (UI/WeatherPage.cs: Colony, Weather): everything the colony's own weather record holds about
+    /// The weather page's model (UI/WeatherPage.cs: the region window's Weather view): everything the colony's own weather record holds about
     /// one home, put in the page's order. Now: today so far and the spells running; the month day by day, with its counts,
     /// its coldest and warmest day and its wet and dry spells; the seasons kept, each against the land's usual and the same
     /// season a year before, with their names, grouped by year with the year's first snow; the four records with when they

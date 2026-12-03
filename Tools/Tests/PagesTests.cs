@@ -62,13 +62,15 @@ public static class PagesTests
         C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "People"), "Table", "Moods", "Bonds", "Faiths", "Renown"), "People: table, moods, bonds, ideoligions, renown");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "Council"), "Decrees", "Ambition", "Ways", "Wishes", "Dilemmas"),
             "Council: offices and decrees, ambition, ways, wishes, dilemmas");
-        C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "Colony"), "Overview", "Calendar", "Chronicle", "Weather"), "Colony: overview, calendar, chronicle, weather");
-        C(Same(PagesMath.PagesIn(RimfolkWindow.World), "Map", "Peoples", "HereAndAway", "Events", "Gods", "WorldHistory"),
-            "the region window in six views (UI 2, and World events of its own since 3 December 2026): the map first, then peoples, here and away, the world events, the colony's book of the gods, history");
-        C(Same(PagesMath.ViewsOf(RimfolkWindow.World), "Map", "Peoples", "HereAndAway", "Events", "Gods", "WorldHistory") && PagesMath.HasViews(RimfolkWindow.World),
-            "the region window's six views, each one page with its own modes and lenses as parts of its address");
-        C(PagesMath.MaxRegionViews == 6 && PagesMath.MaxViewsOf(RimfolkWindow.World) == 6 && PagesMath.MaxViewsOf(RimfolkWindow.Council) == PagesMath.MaxViews
-          && PagesMath.MaxViewsOf(RimfolkWindow.Planning) == PagesMath.MaxViews, "six views for the region window, five for the others");
+        C(Same(PagesMath.PagesIn(RimfolkWindow.Council, "Colony"), "Overview", "Calendar", "Chronicle"),
+            "Colony: overview, calendar, chronicle (the weather is the region window's since 3 December 2026)");
+        C(Same(PagesMath.PagesIn(RimfolkWindow.World), "Map", "Weather", "Peoples", "HereAndAway", "Events", "Gods", "WorldHistory"),
+            "the region window in seven views (UI 2, World events and the weather of their own since 3 December 2026): the map first, the home's weather beside it, then peoples, here and away, the world events, the colony's book of the gods, history");
+        C(Same(PagesMath.ViewsOf(RimfolkWindow.World), "Map", "Weather", "Peoples", "HereAndAway", "Events", "Gods", "WorldHistory") && PagesMath.HasViews(RimfolkWindow.World),
+            "the region window's seven views, each one page with its own modes and lenses as parts of its address");
+        C(PagesMath.MaxRegionViews == 7 && PagesMath.MaxViewsOf(RimfolkWindow.World) == 7 && PagesMath.MaxViewsOf(RimfolkWindow.Council) == PagesMath.MaxViews
+          && PagesMath.MaxViewsOf(RimfolkWindow.Planning) == PagesMath.MaxViews && WindowLayoutMath.MostViews == PagesMath.MaxRegionViews,
+            "seven views for the region window, five for the others, and the layout measured for seven");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Defense), "Defenses"), "the defense window has the Defenses page, and only there");
         C(Same(PagesMath.ViewsOf(RimfolkWindow.Planning), "Plan", "Base", "Making", "Rooms"), "the planning window: Plan, Base, Making, Rooms");
         C(Same(PagesMath.PagesIn(RimfolkWindow.Planning, "Plan"), "Plan", "Priorities"), "Plan: the plan, and the advisor's priorities joined to it");
@@ -92,6 +94,8 @@ public static class PagesTests
             ["Calendar"] = ("Calendar", RimfolkWindow.Council, "Colony"), ["Dreams"] = ("Chronicle", RimfolkWindow.Council, "Colony"),
             ["Journals"] = ("Chronicle", RimfolkWindow.Council, "Colony"), ["RegionMap"] = ("Map", RimfolkWindow.World, "Map"),
             ["History"] = ("Chronicle", RimfolkWindow.Council, "Colony"),
+            // The weather, the council's Colony mode until 3 December 2026: the region window's Weather view now.
+            ["Weather"] = ("Weather", RimfolkWindow.World, "Weather"),
             // A view's name opens it (on the mode last looked at in the game; its first here).
             ["People"] = ("Table", RimfolkWindow.Council, "People"), ["Council"] = ("Decrees", RimfolkWindow.Council, "Council"),
             ["Colony"] = ("Overview", RimfolkWindow.Council, "Colony")
@@ -132,7 +136,7 @@ public static class PagesTests
             ["TradingPosts"] = ("Map", "Trade", "List"), ["RaidersCamps"] = ("Map", "Threats", "List"), ["Hamlets"] = ("Map", "Ours", "List"),
             ["Peoples"] = ("Peoples", null, null), ["Diplomacy"] = ("Peoples", null, null),
             ["Letters"] = ("HereAndAway", null, null), ["Journeys"] = ("HereAndAway", null, null), ["Household"] = ("HereAndAway", null, null),
-            ["Events"] = ("Events", null, null), ["WorldHistory"] = ("WorldHistory", null, null)
+            ["Events"] = ("Events", null, null), ["WorldHistory"] = ("WorldHistory", null, null), ["Weather"] = ("Weather", null, null)
         };
         foreach (var kv in region)
         {

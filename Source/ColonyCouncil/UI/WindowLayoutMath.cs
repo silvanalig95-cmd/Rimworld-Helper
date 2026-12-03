@@ -54,8 +54,8 @@ namespace ColonyCouncil
         /// <summary>The four windows' icons at the corner's right.</summary>
         public const int CornerWindows = 4;
 
-        /// <summary>The most views a window has (PagesMath.MaxRegionViews: the region window's six; the others have five at most).</summary>
-        public const int MostViews = 6;
+        /// <summary>The most views a window has (PagesMath.MaxRegionViews: the region window's seven; the others have five at most).</summary>
+        public const int MostViews = 7;
 
         /// <summary>
         /// The window's size on a screen <paramref name="uiWidth"/> by <paramref name="uiHeight"/> units: standard (1010 by

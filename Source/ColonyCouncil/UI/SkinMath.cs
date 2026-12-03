@@ -193,6 +193,22 @@ namespace ColonyCouncil
         /// <summary>A tab's width for a label: its word, its icon and the room around them, within reason.</summary>
         public static float TabWidth(float labelW, bool icon) => Math.Max(64f, Math.Min(240f, labelW + 28f + (icon ? 24f : 0f)));
 
+        /// <summary>How wide a row of tabs this wide each is, with the gaps between them.</summary>
+        public static float RowWidth(float[] widths, int n, float gap)
+        {
+            float sum = 0f;
+            for (int i = 0; i < n; i++) sum += widths[i];
+            return sum + Math.Max(0, n - 1) * gap;
+        }
+
+        /// <summary>
+        /// Whether a row of tabs shows its words without their icons: when the tabs with icon and word don't all fit in
+        /// <paramref name="room"/> but the words alone do (a name reads better than an icon; the region window's seven tabs at
+        /// its least width). Narrower still, the tabs keep their icons and shrink alike (<see cref="Tabs"/>).
+        /// </summary>
+        public static bool WordsOnly(float[] withIcons, float[] words, int n, float room, float gap) =>
+            RowWidth(withIcons, n, gap) > room && RowWidth(words, n, gap) <= room;
+
         /// <summary>
         /// Tabs in a row <paramref name="room"/> wide: each as wide as it would like where they all fit; else shrunk alike
         /// to share the room; never under <paramref name="least"/> (the label then shows as its icon). Fills

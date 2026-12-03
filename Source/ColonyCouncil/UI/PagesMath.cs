@@ -19,7 +19,7 @@ namespace ColonyCouncil
     /// <summary>
     /// Where every page of Rimfolk's windows is: which window, which view of it (its section), in what order. Pure, so
     /// Tools/Tests can check it, and the one list the windows build their tabs and modes from (docs/design/interface.md,
-    /// "The windows and their views"). A window has at most five views (the region window six), as its tabs; a view with more than one page
+    /// "The windows and their views"). A window has at most five views (the region window seven), as its tabs; a view with more than one page
     /// shows them as its modes, at most five, as small buttons in its header. A page's name is its address: code asks
     /// for "Decrees" or "Defenses" (UI/Pages.cs) and the right window opens there, on that view and mode. Old addresses
     /// keep working (<see cref="Moved"/>): the council window's Roster and Everyone are People's table, its Dreams and
@@ -54,19 +54,22 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The region window's views at most: six since World events became a view of its own (the player, 3 December 2026:
-        /// "there should be a dedicated world event part of the ui somewhere"); its tabs still show their names at 1010 wide.
+        /// "there should be a dedicated world event part of the ui somewhere"), seven since the weather moved there from the
+        /// council window's Colony view the same day ("this would fit better as a tab under the region menu"). In Rimfolk's own
+        /// look its tabs show icon and name at 1010 wide; in the game's, a name too long for its tab shows its icon with the name
+        /// on hover (LayoutTests).
         /// </summary>
-        public const int MaxRegionViews = 6;
+        public const int MaxRegionViews = 7;
 
-        /// <summary>The most views a window may have: the region window six, the others five.</summary>
+        /// <summary>The most views a window may have: the region window seven, the others five.</summary>
         public static int MaxViewsOf(RimfolkWindow w) => w == RimfolkWindow.World ? MaxRegionViews : MaxViews;
 
         /// <summary>Every page, window by window and view by view, in the order of their tabs and modes.</summary>
         public static readonly Page[] All =
         {
             // The council window: This week; People (table, moods, bonds, ideoligions, renown); Council (offices and
-            // decrees, ambition, ways, wishes, dilemmas); Colony (overview, calendar, chronicle, the weather the colony
-            // has recorded: UI/WeatherPage.cs, a mode of the Colony view by docs/design/interface.md's rule, step 4).
+            // decrees, ambition, ways, wishes, dilemmas); Colony (overview, calendar, chronicle). The weather the colony has
+            // recorded was the Colony view's fourth mode until it became the region window's Weather view (3 December 2026).
             new Page("Week", RimfolkWindow.Council, "Week"),
             new Page("Table", RimfolkWindow.Council, "People"),
             new Page("Moods", RimfolkWindow.Council, "People"),
@@ -81,11 +84,14 @@ namespace ColonyCouncil
             new Page("Overview", RimfolkWindow.Council, "Colony"),
             new Page("Calendar", RimfolkWindow.Council, "Colony"),
             new Page("Chronicle", RimfolkWindow.Council, "Colony"),
-            new Page("Weather", RimfolkWindow.Council, "Colony"),
-            // The region window in six views (UI 2): the map with its lenses, the peoples, who is here and who is away,
-            // the world events, the colony's book of the gods, the history. Each view is one page; its own modes and lenses are parts of its address ("Map/Trade/List",
-            // "Peoples/Faces": Modes and Lenses below).
+            // The region window in seven views (UI 2): the map with its lenses, the home's weather, the peoples, who is here
+            // and who is away, the world events, the colony's book of the gods, the history. Each view is one page; its own
+            // modes and lenses are parts of its address ("Map/Trade/List", "Peoples/Faces": Modes and Lenses below).
             new Page("Map", RimfolkWindow.World, "Map"),
+            // Everything the home has recorded of the weather, drawn (UI/WeatherPage.cs; the player, 3 December 2026: "this would
+            // fit better as a tab under the region menu"): beside the map, the land's sky beside the land. Its address, key,
+            // search entry and "?" are the ones it had as the council window's Colony mode.
+            new Page("Weather", RimfolkWindow.World, "Weather"),
             new Page("Peoples", RimfolkWindow.World, "Peoples"),
             new Page("HereAndAway", RimfolkWindow.World, "HereAndAway"),
             // The world events, running and over, each with what it is about, where, and what came of it (UI/Region/WorldEventsView.cs;

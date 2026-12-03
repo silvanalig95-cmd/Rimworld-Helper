@@ -41,9 +41,10 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// The region button's window: the Rimfolk map and everything beyond the colony, in six views (docs/design/interface.md,
+    /// The region button's window: the Rimfolk map and everything beyond the colony, in seven views (docs/design/interface.md,
     /// UI 2): Map (the region map read through six lenses, with a List for each: Land, Stance and ties, Fortunes, Threats,
-    /// Trade, Ours; UI/Region/MapView.cs), Peoples (the peoples, or their faces), Here and away (who is here from outside,
+    /// Trade, Ours; UI/Region/MapView.cs), Weather (everything the home has recorded of the weather, drawn: UI/WeatherPage.cs;
+    /// the land's sky beside its map, since 3 December 2026), Peoples (the peoples, or their faces), Here and away (who is here from outside,
     /// what is on its way, letters on the road, who of the colony's is away, missions, houses), World events (each running
     /// and ended one, what it is about, where, and what came of it; UI/Region/WorldEventsView.cs), the Gods' book (the colony's
     /// own book of the gods: what its people saw, were told and believe; Gods/GodLorePage.cs) and History (the world's
@@ -64,6 +65,7 @@ namespace ColonyCouncil
         private static List<WorldPage> BuiltIn() => new List<WorldPage>
         {
             Own(RegionView.Map, Icons.World, 0f, r => MapView.Draw(r, map)),
+            Own(RegionView.Weather, WeatherPage.Icon ?? Icons.World, 10f, WeatherPage.Draw),
             Own(RegionView.Peoples, Icons.Trust ?? Icons.People, 20f, PeoplesView.Draw),
             Own(RegionView.HereAndAway, Icons.Away ?? Icons.Visitor, 30f, HereAndAwayView.Draw),
             Own(RegionView.Events, Icons.WorldEvent ?? Icons.World, 35f, WorldEventsView.Draw),

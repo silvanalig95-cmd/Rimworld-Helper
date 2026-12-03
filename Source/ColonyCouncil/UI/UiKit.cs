@@ -380,6 +380,17 @@ namespace ColonyCouncil
         /// <summary>The qualities' colours, awful to legendary (ItemPortraitMath: the game has none), the same in either look.</summary>
         private static readonly Color[] qualityColours = Array.ConvertAll(ItemPortraitMath.QualityColours, c => Hex(c));
 
+        /// <summary>
+        /// The weather page's colours, the same in either look (both grounds are dark; Weather/WeatherChartMath.cs has their
+        /// values and why): the temperature scale's stops, cold to hot, with a grey middle at a mild temperature; and the
+        /// weather's own, rain blue, snow white, a storm amber, fog grey, days warm enough for crops green, the sun's light pale
+        /// gold. Each is drawn beside its word, icon or the scale's legend.
+        /// </summary>
+        public static readonly Color[] TempScale = Array.ConvertAll(WeatherChartMath.TempStopRgb, c => Hex(c));
+
+        public static readonly Color WxRain = Hex(WeatherChartMath.RainRgb), WxSnow = Hex(WeatherChartMath.SnowRgb), WxStorm = Hex(WeatherChartMath.StormRgb),
+            WxFog = Hex(WeatherChartMath.FogRgb), WxGrow = Hex(WeatherChartMath.GrowRgb), WxSun = Hex(WeatherChartMath.SunRgb);
+
         // ---------------- End of the tokens ----------------
 
         /// <summary>A token a step quieter (toward Faint): "likes" beside "loves", "dislikes" beside "hates".</summary>
@@ -387,6 +398,13 @@ namespace ColonyCouncil
 
         /// <summary>A token as a faint wash behind a card or a row (in force, chosen, asked for).</summary>
         public static Color Wash(Color c) => WithAlpha(c, 0.07f);
+
+        /// <summary>A temperature's colour on the weather page's scale (<see cref="TempScale"/>), blended between its two stops.</summary>
+        public static Color TempColor(float t)
+        {
+            WeatherChartMath.TempStop(t, out int i, out float f);
+            return Color.Lerp(TempScale[i], TempScale[i + 1], f);
+        }
 
         /// <summary>An advice's level by its token: harm now, bad, soon, worth knowing, an idea.</summary>
         public static Color LevelColor(AdviceLevel level)

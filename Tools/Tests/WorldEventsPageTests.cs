@@ -56,8 +56,8 @@ public static class WorldEventsPageTests
         C(Code("UI/Region/RegionView.cs").Contains("Events = \"Events\"") && Code("UI/MainTabWindow_World.cs").Contains("Own(RegionView.Events, Icons.WorldEvent ?? Icons.World, 35f, WorldEventsView.Draw)"),
             "its tab, with the world events' icon, between Here and away and the Gods' book");
         C(keyed.TryGetValue("CC_Tab_Events", out var tab) && tab == "World events", "its tab reads \"World events\"");
-        C(PagesMath.ViewsOf(RimfolkWindow.World).Count <= PagesMath.MaxViewsOf(RimfolkWindow.World) && PagesMath.MaxViewsOf(RimfolkWindow.World) == 6,
-            "six views in the region window, its tabs still showing their names at 1010 wide (LayoutTests)");
+        C(PagesMath.ViewsOf(RimfolkWindow.World).Count <= PagesMath.MaxViewsOf(RimfolkWindow.World) && PagesMath.MaxViewsOf(RimfolkWindow.World) == 7,
+            "seven views in the region window since the weather joined it, its tabs still showing their names (LayoutTests)");
         string article = PagesMath.ArticleOf("Events");
         C(article == "Council_Alm_C_WorldSituations" && File.ReadAllText(Path.Combine(root, "Defs", "AlmanacArticleDefs", "Almanac_WorldSituations.xml")).Contains("<defName>" + article + "</defName>"),
             "its \"?\" opens the Almanac's page on world events");
@@ -77,7 +77,7 @@ public static class WorldEventsPageTests
         C(((string)misc.Element("description")).Contains("world events running and over"), "the region button's words (on the bar and under More) name the world events");
         C(keyed.TryGetValue("CC_Win_What_World", out var what) && what.Contains("world events"), "the corner's icon for the region window names them");
         string guide = File.ReadAllText(Path.Combine(root, "Defs", "AlmanacArticleDefs", "Almanac_Guide.xml"));
-        C(guide.Contains("The region window has six views") && guide.Contains("World events: each one running or over"), "Start here names the view");
+        C(guide.Contains("The region window has seven views") && guide.Contains("World events: each one running or over"), "Start here names the view");
         string alm = File.ReadAllText(Path.Combine(root, "Defs", "AlmanacArticleDefs", "Almanac_WorldSituations.xml"));
         C(alm.Contains("The region window's World events tab has a page of its own for them") && alm.Contains("Show on the map"), "the Almanac's page on world events says where they are");
         C(view.Contains("Nav.Filters(RegionView.Events,") && view.Contains("public static void Show(int situationId)") && view.Contains("scroll.y = Mathf.Max(0f, y - 6f);"),
