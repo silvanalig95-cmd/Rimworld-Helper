@@ -981,7 +981,7 @@ namespace ColonyCouncil
         /// </summary>
         public static void DrawInCircle(Rect r, Texture tex, Rect view)
         {
-            var a = GUIUtility.AlignRectToDevice(r, out int wPx, out int hPx);
+            var a = OnScreenPixels(r, out int wPx, out int hPx);
             if (wPx <= 0 || hPx <= 0 || a.width <= 0f || a.height <= 0f) return;
             // One screen pixel in this rect's own units (the interface scale and any zoom in between).
             float ux = a.width / wPx, uy = a.height / hPx;
@@ -995,6 +995,36 @@ namespace ColonyCouncil
                 float fx = (float)left / wPx, fw = (float)cols / wPx, fy = 1f - (float)(top + rows) / hPx, fh = (float)rows / hPx;
                 GUI.DrawTextureWithTexCoords(strip, tex, new Rect(view.x + fx * view.width, view.y + fy * view.height, fw * view.width, fh * view.height));
             }
+        }
+
+        /// <summary>
+        /// The rect set on whole screen pixels: its corners taken to the screen (the interface scale and the windows'
+        /// offsets in between), rounded, and brought back, with how many pixels wide and tall it is there. Under a turned
+        /// matrix (a head tilted on its body) nothing lines up with the screen's rows, so it is cut on whole units instead.
+        /// GUIToScreenPoint and ScreenToGUIPoint are in both 1.6 and 1.7 (1.7 has no AlignRectToDevice with pixel counts).
+        /// </summary>
+        private static Rect OnScreenPixels(Rect r, out int wPx, out int hPx)
+        {
+            var m = GUI.matrix;
+            if (Mathf.Abs(m.m01) <= 1e-4f && Mathf.Abs(m.m10) <= 1e-4f)
+            {
+                var s0 = GUIUtility.GUIToScreenPoint(new Vector2(r.xMin, r.yMin));
+                var s1 = GUIUtility.GUIToScreenPoint(new Vector2(r.xMax, r.yMax));
+                float x0 = Mathf.Round(s0.x), y0 = Mathf.Round(s0.y), x1 = Mathf.Round(s1.x), y1 = Mathf.Round(s1.y);
+                wPx = Mathf.RoundToInt(x1 - x0);
+                hPx = Mathf.RoundToInt(y1 - y0);
+                // Only as far as it makes sense (a few times the rect's own size either way); else whole units, below.
+                if (wPx > 0 && hPx > 0 && wPx < r.width * 8f + 2f && wPx > r.width / 8f - 2f && hPx < r.height * 8f + 2f && hPx > r.height / 8f - 2f)
+                {
+                    var g0 = GUIUtility.ScreenToGUIPoint(new Vector2(x0, y0));
+                    var g1 = GUIUtility.ScreenToGUIPoint(new Vector2(x1, y1));
+                    var a = Rect.MinMaxRect(g0.x, g0.y, g1.x, g1.y);
+                    if (a.width > 0f && a.height > 0f && Mathf.Abs(a.x - r.x) < 2f + r.width && Mathf.Abs(a.y - r.y) < 2f + r.height) return a;
+                }
+            }
+            wPx = Mathf.Max(1, Mathf.RoundToInt(r.width));
+            hPx = Mathf.Max(1, Mathf.RoundToInt(r.height));
+            return r;
         }
 
         private static Texture2D MakeCircle(int size, float innerFraction)

@@ -1069,7 +1069,7 @@ most sense." So, in this order, three builds at a time:
   (https://claude.ai/artifact/USoFNhxCqYoGi5Zm3qccWt, built from the session's scratchpad by a small script; the
   Workshop BBCode text and the shot list of 14 screenshots to take are in `docs/mod-page/`). Its numbers are of
   0.380.0; when the player sends screenshots they go into its gallery. Each is merged and released on its own.
-- **Under way (3 December 2026, the player's go): every window reviewed for looks.** The player, after the preview of
+- **Done (3 December 2026, 0.411.0 and 0.412.0, the player's go): every window reviewed for looks.** The player, after the preview of
   hired work and skills: "that's such an awesome UI!! please review all the current uis you have created for improvements
   like these. however, you don't only have to change for the sake of changing something, it should be an improvement and
   where things are already looking good and up to the standard, you can keep as is." And: "in your mockup, for example the
@@ -1113,6 +1113,47 @@ most sense." So, in this order, three builds at a time:
   person's faction or `raider` counts a little nearer (about 1.5, deciding among pictures that fit about equally well,
   never over a different hair colour, skin or age), a picture with a word the person lacks a little further (about 0.75),
   and any picture may go to anyone it fits best.
+- **To do when the player asks (3 December 2026): the hired help out of the defense window.** The player: "also i think
+  the hired help doesn't make sense under the defense menu, since it doesn't just include defensive options." The Hired
+  help page (`PagesMath.All`, `new Page("Hired", RimfolkWindow.Defense, "Hired")`) holds the guards, escorts and bounties
+  but also the work and skills (crews, harvest hands, haulers, a doctor, a master, a tamer) and the world and goods
+  (scouts, a guide, a messenger, orders, commissions). Proposed, waiting for the player's word: (1, the lead's pick) a
+  fifth view of the council window, "Hired help", after Colony: the council hires, pays and keeps the contracts, and the
+  window has four views of the five it may have; (2) a view of the region window beside Peoples, as the hired come from
+  the peoples, though it already has the seven views it may have; (3) a window of its own with a button on the bar. In
+  each, the page keeps its address "Hired", its "?" and its Almanac page, and the defense page keeps a line "Guards,
+  escorts and bounties" that opens it.
+- **To do when the player asks (3 December 2026): camps without a fixed pause.** The player: "i don't think there should
+  be a "cooldown" for camps, there chance should allow for variety, two or more camps in short time or stretches without
+  them." (With a screenshot of Here and away: "The last left not long ago; the next comes 15 days after at the soonest,
+  in 11.3 days.") Now: after a camp leaves none may come for a rest (`CampCrowdMath.GapDays`: Rare 22 days, Usual 15,
+  Many 5, Crowded 1; shorter for a hospitable colony, `campGap`, and a remote home, `TravelLand.GapFactor`), then a
+  chance each day (`DailyChance`: 3%, 5%, 12%, 30%). Proposed, waiting for the player's word: no rest at all, a chance
+  each day lowered so as many camps come in a year on average as now (about Rare 1.8%, Usual 2.9%, Many 7.5%,
+  Crowded 23%); the hospitable colony and the remote home then raise that chance instead of shortening the rest. At
+  Usual the next camp would then come within a week of the last one leaving about one time in five, and an
+  80-day stretch without one about one time in ten. "What stopped a camp" no longer lists the pause. The other rules
+  stay: none in the first twenty days (the player may want that gone too), as many at once as the setting and the land
+  take, none while there is danger, extreme weather or a hazard on the map.
+- **To do when the player asks (3 December 2026): the shortcuts to Rimfolk's settings easier to find.** The player:
+  "i know we added quicker shortcuts to the rimfolk settings somewhere, but i can't find them". Answered where they are
+  (0.300.0): "Rimfolk settings..." on the right-click menu of every Rimfolk panel on the map (`HudPanel`), the
+  "Settings" button on the Council at a glance panel's bar (`HudCouncil.HeaderButtons`, only while that panel is on),
+  "Rimfolk settings (portraits)..." on the large portrait's right-click menu (`InspectPortrait`), and a key of the
+  player's choosing (Options, Keyboard, "Rimfolk's settings: open", `Council_Key_Settings`, no key at first). Offered,
+  waiting for the player's word: a gear button in the title bar of each Rimfolk window (council, region, planning,
+  defense), beside its "?", that opens the settings at the part about that window.
+- **To do when the player asks (3 December 2026): Rimfolk's settings kept in the save.** The player: "are rimfolk
+  settings stored in the save or locally on the laptop? i'd rather have everything in the save". Answered: on the laptop,
+  as every mod's settings are (`CouncilSettings : ModSettings`, written by `ColonyCouncilMod.WriteSettings` to the game's
+  Config folder, `Mod_<id>_ColonyCouncilMod.xml`), the on-screen panels' layout too (`HudLayout.Save`); the colony's own
+  records are in the save. Proposed, waiting for the player's word: each game keeps its own copy of the settings in its
+  save (a game component writing `CouncilSettings`' 467 values under its own node), in force while that game is loaded;
+  a save from before takes the settings on the laptop the first time it loads and keeps them from then on; a new game
+  starts from the settings last used (the laptop's copy is the starting point for new games, and the settings window
+  opened from the main menu changes that starting point); the window says at its top that its settings are this
+  colony's own. Left on the laptop unless the player wants them in the save too, as they belong to the computer: the
+  portrait library's folder, the panels' places on the screen, the text scale.
 - **To do when the player asks (3 December 2026): meals a poor cook made.** The player: "When a meal causes food
   poisoning because of incompetent cooks, is this randomly generated once the pawn eats the meal, or is this actually
   kind of set on the meal themselves? Because if yes, then these meals should then no longer be eaten by the pawns.
@@ -1133,6 +1174,42 @@ most sense." So, in this order, three builds at a time:
   idea, not built: a warden's talks over some days that win the slave over (their
   trust and opinion of the colony, suppression easing), ending in the slave asking to stay free, or asking to go home
   to their people when the talks fail.
+- **Done (3 December 2026, 0.412.0, the player's request; two fixes the player reported the same day): the windows' looks,
+  part two, round portraits without lines, the base map sharp.** The other four groups of the review (verdicts in
+  `docs/ui-review/council-colony.md`, `dialogs.md`, `defense.md`, `hud-tabs.md`, previews beside them, tests
+  `UiReviewCouncilColonyTests`, `UiReviewDialogsTests`, `UiReviewDefenseTests`, `UiReviewHudTabsTests`). The council's
+  Council and Colony views (`UiKitCouncilColony.cs`: offices' competence as a bar and the appoint menu's pictures,
+  ambition goals by their things and a meeting's faces, the calendar's days by what they are about and their keeping by
+  its picture on the pill, the chronicle's, wishes' and overview's lines by who or what, the dilemmas' letters by their
+  own look; kept: decrees, ways, Dreams and Journals). The dialogs (`UiKitDialogs.cs`: a camp's talk and card, a feast,
+  a gift, founding, handing over, landing, the newcomers, the trade window, the market's money columns, the sales table,
+  a journey's steps, a role's clothes, the news, the search, a journal; kept: choosing a journey, a rider's pack, the
+  guest check, a scenario start). The defense window and the hired help (`UiKitDefense.cs`, `DefenseLooksMath.cs`: gaps
+  as rows of ten marks with a pill, threats by the game's pictures, hostile peoples as chips, the fighters as one bar
+  with faces, what stands as chips, the outer wall as a meter, a line's verdict as a pill and strength by its parts,
+  plans' pieces as chips, the planner's costs as have/need chips; the hired chips in Rimfolk's look, a bounty's hunted
+  by face; fixed: the bounty card cut short with its pay under it, "1 have no weapon"; `DefenseSurvey` and
+  `DefenseLineFacts` keep the fighters and each kind's commonest building, not saved). The HUD, tabs and settings
+  (`UiKitHudTabs.cs`, `UiKitHudTabsMath.cs`: the colonist bar's own marks and the draft command on the work panel,
+  vitals by the meal and medicine held most of, Following by faces and icons, a break and bleeding by the game's marks,
+  the edit bar's and options' panel icons, the Mood tab headed by the face, a picture for every settings section).
+  `Tools/preview_icons.py` gained the defences', threats', HUD marks' and dialogs' names; the services' previews were
+  drawn again with the game's icons (the wiki's "Short bow.png" is a screenshot of its page, so the bows try the
+  game's texture first).
+  The player the same day, two reports, fixed here: "pawn images are still often displaying with these strange lines
+  inbetween. it always looks good on the pawn overview and the bottom left large image, i guess just whenever it's in
+  this circle." `UiKit.DrawInCircle` cut a round picture into strips at fractions of a pixel (2.5 units each); the
+  screen puts each strip on whole pixels by itself, so neighbouring strips left a row of the light disc between them or
+  overlapped, the picture off by part of a pixel at each seam. Now the circle is set on whole screen pixels
+  (`UiKit.OnScreenPixels`: its corners taken to the screen by `GUIUtility.GUIToScreenPoint`, rounded and brought back
+  by `ScreenToGUIPoint`, both in 1.6 and 1.7; 1.7 has no `AlignRectToDevice` with pixel counts, which the ApiDiff
+  caught; a turned picture or anything odd falls back to whole units) and cut on whole pixel rows (`CircleStripsMath`: one row a strip up to 28 pixels,
+  never more than 28 strips), each strip's part of the picture read from the same rows (`CircleStripsTests`). And: "i
+  like the base image but it's very blurry". The Base page's map (`BaseMiniMap`) was a picture of one pixel a cell
+  stretched five or six times; now the cells' colours are worked out once per review and the picture made with each
+  cell a block of the pixels it takes on the screen (`BaseMiniMapMath.PixelsPerCell`, at most 12 a cell and 2048 a
+  side; `BaseMiniMapSharpTests`), so it stays sharp whatever smooths it. Not tried in the game: both fixes are checked
+  by their math and code; the player's next screenshots tell.
 - **Done (3 December 2026, 0.411.0, the player's request): the windows' looks, part one.** The review asked for under
   "Under way" above, four of its eight groups, each with a verdict per page in `docs/ui-review/` (keep, or improve: what
   and why), a preview (`docs/ui-review-<group>-preview.png`, drawn with the game's icons through `Tools/preview_icons.py`)
@@ -1154,8 +1231,7 @@ most sense." So, in this order, three builds at a time:
   face; the letter window's people chip, the help by the game's medicine and food, faces in its menus; the item and
   weapon cards' colonist by face; the Almanac's expansion parts by the game's expansion icons; the portrait About
   window's pills and distance bars; kept: the card window, the colonist card, the gods' card, which shows nothing new).
-  Still to come: the council's Council and Colony views, the dialogs (both under way), the defense window with the
-  hired help, and the HUD, inspect tabs and settings.
+  The other four groups came in 0.412.0 (above).
 - **Done (3 December 2026, 0.410.0, the player's request): hired help with the world and goods.** The services' fourth
   part (`docs/hired-work.md`, "The world and goods"; knobs in `ServiceMath.cs`'s block of that name; `HiredWorldTests`):
   a third group of tiles. Scouts (1 to 3, out 4, 7 or 12 days within half the ground they cover; a find 55 in 100 for

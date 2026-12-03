@@ -5,6 +5,18 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Windows with the game's own pictures, part two
+
+*3 December 2026, version 0.412.0*
+
+- The council's Council and Colony views, the dialogs, the defense window with the hired help, the panels on the map, the pawn tabs and the settings were reviewed for looks: where a line names a thing, a people, a place or a person, the game's own picture or the person's face now stands beside it, and pages that were already clear were kept as they were.
+- The calendar shows each day by what it is about (a face, both faces for a wedding, the enemy's people, the crop, the animal, the faith) and how a day is kept by its picture on its pill; the Chronicle's and the Overview's lines show who or what they are about.
+- Prices and money show as silver chips in a camp's talk, a feast, a gift, the sales table and Rimfolk's trade window, and the goods traded as chips by their own pictures and counts.
+- The defense window draws each gap as a row of ten marks with its state as a pill, the fighters as one bar with their faces, what stands as chips with counts, and a line's strength by its parts; the planner's costs show what is needed and what is in store.
+- The panels on the map show the colonist bar's own idle, break and medical rest marks and the draft command, the vitals show the meal and the medicine the colony holds most of, and every settings section has its picture.
+- Fixed: round portraits showed thin lines across the face, as the circle was cut into strips at fractions of a pixel; it is now cut on whole screen pixels. The Base page's map was blurry; it is now made as sharp as it is shown.
+- Fixed: a bounty card was cut short with its pay under it, and the defense window's count of fighters without a weapon read "1 have no weapon".
+
 ## Windows with the game's own pictures, part one
 
 *3 December 2026, version 0.411.0*
