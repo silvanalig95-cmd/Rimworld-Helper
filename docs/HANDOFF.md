@@ -1108,6 +1108,17 @@ most sense." So, in this order, three builds at a time:
   the world (scouts who find places, a guide for a journey, a messenger), goods (an order for goods a people brings,
   a commission of a piece by their craftsman), and the board itself (a request board where offers arrive and
   contracts are kept, in the region window).
+  The player's go (3 December 2026): "Yes, I like this a lot. Please go ahead with the defense ones first, as I kind of
+  need these right now." So: the request board, guards on contract, caravan and exploration escorts, a watch for a
+  season; built on the bounty's frame once it is merged. Their balance rules, binding for every hired service: "the
+  prices should be according, and maybe it's not that easy to find a specific person for the job ... We can just do
+  an initial setup, and then if it's too OP or so, we can adjust. And what I also don't necessarily want, that I can
+  just then basically order pawns for my colony ... But I also don't want to rule out that some of these contractors
+  might also join my colony under special circumstances. It should be possible for this to happen occasionally, but
+  not the default ... by default, these contracts ... hired services, should always be NPCs that I cannot control, but
+  that I maybe house or provide just supplies or just pay." Prices that cost something real, answers not guaranteed,
+  the balance numbers in one place to tune, hired people never under the player's control, and joining the colony
+  only rarely, by circumstance, never for pay.
 - **Under way (3 December 2026, the player's request): someone comes for an enemy that has stayed on the land a long
   time.** The player: "So on these drones that are now on my map for a long time, are there any mechanics that can
   trigger, I don't know, other factions or characters or whatever to come in and just kill them, you know, because
