@@ -31,6 +31,16 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.418.1</version>
+        <date>4 December 2026</date>
+        <title>What others are doing, as RimHUD shows your own</title>
+        <points>
+          <li>With RimHUD, Rimfolk's line for what a visitor, a trader, someone from a camp or a raider is doing now looks the same as your colonists' Activity line: it starts at the left, with RimHUD's own word "Activity" and the task in bold, and no longer sits on the right.</li>
+          <li>It still says what their group is there for, such as "At their camp: standing". If you have also ticked RimHUD's own Activity line for other people in RimHUD's settings, keep only one of the two, or the line shows twice.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.418.0</version>
         <date>3 December 2026</date>
         <title>Camps that work through the day</title>

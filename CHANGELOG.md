@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## What others are doing, as RimHUD shows your own
+
+*4 December 2026, version 0.418.1*
+
+- With RimHUD, Rimfolk's line for what a visitor, a trader, someone from a camp or a raider is doing now looks the same as your colonists' Activity line: it starts at the left, with RimHUD's own word "Activity" and the task in bold, and no longer sits on the right.
+- It still says what their group is there for, such as "At their camp: standing". If you have also ticked RimHUD's own Activity line for other people in RimHUD's settings, keep only one of the two, or the line shows twice.
+
 ## Camps that work through the day
 
 *3 December 2026, version 0.418.0*

@@ -64,6 +64,11 @@ public static class NpcDoingTests
         C(NpcDoingMath.Compose("Visiting the colony", "wandering.") == "Visiting the colony: wandering.", "a group's words before a plain job's");
         C(NpcDoingMath.Compose(null, "sitting by the camp fire.") == "Sitting by the camp fire.", "a task alone, capitalized as the game writes it");
         C(NpcDoingMath.Compose("Leaving", null) == "Leaving." && NpcDoingMath.Compose("Leaving.", "") == "Leaving.", "a group's words alone end with one full stop");
+        C(NpcDoingMath.HudLine("Activity", "At their camp: standing.") == "Activity: <b>At their camp: standing</b>",
+            "in RimHUD's panel, as its own Activity line: the word, then the line in bold without its full stop");
+        C(NpcDoingMath.HudLine(null, "Leaving.") == "Activity: <b>Leaving</b>" && NpcDoingMath.HudLine("Aktivität", " Leaving. ") == "Aktivität: <b>Leaving</b>",
+            "RimHUD's own word when it has one, else Activity");
+        C(NpcDoingMath.HudLine("Activity", null) == null && NpcDoingMath.HudLine("Activity", " . ") == null, "nothing to say, no line in RimHUD's panel");
         C(NpcDoingMath.Compose(null, null) == null && NpcDoingMath.Compose("  ", "") == null, "nothing to say, no line");
         C(NpcDoingMath.Compose("Attending party", "standing.") == "Attending party: standing.", "the lord's own report goes first, as the game writes it for its own");
         C(NpcDoingMath.AlreadyShown("Equipped: club\nWandering.", "wandering.") && !NpcDoingMath.AlreadyShown("Equipped: club", "wandering.")
@@ -223,6 +228,8 @@ public static class NpcDoingTests
         string hudDefs = File.ReadAllText(Path.Combine(root, "Defs", "Misc", "Council_RimHUD_More.xml"));
         C(hud.Contains("public static class RimHud_Doing") && hud.Contains("!NpcDoing.Applies(pawn)") && hud.Contains("NpcDoing.LineFor(pawn)"),
             "RimHUD's panel (it stands in for the inspect text) has the same line, blank for the colony's own");
+        C(Regex.IsMatch(hud, @"return \(null, NpcDoingMath\.HudLine\(word, line\)") && hud.Contains("\"RimHUD.Model.Info.Activity\".TryTranslate("),
+            "drawn as RimHUD's own Activity line: no label (RimHUD then writes it from the left), RimHUD's own word, in bold");
         C(hudDefs.Contains("<defClass>ColonyCouncil.RimHud_Doing</defClass>") && Regex.IsMatch(hudDefs, @"<RimHUD\.CustomValueDef MayRequire=""jaxe\.rimhud"">\s*<defName>Council_Hud_Doing</defName>"),
             "its widget def, loaded only with RimHUD");
         string mods = File.ReadAllText(Path.Combine(root, "docs", "player-mods", "mods.tsv"));

@@ -1242,6 +1242,16 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
+- **Fixed (4 December 2026, 0.418.1, the player's report): what others are doing, in RimHUD's style.** The player,
+  with two screenshots (Rimfolk's RimHUD line "Doing ... At their camp: standing." on the right beside Equipped, and
+  RimHUD's own "Activity: <bold>Cleaning trash</bold>"): "the actions of the NPCs are still right-aligned, they should be
+  exactly the same as my colonists, left-aligned and in bold." From RimHUD's source (the player's RimHUD.dll, read
+  only): `ValueWidget` puts the value on the right only when the line has a label; its own `ActivityValue` has none and
+  writes "Activity: <b>task</b>" from the left. `RimHud_Doing` (`Integrations/RimHudMore.cs`) now returns no label and
+  `NpcDoingMath.HudLine`: RimHUD's own word (`RimHUD.Model.Info.Activity`, so in the player's language; else
+  `CC_Hud_Doing`, now "Activity"), then the line in bold without its full stop. Same text size (Small). The Almanac's
+  RimHUD section says to use this line or RimHUD's Activity ticked for others, not both. Not seen in the game. Tests:
+  NpcDoingTests.
 - **Done (3 December 2026, 0.417.0, the player's go "Build it now"): move a group of things together.** The player, with a screenshot of a
   dining table, its eight chairs and two flower pots: "It would be really awesome if I had ways to easier move certain
   items on the map. For example, here, if I could either drag and, hold and drag, select the table and all the chairs

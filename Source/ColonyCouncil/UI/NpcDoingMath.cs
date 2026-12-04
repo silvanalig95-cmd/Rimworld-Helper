@@ -73,6 +73,20 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// The line in RimHUD's panel, drawn as RimHUD draws its own Activity line for the colony's people (the player, 4 December
+        /// 2026: "they should be exactly the same as my colonists, left-aligned and in bold"): RimHUD's word, then the line in
+        /// bold without its closing full stop ("Activity: <b>At their camp: standing</b>"). A RimHUD line with no label is drawn
+        /// from the left over the whole width; one with a label puts its value on the right. Null when there is nothing to say.
+        /// </summary>
+        public static string HudLine(string word, string line)
+        {
+            line = line?.Trim().TrimEnd('.').TrimEnd();
+            if (string.IsNullOrEmpty(line)) return null;
+            word = string.IsNullOrWhiteSpace(word) ? "Activity" : word.Trim();
+            return word + ": <b>" + line + "</b>";
+        }
+
+        /// <summary>
         /// Whether the inspect text already says it (the game, in a version that shows the line for everyone, or another mod
         /// that does): the job's own words found in it, whatever their case.
         /// </summary>

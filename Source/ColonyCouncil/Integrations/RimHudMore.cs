@@ -32,8 +32,9 @@ namespace ColonyCouncil
     /// <summary>
     /// What someone who isn't the colony's is doing (UI/NpcDoing.cs): a visitor, a trader, a camper, a raider, another
     /// people's animal. RimHUD's panel stands in for the game's inspect text, where the same line shows without it; for the
-    /// colony's own it stays blank (RimHUD's own activity line shows theirs). The whole line is the tooltip, for a value cut
-    /// short in RimHUD's cell.
+    /// colony's own it stays blank (RimHUD's own activity line shows theirs). Drawn the same as that line: no label, so
+    /// RimHUD writes it from the left, with RimHUD's own word for it and the line in bold (NpcDoingMath.HudLine). The whole
+    /// line is the tooltip, for a line cut short in a narrow panel.
     /// </summary>
     public static class RimHud_Doing
     {
@@ -43,7 +44,8 @@ namespace ColonyCouncil
                 return (null, null, null, null, null);
             string line = NpcDoing.LineFor(pawn);
             if (line.NullOrEmpty()) return (null, null, null, null, null);
-            return ("CC_Hud_Doing".Translate(), line, () => line, null, null);
+            string word = "RimHUD.Model.Info.Activity".TryTranslate(out TaggedString own) ? own.ToString() : "CC_Hud_Doing".Translate().ToString();
+            return (null, NpcDoingMath.HudLine(word, line), () => line, null, null);
         }
     }
 
