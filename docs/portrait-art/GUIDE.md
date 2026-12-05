@@ -1,6 +1,6 @@
 # Rimfolk portraits: the guide
 
-Last changed: 5 December 2026 (a god's place backdrop only in a room given to the god, not behind everyone in a living
+Last changed: 5 December 2026 (the catalogue's kinds checked against their real genes: the animal-headed and other fantasy races drawn whole, without a human body under the head, and a new `body` column the Studio's planner can use; a god's place backdrop only in a room given to the god, not behind everyone in a living
 room where a piece is dedicated; 3 December 2026: in "About this picture" a click or right-click on a picture shows one of the next pictures for them or deletes it for good; 2 December 2026: the review of the portraits in the game: a picture made for one of your people by name shows for them on the starting pawns' page already and never for a namesake of the other sex, "Choose another picture" is greyed out where their picture is the only one that fits, and a creature with no picture is listed in `missing.csv` even before the library has any creature pictures; 28 November 2026: the catalogue has looks for the other mods' animals and creatures too, waves 3 and 4, so Rimfolk Studio can plan their pictures; 0.318.4: "Pick again" for one colonist on the large portrait's menu, and once for every colonist in the settings; 0.306.1: no Pokémon in missing.csv; 0.306.0: a new picture that fits one of your people nearly exactly becomes theirs by itself; 0.305.0: dismiss a variant from the large portrait's menu, and a picture made for a name is free in a save where no one has that name; 0.304.0: painted conditions such as asleep or wounded, and the game's people list `people.csv`; before it the lists, styles and scripts come with Rimfolk Studio; before it the characters' fourth round, the creatures' variety round, pointed ears for the fantasy races, the Pokémon out of the creature lists, and 0.303.0: the gods' pictures). This guide is
 kept up to date with every change to the portrait kit (the player, 23 November 2026: "keeps the whole step-by-step
 procedure on track and documented with what it does ... when it changes, please update it"). It comes with every kit
@@ -118,6 +118,11 @@ kinds, baseliners about half:
   creepjoiner, conjoined-twin and spirit races), each kind topped up by the same rule whatever your save holds, to the
   ages and skins it has fewest of. Every kind runs through all nine lists, so painting only some of them still gives
   each kind its share.
+  Since 5 December 2026 the catalogue (`catalogue/kinds.csv`) has every kind's look from its real genes and, for the
+  fantasy races, their whole body below the head (column `body`: fur, scales, bark or chitin, the hands, the build, a
+  tail or wings), so an animal-headed kind is no longer painted as an animal head on a human body. Lists the Studio
+  plans once its planner reads that column carry it; pictures already painted keep their rows. Phytokins and ocularkin
+  are women only.
 - `characters-17` to `20`: the likeliest colonists, 800 people: 60% baseliners, the rest the commonest kinds, nearly
   all young, adult or middle-aged. Most are broad (no role, look or mark, so any pawn of their kind, sex, age and skin
   can have them) but every face has one to three details of its own written in its row (a crooked nose, freckles, jug

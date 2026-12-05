@@ -56,6 +56,25 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **Catalogue (5 December 2026): every kind's look from its genes, and a new last column `body` in `kinds.csv`.**
+  Asked from the Studio's chat: no human body under an animal head, and every kind checked against its real genes.
+  - `body` (after `notes`): the whole body below the head in plain, lowercase, comma-separated phrases, without the
+    kind's name in front (what covers the neck, shoulders, chest and arms; the hands; the build and stance; a tail
+    or wings). Filled for all 52 kinds with `farFromHuman` yes and for 14 others whose body differs visibly (the
+    genie, neanderthal, pigskin, yttakin, starjack, the four fairies, the avaloi, stoneborn, the coastal merren, the
+    uhlan and the wolfman); empty for the rest. `look` never contradicts it. The planner can say it after the look
+    wherever the picture shows more than the face, in place of `shape`'s "on a slim body" wording.
+  - `look`, `shape`, `sign`, `features`, `skins`, `hairColours`, `hair`, `beards` and `genes` rewritten for 59
+    kinds (58 new looks) from their genes: Alpha Genes, the Vanilla Races Expanded mods and Det's Xenotypes from
+    their files; Awakened Apes and Rimsenal from the gene lists on their Workshop pages; Paws of Interest from its
+    gene names and pictures. No look names a human body or face for a kind that has none.
+  - `farFromHuman` now yes for the animusen (a fox's face), fleetkind, helixan and lycan, no for the wolfman (the
+    lycan is the furred night form, the wolfman the day form with chest fur). `humanLooking` unchanged.
+  - `sexes` now `female` for the gauranlenkin, animakin, poluxkin and ocularkin (their genes make them women)
+    and for Paws of Interest's Marshmallow.
+  - `guessed` yes for 22 kinds (49 before); no xenotype was missing.
+  No tool changed (`catalogue_words.py` does not read the column; `save_census.py` keeps it).
+  The Studio: sync `kinds.csv` and use `body` in the planner.
 - **Catalogue (3 December 2026): `factions.csv`, the faction catalogue.** New file in `docs/portrait-art/catalogue`,
   kept here by `Tools/PortraitArt/faction_census.py` (tests `test_factions.py`): every humanlike faction of the player's
   enabled mods, Rimfolk's peoples among them, 91 rows (the game 24, other mods 40, Rimfolk 27), with the columns
@@ -286,6 +305,18 @@ key, `god:<Key>:<age>` ... `godbeast:<Key>`):
 Rimfolk Studio since 24 November 2026 (its `plan_batches.py` for people, `plan_creatures.py` for creatures,
 `plan_gods.py` for the gods), from its copy of `docs/portrait-art/catalogue/` (`creatures.csv` kept here by
 `creature_census.py`); a list must be kept as long as pictures made from it exist.
+
+**The kinds catalogue** `docs/portrait-art/catalogue/kinds.csv` (kept here; UTF-8 without a byte-order mark, LF,
+comma-separated, quoted where needed, lists inside a cell `;`-separated):
+`kind,slug,race,mod,label,saveCount,spawn,weight,wave,sexes,ages,lifeExpectancy,ageingGenes,ageless,farFromHuman,
+humanLooking,skins,hairColours,hairNoun,hair,beards,builds,eras,roles,genes,alwaysLooks,look,shape,sign,features,
+guessed,notes,body`, one row for each xenotype of the player's enabled mods and each humanlike race besides the
+human. `look` starts "a <label>:" and says the face and head; `shape` the head or body's shape in a few words;
+`sign` what makes the kind recognisable; `features` record words (`pointedEars longEars horns tusks fur scales
+gills glowingEyes markings tail snout`); `body` (since 5 December 2026) the whole body below the head in
+plain phrases with no kind name in front, filled for every `farFromHuman` kind and for others whose body differs,
+else empty; `guessed` `yes` while the genes are not seen in a save or the mod's own files. The columns before
+`humanLooking` hold no commas or quotes (Tools/Tests `PortraitEarsTests` reads them plainly).
 
 **The faction catalogue** `docs/portrait-art/catalogue/factions.csv` (since 3 December 2026; kept here by
 `faction_census.py`, read by nothing yet; like the catalogue's other files UTF-8 without a byte-order mark, LF,
