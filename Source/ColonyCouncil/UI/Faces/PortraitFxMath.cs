@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using Mv = ColonyCouncil.PortraitFxStyle;
+using Pt = ColonyCouncil.PortraitFxPattern;
+using Rh = ColonyCouncil.PortraitFxRhythm;
 
 namespace ColonyCouncil
 {
@@ -520,22 +523,22 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>The flash of a lightning in a version as it shows on the picture, from the map's own (0 to 1): once, flickering twice or three times, the light lingering.</summary>
+        /// <summary>
+        /// The flash of a lightning in a version as it shows on the picture, from the map's own (0 to 1), by the version's
+        /// motion (<see cref="Motion"/>): once; flickering hard and quickly; flickering softly; the light lingering;
+        /// flickering hard and slowly; flickering softly as it lingers.
+        /// </summary>
         public static float Flash(int version, float mapFlash, float clock)
         {
             mapFlash = Clamp(mapFlash, 0f, 1f);
-            switch (version % 6)
+            var m = Motion(PortraitFx.Lightning, version);
+            double f = m.speed > 0f && Math.Abs(m.speed - 1f) > 0.001f ? Math.Pow(mapFlash, m.speed) : mapFlash;
+            if (m.depth > 0f && m.swayRate > 0f)
             {
-                case 1:
-                case 4:
-                    return mapFlash * (float)(0.75 + 0.25 * Math.Sign(Math.Sin(clock * 38.0)));
-                case 2:
-                    return mapFlash * (float)(0.7 + 0.3 * Math.Abs(Math.Sin(clock * 22.0)));
-                case 3:
-                    return (float)Math.Sqrt(mapFlash);
-                default:
-                    return mapFlash;
+                double s = Math.Sin(clock * m.swayRate);
+                f *= m.style == Mv.Sway ? 1 - m.depth + m.depth * Math.Abs(s) : 1 - m.depth + m.depth * Math.Sign(s);
             }
+            return Clamp((float)f, 0f, 1f);
         }
 
         /// <summary>
@@ -637,6 +640,486 @@ namespace ColonyCouncil
             }
         }
 
+        // ---------------- Motion by version ----------------
+
+        /// <summary>
+        /// How each version of an effect moves (the player, 5 December 2026: "what is more important is, that there's
+        /// different kind of animations and angles and intervals and patterns ... And not just the same, so to say, rain
+        /// pattern over and over again"): its way of moving, its angle, its rhythm over time and its pattern over the
+        /// picture. For falling and drifting pieces, how each piece moves (a piece keeps its version's motion from the moment
+        /// it comes in, so a new version changes only the pieces still to come); for the sky's light, how it changes over
+        /// time. The version after an effect's own is Quiet Wonders' where it lends its pictures (snow, leaves, petals,
+        /// fireflies, moths). The effects after <see cref="PortraitFx.Lightning"/> move their own way.
+        /// </summary>
+        public static PortraitFxMotion Motion(PortraitFx fx, int version)
+        {
+            int n = Versions(fx), v = version < 0 ? 0 : version > n ? version % (n + 1) : version;
+            switch (fx)
+            {
+                case PortraitFx.Rain:
+                    // A fine even rain; long streaks driven steeply, heavier and lighter in turn; big drops in drifting
+                    // shafts as showers pass; a near-upright drizzle, wafting; a gusty rain whose angle swings; rain in
+                    // sweeping sheets.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, speed: 1.1f, slant: 14f, rhythm: Rh.Pulses, period: 7f, depth: 0.35f);
+                        case 2: return M(Mv.Straight, slant: -6f, rhythm: Rh.Volleys, period: 9f, depth: 0.5f, pattern: Pt.Columns);
+                        case 3: return M(Mv.Sway, speed: 0.8f, sway: 0.025f, swayRate: 1.3f, slant: -16f);
+                        case 4: return M(Mv.Straight, slant: 4f, swing: 14f, swayRate: 0.55f, rhythm: Rh.Waves, period: 5f, depth: 0.3f);
+                        case 5: return M(Mv.Straight, slant: 6f, swing: 4f, swayRate: 0.3f, rhythm: Rh.Pulses, period: 4f, depth: 0.25f, pattern: Pt.Sheets);
+                        default: return M(Mv.Straight);
+                    }
+                case PortraitFx.Snow:
+                    // Flakes swaying in flurries that thicken and thin; big flakes tumbling slowly with a wide sway; fine
+                    // flakes swirling in small eddies; star flakes zigzagging; clumps falling straighter and faster, in
+                    // patches; sleet straight, fast and slanted; Quiet Wonders' flakes drifting, thicker to windward.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Tumble, speed: 0.8f, sway: 0.06f, swayRate: 0.75f);
+                        case 2: return M(Mv.Eddy, speed: 0.85f, sway: 0.07f, scale: 0.3f, gust: 0.4f, gustEvery: 7f);
+                        case 3: return M(Mv.Pendulum, speed: 2f, sway: 0.05f, swayRate: 1.8f, rhythm: Rh.Pulses, period: 9f, depth: 0.3f);
+                        case 4: return M(Mv.Straight, speed: 1.35f, slant: 6f, pattern: Pt.Clusters);
+                        case 5: return M(Mv.Straight, speed: 2.6f, slant: 14f, rhythm: Rh.Pulses, period: 5f, depth: 0.3f);
+                        case 6: return M(Mv.Sway, sway: 0.04f, swayRate: 0.9f, rhythm: Rh.Waves, period: 18f, depth: 0.4f, gust: 0.3f, gustEvery: 10f, pattern: Pt.Windward);
+                        default: return M(Mv.Sway, sway: 0.025f, swayRate: 1.3f, rhythm: Rh.Waves, period: 14f, depth: 0.35f);
+                    }
+                case PortraitFx.Whiteout:
+                    // The white haze driven across in waves; driven fast in bursts; slower and settling; swirling; flat and still.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Stream, speed: 1.7f, rhythm: Rh.Volleys, period: 5f, depth: 0.4f, gust: 0.5f, gustEvery: 5f);
+                        case 2: return M(Mv.Stream, speed: 0.8f, slant: 12f, rhythm: Rh.Pulses, period: 7f, depth: 0.3f);
+                        case 3: return M(Mv.Eddy, speed: 0.9f, sway: 0.05f, swayRate: 0.7f);
+                        case 4: return M(Mv.Straight, speed: 0.5f);
+                        default: return M(Mv.Stream, rhythm: Rh.Waves, period: 9f, depth: 0.25f);
+                    }
+                case PortraitFx.Hail:
+                    // Volleys every few seconds; big stones heavier and lighter in turn, bouncing high; driven slanting
+                    // with trails; long gaps between volleys, thicker to windward; a fine pelting without a bounce.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, speed: 1.1f, rhythm: Rh.Pulses, period: 7f, depth: 0.4f, bounce: 0.35f);
+                        case 2: return M(Mv.Straight, slant: 20f, bounce: 0.2f);
+                        case 3: return M(Mv.Straight, rhythm: Rh.Volleys, period: 6f, depth: 0.75f, pattern: Pt.Windward, bounce: 0.2f);
+                        case 4: return M(Mv.Straight, speed: 0.9f, slant: 10f, rhythm: Rh.Waves, period: 3f, depth: 0.2f);
+                        default: return M(Mv.Straight, rhythm: Rh.Volleys, period: 4f, depth: 0.6f, bounce: 0.25f);
+                    }
+                case PortraitFx.Hurricane:
+                    // The debris streaming straight; lifted and dropped in waves of gusts; spinning in loops; spray in
+                    // bursts; swirled about. The rain's angle a little steeper or flatter with each.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Tumble, speed: 0.85f, sway: 0.55f, swayRate: 2.2f, slant: 6f, rhythm: Rh.Waves, period: 4f, depth: 0.4f, gust: 0.5f, gustEvery: 4f);
+                        case 2: return M(Mv.Spiral, sway: 0.35f, swayRate: 4.5f, spin: 2.2f, slant: -4f);
+                        case 3: return M(Mv.Stream, speed: 1.4f, slant: 10f, rhythm: Rh.Volleys, period: 3.5f, depth: 0.6f);
+                        case 4: return M(Mv.Eddy, sway: 0.5f, scale: 0.35f, slant: -8f, rhythm: Rh.Pulses, period: 6f, depth: 0.3f, gust: 0.7f, gustEvery: 6f);
+                        default: return M(Mv.Stream, sway: 0.08f, swayRate: 3f);
+                    }
+                case PortraitFx.PetalStorm:
+                    // Swirling in wide loops; in small quick loops; a whirl that wanders over the picture; streaming in
+                    // waves of gusts; lifted by warm air; streaming straight and fast.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Spiral, speed: 1.15f, sway: 0.12f, swayRate: 2.6f, spin: 1.6f);
+                        case 2: return M(Mv.Vortex, speed: 0.6f, sway: 0.5f, scale: 0.3f);
+                        case 3: return M(Mv.Stream, sway: 0.04f, swayRate: 1.5f, slant: -4f, rhythm: Rh.Waves, period: 5f, depth: 0.4f, gust: 0.8f, gustEvery: 5f);
+                        case 4: return M(Mv.Updraft, speed: 0.8f, sway: 0.08f, swayRate: 0.9f, lift: 1f, scale: 0.35f);
+                        case 5: return M(Mv.Stream, speed: 1.7f, sway: 0.03f, swayRate: 2f, spin: 0.6f, slant: 6f);
+                        default: return M(Mv.Spiral, sway: 0.25f, swayRate: 1.1f);
+                    }
+                case PortraitFx.Rainbow:
+                    // Steady; brightening and fading slowly; coming and going with the light; brightening now and then as
+                    // the sun breaks through; dimmed now and then by a passing cloud.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, rhythm: Rh.Pulses, period: 20f, depth: 0.25f);
+                        case 2: return M(Mv.Straight, rhythm: Rh.Waves, period: 14f, depth: 0.4f);
+                        case 3: return M(Mv.Straight, rhythm: Rh.Volleys, period: 26f, depth: 0.3f);
+                        case 4: return M(Mv.Straight, rhythm: Rh.Dips, period: 18f, depth: 0.5f);
+                        default: return M(Mv.Straight);
+                    }
+                case PortraitFx.AshRain:
+                    // Ash swaying down; with embers rising among it, thicker and thinner in turn; heavy ash falling straight
+                    // and fast; light ash floating with lazy swings, lifted by updrafts; ash driven sideways in bands.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Sway, sway: 0.03f, swayRate: 0.8f, rhythm: Rh.Pulses, period: 10f, depth: 0.3f);
+                        case 2: return M(Mv.Straight, speed: 1.9f, spin: 0.4f, slant: 8f);
+                        case 3: return M(Mv.Updraft, speed: 0.6f, sway: 0.05f, swayRate: 0.6f, lift: 1f, scale: 0.3f);
+                        case 4: return M(Mv.Stream, sway: 0.02f, swayRate: 1.5f, slant: 55f, rhythm: Rh.Waves, period: 8f, depth: 0.3f, gust: 0.5f, gustEvery: 6f, pattern: Pt.Bands);
+                        default: return M(Mv.Sway, sway: 0.035f, swayRate: 1.2f);
+                    }
+                case PortraitFx.PsychicRain:
+                    // The drops and their glints: falling plainly, the glints still; throbbing, the glints in patches; leaning
+                    // against the wind, in bands; falling slowly and wafting, the glints rising; in volleys and sheets.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, rhythm: Rh.Pulses, period: 2.6f, depth: 0.45f, pattern: Pt.Clusters);
+                        case 2: return M(Mv.Straight, slant: -24f, lift: 0.5f, pattern: Pt.Bands);
+                        case 3: return M(Mv.Sway, speed: 0.6f, sway: 0.04f, swayRate: 0.9f, lift: 1f);
+                        case 4: return M(Mv.Straight, slant: 10f, rhythm: Rh.Volleys, period: 6f, depth: 0.6f, pattern: Pt.Sheets);
+                        default: return M(Mv.Straight);
+                    }
+                case PortraitFx.HealingRain:
+                    // The drops and the motes rising from them: plainly; wafting slowly, the motes rising gently; in soft
+                    // waves, the motes rising quickly; in drifting shafts of light; wafting in long waves, thicker to windward.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Sway, speed: 0.75f, sway: 0.03f, swayRate: 0.8f, lift: 0.6f);
+                        case 2: return M(Mv.Straight, slant: -8f, lift: 1.4f, rhythm: Rh.Pulses, period: 8f, depth: 0.4f);
+                        case 3: return M(Mv.Straight, speed: 1.2f, lift: 0.4f, pattern: Pt.Columns);
+                        case 4: return M(Mv.Sway, sway: 0.02f, swayRate: 1.2f, lift: 0.8f, rhythm: Rh.Waves, period: 12f, depth: 0.5f, pattern: Pt.Windward);
+                        default: return M(Mv.Straight, lift: 1f);
+                    }
+                case PortraitFx.Darkness:
+                    // The shadow's wisps drifting; drifting back the other way, slowly, the dark deepening and lifting;
+                    // swirling; the dark breathing; the dark creeping in from the edges and drawing back.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, speed: 0.6f, slant: 160f, rhythm: Rh.Pulses, period: 16f, depth: 0.15f);
+                        case 2: return M(Mv.Eddy, speed: 1.8f, sway: 0.04f, swayRate: 0.3f);
+                        case 3: return M(Mv.Straight, speed: 0.8f, rhythm: Rh.Pulses, period: 10f, depth: 0.2f);
+                        case 4: return M(Mv.Straight, speed: 0.7f, slant: -30f, rhythm: Rh.Waves, period: 14f, depth: 0.35f, pattern: Pt.Edges);
+                        default: return M(Mv.Straight);
+                    }
+                case PortraitFx.Leaves:
+                    // A gentle flutter; spinning down like seeds; a pendulum zigzag, the fall slowing at each end of the
+                    // swing; tumbling fast in the wind; several let go together in a gust, then a pause; one leaf at a time
+                    // at long intervals; swirling in eddies; each leaf its own way; Quiet Wonders' leaves gliding to and
+                    // fro, thicker to windward.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Spiral, speed: 1.25f, sway: 0.035f, swayRate: 5.5f, spin: 6f);
+                        case 2: return M(Mv.Pendulum, speed: 2.1f, sway: 0.11f, swayRate: 1.5f, spin: 0f);
+                        case 3: return M(Mv.Tumble, speed: 1.5f, sway: 0.03f, swayRate: 3.2f, spin: 3f, slant: 40f, gust: 0.6f, gustEvery: 6f);
+                        case 4: return M(Mv.Sway, sway: 0.05f, swayRate: 1.6f, rhythm: Rh.Volleys, period: 8f, depth: 0.85f, gust: 0.7f, gustEvery: 8f);
+                        case 5: return M(Mv.Sway, speed: 0.9f, sway: 0.07f, swayRate: 0.8f, spin: 0.6f, rhythm: Rh.Sparse, period: 5f, depth: 0.3f);
+                        case 6: return M(Mv.Eddy, sway: 0.12f, scale: 0.4f, gust: 0.3f, gustEvery: 9f);
+                        case 7: return M(Mv.Mixed, sway: 0.06f, swayRate: 1.5f, rhythm: Rh.Pulses, period: 10f, depth: 0.3f);
+                        case 8: return M(Mv.Pendulum, speed: 1.8f, sway: 0.07f, swayRate: 1.1f, spin: 0f, rhythm: Rh.Waves, period: 12f, depth: 0.35f, pattern: Pt.Windward);
+                        default: return M(Mv.Sway, sway: 0.04f, swayRate: 1.3f);
+                    }
+                case PortraitFx.Petals:
+                    // Petals (and the pollen with them) in a quick flutter; in slow spirals; carried up in warm air; in a
+                    // small zigzag, more and fewer in turn; swirling in eddies; tumbling, several let go together in a
+                    // breeze; Quiet Wonders' petals drifting, thicker to windward.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Spiral, speed: 0.75f, sway: 0.045f, swayRate: 0.9f, spin: 0.5f);
+                        case 2: return M(Mv.Updraft, sway: 0.02f, swayRate: 1f, lift: 1f, scale: 0.35f);
+                        case 3: return M(Mv.Pendulum, speed: 2f, sway: 0.06f, swayRate: 2.2f, rhythm: Rh.Pulses, period: 8f, depth: 0.35f);
+                        case 4: return M(Mv.Eddy, sway: 0.06f, scale: 0.3f, gust: 0.5f, gustEvery: 8f);
+                        case 5: return M(Mv.Tumble, speed: 1.2f, sway: 0.03f, swayRate: 2.8f, spin: 2f, slant: 28f, rhythm: Rh.Volleys, period: 6f, depth: 0.6f);
+                        case 6: return M(Mv.Sway, sway: 0.03f, swayRate: 1.1f, rhythm: Rh.Waves, period: 10f, depth: 0.3f, pattern: Pt.Windward);
+                        default: return M(Mv.Sway, sway: 0.035f, swayRate: 1.9f);
+                    }
+                case PortraitFx.Fireflies:
+                    // Wandering; hovering low near the ground; drifting upward together; darting quickly and stopping;
+                    // big ones floating in slow loops; small ones all but still, twinkling, more and fewer in turn; Quiet
+                    // Wonders' in a few groups.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Hover, speed: 0.5f, sway: 0.008f, swayRate: 1.2f, pattern: Pt.Low);
+                        case 2: return M(Mv.Rise, speed: 0.6f, sway: 0.012f, swayRate: 0.8f, lift: 1f, pattern: Pt.Low);
+                        case 3: return M(Mv.Dart, swayRate: 1.7f);
+                        case 4: return M(Mv.Spiral, speed: 0.4f, sway: 0.03f, swayRate: 0.4f);
+                        case 5: return M(Mv.Hover, speed: 0.12f, sway: 0.004f, swayRate: 2.5f, rhythm: Rh.Pulses, period: 7f, depth: 0.35f);
+                        case 6: return M(Mv.Wander, speed: 0.8f, pattern: Pt.Clusters);
+                        default: return M(Mv.Wander);
+                    }
+                case PortraitFx.Moths:
+                    // Round the light: tight quick orbits; wide loops in and out; erratic darting; a big slow flapper; many,
+                    // coming and going; Quiet Wonders' in figures of eight. Their wing beat by version.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Orbit, speed: 0.65f, sway: 0.45f, swayRate: 20f, scale: 1.7f);
+                        case 2: return M(Mv.Dart, sway: 0.3f, swayRate: 28f);
+                        case 3: return M(Mv.Orbit, speed: 0.4f, sway: 0.2f, swayRate: 9f, scale: 1.2f);
+                        case 4: return M(Mv.Orbit, speed: 1.2f, sway: 0.25f, swayRate: 30f, scale: 0.9f, rhythm: Rh.Pulses, period: 6f, depth: 0.45f);
+                        case 5: return M(Mv.Spiral, speed: 0.9f, sway: 0.25f, swayRate: 22f, scale: 1.2f);
+                        default: return M(Mv.Orbit, speed: 1.4f, sway: 0.15f, swayRate: 24f, scale: 0.55f);
+                    }
+                case PortraitFx.Dust:
+                    // Gusts in pulses; rolling low near the ground in hops; streaming in bands, rising a little; eddies;
+                    // sparse and slow.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Tumble, speed: 0.75f, sway: 0.06f, swayRate: 5f, pattern: Pt.Low);
+                        case 2: return M(Mv.Stream, speed: 1.1f, sway: 0.02f, swayRate: 1.2f, slant: -10f, pattern: Pt.Bands);
+                        case 3: return M(Mv.Eddy, speed: 0.8f, sway: 0.12f, scale: 0.35f, gust: 0.3f, gustEvery: 7f);
+                        case 4: return M(Mv.Sway, speed: 0.45f, sway: 0.02f, swayRate: 0.7f);
+                        default: return M(Mv.Stream, sway: 0.04f, swayRate: 2f, rhythm: Rh.Pulses, period: 4f, depth: 0.35f, gust: 0.6f, gustEvery: 4f);
+                    }
+                case PortraitFx.CloudShadows:
+                    // The shadows' pace, size and way across: steady; big and slow, slanting, thickening and thinning; small
+                    // and quick, the other slant, in gusts; a big cloud now and then; huge and slow in long waves.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, speed: 0.75f, slant: 18f, scale: 1.35f, rhythm: Rh.Pulses, period: 20f, depth: 0.3f);
+                        case 2: return M(Mv.Straight, speed: 1.5f, slant: -22f, scale: 0.8f, gust: 0.5f, gustEvery: 9f);
+                        case 3: return M(Mv.Straight, speed: 1.15f, slant: 8f, scale: 1.15f, rhythm: Rh.Volleys, period: 16f, depth: 0.5f);
+                        case 4: return M(Mv.Straight, speed: 0.55f, slant: -6f, scale: 1.55f, rhythm: Rh.Waves, period: 30f, depth: 0.35f);
+                        default: return M(Mv.Straight);
+                    }
+                case PortraitFx.LowSun:
+                    // Steady; dimmed now and then by a passing cloud; its glow breathing; thin high cloud in long waves; a
+                    // slow throb; long gaps between clouds, the glow breathing slowly.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, rhythm: Rh.Dips, period: 11f, depth: 0.45f);
+                        case 2: return M(Mv.Straight, sway: 0.06f, swayRate: 0.8f);
+                        case 3: return M(Mv.Straight, rhythm: Rh.Waves, period: 24f, depth: 0.2f);
+                        case 4: return M(Mv.Straight, rhythm: Rh.Pulses, period: 7f, depth: 0.12f);
+                        case 5: return M(Mv.Straight, sway: 0.03f, swayRate: 0.5f, rhythm: Rh.Dips, period: 18f, depth: 0.3f);
+                        default: return M(Mv.Straight);
+                    }
+                case PortraitFx.Moonlight:
+                    // Steady; a slow shimmer; the halo swelling and shrinking; behind drifting cloud, dimmed as it passes;
+                    // in long slow waves.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, rhythm: Rh.Pulses, period: 25f, depth: 0.12f);
+                        case 2: return M(Mv.Straight, sway: 0.08f, swayRate: 0.5f);
+                        case 3: return M(Mv.Straight, speed: 1.6f, rhythm: Rh.Dips, period: 14f, depth: 0.5f);
+                        case 4: return M(Mv.Straight, rhythm: Rh.Waves, period: 20f, depth: 0.2f);
+                        default: return M(Mv.Straight);
+                    }
+                case PortraitFx.Aurora:
+                    // The curtains: rippling at an even pace; broad folds rolling slowly in long waves; tight folds
+                    // rippling fast the other way; a calm band brightening and fading; deep waves in surges; folds
+                    // drifting back, dimming now and then.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, speed: 0.6f, sway: 0.1f, swayRate: 0.5f, scale: 0.6f, rhythm: Rh.Waves, period: 22f, depth: 0.3f);
+                        case 2: return M(Mv.Straight, speed: 1.6f, sway: 0.05f, swayRate: 2.2f, spin: -1f, scale: 1.6f);
+                        case 3: return M(Mv.Straight, speed: 0.4f, sway: 0.03f, swayRate: 0.3f, rhythm: Rh.Pulses, period: 12f, depth: 0.35f);
+                        case 4: return M(Mv.Straight, speed: 1.2f, sway: 0.12f, swayRate: 1.4f, scale: 0.8f, rhythm: Rh.Volleys, period: 9f, depth: 0.5f);
+                        case 5: return M(Mv.Straight, speed: 0.9f, sway: 0.08f, swayRate: 0.8f, spin: -1f, scale: 1.3f, rhythm: Rh.Dips, period: 15f, depth: 0.4f);
+                        default: return M(Mv.Straight, sway: 0.07f, swayRate: 1.1f);
+                    }
+                case PortraitFx.Eclipse:
+                    // Steady; the rim shimmering; the rim's glow swelling and shrinking; light coming and going behind thin
+                    // cloud; dimmed now and then by a passing cloud.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, rhythm: Rh.Pulses, period: 6f, depth: 0.2f);
+                        case 2: return M(Mv.Straight, sway: 0.05f, swayRate: 0.4f);
+                        case 3: return M(Mv.Straight, rhythm: Rh.Waves, period: 18f, depth: 0.3f);
+                        case 4: return M(Mv.Straight, rhythm: Rh.Dips, period: 12f, depth: 0.4f);
+                        default: return M(Mv.Straight);
+                    }
+                case PortraitFx.Toxic:
+                    // The specks and the haze: swaying down; rising from the ground, the haze thickening and thinning;
+                    // swirling, the haze drifting back quickly; slow clumps in patches, in long waves; the haze alone,
+                    // slow, thinning now and then.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Rise, speed: 0.8f, sway: 0.015f, swayRate: 0.9f, lift: 1f, rhythm: Rh.Pulses, period: 14f, depth: 0.25f);
+                        case 2: return M(Mv.Eddy, speed: 1.6f, sway: 0.04f, slant: -10f, scale: 0.3f);
+                        case 3: return M(Mv.Straight, speed: 0.6f, rhythm: Rh.Waves, period: 20f, depth: 0.3f, pattern: Pt.Clusters);
+                        case 4: return M(Mv.Straight, speed: 0.4f, rhythm: Rh.Dips, period: 16f, depth: 0.4f);
+                        default: return M(Mv.Sway, sway: 0.012f, swayRate: 1.3f, slant: 6f);
+                    }
+                case PortraitFx.HeatWave:
+                    // The shimmer: steady; wide and slow in waves; fine and quick; in pulses; rising in bursts.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Sway, sway: 1.4f, swayRate: 2f, rhythm: Rh.Waves, period: 8f, depth: 0.4f);
+                        case 2: return M(Mv.Sway, sway: 0.7f, swayRate: 4.5f, scale: 1.4f);
+                        case 3: return M(Mv.Sway, sway: 1.2f, swayRate: 2.6f, rhythm: Rh.Pulses, period: 5f, depth: 0.35f);
+                        case 4: return M(Mv.Sway, sway: 0.9f, swayRate: 3.5f, spin: -1f, rhythm: Rh.Volleys, period: 7f, depth: 0.5f);
+                        default: return M(Mv.Sway, sway: 1f, swayRate: 3f);
+                    }
+                case PortraitFx.Lightning:
+                    // The flash (Flash): once; flickering hard and quickly; flickering softly; lingering; flickering hard
+                    // and slowly; flickering softly as it lingers.
+                    switch (v)
+                    {
+                        case 1: return M(Mv.Straight, swayRate: 38f, depth: 0.25f);
+                        case 2: return M(Mv.Sway, swayRate: 22f, depth: 0.3f);
+                        case 3: return M(Mv.Hover, speed: 0.5f);
+                        case 4: return M(Mv.Straight, swayRate: 13f, depth: 0.3f);
+                        case 5: return M(Mv.Sway, speed: 0.7f, swayRate: 30f, depth: 0.15f);
+                        default: return M(Mv.Straight);
+                    }
+                default:
+                    return M(Mv.Straight);
+            }
+        }
+
+        private static PortraitFxMotion M(PortraitFxStyle style, float speed = 1f, float sway = 0f, float swayRate = 0f, float swing = 0f, float spin = 1f, float slant = 0f,
+            float lift = 0f, PortraitFxRhythm rhythm = PortraitFxRhythm.Steady, float period = 0f, float depth = 0f, float gust = 0f, float gustEvery = 0f,
+            PortraitFxPattern pattern = PortraitFxPattern.Even, float scale = 1f, float bounce = 0f) =>
+            new PortraitFxMotion
+            {
+                style = style, speed = speed, sway = sway, swayRate = swayRate, swing = swing, spin = spin, slant = slant, lift = lift, rhythm = rhythm, period = period,
+                depth = depth, gust = gust, gustEvery = gustEvery, pattern = pattern, scale = scale, bounce = bounce
+            };
+
+        /// <summary>A number 0 to 1 for a person and an effect, where its rhythms and gusts start in their cycles, so two people's are seldom in step.</summary>
+        public static double Phase(int seed) => ((seed & 0x7fffffff) * 0.6180339887) % 1.0;
+
+        /// <summary>
+        /// How many of an effect's pieces are about at <paramref name="clock"/> against its usual number, in its version's
+        /// rhythm: steady; in pulses, more and fewer in turn; in waves, building slowly and clearing quicker; in volleys, a
+        /// burst then a lull; with dips now and then; one at a time (that is the pieces' own count, here 1). Always
+        /// continuous over time, never below 0, and 1 on average over a cycle, so the effect's strength still follows its
+        /// level. The sky's light uses it for its brightness.
+        /// </summary>
+        public static float Rhythm(in PortraitFxMotion m, float clock, int seed)
+        {
+            if (m.period <= 0f || m.depth <= 0f) return 1f;
+            double x = 2 * Math.PI * (clock / m.period + Phase(seed)), d = Math.Min(1f, m.depth);
+            switch (m.rhythm)
+            {
+                case Rh.Pulses:
+                    return (float)(1 + d * (0.8 * Math.Sin(x) + 0.2 * Math.Sin(2 * x + 1.1)));
+                case Rh.Waves:
+                    return (float)(1 - d * (Math.Sin(x) + 0.5 * Math.Sin(2 * x) + Math.Sin(3 * x) / 3) / 1.45);
+                case Rh.Volleys:
+                    return (float)(1 + d * Burst(x));
+                case Rh.Dips:
+                    return (float)(1 - d * Burst(x) / 2.2);
+                default:
+                    return 1f;
+            }
+        }
+
+        /// <summary>The most a rhythm brings above the usual number (for the room its pieces need).</summary>
+        public static float Peak(in PortraitFxMotion m)
+        {
+            if (m.period <= 0f || m.depth <= 0f) return 1f;
+            float d = Math.Min(1f, m.depth);
+            switch (m.rhythm)
+            {
+                case Rh.Pulses:
+                case Rh.Waves:
+                    return 1f + d;
+                case Rh.Volleys:
+                    return 1f + 2.2f * d;
+                case Rh.Dips:
+                    return 1f + d / 2.2f;
+                default:
+                    return 1f;
+            }
+        }
+
+        /// <summary>
+        /// How hard the wind pushes a piece now against the usual, in its version's gusts (1 where it has none): a gust
+        /// coming and going every <see cref="PortraitFxMotion.gustEvery"/> seconds, calmer between, passing across the
+        /// picture from the windward side (<paramref name="along"/> 0 windward, 1 leeward). Continuous, 1 on average; a
+        /// version's volleys come with its gusts when they keep the same time.
+        /// </summary>
+        public static float Gust(in PortraitFxMotion m, float clock, int seed, float along = 0f)
+        {
+            if (m.gust <= 0f || m.gustEvery <= 0f) return 1f;
+            double x = 2 * Math.PI * (clock / m.gustEvery + Phase(seed) - 0.25 * along), g = Math.Min(1f, m.gust);
+            return (float)(1 + g * (-4.0 / 3 * Math.Cos(x) + Math.Cos(2 * x) / 3));
+        }
+
+        /// <summary>How far something drifting with the wind has come by <paramref name="clock"/> (in seconds of the usual pace), quicker in the gusts: the sum of <see cref="Gust"/> over time, so a drifting haze or cloud never jumps.</summary>
+        public static float GustTravel(in PortraitFxMotion m, float clock, int seed)
+        {
+            if (m.gust <= 0f || m.gustEvery <= 0f) return clock;
+            double x = 2 * Math.PI * (clock / m.gustEvery + Phase(seed)), g = Math.Min(1f, m.gust);
+            return (float)(clock + g * m.gustEvery / (2 * Math.PI) * (-4.0 / 3 * Math.Sin(x) + Math.Sin(2 * x) / 6));
+        }
+
+        /// <summary>
+        /// Where a new piece comes in across the picture (0 to 1) in a pattern, from two even chances: evenly; in sheets
+        /// sweeping across; in narrower bands drifting slowly; in three patches wandering; in narrow columns drifting
+        /// across; thicker toward the windward side (toward 0); thicker low (toward 1, for a height). The patterns move
+        /// with <paramref name="clock"/>, slowly and without a jump.
+        /// </summary>
+        public static float Place(PortraitFxPattern pattern, float u, float w, float clock, int seed)
+        {
+            u = Clamp(u, 0f, 1f);
+            w = Clamp(w, 0f, 0.9999f);
+            double s = Phase(seed);
+            switch (pattern)
+            {
+                case Pt.Windward:
+                    return (float)(1 - Math.Sqrt(1 - u));
+                case Pt.Low:
+                    return (float)Math.Sqrt(u);
+                case Pt.Clusters:
+                {
+                    int k = (int)(w * 3);
+                    double c = 0.5 + 0.36 * Math.Sin(clock * (0.07 + 0.03 * k) + 2.1 * k + 2 * Math.PI * s);
+                    return (float)(c + (u - 0.5) * 0.18);
+                }
+                case Pt.Columns:
+                {
+                    int k = (int)(w * 4);
+                    double c = k / 4.0 + clock * 0.012 + s;
+                    return (float)Frac(c + (u - 0.5) * 0.1);
+                }
+                case Pt.Bands:
+                    return Bend(u, 3, 0.85, clock * 0.05 + s);
+                case Pt.Sheets:
+                    return Bend(u, 1, 0.75, clock * 0.15 + s);
+                default:
+                    return u;
+            }
+        }
+
+        /// <summary>
+        /// How strongly warm air lifts a piece at <paramref name="x"/> across the picture now (0 to 1): two warm columns
+        /// <paramref name="width"/> wide drifting slowly across and round again out of sight, so the lift never jumps.
+        /// </summary>
+        public static float Updraft(float x, float clock, float width, int seed)
+        {
+            double w = Math.Max(0.05, width), s = Phase(seed), lift = 0;
+            for (int k = 0; k < 2; k++)
+            {
+                double c = -0.35 - w + Frac(clock * 0.025 + s + 0.5 * k) * (1.7 + 2 * w);
+                double d = (x - c) / w;
+                if (d > -1 && d < 1) lift += (1 - d * d) * (1 - d * d);
+            }
+            return (float)Math.Min(1, lift);
+        }
+
+        /// <summary>
+        /// The air turning in eddies <paramref name="size"/> across, slowly drifting: the push on a piece at (x, y), at
+        /// most 1 each way. Pieces close together turn together, and the eddies neither gather nor scatter them.
+        /// </summary>
+        public static void Eddy(float x, float y, float clock, float size, int seed, out float ex, out float ey)
+        {
+            double k = 2 * Math.PI / Math.Max(0.08, size), s = 2 * Math.PI * Phase(seed);
+            double ax = k * x + clock * 0.31 + s, ay = k * y - clock * 0.23 + 1.7 * s;
+            ex = (float)(Math.Sin(ax) * Math.Cos(ay));
+            ey = (float)(-Math.Cos(ax) * Math.Sin(ay));
+        }
+
+        /// <summary>
+        /// A whirl wandering slowly over the picture: the push on a piece at (x, y), round the whirl's eye (quickest at
+        /// <paramref name="size"/> from it, calm at the eye and far out; at most 1), turning one way or the other by seed.
+        /// </summary>
+        public static void Vortex(float x, float y, float clock, float size, int seed, out float vx, out float vy)
+        {
+            double s = 2 * Math.PI * Phase(seed), r0 = Math.Max(0.05, size);
+            double dx = x - (0.5 + 0.28 * Math.Sin(clock * 0.09 + s)), dy = y - (0.48 + 0.16 * Math.Sin(clock * 0.13 + 2 * s));
+            double r = Math.Sqrt(dx * dx + dy * dy);
+            if (r < 1e-4)
+            {
+                vx = vy = 0f;
+                return;
+            }
+            double speed = (r < r0 ? r / r0 : r0 / r) * ((seed & 1) == 0 ? 1 : -1);
+            vx = (float)(-dy / r * speed);
+            vy = (float)(dx / r * speed);
+        }
+
+        // A burst once a cycle: lowest (-1) at the cycle's start, highest (2.2) in its middle, 0 on average.
+        private static double Burst(double x) => -1.5 * Math.Cos(x) + 0.6 * Math.Cos(2 * x) - 0.1 * Math.Cos(3 * x);
+
+        // An even chance bent into a whole number of bands, thicker where the bands are, moving with the phase and coming round
+        // from one side to the other; monotone, so no stretch between the bands is left empty.
+        private static float Bend(float u, int bands, double strength, double phase) =>
+            Clamp((float)Frac(u + strength * Math.Sin(2 * Math.PI * (bands * u - phase)) / (2 * Math.PI * bands)), 0f, 1f);
+
+        private static double Frac(double v) => v - Math.Floor(v);
+
         // ---------------- Helpers ----------------
 
         private static double Bump(double x, double at, double width) => Math.Max(0, 1 - Math.Abs(x - at) / width);
@@ -657,5 +1140,90 @@ namespace ColonyCouncil
         }
 
         private static float Clamp(float v, float lo, float hi) => float.IsNaN(v) ? lo : v < lo ? lo : v > hi ? hi : v;
+    }
+
+    /// <summary>How a piece of an effect moves, or how the sky's light changes (<see cref="PortraitFxMath.Motion"/>).</summary>
+    public enum PortraitFxStyle : byte
+    {
+        /// <summary>Straight down (or straight across), as the wind leans it.</summary>
+        Straight,
+        /// <summary>Swaying gently from side to side.</summary>
+        Sway,
+        /// <summary>Tumbling: turning over fast, its fall quickening and slowing; across the picture, lifted and dropped in hops.</summary>
+        Tumble,
+        /// <summary>A pendulum zigzag: wide swings from side to side, the fall slowing at each end, tilting with the swing.</summary>
+        Pendulum,
+        /// <summary>Spiralling down (spinning like a seed); across the picture, in loops; moths in figures of eight; fireflies in slow loops.</summary>
+        Spiral,
+        /// <summary>Carried round by eddies in the air, pieces close together turning together.</summary>
+        Eddy,
+        /// <summary>Caught in a whirl that wanders over the picture.</summary>
+        Vortex,
+        /// <summary>Falling, but lifted by warm air where a warm column passes.</summary>
+        Updraft,
+        /// <summary>Rising from below, as specks off the ground or fireflies drifting up together.</summary>
+        Rise,
+        /// <summary>Streaming straight with the wind, fluttering a little.</summary>
+        Stream,
+        /// <summary>Each piece one of the ways of falling (sway, pendulum, tumble, spiral), chosen as it comes in.</summary>
+        Mixed,
+        /// <summary>A slow wandering flight, turning now and then.</summary>
+        Wander,
+        /// <summary>Hovering nearly still, bobbing.</summary>
+        Hover,
+        /// <summary>Darting quickly, then nearly still, then darting again.</summary>
+        Dart,
+        /// <summary>Circling round a light.</summary>
+        Orbit
+    }
+
+    /// <summary>The rhythm of an effect over time (<see cref="PortraitFxMath.Rhythm"/>).</summary>
+    public enum PortraitFxRhythm : byte
+    {
+        Steady,
+        Pulses,
+        Waves,
+        Volleys,
+        Dips,
+        /// <summary>One piece at a time at long intervals (<see cref="PortraitFxMotion.period"/> seconds apart).</summary>
+        Sparse
+    }
+
+    /// <summary>Where an effect's pieces come in over the picture (<see cref="PortraitFxMath.Place"/>); the darkness's creeping in from the edges.</summary>
+    public enum PortraitFxPattern : byte
+    {
+        Even,
+        Sheets,
+        Bands,
+        Clusters,
+        Columns,
+        Windward,
+        Low,
+        Edges
+    }
+
+    /// <summary>
+    /// The numbers of a version's motion (<see cref="PortraitFxMath.Motion"/>), read by each effect its own way:
+    /// <see cref="speed"/> how fast it falls, flies or drifts against the effect's usual (a lightning's flash: how long it
+    /// lingers, below 1 longer); <see cref="sway"/> how far it swings (a share of the picture a second; for a moth how much its
+    /// circle widens and narrows; for a heat's shimmer how far the rows sway) and <see cref="swayRate"/> how fast (radians a
+    /// second; a moth's wing beat, a lightning's flicker); <see cref="swing"/> how many degrees the angle of a falling rain
+    /// swings; <see cref="spin"/> how fast it turns against the usual (below 0: an aurora's folds and a shimmer's rows travel
+    /// the other way); <see cref="slant"/> the degrees it leans (added to the wind's slant for rain, the lean of a fall, the
+    /// climb or drop of something streaming across, the way a shadow or a haze drifts); <see cref="lift"/> how strongly warm
+    /// air lifts it (or glints and motes rise); the <see cref="rhythm"/> with its <see cref="period"/> in seconds and its
+    /// <see cref="depth"/> (0 none to 1 all; for one at a time, the share of the usual number about); the wind's
+    /// <see cref="gust"/> (0 none to 1) every <see cref="gustEvery"/> seconds; the <see cref="pattern"/> over the picture;
+    /// <see cref="scale"/> the size of its eddies, whirls, warm columns, folds, shadows or circles against the usual; and
+    /// <see cref="bounce"/> how high a hailstone bounces (0 none).
+    /// </summary>
+    public struct PortraitFxMotion
+    {
+        public PortraitFxStyle style;
+        public float speed, sway, swayRate, swing, spin, slant, lift;
+        public PortraitFxRhythm rhythm;
+        public float period, depth, gust, gustEvery;
+        public PortraitFxPattern pattern;
+        public float scale, bounce;
     }
 }

@@ -16,7 +16,11 @@ namespace ColonyCouncil
     /// two portraits or days look alike (the player: "a bunch of different variants, at least, like a handful at the very
     /// least"), and each comes and goes as it would (the player: "each of these effects could have, so to say, a appearing
     /// and disappearing animation"): falling things thin out and the last of them fall out of the picture, new ones come in
-    /// from the top or the windward side, lights and skies fade over seconds, and a new version blends over the old.
+    /// from the top or the windward side, lights and skies fade over seconds, and a new version blends over the old. Each
+    /// version also moves its own way (the player: "different kind of animations and angles and intervals and patterns"; the
+    /// numbers in <c>PortraitFxMath.Motion</c>): falling straight, swaying, tumbling, in a pendulum zigzag, spiralling, in
+    /// eddies or a whirl, lifted by warm air; slanting more or less; steady, in pulses, waves or volleys, or one at a time;
+    /// evenly, in sheets, bands, patches or columns; and the sky's light steady, breathing, or dimmed by a passing cloud.
     /// <para>The scene is read with the backdrop alive (every two seconds); the map's lightning each frame. Drawn in two layers:
     /// behind the person, over the backdrop; and in front of them. Pieces live in small pools per person, on the movement
     /// clock (held while the game is paused), with the setting "The backdrop alive".</para>
@@ -29,7 +33,34 @@ namespace ColonyCouncil
             public float x, y, vx, vy, size, len, rot, spin, phase, age, life, alpha;
             public byte sprite;
             public Color32 col;
+            // The version it came in with (its way of moving all its life), its own way where the version mixes them, whether
+            // it rises rather than falls, its own share of the version's sway (0 to 1), and a resting value (a pendulum leaf's
+            // tilt at rest, the highest a firefly flies).
+            public byte ver, mode;
+            public bool up;
+            public float k, home;
         }
+
+        private const int FxMotionVersions = 10;
+
+        /// <summary>Each version's motion (PortraitFxMath.Motion), worked out once: the pieces read theirs every frame.</summary>
+        private static readonly PortraitFxMotion[] fxMotions = FxMotions();
+
+        private static PortraitFxMotion[] FxMotions()
+        {
+            var all = new PortraitFxMotion[PortraitFxMath.Count * FxMotionVersions];
+            for (int f = 0; f < PortraitFxMath.Count; f++)
+                for (int ver = 0; ver < FxMotionVersions; ver++)
+                    all[f * FxMotionVersions + ver] = PortraitFxMath.Motion((PortraitFx)f, ver);
+            return all;
+        }
+
+        private static ref readonly PortraitFxMotion FxMotion(PortraitFx fx, int ver) => ref fxMotions[(int)fx * FxMotionVersions + Mathf.Clamp(ver, 0, FxMotionVersions - 1)];
+
+        /// <summary>A person's own start in an effect's rhythms, gusts and patterns, so two portraits are seldom in step.</summary>
+        private static int FxSeed(FxView v, PortraitFx fx) => v.pawn * 31 + (int)fx;
+
+        private static readonly PortraitFxStyle[] fxMixed = { PortraitFxStyle.Sway, PortraitFxStyle.Pendulum, PortraitFxStyle.Tumble, PortraitFxStyle.Spiral };
 
         private sealed class FxPool
         {
@@ -394,13 +425,32 @@ namespace ColonyCouncil
         private static void FxRun(FxView v, PortraitFx fx, int depth, int capacity, int active, float dt, bool warm)
         {
             int key = (int)fx * 4 + depth;
+            float rate = Mathf.Max(3f, active / 1.5f), most = 4f;
+            if (fx <= PortraitFx.Lightning && active > 0)
+            {
+                // The weather and the air come in their version's rhythm: more and fewer in pulses, waves or volleys (sent
+                // quicker as they build), or one at a time at long intervals.
+                ref readonly var m = ref FxMotion(fx, v.version[(int)fx]);
+                if (m.rhythm == PortraitFxRhythm.Sparse)
+                {
+                    active = Mathf.Max(1, Mathf.CeilToInt(active * m.depth));
+                    rate = 1f / Mathf.Max(0.5f, m.period);
+                    most = 1f;
+                }
+                else if (m.rhythm != PortraitFxRhythm.Steady)
+                {
+                    float r = PortraitFxMath.Rhythm(m, Clock, FxSeed(v, fx));
+                    active = Mathf.RoundToInt(active * r);
+                    rate *= Mathf.Max(1f, r);
+                }
+            }
             if (!v.pools.TryGetValue(key, out var pool))
             {
                 if (active <= 0) return;
-                pool = new FxPool { bits = new FxBit[capacity] };
+                pool = new FxPool { bits = new FxBit[fx <= PortraitFx.Lightning ? FxRoom(fx, capacity) : capacity] };
                 v.pools[key] = pool;
             }
-            pool.budget = Mathf.Min(pool.budget + dt * Mathf.Max(3f, active / 1.5f), 4f);
+            pool.budget = Mathf.Min(pool.budget + dt * rate, most);
             var bits = pool.bits;
             for (int i = 0; i < bits.Length; i++)
             {
@@ -417,7 +467,72 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>A pool's room: enough for the most its effect's rhythms bring in any of its versions.</summary>
+        private static int FxRoom(PortraitFx fx, int capacity)
+        {
+            float peak = 1f;
+            for (int ver = 0; ver <= PortraitFxMath.Versions(fx) && ver < FxMotionVersions; ver++) peak = Mathf.Max(peak, PortraitFxMath.Peak(FxMotion(fx, ver)));
+            return Mathf.CeilToInt(capacity * peak);
+        }
+
         // ---------------- The pieces: how each comes in ----------------
+
+        // The looks the pieces are made in, kept here so sending a piece makes nothing new.
+        private static readonly Color32 fxWhite = new Color32(255, 255, 255, 255);
+
+        private static readonly Color32[] fxDebris = { new Color32(120, 140, 60, 255), new Color32(150, 120, 60, 255), new Color32(90, 110, 50, 255) };
+
+        private static readonly Color32[][] fxStormPetals =
+        {
+            new[] { new Color32(255, 182, 200, 255), new Color32(250, 160, 185, 255) }, new[] { new Color32(255, 252, 248, 255), new Color32(246, 240, 236, 255) },
+            new[] { new Color32(220, 60, 80, 255), new Color32(255, 150, 170, 255) }, new[] { new Color32(170, 90, 220, 255), new Color32(205, 150, 245, 255) },
+            new[] { new Color32(250, 200, 80, 255), new Color32(255, 225, 130, 255) },
+            new[] { new Color32(255, 182, 200, 255), new Color32(255, 252, 248, 255), new Color32(205, 150, 245, 255), new Color32(255, 225, 130, 255) }
+        };
+
+        private static readonly Color32[][] fxLeafColours =
+        {
+            new[] { new Color32(214, 96, 38, 255), new Color32(196, 60, 32, 255), new Color32(230, 140, 40, 255) },
+            new[] { new Color32(238, 196, 64, 255), new Color32(224, 170, 40, 255), new Color32(246, 214, 100, 255) },
+            new[] { new Color32(150, 98, 52, 255), new Color32(128, 82, 44, 255), new Color32(170, 120, 60, 255) },
+            new[] { new Color32(190, 40, 40, 255), new Color32(214, 80, 50, 255), new Color32(160, 30, 50, 255) },
+            new[] { new Color32(190, 190, 70, 255), new Color32(160, 170, 60, 255), new Color32(214, 180, 60, 255) },
+            new[] { new Color32(170, 24, 40, 255), new Color32(200, 40, 60, 255), new Color32(140, 20, 30, 255) },
+            new[] { new Color32(232, 220, 130, 255), new Color32(214, 204, 110, 255), new Color32(240, 230, 160, 255) },
+            new[] { new Color32(214, 96, 38, 255), new Color32(238, 196, 64, 255), new Color32(150, 98, 52, 255), new Color32(190, 40, 40, 255) }
+        };
+
+        private static readonly byte[][] fxLeafShapes = { new byte[] { 1 }, new byte[] { 3 }, new byte[] { 4 }, new byte[] { 1, 0 }, new byte[] { 0, 2 }, new byte[] { 1, 0 }, new byte[] { 2 }, new byte[] { 0, 1, 2, 3, 4 } };
+
+        private static readonly Color32[][] fxPetalColours =
+        {
+            new[] { new Color32(255, 190, 205, 255), new Color32(250, 170, 190, 255) }, new[] { new Color32(255, 250, 245, 255), new Color32(250, 240, 235, 255) },
+            new[] { new Color32(255, 205, 170, 255), new Color32(250, 190, 160, 255) }, new[] { new Color32(210, 180, 240, 255), new Color32(190, 160, 230, 255) },
+            new[] { new Color32(255, 190, 205, 255), new Color32(255, 250, 245, 255), new Color32(255, 205, 170, 255), new Color32(210, 180, 240, 255) },
+            new[] { new Color32(255, 252, 240, 255) }
+        };
+
+        private static readonly byte[][] fxPetalShapes = { new byte[] { 1 }, new byte[] { 0, 3 }, new byte[] { 0 }, new byte[] { 2, 0 }, new byte[] { 0, 1, 2, 3 }, new byte[] { 3, 0 } };
+
+        private static readonly Color32[] fxFireflyColours =
+            { new Color32(200, 255, 90, 255), new Color32(255, 220, 90, 255), new Color32(150, 255, 120, 255), new Color32(170, 255, 220, 255), new Color32(255, 180, 70, 255), new Color32(220, 255, 140, 255) };
+
+        private static readonly Color32[][] fxMothColours =
+        {
+            new[] { new Color32(240, 236, 225, 255) }, new[] { new Color32(150, 120, 90, 255), new Color32(170, 140, 100, 255) },
+            new[] { new Color32(240, 236, 225, 255), new Color32(150, 120, 90, 255), new Color32(170, 168, 160, 255) }, new[] { new Color32(190, 240, 180, 255) },
+            new[] { new Color32(170, 170, 165, 255), new Color32(150, 148, 144, 255) }
+        };
+
+        private static readonly Color32[] fxDustColours = { new Color32(200, 175, 130, 255), new Color32(200, 130, 90, 255), new Color32(150, 145, 140, 255), new Color32(205, 180, 135, 255), new Color32(215, 200, 170, 255) };
+
+        private static readonly Color32[] fxToxicColours = { new Color32(186, 206, 86, 255), new Color32(146, 176, 126, 255), new Color32(166, 246, 66, 255), new Color32(176, 156, 96, 255), new Color32(200, 210, 100, 255) };
+
+        private static readonly Color32[] fxPsychicColours = { new Color32(190, 140, 255, 255), new Color32(240, 120, 230, 255), new Color32(140, 140, 255, 255), new Color32(220, 200, 255, 255), new Color32(150, 80, 220, 255) };
+
+        private static readonly Color32[] fxHealingColours = { new Color32(170, 255, 190, 255), new Color32(255, 230, 150, 255), new Color32(150, 240, 230, 255), new Color32(210, 255, 210, 255), new Color32(255, 250, 220, 255) };
+
+        private static readonly Color32[] fxRainColours = { new Color32(200, 210, 225, 255), new Color32(185, 198, 215, 255), new Color32(210, 220, 232, 255), new Color32(228, 234, 242, 255), new Color32(196, 206, 220, 255), new Color32(190, 202, 218, 255) };
 
         private static void FxSpawn(FxView v, PortraitFx fx, int depth, ref FxBit b, bool warm)
         {
@@ -429,6 +544,16 @@ namespace ColonyCouncil
             b.phase = FxR(0f, 6.283f);
             b.sprite = 0;
             b.alpha = 1f;
+            // The piece keeps the version it came in with, and so its way of moving, all its life (PortraitFxMath.Motion): a new
+            // version changes only the pieces still to come.
+            ref readonly var m = ref FxMotion(fx, ver);
+            b.ver = (byte)Mathf.Clamp(ver, 0, FxMotionVersions - 1);
+            b.mode = (byte)(m.style == PortraitFxStyle.Mixed ? fxMixed[fxRnd.Next(fxMixed.Length)] : m.style);
+            b.up = false;
+            b.k = FxR(0f, 1f);
+            b.home = 0f;
+            int seed = FxSeed(v, fx);
+            float dir = v.windRight ? 1f : -1f;
             switch (fx)
             {
                 case PortraitFx.Rain:
@@ -436,31 +561,31 @@ namespace ColonyCouncil
                 case PortraitFx.HealingRain when depth != Mid:
                 case PortraitFx.Hurricane when depth != Nearest:
                 {
-                    // Drops in the slant's frame: across a frame wide enough for any slant, coming in above it.
+                    // Drops in the slant's frame: across a frame wide enough for any slant, in the version's pattern, coming in above it.
                     float level = v.level[(int)fx];
                     int rv = fx == PortraitFx.Rain ? ver : fx == PortraitFx.Hurricane ? 1 : 0;
                     PortraitFxMath.RainDepth(depth, rv, Mathf.Max(level, fx == PortraitFx.Hurricane ? 1f : 0.3f), out _, out float speed, out float length, out float width, out float alpha);
-                    b.x = FxR(-0.45f, 1.45f);
+                    b.x = -0.45f + 1.9f * FxPlace(v, m, seed);
                     b.y = warm ? FxR(-0.45f, 1.45f) : FxR(-0.75f, -0.45f);
                     b.size = FxR(0.75f, 1.25f);
-                    b.vy = speed * b.size * (fx == PortraitFx.Hurricane ? 1.5f : fx == PortraitFx.HealingRain ? 0.75f : 1f);
+                    b.vy = speed * b.size * m.speed * (fx == PortraitFx.Hurricane ? 1.5f : fx == PortraitFx.HealingRain ? 0.75f : 1f);
                     b.len = length * b.size * (fx == PortraitFx.Hurricane ? 1.4f : 1f);
                     b.vx = width * (rv == 2 && FxR(0f, 1f) < 0.25f ? 1.8f : 1f);
                     b.alpha = alpha * FxR(0.7f, 1f);
                     b.col = FxRainColour(v, fx, ver);
                     b.sprite = (byte)(rv == 3 || fx == PortraitFx.HealingRain ? 1 : 0);
-                    b.spin = fx == PortraitFx.Rain && ver == 5 ? 1f : 0f;
                     return;
                 }
                 case PortraitFx.PsychicRain:
                 case PortraitFx.HealingRain:
                 {
-                    // Glints: the psychic rain's shimmer where it lands, the healing rain's motes rising.
-                    b.x = FxR(0.03f, 0.97f);
+                    // Glints: the psychic rain's shimmer where it lands, the healing rain's motes rising; still or rising, and
+                    // in patches, bands or columns, by the version.
+                    b.x = 0.03f + 0.94f * FxPlace(v, m, seed);
                     b.y = FxR(0.15f, 0.98f);
                     b.life = fx == PortraitFx.PsychicRain ? FxR(0.8f, 1.6f) : FxR(2.5f, 4.5f);
                     b.age = warm ? FxR(0f, b.life) : 0f;
-                    b.vy = fx == PortraitFx.HealingRain ? -FxR(0.03f, 0.07f) : 0f;
+                    b.vy = -m.lift * FxR(0.03f, 0.07f);
                     b.size = FxR(0.025f, 0.05f);
                     b.col = FxRainColour(v, fx, ver);
                     return;
@@ -468,16 +593,15 @@ namespace ColonyCouncil
                 case PortraitFx.Hurricane:
                 {
                     // Debris across the picture: leaves, twigs, both, spray, or a few.
-                    b.x = v.windRight ? FxR(-0.25f, -0.1f) : FxR(1.1f, 1.25f);
-                    if (warm) b.x = FxR(-0.1f, 1.1f);
-                    b.y = FxR(0.05f, 0.85f);
-                    b.vx = (v.windRight ? 1f : -1f) * FxR(1.1f, 2f);
-                    b.vy = FxR(-0.15f, 0.25f);
-                    b.spin = FxR(-9f, 9f);
+                    b.x = warm ? FxR(-0.1f, 1.1f) : v.windRight ? FxR(-0.25f, -0.1f) : FxR(1.1f, 1.25f);
+                    b.y = 0.05f + 0.8f * FxPlace(v, m, seed);
+                    b.vx = dir * FxR(1.1f, 2f) * m.speed;
+                    b.vy = FxR(-0.15f, 0.25f) + FxTan(m) * Mathf.Abs(b.vx);
+                    b.spin = FxR(-9f, 9f) * 57f * m.spin;
                     b.size = FxR(0.025f, 0.05f);
                     bool twig = ver == 1 || ver == 2 && FxR(0f, 1f) < 0.5f;
                     b.sprite = (byte)(twig ? 200 : fxRnd.Next(5));
-                    b.col = twig ? new Color32(96, 76, 56, 255) : FxPick(new[] { new Color32(120, 140, 60, 255), new Color32(150, 120, 60, 255), new Color32(90, 110, 50, 255) });
+                    b.col = twig ? new Color32(96, 76, 56, 255) : FxPick(fxDebris);
                     if (ver == 3)
                     {
                         b.sprite = 201;
@@ -497,21 +621,20 @@ namespace ColonyCouncil
                         b.size = FxR(0.06f, 0.12f);
                         b.vy = FxR(0.04f, 0.07f);
                         b.alpha = FxR(0.18f, 0.3f);
-                        b.col = new Color32(255, 255, 255, 255);
+                        b.col = fxWhite;
                         b.sprite = 100;
-                        b.vx = (v.windRight ? 1f : -1f) * PortraitFxMath.SnowDrift(v.wind, v.level[(int)fx]) * 0.6f;
+                        b.vx = dir * PortraitFxMath.SnowDrift(v.wind, v.level[(int)fx]) * 0.6f;
                         return;
                     }
                     bool near = depth == Near;
                     float big = ver == 1 ? 1.8f : ver == 2 ? 0.6f : 1f;
                     b.size = (near ? FxR(0.012f, 0.024f) : FxR(0.006f, 0.012f)) * big;
-                    b.vy = (near ? FxR(0.18f, 0.3f) : FxR(0.08f, 0.16f)) * (ver == 5 ? 2.6f : ver == 1 ? 1.3f : 1f);
-                    b.spin = FxR(0.8f, 1.8f);
+                    b.vy = (near ? FxR(0.18f, 0.3f) : FxR(0.08f, 0.16f)) * m.speed;
                     b.alpha = near ? FxR(0.75f, 1f) : FxR(0.5f, 0.8f);
-                    b.col = new Color32(255, 255, 255, 255);
+                    b.col = fxWhite;
                     b.sprite = ver == 3 && FxR(0f, 1f) < 0.3f ? (byte)1 : ver == 4 && FxR(0f, 1f) < 0.5f ? (byte)2 : ver == 5 ? (byte)3 : (byte)0;
                     if (FxIsWonder(PortraitFx.Snow, ver)) b.sprite = (byte)(50 + fxRnd.Next(PortraitFxSprites.Wonder("snow")?.Length ?? 1));
-                    FxEnterFalling(v, ref b, warm, PortraitFxMath.SnowDrift(v.wind, v.level[(int)fx]));
+                    FxEnterFalling(v, ref b, warm, PortraitFxMath.SnowDrift(v.wind, v.level[(int)fx]), m, seed);
                     return;
                 }
                 case PortraitFx.Hail:
@@ -519,141 +642,126 @@ namespace ColonyCouncil
                     bool near = depth == Near;
                     float big = ver == 1 ? 1.7f : ver == 4 ? 0.75f : 1f;
                     b.size = (near ? FxR(0.012f, 0.018f) : FxR(0.006f, 0.011f)) * big;
-                    b.vy = (near ? FxR(1.8f, 2.4f) : FxR(1.3f, 1.8f)) * (ver == 1 ? 1.1f : 1f);
-                    b.vx = (v.windRight ? 1f : -1f) * Mathf.Min(0.4f, v.wind * 0.15f);
-                    b.x = FxR(-0.1f, 1.1f);
+                    b.vy = (near ? FxR(1.8f, 2.4f) : FxR(1.3f, 1.8f)) * m.speed;
+                    // Driven by the wind, slanting more in a version; coming in that much further upwind.
+                    float lean = Mathf.Min(0.4f, v.wind * 0.15f) + FxTan(m) * b.vy;
+                    b.vx = dir * lean;
+                    b.x = -0.1f + 1.2f * FxPlace(v, m, seed) - dir * lean / b.vy * 0.5f;
                     b.y = warm ? FxR(0f, 0.9f) : FxR(-0.2f, -0.05f);
                     b.len = near ? FxR(0.92f, 0.99f) : FxR(0.84f, 0.93f);
                     b.alpha = near ? FxR(0.8f, 1f) : FxR(0.55f, 0.8f);
                     b.col = ver == 3 ? new Color32(205, 228, 255, 255) : new Color32(246, 250, 255, 255);
                     b.sprite = (byte)(FxR(0f, 1f) < 0.4f ? 1 : 0);
-                    // Kept with the stone, so a new version only changes the stones still to come: a trail behind it, no bounce.
+                    // Kept with the stone, so a new version only changes the stones still to come: a trail behind it.
                     b.phase = ver == 2 ? 1f : 0f;
-                    b.life = ver == 4 ? 1f : 0f;
                     return;
                 }
                 case PortraitFx.AshRain:
                 {
                     bool near = depth == Near;
                     b.size = near ? FxR(0.014f, 0.024f) : FxR(0.007f, 0.013f);
-                    b.vy = near ? FxR(0.1f, 0.16f) : FxR(0.05f, 0.1f);
-                    b.spin = FxR(-40f, 40f);
+                    b.vy = (near ? FxR(0.1f, 0.16f) : FxR(0.05f, 0.1f)) * m.speed;
+                    b.spin = FxR(-40f, 40f) * m.spin;
                     b.rot = FxR(0f, 360f);
                     bool ember = (ver == 1 || ver == 3) && FxR(0f, 1f) < 0.12f;
                     b.sprite = ember ? (byte)100 : (byte)fxRnd.Next(3);
                     b.col = ember ? new Color32(255, 140, 50, 255) : ver == 2 ? new Color32(78, 76, 74, 255) : ver == 3 ? new Color32(196, 192, 186, 255) : new Color32(126, 122, 118, 255);
                     b.alpha = ember ? 1f : FxR(0.6f, 0.9f);
-                    FxEnterFalling(v, ref b, warm, Mathf.Min(0.12f, v.wind * 0.06f));
+                    if (ember)
+                    {
+                        // Embers rise among the ash.
+                        b.mode = (byte)PortraitFxStyle.Rise;
+                        b.vy = FxR(0.05f, 0.12f);
+                    }
+                    FxEnterFalling(v, ref b, warm, Mathf.Min(0.12f, v.wind * 0.06f), m, seed);
                     return;
                 }
                 case PortraitFx.PetalStorm:
                 {
-                    Color32[][] pal =
-                    {
-                        new[] { new Color32(255, 182, 200, 255), new Color32(250, 160, 185, 255) }, new[] { new Color32(255, 252, 248, 255), new Color32(246, 240, 236, 255) },
-                        new[] { new Color32(220, 60, 80, 255), new Color32(255, 150, 170, 255) }, new[] { new Color32(170, 90, 220, 255), new Color32(205, 150, 245, 255) },
-                        new[] { new Color32(250, 200, 80, 255), new Color32(255, 225, 130, 255) },
-                        new[] { new Color32(255, 182, 200, 255), new Color32(255, 252, 248, 255), new Color32(205, 150, 245, 255), new Color32(255, 225, 130, 255) }
-                    };
-                    b.col = FxPick(pal[ver % pal.Length]);
+                    var pal = fxStormPetals[ver % fxStormPetals.Length];
+                    b.col = FxPick(pal);
                     bool near = depth == Near;
                     b.size = near ? FxR(0.03f, 0.045f) : FxR(0.014f, 0.026f);
                     b.sprite = (byte)fxRnd.Next(4);
-                    b.spin = FxR(-5f, 5f);
+                    b.spin = FxR(-5f, 5f) * 57f * m.spin;
                     b.rot = FxR(0f, 360f);
-                    b.vx = (v.windRight ? 1f : -1f) * FxR(0.35f, 0.6f);
-                    b.vy = FxR(0.02f, 0.1f);
+                    b.vx = dir * FxR(0.35f, 0.6f) * m.speed;
+                    b.vy = FxR(0.02f, 0.1f) + FxTan(m) * Mathf.Abs(b.vx);
                     b.x = warm ? FxR(-0.1f, 1.1f) : v.windRight ? FxR(-0.2f, -0.05f) : FxR(1.05f, 1.2f);
-                    b.y = FxR(-0.05f, 1f);
+                    b.y = -0.05f + 1.05f * FxPlace(v, m, seed);
                     b.alpha = FxR(0.8f, 1f);
                     return;
                 }
                 case PortraitFx.Leaves:
                 {
-                    Color32[][] pal =
-                    {
-                        new[] { new Color32(214, 96, 38, 255), new Color32(196, 60, 32, 255), new Color32(230, 140, 40, 255) },
-                        new[] { new Color32(238, 196, 64, 255), new Color32(224, 170, 40, 255), new Color32(246, 214, 100, 255) },
-                        new[] { new Color32(150, 98, 52, 255), new Color32(128, 82, 44, 255), new Color32(170, 120, 60, 255) },
-                        new[] { new Color32(190, 40, 40, 255), new Color32(214, 80, 50, 255), new Color32(160, 30, 50, 255) },
-                        new[] { new Color32(190, 190, 70, 255), new Color32(160, 170, 60, 255), new Color32(214, 180, 60, 255) },
-                        new[] { new Color32(170, 24, 40, 255), new Color32(200, 40, 60, 255), new Color32(140, 20, 30, 255) },
-                        new[] { new Color32(232, 220, 130, 255), new Color32(214, 204, 110, 255), new Color32(240, 230, 160, 255) },
-                        new[] { new Color32(214, 96, 38, 255), new Color32(238, 196, 64, 255), new Color32(150, 98, 52, 255), new Color32(190, 40, 40, 255) }
-                    };
-                    byte[][] shapes = { new byte[] { 1 }, new byte[] { 3 }, new byte[] { 4 }, new byte[] { 1, 0 }, new byte[] { 0, 2 }, new byte[] { 1, 0 }, new byte[] { 2 }, new byte[] { 0, 1, 2, 3, 4 } };
                     if (FxIsWonder(fx, ver))
                     {
                         b.sprite = (byte)(50 + fxRnd.Next(PortraitFxSprites.Wonder("leaf")?.Length ?? 1));
-                        b.col = new Color32(255, 255, 255, 255);
+                        b.col = fxWhite;
                     }
                     else
                     {
-                        int pv = ver % pal.Length;
-                        b.col = FxPick(pal[pv]);
-                        var sh = shapes[pv];
+                        int pv = ver % fxLeafColours.Length;
+                        b.col = FxPick(fxLeafColours[pv]);
+                        var sh = fxLeafShapes[pv];
                         b.sprite = sh[fxRnd.Next(sh.Length)];
                     }
                     bool near = depth == Near;
                     b.size = near ? FxR(0.05f, 0.07f) : FxR(0.024f, 0.04f);
-                    b.vy = near ? FxR(0.1f, 0.16f) : FxR(0.06f, 0.11f);
-                    b.spin = FxR(-90f, 90f);
+                    b.vy = (near ? FxR(0.1f, 0.16f) : FxR(0.06f, 0.11f)) * m.speed;
+                    b.spin = (FxR(0f, 1f) < 0.5f ? -1f : 1f) * FxR(30f, 90f) * m.spin * (b.mode == (byte)PortraitFxStyle.Tumble && m.style == PortraitFxStyle.Mixed ? 3f : 1f);
                     b.rot = FxR(0f, 360f);
                     b.alpha = near ? 1f : FxR(0.75f, 0.95f);
-                    FxEnterFalling(v, ref b, warm, Mathf.Min(0.3f, v.wind * 0.12f));
+                    FxEnterFalling(v, ref b, warm, Mathf.Min(0.3f, v.wind * 0.12f), m, seed);
+                    FxRest(ref b, m);
                     return;
                 }
                 case PortraitFx.Petals:
                 {
                     if (depth == Mid)
                     {
-                        // Pollen: tiny golden motes drifting in the light.
+                        // Pollen: tiny golden motes drifting in the light (carried up where the petals' version has warm air).
                         b.x = FxR(0f, 1f);
                         b.y = FxR(0.1f, 0.95f);
                         b.life = FxR(4f, 8f);
                         b.age = warm ? FxR(0f, b.life) : 0f;
-                        b.vx = FxR(-0.02f, 0.02f) + (v.windRight ? 1f : -1f) * Mathf.Min(0.05f, v.wind * 0.03f);
-                        b.vy = FxR(-0.015f, 0.01f);
+                        b.vx = FxR(-0.02f, 0.02f) + dir * Mathf.Min(0.05f, v.wind * 0.03f);
+                        b.vy = FxR(-0.015f, 0.01f) - 0.02f * m.lift;
                         b.size = FxR(0.008f, 0.016f);
                         b.col = new Color32(255, 232, 130, 255);
                         b.sprite = 100;
                         return;
                     }
-                    Color32[][] pal =
-                    {
-                        new[] { new Color32(255, 190, 205, 255), new Color32(250, 170, 190, 255) }, new[] { new Color32(255, 250, 245, 255), new Color32(250, 240, 235, 255) },
-                        new[] { new Color32(255, 205, 170, 255), new Color32(250, 190, 160, 255) }, new[] { new Color32(210, 180, 240, 255), new Color32(190, 160, 230, 255) },
-                        new[] { new Color32(255, 190, 205, 255), new Color32(255, 250, 245, 255), new Color32(255, 205, 170, 255), new Color32(210, 180, 240, 255) },
-                        new[] { new Color32(255, 252, 240, 255) }
-                    };
-                    byte[][] shapes = { new byte[] { 1 }, new byte[] { 0, 3 }, new byte[] { 0 }, new byte[] { 2, 0 }, new byte[] { 0, 1, 2, 3 }, new byte[] { 3, 0 } };
                     if (FxIsWonder(fx, ver))
                     {
                         b.sprite = (byte)(50 + fxRnd.Next(PortraitFxSprites.Wonder("petal")?.Length ?? 1));
-                        b.col = new Color32(255, 255, 255, 255);
+                        b.col = fxWhite;
                     }
                     else
                     {
-                        int pv = ver % pal.Length;
-                        b.col = FxPick(pal[pv]);
-                        b.sprite = shapes[pv][fxRnd.Next(shapes[pv].Length)];
+                        int pv = ver % fxPetalColours.Length;
+                        b.col = FxPick(fxPetalColours[pv]);
+                        b.sprite = fxPetalShapes[pv][fxRnd.Next(fxPetalShapes[pv].Length)];
                     }
                     bool near = depth == Near;
                     b.size = near ? FxR(0.025f, 0.035f) : FxR(0.012f, 0.02f);
-                    b.vy = near ? FxR(0.06f, 0.1f) : FxR(0.035f, 0.07f);
-                    b.spin = FxR(-120f, 120f);
+                    b.vy = (near ? FxR(0.06f, 0.1f) : FxR(0.035f, 0.07f)) * m.speed;
+                    b.spin = (FxR(0f, 1f) < 0.5f ? -1f : 1f) * FxR(40f, 120f) * m.spin;
                     b.rot = FxR(0f, 360f);
                     b.alpha = near ? 1f : FxR(0.75f, 0.95f);
-                    FxEnterFalling(v, ref b, warm, Mathf.Min(0.2f, v.wind * 0.1f));
+                    FxEnterFalling(v, ref b, warm, Mathf.Min(0.2f, v.wind * 0.1f), m, seed);
+                    FxRest(ref b, m);
                     return;
                 }
                 case PortraitFx.Fireflies:
                 {
-                    Color32[] cols = { new Color32(200, 255, 90, 255), new Color32(255, 220, 90, 255), new Color32(150, 255, 120, 255), new Color32(170, 255, 220, 255), new Color32(255, 180, 70, 255), new Color32(220, 255, 140, 255) };
-                    b.col = FxIsWonder(fx, ver) ? new Color32(255, 255, 255, 255) : cols[ver % cols.Length];
+                    b.col = FxIsWonder(fx, ver) ? fxWhite : fxFireflyColours[ver % fxFireflyColours.Length];
                     b.sprite = (byte)(FxIsWonder(fx, ver) ? 50 + fxRnd.Next(PortraitFxSprites.Wonder("firefly")?.Length ?? 1) : 0);
-                    b.x = FxR(0.03f, 0.97f);
-                    b.y = FxR(0.3f, 0.95f);
+                    // Where they keep: low near the ground, or anywhere; in a few groups where the version has them so.
+                    bool low = m.pattern == PortraitFxPattern.Low;
+                    b.x = 0.03f + 0.94f * FxPlace(v, m, seed);
+                    b.y = low ? 0.55f + 0.42f * PortraitFxMath.Place(PortraitFxPattern.Low, FxR(0f, 1f), 0f, 0f, 0) : FxR(0.3f, 0.95f);
+                    b.home = b.mode == (byte)PortraitFxStyle.Rise ? 0.03f : low ? 0.55f : 0.25f;
                     b.life = FxR(7f, 15f);
                     b.age = warm ? FxR(0f, b.life) : 0f;
                     b.vx = FxR(-0.03f, 0.03f);
@@ -665,52 +773,43 @@ namespace ColonyCouncil
                 }
                 case PortraitFx.Moths:
                 {
-                    Color32[][] cols =
-                    {
-                        new[] { new Color32(240, 236, 225, 255) }, new[] { new Color32(150, 120, 90, 255), new Color32(170, 140, 100, 255) },
-                        new[] { new Color32(240, 236, 225, 255), new Color32(150, 120, 90, 255), new Color32(170, 168, 160, 255) }, new[] { new Color32(190, 240, 180, 255) },
-                        new[] { new Color32(170, 170, 165, 255), new Color32(150, 148, 144, 255) }
-                    };
                     bool wonder = FxIsWonder(fx, ver);
-                    b.col = wonder ? new Color32(255, 255, 255, 255) : FxPick(cols[ver % cols.Length]);
+                    b.col = wonder ? fxWhite : FxPick(fxMothColours[ver % fxMothColours.Length]);
                     b.sprite = (byte)(wonder ? 50 + fxRnd.Next(PortraitFxSprites.Wonder("moth")?.Length ?? 1) : ver == 3 ? 2 : fxRnd.Next(2));
                     b.life = FxR(5f, 12f);
                     b.age = warm ? FxR(0f, b.life) : 0f;
-                    b.len = FxR(0.05f, 0.2f);
-                    b.spin = FxR(1.8f, 3.6f) * (FxR(0f, 1f) < 0.5f ? -1f : 1f);
+                    // How wide and how quick its circle round the light, by version.
+                    b.len = FxR(0.05f, 0.2f) * m.scale;
+                    b.spin = FxR(1.8f, 3.6f) * (FxR(0f, 1f) < 0.5f ? -1f : 1f) * m.speed;
                     b.size = (ver == 3 ? FxR(0.05f, 0.065f) : ver == 4 ? FxR(0.018f, 0.026f) : FxR(0.025f, 0.038f));
                     FxMothLight(ver, out float lx, out float ly);
                     b.vx = lx;
                     b.vy = ly;
-                    b.x = lx + Mathf.Cos(b.phase) * b.len;
-                    b.y = ly + Mathf.Sin(b.phase) * b.len * 0.7f;
+                    FxMothAt(ref b, b.len);
                     return;
                 }
                 case PortraitFx.Dust:
                 {
-                    Color32[] cols = { new Color32(200, 175, 130, 255), new Color32(200, 130, 90, 255), new Color32(150, 145, 140, 255), new Color32(205, 180, 135, 255), new Color32(215, 200, 170, 255) };
-                    b.col = cols[ver % cols.Length];
-                    bool near = depth == Near;
+                    b.col = fxDustColours[ver % fxDustColours.Length];
+                    bool near = depth == Near, low = m.pattern == PortraitFxPattern.Low;
                     b.sprite = (byte)(near && FxR(0f, 1f) < 0.35f ? 1 : 0);
                     b.size = b.sprite == 1 ? FxR(0.12f, 0.22f) : near ? FxR(0.006f, 0.011f) : FxR(0.003f, 0.006f);
-                    float dir = v.windRight ? 1f : -1f;
-                    b.vx = dir * (near ? FxR(0.9f, 1.4f) : FxR(0.5f, 0.9f)) * Mathf.Clamp(v.wind, 0.6f, 1.6f);
-                    b.vy = FxR(-0.05f, 0.08f);
+                    b.vx = dir * (near ? FxR(0.9f, 1.4f) : FxR(0.5f, 0.9f)) * Mathf.Clamp(v.wind, 0.6f, 1.6f) * m.speed;
+                    // Rising or sinking a little as it goes (along the ground where it rolls low), and in bands where the version has them.
+                    b.vy = (low ? FxR(-0.01f, 0.01f) : FxR(-0.05f, 0.08f)) + FxTan(m) * Mathf.Abs(b.vx);
                     b.x = warm ? FxR(-0.1f, 1.1f) : dir > 0f ? FxR(-0.25f, -0.05f) : FxR(1.05f, 1.25f);
-                    b.y = FxR(0.05f, 1f);
+                    b.y = low ? 0.5f + 0.48f * PortraitFxMath.Place(PortraitFxPattern.Low, FxR(0f, 1f), 0f, 0f, 0) : 0.05f + 0.95f * FxPlace(v, m, seed);
                     b.alpha = b.sprite == 1 ? FxR(0.12f, 0.22f) : FxR(0.5f, 0.9f);
-                    b.spin = ver == 3 ? FxR(1.5f, 3f) : 0f;
                     return;
                 }
                 case PortraitFx.Toxic:
                 {
-                    Color32[] cols = { new Color32(186, 206, 86, 255), new Color32(146, 176, 126, 255), new Color32(166, 246, 66, 255), new Color32(176, 156, 96, 255), new Color32(200, 210, 100, 255) };
-                    b.col = cols[ver % cols.Length];
+                    b.col = fxToxicColours[ver % fxToxicColours.Length];
                     b.size = FxR(0.005f, 0.011f);
-                    b.vy = FxR(0.025f, 0.06f);
+                    b.vy = FxR(0.025f, 0.06f) * m.speed;
                     b.alpha = FxR(0.5f, 0.85f);
                     b.sprite = 100;
-                    FxEnterFalling(v, ref b, warm, Mathf.Min(0.08f, v.wind * 0.04f));
+                    FxEnterFalling(v, ref b, warm, Mathf.Min(0.08f, v.wind * 0.04f), m, seed);
                     return;
                 }
                 default:
@@ -719,14 +818,29 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>A falling piece comes in above the picture, or from the windward side when the wind drives it hard; anywhere for a person shown afresh.</summary>
-        private static void FxEnterFalling(FxView v, ref FxBit b, bool warm, float drift)
+        /// <summary>
+        /// A falling piece comes in above the picture, in its version's pattern and leaning at its angle, or from the windward
+        /// side when the wind drives it hard; a rising one from below; anywhere for a person shown afresh.
+        /// </summary>
+        private static void FxEnterFalling(FxView v, ref FxBit b, bool warm, float drift, in PortraitFxMotion m, int seed)
         {
-            b.vx = (v.windRight ? 1f : -1f) * drift;
+            b.vx = (v.windRight ? 1f : -1f) * (drift + FxTan(m) * Mathf.Abs(b.vy));
+            float across = -0.1f + 1.2f * FxPlace(v, m, seed);
+            if (b.mode == (byte)PortraitFxStyle.Rise)
+            {
+                b.up = true;
+                b.vy = -Mathf.Abs(b.vy);
+            }
             if (warm)
             {
-                b.x = FxR(-0.05f, 1.05f);
+                b.x = Mathf.Clamp(across, -0.05f, 1.05f);
                 b.y = FxR(-0.05f, 1f);
+                return;
+            }
+            if (b.up)
+            {
+                b.x = across;
+                b.y = FxR(1.04f, 1.12f);
                 return;
             }
             bool side = Mathf.Abs(b.vx) > b.vy * 0.8f && FxR(0f, 1f) < Mathf.Abs(b.vx) / (Mathf.Abs(b.vx) + b.vy);
@@ -737,9 +851,31 @@ namespace ColonyCouncil
             }
             else
             {
-                b.x = FxR(-0.1f, 1.1f);
+                b.x = across;
                 b.y = FxR(-0.12f, -0.04f);
             }
+        }
+
+        /// <summary>Where a new piece comes in across the picture (0 to 1) in its version's pattern; thicker on the windward side where that is the pattern.</summary>
+        private static float FxPlace(FxView v, in PortraitFxMotion m, int seed)
+        {
+            var p = m.pattern == PortraitFxPattern.Low || m.pattern == PortraitFxPattern.Edges ? PortraitFxPattern.Even : m.pattern;
+            float at = PortraitFxMath.Place(p, FxR(0f, 1f), FxR(0f, 1f), Clock, seed);
+            return p == PortraitFxPattern.Windward && !v.windRight ? 1f - at : at;
+        }
+
+        /// <summary>A version's lean as a slope: how far across for each step down (or down for each step across).</summary>
+        private static float FxTan(in PortraitFxMotion m) => Mathf.Tan(Mathf.Clamp(m.slant, -80f, 80f) * Mathf.Deg2Rad);
+
+        /// <summary>Where a piece is in its swing (radians): its version's pace, a little quicker or slower for each piece.</summary>
+        private static float FxTheta(in PortraitFxMotion m, in FxBit b, float t) => t * m.swayRate * (0.8f + 0.4f * b.k) + b.phase;
+
+        /// <summary>A pendulum leaf or petal starts tilted as its swing has it, so it never jumps on its first step.</summary>
+        private static void FxRest(ref FxBit b, in PortraitFxMotion m)
+        {
+            if (b.mode != (byte)PortraitFxStyle.Pendulum) return;
+            b.home = FxR(-25f, 25f);
+            b.rot = b.home + 40f * Mathf.Cos(FxTheta(m, b, Clock));
         }
 
         /// <summary>Where the light the moths fly round is, by version: just past a top corner.</summary>
@@ -749,37 +885,36 @@ namespace ColonyCouncil
             y = 0.1f + 0.04f * (version % 3);
         }
 
+        /// <summary>A moth on its circle round the light (b.vx, b.vy) at its angle: a flattened circle, or a figure of eight.</summary>
+        private static void FxMothAt(ref FxBit b, float r)
+        {
+            b.x = b.vx + Mathf.Cos(b.phase) * r;
+            b.y = b.vy + (b.mode == (byte)PortraitFxStyle.Spiral ? Mathf.Sin(2f * b.phase) * r * 0.45f : Mathf.Sin(b.phase) * r * 0.7f);
+        }
+
         private static Color32 FxPick(Color32[] cols) => cols[fxRnd.Next(cols.Length)];
 
         private static Color32 FxRainColour(FxView v, PortraitFx fx, int ver)
         {
-            if (fx == PortraitFx.PsychicRain)
-            {
-                Color32[] c = { new Color32(190, 140, 255, 255), new Color32(240, 120, 230, 255), new Color32(140, 140, 255, 255), new Color32(220, 200, 255, 255), new Color32(150, 80, 220, 255) };
-                return c[ver % c.Length];
-            }
-            if (fx == PortraitFx.HealingRain)
-            {
-                Color32[] c = { new Color32(170, 255, 190, 255), new Color32(255, 230, 150, 255), new Color32(150, 240, 230, 255), new Color32(210, 255, 210, 255), new Color32(255, 250, 220, 255) };
-                return c[ver % c.Length];
-            }
+            if (fx == PortraitFx.PsychicRain) return fxPsychicColours[ver % fxPsychicColours.Length];
+            if (fx == PortraitFx.HealingRain) return fxHealingColours[ver % fxHealingColours.Length];
             if (fx == PortraitFx.Hurricane) return new Color32(205, 214, 224, 255);
             // Plain rain, a little lighter or greyer by version; a coloured rain (blood, acid, ash) its own colour.
             if (v.rr == 200 && v.rg == 210 && v.rb == 225)
             {
-                Color32[] c = { new Color32(200, 210, 225, 255), new Color32(185, 198, 215, 255), new Color32(210, 220, 232, 255), new Color32(228, 234, 242, 255), new Color32(196, 206, 220, 255), new Color32(190, 202, 218, 255) };
                 if (v.level[(int)PortraitFx.AshRain] > 0.05f) return new Color32(150, 148, 144, 255);
-                return c[ver % c.Length];
+                return fxRainColours[ver % fxRainColours.Length];
             }
             return new Color32(v.rr, v.rg, v.rb, 255);
         }
 
         // ---------------- The pieces: how each moves ----------------
 
-        /// <summary>One step of a piece; false when it has left the picture or its time is up.</summary>
+        /// <summary>One step of a piece, in the way of the version it came in with; false when it has left the picture or its time is up.</summary>
         private static bool FxMove(FxView v, PortraitFx fx, int depth, ref FxBit b, float dt)
         {
             float t = Clock;
+            ref readonly var m = ref FxMotion(fx, b.ver);
             switch (fx)
             {
                 case PortraitFx.Rain:
@@ -787,46 +922,49 @@ namespace ColonyCouncil
                 case PortraitFx.HealingRain when depth != Mid:
                 case PortraitFx.Hurricane when depth != Nearest:
                     b.y += b.vy * dt;
+                    // A drizzle wafts a little in the slant's frame as it falls.
+                    if (b.mode == (byte)PortraitFxStyle.Sway) b.x += m.sway * (0.7f + 0.6f * b.k) * Mathf.Sin(FxTheta(m, b, t)) * dt;
                     return b.y < 1.5f;
                 case PortraitFx.PsychicRain:
                 case PortraitFx.HealingRain:
-                case PortraitFx.Fireflies:
+                    // Glints and motes: still or rising by the version, wafting where it sways.
                     b.age += dt;
-                    if (fx == PortraitFx.Fireflies)
-                    {
-                        // A slow wandering flight, turning now and then.
-                        b.vx = Mathf.Clamp(b.vx + FxR(-0.06f, 0.06f) * dt * 4f, -0.05f, 0.05f);
-                        b.vy = Mathf.Clamp(b.vy + FxR(-0.05f, 0.05f) * dt * 4f, -0.035f, 0.035f);
-                        if (b.x < 0.02f || b.x > 0.98f) b.vx = -b.vx;
-                        if (b.y < 0.25f || b.y > 0.98f) b.vy = -b.vy;
-                    }
-                    b.x += b.vx * dt;
+                    b.x += m.sway * (0.7f + 0.6f * b.k) * Mathf.Sin(FxTheta(m, b, t)) * dt;
                     b.y += b.vy * dt;
                     return b.age < b.life;
+                case PortraitFx.Fireflies:
+                    b.age += dt;
+                    FxFly(ref b, m, t, dt);
+                    return b.age < b.life;
                 case PortraitFx.Hurricane:
-                    b.x += b.vx * dt;
-                    b.y += (b.vy + Mathf.Sin(t * 3f + b.phase) * 0.2f) * dt;
-                    b.rot += b.spin * 57f * dt;
+                    FxAcross(v, ref b, m, t, dt, FxSeed(v, fx));
                     return b.x > -0.4f && b.x < 1.4f && b.y < 1.2f;
-                case PortraitFx.Snow:
-                    if (depth == Nearest)
-                    {
-                        b.y += b.vy * dt;
-                        b.x += b.vx * dt;
-                        return b.y < 1.2f && b.x > -0.25f && b.x < 1.25f;
-                    }
+                case PortraitFx.PetalStorm:
+                    FxAcross(v, ref b, m, t, dt, FxSeed(v, fx));
+                    return b.x > -0.3f && b.x < 1.3f && b.y > -0.3f && b.y < 1.15f;
+                case PortraitFx.Dust:
+                    FxAcross(v, ref b, m, t, dt, FxSeed(v, fx));
+                    return b.x > -0.3f && b.x < 1.3f && b.y > -0.1f && b.y < 1.1f;
+                case PortraitFx.Snow when depth == Nearest:
                     b.y += b.vy * dt;
-                    b.x += (b.vx + Mathf.Cos(t * b.spin + b.phase) * 0.025f) * dt;
+                    b.x += b.vx * PortraitFxMath.Gust(m, t, FxSeed(v, fx), v.windRight ? b.x : 1f - b.x) * dt;
+                    return b.y < 1.2f && b.x > -0.25f && b.x < 1.25f;
+                case PortraitFx.Snow:
+                case PortraitFx.AshRain:
+                case PortraitFx.Leaves:
+                case PortraitFx.Toxic:
+                case PortraitFx.Petals when depth != Mid:
+                    FxFall(v, ref b, m, t, dt, FxSeed(v, fx));
                     return FxInside(ref b);
                 case PortraitFx.Hail:
                     b.x += b.vx * dt;
                     b.y += b.vy * dt;
-                    if (b.spin == 0f && b.y >= b.len && b.life == 0f)
+                    if (b.spin == 0f && b.y >= b.len && m.bounce > 0f)
                     {
-                        // It hits the ground and bounces once, small.
+                        // It hits the ground and bounces once, as high as its version has it.
                         b.spin = 1f;
-                        b.vy = -b.vy * FxR(0.18f, 0.3f);
-                        b.vx = FxR(-0.12f, 0.12f);
+                        b.vy = -b.vy * m.bounce * FxR(0.7f, 1.2f);
+                        b.vx = FxR(-0.12f, 0.12f) + b.vx * 0.3f;
                     }
                     else if (b.spin > 0f)
                     {
@@ -834,52 +972,193 @@ namespace ColonyCouncil
                         if (b.y >= b.len + 0.01f) return false;
                     }
                     return b.y < 1.05f && b.x > -0.15f && b.x < 1.15f;
-                case PortraitFx.AshRain:
-                case PortraitFx.Leaves:
-                case PortraitFx.Toxic:
-                case PortraitFx.Petals when depth != Mid:
-                    b.y += b.vy * dt;
-                    b.x += (b.vx + Mathf.Sin(t * 1.3f + b.phase) * (fx == PortraitFx.Toxic ? 0.01f : 0.04f)) * dt;
-                    b.rot += b.spin * dt;
-                    return FxInside(ref b);
                 case PortraitFx.Petals:
+                {
+                    // Pollen: drifting in small circles; carried up, turned in eddies or in wider loops with the petals' version.
                     b.age += dt;
-                    b.x += (b.vx + Mathf.Sin(t * 0.7f + b.phase) * 0.01f) * dt;
-                    b.y += (b.vy + Mathf.Cos(t * 0.6f + b.phase) * 0.008f) * dt;
+                    float px = b.vx + Mathf.Sin(t * 0.7f + b.phase) * 0.01f, py = b.vy + Mathf.Cos(t * 0.6f + b.phase) * 0.008f;
+                    switch ((PortraitFxStyle)b.mode)
+                    {
+                        case PortraitFxStyle.Eddy:
+                            PortraitFxMath.Eddy(b.x, b.y, t, m.scale, FxSeed(v, fx), out float ex, out float ey);
+                            px += 0.03f * ex;
+                            py += 0.03f * ey;
+                            break;
+                        case PortraitFxStyle.Spiral:
+                            px += 0.02f * Mathf.Cos(FxTheta(m, b, t));
+                            py += 0.015f * Mathf.Sin(FxTheta(m, b, t));
+                            break;
+                        case PortraitFxStyle.Updraft:
+                            py -= 0.03f * m.lift * PortraitFxMath.Updraft(b.x, t, m.scale, FxSeed(v, fx));
+                            break;
+                    }
+                    b.x += px * dt;
+                    b.y += py * dt;
                     return b.age < b.life;
-                case PortraitFx.PetalStorm:
-                    // Swirling in the gusts: across with the wind, rising and falling.
-                    b.x += (b.vx + Mathf.Cos(t * 1.1f + b.phase) * 0.25f) * dt;
-                    b.y += (b.vy + Mathf.Sin(t * 0.9f + b.phase) * 0.16f) * dt;
-                    b.rot += b.spin * 57f * dt;
-                    return b.x > -0.3f && b.x < 1.3f && b.y > -0.3f && b.y < 1.15f;
+                }
                 case PortraitFx.Moths:
                 {
                     b.age += dt;
-                    b.phase += b.spin * dt * (1f + 0.3f * Mathf.Sin(t * 2.3f + b.len * 40f));
-                    float r = b.len * (1f + 0.25f * Mathf.Sin(t * 1.7f + b.phase * 0.5f));
-                    b.x = b.vx + Mathf.Cos(b.phase) * r;
-                    b.y = b.vy + Mathf.Sin(b.phase) * r * 0.7f;
+                    float pace = 1f + 0.3f * Mathf.Sin(t * 2.3f + b.len * 40f);
+                    float r = b.len * (1f + m.sway * Mathf.Sin(t * 1.7f + b.phase * 0.5f));
+                    if (b.mode == (byte)PortraitFxStyle.Dart)
+                    {
+                        // Erratic: a quick dash round the light now and then, nearly still between, darting in and out.
+                        float dash = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(t * 1.9f + b.k * 40f)), 6f);
+                        pace = 0.25f + 3.5f * dash;
+                        r = b.len * (1f + m.sway * Mathf.Sin(t * 5.3f + b.k * 20f));
+                    }
+                    b.phase += b.spin * dt * pace;
+                    FxMothAt(ref b, r);
                     return b.age < b.life;
                 }
-                case PortraitFx.Dust:
-                    b.x += b.vx * dt;
-                    if (b.spin > 0f)
-                    {
-                        // An eddy: the grit turns as it goes.
-                        b.x += Mathf.Cos(t * b.spin + b.phase) * 0.08f * dt;
-                        b.y += Mathf.Sin(t * b.spin + b.phase) * 0.12f * dt;
-                    }
-                    b.y += (b.vy + Mathf.Sin(t * 2f + b.phase) * 0.04f) * dt;
-                    return b.x > -0.3f && b.x < 1.3f && b.y > -0.1f && b.y < 1.1f;
             }
             return FxMoveNear(v, fx, depth, ref b, dt);
         }
 
-        /// <summary>A falling piece is still in the picture: below its foot it is done; past a side it comes round from the other side, so a hard wind never empties the picture.</summary>
+        /// <summary>
+        /// One step of a piece falling through the air (snow, ash, leaves, petals, the toxic sky's specks; embers and specks
+        /// rising), its version's way: straight; swaying; tumbling; a pendulum zigzag; spiralling; turned by eddies; lifted by
+        /// warm air; each piece a little its own. The wind's drift comes in the version's gusts.
+        /// </summary>
+        private static void FxFall(FxView v, ref FxBit b, in PortraitFxMotion m, float t, float dt, int seed)
+        {
+            float vx = b.vx * PortraitFxMath.Gust(m, t, seed, v.windRight ? b.x : 1f - b.x), vy = b.vy;
+            float sway = m.sway * (0.7f + 0.6f * b.k), th = FxTheta(m, b, t);
+            switch ((PortraitFxStyle)b.mode)
+            {
+                case PortraitFxStyle.Sway:
+                case PortraitFxStyle.Rise:
+                case PortraitFxStyle.Stream:
+                    vx += sway * Mathf.Sin(th);
+                    break;
+                case PortraitFxStyle.Tumble:
+                    vx += sway * Mathf.Sin(th);
+                    vy *= 1f + 0.5f * Mathf.Sin(th * 1.7f + b.phase);
+                    break;
+                case PortraitFxStyle.Pendulum:
+                {
+                    // Wide swings, gliding fastest through the middle, slowing and even lifting a little at each end, tilting with the swing.
+                    float c = Mathf.Cos(th);
+                    vx += sway * c;
+                    vy *= 1.15f * c * c - 0.15f;
+                    b.rot = b.home + 40f * c;
+                    break;
+                }
+                case PortraitFxStyle.Spiral:
+                    vx += sway * Mathf.Cos(th);
+                    vy *= 1f + 0.3f * Mathf.Sin(th);
+                    break;
+                case PortraitFxStyle.Eddy:
+                {
+                    PortraitFxMath.Eddy(b.x, b.y, t, m.scale, seed, out float ex, out float ey);
+                    vx += sway * ex;
+                    vy += sway * ey;
+                    break;
+                }
+                case PortraitFxStyle.Updraft:
+                    vx += sway * Mathf.Sin(th);
+                    vy -= m.lift * (Mathf.Abs(b.vy) * 1.8f + 0.03f) * PortraitFxMath.Updraft(b.x, t, m.scale, seed);
+                    break;
+            }
+            b.x += vx * dt;
+            b.y += vy * dt;
+            if (b.mode != (byte)PortraitFxStyle.Pendulum) b.rot += b.spin * dt;
+        }
+
+        /// <summary>
+        /// One step of a piece carried across the picture by the wind (a hurricane's debris, a petal storm, dust), its
+        /// version's way: streaming and fluttering; lifted and dropped in hops; in loops; turned by eddies; round a whirl;
+        /// lifted by warm air. The wind comes in the version's gusts, passing across from the windward side.
+        /// </summary>
+        private static void FxAcross(FxView v, ref FxBit b, in PortraitFxMotion m, float t, float dt, int seed)
+        {
+            float vx = b.vx * PortraitFxMath.Gust(m, t, seed, v.windRight ? b.x : 1f - b.x), vy = b.vy;
+            float sway = m.sway * (0.7f + 0.6f * b.k), th = FxTheta(m, b, t);
+            switch ((PortraitFxStyle)b.mode)
+            {
+                case PortraitFxStyle.Spiral:
+                    vx += sway * Mathf.Cos(th);
+                    vy += sway * 0.64f * Mathf.Sin(th * 0.82f);
+                    break;
+                case PortraitFxStyle.Tumble:
+                    // Lifted and dropped: hops up from its line and back down.
+                    vy -= sway * Mathf.Cos(th) * Mathf.Sign(Mathf.Sin(th));
+                    break;
+                case PortraitFxStyle.Eddy:
+                {
+                    PortraitFxMath.Eddy(b.x, b.y, t, m.scale, seed, out float ex, out float ey);
+                    vx += sway * ex;
+                    vy += sway * ey;
+                    break;
+                }
+                case PortraitFxStyle.Vortex:
+                {
+                    PortraitFxMath.Vortex(b.x, b.y, t, m.scale, seed, out float wx, out float wy);
+                    vx += sway * wx;
+                    vy += sway * wy;
+                    break;
+                }
+                case PortraitFxStyle.Updraft:
+                    vy += sway * Mathf.Sin(th) - m.lift * 0.3f * PortraitFxMath.Updraft(b.x, t, m.scale, seed);
+                    break;
+                default:
+                    vy += sway * Mathf.Sin(th);
+                    break;
+            }
+            b.x += vx * dt;
+            b.y += vy * dt;
+            b.rot += b.spin * dt;
+        }
+
+        /// <summary>
+        /// One step of a firefly, its version's way: wandering, turning now and then; hovering and bobbing; drifting up
+        /// together; darting and stopping; floating in slow loops. It keeps within the picture, and low where it keeps low.
+        /// </summary>
+        private static void FxFly(ref FxBit b, in PortraitFxMotion m, float t, float dt)
+        {
+            b.vx = Mathf.Clamp(b.vx + FxR(-0.06f, 0.06f) * dt * 4f, -0.05f, 0.05f);
+            b.vy = Mathf.Clamp(b.vy + FxR(-0.05f, 0.05f) * dt * 4f, -0.035f, 0.035f);
+            float vx = b.vx * m.speed, vy = b.vy * m.speed, sway = m.sway * (0.7f + 0.6f * b.k), th = FxTheta(m, b, t);
+            switch ((PortraitFxStyle)b.mode)
+            {
+                case PortraitFxStyle.Hover:
+                    vy += sway * Mathf.Sin(th);
+                    break;
+                case PortraitFxStyle.Rise:
+                    vx += sway * Mathf.Sin(th);
+                    vy = vy * 0.4f - 0.022f * m.lift;
+                    break;
+                case PortraitFxStyle.Dart:
+                {
+                    float dash = 0.15f + 4f * Mathf.Pow(Mathf.Max(0f, Mathf.Sin(th)), 8f);
+                    vx *= dash;
+                    vy *= dash;
+                    break;
+                }
+                case PortraitFxStyle.Spiral:
+                    vx = vx * 0.3f + sway * Mathf.Cos(th);
+                    vy = vy * 0.3f + sway * 0.6f * Mathf.Sin(th);
+                    break;
+            }
+            b.x += vx * dt;
+            b.y += vy * dt;
+            if (b.x < 0.02f) b.vx = Mathf.Abs(b.vx);
+            else if (b.x > 0.98f) b.vx = -Mathf.Abs(b.vx);
+            if (b.y < b.home) b.vy = Mathf.Abs(b.vy);
+            else if (b.y > 0.98f) b.vy = -Mathf.Abs(b.vy);
+            b.x = Mathf.Clamp(b.x, -0.02f, 1.02f);
+            b.y = Mathf.Clamp(b.y, b.home - 0.04f, 1.02f);
+        }
+
+        /// <summary>
+        /// A falling piece is still in the picture: below its foot it is done (a rising one above its head); past a side it
+        /// comes round from the other side, so a hard wind never empties the picture.
+        /// </summary>
         private static bool FxInside(ref FxBit b)
         {
-            if (b.y > 1.06f) return false;
+            if (b.up ? b.y < -0.12f : b.y > 1.06f) return false;
+            if (b.y < -0.45f || b.y > 1.2f) return false;
             if (b.x < -0.14f) b.x += 1.26f;
             else if (b.x > 1.14f) b.x -= 1.26f;
             return true;
@@ -896,11 +1175,15 @@ namespace ColonyCouncil
             speed = 3f;
             rows = 40;
             if (!BackdropAliveOn || !fxViews.TryGetValue(pawn, out var v) || !v.read || v.level[(int)PortraitFx.HeatWave] < 0.01f) return 0f;
-            int ver = v.version[(int)PortraitFx.HeatWave];
-            float[] amp = { 1f, 1.4f, 0.7f, 1.2f, 0.9f }, fast = { 3f, 2f, 4.5f, 2.6f, 3.5f };
-            speed = fast[ver % 5];
-            rows = ver % 2 == 0 ? 36 : 48;
-            return 0.0045f * amp[ver % 5] * v.level[(int)PortraitFx.HeatWave];
+            // By version: how far and how fast the rows sway, how fine they are, which way the waves travel, and in what rhythm.
+            // A new version takes over in the middle of its blending, where the shimmer has died down, so the rows never jump.
+            float f = v.fade[(int)PortraitFx.HeatWave];
+            int ver = f < 0.5f ? v.before[(int)PortraitFx.HeatWave] : v.version[(int)PortraitFx.HeatWave];
+            float blend = f < 1f ? Mathf.Abs(1f - 2f * f) : 1f;
+            ref readonly var m = ref FxMotion(PortraitFx.HeatWave, ver);
+            speed = m.swayRate * (m.spin < 0f ? -1f : 1f);
+            rows = Mathf.RoundToInt(36f * m.scale);
+            return 0.0045f * m.sway * blend * v.level[(int)PortraitFx.HeatWave] * PortraitFxMath.Rhythm(m, Clock, FxSeed(v, PortraitFx.HeatWave));
         }
 
         /// <summary>The backdrop drawn in rows that sway a little, more toward the ground, for a heat wave's shimmer.</summary>
@@ -934,27 +1217,12 @@ namespace ColonyCouncil
                 FxEach(v, PortraitFx.Rainbow, (ver, a) => FxRainbow(local, ver, a));
                 FxEach(v, PortraitFx.Darkness, (ver, a) => FxDark(local, ver, a, false));
                 FxEach(v, PortraitFx.Toxic, (ver, a) => FxTint(local, ver, a, false));
-                if (lv[(int)PortraitFx.Hail] > 0.01f)
-                {
-                    // The hail's sky: green-grey before and while it falls (icy blue in that version).
-                    bool icy = v.version[(int)PortraitFx.Hail] == 3;
-                    FxFill(local, icy ? FxPaint(184, 209, 242) : FxPaint(140, 173, 140), 0.14f * lv[(int)PortraitFx.Hail]);
-                }
-                if (lv[(int)PortraitFx.AshRain] > 0.01f) FxTile(local, PortraitFxSprites.Hazes[0], FxPaint(115, 112, 107), 0.22f * lv[(int)PortraitFx.AshRain], 1.8f, Clock * 0.01f, Clock * 0.004f);
-                if (lv[(int)PortraitFx.Dust] > 0.01f)
-                {
-                    int dv = v.version[(int)PortraitFx.Dust];
-                    var c = FxColour(dv == 1 ? new Color32(200, 130, 90, 255) : dv == 2 ? new Color32(150, 145, 140, 255) : new Color32(205, 180, 135, 255));
-                    float dir = v.windRight ? 1f : -1f;
-                    FxTile(local, PortraitFxSprites.Hazes[dv % 3], c, (dv == 4 ? 0.32f : 0.18f) * lv[(int)PortraitFx.Dust], 1.6f, -dir * Clock * 0.08f, Clock * 0.01f);
-                }
+                if (lv[(int)PortraitFx.Hail] > 0.01f) FxHaze(local, v, PortraitFx.Hail, lv[(int)PortraitFx.Hail]);
+                if (lv[(int)PortraitFx.AshRain] > 0.01f) FxHaze(local, v, PortraitFx.AshRain, lv[(int)PortraitFx.AshRain]);
+                if (lv[(int)PortraitFx.Dust] > 0.01f) FxHaze(local, v, PortraitFx.Dust, lv[(int)PortraitFx.Dust]);
                 if (lv[(int)PortraitFx.Whiteout] > 0.01f) FxWhiteout(local, v, lv[(int)PortraitFx.Whiteout], false);
                 if (lv[(int)PortraitFx.Hurricane] > 0.01f) FxGusts(local, v, lv[(int)PortraitFx.Hurricane]);
-                if (lv[(int)PortraitFx.PsychicRain] > 0.01f)
-                {
-                    var c = FxColour(FxRainColour(v, PortraitFx.PsychicRain, v.version[(int)PortraitFx.PsychicRain]));
-                    FxFill(local, c, 0.07f * lv[(int)PortraitFx.PsychicRain] * (0.6f + 0.4f * Mathf.Sin(Clock * 0.8f)));
-                }
+                if (lv[(int)PortraitFx.PsychicRain] > 0.01f) FxHaze(local, v, PortraitFx.PsychicRain, lv[(int)PortraitFx.PsychicRain]);
                 if (v.flash > 0.01f) FxFlash(local, v, false);
                 // The far pieces, then those nearer.
                 PortraitLifeMath.Shift(0.2f, depthX, depthY, depth, local.width, out float fx0, out float fy0);
@@ -1046,11 +1314,14 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>Falling drops as streaks, drawn in the slant's frame: the picture turned about its middle by the wind's slant (steeper in a hurricane), the drops falling straight down in it.</summary>
+        /// <summary>
+        /// Falling drops as streaks, drawn in the slant's frame: the picture turned about its middle by the wind's slant
+        /// (steeper in a hurricane) with the version's own lean and swing on it, the drops falling straight down in it.
+        /// </summary>
         private static void FxDrawDrops(Rect local, FxView v, PortraitFx fx, FxPool pool, float dx, float dy)
         {
-            float slant = fx == PortraitFx.Hurricane ? Mathf.Clamp(v.slant + 38f, 55f, 74f) : v.slant;
-            if (fx == PortraitFx.HealingRain) slant *= 0.5f;
+            float lean = FxLean(v, fx);
+            float slant = fx == PortraitFx.Hurricane ? Mathf.Clamp(v.slant + 38f + lean, 55f, 74f) : Mathf.Clamp((fx == PortraitFx.HealingRain ? v.slant * 0.5f : v.slant) + lean, -62f, 62f);
             float angle = v.windRight ? -slant : slant;
             var saved = GUI.matrix;
             try
@@ -1064,8 +1335,8 @@ namespace ColonyCouncil
                     ref var b = ref bits[i];
                     if (!b.on) continue;
                     float a = b.alpha;
-                    // Rain that comes in sheets: its drops stronger and fainter in slow waves across.
-                    if (b.spin > 0f) a *= 0.55f + 0.45f * Mathf.Sin(t * 0.9f + b.x * 7f);
+                    // Rain that comes in sheets: its drops stronger and fainter in slow waves sweeping across.
+                    if (FxMotion(fx, b.ver).pattern == PortraitFxPattern.Sheets) a *= 0.55f + 0.45f * Mathf.Sin(t * 0.9f + b.x * 7f);
                     float pw = Mathf.Max(1f, b.vx * w), ph = Mathf.Max(2f, b.len * h);
                     GUI.color = FxPaint(b.col, a);
                     GUI.DrawTexture(new Rect(local.x + b.x * w + dx - pw / 2f, local.y + b.y * h + dy - ph, pw, ph), b.sprite == 1 ? PortraitFxSprites.StreakSoft : PortraitFxSprites.Streak);
@@ -1074,6 +1345,44 @@ namespace ColonyCouncil
             finally
             {
                 GUI.matrix = saved;
+            }
+        }
+
+        /// <summary>
+        /// A rain's own lean on the wind's slant, in degrees: its version's angle (fuller as the wind's slant grows) and the
+        /// swing of a gusty one; blended from the old version's over the few seconds a new one takes to come in.
+        /// </summary>
+        private static float FxLean(FxView v, PortraitFx fx)
+        {
+            float t = Clock, f = v.fade[(int)fx], now = FxLeanOf(v, fx, v.version[(int)fx], t);
+            return f >= 1f ? now : Mathf.Lerp(FxLeanOf(v, fx, v.before[(int)fx], t), now, f);
+        }
+
+        private static float FxLeanOf(FxView v, PortraitFx fx, int ver, float t)
+        {
+            ref readonly var m = ref FxMotion(fx, ver);
+            return m.slant * (0.4f + 0.6f * Mathf.Clamp01(v.slant / 22f)) + m.swing * Mathf.Sin(t * m.swayRate + (float)PortraitFxMath.Phase(FxSeed(v, fx)) * 6.283f);
+        }
+
+        /// <summary>
+        /// How broad a flat piece looks as it turns (1 face on, toward 0 edge on), by how it moves: flickering as it tumbles,
+        /// edge on and back with each turn of a spiral, turning slowly at each end of a pendulum's swing, little while it streams.
+        /// </summary>
+        private static float FxFlip(in FxBit b, in PortraitFxMotion m, float t, float rate)
+        {
+            switch ((PortraitFxStyle)b.mode)
+            {
+                case PortraitFxStyle.Tumble:
+                    return Mathf.Max(0.12f, Mathf.Abs(Mathf.Cos(t * rate * 2.6f + b.phase)));
+                case PortraitFxStyle.Spiral:
+                    return Mathf.Max(0.15f, Mathf.Abs(Mathf.Cos(FxTheta(m, b, t))));
+                case PortraitFxStyle.Pendulum:
+                    return 0.45f + 0.55f * Mathf.Abs(Mathf.Cos(FxTheta(m, b, t)));
+                case PortraitFxStyle.Straight:
+                case PortraitFxStyle.Stream:
+                    return Mathf.Max(0.3f, Mathf.Abs(Mathf.Cos(t * rate * 0.5f + b.phase)));
+                default:
+                    return Mathf.Max(0.15f, Mathf.Abs(Mathf.Cos(t * rate + b.phase)));
             }
         }
 
@@ -1111,9 +1420,13 @@ namespace ColonyCouncil
                         tex = b.sprite == 1 ? PortraitFxSprites.PelletRough : PortraitFxSprites.Pellet;
                         if (b.phase > 0f && b.spin == 0f)
                         {
-                            // A short trail above the stone as it falls.
+                            // A short trail behind the stone as it falls, leaning with its fall.
+                            float tx = local.x + b.x * w + dx, ty = local.y + b.y * h + dy, lean = Mathf.Atan2(b.vx * w, b.vy * h) * Mathf.Rad2Deg;
                             GUI.color = FxPaint(b.col, a * 0.35f);
-                            GUI.DrawTexture(new Rect(local.x + b.x * w + dx - size * 0.3f, local.y + b.y * h + dy - size * 5f, size * 0.6f, size * 5f), PortraitFxSprites.StreakSoft);
+                            var held = GUI.matrix;
+                            if (Mathf.Abs(lean) > 1f) UI.RotateAroundPivot(-lean, new Vector2(tx, ty));
+                            GUI.DrawTexture(new Rect(tx - size * 0.3f, ty - size * 5f, size * 0.6f, size * 5f), PortraitFxSprites.StreakSoft);
+                            GUI.matrix = held;
                         }
                         break;
                     case PortraitFx.AshRain:
@@ -1132,11 +1445,11 @@ namespace ColonyCouncil
                         break;
                     case PortraitFx.PetalStorm:
                         tex = PortraitFxSprites.Petals[b.sprite % 4];
-                        flip = Mathf.Max(0.2f, Mathf.Abs(Mathf.Cos(t * 2.2f + b.phase)));
+                        flip = FxFlip(b, FxMotion(fx, b.ver), t, 2.2f);
                         break;
                     case PortraitFx.Leaves:
                         tex = b.sprite >= 50 ? FxWonderTex("leaf", b.sprite) : PortraitFxSprites.Leaves[b.sprite % 5];
-                        flip = Mathf.Max(0.15f, Mathf.Abs(Mathf.Cos(t * 1.6f + b.phase)));
+                        flip = FxFlip(b, FxMotion(fx, b.ver), t, 1.6f);
                         break;
                     case PortraitFx.Petals:
                         if (depth == Mid)
@@ -1147,7 +1460,7 @@ namespace ColonyCouncil
                         else
                         {
                             tex = b.sprite >= 50 ? FxWonderTex("petal", b.sprite) : PortraitFxSprites.Petals[b.sprite % 4];
-                            flip = Mathf.Max(0.2f, Mathf.Abs(Mathf.Cos(t * 2f + b.phase)));
+                            flip = FxFlip(b, FxMotion(fx, b.ver), t, 2f);
                         }
                         break;
                     case PortraitFx.PsychicRain:
@@ -1176,7 +1489,8 @@ namespace ColonyCouncil
                     }
                     case PortraitFx.Moths:
                         tex = b.sprite >= 50 ? FxWonderTex("moth", b.sprite) : PortraitFxSprites.Moths[b.sprite % 3];
-                        flip = 0.25f + 0.75f * Mathf.Abs(Mathf.Sin(t * 24f + b.phase * 3f));
+                        // Its wing beat by version: quick for the small ones, slow for the big flapper.
+                        flip = 0.25f + 0.75f * Mathf.Abs(Mathf.Sin(t * FxMotion(fx, b.ver).swayRate + b.phase * 3f));
                         a = FxLife(b);
                         break;
                     case PortraitFx.Dust:
@@ -1264,12 +1578,25 @@ namespace ColonyCouncil
 
         // ---------------- The sky's light, by version ----------------
 
+        // The looks the sky's light is drawn in, kept here so a frame makes nothing new.
+        private static readonly float[] fxSunSizes = { 0.5f, 0.38f, 0.62f, 0.45f, 0.55f, 0.42f }, fxSunHeights = { 0.6f, 0.66f, 0.56f, 0.7f, 0.62f, 0.58f };
+        private static readonly Color[] fxEclipseRims = { FxPaint(255, 171, 89), FxPaint(240, 240, 255), FxPaint(255, 89, 69), FxPaint(255, 209, 110), FxPaint(178, 209, 255) };
+        private static readonly Color[] fxDarkTints = { FxPaint(5, 5, 8), FxPaint(5, 10, 26), FxPaint(8, 8, 10), FxPaint(5, 5, 8), FxPaint(26, 5, 5) };
+        private static readonly Color[] fxToxicTints = { FxPaint(178, 199, 82), FxPaint(140, 168, 120), FxPaint(161, 242, 64), FxPaint(171, 153, 92), FxPaint(199, 209, 102) };
+        private static readonly float[] fxBowAt = { 0.5f, 0.5f, 0.3f, 0.75f, 0.55f }, fxBowRadius = { 0.85f, 0.85f, 0.7f, 1f, 1f }, fxBowStrength = { 0.32f, 0.3f, 0.32f, 0.2f, 0.28f };
+        private static readonly float[] fxCloudDark = { 0.2f, 0.24f, 0.17f, 0.28f, 0.22f };
+        private static readonly Color[] fxFlashColours = { Color.white, FxPaint(235, 219, 255), FxPaint(214, 230, 255), FxPaint(255, 245, 224), Color.white, FxPaint(199, 219, 255) };
+
         /// <summary>
         /// The low sun from its side (rising on the left, setting on the right): a warm wash over the backdrop from that side
-        /// and the sun's glow low at its edge; in front, a softer warm light over the whole picture from that side.
+        /// and the sun's glow low at its edge; in front, a softer warm light over the whole picture from that side. By version
+        /// it holds steady, dims now and then as a cloud passes, its glow breathes, thin cloud comes and goes, or it throbs slowly.
         /// </summary>
         private static void FxLowSun(Rect local, FxView v, int ver, float a, bool front)
         {
+            ref readonly var m = ref FxMotion(PortraitFx.LowSun, ver);
+            float t = Clock;
+            a *= PortraitFxMath.Rhythm(m, t, FxSeed(v, PortraitFx.LowSun));
             PortraitFxMath.SunColour(ver, out byte r, out byte g, out byte b);
             var c = FxPaint(r, g, b);
             bool morning = PortraitFxMath.Morning(v.hour);
@@ -1279,40 +1606,49 @@ namespace ColonyCouncil
                 return;
             }
             FxGradient(local, PortraitFxSprites.SideGlow, c, 0.38f * a, !morning);
-            float[] sizes = { 0.5f, 0.38f, 0.62f, 0.45f, 0.55f, 0.42f }, heights = { 0.6f, 0.66f, 0.56f, 0.7f, 0.62f, 0.58f };
-            float d = sizes[ver % 6] * local.width;
-            float x = morning ? local.x + 0.04f * local.width : local.xMax - 0.04f * local.width, y = local.y + heights[ver % 6] * local.height;
+            float d = fxSunSizes[ver % 6] * local.width * (1f + m.sway * Mathf.Sin(t * m.swayRate));
+            float x = morning ? local.x + 0.04f * local.width : local.xMax - 0.04f * local.width, y = local.y + fxSunHeights[ver % 6] * local.height;
             var glow = c;
             glow.g = Mathf.Min(1f, glow.g + 0.1f);
             glow.b = Mathf.Min(1f, glow.b + 0.1f);
-            glow.a = 0.55f * a;
+            glow.a = Mathf.Clamp01(0.55f * a);
             GUI.color = glow;
             GUI.DrawTexture(new Rect(x - d / 2f, y - d / 2f, d, d), PortraitFxSprites.Soft);
         }
 
-        /// <summary>Moonlight: a cool light from above over the backdrop and the moon's glow high at a side (a halo, a misty one, a bright one by version); in front, a faint cool wash over all.</summary>
+        /// <summary>
+        /// Moonlight: a cool light from above over the backdrop and the moon's glow high at a side (a halo, a misty one, a bright
+        /// one by version); in front, a faint cool wash over all. By version steady, shimmering slowly, the halo swelling and
+        /// shrinking, behind drifting cloud that dims it as it passes, or in long slow waves.
+        /// </summary>
         private static void FxMoon(Rect local, int ver, float a, bool front)
         {
+            ref readonly var m = ref FxMotion(PortraitFx.Moonlight, ver);
+            float t = Clock, r = PortraitFxMath.Rhythm(m, t, 7 * ver + 3), lit = a * r;
             var cool = ver == 1 ? FxPaint(115, 148, 255) : FxPaint(158, 178, 235);
             if (front)
             {
-                FxFill(local, FxPaint(71, 92, 158), (ver == 4 ? 0.07f : 0.11f) * a);
+                FxFill(local, FxPaint(71, 92, 158), (ver == 4 ? 0.07f : 0.11f) * lit);
                 return;
             }
-            FxGradient(local, PortraitFxSprites.TopFade, cool, (ver == 4 ? 0.34f : 0.24f) * a);
+            FxGradient(local, PortraitFxSprites.TopFade, cool, (ver == 4 ? 0.34f : 0.24f) * lit);
             float x = local.x + (ver % 2 == 0 ? 0.82f : 0.18f) * local.width, y = local.y + 0.12f * local.height, d = (ver == 4 ? 0.5f : 0.36f) * local.width;
-            GUI.color = FxPaint(230, 237, 255, 0.5f * a);
+            GUI.color = FxPaint(230, 237, 255, Mathf.Clamp01(0.5f * lit));
             GUI.DrawTexture(new Rect(x - d / 2f, y - d / 2f, d, d), PortraitFxSprites.Soft);
             if (ver == 2)
             {
-                float hd = d * 1.6f;
+                float hd = d * 1.6f * (1f + m.sway * Mathf.Sin(t * m.swayRate));
                 GUI.color = FxPaint(217, 230, 255, 0.22f * a);
                 GUI.DrawTexture(new Rect(x - hd / 2f, y - hd / 2f, hd, hd), PortraitFxSprites.Ring);
             }
-            if (ver == 3) FxTile(local, PortraitFxSprites.Hazes[1], FxPaint(191, 204, 242), 0.16f * a, 2f, Clock * 0.006f, 0.2f);
+            // The cloud drifting over the moon, thicker as its light dims.
+            if (ver == 3) FxTile(local, PortraitFxSprites.Hazes[1], FxPaint(191, 204, 242), 0.16f * a * (1f + 1.5f * (1f - r)), 2f, t * 0.006f * m.speed, 0.2f);
         }
 
-        /// <summary>An eclipse: the day darkened, the sun a dark disc with its glowing rim high in the sky, the rim's colour by version.</summary>
+        /// <summary>
+        /// An eclipse: the day darkened, the sun a dark disc with its glowing rim high in the sky, the rim's colour by version;
+        /// the rim steady, shimmering, swelling and shrinking, coming and going behind thin cloud, or dimmed by a passing cloud.
+        /// </summary>
         private static void FxEclipse(Rect local, int ver, float a, bool front)
         {
             if (front)
@@ -1320,56 +1656,86 @@ namespace ColonyCouncil
                 FxFill(local, FxPaint(13, 10, 15), 0.2f * a);
                 return;
             }
+            ref readonly var m = ref FxMotion(PortraitFx.Eclipse, ver);
+            float t = Clock;
             FxFill(local, FxPaint(15, 13, 18), 0.38f * a);
-            Color[] rims = { FxPaint(255, 171, 89), FxPaint(240, 240, 255), FxPaint(255, 89, 69), FxPaint(255, 209, 110), FxPaint(178, 209, 255) };
             float x = local.x + (ver % 2 == 0 ? 0.74f : 0.28f) * local.width, y = local.y + 0.14f * local.height, d = 0.22f * local.width;
-            var rim = rims[ver % rims.Length];
-            rim.a = 0.75f * a;
+            float rd = d * (1f + m.sway * Mathf.Sin(t * m.swayRate));
+            var rim = fxEclipseRims[ver % fxEclipseRims.Length];
+            rim.a = Mathf.Clamp01(0.75f * a * PortraitFxMath.Rhythm(m, t, 11 * ver + 5));
             GUI.color = rim;
-            GUI.DrawTexture(new Rect(x - d, y - d, 2f * d, 2f * d), PortraitFxSprites.Ring);
+            GUI.DrawTexture(new Rect(x - rd, y - rd, 2f * rd, 2f * rd), PortraitFxSprites.Ring);
             GUI.color = FxPaint(8, 8, 10, 0.9f * a);
             GUI.DrawTexture(new Rect(x - d * 0.42f, y - d * 0.42f, d * 0.84f, d * 0.84f), PortraitFxSprites.Dot);
         }
 
-        /// <summary>Unnatural darkness: the backdrop darkened, wisps of shadow drifting over it (by version: deep, bluish, wispy, slowly breathing, red-black); in front, the picture's edges closed in.</summary>
+        /// <summary>
+        /// Unnatural darkness: the backdrop darkened, wisps of shadow drifting over it (deep, bluish, wispy, red-black by
+        /// version); in front, the picture's edges closed in. By version the wisps drift one way or back the other, or swirl;
+        /// the dark holds, deepens and lifts, breathes, or creeps in from the edges and draws back.
+        /// </summary>
         private static void FxDark(Rect local, int ver, float a, bool front)
         {
-            Color[] tints = { FxPaint(5, 5, 8), FxPaint(5, 10, 26), FxPaint(8, 8, 10), FxPaint(5, 5, 8), FxPaint(26, 5, 5) };
-            var c = tints[ver % tints.Length];
-            float breathe = ver == 3 ? 0.8f + 0.2f * Mathf.Sin(Clock * 0.6f) : 1f;
+            ref readonly var m = ref FxMotion(PortraitFx.Darkness, ver);
+            var c = fxDarkTints[ver % fxDarkTints.Length];
+            float t = Clock, r = PortraitFxMath.Rhythm(m, t, 13 * ver + 1);
             if (front)
             {
-                FxGradient(local, PortraitFxSprites.Vignette, c, 0.75f * a * breathe);
-                FxFill(local, c, 0.22f * a * breathe);
+                if (m.pattern == PortraitFxPattern.Edges)
+                {
+                    // Creeping in from the edges and drawing back: the dark rim drawn wider than the picture, closing in.
+                    float creep = Mathf.Clamp01((r - 1f + m.depth) / (2f * Mathf.Max(0.01f, m.depth)));
+                    float pad = (1f - creep) * 0.3f * local.width;
+                    c.a = Mathf.Clamp01(0.85f * a);
+                    GUI.color = c;
+                    GUI.DrawTexture(new Rect(local.x - pad, local.y - pad, local.width + 2f * pad, local.height + 2f * pad), PortraitFxSprites.Vignette);
+                    FxFill(local, c, 0.22f * a * (0.6f + 0.4f * creep));
+                    return;
+                }
+                FxGradient(local, PortraitFxSprites.Vignette, c, 0.75f * a * r);
+                FxFill(local, c, 0.22f * a * r);
                 return;
             }
-            FxFill(local, c, 0.45f * a * breathe);
-            FxTile(local, PortraitFxSprites.Hazes[ver % 3], c, (ver == 2 ? 0.5f : 0.28f) * a, 1.4f, Clock * 0.015f, -Clock * 0.006f);
+            FxFill(local, c, 0.45f * a * r);
+            // The wisps drifting at the version's pace and way, swirling where it swirls.
+            float way = (m.slant - 22f) * Mathf.Deg2Rad, run = 0.016f * m.speed * t;
+            float u = Mathf.Cos(way) * run, w = Mathf.Sin(way) * run;
+            if (m.style == PortraitFxStyle.Eddy)
+            {
+                u += m.sway * Mathf.Sin(t * m.swayRate);
+                w += m.sway * Mathf.Cos(t * m.swayRate * 0.8f);
+            }
+            FxTile(local, PortraitFxSprites.Hazes[ver % 3], c, (ver == 2 ? 0.5f : 0.28f) * a, 1.4f, u, w);
         }
 
-        /// <summary>A toxic sky: a sickly haze over the backdrop, fainter over the whole picture, its colour by version.</summary>
+        /// <summary>A toxic sky: a sickly haze over the backdrop, fainter over the whole picture, its colour by version; drifting at the version's pace and way, thickening and thinning in its rhythm.</summary>
         private static void FxTint(Rect local, int ver, float a, bool front)
         {
-            Color[] cols = { FxPaint(178, 199, 82), FxPaint(140, 168, 120), FxPaint(161, 242, 64), FxPaint(171, 153, 92), FxPaint(199, 209, 102) };
-            var c = cols[ver % cols.Length];
+            ref readonly var m = ref FxMotion(PortraitFx.Toxic, ver);
+            var c = fxToxicTints[ver % fxToxicTints.Length];
+            float t = Clock;
+            a *= PortraitFxMath.Rhythm(m, t, 17 * ver + 2);
             if (front)
             {
                 FxFill(local, c, 0.08f * a);
                 return;
             }
             FxFill(local, c, 0.12f * a);
-            FxTile(local, PortraitFxSprites.Hazes[(ver + 1) % 3], c, 0.3f * a, 1.7f, Clock * 0.008f, Clock * 0.003f);
+            FxTile(local, PortraitFxSprites.Hazes[(ver + 1) % 3], c, 0.3f * a, 1.7f, (m.slant < 0f ? -1f : 1f) * t * 0.008f * m.speed, t * 0.003f * m.speed);
         }
 
         /// <summary>
         /// An aurora high in the night sky: curtains of light whose lower edge waves slowly, drawn in narrow columns, in the
-        /// version's colours (the lower in front, the upper fainter above it).
+        /// version's colours (the lower in front, the upper fainter above it). By version the folds are broad or tight, ripple
+        /// slowly or fast, travel one way or the other, and the curtains hold steady, brighten in waves or surges, or dim.
         /// </summary>
         private static void FxAurora(Rect local, int ver, float a)
         {
+            ref readonly var m = ref FxMotion(PortraitFx.Aurora, ver);
             PortraitFxMath.AuroraColours(ver, out byte lr, out byte lg, out byte lb, out byte hr, out byte hg, out byte hb);
             const int cols = 40;
-            float t = Clock * (ver % 3 == 2 ? 1.6f : ver % 3 == 1 ? 0.7f : 1f), cw = local.width / cols, seed = ver * 1.7f;
+            float way = m.spin < 0f ? -1f : 1f, t = Clock * m.speed * way, ripple = Clock * m.swayRate * way, cw = local.width / cols, seed = ver * 1.7f, k = m.scale;
+            a *= PortraitFxMath.Rhythm(m, Clock, 19 * ver + 4);
             for (int pass = 0; pass < 2; pass++)
             {
                 var c = pass == 0 ? FxPaint(lr, lg, lb) : FxPaint(hr, hg, hb);
@@ -1377,10 +1743,10 @@ namespace ColonyCouncil
                 for (int i = 0; i < cols; i++)
                 {
                     float x = (i + 0.5f) / cols;
-                    float edge = 0.3f + 0.07f * Mathf.Sin(x * 5f + t * 0.3f + seed) + 0.03f * Mathf.Sin(x * 13f - t * 0.7f) - pass * 0.1f;
-                    float strength = (0.55f + 0.45f * Mathf.Sin(x * 9f + t * 1.1f + seed)) * (pass == 0 ? 0.5f : 0.3f) * a;
+                    float edge = 0.3f + m.sway * Mathf.Sin(x * 5f * k + t * 0.3f + seed) + 0.4f * m.sway * Mathf.Sin(x * 13f * k - t * 0.7f) - pass * 0.1f;
+                    float strength = (0.55f + 0.45f * Mathf.Sin(x * 9f * k + ripple + seed)) * (pass == 0 ? 0.5f : 0.3f) * a;
                     if (strength <= 0.01f) continue;
-                    c.a = strength;
+                    c.a = Mathf.Clamp01(strength);
                     GUI.color = c;
                     float y = local.y + edge * local.height - tall;
                     GUI.DrawTextureWithTexCoords(new Rect(local.x + i * cw, y, cw + 0.6f, tall), PortraitFxSprites.Curtain, new Rect(Mathf.Repeat(x * 2.3f + seed, 1f), 0f, 1f / cols * 2.3f, 1f));
@@ -1388,64 +1754,134 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>A rainbow behind the land: single or double, centred, to one side, low and wide, or faint, by version.</summary>
+        /// <summary>
+        /// A rainbow behind the land: single or double, centred, to one side, low and wide, or faint, by version; steady,
+        /// brightening and fading slowly, coming and going with the light, brighter now and then, or dimmed by a passing cloud.
+        /// </summary>
         private static void FxRainbow(Rect local, int ver, float a)
         {
-            float[] cx = { 0.5f, 0.5f, 0.3f, 0.75f, 0.55f }, radius = { 0.85f, 0.85f, 0.7f, 1f, 1f }, strength = { 0.32f, 0.3f, 0.32f, 0.2f, 0.28f };
             bool twice = ver == 1 || ver == 4;
             int i = ver % 5;
             var tex = PortraitFxSprites.Rainbows[twice ? 1 : 0];
-            float rw = radius[i] * local.width * 2f, rh = rw / 2f;
+            float rw = fxBowRadius[i] * local.width * 2f, rh = rw / 2f;
             float foot = local.y + 0.74f * local.height;
-            GUI.color = FxPaint(255, 255, 255, strength[i] * a);
-            GUI.DrawTexture(new Rect(local.x + cx[i] * local.width - rw / 2f, foot - rh, rw, rh), tex);
+            GUI.color = FxPaint(255, 255, 255, Mathf.Clamp01(fxBowStrength[i] * a * PortraitFxMath.Rhythm(FxMotion(PortraitFx.Rainbow, ver), Clock, 23 * ver + 6)));
+            GUI.DrawTexture(new Rect(local.x + fxBowAt[i] * local.width - rw / 2f, foot - rh, rw, rh), tex);
         }
 
-        /// <summary>Cloud shadows passing over the whole picture with the wind: their pattern, size, pace and darkness by version.</summary>
+        /// <summary>
+        /// Cloud shadows passing over the whole picture with the wind: their pattern and darkness by version, and their size,
+        /// pace and angle across; steady, thickening and thinning, in gusts, a big cloud now and then, or in long waves.
+        /// </summary>
         private static void FxClouds(Rect local, FxView v, int ver, float a)
         {
-            float[] scale = { 1.8f, 2.4f, 1.5f, 2.1f, 2.8f }, pace = { 0.012f, 0.009f, 0.018f, 0.014f, 0.007f }, dark = { 0.2f, 0.24f, 0.17f, 0.28f, 0.22f };
-            int i = ver % 5;
-            float dir = v.windRight ? -1f : 1f;
-            FxTile(local, PortraitFxSprites.Clouds[i % 3], FxPaint(13, 15, 20), dark[i] * a, scale[i], dir * Clock * pace[i] * Mathf.Max(0.5f, v.wind), 0.3f + Clock * pace[i] * 0.2f);
+            ref readonly var m = ref FxMotion(PortraitFx.CloudShadows, ver);
+            int i = ver % 5, seed = FxSeed(v, PortraitFx.CloudShadows);
+            float t = Clock, dir = v.windRight ? -1f : 1f, way = m.slant * Mathf.Deg2Rad;
+            float run = PortraitFxMath.GustTravel(m, t, seed) * 0.012f * m.speed;
+            FxTile(local, PortraitFxSprites.Clouds[i % 3], FxPaint(13, 15, 20), fxCloudDark[i] * a * PortraitFxMath.Rhythm(m, t, seed), 1.8f * m.scale, dir * Mathf.Cos(way) * run,
+                0.3f + Mathf.Sin(way) * run + t * 0.0024f * m.speed);
         }
 
-        /// <summary>A whiteout: white haze driven across, behind and thicker in front; swirling, blue-white, flat or streaked by version.</summary>
+        /// <summary>A whiteout at its level, a new version blending over the old one, each driven its own way.</summary>
         private static void FxWhiteout(Rect local, FxView v, float a, bool front)
         {
-            int ver = v.version[(int)PortraitFx.Whiteout];
+            float f = v.fade[(int)PortraitFx.Whiteout];
+            if (f < 1f) FxWhiteoutOf(local, v, v.before[(int)PortraitFx.Whiteout], a * (1f - f), front);
+            FxWhiteoutOf(local, v, v.version[(int)PortraitFx.Whiteout], a * f, front);
+        }
+
+        /// <summary>
+        /// A whiteout: white haze driven across, behind and thicker in front; by version driven in waves, fast in bursts and
+        /// gusts, slower and settling (blue-white), swirling, or flat and still.
+        /// </summary>
+        private static void FxWhiteoutOf(Rect local, FxView v, int ver, float a, bool front)
+        {
+            if (a < 0.003f) return;
+            ref readonly var m = ref FxMotion(PortraitFx.Whiteout, ver);
+            int seed = FxSeed(v, PortraitFx.Whiteout);
             var c = ver == 2 ? FxPaint(224, 237, 255) : Color.white;
-            float dir = v.windRight ? -1f : 1f, t = Clock, fast = ver == 1 ? 0.2f : 0.12f;
-            float swirl = ver == 3 ? 0.05f * Mathf.Sin(t * 0.7f) : 0f;
+            float t = Clock, dir = v.windRight ? -1f : 1f;
+            float run = PortraitFxMath.GustTravel(m, t, seed) * 0.12f * m.speed, fall = Mathf.Sin(m.slant * Mathf.Deg2Rad) * run;
+            float swirl = m.style == PortraitFxStyle.Eddy ? m.sway * Mathf.Sin(t * m.swayRate) : 0f;
+            a *= PortraitFxMath.Rhythm(m, t, seed);
             if (front)
             {
-                FxTile(local, PortraitFxSprites.Hazes[(ver + 1) % 3], c, 0.38f * a, 1.3f, dir * t * fast * 1.4f, swirl);
+                FxTile(local, PortraitFxSprites.Hazes[(ver + 1) % 3], c, 0.38f * a, 1.3f, dir * run * 1.4f, swirl - fall * 1.4f);
                 if (ver == 4) FxFill(local, c, 0.18f * a);
                 return;
             }
             FxFill(local, c, 0.22f * a);
-            FxTile(local, PortraitFxSprites.Hazes[ver % 3], c, 0.4f * a, 1.9f, dir * t * fast, 0.4f + swirl);
+            FxTile(local, PortraitFxSprites.Hazes[ver % 3], c, 0.4f * a, 1.9f, dir * run, 0.4f + swirl - fall);
         }
 
-        /// <summary>A hurricane's dark gusts sweeping across the backdrop.</summary>
+        /// <summary>A hurricane's dark gusts sweeping across the backdrop at its level, a new version blending over the old.</summary>
         private static void FxGusts(Rect local, FxView v, float a)
         {
-            int ver = v.version[(int)PortraitFx.Hurricane];
-            float dir = v.windRight ? -1f : 1f;
+            float f = v.fade[(int)PortraitFx.Hurricane];
+            if (f < 1f) FxGustsOf(local, v, v.before[(int)PortraitFx.Hurricane], a * (1f - f));
+            FxGustsOf(local, v, v.version[(int)PortraitFx.Hurricane], a * f);
+        }
+
+        /// <summary>A hurricane's dark gusts, sweeping across quicker in the version's gusts and darker in its rhythm.</summary>
+        private static void FxGustsOf(Rect local, FxView v, int ver, float a)
+        {
+            if (a < 0.003f) return;
+            ref readonly var m = ref FxMotion(PortraitFx.Hurricane, ver);
+            int seed = FxSeed(v, PortraitFx.Hurricane);
+            float t = Clock, dir = v.windRight ? -1f : 1f;
+            a *= PortraitFxMath.Rhythm(m, t, seed);
             FxFill(local, FxPaint(20, 26, 31), (ver == 4 ? 0.32f : 0.2f) * a);
-            FxTile(local, PortraitFxSprites.Hazes[ver % 3], FxPaint(31, 36, 41), 0.3f * a, 1.5f, dir * Clock * 0.35f, Clock * 0.02f);
+            FxTile(local, PortraitFxSprites.Hazes[ver % 3], FxPaint(31, 36, 41), 0.3f * a, 1.5f, dir * PortraitFxMath.GustTravel(m, t, seed) * 0.35f, t * 0.02f);
+        }
+
+        /// <summary>A weather's haze or sky behind the person (hail's, ash's, dust's, the psychic rain's) at its level, a new version blending over the old.</summary>
+        private static void FxHaze(Rect local, FxView v, PortraitFx fx, float a)
+        {
+            float f = v.fade[(int)fx];
+            if (f < 1f) FxHazeOf(local, v, fx, v.before[(int)fx], a * (1f - f));
+            FxHazeOf(local, v, fx, v.version[(int)fx], a * f);
+        }
+
+        private static void FxHazeOf(Rect local, FxView v, PortraitFx fx, int ver, float a)
+        {
+            if (a < 0.003f) return;
+            ref readonly var m = ref FxMotion(fx, ver);
+            float t = Clock, run = PortraitFxMath.GustTravel(m, t, FxSeed(v, fx)) * m.speed;
+            switch (fx)
+            {
+                case PortraitFx.Hail:
+                    // The hail's sky: green-grey before and while it falls (icy blue in that version).
+                    FxFill(local, ver == 3 ? FxPaint(184, 209, 242) : FxPaint(140, 173, 140), 0.14f * a);
+                    return;
+                case PortraitFx.AshRain:
+                    // The ash's haze drifting at the version's pace, quicker sideways where the ash is driven across.
+                    FxTile(local, PortraitFxSprites.Hazes[0], FxPaint(115, 112, 107), 0.22f * a, 1.8f, run * 0.01f * (1f + 2f * Mathf.Abs(FxTan(m))), t * 0.004f * m.speed);
+                    return;
+                case PortraitFx.Dust:
+                {
+                    // The dust's haze driven across at the version's pace, quicker in its gusts.
+                    var c = FxColour(ver == 1 ? fxDustColours[1] : ver == 2 ? fxDustColours[2] : fxDustColours[3]);
+                    float dir = v.windRight ? 1f : -1f;
+                    FxTile(local, PortraitFxSprites.Hazes[ver % 3], c, (ver == 4 ? 0.32f : 0.18f) * a, 1.6f, -dir * run * 0.08f, t * 0.01f);
+                    return;
+                }
+                case PortraitFx.PsychicRain:
+                    FxFill(local, FxColour(FxRainColour(v, fx, ver)), 0.07f * a * (0.6f + 0.4f * Mathf.Sin(t * 0.8f)));
+                    return;
+            }
         }
 
         /// <summary>
         /// The map's lightning on the picture: behind, the bolt in the sky (not in the distant version) and the backdrop lit
-        /// up; in front, the whole picture lit, the person too. As bright and as long as the map's own flash.
+        /// up; in front, the whole picture lit, the person too. As bright and as long as the map's own flash, flickering or
+        /// lingering by version (PortraitFxMath.Flash).
         /// </summary>
         private static void FxFlash(Rect local, FxView v, bool front)
         {
             int ver = PortraitFxMath.Version(v.pawn, v.weatherSpell, PortraitFx.Lightning, 6);
             float f = PortraitFxMath.Flash(ver, v.flash, Clock);
-            Color[] cols = { Color.white, FxPaint(235, 219, 255), FxPaint(214, 230, 255), FxPaint(255, 245, 224), Color.white, FxPaint(199, 219, 255) };
-            var c = cols[ver % cols.Length];
+            var c = fxFlashColours[ver % fxFlashColours.Length];
             if (front)
             {
                 FxFill(local, c, 0.24f * f);
