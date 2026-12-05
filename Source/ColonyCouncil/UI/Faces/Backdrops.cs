@@ -151,6 +151,35 @@ namespace ColonyCouncil
             return w;
         }
 
+        /// <summary>
+        /// Where the person is now, for the large portrait's effects (read every two seconds while it shows them, whatever
+        /// backdrop it keeps): a room, the open sky, under a roof outdoors or in a cave. What is in a room and a god's place
+        /// are left out; they only choose a backdrop.
+        /// </summary>
+        public static BackdropWhere WhereNow(Pawn p)
+        {
+            var map = p?.MapHeld;
+            if (map == null) return new BackdropWhere();
+            var pos = p.PositionHeld;
+            if (!pos.InBounds(map)) return new BackdropWhere();
+            var room = pos.GetRoom(map);
+            var roof = map.roofGrid.RoofAt(pos);
+            bool rock = roof != null && roof.isNatural;
+            if (room != null && !room.PsychologicallyOutdoors)
+            {
+                var role = room.Role;
+                bool plain = role == null || role == RoomRoleDefOf.None || role.defName == "Room";
+                if (!(rock && plain)) return new BackdropWhere { place = BackdropPlace.Room, seed = room.ID };
+            }
+            return new BackdropWhere
+            {
+                place = BackdropPlace.Outdoors,
+                seed = map.uniqueID,
+                group = rock ? "cave" : "",
+                open = roof == null && !(map.Biome?.inVacuum ?? false)
+            };
+        }
+
         private static BackdropWhere WhereOfPlace(Pawn p, out float glow)
         {
             glow = 1f;
@@ -263,7 +292,8 @@ namespace ColonyCouncil
         /// <summary>For the log: where the person is and the backdrop they get, with why.</summary>
         public static string Explain(Pawn p)
         {
-            var w = WhereOf(p, out float glow);
+            var w = WhereOf(p, out _);
+            float glow = SkyLight.LightAt(p);
             var f = For(w, out var c);
             int step = PortraitPictureMath.LightStep(glow);
             return w + ", light " + glow.ToString("0.00") + " (step " + step + "): " + (f != null ? f.key : "none") + " (" + c.why + ")"

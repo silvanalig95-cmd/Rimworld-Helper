@@ -10,6 +10,15 @@ namespace ColonyCouncil
         VeryLong
     }
 
+    /// <summary>How dark Dynamic Atmosphere's cloud shadows are drawn on the map (the setting skyClouds).</summary>
+    public enum SkyClouds
+    {
+        AsItDraws,
+        ALittleLighter,
+        Lighter,
+        MuchLighter
+    }
+
     /// <summary>
     /// The pure part of keeping another mod's sky effects out of roofed rooms (Integrations/SkyIndoors.cs): the open-sky cells
     /// of a map as runs along each row, so a map of a few hundred rooms is drawn with a few hundred quads, and which of
@@ -92,6 +101,15 @@ namespace ColonyCouncil
         // ends, in quarter cells and 24 steps of strength.
 
         /// <summary>How far the fade reaches in under a roof, and out from it, in cells, for each length of the setting.</summary>
+        /// <summary>
+        /// The share of its own strength Dynamic Atmosphere's cloud shadows are drawn at (the player, 5 December 2026: "these
+        /// dark clouds are super dark and always make it look like night ... maybe these clouds make them a little bit less
+        /// dark"): all of it, 70%, 50% or 30%. Its rain clouds are 45% dark over 88% of the sky (60% over all of it in heavy
+        /// rain), at its own setting's 70%, on top of the game's own grey sky in rain.
+        /// </summary>
+        public static float CloudShare(SkyClouds clouds) =>
+            clouds == SkyClouds.ALittleLighter ? 0.7f : clouds == SkyClouds.Lighter ? 0.5f : clouds == SkyClouds.MuchLighter ? 0.3f : 1f;
+
         public static (float fadeIn, float fadeOut) Lengths(SkyEdge edge) =>
             edge == SkyEdge.Short ? (0.35f, 1.15f) : edge == SkyEdge.VeryLong ? (0.5f, 6.5f) : (0.5f, 3.5f);
 

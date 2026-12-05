@@ -161,7 +161,7 @@ public static class SkyIndoorsTests
         string code = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "Integrations", "SkyIndoors.cs"));
         C(code.Contains("\"DynamicAtmosphere.MapComponent_Atmosphere\"") && code.Contains("\"DrawQuad\"") && code.Contains("GenTypes.GetTypeInAnyAssembly")
           && code.Contains("public static bool Prepare() => SkyIndoors.Target() != null"), "found by name; without the mod no patch is made");
-        C(code.Contains("if (!RimfolkPatches.On || !SkyIndoors.On) return true;") && code.Contains("return !SkyIndoors.Draw(mat, center, altitude);"),
+        C(code.Contains("if (!RimfolkPatches.On) return true;") && code.Contains("if (!SkyIndoors.On) return true;") && code.Contains("return !SkyIndoors.Draw(mat, center, altitude);"),
             "its own drawing stands with the setting or the deeper hooks off, or whenever Rimfolk doesn't draw");
         C(code.Contains("failed = true;") && code.Contains("CouncilLog.ErrorOnce"), "an error draws as the mod does from then on, logged once");
         C(code.Contains("!roofs.Roofed(i) && !fog.IsFogged(i)"), "open means not roofed and not fogged, as the mod's own roof mask reads it");
@@ -181,6 +181,18 @@ public static class SkyIndoorsTests
           && keyed.Contains("<CC_SetNote_SkyIndoorsEdge_" + o + ">")) && keyed.Contains("<CC_Settings_SkyIndoorsEdge_Tip>"), "the fade's lengths named");
         C(new[] { "CC_Settings_SkyIndoors", "CC_Settings_SkyIndoors_Tip", "CC_SetNote_SkyIndoors", "CC_SetSec_Mod_DynamicAtmosphere" }.All(k => keyed.Contains("<" + k + ">")),
             "its words are there");
+        // The player, 5 December 2026: "these dark clouds are super dark and always make it look like night ... maybe these
+        // clouds make them a little bit less dark".
+        C(SkyIndoorsMath.CloudShare(SkyClouds.AsItDraws) == 1f && SkyIndoorsMath.CloudShare(SkyClouds.ALittleLighter) == 0.7f
+          && SkyIndoorsMath.CloudShare(SkyClouds.Lighter) == 0.5f && SkyIndoorsMath.CloudShare(SkyClouds.MuchLighter) == 0.3f, "the cloud shadows at all, 70%, half or 30% of its strength");
+        C(settings.Contains("public SkyClouds skyClouds = SkyClouds.ALittleLighter;") && settings.Contains("Scribe_Values.Look(ref skyClouds, \"skyClouds\", SkyClouds.ALittleLighter);")
+          && catalog.Contains("Choice(\"skyClouds\"") && catalog.Contains("\"AsItDraws\", \"ALittleLighter\", \"Lighter\", \"MuchLighter\""),
+            "a setting under Dynamic Atmosphere, a little lighter by default");
+        C(code.Contains("SkyIndoors.Lighten(mat);") && code.Contains("mat.name != SkyIndoorsMath.ShadowMaterial") && code.Contains("mat.SetFloat(StrengthId, mat.GetFloat(StrengthId) * share)")
+          && code.IndexOf("SkyIndoors.Lighten(mat);", StringComparison.Ordinal) < code.IndexOf("if (!SkyIndoors.On) return true;", StringComparison.Ordinal),
+            "only its cloud shadows, at the share of the strength it set this frame, whether or not the sky is kept out of rooms");
+        C(new[] { "AsItDraws", "ALittleLighter", "Lighter", "MuchLighter" }.All(o => keyed.Contains("<CC_SkyClouds_" + o + ">") && keyed.Contains("<CC_SkyClouds_" + o + "_Tip>")
+          && keyed.Contains("<CC_SetNote_SkyClouds_" + o + ">")) && keyed.Contains("<CC_Settings_SkyClouds_Tip>"), "the darkness's choices named");
         return n;
     }
 

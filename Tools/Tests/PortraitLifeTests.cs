@@ -43,7 +43,7 @@ public static class PortraitLifeTests
             "a person shown frame after frame is the same showing; after a gap of a few frames, a new one");
         string stageKept = Read(Path.Combine("UI", "Faces", "FaceEngineStage.cs"));
         C(stageKept.Contains("PortraitLifeMath.NewShowing(look.shownFrame, frame)") && stageKept.Contains("if (fresh)")
-            && stageKept.Contains("LookAlive(p, look.where, look)"),
+            && stageKept.Contains("LookAlive(p, look.where, fresh ? look.where : Backdrops.WhereNow(p), look)"),
             "the large portrait reads where they are and chooses the backdrop only when it starts showing them");
 
         // ---------------- Depth that follows the mouse ----------------
@@ -599,7 +599,7 @@ public static class PortraitLifeTests
         C(File.Exists(Path.Combine(root, "docs", "painted-versions-preview.png")) && File.ReadAllText(Path.Combine(root, "Tools", "painted_versions_preview.py")).Contains("Design preview"),
             "a design preview of the two settings, labelled as one (Tools/painted_versions_preview.py)");
         C(alive.Contains("weatherManager?.curWeather") && alive.Contains("wd.rainRate, wd.snowRate") && alive.Contains("where.place == BackdropPlace.Outdoors && where.open")
-          && alive.Contains("PortraitLifeMath.Hearth(true, look.backRecord?.contents, false)") && alive.Contains("FxRead(p, where, look.hearth)"),
+          && alive.Contains("PortraitLifeMath.Hearth(true, look.backRecord?.contents, false)") && alive.Contains("FxRead(p, now ?? where, look.hearth)"),
             "the weather outdoors under the open sky by its def; a hearth painted in a room's backdrop handed to the fire's light");
         C(backdrops.Contains("land.open = roof == null") && backdrops.Contains("if (t is Fire) lit = true;") && backdrops.Contains("fuel != null && !fuel.HasFuel") && backdrops.Contains("flick.SwitchIsOn"),
             "open to the sky where no roof is over them; a fire lit in the room (fuel, switched on)");

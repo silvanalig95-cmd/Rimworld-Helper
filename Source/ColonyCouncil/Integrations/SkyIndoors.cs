@@ -32,6 +32,21 @@ namespace ColonyCouncil
         /// <summary>How long the fade at a roof's edge is (the setting).</summary>
         public static SkyEdge Edge => ColonyCouncilMod.Settings?.skyIndoorsEdge ?? SkyEdge.Long;
 
+        /// <summary>The share of its own strength its cloud shadows are drawn at (the setting skyClouds).</summary>
+        public static float CloudShare => SkyIndoorsMath.CloudShare(ColonyCouncilMod.Settings?.skyClouds ?? SkyClouds.ALittleLighter);
+
+        /// <summary>
+        /// Its cloud shadows drawn lighter, at the setting's share of the strength it set for this frame (it sets it anew each
+        /// frame before drawing, so the share is never taken twice).
+        /// </summary>
+        public static void Lighten(Material mat)
+        {
+            if (mat == null || mat.name != SkyIndoorsMath.ShadowMaterial) return;
+            float share = CloudShare;
+            if (share >= 0.999f || !mat.HasProperty(StrengthId)) return;
+            mat.SetFloat(StrengthId, mat.GetFloat(StrengthId) * share);
+        }
+
         private static MethodInfo target;
         private static bool looked;
         private static int layer = -1;
@@ -269,7 +284,16 @@ namespace ColonyCouncil
 
         public static bool Prefix(Material mat, Vector3 center, float altitude)
         {
-            if (!RimfolkPatches.On || !SkyIndoors.On) return true;
+            if (!RimfolkPatches.On) return true;
+            try
+            {
+                SkyIndoors.Lighten(mat);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("Dynamic Atmosphere's cloud shadows drawn lighter", e);
+            }
+            if (!SkyIndoors.On) return true;
             return !SkyIndoors.Draw(mat, center, altitude);
         }
     }

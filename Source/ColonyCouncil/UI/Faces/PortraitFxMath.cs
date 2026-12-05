@@ -80,6 +80,11 @@ namespace ColonyCouncil
         public bool room;
         public float fire, fireBig, wet, snowOn;
         public float cold, sick, heat, bleed, asleep;
+        /// <summary>
+        /// How much of the open sky's light the weather takes away as the map is drawn (<see cref="PortraitFxMath.SkyCut"/>):
+        /// 0 under a clear sky (and where it is not known), more under rain clouds.
+        /// </summary>
+        public float skyCut;
     }
 
     /// <summary>
@@ -131,7 +136,7 @@ namespace ColonyCouncil
                 t[(int)PortraitFx.AshRain] = 1f;
                 t[(int)PortraitFx.Rain] = 0.6f * rain;
             }
-            else t[(int)PortraitFx.Rain] = rain;
+            else t[(int)PortraitFx.Rain] = RainLevel(s.rain, s.weather);
             if (ash) t[(int)PortraitFx.AshRain] = 0.75f;
             if (w.Contains("hail") || Cond("Council_Hail")) t[(int)PortraitFx.Hail] = 1f;
             if (w.Contains("petalstorm")) t[(int)PortraitFx.PetalStorm] = 1f;
@@ -168,8 +173,8 @@ namespace ColonyCouncil
             // The sky's light: cloud shadows on a cloudy or a partly cloudy day, the low sun, moonlight on a clear night, an
             // aurora (the game's, or now and then far from the equator), an eclipse, a toxic sky, a heat wave's shimmer.
             bool clouded = w.Contains("overcast") || w.Contains("fog") || w.Contains("pall") || w.Contains("darkness") || w.Contains("forsaken");
-            float clear = clouded ? 0.3f : 1f - 0.75f * Clamp(rain * 2f + snow * 2f, 0f, 1f);
-            if (day && rain < 0.05f && snow < 0.05f && !clouded)
+            float clear = (clouded ? 0.3f : 1f - 0.75f * Clamp(rain * 2f + snow * 2f, 0f, 1f)) * SunThrough(s.skyCut);
+            if (day && rain < 0.05f && snow < 0.05f && !clouded && s.skyCut < 0.3f)
             {
                 if (w == "cloudy") t[(int)PortraitFx.CloudShadows] = 0.8f;
                 else if (w.Contains("windy")) t[(int)PortraitFx.CloudShadows] = 0.6f;
@@ -216,7 +221,7 @@ namespace ColonyCouncil
             }
             if (s.room && s.sun > 0.35f)
             {
-                t[(int)PortraitFx.WindowLight] = Clamp((s.sun - 0.35f) / 0.3f, 0f, 1f) * (s.rain > 0.3f || s.snow > 0.3f ? 0.45f : 0.8f);
+                t[(int)PortraitFx.WindowLight] = Clamp((s.sun - 0.35f) / 0.3f, 0f, 1f) * (s.rain > 0.3f || s.snow > 0.3f ? 0.45f : 0.8f) * (1f - Clamp(s.skyCut, 0f, 0.8f));
                 t[(int)PortraitFx.Motes] = 0.4f + 0.3f * t[(int)PortraitFx.WindowLight];
             }
             else if (fire > 0.3f && !s.open) t[(int)PortraitFx.Motes] = 0.3f;
@@ -253,6 +258,79 @@ namespace ColonyCouncil
             if (duration <= 0) return 1f;
             return Clamp(1f - 0.8f * age / (float)duration, 0.2f, 1f);
         }
+
+        /// <summary>
+        /// How hard it rains in the picture (0 to 1), from the weather's rain rate and its name. Every rain in the game and in the
+        /// player's mods has a rate of 1, torrential rain and thunderstorms too, and a drizzle 0.5 (the player, 5 December 2026:
+        /// "the rain is like pouring down a lot. And in the image, it looks more like a light drizzle"): an ordinary rain is
+        /// strong, a torrential rain or a rainy thunderstorm full, a drizzle light.
+        /// </summary>
+        public static float RainLevel(float rate, string weather)
+        {
+            float r = Clamp(rate, 0f, 1f);
+            if (r <= 0f) return 0f;
+            string w = (weather ?? "").ToLowerInvariant();
+            bool heavy = w.Contains("torrential") || w.Contains("thunderstorm") || w.Contains("downpour") || w.Contains("monsoon") || w.Contains("heavyrain");
+            return heavy ? r : 0.85f * r;
+        }
+
+        /// <summary>
+        /// The rain's version for how hard it rains: no near-upright drizzle in a downpour, no fine even rain in a torrential
+        /// one, and no heavy streaks or sheets in a drizzle. The others as they are.
+        /// </summary>
+        public static int RainVersion(int version, float level)
+        {
+            if (level >= 0.95f)
+            {
+                if (version == 3) return 1;
+                if (version == 0) return 5;
+                return version;
+            }
+            if (level >= 0.6f) return version == 3 ? 1 : version;
+            if (level > 0f && level < 0.5f && (version == 1 || version == 4 || version == 5)) return 3;
+            return version;
+        }
+
+        /// <summary>
+        /// How much of the open sky's light the weather takes away as the map is drawn (0 none, at most 0.85): the weather's
+        /// sky colour against a clear sky's at the same hour (<paramref name="skyLum"/>, <paramref name="clearLum"/>), and
+        /// Dynamic Atmosphere's cloud shadows (their cover times their darkness, at the strength it draws them) and its haze
+        /// where it is on. The game itself counts the open ground under rain clouds by day as full daylight; the map looks
+        /// darker only by these (the player, 5 December 2026: "just because I guess someone is outside during day doesn't
+        /// mean they immediately are also in the sun").
+        /// </summary>
+        public static float SkyCut(float skyLum, float clearLum, float cloudCover, float cloudDark, float haze)
+        {
+            float tint = clearLum > 0.01f ? Clamp(skyLum / clearLum, 0.25f, 1f) : 1f;
+            float clouds = Clamp(cloudCover, 0f, 1f) * Clamp(cloudDark, 0f, 1f);
+            float hz = Clamp(haze, 0f, 1f) * 0.3f;
+            return Clamp(1f - tint * (1f - clouds) * (1f - hz), 0f, 0.85f);
+        }
+
+        /// <summary>
+        /// The light where the person stands (0 dark to 1 full daylight): the game's own (<paramref name="glow"/>), and under
+        /// the open sky the sky's share cut by the weather, never below the light of lamps and fires there
+        /// (<paramref name="lampGlow"/>, the game's light without the sky's).
+        /// </summary>
+        public static float LightAt(float glow, float lampGlow, bool open, float cut)
+        {
+            if (float.IsNaN(glow)) glow = 1f;
+            if (!open) return Clamp(glow, 0f, 1f);
+            if (float.IsNaN(lampGlow)) lampGlow = 0f;
+            return Clamp(Math.Max(lampGlow, glow * (1f - Clamp(cut, 0f, 0.85f))), 0f, 1f);
+        }
+
+        /// <summary>
+        /// The shade over the person for the light where they stand: none in full daylight, a little under rain clouds or in a
+        /// lamp's light, most in the dark (0.36).
+        /// </summary>
+        public static float Shade(float light) => 0.36f * Clamp((0.8f - light) / 0.8f, 0f, 1f);
+
+        /// <summary>
+        /// How much direct sun comes through for the sun's own light (the low sun, a rim of light, moonlight): all under a clear
+        /// sky or a few passing clouds, none under heavy cloud.
+        /// </summary>
+        public static float SunThrough(float cut) => Clamp(1f - (Clamp(cut, 0f, 1f) - 0.1f) / 0.3f, 0f, 1f);
 
         /// <summary>The low sun at dawn and dusk: strongest at a sun's light of about 0.4, nothing in the dark or full day.</summary>
         public static float LowSun(float sun)

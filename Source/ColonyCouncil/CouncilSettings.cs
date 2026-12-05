@@ -690,6 +690,8 @@ namespace ColonyCouncil
         public bool skyIndoorsClear = true;
         /// <summary>How long the fade of Dynamic Atmosphere's sky at a roof's edge is: 1.5, 4 or 7 cells (Integrations/SkyIndoorsMath.cs).</summary>
         public SkyEdge skyIndoorsEdge = SkyEdge.Long;
+        /// <summary>With Dynamic Atmosphere: how dark its cloud shadows are drawn on the map, a share of its own strength (Integrations/SkyIndoorsMath.cs, CloudShare).</summary>
+        public SkyClouds skyClouds = SkyClouds.ALittleLighter;
         /// <summary>With Quiet Wonders: a room goes dark at once when the last one in it is asleep, and light at once when one wakes, like a lamp switched (Integrations/QuietWondersLights.cs).</summary>
         public bool quietWondersLightSwitch = true;
         /// <summary>With Quiet Wonders: its effects and sounds in Rimfolk's moments, the gods', the land's and the people's (Integrations/QuietWondersFx.cs).</summary>
@@ -1341,6 +1343,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref foodAlertMealCount, "foodAlertMealCount", true);
             Scribe_Values.Look(ref skyIndoorsClear, "skyIndoorsClear", true);
             Scribe_Values.Look(ref skyIndoorsEdge, "skyIndoorsEdge", SkyEdge.Long);
+            Scribe_Values.Look(ref skyClouds, "skyClouds", SkyClouds.ALittleLighter);
             Scribe_Values.Look(ref quietWondersLightSwitch, "quietWondersLightSwitch", true);
             Scribe_Values.Look(ref quietWondersFx, "quietWondersFx", true);
             Scribe_Values.Look(ref pokemonSounds, "pokemonSounds", PokemonSounds.Creatures);

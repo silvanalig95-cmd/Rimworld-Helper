@@ -296,8 +296,8 @@ namespace ColonyCouncil
         /// both kept while it goes on showing them, read again only the next time it shows them after showing someone else
         /// or nothing (the player, 23 November 2026: "It should just, when I click the pawn, it should look in which room it
         /// is, take that background, and only refresh the background once I kind of click away and click back to the same
-        /// pawn. It doesn't have to be a real time update."). The weather and a fire's light for the backdrop alive go on
-        /// being read, at most every two seconds, for the place the backdrop shows.
+        /// pawn. It doesn't have to be a real time update."). The light, the weather, a fire's light and the other effects go
+        /// on being read every two seconds for where the person is now.
         /// </summary>
         private static StageLook StageLookOf(Pawn p)
         {
@@ -317,8 +317,8 @@ namespace ColonyCouncil
             {
                 if (fresh)
                 {
-                    var where = Backdrops.WhereOf(p, out float glow);
-                    look.step = PortraitPictureMath.LightStep(glow, -1);
+                    var where = Backdrops.WhereOf(p, out _);
+                    look.step = PortraitPictureMath.LightStep(SkyLight.LightAt(p), -1);
                     look.where = where;
                     string wk = where.Key;
                     if (wk != look.whereKey)
@@ -333,13 +333,15 @@ namespace ColonyCouncil
                 }
                 else if (BackdropAliveOn)
                 {
-                    // The backdrop is kept, but the light follows them: walking into the dark, it darkens (made again at
-                    // the new step and faded over, DrawBackLayers).
-                    var map = p.MapHeld;
-                    var at = p.PositionHeld;
-                    if (map != null && at.IsValid && at.InBounds(map)) look.step = PortraitPictureMath.LightStep(map.glowGrid.GroundGlowAt(at), look.step);
+                    // The backdrop is kept, but the light follows them: walking into the dark or under rain clouds, it
+                    // darkens (made again at the new step and faded over, DrawBackLayers).
+                    look.step = PortraitPictureMath.LightStep(SkyLight.LightAt(p), look.step);
                 }
-                LookAlive(p, look.where, look);
+                // The effects follow where they are now, not the place the kept backdrop was chosen for (the player, 5
+                // December 2026: "If the pawn walks into rain, it should start raining immediately, and not only the next
+                // time I load or deselect and reselect the pawn, like it does for the backdrops. I still want that for the
+                // backdrops").
+                LookAlive(p, look.where, fresh ? look.where : Backdrops.WhereNow(p), look);
             }
             catch (Exception e)
             {

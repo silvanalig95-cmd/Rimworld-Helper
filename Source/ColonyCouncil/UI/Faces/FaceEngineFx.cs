@@ -158,6 +158,8 @@ namespace ColonyCouncil
             {
                 var fx = (PortraitFx)i;
                 int ver = PortraitFxMath.Version(v.pawn, PortraitFxMath.ByWeather(fx) ? v.weatherSpell : v.day, fx, FxVersions(fx));
+                // Rain's version for how hard it rains: no drizzle in a downpour.
+                if (fx == PortraitFx.Rain) ver = PortraitFxMath.RainVersion(ver, v.target[i]);
                 if (ver == v.version[i]) continue;
                 if (v.level[i] < 0.01f)
                 {

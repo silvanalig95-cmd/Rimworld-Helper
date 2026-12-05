@@ -67,6 +67,7 @@ namespace ColonyCouncil
             if (map == null || p == null) return;
             var n = FxNearOf(p.thingIDNumber);
             var wm = map.weatherManager;
+            s.skyCut = SkyLight.CutAt(map);
             if (!s.open)
             {
                 s.sun = GenCelestial.CurCelestialSunGlow(map);
@@ -81,7 +82,7 @@ namespace ColonyCouncil
             if (BackdropAliveOn && inside)
             {
                 s.room = where != null && where.place == BackdropPlace.Room;
-                n.glow = map.glowGrid.GroundGlowAt(pos);
+                n.glow = SkyLight.LightAt(p);
                 FxFire(p, map, pos, n, ref s);
                 // A hearth painted in the room's backdrop and no lit fire near: a low light from it, in front of them.
                 if (paintedHearth && s.room && s.fire < 0.3f)
@@ -826,8 +827,8 @@ namespace ColonyCouncil
                     GUI.DrawTextureWithTexCoords(shift == 0f ? at : new Rect(at.x + shift, at.y, at.width, at.height), tex, uv);
                 }
 
-                // The light where they stand now, eased: walking into the dark, the dark comes over them.
-                float shadeTo = BackdropAliveOn ? 0.34f * Mathf.Clamp01((0.7f - n.glow) / 0.7f) : 0f;
+                // The light where they stand now, eased: walking into the dark or under rain clouds, the shade comes over them.
+                float shadeTo = BackdropAliveOn ? PortraitFxMath.Shade(n.glow) : 0f;
                 n.shade = PortraitFxMath.Ease(n.shade, shadeTo, Mathf.Min(Time.unscaledDeltaTime, 0.1f), 2f);
                 Mask(m.body, FxPaint(8, 10, 24), n.shade);
 

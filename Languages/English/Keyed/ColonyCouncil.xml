@@ -2195,6 +2195,20 @@ Those against it ({WHO}) will trust the council less and resent it more than usu
   <CC_SetNote_SkyIndoorsEdge_Short>The sky fades out over a cell and a half at a roof's edge.</CC_SetNote_SkyIndoorsEdge_Short>
   <CC_SetNote_SkyIndoorsEdge_Long>The sky fades out over about four cells at a roof's edge.</CC_SetNote_SkyIndoorsEdge_Long>
   <CC_SetNote_SkyIndoorsEdge_VeryLong>The sky fades out over about seven cells at a roof's edge.</CC_SetNote_SkyIndoorsEdge_VeryLong>
+  <CC_Settings_SkyClouds>Darkness of the cloud shadows</CC_Settings_SkyClouds>
+  <CC_Settings_SkyClouds_Tip>How dark Dynamic Atmosphere's cloud shadows are drawn on the map, as a share of its own strength. Its rain clouds cover most of the sky, and with the game's own grey sky in rain the map can look as dark as night by day. Its own setting for the map's cloud shadows still applies on top of this.</CC_Settings_SkyClouds_Tip>
+  <CC_SkyClouds_AsItDraws>As it draws them</CC_SkyClouds_AsItDraws>
+  <CC_SkyClouds_AsItDraws_Tip>Dynamic Atmosphere's own strength.</CC_SkyClouds_AsItDraws_Tip>
+  <CC_SkyClouds_ALittleLighter>A little lighter</CC_SkyClouds_ALittleLighter>
+  <CC_SkyClouds_ALittleLighter_Tip>70% of its strength: rain clouds still darken the day, but it no longer looks like night.</CC_SkyClouds_ALittleLighter_Tip>
+  <CC_SkyClouds_Lighter>Lighter</CC_SkyClouds_Lighter>
+  <CC_SkyClouds_Lighter_Tip>Half its strength.</CC_SkyClouds_Lighter_Tip>
+  <CC_SkyClouds_MuchLighter>Much lighter</CC_SkyClouds_MuchLighter>
+  <CC_SkyClouds_MuchLighter_Tip>30% of its strength: the clouds pass over as light shade.</CC_SkyClouds_MuchLighter_Tip>
+  <CC_SetNote_SkyClouds_AsItDraws>Dynamic Atmosphere's cloud shadows are drawn at its own strength.</CC_SetNote_SkyClouds_AsItDraws>
+  <CC_SetNote_SkyClouds_ALittleLighter>Dynamic Atmosphere's cloud shadows are drawn at 70% of its own strength.</CC_SetNote_SkyClouds_ALittleLighter>
+  <CC_SetNote_SkyClouds_Lighter>Dynamic Atmosphere's cloud shadows are drawn at half its own strength.</CC_SetNote_SkyClouds_Lighter>
+  <CC_SetNote_SkyClouds_MuchLighter>Dynamic Atmosphere's cloud shadows are drawn at 30% of its own strength.</CC_SetNote_SkyClouds_MuchLighter>
   <CC_SetNote_SkyIndoors>With Dynamic Atmosphere, its cloud shadows, haze and tints stay outdoors and roofed rooms keep their own light.</CC_SetNote_SkyIndoors>
   <CC_Settings_QWLightSwitch>Quiet Wonders' sleeping rooms switch like a lamp</CC_Settings_QWLightSwitch>
   <CC_Settings_QWLightSwitch_Tip>With Quiet Wonders: a room goes dark at once when the last one in it is asleep in bed, and light at once when one of them wakes, as a lamp switched off and on, instead of fading over a few seconds. Turn off to keep its fade.</CC_Settings_QWLightSwitch_Tip>

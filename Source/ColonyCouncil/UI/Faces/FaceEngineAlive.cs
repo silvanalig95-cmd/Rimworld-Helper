@@ -245,12 +245,15 @@ namespace ColonyCouncil
         private static bool BackdropAliveOn => S?.portraitBackdropAlive ?? true;
 
         /// <summary>With the backdrop looked at (every two seconds): the weather over it outdoors under the open sky, a fire's light indoors.</summary>
-        private static void LookAlive(Pawn p, BackdropWhere where, StageLook look)
+        private static void LookAlive(Pawn p, BackdropWhere where, BackdropWhere now, StageLook look)
         {
             look.weather = default;
-            // A hearth or a fire painted in a room's backdrop: its light on the person when no lit fire is near (FaceEngineFxNear.cs).
-            look.hearth = BackdropAliveOn && where != null && where.place == BackdropPlace.Room && PortraitLifeMath.Hearth(true, look.backRecord?.contents, false);
-            FxRead(p, where, look.hearth);
+            // A hearth or a fire painted in a room's backdrop: its light on the person when no lit fire is near, while they are
+            // still in a room (FaceEngineFxNear.cs).
+            look.hearth = BackdropAliveOn && where != null && where.place == BackdropPlace.Room && now != null && now.place == BackdropPlace.Room
+                          && PortraitLifeMath.Hearth(true, look.backRecord?.contents, false);
+            // The effects by where they are now (the weather, a fire near, the light on them).
+            FxRead(p, now ?? where, look.hearth);
             if (!BackdropAliveOn) return;
             if (where.place == BackdropPlace.Outdoors && where.open && where.group != "cave")
             {

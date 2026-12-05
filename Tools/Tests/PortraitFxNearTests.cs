@@ -170,7 +170,7 @@ public static class PortraitFxNearTests
         C(near.Contains("CompFireOverlay") && near.Contains("fuel != null && !fuel.HasFuel") && near.Contains("flick != null && !flick.SwitchIsOn") && near.Contains("t is Fire f"),
             "a lit fire from the game's own fires: a fuelled, switched-on hearth, campfire, brazier or torch, or a fire burning loose");
         C(near.Contains("there = open ? at == null || at.PsychologicallyOutdoors : at == room"), "only a fire in the same room, or in the open with them");
-        C(near.Contains("map.glowGrid.GroundGlowAt(pos)") && near.Contains("GenTemperature.GetTemperatureForCell(pos, map)") && near.Contains("PortraitFxMath.SnowOn("),
+        C(near.Contains("n.glow = SkyLight.LightAt(p);") && near.Contains("GenTemperature.GetTemperatureForCell(pos, map)") && near.Contains("PortraitFxMath.SnowOn("),
             "the light where they stand and the warmth there, for the snow settling and melting");
         C(near.Contains("PortraitEffects.LevelsFor(p)") && effects.Contains("public static void DrawnOnPerson(Pawn p)") && effects.Contains("held.onPersonFrame"),
             "what they go through drawn on a painted person, and then not again over the portrait's edge");
@@ -179,9 +179,61 @@ public static class PortraitFxNearTests
         C(stage.Contains("PortraitPersonMath.Masks(personPx") && stage.Contains("FxOnPerson(at, uv, s, p);") && stage.Contains("s.masks?.Destroy()"),
             "the person's shape read on the worker with the picture, drawn on with it, let go with it");
         C(stage.Contains("BackFade") && stage.Contains("backShown"), "a new backdrop for the light blends over the old one");
-        C(alive.Contains("FxRead(p, where, look.hearth)") && !alive.Contains("aliveHearth") && near.Contains("paintedHearth && s.room"),
+        C(alive.Contains("FxRead(p, now ?? where, look.hearth)") && !alive.Contains("aliveHearth") && near.Contains("paintedHearth && s.room"),
             "the old hearth glow replaced by the fire's light, a hearth painted in the backdrop lighting them low");
         C(alive.Contains("fxNears.Clear();") && alive.Contains("backShown.Clear();"), "let go with the faces");
+
+        // ---------------- The light under rain clouds, the rain's strength, the effects live (5 December 2026) ----------------
+        // The player: "just because I guess someone is outside during day doesn't mean they immediately are also in the sun".
+        C(PortraitFxMath.SkyCut(1f, 1f, 0f, 0f, 0f) == 0f, "a clear sky takes nothing from the light");
+        float rainCut = PortraitFxMath.SkyCut(0.8f, 1f, 0f, 0f, 0f);
+        C(Math.Abs(rainCut - 0.2f) < 0.001f, "the game's grey sky in rain takes a fifth of the light (its sky colour against a clear sky's)");
+        float daRain = PortraitFxMath.SkyCut(0.8f, 1f, 0.88f, 0.45f * 0.7f, 0f);
+        C(daRain > 0.4f && daRain < 0.5f, "with Dynamic Atmosphere's rain clouds (88% cover, 45% dark at its 70%) a little under half: " + daRain.ToString("0.00"));
+        C(PortraitFxMath.SkyCut(0.8f, 1f, 0.88f, 0.45f * 0.7f * 0.7f, 0f) < daRain, "lighter clouds (Rimfolk's setting) take less");
+        C(PortraitFxMath.SkyCut(0.1f, 1f, 1f, 1f, 1f) <= 0.85f && PortraitFxMath.SkyCut(1f, 0f, 0f, 0f, 0f) == 0f, "never more than 0.85, nothing where the clear sky is unknown");
+        float under = PortraitFxMath.LightAt(1f, 0f, true, daRain);
+        C(under < 0.6f && under > 0.5f && PortraitPictureMath.LightStep(under) == 1, "out in that rain by day the light is a dusk's, and the backdrop takes the dusk step: " + under.ToString("0.00"));
+        C(PortraitFxMath.LightAt(1f, 0f, false, daRain) == 1f, "a roofed room keeps its own light");
+        C(PortraitFxMath.LightAt(1f, 0.9f, true, daRain) == 0.9f, "a lamp beside them keeps its light under the clouds");
+        C(PortraitFxMath.LightAt(1f, 0f, true, 0f) == 1f && PortraitPictureMath.LightStep(1f) == 0, "full daylight under a clear sky");
+        C(PortraitFxMath.Shade(1f) == 0f && PortraitFxMath.Shade(under) > 0.08f && PortraitFxMath.Shade(0f) > PortraitFxMath.Shade(under)
+          && Math.Abs(PortraitFxMath.Shade(0f) - 0.36f) < 0.001f, "the shade: none in daylight, some under rain clouds, most in the dark");
+        C(PortraitFxMath.SunThrough(0f) == 1f && PortraitFxMath.SunThrough(0.08f) == 1f && PortraitFxMath.SunThrough(daRain) == 0f, "no direct sun through rain clouds; a few passing clouds keep it");
+        var dusk = new PortraitFxScene { open = true, weather = "Clear", sun = 0.4f, temp = 15f, season = 1, conditions = new HashSet<string>() };
+        float lowClear = PortraitFxMath.Targets(dusk)[(int)PortraitFx.LowSun];
+        dusk.skyCut = daRain;
+        C(lowClear > 0.9f && PortraitFxMath.Targets(dusk)[(int)PortraitFx.LowSun] == 0f && PortraitFxMath.Targets(dusk)[(int)PortraitFx.SunRim] == 0f,
+            "no low sun or rim of sunlight on them under dark clouds");
+        var room = new PortraitFxScene { room = true, sun = 1f, conditions = new HashSet<string>() };
+        float window = PortraitFxMath.Targets(room)[(int)PortraitFx.WindowLight];
+        room.skyCut = daRain;
+        C(window > 0.7f && PortraitFxMath.Targets(room)[(int)PortraitFx.WindowLight] < window * 0.6f, "less daylight through a window under dark clouds");
+        // The player: "the rain is like pouring down a lot. And in the image, it looks more like a light drizzle".
+        C(PortraitFxMath.RainLevel(1f, "Rain") >= 0.85f && PortraitFxMath.RainLevel(1f, "TorrentialRain") == 1f && PortraitFxMath.RainLevel(1f, "RainyThunderstorm") == 1f
+          && PortraitFxMath.RainLevel(0.5f, "RG_Drizzle") < 0.5f && PortraitFxMath.RainLevel(0f, "Clear") == 0f,
+            "every rain at rate 1 strong (torrential rain and a thunderstorm full), a drizzle at 0.5 light");
+        C(PortraitFxMath.Targets(new PortraitFxScene { open = true, weather = "Rain", rain = 1f, sun = 1f, conditions = new HashSet<string>() })[(int)PortraitFx.Rain] >= 0.85f,
+            "the game's ordinary rain drawn strong");
+        C(PortraitFxMath.RainVersion(3, 0.85f) != 3 && PortraitFxMath.RainVersion(3, 1f) != 3 && PortraitFxMath.RainVersion(0, 1f) != 0,
+            "no near-upright drizzle in a downpour, no fine even rain in a torrential one");
+        C(PortraitFxMath.RainVersion(1, 0.4f) == 3 && PortraitFxMath.RainVersion(5, 0.4f) == 3 && PortraitFxMath.RainVersion(2, 0.4f) == 2,
+            "no heavy streaks or sheets in a drizzle");
+        C(Enumerable.Range(0, 6).All(v => PortraitFxMath.RainVersion(v, 0.85f) >= 0 && PortraitFxMath.RainVersion(v, 0.85f) < 6), "always one of rain's own versions");
+        string sky = Read("UI/Faces/SkyLight.cs"), fx = Read("UI/Faces/FaceEngineFx.cs"), backdropsCode = Read("UI/Faces/Backdrops.cs");
+        C(sky.Contains("Worker.CurSkyTarget(map)") && sky.Contains("WeatherDefOf.Clear") && sky.Contains("wm.TransitionLerpFactor"),
+            "the weather's sky colour against a clear sky's at the same hour, through a change of weather");
+        C(sky.Contains("\"DynamicAtmosphere.MapComponent_Atmosphere\"") && sky.Contains("\"cloudDarkness\"") && sky.Contains("\"mapShadowStrength\"")
+          && sky.Contains("SkyIndoors.CloudShare") && sky.Contains("map == Find.CurrentMap"), "Dynamic Atmosphere's clouds by name, at the strength it and Rimfolk draw them");
+        C(sky.Contains("GroundGlowAt(pos, false, true)") && sky.Contains("map.roofGrid.Roofed(pos)"), "the lamps' light kept, a roof keeps the game's light");
+        C(stage.Contains("PortraitPictureMath.LightStep(SkyLight.LightAt(p), -1)") && stage.Contains("PortraitPictureMath.LightStep(SkyLight.LightAt(p), look.step)"),
+            "the backdrop's step of light from the light as drawn");
+        C(near.Contains("PortraitFxMath.Shade(n.glow)") && near.Contains("s.skyCut = SkyLight.CutAt(map);"), "the shade and the sun's effects from it");
+        C(fx.Contains("PortraitFxMath.RainVersion(ver, v.target[i])"), "the rain's version chosen for how hard it rains");
+        // The player: "If the pawn walks into rain, it should start raining immediately ... I still want that for the backdrops".
+        C(stage.Contains("LookAlive(p, look.where, fresh ? look.where : Backdrops.WhereNow(p), look);") && backdropsCode.Contains("public static BackdropWhere WhereNow(Pawn p)"),
+            "the effects read where they are now every two seconds, the backdrop kept");
+        C(alive.Contains("now != null && now.place == BackdropPlace.Room"), "a hearth painted in the backdrop lights them only while they are in a room");
         return n;
     }
 }
