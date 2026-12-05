@@ -252,6 +252,65 @@ public static class PortraitLifeTests
             C(changes <= 10, $"a mood wavering at the line never flickers ({changes} changes in ten minutes)");
         }
 
+        // ---------------- Which painted expressions are used (the player, 5 December 2026) ----------------
+        {
+            var all = new HashSet<string>(PortraitLifeMath.Faces);
+            var byDefault = PortraitLifeMath.FacesUsed(SettingsWordsMath.Words(PortraitLifeMath.FacesOffByDefault));
+            C(PortraitLifeMath.FacesOffByDefault == "smile" && byDefault.SetEquals(new[] { "blink", "frown", "pain" }),
+                "by default the painted expressions blink, frown and pain are used, the smile not");
+            C(PortraitLifeMath.FacesUsed(SettingsWordsMath.Words("")).SetEquals(PortraitLifeMath.Faces) && PortraitLifeMath.FacesUsed(null).SetEquals(PortraitLifeMath.Faces),
+                "none switched off: all four");
+            C(PortraitLifeMath.FacesUsed(SettingsWordsMath.Words(" Smile ;PAIN, laugh")).SetEquals(new[] { "blink", "frown" }),
+                "the list read with the case and spaces aside; a word it doesn't know changes nothing");
+            // A word switched off is never chosen, whatever the person goes through and whatever showed before.
+            var feelings = new[]
+            {
+                Feel(asleep: true), Feel(asleep: true, pain: 0.5f), Feel(hurt: 10), Feel(pain: 0.5f), Feel(grief: 100), Feel(good: 100), Feel(mood: 0.9f), Feel(mood: 0.1f),
+                Feel(mood: 0.5f), Feel(mood: -1f), Feel(hurt: 10, grief: 10, good: 10, mood: 0.9f)
+            };
+            bool never = true;
+            foreach (var off in PortraitLifeMath.Faces)
+            {
+                var used = PortraitLifeMath.FacesUsed(new[] { off });
+                foreach (var f in feelings)
+                foreach (var shown in new[] { "", off, "frown" })
+                    if (PortraitLifeMath.Want(f, all.Contains, used, shown, out _) == off)
+                        never = false;
+                foreach (var f in feelings)
+                    if (PortraitLifeMath.Want(f, all.Contains, byDefault, "", out _) == "smile")
+                        never = false;
+            }
+            C(never, "an expression switched off is never chosen, whatever happens and whatever showed before");
+            C(PortraitLifeMath.Want(Feel(good: 1000, mood: 0.9f), all.Contains, byDefault, "", out var why) == "" && why == PortraitFaceWhy.Mood,
+                "the smile off: good news and a high mood show the plain picture");
+            C(PortraitLifeMath.Want(Feel(hurt: 10, mood: 0.2f), all.Contains, PortraitLifeMath.FacesUsed(new[] { "pain" }), "", out why) == "frown" && why == PortraitFaceWhy.Mood,
+                "pain off: the next expression that fits shows (a low mood's frown)");
+            C(PortraitLifeMath.Want(Feel(asleep: true), all.Contains, PortraitLifeMath.FacesUsed(new[] { "blink" }), "", out why) == "" && why == PortraitFaceWhy.Sleep,
+                "the blink off: asleep, the eyes stay open (the plain picture)");
+            C(PortraitLifeMath.Want(Feel(hurt: 10), all.Contains, null, "", out _) == PortraitLifeMath.Want(Feel(hurt: 10), all.Contains, "", out _)
+              && PortraitLifeMath.Want(Feel(mood: 0.9f), all.Contains, null, "", out _) == "smile", "no list given: every expression used, as before");
+            // Switched off while it shows: it goes at once, with no hold and no fade.
+            var st = new PortraitFaceState();
+            PortraitLifeMath.Step(st, "smile", PortraitFaceWhy.Mood, 10f);
+            C(!PortraitLifeMath.LetGo(st, all) && st.started && st.shown == "smile", "a face still used is left as it is");
+            C(PortraitLifeMath.LetGo(st, byDefault) && !st.started, "the smile switched off while it shows: let go");
+            string want = PortraitLifeMath.Want(Feel(mood: 0.9f), all.Contains, byDefault, st.shown, out why);
+            C(PortraitLifeMath.Step(st, want, why, 12f) && st.shown == "" && PortraitLifeMath.Faded(st, 12f) == 1f,
+                "the plain picture at once, without the mood's minute or a fade");
+            var fading = new PortraitFaceState();
+            PortraitLifeMath.Step(fading, "smile", PortraitFaceWhy.Mood, 0f);
+            PortraitLifeMath.Step(fading, "", PortraitFaceWhy.Mood, PortraitLifeMath.MoodHold);
+            C(fading.from == "smile" && PortraitLifeMath.LetGo(fading, byDefault) && fading.started && fading.from == "" && fading.shown == "",
+                "a face switched off that the next fades from: the plain picture under the fade instead");
+            C(!PortraitLifeMath.LetGo(new PortraitFaceState(), byDefault) && !PortraitLifeMath.LetGo(st, null), "nothing shown yet, or no list: nothing to let go");
+            // The variants list asks only for the expressions used.
+            C(PortraitVariantsMath.ExpressionsWanted(new string[0], byDefault).SequenceEqual(new[] { "blink", "frown", "pain" })
+              && PortraitVariantsMath.ExpressionsWanted(new[] { "blink" }, byDefault).SequenceEqual(new[] { "frown", "pain" })
+              && PortraitVariantsMath.ExpressionsWanted(new string[0], PortraitLifeMath.FacesUsed(PortraitLifeMath.Faces)).Count == 0,
+                "the variants list never asks for an expression switched off (by default the smile), the rest in its order");
+            C(PortraitVariantsMath.ExpressionsWanted(new[] { "smile" }, null).SequenceEqual(PortraitVariantsMath.ExpressionsWanted(new[] { "smile" })), "no list given: every expression asked for, as before");
+        }
+
         // ---------------- Blinking ----------------
         {
             bool gaps = true;
@@ -470,6 +529,43 @@ public static class PortraitLifeTests
                  })
             C(keyed.Contains("<" + k + ">"), $"the words: {k}");
         C(keyed.Contains("<CC_SetLabel_PortraitDepth>Depth that follows the mouse<") && keyed.Contains("<CC_Settings_PortraitBackdropAlive>The backdrop alive<"), "the settings by the names the brief gave them");
+
+        // Which painted versions are used (the player, 5 December 2026): two rows of words under Portraits, at their defaults
+        // in a new settings file, and read at their defaults from an older settings file or save without them.
+        C(settings.Contains("public string portraitPaintedFacesOff = PortraitLifeMath.FacesOffByDefault;")
+          && settings.Contains("Scribe_Values.Look(ref portraitPaintedFacesOff, \"portraitPaintedFacesOff\", PortraitLifeMath.FacesOffByDefault);")
+          && settings.Contains("public string portraitPaintedConditionsOn = PortraitLifeMath.ConditionsOnByDefault;")
+          && settings.Contains("Scribe_Values.Look(ref portraitPaintedConditionsOn, \"portraitPaintedConditionsOn\", PortraitLifeMath.ConditionsOnByDefault);")
+          && settings.Contains("portraitPaintedFacesOff ??= PortraitLifeMath.FacesOffByDefault;") && settings.Contains("portraitPaintedConditionsOn ??= PortraitLifeMath.ConditionsOnByDefault;"),
+            "the painted versions used start at the defaults, and a settings file without them (a missing key reads its default) gets the defaults");
+        C(SettingsInSaveMath.Carried(new[] { "portraitPaintedFacesOff", "portraitPaintedConditionsOn" }).Count == 2
+          && SettingsInSaveMath.ToCopy(new[] { "portraitFaces", "portraitPaintedFacesOff", "portraitPaintedConditionsOn" }, new[] { "portraitFaces" }, null).SequenceEqual(new[] { "portraitFaces" }),
+            "a save carries them; a save written before they came leaves the values in force as they are");
+        var facesRow = SettingsCatalog.Find("portraitPaintedFacesOff");
+        var condsRow = SettingsCatalog.Find("portraitPaintedConditionsOn");
+        C(facesRow != null && facesRow.kind == SettingKind.Words && facesRow.listsOff && facesRow.options.SequenceEqual(PortraitLifeMath.Faces) && facesRow.section == "CC_SetSec_Portraits"
+          && facesRow.Parent == "portraitFaces" && facesRow.Indented && facesRow.optionPrefix == "CC_PortraitAbout_Face_",
+            "\"Painted expressions used\": a row of the four expressions under Portraits, hung under \"Blinking and expressions\", kept as the words switched off");
+        C(condsRow != null && condsRow.kind == SettingKind.Words && !condsRow.listsOff && condsRow.options.SequenceEqual(PortraitLifeMath.Conditions) && condsRow.section == "CC_SetSec_Portraits"
+          && condsRow.needs.Contains("portraitEffects!=Off") && condsRow.optionPrefix == "CC_PortraitAbout_Cond_",
+            "\"Painted conditions used\": a row of the eleven conditions under Portraits, in use while their portraits show what they go through, kept as the words switched on");
+        var portraitRows = SettingsCatalog.All.Where(e => e.section == "CC_SetSec_Portraits").Select(e => e.id).ToList();
+        C(portraitRows.IndexOf("portraitPaintedFacesOff") == portraitRows.IndexOf("portraitFaces") + 1 && portraitRows.IndexOf("portraitPaintedConditionsOn") == portraitRows.IndexOf("portraitEffects") + 1,
+            "each right under the setting it goes with");
+        C(keyed.Contains("<CC_SetLabel_PortraitPaintedFaces>Painted expressions used<") && keyed.Contains("<CC_SetLabel_PortraitPaintedConditions>Painted conditions used<")
+          && keyed.Contains("<CC_SetTip_PortraitPaintedFaces>") && keyed.Contains("<CC_SetNote_PortraitPaintedFaces>") && keyed.Contains("<CC_SetTip_PortraitPaintedConditions>")
+          && keyed.Contains("<CC_SetNote_PortraitPaintedConditions>"), "the two settings by the names the proposal gave them, each with its tooltip and note");
+        // A word Rimfolk adds later: an expression starts on (only the words switched off are kept), a condition off.
+        C(SettingsWordsMath.On(PortraitLifeMath.FacesOffByDefault, "laugh", true) && !SettingsWordsMath.On(PortraitLifeMath.FacesOffByDefault, "smile", true)
+          && !SettingsWordsMath.On(PortraitLifeMath.ConditionsOnByDefault, "bleeding", false), "a word added later: an expression used, a condition not");
+        C(SettingsWordsMath.Switched("smile", "smile", true, true, PortraitLifeMath.Faces) == "" && SettingsWordsMath.Switched("", "smile", false, true, PortraitLifeMath.Faces) == "smile"
+          && SettingsWordsMath.Switched("pain", "blink", false, true, PortraitLifeMath.Faces) == "blink, pain" && SettingsWordsMath.Switched("Pain", "pain", false, true, PortraitLifeMath.Faces) == "pain",
+            "switched in the window: the smile on and off again gives the default back; the words in their order, each once");
+        C(SettingsWordsMath.Switched("asleep, bleeding", "wounded", true, false, PortraitLifeMath.Conditions) == "asleep, wounded, bleeding"
+          && SettingsWordsMath.Switched("asleep, wounded", "asleep", false, false, PortraitLifeMath.Conditions) == "wounded",
+            "a list of the words on: one put in in its place, one taken out; a word a later Rimfolk wrote kept after them");
+        C(SettingsWordsMath.OnOf(PortraitLifeMath.FacesOffByDefault, true, PortraitLifeMath.Faces).SequenceEqual(new[] { "blink", "frown", "pain" })
+          && SettingsWordsMath.OnOf(PortraitLifeMath.ConditionsOnByDefault, false, PortraitLifeMath.Conditions).Count == 0, "the words on, as the row and its default read them");
         string stage = Read("UI/Faces/FaceEngineStage.cs"), alive = Read("UI/Faces/FaceEngineAlive.cs"), inspect = Read("UI/Faces/InspectPortrait.cs"), lib = Read("UI/Faces/PortraitLibrary.cs");
         string backdrops = Read("UI/Faces/Backdrops.cs"), folder = Read("UI/Faces/PortraitFolder.cs"), backDef = Read("UI/Faces/BackdropDef.cs"), defSrc = Read("UI/Faces/PortraitDef.cs");
         C(inspect.Contains("FaceEngine.Hover(!dragging && Mouse.IsOver(r), mx, my);") && inspect.Contains("PortraitLifeMath.Pointer(ev.mousePosition.x"),
@@ -487,6 +583,21 @@ public static class PortraitLifeTests
           && !alive.Contains("[HarmonyPatch"), "what the person goes through from the game's own health, memories and mood; no new hook");
         C(alive.Contains("PortraitLifeMath.Blinking(st, Clock, p.thingIDNumber)") && alive.Contains("PortraitLifeMath.Want(") && alive.Contains("PortraitLifeMath.Step(st, life.want, why, now)"),
             "the face wanted, held and faded; the blinks on the movement clock");
+        C(alive.Contains("var used = PortraitPainted.Faces;") && alive.Contains("PortraitLifeMath.LetGo(st, used);")
+          && alive.Contains("PortraitLifeMath.Want(life.feeling, w => has.ContainsKey(w) && !s.facesFailed.Contains(w), used, st.shown, out var why)")
+          && alive.Contains("!used.Contains(word)") && alive.Contains("bool blink = used.Contains(\"blink\") && has.ContainsKey(\"blink\")"),
+            "only the expressions used are chosen, made and blinked; one switched off goes at once");
+        string painted = Read("UI/Faces/PortraitPainted.cs");
+        C(painted.Contains("ColonyCouncilMod.Settings?.portraitPaintedFacesOff ?? PortraitLifeMath.FacesOffByDefault")
+          && painted.Contains("ColonyCouncilMod.Settings?.portraitPaintedConditionsOn ?? PortraitLifeMath.ConditionsOnByDefault")
+          && painted.Contains("PortraitLifeMath.FacesUsed(SettingsWordsMath.Words(off))") && painted.Contains("PortraitLifeMath.ConditionsUsed(SettingsWordsMath.Words(on))"),
+            "the words used read from the settings, their defaults where there are none");
+        string variantsSrc = Read("UI/Faces/PortraitVariants.cs");
+        C(variantsSrc.Contains("PortraitVariantsMath.ExpressionsWanted(lib.ExpressionNamesOf(facesOf).Keys.ToList(), PortraitPainted.Faces)")
+          && variantsSrc.Contains("PortraitVariantsMath.ConditionsWanted(lib.ConditionNamesOf(shownRec.name).Keys.ToList(), PortraitPainted.Conditions)"),
+            "the variants list asks only for the expressions and conditions used");
+        C(File.Exists(Path.Combine(root, "docs", "painted-versions-preview.png")) && File.ReadAllText(Path.Combine(root, "Tools", "painted_versions_preview.py")).Contains("Design preview"),
+            "a design preview of the two settings, labelled as one (Tools/painted_versions_preview.py)");
         C(alive.Contains("weatherManager?.curWeather") && alive.Contains("wd.rainRate, wd.snowRate") && alive.Contains("where.place == BackdropPlace.Outdoors && where.open")
           && alive.Contains("PortraitLifeMath.Hearth(true, look.backRecord?.contents, false)") && alive.Contains("FxRead(p, where, look.hearth)"),
             "the weather outdoors under the open sky by its def; a hearth painted in a room's backdrop handed to the fire's light");

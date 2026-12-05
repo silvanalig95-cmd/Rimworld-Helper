@@ -56,6 +56,15 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **Rimfolk (5 December 2026): which painted versions are used, two settings.** No format changed. The game's
+  settings "Painted expressions used" (blink, smile, frown, pain; by default blink, frown and pain) and "Painted
+  conditions used" (every condition; by default none) decide which painted versions it shows and asks for:
+  `variants-wanted.csv` now lists only the words switched on, so by default no smile and no conditions. Copied files
+  changed: `PortraitLifeMath.cs` (`FacesOffByDefault`, `ConditionsOnByDefault`, `FacesUsed`, `ConditionsUsed`,
+  `LetGo`, and `Want`, `ConditionWanted` and `ConditionStep` with the words in use) and `PortraitVariantsMath.cs`
+  (`ExpressionsWanted` and `ConditionsWanted` with the words in use). The old calls work as before. The Studio syncs
+  its copies; nothing else changes on its side.
+
 - **Catalogue (5 December 2026): every kind's look from its genes, and a new last column `body` in `kinds.csv`.**
   Asked from the Studio's chat: no human body under an animal head, and every kind checked against its real genes.
   - `body` (after `notes`): the whole body below the head in plain, lowercase, comma-separated phrases, without the
@@ -378,7 +387,9 @@ ears horns tail wings eyes body eyemarks arms limbs hands weapons armour magic h
 
 **Written by the game** (Rimfolk, into `library\`): `deleted.csv` `file,batch,row,record,date,how,sha256` (deleted for
 good: never copied or recorded again); `variants-wanted.csv` `picture,word,instruction,who,priority,first` (on save; the
-words: the expressions, the marks and, for the colony's own people, the conditions, whose instruction is empty);
+words: the expressions, the marks and, for the colony's own people, the conditions, whose instruction is empty; only
+the expressions and conditions switched on in the game's settings "Painted expressions used" and "Painted conditions
+used", by default blink, frown and pain and no conditions);
 `people.csv` (on save, since 0.304.0; `PortraitPeopleMath`), one line for each of the colony's people (colonists,
 slaves, prisoners) and each notable, in that order, then by name, with the columns
 `id,name,fullName,standing,picture,record,shown,distance,words,lacks,changed,age,looks,marks,role,title,first`:

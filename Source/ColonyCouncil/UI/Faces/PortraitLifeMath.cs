@@ -84,6 +84,8 @@ namespace ColonyCouncil
     /// flickers, and a blink now and then (<see cref="Blinking"/>).</item>
     /// <item>The backdrop alive: the weather outdoors (<see cref="WeatherOf"/>) and a fire's flicker indoors
     /// (<see cref="Hearth"/>, <see cref="Flicker"/>).</item>
+    /// <item>Which painted versions are used, as the settings "Painted expressions used" and "Painted conditions used"
+    /// have them (<see cref="FacesUsed"/>, <see cref="ConditionsUsed"/>): one switched off is never chosen.</item>
     /// </list>
     /// </summary>
     public static class PortraitLifeMath
@@ -376,10 +378,17 @@ namespace ColonyCouncil
         /// for the picture itself. While one shows, the person neither blinks nor changes expression (the player: the blink
         /// and the expressions are painted from the plain picture and would wipe the condition's face).
         /// </summary>
-        public static string ConditionWanted(PortraitCondition c, Func<string, bool> has)
+        public static string ConditionWanted(PortraitCondition c, Func<string, bool> has) => ConditionWanted(c, has, null);
+
+        /// <summary>
+        /// The condition whose picture shows now, of those used (<paramref name="used"/>: the setting "Painted conditions
+        /// used", <see cref="ConditionsUsed"/>; null for every one): the most serious that holds, is painted and is used, or
+        /// "" for the picture itself, so the effects drawn over the portrait show what they go through.
+        /// </summary>
+        public static string ConditionWanted(PortraitCondition c, Func<string, bool> has, ICollection<string> used)
         {
             foreach (var w in ConditionOrder)
-                if (ConditionHolds(w, c) && has != null && has(w))
+                if (ConditionHolds(w, c) && has != null && has(w) && (used == null || used.Contains(w)))
                     return w;
             return "";
         }
@@ -405,6 +414,65 @@ namespace ColonyCouncil
             if (want == shown) return shown;
             if (shown.Length == 0 || Serious(want) < Serious(shown) || now - since >= ConditionHold) return want;
             return shown;
+        }
+
+        /// <summary>The condition shown next, as <see cref="ConditionStep(string, string, float, float)"/>; one no longer used (<paramref name="used"/>, switched off in the settings) goes at once, without its hold.</summary>
+        public static string ConditionStep(string shown, string want, float since, float now, ICollection<string> used)
+        {
+            if (used != null && !string.IsNullOrEmpty(shown) && !used.Contains(shown)) shown = "";
+            return ConditionStep(shown, want, since, now);
+        }
+
+        // ---------------- Which painted versions are used ----------------
+
+        /// <summary>
+        /// The painted expressions not used unless the player says otherwise, as the setting "Painted expressions used" keeps
+        /// them: the words switched off, commas between, so an expression added later is used until it is switched off. The
+        /// smile (the player, 5 December 2026: "painted expressions blink, frown and pain").
+        /// </summary>
+        public const string FacesOffByDefault = "smile";
+
+        /// <summary>
+        /// The painted conditions used unless the player says otherwise, as the setting "Painted conditions used" keeps them:
+        /// the words switched on, commas between, so a condition added later is not used until it is switched on. None (the
+        /// player, 5 December 2026: "painted conditions none"): the effects drawn over the portrait show what they go through.
+        /// </summary>
+        public const string ConditionsOnByDefault = "";
+
+        /// <summary>The painted expressions used: each of <see cref="Faces"/> but those switched off (<paramref name="off"/>, their words, the case aside).</summary>
+        public static HashSet<string> FacesUsed(IEnumerable<string> off)
+        {
+            var no = new HashSet<string>((off ?? Enumerable.Empty<string>()).Where(w => w != null).Select(w => w.Trim()), StringComparer.OrdinalIgnoreCase);
+            return new HashSet<string>(Faces.Where(f => !no.Contains(f)), StringComparer.Ordinal);
+        }
+
+        /// <summary>The painted conditions used: those of <see cref="Conditions"/> switched on (<paramref name="on"/>, their words, the case aside).</summary>
+        public static HashSet<string> ConditionsUsed(IEnumerable<string> on)
+        {
+            var yes = new HashSet<string>((on ?? Enumerable.Empty<string>()).Where(w => w != null).Select(w => w.Trim()), StringComparer.OrdinalIgnoreCase);
+            return new HashSet<string>(Conditions.Where(yes.Contains), StringComparer.Ordinal);
+        }
+
+        /// <summary>
+        /// An expression switched off in the settings goes at once (<paramref name="used"/>: those used, null for every one):
+        /// a face shown that is no longer used starts afresh with the face wanted now, with no hold and no fade; a face it
+        /// was fading from gives way to the plain picture. True where something changed.
+        /// </summary>
+        public static bool LetGo(PortraitFaceState s, ICollection<string> used)
+        {
+            if (s == null || used == null || !s.started) return false;
+            bool changed = false;
+            if (!string.IsNullOrEmpty(s.from) && !used.Contains(s.from))
+            {
+                s.from = "";
+                changed = true;
+            }
+            if (!string.IsNullOrEmpty(s.shown) && !used.Contains(s.shown))
+            {
+                s.started = false;
+                changed = true;
+            }
+            return changed;
         }
 
         /// <summary>An expression's word as Rimfolk knows it (the case aside), or null for none of them.</summary>
@@ -542,9 +610,17 @@ namespace ColonyCouncil
         /// death close to them, a frown; good news, a smile; else by the mood: a smile well above its middle, a frown well
         /// below the minor break line, the plain picture between. Each only where the picture has it, else the next.
         /// </summary>
-        public static string Want(PortraitFeeling f, Func<string, bool> has, string shown, out PortraitFaceWhy why)
+        public static string Want(PortraitFeeling f, Func<string, bool> has, string shown, out PortraitFaceWhy why) => Want(f, has, null, shown, out why);
+
+        /// <summary>
+        /// The face they should show now, as <see cref="Want(PortraitFeeling, Func{string, bool}, string, out PortraitFaceWhy)"/>,
+        /// of those the picture has and that are used (<paramref name="used"/>: the setting "Painted expressions used",
+        /// <see cref="FacesUsed"/>; null for every one): one switched off counts as not painted, so the next that applies
+        /// shows, or the plain picture (with the blink off, the eyes stay open in sleep).
+        /// </summary>
+        public static string Want(PortraitFeeling f, Func<string, bool> has, ICollection<string> used, string shown, out PortraitFaceWhy why)
         {
-            bool Has(string face) => has != null && has(face);
+            bool Has(string face) => has != null && has(face) && (used == null || used.Contains(face));
             if (f.asleep)
             {
                 why = PortraitFaceWhy.Sleep;

@@ -178,6 +178,11 @@ public static class SettingsTests
                 case SettingKind.Action:
                     Check(e.notAField, $"{e.id}: an action isn't a field");
                     break;
+                case SettingKind.Words:
+                    Check(fields.TryGetValue(e.id, out var wt) && wt.type == "string", $"{e.id}: a row of words for a string");
+                    Check(e.options != null && e.options.Length >= 2 && e.options.Distinct().Count() == e.options.Length && e.optionPrefix != null,
+                        $"{e.id}: a row of words with its words, each once");
+                    break;
             }
             foreach (var term in SettingsCatalog.ParseNeeds(e.needs))
             {
@@ -226,6 +231,10 @@ public static class SettingsTests
                 Key(e.note, e.id);
                 Line(e.note, e.id);
             }
+            // A row of words: each word's tooltip from its keys.
+            foreach (var p in e.optionTipPrefixes ?? new string[0])
+            foreach (var o in e.options ?? new string[0])
+                Key(p + o, e.id);
             if (e.options != null)
                 foreach (var o in e.options)
                 {

@@ -32,7 +32,8 @@ namespace ColonyCouncil
     /// currently used for the pawn", and "it's also important that a variant is then marked as done once it's created and
     /// in the game, not that it will get created over and over"), without game types (Tools/Tests try it):
     /// <list type="bullet">
-    /// <item>which expressions a picture shown for one of the colony's own lacks (<see cref="ExpressionsWanted"/>), and which
+    /// <item>which expressions a picture shown for one of the colony's own lacks, of those the settings use
+    /// (<see cref="ExpressionsWanted(ICollection{string}, ICollection{string})"/>; the conditions the same way), and which
     /// mark variants a person needs of the picture they hold (<see cref="MarksWanted"/>): a mark of theirs (on its side)
     /// that neither the picture nor any variant of it shows;</item>
     /// <item>each word's instruction for the edit model (<see cref="Instruction"/>), the expressions in Make-Variants' own
@@ -119,21 +120,33 @@ namespace ColonyCouncil
         /// The conditions a picture lacks (<paramref name="had"/>: the words it has), in the list's order (the first six first:
         /// asleep, tired, hurt, wounded, ill, freezing), for the colony's own people as their expressions are.
         /// </summary>
-        public static List<string> ConditionsWanted(ICollection<string> had)
+        public static List<string> ConditionsWanted(ICollection<string> had) => ConditionsWanted(had, null);
+
+        /// <summary>
+        /// The conditions a picture lacks, of those used (<paramref name="used"/>: the setting "Painted conditions used",
+        /// <see cref="PortraitLifeMath.ConditionsUsed"/>; null for every one): one switched off is never asked for.
+        /// </summary>
+        public static List<string> ConditionsWanted(ICollection<string> had, ICollection<string> used)
         {
             var list = new List<string>();
             foreach (var c in PortraitLifeMath.Conditions)
-                if (had == null || !had.Contains(c))
+                if ((had == null || !had.Contains(c)) && (used == null || used.Contains(c)))
                     list.Add(c);
             return list;
         }
 
         /// <summary>The expressions a picture lacks (<paramref name="had"/>: the words it has), in the list's order: blink, smile, frown, pain.</summary>
-        public static List<string> ExpressionsWanted(ICollection<string> had)
+        public static List<string> ExpressionsWanted(ICollection<string> had) => ExpressionsWanted(had, null);
+
+        /// <summary>
+        /// The expressions a picture lacks, of those used (<paramref name="used"/>: the setting "Painted expressions used",
+        /// <see cref="PortraitLifeMath.FacesUsed"/>; null for every one): one switched off is never asked for.
+        /// </summary>
+        public static List<string> ExpressionsWanted(ICollection<string> had, ICollection<string> used)
         {
             var list = new List<string>();
             foreach (var f in PortraitLifeMath.Faces)
-                if (had == null || !had.Contains(f))
+                if ((had == null || !had.Contains(f)) && (used == null || used.Contains(f)))
                     list.Add(f);
             return list;
         }

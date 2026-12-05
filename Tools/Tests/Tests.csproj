@@ -261,6 +261,7 @@
     <Compile Include="../../Source/ColonyCouncil/World/MemoryMath.cs" Link="MemoryMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/SettingsCatalog.cs" Link="SettingsCatalog.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/SettingsLayoutMath.cs" Link="SettingsLayoutMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/SettingsWordsMath.cs" Link="SettingsWordsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/SettingsInSaveMath.cs" Link="SettingsInSaveMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/AlmanacLayoutMath.cs" Link="AlmanacLayoutMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Wishes/KeptMath.cs" Link="KeptMath.cs" />

@@ -103,9 +103,14 @@ namespace ColonyCouncil
             return text;
         }
 
-        /// <summary>A value as the player reads it: on/off, 75%, 4.5, or the option's name.</summary>
+        /// <summary>A value as the player reads it: on/off, 75%, 4.5, the option's name, or for a row of words the words on ("none" for none).</summary>
         public static string ValueText(SettingEntry e, object v)
         {
+            if (e?.kind == SettingKind.Words && e.options != null)
+            {
+                var words = SettingsWordsMath.OnOf(v as string ?? "", e.listsOff, e.options);
+                return words.Count == 0 ? "CC_SetUI_NoneOn".Translate().Resolve() : string.Join(", ", words.Select(w => OptionLabel(e, w)));
+            }
             switch (v)
             {
                 case null: return "-";

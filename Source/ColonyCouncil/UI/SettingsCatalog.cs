@@ -33,7 +33,12 @@ namespace ColonyCouncil
         /// <summary>A button that opens a menu of the options: an enum field with long option names.</summary>
         Dropdown,
         /// <summary>Buttons that do something (presets, resets, checks); drawn by the window itself.</summary>
-        Action
+        Action,
+        /// <summary>
+        /// A row of words, each on or off (a chip with a check box each): a string field holding the words on, or with
+        /// <see cref="SettingEntry.listsOff"/> those off, commas between (<see cref="SettingsWordsMath"/>).
+        /// </summary>
+        Words
     }
 
     /// <summary>
@@ -73,6 +78,13 @@ namespace ColonyCouncil
         public bool notAField;
         /// <summary>The other mods it is for, by package id: it shows only while all of them are loaded (the other mods' page).</summary>
         public string[] mods;
+        /// <summary>
+        /// A row of words: its field holds the words switched off, so a word added later starts on (else it holds those
+        /// switched on, and a word added later starts off).
+        /// </summary>
+        public bool listsOff;
+        /// <summary>A row of words: each word's tooltip, the text of each of these keys with the word after it, a paragraph each.</summary>
+        public string[] optionTipPrefixes;
 
         public bool IsField => !notAField;
 
@@ -759,9 +771,17 @@ namespace ColonyCouncil
             Choice("portraitDepth", "CC_SetLabel_PortraitDepth", "CC_SetTip_PortraitDepth", "CC_PortraitDepth_", "CC_SetNote_PortraitDepth_", new[] { "Off", "Subtle", "Stronger" },
                 "inspectPortrait,portraitLibrary");
             Toggle("portraitFaces", "CC_Settings_PortraitFaces", "CC_SetNote_PortraitFaces", "inspectPortrait,portraitLibrary");
+            // Which painted versions are used (UI/Faces/PortraitPainted.cs; the player, 5 December 2026): the expressions, kept
+            // as those switched off so one added later is used; under it, after "What they go through", the conditions, kept
+            // as those switched on so one added later is not.
+            Words("portraitPaintedFacesOff", "CC_SetLabel_PortraitPaintedFaces", "CC_SetTip_PortraitPaintedFaces", "CC_SetNote_PortraitPaintedFaces", "CC_PortraitAbout_Face_",
+                PortraitLifeMath.Faces, true, new[] { "CC_PortraitAbout_FaceWhat_", "CC_PortraitAbout_FaceWhen_" }, "portraitFaces,inspectPortrait,portraitLibrary");
             // What a person goes through, laid over their portraits (UI/Faces/PortraitEffects.cs; the player, 23 November 2026).
             Choice("portraitEffects", "CC_SetLabel_PortraitEffects", "CC_SetTip_PortraitEffects", "CC_PortraitEffects_", "CC_SetNote_PortraitEffects_",
                 new[] { "Off", "Large", "Everywhere" });
+            Words("portraitPaintedConditionsOn", "CC_SetLabel_PortraitPaintedConditions", "CC_SetTip_PortraitPaintedConditions", "CC_SetNote_PortraitPaintedConditions",
+                "CC_PortraitAbout_Cond_", PortraitLifeMath.Conditions, false, new[] { "CC_PortraitAbout_CondWhat_", "CC_PortraitAbout_CondWhen_" },
+                "portraitLibrary,portraitEffects!=Off");
             Toggle("portraitBackdropAlive", "CC_Settings_PortraitBackdropAlive", "CC_SetNote_PortraitBackdropAlive", "inspectPortrait,portraitLibrary");
             Toggle("portraitHeadgear", "CC_Settings_PortraitHeadgear", "CC_SetNote_PortraitHeadgear");
             Toggle("portraitClothes", "CC_Settings_PortraitClothes", "CC_SetNote_PortraitClothes");
@@ -1030,6 +1050,15 @@ namespace ColonyCouncil
 
         private static SettingEntry Action(string id, string label, string tip, string note, string needs = null) =>
             Add(new SettingEntry { id = id, kind = SettingKind.Action, label = label, tip = tip, note = note, needs = needs, notAField = true });
+
+        /// <summary>A row of words, each on or off: the word's label is <paramref name="optionPrefix"/> plus the word, its tooltip the texts of <paramref name="tipPrefixes"/> plus the word.</summary>
+        private static SettingEntry Words(string id, string label, string tip, string note, string optionPrefix, string[] words, bool listsOff, string[] tipPrefixes,
+            string needs = null) =>
+            Add(new SettingEntry
+            {
+                id = id, kind = SettingKind.Words, label = label, tip = tip, note = note, optionPrefix = optionPrefix, options = words, listsOff = listsOff,
+                optionTipPrefixes = tipPrefixes, needs = needs
+            });
 
         // ---------------- Presets ----------------
 

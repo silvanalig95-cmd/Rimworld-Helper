@@ -43,6 +43,8 @@ namespace ColonyCouncil
             public string title, what, when, name, of;
             public PictureFile file;
             public bool shownNow, deletable, face, condition;
+            /// <summary>An expression or condition switched off in the settings ("Painted expressions used", "Painted conditions used"): never shown.</summary>
+            public bool notUsed;
         }
 
         private sealed class Model
@@ -141,9 +143,11 @@ namespace ColonyCouncil
             m = n;
         }
 
-        /// <summary>The picture's versions: its own expressions, then each mark variant and its expressions.</summary>
+        /// <summary>The picture's versions: its own expressions, then each mark variant and its expressions; those switched off in the settings marked so.</summary>
         private void Versions(Model n, PortraitLibrary lib)
         {
+            var facesUsed = PortraitPainted.Faces;
+            var conditionsUsed = PortraitPainted.Conditions;
             void Faces(PortraitRecord of, string ofWord)
             {
                 var names = lib.ExpressionNamesOf(of.name);
@@ -157,7 +161,8 @@ namespace ColonyCouncil
                     {
                         title = ("CC_PortraitAbout_Face_" + w).Translate().Resolve() + (ofWord != null ? " (" + "CC_PortraitAbout_OfVariant".Translate(ofWord.Named("WORD")).Resolve() + ")" : ""),
                         what = ("CC_PortraitAbout_FaceWhat_" + w).Translate().Resolve(), when = ("CC_PortraitAbout_FaceWhen_" + w).Translate().Resolve(), name = name, file = file,
-                        shownNow = of == n.rec && FaceEngine.FaceNow(pawn) == w, deletable = PortraitFolder.RecordNamed(name) != null, of = of.name, face = true
+                        shownNow = of == n.rec && FaceEngine.FaceNow(pawn) == w, deletable = PortraitFolder.RecordNamed(name) != null, of = of.name, face = true,
+                        notUsed = !facesUsed.Contains(w)
                     });
                 }
             }
@@ -174,7 +179,8 @@ namespace ColonyCouncil
                     {
                         title = ("CC_PortraitAbout_Cond_" + w).Translate().Resolve() + (ofWord != null ? " (" + "CC_PortraitAbout_OfVariant".Translate(ofWord.Named("WORD")).Resolve() + ")" : ""),
                         what = ("CC_PortraitAbout_CondWhat_" + w).Translate().Resolve(), when = ("CC_PortraitAbout_CondWhen_" + w).Translate().Resolve(), name = name, file = file,
-                        shownNow = of == n.rec && PortraitEffects.PaintedNow(pawn) == w, deletable = PortraitFolder.RecordNamed(name) != null, of = of.name, condition = true
+                        shownNow = of == n.rec && PortraitEffects.PaintedNow(pawn) == w, deletable = PortraitFolder.RecordNamed(name) != null, of = of.name, condition = true,
+                        notUsed = !conditionsUsed.Contains(w)
                     });
                 }
             }
@@ -453,6 +459,9 @@ namespace ColonyCouncil
                 float ty = y;
                 UiKit.LabelFit(new Rect(tx, ty, txw, 22f), r.title, UiKit.Ink);
                 if (r.shownNow) UiKit.Pill(tx + Mathf.Min(txw - 70f, UiKit.KeptWidth(r.title, GameFont.Small) + 8f), ty + 3f, "CC_PortraitAbout_ShownNow".Translate().Resolve(), UiKit.Good);
+                else if (r.notUsed)
+                    UiKit.Pill(tx + Mathf.Min(txw - 70f, UiKit.KeptWidth(r.title, GameFont.Small) + 8f), ty + 3f, "CC_PortraitAbout_NotUsed".Translate().Resolve(), UiKit.Faint, null,
+                        (r.face ? "CC_PortraitAbout_NotUsedFace_Tip" : "CC_PortraitAbout_NotUsedCond_Tip").Translate().Resolve());
                 ty += 22f;
                 ty += UiKit.Paragraph(tx, ty, txw, r.what, UiKit.Ink, GameFont.Tiny);
                 ty += UiKit.Paragraph(tx, ty, txw, r.when, UiKit.Faint, GameFont.Tiny);

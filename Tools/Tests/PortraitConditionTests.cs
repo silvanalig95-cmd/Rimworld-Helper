@@ -104,6 +104,43 @@ public static class PortraitConditionTests
         C(PortraitLifeMath.ConditionStep("wounded", "tired", 10f, 11f) == "wounded" && PortraitLifeMath.ConditionStep("wounded", "", 10f, 10f + PortraitLifeMath.ConditionHold) == "",
             "a lighter one or none only after the one shown has stayed a few seconds");
 
+        // ---------------- Which painted conditions are used (the player, 5 December 2026: "painted conditions none") ----------------
+        var condsByDefault = PortraitLifeMath.ConditionsUsed(SettingsWordsMath.Words(PortraitLifeMath.ConditionsOnByDefault));
+        C(PortraitLifeMath.ConditionsOnByDefault == "" && condsByDefault.Count == 0, "by default no painted condition is used: the drawn effects show what they go through");
+        C(PortraitLifeMath.ConditionsUsed(SettingsWordsMath.Words(" Asleep, wounded;bleeding")).SetEquals(new[] { "asleep", "wounded" }) && PortraitLifeMath.ConditionsUsed(null).Count == 0,
+            "the conditions switched on, the case and spaces aside; a word it doesn't know changes nothing");
+        C(PortraitLifeMath.ConditionWanted(both, _ => true, condsByDefault) == "" && PortraitLifeMath.ConditionWanted(both, _ => true, null) == "wounded",
+            "none used: the picture itself, though both are painted; no list given: every condition used, as before");
+        C(PortraitLifeMath.ConditionWanted(both, _ => true, PortraitLifeMath.ConditionsUsed(new[] { "asleep" })) == "asleep",
+            "wounded switched off: the next that holds and is used (asleep)");
+        // A condition switched off is never shown, whatever they go through.
+        var states = new[] { calm, sleep, down, downed, cut, tired, cold, high, drunk, low, broken, both };
+        bool neverShown = true;
+        foreach (var off in conds)
+        {
+            var used = PortraitLifeMath.ConditionsUsed(conds.Where(c => c != off));
+            foreach (var st in states)
+                if (PortraitLifeMath.ConditionWanted(st, _ => true, used) == off || PortraitLifeMath.ConditionWanted(st, _ => true, condsByDefault) != "")
+                    neverShown = false;
+        }
+        C(neverShown, "a condition switched off is never shown in place of the picture, whatever they go through");
+        C(PortraitLifeMath.ConditionStep("wounded", "", 10f, 10.5f, PortraitLifeMath.ConditionsUsed(new[] { "asleep" })) == ""
+          && PortraitLifeMath.ConditionStep("wounded", "", 10f, 10.5f, PortraitLifeMath.ConditionsUsed(new[] { "wounded" })) == "wounded"
+          && PortraitLifeMath.ConditionStep("wounded", "asleep", 10f, 10.5f, PortraitLifeMath.ConditionsUsed(new[] { "asleep" })) == "asleep",
+            "one switched off while it shows goes at once, without its hold; one still used keeps its hold");
+        // The variants list asks only for the conditions used.
+        C(PortraitVariantsMath.ConditionsWanted(new[] { "asleep" }, condsByDefault).Count == 0
+          && PortraitVariantsMath.ConditionsWanted(new[] { "asleep" }, PortraitLifeMath.ConditionsUsed(new[] { "ill", "asleep", "tired" })).SequenceEqual(new[] { "tired", "ill" })
+          && PortraitVariantsMath.ConditionsWanted(new[] { "asleep" }, null).SequenceEqual(PortraitVariantsMath.ConditionsWanted(new[] { "asleep" })),
+            "the variants list asks for no condition by default, else only those used, in its order");
+        string effectsSrc = Code("UI/Faces/PortraitEffects.cs"), sourcesSrc = Code("UI/Faces/PortraitSources.cs");
+        C(effectsSrc.Contains("var used = PortraitPainted.Conditions;") && effectsSrc.Contains("PortraitLifeMath.ConditionWanted(e.condition, has, used)")
+          && effectsSrc.Contains("PortraitLifeMath.ConditionStep(e.painted, want, e.paintedSince, now, used)") && effectsSrc.Contains("PortraitPainted.Conditions.Contains(e.painted)")
+          && sourcesSrc.Contains("PortraitPainted.Conditions.Count == 0) return pic;"),
+            "the portraits show only the painted conditions used, none looked up while none is used; the drawn effects are toned down only under one shown");
+        C(Code("UI/Faces/PortraitAboutWindow.cs").Contains("notUsed = !conditionsUsed.Contains(w)") && Code("UI/Faces/PortraitAboutWindow.cs").Contains("notUsed = !facesUsed.Contains(w)"),
+            "\"About this picture\" marks a version switched off as not used");
+
         // ---------------- The drawn effect over a painted one ----------------
         var lv = new PortraitEffectLevels { bleed = 1f, hurt = 1f, cold = 1f };
         var damped = PortraitEffectsMath.Damp(lv, "wounded");
