@@ -29,6 +29,8 @@
   <CC_NpcMind_Longer>The visitors from {FACTION} are enjoying their stay and will stay a little longer than planned.</CC_NpcMind_Longer>
   <CC_NpcMind_CampSooner>The people of the {NAME} are unhappy with their stay and will break camp earlier than planned.</CC_NpcMind_CampSooner>
   <CC_NpcMind_CampLonger>The people of the {NAME} are enjoying their stay and will keep their camp a little longer than planned.</CC_NpcMind_CampLonger>
+  <CC_NpcMind_WaitSooner>The party from {FACTION} at the gate is unhappy with their stay and will not wait as long as planned.</CC_NpcMind_WaitSooner>
+  <CC_NpcMind_WaitLonger>The party from {FACTION} at the gate is content with their stay and will wait a little longer than planned.</CC_NpcMind_WaitLonger>
 
   <CC_NpcMind_LeftContent>The visitors from {FACTION} left pleased with their stay.</CC_NpcMind_LeftContent>
   <CC_NpcMind_LeftLetDown>The visitors from {FACTION} left disappointed with their stay.</CC_NpcMind_LeftLetDown>

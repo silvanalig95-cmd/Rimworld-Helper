@@ -2007,7 +2007,34 @@ most sense." So, in this order, three builds at a time:
   The player's answers (5 December 2026, go given): "Yes, visitor moods and lengths of stay should have its impact on
   all the visitors. A gift, of course, always welcome. Yeah, and visitor mood also sounds good." So: every visiting
   group's stay follows its mood (Rimfolk's own visits, envoys, feast guests, waiting parties, Hospitality guests too),
-  the gift stays as built, and a want met or missed gives the guest a mood thought of the game's own. Being built.
+  the gift stays as built, and a want met or missed gives the guest a mood thought of the game's own. Built below.
+  **Built (5 December 2026, NPC mind 2's answers): every visit's stay by its mood, and the wants in the game's mood.**
+  The hourly pass now finds each group's end in one place (`NpcMind.EndOf`, the kinds in `NpcStayKind`) and moves it by
+  the same rule as camps and caravans (`NpcMindMath.ShiftFor`: the unhappy sooner, the content with their wants half met
+  up to a seventh longer, never past the colony's limit, never below a floor), once a stay, each change told
+  (`CC_NpcMind_Sooner`/`Longer`; `WaitSooner`/`WaitLonger` for a party at the gate). Only idle time moves; a story's
+  beat is never cut. Rimfolk's own visits: guests for the night move their first-light leaving by up to 4 hours (floor
+  1), a group passing or at the gate with nothing asked its hours by up to 3 (never past the gate's longest wait); a
+  visit waiting on the colony's letter keeps to it. Envoys: the season's end moves once by up to a day (floor 12 hours,
+  never past 16 days in all), never sooner while the envoy's own report of the stay is good (`Envoys.Mood`), never
+  longer while it is offended, and the season never ends while the envoy sits in on a meeting or hands over a letter (3 hours' grace at
+  most, `EnvoyMath.Over`); a hosted envoy's Hospitality timer is put off with it (`InvitedGuests.PutOff`). Feast guests:
+  only the night after the meal moves, their first-light leaving by up to 3 hours (floor 2), never past the night's 20
+  hours or the feast's two days, never sooner while the champion's prize is still to be given (`FeastMath.LeaveTick`,
+  `Room`). Hospitality's guests: their own stay timer (read by name, `InvitedGuests.StayTimer`) by up to 6 hours, never
+  past Hospitality's longest stay. Waiting parties: the match's escort and the ward's kin wait up to 3 hours less or
+  more, and never give up while the colony's own is on the way out to them (`NpcMindMath.PatienceOver`). Saved as fields
+  (`leaveAt` on a feast, `moodShifted` on an envoy, `patience` on the two parties' lords); no new collection. The wants'
+  memories: `Rimfolk_GuestWantMet` (+3; +4 the shrine and the children; +5 an old friend) as a want is met, and
+  `Rimfolk_GuestWantMissed` (-2; -3 the shrine and the children; -4 an old friend) for a want still open as the group
+  is seen setting off, a day each, one stage per want named in plain words (`NpcMindMath.ThoughtStage`), each want its
+  own row (`Thought_GuestWant`, the def's own size, not the colony's reward scale); only for someone with a mood and
+  with mood effects on. No double count: the stay's mood takes what these memories add out of the game's mood before
+  its own lift for each want (`NpcMindMath.WithoutOwn`). Left out: hired hands and war bands (on contract, they keep
+  their terms), ransom messengers and envoy runners (their letter's time), parley and oath parties (they wait only for
+  the speaker the colony sends at once), and a missed want's memory for a group that left between two hourly looks (off
+  the map, nobody to give it to). Not seen in the game. Tests: NpcMindTests (205, from 111); ThoughtClassTests counts
+  `Thought_GuestWant` among Rimfolk's memory classes.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

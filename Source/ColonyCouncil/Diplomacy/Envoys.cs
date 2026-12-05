@@ -380,7 +380,9 @@ namespace ColonyCouncil
                 End(h, s, map, false);
                 return;
             }
-            if (now >= s.until || Diplomacy.Hostile(f))
+            // The season's end (moved a little by how they feel about their stay: NpcMind); a meeting they sit in at or a
+            // letter they hand over is seen through first.
+            if (Diplomacy.Hostile(f) || EnvoyMath.Over(now, s.until, AtBeat(e)))
             {
                 End(h, s, map, false);
                 return;
@@ -427,6 +429,13 @@ namespace ColonyCouncil
                 if (s.fine == 0 && food?.def?.ingestible != null && food.def.ingestible.preferability >= FoodPreferability.MealFine) s.fine = 1;
             }
             if (!e.Awake() && e.CurrentBed() is Building_Bed bed && bed.Faction == Faction.OfPlayer) Night(s, map, bed == s.bed ? EnvoyNight.Own : EnvoyNight.Spare, bed);
+        }
+
+        /// <summary>The envoy is sitting in at a council meeting or handing their letter home to the runner: a beat of the stay.</summary>
+        public static bool AtBeat(Pawn e)
+        {
+            var d = e?.CurJobDef;
+            return d != null && (d == RansomDefOf.Rimfolk_EnvoySitIn || d == RansomDefOf.Rimfolk_EnvoyLetter);
         }
 
         /// <summary>One of them up again after being downed or out of their mind, with no group: back to the stay's (or a new one at the common rooms).</summary>

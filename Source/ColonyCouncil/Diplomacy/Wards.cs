@@ -825,7 +825,9 @@ namespace ColonyCouncil
                 return;
             }
             if (job.arrived < 0 || !Together.Able(p) || p.InBed() && GenLocalDate.HourOfDay(map) < 6) return;
-            if (now - job.arrived > Mathf.RoundToInt(WardMath.KinWaitHours * GenDate.TicksPerHour))
+            // Their patience, a little more or less by how they feel about their stay (NpcMind); never run out while the ward
+            // is on the way out to them.
+            if (NpcMindMath.PatienceOver(now - job.arrived, Mathf.RoundToInt(WardMath.KinWaitHours * GenDate.TicksPerHour), job.patience, p.CurJobDef == WardDefOf.Rimfolk_WardToKin))
             {
                 job.done = true;
                 return;

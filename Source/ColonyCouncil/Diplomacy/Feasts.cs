@@ -881,7 +881,7 @@ namespace ColonyCouncil
                 return;
             }
             // However the day went, they don't stay past a second night.
-            if (now - p.arrived > 2 * GenDate.TicksPerDay)
+            if (now - p.arrived > FeastMath.StayMostDays * GenDate.TicksPerDay)
             {
                 End(h, p, map, false);
                 return;
@@ -1366,7 +1366,9 @@ namespace ColonyCouncil
 
         private static void Night(DiplomacyHome h, GuestFeast p, Map map, int hour, int now)
         {
-            if (FeastMath.Leave(hour, now - p.nightAt) || now - p.nightAt > 20 * GenDate.TicksPerHour) End(h, p, map, false);
+            // At first light; sooner or later when how they feel about their stay moved it (NpcMind, once the meal was had).
+            bool due = p.leaveAt >= 0 ? now >= p.leaveAt : FeastMath.Leave(hour, now - p.nightAt);
+            if (due || now - p.nightAt > FeastMath.NightMostHours * GenDate.TicksPerHour) End(h, p, map, false);
         }
 
         // ================= The end =================

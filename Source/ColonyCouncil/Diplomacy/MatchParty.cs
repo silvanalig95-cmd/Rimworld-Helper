@@ -23,6 +23,8 @@ namespace ColonyCouncil
         public int arrived = -1;
         /// <summary>The colony's own is with them now (or the match came to nothing): they go home.</summary>
         public bool done;
+        /// <summary>Ticks more (or fewer) they wait for the colony's own, by how they feel about their stay (NpcMind).</summary>
+        public int patience;
 
         public LordJob_MatchEscort()
         {
@@ -110,6 +112,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref gate, "gate");
             Scribe_Values.Look(ref arrived, "arrived", -1);
             Scribe_Values.Look(ref done, "done");
+            Scribe_Values.Look(ref patience, "patience");
         }
     }
 

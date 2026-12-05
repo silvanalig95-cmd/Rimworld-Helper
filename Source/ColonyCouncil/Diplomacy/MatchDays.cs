@@ -347,9 +347,13 @@ namespace ColonyCouncil
                 return;
             }
             if (p.arrived < 0) return;
-            if (now - p.arrived > MatchMath.EscortWaitHours * MatchMath.HourTicks)
+            // Their patience, a little more or less by how they feel about their stay (NpcMind); never run out while the
+            // colony's own is on the way out to them.
+            var escort = l.LordJob as LordJob_MatchEscort;
+            bool comingOut = p.ours != null && p.ours.CurJobDef == MatchDefOf.Rimfolk_MatchLeave;
+            if (NpcMindMath.PatienceOver(now - p.arrived, (int)(MatchMath.EscortWaitHours * MatchMath.HourTicks), escort?.patience ?? 0, comingOut))
             {
-                if (l.LordJob is LordJob_MatchEscort j) j.done = true;
+                if (escort != null) escort.done = true;
                 Off(h, p, MatchWords.P("CC_Match_Off_NotSent", p.ours.Named("OURS"), MatchWords.People(p.people).Named("PEOPLE")), true);
                 return;
             }

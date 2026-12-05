@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    A visitor's wants for their stay in the game's own mood (Source/ColonyCouncil/Camps/NpcMind.cs; the player, 5 December
+    2026: "Yeah, and visitor mood also sounds good"). A want met gives a short good memory, one still open as they set
+    off a short poor one, each for a day, at the want's own stage (in NpcWant's order: shrine, crafter, old friend,
+    children, art, games, music, books, stars, animals, market; NpcMindMath.ThoughtStage). The stay's own mood counts
+    each want once: what these add to the game's mood is taken out of it there (NpcMindMath.WithoutOwn).
+  -->
+
+  <ThoughtDef>
+    <defName>Rimfolk_GuestWantMet</defName>
+    <thoughtClass>ColonyCouncil.Thought_GuestWant</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackedEffectMultiplier>1</stackedEffectMultiplier>
+    <stages>
+      <li><label>prayed at the colony's shrine</label><description>I wanted to pray at the colony's shrine while I was here, and I did.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>talked with the colony's best crafter</label><description>I wanted to talk with the colony's best crafter, and we had a long talk about the work.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>saw an old friend again</label><description>I hoped to see a friend from my last visit, and we spent some time together.</description><baseMoodEffect>5</baseMoodEffect></li>
+      <li><label>played with the colony's children</label><description>I wanted to play with the children here, and we played together.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>saw the colony's art</label><description>I wanted to see the colony's art, and I took my time looking at it.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>had a game at the colony's tables</label><description>I wanted a game at the colony's tables, and I got one.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>played some music</label><description>I wanted to play some music while I was here, and I did.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>read one of the colony's books</label><description>I wanted to read one of the colony's books, and I found the time for it.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>looked at the stars</label><description>I wanted to look at the stars from here, and I did.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>saw the colony's animals</label><description>I wanted to see the colony's animals, and I spent some time with them.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>bought at the colony's market</label><description>I wanted to buy something at the colony's market, and I did.</description><baseMoodEffect>3</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_GuestWantMissed</defName>
+    <thoughtClass>ColonyCouncil.Thought_GuestWant</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackedEffectMultiplier>1</stackedEffectMultiplier>
+    <stages>
+      <li><label>didn't pray at the colony's shrine</label><description>I hoped to pray at the colony's shrine while I was here, but it didn't happen.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>didn't talk with the colony's best crafter</label><description>I hoped to talk with the colony's best crafter, but we never did.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>didn't see my old friend</label><description>I hoped to see a friend from my last visit, but we didn't get any time together.</description><baseMoodEffect>-4</baseMoodEffect></li>
+      <li><label>didn't play with the colony's children</label><description>I hoped to play with the children here, but it didn't happen.</description><baseMoodEffect>-3</baseMoodEffect></li>
+      <li><label>didn't see the colony's art</label><description>I hoped to see the colony's art, but I never got to it.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>didn't get a game at the colony's tables</label><description>I hoped for a game at the colony's tables, but I didn't get one.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>didn't play any music</label><description>I hoped to play some music while I was here, but it didn't happen.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>didn't read any of the colony's books</label><description>I hoped to read one of the colony's books, but I never got to it.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>didn't look at the stars</label><description>I hoped to look at the stars from here, but I never got to it.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>didn't see the colony's animals</label><description>I hoped to see the colony's animals, but I never got to them.</description><baseMoodEffect>-2</baseMoodEffect></li>
+      <li><label>didn't buy at the colony's market</label><description>I hoped to buy something at the colony's market, but I didn't.</description><baseMoodEffect>-2</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
