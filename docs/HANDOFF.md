@@ -1559,6 +1559,39 @@ most sense." So, in this order, three builds at a time:
   rhythm or pattern or a number by 20% (colour and sprite not counted). Round B's effects keep a steady default motion
   (their versions differ in their own code). Not tried in the game.
   Still open: a page with every version to look at.
+- **To do when the player asks (5 December 2026, the Studio's chat, propose first): a new pawn adjusted towards its
+  picture, in looks only.** The player: "the pawn is generated first, the image is chosen for them, but it would be very
+  interesting if then ... the pawn is actually adjusted to fit the image also in other ways that it does not yet ... Like
+  the hairstyle is then maybe changed from black to red, same as the image character has." And: "with visual tweaks,
+  I'm really open to have stuff changed ... But I'm also open to have the pawn also changed in other ways ... but be
+  careful with adjustment on pawn generation that are also more gameplay impactful. For example, the clothing they wear
+  ... or traits or characteristics like having a bionic arm or stuff like that, or conjoined twins. I don't want to
+  suddenly have a lot of conjoined twins because we have a bunch of images for them. I don't want only specific clothing
+  articles to appear and others no longer because the images generate that ... I don't think we have a lot of images with
+  pawns that are missing limbs or have bionic arms, which would mean I don't want the game to suddenly stop generating
+  these pawns anymore because simply we don't have any images available. So I really don't want to lose variety, but more
+  gain, or at least keep variety on the same kind of balance." The rule: the game decides who a pawn is; a picture may
+  change only how they look; variety never shrinks or tilts because of what the library has or lacks. The Studio's seven
+  points: 1 what only shows, adjusted within the genes (hair colour, hairstyle, beard, body type, head type, the skin's
+  exact colour, clothes' dye, tattoos; through the gene where one sets it); 2 nothing that matters in play (garments,
+  traits, skills, backstory, implants, missing limbs, scars, sex, age, kind); 3 garments swapped later only with a balance
+  count; 4 once, at a never-seen pawn's first picture (never a starting colonist, a styled or hand-made pawn, one with a
+  picture, own-people, someone met before); 5 no look-alikes (only the sole living keeper of the picture); 6
+  library\adjusted.csv and a setting per field; 7 off by default until the Studio's check corrects the records, and the
+  fields named so the Studio checks those first.
+  **Proposed (5 December 2026), waiting for the player's word:** adjust now only what a record says: hair colour, hairstyle
+  (its word), beard (its word, men), build (body type, adults), the skin's exact colour within the matched tone; head
+  type, dye and tattoos need record fields first (none today). Hair colour and skin through their endogenes (inherited,
+  kept on reload), the rest through the story and style fields (kept on reload; the game does not pass them on). Only
+  what the game itself could have given them (the genes' filters, `StyleItemAllowed`, the ideoligion's style weights,
+  no change where a gene fixes it, grey hair only at an age the game greys it). A balance count from the start, not
+  later: per field and value, what the game gave each new pawn and what they have after; a change from A to B only
+  while B stays at or under its share as made (and A at or over) within a small slack, so the spread stays the game's.
+  When: at the pawn's first arrival on a map, before anything is drawn (today a picture is picked only when a portrait is
+  first drawn, by which time the pawn may have been seen), only for a pawn with no kept picture, no pin, not from the
+  start page, never pictured or spawned on the player's maps before. Only if no one else alive keeps that face.
+  adjusted.csv rows also for changes the balance or the genes held back. Every change kept with the pawn and undoable in
+  About this picture. Off by default, a chip per field.
 - **Under way (5 December 2026, the Studio's request passed on by the player): every kind's look from its genes.**
   The player passed on the Studio's message: looks that describe the whole body ("many or most of the fantasy races ...
   often just have like essentially human bodies, maybe different colored, and then very animal or whatever special
