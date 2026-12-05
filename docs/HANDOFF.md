@@ -1500,6 +1500,25 @@ most sense." So, in this order, three builds at a time:
   transitions between all the different options." So each effect comes and goes in its own way (rain thickening from a
   few drops, leaves drifting in and out of the frame, frost creeping in from the edge, snow settling and melting), and
   one state crosses into the next (rain into hail, night into morning, the light stepping down).
+  **Built, round A (0.420.0, 5 December 2026): the weather, the air and the sky** (1, 3, 4, 5 with hail and the
+  hurricane, 6 with spring petals and moths, 7 with the aurora). `UI/Faces/PortraitFxMath.cs` (pure, tested in
+  `Tools/Tests/PortraitFxTests.cs`): what each effect should be from the scene (the weather's name and the game's own eased
+  rain and snow rates, the wind, the hour and sun, season, temperature, latitude, trees and beauty plants within 8 cells,
+  a lit building within 7, a dry biome, the map's and the world's conditions by name), each effect's own times to come
+  and go, at least five versions each (Version: a hash of the person, the spell and the effect; a weather's spell is the
+  tick its weather began, the air's and the sky's the day), and the numbers they draw with. `UI/Faces/FaceEngineFx.cs`
+  (the game side, a part of FaceEngine): the scene read with the backdrop alive (every 2 s), the map's lightning each
+  frame (`WeatherEvent_LightningFlash.SkyTargetLerpFactor`), pieces in pools per person and effect and depth (far, mid
+  behind the person; near, nearest in front); a pool sends again only the pieces within its effect's number now, a few a
+  second, so effects thin out and fill in; each piece keeps the look it was born with, and a light's new version blends
+  over the old over 3 s. Drawn in `DrawBackLayers` (FxBehind, before the old haze and hearth; a heat wave sways the
+  backdrop's rows) and after the person (FxFront, upright whatever the lean), also over the game's own drawing.
+  `UI/Faces/PortraitFxSprites.cs`: the small pictures made by code (a contact sheet was rendered and looked over), with
+  Quiet Wonders' leaf, petal, firefly, moth and snow pictures as one more version where plainly blended. The old rain
+  and snow tiles are gone; fog and dust haze and the hearth's flicker stay in `FaceEngineAlive.cs`. Not tried in the game:
+  how strong each looks over real backdrops (the alphas follow the proposals page), and the cost with several at once.
+  Round B next (#120): 8 with embers, sparks, smoke; 9; 11; 12; 13; 14 with sick, too hot, bleeding, asleep; 15; and the
+  light following the person smoothly as they move. Then a page with every version to look at.
 - **To do when the player asks (5 December 2026, brainstorm first, wanted next): a deep mind for every NPC group on the
   map.** The player: "And I'd really like to just create a super deep NPC AI, be it visitors, be it cams, be it traders,
   and all possible options that they really feel like similar to my pawns, in that they have, so to say, meaning on the

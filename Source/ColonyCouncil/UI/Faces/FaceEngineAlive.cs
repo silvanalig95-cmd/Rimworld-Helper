@@ -240,6 +240,7 @@ namespace ColonyCouncil
         {
             look.weather = default;
             look.hearth = false;
+            FxRead(p, where);
             if (!BackdropAliveOn) return;
             if (where.place == BackdropPlace.Outdoors && where.open && where.group != "cave")
             {
@@ -249,10 +250,10 @@ namespace ColonyCouncil
             else if (where.place == BackdropPlace.Room) look.hearth = PortraitLifeMath.Hearth(true, look.backRecord?.contents, where.fireLit);
         }
 
-        private static float aliveRain, aliveSnow, aliveHaze, aliveHearth;
+        private static float aliveHaze, aliveHearth;
         private static int aliveFrame = -10, alivePawn = -1;
 
-        /// <summary>Once a frame: the weather and the fire's light eased toward what they are now over a few seconds, so a change never pops in.</summary>
+        /// <summary>Once a frame: the haze and the fire's light eased toward what they are now over a few seconds, so a change never pops in.</summary>
         private static void EaseAlive(StageLook look)
         {
             if (aliveFrame == Time.frameCount) return;
@@ -261,28 +262,25 @@ namespace ColonyCouncil
             if (depthPawn != alivePawn)
             {
                 alivePawn = depthPawn;
-                aliveRain = look.weather.rain;
-                aliveSnow = look.weather.snow;
                 aliveHaze = look.weather.haze;
                 aliveHearth = look.hearth ? 1f : 0f;
                 return;
             }
-            aliveRain = PortraitLifeMath.Ease(aliveRain, look.weather.rain, dt, 2f);
-            aliveSnow = PortraitLifeMath.Ease(aliveSnow, look.weather.snow, dt, 2f);
             aliveHaze = PortraitLifeMath.Ease(aliveHaze, look.weather.haze, dt, 3f);
             aliveHearth = PortraitLifeMath.Ease(aliveHearth, look.hearth ? 1f : 0f, dt, 1.5f);
         }
 
         /// <summary>
         /// The backdrop alive over the backdrop's layers, behind the person (inside the portrait's group): fog or dust in two
-        /// slow drifting layers, rain in two falling ones, snow in two drifting down, all fainter in the dark; a fire's warm
-        /// light flickering over the lower part. Moved a little with the mouse, as a layer between the wall and the person.
+        /// slow drifting layers, fainter in the dark; a fire's warm light flickering over the lower part. Moved a little with
+        /// the mouse, as a layer between the wall and the person. The rain, the snow and the other effects outdoors are drawn
+        /// by <c>FaceEngineFx.cs</c>.
         /// </summary>
         private static void DrawBackdropAlive(Rect local, StageLook look, float depth)
         {
             if (!BackdropAliveOn || look == null) return;
             EaseAlive(look);
-            if (aliveRain < 0.01f && aliveSnow < 0.01f && aliveHaze < 0.01f && aliveHearth < 0.01f) return;
+            if (aliveHaze < 0.01f && aliveHearth < 0.01f) return;
             MakeWeatherTiles();
             float t = Clock, w = local.width;
             PortraitLifeMath.Shift(0.3f, depthX, depthY, depth, w, out float dx, out float dy);
@@ -295,23 +293,6 @@ namespace ColonyCouncil
                 Tile(local, FogTile, 1.6f * w, 1.6f * w, t * 0.012f, t * 0.003f, dx, dy);
                 GUI.color = Tinted(wt.hr, wt.hg, wt.hb, 0.32f * a);
                 Tile(local, FogTile, 2.4f * w, 2.4f * w, 0.37f - t * 0.008f, 0.21f, dx, dy);
-            }
-            if (aliveRain >= 0.01f && RainTile != null)
-            {
-                float a = PortraitLifeMath.WeatherAlpha(aliveRain, step);
-                // Along the streaks' slant: the tile is twice as tall as wide and its streaks lean 0.18 across for each down.
-                GUI.color = Tinted(wt.rr, wt.rg, wt.rb, 0.35f * a);
-                Tile(local, RainTile, 0.5f * w, 1f * w, 0.36f * t * 1.3f, t * 1.3f, dx, dy);
-                GUI.color = Tinted(wt.rr, wt.rg, wt.rb, 0.55f * a);
-                Tile(local, RainTile, 0.8f * w, 1.6f * w, 0.5f + 0.36f * t * 1.1f, 0.3f + t * 1.1f, dx, dy);
-            }
-            if (aliveSnow >= 0.01f && SnowTile != null)
-            {
-                float a = PortraitLifeMath.WeatherAlpha(aliveSnow, step);
-                GUI.color = Tinted(255, 255, 255, 0.55f * a);
-                Tile(local, SnowTile, 0.5f * w, 0.5f * w, 0.04f * Mathf.Sin(0.7f * t), t * 0.1f, dx, dy);
-                GUI.color = Tinted(255, 255, 255, 0.8f * a);
-                Tile(local, SnowTile, 0.9f * w, 0.9f * w, 0.5f + 0.06f * Mathf.Sin(0.5f * t + 1f), 0.4f + t * 0.16f, dx, dy);
             }
             if (aliveHearth >= 0.01f && GlowTex != null)
             {
@@ -335,8 +316,8 @@ namespace ColonyCouncil
             GUI.DrawTextureWithTexCoords(r, tex, new Rect(u, v, r.width / tileW, r.height / tileH));
         }
 
-        // The three tiles of the weather, made once by code: thin falling streaks, soft flakes, a soft cloud. White, coloured when drawn.
-        private static Texture2D RainTile, SnowTile, FogTile;
+        // The haze's tile, made once by code: a soft cloud. White, coloured when drawn.
+        private static Texture2D FogTile;
         private static bool tilesTried;
 
         private static void MakeWeatherTiles()
@@ -345,13 +326,11 @@ namespace ColonyCouncil
             tilesTried = true;
             try
             {
-                RainTile = MakeTile("RimfolkPortraitRain", 128, 256, DrawRain);
-                SnowTile = MakeTile("RimfolkPortraitSnow", 128, 128, DrawSnow);
                 FogTile = MakeTile("RimfolkPortraitFog", 64, 64, DrawFog);
             }
             catch (Exception e)
             {
-                CouncilLog.ErrorOnce("the large portrait: the weather's tiles", e);
+                CouncilLog.ErrorOnce("the large portrait: the haze's tile", e);
             }
         }
 
@@ -365,41 +344,6 @@ namespace ColonyCouncil
             tex.SetPixels32(px);
             tex.Apply(false, true);
             return tex;
-        }
-
-        /// <summary>Thin streaks a pixel wide, 14 to 34 long, leaning 0.18 across for each pixel down, fading at both ends; wrapped at the tile's edges.</summary>
-        private static void DrawRain(float[] a, int w, int h, System.Random rnd)
-        {
-            for (int i = 0; i < 26; i++)
-            {
-                float x0 = (float)rnd.NextDouble() * w, y0 = (float)rnd.NextDouble() * h, len = 14f + (float)rnd.NextDouble() * 20f, strength = 0.45f + (float)rnd.NextDouble() * 0.5f;
-                for (int k = 0; k < (int)len; k++)
-                {
-                    float s = k / len, fade = Mathf.Sin(s * Mathf.PI) * strength;
-                    float x = x0 - 0.18f * k;
-                    int y = ((int)(y0 - k) % h + h) % h, xi = Mathf.FloorToInt(x);
-                    float part = x - xi;
-                    Put(a, w, h, xi, y, fade * (1f - part));
-                    Put(a, w, h, xi + 1, y, fade * part);
-                }
-            }
-        }
-
-        /// <summary>Soft round flakes, one to two and a half pixels across.</summary>
-        private static void DrawSnow(float[] a, int w, int h, System.Random rnd)
-        {
-            for (int i = 0; i < 34; i++)
-            {
-                float cx = (float)rnd.NextDouble() * w, cy = (float)rnd.NextDouble() * h, rad = 1f + (float)rnd.NextDouble() * 1.6f, strength = 0.6f + (float)rnd.NextDouble() * 0.4f;
-                int r = Mathf.CeilToInt(rad) + 1;
-                for (int y = -r; y <= r; y++)
-                for (int x = -r; x <= r; x++)
-                {
-                    float d = Mathf.Sqrt((x + 0.5f - (cx - Mathf.Floor(cx))) * (x + 0.5f - (cx - Mathf.Floor(cx))) + (y + 0.5f - (cy - Mathf.Floor(cy))) * (y + 0.5f - (cy - Mathf.Floor(cy))));
-                    float v = Mathf.Clamp01(1f - Mathf.SmoothStep(rad * 0.4f, rad, d)) * strength;
-                    Put(a, w, h, Mathf.FloorToInt(cx) + x, Mathf.FloorToInt(cy) + y, v);
-                }
-            }
         }
 
         /// <summary>A soft cloud that repeats without a seam: two layers of smooth noise on a grid that wraps.</summary>
@@ -440,6 +384,7 @@ namespace ColonyCouncil
         private static void ClearAlive()
         {
             lives.Clear();
+            ClearFx();
             depthPawn = alivePawn = -1;
             depthX = depthY = 0f;
         }

@@ -5,6 +5,18 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The large portrait shows the weather, the air and the sky
+
+*5 December 2026, version 0.420.0*
+
+- Outdoors under the open sky, the large portrait shows the weather where the person stands. Rain falls by its strength and slants with the wind. Snow goes from a few flakes to a sideways whiteout, with large soft flakes close by. When the map's lightning flashes, the picture lights up at the same moment, sometimes with a bolt in its sky.
+- Weathers from your mods are drawn as what they are: hail that bounces on the ground, a hurricane's driven rain and flying debris, a petal storm, a rainbow, volcanic ash, psychic rain, healing rain and unnatural darkness. Rimfolk's own hailstorm turns the sky green-grey.
+- The air changes with the season and the hour. Leaves fall in autumn where trees grow near, and petals and pollen drift in spring. Fireflies show on warm summer nights, moths circle a lit light at night, and dust blows in a dry wind.
+- The sky's light shows too: cloud shadows passing on a cloudy day, the low sun at dawn and dusk from its side, moonlight at night, an aurora, an eclipse, a toxic sky and a heat wave's shimmer.
+- Each effect has at least five versions, chosen for each person and for each spell of weather or each day, so two portraits rarely look alike. Where Quiet Wonders is on, its own leaves, petals, fireflies, moths and snow are one more version each.
+- Effects come and go gradually. Rain thins out and its last drops fall out of the picture, new snow comes in from the top or the windward side, and lights and skies fade over several seconds. A new version blends in over the old one.
+- All of it is part of "The backdrop alive" in the portrait settings, and it holds still while the game is paused.
+
 ## Hired help answers more often, and the signal fire belongs to its request
 
 *5 December 2026, version 0.419.4*

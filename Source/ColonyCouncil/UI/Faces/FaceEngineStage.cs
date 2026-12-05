@@ -253,6 +253,16 @@ namespace ColonyCouncil
                 GUI.color = Color.white;
             }
             DrawGameFigure(r, p, pose, renderSize, moving, show, depth);
+            GUI.BeginGroup(r);
+            try
+            {
+                FxFront(new Rect(0f, 0f, r.width, r.height), p.thingIDNumber, depth);
+            }
+            finally
+            {
+                GUI.EndGroup();
+                GUI.color = Color.white;
+            }
             return true;
         }
 
@@ -584,8 +594,8 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The backdrop's layers, inside the portrait's group: the backdrop (larger than the portrait by its margin) moved
-        /// against the mouse, its nearer slices each by how near they are, then the backdrop alive (the weather outdoors, a
-        /// fire's light indoors) over it.
+        /// against the mouse, its nearer slices each by how near they are, then the effects outdoors behind the person (the
+        /// weather, the air, the sky's light) and the backdrop alive (fog and dust, a fire's light indoors) over it.
         /// </summary>
         private static void DrawBackLayers(Rect local, Staged s, StageLook look, float depth)
         {
@@ -593,13 +603,17 @@ namespace ColonyCouncil
             PortraitLifeMath.Shift(0f, depthX, depthY, depth, local.width, out float dx, out float dy);
             float mw = s.marginX * local.width, mh = s.marginY * local.height;
             var back = new Rect(local.x - mw + dx, local.y - mh + dy, local.width + 2f * mw, local.height + 2f * mh);
-            GUI.DrawTexture(back, s.back);
+            // A heat wave's shimmer sways the backdrop's rows a little (FaceEngineFx.cs).
+            float shimmer = FxShimmer(s.pawn, out float shimmerSpeed, out int shimmerRows);
+            if (shimmer > 0.0002f) DrawShimmered(back, s.back, shimmer * local.width, shimmerSpeed, shimmerRows);
+            else GUI.DrawTexture(back, s.back);
             if (s.slices != null)
                 foreach (var sl in s.slices)
                 {
                     PortraitLifeMath.Shift(sl.z, depthX, depthY, depth, local.width, out float sx, out float sy);
                     GUI.DrawTexture(new Rect(back.x - dx + sx + sl.at.x * back.width, back.y - dy + sy + sl.at.y * back.height, sl.at.width * back.width, sl.at.height * back.height), sl.tex);
                 }
+            FxBehind(local, s.pawn, depth);
             DrawBackdropAlive(local, look, depth);
         }
 
@@ -652,6 +666,9 @@ namespace ColonyCouncil
                     GUI.DrawTextureWithTexCoords(new Rect(at.x - dx + sx + off, at.y - dy + sy + off, at.width, at.height), s.shadow, uv);
                 }
                 DrawFaces(at, uv, s, faces);
+                // The effects in front of the person, upright whatever their lean.
+                GUI.matrix = saved;
+                FxFront(local, p.thingIDNumber, depth);
             }
             finally
             {
