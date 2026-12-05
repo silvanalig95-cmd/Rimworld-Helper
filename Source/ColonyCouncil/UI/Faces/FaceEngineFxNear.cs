@@ -192,7 +192,7 @@ namespace ColonyCouncil
             int V(PortraitFx fx) => v.version[(int)fx];
             FxRun(v, PortraitFx.Embers, Mid, 44, PortraitFxMath.Active(L(PortraitFx.Embers), fxEmbers[V(PortraitFx.Embers) % 6]), dt, warm);
             // Most of them in front of the person, as the preview page drew them all (those behind are mostly hidden by them).
-            FxRun(v, PortraitFx.Embers, Near, 22, PortraitFxMath.Active(L(PortraitFx.Embers), V(PortraitFx.Embers) == 2 ? 8 : 18), dt, warm);
+            FxRun(v, PortraitFx.Embers, Near, 30, PortraitFxMath.Active(L(PortraitFx.Embers), V(PortraitFx.Embers) == 2 ? 10 : 26), dt, warm);
             FxRun(v, PortraitFx.Sparks, Near, 24, PortraitFxMath.Active(L(PortraitFx.Sparks), fxSparks[V(PortraitFx.Sparks) % 5]), dt, warm);
             FxRun(v, PortraitFx.Smoke, Mid, 40, PortraitFxMath.Active(L(PortraitFx.Smoke), fxPuffs[V(PortraitFx.Smoke) % 5]), dt, warm);
             FxRun(v, PortraitFx.Motes, Mid, 44, PortraitFxMath.Active(L(PortraitFx.Motes), fxMotes[V(PortraitFx.Motes) % 5]), dt, warm);

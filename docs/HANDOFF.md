@@ -1509,6 +1509,34 @@ most sense." So, in this order, three builds at a time:
   light under clouds of 0.419.0 to 0.425.0. Being built in a worktree: an effect-by-effect comparison (how many, how big,
   how bright, how fast, which layer, what is missing) and the game brought up to the page, with a side-by-side preview
   image for the player.
+  Built (5 December 2026, not yet released; the comparison is `docs/portrait-effects-compare.md`, the side-by-side
+  sheet `docs/portrait-effects-preview.png`, made by running the game's effect code offline on the page's own backdrop and
+  figure). Weaker than the page before: rain about a fifth of the page's visible drops at about two thirds of its
+  strength (pools refilled too slowly, drops placed in a frame twice the picture's width, a fading streak); lightning 0.24
+  against the page's 0.75 with no flicker; snow and fireflies a third of the page's and smaller than 2 px at 192; the
+  low sun 0.16 against 0.32 and only on the person's edge; the hearth's light and embers mostly behind the person; the
+  heat's shimmer under a pixel; the wet, the snow cap and the frost faint; no flat tint for ash, dust, toxic, psychic or
+  healing weather; no shaded corners. Now: rain drops placed only where the slant needs them (`RainFrame`), refilled at
+  their number over their life, solid lines (`Line`), more and stronger by depth (90, 60, 56 at full; 0.32, 0.44, 0.62),
+  with two repeating sheets of streaks behind them per layer (`RainSheets`, `SheetShares`); a strike drawn by version
+  (`PortraitFxMath.Strike`, one of them the page's own bright, dark, bright pattern) at 0.66 in front; snow with flake
+  sheets (`SnowSheets`), flakes at least 2 px; the mods' weathers with their tints; fireflies, pollen and the moths' lamp
+  at the page's size; the low sun 0.32 over all and broadly across the person's sunlit side (new side masks
+  `sideL`/`sideR` in `PortraitPersonMath`), the same side light from a fire; the hearth's glow 0.3 and 26 embers in front;
+  window light 1.65 times stronger; the heat's shimmer at least the page's size in pixels (`ShimmerPixels`,
+  `ShimmerRows`); on the person soft sheen bands and drops running down while wet (`runs` points), a solid snow band with
+  a blue-grey shade, stronger frost, sleep darkening the whole picture; shaded corners with weather or dim light
+  (`PortraitFxMath.Vignette`, up to 0.42). Not matched on purpose: the moonlight and night (the night fix of the same
+  day wins: night on the person stays dark, the moon's light faint). Kept: every version, motion, rhythm, coming and
+  going, crossfade, live update, `RainVersion`, `SkyLight`/`SkyCut` and setting. Not built (the player did not pick
+  them): 2, splashes and rings at the picture's foot, and 10, breath in the cold. Cost: on one large portrait about 110
+  draws in a drizzle, 220 in rain and up to 315 in the heaviest downpour version (65, 120 and 163 before), 79 in a heat
+  wave; two more masks per painted picture shown; no allocation per frame (the rain's depth tables, made at each call
+  before, are kept now). Not tried in the game: everything was checked in the offline renderer and the tests only; the
+  thin streaks and flakes under Unity's texture filtering, the side light and snow band on real painted pictures and the
+  frame time on a 360 px portrait in a downpour are still to be seen there. Questions for the player: splashes and
+  rings (2) and breath in the cold (10), wanted after all?; the shaded corners always, only with weather and dim light
+  (as now), or never?
 - **To do when the player asks (5 December 2026): the large portrait's effects made by code, more of them and with
   variation.** The player: "I see that there is a kind of rain animation in the backdrop of images when it's actually
   raining and they're in the rain. I like this a lot. Although it's always the exact same animation, maybe there could
