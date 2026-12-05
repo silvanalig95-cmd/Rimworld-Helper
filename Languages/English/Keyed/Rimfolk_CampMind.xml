@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- A camp's mind (Source/ColonyCouncil/Camps/CampMind.cs, CampTrips.cs): what it is short of, said in the Doing line
+       as why someone is at their work; the grove thinned; one of them off on a trip, to look at a place on the land or to
+       tame a wild animal. Placeholders as in Rimfolk_Camps.xml; {THING} the place or the animal. -->
+
+  <CC_CampMind_Why_NoFood>the camp is out of food</CC_CampMind_Why_NoFood>
+  <CC_CampMind_Why_FoodDay>the camp has food for a day</CC_CampMind_Why_FoodDay>
+  <CC_CampMind_Why_FoodDays>the camp has food for {DAYS} days</CC_CampMind_Why_FoodDays>
+  <CC_CampMind_Why_Tend>{PATIENT} is hurt</CC_CampMind_Why_Tend>
+  <CC_CampMind_Why_Store>their goods are lying loose</CC_CampMind_Why_Store>
+
+  <CC_CampMind_Grove>{X_nameDef} of the {NAME} says they have felled enough of the trees by their camp, and they will cut fewer from now on.</CC_CampMind_Grove>
+
+  <CC_CampMind_TripExplore>{X_nameDef} of the {NAME} has gone off on their own to look at {THING}.</CC_CampMind_TripExplore>
+  <CC_CampMind_TripTame>{X_nameDef} of the {NAME} has gone off to try to tame a wild {THING}.</CC_CampMind_TripTame>
+  <CC_CampMind_Tamed>{X_nameDef} of the {NAME} has tamed a wild {THING}. It belongs to their camp now and will leave with them.</CC_CampMind_Tamed>
+  <CC_CampMind_TameTurned>The wild {THING} turned on {X_nameDef} of the {NAME} while they were trying to tame it.</CC_CampMind_TameTurned>
+  <CC_CampMind_TameGivenUp>{X_nameDef} of the {NAME} has given up trying to tame the {THING}.</CC_CampMind_TameGivenUp>
+  <CC_CampMind_Fell>{X_nameDef} of the {NAME} fell while looking round {THING} and was hurt.</CC_CampMind_Fell>
+
+  <CC_CampMind_Report_Explore>looking round {PLACE}.</CC_CampMind_Report_Explore>
+  <CC_CampMind_Place_Thing>the {THING}</CC_CampMind_Place_Thing>
+  <CC_CampMind_Place_Cave>the cave</CC_CampMind_Place_Cave>
+  <CC_CampMind_Place_Ruin>the old ruins</CC_CampMind_Place_Ruin>
+  <CC_CampMind_Place_Geyser>the steam geyser</CC_CampMind_Place_Geyser>
+  <CC_CampMind_Place_Tree>the old tree</CC_CampMind_Place_Tree>
+  <CC_CampMind_Place_Water>the water's edge</CC_CampMind_Place_Water>
+  <CC_CampMind_Place_None>the land nearby</CC_CampMind_Place_None>
+
+</LanguageData>

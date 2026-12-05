@@ -61,7 +61,7 @@ namespace ColonyCouncil
         }
     }
 
-    public static class CampWork
+    public static partial class CampWork
     {
         private static readonly Dictionary<int, int> nextSearch = new Dictionary<int, int>();
         private static Game searchGame;
@@ -102,6 +102,8 @@ namespace ColonyCouncil
             }
             else given[pawn.thingIDNumber] = (now, 1);
             if (given.Count > 200) given.Clear();
+            // What need they are at is chosen afresh with each job (CampMind.cs).
+            camp.Serve(pawn, CampNeed.None);
             var map = pawn.Map;
             int hour = GenLocalDate.HourOfDay(map);
             // Their own day (NpcRhythmMath, CampRhythm.cs): each gets up, eats and turns in by their own rhythm and needs (an
@@ -165,6 +167,9 @@ namespace ColonyCouncil
                         if (tidy != null) return tidy;
                     }
                 }
+                // One of their own hurt: their healer sees to them first (CampMind.cs).
+                var ownTend = TendOwnJob(camp, pawn);
+                if (ownTend != null) return camp.Doing(pawn, CampDoing.Chores, ownTend);
                 // An errand into the colony an ask or a request sent them on (CampRequests.cs).
                 var errand = camp.ErrandJob(pawn);
                 if (errand != null) return errand;
@@ -184,13 +189,19 @@ namespace ColonyCouncil
             if (CampDayMath.PutsAwayFirst(adult, part == CampHour.Night, camp.phase == CampPhase.Living, camp.packingFor != null))
             {
                 var away = camp.PutAwayJob(pawn);
-                if (away != null) return camp.Doing(pawn, CampDoing.Chores, away);
+                if (away != null) return camp.Serve(pawn, CampNeed.Store, camp.Doing(pawn, CampDoing.Chores, away));
                 if (camp.StoreGoingUp && camp.Here.Count(o => o != pawn && camp.DoingOf(o) == CampDoing.Build) < 2)
                 {
                     var store = Build(camp, pawn);
                     if (store != null) return camp.Doing(pawn, CampDoing.Build, store);
                 }
             }
+            // What the camp is short of, for those best placed: food work while their food runs short (CampMind.cs).
+            var needJob = FoodNeedJob(camp, pawn, part);
+            if (needJob != null) return needJob;
+            // The one of them off on their own: a look at a place on the land, a wild animal to tame (CampTrips.cs).
+            var trip = camp.TripJob(pawn, part);
+            if (trip != null) return trip;
             // Then what they choose for themselves among what is open to them, held a while (CampRhythm.cs).
             return camp.Chosen(pawn, own, part);
         }
@@ -827,8 +838,18 @@ namespace ColonyCouncil
                     var patient = job.targetA.Thing as Pawn;
                     if (patient != null && !patient.Dead && patient.health.HasHediffsNeedingTend())
                     {
-                        TendUtility.DoTend(pawn, patient, null);
-                        camp.Tended(pawn, patient);
+                        // One of their own (CampMind.cs): tended where they were held still beside them, with their own
+                        // medicine if they have any, and nothing owed.
+                        if (camp.Has(patient))
+                        {
+                            if (patient.Spawned && patient.Map == pawn.Map && pawn.Position.InHorDistOf(patient.Position, 3f))
+                                TendUtility.DoTend(pawn, patient, camp.OwnMedicine() as Medicine);
+                        }
+                        else
+                        {
+                            TendUtility.DoTend(pawn, patient, null);
+                            camp.Tended(pawn, patient);
+                        }
                     }
                 }
                 else if (def.defName == "Council_CampProspect") camp.Prospected(pawn);
@@ -848,6 +869,8 @@ namespace ColonyCouncil
                 else if (def == CampDayDefOf.Rimfolk_CampRepack) camp.Repacked(pawn, job.targetA.Thing);
                 else if (def == CampGatherDefOf.Rimfolk_CampCutStone) camp.CutStone(pawn, job.targetC.Thing);
                 else if (def == CampRhythmDefOf.Rimfolk_CampTendFire) camp.FireTended(pawn, job.targetA.Thing);
+                else if (def == CampTripDefOf.Rimfolk_CampExplore) camp.Explored(pawn);
+                else if (def == CampTripDefOf.Rimfolk_CampTame) camp.TameTried(pawn, job.targetA.Thing as Pawn);
                 else camp.LandJobDone(pawn, job);
             }
             catch (Exception e)
@@ -949,6 +972,21 @@ namespace ColonyCouncil
     /// </summary>
     public class JobDriver_CampTask : JobDriver
     {
+        /// <summary>A look round a place on the land says which place (CampTrips.cs); the rest as the job's def has it.</summary>
+        public override string GetReport()
+        {
+            try
+            {
+                var words = job != null && job.def == CampTripDefOf.Rimfolk_CampExplore ? CampTracker.CampOf(pawn)?.TripReport(pawn, job) : null;
+                if (!words.NullOrEmpty()) return words;
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("camp trip report", e);
+            }
+            return base.GetReport();
+        }
+
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
             // A body to butcher, a plant to gather from, a beast to milk: theirs alone while they work on it.
@@ -976,8 +1014,9 @@ namespace ColonyCouncil
             work.socialMode = ext != null && ext.social ? RandomSocialMode.SuperActive : RandomSocialMode.Normal;
             work.initAction = () =>
             {
-                // The beast stands for it, as for the colony's own milking.
-                if (ext != null && ext.holdTarget && job.targetA.Thing is Pawn beast && beast.Spawned && !beast.Downed && !beast.Dead)
+                // The beast stands for it, as for the colony's own milking; one of their own hurt stands to be tended (CampMind.cs).
+                // Never woken for it: one asleep lies still.
+                if (ext != null && ext.holdTarget && job.targetA.Thing is Pawn beast && beast.Spawned && !beast.Downed && !beast.Dead && beast.Awake())
                     PawnUtility.ForceWait(beast, work.defaultDuration + 30, pawn);
                 // A word as it begins: to the one they talk with, the story begun, now and then on the watch (CampRhythm.cs).
                 CampWork.Begun(pawn, job);

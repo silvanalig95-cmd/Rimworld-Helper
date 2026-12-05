@@ -40,7 +40,10 @@
        something new as the camp settles in (Camps/CampGrow.cs), [timber] felling a tree for what they are building and
        [stone] mining rock or cutting blocks for it (Camps/CampGather.cs); and what each chooses to do (Camps/CampRhythm.cs):
        [talk] to one of their own beside them ({OTHER}), [stories] to a child listening ({OTHER}), [watch] on their turn
-       at the night's watch, [walk] on a walk round the camp, [fire] building up the fire. -->
+       at the night's watch, [walk] on a walk round the camp, [fire] building up the fire; and what the camp sees it needs
+       (Camps/CampMind.cs, CampTrips.cs): [food] going out for food, [tend] seeing to one of their own, [grove] the trees by
+       the camp thinned, [explore] setting off to look at a place and [explored] there, [tame] going after a wild animal
+       and [tamed] once it is theirs. -->
   <ColonyCouncil.FlavorPoolDef>
     <defName>Rimfolk_Pool_CampWork</defName>
     <lines>
@@ -122,6 +125,32 @@
         <li>[fire] This fire needs another log or two.</li>
         <li>[fire] Keep it going, it'll be cold tonight.</li>
         <li>[fire] The wood here burns well.</li>
+        <li>[food] We're down to the last of the food, so I'll see what I can bring in.</li>
+        <li>[food] There's not much left in the packs, so I'm going out for food.</li>
+        <li>[food] Somebody has to find us supper, and it may as well be me.</li>
+        <li>[food] The food won't last us, so I'm going out to get more.</li>
+        <li>[tend] Hold still and let me see to that.</li>
+        <li>[tend] Sit down and let me look at that wound.</li>
+        <li>[tend] I'll clean it and bind it, it won't take long.</li>
+        <li>[tend] That needs seeing to before it gets worse.</li>
+        <li>[grove] We've cut too many trees round here, so we should go easy on the rest.</li>
+        <li>[grove] The trees by the camp are thinning out, so we'll fell fewer from now on.</li>
+        <li>[grove] There's hardly a tree left near the fire, so let's leave the rest standing.</li>
+        <li>[explore] I'm going to have a look at that place over there.</li>
+        <li>[explore] I want to see what's out that way before we leave.</li>
+        <li>[explore] I'll be back before dark, I just want a look round.</li>
+        <li>[explore] Nobody's been out that way yet, so I'll go and see.</li>
+        <li>[explored] There's not much out here, but I'm glad I came.</li>
+        <li>[explored] That was worth the walk.</li>
+        <li>[explored] I've not seen anything like this before.</li>
+        <li>[explored] It's quiet out here, nobody's been by in a long while.</li>
+        <li>[tame] There's an animal out there I'd like to bring back with us.</li>
+        <li>[tame] I'm going to see if that one will let me near it.</li>
+        <li>[tame] If I'm patient, that animal might come with us.</li>
+        <li>[tamed] Easy now, you're with us now.</li>
+        <li>[tamed] There, it trusts me now.</li>
+        <li>[tamed] Good, it'll come with us when we go.</li>
+        <li>[tamed] Steady, nobody's going to hurt you.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>

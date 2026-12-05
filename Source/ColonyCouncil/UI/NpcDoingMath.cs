@@ -58,6 +58,18 @@ namespace ColonyCouncil
         public static string LordKey(string lordTypeName) => string.IsNullOrEmpty(lordTypeName) ? null : LordKeyPrefix + lordTypeName;
 
         /// <summary>
+        /// The line with why they are at it, in brackets before its full stop ("At their camp: hunting a deer (the camp has
+        /// food for a day)."); as it was with no reason.
+        /// </summary>
+        public static string WithWhy(string line, string why)
+        {
+            why = why?.Trim();
+            if (string.IsNullOrEmpty(line) || string.IsNullOrEmpty(why)) return line;
+            string t = line.TrimEnd();
+            return t.EndsWith(".") ? t.Substring(0, t.Length - 1) + " (" + why + ")." : t + " (" + why + ")";
+        }
+
+        /// <summary>
         /// The line: the group's words before the job's ("Visiting the colony: wandering."), or either alone, capitalized as
         /// the game writes its own. Null when there is nothing to say.
         /// </summary>
