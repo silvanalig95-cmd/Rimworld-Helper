@@ -1472,6 +1472,25 @@ most sense." So, in this order, three builds at a time:
   whole proposal can be set to redo later. The page writes the text to send: "do this now" (each proposal without what
   is not kept), "redo later with a new proposal picture", "leave out". When the pick comes: build the "do this now"
   part, and make the "redo later" effects a second proposals page with new versions of them to choose from.
+  The player's go (5 December 2026, building, put before the NPC mind): "Portrait effects, do this now: 1 (rain with
+  variation), 3 (lightning), 4 (snow by strength and wind), 5 (your mods' weathers, without hail and hurricane), 6 (the
+  air by season and hour, without spring petals and moths at a light), 7 (the sky's light, without aurora), 8 (at the
+  hearth, without embers, sparks and smoke thread), 10 (breath in the cold, how do you know where the mouth is though?
+  if you can't consistently say then leave this out), 11 (wet in the rain), 12 (snow on head and shoulders), 13 (light
+  on the person), 14 (what they go through, on the person, without sick, too hot, bleeding and asleep), 15 (which
+  painted versions to use, painted expressions blink, frown and pain, painted conditions none). Redo later with a new
+  proposal picture: from 5, hail; from 5, hurricane; from 6, spring petals; from 6, moths at a light; from 7, aurora;
+  from 8, embers; from 8, sparks; from 8, smoke thread; from 9, window light; from 9, dust motes; from 14, sick; from 14,
+  too hot; from 14, bleeding; from 14, asleep." And right after: "for many or most of the redo later picks ... I
+  selected the option because ... overall many of them look great, but I was just afraid that they would only have one
+  variant ... if it's only one variant for each effect, then it would just be boring. But for many of them, I want them
+  to be implemented if there's just a bunch of different variants, at least, like a handful at the very least. So it
+  doesn't look each image the same ... that all looks really, really good. I'm very excited. And you can prioritize this
+  over the NPC mind updates also." So: every effect, the redo-later ones included, built with at least a handful of
+  versions (chosen per person and per spell of weather, so no two portraits look alike). 10 (breath) is left out: the
+  pictures record the head (its top, the neck, its middle, measured from the cut-out) and which way it faces, not the
+  mouth, and hats, big hair, beards, snouts and turned heads would put a guessed mouth in the wrong place. The NPC mind
+  1 work is parked in a stash (it builds; tests, the save model and its release are left).
 - **To do when the player asks (5 December 2026, brainstorm first, wanted next): a deep mind for every NPC group on the
   map.** The player: "And I'd really like to just create a super deep NPC AI, be it visitors, be it cams, be it traders,
   and all possible options that they really feel like similar to my pawns, in that they have, so to say, meaning on the
