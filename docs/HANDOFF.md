@@ -1455,6 +1455,28 @@ most sense." So, in this order, three builds at a time:
   rules. **To do when the player asks (propose first):** what a god walking on the map does to the colony, its people,
   animals, land and weather, and the same pass over each kind of event (what it changes, who reacts, what can be done
   with it, what follows). The proposal goes to the player as a list.
+  **Proposed (5 December 2026), waiting for the player's pick.** A, a walking god (by its domain: Harvest, Storm, Hunt,
+  Healing, War, Craft, Way, Dead, Night, Hearth, Wild, Waters, Machine, Void): 1 it goes to its own places (fields,
+  sick beds, walls, workshops, the road, graves, dark rooms by night, the kitchen fire, trees, water, machines, empty
+  ground) and the Doing line says what it does there; 2 its domain's work where it stays, one every few hours, shown
+  (fields ripen a little, a fever eases, a machine is mended, graves flower, a cold hearth lights, fish at the shore, a
+  sleepless one sleeps, a piece made beside it a step finer), the gods' touch effects tied to where it walks; 3
+  colonists go to it by right-click (kneel, bring an offering of its domain, ask it to heal someone, ask it a question)
+  and it answers as seen (a blessing, a gift, an inspiration, ignored, turned away; a scorned god may frighten), written
+  in the book; 4 those near feel it (awe for its devout, unease or fear for others; another faith's certainty may
+  waver); 5 animals answer (its train follows, predators near it don't hunt, a hurt animal heals, a wild one walks with
+  it and may stay); 6 the land and air about it (its weather comes with it, warmth or cold near it, plants grow, fires
+  steady or go out); 7 others on the map (visitors, traders and campers stop, pray, bring gifts; guests of its faith
+  content; raiders near it falter and some flee; the War god steadies fighters near it); 8 it wants something while it
+  stays, shown by what it does (stands at the empty altar, waits at the cold kitchen, looks at the unburied dead): done,
+  a blessing; ignored, its temper turns, and an angry god may break a thing, wither a strip of field or frighten
+  someone, at the game's rate, shown; 9 a stay with an arrival, days with the colony and a leaving, and a body that
+  carried it stays changed (calm, marked, named); 10 the colony remembers (the book, a place it stood long becomes a
+  site people pray at, colonists' shared memories); 11 colonists near it show its light on their large portrait.
+  B, the same pass over each kind (no new events): the gods first, then visitors and camps (NPC mind 3 to 5), the
+  peoples' events, world events, the land and weather, the colonists' lives, the council and decrees, quests and hired
+  help, encounters; each event asked what it changes on the map, who reacts, what can be done with it and what follows,
+  and the gaps proposed as a list per round.
 - **Being built (5 December 2026, the player's own request): the large portrait's effects at least as rich as the
   preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
   as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the
