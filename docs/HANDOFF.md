@@ -1438,6 +1438,23 @@ most sense." So, in this order, three builds at a time:
   open ground with nothing lying on it and not in a growing zone, that the one carrying the wood can reach. The same for
   all signal fires (they share the cell), and the texts' "by the gate" stays true or reads "by the mailbag" where there
   is one. A test of the order (mailbag, gate, trade spot). Nothing to add from other mods. Waiting for the player's go.
+- **Fixed (5 December 2026; the player's report): a walking god still named by its kind.** The player: "I currently have
+  Tanyo on the map since a while, and she looks really cool. One thing to note, her name is still Lion. I guess it
+  should be Tamu as well, not just a text over the character on the map." The god's name was drawn over it and put in
+  its hediff's brackets, but the game's own labels (the inspect pane, messages, the log) kept the kind's. Now a shown
+  god's `LabelNoCount`, `LabelShort` and `LabelNoCountColored` are the name the colony knows it by (`GodAvatar.ShownName`,
+  three postfixes in `GodPresencePatches.cs`); in disguise the pawn's own name stays; nothing is changed on the pawn.
+- **The player's rule for content (5 December 2026): deepen what is there, not more kinds of events.** The player, on
+  the same god: "while she's cool and certainly having a godly presence, there isn't really any impact. And that kind
+  of brings me to a point of telling you that if we do content upgrade, at the moment I think we really have already a
+  lot of variety. Many things I've never played or seen before, and it won't get repetitive that quickly with the kinds
+  of events. So when we focus on adding more content, that means looking at all the things we already have and further
+  enhancing that, what other impact could Tamu have once she's on the map in many different ways, and apply that to each
+  kind of event rather than adding more event variety, further building out on the ones we have, right? Adding
+  immersion, realism, impacts, interactions specifically, and enhancing it that way." Written into CLAUDE.md's player
+  rules. **To do when the player asks (propose first):** what a god walking on the map does to the colony, its people,
+  animals, land and weather, and the same pass over each kind of event (what it changes, who reacts, what can be done
+  with it, what follows). The proposal goes to the player as a list.
 - **Being built (5 December 2026, the player's own request): the large portrait's effects at least as rich as the
   preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
   as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the
@@ -1692,12 +1709,18 @@ most sense." So, in this order, three builds at a time:
   looks); C, one vocabulary for prompts, the Studio's check, the records, the matcher and the adjuster (records may then
   name the exact haircut, the eyes, the head and a tattoo); D, the Studio plans rows over the whole range by the census's
   spread.
+  **Go given (5 December 2026), the player: "And looks catalog, yes, please. Go ahead."** Being built: A, B and C here;
+  D as a prompt for the Studio's chat.
 - **Done (5 December 2026, catalogue 14e159f3, the game's reading 42bcae7a; the Studio's request passed on by the player):
   every kind's look from its genes.** All 82 kinds checked against the player's copy (none left `guessed`); hex colours as
   the genes set them in the player's game (Rimsenal's Skin_BlueGray wins by load order); `FeaturesOf` reads 13 more genes
   (a kind's name counts only next to "head" or "body"). AG_RoxTouched is not in the player's game (Medieval Overhaul only).
   Asked of the player: humanLooking for Highmate, VRE_Lowmate, VRE_Wolfman (and the merren, the spirit, Bruxa), and
-  whether Vanilla Races Expanded's cat highmates option is on. The request as it came:
+  whether Vanilla Races Expanded's cat highmates option is on. The player's answers (5 December 2026): the six human-looking kinds
+  (Baseliner, Dirtmole, Highmate, Hussar, their own xenotype, conjoined humans) as listed; of the others: "The mentioned
+  characters should not be counted as human looking, so be true to what they could be" (VRE_Lowmate, VRE_Wolfman,
+  VRE_Bruxa, TM_SpiritTD and the merren stay no, as they were); the cat highmates: "I don't know, I don't think so. I
+  didn't turn it off or on" (the row keeps the base game's genes). The request as it came:
   The player passed on the Studio's message: looks that describe the whole body ("many or most of the fantasy races ...
   often just have like essentially human bodies, maybe different colored, and then very animal or whatever special
   looking heads. But instead, the whole body should be kind of revolved around this look of the actual race"), without
@@ -1887,6 +1910,10 @@ most sense." So, in this order, three builds at a time:
   help with the colony's work (C's point 12); new ThoughtDefs. Questions for the player: should Rimfolk's own visits,
   envoys and feast guests also leave sooner or stay longer by their mood; is the gift (once a stay, 5 to 15 silver or a
   bite of food) about right; should a want met or missed also give the guest a mood thought of the game's own.
+  The player's answers (5 December 2026, go given): "Yes, visitor moods and lengths of stay should have its impact on
+  all the visitors. A gift, of course, always welcome. Yeah, and visitor mood also sounds good." So: every visiting
+  group's stay follows its mood (Rimfolk's own visits, envoys, feast guests, waiting parties, Hospitality guests too),
+  the gift stays as built, and a want met or missed gives the guest a mood thought of the game's own. Being built.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living
