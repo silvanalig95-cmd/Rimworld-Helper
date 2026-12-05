@@ -241,6 +241,25 @@ namespace ColonyCouncil
             return h;
         }
 
+        /// <summary>
+        /// A hairstyle's word as the matcher reads it on a person (bald where the game draws none; else its def's words or its
+        /// front texture's shape), or null where neither tells: for the adjuster's choice of a hairstyle of the picture's
+        /// word (<see cref="PortraitAdjust"/>). The texture is measured on the game's thread only.
+        /// </summary>
+        public static PortraitHairStyle? HairWordOf(HairDef def)
+        {
+            if (def == null) return null;
+            if (def.noGraphic) return PortraitHairStyle.Bald;
+            if (!hairs.ContainsKey(def) && !UnityData.IsInMainThread) return PortraitLibraryMath.HairFromWords(PortraitLibraryMath.Tokens(Words(def, def.texPath, def.styleTags)));
+            return HairOf(def);
+        }
+
+        /// <summary>A beard's word as the matcher reads it on a person (none where the game draws none).</summary>
+        public static PortraitBeard BeardWordOf(BeardDef def) => BeardOf(def);
+
+        /// <summary>A body type's build as the matcher reads it on a person.</summary>
+        public static PortraitBuild BuildWordOf(BodyTypeDef def) => BuildOf(def);
+
         private static PortraitBeard BeardOf(BeardDef def)
         {
             if (def == null || def.noGraphic) return PortraitBeard.None;

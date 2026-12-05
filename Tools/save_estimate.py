@@ -1257,6 +1257,19 @@ MODEL = {
     # most 300, the earliest let go; the others get theirs by their id, so nothing else is kept.
     "UI/Faces/PortraitKeeper.cs:creaturePicks": ("cap", (const("UI/Faces/PortraitKeeper.cs", "MaxCreaturePicks", 300), 0.3), D,
                                                  "the pictures chosen by hand for animals and creatures: at most 300, the earliest let go"),
+    # New people adjusted towards their picture (UI/Faces/PortraitAdjust.cs, off by default): the balance count, made and now,
+    # one entry per look and value (the hair colour and skin genes of the player's mods, seven hairstyles and four builds by
+    # sex, five beards: about 120 at the most, each a dictionary entry); each change kept for putting back (a record of
+    # twelve values), at most PortraitAdjustMath.MostKept, a stranger's oldest let go first, and those of people no longer in
+    # the game let go on load (a raid of new people every few days, two or three looks changed each); the people met (an id
+    # each, at most MaxMet, those no longer in the game let go on load); the starting colonists' ids.
+    "UI/Faces/PortraitAdjust.cs:made": ("fixed", 120, D, "the balance count, what the game made: one entry per look and value, about 120 at the most"),
+    "UI/Faces/PortraitAdjust.cs:now": ("fixed", 120, D, "the balance count, what people have now: one entry per look and value, about 120 at the most"),
+    "UI/Faces/PortraitAdjust.cs:changes": ("cap", (const("UI/Faces/PortraitAdjustMath.cs", "MostKept", 1000), 6), R,
+                                           "each look changed, kept for putting back: at most PortraitAdjustMath.MostKept, a stranger's oldest first, the gone let go on load"),
+    "UI/Faces/PortraitAdjust.cs:met": ("cap", (const("UI/Faces/PortraitAdjust.cs", "MaxMet", 4000), 8), V,
+                                       "the people met, never adjusted again: an id each, at most MaxMet, the gone let go on load"),
+    "UI/Faces/PortraitAdjust.cs:starting": ("fixed", 10, V, "the starting colonists' ids, never adjusted"),
     # What the portrait library lacks, kept in the save (UI/Faces/PortraitNeeds.cs, PortraitNeedsKept): one CSV line per
     # need (a person's kind, a look, a room, the land; about 150 characters with its count and dates), at most 200, the
     # least recently seen let go. New needs come fast in the first days (every kind, look and room met), then a few a day.

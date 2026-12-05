@@ -932,6 +932,13 @@ namespace ColonyCouncil
         public PortraitPickMode portraitPick = PortraitPickMode.Closest;
         /// <summary>Strangers may share a painted picture: never, when not seen together (the player's choice), or always (for a small library).</summary>
         public PortraitShareMode portraitShare = PortraitShareMode.NotTogether;
+        /// <summary>
+        /// A new person's looks brought towards the picture the library picks for them at their first arrival, only as the
+        /// game could have made them and only for the kinds that look human (UI/Faces/PortraitAdjust.cs): off by default.
+        /// </summary>
+        public bool portraitAdjust = false;
+        /// <summary>The looks the adjuster leaves alone (PortraitAdjustMath.FieldWords), their words with commas between: none by default.</summary>
+        public string portraitAdjustFieldsOff = "";
         /// <summary>The backdrop behind the large portrait's painted picture: as painted (the player's choice), lightly softened, softened, or none (UI/Faces/FaceEngineStage.cs).</summary>
         public PortraitBackdropMode portraitBackdrop = PortraitBackdropMode.AsPainted;
         /// <summary>The backdrop behind the large portrait's game drawing too, where the library has no painted picture for them (on; the player's wish of 22 November 2026).</summary>
@@ -1480,6 +1487,9 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref portraitBackdropGame, "portraitBackdropGame", true);
             Scribe_Values.Look(ref portraitCreatures, "portraitCreatures", true);
             Scribe_Values.Look(ref portraitShare, "portraitShare", PortraitShareMode.NotTogether);
+            Scribe_Values.Look(ref portraitAdjust, "portraitAdjust", false);
+            Scribe_Values.Look(ref portraitAdjustFieldsOff, "portraitAdjustFieldsOff", "");
+            if (Scribe.mode == LoadSaveMode.LoadingVars) portraitAdjustFieldsOff ??= "";
             Scribe_Values.Look(ref portraitOutline, "portraitOutline", PortraitOutlineMode.Off);
             Scribe_Values.Look(ref portraitLightTint, "portraitLightTint", false);
             Scribe_Values.Look(ref portraitDepth, "portraitDepth", PortraitDepthMode.Subtle);
