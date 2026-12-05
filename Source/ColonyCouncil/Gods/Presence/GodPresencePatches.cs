@@ -58,6 +58,48 @@ namespace ColonyCouncil
         }
     }
 
+    /// <summary>
+    /// A shown god goes by the name the colony knows it by wherever the game names the pawn (the inspect pane, messages,
+    /// tips, the log), not by its kind (the player, 5 December 2026, of a god walking as a lion with its name drawn over
+    /// it: "her name is still Lion. I guess it should be Tamu as well, not just a text over the character on the map"). In
+    /// disguise it keeps the name it gives at the door. Nothing is saved or changed on the pawn: once the god leaves the
+    /// body, the body has its own name again.
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.LabelNoCount), MethodType.Getter)]
+    public static class Patch_GodLabel
+    {
+        public static void Postfix(Pawn __instance, ref string __result)
+        {
+            if (!GodAvatar.Any || !RimfolkPatches.On) return;
+            var n = GodAvatar.ShownName(__instance);
+            if (n != null) __result = n;
+        }
+    }
+
+    /// <summary>The short name in sentences ("Tamu walks to the river"), as <see cref="Patch_GodLabel"/>.</summary>
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.LabelShort), MethodType.Getter)]
+    public static class Patch_GodLabelShort
+    {
+        public static void Postfix(Pawn __instance, ref string __result)
+        {
+            if (!GodAvatar.Any || !RimfolkPatches.On) return;
+            var n = GodAvatar.ShownName(__instance);
+            if (n != null) __result = n;
+        }
+    }
+
+    /// <summary>The coloured name (the health tab, the log), as <see cref="Patch_GodLabel"/>.</summary>
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.LabelNoCountColored), MethodType.Getter)]
+    public static class Patch_GodLabelColored
+    {
+        public static void Postfix(Pawn __instance, ref TaggedString __result)
+        {
+            if (!GodAvatar.Any || !RimfolkPatches.On) return;
+            var n = GodAvatar.ShownName(__instance);
+            if (n != null) __result = n;
+        }
+    }
+
     /// <summary>A god leaves no footprints in the snow and no splashes (shown or in disguise: one of its tells).</summary>
     [HarmonyPatch(typeof(PawnFootprintMaker), nameof(PawnFootprintMaker.ProcessPostTickVisuals))]
     public static class Patch_GodNoFootprints

@@ -99,6 +99,22 @@ namespace ColonyCouncil
         /// <summary>A god shown as one (not in disguise).</summary>
         public static bool Shown(Pawn p) => Of(p) is HediffComp_GodAvatar c && !c.disguised;
 
+        /// <summary>The name a shown god goes by in the game's labels (as the colony knows it, capitalised as written), or null for anyone else and a god in disguise.</summary>
+        public static string ShownName(Pawn p)
+        {
+            var c = Of(p);
+            if (c == null || c.disguised || c.look == null) return null;
+            try
+            {
+                string n = c.Name;
+                return n.NullOrEmpty() ? null : n.CapitalizeFirst();
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         // ---------------- Making and unmaking ----------------
 
         /// <summary>

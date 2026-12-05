@@ -1438,7 +1438,7 @@ most sense." So, in this order, three builds at a time:
   open ground with nothing lying on it and not in a growing zone, that the one carrying the wood can reach. The same for
   all signal fires (they share the cell), and the texts' "by the gate" stays true or reads "by the mailbag" where there
   is one. A test of the order (mailbag, gate, trade spot). Nothing to add from other mods. Waiting for the player's go.
-- **Fixed (5 December 2026; the player's report): a walking god still named by its kind.** The player: "I currently have
+- **Fixed (5 December 2026, 0.427.1; the player's report): a walking god still named by its kind.** The player: "I currently have
   Tanyo on the map since a while, and she looks really cool. One thing to note, her name is still Lion. I guess it
   should be Tamu as well, not just a text over the character on the map." The god's name was drawn over it and put in
   its hediff's brackets, but the game's own labels (the inspect pane, messages, the log) kept the kind's. Now a shown

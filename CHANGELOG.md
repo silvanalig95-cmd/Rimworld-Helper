@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A walking god goes by its name
+
+*5 December 2026, version 0.427.1*
+
+- A god walking on the map in a body, such as a lion, is now called by the name the colony knows it by everywhere the game names it: the inspect pane, messages, tips and the log, not only the name drawn over it.
+- Nothing is changed on the body itself: a god in disguise keeps the name it gives at the door, and once the god leaves, the body has its own name again.
+
 ## Each one a person
 
 *5 December 2026, version 0.427.0*
