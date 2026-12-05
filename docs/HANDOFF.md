@@ -1831,9 +1831,9 @@ most sense." So, in this order, three builds at a time:
   looks); C, one vocabulary for prompts, the Studio's check, the records, the matcher and the adjuster (records may then
   name the exact haircut, the eyes, the head and a tattoo); D, the Studio plans rows over the whole range by the census's
   spread.
-  **Go given (5 December 2026), the player: "And looks catalog, yes, please. Go ahead."** Being built: A, B and C here;
+  **Go given (5 December 2026), the player: "And looks catalog, yes, please. Go ahead."** Built, below: A, B and C here;
   D as a prompt for the Studio's chat.
-  **Built (5 December 2026).** A: eleven tables in `docs/portrait-art/catalogue` from the player's own copy of their
+  **Built (5 December 2026, 0.431.0, commit d04a1c8d).** A: eleven tables in `docs/portrait-art/catalogue` from the player's own copy of their
   mods' defs (the enabled mods only, inheritance and load order resolved as `Tools/mod_pool.py` does): `hairs.csv` 294,
   `beards.csv` 52, `tattoos.csv` 37, `heads.csv` 185 (the game's head types; Facial Animation's 8 are its own kind),
   `bodies.csv` 7, `hairColours.csv` 57, `skinColours.csv` 102, `eyeColours.csv` 21, `lookGenes.csv` 495, `faceParts.csv`
