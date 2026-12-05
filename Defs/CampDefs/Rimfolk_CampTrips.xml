@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- One of a camp off on their own now and then (Source/ColonyCouncil/Camps/CampTrips.cs): a look round a place on the
+       land (a cave, something old, a geyser, an old tree, the water's edge), and tries at taming a wild animal worth having.
+       The look's report names the place (JobDriver_CampTask.GetReport). -->
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampExplore</defName>
+    <reportString>looking round.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>2000</ticks></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampTame</defName>
+    <reportString>trying to tame TargetA.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>300</ticks><holdTarget>true</holdTarget><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+</Defs>

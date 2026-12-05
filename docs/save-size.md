@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 884; modelled: 884; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,159 KB** after two, **4,667 KB** after five.
+Saved collections found: 885; modelled: 885; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,160 KB** after two, **4,667 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -555,6 +555,7 @@ Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,159 KB** aft
 | `Building/Automations.cs:doneTicks` | with the above | fixed | 20 | 20 | 20 | 0.2 |
 | `Camps/Camp.cs:prey` | while the camp stays | while | 6 | 6 | 6 | 0.2 |
 | `Camps/CampLook.cs:props` | goods the camp put out (a few stacks), pruned of the gone, while it stays | while | 6 | 6 | 6 | 0.2 |
+| `Camps/CampMind.cs:explored` | the places on the land the camp's people went to look at, the newest kept (CampMindMath.ExploredMost), while the camp stays | while | 8 | 8 | 8 | 0.2 |
 | `Camps/CampRaid.cs:helpers` | per band: the colonists who fought beside the camp, while the band is on the map | while | 6 | 6 | 6 | 0.2 |
 | `Epithets/Epithets.cs:founders` | those here in the colony's first two days (by ThingID) | fixed | 6 | 6 | 6 | 0.2 |
 | `Gods/Touch/GodTouch.cs:admired` | the works named for a god and admired since, GodImpactMath.AdmiredKept at most | cap | 1 | 2 | 6 | 0.2 |

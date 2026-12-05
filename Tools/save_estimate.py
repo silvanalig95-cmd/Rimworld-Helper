@@ -388,6 +388,8 @@ MODEL = {
     "Camps/Camp.cs:kills": ("while", 20, P, "while the camp stays (a stay is days, not years)"),
     "Camps/Camp.cs:trees": ("while", 10, P, "while the camp stays"),
     "Camps/CampKindsLand3.cs:caught": ("while", 2, P, "the beasts beast-catchers roped this stay, two at most (CampLandMath.MaxCaught), while the camp stays"),
+    "Camps/CampMind.cs:explored": ("while", const("Camps/CampMindMath.cs", "ExploredMost", 8), 30,
+                                   "the places on the land the camp's people went to look at, the newest kept (CampMindMath.ExploredMost), while the camp stays"),
     "Camps/CampStory.cs:beats": ("while", 3, V, "the beats of the stay played (ask, trouble, parting), while the camp stays"),
     # A god walking on the map (Gods/Presence/GodAvatar.cs): the robe and crown it was given, and what they covered, put away
     # in its pack; two pieces each at most, while it is a god (a few gods at most in a long game).

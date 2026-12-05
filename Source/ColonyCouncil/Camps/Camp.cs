@@ -493,6 +493,8 @@ namespace ColonyCouncil
             ExposeCrowd();
             // Their stand against a beast at their fire (CampHarm.cs).
             ExposeHarm();
+            // What the camp keeps in mind: the grove told of, the animals tamed, the places seen (CampMind.cs).
+            ExposeMind();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 asksMade ??= new List<string>();

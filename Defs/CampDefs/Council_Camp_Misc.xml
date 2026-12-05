@@ -55,8 +55,9 @@
   <JobDef ParentName="Council_CampJobBase">
     <defName>Council_CampTend</defName>
     <reportString>tending TargetA.</reportString>
+    <!-- One of their own up and about stands still for it, and walking off ends it (Camps/CampMind.cs); a colonist tended lies downed. -->
     <modExtensions>
-      <li Class="ColonyCouncil.CampJobExtension"><ticks>450</ticks></li>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>450</ticks><holdTarget>true</holdTarget><stayNear>4</stayNear></li>
     </modExtensions>
   </JobDef>
 

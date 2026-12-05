@@ -68,7 +68,9 @@ namespace ColonyCouncil
             // The lord's own report goes first, as the game writes it for its own people ("Attending party: standing.").
             string lordWords = lord?.LordJob?.GetReport(p);
             string group = !lordWords.NullOrEmpty() ? lordWords : NpcDoingMath.IsPlain(job?.def?.defName) ? GroupWords(p, lord) : null;
-            return (NpcDoingMath.Compose(group, jobWords), jobWords);
+            // Why they're at it, when the camp's need sent them (CampMind.cs): "the camp has food for a day".
+            string why = CampTracker.CampOf(p)?.WhyFor(p);
+            return (NpcDoingMath.WithWhy(NpcDoingMath.Compose(group, jobWords), why), jobWords);
         }
 
         /// <summary>

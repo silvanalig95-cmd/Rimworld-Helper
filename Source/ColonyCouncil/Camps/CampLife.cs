@@ -178,6 +178,8 @@ namespace ColonyCouncil
             GrowHour();
             // The working day: their materials laid in, a garden on a long stay, what work is open beyond the land's (CampWorkday.cs).
             WorkdayHour();
+            // The camp takes stock: its food, its hurt, the grove it thins; a trip now and then (CampMind.cs, CampTrips.cs).
+            MindHour();
             WatchTrade();
             // Packing up in their last hours (CampPack.cs): no new events, and once it's done they set off. A real threat
             // still sends them at once (Ends), but not a band come against a camp far off (CampRaid.cs), nor a beast (CampHarm.cs).
@@ -272,6 +274,8 @@ namespace ColonyCouncil
                 minesToday = Mathf.Min(minesToday, 2);
                 gathersToday = Mathf.Min(gathersToday, 2);
             }
+            // Less felling as the grove by their camp thins (CampMind.cs).
+            ThinFelling();
             eventHour = Rand.RangeInclusive(9, 18);
             if (holding) HoldingDay();
             else if (arrivedTick >= 0 && Now - arrivedTick > GenDate.TicksPerDay / 2)
