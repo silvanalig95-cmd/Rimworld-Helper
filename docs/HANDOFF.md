@@ -1524,8 +1524,45 @@ most sense." So, in this order, three builds at a time:
   Quiet Wonders' leaf, petal, firefly, moth and snow pictures as one more version where plainly blended. The old rain
   and snow tiles are gone; fog and dust haze and the hearth's flicker stay in `FaceEngineAlive.cs`. Not tried in the game:
   how strong each looks over real backdrops (the alphas follow the proposals page), and the cost with several at once.
-  Round B next (#120): 8 with embers, sparks, smoke; 9; 11; 12; 13; 14 with sick, too hot, bleeding, asleep; 15; and the
-  light following the person smoothly as they move. Then a page with every version to look at.
+  **Built, 15 (0.422.0, 5 December 2026): which painted versions are used.** Two settings under Portraits, rows of
+  word chips (`SettingKind.Words`, `UI/SettingsWordsMath.cs`): "Painted expressions used" (`portraitPaintedFacesOff`,
+  the words switched off, default smile) and "Painted conditions used" (`portraitPaintedConditionsOn`, the words
+  switched on, default none). One switched off is never chosen, made into a texture or blinked, goes at once if showing
+  (`PortraitLifeMath.LetGo`, `ConditionStep`), is not asked for in variants-wanted.csv, and shows "not used" in About
+  this picture. The old calls without the words in use work as before (the Studio's copies). Preview:
+  `docs/painted-versions-preview.png`. Tests in PortraitLifeTests, PortraitConditionTests, SettingsTests.
+  **Built, round B (0.423.0, 5 December 2026): near the person and on them** (8 with embers, sparks and smoke; 9; 11;
+  12; 13; 14 with sick, too hot, bleeding and asleep). `UI/Faces/FaceEngineFxNear.cs` (its own file, its own per-person
+  state `fxNears`): a lit fire within seven steps in the same room or the open with them (`Fire`, or a building with
+  `CompFireOverlay`, fuelled and switched on) by its size and nearness and its side; a hearth painted in a room's
+  backdrop gives a low light where none is near (the old hearth glow in `FaceEngineAlive.cs` is gone); a room by day
+  (sun over 0.35) has shafts of light (`PortraitFxMath.Shafts`, six versions by side, number, width and angle) and dust.
+  On a painted picture the person's shape is read on the worker with the picture (`UI/Faces/PortraitPersonMath.cs`, pure:
+  the body, the edges facing up, left and right, a cap above the upward edges with an uneven lie, the lowest edges'
+  drip points, the highest points, points on the head) and drawn masked inside the lean (`FxOnPerson`): the light where
+  they stand eased over them (`GroundGlowAt`), wet from the game's "Soaking wet" (`WetFrom`) with a sheen and drips,
+  snow settling out in falling snow and melting in the warm (`SnowOn`, by the cell's temperature), the low sun's, the
+  moon's and a fire's light on the edge facing it, and freezing, sick, too hot, bleeding (their blood's colour) and
+  asleep, which then are not drawn again over the portrait's edges (`PortraitEffects.DrawnOnPerson`). A live step in the
+  light restages the picture and the backdrop crossfades over 1.5 s (`BackFade`). Versions differ in motion: the fire's
+  flicker (steady, lively, guttering, two fires, banked low), the drips (`Drip`: how long a drop hangs, how often),
+  embers', sparks', smoke's and motes' paths. Tests: PortraitFxNearTests (54). Not tried in the game: how strong each
+  looks over real pictures, the masks on hats, hair and odd shapes, and the cost. 10 (breath) is left out: the pictures
+  record the head's top, neck and middle, not the mouth; a mouth point recorded per picture by the Studio would allow it.
+  Still open: round A's motion pass (a helper is on it), then a page with every version to look at.
+- **Under way (5 December 2026, the Studio's request passed on by the player): every kind's look from its genes.**
+  The player passed on the Studio's message: looks that describe the whole body ("many or most of the fantasy races ...
+  often just have like essentially human bodies, maybe different colored, and then very animal or whatever special
+  looking heads. But instead, the whole body should be kind of revolved around this look of the actual race"), without
+  the words "human face" or "human body" (the image model draws what a prompt names, even to deny it), and for every
+  kind marked farFromHuman what the body below the head is like; every kind checked against its genes ("I really want
+  to have everything covered", "a proper description of how the character should look like, and not just the base
+  word for the xenotype"), with the Studio's list of points per kind; AG_RoxTouched added if the player's copy has it;
+  and `PortraitLibraryMath.FeaturesOf` reading the bat, canine, feline and demon ears, the bat and canine noses, the fox
+  face and drakonori snout, the drakonori and nereid scales, and no longer AG_ForsakenHornsReptilian as scales. Checked
+  against the player's own copy of their mods' defs (the upload of 28 November). Which kinds look human stays the
+  player's call: ask about Highmate, VRE_Lowmate and VRE_Wolfman once their looks are right, and whether Vanilla Races
+  Expanded's "cat highmates" setting is on. When done: give the player the commit and a line for the Studio's chat.
 - **To do when the player asks (5 December 2026, brainstorm first, wanted next): a deep mind for every NPC group on the
   map.** The player: "And I'd really like to just create a super deep NPC AI, be it visitors, be it cams, be it traders,
   and all possible options that they really feel like similar to my pawns, in that they have, so to say, meaning on the
@@ -1661,6 +1698,24 @@ most sense." So, in this order, three builds at a time:
   when they need something. Order taken: 1, the camps' mind (A, with the trips); 2, character for every group (B); 3,
   traders' and visitors' nights and days, shopping and the colony's things (D, 11); 4, give and take (C); 5, groups
   meeting each other (E); the page (20) last.
+  **Built (5 December 2026, 0.421.0, NPC mind 1, the player's go): the camps' mind (A, with the trips).**
+  Each hour a camp takes stock (`Camps/CampMind.cs`, pure numbers in `CampMindMath.cs`): its food in days for its
+  mouths against what it wants in hand (the rest of the stay and a day for the road, one to three days), one of its own
+  hurt, goods lying loose, the grove it has thinned. Short of food, the best placed by hunting, fishing or gathering
+  skill go for it before their own choice, as many as the shortage calls for; the day's hunts, catches and gatherings
+  are raised within the land's share and the colony's terms, hunting only for peoples who hunt; their cook stays for
+  supper. Their healer tends their own (`Council_CampTend` holds the patient, never wakes a sleeper, uses their own
+  medicine). Felling slows once a morning as the grove thins (`ThinFelling`), said once. The Doing line says why
+  (`NpcDoingMath.WithWhy`, also in RimHUD's line; the why kept with its job), and `[food]`, `[tend]`, `[grove]` lines
+  are said now and then. Trips (`CampTrips.cs`): about one in two days, in the morning, by a grown hand who is free,
+  rested, unhurt and in weather they can stand, to look at a cave, ruins, a geyser, a strange tree (the game's, the
+  polux, archean and harbinger trees, Alpha Animals' elder ocular tree) or the water's edge, clear of the colony and not
+  seen before (`explored`, saved); or one good with animals tames a rare or valuable wild animal by the game's odds (6
+  tries a go, 2 goes, 1 tame a stay), and it joins the camp's herd; a failed try may turn it on the tamer, at the game's
+  chance and a fifth at most. A cave ends in a fall now and then (4%), on an arm or a leg, with Quiet Wonders' falling
+  stones. Not seen in the game. Tests: CampMindTests (105). Left for NPC mind 2 and after: A's point 3 (nothing removes
+  the game's wander yet; camp nights and other groups still wander), wood running short and goods with no room as needs
+  (C, 9 and 10), the same mind for visitors, traders and the other groups (B and D), and the camp's page (20) last.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

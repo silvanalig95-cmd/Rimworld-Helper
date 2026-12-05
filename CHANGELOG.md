@@ -5,6 +5,37 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A fire's light, a room's daylight, and the weather on the person
+
+*5 December 2026, version 0.423.0*
+
+- Near a lit fire (a campfire, a hearth, a brazier, a torch or a fire burning loose), in the same room or out in the open with them, the large portrait shows its warm light flickering over the person from the fire's side, with embers rising. A big fire also sends up sparks and a thread of smoke, and rain puts the sparks down. Where a room's backdrop shows a hearth and no fire is near, it gives a low light.
+- In a room by day, daylight falls in from one side in shafts, with dust drifting in it. It is greyer on a rainy day and gone at night.
+- On a painted picture the person's own shape takes the weather. After rain they look soaked, shine at their edges and drip from their chin and sleeves, drying as the game's "Soaking wet" wears off. Snow settles on their head and shoulders while they stand out in it, stays in the cold and melts in the warm, dripping as it goes.
+- The low sun, the moon and a fire's light catch the person's edges on the side they come from. As they walk into the dark, the dark comes over them, and when they move to another light the backdrop changes over smoothly instead of all at once.
+- Freezing, illness, heat, bleeding and sleep now show on a painted person themselves instead of at the portrait's edges: frost and glints of ice, a sickly pallor, a flush with beads of sweat and heat rising, their blood at their edges with each heartbeat, and a lowered light while they sleep.
+- Each of these has at least five versions that differ in how they move, not only in colour: a fire that burns steadily, flickers fast, gutters or burns low and slow, daylight as one wide shaft, several narrow ones or a soft wash, drops that hang a long time or run off in a quick trickle. All of them come and go smoothly as things change on the map.
+- The old flickering glow over the lower part of a room's backdrop is replaced by the fire's own light.
+
+## Choose which painted versions the portraits use
+
+*5 December 2026, version 0.422.0*
+
+- Two new settings under Portraits choose which painted versions of a person's picture are used: "Painted expressions used" (blink, smile, frown and pain) and "Painted conditions used" (asleep, tired, hurt, wounded, ill, freezing, overheated, starving, drunk, breaking and unconscious). Each is a row of chips you switch on and off, with a tooltip on each.
+- By default blink, frown and pain are on and smile is off, and no painted condition is used, so what the person goes through shows as the drawn effects.
+- A version switched off is never shown, and one showing goes at once. The variants list (variants-wanted.csv) no longer asks for it, and "About this picture" marks it "not used".
+
+## Camps think about what they need
+
+*5 December 2026, version 0.421.0*
+
+- Camps take stock every hour: how many days their food will last everyone, whether one of them is hurt, and whether their goods are lying loose. When food runs short, the best hunters, fishers or gatherers among them go out for more before anything else and keep at it until the camp has enough. Their cook stays behind for supper.
+- A camp's healer now tends their own people, with the camp's own medicine if it has any. Someone who is up stands still for it, and someone asleep is not woken.
+- When you select someone from a camp, the line saying what they are doing also says why, when a need sent them, for example "hunting a deer (the camp has food for a day)" or "(their goods are lying loose)". Now and then they say it out loud too.
+- Camps fell fewer trees as the woods around their camp thin out, and one of them says so once.
+- About once every two days, one of a camp goes off alone in the morning to look at a place on the map: a cave, ancient ruins, a steam geyser, a strange tree or the water's edge. They only go in weather they can stand and are back before dark. Looking round a cave, they may sometimes fall and hurt an arm or a leg.
+- Someone good with animals may instead go after a rare or valuable wild animal and try to tame it, with the game's own chances. Once tamed it belongs to the camp and leaves with them. A failed try may make the animal turn on them, as often as the game itself would. Animals you have marked, animals near your colony and predators that hunt people are left alone.
+
 ## The large portrait shows the weather, the air and the sky
 
 *5 December 2026, version 0.420.0*
