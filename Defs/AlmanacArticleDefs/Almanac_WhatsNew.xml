@@ -31,6 +31,16 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.432.0</version>
+        <date>5 December 2026</date>
+        <title>The merren's tail</title>
+        <points>
+          <li>A merren now counts as having a tail when the game picks their picture, since their fish tail takes the place of their legs.</li>
+          <li>The portrait catalogue now describes the merren's scaly ear fins and the Goodra's feelers as the mods draw them, so new pictures show them as they are.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.431.0</version>
         <date>5 December 2026</date>
         <title>The looks census</title>

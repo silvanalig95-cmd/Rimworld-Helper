@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The merren's tail
+
+*5 December 2026, version 0.432.0*
+
+- A merren now counts as having a tail when the game picks their picture, since their fish tail takes the place of their legs.
+- The portrait catalogue now describes the merren's scaly ear fins and the Goodra's feelers as the mods draw them, so new pictures show them as they are.
+
 ## The looks census
 
 *5 December 2026, version 0.431.0*
