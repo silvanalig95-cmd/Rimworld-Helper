@@ -1491,6 +1491,15 @@ most sense." So, in this order, three builds at a time:
   pictures record the head (its top, the neck, its middle, measured from the cut-out) and which way it faces, not the
   mouth, and hats, big hair, beards, snouts and turned heads would put a guessed mouth in the wrong place. The NPC mind
   1 work is parked in a stash (it builds; tests, the save model and its release are left).
+  And (the same day): "the effects should also transition once the effect also in-game, transitions ... if the
+  conditions on the map change ... and sort of another effect becomes active or one expires, that it doesn't just ...
+  blink away or immediately change to something else, but maybe it could be a smooth transition ... each of these
+  effects could have ... a appearing and disappearing animation ... developing or disappearing in a natural or
+  interesting and realistic way ... let's say a pawn moves from light to dark, that it's a smooth transition from light
+  to dark ... if the rain becomes hail, or if it becomes morning from night, that these are also kind of then smoother
+  transitions between all the different options." So each effect comes and goes in its own way (rain thickening from a
+  few drops, leaves drifting in and out of the frame, frost creeping in from the edge, snow settling and melting), and
+  one state crosses into the next (rain into hail, night into morning, the light stepping down).
 - **To do when the player asks (5 December 2026, brainstorm first, wanted next): a deep mind for every NPC group on the
   map.** The player: "And I'd really like to just create a super deep NPC AI, be it visitors, be it cams, be it traders,
   and all possible options that they really feel like similar to my pawns, in that they have, so to say, meaning on the
