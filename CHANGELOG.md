@@ -5,6 +5,14 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Helixans feed at corpses by themselves
+
+*5 December 2026, version 0.419.0*
+
+- With Alpha Genes, one of your people with the corpse feeding gene, such as a helixan, now walks to a corpse by themselves when hungry and stays beside it until fed, a dull gas rising from it. Before, the gene only fed them where they happened to stand.
+- They pick only corpses the colony doesn't need: a raider's, a stranger's or a wild animal's, or anything already rotting, outside the home area first, since the smell sours the mood of everyone near. Never a colonist's or a guest's, never someone's kin, partner or bonded animal, never a fresh carcass still good for the butcher, and never a body you have marked to strip.
+- They also stay away from a corpse that has one of those within six cells, since the gas rots everything around it. With no corpse in reach inside their allowed area, they eat as usual. The setting "Helixans feed at corpses (Alpha Genes)" turns it off.
+
 ## The gods' backdrops only at their places
 
 *5 December 2026, version 0.418.2*

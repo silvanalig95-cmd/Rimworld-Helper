@@ -1242,7 +1242,7 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
-- **To do when the player asks (5 December 2026): helixans go to corpses to feed by themselves.** The player, with a
+- **Done (5 December 2026, 0.419.0, the player's go "Build it now"; their pick: ones the colony doesn't need): helixans go to corpses to feed by themselves.** The player, with a
   screenshot of Levine (a helixan child; genes corpse feeding, lung rot strength): "does the game already kind of use or,
   so to say, guide the pawn towards these things? ... I just wonder if the game makes the pawn by themselves go to
   corpses and stand around them to feed, or is this something I need to do manually? And if it's not already
@@ -1260,6 +1260,19 @@ most sense." So, in this order, three builds at a time:
   the feeding; Rimfolk only takes them there and waits), the job's line saying so; ordinary food when there is none.
   Which corpses: asked of the player (never a colonist's, a guest's or a bonded animal's; a fresh carcass waiting for the
   butcher rots under them too).
+  Built (`Integrations/HelixanFeed.cs`, rules `HelixanFeedMath.cs`, job `Defs/Misc/Rimfolk_HelixanFeed.xml`): a postfix on
+  `JobGiver_GetFood.TryGiveJob` (as `Patch_PetHuntsHungry`, whose `Wants` it shares) gives one of the colony's own
+  humanlikes with the `AG_Helixien` hediff, hungry, up, not drafted, breaking or a prisoner, the job
+  `Rimfolk_HelixanFeed` to the nearest corpse within 70 cells in their allowed area, outside the home area first:
+  flesh, not the colony's own person, not a guest or quest lodger, no direct relation to anyone of the colony alive
+  (kin, partner, bond), not fresh when an animal's (or a person's where the colony's ways eat people:
+  `Cannibalism_Acceptable` and up), not marked to strip (its gear rots with it), and no such corpse within six cells. The driver walks up, faces it and waits, the
+  corpse's gas shown every 250 ticks (Quiet Wonders' `QW_Vapor` in a dull green, else the game's smoke), until fed
+  (97%), the corpse is gone, or two hours; with their food no higher after 1600 ticks the corpse isn't feeding them and
+  they eat as usual for a day (never standing there starving). The setting `helixanFeed` (Alpha Genes section, needs the
+  deeper hooks); the Almanac's Alpha Genes page, "Helixans and corpses". Not seen in the game: whether Alpha Genes'
+  comp feeds from the spot beside the corpse as its description says (the not-fed check covers a no), Levine's walk and
+  stay, the gas. Tests: HelixanFeedTests.
 - **To do when the player asks (5 December 2026): an alert when a decree can be declared.** The player: "for to-do:
   could i have an entry in the alert list when I can activate one or more decrees? so i don't forget it". What is there
   (`Decrees/Decrees.cs`): at most `MaxActive` (2) decrees in force; each rests after it ends (`ReadyAt`, shorter when

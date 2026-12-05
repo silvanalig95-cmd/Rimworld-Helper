@@ -642,6 +642,8 @@ namespace ColonyCouncil
         public bool marketStallShips = true;
         /// <summary>With Alpha Genes: a carrier of the repulsive gene or angelic beauty whose face and body are covered stirs nothing in others (Integrations/CoveredLooks.cs).</summary>
         public bool coveredLooks = true;
+        /// <summary>With Alpha Genes: one of the colony's who carries corpse feeding goes to a corpse the colony doesn't need to feed when hungry (Integrations/HelixanFeed.cs).</summary>
+        public bool helixanFeed = true;
         /// <summary>With RimWorld of Magic: a golem keeps its own needs and gets back an energy need it lost (Integrations/MagicGolems.cs).</summary>
         public bool magicGolemRepair = true;
         /// <summary>With RimWorld of Magic: the mod's own rules about needs hold (nobody has its unfinished travel need; the undead have no mana or stamina), even when another mod answers the needs check first (Integrations/MagicNeeds.cs).</summary>
@@ -1305,6 +1307,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref marketStallWindow, "marketStallWindow", true);
             Scribe_Values.Look(ref marketStallShips, "marketStallShips", true);
             Scribe_Values.Look(ref coveredLooks, "coveredLooks", true);
+            Scribe_Values.Look(ref helixanFeed, "helixanFeed", true);
             Scribe_Values.Look(ref magicGolemRepair, "magicGolemRepair", true);
             Scribe_Values.Look(ref magicNeedRules, "magicNeedRules", true);
             Scribe_Values.Look(ref territoryNewsQuiet, "territoryNewsQuiet", true);

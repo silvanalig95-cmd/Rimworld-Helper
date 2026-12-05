@@ -33,8 +33,8 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>It wants to eat now, as the game's food search itself asks: past its kind's wish to eat, and within what this node looks after.</summary>
-        private static bool Wants(JobGiver_GetFood giver, Pawn pawn)
+        /// <summary>It wants to eat now, as the game's food search itself asks: past its kind's wish to eat, and within what this node looks after (helixans feeding at corpses ask the same: Integrations/HelixanFeed.cs).</summary>
+        internal static bool Wants(JobGiver_GetFood giver, Pawn pawn)
         {
             var food = pawn.needs?.food;
             if (food == null || food.CurLevelPercentage >= pawn.RaceProps.FoodLevelPercentageWantEat) return false;

@@ -884,6 +884,8 @@ namespace ColonyCouncil
             Mod(Toggle("smokeBeforeWork", "CC_Settings_SmokeBeforeWork", "CC_SetNote_SmokeBeforeWork", "deepHooks"), AlphaSkillsId);
             Section("CC_SetSec_Mod_AlphaGenes");
             Mod(Toggle("coveredLooks", "CC_Settings_CoveredLooks", "CC_SetNote_CoveredLooks", "deepHooks"), AlphaGenesId);
+            // Helixans going to corpses to feed (Integrations/HelixanFeed.cs): the player's request of 5 December 2026.
+            Mod(Toggle("helixanFeed", "CC_Settings_HelixanFeed", "CC_SetNote_HelixanFeed", "deepHooks"), AlphaGenesId);
             Section("CC_SetSec_Mod_Magic");
             Mod(Toggle("magicGolemRepair", "CC_Settings_MagicGolemRepair", "CC_SetNote_MagicGolemRepair", "deepHooks"), MagicId);
             Mod(Toggle("magicNeedRules", "CC_Settings_MagicNeedRules", "CC_SetNote_MagicNeedRules", "deepHooks"), MagicId);

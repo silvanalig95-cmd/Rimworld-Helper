@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A helixan beside a corpse while Alpha Genes' corpse feeding gene feeds them from it (Source/ColonyCouncil/Integrations/HelixanFeed.cs). -->
+  <JobDef>
+    <defName>Rimfolk_HelixanFeed</defName>
+    <driverClass>ColonyCouncil.JobDriver_HelixanFeed</driverClass>
+    <reportString>feeding beside TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+</Defs>
