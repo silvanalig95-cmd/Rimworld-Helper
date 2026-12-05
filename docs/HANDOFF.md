@@ -1455,7 +1455,11 @@ most sense." So, in this order, three builds at a time:
   rules. **To do when the player asks (propose first):** what a god walking on the map does to the colony, its people,
   animals, land and weather, and the same pass over each kind of event (what it changes, who reacts, what can be done
   with it, what follows). The proposal goes to the player as a list.
-  **Proposed (5 December 2026), waiting for the player's pick.** A, a walking god (by its domain: Harvest, Storm, Hunt,
+  **Held (5 December 2026), the player: "this new content direction sounds really good, especially these 4 questions you
+  ask yourself every time. But don't do anything in this direction now. This is not anything of priority, more when we
+  have still tokens or so. And I want to just build up content later on. So don't start that, but yeah, save this new
+  direction, please."** Saved in CLAUDE.md (the rule with the four questions); nothing is built until the player says
+  so. The proposal as it stands, for then: A, a walking god (by its domain: Harvest, Storm, Hunt,
   Healing, War, Craft, Way, Dead, Night, Hearth, Wild, Waters, Machine, Void): 1 it goes to its own places (fields,
   sick beds, walls, workshops, the road, graves, dark rooms by night, the kitchen fire, trees, water, machines, empty
   ground) and the Doing line says what it does there; 2 its domain's work where it stays, one every few hours, shown

@@ -25,8 +25,12 @@ Work in progress and the next steps are in `docs/HANDOFF.md`: read it first.
   focus on adding more content, that means looking at all the things we already have and further enhancing that ...
   apply that to each kind of event rather than adding more event variety, further building out on the ones we have ...
   Adding immersion, realism, impacts, interactions specifically"): content work builds out the events, visitors, gods
-  and systems already there (what they change on the map, who reacts, what can be done with them, what follows), not
-  new kinds of events.
+  and systems already there, not new kinds of events. Each event or system is asked four questions (the player: "these
+  4 questions you ask yourself every time"): what does it change on the map; who reacts (colonists, animals, visitors,
+  enemies); what can the player and the colonists do with it; what follows from it (memories, the book, relations,
+  later events). The gaps are proposed as a list per round. Not a priority (the player, 5 December 2026: "don't do
+  anything in this direction now ... more when we have still tokens or so ... I want to just build up content later
+  on"): no content round starts until the player says so.
 - Looks matter (the player's rule since 3 December 2026: "I really care a lot about visual representations, how the menus
   are designed, that it's using, I don't know, visually distinctive displays and using also the games. Resources, for
   example ... when it says, it costs that much silver ... show the silver symbol as well next to it. So it's easily
