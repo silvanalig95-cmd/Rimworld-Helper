@@ -1350,6 +1350,36 @@ most sense." So, in this order, three builds at a time:
   sign, a camp's item says whose it is in its inspect text (`Patch_CampGoodsInspect` on `ThingWithComps.GetInspectString`,
   `CC_Camp_GoodsTheirs`: "Belongs to the {NAME} from {FACTION}. The colonists leave it alone."). Not seen in the game.
   Tests: CampStoreTests.
+- **Fixed (5 December 2026, 0.419.4, the player's report): hired help too rare, and the signal fire not tied to its
+  request.** The player: "Also, I think the hired contractors are a bit too rare now. I mean, I haven't had any of them
+  come. And also, it's a bit weird. Or not 100% well implemented that I basically make a request and I put a bonfire
+  somewhere, right? That the bonfire is just there and it doesn't even appear to be really linked with the quest anymore,
+  right? Or the request. I can't take a look at the request through the bonfire. I don't know whether it's required even
+  to be burning for the request. And it also is not removed once the request expires, for example. So that connection
+  should also be a bit more intuitive and make sense. And yeah, don't make it so challenging that there's almost no
+  offers available. I don't know what I need to do. Or if I have to be basically allied to other nations for them to
+  come." Why: a people merely at peace answered at 8 to 35% (by goodwill) before the road (a quarter at 40 tiles), winter
+  (0.7) and the kind's own factor (a teacher 0.6, a doctor 0.7), so most requests drew nothing; a people below 0 goodwill
+  never took a bounty or guard work; a fire was seen only within 25 tiles. The fire was a plain campfire from
+  `PlayFire.Light` that nothing pointed to once lit, at a cell by `DropCellFinder.TradeDropSpot` (a random building).
+  Done: `ServiceMath` chances raised (ally 0.9, mercenaries 0.8, calling 0.75, old foe 0.65, at peace 0.3 to 0.6 by
+  goodwill; full within 10 tiles, never less than 0.45 of it; winter 0.8; at most 0.95, `MostChance`), a fire seen within
+  35 tiles, `BountyMath.LeastGoodwill` -25 (a people a little cool still takes paid work); and in all four kinds' `Offers`
+  (Bounties, Hired, Hands, WorldHire), when the word reached someone and nobody answered by their own chance, the
+  likeliest answers all the same 85% of the time (`ServiceMath.LikeliestAnyway`, `Bounties.Likeliest`; not for a hired
+  messenger's further word). The four request windows say under "Who hears it" who answers and how often
+  (`CC_Svc_Window_WhoHow`), and the why for no fire names the comms console. The fire: `PactCalls.FireFrom` starts from
+  the mailbag (`Outbox.Bag`), else the gate (`PlaySpots.GateCell`), else the trade spot; `FireCell` takes the nearest open
+  cell 4 to 9 cells from the bag (2 from a gate; `ServiceMath.FireNear`, clear of the couriers' three rings), not in a
+  zone, else the old way; the texts say "out to the mailbag" or "the gate" (`{PLACE}`, `PactCalls.FirePlace`; also the
+  defence pact's call). `JobDriver_SignalFire` hands the fire it lit on (`PactCalls.FireLit(map, by, fire)` to
+  `Services.FireLit`), and each request it sends keeps it (`ServiceRequest.fire`, saved; forgotten if gone). On the fire
+  (`Services/SignalFireMark.cs`): its inspect text names the request, whom it went to, the offers heard so far and that it
+  only had to be lit (`CC_Svc_Fire_*`), and a "See the request" button opens the request's offers (`Dialog_BountyOffers`,
+  by the kind's icon). When a request closes (`Services.Close`: taken, lapsed, withdrawn; `Rare` also sweeps requests
+  closed some other way) its fire burns down to ash with Quiet Wonders' smoke (`Services.PutOut`, not while another open
+  request holds it), and the closing message adds "Its signal fire has burned down." This also does the to-do entry "the
+  signal fire for a bounty laid by the mailbag" below. Not seen in the game. Tests: BountyTests, SignalFireTests.
 - **To do when the player asks (5 December 2026): an alert when a decree can be declared.** The player: "for to-do:
   could i have an entry in the alert list when I can activate one or more decrees? so i don't forget it". What is there
   (`Decrees/Decrees.cs`): at most `MaxActive` (2) decrees in force; each rests after it ends (`ReadyAt`, shorter when
@@ -1368,7 +1398,7 @@ most sense." So, in this order, three builds at a time:
   are in force and at least one can be declared now (`CannotEnact` null), with how many places are free ("1 decree
   place free" / "2 decree places free"); the tooltip lists what can be declared, the needed ones first; a click opens
   the Decrees page; a setting to switch it off. Waiting for the player's go.
-- **To do when the player asks (5 December 2026): the signal fire for a bounty laid by the mailbag.** The player: "For
+- **Done (5 December 2026, 0.419.4, with the fix above), was: To do when the player asks: the signal fire for a bounty laid by the mailbag.** The player: "For
   to do, when a bonfire is lit for a bounty, the placement should be nearby to kind of the mailbag. So, because
   otherwise I had it just once, a pawn put it really quite far away from the base where my corpses are standing, so I
   don't know. Makes sense to have some orientation that's usually close to where I want this stuff to be, like the
@@ -1543,6 +1573,29 @@ most sense." So, in this order, three builds at a time:
   warring groups on the map at once; whether visitors pay for beds and meals. Mods: none new needed (Hospitality, Vanilla
   Social Interactions Expanded, Interaction Bubbles, Common Sense, VFE Classical's tent and the game's bedrolls are in the
   list and enabled).
+  **The player's go (5 December 2026), with their answers:** "So that all sounds good overall. A couple things, I mean,
+  sometimes they can wander if they, for example, just take a walk. In that case, it makes sense in that sense, but
+  yeah, it should just not be a large majority of the day. Yeah, and they can also, for example, explore and walk around
+  the map a bit, right? Do things also on the map further occasionally, if it makes sense. Because there's usually the
+  camps when they are there, they just walk around the camp. Maybe one wants to explore a cave or, I don't know,
+  something like this, or tame a special animal on the map and then actually tame it. The page for each camp and caravan
+  sounds interesting, but probably less important. You can do that last or have it on the to-do list still. Also,
+  one-time speech bubble, when someone takes a job on, it doesn't have to trigger that every single time. It can do it,
+  but it doesn't have to be a hard requirement. Other than that, sounds good. You can go ahead. How much may they ask of
+  you and take from you? I think there should definitely be interaction possible, right? It also makes it more
+  interesting. Sometimes the Lord giveth, sometimes the Lord taketh away, if you know what I mean. And yeah, I would also
+  love that people at war with each other can appear on the map at the same time and then fight each other, as long as
+  I don't get involved, right? But that should not be something that's not possible at all. And yeah, trades and
+  visitors. Pay for my beds and meals. I have, via hospitality, I can put a trading area from which they buy stuff, and
+  I also have the market. So, I mean, they can just, or every NPC should be able to buy from the hospitality trading
+  zone and also buy from my market as well. If it makes sense for them also, right? If they need the stuff, or yeah.
+  You can go hard in the order that makes most sense." So: walks stay, but a small part of the day; trips further out
+  now and then (a cave, ruins, a special animal tamed for real); the camp page last (point 20 stays on this list); the
+  speech line now and then, not each time; asking and taking both ways; peoples at war may be on the map together and
+  fight each other while the colony stays out of it; every NPC may buy from Hospitality's shopping area and the market
+  when they need something. Order taken: 1, the camps' mind (A, with the trips); 2, character for every group (B); 3,
+  traders' and visitors' nights and days, shopping and the colony's things (D, 11); 4, give and take (C); 5, groups
+  meeting each other (E); the page (20) last.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

@@ -149,6 +149,7 @@ namespace ColonyCouncil
 
             // Who hears it: each people by its icon in its colour, why, and how likely as dots.
             y = Heading(y, w, Services.W("CC_Svc_Window_Who"));
+            y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Window_WhoHow"), UiKit.Faint, GameFont.Tiny) + 6f;
             if (takers.Count == 0) y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Why_NobodyAtAll"), UiKit.Faint) + 6f;
             else
             {

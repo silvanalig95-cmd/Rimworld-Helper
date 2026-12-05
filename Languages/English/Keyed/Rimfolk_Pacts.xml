@@ -181,7 +181,7 @@
   <CC_Pact_Act_CallShort>Call them</CC_Pact_Act_CallShort>
   <CC_Pact_Act_Call_Tip>Call them to the colony's aid while enemies are on its land, seen or not, awake or asleep: by the comms console if both sides can use one, else by a signal fire laid and lit by the gate where their watchers see it. Their band walks in some hours later, at most once a season.</CC_Pact_Act_Call_Tip>
   <CC_Pact_Call_Comms>{PAWN} goes to the comms console to call {PEOPLE}: {MEANS}.</CC_Pact_Call_Comms>
-  <CC_Pact_Call_Fire>{PAWN} carries wood out to the gate for {MEANS}, so the watchers of {PEOPLE} see it.</CC_Pact_Call_Fire>
+  <CC_Pact_Call_Fire>{PAWN} carries wood out to {PLACE} for {MEANS}, so the watchers of {PEOPLE} see it.</CC_Pact_Call_Fire>
   <CC_Pact_Report_Call>calling {PEOPLE} for help</CC_Pact_Report_Call>
   <CC_Pact_Report_Fire>laying a signal fire</CC_Pact_Report_Fire>
   <CC_Pact_Coming>{PEOPLE} saw {MEANS} and answer it: their band is setting out for the colony.</CC_Pact_Coming>

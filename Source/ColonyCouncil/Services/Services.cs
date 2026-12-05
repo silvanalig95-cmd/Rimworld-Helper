@@ -181,7 +181,7 @@ namespace ColonyCouncil
             by.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
             if (by.CurJob != job) return false;
             Tell.Message(NewsKind.World, Importance.Notable, r.home, W(Key(r.kind, way == WordWay.Comms ? "Send_Comms" : "Send_Fire"), by.Named("PAWN"),
-                WayWords(way, r.home).Named("MEANS"), r.about.Named("ABOUT")), new LookTargets(by), MessageTypeDefOf.NeutralEvent);
+                WayWords(way, r.home).Named("MEANS"), r.about.Named("ABOUT"), PactCalls.FirePlace(r.home).Named("PLACE")), new LookTargets(by), MessageTypeDefOf.NeutralEvent);
             return true;
         }
 
@@ -195,12 +195,46 @@ namespace ColonyCouncil
         /// <summary>Still at it: walking to the console, at it, or laying the fire.</summary>
         private static bool AtIt(Pawn p) => p != null && p.Spawned && !p.Dead && (p.CurJobDef == ServicesDefOf.Rimfolk_ServiceCall || p.CurJobDef == PactsDefOf.Rimfolk_SignalFire);
 
-        /// <summary>The fire burns by the gate: every request being sent by fire from this home has its word out.</summary>
-        public static void FireLit(Map map, Pawn by)
+        /// <summary>The fire burns: every request being sent by fire from this home has its word out, and keeps the fire as its own.</summary>
+        public static void FireLit(Map map, Pawn by, Thing fire = null)
         {
             var b = Book;
             if (b == null) return;
-            foreach (var r in b.requests.Where(r => r != null && r.stage == RequestStage.Sending && r.way == WordWay.Fire && r.home == map).ToList()) WordOut(r, by);
+            foreach (var r in b.requests.Where(r => r != null && r.stage == RequestStage.Sending && r.way == WordWay.Fire && r.home == map).ToList())
+            {
+                if (fire != null && fire.Spawned) r.fire = fire;
+                WordOut(r, by);
+            }
+        }
+
+        /// <summary>The open request whose signal fire this is, or null (the fire's inspect line and button).</summary>
+        public static ServiceRequest RequestOfFire(Thing t)
+        {
+            if (t == null) return null;
+            var b = Book;
+            if (b == null) return null;
+            for (int i = 0; i < b.requests.Count; i++)
+            {
+                var r = b.requests[i];
+                if (r != null && r.fire == t && r.Live) return r;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// A closed request's signal fire burns down to ash, unless another open request still holds it (the player, 5 December
+        /// 2026: "it also is not removed once the request expires"). True when it was put out.
+        /// </summary>
+        public static bool PutOut(ServiceRequest r)
+        {
+            var fire = r?.fire;
+            if (fire == null) return false;
+            r.fire = null;
+            if (fire.Destroyed || !fire.Spawned) return false;
+            if (Book?.requests.Any(o => o != null && o != r && o.Live && o.fire == fire) == true) return false;
+            if (QWDiplomacy.SignalFire(fire.Map, fire.Position) == 0) FleckMaker.ThrowSmoke(fire.Position.ToVector3Shifted(), fire.Map, 1.5f);
+            PlaySpots.BurnDown(fire);
+            return true;
         }
 
         /// <summary>
@@ -356,6 +390,7 @@ namespace ColonyCouncil
             r.closed = Now;
             r.sender = null;
             Inbox.Dirty();
+            if (PutOut(r) && !message.NullOrEmpty()) message += " " + W("CC_Svc_Fire_Out");
             if (!message.NullOrEmpty())
                 // apart: what became of the request, told in a message.
                 Tell.Message(NewsKind.World, Importance.Notable, r.home, message, LookTargets.Invalid, MessageTypeDefOf.NeutralEvent);
@@ -367,6 +402,9 @@ namespace ColonyCouncil
         public static void Rare(ServiceBook b, int now)
         {
             if (b.requests.Count == 0 && b.contracts.Count == 0) return;
+            // A request closed some other way (an offer at the gate let go) still has its fire put out.
+            for (int i = 0; i < b.requests.Count; i++)
+                if (b.requests[i] != null && b.requests[i].fire != null && !b.requests[i].Live) PutOut(b.requests[i]);
             foreach (var r in b.requests.Where(r => r != null && r.Live).ToList())
             {
                 try

@@ -86,6 +86,12 @@ namespace ColonyCouncil
         // ================= Who takes it =================
 
         /// <summary>
+        /// A people at peace whose goodwill is below this won't take the colony's work (mercenaries and allies aside). It was 0
+        /// until 0.419.4; a people a little cool toward the colony still takes paid work (the player, 5 December 2026).
+        /// </summary>
+        public const int LeastGoodwill = -25;
+
+        /// <summary>
         /// Why this people would take a bounty, or None: they can send fighters, aren't friends of the enemy's people, and are
         /// at peace with the colony (mercenaries work for anyone who pays and isn't at war with them).
         /// </summary>
@@ -94,7 +100,7 @@ namespace ColonyCouncil
             if (!canFight || hostileToColony || friendOfEnemy) return TakerWhy.None;
             if (ally) return TakerWhy.Ally;
             if (mercenaries) return TakerWhy.Mercenaries;
-            if (goodwill < 0) return TakerWhy.None;
+            if (goodwill < LeastGoodwill) return TakerWhy.None;
             if (callingFits) return TakerWhy.Calling;
             if (oldFoe) return TakerWhy.OldFoe;
             return TakerWhy.Peace;

@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Hired help answers more often, and the signal fire belongs to its request
+
+*5 December 2026, version 0.419.4*
+
+- Peoples answer a request for hired help much more often. Allies, mercenaries and peoples whose work it is answer most, but any people at peace with the colony may answer, also one a little cool toward it, and from further away. If none of the peoples the word reached answers, the likeliest one usually still does.
+- A signal fire is seen from further off, and the windows for hiring say under "Who hears it" who answers and how often. Where no one can see a fire, they say that a powered comms console reaches peoples who have radios.
+- The signal fire is laid by the colony's mailbag, a few steps off where couriers stand, or by the gate if there is no mailbag, instead of next to a random building.
+- The fire belongs to its request. Select it to see the request it sent the word for and the offers heard so far, and use "See the request" to open it. It only had to be lit to send the word.
+- When the request closes (an offer taken, no answer in time, or taken back), its signal fire burns down to ash.
+
 ## No red crosses over a camp's goods
 
 *5 December 2026, version 0.419.3*

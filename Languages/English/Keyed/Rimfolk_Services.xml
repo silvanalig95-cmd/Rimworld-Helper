@@ -23,8 +23,8 @@
   <!-- Why not -->
   <CC_Svc_Why_NoHome>This only works at one of the colony's homes.</CC_Svc_Why_NoHome>
   <CC_Svc_Why_NoFireKnown>The colony has no comms console that reaches them, and doesn't know how to build a campfire for a signal fire.</CC_Svc_Why_NoFireKnown>
-  <CC_Svc_Why_TooFarFire>{PEOPLE} are too far away to see a signal fire, and the colony can't reach them by comms.</CC_Svc_Why_TooFarFire>
-  <CC_Svc_Why_NobodyNear>Nobody who would take it lives near enough to see a signal fire, and the colony can't reach anyone by comms.</CC_Svc_Why_NobodyNear>
+  <CC_Svc_Why_TooFarFire>{PEOPLE} are too far away to see a signal fire, and the colony can't reach them by comms. A powered comms console reaches peoples who have radios.</CC_Svc_Why_TooFarFire>
+  <CC_Svc_Why_NobodyNear>Nobody who would take it lives near enough to see a signal fire, and the colony can't reach anyone by comms. A powered comms console reaches peoples who have radios.</CC_Svc_Why_NobodyNear>
   <CC_Svc_Why_NoWood>A signal fire needs {COUNT} wood in the stores.</CC_Svc_Why_NoWood>
   <CC_Svc_Why_NoCaller>Nobody is free to send the word (able to walk and use their hands).</CC_Svc_Why_NoCaller>
   <CC_Svc_Why_OneOpen>A bounty is already posted at this home.</CC_Svc_Why_OneOpen>
@@ -53,6 +53,7 @@
   <CC_Svc_Reach_Some>{COUNT} of them are walled in where nobody can get to them; the hunters will go for the others.</CC_Svc_Reach_Some>
   <CC_Svc_Reach_None>They are walled in where nobody can get to them.</CC_Svc_Reach_None>
   <CC_Svc_Window_Who>Who hears it</CC_Svc_Window_Who>
+  <CC_Svc_Window_WhoHow>Allies answer most often, then mercenaries and peoples whose work this is. Any people at peace with the colony may answer, more often the friendlier and nearer they are. If none of them answers on their own, the likeliest one usually still does.</CC_Svc_Window_WhoHow>
   <CC_Svc_To_Anyone>Anyone who will take it</CC_Svc_To_Anyone>
   <CC_Svc_To_One>{PEOPLE}: {WHY}, {LIKELY}</CC_Svc_To_One>
   <CC_Svc_Window_Offer>What the colony offers</CC_Svc_Window_Offer>
@@ -84,7 +85,18 @@
 
   <!-- Messages as it goes -->
   <CC_Svc_Send_Comms>{PAWN} goes to the comms console to put out the word of a bounty on {ABOUT}: {MEANS}.</CC_Svc_Send_Comms>
-  <CC_Svc_Send_Fire>{PAWN} carries wood out to the gate for {MEANS}, so the neighbors learn of a bounty on {ABOUT}.</CC_Svc_Send_Fire>
+  <CC_Svc_Send_Fire>{PAWN} carries wood out to {PLACE} for {MEANS}, so the neighbors learn of a bounty on {ABOUT}.</CC_Svc_Send_Fire>
+
+  <!-- The signal fire that sent a request's word -->
+  <CC_Svc_FirePlace_Bag>the mailbag</CC_Svc_FirePlace_Bag>
+  <CC_Svc_FirePlace_Gate>the gate</CC_Svc_FirePlace_Gate>
+  <CC_Svc_Fire_For>Signal fire for the colony's request: {ABOUT}, sent to {PEOPLE}.</CC_Svc_Fire_For>
+  <CC_Svc_Fire_Offers>Offers heard so far: {COUNT}.</CC_Svc_Fire_Offers>
+  <CC_Svc_Fire_NoOffers>No offers heard yet.</CC_Svc_Fire_NoOffers>
+  <CC_Svc_Fire_Note>It only had to be lit to send the word. It burns while the request is open and burns down when the request closes.</CC_Svc_Fire_Note>
+  <CC_Svc_Fire_Gizmo>See the request</CC_Svc_Fire_Gizmo>
+  <CC_Svc_Fire_Gizmo_Desc>Open the colony's request that this fire sent the word for ({ABOUT}), with the offers that came.</CC_Svc_Fire_Gizmo_Desc>
+  <CC_Svc_Fire_Out>Its signal fire has burned down.</CC_Svc_Fire_Out>
   <CC_Svc_WordOut>The word of a bounty on {ABOUT} is out ({MEANS}), to {PEOPLE}. Answers will come back over the following hours.</CC_Svc_WordOut>
   <CC_Svc_OfferCame>{PEOPLE} answer the bounty on {ABOUT}: they will do it for {PRICE}{WAYS}. Choose in This week, or on the button of one of the enemies.</CC_Svc_OfferCame>
   <CC_Svc_Taken>The colony takes the offer of {PEOPLE} for {ABOUT}, for {PRICE} when it is done. Their fighters are setting out.</CC_Svc_Taken>

@@ -227,18 +227,20 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The chance a people answers at all, by why they would (an ally, mercenaries, a calling that fits, an old foe, merely
-        /// at peace: that one by their goodwill, from <see cref="PeaceLeast"/> to <see cref="PeaceMost"/>).
+        /// at peace: that one by their goodwill, from <see cref="PeaceLeast"/> to <see cref="PeaceMost"/>). Raised on 5 December
+        /// 2026 (0.419.4) after the player had no hired help come at all: "don't make it so challenging that there's almost no
+        /// offers available ... Or if I have to be basically allied to other nations for them to come".
         /// </summary>
-        public const float AllyChance = 0.75f, MercenaryChance = 0.65f, CallingChance = 0.55f, OldFoeChance = 0.45f, PeaceLeast = 0.08f, PeaceMost = 0.35f;
+        public const float AllyChance = 0.9f, MercenaryChance = 0.8f, CallingChance = 0.75f, OldFoeChance = 0.65f, PeaceLeast = 0.3f, PeaceMost = 0.6f;
 
         /// <summary>A price half again as high draws this much more.</summary>
         public const float GenerousMore = 0.15f;
 
         /// <summary>Nearer than this many tiles is close enough; past <see cref="FarTiles"/> few will come, never less than <see cref="FarLeast"/> of the chance.</summary>
-        public const float NearTiles = 6f, FarTiles = 40f, FarLeast = 0.25f;
+        public const float NearTiles = 10f, FarTiles = 50f, FarLeast = 0.45f;
 
         /// <summary>In winter the roads are hard and fewer set out.</summary>
-        public const float WinterFactor = 0.7f;
+        public const float WinterFactor = 0.8f;
 
         /// <summary>Their nearest town's fortune (struggling, poor, steady, thriving, flourishing): a struggling town spares few fighters.</summary>
         public static readonly float[] FortuneFactors = { 0.55f, 0.8f, 1f, 1.1f, 1.15f };
@@ -256,7 +258,30 @@ namespace ColonyCouncil
         public const int MaxOpen = 1;
 
         /// <summary>A signal fire is seen by peoples whose nearest town is this near (tiles); a call over the comms console reaches any people with a radio.</summary>
-        public const float FireTiles = 25f;
+        public const float FireTiles = 35f;
+
+        /// <summary>
+        /// When the word reached peoples who would take the work and none of them answered by their own chance, the likeliest of
+        /// them answers all the same this often (the player, 5 December 2026: "I haven't had any of them come"). Not for a
+        /// hired messenger's further word, which only adds to what came.
+        /// </summary>
+        public const float SomeoneAnswers = 0.85f;
+
+        /// <summary>
+        /// A signal fire is laid within this many cells of the mailbag (or the gate), and no nearer than <see cref="FireFromBag"/>
+        /// to the bag, clear of the three rings round it where couriers stand and set goods down (CarrierMath.RingOffset), or
+        /// <see cref="FireFromGate"/> to the gate.
+        /// </summary>
+        public const float FireReach = 9f;
+
+        public const int FireFromBag = 4, FireFromGate = 2;
+
+        /// <summary>Whether a cell this far from the mailbag (or the gate) may hold the signal fire.</summary>
+        public static bool FireNear(int dx, int dz, bool mailbag) =>
+            Math.Max(Math.Abs(dx), Math.Abs(dz)) >= (mailbag ? FireFromBag : FireFromGate) && dx * dx + dz * dz <= FireReach * FireReach;
+
+        /// <summary>Whether the likeliest people reached answers all the same: nobody answered, someone was reached, not a messenger's further word, and the roll.</summary>
+        public static bool LikeliestAnyway(bool anyAnswered, int reached, bool further, float roll) => !anyAnswered && reached > 0 && !further && roll < SomeoneAnswers;
 
         // ---------------- Guards on contract and escorts (Services/Guards.cs, Services/Escorts.cs, HiredMath) ----------------
         // The player, 3 December 2026: prices that cost something real, the right people not always to be found, hired people
@@ -605,6 +630,9 @@ namespace ColonyCouncil
         /// <summary>Their strength by their towns in the world.</summary>
         public static float StrengthFactor(int towns) => towns <= 1 ? OneTownFactor : towns >= 4 ? ManyTownsFactor : 1f;
 
+        /// <summary>No people is ever sure to answer.</summary>
+        public const float MostChance = 0.95f;
+
         /// <summary>The chance they answer with an offer: why, goodwill, a generous price, the road, the season, their fortunes and strength; never sure.</summary>
         public static float AnswerChance(TakerWhy why, int goodwill, bool generous, float tiles, bool winter, int fortune, int towns)
         {
@@ -612,7 +640,7 @@ namespace ColonyCouncil
             if (c <= 0f) return 0f;
             if (generous) c += GenerousMore;
             c *= DistanceFactor(tiles) * (winter ? WinterFactor : 1f) * FortuneFactor(fortune) * StrengthFactor(towns);
-            return Clamp(c, 0f, 0.9f);
+            return Clamp(c, 0f, MostChance);
         }
 
         /// <summary>The chance in words for the window: "likely", "may", "unlikely" (keys CC_Svc_Likely_*).</summary>

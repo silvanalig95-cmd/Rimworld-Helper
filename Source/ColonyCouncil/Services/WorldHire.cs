@@ -137,6 +137,7 @@ namespace ColonyCouncil
         public static void Offers(ServiceRequest r)
         {
             var takers = Takers(r.home, r.kind, r.generous, r.work).Where(t => (r.to == null || t.people == r.to) && Bounties.Reached(t, r)).ToList();
+            int before = r.offers.Count;
             foreach (var t in takers)
             {
                 if (r.offers.Count >= ServiceMath.MaxOffers) break;
@@ -144,6 +145,19 @@ namespace ColonyCouncil
                 try
                 {
                     var o = MakeOffer(r, t, r.wordOut, r.way == WordWay.Comms);
+                    if (o != null) r.offers.Add(o);
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("world hire: an offer", e);
+                }
+            }
+            // Nobody answered by their own chance: the likeliest of those reached most often answers all the same.
+            if (ServiceMath.LikeliestAnyway(r.offers.Count > before, takers.Count, r.furtherNow, Rand.Value))
+            {
+                try
+                {
+                    var o = MakeOffer(r, Bounties.Likeliest(takers), r.wordOut, r.way == WordWay.Comms);
                     if (o != null) r.offers.Add(o);
                 }
                 catch (Exception e)

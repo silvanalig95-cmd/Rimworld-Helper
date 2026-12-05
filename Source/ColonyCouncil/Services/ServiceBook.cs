@@ -87,6 +87,11 @@ namespace ColonyCouncil
         public bool generous;
         public WordWay way;
         public Pawn sender;
+        /// <summary>
+        /// The signal fire that sent its word, while it burns (Diplomacy/PactCalls.cs): shown on the fire with a button to the
+        /// request, and put out when the request closes (Services.PutOut). Null for a call over comms.
+        /// </summary>
+        public Thing fire;
         public int posted = -1, wordOut = -1, closed = -1;
         public List<ServiceOffer> offers = new List<ServiceOffer>();
         /// <summary>The contract made from it, or -1.</summary>
@@ -121,6 +126,7 @@ namespace ColonyCouncil
             if (Scribe.mode == LoadSaveMode.Saving)
             {
                 if (home != null && !Find.Maps.Contains(home)) home = null;
+                if (fire != null && (fire.Destroyed || !fire.Spawned)) fire = null;
                 // A building destroyed is gone from the map: no reference to it is kept (a dead pawn stays, for its body).
                 targets?.RemoveAll(t => t == null || t.Discarded || t.Destroyed);
             }
@@ -138,6 +144,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref generous, "generous");
             Scribe_Values.Look(ref way, "way");
             Scribe_References.Look(ref sender, "sender");
+            Scribe_References.Look(ref fire, "fire");
             Scribe_Values.Look(ref posted, "posted", -1);
             Scribe_Values.Look(ref wordOut, "wordOut", -1);
             Scribe_Values.Look(ref closed, "closed", -1);

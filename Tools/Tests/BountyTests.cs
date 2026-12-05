@@ -55,12 +55,22 @@ public static class BountyTests
         foreach (int fortune in new[] { -1, 0, 4, 9 })
         {
             float c = ServiceMath.AnswerChance(why, 100, true, tiles, false, fortune, 9);
-            if (c > 0.9f || c < 0f || float.IsNaN(c)) neverSure = false;
+            if (c > ServiceMath.MostChance || c >= 1f || c < 0f || float.IsNaN(c)) neverSure = false;
         }
         C(neverSure, "an answer is never sure");
         C(ServiceMath.DistanceFactor(0f) == 1f && ServiceMath.DistanceFactor(ServiceMath.FarTiles + 10f) == ServiceMath.FarLeast && ServiceMath.DistanceFactor(20f) < 1f
           && ServiceMath.FortuneFactor(-1) == 1f && ServiceMath.FortuneFactor(2) == 1f && ServiceMath.FortuneFactor(0) < 1f, "the road and a town's fortune");
         C(ServiceMath.Likely(0.7f) == "likely" && ServiceMath.Likely(0.3f) == "may" && ServiceMath.Likely(0.1f) == "unlikely", "the chance in words, never a number");
+
+        // 0.419.4, the player: "I haven't had any of them come ... don't make it so challenging that there's almost no offers available".
+        C(ServiceMath.AnswerChance(TakerWhy.Peace, 0, false, 20f, false, 2, 2) >= 0.25f, $"a plain neighbour at peace a day or two away may answer ({ServiceMath.AnswerChance(TakerWhy.Peace, 0, false, 20f, false, 2, 2):0.00})");
+        C(ServiceMath.AnswerChance(TakerWhy.Ally, 50, false, 20f, false, 2, 2) >= 0.75f, "an ally near enough is likely to answer");
+        C(BountyMath.Why(true, false, false, -20, false, false, false, false) == TakerWhy.Peace && BountyMath.Why(true, false, false, BountyMath.LeastGoodwill - 1, false, false, false, false) == TakerWhy.None,
+            "a people a little cool toward the colony still takes paid work; a cold one doesn't");
+        C(ServiceMath.LikeliestAnyway(false, 2, false, 0.5f) && !ServiceMath.LikeliestAnyway(true, 2, false, 0.1f) && !ServiceMath.LikeliestAnyway(false, 0, false, 0.1f)
+          && !ServiceMath.LikeliestAnyway(false, 2, true, 0.1f) && !ServiceMath.LikeliestAnyway(false, 2, false, 0.95f),
+            "when nobody reached answered, the likeliest most often does all the same (not for a messenger's further word, not with nobody reached)");
+        C(ServiceMath.FireTiles >= 35f, "a signal fire is seen a little further off");
 
         // What they ask.
         C(ServiceMath.Asking(200, TakerWhy.Ally, 0.5f, 0f, false) < ServiceMath.Asking(200, TakerWhy.Peace, 0.5f, 0f, false), "an ally asks less than a mere neighbour");
@@ -73,7 +83,7 @@ public static class BountyTests
         C(BountyMath.Why(true, true, false, 50, false, true, false, false) == TakerWhy.None && BountyMath.Why(true, false, true, 50, true, false, true, false) == TakerWhy.None,
             "nobody at war with the colony or a friend of the enemy's people");
         C(BountyMath.Why(true, false, false, 50, true, false, true, true) == TakerWhy.Ally && BountyMath.Why(true, false, false, -40, false, true, false, false) == TakerWhy.Mercenaries
-          && BountyMath.Why(true, false, false, -10, false, false, true, true) == TakerWhy.None && BountyMath.Why(true, false, false, 10, false, false, true, true) == TakerWhy.Calling
+          && BountyMath.Why(true, false, false, -30, false, false, true, true) == TakerWhy.None && BountyMath.Why(true, false, false, 10, false, false, true, true) == TakerWhy.Calling
           && BountyMath.Why(true, false, false, 10, false, false, false, true) == TakerWhy.OldFoe && BountyMath.Why(true, false, false, 10, false, false, false, false) == TakerWhy.Peace,
             "the strongest reason first; mercenaries work for anyone at peace, others only with goodwill");
 
@@ -185,10 +195,10 @@ public static class BountyTests
         C(bt > fight && fight > 0 && bt < with, "a bounty's hunters fight what is near, then go for its enemies before following the colony's drafted");
         string warCamp = File.ReadAllText(Path.Combine(src, "Camps", "WarCamp.cs"));
         C(warCamp.Contains("Bounties.BandHour(b, tracker)") && warCamp.Contains("\"contract\"") && warCamp.Contains("MakeFightersFor"), "the war band hands a bounty's hunt to it and keeps its contract");
-        C(File.ReadAllText(Path.Combine(src, "Diplomacy", "PactCalls.cs")).Contains("Services.FireLit(map, by)"), "a signal fire sends a bounty's word too");
+        C(File.ReadAllText(Path.Combine(src, "Diplomacy", "PactCalls.cs")).Contains("Services.FireLit(map, by, fire)"), "a signal fire sends a bounty's word too");
         C(File.ReadAllText(Path.Combine(src, "PlayOut", "PlayCarry.cs")).Contains("Services.Held(map)"), "the silver held for a bounty counts as promised");
         C(File.ReadAllText(Path.Combine(src, "UI", "DefensePanel.cs")).Contains("BountyPanels.DefenseSection"), "the Defenses page lists the enemies on the land");
-        C(Regex.Matches(all, @"\[HarmonyPatch\(typeof\((Pawn|ThingWithComps)\), nameof\(\w+\.GetGizmos\)\)\]").Count == 2, "the button on an enemy pawn and on a mech cluster's building");
+        C(Regex.Matches(File.ReadAllText(Path.Combine(svc, "BountyPanels.cs")), @"\[HarmonyPatch\(typeof\((Pawn|ThingWithComps)\), nameof\(\w+\.GetGizmos\)\)\]").Count == 2, "the button on an enemy pawn and on a mech cluster's building");
         C(FramedWindowsMath.TryKey("Bounty", out _) && FramedWindowsMath.TryKey("BountyOffers", out _), "the windows have their frames");
         C(!all.Contains("drafter.Drafted = true") && !Regex.IsMatch(all, @"SetFaction\(Faction\.OfPlayer"), "the hunters are never the colony's to command, nor join it");
         C(all.Contains("VisualTouches.BandArrives"), "their band raises Quiet Wonders' dust as it walks in, the game's where it is off");

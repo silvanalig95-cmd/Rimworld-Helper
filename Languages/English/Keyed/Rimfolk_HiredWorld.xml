@@ -64,7 +64,7 @@
 
   <!-- The request frame's words -->
   <CC_Far_Send_Comms>{PAWN} goes to the comms console to put out the word: the colony wants {ABOUT}, {MEANS}.</CC_Far_Send_Comms>
-  <CC_Far_Send_Fire>{PAWN} carries wood out to the gate for {MEANS}, so the neighbors learn that the colony wants {ABOUT}.</CC_Far_Send_Fire>
+  <CC_Far_Send_Fire>{PAWN} carries wood out to {PLACE} for {MEANS}, so the neighbors learn that the colony wants {ABOUT}.</CC_Far_Send_Fire>
   <CC_Far_WordOut>The word is out ({MEANS}) to {PEOPLE}: the colony wants {ABOUT}. Answers will come back over the following hours.</CC_Far_WordOut>
   <CC_Far_OfferCame>{PEOPLE} answer the colony's request for {ABOUT}: they send {WHO} for {PRICE}{WAYS}. Choose on the Hired help page or in This week.</CC_Far_OfferCame>
   <CC_Far_Taken>The colony takes the offer of {PEOPLE}: {WHO} for {PRICE}.</CC_Far_Taken>

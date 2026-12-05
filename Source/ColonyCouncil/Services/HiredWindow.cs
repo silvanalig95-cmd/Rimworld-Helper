@@ -191,6 +191,7 @@ namespace ColonyCouncil
 
             // Who hears it.
             y = Heading(y, w, Services.W("CC_Svc_Window_Who"));
+            y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Window_WhoHow"), UiKit.Faint, GameFont.Tiny) + 6f;
             if (takers.Count == 0) y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Why_NobodyAtAll"), UiKit.Faint) + 6f;
             else
             {

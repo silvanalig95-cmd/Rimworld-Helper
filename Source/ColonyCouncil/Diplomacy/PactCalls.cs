@@ -88,7 +88,7 @@ namespace ColonyCouncil
             if (by.CurJob != job) return null;
             // apart: told as the caller sets out; the call itself is made on the map.
             Tell.Message(NewsKind.World, Importance.Important, home, PactWords.P(way == Way.Comms ? "CC_Pact_Call_Comms" : "CC_Pact_Call_Fire", by.Named("PAWN"),
-                PactWords.People(f).Named("PEOPLE"), (way == Way.Comms ? PactWords.CallByComms(home) : PactWords.CallByFire(home)).Named("MEANS")), new LookTargets(by),
+                PactWords.People(f).Named("PEOPLE"), (way == Way.Comms ? PactWords.CallByComms(home) : PactWords.CallByFire(home)).Named("MEANS"), FirePlace(home).Named("PLACE")), new LookTargets(by),
                 MessageTypeDefOf.NeutralEvent);
             return by;
         }
@@ -109,12 +109,43 @@ namespace ColonyCouncil
                 .OrderByDescending(t => t.stackCount >= PlayFire.Cost).ThenBy(t => t.Position.DistanceToSquared(by.Position)).FirstOrDefault();
         }
 
-        /// <summary>Open ground by the gate where a campfire can go, under the sky where their watchers see it.</summary>
+        /// <summary>
+        /// Where the fire is laid: by the colony's mailbag where it has one (where the couriers and the neighbours' riders come
+        /// anyway), else by its gate, else where traders leave their goods. The player, 5 December 2026, of a fire that stood
+        /// somewhere unrelated: "the bonfire is just there and it doesn't even appear to be really linked with the quest".
+        /// </summary>
+        public static IntVec3 FireFrom(Map map, Pawn by, out bool mailbag)
+        {
+            var bag = Outbox.Bag(map);
+            mailbag = bag != null;
+            if (bag != null) return bag.Position;
+            var gate = PlaySpots.GateCell(map, by);
+            return gate.IsValid ? gate : DropCellFinder.TradeDropSpot(map);
+        }
+
+        /// <summary>The place of the fire in words: "the mailbag", "the gate".</summary>
+        public static string FirePlace(Map map) => Outbox.Bag(map) != null ? Services.W("CC_Svc_FirePlace_Bag") : Services.W("CC_Svc_FirePlace_Gate");
+
+        /// <summary>
+        /// Open ground near the mailbag (or the gate) where a campfire can go, under the sky where their watchers see it: the
+        /// nearest that is clear of the couriers' places round the bag, of zones, things and water, and can be reached.
+        /// </summary>
         public static IntVec3 FireCell(Map map, Pawn by)
         {
-            var gate = DropCellFinder.TradeDropSpot(map);
-            if (!gate.IsValid) return IntVec3.Invalid;
-            foreach (var c in GenRadial.RadialCellsAround(gate, 9f, true))
+            var from = FireFrom(map, by, out bool mailbag);
+            if (!from.IsValid) return IntVec3.Invalid;
+            foreach (var c in GenRadial.RadialCellsAround(from, ServiceMath.FireReach, true))
+            {
+                if (!ServiceMath.FireNear(c.x - from.x, c.z - from.z, mailbag)) continue;
+                if (!c.InBounds(map) || c.Roofed(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null || (c.GetTerrain(map)?.IsWater ?? false)) continue;
+                if (c.GetZone(map) != null || !c.Standable(map) || !by.CanReach(c, PathEndMode.Touch, Danger.Deadly)) continue;
+                if (!GenConstruct.CanPlaceBlueprintAt(ThingDefOf.Campfire, c, Rot4.North, map).Accepted) continue;
+                return c;
+            }
+            // Nowhere clear near it: the old way, anywhere open by where traders leave their goods.
+            var spot = DropCellFinder.TradeDropSpot(map);
+            if (!spot.IsValid) return IntVec3.Invalid;
+            foreach (var c in GenRadial.RadialCellsAround(spot, ServiceMath.FireReach, true))
             {
                 if (!c.InBounds(map) || c.Roofed(map) || c.GetEdifice(map) != null || c.GetFirstItem(map) != null || (c.GetTerrain(map)?.IsWater ?? false)) continue;
                 if (!c.Standable(map) || !by.CanReach(c, PathEndMode.Touch, Danger.Deadly)) continue;
@@ -124,13 +155,16 @@ namespace ColonyCouncil
             return IntVec3.Invalid;
         }
 
-        /// <summary>The fire burns by the gate: every defence pact being called from this home has its answer, and every request for hired work sent by fire has its word out.</summary>
-        public static void FireLit(Map map, Pawn by)
+        /// <summary>
+        /// The fire burns: every defence pact being called from this home has its answer, and every request for hired work sent
+        /// by fire has its word out, and keeps this fire as its own (shown on it, put out when the request closes).
+        /// </summary>
+        public static void FireLit(Map map, Pawn by, Thing fire = null)
         {
             foreach (var t in Pacts.Live())
                 if (t.terms.goods == Pacts.Calling && Pacts.HomeOf(t) == map)
                     Pacts.CallMade(t, map, by, true);
-            Services.FireLit(map, by);
+            Services.FireLit(map, by, fire);
         }
     }
 
@@ -233,7 +267,7 @@ namespace ColonyCouncil
                     var at = job.GetTarget(TargetIndex.A).Cell;
                     if (QWDiplomacy.SignalFire(pawn.Map, at) == 0) FleckMaker.ThrowSmoke(at.ToVector3Shifted(), pawn.Map, 2.5f);
                     Outsiders.Say(pawn, "signalfire", null);
-                    PactCalls.FireLit(pawn.Map, pawn);
+                    PactCalls.FireLit(pawn.Map, pawn, fire);
                 }
                 catch (Exception e)
                 {

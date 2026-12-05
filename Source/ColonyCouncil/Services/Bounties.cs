@@ -292,13 +292,20 @@ namespace ColonyCouncil
             float points = Points(r.targets);
             int fighters = BountyMath.Fighters(points);
             bool remains = Remains(r.targets);
+            int before = r.offers.Count;
             foreach (var t in takers)
             {
                 if (r.offers.Count >= ServiceMath.MaxOffers) break;
                 if (!Rand.Chance(t.chance)) continue;
                 r.offers.Add(MakeOffer(r.home, t, r.silver, fighters, r.enemy, remains, r.goodsOk, r.wordOut, r.way == WordWay.Comms));
             }
+            // Nobody answered by their own chance: the likeliest of those reached most often answers all the same.
+            if (ServiceMath.LikeliestAnyway(r.offers.Count > before, takers.Count, r.furtherNow, Rand.Value))
+                r.offers.Add(MakeOffer(r.home, Likeliest(takers), r.silver, fighters, r.enemy, remains, r.goodsOk, r.wordOut, r.way == WordWay.Comms));
         }
+
+        /// <summary>The people likeliest to answer among those reached (Services: when nobody answered by their own chance).</summary>
+        public static Taker Likeliest(List<Taker> takers) => takers.OrderByDescending(t => t.chance).ThenBy(t => t.tiles).First();
 
         /// <summary>One people's offer: their asking in silver (more for a long road, now and then dear), goods they value from the colony's stores, the spoils where they fit.</summary>
         public static ServiceOffer MakeOffer(Map home, Taker t, int offered, int fighters, EnemyKind kind, bool remains, bool goodsOk, int from, bool comms)

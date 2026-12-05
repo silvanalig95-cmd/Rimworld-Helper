@@ -175,7 +175,7 @@
 
   <!-- Messages as a request goes (the frame's own steps, Services.Key) -->
   <CC_Hire_Send_Comms>{PAWN} goes to the comms console to put out the word: {ABOUT}, {MEANS}.</CC_Hire_Send_Comms>
-  <CC_Hire_Send_Fire>{PAWN} carries wood out to the gate for {MEANS}, so the neighbors learn that the colony wants {ABOUT}.</CC_Hire_Send_Fire>
+  <CC_Hire_Send_Fire>{PAWN} carries wood out to {PLACE} for {MEANS}, so the neighbors learn that the colony wants {ABOUT}.</CC_Hire_Send_Fire>
   <CC_Hire_WordOut>The word is out ({MEANS}) to {PEOPLE}: the colony wants {ABOUT}. Answers will come back over the following hours.</CC_Hire_WordOut>
   <CC_Hire_OfferCame>{PEOPLE} answer the colony's request for {ABOUT}: they send {COUNT} for {PRICE}{WAYS}. Choose on the Hired help page or in This week.</CC_Hire_OfferCame>
   <CC_Hire_Taken>The colony takes the offer of {PEOPLE}: {COUNT} fighters for {PRICE}. They are setting out.</CC_Hire_Taken>

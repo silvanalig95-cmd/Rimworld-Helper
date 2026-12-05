@@ -748,6 +748,7 @@ namespace ColonyCouncil
         private float Who(float y, float w)
         {
             y = Heading(y, w, Services.W("CC_Svc_Window_Who"));
+            y += UiKit.Paragraph(0f, y, w, Services.W("CC_Svc_Window_WhoHow"), UiKit.Faint, GameFont.Tiny) + 6f;
             if (takers.Count == 0) return y + UiKit.Paragraph(0f, y, w, W("CC_Far_Win_Nobody_" + kind), UiKit.Faint) + 6f;
             if (Widgets.RadioButtonLabeled(new Rect(0f, y, w, 26f), Services.W("CC_Svc_To_Anyone"), d.to == null))
             {
