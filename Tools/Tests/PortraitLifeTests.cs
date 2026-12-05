@@ -488,7 +488,8 @@ public static class PortraitLifeTests
         C(alive.Contains("PortraitLifeMath.Blinking(st, Clock, p.thingIDNumber)") && alive.Contains("PortraitLifeMath.Want(") && alive.Contains("PortraitLifeMath.Step(st, life.want, why, now)"),
             "the face wanted, held and faded; the blinks on the movement clock");
         C(alive.Contains("weatherManager?.curWeather") && alive.Contains("wd.rainRate, wd.snowRate") && alive.Contains("where.place == BackdropPlace.Outdoors && where.open")
-          && alive.Contains("PortraitLifeMath.Hearth(true, look.backRecord?.contents, where.fireLit)"), "the weather outdoors under the open sky by its def; a fire's light indoors");
+          && alive.Contains("PortraitLifeMath.Hearth(true, look.backRecord?.contents, false)") && alive.Contains("FxRead(p, where, look.hearth)"),
+            "the weather outdoors under the open sky by its def; a hearth painted in a room's backdrop handed to the fire's light");
         C(backdrops.Contains("land.open = roof == null") && backdrops.Contains("if (t is Fire) lit = true;") && backdrops.Contains("fuel != null && !fuel.HasFuel") && backdrops.Contains("flick.SwitchIsOn"),
             "open to the sky where no roof is over them; a fire lit in the room (fuel, switched on)");
         C(lib.Contains("PortraitLibraryMath.SplitExpressions(") && lib.Contains("public IReadOnlyDictionary<string, PictureFile> ExpressionsOf(string picture)"),

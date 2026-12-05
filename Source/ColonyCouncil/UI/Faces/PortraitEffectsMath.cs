@@ -41,6 +41,9 @@ namespace ColonyCouncil
     public struct PortraitEffectLevels
     {
         public float bleed, hurt, stress, sick, cold, heat, tired, high, hunger, dim;
+
+        /// <summary>Asleep (not out): drawn only on the person in the large portrait (its light lowered round them), no edge of its own.</summary>
+        public float asleep;
         /// <summary>In a mental break (a harsher tint over the dark edge).</summary>
         public float breaking;
 
@@ -141,6 +144,7 @@ namespace ColonyCouncil
             // Malnutrition from its first stage on (the game's minor one is 0.2, extreme 0.8).
             e.hunger = Clamp01((c.hunger - 0.05f) / 0.75f);
             e.dim = c.unconscious ? 1f : 0f;
+            e.asleep = c.asleep && !c.unconscious ? 1f : 0f;
             return e;
         }
 
@@ -152,7 +156,8 @@ namespace ColonyCouncil
             {
                 bleed = T(shown.bleed, want.bleed), hurt = T(shown.hurt, want.hurt), stress = T(shown.stress, want.stress), sick = T(shown.sick, want.sick),
                 cold = T(shown.cold, want.cold), heat = T(shown.heat, want.heat), tired = T(shown.tired, want.tired), high = T(shown.high, want.high),
-                hunger = T(shown.hunger, want.hunger), dim = T(shown.dim, want.dim), breaking = T(shown.breaking, want.breaking)
+                hunger = T(shown.hunger, want.hunger), dim = T(shown.dim, want.dim), breaking = T(shown.breaking, want.breaking),
+                asleep = T(shown.asleep, want.asleep)
             };
         }
 

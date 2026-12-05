@@ -60,6 +60,8 @@ namespace ColonyCouncil
             public readonly Dictionary<string, StagedFace> faces = new Dictionary<string, StagedFace>(StringComparer.Ordinal);
             public readonly HashSet<string> facesFailed = new HashSet<string>(StringComparer.Ordinal);
             public float lastUsed;
+            /// <summary>The person's shape, for the effects drawn on them (FaceEngineFxNear.cs); none for a picture too small.</summary>
+            public StagedMasks masks;
         }
 
         /// <summary>The head of one of the person's expressions: its texture, and where it sits in the picture (shares, from the top).</summary>
@@ -100,6 +102,8 @@ namespace ColonyCouncil
             public int bw, bh, sw, sh;
             public List<DepthSlice> slices;
             public float tr = 1f, tg = 1f, tb = 1f;
+            public PersonMasks masks;
+            public byte[][] maskPx;
         }
 
         private const int StagedMost = 4;
@@ -327,6 +331,14 @@ namespace ColonyCouncil
                         Backdrops.Note(where, where.seed);
                     }
                 }
+                else if (BackdropAliveOn)
+                {
+                    // The backdrop is kept, but the light follows them: walking into the dark, it darkens (made again at
+                    // the new step and faded over, DrawBackLayers).
+                    var map = p.MapHeld;
+                    var at = p.PositionHeld;
+                    if (map != null && at.IsValid && at.InBounds(map)) look.step = PortraitPictureMath.LightStep(map.glowGrid.GroundGlowAt(at), look.step);
+                }
                 LookAlive(p, look.where, look);
             }
             catch (Exception e)
@@ -415,6 +427,14 @@ namespace ColonyCouncil
                     // Rows from the foot throughout: what is done here is the same either way up.
                     parts.person = PortraitComposeMath.PersonLayer(personPx, w, h, lineLook, parts.tr, parts.tg, parts.tb);
                     if (depth > 0f && backPx != null) parts.shadow = PortraitLifeMath.Shadow(personPx, w, h, PortraitLifeMath.ShadowStrength, out parts.sw, out parts.sh);
+                    // The person's shape for the effects drawn on them, white in each mask's strength.
+                    parts.masks = PortraitPersonMath.Masks(personPx, w, h, lay.headU, lay.headV, lay.headH, pawn);
+                    if (parts.masks != null)
+                        parts.maskPx = new[]
+                        {
+                            PortraitPersonMath.White(parts.masks.body), PortraitPersonMath.White(parts.masks.top), PortraitPersonMath.White(parts.masks.rimL),
+                            PortraitPersonMath.White(parts.masks.rimR), PortraitPersonMath.White(parts.masks.cap)
+                        };
                     return parts;
                 }, (parts, ex) =>
                 {
@@ -433,6 +453,16 @@ namespace ColonyCouncil
                         shadow = parts.shadow != null ? PortraitGpu.Make(parts.shadow, parts.sw, parts.sh, "RimfolkPortraitShadow") : null
                     };
                     MakeBackTextures(s, parts, w, h);
+                    if (parts.masks != null && parts.maskPx != null)
+                    {
+                        int mw = parts.masks.w, mh = parts.masks.h;
+                        s.masks = new StagedMasks
+                        {
+                            body = PortraitGpu.Make(parts.maskPx[0], mw, mh, "RimfolkPortraitMaskBody"), top = PortraitGpu.Make(parts.maskPx[1], mw, mh, "RimfolkPortraitMaskTop"),
+                            rimL = PortraitGpu.Make(parts.maskPx[2], mw, mh, "RimfolkPortraitMaskLeft"), rimR = PortraitGpu.Make(parts.maskPx[3], mw, mh, "RimfolkPortraitMaskRight"),
+                            cap = PortraitGpu.Make(parts.maskPx[4], mw, mh, "RimfolkPortraitMaskCap"), drips = parts.masks.drips, tops = parts.masks.tops, face = parts.masks.face
+                        };
+                    }
                     staged.Add(s);
                     TrimStaged();
                 }, false);
@@ -572,6 +602,7 @@ namespace ColonyCouncil
             if (s.back != null) UnityEngine.Object.Destroy(s.back);
             if (s.person != null) UnityEngine.Object.Destroy(s.person);
             if (s.shadow != null) UnityEngine.Object.Destroy(s.shadow);
+            s.masks?.Destroy();
             if (s.slices != null)
                 foreach (var sl in s.slices)
                     if (sl.tex != null)
@@ -600,6 +631,21 @@ namespace ColonyCouncil
         private static void DrawBackLayers(Rect local, Staged s, StageLook look, float depth)
         {
             if (s.back == null) return;
+            // A new picture of the same backdrop (the light changed where they stand): the one before under it, the new one
+            // fading in over a second and a half.
+            float fade = BackFade(s, out var before);
+            if (before != null) DrawBackdrop(local, before, depth, 1f);
+            DrawBackdrop(local, s, depth, fade);
+            GUI.color = Color.white;
+            FxBehind(local, s.pawn, depth);
+            DrawBackdropAlive(local, look, depth);
+        }
+
+        /// <summary>A staged picture's backdrop and its nearer slices, moved against the mouse, at a strength (for a fade).</summary>
+        private static void DrawBackdrop(Rect local, Staged s, float depth, float alpha)
+        {
+            if (s.back == null || alpha <= 0f) return;
+            GUI.color = alpha < 1f ? UiKit.WithAlpha(Color.white, alpha) : Color.white;
             PortraitLifeMath.Shift(0f, depthX, depthY, depth, local.width, out float dx, out float dy);
             float mw = s.marginX * local.width, mh = s.marginY * local.height;
             var back = new Rect(local.x - mw + dx, local.y - mh + dy, local.width + 2f * mw, local.height + 2f * mh);
@@ -613,8 +659,46 @@ namespace ColonyCouncil
                     PortraitLifeMath.Shift(sl.z, depthX, depthY, depth, local.width, out float sx, out float sy);
                     GUI.DrawTexture(new Rect(back.x - dx + sx + sl.at.x * back.width, back.y - dy + sy + sl.at.y * back.height, sl.at.width * back.width, sl.at.height * back.height), sl.tex);
                 }
-            FxBehind(local, s.pawn, depth);
-            DrawBackdropAlive(local, look, depth);
+        }
+
+        private sealed class BackShown
+        {
+            public Staged now, before;
+            public float since, drawnAt;
+        }
+
+        private static readonly Dictionary<int, BackShown> backShown = new Dictionary<int, BackShown>();
+
+        /// <summary>
+        /// How far a staged picture's backdrop has faded in over the one shown before it for the same person (1 when there was
+        /// none, or the person was not being shown just before), and that one while it fades.
+        /// </summary>
+        private static float BackFade(Staged s, out Staged before)
+        {
+            before = null;
+            float now = Time.realtimeSinceStartup;
+            if (!backShown.TryGetValue(s.pawn, out var b))
+            {
+                if (backShown.Count > 16) backShown.Clear();
+                b = new BackShown { now = s, since = now - 10f };
+                backShown[s.pawn] = b;
+            }
+            if (b.now != s)
+            {
+                // A fade only from a picture shown a moment ago, still whole.
+                b.before = now - b.drawnAt < 0.5f && b.now?.back != null ? b.now : null;
+                b.now = s;
+                b.since = now;
+            }
+            b.drawnAt = now;
+            float k = Mathf.Clamp01((now - b.since) / 1.5f);
+            if (k >= 1f || b.before == null || b.before.back == null)
+            {
+                b.before = null;
+                return 1f;
+            }
+            before = b.before;
+            return Mathf.SmoothStep(0f, 1f, k);
         }
 
         /// <summary>
@@ -666,6 +750,8 @@ namespace ColonyCouncil
                     GUI.DrawTextureWithTexCoords(new Rect(at.x - dx + sx + off, at.y - dy + sy + off, at.width, at.height), s.shadow, uv);
                 }
                 DrawFaces(at, uv, s, faces);
+                // The effects on the person, leaning with them (FaceEngineFxNear.cs).
+                FxOnPerson(at, uv, s, p);
                 // The effects in front of the person, upright whatever their lean.
                 GUI.matrix = saved;
                 FxFront(local, p.thingIDNumber, depth);

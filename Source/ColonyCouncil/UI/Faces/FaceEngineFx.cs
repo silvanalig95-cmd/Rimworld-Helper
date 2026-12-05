@@ -76,7 +76,7 @@ namespace ColonyCouncil
         /// With the backdrop alive (every two seconds): what each effect should be now for this person, outdoors under the open
         /// sky where the backdrop shows it, and which version of each they get for this spell of weather or this day.
         /// </summary>
-        private static void FxRead(Pawn p, BackdropWhere where)
+        private static void FxRead(Pawn p, BackdropWhere where, bool paintedHearth = false)
         {
             var v = FxViewOf(p.thingIDNumber);
             v.read = true;
@@ -100,7 +100,7 @@ namespace ColonyCouncil
             // A fire near, a room by day, and what is on the person (FaceEngineFxNear.cs).
             try
             {
-                FxNearScene(p, map, where, v, ref s);
+                FxNearScene(p, map, where, v, paintedHearth, ref s);
             }
             catch (Exception e)
             {

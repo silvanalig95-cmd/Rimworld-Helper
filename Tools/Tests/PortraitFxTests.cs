@@ -219,7 +219,7 @@ public static class PortraitFxTests
 
         // ---------------- The seams ----------------
         string alive = Read("UI/Faces/FaceEngineAlive.cs"), stage = Read("UI/Faces/FaceEngineStage.cs");
-        C(alive.Contains("FxRead(p, where);") && alive.Contains("ClearFx();"), "the scene read with the backdrop alive, the effects let go with the faces");
+        C(alive.Contains("FxRead(p, where, look.hearth);") && alive.Contains("ClearFx();"), "the scene read with the backdrop alive, the effects let go with the faces");
         C(!alive.Contains("RainTile") && !alive.Contains("SnowTile"), "the old rain and snow tiles gone, the haze kept");
         C(stage.Contains("FxBehind(local, s.pawn, depth);") && stage.Contains("FxFront(local, p.thingIDNumber, depth);") && stage.Contains("FxFront(new Rect(0f, 0f, r.width, r.height), p.thingIDNumber, depth);"),
             "drawn behind the person and in front of them, for a painted picture and for the game's own drawing");

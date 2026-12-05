@@ -34,6 +34,8 @@ namespace ColonyCouncil
             /// <summary>The painted condition shown in place of their picture ("" none), since when, and when it was last drawn.</summary>
             public string painted = "";
             public float paintedSince, paintedDrawnAt = -100f;
+            /// <summary>The frame the large portrait last drew cold, illness, heat, bleeding and sleep on the person themselves.</summary>
+            public int onPersonFrame = -10;
         }
 
         private static readonly Dictionary<int, Entry> entries = new Dictionary<int, Entry>();
@@ -148,6 +150,18 @@ namespace ColonyCouncil
             return e.shown;
         }
 
+        /// <summary>The effects' strengths shown now for the person (eased), for the large portrait's effects drawn on the person.</summary>
+        public static PortraitEffectLevels LevelsFor(Pawn p) => p == null ? default : LevelsOf(p);
+
+        /// <summary>
+        /// The large portrait drew cold, illness, heat and bleeding on the person themselves this frame (masked to their
+        /// shape): their versions at the portrait's edges are left out there, the rest stay.
+        /// </summary>
+        public static void DrawnOnPerson(Pawn p)
+        {
+            if (p != null && entries.TryGetValue(p.thingIDNumber, out var e)) e.onPersonFrame = Time.frameCount;
+        }
+
         // ---------------- The painted conditions ----------------
 
         /// <summary>
@@ -210,6 +224,14 @@ namespace ColonyCouncil
             // Over a painted condition, its own drawn effect only a little (the picture already shows it).
             if (entries.TryGetValue(p.thingIDNumber, out var held) && held.painted.Length > 0 && Time.realtimeSinceStartup - held.paintedDrawnAt < 0.5f)
                 e = PortraitEffectsMath.Damp(e, held.painted);
+            // Drawn on the person in the large portrait this frame: not again at its edges.
+            if (large && held != null && Time.frameCount - held.onPersonFrame <= 1)
+            {
+                e.cold = 0f;
+                e.sick = 0f;
+                e.heat = 0f;
+                e.bleed = 0f;
+            }
             if (!e.Any) return;
             float clock = Time.realtimeSinceStartup;
             try

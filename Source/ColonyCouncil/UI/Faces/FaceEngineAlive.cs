@@ -239,21 +239,21 @@ namespace ColonyCouncil
         private static void LookAlive(Pawn p, BackdropWhere where, StageLook look)
         {
             look.weather = default;
-            look.hearth = false;
-            FxRead(p, where);
+            // A hearth or a fire painted in a room's backdrop: its light on the person when no lit fire is near (FaceEngineFxNear.cs).
+            look.hearth = BackdropAliveOn && where != null && where.place == BackdropPlace.Room && PortraitLifeMath.Hearth(true, look.backRecord?.contents, false);
+            FxRead(p, where, look.hearth);
             if (!BackdropAliveOn) return;
             if (where.place == BackdropPlace.Outdoors && where.open && where.group != "cave")
             {
                 var wd = p.MapHeld?.weatherManager?.curWeather;
                 if (wd != null) look.weather = PortraitLifeMath.WeatherOf(wd.defName, wd.rainRate, wd.snowRate, wd.overlayClasses?.Select(t => t?.Name));
             }
-            else if (where.place == BackdropPlace.Room) look.hearth = PortraitLifeMath.Hearth(true, look.backRecord?.contents, where.fireLit);
         }
 
-        private static float aliveHaze, aliveHearth;
+        private static float aliveHaze;
         private static int aliveFrame = -10, alivePawn = -1;
 
-        /// <summary>Once a frame: the haze and the fire's light eased toward what they are now over a few seconds, so a change never pops in.</summary>
+        /// <summary>Once a frame: the haze eased toward what it is now over a few seconds, so a change never pops in.</summary>
         private static void EaseAlive(StageLook look)
         {
             if (aliveFrame == Time.frameCount) return;
@@ -263,24 +263,22 @@ namespace ColonyCouncil
             {
                 alivePawn = depthPawn;
                 aliveHaze = look.weather.haze;
-                aliveHearth = look.hearth ? 1f : 0f;
                 return;
             }
             aliveHaze = PortraitLifeMath.Ease(aliveHaze, look.weather.haze, dt, 3f);
-            aliveHearth = PortraitLifeMath.Ease(aliveHearth, look.hearth ? 1f : 0f, dt, 1.5f);
         }
 
         /// <summary>
         /// The backdrop alive over the backdrop's layers, behind the person (inside the portrait's group): fog or dust in two
-        /// slow drifting layers, fainter in the dark; a fire's warm light flickering over the lower part. Moved a little with
-        /// the mouse, as a layer between the wall and the person. The rain, the snow and the other effects outdoors are drawn
-        /// by <c>FaceEngineFx.cs</c>.
+        /// slow drifting layers, fainter in the dark. Moved a little with the mouse, as a layer between the wall and the person.
+        /// The rain, the snow and the other effects outdoors are drawn by <c>FaceEngineFx.cs</c>; a fire's light, near the
+        /// person and on them, by <c>FaceEngineFxNear.cs</c>.
         /// </summary>
         private static void DrawBackdropAlive(Rect local, StageLook look, float depth)
         {
             if (!BackdropAliveOn || look == null) return;
             EaseAlive(look);
-            if (aliveHaze < 0.01f && aliveHearth < 0.01f) return;
+            if (aliveHaze < 0.01f) return;
             MakeWeatherTiles();
             float t = Clock, w = local.width;
             PortraitLifeMath.Shift(0.3f, depthX, depthY, depth, w, out float dx, out float dy);
@@ -293,13 +291,6 @@ namespace ColonyCouncil
                 Tile(local, FogTile, 1.6f * w, 1.6f * w, t * 0.012f, t * 0.003f, dx, dy);
                 GUI.color = Tinted(wt.hr, wt.hg, wt.hb, 0.32f * a);
                 Tile(local, FogTile, 2.4f * w, 2.4f * w, 0.37f - t * 0.008f, 0.21f, dx, dy);
-            }
-            if (aliveHearth >= 0.01f && GlowTex != null)
-            {
-                float f = PortraitLifeMath.Flicker(t, look.seed);
-                GUI.color = Tinted(255, 158, 77, PortraitLifeMath.HearthAlpha(f, step) * aliveHearth);
-                float wobble = (f - 0.5f) * 0.02f * w;
-                GUI.DrawTexture(new Rect(local.x - 0.25f * w + wobble + dx, local.y + 0.25f * local.height + dy, 1.5f * w, 1.25f * local.height), GlowTex);
             }
             GUI.color = Color.white;
         }
@@ -385,6 +376,8 @@ namespace ColonyCouncil
         {
             lives.Clear();
             ClearFx();
+            fxNears.Clear();
+            backShown.Clear();
             depthPawn = alivePawn = -1;
             depthX = depthY = 0f;
         }
