@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Every guest's stay by their mood
+
+*5 December 2026, version 0.429.0*
+
+- Every kind of visitor now leaves a little sooner when unhappy and stays a little longer when content: Rimfolk's own visits and guests for the night, envoys, feast guests, those waiting at the gate and Hospitality's guests, as camps and caravans already did. A message says so.
+- Only their idle time changes. An envoy still sits in on the meeting and hands over the letter, feast guests still eat and compete, and a party waiting for one of the colony's people does not give up while that person is on the way.
+- Guests now get a mood thought for each want of their stay: a good one when it is met, such as praying at the colony's shrine or seeing an old friend, and a bad one when they leave without it. Each lasts a day.
+- Hired help and war bands keep to their contracts, and messengers keep to their letter's time.
+
 ## New people closer to their picture
 
 *5 December 2026, version 0.428.0*

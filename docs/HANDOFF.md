@@ -2008,7 +2008,7 @@ most sense." So, in this order, three builds at a time:
   all the visitors. A gift, of course, always welcome. Yeah, and visitor mood also sounds good." So: every visiting
   group's stay follows its mood (Rimfolk's own visits, envoys, feast guests, waiting parties, Hospitality guests too),
   the gift stays as built, and a want met or missed gives the guest a mood thought of the game's own. Built below.
-  **Built (5 December 2026, NPC mind 2's answers): every visit's stay by its mood, and the wants in the game's mood.**
+  **Built (5 December 2026, 0.429.0, NPC mind 2's answers): every visit's stay by its mood, and the wants in the game's mood.**
   The hourly pass now finds each group's end in one place (`NpcMind.EndOf`, the kinds in `NpcStayKind`) and moves it by
   the same rule as camps and caravans (`NpcMindMath.ShiftFor`: the unhappy sooner, the content with their wants half met
   up to a seventh longer, never past the colony's limit, never below a floor), once a stay, each change told

@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.429.0</version>
+        <date>5 December 2026</date>
+        <title>Every guest's stay by their mood</title>
+        <points>
+          <li>Every kind of visitor now leaves a little sooner when unhappy and stays a little longer when content: Rimfolk's own visits and guests for the night, envoys, feast guests, those waiting at the gate and Hospitality's guests, as camps and caravans already did. A message says so.</li>
+          <li>Only their idle time changes. An envoy still sits in on the meeting and hands over the letter, feast guests still eat and compete, and a party waiting for one of the colony's people does not give up while that person is on the way.</li>
+          <li>Guests now get a mood thought for each want of their stay: a good one when it is met, such as praying at the colony's shrine or seeing an old friend, and a bad one when they leave without it. Each lasts a day.</li>
+          <li>Hired help and war bands keep to their contracts, and messengers keep to their letter's time.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.428.0</version>
         <date>5 December 2026</date>
         <title>New people closer to their picture</title>
