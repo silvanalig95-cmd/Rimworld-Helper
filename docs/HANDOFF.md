@@ -1559,8 +1559,9 @@ most sense." So, in this order, three builds at a time:
   rhythm or pattern or a number by 20% (colour and sprite not counted). Round B's effects keep a steady default motion
   (their versions differ in their own code). Not tried in the game.
   Still open: a page with every version to look at.
-- **To do when the player asks (5 December 2026, the Studio's chat, propose first): a new pawn adjusted towards its
-  picture, in looks only.** The player: "the pawn is generated first, the image is chosen for them, but it would be very
+- **Under way (5 December 2026, the player's go "Yes, sounds good"): a new pawn adjusted towards its
+  picture, in looks only.** Built as proposed below, for people who stay a while (no hostile raiders: the proposal's
+  suggestion, the player's "sounds good"), off by default. The player: "the pawn is generated first, the image is chosen for them, but it would be very
   interesting if then ... the pawn is actually adjusted to fit the image also in other ways that it does not yet ... Like
   the hairstyle is then maybe changed from black to red, same as the image character has." And: "with visual tweaks,
   I'm really open to have stuff changed ... But I'm also open to have the pawn also changed in other ways ... but be
@@ -1592,6 +1593,32 @@ most sense." So, in this order, three builds at a time:
   start page, never pictured or spawned on the player's maps before. Only if no one else alive keeps that face.
   adjusted.csv rows also for changes the balance or the genes held back. Every change kept with the pawn and undoable in
   About this picture. Off by default, a chip per field.
+- **To do when the player asks (5 December 2026, propose first): the looks catalogue, everything the game can make a
+  person look like.** The player: "whether we should do like a really extensive and proper catalog of all the different
+  genes that pawns can have that define how they look like or how their appearance ends up like and how they would be
+  represented. Really an extensive library of all the different races and xenotypes. And then provide that to the studio
+  just for reference so the studio can even better describe create prompts for pawns, describe what exact hairstyle and
+  color of eyes and whatnot they can use available to combine the pawns, and then we can also better match what the game
+  actually generates on a pawn and better match that to what the AI generates because we have it in the prompts, and that
+  the analysis also double checks all these different gene descriptions that were provided to the AI generation, image
+  generation, to see whether it's actually correct. And then after the whole process, the game again can use all these
+  genes in reference to the image generated to kind of adapt the pawn in-game on spawn to better reflect the image. For
+  example, all the different haircuts, right, available, that we can even then have pawns and images that have the same
+  haircut as per their genes and as per generated and analyzed from the AI image. Because that, I think, is also then the
+  fundamental key that we can generate many images for all the different options the pawns can generate at a game.
+  Because if the AI and the studio don't even know what are all the really in-game possibilities, it just uses what it
+  thinks is good, and maybe then we have just constantly the same stuff over and over again, and we are not using the
+  broad range. So I think this is kind of fundamental, this extensive library of what can the game have, what can the game
+  generate, and what can the game then change afterwards and use as reference." The player's active mods hold 294
+  hairstyles, 52 beards, 193 head types, 37 tattoos, 7 body types and 1,045 genes (about 230 of them cosmetic).
+  **Proposed (5 December 2026), waiting for the player's word:** A, tables from the player's own defs (hairs, beards,
+  tattoos, heads, bodies, hair colours, skins, eyes, every gene that changes the look with what it looks like in words and
+  what it forces or forbids, and per kind which of each it may have); B, a census the player runs once in the game (a
+  button: a few hundred pawns of each kind made in memory and never spawned, what the game gave them counted, and a sheet
+  of every hairstyle's, beard's, head's and tattoo's own picture by its def name, so each haircut gets words from how it
+  looks); C, one vocabulary for prompts, the Studio's check, the records, the matcher and the adjuster (records may then
+  name the exact haircut, the eyes, the head and a tattoo); D, the Studio plans rows over the whole range by the census's
+  spread.
 - **Under way (5 December 2026, the Studio's request passed on by the player): every kind's look from its genes.**
   The player passed on the Studio's message: looks that describe the whole body ("many or most of the fantasy races ...
   often just have like essentially human bodies, maybe different colored, and then very animal or whatever special
