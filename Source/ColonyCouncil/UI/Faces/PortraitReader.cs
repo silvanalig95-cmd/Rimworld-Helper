@@ -16,8 +16,9 @@ namespace ColonyCouncil
     /// <item>sex; how old they look (<see cref="AgeOf(Pawn, out PortraitAge)"/>: their biological age, the game's own stages
     /// for the young ones, their kind's life span and genes for the grown-ups, the ageless by their years on a longer scale);</item>
     /// <item>the skin's and hair's colours as the game has them (genes' colours in them);</item>
-    /// <item>the hair from its def's words (name, label, texture path, style tags), else the shape of its front texture
-    /// measured once, else long for a woman and short for anyone else; bald where the game draws no hair;</item>
+    /// <item>the hair from its def's words (name, label, texture path, style tags; a tag never makes it bald,
+    /// <see cref="PortraitLibraryMath.HairFromDef"/>), else the shape of its front texture measured once, else long for a
+    /// woman and short for anyone else; bald where the game draws no hair;</item>
     /// <item>the beard from its def's words; the build from the body type's words;</item>
     /// <item>the clothes' age (the outermost piece on the torso whose tech level the game knows, else their people's) and
     /// kind (rags, armour, robes, fine, work), and headgear where the setting shows it;</item>
@@ -225,18 +226,11 @@ namespace ColonyCouncil
             return knight == null || t.def.seniority >= knight.seniority;
         }
 
-        private static string[] Words(Def def, string texPath, IEnumerable<string> tags)
-        {
-            var list = new List<string> { def.defName, def.label, texPath };
-            if (tags != null) list.AddRange(tags);
-            return list.ToArray();
-        }
-
         /// <summary>The hair from its words, else its front texture's shape (each read once a def), null where neither tells.</summary>
         private static PortraitHairStyle? HairOf(HairDef def)
         {
             if (hairs.TryGetValue(def, out var h)) return h;
-            h = PortraitLibraryMath.HairFromWords(PortraitLibraryMath.Tokens(Words(def, def.texPath, def.styleTags))) ?? Measured(def);
+            h = PortraitLibraryMath.HairFromDef(def.defName, def.label, def.texPath, def.styleTags) ?? Measured(def);
             hairs[def] = h;
             return h;
         }
@@ -250,7 +244,7 @@ namespace ColonyCouncil
         {
             if (def == null) return null;
             if (def.noGraphic) return PortraitHairStyle.Bald;
-            if (!hairs.ContainsKey(def) && !UnityData.IsInMainThread) return PortraitLibraryMath.HairFromWords(PortraitLibraryMath.Tokens(Words(def, def.texPath, def.styleTags)));
+            if (!hairs.ContainsKey(def) && !UnityData.IsInMainThread) return PortraitLibraryMath.HairFromDef(def.defName, def.label, def.texPath, def.styleTags);
             return HairOf(def);
         }
 
@@ -265,7 +259,7 @@ namespace ColonyCouncil
             if (def == null || def.noGraphic) return PortraitBeard.None;
             if (!beards.TryGetValue(def, out var b))
             {
-                b = PortraitLibraryMath.BeardFromWords(PortraitLibraryMath.Tokens(Words(def, def.texPath, def.styleTags)), false);
+                b = PortraitLibraryMath.BeardFromDef(def.defName, def.label, def.texPath, def.styleTags, false);
                 beards[def] = b;
             }
             return b;

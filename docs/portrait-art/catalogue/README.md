@@ -277,10 +277,15 @@ tables say the same thing:
   `dark`, or a hue) by `catalogue_words.hair_word` and `skin_word`, which give what the game's `PortraitFolderMath` gives.
   An eye colour by its gene's label (`red`, `grey`, `gold` ... or `unusual`).
 - `wordFrom` (hairs and beards): where the game's word comes from. `words`: the def's name, label and texture; `tags`:
-  only its style tags say it (the game reads the tags too, so 50 hairs read `bald` from a `Shaved` or `Balding` tag: 47
-  of Vanilla Races Expanded's gene hairs, Vanilla Hair Expanded's Frida, the game's Elder and Scatman; and three
-  moustaches read `full`); `texture`: the words don't say (149 hairs), the game measures the hair's front texture, and
-  the census fills `measured` and `word` from it.
+  only its style tags say it (37 hairs, such as the game's Cute, long by its `HairLong` tag, and its Elder and Scatman,
+  short by their `Balding` tag: hair left at the sides; one beard, the game's Machete, a moustache by its `MoustacheOnly`
+  tag); `texture`: the words don't say (196 hairs), the game measures the hair's front texture, and the census fills
+  `measured` and `word` from it. A tag never makes a hair `bald`: a `Shaved` or `Bald` tag on a hair whose own words
+  don't say so is there for the cultures that may wear it (Vanilla Races Expanded's 47 gene hairs, the flower crowns and
+  fungoid caps among them, carry the game's whole `Shaved` tag list; Vanilla Hair Expanded's Frida), so only its own
+  words count and else its texture. Only the hairless styles read `bald` (Bald, Shaved, PatchyShave, RoughShave). The
+  word "beard" says nothing of a beard's shape (every beard's texture is in a folder `Beards/`), so the moustaches read
+  `moustache` (Moustache, Machete, FurskinCurlyMoustache, BeardFurskinMoustache "long stache").
 - `looks`: a first wording of how it looks, for a prompt or a picture's description, marked by `wordedFrom`: `name`,
   `label` or `description` (written from the def; written again each time the tables are built), `picture` (worded from
   the census's contact sheet) or `hand` (both kept from then on). The hairstyles' first wordings are only that: their

@@ -173,6 +173,45 @@ public static class PortraitLibraryTests
                      ("Cute", null), ("Curly", null), ("Princess", null), ("VHE_Ragnar", null)
                  })
             C(H(name) == want, $"the hair '{name}': {want?.ToString() ?? "not told by its words (its texture is measured)"} (read {H(name)?.ToString() ?? "none"})");
+        // A hairstyle read from its whole def, as the portraits and the looks census read it (PortraitLibraryMath.HairFromDef):
+        // its own words and its tags, but a tag never makes a hair bald. The player's real defs (catalogue/hairs.csv).
+        string[] vre = { "Shaved", "Urban", "Punk", "Rural", "Tribal", "Soldier", "HairShort" };   // the game's Shaved tags, copied
+        string[] With(string own, string[] tags) => new[] { own }.Concat(tags).ToArray();
+        foreach (var (name, label, tex, tags, want, what) in new (string, string, string, string[], PortraitHairStyle?, string)[]
+                 {
+                     ("VRE_FoliageHairEve", "eve", "Things/Pawn/Humanlike/Hairs/Eve", With("VRE_FoliageHair", vre), null, "a phytokin's flower crown, tagged Shaved: not bald, its texture tells"),
+                     ("VRE_Hair_Morels", "morels", "Things/Pawn/Hairstyles/Morels", With("VRE_FungoidHairs", vre), null, "a fungoid's cap, tagged Shaved: not bald, its texture tells"),
+                     ("VRE_HighmateHairAngela", "angela", "Things/Pawn/Humanlike/Hairs/Angela", With("VRE_HighmateHair", vre), null, "a highmate's hair, tagged Shaved: its texture tells"),
+                     ("VRE_SanguineHairSeth", "seth", "Pawn/Hairstyles/Seth", With("VRE_SanguineHair", vre), null, "a sanguophage's hair, tagged Shaved: its texture tells"),
+                     ("VRE_Hair_Cosmos", "cosmos", "Things/Pawn/Hairstyles/Cosmos", With("VRE_ArchonHairs", vre), null, "an archon's hair, tagged Shaved: its texture tells"),
+                     ("VRE_FoliageHairPixie", "pixie", "Things/Pawn/Humanlike/Hairs/Pixie", With("VRE_FoliageHair", vre), PortraitHairStyle.Short, "a phytokin's pixie cut: short, by its name"),
+                     ("VHE_Frida", "frida", "Things/Pawn/Humanlike/Viking/Frida", new[] { "Tribal", "Shaved", "Medieval" }, null, "Vanilla Hair Expanded's Frida: its texture tells"),
+                     ("Elder", "elder", "Things/Pawn/Humanlike/Hairs/Elder", new[] { "Tribal", "HairShort", "Balding" }, PortraitHairStyle.Short, "the game's Elder, balding with hair at the sides: short"),
+                     ("Scatman", "scatman", "Things/Pawn/Humanlike/Hairs/Scat", new[] { "Soldier", "Balding" }, PortraitHairStyle.Short, "the game's Scatman, balding: short"),
+                     ("Shaved", "shaved", "Things/Pawn/Humanlike/Hairs/Shaved", vre, PortraitHairStyle.Bald, "the game's Shaved: bald, by its own words"),
+                     ("PatchyShave", "patchy shave", "Things/Pawn/Humanlike/Hairs/PatchyShave", new[] { "Cultist" }, PortraitHairStyle.Bald, "the patchy shave: bald"),
+                     ("Bald", "bald", "", new[] { "Bald", "HairShort" }, PortraitHairStyle.Bald, "the game's Bald: bald"),
+                     ("Cute", "cute", "Things/Pawn/Humanlike/Hairs/Cute", new[] { "Urban", "HairLong" }, PortraitHairStyle.Long, "the game's Cute: long by its HairLong tag"),
+                     ("Hime", "Rimsenal Hime cut", "Hairs/Hime", new[] { "Urban", "Rural", "HairLong" }, PortraitHairStyle.Long, "Rimsenal's hime cut: long by its tag"),
+                     ("Bob", "bob", "Things/Pawn/Humanlike/Hairs/Bob", new[] { "Soldier" }, PortraitHairStyle.Short, "the game's Bob: short by its Soldier tag, as before")
+                 })
+            C(PortraitLibraryMath.HairFromDef(name, label, tex, tags) == want,
+                $"the hair {name}, {what} (read {PortraitLibraryMath.HairFromDef(name, label, tex, tags)?.ToString() ?? "none"})");
+        C(PortraitLibraryMath.HairFromDef("Bald", "bald", null!, null!) == PortraitHairStyle.Bald && PortraitLibraryMath.HairFromDef("Elegant", null!, null!, null!) == null,
+            "a def with nothing but a name read all the same");
+        foreach (var (name, label, tex, tags, want) in new (string, string, string, string[], PortraitBeard)[]
+                 {
+                     ("Moustache", "moustache", "Things/Pawn/Humanlike/Beards/BeardMoustache", new[] { "BeardUrban", "MoustacheOnly" }, PortraitBeard.Moustache),
+                     ("Machete", "machete", "Things/Pawn/Humanlike/Beards/BeardMachete", new[] { "BeardPunk", "MoustacheOnly" }, PortraitBeard.Moustache),
+                     ("FurskinCurlyMoustache", "curly moustache", "Things/Pawn/Humanlike/Beards/BeardFurskinCurlyMoustache", new[] { "Furskin" }, PortraitBeard.Moustache),
+                     ("BeardFurskinMoustache", "long stache", "Things/Pawn/Humanlike/Beards/BeardFurskinMoustache", new[] { "Furskin" }, PortraitBeard.Moustache),
+                     ("StacheAndChops", "stache and chops", "Things/Pawn/Humanlike/Beards/BeardDwalin", new[] { "BeardTribal", "BeardLong" }, PortraitBeard.Full),
+                     ("LongDutch", "long dutch", "Things/Pawn/Humanlike/Beards/BeardLongDutch", new[] { "BeardRural", "BeardBushy", "BeardLong" }, PortraitBeard.Full),
+                     ("Anchor", "anchor", "Things/Pawn/Humanlike/Beards/BeardAnchor", new[] { "BeardPunk", "BeardShort" }, PortraitBeard.Short),
+                     ("Full", "full", "Things/Pawn/Humanlike/Beards/BeardFull", new[] { "BeardUrban" }, PortraitBeard.Full)
+                 })
+            C(PortraitLibraryMath.BeardFromDef(name, label, tex, tags, false) == want, $"the beard {name} with its texture in Beards/ and its tags: {want} (read {PortraitLibraryMath.BeardFromDef(name, label, tex, tags, false)})");
+        C(PortraitLibraryMath.BeardFromDef("NoBeard", "no beard", "", new[] { "NoBeard" }, true) == PortraitBeard.None, "no beard where the game draws none");
         // The player's own hairs, beards and genes (docs/player-mods, active rows).
         var hairs = new List<string>();
         var beards = new List<string>();
@@ -448,6 +487,12 @@ public static class PortraitLibraryTests
           && reader.Contains("BodyPartTagDefOf.SightSource") && reader.Contains("g.def.renderNodeProperties"), "a pawn's looks read from the game's own data, for any mod's race, xenotype, hair, beard and clothes");
         C(reader.Contains("ContentFinder<Texture2D>.Get(def.texPath + \"_south\", false)") && reader.Contains("PortraitLibraryMath.HairFromShape(rows, S)") && reader.Contains("hairs[def] = h;"),
             "a hair its words don't tell: its front texture measured once");
+        C(Regex.Matches(reader, @"PortraitLibraryMath\.HairFromDef\(def\.defName, def\.label, def\.texPath, def\.styleTags\)").Count == 2 && !reader.Contains("HairFromWords(")
+          && reader.Contains("PortraitLibraryMath.BeardFromDef(def.defName, def.label, def.texPath, def.styleTags, false)") && !reader.Contains("BeardFromWords("),
+            "a person's hair and beard read from the whole def, as the looks census reads them (on the game's thread and off it)");
+        string census = Read("UI/Faces/LooksCensus.cs");
+        C(census.Contains("PortraitLibraryMath.HairFromDef(d.defName, d.label, d.texPath, d.styleTags)") && census.Contains("PortraitLibraryMath.BeardFromDef(d.defName, d.label, d.texPath, d.styleTags, d.noGraphic)"),
+            "the looks census words each hair and beard as the portraits read them");
         C(pics.Contains("PortraitViewMath.View(pic.layout, frame,") && !pics.Contains("Mirror") && !pics.Contains("TextSide") && pics.Contains("GreyPicture(sized)"),
             "a picture framed by its layout for each place, always as painted (never mirrored, the player: \"always look the same direction\"), grey for the dead");
         C(pics.Contains("new Rect(r.x, r.yMax - ph, r.width, ph + below)") && pics.Contains("v - h * below / ph"),

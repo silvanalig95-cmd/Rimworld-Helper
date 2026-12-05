@@ -1874,6 +1874,26 @@ most sense." So, in this order, three builds at a time:
   templates; DevDesigner_DryadEars and DevDesigner_WhiteSkin; VRE_Morphs_VRE_Lycan and VRE_Morphs_VRE_Wolfman) come from
   templates or patches the copy doesn't carry; Vanilla Races Expanded - Android's gaunt and heavy-jawed synthetic heads
   require two genes (VREA_Head_Gaunt, VREA_Jaw_Heavy) that no enabled mod adds.
+  **Fixed (5 December 2026, after 0.431.0): the words found wrong above.** A hairstyle and a beard are read from the whole
+  def by `PortraitLibraryMath.HairFromDef` and `BeardFromDef` (the reader, the looks census and `looks_census.py` alike;
+  the adjuster chooses by the reader's words). A tag never makes a hair bald: a `Shaved` or `Bald` tag on a hair whose own
+  words don't say so is a culture's, so its own words count, else its texture's shape; "balding" is `short`. So of the
+  50 hairs that read `bald`, Vanilla Races Expanded's 47 gene hairs read by their texture (the phytokins' Pixie `short`
+  by its name), Vanilla Hair Expanded's Frida by its texture, the game's Elder and Scatman `short`; only Bald, Shaved,
+  PatchyShave and RoughShave are `bald`. The word "beard" (the folder `Beards/`, a name's `Beard`) no longer stops a
+  moustache: Moustache, Machete, FurskinCurlyMoustache and BeardFurskinMoustache ("long stache", by its name and label)
+  read `moustache`. `PortraitFolderMath.HairWord` and `catalogue_words.hair_word`: `red` also for a true red hue (under
+  10 or over 340 degrees) above a saturation of 0.5, so Hair_BrightRed (#bf5656) is `red`; auburn and ginger browns (10
+  to 25 degrees) still need 0.6, and of the 57 hair colours only Hair_BrightRed's word moved. Tables rebuilt from the
+  player's copy (hand and census columns kept); tests in `LooksCensusTests` (every hair colour of `hairColours.csv` and
+  `lookGenes.csv`, and an edge list shared with `test_portrait_catalogue.py`), `PortraitLibraryTests`,
+  `PortraitAdjustTests`, `PortraitStageTests`; the Studio's line in `STUDIO-HANDOVER.md`. Left as they were (borderline,
+  their tags read the game's way): Bob, Cleopatra and Royalty's Mary `short` from their `Soldier` tag (a bob is `medium`
+  by its words), Rimsenal's Breaker `short` (Punk, Soldier), Curly `long` (tagged both `HairShort` and `HairLong`);
+  Rimsenal's Hime cut is `long` by its tag while its first wording says "short hair" (from "cut"). Not changed, found on
+  the way: the green hair genes read `blond` or `light brown` (Hair_LightGreen #48c928, Avaloi's Hair_PaleGreen, Alpha
+  Genes' AG_Hair_PaleGreen), because `HairWord` names a dyed hue only from 150 degrees; the orange ones read `blond` or
+  `light brown`.
 - **Done (5 December 2026, catalogue 14e159f3, the game's reading 42bcae7a; the Studio's request passed on by the player):
   every kind's look from its genes.** All 82 kinds checked against the player's copy (none left `guessed`); hex colours as
   the genes set them in the player's game (Rimsenal's Skin_BlueGray wins by load order); `FeaturesOf` reads 13 more genes

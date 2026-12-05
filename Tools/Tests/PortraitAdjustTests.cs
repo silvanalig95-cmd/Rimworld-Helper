@@ -176,6 +176,30 @@ public static class PortraitAdjustTests
           && PortraitAdjustMath.BodyTypeFor(PortraitBuild.Broad, PortraitSex.Male) == "Hulk" && PortraitAdjustMath.BodyTypeFor(PortraitBuild.Average, PortraitSex.Female) == "Female"
           && PortraitAdjustMath.BodyTypeFor(PortraitBuild.Average, PortraitSex.Male) == "Male", "the builds' body types");
 
+        // ---------------- The hairstyles and beards of the picture's word (the player's real defs) ----------------
+        // The adjuster chooses among the hairstyles and beards the reader gives the picture's word (PortraitReader.HairWordOf,
+        // BeardWordOf: the whole def, PortraitLibraryMath.HairFromDef and BeardFromDef), so a wrong word would offer a
+        // flower crown for "bald" or keep a moustache from "moustache".
+        var hairDefs = LooksCensusTests.Table(root, "hairs");
+        var beardDefs = LooksCensusTests.Table(root, "beards");
+        List<string> TagsOf(Dictionary<string, string> r) => r["styleTags"].Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+        PortraitHairStyle? HairWord(Dictionary<string, string> r) => PortraitLibraryMath.HairFromDef(r["defName"], r["label"], r["texPath"], TagsOf(r));
+        C(hairDefs.Count > 250 && beardDefs.Count > 40, "the player's hairstyles and beards (" + hairDefs.Count + ", " + beardDefs.Count + ")");
+        var forBald = hairDefs.Where(r => HairWord(r) == PortraitHairStyle.Bald).Select(r => r["defName"]).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        C(forBald.SequenceEqual(new[] { "Bald", "PatchyShave", "RoughShave", "Shaved" }), "a picture asking for bald: only the hairless styles (" + string.Join(", ", forBald) + ")");
+        var gene = hairDefs.Where(r => r["requiredGene"].Length > 0 && TagsOf(r).Contains("Shaved")).ToList();
+        C(gene.Count == 47 && gene.All(r => HairWord(r) != PortraitHairStyle.Bald),
+            "never a flower crown, a fungoid's cap or another gene hair tagged Shaved for bald (" + gene.Count + ")");
+        var hairBy = hairDefs.ToDictionary(r => r["defName"]);
+        C(HairWord(hairBy["Elder"]) == PortraitHairStyle.Short && HairWord(hairBy["Scatman"]) == PortraitHairStyle.Short && HairWord(hairBy["VHE_Frida"]) == null,
+            "the game's Elder and Scatman for short; Vanilla Hair Expanded's Frida by its texture's shape");
+        var forMoustache = beardDefs.Where(r => PortraitLibraryMath.BeardFromDef(r["defName"], r["label"], r["texPath"], TagsOf(r), r["noGraphic"] == "yes") == PortraitBeard.Moustache)
+            .Select(r => r["defName"]).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        C(forMoustache.SequenceEqual(new[] { "BeardFurskinMoustache", "FurskinCurlyMoustache", "Machete", "Moustache" }),
+            "a picture asking for a moustache: the moustaches (" + string.Join(", ", forMoustache) + ")");
+        var forFull = beardDefs.Where(r => PortraitLibraryMath.BeardFromDef(r["defName"], r["label"], r["texPath"], TagsOf(r), r["noGraphic"] == "yes") == PortraitBeard.Full).ToList();
+        C(forFull.Count > 30 && forFull.All(r => !r["defName"].Contains("Moustache") && r["defName"] != "Machete"), "a picture asking for a full beard: never a moustache alone");
+
         // ---------------- Hair colour: the nearest gene the game gives them, grey only by age ----------------
         var black = new PortraitColour(0.10f, 0.09f, 0.08f);
         var red = new PortraitColour(0.60f, 0.22f, 0.10f);
@@ -253,6 +277,11 @@ public static class PortraitAdjustTests
         C(game.Contains("balance.Arrived(") && game.IndexOf("balance.Arrived(", StringComparison.Ordinal) < game.IndexOf("PickAtArrival(p", StringComparison.Ordinal),
             "counted as made before the picture is picked, whatever comes after");
         C(game.Contains("GenesAllow(p, h)") && game.Contains("Weight(p, h)") && game.Contains("PawnStyleItemChooser.TotalStyleItemLikelihood"), "a hairstyle the genes, style and faith allow");
+        var reader = Src("UI/Faces/PortraitReader.cs");
+        C(game.Contains("if (PortraitReader.HairWordOf(h) != want) continue;") && game.Contains("if (PortraitReader.BeardWordOf(b) != want) continue;")
+          && reader.Contains("PortraitLibraryMath.HairFromDef(def.defName, def.label, def.texPath, def.styleTags)")
+          && reader.Contains("PortraitLibraryMath.BeardFromDef(def.defName, def.label, def.texPath, def.styleTags, false)"),
+            "the hairstyles and beards to choose from by the reader's words for the whole def");
         C(game.Contains("g.def.bodyType.HasValue") && game.Contains("ClothesFit("), "no build where a gene sets the body or the clothes don't fit");
         C(Src("UI/Faces/PortraitAboutWindow.cs").Contains("PortraitAdjust.PutBack(pawn, c)"), "every change undoable in About this picture");
         var keyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Portraits.xml"));

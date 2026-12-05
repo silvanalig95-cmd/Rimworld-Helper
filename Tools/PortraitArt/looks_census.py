@@ -258,6 +258,8 @@ def hair_from_words(tok):
         return 'long'
     if _has(tok, 'hawk') or _starts(tok, 'undercut') or (_is(tok, 'half', 'side') and _starts(tok, 'shave', 'cut')):
         return 'short'
+    if _starts(tok, 'balding'):
+        return 'short'
     if _starts(tok, 'bald', 'shave'):
         return 'bald'
     if _starts(tok, 'short', 'crop', 'buzz', 'spike', 'tuft', 'bowl', 'pixie', 'fringe', 'afro', 'crew', 'flattop') \
@@ -268,8 +270,28 @@ def hair_from_words(tok):
     return None
 
 
+def hair_from_def(name, label, tex, tags):
+    """PortraitLibraryMath.HairFromDef: the hair's own words and its tags together, but the tags never make it bald; a
+    Shaved or Bald tag its own words don't bear out is a culture's (Vanilla Races Expanded's gene hairs carry the game's
+    whole Shaved tag list), so then only its own words count. None where they don't tell (its texture is measured)."""
+    own = game_tokens(name, label, tex)
+    own_word = hair_from_words(own)
+    if own_word == 'bald':
+        return own_word
+    tags = [t for t in tags or [] if t]
+    if any(t.lower() in ('shaved', 'bald') for t in tags):
+        return own_word
+    word = hair_from_words(own + game_tokens(*tags))
+    return own_word if word == 'bald' else word
+
+
+def beard_from_def(name, label, tex, tags, none):
+    """PortraitLibraryMath.BeardFromDef."""
+    return beard_from_words(game_tokens(name, label, tex, *(tags or [])), none)
+
+
 def beard_from_words(tok, none):
-    """PortraitLibraryMath.BeardFromWords."""
+    """PortraitLibraryMath.BeardFromWords (the word "beard" itself says nothing of the shape)."""
     if none:
         return 'none'
     if _starts(tok, 'nobeard', 'clean') or (_is(tok, 'no') and _starts(tok, 'beard')):
@@ -277,7 +299,7 @@ def beard_from_words(tok, none):
     if _starts(tok, 'stubble', 'shadow', 'scruff'):
         return 'stubble'
     stache = _starts(tok, 'moustache', 'mustache', 'stache', 'handlebar', 'walrus')
-    if stache and not _starts(tok, 'chop', 'beard', 'full', 'goatee', 'dutch', 'braid', 'fork', 'side'):
+    if stache and not _starts(tok, 'chop', 'full', 'goatee', 'dutch', 'braid', 'fork', 'side'):
         return 'moustache'
     if _starts(tok, 'goatee', 'soul', 'chin', 'circle', 'anchor', 'short', 'patch') or _has(tok, 'vandyke') or \
             (_is(tok, 'van') and _is(tok, 'dyke')):
@@ -803,7 +825,7 @@ def build_items(looks, kinds, genes_of):
     for name, (pid, e) in looks.all('hair'):
         tags = lis(e, 'styleTags')
         tex = text(e, 'texPath')
-        word = hair_from_words(game_tokens(name, text(e, 'label'), tex, *tags))
+        word = hair_from_def(name, text(e, 'label'), tex, tags)
         own = hair_from_words(game_tokens(name, text(e, 'label'), tex))
         tables['hairs'].append({
             'defName': name, 'mod': pid, 'label': text(e, 'label'), 'word': word or '',
@@ -816,12 +838,13 @@ def build_items(looks, kinds, genes_of):
     for name, (pid, e) in looks.all('beard'):
         tags = lis(e, 'styleTags')
         none = text(e, 'noGraphic').lower() == 'true' or 'NoBeard' in tags
-        word = beard_from_words(game_tokens(name, text(e, 'label'), text(e, 'texPath'), *tags), none)
+        word = beard_from_def(name, text(e, 'label'), text(e, 'texPath'), tags, none)
         own = 'moustache' if 'MoustacheOnly' in tags and not none else \
             beard_from_words(game_tokens(name, text(e, 'label')), none)
+        own_word = beard_from_words(game_tokens(name, text(e, 'label'), text(e, 'texPath')), none)
         tables['beards'].append({
             'defName': name, 'mod': pid, 'label': text(e, 'label'), 'word': word,
-            'wordFrom': 'words' if own == word else 'tags',
+            'wordFrom': 'words' if own_word == word else 'tags',
             'looks': beard_looks(name, text(e, 'label'), tags, text(e, 'category'), own), 'wordedFrom': 'name',
             'styleGender': text(e, 'styleGender'), 'styleTags': ';'.join(tags), 'category': text(e, 'category'),
             'requiredGene': text(e, 'requiredGene'), 'noGraphic': 'yes' if none else '', 'texPath': text(e, 'texPath')})

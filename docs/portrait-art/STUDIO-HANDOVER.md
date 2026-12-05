@@ -57,6 +57,29 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **Fixed: how the game reads some hairstyles, beards and one hair colour (5 December 2026, after 0.431.0).** Found by
+  the looks catalogue (docs/HANDOFF.md, "Fixed (5 December 2026"). No column or file format changed.
+  - `catalogue_words.py` changed (the Studio's copy needs the sync): `hair_word` reads `red` also for a true red hue
+    (under 10 or over 340 degrees) above a saturation of 0.5; a reddish hue from 10 to 25 degrees (auburn, ginger brown)
+    still needs 0.6. So the game's own bright red gene, Hair_BrightRed (#bf5656, 0.55), is `red`, no longer `light
+    brown`; its reddish brown (#84532f, 25 degrees) stays `brown`. Of the 57 colours of `hairColours.csv` only
+    Hair_BrightRed's word moved (and its line in `lookGenes.csv`'s `forces`, "hair colour #bf5656 (red)"). `beard_of` no
+    longer lets the word "beard" stop a moustache (BeardFurskinMoustache is `moustache`), and `hair_style_of` reads
+    "balding" as `short`. Copied files changed the same way, line for line: `PortraitFolderMath.cs` (`HairWord`) and
+    `PortraitLibraryMath.cs` (`HairFromWords`, `BeardFromWords`, and the new `HairFromDef` and `BeardFromDef`, a hair's
+    and a beard's word from the whole def).
+  - The tables' words: `hairs.csv`, 50 hairs no longer `bald` (a tag never makes a hair bald; only Bald, Shaved,
+    PatchyShave and RoughShave are): Vanilla Races Expanded's 47 gene hairs tagged Shaved (46 now `wordFrom` `texture`,
+    `word` empty until the census measures them; the phytokins' Pixie `short` by its name), Vanilla Hair Expanded's
+    Frida (`texture`), the game's Elder and Scatman (`short`: hair left at the sides). `beards.csv`, Moustache, Machete,
+    FurskinCurlyMoustache and BeardFurskinMoustache ("long stache") `moustache`, no longer `full` (BeardFurskinMoustache's
+    first wording "a moustache, grown from fur").
+  - What reads differently: the game reads a person's hair and beard the same way (`PortraitReader`), so a person with
+    one of those 50 hairstyles is no longer matched as `bald`, a man with one of the four moustaches is `moustache`, and
+    the bright red gene's hair is `red` in `missing.csv`. The adjuster, for a picture's `hair` `bald`, now chooses only
+    among the four hairless styles, and for `beard` `moustache` among the four moustaches. A plan or a check that took
+    `bald` from `hairs.csv` for the highmates', phytokins', fungoids', sanguophages' and archons' gene hairs, or `full`
+    for those moustaches, should take the new words.
 - **The looks catalogue and the looks census (5 December 2026).** The player: "And looks catalog, yes, please. Go
   ahead." (docs/HANDOFF.md, "the looks catalogue").
   - New in the catalogue (section 4, "The looks catalogue"): `hairs.csv` (294), `beards.csv` (52), `tattoos.csv` (37),
@@ -434,7 +457,7 @@ by `looks_census.py`; UTF-8 without a byte-order mark, LF, comma-separated, quot
 - The words: `word` the record's word (hair `bald short medium long braids bun tied`, beard `none stubble moustache
   short full`, build `slim average heavy broad`, head `average narrow wide gaunt`, `heavy jaw`, `unusual`, colours by
   `catalogue_words`); `wordFrom` (hairs, beards) `words`, `tags` or `texture` (the game measures the hair's texture;
-  `word` empty until the census fills it from `measured`); `looks` a phrase, `wordedFrom` `name`, `label`, `description`
+  `word` empty until the census fills it from `measured`; a tag never makes a hair `bald`); `looks` a phrase, `wordedFrom` `name`, `label`, `description`
   (written again on every build) or `picture`, `hand` (kept); `notes` by hand.
 - Filled by the census (empty until the player runs it): `seen` how many of its people had it, `seenKinds`
   `kind=count;...` (the five commonest), `sheet` `<sheet file>#<cell>`, `measured` the hair's length by its texture;

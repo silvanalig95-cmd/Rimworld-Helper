@@ -145,7 +145,12 @@ namespace ColonyCouncil
             return l >= 85 ? "very fair" : l >= 75 ? "fair" : l >= 65 ? "light" : l >= 55 ? "medium" : l >= 45 ? "tan" : l >= 33 ? "brown" : "dark";
         }
 
-        /// <summary>A hair's colour in a word: black, brown, light brown, blond, red, grey, white, or its hue where it is dyed.</summary>
+        /// <summary>
+        /// A hair's colour in a word: black, brown, light brown, blond, red, grey, white, or its hue where it is dyed. Red is a
+        /// reddish hue of a saturation above 0.6 (auburn and ginger browns, 10° to 25°, are red only that strong), or a true
+        /// red hue (under 10° or over 340°, where no brown hair lies) above 0.5: the game's own bright red gene, #bf5656, is
+        /// 0.55, while its reddish brown (#84532f, 25°) and the muted rose browns stay brown.
+        /// </summary>
         public static string HairWord(PortraitColour c)
         {
             PortraitLibraryMath.Lab(c, out double l, out _, out _);
@@ -153,7 +158,7 @@ namespace ColonyCouncil
             if (l < 22) return "black";
             if (s < 0.15f) return l > 82 ? "white" : l > 45 ? "grey" : "black";
             if (h >= 150f && h <= 340f && s > 0.25f) return HueWord(c);
-            if ((h < 25f || h > 340f) && s > 0.6f) return "red";
+            if ((h < 25f || h > 340f) && s > 0.6f || (h < 10f || h > 340f) && s > 0.5f) return "red";
             if (l > 68) return "blond";
             return l > 45 ? "light brown" : "brown";
         }

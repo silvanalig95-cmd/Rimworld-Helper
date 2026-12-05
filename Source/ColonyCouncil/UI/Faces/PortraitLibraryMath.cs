@@ -966,8 +966,9 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The hair from its def's words, or null where they don't say: braids; a bun or a knot; tied (a ponytail, pigtails,
-        /// bunches); long (long, dreadlocks, locks, flowing); short (a mohawk, half or side shaved, a crop, a buzz, spikes,
-        /// a tuft, an afro); medium (a bob, shoulder length); bald (bald, shaved).
+        /// bunches); long (long, dreadlocks, locks, flowing); short (a mohawk, half or side shaved, balding, a crop, a buzz,
+        /// spikes, a tuft, an afro); medium (a bob, shoulder length); bald (bald, shaved). Balding is short: the game's Elder
+        /// and Scatman keep their hair at the sides.
         /// </summary>
         public static PortraitHairStyle? HairFromWords(List<string> tokens)
         {
@@ -977,11 +978,33 @@ namespace ColonyCouncil
             if (Is(tokens, "bun", "buns", "knot", "topknot") || Starts(tokens, "bun")) return PortraitHairStyle.Bun;
             if (Starts(tokens, "long", "dread", "locks", "flowy", "mane")) return PortraitHairStyle.Long;
             if (Has(tokens, "hawk") || Starts(tokens, "undercut") || Is(tokens, "half", "side") && Starts(tokens, "shave", "cut")) return PortraitHairStyle.Short;
+            if (Starts(tokens, "balding")) return PortraitHairStyle.Short;
             if (Starts(tokens, "bald", "shave")) return PortraitHairStyle.Bald;
             if (Starts(tokens, "short", "crop", "buzz", "spike", "tuft", "bowl", "pixie", "fringe", "afro", "crew", "flattop")
                 || Is(tokens, "cut", "recruit", "military", "soldier")) return PortraitHairStyle.Short;
             if (Is(tokens, "bob", "medium", "shoulder") || Starts(tokens, "bob")) return PortraitHairStyle.Medium;
             return null;
+        }
+
+        /// <summary>
+        /// A hairstyle's word from its def, as the portraits read it on a person and the looks census writes it: its own words
+        /// (name, label, texture path) and its style tags together (<see cref="HairFromWords"/>), but the tags never make a hair
+        /// bald. A Shaved or Bald tag on a hair whose own words don't say so is there for the cultures that may wear it, not for
+        /// its look (Vanilla Races Expanded gives its gene hairs, the flower crowns and fungoid caps among them, the game's whole
+        /// Shaved tag list; Vanilla Hair Expanded's Frida carries it too), so then only its own words count. Null where they
+        /// don't tell: its front texture is measured.
+        /// </summary>
+        public static PortraitHairStyle? HairFromDef(string defName, string label, string texPath, IEnumerable<string> tags)
+        {
+            var own = Tokens(defName, label, texPath);
+            var ownWord = HairFromWords(own);
+            if (ownWord == PortraitHairStyle.Bald) return ownWord;
+            var tagList = tags?.Where(t => !string.IsNullOrEmpty(t)).ToArray() ?? new string[0];
+            if (tagList.Any(t => string.Equals(t, "Shaved", StringComparison.OrdinalIgnoreCase) || string.Equals(t, "Bald", StringComparison.OrdinalIgnoreCase)))
+                return ownWord;
+            own.AddRange(Tokens(tagList));
+            var word = HairFromWords(own);
+            return word == PortraitHairStyle.Bald ? ownWord : word;
         }
 
         /// <summary>Where the hair reaches in its front texture, as a share of its height from the top: from here down long (past the jaw), from <see cref="MediumFrom"/> medium.</summary>
@@ -1013,7 +1036,10 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The beard from its def's words: none where the game draws none; stubble for stubble, a shadow; a moustache for a
-        /// moustache alone; short for a goatee, a soul patch, a chin beard, a circle, an anchor; else full.
+        /// moustache alone (the game's MoustacheOnly tag among the words), not with chops, a goatee, braids or a fork; short for
+        /// a goatee, a soul patch, a chin beard, a circle, an anchor; else full. The word "beard" itself says nothing of the
+        /// shape: every beard's texture lies in a folder Beards/, and many names and tags start with it (BeardMoustache,
+        /// BeardFurskinMoustache, BeardUrban).
         /// </summary>
         public static PortraitBeard BeardFromWords(List<string> tokens, bool none)
         {
@@ -1022,9 +1048,17 @@ namespace ColonyCouncil
             if (Starts(tokens, "nobeard", "clean") || Is(tokens, "no") && Starts(tokens, "beard")) return PortraitBeard.None;
             if (Starts(tokens, "stubble", "shadow", "scruff")) return PortraitBeard.Stubble;
             bool stache = Starts(tokens, "moustache", "mustache", "stache", "handlebar", "walrus");
-            if (stache && !Starts(tokens, "chop", "beard", "full", "goatee", "dutch", "braid", "fork", "side")) return PortraitBeard.Moustache;
+            if (stache && !Starts(tokens, "chop", "full", "goatee", "dutch", "braid", "fork", "side")) return PortraitBeard.Moustache;
             if (Starts(tokens, "goatee", "soul", "chin", "circle", "anchor", "short", "patch") || Has(tokens, "vandyke") || Is(tokens, "van") && Is(tokens, "dyke")) return PortraitBeard.Short;
             return PortraitBeard.Full;
+        }
+
+        /// <summary>A beard's word from its def (name, label, texture path and style tags), as the portraits read it on a person and the looks census writes it.</summary>
+        public static PortraitBeard BeardFromDef(string defName, string label, string texPath, IEnumerable<string> tags, bool noGraphic)
+        {
+            var words = new List<string> { defName, label, texPath };
+            if (tags != null) words.AddRange(tags);
+            return BeardFromWords(Tokens(words.ToArray()), noGraphic);
         }
 
         /// <summary>The build from the body type's words: thin, slim or lean is slim; fat or heavy heavy; hulk, broad or muscular broad; else average.</summary>
