@@ -946,6 +946,16 @@ namespace ColonyCouncil
         public PortraitEffectsMode portraitEffects = PortraitEffectsMode.Everywhere;
         /// <summary>Phase 6: the large portrait's painted picture blinks and shows the person's mood and what happens to them, where those expressions are painted.</summary>
         public bool portraitFaces = true;
+        /// <summary>
+        /// The painted expressions not used (UI/Faces/PortraitPainted.cs), their words with commas between: the smile by default
+        /// (the player, 5 December 2026). Kept as the words switched off, so an expression added later is used.
+        /// </summary>
+        public string portraitPaintedFacesOff = PortraitLifeMath.FacesOffByDefault;
+        /// <summary>
+        /// The painted conditions used in place of the picture (UI/Faces/PortraitPainted.cs), their words with commas between:
+        /// none by default (the player, 5 December 2026). Kept as the words switched on, so a condition added later is not used.
+        /// </summary>
+        public string portraitPaintedConditionsOn = PortraitLifeMath.ConditionsOnByDefault;
         /// <summary>Phase 6: the backdrop behind the large portrait alive: the weather outdoors, a fire's flicker indoors.</summary>
         public bool portraitBackdropAlive = true;
         /// <summary>The player's portrait library folder (records.xml and the pictures, UI/Faces/PortraitFolder.cs); empty: none.</summary>
@@ -1472,6 +1482,14 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref portraitDepth, "portraitDepth", PortraitDepthMode.Subtle);
             Scribe_Values.Look(ref portraitEffects, "portraitEffects", PortraitEffectsMode.Everywhere);
             Scribe_Values.Look(ref portraitFaces, "portraitFaces", true);
+            // An older settings file or save without them reads the defaults: blink, frown and pain, and no painted condition.
+            Scribe_Values.Look(ref portraitPaintedFacesOff, "portraitPaintedFacesOff", PortraitLifeMath.FacesOffByDefault);
+            Scribe_Values.Look(ref portraitPaintedConditionsOn, "portraitPaintedConditionsOn", PortraitLifeMath.ConditionsOnByDefault);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                portraitPaintedFacesOff ??= PortraitLifeMath.FacesOffByDefault;
+                portraitPaintedConditionsOn ??= PortraitLifeMath.ConditionsOnByDefault;
+            }
             Scribe_Values.Look(ref portraitBackdropAlive, "portraitBackdropAlive", true);
             Scribe_Values.Look(ref portraitDelete, "portraitDelete", PortraitDeleteMode.Bin);
             Scribe_Values.Look(ref hudShown, "hudShown", true);

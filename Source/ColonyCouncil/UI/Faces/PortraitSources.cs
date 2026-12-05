@@ -99,14 +99,15 @@ namespace ColonyCouncil
         /// <summary>
         /// The picture to draw for a person now (<paramref name="pic"/>: theirs from <see cref="For"/> or
         /// <see cref="ForStage"/>): while something they go through has a painted picture of theirs (asleep, wounded, ill ...;
-        /// the most serious that has one), that picture in its place, where the setting "What they go through, on their
-        /// portraits" shows on this kind of portrait (<paramref name="large"/>: the large portrait, the colonist card). The
-        /// picture itself while the condition's loads. Only for drawing: deleting, training and the window about a picture
-        /// take the picture itself.
+        /// the most serious that has one and is used), that picture in its place, where the setting "What they go through, on
+        /// their portraits" shows on this kind of portrait (<paramref name="large"/>: the large portrait, the colonist card).
+        /// None where the setting "Painted conditions used" uses none (<see cref="PortraitPainted.Conditions"/>, the default):
+        /// the drawn effects show what they go through. The picture itself while the condition's loads. Only for drawing:
+        /// deleting, training and the window about a picture take the picture itself.
         /// </summary>
         public static PortraitPicture Shown(Pawn p, PortraitPicture pic, bool large)
         {
-            if (p == null || pic?.texture == null || string.IsNullOrEmpty(pic.name) || !PortraitEffects.On(large)) return pic;
+            if (p == null || pic?.texture == null || string.IsNullOrEmpty(pic.name) || !PortraitEffects.On(large) || PortraitPainted.Conditions.Count == 0) return pic;
             try
             {
                 var lib = PortraitLibrary.Source;

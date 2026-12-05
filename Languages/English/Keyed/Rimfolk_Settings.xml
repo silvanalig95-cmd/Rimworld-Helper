@@ -210,6 +210,8 @@
   <CC_SetUI_GoToPage_Tip>Open this page at this heading.</CC_SetUI_GoToPage_Tip>
   <CC_SetUI_Changed_Tip>Changed from the defaults on this page: {0}</CC_SetUI_Changed_Tip>
   <CC_SetUI_SlowButtonsHome>They're already in their usual place.</CC_SetUI_SlowButtonsHome>
+  <CC_SetUI_WordsOn>{0} of {1} on</CC_SetUI_WordsOn>
+  <CC_SetUI_NoneOn>none</CC_SetUI_NoneOn>
 
   <!-- Presets -->
   <CC_SetPreset_Header>Presets</CC_SetPreset_Header>

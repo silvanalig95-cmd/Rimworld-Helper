@@ -1,6 +1,6 @@
 # Rimfolk portraits: the guide
 
-Last changed: 5 December 2026 (the catalogue's kinds checked against their real genes: the animal-headed and other fantasy races drawn whole, without a human body under the head, and a new `body` column the Studio's planner can use; a god's place backdrop only in a room given to the god, not behind everyone in a living
+Last changed: 5 December 2026 (two settings, "Painted expressions used" and "Painted conditions used", choose which painted versions the game shows and asks for in `variants-wanted.csv`: by default blink, frown and pain, and no conditions; the catalogue's kinds checked against their real genes: the animal-headed and other fantasy races drawn whole, without a human body under the head, and a new `body` column the Studio's planner can use; a god's place backdrop only in a room given to the god, not behind everyone in a living
 room where a piece is dedicated; 3 December 2026: in "About this picture" a click or right-click on a picture shows one of the next pictures for them or deletes it for good; 2 December 2026: the review of the portraits in the game: a picture made for one of your people by name shows for them on the starting pawns' page already and never for a namesake of the other sex, "Choose another picture" is greyed out where their picture is the only one that fits, and a creature with no picture is listed in `missing.csv` even before the library has any creature pictures; 28 November 2026: the catalogue has looks for the other mods' animals and creatures too, waves 3 and 4, so Rimfolk Studio can plan their pictures; 0.318.4: "Pick again" for one colonist on the large portrait's menu, and once for every colonist in the settings; 0.306.1: no Pokémon in missing.csv; 0.306.0: a new picture that fits one of your people nearly exactly becomes theirs by itself; 0.305.0: dismiss a variant from the large portrait's menu, and a picture made for a name is free in a save where no one has that name; 0.304.0: painted conditions such as asleep or wounded, and the game's people list `people.csv`; before it the lists, styles and scripts come with Rimfolk Studio; before it the characters' fourth round, the creatures' variety round, pointed ears for the fantasy races, the Pokémon out of the creature lists, and 0.303.0: the gods' pictures). This guide is
 kept up to date with every change to the portrait kit (the player, 23 November 2026: "keeps the whole step-by-step
 procedure on track and documented with what it does ... when it changes, please update it"). It comes with every kit
@@ -93,12 +93,14 @@ In `library\`:
 7. **Depth maps (optional): Make-DepthMaps.cmd.** A depth map for each new backdrop, so the large portrait's backdrop
    moves a little with the mouse. Writes the records.
 8. **Variants (optional): Make-Variants.cmd.** Once set up (SETUP 10: FLUX.1 Kontext Dev and its exported workflow), it
-   runs by itself: it reads `variants-wanted.csv` (the game writes it when you save: the expressions blink, smile,
-   frown and pain for the pictures your people hold, a mark variant when someone gets a mark, such as a lost left eye,
-   and for your own people the conditions: asleep, tired, hurt, wounded, ill, freezing, then overheated, starving,
-   drunk, breaking and unconscious), your colonists first, makes each variant once into the library and writes
-   the records. A variant is never
-   made twice unless you delete it in the game.
+   runs by itself: it reads `variants-wanted.csv` (the game writes it when you save: the expressions for the pictures
+   your people hold, a mark variant when someone gets a mark, such as a lost left eye, and for your own people the
+   conditions), your colonists first, makes each variant once into the library and writes the records. A variant is
+   never made twice unless you delete it in the game. Which expressions and conditions the game asks for is set in
+   Rimfolk's settings: **Painted expressions used** (blink, smile, frown and pain; by default blink, frown and pain)
+   and **Painted conditions used** (asleep, tired, hurt, wounded, ill, freezing, overheated, starving, drunk, breaking
+   and unconscious; by default none, so the effects drawn over the portrait show them). One switched off is never
+   asked for and never shown, even where it is already painted.
 9. **In the game:** Rimfolk's settings, **Reload the library**. The game also reads it at start-up and whenever a game
    starts or a save loads; nothing is looked at while you play.
 

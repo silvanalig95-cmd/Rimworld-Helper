@@ -25,7 +25,9 @@ namespace ColonyCouncil
     /// tired, hurt, wounded, ill, freezing, then overheated, starving, drunk, breaking, unconscious; no instruction, Rimfolk
     /// Studio words them itself; the player, 25
     /// November 2026: "lightly wounded, heavily wounded, ill, freezing, sleeping etc. are much more likely and also
-    /// generically applicable"). For each notable's picture: its expressions (priority 2).</item>
+    /// generically applicable"). For each notable's picture: its expressions (priority 2). Only the expressions and
+    /// conditions the settings "Painted expressions used" and "Painted conditions used" use (<see cref="PortraitPainted"/>;
+    /// by default blink, frown and pain, and no condition).</item>
     /// <item>Written to the library folder's <c>variants-wanted.csv</c> on saving the game (as missing.csv is), on a worker
     /// thread: the list as it is now, never a version the library has (records.xml read again just before, so one made in
     /// the meantime is done), the date each was first wanted kept from the file; written safely and tried again a few times
@@ -72,9 +74,10 @@ namespace ColonyCouncil
             var shownRec = lib.RecordAt(shown) ?? rootRec;
             // An artificial arm leaves the head as it was: its picture's expressions show over it until it has its own.
             string facesOf = shownRec.IsMarkVariant && PortraitLibraryMath.HeadUnchanged(shownRec.variant) && lib.ExpressionNamesOf(shownRec.name).Count == 0 ? rootRec.name : shownRec.name;
+            // Only the expressions and conditions the settings use ("Painted expressions used", "Painted conditions used").
             var facesFile = PortraitFolder.RecordNamed(facesOf);
             if (facesFile != null)
-                foreach (var w in PortraitVariantsMath.ExpressionsWanted(lib.ExpressionNamesOf(facesOf).Keys.ToList()))
+                foreach (var w in PortraitVariantsMath.ExpressionsWanted(lib.ExpressionNamesOf(facesOf).Keys.ToList(), PortraitPainted.Faces))
                     list.Add(Row(facesFile, w, who, priority, rank));
             if (rank == Notable) return list;
             var marks = PortraitReader.MarksOf(p);
@@ -84,7 +87,7 @@ namespace ColonyCouncil
             // The conditions of the version shown for them: the whole picture as they are then, a lost eye or an arm with it.
             var shownFile = PortraitFolder.RecordNamed(shownRec.name);
             if (shownFile != null)
-                foreach (var w in PortraitVariantsMath.ConditionsWanted(lib.ConditionNamesOf(shownRec.name).Keys.ToList()))
+                foreach (var w in PortraitVariantsMath.ConditionsWanted(lib.ConditionNamesOf(shownRec.name).Keys.ToList(), PortraitPainted.Conditions))
                     list.Add(Row(shownFile, w, who, priority, rank));
             return list;
         }

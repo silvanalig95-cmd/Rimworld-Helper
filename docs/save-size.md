@@ -8,7 +8,7 @@ generous guesses; sizes are rough XML sizes. Caps named as constants are read fr
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
 Saved collections found: 884; modelled: 884; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,159 KB** after two, **4,667 KB** after five.
+Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,160 KB** after two, **4,667 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -70,7 +70,7 @@ Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,159 KB** aft
 | `Peoples/Events3/RoadGang.cs:road` | the road gang's road, two wide across the map, while its camp stands | fixed | 600 | 600 | 600 | 14.6 |
 | `Social/Groups/GroupTracker.cs:groups` | groups of 3 to 9, the dead and departed dropped daily, ended below two | cap | 6 | 6 | 6 | 14.6 |
 | `Social/Bonds.cs:pairs` | one short line per pair of colonists who met, pairs not both among the colony's people for 60 days dropped daily | pairs | 209 | 209 | 209 | 14.3 |
-| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 455 | 455 | 455 | 14.2 |
+| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 457 | 457 | 457 | 14.3 |
 | `CouncilGameComponent.cs:history` | a sample a day, 120 days | window | 60 | 120 | 120 | 14.1 |
 | `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent), WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 13.7 |
 | `Animals/AnimalBook.cs:marks` | a temperament for each named or bonded animal, AnimalNatureMath.MaxMarks at most, let go 120 days after last seen | cap | 30 | 60 | 150 | 13.2 |

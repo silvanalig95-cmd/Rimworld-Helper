@@ -152,16 +152,19 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The condition whose painted picture shows for the person now (<paramref name="has"/>: their picture has it, made),
-        /// or "": the most serious that holds (<see cref="PortraitLifeMath.ConditionWanted"/>), kept a few seconds before a
-        /// lighter one or none takes its place (<see cref="PortraitLifeMath.ConditionStep"/>).
+        /// or "": the most serious that holds and is used (<see cref="PortraitLifeMath.ConditionWanted(PortraitCondition, Func{string, bool}, ICollection{string})"/>;
+        /// the setting "Painted conditions used", <see cref="PortraitPainted.Conditions"/>), kept a few seconds before a
+        /// lighter one or none takes its place (<see cref="PortraitLifeMath.ConditionStep(string, string, float, float, ICollection{string})"/>);
+        /// one switched off goes at once.
         /// </summary>
         public static string PaintedFor(Pawn p, Func<string, bool> has)
         {
             if (p == null) return "";
             float now = Time.realtimeSinceStartup;
             var e = EntryOf(p, now);
-            string want = PortraitLifeMath.ConditionWanted(e.condition, has);
-            string next = PortraitLifeMath.ConditionStep(e.painted, want, e.paintedSince, now);
+            var used = PortraitPainted.Conditions;
+            string want = PortraitLifeMath.ConditionWanted(e.condition, has, used);
+            string next = PortraitLifeMath.ConditionStep(e.painted, want, e.paintedSince, now, used);
             if (next != e.painted)
             {
                 e.painted = next;
@@ -170,9 +173,11 @@ namespace ColonyCouncil
             return e.painted;
         }
 
-        /// <summary>The painted condition shown for the person now ("" none), for the window about a picture.</summary>
+        /// <summary>The painted condition shown for the person now ("" none, or one switched off since), for the window about a picture.</summary>
         public static string PaintedNow(Pawn p) =>
-            p != null && entries.TryGetValue(p.thingIDNumber, out var e) && Time.realtimeSinceStartup - e.paintedDrawnAt < 1f ? e.painted : "";
+            p != null && entries.TryGetValue(p.thingIDNumber, out var e) && Time.realtimeSinceStartup - e.paintedDrawnAt < 1f && PortraitPainted.Conditions.Contains(e.painted)
+                ? e.painted
+                : "";
 
         /// <summary>The painted condition was drawn for the person this frame: its drawn effect is toned down over it.</summary>
         public static void PaintedShown(Pawn p)

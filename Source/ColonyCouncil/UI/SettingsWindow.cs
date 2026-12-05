@@ -387,6 +387,9 @@ namespace ColonyCouncil
                 case SettingKind.Action:
                     ActionRow(s, e, t, x, y, width, on);
                     break;
+                case SettingKind.Words:
+                    WordsRow(s, e, t, x, y, width, on);
+                    break;
             }
             if (noteH > 0f)
             {
@@ -397,8 +400,8 @@ namespace ColonyCouncil
                 Text.Font = GameFont.Small;
             }
             if (yearH > 0f) PaceSettingsLook.DrawYear(e.id, x, y + controlH + noteH, width, on);
-            // Choices and actions carry their tooltips on their parts.
-            if (e.kind != SettingKind.Choice && e.kind != SettingKind.Action)
+            // Choices, actions and rows of words carry their tooltips on their parts.
+            if (e.kind != SettingKind.Choice && e.kind != SettingKind.Action && e.kind != SettingKind.Words)
             {
                 string tip = Tip(e, t);
                 if (!tip.NullOrEmpty()) TooltipHandler.TipRegion(new Rect(x, y, width, controlH + noteH), tip);
@@ -414,6 +417,7 @@ namespace ColonyCouncil
                 case SettingKind.Choice: return ChoiceInline(t, width) ? ButtonH + 2f : LineH + ButtonH + 4f;
                 case SettingKind.Dropdown: return DropdownBeside(width) ? ButtonH + 2f : LineH + ButtonH + 4f;
                 case SettingKind.Action: return ButtonH + 4f;
+                case SettingKind.Words: return LineH + 2f + WordsHeight(t, width);
                 default: return LineH;
             }
         }
@@ -578,6 +582,82 @@ namespace ColonyCouncil
             Find.WindowStack.Add(new FloatMenu(menu));
         }
 
+        // ---------------- A row of words ----------------
+
+        private const float ChipH = 24f, ChipGap = 6f, ChipBox = 14f;
+
+        /// <summary>A word's chip: the game's check box, the word and a margin.</summary>
+        private static float ChipWidth(string label)
+        {
+            Text.Font = GameFont.Small;
+            return Mathf.Ceil(Text.CalcSize(label ?? "").x) + ChipBox + 22f;
+        }
+
+        /// <summary>Where each word's chip goes from (<paramref name="x"/>, <paramref name="y"/>), in the words' order, running on to the next line where the next one doesn't fit.</summary>
+        private static Rect[] WordChips(Texts t, float x, float y, float width)
+        {
+            var at = new Rect[t.options.Length];
+            float cx = 0f, cy = 0f;
+            for (int i = 0; i < at.Length; i++)
+            {
+                float w = Mathf.Min(width, ChipWidth(t.options[i]));
+                if (cx > 0f && cx + w > width)
+                {
+                    cx = 0f;
+                    cy += ChipH + ChipGap;
+                }
+                at[i] = new Rect(x + cx, y + cy, w, ChipH);
+                cx += w + ChipGap;
+            }
+            return at;
+        }
+
+        private static float WordsHeight(Texts t, float width)
+        {
+            var at = WordChips(t, 0f, 0f, width);
+            return at.Length == 0 ? 0f : at[at.Length - 1].yMax + 2f;
+        }
+
+        /// <summary>
+        /// A row of words, each on or off (the painted versions used): its label with how many are on at its right, then a chip
+        /// for each word with the game's check box in it, gold while on; a click switches it. Greyed while what it needs is off.
+        /// </summary>
+        private static void WordsRow(CouncilSettings s, SettingEntry e, Texts t, float x, float y, float width, bool on)
+        {
+            string value = SettingsAccess.Get(s, e.id) as string ?? "";
+            int count = SettingsWordsMath.OnOf(value, e.listsOff, e.options).Count;
+            string counted = "CC_SetUI_WordsOn".Translate(count, e.options.Length).Resolve();
+            float cw = UiKit.KeptWidth(counted, GameFont.Tiny) + 4f;
+            var lr = new Rect(x, y, width, LineH);
+            UiKit.LabelFit(new Rect(x, y, width - cw - 8f, LineH), t.label, on ? Color.white : UiKit.Dim);
+            UiKit.LabelFit(new Rect(x + width - cw, y, cw, LineH), counted, on ? UiKit.Faint : UiKit.Dim, GameFont.Tiny, TextAnchor.MiddleRight);
+            string tip = Tip(e, t);
+            if (!tip.NullOrEmpty()) TooltipHandler.TipRegion(lr, tip);
+            var at = WordChips(t, x, y + LineH + 2f, width);
+            for (int i = 0; i < at.Length; i++)
+            {
+                bool isOn = SettingsWordsMath.On(value, e.options[i], e.listsOff);
+                if (WordChip(at[i], t.options[i], isOn, on, t.optionTips[i]))
+                    Changed(s, e, SettingsWordsMath.Switched(value, e.options[i], !isOn, e.listsOff, e.options));
+            }
+        }
+
+        /// <summary>One word of a row of words: the game's check box and the word in a chip, lit gold while on. True when clicked while the row is in use.</summary>
+        private static bool WordChip(Rect r, string label, bool isOn, bool enabled, string tip)
+        {
+            bool over = enabled && Mouse.IsOver(r);
+            UiKit.ChipBack(r, isOn && enabled, over);
+            var box = new Rect(r.x + 7f, r.y + Mathf.Round((r.height - ChipBox) / 2f), ChipBox, ChipBox);
+            GUI.color = enabled ? Color.white : UiKit.Dim;
+            GUI.DrawTexture(box, isOn ? Widgets.CheckboxOnTex : Widgets.CheckboxOffTex);
+            GUI.color = Color.white;
+            UiKit.LabelFit(new Rect(box.xMax + 6f, r.y, r.xMax - box.xMax - 9f, r.height), label, !enabled ? UiKit.Dim : isOn ? UiKit.Gold : over ? UiKit.Ink : UiKit.Faint);
+            if (!tip.NullOrEmpty()) TooltipHandler.TipRegion(r, tip);
+            if (!enabled || !Widgets.ButtonInvisible(r, false)) return false;
+            (isOn ? SoundDefOf.Checkbox_TurnedOff : SoundDefOf.Checkbox_TurnedOn).PlayOneShotOnCamera();
+            return true;
+        }
+
         private static void ActionRow(CouncilSettings s, SettingEntry e, Texts t, float x, float y, float width, bool on)
         {
             float oneW = Mathf.Min(width, 360f);
@@ -716,7 +796,10 @@ namespace ColonyCouncil
             {
                 t.options[i] = SettingsAccess.OptionLabel(e, e.options[i]);
                 string tipKey = e.optionPrefix + e.options[i] + "_Tip";
-                t.optionTips[i] = tipKey.CanTranslate() ? tipKey.Translate().Resolve() : null;
+                string word = e.options[i];
+                t.optionTips[i] = e.optionTipPrefixes != null
+                    ? string.Join("\n\n", e.optionTipPrefixes.Select(p => p + word).Where(k => k.CanTranslate()).Select(k => k.Translate().Resolve()))
+                    : tipKey.CanTranslate() ? tipKey.Translate().Resolve() : null;
                 t.optionNotes[i] = e.notePrefix != null ? (e.notePrefix + e.options[i]).Translate().Resolve() : null;
             }
             var hay = new List<string> { t.label, t.tip, t.note, SectionLabel(e.section) };

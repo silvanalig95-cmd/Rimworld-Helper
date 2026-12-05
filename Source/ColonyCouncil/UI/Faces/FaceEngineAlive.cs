@@ -93,7 +93,9 @@ namespace ColonyCouncil
         /// <summary>
         /// The face the person's picture shows now, where it has expressions painted and "Blinking and expressions" is on: the
         /// face wanted by what they go through, held and faded (<see cref="PortraitLifeMath.Step"/>), a blink over it now and
-        /// then; the expressions it needs made one at a time as they are first needed. Else the plain picture.
+        /// then; the expressions it needs made one at a time as they are first needed. Only the expressions the setting
+        /// "Painted expressions used" uses (<see cref="PortraitPainted.Faces"/>): one switched off is never chosen or made, and
+        /// goes at once if it shows. Else the plain picture.
         /// </summary>
         private static FaceDraw FacesNow(Pawn p, Staged s)
         {
@@ -102,6 +104,8 @@ namespace ColonyCouncil
             {
                 var has = PortraitLibrary.Source.ExpressionsOf(s.picture);
                 if (has == null) return Plain;
+                var used = PortraitPainted.Faces;
+                if (used.Count == 0) return Plain;
                 float now = Time.realtimeSinceStartup;
                 if (!lives.TryGetValue(p.thingIDNumber, out var life))
                 {
@@ -115,11 +119,13 @@ namespace ColonyCouncil
                     life.feeling = FeelingOf(p);
                 }
                 var st = life.state;
+                // A face switched off in the settings since it showed goes at once.
+                PortraitLifeMath.LetGo(st, used);
                 // The face wanted, and moved on where the hold allows, a few times a second (the first time at once).
                 if (now >= life.stepUntil || !st.started)
                 {
                     life.stepUntil = now + StepEvery;
-                    life.want = PortraitLifeMath.Want(life.feeling, w => has.ContainsKey(w) && !s.facesFailed.Contains(w), st.shown, out var why);
+                    life.want = PortraitLifeMath.Want(life.feeling, w => has.ContainsKey(w) && !s.facesFailed.Contains(w), used, st.shown, out var why);
                     PortraitLifeMath.Step(st, life.want, why, now);
                 }
                 // A face not made yet: its fade waits for it, the face before (or the plain picture) shown meanwhile.
@@ -128,10 +134,11 @@ namespace ColonyCouncil
                     st.fadeFrom = now;
                     if (!Ready(s, st.from)) st.from = "";
                 }
-                if (staging == null) MakeFace(s, has, st.shown, st.from, life.want);
+                if (staging == null) MakeFace(s, has, used, st.shown, st.from, life.want);
                 float faded = PortraitLifeMath.Faded(st, now);
                 // A blink now and then over a face with its eyes open (the blinks are counted on whatever shows, so they keep their pace).
-                bool blink = has.ContainsKey("blink") && PortraitLifeMath.Blinking(st, Clock, p.thingIDNumber) && PortraitLifeMath.MayBlink(st, faded) && Ready(s, "blink");
+                bool blink = used.Contains("blink") && has.ContainsKey("blink") && PortraitLifeMath.Blinking(st, Clock, p.thingIDNumber) && PortraitLifeMath.MayBlink(st, faded)
+                             && Ready(s, "blink");
                 if (blink) return new FaceDraw { before = "blink", now = "blink", faded = 1f };
                 return new FaceDraw { before = st.from, now = st.shown, faded = faded };
             }
@@ -145,26 +152,28 @@ namespace ColonyCouncil
         /// <summary>The plain picture, or an expression already made for this picture.</summary>
         private static bool Ready(Staged s, string word) => string.IsNullOrEmpty(word) || s.faces.ContainsKey(word);
 
-        /// <summary>The face the large portrait shows for a person now, between blinks (an expression's word, "" for the plain picture), or null where it hasn't shown them alive.</summary>
+        /// <summary>The face the large portrait shows for a person now, between blinks (an expression's word, "" for the plain picture, also for one switched off since), or null where it hasn't shown them alive.</summary>
         public static string FaceNow(Pawn p)
         {
             if (p == null || !FacesOn || !lives.TryGetValue(p.thingIDNumber, out var life) || !life.state.started) return null;
-            return life.state.shown ?? "";
+            string shown = life.state.shown ?? "";
+            return shown.Length == 0 || PortraitPainted.Faces.Contains(shown) ? shown : "";
         }
 
         /// <summary>
         /// The next expression this picture needs made, one at a time with the pictures: the face shown, the blink, the face
         /// it fades from, the face wanted next; each picture asked of the store (loaded when first asked, kept while shown).
+        /// Only those used (<paramref name="used"/>): one switched off in the settings is never made.
         /// </summary>
-        private static void MakeFace(Staged s, IReadOnlyDictionary<string, PictureFile> has, string shown, string from, string want)
+        private static void MakeFace(Staged s, IReadOnlyDictionary<string, PictureFile> has, ICollection<string> used, string shown, string from, string want)
         {
-            if (!TryFace(s, has, shown) && !TryFace(s, has, "blink") && !TryFace(s, has, from)) TryFace(s, has, want);
+            if (!TryFace(s, has, used, shown) && !TryFace(s, has, used, "blink") && !TryFace(s, has, used, from)) TryFace(s, has, used, want);
         }
 
-        /// <summary>Starts making one expression where it is painted, not made yet and its picture is loaded; true where it was started.</summary>
-        private static bool TryFace(Staged s, IReadOnlyDictionary<string, PictureFile> has, string word)
+        /// <summary>Starts making one expression where it is painted and used, not made yet and its picture is loaded; true where it was started.</summary>
+        private static bool TryFace(Staged s, IReadOnlyDictionary<string, PictureFile> has, ICollection<string> used, string word)
         {
-            if (Ready(s, word) || s.facesFailed.Contains(word) || !has.TryGetValue(word, out var file)) return false;
+            if (Ready(s, word) || s.facesFailed.Contains(word) || !used.Contains(word) || !has.TryGetValue(word, out var file)) return false;
             var tex = PortraitStore.Get(file);
             if (tex == null)
             {
