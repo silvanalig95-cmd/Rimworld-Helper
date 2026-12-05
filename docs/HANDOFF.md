@@ -1307,6 +1307,53 @@ most sense." So, in this order, three builds at a time:
   open ground with nothing lying on it and not in a growing zone, that the one carrying the wood can reach. The same for
   all signal fires (they share the cell), and the texts' "by the gate" stays true or reads "by the mailbag" where there
   is one. A test of the order (mailbag, gate, trade spot). Nothing to add from other mods. Waiting for the player's go.
+- **To do when the player asks (5 December 2026): the large portrait's effects made by code, more of them and with
+  variation.** The player: "I see that there is a kind of rain animation in the backdrop of images when it's actually
+  raining and they're in the rain. I like this a lot. Although it's always the exact same animation, maybe there could
+  be a little bit of variation. And then also I want to further explore and build up on these visual enhancement effects
+  that don't use, so to say, alternative images, but instead create effects on their own or kind of overlays or
+  whatever, and perhaps put effects on the images rather in the same style as this rain, because I noticed that the
+  variation generated images are not consistent enough really to be convincing. So to have more liveliness and realism
+  and variation in the image preview, I want to kind of explore and build up on effects like these and everything else
+  that we can do to kind of alter and enhance and build up on the image that's generated for the partner" (read: the
+  portrait). What is there (`UI/Faces/FaceEngineAlive.cs`, the setting "The backdrop alive"): outdoors under the open
+  sky, rain, snow and haze from the weather's def (`PortraitLifeMath.WeatherOf`: rain and snow by their rates, haze by
+  the def's words, blood and toxic colours); each drawn from one tile made once by code (rain: 26 streaks at one slant
+  in a 128 by 256 tile, two layers at fixed sizes and speeds), so every shower looks the same; indoors a hearth's
+  flicker. On the person's picture, what they go through (`PortraitEffects`: bleeding, hurt, stress, sick, cold, heat,
+  tired, high, hunger, dim) laid over the whole portrait's edges; the painted conditions (wounded, ill, freezing,
+  asleep ...) replace the picture (0.304.0). The proposal, each following what is on the map, all under the existing
+  settings, drawn from small textures made once (Quiet Wonders' fleck textures where it is on, by their FleckDefs'
+  texture paths; code-made ones else):
+  1. Rain with variation: by its strength (a drizzle few, short, slow and faint; a downpour three layers, long fast
+     streaks), slanted by the map's wind with slow gusts, several patterns made by code and an offset per person.
+  2. Splashes and rings at the picture's foot in rain (`QW_Splash`, `QW_RainRing`).
+  3. Thunderstorms: the picture lights up when the map's lightning flashes (the weather's own live events, no hook).
+  4. Snow by its strength and the wind; big soft flakes near (`QW_SnowBokeh`, `QW_SnowNear`); a blizzard or whiteout
+     thick and sideways.
+  5. The player's mods' weathers drawn as what they are (today plain rain or nothing): hail (`TM_HailstormWD`), petal
+     storms (`AB_PetalStorms`, `QW_Petal`), a rainbow over the sky (`DoubleRainbow`, Seasonal Weather), ash rain
+     (`AB_VolcanicAshRain`), psychic and healing rain with a faint glow (`VEE_PsychicRain`, `TM_HealingRainWD`), a
+     hurricane or raging wind sideways (`VPE_Hurricane`, `VEE_RagingWind`), darkness (`UnnaturalDarkness_*`, `VEE_LongNight`).
+  6. The air by season, land and hour: leaves falling in autumn where trees grow, petals and pollen in spring, fireflies
+     on warm summer nights, moths at a light, dust or sand in dry wind (`QW_Leaf`, `QW_Petal`, `QW_Pollen`,
+     `QW_Firefly`, `QW_Moth`, `QW_Dust`).
+  7. The sky's light: cloud shadows passing over on cloudy days, low warm sun at dawn and dusk, moonlight at night; the
+     game's conditions (eclipse darker, aurora a slow shimmer at night, toxic fallout a green haze, volcanic winter
+     grey with ash, smoke cloud, flashstorm flashes, heat wave shimmer).
+  8. Indoors at a lit hearth: embers and sparks rising and a thin smoke thread (`QW_Ember`, `QW_Spark`,
+     `QW_SmokeThread`); the room's own lit lights flickering in their colour.
+  9. Dust motes drifting in a room's light by day, few and slow.
+  10. Breath in the cold: a puff of vapour at the mouth every few seconds outdoors below freezing (`QW_Breath`).
+  11. Wet in the rain: with the game's "Soaking wet" memory a cool sheen on the person and drops running down; drying after.
+  12. Snow settling on head and shoulders after a while out in it, melting indoors.
+  13. Light on the person: a warm flickering rim toward the hearth; the daylight's colour at dawn, dusk and night.
+  14. What they go through moved onto the person (masked to their shape, not the picture's edges): frost on their
+     outline, a sickly pallor, a sweat sheen, blood; asleep the light lowered and the breathing slower.
+  15. A setting for which painted versions are used: expressions (blink, smile, frown, pain) and conditions each on or
+     off; with conditions off, 14 shows them, and the variants list stops asking for them.
+  Suggested order: 1 to 5 with 10 to 13 first, then 6 to 9, then 14 and 15; an animated preview before the release.
+  Nothing to add from other mods (Quiet Wonders' textures are already in the list). Waiting for the player's pick and go.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living
