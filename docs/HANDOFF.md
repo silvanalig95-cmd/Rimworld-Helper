@@ -1559,9 +1559,44 @@ most sense." So, in this order, three builds at a time:
   rhythm or pattern or a number by 20% (colour and sprite not counted). Round B's effects keep a steady default motion
   (their versions differ in their own code). Not tried in the game.
   Still open: a page with every version to look at.
-- **Under way (5 December 2026, the player's go "Yes, sounds good"): a new pawn adjusted towards its
-  picture, in looks only.** Built as proposed below, for people who stay a while (no hostile raiders: the proposal's
-  suggestion, the player's "sounds good"), off by default. The player: "the pawn is generated first, the image is chosen for them, but it would be very
+- **Fixed (5 December 2026, 0.425.0; the player, with a screenshot of a colonist out in pouring rain at ten in the
+  morning and the save Eastern_Menistan_2): "there is some sort of lighting effects on the pawn at the moment, but
+  actually they're really in darkness ... these dark clouds are super dark and always make it look like night ... the
+  rain is like pouring down a lot. And in the image, it looks more like a light drizzle ... If the pawn walks into rain,
+  it should start raining immediately, and not only the next time I load or deselect and reselect the pawn, like it
+  does for the backdrops. I still want that for the backdrops".** The causes:
+  - The light: the game counts open ground by day as full daylight in any weather (`GroundGlowAt` 1 at ten in the
+    morning in rain); the map looks dark only by the weather's sky colour (vanilla Rain's day sky 0.8) and Dynamic
+    Atmosphere's cloud shadows (its `DA_Rain` profile: cloud cover 0.88, darkness 0.45, `DA_RainHeavy` 1.0 and 0.6, at
+    its own `mapShadowStrength` 0.7) and haze. Weather Reimagined also hooks the sky update (`SkyManagerUpdate`); what
+    it changes is not known (its code is not in the player's copy as source). The portrait read the game's light, so
+    it shaded nobody by day. Now `UI/Faces/SkyLight.cs`: the weather's sky colour against a clear sky's at the same
+    hour (`WeatherWorker.CurSkyTarget`, through a change of weather) and Dynamic Atmosphere's state and settings by name
+    (`MapComponent_Atmosphere.State`, `DynamicAtmosphereMod.Settings`, the map on screen only) give a cut of the open
+    sky's light (`PortraitFxMath.SkyCut`, at most 0.85; about 0.44 in the save's rain); the light on open ground is the
+    game's times what is left, never below the lamps' (`LightAt`, `GroundGlowAt(pos, false, true)`), a roof keeps the
+    game's. It sets the backdrop's step of light (dusk in that rain), the shade over the person (`Shade`: 0.36 at most,
+    from 0.8 of light down), and the sun's own effects (`SunThrough`: no low sun or rim of sunlight under heavy cloud,
+    less daylight through a window).
+  - The clouds: a new setting under Dynamic Atmosphere, `skyClouds` (as it draws them, a little lighter 70% by default,
+    lighter 50%, much lighter 30%), takes that share of its cloud shadows' `_Strength` in the existing prefix on its
+    `DrawQuad` (it sets the strength anew each frame, so it is never taken twice), whether or not the sky is kept out of
+    rooms. Its own map setting still applies on top.
+  - The rain: every rain in the player's mods has a rain rate of 1 (Rain, FoggyRain, RainyThunderstorm, Odyssey's
+    TorrentialRain, the toxic and blood rains), drizzles 0.5; the portrait drew rate / 1.5, so every rain at two thirds,
+    and one version in six is a near-upright drizzle. Now `RainLevel`: an ordinary rain 0.85, a torrential rain or a
+    thunderstorm full, a drizzle 0.43; `RainVersion`: no drizzle version in a downpour, no fine even rain in a
+    torrential one, no heavy streaks or sheets in a drizzle.
+  - Live: the effects were read every two seconds but for the place the kept backdrop was chosen for, so someone shown
+    in a room who walked out into the rain stayed dry. Now `Backdrops.WhereNow` (a room, the open sky, a roof outdoors,
+    a cave) is read with them every two seconds; the backdrop is still kept until the person is shown afresh, and a
+    hearth painted in it lights them only while they are in a room. Tests: PortraitFxNearTests, SkyIndoorsTests.
+  Not tried in the game: how dark the portrait looks against the map in the save's rain, and whether Weather
+  Reimagined darkens the map more than these read.
+- **Under way (5 December 2026, the player's go "Yes, sounds good"; then "No, hostile readers should also be changed.
+  Same way, right? For the visual aspects that don't really have a bigger gameplay impact. So I want to go for each
+  potential character in the game."): a new pawn adjusted towards its picture, in looks only.** Built as proposed
+  below, for every new person, hostile raiders included (the player's later word), off by default. The player: "the pawn is generated first, the image is chosen for them, but it would be very
   interesting if then ... the pawn is actually adjusted to fit the image also in other ways that it does not yet ... Like
   the hairstyle is then maybe changed from black to red, same as the image character has." And: "with visual tweaks,
   I'm really open to have stuff changed ... But I'm also open to have the pawn also changed in other ways ... but be
@@ -1619,7 +1654,12 @@ most sense." So, in this order, three builds at a time:
   looks); C, one vocabulary for prompts, the Studio's check, the records, the matcher and the adjuster (records may then
   name the exact haircut, the eyes, the head and a tattoo); D, the Studio plans rows over the whole range by the census's
   spread.
-- **Under way (5 December 2026, the Studio's request passed on by the player): every kind's look from its genes.**
+- **Done (5 December 2026, catalogue 14e159f3, the game's reading 42bcae7a; the Studio's request passed on by the player):
+  every kind's look from its genes.** All 82 kinds checked against the player's copy (none left `guessed`); hex colours as
+  the genes set them in the player's game (Rimsenal's Skin_BlueGray wins by load order); `FeaturesOf` reads 13 more genes
+  (a kind's name counts only next to "head" or "body"). AG_RoxTouched is not in the player's game (Medieval Overhaul only).
+  Asked of the player: humanLooking for Highmate, VRE_Lowmate, VRE_Wolfman (and the merren, the spirit, Bruxa), and
+  whether Vanilla Races Expanded's cat highmates option is on. The request as it came:
   The player passed on the Studio's message: looks that describe the whole body ("many or most of the fantasy races ...
   often just have like essentially human bodies, maybe different colored, and then very animal or whatever special
   looking heads. But instead, the whole body should be kind of revolved around this look of the actual race"), without
