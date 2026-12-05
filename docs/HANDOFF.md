@@ -1242,6 +1242,18 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
+- **To do when the player asks (5 December 2026): an alert when a decree can be declared.** The player: "for to-do:
+  could i have an entry in the alert list when I can activate one or more decrees? so i don't forget it". What is there
+  (`Decrees/Decrees.cs`): at most `MaxActive` (2) decrees in force; each rests after it ends (`ReadyAt`, shorter when
+  it's needed and wanted: `DecreeMath.CooldownTicks`); `CannotEnact(def)` says why one can't be declared now (the mood
+  setting, a rest, two in force, an overlap, grief or a research or the stores lacking: `DecreeWork.Blocked`);
+  `NeedOf(def).need` is how much the colony's moments call for it now (0 when nothing does). The game's alerts are classes
+  of `Alert` (Rimfolk's own: `Alert_CouncilWishes`, `Alert_PactCall` and others). To settle with the player before
+  building: when it shows. "Any decree can be declared" holds nearly all the time while fewer than two are in force, so
+  the alert would hardly ever go away; proposed: only while a place is free and at least one decree that can be declared
+  is needed now (`NeedOf > 0`), or one the colony used lately has just come out of its rest; a setting to switch it off.
+  The label "Decrees you can declare: 2", the tooltip listing them with why each is called for, a click opening the
+  Decrees page (Looks matter: the page shows each decree's own icon). Nothing to add from other mods.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living
