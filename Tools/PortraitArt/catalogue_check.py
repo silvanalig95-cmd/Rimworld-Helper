@@ -2,6 +2,8 @@
 
 Every xenotype, race, gene, trait, condition (hediff) and body the catalogue names must be in an active row of
 docs/player-mods (the mods the player has enabled), every word must be unique, and every kind must say how it looks.
+The looks tables (hairs.csv to kindLooks.csv, Tools/PortraitArt/looks_census.py) too: every hairstyle, beard, tattoo,
+head, body type, colour, look gene and face part an active def of its type, and what each kind may have in its table.
 Run: python3 Tools/PortraitArt/catalogue_check.py   (prints "OK", or the problems and exits with 1)
 Rimfolk Studio's planner runs the same check on its copy of the catalogue before it plans.
 """
@@ -151,6 +153,78 @@ def check(catalogue=CATALOGUE, pool_dir=POOL):
             bad.append('roles.csv %s: not one of the game\'s role words' % r['role'])
     if roles and {r['role'] for r in roles} != set(W.ROLES):
         bad.append('roles.csv: the roles differ from the game\'s words (%s)' % ', '.join(W.ROLES))
+    bad += check_looks(catalogue, active, genes, names)
+    return bad
+
+
+# The looks catalogue's tables (Tools/PortraitArt/looks_census.py): the def types each row's defName must be an active
+# def of, by the row's source or part where a table holds more than one kind of def.
+LOOK_TABLES = {
+    'hairs': {'': ['HairDef']}, 'beards': {'': ['BeardDef']}, 'tattoos': {'': ['TattooDef']},
+    'heads': {'': ['HeadTypeDef']}, 'bodies': {'': ['BodyTypeDef']},
+    'hairColours': {'gene': GENE_TYPES, 'dye': ['ColorDef'], 'preset': ['ColourPresetDef']},
+    'skinColours': {'': GENE_TYPES},
+    'eyeColours': {'gene': GENE_TYPES, 'Facial Animation': ['EyeballColorDef']},
+    'lookGenes': {'': GENE_TYPES},
+    'faceParts': {'eyes': ['EyeballTypeDef'], 'brows': ['BrowTypeDef'], 'lids': ['LidTypeDef'], 'mouth': ['MouthTypeDef'],
+                  'face mark': ['SkinTypeDef']},
+}
+LOOK_WHATS = {'hair': 'hairs', 'beard': 'beards', 'head': 'heads', 'body': 'bodies', 'faceTattoo': 'tattoos',
+              'bodyTattoo': 'tattoos', 'hairColour': 'hairColours', 'skinColour': 'skinColours', 'eyes': 'eyeColours'}
+LOOK_SHARE_EXTRA = {'none', 'others', 'natural'}
+
+
+def check_looks(catalogue, active, genes, kind_names):
+    """The looks tables: every def an active one of its type, listed once; kindLooks for the kinds of kinds.csv only, each
+    allowed def in its table, the shares summing to one. A table not there yet is skipped."""
+    bad = []
+    tables = {n: read_csv(os.path.join(catalogue, n + '.csv')) for n in LOOK_TABLES}
+    for n, by in LOOK_TABLES.items():
+        seen = set()
+        for r in tables[n]:
+            d, where = r['defName'], '%s.csv %s' % (n, r['defName'])
+            if d in seen:
+                bad.append(where + ': listed twice')
+            seen.add(d)
+            sort = r.get('source', r.get('part', '')) if '' not in by else ''
+            if sort not in by:
+                bad.append(where + ': %s is not one of %s' % (sort or 'nothing', ', '.join(by)))
+                continue
+            if not any(d in active.get(t, set()) for t in by[sort]):
+                bad.append(where + ': not an active %s' % ' or '.join(sorted(by[sort])))
+            # A style's or head's required genes are kept as its mod wrote them, even one no enabled mod adds (Vanilla
+            # Races Expanded - Android's gaunt and heavy-jawed heads name two such genes: those heads never come by chance).
+            for g in split(r.get('gene', '')):
+                if g not in genes:
+                    bad.append(where + ': gene %s is not in an active mod' % g)
+            for k in split(r.get('kinds', '')):
+                if k not in kind_names:
+                    bad.append(where + ': kind %s is not in kinds.csv' % k)
+    defs = {n: {r['defName'] for r in tables[n]} for n in tables}
+    keys = set()
+    for r in read_csv(os.path.join(catalogue, 'kindLooks.csv')):
+        key = (r['kind'], r['sex'], r['what'])
+        where = 'kindLooks.csv %s %s %s' % key
+        if key in keys:
+            bad.append(where + ': listed twice')
+        keys.add(key)
+        if r['kind'] not in kind_names:
+            bad.append(where + ': kind is not in kinds.csv')
+        if r['sex'] not in ('male', 'female'):
+            bad.append(where + ': sex must be male or female')
+        if r['what'] not in LOOK_WHATS:
+            bad.append(where + ': not one of %s' % ', '.join(LOOK_WHATS))
+            continue
+        if r['may'] in ('', '*'):
+            continue
+        shares = W.parse_shares(r['may'])
+        table = tables[LOOK_WHATS[r['what']]]
+        for d, _ in shares:
+            if d not in defs[LOOK_WHATS[r['what']]] and d not in LOOK_SHARE_EXTRA and table:
+                bad.append(where + ': %s is not in %s.csv' % (d, LOOK_WHATS[r['what']]))
+        total = sum(v for _, v in shares)
+        if shares and abs(total - 1.0) > 0.03:
+            bad.append(where + ': the shares sum to %.2f' % total)
     return bad
 
 

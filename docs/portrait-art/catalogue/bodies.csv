@@ -1,0 +1,8 @@
+defName,mod,word,looks,wordedFrom,forcedBy,texPath,seen,seenKinds,notes
+Fat,ludeon.rimworld,heavy,"fat, heavy",name,Body_Fat,Things/Pawn/Humanlike/Bodies/Naked_Fat,,,
+Female,ludeon.rimworld,average,a woman's average build,name,Body_Standard,Things/Pawn/Humanlike/Bodies/Naked_Female,,,
+Hulk,ludeon.rimworld,broad,big and muscular,name,Body_Hulk,Things/Pawn/Humanlike/Bodies/Naked_Hulk,,,
+Male,ludeon.rimworld,average,a man's average build,name,Body_Standard,Things/Pawn/Humanlike/Bodies/Naked_Male,,,
+Thin,ludeon.rimworld,slim,thin,name,Body_Thin,Things/Pawn/Humanlike/Bodies/Naked_Thin,,,
+Baby,ludeon.rimworld.biotech,average,a baby's body,name,,Things/Pawn/Humanlike/Bodies/Naked_Child,,,
+Child,ludeon.rimworld.biotech,average,a child's body,name,,Things/Pawn/Humanlike/Bodies/Naked_Child,,,

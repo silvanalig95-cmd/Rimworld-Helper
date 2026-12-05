@@ -1833,6 +1833,47 @@ most sense." So, in this order, three builds at a time:
   spread.
   **Go given (5 December 2026), the player: "And looks catalog, yes, please. Go ahead."** Being built: A, B and C here;
   D as a prompt for the Studio's chat.
+  **Built (5 December 2026).** A: eleven tables in `docs/portrait-art/catalogue` from the player's own copy of their
+  mods' defs (the enabled mods only, inheritance and load order resolved as `Tools/mod_pool.py` does): `hairs.csv` 294,
+  `beards.csv` 52, `tattoos.csv` 37, `heads.csv` 185 (the game's head types; Facial Animation's 8 are its own kind),
+  `bodies.csv` 7, `hairColours.csv` 57, `skinColours.csv` 102, `eyeColours.csv` 21, `lookGenes.csv` 495, `faceParts.csv`
+  36 and `kindLooks.csv` 1395 (each kind of `kinds.csv` and sex: which of each a grown-up may have, by the genes' forced
+  heads, bodies, hair and colours, their tag filters, the defs' required genes and the style gender's weights). Kept by
+  `Tools/PortraitArt/looks_census.py` (`--collection` writes the def columns again, keeping the hand and census columns);
+  `catalogue_check.py` checks every def name against `docs/player-mods`; tests in `test_portrait_catalogue.py`. The
+  catalogue's README, "The looks catalogue", has the columns and what `*` in `may` stands for.
+  B: the looks census, Rimfolk's settings, Portraits, "Count the looks" (and the debug action "Portraits: count the
+  looks"; `UI/Faces/LooksCensus.cs`, its pure part `LooksCensusMath.cs`, Tools/Tests `LooksCensusTests`). In a loaded
+  game with the library folder set: pauses, draws every hairstyle's, beard's, head's and tattoo's own texture onto
+  contact sheets labelled by def name (`looks-sheets\hair-01.png` ..., `index.csv`), then makes 200 grown-ups of each kind
+  (each xenotype among the factions that bring it, each other humanlike race by its own pawn kinds) with the game's
+  generator, new, without relations, never spawned, and discards each after counting (and anyone the generator left in
+  the world since it began); counts hair, beard, head, body, tattoos and the genes and words of the hair, skin and eye
+  colours per kind and sex into `looks-census.csv`. Two meters, the kind being made with its men and women, the kinds
+  done as pills, Stop (writes what it has). Waiting: the player runs it and sends `looks-census.csv` and the
+  `looks-sheets` folder; then `python3 -I Tools/PortraitArt/looks_census.py --census <their copy>/looks-census.csv`
+  fills `seen`, `seenKinds`, `sheet`, the measured hair words and kindLooks's `seen`, `seenWords`, `pawns`, and the
+  hairstyles are worded from the sheets (`wordedFrom` `picture`), then a line for the Studio's chat.
+  C: one vocabulary: each item's `word` is the record's word as the game reads it (`PortraitLibraryMath`'s hair, beard
+  and build words, the folder's colour words; a head's shape), `looks` a first wording marked by `wordedFrom`; described
+  in `STUDIO-HANDOVER.md`, section 4. For the adjuster (its code not touched here): a record's `hair`, `beard` and `build`
+  word maps to the defs of `hairs.csv`, `beards.csv` and `bodies.csv` with that `word` (`wordFrom` says whether the word
+  is the def's own, its tags' or its texture's), so "make this pawn's hair `braids`" has an exact list of hairstyles to
+  choose from; `kindLooks.csv`'s `may` is what the game allows a kind and sex (its own check in play stays
+  `StyleItemAllowed` and the genes), and after the census its `seen` is the spread the game makes, the balance count's
+  starting point; a record field naming an exact hairstyle, beard, head or tattoo by def name would need the Studio's
+  check to say it, from the sheets. D: the prompt for the Studio's chat went to the player with the reply.
+  Found while building it, not changed (they belong to the adjuster's reader and the shared words): `PortraitReader`
+  reads 50 hairs `bald` only from a `Shaved` or `Balding` style tag (47 of Vanilla Races Expanded's gene hairs such as
+  flower crowns and fungoid caps, Vanilla Hair Expanded's Frida, the game's Elder and Scatman) and 35 more take their
+  word from tags alone (the game's Bob reads `short` from its Soldier tag); it reads Moustache, Machete and
+  FurskinCurlyMoustache as `full` beards (the word "beard" comes from the texture's folder `Beards/` and the tags); and
+  the game's own red hair gene (Hair_BrightRed, #bf5656) gets the colour word `light brown` (its saturation 0.55 is under
+  the 0.6 `red` needs, in `PortraitFolderMath.HairWord` and `catalogue_words.hair_word` alike). The genes `kinds.csv`
+  names that the player's copy lacks (the aptitude, addiction-immunity and chemical dependency genes, made from the game's
+  templates; DevDesigner_DryadEars and DevDesigner_WhiteSkin; VRE_Morphs_VRE_Lycan and VRE_Morphs_VRE_Wolfman) come from
+  templates or patches the copy doesn't carry; Vanilla Races Expanded - Android's gaunt and heavy-jawed synthetic heads
+  require two genes (VREA_Head_Gaunt, VREA_Jaw_Heavy) that no enabled mod adds.
 - **Done (5 December 2026, catalogue 14e159f3, the game's reading 42bcae7a; the Studio's request passed on by the player):
   every kind's look from its genes.** All 82 kinds checked against the player's copy (none left `guessed`); hex colours as
   the genes set them in the player's game (Rimsenal's Skin_BlueGray wins by load order); `FeaturesOf` reads 13 more genes

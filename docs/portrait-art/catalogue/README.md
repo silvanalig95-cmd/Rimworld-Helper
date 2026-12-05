@@ -13,7 +13,7 @@ prompt by hand and no two pictures ever get the same name.
 **Since 24 November 2026 the lists, the styles and the planners are kept in Rimfolk Studio** (taken over at commit
 e10103f; `docs/portrait-art/STUDIO-HANDOVER.md`, section 0). This folder, the catalogue, stays here with its tools
 (`Tools/PortraitArt/catalogue_check.py`, `catalogue_words.py`, `save_census.py`, `creature_census.py`,
-`faction_census.py`, `looks_to_defs.py`); the Studio plans from a copy of it. A new column is fine; a renamed or removed one needs a line to
+`faction_census.py`, `looks_census.py`, `looks_to_defs.py`); the Studio plans from a copy of it. A new column is fine; a renamed or removed one needs a line to
 the Studio first, and every change to the catalogue gives the player a line for the Studio's chat naming the commit and
 what changed. What the sections below say about the lists and the planners is how they were made here until then.
 
@@ -27,6 +27,10 @@ what changed. What the sections below say about the lists and the planners is ho
 | `roles.csv` | The 18 roles a person can have (scholar, doctor, soldier, warrior, hunter, scout, builder, miner, crafter, smith, farmer, herder, cook, artist, trader, leader, priest, labourer), how common each is in your save, and what shows it in each of the four ages of dress (a medieval scholar's book, an industrial one's lab coat, a spacer one's data slate). The game reads a person's role from their adult backstory, else their best skill with a passion; children have none. |
 | `creatures.csv` | Every animal, insect, mechanoid, entity and other creature of your enabled mods, with a look for the prompt (below, "The creature catalogue and lists"). |
 | `factions.csv` | Every humanlike faction of your enabled mods, Rimfolk's peoples among them (3 December 2026): what its people wear and carry, its colours, how hostile and how common it is, and a prompt's wording for how its people look (below, "The faction catalogue"). |
+| `hairs.csv`, `beards.csv`, `tattoos.csv`, `heads.csv`, `bodies.csv` | The looks catalogue (5 December 2026, below): every hairstyle (294), beard (52), tattoo (37), head type (185) and body type (7) of your enabled mods, with its mod, style gender, tags, the gene it needs, the record's word for it and a first wording of how it looks. |
+| `hairColours.csv`, `skinColours.csv`, `eyeColours.csv` | The colours the genes give (and the game's dyes and Vanilla Hair Expanded's colours for hair, Facial Animation's eye colours): 57 hair, 102 skin and 21 eye colours, each with its record word. |
+| `lookGenes.csv`, `faceParts.csv` | Every gene that changes how a person looks (495), with what it forces and forbids; Facial Animation's eye shapes, brows, lids, mouth and face marks (36). |
+| `kindLooks.csv` | For each kind and sex, which hair, beard, tattoos, head, body and colours a grown-up may have by the game's rules (1395 rows), and after the looks census what the game gave. |
 | `COVERAGE.md` | No longer here: the planner's report of what the library and the lists hold against the catalogue is written in Rimfolk Studio. |
 
 ## How a picture finds its person
@@ -239,6 +243,101 @@ one; without it those columns are kept as they are. `family`, `prompt` and `note
 kept, so they can be changed by hand. Rimfolk's medieval hand-over people takes the pawn groups of the dark elves while
 their mod is on (`HandOverPeoples.Lend`), so its row shows dark elves; that looks unintended and is said in its notes.
 
+## The looks catalogue
+
+The player, 5 December 2026 (docs/HANDOFF.md, "the looks catalogue"): "And looks catalog, yes, please. Go ahead." Eleven
+tables of everything the game can draw on a person, built from the player's own copy of their mods' defs (the enabled
+mods only, the game and its DLCs among them; `ParentName` inheritance and load order resolved as `Tools/mod_pool.py`
+does, the last def of a name winning), and what each kind of `kinds.csv` may have of it. Every def name is checked
+against the active rows of `docs/player-mods` (`catalogue_check.py`).
+
+| File | Rows | Columns |
+|---|---|---|
+| `hairs.csv` | 294 | `defName`, `mod`, `label`, `word`, `wordFrom`, `measured`, `looks`, `wordedFrom`, `styleGender`, `styleTags`, `category`, `requiredGene`, `requiredMutant`, `texPath`, `sheet`, `seen`, `seenKinds`, `notes` |
+| `beards.csv` | 52 | `defName`, `mod`, `label`, `word`, `wordFrom`, `looks`, `wordedFrom`, `styleGender`, `styleTags`, `category`, `requiredGene`, `noGraphic`, `texPath`, `sheet`, `seen`, `seenKinds`, `notes` |
+| `tattoos.csv` | 37 | `defName`, `mod`, `label`, `place` (face or body), `looks`, `wordedFrom`, `styleTags`, `category`, `requiredGene`, `noGraphic`, `texPath`, `sheet`, `seen`, `seenKinds`, `notes` |
+| `heads.csv` | 185 | `defName`, `mod`, `word`, `looks`, `wordedFrom`, `gender`, `randomChosen` (yes: the game may give it to anyone of that sex), `weight`, `narrow`, `requiredGenes`, `forcedBy` (the genes that give it), `graphicPath`, `sheet`, `seen`, `seenKinds`, `notes`. The game's own head types only; Facial Animation's 8 are its own kind of def and drawn over them. |
+| `bodies.csv` | 7 | `defName`, `mod`, `word`, `looks`, `wordedFrom`, `forcedBy`, `texPath`, `seen`, `seenKinds`, `notes` |
+| `hairColours.csv` | 57 | `defName`, `mod`, `label`, `source` (`gene` 40, `dye` 8, `preset` 9: Vanilla Hair Expanded's), `colour` (#rrggbb), `word`, `weight` (a hair colour gene's chance), `darkSkinFactor`, `kinds`, `seen`, `seenKinds`, `notes` |
+| `skinColours.csv` | 102 | `defName`, `mod`, `label`, `source` (`melanin` 9, `override` 92: a colour over the skin, `hair colour` 1), `colour`, `word`, `weight`, `minMelanin`, `kinds`, `seen`, `seenKinds`, `notes` |
+| `eyeColours.csv` | 21 | `defName`, `mod`, `label`, `source` (`gene` 18: a gene that draws the eyes; `Facial Animation` 3: its eye colour for a gene), `colour`, `word`, `gene`, `kinds`, `texPath`, `seen`, `seenKinds`, `notes` |
+| `lookGenes.csv` | 495 | `defName`, `mod`, `label`, `part` (skin, head, ears, tail, wings, eyes, hair colour ...), `category`, `forces` (a colour with its word, a head, a body, the parts it draws, beards for women, one sex only), `forbids` (the hair or beards its tag filter rules out, tattoos), `looks` (the first sentence of its description), `wordedFrom`, `kinds`, `notes` |
+| `faceParts.csv` | 36 | `defName`, `mod`, `part` (eyes, brows, lids, mouth, face mark), `looks`, `wordedFrom`, `gender`, `chance`, `texPath`, `notes` |
+| `kindLooks.csv` | 1395 | `kind`, `sex`, `what` (hair, beard, head, body, faceTattoo, bodyTattoo, hairColour, skinColour, eyes), `may`, `mayCount`, `rule`, `seen`, `seenWords`, `pawns`, `notes`: 82 kinds, both sexes but for the kinds of one sex |
+
+### One vocabulary
+
+The same words in every table, the words the game's portrait records use, so a picture's record, the census and the
+tables say the same thing:
+- `word`: the record's word, as the game reads it (`PortraitLibraryMath`). A hairstyle's length or form: `bald`,
+  `short`, `medium`, `long`, `braids`, `bun`, `tied`. A beard: `none`, `stubble`, `moustache`, `short`, `full`. A build:
+  `slim`, `average`, `heavy`, `broad`. A head: `average`, `narrow`, `wide`, `gaunt`, `heavy jaw`, or `unusual` (a head a
+  mod's gene gives: an animal's, a fox's, a synthetic one; and the game's skull, ghouls' and entities' heads). A hair
+  colour (`black`, `brown`, `light brown`, `blond`, `red`, `grey`, `white`, or a dyed hue) and a skin (`very fair` to
+  `dark`, or a hue) by `catalogue_words.hair_word` and `skin_word`, which give what the game's `PortraitFolderMath` gives.
+  An eye colour by its gene's label (`red`, `grey`, `gold` ... or `unusual`).
+- `wordFrom` (hairs and beards): where the game's word comes from. `words`: the def's name, label and texture; `tags`:
+  only its style tags say it (the game reads the tags too, so 50 hairs read `bald` from a `Shaved` or `Balding` tag: 47
+  of Vanilla Races Expanded's gene hairs, Vanilla Hair Expanded's Frida, the game's Elder and Scatman; and three
+  moustaches read `full`); `texture`: the words don't say (149 hairs), the game measures the hair's front texture, and
+  the census fills `measured` and `word` from it.
+- `looks`: a first wording of how it looks, for a prompt or a picture's description, marked by `wordedFrom`: `name`,
+  `label` or `description` (written from the def; written again each time the tables are built), `picture` (worded from
+  the census's contact sheet) or `hand` (both kept from then on). The hairstyles' first wordings are only that: their
+  length comes from the record's word, their shape from the name (an afro, braided, a mohawk, flowers), and a hair whose
+  words don't say its length reads "hair (its length from its picture)" until its sheet is seen.
+- `notes`: by hand, never written by the script.
+
+### What a kind may have
+
+`kindLooks.csv`'s `may` is `def=share;...`, the commonest first, by the game's rules for a grown-up of that kind and sex:
+- hair: the genes' forced hair, else every hair the kind's genes allow (their hair tag filters, a hair's required gene
+  or mutant), weighted by its style gender (for a man: Male 70, MaleUsually 30, Any 60, FemaleUsually 5, Female 1; a
+  woman's mirrored); the culture's style weights come on top in play, so the census shows what comes of it.
+- beard: `NoBeard` for women unless a gene lets women have beards; else the beards the genes allow, weighted the same.
+- faceTattoo, bodyTattoo: every tattoo of that place with no required gene (the culture picks, none most often);
+  `NoTattoo_Face` / `NoTattoo_Body` where a gene hides tattoos.
+- head: the genes' forced heads of this sex by their weights, else every head the game picks at random for this sex.
+- body: the genes' body type (the sex's own for Standard), else the spread over the adult backstories.
+- hairColour: the xenotype's hair colour gene, else a random hair colour gene by its weight (dark skins by the
+  dark-skin factor). skinColour: a gene's colour over the skin, else the xenotype's melanin gene, else a random
+  melanin gene by weight. eyes: the gene that draws the eyes, else `natural`.
+
+`*` stands for the common list, so 1395 rows don't repeat it: for hair every hair with no required gene or mutant
+(`mayCount` of them), for beards every beard with no required gene, for tattoos every tattoo of that place with no
+required gene, for heads every `randomChosen` head of this sex (or none) with no required genes, for hairColour the hair
+colour genes with a weight above 0 (25), for skinColour the melanin genes with a weight above 0 (6). `rule` says which
+rule gave the row.
+
+### The looks census
+
+The game counts what it really gives (Rimfolk's settings, Portraits, "Count the looks", or the debug action "Portraits:
+count the looks"; a game must be loaded and the library folder set). It makes 200 grown-ups of each kind in memory
+(half men, half women; never placed on a map or in the world, no relations, discarded at once), counts their hair,
+beard, head, body, tattoos and the genes and words of their hair, skin and eye colours, and draws every hairstyle's,
+beard's, head's and tattoo's own texture onto contact sheets labelled with its def name. Into the library folder:
+- `looks-census.csv`: `kind`, `race`, `sex`, `what`, `value`, `count`, `of`. A run line first (`what` = `run`: the date,
+  the game's version and how many were made); then for each kind and sex a `pawns` line (how many were made) and one
+  line for each value of each `what` (`hair`, `beard`, `head`, `body`, `faceTattoo`, `bodyTattoo`: def names; `hairGene`,
+  `skinGene`, `skinOverride`, `eyeGene`: the gene that set it, or `none`; `hairColour`, `skinColour`: the record's
+  words), the commonest first; a `failed` line where the game couldn't make someone of the kind.
+- `looks-sheets/hair-01.png` ... `beard-NN.png`, `head-NN.png`, `tattoo-NN.png`: 48 pictures a sheet (8 by 6, each
+  144 pixels with its def name under it and the record's word or measure), pale masks tinted as the game tints them
+  (a fair skin under hair, beards and tattoos, a mid brown for hair), a crossed frame where the texture is missing.
+- `looks-sheets/index.csv`: `sheet`, `cell` (from 1, by rows), `what`, `defName`, `mod`, `label`, `word`, `measured`
+  (the hair's length by its texture's shape), `texture` (`found`, `missing`, `none`).
+
+`looks_census.py --census <library folder>/looks-census.csv` folds it into the tables: `seen` (how many of the census's
+people had it), `seenKinds` (the kinds that had it most, `kind=count`), `sheet` (`hair-01.png#12`), the hairs' `measured`
+words, and kindLooks's `seen` (the shares the game gave, `def=share`, `others` for the rest), `seenWords` (the colour
+words' shares) and `pawns`.
+
+`looks_census.py --collection <the collected mod defs>` writes the def columns again (run with `python3 -I`; the
+collection and the census are other people's data), keeping the census's columns, the hand-worded `looks` and `notes`,
+and naming the rows no longer in the enabled mods. It also names the genes `kinds.csv` lists that the collection doesn't
+hold (the aptitude, addiction and chemical dependency genes, made from templates; two of the dev designer's; the
+Vanilla Races Expanded morphs): those come from patches or templates the collection doesn't carry.
+
 ## Names
 
 A row's name says what it shows: `p_<kind>_<m or f>_<age>_<role, look, plain or char>_<skin>_<hair>_<number>`, for
@@ -266,6 +365,8 @@ as they were):
 - `creature_census.py`: the creature catalogue (above); `test_creatures.py` its tests.
 - `faction_census.py [--collection <the collected mod defs>]`: the faction catalogue (above); `test_factions.py` its
   tests.
+- `looks_census.py [--collection <the collected mod defs>] [--census <library folder>/looks-census.csv]`: the looks
+  catalogue (above); its tests are in `test_portrait_catalogue.py`.
 
 ## Adding a new mod's kinds
 

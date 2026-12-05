@@ -1,6 +1,6 @@
 # Rimfolk portraits: the guide
 
-Last changed: 5 December 2026 (the setting "Adjust new people to their picture" brings a new person of a kind that looks human closer to their picture in looks only, and writes `adjusted.csv`; two settings, "Painted expressions used" and "Painted conditions used", choose which painted versions the game shows and asks for in `variants-wanted.csv`: by default blink, frown and pain, and no conditions; the catalogue's kinds checked against their real genes: the animal-headed and other fantasy races drawn whole, without a human body under the head, and a new `body` column the Studio's planner can use; a god's place backdrop only in a room given to the god, not behind everyone in a living
+Last changed: 5 December 2026 (the looks census, step 10: "Count the looks" in Rimfolk's settings counts what the game gives each kind of person and draws every hairstyle, beard, head and tattoo on contact sheets in the library folder, for the looks catalogue Rimfolk Studio plans from; the setting "Adjust new people to their picture" brings a new person of a kind that looks human closer to their picture in looks only, and writes `adjusted.csv`; two settings, "Painted expressions used" and "Painted conditions used", choose which painted versions the game shows and asks for in `variants-wanted.csv`: by default blink, frown and pain, and no conditions; the catalogue's kinds checked against their real genes: the animal-headed and other fantasy races drawn whole, without a human body under the head, and a new `body` column the Studio's planner can use; a god's place backdrop only in a room given to the god, not behind everyone in a living
 room where a piece is dedicated; 3 December 2026: in "About this picture" a click or right-click on a picture shows one of the next pictures for them or deletes it for good; 2 December 2026: the review of the portraits in the game: a picture made for one of your people by name shows for them on the starting pawns' page already and never for a namesake of the other sex, "Choose another picture" is greyed out where their picture is the only one that fits, and a creature with no picture is listed in `missing.csv` even before the library has any creature pictures; 28 November 2026: the catalogue has looks for the other mods' animals and creatures too, waves 3 and 4, so Rimfolk Studio can plan their pictures; 0.318.4: "Pick again" for one colonist on the large portrait's menu, and once for every colonist in the settings; 0.306.1: no Pokémon in missing.csv; 0.306.0: a new picture that fits one of your people nearly exactly becomes theirs by itself; 0.305.0: dismiss a variant from the large portrait's menu, and a picture made for a name is free in a save where no one has that name; 0.304.0: painted conditions such as asleep or wounded, and the game's people list `people.csv`; before it the lists, styles and scripts come with Rimfolk Studio; before it the characters' fourth round, the creatures' variety round, pointed ears for the fantasy races, the Pokémon out of the creature lists, and 0.303.0: the gods' pictures). This guide is
 kept up to date with every change to the portrait kit (the player, 23 November 2026: "keeps the whole step-by-step
 procedure on track and documented with what it does ... when it changes, please update it"). It comes with every kit
@@ -58,6 +58,8 @@ In `library\`:
 | `variants-wanted.csv`, `missing.csv` | the game, when you save | the variants it wants; what it needed and the library lacks |
 | `people.csv` | the game, when you save | each of your people and each notable: the picture they hold, the game's words for them, what the picture doesn't show, what changed and since when (Rimfolk Studio reads it) |
 | `adjusted.csv` | the game, when you save (only with "Adjust new people to their picture" on) | each look of a new person changed towards their picture, held back or put back, and why |
+| `looks-census.csv` | the game, "Count the looks" (step 10) | what the game gives each kind of person, 200 grown-ups a kind: their hair, beard, head, body, tattoos and the colours of their hair, skin and eyes, counted |
+| `looks-sheets\hair-01.png` ... `tattoo-NN.png`, `looks-sheets\index.csv` | the game, "Count the looks" | every hairstyle, beard, head and tattoo of your mods drawn on contact sheets, 48 a sheet, each labelled with its name; the index says which is where |
 
 ## Each round, step by step
 
@@ -104,6 +106,15 @@ In `library\`:
    asked for and never shown, even where it is already painted.
 9. **In the game:** Rimfolk's settings, **Reload the library**. The game also reads it at start-up and whenever a game
    starts or a save loads; nothing is looked at while you play.
+10. **Count the looks (once, and again when your mod list changes):** load a game, then Rimfolk's settings, Portraits,
+   **Count the looks**. The game pauses and makes 200 grown-ups of each kind of person in memory, half men and half
+   women (never placed anywhere, discarded at once; nothing in your game changes), and counts what it gave them: hair,
+   beard, head, body, tattoos and the colours of hair, skin and eyes. It also draws every hairstyle, beard, head and
+   tattoo of your mods onto contact sheets, each labelled with its name. The window shows the pictures and the people
+   done, the kind being made and the kinds counted; **Stop** ends it early and still writes what it has. It takes a few
+   minutes. When it is done, **Open the library folder** and send the lead `looks-census.csv` and the `looks-sheets`
+   folder: they go into the looks catalogue (`docs/portrait-art/catalogue`, `hairs.csv` to `kindLooks.csv`), which
+   tells Rimfolk Studio's planner what your game really gives each kind.
 
 Then play. Now and then send the lead `library\missing.csv` and the check's zip, so the next lists cover what is
 missing.

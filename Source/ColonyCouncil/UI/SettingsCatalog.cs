@@ -805,6 +805,9 @@ namespace ColonyCouncil
             folder.covers = new[] { "portraitFolder" };
             // Every colonist's picture matched again, once (pictures chosen by hand kept): UI/Faces/PortraitLibrary.cs, PickAgainAll.
             Action("portraitPickAgainAll", "CC_Settings_PortraitPickAgainAll", "CC_SetTip_PortraitPickAgainAll", "CC_SetNote_PortraitPickAgainAll", "portraitLibrary").whyOff = "CC_SetWhy_NoGamePortraits";
+            // The looks census (UI/Faces/LooksCensus.cs; the player, 5 December 2026): every kind's looks counted and every style's
+            // own picture on a contact sheet, written to the library folder for the portrait catalogue.
+            Action("portraitLooksCensus", "CC_Settings_PortraitLooksCensus", "CC_SetTip_PortraitLooksCensus", "CC_SetNote_PortraitLooksCensus").whyOff = "CC_SetWhy_NoGameLooks";
             // Deleting a picture for good from the large portrait's menu (UI/Faces/PortraitDelete.cs): its files to the bin, or deleted.
             Choice("portraitDelete", "CC_SetLabel_PortraitDelete", "CC_SetTip_PortraitDelete", "CC_PortraitDelete_", "CC_SetNote_PortraitDelete_", new[] { "Bin", "Delete" },
                 "portraitLibrary");

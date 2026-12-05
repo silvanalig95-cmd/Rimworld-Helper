@@ -92,6 +92,30 @@
   <CC_SetWhy_NoGamePortraits>Load a game to pick the pictures again.</CC_SetWhy_NoGamePortraits>
   <CC_Settings_PortraitPickAgainAll_Confirm>Let go of the picture every colonist, slave and prisoner keeps and choose the closest one again? Pictures you chose by hand are kept.</CC_Settings_PortraitPickAgainAll_Confirm>
   <CC_Settings_PortraitPickAgainAll_Done>Portraits: {COUNT} pictures let go; each is chosen again by the usual rules.</CC_Settings_PortraitPickAgainAll_Done>
+  <CC_Settings_PortraitLooksCensus>Count the looks</CC_Settings_PortraitLooksCensus>
+  <CC_SetTip_PortraitLooksCensus>For the portrait catalogue. First draws every hairstyle, beard, head and tattoo of your mods on contact sheets (looks-sheets in the library folder, with index.csv naming each cell). Then makes 200 grown-ups of every kind of person (each xenotype, and each other humanlike race) in memory with the game's own generator, among the world's factions that bring the kind, counts their hair, beard, head, body, tattoos and the colours of their hair, skin and eyes, and writes the counts to looks-census.csv. Nobody is placed on a map or kept in the world. The game is paused while it runs, which takes a few minutes; Stop writes what was counted so far. Only in a loaded game, with the library folder set.</CC_SetTip_PortraitLooksCensus>
+  <CC_SetNote_PortraitLooksCensus>Counts how every kind of person looks and draws every hairstyle, beard, head and tattoo, for the portrait catalogue.</CC_SetNote_PortraitLooksCensus>
+  <CC_SetWhy_NoGameLooks>Load a game and set the library folder to count the looks.</CC_SetWhy_NoGameLooks>
+  <CC_LooksCensus_NoGame>Load a game to count the looks.</CC_LooksCensus_NoGame>
+  <CC_LooksCensus_NoFolder>Set the portrait library folder first: the census writes its files there.</CC_LooksCensus_NoFolder>
+  <CC_LooksCensus_Open>The looks census is already running.</CC_LooksCensus_Open>
+  <CC_LooksCensus_Title>Counting the looks</CC_LooksCensus_Title>
+  <CC_LooksCensus_Sub>Draws every hairstyle, beard, head and tattoo on contact sheets, then makes {COUNT} grown-ups of each of {KINDS} kinds in memory and counts how they look. Nobody is placed in the world, and each one is discarded after counting.</CC_LooksCensus_Sub>
+  <CC_LooksCensus_Pictures>Pictures of hairstyles, beards, heads and tattoos</CC_LooksCensus_Pictures>
+  <CC_LooksCensus_People>People counted</CC_LooksCensus_People>
+  <CC_LooksCensus_OfCount>{DONE} of {ALL}</CC_LooksCensus_OfCount>
+  <CC_LooksCensus_Men>{COUNT} men</CC_LooksCensus_Men>
+  <CC_LooksCensus_Women>{COUNT} women</CC_LooksCensus_Women>
+  <CC_LooksCensus_Done>Kinds counted</CC_LooksCensus_Done>
+  <CC_LooksCensus_FailedTip>{COUNT} of this kind could not be made; the game's log says why.</CC_LooksCensus_FailedTip>
+  <CC_LooksCensus_Failures>{COUNT} could not be made</CC_LooksCensus_Failures>
+  <CC_LooksCensus_StopNote>The game stays paused until the census ends. Stop writes what was counted so far.</CC_LooksCensus_StopNote>
+  <CC_LooksCensus_Stop>Stop</CC_LooksCensus_Stop>
+  <CC_LooksCensus_Writing>Writing the files...</CC_LooksCensus_Writing>
+  <CC_LooksCensus_Written>Looks census: {PEOPLE} people counted and {SHEETS} contact sheets written to the library folder (looks-census.csv and looks-sheets).</CC_LooksCensus_Written>
+  <CC_LooksCensus_Failed>Looks census: the files could not be written ({WHY}).</CC_LooksCensus_Failed>
+  <CC_LooksCensus_NotStarted>Looks census: it could not start ({WHY}); the game's log has the details.</CC_LooksCensus_NotStarted>
+  <CC_LooksCensus_OpenFolder>Open the library folder</CC_LooksCensus_OpenFolder>
   <CC_SetNote_PortraitFolder>Optional: your own folder of painted portraits (Rimfolk has none), where it also lists what was missing.</CC_SetNote_PortraitFolder>
   <CC_Settings_PortraitFolder_Empty>No folder set</CC_Settings_PortraitFolder_Empty>
   <CC_Settings_PortraitFolder_Reload>Reload the library</CC_Settings_PortraitFolder_Reload>

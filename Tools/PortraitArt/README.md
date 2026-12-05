@@ -11,6 +11,8 @@ Kept here, with the catalogue (`docs/portrait-art/catalogue`) and `docs/player-m
   `catalogue_check.py` and `save_census.py` read. The Studio's planners have a copy of their own.
 - `save_census.py`: the kinds' counts, ages, roles and dress from a save, into `kinds.csv` (hand columns kept).
 - `creature_census.py`: `creatures.csv` from the player's enabled mods and a save (hand columns kept).
+- `looks_census.py`: the looks catalogue (`hairs.csv` to `kindLooks.csv`) from the player's enabled mods, and the game's
+  looks census (`looks-census.csv`, `looks-sheets/index.csv`) folded into it (hand columns kept).
 - `looks_to_defs.py`: `Defs/PortraitLookDefs/PortraitLooks.xml` from `looks.csv`.
 - `test_portrait_catalogue.py`, `test_creatures.py`: their tests.
 - `make_prompts.py`: the first wave's prompts (`docs/portrait-art/prompts.csv`), the earliest way, kept only because the
