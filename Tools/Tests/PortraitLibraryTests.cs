@@ -253,6 +253,11 @@ public static class PortraitLibraryTests
           && G("AG_NereidTail", "nereid tail", "Things/Pawn/Humanlike/BodyAttachments/AG_Nereid_tail/Nereid_tail").SequenceEqual(new[] { "tail" })
           && G("AG_NereidFins", "nereid fins").Count == 0,
             "the kind's name next to a head or body only in the gene's own words, not across a texture path: horns and a tail stay just that");
+        C(G("Stagz_Fishtail", "fishtail", "StagzMerfolk/Things/Pawn/Humanlike/Bodies/Desiccated/fishtail").SequenceEqual(new[] { "tail" })
+          && G("FG_Wings_Swallowtail", "swallowtail").Count == 0
+          && G("Stagz_FinEars", "fin ears", "StagzMerfolk/Things/Pawn/Humanlike/HeadAttachments/MerfolkEars/ears").Count == 0
+          && G("PoI_Goodra_Antennae", "Goodra Antennae", "Stuff/Pawn/PoI_Goodra/Antennae/PoI_GoodraAntennae").Count == 0,
+            "the merren's fishtail is a tail, written as one word; a fairy's swallowtail wings are not; fin ears and a Goodra's feelers show none");
 
         // ---------------- The matcher ----------------
         var man = Look(PortraitSex.Male, PortraitAge.Adult, "#e0b898", "#4a3020", PortraitHairStyle.Short, PortraitBeard.Full, PortraitBuild.Broad, PortraitEra.Medieval, PortraitDress.Work);

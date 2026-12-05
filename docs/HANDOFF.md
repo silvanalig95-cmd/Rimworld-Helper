@@ -1874,6 +1874,29 @@ most sense." So, in this order, three builds at a time:
   templates; DevDesigner_DryadEars and DevDesigner_WhiteSkin; VRE_Morphs_VRE_Lycan and VRE_Morphs_VRE_Wolfman) come from
   templates or patches the copy doesn't carry; Vanilla Races Expanded - Android's gaunt and heavy-jawed synthetic heads
   require two genes (VREA_Head_Gaunt, VREA_Jaw_Heavy) that no enabled mod adds.
+- **Fixed (5 December 2026, 0.432.0; the Studio's two questions passed on by the player): the merren's fish tail and the
+  Goodra's horns.** The Studio (after taking over 14e159f3 and 42bcae7a; it now plans one of a look's colours and the
+  `body` column): "PoI_Goodra: the look says 'two small horns', but its features are only tail ... Stagz_Merfolk_Coastal
+  and Stagz_Merfolk_Abyssal: the body says 'small fins at the hips, a long fish tail in place of legs' ... but both have
+  no features at all ... If merren have a fish tail, please add tail (and scales for the abyssal merren) to their
+  features; if not, the body's words could leave the tail out." Decided from the mods' own defs (the player's copy):
+  the merren have the tail (Stagz_Fishtail, "Replaces the pawn's legs with a colorful fishtail", drawn by the game), so
+  both rows get `tail`, and `PortraitLibraryMath.FeaturesOf` now reads the one-word `fishtail` as a tail (it read none,
+  so a merren in the game had no tail to match; a fairy's `FG_Wings_Swallowtail` stays wings). No `scales`: the genes
+  put the scales on the ear fins only (Stagz_FinEars "finned ears that are covered in scales", Stagz_ColoredFinEars
+  "partially covered in colorful scales"), so the looks now say so ("wide, webbed, scaly fins in place of ears"; "the fins
+  partly covered in colourful scales"). The Goodra has no horns: its genes are a head, ears, antennae
+  (PoI_Goodra_Antennae, "Goodra-like antennae") and a tail, none read as horns, so its features stay `tail` and its look
+  says "two short, stubby feelers and two long, drooping ones on the top of the head" in place of "two small horns".
+  Tests in PortraitLibraryTests. For the notes: every kind's `features` checked against what `FeaturesOf` reads from its
+  genes' names and labels: none now has a feature from its genes the catalogue lacks; 28 kinds list more than the genes'
+  words say (Paws of Interest's kinds, the apes, the elves, Uredd, Animusen, Forsaken, Helixien, Nereid, Archon,
+  Ekkimian, Venator: drawn by their heads, not named in their genes). Every picture of such a kind carries the same
+  extra features, so the pick among them is unchanged. The Studio also wrote, for the notes: by the game's own skin rule
+  (SkinAgrees), for 26 kinds some or all skin colours the old catalogue had fit no skin their genes give now (the
+  waster, the impid, the avaloi, the venator, the saurid, the apes, eight Pokémon kinds and others), so an older picture
+  in such a colour fits no person of that kind; the Studio has planned new rows of each in the right colours (Rimfolk
+  Studio 0.32.0).
 - **Done (5 December 2026, catalogue 14e159f3, the game's reading 42bcae7a; the Studio's request passed on by the player):
   every kind's look from its genes.** All 82 kinds checked against the player's copy (none left `guessed`); hex colours as
   the genes set them in the player's game (Rimsenal's Skin_BlueGray wins by load order); `FeaturesOf` reads 13 more genes

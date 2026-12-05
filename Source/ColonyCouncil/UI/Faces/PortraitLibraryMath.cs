@@ -1104,7 +1104,8 @@ namespace ColonyCouncil
         /// <summary>
         /// The features a gene shows on the head and body, from its words (name, label, the textures it draws): pointed,
         /// elf or demon ears; long, floppy or animal ears (cat, canine, feline, bat); horns or antlers; tusks; fur; scales
-        /// (also Alpha Genes' drakonori body and nereid head and body); gills; glowing eyes; markings or tattoos; a tail; a
+        /// (also Alpha Genes' drakonori body and nereid head and body); gills; glowing eyes; markings or tattoos; a tail (also
+        /// the merren's fishtail, written as one word; a fairy's swallowtail wings are wings); a
         /// snout (also a pig's, canine or bat nose, Alpha Genes' fox face and drakonori head). Reptilian horns are horns
         /// only. A gene for the plain human head (<c>Headbone_Human</c>) shows none.
         /// </summary>
@@ -1124,7 +1125,7 @@ namespace ColonyCouncil
             if (Starts(tokens, "gill")) f.Add("gills");
             if (Starts(tokens, "glow") && Starts(tokens, "eye")) f.Add("glowingEyes");
             if (Starts(tokens, "marking", "tattoo", "stripe")) f.Add("markings");
-            if (Starts(tokens, "tail")) f.Add("tail");
+            if (Starts(tokens, "tail") || Is(tokens, "fishtail")) f.Add("tail");
             if (Starts(tokens, "snout", "muzzle") || Is(tokens, "nose") && (Starts(tokens, "pig", "boar", "animal", "canine", "dog", "wolf") || Is(tokens, "bat"))
                 || Pair(tokens, "fox", "face") || Pair(tokens, "drakonori", "head")) f.Add("snout");
             return f;

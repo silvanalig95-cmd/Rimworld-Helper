@@ -57,6 +57,13 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **The merren's tail and the Goodra's feelers (5 December 2026, Rimfolk 0.432.0; the Studio's two questions).**
+  `kinds.csv`: Stagz_Merfolk_Coastal and Stagz_Merfolk_Abyssal have `features` `tail` (Stagz_Fishtail replaces the
+  legs with a fish tail; the game now reads the one-word `fishtail` as a tail in `PortraitLibraryMath.FeaturesOf`). No
+  `scales`: the genes put the scales on the ear fins only, and the looks now say so (coastal "wide, webbed, scaly fins in
+  place of ears", abyssal "the fins partly covered in colourful scales"). PoI_Goodra keeps `features` `tail` and its look
+  no longer says horns: "two short, stubby feelers and two long, drooping ones on the top of the head" (its genes are
+  antennae, none horns). No column changed.
 - **The looks catalogue and the looks census (5 December 2026).** The player: "And looks catalog, yes, please. Go
   ahead." (docs/HANDOFF.md, "the looks catalogue").
   - New in the catalogue (section 4, "The looks catalogue"): `hairs.csv` (294), `beards.csv` (52), `tattoos.csv` (37),
