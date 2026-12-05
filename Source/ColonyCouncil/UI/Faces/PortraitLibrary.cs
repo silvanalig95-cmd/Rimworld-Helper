@@ -398,6 +398,23 @@ namespace ColonyCouncil
             return l.index >= 0 ? Ready(l.index) : null;
         }
 
+        /// <summary>
+        /// The picture for a person at their first arrival on a map, picked and kept for them the same way the large portrait
+        /// does when it is first drawn (<see cref="Decide"/>), for the adjuster (<see cref="PortraitAdjust"/>): the kept
+        /// picture's record (its root, not a mark variant) and the kept entry, or null where none fitted, the library is off or
+        /// the picture would not be shown by the settings ("only close ones"). On the game's thread only.
+        /// </summary>
+        public PortraitRecord PickAtArrival(Pawn p, out KeptPortrait kept)
+        {
+            kept = null;
+            if (p == null || !On || CreatureLibrary.IsCreature(p) || Current.ProgramState != ProgramState.Playing) return null;
+            Decide(p);
+            looked.Remove(p.thingIDNumber);
+            kept = PortraitKeeper.Instance?.Get(p.thingIDNumber);
+            if (kept == null || kept.picture.NullOrEmpty() || !byName.TryGetValue(kept.picture, out int i) || !Shown(kept)) return null;
+            return records[RootOf(i)];
+        }
+
         /// <summary>The picture with its texture as the store has it now (null while it loads, and its loading asked for); null where its file can't be read.</summary>
         private PortraitPicture Ready(int i)
         {

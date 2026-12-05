@@ -7,12 +7,13 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 885; modelled: 885; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,323 KB** after a year, **4,160 KB** after two, **4,667 KB** after five.
+Saved collections found: 890; modelled: 890; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,461 KB** after a year, **4,416 KB** after two, **5,040 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
 | `Journal.cs:journals` | the living's, and the 30 departed written in most lately | cap | 30 | 50 | 50 | 468.8 |
+| `UI/Faces/PortraitAdjust.cs:changes` | each look changed, kept for putting back: at most PortraitAdjustMath.MostKept, a stranger's oldest first, the gone let go on load | cap | 360 | 720 | 1,000 | 293.0 |
 | `Letters/LetterBook.cs:exchanges` | letters exchanged with the world, kept to be read: LetterBook.MaxExchanges at most (the newest LetterBook.MaxPerNotable with any one notable), each two or three pages, the newest LetterBook.MaxLong long letters whole | cap | 24 | 48 | 60 | 252.0 |
 | `World/Ledger/History.cs:events` | HistoryMath.MaxEvents; small ones past 60 days fold into one per actor, kind and season, milestones stay; over it older seasons go first | cap | 720 | 800 | 800 | 250.0 |
 | `Social/Gossip/Deed.cs:heard` | who knows each deed (30 at most a deed), with its deed | cap | 2,000 | 2,000 | 2,000 | 214.8 |
@@ -28,6 +29,7 @@ Rimfolk's part of the save, roughly: **3,323 KB** after a year, **4,160 KB** aft
 | `Gods/GodLore.cs:entries` | the colony's book: an entry in the keeper's voice, with its date and witnesses, GodLoreMath.MaxEntries kept | cap | 30 | 60 | 150 | 61.5 |
 | `Camps/CampGround.cs:plans` | every old site's layout as it was left, its constructions and its beds' places, what it added over the stay too (about fifty a site, six sites) | fixed | 300 | 300 | 300 | 58.6 |
 | `Social/Gossip/ReputationTracker.cs:deeds` | 10 per colonist, 220 in all, faded ones dropped | cap | 200 | 200 | 200 | 58.6 |
+| `UI/Faces/PortraitAdjust.cs:met` | the people met, never adjusted again: an id each, at most MaxMet, the gone let go on load | cap | 480 | 960 | 2,400 | 58.6 |
 | `Gods/GodLore.cs:verses` | the verses of the book's chapters, each with its words, teller and date, GodBookMath.MaxVerses at most | cap | 36 | 72 | 180 | 45.7 |
 | `Journal.cs:everydaySeen` | 24 days | window | 480 | 480 | 480 | 42.2 |
 | `Gods/Belief/PawnGodsBook.cs:people` | one per colonist of the colony's own, the departed let go daily and the discarded at saving | colonists | 20 | 20 | 20 | 41.0 |
@@ -69,8 +71,8 @@ Rimfolk's part of the save, roughly: **3,323 KB** after a year, **4,160 KB** aft
 | `Hud/HudComponent.cs:stock` | the inventory panel's stock: one packed line (about 120 items, and the weapon and apparel kinds in storage) every six hours per home map, the last five; only while that panel is on | cap | 5 | 5 | 5 | 14.6 |
 | `Peoples/Events3/RoadGang.cs:road` | the road gang's road, two wide across the map, while its camp stands | fixed | 600 | 600 | 600 | 14.6 |
 | `Social/Groups/GroupTracker.cs:groups` | groups of 3 to 9, the dead and departed dropped daily, ended below two | cap | 6 | 6 | 6 | 14.6 |
+| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 460 | 460 | 460 | 14.4 |
 | `Social/Bonds.cs:pairs` | one short line per pair of colonists who met, pairs not both among the colony's people for 60 days dropped daily | pairs | 209 | 209 | 209 | 14.3 |
-| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 457 | 457 | 457 | 14.3 |
 | `CouncilGameComponent.cs:history` | a sample a day, 120 days | window | 60 | 120 | 120 | 14.1 |
 | `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent), WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 13.7 |
 | `Animals/AnimalBook.cs:marks` | a temperament for each named or bonded animal, AnimalNatureMath.MaxMarks at most, let go 120 days after last seen | cap | 30 | 60 | 150 | 13.2 |
@@ -93,6 +95,8 @@ Rimfolk's part of the save, roughly: **3,323 KB** after a year, **4,160 KB** aft
 | `Offices/Election.cs:entries` | two or three candidates a seat, with their platform, while it lasts | while | 42 | 42 | 42 | 10.7 |
 | `Couriers/CourierTracker.cs:trips` | trips waiting or under way: CourierMath.MaxTrips; ended ones dropped within two days | cap | 12 | 12 | 12 | 10.5 |
 | `Happenings/Happenings.cs:memos` | memos 3 years (children's 10), used ones a day | window | 18 | 36 | 54 | 10.5 |
+| `UI/Faces/PortraitAdjust.cs:made` | the balance count, what the game made: one entry per look and value, about 120 at the most | fixed | 120 | 120 | 120 | 10.5 |
+| `UI/Faces/PortraitAdjust.cs:now` | the balance count, what people have now: one entry per look and value, about 120 at the most | fixed | 120 | 120 | 120 | 10.5 |
 | `Gods/Touch/GodTouch.cs:last` | when each god's effects and each occurrence's last came at the home, one key each, overwritten | fixed | 119 | 119 | 119 | 10.5 |
 | `Standing.cs:asked` | per colonist, one per wish def asked for | colonists | 300 | 300 | 300 | 10.3 |
 | `Camps/CampTracker.cs:camps` | per colony: the camps visiting, one at the usual level, four at most on a huge map at "How many camps": Crowded (CampCrowdMath.MostAtOnce); each one's rows (members, plans...) are counted once above, a second to fourth adds as much again | while | 4 | 4 | 4 | 10.2 |
@@ -550,6 +554,7 @@ Rimfolk's part of the save, roughly: **3,323 KB** after a year, **4,160 KB** aft
 | `Peoples/Events8/PeopleEvents8Book.cs:sleepers` | the Fleet's sleepers left asleep in the colony's old caskets, four kept | cap | 0 | 1 | 2 | 0.2 |
 | `Setbacks/SetbackTracker.cs:grantTicks` | 20 days | window | 10 | 10 | 10 | 0.2 |
 | `Setbacks/SetbackTracker.cs:grantVoiced` | 20 days | window | 10 | 10 | 10 | 0.2 |
+| `UI/Faces/PortraitAdjust.cs:starting` | the starting colonists' ids, never adjusted | fixed | 10 | 10 | 10 | 0.2 |
 | `Annals.cs:joined` | the year in progress | yearly | 6 | 6 | 6 | 0.2 |
 | `Annals.cs:traditionsKept` | the year in progress | yearly | 6 | 6 | 6 | 0.2 |
 | `Building/Automations.cs:doneTicks` | with the above | fixed | 20 | 20 | 20 | 0.2 |

@@ -1593,10 +1593,11 @@ most sense." So, in this order, three builds at a time:
     hearth painted in it lights them only while they are in a room. Tests: PortraitFxNearTests, SkyIndoorsTests.
   Not tried in the game: how dark the portrait looks against the map in the save's rain, and whether Weather
   Reimagined darkens the map more than these read.
-- **Under way (5 December 2026, the player's go "Yes, sounds good"; then "No, hostile readers should also be changed.
+- **Built (5 December 2026, the player's go "Yes, sounds good"; then "No, hostile readers should also be changed.
   Same way, right? For the visual aspects that don't really have a bigger gameplay impact. So I want to go for each
   potential character in the game."): a new pawn adjusted towards its picture, in looks only.** Built as proposed
-  below, for every new person, hostile raiders included (the player's later word), off by default. The player: "the pawn is generated first, the image is chosen for them, but it would be very
+  below, for every new person, hostile raiders included (the player's later word), off by default, and only for the kinds
+  that look human (the player's narrowing the same day, below). The player: "the pawn is generated first, the image is chosen for them, but it would be very
   interesting if then ... the pawn is actually adjusted to fit the image also in other ways that it does not yet ... Like
   the hairstyle is then maybe changed from black to red, same as the image character has." And: "with visual tweaks,
   I'm really open to have stuff changed ... But I'm also open to have the pawn also changed in other ways ... but be
@@ -1628,6 +1629,59 @@ most sense." So, in this order, three builds at a time:
   start page, never pictured or spawned on the player's maps before. Only if no one else alive keeps that face.
   adjusted.csv rows also for changes the balance or the genes held back. Every change kept with the pawn and undoable in
   About this picture. Off by default, a chip per field.
+  **Narrowed (5 December 2026, from the Studio's chat): only the kinds that look human.** The player: "being respectful
+  and mindful still of all the different fantasy races ... being aware of the limitations the AI has ... in generating
+  the images for them and also analyzing them ... so this whole process doesn't ruin ... the fantasy creatures ... or
+  gives them all human traits and haircuts in the end ... we rather kind of exempt these ... and just change pawns for
+  the ones where it's more consistently and accurately possible to match". So only people of the six kinds marked
+  `humanLooking=yes` in `docs/portrait-art/catalogue/kinds.csv` are adjusted (Baseliner, Dirtmole, Highmate, Hussar,
+  AG_RandomCustom, MultiMind_ConjoinedHuman: race and xenotype both of them, the human race and a baseliner counting);
+  every other kind keeps what the game gave it in every look. A kind is let in later look by look, and only when the
+  player says so: `PortraitAdjustMath.LetInLater`, (kind, look) pairs, empty today. Never a hairstyle, beard or hair
+  colour the game itself would not give them, for a kind let in later too. Why: Rimfolk Studio 0.31.0 checks the hair,
+  its colour and a man's beard against the picture and corrects the record only on these six kinds.
+  **Built (5 December 2026):**
+  - Files: `Source/ColonyCouncil/UI/Faces/PortraitAdjustMath.cs` (pure, linked in the tests: the gate, who, the
+    balance, the style, hair colour and skin choices, the body types, adjusted.csv), `PortraitAdjust.cs` (the saved
+    `PortraitAdjustKeeper` game component, the adjuster, putting back, the debug tools, and `Patch_PortraitAdjust`, a
+    Prefix on `Pawn.SpawnSetup` that stands down with the deeper hooks off), `PortraitLibrary.PickAtArrival` (the pick and
+    keep of `Decide`), `PortraitReader.HairWordOf/BeardWordOf/BuildWordOf`, a section "Adjusted to this picture" in
+    `PortraitAboutWindow.cs` (each change as a row: the look's chip, from and to with the exact colour's swatch or the
+    hairstyle's or beard's own icon in their hair colour, how long ago, Put back; Put back all), the settings, the keys in
+    `Rimfolk_Portraits.xml`, `Tools/Tests/PortraitAdjustTests.cs`, the size models in `Tools/save_estimate.py`.
+  - When: at a person's first arrival on a map (not a load), before they are drawn; a map made in the background is
+    handled the next frame. Who: a starting colonist (the game's list at the start, kept), a creepjoiner, a mutant or a
+    duplicate, someone the portrait keeper already holds (pictured), a world pawn (kept by the world: a raider who fled
+    and came back, a quest's pawn), or anyone met before (every arrival while the setting is on, and everyone in the
+    game but the world's when it is first needed) is never adjusted. Then the picture is picked and kept; no picture, a
+    pinned or by-hand one, one not shown under "only close ones", or a face another living person keeps: nothing.
+  - The looks, in order: skin (the melanin endogene swapped for the skin gene nearest the picture within the same or next
+    tone, none if the xenotype, parents, another gene, the kind or an override sets it), hair colour (the hair colour
+    endogene swapped for the nearest gene the game picks for a new person, weighted as it does, grey only above 40 and
+    never with a gene that keeps hair from greying, no colour but grey from 75; none where a dye or the kind set it),
+    hairstyle (one of the picture's word, allowed by the genes' filters and a required gene, weighted by the game's own
+    style weights for them, `WantsToUseStyle`, `AgeAppropriateHairStyle`, `TotalStyleItemLikelihood`, picked by the
+    pawn's id), a grown man's beard (the same, and `CanHaveBeard`/`CanWantBeard`), a grown-up's build (Slim Thin,
+    Average Male/Female, Heavy Fat, Broad Hulk; none where a gene sets the body or a worn garment has a texture for the
+    old body and not the new). Head type, dye and tattoos stay out (no record fields).
+  - The balance: per look and value (genes by name, the rest by word; hairstyles and builds by sex), what the game made
+    every new person in scope with and what they have now, counted at arrival before the pick; a change A to B only while
+    B stays at or under its count as made and A at or over, within a slack of 2 in 100 (at least one).
+  - Settings (Portraits, after "Strangers may share a picture"): "Adjust new people to their picture" (`portraitAdjust`,
+    off; needs the library and the deeper hooks; its tip says only people of the kinds that look human), and "Looks
+    adjusted" (`portraitAdjustFieldsOff`, a chip each: hair colour, hairstyle, beard, build, skin; all on).
+  - `library\adjusted.csv` (added to at every save and every 60 lines): `date,pawn,name,kind,sex,age,field,from,to,
+    picture,result`, results `changed`, `held by the balance`, `not allowed by the genes`, and two more for accuracy:
+    `not one the game gives them` (style, faith, age, kind or clothes) and `put back`.
+  - Saved: `made`, `now`, `changes` (at most 1000, a stranger's oldest first), `met` (at most 4000), `starting`; the
+    gone let go on load. Debug: "Portraits: adjusting new people, the balance and the changes (log)", "Portraits:
+    adjust this person to their picture now".
+  - Not tried in the game: whether removing and adding a skin or hair colour endogene at spawn leaves the colours as set
+    (the code sets them itself after); how the game's style weights read for a pawn before it is spawned; whether
+    `ClothesFit` catches every garment drawn wrong after a body change (it checks the south texture only); how often the
+    balance holds changes back in a real colony; the About window's new section (no preview image yet); whether quest
+    pawns kept in the world before they come (refugees) should count as new (today they are not adjusted); whether the
+    first hairstyle change, which reads every hairstyle's shape once (those whose words don't tell), makes a short pause.
 - **To do when the player asks (5 December 2026, propose first): the looks catalogue, everything the game can make a
   person look like.** The player: "whether we should do like a really extensive and proper catalog of all the different
   genes that pawns can have that define how they look like or how their appearance ends up like and how they would be

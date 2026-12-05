@@ -795,6 +795,11 @@ namespace ColonyCouncil
             // Portraits, phase 5 (the player, 22 November 2026): whether strangers may share a picture.
             Choice("portraitShare", "CC_SetLabel_PortraitShare", "CC_SetTip_PortraitShare", "CC_PortraitShare_", "CC_SetNote_PortraitShare_", new[] { "Never", "NotTogether", "Always" },
                 "portraitLibrary");
+            // A new person adjusted towards their picture in looks only (UI/Faces/PortraitAdjust.cs; the player, 5 December 2026):
+            // off by default, only the kinds that look human, and a chip per look.
+            Toggle("portraitAdjust", "CC_Settings_PortraitAdjust", "CC_SetNote_PortraitAdjust", "portraitLibrary,deepHooks");
+            Words("portraitAdjustFieldsOff", "CC_SetLabel_PortraitAdjustFields", "CC_SetTip_PortraitAdjustFields", "CC_SetNote_PortraitAdjustFields", "CC_PortraitAdjust_Field_",
+                PortraitAdjustMath.FieldWords, true, new[] { "CC_PortraitAdjust_FieldWhat_" }, "portraitAdjust,portraitLibrary,deepHooks");
             // The player's own library folder (UI/Faces/PortraitFolder.cs): its path, and reading it again.
             var folder = Action("portraitFolderRow", "CC_Settings_PortraitFolder", "CC_Settings_PortraitFolder_Tip", "CC_SetNote_PortraitFolder", "portraitLibrary");
             folder.covers = new[] { "portraitFolder" };
