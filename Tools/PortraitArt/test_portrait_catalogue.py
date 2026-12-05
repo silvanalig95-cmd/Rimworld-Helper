@@ -1,10 +1,12 @@
-"""Tests for the portrait catalogue's tools kept in this repository: the look defs (looks_to_defs.py) and the catalogue
-itself (catalogue_check.py, the words of catalogue_words.py). The batch lists and their planners are kept in Rimfolk
-Studio since 24 November 2026, with their tests (docs/portrait-art/STUDIO-HANDOVER.md, section 0).
+"""Tests for the portrait catalogue's tools kept in this repository: the look defs (looks_to_defs.py), the catalogue
+itself (catalogue_check.py, the words of catalogue_words.py) and the looks catalogue (looks_census.py: its words, what
+each kind may have, the census folded in). The batch lists and their planners are kept in Rimfolk Studio since
+24 November 2026, with their tests (docs/portrait-art/STUDIO-HANDOVER.md, section 0).
 
 Run: python3 Tools/PortraitArt/test_portrait_catalogue.py   ("OK" at the end)
 Everything is written into temporary folders; the repository is only read.
 """
+import csv
 import os
 import shutil
 import sys
@@ -16,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import catalogue_check  # noqa: E402
 import catalogue_words as W  # noqa: E402
+import looks_census as LC  # noqa: E402
 import looks_to_defs  # noqa: E402
 
 
@@ -74,6 +77,301 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(W.role_from_backstory('GlitterworldSurgeon15'), 'doctor')
         self.assertEqual(W.role_from_backstory('ReconSniper89'), 'soldier')
         self.assertEqual(W.role_from_backstory('Herder33'), 'herder')
+
+
+def el(text):
+    return ET.fromstring(text)
+
+
+def small_looks():
+    """A small game of looks: two kinds of humans (plain, and one whose genes force nearly everything) and a race of its
+    own, with the defs the rules read."""
+    L = LC.Looks()
+    defs = {
+        'gene': [
+            '<GeneDef><defName>Skin_A</defName><endogeneCategory>Melanin</endogeneCategory>'
+            '<skinColorBase>(0.95, 0.85, 0.75)</skinColorBase><selectionWeight>3</selectionWeight></GeneDef>',
+            '<GeneDef><defName>Skin_B</defName><endogeneCategory>Melanin</endogeneCategory>'
+            '<skinColorBase>(0.3, 0.2, 0.15)</skinColorBase><selectionWeight>1</selectionWeight></GeneDef>',
+            '<GeneDef><defName>Hair_Black</defName><label>black hair</label><endogeneCategory>HairColor</endogeneCategory>'
+            '<hairColorOverride>(0.1, 0.1, 0.1)</hairColorOverride></GeneDef>',
+            '<GeneDef><defName>Hair_Blond</defName><endogeneCategory>HairColor</endogeneCategory>'
+            '<hairColorOverride>(0.9, 0.8, 0.5)</hairColorOverride><selectionWeightFactorDarkSkin>0</selectionWeightFactorDarkSkin></GeneDef>',
+            '<GeneDef><defName>Hair_BaldOnly</defName><hairTagFilter><whitelist>true</whitelist><tags><li>Bald</li></tags>'
+            '</hairTagFilter></GeneDef>',
+            '<GeneDef><defName>Body_Thin</defName><bodyType>Thin</bodyType></GeneDef>',
+            '<GeneDef><defName>Head_Wide</defName><forcedHeadTypes><li>Male_Wide</li><li>Female_Wide</li></forcedHeadTypes></GeneDef>',
+            '<GeneDef><defName>Tattoo_Hidden</defName><tattoosVisible>false</tattoosVisible></GeneDef>',
+            '<GeneDef><defName>Skin_Green</defName><skinColorOverride>(0.2, 0.8, 0.2)</skinColorOverride></GeneDef>',
+            '<GeneDef><defName>Eyes_Red</defName><label>red eyes</label><renderNodeProperties>'
+            '<li Class="PawnRenderNodeProperties_Eye"><texPath>Things/Pawn/Humanlike/HeadAttachments/RedEyes</texPath></li>'
+            '</renderNodeProperties></GeneDef>',
+            '<GeneDef><defName>Voice_Low</defName><endogeneCategory>Voice</endogeneCategory></GeneDef>',
+        ],
+        'xenotype': [
+            '<XenotypeDef><defName>Plain</defName></XenotypeDef>',
+            '<XenotypeDef><defName>Odd</defName><genes><li>Hair_BaldOnly</li><li>Body_Thin</li><li>Head_Wide</li>'
+            '<li>Tattoo_Hidden</li><li>Skin_Green</li><li>Eyes_Red</li><li>Hair_Black</li></genes></XenotypeDef>',
+        ],
+        'hair': [
+            '<HairDef><defName>Afro</defName><label>afro</label><styleGender>Any</styleGender>'
+            '<styleTags><li>Urban</li></styleTags><texPath>Things/Pawn/Humanlike/Hairs/Afro</texPath></HairDef>',
+            '<HairDef><defName>Bald</defName><label>bald</label><styleGender>Any</styleGender>'
+            '<styleTags><li>Bald</li></styleTags><noGraphic>true</noGraphic></HairDef>',
+            '<HairDef><defName>Elegant</defName><label>elegant</label><styleGender>Female</styleGender>'
+            '<styleTags><li>Urban</li></styleTags><texPath>Things/Pawn/Humanlike/Hairs/Elegant</texPath></HairDef>',
+            '<HairDef><defName>FlowerCrown</defName><label>flower crown</label><styleGender>Any</styleGender>'
+            '<styleTags><li>Shaved</li></styleTags><requiredGene>Hair_Special</requiredGene>'
+            '<texPath>Things/Pawn/Humanlike/Hairs/FlowerCrown</texPath></HairDef>',
+        ],
+        'beard': [
+            '<BeardDef><defName>NoBeard</defName><label>no beard</label><noGraphic>true</noGraphic>'
+            '<styleTags><li>NoBeard</li></styleTags></BeardDef>',
+            '<BeardDef><defName>BeardFull</defName><label>full</label><styleGender>Male</styleGender>'
+            '<styleTags><li>BeardRural</li></styleTags><texPath>Things/Pawn/Humanlike/Beards/BeardFull</texPath></BeardDef>',
+            '<BeardDef><defName>Moustache</defName><label>moustache</label><styleGender>Male</styleGender>'
+            '<styleTags><li>MoustacheOnly</li><li>BeardRural</li></styleTags>'
+            '<texPath>Things/Pawn/Humanlike/Beards/Moustache</texPath></BeardDef>',
+        ],
+        'tattoo': [
+            '<TattooDef><defName>NoTattoo_Face</defName><label>none</label><tattooType>Face</tattooType>'
+            '<noGraphic>true</noGraphic><styleTags><li>NoTattoo</li></styleTags></TattooDef>',
+            '<TattooDef><defName>NoTattoo_Body</defName><label>none</label><tattooType>Body</tattooType>'
+            '<noGraphic>true</noGraphic><styleTags><li>NoTattoo</li></styleTags></TattooDef>',
+            '<TattooDef><defName>FaceInk</defName><label>ink lines</label><tattooType>Face</tattooType>'
+            '<category>Tribal</category></TattooDef>',
+        ],
+        'head': [
+            '<HeadTypeDef><defName>Male_Average</defName><gender>Male</gender><graphicPath>Heads/Male/Male_Average</graphicPath></HeadTypeDef>',
+            '<HeadTypeDef><defName>Female_Average</defName><gender>Female</gender></HeadTypeDef>',
+            '<HeadTypeDef><defName>Male_Wide</defName><gender>Male</gender><selectionWeight>0.5</selectionWeight></HeadTypeDef>',
+            '<HeadTypeDef><defName>Female_Wide</defName><gender>Female</gender></HeadTypeDef>',
+            '<HeadTypeDef><defName>Skull</defName><randomChosen>false</randomChosen></HeadTypeDef>',
+        ],
+        'body': ['<BodyTypeDef><defName>Male</defName></BodyTypeDef>', '<BodyTypeDef><defName>Female</defName></BodyTypeDef>',
+                 '<BodyTypeDef><defName>Thin</defName></BodyTypeDef>', '<BodyTypeDef><defName>Hulk</defName></BodyTypeDef>'],
+        'backstory': [
+            '<BackstoryDef><defName>A1</defName><slot>Adulthood</slot><bodyTypeMale>Hulk</bodyTypeMale></BackstoryDef>',
+            '<BackstoryDef><defName>A2</defName><slot>Adulthood</slot></BackstoryDef>',
+            '<BackstoryDef><defName>A3</defName><slot>Adulthood</slot><shuffleable>false</shuffleable>'
+            '<bodyTypeGlobal>Thin</bodyTypeGlobal></BackstoryDef>',
+            '<BackstoryDef><defName>C1</defName><slot>Childhood</slot><bodyTypeGlobal>Thin</bodyTypeGlobal></BackstoryDef>',
+        ],
+    }
+    i = 0
+    for kind, xs in defs.items():
+        for x in xs:
+            e = el(x)
+            name = e.findtext('defName')
+            L.defs[kind][name] = ('ludeon.rimworld', e)
+            L.order[(kind, name)] = i
+            i += 1
+    kinds = [{'kind': 'Plain', 'race': 'Human', 'sexes': 'male;female'},
+             {'kind': 'Odd', 'race': 'Human', 'sexes': 'male;female'},
+             {'kind': 'Kurin', 'race': 'Kurin', 'sexes': 'female'}]
+    return L, kinds
+
+
+class LooksWords(unittest.TestCase):
+    """The record's words, ported from PortraitLibraryMath (Tools/Tests/LooksCensusTests.cs checks every row of the
+    tables against the game's own), and the first wordings."""
+
+    def test_tokens_as_the_game_splits_them(self):
+        self.assertEqual(LC.game_tokens('VRE_LongBraidedHair', 'Things/Pawn/Humanlike/Hairs/Afro2', '', None),
+                         ['vre', 'long', 'braided', 'hair', 'things', 'pawn', 'humanlike', 'hairs', 'afro'])
+        self.assertEqual(LC.game_tokens('ABCDef'), ['abcdef'])
+
+    def test_hair_words(self):
+        self.assertEqual(LC.hair_from_words(LC.game_tokens('Mohawk')), 'short')
+        self.assertEqual(LC.hair_from_words(LC.game_tokens('LongBraids')), 'braids')
+        self.assertEqual(LC.hair_from_words(LC.game_tokens('Ponytail')), 'tied')
+        self.assertIsNone(LC.hair_from_words(LC.game_tokens('Elegant', 'elegant')))
+        # A mod's gene hair tagged Shaved so every culture allows it: the game reads it bald.
+        self.assertEqual(LC.hair_from_words(LC.game_tokens('FlowerCrown', 'flower crown', '', 'Shaved')), 'bald')
+
+    def test_beard_and_build_words(self):
+        self.assertEqual(LC.beard_from_words(LC.game_tokens('Moustache', 'moustache'), False), 'moustache')
+        # The texture's folder "Beards" makes the game read a moustache as a full beard.
+        self.assertEqual(LC.beard_from_words(LC.game_tokens('Moustache', 'moustache', 'Things/Pawn/Humanlike/Beards/Moustache'),
+                                             False), 'full')
+        self.assertEqual(LC.beard_from_words(LC.game_tokens('Stubble'), False), 'stubble')
+        self.assertEqual(LC.beard_from_words(LC.game_tokens('Goatee'), False), 'short')
+        self.assertEqual(LC.beard_from_words(LC.game_tokens('BeardFull'), True), 'none')
+        self.assertEqual([LC.build_from_words(LC.game_tokens(b)) for b in ('Thin', 'Fat', 'Hulk', 'Female')],
+                         ['slim', 'heavy', 'broad', 'average'])
+
+    def test_first_wordings(self):
+        self.assertEqual(LC.hair_looks('Afro', 'afro', 'Things/Pawn/Humanlike/Hairs/Afro', ['Urban'], 'short'), 'short hair, an afro')
+        self.assertEqual(LC.hair_looks('Elegant', 'elegant', '', [], None), 'hair (its length from its picture)')
+        self.assertEqual(LC.beard_looks('Moustache', 'moustache', ['MoustacheOnly'], 'Rural', 'moustache'), 'a moustache')
+        self.assertEqual(LC.beard_looks('NoBeard', 'no beard', ['NoBeard'], '', 'none'), 'clean-shaven')
+        self.assertEqual(LC.tattoo_looks('ink lines', 'face', 'Tribal', False), 'a face tattoo: ink lines (tribal style)')
+        self.assertEqual(LC.tattoo_looks('none', 'body', '', True), 'no body tattoo')
+        self.assertEqual(LC.head_word('Male_AverageWide_Normal', 'ludeon.rimworld', []), 'wide')
+        self.assertEqual(LC.head_word('Skull', 'ludeon.rimworld.anomaly', []), 'unusual')
+        self.assertEqual(LC.head_word('Fox_Male', 'some.mod', ['Fox_Head']), 'unusual')
+        self.assertEqual(LC.head_looks('Male_Gaunt', 'Heads/Male/Male_Gaunt', []), "a man's head, gaunt")
+        self.assertEqual(LC.face_looks('EyeInverted', 'eyes'), 'dark eyes with light pupils')
+        self.assertEqual(LC.face_looks('BrowWide', 'brows'), 'wide brows')
+        self.assertEqual(LC.face_looks('SkinFreckles', 'face mark'), 'freckles')
+        self.assertEqual(LC.face_looks('LidFlashy', 'lids'), 'lids (LidFlashy)')
+
+
+class LooksKinds(Tmp):
+    """kindLooks: what each kind and sex may have, by the game's def rules."""
+
+    def setUp(self):
+        super().setUp()
+        self.looks, self.kinds = small_looks()
+        self.genes_of = LC.kind_genes(self.looks, self.kinds)
+        self.tables, self.items, self.infos = LC.build_items(self.looks, self.kinds, self.genes_of)
+        self.rows = {(r['kind'], r['sex'], r['what']): r for r in
+                     LC.kind_rows(self.looks, self.kinds, self.genes_of, self.infos, self.items)}
+
+    def test_every_kind_sex_and_look(self):
+        self.assertEqual(len(self.rows), (2 + 2 + 1) * len(LC.WHATS))
+        self.assertNotIn(('Kurin', 'male', 'hair'), self.rows)
+        self.assertEqual(self.genes_of['Kurin'], [])
+
+    def test_hair(self):
+        plain = self.rows[('Plain', 'male', 'hair')]
+        self.assertEqual((plain['may'], plain['mayCount']), ('*', '3'))   # not the gene's flower crown
+        odd = self.rows[('Odd', 'male', 'hair')]
+        self.assertEqual(odd['may'], 'Bald=1')
+        self.assertIn('Hair_BaldOnly', odd['rule'])
+
+    def test_beards_and_tattoos(self):
+        self.assertEqual(self.rows[('Plain', 'female', 'beard')]['may'], 'NoBeard=1')
+        self.assertEqual(self.rows[('Plain', 'male', 'beard')]['may'], '*')
+        self.assertEqual(self.rows[('Odd', 'male', 'faceTattoo')]['may'], 'NoTattoo_Face=1')
+        self.assertEqual(self.rows[('Plain', 'male', 'faceTattoo')]['mayCount'], '2')
+        self.assertEqual(self.rows[('Plain', 'male', 'bodyTattoo')]['mayCount'], '1')
+
+    def test_heads_and_bodies(self):
+        plain = self.rows[('Plain', 'male', 'head')]
+        self.assertEqual((plain['may'], plain['mayCount']), ('*', '2'))   # the men's heads; not the skull
+        self.assertEqual(self.rows[('Odd', 'female', 'head')]['may'], 'Female_Wide=1')
+        self.assertEqual(self.rows[('Odd', 'male', 'body')]['may'], 'Thin=1')
+        # The shuffled adult backstories: one gives a man a hulk's body, one his own; the unshuffled one doesn't count.
+        self.assertEqual(self.rows[('Plain', 'male', 'body')]['may'], 'Hulk=0.5;Male=0.5')
+        self.assertEqual(self.rows[('Plain', 'female', 'body')]['may'], 'Female=1')
+
+    def test_colours_and_eyes(self):
+        self.assertEqual(self.rows[('Plain', 'male', 'hairColour')]['may'], '*')
+        self.assertEqual(self.rows[('Plain', 'male', 'hairColour')]['mayCount'], '2')
+        self.assertEqual(self.rows[('Odd', 'male', 'hairColour')]['may'], 'Hair_Black=1')
+        self.assertEqual(self.rows[('Plain', 'male', 'skinColour')]['mayCount'], '2')
+        self.assertEqual(self.rows[('Odd', 'male', 'skinColour')]['may'], 'Skin_Green=1')
+        self.assertEqual(self.rows[('Odd', 'female', 'eyes')]['may'], 'Eyes_Red=1')
+        self.assertEqual(self.rows[('Plain', 'female', 'eyes')]['may'], 'natural=1')
+
+    def test_def_tables(self):
+        hairs = {r['defName']: r for r in self.tables['hairs']}
+        self.assertEqual((hairs['Afro']['word'], hairs['Afro']['wordFrom']), ('short', 'words'))
+        self.assertEqual((hairs['Elegant']['word'], hairs['Elegant']['wordFrom']), ('', 'texture'))
+        self.assertEqual((hairs['FlowerCrown']['word'], hairs['FlowerCrown']['wordFrom']), ('bald', 'tags'))
+        self.assertIn('flowers', hairs['FlowerCrown']['looks'])
+        beards = {r['defName']: r for r in self.tables['beards']}
+        self.assertEqual((beards['Moustache']['word'], beards['Moustache']['wordFrom'], beards['Moustache']['looks']),
+                         ('full', 'tags', 'a moustache'))
+        self.assertEqual(beards['NoBeard']['noGraphic'], 'yes')
+        genes = {r['defName']: r for r in self.tables['lookGenes']}
+        self.assertNotIn('Voice_Low', genes)
+        self.assertEqual(genes['Eyes_Red']['part'], 'eyes')
+        self.assertEqual(genes['Tattoo_Hidden']['forbids'], 'tattoos (not drawn)')
+        self.assertEqual(genes['Head_Wide']['kinds'], 'Odd')
+        skins = {r['defName']: r for r in self.tables['skinColours']}
+        self.assertEqual((skins['Skin_Green']['source'], skins['Skin_Green']['word']), ('override', 'green'))
+        self.assertEqual(skins['Skin_A']['source'], 'melanin')
+        hair = {r['defName']: r for r in self.tables['hairColours']}
+        self.assertEqual((hair['Hair_Black']['colour'], hair['Hair_Black']['word']), ('#1a1a1a', 'black'))
+        self.assertEqual(hair['Hair_Blond']['darkSkinFactor'], '0')
+        self.assertEqual({r['defName'] for r in self.tables['eyeColours']}, {'Eyes_Red'})
+        self.assertEqual({r['defName']: r['forcedBy'] for r in self.tables['heads']}['Male_Wide'], 'Head_Wide')
+
+    def write_census(self):
+        census = os.path.join(self.dir, 'looks-census.csv')
+        lines = ['kind,race,sex,what,value,count,of', '*,,,run,"2026-12-05 10:00; RimWorld 1.6, 200 a kind",6,7',
+                 'Plain,Human,male,pawns,,4,4', 'Plain,Human,male,hair,Afro,3,4', 'Plain,Human,male,hair,Bald,1,4',
+                 'Plain,Human,male,hairGene,Hair_Black,4,4', 'Plain,Human,male,hairColour,black,4,4',
+                 'Plain,Human,male,skinGene,Skin_A,4,4', 'Plain,Human,male,skinOverride,none,4,4',
+                 'Odd,Human,male,pawns,,2,2', 'Odd,Human,male,hair,Bald,2,2', 'Odd,Human,male,skinGene,none,2,2',
+                 'Odd,Human,male,skinOverride,Skin_Green,2,2', 'Odd,Human,male,skinColour,green,2,2',
+                 'Odd,Human,,failed,,1,1']
+        with open(census, 'w', encoding='utf-8-sig', newline='') as f:
+            f.write('\r\n'.join(lines) + '\r\n')   # as the game writes it: a byte-order mark and CRLF
+        os.makedirs(os.path.join(self.dir, 'looks-sheets'))
+        with open(os.path.join(self.dir, 'looks-sheets', 'index.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+            f.write('sheet,cell,what,defName,mod,label,word,measured,texture\r\n'
+                    'hair-01.png,1,hair,Afro,ludeon.rimworld,afro,short,short,found\r\n'
+                    'hair-01.png,2,hair,Elegant,ludeon.rimworld,"elegant, long",long,long,found\r\n')
+        return census
+
+    def test_census_folded_in(self):
+        tables = dict(self.tables)
+        tables['kindLooks'] = list(self.rows.values())
+        n = LC.fold(tables, self.write_census(), os.path.join(self.dir, 'looks-sheets', 'index.csv'))
+        self.assertEqual(n, 6)
+        hairs = {r['defName']: r for r in tables['hairs']}
+        self.assertEqual((hairs['Afro']['seen'], hairs['Afro']['seenKinds'], hairs['Afro']['sheet']), ('3', 'Plain=3', 'hair-01.png#1'))
+        self.assertEqual((hairs['Bald']['seen'], hairs['Bald']['seenKinds']), ('3', 'Odd=2;Plain=1'))
+        self.assertEqual((hairs['Elegant']['word'], hairs['Elegant']['measured']), ('long', 'long'))   # measured by the census
+        self.assertEqual(hairs['FlowerCrown']['seen'], '0')
+        k = self.rows
+        self.assertEqual((k[('Plain', 'male', 'hair')]['seen'], k[('Plain', 'male', 'hair')]['pawns']), ('Afro=0.75;Bald=0.25', '4'))
+        self.assertEqual(k[('Plain', 'male', 'hairColour')]['seen'], 'Hair_Black=1')
+        self.assertEqual(k[('Plain', 'male', 'hairColour')]['seenWords'], 'black=1')
+        self.assertEqual(k[('Plain', 'male', 'skinColour')]['seen'], 'Skin_A=1')
+        self.assertEqual(k[('Odd', 'male', 'skinColour')]['seen'], 'Skin_Green=1')   # the colour over the skin, not its melanin
+        self.assertEqual(k[('Plain', 'female', 'hair')]['pawns'], '')   # not counted
+        self.assertEqual({r['defName']: r['seen'] for r in tables['skinColours']}['Skin_Green'], '2')
+
+    def test_rebuilt_rows_keep_the_census_and_the_hand(self):
+        old = [{'defName': 'Afro', 'looks': 'a round afro, picked out', 'wordedFrom': 'picture', 'seen': '3', 'sheet': 'hair-01.png#1',
+                'notes': 'checked'},
+               {'defName': 'Elegant', 'looks': 'old words', 'wordedFrom': 'name', 'measured': 'long', 'word': 'long'},
+               {'defName': 'Gone', 'looks': 'x', 'wordedFrom': 'hand'}]
+        rows, gone = LC.merge_kept('hairs', self.tables['hairs'], old)
+        rows = {r['defName']: r for r in rows}
+        self.assertEqual((rows['Afro']['looks'], rows['Afro']['wordedFrom'], rows['Afro']['seen'], rows['Afro']['notes']),
+                         ('a round afro, picked out', 'picture', '3', 'checked'))
+        self.assertEqual(rows['Afro']['sheet'], 'hair-01.png#1')
+        self.assertEqual(rows['Elegant']['looks'], 'hair (its length from its picture)')   # worded here: worded again
+        self.assertEqual((rows['Elegant']['word'], rows['Elegant']['measured']), ('long', 'long'))
+        self.assertEqual(gone, [('Gone',)])
+
+    def test_build_writes_every_table(self):
+        cat = os.path.join(self.dir, 'catalogue')
+        os.makedirs(cat)
+        tables = dict(self.tables)
+        tables['kindLooks'] = list(self.rows.values())
+        for name, cols in LC.TABLES.items():
+            LC.write_csv(LC.table_path(name, cat), cols, tables[name])
+        out, gone, pawns = LC.build(census=self.write_census(), catalogue=cat, log=lambda s: None)
+        self.assertEqual(pawns, 6)
+        for name, cols in LC.TABLES.items():
+            with open(LC.table_path(name, cat), encoding='utf-8', newline='') as f:
+                text = f.read()
+            self.assertTrue(text.startswith(','.join(cols) + '\n'), name)
+            self.assertNotIn('\r', text)
+        self.assertEqual({r['defName']: r['sheet'] for r in LC.read_csv(LC.table_path('hairs', cat))}['Elegant'], 'hair-01.png#2')
+
+
+class LooksTables(unittest.TestCase):
+    """The looks tables as written: their columns, one row a def."""
+
+    def test_columns_and_keys(self):
+        for name, cols in LC.TABLES.items():
+            path = LC.table_path(name)
+            self.assertTrue(os.path.exists(path), name)
+            with open(path, encoding='utf-8', newline='') as f:
+                rows = list(csv.DictReader(f))
+                self.assertEqual(list(rows[0].keys()), cols, name)
+            keys = [tuple(r[k] for k in LC.KEYS[name]) for r in rows]
+            self.assertEqual(len(keys), len(set(keys)), name)
+        hairs = LC.read_csv(LC.table_path('hairs'))
+        self.assertTrue(all(r['wordFrom'] in ('words', 'tags', 'texture') for r in hairs))
+        self.assertTrue(all(bool(r['word']) == (r['wordFrom'] != 'texture') or r['measured'] for r in hairs))
 
 
 if __name__ == '__main__':

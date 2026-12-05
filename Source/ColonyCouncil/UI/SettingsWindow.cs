@@ -725,6 +725,14 @@ namespace ColonyCouncil
                         }, true));
                     break;
                 }
+                case "portraitLooksCensus":
+                {
+                    // Every kind's looks counted and every style's picture on a sheet (UI/Faces/LooksCensus.cs): a loaded game and the library folder.
+                    bool can = LooksCensus.CanRun(out string why);
+                    if (Widgets.ButtonText(one, UiKit.Fit(t.label, oneW - 12f), true, true, on && can) && on && can) LooksCensus.Open();
+                    if (!can && on) TooltipHandler.TipRegion(one, why);
+                    break;
+                }
                 case "portraitFolderRow":
                 {
                     // The portrait library folder (UI/Faces/PortraitFolder.cs): its path typed or pasted, and a button to read it again.

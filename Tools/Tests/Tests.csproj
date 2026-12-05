@@ -88,6 +88,7 @@
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/PortraitTrainingMath.cs" Link="PortraitTrainingMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/PortraitVariantsMath.cs" Link="PortraitVariantsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/PortraitPeopleMath.cs" Link="PortraitPeopleMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/Faces/LooksCensusMath.cs" Link="LooksCensusMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Integrations/ForbiddenPassionsMath.cs" Link="ForbiddenPassionsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Integrations/MagicAutoCastMath.cs" Link="MagicAutoCastMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Integrations/SkyIndoorsMath.cs" Link="SkyIndoorsMath.cs" />

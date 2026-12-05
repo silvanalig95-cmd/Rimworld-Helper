@@ -13,9 +13,10 @@ doesn't work anymore". The two projects and who owns what:
 - **This repository** (silvanalig95-cmd/rimworld-helper, default branch `claude/charming-pasteur-9qbjle`) owns the game
   mod and everything the game reads or writes: the file formats (section 4) and the portrait code the Studio copies; and
   the catalogue of everything a picture can show (`docs/portrait-art/catalogue`: `kinds.csv`, `looks.csv`, `marks.csv`,
-  `roles.csv`, `creatures.csv`, `factions.csv`, its `README.md`), with its tools (`Tools/PortraitArt/catalogue_check.py`,
-  `catalogue_words.py`, `creature_census.py`, `faction_census.py`, `save_census.py`, `looks_to_defs.py`, their tests)
-  and `docs/player-mods`. The Studio plans from a copy of the catalogue, `factions.csv` with it.
+  `roles.csv`, `creatures.csv`, `factions.csv`, the looks tables `hairs.csv` to `kindLooks.csv`, its `README.md`), with
+  its tools (`Tools/PortraitArt/catalogue_check.py`, `catalogue_words.py`, `creature_census.py`, `faction_census.py`,
+  `looks_census.py`, `save_census.py`, `looks_to_defs.py`, their tests) and `docs/player-mods`. The Studio plans from a
+  copy of the catalogue, `factions.csv` and the looks tables with it.
   A format or a catalogue column changes here first. `catalogue_words.py` (the catalogue's words for the pictures, which
   the kept tools here and the Studio's planners both read) stays here, and the Studio keeps a copy (the player, 25
   November 2026: "keep it here and with a copy in the studio ... as long as all data that's required by both is always
@@ -55,6 +56,28 @@ doesn't work anymore". The two projects and who owns what:
   A request with parts on both sides: each chat does its own part and hands the rest over as a prompt.
 
 ### Changes since the handover (newest first)
+
+- **The looks catalogue and the looks census (5 December 2026).** The player: "And looks catalog, yes, please. Go
+  ahead." (docs/HANDOFF.md, "the looks catalogue").
+  - New in the catalogue (section 4, "The looks catalogue"): `hairs.csv` (294), `beards.csv` (52), `tattoos.csv` (37),
+    `heads.csv` (185), `bodies.csv` (7), `hairColours.csv` (57), `skinColours.csv` (102), `eyeColours.csv` (21),
+    `lookGenes.csv` (495), `faceParts.csv` (36), and `kindLooks.csv` (1395: for each kind of `kinds.csv` and each sex,
+    which hair, beard, tattoos, head, body and hair, skin and eye colours a grown-up may have by the game's rules). From
+    the player's own copy of their mods' defs, the enabled mods only; kept by `Tools/PortraitArt/looks_census.py`;
+    every def name checked against `docs/player-mods` (`catalogue_check.py`). No existing column changed.
+  - One vocabulary: each item's `word` is the record's word as the game reads it (hair `bald short medium long braids
+    bun tied`, beard `none stubble moustache short full`, build `slim average heavy broad`, head `average narrow wide
+    gaunt` `heavy jaw` `unusual`, colours by `catalogue_words.hair_word` and `skin_word`); `looks` a first wording,
+    `wordedFrom` `name`, `label` or `description` until it is worded from the census's sheet (`picture`) or by `hand`.
+  - New in the game: Rimfolk's settings, Portraits, "Count the looks" (and the debug action "Portraits: count the
+    looks"). It writes `looks-census.csv` and `looks-sheets\` (contact sheets `hair-NN.png`, `beard-NN.png`,
+    `head-NN.png`, `tattoo-NN.png` and `index.csv`) into the library folder (section 4, "Written by the game"). The
+    player runs it; then `looks_census.py --census` here fills the tables' `seen`, `seenKinds`, `sheet`, `measured` and
+    kindLooks's `seen`, `seenWords`, `pawns`. Until then those columns are empty.
+  - `catalogue_words.py` is unchanged. `catalogue_check.py` now checks the looks tables too (each def an active one of
+    its type, kindLooks's kinds in `kinds.csv`, what a kind may have in its table, the shares summing to 1; a table not
+    there is skipped), so a copy of it in the Studio can take that part. `LooksCensusMath.cs` (new, under `UI/Faces`)
+    holds the census's file and the sheets' grid.
 
 - **Catalogue (5 December 2026, second pass): every kind checked against the player's own copy of their mods' files.**
   Asked from the Studio's chat (its points per kind); the player's copy, not the mods' public repositories, decides.
@@ -373,6 +396,41 @@ one of its people looks, starting "a" or "an"; `howCommon` one of `in every worl
 world, hidden: met only through events`, `only through events`; `notes` free text. `family`, `prompt` and `notes` are
 kept by hand once written; the rest is written again by the census.
 
+**The looks catalogue** `docs/portrait-art/catalogue/hairs.csv` ... `kindLooks.csv` (since 5 December 2026; kept here
+by `looks_census.py`; UTF-8 without a byte-order mark, LF, comma-separated, quoted where needed, lists inside a cell
+`;`-separated; the catalogue's `README.md`, "The looks catalogue", says more). One row a def of the player's enabled mods,
+`defName` the key:
+- `hairs.csv` `defName,mod,label,word,wordFrom,measured,looks,wordedFrom,styleGender,styleTags,category,requiredGene,
+  requiredMutant,texPath,sheet,seen,seenKinds,notes`; `beards.csv` `defName,mod,label,word,wordFrom,looks,wordedFrom,
+  styleGender,styleTags,category,requiredGene,noGraphic,texPath,sheet,seen,seenKinds,notes`; `tattoos.csv` `defName,mod,
+  label,place,looks,wordedFrom,styleTags,category,requiredGene,noGraphic,texPath,sheet,seen,seenKinds,notes` (`place`
+  `face`/`body`); `heads.csv` `defName,mod,word,looks,wordedFrom,gender,randomChosen,weight,narrow,requiredGenes,forcedBy,
+  graphicPath,sheet,seen,seenKinds,notes`; `bodies.csv` `defName,mod,word,looks,wordedFrom,forcedBy,texPath,seen,
+  seenKinds,notes`.
+- `hairColours.csv` `defName,mod,label,source,colour,word,weight,darkSkinFactor,kinds,seen,seenKinds,notes` (`source`
+  `gene`, `dye`, `preset`); `skinColours.csv` `defName,mod,label,source,colour,word,weight,minMelanin,kinds,seen,seenKinds,
+  notes` (`source` `melanin`, `override`, `hair colour`); `eyeColours.csv` `defName,mod,label,source,colour,word,gene,
+  kinds,texPath,seen,seenKinds,notes` (`source` `gene`, `Facial Animation`); `lookGenes.csv` `defName,mod,label,part,
+  category,forces,forbids,looks,wordedFrom,kinds,notes`; `faceParts.csv` `defName,mod,part,looks,wordedFrom,gender,chance,
+  texPath,notes`.
+- `kindLooks.csv` `kind,sex,what,may,mayCount,rule,seen,seenWords,pawns,notes`, the key `kind,sex,what`: `what` one of
+  `hair beard head body faceTattoo bodyTattoo hairColour skinColour eyes`; `may` `def=share;...` (the commonest first,
+  shares summing to 1; `natural` for eyes no gene draws), or `*` for the common list (hair: every hair with no
+  `requiredGene` or `requiredMutant`, weighted by style gender, for a man Male 70, MaleUsually 30, Any 60, FemaleUsually
+  5, Female 1, a woman's mirrored; beard: every beard with no `requiredGene`, weighted the same; tattoos: every tattoo of
+  that `place` with no `requiredGene`; head: every `randomChosen` head of this sex or none with no `requiredGenes`, by
+  `weight`; hairColour: the `hairColours.csv` genes with a `weight` above 0, by weight; skinColour: the `melanin` rows
+  with a weight above 0); `mayCount` how many it allows; `rule` in words.
+- The words: `word` the record's word (hair `bald short medium long braids bun tied`, beard `none stubble moustache
+  short full`, build `slim average heavy broad`, head `average narrow wide gaunt`, `heavy jaw`, `unusual`, colours by
+  `catalogue_words`); `wordFrom` (hairs, beards) `words`, `tags` or `texture` (the game measures the hair's texture;
+  `word` empty until the census fills it from `measured`); `looks` a phrase, `wordedFrom` `name`, `label`, `description`
+  (written again on every build) or `picture`, `hand` (kept); `notes` by hand.
+- Filled by the census (empty until the player runs it): `seen` how many of its people had it, `seenKinds`
+  `kind=count;...` (the five commonest), `sheet` `<sheet file>#<cell>`, `measured` the hair's length by its texture;
+  kindLooks's `seen` `def=share;...` (twelve at most, then `others=`), `seenWords` the colour words' shares, `pawns` how
+  many of that kind and sex were made.
+
 **Styles** `batches\style-*.json`: `label, style, frame, style_end, negative, width, height, count, guidance, steps,
 sampler_name, scheduler, loras[{name, strength}]`, optional `cut` (false for backdrops) and `for` (`creatures` for the
 creatures' style; Run-PortraitBatch swaps a people's style for `style-rimworld-creatures` on a list with a `creature`
@@ -439,7 +497,24 @@ listed; `age`, `looks`, `marks`, `role`, `title` what the next save compares aga
 marks and titles `; `-separated; a title is the Empire's in its own words or the council office they hold, in small
 letters); `first` the date they were first listed;
 `missing.csv` `what,kind,look,role,mod,sex,age,skin,hair,era,why,used instead,how many,last seen` (on save; `what` is
-`person`, `look`, `creature` (kind = its race), `room` or `outdoors`); corrections
+`person`, `look`, `creature` (kind = its race), `room` or `outdoors`);
+`looks-census.csv` (since 5 December 2026, when the player runs Rimfolk's settings, Portraits, "Count the looks";
+`LooksCensusMath`) `kind,race,sex,what,value,count,of`: a run line first (`kind` `*`, `what` `run`, `value` the date,
+the game's version, the people a kind and whether it was stopped early, `count` the people made, `of` those tried);
+then each kind in turn (`kind` a xenotype's def name, `Baseliner` without Biotech, or a humanlike race's def name;
+`race` its race) and sex (`male`, `female`): a `pawns` line (`count` = `of` = how many were made), then one line for
+each value of each `what`, the commonest first, `count` how many had it, `of` how many were made: `hair`, `beard`,
+`head`, `body`, `faceTattoo`, `bodyTattoo` (def names, `none` for none), `hairGene`, `skinGene`, `skinOverride`,
+`eyeGene` (the active gene that set it, or `none`), `hairColour`, `skinColour` (the record's colour words); a kind that
+could not always be made ends with a `failed` line (`sex` empty, `count` the failures). 200 grown-ups a kind, men and
+women in turn, made in memory and discarded;
+`looks-sheets\hair-NN.png`, `beard-NN.png`, `head-NN.png`, `tattoo-NN.png` (`NN` from `01`; 1280 by 1092 pixels, 8 by 6
+cells of 160 by 182, each a 144-pixel picture of the def's own texture, south-facing, on a plain head or body, pale masks
+tinted, a crossed frame where the texture is missing, the def name in small letters under it and the record's word or
+measure) and `looks-sheets\index.csv` `sheet,cell,what,defName,mod,label,word,measured,texture` (`cell` from 1, by rows;
+`what` `hair`, `beard`, `head`, `tattoo`; `word` as the game reads it, a tattoo's place, a head's empty; `measured` the hair's length by its texture's
+shape, `texture` `found`, `missing` or `none`); the old sheets are removed before a new census writes its own;
+corrections
 lines `set in the game` and records.xml fields (the About window); the kept-for-training copies in `training\` with
 `training.csv` `file,batch,record,date`. The game's picks per pawn live in the save (`ColonyCouncil.PortraitKeeper`:
 `id, picture, character, kind, words, stage, pinned, byHand, reserved, since, distance, library, seen`; for animals and

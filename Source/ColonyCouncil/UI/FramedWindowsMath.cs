@@ -147,6 +147,8 @@ namespace ColonyCouncil
             new FrameKey("GuestCheck", 420f, 360f),
             // About a painted picture (UI/Faces/PortraitAboutWindow.cs): the picture beside its record at the least width; the rest scrolls.
             new FrameKey("PortraitAbout", 560f, 420f),
+            // Counting the looks (UI/Faces/LooksCensus.cs): two meters, the kind being made and the kinds done.
+            new FrameKey("LooksCensus", 480f, 400f),
             // Choosing other clothes for an ideoligion's role (Faith/RoleClothesWindow.cs): two rows asked for now, a few to pick from; the rest scrolls.
             new FrameKey("RoleClothes", 520f, 480f),
             // Building and the defenses: the plans' small windows beside the map.
