@@ -9,15 +9,18 @@ namespace ColonyCouncil
     /// picture's own. <see cref="body"/> the whole person; <see cref="top"/> the edges that face up (head, shoulders, a hat's
     /// crown), where snow settles, rain shines and the moon lights; <see cref="rimL"/> and <see cref="rimR"/> the edges that
     /// face left and right, lit by a fire or the low sun on that side; <see cref="cap"/> a layer just above the edges that
-    /// face up, uneven, for snow lying on them. The points are pairs (across, down from the top, as shares of the picture):
+    /// face up, uneven, for snow lying on them; <see cref="sideL"/> and <see cref="sideR"/> the person lit broadly from that
+    /// side, strongest at the edge and fading a fifth of the way in (the low sun's, the moon's or a fire's light across them,
+    /// as the preview page drew it). The points are pairs (across, down from the top, as shares of the picture):
     /// <see cref="drips"/> the lowest points of the edges that face down (chin, sleeves, a hat's brim), where drops gather and
-    /// fall; <see cref="tops"/> the highest of those that face up; <see cref="face"/> points on the head.
+    /// fall; <see cref="tops"/> the highest of those that face up; <see cref="face"/> points on the head; <see cref="runs"/>
+    /// points inside the person with a tenth of the picture's height of them below, where a drop can run down.
     /// </summary>
     public sealed class PersonMasks
     {
         public int w, h;
-        public byte[] body, top, rimL, rimR, cap;
-        public float[] drips = new float[0], tops = new float[0], face = new float[0];
+        public byte[] body, top, rimL, rimR, cap, sideL, sideR;
+        public float[] drips = new float[0], tops = new float[0], face = new float[0], runs = new float[0];
     }
 
     /// <summary>Making <see cref="PersonMasks"/> from a picture's pixels, kept pure for the tests and the worker thread.</summary>
@@ -90,7 +93,8 @@ namespace ColonyCouncil
             // Snow lying above the edges facing up: as deep as the lie of it there (uneven along the edge), only where the edge
             // is flat enough to hold it.
             var cap = new float[mw * mh];
-            int capDeep = Math.Max(2, (int)Math.Round(mh * 0.018f));
+            // As thick as the preview page's (about a thirty-fifth of the picture's height where it lies deepest).
+            int capDeep = Math.Max(2, (int)Math.Round(mh * 0.03f));
             var lie = Lie(mw, seed);
             var tops = new List<(int x, int y)>();
             var drips = new List<(int x, int y)>();
@@ -111,13 +115,52 @@ namespace ColonyCouncil
                     float flat = Smooth(0.6f, 0.95f, clear / (float)all);
                     if (flat <= 0f) continue;
                     if (flat > 0.5f) tops.Add((x, y));
+                    // Solid through most of its depth and lying over the edge a little, as the preview page's: a band of
+                    // snow, not a glow.
                     int deep = Math.Max(1, (int)Math.Round(capDeep * (0.5f + 0.9f * lie[x])));
-                    cap[y * mw + x] = Math.Max(cap[y * mw + x], flat);
+                    float hold = (float)Math.Sqrt(flat);
+                    for (int j = -Math.Max(1, deep / 4); j <= 0; j++)
+                        if (y + j >= 0) cap[(y + j) * mw + x] = Math.Max(cap[(y + j) * mw + x], hold);
                     for (int j = 1; j <= deep && y + j < mh; j++)
-                        cap[(y + j) * mw + x] = Math.Max(cap[(y + j) * mw + x], flat * (float)Math.Sqrt(1f - (j - 1f) / deep));
+                        cap[(y + j) * mw + x] = Math.Max(cap[(y + j) * mw + x], hold * Math.Min(1f, 2.2f * (1f - (j - 1f) / deep)));
                 }
                 // The edges facing down, above the picture's foot (the frame cuts the person there) and inside its sides.
                 if (here >= 0.5f && y >= 2 && y >= mh * 0.12f && x >= 2 && x < mw - 2 && A(x, y - 1, 1f) < 0.3f && A(x, y - 2, 1f) < 0.3f) drips.Add((x, y));
+            }
+
+            // Lit broadly from each side: in each row, from the person's outermost edge on that side inward, fading over a fifth
+            // of the width (the head and each arm by its own edge where the row has gaps).
+            int reach = Math.Max(3, (int)Math.Round(mw * 0.2f));
+            var sideL = new float[mw * mh];
+            var sideR = new float[mw * mh];
+            for (int y = 0; y < mh; y++)
+            {
+                int since = int.MaxValue;
+                for (int x = 0; x < mw; x++)
+                {
+                    float here = a[y * mw + x];
+                    if (here < 0.3f)
+                    {
+                        since = int.MaxValue;
+                        continue;
+                    }
+                    if (since == int.MaxValue) since = x;
+                    float fade = 1f - (x - since) / (float)reach;
+                    if (fade > 0f) sideL[y * mw + x] = here * (float)Math.Pow(fade, 1.4);
+                }
+                since = int.MaxValue;
+                for (int x = mw - 1; x >= 0; x--)
+                {
+                    float here = a[y * mw + x];
+                    if (here < 0.3f)
+                    {
+                        since = int.MaxValue;
+                        continue;
+                    }
+                    if (since == int.MaxValue) since = x;
+                    float fade = 1f - (since - x) / (float)reach;
+                    if (fade > 0f) sideR[y * mw + x] = here * (float)Math.Pow(fade, 1.4);
+                }
             }
 
             var m2 = new PersonMasks { w = mw, h = mh };
@@ -125,7 +168,10 @@ namespace ColonyCouncil
             m2.top = Bytes(Blur(top, mw, mh));
             m2.rimL = Bytes(Blur(rimL, mw, mh));
             m2.rimR = Bytes(Blur(rimR, mw, mh));
-            m2.cap = Bytes(Blur(cap, mw, mh));
+            m2.cap = Bytes(Firm(Blur(cap, mw, mh), 1.35f));
+            m2.sideL = Bytes(Blur(sideL, mw, mh));
+            m2.sideR = Bytes(Blur(sideR, mw, mh));
+            m2.runs = Runs(a, mw, mh, seed);
             // The lowest of the downward edges and the highest of the upward ones, one in each stretch across.
             m2.drips = Points(drips, mw, mh, lowest: true);
             m2.tops = Points(tops, mw, mh, lowest: false);
@@ -171,6 +217,28 @@ namespace ColonyCouncil
             return list.ToArray();
         }
 
+        /// <summary>
+        /// Points inside the person, below the picture's top fifth and above its foot, with the person below them for a
+        /// tenth of the picture's height, where a drop of rain can run down them; up to <see cref="PointsMost"/>, their own for
+        /// each seed.
+        /// </summary>
+        private static float[] Runs(float[] a, int mw, int mh, int seed)
+        {
+            var list = new List<float>();
+            int run = Math.Max(2, (int)Math.Round(mh * 0.1f));
+            for (int i = 0; i < 160 && list.Count < 2 * PointsMost; i++)
+            {
+                int x = (int)(PortraitFxMath.Hash(seed, i, 61) % (uint)mw);
+                int y = run + (int)(PortraitFxMath.Hash(seed, i, 67) % (uint)Math.Max(1, (int)(mh * 0.8f) - run));
+                bool inside = x >= 2 && x < mw - 2;
+                for (int j = 0; inside && j <= run; j++) inside = a[(y - j) * mw + x] >= 0.9f;
+                if (!inside) continue;
+                list.Add((x + 0.5f) / mw);
+                list.Add(1f - (y + 0.5f) / mh);
+            }
+            return list.ToArray();
+        }
+
         /// <summary>Points on the head, inside the person, where its layout puts it.</summary>
         private static float[] Face(float[] a, int mw, int mh, float headU, float headV, float headShare, int seed)
         {
@@ -209,6 +277,13 @@ namespace ColonyCouncil
                 o[y * w + x] = sum / n;
             }
             return o;
+        }
+
+        /// <summary>A mask made firmer: its values raised by <paramref name="by"/>, to at most whole.</summary>
+        private static float[] Firm(float[] v, float by)
+        {
+            for (int i = 0; i < v.Length; i++) v[i] = Math.Min(1f, v[i] * by);
+            return v;
         }
 
         private static byte[] Bytes(float[] v)
