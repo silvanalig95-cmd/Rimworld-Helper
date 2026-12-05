@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## New people closer to their picture
+
+*5 December 2026, version 0.428.0*
+
+- A new setting under Portraits, off by default, brings new people closer to their painted picture, in looks only: skin shade, hair colour, hairstyle, a grown man's beard and a grown-up's build.
+- Each look is only changed to something the game itself could have given that person, by their genes, their style and their clothes.
+- Only people of the kinds that look human are adjusted: baseliners, dirtmoles, highmates, hussars, your own human-looking xenotype and conjoined humans. Every other race and xenotype keeps what the game gave it.
+- A count of what the game made keeps every hairstyle and colour as common as before, so no one look takes over.
+- Each look can be switched off on its own, and About this picture lists every change with a button to put it back.
+- Every look changed or held back is written to adjusted.csv in the picture library folder.
+
 ## Night on the portrait
 
 *5 December 2026, version 0.427.2*

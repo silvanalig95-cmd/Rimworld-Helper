@@ -1688,7 +1688,7 @@ most sense." So, in this order, three builds at a time:
     hearth painted in it lights them only while they are in a room. Tests: PortraitFxNearTests, SkyIndoorsTests.
   Not tried in the game: how dark the portrait looks against the map in the save's rain, and whether Weather
   Reimagined darkens the map more than these read.
-- **Built (5 December 2026, the player's go "Yes, sounds good"; then "No, hostile readers should also be changed.
+- **Built (5 December 2026, 0.428.0, the player's go "Yes, sounds good"; then "No, hostile readers should also be changed.
   Same way, right? For the visual aspects that don't really have a bigger gameplay impact. So I want to go for each
   potential character in the game."): a new pawn adjusted towards its picture, in looks only.** Built as proposed
   below, for every new person, hostile raiders included (the player's later word), off by default, and only for the kinds
