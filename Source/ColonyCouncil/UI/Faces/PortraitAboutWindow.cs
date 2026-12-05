@@ -64,6 +64,8 @@ namespace ColonyCouncil
             public readonly List<KeyValuePair<string, string>> wanted = new List<KeyValuePair<string, string>>();
             public bool own;
             public string whyNot;
+            /// <summary>The looks changed towards the picture when they first came (UI/Faces/PortraitAdjust.cs), the earliest first.</summary>
+            public readonly List<AdjustChange> adjusted = new List<AdjustChange>();
         }
 
         public Window_PortraitAbout(Pawn pawn) : base("PortraitAbout")
@@ -106,6 +108,7 @@ namespace ColonyCouncil
             try
             {
                 var lib = PortraitLibrary.Source;
+                if (pawn != null && !pawn.Discarded) n.adjusted.AddRange(PortraitAdjust.ChangesOf(pawn));
                 if (pawn == null || pawn.Discarded || !lib.KeptFor(pawn, out n.root, out n.shown))
                 {
                     m = n;
@@ -262,10 +265,12 @@ namespace ColonyCouncil
             if (!m.any)
             {
                 y += UiKit.Paragraph(0f, y, w, "CC_PortraitAbout_None".Translate(pawn.Named("PAWN")).Resolve(), UiKit.Ink);
+                if (m.adjusted.Count > 0) y = Adjusted(w, y + Gap);
                 return y;
             }
             y = Record(w, y) + Gap;
             y = Why(w, y) + Gap;
+            if (m.adjusted.Count > 0) y = Adjusted(w, y) + Gap;
             y = Next(w, y) + Gap;
             y = VersionsBlock(w, y) + Gap;
             y = Corrections(w, y);
@@ -404,6 +409,104 @@ namespace ColonyCouncil
             UiKit.LabelFit(new Rect(cw - 70f, y, 70f, 22f), cost.ToString("0.00", CultureInfo.InvariantCulture), total ? UiKit.Ink : cost > 0f ? UiKit.Ink : UiKit.Faint, GameFont.Small,
                 TextAnchor.MiddleRight);
             return y + 22f;
+        }
+
+        /// <summary>
+        /// The looks changed towards the picture when they first came (UI/Faces/PortraitAdjust.cs): a row each, with the look's
+        /// chip, what the game made them with and what it is now (the exact colour as a swatch, a hairstyle or beard by its own
+        /// icon in their hair colour, the build by its word), how long ago, and "Put back"; "Put back all" under them.
+        /// </summary>
+        private float Adjusted(float w, float y)
+        {
+            y += UiKit.SectionTitle(0f, y, w, "CC_PortraitAdjust_Title".Translate().Resolve(), m.adjusted.Count, Icons.ColonistCard);
+            y += UiKit.Paragraph(0f, y, w, "CC_PortraitAdjust_Note".Translate(pawn.Named("PAWN")).Resolve(), UiKit.Faint, GameFont.Tiny) + 4f;
+            const float RowH = 32f, ButtonW = 96f, ChipW = 96f, AgoW = 92f, ArrowW = 22f;
+            float valueW = Mathf.Max(80f, (w - ChipW - ButtonW - AgoW - ArrowW - 24f) / 2f);
+            int now = Find.TickManager?.TicksGame ?? 0;
+            AdjustChange undo = null;
+            bool undoAll = false;
+            for (int i = 0; i < m.adjusted.Count; i++)
+            {
+                var c = m.adjusted[i];
+                var row = new Rect(0f, y, w, RowH);
+                UiKit.Zebra(row, i);
+                UiKit.RowHover(row);
+                string field = PortraitAdjust.FieldLabel(c.field);
+                UiKit.Pill(4f, y + (RowH - UiKit.PillHeight) / 2f, field, UiKit.Cool, null, null, ChipW - 8f);
+                float x = ChipW;
+                string fromLabel = AdjustValue(new Rect(x, y, valueW, RowH), c, false);
+                x += valueW;
+                Text.Font = GameFont.Small;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = UiKit.Faint;
+                Widgets.Label(new Rect(x, y, ArrowW, RowH), "→");
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = Color.white;
+                x += ArrowW;
+                AdjustValue(new Rect(x, y, valueW, RowH), c, true);
+                x += valueW + 6f;
+                UiKit.LabelFit(new Rect(x, y, AgoW, RowH), "CC_PortraitAdjust_Ago".Translate(Mathf.Max(0, now - c.tick).ToStringTicksToPeriod().Named("PERIOD")).Resolve(), UiKit.Faint,
+                    GameFont.Tiny);
+                string tip = "CC_PortraitAdjust_PutBackTip".Translate(field.Named("FIELD"), fromLabel.Named("FROM"), pawn.Named("PAWN")).Resolve();
+                if (UiKit.Button(new Rect(w - ButtonW, y + 3f, ButtonW, RowH - 6f), "CC_PortraitAdjust_PutBack".Translate().Resolve(), ButtonKind.Normal, true, tip, GameFont.Tiny))
+                    undo = c;
+                y += RowH;
+            }
+            if (m.adjusted.Count > 1)
+            {
+                y += 4f;
+                if (UiKit.Button(new Rect(w - 160f, y, 160f, 28f), "CC_PortraitAdjust_PutBackAll".Translate().Resolve(), ButtonKind.Normal, true, null, GameFont.Tiny)) undoAll = true;
+                y += 28f;
+            }
+            // Put back after the rows are drawn, then everything read again.
+            if (undo != null || undoAll)
+            {
+                foreach (var c in undoAll ? m.adjusted.ToList() : new List<AdjustChange> { undo }) PortraitAdjust.PutBack(pawn, c);
+                builtAt = -100f;
+            }
+            return y;
+        }
+
+        /// <summary>One side of a change, drawn in its rect: the swatch, icon or word and its name. Returns the name shown.</summary>
+        private string AdjustValue(Rect r, AdjustChange c, bool after)
+        {
+            string name = after ? c.to : c.from;
+            string label = name;
+            float x = r.x;
+            var icon = new Rect(x, r.y + (r.height - 22f) / 2f, 22f, 22f);
+            switch (c.field)
+            {
+                case AdjustField.Skin:
+                case AdjustField.HairColour:
+                {
+                    var gene = DefDatabase<GeneDef>.GetNamedSilentFail(name);
+                    if (gene != null) label = gene.LabelCap.Resolve();
+                    Widgets.DrawBoxSolidWithOutline(icon.ContractedBy(3f), after ? c.toColour : c.fromColour, UiKit.Edge);
+                    x += 26f;
+                    break;
+                }
+                case AdjustField.Hair:
+                case AdjustField.Beard:
+                {
+                    Def def = c.field == AdjustField.Hair ? DefDatabase<HairDef>.GetNamedSilentFail(name) : (Def)DefDatabase<BeardDef>.GetNamedSilentFail(name);
+                    if (def != null)
+                    {
+                        label = def.LabelCap.Resolve();
+                        if (Widgets.CanDrawIconFor(def)) Widgets.DefIcon(icon, def, null, 1f, null, false, pawn.story?.HairColor);
+                        x += 26f;
+                    }
+                    break;
+                }
+                case AdjustField.Build:
+                {
+                    var def = DefDatabase<BodyTypeDef>.GetNamedSilentFail(name);
+                    if (def != null) label = PortraitAdjustMath.Word(PortraitReader.BuildWordOf(def));
+                    break;
+                }
+            }
+            UiKit.LabelFit(new Rect(x, r.y, r.xMax - x - 4f, r.height), label, after ? UiKit.Ink : UiKit.Faint);
+            TooltipHandler.TipRegion(r, name);
+            return label;
         }
 
         /// <summary>The next pictures by distance, small, with their names and distances.</summary>

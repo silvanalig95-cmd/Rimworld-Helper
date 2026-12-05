@@ -41,6 +41,31 @@
   <CC_SetNote_PortraitShare_Never>A stranger only gets a picture nobody else holds; otherwise the game's own drawing.</CC_SetNote_PortraitShare_Never>
   <CC_SetNote_PortraitShare_NotTogether>Strangers may share a picture while they are never on the maps at the same time.</CC_SetNote_PortraitShare_NotTogether>
   <CC_SetNote_PortraitShare_Always>Strangers may share pictures freely, for a small library.</CC_SetNote_PortraitShare_Always>
+  <!-- Adjusting new people to their picture (UI/Faces/PortraitAdjust.cs): looks only, the kinds that look human only. -->
+  <CC_Settings_PortraitAdjust>Adjust new people to their picture</CC_Settings_PortraitAdjust>
+  <CC_Settings_PortraitAdjust_Tip>When a new person first comes onto a map (someone who joins, a visitor, a trader, a raider), their looks are brought closer to the picture the library picks for them: the skin's exact shade, the hair colour, the hairstyle, a grown man's beard and a grown-up's build, each only where the picture differs and only to something the game itself could have given them (their genes, their style and faith, their age, the clothes they wear). Only people of the kinds that look human are adjusted (baseliners, dirtmoles, highmates, hussars and the like); every other race and xenotype keeps what the game gave it in every look. Who they are never changes: not their clothes, traits, skills, body parts, sex, age or kind. A count of what the game made keeps every look as common as it was, so no hairstyle or colour becomes more or less common because of the pictures. Never a starting colonist, someone met or pictured before, someone kept by the world, or someone whose picture is pinned to them, chosen by hand or kept by another living person. Each change can be put back in "About this picture", and every look changed or held back is a line in adjusted.csv in your library folder. Needs the deeper game hooks.</CC_Settings_PortraitAdjust_Tip>
+  <CC_SetNote_PortraitAdjust>New people's skin, hair, beard and build brought closer to their picture, as the game could have made them.</CC_SetNote_PortraitAdjust>
+  <CC_SetLabel_PortraitAdjustFields>Looks adjusted</CC_SetLabel_PortraitAdjustFields>
+  <CC_SetTip_PortraitAdjustFields>Which looks may be brought closer to a new person's picture. A look switched off always stays as the game made it, and the count that keeps each look as common as it was leaves it out. All are on by default.</CC_SetTip_PortraitAdjustFields>
+  <CC_SetNote_PortraitAdjustFields>Only the looks switched on are changed towards the picture.</CC_SetNote_PortraitAdjustFields>
+  <CC_PortraitAdjust_Field_haircolour>Hair colour</CC_PortraitAdjust_Field_haircolour>
+  <CC_PortraitAdjust_Field_hair>Hairstyle</CC_PortraitAdjust_Field_hair>
+  <CC_PortraitAdjust_Field_beard>Beard</CC_PortraitAdjust_Field_beard>
+  <CC_PortraitAdjust_Field_build>Build</CC_PortraitAdjust_Field_build>
+  <CC_PortraitAdjust_Field_skin>Skin</CC_PortraitAdjust_Field_skin>
+  <CC_PortraitAdjust_FieldWhat_haircolour>The hair colour, through their hair colour gene: the gene nearest the picture's colour among those the game gives people like them. Grey only at an age the game greys hair. Not where their xenotype, their parents, another gene or a dye sets it.</CC_PortraitAdjust_FieldWhat_haircolour>
+  <CC_PortraitAdjust_FieldWhat_hair>The hairstyle: one of the picture's kind (bald, short, medium, long, braids, a bun, tied back) that their genes, style and faith allow at their age, picked the way the game picks among them.</CC_PortraitAdjust_FieldWhat_hair>
+  <CC_PortraitAdjust_FieldWhat_beard>A grown man's beard: one of the picture's kind (none, stubble, short, full, a moustache) that his genes, style and faith allow.</CC_PortraitAdjust_FieldWhat_beard>
+  <CC_PortraitAdjust_FieldWhat_build>A grown-up's build: the body type of the picture's build (slim, average, heavy, broad). Not where a gene sets the body, nor where something they wear has no look for the new one.</CC_PortraitAdjust_FieldWhat_build>
+  <CC_PortraitAdjust_FieldWhat_skin>The skin's exact shade, through their skin gene, within the same tone the picture was matched by. Not where their xenotype, their parents, another gene or their kind sets it.</CC_PortraitAdjust_FieldWhat_skin>
+  <CC_PortraitAdjust_Title>Adjusted to this picture</CC_PortraitAdjust_Title>
+  <CC_PortraitAdjust_Note>When {PAWN_nameDef} first came, these looks were changed towards the picture, within what the game could have given {PAWN_objective}. Put back returns a look to how the game made it.</CC_PortraitAdjust_Note>
+  <CC_PortraitAdjust_Ago>{PERIOD} ago</CC_PortraitAdjust_Ago>
+  <CC_PortraitAdjust_PutBack>Put back</CC_PortraitAdjust_PutBack>
+  <CC_PortraitAdjust_PutBackTip>{FIELD} back to {FROM}, as the game made {PAWN_objective}.</CC_PortraitAdjust_PutBackTip>
+  <CC_PortraitAdjust_PutBackAll>Put back all</CC_PortraitAdjust_PutBackAll>
+  <CC_PortraitAdjust_PutBackDone>{PAWN_nameDef}'s {FIELD} is back as the game made it.</CC_PortraitAdjust_PutBackDone>
+  <CC_PortraitAdjust_ChangedSince>{PAWN_nameDef}'s {FIELD} has changed since, so it stays as it is now.</CC_PortraitAdjust_ChangedSince>
   <CC_SetLabel_PortraitBackdrop>Backdrop</CC_SetLabel_PortraitBackdrop>
   <CC_SetTip_PortraitBackdrop>Behind the person in the large portrait (a painted picture, and the game's own drawing where "Backdrop behind the game's own drawing too" is on), a painted backdrop of where the person is: indoors the kind of room, the colony's age and what is in the room; outdoors the kind of land; darker and cooler at night. "As painted" shows it as it was painted. "Lightly softened" blurs it a little and makes it slightly darker and less colourful. "Softened" blurs it more and makes it darker, so the person stands out more. "Plain" shows no backdrop, only the portrait's own colour.</CC_SetTip_PortraitBackdrop>
   <CC_PortraitBackdrop_AsPainted>As painted</CC_PortraitBackdrop_AsPainted>

@@ -5,6 +5,32 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## New people closer to their picture
+
+*5 December 2026, version 0.428.0*
+
+- A new setting under Portraits, off by default, brings new people closer to their painted picture, in looks only: skin shade, hair colour, hairstyle, a grown man's beard and a grown-up's build.
+- Each look is only changed to something the game itself could have given that person, by their genes, their style and their clothes.
+- Only people of the kinds that look human are adjusted: baseliners, dirtmoles, highmates, hussars, your own human-looking xenotype and conjoined humans. Every other race and xenotype keeps what the game gave it.
+- A count of what the game made keeps every hairstyle and colour as common as before, so no one look takes over.
+- Each look can be switched off on its own, and About this picture lists every change with a button to put it back.
+- Every look changed or held back is written to adjusted.csv in the picture library folder.
+
+## Night on the portrait
+
+*5 December 2026, version 0.427.2*
+
+- At night without a lamp or fire, the person on the large portrait is now darkened as much as the backdrop, so a dark night looks like night and no longer like a light shone on them.
+- Moonlight on the portrait follows the colony's moon: none on a night without a moon, faint under a thin one, and strongest when a full moon stands high.
+- The moon's light on the person's head and shoulders shows only under a half or full moon well up in the sky, around midnight, and is fainter than before.
+
+## A walking god goes by its name
+
+*5 December 2026, version 0.427.1*
+
+- A god walking on the map in a body, such as a lion, is now called by the name the colony knows it by everywhere the game names it: the inspect pane, messages, tips and the log, not only the name drawn over it.
+- Nothing is changed on the body itself: a god in disguise keeps the name it gives at the door, and once the god leaves, the body has its own name again.
+
 ## Each one a person
 
 *5 December 2026, version 0.427.0*

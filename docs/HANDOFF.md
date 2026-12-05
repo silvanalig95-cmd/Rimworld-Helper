@@ -1438,6 +1438,63 @@ most sense." So, in this order, three builds at a time:
   open ground with nothing lying on it and not in a growing zone, that the one carrying the wood can reach. The same for
   all signal fires (they share the cell), and the texts' "by the gate" stays true or reads "by the mailbag" where there
   is one. A test of the order (mailbag, gate, trade spot). Nothing to add from other mods. Waiting for the player's go.
+- **Fixed (5 December 2026, 0.427.2; the player's report, with a screenshot of a wild man out in the jungle at eight in
+  the evening, lit like day): the large portrait too bright at night.** The player: "I don't know if this is kind of the
+  moon effect on the image, but yeah, it's much too bright. I mean, I get it looks cool, but it's supposed to be night,
+  and it's like a flashlight basically on every image. So tone it down a bit, or only have it really in few occasions
+  where the moon is actually super high. But night, the power being out in the night should really also feel like in
+  the night, not like under a flashlight." Two causes: in full dark the person was darkened by only 36% while the
+  backdrop's darkest step is drawn at 52%; and every clear night put the moon's light on the head and shoulders at
+  almost full strength. Now `PortraitFxMath.ShadeMost` is 0.6; moonlight follows Rimfolk's own moon (`PortraitFxScene.moon`
+  from `GodsOnMapMath.Face`, the night that began at dusk: none, thin, half, full) and its height (`MoonHeight`, highest
+  at midnight); the moon's light on the person only above `MoonRimFrom` 0.55 (a half moon near midnight, a full moon from
+  about nine to three) and fainter (0.2 on the top, 0.18 on the sides, the front wash 0.07). Tests in PortraitFxTests
+  and PortraitFxNearTests. Not tried in the game.
+- **Fixed (5 December 2026, 0.427.1; the player's report): a walking god still named by its kind.** The player: "I currently have
+  Tanyo on the map since a while, and she looks really cool. One thing to note, her name is still Lion. I guess it
+  should be Tamu as well, not just a text over the character on the map." The god's name was drawn over it and put in
+  its hediff's brackets, but the game's own labels (the inspect pane, messages, the log) kept the kind's. Now a shown
+  god's `LabelNoCount`, `LabelShort` and `LabelNoCountColored` are the name the colony knows it by (`GodAvatar.ShownName`,
+  three postfixes in `GodPresencePatches.cs`); in disguise the pawn's own name stays; nothing is changed on the pawn.
+- **The player's rule for content (5 December 2026): deepen what is there, not more kinds of events.** The player, on
+  the same god: "while she's cool and certainly having a godly presence, there isn't really any impact. And that kind
+  of brings me to a point of telling you that if we do content upgrade, at the moment I think we really have already a
+  lot of variety. Many things I've never played or seen before, and it won't get repetitive that quickly with the kinds
+  of events. So when we focus on adding more content, that means looking at all the things we already have and further
+  enhancing that, what other impact could Tamu have once she's on the map in many different ways, and apply that to each
+  kind of event rather than adding more event variety, further building out on the ones we have, right? Adding
+  immersion, realism, impacts, interactions specifically, and enhancing it that way." Written into CLAUDE.md's player
+  rules. **To do when the player asks (propose first):** what a god walking on the map does to the colony, its people,
+  animals, land and weather, and the same pass over each kind of event (what it changes, who reacts, what can be done
+  with it, what follows). The proposal goes to the player as a list.
+  **Held (5 December 2026), the player: "this new content direction sounds really good, especially these 4 questions you
+  ask yourself every time. But don't do anything in this direction now. This is not anything of priority, more when we
+  have still tokens or so. And I want to just build up content later on. So don't start that, but yeah, save this new
+  direction, please."** Saved in CLAUDE.md (the rule with the four questions); nothing is built until the player says
+  so. The proposal as it stands, for then: A, a walking god (by its domain: Harvest, Storm, Hunt,
+  Healing, War, Craft, Way, Dead, Night, Hearth, Wild, Waters, Machine, Void): 1 it goes to its own places (fields,
+  sick beds, walls, workshops, the road, graves, dark rooms by night, the kitchen fire, trees, water, machines, empty
+  ground) and the Doing line says what it does there; 2 its domain's work where it stays, one every few hours, shown
+  (fields ripen a little, a fever eases, a machine is mended, graves flower, a cold hearth lights, fish at the shore, a
+  sleepless one sleeps, a piece made beside it a step finer), the gods' touch effects tied to where it walks; 3
+  colonists go to it by right-click (kneel, bring an offering of its domain, ask it to heal someone, ask it a question)
+  and it answers as seen (a blessing, a gift, an inspiration, ignored, turned away; a scorned god may frighten), written
+  in the book; 4 those near feel it (awe for its devout, unease or fear for others; another faith's certainty may
+  waver); 5 animals answer (its train follows, predators near it don't hunt, a hurt animal heals, a wild one walks with
+  it and may stay); 6 the land and air about it (its weather comes with it, warmth or cold near it, plants grow, fires
+  steady or go out); 7 others on the map (visitors, traders and campers stop, pray, bring gifts; guests of its faith
+  content; raiders near it falter and some flee; the War god steadies fighters near it); 8 it wants something while it
+  stays, shown by what it does (stands at the empty altar, waits at the cold kitchen, looks at the unburied dead): done,
+  a blessing; ignored, its temper turns, and an angry god may break a thing, wither a strip of field or frighten
+  someone, at the game's rate, shown; 9 a stay with an arrival, days with the colony and a leaving, and a body that
+  carried it stays changed (calm, marked, named); 10 the colony remembers (the book, a place it stood long becomes a
+  site people pray at, colonists' shared memories); 11 colonists near it show its light on their large portrait.
+  B, the same pass over each kind (no new events), most common first (the player, 5 December 2026: "the gods aren't
+  really the major priority since they are very rare to come. So if we overwork stuff later, then go by what is most
+  common, like visitor camps, people events. Yeah, just basically putting gods further down below."): visitors and
+  camps (NPC mind 3 to 5), the peoples' events, the colonists' lives, the land and weather, world events, the council
+  and decrees, quests and hired help, encounters, and the gods (A above) near the end; each event asked what it changes
+  on the map, who reacts, what can be done with it and what follows, and the gaps proposed as a list per round.
 - **Being built (5 December 2026, the player's own request): the large portrait's effects at least as rich as the
   preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
   as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the
@@ -1631,10 +1688,11 @@ most sense." So, in this order, three builds at a time:
     hearth painted in it lights them only while they are in a room. Tests: PortraitFxNearTests, SkyIndoorsTests.
   Not tried in the game: how dark the portrait looks against the map in the save's rain, and whether Weather
   Reimagined darkens the map more than these read.
-- **Under way (5 December 2026, the player's go "Yes, sounds good"; then "No, hostile readers should also be changed.
+- **Built (5 December 2026, 0.428.0, the player's go "Yes, sounds good"; then "No, hostile readers should also be changed.
   Same way, right? For the visual aspects that don't really have a bigger gameplay impact. So I want to go for each
   potential character in the game."): a new pawn adjusted towards its picture, in looks only.** Built as proposed
-  below, for every new person, hostile raiders included (the player's later word), off by default. The player: "the pawn is generated first, the image is chosen for them, but it would be very
+  below, for every new person, hostile raiders included (the player's later word), off by default, and only for the kinds
+  that look human (the player's narrowing the same day, below). The player: "the pawn is generated first, the image is chosen for them, but it would be very
   interesting if then ... the pawn is actually adjusted to fit the image also in other ways that it does not yet ... Like
   the hairstyle is then maybe changed from black to red, same as the image character has." And: "with visual tweaks,
   I'm really open to have stuff changed ... But I'm also open to have the pawn also changed in other ways ... but be
@@ -1666,6 +1724,59 @@ most sense." So, in this order, three builds at a time:
   start page, never pictured or spawned on the player's maps before. Only if no one else alive keeps that face.
   adjusted.csv rows also for changes the balance or the genes held back. Every change kept with the pawn and undoable in
   About this picture. Off by default, a chip per field.
+  **Narrowed (5 December 2026, from the Studio's chat): only the kinds that look human.** The player: "being respectful
+  and mindful still of all the different fantasy races ... being aware of the limitations the AI has ... in generating
+  the images for them and also analyzing them ... so this whole process doesn't ruin ... the fantasy creatures ... or
+  gives them all human traits and haircuts in the end ... we rather kind of exempt these ... and just change pawns for
+  the ones where it's more consistently and accurately possible to match". So only people of the six kinds marked
+  `humanLooking=yes` in `docs/portrait-art/catalogue/kinds.csv` are adjusted (Baseliner, Dirtmole, Highmate, Hussar,
+  AG_RandomCustom, MultiMind_ConjoinedHuman: race and xenotype both of them, the human race and a baseliner counting);
+  every other kind keeps what the game gave it in every look. A kind is let in later look by look, and only when the
+  player says so: `PortraitAdjustMath.LetInLater`, (kind, look) pairs, empty today. Never a hairstyle, beard or hair
+  colour the game itself would not give them, for a kind let in later too. Why: Rimfolk Studio 0.31.0 checks the hair,
+  its colour and a man's beard against the picture and corrects the record only on these six kinds.
+  **Built (5 December 2026):**
+  - Files: `Source/ColonyCouncil/UI/Faces/PortraitAdjustMath.cs` (pure, linked in the tests: the gate, who, the
+    balance, the style, hair colour and skin choices, the body types, adjusted.csv), `PortraitAdjust.cs` (the saved
+    `PortraitAdjustKeeper` game component, the adjuster, putting back, the debug tools, and `Patch_PortraitAdjust`, a
+    Prefix on `Pawn.SpawnSetup` that stands down with the deeper hooks off), `PortraitLibrary.PickAtArrival` (the pick and
+    keep of `Decide`), `PortraitReader.HairWordOf/BeardWordOf/BuildWordOf`, a section "Adjusted to this picture" in
+    `PortraitAboutWindow.cs` (each change as a row: the look's chip, from and to with the exact colour's swatch or the
+    hairstyle's or beard's own icon in their hair colour, how long ago, Put back; Put back all), the settings, the keys in
+    `Rimfolk_Portraits.xml`, `Tools/Tests/PortraitAdjustTests.cs`, the size models in `Tools/save_estimate.py`.
+  - When: at a person's first arrival on a map (not a load), before they are drawn; a map made in the background is
+    handled the next frame. Who: a starting colonist (the game's list at the start, kept), a creepjoiner, a mutant or a
+    duplicate, someone the portrait keeper already holds (pictured), a world pawn (kept by the world: a raider who fled
+    and came back, a quest's pawn), or anyone met before (every arrival while the setting is on, and everyone in the
+    game but the world's when it is first needed) is never adjusted. Then the picture is picked and kept; no picture, a
+    pinned or by-hand one, one not shown under "only close ones", or a face another living person keeps: nothing.
+  - The looks, in order: skin (the melanin endogene swapped for the skin gene nearest the picture within the same or next
+    tone, none if the xenotype, parents, another gene, the kind or an override sets it), hair colour (the hair colour
+    endogene swapped for the nearest gene the game picks for a new person, weighted as it does, grey only above 40 and
+    never with a gene that keeps hair from greying, no colour but grey from 75; none where a dye or the kind set it),
+    hairstyle (one of the picture's word, allowed by the genes' filters and a required gene, weighted by the game's own
+    style weights for them, `WantsToUseStyle`, `AgeAppropriateHairStyle`, `TotalStyleItemLikelihood`, picked by the
+    pawn's id), a grown man's beard (the same, and `CanHaveBeard`/`CanWantBeard`), a grown-up's build (Slim Thin,
+    Average Male/Female, Heavy Fat, Broad Hulk; none where a gene sets the body or a worn garment has a texture for the
+    old body and not the new). Head type, dye and tattoos stay out (no record fields).
+  - The balance: per look and value (genes by name, the rest by word; hairstyles and builds by sex), what the game made
+    every new person in scope with and what they have now, counted at arrival before the pick; a change A to B only while
+    B stays at or under its count as made and A at or over, within a slack of 2 in 100 (at least one).
+  - Settings (Portraits, after "Strangers may share a picture"): "Adjust new people to their picture" (`portraitAdjust`,
+    off; needs the library and the deeper hooks; its tip says only people of the kinds that look human), and "Looks
+    adjusted" (`portraitAdjustFieldsOff`, a chip each: hair colour, hairstyle, beard, build, skin; all on).
+  - `library\adjusted.csv` (added to at every save and every 60 lines): `date,pawn,name,kind,sex,age,field,from,to,
+    picture,result`, results `changed`, `held by the balance`, `not allowed by the genes`, and two more for accuracy:
+    `not one the game gives them` (style, faith, age, kind or clothes) and `put back`.
+  - Saved: `made`, `now`, `changes` (at most 1000, a stranger's oldest first), `met` (at most 4000), `starting`; the
+    gone let go on load. Debug: "Portraits: adjusting new people, the balance and the changes (log)", "Portraits:
+    adjust this person to their picture now".
+  - Not tried in the game: whether removing and adding a skin or hair colour endogene at spawn leaves the colours as set
+    (the code sets them itself after); how the game's style weights read for a pawn before it is spawned; whether
+    `ClothesFit` catches every garment drawn wrong after a body change (it checks the south texture only); how often the
+    balance holds changes back in a real colony; the About window's new section (no preview image yet); whether quest
+    pawns kept in the world before they come (refugees) should count as new (today they are not adjusted); whether the
+    first hairstyle change, which reads every hairstyle's shape once (those whose words don't tell), makes a short pause.
 - **To do when the player asks (5 December 2026, propose first): the looks catalogue, everything the game can make a
   person look like.** The player: "whether we should do like a really extensive and proper catalog of all the different
   genes that pawns can have that define how they look like or how their appearance ends up like and how they would be
@@ -1692,12 +1803,18 @@ most sense." So, in this order, three builds at a time:
   looks); C, one vocabulary for prompts, the Studio's check, the records, the matcher and the adjuster (records may then
   name the exact haircut, the eyes, the head and a tattoo); D, the Studio plans rows over the whole range by the census's
   spread.
+  **Go given (5 December 2026), the player: "And looks catalog, yes, please. Go ahead."** Being built: A, B and C here;
+  D as a prompt for the Studio's chat.
 - **Done (5 December 2026, catalogue 14e159f3, the game's reading 42bcae7a; the Studio's request passed on by the player):
   every kind's look from its genes.** All 82 kinds checked against the player's copy (none left `guessed`); hex colours as
   the genes set them in the player's game (Rimsenal's Skin_BlueGray wins by load order); `FeaturesOf` reads 13 more genes
   (a kind's name counts only next to "head" or "body"). AG_RoxTouched is not in the player's game (Medieval Overhaul only).
   Asked of the player: humanLooking for Highmate, VRE_Lowmate, VRE_Wolfman (and the merren, the spirit, Bruxa), and
-  whether Vanilla Races Expanded's cat highmates option is on. The request as it came:
+  whether Vanilla Races Expanded's cat highmates option is on. The player's answers (5 December 2026): the six human-looking kinds
+  (Baseliner, Dirtmole, Highmate, Hussar, their own xenotype, conjoined humans) as listed; of the others: "The mentioned
+  characters should not be counted as human looking, so be true to what they could be" (VRE_Lowmate, VRE_Wolfman,
+  VRE_Bruxa, TM_SpiritTD and the merren stay no, as they were); the cat highmates: "I don't know, I don't think so. I
+  didn't turn it off or on" (the row keeps the base game's genes). The request as it came:
   The player passed on the Studio's message: looks that describe the whole body ("many or most of the fantasy races ...
   often just have like essentially human bodies, maybe different colored, and then very animal or whatever special
   looking heads. But instead, the whole body should be kind of revolved around this look of the actual race"), without
@@ -1887,6 +2004,10 @@ most sense." So, in this order, three builds at a time:
   help with the colony's work (C's point 12); new ThoughtDefs. Questions for the player: should Rimfolk's own visits,
   envoys and feast guests also leave sooner or stay longer by their mood; is the gift (once a stay, 5 to 15 silver or a
   bite of food) about right; should a want met or missed also give the guest a mood thought of the game's own.
+  The player's answers (5 December 2026, go given): "Yes, visitor moods and lengths of stay should have its impact on
+  all the visitors. A gift, of course, always welcome. Yeah, and visitor mood also sounds good." So: every visiting
+  group's stay follows its mood (Rimfolk's own visits, envoys, feast guests, waiting parties, Hospitality guests too),
+  the gift stays as built, and a want met or missed gives the guest a mood thought of the game's own. Being built.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

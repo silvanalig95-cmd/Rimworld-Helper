@@ -46,7 +46,7 @@ doesn't work anymore". The two projects and who owns what:
 
   | Belongs in the Rimfolk chat (this repository) | Belongs in the Studio chat |
   |---|---|
-  | the game: which picture a pawn, creature or place gets, how pictures are shown, corrections and deletions in the game, what the game writes (missing.csv, variants-wanted.csv, people.csv, deleted.csv) | the program: its pages, tasks, scans, sync, storage, clean-up |
+  | the game: which picture a pawn, creature or place gets, how pictures are shown, corrections and deletions in the game, what the game writes (missing.csv, variants-wanted.csv, people.csv, deleted.csv, adjusted.csv) | the program: its pages, tasks, scans, sync, storage, clean-up |
   | the file formats (section 4), and a new kind of picture or record field | painting, copying, checking, reviewing, sorting and organising pictures |
   | the catalogue: kinds, creatures, looks, marks, roles, `humanLooking` and the other columns, from the player's mods (`docs/player-mods`) | what to paint: a new list, more rows, a planner's rule, a style's wording (from the catalogue's copy) |
   | the content the pictures are for (gods, peoples, events) | ComfyUI and its workflows as the program runs them |
@@ -56,6 +56,17 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **Game (5 December 2026): new people adjusted towards their picture, and a new file `library\adjusted.csv`.** With the
+  setting "Adjust new people to their picture" on (off by default), a new person of a kind that looks human (the six
+  `humanLooking=yes` kinds of `kinds.csv`) is brought closer to their picture in looks only when they first come onto a
+  map: skin shade, hair colour, hairstyle, a grown man's beard, a grown-up's build, only as the game could have made them,
+  and only while a balance count keeps every look as common as the game made it. Every other kind keeps what the game gave
+  it in every look (the player, from the Studio's chat: "we rather kind of exempt these ... and just change pawns for the
+  ones where it's more consistently and accurately possible to match"); another kind is let in only look by look and only
+  when the player says so (`PortraitAdjustMath.LetInLater`). The new file is described in section 4; nothing the Studio
+  reads changed. The records' `hair`, `hairColour`, `beard`, `build` and `skin` now change people in the game, so on these
+  six kinds they matter more than before: the Studio's check of them (0.31.0) is what keeps the adjusting right. Copied
+  file added: `PortraitAdjustMath.cs` (section 7), optional for the Studio.
 - **Catalogue (5 December 2026, second pass): every kind checked against the player's own copy of their mods' files.**
   Asked from the Studio's chat (its points per kind); the player's copy, not the mods' public repositories, decides.
   - `skins` and `hairColours`: the hex values are now the colours the genes set in the player's game, the slugs kept.
@@ -439,7 +450,18 @@ listed; `age`, `looks`, `marks`, `role`, `title` what the next save compares aga
 marks and titles `; `-separated; a title is the Empire's in its own words or the council office they hold, in small
 letters); `first` the date they were first listed;
 `missing.csv` `what,kind,look,role,mod,sex,age,skin,hair,era,why,used instead,how many,last seen` (on save; `what` is
-`person`, `look`, `creature` (kind = its race), `room` or `outdoors`); corrections
+`person`, `look`, `creature` (kind = its race), `room` or `outdoors`);
+`adjusted.csv` (since 5 December 2026, only with the setting "Adjust new people to their picture" on; `PortraitAdjustMath`),
+added to at every save and every 60 lines, never rewritten: two `# ` lines saying what it is, then the columns
+`date,pawn,name,kind,sex,age,field,from,to,picture,result`, one line for each look the game changed or held back when a
+new person of a kind that looks human first came onto a map: `date` the real date and time (`yyyy-MM-dd HH:mm`), `pawn`
+their number in the save, `name` their full name, `kind` as `PortraitLook.Kind` (`baseliner_male`, `human/hussar_female`),
+`sex`, `age` their age band, `field` one of `haircolour`, `hair`, `beard`, `build`, `skin`; `from` and `to` what the game
+gave them and what the picture asked for (a gene, a hairstyle, a beard or a body type by its def name; where none was
+chosen, the picture's word or its colour as `#rrggbb`); `picture` the record's name; `result` `changed`, `held by the
+balance` (the game's own spread of that look would tilt), `not allowed by the genes`, `not one the game gives them` (their
+style, faith, age or clothes) or `put back` (undone in About this picture, `from` and `to` the other way round). The
+Studio may read it to check those records' hair, hair colour, beard, build and skin against what the game did; corrections
 lines `set in the game` and records.xml fields (the About window); the kept-for-training copies in `training\` with
 `training.csv` `file,batch,record,date`. The game's picks per pawn live in the save (`ColonyCouncil.PortraitKeeper`:
 `id, picture, character, kind, words, stage, pinned, byHand, reserved, since, distance, library, seen`; for animals and
@@ -489,6 +511,7 @@ over ComfyUI's websocket (`/ws?clientId=`).
 - **The game's own rules, in C#, without the game:** `Source/ColonyCouncil/UI/Faces/` `PortraitLibraryMath.cs` (records,
   the matcher, hard rules, distances), `PortraitFolderMath.cs` (records.xml, missing.csv, file keys), `PortraitCorrectMath.cs`
   (corrections), `PortraitDeleteMath.cs` (deleted.csv, names), `PortraitVariantsMath.cs` (variants-wanted.csv), `PortraitPeopleMath.cs` (people.csv),
+  `PortraitAdjustMath.cs` (adjusted.csv, the kinds let in, the balance count),
   `PortraitTrainingMath.cs`, `PortraitPictureMath.cs` (scaling, the head measured), `PortraitLookMath.cs` (looks and roles),
   `PortraitLifeMath.cs`, `PortraitViewMath.cs`, `PortraitComposeMath.cs`, `BackdropMath.cs`, `FaceMath.cs`, `FacePoseMath.cs`,
   `PortraitEffectsMath.cs`. They build without RimWorld (see how `Tools/Tests/Tests.csproj` links them); `Tools/Tests`

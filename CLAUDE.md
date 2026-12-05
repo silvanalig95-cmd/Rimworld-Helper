@@ -21,6 +21,19 @@ Work in progress and the next steps are in `docs/HANDOFF.md`: read it first.
   mods actually enabled in their list and save (the player: "always consider the actual mods i have enabled in my save
   and mod list"), and check every def name and tag against it.
 - Bug fixes come before features. No filler.
+- Deepen, don't add kinds (the player's rule since 5 December 2026: "we really have already a lot of variety ... when we
+  focus on adding more content, that means looking at all the things we already have and further enhancing that ...
+  apply that to each kind of event rather than adding more event variety, further building out on the ones we have ...
+  Adding immersion, realism, impacts, interactions specifically"): content work builds out the events, visitors, gods
+  and systems already there, not new kinds of events. Each event or system is asked four questions (the player: "these
+  4 questions you ask yourself every time"): what does it change on the map; who reacts (colonists, animals, visitors,
+  enemies); what can the player and the colonists do with it; what follows from it (memories, the book, relations,
+  later events). The gaps are proposed as a list per round. Not a priority (the player, 5 December 2026: "don't do
+  anything in this direction now ... more when we have still tokens or so ... I want to just build up content later
+  on"): no content round starts until the player says so. Order by how often the player meets a thing (the player, 5
+  December 2026: "the gods aren't really the major priority since they are very rare to come ... go by what is most
+  common, like visitor camps, people events ... putting gods further down below"): the most common first (visitors and
+  camps, the peoples' events), the gods near the end.
 - Looks matter (the player's rule since 3 December 2026: "I really care a lot about visual representations, how the menus
   are designed, that it's using, I don't know, visually distinctive displays and using also the games. Resources, for
   example ... when it says, it costs that much silver ... show the silver symbol as well next to it. So it's easily

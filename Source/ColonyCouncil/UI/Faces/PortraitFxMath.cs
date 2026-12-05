@@ -85,6 +85,11 @@ namespace ColonyCouncil
         /// 0 under a clear sky (and where it is not known), more under rain clouds.
         /// </summary>
         public float skyCut;
+        /// <summary>
+        /// The moon's light tonight by Rimfolk's own calendar (GodsOnMapMath.Face and MoonLight: 0 no moon, 0.4 thin, 0.7
+        /// half, 1 full), the moon the gods' signs go by; 0 where it is not known.
+        /// </summary>
+        public float moon;
     }
 
     /// <summary>
@@ -181,7 +186,11 @@ namespace ColonyCouncil
                 else if (w == "clear" && DayChance(s.day, 17) < 0.35f) t[(int)PortraitFx.CloudShadows] = 0.5f;
             }
             t[(int)PortraitFx.LowSun] = LowSun(s.sun) * clear;
-            if (dark <= 0f) t[(int)PortraitFx.Moonlight] = Clamp((0.12f - s.sun) / 0.12f, 0f, 1f) * 0.9f * clear;
+            // Moonlight only as the moon gives it: by its face tonight and how high it stands (the player, 5 December 2026, of
+            // a portrait at eight in the evening: "it's supposed to be night, and it's like a flashlight basically on every
+            // image ... only have it really in few occasions where the moon is actually super high").
+            float dusk = Clamp((0.12f - s.sun) / 0.12f, 0f, 1f), moonUp = Clamp(s.moon, 0f, 1f) * MoonHeight(s.hour);
+            if (dark <= 0f) t[(int)PortraitFx.Moonlight] = dusk * 0.7f * moonUp * clear;
             if (s.sun < 0.1f && rain < 0.05f && snow < 0.3f && !clouded)
             {
                 if (Cond("Aurora")) t[(int)PortraitFx.Aurora] = 1f;
@@ -197,7 +206,8 @@ namespace ColonyCouncil
 
             // The light on the person outdoors: the low sun from its side, the moon's from above.
             t[(int)PortraitFx.SunRim] = t[(int)PortraitFx.LowSun];
-            t[(int)PortraitFx.MoonRim] = t[(int)PortraitFx.Moonlight];
+            // The moon's light on the person only under a half or full moon well up in the sky, strongest at a full moon near midnight.
+            if (dark <= 0f) t[(int)PortraitFx.MoonRim] = dusk * Clamp((moonUp - MoonRimFrom) / (1f - MoonRimFrom), 0f, 1f) * clear;
             // Raining on them now: wet at once, by the rain's strength.
             if (rain > 0.15f || t[(int)PortraitFx.Hurricane] > 0f || t[(int)PortraitFx.HealingRain] > 0f || t[(int)PortraitFx.PsychicRain] > 0f)
                 t[(int)PortraitFx.Wet] = Math.Max(t[(int)PortraitFx.Wet], Clamp(0.4f + rain, 0f, 1f));
@@ -324,7 +334,25 @@ namespace ColonyCouncil
         /// The shade over the person for the light where they stand: none in full daylight, a little under rain clouds or in a
         /// lamp's light, most in the dark (0.36).
         /// </summary>
-        public static float Shade(float light) => 0.36f * Clamp((0.8f - light) / 0.8f, 0f, 1f);
+        public static float Shade(float light) => ShadeMost * Clamp((0.8f - light) / 0.8f, 0f, 1f);
+
+        /// <summary>
+        /// How far the person is darkened in full dark (no lamp, fire or daylight where they stand): a little darker than the
+        /// backdrop's darkest step (drawn at 52%), so a night without light looks like night on the person too (the player,
+        /// 5 December 2026: "the power being out in the night should really also feel like in the night, not like under a
+        /// flashlight").
+        /// </summary>
+        public const float ShadeMost = 0.6f;
+
+        /// <summary>The moon's height over the night (0 at six in the evening and six in the morning, 1 at midnight); 0 by day.</summary>
+        public static float MoonHeight(float hour)
+        {
+            float h = hour >= 18f ? hour - 18f : hour < 6f ? hour + 6f : -1f;
+            return h < 0f ? 0f : (float)Math.Sin(Math.PI * h / 12f);
+        }
+
+        /// <summary>The moon's light on the person begins above this (its face times its height): a half moon only near midnight, a full moon from about nine to three.</summary>
+        public const float MoonRimFrom = 0.55f;
 
         /// <summary>
         /// How much direct sun comes through for the sun's own light (the low sun, a rim of light, moonlight): all under a clear
