@@ -1380,6 +1380,30 @@ most sense." So, in this order, three builds at a time:
   closed some other way) its fire burns down to ash with Quiet Wonders' smoke (`Services.PutOut`, not while another open
   request holds it), and the closing message adds "Its signal fire has burned down." This also does the to-do entry "the
   signal fire for a bounty laid by the mailbag" below. Not seen in the game. Tests: BountyTests, SignalFireTests.
+- **Fixed (5 December 2026; the player: "the council vote message appeared on top, and then I clicked it, and then this
+  is where it led me, as if here is where the council vote would happen, which is not at all where all my stuff is ...
+  and I think also the events don't happen then sometimes"): meetings and votes in an old ruin beyond the walls.** Found
+  in the save Eastern Menistan: the election (polling) held `spot` (185, 85) "around the dining table", the first cell of
+  an old ruin's kitchen south of the walls (x 185 to 194, z 85 to 94: a steel `Table2x4c` and stools nobody owns, stoves,
+  crates, a human corpse; doors at (184, 93) and (195, 90), the second into the building where the wasp drones were).
+  The game names that room a dining room by its table, whoever owns it, and `RoomUtil.DiningRooms` put a room the game
+  names so first (and the larger first): the ruin (100 cells) beat the colony's own dining room (x 165 to 172, z 122 to
+  126; its table, chairs, chess table, lectern and drum), which only "serves as" one. `CouncilMeeting.FindVenue` then
+  found no table of the colony's there and took the room's first standable cell, so the hustings, the polls, the count
+  and the council's meetings were all called to the ruin, and every message pointed there (the polls' message, not
+  saved, is said again after a load: the one the player clicked). It is also why the gatherings broke up: the 3 December
+  report found McCoy at (185, 93), inside this ruin room, beside the wasps' building. A ruin's games room (an unowned
+  chess table, billiards and television east of the base) was read as the rec room the same way, for meetings, play-outs
+  and visitors. Fixed: `RoomUseMath.Rank` counts a room the game names a dining or rec room only with the colony's own
+  tables or games, so `DiningRooms`, `RecRooms`, `IsDiningRoom`, `IsRecRoom` and `DiningRank` leave a ruin's room out;
+  `RoomUtil.ColonysPlace` (the open air, or a room with a building of the colony's in or around it) is part of every
+  venue `FindVenue` looks at; the dining venue is a free cell beside the colony's table inside that room, never the room's
+  first cell. A spot saved before the fix is looked for again (`CouncilMeeting.SpotHolds` at a meeting's start and the
+  hustings and count; the meeting's reminder; the polls, whose message then goes out again pointing at the new place, and
+  a voter on the way to the old place turns back). Also: the council panel's "Council meeting in 14 hours" and This
+  week's row showed all through an ambition, while the clock slides the meeting a day at a time until the ambition ends,
+  so it never came; `MeetingMath.TicksUntilMeeting` is -1 while an ambition is under way. Not seen in the game. Tests:
+  MeetingVenueTests, RoomUseTests.
 - **To do when the player asks (5 December 2026): an alert when a decree can be declared.** The player: "for to-do:
   could i have an entry in the alert list when I can activate one or more decrees? so i don't forget it". What is there
   (`Decrees/Decrees.cs`): at most `MaxActive` (2) decrees in force; each rests after it ends (`ReadyAt`, shorter when

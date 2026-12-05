@@ -30,6 +30,15 @@ namespace ColonyCouncil
         public static bool Thin(int present, int eligible) => present < Quorum(eligible);
 
         /// <summary>
+        /// How long until the next meeting is called, or -1 when none is due: not set yet, or the colony is working at an
+        /// ambition, when the clock slides the meeting a day at a time until the ambition ends (AmbitionTracker.HourlyTick).
+        /// The council panel and This week showed "Council meeting in 14 hours" all through an ambition, and it never came
+        /// (the player's save Eastern Menistan, 5 December 2026).
+        /// </summary>
+        public static int TicksUntilMeeting(int nextMeetingTick, int now, bool ambitionUnderWay) =>
+            nextMeetingTick < 0 || ambitionUnderWay ? -1 : nextMeetingTick - now;
+
+        /// <summary>
         /// Hours from <paramref name="hourNow"/> (0 to 24, local) to the next evening slot at least
         /// <paramref name="leadHours"/> away: six in the evening, or a later full hour up to eight; past that, six on a
         /// later evening.

@@ -177,7 +177,11 @@ namespace ColonyCouncil
         /// Where a colony would hold a meeting: around the dining table, else the rec room, else a gather spot
         /// (campfire, party spot), else under the sky near the beds. Returns the venue's name for the letter. A room is
         /// read by what is in it (RoomUtil.DiningRooms, RecRooms): the room the game calls a dining room first, then one
-        /// with a dining table whatever the game calls it (a temple with tables), and the same for the rec room.
+        /// with a dining table whatever the game calls it (a temple with tables), and the same for the rec room; only with
+        /// the colony's own tables or games, and the spot beside the colony's table in that room. Never a room that is
+        /// nobody's (RoomUtil.ColonysPlace): in the player's save Eastern Menistan (5 December 2026) the vote and the
+        /// meetings were called to an old ruin's kitchen beyond the south wall, which the game names a dining room by a
+        /// table nobody owns.
         /// </summary>
         public static bool FindVenue(Map map, Pawn chair, out IntVec3 spot, out string venue)
         {
@@ -194,12 +198,16 @@ namespace ColonyCouncil
             // gas they breathe out: PlayOut/PlaySafety.cs); the others the place would hurt are excused (MeetingAttendance).
             bool Ok(IntVec3 c) => c.IsValid && c.InBounds(map) && c.Standable(map) && (chair == null || chair.CanReach(c, Verse.AI.PathEndMode.Touch, Danger.None))
                                   && (chair == null || PlaySafety.Safe(chair, c, map))
-                                  && (!strict || gd == null || GatheringsUtility.ValidateGatheringSpot(c, gd, chair, true, true));
+                                  && (!strict || gd == null || GatheringsUtility.ValidateGatheringSpot(c, gd, chair, true, true))
+                                  && RoomUtil.ColonysPlace(c, map);
 
             foreach (var room in RoomUtil.DiningRooms(map))
             {
-                var table = room.ContainedAndAdjacentThings.FirstOrDefault(t => t.def.surfaceType == SurfaceType.Eat && t.Faction == Faction.OfPlayer);
-                var c = table != null ? FreeCellNear(table.Position, map) : room.Cells.FirstOrDefault(x => x.Standable(map));
+                // The colony's own table in the room, and a free cell beside it in the same room (never the room's first cell,
+                // nor a cell through the wall).
+                var table = room.ContainedAndAdjacentThings.FirstOrDefault(t => t.def.surfaceType == SurfaceType.Eat && t.Faction == Faction.OfPlayer && room.ContainsCell(t.Position));
+                if (table == null) continue;
+                var c = FreeCellNear(table.Position, map, room);
                 if (Ok(c))
                 {
                     spot = c;
@@ -231,7 +239,7 @@ namespace ColonyCouncil
             var center = TemplatePlanner.ColonyCenter(map);
             foreach (var c in GenRadial.RadialCellsAround(center, 12f, true))
             {
-                if (Ok(c) && !c.Roofed(map))
+                if (c.InBounds(map) && !c.Roofed(map) && Ok(c))
                 {
                     spot = c;
                     venue = "CC_Venue_Outside".Translate();
@@ -241,14 +249,24 @@ namespace ColonyCouncil
             return false;
         }
 
-        private static IntVec3 FreeCellNear(IntVec3 c, Map map)
+        /// <summary>A free cell within three of <paramref name="c"/>; with a room, one in that room (beside the table, not through its wall).</summary>
+        private static IntVec3 FreeCellNear(IntVec3 c, Map map, Room room = null)
         {
             foreach (var x in GenRadial.RadialCellsAround(c, 3f, true))
             {
-                if (x.InBounds(map) && x.Standable(map) && x.GetEdifice(map) == null) return x;
+                if (x.InBounds(map) && x.Standable(map) && x.GetEdifice(map) == null && (room == null || x.GetRoom(map) == room)) return x;
             }
             return IntVec3.Invalid;
         }
+
+        /// <summary>
+        /// A meeting's or an election's saved spot is still a place to gather: standable, reachable and safe for the chair,
+        /// and the colony's (RoomUtil.ColonysPlace). A spot saved before 5 December 2026 in an old ruin's room beyond the
+        /// walls fails, and the venue is looked for again.
+        /// </summary>
+        public static bool SpotHolds(Map map, IntVec3 spot, Pawn chair) =>
+            map != null && chair != null && spot.IsValid && spot.InBounds(map) && spot.Standable(map)
+            && chair.CanReach(spot, Verse.AI.PathEndMode.Touch, Danger.None) && PlaySafety.Safe(chair, spot, map) && RoomUtil.ColonysPlace(spot, map);
 
         // ---------------- Talking ----------------
 
