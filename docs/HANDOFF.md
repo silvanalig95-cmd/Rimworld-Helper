@@ -1431,6 +1431,118 @@ most sense." So, in this order, three builds at a time:
      off; with conditions off, 14 shows them, and the variants list stops asking for them.
   Suggested order: 1 to 5 with 10 to 13 first, then 6 to 9, then 14 and 15; an animated preview before the release.
   Nothing to add from other mods (Quiet Wonders' textures are already in the list). Waiting for the player's pick and go.
+- **To do when the player asks (5 December 2026, brainstorm first, wanted next): a deep mind for every NPC group on the
+  map.** The player: "And I'd really like to just create a super deep NPC AI, be it visitors, be it cams, be it traders,
+  and all possible options that they really feel like similar to my pawns, in that they have, so to say, meaning on the
+  map and character. I guess, yeah, I know it's kind of hard striking a balance of not having them, so to say, completely
+  take over the game by drawing and building on my map and everything, but I don't mind a bit of impact on the game,
+  right? Since it's kind of also part of the fun, but yeah. I feel like at the moment they still just kind of walk around
+  randomly. It feels like they do nothing, or maybe they do a job in between sometimes once and then do nothing again. I
+  mean, it says in the bottom left corner what they're doing, and this is also flavorful and nice, but still feels a bit
+  hollow overall. And that their action should make kind of sense, and I just had more depth, meaning, and character,
+  and potentially a little bit more impact. It can also balance it out, right? For example, one worry that there's then
+  too much stuff on the map could be also counteracted, that the pawns also sometimes take their stuff away willingly, if
+  it makes sense, right? They also make that decision. Maybe they also realize, oh, I have cut a bunch of trees nearby,
+  now maybe I'm going to slow down a bit, right? And don't cut out the whole map. So really have like a super deep AI
+  that can then be applied to all the different NPCs that appear in the game." Then: "Let's brainstorm first. But I
+  really want to kind of work on this next." And, with a screenshot of a camp's goods round a full shelf: "And scenes
+  like this, where the camp sets up and maybe somehow misses the order to pack all the stuff into the already available
+  shelves. Okay, actually the shelf is full, but that maybe they realize, hey, okay, I have too much stuff laying around
+  that belongs to me and my crew. I'm gonna build another shelf, so that they realize stuff like this. And then, for
+  example, they also realize, hey, okay, there's a lot of stuff laying around me and an empty shelf, I should fill it in,
+  right? Or I'm hungry, I don't have food, I need to fish. Kind of, so to say that they think about stuff like that or
+  analyze the situation." (The shelf part is 0.419.2's; the screenshot may be from before it.) Two wishes of the same
+  day go into it. Groups meeting: "There should also always be interactions happening and possible between different
+  camps on the map, visitors and camps. Passers-by perhaps and visitors and camps, that all these NPCs that happen to
+  arrive on my map also sometimes interact with each other, talk with each other, trade with each other, maybe get
+  disagreement sometimes. If they're at war with each other, they should also fight each other. Maybe there's even
+  special events that can trigger between different NPCs on my map that might even have an impact on my own game. That's
+  something that also I would like to enhance. Since you're already kind of leveraging other NPCs as much already."
+  Traders' nights: "And what I would also like is that if traders appear on my map, that they also think perhaps about
+  what to do with their time, for example, and how also they sleep and use, infrastructure, I guess. But especially the
+  sleeping, I don't like them that they just sleep on the ground most of the time. So they can, for example, rent my
+  guest beds if these are free. They could set up tents themselves and perhaps a temporary camp. Or have like sleeping
+  rolls with them, which would make it more realistic."
+  What is there (a survey of the code, 5 December 2026):
+  - Camps (`Camps/CampWork.cs` `JobFor`, `CampRhythm.cs` `Chosen`, `NpcRhythmMath`): needs and duties in a fixed order
+    (meal, farewell, night work, watch, sleep, packing and errands, putting away), then a weighted draw over 18
+    `CampDoing`s, held 0.5 to 3 hours. Character: a few traits shape the rhythm, skill and passion (`Apt`), devotion; a
+    hashed `Taste`; not saved; mood never read. With nothing chosen, and at night, the duty's vanilla wander (radius 6).
+    They use none of the colony's things but the market stalls. Limits are fixed caps per day (`CampDayMath.PerDay`,
+    `StayCap`: trees a fifth, game a third, 12 cells dug, half the plants). No camp ever meets another camp.
+  - Visitors, trade caravans, errand visits, feast guests, envoys, waiting parties (`Visitors/IdleHours*.cs`): vanilla
+    wander swapped for an `IdleDoing` (chat, fire, games, books, music, pray, pets, fish, mend and more) 90% of the time
+    by day, 60% at night; by the map's clock, not their own; no traits, skills or passions; chat with the nearest, not a
+    friend. Traders and caravans sleep on the ground.
+  - Rimfolk's guests, passers-by and waiting groups (`Visitors/VisitorLord.cs`, `VisitorWork*.cs`): their purpose's work,
+    their own rhythm and fire; Hospitality guest beds for those shown indoors (`VisitorBeds.cs`); indoors they only rest
+    or wander.
+  - Hired help in the colony's beds, waiting escorts, war bands holding, couriers, post riders: their duty, then vanilla
+    wander.
+  - Memory there is but unused in choices: `OutsiderBook` (bonds), `Notables`, `PastCamp` (`friendOf`), a camp's
+    `warmth` per colonist.
+  Proposal, to pick from (nothing built yet):
+  A. One mind for every group.
+  1. The group takes stock every hour: food in days for its mouths, loose goods against shelf room, firewood, warmth
+     and cover for the night, the sick and hurt, danger, days left, what it has taken from the land, how the colony
+     treats it. Each turns into a need with an urgency: no food, so fish, hunt, gather, or buy a meal from the colony;
+     goods loose and room on a shelf, so fill it; no room, so build one; a cold night coming, so wood and a windbreak;
+     someone hurt, so tend them or ask the colony's doctor.
+  2. One order for everyone, like the colonists' work tab: their needs, the group's needs, their own wants, then
+     pastimes. A group need goes to the one best placed (skill, passion, nearness), and the job is done to the end
+     (the shelf full, enough fish), not dropped after one go.
+  3. Never nothing: every vanilla wander left (camp nights, the 10 to 40% of visitors' moments, hired help off duty,
+     waiting escorts, war bands holding, guests indoors) gets something that fits: sleep, the fire, a turn on watch, a
+     small chore, a friend to talk to. A stroll stays one choice among many.
+  4. The why on the map: the Doing line says why ("Fishing: the camp has food for a day"), and a one-sentence line when
+     someone takes a group need on ("We're out of food, I'll go and fish.").
+  B. Each one a person.
+  5. Traits, skills, passions and mood in every choice, for every group (today only camps, and not mood): the
+     industrious work longer, the lazy sit, the greedy count and haggle, the kind help colonists, the abrasive argue, a
+     good cook cooks, a shooter practises. Their own day's rhythm for everyone, saved.
+  6. One or two wants of their own for the stay, from their character and what the colony has: buy a blade from the
+     colony's stock, see its temple, learn from its best crafter, a drink at its bar, find the colonist who helped them
+     last time, a child playing with the colony's children. Met or not, they leave content or let down, and remember it
+     next time.
+  7. Mood that shows: an unhappy one slows down, quarrels, wants to leave sooner; a content one helps, gives, stays.
+  8. Friends and grudges: company and talk with those they like (bonds, the camp's warmth, opinions), keeping away from
+     those they don't; old faces greeted by name.
+  C. A fair mark on the land.
+  9. They watch what they take, not only fixed caps: a thinned grove near the camp, so they walk further, take fallen
+     wood, buy wood from the colony, or (some kinds) plant saplings before they go; game grown scarce, so they fish.
+  10. Less clutter: what they can't use or carry they burn, pack, sell to the colony or leave as a gift, said so; a tidy
+      camp kept tidy.
+  11. Camps use the colony's things too, paying where it's fitting: a seat at its tables, its games, its altar for those
+      of its faith, its doctor for silver, a meal bought.
+  12. They help and ask: hands offered when the colony is short (a rotting harvest, a fire, a raid for the brave), help
+      asked when they are (food, medicine), a rare theft by the greedy or desperate; each a small happening on the map.
+  D. Traders, caravans and visitors (their nights and days).
+  13. Nights by their means: a free guest bed rented for silver (Hospitality), else bedrolls they carry laid out at dusk
+      and packed at dawn (the game's bedroll, double bedroll; Alpha Memes' stone-framed ones), else a tent (`VFEC_Tent`,
+      VFE Classical) and a small fire with one on watch; furs on the ground for a tribe, a bedroll for spacers.
+  14. Their day with the same mind: the trader at the stall, guards taking turns, the rest buying a meal or a drink,
+      games, tending their pack animals (feed, brush), mending, a friend among the colonists.
+  E. Groups meeting each other.
+  15. Visits to each other's fires; passers-by and visitors stopping at a camp; news passed on, and on to the colony.
+  16. Trade between groups, the goods moving on the map (a camp's stall stock changing).
+  17. Quarrels, fist fights at a fire (harm at the game's rate), a theft one accuses another of that the colony can
+      judge, a quarrel over grazing.
+  18. Peoples at war fighting on the map, or a standoff the colony can calm (open: whether warring groups may be on the
+      map at once; today `CampCrowdMath.MayShare` keeps them apart).
+  19. A hunt together the colony can join, a fair day when several groups are on the map, a sickness passing from one
+      to another, a feast between two groups; relations between their peoples moving with what happens
+      (`SetRelationDirect`, as in `Workers_Situations`).
+  F. Showing it (looks).
+  20. A camp's (and a caravan's) page in the inspect window: their stock of food, room and wood as bars with the game's
+      icons, each person's portrait with what they do and want, a pill for their mood; a preview image before release.
+  G. Balance.
+  21. One setting for how much they do on the colony's land (their mark), and the event sliders for groups meeting.
+      Decisions once an hour per group, staggered.
+  A possible order: A (with 4 and 20) for camps first, as it fixes most of what the player sees; then B for every group;
+  then D and 11; then C; then E. Open questions for the player: how much they may ask of or take from the colony;
+  warring groups on the map at once; whether visitors pay for beds and meals. Mods: none new needed (Hospitality, Vanilla
+  Social Interactions Expanded, Interaction Bubbles, Common Sense, VFE Classical's tent and the game's bedrolls are in the
+  list and enabled).
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living
