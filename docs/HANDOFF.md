@@ -1254,6 +1254,12 @@ most sense." So, in this order, three builds at a time:
   is needed now (`NeedOf > 0`), or one the colony used lately has just come out of its rest; a setting to switch it off.
   The label "Decrees you can declare: 2", the tooltip listing them with why each is called for, a click opening the
   Decrees page (Looks matter: the page shows each decree's own icon). Nothing to add from other mods.
+  The player's answer (5 December 2026): "It's less about, the game telling me, there's a specific decree, but more that
+  I don't forget to always have 1 or 2 decrees active, because there's always one that is beneficial, and oftentimes I
+  kind of forget that I have all these options." So the simple form: the alert shows whenever fewer than two decrees
+  are in force and at least one can be declared now (`CannotEnact` null), with how many places are free ("1 decree
+  place free" / "2 decree places free"); the tooltip lists what can be declared, the needed ones first; a click opens
+  the Decrees page; a setting to switch it off. Waiting for the player's go.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living
