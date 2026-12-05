@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.425.0</version>
+        <date>5 December 2026</date>
+        <title>The portrait under rain clouds, and rain as hard as it falls</title>
+        <points>
+          <li>Out under rain clouds by day, the large portrait now darkens. The game counts open ground as full daylight in any weather, so the portrait now reads the weather's grey sky and, with Dynamic Atmosphere, its cloud shadows and haze. The backdrop takes the light of dusk and a shade comes over the person, while a lamp or a fire beside them keeps its light.</li>
+          <li>No low sun or rim of sunlight shows through dark clouds, and less daylight falls through a window on a dark day.</li>
+          <li>Rain on the portrait falls as hard as it rains. Every rain in the game has the same rain rate, so all of them were drawn at two thirds. Now an ordinary rain is drawn strong, torrential rain and thunderstorms at full strength and only a drizzle light, and a downpour no longer gets the near-upright drizzle.</li>
+          <li>The weather, a fire's light and the other effects now follow the person as they move: walking out into the rain, it starts raining on the portrait within two seconds. The backdrop is still kept until the person is shown again.</li>
+          <li>With Dynamic Atmosphere, a new setting on the other mods' page draws its cloud shadows lighter, so rain clouds no longer make the day look like night. It is a little lighter by default, and can be set to the mod's own strength, half or 30%.</li>
+          <li>Pictures are matched by more features from the genes: bat, canine, feline and demon ears, bat and canine noses, a fox's or a drakonori's snout, and drakonori and nereid scales.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.424.0</version>
         <date>5 December 2026</date>
         <title>Each version of the weather moves its own way</title>
