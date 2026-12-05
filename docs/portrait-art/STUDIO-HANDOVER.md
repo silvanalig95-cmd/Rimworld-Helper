@@ -57,8 +57,9 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
-- **Fixed: how the game reads some hairstyles, beards and one hair colour (5 December 2026, after 0.431.0).** Found by
-  the looks catalogue (docs/HANDOFF.md, "Fixed (5 December 2026"). No column or file format changed.
+- **Fixed: how the game reads some hairstyles, beards and one hair colour (5 December 2026, after 0.431.0, commit
+  8b768add).** Found by the looks catalogue (docs/HANDOFF.md, "Fixed (5 December 2026"). No column or file format
+  changed.
   - `catalogue_words.py` changed (the Studio's copy needs the sync): `hair_word` reads `red` also for a true red hue
     (under 10 or over 340 degrees) above a saturation of 0.5; a reddish hue from 10 to 25 degrees (auburn, ginger brown)
     still needs 0.6. So the game's own bright red gene, Hair_BrightRed (#bf5656, 0.55), is `red`, no longer `light

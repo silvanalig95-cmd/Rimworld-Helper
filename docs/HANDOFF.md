@@ -1874,9 +1874,9 @@ most sense." So, in this order, three builds at a time:
   templates; DevDesigner_DryadEars and DevDesigner_WhiteSkin; VRE_Morphs_VRE_Lycan and VRE_Morphs_VRE_Wolfman) come from
   templates or patches the copy doesn't carry; Vanilla Races Expanded - Android's gaunt and heavy-jawed synthetic heads
   require two genes (VREA_Head_Gaunt, VREA_Jaw_Heavy) that no enabled mod adds.
-  **Fixed (5 December 2026, after 0.431.0): the words found wrong above.** A hairstyle and a beard are read from the whole
-  def by `PortraitLibraryMath.HairFromDef` and `BeardFromDef` (the reader, the looks census and `looks_census.py` alike;
-  the adjuster chooses by the reader's words). A tag never makes a hair bald: a `Shaved` or `Bald` tag on a hair whose own
+  **Fixed (5 December 2026, after 0.431.0, commit 8b768add): the words found wrong above.** A hairstyle and a beard are
+  read from the whole def by `PortraitLibraryMath.HairFromDef` and `BeardFromDef` (the reader, the looks census and
+  `looks_census.py` alike; the adjuster chooses by the reader's words). A tag never makes a hair bald: a `Shaved` or `Bald` tag on a hair whose own
   words don't say so is a culture's, so its own words count, else its texture's shape; "balding" is `short`. So of the
   50 hairs that read `bald`, Vanilla Races Expanded's 47 gene hairs read by their texture (the phytokins' Pixie `short`
   by its name), Vanilla Hair Expanded's Frida by its texture, the game's Elder and Scatman `short`; only Bald, Shaved,
