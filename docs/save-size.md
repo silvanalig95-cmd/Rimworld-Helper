@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 885; modelled: 885; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,160 KB** after two, **4,667 KB** after five.
+Saved collections found: 889; modelled: 889; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,358 KB** after a year, **4,195 KB** after two, **4,703 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -52,6 +52,7 @@ Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,160 KB** aft
 | `Social/SocialWeb.cs:ties` | ties of the dead dropped daily, of the gone faded out | pairs | 57 | 57 | 57 | 22.3 |
 | `Ailments/AilmentTracker.cs:last` | last ailments 120 days, known pawns only | window | 120 | 240 | 240 | 21.1 |
 | `Calendar/ColonyCalendar.cs:days` | 12 the colony's, 8 the player's, traditions and the founding, the customs kept | cap | 12 | 24 | 36 | 21.1 |
+| `Camps/NpcMind.cs:known` | what each remembers of their last stay, values only, let go after 240 days; the newest 150 (NpcMindMath.MaxKnown) | fixed | 150 | 150 | 150 | 20.5 |
 | `Gods/Worship/WorshipBook.cs:prayers` | prayers said, settled and let go after twenty days, WorshipBook.MaxPrayers | cap | 60 | 80 | 80 | 20.3 |
 | `World/WorldSituations.cs:history` | 40 past, each with the colony's part, how it ended in words and the goods and silver it moved | cap | 6 | 12 | 30 | 20.2 |
 | `World/Ledger/LedgerPersons.cs:townRecords` | the towns in detail within the region map's reach (RegionMath.MaxTownsPerHome a home, one home here), the towns the notables live in, and a gone town for two years (RegionMath.KeepTown); each with its fortune and founding | fixed | 54 | 54 | 54 | 20.0 |
@@ -70,13 +71,14 @@ Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,160 KB** aft
 | `Peoples/Events3/RoadGang.cs:road` | the road gang's road, two wide across the map, while its camp stands | fixed | 600 | 600 | 600 | 14.6 |
 | `Social/Groups/GroupTracker.cs:groups` | groups of 3 to 9, the dead and departed dropped daily, ended below two | cap | 6 | 6 | 6 | 14.6 |
 | `Social/Bonds.cs:pairs` | one short line per pair of colonists who met, pairs not both among the colony's people for 60 days dropped daily | pairs | 209 | 209 | 209 | 14.3 |
-| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 455 | 455 | 455 | 14.2 |
+| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 457 | 457 | 457 | 14.3 |
 | `CouncilGameComponent.cs:history` | a sample a day, 120 days | window | 60 | 120 | 120 | 14.1 |
 | `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent), WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 13.7 |
 | `Animals/AnimalBook.cs:marks` | a temperament for each named or bonded animal, AnimalNatureMath.MaxMarks at most, let go 120 days after last seen | cap | 30 | 60 | 150 | 13.2 |
 | `Gods/GodBook.cs:gods` | the pantheon: one record a god, built once per world, a few more as peoples arise and newborns come | cap | 3 | 6 | 15 | 13.2 |
 | `World/Ledger/LedgerRegion.cs:houses` | two founding families per new town in detail (RegionMath.HousesPerTown), going with the town's record (the colony's own houses of release 2d.1 went on 5 November 2026: an older save's are dropped as it loads) | cap | 12 | 24 | 60 | 12.9 |
 | `Building/ColonyUse.cs:keys` | with the above: what was counted, where and what | window | 280 | 280 | 280 | 12.3 |
+| `Camps/NpcMind.cs:stays` | the stays of the people on the colony's maps now (a camp and a visiting group or two, about thirty), values only, gone a few hours after they leave; never more than 120 (NpcMindMath.MaxStays) | fixed | 30 | 30 | 30 | 12.3 |
 | `Annals.cs:written` | Caps.AnnalsYears written years | cap | 1 | 2 | 5 | 12.2 |
 | `Building/Suggest/SameRules.cs:marked` | per step: the things it gave an order on (taken down, trees marked, a firebreak's brush) | fixed | 300 | 300 | 300 | 11.7 |
 | `CouncilGameComponent.cs:wishes` | open wishes only (one per colonist at most) | cap | 20 | 20 | 20 | 11.7 |
@@ -293,6 +295,8 @@ Rimfolk's part of the save, roughly: **3,322 KB** after a year, **4,160 KB** aft
 | `Building/BuildAhead.cs:cutCells` | per room step: the plants it marked to cut, inside the footprint | fixed | 60 | 60 | 60 | 1.5 |
 | `Building/BuildAhead.cs:mineCells` | per room step: the rock it marked to mine, inside the footprint | fixed | 60 | 60 | 60 | 1.5 |
 | `Camps/Camp.cs:felledTicks` | with the above | while | 60 | 60 | 60 | 1.5 |
+| `Camps/NpcMind.cs:shifted` | groups whose stay was made shorter or longer, the newest 60 (Camps/NpcMind.cs) | fixed | 60 | 60 | 60 | 1.5 |
+| `Camps/NpcMind.cs:told` | groups whose parting was told, the newest 60 (Camps/NpcMind.cs) | fixed | 60 | 60 | 60 | 1.5 |
 | `CouncilGameComponent.cs:expectingTold` | pregnancies told to the family, the newest 60 (Social/FamilyLife.cs) | fixed | 60 | 60 | 60 | 1.5 |
 | `CouncilGameComponent.cs:movingOnAsked` | who the council was asked about moving on, and why, the newest 60 (Social/MovingOn.cs) | fixed | 60 | 60 | 60 | 1.5 |
 | `Happenings/Happenings.cs:regulars` | visitors the colony keeps up with, five at most (RegularMath.KeepMax), forgotten after half a year away | fixed | 5 | 5 | 5 | 1.5 |

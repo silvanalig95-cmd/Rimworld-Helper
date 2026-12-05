@@ -65,7 +65,9 @@ namespace ColonyCouncil
         /// <summary>A song of their own, sung quietly to themselves.</summary>
         Sing,
         /// <summary>A night's sleep on the ground near their spot, when tired.</summary>
-        Sleep
+        Sleep,
+        /// <summary>The greedy counting the coin in their purse.</summary>
+        Count
     }
 
     /// <summary>The kind of group a visitor is with, for their idle hours.</summary>
@@ -88,7 +90,13 @@ namespace ColonyCouncil
         /// A party of Rimfolk's waiting at the colony's gate for its answer (a ransom's messengers, a match's escort, a
         /// parley, a ward's kin, an oath's retinue): only what can be done where they stand.
         /// </summary>
-        Waiting
+        Waiting,
+        /// <summary>Rimfolk's visitors given a corner inside for the night, awake: only what can be done in the room they were shown.</summary>
+        Indoors,
+        /// <summary>The colony's hired hands and guards between their work and their watch, about their post.</summary>
+        Hired,
+        /// <summary>A war band standing by outside the colony while the enemy is out of its reach: what can be done where it stands, its weapons seen to.</summary>
+        WarBand
     }
 
     /// <summary>What someone is in their group: the trader keeps near the trade, a caravan's guard stays on watch.</summary>
@@ -165,6 +173,19 @@ namespace ColonyCouncil
         public bool worn;
         /// <summary>Their own weapon, by what seeing to it is (<see cref="IdleHoursMath.WeaponKind"/>): 0 none, 1 a blade, 2 a bow, 3 a gun.</summary>
         public int weaponKind;
+        /// <summary>Silver in their purse to count.</summary>
+        public bool silver;
+
+        // Who they are and how they feel (Camps/NpcMindMath.IdleFactor); the defaults leave the rules as they are.
+        /// <summary>Industriousness (-2 to 2) and sociability (-1 a loner, 1 the kind), as NpcRhythmMath reads them.</summary>
+        public int industry, social;
+        public bool kind, abrasive, greedy;
+        /// <summary>Their aptitude (NpcRhythmMath.Apt) for fighting, art, the mind's work, talk, animals and crafting; -1 not known.</summary>
+        public float aptFight = -1f, aptArt = -1f, aptMind = -1f, aptSocial = -1f, aptAnimals = -1f, aptCraft = -1f;
+        /// <summary>How they feel about their stay (0 to 1; -1 not known).</summary>
+        public float mood = -1f;
+        /// <summary>The doing that meets the thing they came for, while it's open.</summary>
+        public IdleDoing want;
     }
 
     /// <summary>
@@ -433,6 +454,8 @@ namespace ColonyCouncil
             if (f.group == IdleGroup.None) return "no group";
             if (f.group == IdleGroup.Hospitality && !ForHospitality(d)) return "Hospitality's own";
             if (f.group == IdleGroup.Waiting && !ForWaiting(d)) return "they wait at the gate for the colony's answer";
+            if (f.group == IdleGroup.Indoors && !ForIndoors(d)) return "they keep to the room they were shown for the night";
+            if (f.group == IdleGroup.WarBand && !ForWarBand(d)) return "they stand by, ready to fight";
             bool grown = !f.child;
             switch (d)
             {
@@ -513,6 +536,9 @@ namespace ColonyCouncil
                     // Rimfolk's visits, envoys, feast guests and Hospitality's guests have beds or a bedtime of their own.
                     if (f.group != IdleGroup.GameVisit && f.group != IdleGroup.Caravan && f.group != IdleGroup.Waiting) return "their own beds or bedtime";
                     return f.role != IdleRole.Plain ? "on duty (the trader stays up for the trade, a guard on watch)" : null;
+                case IdleDoing.Count:
+                    if (!grown) return "a child";
+                    return f.role != IdleRole.Plain ? "on duty" : null;
                 default:
                     return null;
             }
@@ -527,7 +553,12 @@ namespace ColonyCouncil
             var w = new float[All.Length];
             foreach (var d in All)
                 if (NotFor(d, f) == null)
-                    w[(int)d] = Weight(d, f);
+                {
+                    float x = Weight(d, f);
+                    // Who they are and how they feel (NPC mind 2): 1 for someone the rules know nothing more of.
+                    if (x > 0f) x *= NpcMindMath.IdleFactor(d, f);
+                    w[(int)d] = x;
+                }
             return w;
         }
 
@@ -664,6 +695,12 @@ namespace ColonyCouncil
                 case IdleDoing.Sleep:
                     // The night is for sleep: a tired visitor lies down near their spot rather than standing about till they drop.
                     return (night || h >= 22) && f.rest < SleepsBelow ? 3f : 0f;
+                case IdleDoing.Count:
+                    // Only the greedy sit and count their coin.
+                    if (!f.greedy || !f.silver || night) return 0f;
+                    x = 0.5f;
+                    if (Evening(h)) x *= 1.3f;
+                    break;
                 default:
                     return 0f;
             }
@@ -725,16 +762,17 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// How often an idle moment becomes something of their own: nine in ten by day, six in ten at night (quieter things
-        /// then: the fire, a seat, sleep); Hospitality's guests nearly as often, its own recreation having come first.
+        /// How often an idle moment becomes something of their own: nearly always by day, four in five at night (quieter
+        /// things then: the fire, a seat, sleep); Hospitality's guests nearly as often, its own recreation having come first
+        /// (NPC mind 2, "never nothing": the rest is a short stroll, the one small choice left).
         /// </summary>
         public static float FillChance(IdleGroup g, int hour)
         {
             if (g == IdleGroup.None) return 0f;
-            float x = Night(hour) ? 0.6f : 0.9f;
+            float x = Night(hour) ? 0.8f : 0.96f;
             // A party at the gate stands and waits for its answer part of the time.
-            if (g == IdleGroup.Waiting) return x * 0.7f;
-            return g == IdleGroup.Hospitality ? x * 0.9f : x;
+            if (g == IdleGroup.Waiting) return x * 0.8f;
+            return g == IdleGroup.Hospitality ? x * 0.92f : x;
         }
 
         /// <summary>
@@ -771,6 +809,63 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// What a visitor given a corner inside for the night may do there when awake: a talk or a game among themselves, a
+        /// bite, a smoke or a pipe, a seat or the hearth, a book or a letter, their clothes or their weapon seen to, a song,
+        /// a prayer, their coin counted; nothing out of doors.
+        /// </summary>
+        public static bool ForIndoors(IdleDoing d)
+        {
+            switch (d)
+            {
+                case IdleDoing.Chat:
+                case IdleDoing.Cards:
+                case IdleDoing.Snack:
+                case IdleDoing.OwnDrug:
+                case IdleDoing.Pipe:
+                case IdleDoing.Carve:
+                case IdleDoing.Mend:
+                case IdleDoing.Sharpen:
+                case IdleDoing.Sing:
+                case IdleDoing.Seat:
+                case IdleDoing.Fire:
+                case IdleDoing.Warm:
+                case IdleDoing.Read:
+                case IdleDoing.Write:
+                case IdleDoing.Pray:
+                case IdleDoing.Play:
+                case IdleDoing.Count:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>
+        /// What a war band standing by may do where it stands: a word among themselves, a bite, a seat or the fire, their
+        /// weapons seen to, a little practice, their clothes mended, a pipe; nothing that takes them off or puts their
+        /// weapons down for long.
+        /// </summary>
+        public static bool ForWarBand(IdleDoing d)
+        {
+            switch (d)
+            {
+                case IdleDoing.Chat:
+                case IdleDoing.Snack:
+                case IdleDoing.Seat:
+                case IdleDoing.Fire:
+                case IdleDoing.Warm:
+                case IdleDoing.Shelter:
+                case IdleDoing.Sharpen:
+                case IdleDoing.Train:
+                case IdleDoing.Mend:
+                case IdleDoing.Pipe:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>
         /// How far from their spot they go for it: the game's visitors about as far as they wander, Rimfolk's visits keep
         /// close, envoys about the colony, and Hospitality's guests over the colony's rooms and grounds (their guest area,
         /// when one is set, decides where).
@@ -788,6 +883,10 @@ namespace ColonyCouncil
                 // Feast guests keep about where the day's feast takes them; a party at the gate within a few steps of it.
                 case IdleGroup.Feast: return 18f;
                 case IdleGroup.Waiting: return 5f;
+                // Indoors, the room they were shown; hired hands about their post; a war band where it stands by.
+                case IdleGroup.Indoors: return 6f;
+                case IdleGroup.Hired: return 10f;
+                case IdleGroup.WarBand: return 8f;
                 default: return 0f;
             }
         }
@@ -843,6 +942,7 @@ namespace ColonyCouncil
                 case IdleDoing.Cards: return (1500, 3000);
                 case IdleDoing.Sing: return (600, 1200);
                 case IdleDoing.Sleep: return (GenDateTicksPerHour * 4, GenDateTicksPerHour * 8);
+                case IdleDoing.Count: return (700, 1400);
                 default: return (600, 1200);
             }
         }
@@ -950,6 +1050,7 @@ namespace ColonyCouncil
                 case IdleDoing.Sharpen: return form == 1 ? "bow" : form == 2 ? "gun" : "sharpen";
                 case IdleDoing.Cards: return form == 1 ? "dice" : form == 2 ? "stones" : "cards";
                 case IdleDoing.Sing: return "sing";
+                case IdleDoing.Count: return "count";
                 default: return null;
             }
         }

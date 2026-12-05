@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What the people staying on the map say as persons (Source/ColonyCouncil/Camps/NpcMind.cs), over their head through
+    Speech: one plain sentence each. The moments: greet (to a colonist they know from an earlier visit, by name; glad when
+    that visit went well, wary when it didn't), want (as they go after the thing they came for, tagged want:Temple,
+    want:Crafter, want:OldFriend, want:Children, want:Art, want:Games, want:Music, want:Books, want:Stars, want:Pets; the
+    Crafter, OldFriend and Children lines are said to the colonist, {OTHER}), met (once they've had it, said to no one),
+    grumble (to the colonist beside them, when they're unhappy with their stay), comfort (a kind one to a colonist who
+    looks unhappy), give (a small gift handed over), quarrel (to one of their own, when they're unhappy), haggle (a greedy
+    buyer at the colony's stall, said to the keeper or to no one, so no {OTHER}).
+    Tagged by their people's age (theirLowtech, theirHightech) and young for a child.
+  -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_NpcMind</defName>
+    <lines>
+      <plain>
+        <li>[greet] Hello again, {OTHER_nameDef}, I hoped you'd still be here.</li>
+        <li>[greet] Good to see you again, {OTHER_nameDef}.</li>
+        <li>[greet] {OTHER_nameDef}, it's me again, from the last time we came through.</li>
+        <li>[greet,glad] {OTHER_nameDef}, I've been looking forward to seeing you since last time.</li>
+        <li>[greet,glad] We had a good time here last visit, {OTHER_nameDef}, so I'm glad to be back.</li>
+        <li>[greet,wary] Hello, {OTHER_nameDef}, I hope this visit goes better than the last one.</li>
+        <li>[greet,wary] {OTHER_nameDef}, I wasn't sure about coming back after last time, but here I am.</li>
+        <li>[greet,young] {OTHER_nameDef}, do you remember me from last time?</li>
+        <li>[greet,theirLowtech] {OTHER_nameDef}, our people still talk about our last stay with you.</li>
+
+        <li>[want,want:Temple] I've been wanting to pray at a proper shrine for a long time.</li>
+        <li>[want,want:Temple] I'll say a prayer here before we move on.</li>
+        <li>[want,want:Crafter] {OTHER_nameDef}, they say you're the best crafter here, so tell me about your work.</li>
+        <li>[want,want:Crafter] I heard you made some of the things we saw here, {OTHER_nameDef}.</li>
+        <li>[want,want:OldFriend] I was hoping you'd have time to sit with me, {OTHER_nameDef}.</li>
+        <li>[want,want:OldFriend] I told the others I'd come and find you, {OTHER_nameDef}.</li>
+        <li>[want,want:Children] Do you want to play, {OTHER_nameDef}?</li>
+        <li>[want,want:Children] {OTHER_nameDef}, come and play with me.</li>
+        <li>[want,want:Art] I heard you had some fine art here, so I wanted to see it for myself.</li>
+        <li>[want,want:Art] I'll take a good look at this before we leave.</li>
+        <li>[want,want:Games] I've been hoping for a game since we got here.</li>
+        <li>[want,want:Games] Let's see if I can win something today.</li>
+        <li>[want,want:Music] I've been wanting to play some music since we arrived.</li>
+        <li>[want,want:Music] It's been a while since I last played, so let's see if I still can.</li>
+        <li>[want,want:Books] I was hoping to read something while we're here.</li>
+        <li>[want,want:Books,theirLowtech] We don't have many books at home, so I want to read one of yours.</li>
+        <li>[want,want:Stars] I wanted a clear look at the night sky while I'm here.</li>
+        <li>[want,want:Stars] You can see the stars well from here, so I'll stay a while.</li>
+        <li>[want,want:Pets] I've been wanting to see your animals since we arrived.</li>
+        <li>[want,want:Pets] I miss the animals back home, so I'll spend some time with yours.</li>
+
+        <li>[met] That was what I came for.</li>
+        <li>[met] Now I've done what I wanted to do here.</li>
+        <li>[met,want:Temple] I feel better for having prayed here.</li>
+        <li>[met,want:Crafter] Your crafter showed me how they do their work, and I learned a lot.</li>
+        <li>[met,want:OldFriend] It was good to catch up with an old friend.</li>
+        <li>[met,want:Children] I like playing with the children here.</li>
+        <li>[met,want:Art] That was worth the walk to see.</li>
+        <li>[met,want:Games] That was a good game.</li>
+        <li>[met,want:Music] It felt good to play again.</li>
+        <li>[met,want:Books] I'm glad I got to read that.</li>
+        <li>[met,want:Stars] I could have looked at the stars all night.</li>
+        <li>[met,want:Pets] Your animals are well looked after.</li>
+
+        <li>[grumble] I'm sorry, {OTHER_nameDef}, but I'm not enjoying this stay much.</li>
+        <li>[grumble] Nothing has gone right for me since we got here.</li>
+        <li>[grumble] I'll be glad when we leave, to be honest.</li>
+        <li>[grumble] I came here for something and still haven't found it.</li>
+
+        <li>[comfort] You look tired, {OTHER_nameDef}, so I'll keep you company for a bit.</li>
+        <li>[comfort] Is something wrong, {OTHER_nameDef}?</li>
+        <li>[comfort] Things will get better, {OTHER_nameDef}, they usually do.</li>
+
+        <li>[give] Here, {OTHER_nameDef}, take this, I want you to have it.</li>
+        <li>[give] Thank you for the company, {OTHER_nameDef}, please take this.</li>
+        <li>[give] I don't have much, but this is for you, {OTHER_nameDef}.</li>
+
+        <li>[quarrel] Leave me alone, I'm not in the mood.</li>
+        <li>[quarrel] Stop complaining, you're making it worse.</li>
+        <li>[quarrel] {OTHER_nameDef}, coming here was your idea.</li>
+        <li>[quarrel] I've had enough of you today, {OTHER_nameDef}.</li>
+
+        <li>[haggle] That's a lot for this, but I suppose I'll take it.</li>
+        <li>[haggle] I've seen this cheaper elsewhere.</li>
+        <li>[haggle] Is this really worth that much?</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

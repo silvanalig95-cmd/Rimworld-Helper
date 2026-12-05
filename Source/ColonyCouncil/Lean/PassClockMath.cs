@@ -84,6 +84,8 @@ namespace ColonyCouncil
         Triage,
         RareCouriers,
         RareOutsiderTalk,
+        /// <summary>The people staying on the map, as persons: their wants, moods, quarrels and stays, on the tick of the outsiders' talk pass of the hour (Sched.RareOutsiderTalk).</summary>
+        NpcMind,
         RarePlayOut,
         RareVisitors,
         RareTimed,
@@ -204,6 +206,7 @@ namespace ColonyCouncil
             new PassInfo(Pass.Triage, "CC_Clock_Pass_Triage", nameof(Sched.RareTriage), H, Sched.RareTriage),
             new PassInfo(Pass.RareCouriers, "CC_Clock_Pass_RareCouriers", nameof(Sched.RareCouriers), R, Sched.RareCouriers, true),
             new PassInfo(Pass.RareOutsiderTalk, "CC_Clock_Pass_RareOutsiderTalk", nameof(Sched.RareOutsiderTalk), R, Sched.RareOutsiderTalk, true),
+            new PassInfo(Pass.NpcMind, "CC_Clock_Pass_NpcMind", nameof(Sched.RareOutsiderTalk), H, Sched.RareOutsiderTalk, true),
             new PassInfo(Pass.RarePlayOut, "CC_Clock_Pass_RarePlayOut", nameof(Sched.RarePlayOut), R, Sched.RarePlayOut, true),
             new PassInfo(Pass.RareVisitors, "CC_Clock_Pass_RareVisitors", nameof(Sched.RareVisitors), R, Sched.RareVisitors, true),
             new PassInfo(Pass.RareTimed, "CC_Clock_Pass_RareTimed", nameof(Sched.RareTimed), R, Sched.RareTimed, true),

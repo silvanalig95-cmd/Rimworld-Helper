@@ -94,6 +94,7 @@
   <CC_Clock_Pass_Triage>Medical triage: the hour's look at the medical beds (Move the Patient)</CC_Clock_Pass_Triage>
   <CC_Clock_Pass_RareCouriers>Courier trips</CC_Clock_Pass_RareCouriers>
   <CC_Clock_Pass_RareOutsiderTalk>Colonists starting a talk with an outsider</CC_Clock_Pass_RareOutsiderTalk>
+  <CC_Clock_Pass_NpcMind>The people staying on the map: their wants, moods and quarrels</CC_Clock_Pass_NpcMind>
   <CC_Clock_Pass_RarePlayOut>Answers playing out on the map</CC_Clock_Pass_RarePlayOut>
   <CC_Clock_Pass_RareVisitors>Visitors on the map</CC_Clock_Pass_RareVisitors>
   <CC_Clock_Pass_RareTimed>Things an answer keeps on the map for a while</CC_Clock_Pass_RareTimed>

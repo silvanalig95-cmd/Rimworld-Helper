@@ -42,6 +42,17 @@
     </modExtensions>
   </JobDef>
 
+  <!-- A greedy one with silver of their own, counting it over in a quiet spot (NPC mind 2); nothing of the colony's. -->
+  <JobDef ParentName="Rimfolk_IdleBase">
+    <defName>Rimfolk_IdleCount</defName>
+    <reportString>counting their coin.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.VisitIdleExtension">
+        <doing>Count</doing>
+      </li>
+    </modExtensions>
+  </JobDef>
+
   <JobDef ParentName="Rimfolk_IdleBase">
     <defName>Rimfolk_IdleFire</defName>
     <reportString>sitting by the fire.</reportString>

@@ -38,6 +38,7 @@ namespace ColonyCouncil
             public RhythmTraits traits;
             public bool devout, scoffer;
             public int at;
+            public NpcApts apts;
         }
 
         private static Game game;
@@ -54,7 +55,7 @@ namespace ColonyCouncil
             if (cache.TryGetValue(p.thingIDNumber, out var e) && now >= e.at && now - e.at < GenDate.TicksPerDay) return e;
             if (cache.Count > 600) cache.Clear();
             var t = TraitsOf(p.story?.traits);
-            e = new Entry { traits = t, rhythm = NpcRhythmMath.Of(p.thingIDNumber, t), at = now };
+            e = new Entry { traits = t, rhythm = NpcRhythmMath.Of(p.thingIDNumber, t), at = now, apts = ReadApts(p) };
             try
             {
                 e.devout = Worship.Devout(p);
@@ -94,20 +95,60 @@ namespace ColonyCouncil
                         break;
                     case "Kind":
                         if (t.social == 0) t.social = 1;
+                        t.kind = true;
+                        break;
+                    case "Abrasive":
+                        t.social = -1;
+                        t.abrasive = true;
                         break;
                     case "Recluse":
-                    case "Abrasive":
                     case "Psychopath":
                         t.social = -1;
+                        break;
+                    case "Greedy":
+                        t.greedy = true;
                         break;
                 }
             }
             return t;
         }
 
+        /// <summary>Their aptitudes and passions, read once a day with their rhythm (NPC mind 2).</summary>
+        private static NpcApts ReadApts(Pawn p)
+        {
+            var a = new NpcApts();
+            if (p.skills == null) return a;
+            try
+            {
+                (float apt, int passion) Of(SkillDef def)
+                {
+                    var r = def == null ? null : p.skills.GetSkill(def);
+                    if (r == null) return (-1f, 0);
+                    return r.TotallyDisabled ? (0f, 0) : (NpcRhythmMath.Apt(r.Level, (int)r.passion), (int)r.passion);
+                }
+                var shoot = Of(SkillDefOf.Shooting);
+                var melee = Of(SkillDefOf.Melee);
+                a.fight = Math.Max(shoot.apt, melee.apt);
+                (a.art, a.artPassion) = Of(SkillDefOf.Artistic);
+                (a.mind, a.mindPassion) = Of(SkillDefOf.Intellectual);
+                (a.social, _) = Of(SkillDefOf.Social);
+                (a.animals, a.animalsPassion) = Of(SkillDefOf.Animals);
+                (a.craft, a.craftPassion) = Of(SkillDefOf.Crafting);
+                a.craftLevel = p.skills.GetSkill(SkillDefOf.Crafting) is SkillRecord c && !c.TotallyDisabled ? c.Level : -1;
+            }
+            catch
+            {
+                // Skills that can't be read: nothing known of them.
+            }
+            return a;
+        }
+
         public static NpcRhythm Of(Pawn p) => p == null ? NpcRhythmMath.Of(0, default) : Get(p).rhythm;
 
         public static RhythmTraits TraitsOf(Pawn p) => p == null ? default : Get(p).traits;
+
+        /// <summary>Their aptitudes and passions (NpcRhythmMath.Apt; -1 where nothing is known).</summary>
+        public static NpcApts AptsOf(Pawn p) => p == null ? new NpcApts() : Get(p).apts ?? new NpcApts();
 
         public static bool Devout(Pawn p) => p != null && Get(p).devout;
 
@@ -359,19 +400,24 @@ namespace ColonyCouncil
                    || d == CampRhythmDefOf.Rimfolk_CampWalkRound || d == IdleDefOf.Rimfolk_IdlePipe || d == IdleDefOf.Rimfolk_IdleSing || d == IdleDefOf.Rimfolk_IdleCarve;
         }
 
-        /// <summary>The nearest grown-up of theirs at leisure, awake and near enough to join (none: null).</summary>
+        /// <summary>
+        /// The grown-up of theirs at leisure, awake and near enough to join, that they'd most like to: the nearest, those they
+        /// like as if nearer, never one they keep away from (NpcMindMath.CompanionScore); none: null.
+        /// </summary>
         private Pawn Companion(Pawn p)
         {
             Pawn best = null;
-            float bestD = 18f * 18f;
+            float bestS = 18f;
             foreach (var o in members)
             {
                 if (o == null || o == p || o.Dead || !o.Spawned || o.Map != map || o.GetLord() != lord) continue;
                 if (o.DevelopmentalStage.Juvenile() || o.Downed || !o.Awake() || o.InMentalState || !AtLeisure(o)) continue;
                 float d = o.Position.DistanceToSquared(p.Position);
-                if (d >= bestD || !p.CanReach(o, PathEndMode.Touch, Danger.Some)) continue;
+                if (d >= 18f * 18f) continue;
+                float s = NpcMind.CompanyScore(p, o, false);
+                if (s >= bestS || !p.CanReach(o, PathEndMode.Touch, Danger.Some)) continue;
                 best = o;
-                bestD = d;
+                bestS = s;
             }
             return best;
         }
@@ -390,7 +436,7 @@ namespace ColonyCouncil
             var t = NpcRhythms.TraitsOf(p);
             bool child = p.DevelopmentalStage.Juvenile();
             bool canTalk = p.health?.capacities?.CapableOf(PawnCapacityDefOf.Talking) ?? false;
-            return new CamperFacts
+            var f = new CamperFacts
             {
                 seed = p.thingIDNumber,
                 part = part,
@@ -433,6 +479,9 @@ namespace ColonyCouncil
                 ownWork = kind != null && (kind.work != null || kind.Worker != null || kind.task != null),
                 others = OthersFor(p, s)
             };
+            // Who they are and how they feel, and the thing they came for (NPC mind 2).
+            NpcMind.Fill(f, p);
+            return f;
         }
 
         // ---------------- Their choice ----------------
@@ -452,6 +501,13 @@ namespace ColonyCouncil
             {
                 var job = CampWork.JobOf(this, p, held.doing, hour, f);
                 if (job != null) return job;
+            }
+            // Now and then the thing they came for, or an old face of the colony's to greet (NpcMind.CampWantJob).
+            var want = NpcMind.CampWantJob(this, p, part);
+            if (want != null)
+            {
+                Hold(p, CampDoing.Pastime, now + NpcRhythmMath.HoldTicks(CampDoing.Pastime, Rand.Value));
+                return want;
             }
             var w = NpcRhythmMath.Weights(f);
             if (held.doing != CampDoing.None) w[(int)held.doing] *= NpcRhythmMath.Again(held.doing, f);
@@ -475,15 +531,13 @@ namespace ColonyCouncil
                 }
                 w[(int)d] = 0f;
             }
-            // Nothing they'd choose can be done just now: a seat by their fire, before a wander about it.
-            if (part != CampHour.Night)
+            // Nothing they'd choose can be done just now: a seat by their fire, by night too (up and rested, they sat it out
+            // by the fire rather than wandering about the camp: NPC mind 2, "never nothing").
+            var sit = CampWork.FireJob(this, p);
+            if (sit != null)
             {
-                var sit = CampWork.FireJob(this, p);
-                if (sit != null)
-                {
-                    Hold(p, CampDoing.Fire, now + GenDate.TicksPerHour / 2);
-                    return sit;
-                }
+                Hold(p, CampDoing.Fire, now + GenDate.TicksPerHour / 2);
+                return sit;
             }
             Hold(p, CampDoing.None, now);
             return null;

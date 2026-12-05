@@ -377,6 +377,10 @@ MODEL = {
     "Building/ColonyUse.cs:keys": ("window", (const("Building/UseLog.cs", "WindowDays", 3) + 1, 70), 45, "with the above: what was counted, where and what"),
     "Building/ColonyUse.cs:amounts": ("window", (const("Building/UseLog.cs", "WindowDays", 3) + 1, 70), V, "with the above: how much"),
     "Camps/Camp.cs:members": ("while", 12, P, "the camp's people (up to twelve), while it stays"),
+    "Camps/NpcMind.cs:stays": ("fixed", 30, 420, "the stays of the people on the colony's maps now (a camp and a visiting group or two, about thirty), values only, gone a few hours after they leave; never more than 120 (NpcMindMath.MaxStays)"),
+    "Camps/NpcMind.cs:known": ("fixed", 150, 140, "what each remembers of their last stay, values only, let go after 240 days; the newest 150 (NpcMindMath.MaxKnown)"),
+    "Camps/NpcMind.cs:shifted": ("fixed", 60, V, "groups whose stay was made shorter or longer, the newest 60 (Camps/NpcMind.cs)"),
+    "Camps/NpcMind.cs:told": ("fixed", 60, V, "groups whose parting was told, the newest 60 (Camps/NpcMind.cs)"),
     "Camps/Camp.cs:plans": ("while", 120, 200, "what the camp builds (a bed each, the hut or tents, a windbreak, tables and seats, lights, its spots, the picket, the stash: CampBuildMath), "
                                              "and what it adds over its stay (seats round the fire, a lean-to's posts, a pen's fences, a rack, a bench, an altar, a banner, a latrine, "
                                              "a second store: CampGrow.cs, about thirty more), while the camp stays"),

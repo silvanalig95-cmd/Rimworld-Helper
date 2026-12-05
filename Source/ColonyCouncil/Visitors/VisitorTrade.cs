@@ -282,7 +282,9 @@ namespace ColonyCouncil
                 // Now and then the keeper behind the counter has the word, else the buyer.
                 var keeper = RimMarketStall.Keeper(stall);
                 if (keeper != null && Rand.Chance(0.35f)) KeeperSay(keeper, p, kind, who);
-                else Say(p, "buy", kind, who, 0.6f);
+                // The greedy haggle over the price at the counter (NPC mind 2).
+                else if (!NpcRhythms.TraitsOf(p).greedy || !NpcMind.Haggled(p, keeper)) Say(p, "buy", kind, who, 0.6f);
+                NpcMind.Bought(p);
                 Notify.Message("CC_VisitTrade_Bought".Translate(p.Named("PAWN"), (p.Faction?.Name ?? "?").Named("FACTION"), sale.label.Named("THING"), sale.paid.Named("COUNT")).Resolve(),
                     new LookTargets(p), MessageTypeDefOf.NeutralEvent, Importance.Notable);
                 if (trip != null)
