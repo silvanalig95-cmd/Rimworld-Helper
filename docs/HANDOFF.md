@@ -1242,6 +1242,24 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
+- **To do when the player asks (5 December 2026): helixans go to corpses to feed by themselves.** The player, with a
+  screenshot of Levine (a helixan child; genes corpse feeding, lung rot strength): "does the game already kind of use or,
+  so to say, guide the pawn towards these things? ... I just wonder if the game makes the pawn by themselves go to
+  corpses and stand around them to feed, or is this something I need to do manually? And if it's not already
+  implemented, I'd like to make sure the game does that by itself." What Alpha Genes does (its defs in the player's mod
+  data, `moddefs_upload`, 2891845502): the gene `AG_CorpseFeeding` puts the hediff `AG_Helixien` on the whole body, with
+  `AlphaGenes.HediffCompProperties_CorpseDecayer` (radius 5, every 500 ticks: each corpse in reach loses 2 hit points and
+  the carrier gains 0.1 food; anyone without the gene within 10 cells gets "smell of corpse-rotting gas", -10 for a
+  day). It is passive only: no job, work giver or think-tree entry sends them to corpses (Alpha Genes' only jobs are the
+  metal eaters' and the gene machines'), so they eat ordinary food unless they happen to stand by corpses. A corpse in
+  a grave or sarcophagus is held inside it, not on the ground, so it doesn't feed them. `AG_LungRotStrength`: immune to
+  lung rot; standing in rot stink strengthens them for about two days. Corpse feeding isn't cannibalism: they don't eat
+  human meat (the "Cannibal" in the screenshot is the food policy chosen for them). Rimfolk has only the reek social
+  event (`Rimfolk_SocialEvents_Mods_Alpha.xml`) and the halved coughs. Proposed: when a helixan gets hungry and a corpse
+  they may feed on is within reach on the map, they walk there and stay beside it until fed (Alpha Genes' own comp does
+  the feeding; Rimfolk only takes them there and waits), the job's line saying so; ordinary food when there is none.
+  Which corpses: asked of the player (never a colonist's, a guest's or a bonded animal's; a fresh carcass waiting for the
+  butcher rots under them too).
 - **To do when the player asks (5 December 2026): an alert when a decree can be declared.** The player: "for to-do:
   could i have an entry in the alert list when I can activate one or more decrees? so i don't forget it". What is there
   (`Decrees/Decrees.cs`): at most `MaxActive` (2) decrees in force; each rests after it ends (`ReadyAt`, shorter when
