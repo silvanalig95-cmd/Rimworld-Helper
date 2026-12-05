@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.430.0</version>
+        <date>5 December 2026</date>
+        <title>Stronger effects on the large portrait</title>
+        <points>
+          <li>The weather on the large portrait is now as strong as on the preview page: more rain with solid streaks in front of and behind the person, snow you can see, and a bright lightning flash that flickers as a strike does.</li>
+          <li>The low sun and a nearby fire now light the whole side of the person that faces them, and a fire's embers rise in front of them.</li>
+          <li>Ash, dust, a toxic sky, psychic rain and healing rain each tint the picture in their own colour, and the heat wave's shimmer is easy to see.</li>
+          <li>Wet people have sheen and drops running down, snow lies on the head and shoulders as a solid band, frost is stronger, and someone asleep is shown in a dimmed picture.</li>
+          <li>The picture's corners are shaded in bad weather and low light.</li>
+          <li>Every version of each effect, its coming and going and the night fix of 0.427.2 are kept: a dark night stays dark.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.429.0</version>
         <date>5 December 2026</date>
         <title>Every guest's stay by their mood</title>

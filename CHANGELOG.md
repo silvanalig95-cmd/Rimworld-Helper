@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Stronger effects on the large portrait
+
+*5 December 2026, version 0.430.0*
+
+- The weather on the large portrait is now as strong as on the preview page: more rain with solid streaks in front of and behind the person, snow you can see, and a bright lightning flash that flickers as a strike does.
+- The low sun and a nearby fire now light the whole side of the person that faces them, and a fire's embers rise in front of them.
+- Ash, dust, a toxic sky, psychic rain and healing rain each tint the picture in their own colour, and the heat wave's shimmer is easy to see.
+- Wet people have sheen and drops running down, snow lies on the head and shoulders as a solid band, frost is stronger, and someone asleep is shown in a dimmed picture.
+- The picture's corners are shaded in bad weather and low light.
+- Every version of each effect, its coming and going and the night fix of 0.427.2 are kept: a dark night stays dark.
+
 ## Every guest's stay by their mood
 
 *5 December 2026, version 0.429.0*

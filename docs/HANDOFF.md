@@ -1495,7 +1495,7 @@ most sense." So, in this order, three builds at a time:
   camps (NPC mind 3 to 5), the peoples' events, the colonists' lives, the land and weather, world events, the council
   and decrees, quests and hired help, encounters, and the gods (A above) near the end; each event asked what it changes
   on the map, who reacts, what can be done with it and what follows, and the gaps proposed as a list per round.
-- **Being built (5 December 2026, the player's own request): the large portrait's effects at least as rich as the
+- **Built (5 December 2026, 0.430.0, the player's own request): the large portrait's effects at least as rich as the
   preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
   as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the
   preview. It just looked absolutely amazing there. I don't know if you used the same kind of programming language or
@@ -1509,7 +1509,7 @@ most sense." So, in this order, three builds at a time:
   light under clouds of 0.419.0 to 0.425.0. Being built in a worktree: an effect-by-effect comparison (how many, how big,
   how bright, how fast, which layer, what is missing) and the game brought up to the page, with a side-by-side preview
   image for the player.
-  Built (5 December 2026, not yet released; the comparison is `docs/portrait-effects-compare.md`, the side-by-side
+  Built (5 December 2026, 0.430.0; the comparison is `docs/portrait-effects-compare.md`, the side-by-side
   sheet `docs/portrait-effects-preview.png`, made by running the game's effect code offline on the page's own backdrop and
   figure). Weaker than the page before: rain about a fifth of the page's visible drops at about two thirds of its
   strength (pools refilled too slowly, drops placed in a frame twice the picture's width, a fading streak); lightning 0.24
