@@ -435,7 +435,8 @@ namespace ColonyCouncil
                         parts.maskPx = new[]
                         {
                             PortraitPersonMath.White(parts.masks.body), PortraitPersonMath.White(parts.masks.top), PortraitPersonMath.White(parts.masks.rimL),
-                            PortraitPersonMath.White(parts.masks.rimR), PortraitPersonMath.White(parts.masks.cap)
+                            PortraitPersonMath.White(parts.masks.rimR), PortraitPersonMath.White(parts.masks.cap), PortraitPersonMath.White(parts.masks.sideL),
+                            PortraitPersonMath.White(parts.masks.sideR)
                         };
                     return parts;
                 }, (parts, ex) =>
@@ -462,7 +463,9 @@ namespace ColonyCouncil
                         {
                             body = PortraitGpu.Make(parts.maskPx[0], mw, mh, "RimfolkPortraitMaskBody"), top = PortraitGpu.Make(parts.maskPx[1], mw, mh, "RimfolkPortraitMaskTop"),
                             rimL = PortraitGpu.Make(parts.maskPx[2], mw, mh, "RimfolkPortraitMaskLeft"), rimR = PortraitGpu.Make(parts.maskPx[3], mw, mh, "RimfolkPortraitMaskRight"),
-                            cap = PortraitGpu.Make(parts.maskPx[4], mw, mh, "RimfolkPortraitMaskCap"), drips = parts.masks.drips, tops = parts.masks.tops, face = parts.masks.face
+                            cap = PortraitGpu.Make(parts.maskPx[4], mw, mh, "RimfolkPortraitMaskCap"), sideL = PortraitGpu.Make(parts.maskPx[5], mw, mh, "RimfolkPortraitMaskSideLeft"),
+                            sideR = PortraitGpu.Make(parts.maskPx[6], mw, mh, "RimfolkPortraitMaskSideRight"), drips = parts.masks.drips, tops = parts.masks.tops,
+                            face = parts.masks.face, runs = parts.masks.runs
                         };
                     }
                     staged.Add(s);
@@ -653,7 +656,7 @@ namespace ColonyCouncil
             var back = new Rect(local.x - mw + dx, local.y - mh + dy, local.width + 2f * mw, local.height + 2f * mh);
             // A heat wave's shimmer sways the backdrop's rows a little (FaceEngineFx.cs).
             float shimmer = FxShimmer(s.pawn, out float shimmerSpeed, out int shimmerRows);
-            if (shimmer > 0.0002f) DrawShimmered(back, s.back, shimmer * local.width, shimmerSpeed, shimmerRows);
+            if (shimmer > 0.0002f) DrawShimmered(back, s.back, PortraitFxMath.ShimmerPixels(shimmer, local.width), shimmerSpeed, shimmerRows);
             else GUI.DrawTexture(back, s.back);
             if (s.slices != null)
                 foreach (var sl in s.slices)

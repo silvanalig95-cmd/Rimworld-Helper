@@ -16,8 +16,8 @@ namespace ColonyCouncil
     /// </summary>
     internal static class PortraitFxSprites
     {
-        public static Texture2D Streak, StreakSoft, Dot, Soft, Bokeh, Star, Clump, Pellet, PelletRough, Twig, Smear, Curtain, SideGlow, TopFade, BottomFade, Vignette, Ring;
-        public static Texture2D[] Leaves, Petals, Moths, Ash, Bolts, Clouds, Hazes, Rainbows;
+        public static Texture2D Streak, StreakSoft, Line, Dot, Soft, Bokeh, Star, Clump, Pellet, PelletRough, Twig, Smear, Curtain, SideGlow, TopFade, BottomFade, Vignette, Corners, Ring;
+        public static Texture2D[] Leaves, Petals, Moths, Ash, Bolts, Clouds, Hazes, Rainbows, RainSheets, SnowSheets;
 
         /// <summary>Quiet Wonders' own pictures for an effect, where it is on and found ("leaf", "petal", "firefly", "moth", "snow"); empty otherwise.</summary>
         public static readonly Dictionary<string, Texture2D[]> Wonders = new Dictionary<string, Texture2D[]>();
@@ -47,6 +47,12 @@ namespace ColonyCouncil
             var rnd = new System.Random(4711);
             Streak = A("Streak", 8, 64, (u, v) => Gauss(u, 0.32f) * Along(v));
             StreakSoft = A("StreakSoft", 12, 64, (u, v) => Gauss(u, 0.55f) * Along(v) * 0.85f);
+            // A raindrop's streak as the preview page drew it: a solid line, a little stronger at its foot.
+            Line = A("Line", 4, 32, (u, v) => (Mathf.Abs(u) < 0.5f ? 1f : 0.3f) * (0.6f + 0.4f * (1f - v) / 2f) * (1f - Smooth(0.88f, 1f, Mathf.Abs(v))));
+            // The mass of a rain and of a snowfall: repeating tiles of fine streaks and of flakes, a sparser and a denser one,
+            // drawn behind the drops and flakes that move on their own.
+            RainSheets = new[] { Sheet("RainSheet0", 128, 20, 9, 15, false, new System.Random(611)), Sheet("RainSheet1", 128, 26, 8, 14, false, new System.Random(612)) };
+            SnowSheets = new[] { Sheet("SnowSheet0", 128, 34, 1, 2, true, new System.Random(613)), Sheet("SnowSheet1", 128, 46, 1, 2, true, new System.Random(614)) };
             Dot = A("Dot", 16, 16, (u, v) => 1f - Smooth(0.5f, 1f, R(u, v)));
             Soft = A("Soft", 32, 32, (u, v) => Mathf.Exp(-4.5f * R(u, v) * R(u, v)) * (1f - Smooth(0.9f, 1f, R(u, v))));
             Bokeh = A("Bokeh", 64, 64, (u, v) =>
@@ -104,6 +110,8 @@ namespace ColonyCouncil
             TopFade = A("TopFade", 8, 64, (u, v) => Mathf.Pow(Mathf.Clamp01((v + 1f) / 2f), 1.3f));
             BottomFade = A("BottomFade", 8, 64, (u, v) => Mathf.Pow(Mathf.Clamp01((1f - v) / 2f), 1.5f));
             Vignette = A("Vignette", 64, 64, (u, v) => Smooth(0.35f, 1.35f, R(u, v)));
+            // The preview page's darker corners: nothing over the middle, a little at the edges' middles, most in the corners.
+            Corners = A("Corners", 64, 64, (u, v) => Mathf.Pow(Mathf.Clamp01((R(u, v * 1.08f) - 0.7f) / 0.75f), 1.2f));
             Curtain = A("Curtain", 64, 64, (u, v) =>
             {
                 // Rays up from a bright lower edge, each of its own height and strength.
@@ -237,6 +245,46 @@ namespace ColonyCouncil
             }
             Path(w / 2f + ((float)rnd.NextDouble() - 0.5f) * 16f, h - 2f, 4f, 1f, 0);
             return FromAlpha(name, w, h, a);
+        }
+
+        /// <summary>
+        /// A tile that repeats without a seam: <paramref name="count"/> fine streaks (one texel wide, <paramref name="shortest"/>
+        /// to <paramref name="longest"/> long, strongest at their foot) or, for <paramref name="flakes"/>, round flakes of that
+        /// radius, each of its own strength, scattered over it.
+        /// </summary>
+        private static Texture2D Sheet(string name, int size, int count, int shortest, int longest, bool flakes, System.Random rnd)
+        {
+            var a = new float[size * size];
+            void Put(int x, int y, float val)
+            {
+                int i = ((y % size + size) % size) * size + (x % size + size) % size;
+                if (val > a[i]) a[i] = val;
+            }
+            for (int k = 0; k < count; k++)
+            {
+                int x = rnd.Next(size), y = rnd.Next(size);
+                float strength = 0.5f + 0.5f * (float)rnd.NextDouble();
+                if (flakes)
+                {
+                    float r = 0.7f * shortest + (float)rnd.NextDouble() * (longest - shortest) * 0.8f;
+                    int reach = (int)Math.Ceiling(r) + 1;
+                    for (int dy = -reach; dy <= reach; dy++)
+                    for (int dx = -reach; dx <= reach; dx++)
+                        Put(x + dx, y + dy, strength * (1f - Smooth(r - 0.6f, r + 0.6f, Mathf.Sqrt(dx * dx + dy * dy))));
+                    continue;
+                }
+                int len = shortest + rnd.Next(longest - shortest + 1);
+                for (int j = 0; j < len; j++)
+                {
+                    // Rows from the foot: the drop leads at the streak's foot, its tail fainter above it.
+                    float along = 1f - 0.6f * j / Mathf.Max(1f, len - 1f);
+                    Put(x, y + j, strength * along);
+                    Put(x + 1, y + j, 0.18f * strength * along);
+                }
+            }
+            var tex = FromAlpha(name, size, size, a);
+            tex.wrapMode = TextureWrapMode.Repeat;
+            return tex;
         }
 
         /// <summary>Soft clouds that repeat without a seam (two layers of smooth noise on wrapping grids), thinned to patches below <paramref name="cut"/>.</summary>

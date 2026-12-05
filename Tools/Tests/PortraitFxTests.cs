@@ -172,6 +172,53 @@ public static class PortraitFxTests
             shapes.Add(mv + "|" + sv.ToString("0.000") + "|" + lvv.ToString("0.000") + "|" + wv.ToString("0.0000") + "|" + av.ToString("0.000"));
         }
         C(shapes.Count >= 5, "rain's versions differ in their drops (" + shapes.Count + ")");
+
+        // At the preview page's level (the player, 5 December 2026: "really, really have the visual effects on the pawn's
+        // portrait ... on the level of animation and impact and how it looks like"): the drops where they show, the mass
+        // behind them, the strike's flicker, the shading, the shimmer in pixels.
+        PortraitFxMath.RainFrame(0f, 1.25f, out float rl, out float rr, out float rt, out float rb);
+        C(Math.Abs(rl) < 0.001f && Math.Abs(rr - 1f) < 0.001f && Math.Abs(rt) < 0.001f && Math.Abs(rb - 1f) < 0.001f, "rain falling straight down falls over just the picture");
+        bool framed = true, tight = true;
+        foreach (float slantDeg in new[] { 12f, 35f, 60f })
+            foreach (float tall in new[] { 1f, 1.25f, 1.6f })
+            {
+                PortraitFxMath.RainFrame(slantDeg, tall, out rl, out rr, out rt, out rb);
+                double ang = slantDeg * Math.PI / 180.0, cs = Math.Cos(ang), si = Math.Sin(ang);
+                float most = 0f;
+                foreach (var (x, y) in new[] { (-0.5, -0.5 * tall), (0.5, -0.5 * tall), (-0.5, 0.5 * tall), (0.5, 0.5 * tall) })
+                    foreach (int way in new[] { -1, 1 })
+                    {
+                        // A corner of the picture seen in the slant's frame, in its shares.
+                        float u = (float)(0.5 + x * cs + way * y * si), v = (float)(0.5 + (-way * x * si + y * cs) / tall);
+                        framed &= u >= rl - 0.001f && u <= rr + 0.001f && v >= rt - 0.001f && v <= rb + 0.001f;
+                        most = Math.Max(most, u);
+                    }
+                tight &= Math.Abs(most - rr) < 0.002f;
+            }
+        C(framed && tight, "slanted rain falls over the whole picture, from a frame no wider than the slant needs");
+        PortraitFxMath.SheetShares(0.2f, 0.35f, 1f, out float sh1, out float sh2);
+        PortraitFxMath.SheetShares(0.6f, 0.35f, 1f, out float sm1, out float sm2);
+        PortraitFxMath.SheetShares(1f, 0.35f, 1f, out float sf1, out float sf2);
+        C(sh1 == 0f && sh2 == 0f && sm1 > 0.5f && sm2 < sm1 && sf1 == 1f && sf2 == 1f, "a drizzle stays a few drops; the rain's mass behind them grows with it, a second sheet in a downpour");
+        C(PortraitFxMath.Strike(4, 0.05f) == 1f && PortraitFxMath.Strike(4, 0.2f) < 0.3f && PortraitFxMath.Strike(4, 0.3f) > 0.6f && PortraitFxMath.Strike(4, 0.6f) < 0.4f,
+            "a strike as the preview page's: bright, a short dark gap, bright again, then fading");
+        bool strikeOk = true;
+        var strikeWays = new HashSet<string>();
+        for (int v = 0; v < 6; v++)
+        {
+            var row = Enumerable.Range(0, 40).Select(i => PortraitFxMath.Strike(v, i * 0.03f)).ToList();
+            strikeOk &= row[0] >= 0.5f && row.All(x => x >= 0f && x <= 1f) && PortraitFxMath.Strike(v, 1.6f) == 0f && PortraitFxMath.Strike(v, -0.1f) == 0f;
+            strikeWays.Add(string.Join(",", row.Select(x => x.ToString("0.0"))));
+        }
+        C(strikeOk && strikeWays.Count == 6, "six ways a lightning strikes the picture, each bright at once and gone within two seconds");
+        var calm = new float[PortraitFxMath.Count];
+        var storm = new float[PortraitFxMath.Count];
+        storm[(int)PortraitFx.Rain] = 1f;
+        C(PortraitFxMath.Vignette(calm) == 0f && PortraitFxMath.Vignette(storm) > 0.3f && PortraitFxMath.Vignette(storm) <= 0.42f && PortraitFxMath.Vignette(null!) == 0f,
+            "the corners shaded in weather and dim light, as the preview page's, never under a clear quiet sky");
+        C(PortraitFxMath.ShimmerPixels(0.004f, 192f) >= 1.5f && Math.Abs(PortraitFxMath.ShimmerPixels(0.004f, 600f) - 2.4f) < 0.001f,
+            "the heat's shimmer shows on the smallest portrait, at least as far as on the preview page");
+        C(PortraitFxMath.ShimmerRows(300f, 1f) == 75 && PortraitFxMath.ShimmerRows(20f, 1f) == 24 && PortraitFxMath.ShimmerRows(4000f, 2f) == 90, "the shimmer in rows of about four pixels, 24 to 90");
         C(PortraitFxMath.Slant(0f, 3f, 1, false) == 0f && PortraitFxMath.Slant(1f, 3f, 1, false) > PortraitFxMath.Slant(0.3f, 3f, 1, false) && PortraitFxMath.Slant(5f, 3f, 1, true) <= 62f,
             "the slant grows with the wind, none in still air, never past 62 degrees");
         var gusts = Enumerable.Range(0, 200).Select(i => PortraitFxMath.Slant(1f, i * 0.1f, 1, true)).ToList();
@@ -443,6 +490,8 @@ public static class PortraitFxTests
         C(!System.Text.RegularExpressions.Regex.IsMatch(fxs, @"\n {12,}(float|int|byte|Color|Color32|Texture2D)\[\]\[?\]? +\w+ *="),
             "nothing made each frame or for each piece: the looks are kept, not made again");
         C(!fxs.Contains("new Color("), "the effects' colours made as the interface asks");
+        C(fxs.Contains("PortraitFxMath.Strike(") && fxs.Contains("FxRainSheets(") && fxs.Contains("FxSnowSheet(") && fxs.Contains("PortraitFxMath.Vignette(")
+          && sprites.Contains("RainSheets") && sprites.Contains("SnowSheets"), "the strike's flicker, the rain's and snow's mass and the shaded corners drawn");
         return n;
     }
 }

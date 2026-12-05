@@ -138,6 +138,12 @@ public static class PortraitFxNearTests
             C(At(m.rimL, 25, 40) > 100 && At(m.rimL, 70, 40) < 30 && At(m.rimR, 70, 40) > 100 && At(m.rimR, 25, 40) < 30, "the edges facing left and right, each on its own side");
             C(At(m.cap, 48, 118) > 50 && At(m.cap, 48, 125) == 0 && At(m.cap, 48, 40) == 0, "snow lying just above the crown, not high above it or on the middle");
             C(At(m.cap, 47, 81) < 20, "no snow on the neck's steep sides");
+            C(At(m.cap, 48, 117) > 200 && At(m.cap, 30, 71) > 150, "the snow a solid band on the crown and the shoulders, as the preview page's, not a glow");
+            C(m.sideL != null && m.sideR != null && At(m.sideL, 27, 40) > 150 && At(m.sideL, 66, 40) < 20 && At(m.sideR, 68, 40) > 150 && At(m.sideR, 29, 40) < 20
+              && At(m.sideL, 33, 40) > 40 && At(m.sideL, 33, 40) < At(m.sideL, 27, 40), "lit broadly from each side: strongest at that edge, fading inward");
+            C(At(m.sideL, 33, 98) > 100 && At(m.sideL, 5, 40) == 0, "the head lit by its own edge, nothing outside the person");
+            var runs = Enumerable.Range(0, m.runs.Length / 2).Select(i => (u: m.runs[2 * i], v: m.runs[2 * i + 1])).ToList();
+            C(runs.Count >= 6 && runs.All(r => Inside((int)(r.u * W), (int)((1f - r.v) * H))), "places for drops to run down them, inside the person");
             var tops = Enumerable.Range(0, m.tops.Length / 2).Select(i => (u: m.tops[2 * i], v: m.tops[2 * i + 1])).ToList();
             C(tops.Any(t => Math.Abs(t.u - 0.5f) < 0.05f && t.v < 0.12f) && tops.Any(t => t.u < 0.4f && Math.Abs(t.v - (1f - 70f / H)) < 0.03f),
                 "the highest points: the crown and the shoulders");

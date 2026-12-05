@@ -510,6 +510,11 @@ namespace ColonyCouncil
 
         // ---------------- Numbers the effects draw with ----------------
 
+        // The rain's drops by depth (far, middle, near), at the preview page's level (5 December 2026): a downpour's near drops
+        // about three picture heights a second, as many and as strong as its front layer; the far ones finer, slower and fainter.
+        private static readonly int[] rainMost = { 90, 60, 56 };
+        private static readonly float[] rainSpeed = { 1f, 1.4f, 2.1f }, rainLength = { 0.045f, 0.07f, 0.1f }, rainWidth = { 0.0035f, 0.005f, 0.008f }, rainAlpha = { 0.32f, 0.44f, 0.62f };
+
         /// <summary>
         /// One of rain's three depths (0 far behind the person, 1 behind, 2 in front) at full strength in a version: how many
         /// drops, how fast they fall (picture heights a second), how long and how wide their streaks (a share of the picture's
@@ -519,8 +524,6 @@ namespace ColonyCouncil
         public static void RainDepth(int depth, int version, float level, out int most, out float speed, out float length, out float width, out float alpha)
         {
             level = Clamp(level, 0f, 1f);
-            int[] baseMost = { 70, 46, 22 };
-            float[] depthSpeed = { 0.9f, 1.25f, 1.7f }, depthLen = { 0.05f, 0.08f, 0.13f }, depthWidth = { 0.0035f, 0.005f, 0.008f }, depthAlpha = { 0.28f, 0.4f, 0.5f };
             int d = Math.Max(0, Math.Min(2, depth));
             float many = 1f, fast = 1f, longer = 1f, wider = 1f, strong = 1f;
             switch (version)
@@ -544,11 +547,11 @@ namespace ColonyCouncil
                     many = 1.15f;
                     break;
             }
-            most = (int)Math.Round(baseMost[d] * many);
-            speed = depthSpeed[d] * fast * (0.7f + 0.6f * level);
-            length = depthLen[d] * longer * (0.55f + 0.6f * level);
-            width = depthWidth[d] * wider;
-            alpha = depthAlpha[d] * strong * (0.6f + 0.4f * level);
+            most = (int)Math.Round(rainMost[d] * many);
+            speed = rainSpeed[d] * fast * (0.6f + 0.75f * level);
+            length = rainLength[d] * longer * (0.55f + 0.6f * level);
+            width = rainWidth[d] * wider;
+            alpha = rainAlpha[d] * strong * (0.35f + 0.65f * level);
         }
 
         /// <summary>
@@ -745,6 +748,98 @@ namespace ColonyCouncil
                     return;
             }
         }
+
+        // ---------------- At the preview page's level (5 December 2026) ----------------
+        // The player: "I also want you to really, really have the visual effects on the pawn's portrait as much as possible, if
+        // not one-on-one exactly the same, on the level in as in the artifact that you created to show me the preview".
+
+        /// <summary>
+        /// The frame rain falls straight down in, turned by <paramref name="slant"/> degrees about the picture's middle: how far
+        /// it must reach across (picture widths from the picture's left) and down (picture heights from its top) to cover a
+        /// picture <paramref name="tall"/> times as high as it is wide. No wider than that, so the drops sent are seen.
+        /// </summary>
+        public static void RainFrame(float slant, float tall, out float left, out float right, out float top, out float bottom)
+        {
+            double a = Math.Min(80.0, Math.Abs(float.IsNaN(slant) ? 0f : slant)) * Math.PI / 180.0, c = Math.Cos(a), s = Math.Sin(a);
+            tall = Clamp(tall, 0.5f, 3f);
+            float across = (float)(0.5 * c + 0.5 * tall * s), down = (float)(0.5 * c + 0.5 / tall * s);
+            left = 0.5f - across;
+            right = 0.5f + across;
+            top = 0.5f - down;
+            bottom = 0.5f + down;
+        }
+
+        /// <summary>
+        /// How much of a rain's or snow's two sheets shows at a level (0 to 1 each): the mass behind the drops and flakes, the
+        /// first sheet filling in between <paramref name="from"/> and halfway to <paramref name="to"/>, the second, denser one
+        /// after it, full at <paramref name="to"/>. None below <paramref name="from"/>, so a drizzle stays a few drops.
+        /// </summary>
+        public static void SheetShares(float level, float from, float to, out float first, out float second)
+        {
+            float mid = (from + to) / 2f;
+            first = level <= from ? 0f : Smooth(from, mid, level);
+            second = level <= mid ? 0f : Smooth(mid, to, level);
+        }
+
+        // The ways a lightning strikes the picture in its first moments, by version: pairs of (brightness, seconds), then the
+        // light left after them and how long it takes to go. Once; flickering hard and quickly; flickering softly; a distant
+        // glow lingering; flickering hard and slowly (the preview page's: bright, a short dark gap, bright again); softly as
+        // it lingers.
+        private static readonly float[][] strikes =
+        {
+            new[] { 1f, 0.14f }, new[] { 1f, 0.09f, 0.15f, 0.07f, 0.85f, 0.08f, 0.1f, 0.06f, 0.7f, 0.07f }, new[] { 0.8f, 0.15f, 0.35f, 0.09f, 0.6f, 0.1f },
+            new[] { 0.55f, 0.25f }, new[] { 1f, 0.16f, 0.2f, 0.09f, 0.73f, 0.09f }, new[] { 0.8f, 0.15f, 0.2f, 0.09f, 0.65f, 0.1f }
+        };
+
+        private static readonly float[] strikeAfter = { 0.45f, 0.35f, 0.3f, 0.5f, 0.36f, 0.4f }, strikeGone = { 0.35f, 0.25f, 0.3f, 0.6f, 0.28f, 0.5f };
+
+        /// <summary>
+        /// A lightning's strike on the picture (0 to 1), <paramref name="since"/> seconds after the map's flash began, in a
+        /// version: bright at once, in the version's flickers, then fading in well under a second.
+        /// </summary>
+        public static float Strike(int version, float since)
+        {
+            if (float.IsNaN(since) || since < 0f) return 0f;
+            int v = ((version % 6) + 6) % 6;
+            var steps = strikes[v];
+            float at = 0f;
+            for (int i = 0; i + 1 < steps.Length; i += 2)
+            {
+                at += steps[i + 1];
+                if (since < at) return steps[i];
+            }
+            return Math.Max(0f, strikeAfter[v] * (1f - (since - at) / strikeGone[v]));
+        }
+
+        /// <summary>
+        /// How dark the picture's corners are drawn (0 to 0.42), as the preview page drew them: by the strongest weather or
+        /// dim sky on the picture now (rain, snow, the storms and the mods' weathers, the night's lights, a heat wave, a fire in
+        /// the dark); none under a clear, quiet sky. Darkness and sleep draw their own.
+        /// </summary>
+        public static float Vignette(float[] level)
+        {
+            if (level == null || level.Length < Count) return 0f;
+            float L(PortraitFx fx, float k) => Clamp(level[(int)fx], 0f, 1f) * k;
+            float most = Math.Max(L(PortraitFx.Rain, 0.9f), L(PortraitFx.Snow, 0.85f));
+            most = Math.Max(most, Math.Max(L(PortraitFx.Whiteout, 1f), L(PortraitFx.Hail, 0.9f)));
+            most = Math.Max(most, Math.Max(L(PortraitFx.Hurricane, 1f), L(PortraitFx.PsychicRain, 1f)));
+            most = Math.Max(most, Math.Max(L(PortraitFx.HealingRain, 0.7f), L(PortraitFx.AshRain, 1f)));
+            most = Math.Max(most, Math.Max(L(PortraitFx.Dust, 0.8f), L(PortraitFx.Toxic, 1f)));
+            most = Math.Max(most, Math.Max(L(PortraitFx.Eclipse, 1f), L(PortraitFx.Moonlight, 1f)));
+            most = Math.Max(most, Math.Max(L(PortraitFx.LowSun, 0.8f), L(PortraitFx.Fireflies, 0.8f)));
+            most = Math.Max(most, Math.Max(L(PortraitFx.Aurora, 0.8f), L(PortraitFx.HeatWave, 0.6f)));
+            most = Math.Max(most, L(PortraitFx.Firelight, 0.8f));
+            return 0.42f * most;
+        }
+
+        /// <summary>
+        /// How far a heat wave's shimmer sways the backdrop's rows, in pixels, from its share of the picture's width: at the
+        /// preview page's size (about 420 across) or more, so it shows on a portrait of the first size (192) too.
+        /// </summary>
+        public static float ShimmerPixels(float share, float width) => share * Math.Max(width, 420f);
+
+        /// <summary>How many rows the heat's shimmer sways in, for a backdrop this tall and a version's fineness: rows of about four pixels, 24 to 90.</summary>
+        public static int ShimmerRows(float height, float fineness) => Math.Max(24, Math.Min(90, (int)Math.Round(Clamp(height, 0f, 4000f) / 4f * Clamp(fineness, 0.5f, 2f))));
 
         // ---------------- Motion by version ----------------
 
@@ -1243,6 +1338,12 @@ namespace ColonyCouncil
                 h ^= h >> 15;
             }
             return h;
+        }
+
+        private static float Smooth(float lo, float hi, float x)
+        {
+            float t = Clamp((x - lo) / (hi - lo), 0f, 1f);
+            return t * t * (3f - 2f * t);
         }
 
         private static float Clamp(float v, float lo, float hi) => float.IsNaN(v) ? lo : v < lo ? lo : v > hi ? hi : v;
