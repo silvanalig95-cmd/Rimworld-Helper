@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The people staying on the map as persons (Source/ColonyCouncil/Camps/NpcMind.cs; the rules in NpcMindMath.cs): why
+       they are at what they're doing, in the Doing line when their own mind sent them ({COLONIST} the colonist it's about);
+       a small gift to a colonist they liked; a quarrel come to blows; a stay made shorter or longer by their mood; a group
+       leaving content or let down. {PAWN} and {OTHER} the giver and the colonist, {A} and {B} the two fighting, {FACTION}
+       their people, {NAME} their camp, {THING} the gift. -->
+
+  <CC_NpcMind_Why_Greet>{COLONIST} is someone they know from an earlier visit</CC_NpcMind_Why_Greet>
+  <CC_NpcMind_Why_Temple>they wanted to pray at the colony's shrine</CC_NpcMind_Why_Temple>
+  <CC_NpcMind_Why_Crafter>they wanted to talk with {COLONIST}, the colony's best crafter</CC_NpcMind_Why_Crafter>
+  <CC_NpcMind_Why_OldFriend>they hoped to see {COLONIST} again on this visit</CC_NpcMind_Why_OldFriend>
+  <CC_NpcMind_Why_Children>they wanted to play with the colony's children</CC_NpcMind_Why_Children>
+  <CC_NpcMind_Why_Art>they wanted to see the colony's art</CC_NpcMind_Why_Art>
+  <CC_NpcMind_Why_Games>they wanted a game at the colony's tables</CC_NpcMind_Why_Games>
+  <CC_NpcMind_Why_Music>they wanted to play some music</CC_NpcMind_Why_Music>
+  <CC_NpcMind_Why_Books>they wanted to read one of the colony's books</CC_NpcMind_Why_Books>
+  <CC_NpcMind_Why_Stars>they wanted to look at the stars</CC_NpcMind_Why_Stars>
+  <CC_NpcMind_Why_Pets>they wanted to see the colony's animals</CC_NpcMind_Why_Pets>
+  <CC_NpcMind_Why_Low>they are unhappy with their stay</CC_NpcMind_Why_Low>
+  <CC_NpcMind_Why_Comfort>{COLONIST} looks unhappy</CC_NpcMind_Why_Comfort>
+  <CC_NpcMind_Why_Likes>they like {COLONIST}</CC_NpcMind_Why_Likes>
+
+  <CC_NpcMind_Gift>{PAWN_nameDef} of {FACTION} enjoyed {OTHER_nameDef}'s company and left {OTHER_objective} a small gift: {THING}.</CC_NpcMind_Gift>
+  <CC_NpcMind_Fight>{A_nameDef} of {FACTION}, unhappy with their stay, insulted {B_nameDef}, one of their own, and the two are now fighting.</CC_NpcMind_Fight>
+
+  <CC_NpcMind_Sooner>The visitors from {FACTION} are unhappy with their stay and will leave earlier than planned.</CC_NpcMind_Sooner>
+  <CC_NpcMind_Longer>The visitors from {FACTION} are enjoying their stay and will stay a little longer than planned.</CC_NpcMind_Longer>
+  <CC_NpcMind_CampSooner>The people of the {NAME} are unhappy with their stay and will break camp earlier than planned.</CC_NpcMind_CampSooner>
+  <CC_NpcMind_CampLonger>The people of the {NAME} are enjoying their stay and will keep their camp a little longer than planned.</CC_NpcMind_CampLonger>
+
+  <CC_NpcMind_LeftContent>The visitors from {FACTION} left pleased with their stay.</CC_NpcMind_LeftContent>
+  <CC_NpcMind_LeftLetDown>The visitors from {FACTION} left disappointed with their stay.</CC_NpcMind_LeftLetDown>
+
+</LanguageData>

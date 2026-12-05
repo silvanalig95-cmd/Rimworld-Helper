@@ -129,6 +129,14 @@ namespace ColonyCouncil
                         key = FormKey(CardsKeys);
                         thing = Other?.LabelShort;
                         break;
+                    case IdleDoing.Company:
+                        // A child of theirs with one of the colony's children: playing, not keeping company (NPC mind 2).
+                        if (pawn.DevelopmentalStage.Juvenile() && Other != null && Other.DevelopmentalStage.Juvenile())
+                        {
+                            key = "CC_Idle_Report_PlayWith";
+                            thing = Other.LabelShort;
+                        }
+                        break;
                 }
                 if (key != null && key.CanTranslate())
                 {
@@ -175,7 +183,8 @@ namespace ColonyCouncil
             if (stint < 0)
             {
                 var (lo, hi) = IdleHoursMath.Stint(d);
-                stint = Rand.RangeInclusive(lo, hi);
+                // Longer or shorter by who they are and how they feel (NPC mind 2): the industrious at something busy, the low sitting about, hired hands off duty briefly.
+                stint = Mathf.Max(120, Mathf.RoundToInt(Rand.RangeInclusive(lo, hi) * NpcMind.StintScale(pawn, d)));
             }
             AddFinishAction(_ =>
             {
@@ -189,7 +198,7 @@ namespace ColonyCouncil
                     CouncilLog.ErrorOnce("a visitor's stint ends", e);
                 }
                 playing = false;
-                IdleHours.Ended(pawn);
+                IdleHours.Ended(pawn, d, job);
             });
             this.FailOn(() => !Still());
             if (d == IdleDoing.Read)
@@ -296,6 +305,8 @@ namespace ColonyCouncil
                 }
                 nextBlow = Now + Rand.RangeInclusive(30, 90);
                 nextThrow = Now + 60;
+                // A word by name to an old face, on the thing they came for, a grumble or a kind word (NpcMind): in place of the stint's own.
+                if (NpcMind.Begun(pawn, d, job, Other)) return;
                 if (!Rand.Chance(IdleHoursMath.LineChance(d))) return;
                 bool drink = d == IdleDoing.OwnDrug && IdleHours.DrugKind(job.thingDefToCarry) == OwnDrugKind.Drink;
                 bool watch = d == IdleDoing.Game && (IdleHours.JoyOf(Place?.def)?.watch ?? false);

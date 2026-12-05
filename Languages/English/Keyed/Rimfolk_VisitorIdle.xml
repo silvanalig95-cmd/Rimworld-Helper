@@ -20,6 +20,7 @@
   <CC_Idle_Report_Walk3>walking out to look at the view.</CC_Idle_Report_Walk3>
   <CC_Idle_Report_Pet>petting {0}.</CC_Idle_Report_Pet>
   <CC_Idle_Report_Fetch>throwing a stick for {0}.</CC_Idle_Report_Fetch>
+  <CC_Idle_Report_PlayWith>playing with {0}.</CC_Idle_Report_PlayWith>
   <CC_Idle_Report_Letter>writing a letter.</CC_Idle_Report_Letter>
   <CC_Idle_Report_Journal>writing in their journal.</CC_Idle_Report_Journal>
   <CC_Idle_Report_Train>training at the {0}.</CC_Idle_Report_Train>

@@ -75,7 +75,8 @@ namespace ColonyCouncil
         {
             if (p?.Map == null || !InHours(work, NpcRhythms.OwnHour(p))) return false;
             var t = NpcRhythms.TraitsOf(p);
-            return Rand.Chance(work == Fire ? NpcRhythmMath.FireChance(t.social) : NpcRhythmMath.WorkStintChance(t.industry));
+            // The unhappy take up their work less readily (NPC mind 2, NpcMindMath.WorkMood).
+            return Rand.Chance(work == Fire ? NpcRhythmMath.FireChance(t.social) : NpcRhythmMath.WorkStintChance(t.industry) * NpcMind.WorkMood(p));
         }
 
         private static IntVec3 Focus(Pawn p) => p.mindState?.duty != null && p.mindState.duty.focus.IsValid ? p.mindState.duty.focus.Cell : p.Position;
@@ -331,7 +332,8 @@ namespace ColonyCouncil
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             var work = ToilMaker.MakeToil("VisitWork");
             work.defaultCompleteMode = ToilCompleteMode.Delay;
-            work.defaultDuration = Mathf.Max(60, ext.ticks.RandomInRange);
+            // The industrious at it longer, the lazy and the unhappy shorter (NpcMindMath.WorkPace); an evening by the fire as it comes.
+            work.defaultDuration = Mathf.Max(60, ext.work == VisitorWork.Fire ? ext.ticks.RandomInRange : Mathf.RoundToInt(ext.ticks.RandomInRange * NpcMind.WorkPace(pawn)));
             work.handlingFacing = true;
             work.socialMode = ext.social;
             if (ext.work == VisitorWork.Fire) work.initAction = () =>

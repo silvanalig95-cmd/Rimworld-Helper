@@ -80,6 +80,8 @@ namespace ColonyCouncil
         public int industry;
         /// <summary>-1 for a loner (a recluse, the abrasive, a psychopath), 1 for the kind, 0 else.</summary>
         public int social;
+        /// <summary>The game's Kind, Abrasive and Greedy traits (NPC mind 2: the kind help and keep company, the abrasive argue, the greedy count and haggle).</summary>
+        public bool kind, abrasive, greedy;
     }
 
     /// <summary>What there is to know about one of a camp's people at the moment they choose (NpcRhythmMath.Weight).</summary>
@@ -125,6 +127,12 @@ namespace ColonyCouncil
         public bool trader, ownWork;
         /// <summary>How many others of the camp are at each doing now (indexed by <see cref="CampDoing"/>), not counting them.</summary>
         public int[] others;
+        /// <summary>Who they are and how they feel (NpcMindMath.CampFactor); the defaults leave the rules as they are.</summary>
+        public bool kind, abrasive, greedy;
+        /// <summary>How they feel about their stay (0 to 1; -1 not known).</summary>
+        public float mood = -1f;
+        /// <summary>The camp doing that meets the thing they came for, while it's open.</summary>
+        public CampDoing want;
     }
 
     /// <summary>
@@ -405,7 +413,7 @@ namespace ColonyCouncil
                     break;
                 case CampDoing.Fire:
                     // Up in the night, rested: sitting up by the fire until they're tired again.
-                    if (night) return 0.4f * Taste(f.seed, d);
+                    if (night) return 0.4f * Taste(f.seed, d) * NpcMindMath.CampFactor(d, f);
                     x = p == CampHour.Evening ? 1.6f : p == CampHour.Supper ? 0.9f : p == CampHour.Morning || p == CampHour.Noon ? 0.5f : 0.12f;
                     if (Cold(f.temperature)) x += 0.9f;
                     if (!f.fire) x *= 0.4f;
@@ -481,7 +489,7 @@ namespace ColonyCouncil
                     return 0f;
             }
             if (x <= 0f) return 0f;
-            return x * Taste(f.seed, d);
+            return x * Taste(f.seed, d) * NpcMindMath.CampFactor(d, f);
         }
 
         private static int Others(CamperFacts f, CampDoing d) => f.others != null && (int)d < f.others.Length ? Math.Max(0, f.others[(int)d]) : 0;

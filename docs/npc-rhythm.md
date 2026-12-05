@@ -131,6 +131,50 @@ own within a spread, the one the moment turns on at once):
   guests; couriers, the post rider, raiders and drovers passing need nothing; the colony's own gatherings (play-outs) are
   the colony's people.
 
+## Each one a person (NPC mind 2)
+
+The player's go of 5 December 2026 ("B. Each one a person", for every group). The rules are in `Camps/NpcMindMath.cs`,
+the game side in `Camps/NpcMind.cs`; the tests in `Tools/Tests/NpcMindTests.cs`.
+
+- **Who they are in every choice**: their traits, skills, passions and mood weigh on the visitors' idle hours
+  (`NpcMindMath.IdleFactor`, read into `IdleHoursMath.Weights`) and on a camp's own day (`NpcMindMath.CampFactor`, into
+  `NpcRhythmMath.Weight`). The industrious are longer at the busy things (mending, carving, practice, fishing) and the
+  lazy longer sitting about (`StintScale`); the kind keep company and see to the animals, the abrasive and loners walk
+  and read; the greedy play cards and, with silver of their own, count it over in a quiet spot (`IdleDoing.Count`); a
+  good shot practises, an artist plays, a thinker reads (their skill and passion, `SkillFactor`). Rimfolk's visitors take
+  up the work they came for less often when unhappy and are at it longer when industrious (`WorkMood`, `WorkPace`).
+- **New groups in the idle hours**: Rimfolk's visitors in the room they were shown at night (`IdleGroup.Indoors`, only
+  the quiet things there), hired hands and guards off duty near their post (`Hired`, short stints), a war band standing
+  by where it waits (`WarBand`, its weapons and its fire, never with an enemy within 30 cells). Envoys' and feast guests'
+  indoor duties are only danger shelters, so they are left alone.
+- **One or two wants a stay** (`NpcMindMath.PickWants`), from who they are and what the colony has within a long walk:
+  the colony's shrine of their faith (the devout), its best crafter (the crafty; a colonist of Crafting 10 or more), a
+  colonist they know from before, the colony's children (a child), its art, games, instruments, books, telescope or
+  animals, its market stall. What they missed last time is three times as likely. They go after them on the map: the
+  doing weighs four times as much while open (a camp's people now and then from their own choices,
+  `NpcMind.CampWantJob`), and a stint of a quarter of an hour or more meets it; with a colonist it adds warmth between the two
+  in the outsiders' book and at their camp. The why shows in the Doing line ("they wanted to see the colony's art").
+- **Met or not**: they leave content (a good stay, half their wants met), let down (a poor stay, or most unmet) or
+  neither (`Parting`); a group leaving mostly one way is told once. Each remembers it (`NpcKnown`: how they left, the
+  want they missed, the colonist they liked), their notable's regard moves by two, and next time they come gladder or
+  warier and greet that colonist by name.
+- **Mood that shows**: their stay's mood is the game's own, lifted by each want met, lowered by each still open late in
+  the stay, by a poor last stay and by a quarrel (`StayMood`). The unhappy sit about more and keep to themselves; the low
+  and the uneasy now and then quarrel with one of their own beside them (one in twenty an hour for the low, twice that
+  for the abrasive, a third for the kind): a sharp word and the game's own insult, which comes to blows only at the
+  game's own chance for an insult, and a fight is told. An unhappy group leaves sooner (a quarter of what is left, at most
+  a day for a camp and six hours for a visit); a content one with half its wants met stays a little longer (never past
+  the colony's limit on a camp's stay, never sooner while a story holds one of them). Only camps, the game's visitors and
+  trade caravans shift; Rimfolk's visits, envoys and feasts end when their own story does. A content guest gives the
+  colonist they liked keeping company a small thing of their own, once a stay (5 to 15 silver of their purse, else a
+  bite of their food; never a trader's goods or a camp's).
+- **Friends and grudges** (`Fondness`: the game's opinion, the outsiders' book at half, the colonist's time at their camp,
+  their camp's friend): they go to those they like as if they were nearer, never to those they keep away from, and avoid
+  spots near them; the kind go first to a colonist who looks unhappy.
+- **Never nothing**: where nothing they'd choose can be had, the quiet things are tried in turn (`NpcMindMath.Fallbacks`:
+  a seat, the fire, a word with one of their own, a pipe, whittling, mending, their weapon, a song) before a stroll; a
+  camp's people up at night sit by their fire instead of wandering about the camp.
+
 ## A camp's day from the simulation
 
 `Tools/Tests/NpcRhythmTests.cs` simulates five camps of six grown-ups and two children over three days in five-minute
@@ -162,6 +206,11 @@ The choice runs only when a camper's job ends. What all of them read is worked o
 leisure). Nothing scans the map per choice beyond what the old job giver already did inside the doings it now reaches
 less often (fetching, building). No new `Sched` slot, no new Harmony patch, nothing new saved.
 
+NPC mind 2 adds one pass an hour on the outsiders' talk tick (`Pass.NpcMind`, no slot of its own): per home map, the
+people of camps and visiting groups, each read from their stay's few values and the game's mood. Fondness is kept an
+hour per pair. Saved: the stays now on the map (at most 120) and what each remembers of their last (at most 150, let go
+after 240 days), values only.
+
 ## What to watch in the game
 
 - A camp's first hours: most should build, one or two lie down or see to the animals, the children play; they should not
@@ -175,3 +224,7 @@ less often (fetching, building). No new `Sched` slot, no new Harmony patch, noth
 - A camp standing guard against a band: everyone should be woken and at the fire within a few minutes.
 - Feast guests and parties at the gate doing small things of their own, the gate parties never wandering off from the gate.
 - Rimfolk's visitors going to bed and setting to their work at different hours.
+- NPC mind 2: a visitor going to the colony's shrine, art or best crafter with the why in the Doing line; an old face
+  greeted by name on a second visit; an unhappy group grumbling, now and then quarrelling and leaving sooner (the
+  message); a content guest leaving a small gift by a colonist; the dev tools' log of the idle hours lists each person's
+  mood, wants and what became of them.

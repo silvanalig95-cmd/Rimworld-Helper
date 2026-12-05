@@ -44,6 +44,7 @@ namespace ColonyCouncil
         public static JobDef Rimfolk_IdleCards;
         public static JobDef Rimfolk_IdleSing;
         public static JobDef Rimfolk_IdleSleep;
+        public static JobDef Rimfolk_IdleCount;
 
         static IdleDefOf()
         {
@@ -394,7 +395,11 @@ namespace ColonyCouncil
             if (ns.StartsWith("RimMarket")) return IdleGroup.None;
             if (job is LordJob_TradeWithColony) return IdleGroup.Caravan;
             if (job is LordJob_VisitColony) return IdleGroup.GameVisit;
-            if (job is LordJob_RimfolkVisit) return IdleGroup.RimfolkVisit;
+            // Rimfolk's visitors given a corner inside for the night keep to it (NPC mind 2: awake there, not standing about).
+            if (job is LordJob_RimfolkVisit) return p?.mindState?.duty?.def?.defName == "Rimfolk_VisitIndoors" ? IdleGroup.Indoors : IdleGroup.RimfolkVisit;
+            // The colony's hired hands and guards between their work and their watch, and a war band standing by.
+            if (job is LordJob_HiredHands || job is LordJob_HiredGuards) return IdleGroup.Hired;
+            if (job is LordJob_WarBand) return IdleGroup.WarBand;
             if (job is LordJob_EnvoyStay) return IdleGroup.Envoys;
             // Rimfolk's feast guests, and its parties that wait at the colony's gate for an answer (Diplomacy/).
             if (job is LordJob_FeastGuests) return IdleGroup.Feast;
@@ -422,6 +427,15 @@ namespace ColonyCouncil
                 case IdleGroup.Waiting:
                     // At the gate, waiting: not on the walk in or out.
                     return toil is LordToil_DefendPoint;
+                case IdleGroup.Indoors:
+                    return toil is LordToil_VisitHere;
+                case IdleGroup.Hired:
+                {
+                    string duty = p.mindState?.duty?.def?.defName;
+                    return duty == "Rimfolk_HiredHandPost" || duty == "Rimfolk_HiredGuardPost";
+                }
+                case IdleGroup.WarBand:
+                    return p.mindState?.duty?.def?.defName == "Rimfolk_WarBandHunt";
                 default:
                     return false;
             }
@@ -452,9 +466,10 @@ namespace ColonyCouncil
             if (p.Faction == null || p.Faction.IsPlayer || p.HostileTo(Faction.OfPlayer)) return "not a visitor at peace";
             if (p.IsPrisoner || p.IsSlave || p.IsQuestLodger() || QuestUtility.IsReservedByQuestOrQuestBeingGenerated(p)) return "held, or a quest's";
             if (p.Downed || !p.Awake() || p.Drafted || p.InMentalState || !(p.health?.capacities?.CapableOf(PawnCapacityDefOf.Moving) ?? false)) return "not up and about";
-            if (MapFacts.DangerOf(map) != StoryDanger.None || MapFacts.ThreatOn(map)) return "danger on the map";
             lord = p.GetLord();
             g = GroupOf(p, lord);
+            // A war band stands by while the enemy is out of its reach: only an enemy near it counts.
+            if (g == IdleGroup.WarBand ? EnemyNear(p, 30f) : MapFacts.DangerOf(map) != StoryDanger.None || MapFacts.ThreatOn(map)) return "danger on the map";
             if (g == IdleGroup.None) return "not of a group whose idle hours this fills (" + (lord?.LordJob?.GetType().Name ?? "no group") + ")";
             if (!AtStay(p, lord, g)) return "not at their stay (" + lord.CurLordToil?.GetType().Name + ")";
             if (Outsiders.Leaving(p)) return "leaving";
@@ -464,9 +479,25 @@ namespace ColonyCouncil
             if (VisitorTrade.HeldByStory(p)) return "a story holds them";
             if ((p.needs?.food?.CurCategory ?? HungerCategory.Fed) >= HungerCategory.Hungry) return "hungry (their own food first)";
             if ((p.needs?.rest?.CurCategory ?? RestCategory.Rested) >= RestCategory.VeryTired) return "worn out";
-            if (g == IdleGroup.RimfolkVisit && VisitorWork.WantsSleep(p)) return "their bedtime";
+            if ((g == IdleGroup.RimfolkVisit || g == IdleGroup.Indoors) && VisitorWork.WantsSleep(p)) return "their bedtime";
             if (HealthAIUtility.ShouldSeekMedicalRest(p)) return "ought to rest";
             return null;
+        }
+
+        /// <summary>An enemy of theirs, awake and able to fight, within <paramref name="within"/> cells.</summary>
+        private static bool EnemyNear(Pawn p, float within)
+        {
+            try
+            {
+                foreach (var t in p.Map.attackTargetsCache.TargetsHostileToFaction(p.Faction))
+                    if (t?.Thing != null && t.Thing.Spawned && !t.ThreatDisabled(p) && t.Thing.Position.InHorDistOf(p.Position, within))
+                        return true;
+            }
+            catch
+            {
+                return true;
+            }
+            return false;
         }
 
         /// <summary>A stint goes on: they are still at their stay, at peace, not leaving, not hungry or worn out; the rain still falls for one sheltering, the fire still burns for one by it, the water still holds fish.</summary>
@@ -481,7 +512,7 @@ namespace ColonyCouncil
             var lord = p.GetLord();
             var g = GroupOf(p, lord);
             if (g == IdleGroup.None || !AtStay(p, lord, g) || Outsiders.Leaving(p)) return false;
-            if (MapFacts.DangerOf(p.Map) != StoryDanger.None) return false;
+            if (g == IdleGroup.WarBand ? EnemyNear(p, 30f) : MapFacts.DangerOf(p.Map) != StoryDanger.None) return false;
             if (d != IdleDoing.Snack && (p.needs?.food?.CurCategory ?? HungerCategory.Fed) >= HungerCategory.UrgentlyHungry) return false;
             if (d != IdleDoing.Nap && d != IdleDoing.Sleep && (p.needs?.rest?.CurCategory ?? RestCategory.Rested) >= RestCategory.VeryTired) return false;
             if (d == IdleDoing.Shelter && !Raining(p.Map)) return false;
@@ -551,8 +582,14 @@ namespace ColonyCouncil
             public Lord lord;
             public IntVec3 focus;
             public float reach;
-            /// <summary>Rimfolk's own visits keep out of doors and off the fields.</summary>
-            public bool outdoors;
+            /// <summary>Rimfolk's own visits keep out of doors and off the fields; given a corner inside for the night, to the room they were shown.</summary>
+            public bool outdoors, indoors;
+            public Room homeRoom;
+            /// <summary>Those near them they'd rather keep away from (NpcMind.KeepsAway), and the colonist they came to see.</summary>
+            public List<Pawn> avoid = new List<Pawn>();
+            public Pawn wantWith;
+            /// <summary>Silver in their purse.</summary>
+            public Thing silver;
             /// <summary>Hospitality's guest area for them, when one is set: they go nowhere outside it.</summary>
             public Area area;
             /// <summary>The room they stand in now, and where the other visitors are: so they spread out over the colony.</summary>
@@ -583,21 +620,34 @@ namespace ColonyCouncil
         {
             whyNot = WhyNot(p, out var lord, out var g);
             if (whyNot != null) return null;
-            var map = p.Map;
             var duty = p.mindState?.duty;
             var role = RoleOf(p, g);
+            // Hospitality's guests reach out over the colony from where they stand, within their guest area.
+            var focus = g != IdleGroup.Hospitality && duty != null && duty.focus.IsValid ? duty.focus.Cell : p.Position;
+            return Build(p, lord, g, role, focus, IdleHoursMath.Reach(g, role), NpcMind.WantWith(p));
+        }
+
+        /// <summary>
+        /// Everything about them for a look from <paramref name="focus"/> within <paramref name="reach"/>: the rules' facts
+        /// (with who they are, how they feel and what they came for: NpcMind.Fill) and the places about them.
+        /// <paramref name="with"/>: the colonist they came to see, kept company with first.
+        /// </summary>
+        private static Look Build(Pawn p, Lord lord, IdleGroup g, IdleRole role, IntVec3 focus, float reach, Pawn with)
+        {
+            var map = p.Map;
             bool hosp = g == IdleGroup.Hospitality;
             var l = new Look
             {
-                p = p, map = map, lord = lord,
-                // Hospitality's guests reach out over the colony from where they stand, within their guest area.
-                focus = !hosp && duty != null && duty.focus.IsValid ? duty.focus.Cell : p.Position,
-                reach = IdleHoursMath.Reach(g, role),
+                p = p, map = map, lord = lord, focus = focus, reach = reach,
                 outdoors = g == IdleGroup.RimfolkVisit,
+                indoors = g == IdleGroup.Indoors,
                 area = hosp ? GuestArea(p) : null,
-                room = p.GetRoom()
+                room = p.GetRoom(),
+                wantWith = with
             };
-            int hour = GenLocalDate.HourOfDay(map);
+            if (l.indoors) l.homeRoom = focus.GetRoom(map);
+            // Their own day's rhythm (NpcRhythms): a night owl's evening runs into the small hours.
+            int hour = NpcRhythms.OwnHour(p);
             bool rain = Raining(map);
             var weather = map.weatherManager.curWeather;
             var f = new IdleFacts
@@ -628,6 +678,7 @@ namespace ColonyCouncil
                 f.devout = false;
                 f.scoffer = false;
             }
+            NpcMind.Fill(f, p);
             l.facts = f;
             l.places = PlacesOf(map);
             Others(l);
@@ -654,6 +705,7 @@ namespace ColonyCouncil
             f.pet = l.pets.Count > 0;
             f.water = l.fishSpots.Count > 0;
             f.worn = l.worn != null;
+            f.silver = l.silver != null;
             if (rain && f.underSky)
             {
                 l.roof = ShelterCell(l, out l.roofFace);
@@ -698,7 +750,8 @@ namespace ColonyCouncil
             }
         }
 
-        private static bool Near(Look l, IntVec3 c, float extra = 0f) => c.InHorDistOf(l.focus, l.reach + extra) && (l.area == null || c.InBounds(l.map) && l.area[c]);
+        private static bool Near(Look l, IntVec3 c, float extra = 0f) =>
+            c.InHorDistOf(l.focus, l.reach + extra) && (l.area == null || c.InBounds(l.map) && l.area[c]) && (!l.indoors || c.InBounds(l.map) && c.GetRoom(l.map) == l.homeRoom);
 
         /// <summary>A room no visitor sits about in: a cell, a sickroom, a bedroom or a barracks.</summary>
         private static bool RoomOk(Room room) =>
@@ -747,7 +800,12 @@ namespace ColonyCouncil
         {
             var room = c.GetRoom(l.map);
             bool same = room != null && room == l.room && !room.PsychologicallyOutdoors;
-            return IdleHoursMath.PlaceScore(c.DistanceTo(l.p.Position), Math.Max(8f, l.reach), same, OthersAt(l, c), l.facts.group == IdleGroup.Hospitality, Rand.Value);
+            float s = IdleHoursMath.PlaceScore(c.DistanceTo(l.p.Position), Math.Max(8f, l.reach), same, OthersAt(l, c), l.facts.group == IdleGroup.Hospitality, Rand.Value);
+            // Away from those they'd rather not be near (NPC mind 2).
+            foreach (var o in l.avoid)
+                if (o.Spawned && o.Position.InHorDistOf(c, 5f))
+                    s += NpcMindMath.AvoidScore;
+            return s;
         }
 
         /// <summary>The things in the order the spread picks them, the best first, a few of them.</summary>
@@ -780,16 +838,27 @@ namespace ColonyCouncil
                 if (PlaceOk(l, b))
                     l.art.Add(b);
             Shrines(l, pl);
-            // One of their own, idle near them.
+            // One of their own, idle near them; one they'd rather keep away from is kept away from (NPC mind 2).
             if (l.lord != null)
                 foreach (var o in l.lord.ownedPawns)
-                    if (o != p && o.Spawned && o.RaceProps.Humanlike && !o.DevelopmentalStage.Baby() && Idle(o) && o.Position.InHorDistOf(p.Position, 10f))
-                        l.companions.Add(o);
+                {
+                    if (o == p || !o.Spawned || !o.RaceProps.Humanlike || o.DevelopmentalStage.Baby() || !o.Position.InHorDistOf(p.Position, 12f)) continue;
+                    if (NpcMind.KeepsAway(p, o)) l.avoid.Add(o);
+                    else if (Idle(o) && o.Position.InHorDistOf(p.Position, 10f)) l.companions.Add(o);
+                }
             // One of the colony's people at their leisure, near.
             if (!f.child)
                 foreach (var c in map.mapPawns.FreeColonistsSpawned)
-                    if (c != null && SmallHabits.CanListen(c) && c.Position.InHorDistOf(p.Position, 14f) && Near(l, c.Position) && CompanyPlace(l, c.Position))
-                        l.colonists.Add(c);
+                {
+                    if (c == null || !c.Position.InHorDistOf(p.Position, 14f)) continue;
+                    if (NpcMind.KeepsAway(p, c)) l.avoid.Add(c);
+                    else if (SmallHabits.CanListen(c) && Near(l, c.Position) && CompanyPlace(l, c.Position)) l.colonists.Add(c);
+                }
+            // The colonist they came to see (an old friend, the colony's best crafter, a child to play with), further off too.
+            var with = l.wantWith;
+            if (with != null && !l.colonists.Contains(with) && with.Spawned && with.Map == map && SmallHabits.CanListen(with)
+                && with.Position.InHorDistOf(l.focus, Math.Max(l.reach, 30f) + 20f) && CompanyPlace(l, with.Position) && (!l.indoors || Near(l, with.Position)))
+                l.colonists.Insert(0, with);
             // Their own animals.
             if (l.lord != null)
                 foreach (var a in l.lord.ownedPawns)
@@ -866,6 +935,11 @@ namespace ColonyCouncil
             float best = float.MaxValue;
             foreach (var t in p.inventory.innerContainer)
             {
+                if (t?.def == ThingDefOf.Silver)
+                {
+                    l.silver = t;
+                    continue;
+                }
                 if (t is Book book)
                 {
                     if (l.ownBook == null && ReadableBook(book)) l.ownBook = book;
@@ -1050,7 +1124,8 @@ namespace ColonyCouncil
             // Who they are and the chance first; what is about only when it comes to that.
             string why = WhyNot(p, out _, out var group);
             if (why == null && standing && group != IdleGroup.Hospitality) return null;
-            if (why != null || !anyway && !Rand.Chance(IdleHoursMath.FillChance(group, GenLocalDate.HourOfDay(p.Map))))
+            // By their own day's rhythm (NpcRhythms): a night owl's evening runs into the small hours.
+            if (why != null || !anyway && !Rand.Chance(IdleHoursMath.FillChance(group, NpcRhythms.OwnHour(p))))
             {
                 Later(p, false, 0);
                 return null;
@@ -1061,30 +1136,92 @@ namespace ColonyCouncil
                 Later(p, false, 0);
                 return null;
             }
+            // An old face of the colony's at their leisure: over to them first, to greet them by name (NpcMind).
+            var greet = NpcMind.GreetDue(p);
+            if (greet != null && IdleHoursMath.NotFor(IdleDoing.Company, l.facts) == null && p.CanReach(greet, PathEndMode.Touch, Danger.Some)
+                && (!l.indoors || Near(l, greet.Position)))
+            {
+                var hello = JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleCompany, greet);
+                NpcMind.Greeting(p, hello);
+                Later(p, true, IdleHoursMath.Stint(IdleDoing.Company).max);
+                return hello;
+            }
             var w = IdleHoursMath.Weights(l.facts);
-            for (int tries = 0; tries < 5; tries++)
+            for (int tries = 0; tries < 8; tries++)
             {
                 var d = IdleHoursMath.Pick(w, Rand.Value);
                 if (d == IdleDoing.None) break;
-                Job job = null;
-                try
-                {
-                    job = Make(l, d);
-                }
-                catch (Exception e)
-                {
-                    CouncilLog.ErrorOnce("visitors' idle hours: " + d, e);
-                }
+                var job = TryMake(l, d);
                 if (job != null)
                 {
-                    var (lo, hi) = IdleHoursMath.Stint(d);
-                    Later(p, true, hi);
+                    Later(p, true, IdleHoursMath.Stint(d).max);
                     return job;
                 }
                 w[(int)d] = 0f;
             }
+            // Never nothing (NPC mind 2): the quiet things they have about them, before a stroll.
+            foreach (var d in NpcMindMath.Fallbacks)
+            {
+                if (!NpcMindMath.FallbackFits(d, l.facts)) continue;
+                var job = TryMake(l, d);
+                if (job == null) continue;
+                Later(p, true, IdleHoursMath.Stint(d).max);
+                return job;
+            }
             Later(p, false, 0);
             return null;
+        }
+
+        private static Job TryMake(Look l, IdleDoing d)
+        {
+            try
+            {
+                return Make(l, d);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("visitors' idle hours: " + d, e);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// What the colony has within a long walk of them (its shrine of their faith, art, games, instruments, books,
+        /// telescope, pets), for the wants they come with (NpcMind); null when it can't be looked at.
+        /// </summary>
+        public static Look WideLook(Pawn p)
+        {
+            if (p?.Map == null) return null;
+            try
+            {
+                return Build(p, p.GetLord(), IdleGroup.GameVisit, IdleRole.Plain, p.Position, 70f, null);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("a wide look about", e);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// One of a camp's people going after the thing they came for (NpcMind.CampWantJob): the visitors' own job for it,
+        /// within <paramref name="reach"/> of where they are, by the game's visitors' rules (the hour, the weather, their
+        /// people's ways); <paramref name="with"/> the colonist they came to see. Null when it can't be had now.
+        /// </summary>
+        public static Job WantJob(Pawn p, IdleDoing d, Pawn with, float reach)
+        {
+            if (p?.Map == null || d == IdleDoing.None) return null;
+            try
+            {
+                var l = Build(p, p.GetLord(), IdleGroup.GameVisit, IdleRole.Plain, p.Position, reach, with);
+                if (IdleHoursMath.NotFor(d, l.facts) != null || IdleHoursMath.Weight(d, l.facts) <= 0f) return null;
+                return Make(l, d);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("a camp's want: " + d, e);
+                return null;
+            }
         }
 
         private static void Later(Pawn p, bool found, int stint)
@@ -1101,15 +1238,21 @@ namespace ColonyCouncil
             switch (d)
             {
                 case IdleDoing.Chat:
-                    foreach (var o in l.companions.OrderBy(o => o.Position.DistanceToSquared(p.Position)))
+                    // Those they like first, as if nearer (NpcMindMath.CompanionScore).
+                    foreach (var o in l.companions.OrderBy(o => NpcMind.CompanyScore(p, o, false)))
                         if (p.CanReach(o, PathEndMode.Touch, Danger.Some))
                             return JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleChat, o);
                     return null;
                 case IdleDoing.Company:
-                    foreach (var c in l.colonists.OrderBy(c => c.Position.DistanceToSquared(p.Position)))
+                {
+                    // The colonist they came to see first, then those they like; the kind go to one who looks unhappy.
+                    bool kind = l.facts.kind;
+                    foreach (var c in l.colonists.OrderBy(c => c == l.wantWith ? -1f : NpcMind.CompanyScore(p, c, kind)))
                         if (p.CanReach(c, PathEndMode.Touch, Danger.Some))
+                            // A child of theirs with one of the colony's children plays with them (the job's words say so).
                             return JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleCompany, c);
                     return null;
+                }
                 case IdleDoing.Fire:
                 case IdleDoing.Warm:
                 {
@@ -1142,9 +1285,16 @@ namespace ColonyCouncil
                 case IdleDoing.Mend:
                 case IdleDoing.Sharpen:
                 case IdleDoing.Sing:
+                case IdleDoing.Count:
                 {
                     var what = d == IdleDoing.Snack ? l.food : d == IdleDoing.OwnDrug ? l.drug : null;
                     if ((d == IdleDoing.Snack || d == IdleDoing.OwnDrug) && what == null) return null;
+                    if (d == IdleDoing.Count)
+                    {
+                        if (l.silver == null || IdleDefOf.Rimfolk_IdleCount == null) return null;
+                        var spot = RestCell(l, out var faceTo);
+                        return spot.IsValid ? JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleCount, spot, faceTo) : null;
+                    }
                     if (d == IdleDoing.Mend && l.worn == null || d == IdleDoing.Sharpen && l.weapon == null) return null;
                     var cell = RestCell(l, out var face);
                     if (!cell.IsValid) return null;
@@ -1274,7 +1424,7 @@ namespace ColonyCouncil
                             return JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleFish, s.stand, s.water);
                     return null;
                 case IdleDoing.Cards:
-                    foreach (var o in l.companions.Where(o => !o.DevelopmentalStage.Juvenile()).OrderBy(o => o.Position.DistanceToSquared(p.Position)))
+                    foreach (var o in l.companions.Where(o => !o.DevelopmentalStage.Juvenile()).OrderBy(o => NpcMind.CompanyScore(p, o, false)))
                         if (p.CanReach(o, PathEndMode.Touch, Danger.Some))
                         {
                             var job = JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleCards, o);
@@ -1746,7 +1896,10 @@ namespace ColonyCouncil
         }
 
         /// <summary>A stint is over: the next look comes at once (a while later when it ended almost as it began).</summary>
-        public static void Ended(Pawn p)
+        public static void Ended(Pawn p) => Ended(p, IdleDoing.None, null);
+
+        /// <summary>A stint of <paramref name="d"/> is over: as <see cref="Ended(Pawn)"/>, and their mind told how long they had at it (NpcMind.StintDone).</summary>
+        public static void Ended(Pawn p, IdleDoing d, Job job)
         {
             if (p == null) return;
             busy.Remove(p);
@@ -1761,6 +1914,7 @@ namespace ColonyCouncil
             var (lo, hi) = IdleHoursMath.NextLookAfter(ran);
             if (nextLook.Count > 400) nextLook.Clear();
             nextLook[p.thingIDNumber] = now + Rand.RangeInclusive(lo, hi);
+            if (d != IdleDoing.None && job != null) NpcMind.StintDone(p, d, job, ran);
         }
 
         /// <summary>
@@ -1883,6 +2037,8 @@ namespace ColonyCouncil
             if (rows.Count == 0) return lines;
             lines.Add($"{up} up and about: {atStint} at something of their own, {standing} standing or wandering; this session {IdleHoursMath.FilledShare(sumStint, sumIdle):P0} of their idle time filled.");
             lines.AddRange(rows);
+            // Their minds: mood, wants and who they know (NpcMind).
+            lines.AddRange(NpcMind.Report(map));
             return lines;
         }
     }

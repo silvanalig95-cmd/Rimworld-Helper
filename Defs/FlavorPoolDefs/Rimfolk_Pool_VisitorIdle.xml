@@ -8,8 +8,8 @@
     art, pray, animal, play (a child), drink, smoke, pipe, carve, read (one of the colony's books), readown (their own),
     walk, garden, grave, view (where a walk ends), pet, fetch (a stick thrown for a dog), letter, journal, train (at a
     target), spar (with their shadow), archery, fish, catch (said when a fish comes out), mend, sharpen (a blade), bow, gun,
-    cards, dice, stones (a tribal people's game), sing, and giveway (said to one of the colony's people they give a game or
-    a seat up to).
+    cards, dice, stones (a tribal people's game), sing, count (a greedy one counting their own silver), and giveway (said to
+    one of the colony's people they give a game or a seat up to).
     Tagged by their people's age (theirLowtech, theirHightech) and calling (their:herders), as Rimfolk_VisitorLines, and
     another mod's people Rimfolk knows by their own tag (folk:darkelves, the Stormriders' dark elves: Rimfolk_ForeignPeoples).
   -->
@@ -38,6 +38,9 @@
         <li>[shelter] I'm getting out of this rain.</li>
         <li>[shelter] I'll wait under here until it stops.</li>
         <li>[shelter] There's no point standing out there getting soaked.</li>
+        <li>[count] I'll count my silver before we move on.</li>
+        <li>[count] I want to know exactly how much I've got left.</li>
+        <li>[count] Let me check nobody short-changed me today.</li>
         <li>[snack] Time for a bite to eat.</li>
         <li>[snack] I brought some food with me, so I'll have some now.</li>
         <li>[snack] Just a little something to keep me going.</li>

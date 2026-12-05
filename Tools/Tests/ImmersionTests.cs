@@ -58,6 +58,9 @@ public static class ImmersionTests
         "Rimfolk_VisitorLines2",
         // What visitors say as they start something of their own in an idle hour (Visitors/IdleHours.cs).
         "Rimfolk_Pool_VisitorIdle",
+        // What the people staying on the map say as persons: a greeting by name, the thing they came for, a grumble, a gift,
+        // a quarrel, a haggle (Camps/NpcMind.cs).
+        "Rimfolk_Pool_NpcMind",
         // What callers say at their work, beside their event's own lines (Visitors/Callers.cs).
         "Rimfolk_Pool_CallerSays",
         // A caster of the peoples naming their craft, the colony's remark, a raider's craft named, a spell in peace's word and
