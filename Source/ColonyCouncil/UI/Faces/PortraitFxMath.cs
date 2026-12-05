@@ -4,9 +4,12 @@ using System.Collections.Generic;
 namespace ColonyCouncil
 {
     /// <summary>
-    /// The effects over the large portrait's backdrop outdoors, each its own (the player's pick of 5 December 2026: rain with
-    /// variation, lightning, snow by strength and wind, the mods' weathers, the air by season and hour, the sky's light). The
-    /// haze of fog and dust stays as it was (<c>FaceEngineAlive.cs</c>); these are drawn by <c>PortraitFx</c>.
+    /// The effects on the large portrait, each its own (the player's pick of 5 December 2026): outdoors rain with variation,
+    /// lightning, snow by strength and wind, the mods' weathers, the air by season and hour, the sky's light; at a fire its
+    /// light, embers, sparks and smoke; in a room by day the light falling in and dust in it; and on the person, masked to
+    /// their shape, wet from the rain, snow on head and shoulders, the low sun's and the moon's light, and what they go
+    /// through (cold, ill, too hot, bleeding, asleep). The haze of fog and dust stays as it was (<c>FaceEngineAlive.cs</c>);
+    /// these are drawn by <c>FaceEngineFx.cs</c>.
     /// </summary>
     public enum PortraitFx
     {
@@ -33,7 +36,22 @@ namespace ColonyCouncil
         Eclipse,
         Toxic,
         HeatWave,
-        Lightning
+        Lightning,
+        Firelight,
+        Embers,
+        Sparks,
+        Smoke,
+        WindowLight,
+        Motes,
+        Wet,
+        SnowCap,
+        SunRim,
+        MoonRim,
+        Frozen,
+        Sick,
+        Hot,
+        Bleeding,
+        Asleep
     }
 
     /// <summary>
@@ -42,7 +60,12 @@ namespace ColonyCouncil
     /// to the next; the wind; the hour and the sun's light; the season (0 spring, 1 summer, 2 autumn, 3 winter, -1 none); the
     /// outdoor temperature; the land's latitude either side of the equator; trees and flowering plants near the person; a lit
     /// light near them; a dry land; the game conditions on the map and the world, by name; the days passed, for the day's own
-    /// sky; and the weather's overlays by name, for its colours.
+    /// sky; and the weather's overlays by name, for its colours. Wherever they are: in a room (<see cref="room"/>); a lit fire
+    /// near them in the same room or the open (<see cref="fire"/> by its size and nearness, <see cref="fireBig"/> a campfire's
+    /// or a hearth's rather than a torch's); how wet they are (<see cref="wet"/>, from the game's "Soaking wet" as it wears
+    /// off); the snow settled on them (<see cref="snowOn"/>); and what they go through as their portrait's effects read it
+    /// (<see cref="cold"/>, <see cref="sick"/>, <see cref="heat"/>, <see cref="bleed"/>, <see cref="asleep"/>; nothing where
+    /// the setting for those is off).
     /// </summary>
     public struct PortraitFxScene
     {
@@ -51,6 +74,9 @@ namespace ColonyCouncil
         public float rain, snow, wind, hour, sun, temp, latitude;
         public int season, trees, flowers, day;
         public ICollection<string> conditions;
+        public bool room;
+        public float fire, fireBig, wet, snowOn;
+        public float cold, sick, heat, bleed, asleep;
     }
 
     /// <summary>
@@ -68,12 +94,14 @@ namespace ColonyCouncil
         // ---------------- How strong each effect should be ----------------
 
         /// <summary>
-        /// How strong each effect should be now (0 to 1, by <see cref="PortraitFx"/>), from the scene. Nothing under a roof or
-        /// where the backdrop shows no open sky. Lightning is not a level: it follows the map's own flashes.
+        /// How strong each effect should be now (0 to 1, by <see cref="PortraitFx"/>), from the scene. The weather, the air and
+        /// the sky only where the backdrop shows the open sky; a fire's wherever one burns near; the light falling into a room
+        /// by day; and what is on the person wherever they are. Lightning is not a level: it follows the map's own flashes.
         /// </summary>
         public static float[] Targets(PortraitFxScene s)
         {
             var t = new float[Count];
+            Near(s, t);
             if (!s.open) return t;
             string w = (s.weather ?? "").ToLowerInvariant();
             bool Cond(params string[] names)
@@ -158,7 +186,69 @@ namespace ColonyCouncil
             if (s.temp > 38f && s.sun > 0.4f) heat = Math.Max(heat, Clamp((s.temp - 38f) / 8f, 0f, 1f));
             if (rain > 0.2f) heat *= 0.3f;
             t[(int)PortraitFx.HeatWave] = heat;
+
+            // The light on the person outdoors: the low sun from its side, the moon's from above.
+            t[(int)PortraitFx.SunRim] = t[(int)PortraitFx.LowSun];
+            t[(int)PortraitFx.MoonRim] = t[(int)PortraitFx.Moonlight];
+            // Raining on them now: wet at once, by the rain's strength.
+            if (rain > 0.15f || t[(int)PortraitFx.Hurricane] > 0f || t[(int)PortraitFx.HealingRain] > 0f || t[(int)PortraitFx.PsychicRain] > 0f)
+                t[(int)PortraitFx.Wet] = Math.Max(t[(int)PortraitFx.Wet], Clamp(0.4f + rain, 0f, 1f));
             return t;
+        }
+
+        /// <summary>
+        /// The effects that do not need the open sky: a fire's light near them with its embers, and a big fire's sparks and
+        /// smoke; the light falling into a room by day and dust in it (in a fire's light too); and what is on the person.
+        /// </summary>
+        private static void Near(PortraitFxScene s, float[] t)
+        {
+            float fire = Clamp(s.fire, 0f, 1f), big = Clamp(s.fireBig, 0f, 1f);
+            if (fire > 0.05f)
+            {
+                t[(int)PortraitFx.Firelight] = fire;
+                t[(int)PortraitFx.Embers] = fire * (0.5f + 0.5f * big);
+                // Sparks and a thread of smoke from a campfire or a hearth, not a torch; rain puts the sparks down.
+                t[(int)PortraitFx.Sparks] = fire * big * (s.open && s.rain > 0.5f ? 0.4f : 1f);
+                t[(int)PortraitFx.Smoke] = fire * big * 0.85f;
+            }
+            if (s.room && s.sun > 0.35f)
+            {
+                t[(int)PortraitFx.WindowLight] = Clamp((s.sun - 0.35f) / 0.3f, 0f, 1f) * (s.rain > 0.3f || s.snow > 0.3f ? 0.45f : 0.8f);
+                t[(int)PortraitFx.Motes] = 0.4f + 0.3f * t[(int)PortraitFx.WindowLight];
+            }
+            else if (fire > 0.3f && !s.open) t[(int)PortraitFx.Motes] = 0.3f;
+            t[(int)PortraitFx.Wet] = Clamp(s.wet, 0f, 1f);
+            t[(int)PortraitFx.SnowCap] = Clamp(s.snowOn, 0f, 1f);
+            t[(int)PortraitFx.Frozen] = Clamp(s.cold, 0f, 1f);
+            t[(int)PortraitFx.Sick] = Clamp(s.sick, 0f, 1f);
+            t[(int)PortraitFx.Hot] = Clamp(s.heat, 0f, 1f);
+            t[(int)PortraitFx.Bleeding] = Clamp(s.bleed, 0f, 1f);
+            t[(int)PortraitFx.Asleep] = Clamp(s.asleep, 0f, 1f);
+        }
+
+        /// <summary>The effects drawn on the person, masked to their shape (where the picture is a painted one).</summary>
+        public static bool OnPerson(PortraitFx fx) => fx >= PortraitFx.Wet;
+
+        /// <summary>
+        /// The snow settled on the person after <paramref name="ticks"/> more of the game's time, from <paramref name="now"/>:
+        /// out in falling snow it builds up (fully in about half an hour of the game's in a heavy fall); in the cold it stays;
+        /// in the warm it melts (quicker the warmer). <paramref name="snow"/> is the snow falling on them (0 under a roof).
+        /// </summary>
+        public static float SnowOn(float now, float snow, float temp, int ticks)
+        {
+            now = Clamp(now, 0f, 1f);
+            if (ticks <= 0) return now;
+            if (snow > 0.02f && temp < 2f) return Clamp(now + ticks / 1500f * Clamp(snow, 0.15f, 1.5f), 0f, 1f);
+            if (temp < 0f) return now;
+            return Clamp(now - ticks / 1500f * (1f + Clamp(temp, 0f, 30f) / 8f), 0f, 1f);
+        }
+
+        /// <summary>How wet the game's "Soaking wet" leaves them as it wears off: wet through when new, drying to damp, then dry.</summary>
+        public static float WetFrom(bool soaking, int age, int duration)
+        {
+            if (!soaking) return 0f;
+            if (duration <= 0) return 1f;
+            return Clamp(1f - 0.8f * age / (float)duration, 0.2f, 1f);
         }
 
         /// <summary>The low sun at dawn and dusk: strongest at a sun's light of about 0.4, nothing in the dark or full day.</summary>
@@ -215,6 +305,34 @@ namespace ColonyCouncil
                     comeIn = 6f;
                     goOut = 8f;
                     return;
+                case PortraitFx.Firelight:
+                case PortraitFx.Embers:
+                case PortraitFx.Sparks:
+                    comeIn = 2f;
+                    goOut = 3f;
+                    return;
+                case PortraitFx.WindowLight:
+                case PortraitFx.SunRim:
+                case PortraitFx.MoonRim:
+                    comeIn = 8f;
+                    goOut = 10f;
+                    return;
+                case PortraitFx.Wet:
+                    comeIn = 3f;
+                    goOut = 12f;
+                    return;
+                case PortraitFx.SnowCap:
+                    comeIn = 5f;
+                    goOut = 10f;
+                    return;
+                case PortraitFx.Frozen:
+                case PortraitFx.Sick:
+                case PortraitFx.Hot:
+                case PortraitFx.Bleeding:
+                case PortraitFx.Asleep:
+                    comeIn = 1.5f;
+                    goOut = 2.5f;
+                    return;
                 default:
                     comeIn = 4f;
                     goOut = 6f;
@@ -263,6 +381,8 @@ namespace ColonyCouncil
                 case PortraitFx.LowSun:
                 case PortraitFx.Aurora:
                 case PortraitFx.Lightning:
+                case PortraitFx.Embers:
+                case PortraitFx.WindowLight:
                     return 6;
                 default:
                     return 5;
@@ -277,7 +397,7 @@ namespace ColonyCouncil
 
         /// <summary>Whether an effect's spell is a spell of weather (a new weather, a new spell) rather than a day.</summary>
         public static bool ByWeather(PortraitFx fx) =>
-            fx <= PortraitFx.Darkness || fx == PortraitFx.Dust || fx == PortraitFx.Toxic || fx == PortraitFx.Lightning;
+            fx <= PortraitFx.Darkness || fx == PortraitFx.Dust || fx == PortraitFx.Toxic || fx == PortraitFx.Lightning || fx == PortraitFx.Wet || fx == PortraitFx.SnowCap;
 
         // ---------------- Numbers the effects draw with ----------------
 
@@ -415,6 +535,105 @@ namespace ColonyCouncil
                     return (float)Math.Sqrt(mapFlash);
                 default:
                     return mapFlash;
+            }
+        }
+
+        /// <summary>
+        /// A fire's light at <paramref name="clock"/> in a version (about 0.3 to 1): steady with a slow breath, lively, guttering
+        /// with sudden dips, two fires out of step, banked low and slow.
+        /// </summary>
+        public static float FireFlicker(int version, float clock, int seed)
+        {
+            double t = clock + (seed & 1023) * 0.37;
+            double f;
+            switch (((version % 5) + 5) % 5)
+            {
+                case 1:
+                    f = 0.72 + 0.16 * Math.Sin(t * 9.1) + 0.1 * Math.Sin(t * 14.7 + 1.1) + 0.06 * Math.Sin(t * 23.3);
+                    break;
+                case 2:
+                {
+                    double dip = Math.Max(0, Math.Sin(t * 0.9) * Math.Sin(t * 2.7 + 0.4));
+                    f = 0.85 + 0.08 * Math.Sin(t * 6.3) - 0.45 * dip * dip;
+                    break;
+                }
+                case 3:
+                    f = 0.68 + 0.13 * Math.Sin(t * 5.2) + 0.13 * Math.Sin(t * 7.9 + 2.1) + 0.06 * Math.Sin(t * 17.0);
+                    break;
+                case 4:
+                    f = 0.55 + 0.08 * Math.Sin(t * 1.3) + 0.04 * Math.Sin(t * 3.1);
+                    break;
+                default:
+                    f = 0.8 + 0.08 * Math.Sin(t * 2.2) + 0.07 * Math.Sin(t * 5.7 + 0.8) + 0.04 * Math.Sin(t * 11.3);
+                    break;
+            }
+            return Clamp((float)f, 0.3f, 1f);
+        }
+
+        /// <summary>A fire's colour in a version: warm orange, deep red-orange, yellow, amber, pale gold.</summary>
+        public static void FireColour(int version, out byte r, out byte g, out byte b)
+        {
+            byte[,] c = { { 255, 158, 77 }, { 255, 118, 58 }, { 255, 196, 102 }, { 255, 140, 64 }, { 255, 208, 146 } };
+            int v = ((version % 5) + 5) % 5;
+            r = c[v, 0];
+            g = c[v, 1];
+            b = c[v, 2];
+        }
+
+        /// <summary>
+        /// The light falling into a room by day in a version: from which side (-1 left, 1 right), how many shafts, how wide (a
+        /// share of the picture's width), at what slant in degrees, and how strong. One wide shaft from the left, one from the
+        /// right, two narrow ones, three panes, a small high one, and a soft wash with no edge.
+        /// </summary>
+        public static void Shafts(int version, out int side, out int count, out float width, out float slant, out float strength)
+        {
+            switch (((version % 6) + 6) % 6)
+            {
+                case 1:
+                    side = 1; count = 1; width = 0.3f; slant = 28f; strength = 0.15f;
+                    return;
+                case 2:
+                    side = -1; count = 2; width = 0.13f; slant = 34f; strength = 0.14f;
+                    return;
+                case 3:
+                    side = 1; count = 3; width = 0.09f; slant = 24f; strength = 0.13f;
+                    return;
+                case 4:
+                    side = -1; count = 1; width = 0.16f; slant = 42f; strength = 0.17f;
+                    return;
+                case 5:
+                    side = 1; count = 0; width = 0.8f; slant = 0f; strength = 0.1f;
+                    return;
+                default:
+                    side = -1; count = 1; width = 0.32f; slant = 30f; strength = 0.15f;
+                    return;
+            }
+        }
+
+        /// <summary>
+        /// A drop running off the person's lowest edges (water, melting snow, blood) in a version: how long it gathers before it
+        /// falls (seconds), how big it is (a share of the picture's width), and how many fall a second from the whole picture
+        /// at full strength.
+        /// </summary>
+        public static void Drip(int version, out float gather, out float size, out float perSecond)
+        {
+            switch (((version % 5) + 5) % 5)
+            {
+                case 1:
+                    gather = 0.5f; size = 0.006f; perSecond = 3.5f;
+                    return;
+                case 2:
+                    gather = 1.6f; size = 0.011f; perSecond = 1.2f;
+                    return;
+                case 3:
+                    gather = 0.8f; size = 0.008f; perSecond = 2.2f;
+                    return;
+                case 4:
+                    gather = 0.35f; size = 0.005f; perSecond = 5f;
+                    return;
+                default:
+                    gather = 1f; size = 0.009f; perSecond = 1.8f;
+                    return;
             }
         }
 

@@ -97,6 +97,15 @@ namespace ColonyCouncil
                     s.open = false;
                 }
             }
+            // A fire near, a room by day, and what is on the person (FaceEngineFxNear.cs).
+            try
+            {
+                FxNearScene(p, map, where, v, ref s);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("the large portrait's effects: reading a fire, the room and the person", e);
+            }
             var t = PortraitFxMath.Targets(s);
             Array.Copy(t, v.target, t.Length);
             v.day = s.day;
@@ -373,6 +382,8 @@ namespace ColonyCouncil
             FxRun(v, PortraitFx.Dust, Far, 50, PortraitFxMath.Active(v.level[(int)PortraitFx.Dust], dustV == 4 ? 16 : 44), dt, warm);
             FxRun(v, PortraitFx.Dust, Near, 16, PortraitFxMath.Active(v.level[(int)PortraitFx.Dust], dustV == 4 ? 4 : 14), dt, warm);
             FxRun(v, PortraitFx.Toxic, Far, 28, PortraitFxMath.Active(v.level[(int)PortraitFx.Toxic], v.version[(int)PortraitFx.Toxic] == 4 ? 0 : 24), dt, warm);
+            // A fire's embers, sparks and smoke, dust in a room's light, and what falls from the person (FaceEngineFxNear.cs).
+            FxRunNear(v, dt, warm);
         }
 
         /// <summary>
@@ -702,6 +713,9 @@ namespace ColonyCouncil
                     FxEnterFalling(v, ref b, warm, Mathf.Min(0.08f, v.wind * 0.04f));
                     return;
                 }
+                default:
+                    FxSpawnNear(v, fx, depth, ref b, warm);
+                    return;
             }
         }
 
@@ -859,7 +873,7 @@ namespace ColonyCouncil
                     b.y += (b.vy + Mathf.Sin(t * 2f + b.phase) * 0.04f) * dt;
                     return b.x > -0.3f && b.x < 1.3f && b.y > -0.1f && b.y < 1.1f;
             }
-            return false;
+            return FxMoveNear(v, fx, depth, ref b, dt);
         }
 
         /// <summary>A falling piece is still in the picture: below its foot it is done; past a side it comes round from the other side, so a hard wind never empties the picture.</summary>
@@ -906,12 +920,13 @@ namespace ColonyCouncil
         /// <summary>Behind the person, over the backdrop: the sky's light, the far weather and the air (inside the portrait's group).</summary>
         private static void FxBehind(Rect local, int pawn, float depth)
         {
-            if (!BackdropAliveOn) return;
             var v = FxStep(pawn);
-            if (v == null || !v.open || !PortraitFxSprites.Ready()) return;
+            if (v == null || !PortraitFxSprites.Ready()) return;
             try
             {
                 var lv = v.level;
+                // A fire's light and the light falling into a room, behind the person (FaceEngineFxNear.cs).
+                FxBehindNear(local, v);
                 FxEach(v, PortraitFx.LowSun, (ver, a) => FxLowSun(local, v, ver, a, false));
                 FxEach(v, PortraitFx.Moonlight, (ver, a) => FxMoon(local, ver, a, false));
                 FxEach(v, PortraitFx.Eclipse, (ver, a) => FxEclipse(local, ver, a, false));
@@ -960,8 +975,9 @@ namespace ColonyCouncil
         /// <summary>In front of the person (inside the portrait's group, not leaning with them): the near weather, the air close by, and the light over the whole picture.</summary>
         private static void FxFront(Rect local, int pawn, float depth)
         {
-            if (!BackdropAliveOn || Event.current.type != EventType.Repaint) return;
-            if (!fxViews.TryGetValue(pawn, out var v) || !v.read || !v.open || v.steppedFrame != Time.frameCount || !PortraitFxSprites.Ready()) return;
+            if (Event.current.type != EventType.Repaint) return;
+            var v = FxStep(pawn);
+            if (v == null || !PortraitFxSprites.Ready()) return;
             try
             {
                 var lv = v.level;
@@ -978,6 +994,8 @@ namespace ColonyCouncil
                 FxEach(v, PortraitFx.Toxic, (ver, a) => FxTint(local, ver, a, true));
                 if (lv[(int)PortraitFx.HeatWave] > 0.01f) FxGradient(local, PortraitFxSprites.BottomFade, FxPaint(255, 217, 153), 0.1f * lv[(int)PortraitFx.HeatWave]);
                 if (v.flash > 0.01f) FxFlash(local, v, true);
+                // A fire's warm light and asleep's dim over the whole picture (FaceEngineFxNear.cs).
+                FxFrontNear(local, v);
             }
             catch (Exception e)
             {
@@ -1007,6 +1025,12 @@ namespace ColonyCouncil
                 if (kv.Key % 4 != depth) continue;
                 var fx = (PortraitFx)(kv.Key / 4);
                 var pool = kv.Value;
+                if (fx >= PortraitFx.Firelight)
+                {
+                    // What falls from the person is drawn with them; a fire's and a room's pieces their own way (FaceEngineFxNear.cs).
+                    if (!PortraitFxMath.OnPerson(fx)) FxDrawNear(local, v, fx, depth, pool, dx, dy);
+                    continue;
+                }
                 switch (fx)
                 {
                     case PortraitFx.Rain:

@@ -1500,6 +1500,13 @@ most sense." So, in this order, three builds at a time:
   transitions between all the different options." So each effect comes and goes in its own way (rain thickening from a
   few drops, leaves drifting in and out of the frame, frost creeping in from the edge, snow settling and melting), and
   one state crosses into the next (rain into hail, night into morning, the light stepping down).
+  The player, 5 December 2026, on the versions (building, with round B): "Regarding the variation of effects, what I see
+  now different sprites, but what is more important is, that there's different kind of animations and angles and
+  intervals and patterns, right? And not just the same, so to say, rain pattern over and over again. As an example, in
+  regards to the ones where I said I want them only implemented with enough variation. But I guess also for others,
+  assuming it doesn't use a ton of size." So every effect's versions differ in how they move (the motion, the angle, the
+  rhythm and intervals, the pattern over the picture), not only in sprites or colours; all of it is code, no files. Round
+  B is built that way, and round A's versions get a motion pass (each version its own motion, tested as differing).
   **Built, round A (0.420.0, 5 December 2026): the weather, the air and the sky** (1, 3, 4, 5 with hail and the
   hurricane, 6 with spring petals and moths, 7 with the aurora). `UI/Faces/PortraitFxMath.cs` (pure, tested in
   `Tools/Tests/PortraitFxTests.cs`): what each effect should be from the scene (the weather's name and the game's own eased
