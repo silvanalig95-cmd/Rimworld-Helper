@@ -56,6 +56,36 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **Catalogue (5 December 2026, second pass): every kind checked against the player's own copy of their mods' files.**
+  Asked from the Studio's chat (its points per kind); the player's copy, not the mods' public repositories, decides.
+  - `skins` and `hairColours`: the hex values are now the colours the genes set in the player's game, the slugs kept.
+    `Skin_BlueGray` is Rimsenal's #536878 for both the venators and the Uredd: the player's game loads Rimsenal after
+    the venators' mod, so its definition wins.
+  - Paws of Interest, the five apes, Korg and Rimsenal's two kinds are read from the player's copy too. Paws of
+    Interest: each kind's skin genes (its fur or skin colours) in `skins` and `genes`; only the Vaporeon, Goodra and
+    Marshmallow are bald and beardless and the Netskie beardless, so the others have `hair`, `hairColours` and `beards`
+    as a person's (`hairNoun` hair): they grow ordinary hair over the animal head, as the game draws them. The Åskbarn
+    and Uredd had each other's parts: the Åskbarn has pointy ear appendages, a bladed tail and white or pale mint-teal
+    hair; the Uredd blade ear appendages, a spiked tail and sky-blue or white hair.
+  - `guessed` no for all 82 kinds (22 before). `farFromHuman` no for the abyssal merren (built as the coastal ones)
+    and the spirit (an ordinary person drawn see-through); both keep their `body`. 50 kinds have `farFromHuman` yes,
+    66 a `body`.
+  - `builds` from the body genes: heavy for the stoneborn, bogleg and orangutan; average for the chimpanzee, bonobo,
+    elves and fairies; average or slim for the venator, Åskbarn, lowmate and Marshmallow; average, slim or broad for
+    the forsaken; an ordinary mix for the lapis and wolfman (no body gene).
+  - `alwaysLooks`: batWings for the efreet and malachai, insectWings for the hiveling, glidewings for the uhlan. In
+    `looks.csv` glidewings is now "a small pair of bat-like wings growing from the shoulder blades".
+  - `ageingGenes` and `ageless`: the monarch fairy (FG_Fairy) is ageless through FG_Venenum (the mod does it in its
+    own code, so Rimfolk's age reader does not count it); AG_ExtraordinaryLifespan for the forsaken; GS_Fleeting with
+    GS_RapidAge for the korg.
+  - Hair and beards: the nereid bald and beardless; the taukai and fungoid with a person's beards; the lycan's men
+    always bearded (Furskin); the efreet's hair as a person's; the fungoid's and mycomorph's crest in the seven fungal
+    colours; the lapis's rocky ridges in the hair colour. The phytokins' bark takes the skin's own colour (no skin
+    gene). The highmate keeps to the base game's genes (sheer white, blue or purple skin, long snow-white hair); its
+    Vanilla Races Expanded cat ears and tail are an option of that mod's patch, which is not in the player's copy,
+    noted in the row.
+  No tool and no column changed. The Studio: sync `kinds.csv` and `looks.csv` and replan the kinds whose look changed;
+  `body` is the column for everything below the head, `look` for the face and head.
 - **Catalogue (5 December 2026): every kind's look from its genes, and a new last column `body` in `kinds.csv`.**
   Asked from the Studio's chat: no human body under an animal head, and every kind checked against its real genes.
   - `body` (after `notes`): the whole body below the head in plain, lowercase, comma-separated phrases, without the
