@@ -233,6 +233,26 @@ public static class PortraitLibraryTests
           && Fe("Headbone_MiniHorns").SequenceEqual(new[] { "horns" }) && Fe("Headbone_CenterHorn").SequenceEqual(new[] { "horns" }) && Fe("Headbone_Human").Count == 0
           && Fe("Furskin").SequenceEqual(new[] { "fur" }) && Fe("Nose_Pig").SequenceEqual(new[] { "snout" }) && Fe("Tail_Furry").Contains("tail") && Fe("Skin_Melanin5").Count == 0,
             "features from the genes' words: ears, horns, fur, a snout, a tail; the plain human head and skin colours none");
+        // The reader's words for a gene: its name, its label and each texture path it draws (the player's mods' own).
+        List<string> G(params string[] words) => PortraitLibraryMath.FeaturesOf(PortraitLibraryMath.Tokens(words));
+        C(G("VRE_BatEars", "bat ears", "Pawn/BatEars/BatEars").SequenceEqual(new[] { "longEars" })
+          && G("VRE_UpperBatEars", "chiropteric ears", "Pawn/UpperBatEars/VRE_UpperBatEar").SequenceEqual(new[] { "longEars" })
+          && G("VRE_CanineEars", "canine ears", "Things/Pawn/Humanlike/HeadAttachments/CanineEars/CanineEars").SequenceEqual(new[] { "longEars" })
+          && G("VRE_FelineEars", "feline ears", "Things/Pawn/Humanlike/BodyParts/FelineEars/FelineEars").SequenceEqual(new[] { "longEars" })
+          && G("AG_DemonEars", "demon ears", "Things/Pawn/Humanlike/HeadAttachments/AG_DemonEars/AG_DemonEars").SequenceEqual(new[] { "pointedEars" }),
+            "bat, canine and feline ears are long ears, demon ears pointed");
+        C(G("VRE_BatNose", "bat nose", "Pawn/BatNose/BatNose").SequenceEqual(new[] { "snout" })
+          && G("VRE_CanineNose", "canine nose", "Things/Pawn/Humanlike/HeadAttachments/CanineNose/CanineNose").SequenceEqual(new[] { "snout" })
+          && G("AG_FoxFace", "fox head").SequenceEqual(new[] { "snout" }) && G("AG_DrakonoriHead", "drakonori head").SequenceEqual(new[] { "snout" }),
+            "a bat's or canine nose, the animusen's fox face and the drakonori head: a snout");
+        C(G("AG_DrakonoriBody", "drakonori body").SequenceEqual(new[] { "scales" }) && G("AG_NereidHead", "nereid head").SequenceEqual(new[] { "scales" })
+          && G("AG_NereidBody", "nereid body").SequenceEqual(new[] { "scales" })
+          && G("AG_ForsakenHornsReptilian", "forsaken reptilian horns").SequenceEqual(new[] { "horns" }),
+            "the drakonori body and the nereid head and body are scaled; reptilian horns are only horns");
+        C(G("AG_Drakonori_Horns", "drakonori horns", "Things/Pawn/Humanlike/HeadAttachments/AG_DrakonoriHorns/AG_DrakonoriHorns").SequenceEqual(new[] { "horns" })
+          && G("AG_NereidTail", "nereid tail", "Things/Pawn/Humanlike/BodyAttachments/AG_Nereid_tail/Nereid_tail").SequenceEqual(new[] { "tail" })
+          && G("AG_NereidFins", "nereid fins").Count == 0,
+            "the kind's name next to a head or body only in the gene's own words, not across a texture path: horns and a tail stay just that");
 
         // ---------------- The matcher ----------------
         var man = Look(PortraitSex.Male, PortraitAge.Adult, "#e0b898", "#4a3020", PortraitHairStyle.Short, PortraitBeard.Full, PortraitBuild.Broad, PortraitEra.Medieval, PortraitDress.Work);

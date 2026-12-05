@@ -1102,27 +1102,44 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// The features a gene shows on the head and body, from its words (name, label, the textures it draws): pointed or
-        /// elf ears; long, floppy or animal ears; horns or antlers; tusks; fur; scales; gills; glowing eyes; markings or
-        /// tattoos; a tail; a snout. A gene for the plain human head (<c>Headbone_Human</c>) shows none.
+        /// The features a gene shows on the head and body, from its words (name, label, the textures it draws): pointed,
+        /// elf or demon ears; long, floppy or animal ears (cat, canine, feline, bat); horns or antlers; tusks; fur; scales
+        /// (also Alpha Genes' drakonori body and nereid head and body); gills; glowing eyes; markings or tattoos; a tail; a
+        /// snout (also a pig's, canine or bat nose, Alpha Genes' fox face and drakonori head). Reptilian horns are horns
+        /// only. A gene for the plain human head (<c>Headbone_Human</c>) shows none.
         /// </summary>
         public static List<string> FeaturesOf(List<string> tokens)
         {
             var f = new List<string>();
             if (tokens == null) return f;
             bool ear = Starts(tokens, "ear");
-            if (ear && Starts(tokens, "point", "elf", "elven", "fae", "pixie")) f.Add("pointedEars");
-            else if (ear && Starts(tokens, "long", "flop", "droop", "bunny", "rabbit", "cat", "fox", "wolf", "dog", "pig", "animal", "lop", "furry")) f.Add("longEars");
+            if (ear && Starts(tokens, "point", "elf", "elven", "fae", "pixie", "demon")) f.Add("pointedEars");
+            else if (ear && (Starts(tokens, "long", "flop", "droop", "bunny", "rabbit", "cat", "fox", "wolf", "dog", "pig", "animal", "lop", "furry", "canine", "feline")
+                             || Is(tokens, "bat"))) f.Add("longEars");
             if (Starts(tokens, "horn", "antler")) f.Add("horns");
             if (Starts(tokens, "tusk")) f.Add("tusks");
             if (Starts(tokens, "fur") && !ear) f.Add("fur");
-            if (Starts(tokens, "scale", "reptil")) f.Add("scales");
+            if (Starts(tokens, "scale") || Starts(tokens, "reptil") && !Starts(tokens, "horn")
+                || Pair(tokens, "drakonori", "body") || Pair(tokens, "nereid", "head") || Pair(tokens, "nereid", "body")) f.Add("scales");
             if (Starts(tokens, "gill")) f.Add("gills");
             if (Starts(tokens, "glow") && Starts(tokens, "eye")) f.Add("glowingEyes");
             if (Starts(tokens, "marking", "tattoo", "stripe")) f.Add("markings");
             if (Starts(tokens, "tail")) f.Add("tail");
-            if (Starts(tokens, "snout", "muzzle") || Is(tokens, "nose") && Starts(tokens, "pig", "boar", "animal")) f.Add("snout");
+            if (Starts(tokens, "snout", "muzzle") || Is(tokens, "nose") && (Starts(tokens, "pig", "boar", "animal", "canine", "dog", "wolf") || Is(tokens, "bat"))
+                || Pair(tokens, "fox", "face") || Pair(tokens, "drakonori", "head")) f.Add("snout");
             return f;
+        }
+
+        /// <summary>
+        /// Two words one after the other: "drakonori", "head" in <c>AG_DrakonoriHead</c>, but not in the drakonori horns'
+        /// texture path <c>HeadAttachments/AG_DrakonoriHorns</c>.
+        /// </summary>
+        private static bool Pair(List<string> tokens, string first, string second)
+        {
+            for (int i = 0; i + 1 < tokens.Count; i++)
+                if (tokens[i] == first && tokens[i + 1] == second)
+                    return true;
+            return false;
         }
 
         // ---------------- The matcher ----------------

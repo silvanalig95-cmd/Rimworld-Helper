@@ -130,7 +130,7 @@ featheredWings,feathered wings,yes,,AG_FeatheredWings;AG_PegasusWings;AG_Rainbow
 insectWings,insect wings,yes,,AG_MothWings;AG_WaspWings;AG_BumbledroneWings;AG_GenelineCosmetic_MothWings;AG_GenelineCosmetic_WaspWings;AG_GenelineCosmetic_BumbledroneWings;VRE_InsectWings;VRE_InsectWings_Cosmetic;VRE_LocustWings,,,,"a pair of thin, veined insect wings rising from the back",,0 of 405 (0.0%),
 malformedWing,a malformed wing,yes,,AG_SingleWing,,,,"a single small, malformed wing at one shoulder",,0 of 405 (0.0%),
 earWings,small wings for ears,yes,,AG_EarWings,,,,small feathered wings in place of the ears,,0 of 405 (0.0%),"Alpha Genes' ear wings, on the head."
-glidewings,glide wings,yes,,VREH_Glidewings,VREH_Glidewings,,,thin glider membranes stretched between the arms and the body,,0 of 405 (0.0%),
+glidewings,glide wings,yes,,VREH_Glidewings,VREH_Glidewings,,,a small pair of bat-like wings growing from the shoulder blades,,0 of 405 (0.0%),Vanilla Races Expanded - Hussar's uhlans (VREH_Glidewings: a small set of wings from the shoulder blades).
 gasBags,gas bags,yes,,AG_GasBags,,,,large translucent gas bladders swelling from the back,,0 of 405 (0.0%),
 bodyTentacles,tentacles from the body,yes,,AG_BodyTentacles,,,,several thick tentacles growing from the back and shoulders,,0 of 405 (0.0%),
 crabClaw,a crab claw,yes,,AG_CrabClaw,AG_CrabClaw,,,one arm ending in a huge armoured crab claw,,0 of 405 (0.0%),
