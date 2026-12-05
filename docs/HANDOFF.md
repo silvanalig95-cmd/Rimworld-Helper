@@ -1309,6 +1309,35 @@ most sense." So, in this order, three builds at a time:
   three fifths of its first; in the rainforest about 61% first, 35% second, 4% third. Still a weighted chance each
   pick. PokéWorld's own events (herd migrations of a whole line, manhunter packs, eggs, babies at level 5) pick by
   their own rules. Not changed: the wild levels (each kind's own range). Tests: PokeWorldPicksTests.
+- **Fixed (5 December 2026, 0.419.2, the player's report): camps left their goods on the ground and sat at the fire.**
+  The player, with their save (Eastern Menistan): "Campers are also again not hauling the material into the shelves they
+  built. I mean, they now do different things, which is nice, and it says in the description also, but they should
+  always have also kind of some priorities that make sense also realistically, right? It doesn't make sense if they
+  arrive, build up everything, including shelves, but then leave their goods on the ground and instead sit around the
+  fire and have a chat first, right? So at least they should fill everything in, unless they're hungry or need to go to
+  the toilet and stuff like that, and only otherwise do like leisure stuff." Found in the save: the diggers' camp (3
+  people, `Rimfolk_Camp_Diggers`, stood 1.2 hours) had one shelf, full with its six stacks (the work stock laid on it as
+  the camp stood: logs, four of cloth, steel), and ten stacks round it (six of logs, the felled trees' wood merged into
+  what they brought, a cloth, two steel, a chemfuel); two of them sat at the fire, the third mended. Two causes: putting
+  away was one of their chores (`CampDoing.Chores`, 0.45, 0.15 of an evening, halved while setting up) drawn by chance
+  against the fire (1.6 of an evening) and a talk, and only a kill to fetch or a low fire counted as chores waiting; and
+  a second store came only as their first addition (`GrowWants`, `f.loose`), 18 to 28 hours after the camp stood, one
+  shelf, counted in their additions. Fixed: `CampDayMath.PutsAwayFirst` (grown, not their own night, the camp `Living`,
+  not packing): in `CampWork.JobFor` after the needs, the watch, packing, errands, carrying and tending, and before
+  `Chosen`, `Camp.PutAwayJob` (`StowJob`, else `RepackJob`; their trader stays at the stall while another can do it), held
+  as Chores; and a store going up for goods (`StoreGoingUp`) built first by two at most. `Camp.StoreForGoods` in
+  `GrowHour`, before the gap: with goods lying and no room (`LooseWithoutRoom`), as many more shelves as they need at
+  the piece's stacks (`StoreSlots`: cells times `maxItemsInCell`; the game's shelf six), two at most beyond their first
+  (`MoreStores`, `MoreStoresMost`), a food basket for food where their people know one, laid out together by the stash
+  (`CampBuildMath.Stores`, `StartGrowth(role, pieces)`), not counted in `grown`; the same gates as other additions (not
+  the last day, no threat, not tense, hands to build). `growCount` (saved) names two at once in the message
+  (`CC_CampGrow_What_store2`, "two more shelves for their goods"). Nothing they brought goes back in a pack in the first
+  `RepackAfterHours` (2) after the camp stands (`RepackFacts.justStood`), while a store may still go up. Almanac:
+  the camps page. Not seen in the game: a camp's hauling onto its shelf (`HaulToCellStorageJob` for a people's own
+  storage, never yet seen; in this save the shelf's stacks were laid on it, not carried), two shelves laid at once.
+  Try in the game: load the save; within an hour or two the diggers carry the logs and cloth onto their shelf's part
+  stacks, a shelf or two goes down by their stash and is built, and the rest is carried onto it before they sit down.
+  Tests: CampStoreTests, CampGrowTests.
 - **To do when the player asks (5 December 2026): an alert when a decree can be declared.** The player: "for to-do:
   could i have an entry in the alert list when I can activate one or more decrees? so i don't forget it". What is there
   (`Decrees/Decrees.cs`): at most `MaxActive` (2) decrees in force; each rests after it ends (`ReadyAt`, shorter when

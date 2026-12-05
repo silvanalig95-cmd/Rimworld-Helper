@@ -1089,7 +1089,7 @@ namespace ColonyCouncil
                 case "fence": return Pen(g, site, beasts);
                 case "drying": return GrowOne(g, role, site.butcher ?? (0, 0), w, d, 1, site.butcher.HasValue ? 3 : 6, null);
                 case "basket":
-                case "store": return GrowOne(g, role, site.stash ?? (0, 3), w, d, 1, 6, null);
+                case "store": return Stores(g, role, site.stash ?? (0, 3), w, d, count);
                 case "woodpile":
                 case "stonework":
                 case "tailoring": return GrowOne(g, role, (0, 0), w, d, 3, 8, null);
@@ -1158,6 +1158,19 @@ namespace ColonyCouncil
             var layout = new CampLayout();
             var places = cands.OrderBy(c => Math.Round(c.dist)).ThenBy(c => Math.Abs(c.angle - Math.PI / 2)).Select(c => (new List<CampPiece> { c.p }, new List<(int, int)> { FrontCell(c.p) }));
             return Place(g, places, layout, true) ? layout.pieces : null;
+        }
+
+        /// <summary>So many stores by the stash (a second shelf and a third, a basket), each where it fits; null when not even one does.</summary>
+        private static List<CampPiece> Stores(Grid g, string role, (int x, int z) at, int w, int d, int count)
+        {
+            var all = new List<CampPiece>();
+            for (int i = 0; i < Math.Max(1, count); i++)
+            {
+                var one = GrowOne(g, role, at, w, d, 1, 6, null);
+                if (one == null) break;
+                all.AddRange(one);
+            }
+            return all.Count > 0 ? all : null;
         }
 
         /// <summary>Seats round the fire two cells out, looking at it, a cell apart so there is always a way through, the far side first.</summary>

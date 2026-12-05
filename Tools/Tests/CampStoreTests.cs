@@ -143,9 +143,42 @@ public static class CampStoreTests
                      ("in someone's hands", x => { x.busy = true; return x; }),
                      ("taken by the colony", x => { x.inColony = true; return x; }),
                      ("in their store already: the group's goods stay there", x => { x.inStore = true; return x; }),
-                     ("a store of theirs takes it: carried there, not into a pack", x => { x.storeTakes = true; return x; })
+                     ("a store of theirs takes it: carried there, not into a pack", x => { x.storeTakes = true; return x; }),
+                     ("in the first hours after the camp stands, while a store for what has no room may still go up", x => { x.justStood = true; return x; })
                  })
             C(!CampDayMath.Repacks(f(ready)), "not repacked: " + why);
+
+        // ---------------- Put away first, and room for it ----------------
+        // The player, 5 December 2026, with their save: the diggers' shelf was full, ten stacks lay round it, and they sat at
+        // the fire: "at least they should fill everything in, unless they're hungry or need to go to the toilet and stuff
+        // like that, and only otherwise do like leisure stuff".
+
+        C(CampDayMath.PutsAwayFirst(true, false, true, false), "a grown hand puts their goods away before anything they'd choose, once the camp stands");
+        C(!CampDayMath.PutsAwayFirst(false, false, true, false), "not a child");
+        C(!CampDayMath.PutsAwayFirst(true, true, true, false), "not in their own night");
+        C(!CampDayMath.PutsAwayFirst(true, false, false, false), "not while the camp is still going up (the building comes first then)");
+        C(!CampDayMath.PutsAwayFirst(true, false, true, true), "not while they pack up to go");
+        string work = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "Camps", "CampWork.cs"));
+        int putAway = work.IndexOf("camp.PutAwayJob(pawn)", StringComparison.Ordinal), chosen = work.IndexOf("return camp.Chosen(pawn, own, part);", StringComparison.Ordinal),
+            eat = work.IndexOf("var meal = Eat(camp, pawn);", StringComparison.Ordinal), sleep = work.IndexOf("Sleep(camp, pawn)", StringComparison.Ordinal);
+        C(putAway > 0 && chosen > putAway && eat > 0 && eat < putAway && sleep > 0 && sleep < putAway,
+            "in their day the goods are put away after a meal and sleep and before the fire, a talk or the day's work");
+        C(work.Contains("camp.StoreGoingUp && camp.Here.Count(o => o != pawn && camp.DoingOf(o) == CampDoing.Build) < 2"), "a store going up for their goods is built first, by two of them at most");
+
+        int shelf = CampDayMath.StoreSlots(2, 1, 3);
+        C(shelf == 6, "the game's shelf holds six stacks");
+        C(CampDayMath.MoreStores(0, shelf, 0) == 0, "nothing loose with no room: no more stores");
+        C(CampDayMath.MoreStores(3, shelf, 0) == 1, "three stacks with no room: one more shelf");
+        C(CampDayMath.MoreStores(10, shelf, 0) == 2, "the diggers' ten stacks: two more shelves at once");
+        C(CampDayMath.MoreStores(30, shelf, 0) == CampDayMath.MoreStoresMost, "never more than two more, however much lies about");
+        C(CampDayMath.MoreStores(10, shelf, 1) == 1 && CampDayMath.MoreStores(10, shelf, 2) == 0, "counting those already added");
+        C(CampDayMath.MoreStores(5, 0, 0) == 0 && CampDayMath.StoreSlots(0, 0, 0) == 1, "a store of no size holds a stack");
+        string grow = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "Camps", "CampGrow.cs"));
+        int storeFirst = grow.IndexOf("if (StoreForGoods()) return;", StringComparison.Ordinal), gap = grow.IndexOf("if (Now < nextGrowTick) return;", StringComparison.Ordinal);
+        C(storeFirst > 0 && gap > storeFirst, "the store for goods with no room goes up within the hour, not at their next addition a day on");
+        C(!grow.Substring(grow.IndexOf("private bool StoreForGoods()", StringComparison.Ordinal), 1500).Contains("grown++"), "and isn't counted among their additions");
+        C(File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Camps.xml")).Contains("<CC_CampGrow_What_store2>two more shelves for their goods</CC_CampGrow_What_store2>"),
+            "two shelves put up at once are named as two");
 
         // ---------------- What they take when they go ----------------
 

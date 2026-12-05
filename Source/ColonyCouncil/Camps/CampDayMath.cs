@@ -161,6 +161,37 @@ namespace ColonyCouncil
         public static bool Stows(StowFacts f) => f.theirs && f.atCamp && !f.corpse && !f.putOut && !f.inStore && !f.inColony && !f.busy && f.storeTakes;
 
         /// <summary>
+        /// Their goods are put away before anything they'd choose for themselves (Camps/CampWork.cs, JobFor; the player, 5
+        /// December 2026: "at least they should fill everything in, unless they're hungry or need to go to the toilet and
+        /// stuff like that, and only otherwise do like leisure stuff"): by a grown hand, outside their own night, once their
+        /// camp stands and while they aren't packing up. Their needs, their watch and what they were sent to do still come
+        /// first. Until then putting away was one of their chores, drawn by chance against the fire and a talk, and the fire
+        /// won most evenings.
+        /// </summary>
+        public static bool PutsAwayFirst(bool grown, bool night, bool living, bool packing) => grown && !night && living && !packing;
+
+        /// <summary>The most stores a camp adds for goods with no room, beyond the one it put up as it came.</summary>
+        public const int MoreStoresMost = 2;
+
+        /// <summary>
+        /// How many more stores they put up now for their goods lying with no room (Camps/CampGrow.cs, StoreForGoods): enough
+        /// for those stacks at <paramref name="slots"/> stacks a store, and never more than <see cref="MoreStoresMost"/> with
+        /// the <paramref name="added"/> ones already put up. Until 5 December 2026 a second store came only as their first
+        /// addition, a day after the camp stood, and the diggers' full shelf in the player's save had ten stacks round it.
+        /// </summary>
+        public static int MoreStores(int loose, int slots, int added) =>
+            loose <= 0 || slots <= 0 ? 0 : Math.Max(0, Math.Min(MoreStoresMost - Math.Max(0, added), (loose + slots - 1) / slots));
+
+        /// <summary>How many stacks a store holds: its cells times the stacks a cell takes (one at least).</summary>
+        public static int StoreSlots(int width, int depth, int perCell) => Math.Max(1, width) * Math.Max(1, depth) * Math.Max(1, perCell);
+
+        /// <summary>
+        /// In the first hours after their camp stands nothing they brought goes back in a pack: a store may still go up for
+        /// what has no room (<see cref="MoreStores"/>), and what the group shares goes in its store.
+        /// </summary>
+        public const int RepackAfterHours = 2;
+
+        /// <summary>
         /// A stack they brought to build with goes back in a pack (Camps/CampStore.cs): once their camp stands and nothing of
         /// theirs is under way, and no piece of theirs still needs it; never what they put out on purpose, what someone has in
         /// hand, or what the colony took. Until 21 November 2026 it lay where it was set down for the rest of the stay (the
@@ -171,7 +202,7 @@ namespace ColonyCouncil
         /// different visitors should be put into the general storage"); it is shared out among the packs when they go
         /// (<see cref="TakeFirst"/>).
         /// </summary>
-        public static bool Repacks(RepackFacts f) => f.brought && f.theirs && f.atCamp && f.settled && !f.underWay && !f.needed && !f.putOut && !f.busy && !f.inColony
+        public static bool Repacks(RepackFacts f) => f.brought && f.theirs && f.atCamp && f.settled && !f.justStood && !f.underWay && !f.needed && !f.putOut && !f.busy && !f.inColony
                                                     && !f.inStore && !f.storeTakes;
 
         /// <summary>
@@ -265,6 +296,8 @@ namespace ColonyCouncil
         public bool atCamp;
         /// <summary>Their camp stands and they live in it (not packing up to go).</summary>
         public bool settled;
+        /// <summary>Their camp stood up less than <see cref="CampDayMath.RepackAfterHours"/> hours ago: a store for what has no room may still go up.</summary>
+        public bool justStood;
         /// <summary>Something of theirs is still being built, or something added to the camp.</summary>
         public bool underWay;
         /// <summary>A piece of theirs still needs some of it.</summary>

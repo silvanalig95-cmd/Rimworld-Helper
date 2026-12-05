@@ -187,6 +187,27 @@ public static class CampGrowTests
                 }
         foreach (var role in CampBuildMath.GrowRoles)
             C(fits.GetValueOrDefault(role) * 3 >= openLayouts * 2, $"on open ground {role} finds room in most camps ({fits.GetValueOrDefault(role)} of {openLayouts})");
+        // Two more shelves at once for goods with no room (CampDayMath.MoreStores): both by the stash, apart, on free ground.
+        foreach (var form in new[] { CampSleepForm.Ring, CampSleepForm.Hut, CampSleepForm.Tents })
+            foreach (int people in new[] { 3, 6, 10 })
+            {
+                var spec = new CampLayoutSpec
+                {
+                    sleepers = people, sleep = form, tables = CampBuildMath.TablesFor(people, 7f, true), butcher = true, craft = true, picket = true, stash = true,
+                    lights = CampBuildMath.LightsFor(people, true), windbreak = form == CampSleepForm.Ring
+                };
+                var layout = CampBuildMath.Plan(spec, Open);
+                var site = SiteOf(layout, Open);
+                var two = CampBuildMath.GrowPlace("store", site, 2, 1, 2);
+                string what = $"{form} of {people}";
+                C(two != null && two.Count == 2, $"{what}: two more shelves for goods with no room, both laid out ({two?.Count ?? 0})");
+                if (two == null) continue;
+                C(Overlap(two) == null, $"{what}: the two shelves don't overlap ({Overlap(two)})");
+                C(two.SelectMany(p => p.Cells()).All(c => !site.taken.Contains(c) && !site.keep.Contains(c)), $"{what}: the two shelves on free ground");
+                var stash = site.stash ?? (0, 3);
+                C(two.All(p => Math.Sqrt(Math.Pow((p.minX + p.maxX) / 2.0 - stash.x, 2) + Math.Pow((p.minZ + p.maxZ) / 2.0 - stash.z, 2)) <= 6.5), $"{what}: both by the stash");
+                C(CampBuildMath.GrowPlace("store", site, 2, 1, 1)?.Count == 1, $"{what}: one at a time as before");
+            }
         n += Kits(root, C);
         return n;
     }

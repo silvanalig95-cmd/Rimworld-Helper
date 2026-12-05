@@ -25,6 +25,8 @@ namespace ColonyCouncil
         /// </summary>
         public string growing;
         public int growUntil = -1;
+        /// <summary>How many pieces the addition under way was laid out with (two shelves for goods with no room: CampDayMath.MoreStores).</summary>
+        public int growCount;
         /// <summary>Additions tried and found no room or no means for (not saved: after a load they're tried once more).</summary>
         [Unsaved] private HashSet<string> growTried = new HashSet<string>();
 
@@ -34,6 +36,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref nextGrowTick, "nextGrowTick", -1);
             Scribe_Values.Look(ref growing, "growing");
             Scribe_Values.Look(ref growUntil, "growUntil", -1);
+            Scribe_Values.Look(ref growCount, "growCount");
         }
 
         /// <summary>The days they mean to stay (neighbours settled for good: a long stay).</summary>
@@ -111,6 +114,9 @@ namespace ColonyCouncil
                     growing = null;
                 }
             }
+            // Their goods lying with no room in their stores: another store goes up within the hour (CampDayMath.MoreStores),
+            // not as their first addition a day on, and not counted among their additions.
+            if (StoreForGoods()) return;
             if (nextGrowTick < 0)
             {
                 nextGrowTick = (builtTick >= 0 ? builtTick : Now) + CampBuildMath.GrowGapHours(0, Rand.Value) * GenDate.TicksPerHour;
@@ -139,6 +145,31 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// Their goods lie with no room in their stores (the player, 5 December 2026, with the diggers' full shelf and ten
+        /// stacks lying round it): as many more shelves as those stacks need, two at most beyond their first all told
+        /// (CampDayMath.MoreStores), or a food basket for food where their people know one; laid out by their stash and
+        /// built before what they'd choose for themselves (CampWork.JobFor). Not in their last day, with a threat on the
+        /// map, or once things are tense. True when one was laid out.
+        /// </summary>
+        private bool StoreForGoods()
+        {
+            if (untilTick != int.MaxValue && !holding && untilTick - Now < CampBuildMath.GrowStopDays * GenDate.TicksPerDay) return false;
+            if (tension >= 60f || MapFacts.ThreatOn(map) || Hands == 0) return false;
+            var (loose, food) = LooseWithoutRoom();
+            if (loose == 0) return false;
+            int added = plans.Count(p => (p.role == "store" || p.role == "basket") && !p.dropped);
+            string role = food && !plans.Any(p => p.role == "basket" && !p.dropped) && CampKit.GrowPiece(kind, "basket", faction)?.Def != null ? "basket" : "store";
+            if (growTried.Contains(role)) return false;
+            var def = CampKit.GrowPiece(kind, role, faction)?.Def;
+            if (def == null) return false;
+            int more = CampDayMath.MoreStores(loose, CampDayMath.StoreSlots(def.size.x, def.size.z, def.building?.maxItemsInCell ?? 1), added);
+            if (more <= 0) return false;
+            if (StartGrowth(role, more)) return true;
+            growTried.Add(role);
+            return false;
+        }
+
+        /// <summary>
         /// Their fire given up when they came (something lay on its spot then, as in the player's save of 15 November 2026,
         /// where the surveyors' camp stood with no fire): its blueprint set down again once the ground is clear.
         /// </summary>
@@ -158,12 +189,12 @@ namespace ColonyCouncil
         /// round them: CampGather.cs) and one of them can build it: what they carry for it goes down at the stash, and one
         /// of them says so. False when there's no room or no means.
         /// </summary>
-        private bool StartGrowth(string role)
+        private bool StartGrowth(string role, int pieces = 0)
         {
             var piece = CampKit.GrowPiece(kind, role, faction);
             var def = piece?.Def;
             if (def == null) return false;
-            int count = CampBuildMath.GrowPieces(role, Here.Count);
+            int count = pieces > 0 ? pieces : CampBuildMath.GrowPieces(role, Here.Count);
             var stuff = GrowStuff(piece, def, role == "fence" ? 16 : count);
             // Nothing here to make the first of: the next piece the kit lists for the role (a stone hearth with no rock round
             // them gives way to a large fire or the game's own).
@@ -183,10 +214,10 @@ namespace ColonyCouncil
             // Nobody of them could build it (the skill it asks): not laid out.
             if (!CanBuildPiece(def)) return false;
             var site = GrowSiteNow(out int turn, out var fire);
-            var pieces = CampBuildMath.GrowPlace(role, site, def.size.x, def.size.z, count, herd.Count(a => a != null && a.Spawned && !a.Dead));
-            if (pieces == null || pieces.Count == 0) return false;
+            var placed = CampBuildMath.GrowPlace(role, site, def.size.x, def.size.z, count, herd.Count(a => a != null && a.Spawned && !a.Dead));
+            if (placed == null || placed.Count == 0) return false;
             var adding = new List<CampPlan>();
-            foreach (var p in pieces)
+            foreach (var p in placed)
             {
                 var plan = CampSite.PlanFor(piece, p, fire, turn);
                 if (plan == null) continue;
@@ -211,6 +242,7 @@ namespace ColonyCouncil
             // build (CampGather.cs).
             DropMaterials(new HashSet<ThingDef>(adding.Where(p => p.placed || p.waiting).SelectMany(Costs).Select(c => c.thingDef)));
             growing = role;
+            growCount = adding.Count(p => p.placed || p.waiting);
             growUntil = Now + CampGatherMath.StallTicks;
             growMark = -1;
             BuildNeedsChanged();
@@ -282,7 +314,7 @@ namespace ColonyCouncil
                 }
             }
             var look = mine.Select(p => p.Built(map, faction)).FirstOrDefault(b => b != null);
-            Note(Text("CC_CampGrow_Done", null, null, 0, GrowWord(role)), MessageTypeDefOf.NeutralEvent, Importance.Flavor, look);
+            Note(Text("CC_CampGrow_Done", null, null, 0, GrowWord(role == "store" && growCount >= 2 ? "store2" : role)), MessageTypeDefOf.NeutralEvent, Importance.Flavor, look);
         }
 
         /// <summary>

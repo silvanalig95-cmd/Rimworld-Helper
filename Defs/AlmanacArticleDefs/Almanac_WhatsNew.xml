@@ -31,6 +31,17 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.419.2</version>
+        <date>5 December 2026</date>
+        <title>Camps put their goods away before they sit down</title>
+        <points>
+          <li>Once their camp stands, a camp's people put their goods away before anything else they choose: what lies loose goes onto their shelf, and what they brought and no shelf has room for goes back in a pack. Only a meal, sleep, their watch or an errand comes first. Before, putting away was one chore among many, and the fire and a talk usually won.</li>
+          <li>When their shelf is full and goods still lie round it, they put up another shelf by their stash within the hour, or two at once if that many are needed, and build it before sitting down. Before, a second shelf came only as their first addition, about a day after the camp stood.</li>
+          <li>Such a shelf no longer takes the place of one of the things a camp adds over its stay, and nothing they brought goes back in a pack in the first two hours, while a shelf for it may still go up.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.419.1</version>
         <date>5 December 2026</date>
         <title>Camps take their goods when they flee, and more evolved Pokémon</title>

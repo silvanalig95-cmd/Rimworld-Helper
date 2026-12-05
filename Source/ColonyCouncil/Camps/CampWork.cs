@@ -178,6 +178,19 @@ namespace ColonyCouncil
             if (pawn.DevelopmentalStage.Baby()) return null;
             // Just at their spot: each takes it in a moment before setting to, over a spread of minutes, not on one tick.
             if (camp.TakingItIn(pawn)) return null;
+            // Their goods put away before anything they'd choose for themselves, once their camp stands (CampDayMath.PutsAwayFirst):
+            // what lies loose into their stores, what has no room and they brought back in a pack, and a store going up for
+            // goods with no room built first, by two of them at most.
+            if (CampDayMath.PutsAwayFirst(adult, part == CampHour.Night, camp.phase == CampPhase.Living, camp.packingFor != null))
+            {
+                var away = camp.PutAwayJob(pawn);
+                if (away != null) return camp.Doing(pawn, CampDoing.Chores, away);
+                if (camp.StoreGoingUp && camp.Here.Count(o => o != pawn && camp.DoingOf(o) == CampDoing.Build) < 2)
+                {
+                    var store = Build(camp, pawn);
+                    if (store != null) return camp.Doing(pawn, CampDoing.Build, store);
+                }
+            }
             // Then what they choose for themselves among what is open to them, held a while (CampRhythm.cs).
             return camp.Chosen(pawn, own, part);
         }

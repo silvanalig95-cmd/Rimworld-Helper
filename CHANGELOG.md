@@ -5,6 +5,14 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Camps put their goods away before they sit down
+
+*5 December 2026, version 0.419.2*
+
+- Once their camp stands, a camp's people put their goods away before anything else they choose: what lies loose goes onto their shelf, and what they brought and no shelf has room for goes back in a pack. Only a meal, sleep, their watch or an errand comes first. Before, putting away was one chore among many, and the fire and a talk usually won.
+- When their shelf is full and goods still lie round it, they put up another shelf by their stash within the hour, or two at once if that many are needed, and build it before sitting down. Before, a second shelf came only as their first addition, about a day after the camp stood.
+- Such a shelf no longer takes the place of one of the things a camp adds over its stay, and nothing they brought goes back in a pack in the first two hours, while a shelf for it may still go up.
+
 ## Camps take their goods when they flee, and more evolved Pokémon
 
 *5 December 2026, version 0.419.1*

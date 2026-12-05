@@ -243,6 +243,20 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>
+        /// Their goods put away, before anything they'd choose for themselves (CampDayMath.PutsAwayFirst): what lies loose
+        /// carried into their stores, what they brought and no store of theirs has room for back in a pack. Null when there is
+        /// nothing to put away now. Their trader keeps to their stall while another of them can do it.
+        /// </summary>
+        public Job PutAwayJob(Pawn p)
+        {
+            if (p == null || p == trader && Here.Any(o => o != p && !o.Downed && !o.DevelopmentalStage.Juvenile())) return null;
+            return StowJob(p) ?? RepackJob(p);
+        }
+
+        /// <summary>A store of theirs is going up for their goods (a second shelf, a basket): built before what they'd choose.</summary>
+        public bool StoreGoingUp => growing == "store" || growing == "basket";
+
         // ---------------- What they brought to build with, back in their packs ----------------
 
         /// <summary>The facts about a stack they brought, for whether it goes back in their packs now (CampDayMath.Repacks).</summary>
@@ -253,6 +267,7 @@ namespace ColonyCouncil
             putOut = t != null && (IsProp(t) || IsWare(t)), inColony = InColonyStore(t),
             busy = packer != null && t != null && (!packer.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some) || Here.Any(o => o != packer && o.CurJob != null && o.CurJob.targetA.Thing == t)),
             settled = phase == CampPhase.Living && packingFor == null,
+            justStood = builtTick >= 0 && Now - builtTick < CampDayMath.RepackAfterHours * GenDate.TicksPerHour,
             underWay = growing != null || Unfinished().Count > 0,
             needed = t != null && needed != null && needed.Contains(t.def),
             inStore = t != null && InOwnStore(t),
