@@ -305,4 +305,5 @@
   <CC_CampGrow_What_crafting>a crafting bench</CC_CampGrow_What_crafting>
   <CC_CampGrow_What_windbreak>a windbreak behind their fire</CC_CampGrow_What_windbreak>
   <CC_CampGrow_What_palisade>a palisade along the far side of their camp</CC_CampGrow_What_palisade>
+  <CC_Camp_GoodsTheirs>Belongs to the {NAME} from {FACTION}. The colonists leave it alone.</CC_Camp_GoodsTheirs>
 </LanguageData>

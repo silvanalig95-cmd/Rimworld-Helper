@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## No red crosses over a camp's goods
+
+*5 December 2026, version 0.419.3*
+
+- A camp's goods no longer show the red forbidden cross. They are still forbidden to your colonists, nobody hauls them away, and if you allow one the camp forbids it again at its next upkeep.
+- Instead, a camp's goods say whose they are when selected: "Belongs to the hunting party from" their faction, and that the colonists leave it alone.
+
 ## Camps put their goods away before they sit down
 
 *5 December 2026, version 0.419.2*

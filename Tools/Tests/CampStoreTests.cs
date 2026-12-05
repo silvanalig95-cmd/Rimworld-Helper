@@ -180,6 +180,19 @@ public static class CampStoreTests
         C(File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Camps.xml")).Contains("<CC_CampGrow_What_store2>two more shelves for their goods</CC_CampGrow_What_store2>"),
             "two shelves put up at once are named as two");
 
+        // ---------------- No red cross over their goods ----------------
+        // The player, 5 December 2026: "just hide disallow cross above them while still keeping the same the setting, so to
+        // say, active".
+
+        string mark = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "Camps", "CampGoodsMark.cs"));
+        C(mark.Contains("[HarmonyPatch(typeof(OverlayDrawer), \"RenderForbiddenOverlay\")]") && mark.Contains("[HarmonyPatch(typeof(OverlayDrawer), \"RenderForbiddenBigOverlay\")]"),
+            "the forbidden cross, small and large, isn't drawn over a camp's goods");
+        C(!mark.Contains("SetForbidden(false") && !mark.Contains("SetForbidden(true"), "while the goods stay forbidden as they were");
+        C(File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "Camps", "CampLife.cs")).Contains("foreach (var t in goods) if (!t.IsForbidden(Faction.OfPlayer)) t.SetForbidden(true, false);"), "and the camp still forbids them again if they are allowed");
+        C(mark.Contains("Time.frameCount != frame") && !mark.Contains("VisitorsAt("), "the camps of the map are gathered once a frame, not for every thing drawn");
+        C(File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Camps.xml")).Contains("<CC_Camp_GoodsTheirs>Belongs to the {NAME} from {FACTION}."),
+            "their inspect text says whose they are instead");
+
         // ---------------- What they take when they go ----------------
 
         float food = CampDayMath.TakeFirst(true, false, 2f), medicine = CampDayMath.TakeFirst(false, true, 30f), silver = CampDayMath.TakeFirst(false, false, 100f),

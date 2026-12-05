@@ -1338,6 +1338,18 @@ most sense." So, in this order, three builds at a time:
   Try in the game: load the save; within an hour or two the diggers carry the logs and cloth onto their shelf's part
   stacks, a shelf or two goes down by their stash and is built, and the rest is carried onto it before they sit down.
   Tests: CampStoreTests, CampGrowTests.
+- **Changed (5 December 2026, 0.419.3, the player's request): no red forbidden cross over a camp's goods.** The player:
+  "What I also don't like is that when camps bring all their stuff, that all their gear has this, not allowed red cross
+  above them. It just doesn't look good on the map. I understand, and it makes sense that my pawns don't take the stuff
+  away from them, but it just kind of visually is not very appealing. Perhaps we can manage that in a different way, or
+  just hide disallow cross above them while still keeping the same the setting, so to say, active, unless you have a
+  better idea." Done as they said: `Camps/CampGoodsMark.cs`, prefixes on the game's private `OverlayDrawer`
+  `RenderForbiddenOverlay` and `RenderForbiddenBigOverlay` (both in 1.6 and 1.7) skip the cross for a thing a camp on its
+  map owns (`Camp.Owns`; the map's camps gathered once a frame, `CampGoodsMark.OwnerOf`), with the deep-hooks setting.
+  The goods stay forbidden (`Camp.Own` forbids, `Upkeep` forbids again what the player allows). Since the cross was the
+  sign, a camp's item says whose it is in its inspect text (`Patch_CampGoodsInspect` on `ThingWithComps.GetInspectString`,
+  `CC_Camp_GoodsTheirs`: "Belongs to the {NAME} from {FACTION}. The colonists leave it alone."). Not seen in the game.
+  Tests: CampStoreTests.
 - **To do when the player asks (5 December 2026): an alert when a decree can be declared.** The player: "for to-do:
   could i have an entry in the alert list when I can activate one or more decrees? so i don't forget it". What is there
   (`Decrees/Decrees.cs`): at most `MaxActive` (2) decrees in force; each rests after it ends (`ReadyAt`, shorter when
