@@ -1477,10 +1477,12 @@ most sense." So, in this order, three builds at a time:
   someone, at the game's rate, shown; 9 a stay with an arrival, days with the colony and a leaving, and a body that
   carried it stays changed (calm, marked, named); 10 the colony remembers (the book, a place it stood long becomes a
   site people pray at, colonists' shared memories); 11 colonists near it show its light on their large portrait.
-  B, the same pass over each kind (no new events): the gods first, then visitors and camps (NPC mind 3 to 5), the
-  peoples' events, world events, the land and weather, the colonists' lives, the council and decrees, quests and hired
-  help, encounters; each event asked what it changes on the map, who reacts, what can be done with it and what follows,
-  and the gaps proposed as a list per round.
+  B, the same pass over each kind (no new events), most common first (the player, 5 December 2026: "the gods aren't
+  really the major priority since they are very rare to come. So if we overwork stuff later, then go by what is most
+  common, like visitor camps, people events. Yeah, just basically putting gods further down below."): visitors and
+  camps (NPC mind 3 to 5), the peoples' events, the colonists' lives, the land and weather, world events, the council
+  and decrees, quests and hired help, encounters, and the gods (A above) near the end; each event asked what it changes
+  on the map, who reacts, what can be done with it and what follows, and the gaps proposed as a list per round.
 - **Being built (5 December 2026, the player's own request): the large portrait's effects at least as rich as the
   preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
   as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the
