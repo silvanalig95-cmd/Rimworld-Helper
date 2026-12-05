@@ -31,6 +31,17 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.431.0</version>
+        <date>5 December 2026</date>
+        <title>The looks census</title>
+        <points>
+          <li>A new button under Portraits in Rimfolk's settings, "Count the looks", makes 200 grown-ups of each kind of person in memory, counts the hair, beard, head, body, tattoos and colours the game gave them, and writes the counts to looks-census.csv in the picture library folder. No one is added to the game, and the game is paused while it runs.</li>
+          <li>It also draws every hairstyle, beard, head and tattoo of your mods on labelled contact sheets in the looks-sheets folder, so each one can be described from how it looks.</li>
+          <li>The portrait catalogue now lists every hairstyle, beard, tattoo, head, body type, hair, skin and eye colour and every gene that changes how a person looks in your enabled mods, and which of them each kind of person can have, so pictures can be made over the whole range the game uses.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.430.0</version>
         <date>5 December 2026</date>
         <title>Stronger effects on the large portrait</title>
