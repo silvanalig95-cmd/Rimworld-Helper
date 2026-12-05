@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.419.1</version>
+        <date>5 December 2026</date>
+        <title>Camps take their goods when they flee, and more evolved Pokémon</title>
+        <points>
+          <li>A camp that flees no longer leaves all its goods for the taking. With raiders on the map but not yet near, when you drive them off, or after a quarrel or a brawl with the colony, they pack for an hour (their tents and bedrolls too) and leave with their goods.</li>
+          <li>With raiders near, a band on their camp, or the colony turning on them, they don't pack: those at their camp grab what they can carry as they run. Only what nobody could carry is left lying there, and the leaving message names it.</li>
+          <li>A camp that leaves because a tree of its planting was felled, because the colony's stone never came, or over a raised rent now packs up as at the end of a stay, instead of leaving everything behind.</li>
+          <li>With PokéWorld and "More later stages" on, a line now comes about five first stages to three second stages to one third stage in the wild. A two-stage line's final form, such as Zebstrika, is now three fifths as common as its first stage instead of a quarter. Each wild animal is still picked by chance.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.419.0</version>
         <date>5 December 2026</date>
         <title>Helixans feed at corpses by themselves</title>

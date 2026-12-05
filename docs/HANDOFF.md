@@ -1273,6 +1273,42 @@ most sense." So, in this order, three builds at a time:
   deeper hooks); the Almanac's Alpha Genes page, "Helixans and corpses". Not seen in the game: whether Alpha Genes'
   comp feeds from the spot beside the corpse as its description says (the not-fed check covers a no), Levine's walk and
   stay, the gas. Tests: HelixanFeedTests.
+- **Fixed (5 December 2026, 0.419.1, the player's report): camps that fled left all their goods to loot.** The player:
+  "I noticed that camps, when they flee, or I guess maybe also under different circumstances from the map, then they
+  just leave all their stuff behind. I think this is not realistic and kind of broken, because then I can just loot
+  everything. So even if they flee and see enemies, I mean, most of the time they have probably some time to just take
+  their things that they would also take otherwise, right? If they leave stuff for other reasons, then they can already
+  leave that then as well." The cause: `Camp.Leave` packed only for the orderly endings (`CampPackMath.Orderly`);
+  every other ending went through `AbandonGoods` (every good at the camp un-forbidden and nobody's), as did `Scattered`
+  (harmed, arrest). Three of a people's own endings (`felled`, `nostone`, `rent`) were missing from the orderly list, so
+  they dropped everything too and their colonists' journals said the camp "fled". The "raid" message already said
+  they "gathered what they could carry". Fixed: `CampPackMath.HasteOf` (orderly, haste, flight). In haste (driven off
+  `forced`, `fallout`, `brawl`, `raid` with no raider within `FlightRadius` 30 cells) they pack for an hour, by night
+  too (`PackHours(ending, haste)`, `WaitsForMorning(ending, haste)`), with a message as they start
+  (`CC_Camp_PackHurry`); raiders coming near meanwhile turn it to flight at the next hour, and an orderly packing
+  under way is cut to an hour (`HurryPacking`). Their goods then go into their packs and pack animals as in an
+  orderly leave (`TakeGoods`, by what each can carry). In flight (raiders near, `raided`, `harmed`, `arrest`, `lost`)
+  no packing: only those up within `SnatchRadius` 16 cells of the camp who can reach it carry the goods
+  (`Bearers(true)`, `CampPackMath.Snatches`). What nobody carries stays, anyone's, and the leaving message names it.
+  `felled`, `nostone`, `rent` are orderly; the journals' peaceful check is `Orderly` (not `felled`, a slight) or
+  `raid`. The `harmed` and `arrest` texts now say they took what they could grab. Constructions and furniture nobody
+  packed still stand, nobody's, as before; a camp at war with the colony still leaves its goods when it is beaten
+  (`Finish`). Not seen in the game: an hour's packing during a raid. Tests: CampBuildTests.
+- **Changed (5 December 2026, 0.419.1, the player's request): PokéWorld's later stages about five to three to one.**
+  The player, with their save: "Still feel like I've had no even remotely strong or beyond base level, or perhaps maybe
+  a second level stage evolution of a third tier or level line ... it should not be heavily skewed towards base and
+  weak ones ... use kind of this realistic distribution also for Pokemon among the levels ... If I think about, for one,
+  kind of a primitive, for one third level generation or evolution, Pokemon, there should be 3 second stage and 5 first
+  stage, kind of in sense of distribution. At the level in-game you can kind of also then put on a scale between that,
+  so there's still some randomness involved." Read from the save: `pokemonLaterStages` on (the default, not written);
+  the map a tropical rainforest with 4 Pokémon of 77 animals (2 Flabébé, 2 Blitzle), most of the land's animals
+  having come before PokéWorld's slider was raised, and the spawner only filling in as animals die or leave. With
+  0.341.0's shares (a middle stage half the first, a final form a quarter) the rainforest's picks were 71% first,
+  23% second, 6% third stages; a two-stage line's final form (Zebstrika) only a quarter of its first. Now by depth
+  (`PokeWorldWildMath.SecondShare` 0.6, `ThirdShare` 0.2): a three-stage line 5:3:1, a two-stage line's final form
+  three fifths of its first; in the rainforest about 61% first, 35% second, 4% third. Still a weighted chance each
+  pick. PokéWorld's own events (herd migrations of a whole line, manhunter packs, eggs, babies at level 5) pick by
+  their own rules. Not changed: the wild levels (each kind's own range). Tests: PokeWorldPicksTests.
 - **To do when the player asks (5 December 2026): an alert when a decree can be declared.** The player: "for to-do:
   could i have an entry in the alert list when I can activate one or more decrees? so i don't forget it". What is there
   (`Decrees/Decrees.cs`): at most `MaxActive` (2) decrees in force; each rests after it ends (`ReadyAt`, shorter when

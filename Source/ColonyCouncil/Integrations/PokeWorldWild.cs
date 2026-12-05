@@ -14,8 +14,8 @@ namespace ColonyCouncil
     /// setting is switched off (<see cref="Apply"/>, at startup and from the settings window). Read by name; nothing without
     /// PokéWorld.
     /// <list type="bullet">
-    /// <item>More later stages (pokemonLaterStages): in each land's wild animals, a line's middle stage weighs at least half
-    /// its first there and a final form at least a quarter (PokéWorld has a final form 1 in 16), split between the forms
+    /// <item>More later stages (pokemonLaterStages): in each land's wild animals, a line comes about five first stages to
+    /// three second to one third (PokéWorld has a final form 1 in 16; the player, 5 December 2026), split between the forms
     /// of the same stage (<see cref="PokeWorldWildMath.LandWeights"/>). Each kind comes at its own wild levels, so the later
     /// stages come stronger.</item>
     /// <item>Easier legendary quests (pokemonEasierQuests): its quest conditions ask half the catches and sightings, rounded

@@ -44,19 +44,24 @@ public static class PokeWorldPicksTests
         {
             L("Caterpie", 4, 0.25f), L("Metapod", 4, 0.0625f), L("Butterfree", 4, 0.0156f),
             L("Pidgey", 6, 0.25f), L("Pidgeotto", 6, 0.0312f), L("Pidgeot", 6, 0.0078f),
-            L("Eevee", 51, 0.1f), L("Vaporeon", 51, 0.002f), L("Jolteon", 51, 0.002f), L("Flareon", 51, 0.02f)
+            L("Eevee", 51, 0.1f), L("Vaporeon", 51, 0.002f), L("Jolteon", 51, 0.002f), L("Flareon", 51, 0.05f)
         });
         C(Near(forest["Caterpie"], 0.25f) && Near(forest["Pidgey"], 0.25f), "the first stages as PokéWorld has them");
-        C(Near(forest["Metapod"], 0.125f) && Near(forest["Pidgeotto"], 0.125f), "a middle stage half its first (Metapod 1 in 4 before, Pidgeotto 1 in 8)");
-        C(Near(forest["Butterfree"], 0.0625f) && Near(forest["Pidgeot"], 0.0625f), "a final form a quarter of its first (Butterfree 1 in 16 before, Pidgeot 1 in 32)");
-        C(Near(forest["Vaporeon"], 0.1f * 0.25f / 3f) && Near(forest["Flareon"], 0.02f), "the branches share the final's quarter; one weighed higher by PokéWorld keeps its own");
+        // The player, 5 December 2026: five first stages to three second to one third.
+        C(Near(forest["Metapod"], 0.15f) && Near(forest["Pidgeotto"], 0.15f), "a second stage three fifths of its first (Metapod 1 in 4 before, Pidgeotto 1 in 8)");
+        C(Near(forest["Butterfree"], 0.05f) && Near(forest["Pidgeot"], 0.05f), "a third stage a fifth of its first (Butterfree 1 in 16 before, Pidgeot 1 in 32)");
+        C(Near(forest["Caterpie"] / forest["Butterfree"], 5f) && Near(forest["Metapod"] / forest["Butterfree"], 3f), "a three-stage line comes five to three to one");
+        C(Near(forest["Vaporeon"], 0.1f * 0.6f / 3f) && Near(forest["Flareon"], 0.05f), "the branches share the second stage's three fifths; one weighed higher by PokéWorld keeps its own");
         float before = 0.0156f + 0.0078f, after = forest["Butterfree"] + forest["Pidgeot"];
-        C(after / before > 5f, $"these two lines' final forms come about {after / before:0} times as often");
+        C(after / before > 4f, $"these two lines' final forms come about {after / before:0} times as often as PokéWorld has them");
+        var pair = PokeWorldWildMath.LandWeights(new[] { new PokeWorldWildMath.Listed { name = "Blitzle", line = 239, own = 0.25f, stage = 0, final = false },
+            new PokeWorldWildMath.Listed { name = "Zebstrika", line = 239, own = 0.0156f, stage = 1, final = true } });
+        C(Near(pair["Zebstrika"], 0.15f), "a two-stage line's final form is its second stage: three fifths of its first");
         var solo = PokeWorldWildMath.LandWeights(new[] { new PokeWorldWildMath.Listed { name = "Tauros", line = 0, own = 0.3f, stage = 0, final = true },
             new PokeWorldWildMath.Listed { name = "Raticate", line = 9, own = 0.03f, stage = 1, final = true } });
         C(Near(solo["Tauros"], 0.3f) && Near(solo["Raticate"], 0.03f), "a species alone, or a later stage without its first in the land, stays as it is");
-        C(PokeWorldWildMath.StageWeight(0.5f, 0.25f, 2, true, 1) == 0.5f && PokeWorldWildMath.StageWeight(0.01f, 0f, 2, true, 1) == 0.01f
-          && PokeWorldWildMath.StageWeight(0.01f, float.NaN, 1, false, 1) == 0.01f, "never lowered; nothing raised against a first of no weight");
+        C(PokeWorldWildMath.StageWeight(0.5f, 0.25f, 2, 1) == 0.5f && PokeWorldWildMath.StageWeight(0.01f, 0f, 2, 1) == 0.01f
+          && PokeWorldWildMath.StageWeight(0.01f, float.NaN, 1, 1) == 0.01f, "never lowered; nothing raised against a first of no weight");
 
         // ================= Taming, hard by rarity =================
 

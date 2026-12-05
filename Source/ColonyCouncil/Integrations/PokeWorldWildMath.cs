@@ -15,20 +15,24 @@ namespace ColonyCouncil
     {
         // ---------------- More later stages ----------------
         // PokéWorld's lands weigh a line's later stages far down (Caterpie 0.25, Metapod 0.0625, Butterfree 0.0156: a final
-        // form 1 in 16 of its first). Each later stage is raised to a share of the line's first in the same land: a middle
-        // stage half of it, a final form a quarter; never lowered.
+        // form 1 in 16 of its first). Each later stage is raised to a share of the line's first in the same land, by how far
+        // along the line it is (the player, 5 December 2026: "for one third level generation or evolution, Pokemon, there
+        // should be 3 second stage and 5 first stage"): five of the first to three of the second to one of the third, so a
+        // second stage (a two-stage line's final form too) three fifths of the first, a third stage a fifth; never lowered.
+        // A share, not a count: each wild pick is still a chance.
 
-        public const float MiddleShare = 0.5f, FinalShare = 0.25f;
+        public const float SecondShare = 0.6f, ThirdShare = 0.2f;
 
         /// <summary>
         /// A later stage's weight in a land: <paramref name="own"/> (PokéWorld's) raised to its share of the line's first in
-        /// that land (<paramref name="first"/>), split between the <paramref name="siblings"/> of the line at the same stage
-        /// there (Eevee's eight). <paramref name="depth"/> 0 is the first itself, left as it is.
+        /// that land (<paramref name="first"/>) by its <paramref name="depth"/> (1 the second stage, 2 the third), split between
+        /// the <paramref name="siblings"/> of the line at the same stage there (Eevee's eight). Depth 0 is the first itself,
+        /// left as it is.
         /// </summary>
-        public static float StageWeight(float own, float first, int depth, bool final, int siblings)
+        public static float StageWeight(float own, float first, int depth, int siblings)
         {
             if (depth <= 0 || float.IsNaN(first) || first <= 0f || float.IsNaN(own)) return own;
-            float target = first * (final ? FinalShare : MiddleShare) / Math.Max(1, siblings);
+            float target = first * (depth == 1 ? SecondShare : ThirdShare) / Math.Max(1, siblings);
             return Math.Max(own, target);
         }
 
@@ -90,7 +94,7 @@ namespace ColonyCouncil
                 foreach (var m in members)
                 {
                     int siblings = members.Count(o => o.stage == m.stage);
-                    result[m.name] = StageWeight(m.own, first, m.stage - low, m.final, siblings);
+                    result[m.name] = StageWeight(m.own, first, m.stage - low, siblings);
                 }
             }
             return result;
