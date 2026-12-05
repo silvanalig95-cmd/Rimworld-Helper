@@ -99,12 +99,19 @@ public static class ReviewIntegrationsTests
             ["Pluviophile"] = "Weather is kinda cozy", ["LightningRod"] = "SS Lightning Rod", ["LightningRodBasic"] = "SS Lightning Rod"
         };
         var lookup = new Regex("(?:GetNamedSilentFail|GetNamed)\\s*\\(\\s*\"([^\"]+)\"");
+        // Rimfolk's own defs as they stand in this repository (the catalogue holds the copy in the player's last mod list,
+        // without the newest).
+        var ownDefs = new HashSet<string>(StringComparer.Ordinal);
+        var defName = new Regex("<defName>([^<]+)</defName>");
+        foreach (var xml in Directory.GetFiles(Path.Combine(root, "Defs"), "*.xml", SearchOption.AllDirectories))
+            foreach (Match m in defName.Matches(File.ReadAllText(xml)))
+                ownDefs.Add(m.Groups[1].Value.Trim());
         var missing = new List<string>();
         foreach (var f in Directory.GetFiles(integ, "*.cs", SearchOption.AllDirectories))
             foreach (Match m in lookup.Matches(File.ReadAllText(f)))
             {
                 string def = m.Groups[1].Value;
-                if (!byName.ContainsKey(def) && !notSubscribed.ContainsKey(def)) missing.Add(Path.GetFileName(f) + ": " + def);
+                if (!byName.ContainsKey(def) && !ownDefs.Contains(def) && !notSubscribed.ContainsKey(def)) missing.Add(Path.GetFileName(f) + ": " + def);
             }
         C(missing.Count == 0, "every def an integration looks up by name is in the game, Rimfolk or the player's mods" + (missing.Count > 0 ? ": not " + string.Join(", ", missing) : ""));
         foreach (var kv in notSubscribed)
