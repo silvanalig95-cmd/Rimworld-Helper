@@ -35,9 +35,10 @@ public static class RoomUseTests
         C(!RoomUseMath.Private(null, false), "no role, not private");
 
         // The order rooms are tried in.
-        C(RoomUseMath.Rank(true, false) == 0 && RoomUseMath.Rank(true, true) == 0, "a room the game calls so comes first");
+        C(RoomUseMath.Rank(true, true) == 0, "a room the game calls so, with the colony's tables or games, comes first");
         C(RoomUseMath.Rank(false, true) == 1, "then a room that serves as one");
         C(RoomUseMath.Rank(false, false) == -1, "a room that is neither is left out");
+        C(RoomUseMath.Rank(true, false) == -1, "a room the game calls so by a table or game nobody owns (an old ruin's kitchen) is not the colony's and is left out");
         var order = RoomUseMath.Order(new[] { 1, 0, -1, 1, 0 }, new[] { 50, 20, 99, 80, 40 });
         C(order.SequenceEqual(new[] { 4, 1, 3, 0 }), "named first, larger first within each, the rest left out (" + string.Join(",", order) + ")");
         C(RoomUseMath.Order(new int[0], new int[0]).Count == 0, "no rooms, none tried");
@@ -73,6 +74,15 @@ public static class RoomUseTests
         rooms.Add(new R("the old dining hall", "DiningRoom", 2, 0, 40));
         dining = Read("DiningRoom", Dining);
         C(dining.SequenceEqual(new[] { "the old dining hall", "dining room with the altar" }), "a room the game calls a dining room first, even a smaller one (" + string.Join(", ", dining) + ")");
+        // The player's save Eastern Menistan (5 December 2026): an old ruin beyond the south wall, its kitchen with a steel
+        // table and stools nobody owns (the game names it a dining room by them), and another with games nobody owns.
+        rooms.RemoveAt(rooms.Count - 1);
+        rooms.Add(new R("the ruin's kitchen beyond the south wall", "DiningRoom", 0, 0, 100));
+        rooms.Add(new R("the ruin's games room", "RecRoom", 0, 0, 80));
+        dining = Read("DiningRoom", Dining);
+        C(dining.SequenceEqual(new[] { "dining room with the altar" }), "a larger ruin's room the game names a dining room is passed over for the colony's own (" + string.Join(", ", dining) + ")");
+        rec = Read("RecRoom", Rec);
+        C(rec.First() == "rec room" && !rec.Contains("the ruin's games room"), "and the same for recreation (" + string.Join(", ", rec) + ")");
 
         // The helpers in RoomUtil.
         string S(params string[] p) => File.ReadAllText(Path.Combine(new[] { root, "Source", "ColonyCouncil" }.Concat(p).ToArray()));

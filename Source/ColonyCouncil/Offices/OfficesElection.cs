@@ -625,8 +625,7 @@ namespace ColonyCouncil
             if (wait != null) return wait;
             chair = Chair(e, map);
             if (chair == null) return "CC_MeetWait_NoChair".Translate();
-            bool good = e.spot.IsValid && e.spot.InBounds(map) && e.spot.Standable(map) && chair.CanReach(e.spot, PathEndMode.Touch, Danger.None) && PlaySafety.Safe(chair, e.spot, map);
-            if (!good)
+            if (!CouncilMeeting.SpotHolds(map, e.spot, chair))
             {
                 if (!FindPlace(map, chair, out var spot, out var venue)) return "CC_MeetWait_NoVenue".Translate();
                 e.spot = spot;
@@ -901,10 +900,13 @@ namespace ColonyCouncil
         {
             var map = e.map;
             if (PlayOuts.WhyNotNow(map, false) != null) return;
-            if (!e.spot.IsValid || !e.spot.InBounds(map) || !e.spot.Standable(map))
+            // A spot saved in a room that is nobody's (an old ruin's beyond the walls, before 5 December 2026) is looked for
+            // again: the polls move to the colony's own table, and the message says so.
+            if (!e.spot.IsValid || !e.spot.InBounds(map) || !e.spot.Standable(map) || !RoomUtil.ColonysPlace(e.spot, map))
             {
                 var finder = Chair(e, map) ?? map.mapPawns.FreeColonistsSpawned.FirstOrDefault();
                 if (finder == null || !FindPlace(map, finder, out var spot, out var venue)) return;
+                if (e.spot.IsValid && spot != e.spot) pollsAnnounced = false;
                 e.spot = spot;
                 e.venue = venue;
             }

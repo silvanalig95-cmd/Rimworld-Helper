@@ -8,8 +8,8 @@ namespace ColonyCouncil
     /// game shows one role per room, the highest score: a dining table scores 12, a recreation building 7, an altar of the
     /// colony's faith at least 2000, a stove 28, a work bench 27. So a dining room with an altar shows as a temple, and a
     /// kitchen with a table as a kitchen. Where Rimfolk means "a room where people eat" or "a room for recreation" it reads
-    /// the room by its tables and games instead (RoomUtil.DiningRooms, RecRooms), the room the game calls so first. No game
-    /// types, so Tools/Tests checks it.
+    /// the room by its tables and games instead (RoomUtil.DiningRooms, RecRooms), the room the game calls so first, and only
+    /// with tables or games of the colony's. No game types, so Tools/Tests checks it.
     /// </summary>
     public static class RoomUseMath
     {
@@ -32,8 +32,20 @@ namespace ColonyCouncil
         /// <summary>People relax here: a recreation building of the colony's (one with a kind of recreation), and it isn't private.</summary>
         public static bool ServesAsRec(int recreation, bool privateRoom) => recreation > 0 && !privateRoom;
 
-        /// <summary>The order rooms are tried in: 0 the game calls it so, 1 it serves as one by what is in it, -1 neither.</summary>
-        public static int Rank(bool named, bool serves) => named ? 0 : serves ? 1 : -1;
+        /// <summary>
+        /// The order rooms are tried in: 0 the game calls it so, 1 it serves as one by what is in it, -1 neither. Either way
+        /// the tables or games must be the colony's own (<paramref name="serves"/>): the game names a room by a table nobody
+        /// owns, so an old ruin's kitchen beyond the walls shows as a dining room, and it is not the colony's (the player's
+        /// save Eastern Menistan, 5 December 2026: the council's vote was called to an ancient kitchen south of the walls).
+        /// </summary>
+        public static int Rank(bool named, bool serves) => !serves ? -1 : named ? 0 : 1;
+
+        /// <summary>
+        /// A place the colony can call its people to: the open air, or a room with something of the colony's in it or around
+        /// it (a table, a chair, a spot, a wall or a door it built). An old ruin's room, all of whose walls and furniture
+        /// belong to nobody, is not.
+        /// </summary>
+        public static bool ColonysPlace(bool openAir, int colonyBuildings) => openAir || colonyBuildings > 0;
 
         /// <summary>
         /// The rooms that count, as indices into the lists: the ones the game calls so first, then the ones that serve as

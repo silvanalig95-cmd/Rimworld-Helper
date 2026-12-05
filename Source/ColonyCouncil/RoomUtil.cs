@@ -75,6 +75,8 @@ namespace ColonyCouncil
         {
             public int tick;
             public bool dining, rec;
+            /// <summary>Buildings of the colony's in the room or around it (furniture, spots, its walls and doors).</summary>
+            public int own;
         }
 
         /// <summary>A room's reading, kept for a second of game time: the advisor, the wishes and the pressures ask often.</summary>
@@ -92,11 +94,27 @@ namespace ColonyCouncil
         /// <summary>The room serves as a rec room: it holds a recreation building of the colony's (one with a kind of recreation, as the game's rec room counts them), and isn't private.</summary>
         public static bool ServesAsRec(Room room) => room != null && UseOf(room).rec;
 
-        /// <summary>A room where people eat: the game calls it a dining room, or it serves as one.</summary>
-        public static bool IsDiningRoom(Room room) => room != null && (DiningRoom != null && room.Role == DiningRoom || ServesAsDining(room));
+        /// <summary>
+        /// A room where people eat: the game calls it a dining room, or it serves as one; either way with a table of the
+        /// colony's (an old ruin's kitchen, named so by a table nobody owns, is not one: RoomUseMath.Rank).
+        /// </summary>
+        public static bool IsDiningRoom(Room room) => DiningRank(room) >= 0;
 
-        /// <summary>A room for recreation: the game calls it a rec room, or it serves as one.</summary>
-        public static bool IsRecRoom(Room room) => room != null && (RecRoom != null && room.Role == RecRoom || ServesAsRec(room));
+        /// <summary>A room for recreation: the game calls it a rec room, or it serves as one; either way with a game of the colony's.</summary>
+        public static bool IsRecRoom(Room room) => room != null && RoomUseMath.Rank(RecRoom != null && room.Role == RecRoom, ServesAsRec(room)) >= 0;
+
+        /// <summary>
+        /// The colony can call its people to the cell: the open air, or a room with something of the colony's in it or around
+        /// it. An old ruin's room beyond the walls, all of it nobody's, is not (RoomUseMath.ColonysPlace): a meeting, an
+        /// election or a play-out is never held there.
+        /// </summary>
+        public static bool ColonysPlace(IntVec3 c, Map map)
+        {
+            if (map == null || !c.IsValid || !c.InBounds(map)) return false;
+            var room = c.GetRoom(map);
+            bool open = room == null || room.Dereferenced || !room.ProperRoom || room.IsHuge || room.PsychologicallyOutdoors;
+            return RoomUseMath.ColonysPlace(open, open ? 0 : UseOf(room).own);
+        }
 
         /// <summary>A room where people eat or relax together.</summary>
         public static bool IsCommonRoom(Room room) => IsDiningRoom(room) || IsRecRoom(room);
@@ -161,6 +179,7 @@ namespace ColonyCouncil
                         var t = things[i];
                         var d = t?.def;
                         if (d?.building == null || d.category != ThingCategory.Building || d.IsFrame || d.IsBlueprint || t.Faction != Faction.OfPlayer) continue;
+                        u.own++;
                         if (d.surfaceType == SurfaceType.Eat) tables++;
                         if (d.building.joyKind != null) games++;
                     }

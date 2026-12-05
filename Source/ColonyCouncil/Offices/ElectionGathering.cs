@@ -158,21 +158,22 @@ namespace ColonyCouncil
 
     /// <summary>
     /// Polling day: a colonist walks to the meeting place, stands at it a moment, and casts their vote. Gives up in
-    /// danger, when the polls are no longer open, or once they've voted; like any job, when drafted, downed or in need.
+    /// danger, when the polls are no longer open, once they've voted, or when the polls moved elsewhere (the next hour
+    /// calls them to the new place); like any job, when drafted, downed or in need.
     /// </summary>
     public class JobDriver_CastVote : JobDriver
     {
         public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 
-        private static bool Open(Pawn p)
+        private static bool Open(Pawn p, IntVec3 at)
         {
             var e = OfficeTracker.WithElectionOn(p?.Map)?.election;
-            return e != null && e.phase == ElectionPhase.Polling && !e.voted.Contains(p);
+            return e != null && e.phase == ElectionPhase.Polling && !e.voted.Contains(p) && (!e.spot.IsValid || e.spot == at);
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None || !Open(pawn));
+            this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None || !Open(pawn, job.targetA.Cell));
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);
             var mark = Toils_General.Wait(150, TargetIndex.A);
             mark.WithProgressBarToilDelay(TargetIndex.A);

@@ -229,7 +229,8 @@ namespace ColonyCouncil
 
         private static CouncilSettings Settings => ColonyCouncilMod.Settings;
 
-        public int TicksUntilMeeting => nextMeetingTick < 0 ? -1 : nextMeetingTick - Find.TickManager.TicksGame;
+        /// <summary>Until the next meeting is called; -1 while none is due, an ambition under way among them (MeetingMath.TicksUntilMeeting).</summary>
+        public int TicksUntilMeeting => MeetingMath.TicksUntilMeeting(nextMeetingTick, Find.TickManager.TicksGame, active != null);
 
         public bool CanCallMeetingNow(out string reason)
         {
@@ -547,6 +548,14 @@ namespace ColonyCouncil
             if (!m.reminded && now < m.scheduledTick && m.scheduledTick - now <= GenDate.TicksPerHour && m.scheduledTick - m.calledTick > GenDate.TicksPerHour * 3)
             {
                 m.reminded = true;
+                // A spot saved in a room that is nobody's (an old ruin's, before 5 December 2026) is looked for again, so the
+                // reminder points where the council will sit.
+                if (m.spot.IsValid && !RoomUtil.ColonysPlace(m.spot, m.map) && m.chair != null && m.chair.Spawned && m.chair.Map == m.map)
+                {
+                    bool found = CouncilMeeting.FindVenue(m.map, m.chair, out var spot, out var venue);
+                    m.spot = found ? spot : IntVec3.Invalid;
+                    m.venue = found ? venue : null;
+                }
                 string text = m.venue.NullOrEmpty() ? "CC_Meeting_ReminderNoVenue".Translate().Resolve() : "CC_Meeting_Reminder".Translate(m.venue.Named("VENUE")).Resolve();
                 var look = m.spot.IsValid ? new LookTargets(new TargetInfo(m.spot, m.map)) : LookTargets.Invalid;
                 Tell.Message(NewsKind.Colony, Importance.Notable, m.map, text, look, MessageTypeDefOf.SilentInput);
@@ -666,9 +675,7 @@ namespace ColonyCouncil
             meetingsHeld++;
         }
 
-        private static bool VenueStillGood(CouncilMeeting m, Pawn chair) =>
-            m.spot.IsValid && !m.venue.NullOrEmpty() && m.spot.InBounds(m.map) && m.spot.Standable(m.map) && chair != null
-            && chair.CanReach(m.spot, Verse.AI.PathEndMode.Touch, Danger.None) && PlaySafety.Safe(chair, m.spot, m.map);
+        private static bool VenueStillGood(CouncilMeeting m, Pawn chair) => !m.venue.NullOrEmpty() && CouncilMeeting.SpotHolds(m.map, m.spot, chair);
 
         /// <summary>The evening is gone: four hours past the set time, or night has come (the clock never starts one at night).</summary>
         private static bool EveningOver(CouncilMeeting m, int now) =>
