@@ -69,8 +69,8 @@ Rimfolk's part of the save, roughly: **3,323 KB** after a year, **4,160 KB** aft
 | `Hud/HudComponent.cs:stock` | the inventory panel's stock: one packed line (about 120 items, and the weapon and apparel kinds in storage) every six hours per home map, the last five; only while that panel is on | cap | 5 | 5 | 5 | 14.6 |
 | `Peoples/Events3/RoadGang.cs:road` | the road gang's road, two wide across the map, while its camp stands | fixed | 600 | 600 | 600 | 14.6 |
 | `Social/Groups/GroupTracker.cs:groups` | groups of 3 to 9, the dead and departed dropped daily, ended below two | cap | 6 | 6 | 6 | 14.6 |
+| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 458 | 458 | 458 | 14.3 |
 | `Social/Bonds.cs:pairs` | one short line per pair of colonists who met, pairs not both among the colony's people for 60 days dropped daily | pairs | 209 | 209 | 209 | 14.3 |
-| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 457 | 457 | 457 | 14.3 |
 | `CouncilGameComponent.cs:history` | a sample a day, 120 days | window | 60 | 120 | 120 | 14.1 |
 | `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent), WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 13.7 |
 | `Animals/AnimalBook.cs:marks` | a temperament for each named or bonded animal, AnimalNatureMath.MaxMarks at most, let go 120 days after last seen | cap | 30 | 60 | 150 | 13.2 |
