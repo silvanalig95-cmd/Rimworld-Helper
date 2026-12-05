@@ -54,6 +54,21 @@ namespace ColonyCouncil
     /// </summary>
     public static class GodPlacesMath
     {
+        // ================= The backdrop behind the large portrait =================
+
+        /// <summary>The game's kinds of room given over to worship or the dead (Ideology's worship room, a tomb).</summary>
+        public static readonly string[] WorshipRoles = { "WorshipRoom", "Tomb" };
+
+        /// <summary>
+        /// Whether a room holding a god's place counts as the god's for the backdrop behind the large portrait (C1; the
+        /// player's report, 5 December 2026: the waters god's backdrop behind someone asleep in the living room, where a
+        /// piece dedicated to it stands): a room given to worship or the dead, or one of no other kind (the place is what the
+        /// room is for). A bedroom, dining room, rec room, kitchen, workshop and the like stay what they are, whatever is
+        /// dedicated in them; there the god's backdrop shows only while someone prays at the place.
+        /// </summary>
+        public static bool RoomIsTheGods(string roleDefName) =>
+            string.IsNullOrEmpty(roleDefName) || roleDefName == "None" || roleDefName == "Room" || Array.IndexOf(WorshipRoles, roleDefName) >= 0;
+
         // ================= Who, and how many =================
 
         /// <summary>Someone who has turned toward a god lately (a moment, a dream, a vow) counts as seeking it for this many days.</summary>

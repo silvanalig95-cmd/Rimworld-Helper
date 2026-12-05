@@ -169,6 +169,14 @@ public static class GodPlacesTests
         C(reader.Contains("Worship.IsPriest(p)) return \"priest\";"), "the colony's own priest is painted as a priest (C4)");
         string backdrops = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "UI", "Faces", "Backdrops.cs"));
         C(backdrops.Contains("GodPlaces.DomainAt(p)"), "the backdrop knows when someone is at a god's place (C1)");
+        C(GodPlacesMath.RoomIsTheGods("WorshipRoom") && GodPlacesMath.RoomIsTheGods("Tomb") && GodPlacesMath.RoomIsTheGods("") && GodPlacesMath.RoomIsTheGods(null)
+          && GodPlacesMath.RoomIsTheGods("None") && GodPlacesMath.RoomIsTheGods("Room"),
+            "a worship room, a tomb or a room of no other kind holding a god's place is the god's for the backdrop");
+        C(!GodPlacesMath.RoomIsTheGods("DiningRoom") && !GodPlacesMath.RoomIsTheGods("RecRoom") && !GodPlacesMath.RoomIsTheGods("Bedroom")
+          && !GodPlacesMath.RoomIsTheGods("Barracks") && !GodPlacesMath.RoomIsTheGods("Kitchen") && !GodPlacesMath.RoomIsTheGods("Workshop"),
+            "a living room, bedroom, kitchen or workshop with a dedicated piece in it keeps its own backdrop (the player's report, 5 December 2026)");
+        C(places.Contains("!room.PsychologicallyOutdoors && GodPlacesMath.RoomIsTheGods(room.Role?.defName)"),
+            "and the game asks it before giving someone in the room the god's backdrop");
         return n;
     }
 }

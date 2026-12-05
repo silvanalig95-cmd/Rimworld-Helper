@@ -406,8 +406,9 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The domain of the god whose place someone is at, for the backdrop behind their portrait (C1): praying, keeping a
-        /// rite or swearing at a god's place; else standing indoors in the room of one (its temple, the god's first); else
-        /// "" (a god with no domain too).
+        /// rite or swearing at a god's place; else standing indoors in the room of one when the room is given to it (a worship
+        /// room, a tomb, or a room of no other kind: GodPlacesMath.RoomIsTheGods; a temple's god first), never in a bedroom,
+        /// dining room or the like where a piece is dedicated; else "" (a god with no domain too).
         /// </summary>
         public static string DomainAt(Pawn p)
         {
@@ -420,7 +421,7 @@ namespace ColonyCouncil
             if (g == null)
             {
                 var room = p.PositionHeld.GetRoom(map);
-                if (room != null && !room.PsychologicallyOutdoors)
+                if (room != null && !room.PsychologicallyOutdoors && GodPlacesMath.RoomIsTheGods(room.Role?.defName))
                 {
                     var here = b.shrines.Where(s => s != null && !s.pending && s.Live && s.thing.Map == map && s.thing.GetRoom() == room).Select(s => s.thing)
                         .OrderByDescending(Shrines.IsTemple).FirstOrDefault();

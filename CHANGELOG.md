@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The gods' backdrops only at their places
+
+*5 December 2026, version 0.418.2*
+
+- A sculpture, altar or shrine dedicated to a god no longer puts that god's backdrop behind everyone in its room. In a bedroom, dining room, rec room, kitchen or workshop with a dedicated piece, people keep the backdrop of the room they are in.
+- The god's backdrop shows while someone prays, keeps a rite or swears at its place, and for anyone in a room given to the god: a worship room, a tomb, or a room with no other use.
+
 ## What others are doing, as RimHUD shows your own
 
 *4 December 2026, version 0.418.1*
