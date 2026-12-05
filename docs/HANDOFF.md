@@ -1242,6 +1242,20 @@ most sense." So, in this order, three builds at a time:
   `CampGround.stage`, `lies`, `CampHold.added`. Left: `Choose` may run twice for one arrival (the real share a little
   above the simulation); tribal camps get no forge or remedies' shelf (medieval research); the recipes at the workshops,
   the hearth's supper and the cards' look are only seen in the game.
+- **Open (5 December 2026, the player's report, waiting for their files): a sea view behind a colonist in their living
+  room.** The player, with a screenshot (Cait asleep; behind her large portrait a backdrop of the sea and a lighthouse):
+  "i have a bunch of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in
+  the living room? what information do you need to correctly apply the new backgrounds?" What the code says
+  (`BackdropMath.Choose`): an outdoors backdrop is never used in a room. So in a room this picture is one of three: its
+  record says `place` room (its `rooms` naming this kind of room, or one of the kinds `RoleFallbacks` maps it to, or
+  only `contents` the room shares); its `place` is missing or plain, so it is a "plain ground" used in any room with
+  no backdrop of its own kind; or it is a room with a big window, and the tall portrait shows only the middle of a wide
+  picture (`PortraitPictureMath.BackdropPart`). No mod adds a "living room": the game calls such a room Dining room,
+  Rec room, Bedroom, Barracks or none. Asked for: the backdrop's name (the portrait's right-click "Delete this backdrop
+  for good..." names its file; then Cancel), the room's kind (the game's room stats), `library\records.xml`,
+  `library\missing.csv` and the new backdrop pictures. Offered, not built: "About this picture" also showing the backdrop,
+  what its record says it shows and why it was chosen for this room. If the records are wrong, the fix is in Rimfolk
+  Studio's lists or Update-PortraitLibrary (a prompt for its chat).
 - **Fixed (4 December 2026, 0.418.1, the player's report): what others are doing, in RimHUD's style.** The player,
   with two screenshots (Rimfolk's RimHUD line "Doing ... At their camp: standing." on the right beside Equipped, and
   RimHUD's own "Activity: <bold>Cleaning trash</bold>"): "the actions of the NPCs are still right-aligned, they should be
