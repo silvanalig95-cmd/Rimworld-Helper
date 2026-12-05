@@ -1291,6 +1291,22 @@ most sense." So, in this order, three builds at a time:
   are in force and at least one can be declared now (`CannotEnact` null), with how many places are free ("1 decree
   place free" / "2 decree places free"); the tooltip lists what can be declared, the needed ones first; a click opens
   the Decrees page; a setting to switch it off. Waiting for the player's go.
+- **To do when the player asks (5 December 2026): the signal fire for a bounty laid by the mailbag.** The player: "For
+  to do, when a bonfire is lit for a bounty, the placement should be nearby to kind of the mailbag. So, because
+  otherwise I had it just once, a pawn put it really quite far away from the base where my corpses are standing, so I
+  don't know. Makes sense to have some orientation that's usually close to where I want this stuff to be, like the
+  mailbag." What is there: every signal fire (a bounty or other hired work sent by fire, `Services/Services.cs`; a
+  defence pact's call, `Diplomacy/PactCalls.cs`) takes its cell from `PactCalls.FireCell`, whose comment and texts say
+  "by the gate", but it starts from the game's `DropCellFinder.TradeDropSpot`, not the gate. Without an orbital trade
+  beacon or a powered comms console (a colony calling by fire mostly has neither) that is a random cell within about
+  eight cells of a randomly picked building of the colony, any wall, fence or outlying building, picked anew each time;
+  so the fire can land at the far edge of the base. This is half a bug (the fire was meant to go by the gate).
+  Proposed: `FireCell` starts from the colony's mailbag (`Outbox.Bag`, the one nearest the gate), else the gate
+  (`PlaySpots.GateCell`), else the trade drop spot as now; it keeps off the three rings round the mailbag where couriers
+  set goods down (`CarrierMath`'s ring), so the nearest fitting cell four to nine cells from the bag, under the sky, on
+  open ground with nothing lying on it and not in a growing zone, that the one carrying the wood can reach. The same for
+  all signal fires (they share the cell), and the texts' "by the gate" stays true or reads "by the mailbag" where there
+  is one. A test of the order (mailbag, gate, trade spot). Nothing to add from other mods. Waiting for the player's go.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living
