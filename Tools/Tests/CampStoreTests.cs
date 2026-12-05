@@ -154,7 +154,7 @@ public static class CampStoreTests
         C(food > silver && medicine > silver && silver > logs && logs > stone, "food and medicine first, then what is worth most for its weight, the bulky and cheap last");
         C(CampDayMath.TakeFirst(false, false, 1e9f) < food, "however precious, never before their food");
         string life = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "Camps", "CampLife.cs"));
-        C(life.Contains("TakeGoods(carriers.Concat(") && life.Contains("MassUtility.FreeSpace") && life.Contains("t.SetForbidden(false, false);")
+        C(life.Contains("TakeGoods(Bearers(false));") && life.Contains("a.RaceProps.packAnimal") && life.Contains("MassUtility.FreeSpace") && life.Contains("t.SetForbidden(false, false);")
           && !life.Contains("carriers.RandomElement().inventory.innerContainer.TryAdd(t)"),
             "shared out among the packs and pack animals by what each can carry; what nobody can carry left for anyone");
         C(File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Camps.xml")).Contains("<CC_CampLeft_Uncarried>"), "and the leaving message says what was left");
