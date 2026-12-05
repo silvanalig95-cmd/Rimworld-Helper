@@ -23,6 +23,32 @@ namespace ColonyCouncil
         Market
     }
 
+    /// <summary>Whose stay a group's is, for how its mood moves its end (NpcMind.EndOf).</summary>
+    public enum NpcStayKind
+    {
+        None,
+        /// <summary>A camp: its days.</summary>
+        Camp,
+        /// <summary>The game's visitors and a trade caravan: their hours at their spot.</summary>
+        GameVisit,
+        /// <summary>Rimfolk's own visit: a stop on the way, or hours at the gate when nothing was asked.</summary>
+        Visit,
+        /// <summary>Rimfolk's visitors given a bed for their nights: they go on at first light.</summary>
+        Guests,
+        /// <summary>An envoy's season.</summary>
+        Envoy,
+        /// <summary>A feast's guests, from the night after the meal.</summary>
+        Feast,
+        /// <summary>Hospitality's guests (its own, and those the colony invited whom it sends home).</summary>
+        Hospitality,
+        /// <summary>A party at the gate waiting for the colony's own to come out to them (a match's escort, a ward's kin): their patience.</summary>
+        Waiting,
+        /// <summary>A stay a story keeps to its own clock (a letter's time, the speaker sent out at once): never moved.</summary>
+        Story,
+        /// <summary>The colony's hired hands and guards on contract, a war band standing by: not visitors, never moved.</summary>
+        Contract
+    }
+
     /// <summary>How someone feels about their stay so far, in four steps.</summary>
     public enum NpcMood
     {
@@ -536,6 +562,95 @@ namespace ColonyCouncil
 
         /// <summary>A group is looked at for leaving sooner or staying longer once it has stayed this many hours.</summary>
         public const int ShiftAfterHours = 4;
+
+        // ---------------- Every kind of visit's stay (the player, 5 December 2026: "on all the visitors") ----------------
+
+        /// <summary>The most a stay of this kind moves either way, in hours: a camp's and an envoy's a day, a visit's a few hours.</summary>
+        public static int MostHours(NpcStayKind k)
+        {
+            switch (k)
+            {
+                case NpcStayKind.Camp:
+                case NpcStayKind.Envoy:
+                    return 24;
+                case NpcStayKind.GameVisit:
+                case NpcStayKind.Hospitality:
+                    return 6;
+                case NpcStayKind.Guests:
+                    return 4;
+                case NpcStayKind.Visit:
+                case NpcStayKind.Feast:
+                case NpcStayKind.Waiting:
+                    return 3;
+                default:
+                    return 0;
+            }
+        }
+
+        /// <summary>The least left of a stay of this kind made shorter, in hours.</summary>
+        public static int FloorHours(NpcStayKind k)
+        {
+            switch (k)
+            {
+                case NpcStayKind.Envoy: return 12;
+                case NpcStayKind.Camp: return 6;
+                case NpcStayKind.Waiting: return 3;
+                case NpcStayKind.GameVisit:
+                case NpcStayKind.Hospitality:
+                case NpcStayKind.Feast:
+                    return 2;
+                default:
+                    return 1;
+            }
+        }
+
+        /// <summary>A stay of this kind follows its group's mood: every visit; never the colony's hired hands and guards, a war band, or a stay a story keeps to its own clock.</summary>
+        public static bool Moves(NpcStayKind k) => k != NpcStayKind.None && k != NpcStayKind.Story && k != NpcStayKind.Contract;
+
+        /// <summary>
+        /// How much sooner (negative) or longer a stay of this kind runs, in ticks (<see cref="Shift"/> by the kind's own
+        /// most and floor): never sooner while a beat of its story is under way (<paramref name="beat"/>) or while its own
+        /// story reads the stay as good (<paramref name="storyMood"/> 1: an envoy's word for it); never longer when the story
+        /// reads it as poor (-1), nor past the colony's limit (<paramref name="room"/>, the ticks more it allows).
+        /// </summary>
+        public static int ShiftFor(NpcStayKind k, float groupMood, float metShare, int ticksLeft, int ticksStayed, int room, int storyMood, bool beat, int ticksPerHour = 2500)
+        {
+            if (!Moves(k)) return 0;
+            int s = Shift(groupMood, metShare, ticksLeft, ticksStayed, MostHours(k) * ticksPerHour, FloorHours(k) * ticksPerHour);
+            if (s < 0 && (beat || storyMood > 0)) return 0;
+            if (s > 0)
+            {
+                if (storyMood < 0) return 0;
+                s = Math.Min(s, Math.Max(0, room));
+            }
+            return s;
+        }
+
+        /// <summary>A visit of Rimfolk's moves with its mood unless it waits on the colony's letter (the letter is its beat): guests for the night, a stop on the way, hours at the gate with nothing asked.</summary>
+        public static NpcStayKind VisitKindOf(VisitKind k, bool letter) =>
+            k == VisitKind.Stay ? NpcStayKind.Guests : k == VisitKind.Pass || !letter ? NpcStayKind.Visit : NpcStayKind.Story;
+
+        /// <summary>
+        /// A party at the gate has waited long enough (<paramref name="waited"/> of <paramref name="wait"/>, with
+        /// <paramref name="patience"/> more or less by its mood): a wait made shorter never runs out while the colony's own is
+        /// on the way out to them (<paramref name="comingOut"/>, the errand's beat), before the story's own wait is through.
+        /// </summary>
+        public static bool PatienceOver(int waited, int wait, int patience, bool comingOut)
+        {
+            if (waited <= wait + patience) return false;
+            return !(comingOut && patience < 0 && waited <= wait);
+        }
+
+        // ---------------- Their wants in the game's own mood ----------------
+
+        /// <summary>The stage of the want's memory (Rimfolk_GuestWantMet, Rimfolk_GuestWantMissed): the wants in order; -1 none.</summary>
+        public static int ThoughtStage(NpcWant w) => w == NpcWant.None ? -1 : (int)w - 1;
+
+        /// <summary>
+        /// The game's mood (0 to 1) without what their wants' own memories add to it (<paramref name="ownOffset"/>, in mood
+        /// points), so the stay's mood counts each want met or open once (<see cref="StayMood"/>), not again through the game's.
+        /// </summary>
+        public static float WithoutOwn(float game, float ownOffset) => game < 0f ? game : Clamp(game - ownOffset / 100f, 0f, 1f);
 
         // ---------------- What they remember ----------------
 

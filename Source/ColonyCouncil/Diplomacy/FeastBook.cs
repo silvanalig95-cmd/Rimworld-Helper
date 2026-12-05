@@ -148,6 +148,8 @@ namespace ColonyCouncil
         /// <summary>Where the guests keep about now and how far (Feasts.Focus), for those in Hospitality's care.</summary>
         public IntVec3 focus = IntVec3.Invalid;
         public float focusRadius = 6f;
+        /// <summary>When the guests set off after the night, moved by how they feel about their stay (NpcMind); -1: at first light.</summary>
+        public int leaveAt = -1;
 
         public bool Live => stage != FeastStage.Done;
 
@@ -212,6 +214,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref offWhy, "offWhy");
             Scribe_Values.Look(ref focus, "focus", IntVec3.Invalid);
             Scribe_Values.Look(ref focusRadius, "focusRadius", 6f);
+            Scribe_Values.Look(ref leaveAt, "leaveAt", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 guests ??= new List<FeastGuest>();

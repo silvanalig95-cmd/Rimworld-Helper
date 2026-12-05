@@ -78,6 +78,8 @@ namespace ColonyCouncil
         public int agreed = -1, due = -1, since = -1, until = -1;
         /// <summary>The colony asked for them by letter (else they offered).</summary>
         public bool asked;
+        /// <summary>The season's end was moved once by how they feel about their stay (NpcMind).</summary>
+        public bool moodShifted;
         public Building_Bed bed;
         public float score;
         public int letters;
@@ -111,6 +113,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref since, "since", -1);
             Scribe_Values.Look(ref until, "until", -1);
             Scribe_Values.Look(ref asked, "asked");
+            Scribe_Values.Look(ref moodShifted, "moodShifted");
             Scribe_References.Look(ref bed, "bed");
             Scribe_Values.Look(ref score, "score");
             Scribe_Values.Look(ref letters, "letters");

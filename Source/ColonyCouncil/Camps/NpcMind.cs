@@ -95,6 +95,25 @@ namespace ColonyCouncil
         }
     }
 
+    /// <summary>
+    /// A visitor's memory of a want of their stay, met or missed (Rimfolk_GuestWantMet, Rimfolk_GuestWantMissed; the want is
+    /// the stage, NpcMindMath.ThoughtStage): each want its own row in their mood, never merged with another. Its size is
+    /// the def's own, not scaled by the colony's reward strength or standards: it is a guest's stay, not the colony's life.
+    /// </summary>
+    public class Thought_GuestWant : Thought_Memory, ICouncilMood
+    {
+        public float OwnOffset() => base.MoodOffset();
+
+        public bool Scaled
+        {
+            set { }
+        }
+
+        public override float MoodOffset() => OwnOffset();
+
+        public override bool GroupsWith(Thought other) => base.GroupsWith(other) && other.CurStageIndex == CurStageIndex;
+    }
+
     /// <summary>The stays of the people on the colony's maps and what they remember of earlier ones (NpcMind).</summary>
     public class NpcMindBook : GameComponent
     {
@@ -515,7 +534,7 @@ namespace ColonyCouncil
                 var w = Serves(s, p, d, job);
                 if (w != NpcWant.None && ran >= NpcMindMath.MetAfter)
                 {
-                    s.SetMet(w);
+                    Met(s, p, w);
                     if (Rand.Chance(NpcMindMath.WantLineChance)) Say(p, "met", "want:" + w);
                     if (other != null && other.IsColonist) Remembered(p, other);
                 }
@@ -541,7 +560,62 @@ namespace ColonyCouncil
         public static void Bought(Pawn p)
         {
             var s = On ? StayOf(p) : null;
-            if (s != null && s.Opens(NpcWant.Market)) s.SetMet(NpcWant.Market);
+            if (s != null && s.Opens(NpcWant.Market)) Met(s, p, NpcWant.Market);
+        }
+
+        // ---------------- Their wants in the game's own mood ----------------
+
+        private static ThoughtDef metDef, missedDef;
+        private static bool thoughtsLooked;
+
+        private static void LookThoughts()
+        {
+            if (thoughtsLooked) return;
+            thoughtsLooked = true;
+            metDef = DefDatabase<ThoughtDef>.GetNamedSilentFail("Rimfolk_GuestWantMet");
+            missedDef = DefDatabase<ThoughtDef>.GetNamedSilentFail("Rimfolk_GuestWantMissed");
+        }
+
+        /// <summary>A want met: so marked, and a short good memory of the game's own, naming it.</summary>
+        private static void Met(NpcStay s, Pawn p, NpcWant w)
+        {
+            if (!s.Opens(w)) return;
+            s.SetMet(w);
+            LookThoughts();
+            GiveMemory(p, metDef, w);
+        }
+
+        /// <summary>
+        /// A memory of a want (Rimfolk_GuestWantMet or Rimfolk_GuestWantMissed, at the want's own stage): only for someone
+        /// with a mood the game keeps, and while Rimfolk may touch moods at all.
+        /// </summary>
+        private static void GiveMemory(Pawn p, ThoughtDef def, NpcWant w)
+        {
+            int stage = NpcMindMath.ThoughtStage(w);
+            var memories = p?.needs?.mood?.thoughts?.memories;
+            if (def?.stages == null || stage < 0 || stage >= def.stages.Count || memories == null || p.Dead) return;
+            if (!(ColonyCouncilMod.Settings?.MoodEffects ?? true)) return;
+            try
+            {
+                if (ThoughtMaker.MakeThought(def, stage) is Thought_Memory m) memories.TryGainMemory(m);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("a person's want in their mood", e);
+            }
+        }
+
+        /// <summary>What their wants' own memories add to the game's mood for them now, in mood points (counted once in the stay's mood, not twice).</summary>
+        private static float OwnOffset(Pawn p)
+        {
+            var memories = p?.needs?.mood?.thoughts?.memories?.Memories;
+            if (memories == null) return 0f;
+            LookThoughts();
+            float x = 0f;
+            foreach (var m in memories)
+                if (m?.def != null && (m.def == metDef || m.def == missedDef))
+                    x += m.MoodOffset();
+            return x;
         }
 
         /// <summary>A want met with a colonist: a little more warmth between the two in the outsiders' book, and at their camp.</summary>
@@ -825,7 +899,8 @@ namespace ColonyCouncil
         /// <summary>Their mood for the stay this hour (NpcMindMath.StayMood): the game's own, their wants met or open late in the stay, their last stay, a quarrel lately.</summary>
         private static void Feel(NpcStay s, Pawn p, Camp camp, int now)
         {
-            float game = p.needs?.mood?.CurLevelPercentage ?? -1f;
+            // The game's mood without their wants' own memories: each want met or open counts once, here.
+            float game = NpcMindMath.WithoutOwn(p.needs?.mood?.CurLevelPercentage ?? -1f, OwnOffset(p));
             bool late = camp != null ? camp.DaysHere >= 1.5f : now - s.arrived >= GenDate.TicksPerHour * 10;
             int open = late ? s.Wants - s.Met : 0;
             s.mood = NpcMindMath.StayMood(game, s.Met, open, s.back, now - s.quarrelled < NpcMindMath.QuarrelHours * GenDate.TicksPerHour);
@@ -859,45 +934,178 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A group's stay a little shorter when it is unhappy, a little longer when it is content and has had half of what it
-        /// came for (NpcMindMath.Shift), once a stay, after its first hours: a camp's days, the game's visitors' and a
-        /// caravan's hours at their spot. Told in a message.
+        /// came for (NpcMindMath.ShiftFor), once a stay, after its first hours, wherever its stay ends (<see cref="EndOf"/>):
+        /// a camp's days, the game's visitors' and a caravan's hours at their spot, Rimfolk's visits and guests for the night,
+        /// an envoy's season, a feast's night after the meal, Hospitality's guests, a party's patience at the gate. Never a
+        /// beat of its story cut, never past the colony's limit. Told in a message.
         /// </summary>
         private static void Shift(NpcMindBook book, int key, Group g, int now)
         {
             if (g.people.Count == 0 || book.shifted.Contains(key)) return;
             int arrived = g.people.Min(x => x.s.arrived);
             if (now - arrived < NpcMindMath.ShiftAfterHours * GenDate.TicksPerHour) return;
-            var moods = g.people.Where(x => x.s.mood >= 0f).Select(x => x.s.mood).ToList();
+            var end = EndOf(g, now);
+            if (end == null || end.left <= 0 || !NpcMindMath.Moves(end.kind)) return;
+            var who = end.who ?? g.people.Select(x => x.p).ToList();
+            var stays = who.Select(StayOf).Where(s => s != null && !s.leaving).ToList();
+            var moods = stays.Where(s => s.mood >= 0f).Select(s => s.mood).ToList();
             if (moods.Count == 0) return;
             float mood = moods.Average();
-            int wants = g.people.Sum(x => x.s.Wants), met = g.people.Sum(x => x.s.Met);
+            int wants = stays.Sum(s => s.Wants), met = stays.Sum(s => s.Met);
             float share = wants == 0 ? 1f : (float)met / wants;
-            var who = g.people.Select(x => x.p).ToList();
-            string faction = g.faction?.Name ?? "?";
+            int shift = NpcMindMath.ShiftFor(end.kind, mood, share, end.left, end.stayed, end.room, end.storyMood, end.beat);
+            if (shift == 0) return;
+            end.apply(shift);
+            book.shifted.Add(key);
+            var map = g.camp?.map ?? who.FirstOrDefault(x => x?.Map != null)?.Map;
+            string faction = string.Join(", ", who.Select(x => x?.Faction).Where(f => f != null).Distinct().Select(f => f.Name));
+            if (faction.NullOrEmpty()) faction = g.faction?.Name ?? "?";
+            string words = g.camp != null ? shift < 0 ? "CC_NpcMind_CampSooner" : "CC_NpcMind_CampLonger"
+                : end.kind == NpcStayKind.Waiting ? shift < 0 ? "CC_NpcMind_WaitSooner" : "CC_NpcMind_WaitLonger"
+                : shift < 0 ? "CC_NpcMind_Sooner" : "CC_NpcMind_Longer";
+            string text = words.Translate((g.camp?.Label ?? "").Named("NAME"), faction.Named("FACTION")).Resolve();
+            Tell.Message(NewsKind.World, Importance.Notable, map, text, new LookTargets(who), shift < 0 ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.PositiveEvent);
+        }
+
+        /// <summary>
+        /// Where a group's stay ends and how it is moved: what is left of it and how long it has run (ticks), how much longer
+        /// the colony's limit allows, how its own story reads it, whether a beat of it is under way, and the change itself.
+        /// </summary>
+        private sealed class StayEnd
+        {
+            public NpcStayKind kind;
+            public int left, stayed, room = int.MaxValue;
+            /// <summary>The stay's own story's word for it (an envoy's: 1 good, -1 poor, 0 neither).</summary>
+            public int storyMood;
+            /// <summary>A beat of its story is under way: never sooner now.</summary>
+            public bool beat;
+            /// <summary>Everyone whose stay counts (a feast's guests of every people), when not just this group.</summary>
+            public List<Pawn> who;
+            public Action<int> apply;
+        }
+
+        /// <summary>
+        /// Where this group's stay ends now, or null when nothing of it moves now: not yet its idle part (a feast before its
+        /// night, a visit waiting on the colony's letter), or a story's own clock (a ransom's messenger and an envoy's runner
+        /// keep their letter's time; a parley's and an oath's party wait only for the speaker who goes out to them), or not a
+        /// visit at all (the colony's hired hands and guards on contract, a war band standing by).
+        /// </summary>
+        private static StayEnd EndOf(Group g, int now)
+        {
             if (g.camp != null)
             {
                 var c = g.camp;
-                if (c.phase != CampPhase.Living || c.holding || c.untilTick == int.MaxValue || c.packingFor != null || c.arrivedTick < 0) return;
-                int shift = NpcMindMath.Shift(mood, share, c.untilTick - now, now - c.arrivedTick, GenDate.TicksPerDay, GenDate.TicksPerHour * 6);
-                // The colony's limit on their stay holds: never longer than it.
-                if (shift == 0 || shift > 0 && c.termLimit) return;
-                c.untilTick += shift;
-                book.shifted.Add(key);
-                string text = (shift < 0 ? "CC_NpcMind_CampSooner" : "CC_NpcMind_CampLonger").Translate(c.Label.Named("NAME"), faction.Named("FACTION")).Resolve();
-                Tell.Message(NewsKind.World, Importance.Notable, c.map, text, new LookTargets(who), shift < 0 ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.PositiveEvent);
-                return;
+                if (c.phase != CampPhase.Living || c.holding || c.untilTick == int.MaxValue || c.packingFor != null || c.arrivedTick < 0) return null;
+                // The colony's limit on their stay holds: never longer than it (c.termLimit).
+                return new StayEnd { kind = NpcStayKind.Camp, left = c.untilTick - now, stayed = now - c.arrivedTick, room = c.termLimit ? 0 : int.MaxValue, apply = s => c.untilTick += s };
             }
             var lord = g.lord;
-            if (!(lord?.LordJob is LordJob_VisitColony) && !(lord?.LordJob is LordJob_TradeWithColony)) return;
-            var timer = StayTimer(lord, out var data);
-            if (timer == null) return;
-            int s2 = NpcMindMath.Shift(mood, share, timer.TicksLeft, lord.ticksInToil, GenDate.TicksPerHour * 6, GenDate.TicksPerHour * 2);
-            // Never sooner while a story of Rimfolk's holds one of them (a dilemma, a caller's task, a visit playing out).
-            if (s2 == 0 || s2 < 0 && who.Any(VisitorTrade.HeldByStory)) return;
-            data.ticksPassed = Math.Max(0, data.ticksPassed - s2);
-            book.shifted.Add(key);
-            string words = (s2 < 0 ? "CC_NpcMind_Sooner" : "CC_NpcMind_Longer").Translate(faction.Named("FACTION")).Resolve();
-            Tell.Message(NewsKind.World, Importance.Notable, lord.Map, words, new LookTargets(who), s2 < 0 ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.PositiveEvent);
+            var first = g.people[0].p;
+            if (lord?.LordJob == null || first?.Map == null) return null;
+            // A feast's guests and an envoy, in their own group or in Hospitality's care: the feast's night, the envoy's season.
+            var feast = Feasts.Of(first);
+            if (feast != null) return FeastEnd(feast, first.Map, now);
+            var envoy = Envoys.Of(first);
+            if (envoy != null) return EnvoyEnd(envoy, lord, now);
+            var job = lord.LordJob;
+            var who = g.people.Select(x => x.p).ToList();
+            // Never sooner while a story of Rimfolk's holds one of them (a dilemma, a caller's task, a visit playing out, a god's stranger).
+            bool held = who.Any(VisitorTrade.HeldByStory);
+            if (InvitedGuests.Hosted(lord))
+            {
+                // Hospitality's guests (its own, and those the colony invited): its own clock for their stay, a season and a day at most.
+                var timer = InvitedGuests.StayTimer(lord, out var data);
+                if (timer == null) return null;
+                int left = timer.TicksLeft, stayed = data.ticksPassed;
+                return new StayEnd
+                {
+                    kind = NpcStayKind.Hospitality, left = left, stayed = stayed, room = Mathf.RoundToInt(InvitedGuestsMath.MaxHours * GenDate.TicksPerHour) - stayed - left, beat = held,
+                    apply = s => data.ticksPassed = Math.Max(0, data.ticksPassed - s)
+                };
+            }
+            if (job is LordJob_VisitColony || job is LordJob_TradeWithColony)
+            {
+                // The game's visitors and a caravan: the game's own clock for their hours at their spot.
+                var timer = StayTimer(lord, out var data);
+                if (timer == null) return null;
+                return new StayEnd { kind = NpcStayKind.GameVisit, left = timer.TicksLeft, stayed = lord.ticksInToil, beat = held, apply = s => data.ticksPassed = Math.Max(0, data.ticksPassed - s) };
+            }
+            if (job is LordJob_RimfolkVisit v) return VisitEnd(VisitorTracker.Instance?.Get(v.tripId), lord, held, now);
+            if (job is LordJob_MatchEscort m) return Patience(m.arrived, Mathf.RoundToInt(MatchMath.EscortWaitHours * MatchMath.HourTicks), m.patience, s => m.patience += s, who, now);
+            if (job is LordJob_WardParty w) return Patience(w.arrived, Mathf.RoundToInt(WardMath.KinWaitHours * GenDate.TicksPerHour), w.patience, s => w.patience += s, who, now);
+            return null;
+        }
+
+        /// <summary>
+        /// One of Rimfolk's visits at its spot (VisitorTracker): guests for the night go on at first light (a few hours either
+        /// way, never another night); a stop on the way and hours at the gate with nothing asked end after their hours (at the
+        /// gate never past the longest wait). A visit waiting on the colony's letter waits for its answer: that is its beat. A
+        /// hunt under way or something being brought out to them still holds them (VisitorTracker's own rule).
+        /// </summary>
+        private static StayEnd VisitEnd(VisitorTrip t, Lord lord, bool held, int now)
+        {
+            if (t == null || t.lord != lord || t.state != VisitState.Here || t.arrived < 0) return null;
+            var kind = NpcMindMath.VisitKindOf(t.kind, t.letterId != -2);
+            if (!NpcMindMath.Moves(kind)) return null;
+            if (t.kind == VisitKind.Stay)
+            {
+                if (t.leaveAt < 0) return null;
+                return new StayEnd { kind = kind, left = t.leaveAt - now, stayed = now - t.arrived, beat = held, apply = s => t.leaveAt += s };
+            }
+            int hours = Mathf.RoundToInt(t.hours * GenDate.TicksPerHour);
+            return new StayEnd
+            {
+                kind = kind, left = t.arrived + hours - now, stayed = now - t.arrived, room = t.kind == VisitKind.Wait ? VisitorMath.MaxWaitTicks - hours : int.MaxValue, beat = held,
+                apply = s => t.hours += s / (float)GenDate.TicksPerHour
+            };
+        }
+
+        /// <summary>
+        /// A feast's guests (of every people, in their own groups or Hospitality's): the day's beats (the greeting at the
+        /// gate, the contests, the meal) are the feast's own; only the night after the meal moves, from first light, never
+        /// past the night's hours or the feast's days, and never sooner while the prize is still to be carried.
+        /// </summary>
+        private static StayEnd FeastEnd(GuestFeast p, Map map, int now)
+        {
+            if (p.stage != FeastStage.Night || p.nightAt < 0 || p.leaveAt >= 0 || p.arrived < 0) return null;
+            int leave = FeastMath.LeaveTick(now, GenLocalDate.DayTick(map), p.nightAt);
+            return new StayEnd
+            {
+                kind = NpcStayKind.Feast, left = leave - now, stayed = now - p.arrived, room = FeastMath.Room(leave, p.nightAt, p.arrived), beat = p.champion != null && !p.prizeGiven,
+                who = p.AllGuests.Where(x => x != null && x.Spawned && x.Map == map).ToList(), apply = s => p.leaveAt = leave + s
+            };
+        }
+
+        /// <summary>
+        /// An envoy's season (Envoys), once: never sooner while the envoy's own report of the stay (Envoys.Mood) is good,
+        /// never longer while it is poor, never sooner while they sit in at a meeting or hand over a letter, and never past
+        /// a season and a day. In Hospitality's care, its own end is put off as much, so it never comes first.
+        /// </summary>
+        private static StayEnd EnvoyEnd(EnvoyStay s, Lord lord, int now)
+        {
+            if (s.stage != EnvoyStage.Staying || s.moodShifted || s.since < 0 || s.until < 0) return null;
+            var word = Envoys.Mood(s);
+            return new StayEnd
+            {
+                kind = NpcStayKind.Envoy, left = s.until - now, stayed = now - s.since, room = EnvoyMath.LongestTicks - (s.until - s.since),
+                storyMood = word == EnvoyMood.Content ? 1 : word == EnvoyMood.Offended ? -1 : 0, beat = Envoys.AtBeat(s.envoy),
+                apply = x =>
+                {
+                    s.until += x;
+                    s.moodShifted = true;
+                    InvitedGuests.PutOff(lord, x);
+                    Diplomacy.Dirty();
+                }
+            };
+        }
+
+        /// <summary>A party at the gate waiting for the colony's own to come out to them: their patience, never shorter while someone of the colony is on the way to them.</summary>
+        private static StayEnd Patience(int arrived, int wait, int patience, Action<int> apply, List<Pawn> who, int now)
+        {
+            if (arrived < 0 || who.Count == 0) return null;
+            var map = who[0].Map;
+            bool comingOut = map != null && map.mapPawns.AllPawnsSpawned.Any(c => c.Faction == Faction.OfPlayer && c.CurJob?.targetA.Thing is Pawn t && who.Contains(t));
+            return new StayEnd { kind = NpcStayKind.Waiting, left = wait + patience - (now - arrived), stayed = now - arrived, beat = comingOut, apply = apply };
         }
 
         /// <summary>The timed trigger that sends a group off from where it is now (the way out), as the weather's keeping of a caravan finds it.</summary>
@@ -925,6 +1133,10 @@ namespace ColonyCouncil
         {
             int parting = NpcMindMath.Parting(s.mood, s.Met, s.Wants);
             Remember(book, s, parting, now);
+            // Each want still open as they go: a short poor memory of the game's own, naming it.
+            LookThoughts();
+            if (s.want1 != NpcWant.None && !s.met1) GiveMemory(p, missedDef, s.want1);
+            if (s.want2 != NpcWant.None && !s.met2) GiveMemory(p, missedDef, s.want2);
             g.parted++;
             if (parting > 0) g.content++;
             else if (parting < 0) g.letDown++;

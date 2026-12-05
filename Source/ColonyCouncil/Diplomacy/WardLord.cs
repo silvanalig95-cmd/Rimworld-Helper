@@ -30,6 +30,8 @@ namespace ColonyCouncil
         public Faction escort;
         public int arrived = -1;
         public bool harmed, done;
+        /// <summary>Ticks more (or fewer) they wait for the ward, by how they feel about their stay (NpcMind).</summary>
+        public int patience;
 
         public const float WaitHours = WardMath.KinWaitHours;
 
@@ -102,6 +104,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref arrived, "arrived", -1);
             Scribe_Values.Look(ref harmed, "harmed");
             Scribe_Values.Look(ref done, "done");
+            Scribe_Values.Look(ref patience, "patience");
         }
     }
 

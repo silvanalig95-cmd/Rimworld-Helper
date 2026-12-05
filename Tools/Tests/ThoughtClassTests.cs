@@ -16,7 +16,9 @@ public static class ThoughtClassTests
         // A quiet trouble's memory (Setbacks/Troubles.cs): a Thought_CouncilMemory that also says who made it pass sooner.
         "ColonyCouncil.Thought_Trouble",
         // A small letdown's or joy's moment (Moods/SmallMoments.cs): its own size, in its side's row.
-        "ColonyCouncil.Thought_SmallMoment"
+        "ColonyCouncil.Thought_SmallMoment",
+        // A visitor's want of their stay, met or missed (Camps/NpcMind.cs): the def's own size, each want its own row.
+        "ColonyCouncil.Thought_GuestWant"
     };
 
     public static int Run(string root, Action<bool, string> check)

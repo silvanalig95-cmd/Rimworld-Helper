@@ -169,6 +169,91 @@ public static class NpcMindTests
         C(NpcMindMath.Shift(0.8f, 0.2f, 2 * day, day, day, 6 * hour) == 0 && NpcMindMath.Shift(0.5f, 1f, 2 * day, day, day, 6 * hour) == 0, "not without its wants met, nor when middling");
         C(NpcMindMath.Shift(0.2f, 0f, 0, day, day, 6 * hour) == 0, "nothing left: nothing to shift");
 
+        // ---------------- Every visit's stay (the player, 5 December 2026: "on all the visitors") ----------------
+        C(NpcMindMath.MostHours(NpcStayKind.Camp) == 24 && NpcMindMath.FloorHours(NpcStayKind.Camp) == 6 && NpcMindMath.MostHours(NpcStayKind.GameVisit) == 6
+          && NpcMindMath.FloorHours(NpcStayKind.GameVisit) == 2, "camps and the game's visitors as before");
+        var kinds = new[] { NpcStayKind.Visit, NpcStayKind.Guests, NpcStayKind.Envoy, NpcStayKind.Feast, NpcStayKind.Hospitality, NpcStayKind.Waiting, NpcStayKind.Camp, NpcStayKind.GameVisit };
+        foreach (var k in kinds)
+        {
+            int most = NpcMindMath.MostHours(k) * hour, floor = NpcMindMath.FloorHours(k) * hour, left = 8 * most, stayed = 8 * most;
+            int SF(float mood, float share, int l, int room = int.MaxValue, int word = 0, bool beat = false) => NpcMindMath.ShiftFor(k, mood, share, l, stayed, room, word, beat);
+            C(most > 0 && NpcMindMath.Moves(k), k + ": its stay follows its mood");
+            C(SF(0.2f, 0f, left) == -most, k + ": the unhappy leave sooner, at most so much");
+            C(SF(0.8f, 1f, left) == most, k + ": the content stay longer, at most so much");
+            C(SF(0.8f, 1f, left, hour) == hour && SF(0.8f, 1f, left, 0) == 0, k + ": never past the colony's limit");
+            C(floor + hour + SF(0.2f, 0f, floor + hour) >= floor && SF(0.2f, 0f, floor) == 0, k + ": never sooner than its floor");
+            C(SF(0.2f, 0f, left, beat: true) == 0 && SF(0.8f, 1f, left, beat: true) == most, k + ": never sooner while a beat of its story is under way");
+            C(SF(0.5f, 1f, left) == 0 && SF(0.8f, 0.2f, left) == 0, k + ": the middling and the content without their wants met stay as planned");
+        }
+        C(NpcMindMath.MostHours(NpcStayKind.Envoy) <= 24 && NpcMindMath.MostHours(NpcStayKind.Visit) <= 3 && NpcMindMath.MostHours(NpcStayKind.Feast) <= 3
+          && NpcMindMath.MostHours(NpcStayKind.Waiting) <= 3, "an envoy's season a day either way, a visit's, a feast's night and a party's patience a few hours");
+        C(!NpcMindMath.Moves(NpcStayKind.Contract) && !NpcMindMath.Moves(NpcStayKind.Story) && !NpcMindMath.Moves(NpcStayKind.None)
+          && NpcMindMath.ShiftFor(NpcStayKind.Contract, 0.1f, 0f, 2 * day, day, int.MaxValue, 0, false) == 0
+          && NpcMindMath.ShiftFor(NpcStayKind.Story, 0.9f, 1f, 2 * day, day, int.MaxValue, 0, false) == 0, "hired hands, war bands and a story's own clock: never moved");
+        C(NpcMindMath.ShiftFor(NpcStayKind.Envoy, 0.2f, 0f, 10 * day, 4 * day, int.MaxValue, 1, false) == 0
+          && NpcMindMath.ShiftFor(NpcStayKind.Envoy, 0.8f, 1f, 10 * day, 4 * day, int.MaxValue, -1, false) == 0
+          && NpcMindMath.ShiftFor(NpcStayKind.Envoy, 0.2f, 0f, 10 * day, 4 * day, int.MaxValue, -1, false) < 0, "an envoy: never against the colony's own word for the stay");
+        C(EnvoyMath.LongestTicks == 16 * day && NpcMindMath.ShiftFor(NpcStayKind.Envoy, 0.8f, 1f, 10 * day, 5 * day, EnvoyMath.LongestTicks - 15 * day, 0, false) <= day,
+          "an envoy never past a season and a day");
+
+        // Rimfolk's own visits: a visit waiting on the colony's letter keeps to it (its beat); guests for the night a few hours either way.
+        C(NpcMindMath.VisitKindOf(VisitKind.Stay, true) == NpcStayKind.Guests && NpcMindMath.VisitKindOf(VisitKind.Pass, true) == NpcStayKind.Visit
+          && NpcMindMath.VisitKindOf(VisitKind.Wait, false) == NpcStayKind.Visit, "guests for the night, a stop on the way, hours at the gate with nothing asked");
+        C(NpcMindMath.VisitKindOf(VisitKind.Wait, true) == NpcStayKind.Story && !NpcMindMath.Moves(NpcMindMath.VisitKindOf(VisitKind.Wait, true)), "a visit waiting on the colony's letter: the beat kept");
+        C(VisitorMath.DawnTo + NpcMindMath.MostHours(NpcStayKind.Guests) <= 13, "guests for the night stay into the morning at most, never another night");
+
+        // A party's patience at the gate: never run out while the colony's own is on the way out to them.
+        C(NpcMindMath.PatienceOver(10 * hour + 1, 10 * hour, 0, false) && !NpcMindMath.PatienceOver(10 * hour, 10 * hour, 0, false), "their wait as before when their mood moves nothing");
+        C(NpcMindMath.PatienceOver(9 * hour, 10 * hour, -2 * hour, false) && !NpcMindMath.PatienceOver(11 * hour, 10 * hour, 2 * hour, false), "the unhappy wait less, the content more");
+        C(!NpcMindMath.PatienceOver(9 * hour, 10 * hour, -2 * hour, true) && NpcMindMath.PatienceOver(10 * hour + 1, 10 * hour, -2 * hour, true),
+          "a wait made shorter never cuts the colony's own coming out; the story's own wait still holds");
+
+        // A feast's night after the meal: from first light, never past the night's hours or the feast's days.
+        int nightAt = 1000000;
+        C(FeastMath.LeaveTick(nightAt, 21 * hour, nightAt) == nightAt + 9 * hour, "a feast's night from nine in the evening: they leave at first light");
+        C(FeastMath.LeaveTick(nightAt, 2 * hour, nightAt) == nightAt + 6 * hour, "a night begun late: six hours of it first");
+        bool same = true;
+        foreach (int start in new[] { 18, 20, 21, 22, 23, 0, 1, 2, 3, 5 })
+            foreach (int after in new[] { 0, 1, 3, 5 })
+            {
+                int now = nightAt + after * hour, dayTick = ((start + after) % 24) * hour, leave = FeastMath.LeaveTick(now, dayTick, nightAt);
+                int HourAt(int t) => (dayTick + (t - now)) / hour % 24;
+                if (!FeastMath.Leave(HourAt(leave), leave - nightAt) || leave - hour >= now && FeastMath.Leave(HourAt(leave - hour), leave - hour - nightAt)) same = false;
+            }
+        C(same, "the night's leaving tick is the feast's own first-light rule");
+        int fl = FeastMath.LeaveTick(nightAt, 21 * hour, nightAt);
+        C(FeastMath.Room(fl, nightAt, nightAt - 10 * hour) == Math.Min(FeastMath.NightMostHours * hour, 2 * day - 10 * hour) - 9 * hour
+          && FeastMath.Room(fl, nightAt, nightAt - 40 * hour) == 2 * day - 40 * hour - 9 * hour, "a feast's room: the night's hours and its days");
+        C(NpcMindMath.ShiftFor(NpcStayKind.Feast, 0.8f, 1f, 9 * hour, 38 * hour, FeastMath.Room(fl, nightAt, nightAt - 38 * hour), 0, false) == hour
+          && NpcMindMath.ShiftFor(NpcStayKind.Feast, 0.8f, 1f, 9 * hour, 40 * hour, FeastMath.Room(fl, nightAt, nightAt - 40 * hour), 0, false) == 0,
+          "a content feast never stays past its second day");
+
+        // An envoy's season: a meeting they sit in at or a letter they hand over is seen through.
+        C(EnvoyMath.Over(day, day, false) && !EnvoyMath.Over(day - 1, day, false), "the season over at its end");
+        C(!EnvoyMath.Over(day, day, true) && EnvoyMath.Over(day + EnvoyMath.BeatGraceTicks, day, true), "not while sitting in or handing over a letter, a few hours at most");
+
+        // ---------------- Their wants in the game's own mood ----------------
+        C(Enumerable.Range(0, NpcMindMath.Wants.Length).All(i => NpcMindMath.ThoughtStage(NpcMindMath.Wants[i]) == i) && NpcMindMath.ThoughtStage(NpcWant.None) == -1, "a stage for each want, in order");
+        var thoughts = XDocument.Load(Path.Combine(root, "Defs", "ThoughtDefs", "Rimfolk_NpcMind_Thoughts.xml")).Root.Elements("ThoughtDef").ToDictionary(e => (string)e.Element("defName"));
+        C(thoughts.ContainsKey("Rimfolk_GuestWantMet") && thoughts.ContainsKey("Rimfolk_GuestWantMissed"), "a memory for a want met and one missed");
+        List<(string label, string desc, float mood)> Stages(string def) => thoughts[def].Element("stages").Elements("li")
+            .Select(e => ((string)e.Element("label"), (string)e.Element("description"), (float)e.Element("baseMoodEffect"))).ToList();
+        var metStages = Stages("Rimfolk_GuestWantMet");
+        var missedStages = Stages("Rimfolk_GuestWantMissed");
+        C(metStages.Count == NpcMindMath.Wants.Length && missedStages.Count == NpcMindMath.Wants.Length, "a stage for each want, met and missed");
+        C(metStages.All(s => s.mood >= 3f && s.mood <= 5f) && missedStages.All(s => s.mood >= -4f && s.mood <= -2f), "moderate: +3 to +5 met, -2 to -4 missed");
+        C(thoughts.Values.All(t => (float)t.Element("durationDays") == 1f && (string)t.Element("thoughtClass") == "ColonyCouncil.Thought_GuestWant"
+                                   && (int)t.Element("stackLimit") >= 2 && (float)t.Element("stackedEffectMultiplier") == 1f), "for a day, both wants of a stay at once, each at its full size");
+        C(metStages.Concat(missedStages).All(s => !string.IsNullOrEmpty(s.label) && !string.IsNullOrEmpty(s.desc) && s.label == s.label.ToLowerInvariant()
+                                                  && !Regex.IsMatch(s.label + s.desc, @"[\[\]{}!—]")), "plain words naming the want");
+        C(metStages[NpcMindMath.ThoughtStage(NpcWant.Temple)].label.Contains("shrine") && missedStages[NpcMindMath.ThoughtStage(NpcWant.Market)].label.Contains("market")
+          && metStages[NpcMindMath.ThoughtStage(NpcWant.OldFriend)].label.Contains("friend"), "each stage the want of its place");
+        // No double count: what the memories add to the game's mood is taken out before the stay's own lift for each want.
+        C(Math.Abs(NpcMindMath.StayMood(NpcMindMath.WithoutOwn(0.5f + 0.04f, 4f), 1, 0, 0, false) - NpcMindMath.StayMood(0.5f, 1, 0, 0, false)) < 1e-4f
+          && Math.Abs(NpcMindMath.StayMood(NpcMindMath.WithoutOwn(0.5f - 0.03f, -3f), 0, 1, 0, false) - NpcMindMath.StayMood(0.5f, 0, 1, 0, false)) < 1e-4f,
+          "a want met or missed counts once in the stay's mood");
+        C(NpcMindMath.WithoutOwn(-1f, 4f) < 0f && NpcMindMath.WithoutOwn(0.02f, 4f) == 0f && NpcMindMath.WithoutOwn(0.99f, -4f) == 1f, "no mood kept: none made up; kept from 0 to 1");
+
         // ---------------- Never nothing (A, point 3) ----------------
         C(NpcMindMath.Fallbacks.Length >= 6 && NpcMindMath.Fallbacks.Distinct().Count() == NpcMindMath.Fallbacks.Length, "the quiet things tried before a wander");
         C(NpcMindMath.FallbackFits(IdleDoing.Seat, F(f => f.seat = true)) && !NpcMindMath.FallbackFits(IdleDoing.Seat, F()), "a seat where there is one");
@@ -183,7 +268,9 @@ public static class NpcMindTests
         C(new[] { "Crafter", "OldFriend", "Greet", "Comfort", "Likes" }.All(k => keyed["CC_NpcMind_Why_" + k].Contains("{COLONIST}")), "the colonist named in the why");
         C(keyed.TryGetValue("CC_NpcMind_Gift", out var gift) && new[] { "{PAWN", "{OTHER", "{THING}" }.All(gift.Contains), "the gift names giver, colonist and gift");
         C(keyed.TryGetValue("CC_NpcMind_Fight", out var fight) && fight.Contains("{A_") && fight.Contains("{B_"), "the fight names both");
-        C(new[] { "Sooner", "Longer", "CampSooner", "CampLonger", "LeftContent", "LeftLetDown" }.All(k => keyed.ContainsKey("CC_NpcMind_" + k)), "the stay's change and the parting told");
+        C(new[] { "Sooner", "Longer", "CampSooner", "CampLonger", "WaitSooner", "WaitLonger", "LeftContent", "LeftLetDown" }.All(k => keyed.ContainsKey("CC_NpcMind_" + k)),
+          "the stay's change and the parting told");
+        C(new[] { "Sooner", "Longer", "WaitSooner", "WaitLonger" }.All(k => keyed["CC_NpcMind_" + k].Contains("{FACTION}")), "the visitors' people named");
         C(keyed.Values.All(v => !v.Contains("—") && !v.Contains("!")), "plain words, no dashes or exclamations");
         string clock = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Clock.xml"));
         C(clock.Contains("<CC_Clock_Pass_NpcMind>"), "the clock names the pass");
@@ -214,6 +301,22 @@ public static class NpcMindTests
         C(mind.Contains("Together.Can(p, x)") && mind.Contains("Together.Can(p, other)"), "words and quarrels only side by side");
         C(new[] { "\"stays\"", "\"known\"", "\"shifted\"", "\"told\"" }.All(mind.Contains) && mind.Contains("NpcMindMath.MaxStays") && mind.Contains("NpcMindMath.MaxKnown"), "the book saved and capped");
         C(mind.Contains("c.termLimit") && mind.Contains("HeldByStory"), "a stay never longer than the colony's limit, never sooner in a story");
+        C(mind.Contains("NpcMindMath.ShiftFor(end.kind") && mind.Contains("VisitEnd(VisitorTracker.Instance?.Get(v.tripId)") && mind.Contains("InvitedGuests.StayTimer(lord")
+          && mind.Contains("FeastEnd(feast") && mind.Contains("EnvoyEnd(envoy") && mind.Contains("job is LordJob_MatchEscort m") && mind.Contains("job is LordJob_WardParty w"),
+          "every visit's stay through one place: Rimfolk's visits, Hospitality's guests, feasts, envoys, parties at the gate");
+        C(!Regex.IsMatch(mind, @"LordJob_(HiredHands|HiredGuards|WarBand|Messenger|Parley|FealtyOath)") , "hired help, war bands, messengers, parleys and oaths left to their own clock");
+        C(mind.Contains("p.stage != FeastStage.Night") && mind.Contains("p.champion != null && !p.prizeGiven"), "a feast's meal and prize kept: only its night moves");
+        C(mind.Contains("Envoys.AtBeat(s.envoy)") && mind.Contains("InvitedGuests.PutOff(lord, x)") && mind.Contains("s.moodShifted"), "an envoy's season once, its beats kept, Hospitality's end put off");
+        C(mind.Contains("t.letterId != -2") && mind.Contains("t.leaveAt += s") && mind.Contains("t.hours += s"), "Rimfolk's visits: their hours or their first light");
+        C(Src("Diplomacy/Feasts.cs").Contains("p.leaveAt >= 0 ? now >= p.leaveAt : FeastMath.Leave(") && Src("Diplomacy/Envoys.cs").Contains("EnvoyMath.Over(now, s.until, AtBeat(e))")
+          && Src("Diplomacy/MatchDays.cs").Contains("NpcMindMath.PatienceOver(") && Src("Diplomacy/Wards.cs").Contains("NpcMindMath.PatienceOver("), "each story ends its stay by the moved end");
+        C(Src("Diplomacy/FeastBook.cs").Contains("\"leaveAt\"") && Src("Diplomacy/DiplomacyBook.cs").Contains("\"moodShifted\"") && Src("Diplomacy/MatchParty.cs").Contains("\"patience\"")
+          && Src("Diplomacy/WardLord.cs").Contains("\"patience\""), "the moved ends saved");
+        C(mind.Contains("Met(s, p, w)") && mind.Contains("Met(s, p, NpcWant.Market)") && mind.Contains("GiveMemory(p, missedDef, s.want1)") && mind.Contains("GiveMemory(p, missedDef, s.want2)"),
+          "a want met gives its memory, one still open as they go its own");
+        C(mind.Contains("p?.needs?.mood?.thoughts?.memories") && mind.Contains("MoodEffects") && mind.Contains("NpcMindMath.WithoutOwn(p.needs?.mood?.CurLevelPercentage ?? -1f, OwnOffset(p))"),
+          "only for someone with a mood, and counted once");
+        C(mind.Contains("class Thought_GuestWant : Thought_Memory") && mind.Contains("other.CurStageIndex == CurStageIndex"), "each want its own row in their mood");
         C(Src("Visitors/IdleHoursJobs.cs").Contains("NpcMind.StintScale(pawn, d)") && Src("Visitors/IdleHoursJobs.cs").Contains("NpcMind.Begun("), "the stint by who they are, their word as it begins");
         C(Src("Visitors/IdleHours.cs").Contains("NpcMindMath.Fallbacks") && Src("Visitors/IdleHours.cs").Contains("NpcMind.Fill(f, p)"), "the idle hours know them and try the quiet things");
         string rhythm = Src("Camps/CampRhythm.cs");

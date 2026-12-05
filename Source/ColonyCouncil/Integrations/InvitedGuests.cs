@@ -263,6 +263,41 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>
+        /// The clock of Hospitality's stay (the timed way out of it that <see cref="Leave"/> takes), for a group at its stay:
+        /// what is left of it and how long they have stayed, read and moved through its data. Null when not found.
+        /// </summary>
+        public static Trigger_TicksPassed StayTimer(Lord l, out TriggerData_TicksPassed data)
+        {
+            data = null;
+            if (!Staying(l) || l.Graph?.transitions == null) return null;
+            try
+            {
+                foreach (var tr in l.Graph.transitions)
+                {
+                    if (tr?.triggers == null || tr.sources == null || !tr.sources.Contains(l.CurLordToil)) continue;
+                    foreach (var t in tr.triggers)
+                        if (t is Trigger_TicksPassed timer && t.data is TriggerData_TicksPassed d)
+                        {
+                            data = d;
+                            return timer;
+                        }
+                }
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("invited guests: the clock of their stay", e);
+            }
+            return null;
+        }
+
+        /// <summary>Hospitality's own end of a stay Rimfolk ends itself put off by this many ticks, so it never comes first.</summary>
+        public static void PutOff(Lord l, int ticks)
+        {
+            if (ticks <= 0 || StayTimer(l, out var data) == null) return;
+            data.ticksPassed = Math.Max(0, data.ticksPassed - ticks);
+        }
+
         /// <summary>A visit's word to its group to go home: to Hospitality's guests, the end of their stay; to Rimfolk's own group, its memo.</summary>
         public static void GoHome(Lord l, string memo)
         {

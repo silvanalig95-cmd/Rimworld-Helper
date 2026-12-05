@@ -160,6 +160,17 @@ namespace ColonyCouncil
         /// <summary>A runner waits this long at the gate for the letter before going without it.</summary>
         public const float RunnerWaitHours = 6f;
 
+        /// <summary>
+        /// The stay is over at <paramref name="until"/>, unless the envoy is sitting in at a council meeting or handing a
+        /// letter to their runner (<paramref name="atBeat"/>): then once it's done, and <see cref="BeatGraceTicks"/> at most.
+        /// </summary>
+        public static bool Over(int now, int until, bool atBeat) => now >= until && (!atBeat || now >= until + BeatGraceTicks);
+
+        public const int BeatGraceTicks = 3 * 2500;
+
+        /// <summary>The longest stay, from its start: a season and a day (as long as Hospitality keeps its guests).</summary>
+        public const int LongestTicks = (int)(StayDays + 1f) * DayTicks;
+
         // ---------------- The colony's own envoy ----------------
 
         /// <summary>Good with people: Social this high at least.</summary>

@@ -201,6 +201,25 @@ namespace ColonyCouncil
         /// <summary>The guests leave at first light, once they have had the night (at least six hours since it began).</summary>
         public static bool Leave(int hour, int nightTicks) => hour >= FirstLight && hour < 12 && nightTicks >= 6 * HourTicks;
 
+        /// <summary>However the night goes, the guests leave this many hours after it began, and never stay past this many days.</summary>
+        public const int NightMostHours = 20, StayMostDays = 2;
+
+        /// <summary>
+        /// The tick the guests would leave by <see cref="Leave"/>, from <paramref name="now"/> (at <paramref name="dayTick"/>
+        /// ticks into the home's day), with the night begun at <paramref name="nightAt"/>: first light once the night has
+        /// had its six hours.
+        /// </summary>
+        public static int LeaveTick(int now, int dayTick, int nightAt)
+        {
+            int t = Math.Max(now, nightAt + 6 * HourTicks);
+            int at = ((dayTick + (t - now)) % DayTicks + DayTicks) % DayTicks;
+            if (at >= FirstLight * HourTicks && at < 12 * HourTicks) return t;
+            return t + ((FirstLight * HourTicks - at) % DayTicks + DayTicks) % DayTicks;
+        }
+
+        /// <summary>How much longer than <paramref name="leave"/> the guests may stay: never past the night's hours nor the feast's days.</summary>
+        public static int Room(int leave, int nightAt, int arrived) => Math.Min(nightAt + NightMostHours * HourTicks, arrived + StayMostDays * DayTicks) - leave;
+
         // ---------------- Hopes, by their people's ways ----------------
 
         /// <summary>What a people hopes for: a tribe a hunt; the middle ages a hunt or a tournament; an industrial people a race or a match; spacers an exhibition match; the Empire a fine meal and music.</summary>
