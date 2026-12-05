@@ -1438,6 +1438,20 @@ most sense." So, in this order, three builds at a time:
   open ground with nothing lying on it and not in a growing zone, that the one carrying the wood can reach. The same for
   all signal fires (they share the cell), and the texts' "by the gate" stays true or reads "by the mailbag" where there
   is one. A test of the order (mailbag, gate, trade spot). Nothing to add from other mods. Waiting for the player's go.
+- **Being built (5 December 2026, the player's own request): the large portrait's effects at least as rich as the
+  preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
+  as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the
+  preview. It just looked absolutely amazing there. I don't know if you used the same kind of programming language or
+  however this works, but I want it as much as possible to how they are in this preview, besides all the improvements
+  and suggestion requests I gave you afterwards as well included. But, on the level of animation and impact and how it
+  looks like and the options, just basically really like these suggestions earlier on." The preview is the page
+  "Portrait Effects Proposals" (5 December 2026; drawn on a web canvas: rain in two layers behind and in front of the
+  person, splashes and rings, lightning flashes, a heat wave's shimmer on the backdrop, the wet sheen and drops on the
+  person, frost at the edges, snow building up on the head and shoulders, melt drips, breath in the cold, soft glows,
+  tints and a vignette). Kept: every version, motion, coming and going, the live update, the rain's strength and the
+  light under clouds of 0.419.0 to 0.425.0. Being built in a worktree: an effect-by-effect comparison (how many, how big,
+  how bright, how fast, which layer, what is missing) and the game brought up to the page, with a side-by-side preview
+  image for the player.
 - **To do when the player asks (5 December 2026): the large portrait's effects made by code, more of them and with
   variation.** The player: "I see that there is a kind of rain animation in the backdrop of images when it's actually
   raining and they're in the rain. I like this a lot. Although it's always the exact same animation, maybe there could
