@@ -55,12 +55,12 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// Leaving in their own time: they pack first, on the map, for a few hours (CampPackMath.PackHours). False when there
-        /// is nothing to pack or no time for it, and they go at once.
+        /// Leaving in their own time: they pack first, on the map, for a few hours; in haste for an hour, by night too
+        /// (CampPackMath.PackHours). False when there is nothing to pack or no time for it, and they go at once.
         /// </summary>
-        private bool StartPacking(string reason)
+        private bool StartPacking(string reason, CampHaste haste)
         {
-            int hours = CampPackMath.PackHours(reason);
+            int hours = CampPackMath.PackHours(reason, haste);
             // Nothing to pack, and nothing to tidy for an orderly kind (CampClean.cs): they go at once.
             bool tidy = CampDayMath.TidiesBeforeLeaving(Tidy, CampPackMath.Orderly(reason)) && FilthOnGround() > 0;
             if (hours <= 0 || !Settled || !LordAlive || (ToPack().Count == 0 && !tidy)) return false;
@@ -69,18 +69,32 @@ namespace ColonyCouncil
             PutAwayUnfinished();
             // At night they sleep on and pack in the morning.
             int hour = GenLocalDate.HourOfDay(map);
-            int wait = CampDayMath.HourOf(hour) == CampHour.Night && CampPackMath.WaitsForMorning(reason) ? (6 - hour + 24) % 24 : 0;
+            int wait = CampDayMath.HourOf(hour) == CampHour.Night && CampPackMath.WaitsForMorning(reason, haste) ? (6 - hour + 24) % 24 : 0;
             packUntil = Now + (wait + hours) * GenDate.TicksPerHour;
-            SayLine(Here.Where(p => !p.Downed).RandomElementWithFallback(), "pack", 0.8f);
+            var by = Here.Where(p => !p.Downed).RandomElementWithFallback();
+            SayLine(by, "pack", 0.8f);
+            // In haste (driven off, raiders about, a quarrel): told at once, as they set to it.
+            if (haste == CampHaste.Haste) Note(Text("CC_Camp_PackHurry"), MessageTypeDefOf.NeutralEvent, Importance.Notable, by, true);
             return true;
+        }
+
+        /// <summary>Packing, and for the orderly their ground tidied, until their hours are up.</summary>
+        private bool PackingOver() => ToPack().Count == 0 && !ToTidy() || Now >= packUntil;
+
+        /// <summary>Packing already when something hurries them (raiders about): now packing for that, an hour left at most.</summary>
+        private void HurryPacking(string reason)
+        {
+            if (packingFor == reason) return;
+            packingFor = reason;
+            packUntil = Mathf.Min(packUntil, Now + CampPackMath.PackHours(reason, CampHaste.Haste) * GenDate.TicksPerHour);
+            Note(Text("CC_Camp_PackHurry"), MessageTypeDefOf.NeutralEvent, Importance.Notable, Here.FirstOrDefault(p => !p.Downed), true);
         }
 
         /// <summary>Each hour while they pack: once it's all packed (or their hours are up) they set off.</summary>
         private void WatchPacking()
         {
             if (packingFor == null) return;
-            // Packing, and for the orderly their ground tidied, until their hours are up.
-            if ((ToPack().Count > 0 || ToTidy()) && Now < packUntil) return;
+            if (!PackingOver()) return;
             string why = packingFor;
             packingFor = null;
             packed = true;

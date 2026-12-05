@@ -14,6 +14,14 @@ namespace ColonyCouncil
         Employer
     }
 
+    /// <summary>How a camp goes: in its own time, in haste (an hour to pack), or in flight (no time; what is at hand is snatched up).</summary>
+    public enum CampHaste : byte
+    {
+        Orderly,
+        Haste,
+        Flight
+    }
+
     /// <summary>What becomes of one building of theirs as they go.</summary>
     public enum PackFate
     {
@@ -84,8 +92,9 @@ namespace ColonyCouncil
         /// <summary>
         /// They leave in their own time: the end of their stay, asked to go, moved on, the colony's terms declined, hunger,
         /// crowding, a contract unpaid, a quarrel of their own, the weather, neighbours gone in grief, settlers off with the
-        /// colony's caravan to their hamlet. Driven off, fleeing a raid or a hurt, a fallout, a fight, lost: they go with what
-        /// they carry.
+        /// colony's caravan to their hamlet, a tree of their planting felled, the colony's stone that never came, a raised rent
+        /// they won't pay. Driven off, fleeing a raid or a hurt, a fallout, a fight, lost: they go in haste or in flight
+        /// (<see cref="HasteOf"/>).
         /// </summary>
         public static bool Orderly(string ending)
         {
@@ -102,6 +111,10 @@ namespace ColonyCouncil
                 case "weather":
                 case "grief":
                 case "hamlet":
+                // A people's own reasons (Peoples/Events6/AfterFire.cs, Events7/WorkThatStays.cs, Events2/EnclavePad.cs).
+                case "felled":
+                case "nostone":
+                case "rent":
                 // Warned of a band coming against their camp (CampRaid.cs): they pack what they can in an hour and go.
                 case "warned":
                     return true;
@@ -118,6 +131,47 @@ namespace ColonyCouncil
 
         /// <summary>At night they sleep on and pack in the morning, unless a band is coming (warned).</summary>
         public static bool WaitsForMorning(string ending) => ending != "warned";
+
+        /// <summary>
+        /// Raiders this near their fire as they go (cells): no time to pack (the player, 5 December 2026: "even if they flee and
+        /// see enemies, I mean, most of the time they have probably some time to just take their things").
+        /// </summary>
+        public const float FlightRadius = 30f;
+
+        /// <summary>Those of them this near their fire as they run snatch up the camp's goods; those further off can't get to them.</summary>
+        public const float SnatchRadius = 16f;
+
+        /// <summary>
+        /// How they go (the player, 5 December 2026: camps that fled "just leave all their stuff behind ... I can just loot
+        /// everything"): in their own time (<see cref="Orderly"/>, packing for hours); in haste, with nobody on them yet (driven
+        /// off, a fallout, a brawl with the colony, raiders on the map but not near), packing for an hour and taking their goods;
+        /// in flight (raiders near, a band on their camp, the colony turning on them, an arrest, lost), not packing, those at
+        /// their fire snatching up what they can carry. What nobody carries stays where it lies, anyone's.
+        /// </summary>
+        public static CampHaste HasteOf(string ending, bool fast, bool enemyNear)
+        {
+            if (!fast && Orderly(ending)) return CampHaste.Orderly;
+            switch (ending)
+            {
+                case "forced":
+                case "fallout":
+                case "brawl":
+                    return CampHaste.Haste;
+                case "raid":
+                    return enemyNear ? CampHaste.Flight : CampHaste.Haste;
+                default:
+                    return Orderly(ending) ? CampHaste.Haste : CampHaste.Flight;
+            }
+        }
+
+        /// <summary>How long they pack before they set off, by how they go: their own time's hours, an hour in haste, none in flight.</summary>
+        public static int PackHours(string ending, CampHaste haste) => haste == CampHaste.Orderly ? PackHours(ending) : haste == CampHaste.Haste ? 1 : 0;
+
+        /// <summary>At night they wait for the morning only when they go in their own time.</summary>
+        public static bool WaitsForMorning(string ending, CampHaste haste) => haste == CampHaste.Orderly && WaitsForMorning(ending);
+
+        /// <summary>One of them snatches up the camp's goods as they run: up, near their fire and able to get to it.</summary>
+        public static bool Snatches(bool up, float cellsFromFire, bool canReach) => up && canReach && cellsFromFire <= SnatchRadius;
 
         /// <summary>
         /// What becomes of a building of theirs: <paramref name="portable"/> (furniture that can be uninstalled) goes with

@@ -203,11 +203,26 @@ public static class CampBuildTests
 
         // ---------------- Packing, and what stays ----------------
 
-        foreach (var e in new[] { "time", "asked", "moved", "declined", "hunger", "crowded", "unpaid", "brawlTheirs", "weather", "grief" })
+        foreach (var e in new[] { "time", "asked", "moved", "declined", "hunger", "crowded", "unpaid", "brawlTheirs", "weather", "grief", "felled", "nostone", "rent" })
             C(CampPackMath.Orderly(e) && CampPackMath.PackHours(e) > 0, $"{e}: they pack in their own time");
         C(CampPackMath.Orderly("hamlet") && CampPackMath.PackHours("hamlet") == 0, "settlers off with the colony's caravan go at once, packing as they go");
         foreach (var e in new[] { "forced", "raid", "harmed", "arrest", "fight", "fallout", "brawl", "lost", "empty", null })
-            C(!CampPackMath.Orderly(e) && CampPackMath.PackHours(e) == 0, $"{e ?? "none"}: they go with what they carry");
+            C(!CampPackMath.Orderly(e) && CampPackMath.PackHours(e) == 0, $"{e ?? "none"}: not in their own time");
+        // In haste or in flight (the player, 5 December 2026: camps that fled left all their things to loot).
+        foreach (var e in new[] { "time", "felled", "nostone", "rent", "warned" })
+            C(CampPackMath.HasteOf(e, false, false) == CampHaste.Orderly, $"{e}: in their own time");
+        foreach (var e in new[] { "forced", "fallout", "brawl" })
+            C(CampPackMath.HasteOf(e, e == "forced", false) == CampHaste.Haste && CampPackMath.PackHours(e, CampHaste.Haste) == 1, $"{e}: nobody on them, an hour to pack and their goods with them");
+        C(CampPackMath.HasteOf("raid", true, false) == CampHaste.Haste, "raiders on the map but not near: an hour to pack");
+        C(CampPackMath.HasteOf("raid", true, true) == CampHaste.Flight, "raiders near: no time to pack");
+        foreach (var e in new[] { "raided", "harmed", "arrest", "lost" })
+            C(CampPackMath.HasteOf(e, true, false) == CampHaste.Flight && CampPackMath.PackHours(e, CampHaste.Flight) == 0, $"{e}: in flight, what is at hand snatched up");
+        C(CampPackMath.PackHours("time", CampHaste.Orderly) == CampPackMath.PackHours("time"), "in their own time, their own hours");
+        C(!CampPackMath.WaitsForMorning("forced", CampHaste.Haste) && CampPackMath.WaitsForMorning("time", CampHaste.Orderly), "in haste they pack by night too");
+        C(CampPackMath.Snatches(true, 5f, true) && CampPackMath.Snatches(true, CampPackMath.SnatchRadius, true), "those at their fire snatch up the goods");
+        C(!CampPackMath.Snatches(true, CampPackMath.SnatchRadius + 1f, true) && !CampPackMath.Snatches(true, 5f, false) && !CampPackMath.Snatches(false, 5f, true),
+            "not those far off, shut out, or out of their minds");
+        C(CampPackMath.SnatchRadius < CampPackMath.FlightRadius, "they run before raiders get as near as their goods");
         C(CampPackMath.PackHours("time") > CampPackMath.PackHours("weather"), "a few hours at the end of a stay, less in bad weather");
         C(CampPackMath.Fate(CampLeaves.Standing, true, true, true) == PackFate.Pack, "bedrolls, tents and stools are packed and carried");
         C(CampPackMath.Fate(CampLeaves.Standing, true, false, true) == PackFate.Leave, "driven off, they leave the furniture they can't carry");

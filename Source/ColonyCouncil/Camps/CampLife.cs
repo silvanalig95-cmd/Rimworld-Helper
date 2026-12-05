@@ -996,11 +996,19 @@ namespace ColonyCouncil
         public void Leave(string reason, bool fast = false)
         {
             if (phase == CampPhase.Leaving || phase == CampPhase.Over || phase == CampPhase.Fighting) return;
-            // In their own time they pack first, on the map, in their last hours (CampPack.cs); in a hurry they just go.
-            if (!fast && !packed && CampPackMath.Orderly(reason))
+            // In their own time they pack first, on the map, in their last hours (CampPack.cs); in haste for an hour, taking
+            // their goods; in flight they just go, snatching up what is at hand (CampPackMath.HasteOf).
+            var haste = CampPackMath.HasteOf(reason, fast, fast && reason == "raid" && EnemyNear(CampPackMath.FlightRadius));
+            if (haste != CampHaste.Flight && !packed)
             {
-                if (packingFor != null) return;
-                if (StartPacking(reason)) return;
+                if (packingFor != null)
+                {
+                    if (haste == CampHaste.Orderly) return;
+                    // Packing already and now in a hurry (raiders about as they pack at the end of their stay): an hour at most.
+                    HurryPacking(reason);
+                    if (!PackingOver()) return;
+                }
+                else if (StartPacking(reason, haste)) return;
             }
             packingFor = null;
             bool wasSettled = Settled;
@@ -1025,7 +1033,7 @@ namespace ColonyCouncil
             }
             try
             {
-                if (wasSettled) PackUp(!fast && CampPackMath.Orderly(reason));
+                if (wasSettled) PackUp(!fast && CampPackMath.Orderly(reason), haste);
             }
             catch (Exception e)
             {
@@ -1088,11 +1096,10 @@ namespace ColonyCouncil
         /// <summary>
         /// Going: half-built things are taken down; what they packed in their last hours is in their packs, and the rest
         /// stands where it is, nobody's (CampPack.cs: their kind may take its own down or hand it to its employer); what the
-        /// stay leaves behind is set out; in their own time their goods go with them, in a hurry they stay where they lie.
+        /// stay leaves behind is set out; their goods go with them, in flight only what those at their fire can snatch up.
         /// </summary>
-        private void PackUp(bool orderly)
+        private void PackUp(bool orderly, CampHaste haste)
         {
-            var carriers = Here.Where(p => p.inventory != null).ToList();
             foreach (var t in Unfinished())
             {
                 // What was put into a half-built piece goes back to their stash, to be packed with the rest (CampGather.cs).
@@ -1106,16 +1113,30 @@ namespace ColonyCouncil
             Leftovers(orderly, fire);
             if (!orderly)
             {
-                AbandonGoods();
+                // In haste or flight their goods still go with them, as many as they can carry (the player, 5 December 2026:
+                // "most of the time they have probably some time to just take their things that they would also take
+                // otherwise"); in flight only those at their fire get to them. What nobody carries stays, anyone's.
+                TakeGoods(Bearers(haste == CampHaste.Flight));
                 return;
             }
             // What they can't take is left for the colony (the hermit's woodpile, with the hut); the rest is shared out among
             // their packs and their pack animals by what each can carry, what they need first; what doesn't fit stays for anyone.
             LeaveGoods();
-            TakeGoods(carriers.Concat(lord.ownedPawns.Where(a => a != null && !a.Dead && a.Spawned && a.Map == map && a.RaceProps.packAnimal && a.inventory != null))
-                .Where(p => !p.Downed).Distinct().ToList());
+            TakeGoods(Bearers(false));
             // At the end of their stay, what they leave at the camp: a ring of seeds round the old fire, a backdrop on the stage.
             if (ending == "time") LeaveGifts(fire, taskSpot);
+        }
+
+        /// <summary>
+        /// Who carries the camp's goods away: those of them up and about and their pack animals; in flight only those near
+        /// their fire who can get to it (<see cref="CampPackMath.Snatches"/>).
+        /// </summary>
+        private List<Pawn> Bearers(bool flight)
+        {
+            var list = Here.Where(p => p.inventory != null).ToList();
+            if (LordAlive) list.AddRange(lord.ownedPawns.Where(a => a != null && !a.Dead && a.Spawned && a.Map == map && a.RaceProps.packAnimal && a.inventory != null));
+            return list.Distinct().Where(p => !p.Downed && (!flight || CampPackMath.Snatches(!p.InMentalState, p.Position.DistanceTo(center), p.CanReach(center, PathEndMode.Touch, Danger.Deadly))))
+                .ToList();
         }
 
         /// <summary>What they couldn't carry as they went, in words, for the leaving message; not saved, the message goes the same hour.</summary>
@@ -1208,7 +1229,8 @@ namespace ColonyCouncil
             ending ??= arrest ? "arrest" : "harmed";
             leftTick = Now;
             SendHerdOff();
-            AbandonGoods();
+            // Those at their fire snatch up what they can carry as they run; the rest is left for anyone.
+            TakeGoods(Bearers(true));
             foreach (var t in Unfinished())
                 if (!t.Destroyed) t.Destroy(DestroyMode.Vanish);
             TellEnding();
@@ -1376,9 +1398,9 @@ namespace ColonyCouncil
             var comp = CouncilGameComponent.Instance;
             var colonists = IncidentWorker_Happening.Colonists(map);
             // apart: the camp has gone; the friendship was made face to face at their fire (Visited, Visitors need them together).
-            bool peaceful = ending == "time" || ending == "asked" || ending == "weather" || ending == "raid" || ending == "hunger" || ending == "crowded" || ending == "moved" || ending == "declined"
-                            || ending == "brawlTheirs" || ending == "unpaid" || ending == "warned";
-            string outcome = peaceful ? "left" : ending == "forced" ? "forced" : ending == "fight" ? "fight" : ending == "fallout" || ending == "brawl" ? "fallout" : "fled";
+            // In their own time or before raiders: no quarrel with the colony. A tree of their planting felled is a slight.
+            bool peaceful = CampPackMath.Orderly(ending) && ending != "felled" || ending == "raid";
+            string outcome = peaceful ? "left" : ending == "forced" ? "forced" : ending == "fight" ? "fight" : ending == "fallout" || ending == "brawl" || ending == "felled" ? "fallout" : "fled";
             var them = members.Where(m => m != null && !m.Dead && !joined.Contains(m)).ToList();
             Pawn friend = null, friendOf = null, foe = null, foeOf = null;
             float best = 14f;
