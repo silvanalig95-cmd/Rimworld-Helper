@@ -1380,7 +1380,7 @@ most sense." So, in this order, three builds at a time:
   closed some other way) its fire burns down to ash with Quiet Wonders' smoke (`Services.PutOut`, not while another open
   request holds it), and the closing message adds "Its signal fire has burned down." This also does the to-do entry "the
   signal fire for a bounty laid by the mailbag" below. Not seen in the game. Tests: BountyTests, SignalFireTests.
-- **Fixed (5 December 2026; the player: "the council vote message appeared on top, and then I clicked it, and then this
+- **Fixed (5 December 2026, 0.426.0; the player: "the council vote message appeared on top, and then I clicked it, and then this
   is where it led me, as if here is where the council vote would happen, which is not at all where all my stuff is ...
   and I think also the events don't happen then sometimes"): meetings and votes in an old ruin beyond the walls.** Found
   in the save Eastern Menistan: the election (polling) held `spot` (185, 85) "around the dining table", the first cell of
@@ -1849,6 +1849,30 @@ most sense." So, in this order, three builds at a time:
   stones. Not seen in the game. Tests: CampMindTests (105). Left for NPC mind 2 and after: A's point 3 (nothing removes
   the game's wander yet; camp nights and other groups still wander), wood running short and goods with no room as needs
   (C, 9 and 10), the same mind for visitors, traders and the other groups (B and D), and the camp's page (20) last.
+  **Built (5 December 2026, 0.427.0, NPC mind 2, the player's go): B, each one a person (points 5 to 8 for every
+  group), and A's point 3.** Every group on the map now chooses as persons (`Camps/NpcMindMath.cs`, `Camps/NpcMind.cs`).
+  Traits, skills, passions and mood weigh on the visitors' idle hours (`IdleFactor`, `StintScale`) and a camp's own day
+  (`CampFactor`); the greedy count their own silver (`IdleDoing.Count`, job `Rimfolk_IdleCount`); Rimfolk's visitors'
+  work follows their mood and pace (`WorkMood`, `WorkPace`); the idle hours use the visitor's own hour
+  (`NpcRhythms.OwnHour`). Each stay brings one or two wants from who they are and what the colony has within 70 cells
+  (shrine of their faith, best crafter, an old friend, children, art, games, music, books, telescope, pets, market), gone
+  after on the map (the matching doing weighs four times while open) with the why in the Doing line, and met after a
+  quarter of an hour at it. They leave content or let down (`Parting`), remember it (`NpcKnown`: the colonist they
+  liked, the want they missed), move their notable's regard by 2, and greet an old face by name next time. Stay mood is
+  the game's mood with wants met and open, the last stay and a recent quarrel; the unhappy sit about, grumble and now and
+  then quarrel with their own (the game's Insult: a fight only at the game's chance, and told). An unhappy camp, game
+  visit or caravan leaves sooner, a content one stays up to a seventh longer, never past the colony's limit; each change
+  told. A content guest (never a trader, caravan or camp) leaves the colonist they liked 5 to 15 of their own silver or a
+  bite of food, once a stay at even odds. Liked people are sought as if nearer, disliked ones never chosen; the kind go
+  first to an unhappy colonist with a kind word. When nothing fits, quiet fallbacks come before a stroll (fill chance by
+  day 0.96, by night 0.8); Rimfolk's guests in their room at night (`IdleGroup.Indoors`), hired hands at their post and
+  war bands standing by (never with an enemy within 30 cells) now have idle hours too; camp people up at night sit by
+  their fire instead of wandering. One hourly pass on the outsiders' talk tick (`Pass.NpcMind`); stays and memories saved
+  and capped (120 and 150). Tests: NpcMindTests (111). Not seen in the game. Not built: sooner or later for Rimfolk's own
+  visits, envoys, feasts, waiting parties, Hospitality guests, hired help and war bands (their stories end them); kind
+  help with the colony's work (C's point 12); new ThoughtDefs. Questions for the player: should Rimfolk's own visits,
+  envoys and feast guests also leave sooner or stay longer by their mood; is the gift (once a stay, 5 to 15 silver or a
+  bite of food) about right; should a want met or missed also give the guest a mood thought of the game's own.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

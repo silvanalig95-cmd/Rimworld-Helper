@@ -31,6 +31,31 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.427.0</version>
+        <date>5 December 2026</date>
+        <title>Each one a person</title>
+        <points>
+          <li>Visitors, campers and other guests now choose what to do by who they are: the industrious work longer, the lazy sit, the kind keep company, the greedy play cards and count their own silver, and a good shot practises.</li>
+          <li>Each one comes with one or two wants for the stay, such as the colony's shrine, its best crafter, an old friend, its art, books or animals, and goes after them. The Doing line says why.</li>
+          <li>Their mood shows. The unhappy sit about, grumble and now and then quarrel with their own, and an unhappy group leaves sooner while a content one stays a little longer.</li>
+          <li>They remember how a stay went and the colonist they liked, and on their next visit they greet that colonist by name.</li>
+          <li>They seek out those they like and keep away from those they dislike, and a content guest may leave a small gift for a colonist they liked.</li>
+          <li>Rimfolk's guests in their room at night, hired hands off duty and war bands standing by now do small things of their own, and fewer people wander about with nothing to do, campers up at night included.</li>
+        </points>
+      </li>
+
+      <li>
+        <version>0.426.0</version>
+        <date>5 December 2026</date>
+        <title>Council meetings and votes at the colony's own table</title>
+        <points>
+          <li>Council meetings, the hustings, the polls and the count are now held at the colony's own table. An old ruin's room with a table or games left in it no longer counts as the colony's dining or rec room, however big it is, so nobody is called to it any more.</li>
+          <li>A meeting or a vote already set in such a room is moved to the colony's own place, and its message is sent again pointing there. A voter already on the way turns back.</li>
+          <li>The council panel and This week no longer count down to a meeting while an ambition is under way, since the meeting waits until the ambition ends.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.425.0</version>
         <date>5 December 2026</date>
         <title>The portrait under rain clouds, and rain as hard as it falls</title>

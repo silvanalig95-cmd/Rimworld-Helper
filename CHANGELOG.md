@@ -5,6 +5,25 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Each one a person
+
+*5 December 2026, version 0.427.0*
+
+- Visitors, campers and other guests now choose what to do by who they are: the industrious work longer, the lazy sit, the kind keep company, the greedy play cards and count their own silver, and a good shot practises.
+- Each one comes with one or two wants for the stay, such as the colony's shrine, its best crafter, an old friend, its art, books or animals, and goes after them. The Doing line says why.
+- Their mood shows. The unhappy sit about, grumble and now and then quarrel with their own, and an unhappy group leaves sooner while a content one stays a little longer.
+- They remember how a stay went and the colonist they liked, and on their next visit they greet that colonist by name.
+- They seek out those they like and keep away from those they dislike, and a content guest may leave a small gift for a colonist they liked.
+- Rimfolk's guests in their room at night, hired hands off duty and war bands standing by now do small things of their own, and fewer people wander about with nothing to do, campers up at night included.
+
+## Council meetings and votes at the colony's own table
+
+*5 December 2026, version 0.426.0*
+
+- Council meetings, the hustings, the polls and the count are now held at the colony's own table. An old ruin's room with a table or games left in it no longer counts as the colony's dining or rec room, however big it is, so nobody is called to it any more.
+- A meeting or a vote already set in such a room is moved to the colony's own place, and its message is sent again pointing there. A voter already on the way turns back.
+- The council panel and This week no longer count down to a meeting while an ambition is under way, since the meeting waits until the ambition ends.
+
 ## The portrait under rain clouds, and rain as hard as it falls
 
 *5 December 2026, version 0.425.0*
