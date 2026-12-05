@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Each version of the weather moves its own way
+
+*5 December 2026, version 0.424.0*
+
+- The weather on the large portrait now moves differently in each version, not only in how it looks. Rain falls straight and even, is driven steeply in pulses, comes in drifting columns, swings its angle back and forth or sweeps across in sheets. Snow sways, tumbles in big slow flakes, swirls in small eddies, zigzags or comes as straight, fast sleet.
+- Leaves flutter, spin like seeds, swing side to side, let go together in a gust or drop one at a time every few seconds. Petals spiral, ride updrafts or tumble in volleys.
+- Hail comes in volleys or a steady pelting, with a high or a low bounce. Fireflies hover low, rise together or dart, and moths circle tightly, loop wide or flap slowly about a light.
+- The sky's light changes over time too: the low sun and the moon are dimmed now and then by a passing cloud, the aurora folds slowly or ripples quickly, and unnatural darkness creeps in from the edges.
+- Gusts pass across the picture and showers come and go, but the amount on screen never jumps. Cloud shadows no longer jump when the wind changes, and the whiteout, the hazes and a heat wave's shimmer blend from one version into the next.
+
 ## A fire's light, a room's daylight, and the weather on the person
 
 *5 December 2026, version 0.423.0*

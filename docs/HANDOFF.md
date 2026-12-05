@@ -1549,7 +1549,16 @@ most sense." So, in this order, three builds at a time:
   embers', sparks', smoke's and motes' paths. Tests: PortraitFxNearTests (54). Not tried in the game: how strong each
   looks over real pictures, the masks on hats, hair and odd shapes, and the cost. 10 (breath) is left out: the pictures
   record the head's top, neck and middle, not the mouth; a mouth point recorded per picture by the Studio would allow it.
-  Still open: round A's motion pass (a helper is on it), then a page with every version to look at.
+  **Built, round A's motion pass (0.424.0, 5 December 2026).** `PortraitFxMath.Motion(fx, version)` gives each version
+  of rain through lightning its own motion (`PortraitFxMotion`: a style, speed, sway, swing, spin, slant, lift, a
+  rhythm of steady, pulses, waves, volleys, dips or sparse with its period and depth, gusts, a placement pattern of
+  even, sheets, bands, clusters, columns, windward, low or edges, scale and bounce); rhythms and gusts are smooth and
+  average 1 (`Rhythm`, `Gust`, `GustTravel`), so the amount on screen never jumps. The game side caches the motions
+  (`fxMotions`), sizes the pools by the highest peak (`FxRoom`), and crossfades the hazes (`FxHaze`), the whiteout, the
+  gusts, the lean and the shimmer between versions. Tests in PortraitFxTests: every pair of versions differs in style,
+  rhythm or pattern or a number by 20% (colour and sprite not counted). Round B's effects keep a steady default motion
+  (their versions differ in their own code). Not tried in the game.
+  Still open: a page with every version to look at.
 - **Under way (5 December 2026, the Studio's request passed on by the player): every kind's look from its genes.**
   The player passed on the Studio's message: looks that describe the whole body ("many or most of the fantasy races ...
   often just have like essentially human bodies, maybe different colored, and then very animal or whatever special
