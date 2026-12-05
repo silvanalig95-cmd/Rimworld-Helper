@@ -1461,6 +1461,17 @@ most sense." So, in this order, three builds at a time:
      off; with conditions off, 14 shows them, and the variants list stops asking for them.
   Suggested order: 1 to 5 with 10 to 13 first, then 6 to 9, then 14 and 15; an animated preview before the release.
   Nothing to add from other mods (Quiet Wonders' textures are already in the list). Waiting for the player's pick and go.
+  The proposals page (https://claude.ai/artifact/5FshVpsVN8Pn9MvTTuUSqE, the player: "Please present me these proposal
+  pics in an interactive way"): each proposal live on a sketched portrait, ticked or not. Its second version (the player,
+  5 December 2026: "I want to be able to deselect really individual and unique effects even within the different
+  categories if I don't like them, or rather have them selected to be revisited and redone later with another proposal
+  visual like this, but just maybe left out in the initial batch so that I can still select the whole category but leave
+  out unique effects within them that I don't like yet"): every single effect inside a proposal (its variants, or its
+  parts: 2 splashes and rings; 4 driven snow, near soft flakes, whiteout haze; 8 firelight flicker, embers, sparks, smoke
+  thread; 9 window light, dust motes; 12 snow building up, melt drips) is kept, set to redo later, or left out, and a
+  whole proposal can be set to redo later. The page writes the text to send: "do this now" (each proposal without what
+  is not kept), "redo later with a new proposal picture", "leave out". When the pick comes: build the "do this now"
+  part, and make the "redo later" effects a second proposals page with new versions of them to choose from.
 - **To do when the player asks (5 December 2026, brainstorm first, wanted next): a deep mind for every NPC group on the
   map.** The player: "And I'd really like to just create a super deep NPC AI, be it visitors, be it cams, be it traders,
   and all possible options that they really feel like similar to my pawns, in that they have, so to say, meaning on the
