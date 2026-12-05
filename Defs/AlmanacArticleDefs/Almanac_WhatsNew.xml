@@ -31,6 +31,16 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.433.1</version>
+        <date>5 December 2026</date>
+        <title>Green and orange hair</title>
+        <points>
+          <li>Green hair (the base game's green, and the pale greens of the Avaloi and Alpha Genes) counts as green when the game picks a person's picture, no longer as blond or light brown.</li>
+          <li>Strong orange hair (the base game's orange, and Alpha Genes' deep orange) counts as orange. Sandy, pale and golden blonds stay blond.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.433.0</version>
         <date>5 December 2026</date>
         <title>Hair and beards read rightly</title>

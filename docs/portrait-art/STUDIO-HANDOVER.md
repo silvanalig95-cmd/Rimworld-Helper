@@ -57,6 +57,12 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **Fixed: green and orange hair (5 December 2026, Rimfolk 0.433.1).** `catalogue_words.hair_word` (and the game's
+  `PortraitFolderMath.HairWord`, line for line): green (70 to 150 degrees) is a dyed hue from a saturation of 0.3, and a
+  strong, bright orange (25 to 45 degrees, saturation above 0.7, value above 0.6) is `orange`. In `hairColours.csv` and
+  `lookGenes.csv` five words moved: Hair_LightGreen, Hair_PaleGreen and AG_Hair_PaleGreen from `blond` or `light brown`
+  to `green`; Hair_LightOrange and AG_Hair_DeepOrange from `light brown` or `blond` to `orange`. Sandy, pale orange and
+  golden blonds stay. No column or file format changed.
 - **Fixed: how the game reads some hairstyles, beards and one hair colour (5 December 2026, Rimfolk 0.433.0, commit
   8b768add).** Found by the looks catalogue (docs/HANDOFF.md, "Fixed (5 December 2026"). No column or file format
   changed.

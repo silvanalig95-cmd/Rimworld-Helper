@@ -273,6 +273,14 @@ HAIR_COLOUR_EDGES = [
     ('#594030', 'brown'),        # a plain brown
     ('#e373ff', 'purple'),       # the game's light purple
     ('#bf5695', 'pink'),         # the game's pink gene
+    ('#48c928', 'green'),        # the game's light green gene (Hair_LightGreen, 108 degrees)
+    ('#698e5b', 'green'),        # Alpha Genes' pale green, a muted sage (0.36)
+    ('#bd8531', 'orange'),       # the game's orange gene (Hair_LightOrange: 36 degrees, 0.74)
+    ('#ea9b0f', 'orange'),       # Alpha Genes' deep orange
+    ('#c19255', 'light brown'),  # a sandy blonde (34 degrees, 0.56)
+    ('#f4b459', 'blond'),        # a pale orange, as light as a strawberry blond (0.64)
+    ('#fde968', 'blond'),        # Alpha Genes' golden (52 degrees)
+    ('#6b3d10', 'brown'),        # a dark, strong brown (30 degrees, 0.85, too dark for orange)
 ]
 
 

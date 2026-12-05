@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Green and orange hair
+
+*5 December 2026, version 0.433.1*
+
+- Green hair (the base game's green, and the pale greens of the Avaloi and Alpha Genes) counts as green when the game picks a person's picture, no longer as blond or light brown.
+- Strong orange hair (the base game's orange, and Alpha Genes' deep orange) counts as orange. Sandy, pale and golden blonds stay blond.
+
 ## Hair and beards read rightly
 
 *5 December 2026, version 0.433.0*

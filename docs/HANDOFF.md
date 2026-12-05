@@ -1894,6 +1894,15 @@ most sense." So, in this order, three builds at a time:
   the way: the green hair genes read `blond` or `light brown` (Hair_LightGreen #48c928, Avaloi's Hair_PaleGreen, Alpha
   Genes' AG_Hair_PaleGreen), because `HairWord` names a dyed hue only from 150 degrees; the orange ones read `blond` or
   `light brown`.
+  **Fixed (5 December 2026, 0.433.1): the green and orange hairs above.** `PortraitFolderMath.HairWord` and
+  `catalogue_words.hair_word` (line for line, checked in `LooksCensusTests`): green (70 to 150 degrees, a hue no natural
+  hair has) is a dyed hue from a saturation of 0.3; a strong, bright orange (25 to 45 degrees, saturation above 0.7,
+  value above 0.6) is `orange`. Of the 57 hair colours five moved: Hair_LightGreen (#48c928), Avaloi's Hair_PaleGreen
+  (#5def81) and Alpha Genes' AG_Hair_PaleGreen (#698e5b) `green`; the game's Hair_LightOrange (#bd8531) and Alpha Genes'
+  AG_Hair_DeepOrange (#ea9b0f) `orange` (and their lines in `lookGenes.csv`). Sandy blonde (#c19255), the pale orange
+  (#f4b459, as light as a strawberry blond) and golden (#fde968) stay; eight more edge colours in the shared edge list.
+  The kinds' own hair colours in `kinds.csv` already named these green and orange (the fairies, the impid), so the
+  game's word and the kinds' now agree.
 - **Fixed (5 December 2026, 0.432.0; the Studio's two questions passed on by the player): the merren's fish tail and the
   Goodra's horns.** The Studio (after taking over 14e159f3 and 42bcae7a; it now plans one of a look's colours and the
   `body` column): "PoI_Goodra: the look says 'two small horns', but its features are only tail ... Stagz_Merfolk_Coastal

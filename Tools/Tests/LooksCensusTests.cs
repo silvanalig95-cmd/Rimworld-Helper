@@ -297,7 +297,15 @@ public static class LooksCensusTests
         ("#f48f76", "blond", "a fungoid's salmon (12 degrees, pale)"),
         ("#594030", "brown", "a plain brown"),
         ("#e373ff", "purple", "the game's light purple"),
-        ("#bf5695", "pink", "the game's pink gene")
+        ("#bf5695", "pink", "the game's pink gene"),
+        ("#48c928", "green", "the game's light green gene (Hair_LightGreen, 108 degrees)"),
+        ("#698e5b", "green", "Alpha Genes' pale green, a muted sage (0.36)"),
+        ("#bd8531", "orange", "the game's orange gene (Hair_LightOrange: 36 degrees, 0.74)"),
+        ("#ea9b0f", "orange", "Alpha Genes' deep orange"),
+        ("#c19255", "light brown", "a sandy blonde (34 degrees, 0.56)"),
+        ("#f4b459", "blond", "a pale orange, as light as a strawberry blond (0.64)"),
+        ("#fde968", "blond", "Alpha Genes' golden (52 degrees)"),
+        ("#6b3d10", "brown", "a dark, strong brown (30 degrees, 0.85, too dark for orange)")
     };
 
     private static void CatalogueWords(string root, Action<bool, string> C)
@@ -386,6 +394,11 @@ public static class LooksCensusTests
         C(words.Contains("    if (h < 25 or h > 340) and s > 0.6 or (h < 10 or h > 340) and s > 0.5:\n        return 'red'")
           && folder.Contains("if ((h < 25f || h > 340f) && s > 0.6f || (h < 10f || h > 340f) && s > 0.5f) return \"red\";"),
             "red read by the same rule in the game and in catalogue_words.hair_word, line for line");
+        C(words.Contains("    if 150 <= h <= 340 and s > 0.25 or 70 <= h < 150 and s > 0.3:\n        return hue_word(c)")
+          && folder.Contains("if (h >= 150f && h <= 340f && s > 0.25f || h >= 70f && h < 150f && s > 0.3f) return HueWord(c);")
+          && words.Contains("    if 25 <= h < 45 and s > 0.7 and v > 0.6:\n        return 'orange'")
+          && folder.Contains("if (h >= 25f && h < 45f && s > 0.7f && v > 0.6f) return \"orange\";"),
+            "green and orange hair read by the same rules in the game and in catalogue_words.hair_word, line for line");
         foreach (var r in Table(root, "skinColours").Where(r => r["source"] != "hair colour" && PortraitLibraryMath.TryColour(r["colour"], out _)))
         {
             PortraitLibraryMath.TryColour(r["colour"], out var c);

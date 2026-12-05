@@ -110,12 +110,16 @@ def hair_word(c):
         return 'black'
     if s < 0.15:
         return 'white' if l > 82 else 'grey' if l > 45 else 'black'
-    if 150 <= h <= 340 and s > 0.25:
+    # A dyed hue: blue to pink from 150 degrees, and green (70 to 150 degrees, a hue no natural hair has).
+    if 150 <= h <= 340 and s > 0.25 or 70 <= h < 150 and s > 0.3:
         return hue_word(c)
     # Red: a reddish hue above 0.6 (auburn and ginger browns, 10 to 25 degrees, only that strong), or a true red hue
     # (under 10 or over 340 degrees) above 0.5, as the game's own bright red gene (#bf5656, 0.55).
     if (h < 25 or h > 340) and s > 0.6 or (h < 10 or h > 340) and s > 0.5:
         return 'red'
+    # A strong, bright orange (the game's orange hair gene, #bd8531, 0.74); sandy and golden blonds are paler.
+    if 25 <= h < 45 and s > 0.7 and v > 0.6:
+        return 'orange'
     if l > 68:
         return 'blond'
     return 'light brown' if l > 45 else 'brown'
