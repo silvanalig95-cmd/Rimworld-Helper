@@ -195,6 +195,8 @@ namespace ColonyCouncil
             s.sun = GenCelestial.CurCelestialSunGlow(map);
             s.temp = map.mapTemperature?.OutdoorTemp ?? 15f;
             s.day = GenDate.DaysPassed;
+            // The moon of the night that began at dusk (Rimfolk's own calendar, as the gods' signs read it).
+            s.moon = GodsOnMapMath.MoonLight(GodsOnMapMath.Face((Find.TickManager.TicksAbs - (s.hour < 6f ? GenDate.TicksPerDay / 2 : 0)) / GenDate.TicksPerDay));
             var fxv = FxViewOf(p.thingIDNumber);
             fxv.weatherSpell = Find.TickManager.TicksGame - wm.curWeatherAge;
             switch (GenLocalDate.Season(map))
@@ -1630,7 +1632,7 @@ namespace ColonyCouncil
             var cool = ver == 1 ? FxPaint(115, 148, 255) : FxPaint(158, 178, 235);
             if (front)
             {
-                FxFill(local, FxPaint(71, 92, 158), (ver == 4 ? 0.07f : 0.11f) * lit);
+                FxFill(local, FxPaint(71, 92, 158), (ver == 4 ? 0.05f : 0.07f) * lit);
                 return;
             }
             FxGradient(local, PortraitFxSprites.TopFade, cool, (ver == 4 ? 0.34f : 0.24f) * lit);

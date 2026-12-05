@@ -5,6 +5,14 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Night on the portrait
+
+*5 December 2026, version 0.427.2*
+
+- At night without a lamp or fire, the person on the large portrait is now darkened as much as the backdrop, so a dark night looks like night and no longer like a light shone on them.
+- Moonlight on the portrait follows the colony's moon: none on a night without a moon, faint under a thin one, and strongest when a full moon stands high.
+- The moon's light on the person's head and shoulders shows only under a half or full moon well up in the sky, around midnight, and is fainter than before.
+
 ## A walking god goes by its name
 
 *5 December 2026, version 0.427.1*

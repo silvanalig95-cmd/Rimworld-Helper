@@ -880,9 +880,10 @@ namespace ColonyCouncil
                     int mv = ver % 5;
                     var c = mv == 2 ? FxPaint(190, 206, 255) : FxPaint(214, 226, 255);
                     float time = mv == 4 ? 0.7f + 0.3f * Mathf.Clamp01(Mathf.Sin(t * 0.18f) * 2f) : 1f;
-                    if (mv != 1 && mv != 2) Mask(m.top, c, 0.3f * a * time);
-                    if (mv == 1 || mv == 3) Mask(m.rimL, c, 0.26f * a * time);
-                    if (mv == 2 || mv == 4) Mask(m.rimR, c, 0.26f * a * time);
+                    // Faint: moonlight picks out the edges, it does not light the person up.
+                    if (mv != 1 && mv != 2) Mask(m.top, c, 0.2f * a * time);
+                    if (mv == 1 || mv == 3) Mask(m.rimL, c, 0.18f * a * time);
+                    if (mv == 2 || mv == 4) Mask(m.rimR, c, 0.18f * a * time);
                 });
 
                 FxEach(v, PortraitFx.Firelight, (ver, a) =>

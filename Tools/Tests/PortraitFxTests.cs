@@ -15,8 +15,15 @@ public static class PortraitFxTests
         new PortraitFxScene
         {
             open = true, weather = weather, rain = rain, snow = snow, wind = wind, hour = hour, sun = sun, season = season, temp = temp, latitude = latitude, trees = trees,
-            flowers = flowers, lightNear = light, dry = dry, day = day, conditions = new HashSet<string>(conditions)
+            flowers = flowers, lightNear = light, dry = dry, day = day, conditions = new HashSet<string>(conditions), moon = 1f
         };
+
+    private static PortraitFxScene Moon(float hour, float moon)
+    {
+        var s = Out(hour: hour, sun: 0f);
+        s.moon = moon;
+        return s;
+    }
 
     private static float L(float[] t, PortraitFx fx) => t[(int)fx];
 
@@ -97,6 +104,16 @@ public static class PortraitFxTests
         C(PortraitFxMath.Morning(6f) && !PortraitFxMath.Morning(18f), "the low sun rises in the morning, sets in the evening");
         C(L(PortraitFxMath.Targets(Out(hour: 6f, sun: 0.4f, rain: 1.5f)), PortraitFx.LowSun) < L(PortraitFxMath.Targets(Out(hour: 6f, sun: 0.4f)), PortraitFx.LowSun), "the low sun weaker in rain");
         C(L(PortraitFxMath.Targets(Out(hour: 1f, sun: 0f)), PortraitFx.Moonlight) > 0.5f && L(PortraitFxMath.Targets(Out()), PortraitFx.Moonlight) == 0f, "moonlight at night");
+        // The moon as it is (the player, 5 December 2026: "it's like a flashlight basically on every image ... only have it
+        // really in few occasions where the moon is actually super high"): none without a moon, weaker under a thin one and
+        // early in the evening; on the person only under a half or full moon well up.
+        C(L(PortraitFxMath.Targets(Moon(0f, 0f)), PortraitFx.Moonlight) == 0f && L(PortraitFxMath.Targets(Moon(0f, 0f)), PortraitFx.MoonRim) == 0f, "no moon, no moonlight");
+        C(L(PortraitFxMath.Targets(Moon(0f, 0.4f)), PortraitFx.Moonlight) < L(PortraitFxMath.Targets(Moon(0f, 1f)), PortraitFx.Moonlight)
+          && L(PortraitFxMath.Targets(Moon(20f, 1f)), PortraitFx.Moonlight) < L(PortraitFxMath.Targets(Moon(0f, 1f)), PortraitFx.Moonlight), "moonlight by the moon's face and height");
+        C(L(PortraitFxMath.Targets(Moon(20f, 1f)), PortraitFx.MoonRim) == 0f && L(PortraitFxMath.Targets(Moon(0f, 0.4f)), PortraitFx.MoonRim) == 0f
+          && L(PortraitFxMath.Targets(Moon(0f, 1f)), PortraitFx.MoonRim) > 0.9f && L(PortraitFxMath.Targets(Moon(0f, 0.7f)), PortraitFx.MoonRim) > 0f
+          && L(PortraitFxMath.Targets(Moon(0f, 0.7f)), PortraitFx.MoonRim) < 0.5f, "the moon's light on the person: a full moon near midnight, a little under a half moon, none early or under a thin moon");
+        C(PortraitFxMath.MoonHeight(0f) > 0.99f && PortraitFxMath.MoonHeight(12f) == 0f && PortraitFxMath.MoonHeight(18f) < 0.01f && PortraitFxMath.MoonHeight(3f) > 0.6f, "the moon's height over the night");
         C(L(PortraitFxMath.Targets(Out(hour: 1f, sun: 0f, conditions: "Aurora")), PortraitFx.Aurora) == 1f && L(PortraitFxMath.Targets(Out(conditions: "Aurora")), PortraitFx.Aurora) == 0f,
             "the game's aurora at night, not by day");
         int north = Enumerable.Range(0, 200).Count(d => L(PortraitFxMath.Targets(Out(hour: 1f, sun: 0f, latitude: 66f, day: d)), PortraitFx.Aurora) > 0f);

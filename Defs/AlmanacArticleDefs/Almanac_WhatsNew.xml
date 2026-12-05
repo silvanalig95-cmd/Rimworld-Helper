@@ -31,6 +31,17 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.427.2</version>
+        <date>5 December 2026</date>
+        <title>Night on the portrait</title>
+        <points>
+          <li>At night without a lamp or fire, the person on the large portrait is now darkened as much as the backdrop, so a dark night looks like night and no longer like a light shone on them.</li>
+          <li>Moonlight on the portrait follows the colony's moon: none on a night without a moon, faint under a thin one, and strongest when a full moon stands high.</li>
+          <li>The moon's light on the person's head and shoulders shows only under a half or full moon well up in the sky, around midnight, and is fainter than before.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.427.1</version>
         <date>5 December 2026</date>
         <title>A walking god goes by its name</title>

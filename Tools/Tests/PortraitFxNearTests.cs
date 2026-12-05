@@ -198,7 +198,9 @@ public static class PortraitFxNearTests
         C(PortraitFxMath.LightAt(1f, 0.9f, true, daRain) == 0.9f, "a lamp beside them keeps its light under the clouds");
         C(PortraitFxMath.LightAt(1f, 0f, true, 0f) == 1f && PortraitPictureMath.LightStep(1f) == 0, "full daylight under a clear sky");
         C(PortraitFxMath.Shade(1f) == 0f && PortraitFxMath.Shade(under) > 0.08f && PortraitFxMath.Shade(0f) > PortraitFxMath.Shade(under)
-          && Math.Abs(PortraitFxMath.Shade(0f) - 0.36f) < 0.001f, "the shade: none in daylight, some under rain clouds, most in the dark");
+          && Math.Abs(PortraitFxMath.Shade(0f) - PortraitFxMath.ShadeMost) < 0.001f, "the shade: none in daylight, some under rain clouds, most in the dark");
+        // Night without light looks like night on the person: darker than the backdrop's darkest step (drawn at 52%).
+        C(PortraitFxMath.ShadeMost >= 0.5f && PortraitFxMath.ShadeMost <= 0.7f && 1f - PortraitFxMath.Shade(0f) < 0.52f, "in full dark the person is darkened a little below the backdrop's darkest step");
         C(PortraitFxMath.SunThrough(0f) == 1f && PortraitFxMath.SunThrough(0.08f) == 1f && PortraitFxMath.SunThrough(daRain) == 0f, "no direct sun through rain clouds; a few passing clouds keep it");
         var dusk = new PortraitFxScene { open = true, weather = "Clear", sun = 0.4f, temp = 15f, season = 1, conditions = new HashSet<string>() };
         float lowClear = PortraitFxMath.Targets(dusk)[(int)PortraitFx.LowSun];

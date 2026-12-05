@@ -1438,6 +1438,18 @@ most sense." So, in this order, three builds at a time:
   open ground with nothing lying on it and not in a growing zone, that the one carrying the wood can reach. The same for
   all signal fires (they share the cell), and the texts' "by the gate" stays true or reads "by the mailbag" where there
   is one. A test of the order (mailbag, gate, trade spot). Nothing to add from other mods. Waiting for the player's go.
+- **Fixed (5 December 2026, 0.427.2; the player's report, with a screenshot of a wild man out in the jungle at eight in
+  the evening, lit like day): the large portrait too bright at night.** The player: "I don't know if this is kind of the
+  moon effect on the image, but yeah, it's much too bright. I mean, I get it looks cool, but it's supposed to be night,
+  and it's like a flashlight basically on every image. So tone it down a bit, or only have it really in few occasions
+  where the moon is actually super high. But night, the power being out in the night should really also feel like in
+  the night, not like under a flashlight." Two causes: in full dark the person was darkened by only 36% while the
+  backdrop's darkest step is drawn at 52%; and every clear night put the moon's light on the head and shoulders at
+  almost full strength. Now `PortraitFxMath.ShadeMost` is 0.6; moonlight follows Rimfolk's own moon (`PortraitFxScene.moon`
+  from `GodsOnMapMath.Face`, the night that began at dusk: none, thin, half, full) and its height (`MoonHeight`, highest
+  at midnight); the moon's light on the person only above `MoonRimFrom` 0.55 (a half moon near midnight, a full moon from
+  about nine to three) and fainter (0.2 on the top, 0.18 on the sides, the front wash 0.07). Tests in PortraitFxTests
+  and PortraitFxNearTests. Not tried in the game.
 - **Fixed (5 December 2026, 0.427.1; the player's report): a walking god still named by its kind.** The player: "I currently have
   Tanyo on the map since a while, and she looks really cool. One thing to note, her name is still Lion. I guess it
   should be Tamu as well, not just a text over the character on the map." The god's name was drawn over it and put in
