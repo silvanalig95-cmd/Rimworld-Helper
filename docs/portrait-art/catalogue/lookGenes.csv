@@ -1,6 +1,6 @@
 defName,mod,label,part,category,forces,forbids,looks,wordedFrom,kinds,notes
 Hair_Blonde,ludeon.rimworld,blonde hair,hair colour,HairColor,hair colour #edca9c (blond),,Carriers of this gene have a particular hair color.,description,DevDesigner_XenotypeHighElves;FG_LesserFairy;FG_CourtFairy;FG_Fairy;FG_PixieFairy,
-Hair_BrightRed,ludeon.rimworld,red hair,hair colour,HairColor,hair colour #bf5656 (light brown),,Carriers of this gene have a particular hair color.,description,FG_LesserFairy;FG_CourtFairy;FG_Fairy;FG_PixieFairy,
+Hair_BrightRed,ludeon.rimworld,red hair,hair colour,HairColor,hair colour #bf5656 (red),,Carriers of this gene have a particular hair color.,description,FG_LesserFairy;FG_CourtFairy;FG_Fairy;FG_PixieFairy,
 Hair_DarkBlack,ludeon.rimworld,dark-black hair,hair colour,HairColor,hair colour #333333 (black),,Carriers of this gene have a particular hair color.,description,DevDesigner_XenotypeDarkElves;AG_Forsaken;AG_Lapis,
 Hair_DarkBrown,ludeon.rimworld,brown hair,hair colour,HairColor,hair colour #5a3a20 (brown),,Carriers of this gene have a particular hair color.,description,DevDesigner_XenotypeWoodElves,
 Hair_DarkReddish,ludeon.rimworld,dark-reddish hair,hair colour,HairColor,hair colour #403326 (brown),,Carriers of this gene have a particular hair color.,description,DevDesigner_XenotypeWoodElves,

@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Hair and beards read rightly
+
+*5 December 2026, version 0.433.0*
+
+- When the game picks a person's picture, the gene hairstyles of Vanilla Races Expanded (the flower crowns, the fungoid caps and the others), Frida, and the base game's Elder and Scatman no longer count as bald. Only the truly hairless styles do.
+- Moustaches, among them Machete and the furskin moustaches, count as moustaches and no longer as full beards.
+- The base game's bright red hair counts as red and no longer as light brown. Auburn and ginger browns stay brown.
+- The setting that adjusts a new person towards their picture offers only the hairless styles for a bald picture and only the moustaches for a moustache.
+
 ## The merren's tail
 
 *5 December 2026, version 0.432.0*

@@ -112,7 +112,9 @@ def hair_word(c):
         return 'white' if l > 82 else 'grey' if l > 45 else 'black'
     if 150 <= h <= 340 and s > 0.25:
         return hue_word(c)
-    if (h < 25 or h > 340) and s > 0.6:
+    # Red: a reddish hue above 0.6 (auburn and ginger browns, 10 to 25 degrees, only that strong), or a true red hue
+    # (under 10 or over 340 degrees) above 0.5, as the game's own bright red gene (#bf5656, 0.55).
+    if (h < 25 or h > 340) and s > 0.6 or (h < 10 or h > 340) and s > 0.5:
         return 'red'
     if l > 68:
         return 'blond'
@@ -343,6 +345,8 @@ def hair_style_of(def_name):
         return 'long'
     if any('hawk' in t for t in tok) or _starts(tok, 'undercut'):
         return 'short'
+    if _starts(tok, 'balding'):
+        return 'short'   # hair left at the sides (the game's Elder, Scatman)
     if _starts(tok, 'bald', 'shave'):
         return 'bald'
     if _starts(tok, 'short', 'crop', 'buzz', 'spike', 'tuft', 'bowl', 'pixie', 'fringe', 'afro', 'crew', 'flattop'):
@@ -359,7 +363,8 @@ def beard_of(def_name):
     if _starts(tok, 'stubble', 'shadow', 'scruff'):
         return 'stubble'
     stache = _starts(tok, 'moustache', 'mustache', 'stache', 'handlebar', 'walrus')
-    if stache and not _starts(tok, 'chop', 'beard', 'full', 'goatee', 'dutch', 'braid', 'fork', 'side'):
+    # "beard" itself says nothing of the shape (BeardMoustache, BeardFurskinMoustache).
+    if stache and not _starts(tok, 'chop', 'full', 'goatee', 'dutch', 'braid', 'fork', 'side'):
         return 'moustache'
     if _starts(tok, 'goatee', 'soul', 'chin', 'circle', 'anchor', 'short', 'patch') or 'vandyke' in ''.join(tok):
         return 'short'

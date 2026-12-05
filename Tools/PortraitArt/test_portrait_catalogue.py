@@ -186,14 +186,53 @@ class LooksWords(unittest.TestCase):
         self.assertEqual(LC.hair_from_words(LC.game_tokens('LongBraids')), 'braids')
         self.assertEqual(LC.hair_from_words(LC.game_tokens('Ponytail')), 'tied')
         self.assertIsNone(LC.hair_from_words(LC.game_tokens('Elegant', 'elegant')))
-        # A mod's gene hair tagged Shaved so every culture allows it: the game reads it bald.
-        self.assertEqual(LC.hair_from_words(LC.game_tokens('FlowerCrown', 'flower crown', '', 'Shaved')), 'bald')
+        self.assertEqual(LC.hair_from_words(LC.game_tokens('Balding')), 'short')   # hair left at the sides
+
+    def test_hair_from_the_def(self):
+        """PortraitLibraryMath.HairFromDef with the player's real defs: the tags never make a hair bald."""
+        vre = ['Shaved', 'Urban', 'Punk', 'Rural', 'Tribal', 'Soldier', 'HairShort']   # the game's Shaved tags, copied
+        # Vanilla Races Expanded's gene hairs: a flower crown, a fungoid cap, a highmate's hair; their texture tells.
+        self.assertIsNone(LC.hair_from_def('VRE_FoliageHairEve', 'eve', 'Things/Pawn/Humanlike/Hairs/Eve',
+                                           ['VRE_FoliageHair'] + vre))
+        self.assertIsNone(LC.hair_from_def('VRE_Hair_Morels', 'morels', 'Things/Pawn/Hairstyles/Morels',
+                                           ['VRE_FungoidHairs'] + vre))
+        self.assertIsNone(LC.hair_from_def('VRE_HighmateHairAngela', 'angela', 'Things/Pawn/Humanlike/Hairs/Angela',
+                                           ['VRE_HighmateHair'] + vre))
+        self.assertEqual(LC.hair_from_def('VRE_FoliageHairPixie', 'pixie', 'Things/Pawn/Humanlike/Hairs/Pixie',
+                                          ['VRE_FoliageHair'] + vre), 'short')
+        self.assertIsNone(LC.hair_from_def('VHE_Frida', 'frida', 'Things/Pawn/Humanlike/Viking/Frida',
+                                           ['Tribal', 'Shaved', 'Medieval']))
+        # The game's Elder and Scatman: balding, hair at the sides.
+        self.assertEqual(LC.hair_from_def('Elder', 'elder', 'Things/Pawn/Humanlike/Hairs/Elder',
+                                          ['Tribal', 'HairShort', 'Balding']), 'short')
+        self.assertEqual(LC.hair_from_def('Scatman', 'scatman', 'Things/Pawn/Humanlike/Hairs/Scat', ['Soldier', 'Balding']),
+                         'short')
+        # The truly hairless stay bald, by their own words.
+        self.assertEqual(LC.hair_from_def('Shaved', 'shaved', 'Things/Pawn/Humanlike/Hairs/Shaved', vre), 'bald')
+        self.assertEqual(LC.hair_from_def('PatchyShave', 'patchy shave', 'Things/Pawn/Humanlike/Hairs/PatchyShave',
+                                          ['Cultist']), 'bald')
+        self.assertEqual(LC.hair_from_def('Bald', 'bald', '', ['Bald', 'HairShort']), 'bald')
+        # Other tags still count with the words (left as they were: the game's Bob reads short from its Soldier tag).
+        self.assertEqual(LC.hair_from_def('Cute', 'cute', 'Things/Pawn/Humanlike/Hairs/Cute', ['Urban', 'HairLong']), 'long')
+        self.assertEqual(LC.hair_from_def('Bob', 'bob', 'Things/Pawn/Humanlike/Hairs/Bob', ['Soldier']), 'short')
 
     def test_beard_and_build_words(self):
         self.assertEqual(LC.beard_from_words(LC.game_tokens('Moustache', 'moustache'), False), 'moustache')
-        # The texture's folder "Beards" makes the game read a moustache as a full beard.
-        self.assertEqual(LC.beard_from_words(LC.game_tokens('Moustache', 'moustache', 'Things/Pawn/Humanlike/Beards/Moustache'),
-                                             False), 'full')
+        # The texture's folder Beards/ and a Beard in the name say nothing of the shape: the player's real moustaches.
+        self.assertEqual(LC.beard_from_def('Moustache', 'moustache', 'Things/Pawn/Humanlike/Beards/BeardMoustache',
+                                           ['BeardUrban', 'MoustacheOnly'], False), 'moustache')
+        self.assertEqual(LC.beard_from_def('Machete', 'machete', 'Things/Pawn/Humanlike/Beards/BeardMachete',
+                                           ['BeardPunk', 'MoustacheOnly'], False), 'moustache')
+        self.assertEqual(LC.beard_from_def('FurskinCurlyMoustache', 'curly moustache',
+                                           'Things/Pawn/Humanlike/Beards/BeardFurskinCurlyMoustache', ['Furskin'], False),
+                         'moustache')
+        self.assertEqual(LC.beard_from_def('BeardFurskinMoustache', 'long stache',
+                                           'Things/Pawn/Humanlike/Beards/BeardFurskinMoustache', ['Furskin'], False),
+                         'moustache')
+        self.assertEqual(LC.beard_from_def('StacheAndChops', 'stache and chops', 'Things/Pawn/Humanlike/Beards/BeardDwalin',
+                                           ['BeardTribal', 'BeardLong'], False), 'full')
+        self.assertEqual(LC.beard_from_def('Full', 'full', 'Things/Pawn/Humanlike/Beards/BeardFull', ['BeardUrban'], False),
+                         'full')
         self.assertEqual(LC.beard_from_words(LC.game_tokens('Stubble'), False), 'stubble')
         self.assertEqual(LC.beard_from_words(LC.game_tokens('Goatee'), False), 'short')
         self.assertEqual(LC.beard_from_words(LC.game_tokens('BeardFull'), True), 'none')
@@ -215,6 +254,50 @@ class LooksWords(unittest.TestCase):
         self.assertEqual(LC.face_looks('BrowWide', 'brows'), 'wide brows')
         self.assertEqual(LC.face_looks('SkinFreckles', 'face mark'), 'freckles')
         self.assertEqual(LC.face_looks('LidFlashy', 'lids'), 'lids (LidFlashy)')
+
+
+# Hair colours at the edges of the words, each with its word: the same list stands in Tools/Tests/LooksCensusTests.cs
+# (HairColourEdges), so catalogue_words.hair_word and the game's PortraitFolderMath.HairWord give the same word for each.
+HAIR_COLOUR_EDGES = [
+    ('#bf5656', 'red'),          # the game's bright red gene (Hair_BrightRed: a true red hue, saturation 0.55)
+    ('#db1d1d', 'red'),          # Alpha Genes' deep red
+    ('#bd6f39', 'red'),          # Vanilla Races Expanded's Gauranlen hair (a strong ginger, 24.5 degrees, 0.70)
+    ('#a8481e', 'red'),          # a strong copper red
+    ('#c05070', 'red'),          # a deep pinkish red (343 degrees, 0.58)
+    ('#84532f', 'brown'),        # the game's reddish brown (Hair_ReddishBrown: 25.4 degrees)
+    ('#996040', 'light brown'),  # an auburn brown of 0.58 at 22 degrees
+    ('#8c4a3a', 'brown'),        # an auburn of 0.59 at 12 degrees
+    ('#824c4e', 'brown'),        # Alpha Genes' ocular hair, a muted rose brown (0.42)
+    ('#8c5d5a', 'brown'),        # a fungoid's rose taupe (0.36)
+    ('#f48f76', 'blond'),        # a fungoid's salmon (12 degrees, pale)
+    ('#594030', 'brown'),        # a plain brown
+    ('#e373ff', 'purple'),       # the game's light purple
+    ('#bf5695', 'pink'),         # the game's pink gene
+]
+
+
+class HairColourWords(unittest.TestCase):
+    """catalogue_words.hair_word, the game's PortraitFolderMath.HairWord line for line."""
+
+    def test_edges(self):
+        for hx, word in HAIR_COLOUR_EDGES:
+            self.assertEqual(W.hair_word(W.hex_rgb(hx)), word, hx)
+
+    def test_the_tables(self):
+        rows = LC.read_csv(LC.table_path('hairColours'))
+        self.assertTrue(rows)
+        for r in rows:
+            if r['colour']:
+                self.assertEqual(r['word'], W.hair_word(W.hex_rgb(r['colour'])), r['defName'])
+        self.assertEqual({r['defName']: r['word'] for r in rows}['Hair_BrightRed'], 'red')
+
+    def test_style_words_by_name(self):
+        # save_census.py counts the save's hairs and beards by their def names alone.
+        self.assertEqual(W.beard_of('BeardFurskinMoustache'), 'moustache')
+        self.assertEqual(W.beard_of('FurskinCurlyMoustache'), 'moustache')
+        self.assertEqual(W.beard_of('StacheAndChops'), 'full')
+        self.assertEqual(W.hair_style_of('Balding'), 'short')
+        self.assertEqual(W.hair_style_of('Shaved'), 'bald')
 
 
 class LooksKinds(Tmp):
@@ -269,11 +352,12 @@ class LooksKinds(Tmp):
         hairs = {r['defName']: r for r in self.tables['hairs']}
         self.assertEqual((hairs['Afro']['word'], hairs['Afro']['wordFrom']), ('short', 'words'))
         self.assertEqual((hairs['Elegant']['word'], hairs['Elegant']['wordFrom']), ('', 'texture'))
-        self.assertEqual((hairs['FlowerCrown']['word'], hairs['FlowerCrown']['wordFrom']), ('bald', 'tags'))
+        # A gene's flower crown tagged Shaved so every culture allows it: not bald, its texture tells.
+        self.assertEqual((hairs['FlowerCrown']['word'], hairs['FlowerCrown']['wordFrom']), ('', 'texture'))
         self.assertIn('flowers', hairs['FlowerCrown']['looks'])
         beards = {r['defName']: r for r in self.tables['beards']}
         self.assertEqual((beards['Moustache']['word'], beards['Moustache']['wordFrom'], beards['Moustache']['looks']),
-                         ('full', 'tags', 'a moustache'))
+                         ('moustache', 'words', 'a moustache'))
         self.assertEqual(beards['NoBeard']['noGraphic'], 'yes')
         genes = {r['defName']: r for r in self.tables['lookGenes']}
         self.assertNotIn('Voice_Low', genes)

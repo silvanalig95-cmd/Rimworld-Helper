@@ -77,7 +77,8 @@ namespace ColonyCouncil
         {
             public string what, defName, mod, label, path, word = "", measured = "", texture = "";
             public bool face = true;
-            public List<string> words;
+            // A hairstyle's word from its def (PortraitLibraryMath.HairFromDef), null where only its texture tells.
+            public PortraitHairStyle? fromWords;
         }
 
         private Phase phase = Phase.Sheets;
@@ -158,13 +159,13 @@ namespace ColonyCouncil
                 items.Add(new Item
                 {
                     what = "hair", defName = d.defName, mod = ModOf(d), label = d.label, path = d.noGraphic ? null : d.texPath,
-                    words = Words(d, d.texPath, d.styleTags)
+                    fromWords = PortraitLibraryMath.HairFromDef(d.defName, d.label, d.texPath, d.styleTags)
                 });
             foreach (var d in DefDatabase<BeardDef>.AllDefsListForReading)
                 items.Add(new Item
                 {
                     what = "beard", defName = d.defName, mod = ModOf(d), label = d.label, path = d.noGraphic ? null : d.texPath,
-                    word = PortraitLibraryMath.BeardFromWords(PortraitLibraryMath.Tokens(Words(d, d.texPath, d.styleTags).ToArray()), d.noGraphic).ToString().ToLowerInvariant()
+                    word = PortraitLibraryMath.BeardFromDef(d.defName, d.label, d.texPath, d.styleTags, d.noGraphic).ToString().ToLowerInvariant()
                 });
             foreach (var d in DefDatabase<HeadTypeDef>.AllDefsListForReading)
                 items.Add(new Item { what = "head", defName = d.defName, mod = ModOf(d), label = d.label ?? "", path = d.graphicPath });
@@ -199,13 +200,6 @@ namespace ColonyCouncil
         }
 
         private static string ModOf(Def d) => d?.modContentPack?.PackageIdPlayerFacing?.ToLowerInvariant() ?? "";
-
-        private static List<string> Words(Def d, string texPath, IEnumerable<string> tags)
-        {
-            var list = new List<string> { d.defName, d.label, texPath };
-            if (tags != null) list.AddRange(tags);
-            return list;
-        }
 
         private static Texture2D Tex(string path)
         {
@@ -312,9 +306,8 @@ namespace ColonyCouncil
             {
                 var shape = own != null ? PortraitLibraryMath.HairFromShape(LooksCensusMath.RowsFromTop(own, s, s), s) : null;
                 it.measured = shape?.ToString().ToLowerInvariant() ?? "";
-                var fromWords = PortraitLibraryMath.HairFromWords(PortraitLibraryMath.Tokens(it.words.ToArray()));
                 // As the portraits read it (PortraitReader.HairOf): no graphic is bald, else its words, else its texture's shape.
-                it.word = it.path == null ? "bald" : (fromWords ?? shape)?.ToString().ToLowerInvariant() ?? "";
+                it.word = it.path == null ? "bald" : (it.fromWords ?? shape)?.ToString().ToLowerInvariant() ?? "";
             }
             // What it is drawn on: a plain head under hair, beards and face tattoos, a body under body tattoos.
             if (it.what == "hair" || it.what == "beard" || it.what == "tattoo" && it.face) Layer(headTex, px, py, LooksCensusMath.SkinTint);

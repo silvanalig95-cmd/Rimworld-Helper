@@ -257,7 +257,8 @@ public static class LooksCensusTests
 
     // ---------------- The catalogue's words against the game's ----------------
 
-    private static List<Dictionary<string, string>> Table(string root, string name)
+    /// <summary>A table of the looks catalogue (docs/portrait-art/catalogue), its rows by column.</summary>
+    internal static List<Dictionary<string, string>> Table(string root, string name)
     {
         var rows = new List<Dictionary<string, string>>();
         string path = Path.Combine(root, "docs", "portrait-art", "catalogue", name + ".csv");
@@ -276,17 +277,39 @@ public static class LooksCensusTests
         return rows;
     }
 
+    /// <summary>
+    /// Hair colours at the edges of the words, each with its word: the same list stands in Tools/PortraitArt/
+    /// test_portrait_catalogue.py (HAIR_COLOUR_EDGES), so the game's PortraitFolderMath.HairWord and the catalogue's
+    /// catalogue_words.hair_word give the same word for each.
+    /// </summary>
+    internal static readonly (string hex, string word, string what)[] HairColourEdges =
+    {
+        ("#bf5656", "red", "the game's bright red gene (Hair_BrightRed: a true red hue, saturation 0.55)"),
+        ("#db1d1d", "red", "Alpha Genes' deep red"),
+        ("#bd6f39", "red", "Vanilla Races Expanded's Gauranlen hair (a strong ginger, 24.5 degrees, 0.70)"),
+        ("#a8481e", "red", "a strong copper red"),
+        ("#c05070", "red", "a deep pinkish red (343 degrees, 0.58)"),
+        ("#84532f", "brown", "the game's reddish brown (Hair_ReddishBrown: 25.4 degrees)"),
+        ("#996040", "light brown", "an auburn brown of 0.58 at 22 degrees"),
+        ("#8c4a3a", "brown", "an auburn of 0.59 at 12 degrees"),
+        ("#824c4e", "brown", "Alpha Genes' ocular hair, a muted rose brown (0.42)"),
+        ("#8c5d5a", "brown", "a fungoid's rose taupe (0.36)"),
+        ("#f48f76", "blond", "a fungoid's salmon (12 degrees, pale)"),
+        ("#594030", "brown", "a plain brown"),
+        ("#e373ff", "purple", "the game's light purple"),
+        ("#bf5695", "pink", "the game's pink gene")
+    };
+
     private static void CatalogueWords(string root, Action<bool, string> C)
     {
-        string[] Words(Dictionary<string, string> r) =>
-            new[] { r["defName"], r["label"], r["texPath"] }.Concat(r["styleTags"].Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)).ToArray();
+        List<string> Tags(Dictionary<string, string> r) => r["styleTags"].Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
 
         var hairs = Table(root, "hairs");
         C(hairs.Count > 50, "the hairs table is there");
         int wrong = 0;
         foreach (var r in hairs)
         {
-            var game = PortraitLibraryMath.HairFromWords(PortraitLibraryMath.Tokens(Words(r)));
+            var game = PortraitLibraryMath.HairFromDef(r["defName"], r["label"], r["texPath"], Tags(r));
             bool ok = r["wordFrom"] == "texture" ? game == null : game?.ToString().ToLowerInvariant() == r["word"];
             if (!ok && wrong++ < 5) C(false, "hair " + r["defName"] + ": the table says " + r["word"] + " (" + r["wordFrom"] + "), the game " + game);
         }
@@ -294,17 +317,31 @@ public static class LooksCensusTests
         C(hairs.Where(r => r["wordFrom"] == "tags").All(r => PortraitLibraryMath.HairFromWords(PortraitLibraryMath.Tokens(r["defName"], r["label"], r["texPath"]))
                                                                ?.ToString().ToLowerInvariant() != r["word"]),
             "a hair marked as worded by its tags reads otherwise without them");
+        var byName = hairs.ToDictionary(r => r["defName"]);
+        var bald = hairs.Where(r => r["word"] == "bald").Select(r => r["defName"]).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        C(bald.SequenceEqual(new[] { "Bald", "PatchyShave", "RoughShave", "Shaved" }) && bald.All(d => byName[d]["wordFrom"] == "words"),
+            "only the truly hairless styles read bald, by their own words (" + string.Join(", ", bald) + ")");
+        var geneHairs = hairs.Where(r => r["defName"].StartsWith("VRE_", StringComparison.Ordinal) && Tags(r).Contains("Shaved")).ToList();
+        C(geneHairs.Count == 47 && geneHairs.All(r => r["word"] != "bald"),
+            "Vanilla Races Expanded's 47 gene hairs with the game's Shaved tags are not bald (" + geneHairs.Count + ")");
+        C(byName.TryGetValue("VRE_FoliageHairPixie", out var pixie) && pixie["word"] == "short" && pixie["wordFrom"] == "words", "the phytokins' pixie cut short, by its name");
+        C(byName.TryGetValue("VHE_Frida", out var frida) && frida["wordFrom"] == "texture", "Vanilla Hair Expanded's Frida by its texture's shape");
+        C(byName.TryGetValue("Elder", out var elder) && elder["word"] == "short" && byName.TryGetValue("Scatman", out var scat) && scat["word"] == "short",
+            "the game's Elder and Scatman, balding with hair at the sides: short");
 
         var beards = Table(root, "beards");
         C(beards.Count > 10, "the beards table is there");
         wrong = 0;
         foreach (var r in beards)
         {
-            var game = r["noGraphic"] == "yes" ? PortraitBeard.None : PortraitLibraryMath.BeardFromWords(PortraitLibraryMath.Tokens(Words(r)), false);
+            var game = PortraitLibraryMath.BeardFromDef(r["defName"], r["label"], r["texPath"], Tags(r), r["noGraphic"] == "yes");
             if (game.ToString().ToLowerInvariant() != r["word"] && wrong++ < 5)
                 C(false, "beard " + r["defName"] + ": the table says " + r["word"] + ", the game " + game);
         }
         C(wrong == 0, "every beard's word as the game reads it");
+        var moustaches = beards.Where(r => r["word"] == "moustache").Select(r => r["defName"]).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        C(moustaches.SequenceEqual(new[] { "BeardFurskinMoustache", "FurskinCurlyMoustache", "Machete", "Moustache" }),
+            "the moustaches read moustache, the folder Beards/ aside (" + string.Join(", ", moustaches) + ")");
 
         var bodies = Table(root, "bodies");
         // Body types have no label of their own in the player's mods: the game reads the def name.
@@ -316,15 +353,39 @@ public static class LooksCensusTests
             var t = Table(root, name);
             C(t.Count > 5 && t.All(r => r["colour"].Length == 0 || PortraitLibraryMath.TryColour(r["colour"], out _)), name + ": every colour readable");
         }
+        int colours = 0;
+        wrong = 0;
         foreach (var r in Table(root, "hairColours").Where(r => PortraitLibraryMath.TryColour(r["colour"], out _)))
         {
             PortraitLibraryMath.TryColour(r["colour"], out var c);
-            if (PortraitFolderMath.HairWord(c) != r["word"])
-            {
+            colours++;
+            if (PortraitFolderMath.HairWord(c) != r["word"] && wrong++ < 5)
                 C(false, "hair colour " + r["defName"] + ": " + r["word"] + " in the table, " + PortraitFolderMath.HairWord(c) + " by the game");
-                break;
-            }
         }
+        // The genes' forced hair colours as lookGenes.csv words them: "hair colour #bf5656 (red)".
+        foreach (var r in Table(root, "lookGenes"))
+            foreach (Match m in Regex.Matches(r["forces"], @"hair colour (#[0-9a-f]{6}) \(([^)]*)\)"))
+            {
+                PortraitLibraryMath.TryColour(m.Groups[1].Value, out var c);
+                colours++;
+                if (PortraitFolderMath.HairWord(c) != m.Groups[2].Value && wrong++ < 5)
+                    C(false, "lookGenes " + r["defName"] + ": hair colour " + m.Groups[1].Value + " " + m.Groups[2].Value + " in the table, " + PortraitFolderMath.HairWord(c) + " by the game");
+            }
+        C(colours > 60 && wrong == 0, "every hair colour of hairColours.csv and lookGenes.csv: catalogue_words.hair_word's word is the game's (" + colours + ")");
+        var hairRed = Table(root, "hairColours").FirstOrDefault(r => r["defName"] == "Hair_BrightRed");
+        C(hairRed != null && hairRed["colour"] == "#bf5656" && hairRed["word"] == "red", "the game's own bright red hair gene reads red");
+        foreach (var (hex, word, what) in HairColourEdges)
+        {
+            PortraitLibraryMath.TryColour(hex, out var c);
+            C(PortraitFolderMath.HairWord(c) == word, "hair colour " + hex + ", " + what + ": " + word + " (the game: " + PortraitFolderMath.HairWord(c) + ")");
+        }
+        string pyTest = File.ReadAllText(Path.Combine(root, "Tools", "PortraitArt", "test_portrait_catalogue.py"));
+        C(HairColourEdges.All(e => pyTest.Contains("('" + e.hex + "', '" + e.word + "')")), "the same edge colours and words in the catalogue's own tests");
+        string words = File.ReadAllText(Path.Combine(root, "Tools", "PortraitArt", "catalogue_words.py"));
+        string folder = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "UI", "Faces", "PortraitFolderMath.cs"));
+        C(words.Contains("    if (h < 25 or h > 340) and s > 0.6 or (h < 10 or h > 340) and s > 0.5:\n        return 'red'")
+          && folder.Contains("if ((h < 25f || h > 340f) && s > 0.6f || (h < 10f || h > 340f) && s > 0.5f) return \"red\";"),
+            "red read by the same rule in the game and in catalogue_words.hair_word, line for line");
         foreach (var r in Table(root, "skinColours").Where(r => r["source"] != "hair colour" && PortraitLibraryMath.TryColour(r["colour"], out _)))
         {
             PortraitLibraryMath.TryColour(r["colour"], out var c);

@@ -553,6 +553,8 @@ public static class PortraitStageTests
             C(PortraitFolderMath.HairWord(Hex("#1a1a1a")) == "black" && PortraitFolderMath.HairWord(Hex("#e8cc90")) == "blond" && PortraitFolderMath.HairWord(Hex("#a8481e")) == "red"
               && PortraitFolderMath.HairWord(Hex("#a6a6a6")) == "grey" && PortraitFolderMath.HairWord(Hex("#3359cc")) == "blue" && PortraitFolderMath.HairWord(Hex("#594030")) == "brown",
                 "a hair colour in a word");
+            C(PortraitFolderMath.HairWord(Hex("#bf5656")) == "red" && PortraitFolderMath.HairWord(Hex("#84532f")) == "brown" && PortraitFolderMath.HairWord(Hex("#824c4e")) == "brown",
+                "the game's bright red hair gene (#bf5656) asked for as red; its reddish brown and a muted rose brown stay brown");
             PortraitNeed Need(string what, string kind, int count, string date, string why = "no pictures of their kind", string instead = "") =>
                 new PortraitNeed { what = what, kind = kind, sex = "female", age = "adult", skin = "fair", hair = "black", era = "medieval", why = why, instead = instead, count = count, lastSeen = date };
             var old = new List<PortraitNeed> { Need("person", "Human/VRESaurids_Saurid", 2, "2026-11-20"), Need("room", "Barracks", 1, "2026-11-21", "no backdrop of this kind of room") };
