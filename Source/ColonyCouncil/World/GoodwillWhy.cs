@@ -113,6 +113,9 @@ namespace ColonyCouncil
         public static HistoryEventDef Truce => Of(GoodwillReasonMath.Truce);
         public static HistoryEventDef Peace => Of(GoodwillReasonMath.Peace);
         public static HistoryEventDef Beholden => Of(GoodwillReasonMath.Beholden);
+        public static HistoryEventDef PeoplesMet => Of(GoodwillReasonMath.PeoplesMet);
+        public static HistoryEventDef PeoplesClashed => Of(GoodwillReasonMath.PeoplesClashed);
+        public static HistoryEventDef Calmed => Of(GoodwillReasonMath.Calmed);
         public static HistoryEventDef SharedGod => Of(GoodwillReasonMath.SharedGod);
         public static HistoryEventDef RivalGod => Of(GoodwillReasonMath.RivalGod);
         public static HistoryEventDef HolyWar => Of(GoodwillReasonMath.HolyWar);

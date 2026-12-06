@@ -61,6 +61,9 @@ public static class ImmersionTests
         // What the people staying on the map say as persons: a greeting by name, the thing they came for, a grumble, a gift,
         // a quarrel, a haggle (Camps/NpcMind.cs).
         "Rimfolk_Pool_NpcMind",
+        // What people of two groups say when they meet: a call, a bargain, an evening, words, a complaint, news, a theft
+        // laid and denied, a standoff and the colonist who talks it down (Camps/NpcMeet.cs).
+        "Rimfolk_Pool_NpcMeet",
         // What callers say at their work, beside their event's own lines (Visitors/Callers.cs).
         "Rimfolk_Pool_CallerSays",
         // A caster of the peoples naming their craft, the colony's remark, a raider's craft named, a spell in peace's word and

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Groups meeting each other on the colony's land (Source/ColonyCouncil/Camps/NpcMeet.cs, NpcMeetTheft.cs,
+    NpcMeetWar.cs): each part walks to its cell and stands facing whom it is about (JobDriver_NpcMeet), and the question
+    to the colony when a camp accuses another group of a theft or two peoples at war face each other.
+  -->
+
+  <JobDef Name="Rimfolk_NpcMeetBase" Abstract="True">
+    <driverClass>ColonyCouncil.JobDriver_NpcMeet</driverClass>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcCall</defName>
+    <reportString>visiting TargetA at another group's fire.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcHost</defName>
+    <reportString>talking with TargetA, a visitor from another group.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcEvening</defName>
+    <reportString>spending the evening at another group's fire.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcBuy</defName>
+    <reportString>buying from TargetA.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcQuarrel</defName>
+    <reportString>arguing with TargetA.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcComplain</defName>
+    <reportString>complaining to TargetA about their animals.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcAccuse</defName>
+    <reportString>accusing TargetA of a theft.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcHandBack</defName>
+    <reportString>bringing back what was missing.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcStand</defName>
+    <reportString>facing the other side in a standoff.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcCalm</defName>
+    <reportString>talking down a standoff between two groups.</reportString>
+  </JobDef>
+
+  <LetterDef>
+    <defName>Rimfolk_NpcMeetLetter</defName>
+    <letterClass>ColonyCouncil.ChoiceLetter_NpcMeet</letterClass>
+    <color>(205, 160, 95)</color>
+    <flashColor>(225, 185, 120)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+    <bounce>true</bounce>
+  </LetterDef>
+
+</Defs>

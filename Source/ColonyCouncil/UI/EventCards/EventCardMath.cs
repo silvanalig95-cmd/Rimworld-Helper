@@ -72,6 +72,8 @@ namespace ColonyCouncil
             ["Rimfolk_OldPowersLetter"] = "Peoples",
             // One of the colony's hired guards asks to stay (Services/HiredStay.cs).
             ["Rimfolk_HiredStayLetter"] = "Peoples",
+            // Two groups on the colony's land ask it to judge a theft or to step into a standoff (Camps/NpcMeetJobs.cs).
+            ["Rimfolk_NpcMeetLetter"] = "Peoples",
             // A slave's ask at the end of the talks to win them over (Slaves/SlaveTalksLetter.cs).
             ["Rimfolk_SlaveTalksLetter"] = "Answer",
             // The region and the colony's own.

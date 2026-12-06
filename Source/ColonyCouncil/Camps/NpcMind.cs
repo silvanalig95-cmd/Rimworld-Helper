@@ -186,6 +186,15 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("the people staying on the map", e);
             }
+            // Groups meeting each other on the land, in the same hour (NPC mind 5: Camps/NpcMeet.cs).
+            try
+            {
+                NpcMeet.Hour(now);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("groups meeting each other", e);
+            }
         }
 
         public override void ExposeData()

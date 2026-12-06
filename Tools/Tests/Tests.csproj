@@ -504,6 +504,7 @@
     <Compile Include="../../Source/ColonyCouncil/Dilemmas/ReviewOpenEndsMath.cs" Link="ReviewOpenEndsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Camps/NpcRhythmMath.cs" Link="NpcRhythmMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Camps/NpcMindMath.cs" Link="NpcMindMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Camps/NpcMeetMath.cs" Link="NpcMeetMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/World/WorldEventsMath.cs" Link="WorldEventsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Weather/WeatherPageMath.cs" Link="WeatherPageMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Weather/WeatherChartMath.cs" Link="WeatherChartMath.cs" />

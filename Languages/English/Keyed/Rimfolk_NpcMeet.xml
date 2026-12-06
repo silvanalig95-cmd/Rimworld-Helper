@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Groups meeting each other on the colony's land (Source/ColonyCouncil/Camps/NpcMeet.cs, NpcMeetTheft.cs,
+       NpcMeetWar.cs; the rules in NpcMeetMath.cs). How a group is named ({NAME} a camp's kind, {FACTION} its people);
+       {PAWN} and {OTHER} the two people of a moment, {A} and {B} two who fight or the two sides, {GUEST} and {HOST} the
+       visiting group and the one visited, {FROM} the other people, {THING} a thing and how many, {SILVER} its price. -->
+
+  <CC_NpcMeet_Side_Camp>the {NAME} from {FACTION}</CC_NpcMeet_Side_Camp>
+  <CC_NpcMeet_Side_Caravan>the caravan from {FACTION}</CC_NpcMeet_Side_Caravan>
+  <CC_NpcMeet_Side_Visit>the visitors from {FACTION}</CC_NpcMeet_Side_Visit>
+  <CC_NpcMeet_Side_Passing>travellers from {FACTION}</CC_NpcMeet_Side_Passing>
+
+  <!-- A call, news, a sickness, a purchase, an evening, words and a fight, a complaint about animals. -->
+  <CC_NpcMeet_Passing>{GUEST} stopped at the fire of {HOST} on their way across.</CC_NpcMeet_Passing>
+  <CC_NpcMeet_Called>{PAWN_nameDef} of {GUEST} called at the fire of {HOST} and talked a while with {OTHER_nameDef}.</CC_NpcMeet_Called>
+  <CC_NpcMeet_News>{PAWN_nameDef} of {GUEST} told {OTHER_nameDef} what {PAWN_pronoun} heard from the people of {FROM}:</CC_NpcMeet_News>
+  <CC_NpcMeet_Caught>{PAWN_nameDef} of {FACTION} has caught {ILLNESS} from {OTHER_nameDef} of {FROM}, whom {PAWN_pronoun} talked with at the fire.</CC_NpcMeet_Caught>
+  <CC_NpcMeet_Bought>{PAWN_nameDef} of {FACTION} bought {THING} from {OTHER_nameDef}, the trader of {FROM}, for {SILVER} silver.</CC_NpcMeet_Bought>
+  <CC_NpcMeet_Evening>{GUEST} are spending the evening at the fire of {HOST}.</CC_NpcMeet_Evening>
+  <CC_NpcMeet_EveningMeal>{GUEST} are spending the evening at the fire of {HOST}, who are sharing their meals with them.</CC_NpcMeet_EveningMeal>
+  <CC_NpcMeet_Fight>{A_nameDef} of {FACTION} and {B_nameDef} of {FROM} argued at the fire, and the two are now fighting.</CC_NpcMeet_Fight>
+  <CC_NpcMeet_Complain>{PAWN_nameDef} of {FACTION} came over to complain to {OTHER_nameDef} of {FROM} that their {ANIMAL} is grazing by their fire.</CC_NpcMeet_Complain>
+
+  <!-- A theft laid on another group, the colony's judgement, and the thing back by the camp's fire. -->
+  <CC_NpcMeet_TheftLabel>A theft between two groups</CC_NpcMeet_TheftLabel>
+  <CC_NpcMeet_TheftAsk>{PAWN_nameDef} of {HOST} says that {OTHER_nameDef} of {FACTION} took {THING} from their camp after calling at their fire. {OTHER_nameDef} denies it. Both sides ask the colony to say who is right.\n\nYou can look at what each of them carries before you answer.</CC_NpcMeet_TheftAsk>
+  <CC_NpcMeet_Judge_Accuser>Side with {HOST}</CC_NpcMeet_Judge_Accuser>
+  <CC_NpcMeet_Judge_Accused>Side with {OTHER_nameDef}</CC_NpcMeet_Judge_Accused>
+  <CC_NpcMeet_StayOut>Stay out of it</CC_NpcMeet_StayOut>
+  <CC_NpcMeet_SideAccuser>The colony sided with {HOST} against {PAWN_nameDef} of {FACTION}.</CC_NpcMeet_SideAccuser>
+  <CC_NpcMeet_SideAccused>The colony sided with {PAWN_nameDef} of {FACTION}. {HOST} let the matter drop, unhappy with the colony's word.</CC_NpcMeet_SideAccused>
+  <CC_NpcMeet_StayedOut>Without a word from the colony, {HOST} and the people of {FACTION} are left on bad terms over the theft.</CC_NpcMeet_StayedOut>
+  <CC_NpcMeet_TheftGone>{HOST} found {THING} missing after {PAWN_nameDef} of {FACTION} called at their fire, but the callers had already gone.</CC_NpcMeet_TheftGone>
+  <CC_NpcMeet_HandedBack>{PAWN_nameDef} of {FACTION} gave {THING} back at the fire of {HOST}.</CC_NpcMeet_HandedBack>
+  <CC_NpcMeet_TurnedUp>{THING} turned up after all: {PAWN_nameDef}, one of {HOST}, had it in {PAWN_possessive} pack and put it back by their fire.</CC_NpcMeet_TurnedUp>
+
+  <!-- Two peoples at war: a standoff, a colonist sent to talk them down, one side backing down, a fight and how it ended. -->
+  <CC_NpcMeet_StandoffLabel>A standoff between two groups</CC_NpcMeet_StandoffLabel>
+  <CC_NpcMeet_StandoffAsk>{A} and {B} belong to peoples at war with each other, and their fighters have come out to face each other between their fires.\n\nIf nobody steps in, it may come to a fight. The colony can send someone out to talk them down, or stay out of it.</CC_NpcMeet_StandoffAsk>
+  <CC_NpcMeet_StandoffCalmer>{PAWN_nameDef} is the colony's best talker free to go.</CC_NpcMeet_StandoffCalmer>
+  <CC_NpcMeet_Calm_Send>Send {PAWN_nameDef} to talk them down</CC_NpcMeet_Calm_Send>
+  <CC_NpcMeet_Calm_Cannot>{PAWN_nameDef} cannot get out to them now.</CC_NpcMeet_Calm_Cannot>
+  <CC_NpcMeet_Calmed>{PAWN_nameDef} talked {A} and {B} down, and their fighters went back to their own fires.</CC_NpcMeet_Calmed>
+  <CC_NpcMeet_CalmFailed>{PAWN_nameDef} could not talk {A} and {B} down and stepped away from between them.</CC_NpcMeet_CalmFailed>
+  <CC_NpcMeet_BackedDown>{LOSER} backed down from {WINNER} without a fight and are leaving the colony's land.</CC_NpcMeet_BackedDown>
+  <CC_NpcMeet_ClashLabel>A fight between two groups</CC_NpcMeet_ClashLabel>
+  <CC_NpcMeet_Clash>{A} and {B} are fighting on the ground between their fires. Their peoples are at war, and the fight is between them, not with the colony.</CC_NpcMeet_Clash>
+  <CC_NpcMeet_ClashOverLabel>The fight between two groups is over</CC_NpcMeet_ClashOverLabel>
+  <CC_NpcMeet_ClashWon>{WINNER} drove off {LOSER}, who are leaving the colony's land.</CC_NpcMeet_ClashWon>
+  <CC_NpcMeet_ClashDrawn>The fight between {A} and {B} is over, and both sides went back to their own fires.</CC_NpcMeet_ClashDrawn>
+  <CC_NpcMeet_ClashCost>Of those who fought, {DEAD} died and {DOWN} lie wounded.</CC_NpcMeet_ClashCost>
+  <CC_NpcMeet_ClashWounded>The wounded lie where they fell. The colony can rescue them and tend them.</CC_NpcMeet_ClashWounded>
+
+  <!-- A camp's ending after a standoff or a fight with a people at war with theirs (Camps/CampLife.cs, "CC_Camp_End_"). -->
+  <CC_Camp_End_backedDown>Rather than fight a people at war with their own, the {NAME} from {FACTION} backed down, packed what they could carry, and left their camp {PLACE}.</CC_Camp_End_backedDown>
+  <CC_Camp_End_clashLost>Beaten in a fight with a people at war with their own, the {NAME} from {FACTION} packed in haste and left their camp {PLACE}.</CC_Camp_End_clashLost>
+
+</LanguageData>
