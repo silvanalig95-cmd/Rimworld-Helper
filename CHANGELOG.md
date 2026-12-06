@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Whole bodies and creatures in the looks count
+
+*6 December 2026, version 0.436.0*
+
+- Count the looks now also draws four people of each kind and sex whole, as the game draws them on the map: facing south and east, in their clothes and without, with their face larger beside them.
+- It also draws every creature of your mods at each age that looks different, with males and females apart where they differ, on sheets of their own.
+- The count's window shows its four steps, what is being drawn now and the last picture drawn. Stop still writes everything drawn so far.
+- The sheets' list names each person's sex, skin, build, head and hair and each creature's age and sex, for the portrait painters.
+
 ## Hairstyles matched by how they look
 
 *6 December 2026, version 0.435.1*

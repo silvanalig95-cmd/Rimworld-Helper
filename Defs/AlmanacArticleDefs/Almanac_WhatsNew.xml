@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.436.0</version>
+        <date>6 December 2026</date>
+        <title>Whole bodies and creatures in the looks count</title>
+        <points>
+          <li>Count the looks now also draws four people of each kind and sex whole, as the game draws them on the map: facing south and east, in their clothes and without, with their face larger beside them.</li>
+          <li>It also draws every creature of your mods at each age that looks different, with males and females apart where they differ, on sheets of their own.</li>
+          <li>The count's window shows its four steps, what is being drawn now and the last picture drawn. Stop still writes everything drawn so far.</li>
+          <li>The sheets' list names each person's sex, skin, build, head and hair and each creature's age and sex, for the portrait painters.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.435.1</version>
         <date>6 December 2026</date>
         <title>Hairstyles matched by how they look</title>

@@ -2119,7 +2119,8 @@ most sense." So, in this order, three builds at a time:
   disagree (the word against `measured`: short read where the picture is to the jaw 12, long where it is to the
   shoulders 11, and a few more), to be settled in the reader by the pictures. Still to do: the heads' wording,
   `kinds.csv`'s lists from `kindLooks.csv` (a line for the Studio first, given to the player on 6 December).
-- **To do when the player asks (6 December 2026): the kinds' whole bodies drawn on sheets, as the hairstyles are.** The
+- **Built (6 December 2026, waiting for release; the entry below), was: To do when the player asks (6 December 2026): the
+  kinds' whole bodies drawn on sheets, as the hairstyles are.** The
   player, after sending the census: "wouldn't it also make sense for you to also have exports and visualizations of all
   the different races' bodies, how they look like? That would allow you to more accurately describe the prompts, no?"
   Proposed (waiting for their word): the looks census also draws, for each kind and sex, a few of the people it makes
@@ -2130,6 +2131,37 @@ most sense." So, in this order, three builds at a time:
   `looks.csv`'s words checked and worded from the pictures (`wordedFrom` `picture`), `features` checked against what the
   game draws (`PortraitLibraryMath.FeaturesOf`), and the Studio's prompts written from what the kinds really look like.
   Also proposed: the same for the creatures (`creatures.csv`), one picture each as the game draws the animal.
+- **Built (6 December 2026, 0.436.0; the player's go: "Running bodies on sheets. So yeah, please go ahead
+  and set it up so that I can export any kind of image that you need that would enhance the image generation process,
+  please."): the looks census draws whole bodies and creatures.** After counting the people, "Count the looks" (Rimfolk's
+  settings, Portraits, in a loaded game) now also writes into the library folder's `looks-sheets`:
+  - `body-NN.png`, a sheet a kind of person (about 80 for the player's list): four of each sex the census counted, chosen
+    as they come so their skin words and builds differ (`LooksCensusMath.Takes`), each in a cell with their face as the
+    portraits frame it (196 pixels) and four figures drawn by the game as on the map, full length, without headgear:
+    clothed facing south and east, bare (the game's plain body) facing south and east, at one scale of at most a
+    person's textures' own pixels; three lines under them name the kind, the sex, skin word and colour, build and body
+    type, head and hair with its colour.
+  - `creature-NN.png`, 30 a sheet (some 60 to 80 for the player's mods, Pokémon included): every non-humanlike race of
+    the loaded game, in the mods' load order, drawn as on the map facing south and east; one cell for the life stages
+    the game draws alike, male and female apart where it draws them differently (the ancient deer: a fawn, a stag, a
+    doe; `LooksCensusMath.CreatureLooks`), each made at an age in its stage (`StageAge`); labelled with the def name,
+    label, ages and sex. A race without a pawn kind is listed in `index.csv` with `texture` `nokind`, no picture.
+  - `index.csv` keeps its nine columns and adds `sex,stage,skin,skinColour,build,bodyType,head,hair,hairColour,scale`
+    (STUDIO-HANDOVER.md section 4). The heads per kind come with the face in each person's cell; nothing else was added.
+  The window shows the census's four steps (`UiKit.Steps`), a meter for the pictures of the step under way, the kind or
+  creature being drawn (its icon, label and name, the men and women drawn, or the creature's ages and sex as pills) and
+  the last cell drawn as it is on its sheet; Stop or closing writes what was drawn. Everyone made is discarded at once
+  in a `finally` (relations cleared, never spawned or kept), drawing waits while more than three sheets wait to be
+  written, and a figure or creature that can't be made or drawn leaves crossed boxes and is counted with the failures.
+  The game's own renderer draws them (`Find.PawnCacheRenderer.RenderPawn`, the head on, headgear off, `portrait`
+  false), read back on the boxes' colour and shrunk on the processor. Code: `UI/Faces/LooksCensusFigures.cs` (a part of
+  `Dialog_LooksCensus`), the rules in `LooksCensusMath`, checked in `LooksCensusTests` ("Figures", "Readback", the
+  seams). `looks_census.py` folds only the style items as before and names the creatures of `creatures.csv` that got no
+  picture (their mod off in that game, no kind, or not drawn). Also fixed on the way: `LooksCensusTests` read the six
+  styles the census measured bald by their pictures (VHE_General and the like, a5a10e5f) as a wrong word; now only the
+  words-read styles must be the four truly hairless ones. Not seen in a game yet: the player runs it again (a few
+  minutes, longer with many creature mods) and sends `looks-sheets` as before; from the sheets, `kinds.csv`'s and
+  `looks.csv`'s words and `features` can be checked against what the game draws, and the creatures' looks worded.
 - **Answered (6 December 2026; the Studio's four points after taking over a5a10e5f, passed on by the player): the
   census's words in the Studio.** Rimfolk Studio 0.35.0 plans a tenth round (characters-45 to 51, 1,230 people) by each
   kind's seen spread in `kindLooks.csv` with a floor for rare looks; Skin_Melanin5 to 7 count in the common skin list;

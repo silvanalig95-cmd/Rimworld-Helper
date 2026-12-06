@@ -26,6 +26,8 @@ namespace ColonyCouncil
     /// all of them, in turn, so their cultures' styles count), never placed on a map or in the world: what each has is
     /// counted (<see cref="LooksCensusMath.Whats"/>), then their relations are cleared and they are discarded. Written to
     /// looks-census.csv.</item>
+    /// <item>Then, drawn by the game itself, four people of every kind and sex whole and every creature
+    /// (<c>LooksCensusFigures.cs</c>: body-01.png ..., creature-01.png ..., in the same index.csv).</item>
     /// </list>
     /// The game is paused while it runs; each frame spends at most <see cref="LooksCensusMath.FrameBudgetMs"/> on it, and
     /// Stop writes what was counted so far. Tools/PortraitArt/looks_census.py reads both files into the catalogue.
@@ -53,19 +55,21 @@ namespace ColonyCouncil
     }
 
     /// <summary>The census's window: what it is doing, two meters, the kind being made, the kinds done, and Stop.</summary>
-    public class Dialog_LooksCensus : FramedWindow
+    public partial class Dialog_LooksCensus : FramedWindow
     {
         private enum Phase
         {
             Sheets,
             People,
+            Bodies,
+            Creatures,
             Writing,
             Done
         }
 
         private sealed class Kind
         {
-            public string name, race, label;
+            public string name, race, label, mod;
             public XenotypeDef xenotype;
             public List<PawnKindDef> raceKinds;
             public Texture2D icon;
@@ -94,7 +98,7 @@ namespace ColonyCouncil
         private string error, writeError, title, sub, finished, sheetError, itemError, step;
         private byte[] sheet;
         private string sheetWhat;
-        private int sheetNo = -1;
+        private int sheetNo = -1, sheetW, sheetH;
         private readonly Dictionary<string, int> ofWhat = new Dictionary<string, int>();   // the pictures of each kind drawn so far
         private Texture2D headTex, bodyTex;
 
@@ -102,7 +106,7 @@ namespace ColonyCouncil
 
         protected override Texture2D FrameIcon => Icons.CatBiotech;
 
-        public override Vector2 InitialSize => new Vector2(Mathf.Min(620f, UI.screenWidth - 40f), Mathf.Min(560f, UI.screenHeight - 40f));
+        public override Vector2 InitialSize => new Vector2(Mathf.Min(620f, UI.screenWidth - 40f), Mathf.Min(680f, UI.screenHeight - 40f));
 
         public Dialog_LooksCensus() : base("LooksCensus")
         {
@@ -125,7 +129,7 @@ namespace ColonyCouncil
                 phase = Phase.Done;
                 finished = "CC_LooksCensus_NotStarted".Translate(error.Named("WHY")).Resolve();
             }
-            sub = "CC_LooksCensus_Sub".Translate(LooksCensusMath.PerKind.Named("COUNT"), kinds.Count.Named("KINDS")).Resolve();
+            sub = "CC_LooksCensus_Sub".Translate(LooksCensusMath.PerKind.Named("COUNT"), kinds.Count.Named("KINDS"), creatureCells.Count.Named("CREATURES")).Resolve();
         }
 
         // ---------------- What it makes and draws ----------------
@@ -143,17 +147,19 @@ namespace ColonyCouncil
                     var own = humanFactions.Where(f => Brings(f, x)).ToList();
                     kinds.Add(new Kind
                     {
-                        name = x.defName, race = ThingDefOf.Human.defName, label = x.LabelCap.Resolve(), xenotype = x, icon = x.Icon,
+                        name = x.defName, race = ThingDefOf.Human.defName, label = x.LabelCap.Resolve(), mod = ModOf(x), xenotype = x, icon = x.Icon,
                         factions = own.Count > 0 ? own : humanFactions
                     });
                 }
-            else kinds.Add(new Kind { name = "Baseliner", race = ThingDefOf.Human.defName, label = ThingDefOf.Human.LabelCap.Resolve(), factions = humanFactions });
+            else
+                kinds.Add(new Kind
+                    { name = "Baseliner", race = ThingDefOf.Human.defName, label = ThingDefOf.Human.LabelCap.Resolve(), mod = ModOf(ThingDefOf.Human), factions = humanFactions });
             foreach (var r in DefDatabase<ThingDef>.AllDefsListForReading)
             {
                 if (r?.race == null || !r.race.Humanlike || r == ThingDefOf.Human) continue;
                 var pk = DefDatabase<PawnKindDef>.AllDefsListForReading.Where(k => k.race == r).ToList();
                 if (pk.Count == 0) continue;
-                kinds.Add(new Kind { name = r.defName, race = r.defName, label = r.LabelCap.Resolve(), raceKinds = pk, icon = r.uiIcon });
+                kinds.Add(new Kind { name = r.defName, race = r.defName, label = r.LabelCap.Resolve(), mod = ModOf(r), raceKinds = pk, icon = r.uiIcon });
             }
             foreach (var d in DefDatabase<HairDef>.AllDefsListForReading)
                 items.Add(new Item
@@ -178,6 +184,7 @@ namespace ColonyCouncil
             headTex = Tex("Things/Pawn/Humanlike/Heads/Male/Male_Average_Normal");
             bodyTex = Tex("Things/Pawn/Humanlike/Bodies/Naked_Male");
             foreach (var what in LooksCensusMath.SheetWhats) sheetsAll += LooksCensusMath.SheetsFor(items.Count(i => i.what == what));
+            GatherCreatures();
             index.Append(string.Join(",", LooksCensusMath.IndexColumns)).Append("\r\n");
             ClearOldSheets();
         }
@@ -248,6 +255,17 @@ namespace ColonyCouncil
                     while ((n++ == 0 || clock.Elapsed.TotalMilliseconds < LooksCensusMath.FrameBudgetMs) && phase == Phase.People)
                         NextPerson();
                 }
+                else if (phase == Phase.Bodies || phase == Phase.Creatures)
+                {
+                    // Drawn while few sheets wait to be written, so their pictures don't pile up in memory.
+                    int n = 0;
+                    var now = phase;
+                    while ((n++ == 0 || clock.Elapsed.TotalMilliseconds < LooksCensusMath.FrameBudgetMs) && phase == now && writesPending <= MostWaiting)
+                    {
+                        if (now == Phase.Bodies) NextBody();
+                        else NextCreature();
+                    }
+                }
                 else if (phase == Phase.Writing && writesPending == 0)
                 {
                     phase = Phase.Done;
@@ -255,9 +273,11 @@ namespace ColonyCouncil
                     if (error != null) said.Add("CC_LooksCensus_Stopped".Translate(error.Named("WHY")).Resolve());
                     if (writeError != null) said.Add("CC_LooksCensus_Failed".Translate(writeError.Named("WHY")).Resolve());
                     if (error == null && writeError == null)
-                        said.Add("CC_LooksCensus_Written".Translate(tally.People.Named("PEOPLE"), sheetsWritten.Named("SHEETS")).Resolve());
+                        said.Add("CC_LooksCensus_Written".Translate(tally.People.Named("PEOPLE"), bodiesDrawn.Named("BODIES"), creaturesDrawn.Count.Named("CREATURES"),
+                            sheetsWritten.Named("SHEETS")).Resolve());
                     if (sheetsFailed > 0) said.Add("CC_LooksCensus_SheetsFailed".Translate(sheetsFailed.Named("COUNT"), sheetError.Named("WHY")).Resolve());
                     if (itemsFailed > 0) said.Add("CC_LooksCensus_ItemsFailed".Translate(itemsFailed.Named("COUNT"), itemError.Named("WHY")).Resolve());
+                    if (noKind > 0 && reached >= Phase.Creatures) said.Add("CC_LooksCensus_NoKind".Translate(noKind.Named("COUNT")).Resolve());
                     finished = string.Join(" ", said);
                     error ??= writeError;
                     Messages.Message(finished, error == null ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput, false);
@@ -267,6 +287,7 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("looks census: a frame of its work (" + step + ")", e);
                 error = LooksCensusMath.Why(e.GetType().Name, e.Message) + (step.NullOrEmpty() ? "" : "; at " + step);
+                FlushSheet();
                 Finish();
             }
         }
@@ -279,6 +300,7 @@ namespace ColonyCouncil
             {
                 FlushSheet();
                 phase = stopped ? Phase.Writing : Phase.People;
+                if (!stopped) reached = Phase.People;
                 if (stopped) Finish();
                 return;
             }
@@ -287,14 +309,7 @@ namespace ColonyCouncil
             ofWhat.TryGetValue(it.what, out int nth);
             ofWhat[it.what] = nth + 1;
             LooksCensusMath.Place(nth, out int sheetIndex, out int cell, out int x, out int yTop);
-            if (sheetWhat != it.what || sheetNo != sheetIndex)
-            {
-                FlushSheet();
-                sheetWhat = it.what;
-                sheetNo = sheetIndex;
-                sheet = new byte[LooksCensusMath.SheetW * LooksCensusMath.SheetH * 4];
-                LooksCensusMath.Fill(sheet, LooksCensusMath.SheetW, LooksCensusMath.SheetH, 0, 0, LooksCensusMath.SheetW, LooksCensusMath.SheetH, 24, 26, 30);
-            }
+            if (sheetWhat != it.what || sheetNo != sheetIndex) NewSheet(it.what, sheetIndex, LooksCensusMath.SheetW, LooksCensusMath.SheetH);
             try
             {
                 Draw(it, x, yTop);
@@ -316,7 +331,7 @@ namespace ColonyCouncil
         {
             int w = LooksCensusMath.SheetW, h = LooksCensusMath.SheetH, s = LooksCensusMath.Picture;
             int px = x + LooksCensusMath.Pad, py = yTop + LooksCensusMath.Pad;
-            LooksCensusMath.Fill(sheet, w, h, px, py, s, s, 46, 49, 55);
+            LooksCensusMath.Fill(sheet, w, h, px, py, s, s, LooksCensusMath.BoxR, LooksCensusMath.BoxG, LooksCensusMath.BoxB);
             var tex = Tex(it.path);
             byte[] own = tex != null ? PortraitGpu.Read(tex, s, s, Vector2.one, Vector2.zero) : null;
             it.texture = it.path == null ? "none" : own == null ? "missing" : "found";
@@ -342,7 +357,7 @@ namespace ColonyCouncil
                 LooksCensusMath.Frame(sheet, w, h, px + 20, py + 20, s - 40, s - 40, 150, 70, 60);
                 for (int i = 0; i < s - 40; i++) LooksCensusMath.Fill(sheet, w, h, px + 20 + i, py + 20 + i, 2, 2, 150, 70, 60);
             }
-            LooksCensusMath.Frame(sheet, w, h, px - 1, py - 1, s + 2, s + 2, 70, 74, 82);
+            LooksCensusMath.Frame(sheet, w, h, px - 1, py - 1, s + 2, s + 2, LooksCensusMath.EdgeR, LooksCensusMath.EdgeG, LooksCensusMath.EdgeB);
             // The label: the def name on up to two lines, the record's word or the measure in a quieter ink.
             int perLine = (LooksCensusMath.CellW - 6) / LooksCensusMath.Advance;
             var lines = LooksCensusMath.LabelLines(it.defName, perLine);
@@ -379,7 +394,7 @@ namespace ColonyCouncil
             byte[] png;
             try
             {
-                png = PortraitGpu.Png(sheet, LooksCensusMath.SheetW, LooksCensusMath.SheetH);
+                png = PortraitGpu.Png(sheet, sheetW, sheetH);
                 if (png == null || png.Length == 0) throw new InvalidOperationException("the picture could not be encoded");
             }
             catch (Exception e)
@@ -405,6 +420,18 @@ namespace ColonyCouncil
             }, false);
         }
 
+        /// <summary>The sheet drawn so far written, and a new one begun: <paramref name="w"/> by <paramref name="h"/>, all its ground.</summary>
+        private void NewSheet(string what, int no, int w, int h)
+        {
+            FlushSheet();
+            sheetWhat = what;
+            sheetNo = no;
+            sheetW = w;
+            sheetH = h;
+            sheet = new byte[w * h * 4];
+            LooksCensusMath.Fill(sheet, w, h, 0, 0, w, h, LooksCensusMath.GroundR, LooksCensusMath.GroundG, LooksCensusMath.GroundB);
+        }
+
         private void SheetFailed(string name, Exception e)
         {
             sheetsFailed++;
@@ -418,7 +445,8 @@ namespace ColonyCouncil
         {
             if (stopped || kindAt >= kinds.Count)
             {
-                Finish();
+                if (stopped) Finish();
+                else StartBodies();
                 return;
             }
             var k = kinds[kindAt];
@@ -454,7 +482,7 @@ namespace ColonyCouncil
             }
         }
 
-        private static Pawn Make(Kind k, Gender sex, int turn)
+        private static Pawn Make(Kind k, Gender? sex, int turn)
         {
             PawnKindDef kind;
             Faction faction = null;
@@ -581,12 +609,18 @@ namespace ColonyCouncil
         public override void PreClose()
         {
             base.PreClose();
-            if (phase == Phase.Sheets || phase == Phase.People)
+            if (phase != Phase.Writing && phase != Phase.Done)
             {
                 stopped = true;
-                if (phase == Phase.Sheets) FlushSheet();
+                FlushSheet();
                 Finish();
             }
+        }
+
+        public override void PostClose()
+        {
+            base.PostClose();
+            ForgetPreview();
         }
 
         // ---------------- The window ----------------
@@ -595,11 +629,11 @@ namespace ColonyCouncil
         {
             float y = TitleTop(inRect, title);
             float x = inRect.x + 12f, w = inRect.width - 24f;
-            y += UiKit.Paragraph(x, y, w, sub, UiKit.Faint) + 10f;
-            // The pictures and the people, each as a meter with its count.
-            int pictures = Math.Min(itemAt, items.Count);
-            UiKit.Meter(new Rect(x, y, w, UiKit.MeterHeight), items.Count > 0 ? pictures / (float)items.Count : 1f, UiKit.Gold,
-                "CC_LooksCensus_Pictures".Translate().Resolve(), "CC_LooksCensus_OfCount".Translate(pictures.Named("DONE"), items.Count.Named("ALL")).Resolve(), Icons.CatBiotech);
+            y += UiKit.Paragraph(x, y, w, sub, UiKit.Faint) + 8f;
+            // Where it is: its four steps, those done in done's colour, the one under way gold.
+            y += UiKit.Steps(x, y, w, StepWords(), StepAt()) + 6f;
+            // The pictures of the step drawing now (or drawn last) and the people, each as a meter with its count.
+            PictureMeter(new Rect(x, y, w, UiKit.MeterHeight));
             y += UiKit.MeterHeight + 8f;
             int wanted = kinds.Count * LooksCensusMath.PerKind;
             UiKit.Meter(new Rect(x, y, w, UiKit.MeterHeight), wanted > 0 ? Mathf.Clamp01((tally.People + tally.Failures) / (float)wanted) : 1f, UiKit.Cool,
@@ -622,8 +656,13 @@ namespace ColonyCouncil
                 UiKit.Pill(px, y + 8f, men, UiKit.Cool);
                 y += 52f;
             }
+            else if (phase == Phase.Bodies || phase == Phase.Creatures) y += NowCard(x, y, w);
+            // The last cell drawn of the bodies or the creatures, as it is on its sheet; before them, the kinds done.
+            var last = reached >= Phase.Bodies ? PreviewTexture() : null;
+            float foot = inRect.yMax - 110f;
+            if (last != null && foot - y > 60f) y += DrawPreview(new Rect(x, y, w, foot - y), last);
             // The kinds done, newest first, each as a chip with its icon.
-            if (done.Count > 0)
+            else if (done.Count > 0)
             {
                 y += UiKit.SectionTitle(x, y, w, "CC_LooksCensus_Done".Translate().Resolve(), done.Count);
                 float cx = x;
@@ -662,7 +701,7 @@ namespace ColonyCouncil
                 if (UiKit.Button(new Rect(bottom.xMax - 140f, bottom.y, 140f, bottom.height), "CC_LooksCensus_Stop".Translate().Resolve()))
                 {
                     stopped = true;
-                    if (phase == Phase.Sheets) FlushSheet();
+                    FlushSheet();
                     Finish();
                 }
             }

@@ -22,7 +22,8 @@ Where the columns come from:
   in the player's list (and the game with its DLCs). Rebuilds every def column; hand columns and the census's are kept.
 - --census: the looks census the game writes (Rimfolk's settings, Portraits, "Count the looks", into the library folder:
   looks-census.csv and looks-sheets/index.csv). Fills `seen`, `seenKinds`, `sheet`, the measured hair words and
-  kindLooks's `seen`, `seenWords` and `pawns`.
+  kindLooks's `seen`, `seenWords` and `pawns`. The sheets of whole bodies and creatures (body-01.png, creature-01.png)
+  are for the prompts and fill no table; the creatures of creatures.csv without a picture there are named.
 
 Hand columns: `looks` and `wordedFrom` are written here while wordedFrom says where the words came from (name, label,
 description); once it says `picture` (worded from the census's contact sheet) or `hand`, the row's words are kept.
@@ -1026,6 +1027,32 @@ def read_census(path):
     return counts, pawns
 
 
+# The style items' sheets, by the table each fills: their pictures' sheet and cell, and the hair measured from its shape.
+SHEET_ITEMS = (('hairs', 'hair'), ('beards', 'beard'), ('heads', 'head'), ('tattoos', 'tattoo'))
+
+
+def read_index(path):
+    """looks-sheets/index.csv: the style items' pictures by (what, defName). The whole bodies (what `body`, a line a
+    person drawn) and the creatures (what `creature`, a line a life stage) are pictures for the painting's prompts, read
+    by creatures_not_drawn, not folded into the tables; so are the columns after `texture`."""
+    items = {w for _, w in SHEET_ITEMS}
+    return {(r.get('what', ''), r.get('defName', '')): r for r in read_csv(path) if r.get('what', '') in items}
+
+
+def creatures_not_drawn(sheets_path, catalogue=CATALOGUE):
+    """The creatures of the catalogue's creatures.csv the census drew no picture of: not in the game it ran in (their mod
+    off there), or a race the game has no kind to make it from (index.csv names those with texture `nokind`). Empty
+    where the census drew no creatures (one from before the creature sheets) or there is no creatures.csv."""
+    path = table_path('creatures', catalogue)
+    if not sheets_path or not os.path.exists(sheets_path) or not os.path.exists(path):
+        return []
+    lines = [r for r in read_csv(sheets_path) if r.get('what', '') == 'creature']
+    if not lines:
+        return []
+    drawn = {r.get('defName', '') for r in lines if r.get('texture', '') not in ('nokind', 'error')}
+    return [r['creature'] for r in read_csv(path) if r.get('creature') and r['creature'] not in drawn]
+
+
 def shares(counter, limit=12):
     total = sum(counter.values())
     if not total:
@@ -1055,8 +1082,8 @@ def fold(tables, census_path, sheets_path=None):
             r['seen'] = str(total.get(d, 0))
             r['seenKinds'] = ';'.join('%s=%d' % kv for kv in sorted(by_kind[d].items(), key=lambda kv: (-kv[1], kv[0]))[:5])
     if sheets_path and os.path.exists(sheets_path):
-        index = {(r.get('what', ''), r.get('defName', '')): r for r in read_csv(sheets_path)}
-        for name, what in (('hairs', 'hair'), ('beards', 'beard'), ('heads', 'head'), ('tattoos', 'tattoo')):
+        index = read_index(sheets_path)
+        for name, what in SHEET_ITEMS:
             for r in tables[name]:
                 s = index.get((what, r['defName']))
                 if not s:
@@ -1361,6 +1388,11 @@ def build(collection=None, census=None, sheets=None, catalogue=CATALOGUE, kinds_
         if sheets is None:
             sheets = os.path.join(os.path.dirname(os.path.abspath(census)), 'looks-sheets', 'index.csv')
         pawns = fold(tables, census, sheets)
+        undrawn = creatures_not_drawn(sheets, catalogue)
+        if undrawn:
+            log('Creatures of creatures.csv without a picture on the creature sheets (not in the game the census ran in, '
+                'no kind to make them from, or not drawn): %d: %s%s' % (len(undrawn), ', '.join(undrawn[:40]),
+                                                                        ' ...' if len(undrawn) > 40 else ''))
     for name, cols in TABLES.items():
         write_csv(table_path(name, catalogue), cols, tables[name])
     return tables, gone, pawns
