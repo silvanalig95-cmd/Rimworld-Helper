@@ -57,6 +57,17 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **The looks census draws whole bodies and creatures (6 December 2026).** The player: "Running bodies on sheets. So
+  yeah, please go ahead and set it up so that I can export any kind of image that you need that would enhance the
+  image generation process, please." After counting the people the census now draws, for the painting's prompts,
+  `looks-sheets\body-NN.png` (four people of each kind and sex drawn whole by the game, clothed and bare, facing south
+  and east, with their face) and `looks-sheets\creature-NN.png` (every creature of the loaded game at each life stage
+  that looks different, male and female apart where they differ, facing south and east); section 4 has their layout.
+  `index.csv` gains ten columns after `texture`: `sex,stage,skin,skinColour,build,bodyType,head,hair,hairColour,scale`,
+  and `what` gains `body` and `creature` (a creature line per life stage; `texture` `nokind` for a race without a
+  kind, `sheet` empty). The first nine columns are unchanged and in their order; a reader that picks lines by `what`
+  needs no change. `looks_census.py` folds only the style items as before and names the creatures of `creatures.csv`
+  without a picture.
 - **The looks census's columns, and the style items worded from their pictures (6 December 2026).** The player's
   census (16,000 people, 200 of each kind, RimWorld 1.7) is in the tables: `seen`, `seenKinds`, `sheet` and the hairs'
   `measured` in `hairs.csv`, `beards.csv`, `tattoos.csv`, `heads.csv`, `bodies.csv`, `hairColours.csv`,
@@ -584,9 +595,33 @@ women in turn, made in memory and discarded;
 `looks-sheets\hair-NN.png`, `beard-NN.png`, `head-NN.png`, `tattoo-NN.png` (`NN` from `01`; 1280 by 1092 pixels, 8 by 6
 cells of 160 by 182, each a 144-pixel picture of the def's own texture, south-facing, on a plain head or body, pale masks
 tinted, a crossed frame where the texture is missing, the def name in small letters under it and the record's word or
-measure) and `looks-sheets\index.csv` `sheet,cell,what,defName,mod,label,word,measured,texture` (`cell` from 1, by rows;
-`what` `hair`, `beard`, `head`, `tattoo`; `word` as the game reads it, a tattoo's place, a head's empty; `measured` the hair's length by its texture's
-shape, `texture` `found`, `missing`, `none`, or `error` where the picture could not be drawn and its cell is empty); the old sheets are removed before a new census writes its own;
+measure); since 6 December 2026 also `looks-sheets\body-NN.png` (one a kind of person, in the census's order of kinds;
+1280 pixels wide, 480 a sex: each sex's four people two to a row in cells of 640 by 240, the kind's men above its
+women; a cell holds the person's face as the portraits frame it, 196 pixels square, then four figures in boxes of 98
+by 196 drawn by the game as on the map, full length, without headgear: clothed facing south, clothed facing east,
+bare facing south, bare facing east, all four at one scale, at most a person's textures' own pixels (about 85 a map
+cell) and smaller where a tall race needs it, standing on the boxes' foot; under them three lines: the kind and its
+label, the sex with the skin word and colour and the build and body type, the head and the hair with its colour. The
+four of a kind and sex are chosen as they come so their skin words and builds differ where the kind has several) and
+`looks-sheets\creature-NN.png` (every non-humanlike race of the loaded game, in the mods' load order then by def
+name, 30 a sheet: 1280 by 996, 5 by 6 cells of 256 by 166; a cell holds the creature drawn by the game as on the map,
+facing south and east in boxes of 118, both at one scale that fills the boxes, and three lines: its def name (two
+lines where it is long), its label, its ages and sex. One cell for the life stages the game draws alike, so a baby
+drawn as a small adult is not drawn again, and male and female in cells of their own where the game draws them
+differently; each made at an age in its stage). A crossed frame wherever something could not be made or drawn.
+`looks-sheets\index.csv` `sheet,cell,what,defName,mod,label,word,measured,texture,sex,stage,skin,skinColour,build,bodyType,head,hair,hairColour,scale`
+(the first nine as before, in their order; `cell` from 1, by rows; `what` `hair`, `beard`, `head`, `tattoo`, `body` or
+`creature`; `word` as the game reads it, a tattoo's place, a head's empty; `measured` the hair's length by its texture's
+shape, `texture` `found`, `missing`, `none`, or `error` where the picture could not be drawn and its cell is empty;
+for a `body` line, one a person: `defName` the kind (as in `looks-census.csv`), `texture` `drawn`, `empty` or `error`,
+`sex` `male`, `female` (or `none` for a kind without sexes), `skin` the record's skin word and `skinColour` its
+`#rrggbb`, `build` the record's build word and `bodyType` the body type def, `head` the head type def, `hair` the hair
+def and `hairColour` its record word, `scale` the pixels a map cell the figures were drawn at; for a `creature` line,
+one a life stage the cell stands for (several lines may share a cell): `defName` the race's def name (as
+`creatures.csv`'s `creature`), `stage` `baby`, `juvenile` or `adult`, `sex` `male`, `female` or `any`, `scale` as
+for a body, `texture` `drawn`, `empty`, `error`, or `nokind` on a line with an empty `sheet` and `cell` 0 for a race
+the game has no kind to make it from; the other columns empty where they don't apply); the old sheets are removed
+before a new census writes its own;
 corrections
 lines `set in the game` and records.xml fields (the About window); the kept-for-training copies in `training\` with
 `training.csv` `file,batch,record,date`. The game's picks per pawn live in the save (`ColonyCouncil.PortraitKeeper`:

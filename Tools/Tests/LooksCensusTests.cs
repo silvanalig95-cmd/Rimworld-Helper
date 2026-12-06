@@ -5,10 +5,12 @@ using ColonyCouncil;
 /// The looks census and the looks catalogue (the player, 5 December 2026, docs/HANDOFF.md "the looks catalogue": "And
 /// looks catalog, yes, please. Go ahead."). The pure parts of the census: its file (the run line, each kind and sex with
 /// the people made and the values most common first, the failures), the contact sheets' grid and names, the pixel font
-/// and the labels, the pixels a sheet is drawn with and the hair measured from a texture's shape. The catalogue's tables
+/// and the labels, the pixels a sheet is drawn with and the hair measured from a texture's shape. The whole bodies and the
+/// creatures (the player, 6 December 2026): who is drawn, their sheets and words, a creature's ages and sexes, and a figure
+/// read back from the game's drawing. The catalogue's tables
 /// against the game's own words: Tools/PortraitArt/looks_census.py's hair, beard and build words, ported from
 /// PortraitLibraryMath, give what the game gives for every row. And the seams: the people made in memory and discarded
-/// (no relations, never spawned), the setting, the window's frame, the words, and the script reading the census's own
+/// (no relations, never spawned), the bodies and creatures likewise, the setting, the window's frame, the words, and the script reading the census's own
 /// words.
 /// </summary>
 public static class LooksCensusTests
@@ -26,6 +28,8 @@ public static class LooksCensusTests
         Sheets(C);
         Font(C);
         Pixels(C);
+        Figures(C);
+        Readback(C);
         CatalogueWords(root, C);
         Seams(root, C);
         return n;
@@ -99,6 +103,198 @@ public static class LooksCensusTests
         var ic = PortraitDeleteMath.Cells(idx, ',');
         C(ic.Count == LooksCensusMath.IndexColumns.Length && ic[0] == "hair-01.png" && ic[1] == "12" && ic[5] == "braids, long" && ic[8] == "found",
             "an index line has the index's columns, a label with a comma kept whole");
+        C(ic.Skip(9).All(c => c == ""), "a style item's line leaves the people's and creatures' columns empty");
+        C(LooksCensusMath.IndexColumns.Take(9).SequenceEqual(new[] { "sheet", "cell", "what", "defName", "mod", "label", "word", "measured", "texture" }),
+            "the index's first nine columns as before, in their order (the catalogue's script and the Studio read them)");
+        C(LooksCensusMath.IndexColumns.Distinct().Count() == LooksCensusMath.IndexColumns.Length, "no column twice");
+        var fig = new LooksCensusMath.Figure
+        {
+            sex = "female", stage = "", skin = "dark", skinColour = "#5a3a28", build = "thin", bodyType = "Thin", head = "Female_AverageNormal",
+            hair = "Long, wavy", hairColour = "black", scale = "85"
+        };
+        var bc = PortraitDeleteMath.Cells(LooksCensusMath.IndexLine("body-03.png", 5, LooksCensusMath.BodyWhat, "Yttakin", "ludeon.rimworld.biotech", "yttakin", "", "", "drawn", fig), ',');
+        string Col(List<string> cells, string name) => cells[Array.IndexOf(LooksCensusMath.IndexColumns, name)];
+        C(bc.Count == LooksCensusMath.IndexColumns.Length && Col(bc, "what") == "body" && Col(bc, "sex") == "female" && Col(bc, "skin") == "dark"
+          && Col(bc, "skinColour") == "#5a3a28" && Col(bc, "build") == "thin" && Col(bc, "bodyType") == "Thin" && Col(bc, "head") == "Female_AverageNormal"
+          && Col(bc, "hair") == "Long, wavy" && Col(bc, "hairColour") == "black" && Col(bc, "scale") == "85" && Col(bc, "stage") == "",
+            "a person drawn whole: their sex, skin, build, head, hair and scale in their own columns");
+
+        var dist = new LooksCensusMath.Tally();
+        dist.Person("Baseliner", "Human", "male");
+        dist.Add("Baseliner", "male", "skinColour", "light");
+        dist.Person("Baseliner", "Human", "male");
+        dist.Add("Baseliner", "male", "skinColour", "dark");
+        dist.Person("Baseliner", "Human", "male");
+        dist.Add("Baseliner", "male", "skinColour", "light");
+        C(dist.Distinct("Baseliner", "male", "skinColour") == 2 && dist.Distinct("Baseliner", "female", "skinColour") == 0
+          && dist.Distinct("Baseliner", "male", "body") == 0, "how many different values a kind and sex had");
+    }
+
+    // ---------------- The whole bodies and the creatures ----------------
+
+    private static void Figures(Action<bool, string> C)
+    {
+        // Who is drawn: four of each kind and sex, spread over their skins and builds.
+        var none = new List<(string skin, string build)>();
+        C(LooksCensusMath.Takes(none, "light", "Male", 1, 3, 3), "the first person made is drawn");
+        C(!LooksCensusMath.Takes(null, "light", "Male", 1, 3, 3), "nobody drawn into nothing");
+        var one = new List<(string skin, string build)> { ("light", "Male") };
+        C(!LooksCensusMath.Takes(one, "light", "Male", 2, 3, 3), "the same skin and build again not drawn while others are to be found");
+        C(!LooksCensusMath.Takes(one, "dark", "Male", 2, 3, 3) && !LooksCensusMath.Takes(one, "light", "Thin", 2, 3, 3),
+            "early on, a new skin with the same build (or the other way round) waits for one bringing both");
+        C(LooksCensusMath.Takes(one, "dark", "Thin", 2, 3, 3), "a new skin and a new build drawn");
+        C(LooksCensusMath.Takes(one, "dark", "Male", LooksCensusMath.SpreadRelax, 3, 3), "after a few tries one new skin will do");
+        C(LooksCensusMath.Takes(one, "light", "Male", LooksCensusMath.SpreadTries, 3, 3), "after many tries anyone");
+        C(LooksCensusMath.Takes(one, "light", "Thin", 2, 1, 3), "a kind of one skin: a new build is enough");
+        C(LooksCensusMath.Takes(one, "dark", "Male", 2, 3, 1), "a kind of one build: a new skin is enough");
+        C(LooksCensusMath.Takes(one, "light", "Male", 2, 1, 1), "a kind of one skin and one build: anyone, at once");
+        var two = new List<(string skin, string build)> { ("light", "Male"), ("dark", "Thin") };
+        C(LooksCensusMath.Takes(two, "dark", "Male", 3, 2, 2), "the skins and builds all drawn: a new pairing of them will do");
+        C(!LooksCensusMath.Takes(two, "dark", "Thin", 3, 2, 2), "the skins and builds all drawn: not the same pairing twice early on");
+        C(LooksCensusMath.Takes(two, "light", "Thin", LooksCensusMath.SpreadRelax, 3, 3), "after a few tries a new pairing will do");
+        var four = new List<(string skin, string build)> { ("a", "A"), ("b", "B"), ("c", "C"), ("d", "D") };
+        C(!LooksCensusMath.Takes(four, "e", "E", 20, 9, 9), "never more than four");
+        C(LooksCensusMath.FiguresPer == 4 && LooksCensusMath.SpreadRelax < LooksCensusMath.SpreadTries && LooksCensusMath.MostTries > LooksCensusMath.SpreadTries,
+            "four people, a few tries for a spread and some more for anyone");
+        // Every group ends: by its tries, any choice is taken.
+        bool ends = true;
+        for (int skins = 1; skins <= 3; skins++)
+        for (int builds = 1; builds <= 3; builds++)
+        {
+            var chosen = new List<(string skin, string build)>();
+            for (int t = 1; t <= LooksCensusMath.MostTries && chosen.Count < LooksCensusMath.FiguresPer; t++)
+                if (LooksCensusMath.Takes(chosen, "s" + t % skins, "b" + t % builds, t, skins, builds)) chosen.Add(("s" + t % skins, "b" + t % builds));
+            ends &= chosen.Count == LooksCensusMath.FiguresPer;
+        }
+        C(ends, "four drawn within the tries, however few skins and builds a kind has");
+
+        // A kind's body sheet.
+        C(LooksCensusMath.BodySheetW == LooksCensusMath.SheetW && LooksCensusMath.BodySheetH(2) <= 2048 && LooksCensusMath.BodySheetH(0) == LooksCensusMath.BodySheetH(1),
+            "a body sheet as wide as the others and small enough to read back");
+        C(LooksCensusMath.BodySheetH(2) == 2 * LooksCensusMath.BodySheetH(1), "a kind of two sexes on a sheet twice as tall");
+        bool inBody = true;
+        var bodyCells = new HashSet<int>();
+        for (int sex = 0; sex < 2; sex++)
+        for (int person = 0; person < LooksCensusMath.FiguresPer; person++)
+        {
+            LooksCensusMath.BodyPlace(sex, person, out int cell, out int x, out int yTop);
+            inBody &= x >= 0 && yTop >= 0 && x + LooksCensusMath.BodyCellW <= LooksCensusMath.BodySheetW && yTop + LooksCensusMath.BodyCellH <= LooksCensusMath.BodySheetH(2)
+                      && bodyCells.Add(cell) && cell >= 1 && (sex == 0) == (yTop + LooksCensusMath.BodyCellH <= LooksCensusMath.BodySheetH(1));
+        }
+        C(inBody && bodyCells.Count == 2 * LooksCensusMath.FiguresPer, "every person in their cell, men above women, none shared");
+        C(LooksCensusMath.FigX(3) + LooksCensusMath.FigW <= LooksCensusMath.BodyCellW - LooksCensusMath.Pad && LooksCensusMath.FigX(0) >= LooksCensusMath.Pad + LooksCensusMath.FaceBox
+          && LooksCensusMath.FigX(1) - LooksCensusMath.FigX(0) >= LooksCensusMath.FigW, "the face and the four figures side by side within the cell");
+        int wordsTop = LooksCensusMath.Pad + LooksCensusMath.FigH + 6;
+        C(wordsTop + 3 * (LooksCensusMath.GlyphH + 2) <= LooksCensusMath.BodyCellH && LooksCensusMath.FaceBox <= LooksCensusMath.FigH,
+            "three lines of words under the figures, within the cell");
+        int bodyLine = (LooksCensusMath.BodyCellW - 2 * LooksCensusMath.Pad) / LooksCensusMath.Advance;
+        C(LooksCensusMath.Pad + LooksCensusMath.TextWidth(new string('W', bodyLine), 1) <= LooksCensusMath.BodyCellW - LooksCensusMath.Pad, "a full line of a person's words fits the cell");
+        C(LooksCensusMath.FigH > LooksCensusMath.FigW && LooksCensusMath.FigPerUnit * 1.5f <= LooksCensusMath.FigH && LooksCensusMath.FigViewH > LooksCensusMath.FigViewW,
+            "a figure's box upright, a person's textures at their own pixels fitting it");
+        C(LooksCensusMath.FigViewH * LooksCensusMath.FigPerUnit * LooksCensusMath.Supersample <= LooksCensusMath.MostCanvas, "a figure first drawn within the largest picture");
+
+        // The creature sheets.
+        C(LooksCensusMath.CreatureSheetW <= 2048 && LooksCensusMath.CreatureSheetH <= 2048 && LooksCensusMath.CreaturesPerSheet == LooksCensusMath.CreatureCols * LooksCensusMath.CreatureRows,
+            "a creature sheet small enough to read back");
+        C(LooksCensusMath.CreatureX(1) + LooksCensusMath.CreatureBox <= LooksCensusMath.CreatureCellW - LooksCensusMath.Pad, "facing south and east side by side within the cell");
+        C(LooksCensusMath.Pad + LooksCensusMath.CreatureBox + 5 + 3 * (LooksCensusMath.GlyphH + 2) <= LooksCensusMath.CreatureCellH, "three lines of words under them");
+        bool inCreature = true;
+        var creatureSeen = new HashSet<(int, int)>();
+        for (int i = 0; i < 2 * LooksCensusMath.CreaturesPerSheet + 3; i++)
+        {
+            LooksCensusMath.CreaturePlace(i, out int s, out int c, out int x, out int y);
+            inCreature &= s == i / LooksCensusMath.CreaturesPerSheet && c >= 1 && c <= LooksCensusMath.CreaturesPerSheet && x + LooksCensusMath.CreatureCellW <= LooksCensusMath.CreatureSheetW
+                          && y + LooksCensusMath.CreatureCellH <= LooksCensusMath.CreatureSheetH && creatureSeen.Add((s, c));
+        }
+        LooksCensusMath.CreaturePlace(LooksCensusMath.CreaturesPerSheet, out int s30, out int c30, out int x30, out int y30);
+        C(inCreature && s30 == 1 && c30 == 1 && x30 == 0 && y30 == 0, "every creature in its cell, a full sheet going on to the next");
+        C(Math.Abs(LooksCensusMath.CreatureView(1f, 1f) - 1.6f) < 1e-4 && Math.Abs(LooksCensusMath.CreatureView(2f, 4f) - 5.2f) < 1e-4
+          && Math.Abs(LooksCensusMath.CreatureView(0f, 0f) - LooksCensusMath.CreatureView(1.5f, 1.5f)) < 1e-4
+          && Math.Abs(LooksCensusMath.CreatureView(float.NaN, 1f) - LooksCensusMath.CreatureView(1.5f, 1.5f)) < 1e-4,
+            "a creature's room by its drawing's size, an odd size read as an ordinary one");
+
+        // Which pictures a creature gets.
+        var looks = LooksCensusMath.CreatureLooks(new[] { "Deer|a", "Deer|a" }, new[] { "", "" }, true);
+        C(looks.Count == 1 && looks[0].sex == "any" && looks[0].stages.SequenceEqual(new[] { 0, 1 }), "a creature drawn alike at every age and sex: one picture");
+        looks = LooksCensusMath.CreatureLooks(new[] { "Fawn", "Stag", "Stag" }, new[] { "", "Doe", "Doe" }, true);
+        C(looks.Count == 3 && looks[0].sex == "any" && looks[0].stages.SequenceEqual(new[] { 0 })
+          && looks[1].sex == "male" && looks[1].stages.SequenceEqual(new[] { 1, 2 }) && looks[2].sex == "female" && looks[2].stages.SequenceEqual(new[] { 1, 2 }),
+            "a fawn, then the stag and the doe apart (the ancient deer)");
+        looks = LooksCensusMath.CreatureLooks(new[] { "Stag" }, new[] { "Doe" }, false);
+        C(looks.Count == 1 && looks[0].sex == "any", "a race without sexes drawn once");
+        looks = LooksCensusMath.CreatureLooks(new[] { "", "", "Adult" }, null, true);
+        C(looks.Count == 3 && looks.All(l => l.stages.Count == 1), "stages without a drawing of their own each drawn");
+        looks = LooksCensusMath.CreatureLooks(new string[0], null, true);
+        C(looks.Count == 1 && looks[0].stages.SequenceEqual(new[] { 0 }), "a race with no stages read still drawn once");
+        C(LooksCensusMath.CreatureLooks(null, null, false).Count == 1, "nothing read, one picture");
+
+        // The age a creature is made at.
+        var ages = new List<float> { 0f, 0.2f, 0.5f };
+        C(Math.Abs(LooksCensusMath.StageAge(ages, 0) - 0.1f) < 1e-4 && Math.Abs(LooksCensusMath.StageAge(ages, 1) - 0.35f) < 1e-4, "the middle of a stage");
+        C(LooksCensusMath.StageAge(ages, 2) > 0.5f && LooksCensusMath.StageAge(ages, 2) <= 0.75f + 1e-4, "a little past the start of the last");
+        C(LooksCensusMath.StageAge(new List<float> { 0f, 18f }, 1) > 18f && LooksCensusMath.StageAge(new List<float> { 0f, 18f }, 1) < 23f, "a long-lived race's last stage not far past its start");
+        C(LooksCensusMath.StageAge(ages, 9) == LooksCensusMath.StageAge(ages, 2) && LooksCensusMath.StageAge(ages, -1) == LooksCensusMath.StageAge(ages, 0)
+          && LooksCensusMath.StageAge(null, 0) > 0f, "a stage out of range read as the nearest");
+
+        C(Math.Abs(LooksCensusMath.Fit(200, 100, 100, 100, 1f) - 0.5f) < 1e-4 && LooksCensusMath.Fit(10, 10, 100, 100, 1f) == 1f
+          && LooksCensusMath.Fit(0, 0, 50, 50, 2f) == 2f, "a picture fitted to its box, never past the most");
+        C(LooksCensusMath.Scale(85.3f) == "85" && LooksCensusMath.Scale(-2f) == "0", "the scale whole");
+
+        // The words in a cell.
+        var f = new LooksCensusMath.Figure { sex = "male", skin = "light", skinColour = "#e0c8a8", build = "thin", bodyType = "Thin", head = "Male_AverageNormal", hair = "Mohawk", hairColour = "brown" };
+        var pl = LooksCensusMath.PersonLines("Baseliner", "baseliner", f, 100);
+        C(pl.Count == 3 && pl[0] == "Baseliner" && pl[1] == "male, light skin #e0c8a8, thin build (Thin)" && pl[2] == "head Male_AverageNormal, hair Mohawk (brown)",
+            "a person's lines: the kind, then sex, skin and build, then head and hair");
+        C(LooksCensusMath.PersonLines("Yttakin", "yttakin xeno", f, 100)[0] == "Yttakin - yttakin xeno", "the kind's label beside its name where it differs");
+        var cut = LooksCensusMath.PersonLines("Baseliner", "baseliner", f, 20);
+        C(cut.All(l => l.Length <= 20) && cut[1].EndsWith("~"), "a line too long cut, ending in a tilde");
+        C(LooksCensusMath.PersonLines("Baseliner", null, new LooksCensusMath.Figure { sex = "none" }, 50).SequenceEqual(new[] { "Baseliner", "none", "" }), "what isn't known left out");
+        var cl = LooksCensusMath.CreatureLines("Cat", "cat", new[] { "baby", "adult" }, "any", 40);
+        C(cl.SequenceEqual(new[] { "Cat", "cat", "baby/adult" }), "a creature's lines: its name, its label, its ages");
+        cl = LooksCensusMath.CreatureLines("DevDesigner_AncientDeer", "ancient deer", new[] { "adult" }, "male", 41);
+        C(cl.SequenceEqual(new[] { "DevDesigner_AncientDeer", "ancient deer", "adult, male" }), "a creature drawn as one sex says so");
+        cl = LooksCensusMath.CreatureLines("VAERoy_PheasantWithAVeryLongName_Extra", "pheasant", new[] { "adult" }, "female", 25);
+        C(cl.Count == 3 && cl.All(l => l.Length <= 25) && cl[2] == "pheasant - adult, female", "a long name on two lines, the label and ages on the third");
+    }
+
+    // ---------------- A whole figure read back ----------------
+
+    private static void Readback(Action<bool, string> C)
+    {
+        int w = 6, h = 5;
+        var px = new byte[w * h * 4];
+        for (int i = 0; i < w * h; i++)
+        {
+            px[i * 4] = LooksCensusMath.BoxR;
+            px[i * 4 + 1] = LooksCensusMath.BoxG;
+            px[i * 4 + 2] = LooksCensusMath.BoxB;
+        }
+        C(!LooksCensusMath.Bounds(px, w, h, out _, out _, out _, out _), "nothing drawn on the ground");
+        // A seen pixel at (2, 1) and one unlike the ground but clear at (4, 3).
+        int a = At(w, h, 2, 1), b = At(w, h, 4, 3);
+        px[a] = 200;
+        px[a + 3] = 255;
+        px[b] = 250;
+        px[b + 1] = 250;
+        C(LooksCensusMath.Bounds(px, w, h, out int x0, out int y0, out int x1, out int y1) && x0 == 2 && y0 == 1 && x1 == 4 && y1 == 3,
+            "the drawn part found, a clear pixel unlike the ground counted");
+        C(!LooksCensusMath.TouchesEdge(x0, y0, x1, y1, w, h) && LooksCensusMath.TouchesEdge(0, 1, 3, 3, w, h) && LooksCensusMath.TouchesEdge(1, 1, 3, h - 1, w, h),
+            "a drawing reaching the edge told");
+        C(!LooksCensusMath.Bounds(null, w, h, out _, out _, out _, out _) && !LooksCensusMath.Bounds(new byte[3], w, h, out _, out _, out _, out _), "no picture, nothing found");
+        var flat = (byte[])px.Clone();
+        LooksCensusMath.Flatten(flat, w, h, 1, 2, 3);
+        C(flat[At(w, h, 0, 0)] == 1 && flat[At(w, h, 0, 0) + 2] == 3 && flat[a] == 200 && flat[b] == 250 && flat.Where((v, i) => i % 4 == 3).All(v => v == 255),
+            "flattened: the ground in the box's colour, the drawing kept, every pixel opaque");
+        var part = LooksCensusMath.Cut(px, w, h, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+        C(part.Length == 3 * 3 * 4 && part[At(3, 3, 0, 0)] == 200 && part[At(3, 3, 2, 2)] == 250, "the drawn part cut out, the right way up");
+        var edge = LooksCensusMath.Cut(px, w, h, w - 1, h - 1, 3, 3);
+        C(edge.Length == 36 && edge[At(3, 3, 1, 1) + 3] == 0 && edge[At(3, 3, 2, 2) + 3] == 0, "outside the picture cut clear");
+        var sheet = new byte[8 * 8 * 4];
+        LooksCensusMath.Paste(sheet, 8, 8, 6, 6, part, 3, 3);
+        C(sheet[At(8, 8, 6, 6)] == 200 && sheet[At(8, 8, 6, 6) + 3] == 255 && sheet[At(8, 8, 7, 7) + 3] == 255, "pasted where it goes, opaque");
+        LooksCensusMath.Paste(sheet, 8, 8, -5, -5, part, 3, 3);
+        LooksCensusMath.Paste(sheet, 8, 8, 0, 0, new byte[4], 3, 3);
+        C(sheet[At(8, 8, 0, 0) + 3] == 0, "a picture off the sheet, or too short, left out");
     }
 
     // ---------------- The contact sheets ----------------
@@ -326,9 +522,13 @@ public static class LooksCensusTests
                                                                ?.ToString().ToLowerInvariant() != r["word"]),
             "a hair marked as worded by its tags reads otherwise without them");
         var byName = hairs.ToDictionary(r => r["defName"]);
-        var bald = hairs.Where(r => r["word"] == "bald").Select(r => r["defName"]).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        // A style whose words don't say (wordFrom texture) is measured from its picture on the census's sheets: a buzz cut,
+        // a crest of ridges or a single knot may measure bald there; by their words only the truly hairless do.
+        var bald = hairs.Where(r => r["word"] == "bald" && r["wordFrom"] != "texture").Select(r => r["defName"]).OrderBy(x => x, StringComparer.Ordinal).ToList();
         C(bald.SequenceEqual(new[] { "Bald", "PatchyShave", "RoughShave", "Shaved" }) && bald.All(d => byName[d]["wordFrom"] == "words"),
             "only the truly hairless styles read bald, by their own words (" + string.Join(", ", bald) + ")");
+        C(hairs.Where(r => r["word"] == "bald" && r["wordFrom"] == "texture").All(r => r["measured"] == "bald"),
+            "a style read bald by its picture only where the census measured it so");
         var geneHairs = hairs.Where(r => r["defName"].StartsWith("VRE_", StringComparison.Ordinal) && Tags(r).Contains("Shaved")).ToList();
         C(geneHairs.Count == 47 && geneHairs.All(r => r["word"] != "bald"),
             "Vanilla Races Expanded's 47 gene hairs with the game's Shaved tags are not bald (" + geneHairs.Count + ")");
@@ -488,6 +688,44 @@ public static class LooksCensusTests
         string helpers = Code("Happenings/HappeningHelpers.cs");
         C(helpers.Contains("public static void Discard(Pawn p)") && helpers.Contains("RemoveAndDiscardPawnViaGC(p)"), "Arrivals.Discard removes the person for good");
 
+        // The whole bodies and the creatures (the player, 6 December 2026): made, drawn as on the map, discarded.
+        string figures = Code("UI/Faces/LooksCensusFigures.cs");
+        C(census.Contains("public partial class Dialog_LooksCensus") && figures.Contains("public partial class Dialog_LooksCensus"), "the bodies and creatures part of the census's window");
+        C(!figures.Contains("GenSpawn") && !figures.Contains(".SpawnSetup(") && !figures.Contains("PassToWorld(") && !figures.Contains("Find.WorldPawns.Add"),
+            "no person or creature drawn is placed on a map or kept in the world");
+        string Method(string src, string head, string next)
+        {
+            int i = src.IndexOf(head, StringComparison.Ordinal);
+            if (i < 0) return "";
+            int j = src.IndexOf(next, i + head.Length, StringComparison.Ordinal);
+            return j < 0 ? src.Substring(i) : src.Substring(i, j - i);
+        }
+        string nextBody = Method(figures, "private void NextBody()", "private static LooksCensusMath.Figure FigureOf(");
+        C(Regex.IsMatch(nextBody, @"finally\s*\{\s*Discard\(p\);\s*\}") && Regex.IsMatch(nextBody, @"catch \(Exception e\)\s*\{[^}]*Discard\(p\);\s*return;"),
+            "every person made to be drawn discarded, drawn or not, whatever goes wrong");
+        C(nextBody.Contains("p = Make(g.kind, g.gender,"), "the people drawn made as the census makes those it counts");
+        string nextCreature = Method(figures, "private void NextCreature()", "private static string StageWord(");
+        C(Regex.IsMatch(nextCreature, @"finally\s*\{\s*Discard\(p\);\s*\}") && nextCreature.IndexOf("p = MakeCreature(", StringComparison.Ordinal) > nextCreature.IndexOf("try", StringComparison.Ordinal),
+            "every creature made discarded, drawn or not");
+        string makeCreature = Method(figures, "private static Pawn MakeCreature(", "private string DrawCreature(");
+        C(makeCreature.Contains("forceGenerateNewPawn: true") && makeCreature.Contains("canGeneratePawnRelations: false") && makeCreature.Contains("allowPregnant: false")
+          && makeCreature.Contains("PawnGenerator.GeneratePawn(") && makeCreature.Contains("fixedBiologicalAge: age"), "a creature made new, without relations or a pregnancy, at an age in its stage");
+        string shoot = Method(figures, "private static byte[] Shoot(", "private static Shot Fitted(");
+        C(shoot.Contains("Find.PawnCacheRenderer.RenderPawn(p, rt, new Vector3(camX, 0f, camZ), zoom, 0f, rot, true, false, clothes, portrait)"),
+            "drawn by the game's own renderer, with the head and without headgear");
+        C(Regex.IsMatch(shoot, @"finally\s*\{[^}]*camera\.backgroundColor = was;[^}]*RenderTexture\.active = active;[^}]*ReleaseTemporary\(rt\)[^}]*Destroy\(read\)"),
+            "the camera's ground, the active picture and the borrowed textures given back");
+        string drawPerson = Method(figures, "private string DrawPerson(", "private void DrawFace(");
+        C(drawPerson.Contains("Rot4.South : Rot4.East") && drawPerson.Contains("v < 2") && drawPerson.Contains("DrawFace(p,"),
+            "a person facing south and east, clothed and bare, with their face");
+        C(Method(figures, "private string DrawCreature(", "// ----").Contains("Rot4.South") && Method(figures, "private string DrawCreature(", "// ----").Contains("Rot4.East"),
+            "a creature facing south and east");
+        C(census.Contains("writesPending <= MostWaiting") && figures.Contains("private const int MostWaiting"), "drawing waits while sheets wait to be written");
+        C(census.Contains("NextBody()") && census.Contains("NextCreature()") && figures.Contains("if (stopped) Finish();") && nextCreature.Contains("if (stopped ||"),
+            "the bodies and creatures drawn after the count, and stopped like it");
+        C(!Regex.IsMatch(figures, @"new Color\(") && !Regex.IsMatch(figures, @"PortraitReader\.\w+\("), "the figures' colours the census's own numbers, its defs read itself");
+        C(figures.Contains("noKindRaces.Add(r)") && figures.Contains("\"nokind\""), "a creature the game can't make named in the index without a picture");
+
         string catalog = Code("UI/SettingsCatalog.cs"), window = Code("UI/SettingsWindow.cs");
         C(catalog.Contains("Action(\"portraitLooksCensus\", \"CC_Settings_PortraitLooksCensus\", \"CC_SetTip_PortraitLooksCensus\", \"CC_SetNote_PortraitLooksCensus\")"),
             "the setting's row in the portraits' settings");
@@ -497,7 +735,7 @@ public static class LooksCensusTests
         C(FramedWindowsMath.Keys.Any(k => k.key == "LooksCensus"), "the window's frame");
 
         string keyed = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Portraits.xml"));
-        var used = Regex.Matches(census + catalog, "\"(CC_(?:LooksCensus|Settings_PortraitLooksCensus|SetTip_PortraitLooksCensus|SetNote_PortraitLooksCensus|SetWhy_NoGameLooks)\\w*)\"")
+        var used = Regex.Matches(census + figures + catalog,"\"(CC_(?:LooksCensus|Settings_PortraitLooksCensus|SetTip_PortraitLooksCensus|SetNote_PortraitLooksCensus|SetWhy_NoGameLooks)\\w*)\"")
             .Cast<Match>().Select(m => m.Groups[1].Value).Distinct().ToList();
         C(used.Count >= 20, "the census's words found in its code");
         foreach (var k in used) C(keyed.Contains("<" + k + ">"), "the word " + k + " in Rimfolk_Portraits.xml");
@@ -518,6 +756,10 @@ public static class LooksCensusTests
         C(py.Contains("'" + LooksCensusMath.SheetsFolder + "', 'index.csv'") && LooksCensusMath.IndexFile == "index.csv", "the script finds the sheets' index beside the census");
         C(new[] { "sheet", "cell", "what", "defName", "measured" }.All(LooksCensusMath.IndexColumns.Contains), "the index has the columns the script reads");
         C(LooksCensusMath.SheetWhats.All(w => py.Contains("'" + w + "')")), "the script reads every kind of sheet");
+        C(py.Contains("def read_index(") && py.Contains("== '" + LooksCensusMath.CreatureWhat + "'") && py.Contains("('nokind', 'error')"),
+            "the script keeps the bodies and creatures out of the tables and names the creatures not drawn");
+        C(new[] { LooksCensusMath.BodyWhat, LooksCensusMath.CreatureWhat }.All(w => LooksCensusMath.IsSheetFile(LooksCensusMath.SheetName(w, 0)) && LooksCensusMath.IsSheetFile(LooksCensusMath.SheetName(w, 99))),
+            "the body and creature sheets cleared before a new census, as the others");
         C(py.Contains("what not in ('run', 'failed')") && py.Contains("what == 'pawns'"), "the script skips the run and failure lines and takes the people made");
     }
 }

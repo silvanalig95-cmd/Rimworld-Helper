@@ -399,6 +399,53 @@ class LooksKinds(Tmp):
                     'hair-01.png,2,hair,Elegant,ludeon.rimworld,"elegant, long",long,long,found\r\n')
         return census
 
+    BODY_INDEX = (
+        'sheet,cell,what,defName,mod,label,word,measured,texture,sex,stage,skin,skinColour,build,bodyType,head,hair,'
+        'hairColour,scale\r\n'
+        'hair-01.png,1,hair,Afro,ludeon.rimworld,afro,short,short,found,,,,,,,,,,\r\n'
+        'hair-01.png,2,hair,Elegant,ludeon.rimworld,"elegant, long",long,long,found,,,,,,,,,,\r\n'
+        'body-01.png,1,body,Afro,ludeon.rimworld,baseliner,,,drawn,male,,light,#e0c8a8,thin,Thin,Male_AverageNormal,'
+        'Mohawk,brown,85\r\n'
+        'body-01.png,2,body,Elegant,ludeon.rimworld,baseliner,,,error,male,,dark,#5a3a28,fat,Fat,Male_AverageWide,'
+        'Afro,black,\r\n'
+        'creature-01.png,1,creature,Cat,ludeon.rimworld,cat,,,drawn,any,baby,,,,,,,,64\r\n'
+        'creature-01.png,1,creature,Cat,ludeon.rimworld,cat,,,drawn,any,adult,,,,,,,,64\r\n'
+        'creature-01.png,2,creature,Bear_Grizzly,ludeon.rimworld,grizzly bear,,,error,any,adult,,,,,,,,\r\n'
+        ',0,creature,Hare,some.mod,hare,,,nokind,,,,,,,,,,\r\n')
+
+    def test_census_with_bodies_and_creatures(self):
+        """An index with the whole bodies' and creatures' lines (and their columns) folds as one with the items alone:
+        a body line named as a hair, or a creature, never fills the hairs' table."""
+        census = self.write_census()
+        index = os.path.join(self.dir, 'looks-sheets', 'index.csv')
+        with open(index, 'w', encoding='utf-8-sig', newline='') as f:
+            f.write(self.BODY_INDEX)
+        tables = dict(self.tables)
+        tables['kindLooks'] = list(self.rows.values())
+        self.assertEqual(LC.fold(tables, census, index), 6)
+        hairs = {r['defName']: r for r in tables['hairs']}
+        self.assertEqual((hairs['Afro']['sheet'], hairs['Elegant']['sheet']), ('hair-01.png#1', 'hair-01.png#2'))
+        self.assertEqual((hairs['Elegant']['word'], hairs['Elegant']['measured']), ('long', 'long'))
+        self.assertEqual(set(w for w, _ in LC.read_index(index)), {'hair'})
+        # The catalogue's creatures without a picture: not in that game, no kind, or not drawn; the cat drawn.
+        cat = os.path.join(self.dir, 'catalogue')
+        os.makedirs(cat)
+        with open(os.path.join(cat, 'creatures.csv'), 'w', encoding='utf-8', newline='') as f:
+            f.write('creature,label,mod\nCat,cat,ludeon.rimworld\nBear_Grizzly,grizzly bear,ludeon.rimworld\n'
+                    'Hare,hare,some.mod\nDevDesigner_AncientDeer,ancient deer,devdesigner.elves.continued\n')
+        self.assertEqual(LC.creatures_not_drawn(index, cat), ['Bear_Grizzly', 'Hare', 'DevDesigner_AncientDeer'])
+        self.assertEqual(LC.creatures_not_drawn(None, cat), [])
+        self.assertEqual(LC.creatures_not_drawn(index, os.path.join(self.dir, 'nowhere')), [])
+
+    def test_census_without_creature_sheets_names_none(self):
+        """A census from before the creature sheets draws no creature: nothing is named missing."""
+        self.write_census()
+        cat = os.path.join(self.dir, 'catalogue')
+        os.makedirs(cat)
+        with open(os.path.join(cat, 'creatures.csv'), 'w', encoding='utf-8', newline='') as f:
+            f.write('creature,label,mod\nCat,cat,ludeon.rimworld\n')
+        self.assertEqual(LC.creatures_not_drawn(os.path.join(self.dir, 'looks-sheets', 'index.csv'), cat), [])
+
     def test_census_folded_in(self):
         tables = dict(self.tables)
         tables['kindLooks'] = list(self.rows.values())
@@ -447,6 +494,26 @@ class LooksKinds(Tmp):
             self.assertTrue(text.startswith(','.join(cols) + '\n'), name)
             self.assertNotIn('\r', text)
         self.assertEqual({r['defName']: r['sheet'] for r in LC.read_csv(LC.table_path('hairs', cat))}['Elegant'], 'hair-01.png#2')
+
+    def test_build_names_the_creatures_not_drawn(self):
+        cat = os.path.join(self.dir, 'catalogue')
+        os.makedirs(cat)
+        tables = dict(self.tables)
+        tables['kindLooks'] = list(self.rows.values())
+        for name, cols in LC.TABLES.items():
+            LC.write_csv(LC.table_path(name, cat), cols, tables[name])
+        with open(os.path.join(cat, 'creatures.csv'), 'w', encoding='utf-8', newline='') as f:
+            f.write('creature,label,mod\nCat,cat,ludeon.rimworld\nDevDesigner_AncientDeer,ancient deer,devdesigner.elves.continued\n')
+        census = self.write_census()
+        with open(os.path.join(self.dir, 'looks-sheets', 'index.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+            f.write(self.BODY_INDEX)
+        said = []
+        out, gone, pawns = LC.build(census=census, catalogue=cat, log=said.append)
+        self.assertEqual(pawns, 6)
+        self.assertEqual(len(said), 1)
+        self.assertIn('1: DevDesigner_AncientDeer', said[0])
+        with open(os.path.join(cat, 'creatures.csv'), encoding='utf-8', newline='') as f:
+            self.assertEqual(f.read().count('\n'), 3)   # only read, never written
 
 
 class LooksTables(unittest.TestCase):

@@ -12,7 +12,8 @@ namespace ColonyCouncil
     /// counts and the file it writes (looks-census.csv in the library folder: one line for each kind, sex, thing counted
     /// and value, with how many of the kind and sex had it), the contact sheets' grid (looks-sheets: every hairstyle's,
     /// beard's, head's and tattoo's own texture in a cell, labelled with its def name in a small pixel font, and their
-    /// index.csv), and the pixels the sheets are drawn with.
+    /// index.csv), the sheets of whole bodies and creatures (body-01.png, creature-01.png: which people are drawn, where each
+    /// goes, what each cell says), and the pixels the sheets are drawn with.
     /// The player, 5 December 2026 (docs/HANDOFF.md, "the looks catalogue"): "And looks catalog, yes, please. Go ahead."
     /// Tools/PortraitArt/looks_census.py reads both files back into the catalogue's tables.
     /// </summary>
@@ -38,7 +39,16 @@ namespace ColonyCouncil
         public static readonly string[] Whats =
             { "hair", "beard", "head", "body", "faceTattoo", "bodyTattoo", "hairGene", "hairColour", "skinGene", "skinOverride", "skinColour", "eyeGene" };
 
-        public static readonly string[] IndexColumns = { "sheet", "cell", "what", "defName", "mod", "label", "word", "measured", "texture" };
+        /// <summary>
+        /// The sheets' index: the first nine for every picture; the rest for a person drawn whole and a creature (their sex,
+        /// a creature's life stage, a person's skin, build, head and hair, and the pixels a map cell was drawn at), empty on
+        /// the other lines.
+        /// </summary>
+        public static readonly string[] IndexColumns =
+        {
+            "sheet", "cell", "what", "defName", "mod", "label", "word", "measured", "texture",
+            "sex", "stage", "skin", "skinColour", "build", "bodyType", "head", "hair", "hairColour", "scale"
+        };
 
         /// <summary>The sheets' kinds, in the order they are drawn: hairstyles, beards, heads, tattoos.</summary>
         public static readonly string[] SheetWhats = { "hair", "beard", "head", "tattoo" };
@@ -97,6 +107,9 @@ namespace ColonyCouncil
 
             public int FailedOf(string kind) => failed.TryGetValue(kind, out int n) ? n : 0;
 
+            /// <summary>How many different values of a thing the kind and sex had (none counted as one).</summary>
+            public int Distinct(string kind, string sex, string what) => counts.Keys.Count(c => c.kind == kind && c.sex == sex && c.what == what);
+
             /// <summary>The file: a run line first (the date and what was made), then each kind in the order counted, its sexes, the people made, the failures, and each thing's values most common first.</summary>
             public string Csv(string run)
             {
@@ -144,9 +157,25 @@ namespace ColonyCouncil
             return type == "IOException" || type == "UnauthorizedAccessException" ? message : type + ": " + message;
         }
 
-        /// <summary>One line of the sheets' index.</summary>
-        public static string IndexLine(string sheet, int cell, string what, string defName, string mod, string label, string word, string measured, string texture) =>
-            string.Join(",", new[] { sheet, cell.ToString(CultureInfo.InvariantCulture), what, defName, mod, label, word, measured, texture }.Select(Quote));
+        /// <summary>What the index says of a person drawn whole or a creature (the columns after <c>texture</c>).</summary>
+        public sealed class Figure
+        {
+            public string sex = "", stage = "", skin = "", skinColour = "", build = "", bodyType = "", head = "", hair = "", hairColour = "", scale = "";
+        }
+
+        private static readonly Figure NoFigure = new Figure();
+
+        /// <summary>One line of the sheets' index (<paramref name="f"/> for a person drawn whole or a creature, else its columns empty).</summary>
+        public static string IndexLine(string sheet, int cell, string what, string defName, string mod, string label, string word, string measured, string texture,
+            Figure f = null)
+        {
+            f = f ?? NoFigure;
+            return string.Join(",", new[]
+            {
+                sheet, cell.ToString(CultureInfo.InvariantCulture), what, defName, mod, label, word, measured, texture,
+                f.sex, f.stage, f.skin, f.skinColour, f.build, f.bodyType, f.head, f.hair, f.hairColour, f.scale
+            }.Select(Quote));
+        }
 
         // ---------------- The contact sheets ----------------
 
@@ -184,7 +213,230 @@ namespace ColonyCouncil
 
         /// <summary>A sheet this census wrote (and only those): removed before a new census writes its own, so none is left over from a longer run.</summary>
         public static bool IsSheetFile(string fileName) =>
-            fileName != null && Regex.IsMatch(fileName, @"^(hair|beard|head|tattoo)-\d{2,3}\.png$", RegexOptions.IgnoreCase);
+            fileName != null && Regex.IsMatch(fileName, @"^(hair|beard|head|tattoo|body|creature)-\d{2,3}\.png$", RegexOptions.IgnoreCase);
+
+        /// <summary>The sheets' ground, a picture's box and the frames round it (red, green and blue from 0 to 255).</summary>
+        public const byte GroundR = 24, GroundG = 26, GroundB = 30, BoxR = 46, BoxG = 49, BoxB = 55, EdgeR = 70, EdgeG = 74, EdgeB = 82;
+
+        /// <summary>The words' inks: a name bright, what is said of it quieter, and the red of a crossed frame where nothing could be drawn.</summary>
+        public const byte InkR = 236, InkG = 232, InkB = 222, QuietR = 160, QuietG = 168, QuietB = 150, CrossR = 150, CrossG = 70, CrossB = 60;
+
+        // ---------------- The whole bodies and the creatures ----------------
+        // The player, 6 December 2026 (docs/HANDOFF.md, "the kinds' whole bodies drawn on sheets"): "Running bodies on
+        // sheets. So yeah, please go ahead and set it up so that I can export any kind of image that you need that would
+        // enhance the image generation process, please."
+
+        /// <summary>The index's <c>what</c> for a person drawn whole and for a creature, and their sheets' names (body-01.png, creature-01.png).</summary>
+        public const string BodyWhat = "body", CreatureWhat = "creature";
+
+        /// <summary>
+        /// How many of each kind and sex are drawn whole, and how many may be made to find them: from <see cref="SpreadRelax"/>
+        /// made one bringing a new skin or build will do, from <see cref="SpreadTries"/> anyone.
+        /// </summary>
+        public const int FiguresPer = 4, SpreadRelax = 6, SpreadTries = 12;
+
+        /// <summary>The most people made for one kind and sex before it is left with those drawn.</summary>
+        public static int MostTries => SpreadTries + FiguresPer;
+
+        /// <summary>
+        /// Whether the person just made is drawn (the census makes them one by one and draws four of each kind and sex,
+        /// spread over their skins and builds): the first always; then one who brings what is still missing, a skin word
+        /// not drawn yet while the census saw more (<paramref name="skins"/>, how many it saw of the kind and sex) and a
+        /// build likewise (<paramref name="builds"/>), in a pairing of skin and build not drawn yet while more are possible;
+        /// where the kind has one skin and one build, anyone. After <see cref="SpreadRelax"/> tries one new skin, build or
+        /// pairing will do; after <see cref="SpreadTries"/>, anyone.
+        /// </summary>
+        public static bool Takes(IList<(string skin, string build)> chosen, string skin, string build, int tries, int skins, int builds)
+        {
+            if (chosen == null || chosen.Count >= FiguresPer) return false;
+            if (chosen.Count == 0) return true;
+            skin = skin ?? "";
+            build = build ?? "";
+            bool newSkin = chosen.All(c => c.skin != skin), newBuild = chosen.All(c => c.build != build);
+            bool newPair = chosen.All(c => c.skin != skin || c.build != build);
+            bool skinsLeft = chosen.Select(c => c.skin).Distinct().Count() < Math.Max(1, skins);
+            bool buildsLeft = chosen.Select(c => c.build).Distinct().Count() < Math.Max(1, builds);
+            bool pairsLeft = chosen.Distinct().Count() < Math.Max(1, skins) * Math.Max(1, builds);
+            if ((newSkin || !skinsLeft) && (newBuild || !buildsLeft) && (newPair || !pairsLeft)) return true;
+            if (tries >= SpreadRelax && (newSkin && skinsLeft || newBuild && buildsLeft || newPair)) return true;
+            return tries >= SpreadTries;
+        }
+
+        /// <summary>
+        /// A kind's body sheet: its sexes one after the other, each four people two to a row, as wide as the other sheets.
+        /// A cell: the face (<see cref="FaceBox"/> square) at the left, then four figures (<see cref="FigW"/> by
+        /// <see cref="FigH"/>), then three lines of words under them.
+        /// </summary>
+        public const int BodyCols = 2, BodyCellW = 640, BodyCellH = 240, FaceBox = 196, FigW = 98, FigH = 196, FigGap = 6, FigLeft = Pad + FaceBox + 10;
+
+        /// <summary>
+        /// The figures' size on the sheets, in pixels a map cell: the game's own textures' (a person's 128-pixel textures on
+        /// the 1.5-cell mesh they are drawn on), so a figure shows what its textures hold, no more and no less.
+        /// </summary>
+        public const float FigPerUnit = 128f / 1.5f;
+
+        /// <summary>The room a figure is first drawn in, in map cells (a tall race or a long tail widens it), and how far up its middle is from the pawn's.</summary>
+        public const float FigViewW = 2.8f, FigViewH = 3.2f, FigCamZ = 0.15f;
+
+        /// <summary>The largest picture the game is asked to draw for one figure, in pixels a side (a giant is drawn with fewer pixels a cell).</summary>
+        public const int MostCanvas = 1600;
+
+        /// <summary>How much larger a figure is drawn than it is shown (shrunk on the processor, each pixel the average of those it covers).</summary>
+        public const int Supersample = 2;
+
+        public static int BodySheetW => BodyCols * BodyCellW;
+
+        public static int BodySheetH(int sexes) => Math.Max(1, sexes) * (FiguresPer / BodyCols) * BodyCellH;
+
+        /// <summary>Where the <paramref name="person"/>-th person of a kind's <paramref name="sex"/>-th sex goes: its cell (from 1, by rows) and the cell's corner.</summary>
+        public static void BodyPlace(int sex, int person, out int cell, out int x, out int yTop)
+        {
+            int at = sex * FiguresPer + person;
+            cell = at + 1;
+            x = at % BodyCols * BodyCellW;
+            yTop = at / BodyCols * BodyCellH;
+        }
+
+        /// <summary>A figure's box from its cell's left, left to right: clothed facing south, clothed facing east, bare facing south, bare facing east.</summary>
+        public static int FigX(int view) => FigLeft + view * (FigW + FigGap);
+
+        /// <summary>The creature sheets: five creatures a row, six rows, each drawn facing south and east side by side, three lines of words under them.</summary>
+        public const int CreatureCols = 5, CreatureRows = 6, CreatureCellW = 256, CreatureCellH = 166, CreatureBox = 118, CreatureGap = 4;
+
+        public static int CreaturesPerSheet => CreatureCols * CreatureRows;
+
+        public static int CreatureSheetW => CreatureCols * CreatureCellW;
+
+        public static int CreatureSheetH => CreatureRows * CreatureCellH;
+
+        /// <summary>Where the <paramref name="i"/>-th creature picture goes: its sheet, its cell (from 1, by rows) and the cell's corner.</summary>
+        public static void CreaturePlace(int i, out int sheet, out int cell, out int x, out int yTop)
+        {
+            sheet = i / CreaturesPerSheet;
+            int at = i % CreaturesPerSheet;
+            cell = at + 1;
+            x = at % CreatureCols * CreatureCellW;
+            yTop = at / CreatureCols * CreatureCellH;
+        }
+
+        /// <summary>A creature's box from its cell's left: facing south, then facing east.</summary>
+        public static int CreatureX(int view) => Pad + view * (CreatureBox + CreatureGap);
+
+        /// <summary>The room a creature is first drawn in: its drawing's size at that age (in map cells) and a margin.</summary>
+        public static float CreatureView(float drawW, float drawH)
+        {
+            float size = Math.Max(drawW, drawH);
+            if (!(size > 0.05f && size < 40f)) size = 1.5f;
+            return size * 1.2f + 0.4f;
+        }
+
+        /// <summary>One picture of a creature: the life stages it stands for (indices into the race's), and its sex (any where the sexes look alike).</summary>
+        public sealed class CreatureLook
+        {
+            public readonly List<int> stages = new List<int>();
+            public string sex = "any";
+        }
+
+        /// <summary>
+        /// A creature's pictures from what the game draws at each life stage (<paramref name="maleKeys"/> and
+        /// <paramref name="femaleKeys"/>: the texture and colours of its male and female drawing at that stage, empty where
+        /// the game gives none): stages drawn alike are one picture (a baby drawn as a smaller adult shows nothing new), a
+        /// stage without a drawing of its own is its own picture, and male and female are drawn apart where the game draws
+        /// them differently (a stag's antlers). In the order of the stages, male before female.
+        /// </summary>
+        public static List<CreatureLook> CreatureLooks(IList<string> maleKeys, IList<string> femaleKeys, bool hasGenders)
+        {
+            var looks = new List<CreatureLook>();
+            int n = maleKeys?.Count ?? 0;
+            var groups = new List<(string m, string f, List<int> stages)>();
+            for (int i = 0; i < n; i++)
+            {
+                string m = maleKeys[i] ?? "";
+                string f = hasGenders && femaleKeys != null && i < femaleKeys.Count && !string.IsNullOrEmpty(femaleKeys[i]) ? femaleKeys[i] : m;
+                int at = m.Length == 0 ? -1 : groups.FindIndex(g => g.m == m && g.f == f);
+                if (at < 0) groups.Add((m, f, new List<int> { i }));
+                else groups[at].stages.Add(i);
+            }
+            foreach (var g in groups)
+            {
+                if (hasGenders && g.m != g.f)
+                    foreach (var sex in new[] { "male", "female" })
+                    {
+                        var l = new CreatureLook { sex = sex };
+                        l.stages.AddRange(g.stages);
+                        looks.Add(l);
+                    }
+                else
+                {
+                    var l = new CreatureLook();
+                    l.stages.AddRange(g.stages);
+                    looks.Add(l);
+                }
+            }
+            if (looks.Count == 0) looks.Add(new CreatureLook { stages = { 0 } });
+            return looks;
+        }
+
+        /// <summary>
+        /// The age a creature is made at to be in a life stage (the race's stages' first ages, in years, youngest first): the
+        /// middle of the stage, or a little past the start of the last.
+        /// </summary>
+        public static float StageAge(IList<float> minAges, int stage)
+        {
+            if (minAges == null || minAges.Count == 0) return 1f;
+            stage = Math.Max(0, Math.Min(minAges.Count - 1, stage));
+            float from = Math.Max(0f, minAges[stage]);
+            if (stage + 1 < minAges.Count && minAges[stage + 1] > from) return (from + minAges[stage + 1]) / 2f;
+            return from + Math.Max(0.25f, from * 0.25f);
+        }
+
+        /// <summary>A share of a picture's size that fits it in a box (<paramref name="most"/> at the most).</summary>
+        public static float Fit(float w, float h, float boxW, float boxH, float most) =>
+            Math.Min(most, Math.Min(boxW / Math.Max(1f, w), boxH / Math.Max(1f, h)));
+
+        /// <summary>The scale column: a figure's pixels a map cell on the sheet, whole.</summary>
+        public static string Scale(float perCell) => Math.Max(0, (int)Math.Round(perCell)).ToString(CultureInfo.InvariantCulture);
+
+        /// <summary>
+        /// A person's three lines under their figures: the kind's name and its label; their sex, skin and build; their head
+        /// and hair. Each cut to <paramref name="perLine"/> characters.
+        /// </summary>
+        public static List<string> PersonLines(string kind, string label, Figure f, int perLine)
+        {
+            f = f ?? NoFigure;
+            string Join(params string[] parts) => string.Join(", ", parts.Where(s => !string.IsNullOrEmpty(s)));
+            string first = string.IsNullOrEmpty(label) || string.Equals(label, kind, StringComparison.OrdinalIgnoreCase) ? kind ?? "" : (kind ?? "") + " - " + label;
+            string skin = string.IsNullOrEmpty(f.skin) ? "" : f.skin + " skin" + (string.IsNullOrEmpty(f.skinColour) ? "" : " " + f.skinColour);
+            string build = string.IsNullOrEmpty(f.build) ? "" : f.build + " build" + (string.IsNullOrEmpty(f.bodyType) ? "" : " (" + f.bodyType + ")");
+            string head = string.IsNullOrEmpty(f.head) ? "" : "head " + f.head;
+            string hair = string.IsNullOrEmpty(f.hair) ? "" : "hair " + f.hair + (string.IsNullOrEmpty(f.hairColour) ? "" : " (" + f.hairColour + ")");
+            return new List<string> { Clip(first, perLine), Clip(Join(f.sex, skin, build), perLine), Clip(Join(head, hair), perLine) };
+        }
+
+        /// <summary>
+        /// A creature's three lines under its pictures: its def name (on two lines where it is long), its label, and its
+        /// stages and sex (the label and the stages on one line where the name took two).
+        /// </summary>
+        public static List<string> CreatureLines(string defName, string label, IList<string> stages, string sex, int perLine)
+        {
+            var lines = LabelLines(defName ?? "", perLine);
+            string when = string.Join("/", stages ?? new string[0]);
+            string age = sex == "male" || sex == "female" ? (when.Length > 0 ? when + ", " + sex : sex) : when;
+            if (lines.Count < 2)
+            {
+                lines.Add(Clip(label ?? "", perLine));
+                lines.Add(Clip(age, perLine));
+            }
+            else lines.Add(Clip(string.IsNullOrEmpty(label) ? age : label + " - " + age, perLine));
+            return lines;
+        }
+
+        private static string Clip(string s, int perLine)
+        {
+            s = s ?? "";
+            if (perLine <= 1 || s.Length <= perLine) return s;
+            return s.Substring(0, perLine - 1) + "~";
+        }
 
         // ---------------- The pixel font ----------------
 
@@ -347,6 +599,108 @@ namespace ColonyCouncil
                 rows[h - 1 - y] = sum;
             }
             return rows;
+        }
+
+        // ---------------- The game's drawing of a whole figure, read back ----------------
+
+        /// <summary>
+        /// Whether a pixel of a picture the game drew (at <paramref name="i"/>) is part of the drawing: seen (its alpha) or
+        /// unlike the ground it was drawn on (<paramref name="gr"/>, <paramref name="gg"/>, <paramref name="gb"/>).
+        /// </summary>
+        public static bool Drawn(byte[] px, int i, byte gr, byte gg, byte gb) =>
+            px[i + 3] > 10 || Math.Abs(px[i] - gr) + Math.Abs(px[i + 1] - gg) + Math.Abs(px[i + 2] - gb) > 30;
+
+        /// <summary>
+        /// The drawn part of a picture the game drew (rows from the foot): its first and last column and its top and foot row
+        /// from the picture's top, inclusive. The ground is the picture's top left pixel (a drawing that reaches it touches the
+        /// edge and is drawn again in more room). False where nothing is drawn.
+        /// </summary>
+        public static bool Bounds(byte[] px, int w, int h, out int x0, out int yTop0, out int x1, out int yTop1)
+        {
+            x0 = yTop0 = x1 = yTop1 = 0;
+            if (px == null || w <= 0 || h <= 0 || px.Length < w * h * 4) return false;
+            int g = At(w, h, 0, 0);
+            byte gr = px[g], gg = px[g + 1], gb = px[g + 2];
+            int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
+            for (int yy = 0; yy < h; yy++)
+            for (int xx = 0; xx < w; xx++)
+            {
+                if (!Drawn(px, At(w, h, xx, yy), gr, gg, gb)) continue;
+                if (xx < minX) minX = xx;
+                if (xx > maxX) maxX = xx;
+                if (yy < minY) minY = yy;
+                if (yy > maxY) maxY = yy;
+            }
+            if (maxX < 0) return false;
+            x0 = minX;
+            yTop0 = minY;
+            x1 = maxX;
+            yTop1 = maxY;
+            return true;
+        }
+
+        /// <summary>Whether the drawn part reaches the picture's edge (more of it may lie outside).</summary>
+        public static bool TouchesEdge(int x0, int yTop0, int x1, int yTop1, int w, int h) => x0 <= 0 || yTop0 <= 0 || x1 >= w - 1 || yTop1 >= h - 1;
+
+        /// <summary>
+        /// A picture the game drew made whole on the sheets' box: its ground (as <see cref="Bounds"/> reads it) in the box's
+        /// colour, every pixel opaque (the drawing's edges were blended over the ground the camera cleared to).
+        /// </summary>
+        public static void Flatten(byte[] px, int w, int h, byte r, byte g, byte b)
+        {
+            if (px == null || w <= 0 || h <= 0 || px.Length < w * h * 4) return;
+            int c = At(w, h, 0, 0);
+            byte gr = px[c], gg = px[c + 1], gb = px[c + 2];
+            for (int i = 0; i + 3 < w * h * 4; i += 4)
+            {
+                if (!Drawn(px, i, gr, gg, gb))
+                {
+                    px[i] = r;
+                    px[i + 1] = g;
+                    px[i + 2] = b;
+                }
+                px[i + 3] = 255;
+            }
+        }
+
+        /// <summary>A part of a picture (rows from the foot), <paramref name="cw"/> by <paramref name="ch"/> from (x, yTop) counted from its top left; outside it clear.</summary>
+        public static byte[] Cut(byte[] px, int w, int h, int x, int yTop, int cw, int ch)
+        {
+            var dst = new byte[Math.Max(0, cw) * Math.Max(0, ch) * 4];
+            if (px == null || cw <= 0 || ch <= 0) return dst;
+            for (int yy = 0; yy < ch; yy++)
+            {
+                int sy = yTop + yy;
+                if (sy < 0 || sy >= h) continue;
+                for (int xx = 0; xx < cw; xx++)
+                {
+                    int sx = x + xx;
+                    if (sx < 0 || sx >= w) continue;
+                    Array.Copy(px, At(w, h, sx, sy), dst, At(cw, ch, xx, yy), 4);
+                }
+            }
+            return dst;
+        }
+
+        /// <summary>A picture (rows from the foot) copied onto the sheet at (x, yTop) as it is, opaque; what falls outside the sheet left out.</summary>
+        public static void Paste(byte[] dst, int dw, int dh, int x, int yTop, byte[] src, int sw, int sh)
+        {
+            if (dst == null || src == null || src.Length < sw * sh * 4) return;
+            for (int yy = 0; yy < sh; yy++)
+            {
+                int dy = yTop + yy;
+                if (dy < 0 || dy >= dh) continue;
+                for (int xx = 0; xx < sw; xx++)
+                {
+                    int dx = x + xx;
+                    if (dx < 0 || dx >= dw) continue;
+                    int si = At(sw, sh, xx, yy), di = At(dw, dh, dx, dy);
+                    dst[di] = src[si];
+                    dst[di + 1] = src[si + 1];
+                    dst[di + 2] = src[si + 2];
+                    dst[di + 3] = 255;
+                }
+            }
         }
     }
 }
