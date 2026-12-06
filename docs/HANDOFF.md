@@ -2796,6 +2796,71 @@ most sense." So, in this order, three builds at a time:
   has the research for them; is the doctor's fee right per tend, or better once a stay; should a camp with no bed (furs
   on the ground) also ask for the doctor; should Hospitality's guests also buy a meal or a drink by these rules; is a
   tent right only for a caravan with pack beasts or a titled one.
+  **Built (6 December 2026, NPC mind 6, the player's go): point 19's rest (a hunt together, a fair day, the evening as
+  a feast) and point 3's rest (walks a small part of the day).**
+  All of it on NPC mind 5's hourly pass (`NpcMeet.Hour`; no new `Sched` slot), with the rules in
+  `Camps/NpcTogetherMath.cs`. A hunt together (`Camps/NpcMeetHunt.cs`, a new kind `MeetKind.Hunt` among the good ones,
+  weighed by the "good events" slider like the others): between 7 and 15 o'clock, a camp and another group on the land
+  (a camp, a visit or a caravan), once a stay, one hunt a map at a time, each with up to two hunters free (grown, armed
+  for hunting by `GamePrey.CanHunt`, never their trader or a camp's sick; the best shots first), go after bigger game
+  than one hunter takes alone: a wild beast of the land, 0.6 to 3.2 in body size, no predator, none the colony marked,
+  never tame once, and only one whose chance of turning on its hunters by the game's own rule is 0.35 at most; within 70
+  cells of their middle, off the colony's home area, bigger and nearer first. The hunters walk to a meeting place
+  between their fires and the beast (`Rimfolk_NpcHuntGather`, a line now and then), and the colony, when it can be
+  asked, gets a letter (`ChoiceLetter_NpcMeet`, answers recorded as "npcMeet"; the card shows the beast and the colony's
+  likely share of meat as a pill with the meat's own icon): send its two best free hunters, or not this time; else a
+  message. After an hour they set out with the game's own shooting (`JobDriver_NpcHunt`: `Toils_Combat`, never firing
+  with others in the line, the colony's hunters on a forced job); a hurt beast turns on them at the game's own chance,
+  and that is the hunt's only harm. The beast down, the best cook among the hunting groups dresses it where it fell
+  (`Rimfolk_NpcHuntDress`, the game's butchering effect and bar, the others standing by, `Rimfolk_NpcHuntWait`); the
+  meat (the game's `ButcherProducts` at 85%) is shared by how many hunters each side sent, the colony counted as a side
+  (`Shares`), the hides and the odd pieces to the group whose shot brought it down: a camp's share carried to its stash
+  (`CampWork.HaulToStash`), a visiting group's into their packs, the colony's left at the kill, unforbidden. The two
+  peoples +3 to each other; the colony +2 goodwill with each when it sent hunters ("work done together"), and the camp
+  warmer by 2 to each colonist who came; the colony's book keeps it. It ends without a kill (+1 to each other) when the
+  beast gets away, walks into the colony's home area, or four hours pass, or at a danger on the map that isn't the
+  beast itself; each told. A fair day (`Camps/NpcMeetFair.cs`, `MeetKind.Fair`): of a morning (8 to 11), with three
+  groups or more at their stay, at peace with each other, and a trader among them, or two that both have one; a week
+  apart at least, at 0.12 each morning hour for three groups (a quarter more for each group beyond, half at most) times
+  "good events", about a third of such mornings. Open ground between their fires, off the colony's, is chosen; each
+  trader walks to a stall in a ring there (`Rimfolk_NpcFairStall`) and sets out up to four of their wares beside it (a
+  third of each stack, 20 at most; forbidden to the colony; Quiet Wonders' dust as each is set down, else the game's),
+  packed again at the close. Each hour up to two of each group come over: three in ten play a game with someone of
+  another group (`Rimfolk_NpcFairGame`, the game's poker effect, a winner by their Intellectual, told), the rest look
+  round a stall of another group and may buy from it (NpcMeet's own bargain, `Rimfolk_NpcBuy`). The colony is asked
+  whether its people may go in their free time (go, or keep to the colony's own day; the card shows the groups and
+  stalls by the silver icon), and they may go when it can't be asked just then: up to two an hour of those in their
+  recreation hours and not busy (`NpcTogether.ColonistFree`) look round the stalls, counted as their recreation
+  (`joyKind` Social). At five the wares go back into the packs, the peoples +2 to each other, the colony +1 with each
+  when its people went, the book keeps it, and the guests go over to the largest camp's fire for the evening (NpcMeet's
+  `Evening`). A danger ends it at once, without the evening. The feast is NpcMeet's evening deepened, not a kind of its
+  own: at a camp's fire, between peoples at 25 goodwill or more (or two groups of one people), once a stay for the two,
+  at 0.3 to 0.75 by their goodwill times "good events": the camp's best free cook sets a meal going (the camp's own
+  `CookJob`, when its pot wants one), up to three guests bring food from their packs or a meal from their own camp and
+  lay it by the fire (the hosts' now), the first to arrive is met by the hosts' words by their ways (a song for a tribal
+  people, with the game's music notes; a toast for a medieval one and a speech for later ages, with Quiet Wonders'
+  glint, else the game's glow), and up to two colonists at their leisure within 60 cells go over and join in (`Rimfolk_NpcJoinIn`,
+  recreation), when the hosts are on good terms with the colony. The two peoples +5 to each other instead of +3, and the
+  book keeps it. Point 3: NPC mind 2 had already made most of a visitor's idle day; what was left of the wandering was a
+  walk taken again and again. A walk now weighs a third as much for four hours after the last
+  (`IdleHoursMath.WalkLatelyHours`, `WalkLatelyFactor`; `IdleHours.walkedAt`, in memory only), and a test measures the
+  share of the waking day spent walking about from the weights, the stints and the looks that find nothing
+  (`NpcTogetherMath.WalkShare`, `PerLook`): a guest in a colony with things to do about 7.5% (8.9% before), in a bare
+  colony 18.6% (27.4% before), a party waiting at the gate 8.8%, a camp's people 2.9%; held to 15% and 30% at most. New:
+  `Camps/NpcTogetherMath.cs`, `NpcMeetHunt.cs`, `NpcMeetFair.cs` (a dev action "Groups meeting: a fair day now"),
+  `NpcTogetherJobs.cs` (`NpcTogetherDefOf`, eight JobDefs; `JobDriver_NpcTogether`, `JobDriver_NpcHunt`); the letter's
+  two questions in `NpcMeetJobs.cs`; defs in `Rimfolk_NpcMeet.xml`, words in its Keyed file, 13 new moments in
+  `Rimfolk_Pool_NpcMeet.xml`. Saved: `NpcMeetPair.hunted`, `feasted`, `toasted`, `feast`; `NpcMeeting.colony`, `keys`,
+  `wares`, `wareOwners`, `colonyGoes`; `NpcMeetBook.lastFair`; the hunt job's start; modelled in
+  `Tools/save_estimate.py`. No new setting. Left out: a hunt with no camp in it (the camp's people know the land; two
+  visiting groups don't hunt together); the colony's hunters are never sent without the letter; the guests' own camps
+  don't cook for a feast (they bring what they have), and the hosts cook only when their pot wants a meal; the colony's
+  people don't buy at the fair's stalls (the game's own trade with a caravan, RimMarket and the camps' trade cover it);
+  who is bringing food to a feast is kept in memory only (lost on a load, the food then stays in their pack). Not seen
+  in the game. Tests: NpcTogetherTests (65: the hunt's game, weights and shares, the feast's chance and ways, the fair's
+  rules, the day's walking share, the seams, the defs, the words and the lines). Questions for the player: may the
+  colony's people buy at the fair's stalls; is a letter right for a hunt, or a message enough; should the colony be
+  asked before its people join a feast; is a fair about once in a few weeks with three groups on the land about right.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

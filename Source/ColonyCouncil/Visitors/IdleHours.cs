@@ -98,6 +98,8 @@ namespace ColonyCouncil
         /// <summary>Visitors at a stint now: so two of them don't go for one place.</summary>
         private static readonly List<Pawn> busy = new List<Pawn>();
         private static readonly Dictionary<int, Places> places = new Dictionary<int, Places>();
+        /// <summary>When each visitor's last walk ended (a walk now and then: IdleFacts.walkedLately).</summary>
+        private static readonly Dictionary<int, int> walkedAt = new Dictionary<int, int>();
 
         /// <summary>For the log: each visitor's ticks at stints and left standing about this session, the stint they are at since when, and since when they stand about.</summary>
         private sealed class Tally
@@ -118,6 +120,7 @@ namespace ColonyCouncil
             busy.Clear();
             places.Clear();
             tallies.Clear();
+            walkedAt.Clear();
         }
 
         private static Tally TallyOf(Pawn p)
@@ -719,6 +722,7 @@ namespace ColonyCouncil
             f.openGround = !rain && !IdleHoursMath.Cold(f.temperature);
             f.archeryTarget = l.archeryTargets.Count > 0;
             f.walk = l.walkEnds.Count > 0 || l.places.paths.Any(c => Near(l, c));
+            f.walkedLately = walkedAt.TryGetValue(l.p.thingIDNumber, out int walked) && Now - walked < IdleHoursMath.WalkLatelyHours * GenDate.TicksPerHour;
             f.pet = l.pets.Count > 0;
             f.water = l.fishSpots.Count > 0;
             f.worn = l.worn != null;
@@ -2021,6 +2025,11 @@ namespace ColonyCouncil
             if (nextLook.Count > 400) nextLook.Clear();
             nextLook[p.thingIDNumber] = now + Rand.RangeInclusive(lo, hi);
             if (d != IdleDoing.None && job != null) NpcMind.StintDone(p, d, job, ran);
+            if (d == IdleDoing.Walk)
+            {
+                if (walkedAt.Count > 400) walkedAt.Clear();
+                walkedAt[p.thingIDNumber] = now;
+            }
         }
 
         /// <summary>

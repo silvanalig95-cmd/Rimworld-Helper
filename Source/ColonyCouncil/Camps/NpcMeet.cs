@@ -20,6 +20,12 @@ namespace ColonyCouncil
         public bool stood, truce, theft;
         /// <summary>An evening at one's fire, its goodwill not yet counted (the tick it began; -1 none).</summary>
         public int evening = -1;
+        /// <summary>
+        /// NPC mind 6: they hunted together this stay; the evening under way is a feast (the tick it began; -1 none), they
+        /// feasted this stay, and the feast's words were said at the fire.
+        /// </summary>
+        public bool hunted, feasted, toasted;
+        public int feast = -1;
 
         public bool Is(int x, int y) => a == Math.Min(x, y) && b == Math.Max(x, y);
 
@@ -33,6 +39,10 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref truce, "truce");
             Scribe_Values.Look(ref theft, "theft");
             Scribe_Values.Look(ref evening, "evening", -1);
+            Scribe_Values.Look(ref hunted, "hunted");
+            Scribe_Values.Look(ref feasted, "feasted");
+            Scribe_Values.Look(ref toasted, "toasted");
+            Scribe_Values.Look(ref feast, "feast", -1);
         }
     }
 
@@ -84,6 +94,14 @@ namespace ColonyCouncil
         public List<Pawn> sideA = new List<Pawn>(), sideB = new List<Pawn>();
         public IntVec3 spot = IntVec3.Invalid, placeA = IntVec3.Invalid, placeB = IntVec3.Invalid;
         public int clashAt = -1;
+        /// <summary>NPC mind 6: a hunt's colonists sent along; or a fair's colonists who went.</summary>
+        public List<Pawn> colony = new List<Pawn>();
+        /// <summary>A fair's groups (NpcMind.GroupKey), and the wares its stalls set out with whose they are, side by side.</summary>
+        public List<int> keys = new List<int>();
+        public List<Thing> wares = new List<Thing>();
+        public List<Pawn> wareOwners = new List<Pawn>();
+        /// <summary>A fair: the colony's people may go in their free time.</summary>
+        public bool colonyGoes;
 
         public void ExposeData()
         {
@@ -114,12 +132,28 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref placeA, "placeA", IntVec3.Invalid);
             Scribe_Values.Look(ref placeB, "placeB", IntVec3.Invalid);
             Scribe_Values.Look(ref clashAt, "clashAt", -1);
+            Scribe_Collections.Look(ref colony, "colony", LookMode.Reference);
+            Scribe_Collections.Look(ref keys, "keys", LookMode.Value);
+            Scribe_Collections.Look(ref wares, "wares", LookMode.Reference);
+            Scribe_Collections.Look(ref wareOwners, "wareOwners", LookMode.Reference);
+            Scribe_Values.Look(ref colonyGoes, "colonyGoes");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 sideA ??= new List<Pawn>();
                 sideB ??= new List<Pawn>();
                 sideA.RemoveAll(p => p == null);
                 sideB.RemoveAll(p => p == null);
+                colony ??= new List<Pawn>();
+                colony.RemoveAll(p => p == null);
+                keys ??= new List<int>();
+                wares ??= new List<Thing>();
+                wareOwners ??= new List<Pawn>();
+                // The wares and their owners are kept side by side: a pair with either lost is let go together.
+                if (wares.Count != wareOwners.Count)
+                {
+                    wares.Clear();
+                    wareOwners.Clear();
+                }
             }
         }
     }
@@ -131,6 +165,8 @@ namespace ColonyCouncil
         public List<NpcMeetNews> news = new List<NpcMeetNews>();
         public List<NpcMeeting> meetings = new List<NpcMeeting>();
         public int nextId = 1;
+        /// <summary>When the last fair was held on the colony's land (NpcMeetFair).</summary>
+        public int lastFair = -999999;
 
         private static Game cachedGame;
         private static NpcMeetBook cached;
@@ -188,6 +224,7 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref news, "news", LookMode.Deep);
             Scribe_Collections.Look(ref meetings, "meetings", LookMode.Deep);
             Scribe_Values.Look(ref nextId, "nextId", 1);
+            Scribe_Values.Look(ref lastFair, "lastFair", -999999);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 pairs ??= new List<NpcMeetPair>();
@@ -333,7 +370,7 @@ namespace ColonyCouncil
         {
             var d = p?.CurJobDef;
             if (d == null) return false;
-            return d.driverClass == typeof(JobDriver_NpcMeet) || d == JobDefOf.Hunt || d == JobDefOf.TakeInventory || d == JobDefOf.Ingest || d == JobDefOf.TendPatient
+            return d.driverClass == typeof(JobDriver_NpcMeet) || d.driverClass == typeof(JobDriver_NpcTogether) || d.driverClass == typeof(JobDriver_NpcHunt) || d == JobDefOf.Hunt || d == JobDefOf.TakeInventory || d == JobDefOf.Ingest || d == JobDefOf.TendPatient
                    || d == JobDefOf.HaulToCell || d == JobDefOf.AttackMelee || d == JobDefOf.AttackStatic || d == JobDefOf.SocialFight;
         }
 
@@ -368,6 +405,8 @@ namespace ColonyCouncil
                     {
                         if (m.kind == MeetKind.Standoff) NpcMeetWar.Watch(book, m, sides, now);
                         else if (m.kind == MeetKind.Theft) NpcMeetTheft.Watch(book, m, sides, now);
+                        else if (m.kind == MeetKind.Hunt) NpcMeetHunt.Watch(book, m, now);
+                        else if (m.kind == MeetKind.Fair) NpcMeetFair.Watch(book, m, sides, now);
                     }
                     catch (Exception e)
                     {
@@ -385,7 +424,9 @@ namespace ColonyCouncil
                 if (sides.Count < 2) continue;
                 if (mapNext.TryGetValue(map.uniqueID, out int next) && now < next) continue;
                 if (NpcMeetMath.Night(GenLocalDate.HourOfDay(map)) || MapFacts.DangerOf(map) != StoryDanger.None || MapFacts.ThreatOn(map)) continue;
-                if (Begin(book, map, sides, now)) mapNext[map.uniqueID] = now + NpcMeetMath.MapGapHours * GenDate.TicksPerHour;
+                // A fair day among several groups (NPC mind 6), now and then of a morning; while one is on, it is the day's doing.
+                if (book.meetings.Any(m => m != null && m.map == map && m.kind == MeetKind.Fair)) continue;
+                if (NpcMeetFair.Consider(book, map, sides, now) || Begin(book, map, sides, now)) mapNext[map.uniqueID] = now + NpcMeetMath.MapGapHours * GenDate.TicksPerHour;
             }
             // Pairs and news of groups gone are let go a day after they were last seen together.
             book.pairs.RemoveAll(p => p == null || (!live.Contains(p.a) || !live.Contains(p.b)) && now - Math.Max(p.seen, p.last) > GenDate.TicksPerDay);
@@ -457,6 +498,8 @@ namespace ColonyCouncil
                 theftDone = book.Pair(guest.key, host.key, false)?.theft ?? false,
                 mood = -1f
             };
+            // A hunt together: looked into only when the two peoples are not at odds (it's the costliest fact to find).
+            f.hunt = (f.samePeople || f.goodwill >= 0) && NpcMeetHunt.Could(book, guest, host, hour);
             var moods = guest.people.Select(p => NpcMind.StayOf(p)?.mood ?? -1f).Where(m => m >= 0f).ToList();
             if (moods.Count > 0) f.mood = moods.Average();
             int n = guest.people.Count;
@@ -478,6 +521,7 @@ namespace ColonyCouncil
                 case MeetKind.Evening: return Evening(book, guest, host, now);
                 case MeetKind.Quarrel: return Quarrel(guest, host);
                 case MeetKind.Grazing: return Grazing(guest, host);
+                case MeetKind.Hunt: return NpcMeetHunt.Begin(book, guest, host, now);
                 default: return false;
             }
         }
@@ -778,8 +822,12 @@ namespace ColonyCouncil
         /// <summary>
         /// Most of one group go over to spend the evening at another's fire: those of the hosts about stand with them, and a
         /// camp with cooked meals among its goods shares one with each guest it can (the guest takes it there and eats).
+        /// Between warm peoples at a camp's fire it may be a feast, once a stay (NPC mind 6, deepening the evening rather
+        /// than a kind of its own): the camp's cook sets a meal going, the guests bring food of their own to lay by the fire,
+        /// the hosts say a few words by their ways once the guests are there (a song, a toast, a speech), and the colony's
+        /// people at their leisure may come over and join in.
         /// </summary>
-        private static bool Evening(NpcMeetBook book, Side guest, Side host, int now)
+        internal static bool Evening(NpcMeetBook book, Side guest, Side host, int now)
         {
             if (!host.HasFire || !host.place.IsValid) return false;
             var trader = guest.Trader;
@@ -787,8 +835,12 @@ namespace ColonyCouncil
             if (guests.Count == 0) return false;
             var hosts = host.people.Where(p => Free(p) && p.Position.InHorDistOf(host.place, 20f)).Take(3).ToList();
             if (hosts.Count == 0) return false;
+            var pair = book.Pair(guest.key, host.key, true);
+            bool same = guest.faction == host.faction;
+            bool feast = !pair.feasted && Rand.Chance(NpcTogetherMath.FeastChance(same ? 100 : guest.faction.GoodwillWith(host.faction), same, host.camp != null, EventSigns.Good));
             var meals = host.camp != null ? host.camp.Goods().Where(Meal).ToList() : new List<Thing>();
-            int shared = 0, sent = 0;
+            var guestMeals = feast && guest.camp != null ? guest.camp.Goods().Where(Meal).ToList() : new List<Thing>();
+            int shared = 0, sent = 0, brought = 0;
             foreach (var g in guests)
             {
                 var cell = CellNear(host.map, host.place, 2, 5, g);
@@ -796,6 +848,24 @@ namespace ColonyCouncil
                 var job = JobMaker.MakeJob(NpcMeetDefOf.Rimfolk_NpcEvening, hosts[sent % hosts.Count], cell);
                 job.count = NpcMeetMath.EveningTicks;
                 var meal = meals.FirstOrDefault(m => m.stackCount > 0 && g.CanReserveAndReach(m, PathEndMode.ClosestTouch, Danger.Some, 1, 1));
+                // A feast's guest brings food: from their pack, else one of their camp's meals taken up on the way.
+                Job take = null;
+                if (feast && brought < 3)
+                {
+                    if (g.inventory?.innerContainer.Any(FeastFood) ?? false) bringing.Add(g.thingIDNumber);
+                    else
+                    {
+                        var own = guestMeals.FirstOrDefault(m => m.stackCount > 0 && g.CanReserveAndReach(m, PathEndMode.ClosestTouch, Danger.Some, 1, 1));
+                        if (own != null)
+                        {
+                            take = JobMaker.MakeJob(JobDefOf.TakeInventory, own);
+                            take.count = 1;
+                            if (own.stackCount <= 1) guestMeals.Remove(own);
+                            bringing.Add(g.thingIDNumber);
+                        }
+                    }
+                    if (bringing.Contains(g.thingIDNumber)) brought++;
+                }
                 // together: the guests walk over to the hosts' fire and stand with them there (JobDriver_NpcMeet).
                 if (meal != null)
                 {
@@ -803,8 +873,14 @@ namespace ColonyCouncil
                     eat.count = 1;
                     g.jobs.StartJob(eat, JobCondition.InterruptForced, null, false, true);
                     g.jobs.jobQueue.EnqueueFirst(job);
+                    if (take != null) g.jobs.jobQueue.EnqueueFirst(take);
                     if (meal.stackCount <= 1) meals.Remove(meal);
                     shared++;
+                }
+                else if (take != null)
+                {
+                    g.jobs.StartJob(take, JobCondition.InterruptForced, null, false, true);
+                    g.jobs.jobQueue.EnqueueFirst(job);
                 }
                 else g.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
                 sent++;
@@ -820,13 +896,143 @@ namespace ColonyCouncil
                 // together: the hosts wait at their own fire for the guests walking over (JobDriver_NpcMeet).
                 h.jobs.StartJob(hj, JobCondition.InterruptForced, null, false, true);
             }
-            book.Pair(guest.key, host.key, true).evening = now;
+            pair.evening = now;
             Embers(host.map, host.place);
+            if (feast)
+            {
+                pair.feast = now;
+                pair.feasted = true;
+                pair.toasted = false;
+                var cook = Cook(host, hosts);
+                var joined = JoinIn(host);
+                // together: the guests are on their way to the hosts' fire with food of their own, where both eat together.
+                string text = W(brought > 0 ? "CC_NpcMeet_Feast" : "CC_NpcMeet_FeastNoFood", Words(guest).Named("GUEST"), Words(host).Named("HOST")).CapitalizeFirst();
+                if (cook != null) text += " " + W("CC_NpcMeet_FeastCook", cook.Named("PAWN"));
+                if (joined.Count > 0) text += " " + W("CC_NpcMeet_FeastJoin", joined.Select(c => c.LabelShort).ToCommaList(true).Named("PAWNS"));
+                var look = guests.Concat(hosts).Concat(joined).ToList();
+                if (cook != null) look.Add(cook);
+                Tell.Message(NewsKind.World, Importance.Notable, host.map, text, new LookTargets(look), MessageTypeDefOf.PositiveEvent);
+                return true;
+            }
             string key = shared > 0 ? "CC_NpcMeet_EveningMeal" : "CC_NpcMeet_Evening";
             // together: the guests are on their way to the hosts' fire, where they spend the evening together.
             Tell.Message(NewsKind.World, Importance.Notable, host.map, W(key, Words(guest).Named("GUEST"), Words(host).Named("HOST")).CapitalizeFirst(),
                 new LookTargets(guests.Concat(hosts)), MessageTypeDefOf.PositiveEvent);
             return true;
+        }
+
+        // ---------------- A feast (NPC mind 6) ----------------
+
+        /// <summary>A feast's guests bringing food, by their thing id (who lays it by the fire on arriving).</summary>
+        private static readonly HashSet<int> bringing = new HashSet<int>();
+
+        /// <summary>Food fit to bring to a feast: a meal, or food good to eat raw (berries, fruit), never a drug or a body.</summary>
+        private static bool FeastFood(Thing t) =>
+            t?.def?.ingestible != null && !(t is Corpse) && t.def.ingestible.HumanEdible && !t.def.IsDrug && t.def.ingestible.preferability >= FoodPreferability.RawTasty;
+
+        /// <summary>The host camp's best cook, free and not among those greeting the guests, sets a meal going at the fire (the camp's own cooking, when its pot wants it).</summary>
+        private static Pawn Cook(Side host, List<Pawn> hosts)
+        {
+            if (host.camp == null) return null;
+            var cook = host.people.Where(p => Free(p) && Grown(p) && !hosts.Contains(p) && !p.WorkTagIsDisabled(WorkTags.Cooking))
+                .OrderByDescending(p => p.skills?.GetSkill(SkillDefOf.Cooking)?.Level ?? 0).FirstOrDefault();
+            if (cook == null) return null;
+            Job job;
+            try
+            {
+                job = host.camp.CookJob(cook);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("groups meeting: a feast's cooking", e);
+                return null;
+            }
+            if (job == null) return null;
+            cook.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
+            return cook;
+        }
+
+        /// <summary>The colony's people at their leisure close by go over to join the feast, when the hosts' people are on good terms with the colony.</summary>
+        private static List<Pawn> JoinIn(Side host)
+        {
+            var joined = new List<Pawn>();
+            if (host.faction == null || host.faction.HostileTo(Faction.OfPlayer) || host.faction.HasGoodwill && host.faction.PlayerGoodwill < 0) return joined;
+            foreach (var c in host.map.mapPawns.FreeColonistsSpawned.Where(NpcTogether.ColonistFree).Where(c => c.Position.InHorDistOf(host.place, 60f)).InRandomOrder())
+            {
+                if (joined.Count >= NpcTogetherMath.ColonistsJoin) break;
+                var cell = CellNear(host.map, host.place, 2, 5, c);
+                if (!cell.IsValid) continue;
+                var job = JobMaker.MakeJob(NpcTogetherDefOf.Rimfolk_NpcJoinIn, host.place, cell);
+                job.count = NpcMeetMath.EveningTicks / 2;
+                job.playerForced = true;
+                c.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
+                joined.Add(c);
+            }
+            return joined;
+        }
+
+        /// <summary>
+        /// A guest arrives at a feast: the food they brought laid by the fire (the host camp's now, to cook or eat), and the
+        /// first time, the hosts' words by their ways (a song with the game's notes, else cups raised with Quiet Wonders'
+        /// glint, the game's own glow without it). False when it isn't a feast.
+        /// </summary>
+        private static bool FeastArrived(Pawn p, Pawn o)
+        {
+            var book = NpcMeetBook.Instance;
+            if (book == null || p?.Map == null || o == null) return false;
+            var sides = Gather(p.Map, Now);
+            var gs = sides.FirstOrDefault(s => s.people.Contains(p));
+            var hs = sides.FirstOrDefault(s => s.people.Contains(o));
+            if (gs == null || hs == null || gs == hs) return false;
+            var pair = book.Pair(gs.key, hs.key, false);
+            if (pair == null || pair.feast < 0) return false;
+            if (bringing.Remove(p.thingIDNumber))
+            {
+                var food = p.inventory?.innerContainer.FirstOrDefault(FeastFood);
+                if (food != null)
+                {
+                    int n = food.def.ingestible.preferability >= FoodPreferability.MealSimple ? 1 : Math.Min(food.stackCount, 10);
+                    if (p.inventory.innerContainer.TryDrop(food, p.Position, p.Map, ThingPlaceMode.Near, n, out var put) && put != null)
+                    {
+                        if (hs.camp != null) hs.camp.Own(put);
+                        else put.SetForbidden(true, false);
+                        SayTo(p, o, "feastBring");
+                    }
+                }
+            }
+            if (!pair.toasted)
+            {
+                pair.toasted = true;
+                Toast(hs, gs);
+            }
+            else if (Rand.Chance(0.4f)) SayTo(p, o, "evening");
+            return true;
+        }
+
+        /// <summary>The hosts' words at the feast by their ways: a song (the game's notes over the singer), a toast or a speech (cups raised all round the fire).</summary>
+        private static void Toast(Side hs, Side gs)
+        {
+            var map = hs.map;
+            var near = hs.people.Concat(gs.people).Where(x => x.Spawned && !x.Downed && x.Awake() && x.Position.InHorDistOf(hs.place, 10f)).ToList();
+            var speaker = hs.camp?.leader != null && near.Contains(hs.camp.leader) ? hs.camp.leader : near.FirstOrDefault(x => hs.people.Contains(x) && Grown(x));
+            if (speaker == null) return;
+            string moment = NpcTogetherMath.FeastWay((int)Peoples.TechOf(hs.faction, TechLevel.Neolithic));
+            Say(speaker, moment);
+            try
+            {
+                if (moment == "feastSong")
+                {
+                    var notes = DefDatabase<FleckDef>.GetNamedSilentFail("Music");
+                    if (notes != null)
+                        foreach (var x in near.Take(4))
+                            FleckMaker.ThrowMetaIcon(x.Position, map, notes);
+                }
+                else Glows.Raise(near, map, CellRect.CenteredOn(hs.place, 12));
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("groups meeting: a feast's words", e);
+            }
         }
 
         /// <summary>An evening that ran its course without trouble: the two peoples a little warmer to each other, once.</summary>
@@ -836,10 +1042,16 @@ namespace ColonyCouncil
             {
                 if (pair.evening < 0 || now - pair.evening < NpcMeetMath.EveningTicks) continue;
                 pair.evening = -1;
+                bool feast = pair.feast >= 0;
+                pair.feast = -1;
                 var x = SideOf(sides, pair.a);
                 var y = SideOf(sides, pair.b);
-                if (x == null || y == null || x.faction == y.faction) continue;
-                Relation(x.faction, y.faction, NpcMeetMath.Relation(MeetKind.Evening));
+                if (x == null || y == null) continue;
+                // A feast goes into the colony's book.
+                if (feast)
+                    CouncilGameComponent.Instance?.AddChronicle(new ChronicleEntry(ChronicleKind.World, W("CC_NpcMeet_FeastBook", Words(x).Named("A"), Words(y).Named("B")).CapitalizeFirst()));
+                if (x.faction == y.faction) continue;
+                Relation(x.faction, y.faction, feast ? NpcTogetherMath.FeastRelation : NpcMeetMath.Relation(MeetKind.Evening));
             }
         }
 
@@ -959,7 +1171,7 @@ namespace ColonyCouncil
                 }
                 else if (d == NpcMeetDefOf.Rimfolk_NpcEvening)
                 {
-                    if (Rand.Chance(0.5f)) SayTo(p, o, "evening");
+                    if (!FeastArrived(p, o) && Rand.Chance(0.5f)) SayTo(p, o, "evening");
                 }
                 else if (d == NpcMeetDefOf.Rimfolk_NpcBuy)
                 {

@@ -165,6 +165,8 @@ namespace ColonyCouncil
         public bool book, ownBook;
         /// <summary>Somewhere to walk to: a garden, a grave, a view, the colony's paths.</summary>
         public bool walk;
+        /// <summary>A walk of theirs ended within the last few hours (<see cref="IdleHoursMath.WalkLatelyHours"/>): a walk now and then, not one after another.</summary>
+        public bool walkedLately;
         /// <summary>One of the colony's pets, calm and idle.</summary>
         public bool pet;
         /// <summary>One of the colony's tables with a free seat at it, to write at.</summary>
@@ -680,6 +682,8 @@ namespace ColonyCouncil
                     if (!f.walk || !Day(h) || h >= 20 || !fair) return 0f;
                     x = 0.7f;
                     if (h < 10 || h >= 17) x *= 1.4f;
+                    // A walk now and then (NPC mind 6, the player: "it should just not be a large majority of the day").
+                    if (f.walkedLately) x *= WalkLatelyFactor;
                     break;
                 case IdleDoing.Pet:
                     if (!f.pet || night || h < 6) return 0f;
@@ -1007,6 +1011,11 @@ namespace ColonyCouncil
         /// longer when nothing came of a look or the chance said no.
         /// </summary>
         public static (int min, int max) NextLook(bool found) => found ? (0, 0) : (300, 700);
+
+        /// <summary>For this many hours after a walk, another weighs this much as it would (a walk now and then).</summary>
+        public const int WalkLatelyHours = 4;
+
+        public const float WalkLatelyFactor = 0.3f;
 
         /// <summary>A stint that ended almost as it began (the place was taken, the way blocked): the next look waits, so nobody starts and stops over and over.</summary>
         public const int ShortStint = 250;
