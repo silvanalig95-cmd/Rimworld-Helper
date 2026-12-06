@@ -1750,6 +1750,17 @@ most sense." So, in this order, three builds at a time:
   last. An effect at 0.01 or less is off (it gave a stray full one before). Tests: PortraitFxTests against the page's
   numbers. Not matched: the hurricane's angle and back layer, pieces about 88% on screen, the corners' 4:5 texture.
   Comparison: `docs/portrait-effects-compare.md`, its section of 6 December.
+- **To do when the player asks (6 December 2026, propose first): the times, longer stretches with a direction.** The
+  player: "I want to kind of explore thinking about if we can also, without only then making it very restrictive and
+  repetitive, have some bigger picture storylines and developments ... while still having more or less randomness also,
+  of course, included, and some chance for any random event at all times ... not creating new ones, but looking at what
+  we have and kind of connecting it ... in one run or save, it's maybe more God focused. In another one, it might be
+  some war with another faction, or in one there might be some space battle going on where there's a lot of stuff
+  falling on the ground, meteors and drop pods and stuff." (the whole quote in the proposal). The survey of how events
+  are chosen and linked now, and the proposals (A the frame: a subject for every event, the times chosen from what the
+  world holds, a lean not a rule, stages in order, one time leading to the next, what the colony does counting; B
+  eleven times made from existing events; C how the player sees them, in people's words), with four open questions:
+  `docs/the-times-proposals.md`. Nothing is built until the player picks.
 - **To do when the player asks (6 December 2026, propose first): the colony's own people hired out as contractors.**
   The player: "On the other side of the hire contracts, in the sense of me hiring contracts, could be that also I get
   requests or can put up my own columnists as contractors, right, to make some money. Also for to-do list."
@@ -2654,6 +2665,77 @@ most sense." So, in this order, three builds at a time:
   player: are the theft odds right (2.5, 5 and 8 in 100 a day, once a stay); should visitors also stand with the
   colony in a raid; may Much go past the land's fair share or stay within it (now half again); should a camp that was
   refused food be likelier to steal, as now.
+  **Built (6 December 2026, released 0.438.0, NPC mind 5, the player's go): groups meeting each other (E, points 15 to 19, with 21's event
+  sliders).** Once an hour, on the NPC mind's own pass (`NpcMeet.Hour`, called from `NpcMindBook`'s hour in its own
+  try; no new `Sched` slot), the groups on each home map are gathered (`NpcMeet.Gather`: a living camp not packing, the
+  game's visitors and caravans and Rimfolk's visits at their stay and not leaving, travellers passing through), and two
+  that have been there two hours may begin one thing together: one new thing a map every two hours at most, none at
+  night or in danger, the same two not again within 8 hours (`Camps/NpcMeetMath.cs`: `Weight` per kind, `HourChance`
+  at most 0.15 a pair an hour; the good kinds scaled by the "good events" slider, `EventSigns.Good`, the bad ones by
+  "bad events", `EventSigns.Bad`). (15) A call: one or two walk to the other's fire and talk a while with one of them
+  (`Rimfolk_NpcCall`, the host turning to them with `Rimfolk_NpcHost`; the game's Chitchat while they stand), and
+  travellers on their way across stop at a camp's fire the same way (told). As it ends each side leaves one piece of
+  its own people's news with the other (`Facts.For` on the teller's own land, kept in `NpcMeetNews` for three days),
+  which one of them tells a colonist they are beside later (`OutsiderTalk.Heard`: into the town's "Heard lately" and the
+  history as heard, and a message with the news). A catching sickness one of them shows may pass to the other
+  (`Catching.CatchingOf`; a quarter, an eighth for a serious one; never to a colonist; only with harm on), told. An
+  evening (17 to 21 o'clock): a group on fair terms and not in a sour mood sends up to five to the other's fire, up to
+  three of the hosts stand with them, a camp with cooked meals among its goods shares one with each guest it can (the
+  game's Ingest first), embers rise from the fire (Quiet Wonders' ember, else the game's sparks), told. (16) A bargain:
+  one with silver (their own, else up to 150 from their own trader's purse, counted out to them on the map) walks to the
+  other group's trader and buys as much of one thing from the trader's pack as it pays for at its worth; the goods and
+  the silver change packs, so a camp's stall has less of it and more silver (`traderSilver` counted again), told with
+  the price. (17) Words: a sour or sharp-tongued one goes over and has it out (`Rimfolk_NpcQuarrel`, the game's Insult,
+  so a fist fight only at the game's own chance, told when it comes to blows). Grazing: one of a group's grazing animals
+  eats a plant by the other's fire (the game's Ingest, never in the colony's home area), and one of the others walks over
+  to complain to its people (`Rimfolk_NpcComplain`, then the Insult the same way). A theft (`Camps/NpcMeetTheft.cs`):
+  one of a group, the greedy first, calls at a camp's fire; after it, seven times in ten the caller walks to something of
+  the camp's near the fire and takes it into their pack (worth 10 to 300 silver, at most 20 kg; the game's
+  TakeInventory), else one of the camp's own does; two to five hours later one of the camp walks over to accuse the
+  caller to their face (a line each), and a letter (`ChoiceLetter_NpcMeet`, answers recorded as "npcMeet") asks the
+  colony to side with the camp, side with the accused or stay out; what each carries can be looked at first. The
+  colony's goodwill with both and the two peoples' with each other move by the answer and the truth
+  (`NpcMeetMath.Judged`), and the thing is walked back to the camp's fire when the thief is made to give it back, or
+  turns up when one of the camp had it, whatever the colony said; callers already gone are told. (18) Peoples at war
+  (`Camps/NpcMeetWar.cs`): a camp of a people at war with one already camped may now come, on a day's roll of 0.3 times
+  the "bad events" slider (`CampCrowdMath.MayCampBeside`, used where camps prepare instead of `AtPeaceHere`; the kind
+  of a new camp still never picks a warring people); the game's visitors and caravans come as they always did. Once a
+  stay, two such groups 24 to 150 cells apart, with the ground between them clear of the colony, may send their armed
+  fighters (up to six a side, never the trader or the sick) out to face each other in two lines (`Rimfolk_NpcStand`;
+  0.3 times "bad events"), and a letter asks: send the colony's best talker out between them, or stay out. The talker
+  walks out, says their piece and hears a line from each side, and talks them down at `CalmChance` (their social skill,
+  both peoples' goodwill with the colony, less with sharp-tongued fighters): both lines go home, no standoff between them
+  again this stay, the two peoples +4 to each other and each +4 with the colony ("a standoff the colony calmed"); or
+  not, and the colonist steps back toward the colony. Left alone, after two to four hours the weaker side may back down
+  (`BackDownChance` by the two sides' strength) and leaves the land (a camp packs for an hour, ending "backedDown"),
+  or it comes to a fight; a blow struck in the meantime starts it at once, and a fight that breaks out between such
+  groups on its own is followed the same way. Each side's fighters get a group of their own (`LordJob_NpcClash`: the
+  game's defend-point duty on the ground between the fires, against each other, never the colony; a side runs once half
+  of it is down), told in a letter. When a side breaks the winners go back to their group and tend their own who are down
+  (the game's TendPatient), the beaten group leaves in haste ("clashLost"); after four hours both draw back. The letter
+  says who won, how many died and lie wounded, and that the colony can rescue and tend them; the bodies and wounds are
+  the game's own. (19) The two peoples' goodwill toward each other moves with each (a call or a bargain +1, an evening
+  +3 once it has passed, words or grazing -2, a backing down -2, a fight -6; never into war,
+  `GoodwillReasonMath.NeverIntoWar`; moved as the quarrels' storyline moves two peoples, with the reasons "time spent
+  with another people's group" and "trouble with another people's group"); the sickness passing is in. New files: `Camps/NpcMeet.cs` (`NpcMeetBook`, a GameComponent, with
+  `NpcMeetPair`, `NpcMeetNews`, `NpcMeeting`), `NpcMeetMath.cs`, `NpcMeetTheft.cs`, `NpcMeetWar.cs`, `NpcMeetJobs.cs`
+  (`NpcMeetDefOf`, `JobDriver_NpcMeet`, `ChoiceLetter_NpcMeet`, a dev action "Groups meeting: something between two
+  groups now..."), `Defs/CampDefs/Rimfolk_NpcMeet.xml` (ten JobDefs, the letter), `Defs/FlavorPoolDefs/Rimfolk_Pool_NpcMeet.xml`
+  (17 moments, low- and high-tech lines), `Languages/English/Keyed/Rimfolk_NpcMeet.xml`. Saved: `NpcMeetBook.pairs`
+  (60 at most), `news` (30), `meetings` (12, a standoff's fighters by reference), `nextId`; modelled in
+  `Tools/save_estimate.py`. Shared files, small hooks only: `NpcMind.cs` (the call in the hour), `CampCrowdMath.cs`,
+  `CampCrowds.cs`, `CampTracker.cs` (a warring people's camp now and then), `CampPackMath.cs` (the two endings),
+  `AnswerMath.cs` (the letter's source), `GoodwillReasonMath.cs`, `GoodwillWhy.cs`, `Rimfolk_GoodwillReasons.xml` (three
+  reasons), `EventCardMath.cs` (the letter's kind), `Rimfolk_OthersDoing.xml` (the fighters' group in the Doing line:
+  "Fighting a people they are at war with"). No new setting: NPC mind's own switch and the two event sliders. Left for later: the hunt together the
+  colony can join (a kill shared across groups and the colony joining in need more than this round could do well), and
+  the fair day (several groups at once, stalls and games: a round of its own); `SetRelationDirect` was not needed, the
+  peoples' goodwill moving as in the quarrels' storyline. Not seen in the game. Tests: NpcMeetTests (101); the letter's
+  kind on its card is "From another people" (`EventCardMath.Kinds`, EventCardTests); ImmersionTests reads the new pool.
+  Questions for the player: is a standoff (once a stay of two warring groups, about a third of the time with "bad
+  events" in the middle) and a warring people's camp beside another (about a third of days) about right; should siding
+  with the right side in a theft also bring a small gift from them, beyond goodwill; should the visitors' sicknesses
+  also pass to colonists who talk with them; build the hunt together and the fair day next?
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

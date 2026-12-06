@@ -139,5 +139,16 @@ namespace ColonyCouncil
         /// the other (Camps/CampRaid.cs).
         /// </summary>
         public static bool MayShare(bool atWar, bool attack) => !atWar || attack;
+
+        /// <summary>
+        /// Two peoples at war may now and then camp on the same land after all (NPC mind 5, the player: "I would also love
+        /// that people at war with each other can appear on the map at the same time and then fight each other"): the
+        /// chance a people at war with one camped here is let come that day, by the "bad events" setting
+        /// (Camps/NpcMeetWar.cs has what follows).
+        /// </summary>
+        public const float WarShareChance = 0.3f;
+
+        /// <summary>The camp's choice of people: at peace with those camped here, or at war and let come that day (<paramref name="roll"/> the day's, 0 to 1).</summary>
+        public static bool MayCampBeside(bool atWar, float roll, float bad) => !atWar || roll < WarShareChance * Math.Max(0f, Math.Min(2f, bad));
     }
 }

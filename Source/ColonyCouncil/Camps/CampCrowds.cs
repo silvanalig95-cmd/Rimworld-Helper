@@ -66,6 +66,26 @@ namespace ColonyCouncil
             return true;
         }
 
+        /// <summary>
+        /// The camp's own choice of people (CampTracker.Prepare): like <see cref="AtPeaceHere"/>, but a people at war with
+        /// one camped here may come now and then all the same, on a day's roll by the "bad events" setting
+        /// (CampCrowdMath.MayCampBeside; what follows is in Camps/NpcMeetWar.cs). Every other arrival keeps to AtPeaceHere.
+        /// </summary>
+        public static bool MayCampBeside(Map map, Faction f)
+        {
+            if (map == null || f == null) return true;
+            var t = CampTracker.Instance;
+            if (t == null) return true;
+            int day = GenDate.DaysPassed;
+            foreach (var c in t.All)
+            {
+                if (c == null || c.map != map || !c.Active || c.faction == null || c.faction == f || !c.faction.HostileTo(f)) continue;
+                float roll = NpcMeetMath.Roll01(f.loadID, day, map.uniqueID);
+                if (!CampCrowdMath.MayCampBeside(true, roll, EventSigns.Bad)) return false;
+            }
+            return true;
+        }
+
         /// <summary>A line for the World page: how many camps this land has room for at once, and how many are here.</summary>
         public static string RoomLine(Map map)
         {

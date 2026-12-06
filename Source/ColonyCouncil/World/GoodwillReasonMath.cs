@@ -43,6 +43,8 @@ namespace ColonyCouncil
         public const string Caught = "Rimfolk_GW_Caught", Smear = "Rimfolk_GW_Smear", Tribute = "Rimfolk_GW_Tribute", Judged = "Rimfolk_GW_Judged",
             OathBroken = "Rimfolk_GW_OathBroken", Levies = "Rimfolk_GW_Levies", WardHome = "Rimfolk_GW_WardHome", WardDied = "Rimfolk_GW_WardDied",
             DebtRefused = "Rimfolk_GW_DebtRefused", Truce = "Rimfolk_GW_Truce", Peace = "Rimfolk_GW_Peace", Beholden = "Rimfolk_GW_Beholden";
+        // Groups of two peoples meeting on the colony's land (Camps/NpcMeet.cs): between the two peoples, and the colony's calming of a standoff.
+        public const string PeoplesMet = "Rimfolk_GW_PeoplesMet", PeoplesClashed = "Rimfolk_GW_PeoplesClashed", Calmed = "Rimfolk_GW_Calmed";
         // Faiths and gods, as the colony knows them (never a god's own doing: the gods are unseen).
         public const string SharedGod = "Rimfolk_GW_SharedGod", RivalGod = "Rimfolk_GW_RivalGod", HolyWar = "Rimfolk_GW_HolyWar",
             Relic = "Rimfolk_GW_Relic", Feast = "Rimfolk_GW_Feast", Faith = "Rimfolk_GW_Faith", Sacred = "Rimfolk_GW_Sacred";
@@ -59,6 +61,7 @@ namespace ColonyCouncil
             Helped, Paid, TurnedAway, Amends, Ledger, PromiseKept, PromiseBroken, DutyDone, DutyRefused, Returned, KeptTheirs, Deserter,
             TheirDead, ShrineLost, Harvest,
             Caught, Smear, Tribute, Judged, OathBroken, Levies, WardHome, WardDied, DebtRefused, Truce, Peace, Beholden,
+            PeoplesMet, PeoplesClashed, Calmed,
             SharedGod, RivalGod, HolyWar, Relic, Feast, Faith, Sacred,
         };
 

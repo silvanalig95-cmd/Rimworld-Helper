@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What people of two groups on the colony's land say when they meet (Source/ColonyCouncil/Camps/NpcMeet.cs,
+    NpcMeetTheft.cs, NpcMeetWar.cs), over their head through Speech: one plain sentence each. The moments: call (a
+    caller greeting the one they came to see, {OTHER}), welcome (the host back to them), evening (a guest at the hosts'
+    fire), buy (to the other group's trader), sold (the trader back to the buyer), noDeal (nothing they could afford),
+    quarrel (words at the other's fire), complain (about the other group's animals grazing by their fire), news (to a
+    colonist, news heard at another group's fire), accuse and deny (a theft laid on the other's caller), standoff (a
+    fighter in a line, to no one), heard (a fighter answering the colonist sent out to them), calm (that colonist, tagged
+    colonist), calmed (a fighter as the lines go back), backDown (the side that backs down), won (the side that stays).
+    Tagged by their people's age (theirLowtech, theirHightech) and young for a child.
+  -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_NpcMeet</defName>
+    <lines>
+      <plain>
+        <li>[call] Good day, {OTHER_nameDef}, we saw your fire and thought we would come over.</li>
+        <li>[call] Mind if I sit with you a while, {OTHER_nameDef}?</li>
+        <li>[call] {OTHER_nameDef}, I wanted to hear how the road has been for your people.</li>
+        <li>[call,theirLowtech] Peace to your fire, {OTHER_nameDef}.</li>
+        <li>[call,theirHightech] Hey, {OTHER_nameDef}, we're camped just over there and came to say hello.</li>
+
+        <li>[welcome] Come and sit, there's room by the fire.</li>
+        <li>[welcome] You're welcome here, {OTHER_nameDef}.</li>
+        <li>[welcome] Good to see a new face, {OTHER_nameDef}.</li>
+        <li>[welcome,theirLowtech] Sit, {OTHER_nameDef}, and warm your hands.</li>
+
+        <li>[evening] Thank you for having us at your fire tonight.</li>
+        <li>[evening] It's good to share an evening with another people for once.</li>
+        <li>[evening] We'll return the favour if our roads cross again.</li>
+        <li>[evening,young] Can I sit closer to the fire?</li>
+
+        <li>[buy] What would you take for some of that, {OTHER_nameDef}?</li>
+        <li>[buy] I have silver if you have something worth it.</li>
+        <li>[buy] Show me what you have, {OTHER_nameDef}.</li>
+        <li>[sold] It's yours, and a fair price too.</li>
+        <li>[sold] Pleasure doing business, {OTHER_nameDef}.</li>
+        <li>[sold] Take good care of it.</li>
+        <li>[noDeal] Nothing here I can afford, but thank you for showing me.</li>
+        <li>[noDeal] Maybe another time, {OTHER_nameDef}.</li>
+
+        <li>[quarrel] Your people have been in our way since you got here, {OTHER_nameDef}.</li>
+        <li>[quarrel] Keep your people away from ours, {OTHER_nameDef}.</li>
+        <li>[quarrel] I've had enough of your group's noise, {OTHER_nameDef}.</li>
+        <li>[quarrel] Say that again to my face, {OTHER_nameDef}.</li>
+
+        <li>[complain] Your animals are eating the grass right by our fire, {OTHER_nameDef}.</li>
+        <li>[complain] Keep your beasts on your own side, {OTHER_nameDef}.</li>
+        <li>[complain] {OTHER_nameDef}, one of your animals is grazing in our camp.</li>
+
+        <li>[news] We heard some news at the other fire that you might want to know.</li>
+        <li>[news] {OTHER_nameDef}, the people camped over there told us something worth passing on.</li>
+        <li>[news] Here is what the others on this land had to say about the road.</li>
+
+        <li>[accuse] Something went missing from our camp right after you came by, {OTHER_nameDef}.</li>
+        <li>[accuse] I think you took something of ours, {OTHER_nameDef}.</li>
+        <li>[accuse] Give back what you took from our fire, {OTHER_nameDef}.</li>
+        <li>[deny] I took nothing from your camp.</li>
+        <li>[deny] You can look in my pack if you don't believe me.</li>
+        <li>[deny] That's a lie, and you know it.</li>
+
+        <li>[standoff] Stay on your side of the field.</li>
+        <li>[standoff] One step closer and we'll fight.</li>
+        <li>[standoff] We won't be driven off this land by your people.</li>
+        <li>[standoff] Your people should never have camped here.</li>
+        <li>[standoff,theirLowtech] We have not forgotten what your people did to ours.</li>
+
+        <li>[heard] We'll listen, but we're not the ones who started this.</li>
+        <li>[heard] Say what you came to say.</li>
+        <li>[heard] Tell them to go back to their fire first.</li>
+
+        <li>[calm,colonist] Nobody needs to die here today, so go back to your fires.</li>
+        <li>[calm,colonist] This is our land, and we won't have a fight on it.</li>
+        <li>[calm,colonist] Whatever is between your peoples can be settled somewhere else.</li>
+
+        <li>[calmed] Fine, we'll go back, but only because they asked.</li>
+        <li>[calmed] Not today, then.</li>
+        <li>[calmed] We'll keep to our fire while we're here.</li>
+
+        <li>[backDown] There are too many of them, we're leaving.</li>
+        <li>[backDown] Pack up, we're not staying near them.</li>
+        <li>[backDown] This isn't worth dying for, let's go.</li>
+        <li>[won] Good, let them go.</li>
+        <li>[won] They know better than to try us.</li>
+        <li>[won] Back to the fire, it's over.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

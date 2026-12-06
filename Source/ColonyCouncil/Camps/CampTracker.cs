@@ -561,10 +561,10 @@ namespace ColonyCouncil
                 return null;
             }
             var colony = CampSite.ColonyCenter(map);
-            // People the colony knows, coming back (CampMemory.cs); else a new party. Never a people at war with a camp
-            // here already (CampCrowds.AtPeaceHere).
+            // People the colony knows, coming back (CampMemory.cs); else a new party. A people at war with a camp here
+            // already only now and then (CampCrowds.MayCampBeside).
             var past = CampReturns.Pick(map);
-            if (past != null && !CampCrowds.AtPeaceHere(map, past.faction)) past = null;
+            if (past != null && !CampCrowds.MayCampBeside(map, past.faction)) past = null;
             // People come at the hours that fit them (CampKindDef.arrives): a returning camp out of its hours mostly comes another day.
             int hourNow = GenLocalDate.HourOfDay(map);
             if (past?.kind != null && !CampStoryMath.InHours(hourNow, past.kind.arrives.min, past.kind.arrives.max) && Rand.Chance(0.75f)) past = null;
@@ -591,8 +591,8 @@ namespace ColonyCouncil
                                                             * (k.trader ? StoryDirection.Factor(StoryWaysMath.Traders) : 1f) * PeopleTies.CampKindFactor(k));
                 // Peoples the colony did good turns for camp here more often, those with grudges less (Interplay/), and a kind
                 // one of Rimfolk's peoples favours (their drovers, their healers on the road) likelier from them (Peoples/).
-                // Two peoples at war never camp on the same land (CampCrowds.AtPeaceHere).
-                var f = Arrivals.Friendly(x => kind.FitsFaction(x) && CampCrowds.AtPeaceHere(map, x),
+                // Two peoples at war camp on the same land only now and then (CampCrowds.MayCampBeside; NpcMeetWar.cs).
+                var f = Arrivals.Friendly(x => kind.FitsFaction(x) && CampCrowds.MayCampBeside(map, x),
                     x => Interplay.CampWeight(x) * RiseFallEffects.CampPeople(kind, map, x) * Peoples.CampFactor(kind, x) * PeopleTies.CampPeopleFactor(x));
                 if (f == null)
                 {

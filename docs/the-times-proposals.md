@@ -1,0 +1,118 @@
+# The times: longer stretches with a direction (proposal, 6 December 2026; not built)
+
+The player, 6 December 2026: "it feels like now at the moment we have also like so many events and stuff, which is cool,
+and there's a lot of variety, but it's now also just kind of really random and all over the place a lot of the time,
+which also has its appeal. But I want to kind of explore thinking about if we can also, without only then making it very
+restrictive and repetitive, have some bigger picture storylines and developments and or where the directions where the
+game could be going, right? So that there's maybe some kind of themes or sequences that can follow in terms of events,
+what kind of events get chosen to while still having more or less randomness also, of course, included, and some chance
+for any random event at all times, but to have maybe a bunch of kind of storylines or developments or sequences that
+include several events, and not creating new ones, but looking at what we have and kind of connecting it, what would
+make sense to follow after another, what's connected to each other. So and then maybe during one period or in one run or
+save, it's maybe more God focused. In another one, it might be some war with another faction, or in one there might be
+some space battle going on where there's a lot of stuff falling on the ground, meteors and drop pods and stuff. Just
+ideas and directions we can take, so to say, the game across a longer period and more events."
+
+Nothing here is built until the player picks from it (CLAUDE.md, "New ideas and requests go on the to-do list first").
+No new events: only what Rimfolk, the game, the DLCs and the player's mods already have, connected.
+
+## Where it stands (the survey of 6 December 2026)
+
+- **How events are chosen.** 673 events carry Rimfolk's `HappeningExtension`; about 114 of them only come through a
+  chain. The storyteller draws them from its everyday pool (and small fights from `ThreatSmall`). Their weight is
+  `baseChance` times `HappeningTracker.StorytellerFactor`, which already multiplies in the event-weight setting,
+  Rimfolk's share cap, the world situations (`WorldSituations.EventFactor`), decrees and the storyteller way's direction
+  (`StoryDirection.HappeningFactor`). Rimfolk's own timer (`HappeningTracker.Hourly`, `Weight`) uses the same kind of
+  factors. The game's own events are already reweighed in three places: good and bad (`EventSigns`), the world
+  situations' 306 modifiers (`Patch_WS_IncidentChance`), and the away quests.
+- **What already links events.** 10 story chains (at most two at once), 14 storylines of quest parts (one at a time),
+  about 30 kinds of remembered follow-ups (the deserter found, the child who returns, the rematch, the pilgrims'
+  return), return visits (11 trades that come back, banished colonists, grudges for prisoners who died), the world
+  situations' follow-ups and aftermaths, the peoples' ties and grievances (raids come from the people with the most
+  grievance), and the gods' will, temper and pace on every god's doing.
+- **What already spans a long stretch.** Rise and Fall's 120-day arc (growth, omen, trouble, rebuilding; the trouble
+  war, sickness, hunger, winter or the void) is nearly a theme already, but only under that storyteller way and hidden.
+  Besides it: the running world situations (at most two, 8 to 20 days), the towns' fortunes, the peoples' ages and
+  grievances, the gods' will, and the colony's deeds.
+- **What is missing.** There is no subject on the events: `group` (visitors, nature, challenge, past, battle) and
+  `leans` (beasts, finds, feasts, performers, arms) are too coarse, and a name scan finds only about 8 sky, 14 gods and
+  16 war events among the random ones, though many more belong to those subjects. Nothing tells the player where the
+  times are heading; the arc's phase shows only in dev mode.
+
+## The proposals
+
+### A. The frame (needed for any of the rest)
+
+1. **A subject for every event.** One list giving each event its subjects (gods, war, the sky, hunger, sickness,
+   beasts, trade, peoples, faith, the dead and the past, weather, the strange), and where it falls in a stretch:
+   early (signs and rumours), the heart of it, or after. Built from what is there (`group`, `leans`, `callings`, the
+   gods' list of the game's events by domain, the world situations' kinds) and checked by a tool like `event_coverage`.
+   It covers Rimfolk's events, the game's and DLCs' (meteorites, ship chunks, drop pods, mech clusters, plagues, cold
+   snaps) and the player's mods' events by name, softly.
+2. **The times.** At any time the colony is in one stretch, sometimes none: a "time of" something, lasting about a
+   season or two. It is chosen from what the world already holds, never from nothing: a world situation running
+   near the colony, the people with the most grievance, the god whose will is strongest, a hard season, the towns'
+   fortunes, Rise and Fall's trouble (taken out of that one way so every storyteller can have it). A quiet time with no
+   theme comes between them now and then.
+3. **A lean, not a rule.** During a time its events weigh more (about two to three times), the ones of its current
+   stage most, through the three places that reach every event (`IncidentWorker.BaseChanceThisGame`, which already
+   carries the good and bad weights; `StorytellerFactor` and `Weight`; `StoryDirection.Factor` for the systems on their
+   own clock, the camps, the gods, the missions). Everything else stays possible at its usual weight, so about half of
+   what comes still has nothing to do with the times. A setting: how strongly the times lean (off, light, usual, strong).
+4. **Stages in order.** A time runs early, heart, after. Its early events come first (an odd light in the sky, rumours of
+   war, a dream), then its heart (meteorites, the raids, the god's comings), then what follows (scavengers for the
+   debris, refugees, a truce, the pilgrims). A stage moves on by days and by what has happened (a war's heart ends with a
+   truce or a beaten people, not on a clock).
+5. **One time leads to the next.** What a time leaves behind weighs on the next one: a war ends in rebuilding or
+   hunger; a hard winter in sickness or pilgrims; the sky's debris in scavengers and raiders after the salvage; a gods'
+   time in a festival year or a rival god's jealousy. So a save tells a run of times, each with a reason.
+6. **What the colony does counts.** A colony that answers the gods, prays and builds their places gets more gods'
+   times; one that fights and keeps grudges more war; one that trades more trade. A save grows its own character this
+   way, while chance still turns it now and then. Optional: at the start, a lean for the whole run (the gods, war, the
+   sky, hard lands, trade, or let it come), as part of the storyteller way.
+
+### B. Times to make from what exists (examples, each only connecting events already there)
+
+1. **A time of signs (the gods).** Omens and odd signs first; then the god's comings, gifts and harms, saints and
+   prophets (the prophet chain), the festival; after: pilgrims, vows, a rival god's jealousy. Chosen by the god whose
+   will is strongest. The player learns it only from what the colonists say and the keeper's book (the gods are unseen).
+2. **War with a people.** Rumours, envoys and sellswords first; then that people's raids (the grievance already picks
+   them), war bands camping near, peoples at war meeting on the map (NPC mind 5), bounty offers and hired guards; after:
+   a truce or a peace feast, refugees, the dead's grudges, the feud chain.
+3. **The sky falls.** Auroras, a comet's world situation and odd lights first; then meteorites, ship chunks, resource
+   and refugee pods, drop pod raids, mech clusters where they are on; after: scavenger camps and traders coming for
+   the salvage, raiders after it, the strange finds.
+4. **Hard years.** A dry season or blight first; then scarcity, poor traders, beggars and desperate camps (their asks
+   and thefts, NPC mind 4), a hungry people's raid; after: a good harvest year, the bought grain.
+5. **Sickness.** A plague's world situation, sick visitors and travellers; then the game's plagues, healers asked for,
+   the dead's god near; after: the mourning, the orphan raised, the cure-seekers.
+6. **The beasts.** Herds, strange beasts and a beast heir; manhunters and hunters' camps; tamers; after: the furs'
+   trade, the beast's lair.
+7. **Plenty and trade.** Caravans, fairs, regulars, orders and commissions, markets, feasts and weddings between peoples.
+8. **The peoples rise and fall.** A town grows or is ruined, a warlord's son, new hamlets, envoys and alliances, letters.
+9. **The weather's year.** Cold snaps, heat waves, storms and hail (the weather already keeps such years), and what
+   follows them on the land.
+10. **The old powers and the void** (with Anomaly, or A RimWorld of Magic): the strange things together.
+11. **A quiet time.** Fewer events, more of the colonists' own lives (personal stories, the council, building).
+
+### C. How the player sees it (CLAUDE.md, "Looks matter"; "Answers play out on the map")
+
+1. **In people's words.** The times are never a meter or a countdown. The colonists talk of them ("everyone says the war
+   is coming", "the sky has been strange all season"), letters and traders bring the news, and the year letter names
+   the times the colony went through.
+2. **The Region window.** The World events header strip and History's strip show the current times as a pill with its
+   icon (a faction's icon and colour for a war, the sky for falling things, a gods' time only as what people say), and
+   History a small timeline of the times past, each with its events beneath it.
+3. **The Chronicle.** The season summaries open with the times of that season.
+
+### Open questions for the player
+
+1. How long a time should last (a season, two, or as long as its story takes)?
+2. How strong the lean by default: about half of events from the times, or less?
+3. A lean chosen at the start of a save, grown from what the colony does, or both?
+4. Which of the times in B first?
+
+## Mods
+
+None needed: the times only connect events the player's list already has. Mods that add events by subject (the
+player's list in `docs/player-mods/`) would be named in the subject list softly, by name.

@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Groups on your land meet each other
+
+*6 December 2026, version 0.438.0*
+
+- Groups on your land now call at each other's fires and talk, and the news they swap later reaches your colonists.
+- A group may spend an evening at another's fire, and a camp shares its cooked meals with its guests.
+- Groups trade with each other: a buyer walks to the other group's trader, and goods and silver really change hands, so a camp's stall changes.
+- Words at a fire, a quarrel over animals grazing by someone's fire, and now and then a theft one group lays on another that the colony is asked to judge.
+- Peoples at war may now be on your land at the same time. Their fighters may face off in a standoff your best talker can calm, or it comes to a fight between them, never with the colony.
+- A sickness can pass between groups that talk, and the peoples' relations with each other move with what happens between their groups.
+
 ## Camps that give and take
 
 *6 December 2026, version 0.437.0*

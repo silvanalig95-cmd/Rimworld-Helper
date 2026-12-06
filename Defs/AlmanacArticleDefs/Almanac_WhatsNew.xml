@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.438.0</version>
+        <date>6 December 2026</date>
+        <title>Groups on your land meet each other</title>
+        <points>
+          <li>Groups on your land now call at each other's fires and talk, and the news they swap later reaches your colonists.</li>
+          <li>A group may spend an evening at another's fire, and a camp shares its cooked meals with its guests.</li>
+          <li>Groups trade with each other: a buyer walks to the other group's trader, and goods and silver really change hands, so a camp's stall changes.</li>
+          <li>Words at a fire, a quarrel over animals grazing by someone's fire, and now and then a theft one group lays on another that the colony is asked to judge.</li>
+          <li>Peoples at war may now be on your land at the same time. Their fighters may face off in a standoff your best talker can calm, or it comes to a fight between them, never with the colony.</li>
+          <li>A sickness can pass between groups that talk, and the peoples' relations with each other move with what happens between their groups.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.437.0</version>
         <date>6 December 2026</date>
         <title>Camps that give and take</title>

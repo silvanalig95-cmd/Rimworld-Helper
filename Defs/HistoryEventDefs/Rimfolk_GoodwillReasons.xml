@@ -83,6 +83,11 @@
   <HistoryEventDef><defName>Rimfolk_GW_Peace</defName><label>peace made</label></HistoryEventDef>
   <HistoryEventDef><defName>Rimfolk_GW_Beholden</defName><label>what the colony owes them from its start</label></HistoryEventDef>
 
+  <!-- Groups of two peoples meeting on the colony's land -->
+  <HistoryEventDef><defName>Rimfolk_GW_PeoplesMet</defName><label>time spent with another people's group</label></HistoryEventDef>
+  <HistoryEventDef><defName>Rimfolk_GW_PeoplesClashed</defName><label>trouble with another people's group</label></HistoryEventDef>
+  <HistoryEventDef><defName>Rimfolk_GW_Calmed</defName><label>a standoff the colony calmed</label></HistoryEventDef>
+
   <!-- Faiths and gods, as the colony knows them -->
   <HistoryEventDef><defName>Rimfolk_GW_SharedGod</defName><label>a god they share with the colony</label></HistoryEventDef>
   <HistoryEventDef><defName>Rimfolk_GW_RivalGod</defName><label>the god the colony keeps</label></HistoryEventDef>

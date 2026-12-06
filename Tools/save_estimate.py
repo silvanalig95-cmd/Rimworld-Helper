@@ -381,6 +381,12 @@ MODEL = {
     "Camps/NpcMind.cs:known": ("fixed", 150, 140, "what each remembers of their last stay, values only, let go after 240 days; the newest 150 (NpcMindMath.MaxKnown)"),
     "Camps/NpcMind.cs:shifted": ("fixed", 60, V, "groups whose stay was made shorter or longer, the newest 60 (Camps/NpcMind.cs)"),
     "Camps/NpcMind.cs:told": ("fixed", 60, V, "groups whose parting was told, the newest 60 (Camps/NpcMind.cs)"),
+    "Camps/NpcMeet.cs:pairs": ("fixed", 60, 200, "two groups on the land together: when they last did something together and what passed this stay; "
+                                               "let go a day after either left, the newest 60 (NpcMeetMath.MaxPairs)"),
+    "Camps/NpcMeet.cs:news": ("fixed", 30, 300, "news one group heard at another's fire, kept to tell a colonist; a few days at most, the newest 30 (NpcMeetMath.MaxNews)"),
+    "Camps/NpcMeet.cs:meetings": ("fixed", 12, 600, "thefts and standoffs under way between groups on the land, gone when they end, at most 12 (NpcMeetMath.MaxMeetings)"),
+    "Camps/NpcMeet.cs:sideA": ("fixed", 6, P, "a standoff's fighters on one side, at most six, only while it lasts (counted per meeting)"),
+    "Camps/NpcMeet.cs:sideB": ("fixed", 6, P, "the other side's fighters, likewise"),
     "Camps/Camp.cs:plans": ("while", 120, 200, "what the camp builds (a bed each, the hut or tents, a windbreak, tables and seats, lights, its spots, the picket, the stash: CampBuildMath), "
                                              "and what it adds over its stay (seats round the fire, a lean-to's posts, a pen's fences, a rack, a bench, an altar, a banner, a latrine, "
                                              "a second store: CampGrow.cs, about thirty more), while the camp stays"),

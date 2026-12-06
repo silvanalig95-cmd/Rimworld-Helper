@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 895; modelled: 895; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,497 KB** after a year, **4,452 KB** after two, **5,076 KB** after five.
+Saved collections found: 900; modelled: 900; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,525 KB** after a year, **4,480 KB** after two, **5,104 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -83,6 +83,7 @@ Rimfolk's part of the save, roughly: **3,497 KB** after a year, **4,452 KB** aft
 | `Camps/NpcMind.cs:stays` | the stays of the people on the colony's maps now (a camp and a visiting group or two, about thirty), values only, gone a few hours after they leave; never more than 120 (NpcMindMath.MaxStays) | fixed | 30 | 30 | 30 | 12.3 |
 | `Annals.cs:written` | Caps.AnnalsYears written years | cap | 1 | 2 | 5 | 12.2 |
 | `Building/Suggest/SameRules.cs:marked` | per step: the things it gave an order on (taken down, trees marked, a firebreak's brush) | fixed | 300 | 300 | 300 | 11.7 |
+| `Camps/NpcMeet.cs:pairs` | two groups on the land together: when they last did something together and what passed this stay; let go a day after either left, the newest 60 (NpcMeetMath.MaxPairs) | fixed | 60 | 60 | 60 | 11.7 |
 | `CouncilGameComponent.cs:wishes` | open wishes only (one per colonist at most) | cap | 20 | 20 | 20 | 11.7 |
 | `Letters/LetterBook.cs:used` | the long pieces written into letters, by their first words: LetterKindMath.MaxUsed at most, the oldest let go | cap | 30 | 60 | 150 | 11.7 |
 | `Peoples/PeopleAges.cs:ages` | one record a people of Rimfolk's (those in the world at once, and each that arises) and one for another mod's people Rimfolk knows, PeopleAgesMath.MaxRecords kept, gone peoples dropped | cap | 40 | 40 | 40 | 11.7 |
@@ -109,6 +110,7 @@ Rimfolk's part of the save, roughly: **3,497 KB** after a year, **4,452 KB** aft
 | `Colonies/LandingRecord.cs:kit` | the starting kit's stacks (a reference, the def and stuff, how many are the kit's, where it came from), a few dozen in a crashlanding; split loads merge back on the stockpile and used-up stacks are let go; only for the first 3 days | while | 60 | 60 | 60 | 9.4 |
 | `World/Notables.cs:warned` | threats each people was warned of (World/Warnings.cs): WarnMath.MaxKept, 30 days or while the threat stands | fixed | 60 | 60 | 60 | 9.4 |
 | `Building/Suggest/SameRules.cs:markedDefs` | with the above: which order | fixed | 300 | 300 | 300 | 8.8 |
+| `Camps/NpcMeet.cs:news` | news one group heard at another's fire, kept to tell a colonist; a few days at most, the newest 30 (NpcMeetMath.MaxNews) | fixed | 30 | 30 | 30 | 8.8 |
 | `Nature/LandBook.cs:water` | LandMath.MaxWaterCells: cells the still water left or came over, with what each was, per home map | fixed | 360 | 360 | 360 | 8.8 |
 | `World/Notables.cs:letters` | letters and calls under way, PostMath.MaxOpen at once with the post (NotableMath.MaxOpen without); ended ones kept two days; the bringing flag while the writer carries one to the mailbag, cleared once in; the head a town's matter is passed on to | cap | 15 | 15 | 15 | 8.6 |
 | `Outsiders/OutsiderBook.cs:heard` | OutsiderTalkMath.HeardMax news heard, all towns, 60 days at most | fixed | 40 | 40 | 40 | 8.6 |
@@ -126,6 +128,7 @@ Rimfolk's part of the save, roughly: **3,497 KB** after a year, **4,452 KB** aft
 | `Journal.cs:griefSeen` | cleared at 500 | cap | 30 | 60 | 150 | 7.3 |
 | `Building/Suggest/Suggestions.cs:declinedTitles` | with the above: the words they had | fixed | 80 | 80 | 80 | 7.0 |
 | `Camps/CampGround.cs:added` | what each holder of an old site put up that still stood when they went (a role's word each), CampGrounds.MostAdded at most per holder, six holders of six sites | fixed | 288 | 288 | 288 | 7.0 |
+| `Camps/NpcMeet.cs:meetings` | thefts and standoffs under way between groups on the land, gone when they end, at most 12 (NpcMeetMath.MaxMeetings) | fixed | 12 | 12 | 12 | 7.0 |
 | `Epithets/Epithets.cs:holders` | one per title | defs | 80 | 80 | 80 | 7.0 |
 | `Gods/Worship/WorshipBook.cs:marks` | a person's crises (a month), turnings and pilgrimages, WorshipBook.MaxMarks | cap | 12 | 24 | 60 | 7.0 |
 | `Building/ColonyUse.cs:amounts` | with the above: how much | window | 280 | 280 | 280 | 6.8 |
@@ -566,6 +569,8 @@ Rimfolk's part of the save, roughly: **3,497 KB** after a year, **4,452 KB** aft
 | `Camps/CampLook.cs:props` | goods the camp put out (a few stacks), pruned of the gone, while it stays | while | 6 | 6 | 6 | 0.2 |
 | `Camps/CampMind.cs:explored` | the places on the land the camp's people went to look at, the newest kept (CampMindMath.ExploredMost), while the camp stays | while | 8 | 8 | 8 | 0.2 |
 | `Camps/CampRaid.cs:helpers` | per band: the colonists who fought beside the camp, while the band is on the map | while | 6 | 6 | 6 | 0.2 |
+| `Camps/NpcMeet.cs:sideA` | a standoff's fighters on one side, at most six, only while it lasts (counted per meeting) | fixed | 6 | 6 | 6 | 0.2 |
+| `Camps/NpcMeet.cs:sideB` | the other side's fighters, likewise | fixed | 6 | 6 | 6 | 0.2 |
 | `Epithets/Epithets.cs:founders` | those here in the colony's first two days (by ThingID) | fixed | 6 | 6 | 6 | 0.2 |
 | `Gods/Touch/GodTouch.cs:admired` | the works named for a god and admired since, GodImpactMath.AdmiredKept at most | cap | 1 | 2 | 6 | 0.2 |
 | `Peoples/Events3/FieldSickhouse.cs:beds` | the beds made up for them, while the camp stands | fixed | 6 | 6 | 6 | 0.2 |
