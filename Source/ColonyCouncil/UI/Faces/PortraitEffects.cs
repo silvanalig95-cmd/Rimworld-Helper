@@ -256,6 +256,8 @@ namespace ColonyCouncil
                 e.heat = 0f;
                 e.bleed = 0f;
             }
+            // Those switched off in the window "Effects showing now" (UI/Faces/PortraitFxNow.cs).
+            e = PortraitFxOff.Edges(e);
             if (!e.Any) return;
             float clock = Time.realtimeSinceStartup;
             try
@@ -291,11 +293,40 @@ namespace ColonyCouncil
         {
             lean = dx = 0f;
             if (p == null || !On(true)) return;
-            var e = LevelsOf(p);
+            var e = PortraitFxOff.Edges(LevelsOf(p));
             float clock = Time.realtimeSinceStartup;
-            float chills = Chills(p, e.sick, clock);
+            // The shiver goes with the illness on their skin, switched off with it.
+            float chills = PortraitFxOff.Scene(PortraitFx.Sick) ? 0f : Chills(p, e.sick, clock);
             if (e.stress < 0.5f && e.high <= 0f && chills <= 0f) return;
             PortraitEffectsMath.Shake(e, chills, clock, p.thingIDNumber, out lean, out dx);
+        }
+
+        /// <summary>
+        /// For the window "Effects showing now" (UI/Faces/PortraitFxNow.cs), reading and easing nothing: what the person goes
+        /// through as last read, the edges of their large portrait as last eased before the switches (<paramref name="want"/>)
+        /// and after them (<paramref name="now"/>), and the painted condition shown. Returns whether the edges are drawn for
+        /// them (the setting, and their portrait's effects read a moment ago).
+        /// </summary>
+        public static bool NowOf(Pawn p, out PortraitCondition condition, out PortraitEffectLevels want, out PortraitEffectLevels now, out string painted)
+        {
+            condition = PortraitCondition.Calm;
+            want = now = default;
+            painted = "";
+            if (p == null || !entries.TryGetValue(p.thingIDNumber, out var e)) return false;
+            condition = e.condition;
+            painted = PaintedNow(p);
+            var lv = e.shown;
+            if (e.painted.Length > 0 && Time.realtimeSinceStartup - e.paintedDrawnAt < 0.5f) lv = PortraitEffectsMath.Damp(lv, e.painted);
+            if (Time.frameCount - e.onPersonFrame <= 2)
+            {
+                lv.cold = 0f;
+                lv.sick = 0f;
+                lv.heat = 0f;
+                lv.bleed = 0f;
+            }
+            want = lv;
+            now = PortraitFxOff.Edges(lv);
+            return On(true) && Time.realtimeSinceStartup - e.usedAt < 1f;
         }
 
         /// <summary>How the person's worst illness shows on their skin now (PortraitEffectsMath.SickLook), as last read.</summary>

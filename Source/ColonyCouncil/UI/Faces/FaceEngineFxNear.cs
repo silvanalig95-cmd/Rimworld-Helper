@@ -158,6 +158,9 @@ namespace ColonyCouncil
             public Color32 blood = new Color32(138, 12, 14, 255);
             public StagedMasks masks;
             public int masksFrame = -10;
+            /// <summary>The strongest fire near and the lamp lighting them most, as last read; the room's painted hearth lighting them instead (for the window "Effects showing now").</summary>
+            public ThingDef fireDef, lampDef;
+            public bool hearthOnly;
         }
 
         private static readonly Dictionary<int, FxNear> fxNears = new Dictionary<int, FxNear>();
@@ -206,7 +209,8 @@ namespace ColonyCouncil
                 FxFire(p, map, pos, n, ref s);
                 FxLamp(map, pos, n, ref s);
                 // A hearth painted in the room's backdrop and no lit fire near: a low light from it, in front of them.
-                if (paintedHearth && s.room && s.fire < 0.3f)
+                n.hearthOnly = paintedHearth && s.room && s.fire < 0.3f;
+                if (n.hearthOnly)
                 {
                     s.fire = 0.3f;
                     n.fireSide = 0f;
@@ -256,6 +260,7 @@ namespace ColonyCouncil
             var room = pos.GetRoom(map);
             bool open = room == null || room.PsychologicallyOutdoors;
             float best = 0f, big = 0f, side = 0f, weight = 0f, high = 0f;
+            ThingDef bestDef = null;
             int cells = GenRadial.NumCellsInRadius(6.9f);
             for (int i = 0; i < cells; i++)
             {
@@ -289,6 +294,7 @@ namespace ColonyCouncil
                         best = strength;
                         big = Mathf.Clamp01((size - 0.45f) / 0.45f);
                         high = fixture ? 1f : 0f;
+                        bestDef = t.def;
                     }
                     side += strength * Mathf.Clamp((c.x - pos.x) / 2.5f, -1f, 1f);
                     weight += strength;
@@ -298,6 +304,7 @@ namespace ColonyCouncil
             s.fireBig = big;
             n.fireSide = weight > 0f ? side / weight : 0f;
             n.fireHighTo = high;
+            n.fireDef = bestDef;
         }
 
         /// <summary>
@@ -325,7 +332,8 @@ namespace ColonyCouncil
         {
             var room = pos.GetRoom(map);
             bool open = room == null || room.PsychologicallyOutdoors;
-            float dark = 1f, left = 0f, right = 0f, middle = 0f, cr = 0f, cg = 0f, cb = 0f, weight = 0f;
+            float dark = 1f, left = 0f, right = 0f, middle = 0f, cr = 0f, cg = 0f, cb = 0f, weight = 0f, strongest = 0f;
+            ThingDef mostDef = null;
             int cells = GenRadial.NumCellsInRadius(LampSearch);
             for (int i = 0; i < cells; i++)
             {
@@ -343,6 +351,11 @@ namespace ColonyCouncil
                     var at = RoomOfLight(tc, c, map);
                     bool there = open ? at == null || at.PsychologicallyOutdoors : at == room;
                     if (!there) continue;
+                    if (reach > strongest)
+                    {
+                        strongest = reach;
+                        mostDef = tc.def;
+                    }
                     dark *= 1f - reach;
                     float across = Mathf.Clamp((c.x - pos.x) / 2.5f, -1f, 1f);
                     if (across < 0f) left -= reach * across;
@@ -362,6 +375,7 @@ namespace ColonyCouncil
             lamp *= 1f - 0.8f * day;
             s.lamp = lamp;
             n.lampTo = lamp;
+            n.lampDef = mostDef;
             float all = left + right + middle;
             n.lampSideTo = all > 0f ? (right - left) / all : 0f;
             n.lampAboveTo = all > 0f ? middle / all : 0f;
@@ -995,9 +1009,10 @@ namespace ColonyCouncil
             var n = FxNearOf(v.pawn);
             // The light where they stand, a lamp's and a torch's, eased: walking into the dark, a lamp lit or put out.
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
-            float shadeTo = BackdropAliveOn ? PortraitFxMath.Shade(n.glow) : 0f;
+            // Either switched off in the window "Effects showing now" (PortraitFxNow.cs) goes over the same moments.
+            float shadeTo = BackdropAliveOn && !PortraitFxOff.Shade ? PortraitFxMath.Shade(n.glow) : 0f;
             n.shade = PortraitFxMath.Ease(n.shade, shadeTo, dt, 2f);
-            n.lamp = PortraitFxMath.Ease(n.lamp, BackdropAliveOn ? n.lampTo : 0f, dt, 1.5f);
+            n.lamp = PortraitFxMath.Ease(n.lamp, BackdropAliveOn && !PortraitFxOff.Lamp ? n.lampTo : 0f, dt, 1.5f);
             n.lampSide = PortraitFxMath.Ease(n.lampSide, n.lampSideTo, dt, 1.5f);
             n.lampAbove = PortraitFxMath.Ease(n.lampAbove, n.lampAboveTo, dt, 1.5f);
             n.fireHigh = PortraitFxMath.Ease(n.fireHigh, n.fireHighTo, dt, 1f);

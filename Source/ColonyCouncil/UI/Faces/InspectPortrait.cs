@@ -71,6 +71,9 @@ namespace ColonyCouncil
             return Time.frameCount - shownFrame <= 1;
         }
 
+        /// <summary>The person the large portrait shows now (this frame or the last), or null: the window "Effects showing now" follows them.</summary>
+        public static Pawn ShownPawn => Showing(out _) ? pawn : null;
+
         /// <summary>Every event the inspect pane is open: the drag, then the portrait's place and its window.</summary>
         public static void OnGUI(MainTabWindow_Inspect pane)
         {
@@ -268,6 +271,8 @@ namespace ColonyCouncil
             else options.Add(new FloatMenuOption(about + " (" + "CC_Portrait_TrainNoPicture".Translate().Resolve() + ")", null));
             PortraitTraining.AddOption(p, options);
             PortraitDelete.AddOptions(p, options);
+            // The effects drawn on the portrait now, each with its switch (UI/Faces/PortraitFxNow.cs).
+            options.Add(new FloatMenuOption("CC_FxNow_Menu".Translate().Resolve(), () => Window_PortraitFxNow.Open()));
             options.Add(new FloatMenuOption("CC_Portrait_RimfolkSettings".Translate().Resolve(), () => SettingsWindow.Open("CC_SetSec_Portraits")));
             Find.WindowStack.Add(new FloatMenu(options));
         }
@@ -289,6 +294,7 @@ namespace ColonyCouncil
                     Messages.Message(said, MessageTypeDefOf.SilentInput, false);
                 }));
             PortraitDelete.AddOptions(p, options);
+            options.Add(new FloatMenuOption("CC_FxNow_Menu".Translate().Resolve(), () => Window_PortraitFxNow.Open()));
             options.Add(new FloatMenuOption("CC_Portrait_RimfolkSettings".Translate().Resolve(), () => SettingsWindow.Open("CC_SetSec_Portraits")));
             Find.WindowStack.Add(new FloatMenu(options));
         }

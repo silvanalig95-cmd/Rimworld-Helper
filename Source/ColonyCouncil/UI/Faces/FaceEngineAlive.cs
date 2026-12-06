@@ -290,7 +290,8 @@ namespace ColonyCouncil
         {
             if (!BackdropAliveOn || look == null) return;
             EaseAlive(look);
-            if (aliveHaze < 0.01f) return;
+            // The haze switched off in the window "Effects showing now" (PortraitFxNow.cs).
+            if (aliveHaze < 0.01f || PortraitFxOff.Haze) return;
             MakeWeatherTiles();
             float t = Clock, w = local.width;
             PortraitLifeMath.Shift(0.3f, depthX, depthY, depth, w, out float dx, out float dy);

@@ -81,6 +81,7 @@
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/PortraitLifeMath.cs" Link="PortraitLifeMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/PortraitEffectsMath.cs" Link="PortraitEffectsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/PortraitFxMath.cs" Link="PortraitFxMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/UI/Faces/PortraitFxNowMath.cs" Link="PortraitFxNowMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/PortraitPersonMath.cs" Link="PortraitPersonMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/BackdropMath.cs" Link="BackdropMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/PortraitFolderMath.cs" Link="PortraitFolderMath.cs" />

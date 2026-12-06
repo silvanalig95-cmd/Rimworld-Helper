@@ -969,6 +969,12 @@ namespace ColonyCouncil
         public string portraitPaintedConditionsOn = PortraitLifeMath.ConditionsOnByDefault;
         /// <summary>Phase 6: the backdrop behind the large portrait alive: the weather outdoors, a fire's flicker indoors.</summary>
         public bool portraitBackdropAlive = true;
+        /// <summary>
+        /// The large portrait's effects switched off from the window "Effects showing now" (UI/Faces/PortraitFxNow.cs), their
+        /// words with commas between (PortraitFxNowMath.Keys): none by default. Kept as the words switched off, so an effect
+        /// added later is drawn.
+        /// </summary>
+        public string portraitFxOff = "";
         /// <summary>The player's portrait library folder (records.xml and the pictures, UI/Faces/PortraitFolder.cs); empty: none.</summary>
         public string portraitFolder = "";
         /// <summary>A painted picture deleted for good from the large portrait's menu: its files moved to the bin next to the library folder (the default), or deleted (UI/Faces/PortraitDelete.cs).</summary>
@@ -1507,6 +1513,8 @@ namespace ColonyCouncil
                 portraitPaintedConditionsOn ??= PortraitLifeMath.ConditionsOnByDefault;
             }
             Scribe_Values.Look(ref portraitBackdropAlive, "portraitBackdropAlive", true);
+            Scribe_Values.Look(ref portraitFxOff, "portraitFxOff", "");
+            if (Scribe.mode == LoadSaveMode.LoadingVars) portraitFxOff ??= "";
             Scribe_Values.Look(ref portraitDelete, "portraitDelete", PortraitDeleteMode.Bin);
             Scribe_Values.Look(ref hudShown, "hudShown", true);
             Scribe_Values.Look(ref hudLock, "hudLock", false);

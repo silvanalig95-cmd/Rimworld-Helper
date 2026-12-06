@@ -90,6 +90,8 @@ namespace ColonyCouncil
             // them jump.
             public double snowDown, snowSide;
             public float cloudRun;
+            // What the effects were last read from, for the window "Effects showing now" (FaceEngineFxNow.cs).
+            public PortraitFxScene scene;
         }
 
         private static readonly Dictionary<int, FxView> fxViews = new Dictionary<int, FxView>();
@@ -148,6 +150,7 @@ namespace ColonyCouncil
             }
             var t = PortraitFxMath.Targets(s);
             Array.Copy(t, v.target, t.Length);
+            v.scene = s;
             v.day = s.day;
             v.windRight = PortraitFxMath.WindRight(s.day);
             v.wind = s.wind;
@@ -315,11 +318,13 @@ namespace ColonyCouncil
             float now = Clock;
             float dt = fresh || v.clock < 0f ? 0f : Mathf.Clamp(now - v.clock, 0f, 0.1f);
             v.clock = now;
+            // An effect switched off in the window "Effects showing now" goes as it would go when its weather ends.
+            var off = PortraitFxOff.SceneFlags;
             if (fresh)
             {
                 for (int i = 0; i < PortraitFxMath.Count; i++)
                 {
-                    v.level[i] = v.target[i];
+                    v.level[i] = off[i] ? 0f : v.target[i];
                     v.fade[i] = 1f;
                 }
                 v.slant = PortraitFxMath.Slant(v.wind, now, pawn, v.version[(int)PortraitFx.Rain] == 4);
@@ -331,7 +336,7 @@ namespace ColonyCouncil
             }
             for (int i = 0; i < PortraitFxMath.Count; i++)
             {
-                v.level[i] = PortraitFxMath.Approach((PortraitFx)i, v.level[i], v.target[i], dt);
+                v.level[i] = PortraitFxMath.Approach((PortraitFx)i, v.level[i], off[i] ? 0f : v.target[i], dt);
                 if (v.fade[i] < 1f) v.fade[i] = Mathf.Min(1f, v.fade[i] + dt / 3f);
             }
             v.slant = PortraitFxMath.Ease(v.slant, PortraitFxMath.Slant(v.wind, now, pawn, v.version[(int)PortraitFx.Rain] == 4), dt, 1.2f);
@@ -1427,6 +1432,7 @@ namespace ColonyCouncil
                 FxFrontNear(local, v);
                 // The edges sinking into the dark take the place of the darker corners as the dark comes on.
                 float corners = PortraitFxMath.Corners(BackdropAliveOn, lv) * FxEdges(local, v);
+                if (PortraitFxOff.Corners) corners = 0f;
                 if (corners > 0.01f)
                 {
                     GUI.color = FxPaint(0, 0, 0, corners);
@@ -2145,7 +2151,10 @@ namespace ColonyCouncil
         /// version's flickers and gone in under a second (<see cref="PortraitFxMath.Strike"/>, the preview page's), or the map's
         /// own flash as the version shows it, whichever is brighter.
         /// </summary>
-        private static float FxFlashNow(FxView v)
+        private static float FxFlashNow(FxView v) => PortraitFxOff.Scene(PortraitFx.Lightning) ? 0f : FxFlashSeen(v);
+
+        /// <summary>How bright the map's lightning shows on the picture now, its switch in the window "Effects showing now" aside.</summary>
+        private static float FxFlashSeen(FxView v)
         {
             if (!v.open) return 0f;
             int ver = PortraitFxMath.Version(v.pawn, v.weatherSpell, PortraitFx.Lightning, 6);

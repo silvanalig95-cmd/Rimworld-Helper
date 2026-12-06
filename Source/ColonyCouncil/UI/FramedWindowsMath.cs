@@ -147,6 +147,8 @@ namespace ColonyCouncil
             new FrameKey("GuestCheck", 420f, 360f),
             // About a painted picture (UI/Faces/PortraitAboutWindow.cs): the picture beside its record at the least width; the rest scrolls.
             new FrameKey("PortraitAbout", 560f, 420f),
+            // The effects drawn on the large portrait now (UI/Faces/PortraitFxNow.cs): one row's name, bar, pill and switch; the rest scrolls.
+            new FrameKey("PortraitFxNow", 440f, 360f),
             // Counting the looks (UI/Faces/LooksCensus.cs): its steps, two meters, the kind or creature being made, and the last
             // cell drawn where there is room.
             new FrameKey("LooksCensus", 480f, 400f),
