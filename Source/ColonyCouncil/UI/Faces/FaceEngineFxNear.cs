@@ -794,9 +794,6 @@ namespace ColonyCouncil
             }
         }
 
-        // How long a sleeper's breath is by version (none for a still sleep and a candle's flicker).
-        private static readonly float[] fxSleepBreath = { 5.2f, 6.8f, 0f, 4.4f, 0f };
-
         /// <summary>
         /// In front of the person: a fire's warm light over the picture from its side, a broad glow from where it burns as the
         /// preview page's hearth lit the whole picture; and asleep's lowered light over all, darkest at the edges.
@@ -818,14 +815,11 @@ namespace ColonyCouncil
             });
             FxEach(v, PortraitFx.Asleep, (ver, a) =>
             {
-                // The light lowered round them, breathing slowly at the version's own pace (or a candle's flicker).
-                float p = fxSleepBreath[ver % 5];
-                float breath = p > 0f ? 0.85f + 0.15f * Mathf.Sin(Clock * 6.283f / p) : ver % 5 == 4 ? 0.9f + 0.1f * PortraitFxMath.FireFlicker(1, Clock, v.pawn) : 1f;
-                var dim = ver % 5 == 4 ? FxPaint(40, 26, 14) : FxPaint(10, 15, 40);
-                FxFill(local, dim, (ver % 5 == 1 ? 0.3f : 0.24f) * a * breath);
-                dim.a = (ver % 5 == 1 ? 0.5f : 0.36f) * a * breath;
-                GUI.color = dim;
-                GUI.DrawTexture(local, PortraitFxSprites.Vignette);
+                // The light lowered over the whole picture, as the proposals page's sleeper (deep blue at 0.35), each version
+                // its own night: blue, near black, grey, a moonlit blue, a lamp's brown that flickers a little. The breath is
+                // in the picture itself (FacePoseMath.Breath), slower and deeper while they sleep.
+                float flick = ver % 5 == 4 ? 0.9f + 0.1f * PortraitFxMath.FireFlicker(1, Clock, v.pawn) : 1f;
+                FxFill(local, FxPaint(fxSleepTints[ver % 5]), (ver % 5 == 1 ? 0.4f : 0.35f) * a * flick);
             });
         }
 
@@ -1037,11 +1031,7 @@ namespace ColonyCouncil
 
                 FxEach(v, PortraitFx.Asleep, (ver, a) =>
                 {
-                    // The light lowered over the whole picture, as the proposals page's sleeper (deep blue at 0.35), each
-                    // version its own night: blue, near black, grey, a moonlit blue with light on the top, a lamp's brown.
-                    var sleep = fxSleepTints[ver % 5];
-                    GUI.color = FxPaint(sleep, (ver % 5 == 1 ? 0.4f : 0.35f) * a);
-                    GUI.DrawTexture(at, BaseContent.WhiteTex);
+                    // The whole picture is lowered in front (FxFrontNear); the moonlit version also lays the moon's light on the top of them.
                     if (ver % 5 == 3) Mask(m.top, FxPaint(200, 214, 255), 0.25f * a);
                 });
 

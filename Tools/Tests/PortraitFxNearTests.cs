@@ -112,7 +112,7 @@ public static class PortraitFxNearTests
         C(frozen.Contains("Mask(m.top, ice, 0.95f") && frozen.Contains("Mask(m.rimL, ice, 0.95f") && frozen.Contains("Mask(m.rimR, ice, 0.95f"), "frost white on every edge at the page's 0.95");
         C(sick.Contains("Mask(m.head ?? m.body, FxPaint(fxSickTints[sv]), 0.32f") && near2.Contains("new Color32(150, 185, 120, 255)"), "sick: the page's green on the face at 0.32");
         C(bleed.Contains("Wound(m, n.blood, bv, a)") && near2.Contains("PortraitFxSprites.Line") && near2.Contains("fxBleedRun"), "bleeding: a cut, the blood running from it and a stain");
-        C(sleep.Contains("GUI.DrawTexture(at, BaseContent.WhiteTex)") && near2.Contains("new Color32(10, 15, 40, 255)"), "asleep: the light lowered over the whole picture, as the page's");
+        C(sleep.Contains("FxFill(local, FxPaint(fxSleepTints[ver % 5]), (ver % 5 == 1 ? 0.4f : 0.35f)") && near2.Contains("new Color32(10, 15, 40, 255)") && !near2.Contains("GUI.DrawTexture(at, BaseContent.WhiteTex)"), "asleep: the light lowered once over the whole picture, as the page's");
     }
 
     public static int Run(string root, Action<bool, string> check)
