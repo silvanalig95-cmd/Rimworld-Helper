@@ -17,7 +17,7 @@ namespace ColonyCouncil
     internal static class PortraitFxSprites
     {
         public static Texture2D Streak, StreakSoft, Line, Dot, Soft, Bokeh, Star, Clump, Pellet, PelletRough, Twig, Smear, Curtain, SideGlow, TopFade, BottomFade, Vignette, Corners, Ring,
-            Blob, DarkAround;
+            Blob, DarkAround, EdgesDark;
         public static Texture2D[] Leaves, Petals, Moths, Ash, Bolts, Hazes, Rainbows, SnowSheets;
 
         /// <summary>Quiet Wonders' own pictures for an effect, where it is on and found ("leaf", "petal", "firefly", "moth", "snow"); empty otherwise.</summary>
@@ -119,6 +119,8 @@ namespace ColonyCouncil
             Corners = A("Corners", 80, 100, (u, v) => PortraitFxMath.CornerShade((u + 1f) / 2f, (1f - v) / 2f, 1.25f));
             // The preview page's unnatural darkness closing in round the head (PortraitFxMath.DarkAround).
             DarkAround = A("DarkAround", 80, 100, (u, v) => PortraitFxMath.DarkAround((u + 1f) / 2f, (1f - v) / 2f, 1.25f));
+            // The options page's edges sinking into the dark round the face (PortraitFxMath.EdgeShade), its middle drawn on the face.
+            EdgesDark = A("EdgesDark", 128, 128, (u, v) => PortraitFxMath.EdgeShade(R(u, v) * PortraitFxMath.EdgeTexHalf / PortraitFxMath.EdgeReach));
             // A cloud's shadow as the preview page laid it: full within a fifth of its radius, fading evenly to nothing at its edge.
             Blob = A("Blob", 64, 64, (u, v) => 1f - Mathf.Clamp01((R(u, v) - 0.2f) / 0.8f));
             Curtain = A("Curtain", 64, 64, (u, v) =>

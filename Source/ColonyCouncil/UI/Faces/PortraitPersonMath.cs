@@ -452,6 +452,260 @@ namespace ColonyCouncil
             return px;
         }
 
+        // ---------------- A lamp's light ----------------
+
+        /// <summary>
+        /// A lamp's light at its full strength on the person, beside it (the options page's lamp at their side: 0.4 of its colour,
+        /// a little more here as the light fades across them sooner than the page's gradient).
+        /// </summary>
+        public const float LampLight = 0.45f;
+
+        /// <summary>Lamps all round or overhead: their light on the top of the head and the shoulders (the options page's: about 0.38).</summary>
+        public const float LampAbove = 0.4f;
+
+        /// <summary>How far down the person a light from above reaches before it is gone, as a share of their height (the options page's: just past the shoulders).</summary>
+        public const float AboveReach = 0.5f;
+
+        /// <summary>
+        /// The picture <paramref name="w"/> by <paramref name="h"/> (RGBA, rows from the foot) as lit from above in a colour at a
+        /// strength <paramref name="k"/>: each pixel its own colour with the light's added, its alpha the picture's times how much
+        /// of the light reaches its row, full at the top of the person (the first row from the top they fill) and gone
+        /// <see cref="AboveReach"/> of their height below it. Laid over the picture at a strength, as <see cref="Lit"/>.
+        /// </summary>
+        public static byte[] LitAbove(byte[] rgba, int w, int h, byte r, byte g, byte b, float k)
+        {
+            if (rgba == null || w <= 0 || h <= 0 || rgba.Length < w * h * 4) return null;
+            int top = -1, foot = 0;
+            for (int y = h - 1; y >= 0 && top < 0; y--)
+                for (int x = 0; x < w; x++)
+                    if (rgba[(y * w + x) * 4 + 3] >= 77)
+                    {
+                        top = y;
+                        break;
+                    }
+            if (top < 0) return null;
+            float reach = Math.Max(1f, AboveReach * (top - foot + 1));
+            int ar = (int)Math.Round(r * k), ag = (int)Math.Round(g * k), ab = (int)Math.Round(b * k);
+            var px = new byte[w * h * 4];
+            for (int y = 0; y < h; y++)
+            {
+                float down = top - y;
+                float here = down <= 0f ? 1f : Math.Max(0f, 1f - down / reach);
+                if (here <= 0f) continue;
+                for (int x = 0; x < w; x++)
+                {
+                    int i = (y * w + x) * 4;
+                    int alpha = (int)Math.Round(rgba[i + 3] * here);
+                    if (alpha <= 0) continue;
+                    px[i] = (byte)Math.Min(255, rgba[i] + ar);
+                    px[i + 1] = (byte)Math.Min(255, rgba[i + 1] + ag);
+                    px[i + 2] = (byte)Math.Min(255, rgba[i + 2] + ab);
+                    px[i + 3] = (byte)alpha;
+                }
+            }
+            return px;
+        }
+
+        // ---------------- The dark ----------------
+
+        /// <summary>How much the dark parts are taken down more than the light ones (the options page: the picture multiplied by itself at 0.55).</summary>
+        public const float DarkCurve = 0.55f;
+
+        /// <summary>How much colour the dark takes away (the options page: a quarter).</summary>
+        public const float DarkGrey = 0.25f;
+
+        /// <summary>What is left of each colour in the dark, a touch of night blue (the options page's (140, 146, 172) of 255).</summary>
+        public const byte DarkR = 140, DarkG = 146, DarkB = 172;
+
+        /// <summary>
+        /// The picture's own colours in the dark (the options page's "own colours darkened", the player's pick of 6 December
+        /// 2026: "I want a darker room at night to replace what is now"): each channel taken down by a curve that lowers the
+        /// dark parts most (<see cref="DarkCurve"/>), a quarter of the colour taken away, then what is left of the light in the
+        /// night's colour (<see cref="DarkR"/>, <see cref="DarkG"/>, <see cref="DarkB"/>). Its alpha is the picture's. Laid over
+        /// the picture at a strength it darkens the person that much and nothing else: no paint, so nothing turns grey.
+        /// </summary>
+        public static byte[] Dark(byte[] rgba, int w, int h)
+        {
+            if (rgba == null || w <= 0 || h <= 0 || rgba.Length < w * h * 4) return null;
+            var px = new byte[w * h * 4];
+            for (int i = 0; i < w * h * 4; i += 4)
+            {
+                byte alpha = rgba[i + 3];
+                if (alpha == 0) continue;
+                DarkColour(rgba[i], rgba[i + 1], rgba[i + 2], out px[i], out px[i + 1], out px[i + 2]);
+                px[i + 3] = alpha;
+            }
+            return px;
+        }
+
+        /// <summary>One colour in the dark, as <see cref="Dark"/> takes it down.</summary>
+        public static void DarkColour(byte r, byte g, byte b, out byte dr, out byte dg, out byte db)
+        {
+            float Curve(byte c)
+            {
+                float v = c / 255f;
+                return (1f - DarkCurve) * v + DarkCurve * v * v;
+            }
+            float cr = Curve(r), cg = Curve(g), cb = Curve(b);
+            float luma = 0.3f * cr + 0.59f * cg + 0.11f * cb;
+            cr += (luma - cr) * DarkGrey;
+            cg += (luma - cg) * DarkGrey;
+            cb += (luma - cb) * DarkGrey;
+            dr = Byte(cr * DarkR / 255f);
+            dg = Byte(cg * DarkG / 255f);
+            db = Byte(cb * DarkB / 255f);
+        }
+
+        // ---------------- Sickness on the skin ----------------
+
+        /// <summary>How an illness shows on the skin: pale, flushed with fever, or pale and cold with chills.</summary>
+        public const int SkinPale = 0, SkinFever = 1, SkinChills = 2;
+
+        /// <summary>How much farther round the head than its oval the skin is looked for (the neck and the ears).</summary>
+        public const float SkinRound = 1.35f;
+
+        /// <summary>
+        /// The colour of the skin in the picture: the most common colour in the middle of the head's oval (where the face is),
+        /// leaving out the darkest (hair, brows, the eyes' pupils) and near white (the eyes' whites, shine), averaged over that
+        /// colour and those close to it. False where too little of the middle is the person (a helmet's visor, a picture
+        /// without a clear face).
+        /// </summary>
+        public static bool SkinRef(byte[] rgba, int w, int h, float headU, float headV, float headShare, out byte r, out byte g, out byte b)
+        {
+            r = g = b = 0;
+            if (rgba == null || w <= 0 || h <= 0 || rgba.Length < w * h * 4) return false;
+            HeadOval(w, h, headU, headV, headShare, out float cx, out float cy, out float rx, out float ry);
+            var bins = new int[4096];
+            int x0 = Math.Max(0, (int)(cx - rx * 0.5f)), x1 = Math.Min(w - 1, (int)(cx + rx * 0.5f));
+            // The middle of the oval, a little below its centre (the face rather than the hair over it).
+            float my = cy - ry * 0.1f;
+            int y0 = Math.Max(0, (int)(my - ry * 0.45f)), y1 = Math.Min(h - 1, (int)(my + ry * 0.45f));
+            int seen = 0;
+            for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1; x++)
+            {
+                int i = (y * w + x) * 4;
+                if (rgba[i + 3] < 200) continue;
+                int cr = rgba[i], cg = rgba[i + 1], cb = rgba[i + 2];
+                int lum = (3 * cr + 6 * cg + cb) / 10;
+                if (lum < 40 || cr > 245 && cg > 245 && cb > 245) continue;
+                bins[(cr >> 4) << 8 | (cg >> 4) << 4 | cb >> 4]++;
+                seen++;
+            }
+            if (seen < 24) return false;
+            int best = 0;
+            for (int i = 1; i < bins.Length; i++)
+                if (bins[i] > bins[best]) best = i;
+            int br = best >> 8, bg = best >> 4 & 15, bb = best & 15;
+            long sr = 0, sg = 0, sb = 0, n = 0;
+            for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1; x++)
+            {
+                int i = (y * w + x) * 4;
+                if (rgba[i + 3] < 200) continue;
+                int cr = rgba[i], cg = rgba[i + 1], cb = rgba[i + 2];
+                if (Math.Abs((cr >> 4) - br) > 1 || Math.Abs((cg >> 4) - bg) > 1 || Math.Abs((cb >> 4) - bb) > 1) continue;
+                sr += cr;
+                sg += cg;
+                sb += cb;
+                n++;
+            }
+            if (n == 0) return false;
+            r = (byte)(sr / n);
+            g = (byte)(sg / n);
+            b = (byte)(sb / n);
+            return true;
+        }
+
+        /// <summary>
+        /// How much a colour is the skin's (0 to 1): close to it in hue and how strong its colour is (the shares of red and green
+        /// in it, which the light and shadow on a face change little), and neither far darker nor far lighter.
+        /// </summary>
+        public static float SkinWeight(int r, int g, int b, int sr, int sg, int sb)
+        {
+            float sum = r + g + b + 1f, ssum = sr + sg + sb + 1f;
+            float dr = r / sum - sr / ssum, dg = g / sum - sg / ssum;
+            float d = (float)Math.Sqrt(dr * dr + dg * dg);
+            float lum = 0.3f * r + 0.59f * g + 0.11f * b + 1f, slum = 0.3f * sr + 0.59f * sg + 0.11f * sb + 1f;
+            float ratio = lum / slum;
+            return (1f - Smooth(0.025f, 0.06f, d)) * Smooth(0.25f, 0.4f, ratio) * (1f - Smooth(1.6f, 2.1f, ratio));
+        }
+
+        /// <summary>One colour of the skin as an illness shows on it: paler (half its colour gone, toward an ashen pale), flushed toward a feverish red, or pale and cold.</summary>
+        public static void SkinColour(int look, byte r, byte g, byte b, out byte sr, out byte sg, out byte sb)
+        {
+            float cr = r, cg = g, cb = b;
+            if (look == SkinFever)
+            {
+                cr += (226f - cr) * 0.32f;
+                cg += (112f - cg) * 0.32f;
+                cb += (92f - cb) * 0.32f;
+            }
+            else
+            {
+                float luma = 0.3f * cr + 0.59f * cg + 0.11f * cb;
+                cr += (luma - cr) * 0.55f;
+                cg += (luma - cg) * 0.55f;
+                cb += (luma - cb) * 0.55f;
+                bool cold = look == SkinChills;
+                cr += ((cold ? 214f : 226f) - cr) * 0.3f;
+                cg += ((cold ? 218f : 218f) - cg) * 0.3f;
+                cb += ((cold ? 222f : 196f) - cb) * 0.3f;
+            }
+            sr = Byte(cr / 255f);
+            sg = Byte(cg / 255f);
+            sb = Byte(cb / 255f);
+        }
+
+        /// <summary>
+        /// The person's skin as an illness shows on it (the options page's pale skin, fever and chills, the player's pick of 6
+        /// December 2026: "I don't want the green thickness effect anymore"): only the pixels of the skin's own colour
+        /// (<see cref="SkinRef"/>, <see cref="SkinWeight"/>) within <see cref="SkinRound"/> of the head's oval, changed by
+        /// <see cref="SkinColour"/>; everything else clear, so hair, clothes and the backdrop stay as they are. Null where the
+        /// skin can't be told.
+        /// </summary>
+        public static byte[] Skin(byte[] rgba, int w, int h, float headU, float headV, float headShare, int look)
+        {
+            if (!SkinRef(rgba, w, h, headU, headV, headShare, out byte kr, out byte kg, out byte kb)) return null;
+            HeadOval(w, h, headU, headV, headShare, out float cx, out float cy, out float rx, out float ry);
+            rx *= SkinRound;
+            ry *= SkinRound;
+            var px = new byte[w * h * 4];
+            int x0 = Math.Max(0, (int)(cx - rx)), x1 = Math.Min(w - 1, (int)(cx + rx)), y0 = Math.Max(0, (int)(cy - ry)), y1 = Math.Min(h - 1, (int)(cy + ry));
+            for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1; x++)
+            {
+                int i = (y * w + x) * 4;
+                byte alpha = rgba[i + 3];
+                if (alpha == 0) continue;
+                float dx = (x + 0.5f - cx) / rx, dy = (y + 0.5f - cy) / ry;
+                float round = 1f - Smooth(0.75f, 1f, (float)Math.Sqrt(dx * dx + dy * dy));
+                if (round <= 0f) continue;
+                float weight = round * SkinWeight(rgba[i], rgba[i + 1], rgba[i + 2], kr, kg, kb);
+                if (weight <= 0.01f) continue;
+                SkinColour(look, rgba[i], rgba[i + 1], rgba[i + 2], out px[i], out px[i + 1], out px[i + 2]);
+                px[i + 3] = (byte)Math.Round(alpha * weight);
+            }
+            return px;
+        }
+
+        /// <summary>The head's oval in the picture's pixels (rows from the foot), from its layout, as <see cref="Head"/> draws it.</summary>
+        private static void HeadOval(int w, int h, float headU, float headV, float headShare, out float cx, out float cy, out float rx, out float ry)
+        {
+            if (!(headShare > 0.02f) || headShare > 1f || float.IsNaN(headU) || float.IsNaN(headV))
+            {
+                headU = 0.5f;
+                headV = 0.3f;
+                headShare = 0.3f;
+            }
+            cx = headU * w;
+            cy = (1f - headV) * h;
+            rx = Math.Max(2f, PortraitLifeMath.HeadReachX * headShare * h);
+            ry = Math.Max(2f, PortraitLifeMath.HeadReachY * headShare * h);
+        }
+
+        private static byte Byte(float share) => (byte)Math.Max(0, Math.Min(255, (int)Math.Round(share * 255f)));
+
         private static float Smooth(float lo, float hi, float x)
         {
             float t = Math.Max(0f, Math.Min(1f, (x - lo) / (hi - lo)));

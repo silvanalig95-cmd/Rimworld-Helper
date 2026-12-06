@@ -469,7 +469,8 @@ namespace ColonyCouncil
                             cap = PortraitGpu.Make(parts.maskPx[4], mw, mh, "RimfolkPortraitMaskCap"), sideL = PortraitGpu.Make(parts.maskPx[5], mw, mh, "RimfolkPortraitMaskSideLeft"),
                             sideR = PortraitGpu.Make(parts.maskPx[6], mw, mh, "RimfolkPortraitMaskSideRight"), drips = parts.masks.drips, tops = parts.masks.tops,
                             face = parts.masks.face, runs = parts.masks.runs, head = PortraitGpu.Make(parts.maskPx[7], mw, mh, "RimfolkPortraitMaskHead"),
-                            personPx = parts.person, pw = w, ph = h, left = parts.left, right = parts.right
+                            personPx = parts.person, pw = w, ph = h, left = parts.left, right = parts.right,
+                            headU = lay.headU, headV = lay.headV, headShare = lay.headH
                         };
                     }
                     staged.Add(s);

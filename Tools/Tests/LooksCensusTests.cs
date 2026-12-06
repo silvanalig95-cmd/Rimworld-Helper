@@ -327,8 +327,14 @@ public static class LooksCensusTests
             "a hair marked as worded by its tags reads otherwise without them");
         var byName = hairs.ToDictionary(r => r["defName"]);
         var bald = hairs.Where(r => r["word"] == "bald").Select(r => r["defName"]).OrderBy(x => x, StringComparer.Ordinal).ToList();
-        C(bald.SequenceEqual(new[] { "Bald", "PatchyShave", "RoughShave", "Shaved" }) && bald.All(d => byName[d]["wordFrom"] == "words"),
-            "only the truly hairless styles read bald, by their own words (" + string.Join(", ", bald) + ")");
+        // Bald by their own words, or measured bald on the player's census (6 December 2026) where the picture shows a shaved or
+        // bare head (a buzz, a shaved head with a knot or stripes, a saurid's bare head with ridges).
+        var byWords = bald.Where(d => byName[d]["wordFrom"] == "words").ToList();
+        var measuredBald = bald.Where(d => byName[d]["wordFrom"] != "words").ToList();
+        C(byWords.SequenceEqual(new[] { "Bald", "PatchyShave", "RoughShave", "Shaved" })
+          && measuredBald.All(d => byName[d]["wordFrom"] == "texture" && byName[d]["measured"] == "bald"
+                                   && new[] { "shaved", "buzzed", "bare", "ridges" }.Any(w => byName[d]["looks"].Contains(w))),
+            "only the hairless styles read bald: by their own words, or measured so where the picture shows a shaved or bare head (" + string.Join(", ", bald) + ")");
         var geneHairs = hairs.Where(r => r["defName"].StartsWith("VRE_", StringComparison.Ordinal) && Tags(r).Contains("Shaved")).ToList();
         C(geneHairs.Count == 47 && geneHairs.All(r => r["word"] != "bald"),
             "Vanilla Races Expanded's 47 gene hairs with the game's Shaved tags are not bald (" + geneHairs.Count + ")");

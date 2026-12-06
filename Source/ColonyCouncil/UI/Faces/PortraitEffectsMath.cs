@@ -22,6 +22,8 @@ namespace ColonyCouncil
         public bool breaking;
         /// <summary>The worst illness or infection, as its share of the way to death (0 to 1).</summary>
         public float sick;
+        /// <summary>How the worst illness shows on the skin (<see cref="PortraitEffectsMath.SickLook"/>).</summary>
+        public byte sickLook;
         /// <summary>Hypothermia's, heatstroke's and malnutrition's severity (0 to 1).</summary>
         public float cold, heat, hunger;
         /// <summary>The rest need's level (1 rested).</summary>
@@ -175,7 +177,10 @@ namespace ColonyCouncil
         /// small) and the slow wobble of the drunk or high; <paramref name="lean"/> in degrees about the foot,
         /// <paramref name="dx"/> as a share of the portrait's width.
         /// </summary>
-        public static void Shake(PortraitEffectLevels e, float clock, int seed, out float lean, out float dx)
+        public static void Shake(PortraitEffectLevels e, float clock, int seed, out float lean, out float dx) => Shake(e, 0f, clock, seed, out lean, out dx);
+
+        /// <summary>As <see cref="Shake(PortraitEffectLevels, float, int, out float, out float)"/>, with the shiver of chills at <paramref name="chills"/> (0 to 1).</summary>
+        public static void Shake(PortraitEffectLevels e, float chills, float clock, int seed, out float lean, out float dx)
         {
             float s = seed % 11;
             float tremble = Clamp01((e.stress - 0.5f) / 0.5f);
@@ -183,6 +188,55 @@ namespace ColonyCouncil
             dx = tremble * 0.0025f * (float)Math.Sin(clock * 37.0 + s);
             lean += e.high * 1.6f * (float)Math.Sin(clock * 1.1 + s);
             dx += e.high * 0.006f * (float)Math.Sin(clock * 0.7 + s);
+            dx += Shiver(clock, seed) * Clamp01(chills);
+        }
+
+        // ---------------- How an illness shows ----------------
+
+        /// <summary>How an illness shows on the skin: pale; flushed with fever (and sweat); pale and cold with a shiver; chills and fever by turns.</summary>
+        public const byte SickPale = 0, SickFever = 1, SickChills = 2, SickBoth = 3;
+
+        /// <summary>
+        /// How an illness shows, by its name and label (any mod's too): the flu, the plague, an infection, a fever or a pox
+        /// flushed; malaria chills and fever by turns; anything named for chills cold; the rest (food poisoning, worms,
+        /// parasites, sleeping sickness, lung rot ...) pale.
+        /// </summary>
+        public static byte SickLook(string defName, string label)
+        {
+            string n = ((defName ?? "") + " " + (label ?? "")).ToLowerInvariant();
+            if (n.Contains("malaria")) return SickBoth;
+            if (n.Contains("chill") || n.Contains("shiver")) return SickChills;
+            foreach (var w in FeverWords)
+                if (n.Contains(w)) return SickFever;
+            return SickPale;
+        }
+
+        private static readonly string[] FeverWords = { "flu", "plague", "infection", "fever", "pox", "pneumonia", "sepsis", "typhus" };
+
+        /// <summary>
+        /// For an illness that brings chills and fever by turns, how much it is the chills now (1) or the fever (0): forty
+        /// seconds round, the chills for about fifteen, the fever for about fifteen, each fading into the other; the person's
+        /// own place in the round.
+        /// </summary>
+        public static float ChillShare(float clock, int seed)
+        {
+            double p = clock / 40.0 + (seed % 7) * 0.13;
+            p -= Math.Floor(p);
+            if (p < 0.4) return 1f;
+            if (p < 0.5) return (float)(1.0 - (p - 0.4) / 0.1);
+            if (p < 0.9) return 0f;
+            return (float)((p - 0.9) / 0.1);
+        }
+
+        /// <summary>
+        /// A shiver of the whole person (the options page's chills): a quick small shake across, a second or so long, every
+        /// three and a half seconds, as a share of the picture's width at its strongest (0.0035).
+        /// </summary>
+        public static float Shiver(float clock, int seed)
+        {
+            double t = clock + (seed % 5) * 0.7, ph = t % 3.6;
+            if (ph >= 1.1) return 0f;
+            return (float)(Math.Sin(t * 55.0) * 0.0035 * Math.Sin(ph / 1.1 * Math.PI));
         }
 
         // ---------------- The textures' shapes (each made once) ----------------

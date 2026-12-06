@@ -28,8 +28,11 @@ namespace ColonyCouncil
             public byte[] personPx;
             public int pw, ph;
             public float left, right = 1f;
+            /// <summary>Where the picture's layout puts the head, for the skin found round it.</summary>
+            public float headU = 0.5f, headV = 0.3f, headShare = 0.3f;
             public readonly Dictionary<string, Texture2D> lit = new Dictionary<string, Texture2D>(StringComparer.Ordinal);
-            public readonly HashSet<string> litPending = new HashSet<string>(StringComparer.Ordinal);
+            public readonly Dictionary<string, int> litUsed = new Dictionary<string, int>(StringComparer.Ordinal);
+            public readonly HashSet<string> litPending = new HashSet<string>(StringComparer.Ordinal), litFailed = new HashSet<string>(StringComparer.Ordinal);
             public bool gone;
 
             public void Destroy()
@@ -42,6 +45,7 @@ namespace ColonyCouncil
                     if (t != null)
                         UnityEngine.Object.Destroy(t);
                 lit.Clear();
+                litUsed.Clear();
                 personPx = null;
             }
         }
@@ -49,8 +53,11 @@ namespace ColonyCouncil
         /// <summary>How deeply a person is asleep in their portrait's effects now (0 awake), for their breath.</summary>
         private static float FxAsleep(int pawn) => fxViews.TryGetValue(pawn, out var v) ? v.level[(int)PortraitFx.Asleep] : 0f;
 
-        /// <summary>How many lights a person's picture keeps made at once (a fire on each side, the sun, the moon, a version fading over another).</summary>
-        private const int LitMost = 6;
+        /// <summary>
+        /// How many copies of a person's picture are kept made at once (a light from each side, from above, the dark, the skin
+        /// as an illness shows on it, a version fading over another); past that the one used longest ago goes.
+        /// </summary>
+        private const int LitMost = 8;
 
         /// <summary>
         /// The person lit from one side in a colour at a strength (<see cref="PortraitPersonMath.Lit"/>), made once on a worker
@@ -60,25 +67,71 @@ namespace ColonyCouncil
         {
             if (m == null || m.gone) return null;
             string key = (fromLeft ? "L" : "R") + r + "," + g + "," + b + "," + Mathf.RoundToInt(k * 100f);
-            if (m.lit.TryGetValue(key, out var tex)) return tex;
-            if (m.personPx == null || m.litPending.Contains(key) || m.litPending.Count > 1) return null;
+            float left = m.left, right = m.right;
+            return FxMade(m, key, (px, w, h) => PortraitPersonMath.Lit(px, w, h, left, right, fromLeft, r, g, b, k));
+        }
+
+        /// <summary>The person lit from above in a colour at a strength (<see cref="PortraitPersonMath.LitAbove"/>): lamps all round or overhead.</summary>
+        private static Texture2D FxLitAbove(StagedMasks m, byte r, byte g, byte b, float k) =>
+            FxMade(m, "A" + r + "," + g + "," + b + "," + Mathf.RoundToInt(k * 100f), (px, w, h) => PortraitPersonMath.LitAbove(px, w, h, r, g, b, k));
+
+        /// <summary>The person's own colours in the dark (<see cref="PortraitPersonMath.Dark"/>).</summary>
+        private static Texture2D FxDarkCopy(StagedMasks m) => FxMade(m, "D", (px, w, h) => PortraitPersonMath.Dark(px, w, h));
+
+        /// <summary>The person's skin as an illness shows on it (<see cref="PortraitPersonMath.Skin"/>); null where the skin can't be told.</summary>
+        private static Texture2D FxSkin(StagedMasks m, int look)
+        {
+            if (m == null || m.gone) return null;
+            float u = m.headU, hv = m.headV, share = m.headShare;
+            return FxMade(m, "S" + look, (px, w, h) => PortraitPersonMath.Skin(px, w, h, u, hv, share, look));
+        }
+
+        /// <summary>
+        /// A copy of the person's picture made once by <paramref name="make"/> on a worker and kept with their picture by its
+        /// <paramref name="key"/>; null until it is made, and for good where it can't be (nothing to show).
+        /// </summary>
+        private static Texture2D FxMade(StagedMasks m, string key, Func<byte[], int, int, byte[]> make)
+        {
+            if (m == null || m.gone) return null;
+            if (m.lit.TryGetValue(key, out var tex))
+            {
+                m.litUsed[key] = Time.frameCount;
+                return tex;
+            }
+            if (m.personPx == null || m.litPending.Contains(key) || m.litFailed.Contains(key) || m.litPending.Count > 1) return null;
             var px = m.personPx;
             int w = m.pw, h = m.ph;
-            float left = m.left, right = m.right;
             m.litPending.Add(key);
-            PortraitStore.Run(() => PortraitPersonMath.Lit(px, w, h, left, right, fromLeft, r, g, b, k), (made, ex) =>
+            PortraitStore.Run(() => make(px, w, h), (made, ex) =>
             {
                 m.litPending.Remove(key);
                 if (ex != null) CouncilLog.ErrorOnce("the large portrait: lighting the person", ex);
-                if (ex != null || made == null || m.gone) return;
-                if (m.lit.Count >= LitMost)
+                if (m.gone) return;
+                if (ex != null || made == null)
                 {
-                    foreach (var t in m.lit.Values)
-                        if (t != null)
-                            UnityEngine.Object.Destroy(t);
-                    m.lit.Clear();
+                    m.litFailed.Add(key);
+                    return;
+                }
+                while (m.lit.Count >= LitMost)
+                {
+                    string oldest = null;
+                    int when = int.MaxValue;
+                    foreach (var kv in m.lit)
+                    {
+                        int used = m.litUsed.TryGetValue(kv.Key, out int f) ? f : -1;
+                        if (used < when)
+                        {
+                            when = used;
+                            oldest = kv.Key;
+                        }
+                    }
+                    if (oldest == null) break;
+                    if (m.lit[oldest] != null) UnityEngine.Object.Destroy(m.lit[oldest]);
+                    m.lit.Remove(oldest);
+                    m.litUsed.Remove(oldest);
                 }
                 m.lit[key] = PortraitGpu.Make(made, w, h, "RimfolkPortraitLit");
+                m.litUsed[key] = Time.frameCount;
             }, false);
             return null;
         }
@@ -87,6 +140,18 @@ namespace ColonyCouncil
         private sealed class FxNear
         {
             public float fireSide, fireShow = 1f, glow = 1f, shade, temp = 15f;
+            /// <summary>The strongest fire near is a fixture up off the floor (a torch, a lantern, candles): its glow at a lamp's height, not low.</summary>
+            public float fireHigh, fireHighTo;
+            /// <summary>
+            /// A lit lamp's light on them (not a fire): how strong (0 to 1), from which side (-1 left to 1 right, as a fire's),
+            /// how much from all round or above rather than one side (0 to 1), its colour; each eased toward what was read.
+            /// </summary>
+            public float lamp, lampTo, lampSide, lampSideTo, lampAbove, lampAboveTo;
+            public Color32 lampColour = new Color32(255, 240, 215, 255);
+            /// <summary>Where the picture's layout puts the head (shares across and down the picture), for the dark round the face.</summary>
+            public float headU = 0.5f, headV = 0.3f;
+            /// <summary>How the worst illness shows on the skin (PortraitEffectsMath.SickLook).</summary>
+            public byte sickLook;
             public bool raining, melting;
             public float snowOn;
             public int snowTick = -1;
@@ -139,6 +204,7 @@ namespace ColonyCouncil
                 s.skyIn = inRoom != null && !inRoom.PsychologicallyOutdoors && inRoom.OpenRoofCount > 0;
                 n.glow = SkyLight.LightAt(p);
                 FxFire(p, map, pos, n, ref s);
+                FxLamp(map, pos, n, ref s);
                 // A hearth painted in the room's backdrop and no lit fire near: a low light from it, in front of them.
                 if (paintedHearth && s.room && s.fire < 0.3f)
                 {
@@ -174,6 +240,7 @@ namespace ColonyCouncil
                 s.heat = e.heat;
                 s.bleed = e.bleed;
                 s.asleep = e.asleep;
+                n.sickLook = PortraitEffects.SickLookOf(p);
             }
             var bloodColour = p.RaceProps?.BloodDef?.graphicData?.color;
             if (bloodColour.HasValue) n.blood = bloodColour.Value;
@@ -188,7 +255,7 @@ namespace ColonyCouncil
         {
             var room = pos.GetRoom(map);
             bool open = room == null || room.PsychologicallyOutdoors;
-            float best = 0f, big = 0f, side = 0f, weight = 0f;
+            float best = 0f, big = 0f, side = 0f, weight = 0f, high = 0f;
             int cells = GenRadial.NumCellsInRadius(6.9f);
             for (int i = 0; i < cells; i++)
             {
@@ -198,6 +265,7 @@ namespace ColonyCouncil
                 for (int k = 0; k < list.Count; k++)
                 {
                     float size;
+                    bool fixture = false;
                     var t = list[k];
                     if (t is Fire f) size = f.fireSize;
                     else if (t is ThingWithComps tc && tc.def.category == ThingCategory.Building && tc.GetComp<CompFireOverlay>() is CompFireOverlay ov)
@@ -207,9 +275,10 @@ namespace ColonyCouncil
                         var flick = tc.GetComp<CompFlickable>();
                         if (flick != null && !flick.SwitchIsOn) continue;
                         size = (ov.props as CompProperties_FireOverlay)?.fireSize ?? 1f;
+                        fixture = PortraitFxMath.FireUpHigh(tc.def.defName, size);
                     }
                     else continue;
-                    var at = c.GetRoom(map);
+                    var at = RoomOfLight(t, c, map);
                     bool there = open ? at == null || at.PsychologicallyOutdoors : at == room;
                     if (!there) continue;
                     float near = Mathf.Clamp01(1f - GenRadial.RadialPattern[i].LengthHorizontal / 7f);
@@ -219,6 +288,7 @@ namespace ColonyCouncil
                     {
                         best = strength;
                         big = Mathf.Clamp01((size - 0.45f) / 0.45f);
+                        high = fixture ? 1f : 0f;
                     }
                     side += strength * Mathf.Clamp((c.x - pos.x) / 2.5f, -1f, 1f);
                     weight += strength;
@@ -227,6 +297,76 @@ namespace ColonyCouncil
             s.fire = Mathf.Clamp01(best * 1.3f);
             s.fireBig = big;
             n.fireSide = weight > 0f ? side / weight : 0f;
+            n.fireHighTo = high;
+        }
+
+        /// <summary>
+        /// The room a light lights: the one it stands in, or for a light on a wall (a wall lamp, a wall torch; the wall's cell is
+        /// in no room) the one it faces.
+        /// </summary>
+        private static Room RoomOfLight(Thing t, IntVec3 c, Map map)
+        {
+            var at = c.GetRoom(map);
+            if (at != null) return at;
+            var front = c + t.Rotation.FacingCell;
+            return front.InBounds(map) ? front.GetRoom(map) : null;
+        }
+
+        /// <summary>How far round them lit lamps are looked for (the game's brightest, a flood light, reaches further; its light is weak out there).</summary>
+        private const float LampSearch = 11.9f;
+
+        /// <summary>
+        /// The lit lamps whose light reaches them (the game's or any mod's, by its own glow; not a fire, which FxFire reads), in
+        /// the same room or in the open with them: how strongly they light them together (each by how near within its glow's
+        /// reach), their light's colour (each lamp's own, a red lamp red), which side of them it comes from, and how much from
+        /// all round or straight above rather than one side. Daylight in the open or falling into the room outshines them.
+        /// </summary>
+        private static void FxLamp(Map map, IntVec3 pos, FxNear n, ref PortraitFxScene s)
+        {
+            var room = pos.GetRoom(map);
+            bool open = room == null || room.PsychologicallyOutdoors;
+            float dark = 1f, left = 0f, right = 0f, middle = 0f, cr = 0f, cg = 0f, cb = 0f, weight = 0f;
+            int cells = GenRadial.NumCellsInRadius(LampSearch);
+            for (int i = 0; i < cells; i++)
+            {
+                var c = pos + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map)) continue;
+                var list = map.thingGrid.ThingsListAtFast(c);
+                for (int k = 0; k < list.Count; k++)
+                {
+                    // A building over several cells once, where it stands.
+                    if (!(list[k] is ThingWithComps tc) || tc.def.category != ThingCategory.Building || tc.Position != c) continue;
+                    var glower = tc.GetComp<CompGlower>();
+                    if (glower == null || !glower.Glows || tc.GetComp<CompFireOverlay>() != null) continue;
+                    float reach = PortraitFxMath.LampReach(GenRadial.RadialPattern[i].LengthHorizontal, glower.Props.glowRadius);
+                    if (reach <= 0.01f) continue;
+                    var at = RoomOfLight(tc, c, map);
+                    bool there = open ? at == null || at.PsychologicallyOutdoors : at == room;
+                    if (!there) continue;
+                    dark *= 1f - reach;
+                    float across = Mathf.Clamp((c.x - pos.x) / 2.5f, -1f, 1f);
+                    if (across < 0f) left -= reach * across;
+                    else right += reach * across;
+                    middle += reach * (1f - Mathf.Abs(across));
+                    var col = glower.GlowColor;
+                    float most = Mathf.Max(1f, Mathf.Max(col.r, Mathf.Max(col.g, col.b)));
+                    cr += reach * col.r / most;
+                    cg += reach * col.g / most;
+                    cb += reach * col.b / most;
+                    weight += reach;
+                }
+            }
+            float lamp = 1f - dark;
+            // Daylight outshines a lamp: in the open by day, or where the sky falls into the room.
+            float day = open || s.skyIn ? Mathf.Clamp01((s.sun - 0.3f) / 0.4f) : 0f;
+            lamp *= 1f - 0.8f * day;
+            s.lamp = lamp;
+            n.lampTo = lamp;
+            float all = left + right + middle;
+            n.lampSideTo = all > 0f ? (right - left) / all : 0f;
+            n.lampAboveTo = all > 0f ? middle / all : 0f;
+            if (weight > 0f)
+                n.lampColour = new Color32((byte)Mathf.RoundToInt(255f * cr / weight), (byte)Mathf.RoundToInt(255f * cg / weight), (byte)Mathf.RoundToInt(255f * cb / weight), 255);
         }
 
         /// <summary>Where across the picture a fire's light rises from: low on its side, or the middle when it is in front.</summary>
@@ -237,7 +377,15 @@ namespace ColonyCouncil
         // How many of each near piece by version, kept here so a frame makes nothing new: embers as many as the preview page's
         // (about fourteen rising each second at a hearth).
         private static readonly int[] fxEmbers = { 26, 40, 14, 26, 28, 30 }, fxSparks = { 6, 14, 10, 8, 22 }, fxPuffs = { 26, 30, 36, 28, 18 }, fxMotes = { 22, 40, 24, 26, 8 };
-        private static readonly int[] fxFrost = { 0, 5, 8, 6, 3 }, fxSweatSick = { 0, 4, 6, 0, 3 }, fxSweatHot = { 5, 8, 0, 6, 4 };
+        private static readonly int[] fxFrost = { 0, 5, 8, 6, 3 }, fxSweatHot = { 5, 8, 0, 6, 4 };
+
+        /// <summary>Sweat on the forehead with a fever (six beads at most), in the fever of chills and fever by turns; none pale or with chills.</summary>
+        private static int SweatOf(FxNear n, int pawn)
+        {
+            if (n.sickLook == PortraitEffectsMath.SickFever) return 6;
+            if (n.sickLook == PortraitEffectsMath.SickBoth) return Mathf.RoundToInt(6f * (1f - PortraitEffectsMath.ChillShare(Clock, pawn)));
+            return 0;
+        }
 
         /// <summary>The near pools: a fire's embers, sparks and smoke, dust in a room's light, and what falls from the person or shines on them.</summary>
         private static void FxRunNear(FxView v, float dt, bool warm)
@@ -270,7 +418,7 @@ namespace ColonyCouncil
             FxRun(v, PortraitFx.SnowCap, Near, 14, n.melting ? Drips(PortraitFx.SnowCap, L(PortraitFx.SnowCap)) : 0, dt, warm);
             FxRun(v, PortraitFx.SnowCap, Nearest, 10, person && !n.melting && n.masks.tops.Length > 0 && V(PortraitFx.SnowCap) % 2 == 0 ? PortraitFxMath.Active(L(PortraitFx.SnowCap), 7) : 0, dt, warm);
             FxRun(v, PortraitFx.Frozen, Nearest, 10, person && n.masks.tops.Length > 0 ? PortraitFxMath.Active(L(PortraitFx.Frozen), fxFrost[V(PortraitFx.Frozen) % 5]) : 0, dt, warm);
-            FxRun(v, PortraitFx.Sick, Nearest, 8, person && n.masks.face.Length > 0 ? PortraitFxMath.Active(L(PortraitFx.Sick), fxSweatSick[V(PortraitFx.Sick) % 5]) : 0, dt, warm);
+            FxRun(v, PortraitFx.Sick, Nearest, 8, person && n.masks.face.Length > 0 ? PortraitFxMath.Active(L(PortraitFx.Sick), SweatOf(n, v.pawn)) : 0, dt, warm);
             FxRun(v, PortraitFx.Hot, Nearest, 10, person && n.masks.face.Length > 0 ? PortraitFxMath.Active(L(PortraitFx.Hot), fxSweatHot[V(PortraitFx.Hot) % 5]) : 0, dt, warm);
             FxRun(v, PortraitFx.Hot, Mid, 12, person && n.masks.tops.Length > 0 && V(PortraitFx.Hot) >= 2 ? PortraitFxMath.Active(L(PortraitFx.Hot), 10) : 0, dt, warm);
             FxRun(v, PortraitFx.Bleeding, Near, 20, Drips(PortraitFx.Bleeding, L(PortraitFx.Bleeding)), dt, warm);
@@ -421,6 +569,12 @@ namespace ColonyCouncil
                         b.x = x0 - side * along * Mathf.Tan(slant * Mathf.Deg2Rad) * 1.2f + FxR(-0.5f, 0.5f) * width;
                         b.y = along * 1.1f - 0.05f;
                     }
+                    else if (n.lamp > 0.25f && v.level[(int)PortraitFx.Firelight] < 0.3f)
+                    {
+                        // In a lamp's light: round where it shines from, thinning away from it.
+                        b.x = Mathf.Clamp01(LampX(n) + FxR(-0.3f, 0.3f) * (0.6f + 0.4f * n.lampAbove));
+                        b.y = FxR(0.06f, 0.62f);
+                    }
                     else
                     {
                         b.x = FxR(0.02f, 0.98f);
@@ -453,7 +607,10 @@ namespace ColonyCouncil
                             break;
                     }
                     bool warmLight = v.level[(int)PortraitFx.Firelight] > 0.2f || dv == 2;
-                    b.col = warmLight ? new Color32(255, 228, 180, 255) : dv == 3 ? new Color32(232, 236, 246, 255) : new Color32(250, 242, 222, 255);
+                    bool lampLit = shaft <= 0.1f && !warmLight && n.lamp > 0.25f;
+                    // In a lamp's light they catch its colour, paled toward white.
+                    b.col = lampLit ? new Color32((byte)((n.lampColour.r + 255) / 2), (byte)((n.lampColour.g + 255) / 2), (byte)((n.lampColour.b + 255) / 2), 255)
+                        : warmLight ? new Color32(255, 228, 180, 255) : dv == 3 ? new Color32(232, 236, 246, 255) : new Color32(250, 242, 222, 255);
                     b.alpha = dv == 4 ? FxR(0.18f, 0.28f) : FxR(0.45f, 0.8f);
                     b.phase = FxR(0f, 6.283f);
                     b.sprite = (byte)dv;
@@ -674,12 +831,36 @@ namespace ColonyCouncil
 
         // ---------------- Drawing: behind and in front ----------------
 
-        /// <summary>Behind the person: a fire's glow low on its side, and the light falling into a room by day.</summary>
+        /// <summary>Behind the person: a fire's glow on its side (low, or at a torch's height), a lamp's glow on the wall, and the light falling into a room by day.</summary>
         private static void FxBehindNear(Rect local, FxView v)
         {
             var n = FxNearOf(v.pawn);
             FxEach(v, PortraitFx.Firelight, (ver, a) => FxFireGlow(local, v, n, ver, a));
+            FxLampGlow(local, n);
             FxEach(v, PortraitFx.WindowLight, (ver, a) => FxShafts(local, v, ver, a));
+        }
+
+        /// <summary>Where across the picture a lamp's light comes from: near the side it is on, the middle when it is all round.</summary>
+        private static float LampX(FxNear n) => 0.5f + 0.42f * Mathf.Clamp(n.lampSide, -1f, 1f);
+
+        /// <summary>How high on the picture a lamp's or a torch's light is, from the top (the options page's lamp: a little above the head).</summary>
+        private const float LampHeight = 0.28f;
+
+        /// <summary>
+        /// A lit lamp's glow on the wall behind them, in its own colour, as the options page drew it: round where it shines from
+        /// at a lamp's height on its side; lamps all round or overhead a soft light from the top of the picture instead.
+        /// </summary>
+        private static void FxLampGlow(Rect local, FxNear n)
+        {
+            if (n.lamp <= 0.01f || GlowTex == null) return;
+            float w = local.width, h = local.height, side = 1f - n.lampAbove;
+            if (side > 0.02f)
+            {
+                float d = 1.0f * w;
+                GUI.color = FxPaint(n.lampColour, 0.35f * n.lamp * side);
+                GUI.DrawTexture(new Rect(local.x + LampX(n) * w - d / 2f, local.y + LampHeight * h - d / 2f, d, d), GlowTex);
+            }
+            if (n.lampAbove > 0.02f) FxGradient(local, PortraitFxSprites.TopFade, FxPaint(n.lampColour), 0.25f * n.lamp * n.lampAbove, false);
         }
 
         // Each fire's glow by version: how wide and how tall, in the picture's widths and heights.
@@ -698,6 +879,15 @@ namespace ColonyCouncil
             float gw = fxGlowWide[ver % 5] * w, gh = fxGlowTall[ver % 5] * h;
             float wobble = (flick - 0.7f) * 0.03f * w;
             GUI.color = FxPaint(r, g, bl, 0.3f * a * flick * n.fireShow);
+            if (n.fireHigh > 0.01f)
+            {
+                // A torch, a lantern, candles: round where it burns at a lamp's height, as the options page's torch, easing
+                // between that and the low glow of a fire on the floor.
+                float d = 1.0f * w, y = Mathf.Lerp(local.yMax - gh * 0.45f + gh / 2f, local.y + LampHeight * h, n.fireHigh);
+                float size = Mathf.Lerp(gw, d, n.fireHigh), tall = Mathf.Lerp(gh, d, n.fireHigh);
+                GUI.DrawTexture(new Rect(local.x + fx * w - size / 2f + wobble, y - tall / 2f, size, tall), GlowTex);
+                return;
+            }
             GUI.DrawTexture(new Rect(local.x + fx * w - gw / 2f + wobble, local.yMax - gh * 0.45f, gw, gh), GlowTex);
             if (ver % 5 == 3)
             {
@@ -796,11 +986,21 @@ namespace ColonyCouncil
 
         /// <summary>
         /// In front of the person: a fire's warm light over the picture from its side, a broad glow from where it burns as the
-        /// preview page's hearth lit the whole picture; and asleep's lowered light over all, darkest at the edges.
+        /// preview page's hearth lit the whole picture (from a torch's height for a torch); lamps all round or overhead leaving
+        /// the foot of the picture a little darker. The dark and sleep lie on the person themselves (FxOnPerson) and at the
+        /// picture's edges (FxEdges), no longer over the whole picture.
         /// </summary>
         private static void FxFrontNear(Rect local, FxView v)
         {
             var n = FxNearOf(v.pawn);
+            // The light where they stand, a lamp's and a torch's, eased: walking into the dark, a lamp lit or put out.
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            float shadeTo = BackdropAliveOn ? PortraitFxMath.Shade(n.glow) : 0f;
+            n.shade = PortraitFxMath.Ease(n.shade, shadeTo, dt, 2f);
+            n.lamp = PortraitFxMath.Ease(n.lamp, BackdropAliveOn ? n.lampTo : 0f, dt, 1.5f);
+            n.lampSide = PortraitFxMath.Ease(n.lampSide, n.lampSideTo, dt, 1.5f);
+            n.lampAbove = PortraitFxMath.Ease(n.lampAbove, n.lampAboveTo, dt, 1.5f);
+            n.fireHigh = PortraitFxMath.Ease(n.fireHigh, n.fireHighTo, dt, 1f);
             // The light falling in crosses the person too, as the proposals page's beam lay over them (more faintly than on the wall behind).
             FxEach(v, PortraitFx.WindowLight, (ver, a) => FxShafts(local, v, ver, 0.55f * a));
             FxEach(v, PortraitFx.Firelight, (ver, a) =>
@@ -810,17 +1010,32 @@ namespace ColonyCouncil
                 FxGradient(local, PortraitFxSprites.SideGlow, FxPaint(r, g, bl), 0.07f * a * flick * n.fireShow, n.fireSide > 0f);
                 if (GlowTex == null) return;
                 float w = local.width, d = 2.3f * w;
+                // From the foot for a fire on the floor, from a torch's height for a torch (smaller, as its light is).
+                float y = Mathf.Lerp(local.yMax, local.y + LampHeight * local.height, n.fireHigh);
+                d *= 1f - 0.45f * n.fireHigh;
                 GUI.color = FxPaint(r, g, bl, 0.3f * a * flick * n.fireShow);
-                GUI.DrawTexture(new Rect(local.x + FireX(n) * w - d / 2f, local.yMax - d / 2f, d, d), GlowTex);
+                GUI.DrawTexture(new Rect(local.x + FireX(n) * w - d / 2f, y - d / 2f, d, d), GlowTex);
             });
-            FxEach(v, PortraitFx.Asleep, (ver, a) =>
-            {
-                // The light lowered over the whole picture, as the proposals page's sleeper (deep blue at 0.35), each version
-                // its own night: blue, near black, grey, a moonlit blue, a lamp's brown that flickers a little. The breath is
-                // in the picture itself (FacePoseMath.Breath), slower and deeper while they sleep.
-                float flick = ver % 5 == 4 ? 0.9f + 0.1f * PortraitFxMath.FireFlicker(1, Clock, v.pawn) : 1f;
-                FxFill(local, FxPaint(fxSleepTints[ver % 5]), (ver % 5 == 1 ? 0.4f : 0.35f) * a * flick);
-            });
+            // Lamps all round or overhead: the foot of the picture a little darker, as the options page's light from above.
+            FxGradient(local, PortraitFxSprites.BottomFade, FxPaint(0, 0, 0), 0.22f * n.lamp * n.lampAbove);
+        }
+
+        /// <summary>
+        /// The picture sinking into the dark toward its edges round the face (the options page's "Edges into the dark" and
+        /// "Breath and edges", the player's picks of 6 December 2026), as dark as it is on and round them
+        /// (<see cref="PortraitFxMath.DarkOn"/>): the room's dark or sleep's. What it leaves of the picture's darker corners.
+        /// </summary>
+        private static float FxEdges(Rect local, FxView v)
+        {
+            var n = FxNearOf(v.pawn);
+            float dark = PortraitFxMath.DarkOn(n.shade, v.level[(int)PortraitFx.Asleep]);
+            if (dark <= 0.004f || PortraitFxSprites.EdgesDark == null) return 1f;
+            float w = local.width, half = PortraitFxMath.EdgeTexHalf * w;
+            // Its middle on the face, a little below the middle of the head.
+            float cx = local.x + n.headU * w, cy = local.y + (n.headV + 0.03f) * local.height;
+            GUI.color = FxPaint(2, 3, 8, Mathf.Clamp01(dark));
+            GUI.DrawTexture(new Rect(cx - half, cy - half, 2f * half, 2f * half), PortraitFxSprites.EdgesDark);
+            return 1f - Mathf.Clamp01(dark);
         }
 
         /// <summary>A fire's and a room's pieces: embers glowing, sparks as short streaks along their flight, smoke puffs, motes catching the light.</summary>
@@ -894,9 +1109,7 @@ namespace ColonyCouncil
         // ---------------- Drawing: on the person ----------------
 
         // The tints and paces on the person by version, kept here so a frame makes nothing new.
-        private static readonly Color32[] fxSleepTints = { new Color32(10, 15, 40, 255), new Color32(16, 18, 30, 255), new Color32(36, 36, 44, 255), new Color32(40, 60, 110, 255), new Color32(60, 40, 20, 255) };
         private static readonly Color32[] fxFrozenTints = { new Color32(150, 190, 255, 255), new Color32(120, 140, 170, 255), new Color32(190, 214, 255, 255), new Color32(150, 190, 255, 255), new Color32(170, 180, 196, 255) };
-        private static readonly Color32[] fxSickTints = { new Color32(150, 185, 120, 255), new Color32(200, 190, 90, 255), new Color32(150, 150, 140, 255), new Color32(235, 230, 210, 255), new Color32(220, 90, 70, 255) };
         /// <summary>The slanting sheen's three layers, each half as tall as the one before: half their height, their share of the strength.</summary>
         private static readonly (float half, float share)[] fxSlantLayers = { (0.049f, 0.34f), (0.03f, 0.33f), (0.012f, 0.33f) };
 
@@ -919,6 +1132,8 @@ namespace ColonyCouncil
             var n = FxNearOf(p.thingIDNumber);
             n.masks = s.masks;
             n.masksFrame = Time.frameCount;
+            n.headU = s.headU;
+            n.headV = s.headV;
             PortraitEffects.DrawnOnPerson(p);
             var m = s.masks;
             float t = Clock;
@@ -1014,16 +1229,53 @@ namespace ColonyCouncil
                     }
                 }
 
-                // The light where they stand now, eased: walking into the dark or under rain clouds, the shade comes over them.
-                float shadeTo = BackdropAliveOn ? PortraitFxMath.Shade(n.glow) : 0f;
-                n.shade = PortraitFxMath.Ease(n.shade, shadeTo, Mathf.Min(Time.unscaledDeltaTime, 0.1f), 2f);
-                Mask(m.body, FxPaint(8, 10, 24), n.shade);
-
-                FxEach(v, PortraitFx.Asleep, (ver, a) =>
+                // A copy of the person laid over them at a strength: the dark, the skin as an illness shows on it, a lamp's light from above.
+                void Copy(Texture2D tex, float alpha)
                 {
-                    // The whole picture is lowered in front (FxFrontNear); the moonlit version also lays the moon's light on the top of them.
-                    if (ver % 5 == 3) Mask(m.top, FxPaint(200, 214, 255), 0.25f * a);
-                });
+                    if (tex == null || alpha <= 0.004f) return;
+                    GUI.color = FxPaint(255, 255, 255, Mathf.Clamp01(alpha));
+                    GUI.DrawTextureWithTexCoords(at, tex, uv);
+                }
+
+                // An illness on the skin only (the options page's pale skin, fever and chills, the player's pick of 6 December
+                // 2026 in place of the green over the face): pale; warmer and flushed with the pulse, sweat on the forehead
+                // (the sweat's pool); pale and cold, a shiver going through them (PortraitEffects.Shake); malaria's chills and
+                // fever by turns. Hair, clothes and the backdrop stay as they are. Before the dark, so the dark lies over it.
+                float sick = v.level[(int)PortraitFx.Sick];
+                if (sick > 0.005f)
+                {
+                    float pulse = 0.6f + 0.4f * Mathf.Pow(Mathf.Max(0f, Mathf.Sin(t * 2f * Mathf.PI * 1.3f)), 3f);
+                    switch (n.sickLook)
+                    {
+                        case PortraitEffectsMath.SickFever:
+                            Copy(FxSkin(m, PortraitPersonMath.SkinFever), sick * pulse);
+                            break;
+                        case PortraitEffectsMath.SickChills:
+                            Copy(FxSkin(m, PortraitPersonMath.SkinChills), sick);
+                            break;
+                        case PortraitEffectsMath.SickBoth:
+                        {
+                            float chills = PortraitEffectsMath.ChillShare(t, p.thingIDNumber);
+                            Copy(FxSkin(m, PortraitPersonMath.SkinChills), sick * chills);
+                            Copy(FxSkin(m, PortraitPersonMath.SkinFever), sick * (1f - chills) * pulse);
+                            break;
+                        }
+                        default:
+                            Copy(FxSkin(m, PortraitPersonMath.SkinPale), sick);
+                            break;
+                    }
+                }
+
+                // The dark where they stand, or sleep's: their own colours taken down, the dark parts most (the options page's
+                // "own colours darkened", the player's pick of 6 December 2026 in place of the blue laid over them), the picture's
+                // edges sinking into the dark in front (FxEdges). Until the darkened copy is made, the dark blue as before.
+                float dark = PortraitFxMath.DarkOn(n.shade, v.level[(int)PortraitFx.Asleep]);
+                if (dark > 0.004f)
+                {
+                    var darkTex = FxDarkCopy(m);
+                    if (darkTex != null) Copy(darkTex, dark);
+                    else Mask(m.body, FxPaint(8, 10, 24), 0.6f * dark);
+                }
 
                 FxEach(v, PortraitFx.Wet, (ver, a) =>
                 {
@@ -1099,6 +1351,21 @@ namespace ColonyCouncil
                     if (side > -0.3f) Light(false, r, g, bl, PortraitPersonMath.FireLight, a * flick * Mathf.Clamp01(0.5f + side));
                 });
 
+                // A lit lamp's, in its own colour (the options page's lamp at their side, light from above and at the edge of the
+                // light, the player's picks of 6 December 2026): across them from its side, fading 40% of the way; where lamps are
+                // all round or overhead, on the top of the head and the shoulders. In the dark beyond its reach (FxOnPerson's dark
+                // above) the near side stays lit and the rest falls into shadow.
+                if (n.lamp > 0.01f)
+                {
+                    var lc = n.lampColour;
+                    // Its colour in steps of 32, so a person keeps few lit copies.
+                    byte Step(byte c) => (byte)Mathf.Min(255, Mathf.RoundToInt(c / 32f) * 32);
+                    byte r = Step(lc.r), g = Step(lc.g), bl = Step(lc.b);
+                    float side = 1f - n.lampAbove;
+                    if (side > 0.02f) Light(n.lampSide < 0f, r, g, bl, PortraitPersonMath.LampLight, n.lamp * side);
+                    if (n.lampAbove > 0.02f) Copy(FxLitAbove(m, r, g, bl, PortraitPersonMath.LampAbove), n.lamp * n.lampAbove);
+                }
+
                 FxEach(v, PortraitFx.Frozen, (ver, a) =>
                 {
                     // Frost thick on their edges and a cold tint, as the preview page's: steady, rime heavy on top, pale,
@@ -1115,35 +1382,6 @@ namespace ColonyCouncil
                     if (fv == 1) Mask(m.cap, ice, 0.5f * a, shiver);
                     Mask(m.rimL, ice, 0.95f * a * creep, shiver);
                     Mask(m.rimR, ice, 0.95f * a * creep, shiver);
-                });
-
-                FxEach(v, PortraitFx.Sick, (ver, a) =>
-                {
-                    // A sickly pallor, each version its own colour and rhythm: slow waves, steady, a feverish flicker, the
-                    // light dimming and coming back, flushed with the heartbeat.
-                    int sv = ver % 5;
-                    float time;
-                    switch (sv)
-                    {
-                        case 0:
-                            time = 0.75f + 0.25f * Mathf.Sin(t * 1.25f);
-                            break;
-                        case 2:
-                            time = 0.8f + 0.2f * Mathf.Sin(t * 6f) * Mathf.Sin(t * 2.3f);
-                            break;
-                        case 3:
-                            time = 0.7f + 0.3f * Mathf.Clamp01(Mathf.Sin(t * 0.5f) * 1.5f);
-                            break;
-                        case 4:
-                            time = PortraitEffectsMath.Pulse(t, 0.6f);
-                            break;
-                        default:
-                            time = 1f;
-                            break;
-                    }
-                    // On the face most, as the proposals page's (a sickly green at 0.32 on the head), a little on the rest.
-                    Mask(m.head ?? m.body, FxPaint(fxSickTints[sv]), 0.32f * a * time);
-                    Mask(m.body, FxPaint(fxSickTints[sv]), 0.08f * a * time);
                 });
 
                 FxEach(v, PortraitFx.Hot, (ver, a) =>

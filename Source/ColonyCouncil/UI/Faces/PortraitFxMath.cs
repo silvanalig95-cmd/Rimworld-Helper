@@ -81,6 +81,8 @@ namespace ColonyCouncil
         /// <summary>A room the sky reaches into: part of it open to the sky (the player's mods have no windows), so daylight falls in.</summary>
         public bool skyIn;
         public float fire, fireBig, wet, snowOn;
+        /// <summary>How strongly a lit lamp near them (not a fire) lights them (0 to 1), for the dust in its light.</summary>
+        public float lamp;
         public float cold, sick, heat, bleed, asleep;
         /// <summary>
         /// How much of the open sky's light the weather takes away as the map is drawn (<see cref="PortraitFxMath.SkyCut"/>):
@@ -243,6 +245,8 @@ namespace ColonyCouncil
                 t[(int)PortraitFx.Motes] = 0.4f + 0.3f * t[(int)PortraitFx.WindowLight];
             }
             else if (fire > 0.3f && !s.open) t[(int)PortraitFx.Motes] = 0.3f;
+            // Dust in a lamp's light (the options page, the player's pick of 6 December 2026), in a room.
+            else if (s.room && s.lamp > 0.3f) t[(int)PortraitFx.Motes] = 0.2f + 0.2f * Clamp(s.lamp, 0f, 1f);
             t[(int)PortraitFx.Wet] = Clamp(s.wet, 0f, 1f);
             t[(int)PortraitFx.SnowCap] = Clamp(s.snowOn, 0f, 1f);
             t[(int)PortraitFx.Frozen] = Clamp(s.cold, 0f, 1f);
@@ -368,18 +372,70 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// The shade over the person for the light where they stand: none in full daylight, a little under rain clouds or in a
-        /// lamp's light, most in the dark (0.36).
+        /// How dark it is on the person for the light where they stand (0 to 1): none in full daylight, a little under rain
+        /// clouds or at the edge of a lamp's light, all of it in the dark. The person's own colours are taken down that much
+        /// (<see cref="PortraitPersonMath.Dark"/>) and the picture sinks into the dark toward its edges (<see cref="EdgeShade"/>).
         /// </summary>
         public static float Shade(float light) => ShadeMost * Clamp((0.8f - light) / 0.8f, 0f, 1f);
 
         /// <summary>
-        /// How far the person is darkened in full dark (no lamp, fire or daylight where they stand): a little darker than the
-        /// backdrop's darkest step (drawn at 52%), so a night without light looks like night on the person too (the player,
-        /// 5 December 2026: "the power being out in the night should really also feel like in the night, not like under a
-        /// flashlight").
+        /// How dark it is on the person in full dark (no lamp, fire or daylight where they stand): their own colours fully
+        /// darkened, a little below the backdrop's darkest step (drawn at 52%), so a night without light looks like night on
+        /// the person too (the player, 5 December 2026: "the power being out in the night should really also feel like in the
+        /// night, not like under a flashlight"; 6 December 2026, from the options page: "I want a darker room at night to
+        /// replace what is now").
         /// </summary>
-        public const float ShadeMost = 0.6f;
+        public const float ShadeMost = 1f;
+
+        /// <summary>
+        /// How dark sleep makes it on the person and round them, whatever the room's light (the options page's "Breath and
+        /// edges", the player's pick of 6 December 2026, in place of the deep blue over the whole picture): their own colours
+        /// taken down and the picture sinking into the dark at its edges, a little over half way; the breath slower and deeper.
+        /// </summary>
+        public const float SleepDark = 0.6f;
+
+        /// <summary>How dark it is on and round the person: the room's dark (<see cref="Shade"/>) or sleep's (<see cref="SleepDark"/>), the darker.</summary>
+        public static float DarkOn(float shade, float asleep) => Math.Max(Clamp(shade, 0f, 1f), SleepDark * Clamp(asleep, 0f, 1f));
+
+        /// <summary>
+        /// How dark the picture is at a distance <paramref name="d"/> from the face (in shares of <see cref="EdgeReach"/>), as the
+        /// options page's "Edges into the dark" drew it: clear round the face (a fifth of the way), half dark by about two thirds
+        /// of the way, all but black (0.95) from there to the corners.
+        /// </summary>
+        public static float EdgeShade(float d)
+        {
+            const float clear = 0.205f, half = 0.642f;
+            if (d <= clear) return 0f;
+            if (d <= half) return 0.55f * (d - clear) / (half - clear);
+            return Math.Min(0.95f, 0.55f + 0.4f * (d - half) / (1f - half));
+        }
+
+        /// <summary>How far from the face the edges reach their darkest, in picture widths (the options page: 0.78).</summary>
+        public const float EdgeReach = 0.78f;
+
+        /// <summary>How far the edges' texture reaches each way from the face, in picture widths (so it covers the whole picture wherever the face is).</summary>
+        public const float EdgeTexHalf = 1.25f;
+
+        /// <summary>
+        /// How much of a lamp's light reaches a person <paramref name="dist"/> cells from it, for its glow's reach
+        /// <paramref name="radius"/> (0 to 1): all of it within a cell and a half, fading evenly to nothing where its glow ends.
+        /// </summary>
+        public static float LampReach(float dist, float radius)
+        {
+            if (!(radius > 1.5f) || dist >= radius) return 0f;
+            return Clamp((radius - dist) / (radius - 1.5f), 0f, 1f);
+        }
+
+        /// <summary>
+        /// A fire that burns up off the floor (a torch, a lantern, candles, a brazier on its stand): not a campfire, a hearth, a
+        /// fire pit or a bonfire, and smaller than one. Its glow is drawn at a lamp's height, not low at the foot.
+        /// </summary>
+        public static bool FireUpHigh(string defName, float size)
+        {
+            string n = (defName ?? "").ToLowerInvariant();
+            if (n.Contains("campfire") || n.Contains("hearth") || n.Contains("fireplace") || n.Contains("firepit") || n.Contains("bonfire") || n.Contains("pyre")) return false;
+            return size < 0.9f;
+        }
 
         /// <summary>The moon's height over the night (0 at six in the evening and six in the morning, 1 at midnight); 0 by day.</summary>
         public static float MoonHeight(float hour)

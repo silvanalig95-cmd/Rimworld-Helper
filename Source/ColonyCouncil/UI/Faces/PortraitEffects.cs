@@ -85,7 +85,13 @@ namespace ColonyCouncil
                     {
                         // Its share of the way to death (an illness without a deadly severity, against its highest).
                         float most = d.lethalSeverity > 0f ? d.lethalSeverity : d.maxSeverity > 0f && d.maxSeverity < 100f ? d.maxSeverity : 1f;
-                        c.sick = Mathf.Max(c.sick, Mathf.Clamp01(h.Severity / most));
+                        float share = Mathf.Clamp01(h.Severity / most);
+                        if (share >= c.sick)
+                        {
+                            c.sick = share;
+                            // How the worst of them shows on the skin: pale, fever, chills, or chills and fever by turns.
+                            c.sickLook = PortraitEffectsMath.SickLook(d.defName, d.label);
+                        }
                     }
                 }
             }
@@ -256,7 +262,6 @@ namespace ColonyCouncil
             {
                 Layer(r, Paint.Pale, round, 0.32f * e.hunger, alpha);
                 Layer(r, Paint.Drain, round, 0.22f * e.hurt, alpha);
-                Layer(r, Paint.Sick, round, 0.2f * e.sick, alpha);
                 Layer(r, Paint.Heat, round, 0.16f * e.heat * PortraitEffectsMath.Shimmer(clock), alpha);
                 if (e.high > 0f)
                 {
@@ -287,8 +292,23 @@ namespace ColonyCouncil
             lean = dx = 0f;
             if (p == null || !On(true)) return;
             var e = LevelsOf(p);
-            if (e.stress < 0.5f && e.high <= 0f) return;
-            PortraitEffectsMath.Shake(e, Time.realtimeSinceStartup, p.thingIDNumber, out lean, out dx);
+            float clock = Time.realtimeSinceStartup;
+            float chills = Chills(p, e.sick, clock);
+            if (e.stress < 0.5f && e.high <= 0f && chills <= 0f) return;
+            PortraitEffectsMath.Shake(e, chills, clock, p.thingIDNumber, out lean, out dx);
+        }
+
+        /// <summary>How the person's worst illness shows on their skin now (PortraitEffectsMath.SickLook), as last read.</summary>
+        public static byte SickLookOf(Pawn p) => p != null && entries.TryGetValue(p.thingIDNumber, out var e) ? e.condition.sickLook : PortraitEffectsMath.SickPale;
+
+        /// <summary>How strongly the person shivers with chills now (0 none): an illness with chills, or chills and fever by turns in the chills.</summary>
+        private static float Chills(Pawn p, float sick, float clock)
+        {
+            if (sick <= 0.01f) return 0f;
+            byte look = SickLookOf(p);
+            if (look == PortraitEffectsMath.SickChills) return sick;
+            if (look == PortraitEffectsMath.SickBoth) return sick * PortraitEffectsMath.ChillShare(clock, p.thingIDNumber);
+            return 0f;
         }
 
         private static void Layer(Rect r, Paint what, bool round, float strength, float alpha)
@@ -312,7 +332,6 @@ namespace ColonyCouncil
             Frost,
             Pale,
             Drain,
-            Sick,
             Heat,
             HighA,
             HighB,
@@ -332,7 +351,6 @@ namespace ColonyCouncil
                 case Paint.Frost: return new Color32(226, 240, 255, 255);
                 case Paint.Pale: return new Color32(236, 229, 212, 255);
                 case Paint.Drain: return new Color32(124, 124, 128, 255);
-                case Paint.Sick: return new Color32(150, 172, 58, 255);
                 case Paint.Heat: return new Color32(255, 138, 40, 255);
                 case Paint.HighA: return new Color32(255, 92, 200, 255);
                 case Paint.HighB: return new Color32(60, 200, 222, 255);
@@ -361,7 +379,7 @@ namespace ColonyCouncil
 
         private static Texture2D Make(Paint what, bool round)
         {
-            bool solid = what == Paint.Pale || what == Paint.Drain || what == Paint.Sick || what == Paint.Heat || what == Paint.HighA || what == Paint.HighB || what == Paint.Dim;
+            bool solid = what == Paint.Pale || what == Paint.Drain || what == Paint.Heat || what == Paint.HighA || what == Paint.HighB || what == Paint.Dim;
             int size = solid ? round ? 64 : 4 : what == Paint.Frost ? 192 : 128;
             var colour = ColourOf(what);
             var px = new Color32[size * size];

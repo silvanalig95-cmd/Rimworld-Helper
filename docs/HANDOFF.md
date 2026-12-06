@@ -1731,6 +1731,42 @@ most sense." So, in this order, three builds at a time:
   last. An effect at 0.01 or less is off (it gave a stray full one before). Tests: PortraitFxTests against the page's
   numbers. Not matched: the hurricane's angle and back layer, pieces about 88% on screen, the corners' 4:5 texture.
   Comparison: `docs/portrait-effects-compare.md`, its section of 6 December.
+- **To do when the player asks (6 December 2026): the sky's light on the person, and every effect coming and going
+  smoothly.** The player: "Or I don't know if there's also portrait effect when a pawn is out in the sun. I mean, we have
+  for dawn, dusk, moonlight, rain and everything. So I guess there should be different lighting effects if they're in
+  the sun or if they're cloudy, kind of apply to all possible weather conditions and sun and moon, and whether they are
+  actually visible, the sun and moon, etc. That it's really dynamic. And also remember to have transitions also for all
+  the different effects. When conditions change, that they transition from one effect to another, or an effect
+  disappears or appears, or changes, and then it's always try to be like a smooth transition. That can also be
+  individual to each different effect. You know, maybe the rain actually starts raining, the first drops start
+  appearing. It's not like out of nothing. The full images is out of rain, in rain. Or maybe when the sun direction
+  changes, that this is also kind of the lighting moves, so to say, and not just flickers from one side to the next, to
+  have kind of dynamic effects, and really think for each individual effect and each transition how it could be
+  accurately and interestingly implemented." How it is now: the sun's light on the person only at dawn and dusk
+  (`SunRim` follows `LowSun`), from the east before noon and the west after (`PortraitFxMath.Morning`, a switch, not a
+  movement); nothing in full midday sun; cloud shadows drift over a partly cloudy day; the moon's light from above under
+  a half or full moon well up. Every effect already fades in and out by its own times (`PortraitFxMath.InOut`: the sun's
+  rim 8 s in and 10 s out, wet 3 and 12, the person's own 1.5 and 2.5, the rest 4 and 6), and the weather's pieces grow
+  in number with the level (a few drops first), but the same way for every effect. Proposed (waiting for their word;
+  previews first, as the light options, if they like):
+  1. The sun where it is: its side and height worked out from the hour and the season, so its light slides from the
+     east over the top of the head at noon to the west, warm low, white high, and goes behind the horizon with the
+     blue hour after; the moon the same by its own rising and setting.
+  2. Full sun: a warm light on the top of the head and the shoulders and the shade side a little cooler (the lamp's
+     `LitAbove` copy in the sun's colour), the backdrop a touch brighter; under a cloudy sky soft, even, cooler light with
+     no side to it; in fog all colours a little paler and flatter; in rain grey and dull with the wet sheen; on snow-covered
+     ground a cool light from below; in an eclipse the light cold and failing.
+  3. Clouds passing over the sun: on a partly cloudy day the sun's light on the person goes and comes back with the
+     cloud shadows already drifting over the backdrop (the same clouds, a soft edge sliding across them).
+  4. Only what can be seen lights them: the sun's light only with the sun above the horizon and not behind clouds,
+     rain, fog or an eclipse; the moon's only up, in its phase, through a clear sky.
+  5. Each effect coming and going its own way: rain from a few single drops to its full strength over a minute and
+     thinning out to the last drops (the person spotted wet before the full sheen, still dripping after); snow the same
+     with slow first flakes, settling on the shoulders bit by bit and melting off indoors; fog thickening in from the
+     edges and lifting upward; a cloud's shadow sweeping across rather than the whole picture dimming at once; a fire
+     flaring as it catches and dying down to a red glow when put out; a lamp on and off quickly, as in the game;
+     falling asleep the dark coming slowly, waking quicker; walking indoors the weather stopping at the door within a
+     second (the wet staying), outdoors starting as quickly; the wind's turn already eased.
 - **The player, 6 December 2026 (go: "I would like to maybe experiment a little bit"): no paint over the picture for
   the dark, sleep and sickness; light from the lamps.** "whether it's now this dark layer over the image or the
   thickness layer over the image. It's just it's not really immersive and it doesn't really look good to just have
@@ -1760,6 +1796,26 @@ most sense." So, in this order, three builds at a time:
   flickers): at their side with its glow on the wall, from above on the edges that face up, at the edge of the light
   (near side lit, the rest darkened), dust in the lamp's light. The player picks from the page's bar; build what they
   pick.
+  **Built (0.435.0).** The player's picks: "From the portrait light options I'd like: Sick: Pale skin, Fever, Chills;
+  Dark room: Edges into the dark; Asleep: Breath and edges; Lamp light: The lamp at their side, Light from above, At
+  the edge of the light (tried with: torch, dust in the light on)." and "This should replace the current effect. So I
+  don't want the green thickness [sickness] effect anymore. I want a darker room at night to replace what is now, and I
+  want the sleep to replace what is now." The green over the face (and the small portraits' sick layer) is gone: an
+  illness shows on the skin only (`PortraitPersonMath.Skin`: the face's own colour found in the middle of the head's
+  oval, only the pixels of that colour within the oval changed, so hair, clothes and the backdrop stay): pale for most,
+  flushed with the pulse and sweat on the forehead for a fever (the flu, the plague, infections, fevers, pox, pneumonia,
+  sepsis, typhus), pale and cold with a shiver every few seconds for chills, malaria by turns over forty seconds
+  (`PortraitEffectsMath.SickLook`, `ChillShare`, `Shiver`). The dark: the navy over the person and asleep's
+  whole-picture blue are gone; a dark copy of the person (`PortraitPersonMath.Dark`: the dark parts most, a quarter of
+  the colour gone, a touch of night blue) at the room's dark or sleep's (`PortraitFxMath.DarkOn`, at least 0.6 asleep,
+  so a lit room still dims while they sleep: "asleep with the lamp on" was not picked), and the edges sinking into the
+  dark round the face (`EdgesDark`, in place of the darker corners as it comes on); the full dark is deeper than before
+  (`ShadeMost` 1). Lamps: any lit `CompGlower` within its glow radius (fires apart), in its colour, by where it stands:
+  across the person from its side, from above where lamps stand all round or overhead (`LitAbove`, the foot of the
+  picture a little darker), its glow on the wall, dust in its light in a room; less by day under the sky. Torches
+  (fires up high, `FireUpHigh`) glow from their height; wall-mounted fires and lamps count for the room they face (wall
+  torches were missed before). The copies are made on a worker as the lit ones, eight per person at most (`LitMost`).
+  Not tried in the game.
 - **To do when the player asks (6 December 2026): a creature without a painted picture yet.** The player: "I'm still
   missing a bunch of images for certain creatures. For example, the ancient stag ... when I click on the ancient stag
   in-game, it does not actually load this image preview at all, not even with the original sprite. Will it
@@ -2074,6 +2130,32 @@ most sense." So, in this order, three builds at a time:
   `looks.csv`'s words checked and worded from the pictures (`wordedFrom` `picture`), `features` checked against what the
   game draws (`PortraitLibraryMath.FeaturesOf`), and the Studio's prompts written from what the kinds really look like.
   Also proposed: the same for the creatures (`creatures.csv`), one picture each as the game draws the animal.
+- **Answered (6 December 2026; the Studio's four points after taking over a5a10e5f, passed on by the player): the
+  census's words in the Studio.** Rimfolk Studio 0.35.0 plans a tenth round (characters-45 to 51, 1,230 people) by each
+  kind's seen spread in `kindLooks.csv` with a floor for rare looks; Skin_Melanin5 to 7 count in the common skin list;
+  hairstyles and beards are written in their looks words; the census's sheets are left out of its check and records.
+  1. "What depends on kinds.csv's words": the Studio's program reads kind, label, humanLooking, features, race, look and
+     sign; its planner reads skins, hairColours, hair, beards and builds. skins and hairColours: each entry `human`,
+     `none`, `hair`, a slug of `catalogue_words.py`'s `HUMAN_SKINS` or `HAIR_COLOURS`, or `slug=hex=words` (a bare word
+     with a space stops the planner); hair, beards and builds `word=share`. Decided: the rewrite of `kinds.csv`'s lists
+     from `kindLooks.csv` keeps exactly these forms, and the handover says so if `HUMAN_SKINS` or `HAIR_COLOURS` change.
+     The Studio keeps a copy of today's catalogue for the rounds already planned.
+  2. Word and measured disagree for 32 hairstyles (22 by one step, 10 by more: Frozen, Jane and VHE_Dreadlock word
+     long, measured short; Layered, Penguin, StraightShort and Wavyshort word short, measured long; Spikes and
+     ShavedMohawk word short, measured bald; RoughShave word bald, measured short). "Should word follow the measure for
+     them?" Decided as on 6 December ("to be settled in the reader by the pictures"): yes, the game reads these by their
+     pictures, each settled from its sheet and its looks words rather than the measure alone (Layered's "to the jaw" is
+     medium), in `PortraitLibraryMath`'s hair reading and `catalogue_words.py` alike, with a line for the Studio.
+  3. Tattoos are not painted, and the record has no tattoo word. The record has `marks`, and `marks.csv` already has
+     `tattoo` ("a face tattoo", game: no, proposed with the face marks): if the player wants it, the game reads a pawn's
+     face tattoo (Ideology's, not the empty one) as that mark, and a picture with a tattoo carries `marks: tattoo` and
+     goes to tattooed people first; no new field. Until the player says so, no tattoos painted (as the Studio does).
+  4. Heads outside the may for 15 kinds (wasters, boglegs, venators, fungoids and ekkimians all Gaunt, genies all
+     VRE_Elongated, and AG_Helixien, DV_Avaloi, Genie, PoI_Marshmallow, PoI_Skitty, Stoneborn, VRESaurids_Saurid,
+     VRE_Insector, VRE_Lycan, Yttakin); hairs seen outside it for 14 kinds, skins for 6, tattoos for 9. Decided: a fault
+     in the census's rules (the heads a gene forces are missed), fixed in `looks_census.py`, and the may takes in what the
+     census saw as well, so the Studio can go on counting only what the may lists.
+  Built with the census's follow-ups (the heads' words, the hair words in the reader, `kinds.csv`'s lists).
 - **Answered (6 December 2026; the Studio's six points after taking over d04a1c8d, passed on by the player): the looks
   tables against the game.** Rimfolk Studio 0.33.0 copies the eleven tables, checks them as `catalogue_check.py` does
   (all but whether a def is active) and plans its eighth round (characters-37 to 43, 1,230 people) by what each kind and

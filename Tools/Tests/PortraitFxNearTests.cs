@@ -110,9 +110,20 @@ public static class PortraitFxNearTests
         C(wet.Contains("Slant(m.body, FxPaint(190, 215, 255), 0.22f * bands, mid)") && wet.Contains("i < 5"), "wet: five slanting bands of sheen at the page's 0.22");
         C(cap.Contains("layers") && cap.Contains("-i * step"), "snow lying thicker as it builds up");
         C(frozen.Contains("Mask(m.top, ice, 0.95f") && frozen.Contains("Mask(m.rimL, ice, 0.95f") && frozen.Contains("Mask(m.rimR, ice, 0.95f"), "frost white on every edge at the page's 0.95");
-        C(sick.Contains("Mask(m.head ?? m.body, FxPaint(fxSickTints[sv]), 0.32f") && near2.Contains("new Color32(150, 185, 120, 255)"), "sick: the page's green on the face at 0.32");
+        // The player, 6 December 2026: "I don't want the green [sickness] effect anymore"; pale skin, fever and chills on the skin only.
+        C(sick == "" && !near2.Contains("fxSickTints") && !near2.Contains("new Color32(150, 185, 120, 255)") && near2.Contains("FxSkin(m, PortraitPersonMath.SkinFever)")
+          && near2.Contains("FxSkin(m, PortraitPersonMath.SkinPale)") && near2.Contains("FxSkin(m, PortraitPersonMath.SkinChills)") && near2.Contains("PortraitEffectsMath.ChillShare(t, p.thingIDNumber)"),
+            "sick: no green; the skin pale, flushed or cold by the illness, malaria's by turns");
         C(bleed.Contains("Wound(m, n.blood, bv, a)") && near2.Contains("PortraitFxSprites.Line") && near2.Contains("fxBleedRun"), "bleeding: a cut, the blood running from it and a stain");
-        C(sleep.Contains("FxFill(local, FxPaint(fxSleepTints[ver % 5]), (ver % 5 == 1 ? 0.4f : 0.35f)") && near2.Contains("new Color32(10, 15, 40, 255)") && !near2.Contains("GUI.DrawTexture(at, BaseContent.WhiteTex)"), "asleep: the light lowered once over the whole picture, as the page's");
+        // The player, 6 December 2026: "I want a darker room at night to replace what is now, and I want the sleep to replace what is now".
+        string fx = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "UI", "Faces", "FaceEngineFx.cs"));
+        C(sleep == "" && !near2.Contains("fxSleepTints") && near2.Contains("PortraitFxMath.DarkOn(n.shade, v.level[(int)PortraitFx.Asleep])") && near2.Contains("FxDarkCopy(m)")
+          && near2.Contains("PortraitFxSprites.EdgesDark") && fx.Contains("PortraitFxMath.Corners(BackdropAliveOn, lv) * FxEdges(local, v)") && !near2.Contains("GUI.DrawTexture(at, BaseContent.WhiteTex)"),
+            "dark and asleep: the person's own colours darkened and the edges sinking into the dark, no colour laid over the whole picture");
+        C(near2.Contains("FxLitAbove(m, r, g, bl, PortraitPersonMath.LampAbove)") && near2.Contains("Light(n.lampSide < 0f, r, g, bl, PortraitPersonMath.LampLight")
+          && near2.Contains("FxLamp(map, pos, n, ref s);") && near2.Contains("FxLampGlow(local, n)") && near2.Contains("n.fireHighTo = high"),
+            "a lit lamp's light across the person from its side or from above, its glow on the wall; a torch's from its height");
+        C(near2.Contains("LitMost") && near2.Contains("litUsed") && near2.Contains("litFailed"), "the made copies kept few per person, the oldest let go");
     }
 
     public static int Run(string root, Action<bool, string> check)
@@ -302,8 +313,82 @@ public static class PortraitFxNearTests
         C(PortraitFxMath.LightAt(1f, 0f, true, 0f) == 1f && PortraitPictureMath.LightStep(1f) == 0, "full daylight under a clear sky");
         C(PortraitFxMath.Shade(1f) == 0f && PortraitFxMath.Shade(under) > 0.08f && PortraitFxMath.Shade(0f) > PortraitFxMath.Shade(under)
           && Math.Abs(PortraitFxMath.Shade(0f) - PortraitFxMath.ShadeMost) < 0.001f, "the shade: none in daylight, some under rain clouds, most in the dark");
-        // Night without light looks like night on the person: darker than the backdrop's darkest step (drawn at 52%).
-        C(PortraitFxMath.ShadeMost >= 0.5f && PortraitFxMath.ShadeMost <= 0.7f && 1f - PortraitFxMath.Shade(0f) < 0.52f, "in full dark the person is darkened a little below the backdrop's darkest step");
+        // Night without light looks like night on the person: darker than the backdrop's darkest step (drawn at 52%), their
+        // own colours taken down rather than a colour laid over them.
+        PortraitPersonMath.DarkColour(128, 128, 128, out byte dgr, out byte dgg, out byte dgb);
+        C(PortraitFxMath.ShadeMost == 1f && dgr < 0.52f * 128 && dgg < 0.52f * 128 && dgb < 0.52f * 128 && dgb > dgr, "in full dark a mid grey falls below the backdrop's darkest step, a little blue: " + dgr + "," + dgg + "," + dgb);
+        PortraitPersonMath.DarkColour(64, 64, 64, out byte dlo, out _, out _);
+        PortraitPersonMath.DarkColour(230, 230, 230, out byte dhi, out _, out _);
+        C(dlo / 64f < dhi / 230f && dhi > 100, "the dark parts darkened most, the light parts keep some light: " + dlo + " " + dhi);
+        var darkPx = PortraitPersonMath.Dark(new byte[] { 200, 150, 120, 255, 10, 10, 10, 0 }, 2, 1);
+        C(darkPx[3] == 255 && darkPx[7] == 0 && darkPx[0] < 200, "the dark copy keeps the picture's outline");
+        C(PortraitFxMath.DarkOn(0.3f, 0f) == 0.3f && Math.Abs(PortraitFxMath.DarkOn(0f, 1f) - PortraitFxMath.SleepDark) < 0.001f && PortraitFxMath.DarkOn(0.9f, 1f) == 0.9f,
+            "asleep the light is lowered at least to sleep's, darker where the room is darker");
+        C(PortraitFxMath.EdgeShade(0f) == 0f && PortraitFxMath.EdgeShade(0.2f) == 0f && PortraitFxMath.EdgeShade(0.642f) > 0.5f && PortraitFxMath.EdgeShade(1f) <= 0.95f
+          && PortraitFxMath.EdgeShade(0.8f) > PortraitFxMath.EdgeShade(0.5f), "the face clear, the edges sinking into the dark, never quite black");
+        C(PortraitFxMath.LampReach(0f, 12f) == 1f && PortraitFxMath.LampReach(12f, 12f) == 0f && PortraitFxMath.LampReach(6f, 12f) > 0.4f && PortraitFxMath.LampReach(0f, 1f) == 0f,
+            "a lamp's light strongest beside it, gone at its glow's edge; a faint glow none");
+        C(!PortraitFxMath.FireUpHigh("Campfire", 1f) && !PortraitFxMath.FireUpHigh("Hearth", 0.5f) && !PortraitFxMath.FireUpHigh("FirePit", 0.5f) && PortraitFxMath.FireUpHigh("TorchLamp", 0.5f)
+          && PortraitFxMath.FireUpHigh("TorchWallLamp", 0.5f), "a torch burns at a height, a campfire and a hearth on the floor");
+        var lit = new PortraitFxScene { room = true, lamp = 0.8f, conditions = new HashSet<string>() };
+        float litMotes = PortraitFxMath.Targets(lit)[(int)PortraitFx.Motes];
+        C(litMotes >= 0.2f && litMotes <= 0.4f && PortraitFxMath.Targets(new PortraitFxScene { room = true, conditions = new HashSet<string>() })[(int)PortraitFx.Motes] < litMotes,
+            "dust in a lamp's light in a room: " + litMotes);
+
+        // Sickness on the skin only: a head of skin with hair above and clothes below.
+        {
+            int sw = 40, sh = 60;
+            var skin = new byte[sw * sh * 4];
+            void Put(int x, int y, byte r, byte g, byte b) { int i = (y * sw + x) * 4; skin[i] = r; skin[i + 1] = g; skin[i + 2] = b; skin[i + 3] = 255; }
+            // Rows from the foot: y 0 at the bottom. Head 6 to 34 across, 34 to 54 up; hair above 50; clothes below 34.
+            for (int y = 0; y < sh; y++)
+                for (int x = 0; x < sw; x++)
+                {
+                    if (y < 34 && x >= 4 && x < 36) Put(x, y, 40, 60, 140);
+                    else if (y >= 34 && y < 50 && x >= 8 && x < 32) Put(x, y, 205, 160, 130);
+                    else if (y >= 50 && y < 57 && x >= 8 && x < 32) Put(x, y, 70, 45, 30);
+                }
+            float hu = 0.5f, hv = 1f - 44f / sh, hs = 16f / sh;
+            C(PortraitPersonMath.SkinRef(skin, sw, sh, hu, hv, hs, out byte kr, out byte kg, out byte kb) && Math.Abs(kr - 205) <= 8 && Math.Abs(kg - 160) <= 8,
+                "the skin's colour read from the middle of the face");
+            int At(int x, int y) => (y * sw + x) * 4;
+            var fever = PortraitPersonMath.Skin(skin, sw, sh, hu, hv, hs, PortraitPersonMath.SkinFever);
+            var pale = PortraitPersonMath.Skin(skin, sw, sh, hu, hv, hs, PortraitPersonMath.SkinPale);
+            var cold = PortraitPersonMath.Skin(skin, sw, sh, hu, hv, hs, PortraitPersonMath.SkinChills);
+            int face = At(20, 42), shirt = At(20, 20), hair = At(20, 53);
+            C(fever != null && fever[face + 3] > 200 && fever[shirt + 3] == 0 && fever[hair + 3] == 0, "only the skin is changed, not the clothes or the hair");
+            C(fever[face] >= 205 && fever[face + 1] < 160, "fever: the face flushed: " + fever[face] + "," + fever[face + 1] + "," + fever[face + 2]);
+            int Sat(byte[] a, int i) => Math.Max(a[i], Math.Max(a[i + 1], a[i + 2])) - Math.Min(a[i], Math.Min(a[i + 1], a[i + 2]));
+            C(pale != null && Sat(pale, face) < Sat(skin, face) && pale[face + 1] >= 160, "pale: the face's colour drawn out of it: " + pale[face] + "," + pale[face + 1] + "," + pale[face + 2]);
+            C(cold != null && cold[face + 2] > skin[face + 2] && Sat(cold, face) < Sat(skin, face), "chills: the face pale and cold: " + cold[face] + "," + cold[face + 1] + "," + cold[face + 2]);
+            C(PortraitPersonMath.Skin(new byte[sw * sh * 4], sw, sh, hu, hv, hs, PortraitPersonMath.SkinFever) == null, "no face found, nothing changed");
+            var above = PortraitPersonMath.LitAbove(skin, sw, sh, 255, 240, 215, PortraitPersonMath.LampAbove);
+            C(above[hair + 3] > 100 && above[shirt + 3] == 0 && above[hair] > skin[hair], "a lamp overhead lights the top of the head, not the feet");
+        }
+        C(PortraitEffectsMath.SickLook("Malaria", "malaria") == PortraitEffectsMath.SickBoth && PortraitEffectsMath.SickLook("Flu", "flu") == PortraitEffectsMath.SickFever
+          && PortraitEffectsMath.SickLook("Plague", "plague") == PortraitEffectsMath.SickFever && PortraitEffectsMath.SickLook("WoundInfection", "infection") == PortraitEffectsMath.SickFever
+          && PortraitEffectsMath.SickLook("FoodPoisoning", "food poisoning") == PortraitEffectsMath.SickPale && PortraitEffectsMath.SickLook("GutWorms", "gut worms") == PortraitEffectsMath.SickPale,
+            "each illness its own look: the flu, the plague and an infection flushed, malaria by turns, food poisoning and worms pale");
+        {
+            bool chills = false, feverOn = false, inRange = true, shivers = false, still = false, calm = true;
+            for (int i = 0; i < 400; i++)
+            {
+                float c = PortraitEffectsMath.ChillShare(i * 0.1f, 3);
+                inRange &= c >= 0f && c <= 1f;
+                chills |= c >= 0.99f;
+                feverOn |= c <= 0.01f;
+                float sv = PortraitEffectsMath.Shiver(i * 0.05f, 3);
+                calm &= Math.Abs(sv) <= 0.0036f;
+                shivers |= Math.Abs(sv) > 0.001f;
+                still |= sv == 0f;
+            }
+            C(inRange && chills && feverOn, "malaria: chills and fever by turns within forty seconds");
+            C(calm && shivers && still, "a shiver now and then, small, still between");
+            var e0 = new PortraitEffectLevels();
+            PortraitEffectsMath.Shake(e0, 0f, 0.3f, 0, out _, out float dx0);
+            PortraitEffectsMath.Shake(e0, 1f, 0.3f, 0, out _, out float dx1);
+            C(dx0 == 0f && dx1 != 0f && Math.Abs(dx1 - PortraitEffectsMath.Shiver(0.3f, 0)) < 1e-6f, "the chills shake them, the calm and well stay still");
+        }
         C(PortraitFxMath.SunThrough(0f) == 1f && PortraitFxMath.SunThrough(0.08f) == 1f && PortraitFxMath.SunThrough(daRain) == 0f, "no direct sun through rain clouds; a few passing clouds keep it");
         var dusk = new PortraitFxScene { open = true, weather = "Clear", sun = 0.4f, temp = 15f, season = 1, conditions = new HashSet<string>() };
         float lowClear = PortraitFxMath.Targets(dusk)[(int)PortraitFx.LowSun];

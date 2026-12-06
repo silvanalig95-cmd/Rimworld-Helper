@@ -1423,9 +1423,10 @@ namespace ColonyCouncil
                     FxGradient(local, PortraitFxSprites.BottomFade, FxPaint(255, 217, 153), 0.06f * lv[(int)PortraitFx.HeatWave]);
                 }
                 if (FxFlashNow(v) > 0.01f) FxFlash(local, v, true);
-                // A fire's warm light and asleep's dim over the whole picture (FaceEngineFxNear.cs).
+                // A fire's or a lamp's light over the whole picture (FaceEngineFxNear.cs).
                 FxFrontNear(local, v);
-                float corners = PortraitFxMath.Corners(BackdropAliveOn, lv);
+                // The edges sinking into the dark take the place of the darker corners as the dark comes on.
+                float corners = PortraitFxMath.Corners(BackdropAliveOn, lv) * FxEdges(local, v);
                 if (corners > 0.01f)
                 {
                     GUI.color = FxPaint(0, 0, 0, corners);

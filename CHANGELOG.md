@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Dark rooms, sleep, sickness and lamplight in portraits
+
+*6 December 2026, version 0.435.0*
+
+- A sick person no longer has a green face. Only their skin changes: pale for most illnesses, flushed and sweating with a fever, the flu, the plague or an infection, pale and cold with a shiver from chills, and chills and fever by turns with malaria.
+- In the dark a person's own colours are darkened, the dark parts most, and the edges of the picture sink into the dark around the face. No colour is laid over the whole picture any more.
+- A sleeper is darkened the same way, with their slow breath, in place of the blue over the whole picture.
+- A lit lamp lights the person in its own colour from where it stands: from its side with its glow on the wall, or from above where lamps stand all around. Beyond its reach the far side falls into shadow, and dust drifts in its light.
+- A torch's light comes from its height rather than from the floor, and torches and lamps on a wall now count for the room they face.
+
 ## Portrait effects as in their preview
 
 *6 December 2026, version 0.434.0*
