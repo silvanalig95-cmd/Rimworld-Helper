@@ -380,7 +380,8 @@ as they were):
 3. Add a row to `kinds.csv` for each: a short `slug` (small letters, never changed), the kind and race, the look in
    plain words starting with the kind ("a lapis: rocky ridges along the brow ..."), the whole body below the head
    in `body` when the face is far from human or the body differs, the skins and hair colours (a human skin word, or
-   `slug=#colour=words`), how it ages, its features, and `guessed` yes until its genes are seen in a save or in the
+   `slug=#colour=words`; skins `hair` where a gene makes the skin the hair's own colour, as Furskin does for the yttakin
+   and the lycan, so a picture's skin and hair are one colour), how it ages, its features, and `guessed` yes until its genes are seen in a save or in the
    mod's own files. New looks the mod brings go into `looks.csv` the same way (a new word, never a changed one).
 4. `catalogue_check.py` must say "OK"; run the census again to fill the counts. Then give the player a line for the
    Studio's chat naming the commit and the new kinds, so its planner plans their pictures.

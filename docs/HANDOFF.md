@@ -1903,6 +1903,27 @@ most sense." So, in this order, three builds at a time:
   (#f4b459, as light as a strawberry blond) and golden (#fde968) stay; eight more edge colours in the shared edge list.
   The kinds' own hair colours in `kinds.csv` already named these green and orange (the fairies, the impid), so the
   game's word and the kinds' now agree.
+- **Answered (6 December 2026; the Studio's six points after taking over d04a1c8d, passed on by the player): the looks
+  tables against the game.** Rimfolk Studio 0.33.0 copies the eleven tables, checks them as `catalogue_check.py` does
+  (all but whether a def is active) and plans its eighth round (characters-37 to 43, 1,230 people) by what each kind and
+  sex may have; the census's columns are not read yet. The points and what was decided:
+  1. Hair read bald by a tag (50 hairstyles), 2. moustaches read full, 4. Hair_BrightRed read light brown and the green
+  genes blond: already fixed in 0.433.0 and 0.433.1 (above); the wording from the census's sheets follows the census.
+  3. "Skin_Melanin5, 6 and 7 have the weight 0, so a kind with the common skin list may be very fair (Melanin 1 to 4),
+  brown or dark, nothing between": right by the game's own defs (the three inherit `selectionWeight` 0 from
+  GeneSkinColorMelanin; 1 has 0.2, 2 to 4 have 0.5, 8 has 0.5, 9 has 0.2; no mod in the player's list changes them).
+  The census counts the skin genes the generator gives each kind and will confirm it; until then the Studio plans very
+  fair, brown and dark.
+  5. Furskin makes the yttakin's and the lycan's skin the colour of their hair (`skinIsHairColor`): right, so
+  `kinds.csv` now says skins `hair` for both (a new value of the column, described in the catalogue's README, with a
+  note on each row), and the Studio gives their rows the hair colour as the skin.
+  6. `kinds.csv` and `kindLooks.csv` disagree for many kinds (skins 27, hair colours 44, beards 38, hair 5, the
+  ekkimian's build): much of it came from the words fixed in 0.433.0 and 0.433.1 (the moustaches, the gene hairs, the
+  red and green hair) and the rest from `kinds.csv`'s hand-written lists. Decided: the Studio follows `kindLooks.csv`
+  where they disagree, as it does; **to do after the census:** write `kinds.csv`'s `skins`, `hairColours`, `hair`,
+  `beards` and `builds` from `kindLooks.csv` (its `seen` spread, else `may`), keeping the kinds' own coloured entries,
+  so the two can't disagree, with a line for the Studio first since the lists' words would change (`auburn` and
+  `darkbrown` are painting words the game's hair word never gives).
 - **Fixed (5 December 2026, 0.432.0; the Studio's two questions passed on by the player): the merren's fish tail and the
   Goodra's horns.** The Studio (after taking over 14e159f3 and 42bcae7a; it now plans one of a look's colours and the
   `body` column): "PoI_Goodra: the look says 'two small horns', but its features are only tail ... Stagz_Merfolk_Coastal

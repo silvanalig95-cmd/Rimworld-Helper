@@ -57,6 +57,9 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **Skins `hair` for the furskinned kinds (6 December 2026).** `kinds.csv`: Yttakin and VRE_Lycan have `skins` `hair`
+  (was `human`): Furskin (`skinIsHairColor`) makes their skin the colour of their hair, so a picture's skin and hair
+  are one colour. A new value of the `skins` column, described in the catalogue's README; no column changed.
 - **Fixed: green and orange hair (5 December 2026, Rimfolk 0.433.1).** `catalogue_words.hair_word` (and the game's
   `PortraitFolderMath.HairWord`, line for line): green (70 to 150 degrees) is a dyed hue from a saturation of 0.3, and a
   strong, bright orange (25 to 45 degrees, saturation above 0.7, value above 0.6) is `orange`. In `hairColours.csv` and
