@@ -200,6 +200,82 @@ namespace ColonyCouncil
             return best;
         }
 
+        /// <summary>
+        /// The founding gift for a place being given to a god (the player, 6 December 2026: "the god's own kind of offering ...
+        /// of real value"): the best thing in the stores of a kind its believers say it loves (GodPlacesMath.FoundingFit), as
+        /// many as come to the founding worth (GodPlacesMath.FoundingWorth, by the colony's means and age) and at least half of
+        /// it, spare, never anything precious to the colony; for this carrier to reach. Null when there is none.
+        /// </summary>
+        public static Thing PickFounding(Map map, God g, Pawn carrier, out int count, out float fit, out float worth)
+        {
+            count = 0;
+            fit = 0f;
+            worth = 0f;
+            if (map == null || g == null) return null;
+            int colonists = Math.Max(1, map.mapPawns.FreeColonistsSpawnedCount);
+            float target = GodPlacesMath.FoundingWorth(colonists, map.wealthWatcher?.WealthTotal ?? 0f, (int)Ages.Ours);
+            Thing best = null;
+            float bestScore = 0f;
+            foreach (var group in map.haulDestinationManager.AllGroupsListForReading)
+            {
+                foreach (var t in group.HeldThings)
+                {
+                    if (t == null || !t.Spawned || t.IsForbidden(Faction.OfPlayer)) continue;
+                    var given = Offered(t);
+                    if (given == null || given != t) continue;
+                    var k = Kind(given.def);
+                    float f = GodWorshipDef.Believed(g, k);
+                    if (f < GodPlacesMath.FoundingFit && !(g.kind == GodKind.Hunger && f > 0f)) continue;
+                    if (OfferingGifts.Precious(given.def, map)) continue;
+                    float unit = Mathf.Max(0.01f, t.MarketValue);
+                    int n = Mathf.Clamp(Mathf.RoundToInt(target / unit), 1, t.stackCount);
+                    float value = unit * n;
+                    if (!GodPlacesMath.FoundingEnough(value, target) || !Spare(map, t.def, n, colonists)) continue;
+                    float score = f * Mathf.Min(1f, value / target) * (0.85f + Rand.Value * 0.3f);
+                    if (score <= bestScore) continue;
+                    if (carrier != null && !carrier.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some, 1, n)) continue;
+                    best = t;
+                    bestScore = score;
+                    count = n;
+                    fit = f;
+                    worth = value;
+                }
+            }
+            return best;
+        }
+
+        /// <summary>The founding gift carried by the place's keeper (else the one who asked, else whoever holds the god most), and what it is worth to the god when taken.</summary>
+        private static void SendFounding(WorshipBook b, OfferingRecord o, Map map, God g)
+        {
+            var r = b.ShrineOf(o.shrine);
+            var who = new List<Pawn>();
+            if (r?.keeper != null) who.Add(r.keeper);
+            if (o.asked != null) who.Add(o.asked);
+            who.AddRange(GodPlaces.Holders(map, g).OrderByDescending(p => PawnGods.HoldOf(p, g)));
+            foreach (var p in who.Distinct())
+            {
+                if (p == null || p.Map != map || !Worship.Ours(p) || p.DevelopmentalStage.Juvenile() || !WorshipJobs.Free(p, false)) continue;
+                if (!p.CanReach(o.shrine, PathEndMode.Touch, Danger.Some)) continue;
+                var t = PickFounding(map, g, p, out int count, out float fit, out float worth);
+                if (t == null) continue;
+                var def = WorshipJobs.Def(WorshipJobs.OfferJob);
+                if (def == null) return;
+                var job = JobMaker.MakeJob(def, t, o.shrine);
+                job.count = count;
+                if (!WorshipJobs.Start(p, job)) continue;
+                o.carrier = p;
+                o.thing = t;
+                o.kind = Kind(t.def);
+                o.label = LabelOf(t, t, count);
+                o.plain = t.def.label;
+                int quality = t.TryGetQuality(out var q) ? (int)q : -1;
+                o.favour = WorshipMath.OfferingFavour(worth, fit, WorshipMath.NatureFit(g.nature, o.kind, quality, Rand.Value), Worship.IsHonoured(g, map), Worship.IsPriest(p));
+                o.worth = worth;
+                o.fit = fit;
+                return;
+            }
+        }
+
         // ================= The day: who brings what =================
 
         /// <summary>The region's day: each place dedicated to a god that takes offerings may have one carried to it today (a demand always).</summary>
@@ -382,6 +458,11 @@ namespace ColonyCouncil
             if (o.precious)
             {
                 SendPrecious(o, map, g);
+                return;
+            }
+            if (o.founding)
+            {
+                SendFounding(b, o, map, g);
                 return;
             }
             var demand = o.demand ? b.demands.FirstOrDefault(d => d != null && !d.done && !d.met && d.god == g.id && d.home == o.home) : null;

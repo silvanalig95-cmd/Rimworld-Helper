@@ -395,7 +395,7 @@ namespace ColonyCouncil
             if (letter) OwnHappenings.CardOf(h == OwnHappening.UndertowWhisper || h == OwnHappening.UndertowLampOut ? null : g, map, null, K(h, "Title"), K(h, "TitleNamed"), text, look, LetterDefOf.NeutralEvent, all.ToArray());
             else
             {
-                GodPresence.Look(look);
+                GodPresence.Look(look, GodCamera.Sign);
                 OwnHappenings.Line(map, text, look);
             }
         }

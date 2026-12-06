@@ -30,6 +30,22 @@
         <li>[god:dead] {GOD}, keep our dead near this place, and us when it's our turn.</li>
         <li>[god:hearth] Let there always be a warm corner here for {GOD}.</li>
         <li>[god:harvest] {GOD}, the first of every harvest comes here, I promise you.</li>
+        <!-- Each god its own words when its place is given (the player, 6 December 2026: each god its own rite); plain speech, as the other dedication lines. -->
+        <li>[godkey:hollin] {GOD}, this place is yours now, may it grow green like your woods.</li>
+        <li>[godkey:smoulder] {GOD}, this place is yours now, keep it warm like your forge.</li>
+        <li>[godkey:bellwether] {GOD}, this place is yours now, and the bones of every hunt come here.</li>
+        <li>[godkey:morel] {GOD}, this place is yours now, and our dead are close to it.</li>
+        <li>[godkey:ennu] {GOD}, this place is yours now, a stop on your road for anyone passing.</li>
+        <li>[godkey:pip] {GOD}, this place is yours now, keep every wheel here turning.</li>
+        <li>[godkey:cirrus] {GOD}, this place is yours now, out under your open sky.</li>
+        <li>[godkey:hush] {GOD}, this place is yours, and that is all I will say.</li>
+        <li>[godkey:undertow] {GOD}, this place is yours now, in the dark where you like it.</li>
+        <li>[godkey:helios] {GOD}, this place is yours now, out in the light of day.</li>
+        <li>[godkey:selene] {GOD}, this place is yours now, somewhere for the sick to come at night.</li>
+        <li>[godkey:mog] {GOD}, this place is yours now, by the hearth and near our dead.</li>
+        <li>[godkey:murmur] {GOD}, this place is yours now, close to the water.</li>
+        <li>[godkey:ducat] {GOD}, this place is yours now, a fair bargain and a good one.</li>
+        <li>[godkey:revel] {GOD}, this place is yours now, so let us have a drink to it.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>

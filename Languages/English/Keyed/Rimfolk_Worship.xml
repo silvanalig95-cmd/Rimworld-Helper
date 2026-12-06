@@ -22,15 +22,11 @@
   <CC_Wsh_Gizmo_Dedicate>Dedicate to a god</CC_Wsh_Gizmo_Dedicate>
   <CC_Wsh_Gizmo_Pending>Being given to {GOD}</CC_Wsh_Gizmo_Pending>
   <CC_Wsh_Gizmo_Dedicated>{GOD}'s place</CC_Wsh_Gizmo_Dedicated>
-  <CC_Wsh_Gizmo_Desc>Give this place to a god someone of the colony holds. An offering its believers think it likes is carried here first, then one of them says the words with the others gathered round, for about two hours (after dark for a god of the night or the dead), and it becomes that god's {SHRINE}. A god can have one place at a home, a second once three hold it and a third once six do. A sculpture has to be of good quality or better, and a grave is only for a god of the dead.\n\nA god's {SHRINE} is where the colony's people leave their small gifts to it, pray in hard times and keep its feast day, and in a fine room it is a temple, with a service each week. Each rite held here brings those who come something: a better mood, a firmer belief, and for a day a blessing on the kind of work the god is known for. A place nobody prays at or leaves anything at for a season is neglected, and its believers are unhappy about it. What the god makes of any of it, nobody can say.</CC_Wsh_Gizmo_Desc>
+  <CC_Wsh_Gizmo_Desc>Give this place to a god someone here truly holds, or one that has shown itself to the colony. Its keeper, one who holds the god, carries a founding gift from the stores to it, of the kind the god's believers say it loves, then says the words at the god's own hour with the others gathered round, and it becomes that god's {SHRINE}. A home takes a new place once a season, unless the council agrees to one sooner; a god's second place can only be its temple, and its first must stand where its believers would have it. A sculpture has to be of good quality or better, and a grave is only for a god of the dead.\n\nA god's {SHRINE} is where the colony's people leave their small gifts to it, pray in hard times and keep its feast day, and in a fine room it is a temple, with a service each week. Its keeper tends it every few days; a place long kept gets things set out by it and a faint glow at night, and one nobody tends for a season goes cold. Those who hold its god feel it nearby at the work the god is known for. Raiders of a rival faith may defile it, and it counts for nothing until it is cleaned. What the god makes of any of it, nobody can say.</CC_Wsh_Gizmo_Desc>
   <CC_Wsh_Gizmo_Of>Given to {GOD} by {PAWN}.</CC_Wsh_Gizmo_Of>
   <CC_Wsh_Gizmo_NoGods>The colony knows no god yet.</CC_Wsh_Gizmo_NoGods>
-  <CC_Wsh_Menu_God>{GOD} ({WHOSE})</CC_Wsh_Menu_God>
-  <CC_Wsh_Menu_Ours>prayed to here</CC_Wsh_Menu_Ours>
-  <CC_Wsh_Menu_Known>heard of</CC_Wsh_Menu_Known>
-  <CC_Wsh_Menu_Now>(now)</CC_Wsh_Menu_Now>
-  <CC_Wsh_Menu_Undedicate>Dedicate it to no god</CC_Wsh_Menu_Undedicate>
-  <CC_Wsh_DedicateAsked>The {PLACE} will be given to {GOD}: an offering is carried there first, then one who holds {GOD} says the words with the others gathered.</CC_Wsh_DedicateAsked>
+  <CC_Wsh_DedicateAsked>The {PLACE} will be given to {GOD}: {PAWN}, its keeper, carries a founding gift there first, then says the words {HOUR} with those who hold {GOD} gathered round.</CC_Wsh_DedicateAsked>
+  <CC_Wsh_DedicateAsked_NoGift>The {PLACE} will be given to {GOD}: {PAWN}, its keeper, says the words there {HOUR} with those who hold {GOD} gathered round.</CC_Wsh_DedicateAsked_NoGift>
   <CC_Wsh_DedicateLetGo>The {PLACE} waited days for its offering and someone free to say the words, and was left as it was.</CC_Wsh_DedicateLetGo>
   <CC_Wsh_Inspect>A {SHRINE} of {GOD}, given by {PAWN}.</CC_Wsh_Inspect>
   <CC_Wsh_Inspect_Temple>A temple of {GOD}, given by {PAWN}.</CC_Wsh_Inspect_Temple>
@@ -73,6 +69,8 @@
   <CC_Wsh_Report_Offer_NoGod>carrying an offering.</CC_Wsh_Report_Offer_NoGod>
   <CC_Wsh_Report_Look>looking in at {GOD}'s place.</CC_Wsh_Report_Look>
   <CC_Wsh_Report_Look_NoGod>looking in at a god's place.</CC_Wsh_Report_Look_NoGod>
+  <CC_Wsh_Report_Tend>tending {GOD}'s place.</CC_Wsh_Report_Tend>
+  <CC_Wsh_Report_Tend_NoGod>tending a god's place.</CC_Wsh_Report_Tend_NoGod>
   <CC_Wsh_Report_Pilgrim>on a pilgrimage to {GOD}.</CC_Wsh_Report_Pilgrim>
   <CC_Wsh_Report_PilgrimThere>praying at {GOD}'s holy place.</CC_Wsh_Report_PilgrimThere>
 
@@ -332,10 +330,6 @@
   <CC_Wsh_Why_NotAPlace>this is not a place of worship</CC_Wsh_Why_NotAPlace>
   <CC_Wsh_Why_GraveNotDead>only a god of the dead is given a grave</CC_Wsh_Why_GraveNotDead>
   <CC_Wsh_Why_ArtTooPoor>a sculpture has to be of good quality or better</CC_Wsh_Why_ArtTooPoor>
-  <CC_Wsh_Why_NobodyHolds>nobody here holds {GOD}</CC_Wsh_Why_NobodyHolds>
-  <CC_Wsh_Why_MostPlaces>{GOD} has as many places here as a god can have</CC_Wsh_Why_MostPlaces>
-  <CC_Wsh_Why_MorePlaces>another place for {GOD} needs {COUNT} here who hold it</CC_Wsh_Why_MorePlaces>
-  <CC_Wsh_Menu_Fits>(a good spot: {WHERE}, as its believers like)</CC_Wsh_Menu_Fits>
   <CC_Wsh_Fit_Harvest>near the fields</CC_Wsh_Fit_Harvest>
   <CC_Wsh_Fit_Storm>under the open sky</CC_Wsh_Fit_Storm>
   <CC_Wsh_Fit_Hunt>among trees</CC_Wsh_Fit_Hunt>
@@ -349,8 +343,6 @@
   <CC_Wsh_Fit_Waters>by water</CC_Wsh_Fit_Waters>
   <CC_Wsh_Fit_Machine>near machines</CC_Wsh_Fit_Machine>
   <CC_Wsh_Fit_Void>away from lamps</CC_Wsh_Fit_Void>
-  <CC_Wsh_Inspect_PendingGift>An offering is to be carried here first.</CC_Wsh_Inspect_PendingGift>
-  <CC_Wsh_Inspect_PendingNight>The words are said after dark.</CC_Wsh_Inspect_PendingNight>
   <CC_Wsh_Inspect_Neglected>Nobody has prayed or left anything here for a season.</CC_Wsh_Inspect_Neglected>
   <CC_Wsh_Inspect_Fits>A good spot, its believers say: {WHERE}.</CC_Wsh_Inspect_Fits>
   <CC_Wsh_Inspect_Keepsake>Kept here: {WHAT}.</CC_Wsh_Inspect_Keepsake>

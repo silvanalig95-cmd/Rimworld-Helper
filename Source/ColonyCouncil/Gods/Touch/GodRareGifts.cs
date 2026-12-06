@@ -56,7 +56,7 @@ namespace ColonyCouncil
             Scorch(c.map, weapon.Position);
             b.Set(Key, Now);
             string words = TextVariants.Vary("CC_GodRare_Weapon").Translate(weapon.LabelNoCount.Named("WEAPON"), Homes.Name(c.map).Named("HOME")).Resolve();
-            GodPresence.Look(new LookTargets(weapon));
+            GodPresence.Look(new LookTargets(weapon), GodCamera.Gift);
             Tell.FromGod(NewsKind.Land, c.map, words, new LookTargets(weapon));
             GodTouch.Write(c, GodActKind.Mark, words);
             return true;

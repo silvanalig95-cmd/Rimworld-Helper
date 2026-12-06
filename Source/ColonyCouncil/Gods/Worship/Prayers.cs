@@ -305,7 +305,9 @@ namespace ColonyCouncil
             float chance = WorshipMath.AnswerChance(GodNear.Of(g, map), g.kind, Gods.Loudness(g), Gods.Favour(g, map), priest, r.atShrine, Worship.IsHonoured(g, map)) * back;
             // Said at a place its believers say the god likes, a little more often answered; at one that isn't, a little less (GodPlacesMath.FitFactor).
             var at = r.atShrine ? Shrines.Nearest(p, g) : null;
-            if (at != null && at.Position.InHorDistOf(p.Position, 6f)) chance *= GodPlaces.FitOf(at, g);
+            // A holy place (a prayer or a rite answered there before) a little more often (GodPlacesMath.HolyAnswer).
+            if (at != null && !at.Position.InHorDistOf(p.Position, 6f)) at = null;
+            if (at != null) chance *= GodPlaces.FitOf(at, g) * (GodPlaces.IsHoly(at) ? GodPlacesMath.HolyAnswer : 1f);
             int hour = GenLocalDate.HourOfDay(map);
             if (hour >= 20 || hour < 5) chance = Mathf.Min(0.6f, chance * (GodWorshipDef.For(g)?.nightFactor ?? 1f));
             if (!Rand.Chance(chance)) return;
@@ -316,6 +318,8 @@ namespace ColonyCouncil
             // An answer, a strong moment: their belief, and maybe their first god from now on (Gods/Belief/PawnGods.cs).
             PawnGods.Answered(p, g, r.aboutName);
             FaithHeart.Witnessed(map, g, p.Position);
+            // Said at the god's place: those who hold it say the place is holy from now on (GodPlacesKeep.Answered).
+            if (at != null) GodPlacesKeep.Answered(at, g, p);
         }
 
         /// <summary>

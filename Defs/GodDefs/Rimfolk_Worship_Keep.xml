@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The gods' places kept, felt and reacted to (Source/ColonyCouncil/Gods/Worship/GodPlacesKeep.cs, GodPlaceLooks.cs;
+    the player, 6 December 2026). A keeper tends each place; raiders of a rival faith may defile one, and its keeper
+    cleanses it; those who hold its god feel the place nearby at what its god is believed to look after (a small mood,
+    a little more at a holy place). Spoken lines are one sentence each, in plain speech.
+  -->
+
+  <!-- ===================== Jobs ===================== -->
+
+  <JobDef>
+    <defName>Rimfolk_Worship_Tend</defName>
+    <driverClass>ColonyCouncil.JobDriver_WorshipAt</driverClass>
+    <reportString>tending a god's place.</reportString>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <casualInterruptible>true</casualInterruptible>
+    <modExtensions><li Class="ColonyCouncil.WorshipJobExtension"><act>Tend</act></li></modExtensions>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_Worship_Defile</defName>
+    <driverClass>ColonyCouncil.JobDriver_DefilePlace</driverClass>
+    <reportString>defiling a god's place.</reportString>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- ===================== What a place does nearby (GodPlacesMath.EffectOf): kept, holy ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Fields</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>worked the fields by a god's place</label>
+        <description>I worked the fields near the place we keep for my god. It felt like the crop was being looked after.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>worked the fields by a holy place</label>
+        <description>I worked the fields near our holy place. Prayers have been answered there, and it felt like this field would be looked after too.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Animals</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tended the animals by a god's place</label>
+        <description>I worked with the animals near the place we keep for my god. They were calmer than usual.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>tended the animals by a holy place</label>
+        <description>I worked with the animals near our holy place. They were calm, and so was I.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Butcher</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>dressed the hunt by a god's place</label>
+        <description>I hunted or butchered near the place we keep for my god, and thanked it for the meat.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>dressed the hunt by a holy place</label>
+        <description>I hunted or butchered near our holy place, and thanked my god for the meat. It felt right.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Hearth</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a meal by a god's place</label>
+        <description>I cooked or ate near the place we keep for my god. It made the room feel like home.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a meal by a holy place</label>
+        <description>I cooked or ate near our holy place. It made the meal feel like a small feast.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Sick</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lay sick by a god's place</label>
+        <description>I was lying sick or hurt near the place we keep for my god. It was a comfort to have it close.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>lay sick by a holy place</label>
+        <description>I was lying sick or hurt near our holy place. Prayers have been answered there, so I said one too.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Sleep</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>slept by a god's place</label>
+        <description>I slept near the place we keep for my god, and I slept well.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>slept by a holy place</label>
+        <description>I slept near our holy place, and I slept very well.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Mourn</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>grieved by a god's place</label>
+        <description>I took my grief to the place we keep for my god. It didn't take it away, but it helped.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>grieved by a holy place</label>
+        <description>I took my grief to our holy place. I felt that whoever I lost is being looked after.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Craft</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>worked the bench by a god's place</label>
+        <description>I worked at a bench near the place we keep for my god. The work went easily.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>worked the bench by a holy place</label>
+        <description>I worked at a bench near our holy place. The work went very easily.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Water</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>by the water near a god's place</label>
+        <description>I fished or rested by the water near the place we keep for my god. It was peaceful.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>by the water near a holy place</label>
+        <description>I fished or rested by the water near our holy place. It was very peaceful.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Storm</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>out in the rain by a god's place</label>
+        <description>I was out in the rain near the place we keep for my god. I didn't mind the weather.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>out in the rain by a holy place</label>
+        <description>I was out in the rain near our holy place. I liked it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Guard</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>stood guard by a god's place</label>
+        <description>I stood guard near the place we keep for my god while danger was close. I felt steadier for it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>stood guard by a holy place</label>
+        <description>I stood guard near our holy place while danger was close. I felt it would hold.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===================== Holy, defiled, cleansed ===================== -->
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Holy</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>our god's place is holy</label>
+        <description>A prayer was answered at the place we keep for my god. Those of us who hold it call it holy now.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Defiled</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>our god's place defiled</label>
+        <description>Raiders defiled the place we keep for my god. It has to be cleansed before it means anything again.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Place_Cleansed</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cleansed our god's place</label>
+        <description>I cleaned up what the raiders did to the place we keep for my god. It is ours again.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===================== Words ===================== -->
+
+  <!-- The keeper tending the place, or cleansing it after raiders. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_Worship_Tend</defName>
+    <lines>
+      <plain>
+        <li>[tending] I'll sweep up round your place, {GOD}, it won't take long.</li>
+        <li>[tending] A bit of dust and some old leaves, {GOD}, that's all.</li>
+        <li>[tending] There, {GOD}, that's better.</li>
+        <li>[tending,keeper] Somebody has to look after your place, {GOD}, and I said I would.</li>
+        <li>[tending,keeper] I'm back to tidy up, {GOD}, same as every few days.</li>
+        <li>[defiled] Look what they've done to your place, {GOD}, I'll put it right.</li>
+        <li>[defiled] They had no business touching this, {GOD}.</li>
+        <li>[defiled] I'll clean every bit of it off, {GOD}.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

@@ -439,6 +439,37 @@
         <li>[olde,about:war] {GOD}, we have kept the watch this week, and we shall keep it still.</li>
         <li>[olde,about:dead] {GOD}, we remember them that are gone, and thou keepest them.</li>
         <li>[olde,about:night] The night cometh, {GOD}, and we are here to meet it with thee.</li>
+        <!-- Each god its own words at its service: plain for most, the old voice for the four who speak it ([olde]). -->
+        <li>[godkey:hollin] {GOD}, the woods stayed green another week, thank you.</li>
+        <li>[godkey:smoulder] {GOD}, the forge burned all week, and here we are at your fire again.</li>
+        <li>[godkey:bellwether] {GOD}, we brought meat home this week, thank you for the hunt.</li>
+        <li>[godkey:morel] {GOD}, we name our dead again tonight, keep them for us.</li>
+        <li>[godkey:ennu] {GOD}, anyone who came down the road this week found a fire here.</li>
+        <li>[godkey:pip] {GOD}, the lamps are lit and the week's work is done.</li>
+        <li>[godkey:cirrus] {GOD}, the wind came and went this week, and we are still standing.</li>
+        <li>[godkey:hush] {GOD}, we will keep quiet with you a while, then go to bed.</li>
+        <li>[godkey:undertow] {GOD}, we sit here in the dark with you and ask for nothing.</li>
+        <li>[godkey:helios] {GOD}, the sun came up every day this week, thank you for each one.</li>
+        <li>[godkey:selene] {GOD}, a candle for everyone who was sick this week, and one for you.</li>
+        <li>[godkey:mog] {GOD}, the hearth is warm and the dead are remembered.</li>
+        <li>[godkey:murmur] {GOD}, the water ran clean all week, thank you.</li>
+        <li>[godkey:ducat] {GOD}, every deal this week was kept, and here is your share.</li>
+        <li>[godkey:revel] {GOD}, the week is done, so fill the cups and let us be glad.</li>
+        <li>[olde,godkey:hollin] {GOD}, the woods are green another week, and we thank thee for it.</li>
+        <li>[olde,godkey:smoulder] {GOD}, the forge burned all week, and here we are at thy fire again.</li>
+        <li>[olde,godkey:bellwether] {GOD}, we brought home meat this week, and the bone of it is laid here for thee.</li>
+        <li>[olde,godkey:morel] {GOD}, we name our dead again tonight, and thou keepest them.</li>
+        <li>[olde,godkey:ennu] {GOD}, whoever came down the road this week found a fire here, as thou wouldst have it.</li>
+        <li>[olde,godkey:pip] {GOD}, the lamps are lit, and the work of the week is done for thee.</li>
+        <li>[olde,godkey:cirrus] {GOD}, thy wind came and went this week, and we are still standing.</li>
+        <li>[olde,godkey:hush] {GOD}, we keep thy silence a while, and then we go to our beds.</li>
+        <li>[olde,godkey:undertow] {GOD}, we sit in the dark with thee, and ask for nothing.</li>
+        <li>[olde,godkey:helios] {GOD}, the sun rose every day this week, and we thank thee for every one.</li>
+        <li>[olde,godkey:selene] {GOD}, a candle for each that was sick this week, and one for thee.</li>
+        <li>[olde,godkey:mog] {GOD}, thy hearth is warm, and the dead are remembered.</li>
+        <li>[olde,godkey:murmur] {GOD}, the water ran clean all week, and we pour a little back to thee.</li>
+        <li>[olde,godkey:ducat] {GOD}, every bargain this week was kept, and here is thy share.</li>
+        <li>[olde,godkey:revel] {GOD}, the week is done, so pour the cups and let us be glad in thy name.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>

@@ -141,6 +141,8 @@ namespace ColonyCouncil
             new FrameKey("BountyOffers", 440f, 360f),
             // Guards or an escort asked for (Services/HiredWindow.cs); it scrolls.
             new FrameKey("Hire", 520f, 520f),
+            // A god's place (Gods/Worship/GodPlaceWindow.cs): the gods it may be given to, its keeper, its gift and its rite; it scrolls.
+            new FrameKey("GodPlace", 520f, 520f),
             new FrameKey("SelfCheck", 560f, 420f),
             new FrameKey("ArrangeBar", 420f, 420f),
             new FrameKey("PanelOptions", 360f, 400f),

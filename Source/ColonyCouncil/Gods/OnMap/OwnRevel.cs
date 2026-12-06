@@ -500,7 +500,7 @@ namespace ColonyCouncil
             OwnHappenings.Glow(map, s.visionAt, Amber, 6, 1f, 0.35f);
             OwnHappenings.SayFrom(p, Pool, g, s.visionTrue ? "visiontrue" : "visionfalse");
             string text = TextVariants.Vary(s.visionTrue ? "CC_GodRevel_Vision_TextTrue" : "CC_GodRevel_Vision_TextFalse").Translate(p.Named("PAWN"), (s.visionSight ?? "").Named("SIGHT")).Resolve();
-            GodPresence.Look(new LookTargets(new TargetInfo(s.visionAt, map)));
+            GodPresence.Look(new LookTargets(new TargetInfo(s.visionAt, map)), GodCamera.Sign);
             OwnHappenings.Line(map, text, new LookTargets(new TargetInfo(s.visionAt, map)));
             if (g == null) return;
             OwnHappenings.Saw(g, map, s.visionAt, GodActKind.Omen, p, "CC_GodRevel_Saw_Vision", (s.visionSight ?? "").Named("SIGHT"));
@@ -635,7 +635,7 @@ namespace ColonyCouncil
             OwnHappenings.Glow(map, placed.Position, Amber, 5, 0.5f, 0.3f);
             OwnHappenings.SayFromWith(p, Pool, g, new[] { placed.LabelNoCount.Named("WHAT") }, "stash");
             string text = TextVariants.Vary("CC_GodRevel_Stash_Text").Translate(p.Named("PAWN"), placed.Label.Named("WHAT")).Resolve();
-            GodPresence.Look(new LookTargets(placed));
+            GodPresence.Look(new LookTargets(placed), GodCamera.Gift);
             OwnHappenings.Line(map, text, new LookTargets(placed));
             if (g != null) OwnHappenings.Saw(g, map, placed.Position, GodActKind.Blessing, p, "CC_GodRevel_Saw_Stash", placed.Label.Named("WHAT"));
             return true;

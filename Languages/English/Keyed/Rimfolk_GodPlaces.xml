@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The gods' places (Source/ColonyCouncil/Gods/Worship/GodPlaces.cs, GodPlacesKeep.cs, GodPlaceLooks.cs, GodPlaceWindow.cs;
+       the player, 6 December 2026). Plain words: what people did and why, the god named as the colony knows it. Never a
+       god's favour, wants or rules; what a place does is what its believers say it does. -->
+
+  <!-- ===================== Who may keep a place ===================== -->
+  <CC_GP_Keeper_NotEnough>{PAWN} doesn't hold {GOD} firmly enough to keep its place.</CC_GP_Keeper_NotEnough>
+  <CC_GP_Keeper_KeepsOther>{PAWN} already keeps the {PLACE}, and one place is enough for anyone.</CC_GP_Keeper_KeepsOther>
+  <CC_GP_Keeper_Rival>{PAWN} holds {OTHER} and won't keep a place for {GOD}, its rival.</CC_GP_Keeper_Rival>
+  <CC_GP_Keeper_OwnGod>{PAWN} is devoted to {OTHER} and won't keep a place for {GOD}.</CC_GP_Keeper_OwnGod>
+  <CC_GP_KeeperNew>{PAWN} keeps the {PLACE} of {GOD} now.</CC_GP_KeeperNew>
+  <CC_GP_KeeperNone>Nobody is left to keep the {PLACE} of {GOD}. It will go untended until someone here holds {GOD} firmly enough to take it on.</CC_GP_KeeperNone>
+
+  <!-- ===================== Why a place can't be given now (GodPlacesMath.Gate) ===================== -->
+  <CC_GP_Why_Unknown>nobody here truly holds {GOD}, and it has never shown itself to the colony</CC_GP_Why_Unknown>
+  <CC_GP_Why_TempleOnly>{GOD} has a place here already; a second one can only be its temple, in a fine room</CC_GP_Why_TempleOnly>
+  <CC_GP_Why_HasTemple>{GOD} already has its place and its temple here</CC_GP_Why_HasTemple>
+  <CC_GP_Why_Unsuited>{GOD}'s believers won't have its place here; they want it {WHERE}</CC_GP_Why_Unsuited>
+  <CC_GP_Why_NoKeeper>nobody here who holds {GOD} is free to keep its place</CC_GP_Why_NoKeeper>
+  <CC_GP_Why_OnePending>the {PLACE} is still waiting to be given; one place at a time</CC_GP_Why_OnePending>
+  <CC_GP_Why_TooSoon>the last place here was given {DAYS} days ago; a new one waits a season, unless the council agrees to it sooner</CC_GP_Why_TooSoon>
+  <CC_GP_Why_TooSoonYesterday>the last place here was given yesterday; a new one waits a season, unless the council agrees to it sooner</CC_GP_Why_TooSoonYesterday>
+  <CC_GP_Why_TooSoonToday>a place was given here today; a new one waits a season, unless the council agrees to it sooner</CC_GP_Why_TooSoonToday>
+  <CC_GP_Why_NoGift>the stores hold nothing to spare that {GOD}'s believers would bring as its founding gift ({KINDS})</CC_GP_Why_NoGift>
+
+  <!-- What a god's believers say it loves, for the founding gift (OfferingKind). -->
+  <CC_GP_Kind_Meal>a fine meal</CC_GP_Kind_Meal>
+  <CC_GP_Kind_Plant>grain or fruit</CC_GP_Kind_Plant>
+  <CC_GP_Kind_Meat>meat</CC_GP_Kind_Meat>
+  <CC_GP_Kind_Fish>fish</CC_GP_Kind_Fish>
+  <CC_GP_Kind_Pelt>a hide</CC_GP_Kind_Pelt>
+  <CC_GP_Kind_Drink>drink</CC_GP_Kind_Drink>
+  <CC_GP_Kind_Drug>drugs</CC_GP_Kind_Drug>
+  <CC_GP_Kind_Medicine>medicine</CC_GP_Kind_Medicine>
+  <CC_GP_Kind_Weapon>a weapon</CC_GP_Kind_Weapon>
+  <CC_GP_Kind_Apparel>clothing</CC_GP_Kind_Apparel>
+  <CC_GP_Kind_Art>a work of art</CC_GP_Kind_Art>
+  <CC_GP_Kind_Silver>silver</CC_GP_Kind_Silver>
+  <CC_GP_Kind_Metal>metal</CC_GP_Kind_Metal>
+  <CC_GP_Kind_Wood>wood</CC_GP_Kind_Wood>
+  <CC_GP_Kind_Component>machine parts</CC_GP_Kind_Component>
+  <CC_GP_Kind_Textile>cloth</CC_GP_Kind_Textile>
+  <CC_GP_Kind_Craft>something well made</CC_GP_Kind_Craft>
+  <CC_GP_Kind_Other>anything of worth</CC_GP_Kind_Other>
+  <CC_GP_Kind_Any>anything of worth the stores can spare</CC_GP_Kind_Any>
+
+  <!-- ===================== Each god's own rite (GodPlacesMath.WayOf) ===================== -->
+  <CC_GP_Way_Plain>{GOD}'s rite is kept at the {PLACE} by day, its believers standing together.</CC_GP_Way_Plain>
+  <CC_GP_Way_Fire>{GOD}'s rite is kept at the {PLACE} in the evening, over embers.</CC_GP_Way_Fire>
+  <CC_GP_Way_Grain>{GOD}'s rite is kept at the {PLACE} in the morning, with thanks for the fields.</CC_GP_Way_Grain>
+  <CC_GP_Way_Green>{GOD}'s rite is kept at the {PLACE} at dawn, among green things.</CC_GP_Way_Green>
+  <CC_GP_Way_Bone>{GOD}'s rite is kept at the {PLACE} at dusk, with thanks for the hunt.</CC_GP_Way_Bone>
+  <CC_GP_Way_Silence>{GOD}'s rite is kept at the {PLACE} at night, in silence.</CC_GP_Way_Silence>
+  <CC_GP_Way_Candle>{GOD}'s rite is kept at the {PLACE} at night, by candlelight.</CC_GP_Way_Candle>
+  <CC_GP_Way_Dark>{GOD}'s rite is kept at the {PLACE} after midnight, in the dark and without a word.</CC_GP_Way_Dark>
+  <CC_GP_Way_Water>{GOD}'s rite is kept at the {PLACE} in the morning, with a little water poured out.</CC_GP_Way_Water>
+  <CC_GP_Way_Wind>{GOD}'s rite is kept at the {PLACE} in the afternoon, under the open sky.</CC_GP_Way_Wind>
+  <CC_GP_Way_Tool>{GOD}'s rite is kept at the {PLACE} during the working day, over the tools.</CC_GP_Way_Tool>
+  <CC_GP_Way_Light>{GOD}'s rite is kept at the {PLACE} in the evening, when the lamps are lit.</CC_GP_Way_Light>
+  <CC_GP_Way_Herbs>{GOD}'s rite is kept at the {PLACE} in the morning, over steaming herbs, for the sick.</CC_GP_Way_Herbs>
+  <CC_GP_Way_Blade>{GOD}'s rite is kept at the {PLACE} at dawn, over a blade, before the day's watch.</CC_GP_Way_Blade>
+
+  <CC_GP_WayHour_Plain>by day</CC_GP_WayHour_Plain>
+  <CC_GP_WayHour_Fire>in the evening</CC_GP_WayHour_Fire>
+  <CC_GP_WayHour_Grain>in the morning</CC_GP_WayHour_Grain>
+  <CC_GP_WayHour_Green>at dawn</CC_GP_WayHour_Green>
+  <CC_GP_WayHour_Bone>at dusk</CC_GP_WayHour_Bone>
+  <CC_GP_WayHour_Silence>at night</CC_GP_WayHour_Silence>
+  <CC_GP_WayHour_Candle>at night</CC_GP_WayHour_Candle>
+  <CC_GP_WayHour_Dark>after midnight</CC_GP_WayHour_Dark>
+  <CC_GP_WayHour_Water>in the morning</CC_GP_WayHour_Water>
+  <CC_GP_WayHour_Wind>in the afternoon</CC_GP_WayHour_Wind>
+  <CC_GP_WayHour_Tool>during the working day</CC_GP_WayHour_Tool>
+  <CC_GP_WayHour_Light>in the evening</CC_GP_WayHour_Light>
+  <CC_GP_WayHour_Herbs>in the morning</CC_GP_WayHour_Herbs>
+  <CC_GP_WayHour_Blade>at dawn</CC_GP_WayHour_Blade>
+
+  <CC_GP_WayDo_Plain>its believers stand together and say the words</CC_GP_WayDo_Plain>
+  <CC_GP_WayDo_Fire>the words are said over embers</CC_GP_WayDo_Fire>
+  <CC_GP_WayDo_Grain>thanks are given for the fields</CC_GP_WayDo_Grain>
+  <CC_GP_WayDo_Green>the words are said among green things</CC_GP_WayDo_Green>
+  <CC_GP_WayDo_Bone>thanks are given for the hunt</CC_GP_WayDo_Bone>
+  <CC_GP_WayDo_Silence>the dead are remembered without a word</CC_GP_WayDo_Silence>
+  <CC_GP_WayDo_Candle>the words are said by candlelight</CC_GP_WayDo_Candle>
+  <CC_GP_WayDo_Dark>its believers sit in the dark without a word</CC_GP_WayDo_Dark>
+  <CC_GP_WayDo_Water>a little water is poured out</CC_GP_WayDo_Water>
+  <CC_GP_WayDo_Wind>the words are said under the open sky</CC_GP_WayDo_Wind>
+  <CC_GP_WayDo_Tool>the words are said over the tools</CC_GP_WayDo_Tool>
+  <CC_GP_WayDo_Light>the words are said by lamplight</CC_GP_WayDo_Light>
+  <CC_GP_WayDo_Herbs>the words are said over steaming herbs, for the sick</CC_GP_WayDo_Herbs>
+  <CC_GP_WayDo_Blade>the words are said over a blade, before the day's watch</CC_GP_WayDo_Blade>
+
+  <!-- ===================== Holy, unlucky, defiled, cleansed ===================== -->
+  <CC_GP_Holy>A prayer {PAWN} said at the {PLACE} was answered. Those who hold {GOD} call it a holy place now, and say a prayer there is more likely to be heard.</CC_GP_Holy>
+  <CC_GP_Unlucky>The rite at the {PLACE} went badly. Those who hold {GOD} call the place unlucky now, until something good happens there.</CC_GP_Unlucky>
+  <CC_GP_UnluckyLifted>Nobody calls the {PLACE} unlucky any more.</CC_GP_UnluckyLifted>
+  <CC_GP_Defiled>Raiders of {PEOPLE} defiled the {PLACE} of {GOD}: they knocked it about and fouled it. It counts for nothing until its keeper cleans it.</CC_GP_Defiled>
+  <CC_GP_Cleansed>{PAWN} cleaned up the {PLACE} of {GOD} after the raiders. It is a god's place again.</CC_GP_Cleansed>
+  <CC_GP_Report_Defile>defiling a god's place.</CC_GP_Report_Defile>
+
+  <!-- ===================== Others at the place ===================== -->
+  <CC_GP_VisitorPrayed>{PAWN} of {PEOPLE}, who hold {GOD} too, stopped to pray at the {PLACE}.</CC_GP_VisitorPrayed>
+  <CC_GP_VisitorPrayed_Goodwill>{PAWN} of {PEOPLE}, who hold {GOD} too, stopped to pray at the {PLACE}. {PEOPLE} think a little better of the colony for keeping it.</CC_GP_VisitorPrayed_Goodwill>
+  <CC_GP_Beast>A {BEAST} wandered up to the {PLACE} of {GOD} and stayed a while. Those who hold {GOD} took it as a good sign.</CC_GP_Beast>
+
+  <!-- A sign at a long-kept temple (through the gods' own signs: told as what was seen, the god named only as the colony knows it). -->
+  <CC_GP_TempleSign_Title>A sign at the temple</CC_GP_TempleSign_Title>
+  <CC_GP_TempleSign_Harvest>A smell of ripe grain hung over the {PLACE} all evening, though nothing had been brought there.</CC_GP_TempleSign_Harvest>
+  <CC_GP_TempleSign_Storm>A gust of wind went round the {PLACE} on a still day.</CC_GP_TempleSign_Storm>
+  <CC_GP_TempleSign_Hunt>A horn was heard far off from the {PLACE} at dusk, and the animals nearby all looked up.</CC_GP_TempleSign_Hunt>
+  <CC_GP_TempleSign_Healing>Those who were sick and came by the {PLACE} today said they felt a little better.</CC_GP_TempleSign_Healing>
+  <CC_GP_TempleSign_War>Somebody heard blades clashing at the {PLACE} in the night, but nobody was there.</CC_GP_TempleSign_War>
+  <CC_GP_TempleSign_Craft>Those near the {PLACE} heard a hammer ringing on an anvil, with nobody at work.</CC_GP_TempleSign_Craft>
+  <CC_GP_TempleSign_Dead>The light at the {PLACE} went dim all at once, and the room went cold for a moment.</CC_GP_TempleSign_Dead>
+  <CC_GP_TempleSign_Night>A pale light lay on the {PLACE} for a while in the night, with no lamp to throw it.</CC_GP_TempleSign_Night>
+  <CC_GP_TempleSign_Hearth>A warmth came over the {PLACE} and everyone near it, as if a fire had been lit.</CC_GP_TempleSign_Hearth>
+  <CC_GP_TempleSign_Wild>Birdsong was heard all round the {PLACE} until dusk.</CC_GP_TempleSign_Wild>
+  <CC_GP_TempleSign_Waters>Those at the {PLACE} heard running water close by, though no water runs there.</CC_GP_TempleSign_Waters>
+  <CC_GP_TempleSign_Machine>A low hum came from the {PLACE} for a while, with no machine to make it.</CC_GP_TempleSign_Machine>
+  <CC_GP_TempleSign_Void>For a moment every light near the {PLACE} dimmed, and nobody could say why.</CC_GP_TempleSign_Void>
+  <CC_GP_TempleSign_None>Those at the {PLACE} in the night said they felt they were not alone there.</CC_GP_TempleSign_None>
+
+  <!-- ===================== The place's story, for its inspect line (GodPlacesKeep.Story) ===================== -->
+  <CC_GP_Inspect_Given>Given by {PAWN} on {DATE}.</CC_GP_Inspect_Given>
+  <CC_GP_Inspect_Keeper>Kept by {PAWN}.</CC_GP_Inspect_Keeper>
+  <CC_GP_Inspect_NoKeeper>Nobody keeps it now.</CC_GP_Inspect_NoKeeper>
+  <CC_GP_Inspect_Defiled>Defiled by raiders of {PEOPLE}; it counts for nothing until it is cleaned.</CC_GP_Inspect_Defiled>
+  <CC_GP_Inspect_LongKept>Well kept for {TIME}, with {PIECES}.</CC_GP_Inspect_LongKept>
+  <CC_GP_Inspect_Kept>Kept: someone tends it every few days.</CC_GP_Inspect_Kept>
+  <CC_GP_Inspect_New>Newly given.</CC_GP_Inspect_New>
+  <CC_GP_Inspect_Holy>Holy to those who hold its god: a prayer was answered here.</CC_GP_Inspect_Holy>
+  <CC_GP_Inspect_HolyMore>Holy to those who hold its god: prayers have been answered here more than once.</CC_GP_Inspect_HolyMore>
+  <CC_GP_Inspect_Unlucky>Held unlucky since a rite here went badly.</CC_GP_Inspect_Unlucky>
+  <CC_GP_Inspect_Vows>Vows sworn here: {COUNT}.</CC_GP_Inspect_Vows>
+  <CC_GP_Inspect_Rite>Its rite: {WHAT}, {HOUR}.</CC_GP_Inspect_Rite>
+  <CC_GP_Inspect_PendingGift>Its keeper carries a founding gift here first: {KINDS}.</CC_GP_Inspect_PendingGift>
+  <CC_GP_Inspect_PendingHour>The words are said {HOUR}.</CC_GP_Inspect_PendingHour>
+
+  <!-- What stands by a long-kept place (GodPlaceLooks). -->
+  <CC_GP_Pieces_Flowers>flowers on either side</CC_GP_Pieces_Flowers>
+  <CC_GP_Pieces_Brazier>a light on either side</CC_GP_Pieces_Brazier>
+  <CC_GP_Pieces_Candles>a candle on either side</CC_GP_Pieces_Candles>
+  <CC_GP_Pieces_Dark>a dark light on either side</CC_GP_Pieces_Dark>
+
+  <!-- ===================== The card when a place is given ===================== -->
+  <CC_GP_Card_Keeper>{PAWN} is its keeper, and will tend it every few days.</CC_GP_Card_Keeper>
+  <CC_GP_Card_Near_Fields>Those who hold {GOD} will be glad to work the fields near it.</CC_GP_Card_Near_Fields>
+  <CC_GP_Card_Near_Animals>Those who hold {GOD} will be glad to work with the animals near it.</CC_GP_Card_Near_Animals>
+  <CC_GP_Card_Near_Butcher>Those who hold {GOD} will be glad to hunt or butcher near it.</CC_GP_Card_Near_Butcher>
+  <CC_GP_Card_Near_Hearth>Those who hold {GOD} will be glad to cook or eat near it.</CC_GP_Card_Near_Hearth>
+  <CC_GP_Card_Near_Sick>Those who hold {GOD} will take some comfort lying sick near it.</CC_GP_Card_Near_Sick>
+  <CC_GP_Card_Near_Sleep>Those who hold {GOD} will sleep better near it.</CC_GP_Card_Near_Sleep>
+  <CC_GP_Card_Near_Mourn>Those who hold {GOD} and are grieving will find some comfort near it.</CC_GP_Card_Near_Mourn>
+  <CC_GP_Card_Near_Craft>Those who hold {GOD} will be glad to work at a bench near it.</CC_GP_Card_Near_Craft>
+  <CC_GP_Card_Near_Water>Those who hold {GOD} will be glad to fish or rest by the water near it.</CC_GP_Card_Near_Water>
+  <CC_GP_Card_Near_Storm>Those who hold {GOD} will mind the rain less near it.</CC_GP_Card_Near_Storm>
+  <CC_GP_Card_Near_Guard>Those who hold {GOD} will stand guard more steadily near it when danger comes.</CC_GP_Card_Near_Guard>
+
+  <!-- ===================== The place's window (Dialog_GodPlace) ===================== -->
+  <CC_GP_Win_Title>{PLACE}: a god's place</CC_GP_Win_Title>
+  <CC_GP_Win_Intro>Give the {PLACE} to a god someone here truly holds, or one that has shown itself to the colony. Its keeper carries a founding gift from the stores to it, of the kind the god's believers say it loves, then says the words at the god's own hour with the believers gathered round. A home takes a new place once a season, unless the council agrees to one sooner; a god's second place can only be its temple.</CC_GP_Win_Intro>
+  <CC_GP_Win_Now>This place</CC_GP_Win_Now>
+  <CC_GP_Win_KeeperNow>Its keeper (another who holds the god may take it on)</CC_GP_Win_KeeperNow>
+  <CC_GP_Win_KeeperIs>{PAWN} keeps this place.</CC_GP_Win_KeeperIs>
+  <CC_GP_Win_KeeperMake>Make {PAWN} its keeper instead.</CC_GP_Win_KeeperMake>
+  <CC_GP_Win_Undedicate>Take it from {GOD}</CC_GP_Win_Undedicate>
+  <CC_GP_Win_Undedicate_Tip>The {PLACE} will be {GOD}'s no longer. Those who hold {GOD} won't like it, the more so the longer it was kept.</CC_GP_Win_Undedicate_Tip>
+  <CC_GP_Win_Cancel>Don't give it to {GOD}</CC_GP_Win_Cancel>
+  <CC_GP_Win_Cancel_Tip>The {PLACE} won't be given to {GOD} after all.</CC_GP_Win_Cancel_Tip>
+  <CC_GP_Care_Pending>being given</CC_GP_Care_Pending>
+  <CC_GP_Care_New>new</CC_GP_Care_New>
+  <CC_GP_Care_Kept>kept</CC_GP_Care_Kept>
+  <CC_GP_Care_LongKept>long kept</CC_GP_Care_LongKept>
+  <CC_GP_Care_Cold>gone cold</CC_GP_Care_Cold>
+  <CC_GP_Care_Defiled>defiled</CC_GP_Care_Defiled>
+  <CC_GP_Care_Holy>holy</CC_GP_Care_Holy>
+  <CC_GP_Care_Unlucky>held unlucky</CC_GP_Care_Unlucky>
+  <CC_GP_Win_Gods>The gods</CC_GP_Win_Gods>
+  <CC_GP_Win_GodsOther>Give it to another god</CC_GP_Win_GodsOther>
+  <CC_GP_Win_GodsLine>The gods the colony knows of, those it may give this place to first.</CC_GP_Win_GodsLine>
+  <CC_GP_Win_RowOpen>Its keeper carries the gift here, then the words are said {HOUR}.</CC_GP_Win_RowOpen>
+  <CC_GP_Win_Pill_Open>can be given</CC_GP_Win_Pill_Open>
+  <CC_GP_Win_Pill_Not>not now</CC_GP_Win_Pill_Not>
+  <CC_GP_Win_Chosen>A place for {GOD}</CC_GP_Win_Chosen>
+  <CC_GP_Win_Keeper>Its keeper</CC_GP_Win_Keeper>
+  <CC_GP_Win_KeeperTip>{PAWN} would keep the place of {GOD}: carry its founding gift, say the words, and tend it every few days.</CC_GP_Win_KeeperTip>
+  <CC_GP_Win_NoKeepers>Nobody here holds {GOD} firmly enough to keep its place.</CC_GP_Win_NoKeepers>
+  <CC_GP_Win_Gift>The founding gift</CC_GP_Win_Gift>
+  <CC_GP_Win_GiftWorth>in worth</CC_GP_Win_GiftWorth>
+  <CC_GP_Win_GiftWorth_Tip>What the gift is worth: more for a larger or richer colony, and more in a later age.</CC_GP_Win_GiftWorth_Tip>
+  <CC_GP_Win_GiftLine>{PAWN} takes it from the stores and lays it at the place before the words are said. {GOD}'s believers say it loves {KINDS}.</CC_GP_Win_GiftLine>
+  <CC_GP_Win_NoOfferings>{GOD}'s believers bring it no gifts; the words are enough.</CC_GP_Win_NoOfferings>
+  <CC_GP_Win_Rite>Its rite</CC_GP_Win_Rite>
+  <CC_GP_Win_Near>Near the place</CC_GP_Win_Near>
+  <CC_GP_Win_NearNone>Its believers don't say the place does anything for those near it.</CC_GP_Win_NearNone>
+  <CC_GP_Win_Spot>The spot</CC_GP_Win_Spot>
+  <CC_GP_Win_SpotBad>Its believers would rather have it {WHERE}.</CC_GP_Win_SpotBad>
+  <CC_GP_Win_SpotAny>Its believers don't mind where its place stands.</CC_GP_Win_SpotAny>
+  <CC_GP_Win_Temple>In a fine room this is a temple, with a service for {GOD} each week.</CC_GP_Win_Temple>
+  <CC_GP_Win_Give>Give it to {GOD}</CC_GP_Win_Give>
+  <CC_GP_Win_GiveNone>Give it</CC_GP_Win_GiveNone>
+  <CC_GP_Win_Give_Tip>{PAWN} carries the gift to the {PLACE}, then says the words {HOUR}.</CC_GP_Win_Give_Tip>
+  <CC_GP_Win_PickGod>Choose a god first.</CC_GP_Win_PickGod>
+
+</LanguageData>

@@ -105,7 +105,7 @@ namespace ColonyCouncil
             bool offering = b != null && b.offerings.Any(o => o != null && o.shrine == place && o.set && o.fate == OfferingFate.Waiting);
             bool keepsake = GodPlaces.Keepsake(place, g) != null;
             float score = GodPlacesMath.RiteScore(came2, holders, priest, social, Shrines.IsTemple(place), GodPlaces.RoomFine(place, g), fit, offering, keepsake,
-                GodPlaces.Neglected(place), Rand.Value);
+                GodPlaces.Neglected(place), Rand.Value, GodPlacesKeep.Luck(place));
             var o = GodPlacesMath.Outcome(score);
             string god = Worship.Called(g);
             string why = "CC_Belief_Why_Rite".Translate(god.Named("GOD"), GodLorePage.Date(Now).Named("DATE")).Resolve();
@@ -132,28 +132,36 @@ namespace ColonyCouncil
             Tell.Minor(NewsKind.Colony, o == RiteOutcome.Fine ? Importance.Notable : Importance.Flavor, map, (told.NullOrEmpty() ? "" : told + " ") + how, place);
             if (o >= RiteOutcome.Good) FaithHeart.Witnessed(map, g, place.Position);
             if (Rand.Chance(GodPlacesMath.AnswerChance(o, kind, fit)))
+            {
                 GodTouch.Rite(g, map, place.Position, att, GodPlacesMath.AnswerLean(o, fit), told);
+                // Answered at the place: those who hold its god say it is holy from now on.
+                GodPlacesKeep.Answered(place, g, leader);
+            }
+            // A rite gone badly leaves the place held unlucky; a good one there lifts it.
+            GodPlacesKeep.RiteWent(place, g, o);
             return o;
         }
 
         // ================= The week's service (B1) =================
 
         /// <summary>
-        /// The region's hour: in the early evening, a temple whose last service is a week past holds one: its keeper (the
-        /// priest where they hold the god, else the most devout who does) leads it, those who hold the god stand behind.
+        /// The region's hour: at its god's own hour (GodPlacesMath.WayHours: the fire's in the evening, the dead's at night ...),
+        /// a temple whose last service is a week past holds one: its keeper (or the priest where they hold the god, else the
+        /// most devout who does) leads it, those who hold the god stand behind.
         /// </summary>
         public static void Services(WorshipBook b, Map map, int now)
         {
-            if (!GodPlacesMath.ServiceHour(GenLocalDate.HourOfDay(map))) return;
+            int hour = GenLocalDate.HourOfDay(map);
             if (map.mapPawns.FreeColonistsSpawned.Any(p => p.CurJobDef?.defName == WorshipJobs.ServiceJob || p.CurJobDef?.defName == WorshipJobs.RiteJob)) return;
             foreach (var s in b.shrines.Where(x => x != null && !x.pending && x.Live && x.thing.Map == map).ToList())
             {
                 if (s.served >= 0 && now - s.served < GodPlacesMath.ServiceDays * GenDate.TicksPerDay) continue;
                 var g = Gods.ById(s.god);
-                if (g == null || Shrines.Temple(map, g) != s.thing) continue;
+                if (g == null || Shrines.Temple(map, g) != s.thing || !GodPlacesMath.WayHour(GodPlacesKeep.WayOf(g), hour)) continue;
                 var holders = GodPlaces.Holders(map, g);
                 if (holders.Count < 2) continue;
                 var who = new List<Pawn>();
+                if (s.keeper != null && holders.Contains(s.keeper)) who.Add(s.keeper);
                 var priest = Worship.Priest(map);
                 if (priest != null && holders.Contains(priest)) who.Add(priest);
                 who.AddRange(holders.OrderByDescending(p => PawnGods.HoldOf(p, g)));
@@ -184,7 +192,8 @@ namespace ColonyCouncil
         {
             var g = Shrines.GodAt(place);
             if (g == null) return;
-            string told = "CC_Wsh_ServiceDone".Translate(p.LabelShort.Named("PAWN"), ServiceWord.Named("SERVICE"), place.LabelShort.Named("PLACE"), Worship.Called(g).Named("GOD")).Resolve();
+            string told = "CC_Wsh_ServiceDone".Translate(p.LabelShort.Named("PAWN"), ServiceWord.Named("SERVICE"), place.LabelShort.Named("PLACE"), Worship.Called(g).Named("GOD")).Resolve()
+                          + " " + GodPlacesKeep.WayWords(g, place);
             Held(RiteKind.Service, g, place, p, told);
             if (Worship.IsPriest(p)) CouncilRecords.Add(p, "Council_RitualsLed");
         }
@@ -216,6 +225,7 @@ namespace ColonyCouncil
             var v = b.vows.LastOrDefault(x => x != null && !x.done && x.pawn == p && x.god == g.id && !x.atPlace);
             if (v == null) return;
             v.atPlace = true;
+            if (b.ShrineOf(place) is ShrineRecord kept && !kept.pending) kept.vows++;
             GodPlaces.Tend(place);
             string text = "CC_Wsh_Sworn".Translate(p.LabelShort.Named("PAWN"), place.LabelShort.Named("PLACE"), Worship.Called(g).Named("GOD")).Resolve();
             Tell.Minor(NewsKind.People, Importance.Flavor, place.Map, text, place);
@@ -323,7 +333,12 @@ namespace ColonyCouncil
             var map = place?.Map;
             if (b == null || g == null || map == null || p?.Faction == null) return;
             var m = b.Mark(Gods.HomeKey(map), "pilgrims");
-            if (m == null || m.value != p.Faction.loadID || Worship.Now > m.until) return;
+            // Not a pilgrim of the temple's: a visitor whose people hold the god, stopping by to pray (GodPlacesKeep.Visitors).
+            if (m == null || m.value != p.Faction.loadID || Worship.Now > m.until)
+            {
+                GodPlacesKeep.VisitorPrayed(p, place);
+                return;
+            }
             m.value = -1;
             GodPlaces.Tend(place);
             int worth = GodPlacesMath.PilgrimGift(map.mapPawns.FreeColonistsSpawnedCount);
@@ -350,12 +365,12 @@ namespace ColonyCouncil
             var b = Worship.Book;
             if (map == null || b == null || !Homes.IsHome(map)) return;
             Thing place = null;
-            if (target.HasThing && b.ShrineOf(target.Thing) is ShrineRecord own && !own.pending) place = target.Thing;
+            if (target.HasThing && b.ShrineOf(target.Thing) is ShrineRecord own && !own.pending && !own.Defiled) place = target.Thing;
             if (place == null)
             {
                 var cell = target.Cell;
                 var room = cell.IsValid ? cell.GetRoom(map) : null;
-                place = b.shrines.Where(s => s != null && !s.pending && s.Live && s.thing.Map == map && s.thing.Position.InHorDistOf(cell, 4f)
+                place = b.shrines.Where(s => s != null && !s.pending && s.Live && !s.Defiled && s.thing.Map == map && s.thing.Position.InHorDistOf(cell, 4f)
                                              && (room == null || room.PsychologicallyOutdoors || s.thing.GetRoom() == room))
                     .Select(s => s.thing).OrderBy(t => t.Position.DistanceToSquared(cell)).FirstOrDefault();
             }

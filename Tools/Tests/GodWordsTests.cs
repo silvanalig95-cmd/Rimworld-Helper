@@ -50,7 +50,7 @@ public static class GodWordsTests
                     C(false, Path.GetFileName(f) + " hands over the words before the camera moves");
             }
         string revel = File.ReadAllText(Path.Combine(gods, "OnMap", "OwnRevel.cs"));
-        C(revel.Contains("GodPresence.Look(new LookTargets(placed));\n            OwnHappenings.Line(map, text, new LookTargets(placed));"), "the stash: the camera, then the words");
+        C(revel.Contains("GodPresence.Look(new LookTargets(placed), GodCamera.Gift);\n            OwnHappenings.Line(map, text, new LookTargets(placed));"), "the stash: the camera, then the words");
         C(revel.Contains("\"CC_GodRevel_Saw_Stash\", placed.Label.Named(\"WHAT\")"), "the stash's book line in lower case mid-sentence");
 
         // ---------- The mood says what and whose ----------

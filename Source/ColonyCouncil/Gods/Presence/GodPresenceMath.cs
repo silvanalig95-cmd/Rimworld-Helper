@@ -25,6 +25,31 @@ namespace ColonyCouncil
         Omen
     }
 
+    /// <summary>
+    /// What a god's doing on the map is, for whether the camera goes to it (<see cref="GodPresenceMath.CameraJumps"/>; the
+    /// player, 6 December 2026: "more minor ones like an odd sign or something, it's enough if at the top this message
+    /// appears and I can also click on it if I want it center").
+    /// </summary>
+    public enum GodCamera
+    {
+        /// <summary>A god coming onto the map.</summary>
+        Coming,
+        /// <summary>Something laid down on the land for the colony: a gift, a return in kind, a find.</summary>
+        Gift,
+        /// <summary>Someone hurt, sick, hooked or dead, the dead risen, something broken: a harm.</summary>
+        Harm,
+        /// <summary>A card of the game's (a letter on the right), the colony's to read and answer.</summary>
+        Card,
+        /// <summary>A great touch: a moment of its own.</summary>
+        Great,
+        /// <summary>An odd sign, a vision, what was seen with nothing laid down or taken: a message at the top only.</summary>
+        Sign,
+        /// <summary>An omen before a coming: its sound and lights at the spot, a message at the top.</summary>
+        Omen,
+        /// <summary>A small or notable touch that leaves nothing behind.</summary>
+        Small
+    }
+
     /// <summary>What a god leaves on the ground where it walks (its look's trail).</summary>
     public enum GodTrail
     {
@@ -599,6 +624,27 @@ namespace ColonyCouncil
             if (name.EndsWith("South", StringComparison.Ordinal)) return 180f;
             return 0f;
         }
+
+        // ================= The camera =================
+
+        /// <summary>
+        /// Whether the camera goes to a god's doing (the player, 6 December 2026: "the camera center should really only be
+        /// kind of more the impactful ones"): for what changes something on the map or for the colony (a god coming, a gift
+        /// laid down, a harm or a death, a card, a great touch); never for an omen, an odd sign or a small touch, which show
+        /// the game's message at the top left, clickable to go there, with their look and sound at the spot.
+        /// </summary>
+        public static bool CameraJumps(GodCamera kind) =>
+            kind == GodCamera.Coming || kind == GodCamera.Gift || kind == GodCamera.Harm || kind == GodCamera.Card || kind == GodCamera.Great;
+
+        /// <summary>
+        /// A touch's kind for the camera (GodTouchEffects.Show): a great one is a moment of its own; a dark one of note is a
+        /// harm (the god's anger at the colony, felt); one that leaves something on the land is a gift; any other is small.
+        /// </summary>
+        public static GodCamera CameraForTouch(TouchTier tier, bool dark, bool leaves) =>
+            tier >= TouchTier.Great ? GodCamera.Great
+            : tier >= TouchTier.Notable && dark ? GodCamera.Harm
+            : leaves && tier >= TouchTier.Small ? GodCamera.Gift
+            : GodCamera.Small;
 
         // ================= Small helpers =================
 

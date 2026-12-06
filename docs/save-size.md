@@ -8,7 +8,7 @@ generous guesses; sizes are rough XML sizes. Caps named as constants are read fr
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
 Saved collections found: 904; modelled: 904; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** after two, **5,139 KB** after five.
+Rimfolk's part of the save, roughly: **3,561 KB** after a year, **4,516 KB** after two, **5,142 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -76,7 +76,7 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 461 | 461 | 461 | 14.4 |
 | `Social/Bonds.cs:pairs` | one short line per pair of colonists who met, pairs not both among the colony's people for 60 days dropped daily | pairs | 209 | 209 | 209 | 14.3 |
 | `CouncilGameComponent.cs:history` | a sample a day, 120 days | window | 60 | 120 | 120 | 14.1 |
-| `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent), WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 13.7 |
+| `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent) and whether it is a place's founding gift, WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 14.1 |
 | `Animals/AnimalBook.cs:marks` | a temperament for each named or bonded animal, AnimalNatureMath.MaxMarks at most, let go 120 days after last seen | cap | 30 | 60 | 150 | 13.2 |
 | `Gods/GodBook.cs:gods` | the pantheon: one record a god, built once per world, a few more as peoples arise and newborns come | cap | 3 | 6 | 15 | 13.2 |
 | `World/Ledger/LedgerRegion.cs:houses` | two founding families per new town in detail (RegionMath.HousesPerTown), going with the town's record (the colony's own houses of release 2d.1 went on 5 November 2026: an older save's are dropped as it loads) | cap | 12 | 24 | 60 | 12.9 |
@@ -126,6 +126,7 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `UI/News.cs:waiting` | the evening's news, 40 at most, sent each evening | cap | 40 | 40 | 40 | 7.8 |
 | `Ambitions/Ambitions.cs:lastOffered` | one per ambition def | defs | 87 | 87 | 87 | 7.6 |
 | `Gods/GodBook.cs:vows` | colonists' vows to a god, the open ones and the newest done, GodBook.MaxVows | cap | 6 | 12 | 30 | 7.6 |
+| `Gods/Worship/WorshipBook.cs:shrines` | places dedicated to a god with their last gift and its words, its keeper and its story (holy, unlucky, defiled, answers, vows), WorshipBook.MaxShrines, gone when the place is | cap | 3 | 6 | 15 | 7.6 |
 | `Journal.cs:griefSeen` | cleared at 500 | cap | 30 | 60 | 150 | 7.3 |
 | `Building/Suggest/Suggestions.cs:declinedTitles` | with the above: the words they had | fixed | 80 | 80 | 80 | 7.0 |
 | `Camps/CampGround.cs:added` | what each holder of an old site put up that still stood when they went (a role's word each), CampGrounds.MostAdded at most per holder, six holders of six sites | fixed | 288 | 288 | 288 | 7.0 |
@@ -161,7 +162,6 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `Arcs/ArcTracker.cs:active` | stories under way | colonists | 10 | 10 | 10 | 4.9 |
 | `Weapons/WeaponPickBook.cs:asks` | each colonist's last ask for a better weapon or trade proposed (one each), those of the gone kept fifteen days | colonists | 20 | 20 | 20 | 4.9 |
 | `Building/BuildAhead.cs:pieceDefs` | with the above: what each blueprint was | fixed | 120 | 120 | 120 | 4.7 |
-| `Gods/Worship/WorshipBook.cs:shrines` | places dedicated to a god with their last gift and its words, WorshipBook.MaxShrines, gone when the place is | cap | 3 | 6 | 15 | 4.7 |
 | `Outsiders/OutsiderBook.cs:wars` | OutsiderBook.MaxWars wars between other peoples, the ended let go after 60 days | fixed | 30 | 30 | 30 | 4.7 |
 | `Peoples/ArisingBook.cs:arisen` | peoples that arose during play: one record each, one every 20 days at the most (the setting at 200%), ArisingMath.MaxRecords kept | cap | 3 | 6 | 15 | 4.7 |
 | `PlayOut/PlayOutTracker.cs:plays` | waiting ones capped, done ones dropped | cap | 8 | 8 | 8 | 4.7 |

@@ -51,12 +51,12 @@ namespace ColonyCouncil
             return r == null ? null : Gods.ById(r.god);
         }
 
-        /// <summary>The god's dedicated places at a home (the words said, still standing).</summary>
+        /// <summary>The god's dedicated places at a home that count (the words said, still standing, not defiled by raiders and left uncleansed).</summary>
         public static List<ShrineRecord> Of(Map map, God g)
         {
             var b = Worship.Book;
             if (b == null || map == null) return new List<ShrineRecord>();
-            return b.shrines.Where(s => s != null && !s.pending && s.Live && s.thing.Map == map && (g == null || s.god == g.id)).ToList();
+            return b.shrines.Where(s => s != null && !s.pending && s.Live && !s.Defiled && s.thing.Map == map && (g == null || s.god == g.id)).ToList();
         }
 
         /// <summary>The god's dedicated place nearest to someone (who can reach it), or null.</summary>
@@ -109,17 +109,22 @@ namespace ColonyCouncil
         // ================= Asking and dedicating =================
 
         /// <summary>
-        /// The player asks for a place to be dedicated to a god (one it may have: GodPlaces.WhyNot): an offering is carried
-        /// there, then one who holds the god says the words with its believers gathered.
+        /// The player asks for a place to be dedicated to a god (one it may have: GodPlaces.WhyNot), with its keeper (the one
+        /// named in the window, else the likeliest who would keep it): the founding gift of the god's own kind is carried there
+        /// by the keeper, then, at the god's own hour, the keeper says the words with its believers gathered.
         /// </summary>
-        public static void Ask(Thing t, God g)
+        public static void Ask(Thing t, God g, Pawn keeper = null)
         {
             var b = Worship.Book;
             if (b == null || t == null || g == null) return;
             var r = b.ShrineOf(t);
             if (r != null && !r.pending && r.god == g.id) return;
-            // The menu offers only the gods a place may be given to now (GodPlaces.WhyNot); anything else is left as it is.
+            // The window offers only the gods a place may be given to now (GodPlaces.WhyNot); anything else is left as it is.
             if (GodPlaces.WhyNot(t, g) != null) return;
+            var asked = GodPlacesCouncil.AskedFor(t.Map, g);
+            if (keeper != null && GodPlaces.KeeperRefusal(keeper, g, t) != null) keeper = null;
+            keeper ??= GodPlaces.BestKeeper(t.Map, g, t, asked);
+            if (keeper == null) return;
             if (r == null)
             {
                 b.shrines.Add(r = new ShrineRecord { thing = t });
@@ -129,9 +134,12 @@ namespace ColonyCouncil
             r.god = g.id;
             r.pending = true;
             r.asked = Worship.Now;
-            // One who asked the council for a place for this god (A8) says the words.
-            r.askedBy = GodPlacesCouncil.AskedFor(t.Map, g);
-            Messages.Message("CC_Wsh_DedicateAsked".Translate(t.LabelShort.Named("PLACE"), Worship.Called(g).Named("GOD")).Resolve(), t, MessageTypeDefOf.SilentInput, false);
+            r.keeper = keeper;
+            r.keeperName = keeper.LabelShort;
+            // One who asked the council for a place for this god (A8) is glad of it when it is given.
+            r.askedBy = asked;
+            Messages.Message((GodWorshipDef.TakesOfferings(g) ? "CC_Wsh_DedicateAsked" : "CC_Wsh_DedicateAsked_NoGift").Translate(t.LabelShort.Named("PLACE"), Worship.Called(g).Named("GOD"), keeper.LabelShort.Named("PAWN"),
+                GodPlacesKeep.WayHourWords(g).Named("HOUR")).Resolve(), t, MessageTypeDefOf.SilentInput, false);
         }
 
         /// <summary>The player takes a place from its god: it is the god's no longer, and the god notices.</summary>
@@ -149,9 +157,6 @@ namespace ColonyCouncil
             if (g != null)
                 Worship.Favour(g, t.MapHeld, GodPlacesMath.UndedicateFavour(kept), "CC_Wsh_Why_Undedicated".Translate(t.LabelShort.Named("PLACE")).Resolve(), FavourSource.Neglect);
         }
-
-        /// <summary>A god whose rites are held after dark: of the night, the dead or the void.</summary>
-        public static bool NightGod(God g) => g != null && (g.domain == GodDomain.Night || g.domain == GodDomain.Dead || g.domain == GodDomain.Void || g.second == GodDomain.Night);
 
         /// <summary>
         /// The region's hour: a place waiting to be dedicated has an offering carried to it first (where the god takes them),
@@ -172,7 +177,7 @@ namespace ColonyCouncil
                 if (g == null) continue;
                 // Someone already saying the words.
                 if (map.mapPawns.FreeColonistsSpawned.Any(p => p.CurJobDef?.defName == WorshipJobs.DedicateJob && p.CurJob.targetA.Thing == r.thing)) continue;
-                // An offering the colony believes the god likes, carried there first by one who holds it (Offerings).
+                // The founding gift, of the god's own kind and of real value, carried there first by its keeper (Offerings.SendFounding).
                 if (GodWorshipDef.TakesOfferings(g))
                 {
                     // Set down there since it was asked for (whatever became of it since: the god may already have taken it), or on its way.
@@ -180,12 +185,13 @@ namespace ColonyCouncil
                     if (!offered)
                     {
                         if (b.offerings.Any(x => x != null && x.shrine == r.thing && !x.set && x.fate == OfferingFate.Waiting)) continue;
-                        var carrier = r.askedBy ?? GodPlaces.Holders(map, g).OrderByDescending(p => PawnGods.HoldOf(p, g)).FirstOrDefault();
-                        b.offerings.Add(new OfferingRecord { shrine = r.thing, god = g.id, home = Gods.HomeKey(map), chosen = now, asked = carrier });
+                        var carrier = r.keeper ?? r.askedBy ?? GodPlaces.Holders(map, g).OrderByDescending(p => PawnGods.HoldOf(p, g)).FirstOrDefault();
+                        b.offerings.Add(new OfferingRecord { shrine = r.thing, god = g.id, home = Gods.HomeKey(map), chosen = now, asked = carrier, founding = true });
                         continue;
                     }
                 }
-                if (!GodPlacesMath.RiteHour(NightGod(g), GenLocalDate.HourOfDay(map))) continue;
+                // At the god's own hour (GodPlacesMath.WayHours: the fire's in the evening, the dead's at night ...).
+                if (!GodPlacesMath.WayHour(GodPlacesKeep.WayOf(g), GenLocalDate.HourOfDay(map))) continue;
                 var who = GodPlaces.Dedicator(map, g, r.thing, r.askedBy);
                 if (who == null) continue;
                 if (WorshipJobs.Start(who, WorshipJobs.At(WorshipJobs.DedicateJob, r.thing, GodPlacesMath.DedicationTicks)))
@@ -200,6 +206,9 @@ namespace ColonyCouncil
                 r.god = r.before;
                 r.before = -1;
                 r.pending = false;
+                // Its old god's keeper is found again, without a word (GodPlaces.Refresh).
+                r.keeper = null;
+                r.keeperName = null;
             }
             else
             {
@@ -236,6 +245,16 @@ namespace ColonyCouncil
             r.byName = p?.LabelShort;
             r.since = Worship.Now;
             r.tended = Worship.Now;
+            // A new god's place starts its own story: its keeper (the one who said the words, where none was named), nothing answered or sworn yet.
+            if (r.keeper == null && p != null)
+            {
+                r.keeper = p;
+                r.keeperName = p.LabelShort;
+            }
+            r.answers = r.vows = 0;
+            r.holy = r.unlucky = r.defiled = r.signed = r.visited = -1;
+            r.defiledBy = null;
+            r.dusted = false;
             var old = r.before >= 0 && r.before != r.god ? Gods.ById(r.before) : null;
             r.before = -1;
             string place = Worship.ShrineOf(g);
@@ -247,16 +266,22 @@ namespace ColonyCouncil
             Worship.Glow(map, t.Position, g, false, plain);
             string text = ("CC_Wsh_Dedicated_" + Worship.Step(plain)).Translate((p?.LabelShort ?? "?").Named("PAWN"), t.LabelShort.Named("PLACE"), Worship.Called(g).Named("GOD"),
                 place.Named("SHRINE")).Resolve();
+            // Its keeper, and what its place is believed to do nearby (GodPlacesKeep.EffectOf), said plainly.
+            string kept = "CC_GP_Card_Keeper".Translate((r.keeper?.LabelShort ?? p?.LabelShort ?? "?").Named("PAWN")).Resolve();
+            var effect = GodPlacesKeep.EffectOf(g);
+            string near = effect == PlaceEffect.None ? "" : " " + ("CC_GP_Card_Near_" + effect).Translate(Worship.Called(g).Named("GOD")).Resolve();
             // The card: what was done, and plainly what the colony's people will do here from now on.
-            Tell.Letter(NewsKind.Colony, Importance.Notable, map, place.CapitalizeFirst(), text + "\n\n" + Doings(g, map) + " " + "CC_Wsh_Card_Nobody".Translate(Worship.Called(g).Named("GOD")).Resolve(),
+            Tell.Letter(NewsKind.Colony, Importance.Notable, map, place.CapitalizeFirst(), text + " " + kept + near + "\n\n" + Doings(g, map) + " "
+                                                                                          + "CC_Wsh_Card_Nobody".Translate(Worship.Called(g).Named("GOD")).Resolve(),
                 LetterDefOf.NeutralEvent, t);
-            // The colony gave it to this god itself, and knows it: in the colony's book by those who saw the words said.
+            // The colony gave it to this god itself, and knows it: in the colony's book by those who saw the words said, with its keeper.
             Worship.Witness(g, map, GodActKind.Favour, text, t.Position);
-            Worship.Booked(g, map, t.Position, text, p);
+            Worship.Booked(g, map, t.Position, text + " " + kept, p);
             if (p != null) CouncilGameComponent.Instance?.journals.WriteText(p, Worship.Line("Rimfolk_Pool_Worship_DedicateJournal", p, g) ?? why);
             // The rite's own fruit, by how it went: a mood, belief, a short blessing of the god's kind, now and then its answer.
+            // What was done is the god's own way (GodPlacesKeep.WayWords: a fire lit, water poured, silence kept ...).
             GodRites.Held(RiteKind.Dedication, g, t, p, "CC_Wsh_DedicationDone".Translate((p?.LabelShort ?? "?").Named("PAWN"), t.LabelShort.Named("PLACE"),
-                Worship.Called(g).Named("GOD")).Resolve());
+                Worship.Called(g).Named("GOD")).Resolve() + " " + GodPlacesKeep.WayWords(g, t));
             // The one who asked the council for it (A8) is glad of it.
             GodPlacesCouncil.Given(r, g, map);
         }
@@ -297,47 +322,18 @@ namespace ColonyCouncil
             if (g != null && r.by != null && !r.pending)
                 desc += "\n\n" + "CC_Wsh_Gizmo_Of".Translate(Worship.Called(g).Named("GOD"), (r.byName ?? "?").Named("PAWN")).Resolve() + " " + Doings(g, map);
             // The place's own picture: no god is drawn as a symbol.
+            // The place's window (Dialog_GodPlace): each god the colony knows, whether this place may be given to it and why not
+            // (GodPlaces.WhyNot(t, god)), its keeper, its founding gift, its rite and what it will do nearby.
             var cmd = new Command_Action
             {
                 defaultLabel = label,
                 defaultDesc = desc,
                 icon = t.def.uiIcon ?? BaseContent.BadTex,
-                action = () => Menu(t)
+                action = () => Find.WindowStack.Add(new Dialog_GodPlace(t))
             };
             var choices = Choices(map);
-            if (choices.Count == 0) cmd.Disable("CC_Wsh_Gizmo_NoGods".Translate());
+            if (r == null && choices.Count == 0) cmd.Disable("CC_Wsh_Gizmo_NoGods".Translate());
             return cmd;
-        }
-
-        private static void Menu(Thing t)
-        {
-            var map = t.Map;
-            var r = Worship.Book?.ShrineOf(t);
-            var opts = new List<FloatMenuOption>();
-            var mine = Worship.PrayedTo(map);
-            foreach (var g in Choices(map))
-            {
-                var god = g;
-                string label = "CC_Wsh_Menu_God".Translate(Worship.Called(god).Named("GOD"),
-                    (mine.Contains(god) ? "CC_Wsh_Menu_Ours" : "CC_Wsh_Menu_Known").Translate().Named("WHOSE")).Resolve();
-                if (r != null && r.god == god.id)
-                {
-                    opts.Add(new FloatMenuOption(label + " " + "CC_Wsh_Menu_Now".Translate(), null));
-                    continue;
-                }
-                // Only a god someone here holds, as many places as its believers keep, at a place that suits it (GodPlaces.WhyNot).
-                string why = GodPlaces.WhyNot(t, god);
-                if (why != null)
-                {
-                    opts.Add(new FloatMenuOption(label + " (" + why + ")", null));
-                    continue;
-                }
-                string fits = GodPlaces.Fits(t, god) == true ? GodPlaces.FitWords(god) : null;
-                if (!fits.NullOrEmpty()) label += " " + "CC_Wsh_Menu_Fits".Translate(fits.Named("WHERE")).Resolve();
-                opts.Add(new FloatMenuOption(label, () => Ask(t, god)));
-            }
-            if (r != null) opts.Add(new FloatMenuOption("CC_Wsh_Menu_Undedicate".Translate(), () => Undedicate(t)));
-            if (opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
         }
 
         internal static string InspectLine(Thing t)
@@ -351,13 +347,17 @@ namespace ColonyCouncil
             {
                 // What it waits for: an offering carried there, the dark, or one who holds the god free to say the words.
                 string wait = "CC_Wsh_Inspect_Pending".Translate(Worship.Called(g).Named("GOD")).Resolve();
+                if (r.keeper != null) wait += "\n" + "CC_GP_Inspect_Keeper".Translate(r.keeper.LabelShort.Named("PAWN")).Resolve();
                 bool offered = Worship.Book.offerings.Any(x => x != null && x.shrine == t && x.set && x.placed >= r.asked);
-                if (GodWorshipDef.TakesOfferings(g) && !offered) return wait + "\n" + "CC_Wsh_Inspect_PendingGift".Translate().Resolve();
-                if (NightGod(g) && t.Map != null && !GodPlacesMath.RiteHour(true, GenLocalDate.HourOfDay(t.Map))) return wait + "\n" + "CC_Wsh_Inspect_PendingNight".Translate().Resolve();
+                if (GodWorshipDef.TakesOfferings(g) && !offered) return wait + "\n" + "CC_GP_Inspect_PendingGift".Translate(GodPlaces.LovesWords(g).Named("KINDS")).Resolve();
+                if (t.Map != null && !GodPlacesMath.WayHour(GodPlacesKeep.WayOf(g), GenLocalDate.HourOfDay(t.Map)))
+                    return wait + "\n" + "CC_GP_Inspect_PendingHour".Translate(GodPlacesKeep.WayHourWords(g).Named("HOUR")).Resolve();
                 return wait;
             }
             string line = (IsTemple(t) ? "CC_Wsh_Inspect_Temple" : "CC_Wsh_Inspect").Translate(Worship.Called(g).Named("GOD"), Worship.ShrineWord.Named("SHRINE"),
                 (r.byName ?? "?").Named("PAWN")).Resolve();
+            // Its story and how it is kept, in words (GodPlacesKeep.Story): its keeper, its care, holy or unlucky, oaths, its rite.
+            foreach (var s in GodPlacesKeep.Story(r, g, false)) line += "\n" + s;
             var waiting = Worship.Book.offerings.FirstOrDefault(o => o != null && o.set && o.fate == OfferingFate.Waiting && o.shrine == t);
             if (waiting != null) line += "\n" + "CC_Wsh_Inspect_Offering".Translate((waiting.label ?? "?").Named("WHAT")).Resolve();
             else if (r.lastAt >= 0 && !r.lastWhat.NullOrEmpty() && r.lastFate != OfferingFate.Waiting)

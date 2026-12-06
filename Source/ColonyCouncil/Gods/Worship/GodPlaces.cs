@@ -15,10 +15,14 @@ namespace ColonyCouncil
     /// can just again have an altar for each god at the same time for free within a minute"; docs/gods-altars-proposals.md,
     /// A1 to A8 and B5, B7). The rules are in GodPlacesMath; the dedication itself and the button in Shrines.
     /// <list type="bullet">
-    /// <item>A1: a place only for a god someone of the colony holds, or has lately turned toward; the one who says the words holds it.</item>
-    /// <item>A2: one place a god at a home, more as more hold it.</item>
-    /// <item>A3: what suits (no shield, a grave only for a god of the dead, art only of good quality), and a place its believers
-    /// say it likes (by water for the waters, by the fields for the harvest ...), by what the colony knows of the god.</item>
+    /// <item>A1, since 6 December 2026: a place only for a god someone of the colony truly holds (not only leans toward), or
+    /// one that has shown itself to the colony (a sign seen, a dream told, a prayer answered, in the colony's book).</item>
+    /// <item>A2, since 6 December 2026: each place has a keeper, a believer named to tend it (one place each); a new place at a
+    /// home once the last has stood a season, or sooner where the council agreed to one; a god's second place only as its
+    /// temple.</item>
+    /// <item>A3: what suits (no shield, a grave only for a god of the dead, art only of good quality); since 6 December 2026 a
+    /// god's first place must also be of the kind its believers say it wants (by water for the waters, by the fields for the
+    /// harvest ...), or they refuse it; and a founding gift of the god's own kind is carried there first.</item>
     /// <item>A6: upkeep: untended for a season, neglected; its believers unhappy, the first prayer there counting for less.</item>
     /// <item>A7: rival gods' places in one room trouble the believers of both.</item>
     /// <item>B5: the place's room (or what stands round it outdoors) makes it finer.</item>
@@ -45,7 +49,7 @@ namespace ColonyCouncil
         public static List<Pawn> Holders(Map map, God g) =>
             map == null || g == null ? new List<Pawn>() : map.mapPawns.FreeColonistsSpawned.Where(p => HoldsFor(p, g)).ToList();
 
-        /// <summary>Someone who has lately turned toward a god (GodPlacesMath.Seeker): a moment, a dream or a vow raised their belief in it.</summary>
+        /// <summary>Someone who has lately turned toward a god (GodPlacesMath.Seeker): a moment, a dream or a vow raised their belief in it. They grow at its rites; they give it no place.</summary>
         public static bool Seeks(Pawn p, God g)
         {
             if (p == null || g == null || !Worship.Ours(p) || HoldsFor(p, g)) return false;
@@ -54,7 +58,134 @@ namespace ColonyCouncil
             return GodPlacesMath.Seeker(h.hold, (Now - h.grew) / (float)GenDate.TicksPerDay);
         }
 
-        public static int Seekers(Map map, God g) => map == null || g == null ? 0 : map.mapPawns.FreeColonistsSpawned.Count(p => Seeks(p, g));
+        /// <summary>Someone of the colony who truly holds a god (GodPlacesMath.TrulyHolds): it is their own, or they hold it, are devoted or fervent; leaning is not enough.</summary>
+        public static bool TrulyHolds(Pawn p, God g) =>
+            HoldsFor(p, g) && GodPlacesMath.TrulyHolds(PawnGods.WordOf(p, g), Worship.GodOf(p) == g);
+
+        private static readonly Dictionary<int, (int at, bool shown)> shownCache = new Dictionary<int, (int, bool)>();
+        private static Game shownGame;
+
+        /// <summary>
+        /// Whether a god has shown itself to the colony, as its book has it (the player: "one that has shown itself to the
+        /// colony"): someone saw it act or saw one of its signs, a dream of it was told, or a prayer to it was answered here.
+        /// What the colony believes, possibly wrong; never the god's own mind. Worked out once an hour.
+        /// </summary>
+        public static bool ShownToColony(God g)
+        {
+            if (g == null) return false;
+            if (Current.Game != shownGame)
+            {
+                shownCache.Clear();
+                shownGame = Current.Game;
+            }
+            if (shownCache.TryGetValue(g.id, out var c) && Now - c.at < GenDate.TicksPerHour && Now >= c.at) return c.shown;
+            bool shown = false;
+            try
+            {
+                var lore = GodLore.Instance;
+                if (lore != null)
+                {
+                    shown = lore.KnowsActing(g) || lore.signs.Any(s => s != null && s.StartsWith(g.id + "|", StringComparison.Ordinal));
+                    if (!shown)
+                    {
+                        var pages = new HashSet<string>(lore.names.Where(n => n != null && n.god == g.id && !n.name.NullOrEmpty()).Select(n => n.name));
+                        shown = pages.Count > 0 && lore.entries.Any(e => e != null && (e.kind == LoreKind.Saw || e.kind == LoreKind.Dreamt) && e.page != null && pages.Contains(e.page));
+                    }
+                }
+                var b = Worship.Book;
+                if (!shown && b != null)
+                    shown = b.prayers.Any(x => x != null && x.answered && x.god == g.id) || b.homeMarks.Any(m => m != null && m.what == "answer" && m.god == g.id)
+                            || b.shrines.Any(s => s != null && s.god == g.id && s.answers > 0);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("worship: whether a god has shown itself", e);
+            }
+            shownCache[g.id] = (Now, shown);
+            return shown;
+        }
+
+        /// <summary>A god the colony may give a place to: someone at the home truly holds it, or it has shown itself to the colony.</summary>
+        public static bool Known(Map map, God g) => map != null && g != null && (map.mapPawns.FreeColonistsSpawned.Any(p => TrulyHolds(p, g)) || ShownToColony(g));
+
+        // ================= The keeper =================
+
+        /// <summary>The live place someone keeps (one each), or null.</summary>
+        public static ShrineRecord KeptBy(Pawn p)
+        {
+            var b = Worship.Book;
+            if (b == null || p == null) return null;
+            return b.shrines.FirstOrDefault(s => s != null && s.keeper == p && s.thing != null && !s.thing.Destroyed);
+        }
+
+        /// <summary>The believer who keeps a god's place (null for none, or a thing that is no god's place). Read only.</summary>
+        public static Pawn KeeperOf(Thing t) => Worship.Book?.ShrineOf(t)?.keeper;
+
+        /// <summary>
+        /// Why someone won't keep a god's place, in words (null when they would): they don't hold it enough, they already keep
+        /// another place, they hold its rival, or another god is their own and they are devoted to it.
+        /// </summary>
+        public static string KeeperRefusal(Pawn p, God g, Thing place)
+        {
+            if (p == null || g == null) return "";
+            if (!Worship.Ours(p) || p.DevelopmentalStage.Juvenile() || Worship.Scoffer(p) && !PawnGods.WonOver(p) || !HoldsFor(p, g)
+                || !GodPlacesMath.MayKeep(PawnGods.WordOf(p, g), Worship.GodOf(p) == g, ShownToColony(g)))
+                return "CC_GP_Keeper_NotEnough".Translate(p.LabelShort.Named("PAWN"), Worship.Called(g).Named("GOD")).Resolve();
+            var kept = KeptBy(p);
+            if (kept != null && kept.thing != place)
+                return "CC_GP_Keeper_KeepsOther".Translate(p.LabelShort.Named("PAWN"), kept.thing.LabelShort.Named("PLACE")).Resolve();
+            var own = Worship.GodOf(p);
+            var rival = Gods.Rivals(g).FirstOrDefault(h => h != null && TrulyHolds(p, h)) ?? Gods.All.FirstOrDefault(h => h != null && h != g && Gods.Rivals(h).Contains(g) && TrulyHolds(p, h));
+            bool other = own != null && own != g;
+            if (GodPlacesMath.KeeperRefuses(rival != null, other, other ? PawnGods.WordOf(p, own) : BeliefWord.None))
+                return (rival != null ? "CC_GP_Keeper_Rival" : "CC_GP_Keeper_OwnGod").Translate(p.LabelShort.Named("PAWN"), Worship.Called(rival ?? own).Named("OTHER"),
+                    Worship.Called(g).Named("GOD")).Resolve();
+            return null;
+        }
+
+        /// <summary>The colony's people at a home who could keep a god's place, and those who won't (with why), the likeliest first.</summary>
+        public static List<(Pawn p, string why)> KeeperChoices(Map map, God g, Thing place)
+        {
+            var list = new List<(Pawn, string)>();
+            if (map == null || g == null) return list;
+            foreach (var p in map.mapPawns.FreeColonistsSpawned.Where(x => Worship.Ours(x) && !x.DevelopmentalStage.Juvenile() && HoldsFor(x, g))
+                         .OrderByDescending(x => PawnGods.HoldOf(x, g)))
+                list.Add((p, KeeperRefusal(p, g, place)));
+            return list.OrderBy(x => x.Item2 == null ? 0 : 1).ToList();
+        }
+
+        /// <summary>The keeper a place gets when none is named: the one who asked the council first, then the priest, then the most devout who would.</summary>
+        public static Pawn BestKeeper(Map map, God g, Thing place, Pawn asked)
+        {
+            if (map == null || g == null) return null;
+            var who = new List<Pawn>();
+            if (asked != null) who.Add(asked);
+            var priest = Worship.Priest(map);
+            if (priest != null) who.Add(priest);
+            who.AddRange(map.mapPawns.FreeColonistsSpawned.Where(x => HoldsFor(x, g)).OrderByDescending(x => PawnGods.HoldOf(x, g)));
+            return who.Distinct().FirstOrDefault(p => p != null && !p.Dead && p.MapHeld == map && KeeperRefusal(p, g, place) == null);
+        }
+
+        // ================= When =================
+
+        /// <summary>Days since the newest place at a home was given (or asked for), but <paramref name="except"/>; -1 when there is none.</summary>
+        public static float DaysSinceLastPlace(Map map, Thing except)
+        {
+            var b = Worship.Book;
+            if (b == null || map == null) return -1f;
+            int newest = -1;
+            foreach (var s in b.shrines)
+            {
+                if (s == null || !s.Live || s.thing.Map != map || s.thing == except) continue;
+                int at = s.pending ? s.asked : s.since;
+                if (at > newest) newest = at;
+            }
+            return newest < 0 ? -1f : Math.Max(0f, (Now - newest) / (float)GenDate.TicksPerDay);
+        }
+
+        /// <summary>Another place at the home is waiting to be given.</summary>
+        public static bool OtherPending(Map map, Thing except) =>
+            Worship.Book?.shrines.Any(s => s != null && s.pending && s.Live && s.thing.Map == map && s.thing != except) == true;
 
         // ================= What suits =================
 
@@ -81,53 +212,94 @@ namespace ColonyCouncil
             return b.shrines.Count(s => s != null && s.Live && s.thing.Map == map && s.god == g.id && s.thing != except);
         }
 
+        /// <summary>The god's dedicated places at a home that count and are kept: standing, not defiled, not cold. Read only.</summary>
+        public static List<Thing> KeptPlacesOf(God g, Map map) =>
+            Shrines.Of(map, g).Where(s => !Neglected(s)).Select(s => s.thing).ToList();
+
+        /// <summary>A place where a prayer or a rite was answered: holy to those who hold its god. Read only.</summary>
+        public static bool IsHoly(Thing t) => Worship.Book?.ShrineOf(t) is ShrineRecord r && !r.pending && r.holy >= 0;
+
+        /// <summary>A place where a rite went badly and nothing good has happened since: held unlucky. Read only.</summary>
+        public static bool IsUnlucky(Thing t) => Worship.Book?.ShrineOf(t) is ShrineRecord r && !r.pending && r.unlucky >= 0 && r.holy < 0;
+
+        /// <summary>A place defiled by raiders and not yet cleansed: it counts for nothing until it is. Read only.</summary>
+        public static bool IsDesecrated(Thing t) => Worship.Book?.ShrineOf(t) is ShrineRecord r && r.Defiled;
+
         /// <summary>
-        /// Why a place can't be given to a god now, in words (null when it can): nobody here holds it (A1), it has as many
-        /// places as its believers can keep (A2), or the place doesn't suit it (A3).
+        /// The gate for giving a place to a god now (GodPlacesMath.Gate), with the founding gift looked for in the stores
+        /// (<paramref name="gift"/> false skips that look, for a list redrawn often).
         /// </summary>
-        public static string WhyNot(Thing t, God g)
+        public static PlaceGate GateOf(Thing t, God g, bool gift = true)
         {
             var map = t?.Map;
-            if (map == null || g == null) return "";
-            string god = Worship.Called(g);
-            switch (SuitOf(t, g))
-            {
-                case PlaceSuit.No: return "CC_Wsh_Why_NotAPlace".Translate().Resolve();
-                case PlaceSuit.GraveNotDead: return "CC_Wsh_Why_GraveNotDead".Translate(god.Named("GOD")).Resolve();
-                case PlaceSuit.ArtTooPoor: return "CC_Wsh_Why_ArtTooPoor".Translate().Resolve();
-            }
-            int holders = Holders(map, g).Count;
-            int seekers = holders > 0 ? 0 : Seekers(map, g);
-            if (holders == 0 && seekers == 0) return "CC_Wsh_Why_NobodyHolds".Translate(god.Named("GOD")).Resolve();
+            if (map == null || g == null) return PlaceGate.NotAPlace;
             int places = PlacesOf(map, g, t);
-            if (places >= GodPlacesMath.PlacesAllowed(holders, seekers))
-            {
-                int need = GodPlacesMath.HoldersFor(places);
-                return need <= 0 ? "CC_Wsh_Why_MostPlaces".Translate(god.Named("GOD")).Resolve()
-                    : "CC_Wsh_Why_MorePlaces".Translate(god.Named("GOD"), need.Named("COUNT")).Resolve();
-            }
-            return null;
+            bool hasTemple = Shrines.Of(map, g).Any(s => s.thing != t && Shrines.IsTemple(s.thing));
+            bool keeper = BestKeeper(map, g, t, GodPlacesCouncil.AskedFor(map, g)) != null;
+            bool given = !gift || !GodWorshipDef.TakesOfferings(g) || Offerings.PickFounding(map, g, null, out _, out _, out _) != null;
+            return GodPlacesMath.Gate(SuitOf(t, g), Known(map, g), places, Shrines.IsTemple(t), hasTemple, Fits(t, g), keeper, OtherPending(map, t),
+                DaysSinceLastPlace(map, t), GodPlacesCouncil.AskedFor(map, g) != null, given);
         }
 
-        /// <summary>Who may say the words: someone free who holds the god (the one who asked the council first, then the priest where the priest holds it, then the most devout).</summary>
+        /// <summary>
+        /// Why a place can't be given to a god now, in words (null when it can; the gate's order: GodPlacesMath.Gate): the
+        /// thing itself, nobody truly holds the god and it hasn't shown itself, its place and temple, a spot its believers
+        /// refuse, nobody to keep it, another place being given, the last not a season old, no founding gift in the stores.
+        /// </summary>
+        public static string WhyNot(Thing t, God g, bool gift = true) => GateWords(GateOf(t, g, gift), t, g);
+
+        /// <summary>A gate's reason in words (null for Open).</summary>
+        public static string GateWords(PlaceGate gate, Thing t, God g)
+        {
+            string god = Worship.Called(g);
+            var map = t?.Map;
+            switch (gate)
+            {
+                case PlaceGate.Open: return null;
+                case PlaceGate.NotAPlace: return "CC_Wsh_Why_NotAPlace".Translate().Resolve();
+                case PlaceGate.GraveNotDead: return "CC_Wsh_Why_GraveNotDead".Translate(god.Named("GOD")).Resolve();
+                case PlaceGate.ArtTooPoor: return "CC_Wsh_Why_ArtTooPoor".Translate().Resolve();
+                case PlaceGate.Unknown: return "CC_GP_Why_Unknown".Translate(god.Named("GOD")).Resolve();
+                case PlaceGate.TempleOnly: return "CC_GP_Why_TempleOnly".Translate(god.Named("GOD")).Resolve();
+                case PlaceGate.HasTemple: return "CC_GP_Why_HasTemple".Translate(god.Named("GOD")).Resolve();
+                case PlaceGate.Unsuited:
+                    return "CC_GP_Why_Unsuited".Translate(god.Named("GOD"), (FitWords(g) ?? "").Named("WHERE")).Resolve();
+                case PlaceGate.NoKeeper: return "CC_GP_Why_NoKeeper".Translate(god.Named("GOD")).Resolve();
+                case PlaceGate.OnePending:
+                    var other = Worship.Book?.shrines.FirstOrDefault(s => s != null && s.pending && s.Live && s.thing.Map == map && s.thing != t);
+                    return "CC_GP_Why_OnePending".Translate((other?.thing?.LabelShort ?? "?").Named("PLACE")).Resolve();
+                case PlaceGate.TooSoon:
+                    int days = Mathf.FloorToInt(DaysSinceLastPlace(map, t));
+                    return (days <= 0 ? "CC_GP_Why_TooSoonToday" : days == 1 ? "CC_GP_Why_TooSoonYesterday" : "CC_GP_Why_TooSoon").Translate(days.Named("DAYS")).Resolve();
+                case PlaceGate.NoGift: return "CC_GP_Why_NoGift".Translate(god.Named("GOD"), LovesWords(g).Named("KINDS")).Resolve();
+                default: return "";
+            }
+        }
+
+        /// <summary>The kinds of thing a god's believers say it loves, in a few words ("grain, flowers or a fine meal"), for the founding gift.</summary>
+        public static string LovesWords(God g)
+        {
+            var kinds = Enum.GetValues(typeof(OfferingKind)).Cast<OfferingKind>().Where(k => GodWorshipDef.Believed(g, k) >= GodPlacesMath.FoundingFit)
+                .OrderByDescending(k => GodWorshipDef.Believed(g, k)).Take(3).Select(k => ("CC_GP_Kind_" + k).CanTranslate() ? ("CC_GP_Kind_" + k).Translate().Resolve() : k.ToString().ToLowerInvariant())
+                .ToList();
+            return kinds.Count == 0 ? "CC_GP_Kind_Any".Translate().Resolve() : kinds.ToCommaListOr();
+        }
+
+        /// <summary>Who says the words: the place's keeper, free and able to reach it; else, where the keeper can't (gone, or kept from it), the next who would keep it.</summary>
         public static Pawn Dedicator(Map map, God g, Thing t, Pawn asked)
         {
+            var r = Worship.Book?.ShrineOf(t);
             var who = new List<Pawn>();
+            if (r?.keeper != null) who.Add(r.keeper);
             if (asked != null) who.Add(asked);
-            var priest = Worship.Priest(map);
-            if (priest != null) who.Add(priest);
-            who.AddRange(Holders(map, g).OrderByDescending(p => PawnGods.HoldOf(p, g)));
+            var best = BestKeeper(map, g, t, asked);
+            if (best != null) who.Add(best);
             foreach (var p in who.Distinct())
             {
                 if (p == null || p.Map != map || !HoldsFor(p, g) || p.DevelopmentalStage.Juvenile() || !WorshipJobs.Free(p, false)) continue;
                 if (!p.CanReach(t, PathEndMode.Touch, Danger.Some)) continue;
                 return p;
             }
-            // A seeker's place, where nobody yet holds the god: the seeker says the words.
-            if (Holders(map, g).Count == 0)
-                foreach (var p in map.mapPawns.FreeColonistsSpawned.Where(x => Seeks(x, g)))
-                    if (!p.DevelopmentalStage.Juvenile() && WorshipJobs.Free(p, false) && p.CanReach(t, PathEndMode.Touch, Danger.Some))
-                        return p;
             return null;
         }
 
@@ -181,7 +353,8 @@ namespace ColonyCouncil
                         case GodDomain.Wild:
                         case GodDomain.Hunt: return near.Count(x => x is Plant p && p.def.plant?.IsTree == true) >= 3;
                         case GodDomain.Craft: return near.Any(x => x is Building_WorkTable);
-                        case GodDomain.Machine: return near.Any(x => x is Building && x.TryGetComp<CompPowerTrader>() != null);
+                        // Before the colony has power, a machine god's believers make do with a workbench (every age its own way).
+                        case GodDomain.Machine: return near.Any(x => x is Building && x.TryGetComp<CompPowerTrader>() != null) || Ages.Ours < WorldAge.Industrial && near.Any(x => x is Building_WorkTable);
                         case GodDomain.Healing: return near.Any(x => x is Building_Bed bed && bed.Medical);
                         case GodDomain.War: return near.Any(x => x is Building_TurretGun || x.def.IsWeapon);
                         default: return false;
@@ -216,12 +389,24 @@ namespace ColonyCouncil
 
         public static bool Neglected(Thing t) => Neglected(Worship.Book?.ShrineOf(t));
 
-        /// <summary>Someone prayed, left something or held a rite at a god's place: it is tended.</summary>
+        /// <summary>Someone prayed, left something or held a rite at a god's place: it is tended (warm again after a cold season). A defiled place is tended only by its cleansing.</summary>
         public static void Tend(Thing t)
         {
             var r = Worship.Book?.ShrineOf(t);
-            if (r != null && !r.pending) r.tended = Now;
+            if (r == null || r.pending || r.Defiled) return;
+            r.tended = Now;
+            r.dusted = false;
         }
+
+        /// <summary>How a god's place is kept (GodPlacesMath.CareOf): new, kept, long kept, cold or defiled. Read only.</summary>
+        public static PlaceCare CareOf(ShrineRecord r)
+        {
+            if (r == null || r.pending) return PlaceCare.New;
+            float kept = r.since < 0 ? 0f : (Now - r.since) / (float)GenDate.TicksPerDay;
+            return GodPlacesMath.CareOf(kept, DaysUntended(r), r.Defiled);
+        }
+
+        public static PlaceCare CareOf(Thing t) => CareOf(Worship.Book?.ShrineOf(t));
 
         // ================= The place's room =================
 
@@ -381,6 +566,9 @@ namespace ColonyCouncil
                 // A place from before upkeep was kept (an older save) starts its season now, so nothing is neglected the day it loads.
                 if (s.tended < 0) s.tended = Now;
                 if (Neglected(s)) cold.Add(s.god);
+                // A place from before keepers (an older save) stays its god's: its most devout believer who keeps no other place
+                // keeps it from now on, without a word (none free: it goes without one until someone is).
+                if (s.keeper == null && s.keeperName == null) GodPlacesKeep.Grandfather(s, map);
             }
             neglected[map.uniqueID] = cold;
         }
@@ -441,6 +629,7 @@ namespace ColonyCouncil
             Worship.Safe("a keepsake carried", () => CarryKeepsakes(map));
             Worship.Safe("the week's service", () => GodRites.Services(b, map, now));
             Worship.Safe("pilgrims at the temple", () => GodRites.PilgrimsHourly(b, map, now));
+            Worship.Safe("the gods' places kept", () => GodPlacesKeep.Hourly(b, map, now));
         }
 
         public static void Daily(WorshipBook b, Map map, int now)
@@ -449,9 +638,17 @@ namespace ColonyCouncil
             foreach (var s in b.shrines.Where(x => x != null && !x.pending && x.Live && x.thing.Map == map).ToList())
             {
                 var g = Gods.ById(s.god);
-                if (g == null || !Neglected(s) || !Interplay.Ready("godplace-neglect|" + s.thing.thingIDNumber, GodPlacesMath.NeglectDays)) continue;
+                if (g == null || !Neglected(s)) continue;
+                // It goes cold: no candles or flowers by it any more, and a little dust settles on it, once.
+                if (!s.dusted)
+                {
+                    s.dusted = true;
+                    GodPlacesKeep.Dust(s.thing);
+                }
+                if (!Interplay.Ready("godplace-neglect|" + s.thing.thingIDNumber, GodPlacesMath.NeglectDays)) continue;
                 Tell.Minor(NewsKind.Colony, Importance.Notable, map, "CC_Wsh_Neglected".Translate(s.thing.LabelShort.Named("PLACE"), Worship.Called(g).Named("GOD")).Resolve(), s.thing);
             }
+            Worship.Safe("the gods' places' day", () => GodPlacesKeep.Daily(b, map, now));
             Worship.Safe("a place asked for", () => GodPlacesCouncil.AskedDaily(b, map, now));
             Worship.Safe("pilgrims sent for", () => GodRites.PilgrimsDaily(b, map, now));
         }

@@ -152,7 +152,7 @@ namespace ColonyCouncil
                 all.Add(name.Named("GOD"));
                 title = namedTitle.Translate(all.ToArray()).Resolve().CapitalizeFirst();
             }
-            GodPresence.Look(look);
+            GodPresence.Look(look, GodCamera.Card);
             Tell.Letter(NewsKind.Land, Importance.Notable, map, title, text, def ?? LetterDefOf.NeutralEvent, look);
         }
 

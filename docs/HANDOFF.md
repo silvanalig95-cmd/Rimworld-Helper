@@ -80,6 +80,25 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Done (6 December 2026, the player's go of that day; built, not released): the gods' places, chosen, kept and
+  answered, and the camera only for the gods' bigger moments.** The player: "start off with the gods, with the alter
+  updates as you proposed earlier on ... they should be selective, and it should make sense when they interact into the
+  world, and it should feel special". All eight proposals of the to-do "the gods' places still feel free and all alike"
+  and the to-do "the camera only for the gods' bigger moments" (both below, marked built); DESIGN.md "The gods' places:
+  chosen, kept and answered" and "The camera for every god's doing" have the whole of it. In short: a place only for a
+  god someone truly holds or that has shown itself; a keeper each (one place each, a rival's or another devoted god's
+  believer refuses); a new place at a home once a season unless the council agreed; a second place only as the god's
+  temple; a founding gift of the god's own kind from the stores, worth more with the colony's means and age, carried by
+  the keeper; a first place only where its believers would have it; each place's own small mood nearby; each god's own
+  rite hour, words, deeds and look; the place's care shown (new, kept, long kept with a pair of things by it and a faint
+  glow at night, gone cold, defiled); visitors of the god's people praying, rival raiders defiling, its animals coming
+  by, rarely a temple's sign; holy and unlucky places; a window for the place (`Dialog_GodPlace`, preview
+  `docs/godplace-preview.png`). The camera jumps only for a god coming, a gift laid, harm or a death, a card to answer
+  and a great touch (`GodPresenceMath.CameraJumps`). Older saves: each place gets its most devout believer as keeper.
+  **Not tried in the game**: the window's look and its scrolling, the pieces and glow drawn at a long-kept place (their
+  size and spot at the place's foot), the keeper's tending and cleansing jobs, a raider walking over to defile a place,
+  visitors stopping to pray, an animal wandering up, each rite's look by Quiet Wonders, and the camera staying put for
+  omens and odd signs. Tests: GodPlacesTests, GodTouchTests, WorshipTests, GodsUnderstoodTests.
 - **Done (27 November 2026, 0.306.1, on the player's go of that day): who raises an orphan.** The council's question
   (`Social/FamilyGuardians.cs`, `Guardians.Best`) named the fondest grown-up "family first, and one already raising a
   brother or sister before that", which tied a mechanic to blood (CLAUDE.md, "The colony is the family"). Now the
@@ -1801,7 +1820,7 @@ most sense." So, in this order, three builds at a time:
        icon, the days as a small bar, the people by their faction icon and colour (CLAUDE.md, looks).
   - **Mods.** None needed: Rimfolk's services frame and the game's own lending quest carry it.
   - Nothing is built until the player says so; then this list is put to them for a pick.
-- **To do when the player asks (6 December 2026, propose first): the gods' places still feel free and all alike.** The
+- **Built (6 December 2026, the player's go of that day; the Done entry at the top): the gods' places still feel free and all alike.** The
   player: "Alter still seem kind of, hollow and not really meaningful, not in the sense that I don't have an impact, but I
   can just designate any appropriate thing in the map to any god at any time for free, essentially, and can have as many
   times as many as I want, and they kind of just do the same thing over and over again, which doesn't really give them
@@ -1849,8 +1868,9 @@ most sense." So, in this order, three builds at a time:
     Expanded - Memes and Structures, Alpha Memes, Dragons Descent's dragon altar, Royalty's braziers), and Quiet Wonders'
     effects for the look. No new mod is needed; what is missing is how the places behave.
   - Nothing is built until the player says so; then this list is put to them for a pick.
-  - The player, on the list above (6 December 2026): "These all sound good for to do."
-- **To do when the player asks (6 December 2026): the camera only for the gods' bigger moments.** The player: "I think
+  - The player, on the list above (6 December 2026): "These all sound good for to do." Then the go the same day ("start
+    off with the gods, with the alter updates as you proposed earlier on"): all eight built, see the Done entry at the top.
+- **Built (6 December 2026, the player's go of that day; the Done entry at the top): the camera only for the gods' bigger moments.** The player: "I think
   the gods event now always center, right, and draw the camera, but I think more minor ones like an odd sign or
   something, it's enough if at the top this message appears and I can also click on it if I want it center. So the
   camera center should really only be kind of more the impactful ones. or to do."
