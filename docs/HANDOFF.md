@@ -1731,6 +1731,29 @@ most sense." So, in this order, three builds at a time:
   last. An effect at 0.01 or less is off (it gave a stray full one before). Tests: PortraitFxTests against the page's
   numbers. Not matched: the hurricane's angle and back layer, pieces about 88% on screen, the corners' 4:5 texture.
   Comparison: `docs/portrait-effects-compare.md`, its section of 6 December.
+- **To do when the player asks (6 December 2026): a sleeper in a dark room without the grey veil.** The player, with a
+  screenshot of a painted fairy asleep at night in a closed room: "when pawns are sleeping and in a dark room, I don't
+  know what the trigger ultimately is, but I see when they're usually sleeping. Yeah, I don't like this gray overlay too
+  much, to be honest. Maybe you can explore other options for this specific scenario, so to say." What makes it: three
+  dark layers laid over by alpha blending, each a dark navy at about a third: the room's shade on the person
+  (`FaceEngineFxNear`, `Mask(m.body, FxPaint(8, 10, 24), n.shade)`, up to 0.36 from `PortraitFxMath.Shade`), the sleep
+  over the whole picture (`FxFrontNear`, Asleep, `fxSleepTints` (10,15,40) at 0.35, as the proposals page's) and the
+  corners (0.45); a dark colour blended over flattens the picture's own colours towards one grey-blue. The backdrop's own
+  dark step comes on top. Asked in the same message, answered: several effects at once are all drawn (each its own level
+  from the scene, `PortraitFxMath.Targets`; only weathers the game can't have together exclude each other), as on the
+  page. Options proposed to the player (6 December 2026), waiting for their word:
+  1. Darken the picture's own colours, not a veil over it: a darker, slightly cooler copy of the picture made once on a
+     worker (as the light on the person is now, `PortraitPersonMath.Lit`), drawn in place of the navy shade, so the
+     colours stay deep and the dark parts go black, not grey. For the room's darkness and the sleep alike.
+  2. Sleep shown by the person, not by the light: the slow, deep breath only (built), no tint of its own; the room's
+     darkness does the rest, so a sleeper in a lit room looks lit.
+  3. A light in the dark: the nearest lamp, a fire or the moon through an opening lights one side of the face as the
+     light on the person does now, the rest falls into shadow; with no light near, a faint cool light from the side.
+  4. The dark from the edges: the backdrop and the picture's edges sink into the dark, the face and shoulders keep their
+     colours (as the page's darkness effect, a dark round the person).
+  5. Closed eyes: a sleeping version of each painted picture (eyes shut) from the Studio, drawn while they sleep (the
+     Studio's work, many pictures).
+  Recommended: 1, 2 and 3 together (and 4 softly).
 - **Fixed (5 December 2026, 0.425.0; the player, with a screenshot of a colonist out in pouring rain at ten in the
   morning and the save Eastern_Menistan_2): "there is some sort of lighting effects on the pawn at the moment, but
   actually they're really in darkness ... these dark clouds are super dark and always make it look like night ... the
