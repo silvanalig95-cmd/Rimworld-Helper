@@ -897,6 +897,9 @@ namespace ColonyCouncil
                 // no part in the colony's fight.
                 bool ally = faction != null && !faction.IsPlayer && faction.PlayerRelationKind == FactionRelationKind.Ally;
                 bool defend = !kind.fights && !guards && !ally && EnemyNear(DefendRadius) && Here.Any(p => !p.Downed && !p.DevelopmentalStage.Juvenile() && p.equipment?.Primary != null && !p.WorkTagIsDisabled(WorkTags.Violent));
+                // A raid for the brave: a brave one among them stands with the colony rather than leave (NpcGiveTake.cs).
+                bool brave = !kind.fights && !guards && !ally && !defend && !fighting && phase == CampPhase.Living && BraveStands();
+                defend |= brave;
                 if (kind.fights || guards || ally || defend || fighting)
                 {
                     if (!fighting && LordAlive)
@@ -904,7 +907,7 @@ namespace ColonyCouncil
                         fighting = true;
                         packingFor = null;
                         lord.ReceiveMemo(LordJob_Camp.MemoFight);
-                        string key = kind.fights || guards ? "CC_WarCamp_Again" : ally ? "CC_Camp_FightAlly" : "CC_Camp_FightDefend";
+                        string key = kind.fights || guards ? "CC_WarCamp_Again" : ally ? "CC_Camp_FightAlly" : brave ? "CC_GiveTake_BraveStand" : "CC_Camp_FightDefend";
                         Note(Text(key), MessageTypeDefOf.NeutralEvent, Importance.Notable, now: true);
                     }
                     return false;

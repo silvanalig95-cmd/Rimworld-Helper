@@ -475,6 +475,8 @@ namespace ColonyCouncil
             Toggle("camps", "CC_Settings_Camps", "CC_SetNote_Camps", "worldEvents");
             // How many camps (Camps/CampCrowdMath.cs): the player's request of 8 November 2026, for a big map.
             Choice("campCrowd", "CC_Settings_CampCrowd", "CC_Settings_CampCrowd_Tip", "CC_CampCrowd_", "CC_SetNote_CampCrowd_", new[] { "Rare", "Usual", "Many", "Crowded" }, "camps");
+            // Their mark on our land (Camps/NpcGiveTakeMath.cs): NPC mind 4, the player's go of 6 December 2026.
+            Choice("npcMark", "CC_Settings_NpcMark", "CC_Settings_NpcMark_Tip", "CC_NpcMark_", "CC_SetNote_NpcMark_", new[] { "Light", "Usual", "Much" }, "camps");
             Toggle("missionsAsQuests", "CC_Settings_MissionsAsQuests", "CC_SetNote_MissionsAsQuests", "worldEvents");
             Toggle("eventsFromStoryteller", "CC_Settings_EventsFromStoryteller", "CC_SetNote_EventsFromStoryteller", "worldEvents");
             // The ground that stays and the mountain that wakes (Nature/Ground*.cs): the land's own, beside the weather.

@@ -193,7 +193,8 @@ namespace ColonyCouncil
                 if (camp.StoreGoingUp && camp.Here.Count(o => o != pawn && camp.DoingOf(o) == CampDoing.Build) < 2)
                 {
                     var store = Build(camp, pawn);
-                    if (store != null) return camp.Doing(pawn, CampDoing.Build, store);
+                    // Goods with no room on a shelf: the store going up is a need (NpcGiveTake.cs, CampNeed.Room).
+                    if (store != null) return camp.Serve(pawn, CampNeed.Room, camp.Doing(pawn, CampDoing.Build, store));
                 }
             }
             // What the camp is short of, for those best placed: food work while their food runs short (CampMind.cs).
@@ -202,6 +203,9 @@ namespace ColonyCouncil
             // The one of them off on their own: a look at a place on the land, a wild animal to tame (CampTrips.cs).
             var trip = camp.TripJob(pawn, part);
             if (trip != null) return trip;
+            // Give and take: the colony's harvest they offered to help with, something gone bad to their fire, firewood, saplings (NpcGiveTake.cs).
+            var giveTake = camp.GiveTakeJob(pawn, part);
+            if (giveTake != null) return giveTake;
             // Then what they choose for themselves among what is open to them, held a while (CampRhythm.cs).
             return camp.Chosen(pawn, own, part);
         }
@@ -871,6 +875,7 @@ namespace ColonyCouncil
                 else if (def == CampRhythmDefOf.Rimfolk_CampTendFire) camp.FireTended(pawn, job.targetA.Thing);
                 else if (def == CampTripDefOf.Rimfolk_CampExplore) camp.Explored(pawn);
                 else if (def == CampTripDefOf.Rimfolk_CampTame) camp.TameTried(pawn, job.targetA.Thing as Pawn);
+                else if (camp.GiveTakeDone(pawn, job)) { }
                 else camp.LandJobDone(pawn, job);
             }
             catch (Exception e)
@@ -992,7 +997,7 @@ namespace ColonyCouncil
             // A body to butcher, a plant to gather from, a beast to milk: theirs alone while they work on it.
             var def = job.def;
             if ((def == CampDefOf.Council_CampButcher || def == CampDefOf.Council_CampGather || def == CampDefOf.Council_CampMilk || def == CampDefOf.Council_CampShear
-                 || def == CampWorkdayDefOf.Rimfolk_CampTrainBeast || CampLand.Reserves(def)) && job.targetA.HasThing)
+                 || def == CampWorkdayDefOf.Rimfolk_CampTrainBeast || CampLand.Reserves(def) || NpcGiveTake.Reserves(def)) && job.targetA.HasThing)
                 return pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed);
             return true;
         }

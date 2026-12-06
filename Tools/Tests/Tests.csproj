@@ -214,6 +214,7 @@
     <Compile Include="../../Source/ColonyCouncil/Camps/CampSiteGrowMath.cs" Link="CampSiteGrowMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Camps/CampHarmMath.cs" Link="CampHarmMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Camps/CampMindMath.cs" Link="CampMindMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Camps/NpcGiveTakeMath.cs" Link="NpcGiveTakeMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Animals/HerdStoryMath.cs" Link="HerdStoryMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Social/MovingOnMath.cs" Link="MovingOnMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Aspirations/GoalRewardMath.cs" Link="GoalRewardMath.cs" />

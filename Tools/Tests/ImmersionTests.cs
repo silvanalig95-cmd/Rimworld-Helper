@@ -151,6 +151,9 @@ public static class ImmersionTests
         "Rimfolk_Pool_SchemeCaught", "Rimfolk_Pool_SchemeCaughtGoes", "Rimfolk_Pool_SchemeWhisper", "Rimfolk_Pool_SchemeProvoked",
         // Travellers at the gate, waiting, setting off, and those at home seeing them off (Journeys/JourneyRun.cs).
         "Rimfolk_Pool_JourneySays",
+        // Give and take (Camps/NpcGiveTake*.cs): a camper off to old wood or a far tree, burning what went bad, leaving a gift,
+        // planting, running to a fire, standing against raiders, asking for food or wood, helping at the colony's harvest.
+        "Rimfolk_Pool_CampGiveTake",
         // The wild's alphas and bosses (Beasts/): someone seeing a pack's alpha, swearing against a beast, watching a herd go
         // by, and the song of a legend's fall at the fire.
         "Rimfolk_Pool_AlphaSighting", "Rimfolk_Pool_BeastOath", "Rimfolk_Pool_HerdPasses", "Rimfolk_Pool_LegendSong",

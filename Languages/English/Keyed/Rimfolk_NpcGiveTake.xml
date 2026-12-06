@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Give and take (Source/ColonyCouncil/Camps/NpcGiveTake*.cs, NPC mind 4, the player's go of 6 December 2026). Camp
+       texts take the camps' own placeholders ({NAME} the camp, {FACTION}, {PLACE}, {X_nameDef} one of them, {A_nameDef}
+       the colonist who goes, {COUNT}, {THING}). The reasons on the Doing line are lowercase, without a full stop. -->
+
+  <!-- ===================== The setting ===================== -->
+
+  <CC_Settings_NpcMark>Their mark on our land</CC_Settings_NpcMark>
+  <CC_Settings_NpcMark_Tip>How much the people staying on the map do on the colony's land: the trees they fell, the rock they dig, the plants they gather and the game they hunt each day, out of the land's fair share for their stay, and how often the greedy or desperate among them take a little from the colony's stores. Whatever the setting, they slow their hunting as the game thins and their felling as their grove thins, plant saplings where their ways say so, and keep clear of the colony's home and fields.</CC_Settings_NpcMark_Tip>
+  <CC_NpcMark_Light>Light</CC_NpcMark_Light>
+  <CC_NpcMark_Light_Tip>Half the land's share each day, and nobody takes from the colony's stores.</CC_NpcMark_Light_Tip>
+  <CC_NpcMark_Usual>Usual</CC_NpcMark_Usual>
+  <CC_NpcMark_Usual_Tip>The land's share each day; a theft now and then, by the greedy, a kleptomaniac or a camp out of food (a chance of about 2 to 8 in 100 a day, once a stay at most).</CC_NpcMark_Usual_Tip>
+  <CC_NpcMark_Much>Much</CC_NpcMark_Much>
+  <CC_NpcMark_Much_Tip>Half again the land's share each day, and a theft half again as often.</CC_NpcMark_Much_Tip>
+  <CC_SetNote_NpcMark_Light>They take half the land's share and never from the colony's stores.</CC_SetNote_NpcMark_Light>
+  <CC_SetNote_NpcMark_Usual>They take the land's share, and now and then a little from the stores.</CC_SetNote_NpcMark_Usual>
+  <CC_SetNote_NpcMark_Much>They take half again the land's share, and from the stores a little more often.</CC_SetNote_NpcMark_Much>
+
+  <!-- ===================== Why, on the Doing line ===================== -->
+
+  <CC_GiveTake_Why_Wood>the camp is running short of firewood</CC_GiveTake_Why_Wood>
+  <CC_GiveTake_Why_Burn>something of theirs has gone bad</CC_GiveTake_Why_Burn>
+  <CC_GiveTake_Why_Sapling>they plant trees where they cut them</CC_GiveTake_Why_Sapling>
+  <CC_GiveTake_Why_Help>they offered to help with our harvest</CC_GiveTake_Why_Help>
+  <CC_GiveTake_Why_Room>their goods have no room on a shelf</CC_GiveTake_Why_Room>
+
+  <!-- ===================== Their mark on the land ===================== -->
+
+  <CC_GiveTake_Game>{X_nameDef} of the {NAME} says they have hunted the game round their camp thin. They will hunt less from now on, and fish the water instead.</CC_GiveTake_Game>
+  <CC_GiveTake_GameNoFish>{X_nameDef} of the {NAME} says they have hunted the game round their camp thin, and they will leave the rest of it be.</CC_GiveTake_GameNoFish>
+  <CC_GiveTake_Deadwood>The {NAME} are running short of firewood. {X_nameDef} has gone to dig out old wood rather than fell more of the living trees: a stump, or a trunk the fire left standing.</CC_GiveTake_Deadwood>
+  <CC_GiveTake_FarWood>The grove by the {NAME}'s camp is thinned, and their firewood is running short. {X_nameDef} is walking further out for a tree, past the ones they have already cut.</CC_GiveTake_FarWood>
+  <CC_GiveTake_Saplings>The {NAME} will be going soon. Before they do, they are planting saplings where they cut trees, as their ways have it.</CC_GiveTake_Saplings>
+  <CC_GiveTake_Planted>The {NAME} planted {COUNT} young {THING} where they had cut trees. In a few years nobody will know they were here.</CC_GiveTake_Planted>
+
+  <!-- ===================== Less clutter ===================== -->
+
+  <CC_GiveTake_Burned>{X_nameDef} of the {NAME} put {THING} on their fire before it could foul the camp.</CC_GiveTake_Burned>
+  <CC_GiveTake_GiftFood>The {NAME} can't carry all their food when they go. Rather than let it spoil, they are leaving {THING} for the colony; it is ours to take.</CC_GiveTake_GiftFood>
+  <CC_GiveTake_Gift>The {NAME} can't carry everything they have when they go. They are leaving {THING} for the colony; it is ours to take.</CC_GiveTake_Gift>
+  <CC_GiveTake_Leave>The {NAME} can't carry {THING} when they go, and will leave it where it lies.</CC_GiveTake_Leave>
+
+  <CC_GiveTake_Sale_Title>The {NAME} have goods to sell</CC_GiveTake_Sale_Title>
+  <CC_GiveTake_Sale_Ask>{X_nameDef} of the {NAME} came to the colony's gate. They are leaving soon and can't carry everything: {THING}. Rather than leave it on the ground, they offer it to the colony for {COUNT} silver, about half what it is worth.</CC_GiveTake_Sale_Ask>
+  <CC_GiveTake_Sale_Grant>Buy it for {PRICE} silver</CC_GiveTake_Sale_Grant>
+  <CC_GiveTake_Sale_Refuse>No, thank you</CC_GiveTake_Sale_Refuse>
+  <CC_GiveTake_Sale_Done>{A_nameDef} took the silver over to the {NAME}. What they couldn't carry is the colony's now, and lies at their camp for the haulers.</CC_GiveTake_Sale_Done>
+  <CC_GiveTake_Sale_Refused>{X_nameDef} shrugged. What the {NAME} can't carry will be left where it lies.</CC_GiveTake_Sale_Refused>
+
+  <!-- ===================== Hands offered ===================== -->
+
+  <CC_GiveTake_FireRun>A fire is burning {THING}. {X_nameDef} of the {NAME} has dropped what they were doing and run to beat it out, {COUNT} of them in all.</CC_GiveTake_FireRun>
+  <CC_GiveTake_FireOut>The fire is out. {X_nameDef} and the others of the {NAME} who ran to it are back at their camp, smelling of smoke.</CC_GiveTake_FireOut>
+  <CC_GiveTake_VisitorFire>{X_nameDef} of {FACTION}, a visitor, saw the fire and ran to help beat it out.</CC_GiveTake_VisitorFire>
+  <CC_GiveTake_BraveStand>The {NAME} are not leaving. One of them is not the kind to run from raiders, and those of them who carry arms are standing with the colony.</CC_GiveTake_BraveStand>
+  <CC_GiveTake_BraveOver>The raid is over. {X_nameDef} and the others of the {NAME} who stood with the colony are back at their camp; the colony owes them for it.</CC_GiveTake_BraveOver>
+
+  <CC_GiveTake_Harvest_Title>The {NAME} offer a hand</CC_GiveTake_Harvest_Title>
+  <CC_GiveTake_Harvest_Ask>{X_nameDef} of the {NAME} came over in the morning. They have seen the colony's fields standing ripe with the season running out, and they have hands to spare: {COUNT} of them could help bring the harvest in for the day, for nothing.</CC_GiveTake_Harvest_Ask>
+  <CC_GiveTake_Harvest_Grant>Gladly</CC_GiveTake_Harvest_Grant>
+  <CC_GiveTake_Harvest_Refuse>We'll manage</CC_GiveTake_Harvest_Refuse>
+  <CC_GiveTake_Harvest_Done>{X_nameDef} went back to fetch the others. Two of the {NAME} will be in the colony's fields for the day.</CC_GiveTake_Harvest_Done>
+  <CC_GiveTake_Harvest_Refused>{X_nameDef} nodded and went back to their camp. The offer was kindly meant.</CC_GiveTake_Harvest_Refused>
+  <CC_GiveTake_HarvestOver>The {NAME} are back at their camp after a day in the colony's fields. {X_nameDef} and the others brought in {COUNT} plants and left the crop lying for the colony's haulers.</CC_GiveTake_HarvestOver>
+  <CC_GiveTake_Impact_Harvest>{HANDS} of the {NAME} help bring in the colony's ripe crops for the day; what they reap stays the colony's.</CC_GiveTake_Impact_Harvest>
+
+  <!-- ===================== Help asked ===================== -->
+
+  <CC_GiveTake_Food_Title>The {NAME} are hungry</CC_GiveTake_Food_Title>
+  <CC_GiveTake_Food_Ask>{X_nameDef} of the {NAME} came to the colony's gate. Their hunting and gathering has not been enough, and the camp has been short of food for hours. Could the colony spare {COUNT} meals to see them through the day?</CC_GiveTake_Food_Ask>
+  <CC_GiveTake_Food_Ask_2>{X_nameDef} of the {NAME} is at the gate, a little embarrassed. The camp's food has run low and the children are hungry. They ask whether the colony could spare {COUNT} meals.</CC_GiveTake_Food_Ask_2>
+  <CC_GiveTake_Food_Grant>Send them {MEALS} meals</CC_GiveTake_Food_Grant>
+  <CC_GiveTake_Food_Refuse>We have none to spare</CC_GiveTake_Food_Refuse>
+  <CC_GiveTake_Food_Done>{A_nameDef} carried the meals over to the {NAME}. They ate by their fire, and {X_nameDef} came back to the gate afterwards to say thank you.</CC_GiveTake_Food_Done>
+  <CC_GiveTake_Food_Refused>{X_nameDef} went back to the {NAME} empty-handed. They will tighten their belts, and they will remember it.</CC_GiveTake_Food_Refused>
+  <CC_GiveTake_Meals>meals</CC_GiveTake_Meals>
+  <CC_GiveTake_FoodLabel>meals for the {NAME}</CC_GiveTake_FoodLabel>
+
+  <CC_GiveTake_Medicine_Title>The {NAME} ask for medicine</CC_GiveTake_Medicine_Title>
+  <CC_GiveTake_Medicine_Ask>{X_nameDef}, the healer of the {NAME}, came to the colony's gate. {THING} is hurt, and the camp has no medicine left. Could the colony spare {COUNT} for their healer to use?</CC_GiveTake_Medicine_Ask>
+  <CC_GiveTake_Medicine_Grant>Send them {MEDS} medicine</CC_GiveTake_Medicine_Grant>
+  <CC_GiveTake_Medicine_Refuse>We need ours</CC_GiveTake_Medicine_Refuse>
+  <CC_GiveTake_Medicine_Done>{A_nameDef} took the medicine over to the {NAME}'s healer, who set to work with it by the fire.</CC_GiveTake_Medicine_Done>
+  <CC_GiveTake_Medicine_Refused>The {NAME}'s healer will make do with clean water and what herbs they can find.</CC_GiveTake_Medicine_Refused>
+  <CC_GiveTake_MedicineLabel>medicine for the {NAME}</CC_GiveTake_MedicineLabel>
+
+  <CC_GiveTake_Wood_Title>The {NAME} want to buy wood</CC_GiveTake_Wood_Title>
+  <CC_GiveTake_Wood_Ask>{X_nameDef} of the {NAME} came to the colony's gate. Their fire is low, the trees near their camp are thinned, and there is no old wood left to dig out. They would buy {COUNT} logs from the colony for {THING} silver.</CC_GiveTake_Wood_Ask>
+  <CC_GiveTake_Wood_Grant>Sell them {LOGS} logs for {PRICE} silver</CC_GiveTake_Wood_Grant>
+  <CC_GiveTake_Wood_Refuse>Not today</CC_GiveTake_Wood_Refuse>
+  <CC_GiveTake_Wood_Done>{A_nameDef} carried the logs over to the {NAME}, and one of them is bringing their silver to the colony's gate.</CC_GiveTake_Wood_Done>
+  <CC_GiveTake_Wood_Refused>{X_nameDef} went back to the {NAME}. Their fire will be smaller tonight.</CC_GiveTake_Wood_Refused>
+  <CC_GiveTake_WoodLabel>logs for the {NAME}</CC_GiveTake_WoodLabel>
+
+  <!-- ===================== A rare theft ===================== -->
+
+  <CC_GiveTake_Theft_Title>A theft from the stores</CC_GiveTake_Theft_Title>
+  <CC_GiveTake_Theft_Ask>{X_nameDef} of the {NAME} was seen at the colony's stores, slipping {THING} into a pack before walking back to their camp. Will the colony ask for it back, or let it be?</CC_GiveTake_Theft_Ask>
+  <CC_GiveTake_Theft_Seen>{X_nameDef} of the {NAME} was seen taking {THING} from the colony's stores and walking back to their camp with it.</CC_GiveTake_Theft_Seen>
+  <CC_GiveTake_Theft_Grant>Ask for it back</CC_GiveTake_Theft_Grant>
+  <CC_GiveTake_Theft_Refuse>Let it be</CC_GiveTake_Theft_Refuse>
+  <CC_GiveTake_Theft_Done>{A_nameDef} went over to the {NAME} and asked. There were red faces round their fire, and what was taken is being brought back to the colony's gate.</CC_GiveTake_Theft_Done>
+  <CC_GiveTake_Theft_Refused>The colony let it be. Word of it got round the {NAME}'s fire, and nobody there will look the colony in the eye for a while; some of them are grateful.</CC_GiveTake_Theft_Refused>
+  <CC_GiveTake_ThiefGone>The one who took it is gone</CC_GiveTake_ThiefGone>
+
+</LanguageData>

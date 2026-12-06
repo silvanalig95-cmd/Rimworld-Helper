@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Give and take (Source/ColonyCouncil/Camps/NpcGiveTake*.cs, NPC mind 4): old wood dug out for their fire when their
+       firewood runs short, a sapling set where they cut a tree before they go, something gone bad put on their fire, a
+       ripe crop of the colony's brought in when they offered to help with its harvest, and a little taken from the
+       colony's stores (a rare theft). Each is done where it is, by the camp's own work driver (JobDriver_CampTask). -->
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampDeadwood</defName>
+    <reportString>digging out old wood for the fire.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>900</ticks><effecter>Harvest_Tree</effecter><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampSapling</defName>
+    <reportString>planting a sapling.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>600</ticks><effecter>Sow</effecter><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampBurn</defName>
+    <reportString>putting TargetA on the fire.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>300</ticks><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampHelpReap</defName>
+    <reportString>helping bring in TargetA.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>320</ticks><effecter>Harvest_Plant</effecter><progress>true</progress></li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Rimfolk_CampFilch</defName>
+    <reportString>taking some of TargetA.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>150</ticks></li>
+    </modExtensions>
+  </JobDef>
+
+</Defs>

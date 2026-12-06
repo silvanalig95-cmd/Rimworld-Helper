@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Give and take (Source/ColonyCouncil/Camps/NpcGiveTake*.cs, NPC mind 4): said over a camper's head (or a visitor's, at
+    a fire), one short sentence each, tagged with what is done and said for nothing else: [game] the game round their camp
+    thinned, [deadwood] digging out old wood for the fire, [farwood] walking further out for a tree, [burn] putting
+    something gone bad on the fire, [gift] leaving the colony what they can't carry, [sapling] deciding to plant before
+    they go and [planting] setting one, [fire] running to a fire and [fireout] once it is out, [brave] standing with the
+    colony against raiders, [askfood] going to ask the colony for food, [wood] going to buy wood, [harvest] offering to
+    help with the colony's harvest and [reaping] at it. Lines tagged [their:tribal], [their:medieval], [their:industrial]
+    or [their:spacer] come only from a camp of that age.
+  -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_CampGiveTake</defName>
+    <lines>
+      <plain>
+        <li>[game] We've hunted this land thin, so we'll leave the rest of the game be.</li>
+        <li>[game] There's hardly a deer left round here, so it's fish from now on.</li>
+        <li>[game] The game's grown wary of us, and I don't blame it.</li>
+        <li>[their:tribal,game] The land has fed us enough, we take no more of its animals.</li>
+        <li>[deadwood] No sense cutting a living tree when this old stump will burn.</li>
+        <li>[deadwood] This burnt trunk is dry right through, it'll catch fast.</li>
+        <li>[deadwood] Help me dig this stump out, it's good firewood.</li>
+        <li>[farwood] We've cut enough near the camp, I'll go further out for this one.</li>
+        <li>[farwood] It's a long walk for one tree, but the grove needs a rest.</li>
+        <li>[burn] This has gone off, it goes on the fire before the flies find it.</li>
+        <li>[burn] Throw that on the fire, it stinks.</li>
+        <li>[burn] Nothing to be done with this but burn it.</li>
+        <li>[gift] We can't carry it all, so the colony may as well have it.</li>
+        <li>[gift] Better it feeds someone here than rots by the road.</li>
+        <li>[sapling] We took trees from this land, so we'll put some back before we go.</li>
+        <li>[sapling] Every tree we cut gets a sapling, that's our way.</li>
+        <li>[their:tribal,sapling] The forest gave us wood, we give it young ones in return.</li>
+        <li>[planting] Firm the soil round it, gently now.</li>
+        <li>[planting] Grow well, little one.</li>
+        <li>[planting] In ten years this'll be a proper tree again.</li>
+        <li>[fire] Fire, get water, get anything you can carry.</li>
+        <li>[fire] That fire's spreading, come on before it reaches the fields.</li>
+        <li>[fire] Beat it out from the edges, quickly.</li>
+        <li>[fireout] That's the last of it out, thank goodness.</li>
+        <li>[fireout] My eyebrows won't be the same, but it's out.</li>
+        <li>[brave] I'm not running from these raiders, who's with me?</li>
+        <li>[brave] These people gave us a place to stay, we stand with them.</li>
+        <li>[their:medieval,brave] Take up your arms, we hold this ground with our hosts.</li>
+        <li>[askfood] I'll go and ask the colony for something to eat, there's no shame in it.</li>
+        <li>[askfood] The children need feeding, I'm going to ask the colony.</li>
+        <li>[wood] Our fire's nearly out, I'll see if the colony will sell us wood.</li>
+        <li>[wood] There's no wood left to cut near here, we'll have to buy some.</li>
+        <li>[harvest] Their fields are ripe and their hands are few, let's offer to help.</li>
+        <li>[harvest] We've had a good stay here, the least we can do is help with the harvest.</li>
+        <li>[reaping] Good heavy ears on this crop.</li>
+        <li>[reaping] Another row done, they'll eat well this winter.</li>
+        <li>[reaping] My back remembers harvest time at home.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

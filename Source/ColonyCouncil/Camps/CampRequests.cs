@@ -44,7 +44,7 @@ namespace ColonyCouncil
 
         public IEnumerable<CampAsk> Requests => kind?.asks?.Where(a => a != null && a.theyAsk) ?? Enumerable.Empty<CampAsk>();
 
-        public CampAsk AskByKey(string key) => key == null ? null : kind?.asks?.FirstOrDefault(a => a?.key == key) ?? CampStory.ByKey(key);
+        public CampAsk AskByKey(string key) => key == null ? null : kind?.asks?.FirstOrDefault(a => a?.key == key) ?? CampStory.ByKey(key) ?? NpcGiveTake.AskByKey(this, key);
 
         /// <summary>A line of an ask's (a request, its refusal), tagged like the camp's other lines, with {X}, {A} and {COUNT}.</summary>
         public string PickAsk(List<string> lines, Pawn a, int count)

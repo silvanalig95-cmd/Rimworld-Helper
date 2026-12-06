@@ -2446,6 +2446,62 @@ most sense." So, in this order, three builds at a time:
   the speaker the colony sends at once), and a missed want's memory for a group that left between two hourly looks (off
   the map, nobody to give it to). Not seen in the game. Tests: NpcMindTests (205, from 111); ThoughtClassTests counts
   `Thought_GuestWant` among Rimfolk's memory classes.
+  **Built (6 December 2026, NPC mind 4, the player's go): give and take (C, points 9, 10 and 12; G 21 in part).**
+  The player: "Sometimes the Lord giveth, sometimes the Lord taketh away." One more step in the camps' hourly mind
+  (`Camp.GiveTakeHour`, after the trip; `Camps/NpcGiveTake.cs`, `NpcGiveTakeTidy.cs`, `NpcGiveTakeAsks.cs`, pure
+  numbers in `NpcGiveTakeMath.cs`); its jobs come after the food need and a trip, before their own choice
+  (`GiveTakeJob`). A fair mark on the land (9): each morning the day's felling, digging, gathering and hunting are set
+  by the new setting "Their mark on our land" (`npcMark`: Light half the land's share, Usual as before, Much half
+  again; in the settings catalogue with the camps). The fires they keep count against their logs (the game's own
+  refuel numbers, three logs a fill); a third short of the wood they want in hand (the rest of the stay, one day to
+  two) is a need (`CampNeed.Wood`, its own why in the Doing line), met in order: more felling while the grove still
+  stands and the share allows; old wood (a burned tree or an old stump dug out, 6 or 4 logs, three a day,
+  `Rimfolk_CampDeadwood`); a tree further out (26 to 42 cells, never near the colony, one a day, four a stay); else,
+  six hours short with nothing of their own, a letter asking to buy logs (ten to fifty, paid in silver at their worth,
+  once in two days; carried over by a colonist, dropped and owned at their camp). The game they have hunted is counted
+  against what stands: hunting slows from a fifth and stops at half, said once; with water to fish (Odyssey or a
+  fishing mod) the dropped hunts become catches. Saplings: a people whose faith holds trees dear (by name:
+  TreeConnection, NaturePrimacy, Trees_Desired, the TreeCutting precepts), one who cares for the land (Vanilla Traits
+  Expanded's ecologist), a no-trace people (60 in 100) or a tribe (35 in 100), having felled two trees or more, plant
+  one sapling for every two on their last day (six at most) on the stumps and felled spots, of the land's most common
+  wild tree (`Rimfolk_CampSapling`, growth 0.08, Quiet Wonders' soil puff). Less clutter (10): food or a kill gone bad
+  goes on their fire (a tidy camp burns dried bones too, a careless one only a kill rotting by its fire; six a day;
+  never one of their own dead, their wares or props; `Rimfolk_CampBurn`, Quiet Wonders' burn). On their last day what
+  their bearers' packs can't hold (packed in their own order) is looked at once: food left for the colony, said; a lot
+  worth 40 or more offered by letter at half its worth when the colony has the silver; else a gift from a camp warm to
+  the colony, or left lying, said. Their store going up while goods lie loose is a need too (`CampNeed.Room`). They
+  help and ask (12): a fire within 45 cells of their camp draws one or two of their able hands, one more with a brave
+  one, never the fearful, the unhappy, those who can't fight fires, or while danger is on the map (the fire-watchers
+  keep their own way); visitors in the open run to one within 30 cells (two a map at most); once out, colonists nearby
+  get Rimfolk's camp-helped thought and the colony owes them a little ("aid" 4). The colony's harvest behind with a
+  ripe crop: a warm, kind or hardworking camp offers two hands for eight hours by letter, once a stay
+  (`Rimfolk_CampHelpReap`: the crop's own yield left on the field for the colony's haulers; "aid" 6 after). A raid: a
+  camp that would leave stays and fights when a brave one among them is armed, at a third of the time for one, more
+  for two and for warmth, never against raiders who aren't their enemies too (`BraveStands`, the camp's fight memo;
+  "aid" 10 after). Short of food for six hours (two thirds short), they ask the colony for a day's meals; one of
+  theirs hurt with no medicine of their own, for medicine; each once a stay, only if the colony has it, carried over
+  by a colonist, refused at a small cost in warmth. A rare theft: the greedy (2.5 in 100 a day), a kleptomaniac (5) or
+  a camp desperate for food (8, more when the colony refused them food), half again at Much, never at Light, once a
+  stay, not in their first half day: one walks to the colony's stores (`Rimfolk_CampFilch`, never a room kept from
+  them) and takes forty silver's worth at most, seen and told by letter (ask for it back, walked back by a porter; or
+  let it be). Every letter waits for the colony's turn (`Tell.CanAsk`) and counts as the camp's request. Their words:
+  `Rimfolk_Pool_CampGiveTake` (14 tags, now and then, by their age). Saved on the camp (`ExposeGiveTake`):
+  giveTakeDay, gameTold, woodShortHours, foodShortHours, farTrees, farTreesToday, deadwoodToday, burnsToday, gtTold,
+  saplingsDecided, saplingsWanted, saplingsPlanted, surplusDone, salePrice, saleWords, saleIds (the one new
+  collection, a few ids, modelled), harvestOffered, harvestUntil, harvestReaped, foodGiven, foodAskMeals, medAskCount,
+  woodBuyCount, woodBuyPrice, woodAskDay, expectWood, expectMed, expectUntil, stole, thief, filcher, stolenDef,
+  stolenCount, filchTarget, braveStand, fireHelping; the setting `npcMark`. DefOf `NpcGiveTakeDefOf` (five JobDefs,
+  `Defs/CampDefs/Rimfolk_CampGiveTake.xml`); no Sched offset, no new ThoughtDef. Shared files touched only by hooks:
+  CampMind (the hour, the save, the why), CampWork (the job, its end, its hold on the target, the store as a need),
+  CampLife.Ends (`defend |= brave`, the brave's message), CampRequests.AskByKey, NpcMind.Hour (visitors at a fire),
+  CouncilSettings, SettingsCatalog. Left out: caravans', visitors' and Rimfolk's own groups' wood, game and leftovers
+  (they don't keep a fire or a store; only visitors run to a fire); visitors standing with the colony in a raid (their
+  lord's own toil; a camp's brave stand only); buying wood from Hospitality's shopping area or the market (NPC mind
+  3's); a theft by visitors or traders (only camps stay long enough); a tidier camp's own sweeping (CampTidy already
+  keeps it). Not seen in the game. Tests: NpcGiveTakeTests (240); ImmersionTests reads the new pool. Questions for the
+  player: are the theft odds right (2.5, 5 and 8 in 100 a day, once a stay); should visitors also stand with the
+  colony in a raid; may Much go past the land's fair share or stay within it (now half again); should a camp that was
+  refused food be likelier to steal, as now.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living
