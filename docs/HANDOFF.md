@@ -12,6 +12,13 @@ tree at once, alongside whatever runs. Each piece is merged as its own release, 
 
 ## Start here for a new chat (2 December 2026)
 
+**Questions for the player (6 December 2026).** Every open question is on one page:
+https://claude.ai/artifact/7Si7MD8181XVg3jM9iHA1k (CLAUDE.md, "Open questions on one page"). A new chat reads its
+`answers` collection with ArtifactData first, acts on them and closes the answered questions. Seeded on 6 December
+with 24 questions: the times (length, strength, lean, which first), the go for altars, the camera, contractors, the
+portraits' sky light, the effects-on view and tattoos, thirteen on the camps and visitors of 0.437.0 to 0.440.0, and the
+looks census to run again.
+
 **Where things stand.** The newest release is the top round of `Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml` (and
 `About/About.xml`'s modVersion); on 2 December 2026 it went from 0.346.0 to 0.376.0 and beyond, pushed on
 `claude/peaceful-maxwell-rpqlwu` (that session's branch) and on `claude/charming-pasteur-9qbjle` (the branch CLAUDE.md

@@ -65,6 +65,14 @@ Work in progress and the next steps are in `docs/HANDOFF.md`: read it first.
   creatures) and sound or music, and tell the player which to add to their list (with the Workshop link, and whether
   they're on the current game version and still kept up). Use those already in `docs/player-mods` as the reference first.
 - New wishes and features are proposed as a list first; the player's own explicit requests can go straight ahead.
+- Open questions on one page (the player's rule since 6 December 2026: "I easily miss whenever you need information
+  from me ... I really like when you do this interactive model, either by multiple choice or with an artifact"): every
+  question for the player goes on the questions page (https://claude.ai/artifact/7Si7MD8181XVg3jM9iHA1k), written with
+  ArtifactData into its `questions` collection (fields `group`, `groupOrder`, `order`, `title`, `context`, `options`
+  [`label`, `hint`], `multi`, `recommended`, `status`); the player's answers arrive in `answers/<question id>`
+  (`choice`, `note`). Read the answers at the start of each reply, act on them, and close each answered question
+  (`status: "closed"`, a `closedNote` saying what was done). Every reply ends with one line: how many questions are
+  open, and the page's link.
 - Answers play out on the map; no countdowns in text. Speech goes through `Speech.Say` / `Together`.
 - Events and answers show on the map as accurately as possible: what the words say happens is what the player sees.
 - Spoken bubble lines are one sentence (ImmersionTests).
