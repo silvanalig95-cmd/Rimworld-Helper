@@ -1731,6 +1731,16 @@ most sense." So, in this order, three builds at a time:
   last. An effect at 0.01 or less is off (it gave a stray full one before). Tests: PortraitFxTests against the page's
   numbers. Not matched: the hurricane's angle and back layer, pieces about 88% on screen, the corners' 4:5 texture.
   Comparison: `docs/portrait-effects-compare.md`, its section of 6 December.
+- **To do when the player asks (6 December 2026): a creature without a painted picture yet.** The player: "I'm still
+  missing a bunch of images for certain creatures. For example, the ancient stag ... when I click on the ancient stag
+  in-game, it does not actually load this image preview at all, not even with the original sprite. Will it
+  automatically appear once we have images available, or do we first also need to update the game again". Answered:
+  it appears by itself once its pictures are in the library (records.xml's `creatures-NN`, by the race's def name,
+  DevDesigner_AncientDeer, its stages baby and adult, male and female), read on a new game, a loaded save or the
+  settings' "Reload the library"; no update of the mod. A creature without a picture shows no large portrait by design
+  (`InspectPortrait.Subject`: a non-humanlike only with `PortraitSources.ForStage`); a baby needs a baby's picture (a
+  juvenile takes an adult's). Proposed (waiting for their word): until a painted picture exists, the game's own drawing
+  of the animal on the backdrop of where it is, as a person without a picture gets (`DrawGameStaged`).
 - **To do when the player asks (6 December 2026): see which portrait effects are on, and the sick tint.** The player,
   with a screenshot of Yun (baseliner, malaria, minor) resting in a lit bedroom: "it would be good if I can in-game, I
   don't know, under the image options, or when I right-click an image, or just some way I can see, if I would be able to
