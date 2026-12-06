@@ -84,9 +84,28 @@ namespace ColonyCouncil
 
         /// <summary>
         /// A lever now (StoryWaysMath's keys): the active way's value, shaped by the season, the deeds or the arc as the way
-        /// is; 1 (and 0 for the raids' reasons) when no way leans the game.
+        /// is, times the current time's (Story/Times/Times.cs: the systems on their own clock lean with the times, never
+        /// above 1 on something that hurts); 1 (and 0 for the raids' reasons) when neither leans the game. The raids' reasons
+        /// take the larger of the way's share and the time's.
         /// </summary>
         public static float Factor(string key)
+        {
+            float way = WayFactor(key);
+            try
+            {
+                if (key == StoryWaysMath.RaidReasons) return Math.Max(way, Times.RaidShare);
+                float time = Times.SystemFactor(key);
+                return time == 1f ? way : Math.Max(StoryWaysMath.Floor, Math.Min(StoryWaysMath.MaxLever, way * time));
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("the times: a lever", e);
+                return way;
+            }
+        }
+
+        /// <summary>The active way's lever alone, without the times: for Rimfolk's own events, which the times lean by their subjects instead (Times.EventLean).</summary>
+        public static float WayFactor(string key)
         {
             try
             {
@@ -108,6 +127,9 @@ namespace ColonyCouncil
         /// </summary>
         public static float HappeningFactor(HappeningExtension ext)
         {
+            // The way's levers alone: the times lean Rimfolk's events by their subjects where they are drawn (Times.EventLean),
+            // so the times' levers for the systems on their own clock would lean these twice.
+            float Factor(string key) => WayFactor(key);
             if (ext == null) return 1f;
             if (ext.battle || ext.group == HappeningGroup.Battle) return Factor(StoryWaysMath.Fights);
             float group;
@@ -255,6 +277,7 @@ namespace ColonyCouncil
             foreach (var key in StoryWaysMath.Keys)
                 sb.AppendLine("  " + key + ": " + ext.levers.Get(key).ToString("0.00") + " in the def, " + Factor(key).ToString("0.00") + " now");
             if (!ext.situationKinds.NullOrEmpty()) sb.AppendLine("  World situations leaned to: " + string.Join(", ", ext.situationKinds));
+            if (Times.Now(out _) != null) sb.AppendLine("  A time leans the systems on their own clock too (The times: show the time now).");
             if (!ext.harmLean.NullOrEmpty()) sb.AppendLine("  Everyday hurts leaned to (same budget): " + string.Join(", ", ext.harmLean) + " x" + ext.harmLeanFactor.ToString("0.0"));
             return sb.ToString();
         }

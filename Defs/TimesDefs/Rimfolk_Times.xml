@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The times (docs/the-times-proposals.md, part B): longer stretches with a direction, each made only of events that
+       already exist, connected by their subjects and their stage (Defs/EventSubjectDefs, Story/Times/EventSubjects.cs).
+       Each time names its subjects and how much each belongs; its three stages (early, heart, after) and what ends each
+       (the player, 6 December 2026: "as long as its story takes": a stage moves on by what has happened, never before its
+       floorDays, always by its capDays; the days are one end among the others); what can choose it (chosenBy); which
+       times may follow it (follows); and the levers of the systems on their own clock it raises (raises, StoryWaysMath's
+       keys; never above 1 on something that hurts). Its lines are what people across the region say while it runs, in
+       plain words. The gods' time is a thin lean and only "people speak of signs" (the gods are unseen). The weather's
+       year, the old powers, the beasts and sickness are the ones the player cares about most (6 December 2026). -->
+
+  <!-- ===================== A time of signs ===================== -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_Signs</defName>
+    <label>a time of signs</label>
+    <description>Omens and odd signs first; then the comings, gifts and harms people take for a god's hand; after, the pilgrims and vows. Chosen by the god who wants the colony most; only what people say shows it.</description>
+    <key>signs</key>
+    <about>god</about>
+    <lineEarly>people across the region speak of signs.</lineEarly>
+    <lineHeart>people across the region speak of signs and omens.</lineHeart>
+    <lineAfter>people still talk of the signs of late.</lineAfter>
+    <subjects>
+      <li><subject>gods</subject><weight>1</weight></li>
+      <li><subject>faith</subject><weight>0.6</weight></li>
+    </subjects>
+    <godHands>0.6</godHands>
+    <early><minDays>3</minDays><maxDays>6</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>heartCame</li><li>days</li></endsWhen></early>
+    <heart><minDays>8</minDays><maxDays>16</maxDays><floorDays>4</floorDays><capDays>25</capDays><quietDays>10</quietDays><endsWhen><li>willFaded</li><li>quiet</li><li>days</li></endsWhen></heart>
+    <after><minDays>4</minDays><maxDays>8</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>days</li></endsWhen></after>
+    <chosenBy>
+      <godWill>2</godWill>
+      <situationKinds><li>faith</li><li>godaway</li><li>legend</li></situationKinds>
+      <situation>1.5</situation>
+      <seen>0.5</seen>
+      <colonyLean>gods</colonyLean>
+      <playerLean><li>Gods</li></playerLean>
+    </chosenBy>
+    <follows>
+      <li><time>plenty</time><weight>1</weight></li>
+      <li><time>oldpowers</time><weight>0.5</weight></li>
+      <li><time>peoples</time><weight>0.5</weight></li>
+    </follows>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== War with a people ===================== -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_War</defName>
+    <label>war with a people</label>
+    <description>Rumours, envoys and sellswords first; then that people's raids, war bands and bounties; after, a truce or the dead's grudges. Its heart ends with a truce, a beaten people, or when the raids stop coming.</description>
+    <key>war</key>
+    <about>people</about>
+    <lineEarly>there is talk of war with {PEOPLE}.</lineEarly>
+    <lineHeart>people say the colony is at war with {PEOPLE}.</lineHeart>
+    <lineAfter>people talk of the fighting with {PEOPLE} and what it cost.</lineAfter>
+    <subjects>
+      <li><subject>war</subject><weight>1</weight></li>
+    </subjects>
+    <early><minDays>3</minDays><maxDays>6</maxDays><floorDays>1</floorDays><capDays>10</capDays><endsWhen><li>heartCame</li><li>days</li></endsWhen></early>
+    <heart><minDays>20</minDays><maxDays>30</maxDays><floorDays>4</floorDays><capDays>40</capDays><quietDays>15</quietDays><endsWhen><li>truce</li><li>beaten</li><li>quiet</li></endsWhen></heart>
+    <after><minDays>4</minDays><maxDays>8</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>afterCame</li><li>days</li></endsWhen></after>
+    <chosenBy>
+      <grievance>3</grievance>
+      <situationKinds><li>war</li><li>feud</li><li>creed</li><li>sellswords</li><li>townraid</li><li>son</li><li>levy</li><li>claims</li><li>roads</li></situationKinds>
+      <situation>2</situation>
+      <deedsCruel>1</deedsCruel>
+      <colonyLean>war</colonyLean>
+      <playerLean><li>War</li></playerLean>
+    </chosenBy>
+    <follows>
+      <li><time>hardyears</time><weight>1</weight></li>
+      <li><time>peoples</time><weight>1</weight></li>
+      <li><time>sickness</time><weight>0.6</weight></li>
+      <li><time>plenty</time><weight>1</weight><ending>truce</ending></li>
+      <li><time>peoples</time><weight>1.5</weight><ending>beaten</ending></li>
+    </follows>
+    <raises>
+      <li><key>letters</key><factor>1.2</factor><stage>early</stage></li>
+      <li><key>arms</key><factor>1.4</factor><stage>early</stage></li>
+      <li><key>arms</key><factor>1.3</factor><stage>heart</stage></li>
+      <li><key>favours</key><factor>1.2</factor><stage>heart</stage></li>
+      <li><key>allies</key><factor>1.3</factor><stage>heart</stage></li>
+      <li><key>raidReasons</key><factor>0.6</factor><stage>heart</stage></li>
+      <li><key>camps</key><factor>0.85</factor><stage>heart</stage></li>
+      <li><key>traders</key><factor>0.85</factor><stage>heart</stage></li>
+    </raises>
+    <threatTilt>1.2</threatTilt>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== The sky falls ===================== -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_Sky</defName>
+    <label>the sky falls</label>
+    <description>Odd lights and a comet first; then meteorites, ship chunks and pods; after, the scavengers and traders who come for the salvage. Its heart ends when the falls stop coming.</description>
+    <key>sky</key>
+    <lineEarly>people have seen odd lights in the sky.</lineEarly>
+    <lineHeart>people say things keep falling from the sky.</lineHeart>
+    <lineAfter>people talk of what fell from the sky and who came for it.</lineAfter>
+    <subjects>
+      <li><subject>sky</subject><weight>1</weight></li>
+      <li><subject>strange</subject><weight>0.3</weight></li>
+    </subjects>
+    <early><minDays>2</minDays><maxDays>5</maxDays><floorDays>1</floorDays><capDays>8</capDays><endsWhen><li>heartCame</li><li>days</li></endsWhen></early>
+    <heart><floorDays>3</floorDays><capDays>25</capDays><quietDays>8</quietDays><endsWhen><li>quiet</li></endsWhen></heart>
+    <after><minDays>4</minDays><maxDays>8</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>afterCame</li><li>days</li></endsWhen></after>
+    <chosenBy>
+      <situationKinds><li>comet</li><li>stars</li><li>wreck</li><li>orbit</li><li>sky</li></situationKinds>
+      <situation>3</situation>
+      <seen>1.5</seen>
+      <playerLean><li>Sky</li></playerLean>
+    </chosenBy>
+    <follows>
+      <li><time>plenty</time><weight>0.8</weight></li>
+      <li><time>war</time><weight>0.6</weight></li>
+      <li><time>oldpowers</time><weight>0.6</weight></li>
+    </follows>
+    <raises>
+      <li><key>letters</key><factor>1.1</factor><stage>early</stage></li>
+      <li><key>camps</key><factor>1.3</factor><stage>after</stage></li>
+      <li><key>traders</key><factor>1.3</factor><stage>after</stage></li>
+    </raises>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== Hard years ===================== -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_HardYears</defName>
+    <label>hard years</label>
+    <description>A dry season or blight first; then scarcity, poor traders, beggars and desperate camps, a hungry people's raid; after, a good harvest and the bought grain. Its heart ends when the region's hunger is over and the colony has food put by.</description>
+    <key>hardyears</key>
+    <lineEarly>people say the harvests will be poor.</lineEarly>
+    <lineHeart>people across the region say these are hard years.</lineHeart>
+    <lineAfter>people say the hard years are easing.</lineAfter>
+    <subjects>
+      <li><subject>hunger</subject><weight>1</weight></li>
+      <li><subject>land</subject><weight>0.3</weight></li>
+      <li><subject>trade</subject><weight>0.2</weight></li>
+    </subjects>
+    <early><minDays>4</minDays><maxDays>8</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>heartCame</li><li>days</li></endsWhen></early>
+    <heart><minDays>15</minDays><maxDays>25</maxDays><floorDays>10</floorDays><capDays>40</capDays><endsWhen><li>fed</li><li>situationEnded</li><li>days</li></endsWhen></heart>
+    <after><minDays>4</minDays><maxDays>10</maxDays><floorDays>2</floorDays><capDays>15</capDays><endsWhen><li>afterCame</li><li>days</li></endsWhen></after>
+    <chosenBy>
+      <situationKinds><li>hunger</li><li>scarcity</li><li>drought</li><li>winterkill</li><li>seedcorn</li><li>wells</li><li>lowwater</li><li>rats</li><li>coin</li></situationKinds>
+      <situation>2.5</situation>
+      <fortunesLow>2</fortunesLow>
+      <hardSeason>0.5</hardSeason>
+      <playerLean><li>HardLands</li></playerLean>
+    </chosenBy>
+    <follows>
+      <li><time>plenty</time><weight>1.2</weight></li>
+      <li><time>sickness</time><weight>1</weight></li>
+      <li><time>war</time><weight>0.6</weight></li>
+      <li><time>peoples</time><weight>0.5</weight></li>
+    </follows>
+    <raises>
+      <li><key>camps</key><factor>1.15</factor><stage>heart</stage></li>
+      <li><key>favours</key><factor>1.2</factor><stage>heart</stage></li>
+      <li><key>traders</key><factor>0.8</factor><stage>heart</stage></li>
+      <li><key>feasts</key><factor>0.7</factor><stage>heart</stage></li>
+      <li><key>traders</key><factor>1.2</factor><stage>after</stage></li>
+    </raises>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== Sickness ===================== -->
+  <!-- Its early is short: few events are a sickness's rumour (word of a fever, the medicine sought). Its heart is the
+       game's plagues and the region's, the sick room and the healers; it ends when someone of the colony was sick and
+       nobody is now (well or dead), or when no sickness has come for a while. After: the mourning, the thanks, the debts. -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_Sickness</defName>
+    <label>sickness</label>
+    <description>Word of a sickness and sick travellers first; then the plagues, the sick room and the healers; after, the mourning, the thanks and the ones who come for a cure. Its heart ends when the colony's sick are well or dead.</description>
+    <key>sickness</key>
+    <lineEarly>there is talk of sickness on the roads.</lineEarly>
+    <lineHeart>people say a sickness is going round.</lineHeart>
+    <lineAfter>people talk of those the sickness took and those it spared.</lineAfter>
+    <subjects>
+      <li><subject>sickness</subject><weight>1</weight></li>
+      <li><subject>faith</subject><weight>0.3</weight></li>
+    </subjects>
+    <early><minDays>2</minDays><maxDays>5</maxDays><floorDays>1</floorDays><capDays>8</capDays><endsWhen><li>heartCame</li><li>days</li></endsWhen></early>
+    <heart><floorDays>4</floorDays><capDays>30</capDays><quietDays>15</quietDays><endsWhen><li>sickWell</li><li>quiet</li></endsWhen></heart>
+    <after><minDays>4</minDays><maxDays>8</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>afterCame</li><li>days</li></endsWhen></after>
+    <chosenBy>
+      <situationKinds><li>sickness</li><li>dancing</li><li>wells</li><li>healer</li><li>mourning</li><li>rats</li></situationKinds>
+      <situation>3</situation>
+      <seen>1.5</seen>
+      <hardSeason>0.4</hardSeason>
+      <seasons><li>autumn</li><li>winter</li></seasons>
+      <season>0.3</season>
+    </chosenBy>
+    <follows>
+      <li><time>signs</time><weight>1</weight></li>
+      <li><time>hardyears</time><weight>0.6</weight></li>
+      <li><time>peoples</time><weight>0.5</weight></li>
+      <li><time>plenty</time><weight>0.6</weight><ending>sickWell</ending></li>
+    </follows>
+    <raises>
+      <li><key>letters</key><factor>1.1</factor><stage>early</stage></li>
+      <li><key>visitors</key><factor>0.85</factor><stage>heart</stage></li>
+      <li><key>camps</key><factor>0.85</factor><stage>heart</stage></li>
+      <li><key>feasts</key><factor>0.7</factor><stage>heart</stage></li>
+    </raises>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== The beasts ===================== -->
+  <!-- Its early is the herds on the move, an omen beast, the birds gathering; its heart the manhunters, the maddened
+       herds and the hungry beasts at the walls, ending once they came and none rages on the colony's land, or when none
+       has come for a while; after: the furs' trade, the fences mended, the lair. -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_Beasts</defName>
+    <label>the beasts</label>
+    <description>Herds on the move and strange beasts first; then manhunters, maddened herds and hungry beasts at the walls; after, the furs' trade and the lair. Its heart ends when the beasts came and none rages on the colony's land.</description>
+    <key>beasts</key>
+    <lineEarly>people say the animals are restless.</lineEarly>
+    <lineHeart>people say the beasts have turned dangerous.</lineHeart>
+    <lineAfter>people say the beasts have calmed down again.</lineAfter>
+    <subjects>
+      <li><subject>beasts</subject><weight>1</weight></li>
+      <li><subject>land</subject><weight>0.3</weight></li>
+    </subjects>
+    <early><minDays>3</minDays><maxDays>6</maxDays><floorDays>1</floorDays><capDays>10</capDays><endsWhen><li>heartCame</li><li>days</li></endsWhen></early>
+    <heart><floorDays>5</floorDays><capDays>25</capDays><quietDays>10</quietDays><endsWhen><li>beastsCalm</li><li>quiet</li></endsWhen></heart>
+    <after><minDays>4</minDays><maxDays>8</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>afterCame</li><li>days</li></endsWhen></after>
+    <chosenBy>
+      <situationKinds><li>herds</li><li>beast</li><li>wolves</li><li>whale</li><li>lambing</li><li>drove</li><li>winterkill</li></situationKinds>
+      <situation>2.5</situation>
+      <seen>1.5</seen>
+      <seasons><li>spring</li><li>autumn</li></seasons>
+      <season>0.4</season>
+      <playerLean><li>HardLands</li></playerLean>
+    </chosenBy>
+    <follows>
+      <li><time>plenty</time><weight>1</weight></li>
+      <li><time>hardyears</time><weight>0.6</weight></li>
+      <li><time>sickness</time><weight>0.5</weight></li>
+      <li><time>weather</time><weight>0.4</weight></li>
+    </follows>
+    <raises>
+      <li><key>beasts</key><factor>1.5</factor></li>
+      <li><key>camps</key><factor>1.2</factor><stage>heart</stage></li>
+      <li><key>traders</key><factor>1.2</factor><stage>after</stage></li>
+    </raises>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== Plenty and trade ===================== -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_Plenty</defName>
+    <label>plenty and trade</label>
+    <description>Caravans, fairs, regulars, orders and commissions, markets, feasts and weddings between peoples.</description>
+    <key>plenty</key>
+    <lineEarly>people say trade is picking up.</lineEarly>
+    <lineHeart>people say these are good times for trade.</lineHeart>
+    <lineAfter>people say the good trade is slowing.</lineAfter>
+    <subjects>
+      <li><subject>trade</subject><weight>1</weight></li>
+      <li><subject>peoples</subject><weight>0.25</weight></li>
+    </subjects>
+    <early><minDays>3</minDays><maxDays>6</maxDays><floorDays>2</floorDays><capDays>10</capDays><endsWhen><li>heartCame</li><li>days</li></endsWhen></early>
+    <heart><minDays>15</minDays><maxDays>25</maxDays><floorDays>6</floorDays><capDays>35</capDays><endsWhen><li>situationEnded</li><li>days</li></endsWhen></heart>
+    <after><minDays>3</minDays><maxDays>6</maxDays><floorDays>2</floorDays><capDays>10</capDays><endsWhen><li>days</li></endsWhen></after>
+    <chosenBy>
+      <situationKinds><li>trade</li><li>fair</li><li>harvest</li><li>road</li><li>rush</li><li>frostfair</li><li>hiring</li><li>games</li><li>jubilee</li><li>giftroad</li><li>gameyear</li><li>seam</li><li>clip</li><li>fruiting</li><li>herbyear</li></situationKinds>
+      <situation>2</situation>
+      <fortunesHigh>2</fortunesHigh>
+      <deedsKind>1</deedsKind>
+      <seen>0.5</seen>
+      <colonyLean>trade</colonyLean>
+      <playerLean><li>Trade</li></playerLean>
+    </chosenBy>
+    <follows>
+      <li><time>peoples</time><weight>1</weight></li>
+      <li><time>war</time><weight>0.6</weight></li>
+      <li><time>signs</time><weight>0.5</weight></li>
+    </follows>
+    <raises>
+      <li><key>traders</key><factor>1.5</factor></li>
+      <li><key>camps</key><factor>1.2</factor></li>
+      <li><key>visitors</key><factor>1.2</factor></li>
+      <li><key>letters</key><factor>1.1</factor></li>
+      <li><key>missions</key><factor>1.1</factor></li>
+      <li><key>feasts</key><factor>1.4</factor><stage>heart</stage></li>
+    </raises>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== The peoples rise and fall ===================== -->
+  <!-- The peoples are the widest subject (a third of all events, the visitors among them), so this time leans them
+       lightly and shows more through the letters, the missions and the region's own world events. -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_Peoples</defName>
+    <label>the peoples rise and fall</label>
+    <description>A town grows or is ruined, a warlord's son, new hamlets, envoys and alliances, letters.</description>
+    <key>peoples</key>
+    <lineEarly>there is news from the peoples of the region.</lineEarly>
+    <lineHeart>people talk of towns rising and falling across the region.</lineHeart>
+    <lineAfter>people talk of how the region has changed.</lineAfter>
+    <subjects>
+      <li><subject>peoples</subject><weight>0.6</weight></li>
+    </subjects>
+    <early><minDays>3</minDays><maxDays>6</maxDays><floorDays>2</floorDays><capDays>10</capDays><endsWhen><li>days</li></endsWhen></early>
+    <heart><minDays>15</minDays><maxDays>25</maxDays><floorDays>6</floorDays><capDays>35</capDays><endsWhen><li>situationEnded</li><li>days</li></endsWhen></heart>
+    <after><minDays>3</minDays><maxDays>6</maxDays><floorDays>2</floorDays><capDays>10</capDays><endsWhen><li>days</li></endsWhen></after>
+    <chosenBy>
+      <weight>0.2</weight>
+      <situationKinds><li>town</li><li>court</li><li>head</li><li>son</li><li>claims</li><li>rising</li><li>newway</li><li>exile</li><li>peace</li><li>moot</li><li>embargo</li><li>pardon</li><li>expedition</li><li>trek</li><li>rebuild</li></situationKinds>
+      <situation>2</situation>
+      <fortunesSwing>2.5</fortunesSwing>
+      <seen>0.3</seen>
+    </chosenBy>
+    <follows>
+      <li><time>war</time><weight>1</weight></li>
+      <li><time>plenty</time><weight>0.8</weight></li>
+      <li><time>hardyears</time><weight>0.4</weight></li>
+    </follows>
+    <raises>
+      <li><key>letters</key><factor>1.4</factor></li>
+      <li><key>missions</key><factor>1.2</factor></li>
+      <li><key>favours</key><factor>1.2</factor></li>
+      <li><key>situations</key><factor>1.25</factor></li>
+      <li><key>visitors</key><factor>1.1</factor></li>
+    </raises>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== The weather's year ===================== -->
+  <!-- Its early is the first signs of it: the early cold, a dry spell, the birds gathering, the glass falling. Its heart
+       is the weather itself (cold snaps, heat waves, storms, fallout, floods, deep snow, killing frost); it ends when the
+       season turns, or once the weather came and nothing passing holds the land, or when the region's own hard winter or
+       drought is over. After: what it left on the land (the thaw, high water, a struck tree, the fields to clear) and
+       those it drove from their homes. -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_Weather</defName>
+    <label>the weather's year</label>
+    <description>The first cold or a dry spell first; then cold snaps, heat waves, storms and floods; after, the thaw, the high water and what the weather left on the land. Its heart ends when the season turns or the weather has passed.</description>
+    <key>weather</key>
+    <lineEarly>people say the weather has turned strange.</lineEarly>
+    <lineHeart>people say this is a hard year for weather.</lineHeart>
+    <lineAfter>people talk of the damage the weather left behind.</lineAfter>
+    <subjects>
+      <li><subject>weather</subject><weight>1</weight></li>
+      <li><subject>land</subject><weight>0.4</weight></li>
+      <li><subject>hunger</subject><weight>0.25</weight></li>
+    </subjects>
+    <early><minDays>2</minDays><maxDays>5</maxDays><floorDays>1</floorDays><capDays>8</capDays><endsWhen><li>heartCame</li><li>days</li></endsWhen></early>
+    <heart><floorDays>8</floorDays><capDays>30</capDays><endsWhen><li>seasonTurned</li><li>conditionsOver</li><li>situationEnded</li></endsWhen></heart>
+    <after><minDays>4</minDays><maxDays>8</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>afterCame</li><li>days</li></endsWhen></after>
+    <chosenBy>
+      <situationKinds><li>weather</li><li>drought</li><li>water</li><li>fire</li><li>ice</li><li>hearths</li><li>mud</li><li>lowwater</li><li>frostfair</li><li>winterkill</li><li>dustroad</li><li>bogroad</li><li>pass</li></situationKinds>
+      <situation>2.5</situation>
+      <hardSeason>2</hardSeason>
+      <seasons><li>summer</li><li>winter</li></seasons>
+      <season>0.5</season>
+      <seen>1.5</seen>
+      <playerLean><li>HardLands</li></playerLean>
+    </chosenBy>
+    <follows>
+      <li><time>hardyears</time><weight>1.2</weight></li>
+      <li><time>sickness</time><weight>1</weight></li>
+      <li><time>beasts</time><weight>0.8</weight></li>
+      <li><time>signs</time><weight>0.4</weight></li>
+    </follows>
+    <raises>
+      <li><key>camps</key><factor>0.85</factor><stage>heart</stage></li>
+      <li><key>visitors</key><factor>0.9</factor><stage>heart</stage></li>
+      <li><key>feasts</key><factor>0.8</factor><stage>heart</stage></li>
+    </raises>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== The old powers and the void ===================== -->
+  <!-- Only with Anomaly or A RimWorld of Magic. Its early is the whispers and odd finds (a cube, a corpse that should not
+       be, an obelisk, a signal); its heart the strange things themselves, ending once they came and none walks the land
+       and nothing strange holds it, or when none has come for a while; after: what is left of them. -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_OldPowers</defName>
+    <label>the old powers and the void</label>
+    <description>Whispers and odd finds first; then the strange things themselves; after, what is left of them. Only with Anomaly or A RimWorld of Magic.</description>
+    <key>oldpowers</key>
+    <lineEarly>people speak of strange things seen at night.</lineEarly>
+    <lineHeart>people say something strange walks the land.</lineHeart>
+    <lineAfter>people still talk of the strange things they saw.</lineAfter>
+    <subjects>
+      <li><subject>strange</subject><weight>1</weight></li>
+      <li><subject>past</subject><weight>0.4</weight></li>
+    </subjects>
+    <early><minDays>4</minDays><maxDays>8</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>heartCame</li><li>days</li></endsWhen></early>
+    <heart><floorDays>4</floorDays><capDays>30</capDays><quietDays>12</quietDays><endsWhen><li>strangeCalm</li><li>quiet</li></endsWhen></heart>
+    <after><minDays>4</minDays><maxDays>8</maxDays><floorDays>2</floorDays><capDays>12</capDays><endsWhen><li>afterCame</li><li>days</li></endsWhen></after>
+    <chosenBy>
+      <situationKinds><li>dead</li><li>legend</li><li>ruins</li><li>sky</li><li>burial</li></situationKinds>
+      <situation>2</situation>
+      <seen>2</seen>
+      <seasons><li>winter</li></seasons>
+      <season>0.3</season>
+      <mods><li>ludeon.rimworld.anomaly</li><li>torann.arimworldofmagic</li></mods>
+    </chosenBy>
+    <follows>
+      <li><time>signs</time><weight>1.2</weight></li>
+      <li><time>sickness</time><weight>0.5</weight></li>
+      <li><time>peoples</time><weight>0.4</weight></li>
+    </follows>
+    <raises>
+      <li><key>uncanny</key><factor>1.3</factor><stage>early</stage></li>
+      <li><key>uncanny</key><factor>1.6</factor><stage>heart</stage></li>
+      <li><key>camps</key><factor>0.85</factor><stage>heart</stage></li>
+      <li><key>visitors</key><factor>0.9</factor><stage>heart</stage></li>
+    </raises>
+  </ColonyCouncil.TimesDef>
+
+  <!-- ===================== A quiet time ===================== -->
+
+  <ColonyCouncil.TimesDef>
+    <defName>Rimfolk_Time_Quiet</defName>
+    <label>a quiet time</label>
+    <description>Fewer of the region's doings, more of the colonists' own lives: personal stories, the council, building.</description>
+    <key>quiet</key>
+    <lineHeart>people say it has been a quiet time.</lineHeart>
+    <early><skip>true</skip></early>
+    <heart><minDays>6</minDays><maxDays>12</maxDays><floorDays>4</floorDays><capDays>20</capDays><endsWhen><li>days</li></endsWhen></heart>
+    <after><skip>true</skip></after>
+    <raises>
+      <li><key>arcs</key><factor>1.5</factor></li>
+      <li><key>situations</key><factor>0.8</factor></li>
+      <li><key>schemes</key><factor>0.8</factor></li>
+      <li><key>camps</key><factor>0.9</factor></li>
+    </raises>
+  </ColonyCouncil.TimesDef>
+
+</Defs>

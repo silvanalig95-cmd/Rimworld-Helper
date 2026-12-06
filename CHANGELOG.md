@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The times
+
+*6 December 2026, version 0.442.0*
+
+- The region now goes through times: a war with a people, the sky falling, hard years, a sickness, the beasts, a year of hard weather, good trade, the peoples rising and falling, signs, the strange things, or a quiet time.
+- Each time is chosen from what the world already holds and what the colony does, and runs from its first signs to its height and what follows, ending when its story is told rather than by a set number of days.
+- While a time runs, the events that belong to it come more often; by default about a third of what comes belongs to it, and every other event can still come.
+- Every event of the game, the DLCs, your mods and Rimfolk now knows what it is about and whether it comes early, at the height or after, so a time can lean the right ones.
+- A new setting sets how strongly the times lean (off, light, usual or strong), and another lets a colony lean toward signs, war, the sky, hard lands or trade.
+- The World events page names the time the region is in, in what people say, and under Rise and Fall the arc's trouble becomes the time.
+
 ## Groups hunting, fair days and feasts
 
 *6 December 2026, version 0.441.0*

@@ -554,6 +554,12 @@ MODEL = {
     "Story/EventRecord.cs:lines": ("window", (const("Story/EventRecordMath.cs", "WindowDays", 30), 3), 60,
                                    "one line (\"tick|kind|name\", about 60 characters) per threat, everyday event, Rimfolk event, council question and god's card, "
                                    "and one a day per held reason; 30 days, at most EventRecordMath.MaxLines (200)"),
+    # The times (Story/Times/TimesTracker.cs): the times before (a short record each), what came lately by subject (faded
+    # each day, one entry a subject at most) and the colony's three leanings.
+    "Story/Times/TimesTracker.cs:history": ("cap", (const("Story/Times/TimesTracker.cs", "MaxHistory", 12), 0.05), 160,
+                                            "the last 12 times, each its key, days, how it ended and its people"),
+    "Story/Times/TimesTracker.cs:seen": ("fixed", 13, D, "one per event subject at most, faded each day"),
+    "Story/Times/TimesTracker.cs:leaning": ("fixed", 3, D, "the colony's leaning: gods, war, trade"),
     "Scenarios/Scenarios.cs:events": ("fixed", 3, 40, "a scenario part's events"),
     "Scenarios/ScenarioParts.cs:days": ("fixed", 3, 150, "a scenario part's days, fixed by the scenario"),
     "Scenarios/ScenarioParts.cs:offices": ("fixed", 4, 40, "a scenario part's seats, fixed by the scenario"),

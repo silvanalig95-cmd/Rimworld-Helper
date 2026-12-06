@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The times (Story/Times/): longer stretches with a direction over any storyteller. -->
+
+  <CC_Settings_TimesLean>How strongly the times lean</CC_Settings_TimesLean>
+  <CC_Settings_TimesLean_Tip>Now and then the region goes through a time of something: a war with a people, the sky falling, hard years, a sickness, the beasts, a hard year of weather, good trade, the peoples rising and falling, signs, the strange things, or a quiet time. Each is chosen from what the world already holds and what the colony does, runs early, at its heart and after, and moves on by what happens, not by a clock. While it runs, the events about it come more often and the rest less; nothing is ever ruled out, and how often threats come stays the storyteller's, but for a war at its height, which brings a few more. Light: about a third of what comes belongs to the time. Usual: about half. Strong: more than half. Off: no times.</CC_Settings_TimesLean_Tip>
+  <CC_TimesLean_Off>Off</CC_TimesLean_Off>
+  <CC_TimesLean_Off_Tip>No times: events come as the storyteller draws them.</CC_TimesLean_Off_Tip>
+  <CC_TimesLean_Light>Light</CC_TimesLean_Light>
+  <CC_TimesLean_Light_Tip>About a third of what comes belongs to the time; the rest as ever.</CC_TimesLean_Light_Tip>
+  <CC_TimesLean_Usual>Usual</CC_TimesLean_Usual>
+  <CC_TimesLean_Usual_Tip>About half of what comes belongs to the time.</CC_TimesLean_Usual_Tip>
+  <CC_TimesLean_Strong>Strong</CC_TimesLean_Strong>
+  <CC_TimesLean_Strong_Tip>More than half of what comes belongs to the time; the rest still come.</CC_TimesLean_Strong_Tip>
+  <CC_SetNote_TimesLean_Off>No times: events come as the storyteller draws them.</CC_SetNote_TimesLean_Off>
+  <CC_SetNote_TimesLean_Light>The region goes through times; about a third of what comes belongs to the time.</CC_SetNote_TimesLean_Light>
+  <CC_SetNote_TimesLean_Usual>The region goes through times; about half of what comes belongs to the time.</CC_SetNote_TimesLean_Usual>
+  <CC_SetNote_TimesLean_Strong>The region goes through times; more than half of what comes belongs to the time.</CC_SetNote_TimesLean_Strong>
+
+  <CC_Settings_TimesTheme>Lean of this colony's times</CC_Settings_TimesTheme>
+  <CC_Settings_TimesTheme_Tip>Which times this colony goes through more often. Let them come: as the world and the colony give them (a colony that prays and keeps shrines gets more times of signs, one that fights and keeps grudges more war, one that trades more good trade). The others favour one kind of time for the whole run; the rest still come. Kept with the save.</CC_Settings_TimesTheme_Tip>
+  <CC_TimesTheme_LetThemCome>Let them come</CC_TimesTheme_LetThemCome>
+  <CC_TimesTheme_LetThemCome_Tip>The times come as the world and the colony give them.</CC_TimesTheme_LetThemCome_Tip>
+  <CC_TimesTheme_Gods>Signs</CC_TimesTheme_Gods>
+  <CC_TimesTheme_Gods_Tip>More times of signs and omens.</CC_TimesTheme_Gods_Tip>
+  <CC_TimesTheme_War>War</CC_TimesTheme_War>
+  <CC_TimesTheme_War_Tip>More times of war with a people.</CC_TimesTheme_War_Tip>
+  <CC_TimesTheme_Sky>The sky</CC_TimesTheme_Sky>
+  <CC_TimesTheme_Sky_Tip>More times of things falling from the sky.</CC_TimesTheme_Sky_Tip>
+  <CC_TimesTheme_HardLands>Hard lands</CC_TimesTheme_HardLands>
+  <CC_TimesTheme_HardLands_Tip>More hard years, hard weather and dangerous beasts.</CC_TimesTheme_HardLands_Tip>
+  <CC_TimesTheme_Trade>Trade</CC_TimesTheme_Trade>
+  <CC_TimesTheme_Trade_Tip>More times of plenty and good trade.</CC_TimesTheme_Trade_Tip>
+  <CC_SetNote_TimesTheme_LetThemCome>The times come as the world and the colony's own ways give them.</CC_SetNote_TimesTheme_LetThemCome>
+  <CC_SetNote_TimesTheme_Gods>More times of signs and omens; the rest still come.</CC_SetNote_TimesTheme_Gods>
+  <CC_SetNote_TimesTheme_War>More times of war with a people; the rest still come.</CC_SetNote_TimesTheme_War>
+  <CC_SetNote_TimesTheme_Sky>More times of things falling from the sky; the rest still come.</CC_SetNote_TimesTheme_Sky>
+  <CC_SetNote_TimesTheme_HardLands>More hard years, hard weather and dangerous beasts; the rest still come.</CC_SetNote_TimesTheme_HardLands>
+  <CC_SetNote_TimesTheme_Trade>More times of plenty and good trade; the rest still come.</CC_SetNote_TimesTheme_Trade>
+
+  <CC_Times_StripTip>What people across the region say of these times.</CC_Times_StripTip>
+  <CC_Times_SomePeople>a people of the region</CC_Times_SomePeople>
+
+</LanguageData>

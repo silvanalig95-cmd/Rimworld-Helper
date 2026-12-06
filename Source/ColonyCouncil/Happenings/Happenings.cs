@@ -650,8 +650,9 @@ namespace ColonyCouncil
             foreach (var d in DefDatabase<IncidentDef>.AllDefsListForReading)
             {
                 if (d.category != cat) continue;
-                // Good and bad events weighed alike on both sides (Story/EventSigns.cs: the game's chance below has it already).
-                if (d.HasModExtension<HappeningExtension>()) ours += d.baseChance * Mathf.Clamp(S.storytellerEventWeight, 0.05f, 4f) * EventSigns.Weight(d);
+                // Good and bad events weighed alike on both sides (Story/EventSigns.cs: the game's chance below has it already),
+                // and the times' lean (Story/Times/Times.cs), which the game's chance below has too.
+                if (d.HasModExtension<HappeningExtension>()) ours += Times.EventLean(d) * d.baseChance * Mathf.Clamp(S.storytellerEventWeight, 0.05f, 4f) * EventSigns.Weight(d);
                 else
                 {
                     try
@@ -896,6 +897,8 @@ namespace ColonyCouncil
             // Good and bad events by their settings, and one that needs a caravan at the share of the quests out on the world map,
             // as where the storyteller draws them (Story/EventSigns.cs, Story/QuestPlaces.cs).
             w *= EventSigns.Weight(d) * QuestPlaces.EventFactor(d);
+            // The times' lean, as where the storyteller draws them (Story/Times/Times.cs: an event's chance there carries it).
+            w *= Times.EventLean(d);
             // Variety: the same kind of event twice in a row is less likely.
             if (ext.group == lastGroup) w *= 0.35f;
             // Newcomers follow the storyteller's sense of how big the colony should be.

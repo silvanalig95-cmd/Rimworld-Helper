@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -91,7 +92,9 @@ namespace ColonyCouncil
             float top = UiKit.ViewHeader(rect, Icons.WorldEvent ?? Icons.World, "CC_Tab_Events".Translate(), "CC_WEv_Line".Translate(), stat, null, 0f, null,
                 head ??= new ViewHeadModel { article = PagesMath.ArticleOf(RegionView.Events), settings = PagesMath.SettingsOf(RegionView.Events) });
             float sy = rect.y + top + 2f;
-            if (running.Count > 0 || over.Count > 0)
+            // What people across the region say of the times (Story/Times/): one plain line at the strip's end, no meter.
+            timesLine = Times.Line(out timesPeople);
+            if (running.Count > 0 || over.Count > 0 || timesLine != null)
             {
                 DrawStrip(new Rect(rect.x, sy, rect.width, StripH), running, over);
                 sy += StripH + 8f;
@@ -163,7 +166,13 @@ namespace ColonyCouncil
                 scrollToOver = true;
                 if (!folds.IsOpen("over")) folds.Toggle("over");
             }
+            // The times: the people it is about by their icon and colour, else the world's.
+            if (timesLine != null)
+                StripChip(ref x, r, timesPeople?.def?.FactionIcon ?? Icons.World, timesPeople?.Color ?? UiKit.World, timesLine, "CC_Times_StripTip".Translate().Resolve(), false);
         }
+
+        private static string timesLine;
+        private static Faction timesPeople;
 
         /// <summary>One chip of the strip: its glyph in its colour and its words in ink; lit under the mouse when it goes somewhere. Returns true when clicked.</summary>
         private static bool StripChip(ref float x, Rect strip, Texture2D icon, Color color, string label, string tip, bool goes)

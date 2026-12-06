@@ -227,6 +227,13 @@ namespace ColonyCouncil
         /// (and one of Rimfolk's storytellers leans its own way).
         /// </summary>
         public StoryWay storyDirection = StoryWay.None;
+        /// <summary>
+        /// How strongly the times lean what comes (Story/Times/): off, light (about a third of what comes from the time, the
+        /// player's pick of 6 December 2026), usual, strong.
+        /// </summary>
+        public TimesLean timesLean = TimesLean.Light;
+        /// <summary>The lean of this colony's times: let them come as the world and the colony give them, or toward the gods, war, the sky, hard lands or trade.</summary>
+        public TimesTheme timesTheme = TimesTheme.LetThemCome;
         /// <summary>World events: rare, region-wide situations that last a while (a plague, a warlord, a succession).</summary>
         public bool worldSituations = true;
         public float daysBetweenWorldSituations = 45f;
@@ -1142,6 +1149,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref awayQuestShareGravship, "awayQuestShareGravship", QuestPlaceMath.DefaultGravshipShare);
             Scribe_Values.Look(ref questSiteRange, "questSiteRange", QuestSiteRange.Nearer);
             Scribe_Values.Look(ref storyDirection, "storyDirection", StoryWay.None);
+            Scribe_Values.Look(ref timesLean, "timesLean", TimesLean.Light);
+            Scribe_Values.Look(ref timesTheme, "timesTheme", TimesTheme.LetThemCome);
             Scribe_Values.Look(ref worldSituations, "worldSituations", true);
             Scribe_Values.Look(ref daysBetweenWorldSituations, "daysBetweenWorldSituations", 45f);
             Scribe_Values.Look(ref factionMemory, "factionMemory", true);

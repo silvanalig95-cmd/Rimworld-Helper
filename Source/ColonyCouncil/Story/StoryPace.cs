@@ -87,11 +87,13 @@ namespace ColonyCouncil
                     // A larger count that no longer fits the part's days by the game's own rule comes just close enough together that it does.
                     p.spacing?.SetValue(p.holder, StoryPaceMath.Spacing(p.ownSpacing, f, p.onDays, StoryPaceMath.Count(p.range ? p.ownRange.max : p.own, f)));
                 }
+                // A war's heart tilts a pool's choice a little toward its threats, and nothing else does (Story/Times/Times.cs).
+                float tilt = Times.ThreatTilt;
                 foreach (var (props, mtb, weights) in pools)
                 {
                     float total = weights.Sum(w => w.own), threat = weights.Where(w => w.threat).Sum(w => w.own);
                     props.mtbDays = StoryPaceMath.MixedMtb(mtb, StoryPaceMath.ThreatShare(threat, total), ev, th);
-                    foreach (var (entry, own, isThreat) in weights) entry.weight = StoryPaceMath.MixedWeight(own, isThreat, ev, th);
+                    foreach (var (entry, own, isThreat) in weights) entry.weight = StoryPaceMath.MixedWeight(own, isThreat, ev, th) * (isThreat ? tilt : 1f);
                 }
                 // A way's named happenings: its strange threats and troubles by the threat density, the rest by the event density.
                 foreach (var (props, mtb, picks) in wayPicks)
