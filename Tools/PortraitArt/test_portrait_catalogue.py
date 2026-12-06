@@ -100,7 +100,7 @@ def small_looks():
             '<GeneDef><defName>Hair_BaldOnly</defName><hairTagFilter><whitelist>true</whitelist><tags><li>Bald</li></tags>'
             '</hairTagFilter></GeneDef>',
             '<GeneDef><defName>Body_Thin</defName><bodyType>Thin</bodyType></GeneDef>',
-            '<GeneDef><defName>Head_Wide</defName><forcedHeadTypes><li>Male_Wide</li><li>Female_Wide</li></forcedHeadTypes></GeneDef>',
+            '<GeneDef><defName>Head_Wide</defName><forcedHeadTypes><li>Male_Wide</li><li>Female_Wide</li><li>Wide_Any</li></forcedHeadTypes></GeneDef>',
             '<GeneDef><defName>Tattoo_Hidden</defName><tattoosVisible>false</tattoosVisible></GeneDef>',
             '<GeneDef><defName>Skin_Green</defName><skinColorOverride>(0.2, 0.8, 0.2)</skinColorOverride></GeneDef>',
             '<GeneDef><defName>Eyes_Red</defName><label>red eyes</label><renderNodeProperties>'
@@ -147,6 +147,8 @@ def small_looks():
             '<HeadTypeDef><defName>Male_Wide</defName><gender>Male</gender><selectionWeight>0.5</selectionWeight></HeadTypeDef>',
             '<HeadTypeDef><defName>Female_Wide</defName><gender>Female</gender></HeadTypeDef>',
             '<HeadTypeDef><defName>Skull</defName><randomChosen>false</randomChosen></HeadTypeDef>',
+            # A head for either sex, as the game writes it (gender None), forced by a gene: the waster's gaunt head.
+            '<HeadTypeDef><defName>Wide_Any</defName><gender>None</gender><randomChosen>false</randomChosen></HeadTypeDef>',
         ],
         'body': ['<BodyTypeDef><defName>Male</defName></BodyTypeDef>', '<BodyTypeDef><defName>Female</defName></BodyTypeDef>',
                  '<BodyTypeDef><defName>Thin</defName></BodyTypeDef>', '<BodyTypeDef><defName>Hulk</defName></BodyTypeDef>'],
@@ -341,7 +343,9 @@ class LooksKinds(Tmp):
     def test_heads_and_bodies(self):
         plain = self.rows[('Plain', 'male', 'head')]
         self.assertEqual((plain['may'], plain['mayCount']), ('*', '2'))   # the men's heads; not the skull
-        self.assertEqual(self.rows[('Odd', 'female', 'head')]['may'], 'Female_Wide=1')
+        # A forced head for either sex (gender None) is a head for both (the Studio's point 4 of 6 December 2026).
+        self.assertEqual(self.rows[('Odd', 'female', 'head')]['may'], 'Female_Wide=0.5;Wide_Any=0.5')
+        self.assertEqual(self.rows[('Odd', 'male', 'head')]['may'], 'Wide_Any=0.667;Male_Wide=0.333')
         self.assertEqual(self.rows[('Odd', 'male', 'body')]['may'], 'Thin=1')
         # The shuffled adult backstories: one gives a man a hulk's body, one his own; the unshuffled one doesn't count.
         self.assertEqual(self.rows[('Plain', 'male', 'body')]['may'], 'Hulk=0.5;Male=0.5')
@@ -417,6 +421,33 @@ class LooksKinds(Tmp):
         self.assertEqual(k[('Odd', 'male', 'skinColour')]['seen'], 'Skin_Green=1')   # the colour over the skin, not its melanin
         self.assertEqual(k[('Plain', 'female', 'hair')]['pawns'], '')   # not counted
         self.assertEqual({r['defName']: r['seen'] for r in tables['skinColours']}['Skin_Green'], '2')
+
+    def test_may_takes_in_what_the_census_saw(self):
+        import collections
+        tables = dict(self.tables)
+        hair = {'kind': 'Plain', 'sex': 'male', 'what': 'hair', 'may': '*', 'mayCount': '3', 'rule': 'every hair'}
+        # FlowerCrown needs a gene Plain lacks, yet the census saw it on a few: taken in at its share, the rest written out.
+        LC.take_in_seen(tables, hair, collections.Counter({'Afro': 8, 'FlowerCrown': 2, 'Viviana': 1}))
+        may = dict(kv.split('=') for kv in hair['may'].split(';'))
+        self.assertIn('FlowerCrown', may)
+        self.assertIn('Afro', may)
+        self.assertEqual(hair['mayCount'], str(len(may)))
+        self.assertIn('what the census saw besides (FlowerCrown)', hair['rule'])
+        self.assertIn('not in the catalogue: Viviana', hair['rule'])   # newer than the player's collected mods
+        # Everyone has what the rules don't give (a patch adds the gene): the may is what was seen.
+        head = {'kind': 'Plain', 'sex': 'male', 'what': 'head', 'may': '*', 'mayCount': '2', 'rule': 'random heads'}
+        LC.take_in_seen(tables, head, collections.Counter({'Skull': 10}))
+        self.assertEqual(head['may'], 'Skull=1')
+        self.assertIn('the census saw only these', head['rule'])
+        # Tattoos a gene hides are given but not drawn: nothing taken in.
+        tat = {'kind': 'Odd', 'sex': 'male', 'what': 'faceTattoo', 'may': 'NoTattoo_Face=1', 'mayCount': '1',
+               'rule': 'a gene hides tattoos'}
+        LC.take_in_seen(tables, tat, collections.Counter({'NoTattoo_Face': 5, 'Face_A': 5}))
+        self.assertEqual(tat['may'], 'NoTattoo_Face=1')
+        # Already within the may: unchanged.
+        same = {'kind': 'Plain', 'sex': 'male', 'what': 'hair', 'may': '*', 'mayCount': '3', 'rule': 'every hair'}
+        LC.take_in_seen(tables, same, collections.Counter({'Afro': 3}))
+        self.assertEqual((same['may'], same['rule']), ('*', 'every hair'))
 
     def test_rebuilt_rows_keep_the_census_and_the_hand(self):
         old = [{'defName': 'Afro', 'looks': 'a round afro, picked out', 'wordedFrom': 'picture', 'seen': '3', 'sheet': 'hair-01.png#1',

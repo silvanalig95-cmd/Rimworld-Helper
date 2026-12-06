@@ -2152,9 +2152,14 @@ most sense." So, in this order, three builds at a time:
      goes to tattooed people first; no new field. Until the player says so, no tattoos painted (as the Studio does).
   4. Heads outside the may for 15 kinds (wasters, boglegs, venators, fungoids and ekkimians all Gaunt, genies all
      VRE_Elongated, and AG_Helixien, DV_Avaloi, Genie, PoI_Marshmallow, PoI_Skitty, Stoneborn, VRESaurids_Saurid,
-     VRE_Insector, VRE_Lycan, Yttakin); hairs seen outside it for 14 kinds, skins for 6, tattoos for 9. Decided: a fault
-     in the census's rules (the heads a gene forces are missed), fixed in `looks_census.py`, and the may takes in what the
-     census saw as well, so the Studio can go on counting only what the may lists.
+     VRE_Insector, VRE_Lycan, Yttakin); hairs seen outside it for 14 kinds, skins for 6, tattoos for 9. Done: a fault
+     in the census's rules (a head for either sex says `gender` None, read as a third sex, so the heads a gene forces for
+     both were missed; 14 of the 15 kinds), fixed in `looks_census.py`; and the may takes in what the census saw
+     (`take_in_seen`: at its seen share, the row written out where it was `*`; where 95% or more had such looks, the may
+     is what was seen: the genie's elongated head, given by a patch the collection doesn't carry, the highmates' hair,
+     the stoneborn women's beards). The tattoos outside the may were all on kinds whose genes hide tattoos (given, not
+     drawn), so they stay out. Viviana, DevDesigner_WhiteSkin and the androids' VREA_Skin_Melanin1 to 9 are newer than
+     the player's collected mods and named in `rule` until the next collection.
   Built with the census's follow-ups (the heads' words, the hair words in the reader, `kinds.csv`'s lists).
 - **Answered (6 December 2026; the Studio's six points after taking over d04a1c8d, passed on by the player): the looks
   tables against the game.** Rimfolk Studio 0.33.0 copies the eleven tables, checks them as `catalogue_check.py` does

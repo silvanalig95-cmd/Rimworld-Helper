@@ -57,6 +57,18 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **`kindLooks.csv`'s may takes in what the census saw, and the heads genes force (6 December 2026; the Studio's
+  point 4).** A head for either sex says `gender` None in its def, and the rules took that as a third sex, so every
+  head a gene forces for both sexes was missed (Gaunt for wasters, boglegs, venators, fungoids and ekkimians, the
+  furskin heads of yttakin and lycans, the dwarves', saurids', insectors', helixiens', avaloi's and the Pokémon kinds'
+  heads): now the forced heads. And the may takes in what the census saw that the rules don't give, at its seen share,
+  written out in full where it was `*`; where 95% or more had such looks, the may is what the census saw (the genie's
+  elongated head, which a patch gives; the highmates' own hair; the stoneborn women's beards). Tattoos a gene hides
+  (yttakin, malachai, mind devourers, taukai and the others) are given but not drawn, so those rows stay
+  `NoTattoo_...`. Looks the catalogue has no row for are named in `rule` (Viviana, DevDesigner_WhiteSkin, the androids'
+  VREA_Skin_Melanin1 to 9) until the player's next mod collection. `*` for skinColour means all nine melanin genes. No
+  column changed. The forms of `kinds.csv`'s lists stay as the Studio reads them (point 1); `HUMAN_SKINS` and
+  `HAIR_COLOURS` are unchanged.
 - **The looks census's columns, and the style items worded from their pictures (6 December 2026).** The player's
   census (16,000 people, 200 of each kind, RimWorld 1.7) is in the tables: `seen`, `seenKinds`, `sheet` and the hairs'
   `measured` in `hairs.csv`, `beards.csv`, `tattoos.csv`, `heads.csv`, `bodies.csv`, `hairColours.csv`,

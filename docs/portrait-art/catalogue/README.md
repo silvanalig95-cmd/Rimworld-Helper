@@ -302,7 +302,8 @@ tables say the same thing:
 - beard: `NoBeard` for women unless a gene lets women have beards; else the beards the genes allow, weighted the same.
 - faceTattoo, bodyTattoo: every tattoo of that place with no required gene (the culture picks, none most often);
   `NoTattoo_Face` / `NoTattoo_Body` where a gene hides tattoos.
-- head: the genes' forced heads of this sex by their weights, else every head the game picks at random for this sex.
+- head: the genes' forced heads of this sex (or for either sex, `gender` None) by their weights, else every head the
+  game picks at random for this sex.
 - body: the genes' body type (the sex's own for Standard), else the spread over the adult backstories.
 - hairColour: the xenotype's hair colour gene, else a random hair colour gene by its weight (dark skins by the
   dark-skin factor). skinColour: a gene's colour over the skin, else the xenotype's melanin gene, else a random
@@ -311,8 +312,18 @@ tables say the same thing:
 `*` stands for the common list, so 1395 rows don't repeat it: for hair every hair with no required gene or mutant
 (`mayCount` of them), for beards every beard with no required gene, for tattoos every tattoo of that place with no
 required gene, for heads every `randomChosen` head of this sex (or none) with no required genes, for hairColour the hair
-colour genes with a weight above 0 (25), for skinColour the melanin genes with a weight above 0 (6). `rule` says which
-rule gave the row.
+colour genes with a weight above 0 (25), for skinColour the melanin genes with a weight above 0 (6; the census shows the
+game gives Skin_Melanin5 to 7 as well, so read it as all nine). `rule` says which rule gave the row.
+
+After the census the may also takes in what the census saw that the rules don't give (hair, beards, tattoos, heads and
+skin; `looks_census.py`'s `take_in_seen`): a mod's own pawn kinds or races hand out looks the genes alone don't (the
+elves' tattoos, a highmate's own hair, the stoneborn women's beards), and a patch can give a kind a gene the collected
+defs don't carry (the genie's elongated head). Each such look comes in at its seen share, the row written out in full
+where it was `*`, and `rule` ends "and what the census saw besides (...)". Where 95% or more of the census's people had
+looks the rules don't give, the may is what the census saw ("the census saw only these"). Tattoos a gene hides are
+given but never drawn, so those rows stay `NoTattoo_...`. A look the catalogue has no row for (a def newer than the
+player's collected mods, as Rimsenal's Viviana and the androids' VREA_Skin_Melanin genes) is named in `rule` ("seen but
+not in the catalogue") until the next collection.
 
 ### The looks census
 

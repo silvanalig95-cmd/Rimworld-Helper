@@ -721,7 +721,8 @@ def kind_rows(looks, kinds, genes_of, infos, items):
             g_sex = 'Male' if sex == 'male' else 'Female'
 
             def usable(h):
-                return (not h['gender'] or h['gender'] == g_sex) and all(r in gset for r in h['requiredGenes'])
+                # A head for either sex says gender None in its def (the game's enum), not nothing.
+                return h['gender'] in ('', 'None', g_sex) and all(r in gset for r in h['requiredGenes'])
             forced = []
             for g in gi:
                 forced += [h for h in g['heads'] if h in heads and h not in forced]
@@ -1069,10 +1070,75 @@ def fold(tables, census_path, sheets_path=None):
             if sum(n for v, n in over.items() if v != 'none'):
                 c = over
         r['seen'] = shares(c) if c else ''
+        if c:
+            take_in_seen(tables, r, c)
         w = CENSUS_WORDS.get(r['what'])
         r['seenWords'] = shares(counts.get((r['kind'], r['sex'], w), collections.Counter())) if w else ''
         r['pawns'] = str(pawns.get((r['kind'], r['sex']), '')) if (r['kind'], r['sex']) in pawns else ''
     return sum(pawns.values())
+
+
+# What the census saw that the def rules don't give: a mod's own pawn kinds and races hand out hair, beards, tattoos and
+# skins the genes alone don't (the elves' tattoos and white skin, a highmate's own hair, the stoneborn women's beards),
+# and some genes reach a kind by a patch the collection doesn't apply (the genie's elongated head). The Studio plans
+# only what the may lists (its point 4 of 6 December 2026), so the may takes them in.
+TAKE_IN = {'hair': 'hairs', 'beard': 'beards', 'faceTattoo': 'tattoos', 'bodyTattoo': 'tattoos', 'head': 'heads',
+           'skinColour': 'skinColours'}
+
+
+def star_weights(tables, what, sex):
+    """What a '*' may stands for, from the tables, as kind_rows weighs it."""
+    if what == 'hair':
+        return {r['defName']: style_weight(r['styleGender'], sex) for r in tables['hairs']
+                if not r.get('requiredGene') and not r.get('requiredMutant')}
+    if what == 'beard':
+        return {r['defName']: style_weight(r['styleGender'], sex) for r in tables['beards'] if not r.get('requiredGene')}
+    if what in ('faceTattoo', 'bodyTattoo'):
+        place = 'face' if what == 'faceTattoo' else 'body'
+        return {r['defName']: 1.0 for r in tables['tattoos'] if r['place'] == place and not r.get('requiredGene')}
+    if what == 'head':
+        g_sex = 'Male' if sex == 'male' else 'Female'
+        return {r['defName']: number(r['weight'], 1.0) for r in tables['heads']
+                if r['randomChosen'] == 'yes' and r['gender'] in ('', 'None', g_sex) and not r.get('requiredGenes')}
+    if what == 'skinColour':
+        return {r['defName']: number(r['weight'], 1.0) for r in tables['skinColours'] if r['source'] == 'melanin'}
+    return {}
+
+
+def take_in_seen(tables, r, seen):
+    """A kindLooks row's may with what the census saw besides, each at its seen share; written out in full where it was
+    '*'. What the catalogue has no row for (a def newer than the player's collected mods) is named in the rule."""
+    what = r['what']
+    # Tattoos a gene hides are still given, only not drawn: nothing to take in.
+    if what not in TAKE_IN or r['may'] == '' or 'hides tattoos' in r['rule']:
+        return
+    known = {t['defName'] for t in tables[TAKE_IN[what]]}
+    if r['may'] == '*':
+        may = norm(star_weights(tables, what, r['sex']))
+    else:
+        may = {k: number(v, 0.0) for k, v in (kv.split('=', 1) for kv in r['may'].split(';') if '=' in kv)}
+    total = sum(seen.values())
+    extra = {v: n / total for v, n in seen.items() if v and v not in may and v in known}
+    unknown = sorted(v for v in seen if v and v not in may and v not in known and v != 'none')
+    if unknown:
+        note = '; seen but not in the catalogue: ' + ', '.join(unknown)
+        if note not in r['rule']:
+            r['rule'] += note
+    if not extra or not may:
+        return
+    if sum(extra.values()) >= 0.95:
+        # Nearly everyone has what the rules don't give: something they can't see decides it (a patch the collection
+        # doesn't carry, as the genie's elongated head; a mod's own pawn kinds, as the highmates' hair), so the may is
+        # what the census saw.
+        weights = norm({v: n for v, n in seen.items() if v in known})
+        r['rule'] += '; the census saw only these, so they are the may (a patch or the mod\'s own pawn kinds give them)'
+    else:
+        weights = dict(may)
+        weights.update(extra)
+        weights = norm(weights)
+        r['rule'] += '; and what the census saw besides (%s)' % ', '.join(sorted(extra, key=lambda v: (-extra[v], v)))
+    r['may'] = may_text(weights)
+    r['mayCount'] = str(len(weights))
 
 
 # ---------------------------------------------------------------- main
