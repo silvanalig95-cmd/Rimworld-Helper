@@ -1731,6 +1731,27 @@ most sense." So, in this order, three builds at a time:
   last. An effect at 0.01 or less is off (it gave a stray full one before). Tests: PortraitFxTests against the page's
   numbers. Not matched: the hurricane's angle and back layer, pieces about 88% on screen, the corners' 4:5 texture.
   Comparison: `docs/portrait-effects-compare.md`, its section of 6 December.
+- **To do when the player asks (6 December 2026): see which portrait effects are on, and the sick tint.** The player,
+  with a screenshot of Yun (baseliner, malaria, minor) resting in a lit bedroom: "it would be good if I can in-game, I
+  don't know, under the image options, or when I right-click an image, or just some way I can see, if I would be able to
+  see which visual effects are currently active, so that I can say or see what is active or not, and can better give
+  feedback on the different options. Because, for example, now Yun here is ... in her bedroom, laying in bed, but the
+  light is on. However, she's sick from malaria, and it has some, I don't know, greenish, brownish overlay over her
+  image, which I don't understand why that is ... I don't think it looks very good ... it's just kind of some overlay
+  that just doesn't really look nice, and I don't see the benefit and the point in this one." What makes it: the Sick
+  effect (`FaceEngineFxNear`, `PortraitFx.Sick`), its level the illness's share of the way to death
+  (`PortraitEffects`, any hediff with `makesSickThought` or a wound infection, `Severity / lethalSeverity`), drawn as
+  the version's tint (`fxSickTints`: green (150,185,120), yellow, grey, pale, red) over the face at 0.32 and the body at
+  0.08 by alpha blending, pulsing by version. The right-click menu on the large portrait is `InspectPortrait.cs` (the
+  pictures to choose from). Proposed (waiting for their word):
+  1. "Effects showing now" in the portrait's right-click menu: a small window listing each effect drawn this moment by
+     its name and version, its strength as a bar, and why in plain words (malaria, minor; asleep; a lamp lit in the
+     room; rain at 0.6; the room's shade), with a switch on each to turn that effect off for this game, kept in the
+     save's settings, so the player can compare and say which to change.
+  2. The sick tint replaced: no coloured veil; a sick person shown by a paler, less coloured face (a baked copy of the
+     picture with its colours drawn out, as the light on the person is baked), the eyes shadowed as the proposals page
+     drew them (two soft dark marks under the eyes, (70,50,80) at 0.25), and a fever's sweat drops only with a fever;
+     a minor illness (under a quarter of the way) shows nothing at all.
 - **To do when the player asks (6 December 2026): a sleeper in a dark room without the grey veil.** The player, with a
   screenshot of a painted fairy asleep at night in a closed room: "when pawns are sleeping and in a dark room, I don't
   know what the trigger ultimately is, but I see when they're usually sleeping. Yeah, I don't like this gray overlay too
@@ -1987,6 +2008,33 @@ most sense." So, in this order, three builds at a time:
   (`LooksCensusMath.Why`) in `CC_LooksCensus_Stopped`; `CC_LooksCensus_Failed` is kept for the files themselves. Checked in
   `LooksCensusTests` ("The seams"). The player reruns the census; if it stops again, the "looks census:" lines of
   `Player.log` say where.
+- **Done (6 December 2026): the looks census's results in the catalogue.** The player's run (RimWorld 1.7.5028; 200
+  of each kind, 16,000 people; 575 pictures on 14 sheets, 4 without a texture: the "no" items) went into the tables with
+  `looks_census.py --census` (`seen`, `seenKinds`, `sheet`, `measured`; kindLooks's `seen`, `seenWords`, `pawns`).
+  Every hairstyle (294), beard (52) and tattoo (37) worded from its picture (`wordedFrom` `picture`), by looking at the
+  sheets: length, shape, parting, fringe, braids, buns, shaved parts, a beard's kind, a tattoo's place and shape (Body_Wings
+  is on the back and shows nothing from the front). Heads (191 on 4 sheets) not worded yet. Not reached: CreepJoiner
+  (8 failures in a row, the census moved on: the game makes creepjoiners through their own form defs) and TM_SpiritTD
+  (no pawn kind); 17 Highmates failed of 217 tries. Rimsenal's Viviana is on the sheets but not in `docs/player-mods`
+  (the player's copy of the mods is older than their game; it comes with the next collection). The melanin weights
+  (the Studio's point 3): the game gives all nine, Skin_Melanin5 to 7 too (over all kinds 1: 10%, 2: 15%, 3: 20%, 4:
+  13%, 5: 5%, 6: 12%, 7: 8%, 8: 7%, 9: 10%), so the Studio plans the whole range. The hair words against the pictures:
+  Bob (short) and Breaker (short) stay; Curly, Cleopatra and Royalty's Mary are medium by their pictures (the reader says
+  long, short, short); Hime is long (its first wording "short hair" was wrong, now worded from the picture); more
+  disagree (the word against `measured`: short read where the picture is to the jaw 12, long where it is to the
+  shoulders 11, and a few more), to be settled in the reader by the pictures. Still to do: the heads' wording,
+  `kinds.csv`'s lists from `kindLooks.csv` (a line for the Studio first, given to the player on 6 December).
+- **To do when the player asks (6 December 2026): the kinds' whole bodies drawn on sheets, as the hairstyles are.** The
+  player, after sending the census: "wouldn't it also make sense for you to also have exports and visualizations of all
+  the different races' bodies, how they look like? That would allow you to more accurately describe the prompts, no?"
+  Proposed (waiting for their word): the looks census also draws, for each kind and sex, a few of the people it makes
+  (four, the spread of their skins and builds) as the game draws them on the map, full length, facing front and side,
+  without headgear: once in their usual clothes and once without (the game's plain, featureless body), so the build,
+  the skin, and the tails, horns, wings, ears, fur and scales show; on contact sheets `looks-sheets/kind-01.png` ...
+  labelled with the kind, sex and each person's skin and body words, listed in `index.csv`. From them: `kinds.csv`'s and
+  `looks.csv`'s words checked and worded from the pictures (`wordedFrom` `picture`), `features` checked against what the
+  game draws (`PortraitLibraryMath.FeaturesOf`), and the Studio's prompts written from what the kinds really look like.
+  Also proposed: the same for the creatures (`creatures.csv`), one picture each as the game draws the animal.
 - **Answered (6 December 2026; the Studio's six points after taking over d04a1c8d, passed on by the player): the looks
   tables against the game.** Rimfolk Studio 0.33.0 copies the eleven tables, checks them as `catalogue_check.py` does
   (all but whether a def is active) and plans its eighth round (characters-37 to 43, 1,230 people) by what each kind and

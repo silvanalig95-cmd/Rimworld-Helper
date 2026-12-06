@@ -57,6 +57,15 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **The looks census's columns, and the style items worded from their pictures (6 December 2026).** The player's
+  census (16,000 people, 200 of each kind, RimWorld 1.7) is in the tables: `seen`, `seenKinds`, `sheet` and the hairs'
+  `measured` in `hairs.csv`, `beards.csv`, `tattoos.csv`, `heads.csv`, `bodies.csv`, `hairColours.csv`,
+  `skinColours.csv`, `eyeColours.csv`; `seen`, `seenWords` and `pawns` in `kindLooks.csv`. Every hairstyle (294),
+  beard (52) and tattoo (37) has `looks` worded from its own picture on the census's sheets, `wordedFrom` `picture`
+  (a new value of that column; a rebuild keeps it). Not reached: the creepjoiners (the game makes them its own way)
+  and the magic mod's spirit (no pawn kind). What the census says: the game gives all nine melanin skins, Skin_Melanin5,
+  6 and 7 among them (5%, 12% and 8% of everyone), so a kind with the common skin list spans the whole range, not only
+  very fair, brown and dark. No column was renamed or removed.
 - **The looks census: `texture` `error` (6 December 2026, Rimfolk 0.433.2).** `looks-sheets\index.csv`'s `texture`
   may also be `error`: the picture could not be drawn and its cell is left empty (the census goes on past it). A sheet
   that could not be written is missing from `looks-sheets` while its rows stay in `index.csv`. No column changed.
