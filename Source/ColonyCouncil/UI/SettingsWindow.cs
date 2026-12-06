@@ -725,6 +725,19 @@ namespace ColonyCouncil
                         }, true));
                     break;
                 }
+                case "portraitFxNow":
+                {
+                    // The effects drawn on the large portrait now (UI/Faces/PortraitFxNow.cs): a loaded game; the settings close so
+                    // the portrait and the window can be seen side by side.
+                    bool game = Current.ProgramState == ProgramState.Playing;
+                    if (Widgets.ButtonText(one, UiKit.Fit(t.label, oneW - 12f), true, true, on && game) && on && game)
+                    {
+                        Find.WindowStack.TryRemove(typeof(Dialog_ModSettings), true);
+                        Window_PortraitFxNow.Open();
+                    }
+                    if (!game && on) TooltipHandler.TipRegion(one, "CC_SetWhy_NoGameFxNow".Translate());
+                    break;
+                }
                 case "portraitLooksCensus":
                 {
                     // Every kind's looks counted and every style's picture on a sheet (UI/Faces/LooksCensus.cs): a loaded game and the library folder.

@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Effects showing now
+
+*6 December 2026, version 0.443.0*
+
+- The large portrait's right-click menu has "Effects showing now", a window listing every effect drawn on the portrait at that moment.
+- Each effect shows its version, its strength as a bar with where it is heading, and why it shows, using the game's own names for illnesses, lamps, fires and weather.
+- A switch on each effect turns it off for this colony, kept in the save, and effects switched off are listed at the bottom to switch back on.
+- The same window opens from the Portraits section of Rimfolk's settings.
+
 ## The times
 
 *6 December 2026, version 0.442.0*

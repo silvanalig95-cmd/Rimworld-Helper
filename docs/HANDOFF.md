@@ -2039,6 +2039,24 @@ most sense." So, in this order, three builds at a time:
      picture with its colours drawn out, as the light on the person is baked), the eyes shadowed as the proposals page
      drew them (two soft dark marks under the eyes, (70,50,80) at 0.25), and a fever's sweat drops only with a fever;
      a minor illness (under a quarter of the way) shows nothing at all.
+  Done (6 December 2026, released 0.443.0), proposal 1 built: "Effects showing now..." in the large portrait's right-click menu (a person's
+  and a creature's) and as a button in the settings' Portraits section (which closes the settings so the portrait shows).
+  The window (`UI/Faces/PortraitFxNow.cs`, frame key "PortraitFxNow") follows the person the large portrait shows and lists,
+  in four parts (weather and sky, light and fire, on the person, what they go through) and the painted versions shown,
+  each effect drawn this moment: a swatch in its own paint with its glyph (the fire's or lamp's own icon from the game),
+  its name and version ("version 3 of 6", "Quiet Wonders' own"), its strength as a bar with a mark where it is heading,
+  a pill (on, coming in, going, just ended, off) and why in plain words from the game's own names ("malaria, minor;
+  showing as fever and chills by turns", "a lit standing lamp near them; in the same room", "the weather: rain; rain at
+  1.2"). Each has a switch that turns it off for this colony: `CouncilSettings.portraitFxOff`, the words switched off
+  (53: the 39 scene effects, the lamp, the dark where they stand, the corners, the haze, the ten edges), carried in the
+  save with the other settings; a painted version's switch is the settings' own (Painted conditions used, Painted
+  expressions used). An effect switched off eases out as its weather would end (`FxStep`), and its row stays, at
+  nothing, with the mark showing how strong it would be; those switched off that do not show now are listed last, to
+  switch on again. The rules (`PortraitFxNowMath`: the switches, the rows and reasons from the effects' state, where
+  each weather and condition comes from) are linked into the tests (`PortraitFxNowTests`, 114 checks); the window reads
+  what the drawing keeps (`FaceEngineFxNow.cs`, `PortraitEffects.NowOf`) four times a second while it is open, and the
+  effects do no more work for it. Preview: `docs/portrait-effects-now-preview.png` (`Tools/portrait_effects_now_preview.py`).
+  Proposal 2 was replaced earlier the same day by the illness on the skin (pale, fever, chills).
 - **To do when the player asks (6 December 2026): a sleeper in a dark room without the grey veil.** The player, with a
   screenshot of a painted fairy asleep at night in a closed room: "when pawns are sleeping and in a dark room, I don't
   know what the trigger ultimately is, but I see when they're usually sleeping. Yeah, I don't like this gray overlay too

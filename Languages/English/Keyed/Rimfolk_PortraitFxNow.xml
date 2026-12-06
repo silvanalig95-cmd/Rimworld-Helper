@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Effects showing now (Source/ColonyCouncil/UI/Faces/PortraitFxNow.cs, PortraitFxNowMath.cs; the player, 6 December
+       2026): each effect drawn on the large portrait at this moment, its version, strength and why, with a switch for this
+       colony. From the large portrait's right-click menu and the settings' Portraits section. -->
+
+  <CC_FxNow_Menu>Effects showing now...</CC_FxNow_Menu>
+  <CC_FxNow_Title>Effects showing now</CC_FxNow_Title>
+  <CC_FxNow_Intro>Each effect drawn on the large portrait at this moment, and why. A switch turns one off for this colony.</CC_FxNow_Intro>
+  <CC_FxNow_Sub>Their large portrait, read four times a second</CC_FxNow_Sub>
+  <CC_FxNow_NoOne>No large portrait shows now. Select a person, and the effects on their portrait are listed here.</CC_FxNow_NoOne>
+  <CC_FxNow_Nothing>Nothing is drawn over this portrait now: the weather and the light add nothing here, and nothing ails them.</CC_FxNow_Nothing>
+
+  <CC_FxNow_Group_Weather>Weather and sky</CC_FxNow_Group_Weather>
+  <CC_FxNow_Group_Light>Light and fire</CC_FxNow_Group_Light>
+  <CC_FxNow_Group_OnPerson>On the person</CC_FxNow_Group_OnPerson>
+  <CC_FxNow_Group_Edges>What they go through</CC_FxNow_Group_Edges>
+  <CC_FxNow_Group_Painted>Painted versions</CC_FxNow_Group_Painted>
+  <CC_FxNow_Group_Off>Switched off for this colony</CC_FxNow_Group_Off>
+  <CC_FxNow_Right_Everywhere>on all their portraits</CC_FxNow_Right_Everywhere>
+  <CC_FxNow_Right_Large>on their large portraits</CC_FxNow_Right_Large>
+
+  <CC_FxNow_Note_AliveOff>The backdrop alive is off in the settings, so the weather, the light and the effects on the person are not drawn.</CC_FxNow_Note_AliveOff>
+  <CC_FxNow_Note_NoBackdrop>This portrait shows no backdrop now, so the weather, the light and the effects on the person are not drawn on it.</CC_FxNow_Note_NoBackdrop>
+  <CC_FxNow_Note_NoPainted>The effects on the person (wet, snow, frost, illness, blood, sleep) are drawn only on a painted picture.</CC_FxNow_Note_NoPainted>
+  <CC_FxNow_Note_EdgesOff>What they go through is switched off for the large portraits in the settings.</CC_FxNow_Note_EdgesOff>
+
+  <CC_FxNow_Pill_On>On</CC_FxNow_Pill_On>
+  <CC_FxNow_Pill_Coming>Coming in</CC_FxNow_Pill_Coming>
+  <CC_FxNow_Pill_Going>Going</CC_FxNow_Pill_Going>
+  <CC_FxNow_Pill_Gone>Just ended</CC_FxNow_Pill_Gone>
+  <CC_FxNow_Pill_Off>Off</CC_FxNow_Pill_Off>
+  <CC_FxNow_PillTip_On>Drawn now at about the strength it is heading for.</CC_FxNow_PillTip_On>
+  <CC_FxNow_PillTip_Coming>Drawn more strongly by the moment, toward the mark on its bar.</CC_FxNow_PillTip_Coming>
+  <CC_FxNow_PillTip_Going>Fading, toward the mark on its bar.</CC_FxNow_PillTip_Going>
+  <CC_FxNow_PillTip_Gone>Drawn a moment ago and gone now. It stays in the list for a few seconds.</CC_FxNow_PillTip_Gone>
+  <CC_FxNow_PillTip_Off>Switched off for this colony and not drawn. The mark on its bar shows how strong it would be.</CC_FxNow_PillTip_Off>
+  <CC_FxNow_CountShowing>{0} showing</CC_FxNow_CountShowing>
+  <CC_FxNow_CountOff>{0} off</CC_FxNow_CountOff>
+  <CC_FxNow_CountShowingTip>Effects drawn on this portrait now.</CC_FxNow_CountShowingTip>
+  <CC_FxNow_CountOffTip>Effects switched off for this colony, on every portrait.</CC_FxNow_CountOffTip>
+  <CC_FxNow_Version>version {0} of {1}</CC_FxNow_Version>
+  <CC_FxNow_VersionWonder>Quiet Wonders' own, {0} of {1}</CC_FxNow_VersionWonder>
+  <CC_FxNow_VersionTip>Each person gets one version of an effect for a spell of weather or for a day, so two people side by side seldom look alike.</CC_FxNow_VersionTip>
+  <CC_FxNow_StrengthTip>Strength now {0}, heading for {1} (1.0 at its strongest).</CC_FxNow_StrengthTip>
+  <CC_FxNow_SwitchOnTip>Drawn for this colony. Click to switch it off on every portrait.</CC_FxNow_SwitchOnTip>
+  <CC_FxNow_SwitchOffTip>Switched off for this colony. Click to draw it again.</CC_FxNow_SwitchOffTip>
+  <CC_FxNow_PaintedSwitchTip>Its switch is the same as in the settings' Painted conditions used and Painted expressions used.</CC_FxNow_PaintedSwitchTip>
+  <CC_FxNow_What_painted>A painted picture of them in this condition, shown in place of their picture.</CC_FxNow_What_painted>
+  <CC_FxNow_What_face>A painted expression of their picture, shown on the large portrait.</CC_FxNow_What_face>
+
+  <!-- The settings' Portraits section. -->
+  <CC_Settings_PortraitFxNow>Effects showing now</CC_Settings_PortraitFxNow>
+  <CC_SetTip_PortraitFxNow>Opens the window that lists each effect drawn on the large portrait at this moment: its name and version, its strength, why it shows, and a switch to turn it off for this colony. The settings close so the portrait and the window can be seen together. The same window is in the large portrait's right-click menu. The switches are kept with the colony's settings in the save.</CC_SetTip_PortraitFxNow>
+  <CC_SetNote_PortraitFxNow>Lists the effects drawn on the large portrait now, each with a switch for this colony.</CC_SetNote_PortraitFxNow>
+  <CC_SetWhy_NoGameFxNow>Load a game to see the effects on a portrait.</CC_SetWhy_NoGameFxNow>
+
+  <!-- Each effect's name. -->
+  <CC_FxNow_Name_rain>Rain</CC_FxNow_Name_rain>
+  <CC_FxNow_Name_snow>Snow</CC_FxNow_Name_snow>
+  <CC_FxNow_Name_whiteout>Whiteout</CC_FxNow_Name_whiteout>
+  <CC_FxNow_Name_hail>Hail</CC_FxNow_Name_hail>
+  <CC_FxNow_Name_hurricane>Raging wind</CC_FxNow_Name_hurricane>
+  <CC_FxNow_Name_petalstorm>Petal storm</CC_FxNow_Name_petalstorm>
+  <CC_FxNow_Name_rainbow>Rainbow</CC_FxNow_Name_rainbow>
+  <CC_FxNow_Name_ashrain>Falling ash</CC_FxNow_Name_ashrain>
+  <CC_FxNow_Name_psychicrain>Psychic rain</CC_FxNow_Name_psychicrain>
+  <CC_FxNow_Name_healingrain>Healing rain</CC_FxNow_Name_healingrain>
+  <CC_FxNow_Name_darkness>Unnatural darkness</CC_FxNow_Name_darkness>
+  <CC_FxNow_Name_leaves>Falling leaves</CC_FxNow_Name_leaves>
+  <CC_FxNow_Name_petals>Drifting petals</CC_FxNow_Name_petals>
+  <CC_FxNow_Name_fireflies>Fireflies</CC_FxNow_Name_fireflies>
+  <CC_FxNow_Name_moths>Moths</CC_FxNow_Name_moths>
+  <CC_FxNow_Name_dust>Blowing dust</CC_FxNow_Name_dust>
+  <CC_FxNow_Name_cloudshadows>Cloud shadows</CC_FxNow_Name_cloudshadows>
+  <CC_FxNow_Name_lowsun>Low sun</CC_FxNow_Name_lowsun>
+  <CC_FxNow_Name_moonlight>Moonlight</CC_FxNow_Name_moonlight>
+  <CC_FxNow_Name_aurora>Aurora</CC_FxNow_Name_aurora>
+  <CC_FxNow_Name_eclipse>Eclipse</CC_FxNow_Name_eclipse>
+  <CC_FxNow_Name_toxic>Toxic air</CC_FxNow_Name_toxic>
+  <CC_FxNow_Name_heatwave>Heat haze</CC_FxNow_Name_heatwave>
+  <CC_FxNow_Name_lightning>Lightning</CC_FxNow_Name_lightning>
+  <CC_FxNow_Name_haze>Fog and dust over the backdrop</CC_FxNow_Name_haze>
+  <CC_FxNow_Name_firelight>Firelight</CC_FxNow_Name_firelight>
+  <CC_FxNow_Name_embers>Embers</CC_FxNow_Name_embers>
+  <CC_FxNow_Name_sparks>Sparks</CC_FxNow_Name_sparks>
+  <CC_FxNow_Name_smoke>Smoke</CC_FxNow_Name_smoke>
+  <CC_FxNow_Name_lamp>Lamplight</CC_FxNow_Name_lamp>
+  <CC_FxNow_Name_windowlight>Daylight falling in</CC_FxNow_Name_windowlight>
+  <CC_FxNow_Name_motes>Motes in the light</CC_FxNow_Name_motes>
+  <CC_FxNow_Name_shade>The dark where they stand</CC_FxNow_Name_shade>
+  <CC_FxNow_Name_corners>Darker corners</CC_FxNow_Name_corners>
+  <CC_FxNow_Name_wet>Wet</CC_FxNow_Name_wet>
+  <CC_FxNow_Name_snowcap>Snow on them</CC_FxNow_Name_snowcap>
+  <CC_FxNow_Name_sunrim>Sun on their side</CC_FxNow_Name_sunrim>
+  <CC_FxNow_Name_moonrim>Moon on their side</CC_FxNow_Name_moonrim>
+  <CC_FxNow_Name_frozen>Frost on them</CC_FxNow_Name_frozen>
+  <CC_FxNow_Name_sick>Illness on the skin</CC_FxNow_Name_sick>
+  <CC_FxNow_Name_hot>Flushed with heat</CC_FxNow_Name_hot>
+  <CC_FxNow_Name_bleeding>Blood on them</CC_FxNow_Name_bleeding>
+  <CC_FxNow_Name_asleep>Asleep</CC_FxNow_Name_asleep>
+  <CC_FxNow_Name_edgebleed>Bleeding</CC_FxNow_Name_edgebleed>
+  <CC_FxNow_Name_edgehurt>Hurt</CC_FxNow_Name_edgehurt>
+  <CC_FxNow_Name_edgestress>Near a break</CC_FxNow_Name_edgestress>
+  <CC_FxNow_Name_edgebreaking>In a break</CC_FxNow_Name_edgebreaking>
+  <CC_FxNow_Name_edgecold>Cold</CC_FxNow_Name_edgecold>
+  <CC_FxNow_Name_edgeheat>Too hot</CC_FxNow_Name_edgeheat>
+  <CC_FxNow_Name_edgetired>Tired</CC_FxNow_Name_edgetired>
+  <CC_FxNow_Name_edgehigh>Drunk or high</CC_FxNow_Name_edgehigh>
+  <CC_FxNow_Name_edgehunger>Malnourished</CC_FxNow_Name_edgehunger>
+  <CC_FxNow_Name_edgedim>Unconscious</CC_FxNow_Name_edgedim>
+
+  <!-- What each draws (the row's tooltip). -->
+  <CC_FxNow_What_rain>Rain falling in front of them and behind them, heavier and longer as the map's rain grows.</CC_FxNow_What_rain>
+  <CC_FxNow_What_snow>Snow falling in flakes and sheets, drifting with the wind.</CC_FxNow_What_snow>
+  <CC_FxNow_What_whiteout>Snow driven thick enough to hide much of the backdrop.</CC_FxNow_What_whiteout>
+  <CC_FxNow_What_hail>Hail falling, with a grey haze over the backdrop.</CC_FxNow_What_hail>
+  <CC_FxNow_What_hurricane>Gusts and blown debris across the picture.</CC_FxNow_What_hurricane>
+  <CC_FxNow_What_petalstorm>Petals blown across the picture by the storm.</CC_FxNow_What_petalstorm>
+  <CC_FxNow_What_rainbow>A rainbow in the sky behind them.</CC_FxNow_What_rainbow>
+  <CC_FxNow_What_ashrain>Ash falling, with a haze over the backdrop.</CC_FxNow_What_ashrain>
+  <CC_FxNow_What_psychicrain>A violet rain, with a haze over the backdrop.</CC_FxNow_What_psychicrain>
+  <CC_FxNow_What_healingrain>A rain lit green.</CC_FxNow_What_healingrain>
+  <CC_FxNow_What_darkness>The sky darkened, behind them and in front.</CC_FxNow_What_darkness>
+  <CC_FxNow_What_leaves>Leaves falling from the trees near them.</CC_FxNow_What_leaves>
+  <CC_FxNow_What_petals>Petals drifting from the trees and flowers near them.</CC_FxNow_What_petals>
+  <CC_FxNow_What_fireflies>Fireflies glowing in the air.</CC_FxNow_What_fireflies>
+  <CC_FxNow_What_moths>Moths flying round a light.</CC_FxNow_What_moths>
+  <CC_FxNow_What_dust>Dust blowing, with a haze over the backdrop.</CC_FxNow_What_dust>
+  <CC_FxNow_What_cloudshadows>Shadows of clouds passing over the picture.</CC_FxNow_What_cloudshadows>
+  <CC_FxNow_What_lowsun>The low sun's warm light across the picture.</CC_FxNow_What_lowsun>
+  <CC_FxNow_What_moonlight>The moon's cool light over the picture.</CC_FxNow_What_moonlight>
+  <CC_FxNow_What_aurora>An aurora in the sky behind them.</CC_FxNow_What_aurora>
+  <CC_FxNow_What_eclipse>The sun darkened and its light dimmed over the picture.</CC_FxNow_What_eclipse>
+  <CC_FxNow_What_toxic>A sickly yellow-green tint over the picture.</CC_FxNow_What_toxic>
+  <CC_FxNow_What_heatwave>A warm haze over the picture, warmer near the ground.</CC_FxNow_What_heatwave>
+  <CC_FxNow_What_lightning>The picture lit up by the map's lightning, with a bolt in the sky behind them.</CC_FxNow_What_lightning>
+  <CC_FxNow_What_haze>Fog or dust drifting over the backdrop in two slow layers.</CC_FxNow_What_haze>
+  <CC_FxNow_What_firelight>A fire's flickering warm light from the side it burns on.</CC_FxNow_What_firelight>
+  <CC_FxNow_What_embers>Embers rising from a fire.</CC_FxNow_What_embers>
+  <CC_FxNow_What_sparks>Sparks flying from a big fire.</CC_FxNow_What_sparks>
+  <CC_FxNow_What_smoke>Smoke rising from a big fire.</CC_FxNow_What_smoke>
+  <CC_FxNow_What_lamp>A lamp's light on them, in the lamp's own colour, from its side or from above.</CC_FxNow_What_lamp>
+  <CC_FxNow_What_windowlight>Beams of daylight falling into the room where its roof is open.</CC_FxNow_What_windowlight>
+  <CC_FxNow_What_motes>Dust in the air of a room, catching the light now and then.</CC_FxNow_What_motes>
+  <CC_FxNow_What_shade>Their own colours darkened as the light where they stand fades, and the picture's edges sinking into the dark.</CC_FxNow_What_shade>
+  <CC_FxNow_What_corners>The picture's corners darkened a little, as in a painting.</CC_FxNow_What_corners>
+  <CC_FxNow_What_wet>Their clothes and skin darker and shining with water.</CC_FxNow_What_wet>
+  <CC_FxNow_What_snowcap>Snow lying on their head and shoulders.</CC_FxNow_What_snowcap>
+  <CC_FxNow_What_sunrim>The low sun lighting them from one side.</CC_FxNow_What_sunrim>
+  <CC_FxNow_What_moonrim>The moon lighting their edge.</CC_FxNow_What_moonrim>
+  <CC_FxNow_What_frozen>Frost on them and their colours cooled.</CC_FxNow_What_frozen>
+  <CC_FxNow_What_sick>Their skin pale, flushed with fever, or cold with chills, as their illness shows, with a shiver in the chills.</CC_FxNow_What_sick>
+  <CC_FxNow_What_hot>Their skin flushed with the heat.</CC_FxNow_What_hot>
+  <CC_FxNow_What_bleeding>Blood running down from their wounds.</CC_FxNow_What_bleeding>
+  <CC_FxNow_What_asleep>Them and the picture's edges darker while they sleep, and their breathing slower.</CC_FxNow_What_asleep>
+  <CC_FxNow_What_edgebleed>A red edge round the portrait, pulsing.</CC_FxNow_What_edgebleed>
+  <CC_FxNow_What_edgehurt>A red rim round the portrait and a grey, drained look over it.</CC_FxNow_What_edgehurt>
+  <CC_FxNow_What_edgestress>A dark edge closing in on the portrait, and a tremble as it deepens.</CC_FxNow_What_edgestress>
+  <CC_FxNow_What_edgebreaking>A dark red edge over the dark one.</CC_FxNow_What_edgebreaking>
+  <CC_FxNow_What_edgecold>Frost growing in from the portrait's edge.</CC_FxNow_What_edgecold>
+  <CC_FxNow_What_edgeheat>A warm orange tint over the portrait that shimmers.</CC_FxNow_What_edgeheat>
+  <CC_FxNow_What_edgetired>Dark bands over the portrait.</CC_FxNow_What_edgetired>
+  <CC_FxNow_What_edgehigh>Colours drifting between pink and blue over the portrait, and a wobble.</CC_FxNow_What_edgehigh>
+  <CC_FxNow_What_edgehunger>A pale, washed-out look over the portrait.</CC_FxNow_What_edgehunger>
+  <CC_FxNow_What_edgedim>The portrait dimmed.</CC_FxNow_What_edgedim>
+
+  <!-- Why each shows, in short parts joined with semicolons ({A} and {B} are values the game gives). -->
+  <CC_FxNow_Why_Weather>the weather: {A}</CC_FxNow_Why_Weather>
+  <CC_FxNow_Why_RainRate>rain at {A}</CC_FxNow_Why_RainRate>
+  <CC_FxNow_Why_SnowRate>snow at {A}</CC_FxNow_Why_SnowRate>
+  <CC_FxNow_Why_Wind>wind at {A}</CC_FxNow_Why_Wind>
+  <CC_FxNow_Why_Condition>{A}</CC_FxNow_Why_Condition>
+  <CC_FxNow_Why_Flash>a lightning flash on the map</CC_FxNow_Why_Flash>
+  <CC_FxNow_Why_Autumn>autumn, {A} trees near them</CC_FxNow_Why_Autumn>
+  <CC_FxNow_Why_Spring>spring, {A} trees and flowers near them</CC_FxNow_Why_Spring>
+  <CC_FxNow_Why_WarmNight>a warm night</CC_FxNow_Why_WarmNight>
+  <CC_FxNow_Why_LightNight>a lit light near them at night</CC_FxNow_Why_LightNight>
+  <CC_FxNow_Why_DryWind>dry land and wind</CC_FxNow_Why_DryWind>
+  <CC_FxNow_Why_Day>by day</CC_FxNow_Why_Day>
+  <CC_FxNow_Why_Dawn>dawn</CC_FxNow_Why_Dawn>
+  <CC_FxNow_Why_Dusk>dusk</CC_FxNow_Why_Dusk>
+  <CC_FxNow_Why_Hour>at {A}</CC_FxNow_Why_Hour>
+  <CC_FxNow_Why_MoonFull>a full moon</CC_FxNow_Why_MoonFull>
+  <CC_FxNow_Why_MoonHalf>a half moon</CC_FxNow_Why_MoonHalf>
+  <CC_FxNow_Why_MoonThin>a thin moon</CC_FxNow_Why_MoonThin>
+  <CC_FxNow_Why_FarNorth>a clear night far from the equator</CC_FxNow_Why_FarNorth>
+  <CC_FxNow_Why_Hot>hot outdoors, {A}</CC_FxNow_Why_Hot>
+  <CC_FxNow_Why_Lit>a lit {A} near them</CC_FxNow_Why_Lit>
+  <CC_FxNow_Why_LitSome>a fire near them</CC_FxNow_Why_LitSome>
+  <CC_FxNow_Why_LampSome>a lit lamp near them</CC_FxNow_Why_LampSome>
+  <CC_FxNow_Why_FireBig>a big fire</CC_FxNow_Why_FireBig>
+  <CC_FxNow_Why_Hearth>the hearth painted in the room's backdrop, no lit fire near</CC_FxNow_Why_Hearth>
+  <CC_FxNow_Why_InRoom>in the same room</CC_FxNow_Why_InRoom>
+  <CC_FxNow_Why_Outdoors>outdoors</CC_FxNow_Why_Outdoors>
+  <CC_FxNow_Why_RoofOpen>the room's roof open</CC_FxNow_Why_RoofOpen>
+  <CC_FxNow_Why_SunAt>daylight at {A}</CC_FxNow_Why_SunAt>
+  <CC_FxNow_Why_InDaylight>in the daylight falling in</CC_FxNow_Why_InDaylight>
+  <CC_FxNow_Why_InFirelight>in a fire's light</CC_FxNow_Why_InFirelight>
+  <CC_FxNow_Why_InLamplight>in a lamp's light</CC_FxNow_Why_InLamplight>
+  <CC_FxNow_Why_LightAt>the light where they stand at {A}</CC_FxNow_Why_LightAt>
+  <CC_FxNow_Why_Always>on every portrait with the backdrop alive</CC_FxNow_Why_Always>
+  <CC_FxNow_Why_HeavyWeather>heavy weather or a fire's light</CC_FxNow_Why_HeavyWeather>
+  <CC_FxNow_Why_Soaking>soaking wet</CC_FxNow_Why_Soaking>
+  <CC_FxNow_Why_OutInRain>out in the rain</CC_FxNow_Why_OutInRain>
+  <CC_FxNow_Why_Drying>drying off</CC_FxNow_Why_Drying>
+  <CC_FxNow_Why_SnowOn>snow settled on them</CC_FxNow_Why_SnowOn>
+  <CC_FxNow_Why_Named>{A}</CC_FxNow_Why_Named>
+  <CC_FxNow_Why_NamedStage>{A}, {B}</CC_FxNow_Why_NamedStage>
+  <CC_FxNow_Why_Cold>cold</CC_FxNow_Why_Cold>
+  <CC_FxNow_Why_Heat>too hot</CC_FxNow_Why_Heat>
+  <CC_FxNow_Why_Ill>ill</CC_FxNow_Why_Ill>
+  <CC_FxNow_Why_Hungry>malnourished</CC_FxNow_Why_Hungry>
+  <CC_FxNow_Why_Drunk>drunk</CC_FxNow_Why_Drunk>
+  <CC_FxNow_Why_High>high</CC_FxNow_Why_High>
+  <CC_FxNow_Why_ShowsAs_0>showing as pale skin</CC_FxNow_Why_ShowsAs_0>
+  <CC_FxNow_Why_ShowsAs_1>showing as a fever</CC_FxNow_Why_ShowsAs_1>
+  <CC_FxNow_Why_ShowsAs_2>showing as chills</CC_FxNow_Why_ShowsAs_2>
+  <CC_FxNow_Why_ShowsAs_3>showing as fever and chills by turns</CC_FxNow_Why_ShowsAs_3>
+  <CC_FxNow_Why_Bleeding>bleeding, {A} of their blood a day</CC_FxNow_Why_Bleeding>
+  <CC_FxNow_Why_BloodLost>blood lost</CC_FxNow_Why_BloodLost>
+  <CC_FxNow_Why_Pain>pain at {A}</CC_FxNow_Why_Pain>
+  <CC_FxNow_Why_Health>health at {A}</CC_FxNow_Why_Health>
+  <CC_FxNow_Why_Mood>mood at {A}, a break from {B}</CC_FxNow_Why_Mood>
+  <CC_FxNow_Why_Breaking>in a mental break</CC_FxNow_Why_Breaking>
+  <CC_FxNow_Why_BreakingIn>in a mental break: {A}</CC_FxNow_Why_BreakingIn>
+  <CC_FxNow_Why_Rest>rest at {A}</CC_FxNow_Why_Rest>
+  <CC_FxNow_Why_Asleep>asleep</CC_FxNow_Why_Asleep>
+  <CC_FxNow_Why_Unconscious>unconscious</CC_FxNow_Why_Unconscious>
+
+</LanguageData>

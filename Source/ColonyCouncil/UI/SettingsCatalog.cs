@@ -790,6 +790,11 @@ namespace ColonyCouncil
                 "CC_PortraitAbout_Cond_", PortraitLifeMath.Conditions, false, new[] { "CC_PortraitAbout_CondWhat_", "CC_PortraitAbout_CondWhen_" },
                 "portraitLibrary,portraitEffects!=Off");
             Toggle("portraitBackdropAlive", "CC_Settings_PortraitBackdropAlive", "CC_SetNote_PortraitBackdropAlive", "inspectPortrait,portraitLibrary");
+            // The effects drawn on the large portrait now, each with its switch for this colony (UI/Faces/PortraitFxNow.cs; the
+            // player, 6 December 2026): the window opened from here as from the portrait's own menu.
+            var fxNow = Action("portraitFxNow", "CC_Settings_PortraitFxNow", "CC_SetTip_PortraitFxNow", "CC_SetNote_PortraitFxNow", "inspectPortrait");
+            fxNow.covers = new[] { "portraitFxOff" };
+            fxNow.whyOff = "CC_SetWhy_NoGameFxNow";
             Toggle("portraitHeadgear", "CC_Settings_PortraitHeadgear", "CC_SetNote_PortraitHeadgear");
             Toggle("portraitClothes", "CC_Settings_PortraitClothes", "CC_SetNote_PortraitClothes");
             // Portraits, phase 2 (UI/Faces/FaceEnginePoses.cs, FaceEngineSplit.cs): poses, and the large portraits' movement.

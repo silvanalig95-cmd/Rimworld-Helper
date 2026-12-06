@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.443.0</version>
+        <date>6 December 2026</date>
+        <title>Effects showing now</title>
+        <points>
+          <li>The large portrait's right-click menu has "Effects showing now", a window listing every effect drawn on the portrait at that moment.</li>
+          <li>Each effect shows its version, its strength as a bar with where it is heading, and why it shows, using the game's own names for illnesses, lamps, fires and weather.</li>
+          <li>A switch on each effect turns it off for this colony, kept in the save, and effects switched off are listed at the bottom to switch back on.</li>
+          <li>The same window opens from the Portraits section of Rimfolk's settings.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.442.0</version>
         <date>6 December 2026</date>
         <title>The times</title>
