@@ -132,6 +132,18 @@ namespace ColonyCouncil
         /// <summary>A CSV cell: quoted where it holds a comma, a quote or a line break (as deleted.csv's).</summary>
         public static string Quote(string v) => PortraitDeleteMath.Quote(v, ',');
 
+        /// <summary>
+        /// An error in a few words for the census's window: its message, and its kind where the message alone says too little
+        /// (an index out of range or a missing object says nothing of where).
+        /// </summary>
+        public static string Why(string type, string message)
+        {
+            message = (message ?? "").Trim();
+            if (string.IsNullOrEmpty(type)) return message;
+            if (message.Length == 0) return type;
+            return type == "IOException" || type == "UnauthorizedAccessException" ? message : type + ": " + message;
+        }
+
         /// <summary>One line of the sheets' index.</summary>
         public static string IndexLine(string sheet, int cell, string what, string defName, string mod, string label, string word, string measured, string texture) =>
             string.Join(",", new[] { sheet, cell.ToString(CultureInfo.InvariantCulture), what, defName, mod, label, word, measured, texture }.Select(Quote));

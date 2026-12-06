@@ -1903,6 +1903,18 @@ most sense." So, in this order, three builds at a time:
   (#f4b459, as light as a strawberry blond) and golden (#fde968) stay; eight more edge colours in the shared edge list.
   The kinds' own hair colours in `kinds.csv` already named these green and orange (the fairies, the impid), so the
   game's word and the kinds' now agree.
+  **Fixed (6 December 2026, 0.433.2): the census stopped at its first contact sheet.** The player's first run ended at
+  48 of 575 pictures with "the files could not be written (Index was outside the bounds of the array.)", from a laptop
+  reading the library over Proton Drive while the Studio scanned on the other computer. Neither was the cause: item 48
+  is where the first sheet is saved, and `FlushSheet` encoded it from `PortraitGpu.Make`'s texture, which is uploaded
+  with `Apply(false, true)` (no longer readable), so `EncodeToPNG` failed on any computer. Now
+  `PortraitGpu.Png(px, w, h)` encodes from a readable texture and destroys it. And the census goes on past what fails: a
+  sheet that can't be encoded or written is counted (`CC_LooksCensus_SheetsFailed`, its first reason), a picture that
+  can't be drawn is left empty with `texture` `error` in `index.csv` (`CC_LooksCensus_ItemsFailed`), and a stop names
+  where it was (`step`: the picture's `what` and def name, or the kind) with the error's kind
+  (`LooksCensusMath.Why`) in `CC_LooksCensus_Stopped`; `CC_LooksCensus_Failed` is kept for the files themselves. Checked in
+  `LooksCensusTests` ("The seams"). The player reruns the census; if it stops again, the "looks census:" lines of
+  `Player.log` say where.
 - **Answered (6 December 2026; the Studio's six points after taking over d04a1c8d, passed on by the player): the looks
   tables against the game.** Rimfolk Studio 0.33.0 copies the eleven tables, checks them as `catalogue_check.py` does
   (all but whether a def is active) and plans its eighth round (characters-37 to 43, 1,230 people) by what each kind and

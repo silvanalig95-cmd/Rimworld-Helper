@@ -114,6 +114,9 @@
   <CC_LooksCensus_Writing>Writing the files...</CC_LooksCensus_Writing>
   <CC_LooksCensus_Written>Looks census: {PEOPLE} people counted and {SHEETS} contact sheets written to the library folder (looks-census.csv and looks-sheets).</CC_LooksCensus_Written>
   <CC_LooksCensus_Failed>Looks census: the files could not be written ({WHY}).</CC_LooksCensus_Failed>
+  <CC_LooksCensus_Stopped>Looks census: it stopped ({WHY}). What was counted until then was written to the library folder; the game's log has the details.</CC_LooksCensus_Stopped>
+  <CC_LooksCensus_SheetsFailed>{COUNT} contact sheets could not be written ({WHY}); the people were counted all the same.</CC_LooksCensus_SheetsFailed>
+  <CC_LooksCensus_ItemsFailed>{COUNT} pictures could not be drawn and are left empty on their sheets ({WHY}); the game's log says which.</CC_LooksCensus_ItemsFailed>
   <CC_LooksCensus_NotStarted>Looks census: it could not start ({WHY}); the game's log has the details.</CC_LooksCensus_NotStarted>
   <CC_LooksCensus_OpenFolder>Open the library folder</CC_LooksCensus_OpenFolder>
   <CC_SetNote_PortraitFolder>Optional: your own folder of painted portraits (Rimfolk has none), where it also lists what was missing.</CC_SetNote_PortraitFolder>

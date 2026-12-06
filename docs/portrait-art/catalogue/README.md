@@ -330,7 +330,8 @@ beard's, head's and tattoo's own texture onto contact sheets labelled with its d
   144 pixels with its def name under it and the record's word or measure), pale masks tinted as the game tints them
   (a fair skin under hair, beards and tattoos, a mid brown for hair), a crossed frame where the texture is missing.
 - `looks-sheets/index.csv`: `sheet`, `cell` (from 1, by rows), `what`, `defName`, `mod`, `label`, `word`, `measured`
-  (the hair's length by its texture's shape), `texture` (`found`, `missing`, `none`).
+  (the hair's length by its texture's shape), `texture` (`found`, `missing`, `none`; `error` where the picture could
+  not be drawn and its cell is empty).
 
 `looks_census.py --census <library folder>/looks-census.csv` folds it into the tables: `seen` (how many of the census's
 people had it), `seenKinds` (the kinds that had it most, `kind=count`), `sheet` (`hair-01.png#12`), the hairs' `measured`

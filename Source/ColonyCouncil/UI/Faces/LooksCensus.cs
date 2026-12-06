@@ -89,9 +89,9 @@ namespace ColonyCouncil
         private readonly StringBuilder index = new StringBuilder();
         private readonly List<Kind> done = new List<Kind>();
         private readonly HashSet<int> worldBefore = new HashSet<int>();
-        private int itemAt, kindAt, sheetsWritten, sheetsAll, leftover, writesPending;
+        private int itemAt, kindAt, sheetsWritten, sheetsAll, sheetsFailed, itemsFailed, leftover, writesPending;
         private bool stopped;
-        private string error, title, sub, finished;
+        private string error, writeError, title, sub, finished, sheetError, itemError, step;
         private byte[] sheet;
         private string sheetWhat;
         private int sheetNo = -1;
@@ -222,7 +222,7 @@ namespace ColonyCouncil
             }, (r, ex) =>
             {
                 writesPending--;
-                if (ex != null) error = ex.Message;
+                if (ex != null) writeError ??= LooksCensusMath.Why(ex.GetType().Name, ex.Message);
             }, false);
         }
 
@@ -251,16 +251,22 @@ namespace ColonyCouncil
                 else if (phase == Phase.Writing && writesPending == 0)
                 {
                     phase = Phase.Done;
-                    finished = error == null
-                        ? "CC_LooksCensus_Written".Translate(tally.People.Named("PEOPLE"), sheetsWritten.Named("SHEETS")).Resolve()
-                        : "CC_LooksCensus_Failed".Translate(error.Named("WHY")).Resolve();
+                    var said = new List<string>();
+                    if (error != null) said.Add("CC_LooksCensus_Stopped".Translate(error.Named("WHY")).Resolve());
+                    if (writeError != null) said.Add("CC_LooksCensus_Failed".Translate(writeError.Named("WHY")).Resolve());
+                    if (error == null && writeError == null)
+                        said.Add("CC_LooksCensus_Written".Translate(tally.People.Named("PEOPLE"), sheetsWritten.Named("SHEETS")).Resolve());
+                    if (sheetsFailed > 0) said.Add("CC_LooksCensus_SheetsFailed".Translate(sheetsFailed.Named("COUNT"), sheetError.Named("WHY")).Resolve());
+                    if (itemsFailed > 0) said.Add("CC_LooksCensus_ItemsFailed".Translate(itemsFailed.Named("COUNT"), itemError.Named("WHY")).Resolve());
+                    finished = string.Join(" ", said);
+                    error ??= writeError;
                     Messages.Message(finished, error == null ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput, false);
                 }
             }
             catch (Exception e)
             {
-                CouncilLog.ErrorOnce("looks census: a frame of its work", e);
-                error = e.Message;
+                CouncilLog.ErrorOnce("looks census: a frame of its work (" + step + ")", e);
+                error = LooksCensusMath.Why(e.GetType().Name, e.Message) + (step.NullOrEmpty() ? "" : "; at " + step);
                 Finish();
             }
         }
@@ -277,6 +283,7 @@ namespace ColonyCouncil
                 return;
             }
             var it = items[itemAt];
+            step = it.what + " " + it.defName;
             ofWhat.TryGetValue(it.what, out int nth);
             ofWhat[it.what] = nth + 1;
             LooksCensusMath.Place(nth, out int sheetIndex, out int cell, out int x, out int yTop);
@@ -288,7 +295,18 @@ namespace ColonyCouncil
                 sheet = new byte[LooksCensusMath.SheetW * LooksCensusMath.SheetH * 4];
                 LooksCensusMath.Fill(sheet, LooksCensusMath.SheetW, LooksCensusMath.SheetH, 0, 0, LooksCensusMath.SheetW, LooksCensusMath.SheetH, 24, 26, 30);
             }
-            Draw(it, x, yTop);
+            try
+            {
+                Draw(it, x, yTop);
+            }
+            catch (Exception e)
+            {
+                // One picture that can't be drawn leaves its cell as it is; the rest of the census goes on.
+                itemsFailed++;
+                it.texture = "error";
+                itemError ??= step + ": " + LooksCensusMath.Why(e.GetType().Name, e.Message);
+                CouncilLog.ErrorOnce("looks census: drawing " + step, e);
+            }
             index.Append(LooksCensusMath.IndexLine(LooksCensusMath.SheetName(it.what, sheetIndex), cell, it.what, it.defName, it.mod, it.label, it.word, it.measured, it.texture))
                 .Append("\r\n");
             itemAt++;
@@ -350,23 +368,28 @@ namespace ColonyCouncil
             LooksCensusMath.Over(sheet, LooksCensusMath.SheetW, LooksCensusMath.SheetH, px, py, bytes, s, s, t[0], t[1], t[2]);
         }
 
-        /// <summary>The sheet drawn so far encoded and written on a worker thread.</summary>
+        /// <summary>
+        /// The sheet drawn so far encoded and written on a worker thread. A sheet that can't be encoded or written is
+        /// noted (<see cref="sheetsFailed"/>) and the census goes on: the people's count matters most.
+        /// </summary>
         private void FlushSheet()
         {
             if (sheet == null || sheetNo < 0) return;
-            Texture2D tex = null;
+            string name = LooksCensusMath.SheetName(sheetWhat, sheetNo);
             byte[] png;
             try
             {
-                tex = PortraitGpu.Make(sheet, LooksCensusMath.SheetW, LooksCensusMath.SheetH, "LooksCensusSheet");
-                png = tex.EncodeToPNG();
+                png = PortraitGpu.Png(sheet, LooksCensusMath.SheetW, LooksCensusMath.SheetH);
+                if (png == null || png.Length == 0) throw new InvalidOperationException("the picture could not be encoded");
             }
-            finally
+            catch (Exception e)
             {
-                if (tex != null) UnityEngine.Object.Destroy(tex);
+                sheet = null;
+                SheetFailed(name, e);
+                return;
             }
             sheet = null;
-            string path = Path.Combine(folder, LooksCensusMath.SheetsFolder, LooksCensusMath.SheetName(sheetWhat, sheetNo));
+            string path = Path.Combine(folder, LooksCensusMath.SheetsFolder, name);
             writesPending++;
             PortraitStore.Run(() =>
             {
@@ -377,9 +400,16 @@ namespace ColonyCouncil
             }, (r, ex) =>
             {
                 writesPending--;
-                if (ex != null) error = ex.Message;
+                if (ex != null) SheetFailed(name, ex);
                 else sheetsWritten++;
             }, false);
+        }
+
+        private void SheetFailed(string name, Exception e)
+        {
+            sheetsFailed++;
+            sheetError ??= name + ": " + LooksCensusMath.Why(e.GetType().Name, e.Message);
+            CouncilLog.ErrorOnce("looks census: a contact sheet (" + name + ")", e);
         }
 
         // ---------------- The people ----------------
@@ -392,6 +422,7 @@ namespace ColonyCouncil
                 return;
             }
             var k = kinds[kindAt];
+            step = k.name;
             if (k.made >= LooksCensusMath.PerKind || k.inARow >= LooksCensusMath.FailsInARow)
             {
                 done.Add(k);
@@ -537,7 +568,7 @@ namespace ColonyCouncil
             }, (r, ex) =>
             {
                 writesPending--;
-                if (ex != null) error = ex.Message;
+                if (ex != null) writeError ??= LooksCensusMath.Why(ex.GetType().Name, ex.Message);
             }, false);
         }
 

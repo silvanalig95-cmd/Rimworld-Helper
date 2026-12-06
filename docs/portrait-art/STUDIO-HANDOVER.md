@@ -57,6 +57,9 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **The looks census: `texture` `error` (6 December 2026, Rimfolk 0.433.2).** `looks-sheets\index.csv`'s `texture`
+  may also be `error`: the picture could not be drawn and its cell is left empty (the census goes on past it). A sheet
+  that could not be written is missing from `looks-sheets` while its rows stay in `index.csv`. No column changed.
 - **Skins `hair` for the furskinned kinds (6 December 2026).** `kinds.csv`: Yttakin and VRE_Lycan have `skins` `hair`
   (was `human`): Furskin (`skinIsHairColor`) makes their skin the colour of their hair, so a picture's skin and hair
   are one colour. A new value of the `skins` column, described in the catalogue's README; no column changed.
@@ -574,7 +577,7 @@ cells of 160 by 182, each a 144-pixel picture of the def's own texture, south-fa
 tinted, a crossed frame where the texture is missing, the def name in small letters under it and the record's word or
 measure) and `looks-sheets\index.csv` `sheet,cell,what,defName,mod,label,word,measured,texture` (`cell` from 1, by rows;
 `what` `hair`, `beard`, `head`, `tattoo`; `word` as the game reads it, a tattoo's place, a head's empty; `measured` the hair's length by its texture's
-shape, `texture` `found`, `missing` or `none`); the old sheets are removed before a new census writes its own;
+shape, `texture` `found`, `missing`, `none`, or `error` where the picture could not be drawn and its cell is empty); the old sheets are removed before a new census writes its own;
 corrections
 lines `set in the game` and records.xml fields (the About window); the kept-for-training copies in `training\` with
 `training.csv` `file,batch,record,date`. The game's picks per pawn live in the save (`ColonyCouncil.PortraitKeeper`:

@@ -485,6 +485,27 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>
+        /// RGBA bytes (rows from the foot) as a PNG file's bytes. The texture stays readable until it is encoded: one made by
+        /// <see cref="Make"/> is handed to the graphics card only and can't be encoded (the looks census's first contact sheet
+        /// stopped there, 6 December 2026).
+        /// </summary>
+        public static byte[] Png(byte[] px, int w, int h)
+        {
+            Texture2D tex = null;
+            try
+            {
+                tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { name = "RimfolkPng" };
+                tex.LoadRawTextureData(px);
+                tex.Apply(false, false);
+                return tex.EncodeToPNG();
+            }
+            finally
+            {
+                if (tex != null) UnityEngine.Object.Destroy(tex);
+            }
+        }
+
         /// <summary>A texture of Rimfolk's own from RGBA bytes (rows from the foot), drawn at its own size (no mipmaps).</summary>
         public static Texture2D Make(byte[] px, int w, int h, string name)
         {

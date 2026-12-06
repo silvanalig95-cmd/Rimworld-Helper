@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The looks census runs through
+
+*6 December 2026, version 0.433.2*
+
+- "Count the looks" in the portrait settings no longer stops at the first contact sheet. The sheets are saved as pictures in the library folder.
+- A sheet or a picture that can't be made no longer stops the census. It counts the people all the same and says at the end what was left out, and if it does stop, it says where.
+
 ## Green and orange hair
 
 *5 December 2026, version 0.433.1*

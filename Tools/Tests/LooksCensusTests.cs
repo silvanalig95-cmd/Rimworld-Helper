@@ -465,6 +465,23 @@ public static class LooksCensusTests
         C(census.Contains("LooksCensusMath.IsSheetFile("), "only the census's own sheets cleared before a new one");
         C(census.Contains("public override void PreClose()") && census.Contains("stopped = true"), "stopped, or closed, it writes what it has");
         C(census.Contains("FrameBudgetMs"), "a frame's work kept short");
+        // The first census stopped at its first sheet (6 December 2026): a texture handed to the graphics card can't be
+        // encoded, so the sheet is encoded from a readable one, and one sheet or picture that fails doesn't stop the count.
+        string flush = census.Substring(census.IndexOf("private void FlushSheet()", StringComparison.Ordinal));
+        flush = flush.Substring(0, flush.IndexOf("private void SheetFailed(", StringComparison.Ordinal));
+        C(flush.Contains("PortraitGpu.Png(") && !flush.Contains("PortraitGpu.Make(") && !flush.Contains("EncodeToPNG"), "a sheet encoded from a readable picture");
+        C(flush.Contains("catch (Exception e)") && flush.Contains("SheetFailed(name, e)") && flush.Contains("SheetFailed(name, ex)") && !flush.Contains("error ="),
+            "a sheet that can't be encoded or written noted, and the census goes on");
+        string store = Code("UI/Faces/PortraitStore.cs");
+        string png = store.Substring(store.IndexOf("public static byte[] Png(", StringComparison.Ordinal));
+        png = png.Substring(0, png.IndexOf("public static Texture2D Make(", StringComparison.Ordinal));
+        C(png.Contains("Apply(false, false)") && png.Contains("EncodeToPNG()") && png.Contains("Destroy(tex)"), "the encoder keeps its texture readable and destroys it after");
+        C(Regex.IsMatch(census, @"try\s*\{\s*Draw\(it, x, yTop\);\s*\}\s*catch") && census.Contains("itemsFailed++"), "one picture that can't be drawn left out, the rest drawn");
+        C(census.Contains("step = it.what + \" \" + it.defName;") && census.Contains("step = k.name;") && census.Contains("\"; at \" + step"),
+            "a stop names the picture or kind it was at");
+        C(LooksCensusMath.Why("IndexOutOfRangeException", "Index was outside the bounds of the array.") == "IndexOutOfRangeException: Index was outside the bounds of the array."
+          && LooksCensusMath.Why("IOException", "The disk is full.") == "The disk is full." && LooksCensusMath.Why("NullReferenceException", "") == "NullReferenceException",
+            "an error said with its kind where the message alone says too little");
         C(!Regex.IsMatch(census, @"PortraitReader\.\w+\("), "the census reads the defs itself, not through the portraits' reader");
         C(!Regex.IsMatch(census, @"new Color\(") && LooksCensusMath.SkinTint.Length == 3 && LooksCensusMath.HairTint.Length == 3 && LooksCensusMath.InkTint.Length == 3
           && LooksCensusMath.NoTint.All(v => v == 1f), "the sheets' tints plain numbers in the census's rules, not colours of the window");
