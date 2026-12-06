@@ -725,7 +725,9 @@ namespace ColonyCouncil
             var speaker = here.FirstOrDefault(p => !p.Downed);
             if (speaker != null && end != HireEnd.Betrayed && end != HireEnd.Gone) Speech.Say(speaker, W("CC_Work_Line_End_" + EndWord(end)));
             int age = c.work?.age ?? Peoples.AgeOf(f);
-            string text = W("CC_Work_End_" + EndWord(end), Services.People(f).Named("PEOPLE"), Who(c.kind, age, c.fighters).Named("WHO"), Done(c).Named("DONE"),
+            // None of them here: fallen, or alive and off the land (walked off, carried away), said apart.
+            string word = end == HireEnd.Gone && Hired.Alive(c).Count > 0 ? "Left" : EndWord(end);
+            string text = W("CC_Work_End_" + word, Services.People(f).Named("PEOPLE"), Who(c.kind, age, c.fighters).Named("WHO"), Done(c).Named("DONE"),
                 Services.Coin(c.pay, c.paid, c.goods, c.paid).Named("PAID"));
             if (c.pay == ServicePay.Share && c.work != null && c.work.shareUnits > 0) text += " " + W("CC_Work_ShareKept", c.work.shareUnits.Named("COUNT"));
             if (owed > 0 && !paidInFull) text += " " + W("CC_Hire_Short", Services.People(f).Named("PEOPLE"));

@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Hired help no longer walks off for a wall in the way
+
+*6 December 2026, version 0.436.1*
+
+- A hired master, crew or guards could walk off the map within hours of coming, when the spot they were sent to in the middle of the colony was a wall they could not reach. Every group Rimfolk sends to a spot (hired help, envoys, visitors, camps, feast guests and the parties at the gate) now goes to the nearest place near it they can reach, or stays where it is.
+- When hired help is gone before its time, the letter now says whether they fell or left the colony's land.
+
 ## Whole bodies and creatures in the looks count
 
 *6 December 2026, version 0.436.0*

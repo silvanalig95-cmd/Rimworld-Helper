@@ -87,7 +87,15 @@ namespace ColonyCouncil
         public override void UpdateAllDuties()
         {
             if (HandsDefOf.Rimfolk_HiredHandPost == null) return;
-            foreach (var p in lord.ownedPawns) p.mindState.duty = new PawnDuty(HandsDefOf.Rimfolk_HiredHandPost, post, 16f);
+            var at = Open(post, lord.Map);
+            foreach (var p in lord.ownedPawns) p.mindState.duty = new PawnDuty(HandsDefOf.Rimfolk_HiredHandPost, at, 16f);
+        }
+
+        /// <summary>The post, or open ground near it when it is a wall or in rock (the middle of the colony's buildings can be one).</summary>
+        private static IntVec3 Open(IntVec3 c, Map map)
+        {
+            if (map == null || !c.InBounds(map) || c.Standable(map)) return c;
+            return CellFinder.TryFindRandomCellNear(c, map, 8, x => x.Standable(map) && !x.Fogged(map), out var near) ? near : c;
         }
     }
 

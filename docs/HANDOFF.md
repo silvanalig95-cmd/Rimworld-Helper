@@ -1273,6 +1273,25 @@ most sense." So, in this order, three builds at a time:
   deeper hooks); the Almanac's Alpha Genes page, "Helixans and corpses". Not seen in the game: whether Alpha Genes'
   comp feeds from the spot beside the corpse as its description says (the not-fed check covers a no), Levine's walk and
   stay, the gas. Tests: HelixanFeedTests.
+- **Fixed (6 December 2026, 0.436.1, the player's report with their save): a hired master walked off the map within
+  hours.** The player: "So put a bounty out on a master that would teach cooking to one of my pawns, and eventually the
+  bounty was accepted. He came onto the map, and then already like a day later or so, he just left again. I don't know
+  what triggered this. There wasn't really any danger on the map as far as I could tell. I don't even know if he tried a
+  lesson yet ... can you review the save to know why? I don't think that should be occurring, or at least if it makes
+  sense, it should be explained why." The save (Eastern Menistan): the contract (Teacher, cooking, 5 days, 22 steel a
+  day) came at tick 2850655; the master (Sturdyblade) despawned at 2858773 at the map's north edge (159, 274), 3.2 hours
+  later, and the hour after the contract ended `Gone` with 0 lessons and 22 steel paid. The NPC mind's record shows him
+  setting off already at its first look (an exit job). The cause: hired hands (and guards) travel in with
+  `LordToil_TravelOnErrand` to `CampSite.ColonyCenter`, the average of the colony's buildings, which in that colony is a
+  wall with a conduit (168, 127); the game's travel duty `TravelOrLeave` gives a goto job only when the spot can be
+  reached and otherwise `JobGiver_ExitMapRandom`, so he walked off at once. The shrine's dedication played no part. Now
+  `LordToil_TravelOnErrand` (every Rimfolk group sent to a spot: hired hands and guards, envoys, visitors, camps, feast
+  guests, the parties at the gate) moves a spot they can't stand on or reach to a reachable one near it (4 to 64 cells
+  out, the nearest ring first), or where they stand when there is none, as they set off and every 600 ticks while it
+  can't be reached; the hired hands' post at work is open ground near the middle, not the wall. And the letter says it
+  apart: hired help fallen ("did not live through their stay") or alive and off the land ("left the colony's land
+  before their time was over", `CC_Work_End_Left`), in place of "None of a master of ... is on the colony's land any
+  more". Not seen in the game. Tests: HiredWorkTests.
 - **Fixed (5 December 2026, 0.419.1, the player's report): camps that fled left all their goods to loot.** The player:
   "I noticed that camps, when they flee, or I guess maybe also under different circumstances from the map, then they
   just leave all their stuff behind. I think this is not realistic and kind of broken, because then I can just loot
@@ -1731,6 +1750,69 @@ most sense." So, in this order, three builds at a time:
   last. An effect at 0.01 or less is off (it gave a stray full one before). Tests: PortraitFxTests against the page's
   numbers. Not matched: the hurricane's angle and back layer, pieces about 88% on screen, the corners' 4:5 texture.
   Comparison: `docs/portrait-effects-compare.md`, its section of 6 December.
+- **To do when the player asks (6 December 2026, propose first): the gods' places still feel free and all alike.** The
+  player: "Alter still seem kind of, hollow and not really meaningful, not in the sense that I don't have an impact, but I
+  can just designate any appropriate thing in the map to any god at any time for free, essentially, and can have as many
+  times as many as I want, and they kind of just do the same thing over and over again, which doesn't really give them
+  any character or meaning or sense. It feels quite shallow, and also it shouldn't be that I can just continue, or it
+  doesn't make sense, right? I guess if conditions would be fulfilled, it would be different, but that I can just make
+  one altar after another, designate every altar to every god, it seems. So it should make more sense about when it's
+  possible, how it's possible. And just the impact and look and feel, I guess, also different, improve."
+  - **Where it stands** (A1 to A8 of 0.303.0, `Gods/Worship/GodPlaces.cs`, `GodPlacesMath.cs`, `Shrines.cs`): a god
+    gets a place when one colonist "holds" it, and leaning toward it (belief 10 of 100, `PawnGodsMath.LeansFrom`) already
+    counts (`GodPlaces.HoldsFor`). With no holder, one place is allowed for a "seeker", anyone whose belief in the god
+    rose at all in the last ten days (`GodPlacesMath.Seeker`, any hold above 0). Moments, dreams, rites and prayers raise
+    small beliefs in many gods all the time, so nearly every god the colony knows passes, and the button feels free. The
+    dedication costs an offering and two hours, with no wait before the next one. Every place then does the same things
+    (prayers, rites, upkeep, neglect), whatever its god.
+  - **Proposals to put to the player** (the four questions: what changes on the map, who reacts, what can be done with
+    it, what follows):
+    1. *When it is possible.* A place only for a god someone truly holds (belief "holds" or more, not leaning), or for
+       one that has shown itself to the colony (a sign seen on the map, a dream told, an answered prayer the book
+       records). The loose "seeker" rule goes. Greyed with the reason, as now.
+    2. *How many, and how often.* Each place needs a keeper: a believer named to tend it, who keeps only one. So the
+       colony has as many places as it has willing keepers. A new place at a home only once the last one has stood a
+       season (or the council agrees to it early). A second place for a god only as its temple (indoors, a fine room).
+    3. *How it is made.* The founding gift is worth something: the god's own kind of offering (the book's "what it
+       loves") of real value, scaled to the colony's means and age, carried there and left. The first place must suit
+       the god (water for the waters, fields for the harvest, darkness for the night, a grave for the dead); a place
+       that doesn't suit is refused by the believers instead of counting a little less.
+    4. *Each god's place does its own thing.* A small, steady effect around a kept place, of its god's domain, as the
+       colony believes it: fields near the harvest god's place, cooks near the hearth god's, the sick near the healer's,
+       sleepers near the night's, fighters who prayed before a raid at the war god's, mourners at the dead god's. It is
+       felt by those who pray there, shown as a mood or a short blessing, never as a number.
+    5. *Each god's own rite.* The dedication and the services differ by god: what is brought, the hour, what is done
+       (a fire lit, water poured, silence kept, a song, a weapon laid down), the words (in the gods' old style), and what
+       is seen there (Quiet Wonders' embers, motes, mist or glow by domain).
+    6. *The place shows its care.* Offerings left lie at the place for a while; a long-kept place gains candles,
+       flowers or a lit brazier and a faint glow at night; a neglected one goes cold and dusty. Its inspect line says
+       how it is kept ("kept well two seasons", "neglected since spring").
+    7. *Others react.* Visitors of a people who hold the god stop to pray (as B2 does now for temples); raiders of a
+       rival faith go for the place and may desecrate it; animals of the god's kind are seen near it; rarely the god's
+       own sign at a long-kept temple.
+    8. *What follows.* The book keeps each place's story: who founded and keeps it, the answers and vows there. A place
+       where a prayer was answered becomes known as holy (stronger); one where a rite went badly as unlucky; a desecrated
+       one must be cleansed before it counts again. Several gods' places spread the believers thin: a keeper of one may
+       refuse to tend another god's.
+  - **Mods.** The altars, shrines and braziers come from mods already in the player's list (Ideology, Vanilla Ideology
+    Expanded - Memes and Structures, Alpha Memes, Dragons Descent's dragon altar, Royalty's braziers), and Quiet Wonders'
+    effects for the look. No new mod is needed; what is missing is how the places behave.
+  - Nothing is built until the player says so; then this list is put to them for a pick.
+  - The player, on the list above (6 December 2026): "These all sound good for to do."
+- **To do when the player asks (6 December 2026): the camera only for the gods' bigger moments.** The player: "I think
+  the gods event now always center, right, and draw the camera, but I think more minor ones like an odd sign or
+  something, it's enough if at the top this message appears and I can also click on it if I want it center. So the
+  camera center should really only be kind of more the impactful ones. or to do."
+  - **Where it stands.** Since 0.256.1 (the player, 15 November 2026: "The camera should move for all non-trivial god
+    moments") `GodPresence.Look` jumps the camera for an omen (`GodPresence.Omen`), every card of the gods' own
+    happenings (`OwnHappenings`, `OwnSeven`, `OwnRevel`, `Between`, `RevelCup`), the gifts (`GodGifts`,
+    `GodRareGifts`, `GodTouchReturn`), the great cat's doings (`MogsWays`) and a notable touch (`GodTouchEffects`,
+    tier Notable or more); a god coming onto the map (`GodPresence.Begin`) also jumps it and slows the game to normal.
+  - **What would change.** The camera only for what changes something on the map or for the colony: a god coming, a
+    gift laid down, a harm or a death, a card the player must answer, a great touch. An omen, an odd sign, a notable
+    but small touch and the like show only the game's message at the top left, clickable to go there (its look target,
+    as `Tell.Message` already gives), with their look and sound playing at the spot as now. A rule in
+    `GodPresenceMath` (by kind and tier) decides, with a test; DESIGN.md "The camera for every god's doing" is updated.
 - **To do when the player asks (6 December 2026): the sky's light on the person, and every effect coming and going
   smoothly.** The player: "Or I don't know if there's also portrait effect when a pawn is out in the sun. I mean, we have
   for dawn, dusk, moonlight, rain and everything. So I guess there should be different lighting effects if they're in

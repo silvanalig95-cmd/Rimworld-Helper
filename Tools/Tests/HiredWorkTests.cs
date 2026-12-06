@@ -177,6 +177,15 @@ public static class HiredWorkTests
             C(keyed.ContainsKey("CC_Work_End_" + e) && keyed.ContainsKey("CC_Work_Line_End_" + e), "how it ended, said: " + e);
             if (e != "Done" && e != "Robbed") C(keyed.ContainsKey("CC_Work_Haul_End_" + e), "carriers' ending said: " + e);
         }
+        // The player's report of 6 December 2026: a master hired to teach walked off the map within hours, sent to the middle
+        // of the colony's buildings, which was a wall; the game's travel duty walks anyone who can't reach their spot off the map.
+        string pace = File.ReadAllText(Path.Combine(src, "Pace.cs"));
+        C(pace.Contains("Reachable();") && pace.Contains("p.CanReach(c, PathEndMode.OnCell, MaxDanger(p))") && pace.Contains("SetDestination(near)")
+          && pace.Contains("SetDestination(p.Position)") && pace.Contains("if (p != null && !Reaches(p, FlagLoc)) UpdateAllDuties();"),
+            "a group on an errand goes to a spot it can reach (one near it, or where it stands), never off the map for a wall in the way");
+        C(hands["HandsCamp.cs"].Contains("var at = Open(post, lord.Map);"), "hired hands keep about open ground near their post, not a wall");
+        C(keyed.ContainsKey("CC_Work_End_Left") && hands["Hands.cs"].Contains("end == HireEnd.Gone && Hired.Alive(c).Count > 0 ? \"Left\""),
+            "hired help gone from the land: fallen or left, said apart");
         foreach (var errand in new[] { "Sell", "Deliver", "Buy" })
         foreach (var part in new[] { "CC_Work_Haul_End_Done_", "CC_Work_Haul_End_Robbed_", "CC_Work_Haul_SetOut_", "CC_Work_Done_Haul_", "CC_Work_About_Haul_", "CC_Work_Win_Errand_" })
             C(keyed.ContainsKey(part + errand), "a carriers' errand said: " + part + errand);
