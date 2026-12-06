@@ -104,6 +104,7 @@ namespace ColonyCouncil
             public float tr = 1f, tg = 1f, tb = 1f;
             public PersonMasks masks;
             public byte[][] maskPx;
+            public float left, right = 1f;
         }
 
         private const int StagedMost = 4;
@@ -436,8 +437,10 @@ namespace ColonyCouncil
                         {
                             PortraitPersonMath.White(parts.masks.body), PortraitPersonMath.White(parts.masks.top), PortraitPersonMath.White(parts.masks.rimL),
                             PortraitPersonMath.White(parts.masks.rimR), PortraitPersonMath.White(parts.masks.cap), PortraitPersonMath.White(parts.masks.sideL),
-                            PortraitPersonMath.White(parts.masks.sideR)
+                            PortraitPersonMath.White(parts.masks.sideR), PortraitPersonMath.White(parts.masks.head)
                         };
+                    // How far across the person reaches, for the lights laid over them (FaceEngineFxNear.cs, FxLit).
+                    PortraitPersonMath.Extent(parts.person, w, h, out parts.left, out parts.right);
                     return parts;
                 }, (parts, ex) =>
                 {
@@ -465,7 +468,8 @@ namespace ColonyCouncil
                             rimL = PortraitGpu.Make(parts.maskPx[2], mw, mh, "RimfolkPortraitMaskLeft"), rimR = PortraitGpu.Make(parts.maskPx[3], mw, mh, "RimfolkPortraitMaskRight"),
                             cap = PortraitGpu.Make(parts.maskPx[4], mw, mh, "RimfolkPortraitMaskCap"), sideL = PortraitGpu.Make(parts.maskPx[5], mw, mh, "RimfolkPortraitMaskSideLeft"),
                             sideR = PortraitGpu.Make(parts.maskPx[6], mw, mh, "RimfolkPortraitMaskSideRight"), drips = parts.masks.drips, tops = parts.masks.tops,
-                            face = parts.masks.face, runs = parts.masks.runs
+                            face = parts.masks.face, runs = parts.masks.runs, head = PortraitGpu.Make(parts.maskPx[7], mw, mh, "RimfolkPortraitMaskHead"),
+                            personPx = parts.person, pw = w, ph = h, left = parts.left, right = parts.right
                         };
                     }
                     staged.Add(s);
@@ -720,7 +724,7 @@ namespace ColonyCouncil
             PortraitViewMath.Pose(FacePoseMath.Shift(pose.bearing, FaceTurn.Front, seed), out float lift, out float turn);
             bool animate = moving && Moves;
             float clock = animate ? Clock : 0f;
-            float breath = animate ? FacePoseMath.Breath(clock, seed) : 1f, sway = animate ? FacePoseMath.Sway(clock, seed) : 0f;
+            float breath = animate ? FacePoseMath.Breath(clock, seed, FxAsleep(seed)) : 1f, sway = animate ? FacePoseMath.Sway(clock, seed) : 0f;
             var faces = FacesNow(p, s);
             GUI.BeginGroup(r);
             var saved = GUI.matrix;

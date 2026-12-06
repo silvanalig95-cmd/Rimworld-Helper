@@ -78,6 +78,8 @@ namespace ColonyCouncil
         public int season, trees, flowers, day;
         public ICollection<string> conditions;
         public bool room;
+        /// <summary>A room the sky reaches into: part of it open to the sky (the player's mods have no windows), so daylight falls in.</summary>
+        public bool skyIn;
         public float fire, fireBig, wet, snowOn;
         public float cold, sick, heat, bleed, asleep;
         /// <summary>
@@ -229,7 +231,8 @@ namespace ColonyCouncil
                 t[(int)PortraitFx.Sparks] = fire * big * (s.open && s.rain > 0.5f ? 0.4f : 1f);
                 t[(int)PortraitFx.Smoke] = fire * big * 0.85f;
             }
-            if (s.room && s.sun > 0.35f)
+            // Daylight falls into a room only where the sky reaches it (a gap in the roof): a closed room is dark by day as on the map.
+            if (s.room && s.skyIn && s.sun > 0.35f)
             {
                 t[(int)PortraitFx.WindowLight] = Clamp((s.sun - 0.35f) / 0.3f, 0f, 1f) * (s.rain > 0.3f || s.snow > 0.3f ? 0.45f : 0.8f) * (1f - Clamp(s.skyCut, 0f, 0.8f));
                 t[(int)PortraitFx.Motes] = 0.4f + 0.3f * t[(int)PortraitFx.WindowLight];

@@ -16,18 +16,71 @@ namespace ColonyCouncil
     /// </summary>
     public static partial class FaceEngine
     {
-        /// <summary>The person's masks made with their picture: textures white in their strength, drawn in any colour, and the points drops fall from.</summary>
+        /// <summary>
+        /// The person's masks made with their picture: textures white in their strength, drawn in any colour, and the points
+        /// drops fall from; and the person's own pixels with how far across they reach, for the lights made from them
+        /// (<see cref="FxLit"/>).
+        /// </summary>
         private sealed class StagedMasks
         {
-            public Texture2D body, top, rimL, rimR, cap, sideL, sideR;
+            public Texture2D body, top, rimL, rimR, cap, sideL, sideR, head;
             public float[] drips, tops, face, runs;
+            public byte[] personPx;
+            public int pw, ph;
+            public float left, right = 1f;
+            public readonly Dictionary<string, Texture2D> lit = new Dictionary<string, Texture2D>(StringComparer.Ordinal);
+            public readonly HashSet<string> litPending = new HashSet<string>(StringComparer.Ordinal);
+            public bool gone;
 
             public void Destroy()
             {
-                foreach (var t in new[] { body, top, rimL, rimR, cap, sideL, sideR })
+                gone = true;
+                foreach (var t in new[] { body, top, rimL, rimR, cap, sideL, sideR, head })
                     if (t != null)
                         UnityEngine.Object.Destroy(t);
+                foreach (var t in lit.Values)
+                    if (t != null)
+                        UnityEngine.Object.Destroy(t);
+                lit.Clear();
+                personPx = null;
             }
+        }
+
+        /// <summary>How deeply a person is asleep in their portrait's effects now (0 awake), for their breath.</summary>
+        private static float FxAsleep(int pawn) => fxViews.TryGetValue(pawn, out var v) ? v.level[(int)PortraitFx.Asleep] : 0f;
+
+        /// <summary>How many lights a person's picture keeps made at once (a fire on each side, the sun, the moon, a version fading over another).</summary>
+        private const int LitMost = 6;
+
+        /// <summary>
+        /// The person lit from one side in a colour at a strength (<see cref="PortraitPersonMath.Lit"/>), made once on a worker
+        /// and kept with their picture; null until it is made.
+        /// </summary>
+        private static Texture2D FxLit(StagedMasks m, bool fromLeft, byte r, byte g, byte b, float k)
+        {
+            if (m == null || m.gone) return null;
+            string key = (fromLeft ? "L" : "R") + r + "," + g + "," + b + "," + Mathf.RoundToInt(k * 100f);
+            if (m.lit.TryGetValue(key, out var tex)) return tex;
+            if (m.personPx == null || m.litPending.Contains(key) || m.litPending.Count > 1) return null;
+            var px = m.personPx;
+            int w = m.pw, h = m.ph;
+            float left = m.left, right = m.right;
+            m.litPending.Add(key);
+            PortraitStore.Run(() => PortraitPersonMath.Lit(px, w, h, left, right, fromLeft, r, g, b, k), (made, ex) =>
+            {
+                m.litPending.Remove(key);
+                if (ex != null) CouncilLog.ErrorOnce("the large portrait: lighting the person", ex);
+                if (ex != null || made == null || m.gone) return;
+                if (m.lit.Count >= LitMost)
+                {
+                    foreach (var t in m.lit.Values)
+                        if (t != null)
+                            UnityEngine.Object.Destroy(t);
+                    m.lit.Clear();
+                }
+                m.lit[key] = PortraitGpu.Make(made, w, h, "RimfolkPortraitLit");
+            }, false);
+            return null;
         }
 
         /// <summary>What the near effects keep for a person between readings: the fire's side, the light, the snow on them, their blood's colour.</summary>
@@ -82,6 +135,8 @@ namespace ColonyCouncil
             if (BackdropAliveOn && inside)
             {
                 s.room = where != null && where.place == BackdropPlace.Room;
+                var inRoom = s.room ? pos.GetRoom(map) : null;
+                s.skyIn = inRoom != null && !inRoom.PsychologicallyOutdoors && inRoom.OpenRoofCount > 0;
                 n.glow = SkyLight.LightAt(p);
                 FxFire(p, map, pos, n, ref s);
                 // A hearth painted in the room's backdrop and no lit fire near: a low light from it, in front of them.
@@ -113,7 +168,7 @@ namespace ColonyCouncil
             else n.glow = 1f;
             if (PortraitEffects.On(true))
             {
-                var e = PortraitEffects.LevelsFor(p);
+                var e = PortraitEffects.OnPersonLevelsFor(p);
                 s.cold = e.cold;
                 s.sick = e.sick;
                 s.heat = e.heat;
@@ -749,6 +804,8 @@ namespace ColonyCouncil
         private static void FxFrontNear(Rect local, FxView v)
         {
             var n = FxNearOf(v.pawn);
+            // The light falling in crosses the person too, as the proposals page's beam lay over them (more faintly than on the wall behind).
+            FxEach(v, PortraitFx.WindowLight, (ver, a) => FxShafts(local, v, ver, 0.55f * a));
             FxEach(v, PortraitFx.Firelight, (ver, a) =>
             {
                 PortraitFxMath.FireColour(ver, out byte r, out byte g, out byte bl);
@@ -843,10 +900,16 @@ namespace ColonyCouncil
         // ---------------- Drawing: on the person ----------------
 
         // The tints and paces on the person by version, kept here so a frame makes nothing new.
-        private static readonly Color32[] fxSleepTints = { new Color32(30, 40, 80, 255), new Color32(16, 18, 30, 255), new Color32(36, 36, 44, 255), new Color32(40, 60, 110, 255), new Color32(60, 40, 20, 255) };
+        private static readonly Color32[] fxSleepTints = { new Color32(10, 15, 40, 255), new Color32(16, 18, 30, 255), new Color32(36, 36, 44, 255), new Color32(40, 60, 110, 255), new Color32(60, 40, 20, 255) };
         private static readonly Color32[] fxFrozenTints = { new Color32(150, 190, 255, 255), new Color32(120, 140, 170, 255), new Color32(190, 214, 255, 255), new Color32(150, 190, 255, 255), new Color32(170, 180, 196, 255) };
-        private static readonly Color32[] fxSickTints = { new Color32(150, 172, 58, 255), new Color32(200, 190, 90, 255), new Color32(150, 150, 140, 255), new Color32(235, 230, 210, 255), new Color32(220, 90, 70, 255) };
-        private static readonly float[] fxWetDark = { 0.12f, 0.24f, 0.16f, 0.18f, 0.14f }, fxWetShimmer = { 0.8f, 3.2f, 1.6f, 0f, 0.5f }, fxWetBands = { 0.12f, 0.2f, 0.09f, 0.06f, 0.1f };
+        private static readonly Color32[] fxSickTints = { new Color32(150, 185, 120, 255), new Color32(200, 190, 90, 255), new Color32(150, 150, 140, 255), new Color32(235, 230, 210, 255), new Color32(220, 90, 70, 255) };
+        /// <summary>The slanting sheen's three layers, each half as tall as the one before: half their height, their share of the strength.</summary>
+        private static readonly (float half, float share)[] fxSlantLayers = { (0.049f, 0.34f), (0.03f, 0.33f), (0.012f, 0.33f) };
+
+        /// <summary>How fast a version's blood runs down from the cut, in its course a second (the proposals page's: 0.06).</summary>
+        private static readonly float[] fxBleedRun = { 0.06f, 0.08f, 0.05f, 0.07f, 0.045f };
+
+        private static readonly float[] fxWetDark = { 0.12f, 0.24f, 0.16f, 0.18f, 0.14f }, fxWetShimmer = { 0.8f, 3.2f, 1.6f, 0f, 0.5f }, fxWetBands = { 0.08f, 0.12f, 0.06f, 0.05f, 0.1f };
 
         /// <summary>
         /// On the person, inside their lean (called with the picture drawn at <paramref name="at"/>, its texture spread by
@@ -885,6 +948,88 @@ namespace ColonyCouncil
                     GUI.DrawTextureWithTexCoords(new Rect(at.x, y0, at.width, y1 - y0), tex, new Rect(uv.x, 1f - to, uv.width, to - from));
                 }
 
+                // A light from one side laid over the person at a strength: their picture lit (made once), so the light adds.
+                void Light(bool fromLeft, byte r, byte g, byte bl, float k, float alpha)
+                {
+                    if (alpha <= 0.004f) return;
+                    var lit = FxLit(m, fromLeft, r, g, bl, k);
+                    if (lit == null) return;
+                    GUI.color = FxPaint(255, 255, 255, Mathf.Clamp01(alpha));
+                    GUI.DrawTextureWithTexCoords(at, lit, uv);
+                }
+
+                // A band of a mask slanting down from right to left across the picture, as the proposals page's sheen ran (a
+                // gradient from the top left to the foot right): <paramref name="mid"/> its place along that slant (0 the top
+                // left corner, 1 the foot right), drawn in strips across, each soft with three layers.
+                void Slant(Texture2D tex, Color c, float alpha, float mid)
+                {
+                    if (tex == null || alpha <= 0.004f) return;
+                    const int strips = 12;
+                    // Along the slant at (u, down): (16 u + 25 down) / 41 for a picture four wide and five tall.
+                    for (int i = 0; i < strips; i++)
+                    {
+                        float u0 = i / (float)strips, u1 = (i + 1) / (float)strips, uc = (u0 + u1) / 2f;
+                        float down = (41f * mid - 16f * uc) / 25f;
+                        float x0 = at.x + (u0 - uv.x) / uv.width * at.width, x1 = at.x + (u1 - uv.x) / uv.width * at.width;
+                        foreach (var (half, share) in fxSlantLayers)
+                        {
+                            float from = Mathf.Clamp01(down - half), to = Mathf.Clamp01(down + half);
+                            if (to <= from) continue;
+                            float y0 = at.yMax - (1f - from - uv.y) / uv.height * at.height, y1 = at.yMax - (1f - to - uv.y) / uv.height * at.height;
+                            c.a = Mathf.Clamp01(alpha * share);
+                            GUI.color = c;
+                            GUI.DrawTextureWithTexCoords(new Rect(x0, y0, x1 - x0, y1 - y0), tex, new Rect(u0, 1f - to, u1 - u0, to - from));
+                        }
+                    }
+                }
+
+                // The cut, the blood running from it and the stain: at a point on the head and a point low inside the person,
+                // both picked by the person and the version; the blood runs down a little further over about seventeen seconds
+                // (the version's own pace) and starts again, as the proposals page's.
+                void Wound(StagedMasks mk, Color32 bloodColour, int bv, float a)
+                {
+                    if (mk.face == null || mk.face.Length < 2) return;
+                    float pw = at.width / uv.width, ph = at.height / uv.height;
+                    float X(float u) => at.x + (u - uv.x) / uv.width * at.width;
+                    float Y(float down) => at.yMax - (1f - down - uv.y) / uv.height * at.height;
+                    int pick = (int)(PortraitFxMath.Hash(v.pawn, bv, 61) % (uint)(mk.face.Length / 2));
+                    float cu = mk.face[pick * 2], cd = mk.face[pick * 2 + 1];
+                    float cx = X(cu), cy = Y(cd);
+                    var dark = FxPaint(bloodColour, 0.85f * a);
+                    // The cut: a short dark line, slanting its version's way.
+                    var saved = GUI.matrix;
+                    UI.RotateAroundPivot(bv % 2 == 0 ? 18f : -24f, new Vector2(cx, cy));
+                    GUI.color = dark;
+                    GUI.DrawTexture(new Rect(cx - 0.025f * pw, cy - 0.004f * pw, 0.05f * pw, 0.008f * pw), PortraitFxSprites.Line);
+                    GUI.matrix = saved;
+                    // The blood running down from it, wavering a little, a thread of drops growing longer.
+                    float run = Mathf.Repeat(t * fxBleedRun[bv] + (v.pawn % 5) * 0.2f, 1f);
+                    float reach = (0.05f + 0.12f * run) * ph;
+                    int beads = 18;
+                    for (int i = 0; i <= beads; i++)
+                    {
+                        float k = i / (float)beads, y = cy + k * reach;
+                        float x = cx + Mathf.Sin(k * 3.1f + bv) * 0.008f * pw + k * (bv == 3 ? -0.012f : 0.006f) * pw;
+                        float size = Mathf.Max(2f, 0.007f * pw * (1f - 0.35f * k));
+                        GUI.color = FxPaint(bloodColour, 0.8f * a * (1f - 0.3f * k));
+                        GUI.DrawTexture(new Rect(x - size / 2f, y - size / 2f, size, size), PortraitFxSprites.Dot);
+                    }
+                    // A dark stain lower on them.
+                    if (mk.runs != null && mk.runs.Length >= 2)
+                    {
+                        int low = 0;
+                        for (int i = 2; i + 1 < mk.runs.Length; i += 2)
+                            if (mk.runs[i + 1] > mk.runs[low + 1]) low = i;
+                        float sx = X(mk.runs[low]), sy = Y(Mathf.Min(0.95f, mk.runs[low + 1] + 0.05f));
+                        var stainColour = new Color32((byte)(bloodColour.r * 0.65f), (byte)(bloodColour.g * 0.65f), (byte)(bloodColour.b * 0.65f), 255);
+                        saved = GUI.matrix;
+                        UI.RotateAroundPivot(23f, new Vector2(sx, sy));
+                        GUI.color = FxPaint(stainColour, 0.5f * a);
+                        GUI.DrawTexture(new Rect(sx - 0.06f * pw, sy - 0.03f * ph, 0.12f * pw, 0.06f * ph), PortraitFxSprites.Soft);
+                        GUI.matrix = saved;
+                    }
+                }
+
                 // The light where they stand now, eased: walking into the dark or under rain clouds, the shade comes over them.
                 float shadeTo = BackdropAliveOn ? PortraitFxMath.Shade(n.glow) : 0f;
                 n.shade = PortraitFxMath.Ease(n.shade, shadeTo, Mathf.Min(Time.unscaledDeltaTime, 0.1f), 2f);
@@ -892,7 +1037,11 @@ namespace ColonyCouncil
 
                 FxEach(v, PortraitFx.Asleep, (ver, a) =>
                 {
-                    Mask(m.body, FxPaint(fxSleepTints[ver % 5]), (ver % 5 == 1 ? 0.3f : 0.2f) * a);
+                    // The light lowered over the whole picture, as the proposals page's sleeper (deep blue at 0.35), each
+                    // version its own night: blue, near black, grey, a moonlit blue with light on the top, a lamp's brown.
+                    var sleep = fxSleepTints[ver % 5];
+                    GUI.color = FxPaint(sleep, (ver % 5 == 1 ? 0.4f : 0.35f) * a);
+                    GUI.DrawTexture(at, BaseContent.WhiteTex);
                     if (ver % 5 == 3) Mask(m.top, FxPaint(200, 214, 255), 0.25f * a);
                 });
 
@@ -907,15 +1056,13 @@ namespace ColonyCouncil
                     // On the side the rain is driven from (the version that shines on the edges only).
                     bool right = v.windRight;
                     Mask(right ? m.rimL : m.rimR, sheen, (wv == 2 ? 0.4f : 0.18f) * a * shimmer);
-                    // Water running down them in slow soft bands of sheen, as the preview page's (fainter as they dry), each
-                    // version at its own pace: each band three thin ones laid over each other, brightest in the middle.
-                    float bands = (n.raining ? 1f : 0.4f) * (wv == 2 ? 0.6f : 1f) * a;
-                    for (int i = 0; i < 4; i++)
+                    // Water running over them in five soft bands of sheen slanting down across the person and moving on, as the
+                    // proposals page's (0.22 at the brightest, a third of that as they dry), each version at its own pace.
+                    float bands = (n.raining ? 1f : 0.35f) * (wv == 2 ? 0.7f : 1f) * a;
+                    for (int i = 0; i < 5; i++)
                     {
-                        float mid = Mathf.Repeat(t * fxWetBands[wv] + i * 0.25f + (v.pawn % 7) * 0.09f, 1.1f) - 0.05f;
-                        Band(m.body, sheen, 0.025f * bands, mid - 0.04f, mid + 0.04f);
-                        Band(m.body, sheen, 0.025f * bands, mid - 0.022f, mid + 0.022f);
-                        Band(m.body, sheen, 0.03f * bands, mid - 0.008f, mid + 0.008f);
+                        float mid = Mathf.Repeat(t * fxWetBands[wv] + i * 0.2f + (v.pawn % 7) * 0.09f, 1f);
+                        Slant(m.body, FxPaint(190, 215, 255), 0.22f * bands, mid);
                     }
                 });
 
@@ -924,57 +1071,50 @@ namespace ColonyCouncil
                     // Snow lying thick on head and shoulders, with a blue-grey shade under its edge, as the preview page's.
                     int cv = ver % 5;
                     var snow = cv == 3 ? FxPaint(214, 222, 236) : FxPaint(250, 252, 255);
+                    // Thicker as it builds up: the layer laid again a little higher for each step of how much lies (the proposals
+                    // page's line of snow grew to about 3% of the picture's height).
+                    float step = 0.007f * at.height / uv.height;
+                    int layers = 1 + Mathf.FloorToInt(Mathf.Clamp01(a) * 3.99f);
                     Mask(m.cap, FxPaint(150, 176, 206), 0.45f * a, 0f, 0.008f * at.height / uv.height);
-                    Mask(m.cap, snow, (cv == 1 ? 1f : 0.95f) * a);
-                    Mask(m.top, snow, (cv == 4 ? 0.35f : 0.55f) * a);
+                    for (int i = layers - 1; i >= 0; i--)
+                        Mask(m.cap, snow, (cv == 1 ? 1f : 0.95f) * Mathf.Min(1f, a * 1.5f), 0f, -i * step);
+                    Mask(m.top, snow, (cv == 4 ? 0.45f : 0.7f) * a);
                 });
 
+                // The light on them as the proposals page lit them: from one side across the person (full near their edge on
+                // that side, gone 40% of the way across), added to their own colours as light adds. The low sun from its side
+                // (rising on the left, setting on the right); each version its own: steady, broken by leaves, dimmed by passing
+                // cloud, bounced back on the other side too, swelling slowly.
                 FxEach(v, PortraitFx.SunRim, (ver, a) =>
                 {
-                    // The low sun on the side facing it (rising on the left, setting on the right): broadly across them and
-                    // brightest on the edge, as the preview page lit them; each version its own light: steady, broken by
-                    // leaves, dimmed by passing cloud, bounced back on the other edge too, on the top as well.
-                    PortraitFxMath.SunColour(ver, out byte r, out byte g, out byte bl);
-                    var c = FxPaint(r, g, bl);
-                    int sv = ver % 5;
-                    float time = sv == 1 ? 0.7f + 0.3f * Mathf.Abs(Mathf.Sin(t * 2.3f) * Mathf.Sin(t * 3.7f + 1f)) : sv == 2 ? 0.75f + 0.25f * Mathf.Sin(t * 0.25f) : 1f;
                     bool morning = PortraitFxMath.Morning(v.hour);
-                    Mask(morning ? m.sideL : m.sideR, c, 0.34f * a * time);
-                    Mask(morning ? m.rimL : m.rimR, c, 0.5f * a * time);
-                    if (sv == 3) Mask(morning ? m.rimR : m.rimL, c, 0.15f * a * time);
-                    if (sv == 4) Mask(m.top, c, 0.25f * a * time);
+                    PortraitPersonMath.SunLight(ver, morning, out byte r, out byte g, out byte bl);
+                    int sv = ver % 5;
+                    float time = sv == 1 ? 0.7f + 0.3f * Mathf.Abs(Mathf.Sin(t * 2.3f) * Mathf.Sin(t * 3.7f + 1f))
+                        : sv == 2 ? 0.75f + 0.25f * Mathf.Sin(t * 0.25f)
+                        : sv == 4 ? 0.85f + 0.15f * Mathf.Sin(t * 0.4f) : 1f;
+                    float k = morning ? PortraitPersonMath.DawnLight : PortraitPersonMath.DuskLight;
+                    Light(morning, r, g, bl, k, a * time);
+                    if (sv == 3) Light(!morning, r, g, bl, k, 0.3f * a * time);
                 });
 
+                // The moon's, only under a bright moon well up: from one side in its cold blue, steady or slowly veiled.
                 FxEach(v, PortraitFx.MoonRim, (ver, a) =>
                 {
                     int mv = ver % 5;
-                    var c = mv == 2 ? FxPaint(190, 206, 255) : FxPaint(214, 226, 255);
+                    PortraitPersonMath.MoonColour(ver, out byte r, out byte g, out byte bl);
                     float time = mv == 4 ? 0.7f + 0.3f * Mathf.Clamp01(Mathf.Sin(t * 0.18f) * 2f) : 1f;
-                    // Faint: moonlight picks out the edges, it does not light the person up.
-                    if (mv != 1 && mv != 2) Mask(m.top, c, 0.2f * a * time);
-                    if (mv == 1 || mv == 3) Mask(m.rimL, c, 0.18f * a * time);
-                    if (mv == 2 || mv == 4) Mask(m.rimR, c, 0.18f * a * time);
+                    Light(mv % 2 == 1, r, g, bl, PortraitPersonMath.MoonLight, a * time);
                 });
 
+                // A fire's, flickering, from its side (both sides for a fire in front of them).
                 FxEach(v, PortraitFx.Firelight, (ver, a) =>
                 {
-                    // A fire's light flickering across the side toward it and bright on that edge (both sides for a fire in
-                    // front of them), as the preview page's hearth lit them.
                     PortraitFxMath.FireColour(ver, out byte r, out byte g, out byte bl);
-                    var c = FxPaint(r, g, bl);
                     float flick = PortraitFxMath.FireFlicker(ver, t, p.thingIDNumber) * n.fireShow;
                     float side = n.fireSide;
-                    if (side < 0.3f)
-                    {
-                        Mask(m.sideL, c, 0.4f * a * flick * Mathf.Clamp01(0.5f - side));
-                        Mask(m.rimL, c, 0.55f * a * flick * Mathf.Clamp01(0.5f - side));
-                    }
-                    if (side > -0.3f)
-                    {
-                        Mask(m.sideR, c, 0.4f * a * flick * Mathf.Clamp01(0.5f + side));
-                        Mask(m.rimR, c, 0.55f * a * flick * Mathf.Clamp01(0.5f + side));
-                    }
-                    Mask(m.body, c, 0.08f * a * flick);
+                    if (side < 0.3f) Light(true, r, g, bl, PortraitPersonMath.FireLight, a * flick * Mathf.Clamp01(0.5f - side));
+                    if (side > -0.3f) Light(false, r, g, bl, PortraitPersonMath.FireLight, a * flick * Mathf.Clamp01(0.5f + side));
                 });
 
                 FxEach(v, PortraitFx.Frozen, (ver, a) =>
@@ -986,10 +1126,13 @@ namespace ColonyCouncil
                     float shiver = fv == 4 ? Mathf.Sin(t * 41f) * 0.0025f * at.width / uv.width * a : 0f;
                     float creep = fv == 3 ? 0.65f + 0.35f * Mathf.Sin(t * 0.7f) : 1f;
                     Mask(m.body, FxPaint(fxFrozenTints[fv]), (fv == 2 ? 0.22f : 0.14f) * a, shiver);
-                    Mask(m.top, ice, (fv == 1 ? 0.95f : 0.75f) * a * creep, shiver);
+                    // Frost thick on every edge, as the proposals page's (white at 0.95, creeping in from the outline).
+                    Mask(m.top, ice, 0.95f * a * creep, shiver);
+                    Mask(m.sideL, ice, 0.35f * a * creep, shiver);
+                    Mask(m.sideR, ice, 0.35f * a * creep, shiver);
                     if (fv == 1) Mask(m.cap, ice, 0.5f * a, shiver);
-                    Mask(m.rimL, ice, 0.68f * a * creep, shiver);
-                    Mask(m.rimR, ice, 0.68f * a * creep, shiver);
+                    Mask(m.rimL, ice, 0.95f * a * creep, shiver);
+                    Mask(m.rimR, ice, 0.95f * a * creep, shiver);
                 });
 
                 FxEach(v, PortraitFx.Sick, (ver, a) =>
@@ -1016,7 +1159,9 @@ namespace ColonyCouncil
                             time = 1f;
                             break;
                     }
-                    Mask(m.body, FxPaint(fxSickTints[sv]), 0.17f * a * time);
+                    // On the face most, as the proposals page's (a sickly green at 0.32 on the head), a little on the rest.
+                    Mask(m.head ?? m.body, FxPaint(fxSickTints[sv]), 0.32f * a * time);
+                    Mask(m.body, FxPaint(fxSickTints[sv]), 0.08f * a * time);
                 });
 
                 FxEach(v, PortraitFx.Hot, (ver, a) =>
@@ -1031,14 +1176,17 @@ namespace ColonyCouncil
 
                 FxEach(v, PortraitFx.Bleeding, (ver, a) =>
                 {
-                    // Their blood's colour on their edges with each beat (the version's own beat), pale from what is lost.
+                    // As the proposals page's: a cut on the head with their blood running down from it and a dark stain lower on
+                    // them, in their blood's colour; and a little of it on their edges with each beat (the version's own beat),
+                    // pale from what is lost.
                     int bv = ver % 5;
                     var blood = FxPaint(n.blood);
                     float beat = bv == 2 ? PortraitEffectsMath.Pulse(t * 1.6f, a) : bv == 4 ? 0.75f + 0.25f * Mathf.Sin(t * 1.1f) : PortraitEffectsMath.Pulse(t, a);
-                    float edge = bv == 1 ? 0.18f : 0.32f;
+                    float edge = bv == 1 ? 0.08f : 0.14f;
                     Mask(m.rimL, blood, edge * a * beat);
                     Mask(m.rimR, blood, edge * a * beat);
                     if (bv == 3 || bv == 4) Mask(m.body, FxPaint(220, 214, 206), 0.12f * a);
+                    Wound(m, n.blood, bv, a);
                 });
 
                 FxDrawOnPerson(at, uv, v);

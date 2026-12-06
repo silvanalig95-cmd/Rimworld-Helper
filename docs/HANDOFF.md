@@ -1682,6 +1682,23 @@ most sense." So, in this order, three builds at a time:
   rhythm or pattern or a number by 20% (colour and sprite not counted). Round B's effects keep a steady default motion
   (their versions differ in their own code). Not tried in the game.
   Still open: a page with every version to look at.
+  **The player, 6 December 2026 (do this now): as on the proposals page.** First: "can you fully confirm that you
+  implemented all the portrait effects exactly like seen in the artifact proposal? for example 'light on the person'?"
+  Then: "Please ensure all the effects are really shown exactly the way as in the preview as much as you can. I know you
+  checked already before, but the thing is, when I cycle to the previews, I think, wow, that looks really awesome. And
+  then when I see it in game, I'm like, okay, I'm a little underwhelmed. It really doesn't look exactly the same. For
+  example, the lighting, how it's only part of the body that's then kind of highlighted and everything, and the whole
+  atmosphere, it's much more realistic in this preview." A read-only comparison of the page's script (its numbers) with
+  the code found: the light on the person a coloured film (alpha blending) on a strip a fifth of the way in from each
+  row's own edge, where the page adds the light ('lighter') across the whole side of the figure (a straight gradient
+  from 5% to 40% of the picture, masked to the person); rain about 3/4 of the page's drops with half its slant; snow
+  fewer and less sideways; the mods' weathers' and the sky's tints about half the page's (ash, psychic, healing,
+  eclipse, toxic, darkness, dust); the moonlight's wash 0.05 where the page darkens the night blue at 0.3; cloud
+  shadows faint and perhaps never on Cloudy; the page's corners always darkened (a vignette to 0.45), the game's only in
+  weather or dim light; the wet sheen level bands at about 0.08 where the page's slant at 0.22; sickness on the whole
+  body at 0.17 where the page greens the face at 0.32; bleeding pulsing edges where the page has a cut, blood running
+  from it and a stain; frost 0.75 where the page's 0.95; window light in any room by day, rock rooms included (the
+  player's mods have no windows), behind the person only; on-person effects drawn twice over a painted condition.
 - **Fixed (5 December 2026, 0.425.0; the player, with a screenshot of a colonist out in pouring rain at ten in the
   morning and the save Eastern_Menistan_2): "there is some sort of lighting effects on the pawn at the moment, but
   actually they're really in darkness ... these dark clouds are super dark and always make it look like night ... the

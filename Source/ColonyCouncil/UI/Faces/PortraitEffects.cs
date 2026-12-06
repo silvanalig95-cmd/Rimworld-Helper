@@ -154,6 +154,19 @@ namespace ColonyCouncil
         public static PortraitEffectLevels LevelsFor(Pawn p) => p == null ? default : LevelsOf(p);
 
         /// <summary>
+        /// The levels drawn on the person in the large portrait: as at the portrait's edges, only a little of what a painted
+        /// condition showing now already shows (frost over a painted "freezing" picture, a sleeper darkened twice).
+        /// </summary>
+        public static PortraitEffectLevels OnPersonLevelsFor(Pawn p)
+        {
+            if (p == null) return default;
+            var e = LevelsOf(p);
+            if (entries.TryGetValue(p.thingIDNumber, out var held) && held.painted.Length > 0 && Time.realtimeSinceStartup - held.paintedDrawnAt < 0.5f)
+                e = PortraitEffectsMath.Damp(e, held.painted);
+            return e;
+        }
+
+        /// <summary>
         /// The large portrait drew cold, illness, heat and bleeding on the person themselves this frame (masked to their
         /// shape): their versions at the portrait's edges are left out there, the rest stay.
         /// </summary>

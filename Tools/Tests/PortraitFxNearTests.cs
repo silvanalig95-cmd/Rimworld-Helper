@@ -13,10 +13,107 @@ public static class PortraitFxNearTests
     private static PortraitFxScene In(bool room = false, float sun = 1f, float fire = 0f, float big = 0f, float rain = 0f, float snow = 0f, bool open = false) =>
         new PortraitFxScene
         {
-            open = open, room = room, sun = sun, hour = 13f, fire = fire, fireBig = big, rain = rain, snow = snow, weather = open ? "Rain" : null, conditions = new HashSet<string>()
+            open = open, room = room, skyIn = room, sun = sun, hour = 13f, fire = fire, fireBig = big, rain = rain, snow = snow, weather = open ? "Rain" : null, conditions = new HashSet<string>()
         };
 
     private static float L(float[] t, PortraitFx fx) => t[(int)fx];
+
+    // ---------------- As the proposals page drew them (the player, 6 December 2026) ----------------
+
+    /// <summary>
+    /// The player, 6 December 2026: "Please ensure all the effects are really shown exactly the way as in the preview as
+    /// much as you can ... the lighting, how it's only part of the body that's then kind of highlighted". The light on the
+    /// person, from one side across them, added as light adds; and wet, snow, frost, sickness, bleeding and sleep by the
+    /// page's own numbers.
+    /// </summary>
+    private static void AsOnThePage(string root, Action<bool, string> C)
+    {
+        // A person from column 10 to 29 of 40, ten rows.
+        int w = 40, h = 10;
+        var px = new byte[w * h * 4];
+        for (int y = 0; y < h; y++)
+        for (int x = 10; x < 30; x++)
+        {
+            int i = (y * w + x) * 4;
+            px[i] = 100;
+            px[i + 1] = 80;
+            px[i + 2] = 60;
+            px[i + 3] = 255;
+        }
+        PortraitPersonMath.Extent(px, w, h, out float left, out float right);
+        C(Math.Abs(left - 0.25f) < 1e-4f && Math.Abs(right - 0.75f) < 1e-4f, "how far across the person reaches, from their own pixels");
+        PortraitPersonMath.Extent(new byte[w * h * 4], w, h, out float l0, out float r0);
+        C(l0 == 0f && r0 == 1f, "nobody there: the whole width");
+        float span = right - left;
+        C(Math.Abs(PortraitPersonMath.Across(left + 0.03f * span, left, right, true) - 1f) < 1e-4f
+          && PortraitPersonMath.Across(left + 0.40f * span, left, right, true) < 1e-4f
+          && Math.Abs(PortraitPersonMath.Across(left + 0.215f * span, left, right, true) - 0.5f) < 1e-3f,
+            "a light from the left: full at their edge, half way at a fifth of the way across, gone at 40%, as the page's gradient");
+        C(Math.Abs(PortraitPersonMath.Across(right - 0.1f * span, left, right, false) - PortraitPersonMath.Across(left + 0.1f * span, left, right, true)) < 1e-4f,
+            "from the right the same, mirrored");
+        var lit = PortraitPersonMath.Lit(px, w, h, left, right, true, 255, 160, 80, PortraitPersonMath.FireLight);
+        int near = (5 * w + 10) * 4, far = (5 * w + 28) * 4, none = (5 * w + 2) * 4;
+        C(lit[near + 3] == 255 && lit[near] == 253 && lit[near + 1] == 176 && lit[near + 2] == 108, "the near edge lit: its own colour with the light added");
+        C(lit[far + 3] == 0 && lit[none + 3] == 0, "the far side and the air untouched");
+        // Laid over the picture at a strength, it adds that much of the light where the light reaches: as the page's 'lighter'.
+        int mid = (5 * w + 14) * 4;
+        float g = PortraitPersonMath.Across((14 + 0.5f) / w, left, right, true), strength = 0.7f;
+        float drawn = lit[mid + 3] / 255f * strength;
+        float red = px[mid] * (1f - drawn) + lit[mid] * drawn, wanted = px[mid] + strength * g * 255f * PortraitPersonMath.FireLight;
+        C(g > 0.2f && g < 0.9f && Math.Abs(red - wanted) < 1.5f, "the lit picture over the person adds the light by its reach and strength, as light adds");
+        PortraitPersonMath.SunLight(0, true, out byte dr, out byte dg, out byte db);
+        PortraitPersonMath.SunLight(0, false, out byte er, out byte eg, out byte eb);
+        PortraitPersonMath.MoonColour(0, out byte mr, out byte mg, out byte mb);
+        C(dr == 255 && dg == 200 && db == 150 && er == 255 && eg == 140 && eb == 70 && mr == 140 && mg == 170 && mb == 255,
+            "the page's colours: dawn's pale gold, dusk's deep orange, the moon's blue");
+        C(PortraitPersonMath.FireLight == 0.6f && PortraitPersonMath.DawnLight == 0.45f && PortraitPersonMath.DuskLight == 0.5f && PortraitPersonMath.MoonLight == 0.45f,
+            "the page's strengths: the hearth 0.6, dawn 0.45, dusk 0.5, the night 0.45");
+
+        // The head's oval: the person near the head, nothing far below it.
+        int mw = 40, mh = 50;
+        var a = new float[mw * mh];
+        for (int i = 0; i < a.Length; i++) a[i] = 1f;
+        var head = PortraitPersonMath.Head(a, mw, mh, 0.5f, 0.3f, 0.3f);
+        C(head[(int)((1f - 0.3f) * mh) * mw + mw / 2] > 0.95f && head[2 * mw + mw / 2] == 0f, "the face's oval where the head is, none at the foot");
+
+        // Asleep, the breath slower and deeper; awake as before.
+        float most = 0f, mostAwake = 0f;
+        for (int i = 0; i < 600; i++)
+        {
+            most = Math.Max(most, FacePoseMath.Breath(i * 0.01f * FacePoseMath.SleepBreathSeconds, 7, 1f));
+            mostAwake = Math.Max(mostAwake, FacePoseMath.Breath(i * 0.01f * FacePoseMath.BreathSeconds, 7, 0f));
+        }
+        C(Math.Abs(most - (1f + FacePoseMath.SleepBreathDepth)) < 1e-3f && Math.Abs(mostAwake - (1f + FacePoseMath.BreathDepth)) < 1e-3f
+          && FacePoseMath.SleepBreathSeconds > FacePoseMath.BreathSeconds && FacePoseMath.SleepBreathDepth > FacePoseMath.BreathDepth,
+            "asleep the breath slower and deeper, awake as it was");
+
+        // A closed room is dark by day: the light falls in only where the sky reaches it.
+        var closed = In(room: true, sun: 1f);
+        closed.skyIn = false;
+        C(L(PortraitFxMath.Targets(closed), PortraitFx.WindowLight) == 0f && L(PortraitFxMath.Targets(In(room: true, sun: 1f)), PortraitFx.WindowLight) > 0.5f,
+            "light falling into a room by day only where part of it is open to the sky");
+
+        string near2 = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "UI", "Faces", "FaceEngineFxNear.cs"));
+        string Block(string fx)
+        {
+            int i = near2.IndexOf("FxEach(v, PortraitFx." + fx + ", (ver, a) =>", StringComparison.Ordinal);
+            int j = near2.IndexOf("FxEach(v, PortraitFx.", i + 10, StringComparison.Ordinal);
+            return i < 0 ? "" : near2.Substring(i, (j < 0 ? near2.Length : j) - i);
+        }
+        string sun = Block("SunRim"), moon = Block("MoonRim"), fire = near2.Substring(near2.IndexOf("// A fire's, flickering", StringComparison.Ordinal), 700);
+        C(sun.Contains("Light(morning,") && !sun.Contains("m.sideL") && !sun.Contains("m.rimL") && moon.Contains("Light(") && !moon.Contains("Mask(")
+          && fire.Contains("Light(true,") && fire.Contains("Light(false,") && !fire.Contains("Mask("),
+            "the sun's, the moon's and a fire's light across the person as light adds, no longer a coloured film on their edges");
+        C(near2.Contains("FxLit(m, fromLeft, r, g, bl, k)") && near2.Contains("PortraitPersonMath.Lit(px, w, h, left, right, fromLeft, r, g, b, k)") && near2.Contains("PortraitStore.Run("),
+            "the lit person made once on a worker and kept with their picture");
+        string wet = Block("Wet"), cap = Block("SnowCap"), frozen = Block("Frozen"), sick = Block("Sick"), bleed = Block("Bleeding"), sleep = Block("Asleep");
+        C(wet.Contains("Slant(m.body, FxPaint(190, 215, 255), 0.22f * bands, mid)") && wet.Contains("i < 5"), "wet: five slanting bands of sheen at the page's 0.22");
+        C(cap.Contains("layers") && cap.Contains("-i * step"), "snow lying thicker as it builds up");
+        C(frozen.Contains("Mask(m.top, ice, 0.95f") && frozen.Contains("Mask(m.rimL, ice, 0.95f") && frozen.Contains("Mask(m.rimR, ice, 0.95f"), "frost white on every edge at the page's 0.95");
+        C(sick.Contains("Mask(m.head ?? m.body, FxPaint(fxSickTints[sv]), 0.32f") && near2.Contains("new Color32(150, 185, 120, 255)"), "sick: the page's green on the face at 0.32");
+        C(bleed.Contains("Wound(m, n.blood, bv, a)") && near2.Contains("PortraitFxSprites.Line") && near2.Contains("fxBleedRun"), "bleeding: a cut, the blood running from it and a stain");
+        C(sleep.Contains("GUI.DrawTexture(at, BaseContent.WhiteTex)") && near2.Contains("new Color32(10, 15, 40, 255)"), "asleep: the light lowered over the whole picture, as the page's");
+    }
 
     public static int Run(string root, Action<bool, string> check)
     {
@@ -178,7 +275,7 @@ public static class PortraitFxNearTests
         C(near.Contains("there = open ? at == null || at.PsychologicallyOutdoors : at == room"), "only a fire in the same room, or in the open with them");
         C(near.Contains("n.glow = SkyLight.LightAt(p);") && near.Contains("GenTemperature.GetTemperatureForCell(pos, map)") && near.Contains("PortraitFxMath.SnowOn("),
             "the light where they stand and the warmth there, for the snow settling and melting");
-        C(near.Contains("PortraitEffects.LevelsFor(p)") && effects.Contains("public static void DrawnOnPerson(Pawn p)") && effects.Contains("held.onPersonFrame"),
+        C(near.Contains("PortraitEffects.OnPersonLevelsFor(p)") && effects.Contains("public static void DrawnOnPerson(Pawn p)") && effects.Contains("held.onPersonFrame"),
             "what they go through drawn on a painted person, and then not again over the portrait's edge");
         C(near.Contains("BloodDef?.graphicData?.color"), "blood in their own blood's colour");
         C(!near.Contains("Rand.") && !near.Contains("new Color("), "the effects' chance of their own; the colours from the tokens");
@@ -213,7 +310,7 @@ public static class PortraitFxNearTests
         dusk.skyCut = daRain;
         C(lowClear > 0.9f && PortraitFxMath.Targets(dusk)[(int)PortraitFx.LowSun] == 0f && PortraitFxMath.Targets(dusk)[(int)PortraitFx.SunRim] == 0f,
             "no low sun or rim of sunlight on them under dark clouds");
-        var room = new PortraitFxScene { room = true, sun = 1f, conditions = new HashSet<string>() };
+        var room = new PortraitFxScene { room = true, skyIn = true, sun = 1f, conditions = new HashSet<string>() };
         float window = PortraitFxMath.Targets(room)[(int)PortraitFx.WindowLight];
         room.skyCut = daRain;
         C(window > 0.7f && PortraitFxMath.Targets(room)[(int)PortraitFx.WindowLight] < window * 0.6f, "less daylight through a window under dark clouds");
@@ -242,6 +339,7 @@ public static class PortraitFxNearTests
         C(stage.Contains("LookAlive(p, look.where, fresh ? look.where : Backdrops.WhereNow(p), look);") && backdropsCode.Contains("public static BackdropWhere WhereNow(Pawn p)"),
             "the effects read where they are now every two seconds, the backdrop kept");
         C(alive.Contains("now != null && now.place == BackdropPlace.Room"), "a hearth painted in the backdrop lights them only while they are in a room");
+        AsOnThePage(root, C);
         return n;
     }
 }

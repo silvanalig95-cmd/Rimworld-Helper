@@ -279,6 +279,19 @@ namespace ColonyCouncil
         public static float Breath(float clock, int seed) =>
             1f + BreathDepth * 0.5f * (1f + (float)Math.Sin(2.0 * Math.PI * (clock / BreathSeconds + Phase(seed, 1))));
 
+        /// <summary>The breath asleep: slower and deeper, as the proposals page's sleeper (a breath in about six seconds).</summary>
+        public const float SleepBreathDepth = 0.022f, SleepBreathSeconds = 5.7f;
+
+        /// <summary>The breath at this moment for someone asleep as far as <paramref name="asleep"/> (0 awake, 1 fast asleep): the waking breath eased into the sleeper's.</summary>
+        public static float Breath(float clock, int seed, float asleep)
+        {
+            float awake = Breath(clock, seed);
+            if (!(asleep > 0f)) return awake;
+            float sleeping = 1f + SleepBreathDepth * 0.5f * (1f + (float)Math.Sin(2.0 * Math.PI * (clock / SleepBreathSeconds + Phase(seed, 1))));
+            float k = Math.Min(1f, asleep);
+            return awake + (sleeping - awake) * k;
+        }
+
         /// <summary>The sway at this moment, in degrees.</summary>
         public static float Sway(float clock, int seed) => SwayDegrees * (float)Math.Sin(2.0 * Math.PI * (clock / SwaySeconds + Phase(seed, 2)));
     }
