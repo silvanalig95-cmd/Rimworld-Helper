@@ -36,6 +36,15 @@
     </modExtensions>
   </JobDef>
 
+  <!-- A camp's meal at a free seat at the colony's table near them (NPC mind 3: camps use the colony's things). -->
+  <JobDef ParentName="Council_CampJobBase">
+    <defName>Council_CampEatColony</defName>
+    <reportString>eating at the colony's table.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.CampJobExtension"><ticks>500</ticks><social>true</social><paced>true</paced></li>
+    </modExtensions>
+  </JobDef>
+
   <JobDef ParentName="Council_CampJobBase">
     <defName>Council_CampCook</defName>
     <reportString>cooking supper for the camp.</reportString>

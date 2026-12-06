@@ -688,6 +688,12 @@ namespace ColonyCouncil
         /// </summary>
         internal Job GameJob(Pawn p)
         {
+            // Now and then one of the colony's games near them, free while nobody of the colony wants it (NPC mind 3, point 11).
+            if (NpcMind.On && phase == CampPhase.Living && Rand.Chance(NpcShopMath.ColonyGameChance))
+            {
+                var colony = IdleHours.WantJob(p, IdleDoing.Game, null, NpcShopMath.ColonyReach);
+                if (colony != null) return colony;
+            }
             var o = Companion(p);
             var own = Standing("games");
             if (own != null && (o == null || Rand.Chance(0.6f)))
@@ -715,9 +721,17 @@ namespace ColonyCouncil
             return teller == null || !p.CanReach(teller, PathEndMode.Touch, Danger.Some) ? null : JobMaker.MakeJob(CampRhythmDefOf.Rimfolk_CampListen, teller);
         }
 
-        /// <summary>Prayer at their shrine when it stands, else by their fire.</summary>
+        /// <summary>
+        /// Prayer at their shrine when it stands, else by their fire; now and then at the colony's altar of their faith or
+        /// shrine of their god near them, when there is one (NPC mind 3, point 11).
+        /// </summary>
         internal Job PrayJob(Pawn p)
         {
+            if (NpcMind.On && phase == CampPhase.Living && Rand.Chance(NpcShopMath.ColonyAltarChance))
+            {
+                var colony = IdleHours.WantJob(p, IdleDoing.Pray, null, NpcShopMath.ColonyReach);
+                if (colony != null) return colony;
+            }
             var shrine = plans.FirstOrDefault(x => x.role == "shrine" && !x.dropped)?.Built(map, faction);
             if (shrine != null && CellFinder.TryFindRandomCellNear(shrine.Position, map, 2, c => c != shrine.Position && c.Standable(map) && c.GetFirstPawn(map) == null
                                                                                          && p.CanReach(c, PathEndMode.OnCell, Danger.Some), out var at))

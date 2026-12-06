@@ -112,6 +112,12 @@ namespace ColonyCouncil
             fine = false;
             people = 1;
             animals = 0;
+            // Come for a need of their own (NpcShop): that, for them alone (feed for their hungry beasts).
+            if (NeedOf(p, out var need))
+            {
+                if (need == TradeGoods.Feed) animals = NpcShop.HungryAnimals(p);
+                return new[] { need };
+            }
             if (trip != null)
             {
                 people = trip.Standing.Count;
@@ -261,8 +267,10 @@ namespace ColonyCouncil
             if (!(On || GuestsOn) || p?.Map == null || stall == null || !stall.Spawned) return;
             try
             {
+                bool forNeed = NeedOf(p, out var needed);
                 var wants = WantsOf(p, out var trip, out var camp, out var call, out string who, out bool fine, out int people, out int animals);
                 if (wants == null) return;
+                ClearNeed(p);
                 int purse = RimMarketStall.SilverIn(p);
                 var article = BestOn(stall, wants, purse, fine, out _);
                 if (article == null)
@@ -271,7 +279,9 @@ namespace ColonyCouncil
                     return;
                 }
                 var kind = VisitorTradeMath.Kind(Facts(article), wants);
-                int count = VisitorTradeMath.HowMany(VisitorTradeMath.Need(kind, people, animals), article.stackCount, RimMarketStall.UnitPrice(stall, article), purse);
+                // For a need of their own, what it calls for (a meal, a drink, feed for their beasts); else their group's need.
+                int need = forNeed ? NpcShopMath.HowMany(NpcShopMath.NeedFor(needed), animals, article.stackCount) : VisitorTradeMath.Need(kind, people, animals);
+                int count = VisitorTradeMath.HowMany(need, article.stackCount, RimMarketStall.UnitPrice(stall, article), purse);
                 if (count <= 0 || !Rand.Chance(RimMarketStall.BuyChance(stall, RimMarketStall.StockDef(article))))
                 {
                     Say(p, "dear", kind, who, 0.7f);
@@ -287,6 +297,12 @@ namespace ColonyCouncil
                 NpcMind.Bought(p);
                 Notify.Message("CC_VisitTrade_Bought".Translate(p.Named("PAWN"), (p.Faction?.Name ?? "?").Named("FACTION"), sale.label.Named("THING"), sale.paid.Named("COUNT")).Resolve(),
                     new LookTargets(p), MessageTypeDefOf.NeutralEvent, Importance.Notable);
+                // A meal or a drink bought for themselves is had there and then (NpcShop); their group's turns at the market go on as before.
+                if (forNeed)
+                {
+                    NpcShop.Had(p, sale.def, NpcShopMath.NeedFor(needed));
+                    return;
+                }
                 if (trip != null)
                 {
                     trip.shopped++;

@@ -71,6 +71,17 @@ namespace ColonyCouncil
             return true;
         }
 
+        /// <summary>
+        /// Coin in their pack for something one of them needs now (a meal bought: NpcShop.CampMealJob): their own, else out
+        /// of their trader's purse or the coin they brought for the road (MarketPurse). False with none.
+        /// </summary>
+        public bool CoinFor(Pawn p)
+        {
+            if (p == null || p == trader || Hostile || phase != CampPhase.Living) return false;
+            if (RimMarketStall.SilverIn(p) >= VisitorTradeMath.LeastSilver) return true;
+            return MarketPurse(p) && RimMarketStall.SilverIn(p) >= VisitorTradeMath.LeastSilver;
+        }
+
         /// <summary>A purchase made at the colony's market: the next not before tomorrow.</summary>
         public void MarketBought()
         {

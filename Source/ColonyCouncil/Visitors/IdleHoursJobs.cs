@@ -129,6 +129,21 @@ namespace ColonyCouncil
                         key = FormKey(CardsKeys);
                         thing = Other?.LabelShort;
                         break;
+                    case IdleDoing.Animal:
+                        // Feeding a hungry beast of theirs from their pack (NPC mind 3); brushing one down is the job's own words.
+                        if (Form == IdleHoursMath.AnimalFeed)
+                        {
+                            key = "CC_Idle_Report_Feed";
+                            thing = Other?.LabelShort;
+                        }
+                        break;
+                    case IdleDoing.Watch:
+                        key = Form == IdleHoursMath.WatchNight ? "CC_Idle_Report_NightWatch" : "CC_Idle_Report_Guard";
+                        break;
+                    case IdleDoing.Buy:
+                        key = "CC_Idle_Report_Buy";
+                        thing = Place?.LabelShort;
+                        break;
                     case IdleDoing.Company:
                         // A child of theirs with one of the colony's children: playing, not keeping company (NPC mind 2).
                         if (pawn.DevelopmentalStage.Juvenile() && Other != null && Other.DevelopmentalStage.Juvenile())
@@ -217,6 +232,9 @@ namespace ColonyCouncil
                 this.FailOnDespawnedOrNull(TargetIndex.A);
                 this.FailOn(() => Other == null || Other.Dead || Other.Downed || !Other.Awake());
                 if (d == IdleDoing.Company) this.FailOn(() => !SmallHabits.CanListen(Other));
+                // Feed from their pack: still there to give.
+                if (d == IdleDoing.Animal && Form == IdleHoursMath.AnimalFeed)
+                    this.FailOn(() => !(job.targetC.Thing is Thing feed) || feed.Destroyed || !(pawn.inventory?.innerContainer.Contains(feed) ?? false));
                 // The colony's animal is let be the moment it is wanted: led on a rope, in a group of the colony's (a caravan
                 // forming, a gathering) or on an order the player gave it.
                 if (d == IdleDoing.Pet)
@@ -274,6 +292,9 @@ namespace ColonyCouncil
             if (d == IdleDoing.Snack || d == IdleDoing.OwnDrug) yield return Toils_General.Do(Consume);
             if (d == IdleDoing.Fish) yield return Toils_General.Do(Catch);
             if (d == IdleDoing.Mend) yield return Toils_General.Do(Mended);
+            if (d == IdleDoing.Animal && Form == IdleHoursMath.AnimalFeed) yield return Toils_General.Do(Fed);
+            // What they looked over in the shopping area, bought (NpcShop).
+            if (d == IdleDoing.Buy) yield return Toils_General.Do(() => NpcShop.Bought(pawn, job));
         }
 
         /// <summary>The game's own effect for it: the food's or the drug's own as it's eaten or had, the cards at a poker table, a screen's glow, the fishing line, a hand of cards.</summary>
@@ -282,6 +303,8 @@ namespace ColonyCouncil
             if (d == IdleDoing.Snack || d == IdleDoing.OwnDrug) return job.thingDefToCarry?.ingestible?.ingestEffect;
             if (d == IdleDoing.Fish) return IdleHours.FishingEffect;
             if (d == IdleDoing.Cards) return Form == 2 ? null : pokerEffecter;
+            // Their beast eating what they hold out to it: the feed's own look of being eaten.
+            if (d == IdleDoing.Animal && Form == IdleHoursMath.AnimalFeed) return job.targetC.Thing?.def?.ingestible?.ingestEffect;
             if (d != IdleDoing.Game) return null;
             var place = Place;
             var joy = IdleHours.JoyOf(place?.def);
@@ -375,7 +398,7 @@ namespace ColonyCouncil
             if (d == IdleDoing.Sing && musicFleck != null && pawn.IsHashIntervalTick(240, delta)) FleckMaker.ThrowMetaIcon(pawn.Position, map, musicFleck);
             if (d == IdleDoing.Pray && pawn.IsHashIntervalTick(300, delta)) FleckMaker.ThrowMetaIcon(pawn.Position, map, FleckDefOf.Meditating);
             // Brushing an animal down: a little dust off its coat now and then.
-            if (d == IdleDoing.Animal && Other != null && pawn.IsHashIntervalTick(300, delta)) FleckMaker.ThrowDustPuff(Other.DrawPos, map, 0.4f);
+            if (d == IdleDoing.Animal && Form == IdleHoursMath.AnimalBrush && Other != null && pawn.IsHashIntervalTick(300, delta)) FleckMaker.ThrowDustPuff(Other.DrawPos, map, 0.4f);
             // A pet being petted: glad of it.
             if (d == IdleDoing.Pet && Form == 0 && Other != null && pawn.IsHashIntervalTick(360, delta)) FleckMaker.ThrowMetaIcon(Other.Position, map, FleckDefOf.Heart);
             // A game of stones: the stones thrown between the two.
@@ -506,7 +529,7 @@ namespace ColonyCouncil
             // a seat, a table, the water or under a roof only the place, since the colony's people come to a fire to cook at it
             // or feed it.
             bool thing = d == IdleDoing.Game || d == IdleDoing.Music || d == IdleDoing.Stars || d == IdleDoing.Art || d == IdleDoing.Pray
-                         || (d == IdleDoing.Train && Form == 0) || d == IdleDoing.Archery;
+                         || (d == IdleDoing.Train && Form == 0) || d == IdleDoing.Archery || d == IdleDoing.Buy;
             bool found = IdleHours.ColonyWho(pawn.Map, thing ? Place : null, cell, out who);
             // A fisher of the colony's at the same water.
             if (!found && d == IdleDoing.Fish) found = IdleHours.ColonyWho(pawn.Map, null, job.targetB.Cell, out who);
@@ -575,6 +598,31 @@ namespace ColonyCouncil
             catch (Exception e)
             {
                 CouncilLog.ErrorOnce("a visitor's catch", e);
+            }
+        }
+
+        /// <summary>Their hungry beast fed from their own pack (NPC mind 3): as much as it will eat of what they have, the rest back in the pack.</summary>
+        private void Fed()
+        {
+            var a = Other;
+            var feed = job.targetC.Thing;
+            var inv = pawn.inventory?.innerContainer;
+            if (a?.needs?.food == null || a.Dead || feed == null || feed.Destroyed || inv == null || !inv.Contains(feed)) return;
+            try
+            {
+                float per = feed.GetStatValue(StatDefOf.Nutrition);
+                if (per <= 0f) return;
+                int count = Mathf.Clamp(FoodUtility.WillIngestStackCountOf(a, feed.def, per), 1, feed.stackCount);
+                var taken = inv.Take(feed, count);
+                if (taken == null) return;
+                float nutrition = taken.Ingested(a, a.needs.food.NutritionWanted);
+                if (!a.Dead) a.needs.food.CurLevel += nutrition;
+                // What it didn't eat goes back into the pack, never onto the colony's ground.
+                if (!taken.Destroyed && taken.stackCount > 0) inv.TryAdd(taken);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("a visitor feeds their animal", e);
             }
         }
 
