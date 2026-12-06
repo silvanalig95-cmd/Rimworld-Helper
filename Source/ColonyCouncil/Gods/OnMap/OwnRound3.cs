@@ -160,7 +160,7 @@ namespace ColonyCouncil
             if (g == null || !OwnHappenings.Acts(g, map)) return;
             var calf = Newborn(map);
             if (calf == null) return;
-            float chance = GodWill.Chance(g, map, OwnHappeningsMath.NewbornChance(OwnHappenings.DaysSince(b, OwnHappening.BellwetherNewborn, now), GodNear.Of(g, map)) * GodTouch.Turn(g, map));
+            float chance = GodWill.Chance(g, map, OwnHappeningsMath.NewbornChance(OwnHappenings.DaysSince(b, OwnHappening.BellwetherNewborn, now), GodNear.Of(g, map)) * GodTouch.Turn(g, map), OwnHappening.BellwetherNewborn);
             if (OwnHappenings.forced != OwnHappening.BellwetherNewborn && !Rand.Chance(chance)) return;
             Ring(b, g, map, calf, now);
         }

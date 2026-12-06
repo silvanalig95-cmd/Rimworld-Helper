@@ -239,7 +239,8 @@ namespace ColonyCouncil
                     var word = Gods.Favour(g, map);
                     if (word < FavourWord.Favoured) continue;
                     float days = word == FavourWord.Beloved ? GodWorldMath.GiftDays / 2f : GodWorldMath.GiftDays;
-                    if (!GodWorld.Roll(GodWorldMath.DayChance(days, GodWorld.Lean(g, map)))) continue;
+                    // A lasting gift is an act that rewards (Gods/GodIntentions.cs).
+                    if (!GodWorld.Roll(GodWorldMath.DayChance(days, GodWorld.Lean(g, map, GodBeat.Act, GodIntent.Reward)))) continue;
                     var p = Chosen(g, map);
                     if (p == null) continue;
                     var (kind, what, label) = Pick(g, p);
@@ -272,6 +273,7 @@ namespace ColonyCouncil
                     }
                     b.Came("gift");
                     GodWorld.Remember(g, map, GodActKind.Omen, "CC_GW_Dream_Act".Translate(p.Named("PAWN"), GodWays.Dream(g).Named("DREAM")).Resolve());
+                    GodIntentions.Happened(g, map, GodBeat.Act, GodIntent.Reward);
                     return;
                 }
             }
@@ -570,7 +572,8 @@ namespace ColonyCouncil
             if (days < GodWorldMath.UndoAfterDays || days > GodWorldMath.UndoUntilDays) return;
             var g = Gods.ById(gift.god);
             var r = g == null ? null : Gods.Rivals(g).FirstOrDefault(x => Gods.Known(x) && x.kind != GodKind.Hunger);
-            if (r == null || !GodWorld.Roll(GodWorldMath.UndoDayChance * GodWorld.Factor(r, gift.pawn.Map))) return;
+            // A rival undoing the gift is an act against the god who gave it (Gods/GodIntentions.cs).
+            if (r == null || !GodWorld.Roll(GodWorldMath.UndoDayChance * GodWorld.Factor(r, gift.pawn.Map, GodBeat.Act, GodIntent.Oppose))) return;
             gift.undoTried = true;
             var map = gift.pawn.Map;
             int count = OfferingCount(r, GodWorldMath.PriceSilver(GodGiftKind.Hand, GodWorld.Wealth(map)));
@@ -579,6 +582,7 @@ namespace ColonyCouncil
             GodAsks.Ask(GodAsks.Undo, map, r, "CC_GW_Undo_Label".Translate(gift.pawn.Named("PAWN")).Resolve(),
                 "CC_GW_Undo_Text".Translate(gift.pawn.Named("PAWN"), GodWays.Dream(r).Named("DREAM"), (gift.label ?? "").Named("GIFT"), count.Named("COUNT"),
                     PlayCarry.Label(what, PlayCarry.DefOf(what, null)).Named("WHAT")).Resolve(), new LookTargets(gift.pawn), g, null, gift.pawn, gift.id, null, d.id, 1f);
+            GodIntentions.Happened(r, map, GodBeat.Act, GodIntent.Oppose);
         }
 
         private static GodGiftHeld GiftById(int id) => GodWorld.Book?.gifts.FirstOrDefault(x => x.id == id);

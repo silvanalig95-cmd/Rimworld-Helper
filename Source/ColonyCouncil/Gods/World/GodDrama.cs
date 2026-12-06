@@ -50,8 +50,9 @@ namespace ColonyCouncil
             if (home == null) return;
             // As often as the gods it could set against each other want to (GodWill), the most willing first.
             var sides = GodWorld.Known.Where(g => GodWays.Sides(g).Count > 0).ToList();
-            if (!GodWorld.Roll(GodWorldMath.DayChance(GodWorldMath.QuarrelDays, GodWorld.Lean() * GodWill.Most(sides, home)))) return;
-            foreach (var a in sides.OrderByDescending(g => GodWill.Of(g, home) * Rand.Value).ToList())
+            // A quarrel is an act against a rival (Gods/GodIntentions.cs): it comes from a god that means to oppose one.
+            if (!GodWorld.Roll(GodWorldMath.DayChance(GodWorldMath.QuarrelDays, GodWorld.Lean() * GodWill.Most(sides, home, GodBeat.Act, GodIntent.Oppose)))) return;
+            foreach (var a in sides.OrderByDescending(g => GodWill.Of(g, home, GodBeat.Act, GodIntent.Oppose) * Rand.Value).ToList())
             {
                 // Two gods tied to each other on opposed sides: the cold and the warm, the storm and the dry sky, growth and rot...
                 foreach (var other in Gods.TiesOf(a).Select(t => Gods.ById(t.Other(a.id))).Where(r => r != null && Gods.Known(r)).InRandomOrder())
@@ -60,6 +61,7 @@ namespace ColonyCouncil
                     if (mine == null) continue;
                     string theirs = GodWays.Sides(other).First(t => GodWorldMath.Opposed(mine, t));
                     b.Came("quarrel");
+                    GodIntentions.Happened(a, home, GodBeat.Act, GodIntent.Oppose);
                     var d = b.Add(new GodDoing
                     {
                         kind = "quarrel", god = a.id, other = other.id, home = Homes.KeyOf(home), stage = -1, what = mine + "|" + theirs,
@@ -209,15 +211,18 @@ namespace ColonyCouncil
             if (home == null) return;
             // As often as the god who would send them wants to (GodWill), the most willing first.
             var near = GodWorld.Near(home);
-            if (!GodWorld.Roll(GodWorldMath.DayChance(GodWorldMath.AskDays, GodWorld.Lean() * GodWill.Most(near, home)))) return;
-            foreach (var g in near.OrderByDescending(x => GodWill.Of(x, home) * Rand.Value).ToList())
+            // One hunted for a rival's quarrel sent to the gate is an act against that rival (Gods/GodIntentions.cs).
+            if (!GodWorld.Roll(GodWorldMath.DayChance(GodWorldMath.AskDays, GodWorld.Lean() * GodWill.Most(near, home, GodBeat.Act, GodIntent.Oppose)))) return;
+            foreach (var g in near.OrderByDescending(x => GodWill.Of(x, home, GodBeat.Act, GodIntent.Oppose) * Rand.Value).ToList())
             {
                 var r = Gods.Rivals(g).Where(Gods.Known).RandomElementWithFallback();
                 if (r == null) continue;
                 var hunters = r.factions.FirstOrDefault(f => f != null && !f.IsPlayer && !f.defeated && !f.Hidden && f.HasGoodwill);
                 var own = g.factions.FirstOrDefault(f => Arrivals.Usable(f) && f != hunters);
                 if (hunters == null || own == null) continue;
-                if (Hide(b, home, g, r, own, hunters)) return;
+                if (!Hide(b, home, g, r, own, hunters)) continue;
+                GodIntentions.Happened(g, home, GodBeat.Act, GodIntent.Oppose);
+                return;
             }
         }
 

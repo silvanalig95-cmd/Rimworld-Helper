@@ -50,7 +50,7 @@ namespace ColonyCouncil
             if (!Homes.IsHome(map) || !OwnHappenings.Acts(g, map)) return;
             int now = Now;
             if (OwnHappenings.forced != OwnHappening.PipWontStop
-                && !GodWill.Roll(g, map, OwnHappeningsMath.FlickChance(OwnHappenings.DaysSince(b, OwnHappening.PipWontStop, now), true, GodNear.Of(g, map))))
+                && !GodWill.Roll(g, map, OwnHappeningsMath.FlickChance(OwnHappenings.DaysSince(b, OwnHappening.PipWontStop, now), true, GodNear.Of(g, map)), OwnHappening.PipWontStop))
                 return;
             WontStop(b, g, comp, now);
         }
@@ -204,7 +204,7 @@ namespace ColonyCouncil
             {
                 if (p == target.Thing || p.Downed || !p.Position.InHorDistOf(turret.Position, 40f)) continue;
                 if (!OwnHappeningsMath.CrossesLine(from.x, from.z, to.x, to.z, p.DrawPos.x, p.DrawPos.z)) continue;
-                if (OwnHappenings.forced != OwnHappening.PipTurret && !GodWill.Roll(It, map, OwnHappeningsMath.TurretChance)) return false;
+                if (OwnHappenings.forced != OwnHappening.PipTurret && !GodWill.Roll(It, map, OwnHappeningsMath.TurretChance, OwnHappening.PipTurret)) return false;
                 Held(turret, p);
                 return true;
             }

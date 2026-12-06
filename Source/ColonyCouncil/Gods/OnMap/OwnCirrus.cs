@@ -197,7 +197,7 @@ namespace ColonyCouncil
             if (OwnHappenings.forced != OwnHappening.CirrusAurora && (!OwnHappeningsMath.Coldest(tonight, coldest, days.Count) || outside.Count == 0)) return;
             b.auroraNight = night;
             if (OwnHappenings.forced != OwnHappening.CirrusAurora
-                && (!OwnHappeningsMath.Free(OwnHappening.CirrusAurora, OwnHappenings.DaysSince(b, OwnHappening.CirrusAurora, now)) || !GodWill.Roll(g, map, OwnHappeningsMath.AuroraChance)))
+                && (!OwnHappeningsMath.Free(OwnHappening.CirrusAurora, OwnHappenings.DaysSince(b, OwnHappening.CirrusAurora, now)) || !GodWill.Roll(g, map, OwnHappeningsMath.AuroraChance, OwnHappening.CirrusAurora)))
                 return;
             Light(b, g, map, outside, now);
         }

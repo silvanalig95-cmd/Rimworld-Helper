@@ -271,7 +271,7 @@ namespace ColonyCouncil
             if (!at.IsValid) return;
             var t = OwnHappeningsMath.NightTrigger(Feast(s, map), party, who.Count);
             if (t == GodPaceMath.Trigger.None) return;
-            if (!Feast(s, map) || !GodWill.Roll(g, map, 0.6f))
+            if (!Feast(s, map) || !GodWill.Roll(g, map, 0.6f, OwnHappening.RevelLongNight))
                 if (!OwnHappenings.Calls(b, OwnHappening.RevelLongNight, t, g, map, now, Presence(map) ? 1.5f : 1f)) return;
             BeginNight(b, map, at, who);
         }
@@ -654,7 +654,7 @@ namespace ColonyCouncil
                 var t = OwnHappeningsMath.BingeTrigger(true, seer != null && seer != p);
                 s.binger = p;
                 s.bingeAt = now;
-                if (t == GodPaceMath.Trigger.None || !GodWill.Roll(g, map, OwnHappeningsMath.BingeSeenChance)) continue;
+                if (t == GodPaceMath.Trigger.None || !GodWill.Roll(g, map, OwnHappeningsMath.BingeSeenChance, OwnHappening.RevelBinge)) continue;
                 EggedOn(b, p, seer);
                 return;
             }

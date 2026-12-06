@@ -1801,6 +1801,26 @@ most sense." So, in this order, three builds at a time:
        icon, the days as a small bar, the people by their faction icon and colour (CLAUDE.md, looks).
   - **Mods.** None needed: Rimfolk's services frame and the game's own lending quest carry it.
   - Nothing is built until the player says so; then this list is put to them for a pick.
+- **Done (6 December 2026, the player's go "start off with the gods"; not released yet): the gods act with intentions.**
+  The player: "at the moment, honestly, it's a bit silly and random. It's just popping up random god events ... they
+  really lack meaning or weight ... I want ... that it really feels like a god, a higher power that has intentions and
+  also character, and is also, I mean, not necessarily rare, but it shouldn't also just constant god events popping up
+  all the time. They should be selective, and it should make sense when they interact into the world, and it should feel
+  special". The survey and the design: `docs/gods-intentions.md`; the contract: `docs/design/gods.md`, "The gods'
+  intentions". Built (`Gods/GodIntentions.cs`, `GodIntentionsMath.cs`, `GodIntentionPlaces.cs`, `GodIntentionsDebug.cs`):
+  each god has at most one intention toward the colony (to be known, test, reward, punish, claim, oppose a rival, warn,
+  be left alone), chosen daily from what happened on the map and its character, and a short arc of happenings that
+  already exist (signs, then the act, then what follows, then a rest). Every chance of the gods now goes through
+  `GodWill` with the happening's place in an arc (`GodIntentions.Scale`): a real act comes only in its god's act stage and
+  only if it serves the intention; after any god's act the others keep quiet for six days; two gods at work at a home at
+  most. The first sign is talked about by one of the colony and written in the book as their belief, possibly wrong; the act
+  remembers it; the keeper writes how it ended. Measured (per home, 60-day year, typical colony): real acts 15.4 before,
+  about 3.6 now; all the gods' happenings 52.5 before, about 19.5 now; acts within six days of another god's 69% before,
+  none now. The dev action "Gods: each god's intention and arc (log)" writes each god's intention and stage to the log.
+  Seams left for the other parts: `GodIntentions.TimeLean(map)` (the times, 1 for now), `GodIntentionPlaces` (the
+  places; a desecrated place is `false` until their rework gives one). Saved: `GodIntentionsBook` (old saves start with
+  none). Tests: `GodIntentionsTests` (the yearly rate held within the numbers chosen); `GodWillTests` follows the new
+  call forms.
 - **To do when the player asks (6 December 2026, propose first): the gods' places still feel free and all alike.** The
   player: "Alter still seem kind of, hollow and not really meaningful, not in the sense that I don't have an impact, but I
   can just designate any appropriate thing in the map to any god at any time for free, essentially, and can have as many

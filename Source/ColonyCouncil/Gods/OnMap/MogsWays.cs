@@ -653,7 +653,8 @@ namespace ColonyCouncil
                 b.lastDeath = Math.Max(b.lastDeath, died);
                 if (b.grave != null || now - died > MogMath.KeepWithinDays * GenDate.TicksPerDay) continue;
                 bool holds = Gods.ColonyGods(map).Contains(god);
-                if (!GodWill.Roll(god, map, MogMath.KeptChance(holds, GodNear.Of(god, map)))) continue;
+                if (!GodWill.Roll(god, map, MogMath.KeptChance(holds, GodNear.Of(god, map)), GodBeat.Sign, GodIntentionsMath.GraveFits)) continue;
+                GodIntentions.Happened(god, map, GodBeat.Sign, GodIntentionsMath.GraveFits);
                 // Kept tonight: at dusk (Graveside).
                 b.grave = newest;
                 b.dead = newest.Corpse.InnerPawn.LabelShort;

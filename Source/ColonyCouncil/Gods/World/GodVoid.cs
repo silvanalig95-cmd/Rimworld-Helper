@@ -90,8 +90,10 @@ namespace ColonyCouncil
                 b.Came("hunger:" + Homes.KeyOf(map));
                 // Its voice comes easier in the dark of the moon.
                 float dark = GodWorldMath.DarkOfTheMoon(GodWorldMath.MoonFace(GenLocalDate.DayOfQuadrum(map)));
-                if (!GodWorld.Roll(GodWorldMath.HungerHears(desperation) * dark * GodWorld.Factor(g, map))) continue;
+                // Its whisper is an act, to claim or to test the desperate (Gods/GodIntentions.cs).
+                if (!GodWorld.Roll(GodWorldMath.HungerHears(desperation) * dark * GodWorld.Factor(g, map, GodBeat.Act, GodIntentionsMath.VoidFits))) continue;
                 Whisper(b, g, map, dying ?? breaking, dying != null ? "dying" : breaking != null ? "breaking" : "starving");
+                GodIntentions.Happened(g, map, GodBeat.Act, GodIntentionsMath.VoidFits);
                 return;
             }
         }

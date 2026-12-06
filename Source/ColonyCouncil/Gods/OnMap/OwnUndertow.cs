@@ -403,7 +403,7 @@ namespace ColonyCouncil
                 if (key == null || b.ruins.Contains(key)) continue;
                 b.ruins.Add(key);
                 while (b.ruins.Count > OwnHappeningsMath.RuinsHeldAtMost) b.ruins.RemoveAt(0);
-                if (!GodWill.Roll(g, map, OwnHappeningsMath.EarChance)) continue;
+                if (!GodWill.Roll(g, map, OwnHappeningsMath.EarChance, OwnHappening.UndertowEar)) continue;
                 Ear(b, g, map, p);
                 return;
             }

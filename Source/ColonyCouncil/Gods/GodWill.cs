@@ -84,12 +84,65 @@ namespace ColonyCouncil
             return most < 0f ? 1f : most;
         }
 
-        /// <summary>The weight of one of the colony when a god's doing picks whom it is about: more for one who holds it or dreads it (GodWillMath.Lean).</summary>
+        // ================= A doing's place in its god's intention (Gods/GodIntentions.cs) =================
+        // The gods' doings take their chance here with what they are in a god's arc: a sign, an act, a herald (an act with its
+        // own omens), a moment between the colony's people, or a step that follows another doing (the bare will above); and
+        // the intentions they can serve (GodIntentionsMath.Of has every own happening's).
+
+        /// <summary>A god's will for a doing of this kind, with its intention on it (GodIntentions.Scale).</summary>
+        public static float Of(God g, Map map, GodBeat beat, GodIntent fits) => g == null || !Gods.On ? 1f : GodIntentions.Scale(g, map, beat, fits, Of(g, map));
+
+        /// <summary>The same for one of the gods' own happenings.</summary>
+        public static float Of(God g, Map map, OwnHappening h)
+        {
+            var (beat, fits) = GodIntentionsMath.Of(h);
+            return Of(g, map, beat, fits);
+        }
+
+        /// <summary>
+        /// A doing's chance with its god's will and intention on it. An act asked with a chance has its reason on the land: the
+        /// god's eye falls on it (GodIntentions.Ready), so it may take up the intention that act serves.
+        /// </summary>
+        public static float Chance(God g, Map map, float chance, GodBeat beat, GodIntent fits)
+        {
+            if (g == null) return chance;
+            if (chance > 0f && (beat == GodBeat.Act || beat == GodBeat.Herald)) GodIntentions.Ready(g, map, fits, GodPaceMath.Trigger.Ordinary);
+            return GodWillMath.Chance(chance, Of(g, map, beat, fits));
+        }
+
+        public static float Chance(God g, Map map, float chance, OwnHappening h)
+        {
+            var (beat, fits) = GodIntentionsMath.Of(h);
+            return Chance(g, map, chance, beat, fits);
+        }
+
+        public static bool Roll(God g, Map map, float chance, GodBeat beat, GodIntent fits) => Rand.Chance(Chance(g, map, chance, beat, fits));
+
+        public static bool Roll(God g, Map map, float chance, OwnHappening h) => Rand.Chance(Chance(g, map, chance, h));
+
+        /// <summary>A god's weight when a doing picks one god among several, times its will and intention.</summary>
+        public static float Weight(God g, Map map, float weight, GodBeat beat, GodIntent fits) => g == null ? weight : GodWillMath.Weight(weight, Of(g, map, beat, fits));
+
+        /// <summary>The will of the one among <paramref name="gods"/> who wants a doing of this kind most, with their intentions on it.</summary>
+        public static float Most(IEnumerable<God> gods, Map map, GodBeat beat, GodIntent fits)
+        {
+            float most = -1f;
+            if (gods != null)
+                foreach (var g in gods)
+                    if (g != null)
+                        most = Math.Max(most, Of(g, map, beat, fits));
+            return most < 0f ? 1f : most;
+        }
+
+        /// <summary>
+        /// The weight of one of the colony when a god's doing picks whom it is about: more for one who holds it or dreads it
+        /// (GodWillMath.Lean), and more for the one its intention is meant for (GodIntentions.Lean).
+        /// </summary>
         public static float Lean(God g, Pawn p)
         {
             if (g == null || p == null) return 1f;
             var h = PawnGods.Of(p, false)?.Of(g.id);
-            return h == null ? 1f : GodWillMath.Lean(h.hold, h.dread);
+            return (h == null ? 1f : GodWillMath.Lean(h.hold, h.dread)) * GodIntentions.Lean(g, p);
         }
 
         // ================= The world's call =================

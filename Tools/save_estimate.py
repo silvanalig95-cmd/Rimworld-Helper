@@ -435,6 +435,11 @@ MODEL = {
     "Gods/Touch/GodTouch.cs:running": ("fixed", min(6, const("Gods/Touch/GodImpactMath.cs", "RunningKept", 24)), 300, "what occurrences' own effects keep doing (a few days at most each), GodImpactMath.RunningKept at most"),
     "Gods/Touch/GodTouch.cs:admired": ("cap", (const("Gods/Touch/GodImpactMath.cs", "AdmiredKept", 30), 0.02), 40, "the works named for a god and admired since, GodImpactMath.AdmiredKept at most"),
     "Gods/OnMap/GodsOnMapBook.cs:lately": ("fixed", const("Gods/GodPaceMath.cs", "Memory", 12), 40, "the gods' short memory of their last happenings ('return|Nightmare|1234'), GodPaceMath.Memory at most"),
+    # The gods' intentions (Gods/GodIntentions.cs): the arcs running, one a god at most and GodIntentionsMath.MaxActive at a
+    # home (a kept festival's answer can make one more), and the arcs that ended, GodIntentionsBook.MaxPast at most.
+    "Gods/GodIntentions.cs:arcs": ("fixed", const("Gods/GodIntentionsMath.cs", "MaxActive", 2) + 1, 280,
+                                   "the gods' intentions running, one a god at most, GodIntentionsMath.MaxActive at a home and a festival's answer"),
+    "Gods/GodIntentions.cs:past": ("fixed", const("Gods/GodIntentions.cs", "MaxPast", 40), 280, "the gods' intentions that ended, GodIntentionsBook.MaxPast at most"),
     # Each god's own happenings (Gods/OnMap/OwnHappenings.cs): when each last came (one a happening, 29 in batch 1 and 22 in batch 2), the
     # children who touched the white beast's horn (OwnHappeningsMath.HornKept at most), the sky watched lately (MaxWatches).
     "Gods/OnMap/OwnHappenings.cs:last": ("fixed", 124, V, "when each god's own happening last came, one a happening (Revel's eight, the fifty-one between the colony's people, the content round 3's six, the content round 8's five and the content round 9's three on the land among them)"),

@@ -502,7 +502,7 @@ namespace ColonyCouncil
                 bool openDoor = b.openDoorMap == map && now - b.openDoorAt < GenDate.TicksPerDay;
                 var why = OwnHappeningsMath.BowlTrigger(openDoor, GodPace.DaysSince(b.kindWelcome, now));
                 if (OwnHappenings.forced != OwnHappening.EnnuBowl
-                    && (!OwnHappeningsMath.Free(OwnHappening.EnnuBowl, OwnHappenings.DaysSince(b, OwnHappening.EnnuBowl, now)) || !GodWill.Roll(g, map, GodPaceMath.PerCheck(OwnHappeningsMath.BowlChance(why), 3f))))
+                    && (!OwnHappeningsMath.Free(OwnHappening.EnnuBowl, OwnHappenings.DaysSince(b, OwnHappening.EnnuBowl, now)) || !GodWill.Roll(g, map, GodPaceMath.PerCheck(OwnHappeningsMath.BowlChance(why), 3f), OwnHappening.EnnuBowl)))
                     continue;
                 if (Bowl(b, g, map, now)) return;
             }

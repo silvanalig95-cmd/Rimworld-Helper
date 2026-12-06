@@ -99,7 +99,9 @@ offence, its place neglected or desecrated (punish), a death, the dying, a birth
 those domains only: `Cares`), a rival god's place or a rival at work (oppose), a hard season, hunger, a danger (warn), a
 newcomer (test, to be known), too many prayers to a cold god (to be left alone), its stir, and a random whim. One of its own
 acts whose reason is on the land now (the felled trees, a death) calls what that act serves (`Ready`). How the last arc
-ended calls the next: answered leans to a reward, spurned to a punishment (`Chain`, 45 days).
+ended calls the next: answered leans to a reward, spurned to a punishment (`Chain`, 45 days). A festival kept is answered
+at once: a god it was kept for with no intention begins a reward in its act stage (`GodIntentions.Festival`), past the
+two at a home and its rest, and the quiet stretch after another god's act does not hold that answer back.
 
 Each god leans by its character (`Lean`, a row a god, its nature for a god not in the table): Hollin warns and rewards more
 than she punishes; Smoulder tests and punishes; Ennu tests and rewards; the Hunger claims and hardly ever rewards; Helios
@@ -152,7 +154,7 @@ minds no god little. The way to play's lever on the gods still scales how often 
 
 ### (d) Weight: what follows
 
-- **The first sign is read.** One of the colony who saw it says what they make of it, one sentence through `Speech.Say`
+- **The first sign is read.** A few hours after it, one of the colony at that home (not a scoffer; likelier one who believes readily or holds the god) says what they make of it, one sentence through `Speech.Say`
   ("I think the green one is warning us of something."), and the keeper writes it in the book as that person's belief
   (`GodLore.Believes`). It is right more often than not (55%, more for one who believes readily, never above 85%); a wrong
   guess is what the intention is easily taken for (a test for a punishment, a warning for a threat).

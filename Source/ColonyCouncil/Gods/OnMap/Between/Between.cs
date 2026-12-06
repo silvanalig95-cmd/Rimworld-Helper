@@ -245,6 +245,8 @@ namespace ColonyCouncil
             b.between.scenes.Add(s);
             b.between.Trim();
             OwnHappenings.Came(b, h, Now, form, a?.LabelShort);
+            // The colony's own faith between its people (no god's own): the god their people hold is the one it is of.
+            if (OwnHappeningsMath.GodOf(h) == null) GodIntentions.Happened(g, map, h);
             b.Due(Now + 30);
             return s;
         }
@@ -269,7 +271,7 @@ namespace ColonyCouncil
             if (b == null || g == null) return false;
             if (OwnHappenings.forced == h) return true;
             if (!OwnHappenings.Acts(g, map)) return false;
-            return Rand.Chance(GodWill.Chance(g, map, OwnHappeningsMath.FollowChance(h, OwnHappenings.DaysSince(b, h, Now), chance, GodNear.Of(g, map)) * GodTouch.Turn(g, map)));
+            return Rand.Chance(GodWill.Chance(g, map, OwnHappeningsMath.FollowChance(h, OwnHappenings.DaysSince(b, h, Now), chance, GodNear.Of(g, map)) * GodTouch.Turn(g, map), h));
         }
 
         // ================= Who =================

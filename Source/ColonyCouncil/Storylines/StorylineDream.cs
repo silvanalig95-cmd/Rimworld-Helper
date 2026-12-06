@@ -370,7 +370,11 @@ namespace ColonyCouncil
                     {
                         // Whether anything comes is the god's own (its will on it, Gods/GodWill.cs), rolled once, at the moment it
                         // would: stage 1, the sign; stage 2, nothing comes, and the watch is kept to its end all the same.
-                        if (m.stage == 0) m.stage = GodWill.Roll(DreamRules.GodOf(s), map, DreamFlow.SignChance) ? 1 : 2;
+                        if (m.stage == 0)
+                        {
+                            m.stage = GodWill.Roll(DreamRules.GodOf(s), map, DreamFlow.SignChance, GodBeat.Sign, GodIntentionsMath.DreamFits) ? 1 : 2;
+                            if (m.stage == 1) GodIntentions.Happened(DreamRules.GodOf(s), map, GodBeat.Sign, GodIntentionsMath.DreamFits);
+                        }
                         if (m.stage == 1)
                         {
                             Seen(m, s, place, map, watcher);

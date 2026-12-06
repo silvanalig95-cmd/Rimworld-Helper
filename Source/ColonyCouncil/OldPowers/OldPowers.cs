@@ -76,10 +76,16 @@ namespace ColonyCouncil
                     var why = CallSafe(e, map);
                     if (why == GodPaceMath.Trigger.None) continue;
                     float chance = OldPowersMath.CheckChance(e, since, why, lever);
-                    // A god going by is that god's own doing: its chance takes the god's will, as every one of the gods' doings does.
-                    if (OldPowersMath.GodsOwn(e)) chance = GodWill.Chance(OldPowersFinds.Passing(map), map, chance);
+                    // A god going by is that god's own doing: its chance takes the god's will, as every one of the gods' doings does,
+                    // and it is a sign of the god's (Gods/GodIntentions.cs).
+                    var passing = OldPowersMath.GodsOwn(e) ? OldPowersFinds.Passing(map) : null;
+                    if (passing != null) chance = GodWill.Chance(passing, map, chance, GodBeat.Sign, GodIntentionsMath.PassingFits);
                     if (!Rand.Chance(chance)) continue;
-                    if (BeginSafe(b, e, map, why)) return;
+                    if (BeginSafe(b, e, map, why))
+                    {
+                        if (passing != null) GodIntentions.Happened(passing, map, GodBeat.Sign, GodIntentionsMath.PassingFits);
+                        return;
+                    }
                 }
             }
         }

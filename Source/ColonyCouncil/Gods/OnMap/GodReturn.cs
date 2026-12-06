@@ -58,10 +58,17 @@ namespace ColonyCouncil
             var day = DayDeed(map, now);
             var byWorld = seat && GodWorld.On ? GodsOnMapMath.WorldTrigger(kind, cruel) : GodPaceMath.Trigger.None;
             var t = day.trigger >= byWorld ? day.trigger : byWorld;
-            if (!GodsOnMapMath.Returns(GodOmens.MoonTonight, GodPace.DaysSince(b.lastReturn, now), t, Rand.Value, GodWill.Of(moon, map))) return false;
-            if (day.trigger != GodPaceMath.Trigger.None && day.trigger >= byWorld && Return(b, moon, map, now, day, GodsOnMapMath.NightReturn.None)) return true;
+            // Her return is her act (Gods/GodIntentions.cs): a deed to return catches her eye, and she returns it in her act.
+            GodIntentions.Ready(moon, map, GodIntentionsMath.ReturnFits, t);
+            if (!GodsOnMapMath.Returns(GodOmens.MoonTonight, GodPace.DaysSince(b.lastReturn, now), t, Rand.Value, GodWill.Of(moon, map, GodBeat.Act, GodIntentionsMath.ReturnFits))) return false;
+            if (day.trigger != GodPaceMath.Trigger.None && day.trigger >= byWorld && Return(b, moon, map, now, day, GodsOnMapMath.NightReturn.None))
+            {
+                GodIntentions.Happened(moon, map, GodBeat.Act, GodIntentionsMath.ReturnFits);
+                return true;
+            }
             if (byWorld == GodPaceMath.Trigger.None || !GodHealth.Mirror(map, kind, cruel)) return false;
             b.lastReturn = now;
+            GodIntentions.Happened(moon, map, GodBeat.Act, GodIntentionsMath.ReturnFits);
             return true;
         }
 
