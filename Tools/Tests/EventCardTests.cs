@@ -159,7 +159,7 @@ public static class EventCardTests
         C(cards.Contains("Scribe_Collections.Look(ref plain, \"plainLetters\", LookMode.Value);") && cards.Contains("Trim(Present());") && cards.Contains("EventCardMath.Keep("),
             "the plain letters kept by ID, let go when gone from the stack and the History tab");
         string tell = Code("UI/Tell.cs");
-        C(Regex.IsMatch(tell, @"var letter = LetterMaker\.MakeLetter\(label \?\? """", body, def, look, faction\);\s*if \(letter == null\) return;\s*EventCards\.Mark\(letter\);\s*Find\.LetterStack\.ReceiveLetter\(letter\);"),
+        C(Regex.IsMatch(tell, @"var letter = LetterMaker\.MakeLetter\(label \?\? """", body, def, look, faction\);\s*if \(letter == null\) return;\s*EventCards\.Mark\(letter\);\s*StayMoments\.telling\+\+;\s*try\s*\{\s*Find\.LetterStack\.ReceiveLetter\(letter\);"),
             "the teller's plain letters are the game's own, kept as Rimfolk's");
         // The window.
         string win = Code("UI/EventCards/EventCardWindow.cs");

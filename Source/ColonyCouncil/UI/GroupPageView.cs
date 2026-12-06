@@ -43,6 +43,13 @@ namespace ColonyCouncil
         public float measuredWidth = -1f, height;
     }
 
+    /// <summary>One kind of their goods on the page: a thing of that kind (for its icon and name) and how many they have of it in all.</summary>
+    public sealed class GroupGood
+    {
+        public Thing thing;
+        public int count;
+    }
+
     /// <summary>What a group's page shows, built at most a few times a second while the page is open (UI/ITab_Pawn_Group.cs draws it).</summary>
     public sealed class GroupPage
     {
@@ -67,7 +74,7 @@ namespace ColonyCouncil
         public readonly List<GroupBed> beds = new List<GroupBed>();
         public Thing fire;
         public Pawn fireWatch;
-        public readonly List<Thing> goods = new List<Thing>();
+        public readonly List<GroupGood> goods = new List<GroupGood>();
         public bool moreGoods;
         public readonly List<GroupMomentRow> moments = new List<GroupMomentRow>();
     }
@@ -187,6 +194,7 @@ namespace ColonyCouncil
             var colonists = map?.mapPawns.FreeColonistsSpawned.Where(c => c != null && !c.Dead).ToList() ?? new List<Pawn>();
             foreach (var p in people.OrderBy(x => x.DevelopmentalStage.Juvenile() ? 1 : 0).ThenBy(x => Rank(camp, x)).ThenBy(x => x.thingIDNumber))
                 g.people.Add(Person(camp, lord, g.idle, p, hour, colonists, g));
+            StayMoments.Retry();
             Moments(g, camp, stays);
             return g;
         }
@@ -323,16 +331,19 @@ namespace ColonyCouncil
 
         private static void Goods(GroupPage g, List<Thing> things)
         {
-            var seen = new HashSet<ThingDef>();
-            foreach (var t in things.Where(t => t != null && !t.Destroyed && t.def != ThingDefOf.Silver).OrderByDescending(t => t.MarketValue * t.stackCount))
+            // As the trade window counts them: each kind (and its material) once, with how many they have of it in all.
+            var kinds = things.Where(t => t != null && !t.Destroyed && t.def != ThingDefOf.Silver)
+                .GroupBy(t => (t.def, t.Stuff))
+                .Select(k => new { first = k.OrderByDescending(t => t.MarketValue).First(), count = k.Sum(t => t.stackCount), worth = k.Sum(t => t.MarketValue * t.stackCount) })
+                .OrderByDescending(k => k.worth);
+            foreach (var k in kinds)
             {
-                if (!seen.Add(t.def)) continue;
                 if (g.goods.Count >= GroupPageMath.GoodsShown)
                 {
                     g.moreGoods = true;
                     break;
                 }
-                g.goods.Add(t);
+                g.goods.Add(new GroupGood { thing = k.first, count = k.count });
             }
         }
 
@@ -365,11 +376,15 @@ namespace ColonyCouncil
             var book = StayMomentBook.Instance;
             long today = GroupPageMath.DayOf(Local(g.map, now));
             if (book != null)
-                foreach (var m in book.Of(g.key, came >= 0 ? came - GenDate.TicksPerHour : 0))
+            {
+                // The game's letter of their coming can be an hour or two older than the stay Rimfolk saw begin.
+                foreach (var m in book.Of(g.key, came >= 0 ? came - GroupPageMath.LetterBeforeStayTicks : 0))
                 {
                     if (g.moments.Count >= GroupPageMath.MomentsShown) break;
                     g.moments.Add(new GroupMomentRow { text = m.text, tip = m.tip, tone = m.tone, when = When(g.map, m.tick, today) });
+                    if (came >= 0 && m.tick < came) came = m.tick;
                 }
+            }
             if (came >= 0)
                 g.moments.Add(new GroupMomentRow
                 {

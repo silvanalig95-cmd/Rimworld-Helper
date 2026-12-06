@@ -238,7 +238,15 @@ namespace ColonyCouncil
             var letter = LetterMaker.MakeLetter(label ?? "", body, def, look, faction);
             if (letter == null) return;
             EventCards.Mark(letter);
-            Find.LetterStack.ReceiveLetter(letter);
+            StayMoments.telling++;
+            try
+            {
+                Find.LetterStack.ReceiveLetter(letter);
+            }
+            finally
+            {
+                StayMoments.telling--;
+            }
             // An answer to one of the colony's letters, written out: its card offers the colony's letter beside it (Letters/LetterBook.cs).
             LetterBook.Told(letter);
         }
@@ -294,7 +302,15 @@ namespace ColonyCouncil
             StayMoments.Lettered(map, letter.Label.Resolve(), (letter as ChoiceLetter)?.Text.Resolve(), letter.lookTargets, letter.relatedFaction, letter.def, letter is ChoiceLetter);
             // Never capped, but part of how busy the day was (the evening's room).
             Book.Asked(Now);
-            Find.LetterStack.ReceiveLetter(letter);
+            StayMoments.telling++;
+            try
+            {
+                Find.LetterStack.ReceiveLetter(letter);
+            }
+            finally
+            {
+                StayMoments.telling--;
+            }
         }
 
         // ---------------- The evening ----------------

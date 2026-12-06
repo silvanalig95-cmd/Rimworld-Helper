@@ -453,11 +453,14 @@ namespace ColonyCouncil
             const float h = 26f, labelMost = 120f;
             float cx = x, cy = y;
             Text.Font = GameFont.Tiny;
-            foreach (var t in g.goods)
+            foreach (var good in g.goods)
             {
+                var t = good?.thing;
                 if (t == null || t.Destroyed) continue;
                 string label = UiKit.Fit(t.LabelCapNoCount, labelMost);
-                float cw = GroupPageMath.GoodsIcon + 12f + Mathf.Min(labelMost, Text.CalcSize(label).x + 2f);
+                string count = GroupPageMath.CountWords(good.count);
+                float countW = Text.CalcSize(count).x + 4f;
+                float cw = GroupPageMath.GoodsIcon + 12f + Mathf.Min(labelMost, Text.CalcSize(label).x + 2f) + countW;
                 if (cx > x && cx + cw > x + w)
                 {
                     cx = x;
@@ -473,9 +476,13 @@ namespace ColonyCouncil
                 {
                     // A modded thing without a usable graphic: just its name.
                 }
-                UiKit.LabelFit(new Rect(cx + GroupPageMath.GoodsIcon + 8f, cy, cw - GroupPageMath.GoodsIcon - 10f, h), label, UiKit.Ink, GameFont.Tiny);
+                UiKit.LabelFit(new Rect(cx + GroupPageMath.GoodsIcon + 8f, cy, cw - GroupPageMath.GoodsIcon - 10f - countW, h), label, UiKit.Ink, GameFont.Tiny);
+                // How many, as the trade window shows it: the number after the name, quieter.
+                UiKit.LabelFit(new Rect(r.xMax - countW - 3f, cy, countW, h), count, UiKit.Faint, GameFont.Tiny);
                 var thing = t;
-                TooltipHandler.TipRegion(r, () => thing.LabelCapNoCount + (thing.def.description.NullOrEmpty() ? "" : "\n\n" + GroupPageMath.Cut(thing.def.description, GroupPageMath.TipMost)),
+                int n = good.count;
+                TooltipHandler.TipRegion(r, () => "CC_GroupPage_GoodsTip".Translate(thing.LabelCapNoCount.Named("THING"), n.Named("COUNT")).Resolve()
+                    + (thing.def.description.NullOrEmpty() ? "" : "\n\n" + GroupPageMath.Cut(thing.def.description, GroupPageMath.TipMost)),
                     thing.thingIDNumber ^ 0x6A11);
                 cx += cw + 4f;
                 Text.Font = GameFont.Tiny;

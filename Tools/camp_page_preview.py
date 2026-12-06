@@ -378,14 +378,17 @@ def goods(x, bx, y, w, bw, key, items):
     y += heading(x, y, w, K(key), "Trader")
     h = 26
     cx, cy = bx, y
-    for icon_key, label in items:
-        cw = GOODS_ICON + 12 + min(120, tw(label, TINY) + 2)
+    for icon_key, label, n in items:
+        count = "\u00d7" + str(n)
+        count_w = tw(count, TINY) + 4
+        cw = GOODS_ICON + 12 + min(120, tw(label, TINY) + 2) + count_w
         if cx > bx and cx + cw > bx + bw:
             cx = bx
             cy += h + 4
         rbox(cx, cy, cw, h, RAISED, EDGE, 8)
         thing(icon_key, cx + 4, cy + 3, GOODS_ICON)
         text(cx + GOODS_ICON + 8, cy + 6, label, TINY, INK)
+        text(cx + cw - count_w - 3, cy + 6, count, TINY, FAINT)
         cx += cw + 4
     more = K("CC_GroupPage_MoreGoods")
     if cx + pill_w(more, dot=False) > bx + bw:
@@ -475,8 +478,8 @@ camp = {
                       wants(("Music", False), ("OldFriend", False)), [], ["TO"]),
                      ("SA", "Sani", None, None, "Content", "At their camp: playing.", wants(("Children", True)), ["ED"], [])],
                     K("CC_GroupPage_CountOneChild", N=5))),
-        ("goods", ("CC_GroupPage_GoodsCamp", [("pemmican", "Pemmican"), ("leather", "Muffalo leather"), ("herbal medicine", "Herbal medicine"),
-                                              ("short bow", "Short bow"), ("tribalwear", "Tribalwear"), ("berries", "Berries"), ("beer", "Beer")])),
+        ("goods", ("CC_GroupPage_GoodsCamp", [("pemmican", "Pemmican", 140), ("leather", "Muffalo leather", 85), ("herbal medicine", "Herbal medicine", 12),
+                                              ("short bow", "Short bow", 2), ("tribalwear", "Tribalwear", 3), ("berries", "Berries", 60), ("beer", "Beer", 18)])),
         ("mark", ([("chop wood", K("CC_GroupPage_Trees"), K("CC_GroupPage_Thin_Little"), 0.3, 1),
                    ("hunt", K("CC_GroupPage_Game"), K("CC_GroupPage_Thin_Thinned"), 0.55, 2)],)),
         ("moments", ([("good", "Ashkii of the Ironwood Tribe enjoyed Edda's company and left her a small gift: a carved bowl.", when(0, "Morning")),
@@ -507,11 +510,12 @@ caravan = {
                     K("CC_GroupPage_Count", N=4))),
         ("night", ([("bed", "Corbin", "bed", 25, True), ("bedroll", K("CC_GroupPage_BedTwo", A="Ines", B="Wren"), "double bedroll", 0, False),
                     ("bedroll", "Hale", "bedroll", 0, False)], ("HA", "Hale"))),
-        ("goods", ("CC_GroupPage_Goods", [("steel", "Steel"), ("components", "Component"), ("medicine", "Medicine"), ("cloth", "Cloth"),
-                                          ("revolver", "Revolver"), ("duster", "Duster"), ("survival meal", "Packaged survival meal"), ("chemfuel", "Chemfuel")])),
+        ("goods", ("CC_GroupPage_Goods", [("steel", "Steel", 420), ("components", "Component", 14), ("medicine", "Medicine", 9), ("cloth", "Cloth", 230),
+                                          ("revolver", "Revolver", 1), ("duster", "Duster", 2), ("survival meal", "Packaged survival meal", 20), ("chemfuel", "Chemfuel", 75)])),
         ("moments", ([("good", "The visitors from the Ashford Traders are enjoying their stay and will stay a little longer than planned.", when(0, "Morning")),
                       ("plain", "Hale of the Ashford Traders called at the fire of the hunting party and talked a while with Kesi.", when(1, "Evening")),
                       ("plain", "Corbin of the Ashford Traders rented one of the colony's guest beds for the night and paid 25 silver.", when(1, "Evening")),
+                      ("good", "Trader caravan arrived", when(1, "Afternoon")),
                       ("arrival", K("CC_GroupPage_Came"), when(1, "Afternoon"))], "Trader")),
     ],
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI.Group;
@@ -49,6 +50,7 @@ namespace ColonyCouncil
 
         public StayMomentBook(Game game)
         {
+            StayMoments.Clear();
         }
 
         public static StayMomentBook Instance
@@ -87,6 +89,8 @@ namespace ColonyCouncil
                 var m = moments[i];
                 if (m != null && m.tick >= since && m.About(key)) list.Add(m);
             }
+            // A letter that waited for its group comes in later than what followed it.
+            list.Sort((x, y) => y.tick.CompareTo(x.tick));
             return list;
         }
 
@@ -118,13 +122,83 @@ namespace ColonyCouncil
             public readonly List<Pawn> people = new List<Pawn>();
         }
 
+        /// <summary>One of the game's letters pointing at people who have no group yet (the game makes their group just after it).</summary>
+        private sealed class Waiting
+        {
+            public int tick;
+            public Map map;
+            public string line, tip, all;
+            public LookTargets look;
+            public Faction faction;
+            public MomentTone tone;
+        }
+
+        private static readonly List<Waiting> waiting = new List<Waiting>();
+
+        /// <summary>Above zero while Rimfolk's own Tell hands a letter to the game: it is on the timeline already.</summary>
+        internal static int telling;
+
         private static int Now => Find.TickManager?.TicksGame ?? 0;
+
+        /// <summary>
+        /// One of the game's own letters (a caravan or visitors come, a trade, a quest, a goodwill change): on the timeline of
+        /// the group it is about, as Rimfolk's own letters are (the player, 6 December 2026: "Timeline can include the letter as
+        /// well"). A letter pointing at people of another people who have no group yet waits a little for them.
+        /// </summary>
+        public static void GameLetter(Letter let)
+        {
+            if (let == null || telling > 0 || Current.ProgramState != ProgramState.Playing || Find.TickManager == null) return;
+            string label = let.Label.Resolve();
+            string text = (let as ChoiceLetter)?.Text.Resolve();
+            if (label.NullOrEmpty() && text.NullOrEmpty()) return;
+            string line = !label.NullOrEmpty() ? label : text;
+            string tip = !label.NullOrEmpty() && !text.NullOrEmpty() ? GroupPageMath.Cut(text.StripTags(), GroupPageMath.TipMost) : null;
+            string all = (label ?? "") + "\n" + (text ?? "");
+            var look = let.lookTargets;
+            var tone = GroupPageMath.ToneOfLetter(let.def?.defName, let is ChoiceLetter && !(let is StandardLetter));
+            if (Note(null, line, tip, all, look, let.relatedFaction, tone, Now)) return;
+            if (!PointsAtStrangers(look)) return;
+            Retry();
+            while (waiting.Count >= GroupPageMath.LettersWaiting) waiting.RemoveAt(0);
+            waiting.Add(new Waiting { tick = Now, map = look.PrimaryTarget.Map, line = line, tip = tip, all = all, look = look, faction = let.relatedFaction, tone = tone });
+        }
+
+        /// <summary>The waiting letters put on the timeline of the group their people now belong to; those waited too long let go. Called on the hour and when a page is opened.</summary>
+        public static void Retry()
+        {
+            if (waiting.Count == 0) return;
+            int now = Now;
+            for (int i = waiting.Count - 1; i >= 0; i--)
+            {
+                var w = waiting[i];
+                if (w == null || now - w.tick > GroupPageMath.LetterWaitTicks || w.map == null || !Find.Maps.Contains(w.map))
+                {
+                    waiting.RemoveAt(i);
+                    continue;
+                }
+                if (Note(w.map, w.line, w.tip, w.all, w.look, w.faction, w.tone, w.tick)) waiting.RemoveAt(i);
+            }
+        }
+
+        /// <summary>A new game or a loaded one: nothing waits from the last.</summary>
+        internal static void Clear() => waiting.Clear();
+
+        /// <summary>It points at a person of another people (not at war with the colony) on a home map.</summary>
+        private static bool PointsAtStrangers(LookTargets look)
+        {
+            if (look == null || !look.IsValid) return false;
+            foreach (var t in look.targets)
+                if (t.HasThing && t.Thing is Pawn p && p.Spawned && p.Map != null && p.Map.IsPlayerHome && p.RaceProps != null && p.RaceProps.Humanlike
+                    && p.Faction != null && !p.Faction.IsPlayer && !p.Faction.HostileTo(Faction.OfPlayer))
+                    return true;
+            return false;
+        }
 
         /// <summary>A message or a line of the colony news (UI/Tell.cs: Message, Minor).</summary>
         public static void Told(Map map, string text, LookTargets look, MessageTypeDef type)
         {
             if (text.NullOrEmpty()) return;
-            Note(map, text, null, text, look, null, GroupPageMath.ToneOfMessage(type?.defName));
+            Note(map, text, null, text, look, null, GroupPageMath.ToneOfMessage(type?.defName), Now);
         }
 
         /// <summary>A letter or a question (UI/Tell.cs: Letter, Ask): its title is the line, its text the tooltip.</summary>
@@ -133,27 +207,30 @@ namespace ColonyCouncil
             if (label.NullOrEmpty() && text.NullOrEmpty()) return;
             string line = !label.NullOrEmpty() ? label : text;
             string tip = !label.NullOrEmpty() && !text.NullOrEmpty() ? GroupPageMath.Cut(text.StripTags(), GroupPageMath.TipMost) : null;
-            Note(map, line, tip, (label ?? "") + "\n" + (text ?? ""), look, faction, GroupPageMath.ToneOfLetter(def?.defName, choice));
+            Note(map, line, tip, (label ?? "") + "\n" + (text ?? ""), look, faction, GroupPageMath.ToneOfLetter(def?.defName, choice), Now);
         }
 
-        private static void Note(Map map, string line, string tip, string all, LookTargets look, Faction faction, MomentTone tone)
+        /// <summary>The moment kept for the groups it is about; false when it is about none of them (yet).</summary>
+        private static bool Note(Map map, string line, string tip, string all, LookTargets look, Faction faction, MomentTone tone, int tick)
         {
-            if (Current.ProgramState != ProgramState.Playing || Find.TickManager == null) return;
+            if (Current.ProgramState != ProgramState.Playing || Find.TickManager == null) return false;
             var book = StayMomentBook.Instance;
-            if (book == null) return;
+            if (book == null) return false;
             try
             {
                 var keys = KeysFor(map, all, look, faction);
-                if (keys.Count == 0) return;
-                var m = new StayMoment { tick = Now, tone = tone, text = GroupPageMath.Cut(line.StripTags().Trim(), GroupPageMath.LineMost), tip = tip };
+                if (keys.Count == 0) return false;
+                var m = new StayMoment { tick = tick, tone = tone, text = GroupPageMath.Cut(line.StripTags().Trim(), GroupPageMath.LineMost), tip = tip };
                 m.a = keys[0];
                 if (keys.Count > 1) m.b = keys[1];
                 if (keys.Count > 2) m.c = keys[2];
                 book.Add(m);
+                return true;
             }
             catch (Exception e)
             {
                 CouncilLog.ErrorOnce("a group's moments", e);
+                return false;
             }
         }
 
@@ -241,6 +318,23 @@ namespace ColonyCouncil
                 if (h.people.Count > 0) list.Add(h);
             }
             return list;
+        }
+    }
+
+    /// <summary>The game's own letters on the timeline of the group they are about (StayMoments.GameLetter).</summary>
+    [HarmonyPatch(typeof(LetterStack), nameof(LetterStack.ReceiveLetter), new[] { typeof(Letter), typeof(string), typeof(int), typeof(bool) })]
+    public static class Patch_StayMomentsLetter
+    {
+        public static void Postfix(Letter let)
+        {
+            try
+            {
+                StayMoments.GameLetter(let);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("a group's moments: a letter", e);
+            }
         }
     }
 }

@@ -764,6 +764,8 @@ namespace ColonyCouncil
         /// </summary>
         internal static void Hour(NpcMindBook book, int now)
         {
+            // The game's letters of a group's coming, put on their timeline once their stay is seen (Camps/StayMoments.cs).
+            StayMoments.Retry();
             if (!On) return;
             groups.Clear();
             foreach (var map in Find.Maps)

@@ -158,6 +158,7 @@
   <CC_GroupPage_ToPay>Not paid yet</CC_GroupPage_ToPay>
   <CC_GroupPage_Fire>Their fire</CC_GroupPage_Fire>
   <CC_GroupPage_FireWatch>Their fire, {NAME} on watch</CC_GroupPage_FireWatch>
+  <CC_GroupPage_GoodsTip>{THING} ({COUNT} in all)</CC_GroupPage_GoodsTip>
   <CC_GroupPage_MoreGoods>And more</CC_GroupPage_MoreGoods>
   <CC_GroupPage_MoreGoodsTip>More goods in their packs: trade with them to see everything.</CC_GroupPage_MoreGoodsTip>
 

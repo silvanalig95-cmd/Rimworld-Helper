@@ -103,6 +103,18 @@ public static class GroupPageTests
         C(startup.Contains("typeof(ITab_Pawn_Group)"), "the page's tab on every humanlike race");
         C(Regex.Matches(tell, @"StayMoments\.(Told|Lettered)\(").Count == 4, "messages, the colony news, letters and questions all noted for the stay's moments");
         C(moments.Contains("catch (Exception e)") && moments.Contains("CouncilLog.ErrorOnce"), "noting a moment never breaks a message");
+        // The player, 6 December 2026: "if you show goods, you should show how many there is. Timeline can include the letter as well."
+        C(GroupPageMath.CountWords(120) == "\u00d7120" && GroupPageMath.CountWords(0) == "\u00d71", "goods counted as the trade window counts them");
+        C(view.Contains(".GroupBy(t => (t.def, t.Stuff))") && view.Contains("k.Sum(t => t.stackCount)") && tab.Contains("GroupPageMath.CountWords(good.count)"),
+          "each kind of goods once, with how many they have of it in all");
+        C(Regex.IsMatch(moments, @"HarmonyPatch\(typeof\(LetterStack\), nameof\(LetterStack\.ReceiveLetter\)") && moments.Contains("StayMoments.GameLetter(let)"),
+          "the game's own letters go on the stay's timeline");
+        C(Regex.Matches(tell, @"StayMoments\.telling\+\+;").Count == 2 && Regex.Matches(tell, @"StayMoments\.telling--;").Count == 2 && moments.Contains("telling > 0"),
+          "Rimfolk's own letters are not noted twice");
+        C(moments.Contains("GroupPageMath.LetterWaitTicks") && view.Contains("StayMoments.Retry();") && R("Camps", "NpcMind.cs").Contains("StayMoments.Retry();")
+          && view.Contains("GroupPageMath.LetterBeforeStayTicks"), "a letter of a group's coming waits for their stay to be seen, and counts though it came first");
+        C(moments.Contains("list.Sort((x, y) => y.tick.CompareTo(x.tick));"), "a letter that waited is shown in its own place in time");
+        C(!Regex.IsMatch(moments, @"override void (GameComponentTick|Tick)\("), "nothing per tick for the letters");
         C(File.ReadAllText(Path.Combine(root, "Tools", "save_estimate.py")).Contains("\"Camps/StayMoments.cs:moments\""), "the moments kept have a model in the save's estimate");
         C(view.Contains("now - cachedAt < 0.5f"), "the page is built at most twice a second");
         C(tab.Contains("ThingDefOf.MealSimple") && tab.Contains("ThingDefOf.WoodLog") && tab.Contains("Widgets.ThingIcon(") && tab.Contains("ThingDefOf.Silver")

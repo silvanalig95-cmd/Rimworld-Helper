@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Goods counted, and the game's letters on a group's page
+
+*6 December 2026, version 0.440.1*
+
+- A group's goods show how many they have of each, as the trade window counts them, with the total in the tooltip.
+- A group's timeline now also keeps the game's own letters about them, such as a caravan or visitors arriving, in the place in time they came.
+
 ## A page for every camp and group
 
 *6 December 2026, version 0.440.0*

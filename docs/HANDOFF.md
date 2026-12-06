@@ -18,6 +18,16 @@ https://claude.ai/artifact/7Si7MD8181XVg3jM9iHA1k (CLAUDE.md, "Open questions on
 with 24 questions: the times (length, strength, lean, which first), the go for altars, the camera, contractors, the
 portraits' sky light, the effects-on view and tattoos, thirteen on the camps and visitors of 0.437.0 to 0.440.0, and the
 looks census to run again.
+The player answered all 24 the same evening: the times last as long as their story takes, lean Light by default with
+several choices in the setting, both picked and grown, the weather's year, the old powers, the beasts and sickness first;
+go for the gods' places (all eight), the camera rule, the contractors (all of it) and the effects-on view; the sky's light
+later; tattoos left out of the pictures; on the camps: theft, standoffs, the refused-food link, the doctor per tend,
+no research for their tents and "food for 2 days" kept; a furs camp may ask the doctor, Hospitality's guests buy too,
+any medieval group carries a tent, "Much" stays within the fair share, brave armed visitors stand in raids, a small gift
+for a theft judged rightly, visitors' sickness may pass to colonists at the game's rate; the looks census: remind later.
+The same evening the player started content work (CLAUDE.md, "The player's go, 6 December 2026"), the gods first: their
+places (the eight proposals and the camera rule) and how they act (intentions, character, selective pacing, weight;
+`docs/gods-intentions.md` once written), built by helpers in worktrees.
 
 **Where things stand.** The newest release is the top round of `Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml` (and
 `About/About.xml`'s modVersion); on 2 December 2026 it went from 0.346.0 to 0.376.0 and beyond, pushed on
@@ -4634,6 +4644,17 @@ most sense." So, in this order, three builds at a time:
   or the camera moves away) and as a god's festival chant (`Festivals.ChantFor`, for the festival's length); a presence's
   sting holds a sustained sound for 7 seconds. Others that could: the game's own Ideology rituals, Quiet Wonders. The
   player sent a save and then found it: "it's a ritual, nevermind" (the game's own ritual music).
+
+  **Built (6 December 2026, released 0.440.1): the camp page's answers.** The player: "no, it shouldn't open when
+  clicking a ... fire stall. Order looks good. Yeah, if you show goods, you should show how many there is. Timeline can
+  include the letter as well." The tab was already only on people (CouncilStartup), so nothing changed there. Goods are
+  grouped by kind and material with the total count after the name (`GroupGood`, `GroupPageMath.CountWords`), and the
+  tooltip gives it in words. The game's own letters go on a group's timeline (`Patch_StayMomentsLetter`, a postfix on
+  `LetterStack.ReceiveLetter`; Rimfolk's own letters are skipped by `StayMoments.telling` around Tell's two calls). A
+  caravan's or visitors' arrival letter comes before the game makes their group, so a letter pointing at people of
+  another people waits up to a day (`StayMoments.Retry`, on NpcMind's hour and when a page is built, kept in memory only)
+  and counts up to two hours before the stay was seen; the arrival row then takes the earliest time. Preview redrawn
+  (`docs/camp-page-preview.png`). Not tried in the game.
 
 - **Dropped (28 November 2026; the player first: "i really also want to integrate Atmosphere Overhaul", then: "okey
   forget about atmosphere overhaul please, cut it from everything and instead just work with all the other new mods"):

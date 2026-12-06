@@ -362,6 +362,15 @@ namespace ColonyCouncil
         /// <summary>Colonists shown liked, and kept away from, for each person; goods shown from a trader's pack.</summary>
         public const int TiesShown = 3, GoodsShown = 8;
 
+        /// <summary>How many of a kind of goods, as the trade window shows it after the name.</summary>
+        public static string CountWords(int n) => "\u00d7" + (n < 1 ? 1 : n).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        /// <summary>How long before the stay Rimfolk saw begin a letter about the group still counts as theirs (the game's letter of their coming).</summary>
+        public const int LetterBeforeStayTicks = 2 * 2500;
+
+        /// <summary>How long one of the game's letters waits for the people it points at to be seen as a group (they have no group yet when it comes), and how many wait at most.</summary>
+        public const int LetterWaitTicks = 60000, LettersWaiting = 12;
+
         /// <summary>
         /// One person's card on the page: the name row, the line of what they're doing, the rows of their wants' pills, and
         /// the row of their friends and grudges, with a little padding; never shorter than their portrait.

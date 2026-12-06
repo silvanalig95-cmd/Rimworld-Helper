@@ -34,6 +34,13 @@ Work in progress and the next steps are in `docs/HANDOFF.md`: read it first.
   December 2026: "the gods aren't really the major priority since they are very rare to come ... go by what is most
   common, like visitor camps, people events ... putting gods further down below"): the most common first (visitors and
   camps, the peoples' events), the gods near the end.
+  The player's go, 6 December 2026: "start working on the content ... not expansion ... all the content we already
+  have, that we continuously now improve this and build up on it and integrate it into the world much more, give it more
+  meaning, more interaction, more immersion. That should be the design philosophy until further notice when it comes to
+  expanding content. And I want you to start off with the gods". So content work is under way, the gods first (their
+  places, and how they act: "a higher power that has intentions and also character ... not ... constant god events popping
+  up all the time. They should be selective, and it should make sense when they interact into the world, and it should
+  feel special"), then by how often the player meets a thing.
 - Looks matter (the player's rule since 3 December 2026: "I really care a lot about visual representations, how the menus
   are designed, that it's using, I don't know, visually distinctive displays and using also the games. Resources, for
   example ... when it says, it costs that much silver ... show the silver symbol as well next to it. So it's easily
