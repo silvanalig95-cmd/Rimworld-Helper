@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.439.0</version>
+        <date>6 December 2026</date>
+        <title>Visitors' nights and days, and their shopping</title>
+        <points>
+          <li>Visitors and caravans who stay the night rent a free guest bed for silver, or lay out what their people carry: furs, a bedroll, a stone-framed bedroll or a tent.</li>
+          <li>A small fire is lit at their spot with one of them on watch in turns, and at first light they pack everything away and leave nothing behind.</li>
+          <li>A caravan's trader minds the trade, its guards take turns on watch by day, and hungry pack animals are fed.</li>
+          <li>Visitors buy a meal, animal feed or an evening drink they need from your market or Hospitality's shopping area and pay in silver.</li>
+          <li>Camps now and then use your tables, games and altar of their faith, and buy a meal when they run short.</li>
+          <li>A camp with someone hurt and no healer asks your doctor, who tends them for silver.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.438.0</version>
         <date>6 December 2026</date>
         <title>Groups on your land meet each other</title>

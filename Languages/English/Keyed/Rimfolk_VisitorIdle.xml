@@ -32,5 +32,9 @@
   <CC_Idle_Report_Cards0>playing cards with {0}.</CC_Idle_Report_Cards0>
   <CC_Idle_Report_Cards1>playing dice with {0}.</CC_Idle_Report_Cards1>
   <CC_Idle_Report_Cards2>playing a game of stones with {0}.</CC_Idle_Report_Cards2>
+  <CC_Idle_Report_Feed>feeding {0} from their pack.</CC_Idle_Report_Feed>
+  <CC_Idle_Report_Guard>keeping watch over their spot.</CC_Idle_Report_Guard>
+  <CC_Idle_Report_NightWatch>keeping watch by the fire.</CC_Idle_Report_NightWatch>
+  <CC_Idle_Report_Buy>looking over {0} to buy.</CC_Idle_Report_Buy>
 
 </LanguageData>

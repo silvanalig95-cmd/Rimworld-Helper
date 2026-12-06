@@ -45,6 +45,9 @@ namespace ColonyCouncil
         public static JobDef Rimfolk_IdleSing;
         public static JobDef Rimfolk_IdleSleep;
         public static JobDef Rimfolk_IdleCount;
+        public static JobDef Rimfolk_IdleMind;
+        public static JobDef Rimfolk_IdleWatch;
+        public static JobDef Rimfolk_IdleBuy;
 
         static IdleDefOf()
         {
@@ -441,14 +444,15 @@ namespace ColonyCouncil
             }
         }
 
-        private static IdleRole RoleOf(Pawn p, IdleGroup g)
+        private static IdleRole RoleOf(Pawn p, IdleGroup g, Lord lord)
         {
             if (p.trader?.traderKind != null || p.kindDef != null && p.kindDef.trader) return IdleRole.Trader;
             if (g == IdleGroup.Caravan)
                 switch (p.GetTraderCaravanRole())
                 {
                     case TraderCaravanRole.Trader: return IdleRole.Trader;
-                    case TraderCaravanRole.Guard: return IdleRole.Guard;
+                    // The guards take turns (NPC mind 3, NpcNights.GuardOnDuty): off watch, they do as the others do.
+                    case TraderCaravanRole.Guard: return NpcNights.GuardOnDuty(p, lord) ? IdleRole.Guard : IdleRole.Plain;
                 }
             return IdleRole.Plain;
         }
@@ -518,6 +522,10 @@ namespace ColonyCouncil
             if (d == IdleDoing.Shelter && !Raining(p.Map)) return false;
             if ((d == IdleDoing.Fire || d == IdleDoing.Warm) && !Lit(job?.targetB.Thing)) return false;
             if (d == IdleDoing.Fish && job != null && !CampLand.Fishable(p.Map, job.targetB.Cell)) return false;
+            // A watch ends with their turn: the night's by the fire, a caravan guard's by day.
+            if (d == IdleDoing.Watch && !NpcNights.OnFireWatch(p)
+                && !(g == IdleGroup.Caravan && p.GetTraderCaravanRole() == TraderCaravanRole.Guard && NpcNights.GuardOnDuty(p, lord)))
+                return false;
             return true;
         }
 
@@ -613,6 +621,13 @@ namespace ColonyCouncil
             public Apparel worn;
             public ThingWithComps weapon;
             public IntVec3 shade = IntVec3.Invalid, roof = IntVec3.Invalid, roofFace = IntVec3.Invalid;
+            /// <summary>
+            /// What they need and where to get it (NPC mind 3, NpcShop.Fill): feed of their own and their hungriest beast near
+            /// them; a stall of the colony's market that sells what they need, else the thing in Hospitality's shopping area.
+            /// </summary>
+            public Thing feed, shopItem;
+            public Pawn hungryAnimal;
+            public bool market;
         }
 
         /// <summary>What this visitor's idle moment is (the rules' facts and the places about them), or null with why not.</summary>
@@ -621,7 +636,7 @@ namespace ColonyCouncil
             whyNot = WhyNot(p, out var lord, out var g);
             if (whyNot != null) return null;
             var duty = p.mindState?.duty;
-            var role = RoleOf(p, g);
+            var role = RoleOf(p, g, lord);
             // Hospitality's guests reach out over the colony from where they stand, within their guest area.
             var focus = g != IdleGroup.Hospitality && duty != null && duty.focus.IsValid ? duty.focus.Cell : p.Position;
             return Build(p, lord, g, role, focus, IdleHoursMath.Reach(g, role), NpcMind.WantWith(p));
@@ -679,6 +694,8 @@ namespace ColonyCouncil
                 f.scoffer = false;
             }
             NpcMind.Fill(f, p);
+            // Their turn on watch (NPC mind 3): a caravan guard's by day, the night's by their group's fire.
+            f.onWatch = role == IdleRole.Guard || NpcNights.OnFireWatch(p);
             l.facts = f;
             l.places = PlacesOf(map);
             Others(l);
@@ -706,6 +723,8 @@ namespace ColonyCouncil
             f.water = l.fishSpots.Count > 0;
             f.worn = l.worn != null;
             f.silver = l.silver != null;
+            // What they need to buy, and whether the colony has it for them (NPC mind 3).
+            NpcShop.Fill(l);
             if (rain && f.underSky)
             {
                 l.roof = ShelterCell(l, out l.roofFace);
@@ -821,6 +840,8 @@ namespace ColonyCouncil
                 if (Lit(b) && PlaceOk(l, b, 4f))
                     l.fires.Add(b);
             if (f.group == IdleGroup.RimfolkVisit && VisitorCamp.FireOf(p) is Thing own && Lit(own)) l.ownFire = own;
+            // Their group's own fire for the night (NpcNights).
+            if (l.ownFire == null && NpcNights.FireOf(p) is Thing night && Lit(night)) l.ownFire = night;
             foreach (var b in pl.seats)
                 if (PlaceOk(l, b) && !ColonyHas(map, b, b.Position))
                     l.seats.Add(b);
@@ -1120,6 +1141,12 @@ namespace ColonyCouncil
             if (p == null) return null;
             int now = Now;
             int id = p.thingIDNumber;
+            // Their night first (NPC mind 3, NpcNights): the bed laid out at dusk, the fire built, all packed up at first light.
+            if (NpcNights.NightOf(p) != null && WhyNot(p, out _, out _) == null)
+            {
+                var night = NpcNights.JobFor(p);
+                if (night != null) return night;
+            }
             if (!anyway && nextLook.TryGetValue(id, out int next) && now < next && next - now < GenDate.TicksPerDay) return null;
             // Who they are and the chance first; what is about only when it comes to that.
             string why = WhyNot(p, out _, out var group);
@@ -1224,6 +1251,30 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>
+        /// A free seat at one of the colony's tables near them, and the table's cell to face (NPC mind 3, point 11: a camp's
+        /// people eating at the colony's table), by the visitors' rules of where they may go; null with none within
+        /// <paramref name="reach"/>.
+        /// </summary>
+        public static (IntVec3 seat, IntVec3 table)? ColonySeat(Pawn p, float reach)
+        {
+            if (p?.Map == null) return null;
+            try
+            {
+                var l = Build(p, p.GetLord(), IdleGroup.GameVisit, IdleRole.Plain, p.Position, reach, null);
+                foreach (var t in Spread(l, l.tables, b => b.Position, 5))
+                {
+                    var seat = TableSeat(l, t);
+                    if (seat.IsValid) return (seat, t.OccupiedRect().Cells.OrderBy(x => x.DistanceToSquared(seat)).First());
+                }
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("a seat at the colony's table", e);
+            }
+            return null;
+        }
+
         private static void Later(Pawn p, bool found, int stint)
         {
             if (nextLook.Count > 400) nextLook.Clear();
@@ -1322,6 +1373,9 @@ namespace ColonyCouncil
                 }
                 case IdleDoing.Sleep:
                 {
+                    // In their own bed for the night when it stands (NpcNights: laid out at dusk, or a guest bed rented); else on the ground.
+                    var bed = NpcNights.SleepJob(p);
+                    if (bed != null) return bed;
                     var cell = SleepCell(l);
                     if (!cell.IsValid) return null;
                     var job = JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleSleep, cell);
@@ -1360,10 +1414,62 @@ namespace ColonyCouncil
                     }
                     return null;
                 case IdleDoing.Animal:
+                {
+                    // A hungry beast of theirs fed from their own pack first (NPC mind 3); else the nearest brushed down.
+                    if (l.hungryAnimal != null && l.feed != null && p.CanReach(l.hungryAnimal, PathEndMode.Touch, Danger.Some))
+                    {
+                        var feed = JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleAnimal, l.hungryAnimal);
+                        feed.count = IdleHoursMath.AnimalFeed;
+                        feed.targetC = l.feed;
+                        return feed;
+                    }
                     foreach (var a in l.animals.OrderBy(a => a.Position.DistanceToSquared(p.Position)))
                         if (p.CanReach(a, PathEndMode.Touch, Danger.Some))
                             return JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleAnimal, a);
                     return null;
+                }
+                case IdleDoing.Mind:
+                {
+                    // The trader by their goods: beside one of their pack animals, else near the middle of their spot, ready for a buyer.
+                    if (IdleDefOf.Rimfolk_IdleMind == null) return null;
+                    foreach (var a in l.animals.Where(a => a.RaceProps.packAnimal).OrderBy(a => a.Position.DistanceToSquared(p.Position)).Take(3))
+                    {
+                        var c = NextTo(l, a);
+                        if (c.IsValid) return JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleMind, c, a);
+                    }
+                    foreach (var c in GenRadial.RadialCellsAround(l.focus, 3f, true).InRandomOrder().Take(12))
+                        if (StandOk(l, c, false))
+                            return JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleMind, c, c == l.focus ? (c + p.Rotation.FacingCell).ClampInsideMap(l.map) : l.focus);
+                    return null;
+                }
+                case IdleDoing.Watch:
+                {
+                    if (IdleDefOf.Rimfolk_IdleWatch == null) return null;
+                    var map = l.map;
+                    // The night's watch by their group's fire, looking out from it (NpcNights).
+                    var fire = NpcNights.FireOf(p);
+                    if (fire != null && NpcNights.OnFireWatch(p))
+                    {
+                        var c = RingCell(l, fire, false);
+                        if (c.IsValid)
+                        {
+                            var night = JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleWatch, c, (c + (c - fire.Position)).ClampInsideMap(map));
+                            night.count = IdleHoursMath.WatchNight;
+                            return night;
+                        }
+                    }
+                    // A guard's turn: at the edge of their spot, looking out.
+                    foreach (var c in GenRadial.RadialCellsAround(l.focus, 7f, false).Where(c => c.DistanceTo(l.focus) >= 4f).InRandomOrder().Take(20))
+                        if (StandOk(l, c, false))
+                        {
+                            var job = JobMaker.MakeJob(IdleDefOf.Rimfolk_IdleWatch, c, (c + (c - l.focus)).ClampInsideMap(map));
+                            job.count = IdleHoursMath.WatchDay;
+                            return job;
+                        }
+                    return null;
+                }
+                case IdleDoing.Buy:
+                    return NpcShop.BuyJob(l);
                 case IdleDoing.Play:
                 {
                     var route = PlayRoute(l);

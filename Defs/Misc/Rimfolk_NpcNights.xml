@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The nights of the people staying on the map, by their means (NPC mind 3, Source/ColonyCouncil/Visitors/NpcNights.cs;
+    the rules in NpcNightMath.cs): at dusk each lays out what they carry (the game's bedroll or double bedroll, Alpha
+    Memes' stone-framed ones, a tent with Vanilla Factions Expanded - Classical; furs on the ground for a tribe), or walks
+    to a free guest bed of the colony's and pays for it (Hospitality); one of the watch builds a small fire. At first light
+    it is all packed up again and the fire put out; nothing of theirs is left behind.
+  -->
+
+  <JobDef>
+    <defName>Rimfolk_NightLay</defName>
+    <driverClass>ColonyCouncil.JobDriver_NightLay</driverClass>
+    <reportString>laying out their bed for the night.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_NightPack</defName>
+    <driverClass>ColonyCouncil.JobDriver_NightPack</driverClass>
+    <reportString>packing up their bed.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!--
+    The colony's doctors tend a camp's hurt who asked for them, lying in their camp bed, with the colony's plainest
+    medicine; the camp pays in silver for each tend (Source/ColonyCouncil/Camps/CampDoctor.cs). After the colony's own
+    patients.
+  -->
+  <WorkGiverDef>
+    <defName>Rimfolk_TendCamper</defName>
+    <label>tend a camp's hurt who asked</label>
+    <giverClass>ColonyCouncil.WorkGiver_TendCamper</giverClass>
+    <workType>Doctor</workType>
+    <priorityInType>40</priorityInType>
+    <verb>tend</verb>
+    <gerund>tending</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

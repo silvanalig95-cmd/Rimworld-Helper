@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 900; modelled: 900; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,525 KB** after a year, **4,480 KB** after two, **5,104 KB** after five.
+Saved collections found: 903; modelled: 903; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,529 KB** after a year, **4,483 KB** after two, **5,107 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -178,6 +178,7 @@ Rimfolk's part of the save, roughly: **3,525 KB** after a year, **4,480 KB** aft
 | `Building/BuildPriority.cs:levels` | blueprints and frames with a build priority set, per map, until built or cancelled | while | 40 | 40 | 40 | 3.5 |
 | `Building/RoomRearranger.cs:orders` | per map: a room's furniture moves still to be carried out, gone once done, called off or after 15 days (Building/RoomRearranger.cs) | fixed | 30 | 30 | 30 | 3.5 |
 | `Building/Suggest/Suggestions.cs:declinedKeys` | suggestions set aside with Not this, SuggestMath.DeclinedKept at most; those for some days let go when over | fixed | 80 | 80 | 80 | 3.5 |
+| `Camps/NpcMind.cs:nights` | the nights of the groups staying on the colony's maps now (NPC mind 3: their beds, their fire, the watch), gone by the next afternoon or when they leave; never more than 24 (NpcNightMath.MaxNights) | fixed | 4 | 4 | 4 | 3.5 |
 | `Diplomacy/DiplomacyBook.cs:wards` | per home: wards and hostages either way, WardMath.MaxPerHome at most, each dropped once they are home again | cap | 4 | 4 | 4 | 3.5 |
 | `Gods/Saints/SaintsBook.cs:feared` | who took their faith's damned to heart, once each, SaintsMath.MaxFeared | cap | 18 | 36 | 90 | 3.5 |
 | `Integrations/SocialInteractions.cs:bestFriends` | Caps.BestFriendPairs, known pawns | cap | 12 | 24 | 60 | 3.5 |
@@ -895,6 +896,8 @@ Rimfolk's part of the save, roughly: **3,525 KB** after a year, **4,480 KB** aft
 | `Storylines/Storylines.cs:wet` | per storyline: hours in the rain, one per crate of the factor's (counted under lines) | fixed | 8 | 8 | 8 | (in its record) |
 | `Trade/TradeRecord.cs:lines` | per good: its newest trades, TradeMarketMath.MaxLinesPerGood at most (counted under goods) | fixed | 5 | 5 | 5 | (in its record) |
 | `UI/DilemmaLog.cs:plays` | per dilemma record (counted under dilemmas) | fixed | 4 | 4 | 4 | (in its record) |
+| `Visitors/NpcNights.cs:beds` | per night: a bed each, 14 at most (counted under nights) | fixed | 14 | 14 | 14 | (in its record) |
+| `Visitors/NpcNights.cs:watch` | per night: those taking turns at the watch by the fire (counted under nights) | fixed | 8 | 8 | 8 | (in its record) |
 | `Wishes/Kept.cs:things` | per watch (counted under watches) | fixed | 2 | 2 | 2 | (in its record) |
 | `Wishes/Wish.cs:coSigners` | per open wish (counted under wishes) | fixed | 2 | 2 | 2 | (in its record) |
 | `Wishes/Wish.cs:petitionMet` | per open want in a petition: those of it met before (counted under wishes) | fixed | 2 | 2 | 2 | (in its record) |

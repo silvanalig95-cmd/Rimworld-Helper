@@ -487,6 +487,7 @@ namespace ColonyCouncil
     {
         public static DutyDef Council_CampLife;
         public static JobDef Council_CampEat;
+        public static JobDef Council_CampEatColony;
         public static JobDef Council_CampCook;
         public static JobDef Council_CampButcher;
         public static JobDef Council_CampTend;

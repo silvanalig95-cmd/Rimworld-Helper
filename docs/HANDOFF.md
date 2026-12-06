@@ -2736,6 +2736,66 @@ most sense." So, in this order, three builds at a time:
   events" in the middle) and a warring people's camp beside another (about a third of days) about right; should siding
   with the right side in a theft also bring a small gift from them, beyond goodwill; should the visitors' sicknesses
   also pass to colonists who talk with them; build the hunt together and the fair day next?
+  **Built (6 December 2026, released 0.439.0, NPC mind 3, the player's go): D and point 11, the visitors' nights and days, their shopping,
+  and the camps at the colony's things.**
+  Nights (13, `Visitors/NpcNights.cs`, the plain rules in `NpcNightMath.cs`): the game's visitors and caravans,
+  Rimfolk's visits camped out of doors and parties waiting at the gate, when they stay the night (planned between 7 and
+  11 in the evening, never while the map is in danger), each get a bed by their means (`NpcNightMath.FormFor`): a free
+  guest bed of Hospitality's rented for silver at the fee the player set on it (read by name, 15 when it can't be read;
+  walked to, the silver set down beside it, claimed as the game claims a bed; a caravan pays from its trader's purse,
+  never while the colony is trading with them; a bed set free costs nothing), else what their people carry, laid out
+  near their spot by themselves (job `Rimfolk_NightLay`): furs for a tribe (the game's bedroll in bear, wolf, fox or
+  plain leather), the game's bedroll for the others in leather, cloth or synthread by their age, a double bedroll for a
+  couple of the same group, Alpha Memes' stone-framed ones (`AM_StoneBedroll`, `AM_DoubleStoneBedroll`) for a medieval
+  people, VFE Classical's `VFEC_Tent` for a medieval group with the means (a caravan with pack beasts, a titled one),
+  each by name with the game's bedroll in its place when the mod is off; 14 beds a group at most. Where two grown-ups or
+  more sleep out with no fire of their own, peoples up to the industrial age build a small campfire in the middle, and
+  one keeps watch by it in turns, guards first (`IdleDoing.Watch`, job `Rimfolk_IdleWatch`). They lie down in their own
+  bed (`Patch_NightRest` on `JobGiver_GetRest.TryGiveJob`, and Rimfolk's visitors' rest giver). At first light (6 to 10)
+  each packs their own (`Rimfolk_NightPack`), the fire is put out and its ash left, a rented bed given back; whatever is
+  still out by one in the afternoon, or when they set off or leave, goes with them. Nothing is left behind. Quiet
+  Wonders' ember, dust, smoke and glint as each is laid, lit, packed or paid, else the game's sparks and dust; a line
+  said now and then (15%). Their day (14): a caravan's trader minds the trade at their spot (`IdleDoing.Mind`,
+  `Rimfolk_IdleMind`); its guards keep watch by day in turns (`NpcNightMath.GuardOnDuty`: one guard from 6 to 22, two or
+  more in four-hour turns with half of them on watch, the turns moving round from day to day; off watch they do as the
+  others do); a hungry pack animal is fed from their own feed, or feed bought, before any brushing (`IdleDoing.Animal`,
+  the feed's own eating effect); and what they need is bought (below). Games, mending, sharpening and a friend among the
+  colonists were already among the idle hours (NPC mind 1 and 2) and stay as they were; walks stay a small part of the
+  day. The line for minding the trade and the watch comes now and then (8%), not each time. Shopping
+  (`Visitors/NpcShop.cs`, rules in `NpcShopMath.cs`, `IdleDoing.Buy`, job `Rimfolk_IdleBuy`): every grown visitor buys
+  when they need something and carry none of their own: a meal when getting hungry (food below 0.45), feed for a hungry
+  animal of theirs (8 a beast), a drink of an evening (about a third of evenings, where their ways allow it); from the
+  colony's market stalls (RimMarket, through the visitors' own market buying, `VisitorTrade.NeedJob`, in
+  `VisitorTradeNeeds.cs`) or, with Hospitality on, from what lies in its shopping area (the guest's own area, else the
+  map's default one, read by name), paid at the market value in silver set down where it lay, then eaten, drunk or fed
+  (`CC_NpcShop_Bought`). Too dear, they leave it, said now and then. Camps (11): a camp living on the map now and then
+  sits at the colony's tables for a meal by day (`Council_CampEatColony`; 35% with no table of their own, 15% with one),
+  plays at the colony's games (35%) and prays at its altar when it is of their faith (50%), within 40 cells, by the
+  visitors' own rules for the colony's things (`IdleHours.WantJob`, `ColonySeat`); buys a meal from the market or the
+  shopping area when short (`NpcShop.CampMealJob`, from its own purse, `Camp.CoinFor`); and, with one of its own hurt
+  and no healer of its own, asks the colony's doctor (`Camps/CampDoctor.cs`): a message says so, the hurt one lies down
+  in a camp bed, a colonist with Doctor work takes it as ordinary work (`WorkGiver_TendCamper`, def
+  `Rimfolk_TendCamper`, the colony's cheapest medicine in its home area), and each tend is paid in silver by the
+  medicine's value and the doctor's skill (`NpcShopMath.DoctorFee`: the medicine, 4, and 1.5 a level, 5 at least), set
+  down by the doctor (`Patch_CampDoctorPaid` on `TendUtility.DoTend`; `CC_CampDoctor_Paid`, or `Unpaid` when their
+  silver has run out). The ask lapses after 12 hours or once they are well. New: `NightForm`, `NightFacts`,
+  `NpcNightMath`, `NpcNights`, `NightBed`, `NpcNight`, `JobDriver_NightLay`, `JobDriver_NightPack`, `Patch_NightRest`;
+  `BuyNeed`, `ShopFacts`, `NpcShopMath`, `NpcShop`; `VisitorTradeNeeds.cs` (VisitorTrade's buying for a need);
+  `CampDoctor`, `WorkGiver_TendCamper`, `Patch_CampDoctorPaid`; defs in `Defs/Misc/Rimfolk_NpcNights.xml`,
+  `Rimfolk_VisitorIdle.xml` and `Council_Camp_Misc.xml`, words in `Keyed/Rimfolk_NpcNights.xml`, lines in
+  `Rimfolk_Pool_VisitorIdle.xml`. Saved: `NpcMindBook.nights` (a group's night, its beds and its watch; 24 nights at
+  most), modelled in `Tools/save_estimate.py`; the doctor's asks and the camps' meal looks are kept in memory only (they
+  lapse within hours). Left out: buying medicine (camps ask the doctor, visitors carry their own); NPC mind 4 (their
+  footprint, clutter, help offered and asked, a rare theft) and 5 (groups meeting, peoples at war), as the brief said;
+  Hospitality's guests don't buy by these rules (Hospitality's own shopping does it for them), nor a feast's guests (the
+  feast feeds them); Rimfolk's guests indoors keep their rooms and camps their own tents and beds; the tents and stone
+  bedrolls are the visitors' own things and don't wait for the colony's research. Not seen in the game. Tests:
+  NpcNightTests (182: the rules, every def named found in the player's active mods, the day's doings, the shop and
+  doctor math, the seams in the camps, the defs, the words and the lines); CampStoreTests' anchor follows the new
+  `CampWork.Eat`. Questions for the player: should the visitors' tents and stone-framed bedrolls wait until the colony
+  has the research for them; is the doctor's fee right per tend, or better once a stay; should a camp with no bed (furs
+  on the ground) also ask for the doctor; should Hospitality's guests also buy a meal or a drink by these rules; is a
+  tent right only for a caravan with pack beasts or a titled one.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

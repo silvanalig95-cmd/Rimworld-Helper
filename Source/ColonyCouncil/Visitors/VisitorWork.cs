@@ -283,6 +283,12 @@ namespace ColonyCouncil
                 var bed = VisitorBeds.SleepJob(pawn);
                 if (bed != null) return bed;
             }
+            else
+            {
+                // Out of doors, their own night (NPC mind 3, NpcNights): their bed laid out first, then to bed in it.
+                var night = NpcNights.JobFor(pawn) ?? NpcNights.SleepJob(pawn);
+                if (night != null) return night;
+            }
             var job = base.TryGiveJob(pawn);
             if (job == null || job.def != JobDefOf.LayDown || indoors) return job;
             if (!job.targetA.HasThing && VisitorWork.OutsideOk(job.targetA.Cell, pawn.Map)) return job;

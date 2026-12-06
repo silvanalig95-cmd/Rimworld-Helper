@@ -67,7 +67,13 @@ namespace ColonyCouncil
         /// <summary>A night's sleep on the ground near their spot, when tired.</summary>
         Sleep,
         /// <summary>The greedy counting the coin in their purse.</summary>
-        Count
+        Count,
+        /// <summary>The trader minding the trade: by their goods and pack animals, ready for a buyer (NPC mind 3).</summary>
+        Mind,
+        /// <summary>On watch: a caravan's guard at their turn by day, or the one at the group's fire at night (NPC mind 3).</summary>
+        Watch,
+        /// <summary>Something they need bought from the colony: a meal, a drink of an evening, feed for a hungry beast; at its market stall or from what lies in Hospitality's shopping area (NPC mind 3).</summary>
+        Buy
     }
 
     /// <summary>The kind of group a visitor is with, for their idle hours.</summary>
@@ -186,6 +192,15 @@ namespace ColonyCouncil
         public float mood = -1f;
         /// <summary>The doing that meets the thing they came for, while it's open.</summary>
         public IdleDoing want;
+
+        // Their day and night by their means (NPC mind 3, Visitors/NpcNights.cs, NpcShop.cs).
+        /// <summary>Their turn on watch now: a guard's by day, the night's at the group's fire.</summary>
+        public bool onWatch;
+        /// <summary>What they need to buy now, and somewhere to buy it from (Hospitality's shopping area or the colony's market).</summary>
+        public BuyNeed need;
+        public bool shop;
+        /// <summary>One of their animals near them gone hungry, and feed of their own to give it.</summary>
+        public bool hungryAnimal, ownFeed;
     }
 
     /// <summary>
@@ -532,13 +547,28 @@ namespace ColonyCouncil
                     if (f.role == IdleRole.Guard) return "on watch";
                     return f.canTalk ? null : "can't sing";
                 case IdleDoing.Sleep:
-                    // The game's visitors, a caravan's people and a party waiting the night at the gate sleep on the ground;
-                    // Rimfolk's visits, envoys, feast guests and Hospitality's guests have beds or a bedtime of their own.
+                    // The game's visitors, a caravan's people and a party waiting the night at the gate sleep out (in what
+                    // they carry, laid out at dusk: NpcNights); Rimfolk's visits, envoys, feast guests and Hospitality's guests
+                    // have beds or a bedtime of their own.
                     if (f.group != IdleGroup.GameVisit && f.group != IdleGroup.Caravan && f.group != IdleGroup.Waiting) return "their own beds or bedtime";
+                    if (f.onWatch) return "their turn on watch";
                     return f.role != IdleRole.Plain ? "on duty (the trader stays up for the trade, a guard on watch)" : null;
                 case IdleDoing.Count:
                     if (!grown) return "a child";
                     return f.role != IdleRole.Plain ? "on duty" : null;
+                case IdleDoing.Mind:
+                    return f.role == IdleRole.Trader ? null : "not the trader";
+                case IdleDoing.Watch:
+                    if (!grown) return "a child";
+                    return f.onWatch ? null : "not their turn on watch";
+                case IdleDoing.Buy:
+                    if (!grown) return "a child (the grown buy for them)";
+                    // Hospitality's guests shop by its own rules; a feast's guests are fed by it.
+                    if (f.group == IdleGroup.Hospitality) return "Hospitality's guests shop by its own rules";
+                    if (f.group == IdleGroup.Feast) return "the feast feeds them";
+                    if (f.role == IdleRole.Trader) return "the trader keeps to the trade";
+                    if (f.onWatch) return "on watch";
+                    return f.canHandle ? null : "can't carry it";
                 default:
                     return null;
             }
@@ -621,6 +651,8 @@ namespace ColonyCouncil
                     if (!f.animal || night || h < 6) return 0f;
                     x = 0.9f;
                     if (f.child) x *= 1.5f;
+                    // A hungry animal of theirs and feed to give it: seen to first (NPC mind 3).
+                    if (f.hungryAnimal && f.ownFeed && !f.child) x *= 3f;
                     break;
                 case IdleDoing.Play:
                     return Day(h) && h < 20 ? 3f : 0f;
@@ -701,6 +733,22 @@ namespace ColonyCouncil
                     x = 0.5f;
                     if (Evening(h)) x *= 1.3f;
                     break;
+                case IdleDoing.Mind:
+                    // The trader mostly keeps to the trade by their goods, less in the small hours.
+                    x = night ? 1f : 2.5f;
+                    break;
+                case IdleDoing.Watch:
+                    // Their turn on watch comes before anything else of their own.
+                    return f.onWatch ? 5f : 0f;
+                case IdleDoing.Buy:
+                    if (!f.shop || night) return 0f;
+                    switch (f.need)
+                    {
+                        case BuyNeed.Meal: return MealHour(h) ? 3f : 2f;
+                        case BuyNeed.Feed: return 1.5f;
+                        case BuyNeed.Drink: return Evening(h) ? 1f : 0f;
+                        default: return 0f;
+                    }
                 default:
                     return 0f;
             }
@@ -802,6 +850,7 @@ namespace ColonyCouncil
                 case IdleDoing.Play:
                 case IdleDoing.Nap:
                 case IdleDoing.Sleep:
+                case IdleDoing.Watch:
                     return true;
                 default:
                     return false;
@@ -943,6 +992,10 @@ namespace ColonyCouncil
                 case IdleDoing.Sing: return (600, 1200);
                 case IdleDoing.Sleep: return (GenDateTicksPerHour * 4, GenDateTicksPerHour * 8);
                 case IdleDoing.Count: return (700, 1400);
+                case IdleDoing.Mind: return (1800, 3400);
+                case IdleDoing.Watch: return (1500, 3000);
+                // A look over what lies there before it is bought.
+                case IdleDoing.Buy: return (250, 500);
                 default: return (600, 1200);
             }
         }
@@ -975,7 +1028,7 @@ namespace ColonyCouncil
 
         // ---------------- The forms a doing takes ----------------
 
-        /// <summary>How many forms a doing has (its job's count): a book their own or the colony's, a walk's end, petting or fetch, a letter or a journal, a target or shadow sparring, a blade, a bow or a gun, cards, dice or stones.</summary>
+        /// <summary>How many forms a doing has (its job's count): a book their own or the colony's, a walk's end, petting or fetch, a letter or a journal, a target or shadow sparring, a blade, a bow or a gun, cards, dice or stones; an animal brushed or fed; a guard's watch by day or the night's by the fire.</summary>
         public static int Forms(IdleDoing d)
         {
             switch (d)
@@ -984,6 +1037,8 @@ namespace ColonyCouncil
                 case IdleDoing.Pet:
                 case IdleDoing.Write:
                 case IdleDoing.Train:
+                case IdleDoing.Animal:
+                case IdleDoing.Watch:
                     return 2;
                 case IdleDoing.Sharpen:
                 case IdleDoing.Cards:
@@ -997,6 +1052,9 @@ namespace ColonyCouncil
 
         /// <summary>The forms of a read: the colony's book where it lies, or one of their own.</summary>
         public const int ReadColony = 0, ReadOwn = 1;
+
+        /// <summary>The forms of seeing to their animal: brushed down, or fed from their own pack; of a watch: a guard's by day, the night's by the fire.</summary>
+        public const int AnimalBrush = 0, AnimalFeed = 1, WatchDay = 0, WatchNight = 1;
 
         /// <summary>The ends of a walk: round the paths, to a garden, to a grave, to a view.</summary>
         public const int WalkPaths = 0, WalkGarden = 1, WalkGrave = 2, WalkView = 3;
@@ -1034,7 +1092,7 @@ namespace ColonyCouncil
                 case IdleDoing.Stars: return "stars";
                 case IdleDoing.Art: return "art";
                 case IdleDoing.Pray: return "pray";
-                case IdleDoing.Animal: return "animal";
+                case IdleDoing.Animal: return form == AnimalFeed ? "feed" : "animal";
                 case IdleDoing.Play: return "play";
                 case IdleDoing.OwnDrug: return drink ? "drink" : "smoke";
                 case IdleDoing.Pipe: return "pipe";
@@ -1051,6 +1109,9 @@ namespace ColonyCouncil
                 case IdleDoing.Cards: return form == 1 ? "dice" : form == 2 ? "stones" : "cards";
                 case IdleDoing.Sing: return "sing";
                 case IdleDoing.Count: return "count";
+                case IdleDoing.Mind: return "trade";
+                case IdleDoing.Watch: return form == WatchNight ? "nightwatch" : "guard";
+                case IdleDoing.Buy: return "buy";
                 default: return null;
             }
         }
@@ -1066,6 +1127,10 @@ namespace ColonyCouncil
                 case IdleDoing.Nap:
                 case IdleDoing.Sleep:
                     return 0f;
+                // The trader's and the watch's stints come one after another: a word now and then, not with each.
+                case IdleDoing.Mind:
+                case IdleDoing.Watch:
+                    return 0.08f;
                 default: return 0.2f;
             }
         }

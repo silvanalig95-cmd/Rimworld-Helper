@@ -371,6 +371,40 @@
     </modExtensions>
   </JobDef>
 
+  <!-- The trader minding the trade by their goods and pack animals, ready for a buyer (NPC mind 3). -->
+  <JobDef ParentName="Rimfolk_IdleBase">
+    <defName>Rimfolk_IdleMind</defName>
+    <reportString>minding the trade.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.VisitIdleExtension">
+        <doing>Mind</doing>
+      </li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- On watch: a caravan guard's turn at the edge of their spot, or the night's turn by their group's fire, looking out (NPC mind 3). -->
+  <JobDef ParentName="Rimfolk_IdleBase">
+    <defName>Rimfolk_IdleWatch</defName>
+    <reportString>keeping watch.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.VisitIdleExtension">
+        <doing>Watch</doing>
+        <social>Quiet</social>
+      </li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- Something they need looked over where it lies in Hospitality's shopping area, then bought and paid for (NPC mind 3, NpcShop). -->
+  <JobDef ParentName="Rimfolk_IdleBase">
+    <defName>Rimfolk_IdleBuy</defName>
+    <reportString>buying something they need.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.VisitIdleExtension">
+        <doing>Buy</doing>
+      </li>
+    </modExtensions>
+  </JobDef>
+
   <!-- A few chips of wood flying from a knife: whittling, smaller and slower than sawing planks. -->
   <EffecterDef>
     <defName>Rimfolk_Whittle</defName>

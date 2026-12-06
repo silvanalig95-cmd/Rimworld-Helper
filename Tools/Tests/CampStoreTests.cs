@@ -160,7 +160,7 @@ public static class CampStoreTests
         C(!CampDayMath.PutsAwayFirst(true, false, true, true), "not while they pack up to go");
         string work = File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "Camps", "CampWork.cs"));
         int putAway = work.IndexOf("camp.PutAwayJob(pawn)", StringComparison.Ordinal), chosen = work.IndexOf("return camp.Chosen(pawn, own, part);", StringComparison.Ordinal),
-            eat = work.IndexOf("var meal = Eat(camp, pawn);", StringComparison.Ordinal), sleep = work.IndexOf("Sleep(camp, pawn)", StringComparison.Ordinal);
+            eat = work.IndexOf("var meal = Eat(camp, pawn", StringComparison.Ordinal), sleep = work.IndexOf("Sleep(camp, pawn)", StringComparison.Ordinal);
         C(putAway > 0 && chosen > putAway && eat > 0 && eat < putAway && sleep > 0 && sleep < putAway,
             "in their day the goods are put away after a meal and sleep and before the fire, a talk or the day's work");
         C(work.Contains("camp.StoreGoingUp && camp.Here.Count(o => o != pawn && camp.DoingOf(o) == CampDoing.Build) < 2"), "a store going up for their goods is built first, by two of them at most");

@@ -10,6 +10,11 @@
     target), spar (with their shadow), archery, fish, catch (said when a fish comes out), mend, sharpen (a blade), bow, gun,
     cards, dice, stones (a tribal people's game), sing, count (a greedy one counting their own silver), and giveway (said to
     one of the colony's people they give a game or a seat up to).
+    Their day and night by their means (NPC mind 3, Visitors/NpcNights.cs, NpcShop.cs), each said now and then, not every
+    time: trade (the trader minding the trade), guard (a caravan guard's turn on watch), nightwatch (the night's turn by
+    their fire), buy (something they need, bought), dear (it costs more than they have), feed (a hungry beast of theirs fed
+    from their pack), lightfire, laytent, layfurs, laybed (their night laid out at dusk), rent (a guest bed paid for), and
+    packup (at first light).
     Tagged by their people's age (theirLowtech, theirHightech) and calling (their:herders), as Rimfolk_VisitorLines, and
     another mod's people Rimfolk knows by their own tag (folk:darkelves, the Stormriders' dark elves: Rimfolk_ForeignPeoples).
   -->
@@ -148,6 +153,35 @@
         <li>[sing] I'll sing something quietly, I hope nobody minds.</li>
         <li>[sing] This is a song we sing at home.</li>
         <li>[sing,theirLowtech] My mother used to sing this one to us.</li>
+        <li>[trade] If anyone wants to buy, I'm right here.</li>
+        <li>[trade] I'll stay by the goods in case someone comes to trade.</li>
+        <li>[trade] Business is slow, but someone will come by.</li>
+        <li>[guard] I'll keep an eye on the road while the others rest.</li>
+        <li>[guard] It's my turn on watch, so I'll stand over here.</li>
+        <li>[guard] Someone has to keep watch, and today it's me.</li>
+        <li>[nightwatch] I'll sit up by the fire and keep watch for a few hours.</li>
+        <li>[nightwatch] You get some sleep, I'll watch the fire.</li>
+        <li>[nightwatch] It's quiet out there, but I'll keep watching anyway.</li>
+        <li>[buy] I need to buy something before we move on.</li>
+        <li>[buy] Let's see what they have and what it costs.</li>
+        <li>[buy] My own supplies have run out, so I'll have to buy some.</li>
+        <li>[dear] That costs more than I have on me.</li>
+        <li>[dear] I can't afford that, so I'll leave it.</li>
+        <li>[feed] Here, eat this, the grazing is poor around here.</li>
+        <li>[feed] Easy now, there's enough for you.</li>
+        <li>[feed] You've carried a lot today, so you get some of the feed.</li>
+        <li>[lightfire] I'll get a small fire going for the night.</li>
+        <li>[lightfire] Pass me some of that wood and I'll light the fire.</li>
+        <li>[laytent] I'll put the tent up here, the ground is flat enough.</li>
+        <li>[laytent] Help me with the tent before it gets dark.</li>
+        <li>[layfurs] I'll lay my furs out here by the fire.</li>
+        <li>[layfurs] The ground is dry here, so this is where I'll sleep.</li>
+        <li>[laybed] I'll lay my bedroll out here for the night.</li>
+        <li>[laybed] This spot will do for the night.</li>
+        <li>[rent] Here's the silver for the bed, thank you.</li>
+        <li>[rent] A real bed for the night is worth the price.</li>
+        <li>[packup] Time to pack up, we have a long way to go.</li>
+        <li>[packup] I'll roll this up and put it back on the pack.</li>
         <li>[giveway] Go ahead, it's yours, I was only using it while it was free.</li>
         <li>[giveway] Sorry, I'll get out of your way.</li>
         <li>[giveway] Here, you have it, I'm done.</li>

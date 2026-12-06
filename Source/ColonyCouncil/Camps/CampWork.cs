@@ -117,8 +117,15 @@ namespace ColonyCouncil
             // A meal they carry, else one cooked at their fire taken first (CampMake.cs).
             if (food != null && food.CurLevelPercentage < NpcRhythmMath.MealBelow(part, rhythm) && (Camp.MealsOf(pawn) > 0 || camp.MealsLying > 0))
             {
-                var meal = Eat(camp, pawn);
+                var meal = Eat(camp, pawn, part);
                 if (meal != null) return camp.Doing(pawn, CampDoing.Eat, meal);
+            }
+            // Hungry with no meal of their own or at their fire: one bought from the colony, at its market or from its shopping
+            // area, by day (NPC mind 3, NpcShop).
+            if (food != null && food.CurLevelPercentage < NpcRhythmMath.MealBelow(part, rhythm) && part != CampHour.Night && Camp.MealsOf(pawn) == 0 && camp.MealsLying == 0)
+            {
+                var buy = NpcShop.CampMealJob(camp, pawn);
+                if (buy != null) return camp.Doing(pawn, CampDoing.Eat, buy);
             }
             // The last walk before they go comes before anything but hunger and exhaustion (CampLook.cs).
             if (pawn == camp.walker && camp.WalkActive && (rest == null || rest.CurLevelPercentage > 0.1f))
@@ -170,6 +177,9 @@ namespace ColonyCouncil
                 // One of their own hurt: their healer sees to them first (CampMind.cs).
                 var ownTend = TendOwnJob(camp, pawn);
                 if (ownTend != null) return camp.Doing(pawn, CampDoing.Chores, ownTend);
+                // Hurt, with no healer of their own: to their bed, asking for the colony's doctor, paid in silver (CampDoctor.cs).
+                var askDoctor = CampDoctor.AskJob(camp, pawn);
+                if (askDoctor != null) return camp.Doing(pawn, CampDoing.Rest, askDoctor);
                 // An errand into the colony an ask or a request sent them on (CampRequests.cs).
                 var errand = camp.ErrandJob(pawn);
                 if (errand != null) return errand;
@@ -212,11 +222,21 @@ namespace ColonyCouncil
 
         // ---------------- Needs ----------------
 
-        /// <summary>A meal: at their table where they have one (a seat facing it), else by the fire; one cooked at their fire taken first when they carry none.</summary>
-        private static Job Eat(Camp camp, Pawn pawn)
+        /// <summary>
+        /// A meal: at their table where they have one (a seat facing it), else by the fire; one cooked at their fire taken
+        /// first when they carry none. Now and then by day at a free seat at the colony's table near them, more often with no
+        /// table of their own (NPC mind 3, point 11).
+        /// </summary>
+        private static Job Eat(Camp camp, Pawn pawn, CampHour part)
         {
             if (Camp.MealsOf(pawn) == 0) return camp.TakeMealJob(pawn);
             var at = camp.SeatAtTable(pawn);
+            if (NpcMind.On && part != CampHour.Night && camp.phase == CampPhase.Living && !camp.Hostile && CampDefOf.Council_CampEatColony != null
+                && Rand.Chance(NpcShopMath.ColonyTableChance(at.HasValue)))
+            {
+                var colony = IdleHours.ColonySeat(pawn, NpcShopMath.ColonyReach);
+                if (colony.HasValue) return JobMaker.MakeJob(CampDefOf.Council_CampEatColony, colony.Value.seat, colony.Value.table);
+            }
             if (at.HasValue) return JobMaker.MakeJob(CampDefOf.Council_CampEat, at.Value.seat, at.Value.table);
             return JobMaker.MakeJob(CampDefOf.Council_CampEat, SitCell(camp, pawn), camp.FireCell);
         }
@@ -830,7 +850,7 @@ namespace ColonyCouncil
             var def = job.def;
             try
             {
-                if (def == CampDefOf.Council_CampEat) EatMeal(pawn);
+                if (def == CampDefOf.Council_CampEat || def == CampDefOf.Council_CampEatColony) EatMeal(pawn);
                 else if (def == CampDefOf.Council_CampCook)
                 {
                     camp.lastCookDay = GenDate.DaysPassed;

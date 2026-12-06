@@ -387,6 +387,10 @@ MODEL = {
     "Camps/NpcMeet.cs:meetings": ("fixed", 12, 600, "thefts and standoffs under way between groups on the land, gone when they end, at most 12 (NpcMeetMath.MaxMeetings)"),
     "Camps/NpcMeet.cs:sideA": ("fixed", 6, P, "a standoff's fighters on one side, at most six, only while it lasts (counted per meeting)"),
     "Camps/NpcMeet.cs:sideB": ("fixed", 6, P, "the other side's fighters, likewise"),
+    "Camps/NpcMind.cs:nights": ("fixed", 4, 900, "the nights of the groups staying on the colony's maps now (NPC mind 3: their beds, their fire, the watch), "
+                                "gone by the next afternoon or when they leave; never more than 24 (NpcNightMath.MaxNights)"),
+    "Visitors/NpcNights.cs:beds": ("fixed", 14, 60, "per night: a bed each, 14 at most (counted under nights)"),
+    "Visitors/NpcNights.cs:watch": ("fixed", 8, V, "per night: those taking turns at the watch by the fire (counted under nights)"),
     "Camps/Camp.cs:plans": ("while", 120, 200, "what the camp builds (a bed each, the hut or tents, a windbreak, tables and seats, lights, its spots, the picket, the stash: CampBuildMath), "
                                              "and what it adds over its stay (seats round the fire, a lean-to's posts, a pen's fences, a rack, a bench, an altar, a banner, a latrine, "
                                              "a second store: CampGrow.cs, about thirty more), while the camp stays"),

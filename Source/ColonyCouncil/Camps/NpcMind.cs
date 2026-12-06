@@ -121,6 +121,8 @@ namespace ColonyCouncil
         public List<NpcKnown> known = new List<NpcKnown>();
         /// <summary>Groups whose stay was made shorter or longer (once a stay), and those whose parting was told.</summary>
         public List<int> shifted = new List<int>(), told = new List<int>();
+        /// <summary>The nights of the groups sleeping out on the map: their beds, their fire, their watch (Visitors/NpcNights.cs).</summary>
+        public List<NpcNight> nights = new List<NpcNight>();
 
         [Unsaved] private Dictionary<int, NpcStay> index;
 
@@ -208,12 +210,16 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref known, "known", LookMode.Deep);
             Scribe_Collections.Look(ref shifted, "shifted", LookMode.Value);
             Scribe_Collections.Look(ref told, "told", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.Saving) nights.RemoveAll(n => n == null);
+            Scribe_Collections.Look(ref nights, "nights", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 stays ??= new List<NpcStay>();
                 known ??= new List<NpcKnown>();
                 shifted ??= new List<int>();
                 told ??= new List<int>();
+                nights ??= new List<NpcNight>();
+                nights.RemoveAll(n => n == null);
                 stays.RemoveAll(s => s == null);
                 known.RemoveAll(k => k == null);
                 index = null;
@@ -679,6 +685,9 @@ namespace ColonyCouncil
         /// <summary>Why they are at what they're doing, in a few words, when their mind sent them (a want, an old face, their mood); null when it's their plain choice.</summary>
         public static string WhyFor(Pawn p)
         {
+            // Their night and their needs (NPC mind 3): their turn on watch, the bed they paid for, what they went to buy.
+            string day = On ? NpcNights.WhyFor(p) ?? NpcShop.WhyFor(p) : null;
+            if (day != null) return day;
             var s = On ? StayOf(p) : null;
             var job = p?.CurJob;
             if (s == null || job == null) return null;
@@ -798,6 +807,8 @@ namespace ColonyCouncil
             }
             // Give and take: visitors run to a fire in the open (NpcGiveTake.cs).
             NpcGiveTake.VisitorsHour();
+            // Their nights by their means (NPC mind 3): beds laid out at dusk, packed at first light (Visitors/NpcNights.cs).
+            NpcNights.Hour(book, groups.Where(kv => kv.Value.camp == null).Select(kv => (kv.Key, kv.Value.lord, kv.Value.people.Select(x => x.p).ToList())).ToList(), now);
             // Gone between two looks without being seen to set off: what they remember is kept, quietly.
             foreach (var s in book.stays.Where(s => s != null && !s.leaving && now - s.seen > GenDate.TicksPerHour * 2).ToList())
                 Remember(book, s, NpcMindMath.Parting(s.mood, s.Met, s.Wants), now);
@@ -993,6 +1004,23 @@ namespace ColonyCouncil
             /// <summary>Everyone whose stay counts (a feast's guests of every people), when not just this group.</summary>
             public List<Pawn> who;
             public Action<int> apply;
+        }
+
+        /// <summary>Ticks left of a group's stay as its own clock has it (EndOf), or -1 when that isn't known.</summary>
+        internal static int StayLeft(Lord lord, List<Pawn> people, int now)
+        {
+            if (lord == null || people == null || people.Count == 0) return -1;
+            try
+            {
+                var g = new Group { lord = lord, faction = lord.faction };
+                foreach (var p in people) g.people.Add((null, p));
+                var end = EndOf(g, now);
+                return end == null ? -1 : Math.Max(0, end.left);
+            }
+            catch
+            {
+                return -1;
+            }
         }
 
         /// <summary>

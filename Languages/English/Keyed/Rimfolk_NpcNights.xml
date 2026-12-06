@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The nights of the people staying on the map, by their means (Source/ColonyCouncil/Visitors/NpcNights.cs). -->
+  <CC_NpcNight_Rented>{PAWN_nameDef} of {FACTION} rented one of the colony's guest beds for the night and paid {COUNT} silver.</CC_NpcNight_Rented>
+  <CC_NpcNight_RentedFree>{PAWN_nameDef} of {FACTION} took one of the colony's free guest beds for the night.</CC_NpcNight_RentedFree>
+  <CC_NpcNight_Why_Guard>it is their turn on watch over the caravan</CC_NpcNight_Why_Guard>
+  <CC_NpcNight_Why_NightWatch>it is their turn at the night's watch by the fire</CC_NpcNight_Why_NightWatch>
+  <CC_NpcNight_Why_Rented>they paid {COUNT} silver for this guest bed</CC_NpcNight_Why_Rented>
+  <CC_NpcNight_Report_Fire>building a small fire for the night.</CC_NpcNight_Report_Fire>
+  <CC_NpcNight_Report_Rent>going to the guest bed they are renting.</CC_NpcNight_Report_Rent>
+  <CC_NpcNight_Report_Lay>laying out their bed for the night.</CC_NpcNight_Report_Lay>
+  <CC_NpcNight_Report_PutOut>putting out the fire.</CC_NpcNight_Report_PutOut>
+  <CC_NpcNight_Report_Pack>packing up their bed.</CC_NpcNight_Report_Pack>
+
+  <!-- What they buy from the colony when they need it (Source/ColonyCouncil/Visitors/NpcShop.cs). -->
+  <CC_NpcShop_Bought>{PAWN_nameDef} of {FACTION} bought {THING} from the colony's shopping area for {COUNT} silver.</CC_NpcShop_Bought>
+  <CC_NpcShop_Why_Meal>they are hungry and have no food of their own</CC_NpcShop_Why_Meal>
+  <CC_NpcShop_Why_Drink>they would like a drink this evening</CC_NpcShop_Why_Drink>
+  <CC_NpcShop_Why_Feed>their animals are hungry and they have no feed</CC_NpcShop_Why_Feed>
+
+  <!-- The colony's doctor for a camp's hurt, paid in silver (Source/ColonyCouncil/Camps/CampDoctor.cs). -->
+  <CC_CampDoctor_Asked>{PAWN_nameDef} of {FACTION} is hurt, and their camp has no healer who can help. They are lying in their camp bed and ask for one of the colony's doctors, and will pay in silver.</CC_CampDoctor_Asked>
+  <CC_CampDoctor_Paid>{PAWN_nameDef} of {FACTION} paid {DOCTOR_nameDef} {COUNT} silver for the tending.</CC_CampDoctor_Paid>
+  <CC_CampDoctor_Unpaid>{PAWN_nameDef} had no silver left to pay {DOCTOR_nameDef} for the tending.</CC_CampDoctor_Unpaid>
+
+</LanguageData>

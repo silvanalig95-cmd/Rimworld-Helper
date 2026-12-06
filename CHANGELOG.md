@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Visitors' nights and days, and their shopping
+
+*6 December 2026, version 0.439.0*
+
+- Visitors and caravans who stay the night rent a free guest bed for silver, or lay out what their people carry: furs, a bedroll, a stone-framed bedroll or a tent.
+- A small fire is lit at their spot with one of them on watch in turns, and at first light they pack everything away and leave nothing behind.
+- A caravan's trader minds the trade, its guards take turns on watch by day, and hungry pack animals are fed.
+- Visitors buy a meal, animal feed or an evening drink they need from your market or Hospitality's shopping area and pay in silver.
+- Camps now and then use your tables, games and altar of their faith, and buy a meal when they run short.
+- A camp with someone hurt and no healer asks your doctor, who tends them for silver.
+
 ## Groups on your land meet each other
 
 *6 December 2026, version 0.438.0*
