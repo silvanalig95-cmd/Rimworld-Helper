@@ -932,16 +932,6 @@ namespace ColonyCouncil
                     GUI.DrawTextureWithTexCoords(shift == 0f && lower == 0f ? at : new Rect(at.x + shift, at.y + lower, at.width, at.height), tex, uv);
                 }
 
-                // A band of a mask across the picture, from <from> to <to> (shares of the picture's height from its top).
-                void Band(Texture2D tex, Color c, float alpha, float from, float to)
-                {
-                    if (tex == null || alpha <= 0.004f || to <= from) return;
-                    float y0 = at.yMax - (1f - from - uv.y) / uv.height * at.height, y1 = at.yMax - (1f - to - uv.y) / uv.height * at.height;
-                    c.a = Mathf.Clamp01(alpha);
-                    GUI.color = c;
-                    GUI.DrawTextureWithTexCoords(new Rect(at.x, y0, at.width, y1 - y0), tex, new Rect(uv.x, 1f - to, uv.width, to - from));
-                }
-
                 // A light from one side laid over the person at a strength: their picture lit (made once), so the light adds.
                 void Light(bool fromLeft, byte r, byte g, byte bl, float k, float alpha)
                 {
@@ -1094,9 +1084,9 @@ namespace ColonyCouncil
                     int mv = ver % 5;
                     PortraitPersonMath.MoonColour(ver, out byte r, out byte g, out byte bl);
                     float time = mv == 4 ? 0.7f + 0.3f * Mathf.Clamp01(Mathf.Sin(t * 0.18f) * 2f) : 1f;
-                    // The person in the night's blue first (the page's (20,30,70) at 0.35), then the moon's light on their side.
-                    Mask(m.body, FxPaint(20, 30, 70), PortraitPersonMath.NightOnPerson * a);
+                    // The moon's light on their side, then the night's blue over the person (the page's (20,30,70) at 0.35), as the page draws them.
                     Light(mv % 2 == 1, r, g, bl, PortraitPersonMath.MoonLight, a * time);
+                    Mask(m.body, FxPaint(20, 30, 70), PortraitPersonMath.NightOnPerson * a);
                 });
 
                 // A fire's, flickering, from its side (both sides for a fire in front of them).

@@ -1706,7 +1706,7 @@ most sense." So, in this order, three builds at a time:
   fall-off, the person's own alpha), kept per light and colour (`StagedMasks.lit`, at most `LitMost` 6) and drawn over the
   picture at the light's strength, which by alpha blending gives the picture plus that much light: the fire at 0.6 with
   its flicker, dawn (255,200,150) at 0.45 and dusk (255,140,70) at 0.5 from the low sun's side, the moon (140,170,255) at
-  0.45 over the night's blue (20,30,70) laid on the person at 0.35 (`NightOnPerson`); each version its own colour (`SunLight`, `MoonColour`).
+  0.45 with the night's blue (20,30,70) laid over the person after it at 0.35 (`NightOnPerson`), as the page orders them; each version its own colour (`SunLight`, `MoonColour`).
   Wet: five slanted bands of sheen at 0.22 drifting at the page's pace (`Slant`). The snow cap thicker as it settles.
   Frost at 0.95 on the top, the rims and the sides. Sick: the face (a new head mask, `PersonMasks.head`) greened at 0.32
   (150,185,120), the body only at 0.08. Bleeding: a cut on the head, blood running down from it and a stain where it

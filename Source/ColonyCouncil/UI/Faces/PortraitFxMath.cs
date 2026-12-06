@@ -130,30 +130,39 @@ namespace ColonyCouncil
             float rain = Clamp(s.rain / 1.5f, 0f, 1f), snow = Clamp(s.snow / 1.5f, 0f, 1f), wind = Math.Max(0f, s.wind);
             bool night = s.sun < 0.25f, day = s.sun > 0.5f;
 
-            // The weathers of their own: drawn as what they are, not as plain rain.
+            // The weathers of their own: drawn as what they are, not as plain rain. A psychic or healing rain at its usual rate
+            // (1) at full, as the preview page drew them; a raging wind's debris and dark gusts as a hurricane's without its rain.
             bool psychic = w.Contains("psychicrain") || w.Contains("psychicstorm") || Cond("PsychicRain");
             bool healing = w.Contains("healingrain") || Cond("VEE_FertileRainsGameCondition") || w.Contains("fertilerains");
             bool hurricane = w.Contains("hurricane");
             bool ashRain = w.Contains("volcanicashrain"), ash = !ashRain && w.Contains("volcanicash");
             if (hurricane) t[(int)PortraitFx.Hurricane] = 1f;
-            else if (psychic) t[(int)PortraitFx.PsychicRain] = Math.Max(0.45f, rain);
-            else if (healing) t[(int)PortraitFx.HealingRain] = Math.Max(0.4f, rain);
-            else if (ashRain)
+            else
             {
-                t[(int)PortraitFx.AshRain] = 1f;
-                t[(int)PortraitFx.Rain] = 0.6f * rain;
+                if (GaleOnly(s.weather, s.conditions)) t[(int)PortraitFx.Hurricane] = 0.8f;
+                if (psychic) t[(int)PortraitFx.PsychicRain] = Math.Max(0.6f, Clamp(s.rain, 0f, 1f));
+                else if (healing) t[(int)PortraitFx.HealingRain] = Math.Max(0.6f, Clamp(s.rain, 0f, 1f));
+                else if (ashRain)
+                {
+                    t[(int)PortraitFx.AshRain] = 1f;
+                    t[(int)PortraitFx.Rain] = 0.6f * rain;
+                }
+                else t[(int)PortraitFx.Rain] = RainLevel(s.rain, s.weather);
             }
-            else t[(int)PortraitFx.Rain] = RainLevel(s.rain, s.weather);
             if (ash) t[(int)PortraitFx.AshRain] = 0.75f;
             if (w.Contains("hail") || Cond("Council_Hail")) t[(int)PortraitFx.Hail] = 1f;
             if (w.Contains("petalstorm")) t[(int)PortraitFx.PetalStorm] = 1f;
             if ((w.Contains("rainbow") || Cond("DoubleRainbow")) && s.sun > 0.3f) t[(int)PortraitFx.Rainbow] = 1f;
 
-            // Snow by its strength; driven into a whiteout in a blizzard, a whiteout, or hard snow in a gale.
-            t[(int)PortraitFx.Snow] = snow;
-            if (w.Contains("whiteout") || Cond("VEE_Whiteout")) t[(int)PortraitFx.Whiteout] = 0.85f;
-            else if (w.Contains("blizzard")) t[(int)PortraitFx.Whiteout] = 0.6f;
-            else if (snow > 0.6f && wind > 1f) t[(int)PortraitFx.Whiteout] = Clamp((wind - 1f) * 0.5f, 0f, 0.35f);
+            // Snow by its strength (hard snow near full, a blizzard full); the air whitened as the preview page did above three
+            // quarters of full, thicker in a whiteout or a blizzard, or in hard snow in a gale.
+            float snowLevel = SnowLevel(s.snow, s.weather);
+            t[(int)PortraitFx.Snow] = snowLevel;
+            float white = Clamp((snowLevel - 0.75f) * 3.1f, 0f, 0.78f);
+            if (w.Contains("whiteout") || Cond("VEE_Whiteout")) white = Math.Max(white, 0.85f);
+            else if (w.Contains("blizzard")) white = Math.Max(white, 0.6f);
+            if (snow > 0.6f && wind > 1f) white = Math.Max(white, Clamp((wind - 1f) * 0.5f, 0f, 0.35f));
+            t[(int)PortraitFx.Whiteout] = white;
 
             // Darkness that is not the night's: the anomaly's, the long night, the forsaken nights.
             float dark = 0f;
@@ -168,31 +177,27 @@ namespace ColonyCouncil
             bool wet = rain > 0.5f || snow > 0.3f;
             if (s.season == 2 && s.trees > 0 && s.temp > -10f)
                 t[(int)PortraitFx.Leaves] = Clamp(0.3f + 0.1f * Math.Min(s.trees, 6) + 0.15f * Math.Min(wind, 1.5f), 0f, 1f) * (wet ? 0.5f : 1f);
+            // Spring petals as many as the preview page's (22) where a few trees or flowers grow, fewer by a single one.
             if (s.season == 0 && s.trees + s.flowers > 0 && s.temp > 4f && rain < 0.6f && snow < 0.05f)
-                t[(int)PortraitFx.Petals] = Clamp(0.35f + 0.08f * Math.Min(s.trees + s.flowers, 6), 0f, 0.85f);
+                t[(int)PortraitFx.Petals] = Clamp(0.55f + 0.1f * Math.Min(s.trees + s.flowers, 5), 0f, 1f);
             if (Cond("Council_Fireflies") && night) t[(int)PortraitFx.Fireflies] = 1f;
             else if (night && !s.dry && s.temp > 14f && rain < 0.3f && snow <= 0f && (s.season == 1 || s.season == 0 && s.temp > 18f))
-                t[(int)PortraitFx.Fireflies] = 0.6f;
+                t[(int)PortraitFx.Fireflies] = 0.7f;
             if (night && s.lightNear && s.temp > 8f && s.season != 3 && rain < 0.4f && snow <= 0f) t[(int)PortraitFx.Moths] = 0.8f;
-            if (w.Contains("dust") || w.Contains("sand")) t[(int)PortraitFx.Dust] = 0.8f;
+            if (w.Contains("dust") || w.Contains("sand")) t[(int)PortraitFx.Dust] = 1f;
             else if (s.dry && wind > 0.6f && rain < 0.05f && snow < 0.05f) t[(int)PortraitFx.Dust] = Clamp(0.3f + (wind - 0.6f) * 1.2f, 0f, 1f);
 
             // The sky's light: cloud shadows on a cloudy or a partly cloudy day, the low sun, moonlight on a clear night, an
             // aurora (the game's, or now and then far from the equator), an eclipse, a toxic sky, a heat wave's shimmer.
             bool clouded = w.Contains("overcast") || w.Contains("fog") || w.Contains("pall") || w.Contains("darkness") || w.Contains("forsaken");
             float clear = (clouded ? 0.3f : 1f - 0.75f * Clamp(rain * 2f + snow * 2f, 0f, 1f)) * SunThrough(s.skyCut);
-            if (day && rain < 0.05f && snow < 0.05f && !clouded && s.skyCut < 0.3f)
-            {
-                if (w == "cloudy") t[(int)PortraitFx.CloudShadows] = 0.8f;
-                else if (w.Contains("windy")) t[(int)PortraitFx.CloudShadows] = 0.6f;
-                else if (w == "clear" && DayChance(s.day, 17) < 0.35f) t[(int)PortraitFx.CloudShadows] = 0.5f;
-            }
+            if (day && rain < 0.05f && snow < 0.05f && !clouded) t[(int)PortraitFx.CloudShadows] = CloudShadows(s.weather, s.day, s.skyCut);
             t[(int)PortraitFx.LowSun] = LowSun(s.sun) * clear;
             // Moonlight only as the moon gives it: by its face tonight and how high it stands (the player, 5 December 2026, of
             // a portrait at eight in the evening: "it's supposed to be night, and it's like a flashlight basically on every
             // image ... only have it really in few occasions where the moon is actually super high").
             float dusk = Clamp((0.12f - s.sun) / 0.12f, 0f, 1f), moonUp = Clamp(s.moon, 0f, 1f) * MoonHeight(s.hour);
-            if (dark <= 0f) t[(int)PortraitFx.Moonlight] = dusk * 0.7f * moonUp * clear;
+            if (dark <= 0f) t[(int)PortraitFx.Moonlight] = dusk * MoonFull * moonUp * clear;
             if (s.sun < 0.1f && rain < 0.05f && snow < 0.3f && !clouded)
             {
                 if (Cond("Aurora")) t[(int)PortraitFx.Aurora] = 1f;
@@ -211,7 +216,7 @@ namespace ColonyCouncil
             // The moon's light on the person only under a half or full moon well up in the sky, strongest at a full moon near midnight.
             if (dark <= 0f) t[(int)PortraitFx.MoonRim] = dusk * Clamp((moonUp - MoonRimFrom) / (1f - MoonRimFrom), 0f, 1f) * clear;
             // Raining on them now: wet at once, by the rain's strength.
-            if (rain > 0.15f || t[(int)PortraitFx.Hurricane] > 0f || t[(int)PortraitFx.HealingRain] > 0f || t[(int)PortraitFx.PsychicRain] > 0f)
+            if (rain > 0.15f || hurricane || t[(int)PortraitFx.HealingRain] > 0f || t[(int)PortraitFx.PsychicRain] > 0f)
                 t[(int)PortraitFx.Wet] = Math.Max(t[(int)PortraitFx.Wet], Clamp(0.4f + rain, 0f, 1f));
             return t;
         }
@@ -305,6 +310,35 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// How hard it snows in the picture (0 to 1), from the weather's snow rate and its name: the game's gentle snow (0.6)
+        /// about half, its hard snow (1.2) near full, a blizzard or a whiteout full (the preview page: light below 0.3, snow,
+        /// a blizzard from three quarters).
+        /// </summary>
+        public static float SnowLevel(float rate, string weather)
+        {
+            float r = Clamp(rate / 1.3f, 0f, 1f);
+            if (r <= 0f) return 0f;
+            string w = (weather ?? "").ToLowerInvariant();
+            return w.Contains("blizzard") || w.Contains("whiteout") ? Clamp(rate / 0.6f, 0f, 1f) : r;
+        }
+
+        /// <summary>A raging wind (Vanilla Expanded's) without a hurricane: its debris and dark gusts drawn as a hurricane's, but no rain of its own.</summary>
+        public static bool GaleOnly(string weather, ICollection<string> conditions) =>
+            conditions != null && conditions.Contains("VEE_RagingWind") && (weather ?? "").IndexOf("hurricane", StringComparison.OrdinalIgnoreCase) < 0;
+
+        /// <summary>
+        /// Cloud shadows on a day without rain or snow: a cloudy day's at full (the preview page's), a windy day's a little
+        /// fainter, half of the clear days partly cloudy. Under a sky so dark that the land is all in shade (the weather's sky
+        /// and Dynamic Atmosphere's clouds taking more than 0.4 of the light) they fade out, as no single shadow shows there.
+        /// </summary>
+        public static float CloudShadows(string weather, int day, float skyCut)
+        {
+            string w = (weather ?? "").ToLowerInvariant();
+            float level = w == "cloudy" ? 1f : w.Contains("windy") ? 0.85f : w == "clear" && DayChance(day, 17) < 0.5f ? 0.7f : 0f;
+            return level * Clamp((0.7f - skyCut) / 0.3f, 0f, 1f);
+        }
+
+        /// <summary>
         /// How much of the open sky's light the weather takes away as the map is drawn (0 none, at most 0.85): the weather's
         /// sky colour against a clear sky's at the same hour (<paramref name="skyLum"/>, <paramref name="clearLum"/>), and
         /// Dynamic Atmosphere's cloud shadows (their cover times their darkness, at the strength it draws them) and its haze
@@ -356,6 +390,9 @@ namespace ColonyCouncil
 
         /// <summary>The moon's light on the person begins above this (its face times its height): a half moon only near midnight, a full moon from about nine to three.</summary>
         public const float MoonRimFrom = 0.55f;
+
+        /// <summary>Moonlight at its brightest: a full moon at midnight under a clear sky.</summary>
+        public const float MoonFull = 0.7f;
 
         /// <summary>
         /// How much direct sun comes through for the sun's own light (the low sun, a rim of light, moonlight): all under a clear
@@ -472,9 +509,9 @@ namespace ColonyCouncil
         /// <summary>
         /// How many of an effect's pieces (drops, flakes, leaves) are about at a level: the pieces after that many finish what
         /// they are doing (fall out of the picture, burn out) and are not sent again, so an effect thins out as it goes and
-        /// fills in as it comes, never all at once.
+        /// fills in as it comes, never all at once. A version meant to have none (<paramref name="most"/> 0) has none.
         /// </summary>
-        public static int Active(float level, int most) => level <= 0.01f ? 0 : Math.Max(1, Math.Min(most, (int)Math.Round(Clamp(level, 0f, 1f) * most)));
+        public static int Active(float level, int most) => level <= 0.01f || most <= 0 ? 0 : Math.Max(1, Math.Min(most, (int)Math.Round(Clamp(level, 0f, 1f) * most)));
 
         // ---------------- Versions ----------------
 
@@ -513,70 +550,176 @@ namespace ColonyCouncil
 
         // ---------------- Numbers the effects draw with ----------------
 
-        // The rain's drops by depth (far, middle, near), at the preview page's level (5 December 2026): a downpour's near drops
-        // about three picture heights a second, as many and as strong as its front layer; the far ones finer, slower and fainter.
-        private static readonly int[] rainMost = { 90, 60, 56 };
-        private static readonly float[] rainSpeed = { 1f, 1.4f, 2.1f }, rainLength = { 0.045f, 0.07f, 0.1f }, rainWidth = { 0.0035f, 0.005f, 0.008f }, rainAlpha = { 0.32f, 0.44f, 0.62f };
+        // ---------------- The preview page's weather (6 December 2026) ----------------
+        // The player: "Please ensure all the effects are really shown exactly the way as in the preview as much as you can ...
+        // the whole atmosphere, it's much more realistic in this preview." The page's picture is 400 by 500; its numbers are
+        // kept here as shares of the picture's width and height, so a portrait of any size draws them alike.
 
         /// <summary>
-        /// One of rain's three depths (0 far behind the person, 1 behind, 2 in front) at full strength in a version: how many
-        /// drops, how fast they fall (picture heights a second), how long and how wide their streaks (a share of the picture's
-        /// width) and how strong. Heavier rain is more, longer and faster drops; the versions are a fine even rain, long heavy
-        /// streaks, rain with big drops, a light silver rain, a gusty one, and one that comes in sheets.
+        /// The preview page's rain at a strength (0 to 1), in front of the person or behind them (its two layers): how many drops
+        /// it keeps, how fast they fall (picture heights a second, each drop 0.8 to 1.2 of that), how long their streaks (picture
+        /// heights), how strong, and how wide (picture widths). It sends its drops over a frame 1.6 picture widths wide and from
+        /// above the picture, so about <see cref="PageRainSeen"/> of them are over the picture at a time.
         /// </summary>
-        public static void RainDepth(int depth, int version, float level, out int most, out float speed, out float length, out float width, out float alpha)
+        public static void PageRain(bool front, float strength, out float count, out float speed, out float length, out float alpha, out float width)
         {
-            level = Clamp(level, 0f, 1f);
-            int d = Math.Max(0, Math.Min(2, depth));
-            float many = 1f, fast = 1f, longer = 1f, wider = 1f, strong = 1f;
-            switch (version)
-            {
-                case 1:
-                    longer = 1.5f;
-                    fast = 1.15f;
-                    many = 0.8f;
-                    break;
-                case 2:
-                    wider = 1.5f;
-                    longer = 0.8f;
-                    many = 0.75f;
-                    break;
-                case 3:
-                    strong = 0.75f;
-                    wider = 0.8f;
-                    fast = 0.9f;
-                    break;
-                case 5:
-                    many = 1.15f;
-                    break;
-            }
-            most = (int)Math.Round(rainMost[d] * many);
-            speed = rainSpeed[d] * fast * (0.6f + 0.75f * level);
-            length = rainLength[d] * longer * (0.55f + 0.6f * level);
-            width = rainWidth[d] * wider;
-            alpha = rainAlpha[d] * strong * (0.35f + 0.65f * level);
+            float s = Clamp(strength, 0f, 1f);
+            count = (20f + 220f * s) * (front ? 1f : 0.6f);
+            speed = (1f + 1.8f * s) * (front ? 1.2f : 0.7f);
+            length = (0.012f + 0.044f * s) * (front ? 1.3f : 0.7f);
+            alpha = (0.22f + 0.4f * s) * (front ? 1f : 0.55f);
+            width = front ? 1f / 300f : 1f / 450f;
+        }
+
+        /// <summary>The share of the preview page's drops over its picture at a time (counted on the page itself: 0.55 to 0.58 at any strength and wind).</summary>
+        public const float PageRainSeen = 0.57f;
+
+        /// <summary>How much of the rain's line sprite reads as a solid line: its middle half solid, its edges faint.</summary>
+        public const float LineCore = 0.65f;
+
+        // The rain by version, each about 1 over the versions as they come (RainVersion): how many drops, how long, how wide and
+        // how strong. A fine even rain; long heavy streaks; big drops; a light silver rain; a gusty one; one in sheets. How fast
+        // each falls is its motion's (Motion).
+        private static readonly float[] rainMany = { 1f, 0.9f, 0.85f, 1.1f, 1.05f, 1.15f }, rainLonger = { 1f, 1.25f, 0.85f, 0.9f, 1f, 0.95f };
+        private static readonly float[] rainWider = { 1f, 1f, 1.45f, 0.85f, 1f, 1f }, rainStrong = { 1f, 1.05f, 1.1f, 0.85f, 1f, 1f };
+
+        // The page's back layer split into two depths behind the person: a farther one (55% of its drops) finer, slower and
+        // fainter, a nearer one (45%) the other way, together the page's; then its front layer, and its back layer whole (for
+        // the rains drawn at one depth behind the person).
+        private static readonly float[] rainShare = { 0.55f, 0.45f, 1f, 1f }, rainDepthK = { 0.85f, 1.18f, 1f, 1f }, rainDepthW = { 0.9f, 1.12f, 1f, 1f };
+
+        /// <summary>The rain's depth that is the preview page's whole back layer in one (<see cref="RainDepth"/>).</summary>
+        public const int RainBack = 3;
+
+        /// <summary>
+        /// One drop of rain at one of its depths (0 far behind the person, 1 behind, 2 in front; <see cref="RainBack"/> the page's
+        /// back layer whole), at a strength in a version: how fast it falls (picture heights a second), how long and how wide
+        /// its streak is drawn (shares of the picture's height and width; the line sprite drawn wider by its faint edges,
+        /// <see cref="LineCore"/>) and how strong. The page's layers: in front as its front, behind as its back.
+        /// </summary>
+        public static void RainDepth(int depth, int version, float strength, out float speed, out float length, out float width, out float alpha)
+        {
+            int d = Math.Max(0, Math.Min(RainBack, depth)), v = ((version % 6) + 6) % 6;
+            PageRain(d == 2, strength, out _, out speed, out length, out alpha, out width);
+            speed *= rainDepthK[d];
+            length *= rainDepthK[d] * rainLonger[v];
+            alpha *= rainDepthK[d] * rainStrong[v];
+            width *= rainDepthW[d] * rainWider[v] / LineCore;
         }
 
         /// <summary>
-        /// The slant of falling rain or snow in degrees (to the side the day's wind blows), from the map's wind: none in still
-        /// air, up to about 50 degrees in a gale, with slow gusts that a gusty version makes stronger.
+        /// How many drops of rain to keep at a depth, at a strength in a version, so that as many show over the picture as on
+        /// the preview page (its count times <see cref="PageRainSeen"/>): the game's drops are sent only over the frame the
+        /// slant needs, so fewer are lost there in still air and more on a slant (<see cref="RainSeen"/>). None as the strength
+        /// goes to nothing.
+        /// </summary>
+        public static float RainDrops(int depth, int version, float strength, float slant, float tall)
+        {
+            int d = Math.Max(0, Math.Min(RainBack, depth)), v = ((version % 6) + 6) % 6;
+            PageRain(d == 2, strength, out float count, out _, out float length, out _, out _);
+            return count * PageRainSeen * rainShare[d] * rainMany[v] * Smooth(0f, 0.1f, strength) / RainSeen(slant, tall, length);
+        }
+
+        /// <summary>
+        /// The room a pool of rain at a depth needs: the most drops any slant up to a hurricane's asks for at full strength in
+        /// the version with the most, and a little over.
+        /// </summary>
+        public static int RainRoom(int depth, float tall)
+        {
+            float most = 0f;
+            for (int slant = 0; slant <= 80; slant += 8) most = Math.Max(most, RainDrops(depth, 5, 1f, slant, tall));
+            return (int)Math.Ceiling(most * 1.15f) + 4;
+        }
+
+        /// <summary>
+        /// The share of the game's drops over the picture at a time: those placed over the slant's frame (<see cref="RainFrame"/>,
+        /// with room for the gusts) that fall over the picture itself, and the time each spends in it after coming in from just
+        /// above the frame.
+        /// </summary>
+        public static float RainSeen(float slant, float tall, float length)
+        {
+            tall = Clamp(tall, 0.5f, 3f);
+            RainFrame(Math.Abs(float.IsNaN(slant) ? 0f : slant) + RainFrameRoom, tall, out float left, out float right, out float top, out float bottom);
+            float down = bottom - top, len = Clamp(length, 0f, 0.5f);
+            return Clamp(1f / ((right - left) * down) * (down + len) / (down + RainEntry / 2f + len), 0.2f, 1f);
+        }
+
+        /// <summary>The degrees added to the slant for the frame the drops are sent over, so the gusts never leave a corner bare.</summary>
+        public const float RainFrameRoom = 8f;
+
+        /// <summary>How far above the frame a drop comes in (a share of the picture's height): each drop its own way in that.</summary>
+        public const float RainEntry = 0.12f;
+
+        /// <summary>
+        /// The slant of falling rain in degrees (to the side the day's wind blows), from the map's wind, as the preview page leant
+        /// it: 0.9 radians (52 degrees) for each 1 of the map's wind, with slow gusts of a quarter of that (more in a gusty version)
+        /// and a quick flutter; none in still air, never past 65 degrees.
         /// </summary>
         public static float Slant(float wind, float clock, int seed, bool gusty)
         {
             wind = Clamp(wind, 0f, 2.5f);
-            float baseDeg = Math.Min(48f, wind * 22f);
-            float gust = (float)(Math.Sin(clock * 0.45 + (seed & 255) * 0.1) * (gusty ? 0.45 : 0.22) + Math.Sin(clock * 1.6 + 1.3) * 0.06);
-            return Clamp(baseDeg * (1f + gust), 0f, 62f);
+            double rad = wind * 0.9 + Math.Sin(clock * 0.5 + (seed & 255) * 0.1) * (gusty ? 0.45 : 0.25) * wind + Math.Sin(clock * 1.7 + 1.3) * 0.06 * Math.Min(1.0, wind * 4.0);
+            return Clamp((float)(rad * 180.0 / Math.PI), 0f, 65f);
         }
 
         /// <summary>Which way the wind blows on a day, the same for everyone that day: true to the right.</summary>
         public static bool WindRight(int day) => DayChance(day, 3) < 0.5f;
 
         /// <summary>
-        /// How far sideways snow drifts each second, in picture widths: a little in still air, driven hard in a gale; flakes
-        /// sway as they fall.
+        /// How far sideways snow drifts each second, in picture widths, as on the preview page: the wind times 0.1 in light snow
+        /// up to 0.75 in a blizzard; flakes sway as they fall.
         /// </summary>
-        public static float SnowDrift(float wind, float level) => Clamp(wind, 0f, 2.5f) * (0.08f + 0.22f * Clamp(level, 0f, 1f));
+        public static float SnowDrift(float wind, float level) => Clamp(wind, 0f, 2.5f) * (0.1f + 0.65f * Clamp(level, 0f, 1f));
+
+        /// <summary>
+        /// The preview page's snow at a strength (0 to 1): how many flakes (30 in the lightest to 360 in a blizzard), how fast
+        /// they fall (picture heights a second, each flake 0.7 to 1.3 of that), and how big across (shares of the picture's
+        /// width, from <paramref name="smallest"/> to <paramref name="biggest"/>).
+        /// </summary>
+        public static void PageSnow(float strength, out float count, out float fall, out float smallest, out float biggest)
+        {
+            float s = Clamp(strength, 0f, 1f);
+            count = 30f + 330f * s;
+            fall = 0.08f + 0.12f * s;
+            smallest = 0.005f;
+            biggest = 0.013f;
+        }
+
+        // The snow's two sheets of flakes (PortraitFxSprites.SnowSheets): how many flakes on each tile, how wide a tile is behind
+        // the person and in front (picture widths; the second sheet's tiles smaller), how strongly each is drawn, and a flake's
+        // strength on it on average against the page's (0.88).
+        public static readonly int[] SnowSheetFlakes = { 34, 46 };
+        public const float SnowTileBack = 0.62f, SnowTileFront = 1.05f, SnowTileDense = 0.8f, SnowSheetBack = 0.55f, SnowSheetFront = 0.66f;
+        private const float SnowSheetFlake = 0.75f / 0.88f;
+
+        /// <summary>
+        /// How many flakes the snow's sheets show over the picture at a strength, counted by how strongly each is drawn against
+        /// the page's flakes: the first sheet behind and in front filling in with the snow, the second toward a blizzard
+        /// (<see cref="SheetShares"/>), bigger tiles and so fewer flakes where the version's flakes are bigger.
+        /// </summary>
+        public static float SnowSheetSeen(float strength, float big, float tall)
+        {
+            SheetShares(strength, 0.08f, 0.9f, out float first, out float second);
+            float seen = 0f;
+            for (int k = 0; k < 2; k++)
+            {
+                bool front = k == 1;
+                float tile = (front ? SnowTileFront : SnowTileBack) * Math.Max(0.3f, big), a = (front ? SnowSheetFront : SnowSheetBack) * SnowSheetFlake;
+                seen += a * tall * (first * SnowSheetFlakes[0] / (tile * tile) + second * SnowSheetFlakes[1] / (tile * tile * SnowTileDense * SnowTileDense));
+            }
+            return seen;
+        }
+
+        /// <summary>
+        /// How many flakes to keep moving on their own at a strength (behind the person and in front together): the page's
+        /// count less the flakes its sheets show, never under half of it, so most flakes fall and sway each their own way.
+        /// </summary>
+        public static float SnowFlakes(float strength, float big, float tall)
+        {
+            PageSnow(strength, out float count, out _, out _, out _);
+            count *= Smooth(0f, 0.08f, strength);
+            return Math.Max(0.45f * count, count - SnowSheetSeen(strength, big, tall));
+        }
 
         /// <summary>The colour of the low sun in a version: golden, rose, deep orange, pale, crimson, amber.</summary>
         public static void SunColour(int version, out byte r, out byte g, out byte b)
@@ -815,9 +958,74 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// How dark the picture's corners are drawn (0 to 0.42), as the preview page drew them: by the strongest weather or
-        /// dim sky on the picture now (rain, snow, the storms and the mods' weathers, the night's lights, a heat wave, a fire in
-        /// the dark); none under a clear, quiet sky. Darkness and sleep draw their own.
+        /// How dark the picture's corners are drawn, last over everything: with the backdrop alive always as the preview page
+        /// did (<see cref="PageCorners"/>, its gradient <see cref="CornerShade"/>), which is much of the page's atmosphere;
+        /// without it, only by the weather and the dim light on the picture (<see cref="Vignette"/>).
+        /// </summary>
+        public static float Corners(bool alive, float[] level) => alive ? PageCorners : Vignette(level);
+
+        /// <summary>How dark the preview page's corners are at their darkest (black at 0.45).</summary>
+        public const float PageCorners = 0.45f;
+
+        /// <summary>
+        /// Where a point of the picture is in the preview page's shading of the corners (0 none to 1 the darkest), from the
+        /// share across (<paramref name="x"/>) and down (<paramref name="y"/>) a picture <paramref name="tall"/> times as high as
+        /// wide: a radial gradient from a circle 0.35 widths round a point at the middle 0.45 down (clear inside it) to one 0.85
+        /// widths round the middle at half way down (darkest), as the page's canvas laid it.
+        /// </summary>
+        public static float CornerShade(float x, float y, float tall)
+        {
+            // The canvas's two-circle gradient: the largest t at which the point lies on the circle between the two.
+            double px = x - 0.5, py = (y - 0.45) * tall, dy = 0.05 * tall, r0 = 0.35, dr = 0.5;
+            double a = dy * dy - dr * dr, b = -2 * (py * dy + r0 * dr), c = px * px + py * py - r0 * r0;
+            double disc = b * b - 4 * a * c;
+            if (disc < 0) return 0f;
+            double q = Math.Sqrt(disc), t1 = (-b + q) / (2 * a), t2 = (-b - q) / (2 * a), t = Math.Max(t1, t2);
+            if (r0 + t * dr < 0) t = Math.Min(t1, t2);
+            return Clamp((float)t, 0f, 1f);
+        }
+
+        /// <summary>
+        /// How dark an unnatural darkness leaves a point of the picture, as the preview page drew it (0 to 1 of its darkest,
+        /// 0.93): a quarter dark round the head (half a width wide from a point at the middle 0.4 down), closing to black-dark
+        /// by half a width from it, so only the face is seen.
+        /// </summary>
+        public static float DarkAround(float x, float y, float tall)
+        {
+            double dx = x - 0.5, dy = (y - 0.4) * Clamp(tall, 0.5f, 3f), d = Math.Sqrt(dx * dx + dy * dy);
+            return (0.25f + 0.68f * Clamp((float)((d - 0.05) / 0.45), 0f, 1f)) / 0.93f;
+        }
+
+        /// <summary>How dark the preview page's unnatural darkness is at its edges.</summary>
+        public const float PageDark = 0.93f;
+
+        /// <summary>
+        /// Where one of the preview page's three cloud shadows is (<paramref name="i"/> 0 to 2), after the clouds have drifted
+        /// <paramref name="run"/> picture widths with the wind: its middle across (picture widths) and down (picture heights)
+        /// and its size (picture widths round), half to four fifths of a width at <paramref name="scale"/> 1. Each crosses from
+        /// out of sight on one side to out of sight on the other and comes round again elsewhere, never jumping where it shows;
+        /// it climbs or drops a little as it goes by the <paramref name="slant"/>.
+        /// </summary>
+        public static void CloudShadow(int i, float run, int seed, float scale, float slant, float tall, out float x, out float y, out float r)
+        {
+            scale = Clamp(scale, 0.3f, 2f);
+            float off = 0.8f * scale + 0.05f, lap = 1f + 2f * off;
+            double u = run + lap * (i / 3.0 + Phase(seed + 31 * i));
+            int k = (int)Math.Floor(u / lap);
+            float along = (float)(u - k * lap);
+            x = -off + along;
+            r = (0.5f + 0.3f * (Hash(seed, i, k) % 1000u) / 1000f) * scale;
+            float rise = (float)Math.Tan(Clamp(slant, -40f, 40f) * Math.PI / 180.0) * (along - lap / 2f) / Clamp(tall, 0.5f, 3f);
+            y = 0.1f + 0.8f * (Hash(seed, i + 7, k) % 1000u) / 1000f + rise;
+        }
+
+        /// <summary>How dark the middle of each of the preview page's cloud shadows is (it laid three, each fading out to its edge).</summary>
+        public const float PageCloud = 0.3f;
+
+        /// <summary>
+        /// How dark the picture's corners are drawn without the backdrop alive (0 to 0.42): by the strongest weather or dim sky
+        /// on the picture now (rain, snow, the storms and the mods' weathers, the night's lights, a heat wave, a fire in the
+        /// dark); none under a clear, quiet sky.
         /// </summary>
         public static float Vignette(float[] level)
         {
@@ -863,12 +1071,12 @@ namespace ColonyCouncil
                 case PortraitFx.Rain:
                     // A fine even rain; long streaks driven steeply, heavier and lighter in turn; big drops in drifting
                     // shafts as showers pass; a near-upright drizzle, wafting; a gusty rain whose angle swings; rain in
-                    // sweeping sheets.
+                    // sweeping sheets. Their leans about even either way, so on average the rain slants as the page's.
                     switch (v)
                     {
-                        case 1: return M(Mv.Straight, speed: 1.1f, slant: 14f, rhythm: Rh.Pulses, period: 7f, depth: 0.35f);
+                        case 1: return M(Mv.Straight, speed: 1.1f, slant: 8f, rhythm: Rh.Pulses, period: 7f, depth: 0.35f);
                         case 2: return M(Mv.Straight, slant: -6f, rhythm: Rh.Volleys, period: 9f, depth: 0.5f, pattern: Pt.Columns);
-                        case 3: return M(Mv.Sway, speed: 0.8f, sway: 0.025f, swayRate: 1.3f, slant: -16f);
+                        case 3: return M(Mv.Sway, speed: 0.9f, sway: 0.025f, swayRate: 1.3f, slant: -4f);
                         case 4: return M(Mv.Straight, slant: 4f, swing: 14f, swayRate: 0.55f, rhythm: Rh.Waves, period: 5f, depth: 0.3f);
                         case 5: return M(Mv.Straight, slant: 6f, swing: 4f, swayRate: 0.3f, rhythm: Rh.Pulses, period: 4f, depth: 0.25f, pattern: Pt.Sheets);
                         default: return M(Mv.Straight);

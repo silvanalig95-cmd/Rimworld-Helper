@@ -10,14 +10,15 @@ namespace ColonyCouncil
     /// The small pictures the large portrait's effects are drawn with (<see cref="PortraitFx"/>), made once by code the first
     /// time they are needed: white with their own soft edges, coloured as they are drawn. Several of each, so no two showers,
     /// falls of leaves or skies look alike: rain streaks, flakes (soft, star, clump), hailstones, five leaf shapes, four petal
-    /// shapes, moths, ash, twigs, lightning bolts, a rainbow (single and double), an aurora's curtain, clouds and haze, and the
-    /// soft glows and gradients the light is laid with. Where Quiet Wonders is on, its own leaves, petals, fireflies, moths
+    /// shapes, moths, ash, twigs, lightning bolts, a rainbow (single and double), an aurora's curtain, a cloud's shadow and
+    /// haze, and the soft glows and gradients the light is laid with. Where Quiet Wonders is on, its own leaves, petals, fireflies, moths
     /// and snow are added to them (its effects drawn with plain blending only, so none shows as a dark square).
     /// </summary>
     internal static class PortraitFxSprites
     {
-        public static Texture2D Streak, StreakSoft, Line, Dot, Soft, Bokeh, Star, Clump, Pellet, PelletRough, Twig, Smear, Curtain, SideGlow, TopFade, BottomFade, Vignette, Corners, Ring;
-        public static Texture2D[] Leaves, Petals, Moths, Ash, Bolts, Clouds, Hazes, Rainbows, RainSheets, SnowSheets;
+        public static Texture2D Streak, StreakSoft, Line, Dot, Soft, Bokeh, Star, Clump, Pellet, PelletRough, Twig, Smear, Curtain, SideGlow, TopFade, BottomFade, Vignette, Corners, Ring,
+            Blob, DarkAround;
+        public static Texture2D[] Leaves, Petals, Moths, Ash, Bolts, Hazes, Rainbows, SnowSheets;
 
         /// <summary>Quiet Wonders' own pictures for an effect, where it is on and found ("leaf", "petal", "firefly", "moth", "snow"); empty otherwise.</summary>
         public static readonly Dictionary<string, Texture2D[]> Wonders = new Dictionary<string, Texture2D[]>();
@@ -47,12 +48,15 @@ namespace ColonyCouncil
             var rnd = new System.Random(4711);
             Streak = A("Streak", 8, 64, (u, v) => Gauss(u, 0.32f) * Along(v));
             StreakSoft = A("StreakSoft", 12, 64, (u, v) => Gauss(u, 0.55f) * Along(v) * 0.85f);
-            // A raindrop's streak as the preview page drew it: a solid line, a little stronger at its foot.
-            Line = A("Line", 4, 32, (u, v) => (Mathf.Abs(u) < 0.5f ? 1f : 0.3f) * (0.6f + 0.4f * (1f - v) / 2f) * (1f - Smooth(0.88f, 1f, Mathf.Abs(v))));
-            // The mass of a rain and of a snowfall: repeating tiles of fine streaks and of flakes, a sparser and a denser one,
-            // drawn behind the drops and flakes that move on their own.
-            RainSheets = new[] { Sheet("RainSheet0", 128, 20, 9, 15, false, new System.Random(611)), Sheet("RainSheet1", 128, 26, 8, 14, false, new System.Random(612)) };
-            SnowSheets = new[] { Sheet("SnowSheet0", 128, 34, 1, 2, true, new System.Random(613)), Sheet("SnowSheet1", 128, 46, 1, 2, true, new System.Random(614)) };
+            // A raindrop's streak as the preview page drew it: a solid line, as strong all along (its middle half solid, its
+            // edges faint: PortraitFxMath.LineCore).
+            Line = A("Line", 4, 32, (u, v) => (Mathf.Abs(u) < 0.5f ? 1f : 0.3f) * (1f - Smooth(0.88f, 1f, Mathf.Abs(v))));
+            // The mass of a snowfall: repeating tiles of flakes, a sparser and a denser one, drawn behind the flakes that move on
+            // their own (PortraitFxMath.SnowSheetFlakes).
+            SnowSheets = new[]
+            {
+                Flakes("SnowSheet0", 128, PortraitFxMath.SnowSheetFlakes[0], new System.Random(613)), Flakes("SnowSheet1", 128, PortraitFxMath.SnowSheetFlakes[1], new System.Random(614))
+            };
             Dot = A("Dot", 16, 16, (u, v) => 1f - Smooth(0.5f, 1f, R(u, v)));
             Soft = A("Soft", 32, 32, (u, v) => Mathf.Exp(-4.5f * R(u, v) * R(u, v)) * (1f - Smooth(0.9f, 1f, R(u, v))));
             Bokeh = A("Bokeh", 64, 64, (u, v) =>
@@ -110,8 +114,13 @@ namespace ColonyCouncil
             TopFade = A("TopFade", 8, 64, (u, v) => Mathf.Pow(Mathf.Clamp01((v + 1f) / 2f), 1.3f));
             BottomFade = A("BottomFade", 8, 64, (u, v) => Mathf.Pow(Mathf.Clamp01((1f - v) / 2f), 1.5f));
             Vignette = A("Vignette", 64, 64, (u, v) => Smooth(0.35f, 1.35f, R(u, v)));
-            // The preview page's darker corners: nothing over the middle, a little at the edges' middles, most in the corners.
-            Corners = A("Corners", 64, 64, (u, v) => Mathf.Pow(Mathf.Clamp01((R(u, v * 1.08f) - 0.7f) / 0.75f), 1.2f));
+            // The preview page's darker corners on a picture four by five (PortraitFxMath.CornerShade): nothing over the middle,
+            // a little at the edges' middles, most in the corners. The texture's foot is the picture's foot.
+            Corners = A("Corners", 80, 100, (u, v) => PortraitFxMath.CornerShade((u + 1f) / 2f, (1f - v) / 2f, 1.25f));
+            // The preview page's unnatural darkness closing in round the head (PortraitFxMath.DarkAround).
+            DarkAround = A("DarkAround", 80, 100, (u, v) => PortraitFxMath.DarkAround((u + 1f) / 2f, (1f - v) / 2f, 1.25f));
+            // A cloud's shadow as the preview page laid it: full within a fifth of its radius, fading evenly to nothing at its edge.
+            Blob = A("Blob", 64, 64, (u, v) => 1f - Mathf.Clamp01((R(u, v) - 0.2f) / 0.8f));
             Curtain = A("Curtain", 64, 64, (u, v) =>
             {
                 // Rays up from a bright lower edge, each of its own height and strength.
@@ -172,7 +181,6 @@ namespace ColonyCouncil
             }
             Bolts = new Texture2D[6];
             for (int k = 0; k < Bolts.Length; k++) Bolts[k] = Bolt("Bolt" + k, new System.Random(900 + k * 37), 1 + k % 3);
-            Clouds = new[] { Noise("Cloud0", 128, 3, 6, 0.45f, rnd), Noise("Cloud1", 128, 4, 8, 0.5f, rnd), Noise("Cloud2", 128, 2, 5, 0.4f, rnd) };
             Hazes = new[] { Noise("Haze0", 64, 4, 8, 0.25f, rnd), Noise("Haze1", 64, 3, 6, 0.2f, rnd), Noise("Haze2", 64, 5, 10, 0.3f, rnd) };
             Rainbows = new[] { Rainbow("Rainbow1", false), Rainbow("Rainbow2", true) };
         }
@@ -248,11 +256,10 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// A tile that repeats without a seam: <paramref name="count"/> fine streaks (one texel wide, <paramref name="shortest"/>
-        /// to <paramref name="longest"/> long, strongest at their foot) or, for <paramref name="flakes"/>, round flakes of that
-        /// radius, each of its own strength, scattered over it.
+        /// A tile that repeats without a seam: <paramref name="count"/> round flakes, 0.7 to 1.5 texels round, each of its own
+        /// strength, scattered over it.
         /// </summary>
-        private static Texture2D Sheet(string name, int size, int count, int shortest, int longest, bool flakes, System.Random rnd)
+        private static Texture2D Flakes(string name, int size, int count, System.Random rnd)
         {
             var a = new float[size * size];
             void Put(int x, int y, float val)
@@ -264,23 +271,11 @@ namespace ColonyCouncil
             {
                 int x = rnd.Next(size), y = rnd.Next(size);
                 float strength = 0.5f + 0.5f * (float)rnd.NextDouble();
-                if (flakes)
-                {
-                    float r = 0.7f * shortest + (float)rnd.NextDouble() * (longest - shortest) * 0.8f;
-                    int reach = (int)Math.Ceiling(r) + 1;
-                    for (int dy = -reach; dy <= reach; dy++)
-                    for (int dx = -reach; dx <= reach; dx++)
-                        Put(x + dx, y + dy, strength * (1f - Smooth(r - 0.6f, r + 0.6f, Mathf.Sqrt(dx * dx + dy * dy))));
-                    continue;
-                }
-                int len = shortest + rnd.Next(longest - shortest + 1);
-                for (int j = 0; j < len; j++)
-                {
-                    // Rows from the foot: the drop leads at the streak's foot, its tail fainter above it.
-                    float along = 1f - 0.6f * j / Mathf.Max(1f, len - 1f);
-                    Put(x, y + j, strength * along);
-                    Put(x + 1, y + j, 0.18f * strength * along);
-                }
+                float r = 0.7f + (float)rnd.NextDouble() * 0.8f;
+                int reach = (int)Math.Ceiling(r) + 1;
+                for (int dy = -reach; dy <= reach; dy++)
+                for (int dx = -reach; dx <= reach; dx++)
+                    Put(x + dx, y + dy, strength * (1f - Smooth(r - 0.6f, r + 0.6f, Mathf.Sqrt(dx * dx + dy * dy))));
             }
             var tex = FromAlpha(name, size, size, a);
             tex.wrapMode = TextureWrapMode.Repeat;
