@@ -7,7 +7,8 @@
     caller greeting the one they came to see, {OTHER}), welcome (the host back to them), evening (a guest at the hosts'
     fire), buy (to the other group's trader), sold (the trader back to the buyer), noDeal (nothing they could afford),
     quarrel (words at the other's fire), complain (about the other group's animals grazing by their fire), news (to a
-    colonist, news heard at another group's fire), accuse and deny (a theft laid on the other's caller), standoff (a
+    colonist, news heard at another group's fire), accuse and deny (a theft laid on the other's caller), thanks (to a colonist, the
+    wronged group's small gift for the colony's fair judgement of a theft), standoff (a
     fighter in a line, to no one), heard (a fighter answering the colonist sent out to them), calm (that colonist, tagged
     colonist), calmed (a fighter as the lines go back), backDown (the side that backs down), won (the side that stays).
     NPC mind 6: huntGather (a hunter at the meeting place), huntSet (setting out), huntKill (the beast down), huntShare
@@ -64,6 +65,10 @@
         <li>[deny] I took nothing from your camp.</li>
         <li>[deny] You can look in my pack if you don't believe me.</li>
         <li>[deny] That's a lie, and you know it.</li>
+        <li>[thanks] Your people judged that fairly, {OTHER_nameDef}, and we brought you something for it.</li>
+        <li>[thanks] This is from all of us, for your fair word over the theft.</li>
+        <li>[thanks,theirLowtech] You spoke the truth for us, {OTHER_nameDef}, take this from our people.</li>
+        <li>[thanks,theirHightech] Thanks for sorting that out fairly, {OTHER_nameDef}, this is for your people.</li>
 
         <li>[standoff] Stay on your side of the field.</li>
         <li>[standoff] One step closer and we'll fight.</li>

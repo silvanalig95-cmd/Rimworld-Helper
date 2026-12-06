@@ -2861,6 +2861,55 @@ most sense." So, in this order, three builds at a time:
   rules, the day's walking share, the seams, the defs, the words and the lines). Questions for the player: may the
   colony's people buy at the fair's stalls; is a letter right for a hunt, or a message enough; should the colony be
   asked before its people join a feast; is a fair about once in a few weeks with three groups on the land about right.
+  **Built (6 December 2026, the player's answers to NPC mind 3 to 5's questions): seven small changes.**
+  The player answered: a camp with no beds may ask for the doctor ("Yes"); Hospitality's guests buy the new way too
+  ("Yes"); who carries a tent ("Any medieval group"); "Much" on their mark ("Stay within the fair share"); brave visitors
+  in a raid ("Yes, brave armed visitors too"); a theft judged rightly ("Yes, a small gift"); a visitor's sickness in talk
+  ("Yes, at the game's own rate"). Kept as they were, by their word: the theft and standoff rates, the doctor paid per
+  tend, the refused food's link to theft, tents and stone bedrolls as their own things with no research, "food for 2
+  days" as a number. (1) `Camps/CampDoctor.cs`: a camp's hurt with no camp bed for them (or none free) lie down on the
+  ground by their fire (where they are when within 6 cells of it, else a free cell within 4; the game's `LayDown` on a
+  cell, two hours, then asked again) and ask, told by `CC_CampDoctor_AskedGround`; `WorkGiver_TendCamper` takes one
+  lying in bed or on the ground (`CampDoctor.Lying`), in bed the game's `TendPatient`, on the ground the new
+  `JobDriver_TendCamperGround` (`Rimfolk_TendCamperGround` in `Defs/Misc/Rimfolk_NpcNights.xml`): the medicine picked up
+  (`Toils_Tend.PickupMedicine`), a wait by the doctor's tend speed with the game's bar and sound, the tend itself the
+  game's (`Toils_Tend.FinalizeTend`), so the camp pays through the same `TendUtility.DoTend` patch. (2)
+  `Visitors/NpcShop.cs`, `IdleHoursMath.cs`: Hospitality's guests are no longer kept from buying a meal or a drink the
+  new way; a thing another has reserved (`FirstRespectedReserver`) or is going for (another pawn's job on it) is left,
+  when chosen and again at paying, so no double charge and no fight over one meal; Hospitality's own buying is
+  untouched. (3) `Visitors/NpcNightMath.cs`, `NpcNights.cs`: VFE Classical's tent for any medieval group (the "means"
+  fact is gone). (4) `Camps/NpcGiveTakeMath.cs`, `NpcGiveTake.cs`: at Much, half again their day's plan but never beyond
+  the day's land share (`AtMark(planned, factor, roll, share)`, `Camp.ShareToday` for wood, rock, plants and game), and a
+  theft no more often than at Usual (`TheftChanceHour` no longer weighs the mark); the setting's tip and note say so. (5)
+  `Visitors/VisitorBrave.cs` (new): a Rimfolk visit at its spot that a real raid would send off at a jog
+  (`CampHarm.RealThreatOn`, as a camp's stand) rolls the camps' own `NpcGiveTakeMath.BraveChance` once (a brave one
+  armed, not while cowards are half of them; their stay's mood stands in for a camp's temper: a sour stay never, a
+  content one more likely), only against raiders who are their enemies too; standing, the grown who carry arms hunt the
+  raiders (`LordToil_VisitStand`, the game's `LordToil_HuntEnemies`, added last to `LordJob_RimfolkVisit`'s graph so a
+  saved visit keeps its toils' places), the rest and their animals keep to their spot; a stray shot doesn't send them
+  off (only an arrest, `MemoFlee`); a brave line (NpcGiveTake's pool, now by a visitor's own people's age too) and a
+  message. When no raider is left (or after 12 hours) they go back to their spot: thanks told, their people's memory
+  of the aid (`FactionMemory` "aid"), the colony's people "they stood with us" (up to 6); half a day on with the raid
+  still going, they leave after all. Hooked into `VisitorTracker`'s hourly danger check. Saved: `VisitorTrip.braveStand`.
+  (6) `Camps/NpcMeetTheft.cs`, `NpcMeetMath.cs`: judged rightly (`JudgedRightly`: with the camp when the caller took it,
+  with the accused when it was the camp's own), the wronged group (`CampThanks`) sends one of theirs (the camp's
+  accuser, or the accused, else another free) over to a colonist (one standing still first, then the nearest) with a
+  small gift by their means (`ThingRoles.From(ThingRole.Gift, ...)`, so from the player's mods too; worth
+  `ThanksWorth`: 20, 30, 40, 60 silver's worth by their age), set down beside them unforbidden, Quiet Wonders' glint
+  (else the game's dust), a line of thanks ([thanks] in `Rimfolk_Pool_NpcMeet.xml`) and a message; the colonist walked
+  on, it is set down where they were met. New JobDef `Rimfolk_NpcThank` (`NpcMeetDefOf`, eleven now). (7)
+  `Harm/Catching.cs`, `HarmFourMath.cs`: `Patch_CatchingTalk` (a postfix on the game's `TryInteractWith`, with the deeper
+  hooks and harm on): one of the colony who talks with a visitor (anyone of another people at peace with the colony on
+  the land) who shows a catching sickness may catch it, once a day for the two, at a doctor's bare-handed rate
+  (`TalkCatch`: one in 40 for the everyday kind, one in 400 for the serious; the quarantine decree's factor) through
+  `Harm.Roll` and its cap under the guest's cough kind; it shows a day or two later, told by `CC_HarmFour_GuestTalk`. A
+  guest already carrying the cough passes it by the hours near them as before. "The game's own rate" is read as the
+  harm service's scaling of a doctor's rate (the game itself passes no sickness in talk). Almanac: the visitors' page
+  (the brave stand) and the ailments page (caught in talk), prose only. Left out: the camps' own brave stand is
+  unchanged; the game's own visitors and caravans don't stand (only Rimfolk's visits, whose group Rimfolk leads); the
+  thanks walk isn't retried when no colonist is free at the judgement. Not seen in the game. Tests: NpcAnswersTests (29),
+  NpcGiveTakeTests, NpcNightTests and NpcMeetTests updated. Questions for the player: is a doctor's bare-handed rate
+  right for a sickness caught in talk; should the game's own visitors and caravans stand with the colony too.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

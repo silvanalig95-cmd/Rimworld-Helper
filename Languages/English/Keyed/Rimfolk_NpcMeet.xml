@@ -33,6 +33,8 @@
   <CC_NpcMeet_StayedOut>Without a word from the colony, {HOST} and the people of {FACTION} are left on bad terms over the theft.</CC_NpcMeet_StayedOut>
   <CC_NpcMeet_TheftGone>{HOST} found {THING} missing after {PAWN_nameDef} of {FACTION} called at their fire, but the callers had already gone.</CC_NpcMeet_TheftGone>
   <CC_NpcMeet_HandedBack>{PAWN_nameDef} of {FACTION} gave {THING} back at the fire of {HOST}.</CC_NpcMeet_HandedBack>
+  <CC_NpcMeet_Thanks>{PAWN_nameDef} of {FACTION} came over to {OTHER_nameDef} and set down {THING} beside {OTHER_objective}, a small gift of thanks for the colony's fair judgement over the theft.</CC_NpcMeet_Thanks>
+  <CC_NpcMeet_ThanksLeft>{PAWN_nameDef} of {FACTION} came over and set down {THING} for the colony, a small gift of thanks for its fair judgement over the theft.</CC_NpcMeet_ThanksLeft>
   <CC_NpcMeet_TurnedUp>{THING} turned up after all: {PAWN_nameDef}, one of {HOST}, had it in {PAWN_possessive} pack and put it back by their fire.</CC_NpcMeet_TurnedUp>
 
   <!-- Two peoples at war: a standoff, a colonist sent to talk them down, one side backing down, a fight and how it ended. -->

@@ -45,6 +45,10 @@ namespace ColonyCouncil
         public const string MemoHurry = "VisitHurry";
         /// <summary>One of them was taken (arrested, enslaved): the rest leave at once, defending themselves.</summary>
         public const string MemoFlee = "VisitFlee";
+        /// <summary>A brave one among them stands with the colony against raiders (VisitorBrave): the armed take up arms.</summary>
+        public const string MemoStand = "VisitStand";
+        /// <summary>The raid they stood against is over: back to their spot.</summary>
+        public const string MemoStandDown = "VisitStandDown";
 
         public LordJob_RimfolkVisit()
         {
@@ -142,6 +146,33 @@ namespace ColonyCouncil
             war.AddPostAction(new TransitionAction_WakeAll());
             war.AddPostAction(new TransitionAction_EndAllJobs());
             graph.AddTransition(war);
+
+            // A raid, and a brave one among them stands with the colony rather than leave (VisitorBrave): those who carry
+            // arms go after the raiders, the rest keep to their spot; back to it when the raid is over (or after half a day).
+            // Added last, so a group saved before keeps its toils' places.
+            var stand = new LordToil_VisitStand(spot, radius);
+            graph.AddToil(stand);
+            var toStand = new Transition(here, stand);
+            toStand.AddTrigger(new Trigger_Memo(MemoStand));
+            toStand.AddPostAction(new TransitionAction_WakeAll());
+            toStand.AddPostAction(new TransitionAction_EndAllJobs());
+            graph.AddTransition(toStand);
+            var standDown = new Transition(stand, here);
+            standDown.AddTrigger(new Trigger_Memo(MemoStandDown));
+            // As a camp's stand: back once no raider is left about (the game keeps the danger high while they hunt).
+            standDown.AddTrigger(new Trigger_TickCondition(() => lord?.Map != null && !CampHarm.RealThreatOn(lord.Map, lord.faction), 60));
+            standDown.AddTrigger(new Trigger_TicksPassed(VisitorMath.TicksPerHour * 12));
+            graph.AddTransition(standDown);
+            // From the stand as from their spot: done here, the weather, their people at war with the colony. A stray shot
+            // in the fight does not send them off; only the colony taking one of them does (MemoFlee).
+            goes.AddSource(stand);
+            quick.AddSource(stand);
+            war.AddSource(stand);
+            var taken = new Transition(stand, flee);
+            taken.AddTrigger(new Trigger_Memo(MemoFlee));
+            taken.AddPostAction(new TransitionAction_Custom(() => VisitorTracker.Instance?.Notify_Harmed(id)));
+            taken.AddPostAction(new TransitionAction_EndAllJobs());
+            graph.AddTransition(taken);
             return graph;
         }
 
@@ -158,6 +189,35 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref exit, "exit", IntVec3.Invalid);
             Scribe_Values.Look(ref radius, "radius", 5f);
             Scribe_Values.Look(ref indoors, "indoors");
+        }
+    }
+
+    /// <summary>
+    /// Standing with the colony against raiders (VisitorBrave): the grown among them who carry arms and will fight go after
+    /// the raiders (the game's own hunting of enemies, as a camp's stand); the rest, and their animals, keep to their spot.
+    /// </summary>
+    public class LordToil_VisitStand : LordToil_HuntEnemies
+    {
+        private readonly IntVec3 spot;
+        private readonly float radius;
+
+        public LordToil_VisitStand(IntVec3 spot, float radius) : base(spot)
+        {
+            this.spot = spot;
+            this.radius = radius;
+        }
+
+        public override IntVec3 FlagLoc => spot;
+
+        public static bool Fights(Pawn p) =>
+            p != null && p.RaceProps.Humanlike && !p.DevelopmentalStage.Juvenile() && p.equipment?.Primary != null && !p.WorkTagIsDisabled(WorkTags.Violent);
+
+        public override void UpdateAllDuties()
+        {
+            base.UpdateAllDuties();
+            foreach (var p in lord.ownedPawns)
+                if (!Fights(p))
+                    p.mindState.duty = p.RaceProps.Humanlike ? new PawnDuty(VisitorDefOf.Rimfolk_VisitWait, spot, radius) : new PawnDuty(VisitorDefOf.Rimfolk_VisitBeasts, spot, radius + 4f);
         }
     }
 

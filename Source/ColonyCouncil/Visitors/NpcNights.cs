@@ -102,8 +102,8 @@ namespace ColonyCouncil
     /// the gate. At dusk, when they stay the night, each gets a bed by their people's means (NpcNightMath.FormFor): a free
     /// guest bed of the colony's rented for silver where it has Hospitality's (walked to, the fee set down beside it, claimed
     /// as the game claims a bed), else what their people carry laid out near their spot: furs for a tribe, a bedroll, a double
-    /// one for two who sleep together, Alpha Memes' stone-framed ones for a medieval people, VFE Classical's tent for a
-    /// medieval caravan or a titled one (each by name, the game's bedroll in its place when the mod is off). A small fire of
+    /// one for two who sleep together, Alpha Memes' stone-framed ones for a medieval people, VFE Classical's tent for any
+    /// medieval group (each by name, the game's bedroll in its place when the mod is off). A small fire of
     /// theirs is built in the middle when two grown-ups or more sleep out, and one of them keeps watch by it in turns, guards
     /// first (NpcRhythmMath.OnWatch). They lie down in their own bed at night, not on the ground. At first light they pack it
     /// all up again (each their own bed, the fire put out, its ash left), a rented bed given back; whatever is still out by
@@ -315,8 +315,6 @@ namespace ColonyCouncil
             var center = Center(people, map);
             if (!center.IsValid) return null;
             var night = new NpcNight { group = key, planned = now };
-            bool means = g == IdleGroup.Caravan && lord.ownedPawns.Any(x => x != null && x.RaceProps.Animal && x.GetTraderCaravanRole() == TraderCaravanRole.Carrier)
-                         || people.Any(p => p.royalty?.MostSeniorTitle != null);
             bool tentOn = DefDatabase<ThingDef>.GetNamedSilentFail("VFEC_Tent") != null;
             bool stoneOn = DefDatabase<ThingDef>.GetNamedSilentFail("AM_StoneBedroll") != null;
             var trader = lord.ownedPawns.FirstOrDefault(x => x != null && !x.Dead && (x.trader?.traderKind != null || x.kindDef != null && x.kindDef.trader));
@@ -330,7 +328,7 @@ namespace ColonyCouncil
                 var partner = PartnerOf(p, sleepers, night);
                 var f = new NightFacts
                 {
-                    age = age, child = p.DevelopmentalStage.Juvenile(), couple = partner != null, means = means, tentOn = tentOn, stoneOn = stoneOn
+                    age = age, child = p.DevelopmentalStage.Juvenile(), couple = partner != null, tentOn = tentOn, stoneOn = stoneOn
                 };
                 var bed = new NightBed { sleeper = p, partner = partner };
                 // A free guest bed of the colony's for the fee, when they (or their trader for them) can pay it.

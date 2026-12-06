@@ -14,10 +14,10 @@
   <CC_NpcMark_Usual>Usual</CC_NpcMark_Usual>
   <CC_NpcMark_Usual_Tip>The land's share each day; a theft now and then, by the greedy, a kleptomaniac or a camp out of food (a chance of about 2 to 8 in 100 a day, once a stay at most).</CC_NpcMark_Usual_Tip>
   <CC_NpcMark_Much>Much</CC_NpcMark_Much>
-  <CC_NpcMark_Much_Tip>Half again the land's share each day, and a theft half again as often.</CC_NpcMark_Much_Tip>
+  <CC_NpcMark_Much_Tip>Half again what their own needs call for each day, but never more than the land's share; a theft no more often than at Usual.</CC_NpcMark_Much_Tip>
   <CC_SetNote_NpcMark_Light>They take half the land's share and never from the colony's stores.</CC_SetNote_NpcMark_Light>
   <CC_SetNote_NpcMark_Usual>They take the land's share, and now and then a little from the stores.</CC_SetNote_NpcMark_Usual>
-  <CC_SetNote_NpcMark_Much>They take half again the land's share, and from the stores a little more often.</CC_SetNote_NpcMark_Much>
+  <CC_SetNote_NpcMark_Much>They take more of the land's share, never beyond it, and from the stores no more often than usual.</CC_SetNote_NpcMark_Much>
 
   <!-- ===================== Why, on the Doing line ===================== -->
 
@@ -57,6 +57,8 @@
   <CC_GiveTake_VisitorFire>{X_nameDef} of {FACTION}, a visitor, saw the fire and ran to help beat it out.</CC_GiveTake_VisitorFire>
   <CC_GiveTake_BraveStand>The {NAME} are not leaving. One of them is not the kind to run from raiders, and those of them who carry arms are standing with the colony.</CC_GiveTake_BraveStand>
   <CC_GiveTake_BraveOver>The raid is over. {X_nameDef} and the others of the {NAME} who stood with the colony are back at their camp; the colony owes them for it.</CC_GiveTake_BraveOver>
+  <CC_GiveTake_VisitBraveStand>The visitors of {FACTION} are not leaving. One of them is not the kind to run from raiders, and those of them who carry arms are standing with the colony.</CC_GiveTake_VisitBraveStand>
+  <CC_GiveTake_VisitBraveOver>The raid is over. {X_nameDef} and the others of {FACTION} who stood with the colony are going back to their spot; the colony owes them for it.</CC_GiveTake_VisitBraveOver>
 
   <CC_GiveTake_Harvest_Title>The {NAME} offer a hand</CC_GiveTake_Harvest_Title>
   <CC_GiveTake_Harvest_Ask>{X_nameDef} of the {NAME} came over in the morning. They have seen the colony's fields standing ripe with the season running out, and they have hands to spare: {COUNT} of them could help bring the harvest in for the day, for nothing.</CC_GiveTake_Harvest_Ask>

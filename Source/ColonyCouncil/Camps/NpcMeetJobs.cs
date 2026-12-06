@@ -22,6 +22,7 @@ namespace ColonyCouncil
         public static JobDef Rimfolk_NpcHandBack;
         public static JobDef Rimfolk_NpcStand;
         public static JobDef Rimfolk_NpcCalm;
+        public static JobDef Rimfolk_NpcThank;
 
         /// <summary>The colony asked to judge a theft or to step into a standoff between two groups.</summary>
         public static LetterDef Rimfolk_NpcMeetLetter;

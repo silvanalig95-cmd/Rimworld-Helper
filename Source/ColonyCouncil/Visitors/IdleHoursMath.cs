@@ -565,8 +565,8 @@ namespace ColonyCouncil
                     return f.onWatch ? null : "not their turn on watch";
                 case IdleDoing.Buy:
                     if (!grown) return "a child (the grown buy for them)";
-                    // Hospitality's guests shop by its own rules; a feast's guests are fed by it.
-                    if (f.group == IdleGroup.Hospitality) return "Hospitality's guests shop by its own rules";
+                    // Hospitality's guests buy this way too, beside its own shopping (never the same thing, NpcShop.Bought); a
+                    // feast's guests are fed by it.
                     if (f.group == IdleGroup.Feast) return "the feast feeds them";
                     if (f.role == IdleRole.Trader) return "the trader keeps to the trade";
                     if (f.onWatch) return "on watch";

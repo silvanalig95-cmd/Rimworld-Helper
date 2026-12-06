@@ -35,6 +35,10 @@ public static class NpcGiveTakeTests
         C(NpcGiveTakeMath.AtMark(5, 1f, 0.99) == 5 && NpcGiveTakeMath.AtMark(5, 1f, 0.0) == 5, "at the usual mark the day's count is unchanged");
         C(NpcGiveTakeMath.AtMark(5, 0.5f, 0.9) == 2 && NpcGiveTakeMath.AtMark(5, 0.5f, 0.1) == 3, "half of five: two, or three by the roll");
         C(NpcGiveTakeMath.AtMark(4, 1.5f, 0.5) == 6 && NpcGiveTakeMath.AtMark(0, 1.5f, 0.0) == 0 && NpcGiveTakeMath.AtMark(-3, 0.5f, 0.0) == 0, "half again; nothing stays nothing");
+        C(NpcGiveTakeMath.AtMark(4, 1.5f, 0.5, 5) == 5 && NpcGiveTakeMath.AtMark(4, 1.5f, 0.5, 9) == 6 && NpcGiveTakeMath.AtMark(4, 1.5f, 0.5, -1) == 6,
+            "at the much mark never beyond the land's share for the day (the player's answer, 6 December 2026)");
+        C(NpcGiveTakeMath.AtMark(4, 1.5f, 0.5, 2) == 4 && NpcGiveTakeMath.AtMark(4, 0.5f, 0.5, 9) == 2 && NpcGiveTakeMath.AtMark(4, 1f, 0.5, 1) == 4,
+            "the mark never cuts a need over the share, the light mark takes half, the usual mark is unchanged");
         double sum = 0;
         for (int i = 0; i < 1000; i++) sum += NpcGiveTakeMath.AtMark(3, 0.5f, (i + 0.5) / 1000.0);
         C(Math.Abs(sum / 1000 - 1.5) < 0.01, "on average the light mark takes half (" + (sum / 1000).ToString("0.000") + " of 3)");
@@ -142,8 +146,8 @@ public static class NpcGiveTakeTests
         float greedyDay = NpcGiveTakeMath.TheftChanceHour(true, false, false, NpcMark.Usual, 3f, false) * 24f;
         float desperateDay = NpcGiveTakeMath.TheftChanceHour(false, false, true, NpcMark.Usual, 3f, false) * 24f;
         C(Near(greedyDay, NpcGiveTakeMath.GreedyADay) && desperateDay > greedyDay && desperateDay <= 0.1f, "a few in a hundred a day at most, the desperate likeliest");
-        C(Near(NpcGiveTakeMath.TheftChanceHour(true, false, false, NpcMark.Much, 3f, false), NpcGiveTakeMath.TheftChanceHour(true, false, false, NpcMark.Usual, 3f, false) * 1.5f),
-            "half again as often at the much mark");
+        C(Near(NpcGiveTakeMath.TheftChanceHour(true, false, false, NpcMark.Much, 3f, false), NpcGiveTakeMath.TheftChanceHour(true, false, false, NpcMark.Usual, 3f, false)),
+            "no more often at the much mark than at the usual one (the player's answer, 6 December 2026)");
         C(NpcGiveTakeMath.Desperate(0.95f, false) && NpcGiveTakeMath.Desperate(0.7f, true) && !NpcGiveTakeMath.Desperate(0.7f, false), "desperate: out of food, or refused when they asked");
         C(NpcGiveTakeMath.TheftCount(100, 1f) <= 40 && NpcGiveTakeMath.TheftCount(10, 30f) == 1 && NpcGiveTakeMath.TheftCount(1, 500f) == 1 && NpcGiveTakeMath.TheftCount(8, 1f) == 4
           && NpcGiveTakeMath.TheftCount(0, 1f) == 0, "a little: forty silver's worth at most, never the whole of a big stack");

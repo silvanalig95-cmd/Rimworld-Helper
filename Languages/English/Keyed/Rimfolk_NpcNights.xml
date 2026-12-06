@@ -21,6 +21,7 @@
 
   <!-- The colony's doctor for a camp's hurt, paid in silver (Source/ColonyCouncil/Camps/CampDoctor.cs). -->
   <CC_CampDoctor_Asked>{PAWN_nameDef} of {FACTION} is hurt, and their camp has no healer who can help. They are lying in their camp bed and ask for one of the colony's doctors, and will pay in silver.</CC_CampDoctor_Asked>
+  <CC_CampDoctor_AskedGround>{PAWN_nameDef} of {FACTION} is hurt, and their camp has no healer who can help. They are lying on the ground by their camp's fire and ask for one of the colony's doctors, and will pay in silver.</CC_CampDoctor_AskedGround>
   <CC_CampDoctor_Paid>{PAWN_nameDef} of {FACTION} paid {DOCTOR_nameDef} {COUNT} silver for the tending.</CC_CampDoctor_Paid>
   <CC_CampDoctor_Unpaid>{PAWN_nameDef} had no silver left to pay {DOCTOR_nameDef} for the tending.</CC_CampDoctor_Unpaid>
 

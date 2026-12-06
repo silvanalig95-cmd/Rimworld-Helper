@@ -18,7 +18,9 @@ namespace ColonyCouncil
     /// read by name, so nothing happens without the mod): walked to, looked over, paid for at its worth with the silver set
     /// down where it lay, and put in their pack. A meal or a drink bought is had there and then, feed given to the hungry
     /// beast. Every group whose idle hours Rimfolk fills (not a party waiting at the gate, a war band, guests kept indoors),
-    /// and a camp's people short of a meal. Nothing saved.
+    /// Hospitality's guests among them beside its own shopping (the player's answer of 6 December 2026: "Yes"; never a
+    /// thing someone else is already taking, so never bought or paid for twice), and a camp's people short of a meal.
+    /// Nothing saved.
     /// </summary>
     public static class NpcShop
     {
@@ -113,7 +115,7 @@ namespace ColonyCouncil
                     if (goods == TradeGoods.Meal && !FoodUtility.WillEat(p, t)) continue;
                     if (!t.Position.InHorDistOf(p.Position, reach) || NpcShopMath.Price(t.MarketValue, 1) > purse) continue;
                     float d = t.Position.DistanceToSquared(p.Position);
-                    if (d >= bestD || IdleHours.ColonyHas(map, t, t.Position) || KeepOut.KeptFrom(p, t.Position) || Bought(map, t)) continue;
+                    if (d >= bestD || IdleHours.ColonyHas(map, t, t.Position) || KeepOut.KeptFrom(p, t.Position) || Bought(map, t, p)) continue;
                     if (!p.CanReach(t, PathEndMode.Touch, Danger.Some)) continue;
                     best = t;
                     bestD = d;
@@ -126,12 +128,18 @@ namespace ColonyCouncil
             return best;
         }
 
-        /// <summary>Another of the visitors is on their way to buy this.</summary>
-        private static bool Bought(Map map, Thing t)
+        /// <summary>
+        /// Someone else is on their way to it: another visitor buying it by these rules, a guest buying it by Hospitality's
+        /// own (its job and its claim on the thing), or one of the colony taking it; so no two buy the same thing.
+        /// </summary>
+        private static bool Bought(Map map, Thing t, Pawn buyer)
         {
+            if (map.reservationManager.FirstRespectedReserver(t, buyer) != null) return true;
             foreach (var o in map.mapPawns.AllPawnsSpawned)
-                if (o.CurJobDef == IdleDefOf.Rimfolk_IdleBuy && o.CurJob.targetB.Thing == t)
-                    return true;
+            {
+                if (o == buyer || o.CurJob == null) continue;
+                if (o.CurJob.targetA.Thing == t || o.CurJob.targetB.Thing == t) return true;
+            }
             return false;
         }
 
@@ -270,6 +278,8 @@ namespace ColonyCouncil
                 if (!p.Position.InHorDistOf(t.Position, 2.5f) || t.IsForbidden(Faction.OfPlayer)) return;
                 var area = ShoppingArea(p);
                 if (area != null && !area[t.Position]) return;
+                // Taken up meanwhile by someone else (a guest buying it by Hospitality's own rules): left to them.
+                if (Bought(map, t, p)) return;
                 var need = NpcShopMath.NeedFor(VisitorTrade.FactsOf(t.def));
                 float unit = t.MarketValue;
                 int n = NpcShopMath.Affordable(NpcShopMath.HowMany(need, HungryAnimals(p), t.stackCount), unit, RimMarketStall.SilverIn(p));

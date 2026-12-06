@@ -316,6 +316,31 @@ namespace ColonyCouncil
         /// </summary>
         public static bool GoesBack(TheftJudgement j, bool truly) => !truly || j == TheftJudgement.Accuser;
 
+        /// <summary>
+        /// The colony judged rightly (the player's answer, 6 December 2026, "Yes, a small gift"): with the camp when the caller
+        /// took it, with the accused when it was one of the camp's own. The wronged group then thanks the colony with a small
+        /// gift as well as the goodwill.
+        /// </summary>
+        public static bool JudgedRightly(TheftJudgement j, bool truly) => truly ? j == TheftJudgement.Accuser : j == TheftJudgement.Accused;
+
+        /// <summary>The wronged group who thanks the colony: the camp (true) when the caller took it, else the accused's group.</summary>
+        public static bool CampThanks(bool truly) => truly;
+
+        /// <summary>The small gift's worth in silver by the giver's means: a tribe's least, a spacer people's most; small beside a raid's thanks.</summary>
+        public static int ThanksWorth(WorldAge age)
+        {
+            switch (age)
+            {
+                case WorldAge.Tribal: return 20;
+                case WorldAge.Medieval: return 30;
+                case WorldAge.Industrial: return 40;
+                default: return 60;
+            }
+        }
+
+        /// <summary>How long the giver stays by the colonist, in ticks, handing it over and saying their thanks.</summary>
+        public const int ThanksTicks = 300;
+
         // ---------------- Warring peoples camping side by side ----------------
 
         /// <summary>A number from 0 to 1 from three numbers, the same each time (a day's roll for a people on a map).</summary>

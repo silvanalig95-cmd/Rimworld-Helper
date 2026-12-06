@@ -17,7 +17,7 @@ namespace ColonyCouncil
         /// <summary>Alpha Memes' stone-framed bedroll, a medieval people's.</summary>
         StoneBedroll,
         DoubleStoneBedroll,
-        /// <summary>VFE Classical's tent, for a medieval people with the means (a caravan with its beasts, a titled one).</summary>
+        /// <summary>VFE Classical's tent, for any medieval group (the player's answer of 6 December 2026: "Any medieval group").</summary>
         Tent
     }
 
@@ -30,8 +30,6 @@ namespace ColonyCouncil
         public bool rent;
         /// <summary>They sleep beside their partner, who is of the same group.</summary>
         public bool couple;
-        /// <summary>Their group has the means for a tent: a caravan with pack beasts, a titled one among them.</summary>
-        public bool means;
         public bool child;
         /// <summary>The mods in the player's list: VFE Classical's tent, Alpha Memes' stone-framed bedrolls.</summary>
         public bool tentOn, stoneOn;
@@ -41,7 +39,7 @@ namespace ColonyCouncil
     /// The plain rules for the nights of the people staying on the map who sleep out (NPC mind 3, point 13, the player's go,
     /// 6 December 2026): a free guest bed rented for silver where the colony has Hospitality's, else what their people carry
     /// (furs for a tribe, a bedroll, a double bedroll for two, Alpha Memes' stone-framed ones for a medieval people, VFE
-    /// Classical's tent for those with the means) laid out at dusk and packed at first light, and a small fire with one of
+    /// Classical's tent for a medieval group) laid out at dusk and packed at first light, and a small fire with one of
     /// them on watch in turns; the guards' turns by day. No game types, so the tests can check them.
     /// </summary>
     public static class NpcNightMath
@@ -57,7 +55,7 @@ namespace ColonyCouncil
             if (f.age <= 0) return NightForm.Furs;
             if (f.age == 1)
             {
-                if (f.tentOn && f.means && !two && !f.child) return NightForm.Tent;
+                if (f.tentOn && !two && !f.child) return NightForm.Tent;
                 if (f.stoneOn) return two ? NightForm.DoubleStoneBedroll : NightForm.StoneBedroll;
             }
             return two ? NightForm.DoubleBedroll : NightForm.Bedroll;

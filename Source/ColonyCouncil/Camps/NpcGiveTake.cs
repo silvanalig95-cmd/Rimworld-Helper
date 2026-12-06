@@ -197,10 +197,11 @@ namespace ColonyCouncil
             giveTakeDay = dayKey;
             farTreesToday = deadwoodToday = burnsToday = 0;
             float f = NpcGiveTakeMath.MarkFactor(NpcGiveTake.Mark);
-            chopsToday = Math.Max(dayChops, NpcGiveTakeMath.AtMark(chopsToday, f, Rand.Value));
-            minesToday = Math.Max(dayMines, NpcGiveTakeMath.AtMark(minesToday, f, Rand.Value));
-            gathersToday = Math.Max(dayGathers, NpcGiveTakeMath.AtMark(gathersToday, f, Rand.Value));
-            int hunts = NpcGiveTakeMath.AtMark(huntsToday, f, Rand.Value);
+            // Never beyond the land's fair share for the day, whatever the mark.
+            chopsToday = Math.Max(dayChops, NpcGiveTakeMath.AtMark(chopsToday, f, Rand.Value, ShareToday(CampLabour.Chop)));
+            minesToday = Math.Max(dayMines, NpcGiveTakeMath.AtMark(minesToday, f, Rand.Value, ShareToday(CampLabour.Mine)));
+            gathersToday = Math.Max(dayGathers, NpcGiveTakeMath.AtMark(gathersToday, f, Rand.Value, ShareToday(CampLabour.Gather)));
+            int hunts = NpcGiveTakeMath.AtMark(huntsToday, f, Rand.Value, ShareToday(CampLabour.Hunt));
             int after = NpcGiveTakeMath.HuntsAfter(hunts, GameThin());
             huntsToday = Math.Max(dayHunts, after);
             if (hunts > after && FishesInstead) fishToday = Math.Max(fishToday, dayFish + NpcGiveTakeMath.FishMore(hunts - after, 1f));
@@ -609,8 +610,9 @@ namespace ColonyCouncil
             try
             {
                 var tags = new List<string> { what };
-                var camp = CampTracker.CampOf(p);
-                if (camp?.faction != null) tags.Add("their:" + CampKit.AgeOf(camp.faction));
+                // A camp's people by their camp's age; a visit's (VisitorBrave) by their own people's.
+                var of = CampTracker.CampOf(p)?.faction ?? p.Faction;
+                if (of != null && !of.IsPlayer) tags.Add("their:" + CampKit.AgeOf(of));
                 string line = Flavor.FromPool("Rimfolk_Pool_CampGiveTake", p, null, null, tags.ToArray());
                 if (!line.NullOrEmpty()) Speech.Say(p, line.Formatted(p.Named("PAWN")).Resolve());
             }

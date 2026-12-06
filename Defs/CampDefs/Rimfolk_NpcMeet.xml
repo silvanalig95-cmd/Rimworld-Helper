@@ -52,6 +52,12 @@
     <reportString>bringing back what was missing.</reportString>
   </JobDef>
 
+  <!-- The colony judged a theft rightly: one of the wronged group brings a colonist a small gift (NpcMeetTheft.Thank). -->
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcThank</defName>
+    <reportString>bringing TargetA a small gift of thanks.</reportString>
+  </JobDef>
+
   <JobDef ParentName="Rimfolk_NpcMeetBase">
     <defName>Rimfolk_NpcStand</defName>
     <reportString>facing the other side in a standoff.</reportString>

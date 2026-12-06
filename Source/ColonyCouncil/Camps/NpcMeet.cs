@@ -1188,6 +1188,7 @@ namespace ColonyCouncil
                 else if (d == NpcMeetDefOf.Rimfolk_NpcComplain) Complained(p, o, job);
                 else if (d == NpcMeetDefOf.Rimfolk_NpcAccuse) NpcMeetTheft.AccuserArrived(p, o);
                 else if (d == NpcMeetDefOf.Rimfolk_NpcHandBack) NpcMeetTheft.HandedBack(p);
+                else if (d == NpcMeetDefOf.Rimfolk_NpcThank) NpcMeetTheft.Thanked(p, o);
                 else if (d == NpcMeetDefOf.Rimfolk_NpcStand) NpcMeetWar.Stood(p);
                 else if (d == NpcMeetDefOf.Rimfolk_NpcCalm) NpcMeetWar.CalmerArrived(p);
             }

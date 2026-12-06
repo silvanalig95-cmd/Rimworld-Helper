@@ -54,7 +54,7 @@ namespace ColonyCouncil
     {
         // ---------------- The mark (G 21) ----------------
 
-        /// <summary>What the setting does to how much they take from the land each day.</summary>
+        /// <summary>What the setting does to how much they take from the land each day (at Much, never beyond the land's share: AtMark).</summary>
         public static float MarkFactor(NpcMark m) => m == NpcMark.Light ? 0.5f : m == NpcMark.Much ? 1.5f : 1f;
 
         /// <summary>
@@ -69,6 +69,18 @@ namespace ColonyCouncil
             int whole = (int)Math.Floor(x);
             if (roll < x - whole) whole++;
             return whole;
+        }
+
+        /// <summary>
+        /// The day's count at the mark, held to the land's fair share for the day (<paramref name="share"/>, -1 for none): at
+        /// Much they take more than their needs call for, but never beyond the share (the player's answer of 6 December 2026,
+        /// "Stay within the fair share"); a count already over it (their wood's own need) is never cut by the mark.
+        /// </summary>
+        public static int AtMark(int planned, float factor, double roll, int share)
+        {
+            int n = AtMark(planned, factor, roll);
+            if (share < 0 || n <= planned) return n;
+            return Math.Max(planned, Math.Min(n, share));
         }
 
         // ---------------- Firewood (C, point 9) ----------------
@@ -338,7 +350,8 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The chance this hour of a theft from the colony's stores: once a stay at most, not in the first half day, none at a
-        /// light mark; by the likeliest among them (the desperate, a kleptomaniac, the greedy), times the mark.
+        /// light mark; by the likeliest among them (the desperate, a kleptomaniac, the greedy). The same at Much as at Usual
+        /// (the player's answer of 6 December 2026, "Stay within the fair share").
         /// </summary>
         public static float TheftChanceHour(bool greedy, bool klepto, bool desperate, NpcMark mark, float daysHere, bool stoleBefore)
         {
@@ -347,7 +360,7 @@ namespace ColonyCouncil
             if (desperate) day = Math.Max(day, DesperateADay);
             if (klepto) day = Math.Max(day, KleptoADay);
             if (greedy) day = Math.Max(day, GreedyADay);
-            return day * MarkFactor(mark) / 24f;
+            return day / 24f;
         }
 
         /// <summary>Desperate: badly short of food, out of it or turned down when they asked.</summary>
