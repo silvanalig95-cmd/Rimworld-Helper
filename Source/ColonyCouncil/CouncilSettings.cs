@@ -181,6 +181,8 @@ namespace ColonyCouncil
         public bool camps = true;
         /// <summary>How many camps: how often they come, the rest after one leaves, how many at once by the map's room (Camps/CampCrowdMath.cs). Usual is one at a time.</summary>
         public CampCrowd campCrowd = CampCrowd.Usual;
+        /// <summary>How much the people staying on the map do on the colony's land: the land's share they take each day, a rare theft (Camps/NpcGiveTakeMath.cs).</summary>
+        public NpcMark npcMark = NpcMark.Usual;
         /// <summary>Missions a neighbor offers show up in the game's Quests tab, to accept or let expire there (else as a letter).</summary>
         public bool missionsAsQuests = true;
         /// <summary>The ground that stays (Nature/GroundMarks.cs): quakes leave a cave, a spring, a fissure or a scree slope; heavy rain a landslide; a wet season a sinkhole.</summary>
@@ -1121,6 +1123,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref worldEventBattles, "worldEventBattles", true);
             Scribe_Values.Look(ref camps, "camps", true);
             Scribe_Values.Look(ref campCrowd, "campCrowd", CampCrowd.Usual);
+            Scribe_Values.Look(ref npcMark, "npcMark", NpcMark.Usual);
             Scribe_Values.Look(ref missionsAsQuests, "missionsAsQuests", true);
             Scribe_Values.Look(ref groundMarks, "groundMarks", true);
             Scribe_Values.Look(ref wakingMountain, "wakingMountain", true);

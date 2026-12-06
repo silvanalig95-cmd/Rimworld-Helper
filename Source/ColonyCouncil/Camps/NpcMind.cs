@@ -787,6 +787,8 @@ namespace ColonyCouncil
                     CouncilLog.ErrorOnce("a group's stay", e);
                 }
             }
+            // Give and take: visitors run to a fire in the open (NpcGiveTake.cs).
+            NpcGiveTake.VisitorsHour();
             // Gone between two looks without being seen to set off: what they remember is kept, quietly.
             foreach (var s in book.stays.Where(s => s != null && !s.leaving && now - s.seen > GenDate.TicksPerHour * 2).ToList())
                 Remember(book, s, NpcMindMath.Parting(s.mood, s.Met, s.Wants), now);

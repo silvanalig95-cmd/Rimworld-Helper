@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Camps that give and take
+
+*6 December 2026, version 0.437.0*
+
+- People camping on your land now keep a fair mark on it: when their firewood runs short they dig out old stumps, walk further for a tree, or ask to buy logs from you.
+- Camps slow their hunting as the game thins and fish instead where they can, and some peoples plant saplings where they cut trees before they go.
+- Camps burn what has gone bad at their fire, and on their last day leave, offer for sale or give the colony what they cannot carry, and say so.
+- Campers and visitors run to help beat out a fire near them, a warm camp may offer hands at a harvest that is falling behind, and a brave camper may stand with the colony in a raid.
+- A camp short of food or medicine may ask the colony for some, and now and then a greedy or desperate camper takes a little from your stores, seen and told.
+- New setting, Their mark on our land: how much campers take from the land each day, and whether they ever take from your stores.
+
 ## Hired help no longer walks off for a wall in the way
 
 *6 December 2026, version 0.436.1*

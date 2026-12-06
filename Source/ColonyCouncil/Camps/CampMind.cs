@@ -43,6 +43,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref tameTarget, "tameTarget", -1);
             Scribe_Collections.Look(ref explored, "explored", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) explored ??= new List<IntVec3>();
+            // Give and take (NpcGiveTake.cs).
+            ExposeGiveTake();
         }
 
         /// <summary>The days their food lasts them all, at the last stock-taking.</summary>
@@ -62,6 +64,8 @@ namespace ColonyCouncil
                 FoodWorkToday();
                 Grove();
                 PlanTrip();
+                // Give and take: their mark on the land, firewood, fires, the colony's harvest, asks, a rare theft (NpcGiveTake.cs).
+                GiveTakeHour();
             }
             catch (Exception e)
             {
@@ -195,7 +199,8 @@ namespace ColonyCouncil
         {
             var need = ServingOf(p);
             if (need == CampNeed.None) return null;
-            string key = CampMindMath.WhyKey(need, mindFoodDays);
+            // The give and take's needs have their own words (NpcGiveTakeMath.WhyKey).
+            string key = CampMindMath.WhyKey(need, mindFoodDays) ?? NpcGiveTakeMath.WhyKey(need);
             if (key == null || !key.CanTranslate()) return null;
             var patient = need == CampNeed.Tend ? (p.CurJob.targetA.Thing as Pawn) : null;
             float days = Mathf.Max(1f, Mathf.Round(mindFoodDays));

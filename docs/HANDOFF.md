@@ -1750,6 +1750,39 @@ most sense." So, in this order, three builds at a time:
   last. An effect at 0.01 or less is off (it gave a stray full one before). Tests: PortraitFxTests against the page's
   numbers. Not matched: the hurricane's angle and back layer, pieces about 88% on screen, the corners' 4:5 texture.
   Comparison: `docs/portrait-effects-compare.md`, its section of 6 December.
+- **To do when the player asks (6 December 2026, propose first): the colony's own people hired out as contractors.**
+  The player: "On the other side of the hire contracts, in the sense of me hiring contracts, could be that also I get
+  requests or can put up my own columnists as contractors, right, to make some money. Also for to-do list."
+  - **What it would build on.** The hired services' frame (`Source/ColonyCouncil/Services/`: `ServiceBook`, requests,
+    offers, contracts, pay in silver, goods or spoils, the word by comms console or a signal fire, the board and its
+    windows); a colonist sent to a far town for days and coming back (0.26x, "A colonist a world event sends to a far
+    town goes"); the envoys and wards abroad (`Diplomacy/EnvoysAbroad.cs`, `WardsAbroad.cs`); the camps and visitors on
+    the map, whose needs NPC mind 3 and 4 now track (food, medicine, a hurt member, wood); the game's own quest that
+    lends colonists to a faction for days (`QuestNode_LendColonistsToFaction`), as a frame where it fits.
+  - **Proposals to put to the player.**
+    1. *Requests that come to the colony.* A people, a town, a camp or visitors ask for one of the colony's people by
+       letter or messenger, by what they need and what the colony is known for: a doctor for their sick, a builder or
+       smith, a teacher, hunters for a beast, guards for a caravan, harvest hands, fighters for a war (NPC mind 5's
+       peoples at war). The letter names the work, the days, the pay and the danger; the player picks who goes, or
+       declines.
+    2. *Offering the colony's people.* A "for hire" board: the player puts up a colonist (or a few) with their skill,
+       the days and an asking price; the word goes out as for a bounty (comms console or signal fire, worded by age);
+       offers come in over hours from peoples in reach, nearest first, the player picks one.
+    3. *Work here or away.* Small jobs on the colony's own map (a camp's wounded tended by the colony's doctor, a smith
+       mending a visitor's gear, a guide leading a group across); longer ones away (the colonist leaves for the town
+       for the days agreed, as the far-town send-away does, and comes back).
+    4. *What comes of it.* Paid on return or on the day the work is done (silver and goods shown with their icons);
+       the skill used grows; goodwill with the people; the colonist's own story in the book; now and then an injury,
+       an illness or a fight while away, at the game's own odds, told on return (CLAUDE.md, harm); a contract broken by
+       calling them back early is remembered.
+    5. *A name for the colony's work.* Peoples remember good and poor work: a colony known for its doctors gets asked
+       for doctors more, and a poor job means fewer asks.
+    6. *The colony feels the gap.* While someone is away their work falls to the others; their partner or friends miss
+       them; they come home with something to tell (a moment, a keepsake, news of the town).
+    7. *The look.* The board and the letters with the colonist's portrait, skill chips, the pay with the silver or goods
+       icon, the days as a small bar, the people by their faction icon and colour (CLAUDE.md, looks).
+  - **Mods.** None needed: Rimfolk's services frame and the game's own lending quest carry it.
+  - Nothing is built until the player says so; then this list is put to them for a pick.
 - **To do when the player asks (6 December 2026, propose first): the gods' places still feel free and all alike.** The
   player: "Alter still seem kind of, hollow and not really meaningful, not in the sense that I don't have an impact, but I
   can just designate any appropriate thing in the map to any god at any time for free, essentially, and can have as many
@@ -2565,6 +2598,62 @@ most sense." So, in this order, three builds at a time:
   the speaker the colony sends at once), and a missed want's memory for a group that left between two hourly looks (off
   the map, nobody to give it to). Not seen in the game. Tests: NpcMindTests (205, from 111); ThoughtClassTests counts
   `Thought_GuestWant` among Rimfolk's memory classes.
+  **Built (6 December 2026, released 0.437.0, NPC mind 4, the player's go): give and take (C, points 9, 10 and 12; G 21 in part).**
+  The player: "Sometimes the Lord giveth, sometimes the Lord taketh away." One more step in the camps' hourly mind
+  (`Camp.GiveTakeHour`, after the trip; `Camps/NpcGiveTake.cs`, `NpcGiveTakeTidy.cs`, `NpcGiveTakeAsks.cs`, pure
+  numbers in `NpcGiveTakeMath.cs`); its jobs come after the food need and a trip, before their own choice
+  (`GiveTakeJob`). A fair mark on the land (9): each morning the day's felling, digging, gathering and hunting are set
+  by the new setting "Their mark on our land" (`npcMark`: Light half the land's share, Usual as before, Much half
+  again; in the settings catalogue with the camps). The fires they keep count against their logs (the game's own
+  refuel numbers, three logs a fill); a third short of the wood they want in hand (the rest of the stay, one day to
+  two) is a need (`CampNeed.Wood`, its own why in the Doing line), met in order: more felling while the grove still
+  stands and the share allows; old wood (a burned tree or an old stump dug out, 6 or 4 logs, three a day,
+  `Rimfolk_CampDeadwood`); a tree further out (26 to 42 cells, never near the colony, one a day, four a stay); else,
+  six hours short with nothing of their own, a letter asking to buy logs (ten to fifty, paid in silver at their worth,
+  once in two days; carried over by a colonist, dropped and owned at their camp). The game they have hunted is counted
+  against what stands: hunting slows from a fifth and stops at half, said once; with water to fish (Odyssey or a
+  fishing mod) the dropped hunts become catches. Saplings: a people whose faith holds trees dear (by name:
+  TreeConnection, NaturePrimacy, Trees_Desired, the TreeCutting precepts), one who cares for the land (Vanilla Traits
+  Expanded's ecologist), a no-trace people (60 in 100) or a tribe (35 in 100), having felled two trees or more, plant
+  one sapling for every two on their last day (six at most) on the stumps and felled spots, of the land's most common
+  wild tree (`Rimfolk_CampSapling`, growth 0.08, Quiet Wonders' soil puff). Less clutter (10): food or a kill gone bad
+  goes on their fire (a tidy camp burns dried bones too, a careless one only a kill rotting by its fire; six a day;
+  never one of their own dead, their wares or props; `Rimfolk_CampBurn`, Quiet Wonders' burn). On their last day what
+  their bearers' packs can't hold (packed in their own order) is looked at once: food left for the colony, said; a lot
+  worth 40 or more offered by letter at half its worth when the colony has the silver; else a gift from a camp warm to
+  the colony, or left lying, said. Their store going up while goods lie loose is a need too (`CampNeed.Room`). They
+  help and ask (12): a fire within 45 cells of their camp draws one or two of their able hands, one more with a brave
+  one, never the fearful, the unhappy, those who can't fight fires, or while danger is on the map (the fire-watchers
+  keep their own way); visitors in the open run to one within 30 cells (two a map at most); once out, colonists nearby
+  get Rimfolk's camp-helped thought and the colony owes them a little ("aid" 4). The colony's harvest behind with a
+  ripe crop: a warm, kind or hardworking camp offers two hands for eight hours by letter, once a stay
+  (`Rimfolk_CampHelpReap`: the crop's own yield left on the field for the colony's haulers; "aid" 6 after). A raid: a
+  camp that would leave stays and fights when a brave one among them is armed, at a third of the time for one, more
+  for two and for warmth, never against raiders who aren't their enemies too (`BraveStands`, the camp's fight memo;
+  "aid" 10 after). Short of food for six hours (two thirds short), they ask the colony for a day's meals; one of
+  theirs hurt with no medicine of their own, for medicine; each once a stay, only if the colony has it, carried over
+  by a colonist, refused at a small cost in warmth. A rare theft: the greedy (2.5 in 100 a day), a kleptomaniac (5) or
+  a camp desperate for food (8, more when the colony refused them food), half again at Much, never at Light, once a
+  stay, not in their first half day: one walks to the colony's stores (`Rimfolk_CampFilch`, never a room kept from
+  them) and takes forty silver's worth at most, seen and told by letter (ask for it back, walked back by a porter; or
+  let it be). Every letter waits for the colony's turn (`Tell.CanAsk`) and counts as the camp's request. Their words:
+  `Rimfolk_Pool_CampGiveTake` (14 tags, now and then, by their age). Saved on the camp (`ExposeGiveTake`):
+  giveTakeDay, gameTold, woodShortHours, foodShortHours, farTrees, farTreesToday, deadwoodToday, burnsToday, gtTold,
+  saplingsDecided, saplingsWanted, saplingsPlanted, surplusDone, salePrice, saleWords, saleIds (the one new
+  collection, a few ids, modelled), harvestOffered, harvestUntil, harvestReaped, foodGiven, foodAskMeals, medAskCount,
+  woodBuyCount, woodBuyPrice, woodAskDay, expectWood, expectMed, expectUntil, stole, thief, filcher, stolenDef,
+  stolenCount, filchTarget, braveStand, fireHelping; the setting `npcMark`. DefOf `NpcGiveTakeDefOf` (five JobDefs,
+  `Defs/CampDefs/Rimfolk_CampGiveTake.xml`); no Sched offset, no new ThoughtDef. Shared files touched only by hooks:
+  CampMind (the hour, the save, the why), CampWork (the job, its end, its hold on the target, the store as a need),
+  CampLife.Ends (`defend |= brave`, the brave's message), CampRequests.AskByKey, NpcMind.Hour (visitors at a fire),
+  CouncilSettings, SettingsCatalog. Left out: caravans', visitors' and Rimfolk's own groups' wood, game and leftovers
+  (they don't keep a fire or a store; only visitors run to a fire); visitors standing with the colony in a raid (their
+  lord's own toil; a camp's brave stand only); buying wood from Hospitality's shopping area or the market (NPC mind
+  3's); a theft by visitors or traders (only camps stay long enough); a tidier camp's own sweeping (CampTidy already
+  keeps it). Not seen in the game. Tests: NpcGiveTakeTests (240); ImmersionTests reads the new pool. Questions for the
+  player: are the theft odds right (2.5, 5 and 8 in 100 a day, once a stay); should visitors also stand with the
+  colony in a raid; may Much go past the land's fair share or stay within it (now half again); should a camp that was
+  refused food be likelier to steal, as now.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

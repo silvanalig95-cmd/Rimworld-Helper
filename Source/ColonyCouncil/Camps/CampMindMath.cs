@@ -11,7 +11,20 @@ namespace ColonyCouncil
         /// <summary>One of their own hurt and not yet tended.</summary>
         Tend,
         /// <summary>Their goods lying on the ground.</summary>
-        Store
+        Store,
+
+        // Give and take (NPC mind 4, Camps/NpcGiveTake*.cs; the words in NpcGiveTakeMath.WhyKey).
+
+        /// <summary>Firewood running short for their fires.</summary>
+        Wood,
+        /// <summary>Something of theirs gone bad, to burn at their fire.</summary>
+        Burn,
+        /// <summary>Saplings planted where trees were cut, before they go.</summary>
+        Sapling,
+        /// <summary>The colony's harvest, which they offered to help bring in.</summary>
+        Help,
+        /// <summary>Their goods with no room on a shelf: a store going up for them.</summary>
+        Room
     }
 
     /// <summary>A place on the land worth a look (CampTrips.cs).</summary>
