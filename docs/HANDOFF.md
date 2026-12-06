@@ -2108,7 +2108,10 @@ most sense." So, in this order, three builds at a time:
   `looks_census.py --census` (`seen`, `seenKinds`, `sheet`, `measured`; kindLooks's `seen`, `seenWords`, `pawns`).
   Every hairstyle (294), beard (52) and tattoo (37) worded from its picture (`wordedFrom` `picture`), by looking at the
   sheets: length, shape, parting, fringe, braids, buns, shaved parts, a beard's kind, a tattoo's place and shape (Body_Wings
-  is on the back and shows nothing from the front). Heads (191 on 4 sheets) not worded yet. Not reached: CreepJoiner
+  is on the back and shows nothing from the front). Heads (191 on 4 sheets): the 185 of `heads.csv` worded from their
+  pictures the same day (the outline, jaw and chin, the crown, and what is not human; `wordedFrom` `picture`); the six
+  newer than the player's collected mods (Vanilla Races Expanded's scaly, bark and leatherskin elongated heads) are
+  worded when the next collection brings them into the table. Not reached: CreepJoiner
   (8 failures in a row, the census moved on: the game makes creepjoiners through their own form defs) and TM_SpiritTD
   (no pawn kind); 17 Highmates failed of 217 tries. Rimsenal's Viviana is on the sheets but not in `docs/player-mods`
   (the player's copy of the mods is older than their game; it comes with the next collection). The melanin weights
@@ -2117,9 +2120,10 @@ most sense." So, in this order, three builds at a time:
   Bob (short) and Breaker (short) stay; Curly, Cleopatra and Royalty's Mary are medium by their pictures (the reader says
   long, short, short); Hime is long (its first wording "short hair" was wrong, now worded from the picture); more
   disagree (the word against `measured`: short read where the picture is to the jaw 12, long where it is to the
-  shoulders 11, and a few more), to be settled in the reader by the pictures. Still to do: the heads' wording,
-  `kinds.csv`'s lists from `kindLooks.csv` (a line for the Studio first, given to the player on 6 December).
-- **Built (6 December 2026, waiting for release; the entry below), was: To do when the player asks (6 December 2026): the
+  shoulders 11, and a few more), to be settled in the reader by the pictures. Still to do then: the heads' wording and
+  `kinds.csv`'s lists from `kindLooks.csv` (a line for the Studio first, given to the player on 6 December); both done
+  the same day.
+- **Built (6 December 2026, 0.436.0; the entry below), was: To do when the player asks (6 December 2026): the
   kinds' whole bodies drawn on sheets, as the hairstyles are.** The
   player, after sending the census: "wouldn't it also make sense for you to also have exports and visualizations of all
   the different races' bodies, how they look like? That would allow you to more accurately describe the prompts, no?"
@@ -2203,7 +2207,8 @@ most sense." So, in this order, three builds at a time:
      the stoneborn women's beards). The tattoos outside the may were all on kinds whose genes hide tattoos (given, not
      drawn), so they stay out. Viviana, DevDesigner_WhiteSkin and the androids' VREA_Skin_Melanin1 to 9 are newer than
      the player's collected mods and named in `rule` until the next collection.
-  Points 1, 2 and 4 built; 3 waits for the player (tattoos as `marks: tattoo`). The heads' words are still to do.
+  Points 1, 2 and 4 built; 3 waits for the player (tattoos as `marks: tattoo`). The heads' words: done the
+  same day, all 185 of `heads.csv` from their pictures (`wordedFrom` `picture`; STUDIO-HANDOVER.md's changes list).
 - **Answered (6 December 2026; the Studio's six points after taking over d04a1c8d, passed on by the player): the looks
   tables against the game.** Rimfolk Studio 0.33.0 copies the eleven tables, checks them as `catalogue_check.py` does
   (all but whether a def is active) and plans its eighth round (characters-37 to 43, 1,230 people) by what each kind and

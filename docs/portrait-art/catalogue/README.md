@@ -27,7 +27,7 @@ what changed. What the sections below say about the lists and the planners is ho
 | `roles.csv` | The 18 roles a person can have (scholar, doctor, soldier, warrior, hunter, scout, builder, miner, crafter, smith, farmer, herder, cook, artist, trader, leader, priest, labourer), how common each is in your save, and what shows it in each of the four ages of dress (a medieval scholar's book, an industrial one's lab coat, a spacer one's data slate). The game reads a person's role from their adult backstory, else their best skill with a passion; children have none. |
 | `creatures.csv` | Every animal, insect, mechanoid, entity and other creature of your enabled mods, with a look for the prompt (below, "The creature catalogue and lists"). |
 | `factions.csv` | Every humanlike faction of your enabled mods, Rimfolk's peoples among them (3 December 2026): what its people wear and carry, its colours, how hostile and how common it is, and a prompt's wording for how its people look (below, "The faction catalogue"). |
-| `hairs.csv`, `beards.csv`, `tattoos.csv`, `heads.csv`, `bodies.csv` | The looks catalogue (5 December 2026, below): every hairstyle (294), beard (52), tattoo (37), head type (185) and body type (7) of your enabled mods, with its mod, style gender, tags, the gene it needs, the record's word for it and a first wording of how it looks. |
+| `hairs.csv`, `beards.csv`, `tattoos.csv`, `heads.csv`, `bodies.csv` | The looks catalogue (5 December 2026, below): every hairstyle (294), beard (52), tattoo (37), head type (185) and body type (7) of your enabled mods, with its mod, style gender, tags, the gene it needs, the record's word for it and how it looks in plain words (the hairstyles, beards, tattoos and heads worded from their own pictures on the census's contact sheets). |
 | `hairColours.csv`, `skinColours.csv`, `eyeColours.csv` | The colours the genes give (and the game's dyes and Vanilla Hair Expanded's colours for hair, Facial Animation's eye colours): 57 hair, 102 skin and 21 eye colours, each with its record word. |
 | `lookGenes.csv`, `faceParts.csv` | Every gene that changes how a person looks (495), with what it forces and forbids; Facial Animation's eye shapes, brows, lids, mouth and face marks (36). |
 | `kindLooks.csv` | For each kind and sex, which hair, beard, tattoos, head, body and colours a grown-up may have by the game's rules (1395 rows), and after the looks census what the game gave. |
@@ -297,7 +297,16 @@ tables say the same thing:
   `label` or `description` (written from the def; written again each time the tables are built), `picture` (worded from
   the census's contact sheet) or `hand` (both kept from then on). The hairstyles' first wordings are only that: their
   length comes from the record's word, their shape from the name (an afro, braided, a mohawk, flowers), and a hair whose
-  words don't say its length reads "hair (its length from its picture)" until its sheet is seen.
+  words don't say its length reads "hair (its length from its picture)" until its sheet is seen. Since 6 December 2026
+  every hairstyle (294), beard (52), tattoo (37) and head (185) is worded from its picture on the census's contact
+  sheets (`wordedFrom` `picture`). A head's words say how it looks from the front, as a painter needs it: the outline,
+  jaw and chin, the crown, and what is not human (fur, bark, scales, plates, a snout or muzzle, a third eye, no eyes,
+  stalks, seams), without the sex (`gender` says it). The game's plain human shapes read the same wherever a mod reuses
+  them ("an oval head of average width with a rounded chin", "... tapering to a pointed chin", "a head of average
+  width with a broad, squarish jaw", and "a narrow head ..." for the Narrow ones), followed by what the mod's head adds
+  (Alpha Genes' eyeless, silver, golden and deep black heads). Six heads on the sheets are newer than the player's
+  collected mods (Vanilla Races Expanded's scaly, bark and leatherskin elongated heads) and come into `heads.csv` with
+  the next collection, to be worded then.
 - `notes`: by hand, never written by the script.
 
 ### What a kind may have
