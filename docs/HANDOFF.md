@@ -1731,6 +1731,35 @@ most sense." So, in this order, three builds at a time:
   last. An effect at 0.01 or less is off (it gave a stray full one before). Tests: PortraitFxTests against the page's
   numbers. Not matched: the hurricane's angle and back layer, pieces about 88% on screen, the corners' 4:5 texture.
   Comparison: `docs/portrait-effects-compare.md`, its section of 6 December.
+- **The player, 6 December 2026 (go: "I would like to maybe experiment a little bit"): no paint over the picture for
+  the dark, sleep and sickness; light from the lamps.** "whether it's now this dark layer over the image or the
+  thickness layer over the image. It's just it's not really immersive and it doesn't really look good to just have
+  kind of a paint over the image. I don't really it doesn't really directly imply that they're sick or that they're in
+  the dark. If it's just one continuous overlay over the whole image, it just makes it look less good without providing
+  any benefit ... So for your suggestion, number 1 sounds interesting. I would like to see how that looks like. Number
+  2, bit of slow breath. I don't know how you do the slow breath ... I'm just worried you will not consistently be able
+  to tell where the mouth and chest and whatever is ... but I'm open to see how it looks like. Let a lamp, a fire, or
+  the moonlight one side of the face with the rest in shadows. Makes sense when there is actually a light on, but not
+  when there is no light. And yeah, maybe only the edges, around the edges into the dark would maybe make it look a bit
+  better, perhaps ... regarding earlier portrait proposals, I don't know if dust in the light is one that you
+  implemented already. And yeah, I really like the dawn, dusk, and night images that you created in the preview, and
+  also the hearth. However, I don't really have really much fire going on still ... So maybe the lighting indoors could
+  also be represented a bit better, just for example, but from the artificial light." (Options 1 to 4 of the sleeper
+  entry below.) Then, the same day: "the thickness [sickness], if there's an overlay above the whole image with
+  including the backdrop, that makes no sense, right? If anything, if the pawn is thick, it should just be the pawn
+  that's having a bit of an overlay, and the background should be represented depending on the room and the lighting
+  and weather, etc. So yeah, I want to just kind of explore a bit more options instead in previews." So previews first,
+  nothing changed in the game yet: the options page (claude.ai artifact "Portrait light options", 6 December 2026)
+  shows each case as the game draws it now beside the options. Sick (by the illness's level): pale skin, fever (flushed
+  with the pulse, sweat on the forehead), chills (pale, cold tinge, a short shiver of the person); all on the skin only,
+  found by the pawn's own skin colour, the backdrop untouched. The dark room: the picture's own colours darkened (a
+  baked dark copy as the lit copy, the dark parts most, a touch of night blue), with or without the edges sinking into
+  the dark, or colours faded as at night. Asleep: the dark as that and the breath already in the game
+  (`FacePoseMath.Breath`, 2.2% over 5.7 s from the bottom edge, no mouth or chest needed), without the whole-picture
+  blue; with the lamp on, no darkening at all. Lamp light, only with a lit lamp (`CompGlower` in its colour; a torch
+  flickers): at their side with its glow on the wall, from above on the edges that face up, at the edge of the light
+  (near side lit, the rest darkened), dust in the lamp's light. The player picks from the page's bar; build what they
+  pick.
 - **To do when the player asks (6 December 2026): a creature without a painted picture yet.** The player: "I'm still
   missing a bunch of images for certain creatures. For example, the ancient stag ... when I click on the ancient stag
   in-game, it does not actually load this image preview at all, not even with the original sprite. Will it
