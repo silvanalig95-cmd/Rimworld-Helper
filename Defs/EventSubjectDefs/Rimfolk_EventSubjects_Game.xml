@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The subjects of the events (the times, part 1: docs/the-times-proposals.md, A1). Each event, by its IncidentDef's
+       name, gets the subjects it is about on the map, in the colony's eyes (gods, faith, war, peoples, trade, sky,
+       weather, land, beasts, hunger, sickness, past, strange), and where it falls in a stretch of the times: early (signs,
+       rumours, the first of it), heart (the thing itself), after (what follows it: the aftermath, the salvage, the
+       mourning, a truce), or any (the default, left out). The times (Story/Times/) read it through EventSubjects.Of.
+       Names only: a name that is not loaded is never met, so no MayRequire is needed. An event that is not listed has
+       no subject: the colonists' own lives, and the few listed in Tools/subjects_check.py (NO_SUBJECT) with why.
+       Tools/subjects_check.py checks the lists. -->
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Game</defName>
+    <label>event subjects: game</label>
+    <description>The subjects of the game's own incidents (by name; the names are checked against docs/player-mods).</description>
+    <events>
+      <li><incident>Alphabeavers</incident><subjects><li>beasts</li><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>AmbrosiaSprout</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Ambush</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>AnimalInsanityMass</incident><subjects><li>beasts</li><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>AnimalInsanitySingle</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Aurora</incident><subjects><li>sky</li><li>gods</li></subjects><stage>early</stage></li>
+      <li><incident>CaravanDemand</incident><subjects><li>war</li><li>trade</li></subjects></li>
+      <li><incident>CaravanMeeting</incident><subjects><li>trade</li><li>peoples</li></subjects></li>
+      <li><incident>ColdSnap</incident><subjects><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>CropBlight</incident><subjects><li>hunger</li><li>land</li></subjects><stage>early</stage></li>
+      <li><incident>DeepDrillInfestation</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>DefoliatorShipPartCrash</incident><subjects><li>sky</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_AnimalFlu</incident><subjects><li>sickness</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_AnimalPlague</incident><subjects><li>sickness</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_FibrousMechanites</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_Flu</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_GutWorms</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_Malaria</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_MuscleParasites</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_OrganDecay</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_Plague</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_SensoryMechanites</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_SleepingSickness</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Eclipse</incident><subjects><li>sky</li><li>gods</li></subjects><stage>early</stage></li>
+      <li><incident>FarmAnimalsWanderIn</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Flashstorm</incident><subjects><li>weather</li><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>GameEndedWanderersJoin</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>HeatWave</incident><subjects><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>HerdMigration</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Infestation</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>ManhunterAmbush</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>ManhunterPack</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>MeteoriteImpact</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>OrbitalTraderArrival</incident><subjects><li>trade</li><li>sky</li></subjects></li>
+      <li><incident>PsychicDrone</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>PsychicEmanatorShipPartCrash</incident><subjects><li>sky</li><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>PsychicSoothe</incident><subjects><li>strange</li></subjects></li>
+      <li><incident>RaidEnemy</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>RaidFriendly</incident><subjects><li>war</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>RansomDemand</incident><subjects><li>war</li><li>peoples</li></subjects></li>
+      <li><incident>RefugeePodCrash</incident><subjects><li>sky</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>ResourcePodCrash</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>SelfTame</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>ShipChunkDrop</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>SolarFlare</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>StrangerInBlackJoin</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>ThrumboPasses</incident><subjects><li>beasts</li><li>gods</li></subjects><stage>early</stage></li>
+      <li><incident>ToxicFallout</incident><subjects><li>weather</li><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>TraderCaravanArrival</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>TravelerGroup</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>VisitorGroup</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>VolcanicWinter</incident><subjects><li>weather</li><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>WandererJoin</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>WildManWandersIn</incident><subjects><li>peoples</li></subjects></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Royalty</defName>
+    <label>event subjects: royalty</label>
+    <description>The subjects of Royalty's incidents (by name; the names are checked against docs/player-mods).</description>
+    <events>
+      <li><incident>AnimaTreeSpawn</incident><subjects><li>land</li><li>gods</li></subjects><stage>early</stage></li>
+      <li><incident>CaravanArrivalTributeCollector</incident><subjects><li>trade</li><li>peoples</li></subjects></li>
+      <li><incident>Disease_Abasia</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_BloodRot</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>GiveQuest_Intro_Deserter</incident><subjects><li>war</li><li>peoples</li></subjects></li>
+      <li><incident>GiveQuest_Intro_Wimp</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>MechCluster</incident><subjects><li>sky</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>ProblemCauser</incident><subjects><li>strange</li><li>war</li></subjects></li>
+      <li><incident>WandererJoinAbasia</incident><subjects><li>peoples</li><li>sickness</li></subjects></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Ideology</defName>
+    <label>event subjects: ideology</label>
+    <description>The subjects of Ideology's incidents (by name; the names are checked against docs/player-mods).</description>
+    <events>
+      <li><incident>GauranlenPodSpawn</incident><subjects><li>land</li><li>gods</li></subjects><stage>early</stage></li>
+      <li><incident>GiveQuest_Beggars</incident><subjects><li>hunger</li><li>peoples</li></subjects></li>
+      <li><incident>GiveQuest_ReliquaryPilgrims</incident><subjects><li>faith</li><li>peoples</li></subjects></li>
+      <li><incident>GiveQuest_WorkSite</incident><subjects><li>war</li><li>peoples</li></subjects></li>
+      <li><incident>Infestation_Jelly</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>WanderersSkylantern</incident><subjects><li>faith</li><li>peoples</li></subjects></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Biotech</defName>
+    <label>event subjects: biotech</label>
+    <description>The subjects of Biotech's incidents (by name; the names are checked against docs/player-mods).</description>
+    <events>
+      <li><incident>GiveQuest_AncientComplex_Mechanitor</incident><subjects><li>past</li><li>strange</li></subjects></li>
+      <li><incident>NoxiousHaze</incident><subjects><li>weather</li><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>PoluxTreeSpawn</incident><subjects><li>land</li></subjects></li>
+      <li><incident>RefugeePodCrash_Baby</incident><subjects><li>sky</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>WastepackInfestation</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Anomaly</defName>
+    <label>event subjects: anomaly</label>
+    <description>The subjects of Anomaly's incidents (by name; the names are checked against docs/player-mods).</description>
+    <events>
+      <li><incident>BloodRain</incident><subjects><li>strange</li><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>ChimeraAssault</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>CreepJoinerJoin</incident><subjects><li>strange</li><li>peoples</li></subjects></li>
+      <li><incident>CreepJoinerJoin_Metalhorror</incident><subjects><li>strange</li><li>peoples</li></subjects></li>
+      <li><incident>DeathPall</incident><subjects><li>strange</li><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>DevourerAssault</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>DevourerWaterAssault</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>FleshbeastAttack</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>FleshmassHeart</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>FrenziedAnimals</incident><subjects><li>strange</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>GhoulAttack</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>GiveQuest_DistressCall</incident><subjects><li>strange</li></subjects><stage>early</stage></li>
+      <li><incident>GoldenCubeArrival</incident><subjects><li>strange</li></subjects><stage>early</stage></li>
+      <li><incident>GorehulkAssault</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>HarbingerTreeProvoked</incident><subjects><li>strange</li><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>HarbingerTreeSpawn</incident><subjects><li>strange</li><li>land</li></subjects><stage>early</stage></li>
+      <li><incident>HateChanters</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>MetalhorrorImplantation</incident><subjects><li>strange</li><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>MonolithMigration</incident><subjects><li>strange</li></subjects><stage>early</stage></li>
+      <li><incident>MysteriousCargoCube</incident><subjects><li>strange</li><li>sky</li></subjects><stage>early</stage></li>
+      <li><incident>MysteriousCargoRevenantSpine</incident><subjects><li>strange</li><li>sky</li></subjects><stage>early</stage></li>
+      <li><incident>MysteriousCargoUnnaturalCorpse</incident><subjects><li>strange</li><li>sky</li></subjects><stage>early</stage></li>
+      <li><incident>Nociosphere</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>PitGate</incident><subjects><li>strange</li><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>PsychicRitualSiege</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>RefugeePodCrash_Ghoul</incident><subjects><li>strange</li><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>Revenant</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>RevenantEmergence</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>ShamblerAssault</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>ShamblerSwarm</incident><subjects><li>strange</li><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>ShamblerSwarmAnimals</incident><subjects><li>strange</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>SightstealerArrival</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>SightstealerSwarm</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>SmallShamblerSwarm</incident><subjects><li>strange</li><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>UnnaturalCorpseArrival</incident><subjects><li>strange</li><li>past</li></subjects><stage>early</stage></li>
+      <li><incident>UnnaturalDarkness</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>VoidCuriosity</incident><subjects><li>strange</li></subjects><stage>early</stage></li>
+      <li><incident>WarpedObelisk_Abductor</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>WarpedObelisk_Duplicator</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>WarpedObelisk_Mutator</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Odyssey</defName>
+    <label>event subjects: odyssey</label>
+    <description>The subjects of Odyssey's incidents (by name; the names are checked against docs/player-mods).</description>
+    <events>
+      <li><incident>BioluminescentSpores</incident><subjects><li>land</li></subjects></li>
+      <li><incident>BoomshroomSprout</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Drought</incident><subjects><li>hunger</li><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>DroughtInitial</incident><subjects><li>hunger</li><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>GillRot</incident><subjects><li>beasts</li><li>hunger</li></subjects><stage>heart</stage></li>
+      <li><incident>GiveQuest_MechanoidSignal</incident><subjects><li>strange</li><li>war</li></subjects><stage>early</stage></li>
+      <li><incident>LavaEmergence</incident><subjects><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>LavaFlow</incident><subjects><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>OrbitalDebris</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>SeasonalFlooding</incident><subjects><li>weather</li><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>VolcanicAsh</incident><subjects><li>land</li><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>VolcanicDebris</incident><subjects><li>land</li><li>sky</li></subjects><stage>heart</stage></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+</Defs>

@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The subjects of the events (the times, part 1: docs/the-times-proposals.md, A1). Each event, by its IncidentDef's
+       name, gets the subjects it is about on the map, in the colony's eyes (gods, faith, war, peoples, trade, sky,
+       weather, land, beasts, hunger, sickness, past, strange), and where it falls in a stretch of the times: early (signs,
+       rumours, the first of it), heart (the thing itself), after (what follows it: the aftermath, the salvage, the
+       mourning, a truce), or any (the default, left out). The times (Story/Times/) read it through EventSubjects.Of.
+       Names only: a name that is not loaded is never met, so no MayRequire is needed. An event that is not listed has
+       no subject: the colonists' own lives, and the few listed in Tools/subjects_check.py (NO_SUBJECT) with why.
+       Tools/subjects_check.py checks the lists. -->
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_ModsVanillaExpanded</defName>
+    <label>event subjects: mods, vanilla expanded</label>
+    <description>The subjects of the Vanilla Expanded mods' incidents, by name (only the mods enabled in the player's list: docs/player-mods).</description>
+    <events>
+      <!-- Vanilla Animals Expanded - Endangered (vanillaexpanded.vaeendandext) -->
+      <li><incident>AEXP_ExtintAnimalsPasses</incident><subjects><li>beasts</li><li>past</li></subjects></li>
+
+      <!-- Vanilla Animals Expanded - Waste Animals (vanillaexpanded.vaewaste) -->
+      <li><incident>VAEWaste_WasteAnimalsWanderIn</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Vanilla Events Expanded (vanillaexpanded.vee) -->
+      <li><incident>AnimalInsanityMassPurple</incident><subjects><li>beasts</li><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>InfestationPurple</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>ManhunterPackPurple</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>RaidEnemyPurple</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_AnimalPodCrash</incident><subjects><li>sky</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_BattleAnimalsWanderIn</incident><subjects><li>beasts</li><li>war</li></subjects></li>
+      <li><incident>VEE_CaravanAnimalsWanderIn</incident><subjects><li>beasts</li><li>trade</li></subjects></li>
+      <li><incident>VEE_Cargopodsapparel</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_Cargopodsweapons</incident><subjects><li>sky</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_Crashlanded</incident><subjects><li>sky</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_CropSprout</incident><subjects><li>land</li><li>hunger</li></subjects><stage>after</stage></li>
+      <li><incident>VEE_Drought</incident><subjects><li>hunger</li><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>VEE_Earthquake</incident><subjects><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_HuntingParty</incident><subjects><li>beasts</li><li>peoples</li></subjects></li>
+      <li><incident>VEE_LongNight</incident><subjects><li>sky</li><li>weather</li></subjects></li>
+      <li><incident>VEE_ManhunterSingleArrival</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_MeteoriteShower</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_PsychicBloom</incident><subjects><li>strange</li><li>land</li></subjects></li>
+      <li><incident>VEE_PsychicHum</incident><subjects><li>strange</li></subjects></li>
+      <li><incident>VEE_PsychicOverdrive</incident><subjects><li>strange</li></subjects></li>
+      <li><incident>VEE_PsychicRain</incident><subjects><li>strange</li><li>weather</li></subjects></li>
+      <li><incident>VEE_PsychicStimulation</incident><subjects><li>strange</li></subjects></li>
+      <li><incident>VEE_Scorch</incident><subjects><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_ShuttleCrash</incident><subjects><li>sky</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_SpaceBattle</incident><subjects><li>sky</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_VisitorGroupRaid</incident><subjects><li>war</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_WandererJoinsTraitor</incident><subjects><li>peoples</li><li>war</li></subjects></li>
+      <li><incident>VEE_Whiteout</incident><subjects><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_WhiteoutRefugees</incident><subjects><li>weather</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>VEE_WildMenWanderIn</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Vanilla Expanded Framework (oskarpotocki.vanillafactionsexpanded.core) -->
+      <li><incident>VSE_Reinforcements</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Factions Expanded - Deserters (oskarpotocki.vfe.deserters) -->
+      <li><incident>VFED_GiveQuest_ChasedDeserter</incident><subjects><li>war</li><li>peoples</li></subjects></li>
+      <li><incident>VFED_ImperialPatrol</incident><subjects><li>war</li><li>peoples</li></subjects></li>
+      <li><incident>VFED_PropagandaDrop</incident><subjects><li>war</li><li>sky</li></subjects><stage>early</stage></li>
+      <li><incident>VFED_Raid_Absolver</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Factions Expanded - Insectoids 2 (oskarpotocki.vfe.insectoid2) -->
+      <li><incident>VFEI_BurrowSiege</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>VFEI_HordeWaveRaid</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>VFEI_InfestedChunkCrash</incident><subjects><li>sky</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>VFEI_InfestedModuleCrash</incident><subjects><li>sky</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>VFEI_InfestedPartCrash</incident><subjects><li>sky</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>VFEI_LargeInfestation</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>VFEI_RoamingInsectoids</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Vanilla Factions Expanded - Medieval 2 (oskarpotocki.vfe.medieval2) -->
+      <li><incident>VFEM_PillageRaid</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Factions Expanded - Settlers (oskarpotocki.vanillafactionsexpanded.settlersmodule) -->
+      <li><incident>ProtectionFee</incident><subjects><li>war</li><li>trade</li></subjects></li>
+      <li><incident>ProtectionFeeLTS</incident><subjects><li>war</li><li>trade</li></subjects></li>
+
+      <!-- Vanilla Genetics Expanded (vanillaexpanded.vgeneticse) -->
+      <li><incident>GR_ManhunterMonstrosities</incident><subjects><li>beasts</li><li>strange</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Gravship Expanded - Chapter 1 (vanillaexpanded.gravship) -->
+      <li><incident>VGE_AsteroidShower</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>VGE_Comet</incident><subjects><li>sky</li><li>gods</li></subjects><stage>early</stage></li>
+      <li><incident>VGE_DustCloud</incident><subjects><li>sky</li></subjects></li>
+      <li><incident>VGE_EscapePodCrash</incident><subjects><li>sky</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>VGE_GravitationalAnomaly</incident><subjects><li>sky</li><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>VGE_MicrometeorStorm</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>VGE_SpaceDebris</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>VGE_SpaceSolarFlare</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>VGE_ToxicDustCloud</incident><subjects><li>sky</li><li>sickness</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Gravship Expanded - Chapter 2 (vanillaexpanded.gravship2) -->
+      <li><incident>VGE_SpaceInfestation</incident><subjects><li>beasts</li><li>sky</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Ideology Expanded - Memes and Structures (vanillaexpanded.vmemese) -->
+      <li><incident>VME_JunkChunkDrop</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Landmarks Expanded (vanillaexpanded.vexploratione) -->
+      <li><incident>VEE_Alphabeavers</incident><subjects><li>beasts</li><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_Aurora</incident><subjects><li>sky</li><li>gods</li></subjects><stage>early</stage></li>
+      <li><incident>VEE_FertileRains</incident><subjects><li>weather</li><li>land</li></subjects></li>
+      <li><incident>VEE_Infestation</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_MigratoryHerds</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>VEE_TidalFloodingIncident</incident><subjects><li>weather</li><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>VEE_TornadoAlley</incident><subjects><li>weather</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Plants Expanded - Flowers (vanillaexpanded.vpeflowers) -->
+      <li><incident>VPEF_Weeds</incident><subjects><li>land</li></subjects></li>
+
+      <!-- Vanilla Psycasts Expanded (vanillaexpanded.vpsycastse) -->
+      <li><incident>VPE_EltexMeteorite</incident><subjects><li>sky</li><li>strange</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Races Expanded - Archon (vanillaracesexpanded.archon) -->
+      <li><incident>VREA_ArchonRaid</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>VREA_PsychicStorm</incident><subjects><li>strange</li><li>weather</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Races Expanded - Fungoid (vanillaracesexpanded.fungoid) -->
+      <li><incident>VRE_FungoidShipPartCrash</incident><subjects><li>sky</li><li>war</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Races Expanded - Insector (vanillaracesexpanded.insector) -->
+      <li><incident>VRE_ChestburstWandererJoinQuest</incident><subjects><li>peoples</li><li>strange</li></subjects></li>
+
+      <!-- Vanilla Races Expanded - Phytokin (vanillaracesexpanded.phytokin) -->
+      <li><incident>VRE_GiveQuest_Intro_Phytokin</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Vanilla Races Expanded - Sanguophage (vanillaracesexpanded.sanguophage) -->
+      <li><incident>VRE_BloodMoon</incident><subjects><li>sky</li><li>strange</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Storytellers Expanded - Perry Persistent (vse.perrypersistent) -->
+      <li><incident>VSE_ManInTheCoatJoin</incident><subjects><li>peoples</li><li>strange</li></subjects></li>
+
+      <!-- Vanilla Storytellers Expanded - Winston Waves (vanillastorytellersexpanded.winstonwave) -->
+      <li><incident>VESWW_FullMapFlashstorm</incident><subjects><li>weather</li><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>VESWW_MeteorStorm</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>VESWW_OrbitalBombardement</incident><subjects><li>sky</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>VESWW_ToxicFallout</incident><subjects><li>weather</li><li>sickness</li></subjects><stage>heart</stage></li>
+
+      <!-- Vanilla Trading Expanded (vanillaexpanded.vanillatradingexpanded) -->
+      <li><incident>VTE_CaravanArriveForItems</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>VTE_Collectors</incident><subjects><li>trade</li></subjects></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_ModsAlpha</defName>
+    <label>event subjects: mods, alpha</label>
+    <description>The subjects of the Alpha mods' (Alpha Animals, Alpha Biomes, RimBees) incidents, by name (only the mods enabled in the player's list: docs/player-mods).</description>
+    <events>
+      <!-- Alpha Animals (sarg.alphaanimals) -->
+      <li><incident>AA_BehemothPasses</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>AA_CactipineDropPod</incident><subjects><li>sky</li><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_Eclipse</incident><subjects><li>sky</li><li>gods</li></subjects><stage>early</stage></li>
+      <li><incident>AA_IncidentAnimaliskEnters</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_IncidentBlizzariskClutchMother</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_IncidentDunealiskClutchMother</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_IncidentFeraliskClutchMother</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_IncidentFungalHusk</incident><subjects><li>beasts</li><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_IncidentStalkingArcticLion</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_IncidentSummitCrab</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_Incident_Aerofleets</incident><subjects><li>beasts</li><li>sky</li></subjects></li>
+      <li><incident>AA_Incident_BlackHive</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_Incident_Bumbledrones</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>AA_Incident_Gallatross</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_Incident_SkyMeteorite</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>AA_MimeWandererJoinQuest</incident><subjects><li>peoples</li><li>strange</li></subjects></li>
+      <li><incident>AA_ResourcePodCrash</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+
+      <!-- Alpha Bees (sarg.rimbees) -->
+      <li><incident>RB_ResourcePodCrash</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+
+      <!-- Alpha Biomes (sarg.alphabiomes) -->
+      <li><incident>AB_AcidRain</incident><subjects><li>weather</li><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>AB_Disease_AnimalSporesAllergy</incident><subjects><li>sickness</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>AB_Disease_BacterialGangrene</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>AB_Disease_RavagingIntestinalParasites</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>AB_Disease_SporesAllergy</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>AB_Disease_ViralAbasia</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_ModsMagic</defName>
+    <label>event subjects: mods, magic</label>
+    <description>The subjects of A RimWorld of Magic's incidents, by name (only the mods enabled in the player's list: docs/player-mods).</description>
+    <events>
+      <!-- A RimWorld of Magic (Continued) (torann.arimworldofmagic) -->
+      <li><incident>DemonAssault</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>Disease_ManaSickness</incident><subjects><li>sickness</li><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>ElementalAssault</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>ManaDrain</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>ManaSurge</incident><subjects><li>strange</li></subjects></li>
+      <li><incident>TM_MageHunterFieldCamp</incident><subjects><li>war</li><li>strange</li></subjects></li>
+      <li><incident>TM_ManaStorm</incident><subjects><li>strange</li><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>WanderingLich</incident><subjects><li>strange</li><li>war</li></subjects><stage>heart</stage></li>
+
+      <!-- RWoM Integrations (huginn.rwom.integrations) -->
+      <li><incident>TM_Royalty_SecretOathInvitation</incident><subjects><li>strange</li><li>peoples</li></subjects></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_ModsOthers</defName>
+    <label>event subjects: mods, others</label>
+    <description>The subjects of the player's other mods' incidents, by name (only the mods enabled in the player's list: docs/player-mods).</description>
+    <events>
+      <!-- [SR]Factional War (fork) (sr.modrimworld.factionalwarcontinued) -->
+      <li><incident>SrFactionWar</incident><subjects><li>war</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>SrFactionWarContentionSiteGenerate</incident><subjects><li>war</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>SrFactionWarShellingSiteGenerate</incident><subjects><li>war</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>SrFactionWarTempCampSiteGenerate</incident><subjects><li>war</li><li>peoples</li></subjects><stage>heart</stage></li>
+
+      <!-- Diplomatic Marriage + (ionfrigate12345.diplomaticmarriageplus) -->
+      <li><incident>DMP_DynamicDiplomacy_AllianceAgainstPA</incident><subjects><li>war</li><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>DMP_Proposal</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>DMP_RandomVisit</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>DMP_Rimcities_PACombinedAssault</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>DMP_Rimcities_PACombinedDefense</incident><subjects><li>war</li><li>peoples</li></subjects><stage>heart</stage></li>
+
+      <!-- Dragons Descent (onyxae.dragonsdescent) -->
+      <li><incident>DragonHunting</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>DragonsPasses</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Fairycore - Spirit Wings (homebrew.fairycore) -->
+      <li><incident>FG_GiveQuest_FairyArrival</incident><subjects><li>strange</li><li>peoples</li></subjects></li>
+      <li><incident>FG_GiveQuest_PixieArrival</incident><subjects><li>strange</li><li>peoples</li></subjects></li>
+
+      <!-- Go Explore! (albion.goexplore) -->
+      <li><incident>AmbrosiaAnimalsLGE</incident><subjects><li>beasts</li><li>land</li></subjects></li>
+      <li><incident>InterceptedMessageLGE</incident><subjects><li>war</li><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>LostCityLGE</incident><subjects><li>past</li></subjects></li>
+      <li><incident>NewSettlementLGE</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>PrisonCampLGE</incident><subjects><li>war</li><li>peoples</li></subjects></li>
+      <li><incident>QuestResearchRequestSW</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>ShipCoreStartupLGE</incident><subjects><li>sky</li><li>strange</li></subjects></li>
+
+      <!-- Goji's Fantasy Race: Merren (arquebus.stagzmerfolk) -->
+      <li><incident>Stagz_ArielSummoned</incident><subjects><li>peoples</li><li>strange</li></subjects></li>
+      <li><incident>Stagz_VirtuosoSummoned</incident><subjects><li>peoples</li><li>strange</li></subjects></li>
+
+      <!-- Hospitality (orion.hospitality) -->
+      <li><incident>HappyGuestJoins</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>VisitorGroupMax</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>VisitorGroupSelectFaction</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>VisitorGroupSpacerCruise</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>VisitorGroupSpacerLuxury</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- PokéWorld Updated [1.6] [ALPHA] (themoonitself.pokeworld) -->
+      <li><incident>PW_BabyPokemonWanderIn</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>PW_ManhunterPokemonAmbush</incident><subjects><li>beasts</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>PW_PokemonDeepDrillInfestation</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>PW_PokemonHerdMigration</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>PW_PokemonInfestation</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>PW_PokemonManhunterPack</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+
+      <!-- Real Ruins (woolstrand.realruins) -->
+      <li><incident>Quest_PristineRuins</incident><subjects><li>past</li></subjects></li>
+      <li><incident>SmallRuinsFound</incident><subjects><li>past</li><li>land</li></subjects></li>
+
+      <!-- ReGrowth 2 (regrowth.botr.core) -->
+      <li><incident>RG_DevilDusts</incident><subjects><li>weather</li></subjects><stage>heart</stage></li>
+
+      <!-- ReGrowth 2: Wastelands (Continued) (local.regrowth2.wastelands) -->
+      <li><incident>RG_Rimclaw_RimclawsPasses</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimefeller (dubwise.rimefeller) -->
+      <li><incident>DrillQuake</incident><subjects><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>OilSpill</incident><subjects><li>land</li></subjects></li>
+
+      <!-- Seasonal Weather (Continued) (mlie.seasonalweather) -->
+      <li><incident>Earthquake</incident><subjects><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>Wildfire</incident><subjects><li>land</li><li>weather</li></subjects><stage>heart</stage></li>
+
+      <!-- Sometimes Raids Go Wrong (marvinkosh.sometimesraidsgowrong) -->
+      <li><incident>RaidEnemyGoesWrong</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+
+      <!-- Vehicle Framework (smashphil.vehicleframework) -->
+      <li><incident>ShuttleCrashed</incident><subjects><li>sky</li><li>peoples</li></subjects><stage>heart</stage></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+</Defs>
