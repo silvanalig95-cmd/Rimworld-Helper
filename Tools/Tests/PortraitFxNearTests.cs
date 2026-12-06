@@ -66,8 +66,8 @@ public static class PortraitFxNearTests
         PortraitPersonMath.MoonColour(0, out byte mr, out byte mg, out byte mb);
         C(dr == 255 && dg == 200 && db == 150 && er == 255 && eg == 140 && eb == 70 && mr == 140 && mg == 170 && mb == 255,
             "the page's colours: dawn's pale gold, dusk's deep orange, the moon's blue");
-        C(PortraitPersonMath.FireLight == 0.6f && PortraitPersonMath.DawnLight == 0.45f && PortraitPersonMath.DuskLight == 0.5f && PortraitPersonMath.MoonLight == 0.45f,
-            "the page's strengths: the hearth 0.6, dawn 0.45, dusk 0.5, the night 0.45");
+        C(PortraitPersonMath.FireLight == 0.6f && PortraitPersonMath.DawnLight == 0.45f && PortraitPersonMath.DuskLight == 0.5f && PortraitPersonMath.MoonLight == 0.45f && PortraitPersonMath.NightOnPerson == 0.35f,
+            "the page's strengths: the hearth 0.6, dawn 0.45, dusk 0.5, the night 0.45 over its blue at 0.35");
 
         // The head's oval: the person near the head, nothing far below it.
         int mw = 40, mh = 50;
@@ -101,7 +101,7 @@ public static class PortraitFxNearTests
             return i < 0 ? "" : near2.Substring(i, (j < 0 ? near2.Length : j) - i);
         }
         string sun = Block("SunRim"), moon = Block("MoonRim"), fire = near2.Substring(near2.IndexOf("// A fire's, flickering", StringComparison.Ordinal), 700);
-        C(sun.Contains("Light(morning,") && !sun.Contains("m.sideL") && !sun.Contains("m.rimL") && moon.Contains("Light(") && !moon.Contains("Mask(")
+        C(sun.Contains("Light(morning,") && !sun.Contains("m.sideL") && !sun.Contains("m.rimL") && moon.Contains("Light(") && moon.Contains("Mask(m.body, FxPaint(20, 30, 70), PortraitPersonMath.NightOnPerson") && !moon.Contains("m.rimL")
           && fire.Contains("Light(true,") && fire.Contains("Light(false,") && !fire.Contains("Mask("),
             "the sun's, the moon's and a fire's light across the person as light adds, no longer a coloured film on their edges");
         C(near2.Contains("FxLit(m, fromLeft, r, g, bl, k)") && near2.Contains("PortraitPersonMath.Lit(px, w, h, left, right, fromLeft, r, g, b, k)") && near2.Contains("PortraitStore.Run("),

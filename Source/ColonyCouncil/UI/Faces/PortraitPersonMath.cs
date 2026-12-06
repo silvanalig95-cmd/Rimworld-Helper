@@ -345,6 +345,9 @@ namespace ColonyCouncil
         /// <summary>The moon's (the proposals page's night: 0.45), only under a bright moon well up (<see cref="PortraitFxMath.MoonRimFrom"/>).</summary>
         public const float MoonLight = 0.45f;
 
+        /// <summary>How deep the night's blue lies over the person under the moon (the proposals page's night: (20,30,70) at 0.35).</summary>
+        public const float NightOnPerson = 0.35f;
+
         /// <summary>
         /// The low sun's colour on the person in a version: at dawn the proposals page's pale gold (255, 200, 150) and four near
         /// it, at dusk its deep orange (255, 140, 70) and four near it.

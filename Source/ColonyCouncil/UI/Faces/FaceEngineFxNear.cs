@@ -1094,6 +1094,8 @@ namespace ColonyCouncil
                     int mv = ver % 5;
                     PortraitPersonMath.MoonColour(ver, out byte r, out byte g, out byte bl);
                     float time = mv == 4 ? 0.7f + 0.3f * Mathf.Clamp01(Mathf.Sin(t * 0.18f) * 2f) : 1f;
+                    // The person in the night's blue first (the page's (20,30,70) at 0.35), then the moon's light on their side.
+                    Mask(m.body, FxPaint(20, 30, 70), PortraitPersonMath.NightOnPerson * a);
                     Light(mv % 2 == 1, r, g, bl, PortraitPersonMath.MoonLight, a * time);
                 });
 

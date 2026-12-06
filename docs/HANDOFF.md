@@ -1699,6 +1699,24 @@ most sense." So, in this order, three builds at a time:
   body at 0.17 where the page greens the face at 0.32; bleeding pulsing edges where the page has a cut, blood running
   from it and a stain; frost 0.75 where the page's 0.95; window light in any room by day, rock rooms included (the
   player's mods have no windows), behind the person only; on-person effects drawn twice over a painted condition.
+  **Built, the person's half (0.434.0, 6 December 2026).** Light on the person is now added light across the whole
+  side of them, as the page's: `PortraitPersonMath.Extent` finds the person's left and right in the picture,
+  `Across(u, left, right, fromLeft)` gives the page's straight fall-off (full at 3% of the person's width in from the lit
+  side, gone at 40%), and `Lit` bakes a lit copy of the picture on a worker (each pixel plus the light's colour times the
+  fall-off, the person's own alpha), kept per light and colour (`StagedMasks.lit`, at most `LitMost` 6) and drawn over the
+  picture at the light's strength, which by alpha blending gives the picture plus that much light: the fire at 0.6 with
+  its flicker, dawn (255,200,150) at 0.45 and dusk (255,140,70) at 0.5 from the low sun's side, the moon (140,170,255) at
+  0.45 over the night's blue (20,30,70) laid on the person at 0.35 (`NightOnPerson`); each version its own colour (`SunLight`, `MoonColour`).
+  Wet: five slanted bands of sheen at 0.22 drifting at the page's pace (`Slant`). The snow cap thicker as it settles.
+  Frost at 0.95 on the top, the rims and the sides. Sick: the face (a new head mask, `PersonMasks.head`) greened at 0.32
+  (150,185,120), the body only at 0.08. Bleeding: a cut on the head, blood running down from it and a stain where it
+  gathers (`Wound`), the pulsing edges weaker. Asleep: the whole picture lowered once at 0.35 (10,15,40), drawn in
+  front for every portrait, and the breath slower and deeper (`FacePoseMath.Breath`: 2.2% over 5.7 s). Window light
+  now needs a room open to the sky somewhere (`PortraitFxScene.skyIn`, the room's `OpenRoofCount`), as no window mod is
+  in the player's list, and is drawn in front of the person too. The on-person effects are no longer drawn twice over a
+  painted condition (`PortraitEffects.OnPersonLevelsFor`). Tests: PortraitFxNearTests' `AsOnThePage`. Still as before:
+  the effects on the person show on painted pictures only (the game's own drawn portraits have no masks); splashes (2)
+  and breath (10) not built. Not tried in the game.
 - **Fixed (5 December 2026, 0.425.0; the player, with a screenshot of a colonist out in pouring rain at ten in the
   morning and the save Eastern_Menistan_2): "there is some sort of lighting effects on the pawn at the moment, but
   actually they're really in darkness ... these dark clouds are super dark and always make it look like night ... the
