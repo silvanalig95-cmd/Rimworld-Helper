@@ -177,7 +177,7 @@ public static class NpcMeetTests
         var defs = XDocument.Load(Path.Combine(root, "Defs", "CampDefs", "Rimfolk_NpcMeet.xml"));
         var jobNames = defs.Descendants("JobDef").Select(e => e.Element("defName")?.Value).Where(x => x != null).ToList();
         var defOf = Regex.Matches(jobs, @"public static JobDef (\w+);").Select(m => m.Groups[1].Value).ToList();
-        C(defOf.Count == 10 && defOf.All(jobNames.Contains), "every job the code names is a def");
+        C(defOf.Count == 11 && defOf.All(jobNames.Contains), "every job the code names is a def");
         C(defs.Descendants("JobDef").Where(e => e.Element("defName") != null).All(e => (e.Element("reportString")?.Value ?? "").EndsWith(".")), "each job's report reads as the game's do");
         C(defs.Descendants("LetterDef").Any(e => e.Element("defName")?.Value == "Rimfolk_NpcMeetLetter" && e.Element("letterClass")?.Value == "ColonyCouncil.ChoiceLetter_NpcMeet"),
             "the question's letter is a def");

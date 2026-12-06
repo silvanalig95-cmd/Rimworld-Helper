@@ -33,6 +33,8 @@
   <CC_NpcMeet_StayedOut>Without a word from the colony, {HOST} and the people of {FACTION} are left on bad terms over the theft.</CC_NpcMeet_StayedOut>
   <CC_NpcMeet_TheftGone>{HOST} found {THING} missing after {PAWN_nameDef} of {FACTION} called at their fire, but the callers had already gone.</CC_NpcMeet_TheftGone>
   <CC_NpcMeet_HandedBack>{PAWN_nameDef} of {FACTION} gave {THING} back at the fire of {HOST}.</CC_NpcMeet_HandedBack>
+  <CC_NpcMeet_Thanks>{PAWN_nameDef} of {FACTION} came over to {OTHER_nameDef} and set down {THING} beside {OTHER_objective}, a small gift of thanks for the colony's fair judgement over the theft.</CC_NpcMeet_Thanks>
+  <CC_NpcMeet_ThanksLeft>{PAWN_nameDef} of {FACTION} came over and set down {THING} for the colony, a small gift of thanks for its fair judgement over the theft.</CC_NpcMeet_ThanksLeft>
   <CC_NpcMeet_TurnedUp>{THING} turned up after all: {PAWN_nameDef}, one of {HOST}, had it in {PAWN_possessive} pack and put it back by their fire.</CC_NpcMeet_TurnedUp>
 
   <!-- Two peoples at war: a standoff, a colonist sent to talk them down, one side backing down, a fight and how it ended. -->
@@ -51,6 +53,59 @@
   <CC_NpcMeet_ClashDrawn>The fight between {A} and {B} is over, and both sides went back to their own fires.</CC_NpcMeet_ClashDrawn>
   <CC_NpcMeet_ClashCost>Of those who fought, {DEAD} died and {DOWN} lie wounded.</CC_NpcMeet_ClashCost>
   <CC_NpcMeet_ClashWounded>The wounded lie where they fell. The colony can rescue them and tend them.</CC_NpcMeet_ClashWounded>
+
+  <!-- NPC mind 6: an evening that becomes a feast (NpcMeet.Evening). {PAWN} the hosts' cook, {PAWNS} the colony's people who join in. -->
+  <CC_NpcMeet_Feast>{GUEST} are coming over to feast with {HOST} at their fire, bringing food of their own.</CC_NpcMeet_Feast>
+  <CC_NpcMeet_FeastNoFood>{GUEST} are coming over to feast with {HOST} at their fire.</CC_NpcMeet_FeastNoFood>
+  <CC_NpcMeet_FeastCook>{PAWN_nameDef} is cooking for it.</CC_NpcMeet_FeastCook>
+  <CC_NpcMeet_FeastJoin>{PAWNS} of the colony are going over to join them in their free time.</CC_NpcMeet_FeastJoin>
+  <CC_NpcMeet_FeastBook>{A} and {B} held a feast together at one fire on the colony's land.</CC_NpcMeet_FeastBook>
+
+  <!-- NPC mind 6: a hunt two groups go on together (NpcMeetHunt.cs). {A} the camp, {B} the other group, {ANIMAL} the
+       beast's kind ({GAME} the same with "a" or "an"), {PAWN} who brought it down, {PAWNS} the colony's hunters, {COUNT}
+       {THING} a share and {GROUP} whose it is, {SHARES} every share. -->
+  <CC_NpcHunt_Label>A hunt together</CC_NpcHunt_Label>
+  <CC_NpcHunt_Ask>The hunters of {A} and {B} are gathering to go after {GAME} together, and they ask whether the colony wants to send hunters of its own. The meat will be shared by how many hunters each side sends, and the colony's share will be left where the beast falls.</CC_NpcHunt_Ask>
+  <CC_NpcHunt_AskWho>The colony could send {PAWNS}.</CC_NpcHunt_AskWho>
+  <CC_NpcHunt_AskRisk>A hurt beast sometimes turns on its hunters.</CC_NpcHunt_AskRisk>
+  <CC_NpcHunt_Send>Send {PAWNS}</CC_NpcHunt_Send>
+  <CC_NpcHunt_SendLabel>Send hunters</CC_NpcHunt_SendLabel>
+  <CC_NpcHunt_NoneFree>Nobody of the colony is free with a bow or a gun.</CC_NpcHunt_NoneFree>
+  <CC_NpcHunt_NotThisTime>Not this time</CC_NpcHunt_NotThisTime>
+  <CC_NpcHunt_Cannot>The hunters have already set out without the colony.</CC_NpcHunt_Cannot>
+  <CC_NpcHunt_Status>About {COUNT} {THING} for the colony</CC_NpcHunt_Status>
+  <CC_NpcHunt_StatusTip>The colony's share of the meat if it sends its hunters, by how many hunters each side sends. Hides go to whoever brings the beast down.</CC_NpcHunt_StatusTip>
+  <CC_NpcHunt_Gather>The hunters of {A} and {B} are gathering to go after {GAME} together.</CC_NpcHunt_Gather>
+  <CC_NpcHunt_Joined>{PAWNS} went out to hunt with {A} and {B}.</CC_NpcHunt_Joined>
+  <CC_NpcHunt_Set>The hunters of {A} and {B} have set out after the {ANIMAL}.</CC_NpcHunt_Set>
+  <CC_NpcHunt_NoGame>The hunters of {A} and {B} found no game and went back to their own.</CC_NpcHunt_NoGame>
+  <CC_NpcHunt_Threat>The hunters of {A} and {B} broke off their hunt because of the danger on the map.</CC_NpcHunt_Threat>
+  <CC_NpcHunt_GotAway>The {ANIMAL} got away from the hunters of {A} and {B}.</CC_NpcHunt_GotAway>
+  <CC_NpcHunt_GaveUp>The hunters of {A} and {B} gave up on the {ANIMAL} and went back to their own.</CC_NpcHunt_GaveUp>
+  <CC_NpcHunt_Down>{PAWN_nameDef} brought down the {ANIMAL} for the hunters of {A} and {B}. They are dressing it where it fell.</CC_NpcHunt_Down>
+  <CC_NpcHunt_DownNoOne>The {ANIMAL} hunted by {A} and {B} is down. They are dressing it where it fell.</CC_NpcHunt_DownNoOne>
+  <CC_NpcHunt_TheColony>the colony</CC_NpcHunt_TheColony>
+  <CC_NpcHunt_Part>{COUNT} {THING} for {GROUP}</CC_NpcHunt_Part>
+  <CC_NpcHunt_Shared>The {ANIMAL} has been shared out: {SHARES}.</CC_NpcHunt_Shared>
+  <CC_NpcHunt_ColonyShare>The colony's share is lying where the beast fell.</CC_NpcHunt_ColonyShare>
+  <CC_NpcHunt_Book>{A} and {B} hunted {GAME} together on the colony's land and shared the meat.</CC_NpcHunt_Book>
+  <CC_NpcHunt_Book_With>{A} and {B} hunted {GAME} together on the colony's land, with {PAWNS} of the colony, and shared the meat.</CC_NpcHunt_Book_With>
+
+  <!-- NPC mind 6: a fair day among the groups (NpcMeetFair.cs). {GROUPS} the groups named, {COUNT} how many, {STALLS}
+       how many stalls, {HOST} the camp whose fire they go to after; {PAWN} the winner of a game and {OTHER} the loser. -->
+  <CC_NpcFair_Label>A fair day</CC_NpcFair_Label>
+  <CC_NpcFair_Ask>{GROUPS} are holding a fair today on open ground between their fires. Their traders are setting out goods side by side, and the others will come over to look, buy and play games through the day.\n\nThe colony's people could go over in their free time.</CC_NpcFair_Ask>
+  <CC_NpcFair_Go>Let the colony's people go in their free time</CC_NpcFair_Go>
+  <CC_NpcFair_Stay>Keep to the colony's own day</CC_NpcFair_Stay>
+  <CC_NpcFair_Status>{COUNT} groups, {STALLS} stalls</CC_NpcFair_Status>
+  <CC_NpcFair_StatusTip>How many groups hold the fair, and how many of their traders keep a stall there.</CC_NpcFair_StatusTip>
+  <CC_NpcFair_Open>{GROUPS} are holding a fair today on open ground between their fires. The colony's people may go over in their free time.</CC_NpcFair_Open>
+  <CC_NpcFair_Played>{PAWN_nameDef} of {FACTION} won a game against {OTHER_nameDef} of {FROM} at the fair.</CC_NpcFair_Played>
+  <CC_NpcFair_Closed>The fair is over, and the traders have packed up their wares.</CC_NpcFair_Closed>
+  <CC_NpcFair_ClosedEvening>The fair is over, and the traders have packed up their wares. The groups are going over to the fire of {HOST} to eat together.</CC_NpcFair_ClosedEvening>
+  <CC_NpcFair_TheGroups>the groups on the land</CC_NpcFair_TheGroups>
+  <CC_NpcFair_Book>{GROUPS} held a fair together on the colony's land.</CC_NpcFair_Book>
+  <CC_NpcFair_Book_With>{GROUPS} held a fair together on the colony's land, and {PAWNS} of the colony went.</CC_NpcFair_Book_With>
 
   <!-- A camp's ending after a standoff or a fight with a people at war with theirs (Camps/CampLife.cs, "CC_Camp_End_"). -->
   <CC_Camp_End_backedDown>Rather than fight a people at war with their own, the {NAME} from {FACTION} backed down, packed what they could carry, and left their camp {PLACE}.</CC_Camp_End_backedDown>

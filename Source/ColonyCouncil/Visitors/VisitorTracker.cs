@@ -243,7 +243,23 @@ namespace ColonyCouncil
                 Gone(t, t.faction.HostileTo(Faction.OfPlayer) ? VisitEnd.Hostile : VisitEnd.Harmed);
                 return;
             }
-            if (MapFacts.DangerOf(t.map) != StoryDanger.None || MapFacts.ThreatOn(t.map))
+            // Standing with the colony against raiders (VisitorBrave): while the raid lasts, nothing else; once no raider is
+            // left about (as a camp's stand: the game keeps the danger high while they hunt), back to their spot with thanks.
+            // Half a day on with the raid still going, they go after all.
+            if (t.braveStand)
+            {
+                bool raid = CampHarm.RealThreatOn(t.map, t.faction);
+                if (raid && t.lord.CurLordToil is LordToil_VisitStand) return;
+                if (!raid)
+                {
+                    VisitorBrave.Over(t);
+                    return;
+                }
+                t.braveStand = false;
+            }
+            bool danger = MapFacts.DangerOf(t.map) != StoryDanger.None || MapFacts.ThreatOn(t.map);
+            if (danger && !t.braveStand && t.lord.CurLordToil is LordToil_VisitHere && VisitorBrave.Stands(t)) return;
+            if (danger)
             {
                 Leave(t, VisitEnd.Danger, true);
                 return;

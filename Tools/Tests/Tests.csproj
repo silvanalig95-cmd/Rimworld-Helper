@@ -506,6 +506,7 @@
     <Compile Include="../../Source/ColonyCouncil/Camps/NpcRhythmMath.cs" Link="NpcRhythmMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Camps/NpcMindMath.cs" Link="NpcMindMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Camps/NpcMeetMath.cs" Link="NpcMeetMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Camps/NpcTogetherMath.cs" Link="NpcTogetherMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Visitors/NpcNightMath.cs" Link="NpcNightMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/GroupPageMath.cs" Link="GroupPageMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Visitors/NpcShopMath.cs" Link="NpcShopMath.cs" />

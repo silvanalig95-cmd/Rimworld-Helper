@@ -7,9 +7,14 @@
     caller greeting the one they came to see, {OTHER}), welcome (the host back to them), evening (a guest at the hosts'
     fire), buy (to the other group's trader), sold (the trader back to the buyer), noDeal (nothing they could afford),
     quarrel (words at the other's fire), complain (about the other group's animals grazing by their fire), news (to a
-    colonist, news heard at another group's fire), accuse and deny (a theft laid on the other's caller), standoff (a
+    colonist, news heard at another group's fire), accuse and deny (a theft laid on the other's caller), thanks (to a colonist, the
+    wronged group's small gift for the colony's fair judgement of a theft), standoff (a
     fighter in a line, to no one), heard (a fighter answering the colonist sent out to them), calm (that colonist, tagged
     colonist), calmed (a fighter as the lines go back), backDown (the side that backs down), won (the side that stays).
+    NPC mind 6: huntGather (a hunter at the meeting place), huntSet (setting out), huntKill (the beast down), huntShare
+    (the kill shared out), fairStall (a trader at their stall), fairLook (at a stall), fairGame and fairWin (a game at the
+    fair), feastBring (a guest laying food by the fire), feastJoin (the colony's people joining a feast), and the hosts'
+    words at a feast by their ways: feastSong (a tribal people), feastToast (a medieval one), feastSpeech (later ages).
     Tagged by their people's age (theirLowtech, theirHightech) and young for a child.
   -->
   <ColonyCouncil.FlavorPoolDef>
@@ -60,6 +65,10 @@
         <li>[deny] I took nothing from your camp.</li>
         <li>[deny] You can look in my pack if you don't believe me.</li>
         <li>[deny] That's a lie, and you know it.</li>
+        <li>[thanks] Your people judged that fairly, {OTHER_nameDef}, and we brought you something for it.</li>
+        <li>[thanks] This is from all of us, for your fair word over the theft.</li>
+        <li>[thanks,theirLowtech] You spoke the truth for us, {OTHER_nameDef}, take this from our people.</li>
+        <li>[thanks,theirHightech] Thanks for sorting that out fairly, {OTHER_nameDef}, this is for your people.</li>
 
         <li>[standoff] Stay on your side of the field.</li>
         <li>[standoff] One step closer and we'll fight.</li>
@@ -85,6 +94,50 @@
         <li>[won] Good, let them go.</li>
         <li>[won] They know better than to try us.</li>
         <li>[won] Back to the fire, it's over.</li>
+
+        <!-- NPC mind 6: a hunt together (NpcMeetHunt.cs), a fair day (NpcMeetFair.cs), a feast (NpcMeet.Evening). -->
+        <li>[huntGather] We wait here for the others, then we go.</li>
+        <li>[huntGather] Check your bowstring while we wait.</li>
+        <li>[huntGather] With more of us we can take something bigger today.</li>
+        <li>[huntGather,theirHightech] Check your ammunition while we wait for the rest.</li>
+        <li>[huntGather,colonist] Which way did you see it go?</li>
+        <li>[huntSet] Spread out and keep downwind of it.</li>
+        <li>[huntSet] Quietly now, it hasn't seen us yet.</li>
+        <li>[huntSet] We come at it from both sides.</li>
+        <li>[huntKill] It's down, that was a good shot.</li>
+        <li>[huntKill] Got it, call the others over.</li>
+        <li>[huntKill] That one will feed us all for days.</li>
+        <li>[huntShare] Here, this is your share, as we agreed.</li>
+        <li>[huntShare] One share for each hunter, that's fair.</li>
+        <li>[huntShare] Take your part back to your fire.</li>
+        <li>[fairStall] Come and have a look, everything here is for sale.</li>
+        <li>[fairStall] Good goods at a fair price, come and see.</li>
+        <li>[fairStall,theirLowtech] Hides, tools and food, come and look.</li>
+        <li>[fairLook] What are you asking for this one?</li>
+        <li>[fairLook] Let me have a look at what you've brought.</li>
+        <li>[fairLook] You don't see this kind of thing out here often.</li>
+        <li>[fairLook,colonist] It's good to see so many people in one place.</li>
+        <li>[fairGame] One game, and the loser fetches the water.</li>
+        <li>[fairGame] Your turn, and no cheating this time.</li>
+        <li>[fairGame,theirLowtech] Throw the stones, let's see your luck.</li>
+        <li>[fairWin] That's my game, better luck next time.</li>
+        <li>[fairWin] I won, but it was close.</li>
+        <li>[fairWin] Again tomorrow, if you want to win it back.</li>
+        <li>[feastBring] We brought something for the pot too.</li>
+        <li>[feastBring] Here, this is from our own stores.</li>
+        <li>[feastBring] We didn't want to come with empty hands.</li>
+        <li>[feastJoin,colonist] Mind if I join you at the fire tonight?</li>
+        <li>[feastJoin,colonist] I heard there was a feast, so I came over.</li>
+        <li>[feastJoin] There's room for one more by the fire.</li>
+        <li>[feastSong] Sing with us, friends, for the meat and the fire.</li>
+        <li>[feastSong] Clap along, this is the song we sing for guests.</li>
+        <li>[feastSong] We sing this when good people come to our fire.</li>
+        <li>[feastToast] Raise your cups to our guests and a safe road for them.</li>
+        <li>[feastToast] To our guests, and to many more evenings like this one.</li>
+        <li>[feastToast] Drink with us, friends, you are welcome at this fire.</li>
+        <li>[feastSpeech] I just want to say it's good to have you all here tonight.</li>
+        <li>[feastSpeech] Thank you all for coming, there's plenty for everyone.</li>
+        <li>[feastSpeech] Here's to new friends and full plates.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>

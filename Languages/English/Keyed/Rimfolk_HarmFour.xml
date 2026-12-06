@@ -13,6 +13,7 @@
   <!-- ===================== The guest's cough (Catching.cs) ===================== -->
 
   <CC_HarmFour_GuestCough>{PAWN_nameDef} has come down with {ILLNESS}, caught from {OTHER}, the guest with the cough. {NOTE}</CC_HarmFour_GuestCough>
+  <CC_HarmFour_GuestTalk>{PAWN_nameDef} has come down with {ILLNESS}, caught from {OTHER}, a visitor who had it and talked with {PAWN_objective}. {NOTE}</CC_HarmFour_GuestTalk>
   <CC_HarmFour_GuestCough_2>{OTHER} left a cough behind, and {PAWN_nameDef}, who sat with them longest, has {ILLNESS} now. {NOTE}</CC_HarmFour_GuestCough_2>
 
   <!-- ===================== A cold night for the frail (Catching.cs) ===================== -->

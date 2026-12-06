@@ -31,6 +31,22 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.441.0</version>
+        <date>6 December 2026</date>
+        <title>Groups hunting, fair days and feasts</title>
+        <points>
+          <li>Two groups on your land sometimes hunt bigger game together, and ask whether your hunters want to come along for a share of the meat, dressed where it fell.</li>
+          <li>When several groups stay at once they may hold a fair day with stalls and games, and your people can go in their free time.</li>
+          <li>An evening at a camp's fire between friendly peoples can become a feast, with food brought, a song, a toast or a speech by their age.</li>
+          <li>Visitors take a walk now and then rather than one after another.</li>
+          <li>A hurt camper with no bed lies down by their fire and asks for your doctor, and any medieval group now pitches a tent for the night.</li>
+          <li>A brave armed visitor may stand with the colony against raiders, and a group you judged rightly in a theft brings one of your people a small gift.</li>
+          <li>At "Much" on their mark, campers never take beyond the land's fair share, and Hospitality's guests also buy meals and drinks from your market.</li>
+          <li>A visitor who is ill can pass it to a colonist who talks with them, with harm on.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.440.1</version>
         <date>6 December 2026</date>
         <title>Goods counted, and the game's letters on a group's page</title>

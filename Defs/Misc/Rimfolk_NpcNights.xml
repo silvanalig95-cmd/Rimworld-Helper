@@ -28,10 +28,17 @@
   </JobDef>
 
   <!--
-    The colony's doctors tend a camp's hurt who asked for them, lying in their camp bed, with the colony's plainest
-    medicine; the camp pays in silver for each tend (Source/ColonyCouncil/Camps/CampDoctor.cs). After the colony's own
-    patients.
+    The colony's doctors tend a camp's hurt who asked for them, lying in their camp bed or, in a camp with no bed for
+    them, on the ground by their fire, with the colony's plainest medicine; the camp pays in silver for each tend
+    (Source/ColonyCouncil/Camps/CampDoctor.cs). After the colony's own patients.
   -->
+  <JobDef>
+    <defName>Rimfolk_TendCamperGround</defName>
+    <driverClass>ColonyCouncil.JobDriver_TendCamperGround</driverClass>
+    <reportString>tending TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
   <WorkGiverDef>
     <defName>Rimfolk_TendCamper</defName>
     <label>tend a camp's hurt who asked</label>

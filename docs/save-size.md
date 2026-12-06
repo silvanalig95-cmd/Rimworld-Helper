@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 904; modelled: 904; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** after two, **5,139 KB** after five.
+Saved collections found: 908; modelled: 908; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,561 KB** after a year, **4,515 KB** after two, **5,140 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -474,6 +474,8 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `Camps/Camp.cs:members` | the camp's people (up to twelve), while it stays | while | 12 | 12 | 12 | 0.5 |
 | `Camps/CampRequests.cs:errandLines` | what they say on the errand, while it lasts | while | 4 | 4 | 4 | 0.5 |
 | `Camps/CampRound2.cs:heard` | the colony's people who heard a tale at the novices' or the priest's fire, while the camp stands | fixed | 12 | 12 | 12 | 0.5 |
+| `Camps/NpcMeet.cs:wareOwners` | with the above: whose each is | fixed | 12 | 12 | 12 | 0.5 |
+| `Camps/NpcMeet.cs:wares` | a fair's wares set out by its stalls, four a stall at most, only while it lasts (counted per meeting) | fixed | 12 | 12 | 12 | 0.5 |
 | `ColonyLife/LifeBook.cs:built` | ambitions reached since the year was last read aloud, cleared then; LifeBook.MaxBuilt at most (A14, A29) | cap | 6 | 12 | 12 | 0.5 |
 | `CouncilGameComponent.cs:weddingPlans` | weddings the council planned, one per engaged couple, until held or a few days past their time (Social/WeddingPlans.cs) | fixed | 3 | 3 | 3 | 0.5 |
 | `Gods/OnMap/GodsOnMapBook.cs:lately` | the gods' short memory of their last happenings ('return|Nightmare|1234'), GodPaceMath.Memory at most | fixed | 12 | 12 | 12 | 0.5 |
@@ -711,6 +713,8 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `Calendar/CalendarDay.cs:kin` | per day on the calendar | fixed | 2 | 2 | 2 | 0.1 |
 | `Camps/Camp.cs:arrested` | while the camp stays | while | 2 | 2 | 2 | 0.1 |
 | `Camps/CampKindsLand3.cs:caught` | the beasts beast-catchers roped this stay, two at most (CampLandMath.MaxCaught), while the camp stays | while | 2 | 2 | 2 | 0.1 |
+| `Camps/NpcMeet.cs:colony` | a hunt's colonists sent along, or a fair's colonists who went, a few at most, only while it lasts (counted per meeting) | fixed | 2 | 2 | 2 | 0.1 |
+| `Camps/NpcMeet.cs:keys` | a fair's groups, three or four, only while it lasts (counted per meeting) | fixed | 4 | 4 | 4 | 0.1 |
 | `Gods/Presence/GodAvatar.cs:given` | the god's robe and crown, while it walks as one | while | 2 | 2 | 2 | 0.1 |
 | `Peoples/Events/PeopleCamps.cs:trail` | the lantern post's hunters out on the trail, while the camp stands | fixed | 2 | 2 | 2 | 0.1 |
 | `Peoples/Events5/CircuitRing.cs:waiting` | the colony's challengers waiting for the afternoon's bout, while the ring stands | fixed | 2 | 2 | 2 | 0.1 |

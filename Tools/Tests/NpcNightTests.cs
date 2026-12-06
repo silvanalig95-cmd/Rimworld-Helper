@@ -48,15 +48,15 @@ public static class NpcNightTests
         // ---------------- What they sleep on (point 13) ----------------
         C(NpcNightMath.FormFor(N(f => f.rent = true)) == NightForm.GuestBed, "a guest bed rented comes first");
         C(NpcNightMath.FormFor(N(f => f.age = 0)) == NightForm.Furs && NpcNightMath.FormFor(N(f => { f.age = 0; f.couple = true; })) == NightForm.Furs, "a tribe sleeps on furs on the ground");
-        C(NpcNightMath.FormFor(N(f => { f.age = 1; f.tentOn = true; f.means = true; })) == NightForm.Tent, "a medieval people with means pitch a tent");
-        C(NpcNightMath.FormFor(N(f => { f.age = 1; f.tentOn = true; f.means = false; })) != NightForm.Tent
-          && NpcNightMath.FormFor(N(f => { f.age = 1; f.tentOn = true; f.means = true; f.child = true; })) != NightForm.Tent, "no tent without means, none for a child");
+        C(NpcNightMath.FormFor(N(f => { f.age = 1; f.tentOn = true; })) == NightForm.Tent, "any medieval group pitches a tent (the player's answer, 6 December 2026)");
+        C(NpcNightMath.FormFor(N(f => { f.age = 1; f.tentOn = false; })) != NightForm.Tent
+          && NpcNightMath.FormFor(N(f => { f.age = 1; f.tentOn = true; f.child = true; })) != NightForm.Tent, "no tent without the mod, none for a child");
         C(NpcNightMath.FormFor(N(f => { f.age = 1; f.stoneOn = true; })) == NightForm.StoneBedroll
           && NpcNightMath.FormFor(N(f => { f.age = 1; f.stoneOn = true; f.couple = true; })) == NightForm.DoubleStoneBedroll, "a medieval people's stone-framed bedrolls, a double for two");
         C(NpcNightMath.FormFor(N(f => f.age = 1)) == NightForm.Bedroll, "the game's bedroll when Alpha Memes is off");
         C(NpcNightMath.FormFor(N(f => f.age = 2)) == NightForm.Bedroll && NpcNightMath.FormFor(N(f => { f.age = 2; f.couple = true; })) == NightForm.DoubleBedroll,
           "an industrial people's bedroll, a double one for two who sleep together");
-        C(NpcNightMath.FormFor(N(f => { f.age = 3; f.stoneOn = true; f.tentOn = true; f.means = true; })) == NightForm.Bedroll, "a spacer's bedroll, never the medieval forms");
+        C(NpcNightMath.FormFor(N(f => { f.age = 3; f.stoneOn = true; f.tentOn = true; })) == NightForm.Bedroll, "a spacer's bedroll, never the medieval forms");
         C(NpcNightMath.FormFor(N(f => { f.age = 2; f.couple = true; f.child = true; })) == NightForm.Bedroll, "a child sleeps alone");
         C(NpcNightMath.FormFor(null) == NightForm.None, "nothing known: nothing laid out");
         C(NpcNightMath.Fallback(NightForm.Tent) == NightForm.Bedroll && NpcNightMath.Fallback(NightForm.StoneBedroll) == NightForm.Bedroll
@@ -160,9 +160,9 @@ public static class NpcNightTests
         C(IdleHoursMath.Weight(IdleDoing.Buy, F(f => { f.need = BuyNeed.Meal; f.shop = true; })) > 0f && IdleHoursMath.Weight(IdleDoing.Buy, F(f => f.need = BuyNeed.Meal)) == 0f
           && IdleHoursMath.Weight(IdleDoing.Buy, F(f => { f.need = BuyNeed.Meal; f.shop = true; f.hour = 2; })) == 0f, "they go to buy only when the colony has it, and not at night");
         C(IdleHoursMath.NotFor(IdleDoing.Buy, F(f => f.child = true)) != null && IdleHoursMath.NotFor(IdleDoing.Buy, F(f => f.role = IdleRole.Trader)) != null
-          && IdleHoursMath.NotFor(IdleDoing.Buy, F(f => f.onWatch = true)) != null && IdleHoursMath.NotFor(IdleDoing.Buy, F(f => f.group = IdleGroup.Hospitality)) != null
+          && IdleHoursMath.NotFor(IdleDoing.Buy, F(f => f.onWatch = true)) != null && IdleHoursMath.NotFor(IdleDoing.Buy, F(f => f.group = IdleGroup.Hospitality)) == null
           && IdleHoursMath.NotFor(IdleDoing.Buy, F(f => f.group = IdleGroup.Feast)) != null && IdleHoursMath.NotFor(IdleDoing.Buy, F()) == null,
-          "not a child, the trader, one on watch, Hospitality's guests (its own shopping) or a feast's guests");
+          "not a child, the trader, one on watch or a feast's guests; Hospitality's guests too, beside its own shopping (the player's answer, 6 December 2026)");
 
         // ---------------- The camps and the colony's things (point 11) ----------------
         C(NpcShopMath.ColonyTableChance(false) > NpcShopMath.ColonyTableChance(true) && NpcShopMath.ColonyTableChance(true) > 0f && NpcShopMath.ColonyTableChance(false) < 0.5f,

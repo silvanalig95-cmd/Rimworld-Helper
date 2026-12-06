@@ -20,6 +20,10 @@ namespace ColonyCouncil
         Theft,
         /// <summary>Two peoples at war: their fighters face each other between their fires.</summary>
         Standoff,
+        /// <summary>Hunters of two groups go after bigger game together, the colony asked to send its own; the kill shared out (NpcMeetHunt.cs).</summary>
+        Hunt,
+        /// <summary>A fair day: several groups set out goods side by side, play and talk, and eat together after (NpcMeetFair.cs).</summary>
+        Fair,
     }
 
     /// <summary>Where a standoff between two peoples at war stands.</summary>
@@ -58,6 +62,8 @@ namespace ColonyCouncil
         public float abrasive, greedy;
         /// <summary>A theft was laid between these two already this stay.</summary>
         public bool theftDone;
+        /// <summary>Both have a hunter free, there is bigger game about, it is the hour for it, and they have not hunted together this stay.</summary>
+        public bool hunt;
     }
 
     /// <summary>
@@ -88,10 +94,10 @@ namespace ColonyCouncil
         public static bool Evening(int hour) => hour >= 17 && hour < 21;
 
         /// <summary>The kinds two groups at peace may share, in the order they are weighed.</summary>
-        public static readonly MeetKind[] PeaceKinds = { MeetKind.Call, MeetKind.Trade, MeetKind.Evening, MeetKind.Quarrel, MeetKind.Grazing, MeetKind.Theft };
+        public static readonly MeetKind[] PeaceKinds = { MeetKind.Call, MeetKind.Trade, MeetKind.Evening, MeetKind.Quarrel, MeetKind.Grazing, MeetKind.Theft, MeetKind.Hunt };
 
         /// <summary>A good thing between them (weighted by the "good events" setting); the rest are bad ones.</summary>
-        public static bool Good(MeetKind k) => k == MeetKind.Call || k == MeetKind.Trade || k == MeetKind.Evening;
+        public static bool Good(MeetKind k) => k == MeetKind.Call || k == MeetKind.Trade || k == MeetKind.Evening || k == MeetKind.Hunt;
 
         /// <summary>Below this mood a group is sour and quarrels more.</summary>
         public const float SourBelow = 0.35f;
@@ -100,7 +106,8 @@ namespace ColonyCouncil
         /// How likely this kind is between them now, before the hour's chance: a call and an evening by how warm the two
         /// peoples are to each other, a trade only with a trader and the silver for it, an evening only at a fire in the
         /// evening between peoples not ill disposed, a quarrel by the abrasive among them, a sour mood and bad blood, a
-        /// grazing quarrel only with animals, a theft only at a camp with its goods about and by the greedy, once a stay.
+        /// grazing quarrel only with animals, a theft only at a camp with its goods about and by the greedy, once a stay, a
+        /// hunt together only with hunters on both sides and game about, between peoples not ill disposed, once a stay.
         /// Peoples at war share nothing (their standoff is its own, <see cref="StandoffChance"/>); nothing new at night.
         /// </summary>
         public static float Weight(MeetKind k, MeetFacts f, float good, float bad)
@@ -126,6 +133,8 @@ namespace ColonyCouncil
                     return f.animals ? 0.3f * sour * bad : 0f;
                 case MeetKind.Theft:
                     return f.hostCamp && f.hostGoods && !f.theftDone && !f.samePeople ? 0.15f * (1f + 3f * Clamp(f.greedy, 0f, 1f)) * bad : 0f;
+                case MeetKind.Hunt:
+                    return f.hunt && goodwill >= 0 && !sourMood ? 0.5f * warmth * good : 0f;
                 default:
                     return 0f;
             }
@@ -268,6 +277,8 @@ namespace ColonyCouncil
                 case MeetKind.Evening: return 3;
                 case MeetKind.Quarrel: return -2;
                 case MeetKind.Grazing: return -2;
+                case MeetKind.Hunt: return 3;
+                case MeetKind.Fair: return NpcTogetherMath.FairRelation;
                 default: return 0;
             }
         }
@@ -304,6 +315,31 @@ namespace ColonyCouncil
         /// the camp's own, it turns up whatever the colony said.
         /// </summary>
         public static bool GoesBack(TheftJudgement j, bool truly) => !truly || j == TheftJudgement.Accuser;
+
+        /// <summary>
+        /// The colony judged rightly (the player's answer, 6 December 2026, "Yes, a small gift"): with the camp when the caller
+        /// took it, with the accused when it was one of the camp's own. The wronged group then thanks the colony with a small
+        /// gift as well as the goodwill.
+        /// </summary>
+        public static bool JudgedRightly(TheftJudgement j, bool truly) => truly ? j == TheftJudgement.Accuser : j == TheftJudgement.Accused;
+
+        /// <summary>The wronged group who thanks the colony: the camp (true) when the caller took it, else the accused's group.</summary>
+        public static bool CampThanks(bool truly) => truly;
+
+        /// <summary>The small gift's worth in silver by the giver's means: a tribe's least, a spacer people's most; small beside a raid's thanks.</summary>
+        public static int ThanksWorth(WorldAge age)
+        {
+            switch (age)
+            {
+                case WorldAge.Tribal: return 20;
+                case WorldAge.Medieval: return 30;
+                case WorldAge.Industrial: return 40;
+                default: return 60;
+            }
+        }
+
+        /// <summary>How long the giver stays by the colonist, in ticks, handing it over and saying their thanks.</summary>
+        public const int ThanksTicks = 300;
 
         // ---------------- Warring peoples camping side by side ----------------
 

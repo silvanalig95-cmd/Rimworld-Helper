@@ -5,6 +5,19 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Groups hunting, fair days and feasts
+
+*6 December 2026, version 0.441.0*
+
+- Two groups on your land sometimes hunt bigger game together, and ask whether your hunters want to come along for a share of the meat, dressed where it fell.
+- When several groups stay at once they may hold a fair day with stalls and games, and your people can go in their free time.
+- An evening at a camp's fire between friendly peoples can become a feast, with food brought, a song, a toast or a speech by their age.
+- Visitors take a walk now and then rather than one after another.
+- A hurt camper with no bed lies down by their fire and asks for your doctor, and any medieval group now pitches a tent for the night.
+- A brave armed visitor may stand with the colony against raiders, and a group you judged rightly in a theft brings one of your people a small gift.
+- At "Much" on their mark, campers never take beyond the land's fair share, and Hospitality's guests also buy meals and drinks from your market.
+- A visitor who is ill can pass it to a colonist who talks with them, with harm on.
+
 ## Goods counted, and the game's letters on a group's page
 
 *6 December 2026, version 0.440.1*

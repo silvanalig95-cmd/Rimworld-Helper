@@ -221,8 +221,76 @@ namespace ColonyCouncil
             // apart: the colony's word is given from afar; what follows is walked on the map (the hand-back).
             Tell.Message(NewsKind.World, Importance.Notable, m.map, NpcMeet.W(key, m.who.Named("PAWN"), host.Named("HOST"), (m.fa?.Name ?? "?").Named("FACTION")).CapitalizeFirst(),
                 m.who != null && m.who.Spawned ? new LookTargets(m.who) : LookTargets.Invalid, between < 0 ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.NeutralEvent);
+            if (NpcMeetMath.JudgedRightly(j, m.truly)) Thank(m);
             if (NpcMeetMath.GoesBack(j, m.truly)) HandBack(book, m);
             else book.meetings.Remove(m);
+        }
+
+        /// <summary>
+        /// The colony judged rightly (NpcMeetMath.JudgedRightly; the player's answer, 6 December 2026): one of the wronged group
+        /// (the camp's accuser, or the accused themselves, else another of them who is free) walks over to one of the colony's
+        /// people with a small gift by their means, as well as the goodwill. A colonist standing still is sought first, so
+        /// that the giver finds them where they were.
+        /// </summary>
+        private static void Thank(NpcMeeting m)
+        {
+            var map = m.map;
+            if (map == null || NpcMeetDefOf.Rimfolk_NpcThank == null) return;
+            try
+            {
+                bool campSide = NpcMeetMath.CampThanks(m.truly);
+                var side = NpcMeet.SideOf(NpcMeet.Gather(map, Now), campSide ? m.b : m.a);
+                if (side == null || side.faction == null || side.faction.HostileTo(Faction.OfPlayer)) return;
+                var first = campSide ? m.other : m.who;
+                var holder = Holder(m);
+                var giver = first != null && first != holder && side.people.Contains(first) && NpcMeet.Free(first) ? first
+                    : side.people.Where(p => p != holder && p != side.Trader && NpcMeet.Free(p) && NpcMeet.Grown(p)).InRandomOrder().FirstOrDefault();
+                if (giver == null) return;
+                var colonist = map.mapPawns.FreeColonistsSpawned
+                    .Where(c => !c.Downed && !c.Drafted && !c.InMentalState && c.Awake() && giver.CanReach(c, PathEndMode.Touch, Danger.Some))
+                    .OrderBy(c => c.pather != null && c.pather.Moving ? 1 : 0).ThenBy(c => c.Position.DistanceToSquared(giver.Position)).FirstOrDefault();
+                if (colonist == null) return;
+                var cell = NpcMeet.CellNear(map, colonist.Position, 1, 2, giver);
+                if (!cell.IsValid) return;
+                var job = JobMaker.MakeJob(NpcMeetDefOf.Rimfolk_NpcThank, colonist, cell);
+                job.count = NpcMeetMath.ThanksTicks;
+                // apart: one of the wronged group walks over to a colonist with the gift; what they do there is Thanked.
+                giver.jobs.StartJob(job, JobCondition.InterruptForced, null, false, true);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("groups meeting: thanks for a fair word", e);
+            }
+        }
+
+        /// <summary>
+        /// By the colonist: the small gift set down beside them (ThingRoles' gifts from their people's ways, so from the
+        /// player's mods too, worth NpcMeetMath.ThanksWorth by their means), a word of thanks, and the message. The colonist
+        /// walked on meanwhile: it is set down where they were met.
+        /// </summary>
+        internal static void Thanked(Pawn giver, Pawn colonist)
+        {
+            var map = giver?.Map;
+            var f = giver?.Faction;
+            if (map == null || f == null || f.IsPlayer || f.HostileTo(Faction.OfPlayer)) return;
+            var def = ThingRoles.From(ThingRole.Gift, f, map, ThingRoles.Seed("theft thanks", giver)) ?? ThingDefOf.Silver;
+            int n = ThingRoles.CountFor(NpcMeetMath.ThanksWorth(Ages.Of(f)), def, 1);
+            var gift = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+            gift.stackCount = Math.Max(1, Math.Min(n, def.stackLimit));
+            string what = GenLabel.ThingLabel(def, gift.Stuff, gift.stackCount);
+            bool beside = colonist != null && colonist.Spawned && Together.Can(giver, colonist);
+            if (!GenPlace.TryPlaceThing(gift, beside ? colonist.Position : giver.Position, map, ThingPlaceMode.Near, out var placed) || placed == null)
+            {
+                if (!gift.Destroyed) gift.Destroy();
+                return;
+            }
+            placed.SetForbidden(false, false);
+            if (beside) NpcMeet.SayTo(giver, colonist, "thanks");
+            if (VisualTouches.On && !QuietWondersFx.Show(map, "QW_Glint", placed.Position.ToVector3Shifted())) FleckMaker.ThrowDustPuff(placed.Position, map, 0.4f);
+            string key = beside ? "CC_NpcMeet_Thanks" : "CC_NpcMeet_ThanksLeft";
+            // together (beside): the gift handed over to the colonist next to them (Together.Can just above); apart: set down alone.
+            Tell.Message(NewsKind.World, Importance.Notable, map, NpcMeet.W(key, giver.Named("PAWN"), (colonist ?? giver).Named("OTHER"), (f.Name ?? "?").Named("FACTION"),
+                what.Named("THING")).CapitalizeFirst(), new LookTargets(new Thing[] { giver, placed }), MessageTypeDefOf.PositiveEvent);
         }
 
         /// <summary>Whoever has it walks it back to the camp's fire and puts it down there.</summary>

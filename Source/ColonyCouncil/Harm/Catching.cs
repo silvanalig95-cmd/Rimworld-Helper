@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -19,6 +20,10 @@ namespace ColonyCouncil
     /// then); whoever of the colony spent the most hours near them catches it about a day after they go, unless the
     /// quarantine decree keeps the sick apart. A guest bed in a room of their own keeps the hours down. With the visitors,
     /// the everyday ailments and "Systems talk to each other".</item>
+    /// <item>A visitor's sickness passed in talk (the player's answer, 6 December 2026): one of the colony who talks with a
+    /// visitor showing a catching sickness (anyone of another people at peace with the colony, staying on the land) may
+    /// catch it, once a day for each two who talk, at a doctor's bare-handed rate (HarmFourMath.TalkCatch); it shows a day
+    /// or two later. With harm on, as its passing between the groups is (NpcMeet.Sickness).</item>
     /// <item>A cold night for the frail (1.2.3): under the banked fires decree in a hard frost (the night at -5 °C or
     /// colder), the old, small children, the frail and the convalescent who sleep three hours in a bedroom below their
     /// comfortable warmth catch a head cold one such night in seven, the road to pneumonia for them. A heater kept up in
@@ -37,6 +42,7 @@ namespace ColonyCouncil
             rounds.Clear();
             cold.Clear();
             near.Clear();
+            talked.Clear();
         }
 
         // ================= The physician catches what they tend (1.1.1) =================
@@ -123,7 +129,9 @@ namespace ColonyCouncil
                     break;
                 case "guestCough":
                     HarmFour.Say(p, "Rimfolk_Pool_CaughtIt", null, "guest");
-                    HarmFour.TellHurt(p, "CC_HarmFour_GuestCough", p.Named("PAWN"), (x.name ?? "").Named("OTHER"), illness.Named("ILLNESS"), (note ?? "").Named("NOTE"));
+                    // Caught in talk with a visitor who showed it (Talked), else from the guest with the cough.
+                    HarmFour.TellHurt(p, x.flag ? "CC_HarmFour_GuestTalk" : "CC_HarmFour_GuestCough", p.Named("PAWN"), (x.name ?? "").Named("OTHER"), illness.Named("ILLNESS"),
+                        (note ?? "").Named("NOTE"));
                     break;
                 default:
                     // Harm, part 5's carriers say and tell their own (Harm/Carriers.cs).
@@ -215,6 +223,57 @@ namespace ColonyCouncil
             });
         }
 
+        // ================= A visitor's sickness passed in talk =================
+
+        /// <summary>A colonist's and a visitor's thingIDNumbers: the day they last talked with a roll for it.</summary>
+        private static readonly Dictionary<(int, int), int> talked = new Dictionary<(int, int), int>();
+
+        /// <summary>Of another people at peace with the colony and staying on its land: a guest, a trader, a camper, a traveller.</summary>
+        private static bool Visitor(Pawn p) =>
+            p != null && p.Spawned && !p.Dead && p.RaceProps?.Humanlike == true && p.Faction != null && !p.Faction.IsPlayer && !p.IsPrisoner && !p.IsSlave
+            && !p.HostileTo(Faction.OfPlayer) && p.health?.hediffSet != null;
+
+        /// <summary>
+        /// Two have talked (the game's social interactions, Patch_CatchingTalk): one of the colony and a visitor showing a
+        /// catching sickness. Once a day for the two, a roll at HarmFourMath.TalkCatch; caught, it shows a day or two later
+        /// (Show, told as caught in talk with them). A guest already carrying the cough passes it by the hours near them
+        /// instead (CoughHour).
+        /// </summary>
+        public static void Talked(Pawn a, Pawn b)
+        {
+            Pawn colonist, visitor;
+            if (Visitor(b) && HarmFour.Ours(a))
+            {
+                colonist = a;
+                visitor = b;
+            }
+            else if (Visitor(a) && HarmFour.Ours(b))
+            {
+                colonist = b;
+                visitor = a;
+            }
+            else return;
+            if (!Harm.SystemOn(HarmKinds.GuestCough.system)) return;
+            var h = CatchingOf(visitor, out bool serious);
+            if (h == null) return;
+            if (h.def.defName.StartsWith("Council_", StringComparison.Ordinal) && !(serious ? AilmentTracker.SeriousOn : AilmentTracker.On)) return;
+            if (colonist.health.hediffSet.HasHediff(h.def) || Waiting(colonist)) return;
+            var book = HarmBook.Instance;
+            if (book == null || book.waiting.Any(x => x != null && x.what == HarmWaiting.Cough && x.pawn == visitor)) return;
+            int now = Now;
+            int day = now / HarmMath.DayTicks;
+            var key = (colonist.thingIDNumber, visitor.thingIDNumber);
+            if (talked.TryGetValue(key, out int last) && last == day) return;
+            if (talked.Count > 200) talked.Clear();
+            talked[key] = day;
+            if (!Harm.Roll(colonist, HarmKinds.GuestCough, HarmFourMath.TalkCatch(serious, DecreeWork.ContagionFactorFor(colonist)), ClassOf(h.def))) return;
+            HarmFour.Wait(new HarmWaiting
+            {
+                what = HarmWaiting.Caught, kind = HarmKinds.GuestCough.key, pawn = colonist, def = h.def, name = visitor.LabelShort, flag = true,
+                due = now + HarmFourMath.CaughtTicks(Rand.Value)
+            });
+        }
+
         // ================= A cold night for the frail (1.2.3) =================
 
         /// <summary>A colonist's thingIDNumber: the night (its day) and the hours asleep cold in it.</summary>
@@ -282,6 +341,27 @@ namespace ColonyCouncil
             cold[p.thingIDNumber] = ((Now - 12 * HarmMath.HourTicks) / HarmMath.DayTicks, HarmFourMath.ColdHours);
             return p.LabelShort + (Frail(p) ? " is frail" : " isn't frail (old, a small child, frail or convalescent)") + "; the next hour they're awake rolls for a chill"
                    + (HarmFour.Decree(p, "Council_Decree_BankedFires") ? "." : ", but only under the banked fires decree.");
+        }
+    }
+
+    /// <summary>
+    /// One of the colony and a visitor talk (the game's own social interactions): a visitor's catching sickness may pass
+    /// (Catching.Talked). Off with the deeper game hooks and with harm off.
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith))]
+    public static class Patch_CatchingTalk
+    {
+        public static void Postfix(Pawn ___pawn, Pawn recipient, bool __result)
+        {
+            if (!__result || ___pawn == null || recipient == null || !RimfolkPatches.On || ___pawn.Faction == recipient.Faction || !Harm.On) return;
+            try
+            {
+                Catching.Talked(___pawn, recipient);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("harm: a sickness passed in talk", e);
+            }
         }
     }
 }

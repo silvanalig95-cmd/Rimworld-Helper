@@ -88,6 +88,15 @@ namespace ColonyCouncil
         /// <summary>A grown-up's cough is a chest cold one time in four, else a head cold; a child's always a head cold (the mildest).</summary>
         public const float ChestColdShare = 0.25f;
 
+        /// <summary>
+        /// A visitor's catching sickness passing to one of the colony who talks with them (the player's answer, 6 December
+        /// 2026: "Yes, at the game's own rate"): a day's talk with them as likely to pass it as a doctor's tending of it
+        /// bare-handed (one in 40 for the everyday kind, a tenth of that for the serious), rolled once a day for each colonist
+        /// and visitor who talk, through the harm service (the setting and the storyteller's lean, the cap); the quarantine
+        /// decree's factor on it.
+        /// </summary>
+        public static float TalkCatch(bool serious, float contagionFactor) => (serious ? PhysicianSerious : PhysicianEveryday) * HarmMath.Clamp(contagionFactor, 0f, 1f);
+
         // ================= Caught in the hail (2.2.3) =================
 
         /// <summary>Each 250 ticks out under the falling hail, about one chance in 30 of a stone that bruises (a third of an hour out).</summary>

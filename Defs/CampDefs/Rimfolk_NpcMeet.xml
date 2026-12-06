@@ -52,6 +52,12 @@
     <reportString>bringing back what was missing.</reportString>
   </JobDef>
 
+  <!-- The colony judged a theft rightly: one of the wronged group brings a colonist a small gift (NpcMeetTheft.Thank). -->
+  <JobDef ParentName="Rimfolk_NpcMeetBase">
+    <defName>Rimfolk_NpcThank</defName>
+    <reportString>bringing TargetA a small gift of thanks.</reportString>
+  </JobDef>
+
   <JobDef ParentName="Rimfolk_NpcMeetBase">
     <defName>Rimfolk_NpcStand</defName>
     <reportString>facing the other side in a standoff.</reportString>
@@ -60,6 +66,64 @@
   <JobDef ParentName="Rimfolk_NpcMeetBase">
     <defName>Rimfolk_NpcCalm</defName>
     <reportString>talking down a standoff between two groups.</reportString>
+  </JobDef>
+
+  <!--
+    NPC mind 6 (Source/ColonyCouncil/Camps/NpcMeetHunt.cs, NpcMeetFair.cs, NpcTogetherJobs.cs): a hunt two groups go on
+    together, a fair day among several groups, and the colony's people joining a feast. Each part walks to its cell and
+    stands facing what it is about (JobDriver_NpcTogether); the hunt itself is the game's own shooting at game
+    (JobDriver_NpcHunt). A visit to the fair, a game there and joining a feast count as recreation for the colony's people.
+  -->
+
+  <JobDef Name="Rimfolk_NpcTogetherBase" Abstract="True">
+    <driverClass>ColonyCouncil.JobDriver_NpcTogether</driverClass>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcTogetherBase">
+    <defName>Rimfolk_NpcHuntGather</defName>
+    <reportString>gathering with another group's hunters.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_NpcHunt</defName>
+    <driverClass>ColonyCouncil.JobDriver_NpcHunt</driverClass>
+    <reportString>hunting TargetA with another group.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcTogetherBase">
+    <defName>Rimfolk_NpcHuntDress</defName>
+    <reportString>dressing the hunt's kill.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcTogetherBase">
+    <defName>Rimfolk_NpcHuntWait</defName>
+    <reportString>waiting by the hunt's kill.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcTogetherBase">
+    <defName>Rimfolk_NpcFairStall</defName>
+    <reportString>keeping a stall at the fair.</reportString>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcTogetherBase">
+    <defName>Rimfolk_NpcFairVisit</defName>
+    <reportString>looking round the fair.</reportString>
+    <joyKind>Social</joyKind>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcTogetherBase">
+    <defName>Rimfolk_NpcFairGame</defName>
+    <reportString>playing a game with TargetA at the fair.</reportString>
+    <joyKind>Social</joyKind>
+  </JobDef>
+
+  <JobDef ParentName="Rimfolk_NpcTogetherBase">
+    <defName>Rimfolk_NpcJoinIn</defName>
+    <reportString>at another group's feast.</reportString>
+    <joyKind>Social</joyKind>
   </JobDef>
 
   <LetterDef>

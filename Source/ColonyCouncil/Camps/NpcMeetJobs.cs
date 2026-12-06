@@ -22,6 +22,7 @@ namespace ColonyCouncil
         public static JobDef Rimfolk_NpcHandBack;
         public static JobDef Rimfolk_NpcStand;
         public static JobDef Rimfolk_NpcCalm;
+        public static JobDef Rimfolk_NpcThank;
 
         /// <summary>The colony asked to judge a theft or to step into a standoff between two groups.</summary>
         public static LetterDef Rimfolk_NpcMeetLetter;
@@ -95,7 +96,9 @@ namespace ColonyCouncil
     /// <summary>
     /// The colony asked about two groups on its land (NpcMeet): to judge a theft one group lays on another (side with the
     /// camp, side with the accused, stay out: NpcMeetTheft.Judge), or to step into a standoff between two peoples at war
-    /// (send its best talker out between them, or stay out: NpcMeetWar.SendCalmer). Only while it can still be answered.
+    /// (send its best talker out between them, or stay out: NpcMeetWar.SendCalmer), to send its hunters along on a hunt
+    /// together (NpcMeetHunt.Join, or not this time), or to let its people go to a fair day in their free time
+    /// (NpcMeetFair.LetGo, or keep to the colony's work). Only while it can still be answered.
     /// </summary>
     public class ChoiceLetter_NpcMeet : RimfolkLetter
     {
@@ -112,6 +115,8 @@ namespace ColonyCouncil
             {
                 var m = M;
                 if (m == null) return false;
+                // A hunt while its hunters gather, a fair while it's open (NpcMeetHunt, NpcMeetFair).
+                if (kind == MeetKind.Hunt || kind == MeetKind.Fair) return m.step == 0;
                 return kind == MeetKind.Theft ? m.step == 3 : m.stage == StandStage.Facing;
             }
         }
@@ -163,6 +168,12 @@ namespace ColonyCouncil
                     yield break;
                 }
                 var m = M;
+                if (kind == MeetKind.Hunt || kind == MeetKind.Fair)
+                {
+                    foreach (var o in TogetherChoices(m)) yield return o;
+                    yield return Option_Postpone;
+                    yield break;
+                }
                 if (kind == MeetKind.Theft)
                 {
                     yield return Judge(W("CC_NpcMeet_Judge_Accuser", host.Named("HOST")), TheftJudgement.Accuser, m);
@@ -211,6 +222,11 @@ namespace ColonyCouncil
         /// <summary>The event card: who is accused and who accuses, or the first of each line, and the people asking.</summary>
         public override void Describe(EventCardFacts facts)
         {
+            if (kind == MeetKind.Hunt || kind == MeetKind.Fair)
+            {
+                DescribeTogether(facts);
+                return;
+            }
             facts.Person(who);
             facts.Person(other);
             if (kind == MeetKind.Standoff) facts.Person(calmer);
@@ -228,6 +244,127 @@ namespace ColonyCouncil
             Scribe_References.Look(ref other, "other");
             Scribe_References.Look(ref calmer, "calmer");
             Scribe_Values.Look(ref host, "host");
+        }
+
+        /// <summary>Two groups' hunters gather to go after bigger game: the colony asked whether to send its own.</summary>
+        internal static void AskHunt(NpcMeeting m, string a, string b, Pawn prey)
+        {
+            var def = NpcMeetDefOf.Rimfolk_NpcMeetLetter;
+            if (def == null || m == null || prey == null) return;
+            var mine = NpcMeetHunt.ColonyHunters(m.map);
+            string text = W("CC_NpcHunt_Ask", a.Named("A"), b.Named("B"), NpcMeetHunt.WithArticle(prey.KindLabel).Named("GAME")).CapitalizeFirst();
+            if (mine.Count > 0) text += "\n\n" + W("CC_NpcHunt_AskWho", mine.Select(c => c.LabelShort).ToCommaList(true).Named("PAWNS"));
+            text += "\n\n" + W("CC_NpcHunt_AskRisk");
+            var look = m.sideA.Concat(m.sideB).Where(p => p != null && p.Spawned).Cast<Thing>().Append(prey).ToList();
+            var letter = (ChoiceLetter_NpcMeet)LetterMaker.MakeLetter(W("CC_NpcHunt_Label"), text, def, new LookTargets(look), m.fa);
+            letter.meeting = m.id;
+            letter.kind = MeetKind.Hunt;
+            letter.who = m.sideA.FirstOrDefault();
+            letter.other = m.sideB.FirstOrDefault();
+            letter.host = a;
+            letter.StartTimeout(NpcTogetherMath.GatherTicks);
+            Tell.Ask(letter, m.map);
+        }
+
+        /// <summary>The groups hold a fair: the colony asked whether its people may go in their free time.</summary>
+        internal static void AskFair(NpcMeeting m, string groups, List<Pawn> keepers)
+        {
+            var def = NpcMeetDefOf.Rimfolk_NpcMeetLetter;
+            if (def == null || m == null) return;
+            string text = W("CC_NpcFair_Ask", groups.Named("GROUPS")).CapitalizeFirst();
+            var letter = (ChoiceLetter_NpcMeet)LetterMaker.MakeLetter(W("CC_NpcFair_Label"), text, def, new LookTargets(keepers.Where(p => p != null && p.Spawned)), m.fa);
+            letter.meeting = m.id;
+            letter.kind = MeetKind.Fair;
+            letter.who = keepers.FirstOrDefault();
+            letter.other = keepers.Skip(1).FirstOrDefault();
+            letter.host = groups;
+            letter.StartTimeout(Math.Max(GenDate.TicksPerHour, m.next - Find.TickManager.TicksGame));
+            Tell.Ask(letter, m.map);
+        }
+
+        private IEnumerable<DiaOption> TogetherChoices(NpcMeeting m)
+        {
+            if (kind == MeetKind.Hunt)
+            {
+                var mine = NpcMeetHunt.ColonyHunters(m.map);
+                if (mine.Count > 0)
+                {
+                    // Each answer is written in the history's answers' log.
+                    yield return Answers.Recorded(new DiaOption(W("CC_NpcHunt_Send", mine.Select(c => c.LabelShort).ToCommaList(true).Named("PAWNS")))
+                    {
+                        action = () =>
+                        {
+                            Find.LetterStack.RemoveLetter(this);
+                            if (!Valid || !NpcMeetHunt.Join(M, mine)) Messages.Message(W("CC_NpcHunt_Cannot"), MessageTypeDefOf.RejectInput, false);
+                        },
+                        resolveTree = true
+                    }, this, "npcMeet", m.fa, mine[0], () => m.map);
+                }
+                else
+                {
+                    var none = new DiaOption(W("CC_NpcHunt_SendLabel"));
+                    none.Disable(W("CC_NpcHunt_NoneFree"));
+                    yield return none;
+                }
+                yield return Answers.Recorded(new DiaOption(W("CC_NpcHunt_NotThisTime"))
+                {
+                    action = () => Find.LetterStack.RemoveLetter(this),
+                    resolveTree = true
+                }, this, "npcMeet", m.fa, who, () => m.map);
+                yield break;
+            }
+            yield return Answers.Recorded(new DiaOption(W("CC_NpcFair_Go"))
+            {
+                action = () =>
+                {
+                    Find.LetterStack.RemoveLetter(this);
+                    if (Valid) NpcMeetFair.LetGo(M);
+                },
+                resolveTree = true
+            }, this, "npcMeet", m.fa, who, () => m.map);
+            yield return Answers.Recorded(new DiaOption(W("CC_NpcFair_Stay"))
+            {
+                action = () => Find.LetterStack.RemoveLetter(this),
+                resolveTree = true
+            }, this, "npcMeet", m.fa, who, () => m.map);
+        }
+
+        /// <summary>
+        /// The event card: a hunt's two first hunters, the beast by its own picture, and the colony's share of the meat as a
+        /// pill with the meat's own icon; a fair's stall keepers, with the number of groups and stalls beside the silver icon.
+        /// </summary>
+        private void DescribeTogether(EventCardFacts facts)
+        {
+            var m = M;
+            facts.Person(who);
+            facts.Person(other);
+            facts.faction ??= m?.fa;
+            if (m == null) return;
+            if (kind == MeetKind.Hunt)
+            {
+                if (m.thing is Pawn prey && !prey.Destroyed)
+                {
+                    facts.thing = prey;
+                    var meat = prey.RaceProps?.meatDef;
+                    int mine = Math.Max(1, NpcMeetHunt.ColonyHunters(m.map).Count);
+                    int amount = Mathf.RoundToInt(prey.GetStatValue(StatDefOf.MeatAmount));
+                    int share = NpcTogetherMath.Shares(new[] { m.sideA.Count + m.sideB.Count, mine }, amount)[1];
+                    if (meat != null && share > 0)
+                    {
+                        facts.status = W("CC_NpcHunt_Status", share.Named("COUNT"), meat.label.Named("THING"));
+                        facts.statusTip = W("CC_NpcHunt_StatusTip");
+                        facts.statusIcon = meat.uiIcon;
+                        facts.statusColour = UiKit.Good;
+                    }
+                }
+                return;
+            }
+            foreach (var p in m.sideA.Skip(2)) facts.Person(p);
+            facts.thingDef = ThingDefOf.Silver;
+            facts.status = W("CC_NpcFair_Status", m.keys.Count.Named("COUNT"), m.sideA.Count.Named("STALLS"));
+            facts.statusTip = W("CC_NpcFair_StatusTip");
+            facts.statusIcon = ThingDefOf.Silver.uiIcon;
+            facts.statusColour = UiKit.Good;
         }
     }
 

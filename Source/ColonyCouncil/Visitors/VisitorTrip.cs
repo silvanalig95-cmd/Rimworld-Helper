@@ -121,6 +121,8 @@ namespace ColonyCouncil
 
         public VisitEnd end;
         public bool harmed;
+        /// <summary>A brave one among them stood with the colony against raiders rather than leave (VisitorBrave); until the raid is over.</summary>
+        public bool braveStand;
 
         /// <summary>The context of the letter they came with, until its ID is found (not saved).</summary>
         [Unsaved] public DilemmaContext ctxRef;
@@ -217,6 +219,7 @@ namespace ColonyCouncil
             Scribe_References.Look(ref lord, "lord");
             Scribe_Values.Look(ref end, "end");
             Scribe_Values.Look(ref harmed, "harmed");
+            Scribe_Values.Look(ref braveStand, "braveStand");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (people == null) people = new List<Pawn>();

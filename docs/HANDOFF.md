@@ -2870,6 +2870,132 @@ most sense." So, in this order, three builds at a time:
   tents, fire and stall too; is the page's order right (a camp's stocks and needs above its people, a caravan's people
   first); should a group's goods show how many of each, as the trade window does; should the stay's timeline also take
   the game's own letters about them (their arrival, a trade).
+
+  **Built (6 December 2026, released 0.440.1): the camp page's answers.** The player: "no, it shouldn't open when
+  clicking a ... fire stall. Order looks good. Yeah, if you show goods, you should show how many there is. Timeline can
+  include the letter as well." The tab was already only on people (CouncilStartup), so nothing changed there. Goods are
+  grouped by kind and material with the total count after the name (`GroupGood`, `GroupPageMath.CountWords`), and the
+  tooltip gives it in words. The game's own letters go on a group's timeline (`Patch_StayMomentsLetter`, a postfix on
+  `LetterStack.ReceiveLetter`; Rimfolk's own letters are skipped by `StayMoments.telling` around Tell's two calls). A
+  caravan's or visitors' arrival letter comes before the game makes their group, so a letter pointing at people of
+  another people waits up to a day (`StayMoments.Retry`, on NpcMind's hour and when a page is built, kept in memory only)
+  and counts up to two hours before the stay was seen; the arrival row then takes the earliest time. Preview redrawn
+  (`docs/camp-page-preview.png`). Not tried in the game.
+
+  **Built (6 December 2026, released 0.441.0, NPC mind 6, the player's go): point 19's rest (a hunt together, a fair day, the evening as
+  a feast) and point 3's rest (walks a small part of the day).**
+  All of it on NPC mind 5's hourly pass (`NpcMeet.Hour`; no new `Sched` slot), with the rules in
+  `Camps/NpcTogetherMath.cs`. A hunt together (`Camps/NpcMeetHunt.cs`, a new kind `MeetKind.Hunt` among the good ones,
+  weighed by the "good events" slider like the others): between 7 and 15 o'clock, a camp and another group on the land
+  (a camp, a visit or a caravan), once a stay, one hunt a map at a time, each with up to two hunters free (grown, armed
+  for hunting by `GamePrey.CanHunt`, never their trader or a camp's sick; the best shots first), go after bigger game
+  than one hunter takes alone: a wild beast of the land, 0.6 to 3.2 in body size, no predator, none the colony marked,
+  never tame once, and only one whose chance of turning on its hunters by the game's own rule is 0.35 at most; within 70
+  cells of their middle, off the colony's home area, bigger and nearer first. The hunters walk to a meeting place
+  between their fires and the beast (`Rimfolk_NpcHuntGather`, a line now and then), and the colony, when it can be
+  asked, gets a letter (`ChoiceLetter_NpcMeet`, answers recorded as "npcMeet"; the card shows the beast and the colony's
+  likely share of meat as a pill with the meat's own icon): send its two best free hunters, or not this time; else a
+  message. After an hour they set out with the game's own shooting (`JobDriver_NpcHunt`: `Toils_Combat`, never firing
+  with others in the line, the colony's hunters on a forced job); a hurt beast turns on them at the game's own chance,
+  and that is the hunt's only harm. The beast down, the best cook among the hunting groups dresses it where it fell
+  (`Rimfolk_NpcHuntDress`, the game's butchering effect and bar, the others standing by, `Rimfolk_NpcHuntWait`); the
+  meat (the game's `ButcherProducts` at 85%) is shared by how many hunters each side sent, the colony counted as a side
+  (`Shares`), the hides and the odd pieces to the group whose shot brought it down: a camp's share carried to its stash
+  (`CampWork.HaulToStash`), a visiting group's into their packs, the colony's left at the kill, unforbidden. The two
+  peoples +3 to each other; the colony +2 goodwill with each when it sent hunters ("work done together"), and the camp
+  warmer by 2 to each colonist who came; the colony's book keeps it. It ends without a kill (+1 to each other) when the
+  beast gets away, walks into the colony's home area, or four hours pass, or at a danger on the map that isn't the
+  beast itself; each told. A fair day (`Camps/NpcMeetFair.cs`, `MeetKind.Fair`): of a morning (8 to 11), with three
+  groups or more at their stay, at peace with each other, and a trader among them, or two that both have one; a week
+  apart at least, at 0.12 each morning hour for three groups (a quarter more for each group beyond, half at most) times
+  "good events", about a third of such mornings. Open ground between their fires, off the colony's, is chosen; each
+  trader walks to a stall in a ring there (`Rimfolk_NpcFairStall`) and sets out up to four of their wares beside it (a
+  third of each stack, 20 at most; forbidden to the colony; Quiet Wonders' dust as each is set down, else the game's),
+  packed again at the close. Each hour up to two of each group come over: three in ten play a game with someone of
+  another group (`Rimfolk_NpcFairGame`, the game's poker effect, a winner by their Intellectual, told), the rest look
+  round a stall of another group and may buy from it (NpcMeet's own bargain, `Rimfolk_NpcBuy`). The colony is asked
+  whether its people may go in their free time (go, or keep to the colony's own day; the card shows the groups and
+  stalls by the silver icon), and they may go when it can't be asked just then: up to two an hour of those in their
+  recreation hours and not busy (`NpcTogether.ColonistFree`) look round the stalls, counted as their recreation
+  (`joyKind` Social). At five the wares go back into the packs, the peoples +2 to each other, the colony +1 with each
+  when its people went, the book keeps it, and the guests go over to the largest camp's fire for the evening (NpcMeet's
+  `Evening`). A danger ends it at once, without the evening. The feast is NpcMeet's evening deepened, not a kind of its
+  own: at a camp's fire, between peoples at 25 goodwill or more (or two groups of one people), once a stay for the two,
+  at 0.3 to 0.75 by their goodwill times "good events": the camp's best free cook sets a meal going (the camp's own
+  `CookJob`, when its pot wants one), up to three guests bring food from their packs or a meal from their own camp and
+  lay it by the fire (the hosts' now), the first to arrive is met by the hosts' words by their ways (a song for a tribal
+  people, with the game's music notes; a toast for a medieval one and a speech for later ages, with Quiet Wonders'
+  glint, else the game's glow), and up to two colonists at their leisure within 60 cells go over and join in (`Rimfolk_NpcJoinIn`,
+  recreation), when the hosts are on good terms with the colony. The two peoples +5 to each other instead of +3, and the
+  book keeps it. Point 3: NPC mind 2 had already made most of a visitor's idle day; what was left of the wandering was a
+  walk taken again and again. A walk now weighs a third as much for four hours after the last
+  (`IdleHoursMath.WalkLatelyHours`, `WalkLatelyFactor`; `IdleHours.walkedAt`, in memory only), and a test measures the
+  share of the waking day spent walking about from the weights, the stints and the looks that find nothing
+  (`NpcTogetherMath.WalkShare`, `PerLook`): a guest in a colony with things to do about 7.5% (8.9% before), in a bare
+  colony 18.6% (27.4% before), a party waiting at the gate 8.8%, a camp's people 2.9%; held to 15% and 30% at most. New:
+  `Camps/NpcTogetherMath.cs`, `NpcMeetHunt.cs`, `NpcMeetFair.cs` (a dev action "Groups meeting: a fair day now"),
+  `NpcTogetherJobs.cs` (`NpcTogetherDefOf`, eight JobDefs; `JobDriver_NpcTogether`, `JobDriver_NpcHunt`); the letter's
+  two questions in `NpcMeetJobs.cs`; defs in `Rimfolk_NpcMeet.xml`, words in its Keyed file, 13 new moments in
+  `Rimfolk_Pool_NpcMeet.xml`. Saved: `NpcMeetPair.hunted`, `feasted`, `toasted`, `feast`; `NpcMeeting.colony`, `keys`,
+  `wares`, `wareOwners`, `colonyGoes`; `NpcMeetBook.lastFair`; the hunt job's start; modelled in
+  `Tools/save_estimate.py`. No new setting. Left out: a hunt with no camp in it (the camp's people know the land; two
+  visiting groups don't hunt together); the colony's hunters are never sent without the letter; the guests' own camps
+  don't cook for a feast (they bring what they have), and the hosts cook only when their pot wants a meal; the colony's
+  people don't buy at the fair's stalls (the game's own trade with a caravan, RimMarket and the camps' trade cover it);
+  who is bringing food to a feast is kept in memory only (lost on a load, the food then stays in their pack). Not seen
+  in the game. Tests: NpcTogetherTests (65: the hunt's game, weights and shares, the feast's chance and ways, the fair's
+  rules, the day's walking share, the seams, the defs, the words and the lines). Questions for the player: may the
+  colony's people buy at the fair's stalls; is a letter right for a hunt, or a message enough; should the colony be
+  asked before its people join a feast; is a fair about once in a few weeks with three groups on the land about right.
+  **Built (6 December 2026, released 0.441.0, the player's answers to NPC mind 3 to 5's questions): seven small changes.**
+  The player answered: a camp with no beds may ask for the doctor ("Yes"); Hospitality's guests buy the new way too
+  ("Yes"); who carries a tent ("Any medieval group"); "Much" on their mark ("Stay within the fair share"); brave visitors
+  in a raid ("Yes, brave armed visitors too"); a theft judged rightly ("Yes, a small gift"); a visitor's sickness in talk
+  ("Yes, at the game's own rate"). Kept as they were, by their word: the theft and standoff rates, the doctor paid per
+  tend, the refused food's link to theft, tents and stone bedrolls as their own things with no research, "food for 2
+  days" as a number. (1) `Camps/CampDoctor.cs`: a camp's hurt with no camp bed for them (or none free) lie down on the
+  ground by their fire (where they are when within 6 cells of it, else a free cell within 4; the game's `LayDown` on a
+  cell, two hours, then asked again) and ask, told by `CC_CampDoctor_AskedGround`; `WorkGiver_TendCamper` takes one
+  lying in bed or on the ground (`CampDoctor.Lying`), in bed the game's `TendPatient`, on the ground the new
+  `JobDriver_TendCamperGround` (`Rimfolk_TendCamperGround` in `Defs/Misc/Rimfolk_NpcNights.xml`): the medicine picked up
+  (`Toils_Tend.PickupMedicine`), a wait by the doctor's tend speed with the game's bar and sound, the tend itself the
+  game's (`Toils_Tend.FinalizeTend`), so the camp pays through the same `TendUtility.DoTend` patch. (2)
+  `Visitors/NpcShop.cs`, `IdleHoursMath.cs`: Hospitality's guests are no longer kept from buying a meal or a drink the
+  new way; a thing another has reserved (`FirstRespectedReserver`) or is going for (another pawn's job on it) is left,
+  when chosen and again at paying, so no double charge and no fight over one meal; Hospitality's own buying is
+  untouched. (3) `Visitors/NpcNightMath.cs`, `NpcNights.cs`: VFE Classical's tent for any medieval group (the "means"
+  fact is gone). (4) `Camps/NpcGiveTakeMath.cs`, `NpcGiveTake.cs`: at Much, half again their day's plan but never beyond
+  the day's land share (`AtMark(planned, factor, roll, share)`, `Camp.ShareToday` for wood, rock, plants and game), and a
+  theft no more often than at Usual (`TheftChanceHour` no longer weighs the mark); the setting's tip and note say so. (5)
+  `Visitors/VisitorBrave.cs` (new): a Rimfolk visit at its spot that a real raid would send off at a jog
+  (`CampHarm.RealThreatOn`, as a camp's stand) rolls the camps' own `NpcGiveTakeMath.BraveChance` once (a brave one
+  armed, not while cowards are half of them; their stay's mood stands in for a camp's temper: a sour stay never, a
+  content one more likely), only against raiders who are their enemies too; standing, the grown who carry arms hunt the
+  raiders (`LordToil_VisitStand`, the game's `LordToil_HuntEnemies`, added last to `LordJob_RimfolkVisit`'s graph so a
+  saved visit keeps its toils' places), the rest and their animals keep to their spot; a stray shot doesn't send them
+  off (only an arrest, `MemoFlee`); a brave line (NpcGiveTake's pool, now by a visitor's own people's age too) and a
+  message. When no raider is left (or after 12 hours) they go back to their spot: thanks told, their people's memory
+  of the aid (`FactionMemory` "aid"), the colony's people "they stood with us" (up to 6); half a day on with the raid
+  still going, they leave after all. Hooked into `VisitorTracker`'s hourly danger check. Saved: `VisitorTrip.braveStand`.
+  (6) `Camps/NpcMeetTheft.cs`, `NpcMeetMath.cs`: judged rightly (`JudgedRightly`: with the camp when the caller took it,
+  with the accused when it was the camp's own), the wronged group (`CampThanks`) sends one of theirs (the camp's
+  accuser, or the accused, else another free) over to a colonist (one standing still first, then the nearest) with a
+  small gift by their means (`ThingRoles.From(ThingRole.Gift, ...)`, so from the player's mods too; worth
+  `ThanksWorth`: 20, 30, 40, 60 silver's worth by their age), set down beside them unforbidden, Quiet Wonders' glint
+  (else the game's dust), a line of thanks ([thanks] in `Rimfolk_Pool_NpcMeet.xml`) and a message; the colonist walked
+  on, it is set down where they were met. New JobDef `Rimfolk_NpcThank` (`NpcMeetDefOf`, eleven now). (7)
+  `Harm/Catching.cs`, `HarmFourMath.cs`: `Patch_CatchingTalk` (a postfix on the game's `TryInteractWith`, with the deeper
+  hooks and harm on): one of the colony who talks with a visitor (anyone of another people at peace with the colony on
+  the land) who shows a catching sickness may catch it, once a day for the two, at a doctor's bare-handed rate
+  (`TalkCatch`: one in 40 for the everyday kind, one in 400 for the serious; the quarantine decree's factor) through
+  `Harm.Roll` and its cap under the guest's cough kind; it shows a day or two later, told by `CC_HarmFour_GuestTalk`. A
+  guest already carrying the cough passes it by the hours near them as before. "The game's own rate" is read as the
+  harm service's scaling of a doctor's rate (the game itself passes no sickness in talk). Almanac: the visitors' page
+  (the brave stand) and the ailments page (caught in talk), prose only. Left out: the camps' own brave stand is
+  unchanged; the game's own visitors and caravans don't stand (only Rimfolk's visits, whose group Rimfolk leads); the
+  thanks walk isn't retried when no colonist is free at the judgement. Not seen in the game. Tests: NpcAnswersTests (29),
+  NpcGiveTakeTests, NpcNightTests and NpcMeetTests updated. Questions for the player: is a doctor's bare-handed rate
+  right for a sickness caught in talk; should the game's own visitors and caravans stand with the colony too.
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living
@@ -4644,17 +4770,6 @@ most sense." So, in this order, three builds at a time:
   or the camera moves away) and as a god's festival chant (`Festivals.ChantFor`, for the festival's length); a presence's
   sting holds a sustained sound for 7 seconds. Others that could: the game's own Ideology rituals, Quiet Wonders. The
   player sent a save and then found it: "it's a ritual, nevermind" (the game's own ritual music).
-
-  **Built (6 December 2026, released 0.440.1): the camp page's answers.** The player: "no, it shouldn't open when
-  clicking a ... fire stall. Order looks good. Yeah, if you show goods, you should show how many there is. Timeline can
-  include the letter as well." The tab was already only on people (CouncilStartup), so nothing changed there. Goods are
-  grouped by kind and material with the total count after the name (`GroupGood`, `GroupPageMath.CountWords`), and the
-  tooltip gives it in words. The game's own letters go on a group's timeline (`Patch_StayMomentsLetter`, a postfix on
-  `LetterStack.ReceiveLetter`; Rimfolk's own letters are skipped by `StayMoments.telling` around Tell's two calls). A
-  caravan's or visitors' arrival letter comes before the game makes their group, so a letter pointing at people of
-  another people waits up to a day (`StayMoments.Retry`, on NpcMind's hour and when a page is built, kept in memory only)
-  and counts up to two hours before the stay was seen; the arrival row then takes the earliest time. Preview redrawn
-  (`docs/camp-page-preview.png`). Not tried in the game.
 
 - **Dropped (28 November 2026; the player first: "i really also want to integrate Atmosphere Overhaul", then: "okey
   forget about atmosphere overhaul please, cut it from everything and instead just work with all the other new mods"):
