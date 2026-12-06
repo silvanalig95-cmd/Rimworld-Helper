@@ -112,6 +112,85 @@ No new events: only what Rimfolk, the game, the DLCs and the player's mods alrea
 3. A lean chosen at the start of a save, grown from what the colony does, or both?
 4. Which of the times in B first?
 
+## Built: the subjects (A1, 6 December 2026, the player's go)
+
+Every event now has its subjects and its stage, in `Defs/EventSubjectDefs/` (read by `EventSubjects.Of` in
+`Source/ColonyCouncil/Story/Times/EventSubjects.cs`), split by source: Rimfolk's own by their group (visitors, nature,
+challenge, past, battle, and the ailments), the game's and each DLC's, and the player's enabled mods' (the Vanilla
+Expanded mods, the Alpha mods, A RimWorld of Magic, the others). Names only, so a name that is not loaded is never met.
+`python3 Tools/subjects_check.py --check` checks it (every Rimfolk event and every incident of the game, the DLCs and
+the enabled mods has a subject or is left out on purpose with a reason; subjects and stages from the lists; every name
+exists; no name twice); without `--check` it prints the counts, `--list war` one subject's events, `--none` the ones
+left out.
+
+How the subjects were chosen: by what the event is about on the map, in the colony's eyes, starting from what was
+there (the group, `leans`, `callings`, the gods' hands in `GodHandsMath.ByDef`, the world situations whose modifiers
+raise or fire the event, its name and label), then each event's own text read. One subject for 573 events, two for 381.
+Stages: a chain's or storyline's first part is early, its middle the heart, its ending after; a single event is early
+when it is a sign or a first word (an aurora, a comet, the first snow, a war party's tribute, a drought's start, the
+void's first stirrings), heart when it is the thing itself (a raid, a plague, meteorites, a cold snap), after when it
+is what follows (the plague's survivors giving thanks, the mourners, the salvage buyers, a truce, the refugees), and
+any otherwise.
+
+| Subject | early | heart | after | any | all |
+|---|---:|---:|---:|---:|---:|
+| gods | 13 | 5 | 0 | 0 | 18 |
+| faith | 3 | 6 | 4 | 31 | 44 |
+| war | 18 | 61 | 35 | 34 | 148 |
+| peoples | 19 | 36 | 56 | 190 | 301 |
+| trade | 2 | 5 | 13 | 61 | 81 |
+| sky | 12 | 48 | 4 | 15 | 79 |
+| weather | 11 | 28 | 15 | 42 | 96 |
+| land | 11 | 20 | 14 | 60 | 105 |
+| beasts | 7 | 54 | 9 | 82 | 152 |
+| hunger | 5 | 9 | 12 | 17 | 43 |
+| sickness | 2 | 38 | 9 | 27 | 76 |
+| past | 7 | 15 | 29 | 54 | 105 |
+| strange | 15 | 47 | 0 | 25 | 87 |
+| (events) | 81 | 247 | 123 | 503 | 954 |
+
+| Source | events | with a subject | left without |
+|---|---:|---:|---:|
+| Rimfolk (673 with a `HappeningExtension`, 13 ailments) | 686 | 671 | 15 |
+| the game | 56 | 53 | 3 |
+| Royalty | 10 | 9 | 1 |
+| Ideology | 7 | 6 | 1 |
+| Biotech | 5 | 5 | 0 |
+| Anomaly | 40 | 40 | 0 |
+| Odyssey | 12 | 12 | 0 |
+| the player's enabled mods (47 with incidents) | 164 | 158 | 6 |
+
+What was unclear, and how it was settled:
+
+- **Peoples is the widest subject** (301, a third), because visitors are the most common events and the list has no
+  subject for visitors as such. A visitor whose visit is about something else has that subject only (a healer is
+  sickness, pilgrims are faith, a tamer is beasts, a guild's commission is trade); peoples stays where the people
+  itself is the point: envoys, feuds and truces between peoples, a town's asks and missions, a people's ways and ties,
+  the regulars. The times may want a lighter lean for peoples, or a peoples' time picked by the people itself.
+- **Strange** is the void, magic and the psychic (Anomaly's, A RimWorld of Magic's, the psychic drone, a dream bargain).
+  The Lattice's tame mechs are a people's ways (peoples), not strange; a raid or a mech cluster is war (and sky for the
+  cluster). A raid that comes by drop pods can't be told from its name, so `RaidEnemy` is war only; the times could
+  read the raid's arrival if a sky time should take it.
+- **Gods is the narrowest** (18). The gods mostly act through their own systems (their happenings and comings on the
+  map), not through IncidentDefs. Tagged: the gods' own events, the dream storyline, and the signs people read as
+  omens (aurora, eclipse, comet, the thrumbo, the anima tree and the gauranlen pod, the beast at dawn). The game's
+  events that people read as one god's gift or harm are in `GodHandsMath.ByDef` with the god's name, which a god's
+  time can use directly.
+- **Left without a subject on purpose: 26.** The colonists' own lives at home (15 of Rimfolk's: a quarrel at supper, a
+  hangover, washing day, a wish left waiting, and the like; and People Can Change's two, the night of Vanilla Social
+  Interactions Expanded), which keep their usual weight in every time and are what a quiet time is made of; the game's
+  random quest (its subject is the quest it picks); the four end-game quests (the ship, Royalty's, Ideology's, Vanilla
+  Factions Expanded - Empire's); the short circuit and Rimatomics' transformer explosion (accidents of the wiring);
+  Rimatomics' `notNothing`.
+- **The mods' incidents are tagged by name and what is known of the mod**, since the catalogue holds no texts. A few are
+  guesses worth a look: Go Explore's intercepted message (war, early), its ship core starting up (sky, strange) and its
+  research request (peoples); Diplomatic Marriage Plus's alliance against a power (war, early).
+- **Chains.** The survey counted about 114 events that only come through a chain; by a base chance of 0 it is 163 (the
+  missions' and storylines' parts and the remembered follow-ups too), all tagged, with their stage in the chain.
+- Hospitality's visitor group replaces the game's (the catalogue lists `VisitorGroup` as Hospitality's); it is in the
+  game's list. The two retired events are tagged too (never drawn). The Gravship mod's space events are sky; they come
+  only in orbit.
+
 ## Mods
 
 None needed: the times only connect events the player's list already has. Mods that add events by subject (the

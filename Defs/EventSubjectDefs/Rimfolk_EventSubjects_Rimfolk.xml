@@ -1,0 +1,1042 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The subjects of the events (the times, part 1: docs/the-times-proposals.md, A1). Each event, by its IncidentDef's
+       name, gets the subjects it is about on the map, in the colony's eyes (gods, faith, war, peoples, trade, sky,
+       weather, land, beasts, hunger, sickness, past, strange), and where it falls in a stretch of the times: early (signs,
+       rumours, the first of it), heart (the thing itself), after (what follows it: the aftermath, the salvage, the
+       mourning, a truce), or any (the default, left out). The times (Story/Times/) read it through EventSubjects.Of.
+       Names only: a name that is not loaded is never met, so no MayRequire is needed. An event that is not listed has
+       no subject: the colonists' own lives, and the few listed in Tools/subjects_check.py (NO_SUBJECT) with why.
+       Tools/subjects_check.py checks the lists. -->
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Visitors</defName>
+    <label>event subjects: visitors</label>
+    <description>The subjects of Rimfolk's visitors' events: callers, the peoples' own events, regulars, missions and storylines that come to the gate.</description>
+    <events>
+      <!-- Rimfolk_GodsOnMap.xml -->
+      <li><incident>Rimfolk_Evt_GodStranger</incident><subjects><li>gods</li><li>peoples</li></subjects><stage>heart</stage></li>
+
+      <!-- Council_Events_Callers.xml -->
+      <li><incident>Council_Evt_Scribe</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Photographer</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Tourist</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_SpiritSinger</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Council_Evt_WanderingCook</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Bonesetter</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Evt_Fiddler</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_CouncilGuests</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Peacemaker</incident><subjects><li>peoples</li><li>war</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Camps.xml -->
+      <li><incident>Council_Evt_Camp</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_WarCamp</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+
+      <!-- Council_Events_Chains.xml -->
+      <li><incident>Council_Evt_ChildGrown</incident><subjects><li>past</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_PilgrimsReturn</incident><subjects><li>faith</li><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Living.xml -->
+      <li><incident>Council_Evt_LoversKin</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_QuarrelRemembered</incident><subjects><li>peoples</li><li>past</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_Renown</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_KindredSpirit</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_MidwinterGuest</incident><subjects><li>peoples</li><li>weather</li></subjects></li>
+
+      <!-- Council_Events_Living_Mods.xml -->
+      <li><incident>Council_Evt_Bathhouse</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_NotableGuest</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Council_Events_More.xml -->
+      <li><incident>Council_Evt_Journalist</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Inoculation</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Evt_Music</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Celebrity</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Council_Events_NewsAndPlayers.xml -->
+      <li><incident>Council_Evt_Players</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Council_Events_Remembered.xml -->
+      <li><incident>Council_Evt_OldDebt</incident><subjects><li>peoples</li><li>trade</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_Relief</incident><subjects><li>peoples</li><li>hunger</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_OldEnemyPeace</incident><subjects><li>peoples</li><li>war</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Roots.xml -->
+      <li><incident>Council_Evt_CampFeast</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Council_Events_Stories.xml -->
+      <li><incident>Council_Story_DoorSleeper</incident><subjects><li>past</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_Fugitive</incident><subjects><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_Pursuers</incident><subjects><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_DebtRepaid</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_DebtGift</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_Feud</incident><subjects><li>peoples</li><li>war</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_FeudTalks</incident><subjects><li>peoples</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_FeudWedding</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_Prophet</incident><subjects><li>faith</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_ProphetFollowers</incident><subjects><li>faith</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_ProphetHill</incident><subjects><li>faith</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_ProphetPilgrims</incident><subjects><li>faith</li><li>trade</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_Expedition</incident><subjects><li>peoples</li><li>past</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_ExpeditionReturn</incident><subjects><li>peoples</li><li>past</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_ExpeditionWarning</incident><subjects><li>past</li><li>war</li></subjects><stage>heart</stage></li>
+
+      <!-- Council_Events_Stories_More.xml -->
+      <li><incident>Council_Story_Seeds</incident><subjects><li>land</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_SeedsSprout</incident><subjects><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_SeedsReturn</incident><subjects><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_Play</incident><subjects><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_PlayPremiere</incident><subjects><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_PlayFans</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Stories_Seasons.xml -->
+      <li><incident>Council_Story_Fever</incident><subjects><li>sickness</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_FeverRelapse</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_FeverMended</incident><subjects><li>sickness</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_FeverRepaid</incident><subjects><li>sickness</li><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Storyteller.xml -->
+      <li><incident>Council_Evt_OldAdventurer</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Cartographer</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Council_Evt_SilentMonk</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Council_Evt_LimbMaker</incident><subjects><li>sickness</li><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_WoundedStranger</incident><subjects><li>sickness</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_Envoy</incident><subjects><li>peoples</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_ArcaneTome</incident><subjects><li>strange</li><li>trade</li></subjects></li>
+
+      <!-- Council_Events_Variety.xml -->
+      <li><incident>Council_Evt_Tinker</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_Elopers</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_FortuneTeller</incident><subjects><li>strange</li></subjects><stage>early</stage></li>
+
+      <!-- Council_Events_Visitors.xml -->
+      <li><incident>Council_Evt_Storyteller</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Mourners</incident><subjects><li>past</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_Pilgrims</incident><subjects><li>faith</li><li>hunger</li></subjects></li>
+      <li><incident>Council_Evt_Scholar</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Apprentice</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_QuietStranger</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_LostChild</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Stray</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Events_Aftermath.xml -->
+      <li><incident>Council_Evt_After_PlagueThanks</incident><subjects><li>sickness</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_After_FirstHarvest</incident><subjects><li>hunger</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_After_FloodBell</incident><subjects><li>weather</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_After_SpringReturn</incident><subjects><li>weather</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_After_OldFriends</incident><subjects><li>hunger</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_After_Reckoning</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Events_Allies.xml -->
+      <li><incident>Council_Evt_AllyFood</incident><subjects><li>hunger</li><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Events_BountyOffer.xml -->
+      <li><incident>Rimfolk_Evt_BountyOffer</incident><subjects><li>sky</li><li>trade</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Events_Callers.xml -->
+      <li><incident>Rimfolk_Evt_Collector</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_CollectorBack</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Wedding</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Undertakers</incident><subjects><li>past</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_KinForCaptive</incident><subjects><li>war</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_Barber</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Vet</incident><subjects><li>beasts</li><li>sickness</li></subjects></li>
+
+      <!-- Rimfolk_Events_Hospital.xml -->
+      <li><incident>Council_Evt_HospitalPatient</incident><subjects><li>sickness</li></subjects></li>
+
+      <!-- Rimfolk_Events_Mods_PokeWorld.xml -->
+      <li><incident>Council_Evt_PW_ShinyRumour</incident><subjects><li>beasts</li></subjects><stage>early</stage></li>
+
+      <!-- Rimfolk_Events_Neighbors.xml -->
+      <li><incident>Council_Evt_HiredHands</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Schoolteacher</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Events_Neighbours4.xml -->
+      <li><incident>Rimfolk_Evt_HerbGatherer</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Drovers</incident><subjects><li>beasts</li><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_SeedSeller</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_WatchPatrol</incident><subjects><li>war</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_LostTraveller</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Petitioner</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Brewer</incident><subjects><li>trade</li></subjects></li>
+
+      <!-- Rimfolk_Events_New.xml -->
+      <li><incident>Council_Evt_TableGame</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeopleEvents.xml -->
+      <li><incident>Rimfolk_Evt_HerdersBeast</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_OrderLimb</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Evt_StormSense</incident><subjects><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_LatticeMechlink</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_MossSeed</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LeagueTrust</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ScholarsReading</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LanternPost</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_HuntOrTame</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeopleEvents10.xml -->
+      <li><incident>Rimfolk_Evt_WoodMoot</incident><subjects><li>land</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RoadToll</incident><subjects><li>trade</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_PlagueYear</incident><subjects><li>sickness</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_LearningTraded</incident><subjects><li>past</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ArtHandedOn</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeopleEvents2.xml -->
+      <li><incident>Rimfolk_Evt_Pilgrimage</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LeagueGuard</incident><subjects><li>trade</li><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Evt_EnclaveBody</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_EnclaveInstalment</incident><subjects><li>trade</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_RiverCrossing</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_KnotNight</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_GuildMark</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_HerdersDrought</incident><subjects><li>hunger</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_EnclavePad</incident><subjects><li>trade</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ArchiveTrust</incident><subjects><li>past</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_LameBeast</incident><subjects><li>beasts</li><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Evt_NewsForSale</incident><subjects><li>peoples</li></subjects><stage>early</stage></li>
+
+      <!-- Rimfolk_Events_PeopleEvents3.xml -->
+      <li><incident>Rimfolk_Evt_RedInk</incident><subjects><li>trade</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RoadGang</incident><subjects><li>trade</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_SickbedLitters</incident><subjects><li>sickness</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_SickRoom</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_FieldSickhouse</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_DroveCrossing</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ThiefTrail</incident><subjects><li>war</li><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_SpringCalving</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_HardBirth</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_OldShrine</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_TwoFaiths</incident><subjects><li>faith</li><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeopleEvents4.xml -->
+      <li><incident>Rimfolk_Evt_FellowExamined</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_SummerSchool</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_EnclaveContract</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ContractDue</incident><subjects><li>trade</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_BrokerPod</incident><subjects><li>trade</li><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_FouledWater</incident><subjects><li>land</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_KnotLanterns</incident><subjects><li>peoples</li><li>past</li></subjects></li>
+      <li><incident>Rimfolk_Evt_FloodedOut</incident><subjects><li>weather</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_BoatBuilders</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_WardensPage</incident><subjects><li>beasts</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_WardensManhunt</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_HiveBurned</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+
+      <!-- Rimfolk_Events_PeopleEvents5.xml -->
+      <li><incident>Rimfolk_Evt_FieldStirs</incident><subjects><li>strange</li><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_OtherSideMourners</incident><subjects><li>past</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_GraveGarden</incident><subjects><li>past</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_FieldOfFallen</incident><subjects><li>past</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_FallenClaimed</incident><subjects><li>past</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_BondGiven</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_CraterEgg</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_CraterEggGrown</incident><subjects><li>beasts</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_CircuitRing</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_MendTonight</incident><subjects><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_MadeBetter</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_WagonOfOurOwn</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_WheelStopsBy</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeopleEvents6.xml -->
+      <li><incident>Rimfolk_Evt_BreakDrought</incident><subjects><li>weather</li><li>hunger</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_TideReader</incident><subjects><li>strange</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_StormTower</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_CanopyFire</incident><subjects><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_OldWoodSeeds</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_AfterFire</incident><subjects><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_BannerContract</incident><subjects><li>war</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_OldSoldier</incident><subjects><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_BannerMuster</incident><subjects><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Evt_OtherSideContract</incident><subjects><li>war</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_CompanyMarch</incident><subjects><li>war</li></subjects><stage>early</stage></li>
+
+      <!-- Rimfolk_Events_PeopleEvents7.xml -->
+      <li><incident>Rimfolk_Evt_MastersMark</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ComeBackBetter</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_WorkThatStays</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_VoiceForColony</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_TownMast</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LineCrew</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_PitCaveIn</incident><subjects><li>land</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_OilInGround</incident><subjects><li>land</li><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_DeepSeam</incident><subjects><li>land</li><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_OrganizersEvening</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Picket</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeopleEvents8.xml -->
+      <li><incident>Rimfolk_Evt_VoteObserver</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RepublicMedal</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_RepublicFugitive</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RationPost</incident><subjects><li>hunger</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_RationJoin</incident><subjects><li>hunger</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_GravshipLog</incident><subjects><li>sky</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_FleetSleeperCasket</incident><subjects><li>sky</li><li>past</li></subjects></li>
+      <li><incident>Rimfolk_Evt_OrderToDisembark</incident><subjects><li>sky</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LandingParty</incident><subjects><li>sky</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_GeneTakenOut</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_WholeXenogerm</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_HybridBeast</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_FieldLab</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeopleEvents9.xml -->
+      <li><incident>Rimfolk_Evt_LatticeLinked</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_FeralMech</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_MechYard</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_HumDeepened</incident><subjects><li>faith</li><li>strange</li></subjects></li>
+      <li><incident>Rimfolk_Evt_VoidListens</incident><subjects><li>strange</li><li>faith</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_MindShouts</incident><subjects><li>strange</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ListeningRing</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_SealBroken</incident><subjects><li>past</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_VaultLastPart</incident><subjects><li>past</li><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ConsoleTalk</incident><subjects><li>past</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_ConsoleAsk</incident><subjects><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_SurfaceScouts</incident><subjects><li>past</li><li>peoples</li></subjects><stage>early</stage></li>
+
+      <!-- Rimfolk_Events_Peoples.xml -->
+      <li><incident>Rimfolk_Evt_OrderHealer</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LeagueOutrider</incident><subjects><li>trade</li></subjects><stage>early</stage></li>
+
+      <!-- Rimfolk_Events_PeoplesC.xml -->
+      <li><incident>Rimfolk_Evt_PilgrimShelter</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ScholarCopyist</incident><subjects><li>peoples</li><li>past</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RiverCatch</incident><subjects><li>trade</li><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_EnclaveLander</incident><subjects><li>trade</li><li>sky</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeoplesD.xml -->
+      <li><incident>Rimfolk_Evt_WardensHunt</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_PeltBuyer</incident><subjects><li>trade</li><li>beasts</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_WardensLantern</incident><subjects><li>past</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_BellForTheDead</incident><subjects><li>past</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_BellFuneral</incident><subjects><li>past</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_BellVoidSigns</incident><subjects><li>strange</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_TamerBout</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_EggTrade</incident><subjects><li>beasts</li><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_TamerStray</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_WheelMending</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_WheelScrap</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_WheelWreck</incident><subjects><li>war</li><li>trade</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Events_PeoplesE.xml -->
+      <li><incident>Rimfolk_Evt_GlassReading</incident><subjects><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_GlassRod</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_GlassLesson</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_MossSaplings</incident><subjects><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_MossGraveTree</incident><subjects><li>past</li><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_MossTreeTend</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_BannerHire</incident><subjects><li>war</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_BannerDeserter</incident><subjects><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Evt_BannerRoll</incident><subjects><li>past</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_GuildCommission</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_GuildCollects</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_GuildBid</incident><subjects><li>trade</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeoplesF.xml -->
+      <li><incident>Rimfolk_Evt_LineMast</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LineWire</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LineStorm</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_UnionDrill</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_UnionGoods</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_UnionStrike</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RepublicCensus</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RepublicPapers</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RepublicConscript</incident><subjects><li>war</li><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_FleetShuttle</incident><subjects><li>trade</li><li>sky</li></subjects></li>
+      <li><incident>Rimfolk_Evt_FleetSalvage</incident><subjects><li>trade</li><li>sky</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_FleetSleeper</incident><subjects><li>sky</li><li>past</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeoplesG.xml -->
+      <li><incident>Rimfolk_Evt_HelixSample</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_HelixGeneWork</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_HelixCase</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_HelixBatch</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LatticeRepair</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LatticeLostMech</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LatticeParts</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LatticeTurret</incident><subjects><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ChoirListening</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_ChoirArt</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_VaultBarter</incident><subjects><li>trade</li><li>past</li></subjects></li>
+      <li><incident>Rimfolk_Evt_VaultCraft</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Rimfolk_Evt_VaultChild</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeoplesLore.xml -->
+      <li><incident>Rimfolk_Evt_OrderNurse</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_LongWalk</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Disputation</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_EnclaveSalvage</incident><subjects><li>sky</li><li>trade</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_RiverNets</incident><subjects><li>land</li></subjects></li>
+
+      <!-- Rimfolk_Events_PeoplesReview.xml -->
+      <li><incident>Rimfolk_Evt_PplR7_Footsore</incident><subjects><li>faith</li></subjects></li>
+
+      <!-- Rimfolk_Events_RegionYears.xml -->
+      <li><incident>Rimfolk_Evt_CampRunaway</incident><subjects><li>war</li></subjects></li>
+
+      <!-- Rimfolk_Events_Regulars.xml -->
+      <li><incident>Council_Evt_RegularBack</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Events_VisitorsMore2.xml -->
+      <li><incident>Rimfolk_Evt_RelicPilgrims</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_AnimaPilgrims</incident><subjects><li>faith</li><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_KinOfBlood</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_GravshipGawkers</incident><subjects><li>sky</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_BookSwapper</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RegularWed</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RegularChild</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RegularApprentice</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_RegularDied</incident><subjects><li>past</li><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Round10_Peoples.xml -->
+      <li><incident>Rimfolk_Evt_R10P_BrokenAxle</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R10P_BeastDoctor</incident><subjects><li>beasts</li><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R10P_RelicRest</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R10P_ChoirMusic</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R10P_CleanWard</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R10P_BenchNotes</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R10P_StormVial</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R10P_PlainWord</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R10P_LineLetter</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R10P_ShipRations</incident><subjects><li>trade</li><li>hunger</li></subjects></li>
+
+      <!-- Rimfolk_Round11_Visitors_Callers.xml -->
+      <li><incident>Rimfolk_Evt_R11P_Woodcarver</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R11P_Stonemason</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R11P_LetterWriter</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Round12_EventsGaps.xml -->
+      <li><incident>Rimfolk_Evt_R12G_WinterPriest</incident><subjects><li>faith</li></subjects></li>
+
+      <!-- Rimfolk_Round14_Events.xml -->
+      <li><incident>Rimfolk_Evt_R14_FaithGuest</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R14_HarvestHands</incident><subjects><li>hunger</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R14_SeedLoan</incident><subjects><li>peoples</li><li>hunger</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R14_SharedHunt</incident><subjects><li>beasts</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R14_Woodcutters</incident><subjects><li>peoples</li><li>land</li></subjects></li>
+
+      <!-- Rimfolk_Round6_Callers.xml -->
+      <li><incident>Rimfolk_Evt_R6Caller_ArmsMaster</incident><subjects><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R6Caller_Joiner</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R6Caller_Carter</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R6Caller_Builder</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R6Caller_Guide</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Round8_Visitors_Callers.xml -->
+      <li><incident>Rimfolk_Evt_R8E_Musher</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R8E_SeaFisher</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R8E_Prospector</incident><subjects><li>land</li></subjects></li>
+
+      <!-- Rimfolk_Round9_Visitors_Callers.xml -->
+      <li><incident>Rimfolk_Evt_R9P_HerbDoctor</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R9P_CamelDriver</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R9P_Weaver</incident><subjects><li>trade</li></subjects></li>
+
+      <!-- Council_Missions_Remembered.xml -->
+      <li><incident>Council_Mission_Invitation</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Mission_Apprentice</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Mission_Dignitary</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Mission_Refugees</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Missions_Festival.xml -->
+      <li><incident>Rimfolk_Mission_Festival</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Home.xml -->
+      <li><incident>Rimfolk_Mission_Prisoner</incident><subjects><li>war</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_Dispute</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_DisputeJudgement</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_Messenger</incident><subjects><li>peoples</li><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Mission_Keepsake</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Home2.xml -->
+      <li><incident>Rimfolk_Mission_Trainee</incident><subjects><li>peoples</li><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Mission_CampGuard</incident><subjects><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Mission_BookCopy</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Rimfolk_Mission_Musicians</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Neighbours4.xml -->
+      <li><incident>Rimfolk_Mission_Builders</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_Healer</incident><subjects><li>sickness</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Mission_Teacher</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_Witness</incident><subjects><li>peoples</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Mission_Smith</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_LostElder</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_LostHunter</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Mission_EscortTraveller</incident><subjects><li>peoples</li><li>trade</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Peoples.xml -->
+      <li><incident>Rimfolk_Mission_OrderMedicine</incident><subjects><li>sickness</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Mission_LeagueEscort</incident><subjects><li>trade</li><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Missions_PeoplesC.xml -->
+      <li><incident>Rimfolk_Mission_HostelBread</incident><subjects><li>hunger</li><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Mission_RiverBoats</incident><subjects><li>land</li></subjects></li>
+
+      <!-- Rimfolk_Missions_PeoplesD.xml -->
+      <li><incident>Rimfolk_Mission_WardensDrive</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Mission_BellShrouds</incident><subjects><li>past</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_WheelAxle</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Missions_PeoplesE.xml -->
+      <li><incident>Rimfolk_Mission_GlassApprentice</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Mission_MossBurned</incident><subjects><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Mission_BannerMuster</incident><subjects><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Mission_WanderYear</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Missions_PeoplesF.xml -->
+      <li><incident>Rimfolk_Mission_LineSpan</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_UnionShift</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Mission_RepublicCount</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_FleetLift</incident><subjects><li>peoples</li><li>sky</li></subjects></li>
+
+      <!-- Rimfolk_Missions_PeoplesG.xml -->
+      <li><incident>Rimfolk_Mission_HelixGenepacks</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_LatticeHands</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_ChoirStay</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Mission_VaultCells</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Road.xml -->
+      <li><incident>Council_Mission_Escort</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Council_Mission_Word</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Mission_LostChild</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Mission_Harvest</incident><subjects><li>hunger</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Missions_TownDay.xml -->
+      <li><incident>Rimfolk_Mission_TownDay</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Round10_Quests.xml -->
+      <li><incident>Rimfolk_Mission_R10QMend</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_R10QShelter</incident><subjects><li>peoples</li><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Mission_R10QSeam</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Mission_R10QDish</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Rimfolk_Round10_Storylines.xml -->
+      <li><incident>Rimfolk_Storyline_R10QMasterStay</incident><subjects><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_R10Q_MasterGift</incident><subjects><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_R10QMasterTest</incident><subjects><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_R10QMasterLegacy</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Storyline_R10QDeserterHide</incident><subjects><li>war</li><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_R10Q_DeserterSearchers</incident><subjects><li>war</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_R10QDeserterFine</incident><subjects><li>war</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Storyline_R10QDeserterOath</incident><subjects><li>war</li><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Round11_Away_Missions.xml -->
+      <li><incident>Rimfolk_R11W_Mission_WellSilt</incident><subjects><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_R11W_Mission_Haymaking</incident><subjects><li>hunger</li></subjects></li>
+      <li><incident>Rimfolk_R11W_Mission_HarvestDrink</incident><subjects><li>hunger</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Round5_Missions.xml -->
+      <li><incident>Rimfolk_R5A_Mission_RoundUp</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_R5A_Mission_Carver</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_R5A_Mission_Order</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Rimfolk_R5A_Mission_Cook</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_R5A_Mission_Captive</incident><subjects><li>war</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_R5A_Mission_Bell</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Round8_Away_Missions.xml -->
+      <li><incident>Rimfolk_R8E_Mission_IceHarvest</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_R8E_Mission_WinterFuel</incident><subjects><li>weather</li><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Round9_Away_Missions.xml -->
+      <li><incident>Rimfolk_R9P_Mission_Pruning</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_R9P_Mission_WinterCloth</incident><subjects><li>weather</li><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Storyline_Children.xml -->
+      <li><incident>Rimfolk_Storyline_ChildrenShelter</incident><subjects><li>peoples</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Storyline_ChildrenChoice</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Storyline_ChildrenBack</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Storyline_ChildrenJoin</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Storyline_Herd.xml -->
+      <li><incident>Rimfolk_Storyline_HerdStray</incident><subjects><li>beasts</li><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Storyline_HerdWinter</incident><subjects><li>beasts</li><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_HerdSpring</incident><subjects><li>beasts</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Storyline_HerdDead</incident><subjects><li>beasts</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Storyline_Quarrel.xml -->
+      <li><incident>Rimfolk_Storyline_QuarrelTruce</incident><subjects><li>war</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Storyline_QuarrelPledge</incident><subjects><li>war</li><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Storyline_Relic.xml -->
+      <li><incident>Rimfolk_Storyline_RelicRest</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Storyline_RelicJudge</incident><subjects><li>faith</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_RelicTrail</incident><subjects><li>faith</li><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_RelicShrine</incident><subjects><li>faith</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Storyline_Sickness.xml -->
+      <li><incident>Rimfolk_Storyline_SicknessMedicine</incident><subjects><li>sickness</li><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Storyline_SicknessSick</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_SicknessHealer</incident><subjects><li>sickness</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Storyline_SicknessKin</incident><subjects><li>sickness</li><li>past</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Storyline_SicknessDead</incident><subjects><li>past</li><li>sickness</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Storyline_Vault.xml -->
+      <li><incident>Rimfolk_Storyline_VaultCells</incident><subjects><li>past</li><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Storyline_VaultEngineer</incident><subjects><li>past</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_VaultCase</incident><subjects><li>past</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_VaultCard</incident><subjects><li>past</li></subjects><stage>heart</stage></li>
+
+      <!-- Rimfolk_Storyline_Well.xml -->
+      <li><incident>Rimfolk_Storyline_WellWater</incident><subjects><li>hunger</li><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Storyline_WellDigger</incident><subjects><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_WellRefugees</incident><subjects><li>peoples</li><li>hunger</li></subjects><stage>after</stage></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Nature</defName>
+    <label>event subjects: nature</label>
+    <description>The subjects of Rimfolk's events of the land and the sky: weather, beasts, finds, the seasons, and the gods' own doings on the map.</description>
+    <events>
+      <!-- Rimfolk_GodOwnHappenings.xml -->
+      <li><incident>Rimfolk_Evt_GodBargain</incident><subjects><li>gods</li><li>strange</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_GodHurtBeast</incident><subjects><li>gods</li><li>beasts</li></subjects><stage>heart</stage></li>
+
+      <!-- Rimfolk_GodsOnMap_Mog.xml -->
+      <li><incident>Rimfolk_Evt_GodRiddle</incident><subjects><li>gods</li><li>beasts</li></subjects><stage>heart</stage></li>
+
+      <!-- Council_Events_Land.xml -->
+      <li><incident>Council_Evt_MushroomFlush</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Council_Evt_WhiteNights</incident><subjects><li>sky</li></subjects></li>
+      <li><incident>Council_Evt_DesertBloom</incident><subjects><li>land</li><li>weather</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_LongRains</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Council_Evt_IceFair</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Council_Evt_BirdsReturn</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Council_Evt_Rut</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Council_Evt_FirstSnow</incident><subjects><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Evt_LongestNight</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Council_Evt_Eclipse</incident><subjects><li>sky</li><li>gods</li></subjects><stage>early</stage></li>
+
+      <!-- Council_Events_Living.xml -->
+      <li><incident>Council_Evt_Thaw</incident><subjects><li>weather</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Living_Mods.xml -->
+      <li><incident>Council_Evt_Starfall</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_RareCreature</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Council_Events_Nature.xml -->
+      <li><incident>Council_Evt_WildBounty</incident><subjects><li>land</li><li>hunger</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_Comet</incident><subjects><li>sky</li><li>gods</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Evt_Fireflies</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Council_Evt_Hail</incident><subjects><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_Pests</incident><subjects><li>hunger</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_BuriedCache</incident><subjects><li>past</li><li>land</li></subjects></li>
+
+      <!-- Council_Events_Storyteller_Home.xml -->
+      <li><incident>Council_Evt_ChildFind</incident><subjects><li>past</li><li>land</li></subjects></li>
+      <li><incident>Council_Evt_PetFind</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Council_Events_Storyteller_Land.xml -->
+      <li><incident>Council_Evt_Rockslide</incident><subjects><li>land</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_WarmVent</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Council_Evt_StruckTree</incident><subjects><li>weather</li><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_WildBees</incident><subjects><li>beasts</li><li>land</li></subjects></li>
+      <li><incident>Council_Evt_StarIron</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_HighWater</incident><subjects><li>weather</li><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_OmenBeast</incident><subjects><li>beasts</li><li>gods</li></subjects><stage>early</stage></li>
+
+      <!-- Council_Events_Variety.xml -->
+      <li><incident>Council_Evt_GrowingSpell</incident><subjects><li>weather</li><li>land</li></subjects></li>
+      <li><incident>Council_Evt_WarmSpell</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Council_Evt_OldGrave</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_OldLetters</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Rimfolk_Events_ColonyLife.xml -->
+      <li><incident>Rimfolk_Evt_StormVow</incident><subjects><li>weather</li><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_LastField</incident><subjects><li>hunger</li><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_HerdNight</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Events_Dangers.xml -->
+      <li><incident>Rimfolk_Evt_DigCreak</incident><subjects><li>land</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_LeaningTree</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Smoulder</incident><subjects><li>land</li><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_OldShell</incident><subjects><li>past</li><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Evt_TwitchingScrap</incident><subjects><li>strange</li></subjects></li>
+      <li><incident>Rimfolk_Evt_SoftGround</incident><subjects><li>land</li></subjects></li>
+
+      <!-- Rimfolk_Events_Hardships.xml -->
+      <li><incident>Council_Evt_KillingFrost</incident><subjects><li>weather</li><li>hunger</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_PenRaider</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Council_Evt_ThirstyHerd</incident><subjects><li>beasts</li><li>hunger</li></subjects></li>
+      <li><incident>Council_Evt_FarFire</incident><subjects><li>land</li></subjects><stage>early</stage></li>
+
+      <!-- Rimfolk_Events_Mods_PokeWorld.xml -->
+      <li><incident>Council_Evt_PW_RareSighting</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Events_New.xml -->
+      <li><incident>Council_Evt_OrphanedYoung</incident><subjects><li>beasts</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_WildAtPens</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Council_Evt_RichSeam</incident><subjects><li>land</li></subjects></li>
+
+      <!-- Rimfolk_Events_Variety2.xml -->
+      <li><incident>Rimfolk_Evt_HerdCrossing</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Events_Variety3.xml -->
+      <li><incident>Rimfolk_Evt_WildOne</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_FenceDown</incident><subjects><li>beasts</li><li>weather</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_Ambrosia</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_Clutch</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Round11_Events.xml -->
+      <li><incident>Rimfolk_Evt_R11C_Carcass</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R11C_WildHerbs</incident><subjects><li>land</li><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R11C_TimberRot</incident><subjects><li>weather</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_R11C_MildDay</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R11C_Hens</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R11C_WornWeapon</incident><subjects><li>war</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Round12_EventsGaps.xml -->
+      <li><incident>Rimfolk_Evt_R12G_ColdBeer</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R12G_DarkDoor</incident><subjects><li>weather</li></subjects></li>
+
+      <!-- Rimfolk_Round13_Lands_Events.xml -->
+      <li><incident>Rimfolk_Evt_R13L_Spoiling</incident><subjects><li>weather</li><li>hunger</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R13L_Clearing</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R13L_Bites</incident><subjects><li>sickness</li><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R13L_Ford</incident><subjects><li>weather</li><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R13L_HotShop</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R13L_Firewood</incident><subjects><li>land</li><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R13L_DeepCold</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R13L_Fruit</incident><subjects><li>land</li><li>hunger</li></subjects></li>
+
+      <!-- Rimfolk_Round2_Events.xml -->
+      <li><incident>Rimfolk_Evt_NotInByDark</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_FishRunning</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_BearDen</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_WaterForFields</incident><subjects><li>weather</li><li>hunger</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_WrongAnimal</incident><subjects><li>beasts</li><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Evt_StuckInBog</incident><subjects><li>beasts</li><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_BadAir</incident><subjects><li>land</li></subjects></li>
+
+      <!-- Rimfolk_Round3_Events.xml -->
+      <li><incident>Rimfolk_Evt_R3MastYear</incident><subjects><li>beasts</li><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R3SnakeWoodpile</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R3RoofSnow</incident><subjects><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_R3MarshPath</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R3ColdRoom</incident><subjects><li>weather</li><li>hunger</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R3Seals</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R3WornClothes</incident><subjects><li>weather</li></subjects><stage>early</stage></li>
+
+      <!-- Rimfolk_Round4_Events.xml -->
+      <li><incident>Rimfolk_Evt_R4ECrows</incident><subjects><li>beasts</li><li>hunger</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R4EMeltwater</incident><subjects><li>weather</li><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_R4EMidges</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R4EStormShore</incident><subjects><li>weather</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_R4EIcyPaths</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R4EOldTree</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R4EFieldStones</incident><subjects><li>land</li><li>weather</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Round6_Weather.xml -->
+      <li><incident>Rimfolk_Evt_R6Weather_ClearNights</incident><subjects><li>sky</li><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R6Weather_FreshSnow</incident><subjects><li>weather</li><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R6Weather_Windfall</incident><subjects><li>weather</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Round8_Events.xml -->
+      <li><incident>Rimfolk_Evt_R8E_NightHarvest</incident><subjects><li>hunger</li><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R8E_Eggs</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R8E_PondDrawnBack</incident><subjects><li>weather</li><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_R8E_Plenty</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R8E_SnowlessWinter</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R8E_Overgrown</incident><subjects><li>land</li><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R8E_HungryInSnow</incident><subjects><li>beasts</li><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_R8E_EarlySpring</incident><subjects><li>weather</li><li>land</li></subjects></li>
+
+      <!-- Rimfolk_Round9_Events_World.xml -->
+      <li><incident>Rimfolk_Evt_R9W_NewcomerFruit</incident><subjects><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R9W_BirdsGather</incident><subjects><li>beasts</li><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_R9W_FogHills</incident><subjects><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R9W_Wreck</incident><subjects><li>past</li><li>land</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R9W_EarlyCold</incident><subjects><li>weather</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Evt_R9W_DriftedIn</incident><subjects><li>weather</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_R9W_GrazersNight</incident><subjects><li>beasts</li><li>hunger</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R9W_LeanWinter</incident><subjects><li>beasts</li><li>weather</li></subjects><stage>heart</stage></li>
+
+      <!-- Rimfolk_Round10_Quests.xml -->
+      <li><incident>Rimfolk_Mission_R10QFirebreak</incident><subjects><li>land</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Mission_R10QSnowRoad</incident><subjects><li>weather</li></subjects></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Challenge</defName>
+    <label>event subjects: challenge</label>
+    <description>The subjects of Rimfolk's challenges: asks, gambles, contests, orders and the colony's own questions put to the council.</description>
+    <events>
+      <!-- Council_Events_Chains.xml -->
+      <li><incident>Council_Evt_Rematch</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_BeastHeir</incident><subjects><li>beasts</li><li>past</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Challenges.xml -->
+      <li><incident>Council_Evt_Champion</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_GreatBeast</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_TreasureMap</incident><subjects><li>past</li><li>land</li></subjects></li>
+
+      <!-- Council_Events_Living.xml -->
+      <li><incident>Council_Evt_RegularBuyer</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_FarMarket</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_HarvestFair</incident><subjects><li>trade</li><li>hunger</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_More.xml -->
+      <li><incident>Council_Evt_LostCargo</incident><subjects><li>sky</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_TalentScout</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Council_Events_Remembered.xml -->
+      <li><incident>Council_Evt_FavorCalled</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_Quarrel</incident><subjects><li>peoples</li><li>war</li></subjects></li>
+
+      <!-- Council_Events_Roots.xml -->
+      <li><incident>Council_Evt_BridgeWork</incident><subjects><li>peoples</li><li>land</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_SickHerd</incident><subjects><li>sickness</li><li>beasts</li></subjects></li>
+      <li><incident>Council_Evt_CampQuarrel</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Council_Events_Stories.xml -->
+      <li><incident>Council_Story_Door</incident><subjects><li>past</li><li>land</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_DoorEmpty</incident><subjects><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_DoorCasket</incident><subjects><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_DoorHoard</incident><subjects><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_DoorOwners</incident><subjects><li>past</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_DoorBuyer</incident><subjects><li>past</li><li>trade</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_FeudSided</incident><subjects><li>peoples</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_ProphetSchism</incident><subjects><li>faith</li></subjects><stage>heart</stage></li>
+
+      <!-- Council_Events_Stories_Seasons.xml -->
+      <li><incident>Council_Story_Apprentice</incident><subjects><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_ApprenticeBench</incident><subjects><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_ApprenticeTrouble</incident><subjects><li>peoples</li><li>trade</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_ApprenticePiece</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Storyteller.xml -->
+      <li><incident>Council_Evt_Venture</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_WantedPrisoner</incident><subjects><li>war</li><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_Tithe</incident><subjects><li>peoples</li><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_CrashedDrone</incident><subjects><li>sky</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_Signal</incident><subjects><li>sky</li><li>strange</li></subjects><stage>early</stage></li>
+
+      <!-- Council_Events_Storyteller_Home.xml -->
+      <li><incident>Council_Evt_SealedCrate</incident><subjects><li>past</li><li>land</li></subjects></li>
+
+      <!-- Council_Events_Variety.xml -->
+      <li><incident>Council_Evt_Stranded</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_BulkOrder</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_NeighborsSick</incident><subjects><li>sickness</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_Dispute</incident><subjects><li>peoples</li><li>war</li></subjects><stage>early</stage></li>
+
+      <!-- Rimfolk_Events_ColonyLife.xml -->
+      <li><incident>Rimfolk_Evt_StoresShort</incident><subjects><li>hunger</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Evt_OldSong</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Rimfolk_Events_Neighbors.xml -->
+      <li><incident>Council_Evt_StolenGoods</incident><subjects><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_Gambler</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Evt_StrayBeast</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Events_New.xml -->
+      <li><incident>Council_Evt_Commission</incident><subjects><li>trade</li></subjects></li>
+
+      <!-- Rimfolk_Round11_Events.xml -->
+      <li><incident>Rimfolk_Evt_R11C_Bargain</incident><subjects><li>war</li></subjects></li>
+
+      <!-- Rimfolk_Round12_EventsGaps.xml -->
+      <li><incident>Rimfolk_Evt_R12G_PrisonerFaith</incident><subjects><li>faith</li><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R12G_WinterRule</incident><subjects><li>hunger</li><li>weather</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R12G_PrisonerReady</incident><subjects><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Evt_R12G_FaithAndDrink</incident><subjects><li>faith</li></subjects></li>
+
+      <!-- Rimfolk_Round14_Events.xml -->
+      <li><incident>Rimfolk_Evt_R14_RitePlace</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R14_PrayerHour</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R14_EmptyRole</incident><subjects><li>faith</li></subjects></li>
+      <li><incident>Rimfolk_Evt_R14_FaithQuarrel</incident><subjects><li>faith</li></subjects></li>
+
+      <!-- Rimfolk_Round2_Events.xml -->
+      <li><incident>Rimfolk_Evt_OneWhoHid</incident><subjects><li>war</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Missions.xml -->
+      <li><incident>Council_Mission_Feast</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Council_Mission_Runaway</incident><subjects><li>beasts</li></subjects></li>
+      <li><incident>Council_Mission_RunawayTamed</incident><subjects><li>beasts</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Mission_Shrine</incident><subjects><li>faith</li><li>peoples</li></subjects></li>
+
+      <!-- Council_Missions_Delivery.xml -->
+      <li><incident>Council_Mission_Rebuild</incident><subjects><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Mission_Provisions</incident><subjects><li>hunger</li><li>peoples</li></subjects><stage>heart</stage></li>
+
+      <!-- Rimfolk_Missions_Home.xml -->
+      <li><incident>Rimfolk_Mission_Outlaw</incident><subjects><li>war</li></subjects></li>
+      <li><incident>Rimfolk_Mission_TameFor</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Home2.xml -->
+      <li><incident>Rimfolk_Mission_WeddingPiece</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_SickAnimal</incident><subjects><li>beasts</li><li>sickness</li></subjects></li>
+      <li><incident>Rimfolk_Mission_SeedKept</incident><subjects><li>hunger</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Home3.xml -->
+      <li><incident>Rimfolk_Mission_RuinsCache</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Neighbours4.xml -->
+      <li><incident>Rimfolk_Mission_KeepStore</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_RaiseBeast</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Neighbours4_Goods.xml -->
+      <li><incident>Rimfolk_Mission_Defences</incident><subjects><li>peoples</li><li>war</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Mission_Fodder</incident><subjects><li>peoples</li><li>beasts</li></subjects></li>
+      <li><incident>Rimfolk_Mission_RoadStores</incident><subjects><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Mission_SeedGrain</incident><subjects><li>peoples</li><li>hunger</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Missions_PeoplesD.xml -->
+      <li><incident>Rimfolk_Mission_TamersFoal</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Missions_Stud.xml -->
+      <li><incident>Rimfolk_Mission_StudVisit</incident><subjects><li>beasts</li></subjects></li>
+
+      <!-- Rimfolk_Round11_Away_Missions.xml -->
+      <li><incident>Rimfolk_R11W_Mission_WoolKept</incident><subjects><li>peoples</li></subjects></li>
+
+      <!-- Rimfolk_Storyline_Beast.xml -->
+      <li><incident>Rimfolk_Storyline_BeastReady</incident><subjects><li>beasts</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Storyline_BeastSigns</incident><subjects><li>beasts</li></subjects><stage>early</stage></li>
+
+      <!-- Rimfolk_Storyline_Dream.xml -->
+      <li><incident>Rimfolk_Storyline_DreamPlace</incident><subjects><li>gods</li><li>faith</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Storyline_DreamWatch</incident><subjects><li>gods</li><li>faith</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_DreamOffering</incident><subjects><li>gods</li><li>faith</li></subjects><stage>heart</stage></li>
+
+      <!-- Rimfolk_Storyline_Factor.xml -->
+      <li><incident>Rimfolk_Storyline_FactorKeep</incident><subjects><li>trade</li><li>peoples</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Storyline_FactorRival</incident><subjects><li>trade</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_FactorOffer</incident><subjects><li>trade</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_FactorMakeGood</incident><subjects><li>trade</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Rimfolk_Storyline_FactorDebt</incident><subjects><li>trade</li><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Storyline_Quarrel.xml -->
+      <li><incident>Rimfolk_Storyline_QuarrelFighters</incident><subjects><li>war</li><li>peoples</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_QuarrelCard</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Past</defName>
+    <label>event subjects: past</label>
+    <description>The subjects of Rimfolk's events of the colonists' pasts: old friends and enemies, letters from home, the remembered.</description>
+    <events>
+      <!-- Council_Events_Living.xml -->
+      <li><incident>Council_Evt_KinLetter</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_Founding</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Council_Events_NewsAndPlayers.xml -->
+      <li><incident>Council_Evt_Namesake</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_WeddingNews</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_OldTrade</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Council_Events_Pasts.xml -->
+      <li><incident>Council_Evt_OldComrade</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_LostKin</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_OldFlame</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_Prodigal</incident><subjects><li>past</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_Creditor</incident><subjects><li>past</li><li>trade</li></subjects></li>
+      <li><incident>Council_Evt_Inheritance</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_TeacherLetter</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_GoodNews</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_HomeLost</incident><subjects><li>past</li><li>war</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Roots.xml -->
+      <li><incident>Council_Evt_TasteOfHome</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_Amends</incident><subjects><li>past</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_Headstones</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Council_Events_Stories_More.xml -->
+      <li><incident>Council_Story_Letters</incident><subjects><li>past</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Story_LettersSecret</incident><subjects><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Story_LettersReply</incident><subjects><li>past</li><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Council_Events_Storyteller_Home.xml -->
+      <li><incident>Council_Evt_Recognized</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_OldCommander</incident><subjects><li>past</li><li>war</li></subjects></li>
+      <li><incident>Council_Evt_FormerPatient</incident><subjects><li>past</li><li>sickness</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_OldMap</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Council_Events_Variety.xml -->
+      <li><incident>Council_Evt_FamilyVisit</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Rimfolk_Events_Neighbors.xml -->
+      <li><incident>Council_Evt_DeathNews</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_PawnedKeepsake</incident><subjects><li>past</li></subjects></li>
+      <li><incident>Council_Evt_CalledHome</incident><subjects><li>past</li></subjects></li>
+
+      <!-- Rimfolk_Events_VendettaEnds.xml -->
+      <li><incident>Council_Evt_VendettaRansom</incident><subjects><li>war</li><li>peoples</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_VendettaApology</incident><subjects><li>war</li><li>past</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Storyline_Grave.xml -->
+      <li><incident>Rimfolk_Storyline_GraveSearch</incident><subjects><li>past</li><li>peoples</li></subjects></li>
+      <li><incident>Rimfolk_Storyline_GraveMourners</incident><subjects><li>past</li><li>peoples</li></subjects><stage>after</stage></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Battle</defName>
+    <label>event subjects: battle</label>
+    <description>The subjects of Rimfolk's events that may end in a fight: war bands, vengeance, raiders and the beast that comes.</description>
+    <events>
+      <!-- Council_Events_Battles.xml -->
+      <li><incident>Council_Evt_NemesisReturns</incident><subjects><li>war</li><li>past</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Evt_Revenge</incident><subjects><li>war</li><li>past</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Evt_Deserter</incident><subjects><li>war</li></subjects><stage>early</stage></li>
+
+      <!-- Council_Events_Chains.xml -->
+      <li><incident>Council_Evt_DeserterFound</incident><subjects><li>past</li><li>war</li></subjects></li>
+
+      <!-- Council_Events_Challenges.xml -->
+      <li><incident>Council_Evt_Tribute</incident><subjects><li>war</li></subjects><stage>early</stage></li>
+
+      <!-- Council_Events_Living.xml -->
+      <li><incident>Council_Evt_VendettaBand</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+
+      <!-- Council_Events_Pasts.xml -->
+      <li><incident>Council_Evt_BountyHunters</incident><subjects><li>past</li><li>war</li></subjects></li>
+
+      <!-- Council_Events_Scenarios.xml -->
+      <li><incident>Council_Evt_DebtDue</incident><subjects><li>trade</li></subjects><stage>heart</stage></li>
+
+      <!-- Council_Events_Stories.xml -->
+      <li><incident>Council_Story_DebtRevenge</incident><subjects><li>peoples</li><li>war</li></subjects><stage>after</stage></li>
+      <li><incident>Council_Story_FeudVendetta</incident><subjects><li>war</li><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Events_Hardships.xml -->
+      <li><incident>Council_Evt_WarBandNear</incident><subjects><li>war</li></subjects><stage>early</stage></li>
+      <li><incident>Council_Evt_BurnedOut</incident><subjects><li>war</li><li>peoples</li></subjects><stage>after</stage></li>
+
+      <!-- Rimfolk_Storyline_Beast.xml -->
+      <li><incident>Rimfolk_Storyline_BeastComes</incident><subjects><li>beasts</li></subjects><stage>heart</stage></li>
+
+      <!-- Rimfolk_Storyline_Raiders.xml -->
+      <li><incident>Rimfolk_Storyline_RaidersDefences</incident><subjects><li>war</li></subjects><stage>early</stage></li>
+      <li><incident>Rimfolk_Storyline_RaidersRaid</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_RaidersStrike</incident><subjects><li>war</li></subjects><stage>heart</stage></li>
+      <li><incident>Rimfolk_Storyline_RaidersTribute</incident><subjects><li>war</li></subjects><stage>after</stage></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+  <ColonyCouncil.EventSubjectsDef>
+    <defName>Rimfolk_Subjects_Ailments</defName>
+    <label>event subjects: ailments</label>
+    <description>The subjects of Rimfolk's ailments that go round the colony.</description>
+    <events>
+      <!-- Council_Ailments_Incidents.xml -->
+      <li><incident>Council_Ail_Inc_HeadCold</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Ail_Inc_StomachBug</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Ail_Inc_ChestCold</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Ail_Inc_HayFever</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Ail_Inc_Pinkeye</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Ail_Inc_Dreamfever</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Ail_Inc_Tuberculosis</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Ail_Inc_Meningitis</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Ail_Inc_Cholera</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Ail_Inc_Appendicitis</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Ail_Inc_Measles</incident><subjects><li>sickness</li></subjects><stage>heart</stage></li>
+      <li><incident>Council_Ail_Inc_KidneyStone</incident><subjects><li>sickness</li></subjects></li>
+      <li><incident>Council_Ail_Inc_Shingles</incident><subjects><li>sickness</li></subjects></li>
+    </events>
+  </ColonyCouncil.EventSubjectsDef>
+
+</Defs>

@@ -1778,6 +1778,18 @@ most sense." So, in this order, three builds at a time:
   world holds, a lean not a rule, stages in order, one time leading to the next, what the colony does counting; B
   eleven times made from existing events; C how the player sees them, in people's words), with four open questions:
   `docs/the-times-proposals.md`. Nothing is built until the player picks.
+  - **Built (6 December 2026, the times part 1, the player's go): every event's subject** (A1). `Defs/EventSubjectDefs/`
+    gives each event, by its IncidentDef's name, its subjects (gods, faith, war, peoples, trade, sky, weather, land,
+    beasts, hunger, sickness, past, strange) and its stage (early, heart, after, any), read through `EventSubjects.Of`
+    (`Story/Times/EventSubjects.cs`, the file the times engine shares): all 686 of Rimfolk's events (the 673 with a
+    `HappeningExtension`, the 163 that only come through a chain or their own frame among them, and the 13 ailments),
+    the game's and the five DLCs' 130 incidents, and the 164 of the 47 enabled mods that have incidents; 954 tagged, 26
+    left without on purpose (the colonists' own lives, the random and end-game quests, the wiring's accidents).
+    `Tools/subjects_check.py --check` keeps it whole (in the Checks). Counts and what was unclear: the proposal's
+    section "Built: the subjects". Unclear, for the player: peoples is the widest subject (a third, since visitors are
+    the most common events), gods the narrowest (18: the gods mostly act through their own systems, and the game's
+    events read as a god's hand are in `GodHandsMath.ByDef`); a few mod incidents are tagged by name only (Go
+    Explore's, Diplomatic Marriage Plus's alliance).
 - **To do when the player asks (6 December 2026, propose first): the colony's own people hired out as contractors.**
   The player: "On the other side of the hire contracts, in the sense of me hiring contracts, could be that also I get
   requests or can put up my own columnists as contractors, right, to make some money. Also for to-do list."
