@@ -2796,6 +2796,63 @@ most sense." So, in this order, three builds at a time:
   has the research for them; is the doctor's fee right per tend, or better once a stay; should a camp with no bed (furs
   on the ground) also ask for the doctor; should Hospitality's guests also buy a meal or a drink by these rules; is a
   tent right only for a caravan with pack beasts or a titled one.
+  **Built (6 December 2026, NPC mind 7, the player's go): point 20, a camp's and a caravan's page in the inspect window.**
+  A tab beside Story and Mood on everyone staying on the colony's land at peace with it (`UI/ITab_Pawn_Group.cs`, added to
+  every humanlike race in `CouncilStartup.AddStoryTab`): "Camp" on a camp's people, "Group" on the game's visitors and
+  caravans, Rimfolk's visits, envoys, feast guests, parties at the gate, Hospitality's guests, hired help and a war band
+  (`GroupPageView.GroupOf`: a camp still active and not at war, else a lord `IdleHours.GroupOf` knows). The same page on
+  each of them; clicking a person's portrait goes to them and the page stays. Drawn in Rimfolk's own look when it is on
+  (as the portrait by the inspect pane), else the game's, with the UiKit tokens only. Its head: the group's kind (the
+  camp's own label, or the kind of group), their people by the game's faction icon and colour (a link to their card),
+  how many and how many children, two pills: how they stand toward the colony (`GroupPageMath.Warmth`: their people's
+  goodwill, a step colder for a camp uneasy with the colony at tension 40, two at 70; wary, cool, civil, friendly,
+  close) and the group's mood (the mean of NPC mind 2's moods); when they came and how long they mean to stay in words
+  only (`Since`, `Until`: today to a long while ago; setting off, within a few hours, within the day, a day or two, a few
+  more days, about a week, a long while, settled for good; from the camp's own end, else `NpcMind.StayLeft`), with the
+  share of the stay gone as a thin bar. Then folding sections, each only when it has something: a camp's stocks
+  (`Camps/CampPage.cs`, read now, not at the last hour): food by the game's simple meal, firewood by the wood log, room
+  in its stores by its own shelf, basket or store tent's wall, each a bar with its level in words, coloured good to bad
+  (food and wood by the camp mind's and the give and take's own points, `FoodLevel`, `WoodLevel`; room by the share of
+  their store cells in use, a shelf's cell holding its stacks, full with goods lying out); what they need now (food, one
+  of theirs hurt, firewood, goods lying out, a store going up, the colony's harvest they offered to help with, saplings,
+  something to burn), each by its icon with a pill (pressing or can wait), why in the camp's own words (the Doing
+  line's) and who of them is at it, or what they did instead (asked the colony, the doctor, medicine on its way, more
+  felling, fallen wood, a tree further out, buying wood); their people, each as a card: the portrait ringed in their
+  mood's colour, their name, a pill for what they are in the group (leader, trader, on watch tonight, a caravan's guard
+  and guard on watch, the night's watch by the fire), a pill for their mood, the Doing line, their wants for the stay as
+  pills (ticked once had, the reason in the tooltip), and the colonists they like (the one they liked best first) and
+  keep away from as small portraits by a heart and a dagger; a caravan's or visitors' night (NPC mind 3): each bed by its
+  own icon and whose it is, a rented guest bed with its fee by the silver icon and paid or not, their fire and who is on
+  watch; their goods (a camp's trader's pack and stall, a caravan trader's goods, `Pawn_TraderTracker.Goods`), the
+  eight kinds worth most in their packs by their own icons, no counts, "and more" past them; a camp's mark on the land round it, the trees
+  felled and the game hunted against what stands as bars by the game's fell and hunt orders, in words (untouched, a few
+  taken, thinned, much thinned; full where they stop taking); and this stay: the moments the colony was told about them
+  as a timeline, newest first, each with a badge for its tone (good, bad, a question, plain) and when in words (today,
+  yesterday or days ago, and the part of the day), ending with their coming. The moments are new: every message, line
+  of the colony news, letter and question Rimfolk tells (`UI/Tell.cs`: `Message`, `Minor`, `Letter`, `Ask`) is noted
+  for each group on a home map it is about (`Camps/StayMoments.cs`, `StayMomentBook`, a GameComponent): by what it
+  points at (one of them, a place on a camp's ground), by the names in it (one of theirs no colonist shares, their camp's
+  label when only one camp has it), or by their people (named, or the letter's own) when only one group of that people
+  is on the land; up to three groups a moment (two groups meeting both have it), the same words for a group once an hour,
+  kept twenty days, the newest 80. The page is built at most twice a second while open (`GroupPageView.PageOf`), nothing
+  per tick; the tab's button asks only which group a person is with. New: `UI/GroupPageMath.cs` (the pure rules and
+  sizes), `UI/GroupPageView.cs` (the page's model), `UI/ITab_Pawn_Group.cs` (`GroupPageDraw`, `GroupPageIcons`),
+  `Camps/CampPage.cs` (`Camp.PageStock`, `PageNeeds`, `PageMark`, `PageGoods`), `Camps/StayMoments.cs`,
+  `Languages/English/Keyed/Rimfolk_GroupPage.xml`; `Tools/camp_page_preview.py` writes `docs/camp-page-preview.png` (a
+  hunting party's Camp tab and a trade caravan's Group tab side by side); `Tools/preview_icons.py` knows the game's fell
+  order. Saved: `StayMomentBook.moments` (80 at most), modelled in `Tools/save_estimate.py`. Shared files, small hooks
+  only: `UI/Tell.cs` (four calls), `CouncilStartup.cs` (the tab). Left out: the page on a camp's own things (its tents,
+  fire and stall; the people's tab covers it, a click on any of them opens it); moments from before this version, and
+  the game's own letters and messages (a caravan's arrival, a trade) that don't go through Rimfolk's teller (the coming
+  is always the last line); counts of anything the colony can't know exactly (days of food, logs, how many trees felled
+  or beasts taken: bars and words only; the fee of a rented bed is the colony's own silver, so it is shown); the camps'
+  terms (fee, share, boundary) and a holding's own story, which have their own windows; the moment's tooltip is the
+  letter's text only for letters (a message's words are the line itself). Not seen in the game. Tests: GroupPageTests
+  (the rules, the sizes, the seams: the tab, the four hooks at Tell, the save's model, every word on the page in English
+  with no number in the stay's, stocks' and land's words). Questions for the player: should the tab open on a camp's
+  tents, fire and stall too; is the page's order right (a camp's stocks and needs above its people, a caravan's people
+  first); should a group's goods show how many of each, as the trade window does; should the stay's timeline also take
+  the game's own letters about them (their arrival, a trade).
 - **Fixed (5 December 2026, 0.418.2, the player's report): a god's place backdrop behind everyone in a living room.**
   The player, with a screenshot (Cait asleep; behind her large portrait the sea and a lighthouse chapel): "i have a bunch
   of new backgrounds created which look awesome, but I'm not sure why for example this one is shown in the living

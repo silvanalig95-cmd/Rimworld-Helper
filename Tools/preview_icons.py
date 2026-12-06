@@ -116,6 +116,7 @@ NAMES = {
     "tame": ["Tame.png"],
     "cut plants": ["CutPlants.png"],
     "harvest": ["HarvestPlants.png"],
+    "chop wood": ["ChopWood.png"],
     # Defences and threats (the Defense window's preview): the base game's own, as the Defenses page falls back to them.
     "sandbags": ["Sandbags_MenuIcon.png", "Sandbags.png"],
     "barricade": ["Barricade.png"],

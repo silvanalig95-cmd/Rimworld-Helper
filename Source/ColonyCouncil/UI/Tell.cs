@@ -101,6 +101,8 @@ namespace ColonyCouncil
             if (text.NullOrEmpty() || !Notify.Shows(importance)) return;
             // Links are for Rimfolk's own windows: a marker never reaches the game's (UI/Cards/LinkTextMath.cs).
             text = LinkTextMath.Plain(text);
+            // A moment of a group's stay on the colony's land, for its page (Camps/StayMoments.cs).
+            StayMoments.Told(map, text, look, type);
             AtOnce(kind, importance, map, text, look, type, key, historical, read);
         }
 
@@ -124,6 +126,7 @@ namespace ColonyCouncil
             if (text.NullOrEmpty()) return;
             if (importance.HasValue && !Notify.Shows(importance.Value)) return;
             text = LinkTextMath.Plain(text);
+            StayMoments.Told(map, text, look, type);
             try
             {
                 switch (News.Mode)
@@ -205,6 +208,7 @@ namespace ColonyCouncil
             text = LinkTextMath.Plain(text);
             def ??= LetterDefOf.NeutralEvent;
             look ??= LookTargets.Invalid;
+            StayMoments.Lettered(map, label, text, look, faction, def, false);
             // A threat or a death is never held back, whatever the sender said.
             if (def == LetterDefOf.ThreatSmall || def == LetterDefOf.ThreatBig || def == LetterDefOf.Death) importance = Importance.Important;
             string body = text ?? "";
@@ -287,6 +291,7 @@ namespace ColonyCouncil
             {
                 CouncilLog.ErrorOnce("tell: a question", e);
             }
+            StayMoments.Lettered(map, letter.Label.Resolve(), (letter as ChoiceLetter)?.Text.Resolve(), letter.lookTargets, letter.relatedFaction, letter.def, letter is ChoiceLetter);
             // Never capped, but part of how busy the day was (the evening's room).
             Book.Asked(Now);
             Find.LetterStack.ReceiveLetter(letter);

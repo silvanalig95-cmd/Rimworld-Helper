@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- A camp's or a visiting group's page in the inspect pane (Source/ColonyCouncil/UI/ITab_Pawn_Group.cs, UI/GroupPageView.cs,
+       Camps/CampPage.cs, Camps/StayMoments.cs). Words only for what the colony can't count exactly; bars for the stocks. -->
+  <CC_Tab_Camp>Camp</CC_Tab_Camp>
+  <CC_Tab_Group>Group</CC_Tab_Group>
+  <CC_GroupPage_None>This person is not with a group staying on the colony's land.</CC_GroupPage_None>
+  <CC_GroupPage_Empty>Nothing to show of them yet.</CC_GroupPage_Empty>
+
+  <!-- The head: what kind of group, how many, how they stand, their stay. -->
+  <CC_GroupPage_Kind_None>Group</CC_GroupPage_Kind_None>
+  <CC_GroupPage_Kind_GameVisit>Visitors</CC_GroupPage_Kind_GameVisit>
+  <CC_GroupPage_Kind_Caravan>Trade caravan</CC_GroupPage_Kind_Caravan>
+  <CC_GroupPage_Kind_RimfolkVisit>Visitors</CC_GroupPage_Kind_RimfolkVisit>
+  <CC_GroupPage_Kind_Envoys>Envoys</CC_GroupPage_Kind_Envoys>
+  <CC_GroupPage_Kind_Hospitality>Guests</CC_GroupPage_Kind_Hospitality>
+  <CC_GroupPage_Kind_Feast>Feast guests</CC_GroupPage_Kind_Feast>
+  <CC_GroupPage_Kind_Waiting>Party at the gate</CC_GroupPage_Kind_Waiting>
+  <CC_GroupPage_Kind_Indoors>Guests for the night</CC_GroupPage_Kind_Indoors>
+  <CC_GroupPage_Kind_Hired>Hired help</CC_GroupPage_Kind_Hired>
+  <CC_GroupPage_Kind_WarBand>War band</CC_GroupPage_Kind_WarBand>
+  <CC_GroupPage_Count>{N} people</CC_GroupPage_Count>
+  <CC_GroupPage_CountOne>One person</CC_GroupPage_CountOne>
+  <CC_GroupPage_CountOneChild>{N} people, one of them a child</CC_GroupPage_CountOneChild>
+  <CC_GroupPage_CountChildren>{N} people, {CHILDREN} of them children</CC_GroupPage_CountChildren>
+  <CC_GroupPage_Warmth_Wary>Wary</CC_GroupPage_Warmth_Wary>
+  <CC_GroupPage_Warmth_Cool>Cool</CC_GroupPage_Warmth_Cool>
+  <CC_GroupPage_Warmth_Fair>Civil</CC_GroupPage_Warmth_Fair>
+  <CC_GroupPage_Warmth_Warm>Friendly</CC_GroupPage_Warmth_Warm>
+  <CC_GroupPage_Warmth_Close>Close</CC_GroupPage_Warmth_Close>
+  <CC_GroupPage_WarmthTip>How their people stand toward the colony.</CC_GroupPage_WarmthTip>
+  <CC_GroupPage_WarmthTipCamp>How their people stand toward the colony, and how easy the camp is with it.</CC_GroupPage_WarmthTipCamp>
+  <CC_GroupPage_GroupMood_Low>Unhappy</CC_GroupPage_GroupMood_Low>
+  <CC_GroupPage_GroupMood_Uneasy>Uneasy</CC_GroupPage_GroupMood_Uneasy>
+  <CC_GroupPage_GroupMood_Fine>Fine</CC_GroupPage_GroupMood_Fine>
+  <CC_GroupPage_GroupMood_Content>Content</CC_GroupPage_GroupMood_Content>
+  <CC_GroupPage_GroupMoodTip>How the group feels about its stay, from what the colony sees of them.</CC_GroupPage_GroupMoodTip>
+  <CC_GroupPage_Since_Today>Came today</CC_GroupPage_Since_Today>
+  <CC_GroupPage_Since_Yesterday>Came yesterday</CC_GroupPage_Since_Yesterday>
+  <CC_GroupPage_Since_FewDays>Came a few days ago</CC_GroupPage_Since_FewDays>
+  <CC_GroupPage_Since_SomeDays>Came about a week ago</CC_GroupPage_Since_SomeDays>
+  <CC_GroupPage_Since_LongWhile>Came a long while ago</CC_GroupPage_Since_LongWhile>
+  <CC_GroupPage_Until_Leaving>Setting off now</CC_GroupPage_Until_Leaving>
+  <CC_GroupPage_Until_Soon>Leaving within a few hours</CC_GroupPage_Until_Soon>
+  <CC_GroupPage_Until_WithinDay>Leaving within the day</CC_GroupPage_Until_WithinDay>
+  <CC_GroupPage_Until_DayOrTwo>Staying a day or two</CC_GroupPage_Until_DayOrTwo>
+  <CC_GroupPage_Until_FewDays>Staying a few more days</CC_GroupPage_Until_FewDays>
+  <CC_GroupPage_Until_Week>Staying about a week</CC_GroupPage_Until_Week>
+  <CC_GroupPage_Until_LongWhile>Staying a long while</CC_GroupPage_Until_LongWhile>
+  <CC_GroupPage_Until_ForGood>Settled here for good</CC_GroupPage_Until_ForGood>
+  <CC_GroupPage_StayTip>How much of their stay has gone.</CC_GroupPage_StayTip>
+
+  <!-- The sections. -->
+  <CC_GroupPage_Stocks>Their stocks</CC_GroupPage_Stocks>
+  <CC_GroupPage_Needs>What they need</CC_GroupPage_Needs>
+  <CC_GroupPage_People>Their people</CC_GroupPage_People>
+  <CC_GroupPage_Night>Their night</CC_GroupPage_Night>
+  <CC_GroupPage_Goods>Goods for trade</CC_GroupPage_Goods>
+  <CC_GroupPage_GoodsCamp>Goods for trade and at their stall</CC_GroupPage_GoodsCamp>
+  <CC_GroupPage_Mark>Their mark on the land</CC_GroupPage_Mark>
+  <CC_GroupPage_Moments>This stay</CC_GroupPage_Moments>
+
+  <!-- A camp's stocks. -->
+  <CC_GroupPage_Food>Food</CC_GroupPage_Food>
+  <CC_GroupPage_FoodTip>Their food in hand (carried, cooked at their fire, their provisions and their raw food) against what they want for the rest of their stay and the road home.</CC_GroupPage_FoodTip>
+  <CC_GroupPage_Wood>Firewood</CC_GroupPage_Wood>
+  <CC_GroupPage_WoodTip>Their firewood against what their fires need for the rest of their stay.</CC_GroupPage_WoodTip>
+  <CC_GroupPage_Room>Room in their stores</CC_GroupPage_Room>
+  <CC_GroupPage_RoomTip>How full their shelves, baskets and store tents are.</CC_GroupPage_RoomTip>
+  <CC_GroupPage_Stock_Enough>Enough for their stay</CC_GroupPage_Stock_Enough>
+  <CC_GroupPage_Stock_Little>A little short</CC_GroupPage_Stock_Little>
+  <CC_GroupPage_Stock_Short>Short</CC_GroupPage_Stock_Short>
+  <CC_GroupPage_Stock_Low>Nearly out</CC_GroupPage_Stock_Low>
+  <CC_GroupPage_Stock_Out>None left</CC_GroupPage_Stock_Out>
+  <CC_GroupPage_Room_Plenty>Plenty of room</CC_GroupPage_Room_Plenty>
+  <CC_GroupPage_Room_Some>Some room</CC_GroupPage_Room_Some>
+  <CC_GroupPage_Room_Nearly>Nearly full</CC_GroupPage_Room_Nearly>
+  <CC_GroupPage_Room_Full>Full</CC_GroupPage_Room_Full>
+  <CC_GroupPage_Room_Over>Full, goods lying out</CC_GroupPage_Room_Over>
+
+  <!-- A camp's needs: what, how pressing, and who of them is at it ({NAMES} their names). -->
+  <CC_GroupPage_Need_Food>Food</CC_GroupPage_Need_Food>
+  <CC_GroupPage_Need_Tend>One of theirs is hurt</CC_GroupPage_Need_Tend>
+  <CC_GroupPage_Need_Store>Goods lying out</CC_GroupPage_Need_Store>
+  <CC_GroupPage_Need_Wood>Firewood</CC_GroupPage_Need_Wood>
+  <CC_GroupPage_Need_Burn>Something spoilt to burn</CC_GroupPage_Need_Burn>
+  <CC_GroupPage_Need_Sapling>Saplings to plant</CC_GroupPage_Need_Sapling>
+  <CC_GroupPage_Need_Help>The colony's harvest</CC_GroupPage_Need_Help>
+  <CC_GroupPage_Need_Room>More room for their goods</CC_GroupPage_Need_Room>
+  <CC_GroupPage_Pressing>Pressing</CC_GroupPage_Pressing>
+  <CC_GroupPage_AtIt>Can wait</CC_GroupPage_AtIt>
+  <CC_GroupPage_PressingTip>Badly short: more of them see to it.</CC_GroupPage_PressingTip>
+  <CC_GroupPage_AtItTip>Not pressing yet.</CC_GroupPage_AtItTip>
+  <CC_GroupPage_Do_Food>Out for food: {NAMES}</CC_GroupPage_Do_Food>
+  <CC_GroupPage_Do_FoodAsked>They have asked the colony for food.</CC_GroupPage_Do_FoodAsked>
+  <CC_GroupPage_Do_FoodNone>Nobody is seeing to it yet.</CC_GroupPage_Do_FoodNone>
+  <CC_GroupPage_Do_Tend>Tending: {NAMES}</CC_GroupPage_Do_Tend>
+  <CC_GroupPage_Do_TendDoctor>They have asked for the colony's doctor.</CC_GroupPage_Do_TendDoctor>
+  <CC_GroupPage_Do_TendMedsComing>Medicine from the colony is on its way.</CC_GroupPage_Do_TendMedsComing>
+  <CC_GroupPage_Do_TendMeds>They have asked the colony for medicine.</CC_GroupPage_Do_TendMeds>
+  <CC_GroupPage_Do_TendNone>Nobody is tending them yet.</CC_GroupPage_Do_TendNone>
+  <CC_GroupPage_Do_Wood>Gathering wood: {NAMES}</CC_GroupPage_Do_Wood>
+  <CC_GroupPage_Do_WoodComing>Wood from the colony is on its way.</CC_GroupPage_Do_WoodComing>
+  <CC_GroupPage_Do_WoodFellMore>They will fell more trees near their camp.</CC_GroupPage_Do_WoodFellMore>
+  <CC_GroupPage_Do_WoodDeadwood>They will gather fallen wood.</CC_GroupPage_Do_WoodDeadwood>
+  <CC_GroupPage_Do_WoodFarTree>They will fell trees farther out.</CC_GroupPage_Do_WoodFarTree>
+  <CC_GroupPage_Do_WoodBuy>They mean to buy wood from the colony.</CC_GroupPage_Do_WoodBuy>
+  <CC_GroupPage_Do_WoodNone>Nobody is seeing to it yet.</CC_GroupPage_Do_WoodNone>
+  <CC_GroupPage_Do_Store>Putting goods away: {NAMES}</CC_GroupPage_Do_Store>
+  <CC_GroupPage_Do_Room>Building a store: {NAMES}</CC_GroupPage_Do_Room>
+  <CC_GroupPage_Do_RoomPlanned>Another store is planned.</CC_GroupPage_Do_RoomPlanned>
+  <CC_GroupPage_Do_Help>Helping with the harvest: {NAMES}</CC_GroupPage_Do_Help>
+  <CC_GroupPage_Do_HelpOffered>They offered to help bring in the colony's harvest.</CC_GroupPage_Do_HelpOffered>
+  <CC_GroupPage_Do_Sapling>Planting saplings: {NAMES}</CC_GroupPage_Do_Sapling>
+  <CC_GroupPage_Do_Burn>Burning it: {NAMES}</CC_GroupPage_Do_Burn>
+
+  <!-- Each person: their role, mood, wants and ties. -->
+  <CC_GroupPage_Role_Leader>Leader</CC_GroupPage_Role_Leader>
+  <CC_GroupPage_Role_Trader>Trader</CC_GroupPage_Role_Trader>
+  <CC_GroupPage_Role_Watch>On watch</CC_GroupPage_Role_Watch>
+  <CC_GroupPage_Role_Guard>Guard</CC_GroupPage_Role_Guard>
+  <CC_GroupPage_Role_GuardOnWatch>Guard, on watch</CC_GroupPage_Role_GuardOnWatch>
+  <CC_GroupPage_Role_FireWatch>On watch</CC_GroupPage_Role_FireWatch>
+  <CC_GroupPage_Mood_Low>Unhappy</CC_GroupPage_Mood_Low>
+  <CC_GroupPage_Mood_Uneasy>Uneasy</CC_GroupPage_Mood_Uneasy>
+  <CC_GroupPage_Mood_Fine>Fine</CC_GroupPage_Mood_Fine>
+  <CC_GroupPage_Mood_Content>Content</CC_GroupPage_Mood_Content>
+  <CC_GroupPage_MoodTip_Low>Unhappy with their stay.</CC_GroupPage_MoodTip_Low>
+  <CC_GroupPage_MoodTip_Uneasy>Uneasy about their stay.</CC_GroupPage_MoodTip_Uneasy>
+  <CC_GroupPage_MoodTip_Fine>Fine with their stay.</CC_GroupPage_MoodTip_Fine>
+  <CC_GroupPage_MoodTip_Content>Content with their stay.</CC_GroupPage_MoodTip_Content>
+  <CC_GroupPage_Want_Temple>The shrine</CC_GroupPage_Want_Temple>
+  <CC_GroupPage_Want_Crafter>The crafter</CC_GroupPage_Want_Crafter>
+  <CC_GroupPage_Want_OldFriend>An old friend</CC_GroupPage_Want_OldFriend>
+  <CC_GroupPage_Want_Children>The children</CC_GroupPage_Want_Children>
+  <CC_GroupPage_Want_Art>Art</CC_GroupPage_Want_Art>
+  <CC_GroupPage_Want_Games>A game</CC_GroupPage_Want_Games>
+  <CC_GroupPage_Want_Music>Music</CC_GroupPage_Want_Music>
+  <CC_GroupPage_Want_Books>A book</CC_GroupPage_Want_Books>
+  <CC_GroupPage_Want_Stars>The stars</CC_GroupPage_Want_Stars>
+  <CC_GroupPage_Want_Pets>The animals</CC_GroupPage_Want_Pets>
+  <CC_GroupPage_Want_Market>The market</CC_GroupPage_Want_Market>
+  <CC_GroupPage_WantMet>They have had this.</CC_GroupPage_WantMet>
+  <CC_GroupPage_WantOpen>Not had yet.</CC_GroupPage_WantOpen>
+  <CC_GroupPage_Likes>{NAME} likes {NAMES}.</CC_GroupPage_Likes>
+  <CC_GroupPage_Avoids>{NAME} keeps away from {NAMES}.</CC_GroupPage_Avoids>
+  <CC_GroupPage_BackContent>Left content after their last visit.</CC_GroupPage_BackContent>
+  <CC_GroupPage_BackLetDown>Left let down after their last visit.</CC_GroupPage_BackLetDown>
+  <CC_GroupPage_Knows>Knows {COLONIST} from an earlier visit.</CC_GroupPage_Knows>
+  <CC_GroupPage_ClickPerson>Click to find them on the map.</CC_GroupPage_ClickPerson>
+
+  <!-- A caravan's or visitors' night: their beds and their fire. -->
+  <CC_GroupPage_BedTwo>{A} and {B}</CC_GroupPage_BedTwo>
+  <CC_GroupPage_BedOwn>{WHO}: {BED}</CC_GroupPage_BedOwn>
+  <CC_GroupPage_BedRented>{WHO}: the colony's {BED}</CC_GroupPage_BedRented>
+  <CC_GroupPage_Paid>Paid</CC_GroupPage_Paid>
+  <CC_GroupPage_ToPay>Not paid yet</CC_GroupPage_ToPay>
+  <CC_GroupPage_Fire>Their fire</CC_GroupPage_Fire>
+  <CC_GroupPage_FireWatch>Their fire, {NAME} on watch</CC_GroupPage_FireWatch>
+  <CC_GroupPage_MoreGoods>And more</CC_GroupPage_MoreGoods>
+  <CC_GroupPage_MoreGoodsTip>More goods in their packs: trade with them to see everything.</CC_GroupPage_MoreGoodsTip>
+
+  <!-- A camp's mark on the land round it. -->
+  <CC_GroupPage_Trees>Trees near their camp</CC_GroupPage_Trees>
+  <CC_GroupPage_TreesTip>The trees near their camp they have felled, against what stands. The more they have taken, the fewer they fell.</CC_GroupPage_TreesTip>
+  <CC_GroupPage_Game>Game near their camp</CC_GroupPage_Game>
+  <CC_GroupPage_GameTip>The animals near their camp they have hunted, against what roams there. The more they have taken, the less they hunt.</CC_GroupPage_GameTip>
+  <CC_GroupPage_Thin_Untouched>Untouched</CC_GroupPage_Thin_Untouched>
+  <CC_GroupPage_Thin_Little>A few taken</CC_GroupPage_Thin_Little>
+  <CC_GroupPage_Thin_Thinned>Thinned, they take less</CC_GroupPage_Thin_Thinned>
+  <CC_GroupPage_Thin_Much>Much thinned, they take little</CC_GroupPage_Thin_Much>
+
+  <!-- The stay's moments: when, in words. -->
+  <CC_GroupPage_CameCamp>They came and set up camp.</CC_GroupPage_CameCamp>
+  <CC_GroupPage_Came>They came to the colony.</CC_GroupPage_Came>
+  <CC_GroupPage_Today>Today</CC_GroupPage_Today>
+  <CC_GroupPage_Yesterday>Yesterday</CC_GroupPage_Yesterday>
+  <CC_GroupPage_DaysAgo>{DAYS} days ago</CC_GroupPage_DaysAgo>
+  <CC_GroupPage_When>{DAY}, {PART}</CC_GroupPage_When>
+  <CC_GroupPage_Part_Night>night</CC_GroupPage_Part_Night>
+  <CC_GroupPage_Part_Morning>morning</CC_GroupPage_Part_Morning>
+  <CC_GroupPage_Part_Afternoon>afternoon</CC_GroupPage_Part_Afternoon>
+  <CC_GroupPage_Part_Evening>evening</CC_GroupPage_Part_Evening>
+
+</LanguageData>

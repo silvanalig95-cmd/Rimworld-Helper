@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 903; modelled: 903; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,529 KB** after a year, **4,483 KB** after two, **5,107 KB** after five.
+Saved collections found: 904; modelled: 904; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** after two, **5,139 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -40,6 +40,7 @@ Rimfolk's part of the save, roughly: **3,529 KB** after a year, **4,483 KB** aft
 | `Dilemmas/Dilemmas.cs:lastTick` | one per dilemma def | defs | 382 | 382 | 382 | 33.6 |
 | `Dealings/DealingBook.cs:deals` | dealings asked, under way and closed: closed ones kept 60 days (a work built together kept while it stands), DealingBook.MaxDeals at most | cap | 24 | 48 | 80 | 32.8 |
 | `Journeys/Journeys.cs:slots` | timetable hours changed for the last day (24 at most each, the night and the free hours about half), put back when they set off | fixed | 240 | 240 | 240 | 32.8 |
+| `Camps/StayMoments.cs:moments` | what the colony was told of the groups staying on its land, for their page (NPC mind 7): the words, the groups and the tone, kept twenty days, the newest 80 (GroupPageMath.MaxMoments) | fixed | 80 | 80 | 80 | 31.2 |
 | `Gods/GodBook.cs:standings` | the colony's standing with a god at a home, once it has moved; let go once at rest at unknown and left a year | cap | 120 | 200 | 200 | 29.3 |
 | `World/FactionMemory.cs:deeds` | 12 deeds per people (12 peoples), fading out | fixed | 144 | 144 | 144 | 28.1 |
 | `Heart/HeartTracker.cs:hearts` | one per colonist, the gone dropped hourly | colonists | 20 | 20 | 20 | 27.3 |

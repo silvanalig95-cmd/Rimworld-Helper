@@ -46,14 +46,15 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// Adds the Mood and Story tabs to every humanlike race (vanilla humans and modded races alike), in code rather than by
-        /// an XML patch, so it survives other mods rewriting a race's tabs and covers races added by mods. The Culture tab
+        /// Adds the Mood, Story and Camp or Group (a camp's or a visiting group's page, NPC mind 7) tabs to every humanlike
+        /// race (vanilla humans and modded races alike), in code rather than by an XML patch, so it survives other mods
+        /// rewriting a race's tabs and covers races added by mods. The Culture tab
         /// goes right after the game's Social tab in the list, so it's drawn just left of it (the pane draws its tabs from
         /// right to left); a race without a Social tab gets it at the end.
         /// </summary>
         private static void AddStoryTab()
         {
-            foreach (var tabType in new[] { typeof(ITab_Pawn_Mood), typeof(ITab_Pawn_Story) })
+            foreach (var tabType in new[] { typeof(ITab_Pawn_Mood), typeof(ITab_Pawn_Story), typeof(ITab_Pawn_Group) })
             {
                 foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading)
                 {
