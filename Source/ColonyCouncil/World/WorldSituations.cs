@@ -116,6 +116,8 @@ namespace ColonyCouncil
             }
             // What the running world events bring home: kept apart, the great ones in the book, the vows (World/Home/).
             WorldHome.Hourly(t);
+            // The times, once a day in this hour (Story/Times/TimesTracker.cs).
+            if (Sched.FirstHourOfDay(t)) TimesTracker.Daily(t);
         }
 
         /// <summary>

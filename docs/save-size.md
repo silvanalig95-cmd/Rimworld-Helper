@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 904; modelled: 904; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** after two, **5,139 KB** after five.
+Saved collections found: 907; modelled: 907; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,562 KB** after a year, **4,517 KB** after two, **5,142 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `Hud/HudComponent.cs:stock` | the inventory panel's stock: one packed line (about 120 items, and the weapon and apparel kinds in storage) every six hours per home map, the last five; only while that panel is on | cap | 5 | 5 | 5 | 14.6 |
 | `Peoples/Events3/RoadGang.cs:road` | the road gang's road, two wide across the map, while its camp stands | fixed | 600 | 600 | 600 | 14.6 |
 | `Social/Groups/GroupTracker.cs:groups` | groups of 3 to 9, the dead and departed dropped daily, ended below two | cap | 6 | 6 | 6 | 14.6 |
-| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 461 | 461 | 461 | 14.4 |
+| `SettingsInSave.cs:carriedNames` | one copy of Rimfolk's settings in each save: the name of every setting it carries, and beside it each value not at its default (a few KB more); what belongs to the computer stays in the settings file | fixed | 463 | 463 | 463 | 14.5 |
 | `Social/Bonds.cs:pairs` | one short line per pair of colonists who met, pairs not both among the colony's people for 60 days dropped daily | pairs | 209 | 209 | 209 | 14.3 |
 | `CouncilGameComponent.cs:history` | a sample a day, 120 days | window | 60 | 120 | 120 | 14.1 |
 | `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent), WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 13.7 |
@@ -257,6 +257,7 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `Diplomacy/DiplomacyBook.cs:offers` | per home: offers for captives either way and exchanges, RansomMath.MaxOffers at most, each dropped once done or its captive gone | cap | 6 | 6 | 6 | 1.9 |
 | `Gods/OnMap/GodsOnMapBook.cs:omens` | omens waiting before a god's coming, a few days' worth, GodsOnMapBook.MaxOmens at most | fixed | 12 | 12 | 12 | 1.9 |
 | `Gods/Worship/WorshipBook.cs:demands` | the gods' demands in dreams, a few days each and ten after, WorshipBook.MaxDemands | cap | 3 | 6 | 12 | 1.9 |
+| `Story/Times/TimesTracker.cs:history` | the last 12 times, each its key, days, how it ended and its people | cap | 3 | 6 | 12 | 1.9 |
 | `World/Home/WorldHomeBook.cs:dyed` | clothes dyed for a mourning, put back when it ends, WorldHomeMath.MaxDyed | cap | 2 | 5 | 12 | 1.9 |
 | `Setbacks/SetbackTracker.cs:friends` | pairs of friends today | pairs | 38 | 38 | 38 | 1.9 |
 | `Ailments/AilmentTracker.cs:freshDay` | known pawns only | colonists | 20 | 20 | 20 | 1.8 |
@@ -337,6 +338,7 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `Character/ColonyTraits.cs:last` | one per colony trait def | defs | 13 | 13 | 13 | 1.1 |
 | `Character/ColonyTraits.cs:rates` | one per colony trait def | defs | 13 | 13 | 13 | 1.1 |
 | `Offices/Offices.cs:holders` | one per office | defs | 13 | 13 | 13 | 1.1 |
+| `Story/Times/TimesTracker.cs:seen` | one per event subject at most, faded each day | fixed | 13 | 13 | 13 | 1.1 |
 | `Gods/GodLore.cs:hands` | the gods' hands seen lately, for a neighbour's letter, eight at most | fixed | 8 | 8 | 8 | 1.1 |
 | `LifeVariety/LifeVarietyBook.cs:gifts` | the giving day's gifts of the last eight days, once a winter; LifeVarietyBook.MaxGifts at most (A26) | cap | 6 | 12 | 16 | 1.1 |
 | `Peoples/Events4/PeopleEvents4Book.cs:pages` | the great beasts brought down waiting for the Wardens' page, PeopleEvents4Math.MaxPages kept | cap | 1 | 2 | 5 | 1.1 |
@@ -555,6 +557,7 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `Peoples/Events3/SpringCalving.cs:inCalf` | the calving camp's beasts in calf, four to seven, while its camp stands | fixed | 7 | 7 | 7 | 0.3 |
 | `Peoples/Events7/PeopleEvents7Book.cs:comeBacks` | the journeymen due back a master a year after a wander-year, PeopleEvents7Math.MaxComeBacks kept once done | cap | 0 | 1 | 2 | 0.3 |
 | `Character/ColonyTraits.cs:today` | today's tallies, emptied each day | fixed | 3 | 3 | 3 | 0.3 |
+| `Story/Times/TimesTracker.cs:leaning` | the colony's leaning: gods, war, trade | fixed | 3 | 3 | 3 | 0.3 |
 | `World/Home/WorldHomeBook.cs:vows` | vows of a vigil day each week while a holy year lasts, WorldHomeBook.MaxVows | cap | 0 | 1 | 2 | 0.3 |
 | `Camps/CampTracker.cs:homes` | one per colony (CampHome: its camp, holding, war party and clock; one home in the model, a second doubles the rows below), a lost home's kept 30 days, then let go | fixed | 1 | 1 | 1 | 0.3 |
 | `Character/ColonyTraits.cs:known` | traits the colony grew into | defs | 6 | 6 | 6 | 0.3 |

@@ -1761,6 +1761,42 @@ most sense." So, in this order, three builds at a time:
   world holds, a lean not a rule, stages in order, one time leading to the next, what the colony does counting; B
   eleven times made from existing events; C how the player sees them, in people's words), with four open questions:
   `docs/the-times-proposals.md`. Nothing is built until the player picks.
+  - **Built (6 December 2026, the times part 2, the player's go): the engine and the eleven times as data.** The
+    player's answers: a time lasts "as long as its story takes", the lean light by default (about a third of what comes)
+    with off, light, usual and strong, the colony's lean both picked at the start and grown from what it does, and the
+    weather's year, the old powers, the beasts and sickness first. `Source/ColonyCouncil/Story/Times/`: `TimesDef`
+    (a time's subjects and weights, its three stages and what ends each, what chooses it, what may follow it, the levers
+    it raises, a war's small tilt), `TimesMath` (pure, linked into Tools/Tests), `TimesTracker` (a saved GameComponent:
+    the time, its stage, its people or god, the last 12 times, what came lately by subject, the colony's leaning toward
+    the gods, war and trade; looked at once a day in the world events' hour, no Sched offset of its own), `Times` (what
+    leans), `TimesPatches` (a postfix on `IncidentWorker.BaseChanceThisGame` and one on `TryExecute`), `TimesDebug`
+    (dev actions "The times: ..."); `Defs/TimesDefs/Rimfolk_Times.xml` (signs, war, sky, hard years, sickness, beasts,
+    plenty, peoples, weather, old powers only with Anomaly or A RimWorld of Magic, quiet). A stage ends by what has
+    happened (a truce, a beaten people, the falls stopping, the sick well or dead, the weather passed, the beasts or the
+    strange things calm, the region fed, the season turned, the world event over, a quiet spell, its days as one end),
+    never before its floor, always by its cap, a whole time by 60 days. The next time is chosen from what the world
+    holds (a world event's kind, the people with the most grievance, the god who wants the colony most, read only from
+    `GodWill`, the season and a hard season, the towns' fortunes, the deeds, what came lately), the last time's follows by
+    how it ended, the colony's leaning and the setting's lean; a quiet time about a quarter of the time, chance turning
+    the pick now and then, a breath of a few days between. Each draw (a category's events) is aimed at the setting's
+    share for the time's events (light a third, usual half, strong 65%), within a least and most lean (three times, four
+    strong) and never past 40/55/70% of the draw; the stage's own events take all of it, the time's others two fifths;
+    measured in TimesTests on a pool like the game's: 70% of a draw has nothing to do with the time with the times off,
+    66% light, 52% usual, 46% strong; a narrow time light 77% (from 88%), a wide one light 46% (from 50%). Each event is
+    leaned once: the storyteller's draws through the postfix (Rimfolk's own events too, their own chance builds on it),
+    Rimfolk's own timer in `HappeningTracker.Weight`, the half-share cap weighing it; `StoryDirection.Factor` multiplies
+    the time's levers for the systems on their own clock (never above 1 on a hurt, never the gods' lever), while
+    `HappeningFactor` keeps the way's levers alone (`WayFactor`). A war's heart aims the raids sent without a people at
+    its people (`Times.WarPeople`, when they could come anyway) and tilts a pool storyteller's threats by at most a
+    tenth at light (`StoryPace.Apply`). Under Rise and Fall the arc's trouble is the time and its phases the stages
+    (omen early, trouble heart, rebuilding after), with only the events' lean. Odyssey's space events are never part of
+    a time on the ground; a time of signs also leans the game's events a god is known to touch (`GodHandsMath.ByDef`,
+    read only). Settings "How strongly the times lean" and "Lean of this colony's times" (What's on, the story
+    direction; kept with the save). A read-only seam for the gods' code: `TimesTracker.CurrentFor(map)` (the time's
+    defName, key, stage and people). Shown only as one plain line at the end of the World events strip ("People say a
+    sickness is going round", a war's people by their icon; the gods' time only as people speaking of signs). Left
+    out: part C (the pill and timeline, the colonists' talk, the year letter, the Chronicle), Almanac and What's new
+    (the coordinator's), any new event. Not seen in the game.
 - **To do when the player asks (6 December 2026, propose first): the colony's own people hired out as contractors.**
   The player: "On the other side of the hire contracts, in the sense of me hiring contracts, could be that also I get
   requests or can put up my own columnists as contractors, right, to make some money. Also for to-do list."

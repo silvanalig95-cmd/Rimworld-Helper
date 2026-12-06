@@ -380,6 +380,11 @@ namespace ColonyCouncil
                 new[] { "None", "LongRoad", "Neighbours", "TurningYear", "WhatYouSow", "OldPowers", "LeanYears", "RiseAndFall", "Crossroads", "OpenGate", "HomeAndHearth",
                     "TheWilds", "Windfalls", "Sellswords", "FeastDays" });
             direction.notePrefix = "CC_SetNote_StoryDirection_";
+            // The times (Story/Times/): longer stretches with a direction over any storyteller, how strongly they lean what
+            // comes, and this colony's own lean among them.
+            Choice("timesLean", "CC_Settings_TimesLean", "CC_Settings_TimesLean_Tip", "CC_TimesLean_", "CC_SetNote_TimesLean_", new[] { "Off", "Light", "Usual", "Strong" });
+            Choice("timesTheme", "CC_Settings_TimesTheme", "CC_Settings_TimesTheme_Tip", "CC_TimesTheme_", "CC_SetNote_TimesTheme_",
+                new[] { "LetThemCome", "Gods", "War", "Sky", "HardLands", "Trade" }, "timesLean!=Off");
             // The sites of the game's and the mods' quests nearer home (Story/QuestPlaceMath.cs), so going out is less of a trek.
             Choice("questSiteRange", "CC_Settings_QuestSites", "CC_Settings_QuestSites_Tip", "CC_QuestSites_", "CC_SetNote_QuestSites_",
                 new[] { "AsTheGame", "Nearer", "Near" }, "deepHooks");

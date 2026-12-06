@@ -54,7 +54,8 @@ namespace ColonyCouncil
             {
                 float share = StoryDirection.Factor(StoryWaysMath.RaidReasons);
                 if (share <= 0f || !Rand.Chance(share)) return;
-                var f = StoryReasons.Pick(map, parms, __instance);
+                // A war's people first in its heart (Story/Times/Times.cs), else the people with the most reason.
+                var f = Times.WarPeople(map, parms, __instance) ?? StoryReasons.Pick(map, parms, __instance);
                 if (f != null) parms.faction = f;
             }
             catch (Exception e)
