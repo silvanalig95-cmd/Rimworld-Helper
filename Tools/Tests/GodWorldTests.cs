@@ -382,7 +382,9 @@ public static class GodWorldTests
         string budget = Read("Harm/HarmBudgetMath.cs");
         C(budget.Contains("\"godBeasts\"") && budget.Contains("\"godLightning\"") && budget.Contains("\"godPrice\"") && Read("Harm/Harm.cs").Contains("case \"gods\": return Gods.On;"),
             "its three kinds in the harm budget, on with the gods");
-        C(world.Contains("GodWorld.Factor(g, map)") && !world.Contains("Realness"), "gifts of power and the void at the god's own pace, a little more often when it is drawn near");
+        // Each an act in its god's intention (Gods/GodIntentions.cs): a gift rewards, the void's whisper claims or tests.
+        C(world.Contains("GodWorld.Lean(g, map, GodBeat.Act, GodIntent.Reward)") && world.Contains("GodWorld.Factor(g, map, GodBeat.Act, GodIntentionsMath.VoidFits)") && !world.Contains("Realness"),
+            "gifts of power and the void at the god's own pace, a little more often when it is drawn near");
         C(Read("World/Region/RegionBook.cs").Contains("GodWorld.Daily(now)") && Read("World/Region/RegionBook.cs").Contains("GodWorld.Hourly(now)"), "kept in the region's day and hour");
         C(Read("Happenings/Happenings.cs").Contains("GodHealth.Killed(victim, dinfo, note.map);"), "a sacred beast's death heard");
         C(Read("Letters/LetterFormShapes.cs").Contains("GodLetters.Shape(s, pawn, f);") && Read("Letters/LetterFormShapes.cs").Contains("GodLetters.ShapeOurs(s, l, n, writer);")

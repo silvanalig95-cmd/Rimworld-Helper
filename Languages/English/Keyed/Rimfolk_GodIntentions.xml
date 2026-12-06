@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    The gods' intentions (Source/ColonyCouncil/Gods/GodIntentions.cs; docs/gods-intentions.md). What one of the colony makes
+    of a god's first sign, said aloud (one sentence) and written in the colony's book as their belief: right more often than
+    not, never told as fact. {GOD} is the name they know the god by; the _Unnamed lines are for a god they have no name for.
+    {TARGET} is the one they think it is about.
+  -->
+  <CC_GodIntent_Say_Known_Named_0>I think {GOD} wants us to take notice.</CC_GodIntent_Say_Known_Named_0>
+  <CC_GodIntent_Say_Known_Named_1>That was {GOD}, letting us know who is near.</CC_GodIntent_Say_Known_Named_1>
+  <CC_GodIntent_Say_Known_Unnamed_0>Something out there wants us to take notice.</CC_GodIntent_Say_Known_Unnamed_0>
+  <CC_GodIntent_Say_Known_Unnamed_1>Something wants us to know it is there.</CC_GodIntent_Say_Known_Unnamed_1>
+
+  <CC_GodIntent_Say_Test_Named_0>I think {GOD} is testing us.</CC_GodIntent_Say_Test_Named_0>
+  <CC_GodIntent_Say_Test_Named_1>{GOD} is watching to see what we do.</CC_GodIntent_Say_Test_Named_1>
+  <CC_GodIntent_Say_Test_Named_Target>I think {GOD} is testing {TARGET}.</CC_GodIntent_Say_Test_Named_Target>
+  <CC_GodIntent_Say_Test_Unnamed_0>It feels like something is testing us.</CC_GodIntent_Say_Test_Unnamed_0>
+  <CC_GodIntent_Say_Test_Unnamed_1>Something is watching to see what we do.</CC_GodIntent_Say_Test_Unnamed_1>
+  <CC_GodIntent_Say_Test_Unnamed_Target>Something is testing {TARGET}, I am sure of it.</CC_GodIntent_Say_Test_Unnamed_Target>
+
+  <CC_GodIntent_Say_Reward_Named_0>I think {GOD} is pleased with us.</CC_GodIntent_Say_Reward_Named_0>
+  <CC_GodIntent_Say_Reward_Named_1>{GOD} means to give us something, I can feel it.</CC_GodIntent_Say_Reward_Named_1>
+  <CC_GodIntent_Say_Reward_Named_Target>I think {GOD} has something good in mind for {TARGET}.</CC_GodIntent_Say_Reward_Named_Target>
+  <CC_GodIntent_Say_Reward_Unnamed_0>Something out there is pleased with us.</CC_GodIntent_Say_Reward_Unnamed_0>
+  <CC_GodIntent_Say_Reward_Unnamed_1>Something good is coming our way, I can feel it.</CC_GodIntent_Say_Reward_Unnamed_1>
+  <CC_GodIntent_Say_Reward_Unnamed_Target>Something good is coming for {TARGET}, I can feel it.</CC_GodIntent_Say_Reward_Unnamed_Target>
+
+  <CC_GodIntent_Say_Punish_Named_0>I think we have angered {GOD}.</CC_GodIntent_Say_Punish_Named_0>
+  <CC_GodIntent_Say_Punish_Named_1>{GOD} is not happy with us, and we will hear of it.</CC_GodIntent_Say_Punish_Named_1>
+  <CC_GodIntent_Say_Punish_Unnamed_0>We have angered something, I am sure of it.</CC_GodIntent_Say_Punish_Unnamed_0>
+  <CC_GodIntent_Say_Punish_Unnamed_1>Something out there is not happy with us.</CC_GodIntent_Say_Punish_Unnamed_1>
+
+  <CC_GodIntent_Say_Claim_Named_0>I think {GOD} has come for one of us.</CC_GodIntent_Say_Claim_Named_0>
+  <CC_GodIntent_Say_Claim_Named_1>{GOD} is after something of ours.</CC_GodIntent_Say_Claim_Named_1>
+  <CC_GodIntent_Say_Claim_Named_Target>I think {GOD} has an eye on {TARGET}.</CC_GodIntent_Say_Claim_Named_Target>
+  <CC_GodIntent_Say_Claim_Unnamed_0>Something has come for one of us.</CC_GodIntent_Say_Claim_Unnamed_0>
+  <CC_GodIntent_Say_Claim_Unnamed_1>Something is after what is ours.</CC_GodIntent_Say_Claim_Unnamed_1>
+  <CC_GodIntent_Say_Claim_Unnamed_Target>Something has an eye on {TARGET}, and I do not like it.</CC_GodIntent_Say_Claim_Unnamed_Target>
+
+  <CC_GodIntent_Say_Oppose_Named_0>I think {GOD} does not want another god's hand here.</CC_GodIntent_Say_Oppose_Named_0>
+  <CC_GodIntent_Say_Oppose_Named_1>{GOD} is set against another power on this land.</CC_GodIntent_Say_Oppose_Named_1>
+  <CC_GodIntent_Say_Oppose_Unnamed_0>Two powers are at odds over this place, I think.</CC_GodIntent_Say_Oppose_Unnamed_0>
+  <CC_GodIntent_Say_Oppose_Unnamed_1>Something here is pushing against something else.</CC_GodIntent_Say_Oppose_Unnamed_1>
+
+  <CC_GodIntent_Say_Warn_Named_0>I think {GOD} is warning us of something.</CC_GodIntent_Say_Warn_Named_0>
+  <CC_GodIntent_Say_Warn_Named_1>{GOD} is telling us to be careful.</CC_GodIntent_Say_Warn_Named_1>
+  <CC_GodIntent_Say_Warn_Unnamed_0>Something is warning us, so we should be careful.</CC_GodIntent_Say_Warn_Unnamed_0>
+  <CC_GodIntent_Say_Warn_Unnamed_1>That was a warning, I am sure of it.</CC_GodIntent_Say_Warn_Unnamed_1>
+
+  <CC_GodIntent_Say_Alone_Named_0>I think {GOD} wants to be left alone for a while.</CC_GodIntent_Say_Alone_Named_0>
+  <CC_GodIntent_Say_Alone_Named_1>We have asked too much of {GOD}, I think.</CC_GodIntent_Say_Alone_Named_1>
+  <CC_GodIntent_Say_Alone_Unnamed_0>Whatever it is, it wants to be left alone.</CC_GodIntent_Say_Alone_Unnamed_0>
+  <CC_GodIntent_Say_Alone_Unnamed_1>I think we should stop asking for things for a while.</CC_GodIntent_Say_Alone_Unnamed_1>
+
+  <!-- The act bore the guess out: said by the one who guessed, and written in the book as theirs. -->
+  <CC_GodIntent_Foretold_0>It came as I said it would.</CC_GodIntent_Foretold_0>
+  <CC_GodIntent_Foretold_1>I told you what that sign meant.</CC_GodIntent_Foretold_1>
+
+  <!--
+    When a god's intention is over, the keeper of the book writes how they read it: what the god wanted (their own reading,
+    possibly wrong) and how it went (the colony's standing with the god rose, fell, neither; or nothing came of the signs).
+  -->
+  <CC_GodIntent_Read_Known_Named>{GOD} wanted to be noticed here.</CC_GodIntent_Read_Known_Named>
+  <CC_GodIntent_Read_Known_Unnamed>Something wanted to be noticed here.</CC_GodIntent_Read_Known_Unnamed>
+  <CC_GodIntent_Read_Test_Named>{GOD} was testing us.</CC_GodIntent_Read_Test_Named>
+  <CC_GodIntent_Read_Test_Unnamed>Something was testing us.</CC_GodIntent_Read_Test_Unnamed>
+  <CC_GodIntent_Read_Reward_Named>{GOD} meant to reward us.</CC_GodIntent_Read_Reward_Named>
+  <CC_GodIntent_Read_Reward_Unnamed>Something meant to reward us.</CC_GodIntent_Read_Reward_Unnamed>
+  <CC_GodIntent_Read_Punish_Named>{GOD} was angry with us.</CC_GodIntent_Read_Punish_Named>
+  <CC_GodIntent_Read_Punish_Unnamed>Something was angry with us.</CC_GodIntent_Read_Punish_Unnamed>
+  <CC_GodIntent_Read_Claim_Named>{GOD} came to claim something of ours.</CC_GodIntent_Read_Claim_Named>
+  <CC_GodIntent_Read_Claim_Unnamed>Something came to claim what was ours.</CC_GodIntent_Read_Claim_Unnamed>
+  <CC_GodIntent_Read_Oppose_Named>{GOD} was set against another god here.</CC_GodIntent_Read_Oppose_Named>
+  <CC_GodIntent_Read_Oppose_Unnamed>Something here was set against another power.</CC_GodIntent_Read_Oppose_Unnamed>
+  <CC_GodIntent_Read_Warn_Named>{GOD} was warning us.</CC_GodIntent_Read_Warn_Named>
+  <CC_GodIntent_Read_Warn_Unnamed>Something was warning us.</CC_GodIntent_Read_Warn_Unnamed>
+  <CC_GodIntent_Read_Alone_Named>{GOD} wanted to be left alone.</CC_GodIntent_Read_Alone_Named>
+  <CC_GodIntent_Read_Alone_Unnamed>Something wanted to be left alone.</CC_GodIntent_Read_Alone_Unnamed>
+  <CC_GodIntent_End_Answered>We did as was wanted, I think.</CC_GodIntent_End_Answered>
+  <CC_GodIntent_End_Spurned>We did not do as was wanted.</CC_GodIntent_End_Spurned>
+  <CC_GodIntent_End_Passed>What came of it is hard to say.</CC_GodIntent_End_Passed>
+  <CC_GodIntent_End_Faded>The signs came to nothing.</CC_GodIntent_End_Faded>
+
+</LanguageData>

@@ -420,11 +420,16 @@ namespace ColonyCouncil
         /// <summary>Whole days since a happening last came.</summary>
         public static float DaysSince(OwnHappeningsBook b, OwnHappening h, int now) => GodPace.DaysSince(b.Last(h), now);
 
-        /// <summary>It came: its tick kept, and the gods' short memory notes it (GodPace).</summary>
+        /// <summary>
+        /// It came: its tick kept, the gods' short memory notes it (GodPace), and its god's intention moves on (GodIntentions:
+        /// a sign counted, an act done). One of no god's (the colony's own faith between its people) tells it from Between.Begin.
+        /// </summary>
         public static void Came(OwnHappeningsBook b, OwnHappening h, int now, string form = null, string who = null)
         {
             b.Came(h, now);
             GodPace.Note("own" + h, form ?? OwnHappeningsMath.Name(h), who);
+            var g = GodOf(h);
+            if (g != null) GodIntentions.Happened(g, null, h);
         }
 
         /// <summary>A drawn happening's look in the gods' day: free of its gap, with its reason, at its chance (the dev tools push it).</summary>
@@ -432,9 +437,13 @@ namespace ColonyCouncil
         {
             if (b == null || g == null || why == GodPaceMath.Trigger.None) return false;
             if (forced == h) return true;
+            // An act with its reason on the land catches its god's eye (GodIntentions.Ready: it may take up what the act serves).
+            var (beat, fits) = GodIntentionsMath.Of(h);
+            if (beat == GodBeat.Act) GodIntentions.Ready(g, map, fits, why);
             // A god seen often at the home lately gives the other gods their turn (GodTouch.Turn: the player, 15 November 2026,
-            // had the same god's occurrence three times in a short while); and it comes as much as it wants to (GodWill).
-            return Rand.Chance(GodWill.Of(g, map) * OwnHappeningsMath.CheckChance(h, DaysSince(b, h, now), why, GodNear.Of(g, map), checks) * GodTouch.Turn(g, map));
+            // had the same god's occurrence three times in a short while); and it comes as much as it wants to and as its
+            // intention calls for (GodWill with the happening's place in an arc: an act only in its god's act, a sign mostly in one).
+            return Rand.Chance(GodWill.Of(g, map, h) * OwnHappeningsMath.CheckChance(h, DaysSince(b, h, now), why, GodNear.Of(g, map), checks) * GodTouch.Turn(g, map));
         }
 
         /// <summary>The dev action's happening, while it is being fired: every chance and gap of it gives way.</summary>
@@ -873,6 +882,7 @@ namespace ColonyCouncil
         public static void FestivalKept(God god, Map map)
         {
             if (god == null || map == null || Book == null) return;
+            GodIntentions.Festival(god, map);
             if (god.Key == OwnEnnu.Key) OwnEnnu.OpenDoor(map);
             else if (god.Key == OwnCirrus.Key) OwnCirrus.FestivalKept();
             else if (OwnFeasts.Keeps(god)) OwnFeasts.Begin(Book, god, map);

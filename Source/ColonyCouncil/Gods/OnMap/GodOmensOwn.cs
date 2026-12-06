@@ -882,8 +882,9 @@ namespace ColonyCouncil
             var god = GodWaking.Sleeper;
             if (god == null) return;
             var miner = GodWaking.Miner(out var map);
-            if (miner == null || MapFacts.ThreatOn(map) || !GodWill.Roll(god, map, GodsOnMapMath.DeepNow(GodPace.DaysSince(b.lastDeep, now)))) return;
+            if (miner == null || MapFacts.ThreatOn(map) || !GodWill.Roll(god, map, GodsOnMapMath.DeepNow(GodPace.DaysSince(b.lastDeep, now)), GodBeat.Sign, GodIntentionsMath.DeepFits)) return;
             GodWaking.Turned(b, god, map, miner, now);
+            GodIntentions.Happened(god, map, GodBeat.Sign, GodIntentionsMath.DeepFits);
         }
     }
 }

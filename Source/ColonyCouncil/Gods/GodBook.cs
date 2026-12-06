@@ -188,6 +188,8 @@ namespace ColonyCouncil
             Safe("the pantheon kept", () => Pantheon.Keep(b, now));
             Safe("the day's deeds", () => GodDeeds.Daily(b, now));
             Safe("the colony's book", () => GodLore.Daily(now));
+            // What each god means by the colony: its arc a step on, an intention taken up (Gods/GodIntentions.cs).
+            Safe("the gods' intentions", () => GodIntentions.Daily(now));
             Safe("pruning", () => b.Prune(now));
             // The gods on the map (Gods/OnMap/): a coming planned, the marks kept and visited.
             Safe("on the map", () => GodsOnMapBook.Daily(now));
@@ -202,6 +204,7 @@ namespace ColonyCouncil
             if (b == null || !Gods.On || !b.built) return;
             Safe("the old gods let go", () => b.TellRetired());
             Safe("the gods' hands", () => GodHands.Hourly(now));
+            Safe("the gods' intentions", () => GodIntentions.Hourly(now));
             Safe("talk of the gods", () => GodTales.Hourly(now));
             Safe("visitors", () => Pantheon.LearnFromVisitors(b));
             // The gods on the map (Gods/OnMap/): the omens, the coming, the stranger, the beast, the weather, the marks.

@@ -650,3 +650,33 @@ DESIGN.md, "Revel, the Open Cup", has the whole of it. For the contract:
   first; never a list of names.
 - Harm: only the game's own drugs, taken as the colony's drug policies allow; the cup's addiction through the shared
   budget (`HarmKinds.GodCup`). No loving: the player left it out.
+
+### The gods' intentions: selective, with a reason (the player, 6 December 2026)
+
+"at the moment, honestly, it's a bit silly and random. It's just popping up random god events ... I want ... that it really
+feels like a god, a higher power that has intentions and also character, and is also, I mean, not necessarily rare, but it
+shouldn't also just constant god events popping up all the time. They should be selective, and it should make sense when
+they interact into the world, and it should feel special". `docs/gods-intentions.md` has the survey, the numbers before and
+after, and the whole of the design. For the contract:
+- One intention a god at a time (`GodIntent`: to be known, to test, to reward, to punish, to claim, to oppose a rival, to
+  warn, to be left alone), chosen once a day in the gods' day (`GodIntentions.Daily`) from what happened on the map (a
+  cause with a strength, `GodIntentionsMath.Calls`), leaned by the god's character (`Lean`, a row a god, its nature for a
+  god not in the table), and taken up only when the god has a way to do it now (`Open`). How the last arc ended leans the
+  next (`Chain`). At most two gods at work at a home, a new one four days after the last.
+- No new kind of event: every one of the gods' happenings is placed in an arc (`GodIntentionsMath.Of`, all 124, and the
+  `*Fits` constants for the comings, the weather, the deep, the dreams, the grave, the moon, the old powers' passing god,
+  the kindnesses, angers, gifts, the void and the quarrels): a sign, an act, a herald (an act with its own omens), a
+  moment between the colony's people, or a step that follows another doing.
+- One gate for every chance of the gods: `GodWill` takes the happening's place (`GodWill.Of/Chance/Roll/Weight/Most` with
+  a `GodBeat` and the intentions it fits, or the `OwnHappening`) and `GodIntentions.Scale` scales the will by the god's arc.
+  A real act comes only in its god's act stage and only if it serves the intention; after any god's act the others do not
+  act for six days. A new caller passes its place; the old three-argument forms are the bare will.
+- What follows is the colonists': the first sign talked about a few hours after by one of the colony at that home (`Speech.Say`, one sentence) and written in
+  the book as their belief (`GodLore.Believes`), possibly wrong; the act remembering the sign (`PawnGods.Credited`); the
+  keeper's line of how it ended. The intention itself is never told: no window, meter or message; the dev action writes
+  it to the log only.
+- The seams for the other parts: the times lean how often intentions are taken up through `GodIntentions.TimeLean(map)`
+  (1 for now); the gods' places are read through `GodIntentionPlaces` only (a desecrated place is `false` until the
+  places' rework gives one).
+- Saved: `GodIntentionsBook` (the arcs running, the last 40 ended, the colony's last act); an old save starts with none,
+  and its gods take up intentions from its first day.

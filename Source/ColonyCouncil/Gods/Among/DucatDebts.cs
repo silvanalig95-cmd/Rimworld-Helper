@@ -42,7 +42,8 @@ namespace ColonyCouncil
             int now = Now;
             if (turn == GodsAmongMath.DebtTurn.Paid)
             {
-                if (!GodWill.Roll(OwnDucat.God, home, GodsAmongMath.PaidChance)) return;
+                if (!GodWill.Roll(OwnDucat.God, home, GodsAmongMath.PaidChance, GodBeat.Act, GodIntent.Reward)) return;
+                GodIntentions.Happened(OwnDucat.God, home, GodBeat.Act, GodIntent.Reward);
                 b.coinFor = Carrier(t, home);
                 b.coinMap = b.coinFor != null ? home : null;
                 b.coinAfter = b.coinFor != null ? now : -1;
@@ -52,7 +53,8 @@ namespace ColonyCouncil
             }
             else
             {
-                if (!GodWill.Roll(OwnDucat.God, home, GodsAmongMath.LapsedChance)) return;
+                if (!GodWill.Roll(OwnDucat.God, home, GodsAmongMath.LapsedChance, GodBeat.Act, GodIntent.Punish)) return;
+                GodIntentions.Happened(OwnDucat.God, home, GodBeat.Act, GodIntent.Punish);
                 b.hardMap = home;
                 b.hardUntil = now + GodsAmongMath.WaitDays * GenDate.TicksPerDay;
                 b.ClearLonger();

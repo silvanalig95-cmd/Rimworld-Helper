@@ -152,7 +152,9 @@ public static class ReviewQuestsStorylinesTests
         C(quiet.part == "offering" && quiet.flag == "nowatch" && !StorylineMath.Flow(DreamFlow.Key).Failed("quiet"), "a quiet watch is kept, not failed, and the dream comes back all the same");
         C(DreamFlow.SignChance == 1f && DreamFlow.WatchTicks == 5000, "the sign's chance before the god's will, and the whole watch in ticks");
         var dream = Code("Storylines/StorylineDream.cs");
-        C(dream.Contains("if (m.stage == 0) m.stage = GodWill.Roll(DreamRules.GodOf(s), map, DreamFlow.SignChance) ? 1 : 2;") && dream.Contains("if (m.tally >= DreamFlow.WatchTicks)")
+        // The light is a sign of the god's, so its will is asked as for a sign (Gods/GodIntentions.cs).
+        C(dream.Contains("m.stage = GodWill.Roll(DreamRules.GodOf(s), map, DreamFlow.SignChance, GodBeat.Sign, GodIntentionsMath.DreamFits) ? 1 : 2;")
+          && dream.Contains("if (m.stage == 1) GodIntentions.Happened(DreamRules.GodOf(s), map, GodBeat.Sign, GodIntentionsMath.DreamFits);") && dream.Contains("if (m.tally >= DreamFlow.WatchTicks)")
           && dream.Contains("End(m, MissionState.Done, \"quiet\", new LookTargets(place), watcher.LabelShort);"), "whether the light comes is rolled once with the god's will on it, and a quiet watch is kept to its end");
         var dEnds = Lis("MissionDefs/Rimfolk_Storyline_Dream.xml", "Rimfolk_Storyline_DreamWatch", "ends");
         var dSaid = Lis("MissionDefs/Rimfolk_Storyline_Dream.xml", "Rimfolk_Storyline_DreamWatch", "lines");

@@ -5,6 +5,18 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The gods act with intentions
+
+*6 December 2026, version 0.444.0*
+
+- The gods no longer act at random: each god takes something up with the colony for a reason found on the map, such as prayers and gifts, a vow, a death, a newcomer, a slight or a hard season, in its own character.
+- A god's act now comes after a sign or two, and the gods' doings are much rarer: a typical colony meets a real act of a god every two to three weeks, and something of the gods every few days.
+- After a god acts, the other gods keep quiet for some days, and no more than two gods are at work at a home at once.
+- After a god's first sign, one of the colony says what they think it means, and the keeper writes it in the book as their belief. They can be wrong.
+- When the act bears them out they say so and hold that god a little more, and when it is over the keeper writes how it went.
+- A festival kept for a god is answered by that god soon after, and when a god means something for one person, its doings turn toward them.
+- A time of signs in the region draws the gods more often, and a quiet time lets them be.
+
 ## Effects showing now
 
 *6 December 2026, version 0.443.0*

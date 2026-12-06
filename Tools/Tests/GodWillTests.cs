@@ -137,9 +137,11 @@ public static class GodWillTests
 
         // ---- The gods' own happenings: the two gates and each one's own chance ----
         var own = Code("Gods/OnMap/OwnHappenings.cs");
-        C(own.Contains("return Rand.Chance(GodWill.Of(g, map) * OwnHappeningsMath.CheckChance("), "a drawn happening of a god's comes as much as its god wants to (OwnHappenings.Due)");
+        // The will now takes the happening, so it is scaled by what the happening is in its god's intention (Gods/GodIntentions.cs).
+        C(own.Contains("return Rand.Chance(GodWill.Of(g, map, h) * OwnHappeningsMath.CheckChance("), "a drawn happening of a god's comes as much as its god wants to (OwnHappenings.Due)");
         C(Code("Gods/OnMap/OwnSeven.cs").Contains("if (Due(b, h, g, map, t, now, 24f)) return true;"), "a called one goes through the same gate (OwnHappenings.Calls)");
-        C(Code("Gods/OnMap/Between/Between.cs").Contains("return Rand.Chance(GodWill.Chance(g, map, OwnHappeningsMath.FollowChance("),
+        C(Code("Gods/OnMap/Between/Between.cs").Contains("return Rand.Chance(GodWill.Chance(g, map, OwnHappeningsMath.FollowChance(")
+          && Code("Gods/OnMap/Between/Between.cs").Contains("* GodTouch.Turn(g, map), h));"),
             "one between the colony's people that follows something comes as much as its god wants to (OwnBetween.Follows)");
 
         // Every kind between the colony's people goes through one of the two gates.
@@ -172,18 +174,19 @@ public static class GodWillTests
         {
             ("SmoulderName", "Gods/OnMap/OwnSmoulder.cs", "GodWill.Roll(g, map, OwnHappeningsMath.NameChance("),
             ("PipWontStop", "Gods/OnMap/OwnPip.cs", "GodWill.Roll(g, map, OwnHappeningsMath.FlickChance("),
-            ("PipTurret", "Gods/OnMap/OwnPip.cs", "GodWill.Roll(It, map, OwnHappeningsMath.TurretChance)"),
-            ("CirrusAurora", "Gods/OnMap/OwnCirrus.cs", "GodWill.Roll(g, map, OwnHappeningsMath.AuroraChance)"),
-            ("EnnuBowl", "Gods/OnMap/OwnEnnu.cs", "GodWill.Roll(g, map, GodPaceMath.PerCheck(OwnHappeningsMath.BowlChance(why), 3f))"),
-            ("BellwetherLast", "Gods/OnMap/OwnBellwether.cs", "GodWill.Roll(g, map, OwnHappeningsMath.LastChance)"),
-            ("UndertowEar", "Gods/OnMap/OwnUndertow.cs", "GodWill.Roll(g, map, OwnHappeningsMath.EarChance)"),
-            ("RevelBinge", "Gods/OnMap/OwnRevel.cs", "GodWill.Roll(g, map, OwnHappeningsMath.BingeSeenChance)"),
+            ("PipTurret", "Gods/OnMap/OwnPip.cs", "GodWill.Roll(It, map, OwnHappeningsMath.TurretChance, OwnHappening.PipTurret)"),
+            ("CirrusAurora", "Gods/OnMap/OwnCirrus.cs", "GodWill.Roll(g, map, OwnHappeningsMath.AuroraChance, OwnHappening.CirrusAurora)"),
+            ("EnnuBowl", "Gods/OnMap/OwnEnnu.cs", "GodWill.Roll(g, map, GodPaceMath.PerCheck(OwnHappeningsMath.BowlChance(why), 3f), OwnHappening.EnnuBowl)"),
+            ("BellwetherLast", "Gods/OnMap/OwnBellwether.cs", "GodWill.Roll(g, map, OwnHappeningsMath.LastChance, OwnHappening.BellwetherLast)"),
+            ("UndertowEar", "Gods/OnMap/OwnUndertow.cs", "GodWill.Roll(g, map, OwnHappeningsMath.EarChance, OwnHappening.UndertowEar)"),
+            ("RevelBinge", "Gods/OnMap/OwnRevel.cs", "GodWill.Roll(g, map, OwnHappeningsMath.BingeSeenChance, OwnHappening.RevelBinge)"),
             ("BellwetherNewborn", "Gods/OnMap/OwnRound3.cs", "GodWill.Chance(g, map, OwnHappeningsMath.NewbornChance("),
             ("MurmurSong", "Gods/OnMap/OwnMurmur.cs", "GodWill.Roll(g, map, OwnHappeningsMath.SongAnswered("),
-            ("RevelLongNight", "Gods/OnMap/OwnRevel.cs", "GodWill.Roll(g, map, 0.6f)"),
-            ("DucatPurse", "Gods/OnMap/OwnDucat.cs", "GodWill.Roll(g, map, 0.35f)")
+            ("RevelLongNight", "Gods/OnMap/OwnRevel.cs", "GodWill.Roll(g, map, 0.6f, OwnHappening.RevelLongNight)"),
+            ("DucatPurse", "Gods/OnMap/OwnDucat.cs", "GodWill.Roll(g, map, 0.35f, OwnHappening.DucatPurse)")
         };
-        foreach (var (h, file, line) in ownChance) C(Code(file).Contains(line), h + " comes at its own chance as much as its god wants to");
+        // Each passes its happening to the will, so the will is scaled by what it is in its god's intention (Gods/GodIntentions.cs).
+        foreach (var (h, file, line) in ownChance) C(Code(file).Contains(line) && Code(file).Contains(", OwnHappening." + h + ")"), h + " comes at its own chance as much as its god wants to");
 
         // The ones with no chance of their own follow another of the gods' doings (which took the will) or are earned by a deed.
         var follows = new HashSet<string>
@@ -199,37 +202,45 @@ public static class GodWillTests
 
         // ---- The comings, the rising, the weather, the moon, the deep, the keeper of the dead, the dreams, the debts ----
         var book = Code("Gods/OnMap/GodsOnMapBook.cs");
-        C(book.Contains("float will = GodWill.Most(") && book.Contains("Rand.Value, Rand.Value, will);"), "a god sets out for the colony as often as the one who most wants to");
-        C(book.Contains("GodWill.Weight(g, home, 0.25f + GodNear.Of(g, home))") && book.Contains("GodNear.Of(riser, home), GodWill.Of(riser, home))"),
+        // A coming is its god's act, heralded by its omens: the will is asked as for one (GodBeat.Herald, Gods/GodIntentions.cs).
+        C(book.Contains("float will = GodWill.Most(") && book.Contains("GodBeat.Herald, GodIntentionsMath.ComingFits);") && book.Contains("Rand.Value, Rand.Value, will);"),
+            "a god sets out for the colony as often as the one who most wants to");
+        C(book.Contains("GodWill.Weight(g, home, 0.25f + GodNear.Of(g, home), GodBeat.Herald, GodIntentionsMath.ComingFits)")
+          && book.Contains("GodNear.Of(riser, home), GodWill.Of(riser, home, GodBeat.Herald, GodIntentionsMath.ComingFits))"),
             "the god that rises is picked by its will and rises as much as it wants to");
-        C(book.Contains("GodStranger.CanCome(at), Rand.Value, GodWill.Of(ennu, at))"), "the Guest in her season, as much as it wants to");
-        C(Code("Gods/OnMap/GodStranger.cs").Contains("GodWill.Weight(g, home, GodsOnMapMath.StrangerWeight(") && Code("Gods/OnMap/SacredAnimal.cs").Contains("GodWill.Weight(g, home, GodsOnMapMath.AnimalWeight("),
+        C(book.Contains("GodStranger.CanCome(at), Rand.Value, GodWill.Of(ennu, at, GodBeat.Herald, GodIntentionsMath.ComingFits))"), "the Guest in her season, as much as it wants to");
+        C(Code("Gods/OnMap/GodStranger.cs").Contains("GodWill.Weight(g, home, GodsOnMapMath.StrangerWeight(") && Code("Gods/OnMap/SacredAnimal.cs").Contains("GodWill.Weight(g, home, GodsOnMapMath.AnimalWeight(")
+          && Code("Gods/OnMap/GodStranger.cs").Contains("GodBeat.Herald, GodIntentionsMath.ComingFits));") && Code("Gods/OnMap/SacredAnimal.cs").Contains("GodBeat.Herald, GodIntentionsMath.ComingFits));"),
             "which god comes as the stranger or the sacred animal, picked by its will");
         C(Code("Gods/OnMap/SacredAnimal.cs").Contains("RandomElementByWeightWithFallback(p => GodWill.Lean(s.God, p))"),
             "the small sacred beast follows one who holds or dreads its god the likelier");
         C(Code("Gods/OnMap/GodWeather.cs").Contains("GodWill.Roll(god, map, GodsOnMapMath.VoiceChance("), "a god answers in the weather as much as it wants to");
-        C(Code("Gods/OnMap/GodReturn.cs").Contains("t, Rand.Value, GodWill.Of(moon, map))"), "the moon returns a deed as much as she wants to");
+        C(Code("Gods/OnMap/GodReturn.cs").Contains("t, Rand.Value, GodWill.Of(moon, map, GodBeat.Act, GodIntentionsMath.ReturnFits))"), "the moon returns a deed as much as she wants to");
         C(Code("Gods/OnMap/GodOmensOwn.cs").Contains("GodWill.Roll(god, map, GodsOnMapMath.DeepNow("), "the rock rumbles over the deep as much as the sleeper wants to");
         C(Code("Gods/OnMap/MogsWays.cs").Contains("GodWill.Roll(god, map, MogMath.KeptChance("), "the keeper of the dead keeps a new grave as much as she wants to");
-        C(Code("Gods/Worship/GodDreams.cs").Contains("GodWill.Roll(g, p.MapHeld, share)"), "a god speaks in a dream as much as it wants to");
+        C(Code("Gods/Worship/GodDreams.cs").Contains("GodWill.Roll(g, p.MapHeld, share, GodBeat.Sign, GodIntentionsMath.DreamFits)"), "a god speaks in a dream as much as it wants to");
         var debts = Code("Gods/Among/DucatDebts.cs");
-        C(debts.Contains("GodWill.Roll(OwnDucat.God, home, GodsAmongMath.PaidChance)") && debts.Contains("GodWill.Roll(OwnDucat.God, home, GodsAmongMath.LapsedChance)"),
+        C(debts.Contains("GodWill.Roll(OwnDucat.God, home, GodsAmongMath.PaidChance, GodBeat.Act, GodIntent.Reward)")
+          && debts.Contains("GodWill.Roll(OwnDucat.God, home, GodsAmongMath.LapsedChance, GodBeat.Act, GodIntent.Punish)"),
             "the god of silver answers a debt paid or let lapse as much as he wants to");
 
         // ---- The gods in the world ----
         var world = Code("Gods/World/GodWorld.cs");
-        C(world.Contains("GodNearMath.WorldFactor(GodNear.Of(g, map ?? Homes.Seat)) * GodWill.Of(g, map ?? Homes.Seat);")
-          && world.Contains("public static float Lean(God g = null, Map map = null) => Factor(g, map) * StoryDirection.Factor(StoryWaysMath.Gods);"),
+        C(world.Contains("GodNearMath.WorldFactor(GodNear.Of(g, map ?? Homes.Seat)) * GodWill.Of(g, map ?? Homes.Seat, beat, fits);")
+          && world.Contains("=> Factor(g, map, beat, fits) * StoryDirection.Factor(StoryWaysMath.Gods);"),
             "a god's own doing in the world (its kindness, its anger, its gifts, a rival's undoing, the void's ear) comes as much as it wants to; the way to play still leans it");
         var health = Code("Gods/World/GodHealth.cs");
-        C(health.Contains("GodWorldMath.DayChance(days, GodWorld.Factor(g, map))") && health.Contains("GodWorldMath.DayChance(days, GodWorld.Lean(g, map))")
-          && health.Contains("GodWorldMath.BlessingChance(Gods.Favour(g, map)) * GodWorld.Lean(g, map)"),
+        // Each is an act in its god's intention (Gods/GodIntentions.cs): its anger punishes, its kindness and gifts reward, a rival's undoing and a quarrel oppose.
+        C(health.Contains("GodWorldMath.DayChance(days, GodWorld.Factor(g, map, GodBeat.Act, GodIntent.Punish))") && health.Contains("GodWorldMath.DayChance(days, GodWorld.Lean(g, map, GodBeat.Act, GodIntent.Reward))")
+          && health.Contains("GodWorldMath.BlessingChance(Gods.Favour(g, map)) * GodWorld.Lean(g, map, GodBeat.Act, GodIntent.Reward)"),
             "its anger and its kindness at a home take that scale");
-        C(Code("Gods/World/GodWorldGifts.cs").Contains("GodWorldMath.DayChance(days, GodWorld.Lean(g, map))") && Code("Gods/World/GodWorldGifts.cs").Contains("GodWorld.Factor(r, gift.pawn.Map)")
-          && Code("Gods/World/GodVoid.cs").Contains("GodWorld.Factor(g, map)"), "its gifts, a rival's undoing and the void's ear take it too");
+        C(Code("Gods/World/GodWorldGifts.cs").Contains("GodWorldMath.DayChance(days, GodWorld.Lean(g, map, GodBeat.Act, GodIntent.Reward))")
+          && Code("Gods/World/GodWorldGifts.cs").Contains("GodWorld.Factor(r, gift.pawn.Map, GodBeat.Act, GodIntent.Oppose)")
+          && Code("Gods/World/GodVoid.cs").Contains("GodWorld.Factor(g, map, GodBeat.Act, GodIntentionsMath.VoidFits)"), "its gifts, a rival's undoing and the void's ear take it too");
         var drama = Code("Gods/World/GodDrama.cs");
-        C(drama.Contains("GodWorld.Lean() * GodWill.Most(sides, home)") && drama.Contains("GodWorld.Lean() * GodWill.Most(near, home)")
-          && drama.Contains("OrderByDescending(g => GodWill.Of(g, home) * Rand.Value)") && drama.Contains("OrderByDescending(x => GodWill.Of(x, home) * Rand.Value)"),
+        C(drama.Contains("GodWorld.Lean() * GodWill.Most(sides, home, GodBeat.Act, GodIntent.Oppose)") && drama.Contains("GodWorld.Lean() * GodWill.Most(near, home, GodBeat.Act, GodIntent.Oppose)")
+          && drama.Contains("OrderByDescending(g => GodWill.Of(g, home, GodBeat.Act, GodIntent.Oppose) * Rand.Value)")
+          && drama.Contains("OrderByDescending(x => GodWill.Of(x, home, GodBeat.Act, GodIntent.Oppose) * Rand.Value)"),
             "a quarrel between gods and one hunted at the gate come as much as the gods in them want to, the most willing likelier first");
 
         // ---- The colonists' own acts keep their own pace ----

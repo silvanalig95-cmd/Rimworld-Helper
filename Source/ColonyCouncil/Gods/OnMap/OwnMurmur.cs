@@ -237,7 +237,7 @@ namespace ColonyCouncil
             if (sang.Count > 0 && g != null) PawnGods.RiteLed(sang[0], g);
             OwnHappenings.Line(map, TextVariants.Vary("CC_GodMurmur_Song_Text").Translate(n.Named("COUNT"), what.Named("WATER"), Homes.Name(map).Named("HOME")).Resolve(), new LookTargets(new TargetInfo(at, map)));
             if (g != null) Worship.Booked(g, map, at, "CC_GodMurmur_Book_Song".Translate(n.Named("COUNT"), what.Named("WATER")).Resolve(), sang.FirstOrDefault());
-            if (!GodWill.Roll(g, map, OwnHappeningsMath.SongAnswered(festival, g == null ? 0f : GodNear.Of(g, map)))) return;
+            if (!GodWill.Roll(g, map, OwnHappeningsMath.SongAnswered(festival, g == null ? 0f : GodNear.Of(g, map)), OwnHappening.MurmurSong)) return;
             s.rainMap = map;
             s.rainAt = Now + Mathf.RoundToInt(Rand.Range(OwnHappeningsMath.RainAfterMin, OwnHappeningsMath.RainAfterMax) * GenDate.TicksPerHour);
         }

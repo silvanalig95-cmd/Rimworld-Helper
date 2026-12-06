@@ -50,7 +50,10 @@ namespace ColonyCouncil
                 // Its chance grows back over the days after its last answer here, so an answer is never due on a set day.
                 float gap = GodsOnMapMath.WeatherGap(GodShapes.Bodiless(god));
                 float back = GodPaceMath.Ramp(GodPace.DaysSince(b.LastWeather(act.home), now), gap, GodsOnMapMath.WeatherRampDays);
-                if (GodWill.Roll(god, map, GodsOnMapMath.VoiceChance(Gods.Loudness(god), act.favour, GodShapes.Bodiless(god)) * back)) Answer(god, map, act.favour);
+                // A sign of the god's (Gods/GodIntentions.cs): likeliest while it means something by the colony.
+                if (GodWill.Roll(god, map, GodsOnMapMath.VoiceChance(Gods.Loudness(god), act.favour, GodShapes.Bodiless(god)) * back, GodBeat.Sign, GodIntentionsMath.WeatherFits)
+                    && Answer(god, map, act.favour))
+                    GodIntentions.Happened(god, map, GodBeat.Sign, GodIntentionsMath.WeatherFits);
             }
         }
 

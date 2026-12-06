@@ -56,16 +56,18 @@ namespace ColonyCouncil
         /// The scale on the chance of a god's own doing in the world: a little more often the nearer that god is to the colony
         /// (GodNearMath.WorldFactor), and as much as it wants to (GodWill: its call, the people's belief, its temper); 1 for
         /// what is no one god's (a letter, pilgrims, an envoy), and for anything that hurts someone with no god behind it (that
-        /// keeps the game's own rate).
+        /// keeps the game's own rate). <paramref name="beat"/> and <paramref name="fits"/>: what the doing is in its god's
+        /// intention (Gods/GodIntentions.cs: a kindness an act that rewards, an anger an act that punishes); left out, the bare will.
         /// </summary>
-        public static float Factor(God g = null, Map map = null) => g == null ? 1f : GodNearMath.WorldFactor(GodNear.Of(g, map ?? Homes.Seat)) * GodWill.Of(g, map ?? Homes.Seat);
+        public static float Factor(God g = null, Map map = null, GodBeat beat = GodBeat.Follow, GodIntent fits = GodIntent.Any) =>
+            g == null ? 1f : GodNearMath.WorldFactor(GodNear.Of(g, map ?? Homes.Seat)) * GodWill.Of(g, map ?? Homes.Seat, beat, fits);
 
         /// <summary>
         /// <see cref="Factor"/> leaned by the way to play (Story/StoryDirection.cs: Old Powers' world feels watched), for what
         /// never hurts anyone: pilgrims and seers, letters and envoys, quarrels and asks, blessings and gifts. Wrath, a god's
         /// beasts and lightning, the void's hunger and a holy war keep <see cref="Factor"/>, the game's own rate.
         /// </summary>
-        public static float Lean(God g = null, Map map = null) => Factor(g, map) * StoryDirection.Factor(StoryWaysMath.Gods);
+        public static float Lean(God g = null, Map map = null, GodBeat beat = GodBeat.Follow, GodIntent fits = GodIntent.Any) => Factor(g, map, beat, fits) * StoryDirection.Factor(StoryWaysMath.Gods);
 
         // ================= The day and the hour =================
 

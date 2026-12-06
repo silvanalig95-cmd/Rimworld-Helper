@@ -119,7 +119,7 @@ namespace ColonyCouncil
             var mine = Gods.ColonyGods(home);
             var patron = Gods.Patron(home);
             return Gods.All.Where(g => g != null).RandomElementByWeightWithFallback(g =>
-                GodWill.Weight(g, home, GodsOnMapMath.AnimalWeight(g.domain, g.kind, KindsFor(g, home).Count, mine.Contains(g), g == patron, g.known)));
+                GodWill.Weight(g, home, GodsOnMapMath.AnimalWeight(g.domain, g.kind, KindsFor(g, home).Count, mine.Contains(g), g == patron, g.known), GodBeat.Herald, GodIntentionsMath.ComingFits));
         }
 
         /// <summary>The sacred animal on the map, if this is it.</summary>

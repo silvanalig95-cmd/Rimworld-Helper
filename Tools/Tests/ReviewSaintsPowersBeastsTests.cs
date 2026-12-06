@@ -114,7 +114,9 @@ public static class ReviewSaintsPowersBeastsTests
         C(OldPowersMath.GodsOwn(OldPower.GodPasses) && OldPowersMath.All.Count(OldPowersMath.GodsOwn) == 1, "of the old powers only a god going by is a god's own doing");
         var hourly = Between(frame, "public static void Hourly(int now)", "/// <summary>Its call at a home now");
         C(hourly.Contains("float chance = OldPowersMath.CheckChance(e, since, why, lever);")
-          && hourly.Contains("if (OldPowersMath.GodsOwn(e)) chance = GodWill.Chance(OldPowersFinds.Passing(map), map, chance);") && hourly.Contains("if (!Rand.Chance(chance)) continue;"),
+          && hourly.Contains("var passing = OldPowersMath.GodsOwn(e) ? OldPowersFinds.Passing(map) : null;")
+          && hourly.Contains("if (passing != null) chance = GodWill.Chance(passing, map, chance, GodBeat.Sign, GodIntentionsMath.PassingFits);")
+          && hourly.Contains("if (passing != null) GodIntentions.Happened(passing, map, GodBeat.Sign, GodIntentionsMath.PassingFits);") && hourly.Contains("if (!Rand.Chance(chance)) continue;"),
             "its chance takes the will of the god that would go by (GodWill.Chance), as every one of the gods' doings does");
         C(finds.Contains("internal static God Passing(Map map) => map == null ? null : PassingGod(map, out _);"), "the god that would go by, the same one its beginning picks");
 

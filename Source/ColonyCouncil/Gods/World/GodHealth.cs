@@ -238,9 +238,11 @@ namespace ColonyCouncil
             {
                 // Helios is blind to the colony: his too-much-giving comes at its own rate, whatever its standing.
                 float days = GodWays.Blind(g) ? GodWays.WrathDays(g) : GodWorldMath.WrathDays(Gods.Favour(g, map), g.nature, GodWays.WrathDays(g));
-                if (days <= 0f || !GodWorld.Roll(GodWorldMath.DayChance(days, GodWorld.Factor(g, map)))) continue;
+                // Its anger is an act that punishes (Gods/GodIntentions.cs): it comes when the god means to punish the colony.
+                if (days <= 0f || !GodWorld.Roll(GodWorldMath.DayChance(days, GodWorld.Factor(g, map, GodBeat.Act, GodIntent.Punish)))) continue;
                 if (!GodWays.Wraths(g).InRandomOrder().Any(shape => Wrath(g, map, shape))) continue;
                 b.Came("anger:" + Homes.KeyOf(map));
+                GodIntentions.Happened(g, map, GodBeat.Act, GodIntent.Punish);
                 return;
             }
         }
@@ -438,9 +440,11 @@ namespace ColonyCouncil
                 string key = "kind:" + g.id + ":" + Homes.KeyOf(map);
                 // Helios gives to everyone alike, whatever the colony's standing.
                 float days = GodWays.Blind(g) ? GodWorldMath.BlindBlessingDays : GodWorldMath.BlessingDays(Gods.Favour(g, map));
-                if (days <= 0f || !b.Gap(key, GodWorldMath.BlessingGap) || !GodWorld.Roll(GodWorldMath.DayChance(days, GodWorld.Lean(g, map)))) continue;
+                // Its kindness is an act that rewards (Gods/GodIntentions.cs): it comes when the god means to reward the colony.
+                if (days <= 0f || !b.Gap(key, GodWorldMath.BlessingGap) || !GodWorld.Roll(GodWorldMath.DayChance(days, GodWorld.Lean(g, map, GodBeat.Act, GodIntent.Reward)))) continue;
                 if (!Bless(g, map, blessing)) continue;
                 b.Came(key);
+                GodIntentions.Happened(g, map, GodBeat.Act, GodIntent.Reward);
                 return;
             }
         }
@@ -700,9 +704,10 @@ namespace ColonyCouncil
                 var g = HealerFor(p, map, b);
                 if (g == null) continue;
                 // A night's chance over its five small hours.
-                float chance = GodWorldMath.BlessingChance(Gods.Favour(g, map)) * GodWorld.Lean(g, map) / 5f * back;
+                float chance = GodWorldMath.BlessingChance(Gods.Favour(g, map)) * GodWorld.Lean(g, map, GodBeat.Act, GodIntent.Reward) / 5f * back;
                 if (!GodWorld.Roll(chance)) continue;
                 b.Came(key);
+                GodIntentions.Happened(g, map, GodBeat.Act, GodIntent.Reward);
                 b.Bless(h.loadID);
                 h.Severity = Mathf.Max(GodWorldMath.BlessingFloor, h.Severity - GodWorldMath.BlessingEase);
                 // Soft glows over them where it eased (Quiet Wonders' own, the healing's), else the game's healing sign.
