@@ -276,11 +276,18 @@ tables say the same thing:
   colour (`black`, `brown`, `light brown`, `blond`, `red`, `grey`, `white`, or a dyed hue) and a skin (`very fair` to
   `dark`, or a hue) by `catalogue_words.hair_word` and `skin_word`, which give what the game's `PortraitFolderMath` gives.
   An eye colour by its gene's label (`red`, `grey`, `gold` ... or `unusual`).
-- `wordFrom` (hairs and beards): where the game's word comes from. `words`: the def's name, label and texture; `tags`:
-  only its style tags say it (37 hairs, such as the game's Cute, long by its `HairLong` tag, and its Elder and Scatman,
-  short by their `Balding` tag: hair left at the sides; one beard, the game's Machete, a moustache by its `MoustacheOnly`
-  tag); `texture`: the words don't say (196 hairs), the game measures the hair's front texture, and the census fills
-  `measured` and `word` from it. A tag never makes a hair `bald`: a `Shaved` or `Bald` tag on a hair whose own words
+- `wordFrom` (hairs and beards): where the game's word comes from. `picture` (21 hairs, 6 December 2026): the hair's
+  own picture on the census's contact sheets, where its name or tags said otherwise or the measure and the word
+  disagreed (the Studio's question that day): to the jaw is `medium` (Cute's neighbours Layered and Wavyshort, the
+  game's Long and Flowy), past the shoulders `long`, an updo or a high bun `bun` (Cute, Anne, Jane, Victoria), Frozen
+  and VHE_Dreadlock `short`; `catalogue_words.HAIR_BY_PICTURE`, and the game reads the same list
+  (`PortraitLibraryMath.HairByPicture`; Tools/Tests checks they agree). `words`: the def's name, label and texture;
+  `tags`: only its style tags say it (25 hairs, such as the game's Elder and Scatman, short by their `Balding` tag:
+  hair left at the sides; one beard, the game's Machete, a moustache by its `MoustacheOnly` tag); `texture`: the words
+  don't say (196 hairs), the game measures the hair's front texture, and the census fills `measured` and `word` from
+  it. Where the measure and the word still disagree after that (Elder, Fringe, Scatman, Spikes, Warden, RoughShave,
+  ShavedMohawk, SideSpikes, Neat, VHE_FlatAfro, VRE_FoliageHairPixie), the word is right: the measure takes the shape
+  of the whole texture, so a balding crown with hair at the sides, a crest or spikes reads longer than it is. A tag never makes a hair `bald`: a `Shaved` or `Bald` tag on a hair whose own words
   don't say so is there for the cultures that may wear it (Vanilla Races Expanded's 47 gene hairs, the flower crowns and
   fungoid caps among them, carry the game's whole `Shaved` tag list; Vanilla Hair Expanded's Frida), so only its own
   words count and else its texture. Only the hairless styles read `bald` (Bald, Shaved, PatchyShave, RoughShave). The
@@ -348,6 +355,21 @@ beard's, head's and tattoo's own texture onto contact sheets labelled with its d
 people had it), `seenKinds` (the kinds that had it most, `kind=count`), `sheet` (`hair-01.png#12`), the hairs' `measured`
 words, and kindLooks's `seen` (the shares the game gave, `def=share`, `others` for the rest), `seenWords` (the colour
 words' shares) and `pawns`.
+
+`looks_census.py ... --write-kinds` also writes `kinds.csv`'s `skins`, `hairColours`, `hair`, `beards` and `builds`
+from what the census saw (6 December 2026, so `kinds.csv` and `kindLooks.csv` can't disagree), in the forms the
+Studio's planner reads: `hair`, `beards` and `builds` `word=share` over both sexes, the commonest first, looks under 2%
+left out (beards the men's, `+women` where half the women or more have one; builds by the body: Male and Female
+`average`, Thin `slim`, Hulk `broad`, Fat `heavy`); `skins` `human` for a kind whose genes give a random melanin skin,
+`hair` kept where the skin is the hair's colour, else each skin seen as a `HUMAN_SKINS` slug (a melanin gene) or
+`slug=hex=words` (a colour over the skin; the kind's own entry where one is within 14 of it, so its own words stay);
+`hairColours` each colour seen as its nearest `HAIR_COLOURS` slug and its own word's slug (the game's dark blacks are
+nearest dark brown, and read black), the kind's own entry where it is nearer than any painting colour (the impid's
+sandy blond, the dark elves' ink black), `slug=hex=words` for the dyed and unnatural colours, and the greys of age
+(`grey`, `white`, `saltpepper`) where the census read them on the kind's people or the kind had them. A bald kind keeps
+its hair colours (`none`, or its fur's), and a kind the census didn't reach, or whose genes the catalogue has no colour
+for (the sanguophage's Furskin, the dev designer's elves' DevDesigner_WhiteSkin, the androids' VREA_ colours), keeps its
+lists. `notes`, `look` and every other column stay as they were.
 
 `looks_census.py --collection <the collected mod defs>` writes the def columns again (run with `python3 -I`; the
 collection and the census are other people's data), keeping the census's columns, the hand-worded `looks` and `notes`,

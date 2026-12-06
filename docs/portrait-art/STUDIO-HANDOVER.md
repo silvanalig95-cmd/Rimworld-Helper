@@ -57,6 +57,23 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **`kinds.csv`'s lists from the census, and 21 hairstyles worded by their pictures (6 December 2026; the Studio's
+  points 1 and 2).** `kinds.csv`'s `skins`, `hairColours`, `hair`, `beards` and `builds` are now written from what the
+  census saw (`looks_census.py --write-kinds`; catalogue README, "The looks census"), in exactly the forms the planner
+  reads: `human`, `none`, `hair`, a `HUMAN_SKINS` or `HAIR_COLOURS` slug or `slug=hex=words`; `word=share` for hair,
+  beards and builds (`bald=1` where it was `bald`; beards may end `;+women`). `HUMAN_SKINS` and `HAIR_COLOURS` are
+  unchanged. 80 of 82 kinds changed: the shares are the census's; vivid `red` left the natural kinds' hair colours (the
+  game's reddish genes are dark and read brown or black) and `grey` and `white` joined them (the census read them on
+  the old people; the planner should keep the greys for the older ages, as it does for the baseliners'); two hand
+  colours went (AG_Mycormorph's `fungal` skin, VRESaurids_Saurid's `teal` hair); the kinds whose genes have no colour in
+  the catalogue kept their lists (Sanguophage and the three DevDesigner elves' skins, the VREA androids' skins and hair
+  colours). Every other column is as it was. And `catalogue_words.py` has `HAIR_BY_PICTURE` (21 hairstyles: Anne,
+  Cute, Jane, Victoria `bun`; Frozen, VHE_Dreadlock `short`; Cleopatra, Curly, FemShort, Flowy, Layered, Long, Mary,
+  Penguin, Rockstar, Savage, SideCut, StraightShort, VHE_Aslaug, VHE_LongAfro, Wavyshort `medium`), which
+  `hair_style_of` reads first; `hairs.csv` gives them `wordFrom` `picture`. The game reads the same list
+  (`PortraitLibraryMath.HairByPicture`). The other 11 where the measure disagrees keep their word (the measure reads a
+  balding crown, a crest or spikes longer than they are). The Studio's copy of `catalogue_words.py` needs the new
+  table.
 - **`kindLooks.csv`'s may takes in what the census saw, and the heads genes force (6 December 2026; the Studio's
   point 4).** A head for either sex says `gender` None in its def, and the rules took that as a third sex, so every
   head a gene forces for both sexes was missed (Gaunt for wasters, boglegs, venators, fungoids and ekkimians, the

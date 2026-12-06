@@ -2139,13 +2139,24 @@ most sense." So, in this order, three builds at a time:
      `none`, `hair`, a slug of `catalogue_words.py`'s `HUMAN_SKINS` or `HAIR_COLOURS`, or `slug=hex=words` (a bare word
      with a space stops the planner); hair, beards and builds `word=share`. Decided: the rewrite of `kinds.csv`'s lists
      from `kindLooks.csv` keeps exactly these forms, and the handover says so if `HUMAN_SKINS` or `HAIR_COLOURS` change.
-     The Studio keeps a copy of today's catalogue for the rounds already planned.
+     The Studio keeps a copy of today's catalogue for the rounds already planned. Done: `looks_census.py
+     --write-kinds` writes the five lists from the census in those forms (80 of the 82 kinds changed; catalogue
+     README, "The looks census"); `HUMAN_SKINS` and `HAIR_COLOURS` unchanged. Vivid `red` left the natural kinds' lists
+     (the game's reddish genes are dark, the census read them brown or black; Hair_BrightRed is a dye, on 1 in 100);
+     `grey` and `white` joined them (the census read them on the kinds' old people). Two hand colours went where the
+     census saw others (AG_Mycormorph's mottled green skin, VRESaurids_Saurid's teal hair); kinds whose genes have no
+     colour in the catalogue kept their lists (the sanguophage's skin, the three elves' skins, the androids').
   2. Word and measured disagree for 32 hairstyles (22 by one step, 10 by more: Frozen, Jane and VHE_Dreadlock word
      long, measured short; Layered, Penguin, StraightShort and Wavyshort word short, measured long; Spikes and
      ShavedMohawk word short, measured bald; RoughShave word bald, measured short). "Should word follow the measure for
      them?" Decided as on 6 December ("to be settled in the reader by the pictures"): yes, the game reads these by their
      pictures, each settled from its sheet and its looks words rather than the measure alone (Layered's "to the jaw" is
      medium), in `PortraitLibraryMath`'s hair reading and `catalogue_words.py` alike, with a line for the Studio.
+     Done: 21 hairstyles worded by their pictures (`HAIR_BY_PICTURE` and `PortraitLibraryMath.HairByPicture`, the same
+     list, checked by Tools/Tests; `hairs.csv` `wordFrom` `picture`): Anne, Cute, Jane and Victoria bun; Frozen and
+     VHE_Dreadlock short; the other 15 medium. 11 keep their word over the measure (the measure takes the whole
+     texture's shape: a balding crown, a crest or spikes read longer): Elder, Fringe, Scatman, Spikes, Warden,
+     RoughShave, ShavedMohawk, SideSpikes, Neat, VHE_FlatAfro, VRE_FoliageHairPixie.
   3. Tattoos are not painted, and the record has no tattoo word. The record has `marks`, and `marks.csv` already has
      `tattoo` ("a face tattoo", game: no, proposed with the face marks): if the player wants it, the game reads a pawn's
      face tattoo (Ideology's, not the empty one) as that mark, and a picture with a tattoo carries `marks: tattoo` and
@@ -2160,7 +2171,7 @@ most sense." So, in this order, three builds at a time:
      the stoneborn women's beards). The tattoos outside the may were all on kinds whose genes hide tattoos (given, not
      drawn), so they stay out. Viviana, DevDesigner_WhiteSkin and the androids' VREA_Skin_Melanin1 to 9 are newer than
      the player's collected mods and named in `rule` until the next collection.
-  Built with the census's follow-ups (the heads' words, the hair words in the reader, `kinds.csv`'s lists).
+  Points 1, 2 and 4 built; 3 waits for the player (tattoos as `marks: tattoo`). The heads' words are still to do.
 - **Answered (6 December 2026; the Studio's six points after taking over d04a1c8d, passed on by the player): the looks
   tables against the game.** Rimfolk Studio 0.33.0 copies the eleven tables, checks them as `catalogue_check.py` does
   (all but whether a def is active) and plans its eighth round (characters-37 to 43, 1,230 people) by what each kind and

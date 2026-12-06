@@ -215,7 +215,13 @@ class LooksWords(unittest.TestCase):
                                           ['Cultist']), 'bald')
         self.assertEqual(LC.hair_from_def('Bald', 'bald', '', ['Bald', 'HairShort']), 'bald')
         # Other tags still count with the words (left as they were: the game's Bob reads short from its Soldier tag).
-        self.assertEqual(LC.hair_from_def('Cute', 'cute', 'Things/Pawn/Humanlike/Hairs/Cute', ['Urban', 'HairLong']), 'long')
+        self.assertEqual(LC.hair_from_def('Wavy', 'wavy', 'Things/Pawn/Humanlike/Hairs/Wavy', ['Urban', 'HairLong']), 'long')
+        # Worded by its picture where the words and the picture disagree (the Studio's point 2 of 6 December 2026): the
+        # game's Cute is two buns on top, Layered to the jaw, Frozen short and piled up.
+        self.assertEqual(LC.hair_from_def('Cute', 'cute', 'Things/Pawn/Humanlike/Hairs/Cute', ['Urban', 'HairLong']), 'bun')
+        self.assertEqual(LC.hair_from_def('Layered', 'layered short', 'Hairs/Layered', ['HairShort']), 'medium')
+        self.assertEqual(LC.hair_from_def('Frozen', 'frozen', 'Things/Pawn/Humanlike/Hairs/Frozen', ['HairLong']), 'short')
+        self.assertEqual(W.hair_style_of('Anne'), 'bun')
         self.assertEqual(LC.hair_from_def('Bob', 'bob', 'Things/Pawn/Humanlike/Hairs/Bob', ['Soldier']), 'short')
 
     def test_beard_and_build_words(self):
@@ -449,6 +455,34 @@ class LooksKinds(Tmp):
         LC.take_in_seen(tables, same, collections.Counter({'Afro': 3}))
         self.assertEqual((same['may'], same['rule']), ('*', 'every hair'))
 
+    def test_kinds_lists_from_the_census(self):
+        tables = dict(self.tables)
+        tables['kindLooks'] = list(self.rows.values())
+        census = self.write_census()
+        with open(census, 'a', encoding='utf-8', newline='') as f:
+            f.write('Plain,Human,male,beard,NoBeard,1,4\r\nPlain,Human,male,beard,Moustache,3,4\r\n'
+                    'Plain,Human,male,body,Male,3,4\r\nPlain,Human,male,body,Hulk,1,4\r\n')
+        kinds = os.path.join(self.dir, 'kinds.csv')
+        with open(kinds, 'w', encoding='utf-8', newline='') as f:
+            f.write('kind,race,skins,hairColours,hair,beards,builds,notes\n'
+                    'Plain,Human,human,black;red,short=1,none=1,average=1,kept\n'
+                    'Odd,Human,green=#35c835=green skin,none,bald,none,slim,\n'
+                    'Kurin,Kurin,furwhite=#f0f0f0=white fur,white,long=1,none,slim,not counted\n')
+        changed = LC.kinds_lists(tables, census, kinds, log=lambda *_: None)
+        rows = {r['kind']: r for r in csv.DictReader(open(kinds, encoding='utf-8'))}
+        plain = rows['Plain']
+        self.assertEqual(plain['hair'], 'short=0.75;bald=0.25')    # Afro 3, Bald 1, by their words
+        self.assertEqual(plain['beards'], 'moustache=0.75;none=0.25')
+        self.assertEqual(plain['builds'], 'average=0.75;broad=0.25')
+        self.assertEqual(plain['hairColours'], 'black')            # what the census saw, in the planner's words
+        self.assertEqual(plain['skins'], 'human')                  # a random melanin gene
+        self.assertEqual(plain['notes'], 'kept')
+        odd = rows['Odd']
+        self.assertEqual(odd['skins'], 'green=#35c835=green skin')  # its own words for the colour over its skin
+        self.assertEqual((odd['hair'], odd['hairColours']), ('bald=1', 'none'))
+        self.assertEqual(rows['Kurin']['hair'], 'long=1')          # the census didn't reach it: kept
+        self.assertEqual(sorted(changed), ['Odd', 'Plain'])
+
     def test_rebuilt_rows_keep_the_census_and_the_hand(self):
         old = [{'defName': 'Afro', 'looks': 'a round afro, picked out', 'wordedFrom': 'picture', 'seen': '3', 'sheet': 'hair-01.png#1',
                 'notes': 'checked'},
@@ -493,7 +527,7 @@ class LooksTables(unittest.TestCase):
             keys = [tuple(r[k] for k in LC.KEYS[name]) for r in rows]
             self.assertEqual(len(keys), len(set(keys)), name)
         hairs = LC.read_csv(LC.table_path('hairs'))
-        self.assertTrue(all(r['wordFrom'] in ('words', 'tags', 'texture') for r in hairs))
+        self.assertTrue(all(r['wordFrom'] in ('words', 'tags', 'texture', 'picture') for r in hairs))
         self.assertTrue(all(bool(r['word']) == (r['wordFrom'] != 'texture') or r['measured'] for r in hairs))
 
 

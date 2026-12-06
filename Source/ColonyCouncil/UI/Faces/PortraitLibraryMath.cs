@@ -987,7 +987,39 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// A hairstyle's word from its def, as the portraits read it on a person and the looks census writes it: its own words
+        /// Hairstyles whose own words or tags give another length than their picture shows, worded by the picture on the
+        /// looks census's sheets (the Studio's question of 6 December 2026, "Should word follow the measure for them?"; each
+        /// settled from its sheet: to the jaw is medium, past it long, an updo or a high bun a bun). The catalogue's tools
+        /// read the same list (catalogue_words.py, HAIR_BY_PICTURE), so the record's word and the game's agree.
+        /// </summary>
+        public static readonly Dictionary<string, PortraitHairStyle> HairByPicture = new Dictionary<string, PortraitHairStyle>
+        {
+            ["Anne"] = PortraitHairStyle.Bun,
+            ["Cleopatra"] = PortraitHairStyle.Medium,
+            ["Curly"] = PortraitHairStyle.Medium,
+            ["Cute"] = PortraitHairStyle.Bun,
+            ["FemShort"] = PortraitHairStyle.Medium,
+            ["Flowy"] = PortraitHairStyle.Medium,
+            ["Frozen"] = PortraitHairStyle.Short,
+            ["Jane"] = PortraitHairStyle.Bun,
+            ["Layered"] = PortraitHairStyle.Medium,
+            ["Long"] = PortraitHairStyle.Medium,
+            ["Mary"] = PortraitHairStyle.Medium,
+            ["Penguin"] = PortraitHairStyle.Medium,
+            ["Rockstar"] = PortraitHairStyle.Medium,
+            ["Savage"] = PortraitHairStyle.Medium,
+            ["SideCut"] = PortraitHairStyle.Medium,
+            ["StraightShort"] = PortraitHairStyle.Medium,
+            ["VHE_Aslaug"] = PortraitHairStyle.Medium,
+            ["VHE_Dreadlock"] = PortraitHairStyle.Short,
+            ["VHE_LongAfro"] = PortraitHairStyle.Medium,
+            ["Victoria"] = PortraitHairStyle.Bun,
+            ["Wavyshort"] = PortraitHairStyle.Medium
+        };
+
+        /// <summary>
+        /// A hairstyle's word from its def, as the portraits read it on a person and the looks census writes it: the picture's
+        /// word where <see cref="HairByPicture"/> has one, else its own words
         /// (name, label, texture path) and its style tags together (<see cref="HairFromWords"/>), but the tags never make a hair
         /// bald. A Shaved or Bald tag on a hair whose own words don't say so is there for the cultures that may wear it, not for
         /// its look (Vanilla Races Expanded gives its gene hairs, the flower crowns and fungoid caps among them, the game's whole
@@ -996,6 +1028,7 @@ namespace ColonyCouncil
         /// </summary>
         public static PortraitHairStyle? HairFromDef(string defName, string label, string texPath, IEnumerable<string> tags)
         {
+            if (defName != null && HairByPicture.TryGetValue(defName, out var byPicture)) return byPicture;
             var own = Tokens(defName, label, texPath);
             var ownWord = HairFromWords(own);
             if (ownWord == PortraitHairStyle.Bald) return ownWord;

@@ -333,11 +333,42 @@ def _starts(tok, *stems):
     return any(t.startswith(s) for t in tok for s in stems)
 
 
+# Hairstyles whose own words or tags give another length than their picture shows, worded by the picture on the looks
+# census's sheets (the Studio's point 2 of 6 December 2026: "Should word follow the measure for them?"; settled from each
+# sheet and its looks words: to the jaw is medium, past it long, an updo or a high bun a bun). The game reads the same
+# list first (PortraitLibraryMath.HairByPicture), so the record's word, the census's and the game's agree.
+HAIR_BY_PICTURE = {
+    'Anne': 'bun',
+    'Cleopatra': 'medium',
+    'Curly': 'medium',
+    'Cute': 'bun',
+    'FemShort': 'medium',
+    'Flowy': 'medium',
+    'Frozen': 'short',
+    'Jane': 'bun',
+    'Layered': 'medium',
+    'Long': 'medium',
+    'Mary': 'medium',
+    'Penguin': 'medium',
+    'Rockstar': 'medium',
+    'Savage': 'medium',
+    'SideCut': 'medium',
+    'StraightShort': 'medium',
+    'VHE_Aslaug': 'medium',
+    'VHE_Dreadlock': 'short',
+    'VHE_LongAfro': 'medium',
+    'Victoria': 'bun',
+    'Wavyshort': 'medium',
+}
+
+
 def hair_style_of(def_name):
     """The hair's record word from its def's name (PortraitLibraryMath.HairFromWords; the game also measures the
     texture, so this is only for the counts); medium where the name doesn't say."""
     if not def_name:
         return ''
+    if def_name in HAIR_BY_PICTURE:
+        return HAIR_BY_PICTURE[def_name]
     tok = tokens(def_name)
     if _starts(tok, 'braid', 'plait'):
         return 'braids'

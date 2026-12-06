@@ -274,6 +274,8 @@ def hair_from_def(name, label, tex, tags):
     """PortraitLibraryMath.HairFromDef: the hair's own words and its tags together, but the tags never make it bald; a
     Shaved or Bald tag its own words don't bear out is a culture's (Vanilla Races Expanded's gene hairs carry the game's
     whole Shaved tag list), so then only its own words count. None where they don't tell (its texture is measured)."""
+    if name in W.HAIR_BY_PICTURE:
+        return W.HAIR_BY_PICTURE[name]
     own = game_tokens(name, label, tex)
     own_word = hair_from_words(own)
     if own_word == 'bald':
@@ -830,7 +832,8 @@ def build_items(looks, kinds, genes_of):
         own = hair_from_words(game_tokens(name, text(e, 'label'), tex))
         tables['hairs'].append({
             'defName': name, 'mod': pid, 'label': text(e, 'label'), 'word': word or '',
-            'wordFrom': 'texture' if not word else 'words' if own == word else 'tags',
+            'wordFrom': 'picture' if name in W.HAIR_BY_PICTURE else 'texture' if not word else 'words' if own == word
+            else 'tags',
             'looks': hair_looks(name, text(e, 'label'), tex, tags, own), 'wordedFrom': 'name',
             'styleGender': text(e, 'styleGender'), 'styleTags': ';'.join(tags), 'category': text(e, 'category'),
             'requiredGene': text(e, 'requiredGene'), 'requiredMutant': text(e, 'requiredMutant'), 'texPath': tex})
@@ -1141,6 +1144,201 @@ def take_in_seen(tables, r, seen):
     r['mayCount'] = str(len(weights))
 
 
+# ---------------------------------------------------------------- kinds.csv's lists
+
+# The body types as the record's build words.
+BUILD_OF_BODY = {'Male': 'average', 'Female': 'average', 'Thin': 'slim', 'Hulk': 'broad', 'Fat': 'heavy'}
+# Hair colours that come with age, not from a gene: kept where a kind has them (the census counts grown-ups' genes).
+AGE_HAIR = ('grey', 'white', 'saltpepper')
+LIST_FLOOR = 0.02
+
+
+def _word_shares(counter, word_of, floor=LIST_FLOOR):
+    """{def: count} as word=share, the commonest first, words under the floor left out (their share goes to the rest)."""
+    words = collections.Counter()
+    for d, n in counter.items():
+        w = word_of(d)
+        if w:
+            words[w] += n
+    total = sum(words.values())
+    if not total:
+        return ''
+    kept = {w: n for w, n in words.items() if n / total >= floor}
+    kept_total = sum(kept.values())
+    items = sorted(kept.items(), key=lambda kv: (-kv[1], kv[0]))
+    return ';'.join('%s=%s' % (w, fmt(n / kept_total)) for w, n in items)
+
+
+def _entries(text_):
+    return [e for e in (text_ or '').split(';') if e]
+
+
+def _hex_of(entry):
+    parts = entry.split('=')
+    return W.hex_rgb(parts[1]) if len(parts) >= 3 and parts[1].startswith('#') else None
+
+
+def _colour_entry(c, word, own, near=14.0):
+    """A colour as kinds.csv names it: the kind's own entry nearest to it where one is close (its hand-written words
+    kept), else slug=hex=words from the colour's word."""
+    best = None
+    for e in own:
+        h = _hex_of(e)
+        if h is not None:
+            d = W.colour_apart(h, c)
+            if d <= near and (best is None or d < best[0]):
+                best = (d, e)
+    if best:
+        return best[1]
+    return '%s=%s=%s' % (word.replace(' ', '').replace('-', ''), hexed(c), word)
+
+
+def _unique_slugs(entries):
+    """slug=hex=words entries with no slug twice: a second colour of the same word is named lighter or darker."""
+    out, used = [], set()
+    for e in entries:
+        parts = e.split('=')
+        if len(parts) >= 3 and parts[0] in used:
+            light = W.lab(W.hex_rgb(parts[1]))[0] > 60
+            parts[0] = ('light' if light else 'dark') + parts[0]
+            parts[2] = ('light ' if light else 'dark ') + parts[2]
+            e = '='.join(parts)
+        used.add(e.split('=')[0])
+        out.append(e)
+    return out
+
+
+def kinds_lists(tables, census_path, kinds_path=KINDS, log=print):
+    """kinds.csv's skins, hairColours, hair, beards and builds from what the census saw (the decision of 6 December 2026,
+    so kinds.csv and kindLooks.csv can't disagree; the forms as the Studio's planner reads them, its point 1 of that day):
+    hair, beards and builds word=share over both sexes (beards the men's, `+women` where most women have one); skins
+    `human` where the kind takes a random melanin gene, `hair` where the skin is the hair's colour, else each skin seen
+    as a HUMAN_SKINS slug (a melanin gene) or slug=hex=words (a colour over the skin, the kind's own words kept where
+    they name that colour); hairColours each colour seen as a HAIR_COLOURS slug or slug=hex=words, `none` for the bald
+    kinds, the greys of age kept. A kind the census didn't reach, or with a gene the catalogue has no colour for, keeps
+    its lists. Returns the kinds changed."""
+    counts, pawns = read_census(census_path)
+    hair_word = {r['defName']: r['word'] for r in tables['hairs']}
+    beard_word = {r['defName']: r['word'] for r in tables['beards']}
+    skin = {r['defName']: r for r in tables['skinColours']}
+    hair_c = {r['defName']: r for r in tables['hairColours']}
+    looks = {(r['kind'], r['sex'], r['what']): r for r in tables['kindLooks']}
+    with open(kinds_path, encoding='utf-8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    cols = list(rows[0].keys()) if rows else []
+    changed, kept = [], []
+
+    def both(kind, what):
+        c = collections.Counter()
+        for sex in SEXES:
+            c.update(counts.get((kind, sex, what), collections.Counter()))
+        return c
+
+    for k in rows:
+        name = k['kind']
+        if not any((name, sex) in pawns for sex in SEXES):
+            continue
+        before = {c: k[c] for c in ('skins', 'hairColours', 'hair', 'beards', 'builds')}
+        # Hair, builds.
+        h = _word_shares(both(name, 'hair'), lambda d: hair_word.get(d, ''))
+        if h:
+            k['hair'] = h
+        b = _word_shares(both(name, 'body'), lambda d: BUILD_OF_BODY.get(d, ''))
+        if b:
+            k['builds'] = b
+        # Beards: the men's (the women's where the kind has no men), and +women where most women have one.
+        men = counts.get((name, 'male', 'beard')) or counts.get((name, 'female', 'beard'), collections.Counter())
+        beards = _word_shares(men, lambda d: beard_word.get(d, '') or ('none' if d == 'NoBeard' else ''))
+        women = counts.get((name, 'female', 'beard'), collections.Counter())
+        if beards:
+            wt = sum(women.values())
+            if (name, 'male') in pawns and wt and sum(n for d, n in women.items() if d != 'NoBeard') / wt >= 0.5:
+                beards += ';+women'
+            k['beards'] = beards
+        # Skins.
+        own_skins = _entries(k['skins'])
+        over = both(name, 'skinOverride')
+        over.pop('none', None)
+        genes = over if sum(over.values()) else both(name, 'skinGene')
+        genes.pop('none', None)
+        total = sum(genes.values())
+        common = [g for g, n in genes.items() if total and n / total >= LIST_FLOOR]
+        star = all(looks.get((name, sex, 'skinColour'), {}).get('may') == '*' for sex in SEXES
+                   if (name, sex, 'skinColour') in looks)
+        if own_skins == ['hair']:
+            pass
+        elif any(not skin.get(g, {}).get('colour') for g in common):
+            kept.append('%s skins (no colour in the catalogue for %s)' % (
+                name, ', '.join(g for g in common if not skin.get(g, {}).get('colour'))))
+        elif common:
+            if star and not sum(over.values()):
+                k['skins'] = 'human'
+            else:
+                out = []
+                for g in sorted(common, key=lambda g: (-genes[g], g)):
+                    c = W.hex_rgb(skin[g]['colour'])
+                    if skin[g]['source'] == 'melanin':
+                        e = min(W.HUMAN_SKINS, key=lambda t: W.colour_apart(W.hex_rgb(t[2]), c))[0]
+                    else:
+                        e = _colour_entry(c, skin[g]['word'] or W.skin_word(c), own_skins)
+                    if e not in out:
+                        out.append(e)
+                k['skins'] = ';'.join(_unique_slugs(out))
+        # Hair colours.
+        own_hc = _entries(k['hairColours'])
+        hg = both(name, 'hairGene')
+        hg.pop('none', None)
+        total = sum(hg.values())
+        common = [g for g, n in hg.items() if total and n / total >= LIST_FLOOR]
+        # A bald kind keeps its hair colours: `none`, or its fur's where the skin or fur takes them.
+        bald = k['hair'].startswith('bald=1') or k['hair'] == 'bald'
+        if bald:
+            pass
+        elif any(not hair_c.get(g, {}).get('colour') for g in common):
+            kept.append('%s hair colours (no colour in the catalogue for %s)' % (
+                name, ', '.join(g for g in common if not hair_c.get(g, {}).get('colour'))))
+        elif common:
+            slugs, extra = set(), []
+            natural = {t[1]: t[0] for t in W.HAIR_COLOURS}
+            for g in sorted(common, key=lambda g: (-hg[g], g)):
+                c = W.hex_rgb(hair_c[g]['colour'])
+                word = W.hair_word(c)
+                own = _colour_entry(c, word, own_hc)
+                near = min(W.HAIR_COLOURS, key=lambda t: W.colour_apart(W.hex_rgb(t[2]), c))
+                if own in own_hc and word in natural and \
+                        W.colour_apart(W.hex_rgb(near[2]), c) < W.colour_apart(_hex_of(own), c):
+                    own = None   # a painting colour is nearer than the kind's own (the dark elves' dark black)
+                if own in own_hc:
+                    # The kind's own words for this colour (the impid's sandy blond).
+                    if own not in extra:
+                        extra.append(own)
+                elif word in natural:
+                    # Its nearest painting colour and its own word's (the game's dark blacks are nearest dark brown).
+                    slugs.add(near[0])
+                    slugs.add(natural[word])
+                elif own not in extra:
+                    extra.append(own)
+            # The colour words the census read on the people themselves (the greys of age; a red the genes' base colours
+            # don't show), for kinds with natural hair only: leaves, fungus and fur read as hair words too.
+            seen_words = both(name, 'hairColour') if slugs else collections.Counter()
+            wt = sum(seen_words.values())
+            for word, n in seen_words.items():
+                if word in natural and wt and n / wt >= LIST_FLOOR:
+                    slugs.add(natural[word])
+            slugs |= {e for e in own_hc if e in AGE_HAIR}
+            k['hairColours'] = ';'.join([t[0] for t in W.HAIR_COLOURS if t[0] in slugs] + _unique_slugs(extra))
+        if any(k[c] != v for c, v in before.items()):
+            changed.append(name)
+    with open(kinds_path, 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator='\n')
+        w.writeheader()
+        for r in rows:
+            w.writerow(r)
+    for line in kept:
+        log('kept: ' + line)
+    return changed
+
+
 # ---------------------------------------------------------------- main
 
 def build(collection=None, census=None, sheets=None, catalogue=CATALOGUE, kinds_path=KINDS, log=print):
@@ -1175,6 +1373,8 @@ def main(argv=None):
     ap.add_argument('--sheets', help='looks-sheets/index.csv (default: beside the census)')
     ap.add_argument('--catalogue', default=CATALOGUE)
     ap.add_argument('--kinds', default=KINDS)
+    ap.add_argument('--write-kinds', action='store_true',
+                    help="also write kinds.csv's skins, hairColours, hair, beards and builds from the census")
     a = ap.parse_args(argv)
     if not a.collection and not a.census:
         ap.error('give --collection, --census or both')
@@ -1182,6 +1382,9 @@ def main(argv=None):
     print(', '.join('%s %d' % (n, len(tables[n])) for n in TABLES))
     if a.census:
         print('census: %d people counted' % pawns)
+        if a.write_kinds:
+            changed = kinds_lists(tables, a.census, a.kinds)
+            print("kinds.csv's lists written from the census: %d kinds changed" % len(changed))
     for n, g in gone.items():
         if g:
             print('No longer in the player\'s enabled mods (%s): %s' % (n, ', '.join('/'.join(k) for k in g)))

@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Hairstyles matched by how they look
+
+*6 December 2026, version 0.435.1*
+
+- The painted portraits read 21 hairstyles by how their pictures look rather than by their names or tags. Cute, Anne, Jane and Victoria are read as a bun, Frozen and the dreadlocks as short, and Layered, Wavy short, Long, Flowy and eleven others as hair to the jaw, so a person gets a picture with hair like their own.
+- The list of looks the portrait painters plan from now follows what the game really gives each kind of person: their hairstyles, beards, builds, skins and hair colours, as the looks count found them.
+
 ## Dark rooms, sleep, sickness and lamplight in portraits
 
 *6 December 2026, version 0.435.0*

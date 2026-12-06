@@ -191,12 +191,21 @@ public static class PortraitLibraryTests
                      ("Shaved", "shaved", "Things/Pawn/Humanlike/Hairs/Shaved", vre, PortraitHairStyle.Bald, "the game's Shaved: bald, by its own words"),
                      ("PatchyShave", "patchy shave", "Things/Pawn/Humanlike/Hairs/PatchyShave", new[] { "Cultist" }, PortraitHairStyle.Bald, "the patchy shave: bald"),
                      ("Bald", "bald", "", new[] { "Bald", "HairShort" }, PortraitHairStyle.Bald, "the game's Bald: bald"),
-                     ("Cute", "cute", "Things/Pawn/Humanlike/Hairs/Cute", new[] { "Urban", "HairLong" }, PortraitHairStyle.Long, "the game's Cute: long by its HairLong tag"),
+                     ("Cute", "cute", "Things/Pawn/Humanlike/Hairs/Cute", new[] { "Urban", "HairLong" }, PortraitHairStyle.Bun, "the game's Cute: a bun, by its picture, whatever its HairLong tag says"),
+                     ("Layered", "layered", "Things/Pawn/Humanlike/Hairs/Layered", new[] { "Urban", "HairLong" }, PortraitHairStyle.Medium, "the game's Layered: to the jaw by its picture, medium"),
                      ("Hime", "Rimsenal Hime cut", "Hairs/Hime", new[] { "Urban", "Rural", "HairLong" }, PortraitHairStyle.Long, "Rimsenal's hime cut: long by its tag"),
                      ("Bob", "bob", "Things/Pawn/Humanlike/Hairs/Bob", new[] { "Soldier" }, PortraitHairStyle.Short, "the game's Bob: short by its Soldier tag, as before")
                  })
             C(PortraitLibraryMath.HairFromDef(name, label, tex, tags) == want,
                 $"the hair {name}, {what} (read {PortraitLibraryMath.HairFromDef(name, label, tex, tags)?.ToString() ?? "none"})");
+        // The hairstyles worded by their pictures are the same list as the catalogue's (catalogue_words.py HAIR_BY_PICTURE),
+        // so the game and the Studio's records never call one hairstyle two things.
+        var byPicture = Regex.Matches(File.ReadAllText(Path.Combine(root, "Tools", "PortraitArt", "catalogue_words.py")),
+                @"^\s+'([A-Za-z_]+)': '(bald|short|medium|long|braids|bun|tied)',$", RegexOptions.Multiline)
+            .Cast<Match>().ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value);
+        C(byPicture.Count > 0 && byPicture.Count == PortraitLibraryMath.HairByPicture.Count
+          && byPicture.All(kv => PortraitLibraryMath.HairByPicture.TryGetValue(kv.Key, out var st) && st.ToString().ToLowerInvariant() == kv.Value),
+            $"the hairstyles worded by their pictures: the game's {PortraitLibraryMath.HairByPicture.Count} and the catalogue's {byPicture.Count} the same");
         C(PortraitLibraryMath.HairFromDef("Bald", "bald", null!, null!) == PortraitHairStyle.Bald && PortraitLibraryMath.HairFromDef("Elegant", null!, null!, null!) == null,
             "a def with nothing but a name read all the same");
         foreach (var (name, label, tex, tags, want) in new (string, string, string, string[], PortraitBeard)[]
