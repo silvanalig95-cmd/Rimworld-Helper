@@ -1717,6 +1717,20 @@ most sense." So, in this order, three builds at a time:
   painted condition (`PortraitEffects.OnPersonLevelsFor`). Tests: PortraitFxNearTests' `AsOnThePage`. Still as before:
   the effects on the person show on painted pictures only (the game's own drawn portraits have no masks); splashes (2)
   and breath (10) not built. Not tried in the game.
+  **Built, the weather's, the air's and the sky's half (0.434.0, 6 December 2026, by a helper).** Rain is the page's
+  line drop (`LineCore` 0.65) in a frame turned by the slant, as many as the page shows at every lean (`RainDrops`,
+  `RainSeen`, pools by `RainRoom`), four depths, sizes and alphas varied, the streak sheets gone; versions slanted +8
+  and -4 so their average leans as the page's. Psychic and healing rain the same drops, their levels at least 0.6, their
+  tints the page's pulsing ones; the hurricane 55 to 74 degrees, its nearest layer 14; the gales (VEE_RagingWind among
+  them) at 0.8, no rain and nobody wet. Ash (110,95,80) at 0.22, dust 0.18; every tint in front only. Snow by
+  `SnowFlakes` with new flake tiles and a near soft layer, the drift a running total (no jump when the wind changes),
+  whiteout to 0.78. Petals, fireflies, pollen, moths and dust as the page's. Cloud shadows three soft blobs (20,25,35)
+  at 0.3 drifting, and a cloudy day no longer darkened twice (`CloudShadows`). Eclipse 0.39, toxic 0.26, heat 0.12 with
+  warmth at the foot, moonlight a darkening (20,35,90) at 0.3 by the moon's light (none on a moonless night), darkness
+  the page's dark-around at 0.93, lightning 0.75. The corners always darkened at 0.45 while the backdrop is alive, drawn
+  last. An effect at 0.01 or less is off (it gave a stray full one before). Tests: PortraitFxTests against the page's
+  numbers. Not matched: the hurricane's angle and back layer, pieces about 88% on screen, the corners' 4:5 texture.
+  Comparison: `docs/portrait-effects-compare.md`, its section of 6 December.
 - **Fixed (5 December 2026, 0.425.0; the player, with a screenshot of a colonist out in pouring rain at ten in the
   morning and the save Eastern_Menistan_2): "there is some sort of lighting effects on the pawn at the moment, but
   actually they're really in darkness ... these dark clouds are super dark and always make it look like night ... the

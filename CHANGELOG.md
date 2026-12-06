@@ -5,6 +5,18 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Portrait effects as in their preview
+
+*6 December 2026, version 0.434.0*
+
+- Light in a large portrait now falls on the person as light does. A fire, the low sun and the moon brighten the whole side of them that faces the light, fading across them, as in the effects' preview. Under the moon the night's blue lies over them as well.
+- Wet clothes have a slanted sheen that drifts, snow lies thicker the longer it settles, frost is bright white, a sick person's face turns green, and a bleeding person has a cut with blood running from it.
+- A sleeper's whole picture is darker and their breath slower and deeper.
+- Rain, snow, ash, petals and dust fall as in the preview, and the rain slants with the wind without thinning out. Psychic, healing, ash and dust storms have their full colour. A raging wind blows debris and dark gusts across the picture without rain of its own.
+- The sky as in the preview: cloud shadows drift over a cloudy day, moonlit nights are darker and bluer, an eclipse, toxic fallout and a heat wave show more, and the corners of the picture are always a little shaded.
+- Light through a window needs a room open to the sky somewhere, and falls in front of the person as well as behind.
+- The effects on the person show on painted pictures. The game's own drawn portraits keep the effects around them.
+
 ## The looks census runs through
 
 *6 December 2026, version 0.433.2*

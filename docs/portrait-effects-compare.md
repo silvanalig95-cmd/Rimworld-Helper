@@ -8,6 +8,36 @@ This page compares, effect by effect, what the preview page draws with what the 
 draws now. The side-by-side sheet is `docs/portrait-effects-preview.png` (the page on the left of each pair, the game on
 the right).
 
+## Since 6 December 2026 (0.434.0): drawn to the page's numbers
+
+The player, 6 December 2026: "Please ensure all the effects are really shown exactly the way as in the preview as much
+as you can ... the lighting, how it's only part of the body that's then kind of highlighted and everything, and the whole
+atmosphere, it's much more realistic in this preview." The tables further down describe the pass of 5 December; this
+section says what changed after it. The numbers are the page's own (its script), each version centred on them.
+
+| Effect | Page | Game now |
+|---|---|---|
+| Light on the person (hearth, dawn, dusk, night) | added ('lighter') across the person's side, full at 5% of the picture, gone at 40%; (255,160,80) 0.6 x flicker, (255,200,150) 0.45, (255,140,70) 0.5, (140,170,255) 0.45 then (20,30,70) 0.35 over the person | the same: a lit copy of the picture baked per light (`PortraitPersonMath.Lit`, `Across` full at 3% of the person's width, gone at 40%) drawn at the light's strength, which adds it; the night's blue laid over after |
+| Wet | five diagonal bands (190,215,255) at 0.22, moving at T x 0.08 | five slanted bands at 0.22 at the page's pace (`Slant`) |
+| Snow cap | thicker with what settles | layered by how much has settled |
+| Frost | (225,245,255) at 0.95, inner glow | top, rims and sides at 0.95 |
+| Sick | the head (150,185,120) at 0.32 | the head at 0.32 (new head mask), the body 0.08 |
+| Bleeding | a cut, blood running, a stain (90,0,0) at 0.5 | the same (`Wound`), the pulsing edges weaker |
+| Asleep | the whole picture (10,15,40) at 0.35, the figure breathing 1.2% either way over 5.7 s | the whole picture at 0.35 once; the breath 2.2% from out to in over 5.7 s |
+| Window light | in front, 0.28 to 0.04 | in front too, only in a room open to the sky somewhere |
+| Rain | the page's line drops, its count at every lean | line drops in a frame turned by the slant (`RainDrops`, `RainSeen`), four depths |
+| Psychic and healing rain | the rain plus (160,110,255) 0.08 + 0.05 sin, (120,255,160) 0.06 + 0.04 sin | the same; levels at least 0.6 |
+| Ash, dust | (110,95,80) 0.22, (200,170,110) 0.18 | the same |
+| Snow | the page's flake counts, sizes and fall | `SnowFlakes`, new flake tiles, a near soft layer, whiteout to 0.78 |
+| Cloud shadows | three soft blobs (20,25,35) at 0.3 drifting | the same; a cloudy day no longer darkened twice |
+| Moonlight, eclipse, toxic, heat | (20,35,90) 0.3, (10,8,8) 0.35, (130,170,40) 0.22, (255,200,120) 0.1 | 0.3 x the moon's light, 0.39, 0.26, 0.12 with 0.06 at the foot |
+| Darkness | dark around the person to 0.93 | the same texture at 0.93 |
+| Corners | always darkened, radial 0.35 W to 0.85 W, black 0.45 | always at 0.45 while the backdrop is alive, drawn last |
+
+Not matched: the hurricane keeps its own angle (55 to 74 degrees) and a back layer; falling pieces are about 88% on
+screen (they enter and leave at the edges); the corners' texture is 4:5 and stretches a little on other shapes; the
+effects on the person show on painted pictures only; splashes (2) and breath (10) are not built.
+
 ## How it was compared
 
 - The page was opened in a headless browser at 400 px across and stepped frame by frame; each scene was shot after a
