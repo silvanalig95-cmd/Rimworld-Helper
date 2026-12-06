@@ -27,6 +27,8 @@ public static class PortraitFxTests
 
     private static float L(float[] t, PortraitFx fx) => t[(int)fx];
 
+    private static bool Near(float a, float b, float within = 0.0005f) => Math.Abs(a - b) <= within * Math.Max(1f, Math.Abs(b));
+
     public static int Run(string root, Action<bool, string> check)
     {
         int n = 0;
@@ -49,6 +51,12 @@ public static class PortraitFxTests
         C(L(psychic, PortraitFx.PsychicRain) >= 0.45f && L(psychic, PortraitFx.Rain) == 0f, "psychic rain drawn as itself, not as plain rain");
         var healing = PortraitFxMath.Targets(Out("TM_HealingRainWD", rain: 0.3f));
         C(L(healing, PortraitFx.HealingRain) >= 0.4f && L(healing, PortraitFx.Rain) == 0f, "healing rain drawn as itself");
+        C(L(PortraitFxMath.Targets(Out("VEE_PsychicRain", rain: 1f)), PortraitFx.PsychicRain) == 1f && L(PortraitFxMath.Targets(Out("TM_HealingRainWD", rain: 1f)), PortraitFx.HealingRain) == 1f,
+            "a psychic or healing rain at its usual rate at full, as the preview page drew them");
+        var gale = PortraitFxMath.Targets(Out("Clear", wind: 1.5f, conditions: "VEE_RagingWind"));
+        C(L(gale, PortraitFx.Hurricane) > 0.5f && L(gale, PortraitFx.Rain) == 0f && L(gale, PortraitFx.Wet) == 0f && PortraitFxMath.GaleOnly("Clear", new HashSet<string> { "VEE_RagingWind" })
+          && !PortraitFxMath.GaleOnly("VPE_Hurricane", new HashSet<string> { "VEE_RagingWind" }) && !PortraitFxMath.GaleOnly("Clear", new HashSet<string>()),
+            "a raging wind drawn as a hurricane's debris and gusts driven sideways, without its rain and leaving no one wet");
         var hurricane = PortraitFxMath.Targets(Out("VPE_Hurricane", rain: 2f, wind: 2f));
         C(L(hurricane, PortraitFx.Hurricane) == 1f && L(hurricane, PortraitFx.Rain) == 0f, "a hurricane draws its own driven rain");
         var ashRain = PortraitFxMath.Targets(Out("AB_VolcanicAshRain", rain: 1.5f));
@@ -61,11 +69,15 @@ public static class PortraitFxTests
         C(L(PortraitFxMath.Targets(Out("DoubleRainbow")), PortraitFx.Rainbow) == 1f && L(PortraitFxMath.Targets(Out("Clear", sun: 0.1f, conditions: "DoubleRainbow")), PortraitFx.Rainbow) == 0f,
             "a rainbow by day, never in the dark");
         var snow = PortraitFxMath.Targets(Out("SnowGentle", snow: 0.6f, season: 3, temp: -4f));
-        C(Math.Abs(L(snow, PortraitFx.Snow) - 0.4f) < 0.001f && L(snow, PortraitFx.Whiteout) == 0f, "gentle snow by its strength, no whiteout");
+        C(Math.Abs(L(snow, PortraitFx.Snow) - 0.6f / 1.3f) < 0.001f && L(snow, PortraitFx.Whiteout) == 0f, "gentle snow about half, no whiteout");
+        C(PortraitFxMath.SnowLevel(1.2f, "SnowHard") > 0.9f && PortraitFxMath.SnowLevel(1.3f, "SnowHard") == 1f && PortraitFxMath.SnowLevel(0.6f, "Blizzard") == 1f && PortraitFxMath.SnowLevel(0f, "Blizzard") == 0f,
+            "hard snow near full and able to reach it, a blizzard full");
         C(L(PortraitFxMath.Targets(Out("VEE_Whiteout", snow: 1.5f)), PortraitFx.Whiteout) > L(PortraitFxMath.Targets(Out("Blizzard", snow: 1.5f)), PortraitFx.Whiteout)
           && L(PortraitFxMath.Targets(Out("Blizzard", snow: 1.5f)), PortraitFx.Whiteout) > 0f, "a whiteout thicker than a blizzard, both driven white");
-        C(L(PortraitFxMath.Targets(Out("SnowHard", snow: 1.5f, wind: 1.8f)), PortraitFx.Whiteout) > 0f && L(PortraitFxMath.Targets(Out("SnowHard", snow: 1.5f, wind: 0.5f)), PortraitFx.Whiteout) == 0f,
-            "hard snow in a gale whitens the air, in still air it doesn't");
+        C(L(PortraitFxMath.Targets(Out("SnowHard", snow: 1.2f, wind: 0.2f)), PortraitFx.Whiteout) > 0f && L(PortraitFxMath.Targets(Out("SnowHard", snow: 0.9f, wind: 0.2f)), PortraitFx.Whiteout) == 0f,
+            "the air whitened above three quarters of full, as the preview page did");
+        C(L(PortraitFxMath.Targets(Out("SnowHard", snow: 0.95f, wind: 1.8f)), PortraitFx.Whiteout) > 0f && L(PortraitFxMath.Targets(Out("SnowHard", snow: 0.95f, wind: 0.5f)), PortraitFx.Whiteout) == 0f,
+            "snow in a gale whitens the air, in still air it doesn't");
         float d1 = L(PortraitFxMath.Targets(Out("UnnaturalDarkness_Stage1", sun: 0f)), PortraitFx.Darkness), d2 = L(PortraitFxMath.Targets(Out("UnnaturalDarkness_Stage2", sun: 0f)), PortraitFx.Darkness);
         C(d1 > 0f && d2 > d1, "the anomaly's darkness, deeper at its second stage");
         C(L(PortraitFxMath.Targets(Out("UnnaturalDarkness_Stage2", sun: 0f)), PortraitFx.Moonlight) == 0f, "no moonlight in unnatural darkness");
@@ -99,7 +111,13 @@ public static class PortraitFxTests
             "cloud shadows on a cloudy day, not at night");
         C(L(PortraitFxMath.Targets(Out("Overcast")), PortraitFx.CloudShadows) == 0f, "no cloud shadows under a sky all overcast");
         int partly = Enumerable.Range(0, 200).Count(d => L(PortraitFxMath.Targets(Out("Clear", day: d)), PortraitFx.CloudShadows) > 0f);
-        C(partly > 40 && partly < 110, "about a third of clear days partly cloudy (" + partly + " of 200)");
+        C(partly > 70 && partly < 130, "about half of clear days partly cloudy (" + partly + " of 200)");
+        var greyDay = Out("Cloudy");
+        greyDay.skyCut = 0.35f;
+        var darkDay = Out("Cloudy");
+        darkDay.skyCut = 0.75f;
+        C(L(PortraitFxMath.Targets(greyDay), PortraitFx.CloudShadows) == 1f && L(PortraitFxMath.Targets(darkDay), PortraitFx.CloudShadows) == 0f,
+            "a cloudy day's own grey sky does not hide its cloud shadows, a sky dark enough to put the land all in shade does");
         C(PortraitFxMath.LowSun(0.4f) > 0.9f && PortraitFxMath.LowSun(0f) == 0f && PortraitFxMath.LowSun(1f) == 0f, "the low sun at dawn and dusk, not in the dark or at noon");
         C(PortraitFxMath.Morning(6f) && !PortraitFxMath.Morning(18f), "the low sun rises in the morning, sets in the evening");
         C(L(PortraitFxMath.Targets(Out(hour: 6f, sun: 0.4f, rain: 1.5f)), PortraitFx.LowSun) < L(PortraitFxMath.Targets(Out(hour: 6f, sun: 0.4f)), PortraitFx.LowSun), "the low sun weaker in rain");
@@ -141,6 +159,7 @@ public static class PortraitFxTests
         C(lv == 1f, "an effect settles on its strength");
         C(PortraitFxMath.Active(0f, 50) == 0 && PortraitFxMath.Active(1f, 50) == 50 && PortraitFxMath.Active(0.5f, 50) == 25 && PortraitFxMath.Active(0.02f, 50) >= 1,
             "pieces about by the effect's strength, at least one while it shows");
+        C(PortraitFxMath.Active(1f, 0) == 0 && PortraitFxMath.Active(0.5f, -3) == 0, "none for a version meant to have none");
 
         // ---------------- Versions ----------------
         foreach (PortraitFx fx in Enum.GetValues(typeof(PortraitFx)))
@@ -159,17 +178,20 @@ public static class PortraitFxTests
             "weather's versions by the spell of weather, the air's and the sky's by the day");
 
         // ---------------- Numbers they draw with ----------------
-        PortraitFxMath.RainDepth(1, 0, 0.2f, out int m0, out float s0, out float l0, out _, out float a0);
-        PortraitFxMath.RainDepth(1, 0, 1f, out int m1, out float s1, out float l1, out _, out float a1);
-        C(m0 == m1 && s1 > s0 && l1 > l0 && a1 > a0, "heavier rain: faster, longer, stronger drops (more of them by the level)");
-        PortraitFxMath.RainDepth(0, 0, 1f, out int far, out float sf, out _, out float wf, out _);
-        PortraitFxMath.RainDepth(2, 0, 1f, out int near, out float sn, out _, out float wn, out _);
-        C(far > near && sn > sf && wn > wf, "far rain many fine slow drops, near rain few, wide and fast");
+        PortraitFxMath.RainDepth(1, 0, 0.2f, out float s0, out float l0, out _, out float a0);
+        PortraitFxMath.RainDepth(1, 0, 1f, out float s1, out float l1, out _, out float a1);
+        C(s1 > s0 && l1 > l0 && a1 > a0 && PortraitFxMath.RainDrops(1, 0, 1f, 0f, 1.25f) > PortraitFxMath.RainDrops(1, 0, 0.2f, 0f, 1.25f),
+            "heavier rain: faster, longer, stronger drops, and more of them");
+        C(PortraitFxMath.RainDrops(2, 0, 0f, 0f, 1.25f) == 0f && PortraitFxMath.RainDrops(2, 0, 0.05f, 0f, 1.25f) < PortraitFxMath.RainDrops(2, 0, 0.1f, 0f, 1.25f) / 2f,
+            "the drops thin out to none as the rain goes");
+        PortraitFxMath.RainDepth(0, 0, 1f, out float sf, out _, out float wf, out _);
+        PortraitFxMath.RainDepth(2, 0, 1f, out float sn, out _, out float wn, out _);
+        C(sn > sf && wn > wf, "far rain fine and slow, near rain wide and fast");
         var shapes = new HashSet<string>();
         for (int v = 0; v < 6; v++)
         {
-            PortraitFxMath.RainDepth(1, v, 1f, out int mv, out float sv, out float lvv, out float wv, out float av);
-            shapes.Add(mv + "|" + sv.ToString("0.000") + "|" + lvv.ToString("0.000") + "|" + wv.ToString("0.0000") + "|" + av.ToString("0.000"));
+            PortraitFxMath.RainDepth(1, v, 1f, out _, out float lvv, out float wv, out float av);
+            shapes.Add(PortraitFxMath.RainDrops(1, v, 1f, 0f, 1.25f).ToString("0.0") + "|" + lvv.ToString("0.000") + "|" + wv.ToString("0.0000") + "|" + av.ToString("0.000"));
         }
         C(shapes.Count >= 5, "rain's versions differ in their drops (" + shapes.Count + ")");
 
@@ -215,15 +237,124 @@ public static class PortraitFxTests
         var storm = new float[PortraitFxMath.Count];
         storm[(int)PortraitFx.Rain] = 1f;
         C(PortraitFxMath.Vignette(calm) == 0f && PortraitFxMath.Vignette(storm) > 0.3f && PortraitFxMath.Vignette(storm) <= 0.42f && PortraitFxMath.Vignette(null!) == 0f,
-            "the corners shaded in weather and dim light, as the preview page's, never under a clear quiet sky");
+            "without the backdrop alive, the corners shaded only in weather and dim light");
+        C(PortraitFxMath.Corners(true, calm) == 0.45f && PortraitFxMath.Corners(true, storm) == 0.45f && PortraitFxMath.Corners(false, calm) == 0f,
+            "with the backdrop alive, the corners always shaded as the preview page's (0.45 at their darkest)");
         C(PortraitFxMath.ShimmerPixels(0.004f, 192f) >= 1.5f && Math.Abs(PortraitFxMath.ShimmerPixels(0.004f, 600f) - 2.4f) < 0.001f,
             "the heat's shimmer shows on the smallest portrait, at least as far as on the preview page");
         C(PortraitFxMath.ShimmerRows(300f, 1f) == 75 && PortraitFxMath.ShimmerRows(20f, 1f) == 24 && PortraitFxMath.ShimmerRows(4000f, 2f) == 90, "the shimmer in rows of about four pixels, 24 to 90");
-        C(PortraitFxMath.Slant(0f, 3f, 1, false) == 0f && PortraitFxMath.Slant(1f, 3f, 1, false) > PortraitFxMath.Slant(0.3f, 3f, 1, false) && PortraitFxMath.Slant(5f, 3f, 1, true) <= 62f,
-            "the slant grows with the wind, none in still air, never past 62 degrees");
+        C(PortraitFxMath.Slant(0f, 3f, 1, false) == 0f && PortraitFxMath.Slant(1f, 3f, 1, false) > PortraitFxMath.Slant(0.3f, 3f, 1, false) && PortraitFxMath.Slant(5f, 3f, 1, true) <= 65f,
+            "the slant grows with the wind, none in still air, never past 65 degrees");
         var gusts = Enumerable.Range(0, 200).Select(i => PortraitFxMath.Slant(1f, i * 0.1f, 1, true)).ToList();
         C(gusts.Max() - gusts.Min() > 5f, "the wind gusts");
         C(PortraitFxMath.SnowDrift(0f, 1f) == 0f && PortraitFxMath.SnowDrift(1.5f, 1f) > PortraitFxMath.SnowDrift(0.5f, 0.3f), "snow driven harder in a stronger wind");
+        // The preview page's own numbers (the player, 6 December 2026: "Please ensure all the effects are really shown exactly
+        // the way as in the preview as much as you can ... the whole atmosphere, it's much more realistic in this preview").
+        PortraitFxMath.PageRain(true, 1f, out float pc, out float ps, out float pl, out float pa, out float pw);
+        PortraitFxMath.PageRain(false, 1f, out float bc, out float bs, out float bl, out float ba, out float bw);
+        C(Near(pc, 240f) && Near(ps, 3.36f) && Near(pl, 0.0728f) && Near(pa, 0.62f) && Near(pw, 1f / 300f) && Near(bc, 144f) && Near(bs, 1.96f) && Near(bl, 0.0392f) && Near(ba, 0.341f)
+          && Near(bw, 1f / 450f), "the page's rain: 20 + 220 drops by strength in front and 0.6 of that behind, as fast, long, strong and wide as its");
+        bool shown = true;
+        foreach (float st in new[] { 0.3f, 0.6f, 1f })
+            foreach (float sl in new[] { 0f, 20f, 45f, 65f })
+                for (int d = 0; d < 4; d++)
+                {
+                    PortraitFxMath.PageRain(d == 2, st, out float count, out _, out float length, out _, out _);
+                    float seen = PortraitFxMath.RainDrops(d, 0, st, sl, 1.25f) * PortraitFxMath.RainSeen(sl, 1.25f, length);
+                    float want = count * PortraitFxMath.PageRainSeen * (d == 0 ? 0.55f : d == 1 ? 0.45f : 1f);
+                    shown &= Math.Abs(seen - want) < 0.01f * want + 0.01f && PortraitFxMath.RainDrops(d, 0, st, sl, 1.25f) <= PortraitFxMath.RainRoom(d, 1.25f);
+                }
+        C(shown, "as many drops over the picture as on the page at any strength and slant, in a pool with room for them");
+        C(Near(PortraitFxMath.RainDrops(0, 0, 0.7f, 30f, 1.25f) + PortraitFxMath.RainDrops(1, 0, 0.7f, 30f, 1.25f), PortraitFxMath.RainDrops(PortraitFxMath.RainBack, 0, 0.7f, 30f, 1.25f), 0.03f),
+            "the rain's two depths behind the person are the page's back layer, as one depth is for the rains of their own");
+        float SeenBySim(float slant, float tall, float length)
+        {
+            // The game's drops sent as FaceEngineFx sends them, counted where they show once the frame is turned.
+            var r = new Random(3);
+            PortraitFxMath.RainFrame(slant + PortraitFxMath.RainFrameRoom, tall, out float l, out float rr, out float tp, out float bt);
+            const int n = 300;
+            var x = new float[n];
+            var y = new float[n];
+            var k = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                x[i] = l + (rr - l) * (float)r.NextDouble();
+                y[i] = tp + (bt + length - tp) * (float)r.NextDouble();
+                k[i] = 0.8f + 0.4f * (float)r.NextDouble();
+            }
+            double ca = Math.Cos(slant * Math.PI / 180), sa = Math.Sin(slant * Math.PI / 180);
+            long seen = 0, all = 0;
+            for (int f = 0; f < 900; f++)
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    y[i] += 2f * k[i] / 60f;
+                    if (y[i] > bt + length * k[i])
+                    {
+                        x[i] = l + (rr - l) * (float)r.NextDouble();
+                        y[i] = tp - PortraitFxMath.RainEntry * (float)r.NextDouble();
+                    }
+                    if (f < 180) continue;
+                    all++;
+                    foreach (float along in new[] { 0f, 0.5f, 1f })
+                    {
+                        double u = x[i] - 0.5, w = (y[i] - along * length * k[i] - 0.5) * tall, X = u * ca - w * sa, Y = u * sa + w * ca;
+                        if (Math.Abs(X) <= 0.5 && Math.Abs(Y) <= 0.5 * tall)
+                        {
+                            seen++;
+                            break;
+                        }
+                    }
+                }
+            }
+            return seen / (float)all;
+        }
+        bool seenOk = true;
+        foreach (float sl in new[] { 0f, 30f, 60f })
+            seenOk &= Math.Abs(SeenBySim(sl, 1.25f, 0.07f) / PortraitFxMath.RainSeen(sl, 1.25f, 0.07f) - 1f) < 0.12f;
+        C(seenOk, "the share of the drops over the picture worked out as the drops are sent and turned");
+        var slants = Enumerable.Range(0, 2000).Select(i => PortraitFxMath.Slant(0.35f, i * 0.05f, 7, false)).ToList();
+        C(Math.Abs(slants.Average() - 18.05f) < 0.6f && slants.Max() - slants.Min() > 4f, "the rain slants as the page's: 0.9 radians for each 1 of wind (18 degrees at 0.35), in gusts (" + slants.Average().ToString("0.0") + ")");
+        C(Math.Abs(Enumerable.Range(0, 6).Average(v => PortraitFxMath.Motion(PortraitFx.Rain, v).slant)) < 3f, "the rain's versions lean either way about evenly, so on average the rain slants as the page's");
+        float many = Enumerable.Range(0, 6).Average(v => PortraitFxMath.RainDrops(2, v, 1f, 0f, 1.25f)) / PortraitFxMath.RainDrops(2, 0, 1f, 0f, 1.25f);
+        float drops = Enumerable.Range(0, 6).Average(v =>
+        {
+            PortraitFxMath.RainDepth(2, v, 1f, out _, out float len, out float wid, out float alp);
+            return len * wid * alp;
+        });
+        PortraitFxMath.RainDepth(2, 0, 1f, out _, out float len0, out float wid0, out float alp0);
+        C(Math.Abs(many - 1f) < 0.05f && Math.Abs(drops / (len0 * wid0 * alp0) - 1f) < 0.1f, "the rain's versions about the page's drops on average");
+        C(Near(PortraitFxMath.SnowDrift(0.35f, 0.5f), 0.14875f, 0.001f), "snow drifts as the page's: the wind times 0.1 and 0.65 more by strength, in widths a second");
+        PortraitFxMath.PageSnow(1f, out float snowCount, out float snowFall, out float smallest, out float biggest);
+        C(Near(snowCount, 360f) && Near(snowFall, 0.2f) && Near(smallest, 0.005f) && Near(biggest, 0.013f), "the page's snow: 30 + 330 flakes, falling (40 + 60) of 500 a second");
+        bool flakesOk = true;
+        foreach (float st in new[] { 0.3f, 0.46f, 0.75f, 1f })
+        {
+            PortraitFxMath.PageSnow(st, out float want, out _, out _, out _);
+            float got = PortraitFxMath.SnowFlakes(st, 1f, 1.25f) + PortraitFxMath.SnowSheetSeen(st, 1f, 1.25f);
+            flakesOk &= Math.Abs(got / want - 1f) < 0.15f && PortraitFxMath.SnowFlakes(st, 1f, 1.25f) >= 0.45f * want - 0.01f;
+        }
+        C(flakesOk && PortraitFxMath.SnowFlakes(0f, 1f, 1.25f) == 0f, "as many flakes as the page's, moving on their own and in its sheets, most on their own");
+        float corner = PortraitFxMath.CornerShade(0f, 0f, 1.25f), footCorner = PortraitFxMath.CornerShade(1f, 1f, 1.25f), side = PortraitFxMath.CornerShade(0f, 0.5f, 1.25f);
+        C(PortraitFxMath.CornerShade(0.5f, 0.45f, 1.25f) == 0f && PortraitFxMath.CornerShade(0.5f, 0.2f, 1.25f) == 0f && corner > 0.85f && corner < 0.95f && footCorner > 0.85f && side < 0.5f,
+            "the corners shaded as the page's gradient: clear over the middle, darkest in the corners (" + corner.ToString("0.00") + ")");
+        C(Near(PortraitFxMath.DarkAround(0.5f, 0.4f, 1.25f) * PortraitFxMath.PageDark, 0.25f) && Near(PortraitFxMath.DarkAround(0f, 0f, 1.25f), 1f)
+          && PortraitFxMath.DarkAround(0.5f, 0.6f, 1.25f) > PortraitFxMath.DarkAround(0.5f, 0.42f, 1.25f), "unnatural darkness as the page's: a quarter dark at the face, 0.93 half a width from it");
+        bool cloudsOk = true;
+        int cameRound = 0;
+        for (int i = 0; i < 3; i++)
+            for (int step = 0; step < 600; step++)
+            {
+                float run = step * 0.01f;
+                PortraitFxMath.CloudShadow(i, run, 9, 1f, 0f, 1.25f, out float x, out float y, out float r);
+                PortraitFxMath.CloudShadow(i, run + 0.01f, 9, 1f, 0f, 1.25f, out float x2, out _, out float r2);
+                cloudsOk &= r >= 0.5f && r <= 0.8f && y >= 0.1f && y <= 0.9f;
+                // Moving on with the wind, or coming round again only from out of sight to out of sight.
+                if (Math.Abs(x2 - x - 0.01f) < 0.001f) continue;
+                cameRound++;
+                cloudsOk &= x - r > 1f && x2 + r2 < 0f;
+            }
+        C(cloudsOk && cameRound > 3, "three cloud shadows as the page's, half to four fifths of the picture's width round, coming round again out of sight");
         var sunColours = new HashSet<string>();
         for (int v = 0; v < 6; v++)
         {
@@ -453,7 +584,7 @@ public static class PortraitFxTests
                  {
                      "PsychicRain", "VEE_FertileRainsGameCondition", "DoubleRainbow", "VEE_Whiteout", "UnnaturalDarkness", "VEE_LongNight", "Aurora", "Eclipse", "AA_Eclipse", "SunBlocker",
                      "DarkenedSkies", "ToxicFallout", "NuclearFallout", "RadioactiveFallout", "NoxiousHaze", "HeatWave", "AB_VolcanicHeatWave", "UnnaturalHeat", "HeatVentHeat", "VEE_Scorch",
-                     "Council_Hail", "Council_Fireflies"
+                     "Council_Hail", "Council_Fireflies", "VEE_RagingWind"
                  })
             C(math.Contains("\"" + name + "\"") && active.Contains("GameConditionDef " + name), "the condition " + name + " is read, and is in the player's active mods");
         foreach (var name in new[] { "QW_Leaf", "QW_FloatLeaf", "QW_Petal", "QW_Firefly", "QW_Moth", "QW_SnowBokeh", "QW_SnowNear" })
@@ -490,8 +621,19 @@ public static class PortraitFxTests
         C(!System.Text.RegularExpressions.Regex.IsMatch(fxs, @"\n {12,}(float|int|byte|Color|Color32|Texture2D)\[\]\[?\]? +\w+ *="),
             "nothing made each frame or for each piece: the looks are kept, not made again");
         C(!fxs.Contains("new Color("), "the effects' colours made as the interface asks");
-        C(fxs.Contains("PortraitFxMath.Strike(") && fxs.Contains("FxRainSheets(") && fxs.Contains("FxSnowSheet(") && fxs.Contains("PortraitFxMath.Vignette(")
-          && sprites.Contains("RainSheets") && sprites.Contains("SnowSheets"), "the strike's flicker, the rain's and snow's mass and the shaded corners drawn");
+        C(fxs.Contains("PortraitFxMath.Strike(") && fxs.Contains("FxSnowSheet(") && fxs.Contains("PortraitFxMath.Corners(BackdropAliveOn, lv)") && sprites.Contains("SnowSheets")
+          && !fxs.Contains("FxRainSheet") && !sprites.Contains("RainSheets"), "the strike's flicker, the snow's mass and the shaded corners drawn; the rain as the page's drops alone");
+        C(fxs.Contains("v.snowDown += ") && fxs.Contains("v.snowSide += ") && fxs.Contains("v.cloudRun += ") && fxs.Contains("FxFrac(v.snowDown"),
+            "the snow's sheets and the clouds carried on by running totals, so a change of wind or strength never makes them jump");
+        int front = fxs.IndexOf("private static void FxFront(", StringComparison.Ordinal), corners = fxs.IndexOf("PortraitFxMath.Corners(BackdropAliveOn, lv)", StringComparison.Ordinal),
+            near = fxs.IndexOf("FxFrontNear(local, v);", front, StringComparison.Ordinal);
+        C(front > 0 && near > front && corners > near, "the corners shaded last, over everything in front");
+        C(new[]
+          {
+              "FxPaint(20, 35, 90), 0.3f", "FxPaint(160, 110, 255), (0.08f + 0.05f * Mathf.Sin(t * 1.4f))", "FxPaint(120, 255, 160), (0.06f + 0.04f * Mathf.Sin(t * 1.2f))",
+              "FxPaint(110, 95, 80), 0.22f", "0.18f * dust", "FxPaint(130, 170, 40), 0.26f", "FxPaint(10, 8, 8), 0.39f", "FxPaint(255, 200, 120), 0.12f", "0.75f * f",
+              "FxPaint(20, 25, 35,", "FxPaint(255, 220, 150, Mathf.Clamp01(0.55f * a))"
+          }.All(fxs.Contains), "the page's colours and strengths over the picture: moonlight, the mods' weathers, toxic sky, eclipse, heat, lightning, clouds, the moths' light");
         return n;
     }
 }
