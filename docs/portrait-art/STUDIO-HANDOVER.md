@@ -57,6 +57,18 @@ doesn't work anymore". The two projects and who owns what:
 
 ### Changes since the handover (newest first)
 
+- **The heads worded from their pictures (6 December 2026).** All 185 rows of `heads.csv` have `looks` worded from
+  their own picture on the census's sheets (`head-01.png` to `head-04.png`), `wordedFrom` `picture` (a rebuild keeps
+  them, as for the hairstyles; `test_portrait_catalogue.py` checks it). The words say how the head looks from the front,
+  as a painter needs it: the outline, the jaw and chin, the crown, and what is not human (fur, bark, scales, plates, a
+  snout or muzzle, a third eye, no eyes, eye stalks, seams), as phrases without the sex (`gender` says it). The game's
+  plain human shapes read the same wherever a mod reuses them ("an oval head of average width with a rounded chin",
+  "... tapering to a pointed chin", "a head of average width with a broad, squarish jaw", "a narrow head ..."), then
+  what the mod's head adds after a semicolon (Alpha Genes' eyeless, silver, golden and deep black heads). None was
+  left: every picture was clear. Six heads on the sheets are not in `heads.csv` (newer than the player's collected
+  mods: VRE_Elongated_Male_Scaly, VRE_Elongated_Female_Scaly, VRE_BarkElongated, VRE_BarkElongated_Female,
+  VRE_Leatherskin_ElongatedHead, VRE_LeatherskinFemale_ElongatedHead) and are worded when they come in. No column
+  changed; `word` is as it was.
 - **`kinds.csv`'s lists from the census, and 21 hairstyles worded by their pictures (6 December 2026; the Studio's
   points 1 and 2).** `kinds.csv`'s `skins`, `hairColours`, `hair`, `beards` and `builds` are now written from what the
   census saw (`looks_census.py --write-kinds`; catalogue README, "The looks census"), in exactly the forms the planner

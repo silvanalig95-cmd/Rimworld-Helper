@@ -497,6 +497,22 @@ class LooksKinds(Tmp):
         self.assertEqual((rows['Elegant']['word'], rows['Elegant']['measured']), ('long', 'long'))
         self.assertEqual(gone, [('Gone',)])
 
+    def test_rebuilt_heads_keep_their_words_from_the_pictures(self):
+        # The heads were worded from the census's sheets on 6 December 2026: a rebuild from the collection keeps them.
+        old = [{'defName': 'Male_Wide', 'looks': 'a head of average width with a broad, squarish jaw',
+                'wordedFrom': 'picture', 'sheet': 'head-01.png#5', 'seen': '7'},
+               {'defName': 'Female_Wide', 'looks': 'old words', 'wordedFrom': 'name'}]
+        rows, gone = LC.merge_kept('heads', self.tables['heads'], old)
+        rows = {r['defName']: r for r in rows}
+        self.assertEqual((rows['Male_Wide']['looks'], rows['Male_Wide']['wordedFrom'], rows['Male_Wide']['sheet'],
+                          rows['Male_Wide']['seen']),
+                         ('a head of average width with a broad, squarish jaw', 'picture', 'head-01.png#5', '7'))
+        fresh = {r['defName']: r for r in self.tables['heads']}
+        self.assertEqual((rows['Female_Wide']['looks'], rows['Female_Wide']['wordedFrom']),
+                         (fresh['Female_Wide']['looks'], 'name'))   # worded here: worded again
+        self.assertEqual(rows['Male_Wide']['forcedBy'], fresh['Male_Wide']['forcedBy'])   # the def columns rebuilt
+        self.assertEqual(gone, [])
+
     def test_build_writes_every_table(self):
         cat = os.path.join(self.dir, 'catalogue')
         os.makedirs(cat)
