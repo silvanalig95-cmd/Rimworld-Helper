@@ -2796,7 +2796,7 @@ most sense." So, in this order, three builds at a time:
   has the research for them; is the doctor's fee right per tend, or better once a stay; should a camp with no bed (furs
   on the ground) also ask for the doctor; should Hospitality's guests also buy a meal or a drink by these rules; is a
   tent right only for a caravan with pack beasts or a titled one.
-  **Built (6 December 2026, NPC mind 7, the player's go): point 20, a camp's and a caravan's page in the inspect window.**
+  **Built (6 December 2026, released 0.440.0, NPC mind 7, the player's go): point 20, a camp's and a caravan's page in the inspect window.**
   A tab beside Story and Mood on everyone staying on the colony's land at peace with it (`UI/ITab_Pawn_Group.cs`, added to
   every humanlike race in `CouncilStartup.AddStoryTab`): "Camp" on a camp's people, "Group" on the game's visitors and
   caravans, Rimfolk's visits, envoys, feast guests, parties at the gate, Hospitality's guests, hired help and a war band

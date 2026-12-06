@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## A page for every camp and group
+
+*6 December 2026, version 0.440.0*
+
+- A Camp or Group tab on everyone staying on the colony's land shows who they are, how they stand toward the colony, and when they came and mean to leave, in words.
+- A camp's food, firewood and store room show as bars by the game's own icons, with what it needs and who of them is seeing to it.
+- Each person has a card with their portrait, what they are doing, their wants for the stay, a pill for their mood, and the colonists they like or avoid.
+- A caravan's page shows its beds for the night, its fire and who is on watch, and its goods by their icons.
+- A camp's page shows how thinned the trees and game around it are.
+- Each group's page keeps a timeline of what the colony was told during their stay.
+
 ## Visitors' nights and days, and their shopping
 
 *6 December 2026, version 0.439.0*
