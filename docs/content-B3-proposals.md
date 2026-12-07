@@ -5,7 +5,8 @@ gives the map's land, its life and its weather: the living land (the climate, th
 life and the ties), the weather and its page in the region window, hail and the odd years (the seasons' turns), the
 seasons' signs, Dynamic Atmosphere's sky, the weather's time in the times, plants and harvests, and Rimfolk's own
 animals of the land (the great herds, the pack alphas, the beast that stays, the omen animals). It does not repeat B1
-(visitors and camps) or B2 (the colonists' own lives). Nothing here is built.
+(visitors and camps) or B2 (the colonists' own lives). Nothing here is built, except the rule fixes R1 and R2
+(fixed 7 December 2026, not released yet).
 
 Each proposal deepens what is already there; none adds a new kind of event. Each one answers the four questions: what it
 changes on the map, who reacts, what the player and the colonists can do with it, and what follows from it. The list is
@@ -94,6 +95,20 @@ it barely does.
 
 ### R1. The land's animals from the land and the full mod pool (S)
 
+**Fixed** (7 December 2026, not released yet). The roles are `LandRolesMath` (`Nature/LandRolesMath.cs`, pure, linked
+in the tests): a deer of the rut (a grazer of 0.6 to 2.8 body size, no predator, no bird, named a deer, elk, moose,
+caribou, reindeer, stag, wapiti or antelope), an animal of the shore (a meat-eater of the water, no predator, with a
+seal's body or named a seal, otter or walrus), a bird of the fields (a small plant-eating bird of the land, no water
+bird, no predator) and a bear (a predator of 1.5 or more, named a bear). `WildLife.LandKind(map, role)`
+(`Nature/WildBook.cs`) picks one of the land's own kinds that fits, weighted as the land keeps them (`LandKinds`, with
+the biome's coastal animals for the seals at sea), and the names of before are the fallback
+(`LandRolesMath.Fallback`). Checked against the `active` rows of `races.tsv`, in the player's game the rut can name the
+deer, elk, caribou, moose, ancient deer, wastedeer and gigantelope (the Sanguine Deer, a predator, is left out); the
+seals the seal, sea lion, walrus, otter and sea otter; the crows the crow, goose, wild goose, sparrow, bluebird, quail
+and pheasant (the title is now "Birds on the new field", the text crows or geese by the kind); the fishing run's bear
+and the bear's den the grizzly, polar, black and short-faced bear and the toxbear. The den now asks, as the fishing
+run does, whether the season suits the bear (both use `HappeningWorker_FishRunning.Bear`).
+
 - **Deepens**: the rut, the seals at the fishing ground, the crows in the young crop, the fishing run's bear and the
   bear's den.
 - **What is wrong now**: each picks its animal from a short list of names, so the player's mods never take part and the
@@ -121,6 +136,20 @@ it barely does.
   beside `LandKinds`), and tests.
 
 ### R2. The words matched to the map: the first snow, the rut, the birds (S)
+
+**Fixed** (7 December 2026, not released yet). The first snow asks for snow falling or lying (`snow:1/2`) and for the
+winter's first snow to be new (one of the last two days snowy after ten without, from the weather book's days,
+`LandRolesMath.FirstSnowNew`), so its words stay true. It is not drawn while the calendar's first-snow day waits to
+come round, nor within a day of that day or the weather talk telling it (`WeatherBook.FirstSnowTold`, saved;
+`HappeningWorker_Setting.FirstSnowMayTell`). Its texts no longer say the snow came in the night or lies deep. The rut
+asks for a deer of the rut with two or more of it on the map (`HappeningSetting.wild` "deer", `RutKind`), names it
+and points the letter at the nearest; its hunt goes after that kind alone (`DilemmaEffect_HuntParty.eventKind`,
+`PlayCarry.ChooseGame`'s `only`) and is greyed out while none of it can be hunted safely (the ancient deer, larger than
+the game's safe hunt, never can). The birds come back only with the wild's flock: `WildMigrations.BirdsBack` keeps the
+kind and the day (`WildBook.birdsBackKind`, `birdsBackTick`, saved), the event may come as the flock arrives (half the
+time, by the good events' setting, in place of the flock's message) or in the three days after while some of it is on
+the map, names the birds by kind, and says they were seen in the air only with Quiet Wonders on (`[birdsFly]`), heard
+otherwise.
 
 - **What is wrong now**:
   - **The first snow** (`Council_Evt_FirstSnow`, `Council_Events_Land.xml:609`) needs only fall or winter and at
