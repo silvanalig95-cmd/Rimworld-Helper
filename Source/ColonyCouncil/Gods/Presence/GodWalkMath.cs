@@ -400,8 +400,11 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>The chance each hour, until it has once that day, that its weather comes.</summary>
+        /// <summary>The chance on a day that its weather comes (one day in four).</summary>
         public const float WeatherChance = 0.25f;
+
+        /// <summary>The chance each hour, until it has once that day, so that a whole day brings it <see cref="WeatherChance"/>.</summary>
+        public static readonly float WeatherHourChance = (float)(1.0 - Math.Pow(1.0 - WeatherChance, 1.0 / 24.0));
 
         /// <summary>Plants within this many cells grow on a little each hour it stands there (the green domains).</summary>
         public const float GrowCells = 3f;

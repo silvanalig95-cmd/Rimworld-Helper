@@ -90,6 +90,15 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, released 0.448.1; a review of the gods' releases 0.444.0, 0.445.0 and 0.448.0): five
+  small faults.** A walking god's weather came almost every day (25% each hour until it came); now 25% a day
+  (`GodWalkMath.WeatherHourChance`), as `docs/gods-walking.md` says. Its anger ignored the intentions' quiet and didn't
+  start one: it now waits while another god's quiet holds or its intention is to be left alone
+  (`GodIntentions.HeldBack`), and counts as its act (`Happened`, to punish). An intention that ended dropped the one it
+  was meant for, so the next it called (`Chain`) was never for them; the past arc keeps them while they live. A god's
+  doing at one home moved its arc at another (`Happened` now reads the arc as `Scale` does). Offerings were carried to a
+  defiled place; the day's offerings now go to the places that count (`Shrines.Of`). Tests: GodWalkTests,
+  GodIntentionsTests, GodPlacesTests.
 - **Done (7 December 2026, the player's go of 6 December; released 0.448.0): what a god walking on the map does.**
   The player, of Tamiu: "while she's cool and certainly having a godly presence, there isn't really any impact", and on
   6 December: "start off with the gods". Proposal A's eleven points (the held entry "what a god walking on the map

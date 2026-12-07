@@ -170,10 +170,25 @@ namespace ColonyCouncil
             var arc = b.ArcOf(g.id);
             if (arc != null && arc.home != key) arc = null;
             bool resting = arc == null && RestUntil(b, g) > now;
-            // Another god's act lately keeps this one waiting, except at its own festival (the colony called it).
-            bool quiet = b.lastActGod >= 0 && b.lastActGod != g.id && now - b.lastActAt < GodIntentionsMath.QuietDays * GenDate.TicksPerDay
-                         && arc?.cause != IntentCause.Festival;
+            bool quiet = Quiet(b, g, arc, now);
             return GodIntentionsMath.Scale(beat, arc?.stage ?? GodArcStage.None, arc?.intent ?? GodIntent.None, arc != null && (fits & arc.intent) != 0, resting, quiet, will);
+        }
+
+        /// <summary>Another god's act lately keeps this one waiting, except at its own festival (the colony called it).</summary>
+        private static bool Quiet(GodIntentionsBook b, God g, GodArc arc, int now) =>
+            b.lastActGod >= 0 && b.lastActGod != g.id && now - b.lastActAt < GodIntentionsMath.QuietDays * GenDate.TicksPerDay && arc?.cause != IntentCause.Festival;
+
+        /// <summary>
+        /// A shown god's own act on the map that no chance of the gate paces (the walking god's anger, GodWalk) waits as the
+        /// gate's acts do: through another god's quiet stretch, and while its intention here is to be left alone.
+        /// </summary>
+        public static bool HeldBack(God g, Map map)
+        {
+            var b = Book;
+            if (g == null || map == null || b == null) return false;
+            var arc = b.ArcOf(g.id);
+            if (arc != null && arc.home != Gods.HomeKey(map)) arc = null;
+            return GodIntentionsMath.HeldBack(Quiet(b, g, arc, Now), arc?.intent ?? GodIntent.None);
         }
 
         /// <summary>A happening of the gods' own (OwnHappenings, Between) came: its god's arc moves on.</summary>
@@ -205,6 +220,8 @@ namespace ColonyCouncil
                 noteBeat = beat;
                 noteAt = now;
                 var arc = b.ArcOf(g.id);
+                // A doing at another home leaves its arc here as it is (Scale reads it the same way).
+                if (arc != null && map != null && arc.home != Gods.HomeKey(map)) arc = null;
                 bool serves = arc != null && (fits & arc.intent) != 0;
                 if (beat == GodBeat.Act || beat == GodBeat.Herald)
                 {
@@ -420,7 +437,8 @@ namespace ColonyCouncil
             b.past.Add(arc);
             while (b.past.Count > GodIntentionsBook.MaxPast) b.past.RemoveAt(0);
             if (read && g != null && (arc.signs > 0 || arc.acted)) Read(arc, g);
-            arc.target = null;
+            // The one it was meant for stays on the past arc while they live: the next arc it calls (Chain) is for them too.
+            if (arc.target != null && (arc.target.Dead || arc.target.Discarded)) arc.target = null;
             arc.guesser = null;
         }
 

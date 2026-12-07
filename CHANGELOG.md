@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The gods, a first round of fixes
+
+*7 December 2026, version 0.448.1*
+
+- Fix: a walking god's weather came nearly every day; it now comes about one day in four, as meant.
+- Fix: a walking god's anger now waits out the gods' quiet after an act, and counts as an act itself.
+- Fix: when one of a god's purposes led to the next, the person it was meant for was lost; the next one now keeps them.
+- Fix: something a god did at one home no longer moved its purpose at another home.
+- Fix: daily offerings no longer go to a god's place that raiders defiled until it is cleansed.
+
 ## A god walking among you
 
 *7 December 2026, version 0.448.0*

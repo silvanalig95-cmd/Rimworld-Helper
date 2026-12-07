@@ -31,6 +31,19 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.448.1</version>
+        <date>7 December 2026</date>
+        <title>The gods, a first round of fixes</title>
+        <points>
+          <li>Fix: a walking god's weather came nearly every day; it now comes about one day in four, as meant.</li>
+          <li>Fix: a walking god's anger now waits out the gods' quiet after an act, and counts as an act itself.</li>
+          <li>Fix: when one of a god's purposes led to the next, the person it was meant for was lost; the next one now keeps them.</li>
+          <li>Fix: something a god did at one home no longer moved its purpose at another home.</li>
+          <li>Fix: daily offerings no longer go to a god's place that raiders defiled until it is cleansed.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.448.0</version>
         <date>7 December 2026</date>
         <title>A god walking among you</title>
