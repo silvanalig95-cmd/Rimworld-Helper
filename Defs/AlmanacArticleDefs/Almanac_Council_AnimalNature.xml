@@ -10,7 +10,7 @@
     <category>Council</category>
     <order>13</order>
     <summary>Every named or bonded animal has a temperament that shows on its card and in what it does on the map. The colony's animals make friends and feuds and grieve their dead, an old animal knows its handler again, and, with a magic mod or a psycaster in the colony, a few of them speak.</summary>
-    <tip>Select an animal: under its card's usual lines, its temperament, its friends and rivals, its grief and what it did lately. With RimHUD, whose panel takes the card's place, add Rimfolk's line "an animal's temperament" in its layout editor. None of this ever sends a letter or a message.</tip>
+    <tip>Select an animal: under its card's usual lines, its temperament, its friends and rivals, its grief and what it did lately. With RimHUD, whose panel takes the card's place, add Rimfolk's line "an animal's temperament" in its layout editor. None of this sends a letter, and only a bite on a visitor or a scuffle with a visitor's animal sends a message.</tip>
     <description>The colony's named and bonded animals each have a nature of their own. It is given once, leaning by their kind, and kept with the game: a dog leans loyal, a cat proud, a muffalo gentle, a thrumbo gentle and proud, a Pokémon by its types (fire brave and proud, ghost mischievous, psychic proud and curious). What a temperament means is something the animal really does on the map, never only words, and whoever sees it may say something about it. Its person, where a temperament needs one, is the one it is bonded to, its master, or else the colonist it is fond of (likelier one good with animals, one who loves them, a child or a kind soul, and the same one while they live there); its card says "fond of" whom. Only a bond or a master takes an animal into a fight with them.
 
 Friendships, rivalries and grief show the same way: where they sleep, who they follow, a nuzzle or a hiss in the log and over their heads, their cards, and what the colonists say and write in their journals. The parts follow "Pets as companions" (What's on, Strangers and creatures), each with a switch of its own beside it.</description>
@@ -39,6 +39,18 @@ Friendships, rivalries and grief show the same way: where they sleep, who they f
           <li>Friends or rivals not seen together for 40 days drift apart.</li>
           <li>A bonded animal whose person died and lies in a grave on the map goes to lie on the grave about every two and a half days for 60 days, then about every eight until 120; whoever loved the dead may say so and write it down. A friend of an animal that died misses it for 30 days, and goes to its grave if it has one.</li>
           <li>An animal sold, given away or released (or gone back to the wild) that meets its old handler again, two days to 120 days after, on whatever map, comes over to them with the game's own nuzzle, once in ten days at most. The handler says something, and writes the first time down.</li>
+        </points>
+      </li>
+      <li>
+        <heading>Strangers</heading>
+        <text>With "Animals' temperaments" on, the colony's animals take notice of the people and animals who come to the map, as often as "Animals' moments on the map" sets.</text>
+        <points>
+          <li>When a group of visitors, traders or guests comes onto the map, a dog of the colony that is awake and within 30 cells of them often runs over and stands barking at them a while, a few steps off, in the log and over its head.</li>
+          <li>A dog of the colony, or an animal with a temperament, near a visitor's animal may go over to it, at most once a day for the same two: the brave and the proud growl more, the mischievous and the curious play more, the rest mostly sniff each other; two of a family (two dogs) or a young one play more.</li>
+          <li>The colony's herd shies off from a visitor's predator that comes near it (a warg on a lead, a tamer's bear), up to four of them at a time.</li>
+          <li>A visitor's child may play with one of the colony's dogs. Visitors of the herders and the tamers pet the colony's livestock too, not only its pets.</li>
+          <li>An animal remembers a visitor who petted it for 120 days. When that visitor comes again, it often runs over to greet them, and someone near may say so.</li>
+          <li>A brave or proud animal, or a hunter by its kind, close to a visitor now and then growls at them, at most once in two days. If its person is within 20 cells and free, they call it off and it follows them away. If nobody does, it rarely nips the visitor, a small bite on a hand, an arm or a leg (about once in four or five years, within the harm budget), with a message, and their people remember it. Two animals that growl at each other and are not called off rarely scuffle, a bite or a scratch on each, with a message.</li>
         </points>
       </li>
       <li>

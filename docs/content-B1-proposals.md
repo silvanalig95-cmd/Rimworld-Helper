@@ -1,7 +1,8 @@
 # Content B1: the peoples' events and their visitors, asked the four questions (proposal, 7 December 2026)
 
 Part of the content pass "B, the same pass over each kind" (`docs/HANDOFF.md`): the peoples' events and the peoples'
-visitors and camps, the things the player meets most after the storyteller's own. Nothing here is built. Each proposal
+visitors and camps, the things the player meets most after the storyteller's own. Proposals 1 to 4 are built (7
+December 2026, not released; the HANDOFF entry "the visitors' gaps"); the rest is not. Each proposal
 deepens what is already there (no new kinds of events) and answers the four questions: what it changes on the map, who
 reacts, what the player and the colonists can do, and what follows. The list is ordered by how often the player would
 meet it, the most common first. The questions for the player are at the end, ready for the questions page.
@@ -93,6 +94,10 @@ colony-wide effects; in code `GiveThought`, `AddChronicle`, `FactionMemory.Note`
 
 ### 1. Each people's own ways at the colony (S to M)
 
+**Built** (7 December 2026, not released): as written, in `Visitors/IdleHoursWays.cs` (`IdleDoing.Ways` and `Kit`,
+`WaysKind`, `IdleHoursMath.WaysOf`); the good thoughts are `Rimfolk_VisitorLookedIn` and `Rimfolk_VisitorTookInterest`,
+the shop talk is the outsiders' talk on work (`OutsiderTalk.ComeOver`).
+
 - **Deepens**: the game's caravans and visitors of the 23 peoples, and their camps, in their free hours.
 - **On the map**: the seven callings without ways of their own get them, and a few of every calling's ways touch the
   colony's own things, where the colony has them: the Wheel's people look over worn furniture and tools and say what
@@ -113,6 +118,11 @@ colony-wide effects; in code `GiveThought`, `AddChronicle`, `FactionMemory.Note`
 
 ### 2. The colony's animals notice strangers (M)
 
+**Built** (7 December 2026, not released): as written, with the player's answer to question 5 (an animal already
+bad-tempered may also nip a visitor, at the harm budget's rate: `HarmKinds.StrangerNip`, a message, their people's
+"nipped"), in `Animals/StrangerAnimals.cs` and `StrangerAnimalsMath.cs`; an animal remembers a visitor who petted it
+for 120 days (`AnimalBook.visitorFriends`).
+
 - **Deepens**: every visitor, caravan, camp and event visitor that comes with animals or meets the colony's.
 - **On the map**: a dog barks at a group coming in at the edge (the log line and the sound over its head, as rivals do
   now); a colony dog and a visiting dog sniff, play or growl, by their tempers; a herd shies from a visiting predator
@@ -131,6 +141,9 @@ colony-wide effects; in code `GiveThought`, `AddChronicle`, `FactionMemory.Note`
 
 ### 3. While they wait at the gate (M)
 
+**Built** (7 December 2026, not released): as written, in `Visitors/VisitorGate.cs` and `VisitorGateMath.cs` (the
+colony's people coming over, the child's watch, keeping away) and `IdleGroup.Answer` (what they do, within eight cells).
+
 - **Deepens**: every peoples' event that brings a visitor (about 140 drawn), and all other Rimfolk events that hold a
   visitor for an answer.
 - **On the map**: a visitor held only by an open letter does something of their calling within about eight cells of the
@@ -146,6 +159,12 @@ colony-wide effects; in code `GiveThought`, `AddChronicle`, `FactionMemory.Note`
   `Visitors/IdleHoursMath.cs`, `Outsiders/OutsiderTalk.cs`, `Outsiders/OutsiderBook.cs`.
 
 ### 4. Armed guests stand when raiders come (M)
+
+**Built** (7 December 2026, not released): with the player's answer to question 4 (also the game's visitors and the
+caravans' guards), in `Visitors/GuestStand.cs` and `GuestStandMath.cs`. Unlike the plan, nobody moves to a lord of their
+own: the guests keep their group's lord and only their duty changes while the raid lasts (the game's hunting of
+enemies), so a visit and a caravan go on as before afterwards; the fallen waiting for a grave are kept in
+`VisitorTracker.fallen`.
 
 - **Deepens**: the peoples' event visitors at the gate (the Wardens, the Ashen Banner, guards and escorts), the game's
   visitors and, by question 4, the guards of trade caravans.

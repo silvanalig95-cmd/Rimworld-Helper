@@ -811,6 +811,10 @@ namespace ColonyCouncil
             NpcGiveTake.VisitorsHour();
             // Their nights by their means (NPC mind 3): beds laid out at dusk, packed at first light (Visitors/NpcNights.cs).
             NpcNights.Hour(book, groups.Where(kv => kv.Value.camp == null).Select(kv => (kv.Key, kv.Value.lord, kv.Value.people.Select(x => x.p).ToList())).ToList(), now);
+            // While they wait at the gate for the colony's answer, the colony's people come over now and then (content round B1, Visitors/VisitorGate.cs).
+            VisitorGate.Hour(now);
+            // A guest who fell standing with the colony, buried in one of its graves (Visitors/GuestStand.cs).
+            GuestStand.Hourly(now);
             // Gone between two looks without being seen to set off: what they remember is kept, quietly.
             foreach (var s in book.stays.Where(s => s != null && !s.leaving && now - s.seen > GenDate.TicksPerHour * 2).ToList())
                 Remember(book, s, NpcMindMath.Parting(s.mood, s.Met, s.Wants), now);

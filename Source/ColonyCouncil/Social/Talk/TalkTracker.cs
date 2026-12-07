@@ -133,6 +133,8 @@ namespace ColonyCouncil
                 {
                     CouncilLog.ErrorOnce("animals: the fight", e);
                 }
+                // Armed guests stand with the colony, the rest take cover (Visitors/GuestStand.cs); and stand down after.
+                GuestStand.Look();
             }
             if (!Sched.Hourly(t, Sched.Talk)) return;
             if (!Persona.On) return;

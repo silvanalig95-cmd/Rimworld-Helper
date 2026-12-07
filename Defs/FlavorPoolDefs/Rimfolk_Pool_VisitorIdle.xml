@@ -15,6 +15,12 @@
     their fire), buy (something they need, bought), dear (it costs more than they have), feed (a hungry beast of theirs fed
     from their pack), lightfire, laytent, layfurs, laybed (their night laid out at dusk), rent (a guest bed paid for), and
     packup (at first light).
+    Their calling's ways with the colony's things (content round B1, Visitors/IdleHoursWays.cs): waysmending (worn
+    furniture looked over), wayssignal (the comms console or a mast), waysrock (a drill or a rock face), waysnotices (the
+    blackboard), wayssky (the night sky), waysship (a shuttle or a ship part), waysmachines (the colony's mechanoids),
+    wayswalls (under a roof by a wall), wayssickbed (said to a colonist in a sickbed), waysgraves, waystree (a big old
+    tree), wayslamp (watching the hills at dusk for a signal lamp), ways (any of them), and kit (the things of their
+    calling seen to). And answerchild: said to a colony child who came to watch a visitor waiting for the colony's answer.
     Tagged by their people's age (theirLowtech, theirHightech) and calling (their:herders), as Rimfolk_VisitorLines, and
     another mod's people Rimfolk knows by their own tag (folk:darkelves, the Stormriders' dark elves: Rimfolk_ForeignPeoples).
   -->
@@ -185,6 +191,60 @@
         <li>[giveway] Go ahead, it's yours, I was only using it while it was free.</li>
         <li>[giveway] Sorry, I'll get out of your way.</li>
         <li>[giveway] Here, you have it, I'm done.</li>
+        <li>[ways] I'll have a look at this while I'm here.</li>
+        <li>[ways] At home this would be my job.</li>
+        <li>[waysmending] This one is worn, but a bit of work would keep it going for years.</li>
+        <li>[waysmending] The joints on this are loose, and I could fix that with the right tools.</li>
+        <li>[waysmending] Back home we'd strip this for parts, but it still has some use in it.</li>
+        <li>[wayssignal] Let's hear what's on the air today.</li>
+        <li>[wayssignal] I want to know if our towers can be heard from here.</li>
+        <li>[wayssignal] Someone on the line should be on this channel at this hour.</li>
+        <li>[waysrock] You can tell a lot about what's underneath from rock like this.</li>
+        <li>[waysrock] I'd like to know how deep this rock goes.</li>
+        <li>[waysrock] Back home we'd sink a test bore right about here.</li>
+        <li>[waysnotices] Let's see what's been posted here.</li>
+        <li>[waysnotices] Every town should have a board like this, so people know what's been decided.</li>
+        <li>[waysnotices] I always read the notices wherever I go.</li>
+        <li>[wayssky] Our ship is up there somewhere, and I like to find it when the sky is clear.</li>
+        <li>[wayssky] I know these stars better than any ground.</li>
+        <li>[wayssky] On a night like this you can see the ship's lights pass over.</li>
+        <li>[waysship] I like to see how other people keep their ships.</li>
+        <li>[waysship] This is decent work, whoever looks after it knows what they're doing.</li>
+        <li>[waysmachines] Your mechanoid moves well, so someone keeps it in good order.</li>
+        <li>[waysmachines] I'd like to watch this one work for a while.</li>
+        <li>[waysmachines] That joint is running a little stiff, but it's nothing serious.</li>
+        <li>[wayswalls] I feel better with a roof over my head and a wall at my back.</li>
+        <li>[wayswalls] The open sky still bothers me, so I'll stay in here a while.</li>
+        <li>[wayssickbed] How are you feeling today?</li>
+        <li>[wayssickbed] Let me have a look at that dressing.</li>
+        <li>[wayssickbed] Rest is the best thing for you now, so don't get up too soon.</li>
+        <li>[waysgraves] I'll stand with your dead for a while.</li>
+        <li>[waysgraves] These graves are well kept.</li>
+        <li>[waysgraves] Someone here still remembers these people, I can tell.</li>
+        <li>[waystree] This tree is older than anyone here.</li>
+        <li>[waystree] A tree this size only needs to be left standing.</li>
+        <li>[wayslamp] I'll watch the hills for the next tower's lamp.</li>
+        <li>[wayslamp] On a clear evening you can see a signal lamp a long way off.</li>
+        <li>[kit] I'll go through my things while there's time.</li>
+        <li>[kit] I might as well get my gear in order while we wait.</li>
+        <li>[kit,their:traders] Let me go over my accounts.</li>
+        <li>[kit,their:healers] I'll roll some fresh bandages while I have the time.</li>
+        <li>[kit,their:herders] This halter needs a new knot before we move on.</li>
+        <li>[kit,their:pilgrims] I'll say my beads while it's quiet.</li>
+        <li>[kit,their:scholars] I'll write this down while I still remember it.</li>
+        <li>[kit,their:fishers] This net won't mend itself.</li>
+        <li>[kit,their:sextons] The bell needs polishing after the road.</li>
+        <li>[kit,their:grovekeepers] My seedlings need water after the road.</li>
+        <li>[kit,their:salvagers] There's a good part in this pile somewhere.</li>
+        <li>[kit,their:linesmen] I need to write up the log before I forget anything.</li>
+        <li>[kit,their:drillers] These bits need a check before the next shift.</li>
+        <li>[kit,their:citizens] I'll make sure my papers are in order.</li>
+        <li>[kit,their:crew] I check my suit seals every day, it's a ship's rule.</li>
+        <li>[kit,their:mechanitors] This part has been running hot, so I'll have a look at it.</li>
+        <li>[kit,their:vaultfolk] I count our rations every day out of habit.</li>
+        <li>[answerchild] Hello there, have you come to see who we are?</li>
+        <li>[answerchild] You can watch, but don't touch anything in my pack.</li>
+        <li>[answerchild] We're waiting to hear from your colony, so I'm not going anywhere.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>

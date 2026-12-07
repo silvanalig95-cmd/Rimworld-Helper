@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A child of the colony walks over to a visitor waiting for the colony's answer and stands watching them a while
+       (content round B1, proposal 3, Source/ColonyCouncil/Visitors/VisitorGate.cs; JobDriver_AnimalLinger's walk and stay). -->
+  <JobDef>
+    <defName>Rimfolk_ChildWatchVisitor</defName>
+    <driverClass>ColonyCouncil.JobDriver_AnimalLinger</driverClass>
+    <reportString>watching a visitor.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <modExtensions>
+      <li Class="ColonyCouncil.AnimalLingerExtension">
+        <report>CC_Gate_Report_ChildWatch</report>
+      </li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- A guest who doesn't stand with the colony against raiders takes cover under a roof until the fight is over
+       (content round B1, proposal 4, Source/ColonyCouncil/Visitors/GuestStand.cs). -->
+  <JobDef>
+    <defName>Rimfolk_GuestCover</defName>
+    <driverClass>ColonyCouncil.JobDriver_GuestCover</driverClass>
+    <reportString>taking cover from the raid.</reportString>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+</Defs>

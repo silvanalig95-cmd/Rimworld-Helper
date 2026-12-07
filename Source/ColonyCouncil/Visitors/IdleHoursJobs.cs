@@ -144,6 +144,21 @@ namespace ColonyCouncil
                         key = "CC_Idle_Report_Buy";
                         thing = Place?.LabelShort;
                         break;
+                    case IdleDoing.Ways:
+                    {
+                        // Their calling's ways with the colony's thing (content round B1): the thing named, else the place's own words.
+                        var kind = (WaysKind)Mathf.Clamp(Form, 0, IdleHoursMath.WaysKinds - 1);
+                        key = "CC_Idle_Report_Ways_" + kind + (kind == WaysKind.Rock && Place is Building b && b.TryGetComp<CompDeepDrill>() != null ? "Drill" : "");
+                        thing = Place is Plant tree ? tree.def.label : Place is Building rock && rock.def.building != null && rock.def.building.isNaturalRock
+                            ? rock.def.label : Place is Pawn who ? who.LabelShort : Place?.def?.label;
+                        break;
+                    }
+                    case IdleDoing.Kit:
+                    {
+                        string calling = Peoples.CallingOf(pawn.Faction);
+                        key = calling != null && ("CC_Idle_Report_Kit_" + calling).CanTranslate() ? "CC_Idle_Report_Kit_" + calling : "CC_Idle_Report_Kit";
+                        break;
+                    }
                     case IdleDoing.Company:
                         // A child of theirs with one of the colony's children: playing, not keeping company (NPC mind 2).
                         if (pawn.DevelopmentalStage.Juvenile() && Other != null && Other.DevelopmentalStage.Juvenile())
@@ -252,6 +267,9 @@ namespace ColonyCouncil
             {
                 if (job.targetB.HasThing) this.FailOn(() => Place == null || !Place.Spawned || Place.IsBurning());
                 if (d == IdleDoing.Mend || d == IdleDoing.Sharpen) this.FailOn(() => !(job.targetC.Thing is Thing own) || own.Destroyed || own.ParentHolder == null);
+                // At their calling's ways: the one in the sickbed up again, or the mechanoid gone off about its work, ends it.
+                if (d == IdleDoing.Ways && Form == (int)WaysKind.Sickbed) this.FailOn(() => !(Place is Pawn sick) || !sick.InBed());
+                if (d == IdleDoing.Ways && Form == (int)WaysKind.Machines) this.FailOn(() => Place == null || !Place.Position.InHorDistOf(job.targetA.Cell, 6f));
                 // Someone of the colony wants the game, the seat or the place: they give it up before getting there.
                 var walk = Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
                 walk.AddPreTickIntervalAction(delta =>
@@ -328,13 +346,20 @@ namespace ColonyCouncil
                 }
                 nextBlow = Now + Rand.RangeInclusive(30, 90);
                 nextThrow = Now + 60;
+                // Their calling's ways or kit (content round B1): the one in the sickbed or a mechanoid's overseer takes it kindly,
+                // and one of the colony's people of the calling's own skill may come over to talk shop.
+                if (d == IdleDoing.Ways || d == IdleDoing.Kit) IdleHours.WaysBegun(pawn, d, job);
+                // A colony animal petted or played with by a visitor knows them again on their next visit (Animals/StrangerAnimals.cs).
+                if (d == IdleDoing.Pet && Other != null) StrangerAnimals.Petted(Other, pawn);
                 // A word by name to an old face, on the thing they came for, a grumble or a kind word (NpcMind): in place of the stint's own.
                 if (NpcMind.Begun(pawn, d, job, Other)) return;
                 if (!Rand.Chance(IdleHoursMath.LineChance(d))) return;
                 bool drink = d == IdleDoing.OwnDrug && IdleHours.DrugKind(job.thingDefToCarry) == OwnDrugKind.Drink;
                 bool watch = d == IdleDoing.Game && (IdleHours.JoyOf(Place?.def)?.watch ?? false);
-                // together: one of the colony's people they walked over to, or one of their own they sit down to a game with.
-                IdleHours.Say(pawn, IdleHoursMath.Moment(d, drink, watch, Form), d == IdleDoing.Company || d == IdleDoing.Cards ? Other : null);
+                // together: one of the colony's people they walked over to, or one of their own they sit down to a game with; at
+                // their calling's ways, the one in the sickbed or one of the colony's people beside them.
+                IdleHours.Say(pawn, IdleHoursMath.Moment(d, drink, watch, Form),
+                    d == IdleDoing.Company || d == IdleDoing.Cards ? Other : d == IdleDoing.Ways ? IdleHours.WaysListener(pawn, job) : null);
             }
             catch (Exception e)
             {
@@ -405,6 +430,29 @@ namespace ColonyCouncil
             if (d == IdleDoing.Cards && Form == 2 && Other != null && pawn.IsHashIntervalTick(300, delta)) FleckMaker.ThrowStone(pawn, Other.Position);
             // A blade drawn over a whetstone: a few sparks now and then.
             if (d == IdleDoing.Sharpen && Form == 0 && pawn.IsHashIntervalTick(240, delta)) FleckMaker.ThrowMicroSparks(pawn.DrawPos + pawn.Rotation.FacingCell.ToVector3() * 0.3f, map);
+            if (d == IdleDoing.Ways && Place != null && pawn.IsHashIntervalTick(420, delta)) WaysTouch(map);
+        }
+
+        /// <summary>
+        /// The touch of their calling's ways, now and then (Quiet Wonders' effects where it is on, else the game's own): a
+        /// little dust off the rock face, a leaf down from the Mossborn's tree, a memory over the graves the bell-keeper
+        /// stands at.
+        /// </summary>
+        private void WaysTouch(Map map)
+        {
+            var at = Place.DrawPos;
+            switch ((WaysKind)Mathf.Clamp(Form, 0, IdleHoursMath.WaysKinds - 1))
+            {
+                case WaysKind.Rock:
+                    if (!QuietWondersFx.Show(map, "QW_Dust", at, null, 0.6f)) FleckMaker.ThrowDustPuff(at, map, 0.4f);
+                    break;
+                case WaysKind.Tree:
+                    QuietWondersFx.Show(map, "QW_Leaf", at + new Vector3(Rand.Range(-0.6f, 0.6f), 0f, Rand.Range(0.4f, 1.2f)));
+                    break;
+                case WaysKind.Graves:
+                    if (!QuietWondersFx.Show(map, "QW_Memory", at, null, 0.7f)) FleckMaker.ThrowMetaIcon(pawn.Position, map, FleckDefOf.Meditating);
+                    break;
+            }
         }
 
         /// <summary>Blows at the target or at the air, and arrows at the archery target, each in its time.</summary>
@@ -528,8 +576,9 @@ namespace ColonyCouncil
             // The thing itself counts for a game, an instrument, the telescope, art, a shrine and a training target; at a fire,
             // a seat, a table, the water or under a roof only the place, since the colony's people come to a fire to cook at it
             // or feed it.
+            // At their calling's ways, the colony's thing itself: the console, the drill, the mechanoid, the one in the sickbed, the tree.
             bool thing = d == IdleDoing.Game || d == IdleDoing.Music || d == IdleDoing.Stars || d == IdleDoing.Art || d == IdleDoing.Pray
-                         || (d == IdleDoing.Train && Form == 0) || d == IdleDoing.Archery || d == IdleDoing.Buy;
+                         || (d == IdleDoing.Train && Form == 0) || d == IdleDoing.Archery || d == IdleDoing.Buy || d == IdleDoing.Ways && Place != null;
             bool found = IdleHours.ColonyWho(pawn.Map, thing ? Place : null, cell, out who);
             // A fisher of the colony's at the same water.
             if (!found && d == IdleDoing.Fish) found = IdleHours.ColonyWho(pawn.Map, null, job.targetB.Cell, out who);

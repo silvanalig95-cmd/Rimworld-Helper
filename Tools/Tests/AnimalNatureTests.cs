@@ -179,9 +179,9 @@ public static class AnimalNatureTests
 
         // Kept by id, never by reference (the handler aside).
         C(Regex.Matches(book, @"Scribe_References\.Look").Count == 1 && book.Contains("Scribe_References.Look(ref handler"), "the book keeps animals by id; only the handler by reference");
-        C(Regex.Matches(book, @"Scribe_Collections\.Look").Count == 4, "four collections saved: temperaments, ties, gone, and those kept from hunting (Animals/PetHunts.cs)");
+        C(Regex.Matches(book, @"Scribe_Collections\.Look").Count == 5, "five collections saved: temperaments, ties, gone, those kept from hunting (Animals/PetHunts.cs) and the visitors who petted them (Animals/StrangerAnimals.cs)");
         string estimate = File.ReadAllText(Path.Combine(root, "Tools", "save_estimate.py"));
-        foreach (var col in new[] { "marks", "ties", "gone", "keptHome" })
+        foreach (var col in new[] { "marks", "ties", "gone", "keptHome", "visitorFriends" })
             C(estimate.Contains("\"Animals/AnimalBook.cs:" + col + "\""), $"the save estimate models AnimalBook's {col}");
 
         // The hooks.

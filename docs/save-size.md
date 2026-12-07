@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 921; modelled: 921; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,579 KB** after a year, **4,538 KB** after two, **5,176 KB** after five.
+Saved collections found: 923; modelled: 923; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,543 KB** after two, **5,184 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -117,6 +117,7 @@ Rimfolk's part of the save, roughly: **3,579 KB** after a year, **4,538 KB** aft
 | `Nature/LandBook.cs:water` | LandMath.MaxWaterCells: cells the still water left or came over, with what each was, per home map | fixed | 360 | 360 | 360 | 8.8 |
 | `World/Notables.cs:letters` | letters and calls under way, PostMath.MaxOpen at once with the post (NotableMath.MaxOpen without); ended ones kept two days; the bringing flag while the writer carries one to the mailbag, cleared once in; the head a town's matter is passed on to | cap | 15 | 15 | 15 | 8.6 |
 | `Outsiders/OutsiderBook.cs:heard` | OutsiderTalkMath.HeardMax news heard, all towns, 60 days at most | fixed | 40 | 40 | 40 | 8.6 |
+| `Animals/AnimalBook.cs:visitorFriends` | visitors an animal knows again, StrangerAnimalsMath.MaxFriends at most, let go with the animal or after 120 days | cap | 18 | 36 | 60 | 8.2 |
 | `Storylines/Storylines.cs:lines` | running storylines (two at most) and those ended in the last StorylineBook.KeepEndedDays | cap | 4 | 6 | 6 | 8.2 |
 | `UI/Faces/PortraitKeeper.cs:creaturePicks` | the pictures chosen by hand for animals and creatures: at most 300, the earliest let go | cap | 18 | 36 | 90 | 7.9 |
 | `Quirks/Quirks.cs:quirks` | 2 per colonist, the dead and discarded dropped | colonists | 40 | 40 | 40 | 7.8 |
@@ -493,6 +494,7 @@ Rimfolk's part of the save, roughly: **3,579 KB** after a year, **4,538 KB** aft
 | `PlayOut/PlayOuts.cs:lines` | per play-out | fixed | 4 | 4 | 4 | 0.5 |
 | `PlayOut/PlayOuts.cs:moods` | per play-out | fixed | 4 | 4 | 4 | 0.5 |
 | `Services/ServiceBook.cs:guardBeds` | the colony's beds marked for hired guards, a barracks' worth; destroyed beds let go when saved | cap | 3 | 6 | 12 | 0.5 |
+| `Visitors/VisitorTracker.cs:fallen` | guests who fell standing with the colony against raiders, until buried or a month: GuestStandMath.MaxFallen at most | cap | 1 | 1 | 3 | 0.5 |
 | `Ailments/AilmentTracker.cs:carrying` | illnesses had now that an ailment may follow; let go when over, known pawns only | known | 6 | 6 | 8 | 0.4 |
 | `Building/LineRoutes.cs:list` | lines being laid again under the walls, one per net, kept only until their new lines stand | fixed | 3 | 3 | 3 | 0.4 |
 | `Calendar/CalendarWatch.cs:pendingCrops` | new crops until their first harvest (crop defs) | fixed | 5 | 5 | 5 | 0.4 |

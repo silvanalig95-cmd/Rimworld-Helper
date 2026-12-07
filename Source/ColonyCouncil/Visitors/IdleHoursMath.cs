@@ -73,7 +73,18 @@ namespace ColonyCouncil
         /// <summary>On watch: a caravan's guard at their turn by day, or the one at the group's fire at night (NPC mind 3).</summary>
         Watch,
         /// <summary>Something they need bought from the colony: a meal, a drink of an evening, feed for a hungry beast; at its market stall or from what lies in Hospitality's shopping area (NPC mind 3).</summary>
-        Buy
+        Buy,
+        /// <summary>
+        /// Their calling's ways with one of the colony's own things (content round B1, proposal 1): the Wheel's people look
+        /// over worn furniture, the Signal Line's stand at the comms console, the Deepwell Union's at a drill or a mined
+        /// face, the Lattice's beside the colony's mechanoids, the Hollow Fleet's watch the night sky or stand by a shuttle,
+        /// the Sunken Vault's keep under a roof by a wall, the Last Republic's read the colony's notices, the order's
+        /// hospitaller looks in on a colonist in a sickbed, the bell-keeper stands at the graves, the Mossborn at a big tree
+        /// (<see cref="IdleHoursMath.WaysOf"/>).
+        /// </summary>
+        Ways,
+        /// <summary>The things of their calling they carry, laid out and seen to where they stand: tools, goods, beads, notes, herbs, a net.</summary>
+        Kit
     }
 
     /// <summary>The kind of group a visitor is with, for their idle hours.</summary>
@@ -102,7 +113,43 @@ namespace ColonyCouncil
         /// <summary>The colony's hired hands and guards between their work and their watch, about their post.</summary>
         Hired,
         /// <summary>A war band standing by outside the colony while the enemy is out of its reach: what can be done where it stands, its weapons seen to.</summary>
-        WarBand
+        WarBand,
+        /// <summary>
+        /// A visitor held at their spot only by a question the colony still has open about them (a peoples' event's letter,
+        /// a stranger's): something of their own within a few steps of the spot, so the answer still finds them there
+        /// (content round B1, proposal 3).
+        /// </summary>
+        Answer
+    }
+
+    /// <summary>Which of the colony's things a calling's ways touch (IdleDoing.Ways).</summary>
+    public enum WaysKind
+    {
+        None,
+        /// <summary>The Wheel's people: worn furniture or a worn workbench, looked over for what wants mending.</summary>
+        Mending,
+        /// <summary>The Signal Line's: the comms console, a radio or a mast.</summary>
+        Signal,
+        /// <summary>The Deepwell Union's: a drill, or a mined-out face of rock.</summary>
+        Rock,
+        /// <summary>The Last Republic's: the colony's notices (a blackboard), else a table to sit and talk at.</summary>
+        Notices,
+        /// <summary>The Hollow Fleet's at night: the clear sky.</summary>
+        Sky,
+        /// <summary>The Hollow Fleet's by day: a shuttle or a ship part.</summary>
+        Ship,
+        /// <summary>The Lattice's: one of the colony's mechanoids.</summary>
+        Machines,
+        /// <summary>The Sunken Vault's: under a roof, against a wall.</summary>
+        Walls,
+        /// <summary>The order's hospitaller: a colonist in a sickbed.</summary>
+        Sickbed,
+        /// <summary>The bell-keeper: the colony's graves.</summary>
+        Graves,
+        /// <summary>The Mossborn: a big old tree.</summary>
+        Tree,
+        /// <summary>The Signal Line's at dusk where the colony has no console or mast: out under the sky, watching the hills for the next tower's lamp.</summary>
+        Lamp
     }
 
     /// <summary>What someone is in their group: the trader keeps near the trade, a caravan's guard stays on watch.</summary>
@@ -203,6 +250,9 @@ namespace ColonyCouncil
         public bool shop;
         /// <summary>One of their animals near them gone hungry, and feed of their own to give it.</summary>
         public bool hungryAnimal, ownFeed;
+
+        /// <summary>One of the colony's things their calling's ways touch is about them now (<see cref="IdleHoursMath.WaysOf"/>).</summary>
+        public bool ways;
     }
 
     /// <summary>
@@ -473,6 +523,7 @@ namespace ColonyCouncil
             if (f.group == IdleGroup.Waiting && !ForWaiting(d)) return "they wait at the gate for the colony's answer";
             if (f.group == IdleGroup.Indoors && !ForIndoors(d)) return "they keep to the room they were shown for the night";
             if (f.group == IdleGroup.WarBand && !ForWarBand(d)) return "they stand by, ready to fight";
+            if (f.group == IdleGroup.Answer && !ForAnswer(d)) return "they keep near their spot for the colony's answer";
             bool grown = !f.child;
             switch (d)
             {
@@ -552,7 +603,7 @@ namespace ColonyCouncil
                     // The game's visitors, a caravan's people and a party waiting the night at the gate sleep out (in what
                     // they carry, laid out at dusk: NpcNights); Rimfolk's visits, envoys, feast guests and Hospitality's guests
                     // have beds or a bedtime of their own.
-                    if (f.group != IdleGroup.GameVisit && f.group != IdleGroup.Caravan && f.group != IdleGroup.Waiting) return "their own beds or bedtime";
+                    if (f.group != IdleGroup.GameVisit && f.group != IdleGroup.Caravan && f.group != IdleGroup.Waiting && f.group != IdleGroup.Answer) return "their own beds or bedtime";
                     if (f.onWatch) return "their turn on watch";
                     return f.role != IdleRole.Plain ? "on duty (the trader stays up for the trade, a guard on watch)" : null;
                 case IdleDoing.Count:
@@ -571,6 +622,15 @@ namespace ColonyCouncil
                     if (f.role == IdleRole.Trader) return "the trader keeps to the trade";
                     if (f.onWatch) return "on watch";
                     return f.canHandle ? null : "can't carry it";
+                case IdleDoing.Ways:
+                    if (!grown) return "a child";
+                    if (f.role != IdleRole.Plain) return "on duty";
+                    return f.canSee ? null : "can't see";
+                case IdleDoing.Kit:
+                    if (!grown) return "a child";
+                    if (f.calling == null) return "of no calling with things to carry";
+                    if (f.role == IdleRole.Guard) return "on watch";
+                    return f.canHandle ? null : "can't use their hands";
                 default:
                     return null;
             }
@@ -753,6 +813,17 @@ namespace ColonyCouncil
                         case BuyNeed.Drink: return Evening(h) ? 1f : 0f;
                         default: return 0f;
                     }
+                case IdleDoing.Ways:
+                    // The Look found one of the colony's things for their calling's ways at this hour (WaysOf).
+                    if (!f.ways) return 0f;
+                    x = 1.2f;
+                    break;
+                case IdleDoing.Kit:
+                    if (night || h < 7) return 0f;
+                    // Waiting for an answer, the things of their calling are what they have to hand.
+                    x = f.group == IdleGroup.Answer ? 1f : 0.25f;
+                    if (Evening(h)) x *= 1.2f;
+                    break;
                 default:
                     return 0f;
             }
@@ -789,10 +860,75 @@ namespace ColonyCouncil
                     return d == IdleDoing.Company ? 1.3f : d == IdleDoing.Read ? 1.3f : 1f;
                 case "fishers":
                     return d == IdleDoing.Fish ? 3f : d == IdleDoing.Mend ? 1.3f : 1f;
+                // The seven callings that had no ways of their own (content round B1, proposal 1).
+                case "salvagers":
+                    // The Wheel's people: menders and tinkers, a game of cards between jobs.
+                    return d == IdleDoing.Mend ? 2f : d == IdleDoing.Carve || d == IdleDoing.Kit || d == IdleDoing.Cards ? 1.4f : 1f;
+                case "linesmen":
+                    // The Signal Line's: their logs kept, the line walked, the sky watched for the next tower's lamp.
+                    return d == IdleDoing.Write ? 1.5f : d == IdleDoing.Walk || d == IdleDoing.Stars || d == IdleDoing.Kit ? 1.3f : 1f;
+                case "drillers":
+                    // The Deepwell Union's: cards, a drink and a work song after a shift.
+                    return d == IdleDoing.Cards ? 1.6f : d == IdleDoing.OwnDrug || d == IdleDoing.Sing || d == IdleDoing.Kit ? 1.3f : d == IdleDoing.Art ? 0.7f : 1f;
+                case "citizens":
+                    // The Last Republic's: letters and reading, and talk with whoever will sit and talk.
+                    return d == IdleDoing.Write ? 2f : d == IdleDoing.Read || d == IdleDoing.Company ? 1.5f : d == IdleDoing.Art ? 1.3f : 1f;
+                case "crew":
+                    // The Hollow Fleet's: the stars, cards in the mess, their guns kept clean.
+                    return d == IdleDoing.Stars ? 2f : d == IdleDoing.Cards || d == IdleDoing.Sharpen ? 1.3f : 1f;
+                case "mechanitors":
+                    // The Lattice's: reading and notes, a part of their kit tuned; little time for animals.
+                    return d == IdleDoing.Read || d == IdleDoing.Kit ? 1.5f : d == IdleDoing.Write ? 1.3f : d == IdleDoing.Pet || d == IdleDoing.Animal ? 0.6f : 1f;
+                case "vaultfolk":
+                    // The Sunken Vault's: under a roof and seated, seldom out walking under the open sky.
+                    return d == IdleDoing.Shelter ? 1.5f : d == IdleDoing.Seat || d == IdleDoing.Read || d == IdleDoing.Kit ? 1.3f
+                        : d == IdleDoing.Walk || d == IdleDoing.Stars || d == IdleDoing.Nap ? 0.5f : 1f;
                 default:
                     return 1f;
             }
         }
+
+        /// <summary>
+        /// Which of the colony's things their calling's ways touch at this hour, or None (content round B1, proposal 1): the
+        /// Hollow Fleet's watch the sky at night and stand by a shuttle by day; the Signal Line's at the console into the
+        /// evening; the Sunken Vault's keep under a roof whenever they are up; the rest by day.
+        /// </summary>
+        public static WaysKind WaysOf(string calling, int hour)
+        {
+            bool day = Day(hour);
+            switch (calling)
+            {
+                case "salvagers": return day ? WaysKind.Mending : WaysKind.None;
+                case "linesmen": return day || Evening(hour) ? WaysKind.Signal : WaysKind.None;
+                case "drillers": return day ? WaysKind.Rock : WaysKind.None;
+                case "citizens": return day ? WaysKind.Notices : WaysKind.None;
+                case "crew": return StarHour(hour) ? WaysKind.Sky : day ? WaysKind.Ship : WaysKind.None;
+                case "mechanitors": return day ? WaysKind.Machines : WaysKind.None;
+                case "vaultfolk": return Night(hour) ? WaysKind.None : WaysKind.Walls;
+                case "healers": return day ? WaysKind.Sickbed : WaysKind.None;
+                case "sextons": return day ? WaysKind.Graves : WaysKind.None;
+                case "grovekeepers": return day ? WaysKind.Tree : WaysKind.None;
+                default: return WaysKind.None;
+            }
+        }
+
+        /// <summary>A calling with ways that touch the colony's own things.</summary>
+        public static bool HasWays(string calling) => WaysOf(calling, 12) != WaysKind.None || WaysOf(calling, 0) != WaysKind.None;
+
+        /// <summary>Furniture or a workbench worn enough for the Wheel's people to look it over (under 70 in 100).</summary>
+        public static bool WornForWays(int hitPoints, int maxHitPoints) => maxHitPoints > 0 && hitPoints < maxHitPoints * 0.7f;
+
+        /// <summary>
+        /// A colonist whose thing was looked at, or who lay in the sickbed, takes it kindly: they don't dislike the visitor and
+        /// either like them or the visitor's people are on good terms with the colony.
+        /// </summary>
+        public static bool TakenKindly(int opinion, int goodwill) => opinion >= 0 && (opinion > 0 || goodwill > 0);
+
+        /// <summary>The chance a colonist of the calling's own skill, free and near, comes over to talk shop as the stint begins.</summary>
+        public const float ShopTalkChance = 0.3f;
+
+        /// <summary>Their skill is enough to talk shop with the visitor: some years at it, or a passion for it.</summary>
+        public static bool TalksShop(int level, bool passion) => level >= 8 || passion && level >= 4;
 
         /// <summary>The doing that comes up for a roll in [0, 1) among the weights, or None when nothing fits.</summary>
         public static IdleDoing Pick(float[] weights, float roll)
@@ -822,8 +958,8 @@ namespace ColonyCouncil
         {
             if (g == IdleGroup.None) return 0f;
             float x = Night(hour) ? 0.8f : 0.96f;
-            // A party at the gate stands and waits for its answer part of the time.
-            if (g == IdleGroup.Waiting) return x * 0.8f;
+            // A party at the gate, or one held for an answer, stands and waits for it part of the time.
+            if (g == IdleGroup.Waiting || g == IdleGroup.Answer) return x * 0.8f;
             return g == IdleGroup.Hospitality ? x * 0.92f : x;
         }
 
@@ -919,6 +1055,29 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// What a visitor held for the colony's answer may do near their spot (content round B1, proposal 3): what a party
+        /// at the gate does, and the things of their calling (laid out, prayed over, written up), their calling's ways with
+        /// the colony's things close by, a book of their own; never off round the colony, so the answer finds them.
+        /// </summary>
+        public static bool ForAnswer(IdleDoing d)
+        {
+            if (ForWaiting(d)) return true;
+            switch (d)
+            {
+                case IdleDoing.Kit:
+                case IdleDoing.Ways:
+                case IdleDoing.Pray:
+                case IdleDoing.Read:
+                case IdleDoing.Write:
+                case IdleDoing.Company:
+                case IdleDoing.Pet:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>
         /// How far from their spot they go for it: the game's visitors about as far as they wander, Rimfolk's visits keep
         /// close, envoys about the colony, and Hospitality's guests over the colony's rooms and grounds (their guest area,
         /// when one is set, decides where).
@@ -940,12 +1099,17 @@ namespace ColonyCouncil
                 case IdleGroup.Indoors: return 6f;
                 case IdleGroup.Hired: return 10f;
                 case IdleGroup.WarBand: return 8f;
+                // Held for the colony's answer: within a few steps of the spot, where the answer finds them.
+                case IdleGroup.Answer: return AnswerReach;
                 default: return 0f;
             }
         }
 
         /// <summary>How far over the colony a guest of Hospitality's goes from where they stand.</summary>
         public const float HospitalityReach = 50f;
+
+        /// <summary>How far from their spot a visitor held for the colony's answer goes (about eight cells).</summary>
+        public const float AnswerReach = 8f;
 
         /// <summary>
         /// How good a place is for them, lower better: near rather than far (by their reach), somewhere other than the room
@@ -1000,6 +1164,8 @@ namespace ColonyCouncil
                 case IdleDoing.Watch: return (1500, 3000);
                 // A look over what lies there before it is bought.
                 case IdleDoing.Buy: return (250, 500);
+                case IdleDoing.Ways: return (900, 1800);
+                case IdleDoing.Kit: return (1000, 2000);
                 default: return (600, 1200);
             }
         }
@@ -1054,10 +1220,16 @@ namespace ColonyCouncil
                     return 3;
                 case IdleDoing.Walk:
                     return 4;
+                // Their calling's ways: one form for each of the colony's things they touch (WaysKind).
+                case IdleDoing.Ways:
+                    return WaysKinds;
                 default:
                     return 1;
             }
         }
+
+        /// <summary>How many kinds of the colony's things a calling's ways touch, None counted.</summary>
+        public static readonly int WaysKinds = Enum.GetValues(typeof(WaysKind)).Length;
 
         /// <summary>The forms of a read: the colony's book where it lies, or one of their own.</summary>
         public const int ReadColony = 0, ReadOwn = 1;
@@ -1121,6 +1293,8 @@ namespace ColonyCouncil
                 case IdleDoing.Mind: return "trade";
                 case IdleDoing.Watch: return form == WatchNight ? "nightwatch" : "guard";
                 case IdleDoing.Buy: return "buy";
+                case IdleDoing.Ways: return form <= 0 || form >= WaysKinds ? "ways" : "ways" + ((WaysKind)form).ToString().ToLowerInvariant();
+                case IdleDoing.Kit: return "kit";
                 default: return null;
             }
         }
@@ -1132,6 +1306,8 @@ namespace ColonyCouncil
             {
                 case IdleDoing.Company: return 0.5f;
                 case IdleDoing.Pet: return 0.4f;
+                // Their calling's ways with the colony's things: said more often, so the touch is seen.
+                case IdleDoing.Ways: return 0.4f;
                 case IdleDoing.Chat:
                 case IdleDoing.Nap:
                 case IdleDoing.Sleep:
