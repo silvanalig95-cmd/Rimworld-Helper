@@ -164,7 +164,9 @@ namespace ColonyCouncil
         /// <summary>Nothing left they could do for a while (no materials, nothing to build): they went home.</summary>
         Idle,
         /// <summary>Carriers lost the load on the road.</summary>
-        Robbed
+        Robbed,
+        /// <summary>The last of them left the band to join the colony (Guards.TakeIn): nobody is left to serve.</summary>
+        Joined
     }
 
     /// <summary>Where a request stands. Saved by number: new ones go at the end.</summary>

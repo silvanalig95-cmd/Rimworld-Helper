@@ -186,6 +186,8 @@ public static class HiredWorkTests
         C(hands["HandsCamp.cs"].Contains("var at = Open(post, lord.Map);"), "hired hands keep about open ground near their post, not a wall");
         C(keyed.ContainsKey("CC_Work_End_Left") && hands["Hands.cs"].Contains("end == HireEnd.Gone && Hired.Alive(c).Count > 0 ? \"Left\""),
             "hired help gone from the land: fallen or left, said apart");
+        C(keyed.ContainsKey("CC_Work_End_Joined") && keyed["CC_Work_End_Joined"].Contains("joined the colony") && !keyed["CC_Work_End_Joined"].Contains("did not live"),
+            "the last of them taken into the colony: said as joined, not as fallen");
         foreach (var errand in new[] { "Sell", "Deliver", "Buy" })
         foreach (var part in new[] { "CC_Work_Haul_End_Done_", "CC_Work_Haul_End_Robbed_", "CC_Work_Haul_SetOut_", "CC_Work_Done_Haul_", "CC_Work_About_Haul_", "CC_Work_Win_Errand_" })
             C(keyed.ContainsKey(part + errand), "a carriers' errand said: " + part + errand);

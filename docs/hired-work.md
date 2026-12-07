@@ -204,6 +204,8 @@ button. A preview of the board and the bounty window, from sample data: `docs/se
   both ways with one of the colony, their people defeated, a life the colony's doctor saved), at the evening hour once a
   week a chance of 5 in 100; once a contract, once in 120 days at the colony. A letter (`ChoiceLetter_HiredStay`, recorded in
   the answers' log as "hired"): take them in (they join the game's way, `Arrivals.Join`) or let them serve on. Never bought.
+  One taken in is counted as joined (`ServiceContract.joined`), never as fallen; when it is the last of them (a doctor, a
+  master or a tamer comes alone), the contract ends there, said as joined (`HireEnd.Joined`), with what was earned paid.
 
 ## Escorts for a caravan or an expedition
 

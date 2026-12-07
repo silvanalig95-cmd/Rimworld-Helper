@@ -93,6 +93,14 @@ public static class HiredDefenceTests
             "content enough, they renew; sour, they give it up");
         C(!HiredMath.TooManyLost(3, 1) && HiredMath.TooManyLost(3, 2) && HiredMath.TooManyLost(4, 2) && !HiredMath.TooManyLost(0, 0), "half of them fallen, they end it");
         C(HiredMath.Hopeless(1000f, 300f) && !HiredMath.Hopeless(600f, 300f) && !HiredMath.Hopeless(0f, 0f) && !HiredMath.Hopeless(float.NaN, 100f), "a fight three times their side's strength is hopeless");
+        // The review of 7 December 2026: the last of a band (a lone doctor, master or tamer, or a guard the last one standing)
+        // taken into the colony was counted fallen an hour later ("has died", their spirits down) and the contract ended as if
+        // they had not lived through it.
+        C(HiredMath.Fell(0, 3, 2) == 1 && HiredMath.Fell(2, 3, 2) == 2 && HiredMath.Fell(0, HiredMath.ServingAfterJoin(1), 0) == 0
+          && HiredMath.Fell(0, HiredMath.ServingAfterJoin(3), 2) == 0 && HiredMath.Fell(-1, 0, -1) == 0, "one who joined the colony is never counted fallen");
+        C(HiredMath.ServingAfterJoin(1) == 0 && HiredMath.ServingAfterJoin(4) == 3 && HiredMath.ServingAfterJoin(0) == 0
+          && HiredMath.Came(HiredMath.ServingAfterJoin(4), 1) == 4 && HiredMath.Came(-1, -1) == 0, "those who came are those serving and those who joined");
+        C(HiredMath.Goodwill(HireEnd.Joined, true) == 0 && (int)HireEnd.Joined == 13, "the last of them joined: neither kept nor broken, the ending saved at the end");
 
         // ================= How it ends =================
 
@@ -185,6 +193,11 @@ public static class HiredDefenceTests
         C(guards.Contains("OutsiderTend.Send(") && File.ReadAllText(Path.Combine(svc, "GuardBillets.cs")).Contains("Rimfolk_TendOutsider"), "the colony's doctor on asking; their own tend a comrade down");
         C(Regex.Matches(all, @"Guards\.TakeIn\(").Count == 1 && File.ReadAllText(Path.Combine(svc, "HiredStay.cs")).Contains("Guards.TakeIn(c, who)"),
             "joining only by the letter's answer, never bought");
+        C(guards.Contains("c.fighters = HiredMath.ServingAfterJoin(c.fighters);") && guards.Contains("c.joined++;") && guards.Contains("Hands.End(c, HireEnd.Joined)")
+          && guards.Contains("else End(c, HireEnd.Joined)") && guards.Contains("HiredMath.Came(c.fighters, c.joined).Named(\"COUNT\")")
+          && File.ReadAllText(Path.Combine(svc, "Hands.cs")).Contains("end == HireEnd.Joined ? \"Joined\"") && File.ReadAllText(Path.Combine(svc, "ServiceBook.cs")).Contains("Scribe_Values.Look(ref joined, \"joined\")")
+          && Regex.Matches(all, @"HiredMath\.Fell\(c\.fellSeen, c\.fighters, Hired\.Alive\(c\)\.Count\)").Count == 2,
+            "the last of them taken in ends the contract as joined, said apart, never as fallen");
         C(!all.Contains("drafter.Drafted = true") && !Regex.IsMatch(all, @"SetFaction\(Faction\.OfPlayer") && !all.Contains("guest.SetGuestStatus(Faction.OfPlayer"),
             "hired people are never the colony's to command");
         C(guards.Contains("CampAnswers.Carry(") || File.ReadAllText(Path.Combine(svc, "Hired.cs")).Contains("CampAnswers.Carry("), "wages carried out to their camp's fire");

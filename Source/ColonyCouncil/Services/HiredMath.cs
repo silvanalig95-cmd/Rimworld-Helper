@@ -140,6 +140,18 @@ namespace ColonyCouncil
         /// <summary>They have lost too many of their own to go on.</summary>
         public static bool TooManyLost(int came, int fell) => came > 0 && fell > 0 && fell >= Math.Max(1, (int)Math.Ceiling(came * ServiceMath.LosesTooMany));
 
+        /// <summary>
+        /// How many of them fell: those serving less those alive (a fallen one's record may be let go with their body), never
+        /// fewer than counted. One who joined the colony is no longer serving, so is never counted fallen.
+        /// </summary>
+        public static int Fell(int fellSeen, int serving, int alive) => Math.Max(Math.Max(0, fellSeen), serving - Math.Max(0, alive));
+
+        /// <summary>Those serving once one of them has joined the colony (Guards.TakeIn): one fewer, none when the last joins.</summary>
+        public static int ServingAfterJoin(int serving) => Math.Max(0, serving - 1);
+
+        /// <summary>Those who came: those serving and those who joined the colony (the guards' end letter's "came").</summary>
+        public static int Came(int serving, int joined) => Math.Max(0, serving) + Math.Max(0, joined);
+
         // ================= A hopeless fight =================
 
         /// <summary>Against this many times their side's strength, going out to fight is hopeless: they hold their post instead.</summary>

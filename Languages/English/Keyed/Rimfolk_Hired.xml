@@ -212,6 +212,7 @@
   <CC_Hire_Guards_End_Done>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_Done>
   <CC_Hire_Guards_End_Idle>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_Idle>
   <CC_Hire_Guards_End_Robbed>The contract with {PEOPLE} has ended.</CC_Hire_Guards_End_Robbed>
+  <CC_Hire_Guards_End_Joined>The last of the guards of {PEOPLE} has joined the colony, so none of them is left to serve and the contract is over. {COUNT} came and {FELL} fell; {PAID} was paid in all.</CC_Hire_Guards_End_Joined>
 
   <!-- The bed's button -->
   <CC_Hire_Bed_Label>For hired help</CC_Hire_Bed_Label>
@@ -236,6 +237,7 @@
   <CC_Hire_Escort_End_Done>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Done>
   <CC_Hire_Escort_End_Idle>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Idle>
   <CC_Hire_Escort_End_Robbed>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Robbed>
+  <CC_Hire_Escort_End_Joined>The escort of {PEOPLE} has ended.</CC_Hire_Escort_End_Joined>
 
   <!-- One of them asks to stay -->
   <CC_Hire_Stay_Label>{PAWN} asks to stay</CC_Hire_Stay_Label>

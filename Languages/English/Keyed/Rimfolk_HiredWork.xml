@@ -343,6 +343,7 @@
   <CC_Work_End_Betrayed>The colony turned on {WHO} of {PEOPLE}, or their people are at war with it now. They are leaving, and their people will remember the broken contract.</CC_Work_End_Betrayed>
   <CC_Work_End_Robbed>{WHO} of {PEOPLE} are gone. They {DONE}; {PAID} was paid in all.</CC_Work_End_Robbed>
   <CC_Work_End_Gone>{WHO} of {PEOPLE} did not live through their stay on the colony's land, and the contract is over. They {DONE}; {PAID} was paid in all.</CC_Work_End_Gone>
+  <CC_Work_End_Joined>The last of those {PEOPLE} sent has joined the colony, so none of them is left to work and the contract is over. They {DONE}; {PAID} was paid in all.</CC_Work_End_Joined>
   <CC_Work_End_Left>{WHO} of {PEOPLE} left the colony's land before their time was over, and the contract is over. They {DONE}; {PAID} was paid in all.</CC_Work_End_Left>
   <CC_Work_Haul_SetOut_Sell>{WHO} of {PEOPLE} are coming to the gate for {LOAD} and will sell it in {TOWN}.</CC_Work_Haul_SetOut_Sell>
   <CC_Work_Haul_SetOut_Deliver>{WHO} of {PEOPLE} are coming to the gate for {LOAD} and will take it to {TOWN}.</CC_Work_Haul_SetOut_Deliver>
