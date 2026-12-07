@@ -29,6 +29,28 @@ The same evening the player started content work (CLAUDE.md, "The player's go, 6
 places (the eight proposals and the camera rule) and how they act (intentions, character, selective pacing, weight;
 `docs/gods-intentions.md`), built by helpers in worktrees.
 
+**The player's answers of 7 December 2026 (the questions page, 46 of 47 answered; the looks census still "remind me
+later").** Kept as built: the gods' pace, quiet, rest, guesses and festivals; the places' wait, mood and defiling; the
+walking god's answers, want, animal and vanishing body; the contractors' rate, road, hands at home, fighters by ask, no
+guide; the times' messages at the start and height, the quiet time's message, 24 kept, signs only in what people say,
+the war's threats, the setting's labels; the camps' fair, talk rate, feasts, hunts, fair buying, game visitors (for
+0.441.0); the effects window as it is. Changed: an on/off switch for other peoples' asks (`lendAsks`), the founding gift
+cheaper (half: 20 to 300 silver), both in 0.448.3; the times' four favourites lean further, the after stage gets its own
+message and every Chronicle season its heading (in the times' storylines piece). Round B1: "All of them", the visitors'
+gaps first (1 to 4), one known face per people, a refusal remembered lightly, the game's visitors and caravan guards also
+stand in raids, a bad-tempered animal may also nip a visitor, onlookers rarely a small burn or bruise, the dead's tree felt
+by friends and remembered by the Mossborn; 1 to 4 built by a helper, 5 to 13 after.
+**The player's request of 7 December 2026 (go): the times' variants, storylines and sequences.** "Please work on
+enhancing the times also, with further variants/"storylines"/sequences added." And: "The times should also have kind of
+some thought behind them, why certain things happen, and I guess also in what sequence and order. Not just because they're
+thematically fitting only. So for example ... A Manhunter pack and a Mad Animal. I mean, yeah, okay, these fit together,
+but it should also have a reason why they occur, why there is a Manhunter pack, why there is also a Mad Animal, some kind
+of overarching explanation and meaning to all of these different events or times. But overall, I really like the
+direction we're going." On the style: "We can try a more creative one as you normally do, but we might have to revert
+back to a more descriptive one instead if it still sounds weird and AI generated" (CLAUDE.md, under the plain-text rule).
+Built by a helper in a worktree: each time's variants with a cause that explains its events and their order, beats
+(opening with the cause, a turning point, endings that go more than one way by what happened), sequences by cause.
+
 **Where things stand.** The newest release is the top round of `Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml` (and
 `About/About.xml`'s modVersion); on 2 December 2026 it went from 0.346.0 to 0.376.0 and beyond, pushed on
 `claude/peaceful-maxwell-rpqlwu` (that session's branch) and on `claude/charming-pasteur-9qbjle` (the branch CLAUDE.md

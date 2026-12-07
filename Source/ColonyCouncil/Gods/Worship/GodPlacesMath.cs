@@ -224,15 +224,16 @@ namespace ColonyCouncil
         // ================= The founding gift =================
 
         /// <summary>
-        /// What the founding gift is worth, in silver: about three of the colony's everyday gifts, more for a richer colony
-        /// (its wealth, from 0.8 to 2 times) and a later age (a tribe's 0.8 to a spacer colony's 1.6), from 40 to 600.
+        /// What the founding gift is worth, in silver: about one and a half of the colony's everyday gifts, more for a richer
+        /// colony (its wealth, from 0.8 to 2 times) and a later age (a tribe's 0.8 to a spacer colony's 1.6), from 20 to 300.
+        /// The player's answer of 7 December 2026 on the first worth (three everyday gifts, 40 to 600): "Cheaper".
         /// </summary>
         public static float FoundingWorth(int colonists, float wealth, int age)
         {
             float everyday = WorshipMath.OfferingValueTarget(Math.Max(1, colonists));
             float means = Math.Max(0.8f, Math.Min(2f, 0.8f + Math.Max(0f, wealth) / 100000f));
             float era = age <= 0 ? 0.8f : age == 1 ? 1f : age == 2 ? 1.3f : 1.6f;
-            return Math.Max(40f, Math.Min(600f, 3f * everyday * means * era));
+            return Math.Max(20f, Math.Min(300f, 1.5f * everyday * means * era));
         }
 
         /// <summary>A founding gift must come to at least this share of its worth: a gift of real value, not a token.</summary>

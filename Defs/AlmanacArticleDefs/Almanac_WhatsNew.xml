@@ -31,6 +31,16 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.448.3</version>
+        <date>7 December 2026</date>
+        <title>Your answers: a switch and a cheaper gift</title>
+        <points>
+          <li>A new setting, Other peoples ask for the colony's people, turns off the letters asking to hire your colonists; your own offers on the Hired help board stay either way.</li>
+          <li>A god's founding gift costs about half what it did: about one and a half of the colony's everyday offerings, 20 to 300 silver by its wealth and age.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.448.2</version>
         <date>7 December 2026</date>
         <title>The colony's people for hire, fixes</title>

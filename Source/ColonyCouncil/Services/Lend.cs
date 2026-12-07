@@ -289,6 +289,7 @@ namespace ColonyCouncil
         public static void AskRoll(ServiceBook b, int now)
         {
             if (b == null || now < LendMath.FirstAskDay * LendMath.DayTicks) return;
+            if (!(ColonyCouncilMod.Settings?.lendAsks ?? true)) return;
             if (b.lastLendAsk >= 0 && now - b.lastLendAsk < LendMath.AskGapDays * LendMath.DayTicks) return;
             if (b.requests.Any(r => r != null && r.Live && r.kind == HiredWork.Lend && r.unasked)) return;
             if (!Tell.CanAsk) return;

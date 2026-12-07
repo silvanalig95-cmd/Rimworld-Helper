@@ -99,6 +99,10 @@ Work in progress and the next steps are in `docs/HANDOFF.md`: read it first.
   council's questions, camps, world events) the flavour style of before the pass is kept, and new text written for them
   takes that style, still true to what happens on the map. The plain rule holds for the rest: event cards, messages and
   the interface, advice, encounters, missions, decrees and seats, the gods' cards and messages, the Almanac, What's new.
+  The times (the player, 7 December 2026, on their storylines): "I'm open to what you suggest. We can try a more creative
+  one as you normally do, but we might have to revert back to a more descriptive one instead if it still sounds weird and
+  AI generated." So the times' own text (talk, messages, History cards, Chronicle lines) is written in the flavour style
+  as a trial, grounded in what happens and why, kept in its own files so a plainer pass is easy.
 
 ## The portrait kit, the catalogue and Rimfolk Studio
 - Since 24 November 2026 (taken over at commit e10103f) Rimfolk Studio (repository silvanalig95-cmd/rimfolk-studio, its

@@ -486,6 +486,8 @@ namespace ColonyCouncil
             Choice("npcMark", "CC_Settings_NpcMark", "CC_Settings_NpcMark_Tip", "CC_NpcMark_", "CC_SetNote_NpcMark_", new[] { "Light", "Usual", "Much" }, "camps");
             Toggle("missionsAsQuests", "CC_Settings_MissionsAsQuests", "CC_SetNote_MissionsAsQuests", "worldEvents");
             Toggle("eventsFromStoryteller", "CC_Settings_EventsFromStoryteller", "CC_SetNote_EventsFromStoryteller", "worldEvents");
+            // Other peoples' asks for the colony's own people (Services/Lend.cs): the player's answer of 7 December 2026.
+            Toggle("lendAsks", "CC_Settings_LendAsks", "CC_SetNote_LendAsks");
             // The ground that stays and the mountain that wakes (Nature/Ground*.cs): the land's own, beside the weather.
             Toggle("groundMarks", "CC_Settings_GroundMarks", "CC_SetNote_GroundMarks");
             Toggle("wakingMountain", "CC_Settings_WakingMountain", "CC_SetNote_WakingMountain");

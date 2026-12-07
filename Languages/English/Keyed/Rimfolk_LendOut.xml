@@ -6,6 +6,11 @@
        work away at their town or mending at a camp on the map, what comes of it, and the colony's name for its work. The
        asks' letters keep the neighbors' letters' flavour, with the old voice for a medieval people's. -->
 
+  <!-- The setting -->
+  <CC_Settings_LendAsks>Other peoples ask for the colony's people</CC_Settings_LendAsks>
+  <CC_Settings_LendAsks_Tip>Now and then a people at peace with the colony asks by letter for some of its people for a few days' work (a doctor, builders, a smith, hunters, guards, harvest hands), for pay. Off: no such letters come. Your own offers on the Hired help board stay either way.</CC_Settings_LendAsks_Tip>
+  <CC_SetNote_LendAsks>Peoples at peace may ask by letter for a few of the colony's people, for pay.</CC_SetNote_LendAsks>
+
   <!-- The kinds of work -->
   <CC_Lend_Title_Doctor>Doctor</CC_Lend_Title_Doctor>
   <CC_Lend_Title_Builder>Builder</CC_Lend_Title_Builder>

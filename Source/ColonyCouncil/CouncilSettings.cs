@@ -236,6 +236,9 @@ namespace ColonyCouncil
         public TimesTheme timesTheme = TimesTheme.LetThemCome;
         /// <summary>Say when a time begins and when it turns to its height, in what people say (Story/Times/TimesShow.cs); on by default.</summary>
         public bool timesSay = true;
+        /// <summary>Other peoples ask by letter for the colony's own people (Services/Lend.cs, AskRoll); the colony's own offers
+        /// on the Hired help board stay either way. The player's answer of 7 December 2026: "Yes, an on/off switch".</summary>
+        public bool lendAsks = true;
         /// <summary>World events: rare, region-wide situations that last a while (a plague, a warlord, a succession).</summary>
         public bool worldSituations = true;
         public float daysBetweenWorldSituations = 45f;
@@ -1160,6 +1163,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref timesLean, "timesLean", TimesLean.Light);
             Scribe_Values.Look(ref timesTheme, "timesTheme", TimesTheme.LetThemCome);
             Scribe_Values.Look(ref timesSay, "timesSay", true);
+            Scribe_Values.Look(ref lendAsks, "lendAsks", true);
             Scribe_Values.Look(ref worldSituations, "worldSituations", true);
             Scribe_Values.Look(ref daysBetweenWorldSituations, "daysBetweenWorldSituations", 45f);
             Scribe_Values.Look(ref factionMemory, "factionMemory", true);

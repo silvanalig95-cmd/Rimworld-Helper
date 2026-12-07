@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Your answers: a switch and a cheaper gift
+
+*7 December 2026, version 0.448.3*
+
+- A new setting, Other peoples ask for the colony's people, turns off the letters asking to hire your colonists; your own offers on the Hired help board stay either way.
+- A god's founding gift costs about half what it did: about one and a half of the colony's everyday offerings, 20 to 300 silver by its wealth and age.
+
 ## The colony's people for hire, fixes
 
 *7 December 2026, version 0.448.2*

@@ -66,9 +66,9 @@ public static class GodPlacesTests
 
         float tribe = GodPlacesMath.FoundingWorth(5, 20000f, 0), spacer = GodPlacesMath.FoundingWorth(5, 20000f, 3);
         float poor = GodPlacesMath.FoundingWorth(5, 0f, 1), rich = GodPlacesMath.FoundingWorth(5, 300000f, 1);
-        C(tribe < spacer && poor < rich && GodPlacesMath.FoundingWorth(1, 0f, 0) >= 40f && GodPlacesMath.FoundingWorth(60, 1e7f, 3) == 600f,
-            "the founding gift is worth more for a richer colony and a later age, from 40 to 600 silver");
-        C(poor >= 2f * WorshipMath.OfferingValueTarget(5), "a gift of real value: a few of the colony's everyday gifts");
+        C(tribe < spacer && poor < rich && GodPlacesMath.FoundingWorth(1, 0f, 0) >= 20f && GodPlacesMath.FoundingWorth(60, 1e7f, 3) == 300f,
+            "the founding gift is worth more for a richer colony and a later age, from 20 to 300 silver");
+        C(poor >= WorshipMath.OfferingValueTarget(5), "a gift of real value: at least one of the colony's everyday gifts");
         C(GodPlacesMath.FoundingEnough(50f, 100f) && !GodPlacesMath.FoundingEnough(49f, 100f) && GodPlacesMath.FoundingFit >= 0.8f,
             "at least half its worth, and of the kinds its believers say it loves");
 
