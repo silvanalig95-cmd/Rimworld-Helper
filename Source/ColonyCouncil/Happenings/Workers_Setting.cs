@@ -44,7 +44,8 @@ namespace ColonyCouncil
         /// under the sky), ailing (A has an everyday ailment), strained (A is worn down), meetings (the council meets),
         /// animals (the colony keeps tame animals: {PET}), herd (at least three head of livestock: {PET} is one of them),
         /// power, research (a project in hand), children, prisoner; caravan (the visitor's people can send a trader
-        /// caravan now: one of Rimfolk's peoples, with people calling:CALLING).
+        /// caravan now: one of Rimfolk's peoples, with people calling:CALLING); firstSnow (the winter's first snow on the map,
+        /// not told within the day by the weather talk or the calendar: <see cref="HappeningWorker_Setting.FirstSnowMayTell"/>).
         /// </summary>
         public List<string> needs;
 
@@ -80,6 +81,13 @@ namespace ColonyCouncil
         /// there while the letter waits. It is X; the answers reach it with DilemmaEffect_StrayHome and _KeepStray.
         /// </summary>
         public List<string> stray;
+        /// <summary>
+        /// The land's animal the event speaks of, as {BEAST} (its kind kept as the note; docs/content-B3-proposals.md, R2):
+        /// deer (a deer of the rut that lives on this land, LandRole.Deer, with at least two on the map; the hunt with
+        /// DilemmaEffect_HuntParty.eventKind goes after it alone), or birdsBack (the flock the wild brought back this spring
+        /// after the birds left for the winter, Nature/WildMigrations.cs, still on the map). The letter points at them.
+        /// </summary>
+        public string wild;
         [MustTranslate] public List<string> places;
         [MustTranslate] public List<string> tales;
         /// <summary>Answers that need something more than the event does (singing at the graves needs a grave): greyed out without it.</summary>
@@ -114,6 +122,7 @@ namespace ColonyCouncil
             if (s.neighbor && Neighbor() == null) return false;
             if (s.enemy && Raids.Enemy() == null) return false;
             if (!s.stray.NullOrEmpty() && StrayBeast.Kind(map, s.stray) == null) return false;
+            if (!s.wild.NullOrEmpty() && WildKind(map, s.wild) == null) return false;
             if (ext.condition != null && map.gameConditionManager.ConditionIsActive(ext.condition)) return false;
             var pool = Candidates(map, ext, s);
             if (pool.Count == 0) return false;
@@ -185,8 +194,66 @@ namespace ColonyCouncil
                 case "research": return Find.ResearchManager?.GetProject(null) != null;
                 case "children": return Colonists(map).Any(p => p.DevelopmentalStage.Child());
                 case "prisoner": return map.mapPawns.PrisonersOfColonySpawned.Any();
+                case "firstSnow": return FirstSnowMayTell(map);
             }
             return true;
+        }
+
+        /// <summary>
+        /// The first snow's event may tell it (R2, question 5 of docs/content-B3-proposals.md): snow falling or lying on the map,
+        /// the winter's first snow new (one of the last two days snowy after ten without), the calendar's first-snow day not
+        /// waiting to come round, and neither it nor the weather talk told the first snow within the day.
+        /// </summary>
+        public static bool FirstSnowMayTell(Map map)
+        {
+            var book = WeatherBook.Of(map);
+            if (book == null) return false;
+            int now = Find.TickManager.TicksGame;
+            var grid = map.snowGrid;
+            float depth = grid == null || map.Area <= 0 ? 0f : grid.TotalDepth / map.Area;
+            bool onMap = LandRolesMath.SnowOnMap(map.weatherManager?.SnowRate ?? 0f, map.mapTemperature.OutdoorTemp, depth);
+            bool fresh = LandRolesMath.FirstSnowNew(book.Days.Select(d => d.Snowy).ToList());
+            bool due = ColonyCalendar.For(map)?.SnowDayDue(now, GenLocalDate.Year(map)) ?? false;
+            return LandRolesMath.FirstSnowMayTell(onMap, fresh, book.FirstSnowToldTick, now, due);
+        }
+
+        // ---------------- The land's animal (HappeningSetting.wild) ----------------
+
+        /// <summary>The land's animal the event speaks of (<see cref="HappeningSetting.wild"/>), or null when there is none to speak of.</summary>
+        public static PawnKindDef WildKind(Map map, string wild)
+        {
+            if (map == null) return null;
+            switch (wild)
+            {
+                case "deer": return RutKind(map);
+                case "birdsBack": return BirdsBackKind(map);
+            }
+            return null;
+        }
+
+        /// <summary>The wild animals of a kind (by its race) on the map, up and about.</summary>
+        public static List<Pawn> WildOf(Map map, PawnKindDef kind) =>
+            kind?.race == null ? new List<Pawn>() : WildLife.On(map).Where(p => p.def == kind.race).ToList();
+
+        /// <summary>
+        /// The rut's deer: one of the land's own (WildLife.LandKind, LandRole.Deer), else the elk, deer or caribou of before, with
+        /// at least two of it on the map now (LandRolesMath.RutFits).
+        /// </summary>
+        public static PawnKindDef RutKind(Map map)
+        {
+            var on = WildLife.On(map);
+            bool Here(PawnKindDef k) => LandRolesMath.RutFits(on.Count(p => p.def == k.race));
+            return WildLife.LandKind(map, LandRole.Deer, false, Here) ?? WildLife.Named(LandRolesMath.Fallback(LandRole.Deer, false, false, false), Here).FirstOrDefault();
+        }
+
+        /// <summary>The flock the wild brought back this spring (WildBook.birdsBackKind), while it came lately and some of it is on the map.</summary>
+        public static PawnKindDef BirdsBackKind(Map map)
+        {
+            var book = WildBook.Of(map);
+            if (book == null || book.birdsBackKind.NullOrEmpty()) return null;
+            var kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(book.birdsBackKind);
+            if (kind?.race == null) return null;
+            return LandRolesMath.BirdsBack(book.birdsBackTick, Find.TickManager.TicksGame, WildOf(map, kind).Count) ? kind : null;
         }
 
         /// <summary>A people on good terms with the colony, of its own era by preference.</summary>
@@ -287,6 +354,16 @@ namespace ColonyCouncil
             if (ctx.a == null) return false;
             if (s.Needs("animals")) ctx.pet = Animals(map).RandomElementWithFallback();
             else if (s.Needs("herd")) ctx.pet = Herd(map).RandomElementWithFallback();
+            // The land's animal: {BEAST} by its kind's own name, its kind kept for the answers, and the letter pointing at them.
+            if (!s.wild.NullOrEmpty())
+            {
+                var kind = WildKind(map, s.wild);
+                if (kind == null) return false;
+                ctx.note = kind.defName;
+                ctx.beast = kind.GetLabelPlural();
+                var near = WildOf(map, kind).OrderBy(p => p.Position.DistanceToSquared(WildLife.Colony(map))).FirstOrDefault();
+                if (near != null) ctx.spot = near.Position;
+            }
             if (s.enemy)
             {
                 ctx.enemy = Raids.Enemy();
@@ -431,6 +508,9 @@ namespace ColonyCouncil
             if (ctx.pet != null) tags.Add("pet:" + ctx.pet.def.defName);
             // Where the stray was found standing: barn, pen or yard.
             if (!s.stray.NullOrEmpty() && !ctx.note.NullOrEmpty()) tags.Add(ctx.note);
+            // The birds back: with Quiet Wonders their flocks are shown flying in over the colony (birdsFly), so the lines may
+            // say they were seen in the air; without it, the flock is on the ground at the edge, heard and seen there.
+            if (s.wild == "birdsBack" && QuietWondersFx.On) tags.Add("birdsFly");
         }
 
         public override string Resolved(HappeningContext ctx, int option, bool risk, bool byDefault, string outcome)

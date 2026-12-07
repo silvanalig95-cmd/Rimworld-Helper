@@ -31,6 +31,18 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.452.3</version>
+        <date>7 December 2026</date>
+        <title>The land's animals, and words that match the map</title>
+        <points>
+          <li>The rut, the seals at the fishing ground, the birds on the new field and the bears of the fishing run and the den now come from the animals of your land and your mods, such as moose, wastedeer, walruses, sea otters, pheasants, short-faced bears and toxbears, with the old ones as the fallback. The bear's den also waits for a season that suits the bear.</li>
+          <li>The rut comes only when two or more deer-like animals of one kind are on the map, names them, and its hunt goes after that kind only.</li>
+          <li>The first snow comes only when snow is falling or lying after ten days without it, and never within a day of the colonists or the calendar already marking the first snow.</li>
+          <li>The birds come back only in a spring after a winter they left, as the wild flock arrives, and are named by kind. Without Quiet Wonders they are heard rather than seen.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.452.2</version>
         <date>7 December 2026</date>
         <title>Visitors' round, corrected</title>

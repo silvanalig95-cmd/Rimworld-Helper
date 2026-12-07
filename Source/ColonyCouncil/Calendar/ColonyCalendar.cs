@@ -286,6 +286,13 @@ namespace ColonyCouncil
             Safe("calendar day", () => ComeRound(due, occurrence, map));
         }
 
+        /// <summary>
+        /// The first-snow day is waiting to come round: a winter's first snow fell within the day and its day hasn't come this
+        /// year (with the calendar on). The first snow's event waits for it (Happenings/Workers_Setting.cs, FirstSnowMayTell).
+        /// </summary>
+        public bool SnowDayDue(int now, int year) =>
+            On && snowPendingTick >= 0 && now - snowPendingTick <= GenDate.TicksPerDay && Get("snow") is CalendarDay d && d.lastYear < year;
+
         /// <summary>The most meaningful day that is due now, if any.</summary>
         private CalendarDay NextDue(int today, int year, int now, out int occurrence)
         {
@@ -696,6 +703,7 @@ namespace ColonyCouncil
                 if (TryAdd(d, false) == null || !On) return;
                 bool young = now < GenDate.TicksPerYear;
                 Tell.Minor(NewsKind.Land, Importance.Notable, map, (young ? "CC_Cal_FirstSnowEver" : "CC_Cal_FirstSnowNoted").Translate().Resolve(), null, MessageTypeDefOf.NeutralEvent);
+                WeatherBook.FirstSnowTold(map, now);
                 var writer = AtHome(map).RandomElementWithFallback();
                 if (writer != null)
                     CouncilGameComponent.Instance?.journals.WriteTagged(writer, "Council_Journal_Cal_FirstSnow", new[] { "new" }, null, d.label.Named("NAME"), 0.Named("YEARS"));

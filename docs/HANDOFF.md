@@ -112,6 +112,27 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, released 0.452.3; B3's rule fixes R1 and R2, `docs/content-B3-proposals.md` section 2): the land's animals by
+  role, and the words matched to the map.** The rut, the seals, the crows, the fishing run's bear and the bear's den
+  picked from short lists of names, so the player's mods never took part. Each now asks the land by role
+  (`Nature/LandRolesMath.cs`, pure: a deer of the rut, an animal of the shore, a bird of the fields, a bear) through
+  `WildLife.LandKind` (`Nature/WildBook.cs`, the biome's coastal animals added for the seals at sea), with the old names
+  as the fallback, all checked against the `active` rows of `races.tsv`: the rut's deer, elk, caribou, moose, ancient
+  deer, wastedeer and gigantelope; the seal, sea lion, walrus, otter and sea otter; the crow, goose, wild goose,
+  sparrow, bluebird, quail and pheasant ("Birds on the new field", crows or geese in the text by the kind); the
+  grizzly, polar, black and short-faced bear and the toxbear. The den asks whether the season suits the bear, as the
+  fishing run does (`HappeningWorker_FishRunning.Bear`). The first snow said snow lay on every roof with none on the map
+  and could tell the first snow a third time; it now needs snow falling or lying (`snow:1/2`) and the winter's first
+  snow new (ten days without before it), and is not drawn within a day of the weather talk's or the calendar's telling
+  (`WeatherBook.FirstSnowTold`, saved; `HappeningWorker_Setting.FirstSnowMayTell`, `ColonyCalendar.SnowDayDue`). The rut
+  spoke of stags with none on the land and its hunt could bring back a muffalo; it now needs two or more of a deer of
+  the rut on the map, names it, and its hunt goes after that kind alone, greyed out while none can be hunted safely
+  (`HappeningSetting.wild`, `DilemmaEffect_HuntParty.eventKind`, `PlayCarry.ChooseGame`'s `only`, new key
+  `CC_Play_Why_NoGameOfKind`). The birds came back whether or not they had left; now only with the wild's spring flock
+  (`WildMigrations.BirdsBack` keeps its kind and day in `WildBook`, saved; the event at its arrival half the time, by
+  the good events' setting, or in the three days after), named by kind, seen in the air with Quiet Wonders and heard
+  without. The Almanac's Beasts and play-out pages and `docs/quiet-wonders-land.md` say so. Tests: LandRolesTests,
+  Round2Tests, Round3EventsGodsTests. **Not tried in the game.**
 - **Fixed (7 December 2026, released 0.452.2; a review of content round B1, 0.450.0, 0.451.0 and 0.452.0): seven
   faults.** A refusal was spoken of only if it was the first one due in the colony's memory, so when that people sent
   nobody (or had turned hostile) no other people's visitor ever spoke of theirs; now the hour takes the first refusal due

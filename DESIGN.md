@@ -3307,7 +3307,7 @@ play out (A and B are the dilemma's or event's people, X its stranger):
 - **the long rains** (`Council_Evt_LongRains`): "Games and stories indoors": gathering ("the rainy evening") · "Patch every roof and dig proper drains": a work party up to 4 (repair, clean, haul) ("the patching and the drains").
 - **the river freezes** (`Council_Evt_IceFair`): "Hold our own on our stretch of river": bonfire ("the ice fair").
 - **the birds come back** (`Council_Evt_BirdsReturn`): "Take an hour to welcome them": gathering ("the hour for the birds") · "Get the planting started": a work party up to 6 (sow) ("the planting").
-- **the rut** (`Council_Evt_Rut`): "Send the hunters out": a hunt party ("B's hunt") · "Go up the ridge at dusk to watch": gathering ("the evening on the ridge").
+- **the rut** (`Council_Evt_Rut`): "Send the hunters out": a hunt party ("B's hunt") · "Go out at dusk to watch": gathering ("the evening watching the rut").
 - **the first snow** (`Council_Evt_FirstSnow`): "Call it a snow day": time off for everyone · "Clear the paths and carry on": a work party up to 4 (snow, haul) ("clearing the paths").
 - **the longest night** (`Council_Evt_LongestNight`): "Keep the fire burning till dawn (40 wood)": bonfire (its own wood) ("the longest night") · "A good supper, then early to bed": feast from the stores ("the longest night's supper").
 - **the sun goes dark** (`Council_Evt_Eclipse`): "Drum and shout the sun back": gathering with music ("the drumming") · "Watch it through smoked glass": gathering to hear it, B speaks ("the eclipse").

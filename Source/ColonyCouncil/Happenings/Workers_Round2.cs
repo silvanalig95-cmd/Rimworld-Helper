@@ -565,11 +565,18 @@ namespace ColonyCouncil
 
         private static ThingDef Fish() => FishNames.Select(n => DefDatabase<ThingDef>.GetNamedSilentFail(n)).Where(d => d != null).RandomElementWithFallback();
 
+        /// <summary>
+        /// A bear of the land (WildLife.LandKind: the game's grizzly and polar bears, the black bear of Vanilla Animals Expanded, the
+        /// short-faced bear of Megafauna, the toxbear of the Waste Animals, whichever live here) that suits the season with a
+        /// little to spare; else one of the bears of before (the polar bear and the grizzly in the cold, the grizzly and the
+        /// black bear otherwise) that does.
+        /// </summary>
         public static PawnKindDef Bear(Map map)
         {
-            var names = map.mapTemperature.OutdoorTemp < -10f ? new[] { "Bear_Polar", "Bear_Grizzly" } : new[] { "Bear_Grizzly", "AEXP_BlackBear" };
-            return names.Select(n => DefDatabase<PawnKindDef>.GetNamedSilentFail(n)).Where(k => k != null && map.mapTemperature.SeasonAndOutdoorTemperatureAcceptableFor(k.race, 5f))
-                .RandomElementWithFallback();
+            bool Suits(PawnKindDef k) => map.mapTemperature.SeasonAndOutdoorTemperatureAcceptableFor(k.race, 5f);
+            return WildLife.LandKind(map, LandRole.Bear, false, Suits)
+                   ?? WildLife.Named(LandRolesMath.Fallback(LandRole.Bear, map.mapTemperature.OutdoorTemp < LandRolesMath.BearsColdBelow, false, false), Suits)
+                       .RandomElementWithFallback();
         }
 
         protected override bool CanHappen(Map map, HappeningExtension ext) =>
@@ -760,11 +767,8 @@ namespace ColonyCouncil
             return h;
         }
 
-        public static PawnKindDef Kind(Map map)
-        {
-            var names = map.mapTemperature.OutdoorTemp < -10f ? new[] { "Bear_Polar", "Bear_Grizzly" } : new[] { "Bear_Grizzly", "AEXP_BlackBear" };
-            return names.Select(n => DefDatabase<PawnKindDef>.GetNamedSilentFail(n)).Where(k => k != null).RandomElementWithFallback();
-        }
+        /// <summary>The bear in the hollow: a bear of the land that suits the season, as the fishing run's (HappeningWorker_FishRunning.Bear).</summary>
+        public static PawnKindDef Kind(Map map) => HappeningWorker_FishRunning.Bear(map);
 
         protected override bool CanHappen(Map map, HappeningExtension ext) => !MapFacts.ThreatOn(map) && Kind(map) != null && Miner(map, out _, out _, out _);
 

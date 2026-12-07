@@ -174,6 +174,8 @@ namespace ColonyCouncil
         {
             w.snowPlayUntil = now + SnowPlayTicks;
             if (!touches) return false;
+            // Told: the first snow's event isn't drawn within the day (Happenings/Workers_Setting.cs, FirstSnowMayTell).
+            WeatherBook.FirstSnowTold(map, now);
             // The calendar writes the colony's very first snow down itself.
             var noted = ColonyCalendar.For(map)?.Get("snow");
             if (noted == null || now - noted.tick > GenDate.TicksPerHour * 2) Write(map, "Council_Journal_FirstSnowSeason", true);

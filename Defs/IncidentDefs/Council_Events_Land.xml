@@ -466,18 +466,22 @@
         <answerDays>0.8</answerDays>
         <titles>
           <li>The birds come back</li>
-          <li>[river] The cranes are back</li>
-          <li>[tribal] The geese return</li>
+          <li>The {BEAST} are back</li>
         </titles>
+        <!-- Only in the days after the wild brought a flock of the land's birds back from the winter away (HappeningSetting.wild
+             birdsBack, Nature/WildMigrations.cs), and named by its kind ({BEAST}). [birdsFly]: Quiet Wonders shows flocks flying
+             in over the colony as it is told, so the words may say so; [!birdsFly]: the flock is on the ground at the edge of the
+             land, heard and found there. -->
         <texts>
-          <li>The first flight of swallows came over the fields this morning, low and fast, and {A_nameDef} stopped work to watch them go. By noon the eaves were full of them, building.\n\nThe old farmers' rule is that you plant when the swallows come back.</li>
-          <li>[river] The cranes came back to the river today. {A_nameDef} heard them before seeing them, a long rattling call from high up, and then there they were, dropping down onto the shallows in pairs, dancing.</li>
-          <li>[tribal] The geese have come back from wherever geese go, in long wavering lines across the sky, calling all the way. Among the tribes, the day the geese return is the first day of the year, and {A_nameDef} wants to mark it.</li>
-          <li>[medieval] There are cuckoos in the woods, swallows under the eaves and larks over the fields. The birds are back for spring, and {A_nameDef} heard the first cuckoo before breakfast, which back home meant a lucky year.</li>
-          <li>[industrial|spacer] The motion sensors on the perimeter have been going off since dawn, and the cause is birds, thousands of them, back for the spring and settling on every wire and gutter the colony has.\n\n{A_nameDef} has turned the alarms down and gone out to watch.</li>
-          <li>[cold] Spring comes late and fast here. Yesterday there was snow in the hollows; today the sky is full of birds flying north, and the marshes are noisy with them all night.</li>
+          <li>[birdsFly] Flocks of {BEAST} came in over the fields today, and {A_nameDef} stopped work to watch them come down. They are back for the spring, after the winter away.\n\nThe old farmers' rule is that you plant when the birds come back.</li>
+          <li>[!birdsFly] {A_nameDef} heard {BEAST} calling at the edge of the colony's land, the first since they left for the winter, and went out to find a flock of them there. They are back for the spring.\n\nThe old farmers' rule is that you plant when the birds come back.</li>
+          <li>[tribal,birdsFly] The {BEAST} have come back from wherever they go in winter, flying in over the colony and calling all the way. Among the tribes, the day the birds return is the first day of the year, and {A_nameDef} wants to mark it.</li>
+          <li>[tribal,!birdsFly] {A_nameDef} heard the {BEAST} calling at the edge of the colony's land: they have come back from wherever they go in winter. Among the tribes, the day the birds return is the first day of the year, and {A_nameDef} wants to mark it.</li>
+          <li>[medieval] The {BEAST} are back for the spring. {A_nameDef} heard the first of them calling before breakfast, which back home meant a lucky year.</li>
+          <li>[industrial|spacer] {A_nameDef} reports a flock of {BEAST} at the edge of the colony's land, back for the spring after the winter away, and has gone out to watch them.</li>
+          <li>[cold] Spring comes late and fast here. The birds left for the winter, and now the {BEAST} are back, calling at the edge of the colony's land.</li>
         </texts>
-        <!-- With Quiet Wonders, flocks fly in over the colony as it is told (Nature/QWLand.cs); nothing without it. -->
+        <!-- With Quiet Wonders, flocks fly in over the colony as it is told (Nature/QWLand.cs); the flock the wild brought is on the map either way. -->
         <effects>
           <li Class="ColonyCouncil.DilemmaEffect_LandSight"><sight>birdsBack</sight></li>
         </effects>
@@ -487,7 +491,7 @@
             <label>Get the planting started</label>
             <outcome>The council takes the birds as the sign to plant. Seed comes out of the stores, and anyone who can hold a hoe is in the fields by midday.</outcome>
             <outcomes>
-              <li>[lowtech] The seed baskets come down from the rafters, and the colony is in the fields before the swallows have finished building.</li>
+              <li>[lowtech] The seed baskets come down from the rafters, and the colony is in the fields before the {BEAST} have settled.</li>
             </outcomes>
             <effects>
               <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>Colony</target><skill>Plants</skill><xp>200</xp></li>
@@ -497,10 +501,10 @@
           </li>
           <li>
             <label>Take an hour to welcome them</label>
-            <outcome>Work stopped for an hour at noon so the colony could sit out in the sun and watch the birds come in. {A_nameDef} counted them, and lost count.</outcome>
+            <outcome>Work stops for an hour at noon so the colony can sit out in the sun and welcome the {BEAST} back. {A_nameDef} counts them, and loses count.</outcome>
             <outcomes>
-              <li>[tribal] The colony marked the first day of the year as the tribes do, with a meal outside and a fire for the geese to see. {A_nameDef} sang to welcome them.</li>
-              <li>[medieval] The colony took its bread and cheese out to the field's edge at noon and ate it listening to the larks.</li>
+              <li>[tribal] The colony marks the first day of the year as the tribes do, with a meal outside and a fire for the {BEAST} to see. {A_nameDef} sings to welcome them.</li>
+              <li>[medieval] The colony takes its bread and cheese outside at noon and eats it listening to the {BEAST}.</li>
             </outcomes>
             <effects>
               <li Class="ColonyCouncil.DilemmaEffect_Joy"><target>Colony</target><amount>0.1</amount></li>
@@ -518,6 +522,7 @@
       <li Class="ColonyCouncil.HappeningSetting">
         <minTileTemp>-14</minTileTemp>
         <maxTileTemp>22</maxTileTemp>
+        <wild>birdsBack</wild>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -542,49 +547,52 @@
         <answerDays>0.8</answerDays>
         <titles>
           <li>The rut</li>
-          <li>Bellowing in the hills</li>
+          <li>{BEAST} in the rut</li>
         </titles>
+        <!-- Only with a deer of the rut that lives on this land and at least two of it on the map (HappeningSetting.wild deer: the
+             game's elk, deer and caribou, Odyssey's moose, the Elves' ancient deer, the Waste Animals' wastedeer, Alpha Animals'
+             gigantelope), named by its kind ({BEAST}); the hunt goes after that kind alone. -->
         <texts>
-          <li>It's the rutting season, and the big stags {PLACE} have been bellowing every night for a week. This morning {A_nameDef} watched two of them fight on the ridge, antlers locked, for the better part of an hour.\n\nThe hunters want to go out. Some of the others just want to go and watch.</li>
-          <li>[tundra] The caribou are rutting {PLACE}, and the bulls have gone half mad: they roar at nothing, fight anything and charge the colony's fence if they see a shadow move. {A_nameDef} wants a closer look. So does anyone who can hold a bow.</li>
-          <li>[lowtech] The stags are roaring {PLACE}, a sign that fall has come. The hunters of the old tribes went out at the rut to take the bulls too busy fighting to notice them, and {A_nameDef} is already restringing a bow.</li>
-          <li>[!lowtech] Something has been roaring in the hills {PLACE} all night, every night. It's the rut, the big stags calling and fighting over the hinds. {A_nameDef} has been out on the ridge at dawn with a pair of binoculars, and has a lot to say about it.</li>
-          <li>[forest] In the woods {PLACE}, the stags have scraped the bark off half the young trees and the ground is churned to mud where they fought. Their bellowing carries for miles at dusk.</li>
+          <li>The {BEAST} {PLACE} are in the rut. The males have been calling every night for a week, and this morning {A_nameDef} watched two of them fight for the better part of an hour.\n\nThe hunters want to go out. Some of the others just want to go and watch.</li>
+          <li>[tundra] The {BEAST} are in the rut {PLACE}, and the males are restless: they call at all hours and fight each other on sight. {A_nameDef} wants a closer look. So does anyone who can hold a bow.</li>
+          <li>[lowtech] The {BEAST} are calling {PLACE}, a sign that fall has come. The hunters of the old tribes went out in the rut to take the males while they were busy fighting, and {A_nameDef} is already restringing a bow.</li>
+          <li>[!lowtech] The {BEAST} {PLACE} have been calling all night, every night. It's the rut, the males calling and fighting over the females. {A_nameDef} has been out at dawn with a pair of binoculars to watch them, and has a lot to say about it.</li>
+          <li>[forest] The {BEAST} are in the rut {PLACE}. Their calls carry a long way at dusk, and {A_nameDef} has seen two of the males fighting between the trees.</li>
         </texts>
         <defaultOption>2</defaultOption>
         <options>
           <li>
             <label>Send the hunters out</label>
-            <outcome>{B_nameDef} went out before first light and came back by dark, footsore and grinning, having stalked closer to a fighting stag than most hunters ever get.</outcome>
+            <outcome>{B_nameDef} goes out before first light after the {BEAST}, and stalks closer to the fighting males than most hunters ever get.</outcome>
             <outcomes>
-              <li>[lowtech] {B_nameDef} crept up through the bracken to within a stone's throw of two fighting stags and lay there all morning, learning more about stalking than in a year of hunting.</li>
-              <li>[b:trait:Bloodlust] {B_nameDef} came back talking about the fight on the ridge more than the hunt, and kept talking about it all through supper.</li>
+              <li>[lowtech] {B_nameDef} creeps up through the undergrowth to within a stone's throw of two of the {BEAST} fighting, and learns more about stalking in a morning than in a year of hunting.</li>
+              <li>[b:trait:Bloodlust] {B_nameDef} goes out after the {BEAST}, more taken with the males' fighting than with the hunt.</li>
             </outcomes>
             <effects>
               <li Class="ColonyCouncil.DilemmaEffect_Needs"><target>Colony</target><skill>Shooting</skill><minLevel>4</minLevel><asB>true</asB></li>
               <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Shooting</skill><xp>700</xp></li>
               <li Class="ColonyCouncil.DilemmaEffect_Learn"><target>B</target><skill>Animals</skill><xp>300</xp></li>
               <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>B</target><thought>Council_Evt_StalkedTheRut</thought></li>
-              <li Class="ColonyCouncil.DilemmaEffect_HuntParty"><label>{B_nameDef}'s hunt</label><who>B</who><kinds>Elk|Deer|Caribou</kinds></li>
+              <li Class="ColonyCouncil.DilemmaEffect_HuntParty"><label>{B_nameDef}'s hunt</label><who>B</who><eventKind>true</eventKind></li>
             </effects>
             <ways><toil>1</toil></ways>
           </li>
           <li>
-            <label>Go up the ridge at dusk to watch</label>
-            <outcome>The colony climbed the ridge at dusk and lay in the grass watching the stags circle and roar below, until it was too dark to see.</outcome>
+            <label>Go out at dusk to watch</label>
+            <outcome>The colony goes out at dusk to listen to the {BEAST} calling and watch for them, until it is too dark to see.</outcome>
             <outcomes>
-              <li>[tundra] The colony watched from the high ground as the caribou bulls clashed on the plain below, and the noise carried all the way up.</li>
+              <li>[tundra] The colony goes out at dusk and watches from a distance as the {BEAST} call and clash, until it is too dark to see.</li>
             </outcomes>
             <effects>
               <li Class="ColonyCouncil.DilemmaEffect_Joy"><target>Colony</target><amount>0.15</amount></li>
               <li Class="ColonyCouncil.DilemmaEffect_Thought"><target>Colony</target><thought>Council_Evt_StagsAtDusk</thought></li>
-              <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>the evening on the ridge</label><spots><li>Outdoors</li></spots><hours>16~21</hours><duration>1.5~2</duration></li>
+              <li Class="ColonyCouncil.DilemmaEffect_Gathering"><label>the evening watching the rut</label><spots><li>Outdoors</li></spots><hours>16~21</hours><duration>1.5~2</duration></li>
             </effects>
             <ways><openness>1</openness></ways>
           </li>
           <li>
             <label>Keep everyone close to home</label>
-            <outcome>A stag in the rut will charge a cart. The council keeps the colony close to home until the roaring dies down.</outcome>
+            <outcome>A male in the rut will charge anyone who comes too close. The council keeps the colony close to home until the calling dies down.</outcome>
           </li>
         </options>
       </li>
@@ -592,6 +600,7 @@
         <minTileTemp>-16</minTileTemp>
         <maxTileTemp>18</maxTileTemp>
         <minRain>300</minRain>
+        <wild>deer</wild>
         <places>
           <li>beyond the fields</li>
           <li>up on the ridge</li>
@@ -621,18 +630,24 @@
           <li>Winter</li>
         </seasons>
         <maxTemp>1</maxTemp>
+        <!-- Snow on the map: snowy in the record today or yesterday, falling or lying now, the winter's first after ten days
+             without, and not told within the day by the weather talk or the calendar's first-snow day (the need firstSnow,
+             Happenings/Workers_Setting.cs). -->
+        <weather>
+          <li>snow:1/2</li>
+        </weather>
         <answerDays>0.5</answerDays>
         <journal>Council_Journal_Evt_FirstSnow</journal>
         <titles>
           <li>The first snow</li>
-          <li>Snow in the night</li>
+          <li>Snow on the colony</li>
         </titles>
         <texts>
-          <li>The first snow of the year came down in the night, soft and heavy, and by morning the colony was white to the walls. {A_nameDef} was the first one out in it, and left a long line of footprints to the storeroom and back.</li>
-          <li>[children] It snowed in the night. The children were out in it before anyone could stop them, and the yard is already full of snow forts and snowballs.\n\n{A_nameDef} has been asked, twice, whether there's school today.</li>
-          <li>[lowtech] Snow came in the night, the first of the winter, and lies deep on every roof. The colony woke to the quiet that comes with snow, and {A_nameDef} stood in the doorway for a long time looking at it.</li>
-          <li>[!lowtech] The first snow of the year fell overnight. The generators are covered in snow, the paths are buried, and {A_nameDef} has already been out and built a lopsided snowman by the gate with a bucket for a hat.</li>
-          <li>[forest] Snow fell on the woods overnight, and the trees are bent with it. Every so often the snow slides off a branch and lands with a soft thump.</li>
+          <li>The first snow of the winter has come. {A_nameDef} was the first one out in it, walking to the storeroom and back just to see it.</li>
+          <li>[children] The first snow of the winter has come, and the children want to be out in it.\n\n{A_nameDef} has been asked, twice, whether there's school today.</li>
+          <li>[lowtech] Snow has come, the first of the winter, and the colony has gone quiet with it. {A_nameDef} stood in the doorway for a long time looking at it.</li>
+          <li>[!lowtech] The first snow of the winter has come. The paths will need clearing, and {A_nameDef} has already been out to look at it.</li>
+          <li>[forest] Snow has come to the woods, the first of the winter. {A_nameDef} stood at the edge of the trees for a while, watching it.</li>
         </texts>
         <defaultOption>1</defaultOption>
         <options>
@@ -666,6 +681,9 @@
       <li Class="ColonyCouncil.HappeningSetting">
         <minTileTemp>-14</minTileTemp>
         <maxTileTemp>16</maxTileTemp>
+        <needs>
+          <li>firstSnow</li>
+        </needs>
       </li>
     </modExtensions>
   </IncidentDef>

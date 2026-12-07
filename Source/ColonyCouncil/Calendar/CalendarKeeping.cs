@@ -190,6 +190,8 @@ namespace ColonyCouncil
             var home = AtHome(map);
             // Nobody at home to mark it: it passes this year, without blame.
             if (home.Count == 0) return;
+            // The winter's first snow told by its day: the first snow's event isn't drawn within the day.
+            if (d.kind == CalendarKind.FirstSnow) WeatherBook.FirstSnowTold(map, Find.TickManager.TicksGame);
             int years = YearsOf(d, occurrence);
             if (d.Personal)
             {

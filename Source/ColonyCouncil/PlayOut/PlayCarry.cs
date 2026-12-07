@@ -473,36 +473,37 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The same, and with <paramref name="mayTurn"/> (Harm/HuntsBite.cs) at most one head of game that can turn among
-        /// it (<paramref name="turning"/>), never for game already marked by someone else.
+        /// it (<paramref name="turning"/>), never for game already marked by someone else. With <paramref name="only"/>, the
+        /// kinds wanted and nothing else (the rut's hunt goes after the deer it names, never the best eating instead).
         /// </summary>
-        public static List<Pawn> ChooseGame(Map map, Pawn x, string kinds, int n, bool markedOnly, bool mayTurn, out Pawn turning)
+        public static List<Pawn> ChooseGame(Map map, Pawn x, string kinds, int n, bool markedOnly, bool mayTurn, out Pawn turning, bool only = false)
         {
             turning = null;
+            var wanted = kinds.NullOrEmpty() ? null : kinds.Split('|').Select(k => k.Trim()).Where(k => k.Length > 0).ToList();
+            bool Wanted(Pawn a) => wanted != null && wanted.Contains(a.def.defName);
             if (mayTurn && !markedOnly && map != null && !(x != null && x.RaceProps != null && x.RaceProps.Animal))
             {
                 var dm0 = map.designationManager;
-                var wanted0 = kinds.NullOrEmpty() ? null : kinds.Split('|').Select(k => k.Trim()).Where(k => k.Length > 0).ToList();
                 // Safe game already marked for hunting may join it; a head that can turn only if nobody has marked it yet.
                 var ordered = map.mapPawns.AllPawnsSpawned.ToList()
-                    .Where(a => Safe(a, map) && (dm0.DesignationOn(a) == null || dm0.DesignationOn(a, DesignationDefOf.Hunt) != null)
-                                || dm0.DesignationOn(a) == null && HuntsBite.MayTurn(a, map))
-                    .OrderByDescending(a => wanted0 != null && wanted0.Contains(a.def.defName))
+                    .Where(a => (!only || Wanted(a)) && (Safe(a, map) && (dm0.DesignationOn(a) == null || dm0.DesignationOn(a, DesignationDefOf.Hunt) != null)
+                                                         || dm0.DesignationOn(a) == null && HuntsBite.MayTurn(a, map)))
+                    .OrderByDescending(Wanted)
                     .ThenByDescending(a => a.GetStatValue(StatDefOf.MeatAmount));
                 return HuntsBite.Pick(ordered, map, n, true, out turning);
             }
             var result = new List<Pawn>();
             if (map == null) return result;
             var dm = map.designationManager;
-            bool Fits(Pawn a) => Safe(a, map) && (markedOnly ? dm.DesignationOn(a, DesignationDefOf.Hunt) != null
-                                                             : dm.DesignationOn(a) == null || dm.DesignationOn(a, DesignationDefOf.Hunt) != null);
+            bool Fits(Pawn a) => Safe(a, map) && (!only || Wanted(a)) && (markedOnly ? dm.DesignationOn(a, DesignationDefOf.Hunt) != null
+                                                                                    : dm.DesignationOn(a) == null || dm.DesignationOn(a, DesignationDefOf.Hunt) != null);
             if (x != null && x.RaceProps != null && x.RaceProps.Animal)
             {
                 if (Fits(x)) result.Add(x);
                 return result;
             }
-            var wanted = kinds.NullOrEmpty() ? null : kinds.Split('|').Select(k => k.Trim()).Where(k => k.Length > 0).ToList();
             result.AddRange(map.mapPawns.AllPawnsSpawned.ToList().Where(Fits)
-                .OrderByDescending(a => wanted != null && wanted.Contains(a.def.defName))
+                .OrderByDescending(Wanted)
                 .ThenByDescending(a => a.GetStatValue(StatDefOf.MeatAmount))
                 .Take(n));
             return result;

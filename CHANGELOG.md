@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The land's animals, and words that match the map
+
+*7 December 2026, version 0.452.3*
+
+- The rut, the seals at the fishing ground, the birds on the new field and the bears of the fishing run and the den now come from the animals of your land and your mods, such as moose, wastedeer, walruses, sea otters, pheasants, short-faced bears and toxbears, with the old ones as the fallback. The bear's den also waits for a season that suits the bear.
+- The rut comes only when two or more deer-like animals of one kind are on the map, names them, and its hunt goes after that kind only.
+- The first snow comes only when snow is falling or lying after ten days without it, and never within a day of the colonists or the calendar already marking the first snow.
+- The birds come back only in a spring after a winter they left, as the wild flock arrives, and are named by kind. Without Quiet Wonders they are heard rather than seen.
+
 ## Visitors' round, corrected
 
 *7 December 2026, version 0.452.2*

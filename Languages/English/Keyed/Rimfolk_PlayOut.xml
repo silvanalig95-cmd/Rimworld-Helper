@@ -117,6 +117,8 @@
   <CC_Play_Where_Walk>out past the buildings</CC_Play_Where_Walk>
   <CC_Play_Where_Edge>out at the edge of the colony's land, where the road comes in</CC_Play_Where_Edge>
   <CC_Play_Why_VisitorGone>The visitor is not on the map now.</CC_Play_Why_VisitorGone>
+  <CC_Play_Why_NoGameOfKind>None of the {0} on the map can be hunted safely now.</CC_Play_Why_NoGameOfKind>
+  <CC_Play_Why_TheGame>animals</CC_Play_Why_TheGame>
   <CC_Play_Where_Beside>at {OTHER_nameDef}'s side</CC_Play_Where_Beside>
   <CC_Play_To_Gate>the gate</CC_Play_To_Gate>
   <CC_Play_To_Camp>the camp's fire</CC_Play_To_Camp>

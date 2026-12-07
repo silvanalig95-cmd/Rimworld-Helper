@@ -166,7 +166,8 @@ public static class Round2Tests
                      ("RecipeDef", "Make_Pemmican"), ("NeedDef", "Hygiene"), ("ThingDef", "Sarcophagus") })
         {
             C(active.Contains(type + "|" + name), $"{type} {name} is in the player's active mods");
-            C((workers + dlm).Contains("\"" + name + "\""), $"{name} used by name, softly");
+            // The bears' names are the land roles' fallback (Nature/LandRolesMath.cs) since B3's R1.
+            C((workers + dlm + Code("Nature/LandRolesMath.cs")).Contains("\"" + name + "\""), $"{name} used by name, softly");
         }
         return n;
     }

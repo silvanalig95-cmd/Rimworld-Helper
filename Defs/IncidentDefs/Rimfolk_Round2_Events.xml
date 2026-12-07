@@ -148,7 +148,7 @@
           <li>{A_nameDef} came up from the water {PLACE} to say that it's full of {THING}: the fish are running, and they'll keep running for a few days. Anyone at the water while it lasts will bring in more than usual.</li>
           <li>[spring] The {THING} are running at the colony's fishing ground {PLACE}, as they do in spring. {A_nameDef} has seen the water splashing with them all morning. It will last a few days.</li>
           <li>[fall] The {THING} are running at the colony's fishing ground {PLACE} before the cold. {A_nameDef} says it's the best fishing of the year, and it won't last more than a few days.</li>
-          <li>[bear] The {THING} are running at the colony's fishing ground {PLACE}, and {A_nameDef} says a bear has come down to the bank as well. It's busy with the fish and leaves people alone, as long as nobody goes after it. The run will last a few days.</li>
+          <li>[bear] The {THING} are running at the colony's fishing ground {PLACE}, and {A_nameDef} says a {X_label} has come down to the bank as well. It's busy with the fish and leaves people alone, as long as nobody goes after it. The run will last a few days.</li>
           <li>[murmur] The {THING} are running at the colony's fishing ground {PLACE}. {A_nameDef} brought the news up from the water, and those of the colony who give the river its share already say the first fish go back.</li>
         </texts>
         <defaultOption>2</defaultOption>
