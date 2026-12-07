@@ -335,7 +335,8 @@ namespace ColonyCouncil
                 OwnHappenings.Glow(map, p.Position, OwnRevel.Wine, 4, 0.4f, 0.3f);
                 OwnHappenings.SayFromWith(p, OwnRevel.Pool, g, said.ToArray(), tag);
             }
-            GodPresence.Look(new LookTargets(p));
+            // The camera only for a harm (hooked on it, the crash); the rest show their message at the top, clickable.
+            GodPresence.Look(new LookTargets(p), what == "Hooked" || what == "CrashCame" ? GodCamera.Harm : GodCamera.Small);
             Tell.Message(NewsKind.Land, Importance.Notable, map, ("CC_GodRevel_Cup_" + what).Translate(args.ToArray()).Resolve(), new LookTargets(p), type);
         }
 

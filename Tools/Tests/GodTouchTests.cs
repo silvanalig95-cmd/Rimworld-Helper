@@ -176,13 +176,27 @@ public static class GodTouchTests
         C(!presenceSrc.Contains("quiet") && !Read("Gods/GodPresenceSeam.cs").Contains("public bool quiet;") && !Read("Gods/Worship/Prayers.cs").Contains("\"prayer\", true);")
           && Read("Gods/GodsWiring.cs").Contains("s.god.Key, s.lingerTicks);"),
             "no god's moment is kept from the camera: a prayer's answers too");
-        C(Regex.IsMatch(presenceSrc, @"private static void Omen\(Moment m\)\s*\{[^}]*Look\(m\.map, m\.at\);")
-          && Read("Gods/Touch/GodTouchEffects.cs").Contains("if (c.tier >= TouchTier.Notable) GodPresence.Look(c.map, at);\n            GodTouchFx.Show(")
-          && Read("Gods/OnMap/OwnHappenings.cs").Contains("GodPresence.Look(look);") && Read("Gods/OnMap/OwnSeven.cs").Contains("GodPresence.Look(look);")
-          && Read("Gods/OnMap/GodGifts.cs").Contains("GodPresence.Look(map, at);") && Regex.Matches(Read("Gods/OnMap/MogsWays.cs"), @"GodPresence\.Look\(").Count == 4,
-            "the camera goes to an omen, the gods' own happenings, a gift left, the great cat's doings and a notable effect, before the god's look plays");
-        C(presenceSrc.Contains("if (!target.IsValid || target.Map == null || !Homes.IsHome(target.Map)) return;") && !Read("Gods/Touch/GodTouchEffects.cs").Contains("TouchTier.Small) GodPresence.Look"),
-            "only to a home's map, and never for a small touch");
+        // The player, 6 December 2026: the camera "should really only be kind of more the impactful ones"; the rest a message at the top, clickable.
+        C(Regex.IsMatch(presenceSrc, @"private static void Omen\(Moment m\)\s*\{[^}]*Look\(m\.map, m\.at, GodCamera\.Omen\);")
+          && Read("Gods/Touch/GodTouchEffects.cs").Contains("if (c.tier >= TouchTier.Notable) GodPresence.Look(c.map, at, GodPresenceMath.CameraForTouch(c.tier, c.dark, false));\n            GodTouchFx.Show(")
+          && Read("Gods/OnMap/OwnHappenings.cs").Contains("GodPresence.Look(look, letter ? GodCamera.Card : GodCamera.Sign);") && Read("Gods/OnMap/OwnSeven.cs").Contains("GodPresence.Look(look, GodCamera.Card);")
+          && Read("Gods/OnMap/GodGifts.cs").Contains("GodPresence.Look(map, at, GodCamera.Gift);") && Regex.Matches(Read("Gods/OnMap/MogsWays.cs"), @"GodPresence\.Look\(").Count == 4,
+            "each god's doing names its kind for the camera (an omen, the gods' own happenings, a gift left, the great cat's doings, a notable effect), before the god's look plays");
+        C(presenceSrc.Contains("if (!target.IsValid || target.Map == null || !Homes.IsHome(target.Map)) return;") && presenceSrc.Contains("if (GodPresenceMath.CameraJumps(kind)) CameraJumper.TryJump(target);")
+          && !Read("Gods/Touch/GodTouchEffects.cs").Contains("TouchTier.Small) GodPresence.Look"),
+            "only to a home's map, only by the rule, and never for a small touch");
+        foreach (GodCamera k in Enum.GetValues(typeof(GodCamera)))
+            C(GodPresenceMath.CameraJumps(k) == (k == GodCamera.Coming || k == GodCamera.Gift || k == GodCamera.Harm || k == GodCamera.Card || k == GodCamera.Great),
+                "the camera for a coming, a gift, a harm, a card or a great touch only (" + k + ")");
+        C(GodPresenceMath.CameraForTouch(TouchTier.Great, false, false) == GodCamera.Great && GodPresenceMath.CameraForTouch(TouchTier.Notable, true, false) == GodCamera.Harm
+          && GodPresenceMath.CameraForTouch(TouchTier.Notable, false, false) == GodCamera.Small && GodPresenceMath.CameraForTouch(TouchTier.Small, false, true) == GodCamera.Gift
+          && GodPresenceMath.CameraForTouch(TouchTier.Small, true, false) == GodCamera.Small && GodPresenceMath.CameraForTouch(TouchTier.None, false, true) == GodCamera.Small,
+            "a touch: great, a moment; a dark one of note, a harm; one that leaves something, a gift; the rest small, no camera");
+        C(!GodPresenceMath.CameraJumps(GodCamera.Omen) && !GodPresenceMath.CameraJumps(GodCamera.Sign) && GodPresenceMath.CameraJumps(GodPresenceMath.CameraForTouch(TouchTier.Notable, true, false)),
+            "an omen and an odd sign keep the camera where it is; a dark touch of note moves it");
+        foreach (var (file, kind) in new[] { ("Touch/GodRareGifts.cs", "GodCamera.Gift"), ("Touch/GodTouchReturn.cs", "GodCamera.Gift"), ("OnMap/OwnRevel.cs", "GodCamera.Gift"),
+                     ("OnMap/OwnRevel.cs", "GodCamera.Sign"), ("OnMap/Between/Between.cs", "GodCamera.Sign"), ("OnMap/RevelCup.cs", "GodCamera.Harm"), ("OnMap/MogsWays.cs", "GodCamera.Harm") })
+            C(Read("Gods/" + file).Contains(kind), file + " names " + kind + " for the camera");
         C(Read("Gods/Presence/GodPresenceCondition.cs").Contains("if (linger > 0) ticks = linger;"),
             "a god's presence may stay for days, its sky only lightly tinted");
         C(Read("Gods/Presence/GodFx.cs").Contains("GodTouchFx.Signature(godKey, map, cell, a, b, big ? TouchTier.Great : TouchTier.Small);"),

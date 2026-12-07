@@ -155,30 +155,32 @@ namespace ColonyCouncil
         // ---------------- The camera ----------------
 
         /// <summary>
-        /// The camera to where a god did something the player should see (an omen, the gods' own happenings, a gift left, a
-        /// notable effect): every god's doing on the map but the small touches, dreams and what is only told. The game's speed
-        /// is left as it is; only a coming (Begin) slows it.
+        /// A god did something on the map: the camera goes there only for what changes something on the map or for the colony
+        /// (GodPresenceMath.CameraJumps: a god coming, a gift laid down, a harm or a death, a card, a great touch; the player,
+        /// 6 December 2026). An omen, an odd sign or a small touch keeps the camera where it is: its words show at once as the
+        /// game's message at the top left, clickable to go there, and its look and sound play at the spot. A caller that names
+        /// no kind is a card (as every call was before the rule). The game's speed is left as it is; only a coming (Begin) slows it.
         /// </summary>
-        public static void Look(Map map, IntVec3 at)
+        public static void Look(Map map, IntVec3 at, GodCamera kind = GodCamera.Card)
         {
             if (map == null || !at.IsValid || !at.InBounds(map)) return;
-            Look(new GlobalTargetInfo(at, map));
+            Look(new GlobalTargetInfo(at, map), kind);
         }
 
         /// <summary>The same, to a card's first target that stands on a map (a pawn, a thing, a place).</summary>
-        public static void Look(LookTargets look)
+        public static void Look(LookTargets look, GodCamera kind = GodCamera.Card)
         {
             if (look == null || !look.IsValid) return;
-            Look(look.PrimaryTarget);
+            Look(look.PrimaryTarget, kind);
         }
 
-        private static void Look(GlobalTargetInfo target)
+        private static void Look(GlobalTargetInfo target, GodCamera kind)
         {
             try
             {
                 if (!target.IsValid || target.Map == null || !Homes.IsHome(target.Map)) return;
-                CameraJumper.TryJump(target);
-                // Its words follow a moment later: the teller shows them with it, never in the evening's news.
+                if (GodPresenceMath.CameraJumps(kind)) CameraJumper.TryJump(target);
+                // Its words follow at once, with the camera or without it: the teller shows them now, never in the evening's news.
                 Tell.CameraWent(target.Map, target.Cell);
             }
             catch (Exception e)
@@ -191,8 +193,8 @@ namespace ColonyCouncil
 
         private static void Omen(Moment m)
         {
-            // The camera there, so the sign is seen where it shows (the player: the camera for every god's moment but the small touches).
-            Look(m.map, m.at);
+            // An omen keeps the camera where it is: its sound and lights at the spot, its message at the top, clickable to go there.
+            Look(m.map, m.at, GodCamera.Omen);
             foreach (var s in GodSounds.StingFor(m.look, PresenceKind.Omen))
                 GodSounds.Play(s, m.map, m.at, 0.8f)?.End();
             GodFx.Flash(m.look, m.map, m.at, m.a, m.b, false, m.godKey);

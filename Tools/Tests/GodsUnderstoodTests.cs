@@ -177,7 +177,7 @@ public static class GodsUnderstoodTests
         foreach (var f in Enum.GetNames(typeof(OfferingFate)).Where(f => f != "Waiting")) C(keys.Contains("CC_Wsh_Inspect_Fate_" + f), "what became of the last gift, in words: " + f);
         C(keys.Contains("CC_Wsh_Report_Look") && keys.Contains("CC_Wsh_Report_Look_NoGod"), "the look's report");
         string shrines = Read("Gods/Worship/Shrines.cs");
-        C(shrines.Contains("Tell.Letter(NewsKind.Colony, Importance.Notable, map, place.CapitalizeFirst(), text + \"\\n\\n\" + Doings(g, map)")
+        C(shrines.Contains("Tell.Letter(NewsKind.Colony, Importance.Notable, map, place.CapitalizeFirst(), text + \" \" + kept + near + \"\\n\\n\" + Doings(g, map)")
           && shrines.Contains("Festivals.GodsFor(map).Contains(g)") && shrines.Contains("WorshipMath.ShrineDoings(GodWorshipDef.GiftsLeft(g), feast)"),
             "the dedication card says plainly what the colony will do there, only what it really does at this home");
         C(shrines.Contains("\"CC_Wsh_Inspect_Last\"") && shrines.Contains("v.part == BookPart.Loves && !v.against && v.page == chapter") && shrines.Contains("\"CC_Wsh_Inspect_Words\""),

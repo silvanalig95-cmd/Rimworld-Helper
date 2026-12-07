@@ -194,7 +194,7 @@ public static class OfferingGiftTests
             "a taking's worth leans what follows it, and may be answered in kind");
         C(offerings.Contains("GodTouch.Coming(g, map, Gift(o, g, map, \"Plain\"") && offerings.Contains("GodTouch.Taken(g, shrine.Map, shrine.Position, new[] { p }, gift);"),
             "the gift's worth goes with what follows, seen plainly or found gone");
-        C(ret.Contains("GodTouchFx.Show(p.god, map, cell, TouchTier.Notable, false);") && ret.Contains("GodPresence.Look(map, cell);") && ret.Contains("GodTouch.Write(ctx")
+        C(ret.Contains("GodTouchFx.Show(p.god, map, cell, TouchTier.Notable, false);") && ret.Contains("GodPresence.Look(map, cell, GodCamera.Gift);") && ret.Contains("GodTouch.Write(ctx")
           && ret.Contains("GodLore.Returned(gift.lore, what);"), "a return in kind shown with the god's own look, the camera on it, and in the book");
         foreach (var fate in new[] { "\"Found\"", "\"Unseen\"", "\"Plain\"", "\"Given\" : \"Seen\"", "fate.ToString()" })
             C(offerings.Contains(fate), "the book keeps every fate: " + fate);

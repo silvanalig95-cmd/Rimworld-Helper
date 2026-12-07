@@ -24,20 +24,108 @@ public static class GodPlacesTests
         string src = Path.Combine(root, "Source", "ColonyCouncil", "Gods");
         string Read(string rel) => File.ReadAllText(Path.Combine(src, rel));
 
-        // ================= Who, and how many (A1, A2) =================
+        // ================= Who, and how many (the player, 6 December 2026: "they should be selective, and it should make sense") =================
 
         C(GodPlacesMath.Seeker(5f, 3f) && !GodPlacesMath.Seeker(5f, 12f) && !GodPlacesMath.Seeker(0f, 1f) && !GodPlacesMath.Seeker(PawnGodsMath.LeansFrom, 1f)
           && !GodPlacesMath.Seeker(5f, -1f),
-            "a seeker: some belief lately grown, not yet leaning");
-        C(GodPlacesMath.PlacesAllowed(0, 0) == 0 && GodPlacesMath.PlacesAllowed(0, 2) == 1 && GodPlacesMath.PlacesAllowed(1, 0) == 1 && GodPlacesMath.PlacesAllowed(2, 0) == 1
-          && GodPlacesMath.PlacesAllowed(3, 0) == 2 && GodPlacesMath.PlacesAllowed(5, 0) == 2 && GodPlacesMath.PlacesAllowed(6, 0) == 3 && GodPlacesMath.PlacesAllowed(20, 0) == 3,
-            "none without a believer or a seeker; one; a second at three who hold it; a third at six; never more");
-        for (int h = 1; h <= 12; h++)
-            C(GodPlacesMath.PlacesAllowed(h, 0) <= h, "never more places than people who hold it (" + h + ")");
-        C(GodPlacesMath.HoldersFor(0) == 1 && GodPlacesMath.HoldersFor(1) == 3 && GodPlacesMath.HoldersFor(2) == 6 && GodPlacesMath.HoldersFor(3) == 0,
-            "the believers another place needs, as the menu says it");
-        for (int p = 0; p < GodPlacesMath.MostPlaces; p++)
-            C(GodPlacesMath.PlacesAllowed(GodPlacesMath.HoldersFor(p), 0) > p, "that many believers do allow one more (" + p + ")");
+            "a seeker: some belief lately grown, not yet leaning (they grow at its rites, and give it no place)");
+        C(GodPlacesMath.TrulyHolds(BeliefWord.None, true) && GodPlacesMath.TrulyHolds(BeliefWord.Holds, false) && GodPlacesMath.TrulyHolds(BeliefWord.Devoted, false)
+          && GodPlacesMath.TrulyHolds(BeliefWord.Fervent, false) && !GodPlacesMath.TrulyHolds(BeliefWord.Leans, false) && !GodPlacesMath.TrulyHolds(BeliefWord.None, false),
+            "truly holding a god: one's own, or holding it or more; leaning is not enough");
+        C(GodPlacesMath.MayKeep(BeliefWord.Holds, false, false) && !GodPlacesMath.MayKeep(BeliefWord.Leans, false, false) && GodPlacesMath.MayKeep(BeliefWord.Leans, false, true)
+          && !GodPlacesMath.MayKeep(BeliefWord.Dread, false, true) && GodPlacesMath.MayKeep(BeliefWord.None, true, false),
+            "a keeper truly holds the god, or leans toward one that has shown itself; never one in dread of it");
+        C(GodPlacesMath.KeeperRefuses(true, false, BeliefWord.None) && GodPlacesMath.KeeperRefuses(false, true, BeliefWord.Devoted) && GodPlacesMath.KeeperRefuses(false, true, BeliefWord.Fervent)
+          && !GodPlacesMath.KeeperRefuses(false, true, BeliefWord.Holds) && !GodPlacesMath.KeeperRefuses(false, false, BeliefWord.Fervent),
+            "one who holds its rival, or is devoted to another god of their own, won't keep its place");
+
+        PlaceGate G(PlaceSuit suit = PlaceSuit.Yes, bool known = true, int places = 0, bool temple = false, bool hasTemple = false, bool? fits = null, bool keeper = true,
+            bool pending = false, float since = -1f, bool council = false, bool gift = true) =>
+            GodPlacesMath.Gate(suit, known, places, temple, hasTemple, fits, keeper, pending, since, council, gift);
+        C(G() == PlaceGate.Open && G(since: GodPlacesMath.SeasonDays) == PlaceGate.Open && G(fits: true) == PlaceGate.Open,
+            "a god the colony knows, a keeper, a gift, the last place a season old: it may be given");
+        C(G(PlaceSuit.No) == PlaceGate.NotAPlace && G(PlaceSuit.GraveNotDead, false) == PlaceGate.GraveNotDead && G(PlaceSuit.ArtTooPoor, places: 2) == PlaceGate.ArtTooPoor,
+            "the thing itself is said first");
+        C(G(known: false) == PlaceGate.Unknown && G(known: false, keeper: false, gift: false, since: 1f) == PlaceGate.Unknown,
+            "a god nobody truly holds and that has never shown itself has no place");
+        C(G(places: 1) == PlaceGate.TempleOnly && G(places: 1, temple: true) == PlaceGate.Open && G(places: 1, temple: true, hasTemple: true) == PlaceGate.HasTemple
+          && G(places: GodPlacesMath.MostPlaces, temple: true) == PlaceGate.HasTemple,
+            "one place a god at a home; a second only as its temple; never a third");
+        C(G(fits: false) == PlaceGate.Unsuited && G(places: 1, temple: true, fits: false) == PlaceGate.Open,
+            "its first place only where its believers would have it; a temple is the fine room itself");
+        C(G(keeper: false) == PlaceGate.NoKeeper && G(pending: true) == PlaceGate.OnePending, "nobody to keep it, or another place being given: not now");
+        C(G(since: 0f) == PlaceGate.TooSoon && G(since: GodPlacesMath.SeasonDays - 0.5f) == PlaceGate.TooSoon && G(since: 2f, council: true) == PlaceGate.Open
+          && G(since: -1f) == PlaceGate.Open,
+            "a new place at a home once the last has stood a season, sooner if the council agrees; the first at any time");
+        C(G(gift: false) == PlaceGate.NoGift, "no founding gift in the stores: not yet");
+        C(G(keeper: false, pending: true, since: 1f, gift: false) == PlaceGate.NoKeeper && G(pending: true, since: 1f, gift: false) == PlaceGate.OnePending
+          && G(since: 1f, gift: false) == PlaceGate.TooSoon,
+            "the reasons in the order the colony would say them");
+
+        // ================= The founding gift =================
+
+        float tribe = GodPlacesMath.FoundingWorth(5, 20000f, 0), spacer = GodPlacesMath.FoundingWorth(5, 20000f, 3);
+        float poor = GodPlacesMath.FoundingWorth(5, 0f, 1), rich = GodPlacesMath.FoundingWorth(5, 300000f, 1);
+        C(tribe < spacer && poor < rich && GodPlacesMath.FoundingWorth(1, 0f, 0) >= 40f && GodPlacesMath.FoundingWorth(60, 1e7f, 3) == 600f,
+            "the founding gift is worth more for a richer colony and a later age, from 40 to 600 silver");
+        C(poor >= 2f * WorshipMath.OfferingValueTarget(5), "a gift of real value: a few of the colony's everyday gifts");
+        C(GodPlacesMath.FoundingEnough(50f, 100f) && !GodPlacesMath.FoundingEnough(49f, 100f) && GodPlacesMath.FoundingFit >= 0.8f,
+            "at least half its worth, and of the kinds its believers say it loves");
+
+        // ================= What each place does nearby, and each god's own rite =================
+
+        foreach (GodDomain d in Enum.GetValues(typeof(GodDomain)))
+        {
+            if (d == GodDomain.None || d == GodDomain.Way) continue;
+            C(GodPlacesMath.EffectOf(d, GodDomain.None) != PlaceEffect.None, "every domain's place does its own thing nearby (" + d + ")");
+            C(GodPlacesMath.WayOf(d, GodDomain.None) != RiteWay.Plain, "every domain has its own rite (" + d + ")");
+        }
+        C(GodPlacesMath.EffectOf(GodDomain.Way, GodDomain.Harvest) == PlaceEffect.Fields && GodPlacesMath.WayOf(GodDomain.Way, GodDomain.Hearth) == RiteWay.Fire
+          && GodPlacesMath.WayOf(GodDomain.None, GodDomain.None) == RiteWay.Plain && GodPlacesMath.EffectOf(GodDomain.None, GodDomain.None) == PlaceEffect.None,
+            "a god of the way goes by its second domain; one of none keeps a plain rite");
+        C(GodPlacesMath.EffectOn(true, false, false) && !GodPlacesMath.EffectOn(false, false, false) && !GodPlacesMath.EffectOn(true, true, false)
+          && !GodPlacesMath.EffectOn(true, false, true),
+            "only a kept place does its thing: not a cold one, a defiled one or one held unlucky");
+        C(GodPlacesMath.EffectReach(true) > GodPlacesMath.EffectReach(false) && GodPlacesMath.EffectStage(true) == 1 && GodPlacesMath.EffectStage(false) == 0,
+            "a holy place reaches a little further and is felt a little more");
+        foreach (RiteWay w in Enum.GetValues(typeof(RiteWay)))
+        {
+            int hours = Enumerable.Range(0, 24).Count(h => GodPlacesMath.WayHour(w, h));
+            C(hours >= 4 && hours <= 12, "a rite's hours are a window of a few hours (" + w + ", " + hours + ")");
+        }
+        C(GodPlacesMath.WayHour(RiteWay.Candle, 23) && GodPlacesMath.WayHour(RiteWay.Candle, 2) && !GodPlacesMath.WayHour(RiteWay.Candle, 12)
+          && GodPlacesMath.WayHour(RiteWay.Fire, 18) && !GodPlacesMath.WayHour(RiteWay.Fire, 8) && GodPlacesMath.WayHour(RiteWay.Grain, 7) && !GodPlacesMath.WayHour(RiteWay.Grain, 20)
+          && GodPlacesMath.WayHour(RiteWay.Dark, 1) && !GodPlacesMath.WayHour(RiteWay.Dark, 22) && GodPlacesMath.WayHour(RiteWay.Tool, 12),
+            "the night's candles past midnight, the hearth's fire in the evening, the grain in the morning, the tools by day");
+        C(GodPlacesMath.WaySilent(RiteWay.Silence) && GodPlacesMath.WaySilent(RiteWay.Dark) && !GodPlacesMath.WaySilent(RiteWay.Fire),
+            "the dead's and the void's rites are kept without a chant");
+
+        // ================= The place shows its care; holy, unlucky, defiled =================
+
+        C(GodPlacesMath.CareOf(1f, 0f, false) == PlaceCare.New && GodPlacesMath.CareOf(10f, 1f, false) == PlaceCare.Kept
+          && GodPlacesMath.CareOf(GodPlacesMath.LongKeptDays, 2f, false) == PlaceCare.LongKept
+          && GodPlacesMath.CareOf(GodPlacesMath.LongKeptDays, GodPlacesMath.WellTendedDays + 1f, false) == PlaceCare.Kept
+          && GodPlacesMath.CareOf(60f, GodPlacesMath.NeglectDays + 1f, false) == PlaceCare.Cold && GodPlacesMath.CareOf(60f, 0f, true) == PlaceCare.Defiled,
+            "new, kept, long kept (a month, tended within the week), gone cold (a season untended), defiled");
+        C(GodPlacesMath.ShowsCare(PlaceCare.LongKept) && !GodPlacesMath.ShowsCare(PlaceCare.Kept) && !GodPlacesMath.ShowsCare(PlaceCare.Cold) && !GodPlacesMath.ShowsCare(PlaceCare.Defiled),
+            "only a long-kept place gets things set out by it");
+        C(GodPlacesMath.NightGlow(PlaceCare.LongKept, true) > GodPlacesMath.NightGlow(PlaceCare.LongKept, false) && GodPlacesMath.NightGlow(PlaceCare.LongKept, false) > 0f
+          && GodPlacesMath.NightGlow(PlaceCare.Kept, false) == 0f && GodPlacesMath.NightGlow(PlaceCare.Kept, true) > 0f && GodPlacesMath.NightGlow(PlaceCare.Cold, true) == 0f
+          && GodPlacesMath.NightGlow(PlaceCare.Defiled, true) == 0f && GodPlacesMath.NightGlow(PlaceCare.LongKept, true) < 0.5f,
+            "a faint glow at night where it is long kept or holy; none where it is cold or defiled");
+        C(GodPlacesMath.TendEveryDays < GodPlacesMath.WellTendedDays && GodPlacesMath.WellTendedDays < GodPlacesMath.NeglectDays,
+            "a keeper who tends it every couple of days keeps it well");
+        C(GodPlacesMath.MakesUnlucky(RiteOutcome.Poor, false) && !GodPlacesMath.MakesUnlucky(RiteOutcome.Poor, true) && !GodPlacesMath.MakesUnlucky(RiteOutcome.Plain, false)
+          && GodPlacesMath.LiftsUnlucky(RiteOutcome.Good) && GodPlacesMath.LiftsUnlucky(RiteOutcome.Fine) && !GodPlacesMath.LiftsUnlucky(RiteOutcome.Plain),
+            "a rite gone badly makes its place unlucky (not a holy one); a good rite there lifts it");
+        float evenRite = GodPlacesMath.RiteScore(3, 6, false, 5, false, 0f, 1f, true, false, false, 0.5f);
+        C(GodPlacesMath.RiteScore(3, 6, false, 5, false, 0f, 1f, true, false, false, 0.5f, 1) > evenRite
+          && GodPlacesMath.RiteScore(3, 6, false, 5, false, 0f, 1f, true, false, false, 0.5f, -1) < evenRite,
+            "a rite at a holy place goes a little better, at an unlucky one a little worse");
+        C(GodPlacesMath.HolyAnswer > 1f && GodPlacesMath.HolyAnswer < 1.5f, "a prayer at a holy place is answered a little more often");
+        C(GodPlacesMath.DefileChance <= 0.5f && GodPlacesMath.DefileGapDays >= 10 && GodPlacesMath.TempleSign(true) > GodPlacesMath.TempleSign(false)
+          && GodPlacesMath.TempleSign(true) <= 0.05f && GodPlacesMath.TempleSignDays >= 30 && GodPlacesMath.BeastChance < 0.25f,
+            "raiders defile a place rarely; an animal comes rarely; a temple's sign rarer still, a little less rare where it is holy");
 
         // ================= What suits (A3) =================
 
@@ -55,8 +143,6 @@ public static class GodPlacesTests
         C(!GodPlacesMath.Neglected(GodPlacesMath.NeglectDays) && GodPlacesMath.Neglected(GodPlacesMath.NeglectDays + 1), "untended for a season: neglected");
         C(GodPlacesMath.UndedicateFavour(0f) == -1f && GodPlacesMath.UndedicateFavour(30f) < GodPlacesMath.UndedicateFavour(5f) && GodPlacesMath.UndedicateFavour(1000f) == -7f,
             "taken from its god: felt the more the longer it was kept, to a limit");
-        C(GodPlacesMath.RiteHour(true, 22) && GodPlacesMath.RiteHour(true, 2) && !GodPlacesMath.RiteHour(true, 12) && GodPlacesMath.RiteHour(false, 12),
-            "a god of the night or the dead has its rites after dark");
 
         // ================= A rite's outcome and what it brings =================
 
@@ -92,7 +178,7 @@ public static class GodPlacesTests
 
         // ================= Service, pilgrims, oaths, keepsakes =================
 
-        C(GodPlacesMath.ServiceDays == 7 && GodPlacesMath.ServiceHour(18) && !GodPlacesMath.ServiceHour(12), "a temple's service once a week, in the early evening");
+        C(GodPlacesMath.ServiceDays == 7, "a temple's service once a week, at its god's own hour");
         C(GodPlacesMath.PilgrimGift(3) >= 30 && GodPlacesMath.PilgrimGift(100) == 150 && GodPlacesMath.PilgrimGoodwill > 0, "pilgrims leave a gift by the home's size, and their people's goodwill");
         C(GodPlacesMath.OathWeight > 1f && GodPlacesMath.OathKeptFavour > 0f, "an oath sworn at the place weighs more");
 
@@ -102,7 +188,69 @@ public static class GodPlacesTests
         string rites = Read("Worship/GodRites.cs");
         string places = Read("Worship/GodPlaces.cs");
         C(!shrines.Contains("WorshipMath.DedicateFavour"), "the dedication itself pleases no god (A5)");
-        C(shrines.Contains("GodPlaces.WhyNot(t, g)") && shrines.Contains("GodPlaces.WhyNot(t, god)"), "asking and the menu both follow who may have a place");
+        string window = Read("Worship/GodPlaceWindow.cs");
+        string keep = Read("Worship/GodPlacesKeep.cs");
+        string keys = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_GodPlaces.xml"));
+        string worshipKeys = File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Worship.xml"));
+        string keepDefs = File.ReadAllText(Path.Combine(root, "Defs", "GodDefs", "Rimfolk_Worship_Keep.xml"));
+        C(shrines.Contains("GodPlaces.WhyNot(t, g)") && window.Contains("GodPlaces.GateOf(place, g)") && window.Contains("GodPlaces.GateWords(gate, place, g)"),
+            "asking and the place's window both follow who may have a place, the window with why not");
+        C(window.Contains("class Dialog_GodPlace : FramedWindow") && window.Contains(": base(\"GodPlace\")")
+          && File.ReadAllText(Path.Combine(root, "Source", "ColonyCouncil", "UI", "FramedWindowsMath.cs")).Contains("new FrameKey(\"GodPlace\""),
+            "the place's window is in Rimfolk's frame, with its least size");
+        C(window.Contains("UiKit.Portrait(") && window.Contains("UiKit.ThingChip(0f, y, gift.def") && window.Contains("DialogsUi.Silver(") && window.Contains("UiKit.Pill(")
+          && window.Contains("UiKit.DiscFill(") && !window.Contains("GodSigns"),
+            "the window shows keepers by portrait, the gift by its own icon and its worth by silver's, pills, and each god by its colours (no sign by a shrine)");
+        C(shrines.Contains("Find.WindowStack.Add(new Dialog_GodPlace(t))") && window.Contains("Shrines.Ask(place, chosen, keeper)"),
+            "the place's button opens its window, and the window asks for the place with its keeper");
+        C(shrines.Contains("founding = true") && Read("Worship/Offerings.cs").Contains("if (o.founding)") && Read("Worship/Offerings.cs").Contains("public static Thing PickFounding("),
+            "the founding gift is of the god's own kind and carried by its keeper");
+        C(places.Contains("GodPlacesKeep.Grandfather(s, map)") && keep.Contains("public static void Grandfather(ShrineRecord s, Map map)"),
+            "a place from an older save gets a keeper of its own, its most devout believer");
+        C(shrines.Contains("!s.Defiled") && places.Contains("Shrines.Of(map, g).Where(s => !Neglected(s))"),
+            "a defiled place counts for nothing until it is cleaned");
+        C(rites.Contains("GodPlacesKeep.Luck(place)") && rites.Contains("GodPlacesKeep.RiteWent(place, g, o)") && rites.Contains("GodPlacesKeep.Answered(place, g, leader)")
+          && Read("Worship/Prayers.cs").Contains("GodPlacesKeep.Answered(at, g, p)") && Read("Worship/Prayers.cs").Contains("GodPlacesMath.HolyAnswer"),
+            "an answered prayer or rite makes the place holy; a rite gone badly, unlucky; both felt at the next rite and prayer");
+        C(rites.Contains("GodPlacesMath.WayHour(GodPlacesKeep.WayOf(g), hour)") && shrines.Contains("GodPlacesMath.WayHour(GodPlacesKeep.WayOf(g), GenLocalDate.HourOfDay(map))"),
+            "each god's service and dedication at its own hour");
+        C(keep.Contains("QWGodFx.On") && keep.Contains("FleckMaker."), "each rite's look: Quiet Wonders' effects, the game's own when it is off");
+        C(keep.Contains("Tell.Message(") && keep.Contains("MessageTypeDefOf.NegativeEvent") && keep.Contains("class JobDriver_DefilePlace"),
+            "raiders defile a place on the map, and it is shown");
+        C(keep.Contains("Worship.Sign(g, map, s.thing.Position, PresenceKind.Omen"), "a temple's sign goes through the gods' own signs, told as what was seen");
+        foreach (RiteWay w in Enum.GetValues(typeof(RiteWay)))
+        {
+            C(keys.Contains("<CC_GP_Way_" + w + ">") && keys.Contains("<CC_GP_WayHour_" + w + ">") && keys.Contains("<CC_GP_WayDo_" + w + ">"), "the rite of " + w + " in words");
+            int from = GodPlacesMath.WayHours(w).from;
+            C(from >= 0 && from < 24, "the rite of " + w + " starts within the day");
+        }
+        foreach (PlaceEffect e in Enum.GetValues(typeof(PlaceEffect)))
+        {
+            if (e == PlaceEffect.None) continue;
+            C(keys.Contains("<CC_GP_Card_Near_" + e + ">"), "what a place does nearby, on its card (" + e + ")");
+            C(Regex.Matches(keepDefs, "<defName>Rimfolk_Place_" + e + @"</defName>[\s\S]*?</ThoughtDef>").Cast<Match>().FirstOrDefault()?.Value.Split("<baseMoodEffect>").Length - 1 == 2,
+                "its mood, kept and holy (" + e + ")");
+        }
+        foreach (PlaceCare care in Enum.GetValues(typeof(PlaceCare)))
+            C(keys.Contains("<CC_GP_Care_" + care + ">"), "how a place is kept, as a pill (" + care + ")");
+        foreach (PlaceGate gate in Enum.GetValues(typeof(PlaceGate)))
+        {
+            if (gate == PlaceGate.Open) continue;
+            C(keys.Contains("<CC_GP_Why_" + gate + ">") || worshipKeys.Contains("<CC_Wsh_Why_" + gate + ">"), "why not, in words (" + gate + ")");
+        }
+        foreach (OfferingKind k in Enum.GetValues(typeof(OfferingKind)))
+            C(keys.Contains("<CC_GP_Kind_" + k + ">"), "what a god's believers say it loves, in words (" + k + ")");
+        foreach (GodDomain d in Enum.GetValues(typeof(GodDomain)))
+            if (d != GodDomain.None && d != GodDomain.Way)
+                C(keys.Contains("<CC_GP_TempleSign_" + d + ">"), "a temple's sign of its own kind (" + d + ")");
+        string pools = File.ReadAllText(Path.Combine(root, "Defs", "GodDefs", "Rimfolk_Worship_Pools.xml"));
+        string placeDefs = File.ReadAllText(Path.Combine(root, "Defs", "GodDefs", "Rimfolk_Worship_Places.xml"));
+        foreach (var gk in GodLoreMath.Keys)
+        {
+            string tag = "[godkey:" + gk.ToLowerInvariant() + "]";
+            C(Regex.Match(pools, @"<defName>Rimfolk_Pool_Worship_Dedicate</defName>[\s\S]*?</ColonyCouncil.FlavorPoolDef>").Value.Contains(tag), "each god's own words at its dedication (" + gk + ")");
+            C(Regex.Match(placeDefs, @"<defName>Rimfolk_Pool_Worship_Service</defName>[\s\S]*?</ColonyCouncil.FlavorPoolDef>").Value.Contains(tag), "each god's own words at its service (" + gk + ")");
+        }
         C(shrines.Contains("OfferingRecord { shrine = r.thing") && shrines.Contains("OwnFeasts.Gather(who, r.thing, g, GodPlacesMath.DedicationTicks"),
             "the dedication waits for an offering and gathers the believers (A4)");
         C(shrines.Contains("GodRites.Held(RiteKind.Dedication"), "the dedication is a rite with its fruit");

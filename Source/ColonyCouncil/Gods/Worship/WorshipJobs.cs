@@ -24,7 +24,9 @@ namespace ColonyCouncil
         /// <summary>A vow sworn again at the god's place, to weigh more (Worship/GodRites.cs).</summary>
         Swear,
         /// <summary>A pilgrim of another people praying at a god's temple (Worship/GodRites.cs).</summary>
-        Visit
+        Visit,
+        /// <summary>A keeper tending their god's place, or cleansing it after raiders defiled it (Worship/GodPlacesKeep.cs).</summary>
+        Tend
     }
 
     /// <summary>The act a worship job's JobDef stands for (Defs/GodDefs/Rimfolk_Worship_Jobs.xml).</summary>
@@ -69,7 +71,7 @@ namespace ColonyCouncil
         {
             this.FailOn(() => !Worship.On || pawn.Map == null || MapFacts.DangerOf(pawn.Map) == StoryDanger.High);
             // A rite or a service at the place: its god's place still (a place taken from its god mid-rite ends it).
-            if (Act == WorshipAct.Service || Act == WorshipAct.Visit) this.FailOn(() => Shrines.GodAt(job.targetA.Thing) == null);
+            if (Act == WorshipAct.Service || Act == WorshipAct.Visit || Act == WorshipAct.Tend) this.FailOn(() => Shrines.GodAt(job.targetA.Thing) == null);
             if (job.targetA.HasThing)
             {
                 this.FailOnDespawnedOrNull(TargetIndex.A);
@@ -84,7 +86,9 @@ namespace ColonyCouncil
                 if (job.targetA.HasThing) pawn.rotationTracker.FaceTarget(job.targetA);
                 // A small light now and then as they pray: with Quiet Wonders a soft ring of light at the shrine and a light or two
                 // drifting up off it (over them where they pray with no shrine), in its god's colour; else the game's own.
-                if (Act != WorshipAct.Look && Act != WorshipAct.Swear && pawn.IsHashIntervalTick(400, delta) && PrayerLight() == 0)
+                // The god's own way at its rite: a fire, water, candles, silence ... (GodPlacesKeep.WayFx).
+                if ((Act == WorshipAct.Dedicate || Act == WorshipAct.Service) && pawn.IsHashIntervalTick(300, delta)) GodPlacesKeep.WayFx(job.targetA.Thing);
+                if (Act != WorshipAct.Look && Act != WorshipAct.Swear && Act != WorshipAct.Tend && pawn.IsHashIntervalTick(400, delta) && PrayerLight() == 0)
                     FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.Meditating);
             };
             stay.defaultCompleteMode = ToilCompleteMode.Delay;
@@ -103,7 +107,8 @@ namespace ColonyCouncil
                 {
                     CouncilLog.ErrorOnce("worship: a rite's chant", e);
                 }
-                if (chant != null) stay.PlaySustainerOrSound(chant);
+                // A rite kept in silence (the dead's, the void's) has no chant.
+                if (chant != null && !GodPlacesKeep.Silent(job.targetA.Thing)) stay.PlaySustainerOrSound(chant);
             }
             yield return stay;
             yield return Toils_General.Do(Done);
@@ -158,6 +163,9 @@ namespace ColonyCouncil
                     case WorshipAct.Visit:
                         GodRites.VisitArrive(pawn, job.targetA.Thing);
                         break;
+                    case WorshipAct.Tend:
+                        GodPlacesKeep.TendArrive(pawn, job.targetA.Thing);
+                        break;
                     default:
                         Prayers.Arrive(pawn, job.targetA.Thing);
                         break;
@@ -191,6 +199,9 @@ namespace ColonyCouncil
                         break;
                     case WorshipAct.Visit:
                         GodRites.VisitDone(pawn, job.targetA.Thing);
+                        break;
+                    case WorshipAct.Tend:
+                        GodPlacesKeep.TendDone(pawn, job.targetA.Thing);
                         break;
                     default:
                         Prayers.Prayed(pawn, job.targetA.Thing);

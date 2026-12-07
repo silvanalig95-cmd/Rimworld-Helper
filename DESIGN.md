@@ -19515,6 +19515,67 @@ music, as before.
   in the game's events), an offering taken quietly and found gone, and what follows from an order the player gave (the
   silver set down in the shaft, the beast's road opened or not).
 
+**Only the gods' bigger moments move it** (the player's go, 6 December 2026: "the camera only for the gods' bigger
+moments"; it replaces "every non-trivial moment" above). One rule by kind, `GodPresenceMath.CameraJumps(GodCamera)`,
+tested in `GodTouchTests`; every caller of `GodPresence.Look` names its kind:
+
+- **Jumps**: a god coming (`Coming`; `GodPresence.Begin`, as before), a gift laid on the map (`Gift`: the gods' gifts at
+  the gate, a rare gift, a returned thing, a stash shown in a vision), harm or a death (`Harm`: a dark notable touch, a
+  pawn cuffed or hooked, the wrapped dead risen), a card to answer (`Card`: a letter of the gods' own happenings, the
+  later gods' cards, the great cat's riddle and her keeper), and a great touch (`Great`).
+- **Stays where the player has it**: an omen (`Omen`), an odd sign (`Sign`: a happening told only as a message, a vision,
+  what passes between the gods), and a small touch (`Small`). Its message shows at the top left at once
+  (`Tell.CameraWent`), clickable to go there, and its look and sound still play at the spot.
+- **What follows** (the gods' touch): `GodPresenceMath.CameraForTouch(tier, dark, leaves)` picks the kind: a great touch
+  `Great`, a dark notable one `Harm`, one that leaves something `Gift`, the rest `Small`.
+
+### The gods' places: chosen, kept and answered (the player's go, 6 December 2026)
+
+The player: "at the moment, honestly, it's a bit silly and random ... they really lack meaning or weight ... it really
+feels like a god, a higher power that has intentions and also character ... they should be selective, and it should make
+sense when they interact into the world, and it should feel special". The eight proposals of `docs/HANDOFF.md` ("the
+gods' places still feel free and all alike"), all built (`Gods/Worship/GodPlaces.cs`, `GodPlacesMath.cs`,
+`GodPlacesKeep.cs`, `GodPlaceLooks.cs`, `GodPlaceWindow.cs`, `Shrines.cs`):
+
+- **Only a god the colony truly knows** (`GodPlacesMath.Gate`, tested in `GodPlacesTests`): someone at the home truly
+  holds it (their own, or holds, devoted, fervent; leaning is not enough), or it has shown itself to the colony
+  (`GodPlaces.ShownToColony`: seen acting, a sign seen, a dream of it told, a prayer to it answered). Seekers no longer
+  give a god a place. The window lists every god the colony knows, those it may be given first, the rest greyed with why
+  (`GodPlaces.WhyNot`), in the gate's order: the thing itself, unknown, its place and temple, the spot, a keeper, another
+  being given, a season since the last, the founding gift.
+- **A keeper each, and a season between**: every place has a keeper (`ShrineRecord.keeper`), one place each; one who holds
+  its rival, or is devoted to another god of their own, refuses (`GodPlacesMath.KeeperRefuses`). A new place at a home
+  once the last has stood a season (15 days), sooner when the council agreed to one (`GodPlacesCouncil.AskedFor`). A god
+  has one place at a home; a second only as its temple, never a third.
+- **The founding gift and the spot**: the keeper carries a gift of the god's own kind from the stores
+  (`Offerings.PickFounding`: kinds its believers say it loves, 0.9 or more), worth `GodPlacesMath.FoundingWorth` (about
+  three everyday gifts, by the colony's wealth and age, 40 to 600 silver; at least half of it). A god's first place must
+  stand where its believers would have it (`GodPlaces.Fits`; a temple is the fine room itself).
+- **Each place does its own thing nearby** (`GodPlacesKeep.Effects`, hourly): those who hold its god, within 10 cells (13
+  at a holy place), doing what the god looks after (the fields, the animals, the hunt, a meal, lying sick, asleep,
+  grieving, at a bench, by the water, in the rain, on guard) get a small mood (`Rimfolk_Place_*`, +2, +3 at a holy place),
+  once in a few hours; only at a kept place, not a cold, defiled or unlucky one.
+- **Each god's own rite** (`GodPlacesMath.WayOf`, `WayHours`): its hour (the hearth's fire in the evening, the grain and the
+  waters in the morning, the dead and the night at night, the void after midnight ...), what is done (`CC_GP_WayDo_*`),
+  its words (`[godkey:...]` lines at the dedication and the service, the old voice for the four who speak it), and its look
+  (`GodPlacesKeep.WayFx`: Quiet Wonders' embers, water, lights, steam, sparks or the god's own, the game's flecks without
+  it; the dead's and the void's in silence, no chant). The week's service and the dedication keep the god's hour.
+- **The place shows its care** (`GodPlacesMath.CareOf`: new, kept, long kept, gone cold, defiled): its keeper tends it
+  every couple of days (`Rimfolk_Worship_Tend`); a place kept a month and tended within the week gets a pair of things set
+  by it, drawn only (`GodPlaceLooks`: VPE Flowers' asters or amaryllis, RimBees' wax candles, Royalty's braziers, the base
+  game's roses, daylilies and torch lamps by default) and a faint glow at night in its god's colour, brighter where holy;
+  a neglected place gathers dust once. Its inspect line tells its story (`GodPlacesKeep.Story`).
+- **Others react**: visitors of a people who hold the god stop to pray (goodwill +1 once a season a people); raiders of a
+  rival faith may defile it during a raid (`JobDriver_DefilePlace`: chance 0.25 an hour while near, once in 20 days a home;
+  some damage and filth, shown with a message), and it counts for nothing until its keeper cleans it; an animal of the
+  god's kind comes up to a long-kept place now and then; rarely a long-kept temple has a sign, told through the gods' own
+  signs (`Worship.Sign`, an omen: what was seen, the god named only as the colony knows it).
+- **The book keeps its story**: an answered prayer or rite makes it holy (a prayer there 15% likelier answered, a rite a
+  little better); a rite gone badly makes it unlucky until a good one; defiled and cleansed are written in the book.
+
+Older saves: a place with no keeper gets its most devout believer, quietly, the first hour (`GodPlacesKeep.Grandfather`).
+Nothing is taken away; a place already a god's stays its own.
+
 ### A god's sign comes with its words (the player's report and go, 17 November 2026; released 0.264.1)
 
 The player, with their save: "so my camera just changed to kasumi's corpse and there were mushrooms around them. i assume

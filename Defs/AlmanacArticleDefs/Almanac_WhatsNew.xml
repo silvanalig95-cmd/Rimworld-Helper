@@ -31,6 +31,22 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.445.0</version>
+        <date>7 December 2026</date>
+        <title>The gods' places, chosen and kept</title>
+        <points>
+          <li>A god's place now needs someone who truly holds the god, or a god that has shown itself to the colony, and a keeper who tends it; a new place at a home waits a season unless the council agreed, and a god's second place is its temple.</li>
+          <li>Giving a place opens its own window: the gods who would take it and why the others would not, the keeper by portrait, the founding gift by its icon and silver worth, the rite, and how well the spot fits.</li>
+          <li>The founding gift is of the god's own kind and of real worth, and the keeper carries it to the place.</li>
+          <li>Each god's place gives a small mood nearby by its domain, and each god has its own rite hour, words and look.</li>
+          <li>Places show their care: a long-kept one has pieces by it and a faint glow at night, and a neglected one goes cold.</li>
+          <li>Visitors of the god's people stop to pray, raiders of a rival faith may defile a place until its keeper cleanses it, and animals of the god's kind come by.</li>
+          <li>A place becomes holy after an answered prayer and unlucky after a poor rite, and a defiled place gives its god a reason to act.</li>
+          <li>The camera now moves only for the gods' bigger moments; omens and odd signs show a message you can click.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.444.0</version>
         <date>6 December 2026</date>
         <title>The gods act with intentions</title>

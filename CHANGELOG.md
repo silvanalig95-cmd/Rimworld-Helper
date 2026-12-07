@@ -5,6 +5,19 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The gods' places, chosen and kept
+
+*7 December 2026, version 0.445.0*
+
+- A god's place now needs someone who truly holds the god, or a god that has shown itself to the colony, and a keeper who tends it; a new place at a home waits a season unless the council agreed, and a god's second place is its temple.
+- Giving a place opens its own window: the gods who would take it and why the others would not, the keeper by portrait, the founding gift by its icon and silver worth, the rite, and how well the spot fits.
+- The founding gift is of the god's own kind and of real worth, and the keeper carries it to the place.
+- Each god's place gives a small mood nearby by its domain, and each god has its own rite hour, words and look.
+- Places show their care: a long-kept one has pieces by it and a faint glow at night, and a neglected one goes cold.
+- Visitors of the god's people stop to pray, raiders of a rival faith may defile a place until its keeper cleanses it, and animals of the god's kind come by.
+- A place becomes holy after an answered prayer and unlucky after a poor rite, and a defiled place gives its god a reason to act.
+- The camera now moves only for the gods' bigger moments; omens and odd signs show a message you can click.
+
 ## The gods act with intentions
 
 *6 December 2026, version 0.444.0*

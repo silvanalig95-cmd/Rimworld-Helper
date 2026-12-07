@@ -33,8 +33,22 @@ namespace ColonyCouncil
         /// </summary>
         public int tended = -1, served = -1, pilgrims = -1;
         public Pawn askedBy;
+        /// <summary>
+        /// The place's own story (Worship/GodPlacesKeep.cs; the player, 6 December 2026): its keeper, the believer named to
+        /// tend it (one place each); prayers answered and oaths sworn here; holy since a prayer or a rite was answered here,
+        /// unlucky since a rite went badly (-1 neither), defiled by raiders of a rival faith since (-1 not; then it counts for
+        /// nothing until cleansed), and by whom; when the god's own sign was last seen at its temple; when a visitor last
+        /// prayed here; and whether the dust of its cold season has been left on it.
+        /// </summary>
+        public Pawn keeper;
+        public string keeperName, defiledBy;
+        public int answers, vows, holy = -1, unlucky = -1, defiled = -1, signed = -1, visited = -1;
+        public bool dusted;
 
         public bool Live => thing != null && !thing.Destroyed && thing.Spawned;
+
+        /// <summary>Defiled by raiders and not yet cleansed: it counts for nothing (no prayers, rites or comfort there).</summary>
+        public bool Defiled => defiled >= 0;
 
         public void ExposeData()
         {
@@ -55,6 +69,17 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref served, "served", -1);
             Scribe_Values.Look(ref pilgrims, "pilgrims", -1);
             Scribe_References.Look(ref askedBy, "askedBy");
+            Scribe_References.Look(ref keeper, "keeper");
+            Scribe_Values.Look(ref keeperName, "keeperName");
+            Scribe_Values.Look(ref defiledBy, "defiledBy");
+            Scribe_Values.Look(ref answers, "answers");
+            Scribe_Values.Look(ref vows, "vows");
+            Scribe_Values.Look(ref holy, "holy", -1);
+            Scribe_Values.Look(ref unlucky, "unlucky", -1);
+            Scribe_Values.Look(ref defiled, "defiled", -1);
+            Scribe_Values.Look(ref signed, "signed", -1);
+            Scribe_Values.Look(ref visited, "visited", -1);
+            Scribe_Values.Look(ref dusted, "dusted");
         }
     }
 
@@ -100,10 +125,13 @@ namespace ColonyCouncil
         public float worth, fit;
         /// <summary>Its thing's name ("steel"), for the colony's book ("since the steel was given").</summary>
         public string plain;
+        /// <summary>The founding gift of a place being given to its god: of the god's own kind, worth more, carried by its keeper (Offerings.SendFounding).</summary>
+        public bool founding;
 
         public void ExposeData()
         {
             Scribe_Values.Look(ref plain, "plain");
+            Scribe_Values.Look(ref founding, "founding");
             Scribe_Values.Look(ref precious, "precious");
             Scribe_Defs.Look(ref want, "want");
             Scribe_Values.Look(ref wantCount, "wantCount");

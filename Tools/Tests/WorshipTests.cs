@@ -246,7 +246,8 @@ public static class WorshipTests
         {
             "Rimfolk_Pool_Worship_Dedicate", "Rimfolk_Pool_Worship_Offer", "Rimfolk_Pool_Worship_Pray", "Rimfolk_Pool_Worship_Thanks", "Rimfolk_Pool_Worship_Crisis",
             "Rimfolk_Pool_Worship_Scoff", "Rimfolk_Pool_Worship_ScoffReply", "Rimfolk_Pool_Worship_Bicker", "Rimfolk_Pool_Worship_BickerReply", "Rimfolk_Pool_Worship_Vow",
-            "Rimfolk_Pool_Worship_PilgrimOut", "Rimfolk_Pool_Worship_PilgrimThere", "Rimfolk_Pool_Worship_Rite", "Rimfolk_Pool_Worship_RiteWords", "Rimfolk_Pool_Worship_GiveBeast"
+            "Rimfolk_Pool_Worship_PilgrimOut", "Rimfolk_Pool_Worship_PilgrimThere", "Rimfolk_Pool_Worship_Rite", "Rimfolk_Pool_Worship_RiteWords", "Rimfolk_Pool_Worship_GiveBeast",
+            "Rimfolk_Pool_Worship_Tend"
         };
         var sentence = new Regex(@"[.?!][""']?\s+[A-Z{]");
         foreach (var s in spoken)

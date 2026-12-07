@@ -560,7 +560,7 @@ namespace ColonyCouncil
             string key = K(what);
             var all = new List<NamedArgument>(args ?? new NamedArgument[0]) { ColonyCouncil.Homes.Name(map).Named("HOME") };
             string text = TextVariants.Vary(key + "_Text").Translate(all.ToArray()).Resolve();
-            GodPresence.Look(look);
+            GodPresence.Look(look, letter ? GodCamera.Card : GodCamera.Sign);
             if (letter)
             {
                 string title = GodsOnMapWords.Title(g, map, false, key + "_Title", key + "_TitleNamed", all.ToArray());

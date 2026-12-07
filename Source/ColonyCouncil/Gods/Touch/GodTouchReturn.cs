@@ -78,7 +78,7 @@ namespace ColonyCouncil
             var map = p.map;
             var cell = placed.Position;
             var finder = ours.Where(x => x.Spawned && x.Map == map).OrderBy(x => x.Position.DistanceToSquared(cell)).FirstOrDefault();
-            GodPresence.Look(map, cell);
+            GodPresence.Look(map, cell, GodCamera.Gift);
             GodTouchFx.Show(p.god, map, cell, TouchTier.Notable, false);
             GodTouchFx.Sound(p.god, map, cell);
             string what = placed.Label;
