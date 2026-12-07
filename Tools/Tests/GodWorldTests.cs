@@ -136,8 +136,8 @@ public static class GodWorldTests
             "the colony's day with the peoples comes back only by the moon's own return: one rule, one night, never a second return of its own");
         C(world.Contains("GodWays.Blind(g) ? GodWays.WrathDays(g)") && world.Contains("GodWays.Blind(g) ? GodWorldMath.BlindBlessingDays") && world.Contains("Where(x => !GodWays.Mirror(x))"),
             "Helios gives and overflows whatever the colony does; Selene answers the day, not her standing");
-        C(Read("World/FactionMemory.cs").Contains("GodHealth.Deed(k.side == DeedSide.Favor, k.side == DeedSide.Wrong);") && world.Contains("DamageDefOf.ExecutionCut && (victim.IsPrisonerOfColony"),
-            "the day's kindness and cruelty: a good turn or a wrong to a people, a prisoner executed");
+        C(Read("World/FactionMemory.cs").Contains("GodHealth.Deed(k.side == DeedSide.Favor, k.side == DeedSide.Wrong && !k.slight);") && world.Contains("DamageDefOf.ExecutionCut && (victim.IsPrisonerOfColony"),
+            "the day's kindness and cruelty: a good turn or a wrong to a people (not one too slight, a visitor turned away at the gate), a prisoner executed");
         C(Read("Diplomacy/FavoursOwed.cs").Contains("GodPeoples.DebtClosed(ColonyOwes(t), state == Tie.State.Kept, PeopleOf(t), HomeOf(t));"), "a debt the colony owed, kept or broken, is noticed");
 
         // ================= Gifts =================

@@ -255,7 +255,9 @@ public static class ImmersionTests
         "Rimfolk_Pool_R8L_Kill", "Rimfolk_Pool_R8L_Rock", "Rimfolk_Pool_R8L_Sky",
         // The quirks of content round 9 over the head (Arcs/Round9People.cs): a word to the wall while building, a word to the
         // patient while tending, a word about someone's worn clothes nearby.
-        "Rimfolk_Pool_R9P_Wall", "Rimfolk_Pool_R9P_Tend", "Rimfolk_Pool_R9P_Clothes"
+        "Rimfolk_Pool_R9P_Wall", "Rimfolk_Pool_R9P_Tend", "Rimfolk_Pool_R9P_Clothes",
+        // What the peoples remember (Peoples/After/PeopleAfter.cs): a refusal spoken of, a welcome after one, the order's book.
+        "Rimfolk_Pool_AfterTurnedAway", "Rimfolk_Pool_AfterWelcomeBack", "Rimfolk_Pool_AfterOrderBook"
     };
 
     /// <summary>Spoken pools said so rarely (a record broken, a lightning rod struck) that a handful of lines is enough.</summary>
@@ -289,7 +291,9 @@ public static class ImmersionTests
         // The seven peoples' touchpoints: the order's night nurse, the pilgrims' Long Walk, the society's night of the fire.
         "Rimfolk_Journal_Evt_OrderNurse", "Rimfolk_Journal_Evt_LongWalk", "Rimfolk_Journal_Evt_Disputation",
         // An animal of theirs that brought a raider down at a defense line (Defense/DefenseLinesWatch.cs).
-        "Rimfolk_Journal_AnimalAtLine"
+        "Rimfolk_Journal_AnimalAtLine",
+        // The colonist named in an answer at the gate, for its main beat (Peoples/After/PeopleAfter.cs).
+        "Rimfolk_Journal_After"
     };
 
     private static readonly string[] Prefixes = { "Council_Setback_", "Council_Friction_", "Council_Nuisance_", "Council_Arc_" };

@@ -23,6 +23,9 @@ namespace ColonyCouncil
         public const string Kind = "pev:litters";
         public const string EventDef = "Rimfolk_Evt_SickbedLitters";
 
+        /// <summary>The event's lines a bearer says as they lift one, and a colonist hurt in the fight (Peoples/After/PeopleAfter.cs, Lifted).</summary>
+        public const string LiftLine = "lift", HurtLine = "hurt";
+
         private static int Now => Find.TickManager.TicksGame;
 
         public static JobDef CarryJob => DefDatabase<JobDef>.GetNamedSilentFail("Rimfolk_PEv3_LitterCarry");
@@ -209,6 +212,8 @@ namespace ColonyCouncil
             var party = new List<Pawn> { v.x };
             party.AddRange(v.group);
             if (v.x != null && v.x.Spawned) PeoplesG.SayLine(v.x, v.incident, "gone");
+            // Their people and the order note it, the colony's kind and bloodlusting feel it (Peoples/After/PeopleAfter.cs).
+            PeopleAfter.LittersDone(v, counts, all, order);
             Arrivals.SendAway(party.Where(p => p != null));
             if (all > 0)
             {
@@ -344,7 +349,15 @@ namespace ColonyCouncil
             this.FailOn(() => Load is Pawn p && (p.Dead || (!p.Downed && pawn.carryTracker.CarriedThing != p)));
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
             yield return Toils_Haul.StartCarryThing(TargetIndex.A);
-            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            // A word as they lift, dust where they lay, those who fought looking on (Peoples/After/PeopleAfter.cs).
+            var lift = ToilMaker.MakeToil("LitterLift");
+            lift.initAction = () => PeopleAfter.Lifted(pawn, Load);
+            lift.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return lift;
+            var go = Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            // A lamp on the litter after dark.
+            go.AddPreTickIntervalAction(delta => PeopleAfter.LitterWalk(pawn, delta));
+            yield return go;
             var away = ToilMaker.MakeToil("LitterAway");
             away.initAction = () => Litters.AtEdge(pawn);
             away.defaultCompleteMode = ToilCompleteMode.Instant;

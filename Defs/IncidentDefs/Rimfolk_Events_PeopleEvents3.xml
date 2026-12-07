@@ -213,6 +213,16 @@
           <li>[carry] Nobody on a sickbed is anyone's enemy.</li>
           <li>[kept] It is written, and that is all.</li>
           <li>[gone] The lamp is lit for them now.</li>
+          <!-- A bearer's word as they lift one onto the litter, and a colonist hurt in the fight watching (Peoples/After/PeopleAfter.cs, Lifted). -->
+          <li>[lift] This one will live if we're quick.</li>
+          <li>[lift] Easy now, lift on three.</li>
+          <li>[lift] Still breathing; take the feet.</li>
+          <li>[lift] Gently, that leg is broken.</li>
+          <li>[lift] This one needs the sickhouse today, not tomorrow.</li>
+          <li>[hurt] One of that lot cut me, and now they get a litter.</li>
+          <li>[hurt] Take them, then; I've had enough of them for one day.</li>
+          <li>[hurt] I'm still bleeding from that fight, so carry them gently, I suppose.</li>
+          <li>[hurt] They'll be patched up before I am, I bet.</li>
         </lines>
       </li>
     </modExtensions>

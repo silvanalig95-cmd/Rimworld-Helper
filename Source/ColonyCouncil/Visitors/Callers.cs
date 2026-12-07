@@ -905,6 +905,8 @@ namespace ColonyCouncil
             if (!grave.TryAcceptThing(held, true)) return;
             t.things.Remove(held);
             t.done++;
+            // The Bell's own: rung once over each grave (Peoples/After/PeopleSigns.cs).
+            PeopleSigns.Buried(t.def, t.map, grave);
         }
 
         private static bool StepLoad(CallerTask t, int now)

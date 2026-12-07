@@ -211,6 +211,12 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// A bell rung once over a grave, a name read or a tree planted at one (Peoples/After/PeopleSigns.cs): memory lights
+        /// rising from it every time, not now and then as at a visit. False when nothing was shown.
+        /// </summary>
+        public static bool Rung(Map map, Vector3 at, int count = 2) => QuietWondersFx.On && map != null && Lights(map, at, count, 0.45f, true) > 0;
+
+        /// <summary>
         /// A candle's low glow at a grave after dark, or a torch's light (<paramref name="torch"/>; Immersion/Glows.cs):
         /// Quiet Wonders' soft glow, fainter than the game's since each lasts longer and two or three overlap; false when it
         /// isn't shown.

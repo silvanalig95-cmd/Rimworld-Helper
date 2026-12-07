@@ -112,6 +112,39 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Done (7 December 2026, the player's answers of 7 December on round B1, "All of them"; built, not released): what
+  follows the peoples' visits.** `docs/content-B1-proposals.md` proposals 5 to 9, built by a helper in a worktree. Every
+  answer of the 60 touchpoints at the gate and the callers is read by one rule (`PeopleAfterMath.Answers`, an effect the
+  mod adds to each option at load, no hand edits to the events): 115 warm answers note a deed with their people (new
+  kinds `metAtGate`, `nursed`; and `traded`, `lentHands`, `gaveGift`, `sheltered`, `mediated`, `foundLost`), each naming
+  the colonist who went, all under a debt's size; 56 refusals note `turnedAway` (2, slight: not a wrong for the gods'
+  health, gone in about a year), and the answer sheet says so. The next visitor of that people, two days on at the
+  soonest, says one line about it ("last spring", "the other day"), once; a warm answer after it sets it aside and the
+  visitor says so an hour later. The colony keeps its side: 33 answers give the colonist a memory (a lesson, work beside
+  a master, a funeral, a rescue), 28 write a journal line, and the chronicle keeps a gift or rescue of an event it would
+  leave out (one of the 60; the rest are already notable). After a fight: the hospitallers' bearers say a word now and
+  then as they lift, dust where they kneel, a lamp after dark; colonists who fought nearby stop to watch, one who was hurt
+  says a line; Kind and Bloodlust colonists get a thought; the raiders' people note `carriedOff` (a new kind, among the
+  rescues their raid letters read as `their:rescued`), the order `letCarry`; the order's carried and kept counts, written
+  before but never read, are now read out by its visitors at the gate. The Bell's graves for raiders are noted
+  `laidToRest`, and the bell is rung over each grave as it is closed. 29 moments are shown on the map (the bell, the
+  lantern, the lamp, a name read, a tree planted, the glass, a gift handed over, a stray home, the mast, the lineman, the
+  rod, the wreck stripped), Quiet Wonders' effects with the game's own as the fallback, and up to three colonists in
+  sight stop four to eight seconds to look (a Doing line). Files: `Peoples/After/PeopleAfter.cs`, `PeopleAfterMath.cs`,
+  `PeopleSigns.cs`, `Defs/ThoughtDefs/Rimfolk_Thoughts_PeopleAfter.xml`, `Defs/FlavorPoolDefs/Rimfolk_Lines_PeopleAfter.xml`,
+  `Defs/Misc/Rimfolk_PeopleAfter_Misc.xml` (the watching job), `Languages/English/Keyed/Rimfolk_PeopleAfter.xml`; small
+  hooks in `World/FactionMemory.cs` (the six kinds, `DeedKind.slight`), `Interplay/Interplay_World.cs` (one word in
+  `Rescues`), `Integrations/QWPeople.cs` (`Rung`), `Peoples/Events3/Litters.cs`, `PeopleEvents3.cs`, `Peoples/PeoplesD.cs`,
+  `PeoplesD2.cs`, `PeoplesE.cs`, `PeoplesF.cs`, `Visitors/Callers.cs`, `PlayOut/PlayGroups.cs`, `PlayOutTracker.cs`; the
+  Almanac's peoples pages and "what the world remembers" say it. One new saved collection (`PeopleAfterBook.said`, at most
+  24, modelled). **Not tried in the game**: the effect added to every option at load (and its sheet line), a refusal
+  spoken of by the next visitor and the welcome back, the season in words on a real tile, the bearers' word, dust and lamp,
+  the colonists who stop to watch (the job interrupting and resuming theirs), the hurt colonist's line, the order's book
+  read out, the bell's sound and light at a grave, each moment's sign with Quiet Wonders on and off, and the region
+  window's cards with the new deeds. **Open questions** (in the helper's report): the new kinds against the proposal's
+  `welcomed`/`refused`/`mourned`, how often the order's book is read out, whether the peoples' events of rounds 1 to 10
+  get the same beats, and whether a refusal is also spoken of in their letters. Tests: PeopleAfterTests (570 checks),
+  ImmersionTests (three spoken pools and a journal pool), GodWorldTests.
 - **Fixed (7 December 2026, released 0.448.2; found by a review of the new code of 0.446.0, the colony's people for
   hire): three slips in hiring out the colony's own people.** A posting set no skill hoped for, so whoever answered it
   judged the work against 0 and it came out good almost every time (pay, goodwill, keepsakes); taking an answer now sets

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What the colony remembers of the peoples' visits (Peoples/After/PeopleAfter.cs, PeopleAfterMath.Answers): the colonist
+       named in an answer, for its main beat. A small good feeling each, in place of a mood (RewardInstead). -->
+
+  <ThoughtDef>
+    <defName>Rimfolk_After_Lesson</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>learned from a visitor</label><description>A visitor from one of the peoples showed me how they do their work, and took the time to explain it properly.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><feelings><li>Curiosity</li></feelings><felt>3</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_After_Beside</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>worked beside a visitor</label><description>I worked beside a visitor from one of the peoples. They knew the work well and did not mind me asking.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><feelings><li>Fellowship</li></feelings><felt>3</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_After_Funeral</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>a visitor at the grave</label><description>A visitor from one of the peoples stood with me at the grave of one of ours. It helped more than I expected.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><feelings><li>Tenderness</li></feelings><felt>3</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_After_Rescuer</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>saw to their sick</label><description>Some of their people came to the gate sick, and I saw to them. They thanked me before they left.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><feelings><li>Pride</li></feelings><felt>3</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <!-- After a fight, the order's litters carried the downed raiders off (Peoples/Events3/Litters.cs, PeopleAfter.LittersDone):
+       a kind colonist is glad of it, a bloodlusting one sour (the game's own traits). -->
+
+  <ThoughtDef>
+    <defName>Rimfolk_After_LittersKind</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>the wounded carried off</label><description>Hospitallers carried the downed raiders off to be tended. I think enough people have died here already.</description><baseMoodEffect>0</baseMoodEffect></li></stages>
+    <modExtensions><li Class="ColonyCouncil.RewardInstead"><feelings><li>Relief</li></feelings><felt>3</felt></li></modExtensions>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_After_LittersBloodlust</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>raiders carried off</label><description>Hospitallers carried off the raiders we put down. They came here to kill us, and now someone will nurse them back to health.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

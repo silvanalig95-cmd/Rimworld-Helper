@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A colonist stops a few seconds to look at one of the peoples' moments on the map: a bell rung over a grave, a lamp
+       after dark, a gift handed over, the litters (Peoples/After/PeopleSigns.cs, JobDriver_AfterWatch). Its Doing line is
+       the moment's own (CC_After_Watch_*). -->
+  <JobDef>
+    <defName>Rimfolk_After_Watch</defName>
+    <driverClass>ColonyCouncil.JobDriver_AfterWatch</driverClass>
+    <reportString>looking up.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+</Defs>

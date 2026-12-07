@@ -396,6 +396,7 @@
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events/PeopleEventsMath.cs" Link="PeopleEventsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events2/PeopleEvents2Math.cs" Link="PeopleEvents2Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events3/PeopleEvents3Math.cs" Link="PeopleEvents3Math.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Peoples/After/PeopleAfterMath.cs" Link="PeopleAfterMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events4/PeopleEvents4Math.cs" Link="PeopleEvents4Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events5/PeopleEvents5Math.cs" Link="PeopleEvents5Math.cs" />
     <Compile Include="../../Source/ColonyCouncil/Peoples/Events6/PeopleEvents6Math.cs" Link="PeopleEvents6Math.cs" />

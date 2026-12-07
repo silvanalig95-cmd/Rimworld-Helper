@@ -58,6 +58,8 @@ namespace ColonyCouncil
             if (now % GenDate.TicksPerDay < GenDate.TicksPerHour) Safe("the league's pages", LeagueRedInk.Tidy);
             // Round 4's watch (Peoples/Events4/): the fellows' books, the contracts, the pods, the lanterns, a page, a manhunt.
             Safe("round 4", () => PeopleEvents4.Hourly(now));
+            // What the peoples remember of the colony's answers, spoken of (Peoples/After/PeopleAfter.cs).
+            Safe("what they remember", () => PeopleAfter.Hourly(now));
         }
 
         /// <summary>A new game or a load: what is kept only between hours is forgotten.</summary>
@@ -65,6 +67,8 @@ namespace ColonyCouncil
         {
             Litters.Forget();
             ThiefTrail.Forget();
+            PeopleSigns.Forget();
+            PeopleAfter.Forget();
         }
 
         private static void Safe(string what, Action a)

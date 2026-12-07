@@ -510,6 +510,7 @@ namespace ColonyCouncil
             rod.SetFaction(Faction.OfPlayer);
             GenSpawn.Spawn(rod, c, map);
             if (!QWSweep.Sparks(map, c.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
+            PeopleSigns.Seen(map, c, "CC_After_Watch_Rod");
             Tell.Message(NewsKind.Land, Importance.Notable, map, "CC_PeoplesE_RodSet".Translate((by?.LabelShort ?? "?").Named("PAWN")).Resolve(), new LookTargets(rod),
                 MessageTypeDefOf.PositiveEvent);
             if (by != null && by.Spawned && by.Faction != null && !by.Faction.IsPlayer) Arrivals.SendAway(new List<Pawn> { by });

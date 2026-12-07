@@ -9,7 +9,7 @@ namespace ColonyCouncil
     public static partial class Interplay
     {
         /// <summary>The colony's good turns that count as a rescue (a prisoner freed, someone tended, refugees taken in...).</summary>
-        private static readonly HashSet<string> Rescues = new HashSet<string> { "released", "tended", "hardship", "refugees", "dignitary", "campHelped" };
+        private static readonly HashSet<string> Rescues = new HashSet<string> { "released", "tended", "hardship", "refugees", "dignitary", "campHelped", "carriedOff" };
 
         /// <summary>
         /// How likely a people is to be the one that makes camp near the colony (CampTracker.Prepare): a people the colony

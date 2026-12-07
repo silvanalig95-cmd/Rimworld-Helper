@@ -782,6 +782,8 @@ namespace ColonyCouncil
                     CouncilLog.ErrorOnce("strangers fed", e);
                 }
             }
+            // A gift to a people's visitor shown as it changes hands (Peoples/After/PeopleSigns.cs).
+            if (given) PeopleSigns.HandedOver(p, to);
             // Nobody to take it in person: loaded on the cart at the gate.
             if (!given) carrier.carryTracker.DestroyCarriedThing();
             p.tally += n;

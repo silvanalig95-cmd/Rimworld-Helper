@@ -518,6 +518,8 @@ namespace ColonyCouncil
                 if (thought != null && ctx.a != null && !ctx.a.Dead) CouncilGameComponent.GiveThought(ctx.a, thought, null);
                 Tell.Message(NewsKind.Land, Importance.Notable, pet.Map, "CC_PeoplesD_StrayHome".Translate(pet.Named("PET"), (ctx.stranger?.LabelShort ?? "?").Named("RANGER")).Resolve(),
                     new LookTargets(pet), MessageTypeDefOf.PositiveEvent);
+                // Shown at the gate, those near looking up (Peoples/After/PeopleSigns.cs).
+                PeopleSigns.StrayHome(pet);
             }
             catch (Exception e)
             {
@@ -793,6 +795,8 @@ namespace ColonyCouncil
                 (share ? "CC_PeoplesD_Stripped" : "CC_PeoplesD_StrippedSold").Translate(runner.Named("PAWN"), label.Named("WRECK"),
                     (kept.NullOrEmpty() ? "CC_PeoplesD_Nothing".Translate().Resolve() : kept).Named("KEPT")).Resolve(),
                 new LookTargets(at, map), MessageTypeDefOf.PositiveEvent);
+            // The last of it taken apart, those near looking up (Peoples/After/PeopleSigns.cs).
+            PeopleSigns.WreckStripped(map, at);
         }
     }
 }

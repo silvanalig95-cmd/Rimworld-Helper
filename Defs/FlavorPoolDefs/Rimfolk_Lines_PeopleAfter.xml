@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The journal of the colonist named in an answer at the gate, for its main beat, when the event has no journal of its
+       own (Peoples/After/PeopleAfter.cs, PeopleAfterMath.WritesJournal): a lesson from the visitor, work beside them, a
+       visitor at a grave of the colony's dead, their sick seen to, something brought home. {X} is the visitor, {FACTION}
+       their people, {DEAD} the colony's dead at a grave. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Journal_After</defName>
+    <lines>
+      <plain>
+        <li>[lesson] {X_nameDef} of {FACTION} showed me how their people do it. I asked more questions than I meant to, and every one got an answer.</li>
+        <li>[lesson] Spent the afternoon at the gate learning from {X_nameDef}. Half of it went over my head. The other half I mean to keep.</li>
+        <li>[lesson] {X_nameDef} watched me try it their way and only laughed once. I think I have the start of it.</li>
+        <li>[lesson] There is always someone out there who knows a thing better than we do. Today it was {X_nameDef}, and they didn't mind sharing it.</li>
+        <li>[beside] I worked beside {X_nameDef} of {FACTION} today. They don't waste a movement, and by the end neither did I, nearly.</li>
+        <li>[beside] Shoulder to shoulder with one of {FACTION}'s people all afternoon. We hardly talked, and we didn't need to.</li>
+        <li>[beside] My hands still ache from the work with {X_nameDef}. A good ache, the kind that means something got done.</li>
+        <li>[funeral] {X_nameDef} of {FACTION} stood with me at {DEAD}'s grave. A stranger, and still it helped.</li>
+        <li>[funeral] They came all that way for {DEAD}, whom they never met. I didn't know what to say to {X_nameDef}, so I just stood there with them.</li>
+        <li>[funeral] I went back to {DEAD}'s grave after {X_nameDef} left. It felt less lonely there than it did this morning.</li>
+        <li>[rescuer] Their people came to the gate sick, and I saw to them. {X_nameDef} thanked me twice before they left.</li>
+        <li>[rescuer] A long day with the sick of {FACTION}. They'll mend. I'll sleep.</li>
+        <li>[rescuer] I never asked how they came to be so ill. At the gate it didn't matter.</li>
+        <li>[gift] {X_nameDef} brought back what we'd lost, and was off down the road before I could thank them properly.</li>
+        <li>[gift] Strangers did right by us today. I'll think of {FACTION} kindly for a long while.</li>
+      </plain>
+      <warm>
+        <li>[lesson] I learned something from {X_nameDef} today, and I think they enjoyed teaching it as much as I enjoyed learning.</li>
+        <li>[beside] Working beside {X_nameDef} felt like working beside one of our own. I'd do it again tomorrow.</li>
+        <li>[funeral] With {X_nameDef} there at {DEAD}'s grave, I could stay as long as I needed. I didn't expect that from a stranger, and I won't forget it.</li>
+      </warm>
+      <cold>
+        <li>[lesson] {X_nameDef} showed me their way of doing it. Ours will do, but I'll grant theirs is quicker.</li>
+        <li>[funeral] A stranger at {DEAD}'s grave. Well meant, I suppose.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- A visitor of a people the colony turned away at the gate speaks of it once, the next time one of them is at the
+       colony (PeopleAfter.TurnedAwaySpoken): [self] the one turned away themselves, [other] another of their people. {NAME}
+       is the one turned away, {WHEN} how long ago ("the other day", "last spring"). One sentence, said aloud. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_AfterTurnedAway</defName>
+    <lines>
+      <plain>
+        <li>[other] You sent {NAME} off from your gate {WHEN}; we know you have your own troubles.</li>
+        <li>[other] {NAME} came to your gate {WHEN} and got no further, so we thought we'd try.</li>
+        <li>[other] We heard you were too busy for {NAME} {WHEN}; no hard feelings.</li>
+        <li>[other] Your gate was shut to {NAME} {WHEN}, so we're glad to find it open today.</li>
+        <li>[other] {NAME} told us how it went at your gate {WHEN}; we're not here to fuss over it.</li>
+        <li>[other] We know {NAME} was turned away here {WHEN}; it happens.</li>
+        <li>[self] I was here {WHEN} and you were busy; I hope today suits you better.</li>
+        <li>[self] You sent me on {WHEN}, so I thought I'd try my luck again.</li>
+        <li>[self] I came by {WHEN} and got no further than the gate; no hard feelings.</li>
+        <li>[self] I remember your gate from {WHEN}; I hope it's a better day.</li>
+        <li>[self] You turned me away {WHEN}, but I know how it is.</li>
+        <li>[self] Last time I only saw your gate; let's see how today goes.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- A welcome after a refusal, greeted by the visitor a little after the answer (PeopleAfter.Welcomes): [self] the one turned
+       away then, [other] another of their people. {NAME} is the one turned away, {WHEN} how long ago. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_AfterWelcomeBack</defName>
+    <lines>
+      <plain>
+        <li>[other] {NAME} was turned away here {WHEN}, so thank you for having us.</li>
+        <li>[other] After what happened to {NAME} {WHEN}, I wasn't sure you'd open the gate.</li>
+        <li>[other] Thank you; {NAME} will be glad to hear it went better this time.</li>
+        <li>[other] We were sent off {WHEN}, so this means more than you'd think.</li>
+        <li>[other] I'll tell {NAME} the gate was open this time.</li>
+        <li>[other] Good to be let in; it didn't go that way for {NAME} {WHEN}.</li>
+        <li>[self] You sent me away {WHEN}, so I'm glad today went differently.</li>
+        <li>[self] Thank you; after last time I wasn't sure you'd have me.</li>
+        <li>[self] I nearly didn't come back after being sent off {WHEN}, and I'm glad I did.</li>
+        <li>[self] This is a better welcome than the one I got {WHEN}, thank you.</li>
+        <li>[self] Last time I stood outside the gate, so this is a nice change.</li>
+        <li>[self] You turned me away {WHEN}, and I'll remember today more than that.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- A visitor of the hospitaller order reads out what the order's book holds of the colony, once a visit
+       (PeopleAfter.OrderBook; PeopleEvents3Book.carried and kept): raiders the colony let the order's litters carry off
+       after a fight ({CARRIED}), raiders it kept as prisoners instead ({KEPT}). -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_AfterOrderBook</defName>
+    <lines>
+      <plain>
+        <li>[carried] Our book has {CARRIED} of the fallen you let us carry from your fields.</li>
+        <li>[carried] The order wrote down every one of the {CARRIED} you let us carry off.</li>
+        <li>[carried] You let us carry {CARRIED} of the fallen to the sickhouse, and the book says so.</li>
+        <li>[carried] We keep a count, and you've let us carry {CARRIED} of the fallen so far.</li>
+        <li>[carried] By the order's book, {CARRIED} of the fallen went from your fields to our beds.</li>
+        <li>[carried] The sickhouse remembers the {CARRIED} you let us carry from here.</li>
+        <li>[kept] Our book has {KEPT} of the fallen you kept as prisoners; we hope they're fed.</li>
+        <li>[kept] The order wrote down the {KEPT} you kept, and only asks that they're tended.</li>
+        <li>[kept] You kept {KEPT} of the fallen when we came, and the book says so.</li>
+        <li>[kept] We count the ones you keep as well, {KEPT} so far.</li>
+        <li>[kept] By our book, {KEPT} of the fallen stayed here as prisoners; see they're looked after.</li>
+        <li>[kept] We wrote down the {KEPT} you kept, and we'll leave it at that today.</li>
+        <li>[both] Our book has {CARRIED} of the fallen you let us carry and {KEPT} you kept.</li>
+        <li>[both] By the order's count, {CARRIED} carried from your fields and {KEPT} kept here.</li>
+        <li>[both] You let us carry {CARRIED} and kept {KEPT}; the order writes it all down.</li>
+        <li>[both] We count both, {CARRIED} carried off and {KEPT} kept as prisoners.</li>
+        <li>[both] The book says {CARRIED} went with us and {KEPT} stayed here.</li>
+        <li>[both] {CARRIED} carried and {KEPT} kept, and the order remembers every one.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>
