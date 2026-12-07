@@ -127,10 +127,15 @@ public static class VisitorsB1Tests
         C(GuestStandMath.Stands(true, true, false, false, false) && !GuestStandMath.Stands(true, false, false, false, false) && !GuestStandMath.Stands(true, true, true, false, false)
           && !GuestStandMath.Stands(false, true, false, false, false) && !GuestStandMath.Stands(true, true, false, true, false) && GuestStandMath.Stands(true, true, false, true, true),
             "the grown and armed who are no cowards stand; in a caravan only its guards");
+        C(GuestStandMath.KeptStanding(true, false, false) && GuestStandMath.KeptStanding(false, true, true) && !GuestStandMath.KeptStanding(false, true, false)
+          && !GuestStandMath.KeptStanding(false, false, true), "a downed stander, out of their group by the game's rule, is still followed; one up and gone is not");
+        C(GuestStandMath.Fallen(true, false) && GuestStandMath.Fallen(false, true) && !GuestStandMath.Fallen(false, false), "the dead and the downed count as fallen when it is over");
         C(Math.Abs(NpcGiveTakeMath.BraveChance(3, 0, 3, 4, 0f, 0) - 0.7f) < 0.001f && Math.Abs(NpcGiveTakeMath.BraveChance(1, 0, 1, 3, 0f, 0) - 0.35f) < 0.001f
           && NpcGiveTakeMath.BraveChance(0, 0, 3, 3, 0f, 0) == 0f && NpcGiveTakeMath.BraveChance(2, 2, 2, 4, 0f, 0) == 0f && NpcGiveTakeMath.BraveChance(2, 0, 2, 4, 50f, 0) == 0f,
             "the camps' own rule: a caravan's armed guards 70%, one brave 35%, none, half cowards or a sour stay never");
         string stand = Read("Source", "ColonyCouncil", "Visitors", "GuestStand.cs");
+        C(stand.Contains("bool loaded = Fresh();") && stand.Contains("if (loaded) Resume(map);") && stand.Contains("private static void Resume(Map map)"),
+            "after a load, those who stood are taken up again even if the raid ended meanwhile, so they stand down");
         C(stand.Contains("t == typeof(LordJob_VisitColony) || t == typeof(LordJob_VisitOnErrand)") && stand.Contains("t == typeof(LordJob_TradeWithColony)"),
             "the game's visitors, the peoples' event visitors and trade caravans; never Hospitality's guests or Rimfolk's own visits");
         C(stand.Contains("p.Faction.HostileTo(f)") && stand.Contains("CampHarm.RealThreatOn(map, lord.faction)"), "only against raiders who are their enemies too");

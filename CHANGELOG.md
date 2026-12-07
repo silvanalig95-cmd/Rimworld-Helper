@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Visitors' round, corrected
+
+*7 December 2026, version 0.452.2*
+
+- A refusal is now mentioned by the next visitor of the people who were turned away, even when another people's refusal came first.
+- The bell, the lantern, the tree and the peoples' other moments no longer pull colonists away from a meal or from feeding a patient, and a child is only sent to watch the peoples' work in an hour when they may play.
+- A guest who stood with the colony in a raid, fell and died is now counted among the fallen and mourned by their people when you bury them. Guests who stood before a save now stand down when the raid is over.
+- A gift beast that was sold, released, given away or ran wild now counts as lost, and its people say what became of it instead of asking after it.
+- A known face who died at your colony is no longer told as a death far away.
+
 ## Gifts from your mods, closeness by feeling
 
 *7 December 2026, version 0.452.1*

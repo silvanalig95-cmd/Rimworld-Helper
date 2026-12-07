@@ -112,6 +112,10 @@
   <CC_Carried_Story_xeno>Given the genes of {THING} by {FACTION}.</CC_Carried_Story_xeno>
   <CC_Carried_StoryLost>It has since been lost.</CC_Carried_StoryLost>
   <CC_Carried_StoryDied>It has since died.</CC_Carried_StoryDied>
+  <CC_Carried_StorySold>It has since been sold.</CC_Carried_StorySold>
+  <CC_Carried_StoryLetGo>It is no longer with the colony.</CC_Carried_StoryLetGo>
   <CC_Carried_LostTold>Visitors of {FACTION} heard that {PAWN_nameDef} lost {THING}, which their people gave, and said they were sorry.</CC_Carried_LostTold>
   <CC_Carried_LostToldBeast>Visitors of {FACTION} heard that {THING}, the animal their people gave {PAWN_nameDef}, has died, and said they were sorry.</CC_Carried_LostToldBeast>
+  <CC_Carried_LostToldBeastSold>Visitors of {FACTION} heard that {THING}, the animal their people gave {PAWN_nameDef}, was sold, and asked after it.</CC_Carried_LostToldBeastSold>
+  <CC_Carried_LostToldBeastLetGo>Visitors of {FACTION} heard that {THING}, the animal their people gave {PAWN_nameDef}, is no longer with the colony, and asked after it.</CC_Carried_LostToldBeastLetGo>
 </LanguageData>

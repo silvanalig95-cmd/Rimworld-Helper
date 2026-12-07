@@ -120,6 +120,15 @@ namespace ColonyCouncil
 
         public static string DeathEntry(int factionId, string name, string friend, int tick) => factionId + "|" + Clean(name) + "|" + Clean(friend ?? "") + "|" + tick;
 
+        /// <summary>Where a known face died, noted as they die: not known (the hooks off, or an older save), at the colony (its home, or a map with its people on it), away.</summary>
+        public const int DiedUnknown = 0, DiedAtColony = 1, DiedAway = 2;
+
+        /// <summary>
+        /// Their people tell the colony of the death only when it happened away from it; at the colony it saw for itself. Where
+        /// the death was not noted, the corpse at one of its homes stands in (as before).
+        /// </summary>
+        public static bool DeathToTell(int diedWhere, bool corpseAtHome) => diedWhere == DiedAway || diedWhere == DiedUnknown && !corpseAtHome;
+
         public static bool ParseDeath(string entry, out int factionId, out string name, out string friend, out int tick)
         {
             factionId = tick = -1;
@@ -156,6 +165,23 @@ namespace ColonyCouncil
         public const int Carried = 0, LostUntold = 1, LostTold = 2;
 
         /// <summary>
+        /// How a beast was lost: it died; it was sold (to a trader or a town); it was let go (released or gone wild, given to
+        /// another people, left behind, or gone from the world). Anything else lost is simply lost.
+        /// </summary>
+        public const string LostDied = "died", LostSold = "sold", LostLetGo = "letGo";
+
+        /// <summary>
+        /// A beast's loss as the game has it now, or null while it is still the colony's: found dead, or no longer the colony's
+        /// or no longer with it (on one of its maps, in a caravan or a transporter, lent out); not found at all, let go.
+        /// </summary>
+        public static string BeastLoss(bool found, bool dead, bool ours, bool withColony) =>
+            !found ? LostLetGo : dead ? LostDied : ours && withColony ? null : LostLetGo;
+
+        /// <summary>How a lost gift was lost: a beast's as noted (one noted before the how was kept had died), else null.</summary>
+        public static string HowLost(GiftCarried g) =>
+            g == null || g.group != Beast ? null : g.lost == LostSold || g.lost == LostLetGo ? g.lost : LostDied;
+
+        /// <summary>
         /// A people's gift a colonist carries, as kept: the event's gift kind, the group, the colonist, the people (load id),
         /// its name (<see cref="label"/>, for the Story tab's tag), as said aloud (<see cref="said"/>, "the peg leg") and as
         /// written (<see cref="story"/>, "a peg leg"), the beast or tree it is (thing id, or -1), the hediff it is (def
@@ -164,6 +190,8 @@ namespace ColonyCouncil
         public sealed class GiftCarried
         {
             public string kind, group, label, said, story, def;
+            /// <summary>How a beast was lost (<see cref="LostDied"/>, <see cref="LostSold"/>, <see cref="LostLetGo"/>), or null.</summary>
+            public string lost;
             public int colonist = -1, faction = -1, thing = -1, since, asked = -1, state;
 
             public string Key => kind + ":" + colonist;
@@ -172,15 +200,16 @@ namespace ColonyCouncil
         public static string GiftEntry(GiftCarried g) => string.Join("|", new[]
         {
             Clean(g.kind), Clean(g.group), g.colonist.ToString(), g.faction.ToString(), Clean(g.label), Clean(g.said), Clean(g.story),
-            g.thing.ToString(), Clean(g.def ?? ""), g.since.ToString(), g.asked.ToString(), g.state.ToString()
+            g.thing.ToString(), Clean(g.def ?? ""), g.since.ToString(), g.asked.ToString(), g.state.ToString(), Clean(g.lost ?? "")
         });
 
-        /// <summary>The gift an entry keeps, or null for one that can't be read.</summary>
+        /// <summary>The gift an entry keeps, or null for one that can't be read (an entry of 0.452.0 has no how-lost: 12 parts).</summary>
         public static GiftCarried ParseGift(string entry)
         {
             var p = (entry ?? "").Split('|');
-            if (p.Length != 12) return null;
+            if (p.Length != 12 && p.Length != 13) return null;
             var g = new GiftCarried { kind = p[0], group = p[1], label = p[4], said = p[5], story = p[6], def = p[8].Length == 0 ? null : p[8] };
+            if (p.Length == 13 && p[12].Length > 0) g.lost = p[12];
             if (!int.TryParse(p[2], out g.colonist) || !int.TryParse(p[3], out g.faction) || !int.TryParse(p[7], out g.thing)
                 || !int.TryParse(p[9], out g.since) || !int.TryParse(p[10], out g.asked) || !int.TryParse(p[11], out g.state)) return null;
             return g.colonist >= 0 && Array.IndexOf(Groups, g.group) >= 0 ? g : null;
@@ -236,9 +265,20 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Their people's line when they hear it is lost: to the colonist ([lostBeast], [lost]), or, with the colonist away, to
-        /// whoever of the colony is beside them ([lostOfBeast], [lostOf]).
+        /// whoever of the colony is beside them ([lostOfBeast], [lostOf]); a beast sold or let go has its own
+        /// ([lostBeastSold], [lostBeastLetGo], [lostOfBeastSold], [lostOfBeastLetGo]).
         /// </summary>
-        public static string LostTag(string group, bool toThem) => (toThem ? "lost" : "lostOf") + (group == Beast ? "Beast" : "");
+        public static string LostTag(string group, bool toThem, string how = null) =>
+            (toThem ? "lost" : "lostOf") + (group == Beast ? "Beast" + HowSuffix(how) : "");
+
+        private static string HowSuffix(string how) => how == LostSold ? "Sold" : how == LostLetGo ? "LetGo" : "";
+
+        /// <summary>The message when their people hear of it, by how it was lost.</summary>
+        public static string LostToldKey(string group, string how) => group == Beast ? "CC_Carried_LostToldBeast" + HowSuffix(how) : "CC_Carried_LostTold";
+
+        /// <summary>The Story tab's words after a lost gift, by how it was lost.</summary>
+        public static string StoryLostKey(string group, string how) =>
+            group != Beast ? "CC_Carried_StoryLost" : how == LostSold ? "CC_Carried_StorySold" : how == LostLetGo ? "CC_Carried_StoryLetGo" : "CC_Carried_StoryDied";
 
         /// <summary>A gift that can be lost: a part of the body (gone from them), a beast (dead), a tree (cut down or burned); not genes or a healroot patch.</summary>
         public static bool Losable(string group, int thing, string def) =>

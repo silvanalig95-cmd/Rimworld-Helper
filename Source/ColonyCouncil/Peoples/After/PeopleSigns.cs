@@ -49,7 +49,8 @@ namespace ColonyCouncil
         {
             if (p == null || !p.Spawned || p.Dead || p.Downed || p.Drafted || p.InMentalState || !p.Awake() || p.InBed() || p.GetLord() != null) return false;
             var job = p.CurJob;
-            return job == null || (job.def.casualInterruptible && !job.playerForced && job.def != WatchJob);
+            // Not from a meal, a patient's feeding or the like (PlayOuts.Interruptible), only from what can be put down.
+            return job == null || (job.def.casualInterruptible && !job.playerForced && job.def != WatchJob && PlayOuts.Interruptible(p));
         }
 
         /// <summary>

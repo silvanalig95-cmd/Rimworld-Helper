@@ -203,6 +203,27 @@ public static class PeopleLateTests
         C(back != null && back.kind == "orderLimb" && back.group == PeopleLateMath.Body && back.colonist == 42 && back.faction == 7 && back.label == "peg/leg" && back.said == "the peg leg"
           && back.story == "a peg leg" && back.def == "PegLeg" && back.thing == -1 && back.since == 1000 && back.asked == -1 && back.state == PeopleLateMath.Carried,
             "a gift carried kept and read back (a bar in a name made safe)");
+        // An entry of 0.452.0 (twelve parts, no how-lost) still reads; a beast lost then had died.
+        string oldEntry = string.Join("|", PeopleLateMath.GiftEntry(new PeopleLateMath.GiftCarried { kind = "k", group = PeopleLateMath.Beast, colonist = 3, thing = 8, state = PeopleLateMath.LostUntold })
+            .Split('|').Take(12));
+        var oldGift = PeopleLateMath.ParseGift(oldEntry);
+        var soldGift = PeopleLateMath.ParseGift(PeopleLateMath.GiftEntry(new PeopleLateMath.GiftCarried { kind = "k", group = PeopleLateMath.Beast, colonist = 3, thing = 8, state = PeopleLateMath.LostUntold, lost = PeopleLateMath.LostSold }));
+        C(oldGift != null && oldGift.lost == null && PeopleLateMath.HowLost(oldGift) == PeopleLateMath.LostDied && soldGift?.lost == PeopleLateMath.LostSold
+          && PeopleLateMath.HowLost(soldGift) == PeopleLateMath.LostSold && back.lost == null && PeopleLateMath.HowLost(back) == null,
+            "how a beast was lost kept with it; an older entry reads as before (a lost beast had died); a part has no how");
+        C(PeopleLateMath.BeastLoss(true, false, true, true) == null && PeopleLateMath.BeastLoss(true, true, true, true) == PeopleLateMath.LostDied
+          && PeopleLateMath.BeastLoss(true, false, false, false) == PeopleLateMath.LostLetGo && PeopleLateMath.BeastLoss(true, false, true, false) == PeopleLateMath.LostLetGo
+          && PeopleLateMath.BeastLoss(false, false, false, false) == PeopleLateMath.LostLetGo && PeopleLateMath.BeastLoss(true, true, false, false) == PeopleLateMath.LostDied,
+            "a beast still the colony's and with it is kept; dead, it died; wild, another people's, left behind or gone from the world, it was let go");
+        C(PeopleLateMath.LostTag(PeopleLateMath.Beast, true, PeopleLateMath.LostSold) == "lostBeastSold" && PeopleLateMath.LostTag(PeopleLateMath.Beast, false, PeopleLateMath.LostLetGo) == "lostOfBeastLetGo"
+          && PeopleLateMath.LostTag(PeopleLateMath.Beast, true, PeopleLateMath.LostDied) == "lostBeast" && PeopleLateMath.LostTag(PeopleLateMath.Body, true, PeopleLateMath.LostSold) == "lost"
+          && PeopleLateMath.LostToldKey(PeopleLateMath.Beast, PeopleLateMath.LostSold) == "CC_Carried_LostToldBeastSold" && PeopleLateMath.LostToldKey(PeopleLateMath.Tree, null) == "CC_Carried_LostTold"
+          && PeopleLateMath.StoryLostKey(PeopleLateMath.Beast, PeopleLateMath.LostLetGo) == "CC_Carried_StoryLetGo" && PeopleLateMath.StoryLostKey(PeopleLateMath.Beast, PeopleLateMath.LostDied) == "CC_Carried_StoryDied"
+          && PeopleLateMath.StoryLostKey(PeopleLateMath.Body, null) == "CC_Carried_StoryLost",
+            "the line, the message and the Story tab say how the beast was lost: died, sold or let go");
+        C(PeopleLateMath.DeathToTell(PeopleLateMath.DiedAway, true) && !PeopleLateMath.DeathToTell(PeopleLateMath.DiedAtColony, false)
+          && PeopleLateMath.DeathToTell(PeopleLateMath.DiedUnknown, false) && !PeopleLateMath.DeathToTell(PeopleLateMath.DiedUnknown, true),
+            "a known face's death told only when it was away; at the colony (even with the body gone) the colony saw it");
         C(PeopleLateMath.ParseGift("x|y") == null && PeopleLateMath.ParseGift(null) == null
           && PeopleLateMath.ParseGift(PeopleLateMath.GiftEntry(new PeopleLateMath.GiftCarried { kind = "k", group = "nothing", colonist = 1 })) == null, "a broken entry or an unknown group is not read");
         var carried = new List<string>();
@@ -225,7 +246,8 @@ public static class PeopleLateTests
           && !PeopleLateMath.Losable(PeopleLateMath.Tree, -1, null) && !PeopleLateMath.Losable(PeopleLateMath.GeneOut, -1, "x") && !PeopleLateMath.Losable(PeopleLateMath.Xeno, -1, "x"),
             "a part, a beast or a tree can be lost; genes and a healroot patch can't");
         var giftTags = PeopleLateMath.Groups.Select(PeopleLateMath.AskTag)
-            .Concat(new[] { "giftGood", "giftFair", "giftPoor", "beastGood", "beastFair", "beastPoor", "lost", "lostBeast", "lostOf", "lostOfBeast" });
+            .Concat(new[] { "giftGood", "giftFair", "giftPoor", "beastGood", "beastFair", "beastPoor", "lost", "lostBeast", "lostOf", "lostOfBeast",
+                "lostBeastSold", "lostOfBeastSold", "lostBeastLetGo", "lostOfBeastLetGo" });
         foreach (var tag in giftTags)
             C(Tagged("Rimfolk_Pool_GiftCarried", tag), $"Rimfolk_Pool_GiftCarried has lines for [{tag}]");
         var giftLines = pools["Rimfolk_Pool_GiftCarried"];
@@ -241,9 +263,15 @@ public static class PeopleLateTests
                      ("MossSeed.cs", "PeopleCarried.Tree(GiftKind"), ("GeneTakenOut.cs", "PeopleCarried.GeneOut(GiftKind"), ("WholeXenogerm.cs", "PeopleCarried.Xeno(GiftKind")
                  })
             C(code.First(f => f.Key.EndsWith(Path.DirectorySeparatorChar + file)).Value.Contains(call), $"{file} keeps its gift as carried");
-        C(carriedCode.Contains("Together.When(key, c, x, () => Ask(gift, c, x), AskHours, AskSeekHours)") && carriedCode.Contains("if (g.state == Carried && LostNow(g, c))")
+        C(carriedCode.Contains("Together.When(key, c, x, () => Ask(gift, c, x), AskHours, AskSeekHours)") && carriedCode.Contains("if (had != null && LostNow(g, had, out string how, () => everyone ??= PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead))")
           && carriedCode.Contains("Together.WhenInCompany(key, x, with => Lost(gift, c, x, false, with), AskHours)") && carriedCode.Contains("bool here = c.Spawned && c.Map == map;"),
             "asked with the two together, the colonist on the visitor's map; a loss heard of at their next visit, told to the colonist or whoever is beside them");
+        C(carriedCode.Contains("[HarmonyPatch(typeof(Pawn), nameof(Pawn.PreTraded))]") && carriedCode.Contains("PeopleCarried.Sold(__instance);")
+          && carriedCode.Contains("TradeSession.Active && TradeSession.giftMode") && carriedCode.Contains("g.lost = PeopleLateMath.LostSold;"),
+            "a beast sold to a trader or a town noted as sold (a gift in the trade window's gift mode is not a sale)");
+        C(faces.Contains("[HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]") && faces.Contains("PeopleFaces.Dying(__instance);")
+          && faces.Contains("PeopleLateMath.DeathToTell(r.diedWhere,") && code.First(f => f.Key.EndsWith(Path.DirectorySeparatorChar + "Regulars.cs")).Value.Contains("Scribe_Values.Look(ref diedWhere, \"diedWhere\");"),
+            "where a known face died noted as they die, and saved");
         C(carriedCode.Contains("OutsiderTalk.Play(c, x, new List<(bool, string)>") && faces.Contains("OutsiderTalk.Play(friend, x, new List<(bool, string)>")
           && !carriedCode.Contains("Speech.Say(c, answer") && !carriedCode.Contains("Speech.Say(x, ask") && !faces.Contains("Speech.Say(friend, greet") && !faces.Contains("Speech.Say(x, ask"),
             "a question and its answer, a greeting and its question, said in turn (the second once the first is read), never both at once");
@@ -253,7 +281,7 @@ public static class PeopleLateTests
         C(code.First(f => f.Key.EndsWith(Path.Combine("After", "PeopleAfter.cs"))).Value.Contains("PeopleCarried.Hourly(now);")
           && code.First(f => f.Key.EndsWith("ITab_Pawn_Story.cs")).Value.Contains("foreach (var gift in PeopleCarried.Of(p))"), "looked at each hour; shown in the Story tab");
         foreach (var key in new[] { "CC_Carried_BeastNamed", "CC_Carried_Patch", "CC_Carried_Gene", "CC_Carried_GeneOutTag", "CC_Carried_XenoTag", "CC_Carried_StoryLost", "CC_Carried_StoryDied",
-                     "CC_Carried_LostTold", "CC_Carried_LostToldBeast" }.Concat(PeopleLateMath.Groups.Select(gr => "CC_Carried_Story_" + gr)))
+                     "CC_Carried_StorySold", "CC_Carried_StoryLetGo", "CC_Carried_LostTold", "CC_Carried_LostToldBeast", "CC_Carried_LostToldBeastSold", "CC_Carried_LostToldBeastLetGo" }.Concat(PeopleLateMath.Groups.Select(gr => "CC_Carried_Story_" + gr)))
             C(keyed.ContainsKey(key), $"the gifts' words: {key}");
 
         return n;

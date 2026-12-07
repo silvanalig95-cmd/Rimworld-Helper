@@ -218,14 +218,12 @@ namespace ColonyCouncil
             var book = PeopleAfterBook.Instance;
             if (mem != null && book != null)
             {
-                FactionDeed due = null;
-                foreach (var d in mem.deeds)
-                    if (d.kind == PeopleAfterMath.TurnedAway && PeopleAfterMath.MaySpeak(now - d.tick, book.Has(d.id), d.settled))
-                    {
-                        due = d;
-                        break;
-                    }
-                if (due != null) TurnedAwaySpoken(due, book);
+                // The first refusal due whose people have a visitor here; one people's refusal does not hold back another's.
+                var deeds = mem.deeds;
+                int i = PeopleAfterMath.SpokenOf(deeds.Count,
+                    k => deeds[k].kind == PeopleAfterMath.TurnedAway && PeopleAfterMath.MaySpeak(now - deeds[k].tick, book.Has(deeds[k].id), deeds[k].settled),
+                    k => VisitorOf(deeds[k].faction, out _) != null);
+                if (i >= 0) TurnedAwaySpoken(deeds[i], book);
                 if (now % GenDate.TicksPerDay < GenDate.TicksPerHour) book.Tidy(mem);
             }
             if (book != null) OrderBook(book);

@@ -125,9 +125,11 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>A child free to wander off: awake, up, not at lessons, in bed or anything the player set them to.</summary>
+        /// <summary>A child free to wander off: awake, up, not at lessons, in bed or anything the player set them to. Their hour must
+        /// allow recreation, as the watch is recreation and the game ends it on the spot in a work hour (JoyTickCheckEnd).</summary>
         private static bool FreeChild(Pawn c) =>
             c.Spawned && !c.Downed && !c.Drafted && !c.InMentalState && c.Awake() && !c.InBed() && Together.FreeTime(c) && PlayOuts.Interruptible(c)
+            && c.GetTimeAssignment().allowJoy
             && (c.needs?.food?.CurCategory ?? HungerCategory.Fed) < HungerCategory.Hungry;
 
         /// <summary>One who keeps away from strangers (shy, or thinking ill of this one) doesn't come.</summary>
@@ -184,6 +186,8 @@ namespace ColonyCouncil
         public static bool Watching(Pawn p, Job j, int delta)
         {
             if (p?.needs?.joy != null && j.def.joyKind != null) JoyUtility.JoyTickCheckEnd(p, delta, JoyTickFullJoyAction.None);
+            // The game may have ended the watch just now (its hour no longer allows recreation): nothing more of it.
+            if (p == null || p.CurJob != j) return false;
             if (!watches.TryGetValue(j.loadID, out var w) || w.arrived < 0) return false;
             int stood = Now - w.arrived;
             Learn(p, w, delta);
