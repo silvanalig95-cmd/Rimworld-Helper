@@ -351,13 +351,16 @@
   <CC_Work_Haul_NoLoad>The carriers of {PEOPLE} came for {LOAD}, but the stores no longer hold it. They go home, and nothing is owed.</CC_Work_Haul_NoLoad>
   <CC_Work_Haul_Off>The carriers of {PEOPLE} will not go to {TOWN} after all.</CC_Work_Haul_Off>
   <CC_Work_Haul_End_Done_Sell>The carriers of {PEOPLE} sold {LOAD} in {TOWN} for {SALE} silver. They keep {CUT} as their cut, and their courier brings {NET} silver to the gate.</CC_Work_Haul_End_Done_Sell>
-  <CC_Work_Haul_End_Done_Deliver>The carriers of {PEOPLE} took {LOAD} to {TOWN} as the colony's gift, and the town's people heard who sent it. Their fee of {FEE} silver is paid.</CC_Work_Haul_End_Done_Deliver>
+  <CC_Work_Haul_End_Done_Deliver>The carriers of {PEOPLE} took {LOAD} to {TOWN} as the colony's gift, and the town's people heard who sent it.</CC_Work_Haul_End_Done_Deliver>
   <CC_Work_Haul_End_Done_Buy>The carriers of {PEOPLE} bought {LOAD} in {TOWN}, and their courier brings it to the gate.</CC_Work_Haul_End_Done_Buy>
   <CC_Work_Haul_End_Robbed_Sell>The carriers of {PEOPLE} lost {LOST} of the load on the road to {TOWN}. They sold the rest for {SALE} silver, keep {CUT} as their cut, and bring {NET} silver to the gate.</CC_Work_Haul_End_Robbed_Sell>
-  <CC_Work_Haul_End_Robbed_Deliver>The carriers of {PEOPLE} lost {LOST} of the load on the road to {TOWN}. The rest reached the town's people as the colony's gift. Their fee of {FEE} silver is paid.</CC_Work_Haul_End_Robbed_Deliver>
+  <CC_Work_Haul_End_Robbed_Deliver>The carriers of {PEOPLE} lost {LOST} of the load on the road to {TOWN}. The rest reached the town's people as the colony's gift.</CC_Work_Haul_End_Robbed_Deliver>
+  <CC_Work_Haul_FeePaid>Their fee of {FEE} silver is paid.</CC_Work_Haul_FeePaid>
+  <CC_Work_Haul_FeeShort>The stores couldn't cover all of their fee of {FEE} silver, and {PEOPLE} will remember being paid short.</CC_Work_Haul_FeeShort>
   <CC_Work_Haul_End_Robbed_Buy>The carriers of {PEOPLE} lost {LOST} of what they bought on the road back from {TOWN}. Their courier brings the rest to the gate.</CC_Work_Haul_End_Robbed_Buy>
   <CC_Work_Haul_End_Dismissed>The colony called off its carriers of {PEOPLE} before they came for the load. Nothing is owed.</CC_Work_Haul_End_Dismissed>
   <CC_Work_Haul_End_Gone>The carriers of {PEOPLE} never came back from {TOWN}: their people are gone.</CC_Work_Haul_End_Gone>
+  <CC_Work_Haul_End_HomeGone>The colony no longer holds the land the carriers of {PEOPLE} set out from for {TOWN}, so there is no gate for them to come back to, and the contract is over.</CC_Work_Haul_End_HomeGone>
   <CC_Work_Haul_End_Kept>The carriers of {PEOPLE} are done.</CC_Work_Haul_End_Kept>
   <CC_Work_Haul_End_Idle>The carriers of {PEOPLE} are done.</CC_Work_Haul_End_Idle>
   <CC_Work_Haul_End_Unpaid>The carriers of {PEOPLE} are done.</CC_Work_Haul_End_Unpaid>
