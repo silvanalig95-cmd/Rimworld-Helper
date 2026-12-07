@@ -112,7 +112,7 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
-- **Fixed (7 December 2026, not released yet; a review of content round B1, 0.450.0, 0.451.0 and 0.452.0): five
+- **Fixed (7 December 2026, not released yet; a review of content round B1, 0.450.0, 0.451.0 and 0.452.0): seven
   faults.** A refusal was spoken of only if it was the first one due in the colony's memory, so when that people sent
   nobody (or had turned hostile) no other people's visitor ever spoke of theirs; now the hour takes the first refusal due
   whose people have a visitor at the colony (`PeopleAfterMath.SpokenOf`). The bell, the Roll, the dead's tree, the
@@ -126,7 +126,17 @@ most sense." So, in this order, three builds at a time:
   raid is over (only the colony's grave within the month names them, so one who gets up again is never mourned;
   `GuestStandMath.KeptStanding`, `Fallen`). Guests who stood when the game was saved kept hunting with nothing to hunt if
   the raid ended in the first seconds after the load or the setting was off, and their people were not noted for it; now
-  the first look after a load takes them up again and stands them down (`GuestStand.Resume`). Looked over and sound: the
+  the first look after a load takes them up again and stands them down (`GuestStand.Resume`). A people's gift beast that
+  was sold, released, given away, gone wild or left behind was still asked after as if it were with its colonist (only a
+  death counted as lost); now the loss is noted within the hour it happens and a sale as it is made (`Pawn.PreTraded`,
+  not in the trade window's gift mode), kept with the gift (`GiftCarried.lost`, a 13th part of the entry; an entry of
+  0.452.0 still reads, a lost beast in it as dead), and told as it was: died, sold or let go, in the visitor's line (new
+  [lostBeastSold], [lostOfBeastSold], [lostBeastLetGo], [lostOfBeastLetGo]), the message and the Story tab
+  (`PeopleLateMath.BeastLoss`, `HowLost`). A known face who died at the colony and whose body was gone by the day's look
+  (burned, butchered) was told of by their people as a death far away; where a known face dies is now noted as they die
+  (`Pawn.Kill`, `Regular.diedWhere`, saved: at one of the colony's homes or a map with its people on it, or away), and only
+  a death away is told (`PeopleLateMath.DeathToTell`; without the note, the body at a home stands in as before). Looked
+  over and sound: the
   stand's duty kept against the group's own toil and given back by it when the raid is over, a caravan leaving with its
   goods, cover ending with the fight; the answers' effect added once to each listed option at load, never twice, and the
   impact sheet merging it by key; the nip and the onlookers' hurt through the harm budget (never a baby, a child, the
@@ -134,7 +144,7 @@ most sense." So, in this order, three builds at a time:
   no revenge and no manhunter; a visitor at the gate called over only with no danger on the map; saved names and
   references, the statics emptied on a new game or load; the refusal fading and slight; the two-line exchanges dropping
   the second line when the two part; nothing per tick (work drivers note a start, the rest hourly or every 250 ticks of a
-  fight). Tests: PeopleAfterTests, VisitorsB1Tests. **Not tried in the game.**
+  fight). Tests: PeopleAfterTests, VisitorsB1Tests, PeopleLateTests. **Not tried in the game.**
 - **Done (7 December 2026, the player's answers of 7 December on round B1, "All of them"; released 0.452.0): what
   follows the peoples' visits, later.** `docs/content-B1-proposals.md` proposals 10 to 13, built by a helper in a worktree, each
   marked built there. 10, onlookers at their work: 34 jobs of 14 work drivers call `PeopleOnlook.Began` as they start;
