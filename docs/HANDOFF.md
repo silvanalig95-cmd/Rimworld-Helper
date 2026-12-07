@@ -90,6 +90,14 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, not released; found by a review of the new code of 0.446.0, the colony's people for
+  hire): three slips in hiring out the colony's own people.** A posting set no skill hoped for, so whoever answered it
+  judged the work against 0 and it came out good almost every time (pay, goodwill, keepsakes); taking an answer now sets
+  what that people hope for by their age (`LendMath.HopedFor`), as an ask does. A colonist put forward in an open posting
+  could still be picked for a people's ask, and the posting then could not be taken; `Lend.CantGo` now bars them from an
+  ask, and only the posting itself lets them through (`Lend.Posted(p, except)`). A contract whose last homecoming broke
+  off after its fate was set stayed open for good; the hourly pass now closes any contract whose people are all settled.
+  The times (0.442.0, 0.447.0) were looked over too, nothing found. Tests: ContractorsTests. Not tried in the game.
 - **Done (7 December 2026, the player's go of 6 December; released 0.448.0): what a god walking on the map does.**
   The player, of Tamiu: "while she's cool and certainly having a godly presence, there isn't really any impact", and on
   6 December: "start off with the gods". Proposal A's eleven points (the held entry "what a god walking on the map

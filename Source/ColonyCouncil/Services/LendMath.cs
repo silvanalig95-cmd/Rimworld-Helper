@@ -137,6 +137,9 @@ namespace ColonyCouncil
 
         public static int Hoped(int age) => HopedByAge[Clamp(age, 0, HopedByAge.Length - 1)];
 
+        /// <summary>The skill the work is judged against: the ask's own, or for a posting (none set) what the answering people hope for.</summary>
+        public static int HopedFor(int hoped, int age) => hoped > 0 ? hoped : Hoped(age);
+
         /// <summary>A good enough hand to put forward: at least this level in the skill.</summary>
         public const int LeastSkill = 4;
 
