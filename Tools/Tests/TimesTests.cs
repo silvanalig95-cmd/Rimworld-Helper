@@ -316,7 +316,8 @@ public static class TimesTests
         var keyed = XDocument.Load(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Times.xml")).Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
         C(keyed.ContainsKey("CC_Times_StripTip") && keyed.Values.All(v => !v.Contains('!') && !v.Contains('—')), "the words, plain, no exclamation mark, no em dash");
         C(!Regex.IsMatch(keyed["CC_TimesTheme_Gods"] + keyed["CC_SetNote_TimesTheme_Gods"], @"\bgods?\b", RegexOptions.IgnoreCase), "the setting names signs, not the gods");
-        C(Src("UI/Region/WorldEventsView.cs").Contains("timesLine = Times.Line(out timesPeople);"), "one plain line in the World events strip, with the war's people by their icon");
+        C(Src("UI/Region/WorldEventsView.cs").Contains("times = TimesShow.Now;") && Src("UI/Region/WorldEventsView.cs").Contains("TimesStrip.StripPill(ref x, r, times)"),
+            "the time now as a pill in the World events strip, with its picture (the war's people by their icon)");
 
         return n;
     }

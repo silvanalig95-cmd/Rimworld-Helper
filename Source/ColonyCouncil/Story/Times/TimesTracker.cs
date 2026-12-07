@@ -19,6 +19,10 @@ namespace ColonyCouncil
         public string peopleName;
         /// <summary>Rise and Fall's arc made it.</summary>
         public bool arc;
+        /// <summary>Its stages as they began (the stage, the tick, in turn), what came of it and its picture (TimesShowMath); none in an older save.</summary>
+        public List<int> marks;
+        public List<string> came;
+        public string picture;
 
         public void ExposeData()
         {
@@ -29,6 +33,9 @@ namespace ColonyCouncil
             Scribe_References.Look(ref people, "people");
             Scribe_Values.Look(ref peopleName, "peopleName");
             Scribe_Values.Look(ref arc, "arc");
+            Scribe_Collections.Look(ref marks, "marks", LookMode.Value);
+            Scribe_Collections.Look(ref came, "came", LookMode.Value);
+            Scribe_Values.Look(ref picture, "picture");
         }
     }
 
@@ -86,8 +93,16 @@ namespace ColonyCouncil
         public Dictionary<string, float> seen = new Dictionary<string, float>();
         /// <summary>The colony's leaning (A6), 0 to 1 each: gods, war, trade.</summary>
         public Dictionary<string, float> leaning = new Dictionary<string, float>();
+        /// <summary>
+        /// How the player sees it (TimesShow): the time's stages as they began (the stage, the tick, in turn), the events of
+        /// its own kept to show beneath it on the History page's timeline, and its picture (the beast that raged, the weather).
+        /// </summary>
+        public List<int> marks = new List<int>();
+        public List<string> came = new List<string>();
+        public string picture;
 
-        public const int MaxHistory = 12;
+        /// <summary>The times kept, for the History page's timeline and the Chronicle's seasons (the choice reads only the last).</summary>
+        public const int MaxHistory = 24;
         public const string LeanGods = "gods", LeanWar = "war", LeanTrade = "trade";
         public static readonly string[] Leanings = { LeanGods, LeanWar, LeanTrade };
 
@@ -492,6 +507,9 @@ namespace ColonyCouncil
             cameHeart = cameAfter = 0;
             lastOwnTick = -1;
             heartEnding = null;
+            marks = new List<int>();
+            came = new List<string>();
+            picture = null;
             var s = Situation(d);
             situationId = s?.id ?? -1;
             people = d.about == TimesMath.AboutPeople ? PeopleFor(d, grievanceOf ?? MostReason()) : s?.ctx?.faction;
@@ -513,20 +531,26 @@ namespace ColonyCouncil
         {
             var d = Def;
             if (d == null || at < 0) return;
+            int from = stage;
             stage = at;
             stageTick = now;
+            TimesShowMath.Mark(marks, at, now);
             stageDays = TimesMath.StageDays(d.Spec(at), Rand.Value);
             cameAfter = 0;
             sickSeen = false;
             stageQuarter = StoryDirection.Quarter(null);
             Version++;
             Tilt();
+            TimesShow.Turned(this, from, at);
         }
 
         public void End(string ending, int now)
         {
             if (current == null) return;
-            history.Add(new TimeRecord { key = current, start = startTick, end = now, ending = ending, people = people, peopleName = people?.Name, arc = arc });
+            history.Add(new TimeRecord
+            {
+                key = current, start = startTick, end = now, ending = ending, people = people, peopleName = people?.Name, arc = arc, marks = marks, came = came, picture = picture
+            });
             while (history.Count > MaxHistory) history.RemoveAt(0);
             lastKey = current;
             lastEnding = heartEnding ?? ending;
@@ -536,6 +560,9 @@ namespace ColonyCouncil
             god = null;
             situationId = -1;
             arc = false;
+            marks = new List<int>();
+            came = new List<string>();
+            picture = null;
             nextTick = now + (int)(Rand.Range(TimesMath.GapMin, TimesMath.GapMax) * GenDate.TicksPerDay);
             Version++;
             Tilt();
@@ -557,6 +584,7 @@ namespace ColonyCouncil
             string st = Times.StageOf(def);
             if (st == TimesMath.After) t.cameAfter++;
             else if (st != TimesMath.Early) t.cameHeart++;
+            TimesShow.Came(t, def, map, t.lastOwnTick);
         }
 
         // ================= The colony's leaning =================
@@ -649,12 +677,17 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref history, "history", LookMode.Deep);
             Scribe_Collections.Look(ref seen, "seen", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref leaning, "leaning", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref marks, "marks", LookMode.Value);
+            Scribe_Collections.Look(ref came, "came", LookMode.Value);
+            Scribe_Values.Look(ref picture, "picture");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 history ??= new List<TimeRecord>();
                 history.RemoveAll(h => h == null || h.key == null);
                 seen ??= new Dictionary<string, float>();
                 leaning ??= new Dictionary<string, float>();
+                marks ??= new List<int>();
+                came ??= new List<string>();
                 if (current != null && TimesDef.ByKey(current) == null)
                 {
                     current = null;

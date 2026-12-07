@@ -385,6 +385,8 @@ namespace ColonyCouncil
             Choice("timesLean", "CC_Settings_TimesLean", "CC_Settings_TimesLean_Tip", "CC_TimesLean_", "CC_SetNote_TimesLean_", new[] { "Off", "Light", "Usual", "Strong" });
             Choice("timesTheme", "CC_Settings_TimesTheme", "CC_Settings_TimesTheme_Tip", "CC_TimesTheme_", "CC_SetNote_TimesTheme_",
                 new[] { "LetThemCome", "Gods", "War", "Sky", "HardLands", "Trade" }, "timesLean!=Off");
+            // A short message when a time begins and when it turns to its height, in what people say (Story/Times/TimesShow.cs).
+            Toggle("timesSay", "CC_Settings_TimesSay", "CC_SetNote_TimesSay", "timesLean!=Off");
             // The sites of the game's and the mods' quests nearer home (Story/QuestPlaceMath.cs), so going out is less of a trek.
             Choice("questSiteRange", "CC_Settings_QuestSites", "CC_Settings_QuestSites_Tip", "CC_QuestSites_", "CC_SetNote_QuestSites_",
                 new[] { "AsTheGame", "Nearer", "Near" }, "deepHooks");

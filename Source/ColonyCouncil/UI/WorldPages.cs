@@ -361,6 +361,23 @@ namespace ColonyCouncil
             Pages.Open("WorldHistory");
         }
 
+        /// <summary>The times (Story/Times/): their section at the top, open; worked out with the History page's own folds.</summary>
+        private static readonly Folds timesFolds = Folds.Remembered("history.times");
+        private static bool scrollToTimes;
+
+        /// <summary>Opens the History view at the times' timeline (the World events strip's pill, the History strip's).</summary>
+        public static void ShowTimes()
+        {
+            letters = false;
+            people = town = Ref.None;
+            family = null;
+            FiltersChanged();
+            dirty = true;
+            scrollToTimes = true;
+            if (!timesFolds.IsOpen("times")) timesFolds.Toggle("times");
+            Pages.Open("WorldHistory");
+        }
+
         public static void Draw(Rect rect)
         {
             if (dirty || builtVersion != History.Version && Time.realtimeSinceStartup - builtAt > 1f)
@@ -406,6 +423,13 @@ namespace ColonyCouncil
                 if (letters) ry = LettersPage.LatelyRows(ry, w);
                 else
                 {
+                    // The times the region went through, and the one now (Story/Times/), above the lines, unless the page shows one people's or town's.
+                    if (scrollToTimes)
+                    {
+                        scroll.y = 0f;
+                        scrollToTimes = false;
+                    }
+                    if (people.IsNone && town.IsNone && family == null) ry += TimesStrip.Section(0f, ry, w, timesFolds, scroll.y, scroll.y + outRect.height);
                     if (rows.Count == 0)
                         ry += UiKit.EmptyState(0f, ry, w, Icons.History ?? Icons.Chronicle, ("CC_WHist_None_" + scope).Translate(), 80f);
                     for (int i = 0; i < rows.Count; i++)
@@ -494,6 +518,20 @@ namespace ColonyCouncil
         {
             UiKit.Icon(new Rect(r.x, r.y + 4f, 16f, 16f), Icons.WorldEvent, UiKit.WorldColor);
             float x = r.x + 22f;
+            // The time now first (Story/Times/): its pill, a click to its timeline below.
+            var time = TimesShow.Now;
+            if (time != null)
+            {
+                float tw = TimesStrip.Pill(x, r.y + (r.height - UiKit.PillHeight) / 2f, time, Mathf.Min(260f, r.width * 0.4f));
+                var hit = new Rect(x, r.y, tw, r.height);
+                UiKit.RowHover(hit);
+                if (Widgets.ButtonInvisible(hit, false))
+                {
+                    Cards.Click();
+                    ShowTimes();
+                }
+                x += tw + 8f;
+            }
             if (allEvents == null)
             {
                 allEvents = "CC_WHist_AllEvents".Translate().Resolve();

@@ -268,6 +268,8 @@ public static class OutsiderTalkTests
         .Concat(FealtyMath.Tags)
         // The colony's renown (Diplomacy/FactsRenown.cs).
         .Concat(RenownMath.Tags()).Concat(new[] { RenownMath.WasRenownedTag })
+        // The times the region is in (Story/Times/TimesShowMath.cs): time:war, time:war:heart, time:theirs.
+        .Concat(TimesShowMath.AllTags)
         .ToHashSet();
 
     private static IEnumerable<string> Expand(string prefix, string words) => words.Split(' ').Select(w => prefix + w);
@@ -289,6 +291,8 @@ public static class OutsiderTalkTests
         "THEN", "NOW", "NOBLE", "NOBLETITLE", "QUESTNOW", "PEACEA", "PEACEB", "HOSPITAL", "DOCTOR", "FAVOURFOR", "PROMISEDTO", "CLAIMON", "DEBTTO", "FEALTYTO", "HONOURTO", "FAVOURWHY",
         // A pact or a truce with their people (Diplomacy/FactsPacts.cs).
         "PACTWITH", "TRUCEWITH",
+        // The people a time is about (Text/Facts/FactsWorld.cs, TimesTold).
+        "TIMEPEOPLE",
         // Captives and envoys (Diplomacy/FactsRansom.cs).
         "CAPTOR", "ENVOY", "OURENVOY",
         // Feasts with guests (Diplomacy/FactsFeast.cs).

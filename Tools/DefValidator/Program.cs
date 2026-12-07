@@ -510,6 +510,8 @@ wishPh.UnionWith(new[]
     "FAVOURFOR", "PROMISEDTO", "CLAIMON", "DEBTTO", "FEALTYTO", "GRUDGEAGAINST", "HONOURTO", "FAVOURWHY",
     // A pact or a truce with their people (Diplomacy/FactsPacts.cs): the people it is with.
     "PACTWITH", "TRUCEWITH",
+    // The people a time the region is in is about (Text/Facts/FactsWorld.cs, TimesTold).
+    "TIMEPEOPLE",
     // Captives and envoys (Diplomacy/FactsRansom.cs): the home that held them, their envoy here, the colony's at their town.
     "CAPTOR", "ENVOY", "OURENVOY",
     // Feasts with guests (Diplomacy/FactsFeast.cs): the colony's feast in its words, the champion of the day.

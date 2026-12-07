@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The times, in people's words
+
+*7 December 2026, version 0.447.0*
+
+- Colonists, visitors and traders now talk about the time the region is going through (a hard year, a sickness, raging beasts, the old powers stirring and the rest), and the neighbours' letters mention it.
+- A short message says when a time begins and when it reaches its height, with a click to what it is about where there is something to see; the setting Say when a time begins turns it off.
+- The World events and History strips show the time now as a pill with its picture; its tooltip says what holds now and what has come of it.
+- History has a new section, The times: a track of the times past by the season, each with its stages and up to six of the events that came of it.
+- The Chronicle opens each season with the times it went through, and the year letter names them.
+
 ## The colony's people for hire
 
 *7 December 2026, version 0.446.0*

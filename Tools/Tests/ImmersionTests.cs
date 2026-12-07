@@ -25,6 +25,8 @@ public static class ImmersionTests
         // The family's life together (Social/FamilyLife.cs).
         "Council_Pool_SayNewCouple", "Council_Pool_SayMatchDoubt", "Council_Pool_SayParentNewPartner", "Council_Pool_SayEngaged", "Council_Pool_SayProposalComfort", "Council_Pool_SayExpecting",
         "Council_Pool_SayGrandchild", "Council_Pool_PlayGrowth",
+        // What colonists say of the times the region is in (Story/Times/TimesShow.cs).
+        "Rimfolk_Pool_SayTimes",
         // The colony's animals' days, seen (Animals/AnimalDays.cs).
         "Rimfolk_Pool_AnimalDays",
         // The gods among the colony's people (Gods/Among/).

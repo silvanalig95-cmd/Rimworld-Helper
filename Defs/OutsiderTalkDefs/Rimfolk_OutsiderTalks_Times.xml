@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The times the region is in (Story/Times/, docs/the-times-proposals.md C1), as visitors and traders bring the news:
+    time:KEY for any stage, time:KEY:STAGE for one (early, heart, after; a quiet time only heart), time:theirs when it is
+    about the visitor's own people, {TIMEPEOPLE} the people a war or the peoples' time is about (Text/Facts/FactsWorld.cs,
+    TimesTold). A time of signs is only what people say and believe, never a god's name. The format is described at the
+    top of Rimfolk_OutsiderTalks_Greetings.xml. People talking, one sentence a line, nothing claimed that the game does
+    not hold: the talk of the road, not news of a battle or a death.
+  -->
+
+  <!-- ================= Signs ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Signs</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:signs</when>
+    <lines>
+      <li>[them] People everywhere are talking about signs this season.</li>
+      <li>[us] Do you believe any of it?</li>
+      <li>[them,their:tribal] The elders read them every night, and they don't agree with each other.</li>
+      <li>[them] Some do and some laugh, and most look up at the sky when nobody is watching.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= War with a people ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_War_Early</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:war:early</when>
+    <lines>
+      <li>[them] On the road they say there's trouble between you and {TIMEPEOPLE}.</li>
+      <li>[us] There might be, we'll see.</li>
+      <li>[them] I hope it stays talk, a war is bad for everyone's trade.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_War_Heart</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:war:heart</when>
+    <weight>1.2</weight>
+    <lines>
+      <li>[them] I heard you're at war with {TIMEPEOPLE} now.</li>
+      <li>[us] We are, for now.</li>
+      <li>[them,role:trader] We kept the wagons well away from their towns on the way here.</li>
+      <li>[them] We kept well away from their towns on the way here.</li>
+      <li>[us] That was wise of you.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_War_After</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:war:after</when>
+    <lines>
+      <li>[them] Is the fighting with {TIMEPEOPLE} really over?</li>
+      <li>[us] For now it seems so.</li>
+      <li>[them] Good, the roads have been empty long enough.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= The falling sky ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Sky</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:sky,!time:sky:after</when>
+    <lines>
+      <li>[them] Have things been falling from the sky near you too?</li>
+      <li>[us] More than we'd like.</li>
+      <li>[them,their:tribal] The elders say it is the spirits throwing stones.</li>
+      <li>[them,their:spacer] Debris from old orbits, most likely, coming down at last.</li>
+      <li>[them] Every time one comes down, half the town goes to look.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Sky_After</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:sky:after</when>
+    <lines>
+      <li>[them] The sky has been quiet for a while now.</li>
+      <li>[us] People are still picking over what fell.</li>
+      <li>[them] Same with us, everyone wants a piece of it.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= Hard years ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_HardYears</defName>
+    <topic>times</topic>
+    <uses>chat,home</uses>
+    <when>time:hardyears,!time:hardyears:after</when>
+    <lines>
+      <li>[them] These are hard years, everyone says so.</li>
+      <li>[us] It's the same here.</li>
+      <li>[them,their:lowtech] We put more by after every harvest now, just in case.</li>
+      <li>[them] People are careful with every meal these days.</li>
+      <li>[us] Then we'd better help each other where we can.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_HardYears_After</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:hardyears:after</when>
+    <lines>
+      <li>[them] The worst of the hard years is behind us, I think.</li>
+      <li>[us] I hope you're right.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= Sickness ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Sickness_Early</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:sickness:early</when>
+    <lines>
+      <li>[them] Be careful, there's talk of sickness on the roads.</li>
+      <li>[us] Have you seen it yourself?</li>
+      <li>[them] Not yet, and I'd like to keep it that way.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Sickness_Heart</defName>
+    <topic>times</topic>
+    <uses>chat,home</uses>
+    <when>time:sickness:heart</when>
+    <weight>1.2</weight>
+    <lines>
+      <li>[us] Has the sickness reached your town?</li>
+      <li>[them] People are keeping their doors shut and their children inside.</li>
+      <li>[us] We're doing the same.</li>
+      <li>[them,their:healers] Boil the water and keep the sick apart, that's what our order teaches.</li>
+      <li>[them,their:tribal] Our healer burns herbs at every door, and we hope it is enough.</li>
+      <li>[them] Boil the water and keep the sick apart, it's all anyone knows to do.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Sickness_After</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:sickness:after</when>
+    <lines>
+      <li>[them] The sickness has moved on at last.</li>
+      <li>[us] How did your people come through it?</li>
+      <li>[them] Tired and thinner, but most of us are still here.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= The beasts ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Beasts_Early</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:beasts:early</when>
+    <lines>
+      <li>[them] The animals were restless all along the road here.</li>
+      <li>[us] Ours too.</li>
+      <li>[them] Something has them stirred up this season.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Beasts_Heart</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:beasts:heart</when>
+    <weight>1.2</weight>
+    <lines>
+      <li>[them] We heard howling most of the way here.</li>
+      <li>[us] The animals have turned dangerous around us too.</li>
+      <li>[them,their:herders] We bring the herd in every night now and sit up with it.</li>
+      <li>[them] We kept our weapons close and didn't stop after dark.</li>
+      <li>[us] Good, they've been bold near our walls.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Beasts_After</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:beasts:after</when>
+    <lines>
+      <li>[them] The roads feel safer now that the animals have calmed down.</li>
+      <li>[us] They do here too.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= Good trade ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Plenty</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:plenty,!time:plenty:after</when>
+    <lines>
+      <li>[them] Trade is good this season, the markets are busy.</li>
+      <li>[us] Good to hear.</li>
+      <li>[them,role:trader] Good for both of us, if you have something to sell.</li>
+      <li>[them] Let's hope it lasts.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= The peoples ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Peoples</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:peoples,!time:theirs</when>
+    <lines>
+      <li>[them] So much has changed out in the region lately.</li>
+      <li>[us] We've heard some of it.</li>
+      <li>[them] Towns nobody knew last year are on everyone's lips now.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Peoples_Theirs</defName>
+    <topic>times</topic>
+    <uses>chat,home</uses>
+    <when>time:peoples,time:theirs</when>
+    <weight>1.2</weight>
+    <lines>
+      <li>[them] Our own people are in the middle of all these changes.</li>
+      <li>[us] How are they taking it?</li>
+      <li>[them] Some are hopeful and some are scared, and they argue about it every evening.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= The weather ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Weather_Early</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:weather:early</when>
+    <lines>
+      <li>[them] The weather's been strange the whole way here.</li>
+      <li>[us] Here too.</li>
+      <li>[them,their:tribal] The old ones say the sky is angry this year.</li>
+      <li>[them] The old folks say it means a hard year is coming.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Weather_Heart</defName>
+    <topic>times</topic>
+    <uses>chat,home</uses>
+    <when>time:weather:heart</when>
+    <weight>1.2</weight>
+    <lines>
+      <li>[them] What a year for weather.</li>
+      <li>[us] We've had our share of it.</li>
+      <li>[them,winter] The cold this season is worse than anyone at home remembers.</li>
+      <li>[them,summer] The heat this season is worse than anyone at home remembers.</li>
+      <li>[them] Nobody at home remembers a year like it.</li>
+      <li>[us] Let's hope it breaks soon.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Weather_After</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:weather:after</when>
+    <lines>
+      <li>[them] Everyone's mending what the weather broke.</li>
+      <li>[us] We are too.</li>
+      <li>[them] At least the sky is behaving again.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= The old powers: the strange ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Strange_Early</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:oldpowers:early</when>
+    <lines>
+      <li>[them] People speak of strange things seen at night.</li>
+      <li>[us] What kind of things?</li>
+      <li>[them] Nobody agrees, and nobody wants to look closer.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Strange_Heart</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:oldpowers:heart</when>
+    <weight>1.2</weight>
+    <lines>
+      <li>[them] Do you keep a watch at night?</li>
+      <li>[us] We do now.</li>
+      <li>[them,their:tribal] Good, the elders say something old is walking again.</li>
+      <li>[them] Good, there's something out there nobody can put a name to.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Strange_After</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:oldpowers:after</when>
+    <lines>
+      <li>[them] The nights are quiet again, but people still talk.</li>
+      <li>[us] We do too.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= A quiet time ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_Times_Quiet</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:quiet</when>
+    <weight>0.6</weight>
+    <lines>
+      <li>[them] It's been a quiet season on the roads.</li>
+      <li>[us] Quiet suits us fine.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+</Defs>

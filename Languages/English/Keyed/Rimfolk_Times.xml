@@ -42,4 +42,132 @@
   <CC_Times_StripTip>What people across the region say of these times.</CC_Times_StripTip>
   <CC_Times_SomePeople>a people of the region</CC_Times_SomePeople>
 
+  <!-- How the player sees the times (Story/Times/TimesShow.cs, UI/Region/TimesStrip.cs): in people's words, never a meter. -->
+
+  <CC_Settings_TimesSay>Say when a time begins</CC_Settings_TimesSay>
+  <CC_Settings_TimesSay_Tip>A short message when a time begins and when it turns to its height, in what people say ("people say the animals have turned dangerous"). When it eases, a line comes in the evening's colony news. Where there is something to look at (the people's nearest town, a raging animal, someone sick, a strange thing), a click on the message goes there.</CC_Settings_TimesSay_Tip>
+  <CC_SetNote_TimesSay>A short message when a time begins and when it turns to its height, in what people say.</CC_SetNote_TimesSay>
+
+  <CC_Times_Title>The times</CC_Times_Title>
+  <CC_Times_None>No time yet. The region's times come as the world gives them, and each shows here with what came of it.</CC_Times_None>
+  <CC_Times_NowMark>now</CC_Times_NowMark>
+  <CC_Times_Days>{DAYS} days</CC_Times_Days>
+  <CC_Times_OneDay>1 day</CC_Times_OneDay>
+  <CC_Times_Span>{FROM} to {TO}</CC_Times_Span>
+  <CC_Times_SpanNow>since {FROM}</CC_Times_SpanNow>
+  <CC_Times_StageDays>{STAGE}, {DAYS}</CC_Times_StageDays>
+  <CC_Times_Stage_early>Early</CC_Times_Stage_early>
+  <CC_Times_Stage_heart>At its height</CC_Times_Stage_heart>
+  <CC_Times_Stage_after>After</CC_Times_Stage_after>
+  <CC_Times_Stage_unknown>Before it was written down</CC_Times_Stage_unknown>
+  <CC_Times_Season>{QUADRUM} {YEAR}</CC_Times_Season>
+  <CC_Times_PillClick>Click to see the times on the History page.</CC_Times_PillClick>
+  <CC_Times_Came_Plain>What came of it: {LIST}.</CC_Times_Came_Plain>
+  <CC_Times_Came_Signs>What people took for signs: {LIST}.</CC_Times_Came_Signs>
+  <CC_Times_Now_Sick>Sick now: {LIST}.</CC_Times_Now_Sick>
+  <CC_Times_Now_NoneSick>Nobody in the colony is sick now.</CC_Times_Now_NoneSick>
+  <CC_Times_Now_Beasts>On the colony's land now: {LIST}.</CC_Times_Now_Beasts>
+  <CC_Times_Now_Weather>Holding now: {LIST}.</CC_Times_Now_Weather>
+  <CC_Times_Now_Strange>Something strange is on the colony's land now.</CC_Times_Now_Strange>
+
+  <CC_Year_TimesSpoke>People spoke of {LIST} this year.</CC_Year_TimesSpoke>
+  <CC_Year_TimesNow>These days, {LINE}</CC_Year_TimesNow>
+
+  <!-- Each time: its name, its words in the year letter, its pill and what people say as a stage begins (a quiet time only its heart). -->
+
+  <CC_Times_Name_signs>The talk of signs</CC_Times_Name_signs>
+  <CC_Times_Year_signs>signs and omens</CC_Times_Year_signs>
+  <CC_Times_Pill_signs_early>Talk of signs</CC_Times_Pill_signs_early>
+  <CC_Times_Pill_signs_heart>People speak of signs</CC_Times_Pill_signs_heart>
+  <CC_Times_Pill_signs_after>The talk of signs fades</CC_Times_Pill_signs_after>
+  <CC_Times_Tell_signs_early>People across the region have begun to talk of signs.</CC_Times_Tell_signs_early>
+  <CC_Times_Tell_signs_heart>People everywhere speak of signs now, and some say they mean something is coming.</CC_Times_Tell_signs_heart>
+  <CC_Times_Tell_signs_after>The talk of signs is dying down.</CC_Times_Tell_signs_after>
+
+  <CC_Times_Name_war>The war with {PEOPLE}</CC_Times_Name_war>
+  <CC_Times_Year_war>a war with {PEOPLE}</CC_Times_Year_war>
+  <CC_Times_Pill_war_early>Talk of war with {PEOPLE}</CC_Times_Pill_war_early>
+  <CC_Times_Pill_war_heart>War with {PEOPLE}</CC_Times_Pill_war_heart>
+  <CC_Times_Pill_war_after>After the war with {PEOPLE}</CC_Times_Pill_war_after>
+  <CC_Times_Tell_war_early>There is talk on the roads of war with {PEOPLE}.</CC_Times_Tell_war_early>
+  <CC_Times_Tell_war_heart>People say the colony is at war with {PEOPLE} now.</CC_Times_Tell_war_heart>
+  <CC_Times_Tell_war_after>People talk of the fighting with {PEOPLE} and what it cost.</CC_Times_Tell_war_after>
+
+  <CC_Times_Name_sky>The falling sky</CC_Times_Name_sky>
+  <CC_Times_Year_sky>things falling from the sky</CC_Times_Year_sky>
+  <CC_Times_Pill_sky_early>Lights in the sky</CC_Times_Pill_sky_early>
+  <CC_Times_Pill_sky_heart>Things fall from the sky</CC_Times_Pill_sky_heart>
+  <CC_Times_Pill_sky_after>After the falling sky</CC_Times_Pill_sky_after>
+  <CC_Times_Tell_sky_early>People say they have seen odd lights in the sky at night.</CC_Times_Tell_sky_early>
+  <CC_Times_Tell_sky_heart>People say the sky has been strange all season, and things keep falling from it.</CC_Times_Tell_sky_heart>
+  <CC_Times_Tell_sky_after>People talk of what fell from the sky and who came for it.</CC_Times_Tell_sky_after>
+
+  <CC_Times_Name_hardyears>The hard years</CC_Times_Name_hardyears>
+  <CC_Times_Year_hardyears>hard years</CC_Times_Year_hardyears>
+  <CC_Times_Pill_hardyears_early>Poor harvests ahead</CC_Times_Pill_hardyears_early>
+  <CC_Times_Pill_hardyears_heart>Hard years</CC_Times_Pill_hardyears_heart>
+  <CC_Times_Pill_hardyears_after>The hard years ease</CC_Times_Pill_hardyears_after>
+  <CC_Times_Tell_hardyears_early>People across the region say the harvests will be poor.</CC_Times_Tell_hardyears_early>
+  <CC_Times_Tell_hardyears_heart>People say these are hard years, with little to spare anywhere.</CC_Times_Tell_hardyears_heart>
+  <CC_Times_Tell_hardyears_after>People say the hard years are easing.</CC_Times_Tell_hardyears_after>
+
+  <CC_Times_Name_sickness>The sickness</CC_Times_Name_sickness>
+  <CC_Times_Year_sickness>a sickness going round</CC_Times_Year_sickness>
+  <CC_Times_Pill_sickness_early>Sickness on the roads</CC_Times_Pill_sickness_early>
+  <CC_Times_Pill_sickness_heart>Sickness going round</CC_Times_Pill_sickness_heart>
+  <CC_Times_Pill_sickness_after>After the sickness</CC_Times_Pill_sickness_after>
+  <CC_Times_Tell_sickness_early>There is talk of sickness on the roads.</CC_Times_Tell_sickness_early>
+  <CC_Times_Tell_sickness_heart>People say a sickness is going round the region.</CC_Times_Tell_sickness_heart>
+  <CC_Times_Tell_sickness_after>People talk of those the sickness took and those it spared.</CC_Times_Tell_sickness_after>
+
+  <CC_Times_Name_beasts>The dangerous animals</CC_Times_Name_beasts>
+  <CC_Times_Year_beasts>dangerous animals</CC_Times_Year_beasts>
+  <CC_Times_Pill_beasts_early>Restless animals</CC_Times_Pill_beasts_early>
+  <CC_Times_Pill_beasts_heart>Dangerous animals</CC_Times_Pill_beasts_heart>
+  <CC_Times_Pill_beasts_after>The animals calm down</CC_Times_Pill_beasts_after>
+  <CC_Times_Tell_beasts_early>People say the animals have been restless lately.</CC_Times_Tell_beasts_early>
+  <CC_Times_Tell_beasts_heart>People say the animals have turned dangerous, and no one walks out alone.</CC_Times_Tell_beasts_heart>
+  <CC_Times_Tell_beasts_after>People say the animals have calmed down again.</CC_Times_Tell_beasts_after>
+
+  <CC_Times_Name_plenty>The good trade</CC_Times_Name_plenty>
+  <CC_Times_Year_plenty>good times for trade</CC_Times_Year_plenty>
+  <CC_Times_Pill_plenty_early>Trade picks up</CC_Times_Pill_plenty_early>
+  <CC_Times_Pill_plenty_heart>Good times for trade</CC_Times_Pill_plenty_heart>
+  <CC_Times_Pill_plenty_after>Trade slows</CC_Times_Pill_plenty_after>
+  <CC_Times_Tell_plenty_early>People say trade is picking up across the region.</CC_Times_Tell_plenty_early>
+  <CC_Times_Tell_plenty_heart>People say these are good times for trade, and the roads are busy.</CC_Times_Tell_plenty_heart>
+  <CC_Times_Tell_plenty_after>People say the good trade is slowing down.</CC_Times_Tell_plenty_after>
+
+  <CC_Times_Name_peoples>Towns rising and falling</CC_Times_Name_peoples>
+  <CC_Times_Year_peoples>towns rising and falling</CC_Times_Year_peoples>
+  <CC_Times_Pill_peoples_early>News from the peoples</CC_Times_Pill_peoples_early>
+  <CC_Times_Pill_peoples_heart>Towns rise and fall</CC_Times_Pill_peoples_heart>
+  <CC_Times_Pill_peoples_after>The region has changed</CC_Times_Pill_peoples_after>
+  <CC_Times_Tell_peoples_early>There is news from the peoples of the region.</CC_Times_Tell_peoples_early>
+  <CC_Times_Tell_peoples_heart>People talk of towns rising and falling across the region.</CC_Times_Tell_peoples_heart>
+  <CC_Times_Tell_peoples_after>People talk of how much the region has changed.</CC_Times_Tell_peoples_after>
+
+  <CC_Times_Name_weather>The hard weather</CC_Times_Name_weather>
+  <CC_Times_Year_weather>a hard year for weather</CC_Times_Year_weather>
+  <CC_Times_Pill_weather_early>The weather turns</CC_Times_Pill_weather_early>
+  <CC_Times_Pill_weather_heart>A hard year for weather</CC_Times_Pill_weather_heart>
+  <CC_Times_Pill_weather_after>After the bad weather</CC_Times_Pill_weather_after>
+  <CC_Times_Tell_weather_early>People say the weather has turned strange this season.</CC_Times_Tell_weather_early>
+  <CC_Times_Tell_weather_heart>People say this is a hard year for weather, worse than most remember.</CC_Times_Tell_weather_heart>
+  <CC_Times_Tell_weather_after>People talk of the damage the weather left behind.</CC_Times_Tell_weather_after>
+
+  <CC_Times_Name_oldpowers>The strange times</CC_Times_Name_oldpowers>
+  <CC_Times_Year_oldpowers>strange things at night</CC_Times_Year_oldpowers>
+  <CC_Times_Pill_oldpowers_early>Strange things at night</CC_Times_Pill_oldpowers_early>
+  <CC_Times_Pill_oldpowers_heart>Something strange walks</CC_Times_Pill_oldpowers_heart>
+  <CC_Times_Pill_oldpowers_after>After the strange times</CC_Times_Pill_oldpowers_after>
+  <CC_Times_Tell_oldpowers_early>People speak of strange things seen at night.</CC_Times_Tell_oldpowers_early>
+  <CC_Times_Tell_oldpowers_heart>People say something strange walks the land, and they keep their doors shut after dark.</CC_Times_Tell_oldpowers_heart>
+  <CC_Times_Tell_oldpowers_after>People still talk of the strange things they saw.</CC_Times_Tell_oldpowers_after>
+
+  <CC_Times_Name_quiet>A quiet time</CC_Times_Name_quiet>
+  <CC_Times_Year_quiet>a quiet time</CC_Times_Year_quiet>
+  <CC_Times_Pill_quiet_heart>A quiet time</CC_Times_Pill_quiet_heart>
+  <CC_Times_Tell_quiet_heart>People say it has been quiet lately, and nobody minds.</CC_Times_Tell_quiet_heart>
+
 </LanguageData>

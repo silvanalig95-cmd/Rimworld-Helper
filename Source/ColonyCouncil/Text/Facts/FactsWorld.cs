@@ -130,8 +130,25 @@ namespace ColonyCouncil
             ("beasts", new[] { "Herd", "Beast", "Migration", "Drovers" })
         };
 
+        /// <summary>
+        /// The time the region is in (Story/Times/), as people tell it on the road and in letters: time:war and
+        /// time:war:heart; time:theirs when it is about the speaker's own people; that people's name as {TIMEPEOPLE}.
+        /// </summary>
+        private static void TimesTold(FactSet f, Faction p)
+        {
+            if (!TimesShow.Told(out string key, out int stage, out Faction people)) return;
+            float h = stage == 1 ? 2f : 1.5f;
+            foreach (var t in TimesShowMath.Tags(key, stage)) f.Tag(t, h);
+            if (people != null)
+            {
+                if (p != null && people == p) f.Tag(TimesShowMath.TheirsTag, 2.5f);
+                f.Value("TIMEPEOPLE", people.Name);
+            }
+        }
+
         private static void Situations(FactSet f, Faction p)
         {
+            TimesTold(f, p);
             var ws = WorldSituations.Instance;
             if (ws == null) return;
             WorldSituation best = null, heard = null;
