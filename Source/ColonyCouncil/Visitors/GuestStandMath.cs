@@ -23,6 +23,15 @@ namespace ColonyCouncil
         /// </summary>
         public static bool Stands(bool grown, bool armed, bool coward, bool caravan, bool guard) => grown && armed && !coward && (!caravan || guard);
 
+        /// <summary>
+        /// One who stood is still followed: downed (the game takes the downed out of their group, so they may die of it apart
+        /// from it), or up, on the map and in their group.
+        /// </summary>
+        public static bool KeptStanding(bool downed, bool onTheMap, bool inGroup) => downed || onTheMap && inGroup;
+
+        /// <summary>One who stood counts as fallen when it is over: dead, or downed (buried by the colony later, they are mourned).</summary>
+        public static bool Fallen(bool dead, bool downed) => dead || downed;
+
         /// <summary>A colonist this near a guest who stands, and fighting too, fought beside them (cells).</summary>
         public const float FoughtBesideRange = 10f;
 

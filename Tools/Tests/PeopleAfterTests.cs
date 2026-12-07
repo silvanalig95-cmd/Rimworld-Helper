@@ -180,6 +180,15 @@ public static class PeopleAfterTests
         const int D = PeopleAfterMath.DayTicks;
         C(!PeopleAfterMath.MaySpeak(D, false, false) && PeopleAfterMath.MaySpeak(3 * D, false, false) && !PeopleAfterMath.MaySpeak(3 * D, true, false) && !PeopleAfterMath.MaySpeak(3 * D, false, true),
             "spoken of once, by a later visitor, and never once put right");
+        // Three refusals due; the first people's have no visitor here (or are hostile now): the second is spoken of, not none.
+        var dueAll = new[] { true, true, true };
+        var here = new[] { false, true, true };
+        C(PeopleAfterMath.SpokenOf(3, k => dueAll[k], k => here[k]) == 1 && PeopleAfterMath.SpokenOf(3, k => k == 2, k => here[k]) == 2
+          && PeopleAfterMath.SpokenOf(3, k => dueAll[k], k => false) == -1 && PeopleAfterMath.SpokenOf(0, k => true, k => true) == -1,
+            "a refusal whose people never come does not hold back another people's");
+        string afterSrc = Read("Peoples", "After", "PeopleAfter.cs");
+        C(afterSrc.Contains("PeopleAfterMath.SpokenOf(deeds.Count,") && afterSrc.Contains("k => VisitorOf(deeds[k].faction, out _) != null"),
+            "the hour asks for a visitor of that people before taking a refusal up");
         C(PeopleAfterMath.WhenKey(2 * D) == "days" && PeopleAfterMath.WhenKey(10 * D) == "season" && PeopleAfterMath.WhenKey(30 * D) == "named", "the other day, earlier this season, last spring");
         foreach (var name in new[] { "Rimfolk_Pool_AfterTurnedAway", "Rimfolk_Pool_AfterWelcomeBack" })
             C(pools[name].Count(l => l.StartsWith("[self]")) >= 6 && pools[name].Count(l => l.StartsWith("[other]")) >= 6 && pools[name].All(l => l.Contains("{NAME}") || l.Contains("{WHEN}") || l.Contains("last time") || l.Contains("Last time")),

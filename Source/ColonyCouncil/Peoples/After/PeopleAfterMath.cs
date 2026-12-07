@@ -279,6 +279,15 @@ namespace ColonyCouncil
 
         public static bool MaySpeak(int ageTicks, bool said, bool settled) => !said && !settled && ageTicks >= SpeakAfterDays * DayTicks;
 
+        /// <summary>Which of <paramref name="count"/> refusals is spoken of this hour: the first that may be spoken of and whose people
+        /// have a visitor here, or -1. A refusal by a people none of whom come (or who are hostile now) does not hold back another's.</summary>
+        public static int SpokenOf(int count, Func<int, bool> due, Func<int, bool> visitorHere)
+        {
+            for (int i = 0; i < count; i++)
+                if (due(i) && visitorHere(i)) return i;
+            return -1;
+        }
+
         /// <summary>How long ago, in words: "days" (under a week), "season" (within one), or "named" (last spring and the like).</summary>
         public static string WhenKey(int ageTicks) => ageTicks < 6 * DayTicks ? "days" : ageTicks < SeasonDays * DayTicks ? "season" : "named";
 

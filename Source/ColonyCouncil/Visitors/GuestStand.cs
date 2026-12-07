@@ -69,12 +69,14 @@ namespace ColonyCouncil
 
         private static int Now => Find.TickManager.TicksGame;
 
-        private static void Fresh()
+        /// <summary>True on the first look in a game just started or loaded.</summary>
+        private static bool Fresh()
         {
-            if (game == Current.Game) return;
+            if (game == Current.Game) return false;
             game = Current.Game;
             stands.Clear();
             decided.Clear();
+            return true;
         }
 
         // ---------------- Which groups ----------------
@@ -111,13 +113,16 @@ namespace ColonyCouncil
         /// <summary>Every 250 ticks while a fight is on at home (and to stand down after one).</summary>
         internal static void Look()
         {
-            if (!On && stands.Count == 0) return;
-            Fresh();
+            bool loaded = Fresh();
+            if (!On && stands.Count == 0 && !loaded) return;
             try
             {
                 foreach (var map in Find.Maps)
                 {
                     if (!map.IsPlayerHome) continue;
+                    // After a load: those who stood before it (their duty is saved with them) stand on, or stand down below
+                    // if the raid ended meanwhile (or the setting is off now).
+                    if (loaded) Resume(map);
                     bool threat = MapFacts.ThreatOn(map);
                     if (!threat && !stands.Values.Any(s => s.map == map)) continue;
                     foreach (var lord in map.lordManager.lords.ToList())
@@ -135,16 +140,6 @@ namespace ColonyCouncil
                             continue;
                         }
                         if (!Eligible(lord, out bool caravan)) continue;
-                        // After a load in the middle of a raid: those already standing (their duty is saved with them) stand on.
-                        var already = lord.ownedPawns.Where(p => p.mindState?.duty?.def == DutyDefOf.HuntEnemiesIndividual && Free(p)).ToList();
-                        if (already.Count > 0)
-                        {
-                            var again = new Stand { lord = lord, faction = lord.faction, map = map };
-                            again.standers.AddRange(already);
-                            stands[lord.loadID] = again;
-                            decided.Add(lord.loadID);
-                            continue;
-                        }
                         if (!decided.Add(lord.loadID)) continue;
                         Decide(lord, caravan, map);
                     }
@@ -157,6 +152,21 @@ namespace ColonyCouncil
             catch (Exception e)
             {
                 CouncilLog.ErrorOnce("guests' stand", e);
+            }
+        }
+
+        /// <summary>The groups on the map whose guests stood before the load, taken up again as stands.</summary>
+        private static void Resume(Map map)
+        {
+            foreach (var lord in map.lordManager.lords)
+            {
+                if (stands.ContainsKey(lord.loadID) || !Eligible(lord, out _)) continue;
+                var already = lord.ownedPawns.Where(p => p.mindState?.duty?.def == DutyDefOf.HuntEnemiesIndividual && Free(p)).ToList();
+                if (already.Count == 0) continue;
+                var again = new Stand { lord = lord, faction = lord.faction, map = map };
+                again.standers.AddRange(already);
+                stands[lord.loadID] = again;
+                decided.Add(lord.loadID);
             }
         }
 
@@ -235,7 +245,8 @@ namespace ColonyCouncil
                     s.standers.Remove(p);
                     continue;
                 }
-                if (!p.Spawned || p.Map != s.map || p.GetLord() != s.lord)
+                // Downed, the game takes them out of their group: kept, should they die of it.
+                if (!GuestStandMath.KeptStanding(p.Downed, p.Spawned && p.Map == s.map, p.GetLord() == s.lord))
                 {
                     s.standers.Remove(p);
                     continue;
@@ -274,7 +285,8 @@ namespace ColonyCouncil
             decided.Remove(s.lord?.loadID ?? -1);
             try
             {
-                foreach (var p in s.standers.Where(p => p.Dead).ToList()) Fell(s, p);
+                // The dead, and the downed who may yet die of it (only a grave of the colony's names them, within the month).
+                foreach (var p in s.standers.Where(p => GuestStandMath.Fallen(p.Dead, p.Downed)).ToList()) Fell(s, p);
                 var back = s.standers.Where(p => !p.Dead && p.Spawned && p.GetLord() == s.lord).ToList();
                 if (back.Count > 0 && s.lord?.CurLordToil != null)
                 {
