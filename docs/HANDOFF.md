@@ -112,6 +112,29 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, not released yet; a review of content round B1, 0.450.0, 0.451.0 and 0.452.0): five
+  faults.** A refusal was spoken of only if it was the first one due in the colony's memory, so when that people sent
+  nobody (or had turned hostile) no other people's visitor ever spoke of theirs; now the hour takes the first refusal due
+  whose people have a visitor at the colony (`PeopleAfterMath.SpokenOf`). The bell, the Roll, the dead's tree, the
+  lantern, the lamp and the glass drew colonists away from a meal or from feeding a patient to look up; now only those
+  whose job can be put down look (`PlayOuts.Interruptible`, as the other play-outs). A child with a work hour on the
+  schedule was sent to watch a people's work, walked over, said their line and turned away at once (the watch is
+  recreation, and the game ends recreation in a work hour); now a child is asked only in an hour that allows
+  recreation, and the watch does nothing more once the game has ended it. A guest who stood with the colony, was downed
+  and died of it was never mourned when the colony buried them, because the game takes a downed guest out of their
+  group and the stand let them go with it; now a downed one is kept, and the dead and the downed count as fallen when the
+  raid is over (only the colony's grave within the month names them, so one who gets up again is never mourned;
+  `GuestStandMath.KeptStanding`, `Fallen`). Guests who stood when the game was saved kept hunting with nothing to hunt if
+  the raid ended in the first seconds after the load or the setting was off, and their people were not noted for it; now
+  the first look after a load takes them up again and stands them down (`GuestStand.Resume`). Looked over and sound: the
+  stand's duty kept against the group's own toil and given back by it when the raid is over, a caravan leaving with its
+  goods, cover ending with the fight; the answers' effect added once to each listed option at load, never twice, and the
+  impact sheet merging it by key; the nip and the onlookers' hurt through the harm budget (never a baby, a child, the
+  downed, the sick in bed or one hurt lately), each with a message; the scuffle between animals with no one to blame, so
+  no revenge and no manhunter; a visitor at the gate called over only with no danger on the map; saved names and
+  references, the statics emptied on a new game or load; the refusal fading and slight; the two-line exchanges dropping
+  the second line when the two part; nothing per tick (work drivers note a start, the rest hourly or every 250 ticks of a
+  fight). Tests: PeopleAfterTests, VisitorsB1Tests. **Not tried in the game.**
 - **Done (7 December 2026, the player's answers of 7 December on round B1, "All of them"; released 0.452.0): what
   follows the peoples' visits, later.** `docs/content-B1-proposals.md` proposals 10 to 13, built by a helper in a worktree, each
   marked built there. 10, onlookers at their work: 34 jobs of 14 work drivers call `PeopleOnlook.Began` as they start;
