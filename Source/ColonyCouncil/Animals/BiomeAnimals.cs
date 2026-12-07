@@ -92,6 +92,16 @@ namespace ColonyCouncil
         /// <summary>The animal lives wild in this land: a commonality above nothing.</summary>
         public static bool LivesIn(BiomeDef biome, PawnKindDef kind) => Commonality(biome, kind) > 0f;
 
+        /// <summary>
+        /// This animal's commonality on this land's coasts (Odyssey's coastal list: the seals, sea lions, walruses and otters
+        /// that come only to a map by the sea); 0 without Odyssey or where it isn't listed.
+        /// </summary>
+        public static float CoastalCommonality(BiomeDef biome, PawnKindDef kind)
+        {
+            if (biome == null || kind == null) return 0f;
+            return LandOf(biome).coastal.TryGetValue(kind, out float c) ? c : 0f;
+        }
+
         /// <summary>A land's lists, read once; where something in them makes the game throw, its answers are read here from then on.</summary>
         private static Land LandOf(BiomeDef biome)
         {

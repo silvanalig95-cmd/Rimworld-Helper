@@ -15,7 +15,8 @@ namespace ColonyCouncil
     /// <list type="bullet">
     /// <item>Birds leave for a cold winter: as the winter begins where its days run 4 °C or colder, the wild birds on the land
     /// gather and leave by the nearest edge, and the game's spawner brings hardly any back until spring; in spring a flock of
-    /// the land's own birds comes back.</item>
+    /// the land's own birds comes back, and with it may come the colony's event of the birds coming back, which names them
+    /// (Council_Evt_BirdsReturn: only in the days after such a flock, docs/content-B3-proposals.md R2).</item>
     /// <item>Animals flee a fire toward the colony's water: a big fire on the map sends the wild animals near it running for
     /// the water by the colony (or away from it where there is none), once a day.</item>
     /// <item>In a drought (a brown land) a few wild animals come down to drink at the water by the colony every few days.</item>
@@ -78,9 +79,38 @@ namespace ColonyCouncil
             if (flock.Count == 0) return "none came";
             // A flock flying in from the edge and coming down where they arrived (Quiet Wonders', where it is on).
             QWLand.BirdsArrive(map, edge, WildLife.Middle(flock), flock.Count);
+            // The flock the colony's event of the birds coming back speaks of, for the days after (Happenings/Workers_Setting.cs, BirdsBackKind).
+            b.birdsBackTick = Now;
+            b.birdsBackKind = kind.defName;
+            if (BirdsEvent(map)) return flock.Count + " " + kind.defName + " back, with the event";
             Tell.Minor(NewsKind.Land, Importance.Flavor, map, "CC_Wild_BirdsBack".Translate(WildLife.Many(kind).Named("KIND")).Resolve(), new LookTargets(flock.Cast<Thing>()),
                 MessageTypeDefOf.PositiveEvent);
             return flock.Count + " " + kind.defName + " back";
+        }
+
+        /// <summary>The colony's event of the birds coming back.</summary>
+        internal const string BirdsEventDef = "Council_Evt_BirdsReturn";
+
+        /// <summary>
+        /// As the flock comes back: at the good events' setting, half the time, the colony's event of the birds coming back comes
+        /// with it (when it can come now: world events on, nothing waiting for an answer, its wait since last time), through the
+        /// storyteller as the seasonal events do. Otherwise it may still be drawn in the days after (LandRolesMath.BirdsBackDays).
+        /// </summary>
+        private static bool BirdsEvent(Map map)
+        {
+            var d = DefDatabase<IncidentDef>.GetNamedSilentFail(BirdsEventDef);
+            if (d == null || MapFacts.ThreatOn(map) || HappeningTracker.WaitingAt(map)) return false;
+            if (!Rand.Chance(LandRolesMath.BirdsOnArrival * Mathf.Clamp01(EventSigns.Weight(d)))) return false;
+            try
+            {
+                var parms = StorytellerUtility.DefaultParmsNow(d.category, map);
+                return d.TargetAllowed(map) && d.Worker.CanFireNow(parms) && Find.Storyteller.TryFire(new FiringIncident(d, null, parms), false);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("the wild: the birds' event", e);
+                return false;
+            }
         }
 
         // ---------------- Fire ----------------

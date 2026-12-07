@@ -27,6 +27,8 @@ namespace ColonyCouncil
         private List<string> quarters = new List<string>();
         private string today, quarter, records;
         private int lastSnowDay = -9999, firstSnowYear = -1, firstSnowDoy = -1;
+        /// <summary>When the winter's first snow was last told (the weather talk's lines and journal, the calendar's first-snow day), or -1.</summary>
+        private int firstSnowTold = -1;
         private int lastRecordNews = -9999999;
         /// <summary>
         /// The disasters going on at the last look (AfterStorm.OnNow, comma between), the work parties waiting for their time
@@ -287,6 +289,16 @@ namespace ColonyCouncil
         internal int FirstSnowYear => firstSnowYear;
 
         internal int FirstSnowDoy => firstSnowDoy;
+
+        /// <summary>When the winter's first snow was last told, or -1: the first snow's event is not drawn within a day of it.</summary>
+        public int FirstSnowToldTick => firstSnowTold;
+
+        /// <summary>The weather talk or the calendar told the winter's first snow now (Immersion/WeatherTalk.cs, Calendar/).</summary>
+        public static void FirstSnowTold(Map map, int now)
+        {
+            var book = Of(map);
+            if (book != null) book.firstSnowTold = now;
+        }
 
         // ---------------- Last winter (the advisor remembers it) ----------------
 
@@ -566,6 +578,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref lastSnowDay, "lastSnowDay", -9999);
             Scribe_Values.Look(ref firstSnowYear, "firstSnowYear", -1);
             Scribe_Values.Look(ref firstSnowDoy, "firstSnowDoy", -1);
+            Scribe_Values.Look(ref firstSnowTold, "firstSnowTold", -1);
             Scribe_Values.Look(ref lastRecordNews, "lastRecordNews", -9999999);
             Scribe_Values.Look(ref stormsOn, "stormsOn", "");
             Scribe_Values.Look(ref afterWaiting, "afterWaiting", "");

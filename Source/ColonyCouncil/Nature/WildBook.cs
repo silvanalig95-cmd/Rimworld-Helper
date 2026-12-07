@@ -42,6 +42,9 @@ namespace ColonyCouncil
         internal int toldGreen = -1, toldBrown = -1, lastDeer = -99999, lastDrink = -99999, lastScavenge = -99999, lastBold = -99999, lastFire = -99999, lastRemark = -1;
         /// <summary>The birds left for this winter (its season key), or -1.</summary>
         internal int birdsAway = -1;
+        /// <summary>The flock that came back in spring after the birds left (Nature/WildMigrations.cs): when, or -1, and its kind (the birds' event names it).</summary>
+        internal int birdsBackTick = -1;
+        internal string birdsBackKind;
         /// <summary>The hard season told by the climate (Weather/LandClimate.cs, ExtremeBegan): its season key, or -1.</summary>
         internal int hardFrom = -1;
         /// <summary>The part the season plays in the year (1 spring .. 4 winter) as it began, and this season's days of a green land, a brown one, deep snow, a drought.</summary>
@@ -173,13 +176,16 @@ namespace ColonyCouncil
             return k;
         }
 
-        /// <summary>A kind's weight on this land: the game's commonality for it in the map's lands, or a little for one from beyond.</summary>
-        internal static float LandWeight(Map map, PawnKindDef def)
+        /// <summary>
+        /// A kind's weight on this land: the game's commonality for it in the map's lands, or a little for one from beyond.
+        /// With <paramref name="coastal"/>, its commonality on the land's coasts is added (a map by the sea).
+        /// </summary>
+        internal static float LandWeight(Map map, PawnKindDef def, bool coastal = false)
         {
             float w = 0f;
             try
             {
-                foreach (var b in map.Biomes) w = Math.Max(w, BiomeAnimals.Commonality(b, def));
+                foreach (var b in map.Biomes) w = Math.Max(w, BiomeAnimals.Commonality(b, def) + (coastal ? BiomeAnimals.CoastalCommonality(b, def) : 0f));
             }
             catch (Exception e)
             {
@@ -288,6 +294,8 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref lastFire, "lastFire", -99999);
             Scribe_Values.Look(ref lastRemark, "lastRemark", -1);
             Scribe_Values.Look(ref birdsAway, "birdsAway", -1);
+            Scribe_Values.Look(ref birdsBackTick, "birdsBackTick", -1);
+            Scribe_Values.Look(ref birdsBackKind, "birdsBackKind");
             Scribe_Values.Look(ref hardFrom, "hardFrom", -1);
             Scribe_Values.Look(ref seasonRole, "seasonRole");
             Scribe_Values.Look(ref greenDays, "greenDays");
@@ -395,7 +403,7 @@ namespace ColonyCouncil
         /// The land's own kinds that suit the season now, by a test, each with its share of what the land's spawner would bring of
         /// them (WildMath.SpawnShare: PokéWorld's slider first, as its spawner picks; times its number).
         /// </summary>
-        public static List<(PawnKindDef kind, float weight)> LandKinds(Map map, Func<PawnKindDef, bool> test)
+        public static List<(PawnKindDef kind, float weight)> LandKinds(Map map, Func<PawnKindDef, bool> test, bool coastal = false)
         {
             var book = WildBook.Of(map);
             var raw = new List<(PawnKindDef, float)>();
@@ -405,7 +413,7 @@ namespace ColonyCouncil
                 {
                     if (k == null || !seen.Add(k) || !KindOk(k) || !test(k)) continue;
                     if (!map.mapTemperature.SeasonAndOutdoorTemperatureAcceptableFor(k.race)) continue;
-                    float w = WildBook.LandWeight(map, k);
+                    float w = WildBook.LandWeight(map, k, coastal);
                     if (w > 0f) raw.Add((k, w));
                 }
             var list = new List<(PawnKindDef, float)>();
@@ -416,6 +424,55 @@ namespace ColonyCouncil
                 var wk = book?.KindOf(kv.Key);
                 if (wk != null && WildBook.NumbersOn) w *= wk.number;
                 list.Add((kv.Key, w));
+            }
+            return list;
+        }
+
+        private static readonly Dictionary<(PawnKindDef, LandRole), bool> roles = new Dictionary<(PawnKindDef, LandRole), bool>();
+
+        /// <summary>The kind fits one of the parts the land's events ask for (LandRolesMath.Fits: a deer of the rut, an animal of the shore, a bird of the fields, a bear).</summary>
+        public static bool Role(PawnKindDef k, LandRole role)
+        {
+            var r = k?.race?.race;
+            if (r == null || !KindOk(k)) return false;
+            if (roles.TryGetValue((k, role), out bool fits)) return fits;
+            var a = new LandAnimal
+            {
+                defName = k.defName,
+                label = k.label ?? k.race.label,
+                body = r.body?.defName,
+                size = r.baseBodySize,
+                predator = r.predator,
+                eatsPlants = (r.foodType & (FoodTypeFlags.Plant | FoodTypeFlags.Tree | FoodTypeFlags.VegetableOrFruit | FoodTypeFlags.Seed)) != 0,
+                eatsMeat = (r.foodType & FoodTypeFlags.Meat) != 0,
+                flies = r.canFlyIntoMap || r.canLeaveMapFlying || r.flightStartChanceOnJobStart > 0f,
+                water = r.waterSeeker
+            };
+            fits = LandRolesMath.Fits(a, role);
+            roles[(k, role)] = fits;
+            return fits;
+        }
+
+        /// <summary>
+        /// One of the land's own kinds for a part (R1, docs/content-B3-proposals.md): those of <see cref="LandKinds"/> that fit the
+        /// role (and <paramref name="also"/>, where given), picked by their share; with <paramref name="coastal"/> the land's coasts
+        /// count too. Null when the land has none.
+        /// </summary>
+        public static PawnKindDef LandKind(Map map, LandRole role, bool coastal = false, Func<PawnKindDef, bool> also = null)
+        {
+            if (map == null) return null;
+            var kinds = LandKinds(map, k => Role(k, role) && (also == null || also(k)), coastal);
+            return kinds.Count == 0 ? null : kinds.RandomElementByWeight(x => x.weight).kind;
+        }
+
+        /// <summary>The old names for a part, those the game has loaded (and that pass <paramref name="also"/>), in their order.</summary>
+        public static List<PawnKindDef> Named(IEnumerable<string> names, Func<PawnKindDef, bool> also = null)
+        {
+            var list = new List<PawnKindDef>();
+            foreach (var n in names)
+            {
+                var def = DefDatabase<PawnKindDef>.GetNamedSilentFail(n);
+                if (def?.race != null && (also == null || also(def))) list.Add(def);
             }
             return list;
         }

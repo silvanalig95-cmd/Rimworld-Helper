@@ -103,13 +103,18 @@ namespace ColonyCouncil
     // ===================================================================================================
 
     /// <summary>
-    /// In spring, the colony's biggest field freshly sown: a flock of crows (Odyssey's) or else geese (the game's) comes in from
-    /// the edge and walks about the field pulling up the seedlings. A is the one who saw them, B one who could keep watch.
-    /// {TALE}: the field.
+    /// In spring, the colony's biggest field freshly sown: a flock of the land's own birds of the fields (WildLife.LandKind: crows,
+    /// sparrows, quail, geese, wild geese, pheasants; else crows, else geese, as before) comes in from the edge and walks about the
+    /// field pulling up the seedlings. A is the one who saw them, B one who could keep watch. {TALE}: the field; {BEAST}: the birds.
     /// </summary>
     public class HappeningWorker_R4ECrows : IncidentWorker_Happening
     {
-        public static PawnKindDef Kind(Map map) => map == null ? null : Round3Map.Kind(map, "Crow", "Goose");
+        public static PawnKindDef Kind(Map map) =>
+            map == null ? null : WildLife.LandKind(map, LandRole.FieldBird) ?? Round3Map.Kind(map, LandRolesMath.Fallback(LandRole.FieldBird, false, false, false));
+
+        /// <summary>Geese of any kind (the game's, Vanilla Animals Expanded's wild goose): the lines for geese.</summary>
+        public static bool Geese(PawnKindDef kind) =>
+            kind != null && ((kind.label ?? "").IndexOf("goose", StringComparison.OrdinalIgnoreCase) >= 0 || kind.defName.IndexOf("Goose", StringComparison.OrdinalIgnoreCase) >= 0);
 
         /// <summary>The young plants of the field's crop (just sown and coming up).</summary>
         public static List<Plant> Seedlings(Map map, Zone_Growing z)
@@ -184,7 +189,7 @@ namespace ColonyCouncil
 
         protected override void AddTags(HappeningContext ctx, HashSet<string> tags)
         {
-            tags.Add(ctx.note == "Goose" ? "geese" : "crows");
+            tags.Add(Geese(DefDatabase<PawnKindDef>.GetNamedSilentFail(ctx.note ?? "")) ? "geese" : "crows");
             Lands.AddTags(ctx.map, tags);
         }
     }

@@ -490,20 +490,22 @@ namespace ColonyCouncil
     /// A hunt: game is marked for the hunters (with <see cref="mark"/>, on by default; else what's already marked), and
     /// the colony's hunters (<see cref="who"/> first, when they can hunt; up to <see cref="count"/>, three at most) go out after it with
     /// the game's own hunting, by its own rules. The game: the event's animal (X), else the kinds in
-    /// <see cref="kinds"/> ("Elk|Deer"), else the best eating on the map; <see cref="animals"/> of them. Never a predator,
-    /// anything likely to turn on its hunters, or anyone's animal; only hunters with a hunting weapon. Over when the game
-    /// is down, or when its time is up (the game got away, though it stays marked).
+    /// <see cref="kinds"/> ("Elk|Deer"), else the best eating on the map; <see cref="animals"/> of them. With
+    /// <see cref="eventKind"/>, the kind the event names (its note: the rut's deer) and nothing else, the answer greyed out
+    /// while none of it can be hunted. Never a predator, anything likely to turn on its hunters, or anyone's animal; only
+    /// hunters with a hunting weapon. Over when the game is down, or when its time is up (the game got away, though it stays
+    /// marked).
     /// </summary>
     public class DilemmaEffect_HuntParty : DilemmaEffect_PlayOut
     {
         protected override void DescribePlay(DilemmaContext ctx, ImpactSheet sheet, string label)
         {
-            string what = ctx.stranger != null && ctx.stranger.RaceProps.Animal ? ctx.stranger.LabelShort : DilemmaImpact.Kinds(kinds, Math.Max(1, Math.Min(3, animals)));
+            string what = ctx.stranger != null && ctx.stranger.RaceProps.Animal ? ctx.stranger.LabelShort : DilemmaImpact.Kinds(KindsFor(ctx), Math.Max(1, Math.Min(3, animals)));
             sheet.Play("CC_Impact_HuntParty".Translate(label, Math.Max(1, Math.Min(3, count)), what, DilemmaImpact.When(hours), DilemmaImpact.Hours(duration)).Resolve(), label);
             // A head of game that can turn among it (Harm/HuntsBite.cs), when the party would take one now.
             if (mark && HuntsBite.On && ctx?.map != null)
             {
-                PlayHunt.ChooseGame(ctx.map, ctx.stranger, kinds, Math.Max(1, Math.Min(3, animals)), false, true, out var turning);
+                PlayHunt.ChooseGame(ctx.map, ctx.stranger, KindsFor(ctx), Math.Max(1, Math.Min(3, animals)), false, true, out var turning, eventKind);
                 HuntsBite.Describe(sheet, turning);
             }
         }
@@ -513,6 +515,22 @@ namespace ColonyCouncil
         public int animals = 1;
         public string kinds;
         public bool mark = true;
+        /// <summary>The game is the kind the event names (HappeningContext.note, a pawn kind: the rut's deer), and only that kind.</summary>
+        public bool eventKind;
+
+        /// <summary>The kinds the hunt goes after: the event's own kind's race with <see cref="eventKind"/>, else <see cref="kinds"/>.</summary>
+        private string KindsFor(DilemmaContext ctx) =>
+            eventKind ? DefDatabase<PawnKindDef>.GetNamedSilentFail((ctx as HappeningContext)?.note ?? "")?.race?.defName : kinds;
+
+        /// <summary>The hunt of the event's own kind can't be sent while none of it on the map can be hunted (the rut's deer gone, or none safe game).</summary>
+        public override string Unavailable(DilemmaContext ctx)
+        {
+            if (!eventKind || !PlayOuts.On || ctx?.map == null) return base.Unavailable(ctx);
+            string race = KindsFor(ctx);
+            if (race != null && PlayHunt.ChooseGame(ctx.map, null, race, 1, !mark, mark && HuntsBite.On, out _, true).Count > 0) return base.Unavailable(ctx);
+            string of = (ctx as HappeningContext)?.beast;
+            return "CC_Play_Why_NoGameOfKind".Translate(of.NullOrEmpty() ? "CC_Play_Why_TheGame".Translate().Resolve() : of).Resolve();
+        }
 
         public DilemmaEffect_HuntParty()
         {
@@ -525,7 +543,7 @@ namespace ColonyCouncil
         protected override bool Fill(PlayOut p, DilemmaContext ctx)
         {
             var map = ctx.map;
-            var game = PlayHunt.ChooseGame(map, ctx.stranger, kinds, Math.Max(1, Math.Min(3, animals)), !mark, mark && HuntsBite.On, out var turning);
+            var game = PlayHunt.ChooseGame(map, ctx.stranger, KindsFor(ctx), Math.Max(1, Math.Min(3, animals)), !mark, mark && HuntsBite.On, out var turning, eventKind);
             if (game.Count == 0) return false;
             var hunters = ctx.Colonists.Where(PlayOuts.OurPerson).ToList();
             var first = PlayOuts.Who(who, ctx);

@@ -276,7 +276,8 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// In winter or spring a few seals (Odyssey's seals and sea lions on the coast, its otters on a lake or river) come up on
+    /// In winter or spring a few animals of the shore (the land's own: Odyssey's seals, sea lions and walruses, the sea otters of the
+    /// Monterey Bay animals, the otters of a lake or river; else the seals and sea lions at the sea, the otters inland) come up on
     /// the shore by the colony's fishing ground, lie there and go into the water after the fish. A is the fisher who saw them,
     /// B one who could go down and drive them off.
     /// </summary>
@@ -287,8 +288,16 @@ namespace ColonyCouncil
         /// <summary>The fishing ground is at the sea.</summary>
         public static bool AtSea(Map map, Zone z) => z != null && z.Cells.Take(60).Any(c => Sea(c.GetTerrain(map)));
 
-        public static PawnKindDef Kind(Map map, Zone z) =>
-            AtSea(map, z) ? (Rand.Chance(0.35f) ? Round3Map.Kind(map, "SeaLion", "Seal") : Round3Map.Kind(map, "Seal", "SeaLion")) : Round3Map.Kind(map, "Otter");
+        /// <summary>
+        /// The land's own animal of the shore (a seal, a sea lion, a walrus, an otter: WildLife.LandKind), the coasts' too at the
+        /// sea; else the names of before (the seal and the sea lion at the sea, the otter on a lake or river).
+        /// </summary>
+        public static PawnKindDef Kind(Map map, Zone z)
+        {
+            bool sea = AtSea(map, z);
+            return WildLife.LandKind(map, LandRole.Shore, sea)
+                   ?? Round3Map.Kind(map, LandRolesMath.Fallback(LandRole.Shore, false, sea, Rand.Chance(LandRolesMath.SeaLionFirstChance)));
+        }
 
         /// <summary>Open shore by the fishing ground, beside the water, out of the colony's home ground; a dozen at most.</summary>
         public static List<IntVec3> Shore(Map map, Zone z)
@@ -369,7 +378,7 @@ namespace ColonyCouncil
 
         protected override void AddTags(HappeningContext ctx, HashSet<string> tags)
         {
-            tags.Add(ctx.stranger?.kindDef?.defName == "Otter" ? "fresh" : "sea");
+            tags.Add(ctx.map != null && AtSea(ctx.map, HappeningWorker_FishRunning.Ground(ctx.map)) ? "sea" : "fresh");
             Lands.AddTags(ctx.map, tags);
         }
     }
