@@ -1796,6 +1796,9 @@ most sense." So, in this order, three builds at a time:
   on the map, who reacts, what can be done with it and what follows, and the gaps proposed as a list per round.
   **A built (7 December 2026)**: the Done entry "what a god walking on the map does" near the top, and
   `docs/gods-walking.md`.
+  **B2 written (7 December 2026), the colonists' own lives**: the census, two rule fixes (the giving day's gifts from
+  the full mod pool; closeness with blood only one part of it), eleven proposals and six questions, in
+  `docs/content-B2-proposals.md`; nothing built.
 - **Built (5 December 2026, 0.430.0, the player's own request): the large portrait's effects at least as rich as the
   preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
   as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the
