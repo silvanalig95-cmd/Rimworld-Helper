@@ -1933,6 +1933,9 @@ most sense." So, in this order, three builds at a time:
   **B2 written (7 December 2026), the colonists' own lives**: the census, two rule fixes (the giving day's gifts from
   the full mod pool; closeness with blood only one part of it), eleven proposals and six questions, in
   `docs/content-B2-proposals.md`; nothing built.
+  **B3 written (7 December 2026), the land and weather**: the census, two rule fixes (the land's animals from the land
+  and the full mod pool; the first snow, the rut and the birds matched to the map), eight proposals and six questions,
+  in `docs/content-B3-proposals.md`; nothing built.
 - **Built (5 December 2026, 0.430.0, the player's own request): the large portrait's effects at least as rich as the
   preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
   as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the
