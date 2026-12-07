@@ -644,6 +644,9 @@ wishPh.Add("CAUSE");
 // The living land's ties (Nature/TiesCouncil.cs, TiesContext): what the land's record shows, in its own words ({FIELD},
 // {TREE}, {CROP}, {SEASON}, {WAY} and {SILVER} are above).
 wishPh.Add("TREND");
+// What follows the peoples' visits (Peoples/After/PeopleAfter.cs): how long ago a visitor was turned away, and the order's
+// book of raiders it carried off and the colony kept ({NAME} is above).
+wishPh.UnionWith(new[] { "WHEN", "CARRIED", "KEPT" });
 var pawnSuffixes = new HashSet<string> { "nameDef", "nameFull", "labelShort", "pronoun", "possessive", "objective", "label", "definite", "indefinite", "gender", "kind" };
 foreach (var (file, doc) in docs)
 {

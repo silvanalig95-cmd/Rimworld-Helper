@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What follows the peoples' visits (Source/ColonyCouncil/Peoples/After/): the deeds their people remember of the
+       colony's answers at the gate, a refusal's note, the order's litters and a bell's graves after a fight; the answer
+       sheet's line; how long ago, in words; the chronicle's lines; the Doing lines of those who look up at a moment. -->
+
+  <!-- The deeds (World/FactionMemory.cs, Kinds), as the region's "What they remember" shows them. -->
+  <CC_Memory_Deed_metAtGate>met their people kindly at its gate</CC_Memory_Deed_metAtGate>
+  <CC_Memory_Deed_metAtGate_Name>met {NAME} kindly at its gate</CC_Memory_Deed_metAtGate_Name>
+  <CC_Memory_Deed_metAtGate_Many>met their people kindly at its gate, {COUNT} times</CC_Memory_Deed_metAtGate_Many>
+  <CC_Memory_Deed_turnedAway>turned one of theirs away at the gate</CC_Memory_Deed_turnedAway>
+  <CC_Memory_Deed_turnedAway_Name>turned {NAME} away at the gate</CC_Memory_Deed_turnedAway_Name>
+  <CC_Memory_Deed_turnedAway_Many>turned their people away at the gate, {COUNT} times</CC_Memory_Deed_turnedAway_Many>
+  <CC_Memory_Deed_nursed>saw to one of their sick at the gate</CC_Memory_Deed_nursed>
+  <CC_Memory_Deed_nursed_Name>saw to {NAME} at the gate when they came sick</CC_Memory_Deed_nursed_Name>
+  <CC_Memory_Deed_nursed_Many>saw to {COUNT} of their sick at the gate</CC_Memory_Deed_nursed_Many>
+  <CC_Memory_Deed_letCarry>let them carry a fallen raider off its fields to their sickhouse</CC_Memory_Deed_letCarry>
+  <CC_Memory_Deed_letCarry_Many>let them carry {COUNT} fallen raiders off its fields to their sickhouse</CC_Memory_Deed_letCarry_Many>
+  <CC_Memory_Deed_carriedOff>let one of their wounded be carried off to a sickhouse after the fight</CC_Memory_Deed_carriedOff>
+  <CC_Memory_Deed_carriedOff_Many>let {COUNT} of their wounded be carried off to a sickhouse after the fight</CC_Memory_Deed_carriedOff_Many>
+  <CC_Memory_Deed_laidToRest>let a bell-keeper lay one of their dead to rest</CC_Memory_Deed_laidToRest>
+  <CC_Memory_Deed_laidToRest_Many>let a bell-keeper lay {COUNT} of their dead to rest</CC_Memory_Deed_laidToRest_Many>
+
+  <!-- The answer sheet: a refusal's light note. -->
+  <CC_After_Impact_Cold>{0} will remember being turned away, for a while</CC_After_Impact_Cold>
+
+  <!-- How long ago a refusal was, in a visitor's words ({0} the season). -->
+  <CC_After_WhenDays>the other day</CC_After_WhenDays>
+  <CC_After_WhenSeason>earlier this season</CC_After_WhenSeason>
+  <CC_After_WhenNamed>last {0}</CC_After_WhenNamed>
+  <CC_After_WhenAgo>a while back</CC_After_WhenAgo>
+
+  <!-- The chronicle keeps a gift or a rescue of an event it would leave out, and the order's litters after a fight. -->
+  <CC_After_Chronicle_Gift>The colony sent {X} of {FACTION} on with a gift ({EVENT}).</CC_After_Chronicle_Gift>
+  <CC_After_Chronicle_Rescuer>{PAWN} saw to the sick of {FACTION} at the gate ({EVENT}).</CC_After_Chronicle_Rescuer>
+  <CC_After_Chronicle_Sheltered>The colony sheltered {X} of {FACTION} ({EVENT}).</CC_After_Chronicle_Sheltered>
+  <CC_After_Chronicle_Found>The colony sent word to {FACTION} of something of theirs found lost on its land ({EVENT}).</CC_After_Chronicle_Found>
+  <CC_After_Chronicle_Litters>Hospitallers of {FACTION} carried {COUNT} downed raiders of {PEOPLES} from the colony's fields to their sickhouse.</CC_After_Chronicle_Litters>
+
+  <!-- The Doing line of a colonist who stops a few seconds to look at a moment (Peoples/After/PeopleSigns.cs). -->
+  <CC_After_Watch_Litters>watching the wounded carried off.</CC_After_Watch_Litters>
+  <CC_After_Watch_Bell>watching the bell rung over a grave.</CC_After_Watch_Bell>
+  <CC_After_Watch_Roll>watching a name read at a grave.</CC_After_Watch_Roll>
+  <CC_After_Watch_Tree>watching a tree planted at a grave.</CC_After_Watch_Tree>
+  <CC_After_Watch_Lantern>looking at the Warden's lantern.</CC_After_Watch_Lantern>
+  <CC_After_Watch_Lamp>looking at the bell-keeper's lamp.</CC_After_Watch_Lamp>
+  <CC_After_Watch_Glass>watching the glass being read.</CC_After_Watch_Glass>
+  <CC_After_Watch_Gift>watching a gift handed over.</CC_After_Watch_Gift>
+  <CC_After_Watch_Stray>watching a stray come home.</CC_After_Watch_Stray>
+  <CC_After_Watch_Mast>watching the mast go up.</CC_After_Watch_Mast>
+  <CC_After_Watch_Climb>watching the lineman on the mast.</CC_After_Watch_Climb>
+  <CC_After_Watch_Rod>watching the rod set on the roof.</CC_After_Watch_Rod>
+  <CC_After_Watch_Wreck>watching the wreck taken apart.</CC_After_Watch_Wreck>
+</LanguageData>

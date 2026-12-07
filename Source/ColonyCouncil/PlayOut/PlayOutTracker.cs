@@ -154,6 +154,8 @@ namespace ColonyCouncil
             LifeBook.Tick(now);
             // The giving day's walks to the stores and to the ones the gifts are for (LifeVariety/GivingDay.cs).
             LifeVariety.Tick(now);
+            // The peoples' moments waiting for their visitor at the place, or for the dark (Peoples/After/PeopleSigns.cs).
+            PeopleSigns.Tick(now);
             // The colony's count of gatherings, the toasts waiting, the floor (Stage.cs).
             try
             {

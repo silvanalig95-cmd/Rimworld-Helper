@@ -310,6 +310,7 @@ namespace ColonyCouncil
                 if (!QWSweep.Set(map, c, 1.2f)) FleckMaker.ThrowDustPuff(c, map, 1.2f);
             }
             else if (!QWSweep.Sparks(map, c.ToVector3Shifted())) FleckMaker.ThrowMicroSparks(c.ToVector3Shifted(), map);
+            PeopleSigns.Seen(map, c, "CC_After_Watch_Mast");
         }
 
         /// <summary>A thunderstorm wears the colony's mast; going quiet, it is told once.</summary>
@@ -331,6 +332,7 @@ namespace ColonyCouncil
             if (mast == null || mast.Destroyed || !mast.Spawned) return;
             mast.HitPoints = mast.MaxHitPoints;
             if (!QWSweep.Sparks(mast.Map, mast.DrawPos)) FleckMaker.ThrowMicroSparks(mast.DrawPos, mast.Map);
+            PeopleSigns.Seen(mast.Map, mast.Position, "CC_After_Watch_Climb");
             Tell.Message(NewsKind.Land, Importance.Notable, mast.Map, "CC_PeoplesF_MastKept".Translate((by?.LabelShort ?? "?").Named("PAWN")).Resolve(), new LookTargets(mast),
                 MessageTypeDefOf.PositiveEvent);
             if (by != null && by.Spawned && by.Faction != null && !by.Faction.IsPlayer) Arrivals.SendAway(new List<Pawn> { by });

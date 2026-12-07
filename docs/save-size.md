@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 923; modelled: 923; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,543 KB** after two, **5,184 KB** after five.
+Saved collections found: 924; modelled: 924; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,543 KB** after two, **5,185 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -511,6 +511,7 @@ Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,543 KB** aft
 | `Happenings/VisitorServices.cs:things` | per task: what the tinker still has to mend (30 at most, fewer as the work goes on), mending only | fixed | 10 | 10 | 10 | 0.4 |
 | `Journeys/Journeys.cs:animals` | the animals they bring | fixed | 10 | 10 | 10 | 0.4 |
 | `Nature/TiesBook.cs:temper` | TiesMath.MaxTemper: the keeper's readings a hard season leaned on, one a god | cap | 3 | 6 | 8 | 0.4 |
+| `Peoples/After/PeopleAfter.cs:said` | the refusals a later visitor has spoken of, PeopleAfterMath.MaxSaid kept, let go of with the note | cap | 4 | 8 | 20 | 0.4 |
 | `Peoples/Events2/PeopleEvents2Book.cs:crossings` | the crossings the river folk laid, one a map, PeopleEvents2Math.MaxCrossings kept | cap | 0 | 1 | 2 | 0.4 |
 | `Peoples/Events4/PeopleEvents4Book.cs:fellows` | the society's corresponding fellows, PeopleEvents4Math.MaxFellows kept | cap | 0 | 1 | 2 | 0.4 |
 | `Peoples/Events5/FieldOfFallen.cs:plots` | its row of graves, while the camp stands | fixed | 16 | 16 | 16 | 0.4 |

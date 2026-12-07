@@ -111,6 +111,8 @@ namespace ColonyCouncil
         public float mergeDays;
         /// <summary>The most a run of them adds up to.</summary>
         public int max = MemoryMath.MaxWeight;
+        /// <summary>A wrong too slight to count beyond the memory itself: not among the day's wrongs the moon returns (a visitor turned away at the gate).</summary>
+        public bool slight;
     }
 
     /// <summary>
@@ -234,6 +236,16 @@ namespace ColonyCouncil
             ["plagueYear"] = K(DeedSide.Favor, 25),
             // One of theirs who ran from a raiders' camp near the colony, taken in and tended (World/Region/RaidersCampSigns.cs).
             ["rescued"] = K(DeedSide.Favor, 12),
+            // The peoples' visitors at the gate and the callers (Peoples/After/PeopleAfter.cs, PeopleAfterMath.Answers): a warm
+            // answer, their sick nursed there, the order's litters let through after a fight (and the raiders' people's
+            // wounded carried off by them), a bell-keeper's graves for raiders; and a refusal, light and slight, forgotten
+            // within the year.
+            ["metAtGate"] = K(DeedSide.Favor, 4),
+            ["nursed"] = K(DeedSide.Favor, 8, 3f, 9),
+            ["letCarry"] = K(DeedSide.Favor, 5, 30f, 9),
+            ["carriedOff"] = K(DeedSide.Favor, 6, 3f, 9),
+            ["laidToRest"] = K(DeedSide.Favor, 5, 3f, 9),
+            ["turnedAway"] = new DeedKind { side = DeedSide.Wrong, weight = 2, slight = true },
             // The colony's wrongs.
             ["robbed"] = K(DeedSide.Wrong, 20, 2f),
             ["attacked"] = K(DeedSide.Wrong, 6, 2f, 30),
@@ -372,7 +384,7 @@ namespace ColonyCouncil
                 // A wrong between the two is a breach of a truce or a pact (Diplomacy/PactsHooks.cs).
                 PactsHooks.Noted(d);
                 // The colony's good turn or wrong by day, for the moon to return at night (Gods/World/GodHealth.cs).
-                GodHealth.Deed(k.side == DeedSide.Favor, k.side == DeedSide.Wrong);
+                GodHealth.Deed(k.side == DeedSide.Favor, k.side == DeedSide.Wrong && !k.slight);
                 return d;
             }
             catch (Exception e)

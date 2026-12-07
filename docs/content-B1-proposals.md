@@ -202,6 +202,11 @@ enemies), so a visit and a caravan go on as before afterwards; the fallen waitin
 - **Files**: `Peoples/Events3/Litters.cs`, `Peoples/Events3/PeopleEvents3Book.cs`, `Peoples/PeoplesD.cs`
   (`HappeningWorker_BellForTheDead`), `Peoples/PeoplesD2.cs` (the wreck), `World/FactionMemory.cs`,
   `Interplay/Interplay_World.cs` (`AddMemoryTags`), `Integrations/QWSweep.cs`, `Defs/ThoughtDefs/Rimfolk_Thoughts_PeoplesD.xml`.
+- **Built (7 December 2026, not released)**: as above, in `Peoples/After/` (`PeopleAfter.Lifted`, `LitterWalk`,
+  `LittersDone`, `LaidToRest`; `PeopleSigns.Buried`, `WreckStripped`). Changed from the proposal: the raiders' people note
+  a new kind, `carriedOff` ("let 3 of their wounded be carried off to a sickhouse"), since the colony did not tend them,
+  counted among the rescues `their:rescued` reads; the Bell's graves a new `laidToRest`; the order's book is read out by
+  its visitors at the gate (`Rimfolk_Pool_AfterOrderBook`), not its letters; the bell's light is `QWPeople.Rung`.
 
 ### 6. What they remember of us (S to M, mostly data)
 
@@ -216,6 +221,11 @@ enemies), so a visit and a caravan go on as before afterwards; the fallen waitin
 - **Harm**: none.
 - **Files**: `Defs/IncidentDefs/Rimfolk_Events_PeoplesD.xml` to `PeoplesG.xml`, `Rimfolk_Events_Peoples.xml`,
   `PeoplesC.xml` (`DilemmaEffect_Remember`), `World/Workers_Remembered.cs`, `World/FactionMemory.cs` (`Kinds`).
+- **Built (7 December 2026, not released)**: by a rule, not hand edits: `PeopleAfterMath.Answers` reads every option of
+  the 60 touchpoints and callers, and `DilemmaEffect_PeopleAfter` is added to each at load. 115 warm answers noted (new
+  kinds `metAtGate` 4 and `nursed` 8, beside `traded`, `lentHands`, `gaveGift`, `sheltered`, `mediated`, `foundLost`), each
+  naming the colonist who went; 56 refusals noted `turnedAway` (proposal 8). The answers that already noted a deed are
+  left as they were (no memory given twice).
 
 ### 7. The colony remembers too (M, mostly data)
 
@@ -230,6 +240,10 @@ enemies), so a visit and a caravan go on as before afterwards; the fallen waitin
 - **Harm**: none.
 - **Files**: the peoples' `Defs/IncidentDefs`, `Defs/FlavorPoolDefs/Rimfolk_Lines_Peoples*.xml` (journal pools),
   `Defs/ThoughtDefs/Rimfolk_Thoughts_Peoples*.xml`, the `notable` flag in the `HappeningExtension`s.
+- **Built (7 December 2026, not released)**, for the 60 touchpoints and callers of proposal 6: 33 answers give the
+  colonist a memory (a lesson, work beside a master, a funeral, a rescue; `Rimfolk_Thoughts_PeopleAfter.xml`), 28 write a
+  journal line (`Rimfolk_Journal_After`, where the event has none), and the chronicle keeps a gift or rescue the event
+  would leave out (one of the 60; the others are notable already). The peoples' events of rounds 1 to 10 are not done.
 
 ### 8. A refusal remembered softly (S)
 
@@ -242,6 +256,10 @@ enemies), so a visit and a caravan go on as before afterwards; the fallen waitin
 - **Harm**: none.
 - **Files**: `Strangers/StrangerEffects.cs` (`DilemmaEffect_SendAway`), `World/FactionMemory.cs`,
   `Interplay/Interplay_World.cs` (`AddMemoryTags`), the gate events' lines.
+- **Built (7 December 2026, not released)**, lightly as the player answered: `turnedAway`, weight 2 and slight (not a
+  wrong for the gods' health), gone in about a year; the next visitor of that people says one line about it, two days on
+  at the soonest and once (`Rimfolk_Pool_AfterTurnedAway`, by the season), and a warm answer after it sets it aside with
+  a welcome line (`Rimfolk_Pool_AfterWelcomeBack`). Not in their letters.
 
 ### 9. Their moments shown (S to M)
 
@@ -255,6 +273,10 @@ enemies), so a visit and a caravan go on as before afterwards; the fallen waitin
 - **What follows**: nothing new; it shows what the words say.
 - **Harm**: none.
 - **Files**: `Peoples/PeoplesD.cs` to `PeoplesG2.cs`, `Integrations/QWSweep.cs`, `Integrations/QWPeople.cs`.
+- **Built (7 December 2026, not released)**: 29 moments (`PeopleAfterMath.Moments` and `InCode`, `PeopleSigns`): the
+  bell, the Warden's lantern, the bell-keeper's lamp, a name read, a tree planted, the glass read, a gift handed over, a
+  stray home, the mast raised and climbed, the rod set, the wreck stripped; Quiet Wonders' effects by name, the game's
+  own when it is off; up to three colonists in sight stop four to eight seconds (`Rimfolk_After_Watch`, a Doing line each).
 
 ### 10. Onlookers at their work (M)
 

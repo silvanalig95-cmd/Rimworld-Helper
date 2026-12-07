@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## What follows the peoples' visits
+
+*7 December 2026, version 0.451.0*
+
+- After a fight, the hospitaller order's bearers say a word as they lift the downed raiders, raise dust as they go and carry a lamp after dark. Colonists who fought nearby stop to watch; kind ones are glad the raiders were carried off, bloodthirsty ones are not. The order keeps count of the raiders you let it carry, and its visitors at the gate now say so.
+- The bell for the dead is rung over each grave, and a stripped wreck shows sparks and dust.
+- The other peoples remember how you answered their visitors and callers: 115 warm answers now count in their memory, naming the colonist who went out to them, and show in their letters and on the region window's cards.
+- The colony remembers too: the colonist named in a gift, a lesson, a funeral or a rescue gets a memory of it and a line in their journal.
+- A refusal is remembered lightly: the next visitor of that people mentions it once, and a warm welcome later sets it aside. It costs nothing more and is forgotten within about a year.
+- 29 moments at the gate now show on the map, such as the bell rung, a lantern lit or a gift handed over, and up to three colonists nearby look up.
+
 ## Visitors at home among you
 
 *7 December 2026, version 0.450.0*

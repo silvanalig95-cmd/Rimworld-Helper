@@ -1016,6 +1016,11 @@ MODEL = {
     "Peoples/Events3/PeopleEvents3Book.cs:thefts": ("cap", (const("Peoples/Events3/PeopleEvents3Math.cs", "MaxThefts", 4), 1 / 60), 300,
                                                     "the beasts raiders drove off and the herders' trail, PeopleEvents3Math.MaxThefts kept"),
     "Peoples/Events3/PeopleEvents3Book.cs:animals": ("fixed", 3, 40, "per theft: the beasts driven off, one to three a raid, twelve at most (counted under thefts)"),
+    # What follows the peoples' visits (Peoples/After/PeopleAfter.cs, PeopleAfterBook): the refusals a later visitor has
+    # spoken of, by the note's id, about one a season at most, let go of with the note (within the year),
+    # PeopleAfterMath.MaxSaid kept.
+    "Peoples/After/PeopleAfter.cs:said": ("cap", (const("Peoples/After/PeopleAfterMath.cs", "MaxSaid", 24), 1 / 15), 20,
+                                          "the refusals a later visitor has spoken of, PeopleAfterMath.MaxSaid kept, let go of with the note"),
     "Peoples/Events3/RoadGang.cs:road": ("fixed", 600, V, "the road gang's road, two wide across the map, while its camp stands"),
     "Peoples/Events3/RoadGang.cs:spur": ("fixed", 60, V, "the spur from the colony's gate to the road, while the road gang's camp stands"),
     "Peoples/Events3/FieldSickhouse.cs:patients": ("fixed", 6, 40, "the field sickhouse's patients, two to six, while its camp stands"),
