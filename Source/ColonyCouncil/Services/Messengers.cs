@@ -279,6 +279,8 @@ namespace ColonyCouncil
             try
             {
                 if (r.kind == HiredWork.Bounty) Bounties.Offers(r);
+                // The colony's own people offered out: the peoples further off who would take them on (Services/Lend.cs).
+                else if (r.kind == HiredWork.Lend) Lend.Offers(r);
                 else if (HandsMath.IsHands(r.kind)) Hands.Offers(r);
                 else if (HiredWorldMath.IsWorld(r.kind)) WorldHire.Offers(r);
                 else Hired.Offers(r);

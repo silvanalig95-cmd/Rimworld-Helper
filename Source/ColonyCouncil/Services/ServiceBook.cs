@@ -111,6 +111,9 @@ namespace ColonyCouncil
         /// <summary>Work and skills: what is asked (the blueprints, the load and the town, the skill and the students, the animals); null for the defence kinds.</summary>
         public WorkOrder work;
 
+        /// <summary>The colony's own people for hire (Services/Lend.cs): the work, the days, who is put forward; null for every other kind.</summary>
+        public LendTerms lend;
+
         /// <summary>
         /// A hired messenger is carrying the word further this moment (Messengers.Further): only the peoples its own word did
         /// not reach may answer (Bounties.Reached). Never saved: it is set and cleared in one call.
@@ -157,6 +160,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref spot, "spot", IntVec3.Invalid);
             Scribe_Values.Look(ref payWhen, "payWhen");
             Scribe_Deep.Look(ref work, "work");
+            Scribe_Deep.Look(ref lend, "lend");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 targets ??= new List<Thing>();
@@ -235,6 +239,9 @@ namespace ColonyCouncil
         /// <summary>Work and skills: what they were hired for, the terms taken and how far the work has gone; null for the defence kinds.</summary>
         public WorkOrder work;
 
+        /// <summary>The colony's own people for hire (Services/Lend.cs): who went, how each stands and how their work turned out; null for every other kind.</summary>
+        public LendTerms lend;
+
         public bool Live => stage == DealStage.Agreed || stage == DealStage.Running;
 
         public void ExposeData()
@@ -306,6 +313,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref debtOfLife, "debtOfLife");
             Scribe_Values.Look(ref doctorAsked, "doctorAsked", -1);
             Scribe_Deep.Look(ref work, "work");
+            Scribe_Deep.Look(ref lend, "lend");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 targets ??= new List<Thing>();
@@ -571,6 +579,10 @@ namespace ColonyCouncil
         public List<Building_Bed> guardBeds = new List<Building_Bed>();
         /// <summary>The blueprints the colony marked for its hired builders (the blueprint's button, Services/HandsWork.cs), by where they stand.</summary>
         public List<BuildMark> buildMarks = new List<BuildMark>();
+        /// <summary>What each people says of each kind of the colony's own people's work (Services/LendNames.cs), faded daily.</summary>
+        public List<WorkName> names = new List<WorkName>();
+        /// <summary>When a people last asked the colony for some of its people's work (-1: never; Services/Lend.cs).</summary>
+        public int lastLendAsk = -1;
 
         private static ServiceBook cached;
         private static Game cachedGame;
@@ -609,7 +621,12 @@ namespace ColonyCouncil
         {
             int now = Find.TickManager.TicksGame;
             if (!Sched.Every(now, Sched.RareTicks, Sched.RareServices)) return;
-            using (PassClock.Time(Pass.RareServices)) Services.Rare(this, now);
+            using (PassClock.Time(Pass.RareServices))
+            {
+                Services.Rare(this, now);
+                // The colony's own people hired out: their contracts' hour, the asks of the day (Services/Lend.cs).
+                Lend.Rare(this, now);
+            }
             if (!Sched.Every(now, Sched.HourTicks, Sched.RareServices)) return;
             using (PassClock.Time(Pass.EnemyStays)) Bounties.Stays(this, now);
         }
@@ -640,8 +657,13 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref guardBeds, "guardBeds", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.Saving) buildMarks?.RemoveAll(m => m == null || m.map == null || !Find.Maps.Contains(m.map));
             Scribe_Collections.Look(ref buildMarks, "buildMarks", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.Saving) names?.RemoveAll(n => n == null || n.people == null);
+            Scribe_Collections.Look(ref names, "names", LookMode.Deep);
+            Scribe_Values.Look(ref lastLendAsk, "lastLendAsk", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                names ??= new List<WorkName>();
+                names.RemoveAll(n => n == null || n.people == null);
                 buildMarks ??= new List<BuildMark>();
                 buildMarks.RemoveAll(m => m == null || m.map == null);
                 guardBeds ??= new List<Building_Bed>();

@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The colony's own people for hire (Source/ColonyCouncil/Services/Lend*.cs; docs/hired-work.md, "The colony's people
+       for hire"): a people's ask for some of the colony's people, the colony's own offer of them on the request board, the
+       work away at their town or mending at a camp on the map, what comes of it, and the colony's name for its work. The
+       asks' letters keep the neighbors' letters' flavour, with the old voice for a medieval people's. -->
+
+  <!-- The kinds of work -->
+  <CC_Lend_Title_Doctor>Doctor</CC_Lend_Title_Doctor>
+  <CC_Lend_Title_Builder>Builder</CC_Lend_Title_Builder>
+  <CC_Lend_Title_Smith>Smith</CC_Lend_Title_Smith>
+  <CC_Lend_Title_Teacher>Teacher</CC_Lend_Title_Teacher>
+  <CC_Lend_Title_Hunters>Hunters</CC_Lend_Title_Hunters>
+  <CC_Lend_Title_CaravanGuard>Caravan guards</CC_Lend_Title_CaravanGuard>
+  <CC_Lend_Title_Harvest>Harvest hands</CC_Lend_Title_Harvest>
+  <CC_Lend_Title_Fighters>Fighters</CC_Lend_Title_Fighters>
+  <CC_Lend_Title_Mend>Mending</CC_Lend_Title_Mend>
+
+  <CC_Lend_Kinds_Doctor>doctors</CC_Lend_Kinds_Doctor>
+  <CC_Lend_Kinds_Builder>builders</CC_Lend_Kinds_Builder>
+  <CC_Lend_Kinds_Smith>smiths</CC_Lend_Kinds_Smith>
+  <CC_Lend_Kinds_Teacher>teachers</CC_Lend_Kinds_Teacher>
+  <CC_Lend_Kinds_Hunters>hunters</CC_Lend_Kinds_Hunters>
+  <CC_Lend_Kinds_CaravanGuard>caravan guards</CC_Lend_Kinds_CaravanGuard>
+  <CC_Lend_Kinds_Harvest>harvest hands</CC_Lend_Kinds_Harvest>
+  <CC_Lend_Kinds_Fighters>fighters</CC_Lend_Kinds_Fighters>
+  <CC_Lend_Kinds_Mend>menders</CC_Lend_Kinds_Mend>
+
+  <CC_Lend_Who_Doctor>a doctor</CC_Lend_Who_Doctor>
+  <CC_Lend_Who_Doctor_tribal>a healer</CC_Lend_Who_Doctor_tribal>
+  <CC_Lend_Who_Doctor_medieval>a physician</CC_Lend_Who_Doctor_medieval>
+  <CC_Lend_Who_Builder>a builder</CC_Lend_Who_Builder>
+  <CC_Lend_Who_Builder_medieval>a mason</CC_Lend_Who_Builder_medieval>
+  <CC_Lend_Who_Smith>a smith</CC_Lend_Who_Smith>
+  <CC_Lend_Who_Smith_tribal>a toolmaker</CC_Lend_Who_Smith_tribal>
+  <CC_Lend_Who_Teacher>a teacher</CC_Lend_Who_Teacher>
+  <CC_Lend_Who_Teacher_medieval>a tutor</CC_Lend_Who_Teacher_medieval>
+  <CC_Lend_Who_Hunters>a hunter</CC_Lend_Who_Hunters>
+  <CC_Lend_Who_CaravanGuard>a caravan guard</CC_Lend_Who_CaravanGuard>
+  <CC_Lend_Who_Harvest>a harvest hand</CC_Lend_Who_Harvest>
+  <CC_Lend_Who_Harvest_medieval>a farmhand</CC_Lend_Who_Harvest_medieval>
+  <CC_Lend_Who_Fighters>a fighter</CC_Lend_Who_Fighters>
+  <CC_Lend_Who_Fighters_tribal>a warrior</CC_Lend_Who_Fighters_tribal>
+  <CC_Lend_Who_Fighters_medieval>a soldier</CC_Lend_Who_Fighters_medieval>
+  <CC_Lend_Who_Mend>a mender</CC_Lend_Who_Mend>
+
+  <CC_Lend_Whos_Doctor>{COUNT} doctors</CC_Lend_Whos_Doctor>
+  <CC_Lend_Whos_Doctor_tribal>{COUNT} healers</CC_Lend_Whos_Doctor_tribal>
+  <CC_Lend_Whos_Doctor_medieval>{COUNT} physicians</CC_Lend_Whos_Doctor_medieval>
+  <CC_Lend_Whos_Builder>{COUNT} builders</CC_Lend_Whos_Builder>
+  <CC_Lend_Whos_Builder_medieval>{COUNT} masons</CC_Lend_Whos_Builder_medieval>
+  <CC_Lend_Whos_Smith>{COUNT} smiths</CC_Lend_Whos_Smith>
+  <CC_Lend_Whos_Smith_tribal>{COUNT} toolmakers</CC_Lend_Whos_Smith_tribal>
+  <CC_Lend_Whos_Teacher>{COUNT} teachers</CC_Lend_Whos_Teacher>
+  <CC_Lend_Whos_Teacher_medieval>{COUNT} tutors</CC_Lend_Whos_Teacher_medieval>
+  <CC_Lend_Whos_Hunters>{COUNT} hunters</CC_Lend_Whos_Hunters>
+  <CC_Lend_Whos_CaravanGuard>{COUNT} caravan guards</CC_Lend_Whos_CaravanGuard>
+  <CC_Lend_Whos_Harvest>{COUNT} harvest hands</CC_Lend_Whos_Harvest>
+  <CC_Lend_Whos_Harvest_medieval>{COUNT} farmhands</CC_Lend_Whos_Harvest_medieval>
+  <CC_Lend_Whos_Fighters>{COUNT} fighters</CC_Lend_Whos_Fighters>
+  <CC_Lend_Whos_Fighters_tribal>{COUNT} warriors</CC_Lend_Whos_Fighters_tribal>
+  <CC_Lend_Whos_Fighters_medieval>{COUNT} soldiers</CC_Lend_Whos_Fighters_medieval>
+  <CC_Lend_Whos_Mend>{COUNT} menders</CC_Lend_Whos_Mend>
+
+  <CC_Lend_About>{WHO} for {DAYS} days at {TOWN}</CC_Lend_About>
+  <CC_Lend_About_Fighters>{WHO} for {DAYS} days in the war against {ENEMY}</CC_Lend_About_Fighters>
+  <CC_Lend_About_Mend>mending for the camp of {PEOPLE}</CC_Lend_About_Mend>
+  <CC_Lend_About_Posted>{WHO} for {DAYS} days</CC_Lend_About_Posted>
+
+  <!-- Why a people asks (in their letter) -->
+  <CC_Lend_Why_Doctor_Need>sickness and hurts have piled up faster than their own healers can tend them</CC_Lend_Why_Doctor_Need>
+  <CC_Lend_Why_Builder_Need>they mean to raise new walls and roofs before the season turns, and lack the hands for it</CC_Lend_Why_Builder_Need>
+  <CC_Lend_Why_Smith_Need>their forge has more work waiting than their own smith can finish</CC_Lend_Why_Smith_Need>
+  <CC_Lend_Why_Teacher_Need>their young ones need someone to teach them their letters and numbers</CC_Lend_Why_Teacher_Need>
+  <CC_Lend_Why_Hunters_Need>game has grown scarce near the town and their stores are running thin</CC_Lend_Why_Hunters_Need>
+  <CC_Lend_Why_CaravanGuard_Need>a caravan of theirs must take a road where raiders have been seen</CC_Lend_Why_CaravanGuard_Need>
+  <CC_Lend_Why_Harvest_Need>their fields are ripe and there are too few hands to bring the harvest in</CC_Lend_Why_Harvest_Need>
+  <CC_Lend_Why_Fighters_Need>they are at war and need more fighters on their side</CC_Lend_Why_Fighters_Need>
+  <CC_Lend_Why_Mend_Need>their clothes and gear are worn through from the road</CC_Lend_Why_Mend_Need>
+
+  <!-- The danger -->
+  <CC_Lend_Danger_Little>little danger</CC_Lend_Danger_Little>
+  <CC_Lend_Danger_Some>some danger</CC_Lend_Danger_Some>
+  <CC_Lend_Danger_Real>real danger</CC_Lend_Danger_Real>
+  <CC_Lend_Danger_Tip_Little>Safe work, as work goes. A hurt or an illness on it is rare.</CC_Lend_Danger_Tip_Little>
+  <CC_Lend_Danger_Tip_Some>Work with its own risks: the sick, heavy stone, a hot forge, a hunted animal. Now and then someone comes home hurt or ill.</CC_Lend_Danger_Tip_Some>
+  <CC_Lend_Danger_Tip_Real>Work with weapons on a dangerous road or in a war. Those who go may come home wounded, and some may not come home.</CC_Lend_Danger_Tip_Real>
+
+  <!-- How it went -->
+  <CC_Lend_Outcome_Good>good work</CC_Lend_Outcome_Good>
+  <CC_Lend_Outcome_Fair>fair work</CC_Lend_Outcome_Fair>
+  <CC_Lend_Outcome_Poor>poor work</CC_Lend_Outcome_Poor>
+  <CC_Lend_Outcome_None>no work done</CC_Lend_Outcome_None>
+  <CC_Lend_Outcome_Early>called home early</CC_Lend_Outcome_Early>
+
+  <!-- Why not -->
+  <CC_Lend_Why_Gone>They are no longer with the colony.</CC_Lend_Why_Gone>
+  <CC_Lend_Why_NotFree>{PAWN_nameDef} is not one of the colony's free people.</CC_Lend_Why_NotFree>
+  <CC_Lend_Why_Young>{PAWN_nameDef} is too young to be hired out.</CC_Lend_Why_Young>
+  <CC_Lend_Why_NotHome>{PAWN_nameDef} is not at home.</CC_Lend_Why_NotHome>
+  <CC_Lend_Why_Unwell>{PAWN_nameDef} is unwell.</CC_Lend_Why_Unwell>
+  <CC_Lend_Why_Busy>{PAWN_nameDef} is already away or promised to other work.</CC_Lend_Why_Busy>
+  <CC_Lend_Why_Posted>{PAWN_nameDef} is already offered for hire on the board.</CC_Lend_Why_Posted>
+  <CC_Lend_Why_Cannot>{PAWN_nameDef} can't do {SKILL} work.</CC_Lend_Why_Cannot>
+  <CC_Lend_Why_NoViolence>{PAWN_nameDef} won't do violence.</CC_Lend_Why_NoViolence>
+  <CC_Lend_Why_Unskilled>{PAWN_nameDef} needs at least {LEAST} in {SKILL} for this work.</CC_Lend_Why_Unskilled>
+  <CC_Lend_Why_PickFirst>Choose who goes first.</CC_Lend_Why_PickFirst>
+  <CC_Lend_Why_NoneChosen>Choose at least one of the colony's people.</CC_Lend_Why_NoneChosen>
+  <CC_Lend_Why_TooMany>They want {COUNT} at most.</CC_Lend_Why_TooMany>
+  <CC_Lend_Why_KeepHome>The colony keeps at least {COUNT} able grown hands at home.</CC_Lend_Why_KeepHome>
+  <CC_Lend_Why_NoGoods>They have no goods to pay with.</CC_Lend_Why_NoGoods>
+  <CC_Lend_Why_CampGone>Their camp is gone.</CC_Lend_Why_CampGone>
+  <CC_Lend_Why_Called>They are already called home.</CC_Lend_Why_Called>
+  <CC_Lend_Why_NobodyAble>Nobody at home is free and skilled enough for this work.</CC_Lend_Why_NobodyAble>
+  <CC_Lend_Why_OnePosted>The colony already has an offer of its people out.</CC_Lend_Why_OnePosted>
+  <CC_Lend_Why_NobodyNear>No friendly people lives within {DAYS} days' road to hear it.</CC_Lend_Why_NobodyNear>
+
+  <!-- A people's ask: the letter -->
+  <CC_Lend_Ask_Label>{WORK} wanted</CC_Lend_Ask_Label>
+  <CC_Lend_Ask_Open_Away>Word comes from {PEOPLE} at {TOWN}: {NEED}. They have heard the colony has {KINDS} of its own, and they ask whether it would lend them some for a few days, for fair pay.</CC_Lend_Ask_Open_Away>
+  <CC_Lend_Ask_Open_Away_tribal>A runner from {TOWN} comes in at the gate, out of breath, with word from {PEOPLE}: {NEED}. The elders there have heard the colony has good {KINDS}, and they ask whether it would send some of them for a few days, for fair pay.</CC_Lend_Ask_Open_Away_tribal>
+  <CC_Lend_Ask_Open_Away_medieval>A rider from {TOWN} bringeth a letter under the seal of {PEOPLE}:\n\n"Most dear neighbors, know that {NEED}. It is said ye keep good {KINDS} among you. We would hire some of them for a few days' work, and pay fairly for it, if ye can spare them."</CC_Lend_Ask_Open_Away_medieval>
+  <CC_Lend_Ask_Open_Away_industrial>A letter comes by post from {PEOPLE} at {TOWN}, typed and signed: {NEED}. They have heard the colony has capable {KINDS} and would like to hire some of them for a few days, at a fair rate.</CC_Lend_Ask_Open_Away_industrial>
+  <CC_Lend_Ask_Open_Away_spacer>A message from {PEOPLE} at {TOWN} reaches the colony, brief and polite: {NEED}. Their records name the colony as a source of capable {KINDS}, and they offer to hire some of them for a few days.</CC_Lend_Ask_Open_Away_spacer>
+  <CC_Lend_Ask_Open_Mend>Someone from the camp of {PEOPLE} walks up to the colony with a bundle of torn cloth under one arm: {NEED}. They ask whether one of the colony's {KINDS} would come down to the camp and mend what can be mended, for pay by the piece.</CC_Lend_Ask_Open_Mend>
+  <CC_Lend_Ask_Open_Mend_medieval>One from the camp of {PEOPLE} cometh to the gate with a bundle of torn cloth:\n\n"Good folk, our cloaks and gear are worn through from the road. If ye have one among you who mendeth, we would pay for each piece made whole."</CC_Lend_Ask_Open_Mend_medieval>
+  <CC_Lend_Ask_Facts>What they ask: {WHO} for {DAYS} days at {TOWN}, about {ROAD} days' road each way.\nThe pay: {PRICE}, given when the colony's people are home.\nThe work wants: {SKILL}.\nThe danger: {DANGER}.</CC_Lend_Ask_Facts>
+  <CC_Lend_Ask_Facts_Mend>What they ask: {WHO} to come down to their camp {TOWN} for the day.\nThe pay: about {PRICE} in all, paid piece by piece as each is mended.\nThe work wants: {SKILL}.\nThe danger: {DANGER}.</CC_Lend_Ask_Facts_Mend>
+  <CC_Lend_Ask_OrGoods>They would pay in goods instead if the colony prefers: {GOODS}.</CC_Lend_Ask_OrGoods>
+  <CC_Lend_Ask_Enemy>They are at war with {ENEMY}; those who go will fight them.</CC_Lend_Ask_Enemy>
+  <CC_Lend_Ask_Name_Poor>They have heard poor things of the colony's {KINDS}, and ask all the same.</CC_Lend_Ask_Name_Poor>
+  <CC_Lend_Ask_Name_Uneven>What they have heard of the colony's {KINDS} is mixed.</CC_Lend_Ask_Name_Uneven>
+  <CC_Lend_Ask_Name_Good>They have heard good things of the colony's {KINDS}.</CC_Lend_Ask_Name_Good>
+  <CC_Lend_Ask_Name_Fine>The colony's {KINDS} are well known to them, and that is why they ask.</CC_Lend_Ask_Name_Fine>
+  <CC_Lend_Ask_Foot>Choose who goes, or decline. If no answer comes, they will look for help elsewhere.</CC_Lend_Ask_Foot>
+  <CC_Lend_Ask_Choose>Choose who goes</CC_Lend_Ask_Choose>
+  <CC_Lend_Ask_Choose_Tip>See the colony's people with their skill at the work, and choose who goes.</CC_Lend_Ask_Choose_Tip>
+  <CC_Lend_Ask_Decline>Decline</CC_Lend_Ask_Decline>
+  <CC_Lend_Ask_Decline_Tip>Send word that the colony can't spare anyone this time.</CC_Lend_Ask_Decline_Tip>
+  <CC_Lend_Declined>The colony declines the ask of {PEOPLE} for {ABOUT}. Their messenger goes home with the answer.</CC_Lend_Declined>
+  <CC_Lend_AskLapsed>No answer reached {PEOPLE} about {ABOUT}, and they look for help elsewhere.</CC_Lend_AskLapsed>
+  <CC_Lend_Answer_Sent>Sent {NAMES}.</CC_Lend_Answer_Sent>
+
+  <!-- The colony's own offer, sent like any request (Services/Services.cs) -->
+  <CC_Lend_Send_Comms>{PAWN_nameDef} goes to the comms console to offer {ABOUT} for hire: {MEANS}.</CC_Lend_Send_Comms>
+  <CC_Lend_Send_Fire>{PAWN_nameDef} carries wood out to {PLACE} for {MEANS}, so the neighbors learn the colony offers {ABOUT} for hire.</CC_Lend_Send_Fire>
+  <CC_Lend_WordOut>The word is out ({MEANS}): the colony offers {ABOUT} for hire. Answers will come back over the following hours.</CC_Lend_WordOut>
+  <CC_Lend_Withdrawn>The colony takes back its offer of {ABOUT}.</CC_Lend_Withdrawn>
+  <CC_Lend_NotSent>The word of the colony's offer of {ABOUT} was never sent.</CC_Lend_NotSent>
+  <CC_Lend_LapsedNobody>Nobody took up the colony's offer of {ABOUT}.</CC_Lend_LapsedNobody>
+  <CC_Lend_LapsedOffers>The colony's offer of {ABOUT} has lapsed without the colony taking an answer.</CC_Lend_LapsedOffers>
+  <CC_Lend_Report_Call>offering the colony's people for hire.</CC_Lend_Report_Call>
+  <CC_Lend_OfferCame>{PEOPLE} answer the colony's offer of {ABOUT}: they would take them at {TOWN} for {PRICE}.</CC_Lend_OfferCame>
+
+  <!-- Taken, setting out, there -->
+  <CC_Lend_Taken>The colony agrees with {PEOPLE}: {ABOUT}, for {PRICE}. Those going get ready to set out.</CC_Lend_Taken>
+  <CC_Lend_Say_SetOut>Off to {TOWN} for the work, I'll be back when it's done.</CC_Lend_Say_SetOut>
+  <CC_Lend_NoneWent>Nobody set out for {ABOUT}, so the work is called off.</CC_Lend_NoneWent>
+  <CC_Lend_Line_NeverWent>{PAWN_nameDef} never set out.</CC_Lend_Line_NeverWent>
+  <CC_Lend_Line_Stayed>{PAWN_nameDef} never left; other work kept {PAWN_objective} at home.</CC_Lend_Line_Stayed>
+  <CC_Lend_Line_Lost>{PAWN} did not come home.</CC_Lend_Line_Lost>
+  <CC_Lend_There_Doctor>{PAWN_nameDef} has reached {TOWN} and is tending the sick of {PEOPLE}.</CC_Lend_There_Doctor>
+  <CC_Lend_There_Builder>{PAWN_nameDef} has reached {TOWN} and starts building for {PEOPLE}.</CC_Lend_There_Builder>
+  <CC_Lend_There_Smith>{PAWN_nameDef} has reached {TOWN} and starts work at the forge of {PEOPLE}.</CC_Lend_There_Smith>
+  <CC_Lend_There_Teacher>{PAWN_nameDef} has reached {TOWN} and starts teaching the young of {PEOPLE}.</CC_Lend_There_Teacher>
+  <CC_Lend_There_Hunters>{PAWN_nameDef} has reached {TOWN} and goes out hunting for {PEOPLE}.</CC_Lend_There_Hunters>
+  <CC_Lend_There_CaravanGuard>{PAWN_nameDef} has reached {TOWN} and sets out with the caravan of {PEOPLE}.</CC_Lend_There_CaravanGuard>
+  <CC_Lend_There_Harvest>{PAWN_nameDef} has reached {TOWN} and is out in the fields of {PEOPLE}.</CC_Lend_There_Harvest>
+  <CC_Lend_There_Fighters>{PAWN_nameDef} has reached {TOWN} and joins the fighters of {PEOPLE}.</CC_Lend_There_Fighters>
+
+  <!-- Home -->
+  <CC_Lend_Line_Home>{PAWN_nameDef} came home from {TOWN} after {DAYS} days of work there: {HOW}, by their hosts' word.</CC_Lend_Line_Home>
+  <CC_Lend_Line_HomeEarly>{PAWN_nameDef} came home early from {TOWN}, after {DAYS} days of work: {HOW}, by their hosts' word.</CC_Lend_Line_HomeEarly>
+  <CC_Lend_Say_Home_Good>They were glad of the work in {TOWN}, and so was I.</CC_Lend_Say_Home_Good>
+  <CC_Lend_Say_Home_Fair>The work in {TOWN} is done, and it's good to be home.</CC_Lend_Say_Home_Fair>
+  <CC_Lend_Say_Home_Poor>The work in {TOWN} didn't go as well as they hoped.</CC_Lend_Say_Home_Poor>
+  <CC_Lend_Chronicle>{PAWN_nameDef} worked as {WHO} at {TOWN} for {PEOPLE}: {HOW}.</CC_Lend_Chronicle>
+  <CC_Lend_Chronicle_Early>{PAWN_nameDef} worked as {WHO} at {TOWN} for {PEOPLE} and was called home early: {HOW}.</CC_Lend_Chronicle_Early>
+  <CC_Lend_Pay>{PAWN_nameDef} brought home {PAY}.</CC_Lend_Pay>
+  <CC_Lend_Pay_Early>{PAWN_nameDef} brought home {PAY}, the share for the days worked.</CC_Lend_Pay_Early>
+  <CC_Lend_Pay_None>{PAWN_nameDef} brought home no pay; the days worked were too few.</CC_Lend_Pay_None>
+  <CC_Lend_Hurt_Ill_Doctor>{PAWN_nameDef} came home with a head cold caught from the sick {PAWN_pronoun} tended.</CC_Lend_Hurt_Ill_Doctor>
+  <CC_Lend_Hurt_Ill_Teacher>{PAWN_nameDef} came home with a head cold caught from the children {PAWN_pronoun} taught.</CC_Lend_Hurt_Ill_Teacher>
+  <CC_Lend_Hurt_Builder>{PAWN_nameDef} hurt {PAWN_possessive} {PART} when a load slipped on the building site.</CC_Lend_Hurt_Builder>
+  <CC_Lend_Hurt_Smith>{PAWN_nameDef} burned {PAWN_possessive} {PART} at the forge.</CC_Lend_Hurt_Smith>
+  <CC_Lend_Hurt_Hunters>{PAWN_nameDef} was hurt in the {PART} when a hunted animal turned on {PAWN_objective}.</CC_Lend_Hurt_Hunters>
+  <CC_Lend_Hurt_Harvest>{PAWN_nameDef} cut {PAWN_possessive} {PART} on a blade at the harvest.</CC_Lend_Hurt_Harvest>
+  <CC_Lend_Hurt_CaravanGuard>{PAWN_nameDef} took a wound to the {PART} when raiders tried the caravan.</CC_Lend_Hurt_CaravanGuard>
+  <CC_Lend_Hurt_Fighters>{PAWN_nameDef} took a wound to the {PART} in the fighting.</CC_Lend_Hurt_Fighters>
+
+  <!-- The work's end: the letter -->
+  <CC_Lend_EndLabel>Home from {TOWN}</CC_Lend_EndLabel>
+  <CC_Lend_End_Good>The colony's people are home from {TOWN}, and the word they bring is good: {PEOPLE} were well pleased with {ABOUT}, and said so more than once before they let them go.</CC_Lend_End_Good>
+  <CC_Lend_End_Fair>The colony's people are home from {TOWN}. {PEOPLE} found {ABOUT} done as agreed, and paid as agreed.</CC_Lend_End_Fair>
+  <CC_Lend_End_Poor>The colony's people are home from {TOWN}, and not in the best spirits: {PEOPLE} were not pleased with {ABOUT}, and made no secret of it.</CC_Lend_End_Poor>
+  <CC_Lend_End_Early>The colony's people are home from {TOWN} before their days were out, called back by the colony. {PEOPLE} were left with {ABOUT} unfinished, and they will remember it.</CC_Lend_End_Early>
+  <CC_Lend_End_Nothing>The work for {PEOPLE} at {TOWN} came to nothing: none of the colony's people got there to do it.</CC_Lend_End_Nothing>
+  <CC_Lend_Keepsake>{PAWN_nameDef} brought back {THING} from {TOWN}, a gift from the people {PAWN_pronoun} worked for.</CC_Lend_Keepsake>
+  <CC_Lend_End_News>News from {TOWN}: {LINE}</CC_Lend_End_News>
+  <CC_Lend_End_Name_Poor>{PEOPLE} now think little of the colony's {KINDS}.</CC_Lend_End_Name_Poor>
+  <CC_Lend_End_Name_Uneven>{PEOPLE} have mixed words for the colony's {KINDS}.</CC_Lend_End_Name_Uneven>
+  <CC_Lend_End_Name_Good>{PEOPLE} now speak well of the colony's {KINDS}.</CC_Lend_End_Name_Good>
+  <CC_Lend_End_Name_Fine>{PEOPLE} now speak highly of the colony's {KINDS}, and others will hear of it.</CC_Lend_End_Name_Fine>
+  <CC_Lend_Chronicle_End>The colony's people did {ABOUT} for {PEOPLE}: {HOW}.</CC_Lend_Chronicle_End>
+  <CC_Lend_Chronicle_End_Early>The colony called its people home early from {ABOUT} for {PEOPLE}.</CC_Lend_Chronicle_End_Early>
+  <CC_Lend_CalledBack>The colony sends word calling its people home from {ABOUT}. {PEOPLE} will not be pleased.</CC_Lend_CalledBack>
+  <CC_Lend_Cause_Doctor>the colony's doctors who tended their sick</CC_Lend_Cause_Doctor>
+  <CC_Lend_Cause_Builder>the colony's builders who worked on their town</CC_Lend_Cause_Builder>
+  <CC_Lend_Cause_Smith>the colony's smiths who worked their forge</CC_Lend_Cause_Smith>
+  <CC_Lend_Cause_Teacher>the colony's teachers who taught their young</CC_Lend_Cause_Teacher>
+  <CC_Lend_Cause_Hunters>the colony's hunters who filled their stores</CC_Lend_Cause_Hunters>
+  <CC_Lend_Cause_CaravanGuard>the colony's guards who saw their caravan through</CC_Lend_Cause_CaravanGuard>
+  <CC_Lend_Cause_Harvest>the colony's hands who brought their harvest in</CC_Lend_Cause_Harvest>
+  <CC_Lend_Cause_Fighters>the colony's fighters who stood with them</CC_Lend_Cause_Fighters>
+
+  <!-- Mending at a camp on the map (Services/LendHere.cs) -->
+  <CC_Lend_Say_MendStart>Let me see what needs mending down at the camp.</CC_Lend_Say_MendStart>
+  <CC_Lend_MendStart>{PAWN_nameDef} goes down to the camp of {PEOPLE} to mend their worn clothes and gear ({COUNT} pieces).</CC_Lend_MendStart>
+  <CC_Lend_Mended>{PAWN_nameDef} mended {WEARER_nameDef}'s {THING}, and {COUNT} silver was paid for it.</CC_Lend_Mended>
+  <CC_Lend_MendedUnpaid>{PAWN_nameDef} mended {WEARER_nameDef}'s {THING}, but there was no silver to pay for it.</CC_Lend_MendedUnpaid>
+  <CC_Lend_MendEnd>{PAWN} is done mending for {PEOPLE}: {COUNT} pieces mended, {PAY} in all, {HOW} by their word.</CC_Lend_MendEnd>
+  <CC_Lend_MendEnd_Called>{PAWN} was called back from mending for {PEOPLE} after {COUNT} pieces, {PAY} in all.</CC_Lend_MendEnd_Called>
+  <CC_Lend_MendEnd_None>{PAWN} mended nothing for {PEOPLE}: the camp moved on, or nothing was left to mend.</CC_Lend_MendEnd_None>
+  <CC_Lend_Chronicle_Mend>{PAWN_nameDef} mended {COUNT} pieces of clothing and gear for a camp of {PEOPLE}: {HOW}.</CC_Lend_Chronicle_Mend>
+
+  <!-- The colony's name for its work (Services/LendNames.cs) -->
+  <CC_Lend_NameWord_Poor>poorly spoken of</CC_Lend_NameWord_Poor>
+  <CC_Lend_NameWord_Uneven>mixed words</CC_Lend_NameWord_Uneven>
+  <CC_Lend_NameWord_Good>well spoken of</CC_Lend_NameWord_Good>
+  <CC_Lend_NameWord_Fine>highly spoken of</CC_Lend_NameWord_Fine>
+  <CC_Lend_Name_Poor>They complain about the colony's {KINDS}.</CC_Lend_Name_Poor>
+  <CC_Lend_Name_Uneven>They have mixed words for the colony's {KINDS}.</CC_Lend_Name_Uneven>
+  <CC_Lend_Name_Good>They speak well of the colony's {KINDS}.</CC_Lend_Name_Good>
+  <CC_Lend_Name_Fine>They speak highly of the colony's {KINDS}.</CC_Lend_Name_Fine>
+  <CC_Lend_Name_Heard_Poor>They have heard poor things of the colony's {KINDS}.</CC_Lend_Name_Heard_Poor>
+  <CC_Lend_Name_Heard_Uneven>They have heard mixed things of the colony's {KINDS}.</CC_Lend_Name_Heard_Uneven>
+  <CC_Lend_Name_Heard_Good>They have heard good things of the colony's {KINDS}.</CC_Lend_Name_Heard_Good>
+  <CC_Lend_Name_Heard_Fine>They have heard the colony's {KINDS} are among the best.</CC_Lend_Name_Heard_Fine>
+
+  <!-- The looks: the trip as a bar, the picker's word -->
+  <CC_Lend_DaysBar_Tip>The road there, about {ROAD} days; {DAYS} days at the work; the road home, about {ROAD} days. While they are away, the gold mark shows how far along they are.</CC_Lend_DaysBar_Tip>
+  <CC_Lend_DaysBar_Tip_Here>{DAYS} days at the work, here on the colony's land.</CC_Lend_DaysBar_Tip_Here>
+  <CC_Lend_DaysBar_Words>{ROAD} days' road  ·  {DAYS} days at the work  ·  {ROAD} days' road home</CC_Lend_DaysBar_Words>
+  <CC_Lend_DaysBar_Words_Here>{DAYS} days at the work, on the colony's land</CC_Lend_DaysBar_Words_Here>
+  <CC_Lend_Likely_0>may fall short</CC_Lend_Likely_0>
+  <CC_Lend_Likely_1>fair work likely</CC_Lend_Likely_1>
+  <CC_Lend_Likely_2>good work likely</CC_Lend_Likely_2>
+  <CC_Lend_Likely_Tip>How their work is likely to be judged: their skill against the {HOPED} the people hope for.</CC_Lend_Likely_Tip>
+  <CC_Lend_Per_Home>when they are home</CC_Lend_Per_Home>
+  <CC_Lend_Per_Piece>in all, paid piece by piece</CC_Lend_Per_Piece>
+  <CC_Lend_Per_All>for all of them</CC_Lend_Per_All>
+  <CC_Lend_Per_DayEach>a day each</CC_Lend_Per_DayEach>
+  <CC_Lend_Per_Or>instead</CC_Lend_Per_Or>
+
+  <!-- Who goes (the picker) -->
+  <CC_Lend_Pick_Title>Who goes: {WORK}</CC_Lend_Pick_Title>
+  <CC_Lend_Pick_AtTown>from {TOWN}</CC_Lend_Pick_AtTown>
+  <CC_Lend_Pick_AtCamp>at their camp {TOWN}</CC_Lend_Pick_AtCamp>
+  <CC_Lend_Pick_PayFor>The pay below is for all {COUNT}; fewer sent, less paid.</CC_Lend_Pick_PayFor>
+  <CC_Lend_Pick_PayForOne>The pay for the work:</CC_Lend_Pick_PayForOne>
+  <CC_Lend_Pick_Who>Who goes</CC_Lend_Pick_Who>
+  <CC_Lend_Pick_WhoHow>They want {COUNT}. The work wants {SKILL}; they hope for {HOPED} or better.</CC_Lend_Pick_WhoHow>
+  <CC_Lend_Pick_Home>{COUNT} able grown hands stay at home (the colony keeps at least {LEAST}).</CC_Lend_Pick_Home>
+  <CC_Lend_Pick_HomeShort>Only {COUNT} able grown hands would stay at home; the colony keeps at least {LEAST}.</CC_Lend_Pick_HomeShort>
+  <CC_Lend_Pick_After>They walk to the town, do the work and walk back. The pay comes home with them, and their skill grows with the days they work. Now and then someone comes home hurt or ill from such work.</CC_Lend_Pick_After>
+  <CC_Lend_Pick_After_Mend>The mender goes down to the camp and mends one piece after another; each piece's pay is set down beside them as it is done.</CC_Lend_Pick_After_Mend>
+  <CC_Lend_Pick_Send>Send them ({COUNT})</CC_Lend_Pick_Send>
+  <CC_Lend_Pick_Send_Tip>Those chosen set out for the work, and the people who asked are told.</CC_Lend_Pick_Send_Tip>
+
+  <!-- Offer the colony's people (the window) -->
+  <CC_Lend_Out_Title>Offer the colony's people for hire</CC_Lend_Out_Title>
+  <CC_Lend_Out_Intro>Put up one to three of the colony's people for a kind of work. The word goes out as for a bounty; the peoples in reach answer over the hours, the nearest first, and the colony takes one answer or none. At least {COUNT} able grown hands stay at home.</CC_Lend_Out_Intro>
+  <CC_Lend_Out_Work>The work</CC_Lend_Out_Work>
+  <CC_Lend_Out_Best>best {SKILL}: {LEVEL}</CC_Lend_Out_Best>
+  <CC_Lend_Out_NoneAble>nobody skilled enough</CC_Lend_Out_NoneAble>
+  <CC_Lend_Out_NoneAble_Tip>Nobody at home has {LEAST} or more in {SKILL}.</CC_Lend_Out_NoneAble_Tip>
+  <CC_Lend_Out_Who>Who is offered (up to {COUNT})</CC_Lend_Out_Who>
+  <CC_Lend_Out_Days>For how many days</CC_Lend_Out_Days>
+  <CC_Lend_Out_Asking>What the colony asks</CC_Lend_Out_Asking>
+  <CC_Lend_Asking_Less>Less than fair</CC_Lend_Asking_Less>
+  <CC_Lend_Asking_Fair>Fair</CC_Lend_Asking_Fair>
+  <CC_Lend_Asking_Dear>Dear</CC_Lend_Asking_Dear>
+  <CC_Lend_Asking_Less_Line>More peoples answer.</CC_Lend_Asking_Less_Line>
+  <CC_Lend_Asking_Fair_Line>As work of this kind goes.</CC_Lend_Asking_Fair_Line>
+  <CC_Lend_Asking_Dear_Line>Fewer answer, but they pay more.</CC_Lend_Asking_Dear_Line>
+  <CC_Lend_Asked_Tip>What the colony asks for all of them.</CC_Lend_Asked_Tip>
+  <CC_Lend_Out_Hearers>Who would hear of it</CC_Lend_Out_Hearers>
+  <CC_Lend_Out_Road>{DAYS} days' road</CC_Lend_Out_Road>
+  <CC_Lend_Out_After>Once an answer is taken, those offered set out on foot for that people's town, and come home when the work is done.</CC_Lend_Out_After>
+  <CC_Lend_Out_Post>Put out the word</CC_Lend_Out_Post>
+  <CC_Lend_Out_Post_Tip>Someone goes to the comms console or lights a signal fire, and the word of the offer goes out.</CC_Lend_Out_Post_Tip>
+
+  <!-- The answers to the colony's offer -->
+  <CC_Lend_Offers_Title>Answers: {ABOUT}</CC_Lend_Offers_Title>
+  <CC_Lend_Offer_Town>at {TOWN}, {DAYS} days' road</CC_Lend_Offer_Town>
+  <CC_Lend_TakeIt_Tip>Take this answer: those offered set out for that people's town.</CC_Lend_TakeIt_Tip>
+
+  <!-- The board -->
+  <CC_Lend_Board_Title>The colony's people for hire</CC_Lend_Board_Title>
+  <CC_Lend_Board_Asks>Asks for the colony's people</CC_Lend_Board_Asks>
+  <CC_Lend_Board_Posted>The colony's offer</CC_Lend_Board_Posted>
+  <CC_Lend_Board_Away>Working for others</CC_Lend_Board_Away>
+  <CC_Lend_Board_NoneAway>None of the colony's people are working for others.</CC_Lend_Board_NoneAway>
+  <CC_Lend_Board_Lately>Work for others, lately</CC_Lend_Board_Lately>
+  <CC_Lend_Board_Mended>{COUNT} mended</CC_Lend_Board_Mended>
+  <CC_Lend_Tile_Offer>Offer your people</CC_Lend_Tile_Offer>
+  <CC_Lend_Tile_Offer_Line>Put up one to three colonists for a kind of work, for the peoples in reach, paid in silver or goods.</CC_Lend_Tile_Offer_Line>
+  <CC_Lend_Tile_Offer_Act>Offer them</CC_Lend_Tile_Offer_Act>
+  <CC_Lend_Tile_From_Tip>A day's wage for a hand of middling skill at safe work, by the colony's own age. More skill, more danger and a richer people pay more.</CC_Lend_Tile_From_Tip>
+  <CC_Lend_Tile_Name>What the peoples say</CC_Lend_Tile_Name>
+  <CC_Lend_Tile_Name_None>No people has a word for the colony's work yet. Work done for them, good or poor, is remembered.</CC_Lend_Tile_Name_None>
+  <CC_Lend_Status_Asking>asking</CC_Lend_Status_Asking>
+  <CC_Lend_Status_Called>called home</CC_Lend_Status_Called>
+  <CC_Lend_Status_Mending>mending</CC_Lend_Status_Mending>
+  <CC_Lend_Status_SetOut>setting out</CC_Lend_Status_SetOut>
+  <CC_Lend_Status_Road>on the road</CC_Lend_Status_Road>
+  <CC_Lend_Status_There>at the work</CC_Lend_Status_There>
+  <CC_Lend_Status_Home>coming home</CC_Lend_Status_Home>
+  <CC_Lend_Step_SetOut>setting out</CC_Lend_Step_SetOut>
+  <CC_Lend_Step_Road>the road</CC_Lend_Step_Road>
+  <CC_Lend_Step_There>the work</CC_Lend_Step_There>
+  <CC_Lend_Step_Home>home</CC_Lend_Step_Home>
+  <CC_Lend_Step_Mending>mending</CC_Lend_Step_Mending>
+  <CC_Lend_Act_CallHome>Call them home</CC_Lend_Act_CallHome>
+  <CC_Lend_Act_CallHome_Tip>Send word for them to come home before their days are done. They are paid for the days worked, and the people will remember it.</CC_Lend_Act_CallHome_Tip>
+  <CC_Lend_Act_CallHome_Tip_Here>Call the mender back from the camp. The camp's people will remember it.</CC_Lend_Act_CallHome_Tip_Here>
+
+  <!-- This week -->
+  <CC_Lend_Week_Ask>{PEOPLE} ask for {ABOUT}</CC_Lend_Week_Ask>
+  <CC_Lend_Week_Offers>{COUNT} answers to the colony's offer of {ABOUT}</CC_Lend_Week_Offers>
+  <CC_Lend_Week_Away>{ABOUT} for {PEOPLE}</CC_Lend_Week_Away>
+  <CC_Lend_Week_Posted>The colony offers {ABOUT} for hire</CC_Lend_Week_Posted>
+
+</LanguageData>

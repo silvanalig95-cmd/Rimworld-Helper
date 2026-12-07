@@ -63,6 +63,8 @@ namespace ColonyCouncil
             ("gods", ChronicleKind.World, "ChoiceLetter_GodWorld"),
             ("oldPowers", ChronicleKind.World, "ChoiceLetter_OldPowers"),
             ("hired", ChronicleKind.World, "ChoiceLetter_HiredStay"),
+            // A people asks for some of the colony's own people's work (Services/LendLetter.cs).
+            ("lend", ChronicleKind.World, "ChoiceLetter_LendAsk"),
             ("slaves", ChronicleKind.Stranger, "ChoiceLetter_SlaveTalks"),
             ("npcMeet", ChronicleKind.Stranger, "ChoiceLetter_NpcMeet")
         };

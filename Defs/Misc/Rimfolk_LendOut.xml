@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The colony's own people for hire (Source/ColonyCouncil/Services/Lend.cs; docs/hired-work.md, "The colony's people
+       for hire"): a people's ask as a letter, mending a camp's worn clothes and gear on the map as part of the colony's
+       crafting work, what those at home feel while a partner or a friend is away for hire, what the ones who went feel on
+       coming home, and the days away and the camp's hurt tended in each colonist's records. -->
+
+  <!-- A people asks for some of the colony's people (Services/LendLetter.cs). -->
+  <LetterDef>
+    <defName>Rimfolk_LendAskLetter</defName>
+    <letterClass>ColonyCouncil.ChoiceLetter_LendAsk</letterClass>
+    <color>(150, 190, 175)</color>
+    <flashColor>(175, 215, 200)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+    <bounce>true</bounce>
+  </LetterDef>
+
+  <!-- Mending a camper's worn clothes and gear where they stand (Services/LendHere.cs). -->
+  <JobDef>
+    <defName>Rimfolk_LendMend</defName>
+    <driverClass>ColonyCouncil.JobDriver_LendMend</driverClass>
+    <reportString>mending TargetA's clothes and gear.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>Rimfolk_LendMend</defName>
+    <label>mend a camper's clothes and gear</label>
+    <giverClass>ColonyCouncil.WorkGiver_LendMend</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>110</priorityInType>
+    <verb>mend</verb>
+    <gerund>mending</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- A partner or a good friend away for hire. -->
+  <ThoughtDef>
+    <defName>Rimfolk_MissesLentOut</defName>
+    <workerClass>ColonyCouncil.ThoughtWorker_MissesLentOut</workerClass>
+    <stages>
+      <li>
+        <label>partner away for hire</label>
+        <description>My partner went off to work for another people. The bed feels empty without them.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>friend away for hire</label>
+        <description>A good friend of mine is away working for another people. It's quieter without them around.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+  </ThoughtDef>
+
+  <!-- Home from the work, by how it went. -->
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_LendHome</defName>
+    <durationDays>4</durationDays>
+    <stages>
+      <li>
+        <label>did good work away</label>
+        <description>I worked for another people and they were pleased with what I did. They'll remember us for it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>back from work away</label>
+        <description>I did the work another people hired me for, and now I'm home again.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>poor work away</label>
+        <description>I worked for another people and it didn't go well. They didn't hide that they expected better.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <RecordDef>
+    <defName>Rimfolk_HiredOutDays</defName>
+    <label>days hired out to other peoples</label>
+    <description>Days this colonist spent working for another people, hired from the colony.</description>
+    <type>Int</type>
+    <displayOrder>1646</displayOrder>
+  </RecordDef>
+
+  <RecordDef>
+    <defName>Rimfolk_CampersTended</defName>
+    <label>visitors' wounded tended</label>
+    <description>Wounded visitors at camps on the colony's land this colonist tended for pay.</description>
+    <type>Int</type>
+    <displayOrder>1647</displayOrder>
+  </RecordDef>
+
+</Defs>

@@ -61,7 +61,9 @@ namespace ColonyCouncil
             // A vowed pilgrimage to a holy place of the vower's god in the region (Gods/Among/VowPilgrimage.cs).
             [VowPilgrimage.AwayKey] = new VowPilgrimAway(),
             // Content round 14's (Happenings/Round14Events.cs): hands for the neighbours' harvest, a shared hunt beside the colony.
-            [R14Away.AwayKey] = new R14Away()
+            [R14Away.AwayKey] = new R14Away(),
+            // The colony's own people hired out to another people's town (Services/Lend.cs).
+            [LendAway.AwayKey] = new LendAway()
         };
 
         private static int Now => Find.TickManager.TicksGame;

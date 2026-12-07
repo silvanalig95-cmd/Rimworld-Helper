@@ -141,6 +141,11 @@ namespace ColonyCouncil
             new FrameKey("BountyOffers", 440f, 360f),
             // Guards or an escort asked for (Services/HiredWindow.cs); it scrolls.
             new FrameKey("Hire", 520f, 520f),
+            // The colony's own people for hire (Services/LendWindow.cs): who goes for a people's ask, the colony's own offer,
+            // and the answers to it; all three scroll.
+            new FrameKey("LendPick", 520f, 480f),
+            new FrameKey("LendOut", 560f, 520f),
+            new FrameKey("LendOffers", 440f, 360f),
             new FrameKey("SelfCheck", 560f, 420f),
             new FrameKey("ArrangeBar", 420f, 420f),
             new FrameKey("PanelOptions", 360f, 400f),

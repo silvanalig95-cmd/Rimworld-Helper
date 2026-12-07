@@ -5,7 +5,8 @@ namespace ColonyCouncil
     /// <summary>
     /// What the colony asks for when it hires people from outside for a piece of work (Services/; docs/bounties.md). The
     /// bounty on enemies on the land is the first; later kinds (guards on contract, escorts, work crews, healers, teachers,
-    /// scouts, a guide, a messenger, goods on order, a commissioned piece) go at the end. Saved by number: new ones go at the end.
+    /// scouts, a guide, a messenger, goods on order, a commissioned piece) go at the end, and last the colony's own people hired
+    /// out to others. Saved by number: new ones go at the end.
     /// </summary>
     public enum HiredWork : byte
     {
@@ -36,7 +37,12 @@ namespace ColonyCouncil
         /// <summary>A people brings goods the colony orders from its towns' stock, by their courier (Services/Orders.cs).</summary>
         Order,
         /// <summary>A craftsman of a people makes one piece for the colony and their courier brings it (Services/Commissions.cs).</summary>
-        Commission
+        Commission,
+        /// <summary>
+        /// The other way round: the colony's own people do a piece of work for another people, asked by them or offered on the
+        /// board, away at their town or on the colony's map (Services/Lend*.cs).
+        /// </summary>
+        Lend
     }
 
     /// <summary>What scouts look for. Saved by number.</summary>

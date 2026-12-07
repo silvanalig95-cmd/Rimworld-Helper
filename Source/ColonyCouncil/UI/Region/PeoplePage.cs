@@ -262,6 +262,8 @@ namespace ColonyCouncil
                     foreach (var tie in FavourAsks.Waiting())
                         if (Refs.Faction(tie.to) == f && FavourMath.ParseNeed(tie.terms.goods, out var need))
                             list.Add("CC_PplP_Asks".Translate(DipWords.Need(need).Named("NEED")).Resolve());
+                // What they say of the colony's own people's work (Services/LendNames.cs): in words, never a number.
+                foreach (string said in LendNames.Lines(f, 2)) list.Add(said);
             }
             catch (Exception ex)
             {

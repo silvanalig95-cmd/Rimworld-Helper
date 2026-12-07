@@ -670,6 +670,18 @@ MODEL = {
                                         "per messenger's request or contract: the letters they carry, ServiceMath.MessengerLettersMost at most (counted under requests and contracts)"),
     "Services/ServiceBook.cs:buildMarks": ("cap", (40, 0.1), 90,
                                            "the blueprints marked for hired builders, a project's worth; let go once built or taken away, and when their map goes"),
+    # The colony's own people for hire (Services/Lend*.cs): the terms kept with the request and the contract (counted under
+    # them): those put forward and those who went, LendMath.MostSent at most, with each one's state, outcome and line; and the
+    # colony's name for its work, one by people and kind, LendMath.MaxNames at most, faded ones let go.
+    "Services/LendBook.cs:who": ("fixed", const("Services/LendMath.cs", "MostSent", 3), P,
+                                 "per posting of the colony's people: those put forward, LendMath.MostSent at most (counted under requests and contracts)"),
+    "Services/LendBook.cs:went": ("fixed", const("Services/LendMath.cs", "MostSent", 3), P,
+                                  "per contract of the colony's people: those who went, LendMath.MostSent at most (counted under contracts)"),
+    "Services/LendBook.cs:fates": ("fixed", const("Services/LendMath.cs", "MostSent", 3), V, "per contract: each one's state (counted under contracts)"),
+    "Services/LendBook.cs:outcomes": ("fixed", const("Services/LendMath.cs", "MostSent", 3), V, "per contract: how each one's work turned out (counted under contracts)"),
+    "Services/LendBook.cs:lines": ("fixed", const("Services/LendMath.cs", "MostSent", 3), 140, "per contract: the line each brought home, for the last letter (counted under contracts)"),
+    "Services/ServiceBook.cs:names": ("cap", (const("Services/LendMath.cs", "MaxNames", 120), 0.3), 150,
+                                      "the colony's name for its work, one by people and kind of work it did for them; faded ones let go, LendMath.MaxNames at most"),
     "Services/HandsJobs.cs:taken": ("fixed", 0, P, "a hired doctor's job: the colony's medicine or an operation's parts in their pack, only while the job runs (saved with the pawn's job, a few at most)"),
     # Talks that win a slave over (Slaves/SlaveTalks.cs, a game component of its own: an older save starts it empty): one
     # record a slave set to be won over or talked with; let go when they are freed, sold, gone or dead, and the oldest past

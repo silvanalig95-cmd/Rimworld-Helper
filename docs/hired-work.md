@@ -552,6 +552,121 @@ Weapons Expanded and its modules, Vanilla Armour Expanded, Vanilla Apparel Expan
 Vanilla Furniture Expanded - Art, Melee Weapons For All Post-Medieval Tech Levels), with peoples whose ways fit by name. The
 gods are untouched here. Quiet Wonders (active) gives the dust of those walking in.
 
+## The colony's people for hire (6 December 2026)
+
+The other way round (the player, 6 December 2026: "On the other side of the hire contracts, in the sense of me hiring
+contracts, could be that also I get requests or can put up my own columnists as contractors, right, to make some money";
+"Yes, all of it"). Built on the services' frame: the same requests, offers, contracts, word by comms or signal fire and
+board. Code: `Source/ColonyCouncil/Services/Lend.cs` (asks, postings, taking, the trip, coming home, the end),
+`LendMath.cs` (every rule and knob, tested), `LendBook.cs` (the terms and the names, saved), `LendHere.cs` (mending at a
+camp), `LendLetter.cs` (the ask's letter), `LendWindow.cs` (the picker, the offer window, the answers), `LendBoard.cs`
+(the board's section and This week), `LendNames.cs` (the colony's name for its work). Preview: `docs/contractors-preview.png`
+(`python3 Tools/contractors_preview.py`).
+
+### The kinds of work
+
+A doctor (Medicine), a builder (Construction), a smith (Crafting), a teacher (Intellectual), hunters (Shooting), caravan
+guards and fighters for a war (Shooting or Melee), harvest hands (Plants), all done away at the asker's town; and mending a
+visiting camp's worn clothes and gear (Crafting), done on the colony's own map. Each has its danger: real for guards and
+fighters, some for doctors, builders, smiths and hunters, little for the rest. Who goes is named by the asker's age (a
+healer, a physician, a doctor; a mason; warriors, soldiers, fighters).
+
+### Asks that come to the colony
+
+About once in 14 days (as often as one of the game's small quests), not before day 10, at least 6 days apart, one at a
+time and not while the letters are kept back; the event and good-event sliders divide the days, at nothing there are
+none; a good name for the colony's work brings them sooner, a poor one later. A people at peace and not ill-disposed with a
+town within 6 days' road asks, nearest and friendliest likeliest, for the work it needs now: a doctor where sickness goes
+round its town, builders or hunters for a poor town (hunters in winter), a smith for the older ages, a teacher where the
+colony is ahead of them, guards while they have enemies, harvest hands in autumn, fighters only from an ally or a good friend
+at war with the colony's own enemy; and only for work the colony has a hand of 4 or more for. Three times in ten a camp on
+the land with worn gear asks for a mender first.
+
+The letter (the neighbors' letters' flavour, the old voice for a medieval people) names the work and why they need it,
+how many, the days, the road, the pay (with their goods instead when their town has any to spare), the skill and the danger,
+the enemy for a war, and what they have heard of the colony's work. "Choose who goes" opens the picker; "Decline" sends
+the answer; unanswered, the ask lapses after two days.
+
+### Offering the colony's people
+
+The board's tile "Offer your people" (with a day's wage from by the silver's icon) opens a window: the work as cards (the
+colony's best at each, greyed where nobody has 4), one to three colonists with their portraits and skill chips, 3, 5 or 7
+days, and what to ask: less than fair (more answer), fair, or dear (fewer answer, more pay), each its price in silver for
+all of them. Below it, who would hear of it (each people by its icon and colour, its road, how likely it answers as three
+dots, what it says of the work) and how the word goes out. Posted, the word goes out by the comms console or a signal fire
+as for a bounty; a hired messenger carries it further; the answers come over the hours, nearest first, each with its town
+and its price, and the colony takes one or none ("Answers"). One offer out at a time; three able grown hands always stay
+at home.
+
+### Going, the work and coming home
+
+Taken, each one sent sets out on foot through the season away (`Peoples/Events2/SeasonAway.cs`): the road there (0.5 days
+and 0.4 a tile), the days at the work, the road home. A message tells when each reaches the town. Lodged at a town where
+sickness goes round, they may bring it home (the illness budget's own roll). Home, each one's work is judged by their skill
+against the skill hoped for (5 for a tribe to 10 for a spacer town): two levels over is good work more often than not,
+four under is poor about one time in two. Their pay is set down at their feet, in silver or the goods by their icon, a
+tenth more for good work and a quarter less for poor; they learn 1200 a day in the skill; their record counts the days
+away; they remember the work (glad, content or put out, for four days); and, now and then, by the danger and the stint, at
+the harm budget's odds, they come home hurt (a builder's crushed hand, a smith's burn, a hunt that turned, a cut at the
+harvest, a wound on the caravan's road or in the war) or with a head cold caught from the sick or the children. The
+chronicle keeps each one's line.
+
+When the last is home a letter tells how it went (each one's line, a keepsake now and then: a carving of their people's,
+given to the one who did best, one time in four after good work; and news of the town from the region's fortunes). Good
+work moves their goodwill (+6, fair +3), the town's fortune and the colony's name with them for that kind of work.
+
+"Call them home" ends it early: those at the town set out at once, those still on the road turn round when they get there,
+one still walking out stays. They are paid for the days served, three quarters of the share; the people remember the broken
+word (goodwill -6, the name lowered more than for poor work).
+
+### Mending at a camp
+
+The mender walks down to the camp and mends its people's worn pieces (below seven tenths of their hit points), one after
+another, the wearer standing still for it, up to eight, for the day: each piece's hit points most of the way back by the
+mender's skill, its fee (four tenths of the piece's worth times what was mended) taken from the wearer's coin and set down
+beside the mender, with Quiet Wonders' glint where it is on. It counts toward the colony's name for menders with that people.
+The camp doctor's paid tending (`Camps/CampDoctor.cs`) counts a little toward the colony's name for doctors.
+
+### The colony's name for its work
+
+Kept by people and kind of work (`ServiceBook.names`), raised by good work, lowered by poor work and more by a broken word,
+fading a point a month; a people knows its own and three tenths of what the others say. It brings asks for that work sooner
+and makes that people likelier to answer the colony's offers. Never a number: in words on the people's page in the region
+window ("They speak well of the colony's doctors."), on the board's tile, in the ask's letter and in the last letter.
+
+### The colony feels the gap
+
+While someone is away their work falls to the others as it would; a partner misses them (-3) and a good friend (-1); they
+come home with something to tell, as above.
+
+### Balance: the knobs (all in `LendMath.cs`)
+
+| Knob | Value |
+|---|---|
+| A hand's day at skill 10, little danger, by the asker's age | 6, 9, 14, 20 silver (a twentieth more or less a level, ×1.15 some danger, ×1.6 real) |
+| Asking | less ×0.8 (answers ×1.3), fair, dear ×1.35 (answers ×0.55) |
+| Asks | about every 14 days, not before day 10, 6 days apart at least, towns within 6 days' road |
+| Most sent / kept home | 3 / 3 able grown hands |
+| Least skill to go | 4 |
+| Skill hoped for | 5, 6, 8, 10 by age |
+| Learning | 1200 a day |
+| Hurt or ill over a stint of 5 days | 4 in 100 little danger, 10 some, 30 real (before the harm budget) |
+| Called home early | three quarters of the days served |
+| Goodwill after | +6 good, +3 fair, 0 poor, -6 broken |
+| Mending | below 70% hit points, up to 8 pieces, a day |
+
+### Not tried in the game
+
+Built and checked by the tests and the build, not yet played: the ask's letter and its picker; the posting's word, the
+answers and taking one; the walk out and home through the season away and the hurt on return; "Call them home" at each
+step; mending at a camp (the mender's job, the wearer standing still, the fee at the mender's feet); the board's cards and
+This week's rows; the people's page lines; a save made with someone away and loaded again.
+
+### Mods that would help
+
+None needed: the keepsake's carving is drawn from everything loaded (the player's art mods among them), the goods from the
+town's own stock, and Quiet Wonders (active) gives the mending its glint.
+
 ## Every age
 
 The answering people's age names their fighters (warriors of a tribe, men-at-arms, mercenaries of the machine ages), their

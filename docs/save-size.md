@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 904; modelled: 904; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** after two, **5,139 KB** after five.
+Saved collections found: 910; modelled: 910; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,563 KB** after a year, **4,520 KB** after two, **5,152 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -79,6 +79,7 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `Gods/Worship/WorshipBook.cs:offerings` | offerings open and lately done, ten days after, with how far its god's own way has gone (a stage, a cat sent), WorshipBook.MaxOfferings | cap | 30 | 40 | 40 | 13.7 |
 | `Animals/AnimalBook.cs:marks` | a temperament for each named or bonded animal, AnimalNatureMath.MaxMarks at most, let go 120 days after last seen | cap | 30 | 60 | 150 | 13.2 |
 | `Gods/GodBook.cs:gods` | the pantheon: one record a god, built once per world, a few more as peoples arise and newborns come | cap | 3 | 6 | 15 | 13.2 |
+| `Services/ServiceBook.cs:names` | the colony's name for its work, one by people and kind of work it did for them; faded ones let go, LendMath.MaxNames at most | cap | 18 | 36 | 90 | 13.2 |
 | `World/Ledger/LedgerRegion.cs:houses` | two founding families per new town in detail (RegionMath.HousesPerTown), going with the town's record (the colony's own houses of release 2d.1 went on 5 November 2026: an older save's are dropped as it loads) | cap | 12 | 24 | 60 | 12.9 |
 | `Building/ColonyUse.cs:keys` | with the above: what was counted, where and what | window | 280 | 280 | 280 | 12.3 |
 | `Camps/NpcMind.cs:stays` | the stays of the people on the colony's maps now (a camp and a visiting group or two, about thirty), values only, gone a few hours after they leave; never more than 120 (NpcMindMath.MaxStays) | fixed | 30 | 30 | 30 | 12.3 |
@@ -872,6 +873,11 @@ Rimfolk's part of the save, roughly: **3,560 KB** after a year, **4,514 KB** aft
 | `Quirks/Practice.cs:hours` | per colonist: hours at each kind of work, in step with kinds (counted under practice) | fixed | 8 | 8 | 8 | (in its record) |
 | `Quirks/Practice.cs:kinds` | per colonist: the kinds of work they've done lately, 8 at most (counted under practice) | fixed | 8 | 8 | 8 | (in its record) |
 | `Secrets/Secrets.cs:knowers` | per secret (counted under secrets) | fixed | 3 | 3 | 3 | (in its record) |
+| `Services/LendBook.cs:fates` | per contract: each one's state (counted under contracts) | fixed | 3 | 3 | 3 | (in its record) |
+| `Services/LendBook.cs:lines` | per contract: the line each brought home, for the last letter (counted under contracts) | fixed | 3 | 3 | 3 | (in its record) |
+| `Services/LendBook.cs:outcomes` | per contract: how each one's work turned out (counted under contracts) | fixed | 3 | 3 | 3 | (in its record) |
+| `Services/LendBook.cs:went` | per contract of the colony's people: those who went, LendMath.MostSent at most (counted under contracts) | fixed | 3 | 3 | 3 | (in its record) |
+| `Services/LendBook.cs:who` | per posting of the colony's people: those put forward, LendMath.MostSent at most (counted under requests and contracts) | fixed | 3 | 3 | 3 | (in its record) |
 | `Services/ServiceBook.cs:beds` | per contract of guards in the colony's beds: the beds marked for them (counted under contracts) | fixed | 6 | 6 | 6 | (in its record) |
 | `Services/ServiceBook.cs:learnt` | per master's contract: what each student learnt, one each (counted under contracts) | fixed | 4 | 4 | 4 | (in its record) |
 | `Services/ServiceBook.cs:letters` | per messenger's request or contract: the letters they carry, ServiceMath.MessengerLettersMost at most (counted under requests and contracts) | fixed | 4 | 4 | 4 | (in its record) |

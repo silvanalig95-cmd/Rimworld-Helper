@@ -142,6 +142,8 @@ namespace ColonyCouncil
             if (VisualTouches.On && !QuietWondersFx.Show(map, "QW_Glint", doctor.Position.ToVector3Shifted())) FleckMaker.ThrowDustPuff(doctor.Position, map, 0.4f);
             Notify.Message("CC_CampDoctor_Paid".Translate(patient.Named("PAWN"), (patient.Faction?.Name ?? "?").Named("FACTION"), doctor.Named("DOCTOR"), paid.Named("COUNT")).Resolve(),
                 new LookTargets(new Thing[] { patient, coin }), MessageTypeDefOf.NeutralEvent, Importance.Notable);
+            // The colony's name for its doctors with their people, and the doctor's own record (Services/LendNames.cs).
+            LendNames.Tended(doctor, patient.Faction, paid);
         }
     }
 

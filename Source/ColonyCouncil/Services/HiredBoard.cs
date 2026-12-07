@@ -48,9 +48,10 @@ namespace ColonyCouncil
                 return;
             }
             int now = Now;
-            var live = b.contracts.Where(c => c != null && c.Live && c.home == map).OrderBy(c => c.made).ToList();
-            var open = b.requests.Where(r => r != null && r.Live && r.home == map && !r.unasked).OrderBy(r => r.posted).ToList();
-            var lately = b.contracts.Where(c => c != null && !c.Live && c.home == map).OrderByDescending(c => c.closed).Take(6).ToList();
+            // The colony's own people hired out have their own section, For hire (Services/LendBoard.cs).
+            var live = b.contracts.Where(c => c != null && c.Live && c.home == map && c.kind != HiredWork.Lend).OrderBy(c => c.made).ToList();
+            var open = b.requests.Where(r => r != null && r.Live && r.home == map && !r.unasked && r.kind != HiredWork.Lend).OrderBy(r => r.posted).ToList();
+            var lately = b.contracts.Where(c => c != null && !c.Live && c.home == map && c.kind != HiredWork.Lend).OrderByDescending(c => c.closed).Take(6).ToList();
             string stat = W("CC_Hire_Board_Stat", live.Count.Named("LIVE"), open.Count.Named("OPEN"));
             float top = UiKit.PageHeader(rect, HiredUi.BoardIcon, W("CC_Hire_Board_Title"), W("CC_Hire_Board_Sub"), stat);
             var outRect = new Rect(rect.x, rect.y + top, rect.width, rect.height - top);
@@ -60,6 +61,8 @@ namespace ColonyCouncil
             try
             {
                 y = Asks(0f, y, w, map) + 14f;
+                // The other way round: the colony's own people offered out, the asks for them and their work away.
+                y = LendBoard.Section(0f, y, w, map, now, folds) + 14f;
                 y += UiKit.SectionHeading(0f, y, w, W("CC_Hire_Board_UnderWay"), live.Count, folds, "live", out bool liveOpen);
                 if (liveOpen)
                 {
@@ -470,7 +473,8 @@ namespace ColonyCouncil
         // ================= This week =================
 
         private static IEnumerable<ServiceRequest> Choosing() =>
-            Book?.requests.Where(r => r != null && r.Live && !r.unasked && r.kind != HiredWork.Bounty && r.stage == RequestStage.Open && r.Heard.Any()) ?? Enumerable.Empty<ServiceRequest>();
+            Book?.requests.Where(r => r != null && r.Live && !r.unasked && r.kind != HiredWork.Bounty && r.kind != HiredWork.Lend && r.stage == RequestStage.Open && r.Heard.Any())
+            ?? Enumerable.Empty<ServiceRequest>();
 
         /// <summary>Guards and hired hands who stay (they are paid while here, and can be hurt here).</summary>
         private static bool Staying(HiredWork k) => k == HiredWork.Guards || HandsMath.Stays(k);
@@ -538,7 +542,7 @@ namespace ColonyCouncil
                 escortSteps ??= new[] { Services.W("CC_Svc_Step_Taken"), W("CC_Hire_Step_Gate"), W("CC_Hire_Step_Away") };
                 foreach (var c in b.contracts)
                 {
-                    if (c == null || !c.Live || c.kind == HiredWork.Bounty) continue;
+                    if (c == null || !c.Live || c.kind == HiredWork.Bounty || c.kind == HiredWork.Lend) continue;
                     if (HandsMath.IsHands(c.kind))
                     {
                         // Work and skills: a crew's steps (taken, on the road, at work); carriers' trip (taken, the gate, there, the town, back).
@@ -578,7 +582,7 @@ namespace ColonyCouncil
                 }
                 foreach (var r in b.requests)
                 {
-                    if (r == null || !r.Live || r.unasked || r.kind == HiredWork.Bounty || r.Heard.Any()) continue;
+                    if (r == null || !r.Live || r.unasked || r.kind == HiredWork.Bounty || r.kind == HiredWork.Lend || r.Heard.Any()) continue;
                     var req = r;
                     rows.Add(new WeekRow
                     {

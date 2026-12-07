@@ -35,7 +35,7 @@ namespace ColonyCouncil
                 defaultLabel = Services.W("CC_Svc_Fire_Gizmo"),
                 defaultDesc = Services.W("CC_Svc_Fire_Gizmo_Desc", r.about.Named("ABOUT")),
                 icon = HiredUi.KindIcon(r.kind),
-                action = () => Find.WindowStack.Add(new Dialog_BountyOffers(r))
+                action = () => Find.WindowStack.Add(r.kind == HiredWork.Lend ? (Window)new Dialog_LendOffers(r) : new Dialog_BountyOffers(r))
             };
         }
     }
