@@ -345,8 +345,8 @@
   <CC_Far_Commission_Begun>{WHO} of {PEOPLE} starts work on {PIECE}. The first half of the price is paid ({PAID} silver). Their courier brings the piece when it is done.</CC_Far_Commission_Begun>
   <CC_Far_Commission_NoPiece>The commission to {PEOPLE} can't be made: the piece is no longer known. Nothing is owed.</CC_Far_Commission_NoPiece>
   <CC_Far_Commission_Done>The piece {WHO} of {PEOPLE} made is at the gate: {PIECE}. It came out {GOT}, as hoped. The colony paid {PAID} silver in all.</CC_Far_Commission_Done>
-  <CC_Far_Commission_Done_Better>The piece {WHO} of {PEOPLE} made is at the gate: {PIECE}. It came out {GOT}, better than hoped, for the price agreed. The colony paid {PAID} silver in all.</CC_Far_Commission_Done_Better>
-  <CC_Far_Commission_Done_Worse>The piece {WHO} of {PEOPLE} made is at the gate: {PIECE}. It came out {GOT}, worse than hoped, so the second half is less. The colony paid {PAID} silver in all.</CC_Far_Commission_Done_Worse>
+  <CC_Far_Commission_Done_Better>The piece {WHO} of {PEOPLE} made is at the gate: {PIECE}. It came out {GOT}, better than the {HOPED} hoped for, for the price agreed. The colony paid {PAID} silver in all.</CC_Far_Commission_Done_Better>
+  <CC_Far_Commission_Done_Worse>The piece {WHO} of {PEOPLE} made is at the gate: {PIECE}. It came out {GOT}, worse than the {HOPED} hoped for, so the second half is less. The colony paid {PAID} silver in all.</CC_Far_Commission_Done_Worse>
 
   <!-- The end -->
   <CC_Far_EndLabel_Scouts>The scouts of {PEOPLE}</CC_Far_EndLabel_Scouts>

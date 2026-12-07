@@ -178,10 +178,16 @@ namespace ColonyCouncil
                 PieceWords(w, piece, stuff).Named("PIECE"), c.paid.Named("PAID")), LookTargets.Invalid, MessageTypeDefOf.NeutralEvent);
         }
 
-        /// <summary>The piece in words: "a steel longsword of good quality", "an armchair of normal quality".</summary>
+        /// <summary>The piece in words with the quality hoped for: "a steel longsword of good quality", "an armchair of normal quality".</summary>
         public static string PieceWords(WorkOrder w, ThingDef piece, ThingDef stuff) =>
-            W("CC_Far_Piece", ((QualityCategory)Mathf.Clamp(w?.quality ?? 2, 0, 6)).GetLabel().Named("QUALITY"),
-                Find.ActiveLanguageWorker.WithIndefiniteArticle(stuff != null ? GenLabel.ThingLabel(piece, stuff) : piece?.label ?? "?").Named("THING"));
+            W("CC_Far_Piece", HopedWord(w).Named("QUALITY"), PieceName(piece, stuff).Named("THING"));
+
+        /// <summary>The piece in words without a quality: "a steel longsword" (the quality it came out at is said apart).</summary>
+        public static string PieceName(ThingDef piece, ThingDef stuff) =>
+            Find.ActiveLanguageWorker.WithIndefiniteArticle(stuff != null ? GenLabel.ThingLabel(piece, stuff) : piece?.label ?? "?");
+
+        /// <summary>The quality hoped for in words: "good".</summary>
+        public static string HopedWord(WorkOrder w) => ((QualityCategory)Mathf.Clamp(w?.quality ?? 2, 0, 6)).GetLabel();
 
         /// <summary>
         /// The piece is made: of the material named, its quality the game's own roll by the craftsman's skill; carried to the
@@ -231,8 +237,9 @@ namespace ColonyCouncil
             }
             bool worse = w.qualityGot < w.quality, better = w.qualityGot > w.quality;
             string text = W(worse ? "CC_Far_Commission_Done_Worse" : better ? "CC_Far_Commission_Done_Better" : "CC_Far_Commission_Done",
-                WorldHire.Who(HiredWork.Commission, w.age, 1).Named("WHO"), Services.People(f).Named("PEOPLE"), PieceWords(w, piece, stuff).Named("PIECE"),
-                q.GetLabel().Named("GOT"), c.paid.Named("PAID"));
+                // The piece by its name alone: the quality hoped for and the one it came out at are said apart.
+                WorldHire.Who(HiredWork.Commission, w.age, 1).Named("WHO"), Services.People(f).Named("PEOPLE"), PieceName(piece, stuff).Named("PIECE"),
+                q.GetLabel().Named("GOT"), HopedWord(w).Named("HOPED"), c.paid.Named("PAID"));
             WorldHire.End(c, HireEnd.Done, text, paidInFull, LookTargets.Invalid, worse ? LetterDefOf.NeutralEvent : LetterDefOf.PositiveEvent);
         }
     }

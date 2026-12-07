@@ -247,6 +247,11 @@ public static class HiredWorldTests
             "a piece's quality by the game's own roll for the craftsman's skill, never by the price");
         C(commissions.Contains("GenStuff.AllowedStuffsFor(") && commissions.Contains("DefDatabase<ThingDef>.AllDefs") && commissions.Contains("Peoples.TechOf("),
             "pieces from every mod's things, in materials the game allows, within the maker's age");
+        // The review of 7 December 2026: the piece at the gate was named with the quality hoped for ("a steel longsword of good
+        // quality. It came out poor, worse than hoped").
+        C(commissions.Contains("PieceName(piece, stuff).Named(\"PIECE\")") && commissions.Contains("HopedWord(w).Named(\"HOPED\")")
+          && keyed["CC_Far_Commission_Done_Worse"].Contains("{HOPED}") && keyed["CC_Far_Commission_Done_Better"].Contains("{HOPED}") && keyed["CC_Far_Piece"].Contains("{QUALITY}"),
+            "the piece at the gate named by what it is, the quality it came out at and the one hoped for said apart");
 
         // Hired people never the colony's; no new clock.
         C(!Regex.IsMatch(worldAll, @"\.SetFaction\(") && !worldAll.Contains("drafter.Drafted = true") && !worldAll.Contains("Guards.TakeIn(") && !worldAll.Contains("SetGuestStatus(Faction.OfPlayer"),
