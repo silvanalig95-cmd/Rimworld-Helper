@@ -112,6 +112,37 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, not released yet; a review of the NPC mind, 0.421.0 to 0.441.0): eight faults.** A fight
+  between two peoples at war that ended in a draw started again the next hour, with a new letter each time, because the
+  blows of the fight just over still counted as a fight of their own; now the end of each fight is kept with the pair
+  (`NpcMeetPair.last`) and only blows struck after it start another (`NpcMeetMath.FreshBlow`), and fighters sent back
+  to their own stop the blow they were at (`NpcMeetWar.Home`). A clash took every fighter out of their group, so a camp
+  (or the game's visitors) made up only of fighters was left with nobody, and the game ended the camp in the middle of
+  the fight, its fighters sent away afterwards; now the weakest of such a group stays home (`NpcMeetMath.FightersOut`,
+  `NpcMeetWar.HomeLord`). A camp, a visit or a hunt together could send a hunter with grenades, a rocket launcher or an
+  EMP launcher after game; now hunters need a weapon the game's own hunters would take (`GamePrey.CanHunt`,
+  `WorkGiver_HunterHunt.HasHuntingWeapon`). A camp's theft could take another camp's goods from that camp's shelf,
+  told as taken from the colony's stores and handed to the colony when asked back; now only things in the colony's own
+  stockpiles and shelves that no camp calls its own (`Camp.InColonysOwnStore`). The colony's hired guards and hands in
+  their camp, and the Banner's squad, had their stay moved by mood with a "leaving sooner" or "staying longer" message,
+  though the contract (or its wage letters and the season's end) decides it; now their stay is a contract's and never
+  moves (`NpcStayKind.Contract`, `NpcMind.OnContract`). A group that set off left its people behind at a call, an
+  evening, a hunt or a fair stall until the job ran out (hours at a stall), and a stall keeper who then left the map
+  left their wares lying forbidden; now these jobs end within a second of the group setting off (`NpcLeaving`,
+  never the colony's own; a hand-back the colony judged is finished first), and a keeper who goes takes their wares
+  along (`NpcMeetFair.StallLeft`, `PackUp`, also looked at hourly). A theft was dropped at the hour's look when the
+  taker was still walking over to the thing, so it was taken and nobody ever missed it; now it waits while the taker is
+  on the way (`NpcMeetTheft.Taking`). With the NPC mind switched off, what was under way was left: a clash's fighters
+  held their ground for good and a fair's wares lay out; now everything under way is let go quietly
+  (`NpcMeet.WindDown`: the lines stand down, fighters go back to their own, the wares are packed, the hunters go home and
+  a kill is left unforbidden). Looked over and sound: the stay's shift (its floor, the colony's limit, a story's beat, a
+  reload keeping the end), the capped lists and their saving, reservations of the meeting jobs, a beaten group leaving
+  with its animals and goods, the two peoples' goodwill never pushed into war, the theft's judgement and hand-back, the
+  hunt's shots never striking anyone but the beast (`CastVerb` without hitting others), a brave stand only against a
+  common enemy, help at a fire skipped in danger, saplings and surplus only where the camp may work, the shop's
+  forbidden and double-buy guards, the colony's doctor for a camp, the nights' beds and fire, nothing per tick but the
+  meeting jobs' danger check (cached). Tests: NpcMeetTests, NpcTogetherTests, NpcMindTests, NpcGiveTakeTests. **Not
+  tried in the game.**
 - **Fixed (7 December 2026, released 0.452.3; B3's rule fixes R1 and R2, `docs/content-B3-proposals.md` section 2): the land's animals by
   role, and the words matched to the map.** The rut, the seals, the crows, the fishing run's bear and the bear's den
   picked from short lists of names, so the player's mods never took part. Each now asks the land by role
