@@ -279,8 +279,8 @@ namespace ColonyCouncil
             float bestScore = float.MinValue;
             foreach (var t in map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver))
             {
-                if (!t.Spawned || t.def.category != ThingCategory.Item || t is Corpse || t is MinifiedThing || !StoreUtility.IsInAnyStorage(t) || Owns(t)) continue;
-                if (!t.Position.InHorDistOf(center, 70f) || t.Position.Fogged(map) || KeepOut.KeptFrom(p, t.Position)) continue;
+                if (!t.Spawned || t.def.category != ThingCategory.Item || t is Corpse || t is MinifiedThing || !StoreUtility.IsInAnyStorage(t)) continue;
+                if (!t.Position.InHorDistOf(center, 70f) || t.Position.Fogged(map) || KeepOut.KeptFrom(p, t.Position) || !InColonysOwnStore(t)) continue;
                 bool edible = t.def.IsNutritionGivingIngestible && t.def.ingestible != null && !t.def.IsDrug && t.def.ingestible.preferability >= FoodPreferability.RawTasty;
                 bool worth = t.def == ThingDefOf.Silver || t.def.IsMedicine || t.def.stackLimit > 1 && t.def.BaseMarketValue >= 2f && t.GetStatValue(StatDefOf.Mass) <= 1f;
                 if (food ? !edible : !worth || edible) continue;
@@ -292,11 +292,23 @@ namespace ColonyCouncil
             return best;
         }
 
+        /// <summary>
+        /// In one of the colony's own stores (a stockpile, or a shelf the colony built) and nobody else's: never a camp's goods
+        /// on a shelf of theirs, or a thing a camp calls its own wherever it lies.
+        /// </summary>
+        private bool InColonysOwnStore(Thing t)
+        {
+            var parent = t.Position.GetSlotGroup(map)?.parent;
+            if (!(parent is Zone || parent is Thing b && b.Faction == Faction.OfPlayer)) return false;
+            var camps = CampTracker.Instance?.All;
+            return camps == null || !camps.Any(c => c != null && c.Owns(t));
+        }
+
         /// <summary>The one about to take something walks over to it; given up when it is gone or out of reach.</summary>
         private Job FilchJob(Pawn p)
         {
             var t = filchTarget;
-            if (t == null || t.Destroyed || !t.Spawned || !StoreUtility.IsInAnyStorage(t) || MapFacts.ThreatOn(map) || !p.CanReserveAndReach(t, PathEndMode.Touch, Danger.Some))
+            if (t == null || t.Destroyed || !t.Spawned || !InColonysOwnStore(t) || MapFacts.ThreatOn(map) || !p.CanReserveAndReach(t, PathEndMode.Touch, Danger.Some))
             {
                 filcher = null;
                 filchTarget = null;

@@ -147,6 +147,30 @@ namespace ColonyCouncil
             NpcMeet.Say(p, "fairStall");
         }
 
+        /// <summary>A stall keeper's stall job is over: when it ended because their group set off, they take their wares with them.</summary>
+        internal static void StallLeft(Pawn p)
+        {
+            var m = FairOf(p);
+            if (m == null || !p.Spawned || p.Dead || !Outsiders.Leaving(p)) return;
+            PackUp(m, p);
+        }
+
+        /// <summary>One keeper's wares off the ground and back into their pack (as at the close), and no longer the fair's.</summary>
+        private static void PackUp(NpcMeeting m, Pawn owner)
+        {
+            if (owner?.inventory == null || !owner.Spawned || owner.Map != m.map) return;
+            for (int i = Math.Min(m.wares.Count, m.wareOwners.Count) - 1; i >= 0; i--)
+            {
+                if (m.wareOwners[i] != owner) continue;
+                var x = m.wares[i];
+                m.wares.RemoveAt(i);
+                m.wareOwners.RemoveAt(i);
+                if (x == null || x.Destroyed || !x.Spawned) continue;
+                x.DeSpawn();
+                if (!owner.inventory.innerContainer.TryAdd(x) && !x.Destroyed && !x.Spawned) GenPlace.TryPlaceThing(x, owner.Position, m.map, ThingPlaceMode.Near);
+            }
+        }
+
         /// <summary>A little dust where a ware is set down: Quiet Wonders' own, else the game's.</summary>
         private static void SetOut(Map map, IntVec3 cell)
         {
@@ -199,6 +223,10 @@ namespace ColonyCouncil
                 Close(book, m, sides, now, false);
                 return;
             }
+            // A keeper whose group has set off takes their wares along, wherever they were called away to.
+            foreach (var owner in m.wareOwners.Distinct().ToList())
+                if (owner != null && owner.Spawned && !owner.Dead && owner.Map == m.map && Outsiders.Leaving(owner))
+                    PackUp(m, owner);
             for (int i = 0; i < m.sideA.Count; i++)
             {
                 var t = m.sideA[i];
@@ -325,6 +353,15 @@ namespace ColonyCouncil
         }
 
         // ---------------- The close ----------------
+
+        /// <summary>The colony has switched the NPC mind off (NpcMeet.Hour): the wares go back into their keepers' packs and the stalls are left, quietly.</summary>
+        internal static void WindDown(NpcMeeting m)
+        {
+            foreach (var owner in m.wareOwners.Distinct().ToList()) PackUp(m, owner);
+            foreach (var t in m.sideA)
+                if (t != null && t.Spawned && t.CurJobDef == NpcTogetherDefOf.Rimfolk_NpcFairStall)
+                    NpcTogether.Stop(t, JobCondition.InterruptForced);
+        }
 
         /// <summary>
         /// The fair closes: the wares go back into their keepers' packs, the peoples think better of each other (and of the

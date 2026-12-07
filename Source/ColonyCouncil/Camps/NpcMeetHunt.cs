@@ -318,6 +318,21 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>
+        /// The colony has switched the NPC mind off (NpcMeet.Hour): the hunters go back to their own, quietly, and a kill not
+        /// yet dressed is left to whoever wants it (no longer kept from the colony's haulers).
+        /// </summary>
+        internal static void WindDown(NpcMeeting m)
+        {
+            foreach (var p in Of(m).Where(p => p.Spawned && !p.Dead))
+            {
+                var d = p.CurJobDef;
+                if (d == NpcTogetherDefOf.Rimfolk_NpcHunt || d == NpcTogetherDefOf.Rimfolk_NpcHuntGather || d == NpcTogetherDefOf.Rimfolk_NpcHuntWait || d == NpcTogetherDefOf.Rimfolk_NpcHuntDress)
+                    NpcTogether.Stop(p, JobCondition.InterruptForced);
+            }
+            if (m.thing is Corpse corpse && corpse.Spawned) corpse.SetForbidden(false, false);
+        }
+
         /// <summary>The hunt ends without a kill: they go back to their own, and it's told.</summary>
         private static void End(NpcMeetBook book, NpcMeeting m, string key, Pawn who)
         {

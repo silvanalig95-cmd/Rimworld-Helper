@@ -185,6 +185,11 @@ public static class NpcTogetherTests
         C(!Regex.IsMatch(all, @"TakeDamage|\.Kill\(|\.TakeDamage"), "no harm dealt by hand: the hunt is the game's own shooting, a hurt beast turns at the game's own chance");
         C(jobs.Contains("Toils_Combat.CastVerb(TargetIndex.A, false)") && jobs.Contains("Toils_Combat.GotoCastPosition"), "the game's own way of shooting at game, never at others on the line of fire");
         C(hunt.Contains("GamePrey.CanHunt(") && hunt.Contains("Visitors.ClearOfColony(") && fair.Contains("Visitors.ClearOfColony("), "armed hunters only; the hunt and the fair off the colony's ground");
+        C(R("Visitors/VisitorHunt.cs").Contains("WorkGiver_HunterHunt.HasHuntingWeapon(pawn)"), "hunters only with a weapon the game's own hunters would take: no grenades, rockets or EMP");
+        C(Regex.Matches(jobs, @"this\.FailOn\(\(\) => leaving\.Now\(pawn\)\)").Count == 2 && R("Camps/NpcMeetJobs.cs").Contains("this.FailOn(() => leaving.Now(pawn))")
+          && jobs.Contains("p.Faction.IsPlayer"), "a group that sets off takes its own along: a hunter, a guest, a stall keeper (never the colony's own)");
+        C(jobs.Contains("NpcMeetFair.StallLeft(pawn)") && fair.Contains("PackUp(m, p)") && fair.Contains("PackUp(m, owner)"),
+            "a stall keeper who goes with their group packs the wares they set out");
         C(hunt.Contains("ColonyCouncil.Tell.CanAsk") && fair.Contains("ColonyCouncil.Tell.CanAsk"), "the colony asked by letter only when it can be asked");
         C(hunt.Contains("ButcherProducts(") && hunt.Contains("NpcTogetherMath.Shares(") && hunt.Contains("CampWork.HaulToStash(") && hunt.Contains("SetForbidden(false"),
             "the kill dressed on the map and shared: a camp's share to its stash, the colony's left for it");

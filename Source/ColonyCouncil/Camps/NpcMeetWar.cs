@@ -354,7 +354,9 @@ namespace ColonyCouncil
             {
                 if (x.key >= y.key || x.passing || y.passing || x.faction == y.faction || !x.faction.HostileTo(y.faction)) continue;
                 if (book.meetings.Any(m => m.kind == MeetKind.Standoff && (m.a == x.key && m.b == y.key || m.a == y.key && m.b == x.key))) continue;
-                if (!Fighting(x, y, now) && !Fighting(y, x, now)) continue;
+                // Only blows struck since their last fight ended: those of a fight just drawn or won never start the next one.
+                int ended = book.Pair(x.key, y.key, false)?.last ?? int.MinValue;
+                if (!Fighting(x, y, now, ended) && !Fighting(y, x, now, ended)) continue;
                 var fx = x.people.Where(p => Fighter(p, x)).Take(NpcMeetMath.MostFighters).ToList();
                 var fy = y.people.Where(p => Fighter(p, y)).Take(NpcMeetMath.MostFighters).ToList();
                 if (fx.Count == 0 || fy.Count == 0) continue;
@@ -370,12 +372,12 @@ namespace ColonyCouncil
             }
         }
 
-        private static bool Fighting(NpcMeet.Side x, NpcMeet.Side y, int now)
+        private static bool Fighting(NpcMeet.Side x, NpcMeet.Side y, int now, int ended)
         {
             foreach (var p in x.people)
             {
                 var ms = p.mindState;
-                if (ms == null || now - ms.lastAttackTargetTick > GenDate.TicksPerHour) continue;
+                if (ms == null || !NpcMeetMath.FreshBlow(ms.lastAttackTargetTick, now, ended)) continue;
                 if (ms.lastAttackedTarget.Thing is Pawn t && y.people.Contains(t)) return true;
             }
             return false;
@@ -395,8 +397,24 @@ namespace ColonyCouncil
             for (int side = 0; side < 2; side++)
             {
                 var f = side == 0 ? m.fa : m.fb;
-                var fighters = (side == 0 ? m.sideA : m.sideB).Where(p => Able(p, map) && p.Faction == f).ToList();
+                var line = side == 0 ? m.sideA : m.sideB;
+                var fighters = line.Where(p => Able(p, map) && p.Faction == f).ToList();
                 if (fighters.Count == 0 || f == null) continue;
+                // Someone stays with their group: of a group that is all fighters, the weakest stays home, so the group (a
+                // camp, the visitors' own) is never left with nobody and ended under them while the others fight.
+                var home = HomeLord(map, side == 0 ? m.a : m.b);
+                if (home != null)
+                {
+                    var ofHome = fighters.Where(p => p.GetLord() == home).ToList();
+                    int staying = home.ownedPawns.Count(p => !fighters.Contains(p));
+                    int keep = ofHome.Count - NpcMeetMath.FightersOut(ofHome.Count, staying);
+                    foreach (var p in ofHome.OrderBy(Strength).Take(keep).ToList())
+                    {
+                        fighters.Remove(p);
+                        line.Remove(p);
+                    }
+                }
+                if (fighters.Count == 0) continue;
                 try
                 {
                     Lords.Leave(fighters);
@@ -414,6 +432,7 @@ namespace ColonyCouncil
                 Home(m, 0);
                 Home(m, 1);
                 book.meetings.Remove(m);
+                book.Pair(m.a, m.b, true).last = now;
                 return;
             }
             m.stage = StandStage.Clash;
@@ -422,6 +441,28 @@ namespace ColonyCouncil
             // apart: two whole groups' fighters, told as what both sides do.
             Tell.Letter(NewsKind.World, Importance.Important, map, NpcMeet.W("CC_NpcMeet_ClashLabel"), NpcMeet.W("CC_NpcMeet_Clash", a.Named("A"), b.Named("B")).CapitalizeFirst(),
                 LetterDefOf.NegativeEvent, new LookTargets(m.sideA.Concat(m.sideB).Where(p => p.Spawned)), m.fa);
+        }
+
+        /// <summary>The group a side came from: a camp's own, or the game's group (its load id the side's key); null when it is gone.</summary>
+        private static Lord HomeLord(Map map, int key)
+        {
+            var camp = CampOf(key);
+            if (camp != null) return camp.LordAlive ? camp.lord : null;
+            return key < 0 ? null : map?.lordManager?.lords.FirstOrDefault(x => x.loadID == key);
+        }
+
+        /// <summary>
+        /// The colony has switched the NPC mind off (NpcMeet.Hour): a standoff's lines go back to their day, and a clash's
+        /// fighters on their feet go back to their own groups, so no fight's group is left holding its ground for good.
+        /// </summary>
+        internal static void WindDown(NpcMeeting m)
+        {
+            if (m.stage == StandStage.Clash)
+            {
+                Home(m, 0);
+                Home(m, 1);
+            }
+            else StandDown(m);
         }
 
         private static Lord ClashLord(NpcMeeting m, int side) =>
@@ -439,6 +480,8 @@ namespace ColonyCouncil
             bool aUp = Up(la, m.map), bUp = Up(lb, m.map);
             if (aUp && bUp && now - m.clashAt < NpcMeetMath.ClashHours * GenDate.TicksPerHour) return;
             book.meetings.Remove(m);
+            // When it ended: blows struck before this never start another fight between them (FightsOfTheirOwn).
+            book.Pair(m.a, m.b, true).last = now;
             if (aUp && !bUp) Ended(m, 0, lb);
             else if (bUp && !aUp) Ended(m, 1, la);
             else Ended(m, -1, null);
@@ -490,21 +533,32 @@ namespace ColonyCouncil
             if (pawns.Count == 0) return;
             try
             {
-                Lords.Leave(pawns);
                 var camp = CampOf(key);
-                if (camp != null && camp.LordAlive && camp.Settled)
+                Lord back = null;
+                if (camp != null)
                 {
-                    foreach (var p in pawns) camp.lord.AddPawn(p);
-                    if (camp.guarding) camp.AtEase();
-                    return;
+                    if (camp.LordAlive && camp.Settled) back = camp.lord;
                 }
-                var home = map.lordManager.lords.FirstOrDefault(x => x.loadID == key);
-                if (home != null && !(home.CurLordToil is LordToil_ExitMapAndDefendSelf))
+                else
                 {
-                    foreach (var p in pawns) home.AddPawn(p);
-                    return;
+                    var home = HomeLord(map, key);
+                    if (home != null && !(home.CurLordToil is LordToil_ExitMapAndDefendSelf)) back = home;
                 }
-                Arrivals.SendAway(pawns);
+                if (back != null)
+                {
+                    // Only those not with their group already move (one who never went out stays where they are).
+                    var moving = pawns.Where(p => p.GetLord() != back).ToList();
+                    Lords.Leave(moving);
+                    foreach (var p in moving) back.AddPawn(p);
+                    if (camp != null && camp.guarding) camp.AtEase();
+                }
+                else Arrivals.SendAway(pawns);
+                // Out of the fight: the blow they were at is not struck after it is over (as the game ends a group's jobs when its duty changes).
+                foreach (var p in pawns)
+                {
+                    if (p.mindState != null) p.mindState.enemyTarget = null;
+                    if (p.Spawned && p.CurJob != null && !p.InMentalState) p.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                }
             }
             catch (Exception e)
             {

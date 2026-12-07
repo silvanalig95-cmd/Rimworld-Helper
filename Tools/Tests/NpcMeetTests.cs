@@ -120,6 +120,11 @@ public static class NpcMeetTests
         C(NpcMeetMath.CalmChance(8, 20, 20, 0.2f) > 0.4f && NpcMeetMath.CalmChance(8, 20, 20, 0.2f) < 0.8f, "an ordinary talker with ordinary goodwill: a fair chance");
         C(NpcMeetMath.LeastApart >= 20 && NpcMeetMath.LineGap * 2 < NpcMeetMath.LeastApart, "the two lines stand apart, each short of the other's fire");
         C(NpcMeetMath.MostFighters >= 3 && NpcMeetMath.MostFighters <= 8 && NpcMeetMath.ClashHours >= 2, "a handful to a side, and a fight that ends");
+        C(NpcMeetMath.FreshBlow(10000, 10500, -99999) && !NpcMeetMath.FreshBlow(7000, 10000, -99999), "a blow within the hour starts a fight of their own, an older one not");
+        C(!NpcMeetMath.FreshBlow(9900, 10000, 10000) && !NpcMeetMath.FreshBlow(10000, 10000, 10000) && NpcMeetMath.FreshBlow(10100, 10500, 10000),
+            "the blows of a fight just drawn or won never start the next one; a blow struck after it does");
+        C(NpcMeetMath.FightersOut(3, 2) == 3 && NpcMeetMath.FightersOut(3, 0) == 2 && NpcMeetMath.FightersOut(1, 0) == 0 && NpcMeetMath.FightersOut(0, 0) == 0
+          && NpcMeetMath.FightersOut(6, 1) == 6, "a group of fighters only keeps one at home: never left with nobody and ended under them");
         C(NpcMeetMath.CalmRelation > 0 && NpcMeetMath.ClashRelation < NpcMeetMath.BackDownRelation && NpcMeetMath.BackDownRelation < 0 && NpcMeetMath.CalmGoodwill > 0,
             "talked down they are less bitter and thankful to the colony; a fight more bitter than backing down");
         C(NpcMeetMath.Relation(MeetKind.Evening) > NpcMeetMath.Relation(MeetKind.Call) && NpcMeetMath.Relation(MeetKind.Call) > 0 && NpcMeetMath.Relation(MeetKind.Trade) > 0
@@ -155,6 +160,12 @@ public static class NpcMeetTests
         C(all.Contains("InteractionDefOf.Insult") && all.Contains("MentalStateDefOf.SocialFighting"), "words come to blows only at the game's own chance for an insult, and are told");
         C(all.Contains("new LordJob_NpcClash(") && war.Contains("LordToil_DefendPoint") && war.Contains("Trigger_FractionPawnsLost"), "a fight is the game's own defend duty, a side breaking at half down");
         C(war.Contains("Visitors.ClearOfColony(mid, map)"), "a standoff never on the colony's own ground");
+        C(war.Contains("NpcMeetMath.FreshBlow(ms.lastAttackTargetTick, now, ended)") && Regex.Matches(war, @"book\.Pair\(m\.a, m\.b, true\)\.last = now;").Count == 2,
+            "a fight's end is kept, and only blows after it start another");
+        C(war.Contains("NpcMeetMath.FightersOut(ofHome.Count, staying)") && war.Contains("line.Remove(p)"), "someone stays with each group while its fighters are out");
+        C(war.Contains("p.jobs.EndCurrentJob(JobCondition.InterruptForced)") && war.Contains("enemyTarget = null"), "back with their own, the fight's blow is not struck after it is over");
+        C(theft.Contains("if (Taking(m)) return;"), "a theft is followed while the taker is still walking over to the thing");
+        C(meet.Contains("WindDown(book);") && war.Contains("internal static void WindDown(NpcMeeting m)"), "switched off with a fight or a fair under way: let go quietly, never left standing");
         C(war.Contains("p != s.Trader") && war.Contains("s.camp.sick"), "never a trader or a camp's sick in the line");
         C(Regex.IsMatch(war, @"camp\.Leave\(reason") && war.Contains("\"backedDown\"") && war.Contains("\"clashLost\""), "a beaten or backing camp breaks camp its own way");
         C(all.Contains("Catching.CatchingOf(") && all.Contains("Harm.On"), "a sickness passes only as the game shows it, with harm on");

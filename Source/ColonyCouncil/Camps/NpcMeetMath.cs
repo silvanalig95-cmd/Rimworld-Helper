@@ -225,6 +225,19 @@ namespace ColonyCouncil
         /// <summary>The hours a clash may run before both sides draw back.</summary>
         public const int ClashHours = 4;
 
+        /// <summary>
+        /// A blow between two groups at war that starts a fight of their own: struck within the last hour, and after the last
+        /// fight between them ended (<paramref name="lastEnded"/>), so the blows of a fight just drawn or won never start the
+        /// next one.
+        /// </summary>
+        public static bool FreshBlow(int struckAt, int now, int lastEnded) => struckAt >= now - 2500 && struckAt > lastEnded;
+
+        /// <summary>
+        /// How many of a group's fighters go out to a fight: all of them while someone else of the group stays with it, else
+        /// all but one, so the group itself (a camp, the visitors' own group) is never left with nobody and ended under them.
+        /// </summary>
+        public static int FightersOut(int fighters, int othersStaying) => othersStaying > 0 ? Math.Max(0, fighters) : Math.Max(0, fighters - 1);
+
         /// <summary>At most this many of each side stand in the line.</summary>
         public const int MostFighters = 6;
 

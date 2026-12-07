@@ -40,6 +40,7 @@ namespace ColonyCouncil
     public class JobDriver_NpcMeet : JobDriver
     {
         private bool arrived;
+        [Unsaved] private readonly NpcLeaving leaving = new NpcLeaving();
 
         private Pawn Other => job.targetA.Thing as Pawn;
 
@@ -62,6 +63,8 @@ namespace ColonyCouncil
             bool fight = job.def == NpcMeetDefOf.Rimfolk_NpcStand || job.def == NpcMeetDefOf.Rimfolk_NpcCalm;
             this.FailOn(() => pawn.Map == null || !fight && MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
             if (WithOne) this.FailOn(() => Other == null || Other.Dead || !Other.Spawned || Other.Map != pawn.Map || Other.Downed);
+            // Their group has set off: they go with it (a thing the colony judged handed back first).
+            if (job.def != NpcMeetDefOf.Rimfolk_NpcHandBack) this.FailOn(() => leaving.Now(pawn));
             yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
             var stay = ToilMaker.MakeToil("NpcMeet");
             stay.initAction = () =>
