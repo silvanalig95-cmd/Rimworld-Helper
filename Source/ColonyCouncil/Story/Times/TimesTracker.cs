@@ -23,6 +23,9 @@ namespace ColonyCouncil
         public List<int> marks;
         public List<string> came;
         public string picture;
+        /// <summary>Its story: its cause (variant), what its cause named, its turning point and how it went, how it ended, the time it came of; none in an older save.</summary>
+        public string variant, cause, turn, outcome, followed;
+        public int turnTick = -1;
 
         public void ExposeData()
         {
@@ -36,6 +39,12 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref marks, "marks", LookMode.Value);
             Scribe_Collections.Look(ref came, "came", LookMode.Value);
             Scribe_Values.Look(ref picture, "picture");
+            Scribe_Values.Look(ref variant, "variant");
+            Scribe_Values.Look(ref cause, "cause");
+            Scribe_Values.Look(ref turn, "turn");
+            Scribe_Values.Look(ref turnTick, "turnTick", -1);
+            Scribe_Values.Look(ref outcome, "outcome");
+            Scribe_Values.Look(ref followed, "followed");
         }
     }
 
@@ -63,7 +72,10 @@ namespace ColonyCouncil
     /// before it (its follows) and by the colony's leaning and the setting's; a quiet time comes now and then, and chance
     /// can turn the choice. A stage moves on by what has happened (the player, 6 December 2026: "as long as its story
     /// takes"), with a floor and a cap so nothing hangs. Under Rise and Fall the arc's trouble is the time and its phases its
-    /// stages. What leans while it runs is <see cref="Times"/>.
+    /// stages. What leans while it runs is <see cref="Times"/>. Each time has a cause (its variant, chosen from what the save
+    /// holds: TimesCauses), which says which events lean and in what order; its story has a turning point in its heart and
+    /// an ending read from what happened; and what one time leaves leans the next (docs/the-times-proposals.md, "Built:
+    /// variants, storylines, sequences").
     /// </summary>
     public class TimesTracker : GameComponent
     {
@@ -100,6 +112,21 @@ namespace ColonyCouncil
         public List<int> marks = new List<int>();
         public List<string> came = new List<string>();
         public string picture;
+        /// <summary>
+        /// Its story: its cause (a variant of the time, TimeVariant), the name its cause gives ({CAUSE}: a people, a town, a
+        /// beast), the time it came of, its story's length against the time's, its turning point (when, and whether the
+        /// colony held or was hurt) and how it ended. None in an older save: the time is then its plain form.
+        /// </summary>
+        public string variant, cause, followed, turn, outcome;
+        public float length = 1f;
+        public int turnTick = -1;
+        /// <summary>What the save held as it began, to read what happened since: the colony's dead, the raids on it, the people's goodwill.</summary>
+        public int deathsAt, raidsAt, goodwillAt;
+        /// <summary>Hard times in a row (TimesStoryMath.BadRun), the last time's cause and how its story ended: what the next follows from.</summary>
+        public int badRun;
+        public string lastVariant, lastOutcome;
+        /// <summary>Where its cause's sign was left on the map, for the opening's message (not saved).</summary>
+        [Unsaved] public LookTargets signLook;
 
         /// <summary>The times kept, for the History page's timeline and the Chronicle's seasons (the choice reads only the last).</summary>
         public const int MaxHistory = 24;
@@ -160,6 +187,9 @@ namespace ColonyCouncil
                 return def;
             }
         }
+
+        /// <summary>Its cause, or null for its plain form.</summary>
+        public TimeVariant Variant => variant == null ? null : Def?.Variant(variant);
 
         // ================= The seam =================
 
@@ -256,8 +286,10 @@ namespace ColonyCouncil
                 End(TimesMath.EndCap, now);
                 return;
             }
-            var spec = d.Spec(stage);
+            var spec = TimesStoryMath.Scaled(d.Spec(stage), length);
             if (spec != null && spec.endsWhen.Contains(TimesMath.EndSickWell) && AnySick()) sickSeen = true;
+            // The turning point: the event that marks it came, or the heart ran long without.
+            if (stage == 1 && turnTick < 0 && TimesStoryMath.TurnDue(cameHeart, TurnAt(d), Days(now - stageTick), d.heart, length)) Turn(now, true);
             float quiet = Days(now - Math.Max(lastOwnTick, stageTick));
             string ending = TimesMath.StageEnd(spec, Days(now - stageTick), stageDays, cameHeart, cameAfter, quiet, WorldEnds(spec));
             if (ending == null) return;
@@ -265,6 +297,63 @@ namespace ColonyCouncil
             int next = TimesMath.NextStage(stage, d.StageSpecs);
             if (next < 0) End(ending, now);
             else SetStage(next, now);
+        }
+
+        /// <summary>How many of its heart's events make its turning point: its cause's, two for its plain form, none for a quiet time.</summary>
+        private int TurnAt(TimesDef d) => d.key == TimesMath.Quiet ? 0 : Variant?.turnAt ?? 2;
+
+        /// <summary>The story's turning point: when, and whether the colony held or was hurt so far; told (a message, the Chronicle) unless it came unseen as the heart ended.</summary>
+        private void Turn(int now, bool tell)
+        {
+            turnTick = now;
+            turn = TimesStoryMath.TurnOutcome(current, Tally());
+            Version++;
+            if (tell) TimesShow.TurnCame(this);
+        }
+
+        /// <summary>How its story ended, read as its heart ends (a turning point it never had is recorded first, unseen).</summary>
+        private void Close(int now)
+        {
+            if (current == null || outcome != null) return;
+            if (current != TimesMath.Quiet && turnTick < 0 && stage >= 1) Turn(now, false);
+            outcome = TimesStoryMath.Ending(current, heartEnding, turn, Tally());
+        }
+
+        /// <summary>What happened since it began, read off the save: the colony's dead and the raids on it, the people's goodwill, who is sick, what rages, what was done.</summary>
+        public TimeTally Tally()
+        {
+            var t = new TimeTally();
+            try
+            {
+                var rec = Find.StoryWatcher?.statsRecord;
+                t.deaths = Math.Max(0, (rec?.colonistsKilled ?? 0) - deathsAt);
+                t.raids = Math.Max(0, (rec?.numRaidsEnemy ?? 0) - raidsAt);
+                t.goodwill = people != null && !people.defeated && !people.IsPlayer ? people.PlayerGoodwill - goodwillAt : 0;
+                foreach (var map in Homes.All)
+                {
+                    foreach (var p in Homes.People(map))
+                        if (p?.health?.hediffSet != null && p.health.hediffSet.hediffs.Any(h => h?.def != null && h.def.makesSickThought))
+                            t.sick++;
+                    if (BeastsRage(map)) t.raging++;
+                    if (Strange(map)) t.strange++;
+                }
+                t.fed = !(WorldSituations.Instance?.Running.Any(x => x.def?.kind == "hunger" || x.def?.kind == "scarcity") ?? false) && Homes.All.All(Fed);
+                var book = WorshipBook.Instance;
+                if (book != null) t.answers = book.prayers.Count(p => p != null && p.tick >= startTick) + book.offerings.Count(o => o != null && o.chosen >= startTick);
+                var mem = FactionMemory.Instance;
+                if (mem?.deeds != null)
+                    foreach (var d in mem.deeds)
+                    {
+                        if (d == null || d.tick < startTick) continue;
+                        if (d.kind == "traded") t.traded++;
+                        else if (d.side == DeedSide.Favor) t.kind++;
+                    }
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("the times: what happened", e);
+            }
+            return t;
         }
 
         /// <summary>The world's ends of a stage that hold now (only those it can end by).</summary>
@@ -388,10 +477,10 @@ namespace ColonyCouncil
                 if (d.key == TimesMath.Quiet || d.key == coming || !ModsFit(d)) continue;
                 if (d.about == TimesMath.AboutPeople && PeopleFor(d, grievanceOf) == null) continue;
                 if (d.about == TimesMath.AboutGod && godKey == null) continue;
-                float score = TimesMath.Score(d.chosenBy, TimesMath.Reason(d.chosenBy, w, d.subjects), TimesMath.Follow(last?.follows, d.key, lastEnding), w.theme);
+                float score = TimesMath.Score(d.chosenBy, TimesMath.Reason(d.chosenBy, w, d.subjects), TimesMath.Follow(last?.follows, d.key, lastEnding, lastOutcome, lastVariant), w.theme);
                 if (score > 0f) cands.Add((d.key, score));
             }
-            string key = TimesMath.Choose(cands, lastKey, Rand.Value, Rand.Value, Rand.Value);
+            string key = TimesMath.Choose(cands, lastKey, Rand.Value, Rand.Value, Rand.Value, TimesStoryMath.QuietChance(badRun));
             if (key == null || TimesDef.ByKey(key) == null)
             {
                 nextTick = now + (int)(Rand.Range(TimesMath.GapMin, TimesMath.GapMax) * GenDate.TicksPerDay);
@@ -482,10 +571,11 @@ namespace ColonyCouncil
         }
 
         /// <summary>A time that needs a mod or DLC comes only with one of them.</summary>
-        public static bool ModsFit(TimesDef d)
+        public static bool ModsFit(TimesDef d) => d != null && ModsFit(d.chosenBy?.mods);
+
+        /// <summary>Any of these mods or DLCs is on (none named: any game).</summary>
+        public static bool ModsFit(List<string> mods)
         {
-            var mods = d?.chosenBy?.mods;
-            if (d == null) return false;
             if (mods == null || mods.Count == 0) return true;
             foreach (var m in mods)
                 if (People.ModActive(m))
@@ -495,8 +585,11 @@ namespace ColonyCouncil
 
         // ================= Start, stage, end =================
 
-        /// <summary>Begins a time (at <paramref name="at"/>, or its first stage); a dev tool's start reads the world as a choice would.</summary>
-        public void Start(string key, int now, int at = -1, bool byArc = false, string godKey = null, Faction grievanceOf = null)
+        /// <summary>
+        /// Begins a time (at <paramref name="at"/>, or its first stage) with its cause (<paramref name="variantKey"/>, else
+        /// chosen from what the save holds); a dev tool's start reads the world as a choice would.
+        /// </summary>
+        public void Start(string key, int now, int at = -1, bool byArc = false, string godKey = null, Faction grievanceOf = null, string variantKey = null)
         {
             var d = TimesDef.ByKey(key);
             if (d == null) return;
@@ -515,8 +608,57 @@ namespace ColonyCouncil
             people = d.about == TimesMath.AboutPeople ? PeopleFor(d, grievanceOf ?? MostReason()) : s?.ctx?.faction;
             if (d.about == TimesMath.AboutGod && godKey == null) ReadWorld(out godKey, out _);
             god = d.about == TimesMath.AboutGod ? godKey : null;
+            // What it came of: the last time leads to it (its follows), or a long run of hard ones asks for a quiet time.
+            var lastDef = TimesDef.ByKey(lastKey);
+            bool cameOf = lastKey != null && lastKey != key
+                          && (TimesMath.Follow(lastDef?.follows, key, lastEnding, lastOutcome, lastVariant) > 0f || key == TimesMath.Quiet && badRun >= TimesStoryMath.MendingRun);
+            followed = cameOf ? lastKey : null;
+            // Its cause, from what the save holds and what the last time left; its story's length, what its cause names.
+            var home = Homes.Seat ?? Find.AnyPlayerHomeMap;
+            var v = d.Variant(variantKey) ?? ChooseVariant(d, home, cameOf ? TimesMath.FollowVariant(lastDef?.follows, key, lastEnding, lastOutcome, lastVariant) : null);
+            variant = v?.key;
+            length = TimesStoryMath.Length(v, Rand.Value);
+            cause = TimesCauses.Name(v?.cause, home, ref people);
+            var rec = Find.StoryWatcher?.statsRecord;
+            deathsAt = rec?.colonistsKilled ?? 0;
+            raidsAt = rec?.numRaidsEnemy ?? 0;
+            goodwillAt = people != null && !people.defeated && !people.IsPlayer ? people.PlayerGoodwill : 0;
+            turnTick = -1;
+            turn = outcome = null;
+            picture = v?.picture.NullOrEmpty() == false ? v.picture : null;
+            // What is seen of its cause on the map (a dead animal, trampled brush, smoke): the opening's message looks at it.
+            ThingDef race = null;
+            signLook = byArc ? null : TimesSigns.Show(v?.sign, home, out race);
+            if (race != null)
+            {
+                picture = TimesShowMath.RacePrefix + race.defName;
+                cause ??= race.label;
+            }
             SetStage(at >= 0 && d.Spec(at) != null && !d.Spec(at).skip ? at : TimesMath.NextStage(-1, d.StageSpecs), now);
-            if (Prefs.DevMode) Log.Message("[Rimfolk] the times: " + key + " began" + (byArc ? " (Rise and Fall's arc)" : "") + (people != null ? ", about " + people.Name : "") + ".");
+            signLook = null;
+            if (Prefs.DevMode)
+                Log.Message("[Rimfolk] the times: " + key + (variant != null ? " (" + variant + ")" : "") + " began" + (byArc ? " (Rise and Fall's arc)" : "") + (people != null ? ", about " + people.Name : "")
+                            + (followed != null ? ", after " + followed : "") + ".");
+        }
+
+        /// <summary>Its cause: each of the time's variants weighed by its reasons in the save (TimesCauses), the one the last time named more.</summary>
+        private TimeVariant ChooseVariant(TimesDef d, Map home, string named)
+        {
+            if (d?.variants == null || d.variants.Count == 0) return null;
+            var signals = TimesCauses.Signals(this, home, people);
+            var kinds = new HashSet<string>();
+            var ws = WorldSituations.Instance;
+            if (ws != null)
+                foreach (var x in ws.Running)
+                    if (x.def?.kind != null)
+                        kinds.Add(x.def.kind);
+            int quarter = StoryDirection.Quarter(null);
+            bool hard = home != null && (home.mapTemperature.SeasonalTemp <= -8f || home.mapTemperature.SeasonalTemp >= 35f);
+            var scored = new List<(string, float)>();
+            foreach (var v in d.variants)
+                if (v != null && ModsFit(v.mods))
+                    scored.Add((v.key, TimesStoryMath.VariantScore(v, quarter, hard, kinds, signals, named)));
+            return d.Variant(TimesStoryMath.ChooseVariant(scored, Rand.Value));
         }
 
         private static Faction MostReason()
@@ -531,11 +673,12 @@ namespace ColonyCouncil
         {
             var d = Def;
             if (d == null || at < 0) return;
+            if (at == 2 && stage != 2) Close(now);
             int from = stage;
             stage = at;
             stageTick = now;
             TimesShowMath.Mark(marks, at, now);
-            stageDays = TimesMath.StageDays(d.Spec(at), Rand.Value);
+            stageDays = TimesMath.StageDays(TimesStoryMath.Scaled(d.Spec(at), length), Rand.Value);
             cameAfter = 0;
             sickSeen = false;
             stageQuarter = StoryDirection.Quarter(null);
@@ -547,13 +690,23 @@ namespace ColonyCouncil
         public void End(string ending, int now)
         {
             if (current == null) return;
+            Close(now);
+            // Cut off at its height by the cap: its ending is told here, as it would have been as its after began.
+            if (stage == 1 && ending == TimesMath.EndCap && current != TimesMath.Quiet) TimesShow.Ended(this);
             history.Add(new TimeRecord
             {
-                key = current, start = startTick, end = now, ending = ending, people = people, peopleName = people?.Name, arc = arc, marks = marks, came = came, picture = picture
+                key = current, start = startTick, end = now, ending = ending, people = people, peopleName = people?.Name, arc = arc, marks = marks, came = came, picture = picture,
+                variant = variant, cause = cause, turn = turn, turnTick = turnTick, outcome = outcome, followed = followed
             });
             while (history.Count > MaxHistory) history.RemoveAt(0);
             lastKey = current;
             lastEnding = heartEnding ?? ending;
+            lastVariant = variant;
+            lastOutcome = outcome;
+            badRun = TimesStoryMath.BadRun(badRun, current);
+            variant = cause = followed = turn = outcome = null;
+            turnTick = -1;
+            length = 1f;
             current = null;
             stage = -1;
             people = null;
@@ -579,9 +732,10 @@ namespace ColonyCouncil
             var e = EventSubjects.Of(def);
             if (e?.subjects != null) TimesMath.Note(t.seen, e.subjects);
             var d = t.Def;
-            if (d == null || t.stage < 0 || Times.Belongs(def, d, t.god) < TimesMath.StoryWeight) return;
+            var cause = t.Variant;
+            if (d == null || t.stage < 0 || Times.Belongs(def, d, t.god, cause) < TimesMath.StoryWeight) return;
             t.lastOwnTick = Find.TickManager.TicksGame;
-            string st = Times.StageOf(def);
+            string st = Times.StageOf(def, cause);
             if (st == TimesMath.After) t.cameAfter++;
             else if (st != TimesMath.Early) t.cameHeart++;
             TimesShow.Came(t, def, map, t.lastOwnTick);
@@ -634,8 +788,17 @@ namespace ColonyCouncil
                               + (lastOwnTick >= 0 ? ", the last " + Days(now - lastOwnTick).ToString("0.0") + " days ago" : ", none yet") + ".");
                 sb.AppendLine("  About: " + (people?.Name ?? "no people") + ", " + (god ?? "no god") + ", the situation " + situationId + "; ends by " + string.Join(", ", d?.Spec(stage)?.endsWhen ?? new List<string>())
                               + "; holding now: " + string.Join(", ", WorldEnds(d?.Spec(stage))) + ".");
+                sb.AppendLine("  Its story: " + (variant ?? "plain form") + (cause != null ? " (" + cause + ")" : "") + ", length " + length.ToString("0.00")
+                              + (followed != null ? ", came of " + followed : "") + "; turning point " + (turnTick >= 0 ? Days(now - turnTick).ToString("0.0") + " days ago, " + turn : "not yet")
+                              + (outcome != null ? "; ended " + outcome : "") + ".");
+                var tally = Tally();
+                sb.AppendLine("  Since it began: " + tally.deaths + " of ours dead, " + tally.raids + " raids, goodwill " + tally.goodwill.ToStringWithSign() + ", " + tally.sick + " sick, "
+                              + tally.raging + " homes with beasts raging, " + (tally.fed ? "fed" : "short of food") + ", " + tally.answers + " prayers and offerings, " + tally.kind
+                              + " good turns, " + tally.traded + " trades.");
                 sb.AppendLine("  People say: " + Times.Line(out _));
             }
+            sb.AppendLine("  Hard times in a row: " + badRun + " (a quiet time next at " + (TimesStoryMath.QuietChance(badRun) * 100f).ToString("0") + "%); the last's cause " + (lastVariant ?? "-")
+                          + ", ended " + (lastOutcome ?? "-") + ".");
             sb.AppendLine("  The colony leans: " + string.Join(", ", Leanings.Select(k => k + " " + (leaning.TryGetValue(k, out float v) ? v : 0f).ToString("0.00"))) + ".");
             sb.AppendLine("  Came lately: " + (seen.Count == 0 ? "nothing" : string.Join(", ", seen.OrderByDescending(kv => kv.Value).Select(kv => kv.Key + " " + kv.Value.ToString("0.0")))) + ".");
             var w = ReadWorld(out var godKey, out var grievanceOf);
@@ -643,11 +806,13 @@ namespace ColonyCouncil
             sb.AppendLine("  The next by the world now (" + (grievanceOf?.Name ?? "no people with reason") + ", " + (godKey ?? "no god wanting much") + "):");
             foreach (var d in DefDatabase<TimesDef>.AllDefsListForReading)
             {
-                float reason = TimesMath.Reason(d.chosenBy, w, d.subjects), follow = TimesMath.Follow(last?.follows, d.key, current != null ? null : lastEnding);
+                float reason = TimesMath.Reason(d.chosenBy, w, d.subjects), follow = current != null ? 0f : TimesMath.Follow(last?.follows, d.key, lastEnding, lastOutcome, lastVariant);
                 sb.AppendLine("    " + d.key + ": reason " + reason.ToString("0.00") + ", follows " + follow.ToString("0.00") + ", weight " + TimesMath.Score(d.chosenBy, reason, follow, w.theme).ToString("0.00")
                               + (ModsFit(d) ? "" : " (its mods are off)"));
             }
-            sb.AppendLine("  Before: " + (history.Count == 0 ? "none" : string.Join("; ", history.Select(h => h.key + " " + Days(h.start).ToString("0") + "-" + Days(h.end).ToString("0") + " (" + h.ending + (h.peopleName != null ? ", " + h.peopleName : "") + ")"))) + ".");
+            sb.AppendLine("  Before: " + (history.Count == 0 ? "none" : string.Join("; ", history.Select(h => h.key + (h.variant != null ? ":" + h.variant : "") + " " + Days(h.start).ToString("0") + "-" + Days(h.end).ToString("0")
+                                                                                                          + " (" + h.ending + (h.outcome != null ? ", " + h.outcome : "") + (h.peopleName != null ? ", " + h.peopleName : "")
+                                                                                                          + (h.followed != null ? ", after " + h.followed : "") + ")"))) + ".");
             return sb.ToString();
         }
 
@@ -680,6 +845,19 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref marks, "marks", LookMode.Value);
             Scribe_Collections.Look(ref came, "came", LookMode.Value);
             Scribe_Values.Look(ref picture, "picture");
+            Scribe_Values.Look(ref variant, "variant");
+            Scribe_Values.Look(ref cause, "cause");
+            Scribe_Values.Look(ref followed, "followed");
+            Scribe_Values.Look(ref turn, "turn");
+            Scribe_Values.Look(ref outcome, "outcome");
+            Scribe_Values.Look(ref length, "length", 1f);
+            Scribe_Values.Look(ref turnTick, "turnTick", -1);
+            Scribe_Values.Look(ref deathsAt, "deathsAt");
+            Scribe_Values.Look(ref raidsAt, "raidsAt");
+            Scribe_Values.Look(ref goodwillAt, "goodwillAt");
+            Scribe_Values.Look(ref badRun, "badRun");
+            Scribe_Values.Look(ref lastVariant, "lastVariant");
+            Scribe_Values.Look(ref lastOutcome, "lastOutcome");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 history ??= new List<TimeRecord>();
@@ -693,6 +871,9 @@ namespace ColonyCouncil
                     current = null;
                     stage = -1;
                 }
+                // A cause the time no longer has (a def changed): its plain form.
+                if (variant != null && Variant == null) variant = null;
+                if (!(length > 0f)) length = 1f;
                 defFor = null;
                 Version++;
             }

@@ -270,7 +270,25 @@ public static class OutsiderTalkTests
         .Concat(RenownMath.Tags()).Concat(new[] { RenownMath.WasRenownedTag })
         // The times the region is in (Story/Times/TimesShowMath.cs): time:war, time:war:heart, time:theirs.
         .Concat(TimesShowMath.AllTags)
+        // Their stories (Story/Times/TimesStoryMath.cs): time:beasts:madness, time:war:turned, time:war:end:feud.
+        .Concat(TimesStoryTags())
         .ToHashSet();
+
+    /// <summary>The tags of the times' stories, from the times' defs: each cause, each turning point, each ending.</summary>
+    private static IEnumerable<string> TimesStoryTags()
+    {
+        string root = Directory.GetCurrentDirectory();
+        while (root != null && !Directory.Exists(Path.Combine(root, "Defs", "RoomTemplateDefs"))) root = Path.GetDirectoryName(root);
+        if (root == null) yield break;
+        foreach (var d in XDocument.Load(Path.Combine(root, "Defs", "TimesDefs", "Rimfolk_Times.xml")).Root!.Elements("ColonyCouncil.TimesDef"))
+        {
+            string key = (string)d.Element("key");
+            foreach (var li in d.Element("variants")?.Elements("li") ?? Enumerable.Empty<XElement>()) yield return TimesStoryMath.VariantTag(key, (string)li.Element("key"));
+            if (key == TimesMath.Quiet) continue;
+            yield return TimesStoryMath.TurnedTag(key);
+            foreach (var e in TimesStoryMath.EndingsOf(key)) yield return TimesStoryMath.EndingTag(key, e);
+        }
+    }
 
     private static IEnumerable<string> Expand(string prefix, string words) => words.Split(' ').Select(w => prefix + w);
 
@@ -292,7 +310,7 @@ public static class OutsiderTalkTests
         // A pact or a truce with their people (Diplomacy/FactsPacts.cs).
         "PACTWITH", "TRUCEWITH",
         // The people a time is about (Text/Facts/FactsWorld.cs, TimesTold).
-        "TIMEPEOPLE",
+        "TIMEPEOPLE", "TIMECAUSE",
         // Captives and envoys (Diplomacy/FactsRansom.cs).
         "CAPTOR", "ENVOY", "OURENVOY",
         // Feasts with guests (Diplomacy/FactsFeast.cs).

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
@@ -35,12 +36,33 @@ namespace ColonyCouncil
         public float godHands;
         /// <summary>Its heart's tilt of a storyteller's category choice toward threats (a war's only; 1 for none).</summary>
         public float threatTilt = 1f;
+        /// <summary>
+        /// One of the player's favourite times (the weather's year, the old powers, the beasts, sickness): few events of their
+        /// own, so they lean further (TimesStoryMath.MaxLeanFar), still within the setting's share of a draw.
+        /// </summary>
+        public bool leanFar;
+        /// <summary>
+        /// Its forms, each by its cause (TimeVariant): why it comes, which events lean and in what order, how long its story
+        /// runs, what is seen on the map as it begins. One is chosen as it begins, from what the save holds; a time from an
+        /// older save has none and is its plain form.
+        /// </summary>
+        public List<TimeVariant> variants = new List<TimeVariant>();
 
         [Unsaved] private TimeStageSpec[] stages;
 
         public IList<TimeStageSpec> StageSpecs => stages ??= new[] { early, heart, after };
 
         public TimeStageSpec Spec(int stage) => stage >= 0 && stage < 3 ? StageSpecs[stage] : null;
+
+        /// <summary>One of its forms by its key, or null (its plain form).</summary>
+        public TimeVariant Variant(string variantKey)
+        {
+            if (variantKey == null || variants == null) return null;
+            foreach (var v in variants)
+                if (v != null && v.key == variantKey)
+                    return v;
+            return null;
+        }
 
         /// <summary>What people say in a stage, with the people it is about named.</summary>
         public string Line(int stage, string people)
@@ -88,6 +110,39 @@ namespace ColonyCouncil
             foreach (var f in follows ?? new List<TimeFollow>())
                 if (f?.time == null || !TimesMath.Keys.Contains(f.time))
                     yield return "a time follows by no key: " + f?.time;
+            foreach (var f in follows ?? new List<TimeFollow>())
+            {
+                if (f == null) continue;
+                var next = f.time == null ? null : ByKey(f.time);
+                if (!f.variant.NullOrEmpty() && next != null && next.Variant(f.variant) == null)
+                    yield return "a follow names a cause the next time does not have: " + f.time + " " + f.variant;
+                if (!f.fromVariant.NullOrEmpty() && Variant(f.fromVariant) == null) yield return "a follow after a cause this time does not have: " + f.fromVariant;
+                if (!f.ending.NullOrEmpty() && !TimesMath.IsEnd(f.ending) && Array.IndexOf(TimesStoryMath.EndingsOf(key), f.ending) < 0)
+                    yield return "a follow after an ending this time does not have: " + f.ending;
+            }
+            var seenVariants = new HashSet<string>();
+            foreach (var v in variants ?? new List<TimeVariant>())
+            {
+                if (v == null) continue;
+                if (!TimesStoryMath.VariantKeyValid(v.key)) yield return "a cause needs a key that is not a stage's: " + v.key;
+                else if (!seenVariants.Add(v.key)) yield return "two causes with one key: " + v.key;
+                foreach (var g in v.signals ?? new List<string>())
+                    if (!TimesStoryMath.IsSignal(g))
+                        yield return "a cause reads an unknown signal: " + g;
+                foreach (var e in v.events ?? new List<TimeVariantEvent>())
+                    if (e?.incident == null || TimesMath.StageIndex(e.stage) < 0)
+                        yield return "a cause's event needs a name and a stage: " + e?.incident;
+                foreach (var sw in v.subjects ?? new List<TimeSubjectWeight>())
+                    if (sw?.subject == null || !EventSubjects.All.Contains(sw.subject))
+                        yield return "a cause's subject that isn't one of EventSubjects.All: " + sw?.subject;
+                foreach (var r in v.raises ?? new List<TimeRaise>())
+                    if (r?.key == null || !StoryWaysMath.IsKey(r.key) || StoryWaysMath.IsHarm(r.key) && r.factor > 1f)
+                        yield return "a cause's raise of no lever, or above 1 on a hurt: " + r?.key;
+                if (v.lengthMin <= 0f || v.lengthMax < v.lengthMin) yield return "a cause's length runs backwards: " + v.key;
+                if (!v.sign.NullOrEmpty() && Array.IndexOf(TimesStoryMath.SignKinds, v.sign) < 0) yield return "a cause's sign is unknown: " + v.sign;
+                if (!v.cause.NullOrEmpty() && Array.IndexOf(TimesStoryMath.CauseKinds, v.cause) < 0) yield return "a cause names an unknown kind: " + v.cause;
+                if (!TimesStoryMath.PictureValid(v.picture)) yield return "a cause's picture is unknown: " + v.picture;
+            }
             if (godHands < 0f || godHands > 1f) yield return "godHands is 0 to 1";
             if (threatTilt < 1f || threatTilt > TimesMath.MaxThreatTilt) yield return "the threats' tilt is 1 to " + TimesMath.MaxThreatTilt;
         }

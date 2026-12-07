@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The causes of the times the player cares most about (the weather's year, the old powers, the beasts, sickness), as
+    visitors and traders bring the news of them (Story/Times/TimesStoryMath.cs; Text/Facts/FactsWorld.cs, TimesTold):
+    time:KEY:CAUSE while a time with that cause runs, {TIMECAUSE} what the cause named (a town, the great beast). The plain
+    talk of each time is in Rimfolk_OutsiderTalks_Times.xml. The writing is a trial of the flavour style (the player,
+    7 December 2026), kept in this file on its own so a plainer pass is easy. The format is described at the top of
+    Rimfolk_OutsiderTalks_Greetings.xml. People talking, one sentence a line, what they saw on their own road.
+  -->
+
+  <!-- ================= The weather's year ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_TimesStory_Weather_Drought</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:weather:drought</when>
+    <lines>
+      <li>[them] The wells are low all along the road, and the farmers are praying for rain.</li>
+      <li>[us] It's the same here.</li>
+      <li>[them] Let's hope it breaks before the fields dry out for good.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_TimesStory_Weather_Wet</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:weather:wet</when>
+    <lines>
+      <li>[them] We had to wait for the river to go down before we could cross.</li>
+      <li>[us] The rain hasn't let up here either.</li>
+      <li>[them] Everyone on the road is soaked through and sick of it.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_TimesStory_Weather_Winter</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:weather:winter</when>
+    <lines>
+      <li>[them] The cold came early on the road, and it's been hard going ever since.</li>
+      <li>[us] Come and warm up by the fire.</li>
+      <li>[them] I won't say no to that.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= The old powers ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_TimesStory_OldPowers_Ruins</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:oldpowers:ruins</when>
+    <lines>
+      <li>[them] They say someone dug into an old place in this region, and nobody's slept well since.</li>
+      <li>[us] We've heard the talk too.</li>
+      <li>[them] Some things are better left in the ground.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_TimesStory_OldPowers_Machines</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:oldpowers:machines</when>
+    <lines>
+      <li>[them] We kept well away from some old machines moving out on the plain.</li>
+      <li>[us] Were they coming this way?</li>
+      <li>[them] I didn't stay to find out.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= The beasts ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_TimesStory_Beasts_Madness</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:beasts:madness</when>
+    <lines>
+      <li>[them] Our hunters say some sickness is turning the animals mad around here.</li>
+      <li>[us] We've heard the same.</li>
+      <li>[them] Keep your animals in, a mad one will go for anything that moves.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_TimesStory_Beasts_Great</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:beasts:great</when>
+    <lines>
+      <li>[them] Every herd we passed was running the same way, away from where the {TIMECAUSE} was seen.</li>
+      <li>[us] Did you see it yourselves?</li>
+      <li>[them] No, and I'm glad of it.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <!-- ================= Sickness ================= -->
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_TimesStory_Sickness_Roads</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:sickness:roads</when>
+    <lines>
+      <li>[them] We didn't stop at {TIMECAUSE} on the way, there's sickness there.</li>
+      <li>[us] Thank you for that.</li>
+      <li>[them] Some traders did stop, and they're the ones spreading it.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+  <ColonyCouncil.OutsiderTalkDef>
+    <defName>Rimfolk_OT_TimesStory_Sickness_Refugees</defName>
+    <topic>times</topic>
+    <uses>chat</uses>
+    <when>time:sickness:refugees</when>
+    <lines>
+      <li>[them] The roads are full of people fleeing {TIMECAUSE}, and many of them are sick.</li>
+      <li>[us] We've had some knock at our door.</li>
+      <li>[them] Help them if you can, but keep the sick ones apart.</li>
+    </lines>
+  </ColonyCouncil.OutsiderTalkDef>
+
+</Defs>

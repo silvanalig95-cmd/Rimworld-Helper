@@ -13,8 +13,10 @@ namespace ColonyCouncil
     /// History strip: the dot in the time's colour by its stage, the game's own picture beside its words, what people say
     /// on hover, a click to the History page's timeline. That timeline: the times kept along one track by the clock, each
     /// a bar of its stages (early lighter, the heart in full, the after faded) with its picture above, the colony's years
-    /// marked beneath; then each time as a card, newest first, with its stages' days and the events of its own beneath it.
-    /// The Chronicle's season headings open with the times of that season. Never a meter or a countdown.
+    /// marked beneath, its turning point a mark on its bar, a time that came of the one before it joined to it; then each
+    /// time as a card, newest first, with why it came, what it came of, its stages' days, its turning point and how it
+    /// ended, and the events of its own beneath it, each with how it followed from the cause. The Chronicle's seasons each
+    /// open with a heading, with the times of that season. Never a meter or a countdown.
     /// </summary>
     [StaticConstructorOnStartup]
     public static class TimesStrip
@@ -128,6 +130,7 @@ namespace ColonyCouncil
             Widgets.DrawBoxSolid(new Rect(left + width, lineY - 5f, 2f, 11f), UiKit.Gold);
             UiKit.LabelFit(new Rect(left + width + 5f, lineY - 8f, 36f, 16f), nowWord, UiKit.Gold, GameFont.Tiny);
             float picRight = float.MinValue;
+            Rect last = default;
             for (int i = 0; i < shown.Count; i++)
             {
                 var s = shown[i];
@@ -136,6 +139,12 @@ namespace ColonyCouncil
                 foreach (var (stage, sx, sw) in TimesShowMath.Segments(s.stretches, bar.x, bar.width))
                     UiKit.RoundBox(new Rect(sx, bar.y, Mathf.Max(1f, sw), bar.height), TimesShow.StageTone(s.tone, stage), UiKit.WithAlpha(UiKit.Ink, 0.08f), SkinMath.RadiusSmall);
                 if (s.running) Widgets.DrawBoxSolidWithOutline(bar.ExpandedBy(1f), Color.clear, UiKit.WithAlpha(UiKit.Gold, 0.7f), 1);
+                // Its turning point, a mark on its bar where it came.
+                if (s.turnTick >= s.start && s.end > s.start)
+                    TurnMark(new Vector2(bar.x + bar.width * Mathf.Clamp01((s.turnTick - s.start) / (float)(s.end - s.start)), bar.center.y), s.tone);
+                // A time that came of the one before it, joined to it beneath the bars.
+                if (i > 0 && TimesStoryMath.Linked(s.followed, shown[i - 1].key)) Link(last, bar);
+                last = bar;
                 // Its picture above where there is room; else the bar alone, its words on hover.
                 float px = bar.x + Mathf.Max(0f, (bar.width - PicSide) / 2f);
                 if (px >= picRight + 2f)
@@ -149,7 +158,29 @@ namespace ColonyCouncil
             }
         }
 
-        private static float CardHeight(TimeShown s) => 24f + 18f + s.came.Count * CameH + 8f;
+        /// <summary>A turning point's mark: a small ring in ink with the time's colour inside.</summary>
+        private static void TurnMark(Vector2 c, Color tone)
+        {
+            UiKit.DiscFill(new Rect(c.x - 4f, c.y - 4f, 8f, 8f), UiKit.Ink);
+            UiKit.DiscFill(new Rect(c.x - 2.5f, c.y - 2.5f, 5f, 5f), tone);
+        }
+
+        /// <summary>Two bars joined beneath: down from the one before, across, up into the one that came of it.</summary>
+        private static void Link(Rect from, Rect to)
+        {
+            var col = UiKit.WithAlpha(UiKit.Gold, 0.75f);
+            float y = from.yMax + 2f, x0 = Mathf.Max(from.x + 2f, from.xMax - 6f), x1 = Mathf.Min(to.xMax - 2f, to.x + 6f);
+            if (x1 <= x0) return;
+            Widgets.DrawBoxSolid(new Rect(x0, from.yMax, 1f, 3f), col);
+            Widgets.DrawBoxSolid(new Rect(x0, y, x1 - x0 + 1f, 1f), col);
+            Widgets.DrawBoxSolid(new Rect(x1, to.yMax, 1f, 3f), col);
+        }
+
+        /// <summary>Its story's rows on the card: why it came, what it came of, its turning point, how it ended.</summary>
+        private static int StoryRows(TimeShown s) =>
+            (s.why.NullOrEmpty() ? 0 : 1) + (s.cameOf.NullOrEmpty() ? 0 : 1) + (s.turnText.NullOrEmpty() ? 0 : 1) + (s.endText.NullOrEmpty() ? 0 : 1);
+
+        private static float CardHeight(TimeShown s) => 24f + 18f + (StoryRows(s) + s.came.Count) * CameH + 8f;
 
         /// <summary>
         /// One time: its pill, when it ran and for how many days; its stages as a bar with their days beside it; the events
@@ -171,15 +202,44 @@ namespace ColonyCouncil
             float bw = Mathf.Min(180f, inner * 0.35f);
             foreach (var (stage, sx, sw) in TimesShowMath.Segments(s.stretches, x, bw))
                 UiKit.RoundBox(new Rect(sx, y + 4f, Mathf.Max(1f, sw), 7f), TimesShow.StageTone(s.tone, stage), UiKit.WithAlpha(UiKit.Ink, 0.08f), SkinMath.RadiusSmall);
+            if (s.turnTick >= s.start && s.end > s.start) TurnMark(new Vector2(x + bw * Mathf.Clamp01((s.turnTick - s.start) / (float)(s.end - s.start)), y + 7.5f), s.tone);
             UiKit.LabelFit(new Rect(x + bw + 10f, y, inner - bw - 10f, 16f), StagesLine(s), UiKit.Faint, GameFont.Tiny);
             y += 18f;
-            // What came of it, by day.
+            // Its story: why it came, what it came of, its turning point, how it ended.
+            y = StoryRow(x, y, inner, "CC_Times_Card_Why", s.why, null, s.tone);
+            y = StoryRow(x, y, inner, "CC_Times_Card_CameOf", s.cameOf, null, s.tone);
+            y = StoryRow(x, y, inner, "CC_Times_Card_Turn", s.turnText, s.turnTick >= 0 ? MainTabWindow_Council.DayString(s.turnTick) : null, s.tone, true);
+            y = StoryRow(x, y, inner, "CC_Times_Card_End", s.endText, null, s.tone);
+            // What came of it, by day, and how each followed from its cause.
             foreach (var c in s.came)
             {
                 UiKit.DiscFill(new Rect(x + 4f, y + CameH / 2f - 2.5f, 5f, 5f), TimesShow.StageTone(s.tone, c.stage));
-                UiKit.LabelFit(new Rect(x + 14f, y, inner - 14f, CameH), MainTabWindow_Council.DayString(c.tick) + ": " + TimesShow.CameLabel(c), UiKit.Ink, GameFont.Tiny);
+                string label = MainTabWindow_Council.DayString(c.tick) + ": " + TimesShow.CameLabel(c);
+                string how = TimesShow.HowItFollows(s, c.stage);
+                if (!how.NullOrEmpty()) label += " " + ("(" + how + ")").Colorize(UiKit.Faint);
+                var row = new Rect(x + 14f, y, inner - 14f, CameH);
+                UiKit.LabelFit(row, label, UiKit.Ink, GameFont.Tiny);
+                if (!how.NullOrEmpty()) TooltipHandler.TipRegion(row, TimesShow.CameLabel(c) + ": " + how);
                 y += CameH;
             }
+        }
+
+        private static readonly Dictionary<string, string> rowWords = new Dictionary<string, string>();
+
+        /// <summary>One row of its story: its word in faint ink ("Why", "Came of"), the words beside it, the whole on hover.</summary>
+        private static float StoryRow(float x, float y, float inner, string wordKey, string text, string when, Color tone, bool turn = false)
+        {
+            if (text.NullOrEmpty()) return y;
+            if (!rowWords.TryGetValue(wordKey, out var word)) rowWords[wordKey] = word = wordKey.Translate().Resolve();
+            if (when != null) word += ", " + when;
+            float ww = Mathf.Min(UiKit.KeptWidth(word, GameFont.Tiny) + 6f, inner * 0.35f);
+            if (turn) TurnMark(new Vector2(x + 4.5f, y + CameH / 2f), tone);
+            else UiKit.DiscFill(new Rect(x + 3f, y + CameH / 2f - 1.5f, 3f, 3f), UiKit.Faint);
+            var r = new Rect(x + 14f, y, inner - 14f, CameH);
+            UiKit.LabelFit(new Rect(r.x, y, ww, CameH), word, UiKit.Faint, GameFont.Tiny);
+            UiKit.LabelFit(new Rect(r.x + ww + 4f, y, r.width - ww - 4f, CameH), text, UiKit.Ink, GameFont.Tiny);
+            TooltipHandler.TipRegion(r, word + ": " + text);
+            return y + CameH;
         }
 
         /// <summary>The card's pill: the time's name rather than its stage's words.</summary>
@@ -202,7 +262,7 @@ namespace ColonyCouncil
 
         public const float SeasonHeadH = 26f;
 
-        /// <summary>A season's heading in the Chronicle: its name, then the times that ran in it as pills.</summary>
+        /// <summary>A season's heading in the Chronicle: its name, then the times that ran in it as pills (none for a season without one).</summary>
         public static void SeasonHead(Rect r, int season, List<TimeShown> times)
         {
             // Over the Chronicle's line: the heading's own ground, a thin rule in the heading's colour on top.

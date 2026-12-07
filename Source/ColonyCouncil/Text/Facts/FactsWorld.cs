@@ -132,13 +132,18 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The time the region is in (Story/Times/), as people tell it on the road and in letters: time:war and
-        /// time:war:heart; time:theirs when it is about the speaker's own people; that people's name as {TIMEPEOPLE}.
+        /// time:war:heart; its cause, its turn and how it ended (time:beasts:madness, time:war:turned, time:war:end:feud);
+        /// time:theirs when it is about the speaker's own people; that people's name as {TIMEPEOPLE}, what its cause named as
+        /// {TIMECAUSE}.
         /// </summary>
         private static void TimesTold(FactSet f, Faction p)
         {
             if (!TimesShow.Told(out string key, out int stage, out Faction people)) return;
             float h = stage == 1 ? 2f : 1.5f;
             foreach (var t in TimesShowMath.Tags(key, stage)) f.Tag(t, h);
+            foreach (var t in TimesShow.ToldStory()) f.Tag(t, h + 0.5f);
+            string cause = TimesShow.CauseNow();
+            if (!cause.NullOrEmpty()) f.Value("TIMECAUSE", cause);
             if (people != null)
             {
                 if (p != null && people == p) f.Tag(TimesShowMath.TheirsTag, 2.5f);

@@ -172,19 +172,17 @@ namespace ColonyCouncil
                 int day = e.tick / GenDate.TicksPerDay;
                 bool firstOfDay = day != lastDay;
                 lastDay = day;
-                // A season opens with the times that ran in it (Story/Times/), above its newest line and its summaries.
+                // Every season opens with its heading (the player, 7 December 2026: "every Chronicle season gets the heading
+                // row"), with the times that ran in it (Story/Times/) as pills where it had any, above its newest line.
                 int season = TimesShow.SeasonOf(e.tick, offset);
                 if (season != lastSeason)
                 {
                     lastSeason = season;
                     var times = TimesShow.OfSeason(season, offset);
-                    if (times.Count > 0)
-                    {
-                        if (y + TimesStrip.SeasonHeadH >= scroll.y && y <= scroll.y + outRect.height)
-                            TimesStrip.SeasonHead(new Rect(0f, y, width, TimesStrip.SeasonHeadH), season, times);
-                        y += TimesStrip.SeasonHeadH;
-                        firstOfDay = true;
-                    }
+                    if (y + TimesStrip.SeasonHeadH >= scroll.y && y <= scroll.y + outRect.height)
+                        TimesStrip.SeasonHead(new Rect(0f, y, width, TimesStrip.SeasonHeadH), season, times);
+                    y += TimesStrip.SeasonHeadH;
+                    firstOfDay = true;
                 }
                 // Who the line is about, by their face (or the people it names by their icon), before its words.
                 var mark = UiKitCouncilColony.MarkOf(e, colonists);

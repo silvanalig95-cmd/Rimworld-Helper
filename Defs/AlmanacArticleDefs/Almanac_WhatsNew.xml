@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.449.0</version>
+        <date>7 December 2026</date>
+        <title>The times have their reasons</title>
+        <points>
+          <li>Every time now has a cause, 38 in all: a war of vengeance or over food, beasts gone mad or starving after a long winter, a fever season or sickness brought by refugees. The opening names it, and where it fits a sign of it is found on the map first, such as a dead animal at the edge of the map, trampled brush or ash and smoke.</li>
+          <li>A time turns at its height by what has happened so far, held or hurt, and ends in one of its own ways: a war in peace, defeat, a halt or a feud, a sickness passed or leaving scars, the beasts calmed, costly or still about.</li>
+          <li>Times follow from each other: a long winter can lead to starving beasts, a drought to a failed harvest, a war to the hard years after it, and a hard time that ended well to plenty. After a run of hard times a quiet time to mend is more likely. Nothing is forced; the chances only lean.</li>
+          <li>The History card shows why a time came, what came of it, its turning point and how it ended, and each event with how it follows from the cause; the track draws a line from each time to the one it came of.</li>
+          <li>Your answers: the four favourite kinds of time lean further when you pick one, the end of a time has its own message, and every Chronicle season has its heading row.</li>
+          <li>The times' talk, messages and Chronicle lines are written in a more storytelling style as a trial; tell us if it reads oddly and a plainer version will follow.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.448.3</version>
         <date>7 December 2026</date>
         <title>Your answers: a switch and a cheaper gift</title>

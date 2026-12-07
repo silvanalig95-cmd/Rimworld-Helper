@@ -112,6 +112,48 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Done (7 December 2026, the player's request of that day; released 0.449.0): the times' causes, storylines and
+  sequences.** The player: "Please work on enhancing the times also, with further variants/"storylines"/sequences
+  added", and that a time should have "some thought behind them, why certain things happen, and I guess also in what
+  sequence and order". `docs/the-times-proposals.md`, "Built: variants, storylines, sequences", has the whole of it. In
+  short: each of the eleven times has causes (38 in all: the `variants` of `Defs/TimesDefs/Rimfolk_Times.xml`), chosen by
+  weight and by reasons read from the save (`TimesCauses.Signals`: the land's temperature and rain, when the game last
+  sent a blight, a fire, a flood, a mad animal, a comet, mechanoids or a ship chunk, a great beast on the land, the
+  peoples' deeds of the last thirty days and their town within twelve tiles, the region's world events, towns rising or
+  falling, the times before); every cause can come without a reason and is the likeliest of its time with its own. A
+  cause leans its own events at their stages (one mad animal early, the packs at the heart), sets the time's length (0.7
+  to 1.4 of its own), its turning point and what it names (`{CAUSE}`: a town, a people, the great beast, the animal found
+  dead). The opening names the cause with a sign on the map where it fits (`TimesSigns`: a dead animal at the edge,
+  brush trampled flat in a line, ash and smoke, with Quiet Wonders' flies, footprints, smoke and embers, the game's own
+  puffs without it); with no fit place the words say only what people say (`Tell_unseen`). A turning point in the heart
+  reads what has happened so far (`TimesStoryMath.TurnOutcome`: held, or hurt), and the after's own events come a little
+  sooner once turned; the ending reads it all (`Ending`: a war in peace, beaten, stopped or a feud; sickness passed or
+  left scars; the beasts calmed, cost lives or still about; two for each other time but the quiet). One time leads to the next by
+  its `follows` (a cause or an ending of this one; weighted, never forced: a followed cause four times as likely); a run
+  of hard times makes a quiet one likelier (a quarter after one, up to three fifths after four), most often "a time to
+  mend" after two. The player's three answers: the four favourites lean further (`leanFar`: at light up to six times for
+  their own events, seven usual, eight strong; a narrow favourite at light 23% of a draw before, 33% now, a typical time
+  34%, never past the setting's share), the after has its own short message with its ending, and every Chronicle season
+  has its heading row. Each beat is a message (behind "Say when a time begins"), a Chronicle line, a row on the History
+  card (Why, Came of, Turning point, How it ended; each event with how it follows from the cause), a link on the track
+  from the time it came of, the colonists' talk (`Rimfolk_Pool_SayTimesStories`, 155 lines), outsiders' talk (9 pieces)
+  and the facts (`time:<key>:<cause>`, `time:<key>:turned`, `time:<key>:end:<ending>`, `TIMECAUSE`). A typical year sees
+  about three times, one in five of them quiet. **The words are a trial of the flavour style** (the player, 7 December
+  2026: "We can try a more creative one as you normally do, but we might have to revert back to a more descriptive one
+  instead if it still sounds weird and AI generated"), kept in three files of their own so a plainer pass is easy:
+  `Languages/English/Keyed/Rimfolk_Times_Stories.xml`, `Defs/FlavorPoolDefs/Rimfolk_Times_Stories_Say.xml`,
+  `Defs/OutsiderTalkDefs/Rimfolk_OutsiderTalks_Times_Stories.xml`. Files: `Story/Times/TimesStoryMath.cs` (pure, linked
+  into Tools/Tests), `TimesCauses.cs`, `TimesSigns.cs`; hooks in `TimesTracker.cs`, `Times.cs`, `TimesDef.cs`,
+  `TimesMath.cs`, `TimesShow.cs`, `TimesShowMath.cs`, `UI/Region/TimesStrip.cs`, `UI/ChroniclePanel.cs`,
+  `Immersion/StateSpeech.cs`, `Text/Facts/FactsWorld.cs`; the DefValidator knows `{CAUSE}` and `{TIMECAUSE}`. Saved:
+  values only (a time's variant, cause, what it followed, its turn, the turn's tick, its outcome; the tracker's length,
+  the deaths, raids and goodwill at the start, the run of hard times, the last cause and outcome); no new collection, and
+  an old save's time loads as the plain form. Nothing runs per tick. Preview: `docs/the-times-preview.png`
+  (`Tools/times_preview.py`: a linked run of four times, a turning point, the beats' messages, the card's rows, the
+  Chronicle with every season's heading). Almanac: "The times" on the storytellers' page. **Not tried in the game**: the
+  signs' places on a real map (the edge cell, the line of trampled brush, the ash), whether the reasons read from a real
+  save pick the causes one would expect, and how the turning point's timing feels. Tests: TimesTests, TimesShowTests,
+  OutsiderTalkTests, ImmersionTests, FactsTests.
 - **Fixed (7 December 2026, released 0.448.2; found by a review of the new code of 0.446.0, the colony's people for
   hire): three slips in hiring out the colony's own people.** A posting set no skill hoped for, so whoever answered it
   judged the work against 0 and it came out good almost every time (pay, goodwill, keepsakes); taking an answer now sets
@@ -1956,6 +1998,8 @@ most sense." So, in this order, three builds at a time:
     save shows as one stretch "before it was written down". The engine's choosing and leaning are unchanged (no bug
     found there). An Almanac section "The times" on the storytellers' page. Preview: `docs/the-times-preview.png`
     (`Tools/times_preview.py`). Not seen in the game.
+  - **Done (7 December 2026, the times part 4, the player's request; released 0.449.0): causes, storylines and
+    sequences.** The entry near the top ("the times' causes, storylines and sequences").
 - **To do when the player asks (6 December 2026, propose first): the colony's own people hired out as contractors.**
   The player: "On the other side of the hire contracts, in the sense of me hiring contracts, could be that also I get
   requests or can put up my own columnists as contractors, right, to make some money. Also for to-do list."

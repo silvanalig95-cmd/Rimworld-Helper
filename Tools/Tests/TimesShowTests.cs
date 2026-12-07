@@ -11,7 +11,10 @@ using ColonyCouncil;
 /// TimesShow.cs, UI/Region/TimesStrip.cs). The tags the talk reads; the words for each time and stage, plain, in people's
 /// words, a time of signs never naming a god; when a stage's beginning is told; what a time keeps of the events that came;
 /// its stretches by stage, an older save's undivided; the seasons; the History page's timeline laid out; the weather's
-/// glyphs; the colonists', the visitors' and the letters' lines for every time; and the seams where it is shown.
+/// glyphs; the colonists', the visitors' and the letters' lines for every time; and the seams where it is shown. The
+/// stories: each cause's words, its turning point's and endings', a war's in every age's form, the opening that names what
+/// the map shows and the one for when it shows nothing; the colonists' and visitors' talk of them; the beats shown on the
+/// History card, the track, the Chronicle.
 /// </summary>
 public static class TimesShowTests
 {
@@ -42,7 +45,8 @@ public static class TimesShowTests
 
         C(TimesShowMath.Tell(-1, 0) == TimesTell.Message && TimesShowMath.Tell(-1, 1) == TimesTell.Message && TimesShowMath.Tell(0, 1) == TimesTell.Message,
             "a time's beginning and its turn to the height are a message");
-        C(TimesShowMath.Tell(1, 2) == TimesTell.News && TimesShowMath.Tell(-1, 2) == TimesTell.News, "its after a smaller line in the evening's news");
+        C(TimesShowMath.Tell(1, 2) == TimesTell.Message && TimesShowMath.Tell(-1, 2) == TimesTell.Message,
+            "its after a short message of its own, with how its story ended (the player, 7 December 2026)");
         C(TimesShowMath.Tell(1, 1) == TimesTell.None && TimesShowMath.Tell(2, 1) == TimesTell.None && TimesShowMath.Tell(1, 0) == TimesTell.None && TimesShowMath.Tell(0, -1) == TimesTell.None,
             "nothing for the same stage again or a step back");
 
@@ -217,8 +221,8 @@ public static class TimesShowTests
         C(tracker.Contains("TimesShow.Turned(this, from, at);") && tracker.Contains("TimesShowMath.Mark(marks, at, now);") && tracker.Contains("TimesShow.Came(t, def, map, t.lastOwnTick);"),
             "a stage's beginning told and marked, the time's own events kept");
         C(tracker.Contains("public const int MaxHistory = 24;"), "two dozen times kept for the timeline");
-        C(show.Contains("Tell.Message(NewsKind.World, Importance.Notable") && show.Contains("Tell.Minor(NewsKind.World") && show.Contains("public static bool Says => Times.On && (S?.timesSay ?? true);"),
-            "the messages, behind the setting");
+        C(show.Contains("Tell.Message(NewsKind.World, Importance.Notable") && !show.Contains("Tell.Minor(") && show.Contains("public static bool Says => Times.On && (S?.timesSay ?? true);"),
+            "the messages, the after's too, behind the setting");
         C(!Regex.IsMatch(show + Src("UI/Region/TimesStrip.cs"), @"\b(Gods|GodBook|GodWill|God)\.") , "the gods unseen: nothing of theirs is read for the showing");
         C(Src("CouncilSettings.cs").Contains("public bool timesSay = true;") && Src("CouncilSettings.cs").Contains("Scribe_Values.Look(ref timesSay, \"timesSay\", true);"),
             "the setting, on by default");
@@ -230,10 +234,120 @@ public static class TimesShowTests
           && Src("UI/ChroniclePanel.cs").Contains("TimesShow.OfSeason(season, offset)"), "the History page's strip and timeline, the Chronicle's seasons");
         C(!Regex.IsMatch(show + Src("Story/Times/TimesShowMath.cs"), @"\b(Tick|TickRare|TickLong|GameComponentTick)\s*\("), "no work on a tick of its own");
 
+
+        // ================= The stories' words (a trial of the flavour style, in files of their own) =================
+
+        var stories = XDocument.Load(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_Times_Stories.xml")).Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
+        var timesDefs = XDocument.Load(Path.Combine(root, "Defs", "TimesDefs", "Rimfolk_Times.xml")).Root!.Elements("ColonyCouncil.TimesDef").ToList();
+        var causes = timesDefs.ToDictionary(d => (string)d.Element("key")!, d => d.Element("variants")?.Elements("li").ToList() ?? new List<XElement>());
+        string VKey(XElement li) => (string)li.Element("key")!;
+        foreach (var kv in causes)
+        {
+            var need = TimesStoryMath.StoryKeysFor(kv.Key, kv.Value.Select(VKey)).ToList();
+            need.AddRange(kv.Value.Where(li => li.Element("sign") != null).Select(li => TimesStoryMath.VariantKey(kv.Key, VKey(li), TimesStoryMath.UnseenPart)));
+            var miss = need.Where(x => !stories.ContainsKey(x)).ToList();
+            C(miss.Count == 0, $"{kv.Key}: each cause's name, why, pill, opening, height, turn and how its events follow, the turning point and the endings ({string.Join(", ", miss.Take(6))})");
+        }
+        C(stories.Keys.Where(k => k.StartsWith("CC_Times_V_")).All(k => causes.Any(kv => kv.Value.Any(li => k.StartsWith(TimesStoryMath.VariantKey(kv.Key, VKey(li), ""))))),
+            "no words for a cause that does not exist");
+        foreach (var k in new[] { "CC_Times_Card_Why", "CC_Times_Card_CameOf", "CC_Times_Card_Turn", "CC_Times_Card_End", "CC_Times_Why", "CC_Times_CameOf", "CC_Times_TurnLine", "CC_Times_EndLine", "CC_Times_Cause_none" })
+            C(stories.ContainsKey(k), "the word " + k);
+        C(TimesStoryMath.CauseKinds.All(k => stories.ContainsKey("CC_Times_Cause_" + k)), "each kind of cause has its words when the save gave no name");
+        C(stories.Values.All(v => !v.Contains('!') && !v.Contains('—')), "the stories' words: no exclamation mark, no em dash");
+        C(stories.Where(kv => kv.Key.EndsWith("_Pill")).All(kv => kv.Value.Contains("{") || kv.Value.Length <= 26), "each cause's and ending's pill short");
+        C(stories.Where(kv => !kv.Key.StartsWith("CC_Times_Card_")).All(kv => !Regex.IsMatch(kv.Value, @"\d")), "no count or clock in a story's words");
+        C(stories.Where(kv => kv.Key.Contains("_signs_")).All(kv => !Regex.IsMatch(kv.Value, @"\bgods?\b", RegexOptions.IgnoreCase)), "a time of signs' causes are what people saw and believe, never a god");
+        C(stories.Values.All(v => Regex.Matches(v, @"\{(\w+)\}").Select(m => m.Groups[1].Value).All(h => new[] { "PEOPLE", "CAUSE", "ACAUSE", "WHY", "TIME", "TURN", "END" }.Contains(h))),
+            "only the people, the cause and the story's rows are filled in");
+        C(stories.Where(kv => kv.Key.StartsWith("CC_Times_V_war_") && !kv.Key.EndsWith("_Came_early") && !kv.Key.EndsWith("_Came_heart") && !kv.Key.EndsWith("_Came_after")
+                              && !kv.Key.EndsWith("_Pill")).All(kv => kv.Value.Contains("{PEOPLE}")),
+            "a war's causes name its people");
+        foreach (var w in causes[TimesMath.War].Select(VKey))
+            foreach (var part in new[] { "Tell_early", "Tell_heart" })
+                foreach (var age in new[] { "tribal", "industrial" })
+                    C(stories.ContainsKey(TimesStoryMath.AgeKey(TimesStoryMath.VariantKey(TimesMath.War, w, part), age)), $"a war's {w} {part} in a {age} people's form (every age)");
+        foreach (var kv in causes)
+            foreach (var li in kv.Value.Where(li => li.Element("sign") != null))
+            {
+                string v = VKey(li);
+                string opening = stories[TimesStoryMath.VariantKey(kv.Key, v, "Tell_early")], unseen = stories[TimesStoryMath.VariantKey(kv.Key, v, TimesStoryMath.UnseenPart)];
+                C(Regex.IsMatch(opening, @"\b(found|[Ss]moke|ash|trampled)\b") && !Regex.IsMatch(unseen, @"\b(found|[Ss]moke|ash|trampled)\b"),
+                    $"{kv.Key} {v}: its opening says what is seen on the map, and the one for when no place was found does not");
+            }
+        C(causes.SelectMany(kv => kv.Value.Where(li => (string?)li.Element("sign") == "carcass").Select(li => stories[TimesStoryMath.VariantKey(kv.Key, VKey(li), "Tell_early")])).All(t => t.Contains("{CAUSE}"))
+          && Src("Story/Times/TimesTracker.cs").Contains("cause ??= race.label;"),
+            "a dead animal's opening names the animal that lies there");
+
+        // ================= The colonists' talk of the stories =================
+
+        var spool = XDocument.Load(Path.Combine(root, "Defs", "FlavorPoolDefs", "Rimfolk_Times_Stories_Say.xml")).Descendants("ColonyCouncil.FlavorPoolDef").Single(d => d.Element("defName")?.Value == StoriesSay);
+        var storyLines = spool.Element("lines")!.Elements().SelectMany(t => t.Elements("li")).Select(e => e.Value).ToList();
+        var storyTags = new HashSet<string>(TimesShowMath.AllTags);
+        foreach (var kv in causes)
+        {
+            foreach (var li in kv.Value) storyTags.Add(TimesStoryMath.VariantTag(kv.Key, VKey(li))!);
+            if (kv.Key == TimesMath.Quiet) continue;
+            storyTags.Add(TimesStoryMath.TurnedTag(kv.Key)!);
+            foreach (var e in TimesStoryMath.EndingsOf(kv.Key)) storyTags.Add(TimesStoryMath.EndingTag(kv.Key, e)!);
+        }
+        List<string[]> Alts(string line) => TagsOf(line).Select(t => t.Split('|')).ToList();
+        bool Fits(string line, string[] ctx) => Alts(line).All(a => a.Any(ctx.Contains));
+        bool StoryOwn(string t) => t.Split(':').Length >= 3 && !TimesMath.Stages.Contains(t.Split(':')[2]);
+        C(Src("Story/Times/TimesShow.cs").Contains("StoryPool = \"" + StoriesSay + "\""), "the stories' talk has a pool of its own");
+        C(storyLines.Count >= 120 && storyLines.All(l => Alts(l).Count > 0 && Alts(l).All(a => a.All(storyTags.Contains))), $"every story line names a cause, turn or ending (and a stage) that exists ({storyLines.Count})");
+        C(storyLines.All(l => Alts(l).Any(a => a.All(StoryOwn))), "every story line is about a cause, a turn or an ending, not only a stage");
+        var gaps = new List<string>();
+        foreach (var kv in causes)
+            foreach (var li in kv.Value)
+            {
+                string v = TimesStoryMath.VariantTag(kv.Key, VKey(li))!;
+                foreach (int s in TimesShowMath.StagesOf(kv.Key))
+                    if (!storyLines.Any(l => Fits(l, TimesShowMath.Tags(kv.Key, s).Append(v).ToArray()))) gaps.Add(v + "@" + s);
+            }
+        foreach (var k in TimesMath.Keys.Where(k => k != TimesMath.Quiet))
+        {
+            string t = TimesStoryMath.TurnedTag(k)!;
+            if (!storyLines.Any(l => TagsOf(l).Contains(t) && Fits(l, TimesShowMath.Tags(k, 1).Append(t).ToArray()))) gaps.Add(t);
+            foreach (var e in TimesStoryMath.EndingsOf(k))
+                if (!storyLines.Any(l => TagsOf(l).Contains(TimesStoryMath.EndingTag(k, e)!))) gaps.Add(k + " " + e);
+        }
+        C(gaps.Count == 0, "the colonists have a line for every cause at every stage, every turning point and every ending: " + string.Join(", ", gaps));
+        C(storyLines.All(l => Regex.Matches(l, @"\{(\w+)\}").Select(m => m.Groups[1].Value).All(h => h == "PEOPLE" || h == "CAUSE")), "only the people and the cause are filled in");
+        var namesCause = new HashSet<string>(causes.SelectMany(kv => kv.Value.Where(li => li.Element("cause") != null && (string?)li.Element("cause") != "people")
+            .Select(li => TimesStoryMath.VariantTag(kv.Key, VKey(li))!)));
+        C(storyLines.Where(l => l.Contains("{CAUSE}")).All(l => TagsOf(l).Any(namesCause.Contains)), "{CAUSE} only in the lines of a cause that always names one (a town, the great beast)");
+        C(storyLines.Where(l => TagsOf(l).Any(t => t.StartsWith("time:signs"))).All(l => !Regex.IsMatch(l, @"\bgods?\b", RegexOptions.IgnoreCase)), "the talk of signs names no god");
+        C(Src("Immersion/StateSpeech.cs").Contains("TimesShow.StoryPool") && Src("Immersion/StateSpeech.cs").Contains("said.args.Add((TimesShow.CauseNow() ?? \"\").Named(\"CAUSE\"));"),
+            "the stories' own lines first where one fits, with the cause filled in");
+        var storyTalks = XDocument.Load(Path.Combine(root, "Defs", "OutsiderTalkDefs", "Rimfolk_OutsiderTalks_Times_Stories.xml")).Descendants("ColonyCouncil.OutsiderTalkDef").ToList();
+        foreach (var k in new[] { TimesMath.Weather, TimesMath.OldPowers, TimesMath.Beasts, TimesMath.Sickness })
+            C(storyTalks.Count(t => (t.Element("when")?.Value ?? "").Split(',').Any(w => w.StartsWith("time:" + k + ":") && storyTags.Contains(w) && StoryOwn(w))) >= 2,
+                k + ": visitors bring news of its causes");
+        C(Src("Text/Facts/FactsWorld.cs").Contains("foreach (var t in TimesShow.ToldStory()) f.Tag(t, h + 0.5f);") && Src("Text/Facts/FactsWorld.cs").Contains("f.Value(\"TIMECAUSE\", cause);"),
+            "the visitors' and letters' facts know the cause");
+
+        // ================= The beats shown =================
+
+        string strip = Src("UI/Region/TimesStrip.cs");
+        C(show.Contains("public static void TurnCame(") && show.Contains("public static void Ended(") && show.Contains("AddChronicle(new ChronicleEntry(ChronicleKind.World"),
+            "each beat (the opening, the turning point, the ending) a short message and a Chronicle line");
+        C(tracker.Contains("TimesShow.TurnCame(this);") && tracker.Contains("TimesShow.Ended(this);") && tracker.Contains("TimesSigns.Show("), "the tracker tells its turn and ending, and shows its sign as it begins");
+        C(show.Contains("\"CC_Times_Why\"") && show.Contains("\"CC_Times_CameOf\"") && show.Contains("\"CC_Times_TurnLine\"") && show.Contains("\"CC_Times_EndLine\""),
+            "the tooltip's Why, Came of, Turning point, How it ended");
+        C(strip.Contains("\"CC_Times_Card_Why\"") && strip.Contains("\"CC_Times_Card_CameOf\"") && strip.Contains("\"CC_Times_Card_Turn\"") && strip.Contains("\"CC_Times_Card_End\"")
+          && strip.Contains("HowItFollows("), "the History card's rows, and each event under it with how it follows from the cause");
+        C(strip.Contains("TurnMark(") && strip.Contains("TimesStoryMath.Linked("), "the track marks a story's turning point on its bar and links a time to the one it came of");
+        string chron = Src("UI/ChroniclePanel.cs");
+        C(chron.Contains("TimesStrip.SeasonHead(new Rect(0f, y, width, TimesStrip.SeasonHeadH), season, times);") && !chron.Contains("if (times.Count > 0)"),
+            "every Chronicle season has its heading row, its times as pills where it had any");
+
         return n;
     }
 
     private const string TimesShowSay = "Rimfolk_Pool_SayTimes";
+
+    /// <summary>The colonists' talk of the times' stories (Defs/FlavorPoolDefs/Rimfolk_Times_Stories_Say.xml).</summary>
+    private const string StoriesSay = "Rimfolk_Pool_SayTimesStories";
 
     private static List<string> TagsOf(string line)
     {

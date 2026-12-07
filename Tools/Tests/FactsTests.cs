@@ -350,7 +350,7 @@ public static class FactsTests
         // The times the region is in (Story/Times/TimesShowMath.cs): their own pieces, said only while a time runs.
         || t.StartsWith(TimesShowMath.TagPrefix, StringComparison.Ordinal);
 
-    private static bool NewValue(string key) => FactsMath.TieKinds.Any(k => FactsMath.TieKey(k) == key) || FactsMath.RegionValues.Contains(key) || key == "TIMEPEOPLE";
+    private static bool NewValue(string key) => FactsMath.TieKinds.Any(k => FactsMath.TieKey(k) == key) || FactsMath.RegionValues.Contains(key) || key == "TIMEPEOPLE" || key == "TIMECAUSE";
 
     /// <summary>A piece names one of the new facts in its conditions or a line's.</summary>
     private static bool NamesNew(TalkPiece p)

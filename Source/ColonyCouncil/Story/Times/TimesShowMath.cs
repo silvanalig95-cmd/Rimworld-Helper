@@ -94,6 +94,21 @@ namespace ColonyCouncil
             return b == null ? new[] { a } : new[] { a, b };
         }
 
+        /// <summary>
+        /// The tags of a time's story beside the time's and its stage's: its cause (time:beasts:madness), its turn once its
+        /// heart has turned (time:war:turned), how it ended in its after (time:war:end:feud).
+        /// </summary>
+        public static string[] StoryTags(string key, int stage, string variant, bool turned, string ending)
+        {
+            var list = new List<string>(Tags(key, stage));
+            if (list.Count == 0) return list.ToArray();
+            string v = TimesStoryMath.VariantTag(key, variant), t = turned ? TimesStoryMath.TurnedTag(key) : null, e = TimesStoryMath.EndingTag(key, ending);
+            if (v != null) list.Add(v);
+            if (t != null) list.Add(t);
+            if (e != null) list.Add(e);
+            return list.ToArray();
+        }
+
         /// <summary>Every tag the talk may name: each time, each at its stages (a quiet time only at its heart), and theirs.</summary>
         public static IEnumerable<string> AllTags
         {
@@ -147,14 +162,15 @@ namespace ColonyCouncil
 
         /// <summary>
         /// How a stage's beginning is told (C1: "a short message when a time begins and when it turns to its height"): a
-        /// beginning and the turn to the heart as a message now; the after in the evening's colony news, smaller; nothing
-        /// for the same stage again or a step back (the arc's year turning).
+        /// beginning, the turn to the heart and the passing into its after each a short message of its own (the player, 7
+        /// December 2026: "a time passing into its after stage gets its own short message", with its ending's words);
+        /// nothing for the same stage again or a step back (the arc's year turning).
         /// </summary>
         public static TimesTell Tell(int from, int to)
         {
             if (to < 0 || to > 2) return TimesTell.None;
             if (from >= 0 && to <= from) return TimesTell.None;
-            return to == 2 ? TimesTell.News : TimesTell.Message;
+            return TimesTell.Message;
         }
 
         // ================= The colonists' talk =================

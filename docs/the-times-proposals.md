@@ -208,7 +208,8 @@ Preview: `docs/the-times-preview.png` (`python3 Tools/times_preview.py`).
    - The year letter names the times the colony went through that year and the one going on now.
    - A short message when a time begins and when it reaches its height, clickable when there is something to look at
      (the people's nearest town, a raging animal, someone sick, a strange thing). The after goes into the evening's
-     news. All of this sits behind the setting "Say when a time begins" (on by default).
+     news (since the stories below, a short message of its own with how it ended). All of this sits behind the setting
+     "Say when a time begins" (on by default).
 2. **The Region window.**
    - The World events strip and the History strip show the time now as a pill with its picture: the people's icon and
      colour for a war or a peoples' time, a weather glyph, the raging kind's own picture, the medicine for sickness,
@@ -220,11 +221,82 @@ Preview: `docs/the-times-preview.png` (`python3 Tools/times_preview.py`).
    - Each time keeps when its stages turned (`marks`), the events that came of it (`came`) and its picture; 24 times
      are kept. A time from before this has one undivided stretch.
 3. **The Chronicle.** Each season that had a time opens with a heading row and that season's times as pills, by the
-   stage they were in for most of it (the heart if it reached it).
+   stage they were in for most of it (the heart if it reached it). Since the stories below, every season has the heading.
 
 Choices made while building, open to the player: the begin and height messages on by default; the after only in the
 evening's news; a quiet time told too; the gods' book left as it is (the times of signs show only as what people say);
 24 times kept; season headings only for seasons that had a time.
+
+## Built: variants, storylines, sequences (7 December 2026)
+
+The player: "Please work on enhancing the times also, with further variants/"storylines"/sequences added", and then: "The
+times should also have kind of some thought behind them, why certain things happen, and I guess also in what sequence
+and order". Each time now has causes (its variants), a storyline inside its stages, and leads to the next by what it was
+and how it ended. Only events that already exist lean; the code is `Story/Times/TimesStoryMath.cs` (pure, tested),
+`TimesCauses.cs` (what the save gives), `TimesSigns.cs` (the sign on the map) and the tracker; the data is the
+`variants` and `follows` of `Defs/TimesDefs/Rimfolk_Times.xml`.
+
+1. **Causes (38).** A cause says why the time came, and so which events lean and in what order: its own events at their
+   stages (the first mad animal early, the packs at the heart), its subjects in place of the time's, its length (0.7 to
+   1.4 of the time's own), when its turning point comes, what it names ({CAUSE}: a town, a trader's people, the great
+   beast, the animal found dead) and its picture. It is chosen by its weight and its reasons, read from the save
+   (`TimesCauses.Signals`): the land's temperature and rainfall; the game's own record of when each event last came (a
+   blight, a fire, a flood, a mad animal, a comet, mechanoids, a ship chunk); a great beast on the land; the peoples'
+   deeds of the last thirty days (the colony killed theirs, they raided it, it traded with them) and their town within
+   twelve tiles; the region's world events by kind; towns rising or falling; the times before (after a war, after a hard
+   time, a run of hard ones). Every cause can come without a reason; with its own reasons it is the likeliest of its
+   time (tested).
+   - War: vengeance (the colony killed theirs), border (their town is near; smoke at the edge of the land), famine
+     (they are hungry), warlord (a new leader wants a name).
+   - Sickness: the cold months' fevers, the roads (traders from a sick town, named), bad water, the refugees (from a
+     falling town, named), the sick herds (a dead animal at the edge of the land).
+   - The beasts: madness (a dead animal), the starving winter (a dead grazer), the great beast (brush trampled flat in a
+     line from the edge; it names the beast on the land, a thrumbo by default), driven out by fire or flood (ash and
+     smoke).
+   - The weather's year: the year without rain, the long rains, the long winter, the stormy season.
+   - The old powers: what was dug up, the lights and the hum, the old machines, the restless dead (Anomaly's events).
+   - Hard years: the failed harvest, the closed roads, the hard years after a war.
+   - Signs: in the sky, shared dreams, in the land (only what people saw and believe, never a god).
+   - The sky falls: the comet's stones, the wreck, the fight above the clouds.
+   - Plenty: the good harvest, the open roads, a town's boom (named).
+   - The peoples: a town rising, a town failing (both named), the season of envoys.
+   - Quiet: a quiet time, a time to mend (after a run of hard times).
+2. **The storyline.** The opening names the cause (the message, with the sign on the map to click; the words never claim
+   a sign the map does not show: without a fit place the opening says only what people say). The turning point comes in
+   the heart, with its cause's count of heart events (a day in at least) or after two fifths of its heart's cap; it reads
+   what happened so far (`TimesStoryMath.TurnOutcome`: held, or hurt by a death, two sick, a beast raging on the land, a
+   strange thing, the stores short, the signs unanswered) and is said with it. Once turned, the after's events come on a
+   little sooner (the truce, the mourners, the salvage buyers). The ending reads what happened in all (`Ending`): a war
+   ends in peace (a truce), beaten (that people beaten), stopped (the raids stopped and no one died) or a feud; sickness
+   passed (no one died, fewer than two sick) or left scars; the beasts calmed, cost lives, or are still about (one still
+   raging); the weather eased or did damage; the strange went quiet or left a mark; the hard years eased or the hunger
+   lingers; the signs heeded or faded; the sky's salvage or its toll; trade did well or passed the colony by; the region
+   settled or unsettled. Each beat is a short message (behind "Say when a time begins"), a Chronicle line, a row on the
+   History card, the colonists' talk (`Rimfolk_Pool_SayTimesStories`, 155 lines) and the facts (`time:<key>:<cause>`,
+   `time:<key>:turned`, `time:<key>:end:<ending>`, `TIMECAUSE`), and is kept with the time (variant, cause, turn, its
+   tick, outcome, what it came of).
+3. **One time to the next.** The follows can name a cause the next time takes and come only after a cause or an ending
+   of this one, weighted, never forced (a followed cause is four times as likely; a followed time weighs more, and the
+   others still come): a long winter to the starving winter's beasts or the fever season, a drought to the beasts the
+   fire drove out or the failed harvest, the long rains to bad water; a hard year to a war over food, sick refugees or a
+   failing town when the hunger lingered, to the good harvest when it eased; a war to the hard years after it, to a
+   failing town or sick refugees after a feud, to open roads after peace; the sick herds to a failed harvest; madness to
+   the sick herds; the great beast to signs in the land; the ruins to shared dreams, the lights to signs in the sky; the
+   battle above to the old machines; a boom to a town rising, a rising town to a warlord, a failing one to closed roads.
+   A run of hard times makes a quiet time likelier (a quarter after one, up to three fifths after four), and after two or
+   more it is most often "a time to mend". The History track joins a time to the one it came of.
+4. **The player's answers.** The four favourites lean further (`leanFar`; at light up to six times for their own
+   events, seven usual, eight strong), so a narrow favourite reaches about a typical time's share, still never past the
+   setting's share (measured in TimesTests: a narrow time at light 23% of a draw before, 33% now, a typical time 34%). The
+   after has its own short message with its ending. Every Chronicle season has its heading row, with its times as pills
+   where it had any.
+
+The words of the stories are a trial of the flavour style (the player, 7 December 2026: "We can try a more creative one
+as you normally do, but we might have to revert back to a more descriptive one instead if it still sounds weird and AI
+generated"), kept in their own files so a plainer pass is easy: `Languages/English/Keyed/Rimfolk_Times_Stories.xml`,
+`Defs/FlavorPoolDefs/Rimfolk_Times_Stories_Say.xml`, `Defs/OutsiderTalkDefs/Rimfolk_OutsiderTalks_Times_Stories.xml`.
+A war's opening and height have a tribal and an industrial form (a spacer people's takes the industrial, a medieval
+people's the plain one). Old saves load a time with no cause as the plain form.
 
 ## Mods
 
