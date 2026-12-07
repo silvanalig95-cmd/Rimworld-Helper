@@ -31,6 +31,17 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.448.2</version>
+        <date>7 December 2026</date>
+        <title>The colony's people for hire, fixes</title>
+        <points>
+          <li>Fix: work you offered on the Hired help board was judged against no skill at all, so nearly every job counted as good work; it is now judged by what the answering people hope for.</li>
+          <li>Fix: a colonist already offered on the board could also be picked for a people's ask; now they are greyed as busy.</li>
+          <li>Fix: a hire-out contract could stay open forever after its last colonist came home; it now closes within the hour.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.448.1</version>
         <date>7 December 2026</date>
         <title>The gods, a first round of fixes</title>

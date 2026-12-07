@@ -5,6 +5,14 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The colony's people for hire, fixes
+
+*7 December 2026, version 0.448.2*
+
+- Fix: work you offered on the Hired help board was judged against no skill at all, so nearly every job counted as good work; it is now judged by what the answering people hope for.
+- Fix: a colonist already offered on the board could also be picked for a people's ask; now they are greyed as busy.
+- Fix: a hire-out contract could stay open forever after its last colonist came home; it now closes within the hour.
+
 ## The gods, a first round of fixes
 
 *7 December 2026, version 0.448.1*

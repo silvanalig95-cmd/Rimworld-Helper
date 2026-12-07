@@ -52,6 +52,8 @@ public static class ContractorsTests
         C(LendMath.PostDays.SequenceEqual(new[] { 3, 5, 7 }), "the colony offers its people for three, five or seven days");
         C(LendMath.Hoped(0) < LendMath.Hoped(1) && LendMath.Hoped(1) < LendMath.Hoped(3) && LendMath.Hoped(-4) == LendMath.Hoped(0) && LendMath.Hoped(9) == LendMath.Hoped(3),
             "a spacer town hopes for more skill than a tribe");
+        C(LendMath.HopedFor(0, 3) == LendMath.Hoped(3) && LendMath.HopedFor(0, 0) == LendMath.Hoped(0) && LendMath.HopedFor(7, 3) == 7,
+            "a posting is judged against what the answering people hope for, an ask against its own");
 
         // ================= The pay =================
 
@@ -252,6 +254,12 @@ public static class ContractorsTests
         C(src.Contains("QuietWondersFx.Show(") && src.Contains("FleckMaker"), "a piece mended shows on the map, with Quiet Wonders when it is on");
         C(src.Contains("HiredUi.Silver(") && src.Contains("HiredUi.Coin(") && src.Contains("UiKit.Portrait(") && src.Contains("HandsUi.SkillChip(") && src.Contains("HiredUi.People(")
           && src.Contains("DaysBar("), "the looks: silver and goods by their icons, portraits, skill chips, the people's icon and the trip's bar");
+        string lend = Read("Services", "Lend.cs");
+        C(lend.Contains("t.hoped = LendMath.HopedFor(t.hoped, Peoples.AgeOf(o.people));"), "a posting taken sets the skill hoped for, so good work is not near certain");
+        C(lend.Contains("if (Posted(p, except)) return W(\"CC_Lend_Why_Posted\"") && lend.Contains("r != except"),
+            "one put forward in a posting can't be sent to an ask, and the posting itself doesn't bar them");
+        C(Regex.IsMatch(lend, @"if \(Done\(t\)\) Finish\(c\);\r?\n\s*\}") && !lend.Contains("if (changed && Done(t)) Finish(c);"),
+            "the hour closes a contract whose last homecoming broke off");
         string terms = Read("Services", "LendBook.cs");
         foreach (var f in new[] { "work", "danger", "days", "wanted", "hoped", "town", "townName", "tile", "enemy", "campId", "who", "asking", "asked", "went", "fates", "outcomes",
                      "lines", "calledBack", "calledAt", "there", "mended", "outcome", "people", "kind", "score", "jobs", "last" })

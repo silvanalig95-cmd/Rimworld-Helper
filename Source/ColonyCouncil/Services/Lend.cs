@@ -141,9 +141,9 @@ namespace ColonyCouncil
             return null;
         }
 
-        /// <summary>Put forward in an open posting of the colony's.</summary>
-        public static bool Posted(Pawn p) =>
-            p != null && (Book?.requests.Any(r => r != null && r.Live && r.kind == HiredWork.Lend && !r.unasked && r.lend != null && r.lend.who.Contains(p)) ?? false);
+        /// <summary>Put forward in an open posting of the colony's (other than this one).</summary>
+        public static bool Posted(Pawn p, ServiceRequest except = null) =>
+            p != null && (Book?.requests.Any(r => r != null && r != except && r.Live && r.kind == HiredWork.Lend && !r.unasked && r.lend != null && r.lend.who.Contains(p)) ?? false);
 
         /// <summary>Why this one can't go to this work now, or null.</summary>
         public static string CantGo(Pawn p, Map home, LendWork k, ServiceRequest except = null)
@@ -154,7 +154,7 @@ namespace ColonyCouncil
             if (!p.Spawned || p.Map != home) return W("CC_Lend_Why_NotHome", p.Named("PAWN"));
             if (p.Downed || p.InMentalState || Harm.Sickbed(p)) return W("CC_Lend_Why_Unwell", p.Named("PAWN"));
             if (SeasonAway.AwayNow(p) || ContractOf(p) != null) return W("CC_Lend_Why_Busy", p.Named("PAWN"));
-            if (except == null && Posted(p)) return W("CC_Lend_Why_Posted", p.Named("PAWN"));
+            if (Posted(p, except)) return W("CC_Lend_Why_Posted", p.Named("PAWN"));
             int level = Level(p, k, out var used);
             if (level < 0) return W("CC_Lend_Why_Cannot", p.Named("PAWN"), (used?.label ?? "?").Named("SKILL"));
             if (Violent(k) && p.WorkTagIsDisabled(WorkTags.Violent)) return W("CC_Lend_Why_NoViolence", p.Named("PAWN"));
@@ -500,6 +500,8 @@ namespace ColonyCouncil
                 t.townName = town.Name;
                 t.tile = town.Tile.ToString();
             }
+            // A posting has no hoped skill of its own: the work is judged against what the people who answered hope for.
+            t.hoped = LendMath.HopedFor(t.hoped, Peoples.AgeOf(o.people));
             t.went = going.ToList();
             t.fates = going.Select(_ => LendTerms.Out).ToList();
             t.outcomes = going.Select(_ => -1).ToList();
@@ -1016,7 +1018,6 @@ namespace ColonyCouncil
         private static void Hour(ServiceContract c)
         {
             var t = c.lend;
-            bool changed = false;
             for (int i = 0; i < t.went.Count; i++)
             {
                 int fate = t.FateOf(i);
@@ -1032,7 +1033,6 @@ namespace ColonyCouncil
                 {
                     t.SetFate(i, LendTerms.Lost);
                     SetLine(t, i, W("CC_Lend_Line_Lost", (p?.LabelShort ?? "?").Named("PAWN")));
-                    changed = true;
                 }
                 else if (p.Spawned)
                 {
@@ -1044,7 +1044,6 @@ namespace ColonyCouncil
                         t.calledBack = true;
                         t.calledAt = Now;
                     }
-                    changed = true;
                 }
                 else if (p.GetCaravan() is Caravan cv && cv.Faction == Faction.OfPlayer)
                     // On the colony's own roads: settled when they are home.
@@ -1053,10 +1052,10 @@ namespace ColonyCouncil
                 {
                     t.SetFate(i, LendTerms.Lost);
                     SetLine(t, i, W("CC_Lend_Line_Lost", p.Named("PAWN")));
-                    changed = true;
                 }
             }
-            if (changed && Done(t)) Finish(c);
+            // Not only on a change: a last homecoming that broke off after its fate was set still closes the contract here.
+            if (Done(t)) Finish(c);
         }
 
         // ================= Missed by those at home =================
