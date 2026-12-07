@@ -195,6 +195,61 @@ public static class PeopleLateTests
         C(keyed.ContainsKey("CC_Face_One") && keyed.ContainsKey("CC_Face_OneAlone") && keyed.ContainsKey("CC_Face_DiedTold") && keyed.ContainsKey("CC_Regular_Kind_face"), "the faces' words");
         C(defs.SelectMany(d => d.Elements("ThoughtDef")).Any(t => t.Element("defName")?.Value == "Rimfolk_Face_Back"), "the friend's small good feeling");
 
+        // ================= Proposal 13: their gifts carried through life =================
+
+        var gift = new PeopleLateMath.GiftCarried { kind = "orderLimb", group = PeopleLateMath.Body, colonist = 42, faction = 7, label = "peg|leg", said = "the peg leg",
+            story = "a peg leg", def = "PegLeg", since = 1000 };
+        var back = PeopleLateMath.ParseGift(PeopleLateMath.GiftEntry(gift));
+        C(back != null && back.kind == "orderLimb" && back.group == PeopleLateMath.Body && back.colonist == 42 && back.faction == 7 && back.label == "peg/leg" && back.said == "the peg leg"
+          && back.story == "a peg leg" && back.def == "PegLeg" && back.thing == -1 && back.since == 1000 && back.asked == -1 && back.state == PeopleLateMath.Carried,
+            "a gift carried kept and read back (a bar in a name made safe)");
+        C(PeopleLateMath.ParseGift("x|y") == null && PeopleLateMath.ParseGift(null) == null
+          && PeopleLateMath.ParseGift(PeopleLateMath.GiftEntry(new PeopleLateMath.GiftCarried { kind = "k", group = "nothing", colonist = 1 })) == null, "a broken entry or an unknown group is not read");
+        var carried = new List<string>();
+        for (int i = 0; i < PeopleLateMath.MaxCarried + 5; i++)
+            PeopleLateMath.KeepGift(carried, new PeopleLateMath.GiftCarried { kind = "k", group = PeopleLateMath.Beast, colonist = i, faction = 1, said = "s", story = "s", label = "l", thing = 100 + i });
+        PeopleLateMath.KeepGift(carried, new PeopleLateMath.GiftCarried { kind = "k", group = PeopleLateMath.Beast, colonist = PeopleLateMath.MaxCarried + 4, faction = 2, said = "s", story = "s", label = "l", thing = 9 });
+        C(carried.Count == PeopleLateMath.MaxCarried && PeopleLateMath.ParseGift(carried.Last()).faction == 2 && carried.Count(e => PeopleLateMath.ParseGift(e).colonist == PeopleLateMath.MaxCarried + 4) == 1,
+            "a colonist's gift of each kind once, the newest kept");
+        var put = PeopleLateMath.ParseGift(carried.Last());
+        put.state = PeopleLateMath.LostTold;
+        C(PeopleLateMath.PutGift(carried, put) && PeopleLateMath.ParseGift(carried.Last()).state == PeopleLateMath.LostTold
+          && !PeopleLateMath.PutGift(carried, new PeopleLateMath.GiftCarried { kind = "other", colonist = 1 }), "a gift written back in its place, never one no longer kept");
+        int day = PeopleLateMath.DayTicks;
+        C(!PeopleLateMath.MayAsk(day, 0, -1) && PeopleLateMath.MayAsk(3 * day, 0, -1) && !PeopleLateMath.MayAsk(30 * day, 0, 3 * day) && PeopleLateMath.MayAsk(70 * day, 0, 3 * day),
+            "asked at their next visit, not the one that gave it; then at most once a year");
+        C(PeopleLateMath.AskTag(PeopleLateMath.Body) == "askBody" && PeopleLateMath.AskTag(PeopleLateMath.GeneOut) == "askGeneOut"
+          && PeopleLateMath.AnswerTag(PeopleLateMath.Beast, 0.9f) == "beastGood" && PeopleLateMath.AnswerTag(PeopleLateMath.Tree, 0.5f) == "giftFair" && PeopleLateMath.AnswerTag(PeopleLateMath.Xeno, 0.1f) == "giftPoor"
+          && PeopleLateMath.LostTag(PeopleLateMath.Beast, true) == "lostBeast" && PeopleLateMath.LostTag(PeopleLateMath.Body, false) == "lostOf", "the lines by what the gift is and the colonist's mood");
+        C(PeopleLateMath.Losable(PeopleLateMath.Body, -1, "PegLeg") && PeopleLateMath.Losable(PeopleLateMath.Beast, 5, null) && PeopleLateMath.Losable(PeopleLateMath.Tree, 5, "Plant_TreeGauranlen")
+          && !PeopleLateMath.Losable(PeopleLateMath.Tree, -1, null) && !PeopleLateMath.Losable(PeopleLateMath.GeneOut, -1, "x") && !PeopleLateMath.Losable(PeopleLateMath.Xeno, -1, "x"),
+            "a part, a beast or a tree can be lost; genes and a healroot patch can't");
+        var giftTags = PeopleLateMath.Groups.Select(PeopleLateMath.AskTag)
+            .Concat(new[] { "giftGood", "giftFair", "giftPoor", "beastGood", "beastFair", "beastPoor", "lost", "lostBeast", "lostOf", "lostOfBeast" });
+        foreach (var tag in giftTags)
+            C(Tagged("Rimfolk_Pool_GiftCarried", tag), $"Rimfolk_Pool_GiftCarried has lines for [{tag}]");
+        var giftLines = pools["Rimfolk_Pool_GiftCarried"];
+        C(giftLines.All(l => l.StartsWith("[") && l.IndexOf(']') > 0) && giftLines.All(l => !l.Substring(l.IndexOf(']') + 1).TrimStart().StartsWith("{THING}")),
+            "every line tagged, and none opens with the gift (it may start with \"the\")");
+        C(giftLines.Where(l => l.StartsWith("[ask")).All(l => l.Contains("{FRIEND}")) && giftLines.Where(l => l.StartsWith("[lost")).All(l => l.Contains("{THING}") && l.Contains("{FRIEND}")),
+            "the colonist asked by name; the lost gift and its colonist named");
+        string carriedCode = code.First(f => f.Key.EndsWith("PeopleCarried.cs")).Value;
+        foreach (var (file, call) in new[]
+                 {
+                     ("OrderLimb.cs", "PeopleCarried.Body(OrderLimb.GiftKind"), ("EnclaveBody.cs", "PeopleCarried.Body(EnclaveBody.GiftKind"), ("LastPart.cs", "PeopleCarried.Body(GiftKind"),
+                     ("LatticeMechlink.cs", "PeopleCarried.Body(GiftKind"), ("LatticeLinked.cs", "PeopleCarried.Body(GiftKind"), ("HerdersBeast.cs", "PeopleCarried.Beast(GiftKind"),
+                     ("MossSeed.cs", "PeopleCarried.Tree(GiftKind"), ("GeneTakenOut.cs", "PeopleCarried.GeneOut(GiftKind"), ("WholeXenogerm.cs", "PeopleCarried.Xeno(GiftKind")
+                 })
+            C(code.First(f => f.Key.EndsWith(Path.DirectorySeparatorChar + file)).Value.Contains(call), $"{file} keeps its gift as carried");
+        C(carriedCode.Contains("Together.When(key, c, x, () => Ask(gift, c, x), AskHours, AskSeekHours)") && carriedCode.Contains("if (g.state == Carried && LostNow(g, c))")
+          && carriedCode.Contains("Together.WhenInCompany(key, x, with => Lost(gift, c, x, false, with), AskHours)") && carriedCode.Contains("bool here = c.Spawned && c.Map == map;"),
+            "asked with the two together, the colonist on the visitor's map; a loss heard of at their next visit, told to the colonist or whoever is beside them");
+        C(code.First(f => f.Key.EndsWith(Path.Combine("After", "PeopleAfter.cs"))).Value.Contains("PeopleCarried.Hourly(now);")
+          && code.First(f => f.Key.EndsWith("ITab_Pawn_Story.cs")).Value.Contains("foreach (var gift in PeopleCarried.Of(p))"), "looked at each hour; shown in the Story tab");
+        foreach (var key in new[] { "CC_Carried_BeastNamed", "CC_Carried_Patch", "CC_Carried_Gene", "CC_Carried_GeneOutTag", "CC_Carried_XenoTag", "CC_Carried_StoryLost", "CC_Carried_StoryDied",
+                     "CC_Carried_LostTold", "CC_Carried_LostToldBeast" }.Concat(PeopleLateMath.Groups.Select(gr => "CC_Carried_Story_" + gr)))
+            C(keyed.ContainsKey(key), $"the gifts' words: {key}");
+
         return n;
     }
 

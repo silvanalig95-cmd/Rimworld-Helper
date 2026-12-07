@@ -115,6 +115,8 @@ namespace ColonyCouncil
                 if (!b.Dead && b.relations != null && !b.relations.DirectRelationExists(PawnRelationDefOf.Bond, beast)) b.relations.AddDirectRelation(PawnRelationDefOf.Bond, beast);
                 if (beast.playerSettings != null && !b.Dead) beast.playerSettings.Master = b;
                 PeopleEventsBook.Gave(GiftKind, b);
+                // Carried through life: their people ask after it (Peoples/After/PeopleCarried.cs).
+                PeopleCarried.Beast(GiftKind, b, ctx.faction ?? ctx.stranger?.Faction, beast);
                 if (PlayOuts.On && b.Spawned && beast.Spawned && !b.Downed && !b.Drafted && !b.InMentalState) LeadHome(b, beast);
                 Tell.Message(NewsKind.People, Importance.Notable, map,
                     "CC_PEv_BeastHanded".Translate(b.Named("PAWN"), beast.LabelShort.Named("BEAST"), (ctx.stranger?.LabelShort ?? "?").Named("RIDER")).Resolve(),

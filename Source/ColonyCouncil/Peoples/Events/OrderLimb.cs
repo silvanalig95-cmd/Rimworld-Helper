@@ -241,6 +241,8 @@ namespace ColonyCouncil
                 PeopleWorkOn.Release(doc);
             }
             PeopleEventsBook.Gave(OrderLimb.GiftKind, on);
+            // Carried through life: their people ask after it (Peoples/After/PeopleCarried.cs).
+            if (fitted) PeopleCarried.Body(OrderLimb.GiftKind, on, f, r.addsHediff);
             if (fitted)
             {
                 if (f != null && !repaid) FactionMemory.Note(f, "aid", on.LabelShort, PeopleEventsMath.SparedWeight);

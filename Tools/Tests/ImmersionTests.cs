@@ -263,7 +263,9 @@ public static class ImmersionTests
         // One of the colony mourned with a people (Peoples/After/PeopleMourn.cs).
         "Rimfolk_Pool_MournClosest", "Rimfolk_Pool_MournSecond",
         // A people's known face come back (Peoples/After/PeopleFaces.cs).
-        "Rimfolk_Pool_FaceBack"
+        "Rimfolk_Pool_FaceBack",
+        // A people's gift carried through life, asked after (Peoples/After/PeopleCarried.cs).
+        "Rimfolk_Pool_GiftCarried"
     };
 
     /// <summary>Spoken pools said so rarely (a record broken, a lightning rod struck) that a handful of lines is enough.</summary>

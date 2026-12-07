@@ -299,6 +299,8 @@ namespace ColonyCouncil
                 CouncilLog.ErrorOnce("peoples' events 2: the enclave's surgery", e);
             }
             PeopleEventsBook.Gave(EnclaveBody.GiftKind, on);
+            // Carried through life: their people ask after it (Peoples/After/PeopleCarried.cs).
+            if (fitted) PeopleCarried.Body(EnclaveBody.GiftKind, on, f, r.addsHediff);
             if (terms && f != null) EnclaveTerms.Write(f, map, on, r.addsHediff.label, PeopleEvents2Math.TermsTotal(price), down);
             if (fitted)
             {

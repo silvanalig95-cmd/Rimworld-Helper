@@ -79,6 +79,8 @@ namespace ColonyCouncil
                 CouncilLog.ErrorOnce("peoples' events: the mechlink put in", e);
             }
             PeopleEventsBook.Gave(GiftKind, on);
+            // Carried through life: their people ask after it (Peoples/After/PeopleCarried.cs).
+            PeopleCarried.Body(GiftKind, on, tender?.Faction ?? PeopleEvents5.PeopleOf(v), HediffDefOf.MechlinkImplant);
             PeoplesG.SayLine(tender, v?.incident, "linked");
             Tell.Message(NewsKind.People, Importance.Notable, map,
                 (mech != null ? "CC_PEv_Mechlinked" : "CC_PEv_MechlinkedAlone").Translate(on.Named("PAWN"), (tender?.LabelShort ?? "?").Named("TENDER"), (mech?.LabelShort ?? "").Named("MECH")).Resolve(),

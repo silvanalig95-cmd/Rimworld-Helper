@@ -95,4 +95,23 @@
   <CC_Mourn_TreeFelledFelt>Those who were close to {DEAD} take it hard.</CC_Mourn_TreeFelledFelt>
 
   <CC_Onlook_Hurt_bruise>{PAWN} stood too close while {WORKER} turned the carcass, and it rolled onto {PAWN_possessive} {PART}.</CC_Onlook_Hurt_bruise>
+
+  <!-- Their gifts carried through life (Peoples/After/PeopleCarried.cs): how a gift is named ({NAME} a beast's name, {BEAST}
+       its kind, {THING} the plant, gene or kind), the Story tab's line by what it is ({THING} the gift as written, "a peg
+       leg", {FACTION} the people), what is added once it is lost, and the message when their people hear of the loss
+       ({PAWN} the colonist, {THING} the gift as said, "the peg leg"). -->
+  <CC_Carried_BeastNamed>{NAME} the {BEAST}</CC_Carried_BeastNamed>
+  <CC_Carried_Patch>{THING} patch</CC_Carried_Patch>
+  <CC_Carried_Gene>the {THING} gene</CC_Carried_Gene>
+  <CC_Carried_GeneOutTag>without the {THING} gene</CC_Carried_GeneOutTag>
+  <CC_Carried_XenoTag>{THING} genes</CC_Carried_XenoTag>
+  <CC_Carried_Story_body>Fitted with {THING} by {FACTION}.</CC_Carried_Story_body>
+  <CC_Carried_Story_beast>Given {THING} by {FACTION}.</CC_Carried_Story_beast>
+  <CC_Carried_Story_tree>Planted {THING} with {FACTION}.</CC_Carried_Story_tree>
+  <CC_Carried_Story_geneOut>Had {THING} taken out by {FACTION}.</CC_Carried_Story_geneOut>
+  <CC_Carried_Story_xeno>Given the genes of {THING} by {FACTION}.</CC_Carried_Story_xeno>
+  <CC_Carried_StoryLost>It has since been lost.</CC_Carried_StoryLost>
+  <CC_Carried_StoryDied>It has since died.</CC_Carried_StoryDied>
+  <CC_Carried_LostTold>Visitors of {FACTION} heard that {PAWN_nameDef} lost {THING}, which their people gave, and said they were sorry.</CC_Carried_LostTold>
+  <CC_Carried_LostToldBeast>Visitors of {FACTION} heard that {THING}, the animal their people gave {PAWN_nameDef}, has died, and said they were sorry.</CC_Carried_LostToldBeast>
 </LanguageData>

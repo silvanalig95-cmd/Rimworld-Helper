@@ -213,6 +213,7 @@ namespace ColonyCouncil
             if (welcomes.Count > 0) Welcomes(now);
             PeopleMourn.Hourly(now);
             PeopleFaces.Hourly(now);
+            PeopleCarried.Hourly(now);
             var mem = FactionMemory.On ? FactionMemory.Instance : null;
             var book = PeopleAfterBook.Instance;
             if (mem != null && book != null)
@@ -410,6 +411,9 @@ namespace ColonyCouncil
         /// <summary>The peoples' known faces who died out in the world, until their people say so (PeopleFaces; PeopleLateMath.DeathEntry), the newest PeopleLateMath.MaxFaceDeaths.</summary>
         public List<string> faceDeaths = new List<string>();
 
+        /// <summary>The peoples' gifts the colonists carry, and how each stands (PeopleCarried; PeopleLateMath.GiftEntry), the newest PeopleLateMath.MaxCarried.</summary>
+        public List<string> carried = new List<string>();
+
         private static PeopleAfterBook cached;
         private static Game cachedGame;
 
@@ -451,11 +455,13 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref bookTold, "bookTold");
             Scribe_Collections.Look(ref deadTrees, "deadTrees", LookMode.Value);
             Scribe_Collections.Look(ref faceDeaths, "faceDeaths", LookMode.Value);
+            Scribe_Collections.Look(ref carried, "carried", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 said ??= new List<int>();
                 deadTrees ??= new List<string>();
                 faceDeaths ??= new List<string>();
+                carried ??= new List<string>();
             }
         }
     }

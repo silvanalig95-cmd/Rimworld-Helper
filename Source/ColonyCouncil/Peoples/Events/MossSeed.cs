@@ -177,6 +177,8 @@ namespace ColonyCouncil
             }
             if (what == null) return;
             PeopleEventsBook.Gave(GiftKind, on);
+            // Carried through life: their people ask after it (Peoples/After/PeopleCarried.cs).
+            PeopleCarried.Tree(GiftKind, on, carrier?.Faction ?? PeopleEvents5.PeopleOf(v), what == "tree" ? cell.GetPlant(map) : null, what == "grove" ? Healroot : null);
             if (!QWSweep.Soil(map, cell, 1f)) FleckMaker.ThrowDustPuff(cell, map, 1f);
             PeoplesG.SayLine(carrier, v.incident, what == "tree" ? "planted" : "sown");
             Tell.Message(NewsKind.Land, Importance.Notable, map,

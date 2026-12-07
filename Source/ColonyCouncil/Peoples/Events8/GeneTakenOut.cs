@@ -113,6 +113,8 @@ namespace ColonyCouncil
                     b.genes.RemoveGene(gene);
                     if (HediffDefOf.XenogermReplicating != null && !b.health.hediffSet.HasHediff(HediffDefOf.XenogermReplicating)) b.health.AddHediff(HediffDefOf.XenogermReplicating);
                     PeopleEventsBook.Gave(GiftKind, b);
+                    // Carried through life: their people ask after it (Peoples/After/PeopleCarried.cs).
+                    PeopleCarried.GeneOut(GiftKind, b, f, def);
                     if (b.Spawned) FleckMaker.ThrowMetaIcon(b.Position, b.Map, FleckDefOf.HealingCross);
                     PeoplesG.SayLine(x, v.incident, "done");
                     Tell.Message(NewsKind.People, Importance.Notable, map, "CC_PEv8_GeneOut".Translate((x?.LabelShort ?? "?").Named("SEQ"), b.Named("PAWN"), def.label.Named("GENE")).Resolve(),

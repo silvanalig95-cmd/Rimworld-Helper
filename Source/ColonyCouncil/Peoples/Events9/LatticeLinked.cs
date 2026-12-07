@@ -97,6 +97,8 @@ namespace ColonyCouncil
                 return;
             }
             PeopleEventsBook.Gave(GiftKind, on);
+            // Carried through life: their people ask after it (Peoples/After/PeopleCarried.cs).
+            PeopleCarried.Body(GiftKind, on, f, LinkDef);
             PeoplesG.SayLine(tender, v?.incident, "linked");
             Tell.Message(NewsKind.People, Importance.Notable, map,
                 (whole ? "CC_PEv9_Linked" : "CC_PEv9_LinkedWork").Translate(on.Named("PAWN"), (tender?.LabelShort ?? "?").Named("TENDER"), f.Name.Named("FACTION"),

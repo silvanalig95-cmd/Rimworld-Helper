@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 926; modelled: 926; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,584 KB** after a year, **4,545 KB** after two, **5,187 KB** after five.
+Saved collections found: 927; modelled: 927; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,584 KB** after a year, **4,546 KB** after two, **5,189 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -289,6 +289,7 @@ Rimfolk's part of the save, roughly: **3,584 KB** after a year, **4,545 KB** aft
 | `UI/WeekMemory.cs:trustValues` | 8 days of trust each | colonists | 20 | 20 | 20 | 1.7 |
 | `World/Region/RiseFallLedger.cs:ruins` | ruins of towns given up or destroyed in a fight within reach: twelve a home's reach, the oldest going first, each gone after 300 days; fights' ruins waiting, six at most | cap | 2 | 4 | 9 | 1.7 |
 | `Gods/GodLoreGifts.cs:tempers` | each god's temper as the keeper last read it, one a god | fixed | 14 | 14 | 14 | 1.6 |
+| `Peoples/After/PeopleAfter.cs:carried` | the peoples' gifts the colonists carry, and how each stands, PeopleLateMath.MaxCarried kept | cap | 3 | 6 | 15 | 1.6 |
 | `Camps/CampTracker.cs:diaryCounts` | how often each outcome came, one count per kind of outcome | fixed | 18 | 18 | 18 | 1.6 |
 | `Ambitions/CouncilMeeting.cs:invites` | while a meeting is called | while | 20 | 20 | 20 | 1.6 |
 | `Building/Automations.cs:billKeys` | bills the council set (bench id and recipe), while they stand on the bench | fixed | 40 | 40 | 40 | 1.6 |

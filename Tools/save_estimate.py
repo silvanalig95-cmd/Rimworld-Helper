@@ -1027,6 +1027,10 @@ MODEL = {
     # say so at their next visit (within two seasons), PeopleLateMath.MaxFaceDeaths kept.
     "Peoples/After/PeopleAfter.cs:faceDeaths": ("cap", (const("Peoples/After/PeopleLateMath.cs", "MaxFaceDeaths", 6), 1 / 120), 50,
                                                 "the known faces who died out in the world, until their people say so, PeopleLateMath.MaxFaceDeaths kept"),
+    # Their gifts carried through life (Peoples/After/PeopleCarried.cs): a people's gift that stays with a colonist (a
+    # part, a beast, a tree, genes), a few a year at most, PeopleLateMath.MaxCarried kept.
+    "Peoples/After/PeopleAfter.cs:carried": ("cap", (const("Peoples/After/PeopleLateMath.cs", "MaxCarried", 24), 1 / 20), 110,
+                                             "the peoples' gifts the colonists carry, and how each stands, PeopleLateMath.MaxCarried kept"),
     "Peoples/After/PeopleAfter.cs:deadTrees": ("cap", (const("Peoples/After/PeopleLateMath.cs", "MaxDeadTrees", 12), 1 / 60), 40,
                                                "the dead's trees the Mossborn planted at the colony's graves, PeopleLateMath.MaxDeadTrees kept"),
     "Peoples/Events3/RoadGang.cs:road": ("fixed", 600, V, "the road gang's road, two wide across the map, while its camp stands"),
