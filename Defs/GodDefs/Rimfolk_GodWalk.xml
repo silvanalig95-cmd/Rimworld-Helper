@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What a god walking on the map does (Source/ColonyCouncil/Gods/Presence/GodWalk.cs, GodWalkAsk.cs, GodWalkPatches.cs;
+    docs/gods-walking.md): the god at one of its places, a visitor's gift to it, colonists who go to it (kneel, bring an
+    offering, ask it to heal someone, ask a question); what those near it feel, an answer's mood, guests of its people glad
+    of it; the war god's steadying, the mark on a body that walked with it; and the lines said aloud.
+  -->
+
+  <!-- ================= Jobs ================= -->
+
+  <JobDef>
+    <defName>Rimfolk_GodAtPlace</defName>
+    <driverClass>ColonyCouncil.JobDriver_GodAtPlace</driverClass>
+    <reportString>standing a while.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_GiftBeforeGod</defName>
+    <driverClass>ColonyCouncil.JobDriver_GiftBeforeGod</driverClass>
+    <reportString>bringing a gift.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_KneelBeforeGod</defName>
+    <driverClass>ColonyCouncil.JobDriver_GodAudience</driverClass>
+    <reportString>kneeling.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_OfferToGod</defName>
+    <driverClass>ColonyCouncil.JobDriver_GodAudience</driverClass>
+    <reportString>bringing an offering.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_AskGodHeal</defName>
+    <driverClass>ColonyCouncil.JobDriver_GodAudience</driverClass>
+    <reportString>asking for healing.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_AskGodQuestion</defName>
+    <driverClass>ColonyCouncil.JobDriver_GodAudience</driverClass>
+    <reportString>asking a question.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!-- ================= Thoughts ================= -->
+
+  <!-- Near a walking god, seeing it (an hour's worth, renewed while they stay near): by how they stand toward it. -->
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Thought_NearGod</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>near my god</label>
+        <description>The god I hold to is walking among us. I was close enough to feel it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>near a god</label>
+        <description>A god is walking here. Being near it is strange and wonderful.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>uneasy near a god</label>
+        <description>A god is walking here, and something about it doesn't sit right. I'd rather keep my distance.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>afraid of the god near me</label>
+        <description>The god I fear is walking among us. I can feel it when I'm near it.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Someone who went to a walking god, by its answer (GodWalkMath.AnswerMood). -->
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Thought_GodAnswered</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a god answered me</label>
+        <description>I went to the god and it answered me. I won't forget it.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>stood before a god</label>
+        <description>I went to the god and stood before it. I'm still thinking about it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>the god didn't look at me</label>
+        <description>I went to the god and it didn't even look at me.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>the god turned away from me</label>
+        <description>I went to the god and it turned its back on me.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>frightened by a god</label>
+        <description>The god reared up at me and I ran. My heart is still pounding.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- A guest whose people hold the walking god: glad to see it here (once a day). -->
+  <ThoughtDef ParentName="Council_MemoryBase">
+    <defName>Rimfolk_Thought_GuestGodHere</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>our god walks here</label>
+        <description>The god my people hold to is walking in this place. These people must be in its good graces.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ================= On the body ================= -->
+
+  <!-- Near the war god, drafted: steadier for an hour after (renewed while near). -->
+  <HediffDef>
+    <defName>Rimfolk_GodWalk_Steadied</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>steadied by a god</label>
+    <description>They fought near the war god. Their hands are steady and their nerve holds.</description>
+    <defaultLabelColor>(0.85, 0.8, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li><statOffsets><ShootingAccuracyPawn>0.03</ShootingAccuracyPawn><MeleeHitChance>0.08</MeleeHitChance><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <!-- A body that walked with a god and stayed (an animal that walked with it): calmer, marked, named, the god's name beside it. -->
+  <HediffDef>
+    <defName>Rimfolk_GodCarried</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>walked with a god</label>
+    <description>This one walked beside a god for a day and more, and stayed when it left. It is calmer than others of its kind, and there is a pale mark in its coat where the god's light fell.</description>
+    <defaultLabelColor>(0.85, 0.8, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="ColonyCouncil.HediffCompProperties_GodCarried" />
+    </comps>
+    <stages>
+      <li><statOffsets><MentalBreakThreshold>-0.04</MentalBreakThreshold><ComfyTemperatureMin>-4</ComfyTemperatureMin><ComfyTemperatureMax>4</ComfyTemperatureMax></statOffsets></li>
+    </stages>
+  </HediffDef>
+
+  <!-- ================= Said aloud ================= -->
+
+  <!--
+    One sentence each, as a person talks; tags in small letters. Work: the god's domain (said by whoever saw its work the
+    first time in a stay). Want: what it stands by (honour, hearth, dead, sick, broken, harvest, wall). Ask: what the
+    colonist came to it for (kneel, offer, heal, question). Answer: the god's own words, in the old voice, by its domain.
+    Untagged lines fit every case.
+  -->
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_GodWalk_Work</defName>
+    <lines>
+      <plain>
+        <li>Did you see that, it only stood there and it happened.</li>
+        <li>I watched it with my own eyes and I still can't explain it.</li>
+        <li>It didn't even look at what it was doing.</li>
+        <li>[harvest] The plants around it grew while I watched.</li>
+        <li>[harvest] Those crops were half grown this morning.</li>
+        <li>[wild] The grass is taller everywhere it walked.</li>
+        <li>[storm] The rain falls harder wherever it stands.</li>
+        <li>[healing] The fever broke the moment it came near.</li>
+        <li>[healing] The wound closed up while it stood over them.</li>
+        <li>[hunt] That animal was limping a moment ago.</li>
+        <li>[war] It put its hand on the wall and the cracks were gone.</li>
+        <li>[craft] It touched the broken thing and it was whole again.</li>
+        <li>[way] I was worn out, and walking past it I felt rested.</li>
+        <li>[night] They're sleeping more soundly with it near.</li>
+        <li>[dead] There are flowers on the grave that weren't there an hour ago.</li>
+        <li>[hearth] The fire was cold, and now it's burning again.</li>
+        <li>[waters] There are fish on the bank, and nobody caught them.</li>
+        <li>[machine] It laid a hand on the machine and it started running.</li>
+        <li>[void] All the dirt around it is just gone.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_GodWalk_Want</defName>
+    <lines>
+      <plain>
+        <li>It keeps standing there, like it's waiting for something.</li>
+        <li>It hasn't moved from that spot in hours.</li>
+        <li>I think it's waiting for one of us to do something.</li>
+        <li>[honour] It stands by its shrine as if it expects someone to come.</li>
+        <li>[honour] Someone should go and kneel before it.</li>
+        <li>[hearth] It's standing by the cold fire, someone should light it.</li>
+        <li>[hearth] It keeps looking at the hearth that's gone out.</li>
+        <li>[dead] It's standing over the dead we haven't buried.</li>
+        <li>[dead] We should bury them, it won't leave them be.</li>
+        <li>[sick] It's standing by the sick one that nobody has tended.</li>
+        <li>[sick] Someone needs to see to them, it's waiting.</li>
+        <li>[broken] It's standing by the broken machine.</li>
+        <li>[broken] It keeps looking at the thing we haven't fixed.</li>
+        <li>[harvest] It's standing in the field, the crop is ready to bring in.</li>
+        <li>[harvest] The harvest is waiting, and so is it.</li>
+        <li>[wall] It's standing by the damaged wall.</li>
+        <li>[wall] We should fix that wall, it hasn't taken its eyes off it.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_GodWalk_Ask</defName>
+    <lines>
+      <plain>
+        <li>I don't really know how to do this.</li>
+        <li>I hope this is the right way to come to you.</li>
+        <li>I came on my own, nobody sent me.</li>
+        <li>[kneel] I just wanted to kneel here a moment.</li>
+        <li>[kneel] I've prayed to you for a long time.</li>
+        <li>[offer] We brought you this, it's the best we have.</li>
+        <li>[offer] Please take this from us.</li>
+        <li>[heal] Please, one of ours is hurt.</li>
+        <li>[heal] They're sick and we can't do more for them.</li>
+        <li>[question] Can I ask you something?</li>
+        <li>[question] I've wanted to ask you this for a long time.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_GodWalk_Answer</defName>
+    <lines>
+      <plain>
+        <li>Thou hast asked, and I have heard thee.</li>
+        <li>Go thy way, and keep well what thou hast.</li>
+        <li>That which thou seekest is nearer than thou thinkest.</li>
+        <li>Ask me not what thou knowest already in thy heart.</li>
+        <li>[harvest] Sow in the spring and thou shalt not want in the winter.</li>
+        <li>[harvest] The field giveth to them that tend it.</li>
+        <li>[storm] The storm passeth, and the land is the greener for it.</li>
+        <li>[hunt] Take only what thou needest, and the herd shall return.</li>
+        <li>[healing] Rest thy hurts, and let others carry thy load a while.</li>
+        <li>[war] Stand with thy fellows and thou shalt not fall alone.</li>
+        <li>[craft] Make it well once, and thou shalt not make it twice.</li>
+        <li>[way] Every road leadeth home to him that walketh it long enough.</li>
+        <li>[dead] Thy dead are at rest; mourn them, then live.</li>
+        <li>[night] Sleep, and the morning shall answer what the night cannot.</li>
+        <li>[hearth] Keep thy fire, and thy people shall gather round it.</li>
+        <li>[wild] Leave the wild places be, and they shall feed thee.</li>
+        <li>[waters] The river knoweth its way; trust thou in thine.</li>
+        <li>[machine] Keep thy works in good order and they shall serve thee.</li>
+        <li>[void] Not all that is lost was thine to keep.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

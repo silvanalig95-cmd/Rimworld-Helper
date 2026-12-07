@@ -160,6 +160,8 @@ namespace ColonyCouncil
             public int masksFrame = -10;
             /// <summary>The strongest fire near and the lamp lighting them most, as last read; the room's painted hearth lighting them instead (for the window "Effects showing now").</summary>
             public ThingDef fireDef, lampDef;
+            /// <summary>A walking god's light on them, stronger than the lamps', and its name as the colony knows it (for the window "Effects showing now").</summary>
+            public string godName;
             public bool hearthOnly;
         }
 
@@ -373,6 +375,61 @@ namespace ColonyCouncil
             // Daylight outshines a lamp: in the open by day, or where the sky falls into the room.
             float day = open || s.skyIn ? Mathf.Clamp01((s.sun - 0.3f) / 0.4f) : 0f;
             lamp *= 1f - 0.8f * day;
+            // A walking god near them, its light reaching them (docs/gods-walking.md point 11): its own colour, from its side,
+            // not outshone by day as a lamp is.
+            n.godName = null;
+            if (GodAvatar.Any)
+            {
+                float god = 0f, gr = 0f, gg = 0f, gb = 0f, gl = 0f, grt = 0f, gm = 0f;
+                foreach (var c in GodAvatar.All)
+                {
+                    var gp = c?.Pawn;
+                    if (gp == null || c.disguised || c.look == null || !gp.Spawned || gp.Map != map) continue;
+                    var gpos = gp.Position;
+                    float radius = Mathf.Clamp(c.look.glowRadius, 2f, 12f);
+                    float reach = GodWalkMath.PortraitLight(gpos.DistanceTo(pos), radius, open || s.skyIn ? s.sun : 0f);
+                    if (reach <= 0.01f) continue;
+                    var at = gpos.GetRoom(map);
+                    if (open ? at != null && !at.PsychologicallyOutdoors : at != room) continue;
+                    if (reach > god)
+                    {
+                        n.godName = GodAvatar.ShownName(gp);
+                        var col = c.look.glowColor.a > 0f ? c.look.glowColor : c.ColorA;
+                        gr = col.r;
+                        gg = col.g;
+                        gb = col.b;
+                        float across = Mathf.Clamp((gpos.x - pos.x) / 2.5f, -1f, 1f);
+                        gl = across < 0f ? -across : 0f;
+                        grt = across > 0f ? across : 0f;
+                        gm = 1f - Mathf.Abs(across);
+                        god = reach;
+                    }
+                }
+                if (god > 0f)
+                {
+                    float most = Mathf.Max(0.01f, Mathf.Max(gr, Mathf.Max(gg, gb)));
+                    // The god's light over the lamps' by its strength, its colour leading.
+                    if (weight <= 0f)
+                    {
+                        cr = gr / most;
+                        cg = gg / most;
+                        cb = gb / most;
+                        weight = 1f;
+                    }
+                    else
+                    {
+                        float share = god / Mathf.Max(0.01f, god + lamp);
+                        cr = Mathf.Lerp(cr / weight, gr / most, share);
+                        cg = Mathf.Lerp(cg / weight, gg / most, share);
+                        cb = Mathf.Lerp(cb / weight, gb / most, share);
+                        weight = 1f;
+                    }
+                    left += god * gl;
+                    right += god * grt;
+                    middle += god * gm;
+                    lamp = 1f - (1f - lamp) * (1f - god);
+                }
+            }
             s.lamp = lamp;
             n.lampTo = lamp;
             n.lampDef = mostDef;

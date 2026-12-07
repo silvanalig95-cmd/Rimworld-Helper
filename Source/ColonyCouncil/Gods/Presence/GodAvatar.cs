@@ -175,6 +175,7 @@ namespace ColonyCouncil
             try
             {
                 var h = c.parent;
+                GodWalk.Unmade(p, c);
                 c.Hide();
                 p.health.RemoveHediff(h);
             }
@@ -213,6 +214,9 @@ namespace ColonyCouncil
         // The day's trail, and when a tell was last remarked on, animals last followed it, a line was last said.
         private int trailDay = -1, trailToday;
         internal int lastTell = -999999, lastFollow = -999999, lastSpoken = -999999;
+
+        /// <summary>Its stay with the colony while it walks shown on a home map (GodWalk).</summary>
+        public GodWalkState walk = new GodWalkState();
 
         // Not saved: the light that follows it, its sound, the reveal's growth.
         [Unsaved] private GodLight light;
@@ -529,6 +533,7 @@ namespace ColonyCouncil
                 if (p.IsHashIntervalTick(30)) Trail(p, now);
                 if (p.IsHashIntervalTick(GodFx.MoteEvery(p.Map))) GodFx.Rise(this, p);
                 if (p.IsHashIntervalTick(250)) GodReactions.Passing(this, p, now);
+                if (p.IsHashIntervalTick(500)) GodWalk.Near(this, p, now);
                 Hum(p);
             }
             catch (Exception e)
@@ -632,8 +637,10 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref lastTell, "lastTell", -999999);
             Scribe_Values.Look(ref lastFollow, "lastFollow", -999999);
             Scribe_Values.Look(ref lastSpoken, "lastSpoken", -999999);
+            Scribe_Deep.Look(ref walk, "walk");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                walk ??= new GodWalkState();
                 given ??= new List<Apparel>();
                 stored ??= new List<Apparel>();
                 given.RemoveAll(a => a == null);

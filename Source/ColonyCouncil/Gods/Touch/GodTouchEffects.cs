@@ -317,7 +317,7 @@ namespace ColonyCouncil
         }
 
         /// <summary>Wild flowers, the player's flower mods' first (Vanilla Plants Expanded - Flowers), the game's own beside them.</summary>
-        private static IEnumerable<ThingDef> Flowers()
+        internal static IEnumerable<ThingDef> Flowers()
         {
             foreach (var n in new[] { "VPEF_Plant_Daisy", "VPEF_Plant_Marigold", "VPEF_Plant_Crocus", "VPEF_Plant_Aster", "VPEF_Plant_Lavender", "VPEF_Plant_Tulip",
                          "Plant_Dandelion", "Plant_Daylily", "Plant_Rose", "Plant_Astragalus" })
@@ -756,7 +756,7 @@ namespace ColonyCouncil
         }
 
         /// <summary>Odyssey's fish, by name.</summary>
-        private static IEnumerable<ThingDef> Fishes()
+        internal static IEnumerable<ThingDef> Fishes()
         {
             foreach (var n in new[] { "Fish_Bass", "Fish_Catfish", "Fish_Cod", "Fish_Flounder", "Fish_Bluefish" })
             {

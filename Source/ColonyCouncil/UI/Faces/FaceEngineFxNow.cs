@@ -41,7 +41,7 @@ namespace ColonyCouncil
                 st.lamp = n.lamp;
                 st.lampWant = st.alive ? n.lampTo : 0f;
                 st.fireLabel = n.fireDef?.label;
-                st.lampLabel = n.lampDef?.label;
+                st.lampLabel = n.godName ?? n.lampDef?.label;
                 st.paintedHearth = n.hearthOnly;
                 st.sickLook = n.sickLook;
             }

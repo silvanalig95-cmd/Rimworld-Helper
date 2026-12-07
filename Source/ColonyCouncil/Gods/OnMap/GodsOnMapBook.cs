@@ -209,6 +209,7 @@ namespace ColonyCouncil
             Safe("the gods' own presences", () => GodPresenceOwn.Hourly(now));
             Safe("the keeper of the dead", () => MogsWays.Hourly(now));
             Safe("each god's own happenings", () => OwnHappenings.Hourly(now));
+            Safe("a walking god's stay", () => GodWalk.Hourly(now));
         }
 
         internal static void Safe(string what, Action a)
