@@ -112,6 +112,36 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, not released yet; a review of the hired services and bounties, 0.406 to 0.413): five
+  faults.** A lone doctor, master or tamer (or the last guard standing) taken in by the "asks to stay" letter was counted
+  fallen an hour later: "has died" was told, their companions' spirits dropped, and the contract ended as if they had not
+  lived through their stay ("did not live through their stay", or the guards' "none of them is on the colony's land"); a
+  guards' end letter after one of them joined also said one fewer "came". Now one taken in is counted as joined
+  (`ServiceContract.joined`, `HiredMath.Fell`, `ServingAfterJoin`, `Came`), never as fallen, and the last of them ends the
+  contract there as joined (`HireEnd.Joined`, its own words for guards and hands, a neutral letter, what was earned paid;
+  `Services/Guards.cs` `TakeIn` and `End`, `Hands.cs`, `HiredMath.cs`, `ServiceBook.cs`, `ServiceMath.cs`). Carriers on the
+  road when the colony left or lost the land they set out from came back to no gate: their return threw each hour and
+  the contract never ended; now it ends there, told so (`Haulers.Hour`, `CC_Work_Haul_End_HomeGone`). A gift's carriers
+  whose fee the stores couldn't cover when they came back were told as paid in full, with goodwill and a "contract kept"
+  remembered; now the fee is said paid only when it was, else paid short, a broken contract, a negative letter
+  (`Haulers.End`, `CC_Work_Haul_FeePaid`, `CC_Work_Haul_FeeShort`). A load of one (carriers or an order) could be lost
+  whole on the road, told as "sold the rest" or "brings the rest" with nothing; now the road takes part of a load, never
+  all of it, and a load of one comes whole (`HandsMath.Lost`). A commissioned piece's letter named the piece with the
+  quality hoped for ("a steel longsword of good quality ... It came out poor"); now it names the piece and says the
+  quality it came out at and the one hoped for apart (`Commissions.PieceName`, `HopedWord`, `CC_Far_Commission_Done_*`).
+  A comment in `Haulers.Back` said a purchase lost on the road is partly made good; it is not, as the words say, and the
+  comment now says so. Tests: `HiredDefenceTests`, `HiredWorkTests`, `HiredWorldTests`.
+  Checked and found sound: the saving of requests, offers, contracts and work orders (`ServiceBook`), closing and lapsing
+  requests and putting out a request's signal fire; bounties (their band's coming, the hunt's hour, the targets' job,
+  pay, spoils, goodwill and letters, the unasked offers for enemies that linger and their stays); guards (camp or the
+  colony's beds, the beds given back, wages carried out or collected without being counted twice, renewing, the season's
+  turn, dismissal only once they are here, the doctor sent); escorts and the guide (held in the world with the caravan and
+  let go at the end, the caravan hooks); hired work and skills (the work jobs, settling and the end's pay, the haulers'
+  load taken through the couriers); scouts' sites with their timeout, messengers' letters lost on the road, orders; the
+  hired help's board and windows, now outside the defense window, drawn from what was read rather than scanned each
+  frame. The NPC mind's contract stay (`NpcStayKind.Contract`, `NpcMind.OnContract`) and the hired cooking master's fix
+  hold for every kind that stays. A doctor's own medicine is the game's herbal or industrial medicine by their age; the
+  player's mods add none that fits better (`docs/player-mods`: the medieval medicines are off in their list).
 - **Fixed (7 December 2026, released 0.452.4; a review of the NPC mind, 0.421.0 to 0.441.0): nine faults.** A fight
   between two peoples at war that ended in a draw started again the next hour, with a new letter each time, because the
   blows of the fight just over still counted as a fight of their own; now the end of each fight is kept with the pair
