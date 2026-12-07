@@ -445,7 +445,8 @@ namespace ColonyCouncil
             bool free = WorldLedger.Release(p, KeepFor.Founding);
             // One who joined the colony since (the other settlers absorbed) is the colony's own now.
             if (!free || p.Spawned || PawnUtility.IsFactionLeader(p) || p.Faction != null && p.Faction.IsPlayer) return;
-            bool ties = p.relations != null && p.relations.DirectRelations.Any(r => r.otherPawn != null && r.otherPawn.Faction == Faction.OfPlayer);
+            // A child, brother or sister in the colony counts too (implied relations, never in DirectRelations: Family.AnyTie).
+            bool ties = Family.AnyTie(p, o => o.Faction == Faction.OfPlayer);
             if (!p.Dead && WorldSituationWorker.FreeInWorld(p) && !ties) Arrivals.Discard(p);
             else Arrivals.Release(p);
         }

@@ -148,11 +148,23 @@ most sense." So, in this order, three builds at a time:
   takes its one on its first day after loading (the dearest fallen out, else the relative by blood most at odds, the one
   it was set for) and carries on. Its words are in the life goals' flavour style. The Almanac's text on the giving day,
   the life goals, the heart's spreading, two setbacks, habits passing, family by marriage, the beast's oath and the
-  crowded colonist now says so (keywords unchanged). Found on the way, not fixed: the heart's feelings look for children
-  and brothers or sisters among `DirectRelations`, where the game never keeps them (they are implied relations), so
-  "children near", the worry and family-away feelings and `FeelingFeeds_World.ParentHere` count only parents and
-  partners; the dreams' lost ones and far news the same. Tests: ClosenessTests, GivingGiftTests, HeartFeltTests.
-  **Not tried in the game.**
+  crowded colonist now says so (keywords unchanged). Also fixed on the way: a dozen places looked for children, brothers
+  or sisters (or blood) among `DirectRelations`, where the game keeps only a child's Parent (children and siblings are
+  implied relations), so they only ever found parents and partners. New in `Social/Family.cs`, cheap (read from the
+  parents' and children's own lists, `Pawn_RelationsTracker.Children`, never `RelatedPawns`): `SiblingsOf`,
+  `OwnChildrenOf` (with the council's adopted children among the colonists where they are), `NearOf` (parents,
+  children, siblings) and `AnyTie`. Where the place means close, by the closeness rule: the heart's family away, children
+  near (`FeelingWorker_Love`), worry, a parent at home in a sickness (`FeelingFeeds_World.ParentHere`), the dreams' lost
+  ones and the nemesis who killed someone closest (`CloseTo.Closest`), far news and its relative's death. Where it is a
+  fact: the god stranger's dead kin, gossip "about kin" (`ArcUtil.Kin`), a guest's brothers and sisters (`GuestWill`, its
+  `FamilyByBlood` walk gone), and "has family in the colony" (`Family.AnyTie`): a notable or a founder with a child,
+  brother or sister in the colony is no longer let go (`Notables.HasTies`, `RegionFaces.LetFounderGo`), a leader with
+  one is not replaced (`WorldSituationWorker.LeaderReplaceable`), and a body with one is not fed on (`HelixanFeed`). A
+  test fails for any look for a child, sibling or blood among the direct relations. `Tools/Balance` builds again: it
+  linked `GodPresenceMath.cs`, which now reads `GodTouchMath`, `GodImpactMath` and (through the faces)
+  `SettingsWordsMath`; the three are linked. Its quick run (`BALANCE_QUICK=1`, 40 runs) reads as the report does: a
+  well-run colony steady 43%, in good heart 35%, in high spirits 6%. Tests: ClosenessTests, GivingGiftTests,
+  HeartFeltTests, HelixanFeedTests. **Not tried in the game.**
 - **Fixed (7 December 2026, released 0.451.1; a review of 0.449.0, the times' causes, storylines and sequences): eight
   faults.** A cause came whether or not the reason its words give held: "Winter came early and hard" in midsummer, "After
   the hard times" with none before, "A time to mend" after no run of hard ones, "{PEOPLE} lost people fighting the

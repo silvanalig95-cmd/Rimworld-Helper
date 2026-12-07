@@ -139,7 +139,8 @@ namespace ColonyCouncil
             if (l == null || l.Dead || l.Destroyed || f.def.HasRoyalTitles || f.def.permanentEnemy || f.def.generateNewLeaderFromMapMembersOnly) return false;
             if (l.Spawned || l.IsPrisoner || l.GetCaravan() != null || People.Kidnapped(l) || QuestUtility.IsReservedByQuestOrQuestBeingGenerated(l)) return false;
             if (!Find.WorldPawns.Contains(l)) return false;
-            if (l.relations != null && l.relations.DirectRelations.Any(r => r.otherPawn != null && r.otherPawn.Faction == Faction.OfPlayer)) return false;
+            // Nobody's kin here: a child, brother or sister in the colony counts too (implied relations, never in DirectRelations).
+            if (Family.AnyTie(l, o => o.Faction == Faction.OfPlayer)) return false;
             return true;
         }
 

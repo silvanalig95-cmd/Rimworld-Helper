@@ -110,16 +110,15 @@ namespace ColonyCouncil
             float days = asColonist / (float)GenDate.TicksPerDay;
             if (days < 15f) sink.Add(8f * (1f - days / 15f) * fade, "CC_Heart_Cause_NewHere".Translate());
             if (p.relations == null) return;
+            bool Away(Pawn o) => o != null && !o.Dead && o.Faction != Faction.OfPlayer && o.Faction != null && o.RaceProps.Humanlike;
             int away = 0;
+            // A spouse always.
             foreach (var r in p.relations.DirectRelations)
-            {
-                var o = r.otherPawn;
-                if (o == null || o.Dead || o.Faction == Faction.OfPlayer || o.Faction == null || !o.RaceProps.Humanlike) continue;
-                if (r.def != PawnRelationDefOf.Parent && r.def != PawnRelationDefOf.Child && r.def != PawnRelationDefOf.Sibling && r.def != PawnRelationDefOf.Spouse) continue;
-                // Missed when they get on (the colony's one closeness rule, ClosenessMath): a spouse always, a relative not by blood alone.
-                if (r.def != PawnRelationDefOf.Spouse && !ClosenessMath.OwnKin(true, p.relations.OpinionOf(o))) continue;
-                away++;
-            }
+                if (r.def == PawnRelationDefOf.Spouse && Away(r.otherPawn)) away++;
+            // A parent, child, brother or sister when they get on (the colony's one closeness rule, ClosenessMath), never by
+            // blood alone; children, brothers and sisters are implied relations, read through Family.NearOf.
+            foreach (var o in Family.NearOf(p))
+                if (Away(o) && ClosenessMath.OwnKin(true, p.relations.OpinionOf(o))) away++;
             if (away > 0) sink.Add(Mathf.Min(4f, 2f * away) * fade, "CC_Heart_Cause_FamilyAway".Translate());
         }
     }
@@ -183,7 +182,7 @@ namespace ColonyCouncil
         }
     }
 
-    /// <summary>A partner and children close by.</summary>
+    /// <summary>A partner and children close by (children they get on with, the colony's one closeness rule).</summary>
     public class FeelingWorker_Love : FeelingWorker
     {
         public override void Feed(Pawn p, PawnHeart heart, HeartMapContext map, IFeelingSink sink)
@@ -191,9 +190,10 @@ namespace ColonyCouncil
             if (p.relations == null) return;
             var partner = LovePartnerRelationUtility.ExistingLovePartner(p, false);
             if (partner != null && Near(p, partner)) sink.Add(4f, "CC_Heart_Cause_Partner".Translate(partner.LabelShort), partner);
-            foreach (var r in p.relations.DirectRelations)
+            // Their children (an implied relation, never in DirectRelations: Family.OwnChildrenOf), when they get on.
+            foreach (var c in Family.OwnChildrenOf(p))
             {
-                if (r.def != PawnRelationDefOf.Child || r.otherPawn == null || r.otherPawn.Dead || !Near(p, r.otherPawn)) continue;
+                if (c.Dead || !Near(p, c) || !ClosenessMath.OwnKin(true, p.relations.OpinionOf(c))) continue;
                 sink.Add(2f, "CC_Heart_Cause_Children".Translate());
                 break;
             }

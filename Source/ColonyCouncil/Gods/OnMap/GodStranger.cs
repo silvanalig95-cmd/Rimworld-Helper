@@ -537,12 +537,12 @@ namespace ColonyCouncil
         /// <summary>The name of someone of <paramref name="p"/>'s own who has died (a parent first, then a partner, a child, a sibling), or null.</summary>
         private static string DeadKin(Pawn p)
         {
-            var rel = p?.relations?.DirectRelations;
-            if (rel == null) return null;
-            foreach (var def in new[] { PawnRelationDefOf.Parent, PawnRelationDefOf.Spouse, PawnRelationDefOf.Child, PawnRelationDefOf.Sibling })
-                foreach (var r in rel)
-                    if (r?.def == def && r.otherPawn != null && r.otherPawn.Dead && r.otherPawn.Name != null)
-                        return r.otherPawn.Name.ToStringShort;
+            if (p?.relations == null) return null;
+            // Children, brothers and sisters are implied relations, never in DirectRelations (Family.OwnChildrenOf, SiblingsOf).
+            var spouses = p.relations.DirectRelations.Where(r => r?.def == PawnRelationDefOf.Spouse).Select(r => r.otherPawn);
+            foreach (var group in new[] { Family.ParentsOf(p), spouses, Family.OwnChildrenOf(p), Family.SiblingsOf(p) })
+                foreach (var o in group)
+                    if (o != null && o.Dead && o.Name != null) return o.Name.ToStringShort;
             return null;
         }
 

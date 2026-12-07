@@ -87,6 +87,39 @@ public static class ClosenessTests
         C(Read("Social/Bonds.cs").Contains("!CloseTo.Closest(p, o)") && Read("Social/MovingOn.cs").Contains("CloseTo.Closest(p, o)") && Read("Animals/AnimalBonds.cs").Contains("CloseTo.OwnKin(p, dead)"),
             "envy, ties at home, the one who mourns");
         C(Read("Lives/Legacy.cs").Contains("ClosenessMath.OwnKin(true, o.relations.OpinionOf(p))"), "a parent's pride at a coming of age when they get on");
+        // ---------------- Children, brothers and sisters are implied relations ----------------
+        // The game keeps only a child's Parent (and the council's adoptive parent) in DirectRelations; a child, a brother or
+        // a sister is an implied relation, never found there, so a look for them (or for blood) among the direct ones finds
+        // only parents. Family.NearOf, OwnChildrenOf and SiblingsOf read them from the parents' and children's own lists.
+        var wrong = new List<string>();
+        foreach (var file in Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories))
+        {
+            if (file.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)) continue;
+            string text = File.ReadAllText(file);
+            for (int i = text.IndexOf("DirectRelations", StringComparison.Ordinal); i >= 0; i = text.IndexOf("DirectRelations", i + 1, StringComparison.Ordinal))
+            {
+                int end = text.IndexOf(';', i);
+                string statement = text.Substring(i, (end < 0 ? text.Length : end) - i);
+                if (statement.Contains("PawnRelationDefOf.Child") || statement.Contains("PawnRelationDefOf.Sibling") || statement.Contains("familyByBloodRelation")
+                    || statement.Contains("PawnRelationDefOf.Grand") || statement.Contains("PawnRelationDefOf.Cousin") || statement.Contains("HalfSibling"))
+                    wrong.Add(Path.GetFileName(file));
+            }
+        }
+        C(wrong.Count == 0, "no place looks for a child, brother, sister or blood among the direct relations: " + string.Join(", ", wrong.Distinct()));
+        C(Read("Heart/FeelingWorkers.cs").Contains("Family.NearOf(p)") && Read("Heart/FeelingWorkers.cs").Contains("Family.OwnChildrenOf(p)")
+          && Read("Heart/FeelingWorkers2.cs").Contains("Family.NearOf(p)") && Read("Heart/FeelingFeeds_World.cs").Contains("Family.OwnChildrenOf(p)"),
+            "the heart's family away, children near, worry and a parent at home find children, brothers and sisters");
+        C(Read("Dreams/Dreams.cs").Contains("foreach (var o in Family.NearOf(p))") && Read("Dreams/Dreams.cs").Contains("CloseTo.Closest(p, n.victim)")
+          && Read("Arcs/ArcWorkers_Lives.cs").Contains(".Concat(Family.NearOf(p))") && Read("Arcs/ArcWorkers_Lives.cs").Contains(".Concat(Family.NearOf(arc.pawn))"),
+            "the dreams' lost ones and nemesis, and far news, find them");
+        C(Read("World/Notables.cs").Contains("Family.AnyTie(p,") && Read("World/Region/RegionFaces.cs").Contains("Family.AnyTie(p,")
+          && Read("World/WorldSituationWorker.cs").Contains("Family.AnyTie(l,") && Read("Integrations/HelixanFeed.cs").Contains("Family.AnyTie(dead,"),
+            "someone with a child, brother or sister in the colony has ties to it (never let go, a leader not replaced, a body not fed on)");
+        string family = Read("Social/Family.cs");
+        int near = family.IndexOf("public static List<Pawn> NearOf(Pawn p)", StringComparison.Ordinal);
+        C(near >= 0 && !family.Substring(near, Math.Min(300, family.Length - near)).Contains("RelatedPawns") && family.Contains("r.otherPawn.relations.Children")
+          && family.Contains("p.relations.Children"), "near kin read cheaply, never by walking the whole family");
+
         foreach (var f in new[] { "Setbacks/Setbacks.cs", "Heart/HeartFelt.cs", "Wishes/WishWorkers_Life.cs", "Wishes/WishWorkers_Spice.cs", "Aspirations/AspirationWorkers3.cs",
                      "Gods/Worship/Prayers.cs", "Heart/HeartNeeds.cs", "Aspirations/GoalRewards.cs", "Health/LastSeason.cs" })
             C(!Read(f).Contains("familyByBloodRelation") && !Read(f).Contains("FamilyByBlood"), f + ": nothing by blood alone");

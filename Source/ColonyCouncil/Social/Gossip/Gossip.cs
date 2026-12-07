@@ -267,7 +267,8 @@ namespace ColonyCouncil
             {
                 if (Friend(teller, subject)) tags.Add("aboutfriend");
                 if (Rival(teller, subject)) tags.Add("aboutrival");
-                if (subject.relations?.DirectRelations?.Any(r => r.otherPawn == teller && r.def != null && r.def.familyByBloodRelation) ?? false) tags.Add("aboutkin");
+                // Of the teller's blood, either way (a child or a brother is an implied relation, never in DirectRelations).
+                if (ArcUtil.Kin(teller, subject)) tags.Add("aboutkin");
                 // One of a known family, told by someone outside it: now and then the family comes into it, and what
                 // its name stands for (Social/FamilyNames.cs).
                 if (FamilyNames.Plural(subject) != null && !FamilyNames.Same(teller, subject) && Rand.Chance(FamilyLifeMath.FamilyGossipChance))

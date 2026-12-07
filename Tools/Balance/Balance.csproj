@@ -28,6 +28,8 @@
     <Compile Include="../../Source/ColonyCouncil/Story/EventRecordMath.cs" Link="Linked/EventRecordMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/QuestPlaceMath.cs" Link="Linked/QuestPlaceMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/Faces/*Math.cs" Link="Linked/Faces/%(Filename)%(Extension)" />
+    <!-- The settings' words the faces' effects read (PortraitFxNowMath). -->
+    <Compile Include="../../Source/ColonyCouncil/UI/SettingsWordsMath.cs" Link="Linked/SettingsWordsMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/WindowFrameMath.cs" Link="Linked/WindowFrameMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/UI/SkinMath.cs" Link="Linked/SkinMath.cs" />
     <!-- The teller and the colony's pace (Scenes.cs, with &#45;&#45;scenes and &#45;&#45;tell): the very rules the game keeps. -->
@@ -78,6 +80,9 @@
     <Compile Include="../../Source/ColonyCouncil/Gods/World/GodWorldMath.cs" Link="Linked/GodWorldMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/Worship/WorshipMath.cs" Link="Linked/WorshipMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Gods/Presence/GodPresenceMath.cs" Link="Linked/GodPresenceMath.cs" />
+    <!-- The touch's tier and impact, which the presence's camera reads (GodPresenceMath.CameraForTouch). -->
+    <Compile Include="../../Source/ColonyCouncil/Gods/Touch/GodTouchMath.cs" Link="Linked/GodTouchMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Gods/Touch/GodImpactMath.cs" Link="Linked/GodImpactMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/StoryWaysMath.cs" Link="Linked/StoryWaysMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/StoryLevers.cs" Link="Linked/StoryLevers.cs" />
   </ItemGroup>
