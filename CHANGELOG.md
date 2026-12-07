@@ -5,6 +5,13 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The peoples' gifts from your mods
+
+*7 December 2026, version 0.447.1*
+
+- The Helix Works' gene work now also offers the gentle genes of your gene mods (Alpha Genes, Vanilla Races Expanded and others you have on), not only Biotech's.
+- The hospitaller order fits a wooden foot for a lost foot instead of a whole peg leg, and, with Alpha Implants, a crude wooden arm for a lost arm before the industrial age.
+
 ## The times, in people's words
 
 *7 December 2026, version 0.447.0*

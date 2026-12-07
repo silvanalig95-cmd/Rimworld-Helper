@@ -46,8 +46,12 @@ public static class PeoplesGTests
           && PeoplesGMath.GeneWorkTicks == 2 * PeoplesGMath.HourTicks && PeoplesGMath.GenepackPay == 1, "a gene's price by what it costs the body, two hours' work, or a genepack");
         var genes = File.ReadAllLines(Path.Combine(root, "docs", "player-mods", "genes.tsv")).Skip(1).Select(l => l.Split('\t')).Where(c => c.Length > 4)
             .GroupBy(c => c[0]).ToDictionary(g => g.Key, g => g.Last());
-        C(PeoplesGMath.Offered.Length >= 8 && PeoplesGMath.Offered.All(g => genes.TryGetValue(g, out var r) && r[1] == "ludeon.rimworld.biotech" && r[2] == "yes" && r[4] != "Archite"),
-            "the Works' genes are Biotech's own gentle ones, none archite");
+        C(PeoplesGMath.Offered.Length >= 8 && PeoplesGMath.Offered.All(g => genes.TryGetValue(g, out var r) && r[2] == "yes" && r[4] != "Archite"
+              && (!int.TryParse(r[5], out int met) || met >= -2) && (!int.TryParse(r[6], out int cpx) || cpx <= 2)),
+            "the Works' genes are gentle ones of the player's active mods (metabolism at most 2 down, complexity at most 2), none archite");
+        C(PeoplesGMath.Offered.Count(g => genes[g][1] == "ludeon.rimworld.biotech") >= 8 && PeoplesGMath.Offered.Count(g => genes[g][1] != "ludeon.rimworld.biotech") >= 6
+          && PeoplesGMath.Offered.Distinct().Count() == PeoplesGMath.Offered.Length,
+            "the Works offer Biotech's gentle genes and those of the player's gene mods, each once");
         C(PeoplesGMath.CaseMedicine(1f) == 6 && PeoplesGMath.CaseMedicine(0f) == 4 && PeoplesGMath.CaseMedicine(5f) == 12 && PeoplesGMath.CaseUltratech(1f) == 1
           && PeoplesGMath.CaseUltratech(2f) == 2 && PeoplesGMath.CasePenoxycyline(1f) == 4 && PeoplesGMath.CasePrice(100f) == 110 && PeoplesGMath.CasePrice(float.NaN) == 0,
             "the vat-keeper's case by the colony's wealth, a tenth over its worth");

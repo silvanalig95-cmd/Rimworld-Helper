@@ -76,16 +76,17 @@ namespace ColonyCouncil
             bool industrial = age >= 2;
             switch (kind)
             {
-                case "leg":
-                case "foot": return industrial ? "InstallSimpleProstheticLeg" : "InstallPegLeg";
+                case "leg": return industrial ? "InstallSimpleProstheticLeg" : "InstallPegLeg";
+                case "foot": return industrial ? "InstallSimpleProstheticLeg" : "InstallWoodenFoot";
                 case "hand": return industrial ? "InstallSimpleProstheticArm" : "InstallWoodenHand";
-                case "arm": return industrial ? "InstallSimpleProstheticArm" : null;
+                // Alpha Implants' crude wooden limb, where it is loaded and its recipe fits the lost arm (OrderLimb.Need checks both).
+                case "arm": return industrial ? "InstallSimpleProstheticArm" : "AI_Crude_InstallWoodenLimb";
             }
             return null;
         }
 
         /// <summary>The limb is made of the colony's wood (the peg leg, the wooden hand), not brought.</summary>
-        public static bool Wooden(string recipe) => recipe == "InstallPegLeg" || recipe == "InstallWoodenHand";
+        public static bool Wooden(string recipe) => recipe == "InstallPegLeg" || recipe == "InstallWoodenFoot" || recipe == "InstallWoodenHand" || recipe == "AI_Crude_InstallWoodenLimb";
 
         /// <summary>The surgeon's hand: Medicine 10 to 16.</summary>
         public const int SurgeonMin = 10, SurgeonMax = 16;

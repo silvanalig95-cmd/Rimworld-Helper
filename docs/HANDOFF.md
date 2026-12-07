@@ -90,6 +90,15 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, released 0.447.1; the rule "Draw from the full mod pool", found by the B1 proposal list,
+  `docs/content-B1-proposals.md` point 0): the peoples' gifts drew on the base game only.** The Helix Works' gene work
+  (`PeoplesGMath.Offered`) now also offers the gentle genes of the player's active gene mods (Alpha Genes' acid immunity,
+  frostbite resistance, minor regeneration, slower aging; Vanilla Races Expanded's slow diseases and partial antirot lungs;
+  the stoneborn's mighty liver; Odyssey's partial vacuum resistance), each looked up by name and skipped where its mod is
+  off; tests hold them to the active rows, metabolism at most 2 down, complexity at most 2, none archite. The hospitaller
+  order (`PeopleEventsMath.LimbRecipe`) fits the game's wooden foot for a lost foot before the industrial age (a peg leg
+  before), and Alpha Implants' crude wooden limb for a lost arm where its recipe fits that part (`OrderLimb.Need` checks),
+  nothing before. Not tried in the game: which body parts the crude wooden limb's recipe takes.
 - **Done (6 December 2026, the player's go of that day; released 0.445.0): the gods' places, chosen, kept and
   answered, and the camera only for the gods' bigger moments.** The player: "start off with the gods, with the alter
   updates as you proposed earlier on ... they should be selective, and it should make sense when they interact into the

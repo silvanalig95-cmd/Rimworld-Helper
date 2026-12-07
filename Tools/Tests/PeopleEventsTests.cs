@@ -54,13 +54,16 @@ public static class PeopleEventsTests
 
         C(PeopleEventsMath.PartKind("Leg") == "leg" && PeopleEventsMath.PartKind("Foot") == "foot" && PeopleEventsMath.PartKind("Hand") == "hand" && PeopleEventsMath.PartKind("Arm") == "arm"
           && PeopleEventsMath.PartKind("Shoulder") == "arm" && PeopleEventsMath.PartKind("Eye") == null && PeopleEventsMath.PartKind(null) == null, "a hand, a foot, an arm or a leg");
-        C(PeopleEventsMath.LimbRecipe("leg", 1) == "InstallPegLeg" && PeopleEventsMath.LimbRecipe("foot", 0) == "InstallPegLeg" && PeopleEventsMath.LimbRecipe("hand", 1) == "InstallWoodenHand"
-          && PeopleEventsMath.LimbRecipe("arm", 1) == null && PeopleEventsMath.LimbRecipe("leg", 2) == "InstallSimpleProstheticLeg" && PeopleEventsMath.LimbRecipe("hand", 3) == "InstallSimpleProstheticArm"
+        C(PeopleEventsMath.LimbRecipe("leg", 1) == "InstallPegLeg" && PeopleEventsMath.LimbRecipe("foot", 0) == "InstallWoodenFoot" && PeopleEventsMath.LimbRecipe("hand", 1) == "InstallWoodenHand"
+          && PeopleEventsMath.LimbRecipe("arm", 1) == "AI_Crude_InstallWoodenLimb" && PeopleEventsMath.LimbRecipe("leg", 2) == "InstallSimpleProstheticLeg" && PeopleEventsMath.LimbRecipe("hand", 3) == "InstallSimpleProstheticArm"
           && PeopleEventsMath.LimbRecipe("arm", 2) == "InstallSimpleProstheticArm" && PeopleEventsMath.LimbRecipe("eye", 3) == null,
-            "a peg leg or wooden hand from the colony's wood before the industrial age, the simple prostheses after");
+            "a peg leg, wooden foot, wooden hand or (Alpha Implants) crude wooden arm from the colony's wood before the industrial age, the simple prostheses after");
         var limbs = new[] { "leg", "foot", "hand", "arm" }.SelectMany(k => Enumerable.Range(0, 4).Select(a => PeopleEventsMath.LimbRecipe(k, a))).Where(r => r != null).ToList();
         C(limbs.All(r => !r.Contains("Bionic") && !r.Contains("Archotech")), "never bionics: those are the enclave's");
         C(PeopleEventsMath.Wooden("InstallPegLeg") && PeopleEventsMath.Wooden("InstallWoodenHand") && !PeopleEventsMath.Wooden("InstallSimpleProstheticLeg"), "wooden limbs take the colony's wood");
+        var recipes = Catalogue(root).Where(r => r.type == "RecipeDef" && r.active).Select(r => r.def).ToHashSet();
+        C(limbs.Distinct().All(r => recipes.Contains(r)) && limbs.Where(PeopleEventsMath.Wooden).Count() == limbs.Count(r => !r.Contains("Prosthetic")),
+            "every limb the order fits is a recipe of the player's active mods, and every one before the industrial age is wooden");
         C(PeopleEventsMath.ChancePercent(0.873f) == 87 && PeopleEventsMath.ChancePercent(1.5f) == 99 && PeopleEventsMath.ChancePercent(0f) == 1 && PeopleEventsMath.ChancePercent(float.NaN) == 0,
             "the game's own surgery quality shown as a chance on the card");
         C(PeopleEventsMath.SurgeonMin == 10 && PeopleEventsMath.SurgeonMax == 16 && PeopleEventsMath.SparedWeight >= 10 && PeopleEventsMath.MedicineBack > 0,

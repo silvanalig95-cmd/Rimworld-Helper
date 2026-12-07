@@ -60,13 +60,16 @@ namespace ColonyCouncil
         // ================= The Helix Works: gene work =================
 
         /// <summary>
-        /// The genes the Works write into a colonist at the gate, the gentle ones of their own lab (Biotech's): each only if
-        /// the colonist lacks it and it conflicts with nothing they carry.
+        /// The genes the Works write into a colonist at the gate, the gentle ones: Biotech's, and those of the player's gene mods
+        /// that fit (Alpha Genes, Vanilla Races Expanded, Deep Vault's stoneborn, Odyssey), each only where its mod is loaded
+        /// (looked up by name), only if the colonist lacks it and it conflicts with nothing they carry.
         /// </summary>
         public static readonly string[] Offered =
         {
             "Immunity_Strong", "WoundHealing_Fast", "Superclotting", "StrongStomach", "ToxResist_Partial", "Robust", "DarkVision", "MinTemp_SmallDecrease",
-            "MaxTemp_SmallIncrease", "Pain_Reduced"
+            "MaxTemp_SmallIncrease", "Pain_Reduced",
+            "AG_AcidImmunity", "AG_FrostbiteResistance", "AG_RegenerationMinor", "AG_SlowerAging", "VRE_Slow_Diseases", "VRE_PartialAntirotLungs",
+            "DV_MightyLiver", "VacuumResistance_Partial"
         };
 
         /// <summary>What a gene costs at their bench: 180 silver, 90 for each point of metabolism it takes (a better gene costs the body more), 40 for each of complexity.</summary>
