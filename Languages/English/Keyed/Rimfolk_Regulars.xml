@@ -6,6 +6,11 @@
   <CC_Regular_One>{X_nameDef} the {KIND}, {COUNT} visits</CC_Regular_One>
   <CC_Regular_One_Once>{X_nameDef} the {KIND}, one visit</CC_Regular_One_Once>
   <CC_Regular_Kind_tinker>tinker</CC_Regular_Kind_tinker>
+  <!-- A people's known face (Peoples/After/PeopleFaces.cs): in the World page's line, with their people and the colonist they know. -->
+  <CC_Regular_Kind_face>old acquaintance</CC_Regular_Kind_face>
+  <CC_Face_One>{X_nameDef} of {FACTION}, who knows {FRIEND_nameDef}</CC_Face_One>
+  <CC_Face_OneAlone>{X_nameDef} of {FACTION}</CC_Face_OneAlone>
+  <CC_Face_DiedTold>Visitors of {FACTION} told the colony that {NAME}, whom it knew from their visits, has died.</CC_Face_DiedTold>
   <CC_Regular_Kind_scholar>scholar</CC_Regular_Kind_scholar>
   <CC_Regular_Kind_doctor>doctor</CC_Regular_Kind_doctor>
   <CC_Regular_Kind_healer>healer</CC_Regular_Kind_healer>

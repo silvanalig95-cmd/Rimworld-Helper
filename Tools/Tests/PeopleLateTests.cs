@@ -150,6 +150,51 @@ public static class PeopleLateTests
             "the tree's words");
         C(defs.SelectMany(d => d.Elements("ThoughtDef")).Any(t => t.Element("defName")?.Value == "Rimfolk_Mourn_TreeFelled"), "the thought of the dead's friends");
 
+        // ================= Proposal 12: the same face comes back =================
+
+        C(RegularMath.KeepMax == RegularMath.RoadMax + RegularMath.FaceMax && RegularMath.RoadMax == 5 && RegularMath.FaceMax == 4,
+            "five regulars on the road and four peoples' known faces, kept in the regulars' own list");
+        C(RegularMath.FaceFadeDays > RegularMath.FadeDays && RegularMath.FaceForgetBond < RegularMath.Warm, "a known face is kept longer than the road's, and let go after cold answers");
+        int casts = PeopleAfterMath.Answers.Keys.Count(k => PeopleLateMath.CastsFace(PeopleAfterMath.Prefix + k));
+        C(casts == PeopleAfterMath.Answers.Count - PeopleLateMath.NoFace.Count && PeopleLateMath.NoFace.All(PeopleAfterMath.Answers.ContainsKey),
+            $"the touchpoints and callers that may cast a known face ({casts}), all but those whose visitor is not come to visit");
+        C(!PeopleLateMath.CastsFace(PeopleAfterMath.Prefix + "BannerDeserter") && !PeopleLateMath.CastsFace(PeopleAfterMath.Prefix + "FleetSleeper") && PeopleLateMath.CastsFace(PeopleAfterMath.Prefix + "BellFuneral")
+          && !PeopleLateMath.CastsFace("Council_Evt_RegularBack") && !PeopleLateMath.CastsFace(null), "never a deserter or a sleeper; never an event of another kind");
+        C(PeopleLateMath.FaceFits(true, false, false, false, true, true) && !PeopleLateMath.FaceFits(false, false, false, false, true, true) && !PeopleLateMath.FaceFits(true, true, false, false, true, true)
+          && !PeopleLateMath.FaceFits(true, false, true, false, true, true) && !PeopleLateMath.FaceFits(true, false, false, true, true, true) && !PeopleLateMath.FaceFits(true, false, false, false, false, true)
+          && !PeopleLateMath.FaceFits(true, false, false, false, true, false), "only when the kind, the age and the sex fit, never as a child or someone's kin");
+        C(PeopleLateMath.FaceChance > 0f && PeopleLateMath.FaceChance <= 0.5f && PeopleLateMath.FaceGapDays >= 7f, "half the time at most, and not within days of their last visit");
+        C(PeopleLateMath.ArriveTag(true, true, true) == "ask" && PeopleLateMath.ArriveTag(true, true, false) == "askAway" && PeopleLateMath.ArriveTag(true, false, false) == "askDead"
+          && PeopleLateMath.ArriveTag(false, false, false) == "back", "what they say by the friend they knew: here, away, dead, none");
+        foreach (var tag in new[] { "greet", "ask", "askAway", "askDead", "back", "died", "diedFriend" })
+            C(Tagged("Rimfolk_Pool_FaceBack", tag), $"Rimfolk_Pool_FaceBack has lines for [{tag}]");
+        C(pools["Rimfolk_Pool_FaceBack"].Where(l => l.StartsWith("[greet]")).All(l => l.Contains("{NAME}")) && pools["Rimfolk_Pool_FaceBack"].Where(l => l.StartsWith("[ask")).All(l => l.Contains("{FRIEND}"))
+          && pools["Rimfolk_Pool_FaceBack"].Where(l => l.StartsWith("[died")).All(l => l.Contains("{NAME}")), "greeted by name, the friend asked after by name, the dead named");
+        var deaths = new List<string>();
+        for (int i = 0; i < 9; i++) PeopleLateMath.KeepDeath(deaths, PeopleLateMath.DeathEntry(i, "N" + i, i % 2 == 0 ? "F" : null, 100 + i));
+        PeopleLateMath.KeepDeath(deaths, PeopleLateMath.DeathEntry(8, "N8", "G", 999));
+        C(deaths.Count == PeopleLateMath.MaxFaceDeaths && PeopleLateMath.ParseDeath(deaths.Last(), out int dfid, out string dname, out string dfriend, out int dtick) && dfid == 8 && dname == "N8" && dfriend == "F" && dtick == 108,
+            "a face's death kept once, the newest few");
+        string faces = code.First(f => f.Key.EndsWith("PeopleFaces.cs")).Value;
+        string regs = code.First(f => f.Key.EndsWith(Path.Combine("Happenings", "Regulars.cs"))).Value;
+        string helpers = code.First(f => f.Key.EndsWith("HappeningHelpers.cs")).Value;
+        string inc = code.First(f => f.Key.EndsWith("IncidentWorker_Happening.cs")).Value;
+        C(helpers.Contains("var face = PeopleFaces.Take(kind, faction, age, gender, lastName, child, kinOf);") && helpers.Contains("Regulars.Of(p) != null) return;"),
+            "the person an event makes may be the known face; a regular or a face is never discarded or let go");
+        C(inc.Contains("using (var offer = PeopleFaces.Casting(def, map))") && inc.Contains("offer.Off();") && inc.Contains("PeopleFaces.Came(face, ctx);"),
+            "cast again without them when they didn't end up the visitor; greeted once the letter is sent");
+        C(regs.Contains("r.kind == RegularMath.Face || !r.Alive") && regs.Contains("PeopleFaces.Died(r)") && regs.Contains("PeopleFaces.LineOf(r)") && regs.Contains("road.Count > RegularMath.RoadMax"),
+            "a face never comes back by the road's own event, is named on the World page, and their death is told");
+        C(code.First(f => f.Key.EndsWith("Workers_Visitors2.cs")).Value.Contains("r.kind != RegularMath.Face && r.Alive"), "the road regulars' life events leave the faces be");
+        C(faces.Contains("Together.When(\"face|\" + r.id, friend, x, () => Greet(r, friend), PeopleLateMath.GreetHours, PeopleLateMath.GreetSeekHours)")
+          && faces.Contains("CouncilGameComponent.GiveThought(friend, def, x)") && faces.Contains("Peoples.IsOurs(x.Faction)"),
+            "the friend greets them when the two are together, walking over if need be, with a small good feeling; only the peoples' visitors become faces");
+        C(code.First(f => f.Key.EndsWith(Path.Combine("Outsiders", "Outsiders.cs"))).Value.Contains("if (warmth > 0f) PeopleFaces.Talked(c, x);")
+          && code.First(f => f.Key.EndsWith(Path.Combine("After", "PeopleAfter.cs"))).Value.Contains("PeopleFaces.Note(x, Ours(who) ? who : hc.a, true);"),
+            "a warm answer, a talk at their work or a warm chat makes them a known face");
+        C(keyed.ContainsKey("CC_Face_One") && keyed.ContainsKey("CC_Face_OneAlone") && keyed.ContainsKey("CC_Face_DiedTold") && keyed.ContainsKey("CC_Regular_Kind_face"), "the faces' words");
+        C(defs.SelectMany(d => d.Elements("ThoughtDef")).Any(t => t.Element("defName")?.Value == "Rimfolk_Face_Back"), "the friend's small good feeling");
+
         return n;
     }
 

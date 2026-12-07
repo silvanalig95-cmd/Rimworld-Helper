@@ -649,6 +649,8 @@ namespace ColonyCouncil
                 pair.fam = Mathf.Min(OutsiderMath.KnowMax, pair.fam + OutsiderMath.FamiliarityGain(act, Affinity(c, x)) * knowing);
                 pair.outsiderName = x.LabelShort;
             }
+            // Got on with one of a people's visitors: their people's known face, if they have none (Peoples/After/PeopleFaces.cs).
+            if (warmth > 0f) PeopleFaces.Talked(c, x);
             var n = NotableOf(x);
             if (n != null)
             {

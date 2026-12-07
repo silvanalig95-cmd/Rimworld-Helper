@@ -10,8 +10,24 @@ namespace ColonyCouncil
     /// </summary>
     public static class RegularMath
     {
-        /// <summary>How many visitors the colony keeps up with at most.</summary>
-        public const int KeepMax = 5;
+        /// <summary>
+        /// How many visitors the colony keeps up with at most: five on the road (the tinker, the scholar and the rest) and one
+        /// known face for each of four peoples (Peoples/After/PeopleFaces.cs, <see cref="Face"/>).
+        /// </summary>
+        public const int RoadMax = 5, FaceMax = 4, KeepMax = RoadMax + FaceMax;
+
+        /// <summary>
+        /// A people's known face (docs/content-B1-proposals.md, proposal 12): someone of theirs whose answer went well, or who
+        /// worked or talked with one of the colony. Their people's later events cast them when the kind fits; they never come
+        /// back by themselves as the road's regulars do.
+        /// </summary>
+        public const string Face = "face";
+
+        /// <summary>A known face is forgotten after this long unseen (longer than the road's: their people's events are rarer).</summary>
+        public const float FaceFadeDays = 240f;
+
+        /// <summary>A known face is let go once cold answers have taken their bond this low.</summary>
+        public const int FaceForgetBond = -1;
         /// <summary>No return sooner than this after a visit; forgotten after this long without one.</summary>
         public const float ReturnAfterDays = 20f;
         public const float FadeDays = 160f;

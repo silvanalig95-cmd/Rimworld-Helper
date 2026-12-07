@@ -140,6 +140,7 @@ namespace ColonyCouncil
             gifts.Clear();
             PeopleOnlook.Forget();
             PeopleMourn.Forget();
+            PeopleFaces.Forget();
         }
 
         /// <summary>An answer given: its moment, if it has one, waits for its visitor at the place, or for the dark.</summary>

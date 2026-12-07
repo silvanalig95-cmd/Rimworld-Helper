@@ -158,11 +158,14 @@ namespace ColonyCouncil
             if (kind != "back") r.bond += RegularMath.Warm;
             if (r.friendOf == null || r.friendOf.Dead) r.friendOf = ctx.a;
             WorldLedger.Keep(x, KeepFor.Regular);
-            while (t.regulars.Count > RegularMath.KeepMax)
+            // Five on the road at most; the peoples' known faces are kept apart (PeopleFaces).
+            var road = t.regulars.Where(q => q.kind != RegularMath.Face).ToList();
+            while (road.Count > RegularMath.RoadMax)
             {
-                int i = RegularMath.Weakest(t.regulars.Select(q => q.bond).ToArray(), t.regulars.Select(q => q.DaysSince).ToArray());
+                int i = RegularMath.Weakest(road.Select(q => q.bond).ToArray(), road.Select(q => q.DaysSince).ToArray());
                 if (i < 0) break;
-                Forget(t.regulars[i]);
+                Forget(road[i]);
+                road.RemoveAt(i);
             }
         }
 
@@ -195,7 +198,11 @@ namespace ColonyCouncil
         public static void Daily()
         {
             foreach (var r in All.ToList())
-                if (!r.Alive || r.DaysSince > RegularMath.FadeDays || r.pawn.IsColonist) Forget(r);
+            {
+                bool face = r.kind == RegularMath.Face;
+                if (face && r.pawn != null && r.pawn.Dead) PeopleFaces.Died(r);
+                if (!r.Alive || r.DaysSince > (face ? RegularMath.FaceFadeDays : RegularMath.FadeDays) || r.pawn.IsColonist || face && r.bond <= RegularMath.FaceForgetBond) Forget(r);
+            }
             // Bonds of regulars no longer kept (let go on loading, their pawn gone): ended.
             var mine = new HashSet<(Ref, int)>(All.Where(r => r?.pawn != null).Select(r => (Refs.Of(r.pawn), r.id)));
             foreach (var t in WorldLedger.OwnTies(Tie.Kind.Regard).Where(t => t.Live && t.origin == Regular.RegardOrigin).ToList())
@@ -209,7 +216,7 @@ namespace ColonyCouncil
             Regular best = null;
             foreach (var r in All)
             {
-                if (!r.Alive || r.pawn.Spawned || !RegularMath.Due(r.DaysSince) || !Arrivals.Usable(r.faction)) continue;
+                if (r.kind == RegularMath.Face || !r.Alive || r.pawn.Spawned || !RegularMath.Due(r.DaysSince) || !Arrivals.Usable(r.faction)) continue;
                 if (best == null || RegularMath.Compare(r.bond, r.DaysSince, best.bond, best.DaysSince) < 0) best = r;
             }
             return best;
@@ -220,8 +227,9 @@ namespace ColonyCouncil
         {
             var list = All.Where(r => r.Alive).OrderByDescending(r => r.bond).ToList();
             if (list.Count == 0) return null;
-            var bits = list.Select(r => (r.visits <= 1 ? "CC_Regular_One_Once" : "CC_Regular_One").Translate(r.pawn.Named("X"),
-                ("CC_Regular_Kind_" + r.kind).Translate().Named("KIND"), r.visits.Named("COUNT")).Resolve()).ToList();
+            var bits = list.Select(r => r.kind == RegularMath.Face ? PeopleFaces.LineOf(r)
+                : (r.visits <= 1 ? "CC_Regular_One_Once" : "CC_Regular_One").Translate(r.pawn.Named("X"),
+                    ("CC_Regular_Kind_" + r.kind).Translate().Named("KIND"), r.visits.Named("COUNT")).Resolve()).ToList();
             return "CC_Regular_Line".Translate(TextUtil.JoinAnd(bits)).Resolve();
         }
     }

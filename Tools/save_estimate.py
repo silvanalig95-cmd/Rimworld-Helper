@@ -507,7 +507,7 @@ MODEL = {
                                   * const("Camps/CampGround.cs", "MostAdded", 8), V,
                                   "what each holder of an old site put up that still stood when they went (a role's word each), "
                                   "CampGrounds.MostAdded at most per holder, six holders of six sites"),
-    "Happenings/Happenings.cs:regulars": ("fixed", 5, R, "visitors the colony keeps up with, five at most (RegularMath.KeepMax), forgotten after half a year away"),
+    "Happenings/Happenings.cs:regulars": ("fixed", 9, R, "visitors the colony keeps up with, five on the road and four peoples' known faces at most (RegularMath.KeepMax), forgotten after half a year or more away"),
     "Animals/HerdStory.cs:lineIds": ("fixed", 60, V, "animals of the herd leader's line (ids), the newest 60 (HerdStory.LineMax)"),
     "Animals/HerdStory.cs:lineGens": ("fixed", 60, V, "their generations, beside the ids"),
     "Animals/HerdStory.cs:sellIds": ("while", const("Animals/HerdStoryMath.cs", "MaxSell", 8), V,
@@ -878,9 +878,9 @@ MODEL = {
                                        "HistoryMath.MaxEvents; small ones past 60 days fold into one per actor, kind and season, milestones stay; over it older seasons go first"),
     "World/Ledger/History.cs:values": ("fixed", 1, 40, "per event: a deed's name, or an answer's six values, when it has them (counted under events)"),
     # Persons: every notable, anyone a tie names (the parties to favours, words, claims, regard; a pawn reference and a
-    # name), and anyone kept in the world (memos 24, the departed 6, regulars 5, past camps' people, stories, situations).
+    # name), and anyone kept in the world (memos 24, the departed 6, regulars and known faces 9, past camps' people, stories, situations).
     "World/Ledger/LedgerPersons.cs:persons": ("fixed", C["NotableTowns"] * 4 + C["NotableFaces"] + 2 * (C["OutsiderFavours"] + C["OutsiderWords"]) + 10
-                                              + 24 + 6 + 5 + 20 + 10, 180,
+                                              + 24 + 6 + 9 + 20 + 10, 180,
                                               "every notable, anyone a tie names and anyone kept in the world; the rest go at the day's tidy (LedgerMath.KeepPerson)"),
     "World/Ledger/LedgerPersons.cs:kept": ("fixed", 2, 30, "per person: the reasons they're kept in the world, one per part of Rimfolk (counted under persons)"),
     "World/Ledger/LedgerPersons.cs:townRecords": ("fixed", C["RegionTowns"] + C["NotableFaces"] + 4, 380,
@@ -1023,6 +1023,10 @@ MODEL = {
                                           "the refusals a later visitor has spoken of, PeopleAfterMath.MaxSaid kept, let go of with the note"),
     # When one of ours dies (Peoples/After/PeopleMourn.cs): the trees the Mossborn planted at the colony's graves, the
     # dead's trees, a few a year at most, PeopleLateMath.MaxDeadTrees kept.
+    # The same face comes back (Peoples/After/PeopleFaces.cs): a known face who died out in the world, until their people
+    # say so at their next visit (within two seasons), PeopleLateMath.MaxFaceDeaths kept.
+    "Peoples/After/PeopleAfter.cs:faceDeaths": ("cap", (const("Peoples/After/PeopleLateMath.cs", "MaxFaceDeaths", 6), 1 / 120), 50,
+                                                "the known faces who died out in the world, until their people say so, PeopleLateMath.MaxFaceDeaths kept"),
     "Peoples/After/PeopleAfter.cs:deadTrees": ("cap", (const("Peoples/After/PeopleLateMath.cs", "MaxDeadTrees", 12), 1 / 60), 40,
                                                "the dead's trees the Mossborn planted at the colony's graves, PeopleLateMath.MaxDeadTrees kept"),
     "Peoples/Events3/RoadGang.cs:road": ("fixed", 600, V, "the road gang's road, two wide across the map, while its camp stands"),

@@ -139,4 +139,39 @@
     </lines>
   </ColonyCouncil.FlavorPoolDef>
 
+  <!-- A people's known face comes back (Peoples/After/PeopleFaces.cs): [greet] the colonist they knew greets them by name
+       ({NAME}), [ask] they ask after that colonist ({FRIEND}), [askAway] of a friend away from the map, [askDead] of a friend
+       who has died, [back] with no friend named; [died] and [diedFriend] another of their people telling the colony that
+       the known face ({NAME}) has died, [diedFriend] naming the colonist they knew. One sentence, said aloud. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_FaceBack</defName>
+    <lines>
+      <plain>
+        <li>[greet] {NAME}, it's good to see you again.</li>
+        <li>[greet] {NAME}, you came back.</li>
+        <li>[greet] Well, if it isn't {NAME}.</li>
+        <li>[greet] {NAME}, I hoped it would be you this time.</li>
+        <li>[ask] {FRIEND}, how have you been since I was last here?</li>
+        <li>[ask] I was hoping to see you, {FRIEND}; how are you keeping?</li>
+        <li>[ask] {FRIEND}, you look well, how are things?</li>
+        <li>[ask] I told my people about you, {FRIEND}; how have you been?</li>
+        <li>[askAway] Is {FRIEND} not here this time?</li>
+        <li>[askAway] Tell {FRIEND} I asked after them when they're back.</li>
+        <li>[askAway] I was hoping to see {FRIEND}; give them my regards.</li>
+        <li>[askDead] I heard about {FRIEND}, and I'm sorry.</li>
+        <li>[askDead] It doesn't feel the same here without {FRIEND}.</li>
+        <li>[askDead] I came hoping to see {FRIEND}, and they told me on the road.</li>
+        <li>[back] It's good to be back here.</li>
+        <li>[back] I remember this place; not much has changed.</li>
+        <li>[back] Some of you may remember me from last time.</li>
+        <li>[died] {NAME}, who used to visit you, has died; we thought you should know.</li>
+        <li>[died] We lost {NAME} since we were last here; they spoke of this place.</li>
+        <li>[died] {NAME} won't be coming here again; they died this past while.</li>
+        <li>[diedFriend] {NAME} has died; please tell {FRIEND}, they were friends.</li>
+        <li>[diedFriend] {FRIEND} should hear it from us: {NAME} has died.</li>
+        <li>[diedFriend] {NAME} died since our last visit; they often asked after {FRIEND}.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
 </Defs>
