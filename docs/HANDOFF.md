@@ -1547,6 +1547,8 @@ most sense." So, in this order, three builds at a time:
   someone, at the game's rate, shown; 9 a stay with an arrival, days with the colony and a leaving, and a body that
   carried it stays changed (calm, marked, named); 10 the colony remembers (the book, a place it stood long becomes a
   site people pray at, colonists' shared memories); 11 colonists near it show its light on their large portrait.
+  **Started (7 December 2026), under the player's go of 6 December (gods first):** A is built by a helper in a
+  worktree, audit first (`docs/gods-walking.md`), then the gaps; it is released as its own round.
   B, the same pass over each kind (no new events), most common first (the player, 5 December 2026: "the gods aren't
   really the major priority since they are very rare to come. So if we overwork stuff later, then go by what is most
   common, like visitor camps, people events. Yeah, just basically putting gods further down below."): visitors and
