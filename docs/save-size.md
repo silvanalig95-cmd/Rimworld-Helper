@@ -7,8 +7,8 @@ colony of 20, with the game keeping 30 more people it knows and 5 more each year
 generous guesses; sizes are rough XML sizes. Caps named as constants are read from the source. "Counted under" rows are
 kept inside another record (a journal's lines, a heart's lists) and are already in that record's size.
 
-Saved collections found: 925; modelled: 925; growing without end: 0.
-Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,544 KB** after two, **5,186 KB** after five.
+Saved collections found: 928; modelled: 928; growing without end: 0.
+Rimfolk's part of the save, roughly: **3,584 KB** after a year, **4,546 KB** after two, **5,190 KB** after five.
 
 | Collection | Rule | Kind | 1 year | 2 years | 5 years | KB at 5 years |
 |---|---|---|---|---|---|---|
@@ -46,10 +46,10 @@ Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,544 KB** aft
 | `Heart/HeartTracker.cs:hearts` | one per colonist, the gone dropped hourly | colonists | 20 | 20 | 20 | 27.3 |
 | `Strangers/Encounters.cs:lastTick` | one per encounter def, per colony | defs | 303 | 303 | 303 | 26.6 |
 | `Gods/GodLoreGifts.cs:gifts` | the gifts given, each what it was, who left it where, its fate and what was found in its place, OfferingGiftMath.BookGifts kept | cap | 18 | 36 | 90 | 26.4 |
+| `World/Ledger/LedgerPersons.cs:persons` | every notable, anyone a tie names and anyone kept in the world; the rest go at the day's tidy (LedgerMath.KeepPerson) | fixed | 149 | 149 | 149 | 26.2 |
 | `Animals/AnimalBook.cs:ties` | pairs asleep side by side, friends and rivals, AnimalNatureMath.MaxTies at most, pairs first to go, ties let go when apart 40 days | cap | 60 | 80 | 80 | 25.8 |
 | `Gods/GodBook.cs:deeds` | the deeds in a domain at a home a newborn god is born of: a year's, GodBook.MaxDeeds at most | cap | 120 | 240 | 240 | 25.8 |
 | `Aspirations/Aspirations.cs:all` | goals of the dead and departed end; finished ones of the dead kept 3 years | known | 55 | 60 | 75 | 25.6 |
-| `World/Ledger/LedgerPersons.cs:persons` | every notable, anyone a tie names and anyone kept in the world; the rest go at the day's tidy (LedgerMath.KeepPerson) | fixed | 145 | 145 | 145 | 25.5 |
 | `Trade/TradeRecord.cs:goods` | goods the colony sold or bought, TradeMarketMath.MaxGoods at most, the one traded longest ago going first | cap | 48 | 50 | 50 | 24.7 |
 | `Camps/Camp.cs:plans` | what the camp builds (a bed each, the hut or tents, a windbreak, tables and seats, lights, its spots, the picket, the stash: CampBuildMath), and what it adds over its stay (seats round the fire, a lean-to's posts, a pen's fences, a rack, a bench, an altar, a banner, a latrine, a second store: CampGrow.cs, about thirty more), while the camp stays | while | 120 | 120 | 120 | 23.4 |
 | `Social/SocialWeb.cs:ties` | ties of the dead dropped daily, of the gone faded out | pairs | 57 | 57 | 57 | 22.3 |
@@ -218,6 +218,7 @@ Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,544 KB** aft
 | `Ailments/AilmentTracker.cs:healing` | injuries an ailment may follow; let go when healed, known pawns only | known | 16 | 18 | 22 | 2.6 |
 | `Aspirations/Aspirations.cs:events` | sparks, 30 days | window | 30 | 30 | 30 | 2.6 |
 | `Gods/World/GodWorldBook.cs:lasts` | when each kind of the gods' doings last came, a key a kind and a home | fixed | 30 | 30 | 30 | 2.6 |
+| `Happenings/Happenings.cs:regulars` | visitors the colony keeps up with, five on the road and four peoples' known faces at most (RegularMath.KeepMax), forgotten after half a year or more away | fixed | 9 | 9 | 9 | 2.6 |
 | `Health/HealthTracker.cs:lastDoctor` | tends 3 days | window | 30 | 30 | 30 | 2.6 |
 | `Health/HealthTracker.cs:lastTend` | tends 3 days | window | 30 | 30 | 30 | 2.6 |
 | `Health/HealthTracker.cs:visits` | 30 days | window | 30 | 30 | 30 | 2.6 |
@@ -288,6 +289,7 @@ Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,544 KB** aft
 | `UI/WeekMemory.cs:trustValues` | 8 days of trust each | colonists | 20 | 20 | 20 | 1.7 |
 | `World/Region/RiseFallLedger.cs:ruins` | ruins of towns given up or destroyed in a fight within reach: twelve a home's reach, the oldest going first, each gone after 300 days; fights' ruins waiting, six at most | cap | 2 | 4 | 9 | 1.7 |
 | `Gods/GodLoreGifts.cs:tempers` | each god's temper as the keeper last read it, one a god | fixed | 14 | 14 | 14 | 1.6 |
+| `Peoples/After/PeopleAfter.cs:carried` | the peoples' gifts the colonists carry, and how each stands, PeopleLateMath.MaxCarried kept | cap | 3 | 6 | 15 | 1.6 |
 | `Camps/CampTracker.cs:diaryCounts` | how often each outcome came, one count per kind of outcome | fixed | 18 | 18 | 18 | 1.6 |
 | `Ambitions/CouncilMeeting.cs:invites` | while a meeting is called | while | 20 | 20 | 20 | 1.6 |
 | `Building/Automations.cs:billKeys` | bills the council set (bench id and recipe), while they stand on the bench | fixed | 40 | 40 | 40 | 1.6 |
@@ -312,7 +314,6 @@ Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,544 KB** aft
 | `Camps/NpcMind.cs:told` | groups whose parting was told, the newest 60 (Camps/NpcMind.cs) | fixed | 60 | 60 | 60 | 1.5 |
 | `CouncilGameComponent.cs:expectingTold` | pregnancies told to the family, the newest 60 (Social/FamilyLife.cs) | fixed | 60 | 60 | 60 | 1.5 |
 | `CouncilGameComponent.cs:movingOnAsked` | who the council was asked about moving on, and why, the newest 60 (Social/MovingOn.cs) | fixed | 60 | 60 | 60 | 1.5 |
-| `Happenings/Happenings.cs:regulars` | visitors the colony keeps up with, five at most (RegularMath.KeepMax), forgotten after half a year away | fixed | 5 | 5 | 5 | 1.5 |
 | `Happenings/Happenings.cs:seenQuests` | quests the game still keeps | fixed | 60 | 60 | 60 | 1.5 |
 | `Health/HealthTracker.cs:cases` | cases while the patient lives | cap | 2 | 4 | 5 | 1.5 |
 | `Peoples/Events3/RoadGang.cs:spur` | the spur from the colony's gate to the road, while the road gang's camp stands | fixed | 60 | 60 | 60 | 1.5 |
@@ -615,6 +616,7 @@ Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,544 KB** aft
 | `Missions/StoriesComponent.cs:missions` | missions 2 days after they end | window | 0 | 0 | 0 | 0.2 |
 | `Nature/WildBook.cs:pending` | WildMath.MaxPending: hunters waiting a few hours to come in on a herd's trail, per home map, empty most of the time | fixed | 4 | 4 | 4 | 0.2 |
 | `OldPowers/OldPowersBook.cs:group` | the pilgrims walking together, while they pass (five at most) | while | 5 | 5 | 5 | 0.2 |
+| `Peoples/After/PeopleAfter.cs:deadTrees` | the dead's trees the Mossborn planted at the colony's graves, PeopleLateMath.MaxDeadTrees kept | cap | 1 | 2 | 5 | 0.2 |
 | `Peoples/Events4/PeopleEvents4Book.cs:examined` | the colonists examined lately (an id and a day), twice the fellows kept | cap | 1 | 2 | 5 | 0.2 |
 | `Peoples/Events4/SummerSchool.cs:lessons` | their lessons counted, one a student, while the camp stands | fixed | 8 | 8 | 8 | 0.2 |
 | `Peoples/Events5/CircuitRing.cs:wins` | their wins, one a challenger, while the ring stands | fixed | 8 | 8 | 8 | 0.2 |
@@ -666,6 +668,7 @@ Rimfolk's part of the save, roughly: **3,582 KB** after a year, **4,544 KB** aft
 | `Character/Character.cs:tiers` | five ways | fixed | 5 | 5 | 5 | 0.1 |
 | `Character/Character.cs:values` | five ways | fixed | 5 | 5 | 5 | 0.1 |
 | `Health/MedicineChoice.cs:handsOff` | with Smart Medicine: Rimfolk's choices taken back to the default by hand, only the player's clicks | fixed | 5 | 5 | 5 | 0.1 |
+| `Peoples/After/PeopleAfter.cs:faceDeaths` | the known faces who died out in the world, until their people say so, PeopleLateMath.MaxFaceDeaths kept | cap | 0 | 1 | 2 | 0.1 |
 | `Ambitions/Ambitions.cs:options` | the meeting letter's options, while it waits | while | 3 | 3 | 3 | 0.1 |
 | `Ambitions/Ambitions.cs:proposers` | while the letter waits | while | 3 | 3 | 3 | 0.1 |
 | `Annals.cs:gone` | the year in progress | yearly | 3 | 3 | 3 | 0.1 |

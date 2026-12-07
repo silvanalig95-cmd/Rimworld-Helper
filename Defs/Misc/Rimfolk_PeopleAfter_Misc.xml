@@ -13,4 +13,17 @@
     <suspendable>false</suspendable>
   </JobDef>
 
+  <!-- One of the colony at leisure walks over to one of a people at their work on the map (a wreck stripped, a beast
+       skinned, a mast, a drill, a road) and stands watching a while: recreation, a little of the trade learned
+       (Peoples/After/PeopleOnlook.cs, the same driver). Its Doing line names the work (CC_Onlook_Doing_*). -->
+  <JobDef>
+    <defName>Rimfolk_After_Onlook</defName>
+    <driverClass>ColonyCouncil.JobDriver_AfterWatch</driverClass>
+    <reportString>watching the work.</reportString>
+    <joyKind>Social</joyKind>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
 </Defs>

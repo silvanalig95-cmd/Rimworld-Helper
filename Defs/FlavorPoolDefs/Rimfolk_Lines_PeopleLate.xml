@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Onlookers at a people's work on the colony's map (Peoples/After/PeopleOnlook.cs): [watch] one of the colony as they
+       get there, [child] a child of the colony, [worker] the one at the work saying a word to them; each with the work's
+       topic (wreck, skin, mast, drill, mech, road, sick, build, mend, plants). One sentence, said aloud. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_Onlook</defName>
+    <lines>
+      <plain>
+        <li>[watch,wreck] They know exactly where to cut to get the good metal out.</li>
+        <li>[watch,wreck] I'd have spent a week on that wreck; they're nearly through it already.</li>
+        <li>[watch,wreck] Look how they stack the plates as they go, nothing wasted.</li>
+        <li>[child,wreck] Look at the sparks coming off it.</li>
+        <li>[child,wreck] Can I have one of the little screws when they're done?</li>
+        <li>[worker,wreck] Stand back a little, the sparks carry further than you'd think.</li>
+        <li>[worker,wreck] Most of the value is in the frame, not the plating.</li>
+        <li>[worker,wreck] You can watch, just keep clear of where the pieces fall.</li>
+
+        <li>[watch,skin] They have that hide off in one piece, which is more than I manage.</li>
+        <li>[watch,skin] Clean work, they don't waste any of the meat.</li>
+        <li>[watch,skin] I should learn to skin a beast that quickly.</li>
+        <li>[child,skin] It looks heavy, how do they turn it over?</li>
+        <li>[child,skin] I want to see how the skin comes off.</li>
+        <li>[worker,skin] Mind your feet, it rolls when I turn it.</li>
+        <li>[worker,skin] Keep the knife low and let the hide come away by itself.</li>
+        <li>[worker,skin] Salt the hide tonight or it will spoil by morning.</li>
+
+        <li>[watch,mast] I wouldn't climb that for any money.</li>
+        <li>[watch,mast] They make the climbing look easy.</li>
+        <li>[watch,mast] So that's how they string a line between two masts.</li>
+        <li>[child,mast] How high does it go?</li>
+        <li>[child,mast] I could climb that if they let me.</li>
+        <li>[worker,mast] The trick is never to look down for long.</li>
+        <li>[worker,mast] Keep out from under the mast while I'm up there.</li>
+        <li>[worker,mast] It has to stand straight or the line sags.</li>
+
+        <li>[watch,drill] They read the rock before they cut into it.</li>
+        <li>[watch,drill] That is a lot of ground moved already.</li>
+        <li>[watch,drill] I'd like to know how they find the right place to dig.</li>
+        <li>[child,drill] It's so loud.</li>
+        <li>[child,drill] Are they digging for treasure?</li>
+        <li>[worker,drill] You listen to the rock, it tells you where it will split.</li>
+        <li>[worker,drill] Stand back while it bites, the chips fly.</li>
+        <li>[worker,drill] Good ground here, better than most.</li>
+
+        <li>[watch,mech] They talk to the machine as if it could hear them.</li>
+        <li>[watch,mech] I didn't know you could fix one of those by hand.</li>
+        <li>[watch,mech] They have it open and back together before I'd have found the screws.</li>
+        <li>[child,mech] Does it hurt the machine when they open it?</li>
+        <li>[child,mech] Look at all the little lights inside.</li>
+        <li>[worker,mech] Most faults are a loose link, not a broken part.</li>
+        <li>[worker,mech] Keep your hands away from the joints while it wakes.</li>
+        <li>[worker,mech] It runs better if you treat it gently.</li>
+
+        <li>[watch,road] They lay it faster than we could.</li>
+        <li>[watch,road] That will make the walk out there a lot easier.</li>
+        <li>[watch,road] Every stone set level, they take care over it.</li>
+        <li>[child,road] Can I walk on it when it's finished?</li>
+        <li>[child,road] Where does the road go?</li>
+        <li>[worker,road] Level ground first, then the stones, or it won't last a winter.</li>
+        <li>[worker,road] A good road outlasts the ones who laid it.</li>
+        <li>[worker,road] Walk on the finished part, not the loose part.</li>
+
+        <li>[watch,sick] They go from one bed to the next without a break.</li>
+        <li>[watch,sick] Quiet work, and they take their time with each one.</li>
+        <li>[watch,sick] I could learn a lot from how they tend people.</li>
+        <li>[child,sick] Are the sick people going to get better?</li>
+        <li>[child,sick] They're being very gentle.</li>
+        <li>[worker,sick] Clean hands and a calm voice do half of it.</li>
+        <li>[worker,sick] Keep your voice down, some of them are sleeping.</li>
+        <li>[worker,sick] Rest and warmth do most of the work.</li>
+
+        <li>[watch,build] They put it up faster than I thought they could.</li>
+        <li>[watch,build] Every joint fits, they know their trade.</li>
+        <li>[watch,build] I'd like to see how they set the frame.</li>
+        <li>[child,build] What are they building?</li>
+        <li>[child,build] Can I help carry something?</li>
+        <li>[worker,build] Measure twice, it saves the work of doing it again.</li>
+        <li>[worker,build] Keep clear while this goes up.</li>
+        <li>[worker,build] It will stand longer than any of us.</li>
+
+        <li>[watch,mend] They make it look like it was never broken.</li>
+        <li>[watch,mend] Careful hands, they don't hurry it.</li>
+        <li>[watch,mend] I'd have thrown that away, and they're saving it.</li>
+        <li>[child,mend] It's like new again.</li>
+        <li>[child,mend] How did they know how to fix it?</li>
+        <li>[worker,mend] Most things can be mended if you take your time.</li>
+        <li>[worker,mend] A little care now saves buying a new one.</li>
+        <li>[worker,mend] Watch the grain, it shows you where it wants to be cut.</li>
+
+        <li>[watch,plants] They handle the plants like they're glad to see them.</li>
+        <li>[watch,plants] I'd like to know what they put in the soil.</li>
+        <li>[watch,plants] It looks like slow work, but they don't seem to mind.</li>
+        <li>[child,plants] Will it grow into a big tree?</li>
+        <li>[child,plants] Can I water it?</li>
+        <li>[worker,plants] Firm the soil round the roots, but not too hard.</li>
+        <li>[worker,plants] Give it water at dusk, not at midday.</li>
+        <li>[worker,plants] It will take a few seasons before it shows much.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- One of the colony's own dead mourned at their grave with a people (Peoples/After/PeopleMourn.cs): the one who was
+       closest to them says one sentence, [partner] their partner, [kin] their kin, [friend] a friend. {DEAD} the dead. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_MournClosest</defName>
+    <lines>
+      <plain>
+        <li>[partner] I still turn round to tell {DEAD} things.</li>
+        <li>[partner] {DEAD} would have hated all this fuss.</li>
+        <li>[partner] I don't know how to do any of this without {DEAD}.</li>
+        <li>[partner] The house is too quiet without {DEAD}.</li>
+        <li>[kin] {DEAD} was the best of our family.</li>
+        <li>[kin] I keep thinking of {DEAD} when we were small.</li>
+        <li>[kin] We'll look after each other now, the way {DEAD} would want.</li>
+        <li>[kin] I wish I'd said more to {DEAD} while I could.</li>
+        <li>[friend] {DEAD} was a good friend to me, and I'll miss them.</li>
+        <li>[friend] I owe {DEAD} more than I ever told them.</li>
+        <li>[friend] It doesn't feel right, standing here without {DEAD}.</li>
+        <li>[friend] {DEAD} always knew what to say at times like this.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- A second people mourning one of the colony's dead whom another people mourned with the colony lately
+       (Peoples/After/PeopleMourn.cs): their visitor says they know. {FACTION} the first people (not the speaker's own), {DEAD} the dead. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_MournSecond</defName>
+    <lines>
+      <plain>
+        <li>[second] We heard {FACTION} already came for {DEAD}; we'll stand with you too.</li>
+        <li>[second] {FACTION} were here for {DEAD} before us, and we're glad they came.</li>
+        <li>[second] I know {FACTION} mourned {DEAD} with you; let us do the same.</li>
+        <li>[second] Word reached us that {FACTION} came for {DEAD}, so we came as well.</li>
+        <li>[second] {FACTION} stood at {DEAD}'s grave already; we wanted to as well.</li>
+        <li>[second] {DEAD} had friends among {FACTION}, we hear, and among us too.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- A people's known face comes back (Peoples/After/PeopleFaces.cs): [greet] the colonist they knew greets them by name
+       ({NAME}), [ask] they ask after that colonist ({FRIEND}), [askAway] of a friend away from the map, [askDead] of a friend
+       who has died, [back] with no friend named; [died] and [diedFriend] another of their people telling the colony that
+       the known face ({NAME}) has died, [diedFriend] naming the colonist they knew. One sentence, said aloud. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_FaceBack</defName>
+    <lines>
+      <plain>
+        <li>[greet] {NAME}, it's good to see you again.</li>
+        <li>[greet] {NAME}, you came back.</li>
+        <li>[greet] Well, if it isn't {NAME}.</li>
+        <li>[greet] {NAME}, I hoped it would be you this time.</li>
+        <li>[ask] {FRIEND}, how have you been since I was last here?</li>
+        <li>[ask] I was hoping to see you, {FRIEND}; how are you keeping?</li>
+        <li>[ask] {FRIEND}, you look well, how are things?</li>
+        <li>[ask] I told my people about you, {FRIEND}; how have you been?</li>
+        <li>[askAway] Is {FRIEND} not here this time?</li>
+        <li>[askAway] Tell {FRIEND} I asked after them when they're back.</li>
+        <li>[askAway] I was hoping to see {FRIEND}; give them my regards.</li>
+        <li>[askDead] I heard about {FRIEND}, and I'm sorry.</li>
+        <li>[askDead] It doesn't feel the same here without {FRIEND}.</li>
+        <li>[askDead] I came hoping to see {FRIEND}, and they told me on the road.</li>
+        <li>[back] It's good to be back here.</li>
+        <li>[back] I remember this place; not much has changed.</li>
+        <li>[back] Some of you may remember me from last time.</li>
+        <li>[died] {NAME}, who used to visit you, has died; we thought you should know.</li>
+        <li>[died] We lost {NAME} since we were last here; they spoke of this place.</li>
+        <li>[died] {NAME} won't be coming here again; they died this past while.</li>
+        <li>[diedFriend] {NAME} has died; please tell {FRIEND}, they were friends.</li>
+        <li>[diedFriend] {FRIEND} should hear it from us: {NAME} has died.</li>
+        <li>[diedFriend] {NAME} died since our last visit; they often asked after {FRIEND}.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+  <!-- Their gifts carried through life (Peoples/After/PeopleCarried.cs): a visitor of the people that gave it asks the
+       colonist ({FRIEND}) after the gift ({THING} as said: "the peg leg", "Bramble", "the muffalo", "the Gauranlen tree",
+       "the aggressive gene", "a hussar"), [askBody] a part of the body, [askBeast] a beast, [askTree] a tree or a patch of
+       healroot, [askGeneOut] a gene taken out, [askXeno] a kind's genes written in; the colonist answers by their mood,
+       [giftGood] [giftFair] [giftPoor], of a beast [beastGood] [beastFair] [beastPoor]. When it is lost, their visitor
+       says so to the colonist, [lost] or [lostBeast], or to another of the colony while the colonist is away, [lostOf] or
+       [lostOfBeast]. {THING} never opens a line (it may start with "the"). One sentence, said aloud. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_GiftCarried</defName>
+    <lines>
+      <plain>
+        <li>[askBody] {FRIEND}, how are you getting on with {THING}?</li>
+        <li>[askBody] Is {THING} still serving you well, {FRIEND}?</li>
+        <li>[askBody] We wanted to ask how {THING} has held up, {FRIEND}.</li>
+        <li>[askBody] Does {THING} give you any trouble, {FRIEND}?</li>
+        <li>[askBeast] {FRIEND}, how is {THING} doing with you?</li>
+        <li>[askBeast] Is {THING} keeping well, {FRIEND}?</li>
+        <li>[askBeast] We wondered how {THING} has settled in with you, {FRIEND}.</li>
+        <li>[askTree] {FRIEND}, how is {THING} coming along?</li>
+        <li>[askTree] Is {THING} we planted with you growing well, {FRIEND}?</li>
+        <li>[askTree] Have you been looking after {THING}, {FRIEND}?</li>
+        <li>[askGeneOut] {FRIEND}, are you better off without {THING}?</li>
+        <li>[askGeneOut] How have you been since {THING} was taken out, {FRIEND}?</li>
+        <li>[askGeneOut] Do you feel any different without {THING}, {FRIEND}?</li>
+        <li>[askXeno] {FRIEND}, how are you finding life as {THING}?</li>
+        <li>[askXeno] Have you got used to the new genes, {FRIEND}?</li>
+        <li>[askXeno] How are the genes we wrote in treating you, {FRIEND}?</li>
+        <li>[giftGood] It's been good, thank you, better than I hoped.</li>
+        <li>[giftGood] It works well; I hardly think about it now.</li>
+        <li>[giftGood] Very well, and I'm grateful to your people for it.</li>
+        <li>[giftFair] It's all right; I'm still getting used to it.</li>
+        <li>[giftFair] Some days are better than others, but it does its job.</li>
+        <li>[giftFair] Well enough, thanks for asking.</li>
+        <li>[giftPoor] It's fine; it's everything else that's been hard lately.</li>
+        <li>[giftPoor] I haven't been well lately, but thank you for asking.</li>
+        <li>[giftPoor] Honestly, I've had better days, but that's not your doing.</li>
+        <li>[beastGood] Doing well; {THING} follows me everywhere.</li>
+        <li>[beastGood] Very well, and {THING} is the best company I could ask for.</li>
+        <li>[beastGood] We get on well, {THING} and I.</li>
+        <li>[beastFair] Well enough; {THING} and I are still getting used to each other.</li>
+        <li>[beastFair] Fine, though {THING} is a handful some days.</li>
+        <li>[beastPoor] Well, {THING} is fine; I'm the one having a hard time.</li>
+        <li>[beastPoor] Honestly, {THING} is what keeps me going lately.</li>
+        <li>[lost] {FRIEND}, we heard about {THING}, and we're sorry.</li>
+        <li>[lost] We heard you lost {THING}, {FRIEND}; I'm sorry to hear it.</li>
+        <li>[lost] I'm sorry about {THING}, {FRIEND}; we heard on the road.</li>
+        <li>[lostBeast] {FRIEND}, we heard {THING} died; I'm sorry.</li>
+        <li>[lostBeast] I'm sorry about {THING}, {FRIEND}; we heard on the road.</li>
+        <li>[lostBeast] We heard you lost {THING}, {FRIEND}; it was a good animal.</li>
+        <li>[lostOf] Tell {FRIEND} we heard about {THING}, and we're sorry.</li>
+        <li>[lostOf] We heard {FRIEND} lost {THING}; please tell them we're sorry.</li>
+        <li>[lostOfBeast] We heard {THING} died; please tell {FRIEND} we're sorry.</li>
+        <li>[lostOfBeast] Please tell {FRIEND} we're sorry about {THING}.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

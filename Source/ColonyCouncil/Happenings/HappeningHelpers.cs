@@ -66,6 +66,9 @@ namespace ColonyCouncil
         /// <summary>Like the other Make, as <paramref name="kinOf"/>'s family: the same xenotype as them (a Bogleg's sister is a Bogleg).</summary>
         public static Pawn Make(PawnKindDef kind, Faction faction, FloatRange? age, Gender? gender, string lastName, bool child, Pawn kinOf)
         {
+            // One of a people's events may cast the face the colony knows of theirs, when the kind fits (Peoples/After/PeopleFaces.cs).
+            var face = PeopleFaces.Take(kind, faction, age, gender, lastName, child, kinOf);
+            if (face != null) return face;
             var genes = ModsConfig.BiotechActive ? kinOf?.genes : null;
             var req = new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer,
                 forceGenerateNewPawn: true, canGeneratePawnRelations: false, colonistRelationChanceFactor: 0f,
@@ -88,14 +91,16 @@ namespace ColonyCouncil
         /// <summary>Not wanted: back to the wide world (they may turn up again, as people do).</summary>
         public static void Release(Pawn p)
         {
-            if (p == null) return;
+            // A regular or a known face stays kept in the world (Happenings/Regulars.cs).
+            if (p == null || Regulars.Of(p) != null) return;
             Find.WorldPawns.ForcefullyKeptPawns.Remove(p);
         }
 
         /// <summary>Made for an event that couldn't happen after all: gone without a trace.</summary>
         public static void Discard(Pawn p)
         {
-            if (p == null || p.Spawned || p.Dead || p.Discarded) return;
+            // A regular or a known face cast for an event that couldn't happen goes back to the world as they were.
+            if (p == null || p.Spawned || p.Dead || p.Discarded || Regulars.Of(p) != null) return;
             Find.WorldPawns.ForcefullyKeptPawns.Remove(p);
             if (Find.WorldPawns.Contains(p)) Find.WorldPawns.RemoveAndDiscardPawnViaGC(p);
             else Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.Discard);

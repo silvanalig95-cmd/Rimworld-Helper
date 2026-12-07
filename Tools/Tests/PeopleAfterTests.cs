@@ -245,7 +245,7 @@ public static class PeopleAfterTests
             "a few seconds' look, three at most");
         C(signs.Contains("job.def.casualInterruptible && !job.playerForced") && signs.Contains("p.GetLord() != null") && signs.Contains("p.InBed()") && signs.Contains("GenSight.LineOfSight"),
             "only those free to look and in sight of it, never the player's own orders, a ritual or a bed");
-        var misc = XDocument.Load(Path.Combine(root, "Defs", "Misc", "Rimfolk_PeopleAfter_Misc.xml")).Root!.Elements("JobDef").Single();
+        var misc = XDocument.Load(Path.Combine(root, "Defs", "Misc", "Rimfolk_PeopleAfter_Misc.xml")).Root!.Elements("JobDef").First(j => j.Element("defName")!.Value == "Rimfolk_After_Watch");
         C(misc.Element("defName")!.Value == "Rimfolk_After_Watch" && Read("Peoples", "After", "PeopleSigns.cs").Contains("WatchJobName = \"Rimfolk_After_Watch\"") && misc.Element("casualInterruptible")!.Value == "true" && misc.Element("driverClass")!.Value == "ColonyCouncil.JobDriver_AfterWatch",
             "the look a job of its own that anything can interrupt");
 

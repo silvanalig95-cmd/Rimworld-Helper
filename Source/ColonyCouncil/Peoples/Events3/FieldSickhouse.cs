@@ -797,6 +797,8 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            // The colony at leisure may come over to watch (Peoples/After/PeopleOnlook.cs).
+            PeopleOnlook.Began(pawn, job);
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => Patient == null || Patient.Dead);
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);

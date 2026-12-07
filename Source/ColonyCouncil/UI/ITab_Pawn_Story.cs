@@ -608,6 +608,14 @@ namespace ColonyCouncil
                     g.tags.Add(new UiKit.PillSpec("CC_Story_HeirloomTag".Translate(h.ofName, h.thing.def.label).Resolve(), UiKit.LossColor, Icons.Heart, line));
                     quirks?.lines.Add((line, Faint));
                 }
+            // The peoples' gifts they carry (Peoples/After/PeopleCarried.cs): in the people's colour with their icon, a
+            // link to the people; one lost since in the faint ink.
+            foreach (var gift in PeopleCarried.Of(p))
+            {
+                g.tags.Add(new UiKit.PillSpec(gift.tag, gift.lost ? Faint : PeopleCarried.TagColor(gift.faction), gift.faction.def?.FactionIcon, gift.line,
+                    ThingRefs.Of(gift.faction)));
+                quirks?.lines.Add((PaneLinks.Mark(gift.line, gift.faction), gift.lost ? Faint : UiKit.Ink));
+            }
             if (s.vendettas)
                 foreach (var v in comp.vendettas.vendettas.Where(v => v.avenger == p && v.faction != null))
                 {

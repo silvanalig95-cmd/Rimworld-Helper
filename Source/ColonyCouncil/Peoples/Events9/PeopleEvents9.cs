@@ -225,6 +225,8 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            // The colony at leisure may come over to watch (Peoples/After/PeopleOnlook.cs).
+            PeopleOnlook.Began(pawn, job);
             this.FailOn(() => !job.targetA.IsValid || job.targetA.HasThing && (job.targetA.Thing.Destroyed || !job.targetA.Thing.Spawned));
             var start = ToilMaker.MakeToil("PEv9Start");
             start.initAction = () =>

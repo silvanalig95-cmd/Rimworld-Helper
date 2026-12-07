@@ -120,6 +120,8 @@ namespace ColonyCouncil
                 PeopleWorkOn.Release(doc);
             }
             PeopleEventsBook.Gave(GiftKind, on);
+            // Carried through life: their people ask after it (Peoples/After/PeopleCarried.cs).
+            if (fitted) PeopleCarried.Body(GiftKind, on, medic?.Faction ?? PeopleEvents9.PeopleOf(v), r.addsHediff);
             if (fitted)
             {
                 PeoplesG.SayLine(medic, v.incident, "fitted");

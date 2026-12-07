@@ -543,7 +543,7 @@ namespace ColonyCouncil
         }
 
         private Regular Pick() =>
-            Regulars.All.Where(r => r.Alive && !r.pawn.Spawned && WorldSituationWorker.FreeInWorld(r.pawn) && RegularMath.Due(r.DaysSince) && RegularLifeMath.Warm(r.visits, r.bond)
+            Regulars.All.Where(r => r.kind != RegularMath.Face && r.Alive && !r.pawn.Spawned && WorldSituationWorker.FreeInWorld(r.pawn) && RegularMath.Due(r.DaysSince) && RegularLifeMath.Warm(r.visits, r.bond)
                                     && Visitors.Usable(r.faction) && Fits(r))
                 .OrderByDescending(r => r.bond).FirstOrDefault();
 

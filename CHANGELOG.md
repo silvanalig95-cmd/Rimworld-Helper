@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Faces and gifts that come back
+
+*7 December 2026, version 0.452.0*
+
+- When a people works on the map, stripping a wreck, skinning a beast, raising a mast or tending a sickroom, colonists at leisure may come to watch, a child the longest. They enjoy it, one who knows the trade learns a little, and the workers talk to them. About one watch in thirty at a wreck or a skinning ends in a small burn or bruise, shown with a message.
+- When one of yours dies and a people comes to mourn, the one closest to the dead says a word at the grave, a candle and lights in the dead's colour appear, and their bonded animal comes. A second people coming soon after knows the first came.
+- The Mossborn's tree for the dead carries the dead's name. Ordering it cut asks you first; felling it upsets the dead's friends, and the Mossborn remember it.
+- Each people may keep one known face: a visitor whose meeting went well may come again with a later event, greet you by name and ask after the colonist they knew. They are forgotten after a cold answer or a long time, and if they die out in the world, their people tell you.
+- A people's next visitor asks after a gift they gave, such as a limb, a beast, a tree or a mechlink, and the colonist answers by their mood. If the gift was lost, they say so. The Story tab shows each gift with the people's colour and icon.
+
 ## The times' reasons, corrected
 
 *7 December 2026, version 0.451.1*

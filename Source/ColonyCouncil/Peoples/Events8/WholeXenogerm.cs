@@ -120,6 +120,8 @@ namespace ColonyCouncil
                     if (HediffDefOf.XenogerminationComa != null) b.health.AddHediff(HediffDefOf.XenogerminationComa);
                     GeneUtility.UpdateXenogermReplication(b);
                     PeopleEventsBook.Gave(GiftKind, b);
+                    // Carried through life: their people ask after it (Peoples/After/PeopleCarried.cs).
+                    PeopleCarried.Xeno(GiftKind, b, f, kind);
                     if (b.Spawned) FleckMaker.ThrowMetaIcon(b.Position, b.Map, FleckDefOf.HealingCross);
                     PeoplesG.SayLine(x, v.incident, "done");
                     Tell.Message(NewsKind.People, Importance.Notable, map, "CC_PEv8_XenogermIn".Translate((x?.LabelShort ?? "?").Named("SEQ"), b.Named("PAWN"), kind.label.Named("KIND")).Resolve(),

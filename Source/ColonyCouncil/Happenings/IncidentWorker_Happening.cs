@@ -218,6 +218,7 @@ namespace ColonyCouncil
             var ext = Ext;
             if (map == null || ext == null) return false;
             var ctx = new HappeningContext { incident = def, map = map, points = parms.points, scenario = forScenario };
+            Regular face = null;
             try
             {
                 // A world event that makes this event likelier draws its people to it (World/Home/WorldHome.cs, B2).
@@ -225,20 +226,42 @@ namespace ColonyCouncil
                 // with them (Peoples/PeopleTies.cs); when that can't be, cast as ever.
                 var carrier = PeopleTies.CarrierFor(def, map);
                 bool cast;
-                using (WorldSteer.During(def))
+                bool CastOnce()
                 {
-                    if (carrier != null)
+                    bool done;
+                    using (WorldSteer.During(def))
                     {
-                        using (PeopleTies.Giving(carrier))
-                            cast = Cast(ctx, ext);
-                        if (!cast)
+                        if (carrier != null)
+                        {
+                            using (PeopleTies.Giving(carrier))
+                                done = Cast(ctx, ext);
+                            if (!done)
+                            {
+                                Abort(ctx);
+                                ctx = new HappeningContext { incident = def, map = map, points = parms.points, scenario = forScenario };
+                                done = Cast(ctx, ext);
+                            }
+                        }
+                        else done = Cast(ctx, ext);
+                    }
+                    return done;
+                }
+                // A people's event may cast the face the colony knows of theirs (Peoples/After/PeopleFaces.cs): when it
+                // didn't end up as the visitor after all, cast again without them (they go back to the world as they were).
+                using (var offer = PeopleFaces.Casting(def, map))
+                {
+                    cast = CastOnce();
+                    if (offer?.face != null)
+                    {
+                        if (cast && ctx.stranger == offer.face.pawn) face = offer.face;
+                        else
                         {
                             Abort(ctx);
                             ctx = new HappeningContext { incident = def, map = map, points = parms.points, scenario = forScenario };
-                            cast = Cast(ctx, ext);
+                            offer.Off();
+                            cast = CastOnce();
                         }
                     }
-                    else cast = Cast(ctx, ext);
                 }
                 if (!cast || !Begin(ctx, ext))
                 {
@@ -262,6 +285,18 @@ namespace ColonyCouncil
                 CouncilLog.ErrorOnce("event letter " + def.defName, e);
             }
             CouncilGameComponent.Instance?.happenings.Notify_Fired(def, ext);
+            // The face the colony knows, come back: greeted by name, asking after their friend (Peoples/After/PeopleFaces.cs).
+            if (face != null)
+            {
+                try
+                {
+                    PeopleFaces.Came(face, ctx);
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("a known face come back " + def.defName, e);
+                }
+            }
             // A visitor of a trade the colony will see again (Happenings/Regulars.cs).
             if (!ext.regular.NullOrEmpty())
             {

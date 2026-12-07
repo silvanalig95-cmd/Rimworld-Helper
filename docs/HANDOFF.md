@@ -112,6 +112,49 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Done (7 December 2026, the player's answers of 7 December on round B1, "All of them"; released 0.452.0): what
+  follows the peoples' visits, later.** `docs/content-B1-proposals.md` proposals 10 to 13, built by a helper in a worktree, each
+  marked built there. 10, onlookers at their work: 34 jobs of 14 work drivers call `PeopleOnlook.Began` as they start;
+  half the time up to two grown colonists at leisure and one child within 45 cells come to watch (`Rimfolk_After_Onlook`,
+  the watching driver of proposal 9), at most once in eight hours for each people on a map, 800 to 1,700 ticks (a child
+  1.6 times as long), recreation, a Doing line, one spoken line, a little skill for one who knows the trade, the worker's
+  word most of the time (kept in the outsiders' book); a burn at a wreck or a bruise at a skinning one time in thirty
+  (`HarmKinds.Onlook`, in the harm budget), with a message. 11, when one of ours dies: at the Bell's funeral, the Roll
+  read, the Mossborn's sapling or a vigil, the closest (partner, kin, a friend) says one sentence, lights in the dead's
+  colour (`QWPeople.RememberedIn`), a candle through the night, the bonded animal at the grave
+  (`AnimalBonds.ComeToGrave`); the warm answers note `sharedGrief` named for the dead, a second people within 60 days
+  says they know; the Mossborn's tree is the dead's (inspect line, a cut or chop order asks first, felled: a -4 thought
+  for the dead's friends, `felledGraveTree` with the Mossborn). 12, the same face: one known face per people, four
+  peoples at most, kept with the regulars (kind `face`, `RegularMath.RoadMax`/`FaceMax`), from a warm answer or a warm
+  talk; the peoples' touchpoints and callers but six cast them half the time when the kind fits and ten days have passed
+  (`PeopleFaces.Casting`/`Take` in `Arrivals.Make`, a recast without them when they don't end up the visitor); greeted by
+  name, they ask after the colonist (`Rimfolk_Face_Back`), forgotten after 240 days or cold answers, their death in the
+  world told by their people. 13, gifts carried: nine gift sites keep the gift with its colonist (`PeopleCarried`); the
+  people's next visitor two days on or later asks after it when the colonist is on the map, the colonist answers by mood,
+  again at most yearly; a lost gift (part gone, beast dead, tree gone) is told once by their next visitor, with a message;
+  the Story tab shows each in the people's colour and icon. Files: `Peoples/After/PeopleOnlook.cs`,
+  `PeopleOnlookMath.cs`, `PeopleMourn.cs`, `PeopleFaces.cs`, `PeopleCarried.cs`, `PeopleLateMath.cs`,
+  `Defs/FlavorPoolDefs/Rimfolk_Lines_PeopleLate.xml`, `Defs/ThoughtDefs/Rimfolk_Thoughts_PeopleLate.xml`; hooks in the
+  14 work drivers, `PeopleAfter.cs`, `PeopleSigns.cs`, `Happenings/Regulars.cs`, `RegularMath.cs`, `HappeningHelpers.cs`,
+  `IncidentWorker_Happening.cs`, `Workers_Visitors2.cs`, `Outsiders/Outsiders.cs`, `World/FactionMemory.cs`,
+  `Animals/AnimalBonds.cs`, `Integrations/QWPeople.cs`, `PlayOut/PlayGroups.cs`, `Peoples/PeoplesE.cs`, the nine gift
+  sites, `UI/ITab_Pawn_Story.cs`, `Harm/HarmBudgetMath.cs`. Three new saved collections in `PeopleAfterBook`
+  (`deadTrees` 12, `faceDeaths` 6, `carried` 24, modelled); the regulars' list grows from 5 to 9. The Almanac's peoples
+  pages and the visitors page say it. Two-line exchanges are said in turn, never both at once (the lead's word on the
+  helper's first report): the known face's greeting and their question, and the gift's question and the colonist's
+  answer, go through `OutsiderTalk.Play` (the second line once the first is read, 170 to 320 ticks by its length; not
+  saved, so a save or load in between drops the rest, and dropped when the two part), and the worker's word to an
+  onlooker waits until the onlooker's own line has been read (`PeopleOnlookMath.WordAfterTicks`, at least 120 ticks).
+  The other new lines are single (the closest at the grave, the second people, a face's word to whoever is near, a death
+  told, a lost gift). **Not tried in the game**: the onlookers' walk and stand (the job ending with the work, a child's
+  longer watch), the hurt's message and part; the closest's line, the lights and candle at a real grave, the bonded
+  animal lying by it; the cut order's question on the dead's tree (both designators) and the felled thought; a known face
+  cast by a real event (the recast when the casting fails, a face kept in the world between visits), the greeting walk
+  and its two lines in turn, the World page line; the gift asked after on a real visit (the colonist's walk over, the
+  answer after the question), the loss line and message, and the Story tab's tag and tooltip in the people's colour.
+  **Open questions** (in the helper's report): whether the gifts of other rounds (the guild's mark, the Warden's red
+  cord, the medal, the bond given) are asked after too, and the onlookers' rate after a first look in the game. Tests:
+  PeopleLateTests (309 checks), HarmBudgetTests, ImmersionTests (five spoken pools).
 - **Fixed (7 December 2026, released 0.451.1; a review of 0.449.0, the times' causes, storylines and sequences): eight
   faults.** A cause came whether or not the reason its words give held: "Winter came early and hard" in midsummer, "After
   the hard times" with none before, "A time to mend" after no run of hard ones, "{PEOPLE} lost people fighting the

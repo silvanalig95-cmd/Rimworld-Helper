@@ -54,8 +54,15 @@ namespace ColonyCouncil
         /// <summary>The new kinds of deed (World/FactionMemory.cs, Kinds): a warm answer, a refusal, the order's litters, a bell's graves, their sick nursed.</summary>
         public const string MetAtGate = "metAtGate", TurnedAway = "turnedAway", LetCarry = "letCarry", LaidToRest = "laidToRest", Nursed = "nursed", CarriedOff = "carriedOff";
 
+        /// <summary>
+        /// One of the colony's own dead mourned with a people (proposal 11): the colony shared its grief with them, at the
+        /// bell-keeper's funeral, the Roll read, the Mossborn's tree or the Wardens' lantern. Named for the dead, not the
+        /// visitor, so a second people coming for the same dead knows the first came.
+        /// </summary>
+        public const string SharedGrief = "sharedGrief";
+
         /// <summary>The kinds an answer here may note: the memory's own and the new ones.</summary>
-        public static readonly string[] Kinds = { MetAtGate, TurnedAway, Nursed, "traded", "lentHands", "gaveGift", "sheltered", "mediated", "foundLost" };
+        public static readonly string[] Kinds = { MetAtGate, TurnedAway, Nursed, SharedGrief, "traded", "lentHands", "gaveGift", "sheltered", "mediated", "foundLost" };
 
         /// <summary>
         /// Every deed a gate answer notes stays under a debt of honour's size (FavourMath.MinSize, 10): a visit is a
@@ -87,6 +94,9 @@ namespace ColonyCouncil
         /// <summary>The visitor's name goes with the deed for these (their texts' _Name): the one met, given to, sheltered or nursed, or turned away.</summary>
         public static bool NamesVisitor(string kind) => kind == MetAtGate || kind == TurnedAway || kind == "gaveGift" || kind == "sheltered" || kind == Nursed;
 
+        /// <summary>The colony's dead go with the deed for these: the one mourned.</summary>
+        public static bool NamesDead(string kind) => kind == SharedGrief;
+
         /// <summary>
         /// Raiders the order carried off, as their own people note it (carriedOff, count n; one of the rescues their raid
         /// letters read as their:rescued): 4 and 2 more for each, under a debt's size.
@@ -110,9 +120,9 @@ namespace ColonyCouncil
             // Release D: the Lantern Wardens, the Quiet Bell, the Circuit of Tamers, the Wheel.
             ["WardensHunt"] = new[] { "lentHands Beside A", MetAtGate, "cold" },
             ["PeltBuyer"] = new[] { "traded", "traded Lesson A", "cold" },
-            ["WardensLantern"] = new[] { MetAtGate, MetAtGate, "cold" },
+            ["WardensLantern"] = new[] { SharedGrief, SharedGrief, "cold" },
             ["BellForTheDead"] = new[] { MetAtGate, MetAtGate, "cold" },
-            ["BellFuneral"] = new[] { MetAtGate, MetAtGate + " Funeral A", "cold" },
+            ["BellFuneral"] = new[] { SharedGrief, SharedGrief + " Funeral A", "cold" },
             ["BellVoidSigns"] = new[] { MetAtGate, MetAtGate, "cold" },
             ["TamerBout"] = new[] { MetAtGate, MetAtGate + " Lesson A", "cold" },
             ["EggTrade"] = new[] { "traded", "traded", "cold" },
@@ -125,12 +135,12 @@ namespace ColonyCouncil
             ["GlassRod"] = new[] { MetAtGate, MetAtGate + " Lesson A", "cold" },
             ["GlassLesson"] = new[] { MetAtGate + " Lesson A", MetAtGate + " Lesson A", "cold" },
             ["MossSaplings"] = new[] { MetAtGate, MetAtGate + " Beside A", "cold" },
-            ["MossGraveTree"] = new[] { MetAtGate + " Funeral A own", MetAtGate + " Funeral A", "cold" },
+            ["MossGraveTree"] = new[] { SharedGrief + " Funeral A own", SharedGrief + " Funeral A", "cold" },
             ["MossTreeTend"] = new[] { MetAtGate + " Beside A", MetAtGate, "cold" },
             ["BannerHire"] = new[] { "traded", MetAtGate + " Lesson B", "cold" },
             // A deserter: the Banner thanks the colony for none of it, and is owed nothing for a shut gate.
             ["BannerDeserter"] = new[] { "none", "none", "none" },
-            ["BannerRoll"] = new[] { MetAtGate, MetAtGate + " Funeral A", "cold" },
+            ["BannerRoll"] = new[] { SharedGrief, SharedGrief + " Funeral A", "cold" },
             ["GuildCommission"] = new[] { "traded", MetAtGate + " Lesson B", "cold" },
             ["GuildCollects"] = new[] { "traded", "traded Lesson A", "cold" },
             ["GuildBid"] = new[] { "traded", MetAtGate, "cold" },

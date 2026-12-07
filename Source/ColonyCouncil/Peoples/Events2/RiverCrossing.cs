@@ -427,6 +427,8 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            // The colony at leisure may come over to watch (Peoples/After/PeopleOnlook.cs).
+            PeopleOnlook.Began(pawn, job);
             // Laid by another of them meanwhile: on to the next.
             this.FailOn(() => RiverCrossing.Laid(job.targetA.Cell, pawn.Map));
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);

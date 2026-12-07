@@ -36,6 +36,14 @@ namespace ColonyCouncil
 
         public static string Report(Job job) => job != null && reports.TryGetValue(job.loadID, out var r) ? r : null;
 
+        /// <summary>The Doing line of a watch set going elsewhere (the onlookers at a people's work, PeopleOnlook).</summary>
+        public static void SetReport(Job job, string line)
+        {
+            if (job == null || line.NullOrEmpty()) return;
+            if (reports.Count > 60) reports.Clear();
+            reports[job.loadID] = line;
+        }
+
         /// <summary>Free to stop and look: up, awake, undrafted, in no ritual or party, at nothing that can't be put down a moment.</summary>
         private static bool Free(Pawn p)
         {
@@ -130,6 +138,9 @@ namespace ColonyCouncil
             moments.Clear();
             reports.Clear();
             gifts.Clear();
+            PeopleOnlook.Forget();
+            PeopleMourn.Forget();
+            PeopleFaces.Forget();
         }
 
         /// <summary>An answer given: its moment, if it has one, waits for its visitor at the place, or for the dark.</summary>
@@ -145,6 +156,7 @@ namespace ColonyCouncil
         /// <summary>The answers' pass (PlayOutTracker, every 250 ticks): each moment whose visitor stands at the place, or whose dark has come, is shown once.</summary>
         public static void Tick(int now)
         {
+            PeopleOnlook.Tick(now);
             if (moments.Count == 0) return;
             for (int i = moments.Count - 1; i >= 0; i--)
             {
@@ -177,15 +189,18 @@ namespace ColonyCouncil
                 case PeopleAfterMath.MomentBell:
                     Bell(map, m.cell);
                     LookUp(map, m.cell, "CC_After_Watch_Bell");
+                    PeopleMourn.AtGrave(map, m.cell);
                     break;
                 case PeopleAfterMath.MomentRoll:
                     Lights(map, m.cell);
                     LookUp(map, m.cell, "CC_After_Watch_Roll");
+                    PeopleMourn.AtGrave(map, m.cell);
                     break;
                 case PeopleAfterMath.MomentTree:
                     Lights(map, m.cell);
                     if (!QWSweep.Soil(map, m.cell, 0.6f)) FleckMaker.ThrowDustPuff(m.cell, map, 0.6f);
                     LookUp(map, m.cell, "CC_After_Watch_Tree");
+                    PeopleMourn.AtGrave(map, m.cell);
                     break;
                 case PeopleAfterMath.MomentLantern:
                     Lamp(map, m.x.DrawPos);
@@ -275,18 +290,37 @@ namespace ColonyCouncil
         }
     }
 
-    /// <summary>A colonist stops a few seconds to look at a moment of the peoples' (PeopleSigns.LookUp), facing it.</summary>
+    /// <summary>
+    /// A colonist stops a few seconds to look at a moment of the peoples' (PeopleSigns.LookUp), facing it; or, as one of the
+    /// onlookers at a people's work (PeopleOnlook, target B the place to stand), walks over, stands watching the worker a
+    /// while for recreation, and goes once the work is done.
+    /// </summary>
     public class JobDriver_AfterWatch : JobDriver
     {
-        public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
+        public override bool TryMakePreToilReservations(bool errorOnFailed)
+        {
+            if (job.targetB.IsValid && pawn.Map != null) pawn.Map.pawnDestinationReservationManager.Reserve(pawn, job, job.targetB.Cell);
+            return true;
+        }
 
         public override string GetReport() => PeopleSigns.Report(job) ?? base.GetReport();
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOn(() => pawn.Downed || pawn.InMentalState || pawn.Drafted);
+            bool onlook = PeopleOnlook.Is(job);
+            if (onlook)
+            {
+                this.FailOn(() => pawn.Map != null && MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
+                this.FailOn(() => !(job.targetA.Thing is Pawn w) || !w.Spawned || w.Dead || w.Downed || w.Map != pawn.Map);
+                yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            }
             var stay = ToilMaker.MakeToil("AfterWatch");
-            stay.initAction = () => pawn.pather?.StopDead();
+            stay.initAction = () =>
+            {
+                pawn.pather?.StopDead();
+                if (onlook) PeopleOnlook.Arrived(pawn, job);
+            };
             stay.tickIntervalAction = delta =>
             {
                 var t = job.targetA;
@@ -300,10 +334,16 @@ namespace ColonyCouncil
                     pawn.rotationTracker.FaceTarget(t.Thing);
                 }
                 else if (t.IsValid) pawn.rotationTracker.FaceCell(t.Cell);
+                if (onlook && PeopleOnlook.Watching(pawn, job, delta)) EndJobWith(JobCondition.Succeeded);
             };
             stay.defaultCompleteMode = ToilCompleteMode.Delay;
             stay.defaultDuration = Math.Max(60, job.count);
             stay.handlingFacing = true;
+            if (onlook)
+            {
+                stay.socialMode = RandomSocialMode.Normal;
+                stay.AddFinishAction(() => PeopleOnlook.Ended(job));
+            }
             yield return stay;
         }
     }
