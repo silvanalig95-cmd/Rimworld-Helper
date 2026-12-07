@@ -191,6 +191,41 @@ What was unclear, and how it was settled:
   game's list. The two retired events are tagged too (never drawn). The Gravship mod's space events are sky; they come
   only in orbit.
 
+## Built: the showing (C, 7 December 2026)
+
+The times are shown only in people's words and as pictures of what is going on, never as a meter or a countdown.
+Preview: `docs/the-times-preview.png` (`python3 Tools/times_preview.py`).
+
+1. **In people's words.**
+   - The colonists talk of the time now, through `StateSpeech` (`Defs/FlavorPoolDefs/Rimfolk_Times_Say.xml`, 103 lines
+     of one sentence each). Each time and each stage has its own lines, and the player's favourites (the weather's
+     year, the old powers, the beasts, sickness) have ten or more. A time of signs is only what people say they saw or
+     heard, never a god's name. The chance to speak of it is highest at the heart and lowest in a quiet time
+     (`TimesShowMath.SayChance`).
+   - The facts carry the time (`time:<key>`, `time:<key>:<stage>`, `time:theirs` when the speaker's own people is the
+     war's, and `TIMEPEOPLE`), so visitors and traders bring the news (24 pieces in
+     `Defs/OutsiderTalkDefs/Rimfolk_OutsiderTalks_Times.xml`) and the neighbours' letters mention it (24 asides).
+   - The year letter names the times the colony went through that year and the one going on now.
+   - A short message when a time begins and when it reaches its height, clickable when there is something to look at
+     (the people's nearest town, a raging animal, someone sick, a strange thing). The after goes into the evening's
+     news. All of this sits behind the setting "Say when a time begins" (on by default).
+2. **The Region window.**
+   - The World events strip and the History strip show the time now as a pill with its picture: the people's icon and
+     colour for a war or a peoples' time, a weather glyph, the raging kind's own picture, the medicine for sickness,
+     the star for signs. Its tooltip names what holds now (who is sick, what animals rage, which weather) and what came
+     of it.
+   - A click opens History's fold "The times": a track of the times kept, by the clock, with the seasons and years
+     marked and each time's stages as segments (early lighter, the heart full, the after faded), and a card for each
+     time with its span, its stages' days and a few of its events beneath (two a stage, six in all).
+   - Each time keeps when its stages turned (`marks`), the events that came of it (`came`) and its picture; 24 times
+     are kept. A time from before this has one undivided stretch.
+3. **The Chronicle.** Each season that had a time opens with a heading row and that season's times as pills, by the
+   stage they were in for most of it (the heart if it reached it).
+
+Choices made while building, open to the player: the begin and height messages on by default; the after only in the
+evening's news; a quiet time told too; the gods' book left as it is (the times of signs show only as what people say);
+24 times kept; season headings only for seasons that had a time.
+
 ## Mods
 
 None needed: the times only connect events the player's list already has. Mods that add events by subject (the

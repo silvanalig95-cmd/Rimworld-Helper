@@ -471,6 +471,7 @@
     <Compile Include="../../Source/ColonyCouncil/Gods/GodTemperMath.cs" Link="GodTemperMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/StoryWaysMath.cs" Link="StoryWaysMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/Times/TimesMath.cs" Link="TimesMath.cs" />
+    <Compile Include="../../Source/ColonyCouncil/Story/Times/TimesShowMath.cs" Link="TimesShowMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/StoryLevers.cs" Link="StoryLevers.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/QuestPlaceMath.cs" Link="QuestPlaceMath.cs" />
     <Compile Include="../../Source/ColonyCouncil/Story/EventRecordMath.cs" Link="EventRecordMath.cs" />

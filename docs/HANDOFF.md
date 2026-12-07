@@ -1827,6 +1827,30 @@ most sense." So, in this order, three builds at a time:
     sickness is going round", a war's people by their icon; the gods' time only as people speaking of signs). Left
     out: part C (the pill and timeline, the colonists' talk, the year letter, the Chronicle), Almanac and What's new
     (the coordinator's), any new event. Not seen in the game.
+
+  - **Done (7 December 2026, the times part 3, the showing, C; not released yet): the times in people's words, on the
+    Region window and in the Chronicle.** Never a meter or a countdown. `Story/Times/TimesShowMath.cs` (pure, linked into
+    Tools/Tests, `TimesShowTests`), `Story/Times/TimesShow.cs` (what is shown and said), `UI/Region/TimesStrip.cs` (the
+    pill, the timeline, the Chronicle's season heading). C1, in people's words: the colonists talk of the time now
+    (`Defs/FlavorPoolDefs/Rimfolk_Times_Say.xml`, 103 one-sentence lines through `StateSpeech`, each time and stage its
+    own, ten or more for the weather's year, the old powers, the beasts and sickness; a time of signs only as what people
+    say, never a god's name); the facts carry `time:<key>`, `time:<key>:<stage>` and `time:theirs` with the people as
+    `TIMEPEOPLE` (`FactsWorld.TimesTold`), so visitors and traders bring the news
+    (`Defs/OutsiderTalkDefs/Rimfolk_OutsiderTalks_Times.xml`, 24 pieces) and the neighbours' letters mention it (24
+    asides in `Rimfolk_Letters_Aside.xml`); the year letter names the times the colony went through and the one now
+    (`TimesShow.YearLines`); a short message when a time begins and when it turns to its height (`Tell.Message`,
+    clickable to the people's town, a raging animal, someone sick or a strange thing), its after in the evening's news
+    (`Tell.Minor`), behind the setting "Say when a time begins" (`timesSay`, on). C2, the Region window: the World
+    events strip and History's strip show the time now as a pill with its picture (the people's icon and colour, the
+    weather's glyph, the raging kind, the medicine, the star for signs) and a tooltip of what holds now and what came of
+    it; a click opens History's new fold "The times": a track of the times kept by the clock (the seasons and years
+    marked, each time's stages as segments, now in gold), and a card for each with its span, its stages' days and up to
+    six of its events beneath (two a stage, the heart's first). C3: the Chronicle opens each season that had a time
+    with a heading row and that season's times as pills. Saved: `TimesTracker.marks`, `came`, `picture` and the same on
+    each kept time (`TimeRecord`), the kept times from 12 to 24 (models in `Tools/save_estimate.py`); a time from an old
+    save shows as one stretch "before it was written down". The engine's choosing and leaning are unchanged (no bug
+    found there). An Almanac section "The times" on the storytellers' page. Preview: `docs/the-times-preview.png`
+    (`Tools/times_preview.py`). Not seen in the game.
 - **To do when the player asks (6 December 2026, propose first): the colony's own people hired out as contractors.**
   The player: "On the other side of the hire contracts, in the sense of me hiring contracts, could be that also I get
   requests or can put up my own columnists as contractors, right, to make some money. Also for to-do list."

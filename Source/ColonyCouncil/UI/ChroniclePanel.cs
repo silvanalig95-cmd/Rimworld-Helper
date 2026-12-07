@@ -163,14 +163,29 @@ namespace ColonyCouncil
                 if (lineBottom > lineTop) Widgets.DrawBoxSolid(new Rect(RailX - 1f, lineTop, 2f, lineBottom - lineTop), UiKit.CardBorder);
             }
             Text.Font = GameFont.Small;
-            int lastDay = -1;
+            int lastDay = -1, lastSeason = int.MinValue;
             var colonists = Colonists(comp);
+            long offset = TimesShow.Offset;
             for (int i = 0; i < list.Count; i++)
             {
                 var e = list[i];
                 int day = e.tick / GenDate.TicksPerDay;
                 bool firstOfDay = day != lastDay;
                 lastDay = day;
+                // A season opens with the times that ran in it (Story/Times/), above its newest line and its summaries.
+                int season = TimesShow.SeasonOf(e.tick, offset);
+                if (season != lastSeason)
+                {
+                    lastSeason = season;
+                    var times = TimesShow.OfSeason(season, offset);
+                    if (times.Count > 0)
+                    {
+                        if (y + TimesStrip.SeasonHeadH >= scroll.y && y <= scroll.y + outRect.height)
+                            TimesStrip.SeasonHead(new Rect(0f, y, width, TimesStrip.SeasonHeadH), season, times);
+                        y += TimesStrip.SeasonHeadH;
+                        firstOfDay = true;
+                    }
+                }
                 // Who the line is about, by their face (or the people it names by their icon), before its words.
                 var mark = UiKitCouncilColony.MarkOf(e, colonists);
                 float shift = UiKitCouncilColonyMath.LineShift(mark.Has);

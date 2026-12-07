@@ -113,6 +113,8 @@ namespace ColonyCouncil
                 var bits = ended.Take(6).Select(r => WorldOne(r)).ToList();
                 Para("CC_Year_World".Translate(TextUtil.JoinAnd(bits).Named("LIST")).Resolve());
             }
+            // The times the region went through this year, as people spoke of them (Story/Times/TimesShow.cs).
+            Para(TimesShow.YearLines(sinceTick));
             var ally = Allies.Of();
             if (ally != null) Para("CC_Year_Allies".Translate(ally.Name.Named("FACTION")).Resolve());
 

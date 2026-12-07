@@ -234,6 +234,8 @@ namespace ColonyCouncil
         public TimesLean timesLean = TimesLean.Light;
         /// <summary>The lean of this colony's times: let them come as the world and the colony give them, or toward the gods, war, the sky, hard lands or trade.</summary>
         public TimesTheme timesTheme = TimesTheme.LetThemCome;
+        /// <summary>Say when a time begins and when it turns to its height, in what people say (Story/Times/TimesShow.cs); on by default.</summary>
+        public bool timesSay = true;
         /// <summary>World events: rare, region-wide situations that last a while (a plague, a warlord, a succession).</summary>
         public bool worldSituations = true;
         public float daysBetweenWorldSituations = 45f;
@@ -1157,6 +1159,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref storyDirection, "storyDirection", StoryWay.None);
             Scribe_Values.Look(ref timesLean, "timesLean", TimesLean.Light);
             Scribe_Values.Look(ref timesTheme, "timesTheme", TimesTheme.LetThemCome);
+            Scribe_Values.Look(ref timesSay, "timesSay", true);
             Scribe_Values.Look(ref worldSituations, "worldSituations", true);
             Scribe_Values.Look(ref daysBetweenWorldSituations, "daysBetweenWorldSituations", 45f);
             Scribe_Values.Look(ref factionMemory, "factionMemory", true);

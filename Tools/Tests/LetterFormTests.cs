@@ -35,7 +35,9 @@ public static class LetterFormTests
         // A RimWorld of Magic's crafts among one of Rimfolk's peoples (Peoples/Magic/PeoplesMagic.cs, LetterTags): "druids and rangers".
         "AMONG",
         // A place at home the colony has named (Places/PlaceNames.cs, the facts service's colony:place).
-        "OURPLACE"
+        "OURPLACE",
+        // The people a time the region is in is about (Text/Facts/FactsWorld.cs, TimesTold).
+        "TIMEPEOPLE"
     };
 
     /// <summary>The values every letter has (the coverage asks only for these).</summary>

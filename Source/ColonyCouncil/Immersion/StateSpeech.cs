@@ -103,6 +103,7 @@ namespace ColonyCouncil
             Try(() => Tomorrow(p, map), "calendar");
             Try(() => Setback(p), "setback");
             Try(() => God(p), "god");
+            Try(() => TimesTalk(map), "times");
             if (comp != null)
             {
                 Try(() => TakenBack(p, comp, now), "promise");
@@ -136,6 +137,17 @@ namespace ColonyCouncil
             var tags = GodSpeech.StateTags(p, out var args);
             if (tags == null) return;
             Add(GodSpeech.Pool, GodSpeech.StateWeight, tags.ToArray()).args.AddRange(args);
+        }
+
+        /// <summary>
+        /// Now and then the time the region is in (Story/Times/TimesShow.cs): [time:war] and [time:war:heart], the people it
+        /// is about as {PEOPLE}; most hours not at all, so it stays talk among the rest.
+        /// </summary>
+        private static void TimesTalk(Map map)
+        {
+            var tags = TimesShow.SayTags(map, out string people);
+            if (tags == null) return;
+            Add(TimesShow.SayPool, TimesShowMath.SayWeight, tags).args.Add((people ?? "").Named("PEOPLE"));
         }
 
         /// <summary>The strongest feeling, if it's strong: [feeling:Grief], bright or hard, and [about] when it has someone in it.</summary>

@@ -440,6 +440,32 @@
         <li>[sv:deep,everyday,cordial|cool] The stars, wrong they were last night. Again. Note it, we did.</li>
         <li>[sv:deep,joke,warmly|cordial|cool] A visitor asked us what we worship. Laughed, we did. Long. He left.</li>
         <li>[sv:deep,serious] Something stirs. Not us. Watch, you should.</li>
+
+        <!-- ================= The times the region is in (Story/Times/; time:KEY, time:KEY:STAGE, time:theirs, {TIMEPEOPLE}) ================= -->
+        <li>[theirs,serious,a:plain|a:friend,time:sickness:early] They say there is sickness on the roads. We have not seen it here yet, and we hope we will not.</li>
+        <li>[theirs,serious,a:plain|a:friend,time:sickness:heart] There is a sickness going round here, as I expect there is with you. Keep your people close and your water boiled.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:sickness:heart] Half the town is wrapped in blankets and the other half is making soup for them. I am on the soup side, for now.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:sickness:after] The sickness has gone on its way. We aired every house in town, and the whole street still smells of vinegar.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:beasts:early] The dogs bark half the night and the goats will not settle. Something has the animals stirred up this season.</li>
+        <li>[theirs,serious,a:plain|a:friend,time:beasts:heart] The animals have turned dangerous around us. Nobody walks to the next farm alone any more.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:beasts:heart] We bring the animals in every night now and sit up with a lantern. I have never been so well acquainted with our cow.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:beasts:after] The animals have calmed down at last, and the children are allowed into the woods again.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:weather:early] The weather has turned strange here. The old folks say a hard year is coming, and the old folks are usually right about such things.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:weather:heart] The weather this year has been a trial. We have mended the same roof three times since I last wrote.</li>
+        <li>[theirs,serious,a:plain|a:friend,time:weather:heart,winter] This winter is the hardest anyone here remembers. We burn more wood than we can cut.</li>
+        <li>[theirs,serious,a:plain|a:friend,time:weather:heart,summer] This summer is the hardest anyone here remembers. The wells are low and tempers are short.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:weather:after] We are still mending what the weather broke. I hope it was kinder to you.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:oldpowers:early] There is talk here of strange things seen at night. Most of it is talk, I am sure.</li>
+        <li>[theirs,serious,a:plain|a:friend,time:oldpowers:heart] People here say something strange walks the land at night. I do not believe all of it, but I keep the shutters closed.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:oldpowers:after] The nights are quiet again. People still tell the stories, louder now that they are not afraid.</li>
+        <li>[theirs,serious,a:plain|a:friend,time:war:heart,!time:theirs] We hear you are at war with {TIMEPEOPLE}. Whatever comes of it, I hope your people come through it whole.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:war:early,!time:theirs] On the roads they say there is trouble between you and {TIMEPEOPLE}. I hope it stays talk.</li>
+        <li>[theirs,serious,a:plain|a:friend,time:hardyears:heart] These are hard years. We count every sack in the store and share what we can.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:plenty:heart] Trade has been good this season, and the market is fuller than I have seen it in years.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:sky] Things keep falling from the sky around here. The children run out to look every time, and so, I admit, do I.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:signs] Everyone here is talking about signs and omens. I have decided the only sign I trust is the one over the tavern door.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:peoples:heart] So much is changing in the region that I have stopped trying to keep track of who rules where.</li>
+        <li>[theirs,everyday,a:plain|a:friend,warmly|cordial|cool,time:quiet] It has been a quiet season here, which suits everyone except the gossips.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>

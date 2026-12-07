@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    What colonists say of the times the region is in (Story/Times/TimesShow.cs, Immersion/StateSpeech.cs): now and then, a
+    line in their own voice about the time and its stage. Tags: [time:KEY] for any stage of it, [time:KEY:STAGE] for one
+    (early, heart, after; a quiet time only heart); {PEOPLE} is the people a war or the peoples' time is about. Every time
+    at every stage has a plain line that fits it (TimesShowTests). Talk, not knowledge: a time of signs is what people
+    believe, never a god's name; nothing here claims something the colony has not seen or heard. One sentence a line.
+  -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_SayTimes</defName>
+    <lines>
+      <plain>
+        <!-- ================= Signs: only what people say ================= -->
+        <li>[time:signs:early] Everyone's talking about signs again, and I don't know what to make of it.</li>
+        <li>[time:signs:early] Someone at the well said the birds flew the wrong way this morning.</li>
+        <li>[time:signs:heart] People see signs in everything these days, the clouds, the crows, the milk.</li>
+        <li>[time:signs:heart] Some say the signs mean something is coming, and some say it's just talk.</li>
+        <li>[time:signs:heart] My mother would have said these are omens, and maybe she'd be right.</li>
+        <li>[time:signs:after] Nobody talks about the signs much anymore.</li>
+        <li>[time:signs:after] Whatever the signs meant, we're still here.</li>
+        <li>[time:signs] I keep looking at the sky for a sign, and I feel foolish doing it.</li>
+
+        <!-- ================= War with a people ================= -->
+        <li>[time:war:early] There's talk of war with {PEOPLE}, and I don't like it.</li>
+        <li>[time:war:early] If it comes to a fight with {PEOPLE}, we should be ready for it.</li>
+        <li>[time:war:heart] We're at war with {PEOPLE} now, so keep your eyes on the tree line.</li>
+        <li>[time:war:heart] I sleep with my boots on since the fighting with {PEOPLE} started.</li>
+        <li>[time:war:heart] Every time someone shouts, I think {PEOPLE} are at the gate.</li>
+        <li>[time:war:after] I hope the fighting with {PEOPLE} is really over this time.</li>
+        <li>[time:war:after] We paid for that war with {PEOPLE}, and we'll be paying a while yet.</li>
+
+        <!-- ================= The falling sky ================= -->
+        <li>[time:sky:early] Did you see those lights in the sky last night?</li>
+        <li>[time:sky:early] Something keeps flashing up there after dark.</li>
+        <li>[time:sky:heart] Things keep dropping out of the sky, and I'd rather they didn't drop on us.</li>
+        <li>[time:sky:heart] Another one came down, I heard the bang from the fields.</li>
+        <li>[time:sky:after] The sky's been quiet for a while now, thankfully.</li>
+        <li>[time:sky:after] People are still picking over what fell from the sky.</li>
+
+        <!-- ================= Hard years ================= -->
+        <li>[time:hardyears:early] They say the harvests will be poor this year.</li>
+        <li>[time:hardyears:early] We should put more by, just in case the talk is right.</li>
+        <li>[time:hardyears:heart] Everyone's tightening their belts these days.</li>
+        <li>[time:hardyears:heart] These are hard years, and we're luckier than most.</li>
+        <li>[time:hardyears:heart] I count the stores twice a day now, I can't help it.</li>
+        <li>[time:hardyears:after] It feels like the worst of the hard years is behind us.</li>
+        <li>[time:hardyears:after] I won't forget how close we came to going hungry.</li>
+
+        <!-- ================= Sickness ================= -->
+        <li>[time:sickness:early] People say there's sickness on the roads.</li>
+        <li>[time:sickness:early] Wash your hands, they say a sickness is coming this way.</li>
+        <li>[time:sickness:early] I'd keep our distance from strangers on the road for a while.</li>
+        <li>[time:sickness:heart] There's a sickness going round, so look after yourself.</li>
+        <li>[time:sickness:heart] Every cough makes me jump these days.</li>
+        <li>[time:sickness:heart] Keep the sick ones warm and fed, that's all anyone can do.</li>
+        <li>[time:sickness:heart] I boiled the water twice today, better safe.</li>
+        <li>[time:sickness:after] The sickness has passed, but it took people with it out there.</li>
+        <li>[time:sickness:after] I'm glad we came through the sickness as we did.</li>
+        <li>[time:sickness:after] People still look twice at anyone who coughs.</li>
+
+        <!-- ================= The beasts ================= -->
+        <li>[time:beasts:early] The animals have been restless lately, haven't you noticed?</li>
+        <li>[time:beasts:early] Something's got the animals spooked.</li>
+        <li>[time:beasts:early] The herd wouldn't settle last night.</li>
+        <li>[time:beasts:heart] Don't walk out alone, the animals have turned dangerous.</li>
+        <li>[time:beasts:heart] I heard howling close to the walls again.</li>
+        <li>[time:beasts:heart] Keep the gate shut, the animals out there aren't right this season.</li>
+        <li>[time:beasts:heart] Even the small animals bite these days.</li>
+        <li>[time:beasts:after] The animals have calmed down, thank goodness.</li>
+        <li>[time:beasts:after] I can walk to the woods again without looking over my shoulder.</li>
+        <li>[time:beasts:after] We'll be telling stories about this season's animals for years.</li>
+
+        <!-- ================= Good trade ================= -->
+        <li>[time:plenty:early] Trade's picking up, the roads are busier than they were.</li>
+        <li>[time:plenty:heart] Good times for trade, if we have something worth selling.</li>
+        <li>[time:plenty:heart] Everyone's buying and selling these days.</li>
+        <li>[time:plenty:after] Trade is slowing down again.</li>
+        <li>[time:plenty:after] The good trade didn't last, it never does.</li>
+
+        <!-- ================= The peoples ================= -->
+        <li>[time:peoples:early] There's news from the other peoples, and plenty of it.</li>
+        <li>[time:peoples:heart] Towns are rising and falling out there faster than I can keep track.</li>
+        <li>[time:peoples:heart] I hear a lot has changed out in the region this season.</li>
+        <li>[time:peoples:after] The region isn't what it was a year ago.</li>
+        <li>[time:peoples:after] I wonder who'll come out ahead after all these changes.</li>
+
+        <!-- ================= The weather ================= -->
+        <li>[time:weather:early] The weather's turned strange, I don't trust it.</li>
+        <li>[time:weather:early] My knee says there's bad weather coming.</li>
+        <li>[time:weather:early] The sky looked wrong this morning.</li>
+        <li>[time:weather:heart] This is a hard year for weather, worse than I remember.</li>
+        <li>[time:weather:heart] I've given up guessing what the weather will do tomorrow.</li>
+        <li>[time:weather:heart] Tie everything down, the weather won't let up.</li>
+        <li>[time:weather:heart,winter] This cold gets into everything.</li>
+        <li>[time:weather:heart,summer] This heat leaves no one any strength.</li>
+        <li>[time:weather:after] There's a lot of mending to do after that weather.</li>
+        <li>[time:weather:after] The weather's settled, but look at what it left behind.</li>
+        <li>[time:weather:after] I hope we never see a year of weather like that again.</li>
+
+        <!-- ================= The old powers: the strange ================= -->
+        <li>[time:oldpowers:early] People say they've seen strange things at night.</li>
+        <li>[time:oldpowers:early] I heard something out there last night that wasn't an animal.</li>
+        <li>[time:oldpowers:early] Leave a light on tonight, just to be safe.</li>
+        <li>[time:oldpowers:heart] Something strange walks the land, and I don't want to meet it.</li>
+        <li>[time:oldpowers:heart] Nobody goes out after dark anymore, and I don't blame them.</li>
+        <li>[time:oldpowers:heart] I keep feeling eyes on me when I work the far fields.</li>
+        <li>[time:oldpowers:heart] Whatever is out there, it isn't from around here.</li>
+        <li>[time:oldpowers:after] It's quieter at night now, but I still listen.</li>
+        <li>[time:oldpowers:after] I still don't know what we saw, and I don't want to.</li>
+        <li>[time:oldpowers:after] People will be telling stories about these nights for years.</li>
+
+        <!-- ================= A quiet time ================= -->
+        <li>[time:quiet] It's been quiet lately, and I'm not complaining.</li>
+        <li>[time:quiet] A quiet season, good for getting things done.</li>
+        <li>[time:quiet] Nothing much happening out there, which suits me.</li>
+      </plain>
+      <warm>
+        <li>[time:sickness:heart] If you feel poorly, come and find me, don't keep it to yourself.</li>
+        <li>[time:beasts:heart] Stay close to the others when you go out, all right?</li>
+        <li>[time:weather:heart] Come in and warm up, the weather's no place for anyone.</li>
+        <li>[time:war:heart] We'll look after each other until the fighting with {PEOPLE} is done.</li>
+        <li>[time:oldpowers:heart] Sit by the fire with us tonight, no one should be alone now.</li>
+      </warm>
+      <blunt>
+        <li>[time:sickness:heart] Sick people stay in bed, no arguing.</li>
+        <li>[time:beasts:heart] Anyone who goes out alone now is a fool.</li>
+        <li>[time:war:heart] {PEOPLE} want a fight, they'll get one.</li>
+        <li>[time:weather:heart] Stop moaning about the weather and fix the roof.</li>
+      </blunt>
+      <cheerful>
+        <li>[time:plenty:heart] Good trade and full roads, I could get used to this.</li>
+        <li>[time:weather:after] The worst weather is behind us, and we're still standing.</li>
+        <li>[time:sickness:after] We made it through the sickness, that's worth something.</li>
+        <li>[time:quiet] Quiet days are the best kind.</li>
+      </cheerful>
+      <gloomy>
+        <li>[time:sickness:heart] It's only a matter of time before the sickness reaches us.</li>
+        <li>[time:beasts:heart] One day the animals will get over the wall, you'll see.</li>
+        <li>[time:weather:heart] This weather will be the end of the crops.</li>
+        <li>[time:oldpowers:heart] Whatever walks out there has been waiting for us.</li>
+        <li>[time:hardyears:heart] Hard years have a way of getting harder.</li>
+      </gloomy>
+      <cold>
+        <li>[time:sickness:heart] The sickness takes the weak first, it always does.</li>
+        <li>[time:war:heart] War with {PEOPLE} is just arithmetic, who has more left at the end.</li>
+        <li>[time:beasts:heart] Dangerous animals mean meat on the table, if we're careful.</li>
+      </cold>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

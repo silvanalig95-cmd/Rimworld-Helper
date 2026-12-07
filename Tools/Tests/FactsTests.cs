@@ -346,9 +346,11 @@ public static class FactsTests
     /// <summary>The tags only the new providers (ages beside ours, the ties, the history, the region) give.</summary>
     private static bool NewTag(string t) =>
         t.StartsWith("tie:") || t.StartsWith("town:lately") || t.StartsWith("them:lately") || t == "their:sameage" || t == "their:behind" || t == "their:ahead"
-        || FactsMath.RegionTags.Contains(t) || t.StartsWith("town:why:") || PeoplesMath.Tags.Contains(t);
+        || FactsMath.RegionTags.Contains(t) || t.StartsWith("town:why:") || PeoplesMath.Tags.Contains(t)
+        // The times the region is in (Story/Times/TimesShowMath.cs): their own pieces, said only while a time runs.
+        || t.StartsWith(TimesShowMath.TagPrefix, StringComparison.Ordinal);
 
-    private static bool NewValue(string key) => FactsMath.TieKinds.Any(k => FactsMath.TieKey(k) == key) || FactsMath.RegionValues.Contains(key);
+    private static bool NewValue(string key) => FactsMath.TieKinds.Any(k => FactsMath.TieKey(k) == key) || FactsMath.RegionValues.Contains(key) || key == "TIMEPEOPLE";
 
     /// <summary>A piece names one of the new facts in its conditions or a line's.</summary>
     private static bool NamesNew(TalkPiece p)
