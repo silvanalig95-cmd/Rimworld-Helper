@@ -140,16 +140,21 @@ most sense." So, in this order, three builds at a time:
   `Animals/AnimalBonds.cs`, `Integrations/QWPeople.cs`, `PlayOut/PlayGroups.cs`, `Peoples/PeoplesE.cs`, the nine gift
   sites, `UI/ITab_Pawn_Story.cs`, `Harm/HarmBudgetMath.cs`. Three new saved collections in `PeopleAfterBook`
   (`deadTrees` 12, `faceDeaths` 6, `carried` 24, modelled); the regulars' list grows from 5 to 9. The Almanac's peoples
-  pages and the visitors page say it. **Not tried in the game**: the onlookers' walk and stand (the job ending with the
-  work, a child's longer watch), the hurt's message and part; the closest's line, the lights and candle at a real grave,
-  the bonded animal lying by it; the cut order's question on the dead's tree (both designators) and the felled thought;
-  a known face cast by a real event (the recast when the casting fails, a face kept in the world between visits), the
-  greeting walk, the World page line; the gift asked after on a real visit (the colonist's walk over, both bubbles at
-  once), the loss line and message, and the Story tab's tag and tooltip in the people's colour. **Open questions** (in the
-  helper's report): whether both lines of an ask should show at once or the answer a moment later, whether the gifts of
-  other rounds (the guild's mark, the Warden's red cord, the medal, the bond given) are asked after too, and the onlookers'
-  rate after a first look in the game. Tests: PeopleLateTests (307 checks), HarmBudgetTests, ImmersionTests (five
-  spoken pools).
+  pages and the visitors page say it. Two-line exchanges are said in turn, never both at once (the lead's word on the
+  helper's first report): the known face's greeting and their question, and the gift's question and the colonist's
+  answer, go through `OutsiderTalk.Play` (the second line once the first is read, 170 to 320 ticks by its length; not
+  saved, so a save or load in between drops the rest, and dropped when the two part), and the worker's word to an
+  onlooker waits until the onlooker's own line has been read (`PeopleOnlookMath.WordAfterTicks`, at least 120 ticks).
+  The other new lines are single (the closest at the grave, the second people, a face's word to whoever is near, a death
+  told, a lost gift). **Not tried in the game**: the onlookers' walk and stand (the job ending with the work, a child's
+  longer watch), the hurt's message and part; the closest's line, the lights and candle at a real grave, the bonded
+  animal lying by it; the cut order's question on the dead's tree (both designators) and the felled thought; a known face
+  cast by a real event (the recast when the casting fails, a face kept in the world between visits), the greeting walk
+  and its two lines in turn, the World page line; the gift asked after on a real visit (the colonist's walk over, the
+  answer after the question), the loss line and message, and the Story tab's tag and tooltip in the people's colour.
+  **Open questions** (in the helper's report): whether the gifts of other rounds (the guild's mark, the Warden's red
+  cord, the medal, the bond given) are asked after too, and the onlookers' rate after a first look in the game. Tests:
+  PeopleLateTests (309 checks), HarmBudgetTests, ImmersionTests (five spoken pools).
 - **Done (7 December 2026, the player's answers of 7 December on round B1, "All of them"; released 0.451.0): what
   follows the peoples' visits.** `docs/content-B1-proposals.md` proposals 5 to 9, built by a helper in a worktree. Every
   answer of the 60 touchpoints at the gate and the callers is read by one rule (`PeopleAfterMath.Answers`, an effect the

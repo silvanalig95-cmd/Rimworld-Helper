@@ -171,9 +171,13 @@ namespace ColonyCouncil
             {
                 string greet = Flavor.FromPool(Pool, friend, null, null, "greet");
                 string ask = Flavor.FromPool(Pool, x, null, null, "ask");
-                // together: Together.When fired this with the two together.
-                if (!greet.NullOrEmpty()) Speech.Say(friend, greet.Formatted(x.LabelShort.Named("NAME")).Resolve(), x);
-                if (!ask.NullOrEmpty()) Speech.Say(x, ask.Formatted(friend.Named("FRIEND")).Resolve(), friend);
+                // together: Together.When fired this with the two together; the greeting and the question said in turn, each
+                // once the one before has been read (OutsiderTalk's scenes: not saved, dropped when the two part).
+                OutsiderTalk.Play(friend, x, new List<(bool, string)>
+                {
+                    (true, greet.NullOrEmpty() ? null : greet.Formatted(x.LabelShort.Named("NAME")).Resolve()),
+                    (false, ask.NullOrEmpty() ? null : ask.Formatted(friend.Named("FRIEND")).Resolve())
+                });
                 var def = BackThought;
                 if (def != null && friend.needs?.mood != null) CouncilGameComponent.GiveThought(friend, def, x);
                 Outsiders.Remember(friend, x, OutsiderAct.Chat, null, PeopleOnlookMath.TalkRegard, PeopleOnlookMath.TalkWarmth, setLast: false);

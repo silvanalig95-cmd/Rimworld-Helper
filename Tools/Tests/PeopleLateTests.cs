@@ -244,6 +244,12 @@ public static class PeopleLateTests
         C(carriedCode.Contains("Together.When(key, c, x, () => Ask(gift, c, x), AskHours, AskSeekHours)") && carriedCode.Contains("if (g.state == Carried && LostNow(g, c))")
           && carriedCode.Contains("Together.WhenInCompany(key, x, with => Lost(gift, c, x, false, with), AskHours)") && carriedCode.Contains("bool here = c.Spawned && c.Map == map;"),
             "asked with the two together, the colonist on the visitor's map; a loss heard of at their next visit, told to the colonist or whoever is beside them");
+        C(carriedCode.Contains("OutsiderTalk.Play(c, x, new List<(bool, string)>") && faces.Contains("OutsiderTalk.Play(friend, x, new List<(bool, string)>")
+          && !carriedCode.Contains("Speech.Say(c, answer") && !carriedCode.Contains("Speech.Say(x, ask") && !faces.Contains("Speech.Say(friend, greet") && !faces.Contains("Speech.Say(x, ask"),
+            "a question and its answer, a greeting and its question, said in turn (the second once the first is read), never both at once");
+        string onlookCode = code.First(f => f.Key.EndsWith("PeopleOnlook.cs")).Value;
+        C(onlookCode.Contains("stood >= w.wordAfter") && onlookCode.Contains("OutsiderTalkMath.LineGap(line.Length)") && PeopleOnlookMath.WordAfterTicks > 0
+          && PeopleOnlookMath.WordAfterTicks < PeopleOnlookMath.HurtAfterTicks, "the worker's word only once the watcher's own line has been read");
         C(code.First(f => f.Key.EndsWith(Path.Combine("After", "PeopleAfter.cs"))).Value.Contains("PeopleCarried.Hourly(now);")
           && code.First(f => f.Key.EndsWith("ITab_Pawn_Story.cs")).Value.Contains("foreach (var gift in PeopleCarried.Of(p))"), "looked at each hour; shown in the Story tab");
         foreach (var key in new[] { "CC_Carried_BeastNamed", "CC_Carried_Patch", "CC_Carried_Gene", "CC_Carried_GeneOutTag", "CC_Carried_XenoTag", "CC_Carried_StoryLost", "CC_Carried_StoryDied",

@@ -202,9 +202,13 @@ namespace ColonyCouncil
             string ask = Flavor.FromPool(Pool, x, null, null, AskTag(g.group));
             string answer = Flavor.FromPool(Pool, c, null, null, AnswerTag(g.group, c.needs?.mood?.CurLevelPercentage ?? 0.5f));
             if (ask.NullOrEmpty()) return;
-            // together: Together.When fired this with the two together.
-            Speech.Say(x, ask.Formatted(c.Named("FRIEND"), g.said.Named("THING")).Resolve(), c);
-            if (!answer.NullOrEmpty()) Speech.Say(c, answer.Formatted(x.Named("FRIEND"), g.said.Named("THING")).Resolve(), x);
+            // together: Together.When fired this with the two together; the question and the answer said in turn, the answer
+            // once the question has been read (OutsiderTalk's scenes: not saved, dropped when the two part).
+            OutsiderTalk.Play(c, x, new List<(bool, string)>
+            {
+                (false, ask.Formatted(c.Named("FRIEND"), g.said.Named("THING")).Resolve()),
+                (true, answer.NullOrEmpty() ? null : answer.Formatted(x.Named("FRIEND"), g.said.Named("THING")).Resolve())
+            });
             Outsiders.Remember(c, x, OutsiderAct.Chat, null, PeopleOnlookMath.TalkRegard, PeopleOnlookMath.TalkWarmth, setLast: false);
         }
 

@@ -125,6 +125,12 @@ namespace ColonyCouncil
         /// <summary>A watcher who knows the trade a little (this level or a passion for it) learns a little more by watching it done.</summary>
         public const int KnowsLevel = 3;
 
+        /// <summary>
+        /// The worker's word comes this long after the watcher got there at the soonest, and after the watcher's own line
+        /// has been read when they said one (OutsiderTalkMath.LineGap), never over it.
+        /// </summary>
+        public const int WordAfterTicks = 120;
+
         public static bool Learns(bool disabled, int level, bool passion) => !disabled && (level >= KnowsLevel || passion);
 
         /// <summary>The skill learned a watch: about a twentieth of what the same time at the work itself would give.</summary>

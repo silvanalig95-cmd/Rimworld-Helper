@@ -44,6 +44,8 @@ namespace ColonyCouncil
             public OnlookWork what;
             public bool child;
             public int arrived = -1;
+            /// <summary>How long after arriving the worker may say their word: once the watcher's own line has been read.</summary>
+            public int wordAfter = PeopleOnlookMath.WordAfterTicks;
             public bool rolled, worded;
         }
 
@@ -166,7 +168,8 @@ namespace ColonyCouncil
             {
                 if (!Speech.On) return;
                 string line = Flavor.FromPool(Pool, p, null, null, w.child ? "child" : "watch", w.what.topic);
-                if (!line.NullOrEmpty()) Speech.Say(p, line);
+                // apart: said aloud on getting there, about the work, to nobody in particular.
+                if (!line.NullOrEmpty() && Speech.Say(p, line)) w.wordAfter = Math.Max(PeopleOnlookMath.WordAfterTicks, OutsiderTalkMath.LineGap(line.Length));
             }
             catch (Exception e)
             {
@@ -184,7 +187,7 @@ namespace ColonyCouncil
             if (!watches.TryGetValue(j.loadID, out var w) || w.arrived < 0) return false;
             int stood = Now - w.arrived;
             Learn(p, w, delta);
-            if (!w.worded && stood >= 120)
+            if (!w.worded && stood >= w.wordAfter)
             {
                 w.worded = true;
                 Word(w.worker, p, w);
