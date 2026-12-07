@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using static ColonyCouncil.PeopleLateMath;
@@ -99,11 +101,15 @@ namespace ColonyCouncil
         // ================= Lost =================
 
         /// <summary>
-        /// Whether the gift is gone, as the game has it now: a part of the body no longer on them, the beast dead, the tree no
-        /// longer standing on any of the maps. Genes and a healroot patch are never lost here.
+        /// Whether the gift is gone, as the game has it now: a part of the body no longer on them; the beast dead, sold, or no
+        /// longer the colony's or with it (<paramref name="how"/> says which, PeopleLateMath.BeastLoss); the tree no longer
+        /// standing on any of the maps. Genes and a healroot patch are never lost here. Without <paramref name="everyone"/> (the
+        /// Story tab, drawn every frame) a beast is looked for only among the colonist's bonds, and one not found there is not
+        /// taken as lost until the hour's look, which searches the world.
         /// </summary>
-        public static bool LostNow(GiftCarried g, Pawn c)
+        public static bool LostNow(GiftCarried g, Pawn c, out string how, Func<List<Pawn>> everyone = null)
         {
+            how = null;
             if (g == null || c == null || !Losable(g.group, g.thing, g.def)) return false;
             switch (g.group)
             {
@@ -111,7 +117,10 @@ namespace ColonyCouncil
                     return c.health?.hediffSet != null && !c.health.hediffSet.hediffs.Any(h => h.def?.defName == g.def);
                 case PeopleLateMath.Beast:
                     var beast = c.relations?.DirectRelations.FirstOrDefault(r => r.def == PawnRelationDefOf.Bond && r.otherPawn?.thingIDNumber == g.thing)?.otherPawn;
-                    return beast != null && beast.Dead;
+                    if (beast == null && everyone == null) return false;
+                    beast ??= everyone().FirstOrDefault(b => b != null && b.thingIDNumber == g.thing);
+                    how = PeopleLateMath.BeastLoss(beast != null, beast?.Dead ?? false, beast?.Faction == Faction.OfPlayer, beast != null && WithColony(beast));
+                    return how != null;
                 case PeopleLateMath.Tree:
                     var def = DefDatabase<ThingDef>.GetNamedSilentFail(g.def ?? "");
                     if (def == null) return false;
@@ -120,6 +129,37 @@ namespace ColonyCouncil
                     return true;
             }
             return false;
+        }
+
+        /// <summary>The colony's beast is with it: on one of its maps (or held there), in a caravan or a transporter, or lent out.</summary>
+        private static bool WithColony(Pawn b)
+        {
+            if (b.MapHeld != null) return true;
+            switch (Find.WorldPawns.GetSituation(b))
+            {
+                case WorldPawnSituation.CaravanMember:
+                case WorldPawnSituation.InTravelingTransportPod:
+                case WorldPawnSituation.Teleporting:
+                case WorldPawnSituation.Borrowed:
+                case WorldPawnSituation.ReservedByQuest:
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>A beast sold to a trader or a town (Pawn.PreTraded): a people's gift among them is lost, as sold.</summary>
+        public static void Sold(Pawn beast)
+        {
+            var book = Book;
+            if (book == null || beast == null || book.carried.Count == 0) return;
+            for (int i = 0; i < book.carried.Count; i++)
+            {
+                var g = ParseGift(book.carried[i]);
+                if (g == null || g.group != PeopleLateMath.Beast || g.thing != beast.thingIDNumber || g.state != Carried) continue;
+                g.state = LostUntold;
+                g.lost = PeopleLateMath.LostSold;
+                book.carried[i] = GiftEntry(g);
+            }
         }
 
         // ================= Their people ask after it =================
@@ -132,7 +172,7 @@ namespace ColonyCouncil
         {
             var book = Book;
             if (book == null || book.carried.Count == 0) return;
-            List<Pawn> alive = null;
+            List<Pawn> alive = null, everyone = null;
             for (int i = book.carried.Count - 1; i >= 0; i--)
             {
                 var g = ParseGift(book.carried[i]);
@@ -148,6 +188,19 @@ namespace ColonyCouncil
                     book.carried.RemoveAt(i);
                     continue;
                 }
+                // A loss is noted within the hour it happens, so how it was lost is read while the beast (or its body) is
+                // still to be found; their people hear of it at their next visit, not before.
+                if (g.state == Carried && Losable(g.group, g.thing, g.def))
+                {
+                    alive ??= PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.ToList();
+                    var had = alive.FirstOrDefault(p => p.thingIDNumber == g.colonist);
+                    if (had != null && LostNow(g, had, out string how, () => everyone ??= PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead))
+                    {
+                        g.state = LostUntold;
+                        g.lost = how;
+                        book.carried[i] = GiftEntry(g);
+                    }
+                }
                 var x = PeopleAfter.VisitorOf(f, out var map);
                 if (x == null) continue;
                 alive ??= PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.ToList();
@@ -162,12 +215,6 @@ namespace ColonyCouncil
                 if (Together.Waiting(key)) continue;
                 try
                 {
-                    // They hear of a loss when they next come, not before.
-                    if (g.state == Carried && LostNow(g, c))
-                    {
-                        g.state = LostUntold;
-                        book.carried[i] = GiftEntry(g);
-                    }
                     bool here = c.Spawned && c.Map == map;
                     if (g.state == LostUntold)
                     {
@@ -220,11 +267,11 @@ namespace ColonyCouncil
             g.state = LostTold;
             if (!PutGift(book.carried, g)) return;
             var f = x.Faction;
-            string line = Flavor.FromPool(Pool, x, null, null, LostTag(g.group, toThem));
+            string how = HowLost(g);
+            string line = Flavor.FromPool(Pool, x, null, null, LostTag(g.group, toThem, how));
             // together: Together.When or WhenInCompany fired this with the two together.
             if (!line.NullOrEmpty()) Speech.Say(x, line.Formatted(c.LabelShort.Named("FRIEND"), g.said.Named("THING")).Resolve(), toThem ? c : with);
-            Notify.Message((g.group == PeopleLateMath.Beast ? "CC_Carried_LostToldBeast" : "CC_Carried_LostTold")
-                    .Translate((f?.Name ?? "?").Named("FACTION"), c.Named("PAWN"), g.said.Named("THING")).Resolve(),
+            Notify.Message(LostToldKey(g.group, how).Translate((f?.Name ?? "?").Named("FACTION"), c.Named("PAWN"), g.said.Named("THING")).Resolve(),
                 new LookTargets(x), MessageTypeDefOf.NeutralEvent, Importance.Notable);
         }
 
@@ -250,9 +297,10 @@ namespace ColonyCouncil
                 if (g == null || g.colonist != p.thingIDNumber) continue;
                 var f = Find.FactionManager.AllFactionsListForReading.FirstOrDefault(q => q.loadID == g.faction);
                 if (f == null) continue;
-                bool lost = g.state != Carried || LostNow(g, p);
+                string how = HowLost(g);
+                bool lost = g.state != Carried || LostNow(g, p, out how);
                 string line = ("CC_Carried_Story_" + g.group).Translate(g.story.Named("THING"), f.Name.Named("FACTION")).Resolve();
-                if (lost) line += " " + (g.group == PeopleLateMath.Beast ? "CC_Carried_StoryDied" : "CC_Carried_StoryLost").Translate().Resolve();
+                if (lost) line += " " + StoryLostKey(g.group, how ?? HowLost(g)).Translate().Resolve();
                 list.Add(new StoryGift { faction = f, tag = g.label.CapitalizeFirst(), line = line, lost = lost });
             }
             return list;
@@ -260,5 +308,24 @@ namespace ColonyCouncil
 
         /// <summary>The people's colour for the Story tab's tag, a little lighter to read on the dark panel.</summary>
         public static Color TagColor(Faction f) => f == null ? Color.white : Color.Lerp(f.Color, Color.white, 0.25f);
+    }
+
+    /// <summary>A beast sold to a trader or a town: a people's gift is lost, as sold (PeopleCarried.Sold).</summary>
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.PreTraded))]
+    public static class Patch_PeopleCarriedSold
+    {
+        public static void Prefix(Pawn __instance, TradeAction action)
+        {
+            // A gift in the trade window's gift mode is not a sale: the hour finds it given (let go).
+            if (action != TradeAction.PlayerSells || TradeSession.Active && TradeSession.giftMode || !RimfolkPatches.On || __instance?.RaceProps == null || !__instance.RaceProps.Animal) return;
+            try
+            {
+                PeopleCarried.Sold(__instance);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("a people's gift sold", e);
+            }
+        }
     }
 }

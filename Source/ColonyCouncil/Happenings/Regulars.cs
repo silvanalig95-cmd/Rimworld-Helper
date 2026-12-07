@@ -18,6 +18,8 @@ namespace ColonyCouncil
         /// <summary>The colonist they dealt with first, and ask after.</summary>
         public Pawn friendOf;
         public int visits, lastTick;
+        /// <summary>A known face's death, where it happened as they died (PeopleLateMath.DiedUnknown, DiedAtColony, DiedAway).</summary>
+        public int diedWhere;
 
         /// <summary>
         /// How close the colony and they have grown: a Regard tie in the world ledger, from them to the colony, the bond its
@@ -118,6 +120,7 @@ namespace ColonyCouncil
             // An older save kept the bond here; it's the ledger's now.
             if (Scribe.mode != LoadSaveMode.Saving) Scribe_Values.Look(ref oldBond, "bond");
             Scribe_Values.Look(ref lastTick, "lastTick");
+            Scribe_Values.Look(ref diedWhere, "diedWhere");
         }
     }
 

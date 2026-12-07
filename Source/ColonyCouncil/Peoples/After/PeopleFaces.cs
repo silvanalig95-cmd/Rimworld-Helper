@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -234,9 +235,26 @@ namespace ColonyCouncil
             var book = PeopleAfterBook.Instance;
             var p = r?.pawn;
             if (book == null || p == null || r.faction == null) return;
-            // Died at the colony: it saw it for itself.
-            if (p.Corpse?.MapHeld != null && p.Corpse.MapHeld.IsPlayerHome) return;
+            // Died at the colony: it saw it for itself. Where they died is noted as they die (Dying), since their body may be
+            // gone by the day's look (burned, butchered); without that note, their body at one of its homes says so.
+            if (!PeopleLateMath.DeathToTell(r.diedWhere, p.Corpse?.MapHeld != null && p.Corpse.MapHeld.IsPlayerHome)) return;
             PeopleLateMath.KeepDeath(book.faceDeaths, PeopleLateMath.DeathEntry(r.faction.loadID, p.LabelShort, r.friendOf?.LabelShort, Now));
+        }
+
+        /// <summary>
+        /// One about to die (Pawn.Kill): a known face's death noted as at the colony (one of its homes, or a map with its people
+        /// on it, who saw it) or away.
+        /// </summary>
+        public static void Dying(Pawn p)
+        {
+            if (p == null || p.Dead || p.RaceProps?.Humanlike != true || p.IsColonist) return;
+            foreach (var r in Regulars.All)
+            {
+                if (r?.pawn != p || r.kind != RegularMath.Face) continue;
+                var map = p.MapHeld;
+                bool seen = map != null && (map.IsPlayerHome || map.mapPawns.FreeColonistsSpawnedCount > 0);
+                r.diedWhere = seen ? PeopleLateMath.DiedAtColony : PeopleLateMath.DiedAway;
+            }
         }
 
         private static void Deaths(int now)
@@ -283,6 +301,24 @@ namespace ColonyCouncil
             return friend != null && !friend.Dead
                 ? "CC_Face_One".Translate(r.pawn.Named("X"), people.Named("FACTION"), friend.Named("FRIEND")).Resolve()
                 : "CC_Face_OneAlone".Translate(r.pawn.Named("X"), people.Named("FACTION")).Resolve();
+        }
+    }
+
+    /// <summary>A known face about to die: where, noted (PeopleFaces.Dying).</summary>
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+    public static class Patch_PeopleFacesDying
+    {
+        public static void Prefix(Pawn __instance)
+        {
+            if (!RimfolkPatches.On || __instance == null || __instance.Dead) return;
+            try
+            {
+                PeopleFaces.Dying(__instance);
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("a known face's death, where", e);
+            }
         }
     }
 }

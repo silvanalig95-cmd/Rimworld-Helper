@@ -180,7 +180,9 @@
        healroot, [askGeneOut] a gene taken out, [askXeno] a kind's genes written in; the colonist answers by their mood,
        [giftGood] [giftFair] [giftPoor], of a beast [beastGood] [beastFair] [beastPoor]. When it is lost, their visitor
        says so to the colonist, [lost] or [lostBeast], or to another of the colony while the colonist is away, [lostOf] or
-       [lostOfBeast]. {THING} never opens a line (it may start with "the"). One sentence, said aloud. -->
+       [lostOfBeast]; a beast sold [lostBeastSold] [lostOfBeastSold], a beast let go (released or gone wild, given to
+       another people, left behind) [lostBeastLetGo] [lostOfBeastLetGo]. {THING} never opens a line (it may start with
+       "the"). One sentence, said aloud. -->
   <ColonyCouncil.FlavorPoolDef>
     <defName>Rimfolk_Pool_GiftCarried</defName>
     <lines>
@@ -227,6 +229,14 @@
         <li>[lostOf] We heard {FRIEND} lost {THING}; please tell them we're sorry.</li>
         <li>[lostOfBeast] We heard {THING} died; please tell {FRIEND} we're sorry.</li>
         <li>[lostOfBeast] Please tell {FRIEND} we're sorry about {THING}.</li>
+        <li>[lostBeastSold] {FRIEND}, we heard {THING} was sold; I hope it went to good people.</li>
+        <li>[lostBeastSold] We heard you sold {THING}, {FRIEND}; I hope it's being looked after.</li>
+        <li>[lostOfBeastSold] We heard {THING} was sold; please tell {FRIEND} we asked after it.</li>
+        <li>[lostOfBeastSold] Please tell {FRIEND} we heard {THING} was sold, and we hope it went to good people.</li>
+        <li>[lostBeastLetGo] {FRIEND}, we heard {THING} is no longer with you; I hope it's well.</li>
+        <li>[lostBeastLetGo] We heard you parted with {THING}, {FRIEND}; I'm sorry to hear it.</li>
+        <li>[lostOfBeastLetGo] We heard {THING} is no longer with you; please tell {FRIEND} we asked after it.</li>
+        <li>[lostOfBeastLetGo] Please tell {FRIEND} we heard about {THING}, and we hope it's well.</li>
       </plain>
     </lines>
   </ColonyCouncil.FlavorPoolDef>
