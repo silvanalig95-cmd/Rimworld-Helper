@@ -292,6 +292,13 @@ enemies), so a visit and a caravan go on as before afterwards; the fallen waitin
   thirty), shown with a message.
 - **Files**: `Peoples/PeoplesD.cs` (`JobDriver_PeoplesWork`), the rounds' work jobs, a watching job beside them,
   `Camps/NpcTogetherJobs.cs`, `Outsiders/OutsiderBook.cs`.
+- **Built (7 December 2026, not released)**, with the small risk as the player answered: 34 jobs of 14 work drivers
+  (`PeopleOnlookMath.Work`, `PeopleOnlook`, the job `Rimfolk_After_Onlook`). When one starts, half the time up to two
+  grown colonists at leisure and one child within 45 cells come to watch, at most once in eight hours for each people on
+  a map; 800 to 1,700 ticks (a child 1.6 times as long), recreation, a Doing line and one spoken line, a little skill for
+  one who knows the trade (3 or a passion), and most of the time (0.7) the worker's word to them, kept in the outsiders'
+  book. A burn at a wreck or a bruise at a skinning one time in thirty (`HarmKinds.Onlook`, in the harm budget), with a
+  message.
 
 ### 11. When one of ours dies (M)
 
@@ -309,6 +316,15 @@ enemies), so a visit and a caravan go on as before afterwards; the fallen waitin
 - **Files**: `Peoples/PeoplesD.cs` (`HappeningWorker_BellFuneral`), `Peoples/PeoplesE.cs` (`MossPlanting.GraveTree`),
   `Peoples/PeoplesE2.cs` (the Roll), `PlayOut/PlayOutGroupEffects.cs` (the vigil), `Integrations/QWPeople.cs`,
   `Animals/AnimalBonds.cs`, `Nature/TiesLand.cs` (a kept tree as `TiesBook.kept` does).
+- **Built (7 December 2026, not released)**, with the felled tree felt and remembered as the player answered
+  (`PeopleMourn`, `PeopleLateMath`): at the Bell's funeral, the Roll read, the Mossborn's sapling or a vigil kept, once a
+  grave in twelve hours, the one closest to the dead (partner, kin, or a friend at opinion 20) says one sentence
+  (`Rimfolk_Pool_MournClosest`), lights rise in the dead's colour (`QWPeople.RememberedIn`, the game's glow without
+  Quiet Wonders), a candle burns through the night, and the bonded animal comes to lie by the grave
+  (`AnimalBonds.ComeToGrave`). The warm answers of those four events note `sharedGrief` (4) named for the dead; a second
+  people within 60 days says they know the first came (`Rimfolk_Pool_MournSecond`). The Mossborn's tree is the dead's
+  (`PeopleAfterBook.deadTrees`, twelve kept): its inspect line names them, a cut or chop order asks first, and felled it
+  gives the dead's friends `Rimfolk_Mourn_TreeFelled` (-4, six days) and the Mossborn `felledGraveTree` (a wrong, 4).
 
 ### 12. The same face comes back (M to L)
 
@@ -325,6 +341,15 @@ enemies), so a visit and a caravan go on as before afterwards; the fallen waitin
   `RegularMath.KeepMax`, so no new saved collection), the `regular` field of the peoples' `HappeningExtension`s,
   `Happenings/Workers_Visitors.cs` (`MakeGroup`), `Happenings/HappeningHelpers.cs` (`Arrivals.Make`),
   `Outsiders/OutsiderBook.cs`.
+- **Built (7 December 2026, not released)**, one face per people as the player answered (`PeopleFaces`): kept with the
+  regulars (kind `face`, four peoples at most, apart from the road's five), from a warm answer at the gate or a warm talk
+  with a colonist. The peoples' touchpoints and callers, all but six whose visitor is not come to visit
+  (`PeopleLateMath.NoFace`), cast them half the time when the kind, sex and age fit and ten days have passed since their
+  last visit; a casting that doesn't end with them as the visitor is cast again without them. The colonist they knew
+  greets them by name (walking over after two hours if no moment comes), they ask after them, and the colonist has a small
+  good feeling (`Rimfolk_Face_Back`); of a friend away or dead they say so. Forgotten after 240 days unseen or cold
+  answers; a death out in the world is told by their people's next visitor within 60 days, with a message; the World
+  page's line names them.
 
 ### 13. Their gifts carried through life (M)
 
@@ -340,6 +365,16 @@ enemies), so a visit and a caravan go on as before afterwards; the fallen waitin
 - **Harm**: none.
 - **Files**: `Peoples/Events/PeopleEventsBook.cs` (`gifts`, `Given`), `UI/ITab_Pawn_Story.cs`, `Peoples/PeopleGifts.cs`,
   `Peoples/Events/OrderLimb.cs`, `Peoples/Events/HerdersBeast.cs`.
+- **Built (7 December 2026, not released)** (`PeopleCarried`, `PeopleAfterBook.carried`, 24 kept): nine gifts that
+  stay with a colonist are kept as carried: the order's limb, the enclave's and the vault's surgery, the Lattice's
+  mechlink and link, the herders' beast, the Mossborn's tree or healroot patch, the Helix Works' gene taken out and kind
+  written in. The people's next visitor, of any event and two days on at the soonest, asks after it in one sentence when
+  the colonist is on their map (the colonist walks over after three hours if no moment comes), and the colonist answers
+  by mood (good from 0.65, poor under 0.35); again at most once a year (60 days). A part gone, a beast dead or a tree no
+  longer standing is lost: their people hear of it at their next visit and say one line, to the colonist or, with them
+  away, to whoever is beside them, with a message. The Story tab shows each gift as a tag in the people's colour with
+  their icon and a line ("Fitted with a peg leg by ..."), faint once lost. Not the people's own magic gifts
+  (`PeopleGifts`): those are on their own people, not the colony's.
 
 ## 4. Questions for the player
 
