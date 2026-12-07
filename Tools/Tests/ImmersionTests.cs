@@ -257,7 +257,9 @@ public static class ImmersionTests
         // patient while tending, a word about someone's worn clothes nearby.
         "Rimfolk_Pool_R9P_Wall", "Rimfolk_Pool_R9P_Tend", "Rimfolk_Pool_R9P_Clothes",
         // What the peoples remember (Peoples/After/PeopleAfter.cs): a refusal spoken of, a welcome after one, the order's book.
-        "Rimfolk_Pool_AfterTurnedAway", "Rimfolk_Pool_AfterWelcomeBack", "Rimfolk_Pool_AfterOrderBook"
+        "Rimfolk_Pool_AfterTurnedAway", "Rimfolk_Pool_AfterWelcomeBack", "Rimfolk_Pool_AfterOrderBook",
+        // Onlookers at the peoples' work (Peoples/After/PeopleOnlook.cs).
+        "Rimfolk_Pool_Onlook"
     };
 
     /// <summary>Spoken pools said so rarely (a record broken, a lightning rod struck) that a handful of lines is enough.</summary>

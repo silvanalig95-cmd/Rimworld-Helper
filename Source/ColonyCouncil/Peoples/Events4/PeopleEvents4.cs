@@ -145,6 +145,8 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            // The colony at leisure may come over to watch (Peoples/After/PeopleOnlook.cs).
+            PeopleOnlook.Began(pawn, job);
             if (job.targetA.HasThing) this.FailOnDespawnedOrNull(TargetIndex.A);
             yield return job.targetA.HasThing ? Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch) : Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);
             var work = ToilMaker.MakeToil("PEv4Work");

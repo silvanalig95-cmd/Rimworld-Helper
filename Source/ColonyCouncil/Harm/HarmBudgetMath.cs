@@ -265,6 +265,15 @@ namespace ColonyCouncil
         /// </summary>
         public static readonly HarmKind StrangerNip = new HarmKind("strangerNip", "a colony animal nips a visitor (B1.2)", "strangerAnimals", 0.005f, false);
 
+        // ---------------- What follows the peoples' visits (content round B1, 7 December 2026) ----------------
+
+        /// <summary>
+        /// One of the colony standing close to watch a people's work (Peoples/After/PeopleOnlook.cs, the player's answer to
+        /// proposal 10: "Yes, rarely"): a small burn from a spark at a wreck being stripped, or a bruise from a carcass rolled
+        /// at a skinning, about one watch in thirty there, shown with a message.
+        /// </summary>
+        public static readonly HarmKind Onlook = new HarmKind("onlookHurt", "a spark or a rolled carcass catches one watching a people's work (B1.10)", "peoples", 0.003f, false);
+
         /// <summary>Every kind, in the order they were built.</summary>
         public static readonly HarmKind[] All =
         {
@@ -287,7 +296,8 @@ namespace ColonyCouncil
             Outlaw, CampNight, StoryFight,
             Ground,
             Wild,
-            StrangerNip
+            StrangerNip,
+            Onlook
         };
 
         public static HarmKind Of(string key)

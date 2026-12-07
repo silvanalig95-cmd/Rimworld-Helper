@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Onlookers at a people's work on the colony's map (Peoples/After/PeopleOnlook.cs): [watch] one of the colony as they
+       get there, [child] a child of the colony, [worker] the one at the work saying a word to them; each with the work's
+       topic (wreck, skin, mast, drill, mech, road, sick, build, mend, plants). One sentence, said aloud. -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_Onlook</defName>
+    <lines>
+      <plain>
+        <li>[watch,wreck] They know exactly where to cut to get the good metal out.</li>
+        <li>[watch,wreck] I'd have spent a week on that wreck; they're nearly through it already.</li>
+        <li>[watch,wreck] Look how they stack the plates as they go, nothing wasted.</li>
+        <li>[child,wreck] Look at the sparks coming off it.</li>
+        <li>[child,wreck] Can I have one of the little screws when they're done?</li>
+        <li>[worker,wreck] Stand back a little, the sparks carry further than you'd think.</li>
+        <li>[worker,wreck] Most of the value is in the frame, not the plating.</li>
+        <li>[worker,wreck] You can watch, just keep clear of where the pieces fall.</li>
+
+        <li>[watch,skin] They have that hide off in one piece, which is more than I manage.</li>
+        <li>[watch,skin] Clean work, they don't waste any of the meat.</li>
+        <li>[watch,skin] I should learn to skin a beast that quickly.</li>
+        <li>[child,skin] It looks heavy, how do they turn it over?</li>
+        <li>[child,skin] I want to see how the skin comes off.</li>
+        <li>[worker,skin] Mind your feet, it rolls when I turn it.</li>
+        <li>[worker,skin] Keep the knife low and let the hide come away by itself.</li>
+        <li>[worker,skin] Salt the hide tonight or it will spoil by morning.</li>
+
+        <li>[watch,mast] I wouldn't climb that for any money.</li>
+        <li>[watch,mast] They make the climbing look easy.</li>
+        <li>[watch,mast] So that's how they string a line between two masts.</li>
+        <li>[child,mast] How high does it go?</li>
+        <li>[child,mast] I could climb that if they let me.</li>
+        <li>[worker,mast] The trick is never to look down for long.</li>
+        <li>[worker,mast] Keep out from under the mast while I'm up there.</li>
+        <li>[worker,mast] It has to stand straight or the line sags.</li>
+
+        <li>[watch,drill] They read the rock before they cut into it.</li>
+        <li>[watch,drill] That is a lot of ground moved already.</li>
+        <li>[watch,drill] I'd like to know how they find the right place to dig.</li>
+        <li>[child,drill] It's so loud.</li>
+        <li>[child,drill] Are they digging for treasure?</li>
+        <li>[worker,drill] You listen to the rock, it tells you where it will split.</li>
+        <li>[worker,drill] Stand back while it bites, the chips fly.</li>
+        <li>[worker,drill] Good ground here, better than most.</li>
+
+        <li>[watch,mech] They talk to the machine as if it could hear them.</li>
+        <li>[watch,mech] I didn't know you could fix one of those by hand.</li>
+        <li>[watch,mech] They have it open and back together before I'd have found the screws.</li>
+        <li>[child,mech] Does it hurt the machine when they open it?</li>
+        <li>[child,mech] Look at all the little lights inside.</li>
+        <li>[worker,mech] Most faults are a loose link, not a broken part.</li>
+        <li>[worker,mech] Keep your hands away from the joints while it wakes.</li>
+        <li>[worker,mech] It runs better if you treat it gently.</li>
+
+        <li>[watch,road] They lay it faster than we could.</li>
+        <li>[watch,road] That will make the walk out there a lot easier.</li>
+        <li>[watch,road] Every stone set level, they take care over it.</li>
+        <li>[child,road] Can I walk on it when it's finished?</li>
+        <li>[child,road] Where does the road go?</li>
+        <li>[worker,road] Level ground first, then the stones, or it won't last a winter.</li>
+        <li>[worker,road] A good road outlasts the ones who laid it.</li>
+        <li>[worker,road] Walk on the finished part, not the loose part.</li>
+
+        <li>[watch,sick] They go from one bed to the next without a break.</li>
+        <li>[watch,sick] Quiet work, and they take their time with each one.</li>
+        <li>[watch,sick] I could learn a lot from how they tend people.</li>
+        <li>[child,sick] Are the sick people going to get better?</li>
+        <li>[child,sick] They're being very gentle.</li>
+        <li>[worker,sick] Clean hands and a calm voice do half of it.</li>
+        <li>[worker,sick] Keep your voice down, some of them are sleeping.</li>
+        <li>[worker,sick] Rest and warmth do most of the work.</li>
+
+        <li>[watch,build] They put it up faster than I thought they could.</li>
+        <li>[watch,build] Every joint fits, they know their trade.</li>
+        <li>[watch,build] I'd like to see how they set the frame.</li>
+        <li>[child,build] What are they building?</li>
+        <li>[child,build] Can I help carry something?</li>
+        <li>[worker,build] Measure twice, it saves the work of doing it again.</li>
+        <li>[worker,build] Keep clear while this goes up.</li>
+        <li>[worker,build] It will stand longer than any of us.</li>
+
+        <li>[watch,mend] They make it look like it was never broken.</li>
+        <li>[watch,mend] Careful hands, they don't hurry it.</li>
+        <li>[watch,mend] I'd have thrown that away, and they're saving it.</li>
+        <li>[child,mend] It's like new again.</li>
+        <li>[child,mend] How did they know how to fix it?</li>
+        <li>[worker,mend] Most things can be mended if you take your time.</li>
+        <li>[worker,mend] A little care now saves buying a new one.</li>
+        <li>[worker,mend] Watch the grain, it shows you where it wants to be cut.</li>
+
+        <li>[watch,plants] They handle the plants like they're glad to see them.</li>
+        <li>[watch,plants] I'd like to know what they put in the soil.</li>
+        <li>[watch,plants] It looks like slow work, but they don't seem to mind.</li>
+        <li>[child,plants] Will it grow into a big tree?</li>
+        <li>[child,plants] Can I water it?</li>
+        <li>[worker,plants] Firm the soil round the roots, but not too hard.</li>
+        <li>[worker,plants] Give it water at dusk, not at midday.</li>
+        <li>[worker,plants] It will take a few seasons before it shows much.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>

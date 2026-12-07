@@ -193,6 +193,8 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            // The colony at leisure may come over to watch (Peoples/After/PeopleOnlook.cs).
+            PeopleOnlook.Began(pawn, job);
             var next = ToilMaker.MakeToil("PEv5Next");
             next.initAction = () =>
             {

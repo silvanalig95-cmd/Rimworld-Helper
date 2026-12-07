@@ -51,4 +51,33 @@
   <CC_After_Watch_Climb>watching the lineman on the mast.</CC_After_Watch_Climb>
   <CC_After_Watch_Rod>watching the rod set on the roof.</CC_After_Watch_Rod>
   <CC_After_Watch_Wreck>watching the wreck taken apart.</CC_After_Watch_Wreck>
+
+  <!-- The Doing line of one of the colony watching a people's work a while (Peoples/After/PeopleOnlook.cs); {WORKER} the one at it. -->
+  <CC_Onlook_Doing_wreck>watching {WORKER} strip the wreck.</CC_Onlook_Doing_wreck>
+  <CC_Onlook_Doing_skin>watching {WORKER} skin the carcass.</CC_Onlook_Doing_skin>
+  <CC_Onlook_Doing_mast>watching {WORKER} at the mast.</CC_Onlook_Doing_mast>
+  <CC_Onlook_Doing_drill>watching {WORKER} work the ground.</CC_Onlook_Doing_drill>
+  <CC_Onlook_Doing_mech>watching {WORKER} tend the machine.</CC_Onlook_Doing_mech>
+  <CC_Onlook_Doing_road>watching {WORKER} lay the ground.</CC_Onlook_Doing_road>
+  <CC_Onlook_Doing_sick>watching {WORKER} go round the sick.</CC_Onlook_Doing_sick>
+  <CC_Onlook_Doing_build>watching {WORKER} build.</CC_Onlook_Doing_build>
+  <CC_Onlook_Doing_mend>watching {WORKER} at their mending.</CC_Onlook_Doing_mend>
+  <CC_Onlook_Doing_plants>watching {WORKER} plant and tend.</CC_Onlook_Doing_plants>
+
+  <!-- How a talk at a people's work is kept in the outsiders' book ({HOW} of CC_Out_Note_Chat). -->
+  <CC_Onlook_Note_wreck>while stripping a wreck</CC_Onlook_Note_wreck>
+  <CC_Onlook_Note_skin>while skinning a beast</CC_Onlook_Note_skin>
+  <CC_Onlook_Note_mast>while working at a mast</CC_Onlook_Note_mast>
+  <CC_Onlook_Note_drill>while working the ground</CC_Onlook_Note_drill>
+  <CC_Onlook_Note_mech>while tending a machine</CC_Onlook_Note_mech>
+  <CC_Onlook_Note_road>while laying a road</CC_Onlook_Note_road>
+  <CC_Onlook_Note_sick>while seeing to the sick</CC_Onlook_Note_sick>
+  <CC_Onlook_Note_build>while building</CC_Onlook_Note_build>
+  <CC_Onlook_Note_mend>while mending</CC_Onlook_Note_mend>
+  <CC_Onlook_Note_plants>while planting</CC_Onlook_Note_plants>
+
+  <!-- A small hurt to one standing close to a people's work (HarmKinds.Onlook): {PAWN} the onlooker, {WORKER} the one at
+       the work, {PART} where it landed. -->
+  <CC_Onlook_Hurt_burn>{PAWN} stood too close while {WORKER} cut into the wreck, and a spark burned {PAWN_possessive} {PART}.</CC_Onlook_Hurt_burn>
+  <CC_Onlook_Hurt_bruise>{PAWN} stood too close while {WORKER} turned the carcass, and it rolled onto {PAWN_possessive} {PART}.</CC_Onlook_Hurt_bruise>
 </LanguageData>

@@ -507,6 +507,8 @@ namespace ColonyCouncil
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            // The colony at leisure may come over to watch (Peoples/After/PeopleOnlook.cs).
+            PeopleOnlook.Began(pawn, job);
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             var work = ToilMaker.MakeToil("SetStones");
             work.tickIntervalAction = delta =>
