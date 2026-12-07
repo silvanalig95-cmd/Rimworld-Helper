@@ -1993,6 +1993,13 @@ most sense." So, in this order, three builds at a time:
   **B3 written (7 December 2026), the land and weather**: the census, two rule fixes (the land's animals from the land
   and the full mod pool; the first snow, the rut and the birds matched to the map), eight proposals and six questions,
   in `docs/content-B3-proposals.md`; nothing built.
+  **B4 written (7 December 2026), world events**: the census (about 1.33 world events a year, one running about a third
+  of the year), three rule fixes (R1 the comet, the swarm, the flood, the fish run and the orbital lanes matched to the
+  map; R2 the goods and animals from the full mod pool; R3 the toll, the scarce iron and the fallen ship in every age),
+  eight proposals and six questions, in `docs/content-B4-proposals.md`. The rule fixes are built at once as bugs; the
+  comet's question (shown over the colony, or the words say far off) is settled as its recommendation, shown over the
+  colony, as part of R1 (the rule "what the words say happens is what the player sees", and the looks rule); the other
+  five questions are on the questions page (b4-*). The proposals wait for the player's pick.
 - **Built (5 December 2026, 0.430.0, the player's own request): the large portrait's effects at least as rich as the
   preview page.** The player: "I also want you to really, really have the visual effects on the pawn's portrait as much
   as possible, if not one-on-one exactly the same, on the level in as in the artifact that you created to show me the
