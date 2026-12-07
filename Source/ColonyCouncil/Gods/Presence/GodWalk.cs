@@ -759,7 +759,7 @@ namespace ColonyCouncil
             var s = c.walk;
             var map = p.Map;
             int day = now / GenDate.TicksPerDay;
-            if (s.weatherDay != day && Rand.Chance(GodWalkMath.WeatherChance))
+            if (s.weatherDay != day && Rand.Chance(GodWalkMath.WeatherHourChance))
             {
                 var wm = map.weatherManager;
                 bool freezing = map.mapTemperature.OutdoorTemp < 0f;
@@ -1002,8 +1002,11 @@ namespace ColonyCouncil
             string name = NameOf(c);
             Tell.FromGod(NewsKind.Land, map, ("CC_GodW_WantIgnored_" + want).Translate(name.Named("GOD")).Resolve().CapitalizeFirst(), new LookTargets(p), MessageTypeDefOf.NegativeEvent);
             GodsOnMapWords.Saw(god, map, at, GodActKind.Wrath, GodsOnMapWords.Seer(map, p.Position, 30f), "CC_GodW_Saw_WantIgnored_" + want, name.Named("GOD"));
-            if (s.angered || !Harm.On || !Harm.SystemOn(HarmKinds.Dangers.system) || !Harm.Roll(HarmKinds.Dangers, GodWalkMath.AngerChance)) return;
-            if (Anger(c, p, god, now)) HarmBook.Instance?.Came(HarmKinds.Dangers, now);
+            // Its anger is an act (Gods/GodIntentions.cs): it waits out another god's quiet stretch, and once done starts its own.
+            if (s.angered || GodIntentions.HeldBack(god, map) || !Harm.On || !Harm.SystemOn(HarmKinds.Dangers.system) || !Harm.Roll(HarmKinds.Dangers, GodWalkMath.AngerChance)) return;
+            if (!Anger(c, p, god, now)) return;
+            HarmBook.Instance?.Came(HarmKinds.Dangers, now);
+            GodIntentions.Happened(god, map, GodBeat.Act, GodIntentionsMath.WalkAngerFits);
         }
 
         /// <summary>An angry god's one act of a stay, where it stands: a machine or a building near it breaks, a strip of field wilts, or someone near it runs in fear.</summary>

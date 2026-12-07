@@ -250,6 +250,15 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>
+        /// A god's own act that the gate's chances don't pace (the walking god's anger) is held back as Scale holds an act:
+        /// in another god's quiet stretch, or while its intention is to be left alone.
+        /// </summary>
+        public static bool HeldBack(bool quiet, GodIntent intent) => quiet || intent == GodIntent.Alone;
+
+        /// <summary>The walking god's anger is an act: it can serve only to punish.</summary>
+        public const GodIntent WalkAngerFits = GodIntent.Punish;
+
         // ================= An arc, day by day =================
 
         /// <summary>Whether an intention needs an act to be done: to be known and to warn are served by signs too; to be left alone by none.</summary>

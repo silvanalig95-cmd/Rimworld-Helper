@@ -209,6 +209,8 @@ public static class GodPlacesTests
             "a place from an older save gets a keeper of its own, its most devout believer");
         C(shrines.Contains("!s.Defiled") && places.Contains("Shrines.Of(map, g).Where(s => !Neglected(s))"),
             "a defiled place counts for nothing until it is cleaned");
+        C(Regex.IsMatch(Read("Worship/Offerings.cs"), @"public static void Daily\(WorshipBook b, Map map, int now\)[\s\S]*?foreach \(var s in Shrines\.Of\(map, null\)\)"),
+            "no offering is carried to a defiled place before it is cleansed (the day's offerings go to the places that count)");
         C(rites.Contains("GodPlacesKeep.Luck(place)") && rites.Contains("GodPlacesKeep.RiteWent(place, g, o)") && rites.Contains("GodPlacesKeep.Answered(place, g, leader)")
           && Read("Worship/Prayers.cs").Contains("GodPlacesKeep.Answered(at, g, p)") && Read("Worship/Prayers.cs").Contains("GodPlacesMath.HolyAnswer"),
             "an answered prayer or rite makes the place holy; a rite gone badly, unlucky; both felt at the next rite and prayer");

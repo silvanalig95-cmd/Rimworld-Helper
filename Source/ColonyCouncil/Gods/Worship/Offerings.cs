@@ -286,7 +286,8 @@ namespace ColonyCouncil
             if (colonists == 0) return;
             var priest = Worship.Priest(map);
             int devout = map.mapPawns.FreeColonistsSpawned.Count(p => Worship.Ours(p) && Worship.Devout(p));
-            foreach (var s in b.shrines.Where(x => x != null && !x.pending && x.Live && x.thing.Map == map).ToList())
+            // The places that count (Shrines.Of): none is carried to a defiled place before it is cleansed.
+            foreach (var s in Shrines.Of(map, null))
             {
                 if (planned >= ADay) break;
                 var g = Gods.ById(s.god);

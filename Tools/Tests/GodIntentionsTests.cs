@@ -541,6 +541,9 @@ public static class GodIntentionsTests
             "a god that wants to be left alone falls quiet");
         C(GodIntentionsMath.Scale(GodBeat.Act, GodArcStage.Act, GodIntent.Test, true, false, false, 0.19f) >= GodIntentionsMath.ArcWill * GodIntentionsMath.ActBoost - 0.001f,
             "a god that has taken up an intention acts on it with at least a held god's will (it has decided)");
+        C(GodIntentionsMath.HeldBack(true, GodIntent.None) && GodIntentionsMath.HeldBack(false, GodIntent.Alone) && !GodIntentionsMath.HeldBack(false, GodIntent.None)
+          && !GodIntentionsMath.HeldBack(false, GodIntent.Punish) && (GodIntentionsMath.WalkAngerFits & GodIntent.Punish) != 0 && (GodIntentionsMath.WalkAngerFits & GodIntent.Reward) == 0,
+            "a shown god's own act no chance paces (the walking god's anger) waits out another god's quiet and a wish to be left alone, and serves only to punish");
 
         // ================= The arc =================
         GodArcStage s = GodIntentionsMath.Step(GodIntent.Reward, GodArcStage.Signs, 0.5f, 1, false, out var e);
@@ -638,6 +641,11 @@ public static class GodIntentionsTests
         var gi = Code("Gods/GodIntentions.cs");
         C(gi.Contains("public static float TimeLean(Map map)"), "the times can lean how often the gods take something up (one seam, nothing yet)");
         C(gi.Contains("GodIntentionPlaces."), "the gods' places are read through one adapter");
+        C(Regex.IsMatch(gi, @"public static void Happened\(God g, Map map, GodBeat beat, GodIntent fits\)[\s\S]*?if \(arc != null && map != null && arc\.home != Gods\.HomeKey\(map\)\) arc = null;"),
+            "a god's doing at another home leaves its arc here as it is, as the gate reads it");
+        C(Regex.IsMatch(gi, @"private static void Close\([\s\S]*?if \(arc\.target != null && \(arc\.target\.Dead \|\| arc\.target\.Discarded\)\) arc\.target = null;")
+          && gi.Contains("Add(chain.Value, GodIntentionsMath.ChainStrength, last.target)"),
+            "the one an ended intention was meant for stays on it while they live, so the next it calls is for them too");
         C(!Regex.IsMatch(gi, @"Messages\.Message|Tell\.(Minor|Major|Letter)|Find\.LetterStack"), "the gods are unseen: an intention is never told; only what colonists say and write");
         C(gi.Contains("Speech.Say(") && gi.Contains("GodLore.Believes("), "what colonists make of it is said aloud and written in the book as theirs");
         var dbg = Code("Gods/GodIntentionsDebug.cs");

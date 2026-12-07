@@ -120,6 +120,9 @@ public static class GodWalkTests
                 }
         C(GodWalkMath.WeatherOf("Storm", false, false, false, false) == "RainyThunderstorm" && GodWalkMath.WeatherOf("Storm", true, false, false, false) == "SnowHard"
           && GodWalkMath.WeatherOf("Way", false, false, false, false) == null, "the storm's god brings its storm (snow in the cold); a road's god none");
+        double weatherDay = 1.0 - Math.Pow(1.0 - GodWalkMath.WeatherHourChance, 24);
+        C(Math.Abs(weatherDay - GodWalkMath.WeatherChance) < 0.005 && GodWalkMath.WeatherChance <= 0.25f,
+            $"its weather comes about one day in four, rolled hour by hour ({weatherDay:0.000} a day, not nearly every day)");
         C(GodWalkMath.HourlyGrowth("Wild") > 0f && GodWalkMath.HourlyGrowth("War") == 0f, "plants round the green gods grow on");
 
         // ================= 7. Others on the map =================
@@ -170,6 +173,9 @@ public static class GodWalkTests
         C(touch.Contains("\"CC_GodW_Saw_\""), "the book's lines of a walking god bring their own effect, so the touch's random one doesn't come on top");
         C(walk.Contains("Harm.Roll(HarmKinds.Dangers, GodWalkMath.AngerChance)") && walk.Contains("HarmBook.Instance?.Came(HarmKinds.Dangers, now)") && walk.Contains("Harm.May(x, HurtClass.Mild)"),
             "an angry god's act at the harm budget's rate, never to someone harm may not touch");
+        C(walk.Contains("GodIntentions.HeldBack(god, map)") && walk.Contains("GodIntentions.Happened(god, map, GodBeat.Act, GodIntentionsMath.WalkAngerFits)")
+          && walk.Contains("Rand.Chance(GodWalkMath.WeatherHourChance)"),
+            "its anger waits out another god's quiet stretch and starts its own, as the gods' other acts do; its weather by the hour's share of a day's chance");
         C(ask.Contains("Harm.On && Harm.May(p, HurtClass.Mild)"), "a fright only where harm may come");
         C(walk.Contains("GodAvatar.ShownName(") && Regex.Matches(walk + ask, @"Gods\.Name\(").Count == 1 && walk.Contains("Gods.Name(x) == n"),
             "the god named only as the colony knows it (its own name only to find which god a body is)");
