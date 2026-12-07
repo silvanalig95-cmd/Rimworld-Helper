@@ -26,8 +26,11 @@ namespace ColonyCouncil
 
         public static Texture2D BountyIcon => Icons.Raid;
 
+        /// <summary>The colony's own people for hire (Services/Lend*.cs): the colony's people.</summary>
+        public static Texture2D LendIcon => Icons.People ?? Icons.Away;
+
         public static Texture2D KindIcon(HiredWork k) =>
-            k == HiredWork.Guards ? GuardsIcon : k == HiredWork.Escort ? EscortIcon : HandsMath.IsHands(k) ? HandsUi.KindIcon(k) ?? BoardIcon
+            k == HiredWork.Lend ? LendIcon : k == HiredWork.Guards ? GuardsIcon : k == HiredWork.Escort ? EscortIcon : HandsMath.IsHands(k) ? HandsUi.KindIcon(k) ?? BoardIcon
             : HiredWorldMath.IsWorld(k) ? WorldBoard.KindIcon(k) ?? BoardIcon : BountyIcon;
 
         // ================= Money and goods =================

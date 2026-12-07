@@ -1907,6 +1907,23 @@ most sense." So, in this order, three builds at a time:
   At the merge the times' seam was filled: `GodIntentions.TimeLean` reads `TimesTracker.CurrentFor` through
   `GodIntentionsMath.TimeLean` (a time of signs draws the gods, most at its height; hard years, sickness, war and the old
   powers a little; a quiet time lets them be; by the times' own setting, never below half).
+  - **Done (released 0.446.0; the player, 6 December 2026: "Yes, all of it").** All seven points, on the services'
+    frame and the season away: asks by letter (`Services/LendLetter.cs`) about as often as a small quest, by need and the
+    colony's name, with the picker (portraits, skill chips, the likely word, greyed with why); the board's section "The
+    colony's people for hire" (`Services/LendBoard.cs`) with the offer window and its answers (`Services/LendWindow.cs`);
+    the work away through the season away and mending at a camp on the map (`Services/LendHere.cs`; the camp doctor's
+    paid tending counts toward the name); pay at their feet in silver or goods, the skill, the harm budget's hurt told on
+    return, a memory, the record, the chronicle, goodwill and the town's fortune, a keepsake and the town's news in the
+    last letter, an early call-back remembered; the name by people and kind (`Services/LendNames.cs`), in words on the
+    people's page, the board and the letters; a partner or friend missing them. Rules in `Services/LendMath.cs`
+    (`Tools/Tests/ContractorsTests.cs`); docs/hired-work.md, "The colony's people for hire"; the Almanac's Hired help page;
+    preview `docs/contractors-preview.png`. Also a bug fix: a season away with no incident of its own (far errands, vow
+    pilgrimages, now the colony's people for hire) was dropped on load, stranding the colonist away
+    (`Happenings/Happenings.cs`). Not built: guiding a group across the map (no group crosses the map to be guided); the
+    game's own lending quest (the season away fits Rimfolk's frame better). Not tried in the game: the letter and picker,
+    the posting's word and answers, the walk out and home and the hurt on return, "Call them home" at each step, mending
+    (the job, the wearer standing still, the fee), the board's cards and This week's rows, the people's page lines, a save
+    loaded with someone away.
 - **To do when the player asks (6 December 2026, propose first): the gods' places still feel free and all alike.** The
 - **Built (6 December 2026, the player's go of that day; the Done entry at the top): the gods' places still feel free and all alike.** The
   player: "Alter still seem kind of, hollow and not really meaningful, not in the sense that I don't have an impact, but I

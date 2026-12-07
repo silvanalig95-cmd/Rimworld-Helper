@@ -143,6 +143,11 @@ namespace ColonyCouncil
             new FrameKey("Hire", 520f, 520f),
             // A god's place (Gods/Worship/GodPlaceWindow.cs): the gods it may be given to, its keeper, its gift and its rite; it scrolls.
             new FrameKey("GodPlace", 520f, 520f),
+            // The colony's own people for hire (Services/LendWindow.cs): who goes for a people's ask, the colony's own offer,
+            // and the answers to it; all three scroll.
+            new FrameKey("LendPick", 520f, 480f),
+            new FrameKey("LendOut", 560f, 520f),
+            new FrameKey("LendOffers", 440f, 360f),
             new FrameKey("SelfCheck", 560f, 420f),
             new FrameKey("ArrangeBar", 420f, 420f),
             new FrameKey("PanelOptions", 360f, 400f),

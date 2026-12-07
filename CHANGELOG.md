@@ -5,6 +5,18 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## The colony's people for hire
+
+*7 December 2026, version 0.446.0*
+
+- Other peoples now sometimes ask by letter for the colony's own people (a doctor, builders, a smith, a teacher, hunters, caravan guards, harvest hands, fighters), naming the work, the days, the road, the pay and the danger; a picker shows each colonist's portrait, skill and how their work is likely to be judged.
+- Hired help has a new section, The colony's people for hire: offer one to three colonists for a kind of work and a number of days at a price you set, and take one of the answers from the peoples in reach.
+- Those sent walk to the town and back; they are paid at their feet in silver or goods, learn the skill, may come home hurt or ill at the game's own odds, and bring news of the town and sometimes a keepsake.
+- Visiting camps may ask a crafter to mend their worn clothes and gear, paid piece by piece.
+- Peoples remember the colony's work: good work raises goodwill, their town's fortune and the colony's name for that work, shown in words on their page; calling people home early is remembered too.
+- Partners and friends miss those who are away.
+- Fix: colonists on a far errand or a vow pilgrimage were lost when a save was loaded; they now come home.
+
 ## The gods' places, chosen and kept
 
 *7 December 2026, version 0.445.0*

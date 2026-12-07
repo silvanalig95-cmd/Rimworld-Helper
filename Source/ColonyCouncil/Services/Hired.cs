@@ -30,7 +30,7 @@ namespace ColonyCouncil
             var b = Book;
             if (p == null || b == null) return null;
             foreach (var c in b.contracts)
-                if (c != null && c.kind != HiredWork.Bounty && c.Live && c.pawns.Contains(p))
+                if (c != null && c.kind != HiredWork.Bounty && c.kind != HiredWork.Lend && c.Live && c.pawns.Contains(p))
                     return c;
             return null;
         }
@@ -217,10 +217,11 @@ namespace ColonyCouncil
         /// <summary>Every 250 ticks: guards and escorts at work looked at (cheap); once an hour, their hour (pay, spirits, the term).</summary>
         public static void Rare(ServiceBook b, int now, bool hour)
         {
-            if (!b.contracts.Any(x => x != null && x.stage == DealStage.Running && x.kind != HiredWork.Bounty)) return;
+            if (!b.contracts.Any(x => x != null && x.stage == DealStage.Running && x.kind != HiredWork.Bounty && x.kind != HiredWork.Lend)) return;
             foreach (var c in b.contracts.ToList())
             {
-                if (c == null || c.stage != DealStage.Running || c.kind == HiredWork.Bounty) continue;
+                // The colony's own people hired out have their own hour (Services/Lend.cs).
+                if (c == null || c.stage != DealStage.Running || c.kind == HiredWork.Bounty || c.kind == HiredWork.Lend) continue;
                 try
                 {
                     // A guide goes with a caravan the escorts' way (Services/Guides.cs).
@@ -280,7 +281,8 @@ namespace ColonyCouncil
         /// <summary>What a live contract of guards or escorts holds of the stores until paid: the wages earned and not yet settled.</summary>
         public static int Owing(ServiceContract c, int now)
         {
-            if (c == null || !c.Live) return 0;
+            // The colony's own people hired out are paid, never paying: nothing of the stores is held for them.
+            if (c == null || !c.Live || c.kind == HiredWork.Lend) return 0;
             if (HandsMath.IsHands(c.kind)) return Hands.Owing(c, now);
             if (HiredWorldMath.IsWorld(c.kind)) return WorldHire.Owing(c, now);
             if (c.stage != DealStage.Running) return 0;

@@ -1364,7 +1364,9 @@ namespace ColonyCouncil
                 memos.RemoveAll(m => m == null || m.kind == null);
                 raids.RemoveAll(r => r == null || r.map == null || r.faction == null);
                 departed.RemoveAll(d => d == null || d.pawn == null);
-                visits.RemoveAll(v => v == null || v.incident == null || v.map == null);
+                // A colonist's season away keeps its visit without an event of its own (a world event's errand, a vow's
+                // pilgrimage, the colony's people hired out): let go, it would leave them in the world for good.
+                visits.RemoveAll(v => v == null || v.incident == null && v.kind != SeasonAway.Kind || v.map == null);
             }
         }
     }

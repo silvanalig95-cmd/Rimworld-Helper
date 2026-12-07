@@ -187,7 +187,7 @@ namespace ColonyCouncil
 
         /// <summary>A word's key by the kind of work: the bounty's own (CC_Svc_*), the guards' and escorts' (CC_Hire_*), or work and skills' (CC_Work_*).</summary>
         public static string Key(HiredWork kind, string rest) =>
-            (kind == HiredWork.Bounty ? "CC_Svc_" : HandsMath.IsHands(kind) ? "CC_Work_" : HiredWorldMath.IsWorld(kind) ? "CC_Far_" : "CC_Hire_") + rest;
+            (kind == HiredWork.Bounty ? "CC_Svc_" : HandsMath.IsHands(kind) ? "CC_Work_" : HiredWorldMath.IsWorld(kind) ? "CC_Far_" : kind == HiredWork.Lend ? "CC_Lend_" : "CC_Hire_") + rest;
 
         /// <summary>The request a caller is sending (for the console's job), or null.</summary>
         public static ServiceRequest SendingBy(Pawn by) => by == null ? null : Book?.requests.FirstOrDefault(r => r != null && r.stage == RequestStage.Sending && r.sender == by);
@@ -250,6 +250,8 @@ namespace ColonyCouncil
             try
             {
                 if (r.kind == HiredWork.Bounty) Bounties.Offers(r);
+                // The colony's own people for hire: the peoples who would take them on (Services/Lend.cs).
+                else if (r.kind == HiredWork.Lend) Lend.Offers(r);
                 else if (HandsMath.IsHands(r.kind)) Hands.Offers(r);
                 else if (HiredWorldMath.IsWorld(r.kind)) WorldHire.Offers(r);
                 else Hired.Offers(r);
@@ -275,6 +277,12 @@ namespace ColonyCouncil
                 o.heard = true;
                 Inbox.Dirty();
                 if (o.people == null || o.people.defeated || o.people.HostileTo(Faction.OfPlayer)) continue;
+                if (r.kind == HiredWork.Lend)
+                {
+                    // The colony's own people for hire: their answer in their own words (Services/Lend.cs).
+                    Lend.Heard(r, o);
+                    continue;
+                }
                 bool hands = HandsMath.IsHands(r.kind), world = HiredWorldMath.IsWorld(r.kind);
                 string ways = r.kind == HiredWork.Bounty || hands || world ? OfferWays(o) : Hired.OfferWays(r, o);
                 string price = r.kind == HiredWork.Bounty ? Coin(ServicePay.Silver, o.silver, null, 0)
@@ -315,6 +323,8 @@ namespace ColonyCouncil
             if (r.stage != RequestStage.Open || !o.heard) return W("CC_Svc_Why_NotYet");
             if (o.people == null || o.people.defeated || o.people.HostileTo(Faction.OfPlayer)) return W("CC_Svc_Why_TheyAreGone", People(o.people).Named("PEOPLE"));
             if (r.kind == HiredWork.Bounty && Bounties.Alive(r.targets, r.home).Count == 0) return W("CC_Svc_Why_EnemiesGone");
+            // The colony's own people for hire: they pay the colony, so no coin of the colony's is asked (Services/Lend.cs).
+            if (r.kind == HiredWork.Lend) return Lend.AcceptWhyNot(r, o, pay, null);
             if (r.kind != HiredWork.Bounty)
             {
                 string why = HandsMath.IsHands(r.kind) ? Hands.AcceptWhyNot(r, o) : HiredWorldMath.IsWorld(r.kind) ? WorldHire.AcceptWhyNot(r, o) : Hired.AcceptWhyNot(r, o);
@@ -344,6 +354,8 @@ namespace ColonyCouncil
         public static ServiceContract Accept(ServiceRequest r, ServiceOffer o, ServicePay pay, bool unasked = false)
         {
             var b = Book;
+            // The colony's own people for hire are sent from their own window, with who goes (Services/Lend.cs).
+            if (r?.kind == HiredWork.Lend) return Lend.Accept(r, o, pay, null);
             if (b == null || (!unasked && AcceptWhyNot(r, o, pay) != null)) return null;
             int now = Now;
             var c = new ServiceContract
@@ -383,6 +395,9 @@ namespace ColonyCouncil
             if (r.sender != null && AtIt(r.sender) && r.sender.CurJobDef == ServicesDefOf.Rimfolk_ServiceCall) r.sender.jobs.EndCurrentJob(JobCondition.InterruptForced);
             Close(r, RequestStage.Withdrawn, W(Key(r.kind, "Withdrawn"), r.about.Named("ABOUT")));
         }
+
+        /// <summary>Closes a request from outside the frame (the colony's own people for hire, Services/Lend.cs), as <see cref="Close"/> does.</summary>
+        internal static void CloseAs(ServiceRequest r, RequestStage stage, string message) => Close(r, stage, message);
 
         private static void Close(ServiceRequest r, RequestStage stage, string message)
         {
@@ -443,6 +458,8 @@ namespace ColonyCouncil
                 try
                 {
                     if (c.kind == HiredWork.Bounty) Bounties.Arrive(c);
+                    // The colony's own people for hire set out, or start on the camp's gear (Services/Lend.cs).
+                    else if (c.kind == HiredWork.Lend) Lend.SetOut(c);
                     else if (c.kind == HiredWork.Guards) Guards.Arrive(c);
                     else if (c.kind == HiredWork.Escort) Escorts.Arrive(c);
                     else if (c.kind == HiredWork.Haulers) Haulers.Arrive(c);
