@@ -516,8 +516,9 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// Their nemesis, standing as the dream asks: one who hurt them, or who killed someone of their blood or their
-        /// partner. Named as {NAME}, never as {OTHER} (they may be long gone from the world), with its tags.
+        /// Their nemesis, standing as the dream asks: one who hurt them, or who killed someone closest to them (a partner, or
+        /// a parent, child, brother or sister they got on with: CloseTo.Closest). Named as {NAME}, never as {OTHER} (they
+        /// may be long gone from the world), with its tags.
         /// </summary>
         private static bool Nemesis(CouncilGameComponent comp, DreamDef def, Pawn p, Cast c)
         {
@@ -529,7 +530,7 @@ namespace ColonyCouncil
             {
                 if (n == null || !n.announced) continue;
                 bool mine = n.victim == p;
-                bool ofMine = !mine && n.deed == "killed" && n.victim != null && n.victim != p && Kin(p, n.victim);
+                bool ofMine = !mine && n.deed == "killed" && n.victim != null && n.victim != p && CloseTo.Closest(p, n.victim);
                 if (!mine && !ofMine) continue;
                 bool fits;
                 switch (def.nemesis)
@@ -553,17 +554,11 @@ namespace ColonyCouncil
             return true;
         }
 
-        /// <summary>Of their blood, or their partner.</summary>
-        private static bool Kin(Pawn p, Pawn o)
-        {
-            if (p.relations == null || o == null) return false;
-            foreach (var r in p.relations.DirectRelations)
-                if (r.otherPawn == o && (r.def.familyByBloodRelation || r.def == PawnRelationDefOf.Spouse || r.def == PawnRelationDefOf.Lover || r.def == PawnRelationDefOf.Fiance))
-                    return true;
-            return false;
-        }
-
-        /// <summary>Names of the dead they loved: family, partners, close bonds, a bonded animal.</summary>
+        /// <summary>
+        /// Names of the dead they loved: a partner, a bonded animal, a parent, child, brother or sister they got on with
+        /// (the colony's one closeness rule; children, brothers and sisters are implied relations, read through
+        /// Family.NearOf), close bonds.
+        /// </summary>
         public static List<string> LostOnes(CouncilGameComponent comp, Pawn p)
         {
             var names = new List<string>();
@@ -573,9 +568,11 @@ namespace ColonyCouncil
                 {
                     var o = r.otherPawn;
                     if (o == null || !o.Dead) continue;
-                    if (r.def.familyByBloodRelation || r.def == PawnRelationDefOf.Spouse || r.def == PawnRelationDefOf.Lover || r.def == PawnRelationDefOf.Fiance || r.def == PawnRelationDefOf.Bond)
+                    if (r.def == PawnRelationDefOf.Spouse || r.def == PawnRelationDefOf.Lover || r.def == PawnRelationDefOf.Fiance || r.def == PawnRelationDefOf.Bond)
                         names.Add(o.LabelShort);
                 }
+                foreach (var o in Family.NearOf(p))
+                    if (o.Dead && ClosenessMath.OwnKin(true, p.relations.OpinionOf(o))) names.Add(o.LabelShort);
             }
             names.AddRange(comp.social.lost.Where(l => l.survivor == p && l.kind != TieKind.Rivals).Select(l => l.name));
             return names.Distinct().ToList();

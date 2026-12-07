@@ -163,12 +163,13 @@ namespace ColonyCouncil
             return (r.defied, r.defiance);
         }
 
-        /// <summary>A lover or family by blood: their faith pulls half again as hard.</summary>
+        /// <summary>A partner, or a parent, child, brother or sister they get on with (CloseTo.Closest; never blood alone):
+        /// their faith pulls half again as hard.</summary>
         private static bool Close(Pawn p, Pawn b)
         {
             try
             {
-                return LovePartnerRelationUtility.LovePartnerRelationExists(p, b) || (p.relations?.FamilyByBlood?.Contains(b) ?? false);
+                return CloseTo.Closest(p, b);
             }
             catch (Exception)
             {

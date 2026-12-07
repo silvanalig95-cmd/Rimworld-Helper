@@ -70,7 +70,7 @@ namespace ColonyCouncil
             if (comp != null && !comp.journals.WroteWithin(p)) comp.journals.Write(p, "Council_Journal_LastSeason", null, age.Named("YEARS"));
         }
 
-        /// <summary>Company of their own lately: a good memory of the last day about family, a partner or a close friend.</summary>
+        /// <summary>Company of their own lately: a good memory of the last day about a partner, family they get on with or a close friend.</summary>
         private static bool Company(Pawn p)
         {
             var memories = p.needs?.mood?.thoughts?.memories?.Memories;
@@ -80,7 +80,8 @@ namespace ColonyCouncil
                 var o = m.otherPawn;
                 if (o == null || o == p || o.Dead || m.age > GenDate.TicksPerDay) continue;
                 if (m.MoodOffset() <= 0f) continue;
-                if (Family.Of(p, o) || LovePartnerRelationUtility.LovePartnerRelationExists(p, o) || p.relations.OpinionOf(o) >= 40) return true;
+                // A partner, a parent, child, brother or sister they get on with, or a close friend: CloseTo.Fond, never by blood alone.
+                if (CloseTo.Fond(p, o, 40)) return true;
             }
             return false;
         }
@@ -140,8 +141,8 @@ namespace ColonyCouncil
             if (p.Spawned && p.Map.IsPlayerHome && PlayOuts.On)
                 visitors = p.Map.mapPawns.FreeColonistsSpawned
                     .Where(o => o != p && !o.IsQuestLodger() && People.HasInnerLife(o) && !o.DevelopmentalStage.Baby() && !o.Downed
-                                && (Family.Of(o, p) || LovePartnerRelationUtility.LovePartnerRelationExists(o, p) || o.relations.OpinionOf(p) >= 40))
-                    .OrderByDescending(o => LovePartnerRelationUtility.LovePartnerRelationExists(o, p)).ThenByDescending(o => Family.Of(o, p))
+                                && CloseTo.Fond(o, p, 40))
+                    .OrderByDescending(o => LovePartnerRelationUtility.LovePartnerRelationExists(o, p)).ThenByDescending(o => CloseTo.OwnKin(o, p))
                     .ThenByDescending(o => o.relations.OpinionOf(p)).Take(3).ToList();
             var going = new List<Pawn>();
             foreach (var o in visitors)

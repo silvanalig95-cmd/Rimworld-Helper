@@ -113,7 +113,7 @@ namespace ColonyCouncil
                 if (p == null || p.Dead || p.Downed || !p.Awake() || p.InMentalState || p.relations == null || !p.RaceProps.Humanlike || p.DevelopmentalStage.Baby()) continue;
                 bool partner = p.relations.DirectRelationExists(PawnRelationDefOf.Spouse, dead) || p.relations.DirectRelationExists(PawnRelationDefOf.Lover, dead)
                                || p.relations.DirectRelationExists(PawnRelationDefOf.Fiance, dead);
-                bool kin = p.GetRelations(dead).Any(r => r.familyByBloodRelation);
+                bool kin = CloseTo.OwnKin(p, dead);  // a parent, child, brother or sister who got on with them; never blood alone
                 int c = PeopleLateMath.Closeness(partner, kin, p.relations.OpinionOf(dead));
                 if (c > most)
                 {
@@ -268,7 +268,7 @@ namespace ColonyCouncil
                     if (p.relations == null || p.needs?.mood == null) continue;
                     bool partner = p.relations.DirectRelationExists(PawnRelationDefOf.Spouse, dead) || p.relations.DirectRelationExists(PawnRelationDefOf.Lover, dead)
                                    || p.relations.DirectRelationExists(PawnRelationDefOf.Fiance, dead);
-                    bool kin = p.GetRelations(dead).Any(r => r.familyByBloodRelation);
+                    bool kin = CloseTo.OwnKin(p, dead);  // a parent, child, brother or sister who got on with them; never blood alone
                     if (PeopleLateMath.Closeness(partner, kin, p.relations.OpinionOf(dead)) <= 0) continue;
                     CouncilGameComponent.GiveThought(p, thought);
                     felt++;

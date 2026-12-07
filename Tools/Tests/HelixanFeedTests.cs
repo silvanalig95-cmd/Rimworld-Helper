@@ -69,8 +69,8 @@ public static class HelixanFeedTests
         C(code.Contains("c.Position.InAllowedArea(p)") && code.Contains("home[c.Position]") && code.Contains("Fits(t, true))") && code.Contains("Fits(t, false))"),
             "inside their allowed area, outside the home area first");
         C(code.Contains("DesignationOn(c, DesignationDefOf.Strip) != null) return false;"), "never a body marked to strip: its gear would rot with it");
-        C(code.Contains("!Guarded(c, all, eatsPeople)") && code.Contains("dead.IsQuestLodger()") && code.Contains("r.otherPawn.Faction == Faction.OfPlayer"),
-            "the guard, the guests and those close to the colony in the game's own terms");
+        C(code.Contains("!Guarded(c, all, eatsPeople)") && code.Contains("dead.IsQuestLodger()") && code.Contains("Family.AnyTie(dead, o => !o.Dead && o.Faction == Faction.OfPlayer)"),
+            "the guard, the guests and those close to the colony in the game's own terms (a child, brother or sister too)");
         C(code.Contains("QuietWondersFx.Show(map, \"QW_Vapor\"") && code.Contains("FleckMaker.ThrowSmoke"), "the gas seen: Quiet Wonders' vapour, else the game's smoke");
         string job = Read("Defs", "Misc", "Rimfolk_HelixanFeed.xml");
         C(job.Contains("<defName>Rimfolk_HelixanFeed</defName>") && job.Contains("<driverClass>ColonyCouncil.JobDriver_HelixanFeed</driverClass>")

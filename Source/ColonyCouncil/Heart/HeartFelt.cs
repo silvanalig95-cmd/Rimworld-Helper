@@ -198,13 +198,11 @@ namespace ColonyCouncil
             return best;
         }
 
-        /// <summary>Close: a partner, kin by blood, or a friend (their opinion 20 or more).</summary>
-        public static bool Close(Pawn p, Pawn o)
-        {
-            if (p?.relations == null || o == null || o == p) return false;
-            if (ArcUtil.Partners(p, o) || ArcUtil.Kin(p, o)) return true;
-            return p.relations.OpinionOf(o) >= 20;
-        }
+        /// <summary>
+        /// Close: a partner, a parent, child, brother or sister they get on with, or a friend (their opinion 20 or more). A
+        /// relative they dislike is not (CloseTo, the colony's one closeness rule).
+        /// </summary>
+        public static bool Close(Pawn p, Pawn o) => CloseTo.Fond(p, o, 20);
 
         /// <summary>What rest can't take strain below now.</summary>
         public static float Floor(PawnHeart h) => h == null ? 0f : HeartFeltMath.Floor(h.weight, h.held);

@@ -103,14 +103,16 @@ namespace ColonyCouncil
             return r != null && !r.TotallyDisabled && People.Passionate(r);
         }
 
-        /// <summary>A parent of a child of the colony who is at home with them.</summary>
+        /// <summary>
+        /// A parent of a child of the colony who is at home with them and whom they get on with (the colony's one closeness
+        /// rule, ClosenessMath). Children are an implied relation, never in DirectRelations: Family.OwnChildrenOf.
+        /// </summary>
         private static bool ParentHere(Pawn p)
         {
             if (p.relations == null || p.MapHeld == null) return false;
-            foreach (var r in p.relations.DirectRelations)
+            foreach (var c in Family.OwnChildrenOf(p))
             {
-                var c = r.otherPawn;
-                if (r.def != PawnRelationDefOf.Child || c == null || c.Dead || c.Faction != Faction.OfPlayer || c.MapHeld != p.MapHeld) continue;
+                if (c.Dead || c.Faction != Faction.OfPlayer || c.MapHeld != p.MapHeld || !ClosenessMath.OwnKin(true, p.relations.OpinionOf(c))) continue;
                 if (c.DevelopmentalStage.Juvenile() || c.DevelopmentalStage.Baby()) return true;
             }
             return false;

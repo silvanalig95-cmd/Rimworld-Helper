@@ -240,14 +240,16 @@ namespace ColonyCouncil
         // ---------------- Hearts spread a little ----------------
 
         /// <summary>
-        /// How close two colonists are for the heart, 0 to 1: a partner 1, kin by blood 0.8, a friend by opinion 0.4 at 20
-        /// rising to 0.8 at 80. The colony is the family: closeness is relationships, never a house.
+        /// How close two colonists are for the heart, 0 to 1: a partner 1; a parent, child, brother or sister they get on with
+        /// 0.8 (<paramref name="kin"/> is near kin, ClosenessMath.NearKin, counted from an opinion of ClosenessMath.KinOpinion);
+        /// a friend by opinion 0.4 at 20 rising to 0.8 at 80. The colony is the family: closeness is relationships, never a
+        /// house, and a relative they dislike is not close (the player's answer of 7 December 2026, B2's question 2).
         /// </summary>
         public static float Closeness(bool partner, bool kin, float opinion)
         {
             float c = 0f;
             if (partner) c = 1f;
-            else if (kin) c = 0.8f;
+            else if (kin && !float.IsNaN(opinion) && opinion >= ClosenessMath.KinOpinion) c = 0.8f;
             if (!float.IsNaN(opinion) && opinion >= 20f) c = Math.Max(c, HeartMath.Lerp(0.4f, 0.8f, (opinion - 20f) / 60f));
             return c;
         }

@@ -5,6 +5,15 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Gifts from your mods, closeness by feeling
+
+*7 December 2026, version 0.452.1*
+
+- The giving day's gifts now come from the mods you have on: sweetrolls, honey, jam and other sweets, scarves and warm hats, mead, wine, tea or coffee for those who may drink, and books. Children get a small sculpture, as no toys are on in your list. Older colonies reach for mead and honey first, later ones for coffee and chocolate.
+- Blood alone no longer makes two colonists close. A partner always is; a parent, child, brother or sister is when they get on; anyone else at a high opinion or as a friend. This counts for setbacks, worry and the heart, the burial and rescue wishes, life goals, who speaks at a grave and how strongly a loved one's faith pulls.
+- The elder's life goal of setting the family right is now ties mended: making peace with those close to them who have fallen out with them. A goal already under way carries on.
+- Heart feelings, dreams and news from afar now find a colonist's children and brothers and sisters, which they missed before, and the other peoples' notables and leaders with a child or sibling in your colony now keep that tie.
+
 ## Faces and gifts that come back
 
 *7 December 2026, version 0.452.0*

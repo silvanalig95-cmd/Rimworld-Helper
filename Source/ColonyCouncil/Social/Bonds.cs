@@ -422,7 +422,9 @@ namespace ColonyCouncil
         }
 
         private static bool Envies(SocialWeb web, Pawn p, Pawn o) =>
-            !LovePartnerRelationUtility.LovePartnerRelationExists(p, o) && !p.GetRelations(o).Any(r => r.familyByBloodRelation) && web.Strength(p, o, TieKind.Friends) < 45f;
+            // Not of the closest (a partner, or a parent, child, brother or sister they get on with: CloseTo.Closest) nor a
+            // good friend; a relative they don't get on with may envy them as anyone may.
+            !CloseTo.Closest(p, o) && web.Strength(p, o, TieKind.Friends) < 45f;
 
         /// <summary>A day's envy: the note goes into the tie's history once, not every day.</summary>
         private static void Envied(SocialWeb web, Pawn p, Pawn o, string note)

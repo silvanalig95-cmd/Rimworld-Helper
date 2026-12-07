@@ -296,10 +296,11 @@ namespace ColonyCouncil
                 if (p == victim || !People.HasInnerLife(p) || p.DevelopmentalStage.Juvenile() || p.IsQuestLodger() || p.relations == null) continue;
                 if (p.WorkTagIsDisabled(WorkTags.Violent) || book.oaths.Any(o => !o.ended && o.sworn == p)) continue;
                 var rel = p.GetRelations(victim).ToList();
-                bool kin = rel.Any(r => r.familyByBloodRelation);
                 bool partner = rel.Any(r => r == PawnRelationDefOf.Spouse || r == PawnRelationDefOf.Lover || r == PawnRelationDefOf.Fiance);
-                float strength = comp.social.ties.Where(t => t.announced && t.Between(p, victim) && t.kind != TieKind.Rivals).Select(t => t.strength).DefaultIfEmpty(0f).Max();
                 int opinion = p.relations.OpinionOf(victim);
+                // Kin who get on with them (the colony's one closeness rule, ClosenessMath), never by blood alone.
+                bool kin = ClosenessMath.OwnKin(rel.Any(r => ClosenessMath.NearKin(r.defName)), opinion);
+                float strength = comp.social.ties.Where(t => t.announced && t.Between(p, victim) && t.kind != TieKind.Rivals).Select(t => t.strength).DefaultIfEmpty(0f).Max();
                 if (!BeastsMath.Close(kin || partner, strength, opinion)) continue;
                 float score = BeastsMath.Closeness(kin || partner, strength, opinion);
                 if (score <= bestScore) continue;

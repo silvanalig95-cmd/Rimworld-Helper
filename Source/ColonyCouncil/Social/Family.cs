@@ -53,6 +53,87 @@ namespace ColonyCouncil
             return p.relations.Children.Where(c => c != null).Concat(p.relations.RelatedPawns.Where(o => o != null && o != p && ParentsOf(o).Contains(p))).Distinct().ToList();
         }
 
+        // ---------------- Near kin, cheaply ----------------
+        // The game keeps only one side of a family in DirectRelations: a child's Parent (and the council's adoptive parent,
+        // on the child's side). A child, a brother or a sister is an implied relation, never found there; RelatedPawns and
+        // FamilyByBlood find them by walking the whole family. These read them from the parents' and children's own lists
+        // instead (Pawn_RelationsTracker.Children), cheap enough for the hourly feelings.
+
+        private static PawnRelationDef adoptiveParent;
+        private static bool adoptiveLooked;
+
+        private static PawnRelationDef AdoptiveParentDef
+        {
+            get
+            {
+                if (!adoptiveLooked)
+                {
+                    adoptiveLooked = true;
+                    adoptiveParent = DefDatabase<PawnRelationDef>.GetNamedSilentFail(FamilyMath.AdoptiveParentDef);
+                }
+                return adoptiveParent;
+            }
+        }
+
+        /// <summary>Their brothers and sisters (half ones too), living or dead: the other children of their parents by blood.</summary>
+        public static List<Pawn> SiblingsOf(Pawn p)
+        {
+            var list = new List<Pawn>();
+            if (p?.relations == null) return list;
+            foreach (var r in p.relations.DirectRelations)
+            {
+                if (r.def != PawnRelationDefOf.Parent || r.otherPawn?.relations == null) continue;
+                foreach (var s in r.otherPawn.relations.Children)
+                    if (s != null && s != p && !list.Contains(s)) list.Add(s);
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// Their children, living or dead: by blood (the game's own list) and those they took in as the council's adoptive
+        /// parent, found among the colonists where they are (the adoption is kept on the child's side).
+        /// </summary>
+        public static List<Pawn> OwnChildrenOf(Pawn p)
+        {
+            var list = new List<Pawn>();
+            if (p?.relations == null) return list;
+            foreach (var c in p.relations.Children)
+                if (c != null && c != p && !list.Contains(c)) list.Add(c);
+            var adoptive = AdoptiveParentDef;
+            var around = adoptive != null && p.Faction == Faction.OfPlayer ? p.MapHeld?.mapPawns?.FreeColonists : null;
+            if (around != null)
+                for (int i = 0; i < around.Count; i++)
+                {
+                    var c = around[i];
+                    if (c != null && c != p && c.relations != null && !list.Contains(c) && c.relations.DirectRelationExists(adoptive, p)) list.Add(c);
+                }
+            return list;
+        }
+
+        /// <summary>
+        /// Their parents, children, brothers and sisters, by blood or by the council's adoption, living or dead, each once:
+        /// the near kin of the colony's closeness rule (ClosenessMath.NearKin) but those by marriage.
+        /// </summary>
+        public static List<Pawn> NearOf(Pawn p)
+        {
+            var list = ParentsOf(p);
+            foreach (var o in OwnChildrenOf(p).Concat(SiblingsOf(p)))
+                if (o != p && !list.Contains(o)) list.Add(o);
+            return list;
+        }
+
+        /// <summary>
+        /// One their direct relations (a partner, a parent, a bond) or their children, brothers and sisters hold to
+        /// <paramref name="who"/>: "has family or a partner there", children and siblings included.
+        /// </summary>
+        public static bool AnyTie(Pawn p, Func<Pawn, bool> who)
+        {
+            if (p?.relations == null || who == null) return false;
+            foreach (var r in p.relations.DirectRelations)
+                if (r?.otherPawn != null && who(r.otherPawn)) return true;
+            return OwnChildrenOf(p).Any(who) || SiblingsOf(p).Any(who);
+        }
+
         /// <summary>Their family by marriage, living or dead.</summary>
         public static List<Pawn> ByMarriageOf(Pawn p)
         {

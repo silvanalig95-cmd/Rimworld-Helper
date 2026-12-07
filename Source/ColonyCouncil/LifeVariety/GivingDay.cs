@@ -15,7 +15,12 @@ namespace ColonyCouncil
     /// give one other person something by hand. "The giving day": names are drawn so everyone gives one and gets one
     /// (GivingMath.Draw), and for each the giver's gift is chosen from the stores by what the one it's for wants or lacks (a
     /// toy or something sweet for a child, warm things in winter for someone without a hat, a book for a reader, a drink for
-    /// someone who may drink, a carving; never worth more than <see cref="GivingMath.MostWorth"/>). In the afternoon each giver
+    /// someone who may drink, a carving; never worth more than <see cref="GivingMath.MostWorth"/>). The gifts come from the
+    /// whole of the player's mods, by name (GivingMath.Names: Medieval 2's sweetrolls, honey, mead and wine, Rimbees' honey
+    /// and mead, Alpha Crafts' jam and liquors, Vanilla Cooking Expanded's desserts, Vanilla Brewing Expanded's cider,
+    /// whiskey, coffees and teas, Vanilla Apparel Expanded's scarf and gloves, the headscarf, tailcap and flophat, the game's
+    /// own last), in the order the colony's age reaches for them; with no toys in the game (Vanilla Christmas Expanded's) a
+    /// small carving stands in for a child's toy, as in the toy wish. In the afternoon each giver
     /// walks to the stores and takes theirs; the colony eats together (the one feast engine), with Vanilla Christmas
     /// Expanded's fairy lamps switched on; after supper each walks over to the one theirs is for and hands it over with a
     /// word. "The children only": each child is given something by the grown-up fondest of them. Kept three years running
@@ -29,12 +34,6 @@ namespace ColonyCouncil
         public const string Pool = "Rimfolk_Pool_GivingDay_Give", ThanksPool = "Rimfolk_Pool_GivingDay_Thanks";
 
         private static readonly Color SpeechColor = new Color(1f, 0.9f, 0.7f);
-
-        private static readonly string[] Toys = { "VCE_Toy_Wooden", "VCE_Toy_Cloth", "VCE_Toy_Metal" };
-        private static readonly string[] Sweets = { "VCE_Gingerbread", "VCE_MilkAndCookies", "Chocolate" };
-        private static readonly string[] Warm = { "VCE_Apparel_WarmHat", "VAE_Headgear_Scarf", "Apparel_Tuque", "VCE_Apparel_WarmJacket" };
-        private static readonly string[] Books = { "Novel", "TextBook" };
-        private static readonly string[] Drinks = { "VCE_Eggnog", "VCE_HotCocoa" };
 
         public static DilemmaDef Def => DefDatabase<DilemmaDef>.GetNamedSilentFail("Rimfolk_Dilemma_GivingDay");
 
@@ -101,9 +100,12 @@ namespace ColonyCouncil
             bool bareHead = to.apparel != null && !to.apparel.WornApparel.Any(a => a.def.apparel?.layers?.Contains(ApparelLayerDefOf.Overhead) ?? false);
             bool reader = to.skills?.GetSkill(SkillDefOf.Intellectual) is SkillRecord s && !s.TotallyDisabled && People.Passionate(s);
             bool mayDrink = !child;
-            foreach (var k in GivingMath.Order(child, winter && bareHead, reader, mayDrink))
+            // The colony's age (tribal or medieval, or later) orders the names; the toy wish's toys, or a carving in their place.
+            bool oldAge = Avail.IsPreIndustrial;
+            bool toys = WishWorker_Toy.Toys.Count > 0;
+            foreach (var k in GivingMath.Order(child, winter && bareHead, reader, mayDrink, toys))
             {
-                var t = FindGift(map, giver, to, k, taken);
+                var t = FindGift(map, giver, to, k, taken, oldAge);
                 if (t == null) continue;
                 kind = k;
                 return t;
@@ -112,48 +114,37 @@ namespace ColonyCouncil
             return null;
         }
 
-        private static IEnumerable<ThingDef> DefsOf(GiftKind k)
-        {
-            string[] names;
-            switch (k)
-            {
-                case GiftKind.Toy: names = Toys; break;
-                case GiftKind.Sweet: names = Sweets; break;
-                case GiftKind.Warm: names = Warm; break;
-                case GiftKind.Book: names = Books; break;
-                case GiftKind.Drink: names = Drinks; break;
-                default: names = new string[0]; break;
-            }
-            foreach (var n in names)
-            {
-                var d = DefDatabase<ThingDef>.GetNamedSilentFail(n);
-                if (d != null) yield return d;
-            }
-        }
-
-        /// <summary>A stack in the colony's stores of this kind of gift, that the giver can reach and the one it's for may have.</summary>
-        private static Thing FindGift(Map map, Pawn giver, Pawn to, GiftKind k, Dictionary<Thing, int> taken)
+        /// <summary>
+        /// A stack in the colony's stores of this kind of gift, that the giver can reach and the one it's for may have (a
+        /// drink their faith or their own rule allows; nothing taken from the dead). By name in the order GivingMath.Names
+        /// gives for the colony's age (<paramref name="oldAge"/>); a coffee or tea of any mod's where the list says so; a
+        /// carving is a small sculpture, packed.
+        /// </summary>
+        private static Thing FindGift(Map map, Pawn giver, Pawn to, GiftKind k, Dictionary<Thing, int> taken, bool oldAge)
         {
             bool Ok(Thing t) => t != null && t.Spawned && t.IsInAnyStorage() && !t.IsForbidden(giver) && t.stackCount > (taken.TryGetValue(t, out int n) ? n : 0)
                                 && t.MarketValue <= GivingMath.MostWorth && giver.CanReach(t, PathEndMode.ClosestTouch, Danger.Some)
-                                && !(t.def.IsDrug && Beliefs.MindsDrug(to, t.def, false));
+                                && !(t.def.IsDrug && Beliefs.MindsDrug(to, t.def, false)) && !(t is Apparel ap && ap.WornByCorpse);
             if (k == GiftKind.Carving)
             {
                 var carving = DefDatabase<ThingDef>.GetNamedSilentFail("SculptureSmall");
-                return map.listerThings.ThingsOfDef(ThingDefOf.MinifiedThing).FirstOrDefault(t => t is MinifiedThing m && m.InnerThing?.def == carving && Ok(t));
+                return carving == null ? null : map.listerThings.ThingsOfDef(ThingDefOf.MinifiedThing).FirstOrDefault(t => t is MinifiedThing m && m.InnerThing?.def == carving && Ok(t));
             }
-            foreach (var d in DefsOf(k))
+            foreach (var name in GivingMath.Names(k, oldAge))
             {
-                var t = map.listerThings.ThingsOfDef(d).FirstOrDefault(Ok);
+                Thing t;
+                if (name == GivingMath.AnyCup)
+                {
+                    // Any coffee or tea a mod adds (Vanilla Brewing Expanded - Coffees and Teas).
+                    t = map.listerThings.AllThings.FirstOrDefault(x => x.def.IsIngestible && LifeNewTracker.IsCup(x.def) && Ok(x));
+                }
+                else
+                {
+                    var d = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                    if (d == null) continue;
+                    t = map.listerThings.ThingsOfDef(d).FirstOrDefault(Ok);
+                }
                 if (t != null) return t;
-            }
-            if (k == GiftKind.Drink)
-            {
-                // Any coffee or tea a mod adds (Vanilla Brewing Expanded - Coffees and Teas), then the game's beer for someone who may drink it.
-                var cup = map.listerThings.AllThings.FirstOrDefault(t => t.def.IsIngestible && LifeNewTracker.IsCup(t.def) && Ok(t));
-                if (cup != null) return cup;
-                var beer = DefDatabase<ThingDef>.GetNamedSilentFail("Beer");
-                if (beer != null) return map.listerThings.ThingsOfDef(beer).FirstOrDefault(Ok);
             }
             return null;
         }

@@ -603,11 +603,9 @@ namespace ColonyCouncil
                 if (r.otherPawn != null && seen.Add(r.otherPawn)) yield return r.otherPawn;
             foreach (var k in Family.ParentsOf(p).Concat(Family.ChildrenOf(p)))
                 if (k != null && !k.Dead && seen.Add(k)) yield return k;
-            if (p.relations == null) yield break;
-            foreach (var r in p.relations.DirectRelations.ToList())
-                if (r.def == PawnRelationDefOf.Sibling && r.otherPawn != null && !r.otherPawn.Dead && seen.Add(r.otherPawn)) yield return r.otherPawn;
-            foreach (var k in p.relations.FamilyByBlood.ToList())
-                if (k != null && !k.Dead && seen.Add(k) && p.GetRelations(k).Any(d => d == PawnRelationDefOf.Sibling || d.defName == "HalfSibling")) yield return k;
+            // Brothers and sisters, half ones too: the other children of their parents (an implied relation, never in DirectRelations).
+            foreach (var k in Family.SiblingsOf(p))
+                if (!k.Dead && seen.Add(k)) yield return k;
         }
 
         /// <summary>What they are to them: "partner", "parent", "child", "sibling", or null.</summary>

@@ -10,8 +10,9 @@ namespace ColonyCouncil
         public const float WornDays = 2f;
 
         /// <summary>
-        /// A close friend asks: the heart's closeness to them (HeartCountMath.Closeness: a partner 1, kin 0.8, a friend by
-        /// opinion 0.4 at 20 rising to 0.8 at 80) at least this, which for a friend by opinion is about 50.
+        /// A close friend asks: the heart's closeness to them (HeartCountMath.Closeness: a partner 1, a parent, child, brother
+        /// or sister they get on with 0.8, a friend by opinion 0.4 at 20 rising to 0.8 at 80) at least this, which for a
+        /// friend by opinion is about 50.
         /// </summary>
         public const float CloseFriend = 0.6f;
 

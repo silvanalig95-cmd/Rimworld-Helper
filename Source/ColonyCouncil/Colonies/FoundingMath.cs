@@ -155,14 +155,15 @@ namespace ColonyCouncil
         /// parent, child or sibling they get on with (an opinion of <see cref="KinOpinion"/> or more); or a close friend (a
         /// good opinion of <see cref="CloseOpinion"/> or more). Blood is one part, never the whole (CLAUDE.md, "The colony
         /// is the family"; the review of the colonies, 2 December 2026: a brother one couldn't stand was missed for a season).
+        /// The colony's one closeness rule (ClosenessMath.Close), which the colonists' own lives use too.
         /// </summary>
         public static bool Close(bool partner, bool parentOrChild, bool sibling, int opinion) =>
-            partner || (parentOrChild || sibling) && opinion >= KinOpinion || opinion >= CloseOpinion;
+            ClosenessMath.Close(partner, parentOrChild || sibling, opinion, false);
 
-        public const int CloseOpinion = 60;
+        public const int CloseOpinion = ClosenessMath.FriendOpinion;
 
         /// <summary>A relative by blood counts as one's own only when the two get on this well (the game's own kin warmth is about this much by itself).</summary>
-        public const int KinOpinion = 10;
+        public const int KinOpinion = ClosenessMath.KinOpinion;
 
         /// <summary>
         /// One of their own for a wish to go or stay (decision 2A) or a town's homecoming: a partner always (a bond chosen), a

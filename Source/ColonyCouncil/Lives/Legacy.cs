@@ -147,8 +147,9 @@ namespace ColonyCouncil
             comp.journals.Write(p, "Council_Journal_ComingOfAge");
             foreach (var o in PawnsFinder.AllMaps_FreeColonists.ToList().Where(o => o != p && Eligible(o) && o.relations != null && !o.DevelopmentalStage.Juvenile()))
             {
-                // Their parents (p is their child), by blood or by adoption (Social/FamilyLife.cs).
-                if (o.GetRelations(p).Any(r => r == PawnRelationDefOf.Child || FamilyMath.AdoptedChild(r.defName)))
+                // Their parents (p is their child), by blood or by adoption (Social/FamilyLife.cs), who get on with them
+                // (ClosenessMath.KinOpinion): a parent's pride is not by blood alone; one who doesn't is glad as anyone is.
+                if (ClosenessMath.OwnKin(true, o.relations.OpinionOf(p)) && o.GetRelations(p).Any(r => r == PawnRelationDefOf.Child || FamilyMath.AdoptedChild(r.defName)))
                 {
                     CouncilGameComponent.GiveThought(o, CouncilDefOf.Council_ChildGrown, p);
                     // The memory may have marked them, and they wrote of it in their own words (Persona/Marks.cs): one line.

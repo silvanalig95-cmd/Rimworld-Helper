@@ -16,10 +16,8 @@ namespace ColonyCouncil
     /// </summary>
     public class WishWorker_Toy : WishWorker
     {
-        private static readonly string[] ToyNames = { "VCE_Toy_Wooden", "VCE_Toy_Cloth", "VCE_Toy_Metal" };
-
-        /// <summary>Vanilla Christmas Expanded's toys this game has.</summary>
-        public static List<ThingDef> Toys => ToyNames.Select(n => DefDatabase<ThingDef>.GetNamedSilentFail(n)).Where(d => d != null).ToList();
+        /// <summary>Vanilla Christmas Expanded's toys this game has (the giving day's too, GivingMath.ToyNames).</summary>
+        public static List<ThingDef> Toys => GivingMath.ToyNames.Select(n => DefDatabase<ThingDef>.GetNamedSilentFail(n)).Where(d => d != null).ToList();
 
         private static ThingDef Carving => DefDatabase<ThingDef>.GetNamedSilentFail("SculptureSmall");
 

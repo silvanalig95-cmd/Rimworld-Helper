@@ -112,6 +112,64 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, released 0.452.1; B2's rule fixes R1 and R2, `docs/content-B2-proposals.md` section 2): the
+  giving day's gifts from the player's mods, and closeness by feeling.** The giving day's gifts were hard-coded names,
+  most of them Vanilla Christmas Expanded's, which is in the player's list but switched off: in their game the sweets
+  were chocolate only, the warm gifts the tuque and the scarf, the drinks a coffee, tea or beer, and toys never came. The
+  lists are now `GivingMath.Names` (`LifeVariety/LifeVarietyMath.cs`), from the `active` rows of `docs/player-mods/`,
+  looked up softly by name in `GivingDay.FindGift`: sweets (Medieval 2's sweetroll and honey, Rimbees' honeys and ice
+  pop, Alpha Crafts' jam and salted caramel, Vanilla Cooking Expanded's desserts, chocolate), warm things (Vanilla
+  Ideology Expanded's headscarf, Ideology's tailcap and flophat, the tuque, Vanilla Apparel Expanded's scarf and gloves),
+  drinks (Medieval 2's mead and wine, Rimbees' mead, Vanilla Brewing Expanded's cider, whiskey and double-aged whiskey,
+  Alpha Crafts' beet kvass, chocolate and coffee liquors and sake, any coffee or tea by `LifeNewTracker.IsCup`, beer
+  last), books (novel, textbook, schematic). A tribal or medieval colony (`Avail.IsPreIndustrial`) reaches for mead,
+  honey and the headscarf first, a later one for coffee, chocolate and the tuque. Vanilla Christmas Expanded's names stay
+  first in each list. With no toys in the game a small sculpture is a child's gift in the toy's place (`GivingMath.Order`'s
+  `toys`, said with the carving's words), and the toy wish takes its toys from `GivingMath.ToyNames`. A drink only for
+  one who may have it, as before; apparel worn by the dead is never given. The colonists' own lives counted blood alone,
+  whatever the two felt: a hated brother was "someone close" to the setbacks and troubles, the heart and its count, the
+  burial and rescue wishes (double a friend's), "to see them grown" put a child of their blood 50 points ahead, and
+  "family set right" was only about relatives by blood. One rule now, `Social/ClosenessMath.cs` (pure, linked in the
+  tests and the balance tool) with `Social/CloseTo.cs`: a partner always; a parent or child (by blood, by marriage or by
+  the council's adoption), a brother or sister when their opinion is 10 or more; anyone else as a friend is (an opinion of
+  60, or a friend's tie); blood alone never. It is read by `Setbacks.Closeness`, `HeartFelt.Close`, `HeartCountMath`
+  (and `HeartAdvice`), the burial and rescue wishes, "to see them grown" (their own child, brother or sister they get on
+  with as one part, `VendettaMath.KinWeight`, a child they're fond of from 25), and, by the same rule: a founding's
+  "parted" (`FoundingMath.Close`), the stories' closeness (`ArcUtil.Closeness`, its by-marriage bonus dropped), far news
+  and night terrors, the heart's family-away, worry and belonging, the kind word, the toast and passing on of a goal
+  reached, the last season's company, a parent's pride at a coming of age, the one who mourns at a bonded animal's
+  person's grave, envy, the crowded colonist's ties at home, prayers for the sick and the beast's oath. Left as they were:
+  names, the family tree, words that only say "kin", and measures already weighed by feeling (the vendetta, the guardian,
+  what the dead leave, habits passing). "Family set right" (`Council_Asp4_ElderFamily`, the same defName and worker) is
+  now "ties mended": to make peace with the people dear to them who have fallen out with them (either thinks less than 10
+  of the other), relatives counted by the same rule; met when all of them are at peace with them (both 20 or more). The
+  one dearest to them who had fallen out with them when they chose it is kept by id (`pawnRef`) and stays in the count,
+  so the goal is never met by ceasing to care, and is given up if that one dies or leaves; a goal from an older save
+  takes its one on its first day after loading (the dearest fallen out, else the relative by blood most at odds, the one
+  it was set for) and carries on. Its words are in the life goals' flavour style. The Almanac's text on the giving day,
+  the life goals, the heart's spreading, two setbacks, habits passing, family by marriage, the beast's oath and the
+  crowded colonist now says so (keywords unchanged). Also fixed on the way: a dozen places looked for children, brothers
+  or sisters (or blood) among `DirectRelations`, where the game keeps only a child's Parent (children and siblings are
+  implied relations), so they only ever found parents and partners. New in `Social/Family.cs`, cheap (read from the
+  parents' and children's own lists, `Pawn_RelationsTracker.Children`, never `RelatedPawns`): `SiblingsOf`,
+  `OwnChildrenOf` (with the council's adopted children among the colonists where they are), `NearOf` (parents,
+  children, siblings) and `AnyTie`. Where the place means close, by the closeness rule: the heart's family away, children
+  near (`FeelingWorker_Love`), worry, a parent at home in a sickness (`FeelingFeeds_World.ParentHere`), the dreams' lost
+  ones and the nemesis who killed someone closest (`CloseTo.Closest`), far news and its relative's death. Where it is a
+  fact: the god stranger's dead kin, gossip "about kin" (`ArcUtil.Kin`), a guest's brothers and sisters (`GuestWill`, its
+  `FamilyByBlood` walk gone), and "has family in the colony" (`Family.AnyTie`): a notable or a founder with a child,
+  brother or sister in the colony is no longer let go (`Notables.HasTies`, `RegionFaces.LetFounderGo`), a leader with
+  one is not replaced (`WorldSituationWorker.LeaderReplaceable`), and a body with one is not fed on (`HelixanFeed`). A
+  test fails for any look for a child, sibling or blood among the direct relations. `Tools/Balance` builds again: it
+  linked `GodPresenceMath.cs`, which now reads `GodTouchMath`, `GodImpactMath` and (through the faces)
+  `SettingsWordsMath`; the three are linked. Its quick run (`BALANCE_QUICK=1`, 40 runs) reads as the report does: a
+  well-run colony steady 43%, in good heart 35%, in high spirits 6%. Tests: ClosenessTests, GivingGiftTests,
+  HeartFeltTests, HelixanFeedTests. **Not tried in the game.**
+  At the merge with 0.452.0 the same rule was applied to that round's new code (the closest one's word at the grave
+  and who feels the dead's tree felled, `Peoples/After/PeopleMourn.cs`) and to the faith leanings' pull
+  (`Faith/FaithLeanings.cs` `Close`). Left as facts, not closeness: kin of a faction's leader or notable (ransoms,
+  truces, the town taken back), relatives skipped or named in camps, quests and text tags, a visitor at a relative's
+  grave (`PlayOut/PlaySpots.cs`).
 - **Done (7 December 2026, the player's answers of 7 December on round B1, "All of them"; released 0.452.0): what
   follows the peoples' visits, later.** `docs/content-B1-proposals.md` proposals 10 to 13, built by a helper in a worktree, each
   marked built there. 10, onlookers at their work: 34 jobs of 14 work drivers call `PeopleOnlook.Began` as they start;

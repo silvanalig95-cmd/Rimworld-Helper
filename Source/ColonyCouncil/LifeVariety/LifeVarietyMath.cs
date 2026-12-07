@@ -166,15 +166,15 @@ namespace ColonyCouncil
     /// <summary>The kinds of gift the giving day draws from the stores (A26), in the order they're looked for.</summary>
     public enum GiftKind
     {
-        /// <summary>A toy for a child (Vanilla Christmas Expanded's).</summary>
+        /// <summary>A toy for a child (Vanilla Christmas Expanded's; without it a small carving stands in).</summary>
         Toy,
-        /// <summary>Something sweet: gingerbread, milk and cookies, chocolate.</summary>
+        /// <summary>Something sweet: a sweetroll, honey, jam, a dessert, chocolate.</summary>
         Sweet,
-        /// <summary>Something warm to wear in winter: a hat, a scarf, a jacket.</summary>
+        /// <summary>Something warm to wear in winter: a hat, a headscarf, a scarf, gloves.</summary>
         Warm,
         /// <summary>A book.</summary>
         Book,
-        /// <summary>Something to drink: eggnog, hot cocoa, tea, beer (never a drink their faith or their own rule forbids).</summary>
+        /// <summary>Something to drink: mead, wine, cider, coffee or tea, beer (never a drink their faith or their own rule forbids).</summary>
         Drink,
         /// <summary>A small carving or sculpture.</summary>
         Carving
@@ -209,17 +209,18 @@ namespace ColonyCouncil
         /// <summary>
         /// What is looked for first, by what the one it's for wants or lacks: a child a toy and then something sweet; a
         /// grown-up short of warm things in winter something warm; a reader a book; someone who may drink, a drink; then
-        /// a carving, then something sweet, for anyone.
+        /// a carving, then something sweet, for anyone. <paramref name="toys"/>: the game has toys (Vanilla Christmas
+        /// Expanded's); without them a small carving stands in for a child's toy, as in the toy wish (ToyWish.cs).
         /// </summary>
-        public static List<GiftKind> Order(bool child, bool lacksWarm, bool reader, bool mayDrink)
+        public static List<GiftKind> Order(bool child, bool lacksWarm, bool reader, bool mayDrink, bool toys = true)
         {
             var list = new List<GiftKind>();
             if (child)
             {
-                list.Add(GiftKind.Toy);
+                list.Add(toys ? GiftKind.Toy : GiftKind.Carving);
                 list.Add(GiftKind.Sweet);
                 if (lacksWarm) list.Add(GiftKind.Warm);
-                list.Add(GiftKind.Carving);
+                if (toys) list.Add(GiftKind.Carving);
                 return list;
             }
             if (lacksWarm) list.Add(GiftKind.Warm);
@@ -229,6 +230,99 @@ namespace ColonyCouncil
             list.Add(GiftKind.Sweet);
             if (!lacksWarm) list.Add(GiftKind.Warm);
             if (!reader) list.Add(GiftKind.Book);
+            return list;
+        }
+
+        // ---------------- The gifts, by name (content-B2 R1) ----------------
+        // From the mods the player has switched on (the active rows of docs/player-mods), the game's own last, and Vanilla
+        // Christmas Expanded's festive things first (in the player's list, switched off for now): each name is looked up
+        // softly in the game (GetNamedSilentFail, GivingDay.FindGift), so a mod that is off is passed over. Where the ages
+        // reach for different things first (mead and honey in the old ages, coffee and chocolate in the modern), each has
+        // its own order. Tools/Tests (GivingGiftTests) checks every name against the catalogue under its mod.
+
+        /// <summary>In a drinks list: any coffee or tea a mod adds, found by what it is (LifeNewTracker.IsCup), not by name.</summary>
+        public const string AnyCup = "*cup";
+
+        /// <summary>Vanilla Christmas Expanded's toys (the toy wish's too), looked up with GetNamedSilentFail.</summary>
+        public static readonly string[] ToyNames = new[] { "VCE_Toy_Wooden", "VCE_Toy_Cloth", "VCE_Toy_Metal" };
+
+        /// <summary>Vanilla Christmas Expanded's festive sweets, warm things and drinks, first when it is on (GetNamedSilentFail).</summary>
+        public static readonly string[] FestiveSweets = new[] { "VCE_Gingerbread", "VCE_MilkAndCookies" },
+            FestiveWarm = new[] { "VCE_Apparel_WarmHat", "VCE_Apparel_WarmJacket" },
+            FestiveDrinks = new[] { "VCE_Eggnog", "VCE_HotCocoa" };
+
+        /// <summary>
+        /// Sweets (GetNamedSilentFail): Medieval 2's sweetroll and honey, Rimbees' honeys and ice pop, Alpha Crafts' jam and
+        /// caramel, Vanilla Cooking Expanded's desserts, the game's chocolate.
+        /// </summary>
+        public static readonly string[] OldSweets = new[]
+            {
+                "VFEM2_Sweetroll", "RB_TastyHoney", "VFEM2_Honey", "RB_BaseHoney", "AC_Jam", "VCE_FineDessert", "VCE_SimpleDessert", "Chocolate"
+            },
+            NewSweets = new[]
+            {
+                "Chocolate", "AC_SaltedCaramel", "VCE_GourmetDessert", "VCE_LavishDessert", "VCE_FineDessert", "VCE_SimpleDessert", "RB_HoneyedIcePop",
+                "VFEM2_Sweetroll", "AC_Jam", "RB_TastyHoney"
+            };
+
+        /// <summary>
+        /// Warm things (GetNamedSilentFail): the Vanilla Ideology Expanded headscarf, Ideology's tailcap and flophat, the
+        /// game's tuque, Vanilla Apparel Expanded's scarf and gloves.
+        /// </summary>
+        public static readonly string[] OldWarm = new[]
+            {
+                "VIEHAR_Apparel_Headscarf", "Apparel_Tailcap", "Apparel_Flophat", "Apparel_Tuque", "VAE_Headgear_Scarf", "VAE_Handwear_Gloves"
+            },
+            NewWarm = new[]
+            {
+                "Apparel_Tuque", "VAE_Headgear_Scarf", "VAE_Handwear_Gloves", "Apparel_Tailcap", "Apparel_Flophat", "VIEHAR_Apparel_Headscarf"
+            };
+
+        /// <summary>
+        /// Drinks for someone who may have one (GetNamedSilentFail): Medieval 2's mead and wine, Rimbees' mead, Vanilla
+        /// Brewing Expanded's cider and whiskeys, Alpha Crafts' kvass, liquors and sake, any coffee or tea, the game's beer last.
+        /// </summary>
+        public static readonly string[] OldDrinks = new[]
+            {
+                "VFEM2_Mead", "RB_Mead", "VFEM2_Wine", "VBE_Cider", "AC_BeetKvass", AnyCup, "Beer"
+            },
+            NewDrinks = new[]
+            {
+                AnyCup, "VBE_DoubleWhiskey", "VBE_Whiskey", "VFEM2_Wine", "AC_ChocolateLiquor", "AC_CoffeeLiquor", "AC_Sake", "VBE_Cider", "VFEM2_Mead",
+                "RB_Mead", "Beer"
+            };
+
+        /// <summary>Books, the game's own (Vanilla Books Expanded writes these too), looked up with GetNamedSilentFail.</summary>
+        public static readonly string[] Books = new[] { "Novel", "TextBook", "Schematic" };
+
+        /// <summary>
+        /// The names to look for, in order, for a kind of gift: the festive ones first, then the colony's age's own order
+        /// (<paramref name="oldAge"/>: tribal or medieval). A carving is found by what it is (a small sculpture), not by name.
+        /// </summary>
+        public static List<string> Names(GiftKind kind, bool oldAge)
+        {
+            var list = new List<string>();
+            switch (kind)
+            {
+                case GiftKind.Toy:
+                    list.AddRange(ToyNames);
+                    break;
+                case GiftKind.Sweet:
+                    list.AddRange(FestiveSweets);
+                    list.AddRange(oldAge ? OldSweets : NewSweets);
+                    break;
+                case GiftKind.Warm:
+                    list.AddRange(FestiveWarm);
+                    list.AddRange(oldAge ? OldWarm : NewWarm);
+                    break;
+                case GiftKind.Book:
+                    list.AddRange(Books);
+                    break;
+                case GiftKind.Drink:
+                    list.AddRange(FestiveDrinks);
+                    list.AddRange(oldAge ? OldDrinks : NewDrinks);
+                    break;
+            }
             return list;
         }
 

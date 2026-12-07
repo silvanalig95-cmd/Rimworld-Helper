@@ -855,7 +855,7 @@ namespace ColonyCouncil
         }
 
         /// <summary>Someone of the colony's own is family to them (then the world's own clean-up decides, not Rimfolk).</summary>
-        private static bool HasTies(Pawn p) => p.relations != null && p.relations.DirectRelations.Any(r => r.otherPawn != null && r.otherPawn.Faction == Faction.OfPlayer);
+        private static bool HasTies(Pawn p) => Family.AnyTie(p, o => o.Faction == Faction.OfPlayer);
 
         private void LetAllGo()
         {

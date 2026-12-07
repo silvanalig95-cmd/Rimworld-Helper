@@ -401,34 +401,37 @@
     </achieved>
   </ColonyCouncil.AspirationDef>
 
+  <!-- Since 7 December 2026 (B2's R2, the player's answer to its question 2): not family by blood but the people dear to
+       them, a partner, a parent, child, brother or sister they still get on with, a friend, who have fallen out with
+       them (AspirationWorker_KinPeace). The defName and the worker's name stay, so a goal under way carries on. -->
   <ColonyCouncil.AspirationDef>
     <defName>Council_Asp4_ElderFamily</defName>
-    <label>family set right</label>
+    <label>ties mended</label>
     <workerClass>ColonyCouncil.AspirationWorker_KinPeace</workerClass>
     <weight>1.4</weight>
     <minAge>55</minAge>
     <lastWish>true</lastWish>
-    <goal>set things right with family</goal>
-    <deed>set things right with family</deed>
+    <goal>mend things with the people dear to them</goal>
+    <deed>mended things with the people dear to them</deed>
     <who><notTrait><li>Psychopath</li></notTrait></who>
     <sparks><li>downed</li><li>loss</li><li>birth</li></sparks>
     <chosen>
       <plain>
-        <li>There are things between me and my family that should have been mended years ago. I'd like to mend them while I can.</li>
-        <li>[sparked] A week like this one makes you count who you'd want at your bedside. I want my family there, and glad to be.</li>
-        <li>[inherited] {NAME} wanted the family at peace. I'll see to it.</li>
+        <li>Some of the people I care about most have stopped speaking to me, and it should have been mended years ago. I'd like to mend it while I can.</li>
+        <li>[sparked] A week like this one makes you count who you'd want at your bedside. I want the people I love there, and glad to be.</li>
+        <li>[inherited] {NAME} wanted to be at peace with everyone they loved before the end. I'll make my own peace while there's time.</li>
       </plain>
-      <warm><li>Family is family. Before I'm gone, we're going to sit at one table, all of us.</li></warm>
-      <blunt><li>Going to fix things with my family. Overdue.</li></blunt>
+      <warm><li>Before I'm gone, everyone I love is going to sit at one table with me, and be glad of it.</li></warm>
+      <blunt><li>Going to fix things with the people I care about. Overdue.</li></blunt>
       <gloomy><li>Too many years, too many hard words. I'll try anyway.</li></gloomy>
-      <cold><li>Unresolved family disputes are a poor legacy. I intend to resolve them.</li></cold>
+      <cold><li>Unresolved disputes with those closest to me are a poor legacy. I intend to resolve them.</li></cold>
     </chosen>
     <achieved>
       <plain>
-        <li>All of us at one table, and every one of them glad to be there. I didn't think I'd see it.</li>
-        <li>My family and I are at peace. Whatever comes, they'll remember me kindly.</li>
+        <li>All of them at one table, and every one of them glad to be there. I didn't think I'd see it.</li>
+        <li>The people I love and I are at peace. Whatever comes, they'll remember me kindly.</li>
       </plain>
-      <warm><li>We're a family again, properly. I cried at supper, and somebody passed me the bread without a word.</li></warm>
+      <warm><li>We're close again, properly. I cried at supper, and somebody passed me the bread without a word.</li></warm>
       <gloomy><li>We mended it. I wish I hadn't waited so long.</li></gloomy>
     </achieved>
   </ColonyCouncil.AspirationDef>

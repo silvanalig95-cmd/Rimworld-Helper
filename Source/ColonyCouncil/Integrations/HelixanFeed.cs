@@ -78,16 +78,11 @@ namespace ColonyCouncil
             }
         }
 
-        /// <summary>Someone of the colony's, or close to one of the colony (a direct relation to someone of it still alive: kin, a partner, a bond).</summary>
-        private static bool Close(Pawn dead)
-        {
-            var rels = dead?.relations?.DirectRelations;
-            if (rels == null) return false;
-            foreach (var r in rels)
-                if (r?.otherPawn != null && !r.otherPawn.Dead && r.otherPawn.Faction == Faction.OfPlayer)
-                    return true;
-            return false;
-        }
+        /// <summary>
+        /// Close to one of the colony still alive: a partner, a parent, a bond, or a child, brother or sister (implied
+        /// relations, never in DirectRelations: Family.AnyTie).
+        /// </summary>
+        private static bool Close(Pawn dead) => Family.AnyTie(dead, o => !o.Dead && o.Faction == Faction.OfPlayer);
 
         /// <summary>A corpse the colony doesn't need (HelixanFeedMath.MayFeedOn).</summary>
         public static bool MayFeedOn(Corpse c, bool eatsPeople)

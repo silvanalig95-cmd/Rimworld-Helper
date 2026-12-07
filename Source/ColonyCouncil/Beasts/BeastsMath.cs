@@ -111,7 +111,7 @@ namespace ColonyCouncil
         /// <summary>What it did that leaves it scarred and someone sworn against it: a death or a maiming (a colonist only knocked down leaves neither).</summary>
         public static bool Grave(string deed) => deed == "killed" || deed == "maimed";
 
-        /// <summary>Close to the one it hurt, as a vendetta asks: a partner or kin, a bond of 30 or more, or an opinion of 60 or more.</summary>
+        /// <summary>Close to the one it hurt, as a vendetta asks: a partner or kin they get on with (ClosenessMath.OwnKin), a bond of 30 or more, or an opinion of 60 or more.</summary>
         public static bool Close(bool partnerOrKin, float tie, int opinion) => partnerOrKin || tie >= 30f || opinion >= 60;
 
         /// <summary>How close, to pick the one who swears: a partner or kin first, then the bond and the opinion.</summary>

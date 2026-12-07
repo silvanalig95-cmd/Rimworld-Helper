@@ -37,7 +37,11 @@ namespace ColonyCouncil
         }
     }
 
-    /// <summary>A friend or relative lies unburied. Bury them (or cremate them) properly.</summary>
+    /// <summary>
+    /// Someone they cared for lies unburied. Bury them (or cremate them) properly. The closest (a partner, or a parent,
+    /// child, brother or sister they got on with: CloseTo.Closest) want it most; anyone they thought well of (15 or more),
+    /// a relative among them, wants it too. A relative they disliked is not mourned for being kin.
+    /// </summary>
     public class WishWorker_Memorial : WishWorker
     {
         public override IEnumerable<WishCandidate> CandidatesFor(Pawn pawn)
@@ -54,12 +58,13 @@ namespace ColonyCouncil
                 if (!dead.RaceProps.Humanlike) continue;
                 var corpse = dead.Corpse;
                 if (corpse == null || !corpse.Spawned || corpse.Map != map) continue;
-                bool family = pawn.relations.FamilyByBlood.Contains(dead) || LovePartnerRelationUtility.LovePartnerRelationExists(pawn, dead)
-                              || pawn.GetRelations(dead).Any(r => r == PawnRelationDefOf.ExLover || r == PawnRelationDefOf.ExSpouse);
+                bool closest = CloseTo.Closest(pawn, dead);
                 int opinion = pawn.relations.OpinionOf(dead);
-                if (!family && opinion < 15) continue;
-                var c = Candidate(family ? 4f : 2.5f, family
-                    ? "CC_Reason_DeadFamily".Translate(pawn.Named("PAWN"), dead.Named("OTHER"), PawnRelationUtility.GetMostImportantRelation(pawn, dead)?.GetGenderSpecificLabel(dead) ?? "")
+                if (!closest && opinion < 15) continue;
+                // The reason names what they were to them (a sister, an ex-husband) when they were anything; else "someone they cared about".
+                var relation = PawnRelationUtility.GetMostImportantRelation(pawn, dead);
+                var c = Candidate(closest ? 4f : 2.5f, relation != null
+                    ? "CC_Reason_DeadFamily".Translate(pawn.Named("PAWN"), dead.Named("OTHER"), relation.GetGenderSpecificLabel(dead) ?? "")
                     : "CC_Reason_DeadFriend".Translate(pawn.Named("PAWN"), dead.Named("OTHER")));
                 c.other = dead;
                 c.subjectKey = dead.ThingID;
