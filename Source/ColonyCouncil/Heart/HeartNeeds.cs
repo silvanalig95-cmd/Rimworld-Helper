@@ -126,7 +126,9 @@ namespace ColonyCouncil
                 v += 15f;
                 why.Add(15f, "CC_Heart_Why_Partner".Translate(partner.LabelShort));
             }
-            if (p.relations != null && Family.All(p).Any(o => !o.Dead && o.Faction == Faction.OfPlayer))
+            // Family of theirs here they get on with: a parent, child, brother or sister (by blood, marriage or adoption) at 10 or
+            // more (CloseTo.OwnKin, the colony's one closeness rule); never by blood alone.
+            if (p.relations != null && Family.All(p).Any(o => !o.Dead && o.Faction == Faction.OfPlayer && CloseTo.OwnKin(p, o)))
             {
                 v += 8f;
                 why.Add(8f, "CC_Heart_Why_Family".Translate());

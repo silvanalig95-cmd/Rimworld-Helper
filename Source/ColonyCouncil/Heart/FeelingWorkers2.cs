@@ -69,14 +69,17 @@ namespace ColonyCouncil
             foreach (var r in p.relations.DirectRelations)
             {
                 if (added >= 3) return;
-                if (r.def != PawnRelationDefOf.Spouse && r.def != PawnRelationDefOf.Lover && r.def != PawnRelationDefOf.Fiance
-                    && r.def != PawnRelationDefOf.Parent && r.def != PawnRelationDefOf.Child && r.def != PawnRelationDefOf.Sibling) continue;
+                bool partner = r.def == PawnRelationDefOf.Spouse || r.def == PawnRelationDefOf.Lover || r.def == PawnRelationDefOf.Fiance;
+                if (!partner && r.def != PawnRelationDefOf.Parent && r.def != PawnRelationDefOf.Child && r.def != PawnRelationDefOf.Sibling) continue;
+                // A partner always; a relative when they get on (the colony's one closeness rule, ClosenessMath), never by blood alone.
+                if (!partner && r.otherPawn != null && !ClosenessMath.OwnKin(true, p.relations.OpinionOf(r.otherPawn))) continue;
                 if (seen.Add(r.otherPawn) && Check(p, r.otherPawn, 1f, sink)) added++;
             }
-            // Family by marriage: a spouse's parent, a child's spouse, a step-parent or step-child.
+            // Family by marriage they get on with: a spouse's parent, a child's spouse, a step-parent or step-child.
             foreach (var o in Family.ByMarriageOf(p))
             {
                 if (added >= 3) return;
+                if (o == null || !ClosenessMath.OwnKin(true, p.relations.OpinionOf(o))) continue;
                 if (seen.Add(o) && Check(p, o, 0.8f, sink)) added++;
             }
             var comp = CouncilGameComponent.Instance;

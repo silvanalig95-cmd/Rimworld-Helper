@@ -339,8 +339,10 @@ namespace ColonyCouncil
                 .Where(r => r.otherPawn != null && !r.otherPawn.Dead && r.otherPawn.RaceProps.Humanlike && r.otherPawn.Faction != null && !r.otherPawn.Faction.IsPlayer
                             && !r.otherPawn.Spawned && (r.def.familyByBloodRelation || r.def == PawnRelationDefOf.Spouse || r.def == PawnRelationDefOf.Lover || r.def == PawnRelationDefOf.Fiance))
                 .Select(r => r.otherPawn).Distinct()
+                // A partner they don't think badly of; a relative only when they get on (ClosenessMath.KinOpinion): never by blood alone.
+                .Where(o => ArcUtil.Opinion(p, o) >= (ArcUtil.Partners(p, o) ? 0 : ClosenessMath.KinOpinion))
                 .OrderByDescending(o => (trouble.ctx?.faction != null && o.Faction == trouble.ctx.faction ? 100 : 0) + ArcUtil.Opinion(p, o)).FirstOrDefault();
-            if (kin == null || ArcUtil.Opinion(p, kin) < 0) return null;
+            if (kin == null) return null;
             var friend = ArcUtil.Closest(p, home, 10f);
             return new ArcCandidate
             {
@@ -389,6 +391,9 @@ namespace ColonyCouncil
             bool afraid = ArcUtil.Feeling(p, "Fear") is FeelingNow fear && fear.intensity >= 10f || ArcUtil.Feeling(p, "Dread") != null;
             if (!nightmares && !afraid) return null;
             var parent = ArcLives.Parent(p, home);
+            // A parent sits up with them when the two get on (ClosenessMath.KinOpinion, from the parent's side); else the
+            // grown-up fondest of them does: never a parent by blood alone.
+            if (parent != null && ArcUtil.Opinion(parent, p) < ClosenessMath.KinOpinion) parent = null;
             var other = parent ?? ArcLives.KindGrownUp(p, home);
             return other == null ? null : new ArcCandidate { other = other, tag = nightmares ? "nightmare" : "fear", weight = 1.4f };
         }

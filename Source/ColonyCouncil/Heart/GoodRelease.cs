@@ -123,8 +123,8 @@ namespace ColonyCouncil
         // ---------------- A kind word for someone close ----------------
 
         /// <summary>
-        /// Someone close to them on the map, up and about and reachable: a partner, kin or a friend (their opinion 20 or
-        /// more). The one under the most strain first, then the lowest in spirits, then any.
+        /// Someone close to them on the map, up and about and reachable: a partner, a parent, child, brother or sister they get
+        /// on with, or a friend (their opinion 20 or more). The one under the most strain first, then the lowest in spirits, then any.
         /// </summary>
         private static Pawn Close(Pawn p)
         {
@@ -134,9 +134,8 @@ namespace ColonyCouncil
             foreach (var o in p.Map.mapPawns.FreeColonistsSpawned)
             {
                 if (o == p || !Together.Able(o) || !Heart.Eligible(o) || o.DevelopmentalStage.Baby()) continue;
-                bool partner = LovePartnerRelationUtility.LovePartnerRelationExists(p, o);
-                bool kin = p.GetRelations(o).Any(r => r != null && r.familyByBloodRelation);
-                if (!partner && !kin && p.relations.OpinionOf(o) < 20) continue;
+                // A partner, a parent, child, brother or sister they get on with, or a friend (20 or more): CloseTo.Fond, never by blood alone.
+                if (!CloseTo.Fond(p, o, 20)) continue;
                 if (!p.CanReach(o, Verse.AI.PathEndMode.Touch, Danger.Some)) continue;
                 float score = Heart.StrainOf(o) + (1f - (o.needs?.mood?.CurLevelPercentage ?? 0.5f)) * 30f + Rand.Range(0f, 10f);
                 if (score > bestScore)

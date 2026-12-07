@@ -864,8 +864,10 @@ public static class HeartFeltTests
             "its wait and its easing");
 
         // 12. Hearts spread a little.
-        C(HeartCountMath.Closeness(true, false, 0f) == 1f && HeartCountMath.Closeness(false, true, 0f) == 0.8f && HeartCountMath.Closeness(false, false, 19f) == 0f
-          && HeartCountMath.Closeness(false, false, 80f) > HeartCountMath.Closeness(false, false, 20f), "closeness: a partner, kin, a friend by opinion; nobody else");
+        C(HeartCountMath.Closeness(true, false, 0f) == 1f && HeartCountMath.Closeness(false, true, ClosenessMath.KinOpinion) == 0.8f && HeartCountMath.Closeness(false, false, 19f) == 0f
+          && HeartCountMath.Closeness(false, false, 80f) > HeartCountMath.Closeness(false, false, 20f), "closeness: a partner, kin they get on with, a friend by opinion; nobody else");
+        C(HeartCountMath.Closeness(false, true, ClosenessMath.KinOpinion - 1) == 0f && HeartCountMath.Closeness(false, true, -40f) == 0f && HeartCountMath.Closeness(false, true, float.NaN) == 0f,
+            "a relative they don't get on with is not close for being family (content-B2 R2)");
         C(HeartCountMath.SpreadFrom(StrainBand.Strained, 1f) == 0f && HeartCountMath.SpreadFrom(StrainBand.Worn, 1f) > 0f
           && HeartCountMath.SpreadFrom(StrainBand.Breaking, 1f) > HeartCountMath.SpreadFrom(StrainBand.Worn, 1f) && HeartCountMath.SpreadFrom(StrainBand.Worn, 0f) == 0f,
             "only the worn down spread, the more the closer");

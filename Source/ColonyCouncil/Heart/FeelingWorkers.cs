@@ -116,6 +116,8 @@ namespace ColonyCouncil
                 var o = r.otherPawn;
                 if (o == null || o.Dead || o.Faction == Faction.OfPlayer || o.Faction == null || !o.RaceProps.Humanlike) continue;
                 if (r.def != PawnRelationDefOf.Parent && r.def != PawnRelationDefOf.Child && r.def != PawnRelationDefOf.Sibling && r.def != PawnRelationDefOf.Spouse) continue;
+                // Missed when they get on (the colony's one closeness rule, ClosenessMath): a spouse always, a relative not by blood alone.
+                if (r.def != PawnRelationDefOf.Spouse && !ClosenessMath.OwnKin(true, p.relations.OpinionOf(o))) continue;
                 away++;
             }
             if (away > 0) sink.Add(Mathf.Min(4f, 2f * away) * fade, "CC_Heart_Cause_FamilyAway".Translate());

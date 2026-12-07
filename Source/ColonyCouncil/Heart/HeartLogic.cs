@@ -400,7 +400,7 @@ namespace ColonyCouncil
 
         /// <summary>
         /// Hearts spread a little (the setting "Hearts spread a little"): the colony's people on the same map close to them (a
-        /// partner, kin, a friend by opinion; HeartCountMath.Closeness), each worn down or near breaking wearing on them a
+        /// partner, a parent, child, brother or sister they get on with, a friend by opinion; HeartCountMath.Closeness), each worn down or near breaking wearing on them a
         /// little and each in high spirits lifting them. Returns the hour's lift (within its hour cap); <paramref name="spread"/>
         /// is the hour's summed wear before its caps. Who it was is kept for the page (unsaved).
         /// </summary>

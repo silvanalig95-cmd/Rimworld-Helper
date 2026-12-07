@@ -144,10 +144,11 @@ namespace ColonyCouncil
             var p = a.pawn;
             if (!PlayOuts.On || !p.Spawned || !p.Map.IsPlayerHome) return false;
             var map = p.Map;
-            // Never their baby (family, and often the fondest): a baby raised the cup at supper and said the toast (the review
-            // of casting, second part).
+            // Those close to them (a partner, a parent, child, brother or sister who gets on with them, anyone at 20 or more:
+            // CloseTo.Fond), never by blood alone. Never their baby (family, and often the fondest): a baby raised the cup at
+            // supper and said the toast (the review of casting, second part).
             var close = map.mapPawns.FreeColonistsSpawned.Where(o => o != p && !o.IsQuestLodger() && People.HasInnerLife(o) && !o.DevelopmentalStage.Baby() && o.relations != null
-                                                                     && (o.relations.OpinionOf(p) >= 20 || Family.Of(o, p) || LovePartnerRelationUtility.LovePartnerRelationExists(o, p))).ToList();
+                                                                     && CloseTo.Fond(o, p, 20)).ToList();
             if (close.Count == 0) return false;
             var friend = close.OrderByDescending(o => o.relations.OpinionOf(p)).First();
             string cause = "CC_Asp_ToastCause".Translate(p.Named("A"), a.Goal.Named("GOAL")).Resolve();
@@ -169,7 +170,8 @@ namespace ColonyCouncil
                 .Where(o => o != p && !o.IsQuestLodger() && People.HasInnerLife(o) && !o.DevelopmentalStage.Baby() && !o.Downed
                             && o.ageTracker.AgeBiologicalTicks < p.ageTracker.AgeBiologicalTicks
                             && o.skills?.GetSkill(skill) is SkillRecord r && !r.TotallyDisabled && r.passion != Passion.None && r.Level < mine.Level)
-                .OrderByDescending(o => (o.relations?.OpinionOf(p) ?? 0) + (Family.Of(o, p) ? 40 : 0)).FirstOrDefault();
+                // Their own (a child, brother or sister they get on with: CloseTo.OwnKin) a little ahead, never by blood alone.
+                .OrderByDescending(o => (o.relations?.OpinionOf(p) ?? 0) + (CloseTo.OwnKin(o, p) ? 40 : 0)).FirstOrDefault();
             if (student == null) return null;
             var play = new DilemmaEffect_Lesson
             {

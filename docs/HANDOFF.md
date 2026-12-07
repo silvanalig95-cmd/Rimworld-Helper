@@ -112,6 +112,47 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, not released; B2's rule fixes R1 and R2, `docs/content-B2-proposals.md` section 2): the
+  giving day's gifts from the player's mods, and closeness by feeling.** The giving day's gifts were hard-coded names,
+  most of them Vanilla Christmas Expanded's, which is in the player's list but switched off: in their game the sweets
+  were chocolate only, the warm gifts the tuque and the scarf, the drinks a coffee, tea or beer, and toys never came. The
+  lists are now `GivingMath.Names` (`LifeVariety/LifeVarietyMath.cs`), from the `active` rows of `docs/player-mods/`,
+  looked up softly by name in `GivingDay.FindGift`: sweets (Medieval 2's sweetroll and honey, Rimbees' honeys and ice
+  pop, Alpha Crafts' jam and salted caramel, Vanilla Cooking Expanded's desserts, chocolate), warm things (Vanilla
+  Ideology Expanded's headscarf, Ideology's tailcap and flophat, the tuque, Vanilla Apparel Expanded's scarf and gloves),
+  drinks (Medieval 2's mead and wine, Rimbees' mead, Vanilla Brewing Expanded's cider, whiskey and double-aged whiskey,
+  Alpha Crafts' beet kvass, chocolate and coffee liquors and sake, any coffee or tea by `LifeNewTracker.IsCup`, beer
+  last), books (novel, textbook, schematic). A tribal or medieval colony (`Avail.IsPreIndustrial`) reaches for mead,
+  honey and the headscarf first, a later one for coffee, chocolate and the tuque. Vanilla Christmas Expanded's names stay
+  first in each list. With no toys in the game a small sculpture is a child's gift in the toy's place (`GivingMath.Order`'s
+  `toys`, said with the carving's words), and the toy wish takes its toys from `GivingMath.ToyNames`. A drink only for
+  one who may have it, as before; apparel worn by the dead is never given. The colonists' own lives counted blood alone,
+  whatever the two felt: a hated brother was "someone close" to the setbacks and troubles, the heart and its count, the
+  burial and rescue wishes (double a friend's), "to see them grown" put a child of their blood 50 points ahead, and
+  "family set right" was only about relatives by blood. One rule now, `Social/ClosenessMath.cs` (pure, linked in the
+  tests and the balance tool) with `Social/CloseTo.cs`: a partner always; a parent or child (by blood, by marriage or by
+  the council's adoption), a brother or sister when their opinion is 10 or more; anyone else as a friend is (an opinion of
+  60, or a friend's tie); blood alone never. It is read by `Setbacks.Closeness`, `HeartFelt.Close`, `HeartCountMath`
+  (and `HeartAdvice`), the burial and rescue wishes, "to see them grown" (their own child, brother or sister they get on
+  with as one part, `VendettaMath.KinWeight`, a child they're fond of from 25), and, by the same rule: a founding's
+  "parted" (`FoundingMath.Close`), the stories' closeness (`ArcUtil.Closeness`, its by-marriage bonus dropped), far news
+  and night terrors, the heart's family-away, worry and belonging, the kind word, the toast and passing on of a goal
+  reached, the last season's company, a parent's pride at a coming of age, the one who mourns at a bonded animal's
+  person's grave, envy, the crowded colonist's ties at home, prayers for the sick and the beast's oath. Left as they were:
+  names, the family tree, words that only say "kin", and measures already weighed by feeling (the vendetta, the guardian,
+  what the dead leave, habits passing). "Family set right" (`Council_Asp4_ElderFamily`, the same defName and worker) is
+  now "ties mended": to make peace with the people dear to them who have fallen out with them (either thinks less than 10
+  of the other), relatives counted by the same rule; met when all of them are at peace with them (both 20 or more). The
+  one dearest to them who had fallen out with them when they chose it is kept by id (`pawnRef`) and stays in the count,
+  so the goal is never met by ceasing to care, and is given up if that one dies or leaves; a goal from an older save
+  takes its one on its first day after loading (the dearest fallen out, else the relative by blood most at odds, the one
+  it was set for) and carries on. Its words are in the life goals' flavour style. The Almanac's text on the giving day,
+  the life goals, the heart's spreading, two setbacks, habits passing, family by marriage, the beast's oath and the
+  crowded colonist now says so (keywords unchanged). Found on the way, not fixed: the heart's feelings look for children
+  and brothers or sisters among `DirectRelations`, where the game never keeps them (they are implied relations), so
+  "children near", the worry and family-away feelings and `FeelingFeeds_World.ParentHere` count only parents and
+  partners; the dreams' lost ones and far news the same. Tests: ClosenessTests, GivingGiftTests, HeartFeltTests.
+  **Not tried in the game.**
 - **Fixed (7 December 2026, released 0.451.1; a review of 0.449.0, the times' causes, storylines and sequences): eight
   faults.** A cause came whether or not the reason its words give held: "Winter came early and hard" in midsummer, "After
   the hard times" with none before, "A time to mend" after no run of hard ones, "{PEOPLE} lost people fighting the

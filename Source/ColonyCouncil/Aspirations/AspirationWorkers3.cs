@@ -83,17 +83,26 @@ namespace ColonyCouncil
     }
 
     /// <summary>
-    /// To see a child of the colony grown (Biotech): the child they care most about (their own, family, or one they are
-    /// fond of) comes of age. The child is kept by their id number (in the goal's baseline).
+    /// To see a child of the colony grown (Biotech): the child they care most about comes of age. That is one they are
+    /// fond of (<see cref="FondFrom"/> or more), or a child, brother or sister of their own they get on with
+    /// (CloseTo.OwnKin): the fondest first, their own a little ahead as one part of it (VendettaMath.KinWeight, as a
+    /// vendetta weighs a relative), and the older a little ahead too. Until 7 December 2026 a child of their blood came 50
+    /// points ahead whatever they felt (B2's R2: the colony is the family). The child is kept by their id number (in the
+    /// goal's baseline), so a goal under way keeps its child.
     /// </summary>
     public class AspirationWorker_SeeGrown : AspirationWorker
     {
         private static Pawn Child(int id) => PawnsFinder.AllMaps_FreeColonists.FirstOrDefault(c => c.thingIDNumber == id);
 
+        /// <summary>A child not their own is one they are fond of from this opinion.</summary>
+        public const int FondFrom = 25;
+
         private static Pawn Dearest(Pawn p) =>
             PawnsFinder.AllMaps_FreeColonists.Where(c => c != p && c.DevelopmentalStage.Juvenile() && !c.Dead && c.ageTracker != null)
-                .Where(c => ArcUtil.Kin(p, c) || ArcUtil.Opinion(p, c) >= 25)
-                .OrderByDescending(c => (ArcUtil.Kin(p, c) ? 50 : 0) + ArcUtil.Opinion(p, c) + c.ageTracker.AgeBiologicalYearsFloat).FirstOrDefault();
+                .Select(c => (child: c, opinion: ArcUtil.Opinion(p, c), own: CloseTo.OwnKin(p, c)))
+                .Where(x => x.own || x.opinion >= FondFrom)
+                .OrderByDescending(x => x.opinion + (x.own ? VendettaMath.KinWeight : 0f) + x.child.ageTracker.AgeBiologicalYearsFloat)
+                .Select(x => x.child).FirstOrDefault();
 
         public override bool CanHave(Pawn p) => ModsConfig.BiotechActive && Dearest(p) != null;
 
@@ -130,34 +139,98 @@ namespace ColonyCouncil
         }
     }
 
-    /// <summary>Family at peace: every blood relative of theirs in the colony thinks well of them (20 or more), and they of each.</summary>
+    /// <summary>
+    /// Ties mended ("family set right" until 7 December 2026, Council_Asp4_ElderFamily): to make peace with the people dear
+    /// to them who have fallen out with them. Dear to them, by the colony's one closeness rule (ClosenessMath.Close): a
+    /// partner; a parent, child, brother or sister they still get on with (CloseTo.OwnKin); a friend the social web knows
+    /// as one (a bond of <see cref="FriendTie"/> or more); anyone they think the world of. Relatives count among them by the
+    /// same rule as anyone, never by blood alone (CLAUDE.md, "The colony is the family"; the player's answer to B2's
+    /// question 2). Fallen out: either of the two thinks less than 10 of the other; at peace: both 20 or more
+    /// (ClosenessMath.FallenOut, AtPeace). Met when everyone dear to them is at peace with them.
+    /// <para>
+    /// The one dearest to them who had fallen out with them when they set their heart on it is kept by id (the goal's
+    /// pawnRef) and stays in the count whatever they come to feel, so the goal is met only once that one too is at peace
+    /// with them, never because they stopped caring; it is given up if that one dies or leaves. A goal begun before (it
+    /// kept nobody and counted only relatives by blood) takes its one on its first day after loading: the dearest who has
+    /// fallen out with them, else the relative by blood most at odds with them, the one it was set for, so it carries on.
+    /// </para>
+    /// </summary>
     public class AspirationWorker_KinPeace : AspirationWorker
     {
-        private static List<Pawn> Kin(Pawn p) =>
-            PawnsFinder.AllMaps_FreeColonists.Where(o => o != p && !o.Dead && !o.DevelopmentalStage.Baby() && ArcUtil.Kin(p, o)).ToList();
+        /// <summary>A friend of the social web's (announced) counts from this bond on, as for a vendetta.</summary>
+        public const float FriendTie = 30f;
 
-        private static bool AtPeace(Pawn p, Pawn o) => Mathf.Min(ArcUtil.Opinion(p, o), ArcUtil.Opinion(o, p)) >= 20;
+        private static bool Friend(Pawn p, Pawn o)
+        {
+            var web = ColonyCouncilMod.Settings.socialWeb ? CouncilGameComponent.Instance?.social : null;
+            return web?.Get(p, o, TieKind.Friends) is SocialTie t && t.announced && t.strength >= FriendTie;
+        }
 
-        public override bool CanHave(Pawn p) => Kin(p).Any(o => Mathf.Min(ArcUtil.Opinion(p, o), ArcUtil.Opinion(o, p)) < 10);
+        /// <summary>Those dear to them in the colony (grown past babyhood), by the one rule.</summary>
+        private static List<Pawn> Dear(Pawn p) =>
+            PawnsFinder.AllMaps_FreeColonists.Where(o => o != p && !o.Dead && !o.DevelopmentalStage.Baby() && o.relations != null
+                                                        && ClosenessMath.Close(CloseTo.Partner(p, o), CloseTo.NearKin(p, o), ArcUtil.Opinion(p, o), Friend(p, o))).ToList();
+
+        private static bool FallenOut(Pawn p, Pawn o) => ClosenessMath.FallenOut(ArcUtil.Opinion(p, o), ArcUtil.Opinion(o, p));
+
+        private static bool AtPeace(Pawn p, Pawn o) => ClosenessMath.AtPeace(ArcUtil.Opinion(p, o), ArcUtil.Opinion(o, p));
+
+        /// <summary>The one dearest to them who has fallen out with them (a partner first, then the closest), or null.</summary>
+        private static Pawn DearestFallenOut(Pawn p) =>
+            Dear(p).Where(o => FallenOut(p, o)).OrderByDescending(o => CloseTo.Partner(p, o)).ThenByDescending(o => ArcUtil.Closeness(p, o)).FirstOrDefault();
+
+        /// <summary>The one kept, alive and of the colony, or null.</summary>
+        private static Pawn Kept(Aspiration a) => a.pawnRef < 0 ? null : PawnsFinder.AllMaps_FreeColonists.FirstOrDefault(o => o.thingIDNumber == a.pawnRef);
+
+        /// <summary>Who the goal counts: those dear to them now, and the one kept.</summary>
+        private static List<Pawn> People(Aspiration a)
+        {
+            var list = Dear(a.pawn);
+            var kept = Kept(a);
+            if (kept != null && kept != a.pawn && !list.Contains(kept)) list.Add(kept);
+            return list;
+        }
+
+        public override bool CanHave(Pawn p) => DearestFallenOut(p) != null;
+
+        public override bool Init(Aspiration a)
+        {
+            var one = DearestFallenOut(a.pawn);
+            if (one == null) return false;
+            a.pawnRef = one.thingIDNumber;
+            return true;
+        }
+
+        /// <summary>A goal from an older save takes its one on its first day: the dearest fallen out, else the relative it was set for.</summary>
+        public override void Daily(Aspiration a)
+        {
+            var p = a.pawn;
+            if (a.pawnRef >= 0 || p == null) return;
+            var one = DearestFallenOut(p)
+                      ?? PawnsFinder.AllMaps_FreeColonists.Where(o => o != p && !o.Dead && !o.DevelopmentalStage.Baby() && ArcUtil.Kin(p, o) && !AtPeace(p, o))
+                          .OrderBy(o => Mathf.Min(ArcUtil.Opinion(p, o), ArcUtil.Opinion(o, p))).FirstOrDefault();
+            if (one != null) a.pawnRef = one.thingIDNumber;
+        }
 
         public override float Progress(Aspiration a)
         {
-            var kin = Kin(a.pawn);
-            return kin.Count == 0 ? 0f : kin.Count(o => AtPeace(a.pawn, o)) / (float)kin.Count;
+            var people = People(a);
+            return ClosenessMath.PeaceShare(people.Count(o => AtPeace(a.pawn, o)), people.Count);
         }
 
         public override bool Done(Aspiration a)
         {
-            var kin = Kin(a.pawn);
-            return kin.Count > 0 && kin.All(o => AtPeace(a.pawn, o));
+            if (a.pawnRef >= 0 && Kept(a) == null) return false;
+            var people = People(a);
+            return people.Count > 0 && people.All(o => AtPeace(a.pawn, o));
         }
 
-        public override bool StillPossible(Aspiration a) => Kin(a.pawn).Count > 0;
+        public override bool StillPossible(Aspiration a) => (a.pawnRef < 0 || Kept(a) != null) && People(a).Count > 0;
 
         public override string ProgressText(Aspiration a)
         {
-            var kin = Kin(a.pawn);
-            return "CC_Asp_CountProgress".Translate(kin.Count(o => AtPeace(a.pawn, o)), kin.Count);
+            var people = People(a);
+            return "CC_Asp_CountProgress".Translate(people.Count(o => AtPeace(a.pawn, o)), people.Count);
         }
     }
 

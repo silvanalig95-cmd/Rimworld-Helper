@@ -83,14 +83,19 @@ namespace ColonyCouncil
 
         public static bool Kin(Pawn a, Pawn b) => a?.relations != null && b != null && a.GetRelations(b).Any(r => r.familyByBloodRelation);
 
-        /// <summary>How close a is to b: opinion, the social web's warmth, and partner, family or in-law on top.</summary>
+        /// <summary>
+        /// How close a is to b: opinion, the social web's warmth, and a partner, or a parent, child, brother or sister they get
+        /// on with (CloseTo.OwnKin, by blood, marriage or adoption), on top. A relative they dislike gets nothing for it, and
+        /// the other relatives are close as anyone is (the colony's one closeness rule, ClosenessMath).
+        /// </summary>
         public static float Closeness(Pawn a, Pawn b)
         {
             if (a == null || b == null || a == b) return -999f;
-            float c = Opinion(a, b) + (CouncilGameComponent.Instance?.social?.Warmth(a, b) ?? 0f);
+            int opinion = Opinion(a, b);
+            float c = opinion + (CouncilGameComponent.Instance?.social?.Warmth(a, b) ?? 0f);
             if (Partners(a, b)) c += 60f;
-            else if (Kin(a, b)) c += 30f;
-            else if (Family.ByMarriage(a, b)) c += 20f;
+            // ClosenessMath.OwnKin, with the opinion read first so the relations are read only when it can count.
+            else if (opinion >= ClosenessMath.KinOpinion && CloseTo.NearKin(a, b)) c += 30f;
             return c;
         }
 

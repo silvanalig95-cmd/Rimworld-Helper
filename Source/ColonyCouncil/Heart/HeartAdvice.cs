@@ -42,11 +42,12 @@ namespace ColonyCouncil
             public Action run;
         }
 
-        /// <summary>How close two colonists are for the heart (HeartCountMath.Closeness): a partner, kin by blood, a friend by opinion.</summary>
+        /// <summary>How close two colonists are for the heart (HeartCountMath.Closeness): a partner, a parent, child, brother or sister they get on with, a friend by opinion.</summary>
         public static float ClosenessOf(Pawn p, Pawn o)
         {
             if (p?.relations == null || o == null || o == p) return 0f;
-            return HeartCountMath.Closeness(ArcUtil.Partners(p, o), ArcUtil.Kin(p, o), p.relations.OpinionOf(o));
+            int opinion = p.relations.OpinionOf(o);
+            return HeartCountMath.Closeness(CloseTo.Partner(p, o), opinion >= ClosenessMath.KinOpinion && CloseTo.NearKin(p, o), opinion);
         }
 
         /// <summary>

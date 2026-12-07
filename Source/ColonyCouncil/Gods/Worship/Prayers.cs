@@ -107,13 +107,14 @@ namespace ColonyCouncil
             return null;
         }
 
-        /// <summary>Close to them: a partner, kin by blood, or a friend (opinion 30 or more).</summary>
+        /// <summary>
+        /// Close to them: a partner, a parent, child, brother or sister they get on with (CloseTo.OwnKin), or a friend
+        /// (opinion 30 or more); never by blood alone.
+        /// </summary>
         public static bool Close(Pawn a, Pawn b)
         {
             if (a?.relations == null || b == null || a == b) return false;
-            if (LovePartnerRelationUtility.LovePartnerRelationExists(a, b)) return true;
-            if (a.GetRelations(b).Any(r => r.familyByBloodRelation)) return true;
-            return a.relations.OpinionOf(b) >= 30;
+            return CloseTo.Fond(a, b, 30);
         }
 
         private static void Sickness(WorshipBook b, Map map, int now, ref int today)

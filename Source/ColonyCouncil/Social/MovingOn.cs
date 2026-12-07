@@ -207,7 +207,7 @@ namespace ColonyCouncil
 
     /// <summary>
     /// No room: A has slept crowded (in barracks, on the floor or in the open) and is unhappy (mood under 35%), has no
-    /// partner or family at home, and has been here at least twenty days.
+    /// partner or family they get on with at home (CloseTo.Closest, never by blood alone), and has been here at least twenty days.
     /// </summary>
     public class DilemmaWorker_Crowded : DilemmaWorker
     {
@@ -217,7 +217,7 @@ namespace ColonyCouncil
             p.needs?.mood?.thoughts?.memories?.Memories?.Any(m => m.def != null && Crowded.Contains(m.def.defName)) ?? false;
 
         private static bool Ties(Pawn p) =>
-            p.Map.mapPawns.FreeColonistsSpawned.Any(o => o != p && (LovePartnerRelationUtility.LovePartnerRelationExists(p, o) || Family.Of(p, o)));
+            p.Map.mapPawns.FreeColonistsSpawned.Any(o => o != p && CloseTo.Closest(p, o));
 
         public override bool TryCast(Map map, out DilemmaContext ctx)
         {

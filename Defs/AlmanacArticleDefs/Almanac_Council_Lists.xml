@@ -409,10 +409,10 @@ Every project shows something on the map when it is reached (with "Answers play 
         <text>An old colonist's last wish weighs on those who loved them if they die before it (a memory, for a week or so), and someone is likelier to take it up and finish it for them, whatever their own age.</text>
         <table>
           <li>Goal | Who, and what sparks it</li>
-          <li>see a child they love grown up | 60 or more, with a child they're fond of or related to (Biotech); a birth, a brush with death.</li>
+          <li>see a child they love grown up | 60 or more, with a child they're fond of, or a child, brother or sister of their own they get on with (Biotech); a birth, a brush with death.</li>
           <li>make one last thing worth keeping | 60 or more, crafters, artists and builders: something of excellent quality or better; a brush with death, a loss.</li>
           <li>make peace with an old rival before the end | 60 or more, with a rival; a brush with death, a loss.</li>
-          <li>set things right with family | 55 or more, with family in the colony they're at odds with: everyone in the family at 20 or more both ways; a brush with death, a loss, a birth.</li>
+          <li>mend things with the people dear to them | 55 or more, with someone dear to them who has fallen out with them (a partner; a parent, child, brother or sister they get on with; a good friend): everyone dear to them at 20 or more both ways, the one they set out to make peace with among them; a brush with death, a loss, a birth.</li>
         </table>
       </li>
       <li>

@@ -445,14 +445,17 @@ namespace ColonyCouncil
             return false;
         }
 
-        /// <summary>Who mourns the dead most here: a partner, else kin, else the one who thought best of them.</summary>
+        /// <summary>
+        /// Who mourns the dead most here: a partner, else a parent, child, brother or sister who got on with them
+        /// (CloseTo.OwnKin), else the one who thought best of them; never by blood alone.
+        /// </summary>
         private static Pawn Mourner(Pawn dead, Map map)
         {
             var living = map.mapPawns.FreeColonistsSpawned.Where(p => People.HasInnerLife(p) && !p.DevelopmentalStage.Baby()).ToList();
             var partner = living.FirstOrDefault(p => p.relations != null && (p.relations.DirectRelationExists(PawnRelationDefOf.Spouse, dead) || p.relations.DirectRelationExists(PawnRelationDefOf.Lover, dead)
                                                                               || p.relations.DirectRelationExists(PawnRelationDefOf.Fiance, dead)));
             if (partner != null) return partner;
-            var kin = living.FirstOrDefault(p => p.relations != null && p.GetRelations(dead).Any(r => r.familyByBloodRelation));
+            var kin = living.Where(p => p.relations != null && CloseTo.OwnKin(p, dead)).OrderByDescending(p => p.relations.OpinionOf(dead)).FirstOrDefault();
             if (kin != null) return kin;
             return living.Where(p => p.relations != null).OrderByDescending(p => p.relations.OpinionOf(dead)).FirstOrDefault(p => p.relations.OpinionOf(dead) >= 20);
         }

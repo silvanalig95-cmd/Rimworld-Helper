@@ -168,10 +168,12 @@ namespace ColonyCouncil
                 foreach (var k in f.kidnapped.KidnappedPawnsListForReading)
                 {
                     if (k == null || k == pawn || k.Dead) continue;
-                    bool family = pawn.relations.FamilyByBlood.Contains(k) || LovePartnerRelationUtility.LovePartnerRelationExists(pawn, k);
+                    // The closest (a partner, or a parent, child, brother or sister they get on with: CloseTo.Closest) want
+                    // them back most; anyone they think well of, a relative among them, wants it too; never one they dislike.
+                    bool closest = CloseTo.Closest(pawn, k);
                     int opinion = pawn.relations.OpinionOf(k);
-                    if (!family && opinion < 15) continue;
-                    var c = Candidate(family ? 3f : 1.5f, "CC_Reason_Rescue".Translate(pawn.Named("PAWN"), k.Named("OTHER"), f.Name.Named("FACTION")));
+                    if (!closest && opinion < 15) continue;
+                    var c = Candidate(closest ? 3f : 1.5f, "CC_Reason_Rescue".Translate(pawn.Named("PAWN"), k.Named("OTHER"), f.Name.Named("FACTION")));
                     c.other = k;
                     c.subjectKey = k.ThingID;
                     c.subjectLabel = f.Name;

@@ -4,7 +4,7 @@ This is part of the content pass "B, the same pass over each kind" (`docs/HANDOF
 lives: everything Rimfolk gives a colonist of their own. That means wishes, life goals, personal stories, dreams, the
 heart, the moments and social events between two people, the talk and gossip, ailments, quirks and traits, the
 outsiders' book, the calendar's own days, the orphan raised, and the windows that show a life (the Story tab and the
-About window). Nothing here is built.
+About window). Nothing here is built, except the rule fixes R1 and R2 (fixed 7 December 2026, not released yet).
 
 Each proposal deepens what is already there; none adds a new kind of event. Each one answers the four questions: what it
 changes on the map, who reacts, what the player and the colonists can do with it, and what follows from it. The list is
@@ -87,6 +87,18 @@ lines, chronicle entries and play-out jobs. "Has" means the group answers the qu
 
 ### R1. The giving day's gifts from the full mod pool (S)
 
+**Fixed** (7 December 2026, not released yet). The lists are `GivingMath.Names` (`LifeVariety/LifeVarietyMath.cs`), built
+from the `active` rows of `docs/player-mods/` and looked up softly by name: sweets (Medieval 2's sweetroll and honey,
+Rimbees' honeys and ice pop, Alpha Crafts' jam and salted caramel, Vanilla Cooking Expanded's desserts, chocolate), warm
+things (Vanilla Ideology Expanded's headscarf, Ideology's tailcap and flophat, the tuque, Vanilla Apparel Expanded's
+scarf and gloves), drinks (Medieval 2's mead and wine, Rimbees' mead, Vanilla Brewing Expanded's cider and whiskeys,
+Alpha Crafts' kvass, liquors and sake, any coffee or tea, beer last), books (novel, textbook, schematic). A tribal or
+medieval colony reaches for mead, honey and the headscarf first, a later one for coffee, chocolate and the tuque. Vanilla
+Christmas Expanded's names stay first in each list. With no toys in the game, the small sculpture is a child's gift in the
+toy's place (`GivingMath.Order`'s `toys`), and the toy wish shares the toys (`GivingMath.ToyNames`). Apparel worn by the
+dead is never given. Checked by `Tools/Tests/GivingGiftTests.cs` (every name in the catalogue under its mod, switched on
+but Vanilla Christmas Expanded's) and `Tools/poolcheck.py`.
+
 - **Deepens**: the giving day (`LifeVariety/GivingDay.cs`), and the toy wish that shares its toys (`ToyWish.cs`).
 - **What is wrong now**: the gift lists are hard-coded names (`GivingDay.cs:33-37`). The toys (`VCE_Toy_Wooden`,
   `VCE_Toy_Cloth`, `VCE_Toy_Metal`), two of the three sweets (`VCE_Gingerbread`, `VCE_MilkAndCookies`), two of the four
@@ -108,6 +120,19 @@ lines, chronicle entries and play-out jobs. "Has" means the group answers the qu
   off.
 
 ### R2. Closeness by feeling, with blood only one part of it (S)
+
+**Fixed** (7 December 2026, not released yet). One rule for the colonists' own lives, `Social/ClosenessMath.cs` (pure,
+tested by `Tools/Tests/ClosenessTests.cs`) with `Social/CloseTo.cs` on the game side: a partner always; a parent or child
+(by blood, by marriage or by the council's adoption), a brother or sister when their opinion is 10 or more; anyone else as
+a friend is (an opinion of 60, or a friend's tie). Blood alone never makes two close. The six places above use it, and
+"family set right" is now "ties mended" (same defName and worker): making peace with the people dear to them who have
+fallen out with them, the one they set out for kept by id, and a goal from an older save takes its one on its first day.
+The same rule also now covers a founding's "parted" (`FoundingMath.Close`), the stories' closeness (`ArcUtil.Closeness`, its
+by-marriage bonus dropped), far news and night terrors (`ArcWorkers_Lives.cs`), the heart's feelings (family away, worry,
+belonging), the kind word (`GoodRelease.cs`), the toast and passing on of a goal reached (`GoalRewards.cs`), the last
+season's company (`LastSeason.cs`), a parent's pride at a coming of age (`Legacy.cs`), the one who mourns a bonded animal's
+person (`AnimalBonds.cs`), envy (`Bonds.cs`), the crowded colonist's ties (`MovingOn.cs`), prayers for the sick
+(`Prayers.cs`) and the beast's oath (`BeastNemeses.cs`).
 
 - **Deepens**: setbacks, the heart, two wishes and two life goals.
 - **What is wrong now**: the vendetta and the guardian were fixed so that "a relative by blood [is] one part of it,
