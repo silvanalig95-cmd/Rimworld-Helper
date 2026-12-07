@@ -21,12 +21,19 @@ namespace ColonyCouncil
         public List<TimeStretch> stretches = new List<TimeStretch>();
         public List<TimeCame> came = new List<TimeCame>();
         public string ending;
+        /// <summary>
+        /// Its story: its cause and the name it gave, why it came (in people's words), its turning point (when and how it
+        /// went, in words), how it ended (in words), and the time it came of (its key, and its name as shown).
+        /// </summary>
+        public string variant, cause, why, outcome, turnText, endText, followed, cameOf;
+        public int turnTick = -1;
     }
 
     /// <summary>
     /// How the player sees the times (docs/the-times-proposals.md, C): in people's words, never a meter or a countdown. A
-    /// short message when a time begins and when it turns to its height, the after in the evening's colony news (behind the
-    /// setting "Say when a time begins"), with a place to look at where there is one; the pill with its picture on the World
+    /// short message for each beat of a time's story (behind the setting "Say when a time begins"): its opening naming its
+    /// cause (and looking at what is seen of it on the map), its height, its turning point, its ending as its after begins;
+    /// each also a line in the Chronicle; a place to look at where there is one; the pill with its picture on the World
     /// events and History strips; the History page's timeline of the times past; the Chronicle's seasons opened with their
     /// times; the colonists' talk, the visitors' and the letters' (by the tags the facts service sets), and the year
     /// letter's list. A time of signs is only what people say: never a god's name. The rules are TimesShowMath's; this
@@ -38,6 +45,9 @@ namespace ColonyCouncil
         /// <summary>What colonists say of the times (Immersion/StateSpeech.cs).</summary>
         public const string SayPool = "Rimfolk_Pool_SayTimes";
 
+        /// <summary>What colonists say of a time's story: its cause, its turn, its ending (Defs/FlavorPoolDefs/Rimfolk_Times_Stories_Say.xml).</summary>
+        public const string StoryPool = "Rimfolk_Pool_SayTimesStories";
+
         private static CouncilSettings S => ColonyCouncilMod.Settings;
 
         /// <summary>The setting "Say when a time begins" (on by default), with the times on.</summary>
@@ -46,8 +56,9 @@ namespace ColonyCouncil
         // ================= A stage begins =================
 
         /// <summary>
-        /// A time's stage began (TimesTracker.SetStage): its beginning and the turn to its height as a message in what people
-        /// say, its after a smaller line in the evening's colony news; a click goes where there is something to look at.
+        /// A time's stage began (TimesTracker.SetStage): its opening (naming its cause, looking at what is seen of it on the
+        /// map), its height, or its ending as its after begins, each a short message in what people say and a line in the
+        /// Chronicle; a click goes where there is something to look at.
         /// </summary>
         public static void Turned(TimesTracker t, int from, int to)
         {
@@ -56,19 +67,74 @@ namespace ColonyCouncil
             if (how == TimesTell.None) return;
             try
             {
-                string key = TimesShowMath.TellKey(t.current, to);
-                if (!key.CanTranslate()) return;
-                string text = key.Translate(PeopleName(t.people, null).Named("PEOPLE")).Resolve();
+                var v = t.Variant;
+                string text = null;
+                if (to == 2) text = EndingWords(t.current, t.outcome, t.people, null, t.cause, v);
+                else if (v != null)
+                {
+                    string part = from < 0 && to == 0 ? "Tell_early" : "Tell_heart";
+                    // Its sign found no fit place on the map: the opening that does not claim it.
+                    if (from < 0 && !v.sign.NullOrEmpty() && (t.signLook == null || !t.signLook.IsValid)
+                        && TimesStoryMath.VariantKey(t.current, v.key, TimesStoryMath.UnseenPart).CanTranslate())
+                        part = TimesStoryMath.UnseenPart;
+                    text = StoryWord(TimesStoryMath.VariantKey(t.current, v.key, part), t.current, t.people, null, t.cause, v);
+                }
+                if (text.NullOrEmpty())
+                {
+                    string key = TimesShowMath.TellKey(t.current, to);
+                    if (!key.CanTranslate()) return;
+                    text = key.Translate(PeopleName(t.people, null).Named("PEOPLE")).Resolve();
+                }
                 var map = Homes.Seat ?? Find.AnyPlayerHomeMap;
-                var look = LookAt(t.current, t.people, map);
-                if (how == TimesTell.Message)
-                    Tell.Message(NewsKind.World, Importance.Notable, map, text, look, MessageTypeDefOf.NeutralEvent, "times:" + t.current + ":" + to);
-                else Tell.Minor(NewsKind.World, Importance.Notable, map, text, look);
+                var look = from < 0 && t.signLook != null && t.signLook.IsValid ? t.signLook : LookAt(t.current, t.people, map);
+                Beat(map, text, look, "times:" + t.current + ":" + to);
             }
             catch (Exception e)
             {
                 CouncilLog.ErrorOnce("the times: telling a stage", e);
             }
+        }
+
+        /// <summary>The story's turning point came (TimesTracker.Turn): what marked it, and whether the colony held or was hurt.</summary>
+        public static void TurnCame(TimesTracker t)
+        {
+            if (t?.current == null || !Says || Current.ProgramState != ProgramState.Playing) return;
+            try
+            {
+                string text = TurnWords(t.current, t.turn, t.people, null, t.cause, t.Variant);
+                if (text.NullOrEmpty()) return;
+                var map = Homes.Seat ?? Find.AnyPlayerHomeMap;
+                Beat(map, text, LookAt(t.current, t.people, map), "times:" + t.current + ":turn");
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("the times: telling the turning point", e);
+            }
+        }
+
+        /// <summary>A time cut off at its height (its cap): its ending told as it ends, as it would have been as its after began.</summary>
+        public static void Ended(TimesTracker t)
+        {
+            if (t?.current == null || !Says || Current.ProgramState != ProgramState.Playing) return;
+            try
+            {
+                string text = EndingWords(t.current, t.outcome, t.people, null, t.cause, t.Variant);
+                if (text.NullOrEmpty()) return;
+                var map = Homes.Seat ?? Find.AnyPlayerHomeMap;
+                Beat(map, text, LookAt(t.current, t.people, map), "times:" + t.current + ":end");
+            }
+            catch (Exception e)
+            {
+                CouncilLog.ErrorOnce("the times: telling the ending", e);
+            }
+        }
+
+        /// <summary>One beat of a time's story: a short message (its own, never held for the evening's news) and a line in the Chronicle.</summary>
+        private static void Beat(Map map, string text, LookTargets look, string key)
+        {
+            if (text.NullOrEmpty()) return;
+            Tell.Message(NewsKind.World, Importance.Notable, map, text, look, MessageTypeDefOf.NeutralEvent, key);
+            CouncilGameComponent.Instance?.AddChronicle(new ChronicleEntry(ChronicleKind.World, text));
         }
 
         /// <summary>Where a click on the message goes: the people's nearest town, a raging animal, someone sick, a strange thing; none for the rest.</summary>
@@ -229,6 +295,9 @@ namespace ColonyCouncil
         {
             try
             {
+                // A cause's own picture (TimeVariant.picture): an animal, a thing, a glyph, the people, the medicine.
+                var own = KeptPicture(key, people, kept, tone);
+                if (own.HasValue) return own.Value;
                 switch (TimesShowMath.PictureOf(key))
                 {
                     case TimesPicture.People:
@@ -266,6 +335,35 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>The picture a time keeps, when it names one the time's own would not show: "race:", "thing:", "glyph:", "people", "medicine".</summary>
+        private static UiKitRegion.Picture? KeptPicture(string key, Faction people, string kept, Color tone)
+        {
+            if (kept.NullOrEmpty()) return null;
+            int c = kept.IndexOf(':');
+            string kind = c < 0 ? kept : kept.Substring(0, c), name = c < 0 ? null : kept.Substring(c + 1);
+            switch (kind)
+            {
+                case "race":
+                    if (key == TimesMath.Beasts) return null;
+                    var race = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                    return race?.uiIcon != null ? new UiKitRegion.Picture(race.uiIcon, race.uiIconColor) : (UiKitRegion.Picture?)null;
+                case "thing":
+                    var thing = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                    var tp = thing != null ? UiKitRegion.Of(thing) : default;
+                    return thing != null && tp.Has ? tp : (UiKitRegion.Picture?)null;
+                case "glyph":
+                    var g = Glyph(name);
+                    return g != null ? new UiKitRegion.Picture(g, tone) : (UiKitRegion.Picture?)null;
+                case "people":
+                    return people != null ? UiKitRegion.Of(people) : (UiKitRegion.Picture?)null;
+                case "medicine":
+                    var med = UiKitRegion.Of(Avail.IsPreIndustrial ? ThingDefOf.MedicineHerbal : ThingDefOf.MedicineIndustrial);
+                    return med.Has ? med : (UiKitRegion.Picture?)null;
+                default:
+                    return null;
+            }
+        }
+
         private static ThingDef RaceOf(string kept) =>
             kept != null && kept.StartsWith(TimesShowMath.RacePrefix) ? DefDatabase<ThingDef>.GetNamedSilentFail(kept.Substring(TimesShowMath.RacePrefix.Length)) : null;
 
@@ -300,6 +398,47 @@ namespace ColonyCouncil
         public static string PeopleName(Faction people, string kept) => people?.Name ?? kept ?? "CC_Times_SomePeople".Translate().Resolve();
 
         private static string Word(string key, string people) => key.CanTranslate() ? key.Translate(people.Named("PEOPLE")).Resolve() : null;
+
+        /// <summary>
+        /// A storyline's word (Languages/English/Keyed/Rimfolk_Times_Stories.xml), with the people and what its cause named
+        /// ({CAUSE}, and {ACAUSE} with "a" or "an" before it):
+        /// in the form of an age where one is written (a war's and the peoples' by that people's age, the rest by the
+        /// colony's; a spacer's falls back to the industrial), else its own; null for none.
+        /// </summary>
+        public static string StoryWord(string baseKey, string key, Faction people, string peopleName, string cause, TimeVariant v)
+        {
+            if (baseKey == null) return null;
+            string age = Ages.Tag(key == TimesMath.War || key == TimesMath.Peoples ? Ages.Of(people) : Ages.Ours);
+            string k = TimesStoryMath.AgeKey(baseKey, age);
+            if (!k.CanTranslate() && age == "spacer") k = TimesStoryMath.AgeKey(baseKey, "industrial");
+            if (!k.CanTranslate()) k = baseKey;
+            if (!k.CanTranslate()) return null;
+            string named = CauseName(cause, v);
+            return k.Translate(PeopleName(people, peopleName).Named("PEOPLE"), named.Named("CAUSE"), Find.ActiveLanguageWorker.WithIndefiniteArticle(named).Named("ACAUSE")).Resolve();
+        }
+
+        /// <summary>What a cause named, else its kind in plain words ("a trading caravan", "a great beast").</summary>
+        public static string CauseName(string cause, TimeVariant v)
+        {
+            if (!cause.NullOrEmpty()) return cause;
+            string k = "CC_Times_Cause_" + (v?.cause.NullOrEmpty() == false ? v.cause : "none");
+            return k.CanTranslate() ? k.Translate().Resolve() : "CC_Times_Cause_none".Translate().Resolve();
+        }
+
+        /// <summary>The turning point in words: its cause's (or the plain form's) and how it went.</summary>
+        public static string TurnWords(string key, string turn, Faction people, string peopleName, string cause, TimeVariant v)
+        {
+            if (key == null || key == TimesMath.Quiet) return null;
+            string what = v != null ? StoryWord(TimesStoryMath.VariantKey(key, v.key, "Turn"), key, people, peopleName, cause, v) : null;
+            what ??= StoryWord(TimesStoryMath.PlainTurnKey(key), key, people, peopleName, cause, v);
+            string how = turn == null ? null : StoryWord(TimesStoryMath.TurnHowKey(key, turn), key, people, peopleName, cause, v);
+            if (what.NullOrEmpty()) return how;
+            return how.NullOrEmpty() ? what : what + " " + how;
+        }
+
+        /// <summary>How a time's story ended, in words (its ending's), or null for none.</summary>
+        public static string EndingWords(string key, string outcome, Faction people, string peopleName, string cause, TimeVariant v) =>
+            key == null || outcome == null ? null : StoryWord(TimesStoryMath.EndingKey(key, outcome, "Tell"), key, people, peopleName, cause, v);
 
         // ================= The time now =================
 
@@ -341,23 +480,32 @@ namespace ColonyCouncil
             var t = TimesTracker.Instance;
             var d = Times.Now(out int stage);
             if (t == null || d == null) return null;
-            var s = Shown(d.key, stage, t.startTick, Find.TickManager.TicksGame, t.people, null, t.picture, t.marks, t.came, true, null);
+            var s = Shown(d.key, stage, t.startTick, Find.TickManager.TicksGame, t.people, null, t.picture, t.marks, t.came, true, null, t.variant, t.cause, t.turn, t.turnTick, t.outcome,
+                t.followed, t.history.Count > 0 ? t.history[t.history.Count - 1] : null);
             s.line = d.Line(stage, PeopleName(t.people, null));
             s.tip = TipFor(s);
             return s;
         }
 
         private static TimeShown Shown(string key, int stage, int start, int end, Faction people, string peopleName, string kept, IList<int> marks, IList<string> came, bool running,
-            string ending)
+            string ending, string variant, string cause, string turn, int turnTick, string outcome, string followed, TimeRecord before)
         {
             if (people != null && people.defeated && !running) people = null;
             string pn = PeopleName(people, peopleName);
+            var v = variant == null ? null : TimesDef.ByKey(key)?.Variant(variant);
             var s = new TimeShown
             {
                 key = key, stage = stage, start = start, end = end, running = running, people = people, peopleName = pn, ending = ending,
-                label = Word(TimesShowMath.PillKey(key, stage), pn) ?? key,
-                name = Word(TimesShowMath.NameKey(key), pn) ?? key
+                variant = v?.key, cause = cause, outcome = outcome, turnTick = turnTick, followed = followed,
+                label = PillWord(key, stage, v, outcome, people, pn, cause),
+                name = (v != null ? StoryWord(TimesStoryMath.VariantKey(key, v.key, "Name"), key, people, pn, cause, v) : null) ?? Word(TimesShowMath.NameKey(key), pn) ?? key
             };
+            if (v != null) s.why = StoryWord(TimesStoryMath.VariantKey(key, v.key, "Why"), key, people, pn, cause, v);
+            if (turnTick >= 0) s.turnText = TurnWords(key, turn, people, pn, cause, v);
+            if (outcome != null && (!running || stage == 2)) s.endText = EndingWords(key, outcome, people, pn, cause, v);
+            if (followed != null && before?.key == followed && TimesDef.ByKey(followed) != null)
+                s.cameOf = (before.variant != null ? StoryWord(TimesStoryMath.VariantKey(followed, before.variant, "Name"), followed, before.people, before.peopleName, before.cause,
+                    TimesDef.ByKey(followed).Variant(before.variant)) : null) ?? Word(TimesShowMath.NameKey(followed), PeopleName(before.people, before.peopleName));
             s.tone = Tone(key, kept);
             s.picture = PictureOf(key, people, kept, s.tone);
             s.stretches = TimesShowMath.Stretches(marks, start, end);
@@ -369,13 +517,27 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// The pill's tooltip: the time's name and what people say, since when, what came of it lately, and for the times the
-        /// player meets most (the weather's, the beasts', a sickness, the strange) what holds the land now; never a meter.
+        /// The pill's words: how its story ended once its after began, else its cause's, else the time's own at its stage.
+        /// </summary>
+        private static string PillWord(string key, int stage, TimeVariant v, string outcome, Faction people, string pn, string cause)
+        {
+            string w = null;
+            if (stage == 2 && outcome != null) w = StoryWord(TimesStoryMath.EndingKey(key, outcome, "Pill"), key, people, pn, cause, v);
+            if (w == null && v != null) w = StoryWord(TimesStoryMath.VariantKey(key, v.key, "Pill"), key, people, pn, cause, v);
+            return w ?? Word(TimesShowMath.PillKey(key, stage), pn) ?? key;
+        }
+
+        /// <summary>
+        /// The pill's tooltip: the time's name and what people say, why it came, what it came of, its turning point, since
+        /// when, what came of it lately, and for the times the player meets most (the weather's, the beasts', a sickness, the
+        /// strange) what holds the land now; never a meter.
         /// </summary>
         private static string TipFor(TimeShown s)
         {
             var parts = new List<string> { s.name.CapitalizeFirst().Colorize(UiKit.Heading) + "\n" + "CC_Times_StripTip".Translate().Resolve().Colorize(UiKit.Faint) };
             if (!s.line.NullOrEmpty()) parts.Add(s.line);
+            string story = StoryLines(s);
+            if (!story.NullOrEmpty()) parts.Add(story);
             parts.Add(s.span.CapitalizeFirst());
             string now = HoldsNow(s.key);
             if (!now.NullOrEmpty()) parts.Add(now);
@@ -383,6 +545,25 @@ namespace ColonyCouncil
                 parts.Add(("CC_Times_Came_" + (s.key == TimesMath.Signs ? "Signs" : "Plain")).Translate(TextUtil.JoinAnd(s.came.Select(CameLabel).ToList()).Named("LIST")).Resolve());
             parts.Add("CC_Times_PillClick".Translate().Resolve().Colorize(UiKit.Faint));
             return string.Join("\n\n", parts);
+        }
+
+        /// <summary>Its story in a few lines: why it came, what it came of, its turning point, how it ended.</summary>
+        public static string StoryLines(TimeShown s)
+        {
+            var lines = new List<string>();
+            if (!s.why.NullOrEmpty()) lines.Add("CC_Times_Why".Translate(s.why.Named("WHY")).Resolve());
+            if (!s.cameOf.NullOrEmpty()) lines.Add("CC_Times_CameOf".Translate(s.cameOf.Named("TIME")).Resolve());
+            if (!s.turnText.NullOrEmpty()) lines.Add("CC_Times_TurnLine".Translate(s.turnText.Named("TURN")).Resolve());
+            if (!s.endText.NullOrEmpty()) lines.Add("CC_Times_EndLine".Translate(s.endText.Named("END")).Resolve());
+            return string.Join("\n", lines);
+        }
+
+        /// <summary>How an event of the time followed from its cause, for the card ("the sickness spread to the herds"); null for its plain form.</summary>
+        public static string HowItFollows(TimeShown s, int stage)
+        {
+            if (s?.variant == null) return null;
+            var v = TimesDef.ByKey(s.key)?.Variant(s.variant);
+            return v == null ? null : StoryWord(TimesStoryMath.VariantKey(s.key, v.key, TimesStoryMath.CamePart(stage < 0 ? 1 : stage)), s.key, s.people, s.peopleName, s.cause, v);
         }
 
         /// <summary>What holds the land now, for the times the player meets most: who is sick, which animals rage, the weather that holds, the strange things about.</summary>
@@ -459,12 +640,16 @@ namespace ColonyCouncil
                     var t = TimesTracker.Instance;
                     if (t != null)
                     {
+                        TimeRecord before = null;
                         foreach (var h in t.history)
                         {
                             if (h?.key == null || TimesDef.ByKey(h.key) == null) continue;
-                            var s = Shown(h.key, LastStage(h.marks), h.start, h.end, h.people, h.peopleName, h.picture, h.marks, h.came, false, h.ending);
-                            s.tip = s.name.CapitalizeFirst() + "\n" + s.span.CapitalizeFirst();
+                            var s = Shown(h.key, LastStage(h.marks), h.start, h.end, h.people, h.peopleName, h.picture, h.marks, h.came, false, h.ending, h.variant, h.cause, h.turn,
+                                h.turnTick, h.outcome, h.followed, before);
+                            string story = StoryLines(s);
+                            s.tip = s.name.CapitalizeFirst() + "\n" + s.span.CapitalizeFirst() + (story.NullOrEmpty() ? "" : "\n" + story);
                             list.Add(s);
+                            before = h;
                         }
                     }
                     if (cur != null) list.Add(cur);
@@ -547,8 +732,9 @@ namespace ColonyCouncil
             new TimeShown
             {
                 key = s.key, stage = stage, start = s.start, end = s.end, running = s.running, people = s.people, peopleName = s.peopleName, picture = s.picture, tone = s.tone,
-                stretches = s.stretches, came = s.came, name = s.name, span = s.span, ending = s.ending,
-                label = Word(TimesShowMath.PillKey(s.key, stage), s.peopleName) ?? s.label, tip = s.tip
+                stretches = s.stretches, came = s.came, name = s.name, span = s.span, ending = s.ending, variant = s.variant, cause = s.cause, why = s.why, outcome = s.outcome,
+                turnText = s.turnText, endText = s.endText, followed = s.followed, cameOf = s.cameOf, turnTick = s.turnTick,
+                label = PillWord(s.key, stage, s.variant == null ? null : TimesDef.ByKey(s.key)?.Variant(s.variant), s.outcome, s.people, s.peopleName, s.cause), tip = s.tip
             };
 
         // ================= The talk =================
@@ -563,8 +749,16 @@ namespace ColonyCouncil
             if (map == null || !Homes.IsHome(map)) return null;
             var d = Times.Now(out int stage);
             if (d == null || !Rand.Chance(TimesShowMath.SayChance(d.key, stage))) return null;
-            people = PeopleName(TimesTracker.Instance?.people, null);
-            return TimesShowMath.Tags(d.key, stage);
+            var t = TimesTracker.Instance;
+            people = PeopleName(t?.people, null);
+            return TimesShowMath.StoryTags(d.key, stage, t?.variant, t != null && t.turnTick >= 0 && stage == 1, stage == 2 ? t?.outcome : null);
+        }
+
+        /// <summary>What the time's cause named, for the talk's {CAUSE}.</summary>
+        public static string CauseNow()
+        {
+            var t = TimesTracker.Instance;
+            return t?.current == null ? null : CauseName(t.cause, t.Variant);
         }
 
         /// <summary>The time as the facts service tells it to visitors' and letters' lines: its key, stage and people; false for none.</summary>
@@ -577,6 +771,15 @@ namespace ColonyCouncil
             key = d.key;
             people = TimesTracker.Instance?.people;
             return true;
+        }
+
+        /// <summary>The time's story tags for the facts service: its cause, its turn, its ending (TimesShowMath.StoryTags beyond the time's and stage's).</summary>
+        public static string[] ToldStory()
+        {
+            var t = TimesTracker.Instance;
+            var d = Times.Now(out int stage);
+            if (t == null || d == null) return new string[0];
+            return TimesShowMath.StoryTags(d.key, stage, t.variant, t.turnTick >= 0 && stage == 1, stage == 2 ? t.outcome : null).Skip(TimesShowMath.Tags(d.key, stage).Length).ToArray();
         }
 
         // ================= The year letter =================

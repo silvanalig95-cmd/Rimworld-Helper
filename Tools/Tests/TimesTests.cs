@@ -13,11 +13,18 @@ using ColonyCouncil;
 /// heart; a stage that ends by what has happened, with a floor and a cap; the choice of the next time from the world, the
 /// last time and the colony's leaning, a quiet one now and then and chance turning it; Rise and Fall's trouble as the
 /// time; the eleven defs; the seams where the game and Rimfolk draw, each event leaned once; the settings, the words.
+/// The stories (docs/the-times-proposals.md, "Built: variants, storylines, sequences"; TimesStoryMath.cs): each time's causes
+/// as data, each reachable and the likeliest with its own reasons; their events in their order; the turning point; every
+/// storyline ending in one of its endings, each reachable; one time to the next weighted, never forced; the favourites'
+/// further lean within the setting's share, measured; what is saved.
 /// </summary>
 public static class TimesTests
 {
     /// <summary>The share of a typical draw that has nothing to do with the time, at each strength (worked out by <see cref="Run"/>, for its line).</summary>
     public static string Measured = "";
+
+    /// <summary>The favourites' further lean, measured the same way (worked out by <see cref="Run"/>, for its line).</summary>
+    public static string StoryMeasured = "";
 
     public static int Run(Action<bool, string> check)
     {
@@ -73,7 +80,7 @@ public static class TimesTests
 
         // The measure (the brief: the share with nothing to do with the times): a draw like the game's, a fifth of it the time's
         // own subject across its stages, a tenth a neighbour's at half, the time at its heart; and a narrow time and a wide one.
-        float Unthemed(TimesLean l, float ownShare, float neighbourShare)
+        float Unthemed(TimesLean l, float ownShare, float neighbourShare, bool far = false)
         {
             var pool = new List<(float w, float sw, string st)>();
             int total = 200;
@@ -92,7 +99,7 @@ public static class TimesTests
                 }
                 else ot += e.w;
             }
-            float lean = TimesMath.DrawLean(tb, tr, ot, l);
+            float lean = TimesMath.DrawLean(tb, tr, ot, l, far);
             float themed = 0f;
             foreach (var e in pool)
             {
@@ -302,6 +309,273 @@ public static class TimesTests
         C(!Regex.IsMatch(times + tracker + patches, @"\b(Tick|TickRare|TickLong|GameComponentTick)\s*\("), "no work on a tick of its own");
         foreach (var f in new[] { "current", "stage", "people", "god", "history", "seen", "leaning", "nextTick", "cameHeart" })
             C(tracker.Contains("ref " + f + ", \"" + f + "\""), "saved: " + f);
+
+        // ================= The stories: causes, turns, endings, one time to the next =================
+
+        var ci = System.Globalization.CultureInfo.InvariantCulture;
+        TimeVariant VariantOf(XElement li)
+        {
+            float F(string name, float dflt) => li.Element(name) == null ? dflt : float.Parse(li.Element(name)!.Value, ci);
+            List<string> L(string name) => li.Element(name)?.Elements("li").Select(x => x.Value).ToList() ?? new List<string>();
+            return new TimeVariant
+            {
+                key = (string)li.Element("key")!, weight = F("weight", 1f), seasons = L("seasons"), season = F("season", 1.5f), hardSeason = F("hardSeason", 0f),
+                situationKinds = L("situationKinds"), situation = F("situation", 2f), signals = L("signals"), signal = F("signal", 3f),
+                subjects = li.Element("subjects")?.Elements("li").Select(x => new TimeSubjectWeight { subject = (string)x.Element("subject")!, weight = float.Parse((string)x.Element("weight")!, ci) }).ToList()
+                           ?? new List<TimeSubjectWeight>(),
+                events = li.Element("events")?.Elements("li").Select(x => new TimeVariantEvent
+                {
+                    incident = (string)x.Element("incident")!, stage = (string?)x.Element("stage") ?? TimesMath.Heart,
+                    weight = x.Element("weight") == null ? 1f : float.Parse((string)x.Element("weight")!, ci)
+                }).ToList() ?? new List<TimeVariantEvent>(),
+                lengthMin = F("lengthMin", 1f), lengthMax = F("lengthMax", 1f), turnAt = (int)F("turnAt", 2f),
+                sign = (string?)li.Element("sign"), cause = (string?)li.Element("cause"), picture = (string?)li.Element("picture"), mods = L("mods")
+            };
+        }
+        List<TimeFollow> FollowsOf(XElement d) => d.Element("follows")?.Elements("li").Select(x => new TimeFollow
+        {
+            time = (string)x.Element("time")!, weight = float.Parse((string)x.Element("weight")!, ci), ending = (string?)x.Element("ending"),
+            fromVariant = (string?)x.Element("fromVariant"), variant = (string?)x.Element("variant")
+        }).ToList() ?? new List<TimeFollow>();
+        var variantsOf = defs.ToDictionary(d => (string)d.Element("key")!, d => d.Element("variants")?.Elements("li").Select(VariantOf).ToList() ?? new List<TimeVariant>());
+
+        // Its causes, as data.
+        C(variantsOf.All(kv => kv.Value.Count >= (kv.Key == TimesMath.Quiet ? 2 : 3)) && variantsOf.Values.Sum(v => v.Count) >= 36,
+            "every time has its causes, three or more (a quiet time two): " + string.Join(", ", variantsOf.Select(kv => kv.Key + " " + kv.Value.Count)));
+        bool causesOk = true;
+        var causeWhy = new List<string>();
+        foreach (var kv in variantsOf)
+            foreach (var v in kv.Value)
+            {
+                bool ok = TimesStoryMath.VariantKeyValid(v.key) && kv.Value.Count(x => x.key == v.key) == 1
+                          && v.signals.All(TimesStoryMath.IsSignal) && (v.sign == null || TimesStoryMath.SignKinds.Contains(v.sign))
+                          && (v.cause == null || TimesStoryMath.CauseKinds.Contains(v.cause)) && TimesStoryMath.PictureValid(v.picture)
+                          && v.seasons.All(TimesMath.Seasons.Contains) && v.subjects.All(s => subjectsAll.Contains(s.subject))
+                          && v.events.All(e => !string.IsNullOrEmpty(e.incident) && TimesMath.Stages.Contains(e.stage) && e.weight > 0f && e.weight <= 1f)
+                          && v.lengthMin >= 0.4f && v.lengthMax <= 2f && v.lengthMin <= v.lengthMax
+                          && (kv.Key == TimesMath.Quiet ? v.turnAt == 0 && v.events.Count == 0 && v.sign == null : v.turnAt >= 1);
+                if (!ok) causeWhy.Add(kv.Key + ":" + v.key);
+                causesOk &= ok;
+            }
+        C(causesOk, "each cause: its own key, its reasons from the save, its sign, what it names, its picture, its events at their stages, its length, a turn (a quiet time none): "
+                    + string.Join(", ", causeWhy));
+        var unordered = variantsOf.Where(kv => kv.Key != TimesMath.Quiet).SelectMany(kv => kv.Value.Where(v => v.events.Count < 2 || v.events.Select(e => e.stage).Distinct().Count() < 2).Select(v => kv.Key + ":" + v.key)).ToList();
+        C(unordered.Count == 0, "every cause orders its own events across its stages (what comes first and what follows from it): " + string.Join(", ", unordered));
+        C(variantsOf.Values.SelectMany(v => v).Count(v => v.sign != null) >= 5 && variantsOf[TimesMath.Beasts].Count(v => v.sign != null) >= 3,
+            "causes with a sign on the map as they begin (a dead animal, trampled brush, smoke), most of them the beasts'");
+
+        // Each cause reachable, and the likeliest when its own reasons are there.
+        bool reach = true, likeliest = true;
+        var notLikeliest = new List<string>();
+        foreach (var kv in variantsOf)
+        {
+            var vs = kv.Value;
+            var plainScores = vs.Select(v => (v.key, TimesStoryMath.VariantScore(v, 0, false, null, null, null))).ToList();
+            var got = new HashSet<string>();
+            for (int i = 0; i <= 1000; i++) got.Add(TimesStoryMath.ChooseVariant(plainScores, i / 1000f));
+            reach &= vs.All(v => got.Contains(v.key));
+            foreach (var v in vs)
+            {
+                int quarter = v.seasons.Count > 0 ? Array.IndexOf(TimesMath.Seasons, v.seasons[0]) : 0;
+                var scores = vs.Select(x => (x.key, TimesStoryMath.VariantScore(x, quarter, v.hardSeason > 0f, v.situationKinds, v.signals, null))).ToList();
+                float mine = scores.First(x => x.key == v.key).Item2;
+                if (scores.Any(x => x.key != v.key && x.Item2 > mine + 1e-4f))
+                {
+                    likeliest = false;
+                    notLikeliest.Add(kv.Key + ":" + v.key);
+                }
+            }
+        }
+        C(reach, "every cause can come with no reason at all (by its own weight)");
+        C(likeliest, "each cause is the likeliest of its time when its own reasons are in the save: " + string.Join(", ", notLikeliest));
+        var mad = variantsOf[TimesMath.Beasts].First(v => v.key == "madness");
+        C(TimesStoryMath.VariantScore(mad, 0, false, null, new[] { "madAnimal", "herdSick", "cold" }, null) == mad.weight + TimesStoryMath.MaxSignals * mad.signal
+          && TimesStoryMath.VariantScore(mad, 0, false, null, null, "madness") == TimesStoryMath.FollowVariantFactor * mad.weight
+          && TimesStoryMath.VariantScore(new TimeVariant { weight = 0f }, 0, false, null, null, null) > 0f && TimesStoryMath.VariantScore(null, 0, false, null, null, null) == 0f,
+            "a cause's reasons: its signals (two at most), more when the last time named it; never nothing");
+        C(TimesStoryMath.ChooseVariant(new List<(string, float)>(), 0.5f) == null && TimesStoryMath.ChooseVariant(new List<(string, float)> { ("a", 0f) }, 0.5f) == null
+          && TimesStoryMath.ChooseVariant(new List<(string, float)> { ("a", 1f), ("b", 3f) }, 0.1f) == "a" && TimesStoryMath.ChooseVariant(new List<(string, float)> { ("a", 1f), ("b", 3f) }, 0.9f) == "b",
+            "a cause by weight, none from nothing");
+
+        // Its events in its order, and its length.
+        C(TimesStoryMath.EventStage(mad, mad.events[0].incident) == mad.events[0].stage && TimesStoryMath.EventWeight(mad, mad.events[0].incident) > 0f
+          && TimesStoryMath.EventStage(mad, "NoSuchIncident") == null && TimesStoryMath.EventWeight(mad, "NoSuchIncident") == 0f && TimesStoryMath.EventWeight(null, "x") == 0f,
+            "a cause puts its own events at its own stages, and leaves the rest to the time's subjects");
+        bool lengthOk = true;
+        foreach (var v in variantsOf.Values.SelectMany(x => x))
+            foreach (float r in new[] { 0f, 0.5f, 1f })
+            {
+                float len = TimesStoryMath.Length(v, r);
+                lengthOk &= len >= v.lengthMin - 1e-4f && len <= v.lengthMax + 1e-4f;
+            }
+        var scaled = TimesStoryMath.Scaled(spec, 1.5f);
+        C(lengthOk && TimesStoryMath.Length(null, 0.5f) == 1f && scaled.floorDays == spec.floorDays && Math.Abs(scaled.capDays - spec.capDays * 1.5f) < 1e-4f
+          && Math.Abs(scaled.maxDays - spec.maxDays * 1.5f) < 1e-4f && ReferenceEquals(TimesStoryMath.Scaled(spec, 1f), spec),
+            "a story's length within its cause's, its stages' days and caps by it, its floor kept");
+        C(TimesMath.Reach(1f, "after", 1, true) == TimesStoryMath.TurnedReach && TimesMath.Reach(1f, "after", 1, false) == TimesMath.OtherReach
+          && TimesMath.Reach(1f, "early", 1, true) == TimesMath.OtherReach && TimesStoryMath.TurnedReach > TimesMath.OtherReach && TimesStoryMath.TurnedReach < 1f,
+            "once its story turned, its after's events come on more (the truce, the mourners, the salvage buyers)");
+        C(TimesMath.EventLean(100f, 1f) <= TimesStoryMath.MaxEventLean, "no event leaned past its most, whatever the draw");
+
+        // The turning point.
+        var heartSpec = new TimeStageSpec { floorDays = 3f, capDays = 25f };
+        C(!TimesStoryMath.TurnDue(2, 2, 0.5f, heartSpec, 1f) && TimesStoryMath.TurnDue(2, 2, 1.5f, heartSpec, 1f) && !TimesStoryMath.TurnDue(1, 2, 5f, heartSpec, 1f)
+          && TimesStoryMath.TurnDue(0, 2, 10f, heartSpec, 1f) && !TimesStoryMath.TurnDue(9, 0, 30f, heartSpec, 1f) && !TimesStoryMath.TurnDue(9, 2, 30f, null, 1f)
+          && !TimesStoryMath.TurnDue(0, 2, 10f, heartSpec, 1.5f) && !TimesStoryMath.TurnDue(2, 2, float.NaN, heartSpec, 1f),
+            "the turning point with the heart's events (a day in at least), else by the days, longer for a longer story; never for a quiet time");
+        bool turnOk = true;
+        foreach (var k in TimesMath.Keys)
+        {
+            turnOk &= TimesStoryMath.TurnOutcome(k, new TimeTally { fed = true, answers = 2, traded = 1 }) == TimesStoryMath.Held;
+            if (k != TimesMath.Quiet && k != TimesMath.Signs && k != TimesMath.Plenty && k != TimesMath.Peoples)
+                turnOk &= TimesStoryMath.TurnOutcome(k, new TimeTally { deaths = 1, fed = true, answers = 2, traded = 1 }) == TimesStoryMath.Hurt;
+        }
+        C(turnOk && TimesStoryMath.TurnOutcome(TimesMath.Sickness, new TimeTally { sick = 2 }) == TimesStoryMath.Hurt
+          && TimesStoryMath.TurnOutcome(TimesMath.Beasts, new TimeTally { raging = 1 }) == TimesStoryMath.Hurt && TimesStoryMath.TurnOutcome(TimesMath.Signs, new TimeTally()) == TimesStoryMath.Hurt,
+            "how the turn went, read from what happened: the colony held, or a death, the sick, the beasts on its land, the signs unanswered");
+
+        // Every storyline ends, each of its endings reachable, read from what happened.
+        var rngE = new Random(11);
+        string[] heartEnds = { TimesMath.EndCap, TimesMath.EndTruce, TimesMath.EndBeaten, TimesMath.EndFed, "quiet", "days", null };
+        string[] turns = { TimesStoryMath.Held, TimesStoryMath.Hurt, null };
+        bool endsAlways = true, endsAll = true;
+        var unreached = new List<string>();
+        foreach (var k in TimesMath.Keys)
+        {
+            var reached = new HashSet<string>();
+            for (int i = 0; i < 3000; i++)
+            {
+                var tally = new TimeTally
+                {
+                    deaths = rngE.Next(0, 3), raids = rngE.Next(0, 4), goodwill = rngE.Next(-20, 21), sick = rngE.Next(0, 4), raging = rngE.Next(0, 3), strange = rngE.Next(0, 3),
+                    fed = rngE.Next(2) == 0, answers = rngE.Next(0, 4), kind = rngE.Next(0, 4), traded = rngE.Next(0, 3)
+                };
+                string e = TimesStoryMath.Ending(k, heartEnds[rngE.Next(heartEnds.Length)], turns[rngE.Next(turns.Length)], tally);
+                endsAlways &= e != null && TimesStoryMath.EndingsOf(k).Contains(e);
+                reached.Add(e!);
+            }
+            var missing = TimesStoryMath.EndingsOf(k).Where(x => !reached.Contains(x)).ToList();
+            if (missing.Count > 0) unreached.Add(k + ":" + string.Join("/", missing));
+            endsAll &= missing.Count == 0 && TimesStoryMath.EndingsOf(k).Length >= (k == TimesMath.Quiet ? 1 : 2) && TimesStoryMath.GoodEnding(TimesStoryMath.EndingsOf(k)[0]);
+        }
+        C(endsAlways, "every story ends, in one of its own endings, whatever happened");
+        C(endsAll, "each ending can come, the first a good one, the rest the hard ones: " + string.Join(", ", unreached));
+        C(TimesStoryMath.Ending(TimesMath.War, TimesMath.EndTruce, null, new TimeTally()) == "peace" && TimesStoryMath.Ending(TimesMath.War, TimesMath.EndBeaten, null, new TimeTally { deaths = 2 }) == "beaten"
+          && TimesStoryMath.Ending(TimesMath.War, "quiet", TimesStoryMath.Held, new TimeTally()) == "stopped" && TimesStoryMath.Ending(TimesMath.War, "quiet", TimesStoryMath.Held, new TimeTally { deaths = 1 }) == "feud"
+          && TimesStoryMath.Ending(TimesMath.War, TimesMath.EndCap, TimesStoryMath.Held, new TimeTally()) == "feud",
+            "a war: peace only with a truce, beaten only when beaten, the raids stopped when no one died, else a feud");
+        C(TimesStoryMath.Ending(TimesMath.Sickness, TimesMath.EndCap, null, new TimeTally()) == "burnedout" && TimesStoryMath.Ending(TimesMath.Sickness, null, null, new TimeTally { deaths = 1 }) == "scar"
+          && TimesStoryMath.Ending(TimesMath.Beasts, null, null, new TimeTally { raging = 1 }) == "onestays" && TimesStoryMath.Ending(TimesMath.Beasts, null, null, new TimeTally { deaths = 1 }) == "costly"
+          && TimesStoryMath.Ending(TimesMath.Beasts, TimesMath.EndCap, null, new TimeTally()) == "movedon" && TimesStoryMath.Ending(TimesMath.Weather, null, null, new TimeTally { fed = false }) == "damage"
+          && TimesStoryMath.Ending(TimesMath.OldPowers, null, null, new TimeTally { strange = 1 }) == "mark",
+            "the favourites' endings say what the map showed: no one dead, a beast still on the land, the stores short, a strange thing still there");
+        C(!TimesStoryMath.GoodEnding("feud") && !TimesStoryMath.GoodEnding("scar") && !TimesStoryMath.GoodEnding("onestays") && TimesStoryMath.GoodEnding("stopped"), "the hard endings are not good ones");
+
+        // One time to the next: weighted, never forced.
+        var followsOf = defs.ToDictionary(d => (string)d.Element("key")!, FollowsOf);
+        bool followsValid = true;
+        var followWhy = new List<string>();
+        foreach (var kv in followsOf)
+            foreach (var f in kv.Value)
+            {
+                bool ok = (f.variant == null || variantsOf[f.time].Any(v => v.key == f.variant)) && (f.fromVariant == null || variantsOf[kv.Key].Any(v => v.key == f.fromVariant))
+                          && (f.ending == null || TimesStoryMath.EndingsOf(kv.Key).Contains(f.ending) || TimesMath.IsEnd(f.ending)) && f.weight > 0f && f.weight <= 2f;
+                if (!ok) followWhy.Add(kv.Key + ">" + f.time + ":" + f.variant);
+                followsValid &= ok;
+            }
+        C(followsValid, "each follow names a cause the next time has, after a cause or an ending this one has: " + string.Join(", ", followWhy));
+        var wf = followsOf[TimesMath.Weather];
+        C(TimesMath.FollowVariant(wf, TimesMath.Beasts, null, null, "winter") == "winter" && TimesMath.FollowVariant(wf, TimesMath.Beasts, null, null, "drought") == "fire"
+          && TimesMath.FollowVariant(wf, TimesMath.Beasts, null, null, "storms") == null && TimesMath.Follow(wf, TimesMath.Beasts, null, null, "winter") > TimesMath.Follow(wf, TimesMath.Beasts, null, null, "storms"),
+            "a long winter leads to the starving beasts, a drought to the beasts the fire drove out; a storm to neither");
+        C(TimesMath.FollowVariant(followsOf[TimesMath.HardYears], TimesMath.War, null, null, "harvest") == "famine"
+          && TimesMath.FollowVariant(followsOf[TimesMath.HardYears], TimesMath.Sickness, null, "lingers", "harvest") == "refugees"
+          && TimesMath.FollowVariant(followsOf[TimesMath.HardYears], TimesMath.Sickness, null, "eased", "harvest") == null,
+            "a hard year leads to a war over food, or to the refugees' sickness when the hunger lingered");
+        C(TimesMath.FollowVariant(followsOf[TimesMath.War], TimesMath.HardYears, null, "feud", "border") == "aftermath"
+          && TimesMath.FollowVariant(followsOf[TimesMath.War], TimesMath.Peoples, null, "beaten", "border") == "falling"
+          && TimesMath.FollowVariant(followsOf[TimesMath.War], TimesMath.Sickness, null, "feud", "border") == "refugees",
+            "a war leads to hard years or the refugees");
+        C(TimesMath.FollowVariant(followsOf[TimesMath.OldPowers], TimesMath.Signs, null, null, "ruins") == "dreams"
+          && TimesMath.Follow(followsOf[TimesMath.OldPowers], TimesMath.Signs, null, null, "ruins") >= 1.5f,
+            "signs after the ruins wake");
+        bool GoodEnd(string e) => TimesStoryMath.GoodEnding(e) || e == TimesMath.EndTruce || e == TimesMath.EndBeaten || e == TimesMath.EndSickWell || e == TimesMath.EndFed
+                                  || e == TimesMath.EndConditionsOver || e == TimesMath.EndBeastsCalm || e == TimesMath.EndStrangeCalm;
+        bool plentyAfterGood = followsOf.Where(kv => TimesStoryMath.Hard(kv.Key)).Count(kv => kv.Value.Any(f => f.time == TimesMath.Plenty && f.ending != null && TimesStoryMath.GoodEnding(f.ending))) >= 5
+                               && followsOf.Where(kv => TimesStoryMath.Hard(kv.Key)).All(kv => kv.Value.Where(f => f.time == TimesMath.Plenty && f.ending != null).All(f => GoodEnd(f.ending)));
+        C(plentyAfterGood, "plenty after a hard time that ended well, never one that ended badly");
+        C(TimesStoryMath.BadRun(2, TimesMath.War) == 3 && TimesStoryMath.BadRun(3, TimesMath.Plenty) == 0 && TimesStoryMath.BadRun(-1, TimesMath.Sky) == 1
+          && TimesStoryMath.QuietChance(0) == TimesMath.QuietChance && TimesStoryMath.QuietChance(1) == TimesMath.QuietChance && TimesStoryMath.QuietChance(3) > TimesStoryMath.QuietChance(2)
+          && TimesStoryMath.QuietChance(99) <= 0.6f && TimesStoryMath.MendingRun >= 2
+          && variantsOf[TimesMath.Quiet].Any(v => v.signals.Contains("badRun")),
+            "a quiet time likelier after a long run of hard ones (a time to mend), never certain");
+        // Weighted, not forced: a followed time is chosen more often, not always; a follow alone is a reason; the rest still come.
+        var cw = new TimeChooser { weight = 1f };
+        float followW = TimesMath.Follow(wf, TimesMath.Beasts, null, null, "winter");
+        var withFollow = new List<(string, float)> { ("beasts", TimesMath.Score(cw, 1f, followW, TimesTheme.LetThemCome)), ("sickness", TimesMath.Score(cw, 1f, 0f, TimesTheme.LetThemCome)), ("war", TimesMath.Score(cw, 1f, 0f, TimesTheme.LetThemCome)) };
+        var noFollow = new List<(string, float)> { ("beasts", TimesMath.Score(cw, 1f, 0f, TimesTheme.LetThemCome)), ("sickness", TimesMath.Score(cw, 1f, 0f, TimesTheme.LetThemCome)), ("war", TimesMath.Score(cw, 1f, 0f, TimesTheme.LetThemCome)) };
+        int bF = 0, bN = 0, others = 0, quietAfterRun = 0;
+        var rngF = new Random(5);
+        for (int i = 0; i < 6000; i++)
+        {
+            float q = (float)rngF.NextDouble(), t = (float)rngF.NextDouble(), p = (float)rngF.NextDouble();
+            string a = TimesMath.Choose(withFollow, "weather", q, t, p, TimesStoryMath.QuietChance(0)), b = TimesMath.Choose(noFollow, "weather", q, t, p, TimesStoryMath.QuietChance(0));
+            if (a == "beasts") bF++;
+            else if (a != TimesMath.Quiet) others++;
+            if (b == "beasts") bN++;
+            if (TimesMath.Choose(noFollow, "war", q, t, p, TimesStoryMath.QuietChance(4)) == TimesMath.Quiet) quietAfterRun++;
+        }
+        float shareF = bF / 6000f, shareN = bN / 6000f;
+        C(shareF > shareN * 1.3f && shareF < 0.75f && others > 600 && TimesMath.Score(cw, 0f, followW, TimesTheme.LetThemCome) > 0f && TimesMath.Score(cw, 0f, 0f, TimesTheme.LetThemCome) == 0f,
+            $"a winter's beasts weighted, not forced: {shareN * 100f:0}% of choices without the follow, {shareF * 100f:0}% with it, the others still come");
+        C(Math.Abs(quietAfterRun / 6000f - TimesStoryMath.QuietChance(4)) < 0.03f, $"after four hard times a quiet one about {TimesStoryMath.QuietChance(4) * 100f:0}% of the time");
+        C(TimesStoryMath.Linked("war", "war") && !TimesStoryMath.Linked(null, "war") && !TimesStoryMath.Linked("war", "sky"), "the track links a time to the one it came of");
+
+        // The favourites lean further (the player, 7 December 2026), measured on a draw like the game's, within the setting's share.
+        float uNarrowFar = Unthemed(TimesLean.Light, 0.08f, 0.04f, true), uTypFar = Unthemed(TimesLean.Light, 0.2f, 0.1f, true), uWideFar = Unthemed(TimesLean.Strong, 0.35f, 0.15f, true);
+        StoryMeasured = $"a narrow favourite (12% of the draw) at light: {(1f - uNarrow) * 100f:0}% of the draw from the time before, {(1f - uNarrowFar) * 100f:0}% now "
+                        + $"(a typical time {(1f - uLight) * 100f:0}%; the most light allows {TimesMath.MaxThemedShare(TimesLean.Light) * 100f:0}%)";
+        C(1f - uNarrowFar >= TimesMath.TargetShare(TimesLean.Light) - 0.04f && 1f - uNarrowFar <= TimesMath.MaxThemedShare(TimesLean.Light) + 1e-3f && uNarrowFar < uNarrow,
+            "a narrow favourite reaches about a typical time's share at light, never past the setting's: " + StoryMeasured);
+        C(Math.Abs(uTypFar - uLight) < 0.02f && uWideFar >= 1f - TimesMath.MaxThemedShare(TimesLean.Strong) - 1e-3f, "a time that already has its share leans no further for being a favourite");
+        bool farBounded = true;
+        var rngL = new Random(9);
+        for (int i = 0; i < 3000; i++)
+        {
+            var l = (TimesLean)(i % 4);
+            float tb = (float)rngL.NextDouble() * 80f, tr = tb * (float)rngL.NextDouble(), other = (float)rngL.NextDouble() * 120f;
+            float dl = TimesMath.DrawLean(tb, tr, other, l, true);
+            farBounded &= dl >= 1f && dl <= TimesStoryMath.MaxLeanFar(l) + 1e-4f && (l != TimesLean.Off || dl == 1f) && !float.IsNaN(dl);
+            float share = TimesMath.ThemedShare(tb + (dl - 1f) * tr, other), before = TimesMath.ThemedShare(tb, other);
+            farBounded &= share <= TimesMath.MostShare(before, l) + 1e-4f || share <= before + 1e-4f;
+        }
+        C(farBounded && TimesStoryMath.MaxLeanFar(TimesLean.Light) > TimesMath.MaxLean(TimesLean.Light) && TimesStoryMath.MaxLeanFar(TimesLean.Off) == 1f,
+            "the favourites' further lean never below 1, never past its most or the setting's share of a draw");
+        C(new[] { "weather", "oldpowers", "beasts", "sickness" }.All(k => (string?)Def(k).Element("leanFar") == "true") && defs.Count(d => (string?)d.Element("leanFar") == "true") == 4,
+            "the four favourites, and only they, lean further");
+
+        // Its words' keys and tags.
+        C(TimesStoryMath.VariantKey("beasts", "madness", "Why") == "CC_Times_V_beasts_madness_Why" && TimesStoryMath.CamePart(1) == "Came_heart" && TimesStoryMath.CamePart(-1) == "Came_heart"
+          && TimesStoryMath.TurnHowKey("war", TimesStoryMath.Hurt) == "CC_Times_TurnHow_war_hurt" && TimesStoryMath.EndingKey("war", "feud", "Pill") == "CC_Times_End_war_feud_Pill"
+          && TimesStoryMath.AgeKey("x", "tribal") == "x_tribal" && TimesStoryMath.AgeKey("x", null) == "x",
+            "its words' keys by the time, the cause and the part");
+        C(TimesStoryMath.VariantTag("beasts", "madness") == "time:beasts:madness" && TimesStoryMath.TurnedTag("war") == "time:war:turned" && TimesStoryMath.EndingTag("war", "feud") == "time:war:end:feud"
+          && TimesStoryMath.VariantTag("war", null) == null && !TimesStoryMath.VariantKeyValid("heart") && !TimesStoryMath.VariantKeyValid("end") && TimesStoryMath.VariantKeyValid("madness"),
+            "its talk's tags, a cause never named like a stage");
+        C(TimesStoryMath.StoryKeysFor(TimesMath.Quiet, new[] { "still" }).All(k => !k.Contains("Tell_early") && !k.Contains("_Turn") && !k.Contains("Came_after"))
+          && TimesStoryMath.StoryKeysFor(TimesMath.War, new[] { "border" }).Contains("CC_Times_End_war_stopped_Tell"),
+            "a quiet time is all heart: no opening, turn or ending of its own");
+
+        // Saved, and an older save loads as the plain form.
+        foreach (var f in new[] { "variant", "cause", "followed", "turn", "outcome", "turnTick" })
+            C(Regex.Matches(tracker, "ref " + f + ", \"" + f + "\"").Count == 2, "saved with the time and with each one past: " + f);
+        foreach (var f in new[] { "length", "deathsAt", "raidsAt", "goodwillAt", "badRun", "lastVariant", "lastOutcome" })
+            C(tracker.Contains("ref " + f + ", \"" + f + "\""), "saved: " + f);
+        C(tracker.Contains("Scribe_Values.Look(ref length, \"length\", 1f);") && tracker.Contains("Scribe_Values.Look(ref turnTick, \"turnTick\", -1);"),
+            "an older save: a time of the plain length with no turn yet");
+        C(Src("Story/Times/TimesSigns.cs").Contains("QuietWondersFx") && !Regex.IsMatch(Src("Story/Times/TimesSigns.cs") + Src("Story/Times/TimesCauses.cs"), @"\b(Tick|TickRare|TickLong|GameComponentTick)\s*\("),
+            "the signs on the map with Quiet Wonders' effects (the game's own without it), and no work on a tick");
+        C(!Regex.IsMatch(Src("Story/Times/TimesSigns.cs"), @"\b(Gods|GodBook|GodWill|God)\."), "a sign on the map is the land's, never a god's");
 
         // ================= The settings and words =================
 

@@ -140,14 +140,19 @@ namespace ColonyCouncil
         }
 
         /// <summary>
-        /// Now and then the time the region is in (Story/Times/TimesShow.cs): [time:war] and [time:war:heart], the people it
-        /// is about as {PEOPLE}; most hours not at all, so it stays talk among the rest.
+        /// Now and then the time the region is in (Story/Times/TimesShow.cs): [time:war] and [time:war:heart], its cause,
+        /// its turn and its ending ([time:beasts:madness], [time:war:turned], [time:war:end:feud]), the people it is about as
+        /// {PEOPLE} and what its cause named as {CAUSE}; most hours not at all, so it stays talk among the rest. Its story's
+        /// own lines (Rimfolk_Pool_SayTimesStories) come first where one fits.
         /// </summary>
         private static void TimesTalk(Map map)
         {
             var tags = TimesShow.SayTags(map, out string people);
             if (tags == null) return;
-            Add(TimesShow.SayPool, TimesShowMath.SayWeight, tags).args.Add((people ?? "").Named("PEOPLE"));
+            bool story = tags.Length > 2 && tags.Skip(2).Any(t => HasLines(TimesShow.StoryPool, t));
+            var said = Add(story ? TimesShow.StoryPool : TimesShow.SayPool, TimesShowMath.SayWeight, tags);
+            said.args.Add((people ?? "").Named("PEOPLE"));
+            said.args.Add((TimesShow.CauseNow() ?? "").Named("CAUSE"));
         }
 
         /// <summary>The strongest feeling, if it's strong: [feeling:Grief], bright or hard, and [about] when it has someone in it.</summary>

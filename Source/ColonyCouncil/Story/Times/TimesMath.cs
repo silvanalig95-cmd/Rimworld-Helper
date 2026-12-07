@@ -50,12 +50,19 @@ namespace ColonyCouncil
         public float weight = 1f;
     }
 
-    /// <summary>A time that may follow this one (A5), and how much more likely; only after it ended this way, when <see cref="ending"/> is set.</summary>
+    /// <summary>
+    /// A time that may follow this one (A5), and how much more likely: only after it ended this way, when <see cref="ending"/>
+    /// is set (what ended its heart, a truce or a beaten people, or how its story ended, TimesStoryMath.EndingsOf); only after
+    /// this cause of it, when <see cref="fromVariant"/> is; and with this cause for the next, when <see cref="variant"/> is
+    /// (a long winter brings the beasts that the winter starves). Softly: it weighs the next, never picks it.
+    /// </summary>
     public class TimeFollow
     {
         public string time;
         public float weight = 1f;
         public string ending;
+        public string fromVariant;
+        public string variant;
     }
 
     /// <summary>A lever of the systems on their own clock (StoryWaysMath's keys) the time raises, in one stage or all.</summary>
@@ -235,19 +242,30 @@ namespace ColonyCouncil
             return stage == 1 && (string.IsNullOrEmpty(eventStage) || eventStage == Any);
         }
 
-        /// <summary>How much of a draw's lean an event takes: by how much it belongs, all of it in its own stage, OtherReach in another; 0 for none.</summary>
-        public static float Reach(float subjectWeight, string eventStage, int stage)
+        /// <summary>
+        /// How much of a draw's lean an event takes: by how much it belongs, all of it in its own stage, OtherReach in another;
+        /// 0 for none. Once the story has turned (<paramref name="turned"/>, in its heart), its after's events take more of it
+        /// (TimesStoryMath.TurnedReach): the truce, the mourners, the salvage buyers come on as the story leans to its end.
+        /// </summary>
+        public static float Reach(float subjectWeight, string eventStage, int stage, bool turned = false)
         {
             if (Nan(subjectWeight) <= 0f || stage < 0) return 0f;
-            return Clamp01(subjectWeight) * (OfStage(eventStage, stage) ? 1f : OtherReach);
+            float r = OfStage(eventStage, stage) ? 1f : turned && stage == 1 && eventStage == After ? TimesStoryMath.TurnedReach : OtherReach;
+            return Clamp01(subjectWeight) * r;
         }
+
+        /// <summary>The most a draw leans, by the setting; further for the player's favourite times (<paramref name="far"/>, TimesStoryMath.MaxLeanFar).</summary>
+        public static float MaxLeanFor(TimesLean l, bool far) => far ? TimesStoryMath.MaxLeanFar(l) : MaxLean(l);
 
         /// <summary>
         /// One draw's lean: the time's events (<paramref name="themedBase"/> their weight, <paramref name="themedReach"/> their
         /// weight by their reach) brought to about the setting's share against the rest (<paramref name="other"/>), within
         /// MinLean and MaxLean, and then never past MaxThemedShare. 1 with the setting off or none of the time's events in it.
         /// </summary>
-        public static float DrawLean(float themedBase, float themedReach, float other, TimesLean l)
+        public static float DrawLean(float themedBase, float themedReach, float other, TimesLean l) => DrawLean(themedBase, themedReach, other, l, false);
+
+        /// <summary>One draw's lean, for a time that leans further when <paramref name="far"/> (the weather's year, the old powers, the beasts, sickness).</summary>
+        public static float DrawLean(float themedBase, float themedReach, float other, TimesLean l, bool far)
         {
             themedBase = Math.Max(0f, Nan(themedBase));
             themedReach = Math.Max(0f, Nan(themedReach));
@@ -255,7 +273,7 @@ namespace ColonyCouncil
             if (l == TimesLean.Off || themedBase <= 0f || themedReach <= 0f) return 1f;
             float t = TargetShare(l);
             float lean = other <= 0f ? MinLean(l) : 1f + (t / (1f - t) * other - themedBase) / themedReach;
-            lean = Math.Max(MinLean(l), Math.Min(MaxLean(l), Nan(lean, 1f)));
+            lean = Math.Max(MinLean(l), Math.Min(MaxLeanFor(l, far), Nan(lean, 1f)));
             float k = CapShare(themedBase, themedBase + (lean - 1f) * themedReach, other, MostShare(ThemedShare(themedBase, other), l));
             return 1f + (lean - 1f) * k;
         }
@@ -267,7 +285,8 @@ namespace ColonyCouncil
         public static float MostShare(float baseShare, TimesLean l) => l == TimesLean.Off ? 0f : Math.Min(0.95f, Math.Max(MaxThemedShare(l), Clamp01(baseShare) + MinGain));
 
         /// <summary>An event's lean in a draw: its reach of the draw's lean (1 for one with nothing to do with the time).</summary>
-        public static float EventLean(float drawLean, float reach) => Math.Max(1f, Math.Min(4f, 1f + (Math.Max(1f, Nan(drawLean, 1f)) - 1f) * Clamp01(reach)));
+        public static float EventLean(float drawLean, float reach) =>
+            Math.Max(1f, Math.Min(TimesStoryMath.MaxEventLean, 1f + (Math.Max(1f, Nan(drawLean, 1f)) - 1f) * Clamp01(reach)));
 
         /// <summary>
         /// The share of the lean that stays in one draw so the time's events keep to <paramref name="max"/> of it: 1 for all of
@@ -519,15 +538,40 @@ namespace ColonyCouncil
             c?.playerLean != null && theme != TimesTheme.LetThemCome && c.playerLean.Contains(theme.ToString());
 
         /// <summary>How much more the time that just ended calls this one (A5): its follows' weight for it, by how it ended.</summary>
-        public static float Follow(IList<TimeFollow> follows, string key, string ending)
+        public static float Follow(IList<TimeFollow> follows, string key, string ending) => Follow(follows, key, ending, null, null);
+
+        /// <summary>
+        /// How much more the time that just ended calls this one: its follows' weight for it, by what ended its heart
+        /// (<paramref name="ending"/>), how its story ended (<paramref name="outcome"/>) and its cause (<paramref name="lastVariant"/>).
+        /// </summary>
+        public static float Follow(IList<TimeFollow> follows, string key, string ending, string outcome, string lastVariant)
         {
             if (follows == null || key == null) return 0f;
             float f = 0f;
             foreach (var x in follows)
-                if (x != null && x.time == key && (string.IsNullOrEmpty(x.ending) || x.ending == ending))
+                if (Fits(x, key, ending, outcome, lastVariant))
                     f = Math.Max(f, Math.Max(0f, x.weight));
             return f;
         }
+
+        /// <summary>The cause the last time's follows give the next one (the strongest that names one), or null.</summary>
+        public static string FollowVariant(IList<TimeFollow> follows, string key, string ending, string outcome, string lastVariant)
+        {
+            if (follows == null || key == null) return null;
+            string v = null;
+            float best = 0f;
+            foreach (var x in follows)
+                if (!string.IsNullOrEmpty(x?.variant) && Fits(x, key, ending, outcome, lastVariant) && x.weight > best)
+                {
+                    best = x.weight;
+                    v = x.variant;
+                }
+            return v;
+        }
+
+        private static bool Fits(TimeFollow x, string key, string ending, string outcome, string lastVariant) =>
+            x != null && x.time == key && (string.IsNullOrEmpty(x.ending) || x.ending == ending || x.ending == outcome)
+            && (string.IsNullOrEmpty(x.fromVariant) || x.fromVariant == lastVariant);
 
         /// <summary>A time's weight in the choice: nothing without a reason or a lead from the last; else its own weight and its reasons, the last one's lead, the setting's lean.</summary>
         public static float Score(TimeChooser c, float reason, float follow, TimesTheme theme)
@@ -542,10 +586,14 @@ namespace ColonyCouncil
         /// The next time: now and then a quiet one (never two running); else by weight among those with a reason, chance now and
         /// then picking any of them whatever its weight; a quiet one when none has a reason. The rolls are 0 to 1.
         /// </summary>
-        public static string Choose(IList<(string key, float score)> candidates, string last, float quietRoll, float turnRoll, float pickRoll)
+        public static string Choose(IList<(string key, float score)> candidates, string last, float quietRoll, float turnRoll, float pickRoll) =>
+            Choose(candidates, last, quietRoll, turnRoll, pickRoll, QuietChance);
+
+        /// <summary>The next time, a quiet one coming at <paramref name="quietChance"/> (more after a long run of hard ones, TimesStoryMath.QuietChance).</summary>
+        public static string Choose(IList<(string key, float score)> candidates, string last, float quietRoll, float turnRoll, float pickRoll, float quietChance)
         {
             bool lastQuiet = last == Quiet;
-            if (!lastQuiet && quietRoll < QuietChance) return Quiet;
+            if (!lastQuiet && quietRoll < quietChance) return Quiet;
             var may = new List<(string key, float score)>();
             if (candidates != null)
                 foreach (var c in candidates)

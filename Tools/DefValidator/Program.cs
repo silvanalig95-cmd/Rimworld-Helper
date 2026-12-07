@@ -510,8 +510,8 @@ wishPh.UnionWith(new[]
     "FAVOURFOR", "PROMISEDTO", "CLAIMON", "DEBTTO", "FEALTYTO", "GRUDGEAGAINST", "HONOURTO", "FAVOURWHY",
     // A pact or a truce with their people (Diplomacy/FactsPacts.cs): the people it is with.
     "PACTWITH", "TRUCEWITH",
-    // The people a time the region is in is about (Text/Facts/FactsWorld.cs, TimesTold).
-    "TIMEPEOPLE",
+    // The people a time the region is in is about, and what its cause named (Text/Facts/FactsWorld.cs, TimesTold).
+    "TIMEPEOPLE", "TIMECAUSE",
     // Captives and envoys (Diplomacy/FactsRansom.cs): the home that held them, their envoy here, the colony's at their town.
     "CAPTOR", "ENVOY", "OURENVOY",
     // Feasts with guests (Diplomacy/FactsFeast.cs): the colony's feast in its words, the champion of the day.
@@ -638,6 +638,9 @@ wishPh.UnionWith(new[] { "FIELD", "INSTRUMENT", "BIRDS" });
 wishPh.Add("YEAR");
 // A tree not of this land (Nature/StrangeTreeCouncil.cs, DilemmaContextStrangeTree): the land trees like it grow wild in.
 wishPh.Add("LAND");
+// The times' stories (Immersion/StateSpeech.cs, Rimfolk_Pool_SayTimesStories): what the running time's cause named, a town,
+// a people, the great beast or the animal found dead.
+wishPh.Add("CAUSE");
 // The living land's ties (Nature/TiesCouncil.cs, TiesContext): what the land's record shows, in its own words ({FIELD},
 // {TREE}, {CROP}, {SEASON}, {WAY} and {SILVER} are above).
 wishPh.Add("TREND");

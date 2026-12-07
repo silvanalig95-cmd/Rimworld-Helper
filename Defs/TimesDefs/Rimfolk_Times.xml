@@ -9,7 +9,13 @@
        times may follow it (follows); and the levers of the systems on their own clock it raises (raises, StoryWaysMath's
        keys; never above 1 on something that hurts). Its lines are what people across the region say while it runs, in
        plain words. The gods' time is a thin lean and only "people speak of signs" (the gods are unseen). The weather's
-       year, the old powers, the beasts and sickness are the ones the player cares about most (6 December 2026). -->
+       year, the old powers, the beasts and sickness are the ones the player cares about most (6 December 2026): they lean
+       further (leanFar), so a narrow time reaches about a wide one's share. Each time has its causes (variants, the player,
+       7 December 2026: "why certain things happen, and ... in what sequence and order"): what the save gives as its reason
+       (signals, the season, a world event), which of its events lean and at which stage (its own order: the first mad
+       animal early, the pack at the heart), how long its story runs, what is seen of it on the map as it begins (sign),
+       what it names (cause) and its picture. Its follows can name the cause the next time takes (variant) and lead on only
+       after a cause or an ending of this one (fromVariant, ending). Their words: Languages/English/Keyed/Rimfolk_Times_Stories.xml. -->
 
   <!-- ===================== A time of signs ===================== -->
 
@@ -42,7 +48,63 @@
       <li><time>plenty</time><weight>1</weight></li>
       <li><time>oldpowers</time><weight>0.5</weight></li>
       <li><time>peoples</time><weight>0.5</weight></li>
+      <li><time>plenty</time><weight>1.2</weight><ending>answered</ending><variant>harvest</variant></li>
     </follows>
+    <variants>
+      <li>
+        <!-- Signs in the sky: a comet or an eclipse first, then the strangers and riddles people take for meant; after, the pilgrims home. -->
+        <key>sky</key>
+        <signals><li>comet</li><li>skyLights</li></signals>
+        <subjects><li><subject>gods</subject><weight>0.6</weight></li><li><subject>faith</subject><weight>0.4</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_Comet</incident><stage>early</stage></li>
+          <li><incident>Eclipse</incident><stage>early</stage></li>
+          <li><incident>Aurora</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_Eclipse</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_GodStranger</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_GodRiddle</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_PilgrimsReturn</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>glyph:Star</picture>
+      </li>
+      <li>
+        <!-- Shared dreams: people dream of the same place first, then the watch and the offerings; after, the pilgrimage. -->
+        <key>dreams</key>
+        <signals><li>dreams</li></signals>
+        <subjects><li><subject>gods</subject><weight>0.6</weight></li><li><subject>faith</subject><weight>0.4</weight></li></subjects>
+        <events>
+          <li><incident>Rimfolk_Storyline_DreamPlace</incident><stage>early</stage></li>
+          <li><incident>Council_Story_Prophet</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Storyline_DreamOffering</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Storyline_DreamWatch</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_Pilgrimage</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>1</turnAt>
+        <picture>glyph:Dream</picture>
+      </li>
+      <li>
+        <!-- The land shows signs: a strange tree, an omen beast first, then the hurt beast and the bargains people take for a hand at work; after, the pilgrims to the place. -->
+        <key>land</key>
+        <signals><li>landSigns</li><li>herdsMoving</li></signals>
+        <subjects><li><subject>gods</subject><weight>0.6</weight></li><li><subject>faith</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>AnimaTreeSpawn</incident><stage>early</stage></li>
+          <li><incident>GauranlenPodSpawn</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_OmenBeast</incident><stage>early</stage></li>
+          <li><incident>ThrumboPasses</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_GodHurtBeast</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_GodBargain</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_AnimaPilgrims</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_OldShrine</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1.1</lengthMax>
+        <turnAt>1</turnAt>
+        <picture>glyph:WevFaith</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== War with a people ===================== -->
@@ -76,6 +138,11 @@
       <li><time>sickness</time><weight>0.6</weight></li>
       <li><time>plenty</time><weight>1</weight><ending>truce</ending></li>
       <li><time>peoples</time><weight>1.5</weight><ending>beaten</ending></li>
+      <li><time>hardyears</time><weight>1.3</weight><variant>aftermath</variant></li>
+      <li><time>peoples</time><weight>1.3</weight><ending>feud</ending><variant>falling</variant></li>
+      <li><time>sickness</time><weight>1</weight><ending>feud</ending><variant>refugees</variant></li>
+      <li><time>plenty</time><weight>1.2</weight><ending>peace</ending><variant>roads</variant></li>
+      <li><time>peoples</time><weight>1.5</weight><ending>beaten</ending><variant>falling</variant></li>
     </follows>
     <raises>
       <li><key>letters</key><factor>1.2</factor><stage>early</stage></li>
@@ -88,6 +155,90 @@
       <li><key>traders</key><factor>0.85</factor><stage>heart</stage></li>
     </raises>
     <threatTilt>1.2</threatTilt>
+    <variants>
+      <li>
+        <!-- The colony killed some of theirs: they come to avenge their dead. Raids from them first, then their war bands; after, the ransom, the apology or the mourners. -->
+        <key>vengeance</key>
+        <signals><li>theirDead</li><li>raidedUs</li></signals>
+        <subjects><li><subject>war</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_WarBandNear</incident><stage>early</stage></li>
+          <li><incident>Council_Story_Feud</incident><stage>early</stage></li>
+          <li><incident>RaidEnemy</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_VendettaBand</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_NemesisReturns</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_VendettaApology</incident><stage>after</stage></li>
+          <li><incident>Council_Evt_VendettaRansom</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_OtherSideMourners</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.9</lengthMin><lengthMax>1.2</lengthMax>
+        <turnAt>2</turnAt>
+        <cause>people</cause>
+        <picture>people</picture>
+      </li>
+      <li>
+        <!-- Their land and the colony's meet: a quarrel over the ground between, near their town. Patrols and disputes first, then raids and ambushes; after, the peacemaker. -->
+        <key>border</key>
+        <signals><li>near</li></signals>
+        <subjects><li><subject>war</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_Dispute</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_WatchPatrol</incident><stage>early</stage></li>
+          <li><incident>RaidEnemy</incident><stage>heart</stage></li>
+          <li><incident>Ambush</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_WarCamp</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Peacemaker</incident><stage>after</stage></li>
+          <li><incident>Council_Evt_Envoy</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1.1</lengthMax>
+        <turnAt>2</turnAt>
+        <sign>smoke</sign>
+        <cause>people</cause>
+        <picture>people</picture>
+      </li>
+      <li>
+        <!-- Hunger drives them: a bad year in their land. Demands and tribute first, then raids for food; after, relief and the old debts. -->
+        <key>famine</key>
+        <situationKinds><li>hunger</li><li>scarcity</li><li>drought</li><li>winterkill</li></situationKinds>
+        <signals><li>hunger</li></signals>
+        <subjects><li><subject>war</subject><weight>0.6</weight></li><li><subject>hunger</subject><weight>0.4</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_Tribute</incident><stage>early</stage></li>
+          <li><incident>CaravanDemand</incident><stage>early</stage></li>
+          <li><incident>RaidEnemy</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Storyline_RaidersRaid</incident><stage>heart</stage></li>
+          <li><incident>ProtectionFee</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Relief</incident><stage>after</stage></li>
+          <li><incident>Council_Evt_OldDebt</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>2</turnAt>
+        <cause>people</cause>
+        <picture>people</picture>
+        <raises><li><key>camps</key><factor>0.8</factor><stage>heart</stage></li></raises>
+      </li>
+      <li>
+        <!-- A new leader among them wants a name: sellswords and marching companies first, then the war band at the colony; after, the old soldiers and an old enemy's peace. -->
+        <key>warlord</key>
+        <situationKinds><li>son</li><li>head</li><li>claims</li><li>levy</li><li>war</li></situationKinds>
+        <signals><li>newLeader</li><li>warAbroad</li></signals>
+        <subjects><li><subject>war</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Rimfolk_Evt_CompanyMarch</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_BannerHire</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_Deserter</incident><stage>early</stage></li>
+          <li><incident>RaidEnemy</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_WarCamp</incident><stage>heart</stage></li>
+          <li><incident>SrFactionWar</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_OldEnemyPeace</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_OldSoldier</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>1</lengthMin><lengthMax>1.3</lengthMax>
+        <turnAt>3</turnAt>
+        <cause>people</cause>
+        <picture>people</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== The sky falls ===================== -->
@@ -117,12 +268,75 @@
       <li><time>plenty</time><weight>0.8</weight></li>
       <li><time>war</time><weight>0.6</weight></li>
       <li><time>oldpowers</time><weight>0.6</weight></li>
+      <li><time>plenty</time><weight>1.2</weight><ending>salvage</ending><variant>roads</variant></li>
+      <li><time>oldpowers</time><weight>1</weight><fromVariant>battle</fromVariant><variant>machines</variant></li>
+      <li><time>signs</time><weight>0.8</weight><fromVariant>meteors</fromVariant><variant>sky</variant></li>
     </follows>
     <raises>
       <li><key>letters</key><factor>1.1</factor><stage>early</stage></li>
       <li><key>camps</key><factor>1.3</factor><stage>after</stage></li>
       <li><key>traders</key><factor>1.3</factor><stage>after</stage></li>
     </raises>
+    <variants>
+      <li>
+        <!-- A comet's tail: the comet first, then the falling stones and star iron; after, the buyers. -->
+        <key>meteors</key>
+        <situationKinds><li>comet</li><li>stars</li></situationKinds>
+        <signals><li>comet</li><li>skyLights</li></signals>
+        <subjects><li><subject>sky</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_Comet</incident><stage>early</stage></li>
+          <li><incident>VGE_Comet</incident><stage>early</stage></li>
+          <li><incident>MeteoriteImpact</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Starfall</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_StarIron</incident><stage>heart</stage></li>
+          <li><incident>VEE_MeteoriteShower</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_BountyOffer</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>glyph:Star</picture>
+      </li>
+      <li>
+        <!-- A ship broke up above: a signal first, then the pieces, pods and cargo fall; after, the salvagers. -->
+        <key>wreck</key>
+        <situationKinds><li>wreck</li><li>orbit</li></situationKinds>
+        <signals><li>wreck</li></signals>
+        <subjects><li><subject>sky</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_Signal</incident><stage>early</stage></li>
+          <li><incident>ShipChunkDrop</incident><stage>heart</stage></li>
+          <li><incident>ShuttleCrashed</incident><stage>heart</stage></li>
+          <li><incident>RefugeePodCrash</incident><stage>heart</stage></li>
+          <li><incident>ResourcePodCrash</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_LostCargo</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_FleetSalvage</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_EnclaveSalvage</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1.1</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>thing:ShipChunk</picture>
+      </li>
+      <li>
+        <!-- A fight high above: a downed drone first, then the broken ships and what they carried; after, the salvage. -->
+        <key>battle</key>
+        <situationKinds><li>sky</li></situationKinds>
+        <signals><li>mechs</li><li>warAbroad</li></signals>
+        <subjects><li><subject>sky</subject><weight>0.6</weight></li><li><subject>war</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_CrashedDrone</incident><stage>early</stage></li>
+          <li><incident>VEE_SpaceBattle</incident><stage>heart</stage></li>
+          <li><incident>DefoliatorShipPartCrash</incident><stage>heart</stage></li>
+          <li><incident>PsychicEmanatorShipPartCrash</incident><stage>heart</stage></li>
+          <li><incident>MechCluster</incident><stage>heart</stage><weight>0.6</weight></li>
+          <li><incident>RefugeePodCrash</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_FleetSalvage</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.7</lengthMin><lengthMax>0.9</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>glyph:Raid</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== Hard years ===================== -->
@@ -155,6 +369,10 @@
       <li><time>sickness</time><weight>1</weight></li>
       <li><time>war</time><weight>0.6</weight></li>
       <li><time>peoples</time><weight>0.5</weight></li>
+      <li><time>war</time><weight>1</weight><variant>famine</variant></li>
+      <li><time>sickness</time><weight>1.2</weight><ending>lingers</ending><variant>refugees</variant></li>
+      <li><time>plenty</time><weight>1.6</weight><ending>eased</ending><variant>harvest</variant></li>
+      <li><time>peoples</time><weight>1</weight><ending>lingers</ending><variant>falling</variant></li>
     </follows>
     <raises>
       <li><key>camps</key><factor>1.15</factor><stage>heart</stage></li>
@@ -163,6 +381,67 @@
       <li><key>feasts</key><factor>0.7</factor><stage>heart</stage></li>
       <li><key>traders</key><factor>1.2</factor><stage>after</stage></li>
     </raises>
+    <variants>
+      <li>
+        <!-- The harvest failed: blight, frost or drought in the fields first, then the stores run short; after, the first good harvest and the seed grain. -->
+        <key>harvest</key>
+        <seasons><li>summer</li><li>autumn</li></seasons>
+        <season>1.5</season>
+        <situationKinds><li>drought</li><li>winterkill</li><li>seedcorn</li></situationKinds>
+        <signals><li>blight</li><li>cold</li><li>dryLand</li></signals>
+        <subjects><li><subject>hunger</subject><weight>0.6</weight></li><li><subject>land</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>CropBlight</incident><stage>early</stage></li>
+          <li><incident>Drought</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_LastField</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_StoresShort</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Pests</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_RationPost</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_After_FirstHarvest</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Mission_SeedGrain</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>1</lengthMin><lengthMax>1.2</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>thing:RawPotatoes</picture>
+      </li>
+      <li>
+        <!-- The roads closed and trade dried up: no caravans first, then the shortages and the beggars; after, relief and a far market. -->
+        <key>dearth</key>
+        <situationKinds><li>coin</li><li>embargo</li><li>rats</li></situationKinds>
+        <signals><li>noTrade</li></signals>
+        <subjects><li><subject>hunger</subject><weight>0.6</weight></li><li><subject>trade</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>Rimfolk_Evt_RoadToll</incident><stage>early</stage></li>
+          <li><incident>Council_Mission_Provisions</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_RationJoin</incident><stage>heart</stage></li>
+          <li><incident>GiveQuest_Beggars</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Relief</incident><stage>after</stage></li>
+          <li><incident>Council_Evt_FarMarket</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>glyph:WevRoads</picture>
+        <raises><li><key>traders</key><factor>0.7</factor><stage>heart</stage></li></raises>
+      </li>
+      <li>
+        <!-- The war left the land poor: burned farms first, then the hungry and the homeless; after, the rebuilding. -->
+        <key>aftermath</key>
+        <signals><li>afterWar</li><li>theirDead</li></signals>
+        <subjects><li><subject>hunger</subject><weight>0.6</weight></li><li><subject>peoples</subject><weight>0.2</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_BurnedOut</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_HomeLost</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_StoresShort</incident><stage>heart</stage></li>
+          <li><incident>GiveQuest_Beggars</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_RationPost</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_BridgeWork</incident><stage>after</stage></li>
+          <li><incident>Council_Mission_Rebuild</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>glyph:WevHardship</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== Sickness ===================== -->
@@ -198,6 +477,9 @@
       <li><time>hardyears</time><weight>0.6</weight></li>
       <li><time>peoples</time><weight>0.5</weight></li>
       <li><time>plenty</time><weight>0.6</weight><ending>sickWell</ending></li>
+      <li><time>signs</time><weight>1.2</weight><ending>scar</ending><variant>dreams</variant></li>
+      <li><time>plenty</time><weight>1</weight><ending>burnedout</ending><variant>roads</variant></li>
+      <li><time>hardyears</time><weight>1</weight><fromVariant>herds</fromVariant><variant>harvest</variant></li>
     </follows>
     <raises>
       <li><key>letters</key><factor>1.1</factor><stage>early</stage></li>
@@ -205,6 +487,107 @@
       <li><key>camps</key><factor>0.85</factor><stage>heart</stage></li>
       <li><key>feasts</key><factor>0.7</factor><stage>heart</stage></li>
     </raises>
+    <leanFar>true</leanFar>
+    <variants>
+      <li>
+        <!-- The cold and wet months bring the fevers and coughs: colds first, then the fever proper; after, those it mended. -->
+        <key>season</key>
+        <seasons><li>autumn</li><li>winter</li></seasons>
+        <season>2</season>
+        <hardSeason>1.5</hardSeason>
+        <signals><li>cold</li><li>wetLand</li></signals>
+        <subjects><li><subject>sickness</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Council_Ail_Inc_HeadCold</incident><stage>early</stage></li>
+          <li><incident>Council_Ail_Inc_ChestCold</incident><stage>early</stage></li>
+          <li><incident>Disease_Flu</incident><stage>heart</stage></li>
+          <li><incident>Council_Ail_Inc_Tuberculosis</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_SickRoom</incident><stage>heart</stage></li>
+          <li><incident>Council_Story_FeverMended</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>1</turnAt>
+        <picture>medicine</picture>
+      </li>
+      <li>
+        <!-- A trading caravan brought it from a sick town: word of the sick town first, then the plague at home; after, the thanks and the former patients. -->
+        <key>roads</key>
+        <situationKinds><li>sickness</li><li>dancing</li></situationKinds>
+        <signals><li>caravan</li><li>sickRoads</li></signals>
+        <subjects><li><subject>sickness</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Council_Story_Fever</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_NeighborsSick</incident><stage>early</stage></li>
+          <li><incident>Disease_Plague</incident><stage>heart</stage></li>
+          <li><incident>Disease_Flu</incident><stage>heart</stage></li>
+          <li><incident>Council_Ail_Inc_Measles</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_PlagueYear</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_After_PlagueThanks</incident><stage>after</stage></li>
+          <li><incident>Council_Evt_FormerPatient</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.9</lengthMin><lengthMax>1.2</lengthMax>
+        <turnAt>1</turnAt>
+        <cause>sickTown</cause>
+        <picture>medicine</picture>
+        <raises><li><key>traders</key><factor>0.8</factor><stage>heart</stage></li></raises>
+      </li>
+      <li>
+        <!-- Bad water: a well gone foul or low. The water first, then the gut sicknesses; after, the well cleared. -->
+        <key>well</key>
+        <situationKinds><li>wells</li><li>lowwater</li></situationKinds>
+        <signals><li>wells</li><li>dryLand</li></signals>
+        <subjects><li><subject>sickness</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Rimfolk_Storyline_WellWater</incident><stage>early</stage></li>
+          <li><incident>Council_Ail_Inc_Cholera</incident><stage>heart</stage></li>
+          <li><incident>Disease_GutWorms</incident><stage>heart</stage></li>
+          <li><incident>Council_Ail_Inc_StomachBug</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_R11W_Mission_WellSilt</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Storyline_WellRefugees</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.7</lengthMin><lengthMax>0.9</lengthMax>
+        <turnAt>1</turnAt>
+        <picture>wx:WxDrop</picture>
+      </li>
+      <li>
+        <!-- Sick people fleeing a town in trouble carry it: the sick strangers first, then the sickness among the colony; after, the debt repaid. -->
+        <key>refugees</key>
+        <situationKinds><li>exile</li><li>trek</li></situationKinds>
+        <signals><li>refugees</li><li>townsFalling</li></signals>
+        <subjects><li><subject>sickness</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_HospitalPatient</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_WoundedStranger</incident><stage>early</stage></li>
+          <li><incident>Disease_Plague</incident><stage>heart</stage></li>
+          <li><incident>Disease_Malaria</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_FieldSickhouse</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Mission_Healer</incident><stage>heart</stage></li>
+          <li><incident>Council_Story_FeverRepaid</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.9</lengthMin><lengthMax>1.1</lengthMax>
+        <turnAt>1</turnAt>
+        <cause>fallingTown</cause>
+        <picture>medicine</picture>
+      </li>
+      <li>
+        <!-- A sickness among the animals: a sick herd first (a dead one found at the edge of the land), then it reaches the colony's own; after, the animal doctor. -->
+        <key>herds</key>
+        <signals><li>herdSick</li><li>madAnimal</li></signals>
+        <subjects><li><subject>sickness</subject><weight>0.5</weight></li><li><subject>beasts</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_SickHerd</incident><stage>early</stage></li>
+          <li><incident>Disease_AnimalFlu</incident><stage>heart</stage></li>
+          <li><incident>Disease_AnimalPlague</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Mission_SickAnimal</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_Vet</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_R10P_BeastDoctor</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>1</turnAt>
+        <sign>carcass</sign>
+        <picture>beast</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== The beasts ===================== -->
@@ -240,12 +623,107 @@
       <li><time>hardyears</time><weight>0.6</weight></li>
       <li><time>sickness</time><weight>0.5</weight></li>
       <li><time>weather</time><weight>0.4</weight></li>
+      <li><time>sickness</time><weight>1</weight><fromVariant>madness</fromVariant><variant>herds</variant></li>
+      <li><time>plenty</time><weight>1.2</weight><ending>movedon</ending><variant>harvest</variant></li>
+      <li><time>signs</time><weight>0.8</weight><fromVariant>great</fromVariant><variant>land</variant></li>
     </follows>
     <raises>
       <li><key>beasts</key><factor>1.5</factor></li>
       <li><key>camps</key><factor>1.2</factor><stage>heart</stage></li>
       <li><key>traders</key><factor>1.2</factor><stage>after</stage></li>
     </raises>
+    <leanFar>true</leanFar>
+    <variants>
+      <li>
+        <!-- A sickness among the animals turns them mad: one mad animal first, then the packs; it burns out once the sick ones are dead. -->
+        <key>madness</key>
+        <signals><li>madAnimal</li><li>herdSick</li></signals>
+        <subjects><li><subject>beasts</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>AnimalInsanitySingle</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_SickHerd</incident><stage>early</stage></li>
+          <li><incident>ManhunterPack</incident><stage>heart</stage></li>
+          <li><incident>AnimalInsanityMass</incident><stage>heart</stage></li>
+          <li><incident>FrenziedAnimals</incident><stage>heart</stage></li>
+          <li><incident>PW_PokemonManhunterPack</incident><stage>heart</stage><weight>0.6</weight></li>
+          <li><incident>Rimfolk_Evt_FenceDown</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_PeltBuyer</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>1</turnAt>
+        <sign>carcass</sign>
+        <picture>beast</picture>
+      </li>
+      <li>
+        <!-- A hard winter starves the predators: they take the herds first, then come for people; it ends with the thaw. -->
+        <key>winter</key>
+        <seasons><li>winter</li></seasons>
+        <season>2.5</season>
+        <hardSeason>2</hardSeason>
+        <signals><li>cold</li></signals>
+        <subjects><li><subject>beasts</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_PenRaider</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_WildAtPens</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_R8E_HungryInSnow</incident><stage>early</stage></li>
+          <li><incident>ManhunterPack</incident><stage>heart</stage></li>
+          <li><incident>ManhunterAmbush</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Storyline_HerdWinter</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_R9W_LeanWinter</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Storyline_HerdSpring</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_PeltBuyer</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>1</lengthMin><lengthMax>1.2</lengthMax>
+        <turnAt>2</turnAt>
+        <sign>carcass</sign>
+        <picture>beast</picture>
+      </li>
+      <li>
+        <!-- A great beast came into the land and drives the others out ahead of it: the herds flee first (brush trampled at the edge), then it is seen; it is killed or moves on. -->
+        <key>great</key>
+        <situationKinds><li>beast</li><li>herds</li></situationKinds>
+        <signals><li>greatBeast</li><li>herdsMoving</li></signals>
+        <subjects><li><subject>beasts</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>HerdMigration</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_HerdCrossing</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_OmenBeast</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_GreatBeast</incident><stage>heart</stage></li>
+          <li><incident>ThrumboPasses</incident><stage>heart</stage></li>
+          <li><incident>AA_BehemothPasses</incident><stage>heart</stage></li>
+          <li><incident>DragonsPasses</incident><stage>heart</stage></li>
+          <li><incident>ManhunterPack</incident><stage>heart</stage><weight>0.6</weight></li>
+          <li><incident>Council_Evt_BeastHeir</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_WardensPage</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.9</lengthMin><lengthMax>1.2</lengthMax>
+        <turnAt>1</turnAt>
+        <sign>trampled</sign>
+        <cause>greatBeast</cause>
+        <picture>race:Thrumbo</picture>
+      </li>
+      <li>
+        <!-- A fire or a flood drove the animals from their own ground: smoke at the edge of the land first and the herds moving, then the hungry and frightened ones at the colony. -->
+        <key>fire</key>
+        <seasons><li>summer</li></seasons>
+        <season>1</season>
+        <signals><li>fire</li><li>flood</li><li>dryLand</li></signals>
+        <subjects><li><subject>beasts</subject><weight>0.6</weight></li><li><subject>land</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_FarFire</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_Smoulder</incident><stage>early</stage></li>
+          <li><incident>HerdMigration</incident><stage>early</stage></li>
+          <li><incident>ManhunterPack</incident><stage>heart</stage></li>
+          <li><incident>Alphabeavers</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_HerdersDrought</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_AfterFire</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>1</turnAt>
+        <sign>smoke</sign>
+        <picture>wx:WxFireOut</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== Plenty and trade ===================== -->
@@ -278,6 +756,8 @@
       <li><time>peoples</time><weight>1</weight></li>
       <li><time>war</time><weight>0.6</weight></li>
       <li><time>signs</time><weight>0.5</weight></li>
+      <li><time>peoples</time><weight>1.2</weight><fromVariant>boom</fromVariant><variant>rising</variant></li>
+      <li><time>war</time><weight>0.8</weight><ending>passedby</ending><variant>border</variant></li>
     </follows>
     <raises>
       <li><key>traders</key><factor>1.5</factor></li>
@@ -287,6 +767,65 @@
       <li><key>missions</key><factor>1.1</factor></li>
       <li><key>feasts</key><factor>1.4</factor><stage>heart</stage></li>
     </raises>
+    <variants>
+      <li>
+        <!-- A good harvest after the hard times: wild bounty first, then the fair and the big orders; after, the first harvest feast. -->
+        <key>harvest</key>
+        <seasons><li>summer</li><li>autumn</li></seasons>
+        <season>1.5</season>
+        <situationKinds><li>harvest</li><li>fruiting</li><li>herbyear</li></situationKinds>
+        <signals><li>afterHard</li></signals>
+        <subjects><li><subject>trade</subject><weight>0.6</weight></li><li><subject>hunger</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_WildBounty</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_R13L_Fruit</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_HarvestFair</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_BulkOrder</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_After_FirstHarvest</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.9</lengthMin><lengthMax>1.1</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>thing:RawPotatoes</picture>
+        <raises><li><key>feasts</key><factor>1.5</factor><stage>heart</stage></li></raises>
+      </li>
+      <li>
+        <!-- The roads are open and safe: outriders first, then the caravans, markets and regular buyers; after, old debts settled. -->
+        <key>roads</key>
+        <situationKinds><li>trade</li><li>road</li><li>fair</li><li>giftroad</li></situationKinds>
+        <signals><li>caravan</li></signals>
+        <subjects><li><subject>trade</subject><weight>0.6</weight></li><li><subject>peoples</subject><weight>0.2</weight></li></subjects>
+        <events>
+          <li><incident>Rimfolk_Evt_LeagueOutrider</incident><stage>early</stage></li>
+          <li><incident>TraderCaravanArrival</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_FarMarket</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_RegularBuyer</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_Drovers</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_OldDebt</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.9</lengthMin><lengthMax>1.2</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>glyph:Trader</picture>
+        <raises><li><key>traders</key><factor>1.6</factor><stage>heart</stage></li></raises>
+      </li>
+      <li>
+        <!-- A town nearby grows rich and spends: ventures first, then commissions and orders; after, contracts due. -->
+        <key>boom</key>
+        <situationKinds><li>rush</li><li>seam</li><li>jubilee</li></situationKinds>
+        <signals><li>townsRising</li></signals>
+        <subjects><li><subject>trade</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_Venture</incident><stage>early</stage></li>
+          <li><incident>Council_Evt_Commission</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_GuildCommission</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_BulkOrder</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_ContractDue</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>1</lengthMin><lengthMax>1.2</lengthMax>
+        <turnAt>2</turnAt>
+        <cause>risingTown</cause>
+        <picture>thing:Silver</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== The peoples rise and fall ===================== -->
@@ -318,6 +857,9 @@
       <li><time>war</time><weight>1</weight></li>
       <li><time>plenty</time><weight>0.8</weight></li>
       <li><time>hardyears</time><weight>0.4</weight></li>
+      <li><time>war</time><weight>1.2</weight><fromVariant>rising</fromVariant><variant>warlord</variant></li>
+      <li><time>hardyears</time><weight>1</weight><fromVariant>falling</fromVariant><variant>dearth</variant></li>
+      <li><time>plenty</time><weight>1</weight><ending>settled</ending><variant>roads</variant></li>
     </follows>
     <raises>
       <li><key>letters</key><factor>1.4</factor></li>
@@ -326,6 +868,60 @@
       <li><key>situations</key><factor>1.25</factor></li>
       <li><key>visitors</key><factor>1.1</factor></li>
     </raises>
+    <variants>
+      <li>
+        <!-- A town grows strong: news first, then its people press their claims and send their own; after, the envoy. -->
+        <key>rising</key>
+        <situationKinds><li>rising</li><li>head</li><li>claims</li><li>son</li></situationKinds>
+        <signals><li>townsRising</li><li>newLeader</li></signals>
+        <subjects><li><subject>peoples</subject><weight>0.5</weight></li></subjects>
+        <events>
+          <li><incident>Rimfolk_Evt_NewsForSale</incident><stage>early</stage></li>
+          <li><incident>Council_Story_FeudTalks</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Envoy</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.9</lengthMin><lengthMax>1.1</lengthMax>
+        <turnAt>2</turnAt>
+        <cause>risingTown</cause>
+        <picture>people</picture>
+      </li>
+      <li>
+        <!-- A town is failing: scouts and rumours first, then the refugees and the rationed food; after, the rebuilding. -->
+        <key>falling</key>
+        <situationKinds><li>exile</li><li>trek</li><li>rebuild</li></situationKinds>
+        <signals><li>townsFalling</li><li>refugees</li><li>afterWar</li></signals>
+        <subjects><li><subject>peoples</subject><weight>0.5</weight></li></subjects>
+        <events>
+          <li><incident>Rimfolk_Evt_SurfaceScouts</incident><stage>early</stage></li>
+          <li><incident>RefugeePodCrash</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_RationJoin</incident><stage>heart</stage></li>
+          <li><incident>Council_Mission_Refugees</incident><stage>heart</stage></li>
+          <li><incident>Council_Mission_Rebuild</incident><stage>after</stage></li>
+          <li><incident>Council_Evt_BurnedOut</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.9</lengthMin><lengthMax>1.1</lengthMax>
+        <turnAt>2</turnAt>
+        <cause>fallingTown</cause>
+        <picture>glyph:WevHardship</picture>
+      </li>
+      <li>
+        <!-- Talks and alliances: disputes first, then envoys and talks; after, peacemakers and amends. -->
+        <key>envoys</key>
+        <situationKinds><li>peace</li><li>moot</li><li>court</li><li>pardon</li></situationKinds>
+        <signals><li>envoys</li></signals>
+        <subjects><li><subject>peoples</subject><weight>0.5</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_Dispute</incident><stage>early</stage></li>
+          <li><incident>Council_Story_FeudTalks</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Envoy</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Peacemaker</incident><stage>after</stage></li>
+          <li><incident>Council_Evt_Amends</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>glyph:WevAffairs</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== The weather's year ===================== -->
@@ -365,12 +961,113 @@
       <li><time>sickness</time><weight>1</weight></li>
       <li><time>beasts</time><weight>0.8</weight></li>
       <li><time>signs</time><weight>0.4</weight></li>
+      <li><time>beasts</time><weight>1.4</weight><fromVariant>winter</fromVariant><variant>winter</variant></li>
+      <li><time>beasts</time><weight>1.2</weight><fromVariant>drought</fromVariant><variant>fire</variant></li>
+      <li><time>hardyears</time><weight>1.4</weight><fromVariant>drought</fromVariant><variant>harvest</variant></li>
+      <li><time>sickness</time><weight>1.2</weight><fromVariant>wet</fromVariant><variant>well</variant></li>
+      <li><time>sickness</time><weight>1.2</weight><fromVariant>winter</fromVariant><variant>season</variant></li>
+      <li><time>plenty</time><weight>0.8</weight><ending>passed</ending><variant>harvest</variant></li>
     </follows>
     <raises>
       <li><key>camps</key><factor>0.85</factor><stage>heart</stage></li>
       <li><key>visitors</key><factor>0.9</factor><stage>heart</stage></li>
       <li><key>feasts</key><factor>0.8</factor><stage>heart</stage></li>
     </raises>
+    <leanFar>true</leanFar>
+    <variants>
+      <li>
+        <!-- No rain: a dry spell first, then heat and fire; after, the rain that breaks it. -->
+        <key>drought</key>
+        <seasons><li>summer</li></seasons>
+        <season>2.5</season>
+        <hardSeason>1</hardSeason>
+        <situationKinds><li>drought</li><li>lowwater</li><li>dustroad</li></situationKinds>
+        <signals><li>hot</li><li>dryLand</li></signals>
+        <subjects><li><subject>weather</subject><weight>0.6</weight></li><li><subject>hunger</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>DroughtInitial</incident><stage>early</stage></li>
+          <li><incident>Drought</incident><stage>early</stage></li>
+          <li><incident>VEE_Drought</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_Smoulder</incident><stage>early</stage></li>
+          <li><incident>HeatWave</incident><stage>heart</stage></li>
+          <li><incident>Wildfire</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_WaterForFields</incident><stage>heart</stage></li>
+          <li><incident>VEE_Scorch</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_BreakDrought</incident><stage>after</stage></li>
+          <li><incident>Council_Evt_DesertBloom</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>1</lengthMin><lengthMax>1.2</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>wx:WxNoRain</picture>
+      </li>
+      <li>
+        <!-- Long rains: the rivers rise and flood; after, the high water and the flooded-out families. -->
+        <key>wet</key>
+        <seasons><li>spring</li><li>autumn</li></seasons>
+        <season>2</season>
+        <situationKinds><li>water</li><li>mud</li><li>bogroad</li></situationKinds>
+        <signals><li>wetLand</li><li>flood</li></signals>
+        <subjects><li><subject>weather</subject><weight>0.6</weight></li><li><subject>land</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_LongRains</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_StormSense</incident><stage>early</stage></li>
+          <li><incident>SeasonalFlooding</incident><stage>heart</stage></li>
+          <li><incident>VEE_TidalFloodingIncident</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_HighWater</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_FloodedOut</incident><stage>after</stage></li>
+          <li><incident>Council_Evt_After_FloodBell</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>1</turnAt>
+        <picture>wx:WxFlood</picture>
+      </li>
+      <li>
+        <!-- A long hard winter: the first snow early, then the cold snaps and killing frost; after, the thaw and the meltwater. -->
+        <key>winter</key>
+        <seasons><li>winter</li></seasons>
+        <season>3</season>
+        <hardSeason>2</hardSeason>
+        <situationKinds><li>ice</li><li>hearths</li><li>winterkill</li><li>pass</li></situationKinds>
+        <signals><li>cold</li></signals>
+        <subjects><li><subject>weather</subject><weight>0.6</weight></li><li><subject>hunger</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_FirstSnow</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_R9W_EarlyCold</incident><stage>early</stage></li>
+          <li><incident>ColdSnap</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_KillingFrost</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_R9W_DriftedIn</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_R3RoofSnow</incident><stage>heart</stage></li>
+          <li><incident>VEE_Whiteout</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Thaw</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_R4EMeltwater</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>1</lengthMin><lengthMax>1.3</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>wx:WxCold</picture>
+      </li>
+      <li>
+        <!-- A stormy season: the glass falls first, then lightning, hail and wind; after, the struck trees and the windfall. -->
+        <key>storms</key>
+        <seasons><li>summer</li><li>autumn</li></seasons>
+        <season>1.5</season>
+        <situationKinds><li>weather</li><li>fire</li></situationKinds>
+        <subjects><li><subject>weather</subject><weight>0.6</weight></li><li><subject>land</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>Rimfolk_Evt_StormSense</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_GlassReading</incident><stage>early</stage></li>
+          <li><incident>Flashstorm</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_Hail</incident><stage>heart</stage></li>
+          <li><incident>VEE_TornadoAlley</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_LineStorm</incident><stage>heart</stage></li>
+          <li><incident>Council_Evt_StruckTree</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_R6Weather_Windfall</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_R4EStormShore</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.7</lengthMin><lengthMax>0.9</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>wx:WxStorm</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== The old powers and the void ===================== -->
@@ -405,6 +1102,8 @@
       <li><time>signs</time><weight>1.2</weight></li>
       <li><time>sickness</time><weight>0.5</weight></li>
       <li><time>peoples</time><weight>0.4</weight></li>
+      <li><time>signs</time><weight>1.5</weight><fromVariant>ruins</fromVariant><variant>dreams</variant></li>
+      <li><time>signs</time><weight>1.3</weight><fromVariant>lights</fromVariant><variant>sky</variant></li>
     </follows>
     <raises>
       <li><key>uncanny</key><factor>1.3</factor><stage>early</stage></li>
@@ -412,6 +1111,87 @@
       <li><key>camps</key><factor>0.85</factor><stage>heart</stage></li>
       <li><key>visitors</key><factor>0.9</factor><stage>heart</stage></li>
     </raises>
+    <leanFar>true</leanFar>
+    <variants>
+      <li>
+        <!-- Something old was dug up or opened: the finds and the sounds under the ground first, then what was sealed in; after, the place made quiet. -->
+        <key>ruins</key>
+        <situationKinds><li>ruins</li><li>burial</li></situationKinds>
+        <signals><li>ruins</li></signals>
+        <subjects><li><subject>strange</subject><weight>0.6</weight></li><li><subject>past</subject><weight>0.4</weight></li></subjects>
+        <events>
+          <li><incident>Council_Story_Door</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_DigCreak</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Storyline_VaultCells</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_SealBroken</incident><stage>heart</stage></li>
+          <li><incident>Council_Story_DoorCasket</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Storyline_VaultCase</incident><stage>heart</stage></li>
+          <li><incident>WarpedObelisk_Mutator</incident><stage>heart</stage></li>
+          <li><incident>Council_Story_DoorOwners</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.9</lengthMin><lengthMax>1.1</lengthMax>
+        <turnAt>1</turnAt>
+        <picture>glyph:WevKeptOut</picture>
+      </li>
+      <li>
+        <!-- Odd lights in the sky and a hum in the ground: the hum and the voices first, then the dark and the drones; after, the stillness. -->
+        <key>lights</key>
+        <signals><li>skyLights</li></signals>
+        <subjects><li><subject>strange</subject><weight>0.6</weight></li></subjects>
+        <events>
+          <li><incident>Rimfolk_Evt_VoidListens</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_BellVoidSigns</incident><stage>early</stage></li>
+          <li><incident>HarbingerTreeSpawn</incident><stage>early</stage></li>
+          <li><incident>PsychicDrone</incident><stage>heart</stage></li>
+          <li><incident>UnnaturalDarkness</incident><stage>heart</stage></li>
+          <li><incident>TM_ManaStorm</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_HumDeepened</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>wx:WxMoon</picture>
+      </li>
+      <li>
+        <!-- Old machines stirring: a signal and twitching scrap first, then the machines themselves; after, the wrecks. -->
+        <key>machines</key>
+        <signals><li>mechs</li></signals>
+        <subjects><li><subject>strange</subject><weight>0.6</weight></li><li><subject>war</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>Council_Evt_Signal</incident><stage>early</stage></li>
+          <li><incident>Rimfolk_Evt_TwitchingScrap</incident><stage>early</stage></li>
+          <li><incident>GiveQuest_MechanoidSignal</incident><stage>early</stage></li>
+          <li><incident>MechCluster</incident><stage>heart</stage></li>
+          <li><incident>PsychicEmanatorShipPartCrash</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_FeralMech</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_OldShell</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>1</turnAt>
+        <picture>race:Mech_Scyther</picture>
+      </li>
+      <li>
+        <!-- The dead do not rest: a corpse that should not be first, then the dead walking; after, the burials and the bell. -->
+        <key>dead</key>
+        <seasons><li>winter</li></seasons>
+        <season>1</season>
+        <situationKinds><li>dead</li></situationKinds>
+        <subjects><li><subject>strange</subject><weight>0.6</weight></li><li><subject>past</subject><weight>0.3</weight></li></subjects>
+        <events>
+          <li><incident>UnnaturalCorpseArrival</incident><stage>early</stage></li>
+          <li><incident>MysteriousCargoUnnaturalCorpse</incident><stage>early</stage></li>
+          <li><incident>ShamblerSwarm</incident><stage>heart</stage></li>
+          <li><incident>SmallShamblerSwarm</incident><stage>heart</stage></li>
+          <li><incident>GhoulAttack</incident><stage>heart</stage></li>
+          <li><incident>DeathPall</incident><stage>heart</stage></li>
+          <li><incident>WanderingLich</incident><stage>heart</stage></li>
+          <li><incident>Rimfolk_Evt_BellFuneral</incident><stage>after</stage></li>
+          <li><incident>Rimfolk_Evt_MossGraveTree</incident><stage>after</stage></li>
+        </events>
+        <lengthMin>0.8</lengthMin><lengthMax>1</lengthMax>
+        <turnAt>2</turnAt>
+        <picture>glyph:Death</picture>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
   <!-- ===================== A quiet time ===================== -->
@@ -431,6 +1211,23 @@
       <li><key>schemes</key><factor>0.8</factor></li>
       <li><key>camps</key><factor>0.9</factor></li>
     </raises>
+    <variants>
+      <li>
+        <!-- Nothing much: the colony gets on with its own life. -->
+        <key>still</key>
+        <lengthMin>0.9</lengthMin><lengthMax>1.1</lengthMax>
+        <turnAt>0</turnAt>
+      </li>
+      <li>
+        <!-- After a long run of hard times: rest, repairs and the colony's own life. -->
+        <key>mending</key>
+        <weight>0.2</weight>
+        <signals><li>badRun</li></signals>
+        <signal>6</signal>
+        <lengthMin>1.1</lengthMin><lengthMax>1.4</lengthMax>
+        <turnAt>0</turnAt>
+      </li>
+    </variants>
   </ColonyCouncil.TimesDef>
 
 </Defs>

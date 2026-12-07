@@ -36,6 +36,26 @@ namespace ColonyCouncil
         /// <summary>Rise and Fall leans the game: its arc's trouble is the time, its own levers the systems'.</summary>
         public static bool UnderArc => Current.Game != null && StoryDirection.Way == StoryWay.RiseAndFall;
 
+        /// <summary>The cause of the time running (its variant), or null for its plain form (an older save's time).</summary>
+        public static TimeVariant Variant
+        {
+            get
+            {
+                var t = TimesTracker.Instance;
+                return t?.variant == null ? null : t.Def?.Variant(t.variant);
+            }
+        }
+
+        /// <summary>The time's story has turned (its turning point came) and it is still at its heart.</summary>
+        public static bool StoryTurned
+        {
+            get
+            {
+                var t = TimesTracker.Instance;
+                return t != null && t.stage == 1 && t.turnTick >= 0;
+            }
+        }
+
         /// <summary>The time running and its stage, or null and -1.</summary>
         public static TimesDef Now(out int stage)
         {
@@ -72,18 +92,23 @@ namespace ColonyCouncil
                 draws.Clear();
             }
             if (leans.TryGetValue(def, out float v)) return v;
-            float reach = Reach(def, d, stage);
-            v = reach <= 0f ? 1f : TimesMath.EventLean(Draw(def.category, d, stage), reach);
+            var cause = Variant;
+            bool turned = StoryTurned;
+            float reach = Reach(def, d, stage, cause, turned);
+            v = reach <= 0f ? 1f : TimesMath.EventLean(Draw(def.category, d, stage, cause, turned), reach);
             leans[def] = v;
             return v;
         }
 
-        /// <summary>How much of its draw's lean an event takes (0 for one with nothing to do with the time, or only of the space above).</summary>
-        private static float Reach(IncidentDef def, TimesDef d, int stage)
+        /// <summary>
+        /// How much of its draw's lean an event takes (0 for one with nothing to do with the time, or only of the space above):
+        /// by the time's cause, which names its own events and their order, and once the story has turned, its after more.
+        /// </summary>
+        private static float Reach(IncidentDef def, TimesDef d, int stage, TimeVariant cause, bool turned)
         {
             if (SpaceOnly(def)) return 0f;
-            float w = Belongs(def, d, TimesTracker.Instance?.god);
-            return w <= 0f ? 0f : TimesMath.Reach(w, StageOf(def), stage);
+            float w = Belongs(def, d, TimesTracker.Instance?.god, cause);
+            return w <= 0f ? 0f : TimesMath.Reach(w, StageOf(def, cause), stage, turned);
         }
 
         /// <summary>
@@ -91,11 +116,14 @@ namespace ColonyCouncil
         /// the game's events a god is known to touch (GodHandsMath.ByDef, read only), the time's own god's at the time's
         /// godHands, another god's at half of it.
         /// </summary>
-        public static float Belongs(IncidentDef def, TimesDef d, string god)
+        public static float Belongs(IncidentDef def, TimesDef d, string god, TimeVariant cause = null)
         {
             if (def == null || d == null) return 0f;
             var e = EventSubjects.Of(def);
-            float w = e?.subjects == null ? 0f : TimesMath.SubjectWeight(e.subjects, d.subjects);
+            // A cause narrows the time's subjects (its own in their place) and names its own events at full weight.
+            var subjects = cause?.subjects != null && cause.subjects.Count > 0 ? cause.subjects : d.subjects;
+            float w = e?.subjects == null ? 0f : TimesMath.SubjectWeight(e.subjects, subjects);
+            if (cause != null) w = Math.Max(w, TimesStoryMath.EventWeight(cause, def.defName));
             if (d.godHands > 0f && GodHandsMath.ByDef.TryGetValue(def.defName, out var h) && h.Valid)
             {
                 bool own = god != null && (Gods.ByKey(h.god)?.Key == god || h.with != null && Gods.ByKey(h.with)?.Key == god);
@@ -104,9 +132,14 @@ namespace ColonyCouncil
             return w;
         }
 
-        /// <summary>Where an event falls in a time: its subjects' stage, else for a god's hand a sign early and a gift or a wrath at the heart.</summary>
-        public static string StageOf(IncidentDef def)
+        /// <summary>
+        /// Where an event falls in a time: where the time's cause puts it (its own order: the first mad animal early, the pack
+        /// at the heart), else its subjects' stage, else for a god's hand a sign early and a gift or a wrath at the heart.
+        /// </summary>
+        public static string StageOf(IncidentDef def, TimeVariant cause = null)
         {
+            string own = def == null ? null : TimesStoryMath.EventStage(cause, def.defName);
+            if (own != null) return own;
             var e = EventSubjects.Of(def);
             if (e != null) return e.stage;
             return GodHandsMath.ByDef.TryGetValue(def.defName, out var h) && h.Valid && h.kind == HandKind.Sign ? TimesMath.Early : TimesMath.Heart;
@@ -131,7 +164,7 @@ namespace ColonyCouncil
         /// setting's share, within its bounds (TimesMath.DrawLean), from the events' own chances; worked out once a time and
         /// stage. An event that only comes through a chain (no chance of its own) counts for nothing here.
         /// </summary>
-        private static float Draw(IncidentCategoryDef cat, TimesDef d, int stage)
+        private static float Draw(IncidentCategoryDef cat, TimesDef d, int stage, TimeVariant cause, bool turned)
         {
             if (cat == null) return 1f;
             if (draws.TryGetValue(cat, out float lean)) return lean;
@@ -144,7 +177,7 @@ namespace ColonyCouncil
                     if (x?.category != cat) continue;
                     float w = BaseOf(x);
                     if (w <= 0f || x.GetModExtension<HappeningExtension>()?.retired == true) continue;
-                    float r = Reach(x, d, stage);
+                    float r = Reach(x, d, stage, cause, turned);
                     if (r > 0f)
                     {
                         themedBase += w;
@@ -152,7 +185,7 @@ namespace ColonyCouncil
                     }
                     else other += w;
                 }
-                lean = TimesMath.DrawLean(themedBase, themedReach, other, Level);
+                lean = TimesMath.DrawLean(themedBase, themedReach, other, Level, d.leanFar);
             }
             catch (Exception e)
             {
@@ -169,7 +202,25 @@ namespace ColonyCouncil
         {
             if (!On || UnderArc) return 1f;
             var d = Now(out int stage);
-            return d == null ? 1f : TimesMath.SystemFactor(d.raises, key, stage, Strength);
+            return d == null ? 1f : TimesMath.SystemFactor(Raises(d), key, stage, Strength);
+        }
+
+        private static readonly List<TimeRaise> raisesNow = new List<TimeRaise>();
+        private static (TimesDef def, string cause) raisesFor;
+
+        /// <summary>The time's levers with its cause's after them (the same lever and stage: the cause's wins).</summary>
+        private static IList<TimeRaise> Raises(TimesDef d)
+        {
+            var cause = Variant;
+            if (cause?.raises == null || cause.raises.Count == 0) return d.raises;
+            if (raisesFor.def != d || raisesFor.cause != cause.key)
+            {
+                raisesNow.Clear();
+                if (d.raises != null) raisesNow.AddRange(d.raises);
+                raisesNow.AddRange(cause.raises);
+                raisesFor = (d, cause.key);
+            }
+            return raisesNow;
         }
 
         /// <summary>The share of the raids sent without a people named that the current time aims at the people with the most reason.</summary>
@@ -179,7 +230,7 @@ namespace ColonyCouncil
             {
                 if (!On || UnderArc) return 0f;
                 var d = Now(out int stage);
-                return d == null ? 0f : TimesMath.RaidShare(d.raises, stage, Strength);
+                return d == null ? 0f : TimesMath.RaidShare(Raises(d), stage, Strength);
             }
         }
 

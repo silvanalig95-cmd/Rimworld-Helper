@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    The times' stories (Story/Times/TimesStoryMath.cs, TimesShow.cs; docs/the-times-proposals.md, "Built: variants,
+    storylines, sequences"): each time's causes (CC_Times_V_key_variant_part), its turning point (CC_Times_Turn_key and
+    CC_Times_TurnHow_key_held or _hurt) and its endings (CC_Times_End_key_ending_Pill and _Tell).
+    {PEOPLE} is the people a time is about, {CAUSE} what its cause named (a town, a trader's people, the animal found dead,
+    the great beast), {ACAUSE} the same with "a" or "an" before it. A war's words may have a form by its people's age
+    (_tribal, _industrial; a spacer people's falls back to the industrial, a medieval people's is the plain form).
+    The writing is a trial of the flavour style the player asked for on 7 December 2026 ("We can try a more creative one
+    as you normally do, but we might have to revert back to a more descriptive one"): kept in this file on its own, so a
+    plainer pass is easy. Still: what happens on the map and in the world, said as people say it, no riddles, no lofty
+    voice, never a god named, no number or clock.
+  -->
+
+  <!-- ================= The story's rows (cards and tooltips) ================= -->
+  <CC_Times_Card_Why>Why</CC_Times_Card_Why>
+  <CC_Times_Card_CameOf>Came of</CC_Times_Card_CameOf>
+  <CC_Times_Card_Turn>Turning point</CC_Times_Card_Turn>
+  <CC_Times_Card_End>How it ended</CC_Times_Card_End>
+  <CC_Times_Why>Why: {WHY}</CC_Times_Why>
+  <CC_Times_CameOf>Came of {TIME}.</CC_Times_CameOf>
+  <CC_Times_TurnLine>Turning point: {TURN}</CC_Times_TurnLine>
+  <CC_Times_EndLine>How it ended: {END}</CC_Times_EndLine>
+
+  <!-- What a cause names when the save gave no name. -->
+  <CC_Times_Cause_none>something</CC_Times_Cause_none>
+  <CC_Times_Cause_people>a people of the region</CC_Times_Cause_people>
+  <CC_Times_Cause_trader>a trading caravan</CC_Times_Cause_trader>
+  <CC_Times_Cause_sickTown>a town down the road</CC_Times_Cause_sickTown>
+  <CC_Times_Cause_neighbourTown>a neighbouring town</CC_Times_Cause_neighbourTown>
+  <CC_Times_Cause_greatBeast>great beast</CC_Times_Cause_greatBeast>
+  <CC_Times_Cause_risingTown>a town nearby</CC_Times_Cause_risingTown>
+  <CC_Times_Cause_fallingTown>a town nearby</CC_Times_Cause_fallingTown>
+
+  <!-- ================= War with a people ================= -->
+
+  <!-- Vengeance: the colony killed some of theirs. -->
+  <CC_Times_V_war_vengeance_Name>a war of vengeance with {PEOPLE}</CC_Times_V_war_vengeance_Name>
+  <CC_Times_V_war_vengeance_Why>{PEOPLE} lost people fighting the colony, and they want them paid for.</CC_Times_V_war_vengeance_Why>
+  <CC_Times_V_war_vengeance_Pill>{PEOPLE} want revenge</CC_Times_V_war_vengeance_Pill>
+  <CC_Times_V_war_vengeance_Tell_early>Travellers say {PEOPLE} are counting the dead they lost to the colony, and their talk has turned to revenge.</CC_Times_V_war_vengeance_Tell_early>
+  <CC_Times_V_war_vengeance_Tell_early_tribal>Travellers say {PEOPLE} sang for the dead they lost to the colony, and their young hunters have painted for war.</CC_Times_V_war_vengeance_Tell_early_tribal>
+  <CC_Times_V_war_vengeance_Tell_early_industrial>Travellers say {PEOPLE} buried the ones they lost to the colony and have been buying guns since.</CC_Times_V_war_vengeance_Tell_early_industrial>
+  <CC_Times_V_war_vengeance_Tell_heart>The fighting with {PEOPLE} has begun in earnest: they mean to make the colony pay for their dead.</CC_Times_V_war_vengeance_Tell_heart>
+  <CC_Times_V_war_vengeance_Tell_heart_tribal>The war parties of {PEOPLE} are out, as their elders promised, to pay back their dead.</CC_Times_V_war_vengeance_Tell_heart_tribal>
+  <CC_Times_V_war_vengeance_Tell_heart_industrial>{PEOPLE} have sent their gunmen, and they mean to settle the score for their dead.</CC_Times_V_war_vengeance_Tell_heart_industrial>
+  <CC_Times_V_war_vengeance_Turn>The fighting with {PEOPLE} has come to a head.</CC_Times_V_war_vengeance_Turn>
+  <CC_Times_V_war_vengeance_Came_early>word of their grudge</CC_Times_V_war_vengeance_Came_early>
+  <CC_Times_V_war_vengeance_Came_heart>they came to avenge their dead</CC_Times_V_war_vengeance_Came_heart>
+  <CC_Times_V_war_vengeance_Came_after>what was left to settle</CC_Times_V_war_vengeance_Came_after>
+
+  <!-- The border: their land and the colony's meet. Its sign: ash and smoke at the edge of the land. -->
+  <CC_Times_V_war_border_Name>a border war with {PEOPLE}</CC_Times_V_war_border_Name>
+  <CC_Times_V_war_border_Why>The land of {PEOPLE} runs up against the colony's, and both want the ground between.</CC_Times_V_war_border_Why>
+  <CC_Times_V_war_border_Pill>War over the border</CC_Times_V_war_border_Pill>
+  <CC_Times_V_war_border_Tell_early>Smoke is rising at the edge of the colony's land, and people say {PEOPLE} are burning off the ground they claim as theirs.</CC_Times_V_war_border_Tell_early>
+  <CC_Times_V_war_border_Tell_early_tribal>Smoke is rising at the edge of the colony's land: the hunters of {PEOPLE} are burning the ground they say has always been theirs.</CC_Times_V_war_border_Tell_early_tribal>
+  <CC_Times_V_war_border_Tell_early_industrial>Smoke is rising at the edge of the colony's land, and people say {PEOPLE} have torched the fields they claim.</CC_Times_V_war_border_Tell_early_industrial>
+  <CC_Times_V_war_border_Tell_unseen>People say {PEOPLE} claim the ground between their land and the colony's, and mean to take it.</CC_Times_V_war_border_Tell_unseen>
+  <CC_Times_V_war_border_Tell_heart>{PEOPLE} have come over the border in force.</CC_Times_V_war_border_Tell_heart>
+  <CC_Times_V_war_border_Tell_heart_tribal>The warriors of {PEOPLE} have crossed into the colony's land.</CC_Times_V_war_border_Tell_heart_tribal>
+  <CC_Times_V_war_border_Tell_heart_industrial>Armed bands of {PEOPLE} have crossed onto the colony's land.</CC_Times_V_war_border_Tell_heart_industrial>
+  <CC_Times_V_war_border_Turn>The quarrel over the border with {PEOPLE} has come to a head.</CC_Times_V_war_border_Turn>
+  <CC_Times_V_war_border_Came_early>they marked the ground as theirs</CC_Times_V_war_border_Came_early>
+  <CC_Times_V_war_border_Came_heart>they came over the border</CC_Times_V_war_border_Came_heart>
+  <CC_Times_V_war_border_Came_after>what the border came to</CC_Times_V_war_border_Came_after>
+
+  <!-- Famine: hunger drives them. -->
+  <CC_Times_V_war_famine_Name>a hungry war with {PEOPLE}</CC_Times_V_war_famine_Name>
+  <CC_Times_V_war_famine_Why>{PEOPLE} had a bad year and are short of food, and they mean to take it from others.</CC_Times_V_war_famine_Why>
+  <CC_Times_V_war_famine_Pill>{PEOPLE} raid for food</CC_Times_V_war_famine_Pill>
+  <CC_Times_V_war_famine_Tell_early>Travellers say {PEOPLE} are going hungry this year, and hungry neighbours come asking, then taking.</CC_Times_V_war_famine_Tell_early>
+  <CC_Times_V_war_famine_Tell_early_tribal>Travellers say the hunting grounds of {PEOPLE} are empty and their children are hungry.</CC_Times_V_war_famine_Tell_early_tribal>
+  <CC_Times_V_war_famine_Tell_early_industrial>Travellers say {PEOPLE} have run through their stores and are taking what they need on the roads.</CC_Times_V_war_famine_Tell_early_industrial>
+  <CC_Times_V_war_famine_Tell_heart>Hungry bands of {PEOPLE} are coming for the colony's stores.</CC_Times_V_war_famine_Tell_heart>
+  <CC_Times_V_war_famine_Tell_heart_tribal>The hungry hunters of {PEOPLE} have come for the colony's stores.</CC_Times_V_war_famine_Tell_heart_tribal>
+  <CC_Times_V_war_famine_Tell_heart_industrial>Armed and hungry, {PEOPLE} are raiding the region's stores, the colony's among them.</CC_Times_V_war_famine_Tell_heart_industrial>
+  <CC_Times_V_war_famine_Turn>The hungry war with {PEOPLE} has come to a head.</CC_Times_V_war_famine_Turn>
+  <CC_Times_V_war_famine_Came_early>they asked first</CC_Times_V_war_famine_Came_early>
+  <CC_Times_V_war_famine_Came_heart>they came for food</CC_Times_V_war_famine_Came_heart>
+  <CC_Times_V_war_famine_Came_after>what fed them in the end</CC_Times_V_war_famine_Came_after>
+
+  <!-- A warlord: a new leader wants a name. -->
+  <CC_Times_V_war_warlord_Name>a warlord's war with {PEOPLE}</CC_Times_V_war_warlord_Name>
+  <CC_Times_V_war_warlord_Why>A new leader has risen among {PEOPLE} and wants to make a name by beating the colony.</CC_Times_V_war_warlord_Why>
+  <CC_Times_V_war_warlord_Pill>A warlord's war</CC_Times_V_war_warlord_Pill>
+  <CC_Times_V_war_warlord_Tell_early>People say a new leader among {PEOPLE} is hiring fighters and looking for someone to beat.</CC_Times_V_war_warlord_Tell_early>
+  <CC_Times_V_war_warlord_Tell_early_tribal>People say {PEOPLE} have a new war chief who wants a victory to show for it.</CC_Times_V_war_warlord_Tell_early_tribal>
+  <CC_Times_V_war_warlord_Tell_early_industrial>People say {PEOPLE} have a new boss who is hiring guns and looking for a fight.</CC_Times_V_war_warlord_Tell_early_industrial>
+  <CC_Times_V_war_warlord_Tell_heart>The new leader of {PEOPLE} has turned on the colony.</CC_Times_V_war_warlord_Tell_heart>
+  <CC_Times_V_war_warlord_Tell_heart_tribal>The new war chief of {PEOPLE} has sent the warriors against the colony.</CC_Times_V_war_warlord_Tell_heart_tribal>
+  <CC_Times_V_war_warlord_Tell_heart_industrial>The new boss of {PEOPLE} has sent the hired guns against the colony.</CC_Times_V_war_warlord_Tell_heart_industrial>
+  <CC_Times_V_war_warlord_Turn>The war with the new leader of {PEOPLE} has come to a head.</CC_Times_V_war_warlord_Turn>
+  <CC_Times_V_war_warlord_Came_early>the new leader gathered fighters</CC_Times_V_war_warlord_Came_early>
+  <CC_Times_V_war_warlord_Came_heart>the new leader turned on the colony</CC_Times_V_war_warlord_Came_heart>
+  <CC_Times_V_war_warlord_Came_after>what the new leader's war left</CC_Times_V_war_warlord_Came_after>
+
+  <CC_Times_Turn_war>The war with {PEOPLE} has come to a head.</CC_Times_Turn_war>
+  <CC_Times_TurnHow_war_held>The colony has held its ground so far.</CC_Times_TurnHow_war_held>
+  <CC_Times_TurnHow_war_hurt>The colony has paid for it in lives.</CC_Times_TurnHow_war_hurt>
+  <CC_Times_End_war_peace_Pill>Peace with {PEOPLE}</CC_Times_End_war_peace_Pill>
+  <CC_Times_End_war_peace_Tell>The colony and {PEOPLE} have made peace, and people hope it holds.</CC_Times_End_war_peace_Tell>
+  <CC_Times_End_war_beaten_Pill>{PEOPLE} beaten</CC_Times_End_war_beaten_Pill>
+  <CC_Times_End_war_beaten_Tell>{PEOPLE} are beaten, and their war on the colony is over.</CC_Times_End_war_beaten_Tell>
+  <CC_Times_End_war_stopped_Pill>The fighting stopped</CC_Times_End_war_stopped_Pill>
+  <CC_Times_End_war_stopped_Tell>The raids from {PEOPLE} have stopped for now, and the colony came through without losing anyone.</CC_Times_End_war_stopped_Tell>
+  <CC_Times_End_war_feud_Pill>A feud with {PEOPLE}</CC_Times_End_war_feud_Pill>
+  <CC_Times_End_war_feud_Tell>The fighting with {PEOPLE} has died down, but nothing is settled between them and the colony.</CC_Times_End_war_feud_Tell>
+
+  <!-- ================= Sickness ================= -->
+
+  <!-- The cold months' fevers. -->
+  <CC_Times_V_sickness_season_Name>the fevers of the cold months</CC_Times_V_sickness_season_Name>
+  <CC_Times_V_sickness_season_Why>The cold, wet months keep everyone indoors together, and fevers pass from one to the next.</CC_Times_V_sickness_season_Why>
+  <CC_Times_V_sickness_season_Pill>Fever season</CC_Times_V_sickness_season_Pill>
+  <CC_Times_V_sickness_season_Tell_early>People are coughing and sniffling all over the region, as they do every year when the cold sets in.</CC_Times_V_sickness_season_Tell_early>
+  <CC_Times_V_sickness_season_Tell_heart>The colds have turned to fever, and people say it is going from house to house.</CC_Times_V_sickness_season_Tell_heart>
+  <CC_Times_V_sickness_season_Turn>The fever is at its worst now.</CC_Times_V_sickness_season_Turn>
+  <CC_Times_V_sickness_season_Came_early>the first colds</CC_Times_V_sickness_season_Came_early>
+  <CC_Times_V_sickness_season_Came_heart>the fever spread indoors</CC_Times_V_sickness_season_Came_heart>
+  <CC_Times_V_sickness_season_Came_after>those who got better</CC_Times_V_sickness_season_Came_after>
+
+  <!-- The roads: traders from a sick town brought it. -->
+  <CC_Times_V_sickness_roads_Name>the sickness from {CAUSE}</CC_Times_V_sickness_roads_Name>
+  <CC_Times_V_sickness_roads_Why>Traders came through from {CAUSE}, where people are sick, and the sickness came with them.</CC_Times_V_sickness_roads_Why>
+  <CC_Times_V_sickness_roads_Pill>Sickness on the roads</CC_Times_V_sickness_roads_Pill>
+  <CC_Times_V_sickness_roads_Tell_early>People say {CAUSE} is full of sickness, and traders have been coming from there all season.</CC_Times_V_sickness_roads_Tell_early>
+  <CC_Times_V_sickness_roads_Tell_heart>The sickness from {CAUSE} has reached the colony.</CC_Times_V_sickness_roads_Tell_heart>
+  <CC_Times_V_sickness_roads_Turn>The sickness from {CAUSE} is at its worst.</CC_Times_V_sickness_roads_Turn>
+  <CC_Times_V_sickness_roads_Came_early>word of the sick town</CC_Times_V_sickness_roads_Came_early>
+  <CC_Times_V_sickness_roads_Came_heart>brought in on the road</CC_Times_V_sickness_roads_Came_heart>
+  <CC_Times_V_sickness_roads_Came_after>after the sickness passed</CC_Times_V_sickness_roads_Came_after>
+
+  <!-- The well: the water went bad. -->
+  <CC_Times_V_sickness_well_Name>the bad water</CC_Times_V_sickness_well_Name>
+  <CC_Times_V_sickness_well_Why>The water has gone bad in the wells around here, and people who drink it fall sick.</CC_Times_V_sickness_well_Why>
+  <CC_Times_V_sickness_well_Pill>Bad water</CC_Times_V_sickness_well_Pill>
+  <CC_Times_V_sickness_well_Tell_early>People say the wells around here taste wrong this season, and some have stopped drinking from them.</CC_Times_V_sickness_well_Tell_early>
+  <CC_Times_V_sickness_well_Tell_heart>People who drank the bad water are falling sick.</CC_Times_V_sickness_well_Tell_heart>
+  <CC_Times_V_sickness_well_Turn>The sickness from the bad water is at its worst.</CC_Times_V_sickness_well_Turn>
+  <CC_Times_V_sickness_well_Came_early>the water turned</CC_Times_V_sickness_well_Came_early>
+  <CC_Times_V_sickness_well_Came_heart>from the bad water</CC_Times_V_sickness_well_Came_heart>
+  <CC_Times_V_sickness_well_Came_after>the wells cleared</CC_Times_V_sickness_well_Came_after>
+
+  <!-- Refugees: people fleeing a failing town carry it. -->
+  <CC_Times_V_sickness_refugees_Name>the sickness the refugees carried</CC_Times_V_sickness_refugees_Name>
+  <CC_Times_V_sickness_refugees_Why>People fleeing {CAUSE} are on the roads, and many of them are sick.</CC_Times_V_sickness_refugees_Why>
+  <CC_Times_V_sickness_refugees_Pill>Sick refugees</CC_Times_V_sickness_refugees_Pill>
+  <CC_Times_V_sickness_refugees_Tell_early>Sick and hungry people are on the roads, fleeing {CAUSE}, and some have knocked at the colony's door.</CC_Times_V_sickness_refugees_Tell_early>
+  <CC_Times_V_sickness_refugees_Tell_heart>The sickness the refugees carried has reached the colony.</CC_Times_V_sickness_refugees_Tell_heart>
+  <CC_Times_V_sickness_refugees_Turn>The refugees' sickness is at its worst.</CC_Times_V_sickness_refugees_Turn>
+  <CC_Times_V_sickness_refugees_Came_early>the refugees on the road</CC_Times_V_sickness_refugees_Came_early>
+  <CC_Times_V_sickness_refugees_Came_heart>carried in by the refugees</CC_Times_V_sickness_refugees_Came_heart>
+  <CC_Times_V_sickness_refugees_Came_after>what was owed afterwards</CC_Times_V_sickness_refugees_Came_after>
+
+  <!-- The herds: a sickness among the animals. Its sign: a dead animal near the edge of the land. -->
+  <CC_Times_V_sickness_herds_Name>the sickness among the animals</CC_Times_V_sickness_herds_Name>
+  <CC_Times_V_sickness_herds_Why>A sickness is going through the wild herds, and it does not stop at the colony's fences.</CC_Times_V_sickness_herds_Why>
+  <CC_Times_V_sickness_herds_Pill>Sick herds</CC_Times_V_sickness_herds_Pill>
+  <CC_Times_V_sickness_herds_Tell_early>A dead {CAUSE} was found near the edge of the colony's land, and people say a sickness is going through the herds.</CC_Times_V_sickness_herds_Tell_early>
+  <CC_Times_V_sickness_herds_Tell_unseen>People say a sickness is going through the wild herds.</CC_Times_V_sickness_herds_Tell_unseen>
+  <CC_Times_V_sickness_herds_Tell_heart>The sickness among the wild animals has reached the colony's own.</CC_Times_V_sickness_herds_Tell_heart>
+  <CC_Times_V_sickness_herds_Turn>The sickness among the animals is at its worst.</CC_Times_V_sickness_herds_Turn>
+  <CC_Times_V_sickness_herds_Came_early>the first sick animals</CC_Times_V_sickness_herds_Came_early>
+  <CC_Times_V_sickness_herds_Came_heart>the sickness reached the herds</CC_Times_V_sickness_herds_Came_heart>
+  <CC_Times_V_sickness_herds_Came_after>after the herds recovered</CC_Times_V_sickness_herds_Came_after>
+
+  <CC_Times_Turn_sickness>The sickness is at its worst.</CC_Times_Turn_sickness>
+  <CC_Times_TurnHow_sickness_held>The colony has kept it from spreading among its own.</CC_Times_TurnHow_sickness_held>
+  <CC_Times_TurnHow_sickness_hurt>Several in the colony are sick, or worse.</CC_Times_TurnHow_sickness_hurt>
+  <CC_Times_End_sickness_burnedout_Pill>The sickness passed</CC_Times_End_sickness_burnedout_Pill>
+  <CC_Times_End_sickness_burnedout_Tell>The sickness has run its course, and nobody in the colony died while it lasted.</CC_Times_End_sickness_burnedout_Tell>
+  <CC_Times_End_sickness_scar_Pill>The sickness left scars</CC_Times_End_sickness_scar_Pill>
+  <CC_Times_End_sickness_scar_Tell>The sickness is passing, but it took its toll on the colony.</CC_Times_End_sickness_scar_Tell>
+
+  <!-- ================= The beasts ================= -->
+
+  <!-- Madness: a sickness among the animals turns them mad. Its sign: a dead animal near the edge of the land. -->
+  <CC_Times_V_beasts_madness_Name>the madness among the animals</CC_Times_V_beasts_madness_Name>
+  <CC_Times_V_beasts_madness_Why>A sickness among the wild animals is driving them mad, and mad animals go for people.</CC_Times_V_beasts_madness_Why>
+  <CC_Times_V_beasts_madness_Pill>Mad animals</CC_Times_V_beasts_madness_Pill>
+  <CC_Times_V_beasts_madness_Tell_early>A dead {CAUSE} was found near the edge of the colony's land, and people say a madness is going through the animals.</CC_Times_V_beasts_madness_Tell_early>
+  <CC_Times_V_beasts_madness_Tell_unseen>People say a madness is going through the animals of the region.</CC_Times_V_beasts_madness_Tell_unseen>
+  <CC_Times_V_beasts_madness_Tell_heart>The madness is spreading through the animals, and people keep their children close.</CC_Times_V_beasts_madness_Tell_heart>
+  <CC_Times_V_beasts_madness_Turn>The madness among the animals is at its worst.</CC_Times_V_beasts_madness_Turn>
+  <CC_Times_V_beasts_madness_Came_early>one animal went mad</CC_Times_V_beasts_madness_Came_early>
+  <CC_Times_V_beasts_madness_Came_heart>the madness spread</CC_Times_V_beasts_madness_Came_heart>
+  <CC_Times_V_beasts_madness_Came_after>after the madness burned out</CC_Times_V_beasts_madness_Came_after>
+
+  <!-- Winter: a hard winter starves the predators. Its sign: a dead grazer near the edge of the land. -->
+  <CC_Times_V_beasts_winter_Name>the starving winter</CC_Times_V_beasts_winter_Name>
+  <CC_Times_V_beasts_winter_Why>The winter is hard, the predators are starving, and starving animals come close to people.</CC_Times_V_beasts_winter_Why>
+  <CC_Times_V_beasts_winter_Pill>Starving predators</CC_Times_V_beasts_winter_Pill>
+  <CC_Times_V_beasts_winter_Tell_early>A dead {CAUSE} was found near the edge of the colony's land, and people say the predators are going hungry this winter.</CC_Times_V_beasts_winter_Tell_early>
+  <CC_Times_V_beasts_winter_Tell_unseen>People say the predators are going hungry this winter and have started on the herds.</CC_Times_V_beasts_winter_Tell_unseen>
+  <CC_Times_V_beasts_winter_Tell_heart>The starving predators have started coming after people.</CC_Times_V_beasts_winter_Tell_heart>
+  <CC_Times_V_beasts_winter_Turn>The hungry predators are at their boldest now.</CC_Times_V_beasts_winter_Turn>
+  <CC_Times_V_beasts_winter_Came_early>they took the herds first</CC_Times_V_beasts_winter_Came_early>
+  <CC_Times_V_beasts_winter_Came_heart>then they came for people</CC_Times_V_beasts_winter_Came_heart>
+  <CC_Times_V_beasts_winter_Came_after>after the thaw</CC_Times_V_beasts_winter_Came_after>
+
+  <!-- A great beast drives the others out. Its sign: brush trampled flat in a line from the edge. -->
+  <CC_Times_V_beasts_great_Name>the great beast</CC_Times_V_beasts_great_Name>
+  <CC_Times_V_beasts_great_Why>People say {ACAUSE} has come into the land, and the other animals are fleeing ahead of it.</CC_Times_V_beasts_great_Why>
+  <CC_Times_V_beasts_great_Pill>A great beast</CC_Times_V_beasts_great_Pill>
+  <CC_Times_V_beasts_great_Tell_early>Brush near the edge of the colony's land has been trampled flat, and people say {ACAUSE} is driving the other animals ahead of it.</CC_Times_V_beasts_great_Tell_early>
+  <CC_Times_V_beasts_great_Tell_unseen>People say {ACAUSE} has come into the land, and the other animals are fleeing ahead of it.</CC_Times_V_beasts_great_Tell_unseen>
+  <CC_Times_V_beasts_great_Tell_heart>People say the great beast has been seen close to the colony.</CC_Times_V_beasts_great_Tell_heart>
+  <CC_Times_V_beasts_great_Turn>The great beast has shown itself.</CC_Times_V_beasts_great_Turn>
+  <CC_Times_V_beasts_great_Came_early>the herds fled ahead of it</CC_Times_V_beasts_great_Came_early>
+  <CC_Times_V_beasts_great_Came_heart>the great beast came</CC_Times_V_beasts_great_Came_heart>
+  <CC_Times_V_beasts_great_Came_after>what it left behind</CC_Times_V_beasts_great_Came_after>
+
+  <!-- Fire: a fire or a flood drove the animals from their ground. Its sign: ash and smoke at the edge of the land. -->
+  <CC_Times_V_beasts_fire_Name>the beasts driven from their land</CC_Times_V_beasts_fire_Name>
+  <CC_Times_V_beasts_fire_Why>Fire or flood drove the animals from their own ground, and they are looking for new ground and food.</CC_Times_V_beasts_fire_Why>
+  <CC_Times_V_beasts_fire_Pill>Beasts driven out</CC_Times_V_beasts_fire_Pill>
+  <CC_Times_V_beasts_fire_Tell_early>There is ash and smoke at the edge of the colony's land, and people say a fire beyond the hills has driven the animals out.</CC_Times_V_beasts_fire_Tell_early>
+  <CC_Times_V_beasts_fire_Tell_unseen>People say a fire beyond the hills has driven the animals from their ground.</CC_Times_V_beasts_fire_Tell_unseen>
+  <CC_Times_V_beasts_fire_Tell_heart>The animals the fire drove out have reached the colony, hungry and frightened.</CC_Times_V_beasts_fire_Tell_heart>
+  <CC_Times_V_beasts_fire_Turn>The animals driven from their land are at their most desperate.</CC_Times_V_beasts_fire_Turn>
+  <CC_Times_V_beasts_fire_Came_early>the fire drove them out</CC_Times_V_beasts_fire_Came_early>
+  <CC_Times_V_beasts_fire_Came_heart>they came looking for food</CC_Times_V_beasts_fire_Came_heart>
+  <CC_Times_V_beasts_fire_Came_after>what the fire left</CC_Times_V_beasts_fire_Came_after>
+
+  <CC_Times_Turn_beasts>The beasts are at their most dangerous.</CC_Times_Turn_beasts>
+  <CC_Times_TurnHow_beasts_held>The colony has kept them off so far.</CC_Times_TurnHow_beasts_held>
+  <CC_Times_TurnHow_beasts_hurt>The beasts have reached the colony.</CC_Times_TurnHow_beasts_hurt>
+  <CC_Times_End_beasts_movedon_Pill>The beasts calmed</CC_Times_End_beasts_movedon_Pill>
+  <CC_Times_End_beasts_movedon_Tell>The animals have calmed down, and nobody in the colony was killed while it lasted.</CC_Times_End_beasts_movedon_Tell>
+  <CC_Times_End_beasts_costly_Pill>The beasts cost lives</CC_Times_End_beasts_costly_Pill>
+  <CC_Times_End_beasts_costly_Tell>The animals have calmed down, but the colony lost people while it lasted.</CC_Times_End_beasts_costly_Tell>
+  <CC_Times_End_beasts_onestays_Pill>Beasts still about</CC_Times_End_beasts_onestays_Pill>
+  <CC_Times_End_beasts_onestays_Tell>The worst is over, but there are still dangerous animals on the colony's land.</CC_Times_End_beasts_onestays_Tell>
+
+  <!-- ================= The weather's year ================= -->
+
+  <CC_Times_V_weather_drought_Name>the year without rain</CC_Times_V_weather_drought_Name>
+  <CC_Times_V_weather_drought_Why>The rain has stayed away, the ground is dry, and the heat builds day after day.</CC_Times_V_weather_drought_Why>
+  <CC_Times_V_weather_drought_Pill>The dry year</CC_Times_V_weather_drought_Pill>
+  <CC_Times_V_weather_drought_Tell_early>People say it has not rained properly in weeks, and the wells are dropping.</CC_Times_V_weather_drought_Tell_early>
+  <CC_Times_V_weather_drought_Tell_heart>The drought has set in, and people watch the sky for rain that does not come.</CC_Times_V_weather_drought_Tell_heart>
+  <CC_Times_V_weather_drought_Turn>The drought is at its worst.</CC_Times_V_weather_drought_Turn>
+  <CC_Times_V_weather_drought_Came_early>the rain stopped</CC_Times_V_weather_drought_Came_early>
+  <CC_Times_V_weather_drought_Came_heart>the dry spell turned to drought</CC_Times_V_weather_drought_Came_heart>
+  <CC_Times_V_weather_drought_Came_after>when the rain came back</CC_Times_V_weather_drought_Came_after>
+
+  <CC_Times_V_weather_wet_Name>the year of long rains</CC_Times_V_weather_wet_Name>
+  <CC_Times_V_weather_wet_Why>It has rained for too long, and the rivers have nowhere to go but over their banks.</CC_Times_V_weather_wet_Why>
+  <CC_Times_V_weather_wet_Pill>The long rains</CC_Times_V_weather_wet_Pill>
+  <CC_Times_V_weather_wet_Tell_early>People say it has rained for days on end, and the rivers are rising.</CC_Times_V_weather_wet_Tell_early>
+  <CC_Times_V_weather_wet_Tell_heart>The rivers are over their banks, and people are moving their things to higher ground.</CC_Times_V_weather_wet_Tell_heart>
+  <CC_Times_V_weather_wet_Turn>The floods are at their highest.</CC_Times_V_weather_wet_Turn>
+  <CC_Times_V_weather_wet_Came_early>the rain kept on</CC_Times_V_weather_wet_Came_early>
+  <CC_Times_V_weather_wet_Came_heart>the water rose</CC_Times_V_weather_wet_Came_heart>
+  <CC_Times_V_weather_wet_Came_after>after the water went down</CC_Times_V_weather_wet_Came_after>
+
+  <CC_Times_V_weather_winter_Name>the long winter</CC_Times_V_weather_winter_Name>
+  <CC_Times_V_weather_winter_Why>Winter came early and hard, and it is in no hurry to leave.</CC_Times_V_weather_winter_Why>
+  <CC_Times_V_weather_winter_Pill>The long winter</CC_Times_V_weather_winter_Pill>
+  <CC_Times_V_weather_winter_Tell_early>The cold came early this year, and people say it will be a long winter.</CC_Times_V_weather_winter_Tell_early>
+  <CC_Times_V_weather_winter_Tell_heart>The deep cold has set in, and people stay close to their fires.</CC_Times_V_weather_winter_Tell_heart>
+  <CC_Times_V_weather_winter_Turn>The winter is at its coldest.</CC_Times_V_weather_winter_Turn>
+  <CC_Times_V_weather_winter_Came_early>it came early</CC_Times_V_weather_winter_Came_early>
+  <CC_Times_V_weather_winter_Came_heart>the deep cold</CC_Times_V_weather_winter_Came_heart>
+  <CC_Times_V_weather_winter_Came_after>the thaw</CC_Times_V_weather_winter_Came_after>
+
+  <CC_Times_V_weather_storms_Name>the stormy season</CC_Times_V_weather_storms_Name>
+  <CC_Times_V_weather_storms_Why>Warm air and cold keep meeting over the region, and the storms keep coming.</CC_Times_V_weather_storms_Why>
+  <CC_Times_V_weather_storms_Pill>The stormy season</CC_Times_V_weather_storms_Pill>
+  <CC_Times_V_weather_storms_Tell_early>The air is heavy, and people say a stormy season is coming.</CC_Times_V_weather_storms_Tell_early>
+  <CC_Times_V_weather_storms_Tell_heart>One storm after another is coming over the region.</CC_Times_V_weather_storms_Tell_heart>
+  <CC_Times_V_weather_storms_Turn>The storms are at their worst.</CC_Times_V_weather_storms_Turn>
+  <CC_Times_V_weather_storms_Came_early>the air turned heavy</CC_Times_V_weather_storms_Came_early>
+  <CC_Times_V_weather_storms_Came_heart>the storms broke</CC_Times_V_weather_storms_Came_heart>
+  <CC_Times_V_weather_storms_Came_after>what the storms left</CC_Times_V_weather_storms_Came_after>
+
+  <CC_Times_Turn_weather>The weather is at its worst.</CC_Times_Turn_weather>
+  <CC_Times_TurnHow_weather_held>The colony's stores are holding.</CC_Times_TurnHow_weather_held>
+  <CC_Times_TurnHow_weather_hurt>The colony is feeling it.</CC_Times_TurnHow_weather_hurt>
+  <CC_Times_End_weather_passed_Pill>The weather eased</CC_Times_End_weather_passed_Pill>
+  <CC_Times_End_weather_passed_Tell>The weather has eased, and the colony came through it fed and whole.</CC_Times_End_weather_passed_Tell>
+  <CC_Times_End_weather_damage_Pill>The weather's damage</CC_Times_End_weather_damage_Pill>
+  <CC_Times_End_weather_damage_Tell>The weather has eased, but it left the colony worse off.</CC_Times_End_weather_damage_Tell>
+
+  <!-- ================= The old powers ================= -->
+
+  <CC_Times_V_oldpowers_ruins_Name>what was dug up</CC_Times_V_oldpowers_ruins_Name>
+  <CC_Times_V_oldpowers_ruins_Why>Something old was opened or dug up, and whatever was shut away there got out.</CC_Times_V_oldpowers_ruins_Why>
+  <CC_Times_V_oldpowers_ruins_Pill>Something dug up</CC_Times_V_oldpowers_ruins_Pill>
+  <CC_Times_V_oldpowers_ruins_Tell_early>People say something old was dug up near here, and there have been odd sounds under the ground since.</CC_Times_V_oldpowers_ruins_Tell_early>
+  <CC_Times_V_oldpowers_ruins_Tell_heart>Whatever was shut away in the old place is loose in the region.</CC_Times_V_oldpowers_ruins_Tell_heart>
+  <CC_Times_V_oldpowers_ruins_Turn>Whatever came out of the old place is at its strongest.</CC_Times_V_oldpowers_ruins_Turn>
+  <CC_Times_V_oldpowers_ruins_Came_early>the old place was opened</CC_Times_V_oldpowers_ruins_Came_early>
+  <CC_Times_V_oldpowers_ruins_Came_heart>what was inside came out</CC_Times_V_oldpowers_ruins_Came_heart>
+  <CC_Times_V_oldpowers_ruins_Came_after>the old place made quiet</CC_Times_V_oldpowers_ruins_Came_after>
+
+  <CC_Times_V_oldpowers_lights_Name>the lights and the hum</CC_Times_V_oldpowers_lights_Name>
+  <CC_Times_V_oldpowers_lights_Why>Odd lights in the sky came with a hum in the ground, and since then people feel watched.</CC_Times_V_oldpowers_lights_Why>
+  <CC_Times_V_oldpowers_lights_Pill>Lights and a hum</CC_Times_V_oldpowers_lights_Pill>
+  <CC_Times_V_oldpowers_lights_Tell_early>People say there is a hum in the ground at night, and odd lights in the sky above it.</CC_Times_V_oldpowers_lights_Tell_early>
+  <CC_Times_V_oldpowers_lights_Tell_heart>The hum has grown into something people feel inside their heads.</CC_Times_V_oldpowers_lights_Tell_heart>
+  <CC_Times_V_oldpowers_lights_Turn>The hum is at its loudest.</CC_Times_V_oldpowers_lights_Turn>
+  <CC_Times_V_oldpowers_lights_Came_early>the hum began</CC_Times_V_oldpowers_lights_Came_early>
+  <CC_Times_V_oldpowers_lights_Came_heart>it grew stronger</CC_Times_V_oldpowers_lights_Came_heart>
+  <CC_Times_V_oldpowers_lights_Came_after>when it went quiet</CC_Times_V_oldpowers_lights_Came_after>
+
+  <CC_Times_V_oldpowers_machines_Name>the old machines</CC_Times_V_oldpowers_machines_Name>
+  <CC_Times_V_oldpowers_machines_Why>Old machines buried in the region have woken, and they still follow their old orders.</CC_Times_V_oldpowers_machines_Why>
+  <CC_Times_V_oldpowers_machines_Pill>Old machines</CC_Times_V_oldpowers_machines_Pill>
+  <CC_Times_V_oldpowers_machines_Tell_early>People say they have picked up a signal, and old scrap near here has started twitching.</CC_Times_V_oldpowers_machines_Tell_early>
+  <CC_Times_V_oldpowers_machines_Tell_heart>The old machines are moving across the region.</CC_Times_V_oldpowers_machines_Tell_heart>
+  <CC_Times_V_oldpowers_machines_Turn>The old machines are at their most active.</CC_Times_V_oldpowers_machines_Turn>
+  <CC_Times_V_oldpowers_machines_Came_early>the signal came</CC_Times_V_oldpowers_machines_Came_early>
+  <CC_Times_V_oldpowers_machines_Came_heart>the machines woke</CC_Times_V_oldpowers_machines_Came_heart>
+  <CC_Times_V_oldpowers_machines_Came_after>the wrecks left behind</CC_Times_V_oldpowers_machines_Came_after>
+
+  <CC_Times_V_oldpowers_dead_Name>the restless dead</CC_Times_V_oldpowers_dead_Name>
+  <CC_Times_V_oldpowers_dead_Why>The dead in the region are not staying in their graves, and nobody can say why.</CC_Times_V_oldpowers_dead_Why>
+  <CC_Times_V_oldpowers_dead_Pill>The restless dead</CC_Times_V_oldpowers_dead_Pill>
+  <CC_Times_V_oldpowers_dead_Tell_early>People say a body turned up that should not be there, and it does not rot.</CC_Times_V_oldpowers_dead_Tell_early>
+  <CC_Times_V_oldpowers_dead_Tell_heart>People say the dead are walking in the region.</CC_Times_V_oldpowers_dead_Tell_heart>
+  <CC_Times_V_oldpowers_dead_Turn>The dead are at their most restless.</CC_Times_V_oldpowers_dead_Turn>
+  <CC_Times_V_oldpowers_dead_Came_early>a body that should not be</CC_Times_V_oldpowers_dead_Came_early>
+  <CC_Times_V_oldpowers_dead_Came_heart>the dead walked</CC_Times_V_oldpowers_dead_Came_heart>
+  <CC_Times_V_oldpowers_dead_Came_after>the dead put back to rest</CC_Times_V_oldpowers_dead_Came_after>
+
+  <CC_Times_Turn_oldpowers>The strange things are at their strongest.</CC_Times_Turn_oldpowers>
+  <CC_Times_TurnHow_oldpowers_held>The colony has kept it at a distance.</CC_Times_TurnHow_oldpowers_held>
+  <CC_Times_TurnHow_oldpowers_hurt>It has come close to the colony.</CC_Times_TurnHow_oldpowers_hurt>
+  <CC_Times_End_oldpowers_silent_Pill>The strange went quiet</CC_Times_End_oldpowers_silent_Pill>
+  <CC_Times_End_oldpowers_silent_Tell>Whatever was stirring has gone quiet again.</CC_Times_End_oldpowers_silent_Tell>
+  <CC_Times_End_oldpowers_mark_Pill>The strange left a mark</CC_Times_End_oldpowers_mark_Pill>
+  <CC_Times_End_oldpowers_mark_Tell>The worst of it has passed, but it left its mark on the colony.</CC_Times_End_oldpowers_mark_Tell>
+
+  <!-- ================= Hard years ================= -->
+
+  <CC_Times_V_hardyears_harvest_Name>the failed harvest</CC_Times_V_hardyears_harvest_Name>
+  <CC_Times_V_hardyears_harvest_Why>The harvest failed across the region, and the stores will not last until the next one.</CC_Times_V_hardyears_harvest_Why>
+  <CC_Times_V_hardyears_harvest_Pill>The failed harvest</CC_Times_V_hardyears_harvest_Pill>
+  <CC_Times_V_hardyears_harvest_Tell_early>People say the fields across the region are doing badly this year.</CC_Times_V_hardyears_harvest_Tell_early>
+  <CC_Times_V_hardyears_harvest_Tell_heart>The harvest has failed across the region, and the stores are running short.</CC_Times_V_hardyears_harvest_Tell_heart>
+  <CC_Times_V_hardyears_harvest_Turn>The hunger is at its worst.</CC_Times_V_hardyears_harvest_Turn>
+  <CC_Times_V_hardyears_harvest_Came_early>the fields went bad</CC_Times_V_hardyears_harvest_Came_early>
+  <CC_Times_V_hardyears_harvest_Came_heart>the stores ran short</CC_Times_V_hardyears_harvest_Came_heart>
+  <CC_Times_V_hardyears_harvest_Came_after>the next harvest</CC_Times_V_hardyears_harvest_Came_after>
+
+  <CC_Times_V_hardyears_dearth_Name>the closed roads</CC_Times_V_hardyears_dearth_Name>
+  <CC_Times_V_hardyears_dearth_Why>The roads are closed or unsafe, the caravans have stopped, and nothing comes in.</CC_Times_V_hardyears_dearth_Why>
+  <CC_Times_V_hardyears_dearth_Pill>Nothing on the roads</CC_Times_V_hardyears_dearth_Pill>
+  <CC_Times_V_hardyears_dearth_Tell_early>People say no caravans have come through in a long while.</CC_Times_V_hardyears_dearth_Tell_early>
+  <CC_Times_V_hardyears_dearth_Tell_heart>With the roads closed, the region is short of everything.</CC_Times_V_hardyears_dearth_Tell_heart>
+  <CC_Times_V_hardyears_dearth_Turn>The shortages are at their worst.</CC_Times_V_hardyears_dearth_Turn>
+  <CC_Times_V_hardyears_dearth_Came_early>the caravans stopped</CC_Times_V_hardyears_dearth_Came_early>
+  <CC_Times_V_hardyears_dearth_Came_heart>the shortages</CC_Times_V_hardyears_dearth_Came_heart>
+  <CC_Times_V_hardyears_dearth_Came_after>when the roads opened</CC_Times_V_hardyears_dearth_Came_after>
+
+  <CC_Times_V_hardyears_aftermath_Name>the hard years after the war</CC_Times_V_hardyears_aftermath_Name>
+  <CC_Times_V_hardyears_aftermath_Why>The war left farms burned and families without homes, and the whole region is poorer for it.</CC_Times_V_hardyears_aftermath_Why>
+  <CC_Times_V_hardyears_aftermath_Pill>After the war</CC_Times_V_hardyears_aftermath_Pill>
+  <CC_Times_V_hardyears_aftermath_Tell_early>People say the war burned farms all over the region.</CC_Times_V_hardyears_aftermath_Tell_early>
+  <CC_Times_V_hardyears_aftermath_Tell_heart>The fighting is over, but the region is hungry and many have no home to go back to.</CC_Times_V_hardyears_aftermath_Tell_heart>
+  <CC_Times_V_hardyears_aftermath_Turn>The hard years after the war are at their worst.</CC_Times_V_hardyears_aftermath_Turn>
+  <CC_Times_V_hardyears_aftermath_Came_early>the burned farms</CC_Times_V_hardyears_aftermath_Came_early>
+  <CC_Times_V_hardyears_aftermath_Came_heart>the hungry and the homeless</CC_Times_V_hardyears_aftermath_Came_heart>
+  <CC_Times_V_hardyears_aftermath_Came_after>the rebuilding</CC_Times_V_hardyears_aftermath_Came_after>
+
+  <CC_Times_Turn_hardyears>The hard years are at their worst.</CC_Times_Turn_hardyears>
+  <CC_Times_TurnHow_hardyears_held>The colony's stores are holding.</CC_Times_TurnHow_hardyears_held>
+  <CC_Times_TurnHow_hardyears_hurt>The colony is going short too.</CC_Times_TurnHow_hardyears_hurt>
+  <CC_Times_End_hardyears_eased_Pill>The hard years eased</CC_Times_End_hardyears_eased_Pill>
+  <CC_Times_End_hardyears_eased_Tell>The hunger is easing, and the colony has food put by.</CC_Times_End_hardyears_eased_Tell>
+  <CC_Times_End_hardyears_lingers_Pill>The hunger lingers</CC_Times_End_hardyears_lingers_Pill>
+  <CC_Times_End_hardyears_lingers_Tell>The worst is over, but food is still short across the region.</CC_Times_End_hardyears_lingers_Tell>
+
+  <!-- ================= A time of signs: only what people say and believe, never a god ================= -->
+
+  <CC_Times_V_signs_sky_Name>the signs in the sky</CC_Times_V_signs_sky_Name>
+  <CC_Times_V_signs_sky_Why>Something showed in the sky, and people took it for a sign.</CC_Times_V_signs_sky_Why>
+  <CC_Times_V_signs_sky_Pill>Signs in the sky</CC_Times_V_signs_sky_Pill>
+  <CC_Times_V_signs_sky_Tell_early>People are talking about what they saw in the sky, and many say it was a sign.</CC_Times_V_signs_sky_Tell_early>
+  <CC_Times_V_signs_sky_Tell_heart>Since what they saw in the sky, people look for meaning in everything.</CC_Times_V_signs_sky_Tell_heart>
+  <CC_Times_V_signs_sky_Turn>Talk of the signs is everywhere now.</CC_Times_V_signs_sky_Turn>
+  <CC_Times_V_signs_sky_Came_early>what was seen in the sky</CC_Times_V_signs_sky_Came_early>
+  <CC_Times_V_signs_sky_Came_heart>taken for a sign</CC_Times_V_signs_sky_Came_heart>
+  <CC_Times_V_signs_sky_Came_after>the pilgrims came home</CC_Times_V_signs_sky_Came_after>
+
+  <CC_Times_V_signs_dreams_Name>the shared dreams</CC_Times_V_signs_dreams_Name>
+  <CC_Times_V_signs_dreams_Why>People across the region have been dreaming of the same place, and they think it means something.</CC_Times_V_signs_dreams_Why>
+  <CC_Times_V_signs_dreams_Pill>Shared dreams</CC_Times_V_signs_dreams_Pill>
+  <CC_Times_V_signs_dreams_Tell_early>People say they dream of the same place, night after night.</CC_Times_V_signs_dreams_Tell_early>
+  <CC_Times_V_signs_dreams_Tell_heart>People are acting on their dreams, keeping watch and leaving offerings.</CC_Times_V_signs_dreams_Tell_heart>
+  <CC_Times_V_signs_dreams_Turn>The dreams are at their strongest.</CC_Times_V_signs_dreams_Turn>
+  <CC_Times_V_signs_dreams_Came_early>the first dreams</CC_Times_V_signs_dreams_Came_early>
+  <CC_Times_V_signs_dreams_Came_heart>people acted on them</CC_Times_V_signs_dreams_Came_heart>
+  <CC_Times_V_signs_dreams_Came_after>the pilgrimage</CC_Times_V_signs_dreams_Came_after>
+
+  <CC_Times_V_signs_land_Name>the signs in the land</CC_Times_V_signs_land_Name>
+  <CC_Times_V_signs_land_Why>Strange things grew or appeared in the land, and people took them for signs.</CC_Times_V_signs_land_Why>
+  <CC_Times_V_signs_land_Pill>Signs in the land</CC_Times_V_signs_land_Pill>
+  <CC_Times_V_signs_land_Tell_early>People say the land is showing signs, a strange tree here, an odd animal there.</CC_Times_V_signs_land_Tell_early>
+  <CC_Times_V_signs_land_Tell_heart>People see signs in every animal and every tree.</CC_Times_V_signs_land_Tell_heart>
+  <CC_Times_V_signs_land_Turn>Talk of signs in the land is everywhere now.</CC_Times_V_signs_land_Turn>
+  <CC_Times_V_signs_land_Came_early>what grew or appeared</CC_Times_V_signs_land_Came_early>
+  <CC_Times_V_signs_land_Came_heart>taken for a sign</CC_Times_V_signs_land_Came_heart>
+  <CC_Times_V_signs_land_Came_after>the pilgrims to the place</CC_Times_V_signs_land_Came_after>
+
+  <CC_Times_Turn_signs>Talk of signs is everywhere now.</CC_Times_Turn_signs>
+  <CC_Times_TurnHow_signs_held>The colony has taken them to heart.</CC_Times_TurnHow_signs_held>
+  <CC_Times_TurnHow_signs_hurt>The colony has paid them little mind.</CC_Times_TurnHow_signs_hurt>
+  <CC_Times_End_signs_answered_Pill>The signs heeded</CC_Times_End_signs_answered_Pill>
+  <CC_Times_End_signs_answered_Tell>Talk of the signs is dying down, and people say the colony did right by them.</CC_Times_End_signs_answered_Tell>
+  <CC_Times_End_signs_faded_Pill>The signs faded</CC_Times_End_signs_faded_Pill>
+  <CC_Times_End_signs_faded_Tell>Talk of the signs is dying down, and nobody is sure what they meant.</CC_Times_End_signs_faded_Tell>
+
+  <!-- ================= The sky falls ================= -->
+
+  <CC_Times_V_sky_meteors_Name>the comet's stones</CC_Times_V_sky_meteors_Name>
+  <CC_Times_V_sky_meteors_Why>A comet passed close, and stones from its tail are falling.</CC_Times_V_sky_meteors_Why>
+  <CC_Times_V_sky_meteors_Pill>Falling stones</CC_Times_V_sky_meteors_Pill>
+  <CC_Times_V_sky_meteors_Tell_early>People say a comet is passing, and some are afraid of what it might bring down.</CC_Times_V_sky_meteors_Tell_early>
+  <CC_Times_V_sky_meteors_Tell_heart>Stones from the comet's tail are falling across the region.</CC_Times_V_sky_meteors_Tell_heart>
+  <CC_Times_V_sky_meteors_Turn>The falling stones are coming thickest now.</CC_Times_V_sky_meteors_Turn>
+  <CC_Times_V_sky_meteors_Came_early>the comet came</CC_Times_V_sky_meteors_Came_early>
+  <CC_Times_V_sky_meteors_Came_heart>stones from its tail</CC_Times_V_sky_meteors_Came_heart>
+  <CC_Times_V_sky_meteors_Came_after>the buyers came</CC_Times_V_sky_meteors_Came_after>
+
+  <CC_Times_V_sky_wreck_Name>the wreck in the sky</CC_Times_V_sky_wreck_Name>
+  <CC_Times_V_sky_wreck_Why>A ship broke apart high above, and the pieces are still coming down.</CC_Times_V_sky_wreck_Why>
+  <CC_Times_V_sky_wreck_Pill>Wreckage falling</CC_Times_V_sky_wreck_Pill>
+  <CC_Times_V_sky_wreck_Tell_early>People say they saw something break apart high above.</CC_Times_V_sky_wreck_Tell_early>
+  <CC_Times_V_sky_wreck_Tell_heart>Pieces of the broken ship are falling across the region.</CC_Times_V_sky_wreck_Tell_heart>
+  <CC_Times_V_sky_wreck_Turn>The wreckage is coming down thickest now.</CC_Times_V_sky_wreck_Turn>
+  <CC_Times_V_sky_wreck_Came_early>a signal from above</CC_Times_V_sky_wreck_Came_early>
+  <CC_Times_V_sky_wreck_Came_heart>pieces of the ship</CC_Times_V_sky_wreck_Came_heart>
+  <CC_Times_V_sky_wreck_Came_after>the salvagers</CC_Times_V_sky_wreck_Came_after>
+
+  <CC_Times_V_sky_battle_Name>the fight above the clouds</CC_Times_V_sky_battle_Name>
+  <CC_Times_V_sky_battle_Why>Someone fought a battle high above, and what broke in it is falling.</CC_Times_V_sky_battle_Why>
+  <CC_Times_V_sky_battle_Pill>A fight up above</CC_Times_V_sky_battle_Pill>
+  <CC_Times_V_sky_battle_Tell_early>People saw flashes high above, and something came down burning.</CC_Times_V_sky_battle_Tell_early>
+  <CC_Times_V_sky_battle_Tell_heart>What broke in the fight above is falling across the region.</CC_Times_V_sky_battle_Tell_heart>
+  <CC_Times_V_sky_battle_Turn>The falling wreckage is at its worst.</CC_Times_V_sky_battle_Turn>
+  <CC_Times_V_sky_battle_Came_early>something came down burning</CC_Times_V_sky_battle_Came_early>
+  <CC_Times_V_sky_battle_Came_heart>what broke in the fight</CC_Times_V_sky_battle_Came_heart>
+  <CC_Times_V_sky_battle_Came_after>the salvage</CC_Times_V_sky_battle_Came_after>
+
+  <CC_Times_Turn_sky>Things are falling from the sky more than ever.</CC_Times_Turn_sky>
+  <CC_Times_TurnHow_sky_held>Nobody in the colony has been killed by it so far.</CC_Times_TurnHow_sky_held>
+  <CC_Times_TurnHow_sky_hurt>The colony has lost people while it lasted.</CC_Times_TurnHow_sky_hurt>
+  <CC_Times_End_sky_salvage_Pill>Salvage from the sky</CC_Times_End_sky_salvage_Pill>
+  <CC_Times_End_sky_salvage_Tell>Things have stopped falling, and people are going out to see what can be salvaged.</CC_Times_End_sky_salvage_Tell>
+  <CC_Times_End_sky_scarred_Pill>The sky's toll</CC_Times_End_sky_scarred_Pill>
+  <CC_Times_End_sky_scarred_Tell>Things have stopped falling, but the colony lost people while it lasted.</CC_Times_End_sky_scarred_Tell>
+
+  <!-- ================= Plenty and trade ================= -->
+
+  <CC_Times_V_plenty_harvest_Name>the good harvest</CC_Times_V_plenty_harvest_Name>
+  <CC_Times_V_plenty_harvest_Why>After the hard times, the fields came good and there is food to spare.</CC_Times_V_plenty_harvest_Why>
+  <CC_Times_V_plenty_harvest_Pill>A good harvest</CC_Times_V_plenty_harvest_Pill>
+  <CC_Times_V_plenty_harvest_Tell_early>People say the fields are full and the wild fruit hangs heavy this year.</CC_Times_V_plenty_harvest_Tell_early>
+  <CC_Times_V_plenty_harvest_Tell_heart>There is food to spare across the region, and people are buying and selling again.</CC_Times_V_plenty_harvest_Tell_heart>
+  <CC_Times_V_plenty_harvest_Turn>The good times are at their best.</CC_Times_V_plenty_harvest_Turn>
+  <CC_Times_V_plenty_harvest_Came_early>the wild bounty</CC_Times_V_plenty_harvest_Came_early>
+  <CC_Times_V_plenty_harvest_Came_heart>food to spare</CC_Times_V_plenty_harvest_Came_heart>
+  <CC_Times_V_plenty_harvest_Came_after>the harvest feast</CC_Times_V_plenty_harvest_Came_after>
+
+  <CC_Times_V_plenty_roads_Name>the open roads</CC_Times_V_plenty_roads_Name>
+  <CC_Times_V_plenty_roads_Why>The roads are safe, and traders are coming from far away.</CC_Times_V_plenty_roads_Why>
+  <CC_Times_V_plenty_roads_Pill>Open roads</CC_Times_V_plenty_roads_Pill>
+  <CC_Times_V_plenty_roads_Tell_early>People say the roads are safe this season, and the first outriders have come through.</CC_Times_V_plenty_roads_Tell_early>
+  <CC_Times_V_plenty_roads_Tell_heart>Caravans are coming and going across the region.</CC_Times_V_plenty_roads_Tell_heart>
+  <CC_Times_V_plenty_roads_Turn>Trade on the roads is at its busiest.</CC_Times_V_plenty_roads_Turn>
+  <CC_Times_V_plenty_roads_Came_early>the roads opened</CC_Times_V_plenty_roads_Came_early>
+  <CC_Times_V_plenty_roads_Came_heart>the caravans came</CC_Times_V_plenty_roads_Came_heart>
+  <CC_Times_V_plenty_roads_Came_after>old debts settled</CC_Times_V_plenty_roads_Came_after>
+
+  <CC_Times_V_plenty_boom_Name>the boom in {CAUSE}</CC_Times_V_plenty_boom_Name>
+  <CC_Times_V_plenty_boom_Why>{CAUSE} has grown rich, and it is spending.</CC_Times_V_plenty_boom_Why>
+  <CC_Times_V_plenty_boom_Pill>A rich neighbour</CC_Times_V_plenty_boom_Pill>
+  <CC_Times_V_plenty_boom_Tell_early>People say {CAUSE} has done well for itself and is looking to buy.</CC_Times_V_plenty_boom_Tell_early>
+  <CC_Times_V_plenty_boom_Tell_heart>Money from {CAUSE} is moving through the region, and orders are coming in.</CC_Times_V_plenty_boom_Tell_heart>
+  <CC_Times_V_plenty_boom_Turn>The boom in {CAUSE} is at its height.</CC_Times_V_plenty_boom_Turn>
+  <CC_Times_V_plenty_boom_Came_early>the town grew rich</CC_Times_V_plenty_boom_Came_early>
+  <CC_Times_V_plenty_boom_Came_heart>money from the boom</CC_Times_V_plenty_boom_Came_heart>
+  <CC_Times_V_plenty_boom_Came_after>the contracts came due</CC_Times_V_plenty_boom_Came_after>
+
+  <CC_Times_Turn_plenty>Trade is at its busiest.</CC_Times_Turn_plenty>
+  <CC_Times_TurnHow_plenty_held>The colony has done well out of it.</CC_Times_TurnHow_plenty_held>
+  <CC_Times_TurnHow_plenty_hurt>The colony has not taken much part in it.</CC_Times_TurnHow_plenty_hurt>
+  <CC_Times_End_plenty_prosper_Pill>Trade did well</CC_Times_End_plenty_prosper_Pill>
+  <CC_Times_End_plenty_prosper_Tell>Trade is slowing again, and the colony did well out of the good times.</CC_Times_End_plenty_prosper_Tell>
+  <CC_Times_End_plenty_passedby_Pill>The good times passed</CC_Times_End_plenty_passedby_Pill>
+  <CC_Times_End_plenty_passedby_Tell>Trade is slowing again, and the good times mostly passed the colony by.</CC_Times_End_plenty_passedby_Tell>
+
+  <!-- ================= The peoples rise and fall ================= -->
+
+  <CC_Times_V_peoples_rising_Name>the rise of {CAUSE}</CC_Times_V_peoples_rising_Name>
+  <CC_Times_V_peoples_rising_Why>{CAUSE} has grown strong, and the region is changing around it.</CC_Times_V_peoples_rising_Why>
+  <CC_Times_V_peoples_rising_Pill>A town rising</CC_Times_V_peoples_rising_Pill>
+  <CC_Times_V_peoples_rising_Tell_early>People say {CAUSE} is growing fast and pressing its claims.</CC_Times_V_peoples_rising_Tell_early>
+  <CC_Times_V_peoples_rising_Tell_heart>Everyone in the region is talking about the rise of {CAUSE}.</CC_Times_V_peoples_rising_Tell_heart>
+  <CC_Times_V_peoples_rising_Turn>The rise of {CAUSE} has reached its height.</CC_Times_V_peoples_rising_Turn>
+  <CC_Times_V_peoples_rising_Came_early>the first news</CC_Times_V_peoples_rising_Came_early>
+  <CC_Times_V_peoples_rising_Came_heart>as the town grew</CC_Times_V_peoples_rising_Came_heart>
+  <CC_Times_V_peoples_rising_Came_after>the envoys</CC_Times_V_peoples_rising_Came_after>
+
+  <CC_Times_V_peoples_falling_Name>the fall of {CAUSE}</CC_Times_V_peoples_falling_Name>
+  <CC_Times_V_peoples_falling_Why>{CAUSE} is failing, and its people are leaving.</CC_Times_V_peoples_falling_Why>
+  <CC_Times_V_peoples_falling_Pill>A town failing</CC_Times_V_peoples_falling_Pill>
+  <CC_Times_V_peoples_falling_Tell_early>People say {CAUSE} is in trouble, and its people are starting to leave.</CC_Times_V_peoples_falling_Tell_early>
+  <CC_Times_V_peoples_falling_Tell_heart>People fleeing {CAUSE} are on all the roads.</CC_Times_V_peoples_falling_Tell_heart>
+  <CC_Times_V_peoples_falling_Turn>The fall of {CAUSE} is at its worst.</CC_Times_V_peoples_falling_Turn>
+  <CC_Times_V_peoples_falling_Came_early>word of the trouble</CC_Times_V_peoples_falling_Came_early>
+  <CC_Times_V_peoples_falling_Came_heart>those who fled</CC_Times_V_peoples_falling_Came_heart>
+  <CC_Times_V_peoples_falling_Came_after>the rebuilding</CC_Times_V_peoples_falling_Came_after>
+
+  <CC_Times_V_peoples_envoys_Name>the season of envoys</CC_Times_V_peoples_envoys_Name>
+  <CC_Times_V_peoples_envoys_Why>The peoples of the region are talking instead of fighting, and envoys are on the roads.</CC_Times_V_peoples_envoys_Why>
+  <CC_Times_V_peoples_envoys_Pill>Envoys on the roads</CC_Times_V_peoples_envoys_Pill>
+  <CC_Times_V_peoples_envoys_Tell_early>People say the peoples of the region are sending envoys to each other.</CC_Times_V_peoples_envoys_Tell_early>
+  <CC_Times_V_peoples_envoys_Tell_heart>Talks between the peoples are going on all over the region.</CC_Times_V_peoples_envoys_Tell_heart>
+  <CC_Times_V_peoples_envoys_Turn>The talks between the peoples have come to a head.</CC_Times_V_peoples_envoys_Turn>
+  <CC_Times_V_peoples_envoys_Came_early>the first disputes</CC_Times_V_peoples_envoys_Came_early>
+  <CC_Times_V_peoples_envoys_Came_heart>the talks</CC_Times_V_peoples_envoys_Came_heart>
+  <CC_Times_V_peoples_envoys_Came_after>the amends</CC_Times_V_peoples_envoys_Came_after>
+
+  <CC_Times_Turn_peoples>The changes in the region have come to a head.</CC_Times_Turn_peoples>
+  <CC_Times_TurnHow_peoples_held>The colony has kept its standing so far.</CC_Times_TurnHow_peoples_held>
+  <CC_Times_TurnHow_peoples_hurt>The colony's standing has slipped.</CC_Times_TurnHow_peoples_hurt>
+  <CC_Times_End_peoples_settled_Pill>The region settled</CC_Times_End_peoples_settled_Pill>
+  <CC_Times_End_peoples_settled_Tell>Things are settling down across the region, and the colony kept its standing.</CC_Times_End_peoples_settled_Tell>
+  <CC_Times_End_peoples_unsettled_Pill>The region unsettled</CC_Times_End_peoples_unsettled_Pill>
+  <CC_Times_End_peoples_unsettled_Tell>Things are settling down across the region, but the colony's standing has suffered.</CC_Times_End_peoples_unsettled_Tell>
+
+  <!-- ================= A quiet time ================= -->
+
+  <CC_Times_V_quiet_still_Name>a quiet time</CC_Times_V_quiet_still_Name>
+  <CC_Times_V_quiet_still_Why>Nothing much is happening in the region, and the colony can see to its own life.</CC_Times_V_quiet_still_Why>
+  <CC_Times_V_quiet_still_Pill>A quiet time</CC_Times_V_quiet_still_Pill>
+  <CC_Times_V_quiet_still_Tell_heart>People say it has gone quiet across the region, and there is time for the colony's own work.</CC_Times_V_quiet_still_Tell_heart>
+  <CC_Times_V_quiet_still_Came_heart>in the quiet</CC_Times_V_quiet_still_Came_heart>
+
+  <CC_Times_V_quiet_mending_Name>a time to mend</CC_Times_V_quiet_mending_Name>
+  <CC_Times_V_quiet_mending_Why>After a long run of hard times, the region is catching its breath.</CC_Times_V_quiet_mending_Why>
+  <CC_Times_V_quiet_mending_Pill>A time to mend</CC_Times_V_quiet_mending_Pill>
+  <CC_Times_V_quiet_mending_Tell_heart>After the hard times, people say the region is quiet at last, and there is time to mend.</CC_Times_V_quiet_mending_Tell_heart>
+  <CC_Times_V_quiet_mending_Came_heart>while things mended</CC_Times_V_quiet_mending_Came_heart>
+
+</LanguageData>
