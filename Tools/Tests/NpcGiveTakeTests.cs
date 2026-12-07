@@ -212,6 +212,8 @@ public static class NpcGiveTakeTests
         C(tidy.Contains("Bearers(false)") && tidy.Contains("CampDayMath.TakeFirst("), "what their packs can't hold, by the order they pack in");
         C(asks.Contains("KeepOut.KeptFrom(p, t.Position)") && asks.Contains("KeepOut.KeptFrom(p, plant.Position)") && asks.Contains("StoreUtility.IsInAnyStorage(t)"),
             "a theft only from the colony's stores, never from a room kept from them; the harvest likewise");
+        C(Regex.Matches(asks, @"!InColonysOwnStore\(t\)").Count == 2 && asks.Contains("parent is Zone || parent is Thing b && b.Faction == Faction.OfPlayer") && asks.Contains("c.Owns(t)"),
+            "the colony's own stores only: never another camp's shelf or a thing any camp calls its own");
         C(asks.Contains("ColonyCouncil.Tell.CanAsk") && asks.Contains("lastRequestDay = GenDate.DaysPassed;"), "their letters wait for the colony's turn and count as their request");
         C(asks.Contains("BringFound(back)") && asks.Contains("CampAnswers.Carry(c, \"meals\"") && asks.Contains("CampAnswers.Carry(c, \"medicine\"") && asks.Contains("CampAnswers.Carry(c, \"wood\"")
           && asks.Contains("CampAnswers.Pay(c, c.salePrice"), "answers carried out on the map: meals, medicine, logs and silver walked over, what was taken walked back");

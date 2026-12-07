@@ -31,6 +31,20 @@ When you load a save after an update, a letter lists the newest round's highligh
     <rounds>
 
       <li>
+        <version>0.452.4</version>
+        <date>7 December 2026</date>
+        <title>Camps and groups, corrected</title>
+        <points>
+          <li>A fight between two peoples at war that ended in a draw no longer starts again every hour with a new letter, and a camp made up only of fighters keeps someone at home so a clash cannot end the camp.</li>
+          <li>Camps, visitors and joint hunts no longer send someone out hunting with grenades, rockets or other explosives.</li>
+          <li>A camp's thief takes only from your own stockpiles and shelves, never another camp's goods.</li>
+          <li>Hired guards, hired hands and the Banner squad keep to their contract and no longer get messages that they will leave sooner or stay longer.</li>
+          <li>When a group sets off, its people leave their calls, evenings, hunts and fair stalls at once; a stall keeper packs the wares first, and a group's share of a joint hunt is fetched by one of their hunters or left free for you.</li>
+          <li>A theft is no longer forgotten while the thief is still on the way, and turning off "Visitors fill their idle hours" in the settings now winds down a standoff, fair or shared hunt under way.</li>
+        </points>
+      </li>
+
+      <li>
         <version>0.452.3</version>
         <date>7 December 2026</date>
         <title>The land's animals, and words that match the map</title>

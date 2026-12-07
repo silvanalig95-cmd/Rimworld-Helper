@@ -70,6 +70,29 @@ namespace ColonyCouncil
     }
 
     /// <summary>
+    /// One of a group whose group has set off (Outsiders.Leaving: its duty or its lord's step is the way out), looked at once a
+    /// second rather than every tick: what they were at with another group ends, and they go with their own. Never the
+    /// colony's own.
+    /// </summary>
+    internal sealed class NpcLeaving
+    {
+        private int at = -1;
+        private bool leaving;
+
+        public bool Now(Pawn p)
+        {
+            if (p == null || p.Faction == null || p.Faction.IsPlayer) return false;
+            int now = Find.TickManager.TicksGame;
+            if (at < 0 || now - at >= 60 || now < at)
+            {
+                at = now;
+                leaving = Outsiders.Leaving(p);
+            }
+            return leaving;
+        }
+    }
+
+    /// <summary>
     /// A part of a hunt together or a fair day that is walked to and stood at (NpcMeetHunt, NpcMeetFair): walk to the cell
     /// (target B), then stand there facing what it is about (target A: the game, the kill, the fair's middle, the other
     /// player) for the job's count of ticks, talking now and then with whoever of another group stands by (the game's own
@@ -81,6 +104,7 @@ namespace ColonyCouncil
     {
         private static EffecterDef butcher, poker;
         private static bool looked;
+        [Unsaved] private readonly NpcLeaving leaving = new NpcLeaving();
 
         private Pawn Other => job.targetA.Thing as Pawn;
 
@@ -104,6 +128,10 @@ namespace ColonyCouncil
             Look();
             var d = job.def;
             this.FailOn(() => pawn.Map == null || MapFacts.DangerOf(pawn.Map) != StoryDanger.None);
+            // Their group has set off: they go with it.
+            this.FailOn(() => leaving.Now(pawn));
+            // A stall keeper called away by their group's leaving packs the wares they set out (the fair's close does it otherwise).
+            if (d == NpcTogetherDefOf.Rimfolk_NpcFairStall) AddFinishAction(c => NpcTogether.Step(pawn, () => NpcMeetFair.StallLeft(pawn), "a stall left"));
             if (d == NpcTogetherDefOf.Rimfolk_NpcHuntDress)
             {
                 this.FailOnDespawnedOrNull(TargetIndex.A);
@@ -194,6 +222,7 @@ namespace ColonyCouncil
     public class JobDriver_NpcHunt : JobDriver
     {
         private int begun = -1;
+        [Unsaved] private readonly NpcLeaving leaving = new NpcLeaving();
 
         private Pawn Prey => job.targetA.Thing as Pawn;
 
@@ -203,6 +232,8 @@ namespace ColonyCouncil
         {
             if (begun < 0) begun = Find.TickManager.TicksGame;
             this.FailOn(() => Find.TickManager.TicksGame - begun > NpcTogetherMath.ChaseTicks);
+            // Their group has set off: they go with it.
+            this.FailOn(() => leaving.Now(pawn));
             this.FailOn(() =>
             {
                 var p = Prey;

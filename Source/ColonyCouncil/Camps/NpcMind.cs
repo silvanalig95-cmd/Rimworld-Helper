@@ -1029,6 +1029,13 @@ namespace ColonyCouncil
             }
         }
 
+        /// <summary>A camp whose stay is a contract's: the colony's hired guards or hands in a camp of their own, or a squad hired by contract.</summary>
+        private static bool OnContract(Camp c)
+        {
+            var w = c.kind?.Worker;
+            return w is CampWorker_HiredGuards || w is CampWorker_HiredHands || c.kind?.work == "contract";
+        }
+
         /// <summary>
         /// Where this group's stay ends now, or null when nothing of it moves now: not yet its idle part (a feast before its
         /// night, a visit waiting on the colony's letter), or a story's own clock (a ransom's messenger and an envoy's runner
@@ -1041,8 +1048,10 @@ namespace ColonyCouncil
             {
                 var c = g.camp;
                 if (c.phase != CampPhase.Living || c.holding || c.untilTick == int.MaxValue || c.packingFor != null || c.arrivedTick < 0) return null;
-                // The colony's limit on their stay holds: never longer than it (c.termLimit).
-                return new StayEnd { kind = NpcStayKind.Camp, left = c.untilTick - now, stayed = now - c.arrivedTick, room = c.termLimit ? 0 : int.MaxValue, apply = s => c.untilTick += s };
+                // The colony's limit on their stay holds: never longer than it (c.termLimit). A camp on contract (hired guards or
+                // hands, a squad hired for the season) keeps the contract's time: never moved by how they feel.
+                var kind = OnContract(c) ? NpcStayKind.Contract : NpcStayKind.Camp;
+                return new StayEnd { kind = kind, left = c.untilTick - now, stayed = now - c.arrivedTick, room = c.termLimit ? 0 : int.MaxValue, apply = s => c.untilTick += s };
             }
             var lord = g.lord;
             var first = g.people[0].p;

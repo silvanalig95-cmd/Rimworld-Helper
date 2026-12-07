@@ -31,10 +31,14 @@ namespace ColonyCouncil
         /// <summary>A beast hunted by visitors or a camp is kept from turning on them: the game hooks are on and <see cref="Patch_HuntedBeastHolds"/> is in place.</summary>
         public static bool RevengeHeld => RimfolkPatches.On && RimfolkPatches.Applied.Contains(nameof(Patch_HuntedBeastHolds));
 
-        /// <summary>Armed for it and able: the game's own hunting needs a bow or a gun.</summary>
+        /// <summary>
+        /// Armed for it and able: the game's own hunting needs a bow or a gun that hurts, and never one that bursts (the game's
+        /// own rule for its hunters, WorkGiver_HunterHunt.HasHuntingWeapon: no grenades, rockets or EMP).
+        /// </summary>
         public static bool CanHunt(Pawn pawn) =>
             pawn?.equipment?.Primary != null && pawn.equipment.Primary.def.IsRangedWeapon && !pawn.Downed && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Hunting)
-            && !pawn.WorkTagIsDisabled(WorkTags.Violent) && (pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) ?? false);
+            && !pawn.WorkTagIsDisabled(WorkTags.Violent) && (pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) ?? false)
+            && pawn.equipment.PrimaryEq != null && WorkGiver_HunterHunt.HasHuntingWeapon(pawn);
 
         /// <summary>A beast this hunter may go after (only the beast is looked at here: where it stands is the caller's to judge).</summary>
         public static bool Fits(Pawn a, Pawn hunter)

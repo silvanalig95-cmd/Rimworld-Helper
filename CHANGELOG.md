@@ -5,6 +5,17 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Camps and groups, corrected
+
+*7 December 2026, version 0.452.4*
+
+- A fight between two peoples at war that ended in a draw no longer starts again every hour with a new letter, and a camp made up only of fighters keeps someone at home so a clash cannot end the camp.
+- Camps, visitors and joint hunts no longer send someone out hunting with grenades, rockets or other explosives.
+- A camp's thief takes only from your own stockpiles and shelves, never another camp's goods.
+- Hired guards, hired hands and the Banner squad keep to their contract and no longer get messages that they will leave sooner or stay longer.
+- When a group sets off, its people leave their calls, evenings, hunts and fair stalls at once; a stall keeper packs the wares first, and a group's share of a joint hunt is fetched by one of their hunters or left free for you.
+- A theft is no longer forgotten while the thief is still on the way, and turning off "Visitors fill their idle hours" in the settings now winds down a standoff, fair or shared hunt under way.
+
 ## The land's animals, and words that match the map
 
 *7 December 2026, version 0.452.3*

@@ -87,7 +87,7 @@ namespace ColonyCouncil
         {
             if (!NpcTogetherMath.HuntHour(hour) || guest.passing || host.passing || guest.camp == null && host.camp == null) return false;
             if (book.Pair(guest.key, host.key, false)?.hunted ?? false) return false;
-            if (book.meetings.Any(m => m != null && m.map == host.map && m.kind == MeetKind.Hunt)) return false;
+            if (book.meetings.Any(m => m != null && m.map == host.map && m.kind == MeetKind.Hunt && m.step < 3)) return false;
             var hg = Hunters(guest);
             if (hg.Count == 0 || Hunters(host).Count == 0) return false;
             return GameOn(host.map, hg[0]).Count > 0;
@@ -312,10 +312,31 @@ namespace ColonyCouncil
                     if (m.who == null || m.who.CurJobDef != NpcTogetherDefOf.Rimfolk_NpcHuntDress) Dress(m, corpse);
                     return;
                 }
+                case 3:
+                    ShareWatch(book, m);
+                    return;
                 default:
                     book.meetings.Remove(m);
                     return;
             }
+        }
+
+        /// <summary>
+        /// The colony has switched the NPC mind off (NpcMeet.Hour): the hunters go back to their own, quietly, and a kill not
+        /// yet dressed is left to whoever wants it (no longer kept from the colony's haulers).
+        /// </summary>
+        internal static void WindDown(NpcMeeting m)
+        {
+            foreach (var p in Of(m).Where(p => p.Spawned && !p.Dead))
+            {
+                var d = p.CurJobDef;
+                if (d == NpcTogetherDefOf.Rimfolk_NpcHunt || d == NpcTogetherDefOf.Rimfolk_NpcHuntGather || d == NpcTogetherDefOf.Rimfolk_NpcHuntWait || d == NpcTogetherDefOf.Rimfolk_NpcHuntDress)
+                    NpcTogether.Stop(p, JobCondition.InterruptForced);
+            }
+            if (m.thing is Corpse corpse && corpse.Spawned) corpse.SetForbidden(false, false);
+            foreach (var t in m.wares)
+                if (t != null && t.Spawned)
+                    t.SetForbidden(false, false);
         }
 
         /// <summary>The hunt ends without a kill: they go back to their own, and it's told.</summary>
@@ -449,18 +470,20 @@ namespace ColonyCouncil
             var counts = parties.Select(x => x.hunters.Count).ToArray();
             var told = new List<string>();
             var look = new List<Thing>();
+            var left = new List<(Thing thing, Party party)>();
             foreach (var group in products.Where(t => t.def.IsMeat).GroupBy(t => t.def))
             {
                 int total = group.Sum(t => t.stackCount);
                 var shares = NpcTogetherMath.Shares(counts, total);
                 for (int i = 0; i < parties.Count; i++)
-                    if (shares[i] > 0 && Give(parties[i], group.Key, shares[i], at, map, look))
+                    if (shares[i] > 0 && Give(parties[i], group.Key, shares[i], at, map, look, left))
                         told.Add(W("CC_NpcHunt_Part", shares[i].Named("COUNT"), group.Key.label.Named("THING"), parties[i].name.Named("GROUP")));
             }
             foreach (var t in products.Where(t => !t.def.IsMeat))
-                if (Give(parties[0], t.def, t.stackCount, at, map, look))
+                if (Give(parties[0], t.def, t.stackCount, at, map, look, left))
                     told.Add(W("CC_NpcHunt_Part", t.stackCount.Named("COUNT"), t.def.label.Named("THING"), parties[0].name.Named("GROUP")));
             foreach (var t in products) if (!t.Destroyed && !t.Spawned) t.Destroy();
+            if (left.Count > 0) LeaveFor(book, m, left);
             NpcMeet.Say(p, "huntShare");
             // What follows: the two peoples, the colony with each, and the camps with the colonists who came.
             if (m.fa != m.fb) NpcMeet.Relation(m.fa, m.fb, NpcMeetMath.Relation(MeetKind.Hunt));
@@ -488,9 +511,10 @@ namespace ColonyCouncil
 
         /// <summary>
         /// One group's share: the colony's laid at the kill for it to take; a camp's laid there as theirs and carried to their
-        /// stash; a visiting group's into the pack of one of their hunters there, else laid as theirs for them.
+        /// stash; a visiting group's into the pack of one of their hunters there, else laid as theirs for one of their hunters
+        /// to walk over and pack (<paramref name="laid"/>, LeaveFor).
         /// </summary>
-        private static bool Give(Party party, ThingDef def, int count, IntVec3 at, Map map, List<Thing> look)
+        private static bool Give(Party party, ThingDef def, int count, IntVec3 at, Map map, List<Thing> look, List<(Thing thing, Party party)> laid)
         {
             if (def == null || count <= 0 || map == null) return false;
             bool any = false;
@@ -530,8 +554,99 @@ namespace ColonyCouncil
                     continue;
                 }
                 put.SetForbidden(true, false);
+                laid.Add((put, party));
             }
             return any;
+        }
+
+        /// <summary>
+        /// A visiting group's share laid at the kill with none of their hunters beside it: one of their hunters walks over and
+        /// packs it, followed each hour (ShareWatch); with none who can (all gone, down, or their group setting off) it is no
+        /// longer kept for them and lies unforbidden, so nothing of the kill is left lying forbidden for good.
+        /// </summary>
+        private static void LeaveFor(NpcMeetBook book, NpcMeeting m, List<(Thing thing, Party party)> left)
+        {
+            m.wares.Clear();
+            m.wareOwners.Clear();
+            foreach (var (t, party) in left)
+            {
+                if (t == null || t.Destroyed || !t.Spawned) continue;
+                var by = Picker(party.hunters, t);
+                if (by == null)
+                {
+                    t.SetForbidden(false, false);
+                    continue;
+                }
+                m.wares.Add(t);
+                m.wareOwners.Add(by);
+                Pack(by, t);
+            }
+            if (m.wares.Count == 0) return;
+            m.step = 3;
+            m.tries = 0;
+            m.who = null;
+            book.Add(m);
+        }
+
+        /// <summary>The share left at the kill, each hour: packed, still being fetched, fetched by another of theirs, or let go.</summary>
+        private static void ShareWatch(NpcMeetBook book, NpcMeeting m)
+        {
+            for (int i = Math.Min(m.wares.Count, m.wareOwners.Count) - 1; i >= 0; i--)
+            {
+                var t = m.wares[i];
+                var by = m.wareOwners[i];
+                if (t == null || t.Destroyed || !t.Spawned)
+                {
+                    // Packed (or gone): done with.
+                    m.wares.RemoveAt(i);
+                    m.wareOwners.RemoveAt(i);
+                    continue;
+                }
+                if (by != null && m.tries <= NpcTogetherMath.ShareHours)
+                {
+                    if (Fetching(by, t)) continue;
+                    var party = m.sideB.Contains(by) ? m.sideB : m.sideA;
+                    var next = Able(by, t) ? by : Picker(party, t);
+                    if (next != null)
+                    {
+                        m.wareOwners[i] = next;
+                        Pack(next, t);
+                        continue;
+                    }
+                }
+                // Nobody of theirs can, or it has waited too long: no longer kept for them.
+                t.SetForbidden(false, false);
+                m.wares.RemoveAt(i);
+                m.wareOwners.RemoveAt(i);
+            }
+            if (m.wares.Count == 0) book.meetings.Remove(m);
+        }
+
+        /// <summary>One of the group who can walk over and pack it now: on their feet, on the map, not setting off.</summary>
+        private static bool Able(Pawn p, Thing t) =>
+            p != null && p.Spawned && !p.Dead && !p.Downed && !p.InMentalState && p.Map == t.Map && p.inventory != null && !p.IsColonist && !Outsiders.Leaving(p)
+            && p.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some);
+
+        /// <summary>The nearest of these hunters who can fetch it; null with none.</summary>
+        private static Pawn Picker(List<Pawn> hunters, Thing t) =>
+            hunters?.Where(p => Able(p, t)).OrderBy(p => p.Position.DistanceToSquared(t.Position)).FirstOrDefault();
+
+        /// <summary>On their way to pack it, or about to be (the job at it under way, or waiting in line).</summary>
+        private static bool Fetching(Pawn p, Thing t)
+        {
+            if (p?.jobs == null || !p.Spawned) return false;
+            if (p.CurJobDef == JobDefOf.TakeInventory && p.CurJob.targetA.Thing == t) return true;
+            return p.jobs.jobQueue.Any(q => q?.job != null && q.job.def == JobDefOf.TakeInventory && q.job.targetA.Thing == t);
+        }
+
+        /// <summary>The walk over to it and into their pack: at once when free or standing by the kill, else after what they are at.</summary>
+        private static void Pack(Pawn p, Thing t)
+        {
+            var job = JobMaker.MakeJob(JobDefOf.TakeInventory, t);
+            job.count = t.stackCount;
+            // apart: one of the group walks over to their share of the kill and puts it in their pack; nobody else takes part.
+            if (NpcMeet.Free(p) || p.CurJobDef == NpcTogetherDefOf.Rimfolk_NpcHuntWait || p.CurJob == null) NpcTogether.Start(p, job);
+            else p.jobs.jobQueue.EnqueueLast(job);
         }
     }
 }

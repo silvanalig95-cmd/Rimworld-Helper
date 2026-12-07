@@ -87,6 +87,16 @@ namespace ColonyCouncil
         /// <summary>Whoever has it now, by the truth of it: the caller, or the camp's own.</summary>
         private static Pawn Holder(NpcMeeting m) => m.truly ? m.who : m.owner;
 
+        /// <summary>Its taker is walking over to pick it up (the job at it under way, or next in line after the call).</summary>
+        private static bool Taking(NpcMeeting m)
+        {
+            var h = Holder(m);
+            var t = m.thing;
+            if (h?.jobs == null || t == null || t.Destroyed || !t.Spawned || !h.Spawned) return false;
+            if (h.CurJobDef == JobDefOf.TakeInventory && h.CurJob.targetA.Thing == t) return true;
+            return h.jobs.jobQueue.Any(q => q?.job != null && q.job.def == JobDefOf.TakeInventory && q.job.targetA.Thing == t);
+        }
+
         /// <summary>The thing in its holder's pack (its own stack, or merged into one of the same kind), or null when it isn't there.</summary>
         internal static Thing Held(NpcMeeting m)
         {
@@ -111,6 +121,8 @@ namespace ColonyCouncil
                 {
                     if (Held(m) == null)
                     {
+                        // Still on the way to it: picked up in a moment.
+                        if (Taking(m)) return;
                         // Never taken after all (the walk to it broke off), or gone since.
                         book.meetings.Remove(m);
                         return;

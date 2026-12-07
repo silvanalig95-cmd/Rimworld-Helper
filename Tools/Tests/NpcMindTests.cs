@@ -295,6 +295,8 @@ public static class NpcMindTests
         C(File.ReadAllText(Path.Combine(root, "Languages", "English", "Keyed", "Rimfolk_VisitorIdle.xml")).Contains("<CC_Idle_Report_PlayWith>")
           && Src("Visitors/IdleHoursJobs.cs").Contains("\"CC_Idle_Report_PlayWith\""), "two children keeping company are playing");
         C(mind.Contains("Sched.Every(now, Sched.HourTicks, Sched.RareOutsiderTalk)") && mind.Contains("PassClock.Time(Pass.NpcMind)"), "once an hour on the outsiders' talk tick, timed");
+        C(mind.Contains("OnContract(c) ? NpcStayKind.Contract : NpcStayKind.Camp") && mind.Contains("w is CampWorker_HiredGuards || w is CampWorker_HiredHands || c.kind?.work == \"contract\""),
+          "a camp on contract (hired guards or hands, a squad for the season) keeps the contract's time, never moved by mood");
         C(PassTable.All.Count(p => p.pass == Pass.NpcMind) == 1, "in the clock's table");
         C(mind.Contains("TryInteractWith(o, InteractionDefOf.Insult)") && !Regex.IsMatch(mind, @"TryStartMentalState|SocialFighting\)\s*;") && mind.Contains("CC_NpcMind_Fight"),
           "a fight only by the game's own insult, and told");

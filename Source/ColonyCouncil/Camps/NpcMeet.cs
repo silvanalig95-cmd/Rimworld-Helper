@@ -385,8 +385,12 @@ namespace ColonyCouncil
         /// </summary>
         internal static void Hour(int now)
         {
-            if (!On) return;
             var book = NpcMeetBook.Instance;
+            if (!On)
+            {
+                WindDown(book);
+                return;
+            }
             if (book == null) return;
             if (mapGame != Current.Game)
             {
@@ -431,6 +435,31 @@ namespace ColonyCouncil
             // Pairs and news of groups gone are let go a day after they were last seen together.
             book.pairs.RemoveAll(p => p == null || (!live.Contains(p.a) || !live.Contains(p.b)) && now - Math.Max(p.seen, p.last) > GenDate.TicksPerDay);
             book.news.RemoveAll(n => n == null || !live.Contains(n.group) || !NpcMeetMath.NewsFresh(n.heard, now));
+        }
+
+        /// <summary>
+        /// The NPC mind switched off with something under way: each is let go quietly (a standoff's lines and a clash's fighters
+        /// back to their own, a fair's wares packed, a hunt's hunters home), so nothing is left waiting for an hour that no
+        /// longer comes.
+        /// </summary>
+        private static void WindDown(NpcMeetBook book)
+        {
+            if (book == null || book.meetings.Count == 0) return;
+            foreach (var m in book.meetings.ToList())
+            {
+                try
+                {
+                    if (m == null || m.map == null || !Find.Maps.Contains(m.map)) continue;
+                    if (m.kind == MeetKind.Standoff) NpcMeetWar.WindDown(m);
+                    else if (m.kind == MeetKind.Fair) NpcMeetFair.WindDown(m);
+                    else if (m.kind == MeetKind.Hunt) NpcMeetHunt.WindDown(m);
+                }
+                catch (Exception e)
+                {
+                    CouncilLog.ErrorOnce("groups meeting: let go when switched off", e);
+                }
+            }
+            book.meetings.Clear();
         }
 
         /// <summary>Two groups who have settled in, at most one new thing between them on this map this hour.</summary>
