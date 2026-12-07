@@ -204,6 +204,8 @@ button. A preview of the board and the bounty window, from sample data: `docs/se
   both ways with one of the colony, their people defeated, a life the colony's doctor saved), at the evening hour once a
   week a chance of 5 in 100; once a contract, once in 120 days at the colony. A letter (`ChoiceLetter_HiredStay`, recorded in
   the answers' log as "hired"): take them in (they join the game's way, `Arrivals.Join`) or let them serve on. Never bought.
+  One taken in is counted as joined (`ServiceContract.joined`), never as fallen; when it is the last of them (a doctor, a
+  master or a tamer comes alone), the contract ends there, said as joined (`HireEnd.Joined`), with what was earned paid.
 
 ## Escorts for a caravan or an expedition
 
@@ -281,8 +283,11 @@ result to the worker's people or check the colony's settings a stranger can't me
   frame (`Couriers.Collect`: they walk in, take the load or the silver from the stores and go; with "goods come and go" off it
   leaves the stores at once), are away the road's days there and back and a day in the town (`HaulTilesPerDay` 12), and
   their courier brings the sale's silver (`Couriers.PaySilver`) or the goods (`Couriers.Deliver`) to the gate. The road is
-  theirs: now and then (`RoadLossChance` 0.06, more on a long road and in winter) a third of the load is lost and the colony
-  is told. How many carriers by the load's weight (`CarryEachKg` 60, twice with their people's pack animals, five at most).
+  theirs: now and then (`RoadLossChance` 0.06, more on a long road and in winter) a third of the load is lost (never all of
+  it: a load of one comes whole) and the colony is told. Carriers out when the colony no longer holds the land they set
+  out from end there, told so (`CC_Work_Haul_End_HomeGone`); a gift's fee is said paid only when the stores covered it,
+  else paid short and remembered as a broken contract. How many carriers by the load's weight (`CarryEachKg` 60, twice
+  with their people's pack animals, five at most).
 - **A travelling doctor.** Whoever of the colony's own (its people, slaves, prisoners and animals) the game says should be
   tended now (`HealthAIUtility.ShouldBeTendedNowByPlayer`, the urgent first), tended by the game's own `TendUtility.DoTend`
   (`JobDriver_HiredTend`: the patient keeps still, the game's time to tend), with their own medicine while it lasts (charged at

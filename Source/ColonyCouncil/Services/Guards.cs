@@ -242,8 +242,8 @@ namespace ColonyCouncil
                 return;
             }
             var here = Hired.Here(c);
-            // Those who came less those alive (a fallen one's record may be let go with their body), never fewer than counted.
-            int fell = Mathf.Max(c.fellSeen, c.fighters - Hired.Alive(c).Count);
+            // Those serving less those alive (a fallen one's record may be let go with their body), never fewer than counted.
+            int fell = HiredMath.Fell(c.fellSeen, c.fighters, Hired.Alive(c).Count);
             c.fell = fell;
             if (fell > c.fellSeen)
             {
@@ -531,12 +531,13 @@ namespace ColonyCouncil
             if (camp != null && camp.Active && camp.phase != CampPhase.Leaving && camp.phase != CampPhase.Fighting)
             {
                 camp.fighting = false;
-                camp.Leave(end == HireEnd.Kept || end == HireEnd.Dismissed ? "time" : end == HireEnd.Unpaid ? "hiredUnpaid" : end == HireEnd.Losses ? "hiredLosses" : "hiredQuit");
+                camp.Leave(end == HireEnd.Kept || end == HireEnd.Dismissed || end == HireEnd.Joined ? "time" : end == HireEnd.Unpaid ? "hiredUnpaid" : end == HireEnd.Losses ? "hiredLosses" : "hiredQuit");
             }
             else if (c.campId < 0) GuardBillets.Leave(c, end == HireEnd.Betrayed);
             var speaker = here.FirstOrDefault(p => !p.Downed);
-            if (speaker != null && end != HireEnd.Betrayed && end != HireEnd.Gone) Speech.Say(speaker, W("CC_Hire_Line_End_" + end));
-            string text = W("CC_Hire_Guards_End_" + end, Services.People(f).Named("PEOPLE"), c.fighters.Named("COUNT"), c.fell.Named("FELL"),
+            if (speaker != null && end != HireEnd.Betrayed && end != HireEnd.Gone && end != HireEnd.Joined) Speech.Say(speaker, W("CC_Hire_Line_End_" + end));
+            // "Came": those serving and those who joined the colony.
+            string text = W("CC_Hire_Guards_End_" + end, Services.People(f).Named("PEOPLE"), HiredMath.Came(c.fighters, c.joined).Named("COUNT"), c.fell.Named("FELL"),
                 Services.Coin(c.pay, c.paid, c.goods, c.paid).Named("PAID"));
             if (owed > 0 && !paidInFull) text += " " + W("CC_Hire_Short", Services.People(f).Named("PEOPLE"));
             // Their camp's own farewell letter tells their going; the end of a band in the colony's beds is a letter of its own.
@@ -545,7 +546,7 @@ namespace ColonyCouncil
                 Tell.Message(NewsKind.World, Importance.Notable, map, text, LookTargets.Invalid, end == HireEnd.Kept ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent);
             else
                 Tell.Letter(NewsKind.World, Importance.Notable, map, W("CC_Hire_Guards_EndLabel", Services.People(f).Named("PEOPLE")), text,
-                    end == HireEnd.Kept || end == HireEnd.Dismissed ? LetterDefOf.NeutralEvent : LetterDefOf.NegativeEvent,
+                    end == HireEnd.Kept || end == HireEnd.Dismissed || end == HireEnd.Joined ? LetterDefOf.NeutralEvent : LetterDefOf.NegativeEvent,
                     here.Count > 0 ? new LookTargets(here.Cast<Thing>()) : LookTargets.Invalid, f);
             CouncilGameComponent.Instance?.AddChronicle(new ChronicleEntry(ChronicleKind.World, text));
             Inbox.Dirty();
@@ -583,17 +584,26 @@ namespace ColonyCouncil
             ChoiceLetter_HiredStay.Send(c, who, friend, why);
         }
 
-        /// <summary>The colony takes them in: they leave the band and join it (the camps' and visitors' own way of joining).</summary>
+        /// <summary>
+        /// The colony takes them in: they leave the band and join it (the camps' and visitors' own way of joining). Counted as
+        /// joined, never as fallen; the last of them taken in (a doctor, a master or a tamer comes alone), the contract is over.
+        /// </summary>
         public static void TakeIn(ServiceContract c, Pawn p)
         {
             if (c == null || p == null || p.Dead || !p.Spawned) return;
             c.pawns.Remove(p);
-            c.fighters = Mathf.Max(1, c.fighters - 1);
+            c.fighters = HiredMath.ServingAfterJoin(c.fighters);
+            c.joined++;
             Hosting.GiveBack(p, c.home);
             var camp = CampOf(c);
             if (camp != null && camp.Has(p) && !camp.joined.Contains(p)) camp.joined.Add(p);
             Arrivals.Join(p, c.home);
             Inbox.Dirty();
+            if (c.Live && Hired.Alive(c).Count == 0)
+            {
+                if (HandsMath.IsHands(c.kind)) Hands.End(c, HireEnd.Joined);
+                else End(c, HireEnd.Joined);
+            }
         }
     }
 }

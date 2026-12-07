@@ -231,6 +231,8 @@ namespace ColonyCouncil
         /// <summary>A fight on the land seen with them here; holding their post against a hopeless one; how many of the fallen were counted.</summary>
         public bool fightSeen, holding;
         public int fellSeen;
+        /// <summary>How many of the band left it to join the colony (Guards.TakeIn): they came, and neither serve on nor fell.</summary>
+        public int joined;
         /// <summary>One of them asked to stay (once a contract); one of them owes the colony's doctor their life.</summary>
         public bool stayAsked, debtOfLife;
         /// <summary>When the colony was last asked for its doctor (-1: never).</summary>
@@ -309,6 +311,7 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref fightSeen, "fightSeen");
             Scribe_Values.Look(ref holding, "holding");
             Scribe_Values.Look(ref fellSeen, "fellSeen");
+            Scribe_Values.Look(ref joined, "joined");
             Scribe_Values.Look(ref stayAsked, "stayAsked");
             Scribe_Values.Look(ref debtOfLife, "debtOfLife");
             Scribe_Values.Look(ref doctorAsked, "doctorAsked", -1);

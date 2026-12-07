@@ -85,7 +85,9 @@ public static class HiredWorkTests
         C(HandsMath.HaulFee(1, 0, 1f) >= 10 && HandsMath.HaulFee(3, 1, 24f) % 10 == 0 && HandsMath.HaulFee(3, 1, 40f) > HandsMath.HaulFee(3, 1, 10f), "a trip's fee by the carriers and the road, to tens");
         C(HandsMath.LossChance(40f, false) > HandsMath.LossChance(5f, false) && HandsMath.LossChance(10f, true) > HandsMath.LossChance(10f, false) && HandsMath.LossChance(10f, false) < 0.2f,
             "the road's risk: a longer road and winter make a loss likelier, never likely");
-        C(HandsMath.Lost(10) == 4 && HandsMath.Lost(1) == 1 && HandsMath.Lost(0) == 0, "part of a load lost, never all of it");
+        // The review of 7 December 2026: a load of one was lost whole, told as "sold the rest" or "brings the rest".
+        C(HandsMath.Lost(10) == 4 && HandsMath.Lost(2) == 1 && HandsMath.Lost(1) == 0 && HandsMath.Lost(0) == 0 && HandsMath.Lost(-3) == 0,
+            "part of a load lost, never all of it");
 
         // ================= Lessons =================
 
@@ -186,6 +188,19 @@ public static class HiredWorkTests
         C(hands["HandsCamp.cs"].Contains("var at = Open(post, lord.Map);"), "hired hands keep about open ground near their post, not a wall");
         C(keyed.ContainsKey("CC_Work_End_Left") && hands["Hands.cs"].Contains("end == HireEnd.Gone && Hired.Alive(c).Count > 0 ? \"Left\""),
             "hired help gone from the land: fallen or left, said apart");
+        C(keyed.ContainsKey("CC_Work_End_Joined") && keyed["CC_Work_End_Joined"].Contains("joined the colony") && !keyed["CC_Work_End_Joined"].Contains("did not live"),
+            "the last of them taken into the colony: said as joined, not as fallen");
+        // The review of 7 December 2026: carriers out on the road when the colony left (or lost) its land came back to no gate,
+        // and the trip's end threw each hour, never ending; a gift's fee the stores couldn't cover was told as paid, and their
+        // people remembered a contract kept.
+        string haul = hands["Haulers.cs"];
+        C(haul.Contains("if (c.home == null || !Find.Maps.Contains(c.home))") && haul.Contains("End(c, HireEnd.Gone, W(\"CC_Work_Haul_End_HomeGone\"")
+          && haul.IndexOf("CC_Work_Haul_End_HomeGone", StringComparison.Ordinal) < haul.IndexOf("if (w.back >= 0 && now >= w.back) Back(c);", StringComparison.Ordinal),
+            "carriers whose colony left its land end there, before coming back to no gate");
+        C(!keyed["CC_Work_Haul_End_Done_Deliver"].Contains("{FEE}") && !keyed["CC_Work_Haul_End_Robbed_Deliver"].Contains("{FEE}") && keyed["CC_Work_Haul_FeePaid"].Contains("{FEE}")
+          && keyed["CC_Work_Haul_FeeShort"].Contains("paid short") && haul.Contains("paidInFull ? \"CC_Work_Haul_FeePaid\" : \"CC_Work_Haul_FeeShort\"")
+          && haul.Contains("end == HireEnd.Done && paidInFull) FactionMemory.Note(f, \"contractKept\"") && haul.Contains("done && !paidInFull) FactionMemory.Note(f, \"contractBroken\""),
+            "a gift's fee said paid only when it was, and paid short remembered as broken");
         foreach (var errand in new[] { "Sell", "Deliver", "Buy" })
         foreach (var part in new[] { "CC_Work_Haul_End_Done_", "CC_Work_Haul_End_Robbed_", "CC_Work_Haul_SetOut_", "CC_Work_Done_Haul_", "CC_Work_About_Haul_", "CC_Work_Win_Errand_" })
             C(keyed.ContainsKey(part + errand), "a carriers' errand said: " + part + errand);

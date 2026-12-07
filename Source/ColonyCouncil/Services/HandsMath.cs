@@ -120,8 +120,11 @@ namespace ColonyCouncil
         public static float LossChance(float tiles, bool winter) =>
             ServiceMath.RoadLossChance * (1f + Math.Max(0f, float.IsNaN(tiles) ? 0f : tiles) / 40f) * (winter ? 1.5f : 1f);
 
-        /// <summary>What part of a load is lost when the road goes wrong, rounded up (one at least).</summary>
-        public static int Lost(int count) => count <= 0 ? 0 : Math.Max(1, (int)Math.Ceiling(count * ServiceMath.RoadLossPart));
+        /// <summary>
+        /// What part of a load is lost when the road goes wrong, rounded up (one at least), never all of it: a load of one
+        /// comes whole, so "the rest" the words speak of is always something.
+        /// </summary>
+        public static int Lost(int count) => count <= 1 ? 0 : Math.Min(count - 1, Math.Max(1, (int)Math.Ceiling(count * ServiceMath.RoadLossPart)));
 
         // ================= Lessons =================
 

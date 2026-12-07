@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Hired help, corrected
+
+*7 December 2026, version 0.452.5*
+
+- A hired doctor, master, tamer or the last guard who joins the colony is no longer reported dead an hour later; the contract ends as joined, with its own letter and the wages earned paid.
+- Carriers whose colony has left its land now end their contract instead of trying again every hour.
+- A carrier's fee the stores cannot cover is no longer told as paid; the short payment is said and counts as a broken contract.
+- The road takes part of a load, never all of it, so a load of one arrives whole and the letter never speaks of the rest when nothing is left.
+- A commission's letter names the piece by what it is and says the quality hoped for and the quality it came out at apart.
+
 ## Camps and groups, corrected
 
 *7 December 2026, version 0.452.4*

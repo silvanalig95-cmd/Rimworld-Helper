@@ -206,6 +206,12 @@ namespace ColonyCouncil
         {
             var w = c.work;
             if (w == null) return;
+            // The colony no longer holds the land they set out from (left, or lost): there is no gate to come back to.
+            if (c.home == null || !Find.Maps.Contains(c.home))
+            {
+                End(c, HireEnd.Gone, W("CC_Work_Haul_End_HomeGone", Services.People(c.people).Named("PEOPLE"), (w.townName ?? "?").Named("TOWN")));
+                return;
+            }
             if (c.people == null || c.people.defeated)
             {
                 End(c, HireEnd.Gone);
@@ -258,7 +264,7 @@ namespace ColonyCouncil
                         var things = Couriers.Make(def, count);
                         if (!Couriers.Deliver(home, things, c.people, gate)) Couriers.Hand(def, count, home, gate, c.people);
                     }
-                    // The road's loss of a purchase: their people make good a part (the town's price for what was lost, less their fee).
+                    // The road's loss of a purchase is the colony's: what was lost is not made good (CC_Work_Haul_End_Robbed_Buy).
                     break;
                 }
             }
@@ -291,23 +297,31 @@ namespace ColonyCouncil
 
         /// <summary>
         /// The trip over: done (the silver or the goods at the gate), part lost on the road, or called off before they came
-        /// (nothing owed). Their people remember a trip done; the colony is told plainly what came of it.
+        /// (nothing owed). Their people remember a trip done, or a gift's fee paid short; the colony is told plainly what came
+        /// of it (<paramref name="text"/>: the words, when the ending has its own).
         /// </summary>
-        public static void End(ServiceContract c, HireEnd end)
+        public static void End(ServiceContract c, HireEnd end, string text = null)
         {
             if (c == null || !c.Live) return;
             var w = c.work;
             var f = c.people;
             c.hireEnd = end;
-            Services.End(c, end == HireEnd.Done || end == HireEnd.Robbed ? (c.stage == DealStage.Broken ? DealStage.Broken : DealStage.Kept) : DealStage.Ended);
-            if (f != null && f.HasGoodwill && !f.IsPlayer && end == HireEnd.Done) WorldSituationWorker.Goodwill(f, 2, GoodwillWhy.DealKept);
-            if (f != null && end == HireEnd.Done) FactionMemory.Note(f, "contractKept", c.about);
+            // A gift's fee the stores couldn't cover in full when they came back (Back).
+            bool paidInFull = c.stage != DealStage.Broken;
+            bool done = end == HireEnd.Done || end == HireEnd.Robbed;
+            Services.End(c, done ? (paidInFull ? DealStage.Kept : DealStage.Broken) : DealStage.Ended);
+            if (f != null && f.HasGoodwill && !f.IsPlayer && end == HireEnd.Done && paidInFull) WorldSituationWorker.Goodwill(f, 2, GoodwillWhy.DealKept);
+            if (f != null && end == HireEnd.Done && paidInFull) FactionMemory.Note(f, "contractKept", c.about);
+            if (f != null && done && !paidInFull) FactionMemory.Note(f, "contractBroken", c.about);
             var def = LoadDef(w);
-            string text = W("CC_Work_Haul_End_" + Hands.EndWord(end) + (end == HireEnd.Done || end == HireEnd.Robbed ? "_" + (w?.errand ?? HaulErrand.Sell) : ""),
+            text ??= W("CC_Work_Haul_End_" + Hands.EndWord(end) + (done ? "_" + (w?.errand ?? HaulErrand.Sell) : ""),
                 Services.People(f).Named("PEOPLE"), (w?.townName ?? "?").Named("TOWN"), Couriers.Amount(w?.loadCount ?? 0, def?.defName, def).Named("LOAD"),
                 (w?.sale ?? 0).Named("SALE"), c.paid.Named("CUT"), Mathf.Max(0, (w?.sale ?? 0) - c.paid).Named("NET"), (w?.lost ?? 0).Named("LOST"), c.silver.Named("FEE"));
+            // A gift's carriers are paid their fee as they come back: in full, or short, said as it went.
+            if (done && w?.errand == HaulErrand.Deliver && c.silver > 0)
+                text += " " + W(paidInFull ? "CC_Work_Haul_FeePaid" : "CC_Work_Haul_FeeShort", c.silver.Named("FEE"), Services.People(f).Named("PEOPLE"));
             Tell.Letter(NewsKind.World, Importance.Notable, c.home, W("CC_Work_EndLabel_Haulers", Services.People(f).Named("PEOPLE")), text,
-                end == HireEnd.Robbed ? LetterDefOf.NegativeEvent : LetterDefOf.NeutralEvent, LookTargets.Invalid, f);
+                end == HireEnd.Robbed || !paidInFull ? LetterDefOf.NegativeEvent : LetterDefOf.NeutralEvent, LookTargets.Invalid, f);
             CouncilGameComponent.Instance?.AddChronicle(new ChronicleEntry(ChronicleKind.World, text));
             Inbox.Dirty();
         }

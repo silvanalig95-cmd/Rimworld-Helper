@@ -542,7 +542,7 @@ namespace ColonyCouncil
                 return;
             }
             var here = Hired.Here(c);
-            int fell = Mathf.Max(c.fellSeen, c.fighters - Hired.Alive(c).Count);
+            int fell = HiredMath.Fell(c.fellSeen, c.fighters, Hired.Alive(c).Count);
             c.fell = fell;
             if (fell > c.fellSeen)
             {
@@ -723,10 +723,11 @@ namespace ColonyCouncil
                 camp.Leave(end == HireEnd.Unpaid ? "hiredUnpaid" : end == HireEnd.Losses ? "hiredLosses" : end == HireEnd.Quit ? "hiredQuit" : "time");
             else if (c.campId < 0) GuardBillets.Leave(c, end == HireEnd.Betrayed);
             var speaker = here.FirstOrDefault(p => !p.Downed);
-            if (speaker != null && end != HireEnd.Betrayed && end != HireEnd.Gone) Speech.Say(speaker, W("CC_Work_Line_End_" + EndWord(end)));
+            if (speaker != null && end != HireEnd.Betrayed && end != HireEnd.Gone && end != HireEnd.Joined) Speech.Say(speaker, W("CC_Work_Line_End_" + EndWord(end)));
             int age = c.work?.age ?? Peoples.AgeOf(f);
-            // None of them here: fallen, or alive and off the land (walked off, carried away), said apart.
-            string word = end == HireEnd.Gone && Hired.Alive(c).Count > 0 ? "Left" : EndWord(end);
+            // None of them here: fallen, or alive and off the land (walked off, carried away), said apart; the last of them
+            // taken into the colony is said as that (Guards.TakeIn).
+            string word = end == HireEnd.Joined ? "Joined" : end == HireEnd.Gone && Hired.Alive(c).Count > 0 ? "Left" : EndWord(end);
             string text = W("CC_Work_End_" + word, Services.People(f).Named("PEOPLE"), Who(c.kind, age, c.fighters).Named("WHO"), Done(c).Named("DONE"),
                 Services.Coin(c.pay, c.paid, c.goods, c.paid).Named("PAID"));
             if (c.pay == ServicePay.Share && c.work != null && c.work.shareUnits > 0) text += " " + W("CC_Work_ShareKept", c.work.shareUnits.Named("COUNT"));
@@ -736,7 +737,7 @@ namespace ColonyCouncil
                 Tell.Message(NewsKind.World, Importance.Notable, map, text, LookTargets.Invalid, end == HireEnd.Done || end == HireEnd.Kept ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent);
             else
                 Tell.Letter(NewsKind.World, Importance.Notable, map, W("CC_Work_EndLabel_" + c.kind, Services.People(f).Named("PEOPLE")), text,
-                    end == HireEnd.Done || end == HireEnd.Kept || end == HireEnd.Dismissed || end == HireEnd.Idle ? LetterDefOf.NeutralEvent : LetterDefOf.NegativeEvent,
+                    end == HireEnd.Done || end == HireEnd.Kept || end == HireEnd.Dismissed || end == HireEnd.Idle || end == HireEnd.Joined ? LetterDefOf.NeutralEvent : LetterDefOf.NegativeEvent,
                     here.Count > 0 ? new LookTargets(here.Cast<Thing>()) : LookTargets.Invalid, f);
             CouncilGameComponent.Instance?.AddChronicle(new ChronicleEntry(ChronicleKind.World, text));
             Inbox.Dirty();
