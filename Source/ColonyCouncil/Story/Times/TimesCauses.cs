@@ -261,7 +261,11 @@ namespace ColonyCouncil
             return kind?.race ?? DefDatabase<ThingDef>.GetNamedSilentFail("Thrumbo");
         }
 
-        /// <summary>The region's town doing best (or worst), and its people.</summary>
+        /// <summary>
+        /// The region's town doing best (or worst), and its people; only a town really rising (thriving or better) or falling
+        /// (poor or worse), so the words never name as rising a town the region shows struggling: none else, and the words
+        /// say "a town nearby".
+        /// </summary>
         private static Settlement Fortuned(bool rising, out Faction whose)
         {
             whose = null;
@@ -270,7 +274,7 @@ namespace ColonyCouncil
             foreach (int id in RegionTowns.InDetail())
             {
                 var f = RegionFortunes.Of(id);
-                if (f == null || !(RiseFall.WorldObjectOf(id) is Settlement s) || s.Faction == null || s.Faction.IsPlayer) continue;
+                if (f == null || !TimesStoryMath.FortuneFits(rising, f.Value) || !(RiseFall.WorldObjectOf(id) is Settlement s) || s.Faction == null || s.Faction.IsPlayer) continue;
                 if (best == null || (rising ? f.Value > bestF : f.Value < bestF))
                 {
                     best = s;

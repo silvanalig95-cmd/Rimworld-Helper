@@ -427,12 +427,28 @@ public static class TimesTests
         foreach (var k in TimesMath.Keys)
         {
             turnOk &= TimesStoryMath.TurnOutcome(k, new TimeTally { fed = true, answers = 2, traded = 1 }) == TimesStoryMath.Held;
-            if (k != TimesMath.Quiet && k != TimesMath.Signs && k != TimesMath.Plenty && k != TimesMath.Peoples)
+            if (k != TimesMath.Quiet && k != TimesMath.Signs && k != TimesMath.Plenty && k != TimesMath.Peoples && k != TimesMath.HardYears)
                 turnOk &= TimesStoryMath.TurnOutcome(k, new TimeTally { deaths = 1, fed = true, answers = 2, traded = 1 }) == TimesStoryMath.Hurt;
         }
         C(turnOk && TimesStoryMath.TurnOutcome(TimesMath.Sickness, new TimeTally { sick = 2 }) == TimesStoryMath.Hurt
           && TimesStoryMath.TurnOutcome(TimesMath.Beasts, new TimeTally { raging = 1 }) == TimesStoryMath.Hurt && TimesStoryMath.TurnOutcome(TimesMath.Signs, new TimeTally()) == TimesStoryMath.Hurt,
             "how the turn went, read from what happened: the colony held, or a death, the sick, the beasts on its land, the signs unanswered");
+        // The hard years' turn speaks of the stores only ("the colony is going short too"): short of food is hurt, a death with
+        // the stores full is not.
+        C(TimesStoryMath.TurnOutcome(TimesMath.HardYears, new TimeTally { deaths = 1, fed = true }) == TimesStoryMath.Held
+          && TimesStoryMath.TurnOutcome(TimesMath.HardYears, new TimeTally { fed = false }) == TimesStoryMath.Hurt,
+            "the hard years' turn reads the stores, as its words do");
+        // An older save's time (nothing kept of how it began, -1) reads none of the colony's dead before it; read from the load
+        // on in its early stage or its heart, no story at all once past its heart.
+        C(!TimesStoryMath.Kept(-1) && TimesStoryMath.Kept(0) && TimesStoryMath.Since(-1, 5) == 0 && TimesStoryMath.Since(3, 5) == 2 && TimesStoryMath.Since(5, 3) == 0
+          && TimesStoryMath.TallyFromLoad(0) && TimesStoryMath.TallyFromLoad(1) && !TimesStoryMath.TallyFromLoad(2) && !TimesStoryMath.TallyFromLoad(-1)
+          && TimesStoryMath.LoadedAt(3, false) == 3 && TimesStoryMath.LoadedAt(-1, true) == 0 && TimesStoryMath.LoadedAt(-1, false) == -1 && TimesStoryMath.LoadedAt(0, false) == 0,
+            "an older save's time never counts the colony's dead from before it as its own");
+        // A cause names a town as rising or falling only as the region shows it (the same bounds as townsRising, townsFalling).
+        C(TimesStoryMath.FortuneFits(true, Fortune.Thriving) && TimesStoryMath.FortuneFits(true, Fortune.Flourishing) && !TimesStoryMath.FortuneFits(true, Fortune.Steady)
+          && !TimesStoryMath.FortuneFits(true, Fortune.Struggling) && TimesStoryMath.FortuneFits(false, Fortune.Poor) && TimesStoryMath.FortuneFits(false, Fortune.Struggling)
+          && !TimesStoryMath.FortuneFits(false, Fortune.Steady) && !TimesStoryMath.FortuneFits(false, Fortune.Flourishing),
+            "the rise of a town only names one thriving, the fall one poor; never a struggling town called rising");
 
         // Every storyline ends, each of its endings reachable, read from what happened.
         var rngE = new Random(11);

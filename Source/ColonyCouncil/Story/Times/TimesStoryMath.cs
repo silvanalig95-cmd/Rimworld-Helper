@@ -122,6 +122,12 @@ namespace ColonyCouncil
             return named ? c > 0 && c < spec.Length - 1 : c < 0;
         }
 
+        /// <summary>
+        /// A town a cause may name as rising (thriving or better) or falling (poor or worse), as the region shows its fortune
+        /// (the same bounds as the signals townsRising and townsFalling): never a struggling town called rising.
+        /// </summary>
+        public static bool FortuneFits(bool rising, Fortune f) => rising ? f >= Fortune.Thriving : f <= Fortune.Poor;
+
         // ================= Choosing the cause =================
 
         /// <summary>A variant the last time's follows named (a long winter's beasts are the winter's) weighs this much more.</summary>
@@ -281,7 +287,8 @@ namespace ColonyCouncil
                 case TimesMath.Beasts: hurt = t.deaths > 0 || t.raging > 0; break;
                 case TimesMath.Weather: hurt = t.deaths > 0 || !t.fed; break;
                 case TimesMath.OldPowers: hurt = t.deaths > 0 || t.strange > 0; break;
-                case TimesMath.HardYears: hurt = t.deaths > 0 || !t.fed; break;
+                // Its words speak of the stores only ("the colony is going short too"): a death alone does not make it so.
+                case TimesMath.HardYears: hurt = !t.fed; break;
                 case TimesMath.Signs: hurt = t.answers < 1; break;
                 case TimesMath.Plenty: hurt = t.traded < 1 && t.kind < 1; break;
                 case TimesMath.Peoples: hurt = t.goodwill < 0 && t.kind < 1; break;
@@ -290,6 +297,27 @@ namespace ColonyCouncil
             }
             return hurt ? Hurt : Held;
         }
+
+        // ================= What happened since it began =================
+
+        /// <summary>What the save held as a time began was kept (a count of 0 or more); not for a time from a save older than its story (-1).</summary>
+        public static bool Kept(int at) => at >= 0;
+
+        /// <summary>How many since a time began, from the count then and now: none when nothing was kept (an older save's time), never below 0.</summary>
+        public static int Since(int at, int now) => Kept(at) ? Math.Max(0, now - at) : 0;
+
+        /// <summary>
+        /// A count of how a running time began, as loaded (-1 when the save had none): 0.449.0 wrote nothing for a count of 0,
+        /// so a time with its story (<paramref name="storied"/>: its cause, or its other count kept) had 0; a time from a save
+        /// before the stories kept nothing (-1).
+        /// </summary>
+        public static int LoadedAt(int at, bool storied) => at >= 0 ? at : storied ? 0 : -1;
+
+        /// <summary>
+        /// An older save's time, which kept nothing of how it began, is read from the load on while its heart is still to come
+        /// or under way (early, heart); loaded past its heart, it tells no turning point and no ending it cannot know.
+        /// </summary>
+        public static bool TallyFromLoad(int stage) => stage == 0 || stage == 1;
 
         // ================= The ending =================
 

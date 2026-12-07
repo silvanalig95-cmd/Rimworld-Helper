@@ -120,8 +120,15 @@ namespace ColonyCouncil
         public string variant, cause, followed, turn, outcome;
         public float length = 1f;
         public int turnTick = -1;
-        /// <summary>What the save held as it began, to read what happened since: the colony's dead, the raids on it, the people's goodwill.</summary>
-        public int deathsAt, raidsAt, goodwillAt;
+        /// <summary>
+        /// What the save held as it began, to read what happened since: the colony's dead, the raids on it, the people's
+        /// goodwill. -1 for the dead and the raids when nothing was kept: a time running in a save from before the times had
+        /// their stories (0.449.0), read from the load on (TimesStoryMath.TallyFromLoad), or with no story at all when it was
+        /// already past its heart.
+        /// </summary>
+        public int deathsAt = -1, raidsAt = -1, goodwillAt;
+        /// <summary>A time loaded from an older save, to read what happened from the load on once the game is up (not saved).</summary>
+        [Unsaved] private bool tallyFromLoad;
         /// <summary>Hard times in a row (TimesStoryMath.BadRun), the last time's cause and how its story ended: what the next follows from.</summary>
         public int badRun;
         public string lastVariant, lastOutcome;
@@ -163,8 +170,22 @@ namespace ColonyCouncil
             base.FinalizeInit();
             cached = this;
             cachedGame = Current.Game;
+            if (tallyFromLoad)
+            {
+                tallyFromLoad = false;
+                TallyFromNow();
+            }
             Version++;
             Tilt();
+        }
+
+        /// <summary>What the save holds now, as what happened since is read from: the colony's dead, the raids on it, the people's goodwill.</summary>
+        private void TallyFromNow()
+        {
+            var rec = Find.StoryWatcher?.statsRecord;
+            deathsAt = rec?.colonistsKilled ?? 0;
+            raidsAt = rec?.numRaidsEnemy ?? 0;
+            goodwillAt = people != null && !people.defeated && !people.IsPlayer ? people.PlayerGoodwill : 0;
         }
 
         private static int Now => Find.TickManager.TicksGame;
@@ -315,6 +336,8 @@ namespace ColonyCouncil
         private void Close(int now)
         {
             if (current == null || outcome != null) return;
+            // An older save's time loaded past its heart: what happened in it was never kept, so no story is told of it.
+            if (!TimesStoryMath.Kept(deathsAt)) return;
             if (current != TimesMath.Quiet && turnTick < 0 && stage >= 1) Turn(now, false);
             outcome = TimesStoryMath.Ending(current, heartEnding, turn, Tally());
         }
@@ -326,8 +349,8 @@ namespace ColonyCouncil
             try
             {
                 var rec = Find.StoryWatcher?.statsRecord;
-                t.deaths = Math.Max(0, (rec?.colonistsKilled ?? 0) - deathsAt);
-                t.raids = Math.Max(0, (rec?.numRaidsEnemy ?? 0) - raidsAt);
+                t.deaths = TimesStoryMath.Since(deathsAt, rec?.colonistsKilled ?? 0);
+                t.raids = TimesStoryMath.Since(raidsAt, rec?.numRaidsEnemy ?? 0);
                 t.goodwill = people != null && !people.defeated && !people.IsPlayer ? people.PlayerGoodwill - goodwillAt : 0;
                 foreach (var map in Homes.All)
                 {
@@ -619,10 +642,7 @@ namespace ColonyCouncil
             variant = v?.key;
             length = TimesStoryMath.Length(v, Rand.Value);
             cause = TimesCauses.Name(v?.cause, home, ref people);
-            var rec = Find.StoryWatcher?.statsRecord;
-            deathsAt = rec?.colonistsKilled ?? 0;
-            raidsAt = rec?.numRaidsEnemy ?? 0;
-            goodwillAt = people != null && !people.defeated && !people.IsPlayer ? people.PlayerGoodwill : 0;
+            TallyFromNow();
             turnTick = -1;
             turn = outcome = null;
             picture = v?.picture.NullOrEmpty() == false ? v.picture : null;
@@ -852,8 +872,9 @@ namespace ColonyCouncil
             Scribe_Values.Look(ref outcome, "outcome");
             Scribe_Values.Look(ref length, "length", 1f);
             Scribe_Values.Look(ref turnTick, "turnTick", -1);
-            Scribe_Values.Look(ref deathsAt, "deathsAt");
-            Scribe_Values.Look(ref raidsAt, "raidsAt");
+            // Always written, so a missing one is a save that kept nothing of how its time began (TimesStoryMath.LoadedAt).
+            Scribe_Values.Look(ref deathsAt, "deathsAt", -1, true);
+            Scribe_Values.Look(ref raidsAt, "raidsAt", -1, true);
             Scribe_Values.Look(ref goodwillAt, "goodwillAt");
             Scribe_Values.Look(ref badRun, "badRun");
             Scribe_Values.Look(ref lastVariant, "lastVariant");
@@ -874,6 +895,15 @@ namespace ColonyCouncil
                 // A cause the time no longer has (a def changed): its plain form.
                 if (variant != null && Variant == null) variant = null;
                 if (!(length > 0f)) length = 1f;
+                // What the save held as the time began: 0.449.0 wrote nothing for a count of 0, a save before it nothing at
+                // all. An older save's time is read from the load on while its heart is still to come or under way (once the
+                // game is up, FinalizeInit); past its heart it keeps no story.
+                if (current != null)
+                {
+                    deathsAt = TimesStoryMath.LoadedAt(deathsAt, variant != null);
+                    raidsAt = TimesStoryMath.LoadedAt(raidsAt, TimesStoryMath.Kept(deathsAt));
+                    tallyFromLoad = !TimesStoryMath.Kept(deathsAt) && TimesStoryMath.TallyFromLoad(stage);
+                }
                 defFor = null;
                 Version++;
             }

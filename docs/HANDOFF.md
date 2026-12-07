@@ -112,6 +112,32 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Fixed (7 December 2026, not released yet; a review of 0.449.0, the times' causes, storylines and sequences): six
+  faults.** The dead animal found at the edge of the land could be one that bursts as it dies, so a boomalope's blast set
+  the edge alight; the sign now takes only an animal that simply dies (`TimesSigns.QuietDeath`, as the pets' hunts judge
+  it), leaves no living animal if another mod stops the death, and keeps off what lies on the ground. The trampled brush
+  took any grass that looked wild, the anima tree's and the gauranlen's among it (the anima tree's linking needs its
+  grass), and in the fog; now only the land's own wild plants (`map.wildPlantSpawner.AllWildPlants`) in sight and under
+  the open sky, and no sign on a home in space. A time running in a save from before 0.449.0 read every colonist the
+  colony had ever lost as lost in it and its people's whole goodwill as the change, so its turning point said "The colony
+  has paid for it in lives" and it ended in a feud, "the beasts cost lives", scars or "unsettled" for nothing; such a time
+  is now read from the load on in its early stage or its heart and tells no story once past its heart
+  (`TimesStoryMath.LoadedAt`, `TallyFromLoad`), 0.449.0's own saves (which wrote no count of 0) load as 0, and the counts
+  are always written now. The hard years' turning point said "The colony is going short too" when someone had died with
+  the stores full; it reads the stores only, as its words do. A town rising or falling ({CAUSE} of the boom, the rise,
+  the fall, the refugees' sickness) named the region's best- or worst-off town whatever its fortune, "the rise of" a
+  struggling town; now only a thriving town rises and a poor one falls (`TimesStoryMath.FortuneFits`), else the words say
+  "a town nearby", and a sentence that opens with such a plain name opens with a capital (messages, the Chronicle, the
+  card, the pills). The History card worked out each event's "how it followed" (a translation with its names) for every
+  row on every frame; now once per card, and the times past are worked out again only when the times change, not every
+  few seconds. Looked over and sound: the signs' places (inside the map, standable, off the home area, zones, roofs,
+  buildings and pawns), the corpse forbidden by the game outside the home area and left to rot; every ending's and turning point's claim against its tally; "came of" naming the time before; the follows
+  weighted, never forcing a time or the same one twice, the quiet roll before them, the hard run (25% to 60%) reset by
+  any time that is not hard; new fields saved under the same names, nothing growing; a faction gone, no colonists, the
+  setting off; the turn read once a day, nothing per tick; every placeholder filled; the History rows fit at the usual
+  width (750 to 870 pixels for the words beside the row's label, the longest about 530). Questions for the player (in the lead's report): causes whose
+  words state their reason (a winter in midsummer, a time to mend with no hard times before), and every death in a time
+  counted as the time's. Tests: TimesTests. **Not tried in the game.**
 - **Done (7 December 2026, the player's request of that day; released 0.449.0): the times' causes, storylines and
   sequences.** The player: "Please work on enhancing the times also, with further variants/"storylines"/sequences
   added", and that a time should have "some thought behind them, why certain things happen, and I guess also in what
