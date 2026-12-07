@@ -112,7 +112,7 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
-- **Fixed (7 December 2026, not released yet; a review of the NPC mind, 0.421.0 to 0.441.0): eight faults.** A fight
+- **Fixed (7 December 2026, not released yet; a review of the NPC mind, 0.421.0 to 0.441.0): nine faults.** A fight
   between two peoples at war that ended in a draw started again the next hour, with a new letter each time, because the
   blows of the fight just over still counted as a fight of their own; now the end of each fight is kept with the pair
   (`NpcMeetPair.last`) and only blows struck after it start another (`NpcMeetMath.FreshBlow`), and fighters sent back
@@ -135,7 +135,12 @@ most sense." So, in this order, three builds at a time:
   on the way (`NpcMeetTheft.Taking`). With the NPC mind switched off, what was under way was left: a clash's fighters
   held their ground for good and a fair's wares lay out; now everything under way is let go quietly
   (`NpcMeet.WindDown`: the lines stand down, fighters go back to their own, the wares are packed, the hunters go home and
-  a kill is left unforbidden). Looked over and sound: the stay's shift (its floor, the colony's limit, a story's beat, a
+  a kill is left unforbidden). A visiting group's share of a hunt together, when none of their hunters stood by the kill,
+  was laid forbidden at it and never fetched, so it lay there for good; now the nearest of their hunters walks over and
+  packs it (the game's own taking into a pack), followed each hour, another of theirs going when that one can't, and with
+  none who can (all gone, down, or the group setting off) or after `NpcTogetherMath.ShareHours` it is no longer forbidden
+  (`NpcMeetHunt.LeaveFor`, `ShareWatch`, the hunt's step 3, its things in the meeting's saved `wares`; such a share never
+  holds up the next hunt). Looked over and sound: the stay's shift (its floor, the colony's limit, a story's beat, a
   reload keeping the end), the capped lists and their saving, reservations of the meeting jobs, a beaten group leaving
   with its animals and goods, the two peoples' goodwill never pushed into war, the theft's judgement and hand-back, the
   hunt's shots never striking anyone but the beast (`CastVerb` without hitting others), a brave stand only against a

@@ -80,6 +80,9 @@ namespace ColonyCouncil
             return parts;
         }
 
+        /// <summary>A visiting group's share laid at the kill is kept for one of their hunters to fetch this many hours, then let go (no longer forbidden).</summary>
+        public const int ShareHours = 3;
+
         /// <summary>The colony's goodwill with each people whose hunt it joined, once the kill is shared.</summary>
         public const int TogetherGoodwill = 2;
 

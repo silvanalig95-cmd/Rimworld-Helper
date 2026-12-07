@@ -188,6 +188,10 @@ public static class NpcTogetherTests
         C(R("Visitors/VisitorHunt.cs").Contains("WorkGiver_HunterHunt.HasHuntingWeapon(pawn)"), "hunters only with a weapon the game's own hunters would take: no grenades, rockets or EMP");
         C(Regex.Matches(jobs, @"this\.FailOn\(\(\) => leaving\.Now\(pawn\)\)").Count == 2 && R("Camps/NpcMeetJobs.cs").Contains("this.FailOn(() => leaving.Now(pawn))")
           && jobs.Contains("p.Faction.IsPlayer"), "a group that sets off takes its own along: a hunter, a guest, a stall keeper (never the colony's own)");
+        C(NpcTogetherMath.ShareHours >= 1 && NpcTogetherMath.ShareHours <= 6 && hunt.Contains("LeaveFor(book, m, left)") && hunt.Contains("case 3:")
+          && Regex.Matches(hunt, @"t\.SetForbidden\(false, false\)").Count >= 3 && hunt.Contains("JobDefOf.TakeInventory, t"),
+            "a visiting group's share left at the kill: one of their hunters walks over and packs it, else it is no longer forbidden");
+        C(hunt.Contains("m.kind == MeetKind.Hunt && m.step < 3"), "a share waiting to be fetched does not hold up the next hunt");
         C(jobs.Contains("NpcMeetFair.StallLeft(pawn)") && fair.Contains("PackUp(m, p)") && fair.Contains("PackUp(m, owner)"),
             "a stall keeper who goes with their group packs the wares they set out");
         C(hunt.Contains("ColonyCouncil.Tell.CanAsk") && fair.Contains("ColonyCouncil.Tell.CanAsk"), "the colony asked by letter only when it can be asked");
