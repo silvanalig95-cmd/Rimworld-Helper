@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The colony's animals and strangers (Source/ColonyCouncil/Animals/StrangerAnimals.cs, content round B1). -->
+  <CC_Stranger_Job_Bark>barking at {OTHER}.</CC_Stranger_Job_Bark>
+  <CC_Stranger_Job_Growl>growling at {OTHER}.</CC_Stranger_Job_Growl>
+  <CC_Stranger_Job_Sniff>sniffing {OTHER}.</CC_Stranger_Job_Sniff>
+
+  <!-- What it did lately, on its card. -->
+  <CC_Stranger_Did_Barked>barked at {OTHER_nameDef} as they came</CC_Stranger_Did_Barked>
+  <CC_Stranger_Did_KnewAgain>knew {OTHER_nameDef} again from an earlier visit</CC_Stranger_Did_KnewAgain>
+  <CC_Stranger_Did_Played>played with {OTHER_nameDef}, a visitor's animal</CC_Stranger_Did_Played>
+  <CC_Stranger_Did_Sniffed>sniffed {OTHER_nameDef}, a visitor's animal</CC_Stranger_Did_Sniffed>
+  <CC_Stranger_Did_Growled>growled at {OTHER_nameDef}</CC_Stranger_Did_Growled>
+  <CC_Stranger_Did_CalledOff>was called off by {PAWN_nameDef}</CC_Stranger_Did_CalledOff>
+  <CC_Stranger_Did_Nipped>bit {OTHER_nameDef}, a visitor</CC_Stranger_Did_Nipped>
+  <CC_Stranger_Did_Scuffled>got into a fight with {OTHER_nameDef}</CC_Stranger_Did_Scuffled>
+  <CC_Stranger_Did_Shied>shied away from {OTHER_nameDef} with the herd</CC_Stranger_Did_Shied>
+
+  <!-- Messages. -->
+  <CC_Stranger_Nip>{PET_nameDef} bit {VISITOR_nameDef}, a visitor from {FACTION}. It is a small bite, but their people will remember it.</CC_Stranger_Nip>
+  <CC_Stranger_Scuffle>{PET_nameDef} got into a fight with {OTHER_nameDef}, an animal of the visitors from {FACTION}, and both were bitten.</CC_Stranger_Scuffle>
+
+  <!-- Their people's memory of it (World/FactionMemory.cs). -->
+  <CC_Memory_Deed_nipped>one of theirs was bitten by an animal of the colony</CC_Memory_Deed_nipped>
+  <CC_Memory_Deed_nipped_Name>{NAME} was bitten by an animal of the colony</CC_Memory_Deed_nipped_Name>
+  <CC_Memory_Deed_nipped_Many>their people were bitten by the colony's animals, {COUNT} times</CC_Memory_Deed_nipped_Many>
+
+</LanguageData>

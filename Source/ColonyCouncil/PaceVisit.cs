@@ -30,6 +30,12 @@ namespace ColonyCouncil
         }
 
         /// <summary>
+        /// Standing about while the colony's letter about them is still open: waiting for the colony's answer (content round
+        /// B1, proposal 3, Visitors/VisitorGate.cs); anything else they do tells itself.
+        /// </summary>
+        public override string GetReport(Pawn pawn) => VisitorGate.Report(pawn) ?? base.GetReport(pawn);
+
+        /// <summary>
         /// A lord's graph at an errand's pace: each plain travel toil swapped for one on an errand (in <paramref name="part"/>,
         /// a subgraph attached to it, as well), each way off the map at the errand's pace.
         /// </summary>

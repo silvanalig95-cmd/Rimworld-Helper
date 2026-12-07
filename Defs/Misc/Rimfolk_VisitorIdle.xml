@@ -405,6 +405,32 @@
     </modExtensions>
   </JobDef>
 
+  <!-- Their calling's ways with one of the colony's own things (content round B1, proposal 1, IdleHoursWays.cs): worn
+       furniture looked over, the comms console, a drill or a rock face, the colony's mechanoids, the night sky or a
+       shuttle, a wall under a roof, the notices, a colonist in a sickbed, the graves, a big tree. Nothing is used up or
+       changed; the report names the thing. -->
+  <JobDef ParentName="Rimfolk_IdleBase">
+    <defName>Rimfolk_IdleWays</defName>
+    <reportString>looking over the colony's things.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.VisitIdleExtension">
+        <doing>Ways</doing>
+      </li>
+    </modExtensions>
+  </JobDef>
+
+  <!-- The things of their calling they carry, laid out and seen to where they rest: tools, goods, notes, herbs, a net. -->
+  <JobDef ParentName="Rimfolk_IdleBase">
+    <defName>Rimfolk_IdleKit</defName>
+    <reportString>seeing to their things.</reportString>
+    <modExtensions>
+      <li Class="ColonyCouncil.VisitIdleExtension">
+        <doing>Kit</doing>
+        <progress>true</progress>
+      </li>
+    </modExtensions>
+  </JobDef>
+
   <!-- A few chips of wood flying from a knife: whittling, smaller and slower than sawing planks. -->
   <EffecterDef>
     <defName>Rimfolk_Whittle</defName>

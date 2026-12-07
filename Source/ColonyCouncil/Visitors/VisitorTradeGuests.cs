@@ -157,13 +157,33 @@ namespace ColonyCouncil
         /// caller's work or a happening's visit under way, a god's stranger or the gods' affairs in the world. Their idle hours
         /// leave them to it too (IdleHours).
         /// </summary>
-        internal static bool HeldByStory(Pawn p)
+        internal static bool HeldByStory(Pawn p) => OpenLetterAbout(p) != null || HeldOtherwise(p);
+
+        /// <summary>
+        /// Held only by the colony's open question about them (content round B1, proposal 3): its letter is still open and
+        /// nothing else of Rimfolk's holds them (a caller's work, a happening's visit, a god's stranger, the gods' affairs).
+        /// <paramref name="ctx"/>: the letter's question.
+        /// </summary>
+        internal static bool HeldOnlyByLetter(Pawn p, out DilemmaContext ctx)
+        {
+            ctx = OpenLetterAbout(p);
+            return ctx != null && !HeldOtherwise(p);
+        }
+
+        /// <summary>The question of an open letter about them (a stranger's, or a happening's group they are of), or null.</summary>
+        internal static DilemmaContext OpenLetterAbout(Pawn p)
         {
             var letters = Find.LetterStack?.LettersListForReading;
-            if (letters != null)
-                foreach (var l in letters)
-                    if (l is ChoiceLetter_Dilemma d && !d.resolved && d.ctx != null && (d.ctx.stranger == p || d.ctx is HappeningContext h && h.group != null && h.group.Contains(p)))
-                        return true;
+            if (letters == null || p == null) return null;
+            foreach (var l in letters)
+                if (l is ChoiceLetter_Dilemma d && !d.resolved && d.ctx != null && (d.ctx.stranger == p || d.ctx is HappeningContext h && h.group != null && h.group.Contains(p)))
+                    return d.ctx;
+            return null;
+        }
+
+        /// <summary>Held by something of Rimfolk's other than a letter: a caller's work, a happening's visit, a god's stranger or the gods' affairs.</summary>
+        private static bool HeldOtherwise(Pawn p)
+        {
             var tasks = Callers.Instance?.tasks;
             if (tasks != null && tasks.Any(t => t != null && (t.x == p || t.people != null && t.people.Contains(p)))) return true;
             var visits = CouncilGameComponent.Instance?.happenings?.visits;

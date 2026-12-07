@@ -5,6 +5,16 @@ the top of the Almanac in the game, and a letter shows the newest round once whe
 
 <!-- Written by Tools/changelog.py from Defs/AlmanacArticleDefs/Almanac_WhatsNew.xml: edit that file, then run the script. -->
 
+## Visitors at home among you
+
+*7 December 2026, version 0.450.0*
+
+- Every people's visitors now go about their own calling at the colony, and some of their ways use the colony's things: the hospitaller sits by a sickbed, the bell-keeper stands at the graves, the Mossborn rest under a big tree. They lay out their kit, the colonist whose thing it is is pleased, and a colonist of the same skill may come over to talk shop.
+- The colony's animals notice strangers: dogs bark at arrivals and sniff, play or growl by temper, herds shy from a visiting predator, a child visitor plays with a dog, and herders and tamers pet your livestock. An animal greets a visitor who petted it before. The animal's handler can call it off.
+- Rarely, about once in a few years, two animals scuffle, or a bad-tempered animal nips a visitor; a message shows it, and their people remember it lightly.
+- A visitor waiting on your answer to a letter does something of their own nearby, and curious or sociable colonists come over to talk about the matter at hand.
+- When raiders come, armed guests may stand with the colony: the peoples' visitors, the game's own visitors and the guards of trade caravans, if they are armed, of a fighting calling or brave, and not in a bad mood. The rest take cover. A message names who stood; their people remember it, those who fought beside them get on better, and a fallen guest the colony buries is remembered too.
+
 ## The times have their reasons
 
 *7 December 2026, version 0.449.0*

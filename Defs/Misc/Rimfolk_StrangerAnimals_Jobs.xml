@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The colony's animals notice strangers (Source/ColonyCouncil/Animals/StrangerAnimals.cs, content round B1): a dog
+    standing at the edge of a group that has just come and barking at them (its kind's own call again and again), an
+    animal standing facing a visitor or a visitor's animal and growling, and one sniffing a visitor's animal. Each is
+    JobDriver_AnimalLinger's walk and stay, ended by danger.
+  -->
+
+  <JobDef>
+    <defName>Rimfolk_AnimalBark</defName>
+    <driverClass>ColonyCouncil.JobDriver_AnimalLinger</driverClass>
+    <reportString>barking at newcomers.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <modExtensions>
+      <li Class="ColonyCouncil.AnimalLingerExtension">
+        <report>CC_Stranger_Job_Bark</report>
+        <callEvery>150</callEvery>
+      </li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_AnimalGrowl</defName>
+    <driverClass>ColonyCouncil.JobDriver_AnimalLinger</driverClass>
+    <reportString>growling at a stranger.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <modExtensions>
+      <li Class="ColonyCouncil.AnimalLingerExtension">
+        <report>CC_Stranger_Job_Growl</report>
+      </li>
+    </modExtensions>
+  </JobDef>
+
+  <JobDef>
+    <defName>Rimfolk_AnimalSniff</defName>
+    <driverClass>ColonyCouncil.JobDriver_AnimalLinger</driverClass>
+    <reportString>sniffing a visitor's animal.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <modExtensions>
+      <li Class="ColonyCouncil.AnimalLingerExtension">
+        <report>CC_Stranger_Job_Sniff</report>
+      </li>
+    </modExtensions>
+  </JobDef>
+
+</Defs>

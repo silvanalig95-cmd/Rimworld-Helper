@@ -59,6 +59,8 @@ namespace ColonyCouncil
             // herd, the rounds, the weather, a god near; and the encounters waiting to play out.
             Safe("animals: their days", AnimalDays.Hourly);
             Safe("animals: their scenes", AnimalScenes.Hourly);
+            // Strangers at the colony (Animals/StrangerAnimals.cs): barked at, sniffed, growled at, played with, remembered.
+            Safe("animals: strangers", StrangerAnimals.Hourly);
         }
 
         public static void Daily(CouncilGameComponent comp)

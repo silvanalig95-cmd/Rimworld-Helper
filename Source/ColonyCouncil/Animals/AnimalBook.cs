@@ -109,6 +109,12 @@ namespace ColonyCouncil
         /// switched off are kept, <see cref="AnimalNatureMath.MaxKeptHome"/> at most, let go when the animal dies or leaves.
         /// </summary>
         public List<int> keptHome = new List<int>();
+        /// <summary>
+        /// Visitors who petted one of the colony's animals (Animals/StrangerAnimals.cs): it knows them again on their next
+        /// visit. StrangerAnimalsMath.MaxFriends at most, the oldest first to go, forgotten after FriendDays or when the
+        /// animal is gone.
+        /// </summary>
+        public List<AnimalFriend> visitorFriends = new List<AnimalFriend>();
 
         private static AnimalBook cached;
         private static Game cachedGame;
@@ -148,12 +154,15 @@ namespace ColonyCouncil
             Scribe_Collections.Look(ref ties, "ties", LookMode.Deep);
             Scribe_Collections.Look(ref gone, "gone", LookMode.Deep);
             Scribe_Collections.Look(ref keptHome, "keptHome", LookMode.Value);
+            Scribe_Collections.Look(ref visitorFriends, "visitorFriends", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 marks ??= new List<AnimalMark>();
                 ties ??= new List<AnimalTie>();
                 gone ??= new List<AnimalGone>();
                 keptHome ??= new List<int>();
+                visitorFriends ??= new List<AnimalFriend>();
+                visitorFriends.RemoveAll(f => f == null);
                 marks.RemoveAll(m => m == null);
                 ties.RemoveAll(t => t == null || t.a == t.b);
                 gone.RemoveAll(g => g == null);
@@ -163,6 +172,14 @@ namespace ColonyCouncil
         }
 
         private static int Now => Find.TickManager.TicksGame;
+
+        /// <summary>The visitors the animals know, kept to StrangerAnimalsMath.MaxFriends: the oldest go first.</summary>
+        public void TrimFriends(int now)
+        {
+            if (visitorFriends.Count <= StrangerAnimalsMath.MaxFriends) return;
+            visitorFriends.Sort((x, y) => x.tick.CompareTo(y.tick));
+            visitorFriends.RemoveRange(0, visitorFriends.Count - StrangerAnimalsMath.MaxFriends);
+        }
 
         // ---------------- Temperaments ----------------
 
@@ -322,6 +339,9 @@ namespace ColonyCouncil
                 if (c.IsPlayerControlled)
                     foreach (var p in c.PawnsListForReading)
                         if (p.RaceProps.Animal && !p.Dead) alive[p.thingIDNumber] = p;
+            // The visitors they know: let go with the animal, or once forgotten.
+            visitorFriends.RemoveAll(f => !alive.ContainsKey(f.animal) || !StrangerAnimalsMath.Remembers(f.tick, now, GenDate.TicksPerDay));
+            TrimFriends(now);
             foreach (var m in marks)
                 if (alive.ContainsKey(m.id)) m.seen = now;
             int before = marks.Count;

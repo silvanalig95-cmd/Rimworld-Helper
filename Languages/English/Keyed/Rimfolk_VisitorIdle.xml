@@ -37,4 +37,52 @@
   <CC_Idle_Report_NightWatch>keeping watch by the fire.</CC_Idle_Report_NightWatch>
   <CC_Idle_Report_Buy>looking over {0} to buy.</CC_Idle_Report_Buy>
 
+  <!-- Their calling's ways with the colony's things, and the things of their calling seen to (content round B1, proposal 1). -->
+  <CC_Idle_Report_Ways_Mending>looking over the {0} for wear.</CC_Idle_Report_Ways_Mending>
+  <CC_Idle_Report_Ways_Signal>listening in at the {0}.</CC_Idle_Report_Ways_Signal>
+  <CC_Idle_Report_Ways_Rock>looking at the {0} rock face.</CC_Idle_Report_Ways_Rock>
+  <CC_Idle_Report_Ways_RockDrill>watching the {0} work.</CC_Idle_Report_Ways_RockDrill>
+  <CC_Idle_Report_Ways_Notices>reading the notices on the {0}.</CC_Idle_Report_Ways_Notices>
+  <CC_Idle_Report_Ways_Sky>watching the night sky.</CC_Idle_Report_Ways_Sky>
+  <CC_Idle_Report_Ways_Ship>looking over the {0}.</CC_Idle_Report_Ways_Ship>
+  <CC_Idle_Report_Ways_Machines>watching {0} at work.</CC_Idle_Report_Ways_Machines>
+  <CC_Idle_Report_Ways_Walls>keeping under the roof by a wall.</CC_Idle_Report_Ways_Walls>
+  <CC_Idle_Report_Ways_Sickbed>looking in on {0}.</CC_Idle_Report_Ways_Sickbed>
+  <CC_Idle_Report_Ways_Graves>standing at the graves.</CC_Idle_Report_Ways_Graves>
+  <CC_Idle_Report_Ways_Tree>standing by the old {0}.</CC_Idle_Report_Ways_Tree>
+  <CC_Idle_Report_Ways_Lamp>watching the hills for a signal lamp.</CC_Idle_Report_Ways_Lamp>
+  <!-- While they wait at the gate for the colony's answer (content round B1, proposal 3). -->
+  <CC_Gate_Report_Waiting>waiting for the colony's answer.</CC_Gate_Report_Waiting>
+  <CC_Gate_Report_ChildWatch>watching {OTHER}.</CC_Gate_Report_ChildWatch>
+
+  <!-- Armed guests stand when raiders come (content round B1, proposal 4, Visitors/GuestStand.cs). -->
+  <CC_GuestStand_Stand>{NAMES} of {FACTION} are standing with the colony against the raiders. The others with them are taking cover.</CC_GuestStand_Stand>
+  <CC_GuestStand_Over>The raid is over. {X_nameDef} and the others of {FACTION} who stood with the colony are going back to their visit; the colony owes them for it.</CC_GuestStand_Over>
+  <CC_GuestStand_Note>Fought beside {PAWN} against raiders at the colony.</CC_GuestStand_Note>
+  <CC_GuestStand_Buried>{NAME} of {FACTION}, who fell standing with the colony against the raiders, has been buried here. Their people will remember it.</CC_GuestStand_Buried>
+  <CC_Idle_Report_Kit>seeing to their things.</CC_Idle_Report_Kit>
+  <CC_Idle_Report_Kit_traders>going over their goods and accounts.</CC_Idle_Report_Kit_traders>
+  <CC_Idle_Report_Kit_healers>rolling bandages and sorting herbs.</CC_Idle_Report_Kit_healers>
+  <CC_Idle_Report_Kit_herders>mending a halter.</CC_Idle_Report_Kit_herders>
+  <CC_Idle_Report_Kit_pilgrims>counting their prayer beads.</CC_Idle_Report_Kit_pilgrims>
+  <CC_Idle_Report_Kit_scholars>going through their notes.</CC_Idle_Report_Kit_scholars>
+  <CC_Idle_Report_Kit_brokers>going over their ledger.</CC_Idle_Report_Kit_brokers>
+  <CC_Idle_Report_Kit_fishers>mending a net.</CC_Idle_Report_Kit_fishers>
+  <CC_Idle_Report_Kit_hunters>checking their snares and lantern.</CC_Idle_Report_Kit_hunters>
+  <CC_Idle_Report_Kit_sextons>polishing a hand bell.</CC_Idle_Report_Kit_sextons>
+  <CC_Idle_Report_Kit_tamers>working a lead and collar.</CC_Idle_Report_Kit_tamers>
+  <CC_Idle_Report_Kit_salvagers>sorting salvaged parts.</CC_Idle_Report_Kit_salvagers>
+  <CC_Idle_Report_Kit_seers>reading their weather glass.</CC_Idle_Report_Kit_seers>
+  <CC_Idle_Report_Kit_grovekeepers>tending their seedlings.</CC_Idle_Report_Kit_grovekeepers>
+  <CC_Idle_Report_Kit_mercenaries>going over their kit.</CC_Idle_Report_Kit_mercenaries>
+  <CC_Idle_Report_Kit_artisans>working on a small piece.</CC_Idle_Report_Kit_artisans>
+  <CC_Idle_Report_Kit_linesmen>writing up their line log.</CC_Idle_Report_Kit_linesmen>
+  <CC_Idle_Report_Kit_drillers>checking their drill bits.</CC_Idle_Report_Kit_drillers>
+  <CC_Idle_Report_Kit_citizens>going through their papers.</CC_Idle_Report_Kit_citizens>
+  <CC_Idle_Report_Kit_crew>checking their suit seals.</CC_Idle_Report_Kit_crew>
+  <CC_Idle_Report_Kit_editors>sorting their sample vials.</CC_Idle_Report_Kit_editors>
+  <CC_Idle_Report_Kit_mechanitors>tuning a mech part.</CC_Idle_Report_Kit_mechanitors>
+  <CC_Idle_Report_Kit_listeners>listening to a humming stone.</CC_Idle_Report_Kit_listeners>
+  <CC_Idle_Report_Kit_vaultfolk>checking their rations and filters.</CC_Idle_Report_Kit_vaultfolk>
+
 </LanguageData>

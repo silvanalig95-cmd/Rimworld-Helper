@@ -256,6 +256,15 @@ namespace ColonyCouncil
         /// </summary>
         public static readonly HarmKind Wild = new HarmKind("wild", "a hungry hunter driven close (the wild)", "wild", 0.012f, false);
 
+        // ---------------- The colony's animals and strangers (content round B1, 6 December 2026) ----------------
+
+        /// <summary>
+        /// A bad-tempered animal of the colony (brave, proud, a hunter by its kind) that growled at a visitor close to it, and
+        /// nobody called it off, nips them (Animals/StrangerAnimals.cs, the player's answer: "Also a bad-tempered animal may
+        /// nip a visitor"): a small bite on a hand, an arm or a leg, shown with a message, about one in four or five years.
+        /// </summary>
+        public static readonly HarmKind StrangerNip = new HarmKind("strangerNip", "a colony animal nips a visitor (B1.2)", "strangerAnimals", 0.005f, false);
+
         /// <summary>Every kind, in the order they were built.</summary>
         public static readonly HarmKind[] All =
         {
@@ -277,7 +286,8 @@ namespace ColonyCouncil
             Uncanny,
             Outlaw, CampNight, StoryFight,
             Ground,
-            Wild
+            Wild,
+            StrangerNip
         };
 
         public static HarmKind Of(string key)

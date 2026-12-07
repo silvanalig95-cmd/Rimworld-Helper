@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A visitor's calling's ways with the colony's things (Source/ColonyCouncil/Visitors/IdleHoursWays.cs): the colonist in
+       the sickbed a hospitaller looked in on, or the one whose bed or mechanoid a visitor took an interest in, when they
+       like the visitor or the visitor's people are on good terms with the colony. Small and short. -->
+
+  <ThoughtDef>
+    <defName>Rimfolk_VisitorLookedIn</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>a visitor looked in on me</label><description>A visitor came to my bed while I was laid up, asked how I was and looked at the dressing. It was kind of them.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>Rimfolk_VisitorTookInterest</defName>
+    <thoughtClass>ColonyCouncil.Thought_CouncilMemory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>a visitor took an interest</label><description>A visitor stopped to look over something of mine and seemed to know what they were looking at.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

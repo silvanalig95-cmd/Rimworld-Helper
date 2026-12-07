@@ -211,7 +211,7 @@ namespace ColonyCouncil
             return tags.ToArray();
         }
 
-        private static string Family(Pawn a) => AnimalNatureMath.Family(a.def?.defName, a.def?.label, AnimalFacts.Body(a) == HerdStoryMath.HerdBody.Bird, a.RaceProps.Insect);
+        internal static string Family(Pawn a) => AnimalNatureMath.Family(a.def?.defName, a.def?.label, AnimalFacts.Body(a) == HerdStoryMath.HerdBody.Bird, a.RaceProps.Insect);
 
         private static bool CatAndDog(Pawn a, Pawn b)
         {
@@ -326,7 +326,7 @@ namespace ColonyCouncil
         }
 
         /// <summary>Its sound at a rival, by its voice: a cat hisses, a dog growls, a horse snorts, a bird squawks; anything else bares its teeth.</summary>
-        private static string HissKey(Pawn a)
+        internal static string HissKey(Pawn a)
         {
             if (PokeWorldLink.IsPokemon(a)) return "CC_BondLog_Hiss_pokemon";
             switch (Family(a))

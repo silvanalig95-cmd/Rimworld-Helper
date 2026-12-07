@@ -1334,6 +1334,10 @@ MODEL = {
     # off (a few at the most, a click each), let go when the animal dies or leaves, AnimalNatureMath.MaxKeptHome at most.
     "Animals/AnimalBook.cs:keptHome": ("cap", (const("Animals/AnimalNatureMath.cs", "MaxKeptHome", 200), 0.05), 25,
                                        "ids of the animals kept from hunting, AnimalNatureMath.MaxKeptHome at most, let go when one dies or leaves"),
+    # Visitors who petted one of the colony's animals (Animals/StrangerAnimals.cs): three values and a name each, a few a
+    # visit at the most, let go with the animal or after FriendDays, the oldest first beyond MaxFriends.
+    "Animals/AnimalBook.cs:visitorFriends": ("cap", (const("Animals/StrangerAnimalsMath.cs", "MaxFriends", 60), 0.3), 140,
+                                             "visitors an animal knows again, StrangerAnimalsMath.MaxFriends at most, let go with the animal or after 120 days"),
     # Medicine by what is treated (Health/MedicineChoice.cs): the patients the council gave the best medicine (one id each,
     # a dilemma's answer, let go once their care changes or they die, MaxBest at most); with Smart Medicine, the conditions
     # whose per-injury choice Rimfolk filled in (only the minor and harmless still to be tended, pruned to the living at each
@@ -1402,6 +1406,8 @@ MODEL = {
     "Visitors/VisitorTracker.cs:trips": ("cap", (C["VisitorTrips"], 0.4), 700, "visits waiting or under way: VisitorMath.MaxTrips; ended ones dropped within a day"),
     # Every other visitor group's turns at the market (Visitors/VisitorTradeGuests.cs): one a group while it is on a map,
     # dropped once it's gone when a new one is made, at most VisitorTrade.MaxCalls
+    "Visitors/VisitorTracker.cs:fallen": ("cap", (const("Visitors/GuestStandMath.cs", "MaxFallen", 6), 0.01), 160,
+                                          "guests who fell standing with the colony against raiders, until buried or a month: GuestStandMath.MaxFallen at most"),
     "Visitors/VisitorTracker.cs:calls": ("cap", (const("Visitors/VisitorTradeGuests.cs", "MaxCalls", 16), 0.5), 130, "a visitor group's purchases and next try at the market, while it is on a map; at most VisitorTrade.MaxCalls"),
     "Visitors/VisitorTrip.cs:people": ("while", C["VisitorPeople"], P, "a visit's people, while it lasts"),
     "Visitors/VisitorTrip.cs:animals": ("while", C["VisitorAnimals"], P, "a visit's animals (a pack beast, a family's dog, a herd), while it lasts"),

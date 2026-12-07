@@ -48,6 +48,8 @@ namespace ColonyCouncil
         public static JobDef Rimfolk_IdleMind;
         public static JobDef Rimfolk_IdleWatch;
         public static JobDef Rimfolk_IdleBuy;
+        public static JobDef Rimfolk_IdleWays;
+        public static JobDef Rimfolk_IdleKit;
 
         static IdleDefOf()
         {
@@ -78,7 +80,7 @@ namespace ColonyCouncil
     /// reserved: one of the colony's people who wants a game, a seat or a place finds it free, and the visitor gets up as soon
     /// as they set out for it. Nothing is saved but the game's own job.
     /// </summary>
-    public static class IdleHours
+    public static partial class IdleHours
     {
         public static bool On => RimfolkPatches.On && (ColonyCouncilMod.Settings?.visitorsIdle ?? true);
 
@@ -483,7 +485,13 @@ namespace ColonyCouncil
             if (g == IdleGroup.Caravan && (p.GetTraderCaravanRole() == TraderCaravanRole.Chattel || p.GetTraderCaravanRole() == TraderCaravanRole.Carrier)) return "the caravan's goods";
             if (p.carryTracker?.CarriedThing != null) return "hands full";
             if (Outsiders.TradingNow(p) || OutsiderTalk.Busy(p)) return "trading or talking with the colony";
-            if (VisitorTrade.HeldByStory(p)) return "a story holds them";
+            if (VisitorTrade.HeldByStory(p))
+            {
+                // Held only by the colony's open question about them (a peoples' event's letter, a stranger's): something of
+                // their own near their spot, where the answer finds them (content round B1, proposal 3).
+                if (!((g == IdleGroup.GameVisit || g == IdleGroup.RimfolkVisit) && VisitorTrade.HeldOnlyByLetter(p, out _))) return "a story holds them";
+                g = IdleGroup.Answer;
+            }
             if ((p.needs?.food?.CurCategory ?? HungerCategory.Fed) >= HungerCategory.Hungry) return "hungry (their own food first)";
             if ((p.needs?.rest?.CurCategory ?? RestCategory.Rested) >= RestCategory.VeryTired) return "worn out";
             if ((g == IdleGroup.RimfolkVisit || g == IdleGroup.Indoors) && VisitorWork.WantsSleep(p)) return "their bedtime";
@@ -631,6 +639,14 @@ namespace ColonyCouncil
             public Thing feed, shopItem;
             public Pawn hungryAnimal;
             public bool market;
+            /// <summary>
+            /// Their calling's ways with the colony's things (content round B1, proposal 1, IdleHoursWays.cs): the kind, where
+            /// to stand and what to face, the thing, and the colonist it touches (the one in the sickbed, a mechanoid's overseer).
+            /// </summary>
+            public WaysKind waysKind;
+            public IntVec3 waysCell = IntVec3.Invalid, waysFace = IntVec3.Invalid;
+            public Thing waysThing;
+            public Pawn waysWho;
         }
 
         /// <summary>What this visitor's idle moment is (the rules' facts and the places about them), or null with why not.</summary>
@@ -729,6 +745,9 @@ namespace ColonyCouncil
             f.silver = l.silver != null;
             // What they need to buy, and whether the colony has it for them (NPC mind 3).
             NpcShop.Fill(l);
+            // Their calling's ways with the colony's own things, where it has them (content round B1, proposal 1).
+            WaysPlace(l);
+            f.ways = l.waysCell.IsValid;
             if (rain && f.underSky)
             {
                 l.roof = ShelterCell(l, out l.roofFace);
@@ -1038,16 +1057,24 @@ namespace ColonyCouncil
                     l.books.Add(b);
         }
 
-        /// <summary>The colony's pets near them: calm, awake, idle about the place, not roped or worked with, nobody of the colony after them and no other visitor with them.</summary>
+        /// <summary>
+        /// The colony's pets near them: calm, awake, idle about the place, not roped or worked with, nobody of the colony after
+        /// them and no other visitor with them. Herders and tamers go over to the herd in its pen as well (content round B1).
+        /// </summary>
         private static void Pets(Look l)
         {
             var map = l.map;
+            bool herd = StrangerAnimalsMath.PetsHerd(l.facts?.calling);
             foreach (var a in map.mapPawns.SpawnedColonyAnimals)
             {
                 if (a?.RaceProps == null || a.Dead || a.Downed || !a.Awake() || a.InMentalState || a.Drafted) continue;
-                if (!IdleHoursMath.IsPet(a.RaceProps.petness, a.RaceProps.nuzzleMtbHours, a.BodySize)) continue;
-                // Not one of the herd the colony ropes and pens (a horse, a yak): a pet about the place.
-                if (a.roping != null && a.roping.IsRoped || AnimalPenUtility.NeedsToBeManagedByRope(a)) continue;
+                if (a.roping != null && a.roping.IsRoped) continue;
+                if (!(herd && AnimalFacts.Livestock(a) && !a.RaceProps.predator))
+                {
+                    if (!IdleHoursMath.IsPet(a.RaceProps.petness, a.RaceProps.nuzzleMtbHours, a.BodySize)) continue;
+                    // Not one of the herd the colony ropes and pens (a horse, a yak): a pet about the place.
+                    if (AnimalPenUtility.NeedsToBeManagedByRope(a)) continue;
+                }
                 var d = a.CurJobDef;
                 if (d != null && d != JobDefOf.GotoWander && d != JobDefOf.Wait_Wander && d != JobDefOf.Wait && d != JobDefOf.Wait_MaintainPosture) continue;
                 if (!a.Position.InHorDistOf(l.p.Position, Math.Min(l.reach, 30f)) || !Near(l, a.Position) || !CompanyPlace(l, a.Position)) continue;
@@ -1474,6 +1501,10 @@ namespace ColonyCouncil
                 }
                 case IdleDoing.Buy:
                     return NpcShop.BuyJob(l);
+                case IdleDoing.Ways:
+                    return WaysJob(l);
+                case IdleDoing.Kit:
+                    return KitJob(l);
                 case IdleDoing.Play:
                 {
                     var route = PlayRoute(l);

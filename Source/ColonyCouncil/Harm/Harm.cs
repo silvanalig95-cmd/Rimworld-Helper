@@ -294,6 +294,8 @@ namespace ColonyCouncil
                 case "ground": return s.groundMarks || s.wakingMountain;
                 // The wild life of the land: a hungry hunter driven close (Nature/WildHunt.cs).
                 case "wild": return s.wildPredators;
+                // The colony's animals and strangers: a bad-tempered one nips a visitor (Animals/StrangerAnimals.cs).
+                case "strangerAnimals": return StrangerAnimals.On;
                 // The decrees, Rimfolk's events (dangers on the map, the hail) and the peoples' callers are always in the game.
                 default: return true;
             }

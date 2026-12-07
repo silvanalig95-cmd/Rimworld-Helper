@@ -403,6 +403,14 @@ namespace ColonyCouncil
             var pair = Book?.Pair(c, x, false);
             var topics = pair?.topics != null ? Enumerable.Reverse(pair.topics).ToList() : null;
             bool toneOnly = use != UseHome && tone >= TalkTone.Cool;
+            // A colonist who came over about something (ComeOver: the work, the event the visitor waits on): a piece on it first.
+            string wish = TakeWish(c);
+            if (wish != null && use == UseChat)
+            {
+                var on = all.Where(piece => piece != null && piece.topic == wish).ToList();
+                var w = on.Count > 0 ? OutsiderTalkMath.Choose(on, facts, use, maxLines, false, pair?.said, lately, topics, () => Rand.Value, LineOk) : null;
+                if (w != null) return w;
+            }
             var ch = OutsiderTalkMath.Choose(all, facts, use, maxLines, toneOnly, pair?.said, lately, topics, () => Rand.Value, LineOk);
             if (ch == null && toneOnly) ch = OutsiderTalkMath.Choose(all, facts, use, Mathf.Min(maxLines, 3), false, pair?.said, lately, topics, () => Rand.Value, LineOk);
             if (ch == null && use != UseChat) ch = OutsiderTalkMath.Choose(all, facts, UseChat, maxLines, false, pair?.said, lately, topics, () => Rand.Value, LineOk);
@@ -533,6 +541,48 @@ namespace ColonyCouncil
 
         // ================= Talks they start themselves =================
 
+        /// <summary>What each colonist who came over by themselves wants to talk about (ComeOver), and when: taken by Choose.</summary>
+        private static readonly Dictionary<int, (string topic, int tick)> wishes = new Dictionary<int, (string, int)>();
+
+        private static string TakeWish(Pawn c)
+        {
+            if (c == null || !wishes.TryGetValue(c.thingIDNumber, out var w)) return null;
+            wishes.Remove(c.thingIDNumber);
+            int now = Now;
+            return w.tick <= now && now - w.tick < GenDate.TicksPerHour ? w.topic : null;
+        }
+
+        /// <summary>
+        /// A colonist walks over to an outsider by themselves for a talk on <paramref name="topic"/> (content round B1: one of
+        /// the calling's own skill to talk shop with a visitor at their calling's ways, the curious and the sociable to a
+        /// visitor waiting for the colony's answer): a piece on the topic first, else any; the talk and what it leaves in the
+        /// outsiders' book are the ordinary chat's. Not when either is busy, a colonist who shuns them, or the visitor has had
+        /// enough of the colony for now.
+        /// </summary>
+        public static bool ComeOver(Pawn c, Pawn x, string topic)
+        {
+            if (!ChatterOn || c == null || x == null || OutsiderTalkDef.All.Count == 0 || c.Map != x.Map) return false;
+            if (!Outsiders.IsOutsider(x) || !FreeColonist(c) || !FreeOutsider(x) || !SocialPace.Ready(c, x)) return false;
+            int now = Now;
+            if (started.TryGetValue(c.thingIDNumber, out int t) && t <= now && now - t < GenDate.TicksPerHour) return false;
+            if (OutsiderMath.Shuns(Outsiders.OfColony(x), Outsiders.OfColonist(x, c)) || Outsiders.WhyNot(c, x, OutsiderAct.Chat) != null) return false;
+            if (!c.CanReach(x, PathEndMode.Touch, Danger.Some)) return false;
+            if (!topic.NullOrEmpty())
+            {
+                if (wishes.Count > 100) wishes.Clear();
+                wishes[c.thingIDNumber] = (topic, now);
+            }
+            if (!Outsiders.StartTalk(c, x, OutsiderAct.Chat, byThemselves: true))
+            {
+                wishes.Remove(c.thingIDNumber);
+                return false;
+            }
+            started[c.thingIDNumber] = now;
+            if (started.Count > 300) started.Clear();
+            SocialPace.Started(c);
+            return true;
+        }
+
         /// <summary>
         /// Every 250 ticks, on each home with outsiders about (whichever map is being looked at): a colonist free and near
         /// one may start a talk with them by themselves (one at most a look on each home). Never with danger about; the
@@ -571,6 +621,18 @@ namespace ColonyCouncil
                     if (Start(c, x, lingering)) return;
                 }
             }
+        }
+
+        /// <summary>
+        /// How likely this colonist is to go over to the outsider by themselves (the ordinary chat's chance, as if both
+        /// lingered), and whether they are of a shy nature (shy, reclusive, a loner): for those who come over to a visitor
+        /// waiting for the colony's answer (Visitors/VisitorGate.cs).
+        /// </summary>
+        public static float CuriousChance(Pawn c, Pawn x, out bool shy)
+        {
+            var input = Input(c, x, true);
+            shy = input.shy;
+            return OutsiderTalkMath.ChatterChance(input);
         }
 
         private static OutsiderTalkMath.ChatterInput Input(Pawn c, Pawn x, bool lingering)

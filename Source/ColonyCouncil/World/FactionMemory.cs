@@ -267,6 +267,8 @@ namespace ColonyCouncil
             ["refused"] = K(DeedSide.Wrong, 6),
             // A fistfight with one of theirs at the colony after hard words (Outsiders/).
             ["brawled"] = K(DeedSide.Wrong, 6, 5f, 18),
+            // One of theirs nipped by an animal of the colony's (Animals/StrangerAnimals.cs): a small wrong, noted lightly.
+            ["nipped"] = K(DeedSide.Wrong, 2, 20f, 6),
             // Their good turns: the colony owes them.
             ["aid"] = K(DeedSide.TheirFavor, 12, 2f),
             ["relief"] = K(DeedSide.TheirFavor, 10),

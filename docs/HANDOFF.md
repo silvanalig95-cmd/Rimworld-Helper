@@ -112,6 +112,36 @@ most sense." So, in this order, three builds at a time:
      the name; the faiths' descriptions keep the old voice (CLAUDE.md, "Plain, neutral text"). Built, not released:
      the entry "The peoples' own beginnings, each told its own way" above the newest release line.
 - Pokémon: pairings are changed when the player flags one.
+- **Done (7 December 2026, the player's go of 6 December and their answers to the B1 questions 4 and 5; released
+  0.450.0): the visitors' gaps, content round B1 proposals 1 to 4** (`docs/content-B1-proposals.md`, each marked
+  built). 1, each people's own ways at the colony: the seven callings without ways have them (`CallingFactor`,
+  `WantWeight`), and the callings' ways touch the colony's own things where it has them (worn furniture, the comms
+  console, a drill or a rock face, the mechanoids, the night sky or a shuttle, a wall under a roof, the blackboard, a
+  sickbed, the graves, the biggest tree), with the things of their calling laid out (`IdleDoing.Ways`, `Kit`); a Doing
+  line, one spoken line, the game's animations; the colonist in the sickbed or whose thing it is gets a short good
+  thought when the visitor is liked, and a colonist of the same skill may come over to talk shop. 2, the colony's
+  animals notice strangers (`Animals/StrangerAnimals.cs`, with "Animals' temperaments"): a dog barks at a group coming
+  in, a colony animal and a visitor's sniff, play or growl by temper, the herd shies from a visitor's predator, a
+  visitor's child plays with a colony dog, herders and tamers pet the livestock, a colonist calls their animal off, an
+  animal greets a visitor who petted it (120 days, `AnimalBook.visitorFriends`), two animals rarely scuffle (8% of the
+  growls nobody called off), and a bad-tempered one may nip a visitor at the harm budget's rate (`HarmKinds.StrangerNip`,
+  about one in four or five years), with a message and their people's "nipped". 3, while they wait at the gate
+  (`Visitors/VisitorGate.cs`, `IdleGroup.Answer`): a visitor held only by an open letter does something of their own
+  within eight cells; curious and sociable colonists come over to talk on the event's topic (a pair in the outsiders'
+  book when it goes well), children stand and watch, a shy colonist keeps away. 4, armed guests stand when raiders come
+  (`Visitors/GuestStand.cs`): the game's visitors, the caravans' guards and the peoples' event visitors at the gate, by
+  `BraveChance`; standers hunt the raiders with the game's duty while keeping their own lord, the rest take cover under
+  a roof; a spoken line and a message naming who stood; afterwards their people's "aid", a pair in the outsiders' book
+  and a good thought for up to six colonists who fought beside them, and a fallen guest buried within 30 days is "mourned"
+  (`VisitorTracker.fallen`). Typical rates: a caravan with two or more armed guards stands in about 70% of raids; the
+  game's visitors only with a brave armed member (about 35%); a waiting visitor is visited at most once in four hours.
+  New saved collections: `AnimalBook.visitorFriends` (60 at most), `VisitorTracker.fallen` (6 at most), both in
+  `Tools/save_estimate.py`. The Almanac's "visitors on the map" and "the animals' natures" pages say it all.
+  **Not tried in the game**: the ways' places and stand cells on a real map (the sickbed's side, the rock face, the
+  night-sky cell), the shop talk's walk, the bark and the animals' meetings and play, the herd fleeing, the call-off,
+  the nip and the scuffle with their messages, the child's watch, a colonist walking off, the guests' stand and cover
+  in a real raid (a caravan's guards with the trader keeping out, the duty restored after, a reload mid-raid), and the
+  burial found in a grave. Tests: VisitorsB1Tests, HarmBudgetTests, AnimalNatureTests, GroupPageTests.
 - **Done (7 December 2026, the player's request of that day; released 0.449.0): the times' causes, storylines and
   sequences.** The player: "Please work on enhancing the times also, with further variants/"storylines"/sequences
   added", and that a time should have "some thought behind them, why certain things happen, and I guess also in what

@@ -128,7 +128,7 @@ namespace ColonyCouncil
         /// <summary>Doings that are work of a sort: something made, mended, practised or caught.</summary>
         public static bool Busy(IdleDoing d) =>
             d == IdleDoing.Mend || d == IdleDoing.Sharpen || d == IdleDoing.Carve || d == IdleDoing.Write || d == IdleDoing.Train || d == IdleDoing.Archery
-            || d == IdleDoing.Fish || d == IdleDoing.Count;
+            || d == IdleDoing.Fish || d == IdleDoing.Count || d == IdleDoing.Kit;
 
         /// <summary>Doings that are sitting about: a seat, the fire, a nap, a smoke or a drink, a pipe.</summary>
         public static bool Idle(IdleDoing d) =>
@@ -343,6 +343,8 @@ namespace ColonyCouncil
                     if (!f.crafter || f.child) return 0f;
                     x = 0.2f + 0.6f * f.craft;
                     if (Calls(f.calling, "artisans", "traders", "brokers")) x *= 1.6f;
+                    // The callings of tools and machines come to see the colony's best hand at the bench (content round B1, proposal 1).
+                    else if (Calls(f.calling, "salvagers", "mechanitors", "linesmen", "drillers", "vaultfolk")) x *= 1.4f;
                     break;
                 case NpcWant.OldFriend:
                     if (!f.oldFriend) return 0f;
@@ -361,7 +363,7 @@ namespace ColonyCouncil
                 case NpcWant.Games:
                     if (!f.games || f.child) return 0f;
                     x = f.greedy ? 0.8f : 0.4f;
-                    if (Calls(f.calling, "mercenaries", "traders")) x *= 1.4f;
+                    if (Calls(f.calling, "mercenaries", "traders", "drillers", "crew")) x *= 1.4f;
                     break;
                 case NpcWant.Music:
                     if (!f.music || f.child) return 0f;
@@ -371,21 +373,26 @@ namespace ColonyCouncil
                     if (!f.books || f.child || !f.lettered) return 0f;
                     x = 0.15f + 0.5f * f.mind;
                     if (Calls(f.calling, "scholars", "editors")) x *= 2f;
+                    else if (Calls(f.calling, "citizens", "mechanitors")) x *= 1.5f;
                     break;
                 case NpcWant.Stars:
                     if (!f.stars || f.child) return 0f;
                     x = 0.05f + 0.4f * f.mind;
-                    if (Calls(f.calling, "scholars", "seers")) x *= 2f;
+                    if (Calls(f.calling, "scholars", "seers", "crew")) x *= 2f;
+                    else if (Calls(f.calling, "linesmen")) x *= 1.4f;
                     break;
                 case NpcWant.Pets:
                     if (!f.pets) return 0f;
                     x = f.child ? 1.2f : 0.2f + 0.4f * f.animals;
                     if (f.kind) x *= 1.5f;
                     if (Calls(f.calling, "herders", "tamers")) x *= 1.5f;
+                    else if (!f.child && Calls(f.calling, "mechanitors", "vaultfolk")) x *= 0.6f;
                     break;
                 case NpcWant.Market:
                     if (!f.market || f.child) return 0f;
                     x = f.greedy ? 1.5f : f.trader ? 1f : 0.35f;
+                    // The Wheel's people trade what they mend.
+                    if (Calls(f.calling, "salvagers")) x *= 1.3f;
                     break;
                 default:
                     return 0f;
@@ -687,7 +694,7 @@ namespace ColonyCouncil
         /// </summary>
         public static readonly IdleDoing[] Fallbacks =
         {
-            IdleDoing.Seat, IdleDoing.Fire, IdleDoing.Chat, IdleDoing.Pipe, IdleDoing.Carve, IdleDoing.Mend, IdleDoing.Sharpen, IdleDoing.Sing
+            IdleDoing.Seat, IdleDoing.Fire, IdleDoing.Chat, IdleDoing.Pipe, IdleDoing.Carve, IdleDoing.Mend, IdleDoing.Sharpen, IdleDoing.Kit, IdleDoing.Sing
         };
 
         /// <summary>A fallback is open to them: what it needs is about, and their group and role allow it (the hour aside, but no song at night).</summary>
@@ -704,6 +711,8 @@ namespace ColonyCouncil
                 case IdleDoing.Carve: return !f.child && !night;
                 case IdleDoing.Mend: return f.worn;
                 case IdleDoing.Sharpen: return f.weaponKind != 0;
+                // The things of their calling, laid out and seen to (content round B1, proposal 1).
+                case IdleDoing.Kit: return !night;
                 case IdleDoing.Sing: return !night;
                 default: return false;
             }

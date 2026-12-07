@@ -20,6 +20,7 @@
   <CC_GroupPage_Kind_Indoors>Guests for the night</CC_GroupPage_Kind_Indoors>
   <CC_GroupPage_Kind_Hired>Hired help</CC_GroupPage_Kind_Hired>
   <CC_GroupPage_Kind_WarBand>War band</CC_GroupPage_Kind_WarBand>
+  <CC_GroupPage_Kind_Answer>Waiting for an answer</CC_GroupPage_Kind_Answer>
   <CC_GroupPage_Count>{N} people</CC_GroupPage_Count>
   <CC_GroupPage_CountOne>One person</CC_GroupPage_CountOne>
   <CC_GroupPage_CountOneChild>{N} people, one of them a child</CC_GroupPage_CountOneChild>

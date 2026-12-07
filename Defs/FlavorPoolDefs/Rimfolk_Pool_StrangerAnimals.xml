@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The colony's animals and strangers (Source/ColonyCouncil/Animals/StrangerAnimals.cs, content round B1): calloff (one
+    of the colony's people calling their animal away from a visitor it growls at), calloffbeast (away from a visitor's
+    animal), barked (someone who sees a dog bark at newcomers), nipped (the visitor a colony animal bit), knowsyou (a
+    visitor greeting an animal that remembers them). {PET} is the animal, {PAWN} the one speaking, {OTHER} the visitor or
+    their animal. One plain sentence each.
+  -->
+  <ColonyCouncil.FlavorPoolDef>
+    <defName>Rimfolk_Pool_StrangerAnimals</defName>
+    <lines>
+      <plain>
+        <li>[calloff] {PET_nameDef}, leave them alone and come here.</li>
+        <li>[calloff] Sorry about that, {PET_nameDef} doesn't know you yet.</li>
+        <li>[calloff] Easy, {PET_nameDef}, they're guests.</li>
+        <li>[calloffbeast] {PET_nameDef}, leave that animal alone.</li>
+        <li>[calloffbeast] Come away, {PET_nameDef}, that one isn't ours.</li>
+        <li>[barked] {PET_nameDef} barks at everyone who comes through the gate.</li>
+        <li>[barked] All right, {PET_nameDef}, we've seen them.</li>
+        <li>[nipped] Your animal just bit me.</li>
+        <li>[nipped] Keep that animal away from me, please.</li>
+        <li>[knowsyou] Hello again, {PET_nameDef}, you remember me.</li>
+        <li>[knowsyou] There you are, {PET_nameDef}, I hoped I'd see you.</li>
+      </plain>
+    </lines>
+  </ColonyCouncil.FlavorPoolDef>
+
+</Defs>
