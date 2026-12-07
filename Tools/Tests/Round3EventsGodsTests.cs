@@ -254,7 +254,8 @@ public static class Round3EventsGodsTests
 
         var kindsTsv = File.ReadAllLines(Path.Combine(root, "docs", "player-mods", "pawnkinds.tsv")).Skip(1).Select(l => l.Split('\t')).Where(c => c.Length > 2 && c[2] == "yes").Select(c => c[0]).ToHashSet();
         foreach (var k in new[] { "WildBoar", "VAEWaste_Wasteboar", "AEXP_Rattlesnake", "Cobra", "Seal", "SeaLion", "Otter" })
-            C(kindsTsv.Contains(k) && workers.Contains("\"" + k + "\""), $"the animal {k}: in the player's active mods, by name in code");
+            // The seals' names are the land roles' fallback (Nature/LandRolesMath.cs) since B3's R1.
+            C(kindsTsv.Contains(k) && (workers + Code("Nature/LandRolesMath.cs")).Contains("\"" + k + "\""), $"the animal {k}: in the player's active mods, by name in code");
         var defsTsv = new HashSet<string>();
         using (var gz = new GZipStream(File.OpenRead(Path.Combine(root, "docs", "player-mods", "defs.tsv.gz")), CompressionMode.Decompress))
         using (var r = new StreamReader(gz))

@@ -45,7 +45,7 @@ No god is shown (none of the gods' domains), and no words are added. Tested in `
 | `Workers_Round4.cs`, the sea taking them back at night | a wave washing up over each as it goes | the game's splash | surf |
 | `Happenings/Workers_Storyteller_Land.cs`, the rockslide | chips of the hill's rock and its dust over the heap | nothing (the rubble on the ground, as before) | rock crumbling |
 | `Workers_Storyteller_Land.cs`, the warm vent | steam rising from the new vent and a haze over it | nothing (the geyser's own steam, as before) | |
-| `Defs/IncidentDefs/Council_Events_Land.xml`, the birds come back | two flocks flying in from an edge over the colony and coming down there, as the letter comes | nothing | |
+| `Defs/IncidentDefs/Council_Events_Land.xml`, the birds come back | two flocks flying in from an edge over the colony and coming down there, as the letter comes | nothing (the flock the wild brought back is on the ground at the edge, and the words say it was heard there) | |
 | `Defs/IncidentDefs/Rimfolk_Round8_Events.xml`, the pond drawn back | a few fish leaping in the water beside the mud the dry weather left, as the letter comes | nothing | fish splashing |
 
 Added in the review of the living land (2 December 2026, `docs/review-living-land.md`), where the land showed something
@@ -77,7 +77,9 @@ Quiet Wonders' effects (the hail was left to the weather by the sweep):
 | `WeatherTouches.cs`, the sauna's door on a freezing day | its steam, and a cloud of its vapour while the door stands open | the game's air puffs | |
 
 The two events told from data carry a new effect, `DilemmaEffect_LandSight` (`birdsBack`, `strandedFish`), in their
-event's own effects; it does nothing without Quiet Wonders.
+event's own effects; it does nothing without Quiet Wonders. The birds' event comes only with the flock the wild brings back
+in spring (`Nature/WildMigrations.cs`), and only its texts tagged `[birdsFly]` (Quiet Wonders on) say the birds were seen in
+the air; the others say they were heard and found at the edge of the land (docs/content-B3-proposals.md, R2).
 
 Seven of its eight sounds are used. The dripping eaves (`QW_EaveDrip`) are left to Quiet Wonders itself, which plays them
 after rain: no moment of the land's or the weather's here has water dripping from eaves.
